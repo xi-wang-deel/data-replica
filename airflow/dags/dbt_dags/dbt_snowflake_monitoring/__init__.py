@@ -1,6 +1,6 @@
 import datetime
 from airflow import DAG
-from airflow.operators.bash import BashOperator
+from deel_custom_packages.operators.bash import CustomBashOperator
 from dag_owners.owners import get_owner
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
 from deel_custom_packages.utils.os_utils import get_current_folder_name
@@ -27,7 +27,7 @@ dag = DAG(
     catchup=False,
 )
 
-dbt_build = BashOperator(
+dbt_build = CustomBashOperator(
     dag=dag,
     task_id="build_dbt_snowflake_monitoring",
     bash_command=f"dbt --use-experimental-parser build -s package:dbt_snowflake_monitoring {DBT_CONFIG}",

@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_airflow_deel__tasks
+    config:
+      group: data_platform
     description: |
       Data Owner: Analytics Engineering
 
@@ -11,8 +13,70 @@ models:
 
       Within this model, we refine the source data to only track a specified set of DAGs, as well as specific tasks for the dbt build process.
     columns:
+      - name: dag_id
+        description: |
+          {{ doc('airflow_logs__dag_id') }}
+        data_tests:
+          - not_null
+
+      - name: task_id
+        description: |
+          {{ doc('airflow_logs__task_id') }}
+        data_tests:
+          - not_null
+
+      - name: dbt_invocation_id
+        description: |
+          {{ doc('airflow_logs__dbt_invocation_id') }}
+
+      - name: run_id
+        description: |
+          {{ doc('airflow_logs__run_id') }}
+
+
+      - name: run_key
+        description: |
+          {{ doc('stg_airflow_deel__tasks__run_key') }}
+
       - name: dag_key
-        description: ""
+        description: |
+          {{ doc('stg_airflow_deel__tasks__dag_key') }}
         data_tests:
           - unique
           - not_null
+
+      - name: task_key
+        description: |
+          {{ doc('airflow_logs__task_key') }}
+
+      - name: run_state
+        description: |
+          {{ doc('airflow_logs__state') }}
+
+      - name: run_type
+        description: |
+          {{ doc('airflow_logs__run_type') }}
+
+      - name: run_time_mins
+        description: |
+          {{ doc('stg_airflow_deel__tasks__run_time_mins') }}
+
+      - name: is_run_failed
+        description: |
+          {{ doc('stg_airflow_deel__tasks__is_run_failed') }}
+
+      - name: is_run_success
+        description: |
+          {{ doc('stg_airflow_deel__tasks__is_run_success') }}
+
+      - name: dag_executed_at
+        description: |
+          {{ doc('airflow_logs__execution_date') }}
+
+      - name: dag_start_at
+        description: |
+          {{ doc('airflow_logs__dag_start_date') }}
+
+      - name: dag_end_at
+        description: |
+          {{ doc('airflow_logs__dag_end_date') }}

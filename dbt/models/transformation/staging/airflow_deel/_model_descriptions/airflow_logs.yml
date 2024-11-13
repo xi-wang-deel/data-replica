@@ -5,4 +5,86 @@ models:
     config:
       group: data_platform
     description:
-      TBD
+      A table containing Airflow tasks informations, including execution time, execution status
+      and associated dbt invocation.
+    columns:
+      - name: task_key
+        description: |
+          {{ doc('airflow_logs__task_key') }}
+        data_tests:
+          - not_null
+
+      - name: task_key_new
+        description: |
+          {{ doc('airflow_logs__task_key_new') }}
+        data_tests:
+          - unique
+          - not_null:
+              config:
+                where: "date(execution_date) > date('2024-01-18')"
+              
+      - name: task_id
+        description: |
+          {{ doc('airflow_logs__task_id') }}
+        data_tests:
+          - not_null
+
+      - name: dag_id
+        description: |
+          {{ doc('airflow_logs__dag_id') }}
+
+      - name: run_id
+        description: |
+          {{ doc('airflow_logs__run_id') }}
+
+      - name: dbt_invocation_id
+        description: |
+          {{ doc('airflow_logs__dbt_invocation_id') }}
+
+      - name: state
+        description: |
+          {{ doc('airflow_logs__state') }}
+
+      - name: run_type
+        description: |
+          {{ doc('airflow_logs__run_type') }}
+
+      - name: execution_date
+        description: |
+          {{ doc('airflow_logs__execution_date') }}
+
+      - name: dag_start_date
+        description: |
+          {{ doc('airflow_logs__dag_start_date') }}
+
+      - name: dag_end_date
+        description: |
+          {{ doc('airflow_logs__dag_end_date') }}
+
+      - name: map_index
+        description: |
+          {{ doc('airflow_logs__map_index') }}
+
+      - name: task_start_date
+        description: |
+          {{ doc('airflow_logs__task_start_date') }}
+
+      - name: task_end_date
+        description: |
+          {{ doc('airflow_logs__task_end_date') }}
+
+      - name: duration
+        description: |
+          {{ doc('airflow_logs__duration') }}
+
+      - name: try_number
+        description: |
+          {{ doc('airflow_logs__try_number') }}
+
+      - name: max_tries
+        description: |
+          {{ doc('airflow_logs__max_tries') }}
+
+      - name: operator
+        description: |
+          {{ doc('airflow_logs__operator') }}

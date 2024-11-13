@@ -23,6 +23,7 @@ with airflow_tasks as (
         {{ dbt_utils.generate_surrogate_key(['dag_id_cleaned', 'execution_date']) }} as dag_key,
         task_key,
         task_id,
+        dbt_invocation_id,
         run_type || '__' || to_variant(to_varchar(to_timestamp_ntz(execution_date), 'YYYY-MM-DD"T"HH24:MI:SS+00:00')) as run_id,
         {{ dbt_utils.generate_surrogate_key(['run_id', 'dag_id_cleaned']) }} as run_key,
 
@@ -65,6 +66,7 @@ final as (
         dag_key,
         task_key,
         task_id,
+        dbt_invocation_id,
         run_id,
         run_key,
 

@@ -3,16 +3,22 @@ import json
 import logging
 from typing import Dict, List
 from datetime import datetime, timezone
-from airflow.models import TaskInstance
-from airflow.operators.bash import BashOperator
-from airflow.utils.db import create_session
+from airflow.models import TaskInstance, XCom
+
 from airflow.decorators import dag, task
 from dag_owners.owners import get_owner
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.utils.snowflake_utils import snowflake_connection
 from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
+from deel_custom_packages.operators.bash import CustomBashOperator
 
+from maintenance.airflow.airflow_logs.utils import (
+    get_task_instances_from_airflow,
+    get_xcoms_from_airflow,
+    get_xcom_value,
+    get_airflow_tasks_create_table_statement
+)
 
 default_args = {
     "owner": get_owner("data_platform"),
@@ -60,17 +66,27 @@ def airflow_logs():
             date.get("min_date"), "%Y-%m-%dT%H:%M:%SZ"
         ).replace(tzinfo=timezone.utc)
 
-        with create_session() as session:
-            query = session.query(TaskInstance)
-            query = query.filter(TaskInstance.execution_date > min_date)
-            results = query.all()
+        task_instances: list[TaskInstance] = get_task_instances_from_airflow(
+            date_from=min_date
+        )
 
-        logging.info("Processing {} records".format(len(results)))
+        xcoms: list[XCom] = get_xcoms_from_airflow(
+            date_from=min_date
+        )
+
+        logging.info("Processing {} records".format(len(task_instances)))
 
         records = [
             {
                 "task_id": task.task_id,
                 "dag_id": task.dag_id,
+                "dbt_invocation_id": get_xcom_value(
+                    xcoms,
+                    task.dag_id,
+                    task.task_id,
+                    task.execution_date,
+                    "dbt_invocation_id"
+                ),
                 "state": task.state,
                 "execution_date": task.dag_run.execution_date,
                 "start_date": task.dag_run.start_date,
@@ -85,14 +101,21 @@ def airflow_logs():
                 "max_tries": task.max_tries,
                 "operator": task.operator,
             }
-            for task in results
+            for task in task_instances
         ]
 
         return json.dumps(records, default=str)
 
     @task
     def load_snowflake(records: str) -> str:
-        target_table = os.getenv("SNOWFLAKE_RAW_DB", "RAW") + ".AIRFLOW.TASKS"
+
+        database_name = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
+        target_table = f"{database_name}.AIRFLOW.TASKS"
+
+        create_table_statement = get_airflow_tasks_create_table_statement(
+            table_name=target_table
+        )
+
         records: List[dict] = json.loads(records)
         rows = [tuple(r.values()) for r in records]
 
@@ -101,7 +124,7 @@ def airflow_logs():
         query = f"insert into {target_table}({columns}) values ({values})"
 
         with snowflake_connection() as con:
-            con.cursor().execute(f"truncate table {target_table}")
+            con.cursor().execute(create_table_statement)
 
             for i in range(0, len(rows), 16300):
                 con.cursor().executemany(query, rows[i : i + 16300])
@@ -110,7 +133,7 @@ def airflow_logs():
 
     max_date = get_min_date()
     logs = get_logs(max_date)
-    load_snowflake(logs) >> BashOperator(
+    load_snowflake(logs) >> CustomBashOperator(
         task_id="dbt_objs",
         bash_command=f"dbt --use-experimental-parser --no-write-json build -s tag:airflow {DBT_CONFIG}",
     )
