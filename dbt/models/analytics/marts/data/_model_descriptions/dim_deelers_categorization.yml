@@ -45,7 +45,7 @@ models:
 
       - name: status
         description: |
-          {{ doc('stg_deel_public__hris_employments__hiring_status') }}
+          {{ doc('dim_deel_employees_hris__status') }}
 
       - name: is_worker_active
         description: |
@@ -94,3 +94,27 @@ models:
       - name: is_on_pto_now
         description: |
           {{ doc('dim_deelers_categorization__is_on_pto_now') }}
+
+      - name: finance_department
+        description: |
+          {{ doc('dim_deel_employees_hris__finance_department') }}
+
+      - name: department_tier_2
+        description: |
+          {{ doc('dim_deel_employees_hris__department_tier_2') }}
+
+      - name: department_tier_3
+        description: |
+          {{ doc('dim_deel_employees_hris__department_tier_3') }}
+
+      - name: department_tier_4
+        description: |
+          {{ doc('dim_deel_employees_hris__department_tier_4') }}
+
+      - name: department_tier_5
+        description: |
+          {{ doc('dim_deel_employees_hris__department_tier_5') }}
+
+      - name: department_tier_6
+        description: |
+          {{ doc('dim_deel_employees_hris__department_tier_6') }}

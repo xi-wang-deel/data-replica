@@ -126,6 +126,11 @@ explore: fact_look_components {
   }
 }
 
+explore: dim_deelers_categorization{
+  label: "Deelers Public Information"
+  description: "This model is used to share internal Deel workers' public information, like their department, manager name, job title, among others"
+  view_label: "Deelers Categorization"
+}
 
 ####### BASE JOIN to add documentation to all Looker Explores #############
 
