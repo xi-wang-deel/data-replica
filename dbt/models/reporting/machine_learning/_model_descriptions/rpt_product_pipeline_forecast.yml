@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: product_pipeline_forecast
+  - name: rpt_product_pipeline_forecast
     config:
       group: data_science
     description: |
@@ -70,10 +70,10 @@ models:
           {{ doc("stg_salesforce_deel_opportunity_line_items__order_form_year") }}
       - name: coalesced_line_item_quantity
         description: |
-          {{ doc("product_pipeline_forecast__coalesced_line_item_quantity") }}
+          {{ doc("rpt_product_pipeline_forecast__coalesced_line_item_quantity") }}
       - name: median_net_price
         description: |
-          {{ doc("product_pipeline_forecast__median_net_price") }}
+          {{ doc("rpt_product_pipeline_forecast__median_net_price") }}
       - name: success_plan_name
         description: |
           {{ doc("stg_gainsight_deel__success_plan__success_plan_name") }}
@@ -100,7 +100,7 @@ models:
           {{ doc("stg_gainsight_deel__success_plan__actual_go_live_date") }}
       - name: employees_onboarded
         description: |
-          {{ doc("product_pipeline_forecast__employees_onboarded") }}
+          {{ doc("rpt_product_pipeline_forecast__employees_onboarded") }}
       - name: has_embedded_payroll_enabled
       - name: is_soft_gp_enabled
       - name: is_pay_group
@@ -109,55 +109,55 @@ models:
           {{ doc("fact_payroll_cycles__experience_type") }}
       - name: num_active_contracts
         description: |
-          {{ doc("product_pipeline_forecast__num_active_contracts") }}
+          {{ doc("rpt_product_pipeline_forecast__num_active_contracts") }}
       - name: num_active_contracts_parallel
         description: |
-          {{ doc("product_pipeline_forecast__num_active_contracts_parallel") }}
+          {{ doc("rpt_product_pipeline_forecast__num_active_contracts_parallel") }}
       - name: pipeline_class
         description: |
-          {{ doc("product_pipeline_forecast__pipeline_class") }}
+          {{ doc("rpt_product_pipeline_forecast__pipeline_class") }}
       - name: is_stale_opportunity
         description: |
-          {{ doc("product_pipeline_forecast__is_stale_opportunity") }}
+          {{ doc("rpt_product_pipeline_forecast__is_stale_opportunity") }}
       - name: naive_start_date
         description: |
-          {{ doc("product_pipeline_forecast__naive_start_date") }}
+          {{ doc("rpt_product_pipeline_forecast__naive_start_date") }}
       - name: estimated_start_date
         description: |
-          {{ doc("product_pipeline_forecast__estimated_start_date") }}
+          {{ doc("rpt_product_pipeline_forecast__estimated_start_date") }}
       - name: later_naive_or_estimated_start_date
         description: |
-          {{ doc("product_pipeline_forecast__later_naive_or_estimated_start_date") }}
+          {{ doc("rpt_product_pipeline_forecast__later_naive_or_estimated_start_date") }}
       - name: is_unrealistic_later_start_date
         description: |
-          {{ doc("product_pipeline_forecast__is_unrealistic_later_start_date") }}
+          {{ doc("rpt_product_pipeline_forecast__is_unrealistic_later_start_date") }}
       - name: adjusted_estimated_start_date
         description: |
-          {{ doc("product_pipeline_forecast__adjusted_estimated_start_date") }}
+          {{ doc("rpt_product_pipeline_forecast__adjusted_estimated_start_date") }}
       - name: num_days_estimated_to_onboarding
         description: |
-          {{ doc("product_pipeline_forecast__num_days_estimated_to_onboarding") }}
+          {{ doc("rpt_product_pipeline_forecast__num_days_estimated_to_onboarding") }}
       - name: num_days_estimated_in_stage
         description: |
-          {{ doc("product_pipeline_forecast__num_days_estimated_in_stage") }}
+          {{ doc("rpt_product_pipeline_forecast__num_days_estimated_in_stage") }}
       - name: coalesced_go_live_date
         description: |
-          {{ doc("product_pipeline_forecast__coalesced_go_live_date") }}
+          {{ doc("rpt_product_pipeline_forecast__coalesced_go_live_date") }}
       - name: quantity_sales
         description: |
-          {{ doc("product_pipeline_forecast__quantity_sales") }}
+          {{ doc("rpt_product_pipeline_forecast__quantity_sales") }}
       - name: quantity_onboarding
         description: |
-          {{ doc("product_pipeline_forecast__quantity_onboarding") }}
+          {{ doc("rpt_product_pipeline_forecast__quantity_onboarding") }}
       - name: adjusted_quantity_sales
         description: |
-          {{ doc("product_pipeline_forecast__adjusted_quantity_sales") }}
+          {{ doc("rpt_product_pipeline_forecast__adjusted_quantity_sales") }}
       - name: mrr_sales
         description: |
-          {{ doc("product_pipeline_forecast__mrr_sales") }}
+          {{ doc("rpt_product_pipeline_forecast__mrr_sales") }}
       - name: mrr_onboarding
         description: |
-          {{ doc("product_pipeline_forecast__mrr_onboarding") }}
+          {{ doc("rpt_product_pipeline_forecast__mrr_onboarding") }}
       - name: mrr_total
         description: |
-          {{ doc("product_pipeline_forecast__mrr_total") }}
+          {{ doc("rpt_product_pipeline_forecast__mrr_total") }}

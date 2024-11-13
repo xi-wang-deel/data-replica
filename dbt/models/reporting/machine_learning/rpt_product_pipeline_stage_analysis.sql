@@ -1,4 +1,4 @@
--- product_pipeline_stage_analysis.sql
+-- rpt_product_pipeline_stage_analysis.sql
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),

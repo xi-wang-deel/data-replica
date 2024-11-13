@@ -1,4 +1,4 @@
--- product_pipeline_forecast.sql
+-- rpt_product_pipeline_forecast.sql
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
@@ -264,7 +264,7 @@ soli_with_estimates as (
     from
         salesforce_opportunity_line_items as soli
         -- TODO: readd this for new logic
-        -- left join {{ ref('product_pipeline_stage_analysis') }} as ppsa
+        -- left join {{ ref('rpt_product_pipeline_stage_analysis') }} as ppsa
         --     on
         --         ppsa.product_code like '%' + soli.product_code_list + '%'
         --         and soli.opportunity_type = ppsa.opportunity_type

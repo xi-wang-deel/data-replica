@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: product_pipeline_stage_analysis
+  - name: rpt_product_pipeline_stage_analysis
     config:
       group: data_science
     description: |
@@ -12,7 +12,7 @@ models:
       - name: pre_qualification_closed_won_ratio
       - name: sales_qualified_closed_won_ratio
         description: |
-          {{ doc("product_pipeline_stage_analysis__sales_qualified_closed_won_ratio") }}
+          {{ doc("rpt_product_pipeline_stage_analysis__sales_qualified_closed_won_ratio") }}
       - name: evaluation_closed_won_ratio
       - name: proposal_negotiation_closed_won_ratio
       - name: mutual_agreement_closed_won_ratio
@@ -40,4 +40,4 @@ models:
           {{ doc("stg_salesforce_deel_opportunities__opportunity_type") }}
       - name: total_opportunities
         description: |
-          {{ doc("product_pipeline_stage_analysis__total_opportunities") }}
+          {{ doc("rpt_product_pipeline_stage_analysis__total_opportunities") }}
