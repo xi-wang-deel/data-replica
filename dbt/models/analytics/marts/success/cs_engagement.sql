@@ -109,6 +109,8 @@ final as (
         de.is_active_in_month,
         tb.organization_id is not null as was_active_end_last_quarter,
         de.is_active_in_month and coalesce(lower(de.csm_client_segment_at_date), '') not like '%scale%' as is_included_in_portfolio,
+        tb.organization_id is not null
+        and coalesce(lower(tb.csm_client_segment_end_last_quarter), '') not like '%scale%' as was_included_in_portfolio_end_last_quarter,
 
         -- Dates
         de.reporting_date,

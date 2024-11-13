@@ -31,3 +31,7 @@ Boolean that flags if Organization was considered Active in the last day of the 
 {% docs cs_engagement__is_included_in_portfolio %}
 Boolean that flags whether or not the organization should be included in portfolio reports (organization must be active in the reporting month and not belong to the 'Pooled Scale' segment).
 {% enddocs %}
+
+{% docs cs_engagement__was_included_in_portfolio_end_last_quarter %}
+Boolean that flags whether or not the organization should have been included in portfolio reports at the end of the previous quarter (organization must have been active in the reporting month and not having belonged to the 'Pooled Scale' segment).
+{% enddocs %}

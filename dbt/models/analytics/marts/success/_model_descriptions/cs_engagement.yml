@@ -141,6 +141,10 @@ models:
         description: |
           {{ doc("cs_engagement__is_included_in_portfolio") }}
 
+      - name: was_included_in_portfolio_end_last_quarter
+        description: |
+          {{ doc("cs_engagement__was_included_in_portfolio_end_last_quarter") }}
+
       - name: engagement_strength
         description: |
           {{ doc("cs_engagement__engagement_strength") }}
