@@ -528,6 +528,12 @@ with a single user_id. This id is only used in the back-end of the app"
     description: "Shows true if the given contract was initiated using the contract transition feature."
   }
 
+  dimension: is_initiating_contract_of_transition_flow {
+    group_label: "Contract Core Info"
+    type: yesno
+    sql: ${TABLE}.is_initiating_contract_of_transition_flow ;;
+    description: "Shows true if the given contract was the old contract initiating a transition to different contract type using the contract transition feature."
+  }
 
   dimension_group: created_at {
     group_label: "Contract Main Milestones"
