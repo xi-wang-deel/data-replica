@@ -83,7 +83,7 @@ user email address (not being used anymore)
 {% enddocs %}
 
 {% docs stg_deel_public__profile__profile_type %}
-
+The type of profile, e.g. client, contractor, direct_employee etc.
 {% enddocs %}
 
 {% docs stg_deel_public__profile__pic_url %}

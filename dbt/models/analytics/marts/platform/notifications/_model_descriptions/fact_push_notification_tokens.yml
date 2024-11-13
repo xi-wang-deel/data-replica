@@ -1,0 +1,84 @@
+version: 2
+
+models:
+  - name: fact_push_notification_tokens
+    config:
+      group: connectivity
+    description: |
+      This model provides active push notification tokens, capturing each user's opt-in status and method (device or app settings).
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: opt_in_event_id
+        description: |
+          {{ doc("int_push_notification_tokens__opt_in_event_id") }}
+      
+      - name: push_notification_token_id
+        description: |
+          {{ doc("stg_deel_public__push_notification_tokens__push_notification_token_id") }}
+      
+      - name: user_id
+        description: |
+          {{ doc("stg_deel_public__push_notification_tokens__user_id") }}
+
+      - name: device_id
+        description: |
+          {{ doc("stg_deel_public__push_notification_tokens__device_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_public__notification_preferences__profile_id") }}
+
+      - name: notification_preference_id
+        description: |
+          {{ doc("stg_deel_public__notification_preferences__notification_preference_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__notification_preferences__organization_id") }}
+
+      - name: team_id
+        description: |
+          {{ doc("stg_deel_public__notification_preferences__team_id") }}
+
+      - name: profile_type
+        description: |
+          {{ doc("stg_deel_public__profile__profile_type") }}
+
+      - name: is_push_notification_enabled
+        description: |
+          {{ doc("int_push_notification_tokens__is_push_notification_enabled") }}
+
+      - name: opt_in_method
+        description: |
+          {{ doc("int_push_notification_tokens__opt_in_method") }}
+
+      - name: notification_format
+        description: |
+          {{ doc("stg_deel_public__notification_preferences__notification_format") }}
+
+      - name: token_expiration_date
+        description: |
+          {{ doc("stg_deel_public__push_notification_tokens__token_expiration_date") }}
+
+      - name: token_created_at
+        description: |
+          {{ doc("stg_deel_public__push_notification_tokens__token_created_at") }}
+
+      - name: token_updated_at
+        description: |
+          {{ doc("stg_deel_public__push_notification_tokens__token_updated_at") }}
+
+      - name: preference_created_at
+        description: |
+          {{ doc("stg_deel_public__notification_preferences__preference_created_at") }}
+
+      - name: preference_updated_at
+        description: |
+          {{ doc("stg_deel_public__notification_preferences__preference_updated_at") }}

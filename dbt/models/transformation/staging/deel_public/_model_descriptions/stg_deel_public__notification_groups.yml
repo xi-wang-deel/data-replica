@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: stg_deel_public__notification_groups
+    config:
+      group: connectivity
+    description: |
+      This model stores notification groups, with one row per group.
+      Groups are notification categories, e.g. payment reminders, payment approvals, or contract updates.
+
+    columns:
+      - name: notification_group_id
+        description: |
+          {{ doc("stg_deel_public__notification_preferences__notification_group_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: notification_group_title
+        description: |
+          {{ doc("stg_deel_public__notification_groups__notification_group_title") }}
+
+      - name: notification_group_description
+        description: |
+          {{ doc("stg_deel_public__notification_groups__notification_group_description") }}
+
+      - name: default_notification_format
+        description: |
+          {{ doc("stg_deel_public__notification_groups__default_notification_format") }}
+
+      - name: is_hidden
+        description: |
+          {{ doc("stg_deel_public__notification_groups__is_hidden") }}
+
+      - name: is_daily_digest_disabled
+        description: |
+          {{ doc("stg_deel_public__notification_groups__is_daily_digest_disabled") }}
+
+      - name: notification_group_created_at
+        description: |
+          {{ doc("common_fields__created_at") }}
+
+      - name: notification_group_updated_at
+        description: |
+          {{ doc("common_fields__updated_at") }}
+
+      - name: fivetran_synced_at
+        description: |
+          {{ doc("common_fields__fivetran_synced_at") }}

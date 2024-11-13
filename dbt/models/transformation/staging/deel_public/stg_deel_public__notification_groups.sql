@@ -1,0 +1,40 @@
+-- stg_deel_public__notification_groups.sql
+
+{{
+  config(
+    materialized = 'view',
+    schema = 'deel_public',
+    tags = ['hourly']
+  )
+}}
+
+with final as (
+
+    select
+        -- IDs
+        id as notification_group_id,
+
+        -- Strings
+        title as notification_group_title,
+        nullif(description, '') as notification_group_description,
+        lower(default_notification_format) as default_notification_format,
+        permission,
+
+        -- Booleans
+        hidden as is_hidden,
+        is_daily_digest_disabled,
+
+        -- Timestamps
+        createdat as notification_group_created_at,
+        updatedat as notification_group_updated_at,
+        _fivetran_synced as fivetran_synced_at
+
+    from {{ source('deel_public', 'notification_groups') }}
+    where
+        _fivetran_deleted = false
+        and deletedat is null
+
+)
+
+select *
+from final

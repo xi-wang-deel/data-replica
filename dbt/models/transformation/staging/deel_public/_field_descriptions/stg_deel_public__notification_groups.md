@@ -1,0 +1,21 @@
+# stg_deel_public__notification_groups
+
+{% docs stg_deel_public__notification_groups__notification_group_title %}
+Title of the notification group.
+{% enddocs %}
+
+{% docs stg_deel_public__notification_groups__notification_group_description %}
+Description of the notification group.
+{% enddocs %}
+
+{% docs stg_deel_public__notification_groups__default_notification_format %}
+Default notification format, can be `consolidated` or `instant`.
+{% enddocs %}
+
+{% docs stg_deel_public__notification_groups__is_hidden %}
+Indicates if the notification group is hidden.
+{% enddocs %}
+
+{% docs stg_deel_public__notification_groups__is_daily_digest_disabled %}
+Indicates if the daily digest is disabled.
+{% enddocs %}

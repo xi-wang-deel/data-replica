@@ -42,8 +42,8 @@ def parse_ci_impact_analysis_config():
         dependencies = [dep.split(".")[-1] for dep in node.get("depends_on", {}).get("nodes", [])]
 
         # Check if the model or any of its dependencies are in changed files
-        model_in_changed_files = any(model_name in file for file in changed_files)
-        dependency_in_changed_files = any(dep in file for dep in dependencies for file in changed_files)
+        model_in_changed_files = any(model_name in file for file in changed_sql_files)
+        dependency_in_changed_files = any(dep in file for dep in dependencies for file in changed_sql_files)
 
         if (model_in_changed_files or dependency_in_changed_files) and model_name not in processed_models:
             # Mark the model as processed
