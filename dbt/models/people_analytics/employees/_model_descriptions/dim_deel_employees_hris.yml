@@ -185,7 +185,7 @@ models:
           
       - name: status
         description: |
-          {{ doc('stg_deel_public__hris_employments__hiring_status') }}
+          {{ doc('dim_deel_employees_hris__status') }}
           
       - name: is_contract_active_now
         description: |

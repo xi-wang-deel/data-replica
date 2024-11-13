@@ -520,6 +520,14 @@ Boolean to indicate if some worker is a new hire, that is, if the worker has a c
 The detailed status of a worker. Some examples are: offboarding, pending_invite, onboarding_at_risk
 {% enddocs %}
 
+{% docs dim_deel_employees_hris__status %}
+The simplified status of a worker. It comprises only the following statuses: Active, terminated and onboarding
+{% enddocs %}
+
 {% docs dim_deel_employees_hris__custom_termination_reason %}
 A field where the customer can write with they own words what was the reason for termination
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__department_top_level %}
+The top level department in the department hierarchy. Some examples are: R&D, S&M, G&A
 {% enddocs %}

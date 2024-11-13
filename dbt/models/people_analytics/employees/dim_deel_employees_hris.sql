@@ -236,6 +236,7 @@ variable_compensation_base as ( -- CTE to build variable compensation base for D
     select
         coalesce(hp1.hris_profile_id, hp2.hris_profile_id) as hris_profile_id,
         coalesce(c1.contract_oid, c2.contract_oid) as contract_oid,
+        vcws.work_statement_id,
         case when cvc.title = 'Commison' then 'Commission' else cvc.title end as title,
         cvc.type,
         cvc.frequency,
@@ -267,6 +268,7 @@ variable_compensation_base as ( -- CTE to build variable compensation base for D
     select
         c.hris_profile_id,
         c.contract_oid,
+        null as work_statement_id,
         vc.title,
         vc.type,
         vc.timeline as frequency,
@@ -288,12 +290,13 @@ bonuses as ( -- CTE to extract out just Bonuses from variable compensation base 
     select
         vcb.hris_profile_id,
         vcb.contract_oid,
+        vcb.work_statement_id,
         vcb.frequency,
         vcb.status,
         vcb.type,
         vcb.compensation_amount as target_bonus_amount,
         case
-            when vcb.frequency = 'QUARTERLY' then vcb.compensation_amount * 4
+            when lower(vcb.frequency) = 'quarterly' then vcb.compensation_amount * 4
             else vcb.compensation_amount
         end as target_bonus_annual_amount,
         vcb.currency,
@@ -303,14 +306,15 @@ bonuses as ( -- CTE to extract out just Bonuses from variable compensation base 
     from variable_compensation_base as vcb
         left join {{ ref('int_forex') }} as fx_t
             on vcb.currency = fx_t.to_currency and current_date() = fx_t.conversion_date
-    where vcb.title = 'Bonus' and fx_t.from_currency = 'USD'
-    qualify row_number() over (partition by vcb.contract_oid order by vcb.effective_date desc, vcb.updated_at desc) = 1
+    where lower(vcb.title) = 'bonus' and lower(fx_t.from_currency) = 'usd'
+    qualify row_number() over (partition by vcb.contract_oid, vcb.work_statement_id order by vcb.effective_date desc, vcb.updated_at desc) = 1
 ),
 
 commission as ( -- CTE to extract out just Commissions from variable compensation base and apply transformations
     select
         vcb.hris_profile_id,
         vcb.contract_oid,
+        vcb.work_statement_id,
         vcb.frequency,
         vcb.status,
         vcb.type,
@@ -322,8 +326,8 @@ commission as ( -- CTE to extract out just Commissions from variable compensatio
     from variable_compensation_base as vcb
         left join {{ ref('int_forex') }} as fx_t
             on vcb.currency = fx_t.to_currency and current_date() = fx_t.conversion_date
-    where (lower(vcb.title) = 'commission' or lower(vcb.title) = 'commissions') and fx_t.from_currency = 'USD'
-    qualify row_number() over (partition by vcb.contract_oid order by vcb.effective_date desc, vcb.updated_at desc) = 1
+    where (lower(vcb.title) = 'commission' or lower(vcb.title) = 'commissions') and lower(fx_t.from_currency) = 'usd'
+    qualify row_number() over (partition by vcb.contract_oid, vcb.work_statement_id order by vcb.effective_date desc, vcb.updated_at desc) = 1
 ),
 
 direct_report_count as ( -- Counts the number of direct reports per Manager
@@ -665,9 +669,9 @@ final as (
         commission.frequency as commission_frequency,
         commission.target_commission_amount as on_target_commission,
         commission.target_commission_amount_estimated_usd,
-        -- round(div0(commission.target_commission_amount, base_annual_compensation), 2) as commission_pct_base_pay, --will be refactored to take into consideration different currencies
-        -- round(div0(commission.target_commission_amount, (base_annual_compensation + commission.target_commission_amount)), 2) as commission_pct_ote, --will be refactored to take into consideration different currencies
-        -- coalesce(commission.target_commission_amount,0) + coalesce(base_annual_compensation,0) + coalesce(bonus.target_bonus_annual_amount,0) as total_cash_compensation, --will be refactored to take into consideration different currencies
+        -- round(div0(commission.target_commission_amount, et.annualized_compensation_estimated), 2) as commission_pct_base_pay, 
+        -- round(div0(commission.target_commission_amount, (et.annualized_compensation_estimated + commission.target_commission_amount)), 2) as commission_pct_ote, 
+        -- coalesce(commission.target_commission_amount,0) + coalesce(et.annualized_compensation_estimated,0) + coalesce(bonus.target_bonus_annual_amount,0) as total_cash_compensation, 
         null as offer_accepted_date,
         he.start_date,
         he.contract_start_date,
@@ -856,10 +860,6 @@ final as (
             on he.hris_profile_id = org.hris_profile_id
         left join custom_fields as cf
             on he.hris_profile_id = cf.hris_profile_id
-        left join bonuses as bonus
-            on he.contract_oid = bonus.contract_oid
-        left join commission
-            on he.contract_oid = commission.contract_oid
         left join direct_report_count as drc
             on he.hris_profile_id = drc.manager_hris_profile_id
         left join daily_pto_logs
@@ -867,7 +867,7 @@ final as (
         left join countries as coc
             on he.contract_country = coc.country_code
         left join {{ ref('dim_department_lookup') }} as ddl
-            on org.org_department = ddl.department_hr
+            on lower(org.org_department) = lower(ddl.department_hr)
         left join salesforce as sf
             on he.work_email = sf.email
         left join managers_multilayers as mm
@@ -886,7 +886,14 @@ final as (
             on he.contract_oid = iw.contract_oid
         left join slack_data as sd
             on he.work_email = sd.work_email
-
+        left join bonuses as bonus
+            on
+                (concat(et.work_statement_id, bonus.work_statement_id) is not null and et.work_statement_id = bonus.work_statement_id)
+                or (concat(et.work_statement_id, bonus.work_statement_id) is null and he.contract_oid = bonus.contract_oid)
+        left join commission
+            on
+                (concat(et.work_statement_id, commission.work_statement_id) is not null and et.work_statement_id = commission.work_statement_id)
+                or (concat(et.work_statement_id, commission.work_statement_id) is null and he.contract_oid = commission.contract_oid)
     where
         he.contract_status not in ('cancelled', 'rejected')
         and coalesce(ht.custom_termination_reason, '') != 'accepted not started (ans)'
