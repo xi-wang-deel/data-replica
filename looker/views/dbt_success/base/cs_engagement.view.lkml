@@ -245,6 +245,13 @@ view: cs_engagement {
     description: "Boolean that flags whether or not the organization should be included in portfolio reports (organization must be active in the reporting month and not belong to the 'Pooled Scale' segment)."
   }
 
+  dimension: was_included_in_portfolio_end_last_quarter {
+    type: yesno
+    hidden: yes
+    sql: ${TABLE}.was_included_in_portfolio_end_last_quarter ;;
+    description: "Boolean that flags whether or not the organization should have been included in portfolio reports at the end of the previous quarter (organization must have been active in the reporting month and not having belonged to the 'Pooled Scale' segment)."
+  }
+
   dimension: reporting_date {
     type: date
     allow_fill: no
