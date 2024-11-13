@@ -26,7 +26,7 @@ def get_task_instances_from_airflow(date_from: datetime) -> list[TaskInstance]:
         return task_instance_query.all()
 
 
-def get_xcoms_from_airflow(date_from: datetime) -> list[XCom]:
+def get_xcoms_from_airflow(date_from: datetime, expected_xcom_key: str) -> list[XCom]:
     """
         A function that returns Airflow XComs
         based on the reference date.
@@ -42,7 +42,7 @@ def get_xcoms_from_airflow(date_from: datetime) -> list[XCom]:
         xcom_query = (
             airflow_db_session
             .query(XCom)
-            .filter(XCom.execution_date > date_from)
+            .filter(XCom.execution_date > date_from, XCom.key == expected_xcom_key)
         )
 
         return xcom_query.all()

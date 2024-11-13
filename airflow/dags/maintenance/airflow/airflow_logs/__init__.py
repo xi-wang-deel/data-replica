@@ -70,11 +70,14 @@ def airflow_logs():
             date_from=min_date
         )
 
+        logging.info("Processing {} task instances".format(len(task_instances)))
+
         xcoms: list[XCom] = get_xcoms_from_airflow(
-            date_from=min_date
+            date_from=min_date,
+            expected_xcom_key="dbt_invocation_id"
         )
 
-        logging.info("Processing {} records".format(len(task_instances)))
+        logging.info("Processing {} xcoms".format(len(xcoms)))
 
         records = [
             {
