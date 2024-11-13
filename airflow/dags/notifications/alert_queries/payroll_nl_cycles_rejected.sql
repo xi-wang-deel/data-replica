@@ -1,16 +1,17 @@
 with payroll_rejected_events as (
     select
         e.payroll_event_id,
+        concat('https://admin.deel.network/payroll/',lower(pc.experience_type),'/cycles/',pc.payroll_event_id) as cycle_link,
         pc.payroll_legal_entity_country_code,
         pc.payroll_legal_entity_id,
         pc.cycle_start_date,
         pc.cycle_end_date,
         e.version,
         e.status,
-        e.rejected_by,
+        e.rejected_by as rejected_by_user_id,
         e.rejected_at,
         e.rejection_reason,
-        p.name,
+        p.name as rejected_by_name,
         p.email,
         ide.job_title,
         coalesce(p.email ilike '%deel.com%', false) as was_rejected_by_deel

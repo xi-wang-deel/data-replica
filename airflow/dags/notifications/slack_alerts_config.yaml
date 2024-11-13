@@ -633,7 +633,7 @@
 - name: payroll_nl_cycles_rejected
   owner: payroll
   type: send_query_results
-  schedule_interval: '@hourly'
+  schedule_interval: '@daily'
   channel: C080KGT9SLB
   message: |
     :bell: Here are today’s NL payroll cycle rejections:
