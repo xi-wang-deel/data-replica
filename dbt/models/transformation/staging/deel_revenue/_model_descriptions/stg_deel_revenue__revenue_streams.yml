@@ -50,7 +50,7 @@ models:
           {{ doc("stg_deel_revenue__business_unit") }}
         data_tests:
           - accepted_values:
-              values: ['Financial Services','Contractor','Incubation','EOR','HRIS','Mobility','PEO','Deel IT','Payroll', null]
+              values: ['financial_services','contractor','incubation','eor','hris','mobility','peo','deel_it','payroll', 'no_business_unit_attributed']
 
       - name: new_revenue_type
         description: |
@@ -75,6 +75,10 @@ models:
       - name: is_arr
         description: |
           {{ doc("stg_deel_revenue__is_arr") }}
+
+      - name: is_recurring
+        description: |
+          {{ doc("stg_deel_revenue__is_recurring") }}
 
       - name: valid_from
         description: |

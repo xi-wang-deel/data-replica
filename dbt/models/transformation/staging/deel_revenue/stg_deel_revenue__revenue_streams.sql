@@ -17,7 +17,7 @@ with final as (
         revenue_category,
         bod_revenue_category,
         revenue_type,
-        business_unit,
+        coalesce(business_unit, 'no_business_unit_attributed') as business_unit,
         primary_product_code,
         new_revenue_type,
         new_revenue_stream,
@@ -33,6 +33,7 @@ with final as (
         is_mrr,
         is_arr,
         is_manual,
+        is_recurring,
 
         -- Dates
         valid_from,

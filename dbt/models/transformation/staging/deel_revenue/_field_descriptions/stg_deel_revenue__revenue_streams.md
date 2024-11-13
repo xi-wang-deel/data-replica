@@ -49,6 +49,11 @@ Start date of this revenue stream
 End date of when this revenue stream was/will be deactivated. 
 {% enddocs %}
 
+
+{% docs stg_deel_revenue__is_recurring %}
+Boolean field identifying the recurring revenues to be used on ARR calculation  
+{% enddocs %}
+
 {% docs stg_deel_revenue__business_unit %}
 Main aggregation of revenue stream based on the business unit. It can be allocated in:
 - EOR
