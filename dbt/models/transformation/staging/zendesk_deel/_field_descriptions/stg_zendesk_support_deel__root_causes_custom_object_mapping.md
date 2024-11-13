@@ -1,45 +1,57 @@
 # stg_zendesk_support_deel__root_causes_custom_object_mapping
 
 {% docs stg_zendesk_support_deel__root_causes_id %}
-Primary Key Automatically assigned when the root cause is created
+Unique identifier for each root cause entry. This ID is automatically generated and is used as the primary key for identifying root cause records.
 {% enddocs %}
 
 {% docs stg_zendesk_support_deel__root_causes_raw_name %}
-Raw name of the root cause. This value represents the unprocessed name.
+The raw name of the root cause as it appears in the source system. It may be unformatted or contain initial identifiers from the system.
 {% enddocs %}
 
 {% docs stg_zendesk_support_deel__root_causes_display_name %}
-Display name of the root cause. This value is used for visual display purposes.
+The display name of the root cause, formatted and user-friendly for reporting and analysis.
 {% enddocs %}
 
-{% docs stg_zendesk_support_deel__field_name %}
-Name of the field associated with the root cause. Represents the variable used for categorization or grouping.
+{% docs stg_zendesk_support_deel__product_team %}
+Name of the product team responsible for addressing the root cause. This field identifies the team overseeing the relevant product.
 {% enddocs %}
 
-{% docs stg_zendesk_support_deel__field_value %}
-Value corresponding to the field name. Represents the actual content or categorization of the root cause.
+{% docs stg_zendesk_support_deel__pod %}
+The specific pod or group within the product team that is responsible for managing this root cause. Helps in identifying the sub-team involved.
 {% enddocs %}
 
-{% docs stg_zendesk_support_deel__numeric_dimension %}
-Description for any numeric dimension, if applicable. You can add more specifics based on your data model.
+{% docs stg_zendesk_support_deel__description %}
+A description of the root cause, providing context, purpose, and any relevant background information.
 {% enddocs %}
 
-{% docs stg_zendesk_support_deel__boolean_dimension %}
-Description for any boolean dimension, if applicable. You can add more specifics based on your data model.
+{% docs stg_zendesk_support_deel__domain %}
+Specifies the domain or area associated with the root cause, which helps categorize it by subject area or product scope.
 {% enddocs %}
 
-{% docs stg_zendesk_support_deel__date_dimension %}
-Description for any date dimension, if applicable. You can add more specifics based on your data model.
+{% docs stg_zendesk_support_deel__product_vertical %}
+Indicates the product vertical to which the root cause belongs, specifying which line of products it affects.
 {% enddocs %}
 
-{% docs stg_zendesk_support_deel__rcm_created_at %}
-Timestamp when the root cause model (rcm) was created. Automatically assigned during the creation process.
+{% docs stg_zendesk_support_deel__contract_type %}
+The type of contract associated with the root cause, such as full-time, part-time, or contractor. Useful for understanding contractual obligations.
 {% enddocs %}
 
-{% docs stg_zendesk_support_deel__rcm_updated_at %}
-Timestamp when the root cause model (rcm) was last updated. Reflects the last modification time.
+{% docs stg_zendesk_support_deel__product_feature_list %}
+A list of product features related to this root cause. Helps in tracking which features are implicated in the root cause analysis.
 {% enddocs %}
 
-{% docs stg_zendesk_support_deel__rcm_root_cause_json %}
-JSON structure representing additional information about the root cause. Can contain nested arrays or objects for complex data.
+{% docs stg_zendesk_support_deel__relevant_ops_team %}
+The operations team relevant to this root cause, responsible for operational tasks related to the issue.
+{% enddocs %}
+
+{% docs stg_zendesk_support_deel__created_at %}
+Timestamp indicating when the root cause record was created. Automatically assigned upon record creation.
+{% enddocs %}
+
+{% docs stg_zendesk_support_deel__updated_at %}
+Timestamp indicating the last time the root cause record was updated. Useful for tracking modifications.
+{% enddocs %}
+
+{% docs stg_zendesk_support_deel__root_cause_json %}
+JSON representation of the root cause record's custom fields. Contains additional structured data related to the root cause.
 {% enddocs %}

@@ -6,6 +6,21 @@
     tags = ['zendesk_support']
 ) }}
 
+/*
+Below are the list of attributes for Root Causes.
+ */
+{% set automation_rc_list =
+    (
+    'product_team',
+    'pod',
+    'description',
+    'domain',
+    'product_vertical',
+    'contract_type',
+    'product_feature_list',
+    'relevant_ops_team')
+%}
+
 with root_causes_object as ( -- CTE to get all json pair key values
     select
         t.id as root_cause_id,
@@ -22,6 +37,7 @@ with root_causes_object as ( -- CTE to get all json pair key values
             input =>
             parse_json(replace(nullif(t.custom_object_fields, 'None'), 'None', 'null'))
         ) as f
+    qualify row_number() over (partition by t.external_id, field_name order by t._audit_created_date desc) = 1
 ),
 
 root_causes_mapping as ( -- CTE to group all pair key values by root cause
@@ -32,11 +48,9 @@ root_causes_mapping as ( -- CTE to group all pair key values by root cause
         root_cause_json,
         created_at,
         updated_at,
-        max(case when field_name = 'product_team' then field_value end) as product_team,
-        max(case when field_name = 'pod' then field_value end) as pod,
-        max(case when field_name = 'description' then field_value end) as description,
-        max(case when field_name = 'domain' then field_value end) as domain,
-        max(case when field_name = 'product_vertical' then field_value end) as product_vertical
+    {% for field in automation_rc_list %}
+        max(case when field_name = '{{ field }}' then field_value end) as {{ field }}{% if not loop.last %},{% endif %}
+    {% endfor %}
     from
         root_causes_object
     group by all
@@ -56,6 +70,9 @@ final as (
         rcm.description,
         rcm.domain,
         rcm.product_vertical,
+        rcm.contract_type,
+        rcm.product_feature_list,
+        rcm.relevant_ops_team,
 
         -- Numerics
 
