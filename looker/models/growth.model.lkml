@@ -20,7 +20,7 @@ include: "../views/dbt_sales/dim_partnerships_manager.view.lkml"
 ################
 
 explore: attribution {
-join: dim_country {
+  join: dim_country {
     view_label: "Prospect Geo"
     type: left_outer
     relationship: many_to_one
@@ -161,7 +161,7 @@ explore: inbound_leads {
     type: left_outer
     relationship: one_to_one
     sql_on: ${inbound_leads.email} = ${aug2022_signup_test_users.email}
-     and ${aug2022_signup_test_users.source} = 'website-self-signup';;
+      and ${aug2022_signup_test_users.source} = 'website-self-signup';;
   }
 }
 
@@ -200,7 +200,7 @@ explore: salesforce_opportunities {
     from: salesforce_users_daily
     relationship: many_to_one
     sql_on: ${salesforce_accounts.account_owner_id_account_creation} = ${account_owner_account_creation.user_id}
-            and ${salesforce_accounts.account_created_date} = ${account_owner_account_creation.partition_date} ;;
+      and ${salesforce_accounts.account_created_date} = ${account_owner_account_creation.partition_date} ;;
   }
 
   join: account_onboarding_manager {
@@ -209,7 +209,7 @@ explore: salesforce_opportunities {
     from: salesforce_users_daily
     relationship: many_to_one
     sql_on: ${salesforce_accounts.account_onboarding_manager_id} = ${account_onboarding_manager.user_id}
-            and ${salesforce_accounts.account_created_date} = ${account_onboarding_manager.partition_date} ;;
+      and ${salesforce_accounts.account_created_date} = ${account_onboarding_manager.partition_date} ;;
   }
 
   join: account_peo_onboarding_manager {
@@ -340,7 +340,7 @@ explore: salesforce_opportunities {
 
 explore: horseman_subregion_sqo_targets {
   view_label: "SQO vs Target Performance"
-    join: salesforce_opportunities {
+  join: salesforce_opportunities {
     relationship: one_to_many
     fields: [salesforce_opportunities.num_sales_qualified_opportunities,
       salesforce_opportunities.expected_mrr,
@@ -376,7 +376,7 @@ explore: salesforce_prospects {
     from: salesforce_users_daily
     relationship: many_to_one
     sql_on: ${salesforce_prospects.prospect_owner_id} = ${prospect_owner_current.user_id}
-            and ${salesforce_prospects.prospect_created_date} = ${prospect_owner_current.partition_date};;
+      and ${salesforce_prospects.prospect_created_date} = ${prospect_owner_current.partition_date};;
   }
 
   join: prospect_sdr_owner {
@@ -608,14 +608,14 @@ explore: paid_channels_targets {
 }
 
 explore: paid_search_keywords {
- join: marketing_campaigns {
-  relationship: many_to_one
-  fields: [campaign_name, campaign_group, campaign_audience, campaign_country_code, campaign_details, campaign_region, campaign_tier, campaign_type, geo_info]
-  sql_on: lower(${paid_search_keywords.utm_medium}) = lower(${marketing_campaigns.utm_medium})
+  join: marketing_campaigns {
+    relationship: many_to_one
+    fields: [campaign_name, campaign_group, campaign_audience, campaign_country_code, campaign_details, campaign_region, campaign_tier, campaign_type, geo_info]
+    sql_on: lower(${paid_search_keywords.utm_medium}) = lower(${marketing_campaigns.utm_medium})
           and lower(${paid_search_keywords.utm_source}) = lower(${marketing_campaigns.utm_source})
           and lower(${paid_search_keywords.campaign_id}) = lower(${marketing_campaigns.campaign_join_key});;
-}
-sql_always_where: ${paid_search_keywords.utm_source} in ('bing','google') ;;
+  }
+  sql_always_where: ${paid_search_keywords.utm_source} in ('bing','google') ;;
 }
 
 explore: braze_performance {
@@ -649,7 +649,7 @@ explore: rpt_paid_marketing_abm_performance {
     relationship: many_to_one
     fields: []
     sql_on: ${rpt_d_abm_target_accounts.account_id} = ${salesforce_accounts.account_id} ;;
-}
+  }
   join: salesforce_users {
     view_label: "ABM Performance"
     type: left_outer
@@ -659,5 +659,5 @@ explore: rpt_paid_marketing_abm_performance {
   }
 }
 
-  explore: paid_channels_subregion_sqo_targets {
-  }
+explore: paid_channels_subregion_sqo_targets {
+}

@@ -77,14 +77,14 @@ explore: organization_product_recommendations {
   }
 }
 
-  explore: prospects_product_recommendations {
-    view_label: "» Prospects Product Recommendations"
+explore: prospects_product_recommendations {
+  view_label: "» Prospects Product Recommendations"
 
-    join: dim_country {
-      from: dim_country
-      view_label: "Org Country"
-      type: left_outer
-      relationship: many_to_one
-      sql_on: ${dim_country.alpha_2} = ${prospects_product_recommendations.country_code} ;;
-    }
+  join: dim_country {
+    from: dim_country
+    view_label: "Org Country"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_country.alpha_2} = ${prospects_product_recommendations.country_code} ;;
+  }
 }

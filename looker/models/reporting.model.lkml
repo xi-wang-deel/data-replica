@@ -8,6 +8,8 @@ include: "../views/reporting/rpt_high_salary_contracts.view.lkml"
 include: "../views/reporting/rpt_large_adhoc_payments.view.lkml"
 include: "../views/reporting/rpt_avg_us_salaries_by_state.view.lkml"
 include: "../views/reporting/rpt_deel_user_conversations.view.lkml"
+include: "../views/reporting/rpt_product_pipeline_forecast.view.lkml"
+include: "../views/reporting/rpt_product_pipeline_stage_analysis.view.lkml"
 
 # Specific other schemas includes, order alphabetically
 
@@ -72,4 +74,16 @@ explore: rpt_deel_user_conversations {
 explore: rpt_currency_balance_daily {
   label: "Daily Currency Balance"
   description: "The main goal of this table is to calculate projected balance revenue to assess Pay-Ins 2024 Q1 O1KR2."
+}
+
+explore: rpt_product_pipeline_forecast {
+  label: "Product Pipeline Forecast"
+  view_label: "» Product Pipeline Forecast"
+  description: "Product-wise forecast of onboardings and new mrr per month"
+}
+
+explore: rpt_product_pipeline_stage_analysis {
+  label: "Product Pipeline Stage Analysis"
+  view_label: "» Product Pipeline Stage Analysis"
+  description: "Product winrates and estimated time to onboarding by segment and Salesforce opportunity stage"
 }
