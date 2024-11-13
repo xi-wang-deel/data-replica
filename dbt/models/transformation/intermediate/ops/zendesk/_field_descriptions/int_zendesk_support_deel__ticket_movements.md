@@ -8,6 +8,10 @@ Unique key of model. Formed using original_ticket_id and new_ticket_it
 Unique identifier of the ticket that the conversation has been moved to (escalated, transferred or followed up)
 {% enddocs %}
 
+{% docs int_zendesk_support_deel__ticket_movements__linked_issue_key %}
+Unique key of the Jira issue that the conversation has been moved to (escalated)
+{% enddocs %}
+
 {% docs int_zendesk_support_deel__ticket_movements__original_ticket_id %}
 Unique identifier of the ticket that the conversation has just moved from
 {% enddocs %}
@@ -42,6 +46,10 @@ The support level that the conversation has moved from (for escalations this sho
 Team that the conversation has moved from
 {% enddocs %}
 
+{% docs int_zendesk_support_deel__ticket_movements__moved_from_tool %}
+The tool where the movement started, should always be Zendesk
+{% enddocs %}
+
 {% docs int_zendesk_support_deel__ticket_movements__moved_to_level %}
 The support level that the conversation has moved from (for escalations this should always be L2); L1, L2, Scale
 {% enddocs %}
@@ -50,11 +58,33 @@ The support level that the conversation has moved from (for escalations this sho
 Team that the conversation has moved to (for escalations this should always be an L2 or above team)
 {% enddocs %}
 
+{% docs int_zendesk_support_deel__ticket_movements__moved_to_tool %}
+The tool where the movement ended; Zendesk or Jira
+{% enddocs %}
+
 {% docs int_zendesk_support_deel__ticket_movements__movement_type %}
 Type of movement; escalation, deescalation, transfer, followup
 {% enddocs %}
 
 {% docs int_zendesk_support_deel__ticket_movements__moved_at %}
 Timestamp when the movement was made (created_at timestamp of the new ticket)
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__ticket_movements__movement_ended_at %}
+Timestamp when the movement ended, ie. the support case is not longer active with the "linked" ticket. 
+This could be because the ticket has been deescalated, or escalated again.
+On Jira issues, this is when the linked issue is resolved, as there is currently no workflow for deescalating from Jira.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__ticket_movements__is_moved_from_root %}
+Boolean to indicate if the movement has originated from the root ticket.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__ticket_movements__movement_order_asc %}
+Order of the ticket movements on this root ticket
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__ticket_movements__movement_order_desc %}
+Descending order of the ticket movements on this root ticket
 {% enddocs %}
 

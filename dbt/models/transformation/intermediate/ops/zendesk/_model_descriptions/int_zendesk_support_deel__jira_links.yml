@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: int_zendesk_support_deel__jira_links
+    config:
+      group: ops
     columns:
       - name: link_id
         data_tests:

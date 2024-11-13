@@ -21,8 +21,10 @@ with final as (
         event_category,
         event_starting_name,
         event_starting_value_name,
+        event_starting_value_raw,
         event_ending_name,
         event_ending_value_name,
+        event_ending_value_raw,
         author_name,
         author_role,
         event_assigned_group,
@@ -49,6 +51,7 @@ with final as (
         is_event_category_first_activity,
         is_event_category_last_activity,
         is_cx_volume,
+        cx_volume_type,
         is_agent_ooo,
         is_automation_author,
 

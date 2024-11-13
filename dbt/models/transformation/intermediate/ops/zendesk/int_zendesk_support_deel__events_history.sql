@@ -26,6 +26,11 @@ tags_history as (
     where tag in ('agent_ooo', 'ai-thank-you')
 ),
 
+ticket_movements as (
+    select *
+    from {{ ref('int_zendesk_support_deel__ticket_movements') }}
+),
+
 tickets_field_history_window_functions as (
     /*
     This CTE calculates some window functions that are needed for both event types below to avoid repeating them
@@ -78,6 +83,10 @@ ticket_field_events as (
         ticket_status as event_status,
         previous_field_value,
 
+        -- Numerics
+        field_sequence_order_asc as event_category_activity_rank_asc_base,
+        field_sequence_order_desc as event_category_activity_rank_desc_base,
+
         -- Timestamps
         field_updated_at as event_started_at,
         lead(event_started_at) over (partition by ticket_id, event_category order by event_started_at) as event_ended_at,
@@ -123,6 +132,10 @@ custom_events as (
         event_status,
         previous_field_value,
 
+        -- Numerics
+        null as event_category_activity_rank_asc_base, -- setting these to null to be calculated later. Don't want to recalculate all category types order as its performance expensive
+        null as event_category_activity_rank_desc_base,
+
         -- Timestamps
         event_started_at,
         lead(event_started_at) over (partition by ticket_id order by event_started_at) as event_ended_at,
@@ -131,8 +144,53 @@ custom_events as (
         is_automation_author
 
     from ticket_field_events
+),
 
-    where event_category in ('status', 'assign')
+movement_events as (
+    select
+        --IDs
+        movement.root_ticket_id as ticket_id,
+        null as tickets_field_history_unique_id,
+        movement.movement_author_id as author_user_id,
+        field_history.assigned_user_id as event_assigned_agent_id,
+        field_history.assigned_group_id as event_assigned_group_id,
+
+        -- Strings
+        movement.movement_type as event_category,
+        movement.moved_from_level as event_starting_name,
+        movement.moved_to_level as event_ending_name,
+        movement.moved_from_group as event_starting_value_name,
+        movement.moved_to_group as event_ending_value_name,
+        movement.original_ticket_id::text as event_starting_value_raw,
+        coalesce(movement.linked_ticket_id::string, movement.linked_issue_key::string) as event_ending_value_raw,
+        field_history.updated_by_user_name as author_name,
+        field_history.updated_by_user_role as author_role,
+        field_history.assigned_group_name as event_assigned_group,
+        field_history.assigned_group_category as event_assigned_group_category,
+        field_history.assigned_user_name as event_assigned_agent_name,
+        field_history.ticket_status as event_status,
+        null as previous_field_value,
+
+        -- Numerics
+        movement.movement_order_asc as event_category_activity_rank_asc_base,
+        movement.movement_order_desc as event_category_activity_rank_desc_base,
+
+        -- Timestamps
+        movement.moved_at as event_started_at,
+        movement.movement_ended_at as event_ended_at,
+
+        -- Booleans
+        null as is_automation_author
+
+    from
+        ticket_movements as movement
+
+        left join ticket_field_history_base as field_history
+            on
+                movement.root_ticket_id = field_history.ticket_id
+                and movement.moved_at > field_history.field_updated_at
+
+    qualify row_number() over (partition by field_history.ticket_id order by field_history.field_updated_at desc) = 1
 ),
 
 merged_events as (
@@ -143,17 +201,24 @@ merged_events as (
     from custom_events
     -- filter out events that are in a waiting status as these do not count as handlings
     where event_status not in ('new', 'pending', 'hold', 'solved', 'closed')
+    union all
+    select *
+    from movement_events
 ),
 
 ranked_activity as (
     select
         *,
-        row_number()
-            over (partition by ticket_id, event_category order by event_started_at, event_ended_at)
-            as event_category_activity_rank_asc,
-        row_number()
-            over (partition by ticket_id, event_category order by event_started_at desc, event_ended_at desc)
-            as event_category_activity_rank_desc,
+        coalesce( -- using coalesce here to get precalculated values, only handling event should need it calculated again
+            event_category_activity_rank_asc_base,
+            row_number()
+                over (partition by ticket_id, event_category order by event_started_at, event_ended_at)
+        ) as event_category_activity_rank_asc,
+        coalesce(
+            event_category_activity_rank_desc_base,
+            row_number()
+                over (partition by ticket_id, event_category order by event_started_at desc, event_ended_at desc)
+        ) as event_category_activity_rank_desc,
         row_number()
             over (partition by ticket_id, event_category, event_starting_value_name order by event_started_at, event_ended_at)
             as event_starting_value_activity_rank_asc,
@@ -214,15 +279,13 @@ final as (
 
         -- below field indicates whether a ticket moving to "open" should be counted towards CX volume
         -- false for all groups other than CX (L1 and L2 Support) and any status changes that aren't "open"
-        -- false when the previous status was 'pending' or 'hold' (as this was recently included in reopening logic)
+        -- false when the previous status was 'hold' (as this was recently included in reopening logic)
         -- false when event category is not status
-        -- false when the reopening is due to a 'thank you' from the end user, indicated with an ai-thank-you tag
         iff(
             ranked_activity.event_starting_value_name not in ('reopened', 'first_opened')
             or ranked_activity.event_assigned_group_category not in ('L1 Support', 'L2 Support')
-            or ranked_activity.previous_field_value in ('pending', 'hold')
-            or ranked_activity.event_category != 'status'
-            or is_ai_thank_you,
+            or ranked_activity.previous_field_value = 'pending'
+            or ranked_activity.event_category != 'status',
             false,
             -- below case statement defaults to false unless the following cases are true
             case
@@ -245,7 +308,32 @@ final as (
                 else
                     false
             end
-        ) as is_cx_volume
+        ) as is_cx_volume,
+        /*
+        the field below categorises these volume types, based on the role of the user opening the ticket and the status it came from
+        - reopenings from hold, by an agent and by jira are just counted as 'openings' in the CX world.
+        This is because we only want to consider reopenings as cases where the end user triggered it
+        However other cases should still be considered as CX volume so that it can be factored into the reopening denominator.
+        This logic was recently confirmed by Dhruv.
+         */
+        iff(
+            not is_cx_volume, null,
+            case
+                when ranked_activity.event_starting_value_name = 'first_opened'
+                    then 'new'
+                when ranked_activity.previous_field_value = 'hold'
+                    then 'opened_from_hold'
+                when coalesce(ranked_activity.author_role, 'end-user') = 'end-user'
+                    then 'reopened_by_end_user'
+                when ranked_activity.author_role = 'agent'
+                    then 'opened_by_agent'
+                when ranked_activity.author_user_id in ('384010408438', '384005931138', '4957301690897', '9663047298449')
+                    then 'opened_by_jira'
+                when is_ai_thank_you
+                    then 'reopened_ai_thank_you'
+                else 'other'
+            end
+        ) as cx_volume_type
 
     from
         ranked_activity

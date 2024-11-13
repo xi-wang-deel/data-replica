@@ -11,6 +11,9 @@ models:
       - 'status': when the status on the ticket changes. The event starts and ends with a status change and the duration of the event indicates how long the ticket was in a particular status for.
       - 'group': when the group on the ticket changes. The event starts and ends with a group change and the duration of the event indicates how long the ticket was assigned to a group for.
       - 'handling': this is custom event and can start and end with either a status change or an assignee change. A 'handling' is considered to be the period of time that a ticket is being actively handled by an agent, therefore not all status changes are included in the handling events. For example, tickets that move from 'hold' to 'open' are not considered a handling event, as during this time the ticket was in a 'waiting' status so was not being actively handled by an agent.
+      Additionally, we have some movement events, which indicate when the support case is transferred from one ticket to another. In these cases, the start and end events refer to the ticket that the support case moved from and to.
+      - 'escalation': when a ticket is raised from one level to another.
+      - 'descalation': when a ticket is moved back to a lower level
       
       More event categories may be added later on.
 
@@ -143,3 +146,7 @@ models:
       - name: is_cx_volume
         description: |
           {{ doc("int_zendesk_support_deel_events_history__is_cx_volume") }}
+
+      - name: cx_volume_type
+        description: |
+          {{ doc("int_zendesk_support_deel_events_history__cx_volume_type") }}

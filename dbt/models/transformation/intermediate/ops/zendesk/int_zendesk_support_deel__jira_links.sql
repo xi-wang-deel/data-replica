@@ -11,8 +11,9 @@ with jira_datapoints as (
         ji.issue_id,
         iff(ji.corresponding_type_of_this_request = 'Incorrectly Requested', true, false) as was_incorrectly_escalated,
         ji.status_category,
-        ji.team_owning_the_request,
-        ji.issue_type
+        coalesce(ji.team_owning_the_request, ji.sop_team) as team_owning_the_request,
+        ji.issue_type,
+        ji.resolved_at
     from
         {{ ref('int_jira_deel__issues') }} as ji
 )
@@ -41,7 +42,8 @@ select
 
     -- Timestamps
     jl.created_at as jira_link_created_at,
-    jl.updated_at as jira_link_updated_at
+    jl.updated_at as jira_link_updated_at,
+    ji.resolved_at as jira_resolved_at
 
     -- Semi-structured data
 

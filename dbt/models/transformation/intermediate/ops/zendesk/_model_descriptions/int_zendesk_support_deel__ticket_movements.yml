@@ -21,6 +21,10 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__ticket_movements__linked_ticket_id") }}
 
+      - name: linked_issue_key
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_movements__linked_issue_key") }}
+
       - name: original_ticket_id
         description: |
           {{ doc("int_zendesk_support_deel__ticket_movements__original_ticket_id") }}
@@ -53,13 +57,21 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__ticket_movements__moved_from_group") }}
 
+      - name: moved_from_tool
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_movements__moved_from_tool") }}
+
       - name: moved_to_level
         description: |
           {{ doc("int_zendesk_support_deel__ticket_movements__moved_to_level") }}
 
       - name: moved_to_group
         description: |
-          {{ doc("int_zendesk_support_deel__ticket_movements__moved_to_level") }}
+          {{ doc("int_zendesk_support_deel__ticket_movements__moved_to_group") }}
+
+      - name: moved_to_tool
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_movements__moved_to_tool") }}
 
       - name: movement_type
         description: |
@@ -68,3 +80,15 @@ models:
       - name: moved_at
         description: |
           {{ doc("int_zendesk_support_deel__ticket_movements__moved_at") }}
+
+      - name: movement_ended_at
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_movements__movement_ended_at") }}
+
+      - name: movement_order_asc
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_movements__movement_order_asc") }}
+
+      - name: movement_order_desc
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_movements__movement_order_desc") }}

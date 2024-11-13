@@ -79,10 +79,12 @@ Boolean to indicate whether the 'agent ooo' tag was added to the ticket at the t
 
 {% docs int_zendesk_support_deel_events_history__event_started_at %} 
 Timestamp of the event starting ie. when the field change was made
+For movement events, this is when the support case moved from the ticket in "event_starting_value_raw" to the ticket in "event_ending_value_raw"
 {% enddocs %}
 
 {% docs int_zendesk_support_deel_events_history__event_ended_at %} 
 Timestamp of the event ending ie. when the following field change was made
+For movement events, this is when the support case is moved off the ticket in "event_ending_value_raw"
 {% enddocs %}
 
 {% docs int_zendesk_support_deel_events_history__agent_response_at %} 
@@ -109,4 +111,17 @@ Indicates if a 'reopening' of a ticket should be counted in cx volume metrics. F
 - reopenings by Jira automations/users
 - when it's not been reopened by a thank you from the end user
 Other cases will default to 'false'
+{% enddocs %}
+
+{% docs int_zendesk_support_deel_events_history__cx_volume_type %} 
+Indicates the type of CX volume. This is only filled if is_cx_volume is true, so the same conditions apply.
+The volume events are then categorised into the following
+- new: when the ticket is first opened
+- opened_from_hold: when the ticket has been reopened from hold
+- reopened_by_end_user: when the user who reopened the ticket is an end user
+- opened_by_agent: when the user who reopened the ticket is an agent
+- opened_by_jira: when the user who reopened the ticket is Automation for JIRA, JIRA Admin, Deel Support
+- reopened_ai_thank_you: when the ai-thank-you tag is added as the ticket is moved to open
+
+Only volume types that start with 'reopened' are considered as actual reopenings, as these were by end users.
 {% enddocs %}
