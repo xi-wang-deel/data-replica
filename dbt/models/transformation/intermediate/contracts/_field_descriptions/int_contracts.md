@@ -491,3 +491,7 @@ Date EOR contract expect to be paid. It is considering the regular cycle end dat
 {% docs int_contracts__is_created_through_contract_transition_flow %}
 Shows true if the given contract was initiated using the contract transition feature.
 {% enddocs %}
+
+{% docs int_contracts__is_initiating_contract_of_transition_flow %}
+Shows true if the given contract was the old contract initiating a transition to different contract type using the contract transition feature.
+{% enddocs %}

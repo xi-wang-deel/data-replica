@@ -517,7 +517,8 @@ final as (
             as is_usp_embedded_contract,
         sr.contract_fields_skip_reasons,
         api.is_contract_created_via_api,
-        iff(ctr.new_contract_oid is not null, true, false) as is_created_through_contract_transition_flow,
+        iff(ctr_old.old_contract_oid is not null, true, false) as is_initiating_contract_of_transition_flow,
+        iff(ctr_new.new_contract_oid is not null, true, false) as is_created_through_contract_transition_flow,
 
         -- Contract Main Milestones
         -- This group is for main milestone points of a contract within its whole lifecycle.
@@ -910,8 +911,12 @@ final as (
             on contracts.client_legal_entity_id = le.legal_entity_id
         left join {{ ref('stg_deel_public__profile') }} as emp
             on eor_contracts.employee_profile_id = emp.profile_id
-        left join {{ ref('stg_deel_transitions__contract_transitions') }} as ctr
-            on contracts.contract_oid = ctr.new_contract_oid
+        left join {{ ref('stg_deel_transitions__contract_transitions') }} as ctr_new
+            on contracts.contract_oid = ctr_new.new_contract_oid --new contract can only be used one time for a transition
+        left join {{ ref('stg_deel_transitions__contract_transitions') }} as ctr_old
+            on
+                contracts.contract_oid = ctr_old.old_contract_oid
+                and ctr_old.transition_status != 'CANCELLED'
 
         -- Joins on CTE's
         left join tags
