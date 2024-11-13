@@ -1,7 +1,7 @@
 view: rpt_product_pipeline_stage_analysis {
   sql_table_name:
-   -- if dev -- dev_analytics.rpt_machine_learning.product_pipeline_stage_analysis
-   -- if prod -- analytics.rpt_machine_learning.product_pipeline_stage_analysis
+   -- if dev -- dev_analytics.rpt_machine_learning.rpt_product_pipeline_stage_analysis
+   -- if prod -- analytics.rpt_machine_learning.rpt_product_pipeline_stage_analysis
    ;;
 
 ##################
