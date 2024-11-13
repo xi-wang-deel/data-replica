@@ -183,3 +183,7 @@ logs/
 package-lock.json
 package.json
 node_modules/
+
+
+# tmp files generated for ERD
+orchestration/erd_generator/outputs/*

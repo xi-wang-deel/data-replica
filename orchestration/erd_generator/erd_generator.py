@@ -1,0 +1,292 @@
+from orchestration.utils.snowflake_utils import execute_query
+from typing import List, Dict, Any
+import yaml
+import re
+import os
+import subprocess
+import logging
+from pathlib import Path
+import argparse
+
+DEFAULT_DBT_FOLDER = "models/transformation/intermediate/data_internal/"
+DEFAULT_DBDOCS_PROJECT_NAME = "data_internal"
+DEFAULT_DBDOCS_PROJECT_PASSWORD = "password"
+
+current_dir = Path(__file__).resolve().parent
+OUTPUT_DIR = f"{current_dir}/outputs"
+SQL_FILE = f"{OUTPUT_DIR}/ddl_statements.sql"
+DBML_FILE = f"{OUTPUT_DIR}/erd_creation.dbml"
+DBT_MODELS_IN_FOLDER_FILE = (
+    f"{current_dir}/sql_queries/dbt_models_in_folder.sql"
+)
+SNOWFLAKE_OBJECT_COLUMN_INFOS_FILE = (
+    f"{current_dir}/sql_queries/snowflake_object_column_infos.sql"
+)
+
+logger = logging.getLogger(__name__)
+logger.addHandler(logging.StreamHandler())
+logger.setLevel(logging.INFO)
+
+
+def list_snowflake_objects_in_dbt_folder(
+    dbt_folder: str,
+) -> List[dict[str, Any]]:
+    """
+    Return the list of all snowflake objects (views and tables) within a dbt
+    folder in the format database.schema.object.
+    ⚠️Warning️: we assume that the snowflake object's name matches the dbt
+    model's name (no use of aliases)
+    """
+    with open(DBT_MODELS_IN_FOLDER_FILE, "r") as f:
+        query = f.read()
+        query = query.replace("{dbt_folder}", dbt_folder)
+
+    query_results = execute_query(query=query, returns_results=True)
+    logger.info(f"Read snowflake objects in dbt folder {dbt_folder}")
+    return [
+        {
+            "node_name": row.get("NODE_NAME"),
+            "full_object_name": row.get("FULL_TABLE_NAME"),
+            "object_type": row.get("SNOWFLAKE_OBJECT_TYPE"),
+            "database": row.get("DATABASE"),
+            "schema": row.get("SCHEMA"),
+        }
+        for row in query_results
+    ]
+
+
+def get_object_column_information(
+    object: Dict[str, Any]
+) -> List[Dict[str, str]]:
+    """
+    Return the list of all columns of a snowflake object.
+    """
+    with open(SNOWFLAKE_OBJECT_COLUMN_INFOS_FILE, "r") as f:
+        query = f.read()
+        query = query.replace("{database}", object.get("database"))
+        query = query.replace("{schema}", object.get("schema").upper())
+        query = query.replace("{node_name}", object.get("node_name").upper())
+    query_results = execute_query(query=query, returns_results=True)
+    logger.info(
+        f"Read all columns for snowflake object {object.get('node_name')}"
+    )
+    return query_results
+
+
+def read_model_description_yml_dbt_file(
+    dbt_folder: str, model_name: str
+) -> Dict[str, Any] | None:
+    """
+    Read yml model description file of a dbt model
+    """
+    yml_file = f"dbt/{dbt_folder}_model_descriptions/{model_name}.yml"
+    try:
+        with open(yml_file, "r") as f:
+            try:
+                yml_content = yaml.safe_load(f)
+            except yaml.YAMLError as e:
+                logger.error(f"Error reading yml file {yml_file}: {e}")
+    except FileNotFoundError:
+        logger.warning(
+            f"File {yml_file} do not exist. Skipping model {model_name}"
+        )
+        return None
+    logger.info(f"Read yml description file for {model_name}")
+    return yml_content
+
+
+def get_model_primary_keys(yml_content: Dict[str, Any]) -> List[str] | None:
+    """
+    Extract primary keys information from yml content
+    """
+    primary_keys_list = []
+    if not yml_content.get("models"):
+        return None
+    if not yml_content.get("models")[0].get("columns"):
+        return None
+    columns = yml_content.get("models")[0].get("columns")
+    for column in columns:
+        data_tests = column.get("data_tests")
+        if data_tests:
+            if "unique" in data_tests and "not_null" in data_tests:
+                primary_keys_list.append(column.get("name"))
+    return primary_keys_list
+
+
+def get_model_foreign_key(
+    yml_content: Dict[str, Any]
+) -> Dict[str, Dict[str, str]] | None:
+    """
+    Extract foreign keys information from yml content
+    """
+    foreign_keys_dict = {}
+    if not yml_content.get("models"):
+        return None
+    if not yml_content.get("models")[0].get("columns"):
+        return None
+    columns = yml_content.get("models")[0].get("columns")
+    for column in columns:
+        if not column.get("meta", {}).get("foreign_key"):
+            continue
+        fk_list = column.get("meta", {}).get("foreign_key")
+        for fk in fk_list:
+            match_model_ref = re.search(r"ref\('(.+?)'\)", fk.get("ref_model"))
+            if match_model_ref:
+                foreign_keys_dict[column.get("name")] = {
+                    "ref_model": match_model_ref.group(1),
+                    "ref_column": fk.get("ref_column"),
+                }
+    return foreign_keys_dict
+
+
+def generate_object_ddl_statement(obj) -> str:
+    """
+    Generate DDL statement for a given snowflake object
+    and its column information
+    """
+    ddl_statement = (f"CREATE OR REPLACE TRANSIENT TABLE "
+                     f"{obj.get('node_name').upper()} ( \n")
+    if obj.get("columns_information"):
+        for col in obj.get("columns_information"):
+            col_name = col.get("COLUMN_NAME")
+            ddl_statement += f"    {col_name} {col.get('DATA_TYPE')},\n"
+    if obj.get("foreign_keys"):
+        for fk, ref in obj.get("foreign_keys").items():
+            ddl_statement += (
+                f"    FOREIGN KEY ({fk.upper()}) REFERENCES "
+                f"{ref.get('ref_model').upper()} "
+                f"({ref.get('ref_column').upper()}),\n"
+            )
+    if obj.get("primary_keys"):
+        for pk in obj.get("primary_keys"):
+            ddl_statement += f"    PRIMARY KEY ({pk}),\n"
+
+    ddl_statement = "".join(ddl_statement.rsplit(",", 1))
+    ddl_statement += ");"
+    return ddl_statement
+
+
+def generate_sql_file_ddl_statements(dbt_folder: str, combined_ddl_file: str):
+    """
+    Generate SQL file with combined DDL statements of all dbt models selected
+    """
+    ddl_list = []
+    snowflake_objects_list = list_snowflake_objects_in_dbt_folder(
+        dbt_folder=dbt_folder
+    )
+    for obj in snowflake_objects_list:
+        yml_content = read_model_description_yml_dbt_file(
+            dbt_folder=dbt_folder, model_name=obj.get("node_name")
+        )
+        if not yml_content:
+            continue
+
+        object_column_information = get_object_column_information(object=obj)
+        if object_column_information:
+            obj["columns_information"] = object_column_information
+
+        foreign_keys_dict = get_model_foreign_key(yml_content=yml_content)
+        if foreign_keys_dict:
+            obj["foreign_keys"] = foreign_keys_dict
+
+        primary_keys = get_model_primary_keys(yml_content=yml_content)
+        if primary_keys:
+            obj["primary_keys"] = primary_keys
+
+        ddl_list.append(generate_object_ddl_statement(obj=obj))
+
+    with open(combined_ddl_file, "w") as f:
+        for ddl in ddl_list:
+            f.write(ddl)
+            f.write("\n")
+    logger.info(
+        f"Generated SQL file with combined DDL statements: {combined_ddl_file}"
+    )
+
+
+def run_sql2dbml(sql_file, dml_file):
+    """Run sql2dbml command and generate DBML file."""
+    try:
+        subprocess.run(
+            ["sql2dbml", sql_file, "--snowflake", "-o", dml_file],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        logger.info(f"Ran sql2dbml for {sql_file}")
+        return dml_file
+    except subprocess.CalledProcessError as e:
+        logger.error(f"Error processing {sql_file}: {e.stderr}")
+        return None
+
+
+def ensure_directory_exists(directory):
+    """Ensure that the specified directory exists."""
+    if not os.path.exists(directory):
+        os.makedirs(directory)
+
+
+def generate_erd_generator(
+    dbt_folder: str, dbdocs_project_name: str, dbdocs_project_password: str
+):
+    ensure_directory_exists(OUTPUT_DIR)
+    generate_sql_file_ddl_statements(
+        dbt_folder=dbt_folder, combined_ddl_file=SQL_FILE
+    )
+    run_sql2dbml(sql_file=SQL_FILE, dml_file=DBML_FILE)
+    subprocess.run(["dbdocs", "login"], check=True, text=True)
+    subprocess.run(["dbdocs", "validate", DBML_FILE], check=True, text=True)
+    subprocess.run(
+        [
+            "dbdocs",
+            "build",
+            DBML_FILE,
+            "--project",
+            dbdocs_project_name,
+            "-p",
+            dbdocs_project_password,
+        ],
+        check=True,
+        text=True,
+    )
+    subprocess.run(["dbdocs", "logout"], check=True, text=True)
+    subprocess.run(["rm", "-rf", f"{OUTPUT_DIR}/"], check=True, text=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="Run local tests with optional dbt parse and SQLFluff fix."
+    )
+
+    parser.add_argument(
+        "-f",
+        "--dbt-folder",
+        type=str,
+        default=DEFAULT_DBT_FOLDER,
+        help="""Specify the dbt folder for which to generate the ERD""",
+    )
+    parser.add_argument(
+        "-n",
+        "--project-name",
+        type=str,
+        default=DEFAULT_DBDOCS_PROJECT_NAME,
+        help="""Set dbdocs project's name to create""",
+    )
+    parser.add_argument(
+        "-p",
+        "--password",
+        type=str,
+        default=DEFAULT_DBDOCS_PROJECT_PASSWORD,
+        help="""Set password for dbdocs project protection""",
+    )
+
+    args = parser.parse_args()
+    generate_erd_generator(
+        dbt_folder=args.dbt_folder,
+        dbdocs_project_name=args.project_name,
+        dbdocs_project_password=args.password,
+    )
+
+
+if __name__ == "__main__":
+    main()

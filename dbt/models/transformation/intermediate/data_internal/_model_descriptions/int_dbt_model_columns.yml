@@ -4,6 +4,8 @@ models:
   - name: int_dbt_model_columns
     config:
       group: data_platform
+      config:
+        group: data_platform
     description: |      
       This model is for flattening the model/columns object from the manifest data. This will provide a row per node and column combination. This table will then bring in information about column documentation, testing, and other attributes.
       
@@ -18,6 +20,11 @@ models:
       - name: node_id
         description: |
           {{ doc("stg_dbt_manifest_deel__nodes__unique_id") }}
+        meta:
+          foreign_key:
+            - ref_model: ref('int_dbt_models')
+              ref_column: node_id
+
 
       - name: node_name
         description: |
