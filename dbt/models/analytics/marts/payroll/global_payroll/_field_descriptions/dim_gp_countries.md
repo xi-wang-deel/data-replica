@@ -15,3 +15,19 @@ The status of GP enablement at country level
 {% docs dim_gp_countries__gp_enabled_at %}
 Timestamp when the GP was enabled. Null for countries without GP
 {% enddocs %}
+
+{% docs dim_gp_countries__is_payspace_actived %}
+Country has at least one payroll cycle with payspace payroll engine
+{% enddocs %}
+
+{% docs dim_gp_countries__first_payspace_cycle_start_date %}
+Start date of the first cycle with payspace payroll engine
+{% enddocs %}
+
+{% docs dim_gp_countries__last_payspace_cycle_start_date %}
+Start date of the last cycle with payspace payroll engine
+{% enddocs %}
+
+{% docs dim_gp_countries__count_payspace_payroll_cycles %}
+Number of payroll cycles in the country with payspace payroll engine
+{% enddocs %}

@@ -26,3 +26,19 @@ models:
       - name: gp_enabled_at
         description: |
           {{ doc("dim_gp_countries__gp_enabled_at") }}
+
+      - name: is_payspace_actived
+        description: |
+          {{ doc("dim_gp_countries__is_payspace_actived") }}
+
+      - name: first_payspace_cycle_start_date
+        description: |
+          {{ doc("dim_gp_countries__first_payspace_cycle_start_date") }}
+
+      - name: last_payspace_cycle_start_date
+        description: |
+          {{ doc("dim_gp_countries__last_payspace_cycle_start_date") }}
+
+      - name: count_payspace_payroll_cycles
+        description: |
+          {{ doc("dim_gp_countries__count_payspace_payroll_cycles") }}
