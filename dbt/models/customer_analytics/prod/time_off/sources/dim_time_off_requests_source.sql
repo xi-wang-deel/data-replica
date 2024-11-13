@@ -36,7 +36,7 @@ time_off_approval_base as (
         reviewer_hris_profile_id,
         approval_status,
         approved_at
-    from {{ ref('fact_time_off_approvals') }}
+    from {{ ref('fact_time_off_approvals_source') }}
 ),
 
 time_off_approval_object as (

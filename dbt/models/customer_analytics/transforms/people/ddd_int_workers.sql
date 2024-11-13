@@ -162,7 +162,7 @@ final as ( -- Get all HRIS employments for Deel HRIS Profiles + add additional a
         end) / 365) as tenure_years
 
     from hris_profiles as hp
-        inner join {{ ref('ddd_int_worker_contracts') }} as c
+        left join {{ ref('ddd_int_worker_contracts') }} as c
             on hp.hris_profile_id = c.hris_profile_id
         left join {{ ref('stg_deel_public__profile') }} as p
             on c.contractor_profile_id = p.profile_id
