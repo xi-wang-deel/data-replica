@@ -32,7 +32,10 @@ with final as (
 
         -- Dates
         start_date_c as line_item_start_date,
-        end_date_c as line_item_end_date
+        end_date_c as line_item_end_date,
+
+        -- Timestamps
+        created_date as quote_line_item_created_at
 
     from {{ source('salesforce', 'quote_line_item') }}
     where is_deleted = false

@@ -11,7 +11,9 @@ with line_items as (
 ),
 
 quote_line_items as (
-    select * from {{ ref('stg_salesforce_deel__quote_line_items') }}
+    select *
+    from {{ ref('stg_salesforce_deel__quote_line_items') }}
+    qualify row_number() over (partition by opportunity_line_item_id order by quote_line_item_created_at asc) = 1
 ),
 
 product_codes as (
