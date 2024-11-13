@@ -10,6 +10,9 @@ models:
         date_field: "reporting_month",
         metrics: {
           all_numeric_columns: "sum",
+        },
+        thresholds: {
+          all_numeric_columns: 100,
         }
       }
     description: |      
@@ -23,6 +26,7 @@ models:
       Notes:
       - We utilize incremental modeling to fetch records from the intermediate layer. This means that we update the current and last completed month on each run. On Wednesdays and Sundays, we execute a full-refresh on the Core analytics tables.
       - Some metrics are non-additive meaning that they are calculated at a specific granularity. Example being contracts_active_monthly. For each Core aggregation, we will redefine these metrics at their specific grain.
+
     columns:
       - name: unique_key
         description: |

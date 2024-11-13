@@ -137,9 +137,10 @@ During the validation script, we are checking the following for modified files t
 2. Validates that the `dimension` and `date_field` values exist in the model's columns. 
 3. Validates the structure and operations in the `metrics` field. 
 4. Ensures that all `aggregation_types` are valid and that metric columns exist in the model's columns.
+4. Ensures that all `thresholds` values are able to convert to a numeric type.
 
 * `required_keys` = {`dimension`, `date_field`, `metrics`}
-* `valid_metrics_operations` = {`sum`, `count_distinct`, `count`, `average`, `min`, `max`, `mean`, `median`}
+* `valid_metrics_operations` = {`sum`, `count_distinct`, `count`, `min`, `max`, `avg`, `median`}
 
 If any configuration is incorrect, we will fail the test and omit a message with the error. This is why local testing is so IMPORTANT.
 
@@ -157,6 +158,8 @@ See [here](../../standards/analytics_engineering/documents/documentation_and_tes
 
 See below for detailed procedure:
 1. Parse models `impact_analysis_arguments` present and assign values to variables
+   1. We will leverage the `depends_on` object to isolate parent/child nodes
+   2. If a parent node is altered, we will support execution of impact analysis on the child node
 2. Execute a SQL query to validate information schema and column existence between production and PR DB
    1. If the testing argument specifies columns and aggregation, we query to confirm those columns exist in both DBs 
    2. If the argument is all_numeric_columns, we run validation for all columns with type number or float
@@ -171,9 +174,9 @@ See below for detailed procedure:
 5. Log details in CI, including value difference by dimension, per column showing a difference
 
 Notes:
-* We do not execute a full refresh in the CI, any testing on incremental table will only reflect changes on rows inserted/updated
+* When testing against an incremental model, you may need to apply a full refresh label to trigger the full build
 * We can see differences due to latency between build times, example being models on the `dbt_core_midnight` DAG can have changes when built midday
-* This test cannot be executed locally at the moment
+* This test can be executed locally using the`-i` flag on the `run_local_tests` command
 
 See code [here.](dbt_ci_impact_analysis.py)
 

@@ -39,7 +39,7 @@ def validate_ci_impact_analysis_config(changed_files: list, is_ci: bool):
     ]
 
     required_keys = {'dimension', 'date_field', 'metrics'}
-    valid_metrics_operations = {'sum', 'count_distinct', 'count', 'average', 'min', 'max', 'mean', 'median'}
+    valid_metrics_operations = {'sum', 'count_distinct', 'count', 'avg', 'min', 'max', 'median'}
 
     message = ""
 
@@ -119,6 +119,16 @@ def validate_ci_impact_analysis_config(changed_files: list, is_ci: bool):
                                 f"Metric key '{key.lower()}' not in columns"
                             )
                             errors.append(error_message)
+
+                # validate thresholds
+                thresholds = impact_analysis_arguments.get('thresholds')
+                if thresholds:
+                    for key, value in thresholds.items():
+                        try:
+                            # Try to convert value to a number (float)
+                            float(value)
+                        except ValueError:
+                            errors.append(f"Threshold value for '{key}' cannot be converted to a number")
 
                 if errors:
                     incorrect_meta_config.append({

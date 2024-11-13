@@ -12,6 +12,10 @@ models:
           revenue_in_usd: "sum",
           organization_id: "count_distinct",
           contract_id: "count_distinct",
+        },
+        thresholds: {
+          revenue_in_usd: 1000,
+          contract_id: 10,
         }
       }
     description: Base revenue records

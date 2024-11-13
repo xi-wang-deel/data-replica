@@ -10,38 +10,52 @@ from orchestration.utils.snowflake_utils import execute_query
 
 def parse_ci_impact_analysis_config():
     """
-    Parses the dbt manifest file to extract models containing the 'impact_analysis_arguments' configuration.
+    Parses the dbt manifest file to find models and their dependencies.
+    Checks if a model or any of its dependencies are in changed files and gathers metadata if true.
 
-    The function reads the dbt manifest file, identifies models with 'impact_analysis_arguments'
-    in their meta configuration, and returns a list of these models and their corresponding details.
+    Parameters:
+    - changed_files (list): A list of files that have changed in the current context.
 
     Returns:
-    - models_w_args_list (list): A list of model names containing the 'impact_analysis_arguments'.
-    - models_impact_analysis_arguments (list): A list of dictionaries, each containing the model's
-      name, schema, database, and 'impact_analysis_arguments' configuration.
+    - models_w_args_list (list): A list of unique model names containing the 'impact_analysis_arguments'.
+    - models_impact_analysis_arguments (list): A list of unique dictionaries with model details and
+      'impact_analysis_arguments' for each model with changes or dependencies in `changed_files`.
     """
     manifest_path = "dbt/target/manifest.json"
-
     if not os.path.exists(manifest_path):
         log.info("No manifest file present.")
-        return [], []  # Return empty lists if the file does not exist
+        return [], []
 
     with open(manifest_path, "r") as file:
         manifest = json.load(file)
 
     models_impact_analysis_arguments = []
     models_w_args_list = []
+    processed_models = set()
 
-    for node in manifest["nodes"].values():
-        meta = node['config'].get('meta', {})
-        model_info = {
-            "model": node["name"],
-            "schema": node["schema"],
-            "database": node["database"]
-        }
+    for node_name, node in manifest["nodes"].items():
+        meta = node.get("config", {}).get("meta", {})
+        if "impact_analysis_arguments" not in meta:
+            continue
 
-        if 'impact_analysis_arguments' in meta:
-            model_info['impact_analysis_arguments'] = meta['impact_analysis_arguments']
+        model_name = node_name.split(".")[-1]
+        dependencies = [dep.split(".")[-1] for dep in node.get("depends_on", {}).get("nodes", [])]
+
+        # Check if the model or any of its dependencies are in changed files
+        model_in_changed_files = any(model_name in file for file in changed_files)
+        dependency_in_changed_files = any(dep in file for dep in dependencies for file in changed_files)
+
+        if (model_in_changed_files or dependency_in_changed_files) and model_name not in processed_models:
+            # Mark the model as processed
+            processed_models.add(model_name)
+
+            # Store model information and impact analysis arguments
+            model_info = {
+                "model": node["name"],
+                "schema": node["schema"],
+                "database": node["database"],
+                "impact_analysis_arguments": meta["impact_analysis_arguments"]
+            }
             models_impact_analysis_arguments.append(model_info)
             models_w_args_list.append(node["name"])
 
@@ -105,10 +119,9 @@ def run_impact_analysis(changed_models: list, model_arguments: list, is_ci: bool
             schema = item['schema']
             dimension = item['impact_analysis_arguments']['dimension']
             date_field = item['impact_analysis_arguments']['date_field']
+            thresholds = item['impact_analysis_arguments'].get('thresholds')
             metrics = item['impact_analysis_arguments']['metrics']
-            # store string format for jinja IN statement
             metrics_keys_str = ', '.join(f"'{key}'" for key in metrics.keys())
-
             schema_comparison_query = Template(
                 """
                 with old_table as (
@@ -171,13 +184,15 @@ def run_impact_analysis(changed_models: list, model_arguments: list, is_ci: bool
             )
             matching_column_names = execute_snowflake_query(rendered_schema_comparison_query, return_type="array")
 
+            # Set up processed_matching_column_names with the appropriate aggregation types
             if metrics_keys_str == "'all_numeric_columns'":
-                # use all matching columns with specified aggregation_type
-                processed_matching_column_names = [(key, 'sum') for key in matching_column_names]
+                all_numeric_aggregation = metrics.get("all_numeric_columns", "sum")  # Default to "sum" if not specified
+                processed_matching_column_names = [(key, all_numeric_aggregation) for key in matching_column_names]
             else:
-                # use specified columns and aggregation if they appear in matching columns
-                processed_matching_column_names = [(key, value) for key, value in metrics.items() if
-                                                   key in matching_column_names]
+                processed_matching_column_names = [
+                    (key, value) for key, value in metrics.items() if key in matching_column_names
+                ]
+
             aggregate_comparison_query = Template(
                 """
                 with old_table as (
@@ -260,9 +275,15 @@ def run_impact_analysis(changed_models: list, model_arguments: list, is_ci: bool
             columns_with_no_diff = []
 
             for column in matching_column_names:
+                if thresholds:
+                    threshold_value = int(thresholds.get("all_numeric_columns", thresholds.get(column, 1)))
+                else:
+                    threshold_value = 1
                 column_diff = f"{column.upper()}_DIFF"
                 if column_diff in aggregate_comparison_df.columns:
-                    filtered_results = aggregate_comparison_df[aggregate_comparison_df[column_diff].abs() > 1]
+                    filtered_results = aggregate_comparison_df[
+                        aggregate_comparison_df[column_diff].abs() >= threshold_value
+                        ]
                     (columns_with_diff if not filtered_results.empty else columns_with_no_diff).append(column)
 
             # if no columns have differences, use the total count of matching columns
@@ -280,17 +301,25 @@ def run_impact_analysis(changed_models: list, model_arguments: list, is_ci: bool
             log_message = base_message
 
             for column in columns_with_diff:
+                if thresholds:
+                    threshold_value = int(thresholds.get("all_numeric_columns", thresholds.get(column, 1)))
+                else:
+                    threshold_value = 1
                 column_diff = f"{column.upper()}_DIFF"
-                filtered_results = aggregate_comparison_df[aggregate_comparison_df[column_diff].abs() > 1]
+                aggregation = metrics.get("all_numeric_columns", metrics.get(column, 1))
+                column_header = f"{aggregation}({column})"
+                filtered_results = aggregate_comparison_df[
+                    aggregate_comparison_df[column_diff].abs() >= threshold_value
+                    ]
                 if not filtered_results.empty:
-                    result_header = f"Results for {column_diff}:\n"
+                    result_header = f"Results for {column} [threshold: {threshold_value}]:\n"
                     result_table = (
-                        f"| {dimension:<20} | {column_diff:<20} |\n"
-                        "|----------------------|----------------------|\n"
+                        f"| {dimension[:25]:<25} | {column_header[:35]:<35} |\n"
+                        "|---------------------------|-------------------------------------|\n"
                     )
                     result_rows = "\n".join(
-                        f"| {str(row[dimension.upper()])[:20]:<20} | "
-                        f"{str(row[column_diff])[:20]:<20} |"
+                        f"| {str(row[dimension.upper()])[:25]:<25} | "
+                        f"{str(row[column_diff])[:35]:<35} |"
                         for _, row in filtered_results.iterrows()
                     )
                     log_message += f"\n{result_header}{result_table}{result_rows}\n\n"
@@ -322,7 +351,7 @@ if __name__ == "__main__":
 
         models_w_args_list, models_impact_analysis_arguments = parse_ci_impact_analysis_config()
 
-        filtered_sql_files = [model for model in changed_sql_files if model in models_w_args_list]
+        filtered_sql_files = [model for model in models_w_args_list]
         if filtered_sql_files:
             run_impact_analysis(
                 changed_models=filtered_sql_files,

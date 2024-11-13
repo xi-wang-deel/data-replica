@@ -396,6 +396,9 @@ models:
         metrics: {
           column_name: "aggregation_type"
         }
+        thresholds: {
+          column_name: 100
+        }
       }
 ```
 * `dimension` - this column will be utilized to group the aggregated metrics and join between DB outputs
@@ -404,11 +407,15 @@ models:
   * This field needs to handle casting to `::date`, this cannot be a string format
 * `metrics` - this is a dictionary of columns and aggregation, utilized with a for loop to aggregate key KPIs 
   * For the metrics argument, you can specify `all_numeric_columns: "[aggregation_type]"` to apply a single aggregation type to all qualified columns of type `float` or `number`. See example below for more details on this approach.
+* `thresholds` - this is an optional arguemnt, contains a dictionary of columns and threshold value, utilized to filter the final output
+  * In the final comparison output, we will only consider a different above this threshold value, using abs()
 
 #### Config Considerations
 * ALL columns used as arguments above, must exist on the `model.yml` file
 * `dimension`, `date_field`, and `metrics` are required arguments for all configs
 * We support the following `aggregation_types`: [`sum`, `count_distinct`, `count`, `average`, `min`, `max`, `mean`, `median`]
+* All threshold arguments should be convertable to a numeric type
+* We will utilize a dependency mapping to execute the impact analysis check, meaning a change on a parent node will trigger the testing on the child node during CI
 * We validate the testing configuration during CI, however you can run this check using the [local test suite](../../../orchestration/local_test_suite/README.md)
   * `run_local_tests --parse`
 
