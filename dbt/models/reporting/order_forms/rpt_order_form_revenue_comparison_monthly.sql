@@ -5,12 +5,12 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'order_forms',
     unique_key = 'unique_key',
-    tags = ['daily']
+    tags = ['hourly']
 ) }}
 
 with of_line_items_monthly as (
     select * exclude (unique_key)
-    from {{ ref('rpt_order_form_line_items_monthly') }}
+    from {{ ref('rpt_order_form_opportunity_product_country_monthly') }}
 ),
 
 of_primary_products_rollup as (
@@ -21,10 +21,16 @@ of_primary_products_rollup as (
         organization_id,
         organization_name,
         primary_product_code,
-        sum(committed_recurring_revenue) as committed_recurring_revenue,
-        sum(committed_one_time_revenue) as committed_one_time_revenue,
-        sum(committed_revenue) as committed_revenue,
-        sum(committed_primary_recurring_quantity) as committed_primary_recurring_quantity
+
+        -- for loop for summations
+        -- each column has two version (with different prefix): no prefix and net_change_in_
+        {% for column in ["committed_recurring_revenue", "committed_one_time_revenue", "committed_revenue",
+                        "committed_primary_recurring_quantity", "committed_quantity"] %}
+            {% set columnloop = loop %}
+        {% for prefix in ["", "net_change_in_"] %}
+            sum({{ prefix ~ column }}) as {{ prefix ~ column }}{% if not (columnloop.last and loop.last) %},{% endif %}
+        {% endfor %}
+        {% endfor %}
     from of_line_items_monthly
     group by all
 ),
@@ -32,6 +38,7 @@ of_primary_products_rollup as (
 of_primary_products_monthly as (
     select
         *,
+
         -- window function on number of other primary product line items this month
         -- will be used downstream
         count(*) over (partition by reporting_month, organization_id) as count_primary_products_this_month
@@ -45,9 +52,10 @@ revenues_primary_products_monthly as (
         date_trunc(month, fr.revenue_date) as revenue_month,
         fr.organization_id,
         rs.primary_product_code,
-        sum(fr.revenue_in_usd) as total_revenue
+        sum(fr.revenue_in_usd) as total_revenue,
+        sum(case when rs.is_recurring then fr.revenue_in_usd end) as total_recurring_revenue
     from {{ ref('fact_revenues') }} as fr
-        left join {{ ref('dim_revenue_stream') }} as rs
+        left join {{ ref('stg_deel_revenue__revenue_streams') }} as rs
             on fr.revenue_stream_id = rs.revenue_stream_id
     where rs.primary_product_code is not null
     group by all
@@ -59,7 +67,8 @@ revenues_monthly as (
     select
         revenue_month,
         organization_id,
-        sum(total_revenue) as total_revenue
+        sum(total_revenue) as total_revenue,
+        sum(total_recurring_revenue) as total_recurring_revenue
     from revenues_primary_products_monthly
     group by all
 ),
@@ -67,20 +76,43 @@ revenues_monthly as (
 add_realized_metrics as (
     select
         ppm.*,
-        case
-            when (
-                ppm.primary_product_code not in ('other')
-                or (
-                    ppm.primary_product_code = 'missing_product'
-                    and ppm.count_primary_products_this_month = 1
-                )
-            )
-                then coalesce(rppm.total_revenue, missing_rm.total_revenue, 0)
-        end as net_realized_commitment,
+        ppm.primary_product_code != 'other' or (
+            ppm.primary_product_code = 'missing_product'
+            and ppm.count_primary_products_this_month = 1
+        ) as has_revenue_comparison,
+
+        -- two versions: committed revenue and committed recurring revenue
+        -- failing lint; manual compiled below
+        {# /*
+        {% for prefix in ["", "recurring_"] %}
+            case
+                when has_revenue_comparison
+                    then coalesce(rppm.total_{{ prefix }}revenue, missing_rm.total_{{ prefix }}revenue, 0)
+            end as net_realized_{{ prefix }}commitment,
+            least(ppm.committed_{{ prefix }}revenue, net_realized_{{ prefix }}commitment)
+                as gross_realized_{{ prefix }}commitment,
+            greatest(ppm.committed_{{ prefix }}revenue - net_realized_{{ prefix }}commitment, 0)
+                as under_realized_{{ prefix }}commitment,
+            greatest(net_realized_{{ prefix }}commitment - ppm.committed_{{ prefix }}revenue, 0)
+                as over_realized_{{ prefix }}commitment,
+            case when net_realized_{{ prefix }}commitment is null then ppm.committed_{{ prefix }}revenue end
+                as {{ prefix }}committed_no_comparison
+            {% if not loop.last %},{% endif %}
+        {% endfor %}
+        */ #}
+
+        case when has_revenue_comparison then coalesce(rppm.total_revenue, missing_rm.total_revenue, 0) end as net_realized_commitment,
         least(ppm.committed_revenue, net_realized_commitment) as gross_realized_commitment,
         greatest(ppm.committed_revenue - net_realized_commitment, 0) as under_realized_commitment,
         greatest(net_realized_commitment - ppm.committed_revenue, 0) as over_realized_commitment,
-        case when net_realized_commitment is null then ppm.committed_revenue end as committed_no_comparison
+        case when net_realized_commitment is null then ppm.committed_revenue end as committed_no_comparison,
+
+        case when has_revenue_comparison then coalesce(rppm.total_recurring_revenue, missing_rm.total_recurring_revenue, 0) end
+            as net_realized_recurring_commitment,
+        least(ppm.committed_recurring_revenue, net_realized_recurring_commitment) as gross_realized_recurring_commitment,
+        greatest(ppm.committed_recurring_revenue - net_realized_recurring_commitment, 0) as under_realized_recurring_commitment,
+        greatest(net_realized_recurring_commitment - ppm.committed_recurring_revenue, 0) as over_realized_recurring_commitment,
+        case when net_realized_recurring_commitment is null then ppm.committed_recurring_revenue end as recurring_committed_no_comparison
 
     from of_primary_products_monthly as ppm
         left join revenues_primary_products_monthly as rppm
@@ -175,7 +207,7 @@ cte_first_realized_metrics as (
     from cte_first_realized_month
 ),
 
-final as (
+add_opportunity_metrics as (
     select
         aoi.*,
         frm.opportunity_product_committed_start_month,
@@ -192,6 +224,51 @@ final as (
                 aoi.reporting_month = frm.reporting_month
                 and aoi.organization_id = frm.organization_id
                 and aoi.primary_product_code = frm.primary_product_code
+),
+
+/*===================================== ACTIVATABLE MONTHLY RECURRING REVENUE =====================================*/
+
+cte_activatable_recurring_revenue as (
+    -- for the committed recurring revenue in each month, what amount is activatable
+    select
+        m.unique_key,
+        -- in historical months, we need to compare with actuals
+        -- for future months, we use the latest month of actuals
+        case
+            when m.reporting_month < date_trunc(month, current_date) then m.reporting_month
+            else date_trunc(month, current_date) - interval '1 month'
+        end as activated_comparison_month,
+        coalesce(rppm.total_revenue, missing_rm.total_revenue, 0) as activated_recurring_revenue_estimate,
+        greatest_ignore_nulls(0, m.committed_recurring_revenue - activated_recurring_revenue_estimate)
+            as activatable_recurring_revenue
+
+    from add_opportunity_metrics as m
+        left join revenues_primary_products_monthly as rppm
+            on
+                activated_comparison_month = rppm.revenue_month
+                and m.organization_id = rppm.organization_id
+                and m.primary_product_code = rppm.primary_product_code
+        left join revenues_monthly as missing_rm
+            on
+            -- only join to missing_product if the org has no other primary products that month
+                activated_comparison_month = missing_rm.revenue_month
+                and m.organization_id = missing_rm.organization_id
+                and m.primary_product_code = 'missing_product'
+                and m.count_primary_products_this_month = 1
+
+    -- only for products that have a valid revenue comparison
+    where m.has_revenue_comparison = true
+),
+
+final as (
+    select
+        aom.*,
+        a.activated_comparison_month,
+        a.activated_recurring_revenue_estimate,
+        a.activatable_recurring_revenue
+    from add_opportunity_metrics as aom
+        left join cte_activatable_recurring_revenue as a
+            on aom.unique_key = a.unique_key
 )
 
 select *

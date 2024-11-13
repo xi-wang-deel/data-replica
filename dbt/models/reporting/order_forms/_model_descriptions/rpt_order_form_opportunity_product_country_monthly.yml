@@ -7,7 +7,7 @@ models:
     description: |
       Data Owner: GTM Analytics
       Description: Monthly spine of committed OFs with row presenting a Reporting Month + Organization ID + Opportunity ID + Primary Product Code + Product Code + Country.
-      Also includes net_change_ fields which measured the difference in Committed Revenues month-over-month, which means
+      Also includes net_change_in_ fields which measured the difference in Committed Revenues month-over-month, which means
       there is an extra month after the product's Commitment End Month to measure the negative net_change in Committed Revenues
       (i.e. Committed Revenues goes to $0).
 

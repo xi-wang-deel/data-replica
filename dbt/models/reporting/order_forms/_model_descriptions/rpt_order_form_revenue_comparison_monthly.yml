@@ -8,6 +8,8 @@ models:
       Data Owner: GTM Analytics
 
       Description: For each expected revenue by primary product, compares revenue actuals each month.
+      
+      Refresh frequency is hourly to keep in sync with fact_revenues, but Order Form data upstream is daily. 
 
     columns:
       - name: unique_key
@@ -36,7 +38,7 @@ models:
       - name: committed_recurring_revenue
         description: |
           {{ doc("rpt_order_form_opportunity_product_country_monthly__committed_recurring_revenue") }}
-          
+
       - name: committed_one_time_revenue
         description: |
           {{ doc("rpt_order_form_opportunity_product_country_monthly__committed_one_time_revenue") }}
@@ -120,3 +122,39 @@ models:
       - name: months_since_committed_start_month
         description: |
           {{ doc("rpt_order_form_revenue_comparison_monthly__months_since_committed_start_month") }}
+
+      - name: net_change_in_committed_recurring_revenue
+        description: |
+          {{ doc("rpt_order_form_opportunity_product_country_monthly__net_change_in_committed_recurring_revenue") }}
+
+      - name: net_change_in_committed_one_time_revenue
+        description: |
+          {{ doc("rpt_order_form_opportunity_product_country_monthly__net_change_in_committed_one_time_revenue") }}
+
+      - name: net_change_in_committed_primary_recurring_quantity
+        description: |
+          {{ doc("rpt_order_form_opportunity_product_country_monthly__net_change_in_committed_primary_recurring_quantity") }}
+
+      - name: net_change_in_committed_quantity
+        description: |
+          {{ doc("rpt_order_form_opportunity_product_country_monthly__net_change_in_committed_quantity") }}
+
+      - name: net_change_in_committed_revenue
+        description: |
+          {{ doc("rpt_order_form_opportunity_product_country_monthly__net_change_in_committed_revenue") }}
+
+      - name: has_revenue_comparison
+        description: |
+          {{ doc("rpt_order_form_revenue_comparison_monthly__has_revenue_comparison") }}
+
+      - name: activated_comparison_month
+        description: |
+          {{ doc("rpt_order_form_revenue_comparison_monthly__activated_comparison_month") }}
+
+      - name: activated_recurring_revenue_estimate
+        description: |
+          {{ doc("rpt_order_form_revenue_comparison_monthly__activated_recurring_revenue_estimate") }}
+
+      - name: activatable_recurring_revenue
+        description: |
+          {{ doc("rpt_order_form_revenue_comparison_monthly__activatable_recurring_revenue") }}

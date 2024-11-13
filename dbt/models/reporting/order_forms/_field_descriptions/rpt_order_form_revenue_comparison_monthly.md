@@ -85,5 +85,24 @@ When Months to Realized is 0 or 1.
 Number of months between the Committed Start Month and the current month.
 {% enddocs %}
 
+{% docs rpt_order_form_revenue_comparison_monthly__has_revenue_comparison %}
+Logic for whether we can determine the Realized Commitment for the given organization and primary_product_code.
+{% enddocs %}
 
+{% docs rpt_order_form_revenue_comparison_monthly__activated_comparison_month %}
+Determines the month of comparison used to calculate activated_recurring_revenue_estimate.
+For the current and future months, use the latest completed month.
+For prior months, use the same prior month.
+{% enddocs %}
 
+{% docs rpt_order_form_revenue_comparison_monthly__activated_recurring_revenue_estimate %}
+The actual or estimated recurring revenue realized in the activated_comparison_month.
+For the current and future months, use net_realized_commitment in the latest completed month (making this an estimate).
+For prior months, it is equal to net_realized_commitment in that month.
+{% enddocs %}
+
+{% docs rpt_order_form_revenue_comparison_monthly__activatable_recurring_revenue %}
+Estimates the amount of Committed Recurring Revenue that can be converted into client spending, which the client is not yet spending today.  
+Difference between committed_recurring_revenue and activated_recurring_revenue_estimate.
+Can't be a negative amount.
+{% enddocs %}

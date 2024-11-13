@@ -15,7 +15,14 @@ prepaid_billing_client_contracts as (
     select * from {{ ref('stg_deel_public__prepaid_billing_client_contracts') }}
     where
         organization_id is not null
-        and status in ('ACTIVE', 'NOT_STARTED', 'COMPLETED', 'TERMINATED')
+        and status in ('ACTIVE', 'NOT_STARTED', 'COMPLETED')
+),
+
+terminated_prepaid_billing_client_contracts as (
+    select * from {{ ref('stg_deel_public__prepaid_billing_client_contracts') }}
+    where
+        organization_id is not null
+        and status = 'TERMINATED'
 ),
 
 prepaid_billing_order_cost as (
@@ -66,6 +73,14 @@ sfdc_sign_date as ( -- Gets the signature date - Uses daily snapshots for fallba
             on od.id = so.opportunity_id
     where od.deal_room_status_c = 'WON'
     group by 1
+),
+
+superseded_opp_ids as (
+    select distinct superseding_sync_reference as opportunity_id
+    from prepaid_billing_client_contracts
+    where
+        is_superseding
+        and superseding_sync_reference != sync_reference
 ),
 
 
@@ -269,8 +284,8 @@ sfdc_recurring_products as (
         left join salesforce_opportunity as o
             on oli.opportunity_id = o.opportunity_id
     where
-        o.deal_type = 'Committed'
-        and o.deal_room_status = 'WON'
+        -- o.deal_type = 'Committed' -- excluded due to synced OFs to non-Committed deal_type
+        o.deal_room_status = 'WON'
         and oli.product_code != 'GP End of the Year Report' -- manual exclusion
         and oli.order_form_year is not null
 ),
@@ -390,11 +405,24 @@ sfdc_of_line_items as (
 
     where
         -- either the opp is already getting synced,
-        -- or the opp has as a Committed Deal Type and has a WON DealRoom Status
-        cc.opportunity_id is not null
-        or (
-            o.deal_type = 'Committed'
-            and o.deal_room_status = 'WON'
+        -- or the opp has as a Committed Deal Type and has a WON DealRoom Status and is not Closed Lost
+        (
+            cc.opportunity_id is not null
+            or (
+                o.deal_type = 'Committed'
+                and o.deal_room_status = 'WON'
+                and o.stage_name != 'Closed Lost'
+            )
+        )
+        -- exclude superseded
+        and not exists (select 1 from superseded_opp_ids as s where s.opportunity_id = oli.opportunity_id)
+        -- exclude if salesforce only (unsynced) and it would have matched a terminated admin contract
+        -- TODO: revisit this exclusion
+        and
+        iff(
+            sync_status = 'Salesforce only',
+            not exists (select 1 from terminated_prepaid_billing_client_contracts as t where t.sync_reference = oli.opportunity_id),
+            true
         )
 ),
 

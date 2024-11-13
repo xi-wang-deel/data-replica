@@ -40,8 +40,13 @@ monthly_spine as (
         -- committed_revenue (recurring + one-time) will be calculated downstream
         {% for column in ["committed_monthly_recurring_revenue", "committed_one_time_revenue",
                         "committed_primary_recurring_quantity", "committed_quantity"] %}
-        sum(case when ma.reporting_month != li.committed_revenue_end_month + interval '1 month' then {{ column }} end)
-            as {{ column }}{% if not loop.last %},{% endif %}
+        sum(
+            case
+                when
+                    li.committed_revenue_start_month <= ma.reporting_month
+                    and li.committed_revenue_end_month >= ma.reporting_month then {{ column }}
+            end
+        ) as {{ column }}{% if not loop.last %},{% endif %}
     {% endfor %}
     from of_line_items as li
         left join month_array as ma
