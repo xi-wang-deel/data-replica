@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_looker_deel__role
+    config:
+      group: data_platform
     description: |
       Data Owner: Analytics Engineering Team
 

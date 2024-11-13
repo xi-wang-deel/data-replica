@@ -2,16 +2,58 @@ version: 2
 
 models:
   - name: stg_looker_deel__users
+    config:
+      group: data_platform
     description: |
-      Data Owner: Analytics Engineering Team
-
       Slack Channel ID: C0514AZSN9Z
 
       Table for staging looker user data from the looker.users source.
 
     columns:
       - name: user_id
-        description: ""
+        description: |
+          {{ doc('stg_looker_deel_users__user_id') }}
+        data_type: INTEGER
         data_tests:
           - unique
           - not_null
+
+      - name: user_email
+        description: |
+          {{ doc('stg_looker_deel_users__email') }}
+        data_type: VARCHAR
+
+      - name: is_disabled
+        description: |
+          {{ doc('stg_looker_deel_users__is_disabled') }}
+        data_type: BOOLEAN
+
+      - name: is_presumed_looker_employee
+        description: |
+          {{ doc('stg_looker_deel_users__is_presumed_looker_employee') }}
+        data_type: BOOLEAN
+
+      - name: is_verified_looker_employee
+        description: |
+          {{ doc('stg_looker_deel_users__is_verified_looker_employee') }}
+        data_type: BOOLEAN
+
+      - name: google_login_at
+        description: |
+          {{ doc('stg_looker_deel_users__google_login_at') }}
+        data_type: TIMESTAMP
+
+      - name: email_login_at
+        description: |
+          {{ doc('stg_looker_deel_users__email_login_at') }}
+        data_type: TIMESTAMP
+
+      - name: saml_login_at
+        description: |
+          {{ doc('stg_looker_deel_users__saml_login_at') }}
+        data_type: TIMESTAMP
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc('stg_looker_deel_users___fivetran_synced') }}
+        data_type: TIMESTAMP

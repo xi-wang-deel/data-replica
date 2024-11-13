@@ -28,6 +28,7 @@ highest_value_role as ( -- bring in pricing info per role and qualify for ONLY t
         ur.user_id,
         ur.role_id,
         r.role_name as highest_value_role_name,
+        r.role_billing_group as highest_value_role_billing_group,
         r.role_price as highest_value_role_price
     from looker_user_roles as ur
         left join looker_roles as r
@@ -41,7 +42,8 @@ final as ( -- bring in coalesce for embedded users
         ur.user_id,
         ur.role_id,
         ur.highest_value_role_name,
-        iff(luce.is_embedded_user = true, 37.48, ur.highest_value_role_price) as highest_value_role_price
+        ur.highest_value_role_billing_group,
+        ur.highest_value_role_price
     from highest_value_role as ur
         left join looker_user_credential_embed as luce
             on ur.user_id = luce.user_id

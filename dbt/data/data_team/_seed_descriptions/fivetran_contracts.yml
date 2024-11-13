@@ -1,0 +1,49 @@
+version: 2
+
+seeds:
+  - name: fivetran_contracts
+    config:
+      enabled: true
+      persist_docs: { "relation": true, "columns": true }
+    description: |
+      This table contains the Fivetran contracts, its commitment values and due dates.
+    columns:
+      - name: contract_id
+        description: |
+          {{ doc('data_team__fivetran_contracts__contract_id') }}
+        data_type: INTEGER 
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_start_date
+        description: |
+          {{ doc('data_team__fivetran_contracts__contract_start_date') }}
+        data_type: DATE
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_end_date
+        description: |
+          {{ doc('data_team__fivetran_contracts__contract_end_date') }}
+        data_type: DATE
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_commitment
+        description: |
+          {{ doc('data_team__fivetran_contracts__contract_commitment') }}
+        data_type: FLOAT
+        data_tests:
+          - not_null
+
+      - name: enabled
+        description: |
+          {{ doc('data_team__fivetran_contracts__enabled') }}
+        data_type: BOOLEAN
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['FALSE', 'TRUE']

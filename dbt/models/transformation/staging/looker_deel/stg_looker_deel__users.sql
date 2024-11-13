@@ -23,7 +23,7 @@ with final as (
 
         -- Timestamps
         credentials_google['logged_in_at']::timestamp as google_login_at,
-        credentials_email_logged_in_at as email_login_at,
+        credentials_email_logged_in_at::timestamp as email_login_at,
         credentials_saml['logged_in_at']::timestamp as saml_login_at,
         array_max([google_login_at, email_login_at, saml_login_at])::timestamp as max_login_at,
         _fivetran_synced

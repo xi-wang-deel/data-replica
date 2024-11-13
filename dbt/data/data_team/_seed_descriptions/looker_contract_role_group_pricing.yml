@@ -1,0 +1,53 @@
+version: 2
+
+seeds:
+  - name: looker_contract_role_group_pricing
+    config:
+      enabled: true
+      persist_docs: { "relation": true, "columns": true }
+    description: |
+      This table contains the pricing by user role for a Looker contract.
+    columns:
+      - name: role_group_pricing_id
+        description: |
+          {{ doc('data_team__looker_contract_role_group_pricing__role_group_pricing_id') }}
+        data_type: INTEGER
+        data_tests:
+          - not_null
+
+      - name: looker_contract_id
+        description: |
+          {{ doc('data_team__looker_contract_role_group_pricing__looker_contract_id') }}
+        data_type: INTEGER
+        data_tests:
+          - not_null
+
+      - name: role_group
+        description: |
+          {{ doc('data_team__looker_contract_role_group_pricing__role_group') }}
+        data_type: VARCHAR
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['developer', 'user', 'viewer']
+    
+      - name: commitment_amount
+        description: |
+          {{ doc('data_team__looker_contract_role_group_pricing__commitment_amount') }}
+        data_type: INTEGER
+        data_tests:
+          - not_null
+
+      - name: commitment_unit_price
+        description: |
+          {{ doc('data_team__looker_contract_role_group_pricing__commitment_unit_price') }}
+        data_type: FLOAT
+        data_tests:
+          - not_null
+
+      - name: commitment_total_price
+        description: |
+          {{ doc('data_team__looker_contract_role_group_pricing__commitment_total_price') }}
+        data_type: FLOAT
+        data_tests:
+          - not_null

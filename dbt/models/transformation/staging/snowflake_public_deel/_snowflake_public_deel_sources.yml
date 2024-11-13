@@ -9,6 +9,7 @@ sources:
       - name: remaining_balance_daily
       - name: contract_items
       - name: warehouse_metering_history
+      - name: database_storage_usage_history
 
   - name: public
     database: RAW

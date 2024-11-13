@@ -1,0 +1,4 @@
+role_group_pricing_id,looker_contract_id,role_group,commitment_amount,commitment_unit_price,commitment_total_price
+1,1,developer,74,64.61,57375.90
+2,1,user,440,37.48,229353.12
+3,1,viewer,740,3.23,28691.28

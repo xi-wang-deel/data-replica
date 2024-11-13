@@ -21,3 +21,4 @@ sources:
       - name: fivetran_platform__usage_mar_destination_history
       - name: fivetran_platform__connector_status
       - name: fivetran_platform__audit_table
+      - name: fivetran_platform__connector_daily_events

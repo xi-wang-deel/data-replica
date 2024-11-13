@@ -1,0 +1,57 @@
+version: 2
+
+models:
+  - name: looker_users_by_role_daily
+    config:
+      group: data_platform
+    description: |
+      A table containing the daily Looker users state, this table contains a daily count of existing
+      users on Snowflake and their respective roles, it works as a snapshot of the current state of
+      users for a given data.
+    columns:
+      - name: unique_key
+        description: |
+          A unique hash key that identifies the record uniqueness. This field is generated based on
+          the following fields: reference_date, highest_value_role_name and highest_value_role_price.
+        data_type: VARCHAR
+        data_tests:
+          - unique
+          - not_null
+
+      - name: reference_date
+        description: |
+          A date field which represents the day when the lookers users' state was registered.
+        data_type: DATE
+        data_tests:
+          - not_null
+
+      - name: highest_value_role_billing_group
+        description: |
+          {{ doc('int_looker_user_role_price__highest_value_role_billing_group') }}
+        data_type: VARCHAR
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['developer', 'user', 'viewer']
+
+
+      - name: highest_value_role_price
+        description: |
+          {{ doc('int_looker_user_role_price__highest_value_role_price') }}
+        data_type: FLOAT
+        data_tests:
+          - not_null
+
+      - name: total_users
+        description: |
+          {{ doc('looker_usage__looker_users_by_role_daily__total_users') }}
+        data_type: INTEGER
+        data_tests:
+          - not_null
+
+      - name: total_price
+        description: |
+          {{ doc('looker_usage__looker_users_by_role_daily__total_price') }}
+        data_type: FLOAT
+        data_tests:
+          - not_null
