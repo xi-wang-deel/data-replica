@@ -255,7 +255,7 @@ view: fact_ops_workbench_tasks {
 
   dimension: created_by_user_email {
     type: string
-    sql: ${TABLE}."created_by_user_email" ;;
+    sql: ${TABLE}."CREATED_BY_USER_EMAIL" ;;
     description: "Email of the user that created the task"
   }
 #}
