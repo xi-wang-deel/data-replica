@@ -1859,6 +1859,10 @@ with revenue_union as (
             when type = 'deel_entity_setup_fee' then 111
             when type = 'netx_fee' then 112
             when type = 'office_solution_fee' then 113
+            when type = 'cor_start_delay' then 133
+            when type = 'ic_start_delay' then 134
+            when type = 'eor_start_delay' then 135
+            when type = 'gp_start_delay' then 136
         end as revenue_stream_id,
         null as payment_method,
         profile_id,

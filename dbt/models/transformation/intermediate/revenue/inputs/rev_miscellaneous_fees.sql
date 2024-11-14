@@ -6,6 +6,10 @@
     tags = ['hourly', 'revenue']
 ) }}
 
+{% set miscellaneous_fees = ('netx_fee', 'deel_entity_setup_fee', 'office_solution_fee', 'cor_start_delay',
+    'ic_start_delay', 'eor_start_delay', 'gp_start_delay')
+    %}
+
 with conversion as (
     select
         conversion_date,
@@ -23,7 +27,7 @@ service_reports as (
         amount as miscellaneous_fee
     from {{ ref('stg_deel_public__service_reports') }}
     where
-        type in ('netx_fee', 'deel_entity_setup_fee', 'office_solution_fee')
+        type in {{ miscellaneous_fees }}
         and status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
 ),
 
@@ -44,8 +48,8 @@ invoices as (
         currency
     from {{ ref('stg_deel_public__invoice') }}
     where
-        contract_id in (-246, -233)
-        and type in ('NETX_FEE', 'ENTITY_SETUP_SERVICE', 'OFFICE_SOLUTION_SERVICE')
+        contract_id in (-246, -233, -261)
+        and type in ('NETX_FEE', 'ENTITY_SETUP_SERVICE', 'OFFICE_SOLUTION_SERVICE', 'IMPLEMENTATION_DELAY')
         and status in ('pending', 'processing', 'paid', 'open')
 ),
 
