@@ -295,6 +295,18 @@ view: attribution {
       sql: ${TABLE}."PRODUCTS_OF_INTEREST" ;;
     }
 
+  dimension: mql_reason {
+    group_label: "Prospect Details"
+    type: string
+    sql: ${TABLE}."MQL_REASON" ;;
+  }
+
+  dimension: mql_reason_details {
+    group_label: "Prospect Details"
+    type: string
+    sql: ${TABLE}."MQL_REASON_DETAILS" ;;
+  }
+
     dimension: prospect_company_name {
       group_label: "Prospect Company Details"
       type: string
