@@ -24,18 +24,6 @@ with ns_transactions_lines as (
         account_number = '131001' -- Account receivable to track
         and reversal_date is null
         and external_id is not null
-        and journal_type in (
-            'INVOICE_ISSUED_ICP',
-            'INVOICE_ISSUED_SHIELD_MSA',
-            'INVOICE_ISSUED_VENDOR',
-            'INVOICE_ISSUED_CLIENT_SHIELD',
-            'Invoice created',
-            'DEEL_EOR_INVOICE_ISSUED',
-            'AFFILIATE_EOR_INVOICE_ISSUED',
-            'RELATED_PARTY_EOR_INVOICE_ISSUED',
-            'EOR_SUBSIDIARY_INTERCOMPANY'
-        ) -- All journal types that are not client payments.
-
 ),
 
 ns_aggregated as (
