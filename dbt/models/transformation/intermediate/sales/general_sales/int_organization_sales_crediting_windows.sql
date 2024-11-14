@@ -1,4 +1,4 @@
---int_organization_sales_crediting_windows.sql
+--int_organization_sales_crediting_windows
 {{ config(
     materialized = 'table',
     schema = 'sales',
@@ -23,7 +23,7 @@ with payments as (
         iff(contract_id in (-230, -243), true, false) as bc_flag, -- picking out ic & background check invoices to be used in the window logic
         iff(status = 'processing', datediff(day, paid_at, current_date), null) as time_in_processing
     from
-        {{ ref('base_invoices') }}
+        {{ ref('int_child_invoices') }}
     where
 
         type in {{ crediting_window_invoice_types }}
@@ -63,7 +63,7 @@ org_new_biz_window as (--Here we'll define how many days since last payment/depo
         or days_since_last_payment_or_deposit is null -- it will be null if a company never got a period of 180 days without payment
 ),
 
-first_prod_payments as ( -- used to identify the first invoice payments for IC and non IC products 
+first_prod_payments as ( -- used to identify the first invoice payments for IC and non IC products
 
     select
         nbw.organization_id,
@@ -83,7 +83,7 @@ first_prod_payments as ( -- used to identify the first invoice payments for IC a
 ),
 
 salesforce_enrichment as (
-    -- use this for both account onwer segment and team as well sa the exception days 
+    -- use this for both account onwer segment and team as well sa the exception days
     select
         account_name,
         account_id,
@@ -149,7 +149,7 @@ window_working as (
             over (partition by fpp.organization_id order by non_ic_or_bc_first_payment_or_deposit asc)
             as first_non_ic_or_bc_payment_date,
 
-        -- if the account is not assigned to a gwc then we restart the crediting window when an org hasnt paid for >6 months 
+        -- if the account is not assigned to a gwc then we restart the crediting window when an org hasnt paid for >6 months
         iff(is_gwc, first_payment_date, fpp.first_payment_or_deposit)::date as all_crediting_window_start_date,
         iff(is_gwc, first_ic_payment_date, fpp.ic_first_payment_or_deposit)::date as ic_crediting_window_start_date,
         iff(is_gwc, first_non_ic_or_bc_payment_date, non_ic_or_bc_first_payment_or_deposit)::date as non_ic_bc_crediting_window_start_date,
