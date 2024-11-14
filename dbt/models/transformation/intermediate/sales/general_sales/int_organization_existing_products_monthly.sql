@@ -7,7 +7,12 @@
 
 with fact_invoices as (
     select *
-    from {{ ref('base_invoices') }}
+    from {{ ref('int_child_invoices') }}
+
+    union all
+
+    select *
+    from {{ ref('int_payment_statements') }}
 ),
 
 fact_revenues as (
