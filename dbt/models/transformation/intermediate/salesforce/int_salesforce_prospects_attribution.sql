@@ -143,6 +143,8 @@ final as (
         prospect_company_size_segment,
         days_since_last_touch,
         products_of_interest,
+        mql_reason,
+        mql_reason_details,
 
         -- Attribution multipliers
         multiplier,

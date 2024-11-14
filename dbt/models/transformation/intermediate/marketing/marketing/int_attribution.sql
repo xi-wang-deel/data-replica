@@ -70,6 +70,8 @@ select
     opportunities.product_code_list,
     opportunities.qualifying_source_category,
     prospects.products_of_interest,
+    prospects.mql_reason,
+    prospects.mql_reason_details,
 
     -- Numerics
     prospects.days_since_last_touch,
