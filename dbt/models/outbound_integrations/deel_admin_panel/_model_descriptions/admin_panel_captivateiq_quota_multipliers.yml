@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: admin_panel_captivateiq_quota_multipliers
+    config:
+      group: sales
+    description: |
+      This model is the outbound_integration version of admin_panel_captivateiq_quota_multipliers. 
+      This table is a mapping of the quota modifier that shouldbe applied based on the number of products sold by the rep in each opportunity. The idea is to encourage
+      more products to be sold so the rep is rewarded when they sell more and they add cross sell products.
+
+      Data Owner: Floss Pearson
+      Business Owner: Brian Zelesky
+      Slack Channel ID: U06MAQTMF40
+
+    columns:
+      - name: unique_id
+        description: |
+            {{ doc("admin_panel_captivateiq_quota_multipliers__unique_id") }}
+        data_tests:
+          - unique
+  
+      - name: core
+        description: |
+            {{ doc("admin_panel_captivateiq_quota_multipliers__core") }}
+
+      - name: sor
+        description: |
+            {{ doc("admin_panel_captivateiq_quota_multipliers__sor") }}
+
+      - name: total
+        description: |
+            {{ doc("admin_panel_captivateiq_quota_multipliers__total") }}
+
+      - name: cross_sell_multiplier
+        description: |
+            {{ doc("admin_panel_captivateiq_quota_multipliers__cross_sell_multiplier") }}
+
+      - name: valid_from
+        description: |
+            {{ doc("admin_panel_captivateiq_quota_multipliers__valid_from") }}
+      
+      - name: valid_until
+        description: |
+            {{ doc("admin_panel_captivateiq_quota_multipliers__valid_until") }}
