@@ -8,6 +8,11 @@ Invoice id from netsuite.
 Invoice id from fact_invoices.
 {% enddocs %}
 
+{% docs rpt_open_invoice_reconciliation__contract_id %}
+Id of the contract coming from the platform invoice.
+{% enddocs %}
+
+
 {% docs rpt_open_invoice_reconciliation__admin_dash_link %}
 Link to the invoice on admin
 {% enddocs %}

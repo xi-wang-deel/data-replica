@@ -31,7 +31,7 @@ with ns_transactions_lines as (
             'INVOICE_ISSUED_CLIENT_SHIELD',
             'Invoice created',
             'DEEL_EOR_INVOICE_ISSUED',
-            'AFFILIATE_EOR_INVOICE_ISSUE',
+            'AFFILIATE_EOR_INVOICE_ISSUED',
             'RELATED_PARTY_EOR_INVOICE_ISSUED',
             'EOR_SUBSIDIARY_INTERCOMPANY'
         ) -- All journal types that are not client payments.
@@ -71,6 +71,7 @@ platform_invoice as (
         le.legal_entity_name,
         ler.legal_entity_name as billing_entity,
         i.organization_id as internal_org_id,
+        i.contract_id,
         org.name as organization_name,
         le.country_code,
         i.admin_dash_link,
@@ -100,6 +101,7 @@ platform_aggregated as (
     select
         internal_org_id,
         invoice_id,
+        contract_id,
         admin_dash_link,
         issued_at,
         paid_at,
@@ -117,6 +119,7 @@ platform_to_ns as (
         -- IDs
         p.invoice_id as platform_invoice_id,
         n.ns_platform_invoice_id as ns_invoice_id,
+        p.contract_id,
 
         -- Numerics
         round(p.platform_invoice_amount_lc, 2) as platform_invoice_amount_lc,
@@ -187,6 +190,7 @@ final as (
         -- IDs
         platform_invoice_id,
         ns_invoice_id,
+        contract_id,
 
         -- Strings
         ns_journal_entry,

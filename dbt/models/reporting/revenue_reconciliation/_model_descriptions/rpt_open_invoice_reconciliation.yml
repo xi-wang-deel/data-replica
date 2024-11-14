@@ -18,6 +18,10 @@ models:
         description: |
           {{ doc("rpt_open_invoice_reconciliation__platform_invoice_id") }}
 
+      - name: contract_id
+        description: |
+          {{ doc("rpt_open_invoice_reconciliation__contract_id") }}
+
       - name: admin_dash_link
         description: |
           {{ doc("rpt_open_invoice_reconciliation__admin_dash_link") }}
