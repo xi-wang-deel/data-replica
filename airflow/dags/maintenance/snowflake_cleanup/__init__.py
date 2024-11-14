@@ -7,7 +7,7 @@ from datetime import timedelta
 from airflow.decorators import dag, task, task_group
 from airflow.utils.dates import days_ago
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
-from airflow.operators.bash import BashOperator
+from deel_custom_packages.operators.bash import CustomBashOperator
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from maintenance.snowflake_cleanup.snowflake_cleanup_utils import (
     parse_manifest,
@@ -120,7 +120,7 @@ def main():
             parse_manifest()
             log.info("load_manifest run successfully.")
 
-        dbt_build = BashOperator(
+        dbt_build = CustomBashOperator(
             task_id="dbt_build",
             bash_command=f"dbt --use-experimental-parser build -s tag:dbt_manifest {DBT_CONFIG}",
         )
