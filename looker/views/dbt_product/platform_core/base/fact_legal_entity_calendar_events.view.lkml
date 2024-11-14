@@ -66,6 +66,12 @@ view: fact_legal_entity_calendar_events {
     description: "Event description associated with legal entity."
   }
 
+  dimension: responsibility {
+    type: string
+    sql: ${TABLE}.responsibility ;;
+    description: "Responsible for calendar event. Can be 'deel' or null"
+  }
+
   dimension_group: event_start_date {
     type: time
     timeframes: [
