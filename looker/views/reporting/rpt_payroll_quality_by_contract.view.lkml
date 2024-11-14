@@ -600,8 +600,8 @@ view: rpt_payroll_quality_by_contract {
     This field shows the payslip publishing date for the last payslip for a specific contract and payroll cycle"
   }
 
-  measure: count_g2n {
-    type: sum
+  dimension: count_g2n {
+    type: number
     value_format_name: decimal_0
     sql: ${TABLE}.count_g2n ;;
     description: "Count number of total G2N"
@@ -628,8 +628,8 @@ view: rpt_payroll_quality_by_contract {
     description: "Count overall rejections"
   }
 
-  measure: count_rejected_by_client {
-    type: sum
+  dimension: count_rejected_by_client {
+    type: number
     value_format_name: decimal_0
     sql: ${TABLE}.count_rejected_by_client ;;
     description: "Count rejections by client"
@@ -705,6 +705,7 @@ view: rpt_payroll_quality_by_contract {
 
   measure: count_payroll_cycles_with_late_payments {
     type: count_distinct
+    group_label: "Bad Cycles"
     sql: ${TABLE}.payroll_event_id ;;
     description: "Count distinct payroll cycles with any late payments"
     filters: [ was_payment_ontime: "no"]
@@ -713,6 +714,7 @@ view: rpt_payroll_quality_by_contract {
 
   measure: count_payroll_cycles_with_payslip_deleted {
     type: count_distinct
+    group_label: "Bad Cycles"
     sql: ${TABLE}.payroll_event_id ;;
     description: "Count distinct payroll cycles with any deleted payslip"
     filters: [ has_payslip_deleted: "yes"]
@@ -721,11 +723,67 @@ view: rpt_payroll_quality_by_contract {
 
   measure: count_payroll_cycles_with_customers_issue {
     type: count_distinct
+    group_label: "Bad Cycles"
     sql: ${TABLE}.payroll_event_id ;;
     description: "Count distinct payroll cycles with any customer issues"
     filters: [ has_customer_contact: "yes"]
     drill_fields: [cycle_details*]
   }
+
+  measure: count_payroll_cycles_sibmitted_later_than_2_days {
+    type: count_distinct
+    group_label: "Satisfactory Cycles"
+    sql: ${TABLE}.payroll_event_id ;;
+    description: "Count distinct payroll cycles with submission later than 2 days"
+    filters: [ was_payroll_submission_late_more_than_2days: "yes"]
+    drill_fields: [cycle_details*]
+  }
+
+  measure: count_payroll_cycles_reverted {
+    type: count_distinct
+    group_label: "Satisfactory Cycles"
+    sql: ${TABLE}.payroll_event_id ;;
+    description: "Count distinct payroll cycles that were reverted at least once"
+    filters: [ was_payroll_reverted: "yes"]
+    drill_fields: [cycle_details*]
+  }
+
+  measure: count_payroll_cycles_rejected_by_client_once {
+    type: count_distinct
+    group_label: "Satisfactory Cycles"
+    sql: ${TABLE}.payroll_event_id ;;
+    description: "Count distinct payroll cycles that were rejected by client once"
+    filters: [ count_rejected_by_client: "1"]
+    drill_fields: [cycle_details*]
+  }
+
+  measure: count_payroll_cycles_late_payslips_published {
+    type: count_distinct
+    group_label: "Satisfactory Cycles"
+    sql: ${TABLE}.payroll_event_id ;;
+    description: "Count distinct payroll cycles that were rejected by client once"
+    filters: [ payslip_publishing_status: "late, overdue"]
+    drill_fields: [cycle_details*]
+  }
+
+  measure: count_payroll_cycles_reuploaded_payslip {
+    type: count_distinct
+    group_label: "Satisfactory Cycles"
+    sql: ${TABLE}.payroll_event_id ;;
+    description: "Count distinct payroll cycles that reuploaded payslip after publishing date"
+    filters: [ has_payslip_reuploaded_after_publishing_date: "yes"]
+    drill_fields: [cycle_details*]
+  }
+
+  measure: count_payroll_cycles_g2n_changed_once {
+    type: count_distinct
+    group_label: "Satisfactory Cycles"
+    sql: ${TABLE}.payroll_event_id ;;
+    description: "Count distinct payroll cycles that g2n content changed once"
+    filters: [ count_g2n: "2"]
+    drill_fields: [cycle_details*]
+  }
+
 
 
   set: detail {
