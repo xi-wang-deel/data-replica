@@ -35,6 +35,12 @@ view: rpt_open_invoice_reconciliation {
     description: "Invoice id from netsuite"
   }
 
+  dimension: contract_id {
+    type: string
+    sql: ${TABLE}.contract_id ;;
+    description: "Contract id from platform"
+  }
+
   dimension: ns_journal_entry {
     type: string
     sql: ${TABLE}.ns_journal_entry ;;

@@ -6,6 +6,7 @@ include: "../views/dbt_finance/*/*.view.lkml"
 
 # Specific other schemas includes, order alphabetically
 
+include: "../views/dbt_contracts/*/*dim_contracts.view.lkml"
 include: "../views/dbt/dim_country.view.lkml"
 include: "../views/dbt_postgres_rds/dim_profile.view.lkml"
 include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
@@ -165,6 +166,13 @@ explore: rpt_open_invoice_reconciliation {
   description: "This table reconciles open invoices data with NetSuite transaction lines, providing transaction details, currency, and amount comparisons to identify discrepancies and ensure data consistency."
   label: "NetSuite | Open Invoice Reconciliation"
   view_label: "» Open Invoice Reconciliation"
+  join: dim_contracts {
+    from: dim_contracts
+    view_label: "01. Contract"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${rpt_open_invoice_reconciliation.contract_id} = ${dim_contracts.contract_id} ;;
+  }
 }
 
 # VALUE FORMATS
