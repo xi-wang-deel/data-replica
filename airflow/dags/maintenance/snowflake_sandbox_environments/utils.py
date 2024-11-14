@@ -214,17 +214,6 @@ def generate_dev_environment(prefix: str, db: str, manual_config: bool = False):
         to role REPORTER;
     """
 
-    dev_people_analytics_sales_developer_grants = """
-        grant usage on database dev_people_analytics to role people_analytics_sales_developer;
-        grant usage on schema dev_people_analytics.dbt_sales_commissions to role people_analytics_sales_developer;
-
-        -- future grants at schema level take precedence over future grants at DB level
-        grant select on future tables in schema dev_people_analytics.dbt_sales_commissions
-            TO ROLE people_analytics_sales_developer;
-        grant select on tables in schema dev_people_analytics.dbt_sales_commissions
-            TO ROLE people_analytics_sales_developer;
-    """
-
     people_analytics_qry = """
         select distinct lower(coalesce(env.preferred_db_prefix, env.first_name||left(env.last_name,1))) as prefix
         from snowflake.account_usage.grants_to_users as grt
@@ -260,7 +249,6 @@ def generate_dev_environment(prefix: str, db: str, manual_config: bool = False):
             clone_sql
             + developer_grants
             + reporter_grants.format(role="PEOPLE_ANALYTICS_READER")
-            + dev_people_analytics_sales_developer_grants.format()
         )
     elif db.lower() == "analytics":
         sql += (
