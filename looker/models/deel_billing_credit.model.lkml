@@ -6,9 +6,9 @@ include: "../views/dbt_deel_billing_credit/*/*.view.lkml"
 
 # Specific other schemas includes, order alphabetically
 
-include: "../views/dbt_marketing/*/salesforce_users.view.lkml"
+include: "../views/dbt_marketing/*/*salesforce_users.view.lkml"
 
-include: "../views/dbt_payments/*/fact_fee_balance_transactions.view.lkml"
+include: "../views/dbt_payments/*/*fact_fee_balance_transactions.view.lkml"
 
 include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
 
