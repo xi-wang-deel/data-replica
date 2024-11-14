@@ -11,6 +11,8 @@ class CustomBashOperator(BaseOperator):
         Airflow Bashcommand Operator.
     """
 
+    template_fields = ["bash_command"]
+
     def __init__(self, bash_command: str, **kwargs):
         super().__init__(**kwargs)
 
@@ -47,7 +49,7 @@ class CustomBashOperator(BaseOperator):
                 (str): Returns the dbt invocation ID
         """
 
-        self.log.info(f"Executing {self.bash_command}")
+        self.log.info(f"Running bash command: {self.bash_command.split(' ')}")
 
         process = subprocess.Popen(
             args=self.bash_command,

@@ -1,8 +1,9 @@
 import datetime
 from airflow import DAG
-from airflow.operators.bash import BashOperator
 from dag_owners.owners import get_owner
+from deel_custom_packages.operators.bash import CustomBashOperator
 from deel_custom_packages.utils.os_utils import get_current_folder_name
+
 
 default_args = {
     "owner": get_owner("data_platform"),
@@ -13,6 +14,7 @@ default_args = {
     },
 }
 
+
 dag = DAG(
     dag_id=get_current_folder_name(),  # adhoc_py_runner
     schedule_interval=None,
@@ -22,7 +24,7 @@ dag = DAG(
     catchup=False,
 )
 
-BashOperator(
+CustomBashOperator(
     dag=dag,
     task_id="adhoc_batch",
     bash_command="{{ dag_run.conf.get('bash_command', '') }}",

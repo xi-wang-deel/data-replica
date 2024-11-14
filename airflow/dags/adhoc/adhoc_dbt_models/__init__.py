@@ -1,7 +1,7 @@
 import datetime
 from airflow import DAG
-from airflow.operators.bash import BashOperator
 from dag_owners.owners import get_owner
+from deel_custom_packages.operators.bash import CustomBashOperator
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
@@ -25,7 +25,7 @@ dag = DAG(
 
 tags = "adhoc"
 
-dbt_build = BashOperator(
+dbt_build = CustomBashOperator(
     dag=dag,
     task_id="dbt_build",
     bash_command=f"dbt --use-experimental-parser "
