@@ -80,10 +80,13 @@ final as (
         resellers.organization_id,
         calendar.reporting_month,
         resellers.client_category,
-        coalesce(revenue_monthly.revenue_usd, 0) as revenue_usd,
-        coalesce(revenue_monthly.arr_usd, 0) as arr_usd,
+
         coalesce(contract_count_aggregated.total_n_active_contracts, 0) as count_active_contracts,
         coalesce(contract_count_aggregated.contract_count_object, object_construct()) as contract_count_details,
+        -- revenue and ARR only if active contract
+        iff(count_active_contracts > 0, coalesce(revenue_monthly.revenue_usd, 0), 0) as revenue_usd,
+        iff(count_active_contracts > 0, coalesce(revenue_monthly.arr_usd, 0), 0) as arr_usd,
+
         resellers.is_whitelabel_enabled,
         resellers.whitelabel_enabled_at
 
