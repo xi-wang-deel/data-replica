@@ -1,5 +1,6 @@
 with payroll_rejected_events as (
     select
+        en.legal_entity_name,
         e.payroll_event_id,
         concat('https://admin.deel.network/payroll/',lower(pc.experience_type),'/cycles/',pc.payroll_event_id) as cycle_link,
         pc.payroll_legal_entity_country_code,
@@ -22,6 +23,8 @@ with payroll_rejected_events as (
             on p.profile_id = ide.deel_profile_id
         left join analytics.payroll.fact_payroll_cycles pc
             on e.payroll_event_id = pc.payroll_event_id
+        left join analytics.core.dim_legal_entity en
+            on en.legal_entity_id = pc.payroll_legal_entity_id
     where e.status = 'REJECTED'
 )
 
