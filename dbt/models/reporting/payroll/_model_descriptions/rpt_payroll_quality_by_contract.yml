@@ -364,6 +364,23 @@ models:
         description: |
           {{ doc("rpt_payroll_quality_by_contract__ticket_last_solved_or_closed_at") }}
 
+      - name: count_liability
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__count_liability") }}
+      
+      - name: count_liability_packages
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__count_liability_packages") }}
+
+      - name: g2n_regen_over_2
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__g2n_regen_over_2") }}
+
+      - name: has_support_ticket_closed_after_publish
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__has_support_ticket_closed_after_publish") }}
+
+
       
 
 

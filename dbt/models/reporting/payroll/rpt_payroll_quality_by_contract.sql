@@ -24,7 +24,8 @@ with g2n_by_cycle as (
 liability_report as (
     select
         l.payroll_event_id,
-        count(distinct l.deel_liability_report_id) as count_liability
+        count(distinct l.deel_liability_report_id) as count_liability,
+        count(distinct l.payroll_package_id) as count_liability_packages
     from {{ ref('fact_deel_liability_report_items') }} as l
     group by l.payroll_event_id
 ),
@@ -195,11 +196,13 @@ quality_join as (
         coalesce(date_trunc(day, pp.last_request_created_at) <= pc.expected_pay_date, false) as was_payment_ontime,
         coalesce(cc.error_pcc_messages_per_contract > 0, false) as has_customer_contact,
         coalesce(gc.count_g2n = 1, false) as has_single_g2n_uploaded,
+        coalesce(gc.count_g2n > 2, false) as g2n_regen_over_2,
         coalesce(pd.count_payslips_uploaded_after_publishing_date > 0, false) as has_payslip_reuploaded_after_publishing_date,
         gc.count_g2n,
         gc.count_deleted_g2n,
         gc.count_g2n_after_payroll_published,
         lr.count_liability,
+        lr.count_liability_packages,
         coalesce(lr.count_liability = 1, false) as has_single_liability_uploaded,
         r.count_rejection,
         r.count_rejected_by_client,
@@ -207,7 +210,8 @@ quality_join as (
         pd.count_payslips_deleted_after_publishing,
         pd.count_payslips_uploaded_after_publishing_date,
         cc.error_pcc_messages_per_contract as count_error_pcc_messages_per_contract,
-        cc.ticket_last_solved_or_closed_at
+        cc.ticket_last_solved_or_closed_at,
+        coalesce(cc.ticket_last_solved_or_closed_at > pp.last_payslip_published_at, false) as has_support_ticket_closed_after_publish
     from
         {{ ref('fact_payroll_processing') }} as pp
         left join
@@ -272,6 +276,7 @@ quality_cat as (
             when
                 has_payslip_deleted = true
                 or has_customer_contact = true
+                or g2n_regen_over_2 = true
                 then 'bad'
             when
                 has_single_g2n_uploaded = true
@@ -289,6 +294,7 @@ quality_cat as (
                 was_payment_ontime = false
                 or has_payslip_deleted = true
                 or has_customer_contact = true
+                or g2n_regen_over_2 = true
                 then 'bad'
             when
                 has_payslip_published_ontime = true
@@ -375,6 +381,8 @@ final as (
         /* payroll quality fields */
         payroll_submission_datediff,
         count_g2n,
+        count_liability,
+        count_liability_packages,
         count_deleted_g2n,
         count_g2n_after_payroll_published,
         count_rejection,
@@ -404,11 +412,13 @@ final as (
         has_payslip_reuploaded_after_publishing_date,
         has_payslip_deleted,
         has_single_g2n_uploaded,
+        g2n_regen_over_2,
         has_single_liability_uploaded,
         was_rejected_by_client,
         was_payroll_reverted,
         was_payment_ontime,
         has_customer_contact,
+        has_support_ticket_closed_after_publish,
 
         -- DATES
         /* employee / employment fields */

@@ -381,3 +381,20 @@ Date difference from last client submission date to expected submission date
 {% docs rpt_payroll_quality_by_contract__ticket_last_solved_or_closed_at %}
 The last timestamp of when the support ticket was solved or closed
 {% enddocs %}
+
+{% docs rpt_payroll_quality_by_contract__count_liability %}
+The distinct count of liability reports uploaded
+{% enddocs %}
+
+{% docs rpt_payroll_quality_by_contract__count_liability_packages %}
+The distinct count of payroll packages for liability reports uploaded
+{% enddocs %}
+
+{% docs rpt_payroll_quality_by_contract__g2n_regen_over_2 %}
+TRUE if the cycle has more than two g2n version regenerated
+{% enddocs %}
+
+{% docs rpt_payroll_quality_by_contract__has_support_ticket_closed_after_publish %}
+TRUE if the employee in cycle has a Zendesk support ticket closed after payslip is already published
+{% enddocs %}
+
