@@ -60,3 +60,7 @@ Whether or not the task had status either closed or completed at some point and 
 {% docs int_ops_workbench_tasks__time_to_last_reopened_seconds %}
 Seconds between when the task was last reopened and when the task was last closed or completed before that
 {% enddocs %}
+
+{% docs int_ops_workbench_tasks__created_by_user_email %}
+The email address of the user who created the task.
+{% enddocs %}

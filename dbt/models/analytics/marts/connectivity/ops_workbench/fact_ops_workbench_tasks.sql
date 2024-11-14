@@ -26,6 +26,7 @@ with final as (
         source_type,
         status,
         assignee_email,
+        created_by_user_email,
         country,
         redirect_to_url,
 

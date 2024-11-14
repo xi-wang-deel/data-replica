@@ -76,6 +76,15 @@ time_in_status as (
     group by 1
 ),
 
+ops_users as (
+    select
+        ops_users.ops_user_id,
+        ops_users.user_id,
+        users.email
+    from {{ ref('stg_deel_ops_workbench__ops_users') }} as ops_users
+        inner join {{ ref('stg_deel_public__users') }} as users
+            on ops_users.user_id = users.user_id
+),
 
 final as (
     select
@@ -85,7 +94,7 @@ final as (
         tasks.task_configuration_id,
         tasks.assignee_id,
         task_configs.team_id,
-        ops_users.user_id as assignee_user_id,
+        assignee_ops.user_id as assignee_user_id,
         regexp_substr(tasks.description, 'User ID: (\\d+)', 1, 1, 'e') as requester_profile_id,
         tasks.created_by_user_id,
 
@@ -95,7 +104,8 @@ final as (
         tasks.description,
         task_configs.source_type,
         tasks.status,
-        user.email as assignee_email,
+        assignee_ops.email as assignee_email,
+        creator_ops.email as created_by_user_email,
         tasks.country,
         tasks.redirect_to_url,
 
@@ -136,10 +146,10 @@ final as (
             on tasks.task_id = reopened.task_id
         left join time_in_status as status_time
             on tasks.task_id = status_time.task_id
-        left join {{ ref('stg_deel_ops_workbench__ops_users') }} as ops_users
-            on tasks.assignee_id = ops_users.ops_user_id
-        left join {{ ref('stg_deel_public__users') }} as user
-            on ops_users.user_id = user.user_id
+        left join ops_users as assignee_ops
+            on tasks.assignee_id = assignee_ops.ops_user_id
+        left join ops_users as creator_ops
+            on tasks.created_by_user_id = creator_ops.ops_user_id
         left join {{ ref('stg_deel_ops_workbench__task_configurations') }} as task_configs
             on tasks.task_configuration_id = task_configs.task_configuration_id
     where
