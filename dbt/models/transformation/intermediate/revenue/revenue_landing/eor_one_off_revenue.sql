@@ -13,7 +13,7 @@ with final as (
         sr.contract_id,
         sum(sr.amount) as one_off_management_fee_revenue
     from {{ ref('stg_deel_public__service_reports') }} as sr
-        left join {{ ref('base_invoices') }} as inv
+        left join {{ ref('int_child_invoices') }} as inv
             on sr.invoice_id = inv.invoice_id
     where
         sr.type = 'eor_one_off_management_fee'
