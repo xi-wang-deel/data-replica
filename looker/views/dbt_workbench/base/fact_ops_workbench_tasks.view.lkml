@@ -252,6 +252,12 @@ view: fact_ops_workbench_tasks {
     sql: ${TABLE}."TIME_TO_LAST_REOPENED_SECONDS" ;;
     description: "Seconds between when the task was last reopened and when the task was last closed or completed before that"
   }
+
+  dimension: created_by_user_email {
+    type: string
+    sql: ${TABLE}."created_by_user_email" ;;
+    description: "Email of the user that created the task"
+  }
 #}
 
 #################
