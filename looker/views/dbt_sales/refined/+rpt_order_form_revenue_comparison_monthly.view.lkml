@@ -22,13 +22,6 @@ view: +rpt_order_form_revenue_comparison_monthly {
 #{ -- this enables to expand/collapse the code inside
 #}
 
-############
-#---SETS---#
-############
-
-#{
-#}
-
 #########################
 #---CUSTOM DIMENSIONS---#
 #########################
@@ -55,6 +48,7 @@ view: +rpt_order_form_revenue_comparison_monthly {
     type: number
     value_format_name: percent_0
     sql: ${sum_net_realized_commitment} / NULLIF(${sum_committed_revenue}, 0) ;;
+    group_label: "Total Realization"
     description: "Sum Net Realized Commitment divided by Sum Committed Revenue."
   }
 
@@ -62,7 +56,24 @@ view: +rpt_order_form_revenue_comparison_monthly {
     type: number
     value_format_name: percent_0
     sql: ${sum_gross_realized_commitment} / NULLIF(${sum_committed_revenue}, 0) ;;
+    group_label: "Total Realization"
     description: "Sum Gross Realized Commitment divided by Sum Committed Revenue."
+  }
+
+  measure: pct_net_realized_recurring_commitment {
+    type: number
+    value_format_name: percent_0
+    sql: ${sum_net_realized_recurring_commitment} / NULLIF(${sum_committed_recurring_revenue}, 0) ;;
+    group_label: "Recurring Realization"
+    description: "Sum Net Realized Recurring Commitment divided by Sum Committed Recurring Revenue."
+  }
+
+  measure: pct_gross_realized_recurring_commitment {
+    type: number
+    value_format_name: percent_0
+    sql: ${sum_gross_realized_recurring_commitment} / NULLIF(${sum_committed_recurring_revenue}, 0) ;;
+    group_label: "Recurring Realization"
+    description: "Sum Gross Realized Recurring Commitment divided by Sum Committed Recurring Revenue."
   }
 
   measure: count_had_first_realized_month {

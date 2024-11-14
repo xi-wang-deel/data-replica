@@ -12,8 +12,31 @@ view: rpt_order_form_revenue_comparison_monthly {
 
 ## Owner:Thomas Chan ;;
 ## Created date: 2024-08-13;;
-## Updated date: 2024-08-14;;
+## Updated date: 2024-11-13;;
 ## Description: For each committed revenue by primary product, compares revenue actuals each month.;;
+
+#}
+
+############
+#---SETS---#
+############
+
+#{
+
+  set: detail {
+    fields: [
+      reporting_month,
+      organization_id,
+      organization_name,
+      primary_product_code,
+      committed_revenue,
+      net_realized_commitment,
+      committed_recurring_revenue,
+      net_realized_recurring_commitment,
+      activated_recurring_revenue_estimate,
+      activatable_recurring_revenue
+    ]
+  }
 
 #}
 
@@ -28,101 +51,203 @@ view: rpt_order_form_revenue_comparison_monthly {
     hidden: yes
     type: string
     sql: ${TABLE}.unique_key ;;
+    description: "A unique id created from reporting_month, organization_id, and primary_product_code"
   }
 
   dimension_group: reporting {
     type: time
     timeframes: [month, quarter, year]
     sql: ${TABLE}.reporting_month ;;
-    description: ""
+    description: "The month to compare commitment and realized commitment."
   }
 
   dimension: organization_id {
     type: number
     sql: ${TABLE}.organization_id ;;
-    description: ""
+    description: "Organization ID from dim_organization.
+    Prioritizes the Organization ID from the synced OF.
+    For Salesforce-only OFs, uses the Organization ID associated with the Salesforce Account."
   }
 
   dimension: organization_name {
     type: string
     sql: ${TABLE}.organization_name ;;
-    description: ""
+    description: "Name of Organization. Uses dim_organization where possible, but if the underlying OF is not linked to an Organization, then it uses SF Account name."
   }
 
   dimension: primary_product_code {
     type: string
     sql: ${TABLE}.primary_product_code ;;
-    description: ""
+    description: "Primary Product Code of the Salesforce Product Code.
+    For Admin-only OFs, makes the simplifying assumption that the categories in the order cost allocation are equivalent to primary products.
+    For Admin-only OFs without an order cost allocation, assigns the code 'missing_product'."
   }
 
   dimension: committed_recurring_revenue {
     hidden: yes
-    type: string
+    type: number
     sql: ${TABLE}.committed_recurring_revenue ;;
+    value_format_name: usd_0
     description: "Committed recurring revenue this month."
+  }
+
+  dimension: net_change_in_committed_recurring_revenue {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.net_change_in_committed_recurring_revenue ;;
+    value_format_name: usd_0
+    description: "The net change between this month and the previous month in committed recurring revenue."
   }
 
   dimension: committed_one_time_revenue {
     hidden: yes
     type: number
     sql: ${TABLE}.committed_one_time_revenue ;;
+    value_format_name: usd_0
     description: "Committed one-time revenue this month."
+  }
+
+  dimension: net_change_in_committed_one_time_revenue {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.net_change_in_committed_one_time_revenue ;;
+    value_format_name: usd_0
+    description: "The net change between this month and the previous month in committed one-time revenue."
   }
 
   dimension: committed_revenue {
     hidden: yes
-    type: string
+    type: number
     sql: ${TABLE}.committed_revenue ;;
+    value_format_name: usd_0
     description: "Total committed revenue (recurring and one-time) this month."
+  }
+
+  dimension: net_change_in_committed_revenue {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.net_change_in_committed_revenue ;;
+    value_format_name: usd_0
+    description: "The net change between this month and the previous month in committed revenue."
   }
 
   dimension: committed_primary_recurring_quantity {
     hidden: yes
-    type: string
+    type: number
     sql: ${TABLE}.committed_primary_recurring_quantity ;;
-    description: ""
+    value_format_name: decimal_0
+    description: "Committed quantity this month, but only for the main products that drive seat pricing. See the quantity_type field in rpt_order_form_line_items. Not available for admin-only order forms."
+    }
+
+  dimension: net_change_in_committed_primary_recurring_quantity {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.net_change_in_committed_primary_recurring_quantity ;;
+    value_format_name: decimal_0
+    description: "The net change between this month and the previous month in committed primary recurring quantity."
+  }
+
+  dimension: committed_quantity {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.committed_quantity ;;
+    value_format_name: decimal_0
+    description: "Listed quantity in the opportunity line item. For recurring line items, this is the monthly quantity. Not available for admin-only order forms."
+  }
+
+  dimension: net_change_in_committed_quantity {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.net_change_in_committed_quantity ;;
+    value_format_name: decimal_0
+    description: "The net change between this month and the previous month in committed quantity."
   }
 
   dimension: count_primary_products_this_month {
     hidden: yes
     type: number
     sql: ${TABLE}.count_primary_products_this_month ;;
-    description: ""
+    description: "Number of primary products for this organization this month."
   }
 
   dimension: net_realized_commitment {
     hidden: yes
-    type: string
+    type: number
     sql: ${TABLE}.net_realized_commitment ;;
+    value_format_name: usd_0
     description: "Reported Revenues for Primary Products only."
   }
 
   dimension: gross_realized_commitment {
     hidden: yes
-    type: string
+    type: number
     sql: ${TABLE}.gross_realized_commitment ;;
+    value_format_name: usd_0
     description: "Net Realized Commitment capped at Committed Revenue."
   }
 
   dimension: under_realized_commitment {
     hidden: yes
-    type: string
+    type: number
     sql: ${TABLE}.under_realized_commitment ;;
+    value_format_name: usd_0
     description: "Committed Revenue minus Gross Realized Commitment."
   }
 
   dimension: over_realized_commitment {
     hidden: yes
-    type: string
+    type: number
     sql: ${TABLE}.over_realized_commitment ;;
+    value_format_name: usd_0
     description: "If Net Realized Commitment is greater than Committed Revenue, then it is Net Realized Commitment minus Committed Revenue."
   }
 
   dimension: committed_no_comparison {
     hidden: yes
-    type: string
+    type: number
     sql: ${TABLE}.committed_no_comparison ;;
+    value_format_name: usd_0
     description: "Committed Revenue that does not have a Net Realized Revenue comparison."
+  }
+
+  dimension: net_realized_recurring_commitment {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.net_realized_recurring_commitment ;;
+    value_format_name: usd_0
+    description: "Reported Recurring Revenues for Primary Products only."
+  }
+
+  dimension: gross_realized_recurring_commitment {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.gross_realized_recurring_commitment ;;
+    value_format_name: usd_0
+    description: "Net Realized Recurring Commitment capped at Committed Recurring Revenue."
+  }
+
+  dimension: under_realized_recurring_commitment {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.under_realized_recurring_commitment ;;
+    value_format_name: usd_0
+    description: "Committed Recurring Revenue minus Gross Realized Recurring Commitment."
+  }
+
+  dimension: over_realized_recurring_commitment {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.over_realized_recurring_commitment ;;
+    value_format_name: usd_0
+    description: "If Net Realized Recurring Commitment is greater than Committed Recurring Revenue, then it is Net Realized Recurring Commitment minus Committed Recurring Revenue."
+  }
+
+  dimension: recurring_committed_no_comparison {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.recurring_committed_no_comparison ;;
+    value_format_name: usd_0
+    description: "Committed Recurring Revenue that does not have a Net Realized Revenue comparison."
   }
 
   dimension: number_opportunities {
@@ -214,6 +339,34 @@ view: rpt_order_form_revenue_comparison_monthly {
     description: "Number of months between the Committed Start Month and the current month."
   }
 
+  dimension: activated_comparison_month {
+    type: date
+    sql: ${TABLE}.activated_comparison_month ;;
+    description: "Determines the month of comparison used to calculate activated_recurring_revenue_estimate.
+    For the current and future months, use the latest completed month.
+    For prior months, use the same prior month."
+  }
+
+  dimension: activated_recurring_revenue_estimate {
+    hidden: yes
+    type: number
+    value_format_name: usd_0
+    sql: ${TABLE}.activated_recurring_revenue_estimate ;;
+    description: "The actual or estimated recurring revenue realized in the activated_comparison_month.
+    For the current and future months, use net_realized_commitment in the latest completed month (making this an estimate).
+    For prior months, it is equal to net_realized_commitment in that month."
+  }
+
+  dimension: activatable_recurring_revenue {
+    hidden: yes
+    type: number
+    value_format_name: usd_0
+    sql: ${TABLE}.activatable_recurring_revenue ;;
+    description: "Estimates the amount of Committed Recurring Revenue that can be converted into client spending, which the client is not yet spending today.
+    Difference between committed_recurring_revenue and activated_recurring_revenue_estimate.
+    Can't be a negative amount."
+  }
+
 
 #}
 
@@ -226,6 +379,7 @@ view: rpt_order_form_revenue_comparison_monthly {
   measure: count {
     type: count
     description: "Counts the number of organization + primary product code combinations this month."
+    drill_fields: [detail*]
   }
 
   measure: sum_committed_recurring_revenue {
@@ -233,6 +387,17 @@ view: rpt_order_form_revenue_comparison_monthly {
     sql: ${committed_recurring_revenue} ;;
     value_format_name: usd_0
     description: "Committed recurring revenue this month."
+    group_label: "Committed Revenue"
+    drill_fields: [detail*]
+  }
+
+  measure: sum_net_change_in_committed_recurring_revenue {
+    type: sum
+    sql: ${net_change_in_committed_recurring_revenue} ;;
+    value_format_name: usd_0
+    description: "The net change between this month and the previous month in committed recurring revenue."
+    group_label: "Net Change In Committed Revenue"
+    drill_fields: [detail*]
   }
 
   measure: sum_committed_one_time_revenue {
@@ -240,6 +405,17 @@ view: rpt_order_form_revenue_comparison_monthly {
     sql: ${committed_one_time_revenue} ;;
     value_format_name: usd_0
     description: "Committed one-time revenue this month."
+    group_label: "Committed Revenue"
+    drill_fields: [detail*]
+  }
+
+  measure: sum_net_change_in_committed_one_time_revenue {
+    type: sum
+    sql: ${net_change_in_committed_one_time_revenue} ;;
+    value_format_name: usd_0
+    description: "The net change between this month and the previous month in committed one-time revenue."
+    group_label: "Net Change In Committed Revenue"
+    drill_fields: [detail*]
   }
 
   measure: sum_committed_revenue {
@@ -247,6 +423,17 @@ view: rpt_order_form_revenue_comparison_monthly {
     sql: ${committed_revenue} ;;
     value_format_name: usd_0
     description: "Total committed revenue (recurring and one-time) this month."
+    group_label: "Committed Revenue"
+    drill_fields: [detail*]
+  }
+
+  measure: sum_net_change_in_committed_revenue {
+    type: sum
+    sql: ${net_change_in_committed_revenue} ;;
+    value_format_name: usd_0
+    description: "The net change between this month and the previous month in committed revenue."
+    group_label: "Net Change In Committed Revenue"
+    drill_fields: [detail*]
   }
 
   measure: sum_committed_primary_recurring_quantity {
@@ -254,6 +441,35 @@ view: rpt_order_form_revenue_comparison_monthly {
     sql: ${committed_primary_recurring_quantity} ;;
     value_format_name: decimal_0
     description: "Committed quantity, only for the main products that drive seat pricing. See 'Quantity Type' field. Not available for admin-only order forms."
+    group_label: "Committed Quantity"
+    drill_fields: [detail*]
+  }
+
+  measure: sum_net_change_in_committed_primary_recurring_quantity {
+    type: sum
+    sql: ${net_change_in_committed_primary_recurring_quantity} ;;
+    value_format_name: decimal_0
+    description: "The net change between this month and the previous month in committed primary recurring quantity."
+    group_label: "Net Change In Committed Quantity"
+    drill_fields: [detail*]
+  }
+
+  measure: sum_committed_quantity {
+    type: sum
+    sql: ${committed_quantity} ;;
+    value_format_name: decimal_0
+    description: "Listed quantity in the opportunity line item. For recurring line items, this is the monthly quantity. Not available for admin-only order forms."
+    group_label: "Committed Quantity"
+    drill_fields: [detail*]
+  }
+
+  measure: sum_net_change_in_committed_quantity {
+    type: sum
+    sql: ${net_change_in_committed_quantity} ;;
+    value_format_name: decimal_0
+    description: "The net change between this month and the previous month in committed quantity."
+    group_label: "Net Change In Committed Quantity"
+    drill_fields: [detail*]
   }
 
   measure: sum_net_realized_commitment {
@@ -261,6 +477,8 @@ view: rpt_order_form_revenue_comparison_monthly {
     sql: ${net_realized_commitment} ;;
     value_format_name: usd_0
     description: "Reported Revenues for Primary Products only."
+    group_label: "Total Realization"
+    drill_fields: [detail*]
   }
 
   measure: sum_gross_realized_commitment {
@@ -268,6 +486,8 @@ view: rpt_order_form_revenue_comparison_monthly {
     sql: ${gross_realized_commitment} ;;
     value_format_name: usd_0
     description: "Net Realized Commitment capped at Committed Revenue."
+    group_label: "Total Realization"
+    drill_fields: [detail*]
   }
 
   measure: sum_under_realized_commitment {
@@ -275,6 +495,8 @@ view: rpt_order_form_revenue_comparison_monthly {
     sql: ${under_realized_commitment} ;;
     value_format_name: usd_0
     description: "Committed Revenue minus Gross Realized Commitment."
+    group_label: "Total Realization"
+    drill_fields: [detail*]
   }
 
   measure: sum_over_realized_commitment {
@@ -282,6 +504,8 @@ view: rpt_order_form_revenue_comparison_monthly {
     sql: ${over_realized_commitment} ;;
     value_format_name: usd_0
     description: "If Net Realized Commitment is greater than Committed Revenue, then it is Net Realized Commitment minus Committed Revenue."
+    group_label: "Total Realization"
+    drill_fields: [detail*]
   }
 
   measure: sum_committed_no_comparison {
@@ -290,6 +514,76 @@ view: rpt_order_form_revenue_comparison_monthly {
     value_format_name: usd_0
     label: "Sum Committed Revenue With No Comparison"
     description: "Committed Revenue that does not have a Net Realized Commitment comparison."
+    group_label: "Total Realization"
+    drill_fields: [detail*]
+  }
+
+  measure: sum_net_realized_recurring_commitment {
+    type: sum
+    sql: ${net_realized_recurring_commitment} ;;
+    value_format_name: usd_0
+    description: "Reported Recurring Revenues for Primary Products only."
+    group_label: "Recurring Realization"
+    drill_fields: [detail*]
+  }
+
+  measure: sum_gross_realized_recurring_commitment {
+    type: sum
+    sql: ${gross_realized_recurring_commitment} ;;
+    value_format_name: usd_0
+    description: "Net Realized Recurring Commitment capped at Committed Recurring Revenue."
+    group_label: "Recurring Realization"
+    drill_fields: [detail*]
+  }
+
+  measure: sum_under_realized_recurring_commitment {
+    type: sum
+    sql: ${under_realized_recurring_commitment} ;;
+    value_format_name: usd_0
+    description: "Committed Recurring Revenue minus Gross Realized Recurring Commitment."
+    group_label: "Recurring Realization"
+    drill_fields: [detail*]
+  }
+
+  measure: sum_over_realized_recurring_commitment {
+    type: sum
+    sql: ${over_realized_recurring_commitment} ;;
+    value_format_name: usd_0
+    description: "If Net Realized Recurring Commitment is greater than Committed Recurring Revenue, then it is Net Realized Recurring Commitment minus Committed Recurring Revenue."
+    group_label: "Recurring Realization"
+    drill_fields: [detail*]
+  }
+
+  measure: sum_recurring_committed_no_comparison {
+    type: sum
+    sql: ${recurring_committed_no_comparison} ;;
+    value_format_name: usd_0
+    label: "Sum Committed Recurring Revenue With No Comparison"
+    description: "Committed Recurring Revenue that does not have a Net Realized Recurring Commitment comparison."
+    group_label: "Recurring Realization"
+    drill_fields: [detail*]
+  }
+
+  measure: sum_activated_recurring_revenue_estimate {
+    type: sum
+    sql: ${activated_recurring_revenue_estimate} ;;
+    value_format_name: usd_0
+    description: "The actual or estimated recurring revenue realized in the activated_comparison_month.
+    For the current and future months, use net_realized_commitment in the latest completed month (making this an estimate).
+    For prior months, it is equal to net_realized_commitment in that month."
+    group_label: "Activatable Revenue"
+    drill_fields: [detail*]
+  }
+
+  measure: sum_activatable_recurring_revenue {
+    type: sum
+    sql: ${activatable_recurring_revenue} ;;
+    value_format_name: usd_0
+    description: "Estimates the amount of Committed Recurring Revenue that can be converted into client spending, which the client is not yet spending today.
+    Difference between committed_recurring_revenue and activated_recurring_revenue_estimate.
+    Can't be a negative amount."
+    group_label: "Activatable Revenue"
+    drill_fields: [detail*]
   }
 
 #}
