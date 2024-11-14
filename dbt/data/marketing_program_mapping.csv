@@ -35,7 +35,6 @@ email,hackinghr,FALSE,FALSE,FALSE,prospect_email,lifecycle
 self-signup,self-signup,FALSE,FALSE,FALSE,website,lifecycle
 paid-social,global-hiring-toolkit,FALSE,FALSE,FALSE,paid_social,paid
 paid-company-listing,appvizer,FALSE,FALSE,FALSE,listicle_leadbuy_listing,paid
-partner,google,FALSE,FALSE,FALSE,no_marketing_program_attributed,no_team_attributed
 email,zoho+campaigns,FALSE,FALSE,FALSE,prospect_email,lifecycle
 social,advocacy,FALSE,FALSE,FALSE,social,social
 sponsored-post,fintechnext,FALSE,FALSE,FALSE,paid_other,paid
@@ -48,7 +47,6 @@ course,gated_assets,FALSE,FALSE,FALSE,content,content
 sponsored-post,eemagazine,FALSE,FALSE,FALSE,paid_other,paid
 sponsored-newsletter,thehackernews,FALSE,FALSE,FALSE,paid_other,paid
 pdf,ebdbagfhe,FALSE,FALSE,FALSE,content,content
-partner,partne[…]bstaff_gh_all,FALSE,FALSE,FALSE,no_marketing_program_attributed,no_team_attributed
 paid-search,endeavor,FALSE,FALSE,FALSE,paid_search,paid
 sponsored-newsletter,remotive,FALSE,FALSE,FALSE,paid_other,paid
 sponsored-newsletter,,FALSE,FALSE,FALSE,paid_other,paid
@@ -76,7 +74,6 @@ paid-search,firstbase,FALSE,FALSE,FALSE,paid_search,paid
 sponsored-newsletter,founder-pass,FALSE,FALSE,FALSE,paid_other,paid
 paid-search,bing,FALSE,FALSE,FALSE,paid_search,paid
 paid-search,naver-kr,FALSE,FALSE,FALSE,paid_search,paid
-partner,partnername,FALSE,FALSE,FALSE,no_marketing_program_attributed,no_team_attributed
 email,wpr+free+newsletter,FALSE,FALSE,FALSE,prospect_email,lifecycle
 native-ads,yahoo-ads,FALSE,FALSE,FALSE,paid_other,paid
 display,google,FALSE,FALSE,FALSE,paid_other,paid
@@ -115,7 +112,6 @@ email,benchmarkemail,FALSE,FALSE,FALSE,prospect_email,lifecycle
 article,bench.co,FALSE,FALSE,FALSE,paid_other,paid
 sponsored-newsletter,enterprisewebpro,FALSE,FALSE,FALSE,paid_other,paid
 sponsored-newsletter,failory,FALSE,FALSE,FALSE,paid_other,paid
-free-company-profile,google,FALSE,FALSE,FALSE,no_marketing_program_attributed,no_team_attributed
 sponsored-newsletter,ibtimesuk,FALSE,FALSE,FALSE,paid_other,paid
 email,cartacredits,FALSE,FALSE,FALSE,prospect_email,lifecycle
 sponsored-newsletter,fastcompany,FALSE,FALSE,FALSE,paid_other,paid
@@ -143,7 +139,6 @@ in-app,website,FALSE,FALSE,FALSE,website,lifecycle
 paid-search,vertexil,FALSE,FALSE,FALSE,paid_search,paid
 paid-lead-buy,prospectpath,FALSE,FALSE,FALSE,listicle_leadbuy_listing,paid
 sponsored-newsletter,ecomgagnant,FALSE,FALSE,FALSE,paid_other,paid
-partner,teamtailor,FALSE,FALSE,FALSE,no_marketing_program_attributed,no_team_attributed
 banner,website,FALSE,TRUE,FALSE,website,lifecycle
 email,active+clients,FALSE,FALSE,FALSE,prospect_email,lifecycle
 email,main list,FALSE,FALSE,FALSE,prospect_email,lifecycle
@@ -151,9 +146,7 @@ paid-social,twitter,FALSE,FALSE,FALSE,paid_social,paid
 sponsored-newsletter,hr-n[…]-nz_aware_prosp_hrnz_sponnewsletter_hr-solusedm-29nov23_gh_all,FALSE,FALSE,FALSE,paid_other,paid
 paid-content-syndication,personnel-today,FALSE,FALSE,FALSE,paid_other,paid
 int-lead-buy,strongoakapril,FALSE,FALSE,FALSE,listicle_leadbuy_listing,paid
-partner,lgbr,FALSE,FALSE,FALSE,no_marketing_program_attributed,no_team_attributed
 sponsored-post,techround,FALSE,FALSE,FALSE,paid_other,paid
-int-partner,hs_automation,FALSE,FALSE,FALSE,no_marketing_program_attributed,no_team_attributed
 paid-search,founderpass,FALSE,FALSE,FALSE,paid_search,paid
 paid-search,bloomsford,FALSE,FALSE,FALSE,paid_search,paid
 int-sponsored-newsletter,,FALSE,FALSE,FALSE,paid_other,paid
@@ -169,29 +162,24 @@ display,google_v6.1.2.2,FALSE,FALSE,FALSE,paid_other,paid
 email,hubspot,FALSE,FALSE,FALSE,prospect_email,lifecycle
 paid-social,linkedin,FALSE,FALSE,TRUE,paid_social,paid
 ctv,linkedin,FALSE,FALSE,TRUE,paid_other,paid
-partner,partner,FALSE,FALSE,FALSE,no_marketing_program_attributed,no_team_attributed
 paid-listicle,mvf-global,FALSE,FALSE,TRUE,listicle_leadbuy_listing,paid
 sponsored-post,ideagen,FALSE,FALSE,FALSE,paid_other,paid
 int-webinar,partner,FALSE,FALSE,FALSE,webinar,content
 sponsored-newsletter,caotrends,FALSE,FALSE,FALSE,paid_other,paid
 paid-search,affiliates,FALSE,FALSE,FALSE,paid_search,paid
 podcast,bringinhumanbacktohr,FALSE,FALSE,FALSE,paid_other,paid
-partner,,FALSE,FALSE,FALSE,no_marketing_program_attributed,no_team_attributed
 paid-search,southpark,FALSE,FALSE,FALSE,paid_search,paid
 int-event,intevent,FALSE,FALSE,FALSE,event,event
 webinar,webinar,FALSE,FALSE,FALSE,webinar,content
 pdf,tbgfe_bfffg,FALSE,FALSE,FALSE,content,content
 sponsored-newsletter,hr-n[…]1-nz_aware_prosp_hrnz_sponnewsletter_hr-solusedm-1nov23_gh_all,FALSE,FALSE,FALSE,paid_other,paid
 sponsored-post,cashnut,FALSE,FALSE,FALSE,paid_other,paid
-partner,linkedin,FALSE,FALSE,TRUE,no_marketing_program_attributed,no_team_attributed
 sponsored-newsletter,personnel-today,FALSE,FALSE,FALSE,paid_other,paid
 sponsored-newsletter,hr-grapevine,FALSE,FALSE,FALSE,paid_other,paid
 int-lead-buy,momentummaker,FALSE,FALSE,FALSE,listicle_leadbuy_listing,paid
 sponsored-newsletter,inc-this-morning,FALSE,FALSE,FALSE,paid_other,paid
-int-partner,partner,FALSE,FALSE,FALSE,no_marketing_program_attributed,no_team_attributed
 sponsored-post,shrm,FALSE,FALSE,FALSE,paid_other,paid
 paid-listicle,recruiterslineup,FALSE,FALSE,FALSE,listicle_leadbuy_listing,paid
-partner,events-jk,FALSE,FALSE,FALSE,no_marketing_program_attributed,no_team_attributed
 email,unknown+list,FALSE,FALSE,FALSE,prospect_email,lifecycle
 sponsored-newsletter,insideoffice,FALSE,FALSE,FALSE,paid_other,paid
 podcast,hrdtalk,FALSE,FALSE,FALSE,paid_other,paid
@@ -236,7 +224,6 @@ sponsored-newsletter,wsj,FALSE,FALSE,FALSE,paid_other,paid
 paid-lead-buy,peoplemanagingpeople,FALSE,FALSE,TRUE,listicle_leadbuy_listing,paid
 email,hs_emai,FALSE,FALSE,FALSE,prospect_email,lifecycle
 email,s,FALSE,FALSE,FALSE,prospect_email,lifecycle
-free-company-profile,globalmobilityjourney,FALSE,FALSE,FALSE,no_marketing_program_attributed,no_team_attributed
 paid-lead-buy,mvf-global,FALSE,FALSE,TRUE,listicle_leadbuy_listing,paid
 sponsored-newsletter,workweek,FALSE,FALSE,FALSE,paid_other,paid
 sponsored-newsletter,tldrfounder,FALSE,FALSE,FALSE,paid_other,paid
@@ -246,7 +233,6 @@ email,urban+sports+group+*new*,FALSE,FALSE,FALSE,prospect_email,lifecycle
 sponsored-newsletter,selectsoftwarereviews,FALSE,FALSE,FALSE,paid_other,paid
 paid-search,facebook,FALSE,FALSE,TRUE,paid_search,paid
 paid-search,relay,FALSE,FALSE,FALSE,paid_search,paid
-partner,recruiter.com,FALSE,FALSE,FALSE,no_marketing_program_attributed,no_team_attributed
 email,bureau community,FALSE,FALSE,FALSE,prospect_email,lifecycle
 social,twitter.com,FALSE,FALSE,FALSE,social,social
 tradeshow-sponsorship,tradeshow-spons[…]acq_prosp_tshowsponsorship__startups-manatech-082023_gh_lowsmb,FALSE,FALSE,FALSE,event,event
@@ -256,7 +242,6 @@ paid-social,linkedin,FALSE,TRUE,TRUE,abm,paid
 email,hs_email,FALSE,FALSE,FALSE,prospect_email,lifecycle
 social,linkedin,FALSE,FALSE,TRUE,social,social
 event,event,FALSE,FALSE,FALSE,event,event
-partner,antler,FALSE,FALSE,FALSE,no_marketing_program_attributed,no_team_attributed
 article,quora,FALSE,FALSE,TRUE,paid_other,paid
 sponsored-newsletter,shrm,FALSE,FALSE,FALSE,paid_other,paid
 in-app,in-app,FALSE,FALSE,FALSE,website,lifecycle
@@ -268,7 +253,6 @@ paid-company-listing,payrollorg,FALSE,FALSE,FALSE,listicle_leadbuy_listing,paid
 sponsored-newsletter,hrmasia,FALSE,FALSE,FALSE,paid_other,paid
 int-sponsored-newsletter,hrm,FALSE,FALSE,FALSE,paid_other,paid
 email,,FALSE,FALSE,FALSE,prospect_email,lifecycle
-free-newsletter,hr-svepet,FALSE,FALSE,FALSE,no_marketing_program_attributed,no_team_attributed
 social,partner,FALSE,FALSE,FALSE,social,social
 sponsored-newsletter,inside.com,FALSE,FALSE,FALSE,paid_other,paid
 paid-social,google,FALSE,FALSE,FALSE,paid_social,paid
@@ -325,11 +309,9 @@ podcast,hrleaders,FALSE,FALSE,FALSE,paid_other,paid
 sponsored-newsletter,beehiiv,FALSE,FALSE,FALSE,paid_other,paid
 in-app,in-appgithub,FALSE,FALSE,FALSE,website,lifecycle
 sponsored-post,founde[…]n-sponpost-sep23_gp_all,FALSE,FALSE,FALSE,paid_other,paid
-free-company-profile,intercom,FALSE,FALSE,FALSE,no_marketing_program_attributed,no_team_attributed
 int-content-synd,hr-grapevine,FALSE,FALSE,FALSE,paid_other,paid
 email,healthengine+monday+musings,FALSE,FALSE,FALSE,prospect_email,lifecycle
 paid-lead-buy,betterbuys,FALSE,FALSE,FALSE,listicle_leadbuy_listing,paid
-int-partner,tradeshow-sponsorship,FALSE,FALSE,FALSE,no_marketing_program_attributed,no_team_attributed
 sponsored-newsletter,smartbriefcfos,FALSE,FALSE,FALSE,paid_other,paid
 sponsored-newsletter,smallbusalley,FALSE,FALSE,FALSE,paid_other,paid
 webinar,hired,FALSE,FALSE,FALSE,webinar,content
@@ -364,7 +346,6 @@ int-event,,FALSE,FALSE,FALSE,event,event
 paid-search,brex,FALSE,FALSE,FALSE,paid_search,paid
 email,customer-io,FALSE,FALSE,FALSE,prospect_email,lifecycle
 int-website,whatsappbtn,FALSE,FALSE,FALSE,website,lifecycle
-free-newsletter,partner,FALSE,FALSE,FALSE,no_marketing_program_attributed,no_team_attributed
 email,cold,FALSE,FALSE,FALSE,prospect_email,lifecycle
 sponsored-newsletter,networkafterwork,FALSE,FALSE,FALSE,paid_other,paid
 podcast,thestartuppodcast,FALSE,FALSE,FALSE,paid_other,paid
@@ -392,7 +373,6 @@ paid-search,kima,FALSE,FALSE,FALSE,paid_search,paid
 pdf,raconteur,FALSE,FALSE,FALSE,content,content
 sponsored-newsletter,franchisemagazine,FALSE,FALSE,FALSE,paid_other,paid
 paid-social,intwebinar,FALSE,FALSE,FALSE,paid_social,paid
-partner,kruzeconsulting.com,FALSE,FALSE,FALSE,no_marketing_program_attributed,no_team_attributed
 email,formulario+de+contacto,FALSE,FALSE,FALSE,prospect_email,lifecycle
 paid-search,intwebinar,FALSE,FALSE,FALSE,paid_search,paid
 sponsored-newsletter,bussinessanalyticsreview,FALSE,FALSE,FALSE,paid_other,paid
@@ -400,7 +380,6 @@ email,rd+station,FALSE,FALSE,FALSE,prospect_email,lifecycle
 social,quora,FALSE,FALSE,TRUE,social,social
 podcast,everybodyhateshr,FALSE,FALSE,FALSE,paid_other,paid
 paid-search,matchstick,FALSE,FALSE,FALSE,paid_search,paid
-free-company-profile,producthunt,FALSE,FALSE,FALSE,no_marketing_program_attributed,no_team_attributed
 paid-search,caffeinated,FALSE,FALSE,FALSE,paid_search,paid
 sponsored-newsletter,healthcaredive,FALSE,FALSE,FALSE,paid_other,paid
 sponsored-newsletter,human-times,FALSE,FALSE,FALSE,paid_other,paid
@@ -418,7 +397,6 @@ email,pixeltax,FALSE,FALSE,FALSE,prospect_email,lifecycle
 email,upmarqt+audience,FALSE,FALSE,FALSE,prospect_email,lifecycle
 social,heylink.me,FALSE,FALSE,FALSE,social,social
 int-sponsored-newsletter,hr-nz,FALSE,FALSE,FALSE,paid_other,paid
-int-hospitality,psg,FALSE,FALSE,FALSE,no_marketing_program_attributed,no_team_attributed
 sponsored-newsletter,sourcecon,FALSE,FALSE,FALSE,paid_other,paid
 email,notionstartups,FALSE,FALSE,FALSE,prospect_email,lifecycle
 paid-search,variant,FALSE,FALSE,FALSE,paid_search,paid
@@ -440,9 +418,7 @@ tradeshow-sponsorship,partner,FALSE,FALSE,FALSE,event,event
 paid-listicle,softwaresuggest,FALSE,FALSE,FALSE,listicle_leadbuy_listing,paid
 display,yahoo-jp,FALSE,FALSE,FALSE,paid_other,paid
 sponsored-newsletter,betakit,FALSE,FALSE,FALSE,paid_other,paid
-partner,pinpoint,FALSE,FALSE,FALSE,no_marketing_program_attributed,no_team_attributed
 email,hs_email\u0026dt=elfuturodelosrecursoshumanosglobales|deel\u0026en=server_page_view\u0026_ee=1\u0026ep.event_area=web\u0026ep.event_id=1690780253961_16907796615408\u0026ep.consent=|\u0026ep.hostname=www.deel.com\u0026_et=22,FALSE,FALSE,FALSE,prospect_email,lifecycle
-int-partner,intpartner,FALSE,FALSE,FALSE,no_marketing_program_attributed,no_team_attributed
 social,linkhttps://www.linkedin.com/posts/deel_the-benefits-of-a-global-payroll-systemdeel-activity-7178731433211895808-vcqw?edin,FALSE,FALSE,FALSE,social,social
 paid-search,intpartner,FALSE,FALSE,FALSE,paid_search,paid
 int-lead-buy,ggmj,FALSE,FALSE,FALSE,listicle_leadbuy_listing,paid
@@ -455,7 +431,6 @@ int-content-synd,,FALSE,FALSE,FALSE,paid_other,paid
 sponsored-newsletter,digitalworkplacetrends,FALSE,FALSE,FALSE,paid_other,paid
 sponsored-newsletter,hrda,FALSE,FALSE,FALSE,paid_other,paid
 int-lead-buy,strongoak,FALSE,FALSE,FALSE,listicle_leadbuy_listing,paid
-partner,partne[…]-hibob_gh_all,FALSE,FALSE,FALSE,no_marketing_program_attributed,no_team_attributed
 paid-search,elevate-delegate,FALSE,FALSE,FALSE,paid_search,paid
 sponsored-newsletter,ceotrends,FALSE,FALSE,FALSE,paid_other,paid
 sponsored-newsletter,strategicnetworker,FALSE,FALSE,FALSE,paid_other,paid
@@ -494,14 +469,11 @@ sponsored-newsletter,employeeexperiencepro,FALSE,FALSE,FALSE,paid_other,paid
 email,drip,FALSE,FALSE,FALSE,prospect_email,lifecycle
 sponsored-newsletter,healthaffairs,FALSE,FALSE,FALSE,paid_other,paid
 paid-search,a16z,FALSE,FALSE,FALSE,paid_search,paid
-partner,geekhunter,FALSE,FALSE,FALSE,no_marketing_program_attributed,no_team_attributed
 sponsored-newsletter,napkinmath,FALSE,FALSE,FALSE,paid_other,paid
 sponsored-newsletter,hrjolt,FALSE,FALSE,FALSE,paid_other,paid
 email,hubspot,FALSE,TRUE,FALSE,prospect_email,lifecycle
-partner,rally,FALSE,FALSE,FALSE,no_marketing_program_attributed,no_team_attributed
 paid-social,instagram,FALSE,FALSE,FALSE,paid_social,paid
 paid-search,yahoo-jp,FALSE,FALSE,FALSE,paid_search,paid
-int-partner,webinar,FALSE,FALSE,FALSE,no_marketing_program_attributed,no_team_attributed
 int-webinar,int-webinar,FALSE,FALSE,FALSE,webinar,content
 event,int-event,FALSE,FALSE,FALSE,event,event
 webinar,,FALSE,FALSE,FALSE,webinar,content
@@ -511,7 +483,6 @@ sponsored-newsletter,the-business-engineer,FALSE,FALSE,FALSE,paid_other,paid
 webinar,intrinsic,FALSE,FALSE,FALSE,webinar,content
 pdf,external_invoice,FALSE,FALSE,FALSE,content,content
 email,sendgrid.com__;!!f9svgwniavpgswu!rowbp9re7ibkj0mhzvsun7vbtunuf9byhr1dwxsan6y2ac2-hs00ejabebmdkqz_3ynglzfr19fg4g8kfn0$,FALSE,FALSE,FALSE,prospect_email,lifecycle
-free-company-profile,globalpayrollassociation,FALSE,FALSE,FALSE,no_marketing_program_attributed,no_team_attributed
 paid-search,pulley,FALSE,FALSE,FALSE,paid_search,paid
 sponsored-newsletter,payrollorg,FALSE,FALSE,FALSE,paid_other,paid
 email,hrm,FALSE,FALSE,FALSE,prospect_email,lifecycle
@@ -540,19 +511,15 @@ int-sponsored-newsletter,opensourceceo,FALSE,FALSE,FALSE,paid_other,paid
 sponsored-newsletter,paved,FALSE,FALSE,FALSE,paid_other,paid
 sponsored-newsletter,hitechedge,FALSE,FALSE,FALSE,paid_other,paid
 email,outreach,FALSE,FALSE,FALSE,prospect_email,lifecycle
-partner,partech,FALSE,FALSE,FALSE,no_marketing_program_attributed,no_team_attributed
 paid-search,yahoo-jp,TRUE,FALSE,FALSE,paid_brand_search,paid
 display,demandbase,FALSE,TRUE,FALSE,abm,paid
 paid-listicle,raconteur,FALSE,FALSE,FALSE,listicle_leadbuy_listing,paid
-partner,hubspot.com,FALSE,FALSE,FALSE,no_marketing_program_attributed,no_team_attributed
 paid-search,prometeo,FALSE,FALSE,FALSE,paid_search,paid
 sponsored-post,trendingnowhr,FALSE,FALSE,FALSE,paid_other,paid
-partner,a16z,FALSE,FALSE,FALSE,no_marketing_program_attributed,no_team_attributed
 int-event,intchroexperiencesweden,FALSE,FALSE,FALSE,event,event
 sponsored-newsletter,legalfinance,FALSE,FALSE,FALSE,paid_other,paid
 int-content-synd,intpartner,FALSE,FALSE,FALSE,paid_other,paid
 email,londonandpartners,FALSE,FALSE,FALSE,prospect_email,lifecycle
-contributed-content,hubspot.com,FALSE,FALSE,FALSE,no_marketing_program_attributed,no_team_attributed
 tradeshow-sponsorship,leadupload,FALSE,FALSE,FALSE,event,event
 sponsored-newsletter,webpronews,FALSE,FALSE,FALSE,paid_other,paid
 paid-search,carta,FALSE,FALSE,FALSE,paid_search,paid
@@ -574,7 +541,6 @@ int-lead-buy,myfair,FALSE,FALSE,FALSE,listicle_leadbuy_listing,paid
 email,blast,FALSE,FALSE,FALSE,prospect_email,lifecycle
 email,hs_email,TRUE,FALSE,FALSE,prospect_email,lifecycle
 email,outlook,FALSE,FALSE,FALSE,prospect_email,lifecycle
-int-partner,,FALSE,FALSE,FALSE,no_marketing_program_attributed,no_team_attributed
 int-content-synd,madison-logic,FALSE,FALSE,FALSE,paid_other,paid
 course,partner,FALSE,FALSE,FALSE,content,content
 paid-listicle,natural_intelligence,FALSE,FALSE,FALSE,listicle_leadbuy_listing,paid
@@ -613,7 +579,6 @@ paid-search,google,TRUE,FALSE,FALSE,paid_brand_search,paid
 int-event,event,FALSE,FALSE,FALSE,event,event
 tradeshow-sponsorship,tradeshow-sponsorship,FALSE,FALSE,FALSE,event,event
 email,workfrom global updates,FALSE,FALSE,FALSE,prospect_email,lifecycle
-,,FALSE,FALSE,FALSE,no_marketing_program_attributed,no_team_attributed
 podcast,digitalconomics,FALSE,FALSE,FALSE,paid_other,paid
 paid-search,venturesouth,FALSE,FALSE,FALSE,paid_search,paid
 paid-company-listing,capterra,FALSE,FALSE,TRUE,listicle_leadbuy_listing,paid
@@ -634,7 +599,6 @@ paid-search,partner,FALSE,FALSE,FALSE,paid_search,paid
 paid-listicle,affiliates,FALSE,FALSE,FALSE,listicle_leadbuy_listing,paid
 email,compliance-hub-newsletter,FALSE,FALSE,FALSE,prospect_email,lifecycle
 paid-search,stripeatlas,FALSE,FALSE,FALSE,paid_search,paid
-int-partner,event,FALSE,FALSE,FALSE,no_marketing_program_attributed,no_team_attributed
 sponsored-newsletter,bottleneck,FALSE,FALSE,FALSE,paid_other,paid
 email,customer.io,FALSE,FALSE,FALSE,prospect_email,lifecycle
 paid-search,global-hiring-toolkit,FALSE,FALSE,FALSE,paid_search,paid
@@ -648,7 +612,6 @@ social,linkedin,TRUE,FALSE,TRUE,social,social
 event,partnership,FALSE,FALSE,FALSE,event,event
 sponsored-newsletter,emergingtechupdate,FALSE,FALSE,FALSE,paid_other,paid
 ctv,mntn,FALSE,FALSE,FALSE,paid_other,paid
-partner,remotebase,FALSE,FALSE,FALSE,no_marketing_program_attributed,no_team_attributed
 webinar,linkedin,FALSE,FALSE,TRUE,webinar,content
 display,stackadapt,FALSE,FALSE,FALSE,paid_other,paid
 sponsored-newsletter,webprobusiness,FALSE,FALSE,FALSE,paid_other,paid
@@ -682,7 +645,6 @@ paid-lead-buy,selectsoftwarereviews,FALSE,FALSE,FALSE,listicle_leadbuy_listing,p
 email,the+shift+newsletter,FALSE,FALSE,FALSE,prospect_email,lifecycle
 webinar,brighthire,FALSE,FALSE,FALSE,webinar,content
 email,obs,FALSE,FALSE,FALSE,prospect_email,lifecycle
-https,//docs.google.com/document/d/14gnI9ANVQ1PuLocDoDSVS0coVqRi8EUHrCr5ZQ4dSOs/edit,FALSE,FALSE,FALSE,no_marketing_program_attributed,no_team_attributed
 pdf,gated asset,FALSE,FALSE,FALSE,content,content
 hosted-deel-event,event,FALSE,FALSE,FALSE,event,event
 sponsored-newsletter,theinformation,FALSE,FALSE,FALSE,paid_other,paid
@@ -690,7 +652,6 @@ sponsored-newsletter,hrgrapevine,FALSE,FALSE,FALSE,paid_other,paid
 sponsored-newsletter,hr-nz,FALSE,FALSE,FALSE,paid_other,paid
 paid-search,ycw24,FALSE,FALSE,FALSE,paid_search,paid
 paid-lead-buy,shrm,FALSE,FALSE,FALSE,listicle_leadbuy_listing,paid
-partner,deel,FALSE,FALSE,FALSE,no_marketing_program_attributed,no_team_attributed
 paid-search,techstars,FALSE,FALSE,FALSE,paid_search,paid
 int-sponsored-newsletter,talint,FALSE,FALSE,FALSE,paid_other,paid
 podcast,startupsensation,FALSE,FALSE,FALSE,paid_other,paid

@@ -12,7 +12,10 @@ models:
         acquisition_marketing_performance dataset to calculate ROI total
 
     columns:
-      - name: date_campaign_country_product_id
+      - name: unique_key
         data_tests:
           - unique
           - not_null
+
+
+

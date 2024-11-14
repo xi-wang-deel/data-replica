@@ -26,7 +26,7 @@ acquisition_marketing_programs as (
 acquisition_marketing_attribution as (
     select
         a.* exclude utm_content,
-        iff(amp.has_utm_content = 1, lower(a.utm_content), null) as utm_content,
+        iff(amp.has_utm_content = 1, lower(a.utm_content), null) as ad_name,
         coalesce(amp.funnel_stage, 'no_funnel_stage_attributed') as funnel_stage,
         coalesce(amp.marketing_program, 'no_marketing_program_attributed') as marketing_program,
         coalesce(amp.marketing_team, 'no_marketing_team_attributed') as marketing_team
@@ -39,45 +39,47 @@ acquisition_marketing_attribution as (
 
 with_metrics as (
     select
-        sales_qualified_date::date as report_date,
+        sales_qualified_date::date as reporting_date,
         funnel_stage,
         marketing_program,
         marketing_team,
-        lower(utm_campaign) as utm_campaign,
-        lower(utm_source) as utm_source,
-        account_country_iso_code as iso_country_code_2,
-        utm_content,
+        utm_source as traffic_source,
+        lower(utm_campaign) as campaign_join_key,
+        account_country_iso_code as country_code,
+        ad_name,
+        business_unit,
         primary_product_code,
+        opportunity_owner_region as region,
         opportunity_owner_sub_region as sub_region,
         opportunity_owner_segment as segment,
         -- ensure per-Opportunity-per-Product sums to 1; used in acquisition_marketing_performance_product.
-        sum(sales_qualified * opportunity_multiplier) as num_sales_qualified,
-        sum(marketing_direct * sales_qualified * opportunity_multiplier) as num_marketing_direct_sqo,
-        sum(marketing_influenced * sales_qualified * opportunity_multiplier) as num_marketing_influenced_sqo,
-        sum(closed_won * opportunity_multiplier) as num_closed_won,
-        sum(marketing_direct * closed_won * opportunity_multiplier) as num_marketing_direct_closed_won,
-        sum(marketing_influenced * closed_won * opportunity_multiplier) as num_marketing_influenced_closed_won,
-        sum(pipeline_mrr_generated * sales_qualified * opportunity_multiplier) as pipeline_mrr_sales_qualified,
+        sum(sales_qualified * opportunity_multiplier) as opportunities_sales_qualified,
+        sum(marketing_direct * sales_qualified * opportunity_multiplier) as opportunities_sales_qualified_marketing_direct,
+        sum(marketing_influenced * sales_qualified * opportunity_multiplier) as opportunities_sales_qualified_marketing_influenced,
+        sum(closed_won * opportunity_multiplier) as opportunities_closed_won,
+        sum(marketing_direct * closed_won * opportunity_multiplier) as opportunities_closed_won_marketing_direct,
+        sum(marketing_influenced * closed_won * opportunity_multiplier) as opportunities_closed_won_marketing_influenced,
+        sum(pipeline_mrr_generated * sales_qualified * opportunity_multiplier) as pipeline_mrr,
         sum(marketing_direct * sales_qualified * pipeline_mrr_generated * opportunity_multiplier)
-            as pipeline_mrr_marketing_direct_sqo,
+            as pipeline_mrr_marketing_direct,
         sum(marketing_influenced * sales_qualified * pipeline_mrr_generated * opportunity_multiplier)
-            as pipeline_mrr_marketing_influenced_sqo,
-        sum(estimated_arr_forecast * sales_qualified * opportunity_multiplier) as estimated_arr_forecast_sales_qualified,
+            as pipeline_mrr_marketing_influenced,
+        sum(estimated_arr_forecast * sales_qualified * opportunity_multiplier) as estimated_arr_forecast,
         sum(marketing_direct * sales_qualified * estimated_arr_forecast * opportunity_multiplier)
-            as estimated_arr_forecast_marketing_direct_sqo,
+            as estimated_arr_forecast_marketing_direct,
         sum(marketing_influenced * sales_qualified * estimated_arr_forecast * opportunity_multiplier)
-            as estimated_arr_forecast_marketing_influenced_sqo,
+            as estimated_arr_forecast_marketing_influenced,
         -- this part is to ensure each Opportunity totals to 1 when product dimension is excluded; used in acquisition_marketing_performance.
-        sum(sales_qualified * opportunity_multiplier * product_opportunity_multiplier) as num_sales_qualified_for_total,
+        sum(sales_qualified * opportunity_multiplier * product_opportunity_multiplier) as opportunities_sales_qualified_for_total,
         sum(marketing_direct * sales_qualified * opportunity_multiplier * product_opportunity_multiplier)
-            as num_marketing_direct_sqo_for_total,
+            as opportunities_sales_qualified_marketing_direct_for_total,
         sum(marketing_influenced * sales_qualified * opportunity_multiplier * product_opportunity_multiplier)
-            as num_marketing_influenced_sqo_for_total,
-        sum(closed_won * opportunity_multiplier * product_opportunity_multiplier) as num_closed_won_for_total,
+            as opportunities_sales_qualified_marketing_influenced_for_total,
+        sum(closed_won * opportunity_multiplier * product_opportunity_multiplier) as opportunities_closed_won_for_total,
         sum(marketing_direct * closed_won * opportunity_multiplier * product_opportunity_multiplier)
-            as num_marketing_direct_closed_won_for_total,
+            as opportunities_closed_won_marketing_direct_for_total,
         sum(marketing_influenced * closed_won * opportunity_multiplier * product_opportunity_multiplier)
-            as num_marketing_influenced_closed_won_for_total
+            as opportunities_closed_won_marketing_influenced_for_total
     from acquisition_marketing_attribution
     where sales_qualified_date is not null
     group by all
@@ -85,31 +87,32 @@ with_metrics as (
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['report_date',
+        {{ dbt_utils.generate_surrogate_key(['reporting_date',
                                     'funnel_stage',
                                     'marketing_program',
                                     'marketing_team',
-                                    'utm_campaign',
-                                    'utm_source',
-                                    'utm_content',
-                                    'iso_country_code_2',
+                                    'traffic_source',
+                                    'business_unit',
                                     'primary_product_code',
-                                    'sub_region',
                                     'segment',
-                                    ]
-                                    ) }} as date_campaign_country_product_id,
-        {{ dbt_utils.generate_surrogate_key(['report_date',
+                                    'region',
+                                    'sub_region',
+                                    'country_code',
+                                    'campaign_join_key',
+                                    'ad_name'
+                                    ]) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['reporting_date',
                                     'funnel_stage',
                                     'marketing_program',
                                     'marketing_team',
-                                    'utm_campaign',
-                                    'utm_source',
-                                    'utm_content',
-                                    'iso_country_code_2',
+                                    'traffic_source',
+                                    'segment',
+                                    'region',
                                     'sub_region',
-                                    'segment'
-                                    ]
-                                      ) }} as date_campaign_country_id,
+                                    'country_code',
+                                    'campaign_join_key',
+                                    'ad_name'
+                                    ]) }} as unique_key_wo_product,
         *
     from with_metrics
 )

@@ -11,7 +11,7 @@ models:
       traffic date, marketing program, team, UTM campaign, country (with null for platforms that don’t provide country-level data).
 
     columns:
-      - name: date_campaign_country_id
+      - name: unique_key
         data_tests:
           - unique
           - not_null

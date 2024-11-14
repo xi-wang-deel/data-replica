@@ -42,6 +42,7 @@ accounts as (
 account_owner as (
     select
         user_id,
+        region,
         sub_region,
         segment
     from {{ ref('stg_salesforce_deel__users') }}
@@ -84,6 +85,7 @@ account_conversions as (
     select
         a.account_id,
         a.account_country_iso_code,
+        ao.region as account_owner_region,
         ao.sub_region as account_owner_sub_region,
         ao.segment as account_owner_segment,
         max(iff(c.marketing_qualified_at is not null, 1, 0)) as accounts_marketing_qualified,
@@ -96,7 +98,7 @@ account_conversions as (
             on a.account_id = c.account_id
         left join account_owner as ao
             on a.account_owner_id = ao.user_id
-    group by 1, 2, 3, 4
+    group by all
 ),
 
 
@@ -116,6 +118,7 @@ touchpoints_opportunities as (
         o.closed_won,
         o.sqo_closed_won_ratio_last_month,
         o.stage_name,
+        o.opportunity_owner_region,
         o.opportunity_owner_sub_region,
         o.opportunity_owner_segment,
         twoi.* exclude (account_id, opportunity_id),
@@ -150,8 +153,10 @@ touchpoints_conversions as (
         top.qualifying_source_category,
         coalesce(oli.business_unit, 'no_business_unit_attributed') as business_unit,
         coalesce(oli.primary_product_code, 'no_primary_product_attributed') as primary_product_code,
+        coalesce(ac.account_owner_region, 'no_region_attributed') as account_owner_region,
         coalesce(ac.account_owner_sub_region, 'no_sub_region_attributed') as account_owner_sub_region,
         coalesce(ac.account_owner_segment, 'no_segment_attributed') as account_owner_segment,
+        coalesce(top.opportunity_owner_region, 'no_sub_region_attributed') as opportunity_owner_region,
         coalesce(top.opportunity_owner_sub_region, 'no_sub_region_attributed') as opportunity_owner_sub_region,
         coalesce(top.opportunity_owner_segment, 'no_segment_attributed') as opportunity_owner_segment,
 

@@ -6,163 +6,236 @@
     tags = ['salesforce']
   ) }}
 
-with paid_platforms as (
-    select
-        * exclude date_campaign_country_id,
-        null as num_sessions
-    from {{ ref('int_paid_platforms') }}
-),
-
-website_sessions as (
-    select
-        session_date as traffic_date,
-        null as iso_country_code_2,
-        utm_content as ad_name,
-        null as campaign_name,
-        lower(utm_campaign) as campaign_join_key,
-        lower(utm_source) as platform_source,
-        lower(utm_medium) as platform_medium,
-        null as budget_team,
-        null as campaign_id,
-        null as num_clicks,
-        null as num_impressions,
-        null as cost,
-        null as num_platform_engagements,
-        null as num_platform_form_submissions,
-        null as num_platform_calculate_conversions,
-        null as num_platform_video_views,
-        null as num_platform_video_views_75,
-        null as num_attendees,
-        null as num_events,
-        null as num_downloads,
-        count(session_id) as num_sessions
-    from {{ ref('int_website_sessions') }}
-    group by all
-),
-
-unioned as (
-    select * from paid_platforms
-
-    union all
-
-    select * from website_sessions
-),
-
-acquisition_marketing_programs as (
-    select
-        utm_medium,
-        utm_source,
-        campaign_join_key,
-        funnel_stage,
-        marketing_program,
-        marketing_team,
-        company_size,
-        primary_product_code,
-        business_unit
-    from {{ ref('int_marketing_campaigns') }}
+-- Import CTEs
+with date_base as (
+    select date
+    from {{ ref('int_date') }}
+    where date <= current_date()
 ),
 
 countries as (
     select
-        alpha_2,
-        name,
+        alpha_2 as country_code,
+        deel_region as region,
         sub_region
     from {{ ref('int_country') }}
+),
+
+paid_platforms as (
+    select * from {{ ref('int_paid_platforms') }}
+),
+
+acquisition_marketing_programs as (
+    select * from {{ ref('int_marketing_campaigns') }}
+),
+
+-- Aggregate platform stats on the model's grain
+paid_platforms_programs as (
+    select
+        pp.traffic_date as reporting_date,
+        coalesce(amp.funnel_stage, 'no_funnel_stage_attributed') as funnel_stage,
+        coalesce(amp.marketing_program, 'no_marketing_program_attributed') as marketing_program,
+        coalesce(amp.marketing_team, 'no_marketing_team_attributed') as marketing_team,
+        coalesce(amp.utm_source, 'no_traffic_source_attributed') as traffic_source,
+        coalesce(amp.business_unit, 'no_business_unit_attributed') as business_unit,
+        coalesce(amp.primary_product_code, 'no_primary_product_attributed') as primary_product_code,
+        coalesce(amp.company_size, 'no_segment_attributed') as segment,
+        coalesce(c.region, 'no_region_attributed') as region,
+        coalesce(c.sub_region, 'no_sub_region_attributed') as sub_region,
+        coalesce(pp.iso_country_code_2, 'no_country_attributed') as country_code,
+        coalesce(pp.campaign_join_key, 'no_campaign_attributed') as campaign_join_key,
+        coalesce(pp.ad_name, 'no_ad_attributed') as ad_name,
+        sum(pp.num_clicks) as clicks,
+        sum(pp.num_impressions) as impressions,
+        sum(pp.cost) as cost,
+        sum(pp.num_platform_engagements) as platform_engagements,
+        sum(pp.num_platform_form_submissions) as platform_form_submissions,
+        sum(pp.num_platform_calculate_conversions) as platform_calculate_conversions,
+        sum(pp.num_platform_video_views) as platform_video_views,
+        sum(pp.num_platform_video_views_75) as platform_video_views_75,
+        sum(pp.num_attendees) as attendees,
+        sum(pp.num_events) as events,
+        sum(pp.num_downloads) as downloads
+    from
+        paid_platforms as pp
+        left join acquisition_marketing_programs as amp
+            on
+                pp.platform_medium = amp.utm_medium
+                and pp.platform_source = amp.utm_source
+                and pp.campaign_join_key = amp.campaign_join_key
+        left join countries as c
+            on pp.iso_country_code_2 = c.country_code
+    group by all
+),
+
+-- Add unique key
+paid_platforms_programs_with_key as (
+    select
+        *,
+        {{ dbt_utils.generate_surrogate_key(['reporting_date', 'funnel_stage', 'marketing_program', 'marketing_team',
+            'traffic_source', 'business_unit', 'primary_product_code', 'segment', 'region', 'sub_region', 'country_code',
+            'campaign_join_key', 'ad_name']) }} as unique_key
+    from paid_platforms_programs
+),
+
+-- Aggregate website session stats from Amplitude on the model's grain
+website_sessions as (
+    select
+        event_date as reporting_date,
+        'awareness' as funnel_stage,
+        marketing_program,
+        marketing_team,
+        'no_traffic_source_attributed' as traffic_source,
+        business_unit,
+        primary_product_code,
+        account_owner_segment as segment,
+        region,
+        sub_region,
+        'no_country_attributed' as country_code,
+        'no_campaign_attributed' as campaign_join_key,
+        'no_ad_attributed' as ad_name,
+        {{ dbt_utils.generate_surrogate_key(['event_date', 'funnel_stage', 'marketing_program', 'marketing_team', 'traffic_source',
+            'business_unit', 'primary_product_code', 'account_owner_segment', 'region', 'sub_region', 'country_code',
+            'campaign_join_key', 'ad_name']) }} as unique_key,
+        sum(website_sessions) as website_sessions,
+        sum(user_sessions) as user_sessions,
+        sum(demo_booked_sessions) as demo_booked_sessions,
+        sum(call_booked_sessions) as call_booked_sessions,
+        sum(resource_download_sessions) as resource_download_sessions
+    from {{ ref('int_sessions_daily') }}
+    group by all
+),
+
+-- Unify date ranges for each source
+ranges_unioned as (
+    select
+        funnel_stage,
+        marketing_program,
+        marketing_team,
+        traffic_source,
+        business_unit,
+        primary_product_code,
+        segment,
+        region,
+        sub_region,
+        country_code,
+        campaign_join_key,
+        ad_name,
+        min(reporting_date) as start_date,
+        max(reporting_date) as end_date
+    from paid_platforms_programs_with_key
+    group by all
+    union all
+    select
+        funnel_stage,
+        marketing_program,
+        marketing_team,
+        traffic_source,
+        business_unit,
+        primary_product_code,
+        segment,
+        region,
+        sub_region,
+        country_code,
+        campaign_join_key,
+        ad_name,
+        min(reporting_date) as start_date,
+        max(reporting_date) as end_date
+    from website_sessions
+    group by all
+),
+
+-- Extract start/end date for each combination
+ranges as (
+    select
+        funnel_stage,
+        marketing_program,
+        marketing_team,
+        traffic_source,
+        business_unit,
+        primary_product_code,
+        segment,
+        region,
+        sub_region,
+        country_code,
+        campaign_join_key,
+        ad_name,
+        min(start_date) as start_date,
+        max(end_date) as end_date
+    from ranges_unioned
+    group by all
+),
+
+date_spine as (
+    select
+        {{ dbt_utils.generate_surrogate_key(['d.date', 'r.funnel_stage', 'r.marketing_program', 'r.marketing_team',
+            'r.traffic_source', 'r.business_unit', 'r.primary_product_code', 'r.segment', 'r.region', 'r.sub_region',
+            'r.country_code', 'r.campaign_join_key', 'r.ad_name']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['d.date', 'r.funnel_stage', 'r.marketing_program', 'r.marketing_team',
+            'r.traffic_source', 'r.segment', 'r.region', 'r.sub_region', 'r.country_code', 'r.campaign_join_key',
+            'r.ad_name']) }} as unique_key_wo_product,
+        d.date,
+        r.funnel_stage,
+        r.marketing_program,
+        r.marketing_team,
+        r.traffic_source,
+        r.business_unit,
+        r.primary_product_code,
+        r.segment,
+        r.region,
+        r.sub_region,
+        r.country_code,
+        r.campaign_join_key,
+        r.ad_name
+    from
+        date_base as d
+        inner join ranges as r
+            on d.date::date between r.start_date::date and r.end_date::date
 ),
 
 /* event though paid_platforms is aggregated, since we replace medium and source with marketing_program, we should re-aggregate to avoid duplicates.
    e.g both facebook&paid-social and linkedin& paid-social are now marketing_program = paid_social
 */
-with_marketing_programs as (
-    select
-        u.traffic_date,
-        u.iso_country_code_2,
-        u.ad_name,
-        u.campaign_join_key,
-        u.platform_source,
-        coalesce(amp.funnel_stage, 'no_funnel_stage_attributed') as funnel_stage,
-        coalesce(amp.marketing_program, 'no_marketing_program_attributed') as marketing_program,
-        coalesce(amp.marketing_team, 'no_marketing_team_attributed') as marketing_team,
-        coalesce(amp.company_size, 'no_segment_attributed') as company_size,
-        coalesce(amp.primary_product_code, 'no_primary_product_attributed') as primary_product_code,
-        coalesce(amp.business_unit, 'no_business_unit_attributed') as business_unit,
-        max(u.campaign_name) as campaign_name,
-        max(u.campaign_id) as campaign_id,
-        sum(u.num_clicks) as num_clicks,
-        sum(u.num_impressions) as num_impressions,
-        sum(u.cost) as cost,
-        sum(u.num_platform_engagements) as num_platform_engagements,
-        sum(u.num_platform_form_submissions) as num_platform_form_submissions,
-        sum(u.num_platform_calculate_conversions) as num_platform_conversions,
-        sum(u.num_platform_video_views) as num_platform_video_views,
-        sum(u.num_platform_video_views_75) as num_platform_video_views_75,
-        sum(u.num_attendees) as num_attendees,
-        sum(u.num_events) as num_events,
-        sum(u.num_downloads) as num_downloads,
-        sum(u.num_sessions) as num_sessions
-    from unioned as u
-        left join acquisition_marketing_programs
-            as amp on u.platform_medium = amp.utm_medium
-        and u.platform_source = amp.utm_source
-        and u.campaign_join_key = amp.campaign_join_key
-    group by all
-),
-
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['wmp.traffic_date',
-                                    'wmp.funnel_stage',
-                                    'wmp.marketing_program',
-                                    'wmp.marketing_team',
-                                    'wmp.campaign_join_key',
-                                    'wmp.platform_source',
-                                    'wmp.ad_name',
-                                    'wmp.iso_country_code_2',
-                                    'wmp.primary_product_code',
-                                    'c.sub_region',
-                                    'wmp.company_size'
-                                    ]
-                                      ) }} as date_campaign_country_product_id,
-        {{ dbt_utils.generate_surrogate_key(['wmp.traffic_date',
-                                    'wmp.funnel_stage',
-                                    'wmp.marketing_program',
-                                    'wmp.marketing_team',
-                                    'wmp.campaign_join_key',
-                                    'wmp.platform_source',
-                                    'wmp.ad_name',
-                                    'wmp.iso_country_code_2',
-                                    'c.sub_region',
-                                    'wmp.company_size'
-                                    ]
-                                      ) }} as date_campaign_country_id,
-        wmp.traffic_date,
-        wmp.iso_country_code_2,
-        wmp.funnel_stage,
-        wmp.marketing_program,
-        wmp.marketing_team,
-        wmp.campaign_name,
-        wmp.campaign_join_key,
-        wmp.platform_source,
-        wmp.campaign_id,
-        wmp.ad_name,
-        coalesce(c.sub_region, 'no_sub_region_attributed') as campaign_sub_region,
-        wmp.company_size,
-        wmp.primary_product_code,
-        wmp.num_clicks,
-        wmp.num_impressions,
-        wmp.cost,
-        wmp.num_platform_engagements,
-        wmp.num_platform_form_submissions,
-        wmp.num_platform_conversions,
-        wmp.num_platform_video_views,
-        wmp.num_platform_video_views_75,
-        wmp.num_attendees,
-        wmp.num_events,
-        wmp.num_downloads,
-        wmp.num_sessions
-    from with_marketing_programs as wmp
-        left join countries as c
-            on wmp.iso_country_code_2 = c.alpha_2
+        ds.unique_key,
+        ds.unique_key_wo_product,
+        ds.date as reporting_date,
+        ds.funnel_stage,
+        ds.marketing_program,
+        ds.marketing_team,
+        ds.traffic_source,
+        ds.business_unit,
+        ds.primary_product_code,
+        ds.segment,
+        ds.region,
+        ds.sub_region,
+        ds.country_code,
+        ds.campaign_join_key,
+        ds.ad_name,
+        pp.impressions,
+        pp.clicks,
+        pp.cost,
+        pp.platform_engagements,
+        pp.platform_form_submissions,
+        pp.platform_calculate_conversions,
+        pp.platform_video_views,
+        pp.platform_video_views_75,
+        pp.attendees,
+        pp.events,
+        pp.downloads,
+        ws.website_sessions,
+        ws.user_sessions,
+        ws.demo_booked_sessions,
+        ws.call_booked_sessions,
+        ws.resource_download_sessions
+    from
+        date_spine as ds
+        left join paid_platforms_programs_with_key as pp
+            on ds.unique_key = pp.unique_key
+        left join website_sessions as ws
+            on ds.unique_key = ws.unique_key
+    group by all
 )
 
 select * from final

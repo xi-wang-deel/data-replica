@@ -38,3 +38,11 @@ models:
       - name: campaign_id
         description: |
           {{ doc("marketing_deel_paid_search_keywords__campaign_id") }}
+
+      - name: marketing_team
+        description: |
+          {{ doc("int_marketing_campaigns__marketing_team") }}
+
+      - name: marketing_program
+        description: |
+          {{ doc("int_marketing_campaigns__marketing_program") }}

@@ -9,10 +9,36 @@
 ) }}
 
 with events as (
-    select * from {{ ref('stg_amplitude__events') }}
+    select *
+    from {{ ref('stg_amplitude__events') }}
     {% if is_incremental() %}
         where event_at >= (select max(event_date) from {{ this }})
     {% endif %}
+),
+
+marketing_programs as (
+    select
+        utm_medium,
+        utm_source,
+        marketing_program,
+        marketing_team
+    from {{ ref('marketing_program_mapping') }}
+    qualify row_number() over (partition by utm_medium, utm_source order by marketing_program asc) = 1
+),
+
+-- Get marketing program/team based on the first session event
+sessions_programs as (
+    select
+        e.session_id,
+        mp.marketing_program,
+        mp.marketing_team
+    from
+        events as e
+        inner join marketing_programs as mp
+            on
+                e.utm_source = mp.utm_source
+                and e.utm_medium = mp.utm_medium
+    qualify row_number() over (partition by e.session_id order by e.event_at asc) = 1
 ),
 
 countries as (
@@ -65,6 +91,8 @@ aggregated as (
         bu.business_unit,
         ep.primary_product_code,
         max(coalesce(o1.account_owner_segment, o2.account_owner_segment)) as account_owner_segment,
+        coalesce(sp.marketing_program, 'no_marketing_program_attributed') as marketing_program,
+        coalesce(sp.marketing_team, 'no_marketing_team_attributed') as marketing_team,
         1 as website_sessions,
         max(iff(ep.user_id is not null, 1, 0)) as user_sessions,
         max(iff(ep.event_area = 'Native', 1, 0)) as mobile_app_sessions,
@@ -83,6 +111,8 @@ aggregated as (
             on ep.organization_join_key = o1.organization_uuid
         left join organizations as o2
             on ep.organization_join_key = o2.organization_uuid
+        left join sessions_programs as sp
+            on ep.session_id = sp.session_id
     group by all
 ),
 

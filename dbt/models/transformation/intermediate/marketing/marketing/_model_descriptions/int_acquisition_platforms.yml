@@ -9,7 +9,7 @@ models:
       This model unifies platform data with a granularity of date, marketing program, marketing team, campaign join key (name or ID), ad name, sub-region, segment, country, and product.
 
     columns:
-      - name: date_campaign_country_product_id
+      - name: unique_key
         data_tests:
           - unique
           - not_null

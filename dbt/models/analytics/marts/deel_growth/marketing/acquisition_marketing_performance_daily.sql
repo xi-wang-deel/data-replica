@@ -10,129 +10,113 @@
 -- platform and conversion data are split by product code; aggregate for overall totals.
 with platform_stats_aggregated as (
     select
-        date_campaign_country_id,
-        traffic_date,
-        iso_country_code_2,
+        unique_key_wo_product as unique_key,
+        reporting_date,
         funnel_stage,
         marketing_program,
         marketing_team,
+        traffic_source,
+        segment,
+        region,
+        sub_region,
+        country_code,
         campaign_join_key,
-        platform_source,
-        campaign_sub_region,
-        company_size,
-        sum(num_sessions) as num_sessions,
-        sum(num_clicks) as num_clicks,
-        sum(num_impressions) as num_impressions,
+        ad_name,
+        sum(clicks) as clicks,
+        sum(impressions) as impressions,
         sum(cost) as cost,
-        sum(num_platform_engagements) as num_platform_engagements,
-        sum(num_platform_form_submissions) as num_platform_form_submissions,
-        sum(num_platform_conversions) as num_platform_conversions,
-        sum(num_platform_video_views) as num_platform_video_views,
-        sum(num_platform_video_views_75) as num_platform_video_views_75,
-        sum(num_attendees) as num_attendees,
-        sum(num_events) as num_events,
-        sum(num_downloads) as num_downloads
+        sum(platform_engagements) as platform_engagements,
+        sum(platform_form_submissions) as platform_form_submissions,
+        sum(platform_calculate_conversions) as platform_calculate_conversions,
+        sum(platform_video_views) as platform_video_views,
+        sum(platform_video_views_75) as platform_video_views_75,
+        sum(attendees) as attendees,
+        sum(events) as events,
+        sum(downloads) as downloads,
+        sum(website_sessions) as website_sessions,
+        sum(user_sessions) as user_sessions,
+        sum(demo_booked_sessions) as demo_booked_sessions,
+        sum(call_booked_sessions) as call_booked_sessions,
+        sum(resource_download_sessions) as resource_download_sessions
     from {{ ref('int_acquisition_platforms') }}
     group by all
 ),
 
 conversions_aggregated as (
     select
-        date_campaign_country_id,
-        report_date,
-        iso_country_code_2,
+        unique_key_wo_product as unique_key,
+        reporting_date,
         funnel_stage,
         marketing_program,
         marketing_team,
-        utm_source,
-        utm_campaign,
-        sub_region,
+        traffic_source,
         segment,
-        sum(num_sales_qualified_for_total) as num_sales_qualified,
-        sum(num_marketing_direct_sqo_for_total) as num_marketing_direct_sqo,
-        sum(num_marketing_influenced_sqo_for_total) as num_marketing_influenced_sqo,
-        sum(num_closed_won_for_total) as num_closed_won,
-        sum(num_marketing_direct_closed_won_for_total) as num_marketing_direct_closed_won,
-        sum(num_marketing_influenced_closed_won_for_total) as num_marketing_influenced_closed_won,
-        sum(pipeline_mrr_sales_qualified) as pipeline_mrr_sales_qualified,
-        sum(pipeline_mrr_marketing_direct_sqo) as pipeline_mrr_marketing_direct_sqo,
-        sum(pipeline_mrr_marketing_influenced_sqo) as pipeline_mrr_marketing_influenced_sqo,
-        sum(estimated_arr_forecast_sales_qualified) as estimated_arr_forecast_sales_qualified,
-        sum(estimated_arr_forecast_marketing_direct_sqo) as estimated_arr_forecast_marketing_direct_sqo,
-        sum(estimated_arr_forecast_marketing_influenced_sqo) as estimated_arr_forecast_marketing_influenced_sqo
+        region,
+        sub_region,
+        country_code,
+        campaign_join_key,
+        ad_name,
+        sum(opportunities_sales_qualified_for_total) as opportunities_sales_qualified,
+        sum(opportunities_sales_qualified_marketing_direct_for_total) as opportunities_sales_qualified_marketing_direct,
+        sum(opportunities_sales_qualified_marketing_influenced_for_total) as opportunities_sales_qualified_marketing_influenced,
+        sum(opportunities_closed_won_for_total) as opportunities_closed_won,
+        sum(opportunities_closed_won_marketing_direct_for_total) as opportunities_closed_won_marketing_direct,
+        sum(opportunities_closed_won_marketing_influenced_for_total) as opportunities_closed_won_marketing_influenced,
+        sum(pipeline_mrr) as pipeline_mrr,
+        sum(pipeline_mrr_marketing_direct) as pipeline_mrr_marketing_direct,
+        sum(pipeline_mrr_marketing_influenced) as pipeline_mrr_marketing_influenced,
+        sum(estimated_arr_forecast) as estimated_arr_forecast,
+        sum(estimated_arr_forecast_marketing_direct) as estimated_arr_forecast_marketing_direct,
+        sum(estimated_arr_forecast_marketing_influenced) as estimated_arr_forecast_marketing_influenced
     from {{ ref('int_acquisition_marketing_conversions') }}
     group by all
 ),
 
 final as (
     select
-        coalesce(
-            pas.date_campaign_country_id,
-            ca.date_campaign_country_id
-        ) as date_campaign_country_id,
-        coalesce(
-            pas.traffic_date,
-            ca.report_date
-        ) as report_date,
-        coalesce(
-            pas.funnel_stage,
-            ca.funnel_stage
-        ) as funnel_stage,
-        coalesce(
-            pas.marketing_program,
-            ca.marketing_program
-        ) as marketing_program,
-        coalesce(
-            pas.marketing_team,
-            ca.marketing_team
-        ) as marketing_team,
-        coalesce(
-            pas.campaign_join_key,
-            ca.utm_campaign
-        ) as utm_campaign,
-        coalesce(
-            pas.platform_source,
-            ca.utm_source
-        ) as utm_source,
-        coalesce(
-            pas.iso_country_code_2,
-            ca.iso_country_code_2
-        ) as iso_country_code_2,
-        coalesce(
-            pas.campaign_sub_region,
-            ca.sub_region
-        ) as sub_region,
-        coalesce(
-            pas.company_size,
-            ca.segment
-        ) as segment,
+        coalesce(pas.unique_key, ca.unique_key) as unique_key,
+        coalesce(pas.reporting_date, ca.reporting_date) as reporting_date,
+        coalesce(pas.funnel_stage, ca.funnel_stage) as funnel_stage,
+        coalesce(pas.marketing_program, ca.marketing_program) as marketing_program,
+        coalesce(pas.marketing_team, ca.marketing_team) as marketing_team,
+        coalesce(pas.traffic_source, ca.traffic_source) as traffic_source,
+        coalesce(pas.segment, ca.segment) as segment,
+        coalesce(pas.region, ca.region) as region,
+        coalesce(pas.sub_region, ca.sub_region) as sub_region,
+        coalesce(pas.country_code, ca.country_code) as country_code,
+        coalesce(pas.campaign_join_key, ca.campaign_join_key) as campaign_join_key,
+        coalesce(pas.ad_name, ca.ad_name) as ad_name,
         pas.cost,
-        pas.num_sessions,
-        pas.num_clicks,
-        pas.num_impressions,
-        pas.num_platform_engagements,
-        pas.num_platform_form_submissions,
-        pas.num_platform_conversions,
-        pas.num_platform_video_views,
-        pas.num_attendees,
-        pas.num_events,
-        pas.num_downloads,
-        ca.num_sales_qualified,
-        ca.num_marketing_direct_sqo,
-        ca.num_marketing_influenced_sqo,
-        ca.num_closed_won,
-        ca.num_marketing_direct_closed_won,
-        ca.num_marketing_influenced_closed_won,
-        ca.pipeline_mrr_sales_qualified,
-        ca.pipeline_mrr_marketing_direct_sqo,
-        ca.pipeline_mrr_marketing_influenced_sqo,
-        ca.estimated_arr_forecast_sales_qualified,
-        ca.estimated_arr_forecast_marketing_direct_sqo,
-        ca.estimated_arr_forecast_marketing_influenced_sqo
+        pas.clicks,
+        pas.impressions,
+        pas.platform_engagements,
+        pas.platform_form_submissions,
+        pas.platform_calculate_conversions,
+        pas.platform_video_views,
+        pas.attendees,
+        pas.events,
+        pas.downloads,
+        pas.website_sessions,
+        pas.user_sessions,
+        pas.demo_booked_sessions,
+        pas.call_booked_sessions,
+        pas.resource_download_sessions,
+        ca.opportunities_sales_qualified,
+        ca.opportunities_sales_qualified_marketing_direct,
+        ca.opportunities_sales_qualified_marketing_influenced,
+        ca.opportunities_closed_won,
+        ca.opportunities_closed_won_marketing_direct,
+        ca.opportunities_closed_won_marketing_influenced,
+        ca.pipeline_mrr,
+        ca.pipeline_mrr_marketing_direct,
+        ca.pipeline_mrr_marketing_influenced,
+        ca.estimated_arr_forecast,
+        ca.estimated_arr_forecast_marketing_direct,
+        ca.estimated_arr_forecast_marketing_influenced
     from
         platform_stats_aggregated as pas
         full outer join conversions_aggregated as ca
-            on pas.date_campaign_country_id = ca.date_campaign_country_id
+            on pas.unique_key = ca.unique_key
 )
 
 select * from final

@@ -47,6 +47,14 @@ models:
         description: |
           {{ doc("business_unit_revenue_mapping__primary_product_code") }}
 
+      - name: marketing_team
+        description: |
+          {{ doc("int_marketing_campaigns__marketing_team") }}
+
+      - name: marketing_program
+        description: |
+          {{ doc("int_marketing_campaigns__marketing_program") }}
+
       - name: website_sessions
         description: |
           {{ doc("int_sessions_daily__website_sessions") }}
