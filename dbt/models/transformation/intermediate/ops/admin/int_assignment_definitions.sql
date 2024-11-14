@@ -29,7 +29,9 @@ final as (
 
         -- Numerics
         -- Booleans
-        a.is_required,
+        a.is_required_for_country_assignments,
+        a.is_required_for_eor_entity_assignments,
+        a.is_required_for_gp_entity_assignments,
         -- Dates
         -- Timestamps
         a.created_at,

@@ -76,7 +76,7 @@ models:
 
       - name: is_assignment_required
         description: |
-          {{ doc("stg_deel_public__admin_team_assignment_definitions__is_required") }}
+          {{ doc("stg_deel_public__admin_team_assignment_definitions__is_required_for_country_assignments") }}
 
       - name: peo_active_contracts
         description: |

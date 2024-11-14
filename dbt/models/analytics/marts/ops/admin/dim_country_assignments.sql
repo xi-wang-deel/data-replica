@@ -12,11 +12,6 @@ with country_assignments as (
     from {{ ref('int_country_assignments') }}
 ),
 
-admin_profiles as (
-    select *
-    from {{ ref('stg_deel_public__admin_profile') }}
-),
-
 contracts as (
     select
         employment_country,
@@ -39,15 +34,15 @@ final as (
         a.assignment_id,
         a.admin_profile_id,
         a.admin_team_id,
-        p.user_id as assigned_user_id,
+        a.assigned_user_id,
 
         -- Strings
         a.country_code,
         a.assigned_role,
         a.assigned_role_category,
         a.assigned_role_team,
-        p.admin_profile_email as assigned_email,
-        p.admin_profile_full_name as assigned_full_name,
+        a.assigned_email,
+        a.assigned_full_name,
 
         -- Numerics
         coalesce(c.gp_active_contracts, 0) as gp_active_contracts,
@@ -57,7 +52,7 @@ final as (
 
         -- Booleans
         a.is_assignment_required,
-        p.is_admin_profile_active as is_assigned_profile_active,
+        a.is_assigned_profile_active,
         -- Dates
         -- Timestamps
         a.country_assignment_created_at,
@@ -66,9 +61,6 @@ final as (
 
     from
         country_assignments as a
-
-        left join admin_profiles as p
-            on a.admin_profile_id = p.admin_profile_id
 
         left join contracts as c
             on a.country_code = c.employment_country

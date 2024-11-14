@@ -39,6 +39,11 @@ final as (
 
         -- Numerics
         -- Booleans
+        case
+            when e.entity_assignment_type = 'EOR' then a.is_required_for_eor_entity_assignments
+            when e.entity_assignment_type = 'GP' then a.is_required_for_gp_entity_assignments
+            else false
+        end as is_assignment_required,
         -- Dates
         -- Timestamps
         e.created_at as entity_assignment_created_at,

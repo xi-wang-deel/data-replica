@@ -8,8 +8,16 @@ Unique ID of the team, linked to stg_deel_public__teams
 Unique ID of the model
 {% enddocs %}
 
-{% docs stg_deel_public__admin_team_assignment_definitions__is_required %}
-Indicates whether the assignment is required
+{% docs stg_deel_public__admin_team_assignment_definitions__is_required_for_country_assignments %}
+Indicates whether the assignment is required for country assignments. This means there must be a profile assigned to this role on each country.
+{% enddocs %}
+
+{% docs stg_deel_public__admin_team_assignment_definitions__is_required_for_eor_entity_assignments %}
+Indicates whether the assignment is required for EOR Entity assignments. This means there must be a profile assigned to this role on each EOR entity.
+{% enddocs %}
+
+{% docs stg_deel_public__admin_team_assignment_definitions__is_required_for_gp_entity_assignments %}
+Indicates whether the assignment is required for GP Entity assignments. This means there must be a profile assigned to this role on each GP entity.
 {% enddocs %}
 
 {% docs stg_deel_public__admin_team_assignment_definitions__assignment_name %}

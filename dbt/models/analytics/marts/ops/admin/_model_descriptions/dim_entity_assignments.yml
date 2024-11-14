@@ -78,6 +78,10 @@ models:
         description: |
           {{ doc("dim_entity_assignments__is_assigned_profile_active") }}
 
+      - name: is_assignment_required
+        description: |
+          {{ doc("int_entity_assignments__is_assignment_required") }}
+
       - name: entity_assignment_created_at
         description: |
           {{ doc("stg_deel_public__admin_profile_entities__created_at") }}

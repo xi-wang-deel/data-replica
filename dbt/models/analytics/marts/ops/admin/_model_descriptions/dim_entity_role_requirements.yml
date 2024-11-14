@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: dim_entity_role_requirements
+    config:
+      group: ops
+    description:  |
+
+      This model creates a mapping of all currently active entities (defined in dim_payroll_entities) against assignment manager roles.
+      One row per entity per role. There is a flag to indicate whether this role is required for this type of entity or not.
+      At the moment the requirements are the same across all GP entities and the same across all EOR entities (although requirements can be different for GP and EOR).
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("dim_entity_role_requirements__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: assignment_id
+        description: |
+          {{ doc("stg_deel_public__country_assignments__assignment_id") }}
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("stg_deel_public__admin_profile_entities__legal_entity_id") }}
+
+      - name: assignment_name
+        description: |
+          {{ doc("int_entity_assignments__assigned_role") }}
+
+      - name: assignment_team
+        description: |
+          {{ doc("stg_deel_public__admin_teams__admin_team_name") }}
+
+      - name: assignment_type
+        description: |
+          {{ doc("stg_deel_public__admin_profile_entities__entity_assignment_type") }}
+
+      - name: is_required
+        description: |
+          {{ doc("int_entity_assignments__is_assignment_required") }}

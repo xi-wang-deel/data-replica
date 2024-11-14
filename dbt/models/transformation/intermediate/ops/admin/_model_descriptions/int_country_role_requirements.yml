@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: int_country_role_requirements
+    config:
+      group: ops
+    description:  |
+
+      This model creates a mapping of all currently active countries (defined by those with active contracts) against assignment manager roles.
+      One row per country per role. There is a flag to indicate whether this role is required in this country or not.
+      At the moment the requirements are the same across all countries.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_country_role_requirements__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: assignment_id
+        description: |
+          {{ doc("stg_deel_public__country_assignments__assignment_id") }}
+
+      - name: assignment_name
+        description: |
+          {{ doc("stg_deel_public__admin_team_assignment_definitions__assignment_name") }}
+
+      - name: assignment_team
+        description: |
+          {{ doc("stg_deel_public__admin_teams__admin_team_name") }}
+
+      - name: assignment_type
+        description: |
+          {{ doc("int_country_role_requirements__assignment_type") }}
+
+      - name: country_code
+        description: |
+          {{ doc("stg_deel_public__country_assignments__country_code") }}
+
+      - name: is_required
+        description: |
+          {{ doc("stg_deel_public__admin_team_assignment_definitions__is_required_for_country_assignments") }}

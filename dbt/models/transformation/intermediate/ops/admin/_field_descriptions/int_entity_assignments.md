@@ -11,3 +11,7 @@ Two letter code of the country of the entity linked to the assignment
 {% docs int_entity_assignments__entity_name %}
 Name of the entity linked to the assignment
 {% enddocs %}
+
+{% docs int_entity_assignments__is_assignment_required %}
+Boolean to indicate if this particular role on EOR/GP contracts is required.
+{% enddocs %}
