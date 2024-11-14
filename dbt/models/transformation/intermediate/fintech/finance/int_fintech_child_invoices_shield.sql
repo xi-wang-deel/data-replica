@@ -55,6 +55,7 @@ base_shield_hr_amount_old_logic as ( -- old logic aggregates using only shield_s
 base_new_shield as ( --new shield design from 2023-10 where the internal invoices is paid and does not have a parent_invoice_id
     select
         'shield_without_parent_invoice_id' as type,
+        hr.invoice_id as hr_invoice_id,
         fi.invoice_id as invoice_id,
         fi.contract_id,
         fi.parent_invoice_id as parent_invoice_id,
@@ -62,25 +63,28 @@ base_new_shield as ( --new shield design from 2023-10 where the internal invoice
         fi_shield.parent_invoice_id as shield_parent_invoice_id,
         fi_shield.parent_invoice_id as adjusted_parent_invoice_id,
         fi_shield.contract_id as shield_contract_id,
-        fi_shield.amount as shield_amount,
-        fi_shield.amount_usd as shield_amount_usd,
+        round(fi_shield.amount, 2) as shield_amount,
+        round(fi_shield.amount_usd, 2) as shield_amount_usd,
+        round(fi.amount_usd, 2) as amount_usd_check,
         fi_shield.payment_method as shield_payment_method,
-        row_number() over (partition by fi_shield.invoice_id, fi.contract_id order by fi_shield.amount_usd desc) as shield_rn,
-        row_number() over (partition by fi_shield.invoice_id order by fi.amount_usd desc) as invoice_rn,
+        row_number()
+            over (partition by fi_shield.invoice_id, fi.contract_id order by round(fi_shield.amount_usd, 2) desc, fi.invoice_id desc)
+            as shield_rn,
+        row_number() over (partition by fi_shield.invoice_id order by round(fi.amount_usd, 2) desc, fi.invoice_id desc) as invoice_rn,
 
-        sha.total_shield_service_usd,
-        sha.total_shield_service_lc,
-        sha.total_shield_deposit_usd,
-        sha.total_shield_deposit_lc,
-        sha.total_shield_refund_usd,
-        sha.total_shield_refund_lc,
-        sha.total_shield_management_fee_usd,
+        round(sha.total_shield_service_usd, 2) as total_shield_service_usd,
+        round(sha.total_shield_service_lc, 2) as total_shield_service_lc,
+        round(sha.total_shield_deposit_usd, 2) as total_shield_deposit_usd,
+        round(sha.total_shield_deposit_lc, 2) as total_shield_deposit_lc,
+        round(sha.total_shield_refund_usd, 2) as total_shield_refund_usd,
+        round(sha.total_shield_refund_lc, 2) as total_shield_refund_lc,
+        round(sha.total_shield_management_fee_usd, 2) as total_shield_management_fee_usd,
         0 as extra_shield_source_contract_id
 
     from {{ ref('int_hourly_report') }} as hr
-        left join {{ ref('base_invoices') }} as fi -- internal invoice
+        left join {{ ref('int_child_invoices') }} as fi -- internal invoice
             on hr.shield_source_invoice_id = fi.invoice_id
-        left join {{ ref('base_invoices') }} as fi_shield
+        left join {{ ref('int_child_invoices') }} as fi_shield
             on hr.invoice_id = fi_shield.invoice_id
         left join base_shield_hr_amount_new_logic as sha
             on
@@ -98,6 +102,7 @@ base_new_shield as ( --new shield design from 2023-10 where the internal invoice
 base_old_shield as ( -- old shield logic (before 2023-10), using the shield_msa_invoice_id to link the payment_method = internal with the msa invoice
     select
         'shield_with_parent_invoice_id' as type,
+        p.invoice_id as hr_invoice_id,
         i.invoice_id,
         i.contract_id,
         i.parent_invoice_id,
@@ -105,25 +110,26 @@ base_old_shield as ( -- old shield logic (before 2023-10), using the shield_msa_
         fi.parent_invoice_id as shield_parent_invoice_id,
         fi.parent_invoice_id as adjusted_parent_invoice_id,
         fi.contract_id as shield_contract_id,
-        fi.amount as shield_amount,
-        fi.amount_usd as shield_amount_usd,
+        round(fi.amount, 2) as shield_amount,
+        round(fi.amount_usd, 2) as shield_amount_usd,
+        round(fi.amount_usd, 2) as amount_usd_check,
         fi.payment_method as shield_payment_method,
-        row_number() over (partition by fi.invoice_id, i.contract_id order by fi.amount_usd desc) as shield_rn,
-        row_number() over (partition by fi.invoice_id order by fi.amount_usd desc) as invoice_rn,
+        row_number() over (partition by fi.invoice_id, i.contract_id order by round(fi.amount_usd, 2) desc, i.invoice_id desc) as shield_rn,
+        row_number() over (partition by fi.invoice_id order by round(fi.amount_usd, 2) desc, i.invoice_id desc) as invoice_rn,
 
-        coalesce(sha.total_shield_service_usd, 0) as total_shield_service_usd,
-        coalesce(sha.total_shield_service_lc, 0) as total_shield_service_lc,
-        coalesce(sha.total_shield_deposit_usd, 0) as total_shield_deposit_usd,
-        coalesce(sha.total_shield_deposit_lc, 0) as total_shield_deposit_lc,
-        coalesce(sha.total_shield_refund_usd, 0) as total_shield_refund_usd,
-        coalesce(sha.total_shield_refund_lc, 0) as total_shield_refund_lc,
-        coalesce(sha.total_shield_management_fee_usd, 0) as total_shield_management_fee_usd,
+        coalesce(round(sha.total_shield_service_usd, 2), 0) as total_shield_service_usd,
+        coalesce(round(sha.total_shield_service_lc, 2), 0) as total_shield_service_lc,
+        coalesce(round(sha.total_shield_deposit_usd, 2), 0) as total_shield_deposit_usd,
+        coalesce(round(sha.total_shield_deposit_lc, 2), 0) as total_shield_deposit_lc,
+        coalesce(round(sha.total_shield_refund_usd, 2), 0) as total_shield_refund_usd,
+        coalesce(round(sha.total_shield_refund_lc, 2), 0) as total_shield_refund_lc,
+        coalesce(round(sha.total_shield_management_fee_usd, 2), 0) as total_shield_management_fee_usd,
         extra_sha.shield_source_contract_id as extra_shield_source_contract_id
 
-    from {{ ref('base_invoices') }} as i --child internal invoice
-        left join {{ ref('base_invoices') }} as p --parent internal invoice
+    from {{ ref('int_child_invoices') }} as i --child internal invoice
+        left join {{ ref('int_payment_statements') }} as p --parent internal invoice
             on i.parent_invoice_id = p.invoice_id
-        left join {{ ref('base_invoices') }} as fi --msa invoice
+        left join {{ ref('int_child_invoices') }} as fi --msa invoice
             on p.shield_msa_invoice_id = fi.invoice_id
         left join base_new_shield as bsh
             on i.invoice_id = bsh.invoice_id
