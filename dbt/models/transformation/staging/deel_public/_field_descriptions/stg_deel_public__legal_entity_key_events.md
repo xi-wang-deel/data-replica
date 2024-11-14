@@ -27,3 +27,7 @@ Start date of the event associated with legal entity.
 {% docs stg_deel_public__legal_entity_key_events__event_end_date %}
 End date of the event associated with legal entity.
 {% enddocs %}
+
+{% docs stg_deel_public__legal_entity_key_events__responsibility %}
+Indicates who is responsible for the event, can be `deel` or `client`.
+{% enddocs %}

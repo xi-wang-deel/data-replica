@@ -39,6 +39,10 @@ models:
         description: |
           {{ doc("stg_deel_public__legal_entity_key_events__event_description") }}
 
+      - name: responsibility
+        description: |
+          {{ doc("stg_deel_public__legal_entity_key_events__responsibility") }}
+
       - name: event_start_date
         description: |
           {{ doc("stg_deel_public__legal_entity_key_events__event_start_date") }}

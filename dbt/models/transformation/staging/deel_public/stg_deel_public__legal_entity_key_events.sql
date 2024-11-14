@@ -21,6 +21,7 @@ with final as (
         lower(icon) as event_icon,
         title as event_title,
         description as event_description,
+        lower(responsibility) as responsibility,
 
         -- Numerics
         -- Booleans

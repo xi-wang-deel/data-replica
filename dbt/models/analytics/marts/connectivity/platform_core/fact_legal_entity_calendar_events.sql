@@ -18,6 +18,7 @@ with final as (
         event_icon,
         event_title,
         event_description,
+        responsibility,
 
         event_start_date,
         event_end_date,
