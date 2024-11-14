@@ -39,3 +39,15 @@ Timestamp when PEO Organization Application was created
 {% docs stg_deel_peo__peo_organization_applications__updated_at %}
 Timestamp when PEO Organization Application was last updated
 {% enddocs %}
+
+{% docs stg_deel_peo__peo_organization_applications__is_medical_dental_vision_enabled %}
+Flag indicating if Medical / Dental / Vision benefits are enabled
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_organization_applications__is_compensation_insurance_enabled %}
+Flag indicating if Compensation Insurance benefit is enabled
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_organization_applications__is_401_retirement_enabled %}
+Flag indicating if 401k Retirement benefit is enabled
+{% enddocs %}

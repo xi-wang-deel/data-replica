@@ -38,6 +38,18 @@ models:
         description: |
           {{ doc("stg_deel_peo__peo_organization_applications__has_epli_insurance") }}
 
+      - name: is_medical_dental_vision_enabled
+        description: |
+          {{ doc("stg_deel_peo__peo_organization_applications__is_medical_dental_vision_enabled") }}
+
+      - name: is_compensation_insurance_enabled
+        description: |
+          {{ doc("stg_deel_peo__peo_organization_applications__is_compensation_insurance_enabled") }}
+
+      - name: is_401_retirement_enabled
+        description: |
+          {{ doc("stg_deel_peo__peo_organization_applications__is_401_retirement_enabled") }}
+
       - name: services
         description: |
           {{ doc("stg_deel_peo__peo_organization_applications__services") }}

@@ -13,7 +13,7 @@ with final as (
         organization_id,
         legal_entity_public_id,
 
-        -- Strings'
+        -- Strings
         status,
 
         -- Numerics
@@ -21,6 +21,9 @@ with final as (
         -- Booleans
         epli_insurance as has_epli_insurance,
         create_new_entity as is_new_entity_creation_required,
+        array_contains('BENEFITS_ADMIN'::variant, services) as is_medical_dental_vision_enabled,
+        array_contains('WORKERS_COMPENSATION'::variant, services) as is_compensation_insurance_enabled,
+        array_contains('401K_OFFERINGS'::variant, services) as is_401_retirement_enabled,
 
         -- Dates
         peo_start_date,
@@ -31,7 +34,6 @@ with final as (
 
         -- Semi-structured data
         services
-
 
     from {{ source('deel_peo', 'peo_organization_applications') }}
     where _fivetran_deleted = false

@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: peo_benefit_windows
+    config:
+      group: eor
+    description:  |
+
+      Table to store the benefit windows of each PEO client
+
+    columns:
+      - name: peo_benefit_window_id
+        description: |
+          {{ doc("stg_deel_peo__peo_benefit_windows__peo_benefit_window_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: peo_client_id
+        description: |
+          {{ doc("stg_deel_peo__peo_benefit_windows__peo_client_id") }}
+
+      - name: onboarding_deadline
+        description: |
+          {{ doc("stg_deel_peo__peo_benefit_windows__onboarding_deadline") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_peo__peo_benefit_windows__status") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_peo__peo_benefit_windows__created_at") }}
+
+      - name: end_date
+        description: |
+          {{ doc("stg_deel_peo__peo_benefit_windows__end_date") }}
+
+      - name: start_date
+        description: |
+          {{ doc("stg_deel_peo__peo_benefit_windows__start_date") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_peo__peo_benefit_windows__updated_at") }}

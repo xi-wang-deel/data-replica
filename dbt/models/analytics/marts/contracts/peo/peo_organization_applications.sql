@@ -23,6 +23,9 @@ with final as (
         -- Booleans
         has_epli_insurance,
         is_new_entity_creation_required,
+        is_medical_dental_vision_enabled,
+        is_compensation_insurance_enabled,
+        is_401_retirement_enabled,
 
         -- Dates
         peo_start_date,

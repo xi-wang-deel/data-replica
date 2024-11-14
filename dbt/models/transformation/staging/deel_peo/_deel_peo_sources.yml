@@ -6,6 +6,7 @@ sources:
     database: RAW
     tables:
       - name: peo_benefit_groups
+      - name: peo_benefit_windows
       - name: peo_contracts
       - name: peo_clients
       - name: peo_employee_profiles
