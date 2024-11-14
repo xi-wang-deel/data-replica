@@ -1871,6 +1871,40 @@ explore: fact_payroll_components {
     relationship: many_to_many
     sql_on: ${fact_payroll_components.payroll_legal_entity_id} = ${fact_payroll_cycles.payroll_legal_entity_id} ;;
     fields: [experience_type, has_embedded_payroll_enabled]
-
   }
+}
+
+explore: fact_organization_christmas_early_payout {
+  label: "Christmas Early Payout"
+  view_label: "» Christmas Early Payout"
+  description: "Explore with records that stores early payout opts"
+
+  join: dim_payroll_entities {
+    view_label: "Payroll Entities"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${fact_organization_christmas_early_payout.organization_id} = ${dim_payroll_entities.organization_id} ;;
+  }
+
+  join: dim_organization {
+    view_label: "Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_organization_christmas_early_payout.organization_id} = ${dim_organization.organization_id} ;;
+  }
+
+  join: dim_legal_entity {
+    view_label: "Entities"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_organization.organization_id} = ${dim_legal_entity.organization_id}  ;;
+  }
+
+  join: dim_profile {
+    view_label: "Profile Information"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_organization_christmas_early_payout.profile_id} = ${dim_profile.profile_id} ;;
+  }
+
 }
