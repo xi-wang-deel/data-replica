@@ -15,3 +15,15 @@ The unique identifier of the parent node (model or resource)
 {% docs stg_dbt_manifest_deel__parent_map__invocation_id %}
 Foreign key linking to the manifest version metadata
 {% enddocs %}
+
+{% docs stg_dbt_manifest_deel__parent_map__node_resource_type %}
+Type of node, extracted from the node_id first part ('.' as delimiter)
+{% enddocs %}
+
+{% docs stg_dbt_manifest_deel__parent_map__parent_node_resource_type %}
+Type of parent node, extracted from the parent_node_id first part ('.' as delimiter)
+{% enddocs %}
+
+{% docs stg_dbt_manifest_deel__parent_map__parent_name_name %}
+Name of parent node, extracted from the parent_node_id third part ('.' as delimiter)
+{% enddocs %}

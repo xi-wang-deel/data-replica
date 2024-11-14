@@ -18,18 +18,18 @@ with final as (
         task_id,
         run_id,
         slack_id,
+        trim(replace(clean_node_name, '\n', '')) as node_id,
 
         -- Strings
         model_owner as error_owner,
         process_type as error_type,
-        clean_node_name,
         depends_on,
         status as error_status,
-        message as error_message,
-        result as error_result,
-        path as error_path,
+        trim(replace(message, '\n', '')) as error_message,
+        trim(replace(path, '\n', '')) as error_path,
 
         -- Numbers
+        result::int as error_result,
         duration,
         models_skipped as nodes_skipped,
 

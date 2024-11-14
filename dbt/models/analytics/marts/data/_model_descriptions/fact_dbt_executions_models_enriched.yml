@@ -1,0 +1,97 @@
+version: 2
+
+models:
+  - name: fact_dbt_executions_models_enriched
+    config:
+      group: data_platform
+    description: |
+      This model surfaces the last 3 months of dbt node executions for key databases. This table is enriched by adding various other sources, such as enhancing test executions with information about the parent node. The granularity of this table is a node execution.
+      
+      We utilize the object to aggegate dimensions at the invocation and model granularity.
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_dbt_executions_enriched__unique_key")}}
+        data_tests:
+          - not_null:
+              where: 'invocation_started_at >= current_date - 3'
+          - unique:
+              where: 'invocation_started_at >= current_date - 3'
+
+      - name: dag_id
+        description: 'this is a proxy value created by fetching tags that appear on all nodes within a single invocation'
+
+      - name: invocation_id
+        description: |
+          {{ doc("fact_dbt_model_executions__invocation_id")}}
+
+      - name: node_id
+        description: 'Internal identifier for the test, model, or snapshot executed'
+
+      - name: model
+        description: |
+          {{ doc("int_dbt_executions_enriched__model")}}
+
+      - name: database
+        description: |
+          {{ doc("int_dbt_executions_enriched__database")}}
+
+      - name: schema
+        description: |
+          {{ doc("int_dbt_executions_enriched__schema")}}
+
+      - name: group_name
+        description: |
+          {{ doc("int_dbt_executions_enriched__group_name")}}
+
+      - name: resource_type
+        description: |
+          {{ doc("fact_dbt_model_executions__resource_type")}}
+
+      - name: execution_status
+        description: |
+          {{ doc("fact_dbt_model_executions__status")}}
+
+      - name: error_result
+        description: |
+          {{ doc("stg_airflow_deel__dbt_log_parser__error_result")}}
+
+      - name: error_message
+        description: |
+          {{ doc("stg_airflow_deel__dbt_log_parser__error_message")}}
+
+      - name: total_run_time_seconds_dbt
+        description: |
+          {{ doc("fact_dbt_model_executions__total_run_time_seconds_dbt")}}
+
+      - name: is_model_success
+        description: |
+          {{ doc("int_dbt_executions_enriched__is_model_success")}}
+
+      - name: is_invocation_success
+        description: |
+          {{ doc("int_dbt_executions_enriched__is_invocation_success")}}
+
+      - name: has_failing_tests
+        description: |
+          {{ doc("int_dbt_executions_enriched__has_failing_tests")}}
+
+      - name: invocation_started_at
+        description: |
+          {{ doc("fact_dbt_model_executions__dbt_run_started_at")}}
+
+      - name: invocation_completed_at
+        description: |
+          {{ doc("fact_dbt_model_executions__dbt_run_completed_at")}}
+
+      - name: model_started_at
+        description: |
+          {{ doc("fact_dbt_model_executions__query_started_at")}}
+
+      - name: model_completed_at
+        description: |
+          {{ doc("fact_dbt_model_executions__query_completed_at")}}
+
+      - name: tags
+        description: |
+          {{ doc("fact_dbt_model_executions__tags")}}

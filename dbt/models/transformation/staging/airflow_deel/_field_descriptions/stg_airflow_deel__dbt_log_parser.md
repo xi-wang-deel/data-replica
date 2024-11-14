@@ -34,7 +34,7 @@
 
 {% enddocs %}
 
-{% docs stg_airflow_deel__dbt_log_parser__clean_node_name %}
+{% docs stg_airflow_deel__dbt_log_parser__node_id %}
 
 {% enddocs %}
 
@@ -47,11 +47,11 @@
 {% enddocs %}
 
 {% docs stg_airflow_deel__dbt_log_parser__error_message %}
-
+Error message output recorded for the failing node; this may include error messaging as well as messaging for failing/warning tests
 {% enddocs %}
 
 {% docs stg_airflow_deel__dbt_log_parser__error_result %}
-
+Number of nodes with an error; in the case of a failing/warning test we will record the number of failing records
 {% enddocs %}
 
 {% docs stg_airflow_deel__dbt_log_parser__error_path %}

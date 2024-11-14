@@ -12,9 +12,12 @@ with final as (
         pm.unique_record_id,
         pm.node_id,
         pm.parent_node_id,
-        pm.invocation_id
+        pm.invocation_id,
 
         -- Strings
+        split_part(pm.node_id, '.', 1) as node_resource_type,
+        split_part(pm.parent_node_id, '.', 1) as parent_node_resource_type,
+        split_part(pm.parent_node_id, '.', 3) as parent_name_name
 
         -- Numbers
 

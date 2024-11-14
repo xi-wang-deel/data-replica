@@ -40,6 +40,10 @@ List of tags for the model in dbt, eg "hourly"
 List of notes that the model depends on
 {% enddocs %}
 
+{% docs fact_dbt_model_executions__resource_type %}
+The type of node executed (ie. snapshot, model, test)
+{% enddocs %}
+
 {% docs fact_dbt_model_executions__cloud_services_cost %}
 The total Snowflake cloud services cost for the query, in local currency. Note that this is based on cloud credits 
 used * 2.6, as the cloud services cost coming out of dbt_snowflake_monitoring appears to be vastly understated.

@@ -47,9 +47,9 @@ models:
         description: |
           {{ doc("stg_airflow_deel__dbt_log_parser__error_type") }}
 
-      - name: clean_node_name
+      - name: node_id
         description: |
-          {{ doc("stg_airflow_deel__dbt_log_parser__clean_node_name") }}
+          {{ doc("stg_airflow_deel__dbt_log_parser__node_id") }}
 
       - name: depends_on
         description: |
