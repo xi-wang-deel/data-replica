@@ -198,7 +198,7 @@ final as (
 
         -- Timestamps
         min_invoice_eor_outstanding_at,
-        onboarding_check_list_completed_at,
+        onboarding_completed_at,
         churn_predicted_at,
         performance_enabled_at,
         learning_enabled_at,

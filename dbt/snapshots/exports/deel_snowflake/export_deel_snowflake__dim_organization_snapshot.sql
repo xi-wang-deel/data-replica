@@ -1,4 +1,3 @@
-
 {% snapshot export_deel_snowflake__dim_organization_snapshot %}
 
 {{
@@ -21,52 +20,52 @@
   'last_payment_date', 'first_payment_date_including_deposits',
   'last_payment_date_including_deposits', 'first_prepaid_invoice_payment_date',
   'last_prepaid_invoice_payment_date', 'pts_target_first_payment_date',
-  'onboarding_check_list_completed_at'
+  'onboarding_completed_at'
 ] %}
 
-select
-    {# {{ dbt_utils.star(ref('dim_organization')) }} #}
-    -- Select only required columns and cast as their required types for Syncari integration
+    select
+        {# {{ dbt_utils.star(ref('dim_organization')) }} #}
+        -- Select only required columns and cast as their required types for Syncari integration
 
-    -- IDs
-    {{ dbt_utils.generate_surrogate_key(check_cols) }} as check_key,
-    organization_id::int as organization_id,
-    account_id::string as account_id,
+        -- IDs
+        {{ dbt_utils.generate_surrogate_key(check_cols) }} as check_key,
+        organization_id::int as organization_id,
+        account_id::string as account_id,
 
-    -- STRINGs
-    name::string as name,
-    type::string as type,
-    account_type::string as account_type,
-    billing_country_code::string as billing_country_code,
-    industry::string as industry,
-    legal_company_name_clean::string as legal_company_name_clean,
-    legal_entity_city::string as legal_entity_city,
-    legal_entity_province::string as legal_entity_province,
-    legal_entity_country_code::string as legal_entity_country_code,
+        -- STRINGs
+        name::string as name,
+        type::string as type,
+        account_type::string as account_type,
+        billing_country_code::string as billing_country_code,
+        industry::string as industry,
+        legal_company_name_clean::string as legal_company_name_clean,
+        legal_entity_city::string as legal_entity_city,
+        legal_entity_province::string as legal_entity_province,
+        legal_entity_country_code::string as legal_entity_country_code,
 
-    -- NUMBERs
-    eor_contracts_count::int as eor_contracts_count,
-    noneor_contracts_count::int as noneor_contracts_count,
-    org_age_in_months::int as org_age_in_months,
+        -- NUMBERs
+        eor_contracts_count::int as eor_contracts_count,
+        noneor_contracts_count::int as noneor_contracts_count,
+        org_age_in_months::int as org_age_in_months,
 
-    -- BOOLEANs
-    is_churn::boolean as is_churn,
+        -- BOOLEANs
+        is_churn::boolean as is_churn,
 
-    -- DATEs
-    crediting_window_start::date as crediting_window_start,
-    crediting_window_end::date as crediting_window_end,
-    crediting_window_end_original::date as crediting_window_end_original,
-    first_payment_date::date as first_payment_date,
-    last_payment_date::date as last_payment_date,
-    first_payment_date_including_deposits::date as first_payment_date_including_deposits,
-    last_payment_date_including_deposits::date as last_payment_date_including_deposits,
-    first_prepaid_invoice_payment_date::date as first_prepaid_invoice_payment_date,
-    last_prepaid_invoice_payment_date::date as last_prepaid_invoice_payment_date,
+        -- DATEs
+        crediting_window_start::date as crediting_window_start,
+        crediting_window_end::date as crediting_window_end,
+        crediting_window_end_original::date as crediting_window_end_original,
+        first_payment_date::date as first_payment_date,
+        last_payment_date::date as last_payment_date,
+        first_payment_date_including_deposits::date as first_payment_date_including_deposits,
+        last_payment_date_including_deposits::date as last_payment_date_including_deposits,
+        first_prepaid_invoice_payment_date::date as first_prepaid_invoice_payment_date,
+        last_prepaid_invoice_payment_date::date as last_prepaid_invoice_payment_date,
 
-    -- TIMESTAMPs
-    pts_target_first_payment_date::timestamp as pts_target_first_payment_date,
-    onboarding_check_list_completed_at::timestamp as onboarding_check_list_completed_at,
-    
-from {{ ref('dim_organization') }}
+        -- TIMESTAMPs
+        pts_target_first_payment_date::timestamp as pts_target_first_payment_date,
+        onboarding_completed_at::timestamp as onboarding_check_list_completed_at
+
+    from {{ ref('dim_organization') }}
 
 {% endsnapshot %}

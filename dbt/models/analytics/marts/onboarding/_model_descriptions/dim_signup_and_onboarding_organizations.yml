@@ -152,6 +152,10 @@ models:
         description: |
           {{ doc("dim_signup_and_onboarding_organizations__onboarding_completed_at") }}
 
+      - name: deel_hr_completed_at
+        description: |
+          {{ doc("dim_signup_and_onboarding_organizations__deel_hr_completed_at") }}
+
       - name: organization_created_at
         description: |
           {{ doc("dim_signup_and_onboarding_organizations__organization_created_at") }}
@@ -187,6 +191,10 @@ models:
       - name: is_onboarding_completed
         description: |
           {{ doc("dim_signup_and_onboarding_organizations__is_onboarding_completed") }}
+
+      - name: is_deel_hr_completed
+        description: |
+          {{ doc("dim_signup_and_onboarding_organizations__is_deel_hr_completed") }}
 
       - name: is_signup_completed
         description: |

@@ -141,6 +141,10 @@ Step completed at
 Timestamp of when the onboarding process was completed
 {% enddocs %}
 
+{% docs dim_signup_and_onboarding_organizations__deel_hr_completed_at %}
+Timestamp of when the deel hr onboarding process was completed
+{% enddocs %}
+
 {% docs dim_signup_and_onboarding_organizations__organization_created_at %}
 Timestamp of when the organization was created
 {% enddocs %}
@@ -175,6 +179,10 @@ Step completed at
 
 {% docs dim_signup_and_onboarding_organizations__is_onboarding_completed %}
 Boolean which indiciates if the organization has completed all the onboarding steps
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_organizations__is_deel_hr_completed %}
+Boolean which indiciates if the organization has completed all the onboarding steps for Deel HR
 {% enddocs %}
 
 {% docs dim_signup_and_onboarding_organizations__is_signup_completed %}

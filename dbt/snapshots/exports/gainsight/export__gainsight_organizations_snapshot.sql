@@ -88,7 +88,7 @@
             min_eor_overdue_invoice_due_at,
             max_churn_month,
             max_discount_ic_end_at,
-            onboarding_check_list_completed_at,
+            onboarding_completed_at,
             case
                 when churn_predicted_at::date between '1999-01-01' and '9999-01-01' then churn_predicted_at
             end as churn_predicted_at, --removes invalid timestamps
@@ -690,7 +690,7 @@
 
             -- Timestamps
             o.min_eor_overdue_invoice_due_at as min_invoice_eor_outstanding_at,
-            o.onboarding_check_list_completed_at,
+            o.onboarding_completed_at,
             o.churn_predicted_at,
             deel_engage.performance_enabled_at,
             deel_engage.learning_enabled_at,

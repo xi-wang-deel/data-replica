@@ -153,7 +153,10 @@ count_country_eor_by_org as (
 organization_onboarding as (
     select
         organization_id,
-        onboarding_completed_at::timestamp_ntz as onboarding_check_list_completed_at
+        onboarding_completed_at::timestamp_ntz as onboarding_completed_at,
+        deel_hr_completed_at::timestamp_ntz as deel_hr_onboarding_completed_at,
+        is_onboarding_completed,
+        is_deel_hr_completed as is_deel_hr_onboarding_completed
     from {{ ref('dim_signup_and_onboarding_organizations') }}
 ),
 
@@ -471,6 +474,8 @@ final as (
         base_organization.is_hris_direct_employee_payroll_data_collection_enabled,
         base_organization.is_daily_digest_active,
         base_organization.is_support_enabled,
+        oo.is_onboarding_completed,
+        oo.is_deel_hr_onboarding_completed,
         base_organization.is_opted_out_of_reference_participation,
 
         -- Booleans - Product Activation
@@ -553,7 +558,8 @@ final as (
 
 
         -- Timestamps
-        oo.onboarding_check_list_completed_at,
+        oo.onboarding_completed_at,
+        oo.deel_hr_onboarding_completed_at,
         base_organization.deel_hr_access_status_changed_at,
         base_organization.first_due_date,
         base_organization.max_eor_overdue_invoice_due_at,
