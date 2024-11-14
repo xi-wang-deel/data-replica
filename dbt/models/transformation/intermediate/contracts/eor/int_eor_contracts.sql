@@ -28,7 +28,7 @@ grouped_deposits as (
         round(sum(i.amount_usd), 2) as total_deposit_paid_usd
     from
         {{ ref('stg_deel_public__deposits') }} as ed
-        inner join {{ ref('base_invoices') }} as i
+        inner join {{ ref('int_child_invoices') }} as i
             on
                 ed.invoice_id = i.invoice_id
                 and i.is_paid
@@ -94,7 +94,7 @@ eor_final_payments as (
             on efp.cycle_id = pc.payment_cycle_id
         inner join {{ ref('stg_deel_public__hourly_report') }} as hr
             on pc.payment_cycle_id = hr.payment_cycle_id
-        inner join {{ ref('base_invoices') }} as i
+        inner join {{ ref('int_child_invoices') }} as i
             on hr.invoice_id = i.invoice_id
     where
         i.deleted_at is null
@@ -181,7 +181,7 @@ eor_contract_accruing_deposits as (
         min(i.paid_at) as first_acrrual_deposit_paid_at,
         count(*) as count_accrual_deposits,
         sum(hr.total) as total_acrrual_deposit_paid,
-        sum(hr.total / i.fx_rate) as total_acrrual_deposit_paid_usd
+        sum(hr.total / i.conversion_rate) as total_acrrual_deposit_paid_usd
     from
         {{ ref('stg_deel_public__eor_contracts') }} as ec
         inner join {{ ref('stg_deel_public__hourly_report') }} as hr
@@ -189,7 +189,7 @@ eor_contract_accruing_deposits as (
                 ec.contract_id = hr.contract_id
                 and hr.status = 'paid'
                 and (hr.type = 'deposit' or hr.description ilike '%Accrued Severance Deposit%')
-        inner join {{ ref('base_invoices') }} as i
+        inner join {{ ref('int_child_invoices') }} as i
             on
                 hr.invoice_id = i.invoice_id
                 and i.type in ('EOR_FIRST_PAYMENT', 'PAYMENT', 'EOR_MANAGEMENT_FEE')
@@ -217,12 +217,18 @@ active_payslips as (
     group by 1
 ),
 
+child_invoices_and_credit_notes as (
+    select * from {{ ref('int_child_invoices') }}
+    union all
+    select * from {{ ref('int_credit_notes') }}
+),
+
 invoices_updated as (
     select
         ec.eor_contract_id,
         max(i.updated_at) as latest_invoice_updated_at
     from
-        {{ ref('base_invoices') }} as i
+        child_invoices_and_credit_notes as i
         inner join {{ ref('stg_deel_public__eor_contracts') }} as ec
             on i.contract_id = ec.contract_id
     group by 1
@@ -331,7 +337,7 @@ monthly_allowances as (
         eor_sow_id,
         sum(case when is_recurring then value end) as total_monthly_allowance,
         sum(case when not is_recurring then value end) as total_non_recurring_allowance,
-        listagg(distinct description, ', ') as allowance_descriptions
+        listagg(distinct description, ', ') within group (order by description) as allowance_descriptions
     from {{ ref('stg_deel_eor_experience__fixed_adjustments') }}
     group by 1
 
