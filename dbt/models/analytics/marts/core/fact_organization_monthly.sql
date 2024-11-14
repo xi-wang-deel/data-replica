@@ -145,6 +145,36 @@ final as ( -- join all aggregations together and use date spine to represent all
         orm.revenue_usd_12m,
         orm.least_revenue_usd_0m_12m,
 
+        -- retention metrics based on saas revenue activity type
+        orm.orgs_new_business_mom,
+        orm.orgs_flat_mom,
+        orm.orgs_price_up_mom,
+        orm.orgs_price_down_mom,
+        orm.orgs_at_risk_mom,
+        orm.orgs_return_mom,
+        orm.orgs_churn_mom,
+        orm.orgs_win_back_mom,
+
+        -- retention metrics for monthly and yearly MRR comparison based on saas revenue activity type 
+        orm.mrr_new_mom,
+        orm.mrr_expanded_mom,
+        orm.mrr_contracted_mom,
+        orm.mrr_at_risk_mom,
+        orm.mrr_returned_mom,
+        orm.mrr_won_back_mom,
+        orm.mrr_churned_mom,
+        orm.mrr_expanded_yoy,
+        orm.mrr_contracted_yoy,
+        orm.mrr_churned_yoy,
+
+        -- retention metrics for calculating MoM, YoY and definitive churn + win-back rate
+        orm.orgs_churning_end_of_month,
+        orm.orgs_active_start_of_month,
+        orm.orgs_churned_end_of_month_after_active_12m,
+        orm.orgs_active_12m,
+        orm.orgs_churned_in_next_12m,
+        orm.orgs_won_back_in_next_12m,
+
         -- revenue generating contracts metric
         orgcm.contracts_generating_revenue,
 

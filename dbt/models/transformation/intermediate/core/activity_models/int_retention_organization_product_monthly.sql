@@ -16,7 +16,8 @@ with date_base as ( -- import month values for date spine
 
 revenues as ( -- get all revenues records -- todo: move the definitions and transformations upstream
     select
-        * exclude (organization_id, business_unit, primary_product_code),
+        date_trunc(month, revenue_date) as date,
+        new_revenue_type,
         case
             when business_unit is not null then lower(replace(trim(business_unit), ' ', '_'))
             else 'no_business_unit_attributed'
@@ -32,7 +33,8 @@ revenues as ( -- get all revenues records -- todo: move the definitions and tran
          */
         organization_id::text as organization_id,
         coalesce(primary_product_code, 'no_primary_product_attributed') as primary_product_code,
-        iff(new_revenue_type = 'SaaS Subscription', revenue_in_usd, null) as saas_revenue_usd
+        iff(new_revenue_type = 'SaaS Subscription', revenue_in_usd, null) as saas_revenue_usd,
+        revenue_in_usd
     from {{ ref('fact_revenues_base') }}
     where
         revenue_date is not null
@@ -45,7 +47,7 @@ revenue_metrics_monthly as ( -- group by month and list key revenue KPIs at org 
         organization_id,
         business_unit,
         primary_product_code,
-        date_trunc(month, revenue_date) as date,
+        date,
         sum(saas_revenue_usd) as saas_revenue_usd,
         sum(revenue_in_usd) as revenue_usd
     from revenues
@@ -57,10 +59,9 @@ revenue_org_ranges as ( -- get start and end dates
         organization_id,
         business_unit,
         primary_product_code,
-        min(date_trunc(month, revenue_date)) as start_date,
-        max(date_trunc(month, revenue_date)) as end_date,
-        min(iff(new_revenue_type = 'SaaS Subscription', date_trunc(month, revenue_date), null)) as start_date_saas_product,
-        max(iff(new_revenue_type = 'SaaS Subscription', date_trunc(month, revenue_date), null)) as end_date_saas_product
+        min(date) as start_date,
+        min(iff(new_revenue_type = 'SaaS Subscription', date, null)) as start_date_saas_product,
+        max(iff(new_revenue_type = 'SaaS Subscription', date, null)) as end_date_saas_product
     from revenues
     group by all
 ),
@@ -131,7 +132,7 @@ revenue_activity_status as ( -- create the revenue activity per product and reve
             when date = start_date_saas_organization then 'new_business'
             when date > dateadd('month', 2, end_date_saas_organization) then 'post_churn'
             else 'existing_business'
-        end as organization_revenue_status, -- this definition is on org level
+        end as organization_revenue_status, -- this definition is on org level -- todo: to be moved to revenue model as it has no relevance for retention
         case
             when had_saas_revenue_usd = false and has_saas_revenue_usd = false then 'pre_saas' -- the organization has not generated saas revenue yet, but has other revenue
             when had_saas_revenue_usd = false and has_saas_revenue_usd = true then 'new_business' -- first saas revenue for this product
@@ -163,12 +164,15 @@ enriched_revenue_product as ( -- create lags for nrr and churn
             over (partition by organization_id, business_unit, primary_product_code order by date asc)
             as prev_saas_revenue_activity_type_12m,
 
+        abs(saas_revenue_usd - coalesce(prev_saas_revenue_usd_1mth, prev_saas_revenue_usd_2mth, 0)) as saas_rev_diff,
+
         saas_revenue_activity_type = 'churn' as is_product_churning_end_of_month, -- churning at the end of the analyzed month
         saas_revenue_activity_type in ('churn', 'churned') as is_product_churned_end_of_month, -- churned at the end of the month
         saas_revenue_activity_type not in ('pre_saas', 'churned', 'win_back') as is_product_active_start_of_month, -- active at the start of the month
+        saas_revenue_activity_type not in ('pre_saas', 'churned', 'churn') as is_product_active_end_of_month,  -- active at the end of the month
         coalesce(prev_saas_revenue_activity_type_12m not in ('pre_saas', 'churned'), false) as was_product_active_12m, -- active 12 months ago
         count_if(saas_revenue_activity_type != 'churned') over (partition by organization_id, business_unit, primary_product_code order by date asc rows between 1 following and 12 following) = 0 as is_definitive_churn, -- remained churned for the next 12 months
-        count_if(saas_revenue_activity_type = 'win_back') over (partition by organization_id, business_unit, primary_product_code order by date asc rows between 1 following and 12 following) > 0 as is_won_back_in_next_12m -- won back in the next 12 months after churn
+        count_if(saas_revenue_activity_type = 'win_back') over (partition by organization_id, business_unit, primary_product_code order by date asc rows between 1 following and 12 following) > 0 as is_won_back_within_next_12m -- won back in the next 12 months after churn
 
     from revenue_activity_status
 
@@ -179,26 +183,56 @@ final as (
         -- IDs
         unique_key,
         organization_id,
+
         -- Dates
         date as reporting_month,
+
         -- Strings
         business_unit,
         primary_product_code,
         organization_revenue_status,
         saas_revenue_activity_type,
+
         -- Numerics
+        -- Activity Type
+        {% set saas_activity_type = ["new_business", "flat", "price_up", "price_down", "at_risk", "return", "churn", "win_back"] %}
+        {% for type in saas_activity_type %}
+
+            iff(saas_revenue_activity_type = '{{ type }}', 1, 0) as products_{{ type }}_mom,
+
+            {% if not loop.last %} {% endif %}
+        {% endfor %}
+
+        -- Revenue
         saas_revenue_usd_12m,
         iff(saas_revenue_usd_12m is not null, saas_revenue_usd_0m, null) as saas_revenue_usd_0m, -- consider only when there is a window of 12 months
         iff(saas_revenue_usd_12m is not null, least(saas_revenue_usd_0m, saas_revenue_usd_12m), null) as least_saas_revenue_usd_0m_12m, -- consider only when there is a window of 12 months
         revenue_usd_12m,
         iff(revenue_usd_12m is not null, revenue_usd_0m, null) as revenue_usd_0m, -- consider only when there is a window of 12 months
         iff(revenue_usd_12m is not null, least(revenue_usd_0m, revenue_usd_12m), null) as least_revenue_usd_0m_12m, -- consider only when there is a window of 12 months
+        saas_revenue_usd,
+        revenue_usd,
+
+        -- MRR
+        greatest(saas_revenue_usd_12m, saas_revenue_usd_0m) - saas_revenue_usd_12m as mrr_expanded_yoy,
+        iff(is_product_churning_end_of_month = true, saas_revenue_usd_12m, 0) as mrr_churned_yoy,
+        iff(is_product_active_end_of_month = true, saas_revenue_usd_12m - least(saas_revenue_usd_12m, saas_revenue_usd_0m), 0) as mrr_contracted_yoy,
+
+        iff(saas_revenue_activity_type = 'new_business', saas_rev_diff, 0) as mrr_new_mom,
+        iff(saas_revenue_activity_type = 'price_up', saas_rev_diff, 0) as mrr_expanded_mom,
+        iff(saas_revenue_activity_type = 'price_down', saas_rev_diff, 0) as mrr_contracted_mom,
+        iff(saas_revenue_activity_type = 'at_risk', saas_rev_diff, 0) as mrr_at_risk_mom,
+        iff(saas_revenue_activity_type = 'return', saas_revenue_usd, 0) as mrr_returned_mom,
+        iff(saas_revenue_activity_type = 'win_back', saas_rev_diff, 0) as mrr_won_back_mom,
+        iff(saas_revenue_activity_type = 'churn', saas_rev_diff, 0) as mrr_churned_mom,
+
+        -- NRR and Churn Base Metrics
         count_if(is_product_churning_end_of_month = true) as products_churning_end_of_month,
         count_if(is_product_active_start_of_month = true) as products_active_start_of_month,
         count_if(was_product_active_12m = true and is_product_churned_end_of_month = true) as products_churned_end_of_month_after_active_12m,
         count_if(was_product_active_12m = true) as products_active_12m,
         count_if(is_product_churning_end_of_month = true and is_definitive_churn = true) as products_churned_in_next_12m,
-        count_if(is_product_churning_end_of_month = true and is_won_back_in_next_12m = true) as products_won_back_in_next_12m,
+        count_if(is_product_churning_end_of_month = true and is_won_back_within_next_12m = true) as products_won_back_in_next_12m,
         /*
          * Introducing additional churn metrics focused on customers who have spent $500 at least once (thus excluding self-service and small IC customers).
          * These metrics are crucial for reporting churn ratios to C-Level and for company-wide ratio analysis.
@@ -211,7 +245,7 @@ final as (
         count_if(was_product_active_12m = true and is_org_under_500_usd = false) as products_active_12m_orgs_above_500_usd,
         count_if(is_product_churning_end_of_month = true and is_definitive_churn = true and is_org_under_500_usd = false)
             as products_churned_in_next_12m_orgs_above_500_usd,
-        count_if(is_product_churning_end_of_month = true and is_won_back_in_next_12m = true and is_org_under_500_usd = false)
+        count_if(is_product_churning_end_of_month = true and is_won_back_within_next_12m = true and is_org_under_500_usd = false)
             as products_won_back_in_next_12m_orgs_above_500_usd
     from enriched_revenue_product
     group by all

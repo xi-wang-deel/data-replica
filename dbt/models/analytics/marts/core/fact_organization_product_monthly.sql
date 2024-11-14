@@ -249,6 +249,8 @@ final as ( -- join all aggregations together and use date spine to represent all
         orm.revenue_usd_0m,
         orm.revenue_usd_12m,
         orm.least_revenue_usd_0m_12m,
+
+        -- retention metrics for calculating MoM, YoY and definitive churn + win-back rate
         orm.products_churning_end_of_month,
         orm.products_active_start_of_month,
         orm.products_churned_end_of_month_after_active_12m,
@@ -261,6 +263,28 @@ final as ( -- join all aggregations together and use date spine to represent all
         orm.products_active_12m_orgs_above_500_usd,
         orm.products_churned_in_next_12m_orgs_above_500_usd,
         orm.products_won_back_in_next_12m_orgs_above_500_usd,
+
+        -- retention metrics based on saas revenue activity type
+        orm.products_new_business_mom,
+        orm.products_flat_mom,
+        orm.products_price_up_mom,
+        orm.products_price_down_mom,
+        orm.products_at_risk_mom,
+        orm.products_return_mom,
+        orm.products_churn_mom,
+        orm.products_win_back_mom,
+
+        -- retention metrics for monthly and yearly MRR comparison based on saas revenue activity type
+        orm.mrr_new_mom,
+        orm.mrr_expanded_mom,
+        orm.mrr_contracted_mom,
+        orm.mrr_at_risk_mom,
+        orm.mrr_returned_mom,
+        orm.mrr_won_back_mom,
+        orm.mrr_churned_mom,
+        orm.mrr_expanded_yoy,
+        orm.mrr_contracted_yoy,
+        orm.mrr_churned_yoy,
 
         -- Equity feature metrics
         coalesce(efm.has_equity_integration_active_monthly, false) as has_equity_integration_active_monthly,

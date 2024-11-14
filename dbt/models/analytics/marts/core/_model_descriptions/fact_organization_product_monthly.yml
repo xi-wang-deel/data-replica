@@ -352,3 +352,75 @@ models:
       - name: count_webhook_subs
         description: |
           {{ doc("int_connectivity_metrics_monthly__count_webhook_subs") }}
+
+      - name: mrr_expanded_yoy
+        description: |
+          {{ doc("int_organization_retention_monthly__mrr_expanded_yoy") }}
+
+      - name: mrr_churned_yoy
+        description: |
+          {{ doc("int_organization_retention_monthly__mrr_churned_yoy") }}
+
+      - name: mrr_contracted_yoy
+        description: |
+          {{ doc("int_organization_retention_monthly__mrr_contracted_yoy") }}
+
+      - name: mrr_new_mom
+        description: |
+          {{ doc("int_organization_retention_monthly__mrr_new_mom") }}
+
+      - name: mrr_expanded_mom
+        description: |
+          {{ doc("int_organization_retention_monthly__mrr_expanded_mom") }}
+
+      - name: mrr_contracted_mom
+        description: |
+          {{ doc("int_organization_retention_monthly__mrr_contracted_mom") }}
+
+      - name: mrr_at_risk_mom
+        description: |
+          {{ doc("int_organization_retention_monthly__mrr_at_risk_mom") }}
+
+      - name: mrr_returned_mom
+        description: |
+          {{ doc("int_organization_retention_monthly__mrr_returned_mom") }}
+
+      - name: mrr_won_back_mom
+        description: |
+          {{ doc("int_organization_retention_monthly__mrr_won_back_mom") }}
+
+      - name: mrr_churned_mom
+        description: |
+          {{ doc("int_organization_retention_monthly__mrr_churned_mom") }}
+
+      - name: products_new_business_mom
+        description: |
+          {{ doc("int_retention_organization_product_monthly__products_new_business_mom") }}
+
+      - name: products_flat_mom
+        description: |
+          {{ doc("int_retention_organization_product_monthly__products_flat_mom") }}
+
+      - name: products_price_up_mom
+        description: |
+          {{ doc("int_retention_organization_product_monthly__products_price_up_mom") }}
+
+      - name: products_price_down_mom
+        description: |
+          {{ doc("int_retention_organization_product_monthly__products_price_down_mom") }}
+
+      - name: products_at_risk_mom
+        description: |
+          {{ doc("int_retention_organization_product_monthly__products_at_risk_mom") }}
+
+      - name: products_return_mom
+        description: |
+          {{ doc("int_retention_organization_product_monthly__products_return_mom") }}
+
+      - name: products_churn_mom
+        description: |
+          {{ doc("int_retention_organization_product_monthly__products_churn_mom") }}
+          
+      - name: products_win_back_mom
+        description: |
+          {{ doc("int_retention_organization_product_monthly__products_win_back_mom") }}
