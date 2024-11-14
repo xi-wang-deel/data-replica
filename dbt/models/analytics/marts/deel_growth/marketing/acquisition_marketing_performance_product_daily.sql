@@ -46,6 +46,10 @@ final as (
             c.utm_campaign
         ) as utm_campaign,
         coalesce(
+            ps.platform_source,
+            c.utm_source
+        ) as utm_source,
+        coalesce(
             ps.iso_country_code_2,
             c.iso_country_code_2
         ) as iso_country_code_2,

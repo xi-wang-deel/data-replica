@@ -17,6 +17,7 @@ with platform_stats_aggregated as (
         marketing_program,
         marketing_team,
         campaign_join_key,
+        platform_source,
         campaign_sub_region,
         company_size,
         sum(num_sessions) as num_sessions,
@@ -43,6 +44,7 @@ conversions_aggregated as (
         funnel_stage,
         marketing_program,
         marketing_team,
+        utm_source,
         utm_campaign,
         sub_region,
         segment,
@@ -88,6 +90,10 @@ final as (
             pas.campaign_join_key,
             ca.utm_campaign
         ) as utm_campaign,
+        coalesce(
+            pas.platform_source,
+            ca.utm_source
+        ) as utm_source,
         coalesce(
             pas.iso_country_code_2,
             ca.iso_country_code_2
