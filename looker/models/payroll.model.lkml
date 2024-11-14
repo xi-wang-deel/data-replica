@@ -1844,6 +1844,13 @@ explore: rpt_payroll_quality_by_contract {
     relationship: many_to_one
     sql_on: ${rpt_payroll_quality_by_contract.payroll_event_id} = ${fact_payroll_cycles.payroll_event_id} ;;
   }
+
+  join: dim_organization {
+    view_label: "Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_legal_entity.organization_id} = ${dim_organization.organization_id} ;;
+  }
 }
 
 explore: fact_paygroup_entity_data {
