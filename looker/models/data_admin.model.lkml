@@ -27,6 +27,10 @@ explore: airflow_runs_daily {}
 
 explore: dim_dbt_models {}
 
+explore: fact_dbt_executions_models_enriched {
+  label: "dbt Pipeline Executions"
+  description: "Explore containing dbt executions for the last 3 months."
+}
 
 
 
