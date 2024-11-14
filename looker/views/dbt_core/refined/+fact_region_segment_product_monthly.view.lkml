@@ -629,6 +629,87 @@ view: +fact_region_segment_product_monthly {
     description: "Distinct count of organizations with their first issued invoice where revenue_type = 'SaaS Subscription' in the observed time-frame"
   }
 
+  measure: website_sessions {
+    group_label: "Website Sessions"
+    label: "# Website Sessions"
+    type: number
+    sql: case when ${has_product} then ${website_sessions_non_additive}
+      else ${fact_region_segment_monthly.website_sessions} end ;;
+    description: "Number of sessions on Deel's website (incl both logged in and non-logged in users)"
+  }
+
+  measure: user_sessions {
+    group_label: "Website Sessions"
+    label: "# User Sessions"
+    type: number
+    sql: case when ${has_product} then ${user_sessions_non_additive}
+      else ${fact_region_segment_monthly.user_sessions} end ;;
+    description: "Number of sessions on Deel's website by logged-in users"
+  }
+
+  measure: mobile_app_sessions {
+    group_label: "Website Sessions"
+    label: "# Mobile App Sessions"
+    type: number
+    sql: case when ${has_product} then ${mobile_app_sessions_non_additive}
+      else ${fact_region_segment_monthly.mobile_app_sessions} end ;;
+    description: "Number of sessions on Deel's mobile apps (iOS, Android)"
+  }
+
+  measure: demo_booked_sessions {
+    group_label: "Website Sessions"
+    label: "# Sessions - Demo Booked"
+    type: number
+    sql: case when ${has_product} then ${demo_booked_sessions_non_additive}
+      else ${fact_region_segment_monthly.demo_booked_sessions} end ;;
+    description: "Number of sessions where the user booked a demo)"
+  }
+
+  measure: call_booked_sessions {
+    group_label: "Website Sessions"
+    label: "# Sessions - Call Booked"
+    type: number
+    sql: case when ${has_product} then ${call_booked_sessions_non_additive}
+      else ${fact_region_segment_monthly.call_booked_sessions} end ;;
+    description: "Number of sessions where the user booked a call)"
+  }
+
+  measure: resource_download_sessions {
+    group_label: "Website Sessions"
+    label: "# Sessions - Resource Downloaded"
+    type: number
+    sql: case when ${has_product} then ${resource_download_sessions_non_additive}
+      else ${fact_region_segment_monthly.resource_download_sessions} end ;;
+    description: "Number of sessions where the user downloaded a resource)"
+  }
+
+  measure: demo_booked_rate {
+    group_label: "Website Sessions"
+    label: "% Demo Booked Rate"
+    type: number
+    sql: ${demo_booked_sessions} / nullif(${website_sessions}, 0) ;;
+    value_format_name: percent_1
+    description: "Percentage of all website sessions where the user booked a demo"
+  }
+
+  measure: call_booked_rate {
+    group_label: "Website Sessions"
+    label: "% Call Booked Rate"
+    type: number
+    sql: ${call_booked_sessions} / nullif(${website_sessions}, 0) ;;
+    description: "Percentage of all website sessions where the user booked a call"
+    value_format_name: percent_1
+  }
+
+  measure: resource_download_rate {
+    group_label: "Website Sessions"
+    label: "% Resource Download Rate"
+    type: number
+    sql: ${resource_download_sessions} / nullif(${website_sessions}, 0) ;;
+    description: "Percentage of all website sessions where the user downloaded a resource"
+    value_format_name: percent_1
+  }
+
   measure: opportunity_sales_qualified_ae_per_ramped_ae {
     group_label: "Sales Ratios"
     label: "# New Biz SQO - Outbound AE per Ramped AE"

@@ -285,6 +285,36 @@ view: fact_region_segment_monthly {
     description: ""
   }
 
+  measure: website_sessions {
+    type: sum
+    sql: ${TABLE}.website_sessions ;;
+  }
+
+  measure: user_sessions {
+    type: sum
+    sql: ${TABLE}.user_sessions ;;
+  }
+
+  measure: mobile_app_sessions {
+    type: sum
+    sql: ${TABLE}.mobile_app_sessions ;;
+  }
+
+  measure: demo_booked_sessions {
+    type: sum
+    sql: ${TABLE}.demo_booked_sessions ;;
+  }
+
+  measure: resource_download_sessions {
+    type: sum
+    sql: ${TABLE}.resource_download_sessions ;;
+  }
+
+  measure: call_booked_sessions {
+    type: sum
+    sql: ${TABLE}.call_booked_sessions ;;
+  }
+
   measure: saas_revenue_usd_12m {
     hidden: yes
     type: sum
