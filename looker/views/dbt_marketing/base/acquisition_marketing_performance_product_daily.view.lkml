@@ -115,6 +115,34 @@ view: acquisition_marketing_performance_product_daily {
     description: " The main product identifier derived from the line items associated with opportunity."
   }
 
+#parameters {
+  parameter: period_component {
+    group_label: "Parameter"
+    description: "Selection of granularity of date from day to quarter"
+    type: string
+    allowed_value: {label: "Date" value: "Date"}
+    allowed_value: {label: "Week" value: "Week"}
+    allowed_value: {label: "Month" value: "Month"}
+    allowed_value: {label: "Quarter" value: "Quarter"}
+    default_value: "Date"
+  }
+#}
+
+#dynamic_dimensions {
+  dimension: d_report_date {
+    group_label: "Dynamic Dimension"
+    type: date
+    description: "Dynamic report date. It will be updated with Period Component parameter."
+    sql:
+      case
+        when {% parameter period_component %} = 'Date' then date_trunc(day, ${TABLE}."REPORT_DATE")
+        when {% parameter period_component %} = 'Week' then date_trunc(week, ${TABLE}."REPORT_DATE")
+        when {% parameter period_component %} = 'Month' then date_trunc(month, ${TABLE}."REPORT_DATE")
+        when {% parameter period_component %} = 'Quarter' then date_trunc(quarter, ${TABLE}."REPORT_DATE")
+      end ;;
+  }
+#}
+
 ##################
 #---MEASURES---#
 ##################
@@ -126,6 +154,16 @@ view: acquisition_marketing_performance_product_daily {
     sql: ${TABLE}."COST" ;;
     description: "The total amount spent"
     value_format_name: usd_0
+  }
+
+  measure: cost_acq {
+    type: sum
+    group_label: "Platform Metrics"
+    sql: ${TABLE}."COST" ;;
+    label: "$ Acq. Cost"
+    description: "The total amount spent on acquisition (conversion) campaigns."
+    value_format_name: usd_0
+    filters: [funnel_stage: "conversion"]
   }
 
   measure: attendees {

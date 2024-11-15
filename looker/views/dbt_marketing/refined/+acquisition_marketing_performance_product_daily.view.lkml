@@ -143,6 +143,15 @@ view: +acquisition_marketing_performance_product_daily {
     value_format_name: percent_2
   }
 
+  measure: engagement_rate {
+    group_label: "Ratios"
+    label: "% Engagement Rate"
+    type: number
+    sql: nullif(${acquisition_marketing_performance_product_daily.platform_engagements}, 0) / nullif(${acquisition_marketing_performance_product_daily.impressions}, 0)  ;;
+    description: "Avg. ad engagement rate per impression"
+    value_format_name: percent_2
+  }
+
 #---Cost per Metric---#
 
   measure: cost_per_sqo {
@@ -168,6 +177,24 @@ view: +acquisition_marketing_performance_product_daily {
     label: "$ CPM"
     type: number
     sql: nullif(${acquisition_marketing_performance_product_daily.cost}, 0) / nullif((${acquisition_marketing_performance_product_daily.impressions}/1000), 0)  ;;
+    description: "The average amount charged per individual click on campaign."
+    value_format_name: usd
+  }
+
+  measure: cost_per_engagement {
+    group_label: "Cost per Metric"
+    label: "$ Cost per Engagement"
+    type: number
+    sql: nullif(${acquisition_marketing_performance_product_daily.cost}, 0) / nullif(${acquisition_marketing_performance_product_daily.platform_engagements}, 0)  ;;
+    description: "The average amount charged per ad engagement on campaign."
+    value_format_name: usd
+  }
+
+  measure: cost_per_download {
+    group_label: "Cost per Download"
+    label: "$ Cost per Download"
+    type: number
+    sql: nullif(${acquisition_marketing_performance_product_daily.cost}, 0) / nullif((${acquisition_marketing_performance_product_daily.downloads}/1000), 0)  ;;
     description: "The average amount charged per individual click on campaign."
     value_format_name: usd
   }

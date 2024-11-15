@@ -177,6 +177,12 @@ view: marketing_campaigns {
         end;;
   }
 
+  dimension: marketing_program_and_source {
+    hidden: yes
+    type: string
+    sql: concat(${marketing_program}, ' / ',coalesce(${utm_source}, '-1')) ;;
+  }
+
   dimension_group: campaign_created {
     type: time
     timeframes: [date, week, month, quarter, year]

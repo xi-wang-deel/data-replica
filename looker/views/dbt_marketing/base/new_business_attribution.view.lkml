@@ -238,6 +238,31 @@ view: new_business_attribution {
     description: "Timestamp when the account's first New Business opportunity becomes sales qualified"
   }
 
+dimension: d_touched_date {
+    type: date
+    group_label: "Dynamic Dimension"
+    description: "Dynamic touched date. It will be updated with Period Component parameter."
+    sql:
+      case
+        when {% parameter period_component %} = 'Date' then  date_trunc(day, ${TABLE}.touched_at)
+        when {% parameter period_component %} = 'Week' then  date_trunc(week, ${TABLE}.touched_at)
+        when {% parameter period_component %} = 'Month' then date_trunc(month, ${TABLE}.touched_at)
+        when {% parameter period_component %} = 'Quarter' then date_trunc(quarter, ${TABLE}.touched_at)
+      end ;;
+  }
+
+#parameters{
+  parameter: period_component {
+    group_label: "Parameters"
+    description: "Selection of granularity of date from day to quarter"
+    type: string
+    allowed_value: {label: "Date" value: "Date"}
+    allowed_value: {label: "Week" value: "Week"}
+    allowed_value: {label: "Month" value: "Month"}
+    allowed_value: {label: "Quarter" value: "Quarter"}
+    default_value: "Month"
+  }
+
 ##################
 #----MEASURES----#
 ##################
