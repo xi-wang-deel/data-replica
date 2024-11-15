@@ -155,4 +155,10 @@ explore: peo_contracts {
     relationship: many_to_one
     sql_on: ${peo_contracts.organization_id} = ${peo_pricing.organization_id} ;;
   }
+
+  join: peo_benefit_windows {
+    from: peo_benefit_windows
+    relationship: one_to_many
+    sql_on: ${peo_contracts.peo_client_id} = ${peo_benefit_windows.peo_client_id} ;;
+  }
 }

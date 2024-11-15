@@ -72,6 +72,24 @@ view: peo_organization_applications {
     description: "Needs a new entity creation"
   }
 
+  dimension: is_medical_dental_vision_enabled {
+    type: yesno
+    sql: ${TABLE}.is_medical_dental_vision_enabled ;;
+    description: "Flag indicating if Medical / Dental / Vision benefits are enabled"
+  }
+
+  dimension: is_compensation_insurance_enabled {
+    type: yesno
+    sql: ${TABLE}.is_compensation_insurance_enabled ;;
+    description: "Flag indicating if Compensation Insurance benefit is enabled"
+  }
+
+  dimension: is_401_retirement_enabled {
+    type: yesno
+    sql: ${TABLE}.is_401_retirement_enabled ;;
+    description: "Flag indicating if 401k Retirement benefit is enabled"
+  }
+
   dimension_group: peo_start_date {
     type: time
     timeframes: [

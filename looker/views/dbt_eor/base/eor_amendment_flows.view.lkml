@@ -521,6 +521,12 @@ Values:
     description: "Timestamp when amendment_approval_inviter invited the amendment_approval_invitee to review the amendment"
   }
 
+  dimension: is_admin {
+    type: yesno
+    sql: ${TABLE}.is_admin ;;
+    description: "Flag indicating if amendment was created via Admin (vs. created by the Client)"
+  }
+
 #}
 
 ##################
