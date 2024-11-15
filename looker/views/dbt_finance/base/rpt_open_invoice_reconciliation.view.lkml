@@ -41,6 +41,36 @@ view: rpt_open_invoice_reconciliation {
     description: "Contract id from platform"
   }
 
+  dimension: parent_invoice_id {
+    type: string
+    sql: ${TABLE}.parent_invoice_id ;;
+    description: "Parent invoice id"
+  }
+
+  dimension: adjusted_parent_invoice_id {
+    type: string
+    sql: ${TABLE}.adjusted_parent_invoice_id ;;
+    description: "Adjusted parent invoice id"
+  }
+
+  dimension: deel_organization_type {
+    type: string
+    sql: ${TABLE}.deel_organization_type ;;
+    description: "Organization type from the invoice"
+  }
+
+  dimension: invoice_status {
+    type: string
+    sql: ${TABLE}.invoice_status ;;
+    description: "Invoice status from the child invoice"
+  }
+
+  dimension: parent_invoice_status {
+    type: string
+    sql: ${TABLE}.parent_invoice_status ;;
+    description: "Invoice status from the parent invoice"
+  }
+
   dimension: ns_journal_entry {
     type: string
     sql: ${TABLE}.ns_journal_entry ;;
@@ -141,6 +171,21 @@ view: rpt_open_invoice_reconciliation {
     type: date
     sql: ${TABLE}.ns_transaction_date ;;
     description: "Transaction date in netsuite"
+  }
+
+  dimension_group: platform_parent_invoice_transaction_created {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.platform_parent_invoice_transaction_created_at ;;
+    description: "Transaction timestamp of the parent invoice"
   }
 
   dimension_group: platform_invoice_paid {

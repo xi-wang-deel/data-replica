@@ -17,6 +17,13 @@ view: +rpt_open_invoice_reconciliation {
 ##################
 
 #{
+
+  parameter: date_reference_parameter {
+    type: date
+    group_label: "Date Filter Parameters"
+    description: "Use this field to select the date which serves as a reference to compare before and after."
+  }
+
   parameter: open_invoice_date_parameter {
     type: date
     group_label: "Date Filter Parameters"
@@ -86,6 +93,27 @@ view: +rpt_open_invoice_reconciliation {
 #########################
 
 #{
+  dimension: open_invoice_at_date_reference_description {
+    type: string
+    description: "Different cases of open invoices to audit. Considering invoices issued before the Date Reference Parameter."
+    sql: case
+          when ${invoice_status} = 'pending'
+                and ${platform_invoice_issued_date} < {% parameter date_reference_parameter %}
+          then 'case 1: child pending'
+          when ${invoice_status} = 'paid'
+                and ${parent_invoice_status} = 'unpaid'
+                and ${deel_organization_type} = 'deel_external'
+                and  ${platform_invoice_issued_date} < {% parameter date_reference_parameter %}
+          then 'case 2: child paid & parent unpaid - deel_external'
+          when ${invoice_status} = 'paid'
+                and ${deel_organization_type} = 'deel_external'
+                and ${platform_invoice_issued_date} < {% parameter date_reference_parameter %}
+                and ${platform_parent_invoice_transaction_created_date} >= {% parameter date_reference_parameter %}
+          then 'case 3: child paid & parent paid after date - deel_external'
+        else null end
+        ;;
+  }
+
   dimension: is_open_platform_invoice_at_date_parameter  {
     type: yesno
     sql: (coalesce({% parameter open_invoice_date_parameter %} > ${platform_invoice_issued_date}, false) and
@@ -95,15 +123,15 @@ view: +rpt_open_invoice_reconciliation {
 
   dimension: is_platform_issued_invoice_within_min_and_max_parameter  {
     type: yesno
-    sql: (coalesce({% parameter min_issued_date_parameter %} < ${platform_invoice_issued_date}, true) and
-      coalesce({% parameter max_issued_date_parameter %} > ${platform_invoice_issued_date}, true)) ;;
+    sql: (coalesce({% parameter min_issued_date_parameter %} <= ${platform_invoice_issued_date}, true) and
+      coalesce({% parameter max_issued_date_parameter %} >= ${platform_invoice_issued_date}, true)) ;;
     description: "Is the plaftorm invoice issued within the Min/Max Parameter."
   }
 
   dimension: is_platform_paid_invoice_within_min_and_max_parameter  {
     type: yesno
-    sql: (coalesce({% parameter min_paid_date_parameter %} < ${platform_invoice_paid_date}, true) and
-      coalesce({% parameter max_paid_date_parameter %} > ${platform_invoice_paid_date}, true)) ;;
+    sql: (coalesce({% parameter min_paid_date_parameter %} <= ${platform_invoice_paid_date}, true) and
+      coalesce({% parameter max_paid_date_parameter %} >= ${platform_invoice_paid_date}, true)) ;;
     description: "Is the platform invoice paid within the Min/Max Parameter."
   }
 #}
