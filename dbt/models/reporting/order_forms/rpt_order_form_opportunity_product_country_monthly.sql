@@ -34,6 +34,9 @@ monthly_spine as (
         li.product_code,
         li.product_name,
         li.country_name,
+        -- this will be at the line item level; next CTE will calculate at the grain (excluding reporting_month)
+        min(li.committed_revenue_start_month) as committed_revenue_start_month,
+        max(li.committed_revenue_end_month) as committed_revenue_end_month,
         li.quantity_type,
         li.is_recurring,
         -- extra month for max month will be used for aggregating net decrease, but does not have any committed revenue
@@ -74,6 +77,8 @@ monthly_spine as (
         product_code,
         product_name,
         country_name,
+        null as committed_revenue_start_month,
+        null as committed_revenue_end_month,
         quantity_type,
         is_recurring,
         sum(committed_monthly_recurring_revenue) as committed_monthly_recurring_revenue,
@@ -85,11 +90,30 @@ monthly_spine as (
     group by all
 ),
 
-monthly_spine_with_total as (
+monthly_spine_calcs as (
     select
-        * exclude (committed_monthly_recurring_revenue),
+        * exclude (committed_monthly_recurring_revenue, committed_revenue_start_month, committed_revenue_end_month),
         committed_monthly_recurring_revenue as committed_recurring_revenue, -- alias to simplify naming, since it is already a monthly grain
-        coalesce(committed_recurring_revenue, 0) + coalesce(committed_one_time_revenue, 0) as committed_revenue
+        coalesce(committed_recurring_revenue, 0) + coalesce(committed_one_time_revenue, 0) as committed_revenue,
+
+        -- for recurring products, the start/end month should based on the grain (excluding reporting_month)
+        case
+            when is_recurring
+                then
+                    min(committed_revenue_start_month)
+                        over (partition by organization_id, opportunity_id, primary_product_code, product_code, country_name)
+            else committed_revenue_start_month
+        end as committed_revenue_start_month,
+
+        case
+            when is_recurring
+                then
+                    max(committed_revenue_end_month)
+                        over
+                        (partition by organization_id, opportunity_id, primary_product_code, product_code, country_name)
+            else committed_revenue_end_month
+        end as committed_revenue_end_month
+
     from monthly_spine
 ),
 
@@ -111,7 +135,7 @@ monthly_change as (
         )
             as net_change_in_{{ column }}{% if not loop.last %},{% endif %}
     {% endfor %}
-    from monthly_spine_with_total
+    from monthly_spine_calcs
     where reporting_month is not null
 ),
 
@@ -119,7 +143,7 @@ final as (
     select
         s.*,
         c.* exclude (unique_key)
-    from monthly_spine_with_total as s
+    from monthly_spine_calcs as s
         left join monthly_change as c
             on s.unique_key = c.unique_key
 )

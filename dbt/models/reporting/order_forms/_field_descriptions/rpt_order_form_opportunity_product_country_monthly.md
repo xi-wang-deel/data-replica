@@ -49,3 +49,15 @@ Total committed revenue (recurring and one-time) this month.
 {% docs rpt_order_form_opportunity_product_country_monthly__reporting_month %}
 Grain includes the particular month to measure the commitment.
 {% enddocs %}
+
+{% docs rpt_order_form_opportunity_product_country_monthly__committed_revenue_end_month %}
+For recurring products, it would be the first month that this Organization ID, Opportunity ID, Primary Product Code, Product Code, and Country Name
+had Committed Revenue.
+For one-time products, committed revenues only occur in the reporting month.
+{% enddocs %}
+
+{% docs rpt_order_form_opportunity_product_country_monthly__committed_revenue_start_month %}
+For recurring products, it would be the last month that this Organization ID, Opportunity ID, Primary Product Code, Product Code, and Country Name
+had Committed Revenue.
+For one-time products, committed revenues only occur in the reporting month.
+{% enddocs %}

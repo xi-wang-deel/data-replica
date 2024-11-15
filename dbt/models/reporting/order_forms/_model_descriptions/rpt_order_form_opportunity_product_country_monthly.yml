@@ -67,6 +67,14 @@ models:
         description: |
           {{ doc("rpt_order_form_opportunity_product_country_monthly__committed_revenue") }}
 
+      - name: committed_revenue_end_month
+        description: |
+          {{ doc("rpt_order_form_opportunity_product_country_monthly__committed_revenue_end_month") }}
+
+      - name: committed_revenue_start_month
+        description: |
+          {{ doc("rpt_order_form_opportunity_product_country_monthly__committed_revenue_start_month") }}
+
       - name: country_name
         description: |
           {{ doc("rpt_order_form_line_items__country_name") }}

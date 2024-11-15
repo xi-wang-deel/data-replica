@@ -238,7 +238,7 @@ cte_activatable_recurring_revenue as (
             when m.reporting_month < date_trunc(month, current_date) then m.reporting_month
             else date_trunc(month, current_date) - interval '1 month'
         end as activated_comparison_month,
-        coalesce(rppm.total_revenue, missing_rm.total_revenue, 0) as activated_recurring_revenue_estimate,
+        coalesce(rppm.total_recurring_revenue, missing_rm.total_recurring_revenue, 0) as activated_recurring_revenue_estimate,
         greatest_ignore_nulls(0, m.committed_recurring_revenue - activated_recurring_revenue_estimate)
             as activatable_recurring_revenue
 
