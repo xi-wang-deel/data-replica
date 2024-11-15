@@ -26,46 +26,62 @@ view: acquisition_marketing_performance_product_daily {
     timeframes: [date, week, month, quarter, year]
     convert_tz: no
     datatype: date
-    sql: ${TABLE}."REPORT_DATE" ;;
+    sql: ${TABLE}."REPORTING_DATE" ;;
+    description: "Date the traffic was accrued, or SQO date for oportunity conversion metrics"
   }
 
   dimension: funnel_stage {
     type: string
     sql: ${TABLE}."FUNNEL_STAGE" ;;
+    description: "Lifecycle stage the campaign is targeting, e.g. 'awareness', 'conversion'"
   }
 
   dimension: marketing_program {
     type: string
     sql: ${TABLE}."MARKETING_PROGRAM" ;;
+    description: "Marketing team the campaign belongs to"
   }
 
-  dimension: date_campaign_country_product_id {
+  dimension: unique_key {
     primary_key: yes
     hidden: yes
     type: string
-    sql: ${TABLE}."DATE_CAMPAIGN_COUNTRY_PRODUCT_ID" ;;
+    sql: ${TABLE}.unique_key ;;
   }
 
-  dimension: date_campaign_country_id {
+  dimension: unique_key_wo_product {
     hidden: yes
     type: string
-    sql: ${TABLE}."DATE_CAMPAIGN_COUNTRY_ID" ;;
+    sql: ${TABLE}.unique_key_wo_product ;;
   }
 
   dimension: marketing_team {
     type: string
     sql: ${TABLE}."MARKETING_TEAM" ;;
+    description: "Marketing team responsible for the campaign's budget"
   }
 
-  dimension: utm_campaign {
+  dimension: traffic_source{
     type: string
-    sql: ${TABLE}."UTM_CAMPAIGN" ;;
+    sql: ${TABLE}.traffic_source ;;
+    description: "Source / provider generating the traffic, e.g. Google"
   }
 
-  dimension: iso_country_code_2 {
+  dimension: campaign_join_key {
     type: string
-    label: "Country Code"
-    sql: ${TABLE}."ISO_COUNTRY_CODE_2" ;;
+    sql: ${TABLE}.campaign_join_key ;;
+    description: "Join key to Marketing Campaigns"
+  }
+
+  dimension: ad_name {
+    type: string
+    sql: ${TABLE}.ad_name ;;
+    description: "Ad the traffic came from"
+  }
+
+  dimension: country_code {
+    type: string
+    sql: ${TABLE}.country_code ;;
     description: "ISO country code 2 from traffic in platforms and account in Salesforce."
   }
 
@@ -79,6 +95,18 @@ view: acquisition_marketing_performance_product_daily {
     type: string
     sql: ${TABLE}."SUB_REGION" ;;
     description: "Sub-region based on Opportunity Owner, Account Owner, or Campaign, depending on the relevant metric."
+  }
+
+  dimension: region {
+    type: string
+    sql: ${TABLE}."REGION" ;;
+    description: "Region based on Opportunity Owner, Account Owner, or Campaign, depending on the relevant metric."
+  }
+
+  dimension: business_unit {
+    type: string
+    sql: ${TABLE}.business_unit ;;
+    description: "Business unit associated with the opportunity's products"
   }
 
   dimension: primary_product_code {
@@ -97,201 +125,188 @@ view: acquisition_marketing_performance_product_daily {
     label: "$ Cost"
     sql: ${TABLE}."COST" ;;
     description: "The total amount spent"
-    value_format_name: decimal_1
+    value_format_name: usd_0
   }
 
-  measure: num_attendees {
+  measure: attendees {
     type: sum
     group_label: "Platform Metrics"
     label: "# Attendees"
-    sql: ${TABLE}."NUM_ATTENDEES" ;;
+    sql: ${TABLE}.attendees ;;
     description: "The number of event attendees."
     value_format_name: decimal_0
   }
 
-  measure: num_clicks {
+  measure: clicks {
     type: sum
     group_label: "Platform Metrics"
     label: "# Clicks"
-    sql: ${TABLE}."NUM_CLICKS" ;;
+    sql: ${TABLE}."CLICKS" ;;
     description: "The total number of clicks from ad platforms."
     value_format_name: decimal_0
   }
 
-  measure: num_events {
+  measure: events {
     type: sum
     group_label: "Platform Metrics"
     label: "# Events"
-    sql: ${TABLE}."NUM_EVENTS" ;;
+    sql: ${TABLE}."EVENTS" ;;
     description: "The number of unique events."
     value_format_name: decimal_0
   }
 
-  measure: num_impressions {
+  measure: impressions {
     type: sum
     group_label: "Platform Metrics"
     label: "# Impressions"
-    sql: ${TABLE}."NUM_IMPRESSIONS" ;;
+    sql: ${TABLE}."IMPRESSIONS" ;;
     description: "The total number of impressions from ad platforms."
     value_format_name: decimal_0
   }
 
-  measure: num_platform_engagements {
+  measure: platform_engagements {
     type: sum
     group_label: "Platform Metrics"
     label: "# Engagements"
-    sql: ${TABLE}."NUM_PLATFORM_ENGAGEMENTS" ;;
+    sql: ${TABLE}."PLATFORM_ENGAGEMENTS" ;;
     description: "The total number of engagements from ad platforms."
     value_format_name: decimal_0
   }
 
-  measure: num_platform_conversions {
+  measure: platform_calculate_conversions {
     type: sum
     group_label: "Platform Metrics"
     label: "# Platform Conversions"
-    sql: ${TABLE}."NUM_PLATFORM_CONVERSIONS" ;;
+    sql: ${TABLE}.platform_calculate_conversions ;;
     description: "The total number of conversions on ad platform like Calculate conversion, event registrations, form submissions."
     value_format_name: decimal_0
   }
 
-  measure: num_platform_video_views {
+  measure: platform_video_views {
     type: sum
     group_label: "Platform Metrics"
     label: "# Video Views"
-    sql: ${TABLE}."NUM_PLATFORM_VIDEO_VIEWS" ;;
+    sql: ${TABLE}."PLATFORM_VIDEO_VIEWS" ;;
     description: "The total number of video views on ad platform."
     value_format_name: decimal_0
   }
 
-  measure: num_downloads {
+  measure: downloads {
     type: sum
     group_label: "Platform Metrics"
     label: "# Downloads"
-    sql: ${TABLE}."NUM_DOWNLOADS" ;;
+    sql: ${TABLE}."DOWNLOADS" ;;
     description: "The total count of gated asset downloads."
     value_format_name: decimal_0
   }
 
-  measure: num_sessions {
+  measure: website_sessions_non_additive {
     type: sum
+    hidden: yes
     group_label: "Platform Metrics"
     label: "# Sessions"
-    sql: ${TABLE}."NUM_SESSIONS" ;;
+    sql: ${TABLE}.website_sessions ;;
     description: "The total number of website sessions."
     value_format_name: decimal_0
   }
 
-  measure: num_closed_won_non_additive {
-    hidden: yes
+  measure: user_sessions_non_additive {
     type: sum
-    group_label: "Conversions"
-    label: "# Opportunities Closed Won"
-    sql: ${TABLE}."NUM_CLOSED_WON" ;;
-    description: "The number of new logo opportunities that have closed as won."
-    value_format_name: decimal_1
+    hidden: yes
+    sql: ${TABLE}.user_sessions ;;
   }
 
-  measure: num_marketing_direct_closed_won_non_additive {
+  measure: demo_booked_sessions_non_additive {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.demo_booked_sessions ;;
+  }
+
+  measure: call_booked_sessions_non_additive {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.call_booked_sessions ;;
+  }
+
+  measure: resource_download_sessions_non_additive {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.resource_download_sessions ;;
+  }
+
+  measure: opportunities_closed_won_marketing_direct_non_additive {
     hidden: yes
     type: sum
     group_label: "Conversions"
     label: "# Opportunities Closed Won - Marketing Direct"
-    sql: ${TABLE}."NUM_MARKETING_DIRECT_CLOSED_WON" ;;
+    sql: ${TABLE}.opportunities_closed_won_marketing_direct ;;
     description: "The number of new logo opportunities qualified through direct marketing, that have closed as won."
     value_format_name: decimal_1
   }
 
-  measure: num_marketing_influenced_closed_won_non_additive {
+  measure: opportunities_closed_won_marketing_influenced_non_additive {
     hidden: yes
     type: sum
     group_label: "Conversions"
     label: "# Opportunities Closed Won - Marketing Influenced"
-    sql: ${TABLE}."NUM_MARKETING_INFLUENCED_CLOSED_WON" ;;
+    sql: ${TABLE}.opportunities_closed_won_marketing_influenced ;;
     description: "The number of new logo opportunities qualified through marketing influence, that have closed as won."
     value_format_name: decimal_1
   }
 
-  measure: num_sales_qualified_non_additive {
-    hidden: yes
-    type: sum
-    group_label: "Conversions"
-    label: "# SQO"
-    sql: ${TABLE}."NUM_SALES_QUALIFIED" ;;
-    description: "The number of new logo opportunities stamped with sales qualified date."
-    value_format_name: decimal_1
-  }
-
-  measure: num_marketing_direct_sqo_non_additive {
+  measure: opportunities_sales_qualified_marketing_direct_non_additive {
     hidden: yes
     type: sum
     group_label: "Conversions"
     label: "# SQO - Marketing Direct"
-    sql: ${TABLE}."NUM_MARKETING_DIRECT_SQO" ;;
+    sql: ${TABLE}.opportunities_sales_qualified_marketing_direct ;;
     description: "The number of new logo opportunities qualified through direct marketing and stamped with sales qualified date."
     value_format_name: decimal_1
   }
 
-  measure: num_marketing_influenced_sqo_non_additive {
+  measure: opportunities_sales_qualified_marketing_influenced_non_additive {
     hidden: yes
     type: sum
     group_label: "Conversions"
     label: "# SQO - Marketing Influenced"
-    sql: ${TABLE}."NUM_MARKETING_INFLUENCED_SQO" ;;
+    sql: ${TABLE}.opportunities_sales_qualified_marketing_influenced ;;
     description: "The number of new logo opportunities qualified through marketing influence and stamped with sales qualified date."
     value_format_name: decimal_1
   }
 
-  measure: pipeline_mrr_marketing_direct_sqo {
+  measure: pipeline_mrr_marketing_direct {
     type: sum
     group_label: "MRR / ARR"
     label: "$ MRR - Marketing Direct"
-    sql: ${TABLE}."PIPELINE_MRR_MARKETING_DIRECT_SQO" ;;
+    sql: ${TABLE}.pipeline_mrr_marketing_direct ;;
     description: "MRR [$] of new logo SQOs qualified through direct marketing."
     value_format_name: usd
   }
 
-  measure: pipeline_mrr_marketing_influenced_sqo{
+  measure: pipeline_mrr_marketing_influenced {
     type: sum
     group_label: "MRR / ARR"
     label: "$ MRR - Marketing Inluenced "
-    sql: ${TABLE}."PIPELINE_MRR_MARKETING_INFLUENCED_SQO" ;;
+    sql: ${TABLE}.pipeline_mrr_marketing_influenced ;;
     description: "MRR [$] of new logo SQOs qualified through marketing influence."
     value_format_name: usd
   }
 
-  measure: pipeline_mrr_sales_qualified {
-    type: sum
-    group_label: "MRR / ARR"
-    label: "$ MRR"
-    sql: ${TABLE}."PIPELINE_MRR_SALES_QUALIFIED" ;;
-    description: "MRR [$] of new logo SQOs"
-    value_format_name: usd
-  }
-
-  measure: estimated_arr_forecast_marketing_direct_sqo {
+  measure: estimated_arr_forecast_marketing_direct {
     type: sum
     group_label: "MRR / ARR"
     label: "$ Estimated ARR Forecast - Marketing Direct"
-    sql: ${TABLE}."ESTIMATED_ARR_FORECAST_MARKETING_DIRECT_SQO" ;;
+    sql: ${TABLE}.estimated_arr_forecast_marketing_direct ;;
     description: "Estimated ARR [$] forecast of new logo SQOs qualified through direct marketing, based on the win rate from the last 30 days."
     value_format_name: usd
   }
 
-  measure: estimated_arr_forecast_marketing_influenced_sqo {
+  measure: estimated_arr_forecast_marketing_influenced {
     type: sum
     group_label: "MRR / ARR"
     label: "$ Estimated ARR Forecast - Marketing Influenced"
-    sql: ${TABLE}."ESTIMATED_ARR_FORECAST_MARKETING_INFLUENCED_SQO" ;;
+    sql: ${TABLE}.estimated_arr_forecast_marketing_influenced ;;
     description: "Estimated ARR [$] forecast of new logo SQOs qualified through marketing influence, based on the win rate from the last 30 days."
-    value_format_name: usd
-  }
-
-  measure: estimated_arr_forecast_sales_qualified {
-    type: sum
-    group_label: "MRR / ARR"
-    label: "$ Estimated ARR Forecast"
-    sql: ${TABLE}."ESTIMATED_ARR_FORECAST_SALES_QUALIFIED" ;;
-    description: "Estimated ARR [$] forecast of new logo SQOs, based on the win rate from the last 30 days."
     value_format_name: usd
   }
 

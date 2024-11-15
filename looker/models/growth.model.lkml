@@ -129,7 +129,7 @@ explore: acquisition_marketing_performance_product_daily {
   view_label: "Acquisition Marketing Performance - by Date / Sub-Region / Segment / Product"
   join: acquisition_marketing_performance_daily {
     relationship: many_to_one
-    sql_on: ${acquisition_marketing_performance_product_daily.date_campaign_country_id} = ${acquisition_marketing_performance_daily.date_campaign_country_id};;
+    sql_on: ${acquisition_marketing_performance_product_daily.unique_key_wo_product} = ${acquisition_marketing_performance_daily.unique_key};;
   }
 }
 

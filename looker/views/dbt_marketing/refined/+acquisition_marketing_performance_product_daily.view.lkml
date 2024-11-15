@@ -20,83 +20,98 @@ view: +acquisition_marketing_performance_product_daily {
 #---MEASURES---#
 ##################
 
-  measure: num_sales_qualified {
-    type: number
-    group_label: "Conversions"
-    label: "# SQO"
-    sql: case when ${has_product} then ${acquisition_marketing_performance_product_daily.num_sales_qualified_non_additive}
-      else ${acquisition_marketing_performance_daily.num_sales_qualified} end ;;
-    description: "The number of new logo opportunities stamped with sales qualified date."
-    value_format_name: decimal_1
-  }
-
-  measure: num_marketing_direct_sqo {
+  measure: opportunities_sales_qualified_marketing_direct {
     type: number
     group_label: "Conversions"
     label: "# SQO - Marketing Direct"
-    sql: case when ${has_product} then ${acquisition_marketing_performance_product_daily.num_marketing_direct_sqo_non_additive}
-      else ${acquisition_marketing_performance_daily.num_marketing_direct_sqo} end ;;
+    sql: case when ${has_product} then ${acquisition_marketing_performance_product_daily.opportunities_sales_qualified_marketing_direct_non_additive}
+      else ${acquisition_marketing_performance_daily.opportunities_sales_qualified_marketing_direct} end ;;
     description: "The number of new logo opportunities qualified through direct marketing and stamped with sales qualified date."
     value_format_name: decimal_1
   }
 
-  measure: num_marketing_influenced_sqo {
+  measure: opportunities_sales_qualified_marketing_influenced {
     type: number
     group_label: "Conversions"
     label: "# SQO - Marketing Influenced"
-    sql: case when ${has_product} then ${acquisition_marketing_performance_product_daily.num_marketing_influenced_sqo_non_additive}
-      else ${acquisition_marketing_performance_daily.num_marketing_influenced_sqo} end ;;
+    sql: case when ${has_product} then ${acquisition_marketing_performance_product_daily.opportunities_sales_qualified_marketing_influenced_non_additive}
+      else ${acquisition_marketing_performance_daily.opportunities_sales_qualified_marketing_influenced} end ;;
     description: "The number of new logo opportunities qualified through marketing influence and stamped with sales qualified date."
     value_format_name: decimal_1
   }
 
-  measure: num_closed_won {
-    type: number
-    group_label: "Conversions"
-    label: "# Opportunities Closed Won"
-    sql: case when ${has_product} then ${acquisition_marketing_performance_product_daily.num_closed_won_non_additive}
-    else ${acquisition_marketing_performance_daily.num_closed_won} end ;;
-    description: "The number of new logo opportunities that have closed as won."
-    value_format_name: decimal_1
-  }
-
-  measure: num_marketing_direct_closed_won {
+  measure: opportunities_closed_won_marketing_direct {
     type: number
     group_label: "Conversions"
     label: "# Opportunities Closed Won - Marketing Direct"
-    sql: case when ${has_product} then ${acquisition_marketing_performance_product_daily.num_marketing_direct_closed_won_non_additive}
-    else ${acquisition_marketing_performance_daily.num_marketing_direct_closed_won} end ;;
+    sql: case when ${has_product} then ${acquisition_marketing_performance_product_daily.opportunities_closed_won_marketing_direct_non_additive}
+    else ${acquisition_marketing_performance_daily.opportunities_closed_won_marketing_direct} end ;;
     description: "The number of new logo opportunities qualified through direct marketing, that have closed as won."
     value_format_name: decimal_1
   }
 
-  measure: num_marketing_influenced_closed_won {
+  measure: opportunities_closed_won_marketing_influenced {
     type: number
     group_label: "Conversions"
     label: "# Opportunities Closed Won - Marketing Influenced"
-    sql: case when ${has_product} then ${acquisition_marketing_performance_product_daily.num_marketing_influenced_closed_won_non_additive}
-    else ${acquisition_marketing_performance_daily.num_marketing_influenced_closed_won} end ;;
+    sql: case when ${has_product} then ${acquisition_marketing_performance_product_daily.opportunities_closed_won_marketing_influenced_non_additive}
+    else ${acquisition_marketing_performance_daily.opportunities_closed_won_marketing_influenced} end ;;
     description: "The number of new logo opportunities qualified through marketing influence, that have closed as won."
     value_format_name: decimal_1
   }
 
+  measure: website_sessions {
+    type: number
+    group_label: "Sessions"
+    label: "# Website Sessions"
+    sql: case when ${has_product} then ${acquisition_marketing_performance_product_daily.website_sessions_non_additive}
+      else ${acquisition_marketing_performance_daily.website_sessions} end ;;
+    description: "Number of sessions on the Deel website"
+  }
+
+  measure: user_sessions {
+    type: number
+    group_label: "Sessions"
+    label: "# User Sessions"
+    sql: case when ${has_product} then ${acquisition_marketing_performance_product_daily.user_sessions_non_additive}
+      else ${acquisition_marketing_performance_daily.user_sessions} end ;;
+    description: "Number of sessions on the Deel website by a logged in user"
+  }
+
+  measure: demo_booked_sessions {
+    type: number
+    group_label: "Sessions"
+    label: "# Sessions - Demo Booked"
+    sql: case when ${has_product} then ${acquisition_marketing_performance_product_daily.demo_booked_sessions_non_additive}
+      else ${acquisition_marketing_performance_daily.demo_booked_sessions} end ;;
+    description: "Number of sessions on the Deel website where the user booked a demo"
+  }
+
+  measure: call_booked_sessions {
+    type: number
+    group_label: "Sessions"
+    label: "# Sessions - Call Booked"
+    sql: case when ${has_product} then ${acquisition_marketing_performance_product_daily.call_booked_sessions_non_additive}
+      else ${acquisition_marketing_performance_daily.call_booked_sessions} end ;;
+    description: "Number of sessions on the Deel website where the user booked a call"
+  }
+
+  measure: resource_download_sessions {
+    type: number
+    group_label: "Sessions"
+    label: "# Sessions - Resource Downloaded"
+    sql: case when ${has_product} then ${acquisition_marketing_performance_product_daily.resource_download_sessions_non_additive}
+      else ${acquisition_marketing_performance_daily.resource_download_sessions} end ;;
+    description: "Number of sessions on the Deel website where the user downloaded a resource"
+  }
 
 #---Ratios---#
-
-  measure: sqo_to_closed_won {
-    group_label: "Pipeline Ratios"
-    label: "% SQO to Closed Won"
-    type: number
-    sql: ${num_closed_won} / nullif(${num_sales_qualified}, 0)  ;;
-    description: "% of new logo SQOs that where Won."
-    value_format_name: percent_2
-  }
 
   measure: sqo_to_closed_won_marketing_direct {
     group_label: "Pipeline Ratios"
     label: "% SQO to Closed Won  - Marketing Direct"
     type: number
-    sql: ${num_marketing_direct_closed_won} / nullif(${num_marketing_direct_sqo}, 0)  ;;
+    sql: ${opportunities_closed_won_marketing_direct} / nullif(${opportunities_sales_qualified_marketing_direct}, 0)  ;;
     description: "% of new logo SQOs qualified through direct marketing that where Won."
     value_format_name: percent_2
   }
@@ -105,7 +120,7 @@ view: +acquisition_marketing_performance_product_daily {
     group_label: "Pipeline Ratios"
     label: "% SQO to Closed Won  - Marketing Influenced"
     type: number
-    sql: ${num_marketing_influenced_closed_won} / nullif(${num_marketing_influenced_sqo}, 0)  ;;
+    sql: ${opportunities_closed_won_marketing_influenced} / nullif(${opportunities_sales_qualified_marketing_influenced}, 0)  ;;
     description: "% of new logo SQOs qualified through marketing influence that where Won."
     value_format_name: percent_2
   }
@@ -114,7 +129,7 @@ view: +acquisition_marketing_performance_product_daily {
     group_label: "Ratios"
     label: "% ROI"
     type: number
-    sql: ${acquisition_marketing_performance_product_daily.estimated_arr_forecast_sales_qualified} / nullif(${acquisition_marketing_performance_product_daily.cost}, 0)  ;;
+    sql: ${acquisition_marketing_performance_product_daily.estimated_arr_forecast_marketing_direct} / nullif(${acquisition_marketing_performance_product_daily.cost}, 0)  ;;
     description: "% expected ARR over Cost."
     value_format_name: percent_2
   }
@@ -123,7 +138,7 @@ view: +acquisition_marketing_performance_product_daily {
     group_label: "Ratios"
     label: "% CTR"
     type: number
-    sql: nullif(${acquisition_marketing_performance_product_daily.num_clicks}, 0) / nullif(${acquisition_marketing_performance_product_daily.num_impressions}, 0)  ;;
+    sql: nullif(${acquisition_marketing_performance_product_daily.clicks}, 0) / nullif(${acquisition_marketing_performance_product_daily.impressions}, 0)  ;;
     description: "% impression to click conversion rate."
     value_format_name: percent_2
   }
@@ -134,7 +149,7 @@ view: +acquisition_marketing_performance_product_daily {
     group_label: "Cost per Metric"
     label: "$ Cost per SQO"
     type: number
-    sql: nullif(${acquisition_marketing_performance_product_daily.cost}, 0) / nullif(${num_sales_qualified}, 0)  ;;
+    sql: nullif(${acquisition_marketing_performance_product_daily.cost}, 0) / nullif(${opportunities_sales_qualified_marketing_direct}, 0)  ;;
     description: "The average amount a SQO costs."
     value_format_name: usd
   }
@@ -143,7 +158,7 @@ view: +acquisition_marketing_performance_product_daily {
     group_label: "Cost per Metric"
     label: "$ CPC"
     type: number
-    sql: nullif(${acquisition_marketing_performance_product_daily.cost}, 0) / nullif(${acquisition_marketing_performance_product_daily.num_clicks}, 0)  ;;
+    sql: nullif(${acquisition_marketing_performance_product_daily.cost}, 0) / nullif(${acquisition_marketing_performance_product_daily.clicks}, 0)  ;;
     description: "The average amount charged per individual click on campaign."
     value_format_name: usd
   }
@@ -152,9 +167,33 @@ view: +acquisition_marketing_performance_product_daily {
     group_label: "Cost per Metric"
     label: "$ CPM"
     type: number
-    sql: nullif(${acquisition_marketing_performance_product_daily.cost}, 0) / nullif((${acquisition_marketing_performance_product_daily.num_impressions}/1000), 0)  ;;
+    sql: nullif(${acquisition_marketing_performance_product_daily.cost}, 0) / nullif((${acquisition_marketing_performance_product_daily.impressions}/1000), 0)  ;;
     description: "The average amount charged per individual click on campaign."
     value_format_name: usd
+  }
+
+  measure: demo_booked_rate {
+    group_label: "Ratios"
+    label: "% Demo Booked"
+    sql: ${demo_booked_sessions} / nullif(${website_sessions}, 0) ;;
+    value_format_name: percent_1
+    description: "% of website sessions where the user booked a demo"
+  }
+
+  measure: call_booked_rate {
+    group_label: "Ratios"
+    label: "% Call Booked"
+    sql: ${call_booked_sessions} / nullif(${website_sessions}, 0) ;;
+    value_format_name: percent_1
+    description: "% of website sessions where the user booked a call"
+  }
+
+  measure: resource_download_rate {
+    group_label: "Ratios"
+    label: "% Resource Downloaded"
+    sql: ${resource_download_sessions} / nullif(${website_sessions}, 0) ;;
+    value_format_name: percent_1
+    description: "% of website sessions where the user downloaded a resource"
   }
 
 }

@@ -22,69 +22,82 @@ view: acquisition_marketing_performance_daily {
 #---DIMENSIONS---#
 ##################
 
-  dimension: date_campaign_country_id {
+  dimension: unique_key {
     primary_key: yes
     hidden: yes
     type: string
-    sql: ${TABLE}."DATE_CAMPAIGN_COUNTRY_ID" ;;
+    sql: ${TABLE}.unique_key ;;
   }
 
 ##################
 #---MEASURES---#
 ##################
 
-  measure: num_closed_won {
-    type: sum
-    group_label: "Conversions"
-    label: "# Opportunities Closed Won"
-    sql: ${TABLE}."NUM_CLOSED_WON" ;;
-    description: "The number of new logo opportunities that have closed as won."
-    value_format_name: decimal_1
-  }
-
-  measure: num_marketing_direct_closed_won {
+  measure: opportunities_closed_won_marketing_direct {
     type: sum
     group_label: "Conversions"
     label: "# Opportunities Closed Won - Marketing Direct"
-    sql: ${TABLE}."NUM_MARKETING_DIRECT_CLOSED_WON" ;;
+    sql: ${TABLE}.opportunities_closed_won_marketing_direct ;;
     description: "The number of new logo opportunities qualified through direct marketing, that have closed as won."
     value_format_name: decimal_1
   }
 
-  measure: num_marketing_influenced_closed_won {
+  measure: opportunities_closed_won_marketing_influenced {
     type: sum
     group_label: "Conversions"
     label: "# Opportunities Closed Won - Marketing Influenced"
-    sql: ${TABLE}."NUM_MARKETING_INFLUENCED_CLOSED_WON" ;;
+    sql: ${TABLE}.opportunities_closed_won_marketing_influenced ;;
     description: "The number of new logo opportunities qualified through marketing influence, that have closed as won."
     value_format_name: decimal_1
   }
 
-  measure: num_sales_qualified {
-    type: sum
-    group_label: "Conversions"
-    label: "# SQO"
-    sql: ${TABLE}."NUM_SALES_QUALIFIED" ;;
-    description: "The number of new logo opportunities stamped with sales qualified date."
-    value_format_name: decimal_1
-  }
-
-  measure: num_marketing_direct_sqo {
+  measure: opportunities_sales_qualified_marketing_direct {
     type: sum
     group_label: "Conversions"
     label: "# SQO - Marketing Direct"
-    sql: ${TABLE}."NUM_MARKETING_DIRECT_SQO" ;;
+    sql: ${TABLE}.opportunities_sales_qualified_marketing_direct ;;
     description: "The number of new logo opportunities qualified through direct marketing and stamped with sales qualified date."
     value_format_name: decimal_1
   }
 
-  measure: num_marketing_influenced_sqo {
+  measure: opportunities_sales_qualified_marketing_influenced {
     type: sum
     group_label: "Conversions"
     label: "# SQO - Marketing Influenced"
-    sql: ${TABLE}."NUM_MARKETING_INFLUENCED_SQO" ;;
+    sql: ${TABLE}.opportunities_sales_qualified_marketing_influenced ;;
     description: "The number of new logo opportunities qualified through marketing influence and stamped with sales qualified date."
     value_format_name: decimal_1
   }
+
+  measure: website_sessions {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.website_sessions ;;
+  }
+
+  measure: user_sessions {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.user_sessions ;;
+  }
+
+
+measure: demo_booked_sessions {
+  type: sum
+  hidden: yes
+  sql: ${TABLE}.demo_booked_sessions ;;
+}
+
+measure: call_booked_sessions {
+  type: sum
+  hidden: yes
+  sql: ${TABLE}.call_booked_sessions ;;
+}
+
+measure: resource_download_sessions {
+  type: sum
+  hidden: yes
+  sql: ${TABLE}.resource_download_sessions ;;
+}
 
 }
