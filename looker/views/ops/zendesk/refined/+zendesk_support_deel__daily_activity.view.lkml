@@ -1008,7 +1008,7 @@ view: +zendesk_support_deel__daily_activity {
   measure: count_distinct_tickets_first_falcon_flags {
     label: "Tickets with Any Falcon Flag (first time)"
     description: "Count of distinct tickets with a Falcon flag for the first time (ie. FRT breach, NRT breach)"
-    group_label: "Falcon Overdues"
+    group_label: "Falcon Overdue Distinct Tickets"
     type: count_distinct
     sql: ${ticket_link} ;;
     filters: [has_first_falcon_flag: "yes"]
@@ -1018,7 +1018,7 @@ view: +zendesk_support_deel__daily_activity {
   measure: count_distinct_tickets_falcon_flags {
     label: "Tickets with Any Falcon Flag"
     description: "Count of distinct tickets with a Falcon flag (can be first time or a reflag)"
-    group_label: "Falcon Overdues"
+    group_label: "Falcon Overdue Distinct Tickets"
     type: count_distinct
     sql: ${ticket_link} ;;
     filters: [has_falcon_flag: "yes"]
@@ -1028,7 +1028,7 @@ view: +zendesk_support_deel__daily_activity {
   measure: count_distinct_tickets_falcon_reflags {
     label: "Tickets with Any Falcon Reflag"
     description: "Count of distinct tickets with a Falcon reflag (ie. 24 hours still unreplied after FRT breach)"
-    group_label: "Falcon Overdues"
+    group_label: "Falcon Overdue Distinct Tickets"
     type: count_distinct
     sql: ${ticket_link} ;;
     filters: [has_falcon_reflag: "yes"]
@@ -1038,7 +1038,7 @@ view: +zendesk_support_deel__daily_activity {
   measure: count_distinct_tickets_frt_falcon_flag {
     label: "Tickets with FRT Falcon Flag"
     description: "Count of distinct tickets with an FRT Falcon flag"
-    group_label: "Falcon Overdues"
+    group_label: "Falcon Overdue Distinct Tickets"
     type: count_distinct
     sql: ${ticket_link} ;;
     filters: [has_frt_falcon_flag: "yes"]
@@ -1048,7 +1048,7 @@ view: +zendesk_support_deel__daily_activity {
   measure: count_distinct_tickets_nrt_falcon_flag {
     label: "Tickets with NRT Falcon Flag"
     description: "Count of distinct tickets with a NRT Falcon flag"
-    group_label: "Falcon Overdues"
+    group_label: "Falcon Overdue Distinct Tickets"
     type: count_distinct
     sql: ${ticket_link} ;;
     filters: [has_nrt_falcon_flag: "yes"]
@@ -1058,7 +1058,7 @@ view: +zendesk_support_deel__daily_activity {
   measure: count_distinct_tickets_tpt_falcon_flag {
     label: "Tickets with TPT Falcon Flag"
     description: "Count of distinct tickets with a TPT Falcon flag"
-    group_label: "Falcon Overdues"
+    group_label: "Falcon Overdue Distinct Tickets"
     type: count_distinct
     sql: ${ticket_link} ;;
     filters: [has_tpt_falcon_flag: "yes"]
@@ -1068,7 +1068,7 @@ view: +zendesk_support_deel__daily_activity {
   measure: count_distinct_tickets_frt_falcon_reflag {
     label: "Tickets with FRT Falcon Reflag"
     description: "Count of distinct tickets with an FRT Falcon reflag"
-    group_label: "Falcon Overdues"
+    group_label: "Falcon Overdue Distinct Tickets"
     type: count_distinct
     sql: ${ticket_link} ;;
     filters: [has_frt_falcon_reflag: "yes"]
@@ -1078,7 +1078,7 @@ view: +zendesk_support_deel__daily_activity {
   measure: count_distinct_tickets_nrt_falcon_reflag {
     label: "Tickets with NRT Falcon Reflag"
     description: "Count of distinct tickets with a NRT Falcon reflag"
-    group_label: "Falcon Overdues"
+    group_label: "Falcon Overdue Distinct Tickets"
     type: count_distinct
     sql: ${ticket_link} ;;
     filters: [has_nrt_falcon_reflag: "yes"]
@@ -1088,10 +1088,88 @@ view: +zendesk_support_deel__daily_activity {
   measure: count_distinct_tickets_tpt_falcon_reflag {
     label: "Tickets with TPT Falcon Reflag"
     description: "Count of distinct tickets that have been flagged as 5 days unsolved more than once"
-    group_label: "Falcon Overdues"
+    group_label: "Falcon Overdue Distinct Tickets"
     type: count_distinct
     sql: ${ticket_link} ;;
     filters: [has_tpt_falcon_reflag: "yes"]
+    drill_fields: [falcon_flag_detail*]
+  }
+
+  measure: count_frt_falcon_flag {
+    label: "Count FRT Falcon Flags"
+    description: "Count of all FRT Falcon flags. The same ticket can flag multiple days in a row. Each of the these are counted separately here."
+    group_label: "Falcon Overdue Counts"
+    type: count_distinct
+    sql: ${key} ;;
+    filters: [has_frt_falcon_flag: "yes"]
+    drill_fields: [falcon_flag_detail*]
+  }
+
+  measure: count_nrt_falcon_flag {
+    label: "Count NRT Falcon Flags"
+    description: "Count of all NRT Falcon flags. The same ticket can flag multiple days in a row. Each of the these are counted separately here."
+    group_label: "Falcon Overdue Counts"
+    type: count_distinct
+    sql: ${key} ;;
+    filters: [has_nrt_falcon_flag: "yes"]
+    drill_fields: [falcon_flag_detail*]
+  }
+
+  measure: count_tpt_falcon_flag {
+    label: "Count TPT Falcon Flags"
+    description: "Count of all TPT Falcon flags. The same ticket can flag multiple days in a row. Each of the these are counted separately here."
+    group_label: "Falcon Overdue Counts"
+    type: count_distinct
+    sql: ${key} ;;
+    filters: [has_tpt_falcon_flag: "yes"]
+    drill_fields: [falcon_flag_detail*]
+  }
+
+  measure: count_frt_falcon_reflag {
+    label: "Count FRT Falcon Reflags"
+    description: "Count of all FRT Falcon reflags. The same ticket can flag multiple days in a row. Each of the these are counted separately here."
+    group_label: "Falcon Overdue Counts"
+    type: count_distinct
+    sql: ${key} ;;
+    filters: [has_frt_falcon_reflag: "yes"]
+    drill_fields: [falcon_flag_detail*]
+  }
+
+  measure: count_nrt_falcon_reflag {
+    label: "Count NRT Falcon Reflags"
+    description: "Count of all NRT Falcon reflags. The same ticket can flag multiple days in a row. Each of the these are counted separately here."
+    group_label: "Falcon Overdue Counts"
+    type: count_distinct
+    sql: ${key} ;;
+    filters: [has_nrt_falcon_reflag: "yes"]
+    drill_fields: [falcon_flag_detail*]
+  }
+
+  measure: count_tpt_falcon_reflag {
+    label: "Count TPT Falcon Reflags"
+    description: "Count of all TPT Falcon reflags. The same ticket can flag multiple days in a row. Each of the these are counted separately here."
+    group_label: "Falcon Overdue Counts"
+    type: count_distinct
+    sql: ${key} ;;
+    filters: [has_tpt_falcon_reflag: "yes"]
+    drill_fields: [falcon_flag_detail*]
+  }
+
+  measure: count_falcon_flags {
+    label: "Count All Falcon Flags"
+    description: "Count of all Falcon flags. The same ticket can flag multiple days in a row, for either FRT, NRT or TPT. Each of the these are counted separately here."
+    group_label: "Falcon Overdue Counts"
+    type: number
+    sql: ${count_frt_falcon_flag} + ${count_nrt_falcon_flag} + ${count_tpt_falcon_flag} ;;
+    drill_fields: [falcon_flag_detail*]
+  }
+
+  measure: count_falcon_reflags {
+    label: "Count All Falcon Reflags"
+    description: "Count of all Falcon reflags. The same ticket can flag multiple days in a row, for either FRT, NRT or TPT. Each of the these are counted separately here."
+    group_label: "Falcon Overdue Counts"
+    type: number
+    sql: ${count_frt_falcon_reflag} + ${count_nrt_falcon_reflag} + ${count_tpt_falcon_reflag} ;;
     drill_fields: [falcon_flag_detail*]
   }
 

@@ -52,7 +52,12 @@ view: +dim_country_assignments {
     type: count_distinct
     sql: ${country_code} ;;
     drill_fields: [country_code]
+  }
 
+  measure: list_assigned_emails {
+    type: string
+    sql: listagg(${assigned_email}, ', ') ;;
+    drill_fields: [assigned_role, country_code, assigned_email, assigned_full_name, assigned_user_id]
   }
 
   measure: count_distinct_assigned_prms {

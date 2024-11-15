@@ -77,6 +77,7 @@ view: dim_country_role_requirements {
 
   dimension: is_required {
     group_label: "Requirement Flags"
+    label: "Is Required for Country?"
     type: yesno
     sql: ${TABLE}.is_required ;;
     description: "Indicates whether the assignment is required for country assignments. This means there must be a profile assigned to this role on each country."

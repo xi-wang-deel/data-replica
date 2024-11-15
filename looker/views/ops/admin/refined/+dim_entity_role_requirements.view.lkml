@@ -54,7 +54,7 @@ view: +dim_entity_role_requirements {
     type: count_distinct
     sql: ${unique_key} ;;
     filters: [is_required: "yes"]
-    drill_fields: [dim_payroll_entities.legal_entity_name, assignment_name, assignment_team, is_required, dim_entity_assignments.assigned_email]
+    drill_fields: [dim_payroll_entities.legal_entity_name, assignment_name, assignment_team, is_required, dim_entity_assignments.list_assigned_emails]
   }
 
   measure: count_entities {
@@ -69,7 +69,7 @@ view: +dim_entity_role_requirements {
     type: count_distinct
     sql: ${unique_key} ;;
     filters: [is_required_role_missing: "yes"]
-    drill_fields: [dim_payroll_entities.legal_entity_name, assignment_name, assignment_team, is_required,dim_entity_assignments.assigned_email]
+    drill_fields: [dim_payroll_entities.legal_entity_name, assignment_name, assignment_team, is_required, dim_entity_assignments.count_distinct_assigned_profiles, dim_entity_assignments.list_assigned_emails]
   }
 
   measure: count_missing_entities {
@@ -85,7 +85,7 @@ view: +dim_entity_role_requirements {
     type: count_distinct
     sql: ${unique_key} ;;
     filters: [is_required_role_filled: "yes"]
-    drill_fields: [dim_payroll_entities.legal_entity_name, assignment_name, assignment_team, is_required,dim_entity_assignments.assigned_email]
+    drill_fields: [dim_payroll_entities.legal_entity_name, assignment_name, assignment_team, is_required, dim_entity_assignments.count_distinct_assigned_profiles, dim_entity_assignments.list_assigned_emails]
   }
 
   measure: pct_roles_filled {
@@ -96,7 +96,7 @@ view: +dim_entity_role_requirements {
           else ${count_filled_required_roles}/nullif(${count_minimum_required_roles}, 0)
         end ;;
     value_format_name: percent_2
-    drill_fields: [dim_payroll_entities.legal_entity_name, assignment_name, assignment_team, is_required,dim_entity_assignments.assigned_email,is_required_role_missing]
+    drill_fields: [dim_payroll_entities.legal_entity_name, assignment_name, assignment_team, is_required,dim_entity_assignments.count_distinct_assigned_profiles, dim_entity_assignments.list_assigned_emails,is_required_role_missing]
   }
 
   measure: pct_entities_with_missing_roles {

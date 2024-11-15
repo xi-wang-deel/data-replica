@@ -53,7 +53,7 @@ view: +dim_country_role_requirements {
     type: count_distinct
     sql: ${unique_key} ;;
     filters: [is_required: "yes"]
-    drill_fields: [country_code, assignment_name, assignment_team, is_required, dim_country_assignments.assigned_email]
+    drill_fields: [country_code, assignment_name, assignment_team, is_required, dim_country_assignments.count_distinct_assigned_profiles, dim_country_assignments.list_assigned_emails]
   }
 
   measure: count_missing_roles {
@@ -61,7 +61,7 @@ view: +dim_country_role_requirements {
     type: count_distinct
     sql: ${unique_key} ;;
     filters: [is_required_role_missing: "yes"]
-    drill_fields: [country_code, assignment_name, assignment_team, is_required,dim_country_assignments.assigned_email]
+    drill_fields: [country_code, assignment_name, assignment_team, is_required, dim_country_assignments.count_distinct_assigned_profiles, dim_country_assignments.list_assigned_emails]
   }
 
   measure: count_missing_countries {
@@ -84,7 +84,7 @@ view: +dim_country_role_requirements {
     type: count_distinct
     sql: ${unique_key} ;;
     filters: [is_required_role_filled: "yes"]
-    drill_fields: [country_code, assignment_name, assignment_team, is_required,dim_country_assignments.assigned_email]
+    drill_fields: [country_code, assignment_name, assignment_team, is_required, dim_country_assignments.count_distinct_assigned_profiles, dim_country_assignments.list_assigned_emails]
   }
 
   measure: pct_roles_filled {
@@ -96,7 +96,7 @@ view: +dim_country_role_requirements {
           else ${count_filled_required_roles}/nullif(${count_minimum_required_roles}, 0)
         end ;;
     value_format_name: percent_2
-    drill_fields: [country_code, assignment_name, assignment_team, is_required,dim_country_assignments.assigned_email,is_required_role_missing]
+    drill_fields: [country_code, assignment_name, assignment_team, is_required,is_required_role_missing,dim_country_assignments.count_distinct_assigned_profiles, dim_country_assignments.list_assigned_emails]
   }
 
   measure: pct_countries_with_missing_roles {

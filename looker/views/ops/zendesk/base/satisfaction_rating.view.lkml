@@ -49,38 +49,52 @@
   }
 
   dimension: csat_agent_name {
-    group_label: "CSAT"
+    group_label: "CSAT Agent"
     type: string
     sql: ${TABLE}.csat_agent_name ;;
     description: "Agent that recevied the csat score"
   }
 
   dimension: csat_agent_email {
-    group_label: "CSAT"
+    group_label: "CSAT Agent"
     type: string
     sql: ${TABLE}.csat_agent_email ;;
     description: "The email of the CSAT agent."
   }
 
   dimension: csat_agent_team_lead {
-    group_label: "CSAT"
+    group_label: "CSAT Agent"
     type: string
     sql: ${TABLE}.csat_agent_team_lead ;;
     description: "Team the agent belongs to"
   }
 
   dimension: csat_agent_pod {
-    group_label: "CSAT"
+    group_label: "CSAT Agent"
     type: string
     sql: ${TABLE}.csat_agent_pod ;;
     description: "Pod the agent belongs to"
   }
 
   dimension: csat_reason {
-    group_label: "CSAT"
+    group_label: "CSAT details"
     type: string
     sql: ${TABLE}.csat_reason ;;
     description: "Customer field for feedback towards the reason for the score submitted"
+  }
+
+  # dimension: csat_group_assigned_name {
+  #   group_label: "CSAT Group"
+  #   type: string
+  #   sql: ${TABLE}.csat_group_assigned_name ;;
+  #   description: "Group that was assigned at the time of the CSAT score"
+  # }
+
+  dimension: csat_group_assigned_category {
+    group_label: "CSAT Group"
+    type: string
+    sql: ${TABLE}.csat_group_assigned_category ;;
+    description: "Group category that was assigned at the time of the CSAT score"
   }
 
   dimension: csat_agent_resolution {
@@ -91,7 +105,7 @@
   }
 
   dimension: csat_other_feedback {
-    group_label: "CSAT"
+    group_label: "CSAT details"
     type: string
     sql: ${TABLE}.csat_other_feedback ;;
     description: "Customer other freetext feedback they can submit"
@@ -105,14 +119,14 @@
   }
 
   dimension: csat_answer1 {
-    group_label: "CSAT"
+    group_label: "CSAT Answers"
     type: string
     sql: ${TABLE}.csat_answer1 ;;
     description: "Enduser First Question Answer"
   }
 
   dimension: csat_answer2 {
-    group_label: "CSAT"
+    group_label: "CSAT Answers"
     type: string
     sql: ${TABLE}.csat_answer2 ;;
     description: "Enduser Second Question Answer"
@@ -126,28 +140,28 @@
   }
 
   dimension: csat_follow_up_answer {
-    group_label: "CSAT"
+    group_label: "CSAT Answers"
     type: string
     sql: ${TABLE}.csat_follow_up_answer ;;
     description: "Customers' follow-up answer given."
   }
 
   dimension: csat_agent_age {
-    group_label: "CSAT"
+    group_label: "CSAT Agent"
     type: number
     sql: ${TABLE}.csat_agent_age ;;
     description: "Months the agent has been already working in the company"
   }
 
   dimension: csat_score {
-    group_label: "CSAT"
+    group_label: "CSAT Score"
     type: number
     sql: ${TABLE}.csat_score ;;
     description: "Customers' csat score (1 to 5)"
   }
 
   dimension: csat_agent_cohort_flag {
-    group_label: "CSAT"
+    group_label: "CSAT Agent"
     type: yesno
     sql: ${TABLE}.csat_agent_cohort_flag ;;
     description: "Boolean to have the possibility to filter out the casts the new agents received in their training period - Usually is 3 weeks after their starting date"
@@ -160,7 +174,7 @@
  #}
 
   dimension: is_dsat_remediated_in_followup {
-    group_label: "CSAT"
+    group_label: "DSAT flags"
     label: "Is DSAT Remediated in Follow up?"
     type: yesno
     sql: ${TABLE}.is_dsat_remediated_in_followup ;;
@@ -168,7 +182,7 @@
   }
 
   dimension: is_successfull_dsat_followup_remediation {
-    group_label: "CSAT"
+    group_label: "DSAT flags"
     label: "Is a Successful DSAT Follow up Remediation?"
     type: yesno
     sql: ${TABLE}.is_successfull_dsat_followup_remediation ;;
@@ -176,6 +190,7 @@
   }
 
   dimension_group: csat_agent_cohort {
+    group_label: "CSAT Agent"
     type: time
     timeframes: [
       raw,
@@ -191,7 +206,7 @@
   }
 
   dimension_group: csat_agent_cohort_starting_flag {
-    group_label: "CSAT"
+    group_label: "CSAT Agent"
     type: time
     timeframes: [
       raw,
@@ -207,7 +222,6 @@
   }
 
   dimension_group: csat_inserted_at {
-    group_label: "CSAT"
     type: time
     timeframes: [
       raw,

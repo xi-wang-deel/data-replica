@@ -140,6 +140,12 @@ view: +dim_entity_assignments {
     description: "Number of Assigned PRMs"
   }
 
+  measure: list_assigned_emails {
+    type: string
+    sql: listagg(${assigned_email}, ', ') ;;
+    drill_fields: [assigned_role, entity_name, entity_assignment_type, assigned_email, assigned_full_name, assigned_user_id]
+  }
+
 
 #}
 

@@ -5740,6 +5740,13 @@ view: dim_eor_contracts {
     sql: ${TABLE}."HRIS_PROFILE_OID" ;;
   }
 
+  dimension: hris_profile_id {
+    type: string
+    description: "Profile ID HRIS"
+    group_label: "IDs"
+    sql: ${TABLE}.hris_profile_id ;;
+  }
+
   dimension: ea_template_id {
     type: string
     group_label: "IDs"
