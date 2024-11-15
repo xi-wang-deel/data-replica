@@ -24,8 +24,8 @@ view: zendesk_support_deel__daily_activity {
 #{
 
     dimension: key {
-      group_label: "PK"
-      hidden: yes
+      label: "Ticket Day Unique Key"
+      group_label: "IDs"
       primary_key: yes
       type: number
       sql: ${TABLE}.key ;;
@@ -33,12 +33,14 @@ view: zendesk_support_deel__daily_activity {
     }
 
     dimension: ticket_id {
+      group_label: "IDs"
       type: number
       sql: ${TABLE}.ticket_id ;;
       description: "Ticket ID"
     }
 
     dimension: ticket_link {
+      group_label: "IDs"
       type: string
       sql: ${ticket_id}  ;;
       html: <a href="https://letsdeel.zendesk.com/agent/tickets/{{ value }}" target="_blank"><img src="https://d1eipm3vz40hy0.cloudfront.net/images/logos/zendesk-favicon.ico" height=16 width=16> {{ value }}</a> ;;

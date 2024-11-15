@@ -18,8 +18,41 @@ include: "/looker/views/dbt_product/fact_admin_tags.view.lkml"
 ################
 
 explore: dim_country_assignments {
-  label: "Country Teams Table"
+  label: "Country Assignments"
   view_label: "» Country Assignments"
+}
+
+explore: dim_country_role_requirements {
+  label:  "Country Assignments (with required roles)"
+  view_label: "» Role Requirements"
+
+  join: dim_country_assignments {
+    view_label: "Country Assignments"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_country_role_requirements.country_code} = ${dim_country_assignments.country_code}
+            and ${dim_country_role_requirements.assignment_id} = ${dim_country_assignments.assignment_id};;
+  }
+}
+
+explore: dim_entity_role_requirements {
+  label:  "Entity Assignments (with required roles)"
+  view_label: "» Role Requirements"
+
+  join: dim_entity_assignments {
+    view_label: "Entity Assignments"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_entity_role_requirements.payroll_legal_entity_id} = ${dim_entity_assignments.legal_entity_id}
+      and ${dim_entity_role_requirements.assignment_id} = ${dim_entity_assignments.assignment_id};;
+  }
+
+  join: dim_payroll_entities {
+    view_label: "Payroll Entity details"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_entity_role_requirements.payroll_legal_entity_id} = ${dim_payroll_entities.payroll_legal_entity_id} ;;
+  }
 }
 
 explore: dim_entity_assignments {

@@ -236,9 +236,9 @@ view: +fact_ops_agent_activity_daily {
     description: "Number of TRT breaches by the agent"
   }
 
-  measure: sum_zd_tickets_with_frt_falcon_reflag {
-    label: "Total # FRT Falcon Reflag Tickets"
-    group_label: "ZD Falcon Overdue Reflags"
+  measure: sum_zd_tickets_with_frt_falcon_reflag_daily_drilldown {
+    label: "Total # FRT Falcon Reflag Tickets (Daily drilldown)"
+    group_label: "ZD Falcon Overdue Reflags (Daily drilldown)"
     type: sum
     sql: ${zd_tickets_with_frt_falcon_reflag} ;;
     description: "Total number of times the agent has had an FRT Falcon reflag. A reflag means that our Falcon controls have already flagged this ticket and it is still unreplied.
@@ -250,9 +250,9 @@ view: +fact_ops_agent_activity_daily {
     }
   }
 
-  measure: sum_zd_tickets_with_nrt_falcon_reflag {
-    label: "Total # NRT Falcon Reflag Tickets"
-    group_label: "ZD Falcon Overdue Reflags"
+  measure: sum_zd_tickets_with_nrt_falcon_reflag_daily_drilldown {
+    label: "Total # NRT Falcon Reflag Tickets (Daily drilldown)"
+    group_label: "ZD Falcon Overdue Reflags (Daily drilldown)"
     type: sum
     sql: ${zd_tickets_with_nrt_falcon_reflag} ;;
     description: "Total number of times the agent has had an NRT Falcon reflag. A reflag means that our Falcon controls have already flagged this ticket and it is still unreplied.
@@ -264,9 +264,9 @@ view: +fact_ops_agent_activity_daily {
     }
   }
 
-  measure: sum_zd_tickets_with_tpt_falcon_reflag {
-    label: "Total # TPT Falcon Reflag Tickets"
-    group_label: "ZD Falcon Overdue Reflags"
+  measure: sum_zd_tickets_with_tpt_falcon_reflag_daily_drilldown {
+    label: "Total # TPT Falcon Reflag Tickets (Daily drilldown)"
+    group_label: "ZD Falcon Overdue Reflags (Daily drilldown)"
     type: sum
     sql: ${zd_tickets_with_tpt_falcon_reflag} ;;
     description: "Total number of times the agent has had an TPT Falcon reflag. A reflag means that our Falcon controls have already flagged this ticket and it is still unreplied.
@@ -278,9 +278,9 @@ view: +fact_ops_agent_activity_daily {
     }
   }
 
-  measure: sum_zd_tickets_with_frt_falcon_flag {
-    label: "Total # FRT Falcon Flag Tickets"
-    group_label: "ZD Falcon Overdue Flags"
+  measure: sum_zd_tickets_with_frt_falcon_flag_daily_drilldown {
+    label: "Total # FRT Falcon Flag Tickets (Daily drilldown)"
+    group_label: "ZD Falcon Overdue Flags (Daily drilldown)"
     type: sum
     sql: ${zd_tickets_with_frt_falcon_flag} ;;
     description: "Total number of times the agent has had an FRT Falcon flag. This means the FRT breached.
@@ -293,9 +293,9 @@ view: +fact_ops_agent_activity_daily {
     }
   }
 
-  measure: sum_zd_tickets_with_nrt_falcon_flag {
-    label: "Total # NRT Falcon Flag Tickets"
-    group_label: "ZD Falcon Overdue Flags"
+  measure: sum_zd_tickets_with_nrt_falcon_flag_daily_drilldown {
+    label: "Total # NRT Falcon Flag Tickets (Daily drilldown)"
+    group_label: "ZD Falcon Overdue Flags (Daily drilldown)"
     type: sum
     sql: ${zd_tickets_with_nrt_falcon_flag} ;;
     description: "Total number of times the agent has had an NRT Falcon flag. This means the NRT breached.
@@ -308,9 +308,9 @@ view: +fact_ops_agent_activity_daily {
     }
   }
 
-  measure: sum_zd_tickets_with_tpt_falcon_flag {
-    label: "Total # TPT Falcon Flag Tickets"
-    group_label: "ZD Falcon Overdue Flags"
+  measure: sum_zd_tickets_with_tpt_falcon_flag_daily_drilldown {
+    label: "Total # TPT Falcon Flag Tickets (Daily drilldown)"
+    group_label: "ZD Falcon Overdue Flags (Daily drilldown)"
     type: sum
     sql: ${zd_tickets_with_tpt_falcon_flag} ;;
     description: "Total number of times the agent has had an TPT Falcon flag. This means the TPT breached.
@@ -322,6 +322,70 @@ view: +fact_ops_agent_activity_daily {
       url: "/explore/zendesk/zendesk_support_deel__daily_activity?fields=zendesk_support_deel__daily_activity.calendar_date_date,zendesk_support_deel__daily_activity.ticket_link,zendesk_support_deel__daily_activity.assigned_agent,zendesk_support_deel__daily_activity.frt_falcon_flags,zendesk_support_deel__daily_activity.nrt_falcon_flags,zendesk_support_deel__daily_activity.tpt_falcon_flags&f[zendesk_support_deel__daily_activity.assigned_agent]={{ agent_name._value }}&f[zendesk_support_deel__daily_activity.calendar_date_date]={{ reporting_date._value }}&&f[zendesk_support_deel__daily_activity.tpt_falcon_flags]=%3E%3D1&sorts=zendesk_support_deel__daily_activity.tpt_falcon_flags+asc"
     }
   }
+
+  measure: sum_zd_tickets_with_frt_falcon_reflag {
+    label: "Total # FRT Falcon Reflag Tickets"
+    group_label: "ZD Falcon Overdue Reflags"
+    type: sum
+    sql: ${zd_tickets_with_frt_falcon_reflag} ;;
+    description: "Total number of times the agent has had an FRT Falcon reflag. A reflag means that our Falcon controls have already flagged this ticket and it is still unreplied.
+    eg. day 0 the FRT is breached and is flagged by Falcon, day 1 the ticket is still unreplied and is REFLAGGED. Every day that the FRT is still unfulfilled from day 1 onwards is a reflag.
+    The associated agent is the person assigned to the ticket at the end of the day that the reflag happens."
+  }
+
+  measure: sum_zd_tickets_with_nrt_falcon_reflag {
+    label: "Total # NRT Falcon Reflag Tickets"
+    group_label: "ZD Falcon Overdue Reflags"
+    type: sum
+    sql: ${zd_tickets_with_nrt_falcon_reflag} ;;
+    description: "Total number of times the agent has had an NRT Falcon reflag. A reflag means that our Falcon controls have already flagged this ticket and it is still unreplied.
+    eg. day 0 the NRT is breached and is flagged by Falcon, day 1 the ticket is still unreplied and is REFLAGGED. Every day that the NRT is still unfulfilled from day 1 onwards is a reflag.
+    The associated agent is the person assigned to the ticket at the end of the day that the reflag happens."
+  }
+
+  measure: sum_zd_tickets_with_tpt_falcon_reflag {
+    label: "Total # TPT Falcon Reflag Tickets"
+    group_label: "ZD Falcon Overdue Reflags"
+    type: sum
+    sql: ${zd_tickets_with_tpt_falcon_reflag} ;;
+    description: "Total number of times the agent has had an TPT Falcon reflag. A reflag means that our Falcon controls have already flagged this ticket and it is still unreplied.
+    eg. day 0 the TPT is breached and is flagged by Falcon, day 1 the ticket is still unreplied and is REFLAGGED. Every day that the TPT is still unfulfilled from day 1 onwards is a reflag.
+    The associated agent is the person assigned to the ticket at the end of the day that the reflag happens."
+  }
+
+  measure: sum_zd_tickets_with_frt_falcon_flag {
+    label: "Total # FRT Falcon Flag Tickets"
+    group_label: "ZD Falcon Overdue Flags"
+    type: sum
+    sql: ${zd_tickets_with_frt_falcon_flag} ;;
+    description: "Total number of times the agent has had an FRT Falcon flag. This means the FRT breached.
+    This measure sums the total tickets with this flag.
+    eg. day 0 the FRT is breached and is FLAGGED by Falcon. Every day that the FRT is still unfulfilled from day 0 onwards is a flag.
+    The associated agent is the person assigned to the ticket at the end of the day that the flag happens."
+  }
+
+  measure: sum_zd_tickets_with_nrt_falcon_flag {
+    label: "Total # NRT Falcon Flag Tickets"
+    group_label: "ZD Falcon Overdue Flags"
+    type: sum
+    sql: ${zd_tickets_with_nrt_falcon_flag} ;;
+    description: "Total number of times the agent has had an NRT Falcon flag. This means the NRT breached.
+    This measure sums the total tickets with this flag.
+    eg. day 0 the NRT is breached and is FLAGGED by Falcon. Every day that the NRT is still unfulfilled from day 0 onwards is a flag.
+    The associated agent is the person assigned to the ticket at the end of the day that the flag happens."
+  }
+
+  measure: sum_zd_tickets_with_tpt_falcon_flag {
+    label: "Total # TPT Falcon Flag Tickets"
+    group_label: "ZD Falcon Overdue Flags"
+    type: sum
+    sql: ${zd_tickets_with_tpt_falcon_flag} ;;
+    description: "Total number of times the agent has had an TPT Falcon flag. This means the TPT breached.
+    This measure sums the total tickets with this flag.
+    eg. day 0 the TPT is breached and is FLAGGED by Falcon. Every day that the TPT is still unfulfilled from day 0 onwards is a flag.
+    The associated agent is the person assigned to the ticket at the end of the day that the flag happens."
+  }
+
 
   measure: sum_zd_tickets_with_frt_still_unreplied_at_least_24_hours_after_breach {
     hidden: yes

@@ -302,13 +302,17 @@ view: +zendesk_support_deel__events_history {
 
   dimension: cx_volume_status {
     type: string
-    sql:  case
-              when ${event_starting_value_name} = 'first_opened' then 'New'
-              when ${is_cx_volume} = true and coalesce(${author_role},'end-user') = 'end-user' then 'Reopened - end_user'
-              when ${is_cx_volume} = true and ${author_role} = 'agent' then 'Reopened - agent'
-              when ${is_cx_volume} = true and ${author_user_id} in ('384010408438', '384005931138', '4957301690897', '9663047298449') then 'Reopened - jira'
-          end;;
-    description: "Custom Logic to consider a ticket interaction in CX volumne only when is new or reopened. Other statuses combinations are not taken into account - Owner: Yoav Le Ran"
+    sql:  ${cx_volume_type} ;;
+    description: "Indicates the type of CX volume. This is only filled if is_cx_volume is true, so the same conditions apply.
+        The volume events are then categorised into the following
+        - new: when the ticket is first opened
+        - opened_from_hold: when the ticket has been reopened from hold
+        - reopened_by_end_user: when the user who reopened the ticket is an end user
+        - opened_by_agent: when the user who reopened the ticket is an agent
+        - opened_by_jira: when the user who reopened the ticket is Automation for JIRA, JIRA Admin, Deel Support
+        - reopened_ai_thank_you: when the ai-thank-you tag is added as the ticket is moved to open
+
+        Only volume types that start with 'reopened' are considered as actual reopenings, as these were by end users."
     group_label: "CX dimensions"
   }
 

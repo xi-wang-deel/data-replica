@@ -38,6 +38,13 @@ view: dim_entity_assignments {
     description: "Unique ID of the legal entity that is linked to the assignment"
   }
 
+  dimension: assignment_id {
+    type: number
+    group_label: "IDs"
+    sql: ${TABLE}.assignment_id ;;
+    description: "Unique ID of the assignment"
+  }
+
   dimension: admin_profile_id {
     type: number
     group_label: "IDs"

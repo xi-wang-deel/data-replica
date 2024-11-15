@@ -3267,6 +3267,45 @@ view: +tickets {
     description: "Total Processing Time: Percentage of tickets that took longer than 24 hours from initially assigned to solved or closed excluding the time in 'pending' & Partial Inbetween Solved over total solved tickets"
   }
 
+  # dimension: hours_to_solve_excluding_pending_and_partial_inbetween_solved {
+  #   label: "TPT Hs to solve excluding pending & Partial Inbetween Solved"
+  #   group_label: "DEPRECATED SLAS"
+  #   type: number
+  #   sql: case when(1.00 * DATEDIFF(hour,${created_raw},coalesce(${tickets_history_fact.solved_raw}, ${tickets_history_fact.closed_raw})) - coalesce(${tickets_status_duration.pending_status_duration_hours},0) - coalesce(${tickets_status_duration.partial_inbetween_solved_status_duration_hours},0)>=0)
+  #         then (1.00 * DATEDIFF(hour, ${created_raw},coalesce(${tickets_history_fact.solved_raw}, ${tickets_history_fact.closed_raw})) - coalesce(${tickets_status_duration.pending_status_duration_hours},0) - coalesce(${tickets_status_duration.partial_inbetween_solved_status_duration_hours},0))
+  #         else 0
+  #         end;;
+  #   description: "Total Processing Time: Hs between ticket Creation & Solved excluding pending status & temporary inbetween Solved status until the ticket was finally Solved"
+  # }
+
+  # dimension: is_tpt_less_24_old {
+  #   label: "OLD Is TPT less than 24hs?"
+  #   group_label: "SLAs - TPT (excluding pending and solved)"
+  #   type: yesno
+  #   sql: ${hours_to_solve_excluding_pending_and_partial_inbetween_solved} <= 24;;
+  #   description: "Total Processing Time: Hs between ticket Creation & Solved excluding pending status & temporary inbetween Solved status until the ticket was finally Solved are less than 24hs"
+  # }
+
+  # measure: count_tpt_less_than_24_hours_old {
+  #   label: "OLD TPT (24hs) Adherence Count"
+  #   group_label: "SLAs - TPT (excluding pending and solved)"
+  #   type: count
+  #   filters: [is_solved: "Yes", is_tpt_less_24_old: "Yes"]
+  #   drill_fields: [response_detail*]
+  #   description: "Total Processing Time: Count tickets in 'solved' status that took less than 24 hours from initially assigned to solved or closed excluding the time in 'pending' & Partial Inbetween Solved"
+  # }
+
+  # measure: pct_tpt_solved_within_24hs_old {
+  #   label: "OLD TPT (24hs) Adherence % excluding pending & Partial Inbetween Solved"
+  #   group_label: "SLAs - TPT (excluding pending and solved)"
+  #   value_format: "0.00\%"
+  #   type: number
+  #   sql: 1.00 * ${count_tpt_less_than_24_hours_old}/nullif(${count_solved_tickets},0) * 100 ;;
+  #   drill_fields: [response_detail*]
+  #   description: "Total Processing Time: Percentage of tickets that took less than 24 hours from initially assigned to solved or closed excluding the time in 'pending' & Partial Inbetween Solved over total solved tickets"
+  # }
+
+
   # dimension: are_hours_to_solve_less_6 {
   #   label: "TRT (6hs) is not breached?"
   #   group_label: "DEPRECATED SLAS"

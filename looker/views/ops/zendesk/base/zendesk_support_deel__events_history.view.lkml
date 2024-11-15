@@ -295,6 +295,23 @@ view: zendesk_support_deel__events_history {
     group_label: "CX dimensions"
   }
 
+  dimension: cx_volume_type {
+    hidden: yes
+    type: yesno
+    sql: ${TABLE}.cx_volume_type ;;
+    description: "Indicates the type of CX volume. This is only filled if is_cx_volume is true, so the same conditions apply.
+      The volume events are then categorised into the following
+      - new: when the ticket is first opened
+      - opened_from_hold: when the ticket has been reopened from hold
+      - reopened_by_end_user: when the user who reopened the ticket is an end user
+      - opened_by_agent: when the user who reopened the ticket is an agent
+      - opened_by_jira: when the user who reopened the ticket is Automation for JIRA, JIRA Admin, Deel Support
+      - reopened_ai_thank_you: when the ai-thank-you tag is added as the ticket is moved to open
+
+      Only volume types that start with 'reopened' are considered as actual reopenings, as these were by end users."
+    group_label: "CX dimensions"
+  }
+
   dimension_group: event_started_at {
     label: "{% assign words = _view._name | split: '_' %} {{ words[-1] | capitalize }} Started At"
     group_label: "{% assign words = _view._name | split: '_' %} {{ words[-1] | capitalize }} Start"
