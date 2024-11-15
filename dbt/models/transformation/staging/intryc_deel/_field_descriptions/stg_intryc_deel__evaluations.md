@@ -92,6 +92,10 @@ Timestamp indicating when the evaluation was completed. This field helps in trac
 Name of the rule that picked this ticket in the sampling
 {% enddocs %}
 
+{% docs stg_intryc_deel__evaluations__category_name %}
+Name of the Category that picked this ticket in the sampling
+{% enddocs %}
+
 {% docs stg_intryc_deel__evaluations__created_at %}
 Timestamp indicating when the evaluation record was created in the system. This is useful for tracking the origin of the evaluation.
 {% enddocs %}

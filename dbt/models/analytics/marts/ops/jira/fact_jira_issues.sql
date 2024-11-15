@@ -547,6 +547,8 @@ final as (
         issues.is_answer_to_the_request_available_in_open_deel,
         issues.customfield_15061_deal_desk_order_form_creation,
         issues.customfield_15361_deal_desk_order_form_solved,
+        issues.customfield_17175_deal_desk_order_form_category,
+        issues.customfield_17208_deal_desk_cpq_category,
         issues.customfield_15068_status,
         issues.customfield_15069_poc,
         issues.customfield_15070_metric,

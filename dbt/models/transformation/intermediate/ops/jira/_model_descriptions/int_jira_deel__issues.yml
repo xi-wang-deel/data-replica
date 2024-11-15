@@ -1445,6 +1445,14 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__customfield_15361_deal_desk_order_form_solved") }}
 
+      - name: customfield_17175_deal_desk_order_form_category
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_17175_deal_desk_order_form_category") }}
+
+      - name: customfield_17208_deal_desk_cpq_category
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_17208_deal_desk_cpq_category") }}
+
       - name: gsc_peo_preferred_go_live_date
         description: |
           {{ doc("int_jira_deel_issues__gsc_peo_preferred_go_live_date") }}

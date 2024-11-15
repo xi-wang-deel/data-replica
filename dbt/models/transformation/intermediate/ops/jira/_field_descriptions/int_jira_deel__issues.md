@@ -2104,6 +2104,18 @@ Source: JIRA customfield_15361 -
 Business Owner: abdur.siddiqui@deel.com
 {% enddocs %}
 
+{% docs int_jira_deel_issues__customfield_17175_deal_desk_order_form_category %}
+COHD Project: Deal Desk - Order Form Category -
+Source: JIRA customfield_17175 -
+Business Owner: abdur.siddiqui@deel.com
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_17208_deal_desk_cpq_category %}
+COHD Project: Deal Desk - CPQ Category-
+Source: JIRA customfield_17208 -
+Business Owner: abdur.siddiqui@deel.com
+{% enddocs %}
+
 {% docs int_jira_deel_issues__goisd_additional_score_1 %}
 GSC Service Desk: Additional Score 1 - 
 label: Additional Score 1 - 

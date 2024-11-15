@@ -28,6 +28,7 @@ select
     reviewee_email,
     metadata_filename,
     sampling_rule_name,
+    category_name,
 
     -- Numerics
     scorecard_pass_rate,

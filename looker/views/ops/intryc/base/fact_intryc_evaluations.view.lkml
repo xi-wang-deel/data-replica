@@ -148,6 +148,13 @@ view: fact_intryc_evaluations {
     description: "Name of the rule that picked this ticket in the sampling."
   }
 
+  dimension: category_name {
+    group_label: "1 - Evaluation Details"
+    type: string
+    sql: ${TABLE}.category_name ;;
+    description: "Name of the CAtegory that picked this ticket in the sampling."
+  }
+
   dimension: pod_affiliation {
     group_label: "4 - Reviewee"
     type: string

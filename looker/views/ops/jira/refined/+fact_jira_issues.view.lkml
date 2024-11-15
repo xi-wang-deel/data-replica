@@ -168,6 +168,19 @@ view: +fact_jira_issues {
     END ;;
   }
 
+  dimension: dynamic_timeframe_csat_submitted {
+    type: string
+    label: "Dynamic Timeframe Satisfaction (CSAT) Submitted"
+    group_label: "Satisfaction (CSAT)"
+    description: "Dynamic timeframe which uses a parameter to track the different date aggregations of the CSAT Submission date"
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${customfield_10090_satisfaction_rating_date_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${customfield_10090_satisfaction_rating_date_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${customfield_10090_satisfaction_rating_date_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${customfield_10090_satisfaction_rating_date_quarter})
+    END ;;
+  }
 
 
 #}

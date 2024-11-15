@@ -486,8 +486,8 @@ final as ( -- final to combine all CTEs
         aifhf.customfield_14521_sop_tier,
         aifhf.customfield_14534_sop_team_lead,
         aifhf.customfield_14542_sop_central_qa_poc,
-        aifhf.customfield_10089_satisfaction_rating,
-        aifhf.customfield_10090_satisfaction_rating_date,
+        try_to_number(aifhf.customfield_10089_satisfaction_rating) as customfield_10089_satisfaction_rating,
+        try_to_date(aifhf.customfield_10090_satisfaction_rating_date) as customfield_10090_satisfaction_rating_date,
         ---go_to_market_project
         ijc_fields.first_release_date,
         aifhf.current_release_date,
@@ -877,6 +877,8 @@ final as ( -- final to combine all CTEs
         -- cohd project
         aifhf.customfield_15061_deal_desk_order_form_creation,
         aifhf.customfield_15361_deal_desk_order_form_solved,
+        aifhf.customfield_17175_deal_desk_order_form_category,
+        aifhf.customfield_17208_deal_desk_cpq_category,
         -----active_issue_field_history_fields
         aifhf.bug_discovered_on,
         aifhf.manual_redlines_ea_change_required,

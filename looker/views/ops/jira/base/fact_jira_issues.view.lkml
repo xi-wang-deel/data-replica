@@ -2423,6 +2423,26 @@ dimension_group: sla_starting_timer{
     Business Owner: abdur.siddiqui@deel.com"
   }
 
+  dimension: customfield_17175_deal_desk_order_form_category {
+    type: string
+    label: "Deal Desk Order Form Category"
+    group_label: "COHD"
+    sql: ${TABLE}.customfield_17175_deal_desk_order_form_category ;;
+    description: "COHD Project: Deal Desk - Order Form Category -
+    Source: JIRA customfield_17175 -
+    Business Owner: abdur.siddiqui@deel.com"
+  }
+
+  dimension: customfield_17208_deal_desk_cpq_category {
+    type: string
+    label: "Deal Desk CPQ Category"
+    group_label: "COHD"
+    sql: ${TABLE}.customfield_17208_deal_desk_cpq_category ;;
+    description: "COHD Project: Deal Desk - CPQ Category -
+    Source: JIRA customfield_17208-
+    Business Owner: abdur.siddiqui@deel.com"
+  }
+
   dimension: gsc_peo_case_chosen {
     type: string
     label: "Case Chosen"
