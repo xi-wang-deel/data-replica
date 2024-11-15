@@ -52,6 +52,7 @@ with final as (
 
         --booleans
         is_hrx_action_needed,
+        is_admin,
 
         --dates
         effective_date,

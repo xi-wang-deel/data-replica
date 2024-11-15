@@ -138,3 +138,7 @@ Additional details containing rejection reason, etc.
 {% docs deel_eor_experience__amendment_flows__active_eor_sow_id %}
 Key to EOR SOW model - row which was active at the moment when amendment is created
 {% enddocs %}
+
+{% docs deel_eor_experience__amendment_flows__is_admin %}
+Flag indicating if amendment was created via Admin (vs. created by the Client)
+{% enddocs %}

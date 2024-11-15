@@ -135,6 +135,7 @@ final as (
 
         --booleans
         flows.is_hrx_action_needed,
+        flows.is_admin,
 
         --dates
         flows.effective_date,
