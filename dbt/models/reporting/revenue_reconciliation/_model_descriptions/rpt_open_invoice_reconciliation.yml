@@ -22,6 +22,14 @@ models:
         description: |
           {{ doc("rpt_open_invoice_reconciliation__contract_id") }}
 
+      - name: parent_invoice_id
+        description: |
+          {{ doc("rpt_open_invoice_reconciliation__parent_invoice_id") }}
+
+      - name: adjusted_parent_invoice_id
+        description: |
+          {{ doc("rpt_open_invoice_reconciliation__adjusted_parent_invoice_id") }}
+
       - name: admin_dash_link
         description: |
           {{ doc("rpt_open_invoice_reconciliation__admin_dash_link") }}
@@ -29,6 +37,18 @@ models:
       - name: match_case_description
         description: |
           {{ doc("rpt_open_invoice_reconciliation__match_case_description") }}
+
+      - name: deel_organization_type
+        description: |
+          {{ doc("rpt_open_invoice_reconciliation__deel_organization_type") }}
+
+      - name: invoice_status
+        description: |
+          {{ doc("rpt_open_invoice_reconciliation__invoice_status") }}
+
+      - name: parent_invoice_status
+        description: |
+          {{ doc("rpt_open_invoice_reconciliation__parent_invoice_status") }}
 
       - name: is_invoice_open_eoy_2023
         description: |
@@ -126,6 +146,14 @@ models:
         description: |
           {{ doc("rpt_open_invoice_reconciliation__platform_invoice_paid_date") }}
 
+      - name: platform_parent_invoice_transaction_created_date
+        description: |
+          {{ doc("rpt_open_invoice_reconciliation__platform_parent_invoice_transaction_created_date") }}
+
       - name: platform_invoice_paid_at
         description: |
           {{ doc("rpt_open_invoice_reconciliation__platform_invoice_paid_at") }}
+
+      - name: platform_parent_invoice_transaction_created_at
+        description: |
+          {{ doc("rpt_open_invoice_reconciliation__platform_parent_invoice_transaction_created_at") }}

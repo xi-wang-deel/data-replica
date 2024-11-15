@@ -23,7 +23,6 @@ with ns_transactions_lines as (
     where
         account_number = '131001' -- Account receivable to track
         and reversal_date is null
-        and external_id is not null
 ),
 
 ns_aggregated as (
@@ -39,62 +38,50 @@ ns_aggregated as (
     group by all
 ),
 
-payment_invoices as (
-    select *
-    from {{ ref('dim_invoice_child_invoices') }}
-    union all
-    select *
-    from {{ ref('dim_invoice_payment_statements') }}
-),
-
 platform_invoice as (
     select
         i.invoice_id,
         i.parent_invoice_id,
+        i.adjusted_parent_invoice_id,
+        i.contract_id,
+        i.organization_id as internal_org_id,
+        i.status as invoice_status,
+        pi.fintech_invoice_payment_status as parent_invoice_status,
+        i.type,
+        pi.deel_organization_type,
+        'https://admin.deel.network/invoices/single/' || i.invoice_id as admin_dash_link,
         i.amount as amount_lc,
         i.amount_usd,
-        i.type,
-        i.status as invoice_status,
-        datediff(day, i.issued_at, i.due_date) as payment_terms,
-        le.legal_entity_name,
-        ler.legal_entity_name as billing_entity,
-        i.organization_id as internal_org_id,
-        i.contract_id,
-        org.name as organization_name,
-        le.country_code,
-        i.admin_dash_link,
-        i.currency as invoice_currency,
-        c.country as customer_country,
         i.paid_at,
         i.issued_at,
+        pi.transaction_created_at::timestamp as transaction_created_at,
         date_trunc('day', i.paid_at)::date as platform_invoice_paid_date,
-        date_trunc('day', i.issued_at)::date as platform_invoice_issued_date
+        date_trunc('day', i.issued_at)::date as platform_invoice_issued_date,
+        date_trunc('day', pi.transaction_created_at::timestamp)::date as platform_parent_invoice_transaction_created_date
 
-    from payment_invoices as i
-        inner join {{ ref('dim_contracts') }} as c
-            on i.contract_id = c.contract_id
-        left join {{ ref('dim_legal_entity') }} as le
-            on i.recipient_legal_entity_id = le.legal_entity_id
-        left join {{ ref('dim_legal_entity') }} as ler
-            on i.sender_legal_entity_id = ler.legal_entity_id
-        left join {{ ref('dim_organization') }} as org
-            on i.organization_id = org.organization_id
-    where
-        i.type = 'PAYMENT'
-        and i.status in ('pending', 'paid', 'processing')
-        and i.invoice_id not in (2128869) -- Filtering out wrong invoice of value 6000000000 in LC.
+    from {{ ref('fintech_child_invoices') }} as i
+        left join {{ ref('fintech__margin_payin') }} as pi
+            on i.parent_invoice_id = pi.invoice_id
+    where i.status in ('pending', 'paid')
 ),
 
 platform_aggregated as (
     select
         internal_org_id,
         invoice_id,
+        parent_invoice_id,
+        adjusted_parent_invoice_id,
         contract_id,
         admin_dash_link,
+        deel_organization_type,
+        invoice_status,
+        parent_invoice_status,
         issued_at,
         paid_at,
+        transaction_created_at,
         platform_invoice_issued_date,
         platform_invoice_paid_date,
+        platform_parent_invoice_transaction_created_date,
         sum(amount_lc) as platform_invoice_amount_lc,
         sum(amount_usd) as platform_invoice_amount_usd
 
@@ -108,6 +95,8 @@ platform_to_ns as (
         p.invoice_id as platform_invoice_id,
         n.ns_platform_invoice_id as ns_invoice_id,
         p.contract_id,
+        p.parent_invoice_id,
+        p.adjusted_parent_invoice_id,
 
         -- Numerics
         round(p.platform_invoice_amount_lc, 2) as platform_invoice_amount_lc,
@@ -127,15 +116,20 @@ platform_to_ns as (
         n.ns_journal_entry,
         n.ns_je_link,
         p.admin_dash_link,
+        p.deel_organization_type,
+        p.invoice_status,
+        p.parent_invoice_status,
 
         -- Dates
         p.platform_invoice_issued_date,
         p.platform_invoice_paid_date,
+        p.platform_parent_invoice_transaction_created_date,
         n.ns_transaction_date,
 
         -- Timestamps
         p.paid_at as platform_invoice_paid_at,
         p.issued_at as platform_invoice_issued_at,
+        p.transaction_created_at as platform_parent_invoice_transaction_created_at,
 
         -- Booleans
         iff(p.issued_at < '2024-01-01' and p.paid_at >= '2024-01-01', true, false) as is_invoice_open_eoy_2023,
@@ -179,12 +173,17 @@ final as (
         platform_invoice_id,
         ns_invoice_id,
         contract_id,
+        parent_invoice_id,
+        adjusted_parent_invoice_id,
 
         -- Strings
         ns_journal_entry,
         ns_je_link,
         admin_dash_link,
         match_case_description,
+        deel_organization_type,
+        invoice_status,
+        parent_invoice_status,
 
         -- Numerics
         platform_invoice_amount_lc,
@@ -211,11 +210,13 @@ final as (
         -- Dates
         platform_invoice_issued_date,
         platform_invoice_paid_date,
+        platform_parent_invoice_transaction_created_date,
         ns_transaction_date,
 
         -- Timestamps
         platform_invoice_paid_at,
-        platform_invoice_issued_at
+        platform_invoice_issued_at,
+        platform_parent_invoice_transaction_created_at
 
     from case_description
 )

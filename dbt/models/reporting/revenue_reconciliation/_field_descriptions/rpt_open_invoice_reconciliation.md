@@ -12,6 +12,13 @@ Invoice id from fact_invoices.
 Id of the contract coming from the platform invoice.
 {% enddocs %}
 
+{% docs rpt_open_invoice_reconciliation__parent_invoice_id %}
+Parent invoice id.
+{% enddocs %}
+
+{% docs rpt_open_invoice_reconciliation__adjusted_parent_invoice_id %}
+Adjusted parent invoice id.
+{% enddocs %}
 
 {% docs rpt_open_invoice_reconciliation__admin_dash_link %}
 Link to the invoice on admin
@@ -19,6 +26,18 @@ Link to the invoice on admin
 
 {% docs rpt_open_invoice_reconciliation__ns_je_link %}
 Link to the journal entry on netsuite
+{% enddocs %}
+
+{% docs rpt_open_invoice_reconciliation__deel_organization_type %}
+Organization type from the invoice.
+{% enddocs %}
+
+{% docs rpt_open_invoice_reconciliation__invoice_status %}
+Invoice status from the child invoice.
+{% enddocs %}
+
+{% docs rpt_open_invoice_reconciliation__parent_invoice_status %}
+Invoice status from the parent invoice.
 {% enddocs %}
 
 {% docs rpt_open_invoice_reconciliation__match_case_description %}
@@ -119,4 +138,12 @@ Issued date of the invoice from fact_invoices.
 
 {% docs rpt_open_invoice_reconciliation__platform_invoice_paid_date %}
 Paid date of the invoice from fact_invoice.
+{% enddocs %}
+
+{% docs rpt_open_invoice_reconciliation__platform_parent_invoice_transaction_created_date %}
+Transaction date of the parent invoice.
+{% enddocs %}
+
+{% docs rpt_open_invoice_reconciliation__platform_parent_invoice_transaction_created_at %}
+Transaction timestamp of the parent invoice.
 {% enddocs %}
