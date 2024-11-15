@@ -63,3 +63,4 @@ historical_assignment as (
 )
 
 select * from historical_assignment
+qualify (row_number() over (partition by organization_id, date order by date) = 1)
