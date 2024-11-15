@@ -48,6 +48,9 @@ with final as (
         run_timestamp
 
     from {{ source('security_monitoring', 't_users_archive') }}
+    -- this username is duplicated for email rachid@deel.com.
+    -- We want to keep the other username (RACHID_MACIRI) as it has been created after
+    where name != 'RACHID_NACHIRI'
 )
 
 select *

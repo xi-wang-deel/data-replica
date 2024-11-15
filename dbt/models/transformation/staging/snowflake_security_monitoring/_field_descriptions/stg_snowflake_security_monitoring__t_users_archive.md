@@ -1,0 +1,1 @@
+# stg_snowflake_security_monitoring__t_users_archive
