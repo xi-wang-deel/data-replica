@@ -44,6 +44,7 @@ with final as (
     where
         coalesce(version_status, 'ACTUAL') = 'ACTUAL'
         and _fivetran_deleted = false
+        and id != 390515 --TODO: this should be fixed by talking to engineering to see which record is correct
 )
 
 select *
