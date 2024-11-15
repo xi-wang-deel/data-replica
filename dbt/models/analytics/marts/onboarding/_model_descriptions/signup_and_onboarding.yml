@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: signup_and_onboarding
+    config:
+      group: deelhr_engage_onboarding
     description: |
       Owner: Penko Atanaschev
       This table represents signup and onboarding steps a profile (eor, contractor, client) have to pass in order to sign and use our app.

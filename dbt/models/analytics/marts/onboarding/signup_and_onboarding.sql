@@ -5,11 +5,21 @@
     tags = ["hourly", "product"]
 ) }}
 
-with invoice_data_client as (
+with child_invoices_and_payment_statements as (
+    select * from {{ ref('int_child_invoices') }}
+    union all
+    select * from {{ ref('int_payment_statements') }}
+    union all
+    select * from {{ ref('int_credit_notes') }}
+    union all
+    select * from {{ ref('int_refund_statements') }}
+),
+
+invoice_data_client as (
     select
-        client_profile_id,
+        profile_id as client_profile_id,
         min(paid_at) as first_paid_invoice_at
-    from {{ ref('base_invoices') }}
+    from child_invoices_and_payment_statements
     where
         is_paid = true
     group by 1
@@ -196,13 +206,13 @@ first_contracts as (
 
 zd_tickets as (
     select
-        zdt.ticket_id as id,
-        zdt.created_at as ticket_created_at,
-        dp.profile_id
+        dp.profile_id,
+        min(zdt.created_at) as ticket_created_at
     from {{ ref('zendesk_support_deel__tickets') }} as zdt
         inner join {{ ref('int_zendesk_support_deel__users') }} as zdu on zdt.requester_id = zdu.user_id
         inner join {{ ref('dim_profile') }} as dp on zdu.email = dp.email
     where lower(zdt.root_cause_team) = 'onboarding'
+    group by 1
 ),
 
 -- changing the logic for current_onboarding_step and current_onboarding_step_date as after introducing the onboarding steps,
@@ -330,7 +340,7 @@ final as (
         and date_trunc('day', p.created_at) > '2022-04-20'
         and p.profile_type in ('client', 'contractor', 'hris_direct_employee', 'direct_employee')
         and rde.profile_id is null  --removing all profiles with deel emails (Deel employees/contractors and test accounts)
-    qualify row_number() over (partition by p.profile_id order by p.created_at) = 1
+    qualify row_number() over (partition by p.profile_id order by p.created_at, onboarding_csat_review_id) = 1
 )
 
 select * from final
