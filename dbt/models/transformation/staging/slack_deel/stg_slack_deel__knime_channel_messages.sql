@@ -9,26 +9,33 @@
 }}
 --this staging layer is used to get and classify messages sent through different slack channels. Messages have different formats & purposes so we can parse them in here, this is done in the intermediate layer for each different project
 with channel_messages as (
-    select *
+    select
+        channel_message_id::string as channel_message_id,
+        channel_name,
+        created_at,
+        updated_at,
+        message_data,
+        message_analytics
     from
         {{ source('knime_slack', 'channel_messages') }}
+    qualify row_number() over (partition by channel_message_id order by created_at desc) = 1
 ),
 
 emoji_reactions as (
     select
-        c.channel_message_id::string as channel_message_id,
+        c.channel_message_id,
         listagg(r.value['name'], ', ') as emoji_reactions
     from
         channel_messages as c,
         lateral flatten(parse_json(c.message_analytics)['reactions']) as r
-    {{ dbt_utils.group_by(n=1) }}
+    group by all
 ),
 
 final as (
     select
 
         -- IDs
-        c.channel_message_id::string as channel_message_id,
+        c.channel_message_id,
         c.channel_name as slack_channel_id,
 
         -- Strings
