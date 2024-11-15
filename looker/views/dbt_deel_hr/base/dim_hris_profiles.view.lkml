@@ -28,132 +28,160 @@ view: dim_hris_profiles {
     primary_key: yes
     sql: ${TABLE}.hris_profile_id ;;
     description: "Primary key for each record"
+    group_label: "IDs"
   }
 
   dimension: organization_id {
     type: number
     sql: ${TABLE}.organization_id ;;
     description: "Related id to organization table"
+    group_label: "IDs"
   }
 
   dimension: hris_profile_oid {
     type: string
     sql: ${TABLE}.hris_profile_oid ;;
-    description: ""
+    description: "User HRIS Profile OID"
+    group_label: "IDs"
   }
 
   dimension: user_id {
     type: number
     sql: ${TABLE}.user_id ;;
     description: "User id to profile table"
+    group_label: "IDs"
   }
 
   dimension: address_id {
     type: number
     sql: ${TABLE}.address_id ;;
-    description: ""
+    description: "User Address ID"
+    group_label: "IDs"
   }
 
   dimension: slack_user_id {
     type: string
     sql: ${TABLE}.slack_user_id ;;
     description: "User slack id"
+    required_access_grants: [can_access_pii_data]
+    group_label: "IDs"
   }
 
   dimension: first_name {
     type: string
     sql: ${TABLE}.first_name ;;
     description: "First name of user"
+    required_access_grants: [can_access_pii_data]
+    group_label: "HRIS Profile info"
   }
 
   dimension: middle_name {
     type: string
     sql: ${TABLE}.middle_name ;;
     description: "Middle name of user"
+    required_access_grants: [can_access_pii_data]
+    group_label: "HRIS Profile info"
   }
 
   dimension: last_name {
     type: string
     sql: ${TABLE}.last_name ;;
     description: "Last name of user"
+    required_access_grants: [can_access_pii_data]
+    group_label: "HRIS Profile info"
   }
 
   dimension: country {
     type: string
     sql: ${TABLE}.country ;;
     description: "Country of user"
+    group_label: "HRIS Profile info"
   }
 
   dimension: state {
     type: string
     sql: ${TABLE}.state ;;
     description: "User state"
+    group_label: "HRIS Profile info"
   }
 
   dimension: email {
     type: string
     sql: ${TABLE}.email ;;
     description: "User email"
+    required_access_grants: [can_access_pii_data]
+    group_label: "HRIS Profile info"
   }
 
   dimension: work_email {
     type: string
     sql: ${TABLE}.work_email ;;
     description: "User work email"
+    required_access_grants: [can_access_pii_data]
+    group_label: "HRIS Profile info"
   }
 
   dimension: nationality {
     type: string
     sql: ${TABLE}.nationality ;;
     description: "User nationality"
+    group_label: "HRIS Profile info"
   }
 
   dimension: eor_equity_enabled_as_type {
     type: string
     sql: ${TABLE}.eor_equity_enabled_as_type ;;
     description: "Type of grant that the profile is enabled to Equity service. (Deel or direct grant)"
+    group_label: "EOR Equity info"
   }
 
   dimension: missclassification_status {
     type: string
     sql: ${TABLE}.missclassification_status ;;
     description: "The status of the assessment"
+    group_label: "Misclassification info"
   }
 
   dimension: misclassification_assessment_result {
     type: string
     sql: ${TABLE}.misclassification_assessment_result ;;
     description: "The result of the misclassification assessment, the type of worker suggested"
+    group_label: "Misclassification info"
   }
 
   dimension: is_hris_profile_active {
     type: yesno
     sql: ${TABLE}.is_hris_profile_active ;;
     description: "Boolean retuns true if hris profile has at least 1 active contract attach to it"
+    group_label: "HRIS Profile booleans"
   }
 
   dimension: has_active_eor_contract {
     type: yesno
     sql: ${TABLE}.has_active_eor_contract ;;
     description: "True if the hris profile has at least 1 active eor contract"
+    group_label: "HRIS Profile booleans"
   }
 
   dimension: has_multiple_active_eor_contracts {
     type: yesno
     sql: ${TABLE}.has_multiple_active_eor_contracts ;;
     description: "True if the hris profile has more than 1 active eor contract"
+    group_label: "HRIS Profile booleans"
   }
 
   dimension: has_active_non_eor_contracts {
     type: yesno
     sql: ${TABLE}.has_active_non_eor_contracts ;;
     description: "True if the hris profile has active contracts other than eor"
+    group_label: "HRIS Profile booleans"
   }
 
   dimension: has_active_contracts_from_multiple_countries {
     type: yesno
     sql: ${TABLE}.has_active_contracts_from_multiple_countries ;;
     description: "True if the hris profile has active contracts from multiple countries"
+    group_label: "HRIS Profile booleans"
   }
 
   dimension: is_hris_profile_equity_eligible {
@@ -163,36 +191,43 @@ view: dim_hris_profiles {
 Profiles are not eligible if any of the below is met:
 - only has active shield contract
 - has active eor contract but the hris profile is not enabled for eor equity service"
+    group_label: "Equity info"
   }
 
   dimension: is_hris_profile_eor_equity_enabled {
     type: yesno
     sql: ${TABLE}.is_hris_profile_eor_equity_enabled ;;
     description: "True if the hris profile is enabled for eor equity service"
+    group_label: "EOR Equity info"
   }
 
   dimension: is_hris_profile_misclass_assesment_eligible {
     type: yesno
     sql: ${TABLE}.is_hris_profile_misclass_assesment_eligible ;;
-    description: "Boolean returns true if hris profile has at least 1 active IC contract attach to it doesn't have shield or premium "
+    description: "Boolean returns true if hris profile has at least 1 active IC contract attach to it doesn't have shield or premium"
+    group_label: "Misclassification info"
   }
 
   dimension: has_misclassification_assessment {
     type: yesno
     sql: ${TABLE}.has_misclassification_assessment ;;
     description: "Boolean returns true if hris profile has a misclassification_assessment"
+    group_label: "Misclassification info"
   }
 
   dimension: date_of_birth {
     type: date
     sql: ${TABLE}.date_of_birth ;;
-    description: ""
+    description: "Users Date of birth"
+    required_access_grants: [can_access_pii_data]
+    group_label: "HRIS Profile info"
   }
 
   dimension: start_date {
     type: date
     sql: ${TABLE}.start_date ;;
     description: "Date of employee start"
+    group_label: "HRIS Profile info"
   }
 
   dimension_group: created_at {
@@ -207,6 +242,7 @@ Profiles are not eligible if any of the below is met:
     ]
     sql: ${TABLE}.created_at ;;
     description: "Timestamp when record was created"
+    group_label: "HRIS Profile info"
   }
 
   dimension_group: updated_at {
@@ -221,6 +257,7 @@ Profiles are not eligible if any of the below is met:
     ]
     sql: ${TABLE}.updated_at ;;
     description: "Timestamp when record was last updated"
+    group_label: "HRIS Profile info"
   }
 
 #}

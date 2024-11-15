@@ -698,6 +698,38 @@ view: fact_organization_product_monthly {
     description: ""
   }
 
+  dimension: has_equity_integration_active_monthly_dim {
+    hidden:  yes
+    type: yesno
+    sql: ${TABLE}.has_equity_integration_active_monthly ;;
+    description: "Shows true if there is any equity integration active in a given month"
+    group_label: "Equity info"
+  }
+
+  dimension: is_eor_equity_enabled_as_direct_grant_monthly_dim {
+    hidden:  yes
+    type: yesno
+    sql: ${TABLE}.is_eor_equity_enabled_as_direct_grant_monthly ;;
+    description: "Shows true if the organization is enabled for eor equity as direct grant on a given month"
+    group_label: "Equity info"
+  }
+
+  dimension: is_eor_equity_enabled_as_deel_grant_monthly_dim {
+    hidden:  yes
+    type: yesno
+    sql: ${TABLE}.is_eor_equity_enabled_as_deel_grant_monthly ;;
+    description: "Shows true if the organization is enabled for eor equity as deel grant on a given month"
+    group_label: "Equity info"
+  }
+
+  dimension: is_eor_equity_enabled_monthly_dim {
+    hidden:  yes
+    type: yesno
+    sql: ${TABLE}.is_eor_equity_enabled_monthly ;;
+    description: "Shows true if the organization is enabled for any eor equity (deel or direct grant) on a given month"
+    group_label: "Equity info"
+  }
+
 #}
 
 ##################

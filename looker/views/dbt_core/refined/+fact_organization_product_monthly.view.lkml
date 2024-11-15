@@ -451,6 +451,44 @@ dimension: has_product {
     value_format_name: percent_1
   }
 
+ # Equity Product Metrics
+
+  measure: count_distinct_organizations_w_equity_integration_active {
+    type: count_distinct
+    label: "# Organizations w/ Equity Integration"
+    filters: [has_equity_integration_active_monthly_dim: "yes"]
+    sql: ${organization_id} ;;
+    description: "Count of organizations with any equity integration active in a given month"
+    group_label: "Equity Product"
+  }
+
+  measure: count_distinct_organizations_w_eor_equity_enabled_as_direct_grant {
+    type: count_distinct
+    label: "# Organizations w/ EOR Equity as Direct Grant"
+    filters: [is_eor_equity_enabled_as_direct_grant_monthly_dim: "yes"]
+    sql: ${organization_id} ;;
+    description: "Count of organizations where eor equity is enabled as direct grant on a given month"
+    group_label: "Equity Product"
+  }
+
+  measure: count_distinct_organizations_w_eor_equity_enabled_as_deel_grant {
+    type: count_distinct
+    label: "# Organizations w/ EOR Equity as Deel Grant"
+    filters: [is_eor_equity_enabled_as_deel_grant_monthly_dim: "yes"]
+    sql: ${organization_id} ;;
+    description: "Count of organizations where eor equity is enabled as Deel grant on a given month"
+    group_label: "Equity Product"
+  }
+
+  measure: count_distinct_organizations_w_eor_equity_enabled {
+    type: count_distinct
+    label: "# Organizations w/ EOR Equity"
+    filters: [is_eor_equity_enabled_monthly_dim: "yes"]
+    sql: ${organization_id} ;;
+    description: "Count of organizations where eor equity is enabled on a given month"
+    group_label: "Equity Product"
+  }
+
 # Non additive measures   ((product_selection._parameter_value == "'Business Unit'" or product_selection._parameter_value == "'Primary Product'")
 
   measure: opportunities_closed_won {

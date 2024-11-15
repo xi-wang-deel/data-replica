@@ -20,6 +20,7 @@ include: "../views/dbt_eor/*/*dim_eor_contracts.view.lkml"
 include: "../views/dbt_postgres_rds/dim_legal_entity.view.lkml"
 include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
 include: "../views/dbt_postgres_rds/dim_user.view.lkml"
+include: "../views/dbt/dim_country.view.lkml"
 
 
 
@@ -336,7 +337,16 @@ explore: fact_hris_profile_monthly {
   }
 }
 
-explore: dim_hris_profiles {}
+explore: dim_hris_profiles {
+  label: "Dim HRIS Profiles"
+  view_label: "» HRIS Profiles"
+
+  join: dim_country {
+    view_label: "Profile Country"
+    relationship: many_to_one
+    sql_on: ${dim_hris_profiles.country} = ${dim_country.alpha_2} ;;
+  }
+}
 
 
 named_value_format: currency_value_format {
