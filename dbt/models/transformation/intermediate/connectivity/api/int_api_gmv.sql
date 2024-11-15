@@ -14,7 +14,7 @@ with requests as (
         request_id,
         organization_id,
         resource_id,
-        iff(resource = 'timesheets', resource_id, null) as hourly_report_id,
+        iff(resource = 'timesheets', resource_id, null) as hourly_report_id,  -- can be number or uuid
         contract_oid,
         resource as api_resource,
         api_version,
@@ -34,21 +34,6 @@ with requests as (
             api_endpoint like any ('%off-cycle-payments', '%tasks', '%milestones', '%invoice-adjustments', '%adjustments', '%timesheets')
             or is_contract_created = true
         )
-
-),
-
-/* timesheets GMV from hourly_report */
-timesheets as (
-
-    select
-        hourly_report_id,
-        status,
-        amount as timesheet_hours,
-        total_usd
-    from {{ ref('int_hourly_report') }}
-    where
-        status != 'declined'
-        and type = 'work'
 
 ),
 
@@ -130,7 +115,7 @@ joined as (
     select
         requests.*,
         case
-            when timesheets.hourly_report_id is not null then timesheets.total_usd
+            when timesheets.hourly_report_id is not null then timesheets.gmv_usd
             when requests.is_contract_created = true then contracts.total_usd
             else requests.amount_usd
         end as gmv,
@@ -146,7 +131,7 @@ joined as (
         )::timestamp as processed_at
 
     from requests
-        left join timesheets on requests.hourly_report_id = timesheets.hourly_report_id
+        left join {{ ref('int_api_timesheet_gmv') }} as timesheets on requests.request_id = timesheets.request_id
         left join contracts on requests.contract_oid = contracts.contract_oid and requests.is_contract_created = true
 
 ),

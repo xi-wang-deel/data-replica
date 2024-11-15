@@ -10,6 +10,7 @@ with final as (
     select
         -- IDs
         id::string as hourly_report_id,
+        public_id as hourly_report_uuid,
         contract_id::string as contract_id,
         invoice_id,
         shield_source_invoice_id,

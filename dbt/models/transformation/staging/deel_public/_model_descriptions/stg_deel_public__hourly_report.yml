@@ -17,6 +17,10 @@ models:
           - unique
           - not_null
 
+      - name: hourly_report_uuid
+        description: |
+          {{ doc("stg_deel_public__hourly_report__hourly_report_uuid") }}
+
       - name: contract_id
         description: |
           {{ doc("stg_deel_public__hourly_report__contract_id") }}

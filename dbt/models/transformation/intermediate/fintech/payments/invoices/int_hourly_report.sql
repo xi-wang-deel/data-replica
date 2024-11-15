@@ -52,6 +52,7 @@ select
 
     -- IDs
     hr.hourly_report_id,
+    hr.hourly_report_uuid,
     hr.contract_id,
     hr.invoice_id,
     hr.shield_source_invoice_id,

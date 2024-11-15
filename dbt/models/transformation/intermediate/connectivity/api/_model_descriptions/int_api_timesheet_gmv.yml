@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: int_api_timesheet_gmv
+    config:
+      group: connectivity
+    description: |
+      This model returns GMV for timesheet API requests.
+
+    columns:
+      - name: request_id
+        description: |
+          {{ doc("stg_api__raw_datadog_logs__request_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_api__raw_datadog_logs__organization_id") }}
+
+      - name: hourly_report_id
+        description: |
+          {{ doc("fact_api_gmv__hourly_report_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("dim_eor_contracts__contract_oid") }}
+
+      - name: api_resource
+        description: |
+          {{ doc("stg_api__raw_datadog_logs__resource") }}
+
+      - name: api_version
+        description: |
+          {{ doc("fact_api_org_daily_activity__api_version") }}
+
+      - name: api_service
+        description: |
+          {{ doc("int_api_logs_unioned__api_service") }}
+
+      - name: request_type
+        description: |
+          {{ doc("fact_api_org_daily_activity__request_type") }}
+
+      - name: api_endpoint
+        description: |
+          {{ doc("stg_api__raw_datadog_logs__raw_endpoint") }}
+
+      - name: gmv_usd
+        description: |
+          {{ doc("fact_api_gmv__gmv_amount_usd") }}
+
+      - name: timesheet_hours
+        description: |
+          {{ doc("int_api_timesheet_gmv__timesheet_hours") }} 
+
+      - name: requested_at
+        description: |
+          {{ doc("fact_api_gmv__processed_at") }}
