@@ -103,10 +103,10 @@ view: derived_acquired_companies_data {
             , 'PEO' as subsidiary_name
             , ca.country as country
             , count(distinct ca.organization_id) as count_organizations
-            , count(distinct c.eor_legal_entity_id) as count_entities
+            , count(distinct c.client_legal_entity_id) as count_entities
             , count(distinct ca.contract_oid) as count_employees
     from analytics.core.fact_contracts_activity ca
-        left join analytics.eor.dim_eor_contracts c
+        left join analytics.core.dim_contracts c
             on c.contract_oid = ca.contract_oid
     where 1=1
         and ca.date >= '2024-01-01'
@@ -141,16 +141,16 @@ view: derived_acquired_companies_data {
             , 'USP' as subsidiary_name
             , ca.country as country
             , count(distinct ca.organization_id) as count_organizations
-            , count(distinct c.eor_legal_entity_id) as count_entities
+            , count(distinct c.client_legal_entity_id) as count_entities
             , count(distinct ca.contract_oid) as count_employees
     from analytics.core.fact_contracts_activity ca
-        left join analytics.eor.dim_eor_contracts c
+        left join analytics.core.dim_contracts c
             on c.contract_oid = ca.contract_oid
     where 1=1
         and ca.date >= '2024-01-01'
         and ca.contract_type_main = 'gp'
-        and is_usp_embedded_contract = true
-        and is_active_on_date = true
+        and ca.is_usp_embedded_contract = true
+        and ca.is_active_on_date = true
     group by all)
 
 

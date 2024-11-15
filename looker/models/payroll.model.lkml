@@ -1116,6 +1116,13 @@ explore: fact_payroll_cycles {
     fields: [dim_country.country]
   }
 
+  join: dim_gp_countries {
+    view_label: "Payroll Countries Flags"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_legal_entity.country_code} = ${dim_gp_countries.alpha_2} ;;
+  }
+
 
 }
 

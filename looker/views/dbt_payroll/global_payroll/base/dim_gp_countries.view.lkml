@@ -70,6 +70,31 @@ view: dim_gp_countries {
     description: "Timestamp for when GP was enabled"
   }
 
+  dimension: is_payspace_activated {
+    type: string
+    sql: ${TABLE}.is_payspace_activated ;;
+    description: "Indicates whether Payspace engine activated in coutry or not"
+  }
+
+  dimension: first_payspace_cycle_start_date {
+    type: string
+    sql: ${TABLE}.first_payspace_cycle_start_date ;;
+    description: "Date of the first payroll cycle with payspace integration"
+  }
+
+  dimension: last_payspace_cycle_start_date {
+    type: string
+    sql: ${TABLE}.last_payspace_cycle_start_date ;;
+    description: "Date of the last payroll cycle with payspace integration"
+  }
+
+  dimension: count_payspace_payroll_cycles {
+    type: number
+    hidden: yes
+    sql: ${TABLE}.count_payspace_payroll_cycles ;;
+    description: "Number of payroll cycles with payspace integration"
+  }
+
 #}
 
 ##################
@@ -82,6 +107,12 @@ view: dim_gp_countries {
     hidden: no
     type: count
     drill_fields: [detail*]
+  }
+
+  measure: count_payspace_cycles {
+    hidden: no
+    type: sum
+    sql: ${count_payspace_payroll_cycles}} ;;
   }
 
 #}
