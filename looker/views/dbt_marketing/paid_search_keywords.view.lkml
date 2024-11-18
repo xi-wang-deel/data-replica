@@ -37,13 +37,6 @@ view: paid_search_keywords {
       end ;;
   }
 
-
-  dimension: keyword {
-    group_label: "Keyword | UTM Params"
-    type: string
-    sql: ${TABLE}."KEYWORD" ;;
-  }
-
   dimension: utm_medium {
     group_label: "Keyword | UTM Params"
     type: string
@@ -56,10 +49,16 @@ view: paid_search_keywords {
     sql: ${TABLE}."UTM_SOURCE" ;;
   }
 
-  dimension: campaign_id {
+  dimension: utm_campaign {
     group_label: "Keyword | UTM Params"
     type: string
-    sql: ${TABLE}."CAMPAIGN_ID" ;;
+    sql: ${TABLE}."UTM_CAMPAIGN" ;;
+  }
+
+  dimension: keyword {
+    group_label: "Keyword | UTM Params"
+    type: string
+    sql: ${TABLE}."KEYWORD" ;;
   }
 
   dimension: business_unit {
