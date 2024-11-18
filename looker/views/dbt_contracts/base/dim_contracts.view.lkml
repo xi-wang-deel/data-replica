@@ -1343,7 +1343,7 @@ eg. contract 1: ic and contract 2: eor ->> worker_profile_type = 'employee' as t
       week_of_year,
       month
     ]
-    sql: ${TABLE}.worker_invited_at ;;
+    sql: ${TABLE}.invitation_date ;;
     description: "Timestamp of the last invitation sent by the creator of the contract (client) to the other signing party (contractor)"
   }
 
