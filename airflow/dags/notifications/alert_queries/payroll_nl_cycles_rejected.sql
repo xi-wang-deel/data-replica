@@ -33,4 +33,4 @@ select  *
     where 1 = 1
     -- and was_rejected_by_deel = false
     and payroll_legal_entity_country_code = 'NL'
-    and date_trunc(day, rejected_at) = current_date()
+    and date_trunc(day, rejected_at) between current_date() - INTERVAL '2 DAY' and  current_date()
