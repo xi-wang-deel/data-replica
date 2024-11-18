@@ -1,4 +1,4 @@
--- fincrime_account_takeover_scoring_full.sql
+-- fincrime_account_takeover_scoring_full
 
 {{
     config(

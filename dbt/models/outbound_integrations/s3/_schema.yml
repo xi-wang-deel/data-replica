@@ -30,13 +30,3 @@ models:
       This model holds data all data from fincrime_monitoring_risk_scoring_signals. 
 
       The data is then unloaded into s3://deel-data/looker_exports/external_data/fincrime/fincrime_risk_scores/ into a CSV file.
-
-  - name: client_scoring_monthly
-    description: |
-      Data Owner: Leonardo Henriques, Data Engineering
-
-      Slack Channel ID: C0514AZSN9Z
-
-      Monthly extraction of the client scoring 
-
-      The data is then unloaded into s3://deel-data/looker_exports/external_data/creditscore/orgs_credit_scores/ into a CSV file.

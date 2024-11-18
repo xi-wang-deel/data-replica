@@ -1,18 +1,6 @@
 version: 2
 
 models:
-  - name: deposit_scoring_existing_orgs
-    description: |
-      Owner: Katarzyna Dyl
-
-      Table storing deposit scoring for existing organizations.
-
-  - name: deposit_scoring_new_orgs
-    description: |
-      Owner: Katarzyna Dyl
-
-      Table storing deposit scoring for new organizations.
-
   - name: fincrime_duplicate_profiles_input
     description: |
       Owner: Panayiotis Kattides
