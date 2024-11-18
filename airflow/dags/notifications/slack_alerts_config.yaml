@@ -6,6 +6,7 @@
   message: 'OMG! Okay, its happening, everybody stay calm!'
   query_path: alert_queries/examples/send_query_results.sql
   slack_users_column: slack_user_id
+  slack_users_column_type: array
 
 - name: test_send_if_true
   owner: data_platform

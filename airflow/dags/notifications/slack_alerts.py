@@ -7,6 +7,7 @@ from deel_custom_packages.utils.airflow_utils import log, is_prod
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
 from deel_custom_packages.utils.slack_utils import slack, SlackFormatter, TEST_SLACK_CHANNEL
 from deel_custom_packages.utils.snowflake_utils import execute_query
+import ast
 import os
 import subprocess
 import yaml
@@ -106,7 +107,15 @@ for alert in alert_configs:
                 return result
 
         @task
-        def send_slack_alert(alert_type, comment, channel, file_name, tagged_users, **context):
+        def send_slack_alert(
+            alert_type: str,
+            comment: str,
+            channel: str,
+            file_name: str,
+            tagged_users: str,
+            tagged_users_col_type: str = "string",
+            **context
+        ):
             """
             Sends a slack message
             """
@@ -164,11 +173,16 @@ for alert in alert_configs:
                     tagged_users_column = tagged_users.upper()
                     users = results[tagged_users_column].dropna().unique().tolist()
                     for user in users:
+                        if tagged_users_col_type == "str":
+                            message = f"{SlackFormatter.format_slack_id(user)} \n" + comment
+                            channel = user if alert_type == "send_query_results_dm" else channel
+                        elif tagged_users_col_type == "array":
+                            u_lst = ast.literal_eval(user)
+                            message = f"{','.join([SlackFormatter.format_slack_id(u) for u in u_lst])} \n" + comment
+                            channel = ",".join(u_lst) if alert_type == "send_query_results_dm" else channel
+
                         user_results = results[results[tagged_users_column] == user]
                         user_results = user_results.drop(tagged_users_column, axis=1)
-                        message = f"{SlackFormatter.format_slack_id(user)} \n" + comment
-
-                        channel = user if alert_type == "send_query_results_dm" else channel
                         user_results.to_csv(file_name, index=False)
                         slack.send_file(file_path=file_name, message=message, channel=channel)
             else:
@@ -190,6 +204,7 @@ for alert in alert_configs:
             comment=alert["message"],
             channel=alert["channel"] if is_prod() else TEST_SLACK_CHANNEL,
             tagged_users=alert.get("slack_users_column"),
+            tagged_users_col_type=alert.get("slack_users_column_type"),
             file_name=alert["name"]
         )
         t_end_task = end_task()

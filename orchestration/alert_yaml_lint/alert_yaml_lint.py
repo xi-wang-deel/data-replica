@@ -33,6 +33,7 @@ def define_schema() -> JsonType:
                 "query_path": {"type": "string"},
                 "dbt_command": {"type": "string"},
                 "slack_users_column": {"type": "string"},
+                "slack_users_column_type": {"type": "string"},
             },
             "required": [
                 "name",

@@ -1,19 +1,28 @@
 -- test with the slack ids of Monika Pavlova and Martin Wanjiru
+with base as (
+    select
+        'U06R38CLCP7' as slack_user_id,
+        'Monika Pavlova' as name
 
-SELECT
-    'U06R38CLCP7' AS slack_user_id,
-    'Monika Pavlova' AS name,
-    'user' AS type_
+    union all
 
-UNION ALL
+    select
+        'U0665F70PL0' as slack_user_id,
+        'Martin Wanjiru' as name
 
-SELECT
-    'U0665F70PL0',
-    'Martin Wanjiru',
-    'user'
+    union all
 
-UNION ALL 
-SELECT
-    'S0585MZ2VU2',
-    'Data Engineering Team',
-    'group'
+    select
+        'U0665F70PL0' as slack_user_id,
+        'Martin Wanjiru' as name
+)
+
+select
+    'awesome people' as name,
+    array_agg(distinct slack_user_id) within group (order by slack_user_id) as slack_user_id
+from base
+
+union all
+select
+    'Monika Pavlova' as name,
+    array_agg('U06R38CLCP7') as slack_user_id
