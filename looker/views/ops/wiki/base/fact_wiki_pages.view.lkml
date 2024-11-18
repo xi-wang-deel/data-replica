@@ -141,9 +141,37 @@ view: fact_wiki_pages {
   dimension: page_path {
     label: "Path"
     group_label: "1 - Page Details"
+    group_item_label: "1.1 Folder Path"
     type: string
     sql: ${TABLE}.page_path ;;
     description: "Page html path"
+  }
+
+  dimension: root_folder {
+    label: "Root Folder"
+    group_label: "1 - Page Details"
+    group_item_label: "1.2 Root Folder"
+    type: string
+    sql: ${TABLE}.root_folder ;;
+    description: "Root folder of the page path"
+  }
+
+  dimension: main_folder {
+    label: "Main Folder"
+    group_label: "1 - Page Details"
+    group_item_label: "1.3 Main Folder"
+    type: string
+    sql: ${TABLE}.main_folder ;;
+    description: "Main folder within the root folder of the page path"
+  }
+
+  dimension: sub_folder {
+    label: "Sub Folder"
+    group_label: "1 - Page Details"
+    group_item_label: "1.4 Sub Folder"
+    type: string
+    sql: ${TABLE}.sub_folder ;;
+    description: "Sub folder within the main folder of the page path"
   }
 
   dimension: tags_list {
@@ -161,6 +189,13 @@ view: fact_wiki_pages {
  #  sql: ${TABLE}.total_page_views ;;
  #  description: "Total aggregated page views"
  #}
+
+  dimension: days_until_next_maintenance_cycle {
+    group_label: "8 - Maintenance Cycles"
+    type: number
+    sql: ${TABLE}.days_until_next_maintenance_cycle ;;
+    description: "The number of days remaining until the next scheduled maintenance cycle, based on the `next_maintenance_cycle_date`."
+  }
 
   dimension: is_page_published {
     label: "Is Published?"
@@ -184,6 +219,27 @@ view: fact_wiki_pages {
     type: yesno
     sql: ${TABLE}.is_page_scraping_prevented ;;
     description: "True if scraping is forbidden"
+  }
+
+  dimension: current_maintenance_cycle_date {
+    group_label: "8 - Maintenance Cycles"
+    type: date
+    sql: ${TABLE}.current_maintenance_cycle_date ;;
+    description: "The creation date of the current maintenance ticket for the page."
+  }
+
+  dimension: previous_maintenance_cycle_date {
+    group_label: "8 - Maintenance Cycles"
+    type: date
+    sql: ${TABLE}.previous_maintenance_cycle_date ;;
+    description: "The creation date of the previous maintenance ticket for the page."
+  }
+
+  dimension: next_maintenance_cycle_date {
+    group_label: "8 - Maintenance Cycles"
+    type: date
+    sql: ${TABLE}.next_maintenance_cycle_date ;;
+    description: "The calculated scheduled date for the next maintenance cycle."
   }
 
   dimension_group: page_updated_at {

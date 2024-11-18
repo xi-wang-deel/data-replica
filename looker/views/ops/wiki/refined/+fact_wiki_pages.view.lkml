@@ -100,7 +100,6 @@ view: +fact_wiki_pages {
     description: "True if Page has Sales KB Tag"
   }
 
-
 #}
 
 ##################

@@ -5,8 +5,9 @@ connection: "snowflake_analytics"
 include: "@{wiki_PATH}/*/*.view.lkml"
 
 # Specific other schemas includes, order alphabetically
-
-
+include: "/looker/views/ops/jira/*/*fact_jira_issues.view.lkml"
+include: "/looker/views/ops/jira/*/*fact_jira__daily_activity.view.lkml"
+#include: "/looker/views/ops/jira/*/*.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -18,13 +19,13 @@ explore: fact_wiki_pages {
   label: "Wiki Pages (Knowledge Base)"
   description: "This Explore measures the Wiki Pages views by content and users"
 
-    from: fact_wiki_pages
-    view_label: "1. Pages"
+  from: fact_wiki_pages
+  view_label: "1. Pages"
 
   join: fact_wiki_page_views {
     view_label: "2. User Views"
     type: left_outer
-    sql_on:${fact_wiki_pages.page_id} = ${fact_wiki_page_views.page_id};;
+    sql_on: ${fact_wiki_pages.page_id} = ${fact_wiki_page_views.page_id};;
     relationship: one_to_many
   }
 
@@ -32,7 +33,7 @@ explore: fact_wiki_pages {
     from: dim_wiki_users
     view_label: "2.1 Viewer User Details"
     type: left_outer
-    sql_on:${fact_wiki_page_views.user_id} = ${page_viewer.user_id};;
+    sql_on: ${fact_wiki_page_views.user_id} = ${page_viewer.user_id};;
     relationship: one_to_one
   }
 
@@ -40,14 +41,14 @@ explore: fact_wiki_pages {
     from: dim_wiki_user_groups
     view_label: "2.2 Viewer User Groups"
     type: left_outer
-    sql_on:${page_viewer.user_id} = ${page_viewer_group.user_id};;
+    sql_on: ${page_viewer.user_id} = ${page_viewer_group.user_id};;
     relationship: one_to_many
   }
 
   join: fact_wiki_page_feedbacks {
     view_label: "3. User Feedbacks"
     type: left_outer
-    sql_on:${fact_wiki_pages.page_id} = ${fact_wiki_page_feedbacks.page_id};;
+    sql_on: ${fact_wiki_pages.page_id} = ${fact_wiki_page_feedbacks.page_id};;
     relationship: one_to_many
   }
 
@@ -55,7 +56,7 @@ explore: fact_wiki_pages {
     from: dim_wiki_users
     view_label: "3.1 Feedbacks Submitter Details"
     type: left_outer
-    sql_on:${fact_wiki_page_feedbacks.user_id} = ${feedback_submitter.user_id};;
+    sql_on: ${fact_wiki_page_feedbacks.user_id} = ${feedback_submitter.user_id};;
     relationship: one_to_one
   }
 
@@ -63,11 +64,36 @@ explore: fact_wiki_pages {
     from: dim_wiki_user_groups
     view_label: "3.2 Feedbacks Submitter Groups"
     type: left_outer
-    sql_on:${feedback_submitter.user_id} = ${feedback_submitter_group.user_id};;
+    sql_on: ${feedback_submitter.user_id} = ${feedback_submitter_group.user_id};;
     relationship: one_to_many
   }
 
+  join: fact_wiki_maintenance_tickets {
+    view_label: "4 Maintenance Tickets"
+    type: left_outer
+    sql_on: ${fact_wiki_pages.page_id} = ${fact_wiki_maintenance_tickets.page_id};;
+    relationship: one_to_many
+  }
+  join: fact_jira_issues {
+    view_label: "5 Jira Daily Activity"
+    type:  left_outer
+    sql_on:  ${fact_jira_issues.issue_key} = ${fact_wiki_maintenance_tickets.jira_issue_key};;
+    fields: [fact_jira_issues.issue_id]
+    relationship: one_to_one
 
+  }
+  join: fact_jira__daily_activity {
+    view_label: "5 Jira Daily Activity"
+    type: left_outer
+    sql_on: ${fact_jira_issues.issue_id} = ${fact_jira__daily_activity.issue_id};;
+    relationship: one_to_many
+  }
+
+  join: fact_wiki_conversation_contents {
+    view_label: "6 Deel AI Conversations"
+    type: left_outer
+    sql_on: ${fact_wiki_pages.page_id} = ${fact_wiki_conversation_contents.page_id};;
+    relationship: one_to_many
+  }
 }
-
 #}
