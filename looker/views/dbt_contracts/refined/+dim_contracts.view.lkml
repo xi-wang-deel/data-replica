@@ -175,6 +175,16 @@ view: +dim_contracts {
       sql: datediff('hour', ${ic_contractor_invited_at_time}, ${worker_signed_at_time}) ;;
     }
 
+    # to calculate time between contractor being invited and contract start
+    dimension: time_contractor_invited_to_contract_start {
+      group_label: "Contract Main Milestones"
+      label: "# Days Contractor Invited to Contract Start"
+      description: "Number of days between the moment the contractor is invited to the moment the contract starts"
+      type: number
+      value_format: "0.00"
+      sql: datediff('day',  ${ic_contractor_invited_at_time}, ${start_date}) ;;
+  }
+
     dimension: is_new_i9_process {
       group_label: "Contract Core Info"
       type: yesno
@@ -426,6 +436,16 @@ view: +dim_contracts {
       sql: ${time_invited_contractor_at_to_contractor_signed} ;;
       drill_fields: [detail*]
     }
+
+  measure: ic_avg_onboaring_duration_days {
+    type: average
+    label: "IC AVG onboarding duration [days]."
+    group_label: "Contract Info measures"
+    sql: ${time_contractor_invited_to_contract_start} ;;
+    value_format: "0.00"
+    description: "AVG duration of employee onboarding in days. Calculated as a difference between the moment the contractor is invited to the moment the contract starts."
+  }
+
 
 #}
 }
