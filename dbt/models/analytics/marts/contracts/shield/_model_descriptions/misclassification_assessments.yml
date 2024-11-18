@@ -2,15 +2,10 @@ version: 2
 
 models:
   - name: misclassification_assessments
+    config:
+      group: connectivity
     description: |
-      Data Owner: Luiza Milene, Contractor Data Team
-
-      Slack Channel ID: C0609TD9C6N
-
-      DEV Owner: Billi Ramirez
-
-       This final model stores the views of misclassification assessments.
-      This table is unique by hris_profile_id and organization_id ( this means same assessment id can be updated over time)
+      This model provides details on worker misclassification assessments, including their status, results, and related contract upgrades.
 
     columns:
       - name: misclassification_assessment_id
@@ -63,3 +58,63 @@ models:
       - name: questionnaire_answers
         description: |
           {{ doc("stg_deel_public__worker_misclassification_assessments__questionnaire_answers") }}
+
+      - name: previous_contract_group
+        description: |
+          {{ doc("int_contract_movements__contract_type_group") }}
+
+      - name: previous_contract_type
+        description: |
+          {{ doc("int_contract_movements__contract_type_main") }}
+
+      - name: new_contract_group
+        description: |
+          {{ doc("int_contract_movements__contract_type_group_next") }}
+
+      - name: new_contract_type
+        description: |
+          {{ doc("int_contract_movements__contract_type_main_next") }}
+
+      - name: contract_change_path
+        description: |
+          {{ doc("misclassification_assessments__contract_change_path") }}
+
+      - name: previous_contract_start_date
+        description: |
+          {{ doc("misclassification_assessments__previous_contract_start_date") }}
+
+      - name: previous_contract_end_date
+        description: |
+          {{ doc("misclassification_assessments__previous_contract_end_date") }}
+
+      - name: new_contract_start_date
+        description: |
+          {{ doc("misclassification_assessments__new_contract_start_date") }}
+
+      - name: new_contract_end_date
+        description: |
+          {{ doc("misclassification_assessments__new_contract_end_date") }}
+
+      - name: previous_contract_active_days
+        description: |
+          {{ doc("int_contract_movements__active_duration") }}
+
+      - name: new_contract_active_days
+        description: |
+          {{ doc("int_contract_movements__active_duration_next") }}
+
+      - name: previous_contract_mrr
+        description: |
+          {{ doc("int_contract_movements__avg_monthly_revenue") }}
+
+      - name: new_contract_mrr
+        description: |
+          {{ doc("int_contract_movements__avg_monthly_revenue_next") }}
+
+      - name: days_to_contract_change_from_assessment
+        description: |
+          {{ doc("misclassification_assessments__days_to_contract_change_from_assessment") }}
+
+      - name: is_contract_upgraded_within_90_days
+        description: |
+          {{ doc("misclassification_assessments__is_contract_upgraded_within_90_days") }}
