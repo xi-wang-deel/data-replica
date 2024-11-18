@@ -1162,6 +1162,8 @@ dimension_group: sla_starting_timer{
   }
 
   dimension_group: was_escalated_at{
+    label: "Escalated At"
+    group_label: "Escalations"
     type: time
     timeframes: [
       raw,

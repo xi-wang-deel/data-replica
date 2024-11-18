@@ -182,6 +182,21 @@ view: +fact_jira_issues {
     END ;;
   }
 
+  dimension: dynamic_timeframe_escalated_at {
+    type: string
+    label: "Dynamic Timeframe Escalated At"
+    group_label: "Escalations"
+    description: "Dynamic timeframe which uses a parameter to track the different date aggregations of the Escalation date"
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${was_escalated_at_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${was_escalated_at_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${was_escalated_at_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${was_escalated_at_quarter})
+    END ;;
+  }
+
+
 
 #}
 
