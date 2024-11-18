@@ -220,6 +220,10 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_accounts__is_high_potential_account") }}
 
+      - name: is_completed_on_time 
+        description: |
+          {{ doc("cs_onboarding__is_completed_on_time") }}
+
       - name: start_date
         description: |
           {{ doc("stg_gainsight_deel__success_plan__start_date") }}

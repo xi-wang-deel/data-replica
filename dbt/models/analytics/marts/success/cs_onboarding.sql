@@ -85,6 +85,66 @@ success_plan_enriched_by_contract as (
                 )
     group by all
 ),
+--------------------
+
+-- Entity specific CTEs
+
+dim_legal_entity as (
+    select *
+    from {{ ref('dim_legal_entity') }}
+),
+
+dim_gp_entities as (
+    select *
+    from {{ ref('dim_gp_entities') }}
+),
+
+success_plan_enriched_by_entity as (
+    select
+        spec.*,
+        case
+            when
+                lower(spec.success_plan_type) = 'core'
+                and spec.closed_date is not null
+                and spec.expected_first_payroll_start_date is not null
+                and spec.closed_date
+                <= dateadd(day, 7, spec.expected_first_payroll_start_date)
+                then true
+            when
+                lower(spec.success_plan_type) = 'peo'
+                and spec.expected_first_payroll_start_date is not null
+                and dle.first_peo_regular_cycle_start_date is not null
+                and month(spec.expected_first_payroll_start_date)
+                = month(dle.first_peo_regular_cycle_start_date)
+                then true
+            when
+                (
+                    lower(spec.success_plan_type) = 'gp'
+                    or lower(spec.success_plan_type) = 'embedded payroll'
+                )
+                and spec.expected_first_payroll_start_date is not null
+                and dge.first_regular_payroll_cycle_generated_at is not null
+                and dge.first_regular_payroll_cycle_completed_at is not null
+                and month(spec.expected_first_payroll_start_date)
+                = month(dge.first_regular_payroll_cycle_generated_at)
+                then true
+            else false
+        end as is_completed_on_time
+        -- Compares Initial Expected Go-live to Actual Go-live
+        -- For Payroll: Both should be in the same month 
+        -- For Core: Actual should be max 7 days after Initial Expected
+
+
+    from
+        success_plan_enriched_by_contract as spec
+        left join dim_legal_entity as dle
+            on
+                spec.entity_id = dle.legal_entity_id
+        left join dim_gp_entities as dge
+            on
+                spec.entity_id = dge.payroll_legal_entity_id
+),
+--------------------
 
 final as (
     select
@@ -152,6 +212,7 @@ final as (
         is_closed,
         is_onboarding_delayed,
         is_high_potential_account,
+        is_completed_on_time,
 
         -- Dates
         start_date,
@@ -169,7 +230,7 @@ final as (
         created_at,
         updated_at
 
-    from success_plan_enriched_by_contract
+    from success_plan_enriched_by_entity
 )
 
 select *
