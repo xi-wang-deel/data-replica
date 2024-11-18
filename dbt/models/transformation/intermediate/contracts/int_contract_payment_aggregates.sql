@@ -26,7 +26,34 @@ invoices as (
         created_at,
         paid_at,
         is_paid
-    from {{ ref('base_invoices') }}
+    from {{ ref('int_child_invoices') }}
+    union all
+    select
+        contract_id,
+        invoice_id,
+        is_parent_invoice,
+        created_at,
+        paid_at,
+        is_paid
+    from {{ ref('int_payment_statements') }}
+    union all
+    select
+        contract_id,
+        invoice_id,
+        is_parent_invoice,
+        created_at,
+        paid_at,
+        is_paid
+    from {{ ref('int_credit_notes') }}
+    union all
+    select
+        contract_id,
+        invoice_id,
+        is_parent_invoice,
+        created_at,
+        paid_at,
+        is_paid
+    from {{ ref('int_refund_statements') }}
 ),
 
 /*
@@ -95,8 +122,8 @@ payment_cycle_union_off_cycle as (
 eor_ic_cycles as (
     select
         *,
-        row_number() over (partition by contract_id, payment_cycle_start_at order by created_at desc) as contract_cycle_order_desc, --to exclude duplicated cycles
-        lead(due_at, 1) over (partition by contract_id order by payment_cycle_start_at) as next_payment_due_at
+        row_number() over (partition by contract_id, payment_cycle_start_at order by created_at desc, invoice_id desc, payment_cycle_id desc) as contract_cycle_order_desc, --to exclude duplicated cycles
+        lead(due_at, 1) over (partition by contract_id order by payment_cycle_start_at, payment_cycle_id, invoice_id) as next_payment_due_at
     from payment_cycle_union_off_cycle
 ),
 
@@ -107,11 +134,13 @@ eor_ic_cycles as (
 payroll_cycle as (
     select
         pej.contract_oid,
-        lead(csm.expected_pay_date, 1) over (partition by pej.contract_oid order by pej.cycle_start_date) as next_payment_due_at,
         pej.payroll_event_id,
         pej.cycle_start_date as payroll_cycle_start_date,
         pej.cycle_end_date as payroll_cycle_end_date,
-        pej.payroll_event_type = 'OFFCYCLE' as is_offcycle
+        pej.payroll_event_type = 'OFFCYCLE' as is_offcycle,
+        lead(csm.expected_pay_date, 1)
+            over (partition by pej.contract_oid order by pej.cycle_start_date, pej.cycle_end_date, pej.employment_payroll_event_id)
+            as next_payment_due_at
     from {{ ref('int_deel_employment_payroll_events_joined') }} as pej
         left join {{ ref('int_payroll_calendar_steps_mapped') }} as csm
             on pej.payroll_event_id = csm.payroll_event_id
@@ -179,7 +208,9 @@ hourly_report as (
         status,
         type,
         total_usd,
-        row_number() over (partition by contract_id order by created_at desc) as hourly_report_order_desc
+        row_number()
+            over (partition by contract_id order by created_at desc, reported_at desc, total_usd desc, hourly_report_id desc)
+            as hourly_report_order_desc
     from {{ ref('int_hourly_report') }}
     where deleted_at is null
 ),
