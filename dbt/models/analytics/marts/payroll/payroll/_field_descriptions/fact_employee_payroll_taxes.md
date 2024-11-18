@@ -60,3 +60,8 @@ Tax updated at timestamp
 {% docs fact_employee_payroll_taxes__unique_key %}
 Unique key/primary key of the table
 {% enddocs %}
+
+{% docs fact_employee_payroll_taxes__employee_id %}
+Employee ID
+{% enddocs %}
+

@@ -70,3 +70,7 @@ models:
       - name: tax_updated_at
         description: |
           {{ doc("fact_employee_payroll_taxes__tax_updated_at") }}
+
+      - name: employee_id
+        description: |
+          {{ doc("fact_employee_payroll_taxes__employee_id") }}
