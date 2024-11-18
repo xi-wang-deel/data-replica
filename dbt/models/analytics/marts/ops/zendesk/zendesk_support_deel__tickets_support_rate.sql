@@ -101,7 +101,7 @@ contractor_invoices_paid_at as (
         date_trunc('day', paid_at) as date,
         contract_id,
         count(*) as count_total_invoices_paid_at
-    from {{ ref('base_invoices') }}
+    from {{ ref('int_child_invoices') }}
     where
         is_paid = true
         and contractor_profile_id is not null
