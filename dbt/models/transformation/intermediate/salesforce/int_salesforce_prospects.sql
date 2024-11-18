@@ -109,7 +109,7 @@ lead_contact as (
         coalesce(contacts.last_activity_date, leads.last_activity_date) as last_activity_date,
         coalesce(contacts.marketing_engaged_date, leads.marketing_engaged_date) as marketing_engaged_date,
         coalesce(contacts.first_demo_occurred_date, leads.first_demo_occurred_date) as first_demo_occurred_date,
-        coalesce(contacts.sales_ready_date, leads.sales_ready_date) as sales_ready_date,
+        iff(leads.contact_id is not null, contacts.sales_ready_date, leads.sales_ready_date) as sales_ready_date,
         contact_opportunity.sales_qualified_date,
         contact_opportunity.opportunity_close_date,
         case
