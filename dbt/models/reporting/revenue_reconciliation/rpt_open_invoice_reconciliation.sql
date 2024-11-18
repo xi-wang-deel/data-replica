@@ -38,6 +38,16 @@ ns_aggregated as (
     group by all
 ),
 
+parent_invoice as ( -- Deduplicate invoices with double tms payments, not used in this exercise.
+    select distinct
+        transaction_created_at,
+        fintech_invoice_payment_status,
+        deel_organization_type,
+        invoice_id
+
+    from {{ ref('fintech__margin_payin') }}
+),
+
 platform_invoice as (
     select
         i.invoice_id,
@@ -60,9 +70,11 @@ platform_invoice as (
         date_trunc('day', pi.transaction_created_at::timestamp)::date as platform_parent_invoice_transaction_created_date
 
     from {{ ref('fintech_child_invoices') }} as i
-        left join {{ ref('fintech__margin_payin') }} as pi
+        left join parent_invoice as pi
             on i.parent_invoice_id = pi.invoice_id
-    where i.status in ('pending', 'paid')
+    where
+        i.status in ('pending', 'paid')
+        and i.type not in ('GP_FUNDING_STATEMENT')
 ),
 
 platform_aggregated as (
