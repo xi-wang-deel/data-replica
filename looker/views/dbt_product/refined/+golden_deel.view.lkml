@@ -32,6 +32,7 @@ view: +golden_deel {
       legal_company_name_clean,
       csm,
       organizations.csm_email,
+      is_deel_hr_adopted,
       is_golden_organization,
       total_points,
       product_points,
