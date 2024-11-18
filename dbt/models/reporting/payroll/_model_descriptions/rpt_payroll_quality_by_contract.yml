@@ -380,6 +380,14 @@ models:
         description: |
           {{ doc("rpt_payroll_quality_by_contract__has_support_ticket_closed_after_publish") }}
 
+      - name: count_liabilities_content_changed
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__count_liabilities_content_changed") }}
+
+      - name: liability_content_changed_2plus
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__liability_content_changed_2plus") }}
+
 
       
 

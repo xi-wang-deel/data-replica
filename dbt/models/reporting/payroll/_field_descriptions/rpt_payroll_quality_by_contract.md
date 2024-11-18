@@ -398,3 +398,10 @@ TRUE if the cycle has more than two g2n version regenerated
 TRUE if the employee in cycle has a Zendesk support ticket closed after payslip is already published
 {% enddocs %}
 
+{% docs rpt_payroll_quality_by_contract__count_liabilities_content_changed %}
+Count the number of liability reports with content changes compared to the previous report.
+{% enddocs %}
+
+{% docs rpt_payroll_quality_by_contract__liability_content_changed_2plus %}
+TRUE if the count of liabilities reports with content changes is more than 2
+{% enddocs %}

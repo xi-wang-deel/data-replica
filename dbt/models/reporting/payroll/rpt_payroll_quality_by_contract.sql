@@ -30,6 +30,49 @@ liability_report as (
     group by l.payroll_event_id
 ),
 
+liability_items as (
+    select
+        deel_liability_report_item_id,
+        deel_liability_report_id,
+        third_party_id,
+        payroll_event_id,
+        payroll_package_id,
+        payroll_event_version,
+        third_party_name,
+        third_party_payer,
+        lag(third_party_payer) over (partition by third_party_id order by payroll_event_version asc) as pre_payer,
+        reference1,
+        lag(reference1) over (partition by third_party_id order by payroll_event_version asc) as pre_reference1,
+        amount,
+        lag(amount) over (partition by third_party_id order by payroll_event_version asc) as pre_amount
+
+    from {{ ref('fact_deel_liability_report_items') }}
+),
+
+compare_report as (
+    select
+        *,
+        coalesce(third_party_payer = pre_payer, false) as no_change_payer,
+        coalesce(reference1 = pre_reference1, false) as no_change_reference,
+        coalesce(amount = pre_amount, false) as no_change_amount,
+        coalesce(
+            third_party_payer = pre_payer
+            and reference1 = pre_reference1
+            and amount = pre_amount, false
+        ) as no_change_item
+
+    from liability_items
+),
+
+count_reports_content_changed as (
+    select
+        payroll_event_id,
+        count(distinct deel_liability_report_id) as count_liabilities_content_changed
+
+    from compare_report
+    where no_change_item = false
+    group by payroll_event_id
+),
 
 -- Payroll Rejection Metrics 
 payroll_rejected_events as (
@@ -203,6 +246,8 @@ quality_join as (
         gc.count_g2n_after_payroll_published,
         lr.count_liability,
         lr.count_liability_packages,
+        rcc.count_liabilities_content_changed,
+        coalesce(rcc.count_liabilities_content_changed > 2, false) as liability_content_changed_2plus,
         coalesce(lr.count_liability = 1, false) as has_single_liability_uploaded,
         r.count_rejection,
         r.count_rejected_by_client,
@@ -238,6 +283,9 @@ quality_join as (
             on
                 pp.payroll_event_id = cc.payroll_event_id
                 and pp.contract_oid = cc.contract_oid
+        left join count_reports_content_changed as rcc
+            on
+                pp.payroll_event_id = rcc.payroll_event_id
 ),
 
 quality_cat as (
@@ -276,7 +324,7 @@ quality_cat as (
             when
                 has_payslip_deleted = true
                 or has_customer_contact = true
-                or g2n_regen_over_2 = true
+                or liability_content_changed_2plus = true
                 then 'bad'
             when
                 has_single_g2n_uploaded = true
@@ -294,7 +342,7 @@ quality_cat as (
                 was_payment_ontime = false
                 or has_payslip_deleted = true
                 or has_customer_contact = true
-                or g2n_regen_over_2 = true
+                or liability_content_changed_2plus = true
                 then 'bad'
             when
                 has_payslip_published_ontime = true
@@ -383,6 +431,7 @@ final as (
         count_g2n,
         count_liability,
         count_liability_packages,
+        count_liabilities_content_changed,
         count_deleted_g2n,
         count_g2n_after_payroll_published,
         count_rejection,
@@ -414,6 +463,7 @@ final as (
         has_single_g2n_uploaded,
         g2n_regen_over_2,
         has_single_liability_uploaded,
+        liability_content_changed_2plus,
         was_rejected_by_client,
         was_payroll_reverted,
         was_payment_ontime,
