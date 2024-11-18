@@ -170,6 +170,20 @@ view: zendesk_support_deel__events_history {
     description: "Readable value of the event update; this is either the name of the new assignee or the new status of the ticket, depending on the category of the event."
   }
 
+  dimension: event_starting_value_raw {
+    group_label: "{% assign words = _view._name | split: '_' %} {{ words[-1] | capitalize }} Start"
+    label: "{% assign words = _view._name | split: '_' %} {{ words[-1] | capitalize }} Raw Starting Value"
+    type: string
+    sql: ${TABLE}.event_starting_value_raw ;;
+    description: "Raw value of the event update; for ticket movements this is the original ticket. For other events, it is the ID of the assignee/group or the uncleaned status."
+    link: {
+      url: "{% if event_category._value == 'escalation' %}
+      https://letsdeel.zendesk.com/agent/tickets/{{ event_starting_value_raw._value }}
+      {% endif %}"
+      label: "View Ticket"
+    }
+  }
+
   dimension: event_ending_name {
     group_label: "{% assign words = _view._name | split: '_' %} {{ words[-1] | capitalize }} End"
     type: string
@@ -183,6 +197,26 @@ view: zendesk_support_deel__events_history {
     type: string
     sql: ${TABLE}.event_ending_value_name ;;
     description: "Readable value of the following event's update; this is either the name of the following assignee or the following status of the ticket, depending on the category of the event."
+  }
+
+  dimension: event_ending_value_raw {
+    # hidden: yes
+    group_label: "{% assign words = _view._name | split: '_' %} {{ words[-1] | capitalize }} End"
+    label: "{% assign words = _view._name | split: '_' %} {{ words[-1] | capitalize }} Raw Ending Value"
+    type: string
+    sql: ${TABLE}.event_ending_value_raw ;;
+    description: "Raw value of the event update; for ticket movements this is the moved to ticket. For other events, it is the ID of the assignee/group or the uncleaned status."
+    link: {
+      url:
+        "{% if event_category._value == 'escalation' %}
+          {% if event_ending_value_raw._value contains '-' %}
+            https://letsdeel.atlassian.net/browse/{{ event_ending_value_raw._value }}
+          {% else %}
+            https://letsdeel.zendesk.com/agent/tickets/{{ event_ending_value_raw._value }}
+          {% endif %}
+        {% endif %}"
+      label: "View Ticket"
+    }
   }
 
   dimension: author_name {

@@ -190,7 +190,7 @@ movement_events as (
                 movement.root_ticket_id = field_history.ticket_id
                 and movement.moved_at > field_history.field_updated_at
 
-    qualify row_number() over (partition by field_history.ticket_id order by field_history.field_updated_at desc) = 1
+    qualify row_number() over (partition by movement.unique_key order by field_history.field_updated_at desc) = 1
 ),
 
 merged_events as (
@@ -232,7 +232,7 @@ ranked_activity as (
 final as (
     select
         {{ dbt_utils.generate_surrogate_key(
-            ['ranked_activity.ticket_id', 'ranked_activity.event_category', 'ranked_activity.event_started_at', 'ranked_activity.event_starting_name']) }}
+            ['ranked_activity.ticket_id', 'ranked_activity.event_category', 'ranked_activity.event_started_at', 'ranked_activity.event_starting_name', 'ranked_activity.event_ending_value_raw']) }}
             as event_history_unique_id,
         ranked_activity.tickets_field_history_unique_id,
         ranked_activity.ticket_id,
