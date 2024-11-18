@@ -1,11 +1,11 @@
 from datetime import datetime, timedelta
 import os
 from airflow import DAG
-from airflow.operators.bash import BashOperator
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 from dag_owners.owners import get_owner
 from deel_custom_packages.utils.snowflake_utils import execute_query
 from deel_custom_packages.operators.stripe import StripeOperator
+from deel_custom_packages.operators.bash import CustomBashOperator
 from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
 from deel_custom_packages.utils.airflow_utils import is_prod
@@ -40,7 +40,7 @@ dag = DAG(
     catchup=False,
 )
 
-dbt_build = BashOperator(
+dbt_build = CustomBashOperator(
     dag=dag,
     task_id="dbt_build",
     bash_command=f"dbt --use-experimental-parser build -s tag:stripe_api {DBT_CONFIG}",

@@ -10,7 +10,6 @@ from datetime import datetime, timedelta, timezone
 from airflow import DAG, AirflowException
 from airflow.models import Variable
 from airflow.exceptions import AirflowSkipException
-from airflow.operators.bash import BashOperator
 from airflow.operators.python import BranchPythonOperator, PythonOperator
 from airflow.utils.email import send_email
 from dag_owners.owners import get_owner
@@ -19,6 +18,7 @@ from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.utils.aws_utils import S3Interface, Secrets
 from deel_custom_packages.utils.snowflake_utils import snowflake_connection
+from deel_custom_packages.operators.bash import CustomBashOperator
 
 # Note: Frequency can be 'daily', 'weekly' (on monday), one integer,
 # or a list of not more than 2 integers (last day of the month == -1)
@@ -346,7 +346,7 @@ with DAG(
             ssh.close()
         return
 
-    dbt_build = BashOperator(
+    dbt_build = CustomBashOperator(
         dag=dag,
         task_id="dbt_build",
         bash_command=f"dbt --use-experimental-parser build -s tag:health_care {DBT_CONFIG}",

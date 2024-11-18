@@ -8,12 +8,12 @@ from airflow import DAG
 from airflow.models import Variable
 from airflow.models.dag import DagContext
 from airflow.utils.task_group import TaskGroup
-from airflow.operators.bash import BashOperator
 from airflow.models.taskmixin import TaskMixin
 from airflow.models.baseoperator import BaseOperator
 from deel_custom_packages.utils.airflow_utils import log
 from deel_custom_packages.utils.dbt_log_parser import DBTLogParser
 from deel_custom_packages.utils.aws_utils import S3Interface, download_file_from_s3
+from deel_custom_packages.operators.bash import CustomBashOperator
 
 
 DBT_HOME = Variable.get("dbt_home", None)
@@ -147,11 +147,11 @@ class DbtTaskGenerator(TaskMixin):
 
         return
 
-    def _make_dbt_task(self, node: str, dbt_cmd: str) -> BashOperator:
+    def _make_dbt_task(self, node: str, dbt_cmd: str) -> CustomBashOperator:
         """Returns an Airflow operator build an individual object"""
         obj_name = node.split(".")[-1]
 
-        return BashOperator(
+        return CustomBashOperator(
             task_id=node.replace(".snowflake", ""),
             bash_command=f"dbt --use-experimental-parser --no-write-json {dbt_cmd} {obj_name} {DBT_CONFIG}",
             dag=self.dag,

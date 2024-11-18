@@ -3,7 +3,6 @@ from datetime import datetime, timedelta
 from airflow import DAG
 import logging
 from airflow.utils.task_group import TaskGroup
-from airflow.operators.bash import BashOperator
 from airflow.operators.dummy import DummyOperator
 from airflow.operators.python import PythonOperator
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
@@ -11,6 +10,7 @@ from dag_owners.owners import get_owner
 from deel_custom_packages.operators.fivetran import CustomFivetranOperator
 
 from deel_custom_packages.operators.zendesk_utils import ZendeskApiOperator
+from deel_custom_packages.operators.bash import CustomBashOperator
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG, download_latest_manifest
@@ -146,7 +146,7 @@ stage_metric_events = SnowflakeOperator(
 
 tags = " tag:".join(["zendesk_support", "zendesk_api_audits", "zendesk_api_links"])
 
-dbt_build = BashOperator(
+dbt_build = CustomBashOperator(
     dag=dag,
     execution_timeout=timedelta(minutes=60),
     task_id="dbt_build",
@@ -154,7 +154,7 @@ dbt_build = BashOperator(
     on_failure_callback=slack.send_dbt_failure_alert,
 )
 
-dbt_build_metrics = BashOperator(
+dbt_build_metrics = CustomBashOperator(
     dag=dag,
     execution_timeout=timedelta(minutes=60),
     task_group=zd_metric_events_group,

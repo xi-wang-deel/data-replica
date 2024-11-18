@@ -2,13 +2,13 @@ import datetime
 from airflow import DAG
 from datetime import timedelta
 from deel_custom_packages.operators.fivetran import CustomFivetranOperator
-from airflow.operators.bash import BashOperator
 from airflow.operators.dummy import DummyOperator
 from airflow.operators.python import PythonOperator
 from dag_owners.owners import get_owner
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG, download_latest_manifest
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.utils.slack_utils import slack
+from deel_custom_packages.operators.bash import CustomBashOperator
 
 default_args = {
     "owner": get_owner("deelhr_engage_onboarding"),
@@ -53,7 +53,7 @@ download_manifest = PythonOperator(
     python_callable=download_latest_manifest,
 )
 
-dbt_build_legalpad_product = BashOperator(
+dbt_build_legalpad_product = CustomBashOperator(
     dag=dag,
     task_id="dbt_build_legalpad_product",
     bash_command=f"dbt --use-experimental-parser --no-write-json build -s tag:legalpad_product {DBT_CONFIG}",
@@ -69,7 +69,7 @@ for source, conn_id in fivetran_ids.items():
         deferrable=False,
         on_failure_callback=slack.send_task_failure_alert,
     )
-    dbt_build = BashOperator(
+    dbt_build = CustomBashOperator(
         dag=dag,
         task_id=f"{source}_dbt_build",
         execution_timeout=timedelta(minutes=90),

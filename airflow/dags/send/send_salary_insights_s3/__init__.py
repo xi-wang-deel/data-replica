@@ -1,9 +1,9 @@
 from datetime import datetime, timezone
 from airflow.decorators import dag, task
-from airflow.operators.bash import BashOperator
 from dag_owners.owners import get_owner
 from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.os_utils import get_current_folder_name
+from deel_custom_packages.operators.bash import CustomBashOperator
 from send.send_salary_insights_s3.utils.salary_insights_utils import (
     CONFIG,
     STAGE,
@@ -28,7 +28,7 @@ default_args = {
 )
 def main():
 
-    build_dbt = BashOperator(
+    build_dbt = CustomBashOperator(
         task_id="build_dbt",
         bash_command="dbt build -s tag:s3_unload_salary_insights",
         on_failure_callback=slack.send_dbt_failure_alert,

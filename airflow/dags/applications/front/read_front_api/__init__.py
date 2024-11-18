@@ -2,10 +2,10 @@ from datetime import datetime, timedelta
 from airflow import DAG
 import pendulum
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
-from airflow.operators.bash import BashOperator
 from dag_owners.owners import get_owner
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.operators.front import FrontApiOperator
+from deel_custom_packages.operators.bash import CustomBashOperator
 from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
 from airflow.utils.task_group import TaskGroup
@@ -160,7 +160,7 @@ create_schema = SnowflakeOperator(
     snowflake_conn_id="snowflake_load_conn",
 )
 
-transform = BashOperator(
+transform = CustomBashOperator(
     dag=dag,
     task_id="dbt_build",
     bash_command=f"dbt --use-experimental-parser build -s tag:api_front {DBT_CONFIG}",
