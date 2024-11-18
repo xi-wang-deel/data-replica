@@ -173,6 +173,26 @@ explore: rpt_open_invoice_reconciliation {
     relationship: many_to_one
     sql_on: ${rpt_open_invoice_reconciliation.contract_id} = ${dim_contracts.contract_id} ;;
   }
+  join: fact_invoices {
+    from: fact_invoices
+    view_label: "02. Invoices"
+    type: left_outer
+    relationship: many_to_one
+    fields: [
+      fact_invoices.invoice_id,
+      fact_invoices.organization_id,
+      fact_invoices.currency,
+      fact_invoices.type
+    ]
+    sql_on: ${fact_invoices.invoice_id} = ${rpt_open_invoice_reconciliation.platform_invoice_id} ;;
+  }
+  join: organization {
+    from: dim_organization
+    view_label: "03. Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_invoices.organization_id} = ${organization.id} ;;
+  }
 }
 
 # VALUE FORMATS

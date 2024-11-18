@@ -109,7 +109,7 @@ view: +rpt_open_invoice_reconciliation {
                 and ${deel_organization_type} = 'deel_external'
                 and ${platform_invoice_issued_date} < {% parameter date_reference_parameter %}
                 and ${platform_parent_invoice_transaction_created_date} >= {% parameter date_reference_parameter %}
-          then 'case 3: child paid & parent paid after date - deel_external'
+          then 'case 3: child issued before date & parent paid after date - deel_external'
         else null end
         ;;
   }
