@@ -296,9 +296,11 @@ final as ( -- join all aggregations together and use date spine to represent all
         coalesce(ocpmm.has_active_deel_integration, false) as has_active_deel_integration,
         coalesce(ocpmm.has_active_partner_integration, false) as has_active_partner_integration,
         coalesce(ocpmm.has_active_api_usage, false) as has_active_api_usage,
+        coalesce(ocpmm.has_active_ai_usage, false) as has_active_ai_usage,
         ocpmm.count_active_deel_integrations,
         ocpmm.count_active_partner_integrations,
         ocpmm.count_api_requests,
+        ocpmm.api_gmv_usd,
         ocpmm.count_webhook_subs
 
     from active_org_date_spine as acods

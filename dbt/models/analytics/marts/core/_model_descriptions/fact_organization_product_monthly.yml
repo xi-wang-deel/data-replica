@@ -337,6 +337,10 @@ models:
         description: |
           {{ doc("fact_connectivity_org_monthly_activity__has_active_partner_integration") }}
 
+      - name: has_active_ai_usage
+        description: |
+          {{ doc("int_organization_deel_ai_monthly__has_active_ai_usage") }}
+
       - name: count_active_deel_integrations
         description: |
           {{ doc("int_connectivity_metrics_monthly__count_active_deel_integrations") }}
@@ -348,6 +352,10 @@ models:
       - name: count_api_requests
         description: |
           {{ doc("int_connectivity_metrics_monthly__count_api_requests") }}
+
+      - name: api_gmv_usd
+        description: |
+          {{ doc("fact_api_gmv__gmv_amount_usd") }}
 
       - name: count_webhook_subs
         description: |
