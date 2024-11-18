@@ -25,7 +25,9 @@ with payment_request_parts as (
         initiated_at,
         is_debit_confirmed,
         debit_confirmation_data['treasuryId'] as treasury_id,
-        debit_confirmation_data['debitConfirmedAt'] as debit_confirmed_at
+        debit_confirmation_data['debitConfirmedAt'] as debit_confirmed_at,
+        debtor_details,
+        debtor_details['provider'] as debtor_provider
     from {{ ref('stg_deel_payments_admin__payment_request_parts') }}
     -- This filter insures that we only have the most up-to-date row / payment_request_id
     qualify row_number() over (partition by payment_request_id order by updated_at desc) = 1
@@ -113,7 +115,7 @@ select
     prs.initiated_via,
     prs.beneficiary_bank_name,
     prs.beneficiary_account_number,
-    prs.debtor_provider,
+    coalesce(prs.debtor_provider, prp.debtor_provider) as debtor_provider,
     prs.payment_reference,
     prs.currency,
     prs.payout_type,
@@ -164,7 +166,7 @@ select
     prs.psp_response_payload,
     prs.payment_request_payload,
     prs.beneficiary_details,
-    prs.debtor_details
+    coalesce(prs.debtor_details, prp.debtor_details) as debtor_details
 from {{ ref('base_deel_payments_admin__payment_requests') }} as prs
     left join payment_request_parts as prp
         on prs.request_id = prp.payment_request_id
