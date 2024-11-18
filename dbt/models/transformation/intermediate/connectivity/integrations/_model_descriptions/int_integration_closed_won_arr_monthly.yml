@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: int_integration_closed_won_arr_monthly
+    config:
+      group: connectivity
+    description: |
+      This table computes attributions for closed won ARR for each integration
+      activited by an organization. We take closed won ARR for the organization
+      every month. Then if any integrations are activated by that organization
+      in the same or subsequent month as they are onboarded then we attribute
+      a share of the won ARR to that organization.
+
+      This allows us to estimate the amount of ARR unblocked by the existance
+      of that integration.
+
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__pk") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: integration_id
+        description: |
+          {{ doc("stg_deel_integrations__integrations__integration_uuid") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}
+
+      - name: activity_month
+        description: |
+          {{ doc("common_fields__activity_month") }}
+
+      - name: enabled_closed_won_arr
+        description: |
+          {{ doc("int_integration_closed_won_arr_monthly__enabled_closed_won_arr") }}
+

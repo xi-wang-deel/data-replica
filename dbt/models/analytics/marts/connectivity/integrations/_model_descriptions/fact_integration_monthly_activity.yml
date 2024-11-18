@@ -25,6 +25,10 @@ models:
         description: |
           {{ doc("deel_public_organization__id") }}
 
+      - name: company_size_segment
+        description: |
+          {{ doc("int_organization_salesforce__company_size_segment") }}
+
       - name: integration_name
         description: |
           {{ doc("stg_deel_integrations__integration_schemas__integration_name") }}
@@ -64,3 +68,8 @@ models:
       - name: deleted_month
         description: |
           {{ doc("int_integration_sync_activities__deleted_month") }}
+
+      - name: enabled_closed_won_arr
+        description: |
+          {{ doc("int_integration_closed_won_arr_monthly__enabled_closed_won_arr") }}
+
