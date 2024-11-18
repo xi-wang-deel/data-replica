@@ -681,6 +681,13 @@ view: rpt_payroll_quality_by_contract {
     description: "This describe the payroll accuracy of the cycle which is a part of v2 payroll quality by contract"
   }
 
+  dimension: liability_content_changed_2plus {
+    type: yesno
+    sql: ${TABLE}.liability_content_changed_2plus ;;
+    description: "TRUE if the count of liabilities reports with content changes is more than 2"
+  }
+
+
   measure: count_payroll_cycles_drilldown {
     type: count_distinct
     sql: ${TABLE}.payroll_event_id ;;
@@ -730,7 +737,16 @@ view: rpt_payroll_quality_by_contract {
     drill_fields: [cycle_details*]
   }
 
-  measure: count_payroll_cycles_sibmitted_later_than_2_days {
+  measure: count_payroll_cycles_liability_content_changed_2plus {
+    type: count_distinct
+    group_label: "Bad Cycles"
+    sql: ${TABLE}.payroll_event_id ;;
+    description: "Count distinct payroll cycles with liability report contents changed more than 2 times"
+    filters: [ liability_content_changed_2plus: "yes"]
+    drill_fields: [cycle_details*]
+  }
+
+  measure: count_payroll_cycles_submitted_later_than_2_days {
     type: count_distinct
     group_label: "Satisfactory Cycles"
     sql: ${TABLE}.payroll_event_id ;;

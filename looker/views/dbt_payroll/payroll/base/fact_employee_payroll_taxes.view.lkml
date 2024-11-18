@@ -85,6 +85,12 @@ view: fact_employee_payroll_taxes {
     description: "Name of the employee associated with the tax"
   }
 
+  dimension: employee_id {
+    type: string
+    sql: ${TABLE}.employee_id ;;
+    description: "Employee ID of the employee who associate with the tax"
+  }
+
   dimension: tax_name {
     type: string
     sql: ${TABLE}.tax_name ;;
