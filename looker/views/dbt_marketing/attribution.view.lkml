@@ -542,6 +542,12 @@ view: attribution {
     sql: ${TABLE}."PROSPECT_OWNER_ID" ;;
   }
 
+  dimension: opportunity_owner_id {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_OWNER_ID" ;;
+  }
+
     dimension: heap_id {
       group_label: "IDs"
       type: string
