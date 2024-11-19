@@ -53,7 +53,7 @@ def main():
 
         return comparison_results
 
-    @task(trigger_rule=TriggerRule.NONE_FAILED)
+    @task(trigger_rule=TriggerRule.ALL_DONE)
     def set_s3_manifest_version_id(comparison_results, **context):
         Variable.set(
             "s3_manifest_version_id", comparison_results["s3_manifest_version_id"]
