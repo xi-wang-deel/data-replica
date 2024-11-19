@@ -5,7 +5,7 @@ from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.airflow_utils import is_prod, log
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.utils.snowflake_utils import SnowflakeLoader
-from applications.read_cal_com.utils.cal_com_api import CalComAPI, API_KEY
+from applications.read_cal_com.utils.cal_com_api import CalComAPI
 
 
 CONFIG = {"bookings": "RAW.API.CAL_BOOKINGS"}
@@ -30,14 +30,11 @@ def main():
     @task
     def extract_bookings_data():
         """Extracts booking data and stages in snowflake"""
-        from airflow.utils.log.secrets_masker import mask_secret
-
-        mask_secret(API_KEY)
         cal_api = CalComAPI(tasks=10, endpoint="bookings")
         log.info(
             f"Extracting data from endpoint {cal_api.endpoint} using {cal_api.tasks} threads."
         )
-        filepath = cal_api.extract()
+        filepath = cal_api.extract_booking_data()
         #  TODO: Stage data on S3 First once we can make the process incremental.
         #  For, now stage data straight into Snowflake
         full_table_name = DB_PREFIX + CONFIG["bookings"]

@@ -13,6 +13,8 @@ from typing import List, Dict, Any
 
 API_KEY = Secrets.get_secret("CAL_COM_API_KEY")
 BASE_URL = "https://api.cal.com/v1/"
+REQUEST_COUNT = 0
+START_TIME = time.time()
 
 
 def async_retry(retries=3, delay=3):
@@ -52,7 +54,6 @@ class CalComAPI:
 
     def __init__(
         self,
-        take: int = 250,
         endpoint: str = "bookings",
         tasks: int = 10,
         local_file_path: str = "/tmp",
@@ -67,45 +68,87 @@ class CalComAPI:
             local_file_path (str): Directory path to save fetched data. Default is "/tmp".
         """
         self.url = urljoin(BASE_URL, endpoint)
-        self.take = take
         self.endpoint = endpoint
         self.tasks = tasks
         self.local_file_path = local_file_path
 
     @staticmethod
-    def append_page_to_response(response_json, page):
-        return [
-            {**row, "page": page}
-            for row in response_json.get("bookings")
-            if response_json.get("bookings")
-        ]
+    def resolve_nested_key(data: Dict[str, Any], key_path: str, delimiter: str = ".") -> Any:
+        """
+        Resolves a nested key in a dictionary using a key path string.
+
+        Args:
+            data (Dict[str, Any]): The dictionary to resolve the key path in.
+            key_path (str): The key path, e.g., "bookings.data".
+            delimiter (str): The delimiter separating keys in the key path. Default is ".".
+
+        Returns:
+            Any: The value at the specified key path, or None if the path does not exist.
+        """
+        keys = key_path.split(delimiter)
+        for key in keys:
+            if isinstance(data, dict) and key in data:
+                data = data[key]
+            else:
+                return None
+        return data
+
+    def append_params_to_response(self, response_json: dict, params: dict, append_params: list, key_path: str):
+        data = self.resolve_nested_key(data=response_json, key_path=key_path)
+        append_data = {param: params[param] for param in append_params}
+
+        return [{**row, **append_data} for row in data if data]
 
     @async_retry(retries=3)
     async def fetch_page(
-        self, session: aiohttp.ClientSession, page: int
+        self, session: aiohttp.ClientSession, params: dict, params_to_append: list, key_path: str
     ) -> List[Dict[str, Any]]:
         """
-        Fetches a single page of data from the CalCom API.
+        Fetches a single page of data from the API with rate limiting.
 
         Args:
             session (aiohttp.ClientSession): The HTTP session to use for making requests.
-            page (int): The page number to fetch.
+            params (dict): Query parameters for the request.
+            params_to_append (list): Extra parameters to append to the response.
+            key_path (str): Key path for response manipulation.
 
         Returns:
-            List[Dict[str, Any]]: A list of booking records for the specified page.
-        """
-        log.info(f"fetching page: {page}")
-        params = {"apiKey": API_KEY, "take": self.take, "page": page, "expand": "team"}
+            List[Dict[str, Any]]: A list of records from the API.
+    """
+        global REQUEST_COUNT, START_TIME
+        threshold = 490
+        period = 60
+        elapsed_time = time.time() - START_TIME
+
+        if elapsed_time > period:
+            START_TIME = time.time()
+            REQUEST_COUNT = 0
+            log.info("Rate limit window reset.")
+
+        if REQUEST_COUNT >= threshold:
+            sleep_time = period - elapsed_time
+            log.warning(
+                f"Rate limit threshold reached ({REQUEST_COUNT} requests). "
+                f"Sleeping for {sleep_time:.2f} seconds."
+            )
+            await asyncio.sleep(max(0, sleep_time))
+            START_TIME = time.time()
+            REQUEST_COUNT = 0
+
+        # Increment the request count
+        REQUEST_COUNT += 1
+        log.info(f"fetching data from url {self.url} with params {params}")
+        params["apiKey"] = API_KEY
         async with session.get(
             self.url, params=params, raise_for_status=True
         ) as response:
             response.raise_for_status()
             res_json = await response.json()
-            res_json = self.append_page_to_response(res_json, page)
-            log.info(f"Page {page} fetched: {len(res_json)} records.")
+            res_json = self.append_params_to_response(res_json, params, params_to_append, key_path)
+            log.info(f"Page fetched: {len(res_json)} records.")
             return res_json
 
-    async def fetch_all_data(self) -> List[Dict[str, Any]]:
+    async def fetch_booking_data(self) -> List[Dict[str, Any]]:
         """
         Fetches all pages of data from the CalCom API.
 
@@ -116,14 +159,22 @@ class CalComAPI:
             page = 1
             all_data = []
             loop = True
+            params = {"take": 250, "expand": "team"}
             while loop:
                 # Creating a batch of tasks to fetch pages in parallel
-                tasks = [self.fetch_page(session, page + i) for i in range(self.tasks)]
+                tasks = [
+                    self.fetch_page(
+                        session=session,
+                        params={**params, "page": page + i},
+                        params_to_append=["page"],
+                        key_path="bookings",
+                    )
+                    for i in range(self.tasks)]
                 responses = await asyncio.gather(*tasks)
                 # Process the responses and check for termination condition
                 batch_data = []
                 for data in responses:
-                    if len(data) < self.take:
+                    if len(data) < params["take"]:
                         loop = False
                     if data:  # exclude empty pages if any.
                         batch_data.extend(data)
@@ -149,7 +200,7 @@ class CalComAPI:
         log.info(f"File written to: {self.local_file_path}")
         return filepath
 
-    def extract(self) -> str:
+    def extract_booking_data(self) -> str:
         """
         Orchestrates the process of fetching data and writing it to a file.
 
@@ -157,11 +208,11 @@ class CalComAPI:
             str: The file path where the data was saved.
         """
         log.info("Extracting Data....")
-        data = asyncio.run(self.fetch_all_data())
+        data = asyncio.run(self.fetch_booking_data())
         file_path = self.write_to_file(data)
         log.info(f"Fetched {len(data)} records.")
         return file_path
 
 
 if __name__ == "__main__":
-    cal = CalComAPI(tasks=5).extract()
+    cal = CalComAPI(tasks=5).extract_booking_data()
