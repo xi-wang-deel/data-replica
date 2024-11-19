@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: braze_organizations_misc
+    config:
+      group: revenue
+    description: |
+    
+      This model assembles datapoints from various areas in Deel's production database to enable us to send to Braze for customized communications
+
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("braze_organizations_misc__organization_id") }}
+        data_tests:
+          - unique
+          - not_null
