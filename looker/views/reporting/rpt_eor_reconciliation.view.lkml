@@ -31,7 +31,7 @@ view: rpt_eor_reconciliation {
   }
 
   dimension: contract_id {
-    type: number
+    type: string
     sql: ${TABLE}.contract_id ;;
     description: "Contract identification"
   }
@@ -43,7 +43,7 @@ view: rpt_eor_reconciliation {
   }
 
   dimension: payroll_legal_entity_id {
-    type: number
+    type: string
     sql: ${TABLE}.payroll_legal_entity_id ;;
     description: "Legal entity identification"
   }
@@ -91,7 +91,7 @@ view: rpt_eor_reconciliation {
   }
 
   dimension: invoice_id {
-    type: number
+    type: string
     sql: ${TABLE}.invoice_id ;;
     description: "Invoice identification"
   }
