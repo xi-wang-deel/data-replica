@@ -4,11 +4,12 @@ from airflow.models import Variable
 from airflow.decorators import dag, task
 from dag_owners.owners import get_owner
 from deel_custom_packages.utils.slack_utils import slack
+from deel_custom_packages.operators.bash import CustomBashOperator
+from airflow.utils.trigger_rule import TriggerRule
 from deel_custom_packages.utils.os_utils import (
     get_current_folder_name,
 )
 from dbt_dags.dbt_dev_dbs_refresh.utils import (
-    run_dbt,
     run_comparison,
     set_environment_variables,
 )
@@ -19,6 +20,8 @@ log = logging.getLogger("airflow.task")
 default_args = {
     "owner": get_owner("data_platform"),
 }
+
+dbt_actions = ["run", "seed", "snapshot"]
 
 
 @dag(
@@ -34,42 +37,62 @@ default_args = {
 def main():
 
     @task
+    def start():
+        log.info("Starting DAG execution.")
+
+    @task
+    def end():
+        log.info("Finishing DAG execution.")
+
+    @task
     def get_changed_nodes_on_prod():
         """
         Compares manifest states on prod.
         """
-        return run_comparison()
+        comparison_results = run_comparison() or {}
 
-    @task
-    def refresh_changed_nodes_on_dev(comparison_results):
-        """
-        Executes dbt run, seed and snapshot on the nodes that were changed on prod.
-        This is used to refresh the models on the development environment after a deployment.
-        """
-        dbt_actions = ["run", "seed", "snapshot"]
-        set_environment_variables()
-        for action in dbt_actions:
-            try:
-                if not comparison_results[action]:
-                    log.info(f"dbt {action} skipped.")
-                    continue
-                dbt_command = [
-                    action,
-                    "--select",
-                    " ".join(comparison_results[action]),
-                    "--target",
-                    "dev_refresh",
-                ]
-                log.info(f"Running: dbt {' '.join(dbt_command)} ...")
-                run_dbt(dbt_command)
-            except Exception as e:
-                log.error(f"Error running dbt: {e}")
-                continue
+        return comparison_results
+
+    @task(trigger_rule=TriggerRule.NONE_FAILED)
+    def set_s3_manifest_version_id(comparison_results, **context):
         Variable.set(
             "s3_manifest_version_id", comparison_results["s3_manifest_version_id"]
         )
 
-    refresh_changed_nodes_on_dev(get_changed_nodes_on_prod())
+    start_task = start()
+    comparison_results_task = get_changed_nodes_on_prod()
+    set_s3_manifest_task = set_s3_manifest_version_id(comparison_results_task)
+
+    start_task >> comparison_results_task
+
+    for action in dbt_actions:
+
+        @task.branch(task_id=f"run_{action}")
+        def run_action(action, comparison_results, **context):
+            if not comparison_results[action]:
+                return f"skip_dbt_{action}"
+
+            return f"dbt_{action}"
+
+        @task(task_id=f"skip_dbt_{action}")
+        def skip_dbt():
+            log.info(f"Skipping dbt {action}.")
+
+        @task(task_id=f"dbt_{action}")
+        def run_dbt(action, comparison_results, **context):
+            set_environment_variables()
+
+            dbt_flags = " ".join(comparison_results[action])
+
+            CustomBashOperator(
+                task_id=f"internal_dbt_{action}",
+                bash_command=f"dbt {action} --select {dbt_flags} --target dev_refresh"
+            ).execute(context)
+
+        run_action(action, comparison_results_task) \
+            >> [skip_dbt(), run_dbt(action, comparison_results_task)] >> set_s3_manifest_task
+
+    set_s3_manifest_task >> end()
 
 
 main()
