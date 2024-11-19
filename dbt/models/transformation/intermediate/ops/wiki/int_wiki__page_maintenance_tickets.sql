@@ -12,6 +12,7 @@
 with maintenance_tickets as (
     select *
     from {{ ref('stg_deel_wiki__page_maintenance_tickets') }}
+    where ticket_created_at >= '2024-11-23'  /* first date of the first cycle, previous records were tests made in production */
 ),
 
 maintenance_cycles as (
@@ -40,26 +41,39 @@ pages as (
 maintenance_tickets_status_ranks as (
     select
         'Open' as ticket_status,
+        'Open' as adjusted_ticket_status,
+        false as was_resolved,
         1 as status_rank
     union all
     select
         'In Progress' as ticket_status,
+        'In Progress' as adjusted_ticket_status,
+        false as was_resolved,
         2 as status_rank
     union all
+    --'Rejected' and 'Closed' tickets are considered as 'Resolved'
     select
         'Rejected' as ticket_status,
+        'Resolved' as adjusted_ticket_status,
+        true as was_resolved,
         3 as status_rank
     union all
     select
         'Closed' as ticket_status,
+        'Resolved' as adjusted_ticket_status,
+        true as was_resolved,
         3 as status_rank
     union all
     select
-        'Reopened' as ticket_status,
+        'Resolved' as ticket_status,
+        'Resolved' as adjusted_ticket_status,
+        true as was_resolved,
         4 as status_rank
     union all
     select
-        'Resolved' as ticket_status,
+        'Reopened' as ticket_status,
+        'Open' as adjusted_ticket_status,
+        false as was_resolved,
         5 as status_rank
 ),
 
@@ -68,6 +82,7 @@ valid_status_changes as (
     select
         mtsc.maintenance_ticket_id,
         mtsc.ticket_status,
+        mtsr.adjusted_ticket_status,
         mtsc.status_change_created_at,
         mtsr.status_rank,
         min(mtsr.status_rank) over (
@@ -88,12 +103,9 @@ tickets_status_changes as (
 -- Aggregate valid timestamps for each status
     select
         maintenance_ticket_id,
-        min(case when ticket_status = 'Open' then status_change_created_at end) as open_at,
-        min(case when ticket_status = 'In Progress' then status_change_created_at end) as in_progress_at,
-        min(case when ticket_status = 'Rejected' then status_change_created_at end) as rejected_at,
-        min(case when ticket_status = 'Closed' then status_change_created_at end) as closed_at,
-        min(case when ticket_status = 'Reopened' then status_change_created_at end) as reopened_at,
-        min(case when ticket_status = 'Resolved' then status_change_created_at end) as resolved_at
+        min(case when adjusted_ticket_status = 'Open' then status_change_created_at end) as open_at,
+        min(case when adjusted_ticket_status = 'In Progress' then status_change_created_at end) as in_progress_at,
+        min(case when adjusted_ticket_status = 'Resolved' then status_change_created_at end) as resolved_at
     from valid_status_changes
     group by 1
 ),
@@ -107,6 +119,7 @@ maintenance_tickets_calculations as (
         -- Strings
         mt.assignee_email,
         mt.ticket_status,
+        mtsr.adjusted_ticket_status,
         mt.jira_issue_key,
         mt.jira_issue_url,
 
@@ -120,12 +133,10 @@ maintenance_tickets_calculations as (
 
         -- Booleans
         coalesce(rank_newest = 1, false) as is_latest_maintenance_ticket,
-        coalesce(mt.ticket_due_date < current_date() and mt.ticket_status not in ('Resolved', 'Rejected', 'Closed'), false) as is_overdue,
+        coalesce(mt.ticket_due_date < current_date() and mtsr.was_resolved = false, false) as is_overdue,
         coalesce(tsc.resolved_at::date > mt.ticket_due_date, false) as was_overdue,
-        coalesce(mt.ticket_status not in ('Resolved', 'Rejected', 'Closed'), false) as is_open,
-        coalesce(mt.ticket_status in ('Resolved'), false) as was_resolved,
-        coalesce(mt.ticket_status in ('Rejected'), false) as was_rejected,
-        coalesce(mt.ticket_status in ('Closed'), false) as was_closed,
+        coalesce(mtsr.was_resolved = false, false) as is_open,
+        mtsr.was_resolved,
 
         -- Dates
         mt.ticket_due_date,
@@ -136,10 +147,7 @@ maintenance_tickets_calculations as (
         mt.ticket_updated_at,
         tsc.open_at,
         tsc.in_progress_at,
-        tsc.reopened_at,
         tsc.resolved_at,
-        tsc.rejected_at,
-        tsc.closed_at,
 
         -- Date Diff Calculations
         datediff('hour', tsc.open_at, tsc.resolved_at) as hours_open_to_resolved_status
@@ -147,6 +155,8 @@ maintenance_tickets_calculations as (
     from maintenance_tickets as mt
         left join tickets_status_changes as tsc
             on mt.maintenance_ticket_id = tsc.maintenance_ticket_id
+        left join maintenance_tickets_status_ranks as mtsr
+            on mt.ticket_status = mtsr.ticket_status
 ),
 
 maintenance_settings as (
@@ -214,6 +224,7 @@ final as (
         -- Strings
         assignee_email,
         ticket_status,
+        adjusted_ticket_status,
         jira_issue_key,
         jira_issue_url,
 
@@ -228,8 +239,6 @@ final as (
         is_overdue,
         was_overdue,
         was_resolved,
-        was_rejected,
-        was_closed,
 
         -- Dates
         ticket_created_date,
@@ -244,10 +253,7 @@ final as (
         page_updated_at,
         open_at,
         in_progress_at,
-        reopened_at,
         resolved_at,
-        rejected_at,
-        closed_at,
 
         -- Date Diff Calculations
         hours_open_to_resolved_status,

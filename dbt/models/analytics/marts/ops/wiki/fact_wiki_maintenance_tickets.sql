@@ -18,6 +18,7 @@ with final as (
         -- Strings
         assignee_email,
         ticket_status,
+        adjusted_ticket_status,
         jira_issue_key,
         jira_issue_url,
 
@@ -32,8 +33,6 @@ with final as (
         was_overdue,
         is_open,
         was_resolved,
-        was_rejected,
-        was_closed,
 
         -- Dates
         ticket_created_date,
@@ -48,10 +47,7 @@ with final as (
         page_updated_at,
         open_at,
         in_progress_at,
-        reopened_at,
         resolved_at,
-        rejected_at,
-        closed_at,
 
         -- Date Diff Calculations
         hours_open_to_resolved_status,

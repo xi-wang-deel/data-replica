@@ -1,5 +1,9 @@
 # int_wiki__page_maintenance_tickets
 
+{% docs int_wiki__page_maintenance_tickets__adjusted_ticket_status %}
+Custom status that maps 'Closed' and 'Rejected' to 'Resolved', 'Reopened' to 'Open', and retains the original status for others.
+{% enddocs %}
+
 {% docs int_wiki__page_maintenance_tickets__rank_newest %}
 Rank of the ticket within a page by creation date, with 1 being the most recent.
 {% enddocs %}
@@ -32,14 +36,6 @@ Indicates if the ticket is currently open.
 Indicates if the ticket was resolved.
 {% enddocs %}
 
-{% docs int_wiki__page_maintenance_tickets__was_rejected %}
-Indicates if the ticket was rejected.
-{% enddocs %}
-
-{% docs int_wiki__page_maintenance_tickets__was_closed %}
-Indicates if the ticket was closed.
-{% enddocs %}
-
 {% docs int_wiki__page_maintenance_tickets__previous_maintenance_cycle_date %}
 The creation date of the previous maintenance ticket for the page.
 {% enddocs %}
@@ -56,20 +52,8 @@ Timestamp when the ticket entered 'Open' status.
 Timestamp when the ticket entered 'In Progress' status.
 {% enddocs %}
 
-{% docs int_wiki__page_maintenance_tickets__reopened_at %}
-Timestamp when the ticket was reopened.
-{% enddocs %}
-
 {% docs int_wiki__page_maintenance_tickets__resolved_at %}
 Timestamp when the ticket was resolved.
-{% enddocs %}
-
-{% docs int_wiki__page_maintenance_tickets__rejected_at %}
-Timestamp when the ticket was rejected.
-{% enddocs %}
-
-{% docs int_wiki__page_maintenance_tickets__closed_at %}
-Timestamp when the ticket was closed.
 {% enddocs %}
 
 {% docs int_wiki__page_maintenance_tickets__hours_open_to_resolved_status %}

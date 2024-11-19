@@ -28,6 +28,10 @@ models:
         description: |
           {{ doc("stg_deel_wiki__page_maintenance_tickets__maintenance_ticket_status") }}
 
+      - name: maintenance_adjusted_ticket_status
+        description: |
+          {{ doc("int_wiki__page_maintenance_tickets__adjusted_ticket_status") }}
+
       - name: jira_issue_key
         description: |
           {{ doc("stg_deel_wiki__page_maintenance_tickets__jira_issue_key") }}
@@ -67,14 +71,6 @@ models:
       - name: was_resolved
         description: |
           {{ doc("int_wiki__page_maintenance_tickets__was_resolved") }}
-
-      - name: was_rejected
-        description: |
-          {{ doc("int_wiki__page_maintenance_tickets__was_rejected") }}
-
-      - name: was_closed
-        description: |
-          {{ doc("int_wiki__page_maintenance_tickets__was_closed") }}
 
       - name: ticket_created_date
         description: |
@@ -116,21 +112,9 @@ models:
         description: |
           {{ doc("int_wiki__page_maintenance_tickets__in_progress_at") }}
 
-      - name: reopened_at
-        description: |
-          {{ doc("int_wiki__page_maintenance_tickets__reopened_at") }}
-
       - name: resolved_at
         description: |
           {{ doc("int_wiki__page_maintenance_tickets__resolved_at") }}
-
-      - name: rejected_at
-        description: |
-          {{ doc("int_wiki__page_maintenance_tickets__rejected_at") }}
-
-      - name: closed_at
-        description: |
-          {{ doc("int_wiki__page_maintenance_tickets__closed_at") }}
 
       - name: hours_open_to_resolved_status
         description: |

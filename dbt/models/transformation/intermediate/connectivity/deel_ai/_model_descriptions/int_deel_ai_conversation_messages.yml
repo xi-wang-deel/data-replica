@@ -224,3 +224,7 @@ models:
       - name: slack_message_sent_at
         description: |
           {{ doc("deel_wiki_conversation_content__slack_message_sent_at") }}
+
+      - name: deel_kb_pages
+        description: |
+          {{ doc("deel_wiki_conversation_content__deel_kb_pages") }}

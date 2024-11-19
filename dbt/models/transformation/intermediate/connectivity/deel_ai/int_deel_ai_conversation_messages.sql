@@ -122,7 +122,10 @@ final as (
         messages.feedback_review_started_at,
         messages.feedback_review_resolved_at,
         messages.feedback_review_closed_at,
-        messages.slack_message_sent_at
+        messages.slack_message_sent_at,
+
+        -- Semi-structured data
+        messages.deel_kb_pages
 
     from conversations
         inner join conversation_messages as messages
