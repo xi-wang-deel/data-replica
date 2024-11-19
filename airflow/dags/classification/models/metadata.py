@@ -1,6 +1,6 @@
 from dataclasses import dataclass, field
 from typing import Dict, FrozenSet, Mapping, List, Optional, Set, NamedTuple
-from dags.classification.models.base import ExecutionResult, PerformanceMetrics
+from classification.models.base import ExecutionResult, PerformanceMetrics
 
 
 @dataclass(frozen=True)
@@ -87,7 +87,7 @@ class TableDiff(NamedTuple):
 
 
 class YamlDiffResult:
-    """Contains the complete diff results between two YAML files"""
+    """Contains the complete diff results between two YAML files."""
 
     def __init__(self):
         self.new_tables: Set[str] = set()
