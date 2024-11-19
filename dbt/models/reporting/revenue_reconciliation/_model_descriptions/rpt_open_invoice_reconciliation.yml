@@ -38,6 +38,14 @@ models:
         description: |
           {{ doc("rpt_open_invoice_reconciliation__match_case_description") }}
 
+      - name: reconciliation_direction
+        description: |
+          {{ doc("rpt_open_invoice_reconciliation__reconciliation_direction") }}
+
+      - name: ns_journal_type
+        description: |
+          {{ doc("rpt_open_invoice_reconciliation__ns_journal_type") }}
+
       - name: deel_organization_type
         description: |
           {{ doc("rpt_open_invoice_reconciliation__deel_organization_type") }}

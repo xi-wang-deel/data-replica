@@ -44,6 +44,14 @@ Invoice status from the parent invoice.
 Describes the matching case between deposit data and NetSuite data based on date and amount comparisons
 {% enddocs %}
 
+{% docs rpt_open_invoice_reconciliation__reconciliation_direction %}
+Direction of the reconciliation: platform_to_ns or ns_to_platform.
+{% enddocs %}
+
+{% docs rpt_open_invoice_reconciliation__ns_journal_type %}
+Journal type from NetSuite
+{% enddocs %}
+
 {% docs rpt_open_invoice_reconciliation__is_invoice_open_eoy_2023 %}
 Boolean indicating if an invoice was open (issued but not paid) on the EOY 2023.
 {% enddocs %}

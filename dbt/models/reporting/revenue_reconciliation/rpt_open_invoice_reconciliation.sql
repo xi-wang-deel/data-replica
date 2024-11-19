@@ -15,7 +15,7 @@ with ns_transactions_lines as (
         link_to_inv as ns_platform_link,
         journal_entry_id as ns_journal_entry,
         concat('https://7247378.app.netsuite.com/app/accounting/transactions/journal.nl?id=', transaction_id, '&whence=') as ns_je_link,
-        split(external_id, ':')[0]::varchar as journal_type,
+        split(external_id, ':')[0]::varchar as ns_journal_type,
         lc_amount,
         usd_amount
 
@@ -32,6 +32,7 @@ ns_aggregated as (
         ns_platform_link,
         ns_journal_entry,
         ns_transaction_date,
+        ns_journal_type,
         sum(lc_amount) as ns_invoice_amount_lc,
         sum(usd_amount) as ns_invoice_amount_usd
     from ns_transactions_lines
@@ -125,6 +126,8 @@ platform_to_ns as (
         round(coalesce(platform_invoice_abs_amount_usd, 0) - coalesce(ns_invoice_abs_amount_usd, 0), 2) as platform_netsuite_abs_diff_usd,
 
         -- Strings
+        'platform_to_ns' as reconciliation_direction,
+        n.ns_journal_type,
         n.ns_journal_entry,
         n.ns_je_link,
         p.admin_dash_link,
@@ -156,7 +159,7 @@ platform_to_ns as (
             on p.invoice_id = try_to_numeric(n.ns_platform_invoice_id)
 ),
 
-case_description as (
+platform_to_ns_case_description as (
     select
         *,
         case
@@ -179,6 +182,74 @@ case_description as (
     from platform_to_ns
 ),
 
+ns_to_platform as (
+    select
+        -- IDs
+        p.invoice_id as platform_invoice_id,
+        n.ns_platform_invoice_id as ns_invoice_id,
+        p.contract_id,
+        p.parent_invoice_id,
+        p.adjusted_parent_invoice_id,
+
+        -- Numerics
+        round(p.platform_invoice_amount_lc, 2) as platform_invoice_amount_lc,
+        round(p.platform_invoice_amount_usd, 2) as platform_invoice_amount_usd,
+        round(n.ns_invoice_amount_lc, 2) as ns_invoice_amount_lc,
+        round(n.ns_invoice_amount_usd, 2) as ns_invoice_amount_usd,
+        abs(platform_invoice_amount_lc) as platform_invoice_abs_amount_lc,
+        abs(platform_invoice_amount_usd) as platform_invoice_abs_amount_usd,
+        abs(ns_invoice_amount_lc) as ns_invoice_abs_amount_lc,
+        abs(ns_invoice_amount_usd) as ns_invoice_abs_amount_usd,
+        round(coalesce(platform_invoice_amount_lc, 0) - coalesce(ns_invoice_amount_lc, 0), 2) as platform_netsuite_diff_lc,
+        round(coalesce(platform_invoice_amount_usd, 0) - coalesce(ns_invoice_amount_usd, 0), 2) as platform_netsuite_diff_usd,
+        round(coalesce(abs(platform_invoice_abs_amount_lc), 0) - coalesce(ns_invoice_abs_amount_lc, 0), 2) as platform_netsuite_abs_diff_lc,
+        round(coalesce(platform_invoice_abs_amount_usd, 0) - coalesce(ns_invoice_abs_amount_usd, 0), 2) as platform_netsuite_abs_diff_usd,
+
+        -- Strings
+        'ns_to_platform' as reconciliation_direction,
+        n.ns_journal_type,
+        n.ns_journal_entry,
+        n.ns_je_link,
+        p.admin_dash_link,
+        p.deel_organization_type,
+        p.invoice_status,
+        p.parent_invoice_status,
+
+        -- Dates
+        p.platform_invoice_issued_date,
+        p.platform_invoice_paid_date,
+        p.platform_parent_invoice_transaction_created_date,
+        n.ns_transaction_date,
+
+        -- Timestamps
+        p.paid_at as platform_invoice_paid_at,
+        p.issued_at as platform_invoice_issued_at,
+        p.transaction_created_at as platform_parent_invoice_transaction_created_at,
+
+        -- Booleans
+        iff(p.issued_at < '2024-01-01' and p.paid_at >= '2024-01-01', true, false) as is_invoice_open_eoy_2023,
+        coalesce(p.platform_invoice_paid_date = n.ns_transaction_date, false) as is_invoice_paid_date_match,
+        coalesce(p.platform_invoice_issued_date = n.ns_transaction_date, false) as is_invoice_issued_date_match,
+        iff(ns_invoice_id is null, true, false) as is_ns_invoice_missing,
+        abs(platform_netsuite_abs_diff_lc) <= 1 as is_lc_amount_approximate_match,
+        abs(platform_netsuite_abs_diff_usd) <= 5 as is_usd_amount_approximate_match,
+        'case 08: ns only' as match_case_description
+
+
+    from ns_aggregated as n
+        left join platform_aggregated as p
+            on p.invoice_id = try_to_numeric(n.ns_platform_invoice_id)
+    where p.invoice_id is null
+),
+
+unioned as (
+    select *
+    from ns_to_platform
+    union all
+    select *
+    from platform_to_ns_case_description
+),
+
 final as (
     select
         -- IDs
@@ -189,6 +260,8 @@ final as (
         adjusted_parent_invoice_id,
 
         -- Strings
+        reconciliation_direction,
+        ns_journal_type,
         ns_journal_entry,
         ns_je_link,
         admin_dash_link,
@@ -230,7 +303,7 @@ final as (
         platform_invoice_issued_at,
         platform_parent_invoice_transaction_created_at
 
-    from case_description
+    from unioned
 )
 
 select * from final
