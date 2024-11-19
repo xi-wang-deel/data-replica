@@ -41,6 +41,13 @@ explore: attribution {
     sql_on: ${attribution.prospect_owner_id} = ${prospect_owner_current.user_id} ;;
   }
 
+  join: prospect_sdr_owner_current {
+    view_label: "Users"
+    from: salesforce_users
+    relationship: many_to_one
+    sql_on: ${attribution.prospect_sdr_owner_id} = ${prospect_sdr_owner_current.user_id} ;;
+  }
+
   join: opportunity_owner_current {
     view_label: "Users"
     from: salesforce_users
