@@ -352,6 +352,15 @@ view: paid_search_keywords {
 
 
 ## Ratios
+
+  measure: click_to_demo_occurred {
+    label: "% Click to Demo"
+    group_label: "Ratios"
+    type: number
+    sql: 1.0 * ${num_demos} / nullif(${clicks}, 0) ;;
+    value_format_name: percent_2
+  }
+
   measure: demo_occurred_to_sqo {
     label: "% Demo to SQO"
     group_label: "Ratios"
