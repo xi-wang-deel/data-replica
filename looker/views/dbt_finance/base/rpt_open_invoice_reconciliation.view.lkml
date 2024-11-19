@@ -71,6 +71,19 @@ view: rpt_open_invoice_reconciliation {
     description: "Invoice status from the parent invoice"
   }
 
+  dimension: reconciliation_direction {
+    type: string
+    sql: ${TABLE}.reconciliation_direction ;;
+    description: "Direction of the reconciliation ns_to_platform or platform_to_ns."
+  }
+
+
+  dimension: ns_journal_type {
+    type: string
+    sql: ${TABLE}.ns_journal_type ;;
+    description: "Journal type for this invoice in NetSuite."
+  }
+
   dimension: ns_journal_entry {
     type: string
     sql: ${TABLE}.ns_journal_entry ;;
