@@ -48,6 +48,14 @@ rpt_account_attribution_daily as (select * from {{ ref('rpt_account_attribution_
 
 rpt_credit_owner_meta as (select * from {{ ref('rpt_credit_owner_meta_daily') }}),
 
+stg_hofy_s3__invoice_entries as (select * from {{ ref('stg_hofy_s3__invoice_entries') }}),
+
+stg_hofy_s3__invoices as (select * from {{ ref('stg_hofy_s3__invoices') }}),
+
+stg_hofy_s3__contracts as (select * from {{ ref('stg_hofy_s3__contracts') }}),
+
+base_hofy_organizations as (select * from {{ ref('base_hofy_organizations') }}),
+
 int_organization_contracts_monthly as (
     select
         reporting_month,
@@ -238,7 +246,7 @@ contracts as ( -- Build a contract level table that will be used for contract-ba
 core_crediting as (
     select
         ct.organization_id,
-        ct.contract_id,
+        ct.contract_id::string as contract_id,
         ct.contract_category,
 
         -- ASSIGN EACH CONTRACT TO THE CREDITING VALUE RULE
@@ -331,7 +339,7 @@ service_history as ( -- Support CTE that provides a historical view on if a cont
 premium_crediting as ( -- Gets the final crediting value for premium fees
     select
         ct.organization_id,
-        ct.contract_id,
+        ct.contract_id::string as contract_id,
         ct.contract_category,
         'premium' as crediting_value_rule,
         34 as revenue_stream_id,
@@ -362,7 +370,7 @@ premium_crediting as ( -- Gets the final crediting value for premium fees
 eor_benefits_crediting as ( -- Gets the crediting values for EOR Benefits based on pricing per contract
     select
         ct.organization_id,
-        ct.contract_id,
+        ct.contract_id::string as contract_id,
         ct.contract_category,
         'eor_benefits' as crediting_value_rule,
         10 as revenue_stream_id,
@@ -384,7 +392,7 @@ eor_benefits_crediting as ( -- Gets the crediting values for EOR Benefits based 
 eor_mobility_crediting as ( -- Gets the crediting values for EOR Immigartion fees based on pricing per contract
     select
         ct.organization_id,
-        ct.contract_id,
+        ct.contract_id::string as contract_id,
         ct.contract_category,
         'eor_mobility' as crediting_value_rule,
         38 as revenue_stream_id,
@@ -420,7 +428,7 @@ eor_mobility_crediting as ( -- Gets the crediting values for EOR Immigartion fee
 contractor_services_crediting as ( -- Gets the contractor services crediting value based on revenue per contract
     select
         r.organization_id,
-        r.contract_id,
+        r.contract_id::string as contract_id,
         coalesce(c.contract_category, 'contractor') as contract_category,
         'contractor_services' as crediting_value_rule,
         r.revenue_stream_id,
@@ -441,7 +449,7 @@ contractor_services_crediting as ( -- Gets the contractor services crediting val
 entity_setup_crediting as ( -- Gets the entity setup crediting value based on revenue per organization
     select
         r.organization_id,
-        r.contract_id,
+        r.contract_id::string as contract_id,
         'organization' as contract_category,
         'entity_setup' as crediting_value_rule,
         r.revenue_stream_id,
@@ -578,7 +586,7 @@ peo_incremental_mrr as ( -- Gets the incremental MRR upon each payment in refere
 peo_crediting as ( -- Gets the crediting value of PEO by organization based on the incremental monthly revenue
     select
         organization_id,
-        contract_id,
+        contract_id::string as contract_id,
         'organization' as contract_category,
         'peo' as crediting_value_rule,
         73 as revenue_stream_id,
@@ -613,7 +621,7 @@ engage_usp_monthly_fee as ( -- Support CTE for aggregating USP and Engage revenu
 engage_crediting as ( -- Gets the Engage crediting values by organization based on the incremental monthly revenue
     select
         organization_id,
-        contract_id,
+        contract_id::string as contract_id,
         'organization' as contract_category,
         'engage' as crediting_value_rule,
         revenue_stream_id,
@@ -694,7 +702,7 @@ shield_paygo_monthly_fees as (
 shield_payg_crediting as ( -- Gets the SHD payg/milestone crediting value by contract based on the incremental monthly revenue
     select
         organization_id,
-        contract_id,
+        contract_id::string as contract_id,
         contract_category,
         'shield_payg' as crediting_value_rule,
         revenue_stream_id,
@@ -750,7 +758,7 @@ gp_monthly_fees as (
 gp_crediting as ( -- Gets the crediting value of GP by contract based on the incremental monthly revenue
     select
         organization_id,
-        contract_id,
+        contract_id::string as contract_id,
         'gp' as contract_category,
         gp_fee_type as crediting_value_rule,
         -- 'global_payroll' as crediting_value_rule,
@@ -824,6 +832,53 @@ hris_crediting as ( -- Gets the crediting value for HRIS per organization based 
     qualify credited_mrr > 0
 ),
 
+deel_it_first_fully_paid_invoice_by_contract as (
+    select
+        e.contract_id,
+        i.id as invoice_id,
+        i.invoice_reference,
+        i.paid_on::date as invoice_paid_date
+    from stg_hofy_s3__invoice_entries as e
+        left join stg_hofy_s3__invoices as i
+            on e.invoice_id = i.id
+    where
+        i.status = 'paid'
+        and not i.is_credit_note
+    qualify row_number() over (partition by e.contract_id order by i.paid_on) = 1
+),
+
+deel_it_crediting as (
+    select
+        o.organization_id as organization_id,
+        c.public_id::string as contract_id,
+        'deel_it' as contract_category,
+        case
+            when c.contract_type = 'rental' then 'deel_it_rental'
+            when c.contract_type = 'purchase' then 'deel_it_purchase'
+        end as crediting_value_rule,
+        case
+            when c.contract_type = 'rental' then 121
+            when c.contract_type = 'purchase' then 120
+        end as revenue_stream_id,
+        i.invoice_paid_date as credit_at,
+        case
+            when c.contract_type = 'rental' then 900 / 12 -- $900 ARR
+            when c.contract_type = 'purchase' then 300 / 12 -- $300 ARR
+        end as credited_mrr,
+        {{ dbt_utils.generate_surrogate_key(['c.organization_id', 'c.id']) }} as uid
+
+    from stg_hofy_s3__contracts as c
+        inner join deel_it_first_fully_paid_invoice_by_contract as i
+            on c.id = i.contract_id
+        inner join base_hofy_organizations as o
+            on c.organization_id = o.hofy_organization_id
+    where
+        c.contract_type in ('rental', 'purchase')
+        and c.contract_status not in ('cancelled')
+        and c.active_on::date >= '2024-11-01' -- Starts crediting only November 2024 onwards
+        and o.organization_id not in (1, 3536) -- Remove Deel HQ Orgs
+),
+
 unified as ( -- Unites as crediting CTEs
     select * from core_crediting
     union all
@@ -856,6 +911,8 @@ unified as ( -- Unites as crediting CTEs
     select * from usp_crediting
     union all
     select * from hris_crediting
+    union all
+    select * from deel_it_crediting
 ),
 
 original as (
@@ -867,7 +924,8 @@ original as (
         ad.company_name,
         ad.account_owner_id as original_credited_owner_id,
         u.organization_id,
-        u.contract_id::int as contract_id,
+        try_cast(u.contract_id as integer) as contract_id,
+        u.contract_id as contract_id_str,
         u.contract_category,
         u.crediting_value_rule,
         u.revenue_stream_id,
