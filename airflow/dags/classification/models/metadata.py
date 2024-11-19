@@ -1,6 +1,6 @@
 from dataclasses import dataclass, field
 from typing import Dict, FrozenSet, Mapping, List, Optional, Set, NamedTuple
-from airflow.dags.classification.models.base import ExecutionResult, PerformanceMetrics
+from dags.classification.models.base import ExecutionResult, PerformanceMetrics
 
 
 @dataclass(frozen=True)
