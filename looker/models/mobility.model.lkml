@@ -277,6 +277,14 @@ explore:  deel_mobility_visa_applicants {
     sql_on: ${processes.process_id} = ${process_document_submissions.process_id};;
   }
 
+  join: payment_plans {
+    from: fact_mobility_payment_plans
+    view_label: "MBP Payment Plans"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${process_quotes.quote_id} = ${payment_plans.process_quote_id};;
+  }
+
   join: file_exports {
     from: fact_mobility_file_exports
     view_label: "MBP File Exports"

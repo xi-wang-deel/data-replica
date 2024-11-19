@@ -182,6 +182,18 @@ view: fact_background_checks {
     description: "BGC Package Name"
   }
 
+  dimension: result {
+    type: string
+    sql: ${TABLE}.result ;;
+    description: "BGC result"
+  }
+
+  dimension: third_party_status {
+    type: string
+    sql: ${TABLE}.third_party_status ;;
+    description: "BGC status as defined by the third party operator"
+  }
+
   dimension: package_provider {
     type: string
     sql: ${TABLE}.package_provider ;;
