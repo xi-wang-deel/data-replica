@@ -2,11 +2,9 @@ version: 2
 
 models:
     - name: stg_deel_verifications__background_checks
+      config:
+        group: deelhr_engage_onboarding
       description: |
-          Data Owner: Javier Diez, Platform Team
-          Slack Channel ID: C05B5SLE8CX
-        
-          DEV Owner: Anton Huzhov
         
           This model is for storing the current records of background_checks from deel.verifications.
 
@@ -97,6 +95,14 @@ models:
         - name: status
           description: |
             {{ doc("stg_deel_verifications__background_checks__status") }}
+
+        - name: third_party_status
+          description: |
+            {{ doc("stg_deel_verifications__background_checks__third_party_status") }}
+
+        - name: result
+          description: |
+            {{ doc("stg_deel_verifications__background_checks__result") }}
 
         - name: completed_at
           description: |

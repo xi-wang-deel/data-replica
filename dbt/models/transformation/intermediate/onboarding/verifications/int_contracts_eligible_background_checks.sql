@@ -8,14 +8,19 @@
 ) }}
 
 with contracts as (
-    select *
-    from {{ ref('stg_deel_public__contract') }}
+    select
+        contract_id,
+        contract_oid,
+        coalesce(worker_residential_country, country) as country,
+        created_at
+    from {{ ref('int_contracts') }}
 ),
 
 bgc_types as (
     select
         cont.contract_oid,
         concat('bgc_', item.third_party_name) as bgc_type,
+        item.name as bgc_name,
         item.created_at as bgc_type_created_at
     from
         contracts as cont
@@ -30,6 +35,7 @@ bgc_types_ado as (
     select distinct
         bc.contract_oid,
         concat('bgc_', bc.name) as bgc_type,
+        items.name as bgc_name,
         items.created_at as bgc_type_created_at
     from
         {{ ref('stg_deel_verifications__background_checks') }} as bc
@@ -42,6 +48,7 @@ bgc_spine as (
     select
         contract_oid,
         bgc_type,
+        bgc_name,
         bgc_type_created_at
     from bgc_types
 
@@ -51,6 +58,7 @@ bgc_spine as (
     select
         contract_oid,
         'background_checks' as bgc_type,
+        'Background Checks' as bgc_name,
         created_at as bgc_type_created_at
     from contracts
 
@@ -60,6 +68,7 @@ bgc_spine as (
     select
         contract_oid,
         bgc_type,
+        bgc_name,
         bgc_type_created_at
     from bgc_types_ado
 ),
@@ -69,6 +78,7 @@ final as (
         {{ dbt_utils.generate_surrogate_key(['contract_oid', 'bgc_type']) }} as unique_key,
         contract_oid,
         bgc_type,
+        bgc_name,
         bgc_type_created_at
     from
         bgc_spine

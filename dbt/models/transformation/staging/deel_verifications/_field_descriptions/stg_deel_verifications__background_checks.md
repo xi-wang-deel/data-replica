@@ -72,6 +72,14 @@ ID of the request
 Status of background check
 {% enddocs %}
 
+{% docs stg_deel_verifications__background_checks__third_party_status %}
+Status of background check as it is given from the third party performing it
+{% enddocs %}
+
+{% docs stg_deel_verifications__background_checks__result %}
+what is the result of the BGC, is the candidate valid
+{% enddocs %}
+
 {% docs stg_deel_verifications__background_checks__completed_at %}
 Timestamp for the BGC being completed
 {% enddocs %}

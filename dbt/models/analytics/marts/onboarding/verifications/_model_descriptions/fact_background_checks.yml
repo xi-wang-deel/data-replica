@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: fact_background_checks
+    config:
+      group: deelhr_engage_onboarding
     description: |
-      Data Owner: Javier Diez, Deel HR, Engage & Onboarding
-      Slack Channel ID: C05B5SLE8CX
-      Dev Owner: None
 
       Core table for the Background Checks product from the verifications team
 
@@ -120,6 +119,14 @@ models:
       - name: status
         description: |
           {{ doc("fact_background_checks__status") }}
+
+      - name: third_party_status
+        description: |
+          {{ doc("stg_deel_verifications__background_checks__third_party_status") }}
+
+      - name: result
+        description: |
+          {{ doc("stg_deel_verifications__background_checks__result") }}
 
       - name: completed_at
         description: |

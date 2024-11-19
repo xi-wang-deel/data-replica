@@ -37,6 +37,8 @@ with final as (
         bc.status,
         bc.kind,
         bc.candidate_country,
+        bc.third_party_status,
+        bc.result,
 
         -- Individual Item Dimensions
         items.name as individual_item_name,

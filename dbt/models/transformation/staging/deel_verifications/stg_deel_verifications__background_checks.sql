@@ -11,44 +11,45 @@
 with final as (
     select
         -- Ids
-        id as background_check_id,
-        public_id,
-        contract_oid,
-        applicant_id,
-        requester_id,
-        background_check_account_id,
-        organization_id,
-        invoicing_legal_entity_id,
-        invoicing_team_id,
-        request_identifier,
-        check_individual_item_id,
-        package_id,
+        bgc.id as background_check_id,
+        bgc.public_id,
+        bgc.contract_oid,
+        bgc.applicant_id,
+        bgc.requester_id,
+        bgc.background_check_account_id,
+        bgc.organization_id,
+        bgc.invoicing_legal_entity_id,
+        bgc.invoicing_team_id,
+        bgc.request_identifier,
+        bgc.check_individual_item_id,
+        bgc.package_id,
 
         -- Strings
-        name,
-        status,
-        kind,
-        provider,
-        candidate_country,
-        candidate_email,
-        candidate_full_name,
-        invitation_url,
+        bgc.name,
+        bgc.status,
+        bgc.kind,
+        bgc.provider,
+        bgc.candidate_country,
+        bgc.candidate_email,
+        bgc.candidate_full_name,
+        bgc.invitation_url,
+        bgc.response['status']::string as third_party_status,
+        bgc.response['result']::string as result,
 
         -- Numerics
-        price_paid,
-
+        bgc.price_paid,
         -- Booleans
 
         -- Timestamps
-        completed_at,
-        requested_at,
-        created_at,
-        updated_at
+        bgc.completed_at,
+        bgc.requested_at,
+        bgc.created_at,
+        bgc.updated_at
 
         -- Semi Structured Data
 
-    from {{ source('deel_verifications', 'background_checks') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_verifications', 'background_checks') }} as bgc
+    where bgc._fivetran_deleted = false
 )
 
 select *
