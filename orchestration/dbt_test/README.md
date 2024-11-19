@@ -196,9 +196,21 @@ See code [here.](dbt_model_runtime_check.py)
 <details>
 <summary> dbt_tag_sequencing_check.py </summary><p></p>
 
-This validation check is used to identify and notify developers of potential scheduling conflicts between parent-child model relationships. Specifically, we will review changed models to identify changes on a parent model that refreshes at a `daily` interval, and a child model with an `hourly` refresh rate.
+This script helps identify potential scheduling conflicts in our data models. It ensures that when changes are made, parent models (which other models depend on) are not scheduled to refresh at a slower frequency slowly than their child models. For example, it flags situations where a parent model runs daily, but a child model runs hourly.
 
-If any such conflicts are found, the script logs an error and exits.
+The script checks for these conflicts by reviewing changed models, comparing their refresh schedules, and notifying developers if adjustments are needed.
+
+Here's the list of DAGs included in the validation:
+* dbt_core_deel_databases
+* dbt_jira
+* dbt_core_customer_support_playvox
+* dbt_gainsight
+* dbt_core_customer_support
+* dbt_core_midnight
+* dbt_bi_daily
+* dbt_attribution_model
+* dbt_legalpad_models
+* dbt_deel_databases_quick_sync
 
 See code [here.](dbt_tag_sequencing_check.py)
 

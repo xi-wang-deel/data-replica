@@ -10,7 +10,7 @@
   )
 }}
 
---------- Import the core organization object ---------
+--------- Import the core organization object --------
     with organizations as (
         select
             organization_id,
