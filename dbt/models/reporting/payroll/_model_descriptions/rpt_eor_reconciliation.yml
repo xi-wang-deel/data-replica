@@ -110,4 +110,24 @@ models:
 
       - name: payroll_legal_entity_country_code
         description: |
-          {{ doc("rpt_eor_reconciliation__payroll_legal_entity_country_code") }}          
+          {{ doc("rpt_eor_reconciliation__payroll_legal_entity_country_code") }}
+
+      - name: g2n_funding_amount
+        description: |
+          {{ doc("rpt_eor_reconciliation__g2n_funding_amount") }}
+
+      - name: diff_invoice_g2n_funding
+        description: |
+          {{ doc("rpt_eor_reconciliation__diff_invoice_g2n_funding") }}
+
+      - name: diff_invoice_g2n_funding_usd
+        description: |
+          {{ doc("rpt_eor_reconciliation__diff_invoice_g2n_funding_usd") }}          
+
+      - name: funding_reconciliation_status
+        description: |
+          {{ doc("rpt_eor_reconciliation__funding_reconciliation_status") }}
+
+      - name: is_entity_validated
+        description: |
+          {{ doc("rpt_eor_reconciliation__is_entity_validated") }}

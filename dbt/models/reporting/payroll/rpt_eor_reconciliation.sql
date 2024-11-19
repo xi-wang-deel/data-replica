@@ -13,7 +13,7 @@
 
 /* creating a list of EOR entity ID to be added in report */
 /* ID 27644 = EOR SPAIN, 27670 = EOR CHILE, 27639 = EOR BRAZIL */
-{% set eor_payroll_legal_entity_id = ['27670', '27644', '27639'] %} -- Todo: add a mapping of EOR ID and Country
+{% set validated_eor_entity_id = ['27670', '27644', '27639'] %} -- Todo: add a mapping of EOR ID and Country
 
 with date_spine as (
     select distinct first_day_of_month from {{ ref('dim_date') }}
@@ -157,7 +157,8 @@ g2n_regular_cycles as ( -- todo: simplify the logic of getting g2n regular and o
         sum(ri.er___social_security) as er___social_security,
         sum(ri.health__wellness_allowance) as health__wellness_allowance,
         sum(ri.remote_work_allowance) as remote_work_allowance,
-        sum(ri.life_insurance_benefit) as life_insurance_benefit
+        sum(ri.life_insurance_benefit) as life_insurance_benefit,
+        sum(ri.funding_amount) as funding_amount
 
     from {{ ref('gross_to_net_payroll_report_items') }} as ri
         inner join {{ ref('gross_to_net_payroll_reports') }} as r
@@ -206,7 +207,8 @@ g2n_off_cycles as (
         sum(ri.er___social_security) as er___social_security,
         sum(ri.health__wellness_allowance) as health__wellness_allowance,
         sum(ri.remote_work_allowance) as remote_work_allowance,
-        sum(ri.life_insurance_benefit) as life_insurance_benefit
+        sum(ri.life_insurance_benefit) as life_insurance_benefit,
+        sum(ri.funding_amount) as funding_amount
 
     from {{ ref('gross_to_net_payroll_report_items') }} as ri
         inner join {{ ref('gross_to_net_payroll_reports') }} as r
@@ -274,6 +276,7 @@ reconciliation as ( -- TODO: separate offcycle from regular cycle logic
         ig2n.payroll_event_type,
         ig2n.start_plain_date,
         ig2n.end_plain_date,
+        ig2n.payroll_legal_entity_id in ('{{ validated_eor_entity_id | join("', '") }}') as is_entity_validated, --noqa
 
         --- Invoice fields
         ig2n.invoice_id,
@@ -344,21 +347,31 @@ reconciliation as ( -- TODO: separate offcycle from regular cycle logic
             else 0
         end as g2n_amount,
 
+        ig2n.funding_amount as g2n_funding_amount,
+
         ig2n.invoice_component_amount - coalesce(g2n_amount, 0) as diff_invoice_g2n,
         round(diff_invoice_g2n / ig2n.invoice_currency_fx_rate, 2) as diff_invoice_g2n_usd,
+
+        ig2n.invoice_component_amount - coalesce(g2n_funding_amount, 0) as diff_invoice_g2n_funding,
+        round(diff_invoice_g2n_funding / ig2n.invoice_currency_fx_rate, 2) as diff_invoice_g2n_funding_usd,
 
         case
             when diff_invoice_g2n = 0 then 'invoiced_correctly'
             when diff_invoice_g2n > 0 then 'over_invoiced'
             when diff_invoice_g2n < 0 then 'under_invoiced'
-        end as reconciliation_status
+        end as reconciliation_status,
+
+        case
+            when diff_invoice_g2n_funding = 0 then 'invoiced_correctly'
+            when diff_invoice_g2n_funding > 0 then 'over_invoiced'
+            when diff_invoice_g2n_funding < 0 then 'under_invoiced'
+        end as funding_reconciliation_status
 
     from date_spine
         inner join all_invoices_joined_g2n as ig2n
             on date_spine.first_day_of_month = date_trunc(month, ig2n.start_plain_date)
         inner join {{ ref('dim_legal_entity') }} as le
             on ig2n.payroll_legal_entity_id = le.legal_entity_id
-    where ig2n.payroll_legal_entity_id in ('{{ eor_payroll_legal_entity_id | join("', '") }}') --noqa
 ),
 
 final as (
@@ -381,6 +394,7 @@ final as (
         payroll_event_type,
         start_plain_date,
         end_plain_date,
+        is_entity_validated,
 
         --- Invoice fields
         invoice_id,
@@ -394,9 +408,13 @@ final as (
         invoice_component_type,
         to_decimal(invoice_component_amount, 38, 2) as invoice_component_amount,
         to_decimal(g2n_amount, 38, 2) as g2n_amount,
+        to_decimal(g2n_funding_amount, 38, 2) as g2n_funding_amount,
         to_decimal(diff_invoice_g2n, 38, 2) as diff_invoice_g2n,
         to_decimal(diff_invoice_g2n_usd, 38, 2) as diff_invoice_g2n_usd,
-        reconciliation_status
+        to_decimal(diff_invoice_g2n_funding, 38, 2) as diff_invoice_g2n_funding,
+        to_decimal(diff_invoice_g2n_funding_usd, 38, 2) as diff_invoice_g2n_funding_usd,
+        reconciliation_status,
+        funding_reconciliation_status
 
     from reconciliation
 )

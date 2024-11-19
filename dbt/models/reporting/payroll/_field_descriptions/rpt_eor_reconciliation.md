@@ -103,3 +103,26 @@ Status of the difference between invoice component and g2n component.
 {% docs rpt_eor_reconciliation__payroll_legal_entity_country_code %}
 Country, in alpha 2 format, of the entity running the payroll
 {% enddocs %}
+
+{% docs rpt_eor_reconciliation__g2n_funding_amount %}
+The funding amount included in G2N report
+{% enddocs %}
+
+{% docs rpt_eor_reconciliation__diff_invoice_g2n_funding %}
+Difference between the invoice component and g2n funding amount, in local currency
+{% enddocs %}
+
+{% docs rpt_eor_reconciliation__diff_invoice_g2n_funding_usd %}
+Difference between the invoice component and g2n funding amount, in USD
+{% enddocs %}
+
+{% docs rpt_eor_reconciliation__funding_reconciliation_status %}
+Status of the difference between invoice component and g2n funding amount.
+"invoiced_correctly" means that the invoice is at the same value as the g2n, 
+"over_invoiced" for invoices with a value higher than the G2N and 
+"under_invoiced" for invoices with a value lower than the G2N
+{% enddocs %}
+
+{% docs rpt_eor_reconciliation__is_entity_validated %}
+Boolean field to identify the entity IDs validated in the EOR reconciliation project with finance team 
+{% enddocs %}
