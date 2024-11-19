@@ -11,6 +11,10 @@
 /* creating a list of fields to use in WHERE statement in two different CTEs */
 {% set hourly_report_types = ['anytime_payroll_fee', 'deposit', 'local_collection_fee', 'management_fee'] %}
 
+/* creating a list of EOR entity ID to be added in report */
+/* ID 27644 = EOR SPAIN, 27670 = EOR CHILE, 27639 = EOR BRAZIL */
+{% set eor_payroll_legal_entity_id = ['27670', '27644', '27639'] %} -- Todo: add a mapping of EOR ID and Country
+
 with date_spine as (
     select distinct first_day_of_month from {{ ref('dim_date') }}
 ),
@@ -119,10 +123,11 @@ invoice_off_cycle as (
    The idea to have an  array agg for the field is to keep the data at G2N report level for each contract
     and therefore match the cycle amount from G2N document with invoice amount without duplicating records
 */
-g2n_regular_cycles as (
+g2n_regular_cycles as ( -- todo: simplify the logic of getting g2n regular and off cycle in different ctes
     select
         r.payroll_event_external_id,
         pc.payroll_legal_entity_id,
+        pc.payroll_legal_entity_country_code,
         pc.payroll_event_type,
         pc.cycle_start_date,
         pc.cycle_end_date,
@@ -171,6 +176,7 @@ g2n_off_cycles as (
     select
         r.payroll_event_external_id,
         pc.payroll_legal_entity_id,
+        pc.payroll_legal_entity_country_code,
         pc.payroll_event_type,
         pc.cycle_start_date,
         pc.cycle_end_date,
@@ -261,6 +267,7 @@ reconciliation as ( -- TODO: separate offcycle from regular cycle logic
         --- Payroll fields
         ig2n.payroll_legal_entity_id,
         le.legal_entity_name,
+        ig2n.payroll_legal_entity_country_code,
         ig2n.g2n_report_id,
         ig2n.g2n_report_item_id,
         ig2n.payroll_event_external_id,
@@ -351,8 +358,7 @@ reconciliation as ( -- TODO: separate offcycle from regular cycle logic
             on date_spine.first_day_of_month = date_trunc(month, ig2n.start_plain_date)
         inner join {{ ref('dim_legal_entity') }} as le
             on ig2n.payroll_legal_entity_id = le.legal_entity_id
-    /* ID 27644 = EOR SPAIN and  27670 = EOR CHILE */
-    where (ig2n.payroll_legal_entity_id = '27670' or ig2n.payroll_legal_entity_id = '27644')
+    where ig2n.payroll_legal_entity_id in ('{{ eor_payroll_legal_entity_id | join("', '") }}') --noqa
 ),
 
 final as (
@@ -368,6 +374,7 @@ final as (
         --- Payroll fields
         payroll_legal_entity_id,
         legal_entity_name,
+        payroll_legal_entity_country_code,
         g2n_report_id,
         g2n_report_item_id,
         payroll_event_external_id,

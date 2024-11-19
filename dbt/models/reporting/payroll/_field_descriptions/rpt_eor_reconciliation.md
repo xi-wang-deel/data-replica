@@ -99,3 +99,7 @@ Status of the difference between invoice component and g2n component.
 "over_invoiced" for invoices with a value higher than the G2N and 
 "under_invoiced" for invoices with a value lower than the G2N
 {% enddocs %}
+
+{% docs rpt_eor_reconciliation__payroll_legal_entity_country_code %}
+Country, in alpha 2 format, of the entity running the payroll
+{% enddocs %}

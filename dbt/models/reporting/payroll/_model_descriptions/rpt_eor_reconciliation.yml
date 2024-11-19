@@ -107,3 +107,7 @@ models:
       - name: reconciliation_status
         description: |
           {{ doc("rpt_eor_reconciliation__reconciliation_status") }}
+
+      - name: payroll_legal_entity_country_code
+        description: |
+          {{ doc("rpt_eor_reconciliation__payroll_legal_entity_country_code") }}          
