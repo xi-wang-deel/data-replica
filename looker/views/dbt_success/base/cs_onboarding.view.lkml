@@ -396,6 +396,13 @@
     description: "Returns TRUE when current_expected_go_live_date is after initial_expected_go_live_date"
   }
 
+  dimension: is_completed_on_time {
+    group_label: "Success Plan Booleans"
+    type: yesno
+    sql: ${TABLE}.is_completed_on_time ;;
+    description: "Boolean that describes the actual on-time completion status for the entity."
+  }
+
   dimension: prmpim_email {
     group_label: "PRM/PIM Dimensions"
     type: string
