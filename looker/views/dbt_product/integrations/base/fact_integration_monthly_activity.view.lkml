@@ -139,6 +139,12 @@ view: fact_integration_monthly_activity {
     description: "The month when integration was deleted."
   }
 
+  dimension: enabled_closed_won_arr {
+    type: number
+    sql: ${TABLE}.enabled_closed_won_arr ;;
+    description: "The amount of closed won ARR attributed to the customer activating an integration. The idea is that if a customer signs up for Deel, then within the first two months after onboarding activates an integration, then we say that the revenue from this deal was in part due to having this integration as the customer would not otherwise have signed the contract."
+  }
+
 #}
 
 ##################

@@ -112,6 +112,14 @@ view: +fact_integration_monthly_activity {
     description: "Count unique organizations."
   }
 
+  measure: sum_enabled_closed_won_arr {
+    type:  sum
+    label: "Total Enabled ARR (Salesforce)"
+    sql: ${enabled_closed_won_arr} ;;
+    drill_fields: [detail*]
+    description: "Total forecast ARR from deals that would not have been possible if this integration had not been available"
+  }
+
   measure: count_organizations_with_active_integrations {
     type: count_distinct
     sql: ${organization_id} ;;
