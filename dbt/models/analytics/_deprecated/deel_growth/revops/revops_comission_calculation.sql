@@ -2,7 +2,8 @@
     materialized = "view",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "revops",
-    tags = ["hourly", "revenue"]
+    tags = ["hourly", "revenue"],
+    enabled = false
 ) }}
 
 with contracts as (
