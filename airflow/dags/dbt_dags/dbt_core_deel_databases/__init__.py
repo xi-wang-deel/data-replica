@@ -82,7 +82,11 @@ def dbt_deel_core_databases():
         deferrable=False,
     )
 
-    @task.branch
+    @task.branch(
+        execution_timeout=datetime.timedelta(minutes=150),
+        provide_context=True,
+        on_failure_callback=slack.send_dbt_failure_alert
+    )
     def dbt_build(**context):
         logger.info("Starting dbt build execution for core database models.")
 
