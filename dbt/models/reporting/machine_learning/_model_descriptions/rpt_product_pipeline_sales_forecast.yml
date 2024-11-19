@@ -1,0 +1,109 @@
+version: 2
+
+models:
+  - name: rpt_product_pipeline_sales_forecast
+    config:
+      group: data_science
+    description: |
+      Owner: Daniel Ko
+
+      Table uses data from Salesforce to forecast number of onboarding contracts.
+    columns:
+      - name: account_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_id") }}
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}
+      - name: country_name
+        description: |
+          {{ doc("int_country__name") }}
+      - name: country_code
+        description: |
+          {{ doc("int_country__alpha_2") }}
+      - name: segment
+        description: |
+          {{ doc("stg_salesforce_deel_users__segment") }}
+      - name: opportunity_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__opportunity_id") }}
+      - name: opportunity_name
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_name") }}
+      - name: opportunity_owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_owner_id") }}
+      - name: opportunity_owner_name
+        description: |
+          {{ doc("stg_salesforce_deel_users__name") }}
+      - name: product_name
+        description: |
+          {{ doc("stg_salesforce_deel_product_info__product_name") }}
+      - name: product_code_list
+      - name: line_item_region
+        description: |
+          {{ doc("int_country__deel_region") }}
+      - name: opportunity_type
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_type") }}
+      - name: stage_name
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__stage_name") }}
+      - name: num_days_since_last_stage_change
+      - name: line_item_created_at
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_created_at") }}
+      - name: opportunity_close_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_close_date") }}
+      - name: first_invoice_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__first_invoice_date") }}
+      - name: order_form_start_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__order_form_start_date") }}
+      - name: order_form_year
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__order_form_year") }}
+      - name: coalesced_line_item_quantity
+        description: |
+          {{ doc("rpt_product_pipeline_sales_forecast__coalesced_line_item_quantity") }}
+      - name: median_net_price
+        description: |
+          {{ doc("rpt_product_pipeline_median_pricing__median_net_price") }}
+      - name: pipeline_class
+        description: |
+          {{ doc("rpt_product_pipeline_sales_forecast__pipeline_class") }}
+      - name: is_stale_opportunity
+        description: |
+          {{ doc("rpt_product_pipeline_sales_forecast__is_stale_opportunity") }}
+      - name: naive_start_date
+        description: |
+          {{ doc("rpt_product_pipeline_sales_forecast__naive_start_date") }}
+      - name: estimated_start_date
+        description: |
+          {{ doc("rpt_product_pipeline_sales_forecast__estimated_start_date") }}
+      - name: later_naive_or_estimated_start_date
+        description: |
+          {{ doc("rpt_product_pipeline_sales_forecast__later_naive_or_estimated_start_date") }}
+      - name: is_unrealistic_later_start_date
+        description: |
+          {{ doc("rpt_product_pipeline_sales_forecast__is_unrealistic_later_start_date") }}
+      - name: adjusted_estimated_start_date
+        description: |
+          {{ doc("rpt_product_pipeline_sales_forecast__adjusted_estimated_start_date") }}
+      - name: num_days_estimated_to_onboarding
+        description: |
+          {{ doc("rpt_product_pipeline_sales_forecast__num_days_estimated_to_onboarding") }}
+      - name: num_days_estimated_in_stage
+        description: |
+          {{ doc("rpt_product_pipeline_sales_forecast__num_days_estimated_in_stage") }}
+      - name: adjusted_quantity
+        description: |
+          {{ doc("rpt_product_pipeline_sales_forecast__adjusted_quantity") }}
+      - name: mrr_sales
+        description: |
+          {{ doc("rpt_product_pipeline_sales_forecast__mrr") }}
+      - name: median_net_price
+        description: |
+          {{ doc("rpt_product_pipeline_sales_forecast__median_net_price") }}

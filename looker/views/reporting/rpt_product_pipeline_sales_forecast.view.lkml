@@ -1,7 +1,7 @@
-view: rpt_product_pipeline_forecast {
+view: rpt_product_pipeline_sales_forecast {
   sql_table_name:
-   -- if dev -- dev_analytics.rpt_machine_learning.rpt_product_pipeline_forecast
-   -- if prod -- analytics.rpt_machine_learning.rpt_product_pipeline_forecast
+   -- if dev -- dev_analytics.rpt_machine_learning.rpt_product_pipeline_sales_forecast
+   -- if prod -- analytics.rpt_machine_learning.rpt_product_pipeline_sales_forecast
    ;;
 
 ##################
@@ -25,7 +25,8 @@ view: rpt_product_pipeline_forecast {
 
   dimension: account_id {
     group_label: "Salesforce Accounts"
-    type: string
+    type: number
+    value_format_name: id
     sql: ${TABLE}.account_id ;;
     description: "Identifier for an account in Salesforce"
   }
@@ -33,6 +34,7 @@ view: rpt_product_pipeline_forecast {
   dimension: organization_id {
     group_label: "Organizations"
     type: number
+    value_format_name: id
     sql: ${TABLE}.organization_id ;;
     description: "The id of each organization in the Deel platform"
   }
@@ -40,15 +42,9 @@ view: rpt_product_pipeline_forecast {
   dimension: entity_id {
     group_label: "Organizations"
     type: number
+    value_format_name: id
     sql: ${TABLE}.entity_id ;;
     description: "Entity number - this is sourced from the gainsight field: vitaly_entity_id_gc"
-  }
-
-  dimension: country_name {
-    group_label: "Organizations"
-    type: string
-    sql: ${TABLE}.country_name ;;
-    description: "Name of the country, to be used for reporting"
   }
 
   dimension: country_code {
@@ -67,7 +63,8 @@ view: rpt_product_pipeline_forecast {
 
   dimension: opportunity_id {
     group_label: "Salesforce Opportunity Dimensions"
-    type: string
+    type: number
+    value_format_name: id
     sql: ${TABLE}.opportunity_id ;;
     description: "Identifier for an opportunity in Salesforce"
   }
@@ -85,7 +82,8 @@ view: rpt_product_pipeline_forecast {
 
   dimension: opportunity_owner_id {
     group_label: "Salesforce Opportunity Dimensions"
-    type: string
+    type: number
+    value_format_name: id
     sql: ${TABLE}.opportunity_owner_id ;;
     description: "The owner of the opportunity"
   }
@@ -142,6 +140,7 @@ view: rpt_product_pipeline_forecast {
   dimension: num_days_since_last_stage_change {
     group_label: "Salesforce Opportunity Dimensions"
     type: number
+    value_format_name: decimal_0
     sql: ${TABLE}.num_days_since_last_stage_change ;;
     description: ""
   }
@@ -188,7 +187,8 @@ view: rpt_product_pipeline_forecast {
 
   dimension: coalesced_line_item_quantity {
     group_label: "Salesforce Opportunity Dimensions"
-    type: string
+    type: number
+    value_format_name: decimal_0
     sql: ${TABLE}.coalesced_line_item_quantity ;;
     description: "Coalesce of line_item_quantity_first_pay_cycle and line_item_quantity in salesforce_opportunity_line_items"
   }
@@ -196,119 +196,9 @@ view: rpt_product_pipeline_forecast {
   dimension: median_net_price {
     group_label: "Salesforce Opportunity Dimensions"
     type: number
+    value_format_name: usd
     sql: ${TABLE}.median_net_price ;;
     description: "Median net price at product name/country grain"
-  }
-
-  dimension: success_plan_name {
-    group_label: "Success Plan Dimensions"
-    type: string
-    sql: ${TABLE}.success_plan_name ;;
-    description: "Name of the success plan in Gainsight"
-    link: {
-      label: "View Success Plan in Gainsight"
-      url: "{{ success_plan_url }}"
-    }
-  }
-
-  dimension: success_plan_url {
-    group_label: "Success Plan Dimensions"
-    type: string
-    sql: ${TABLE}.success_plan_url ;;
-    description: "Link to Success Plan"
-  }
-
-  dimension: success_plan_type {
-    group_label: "Success Plan Dimensions"
-    type: string
-    sql: ${TABLE}.success_plan_type ;;
-    description: "Name of the picklist object"
-  }
-
-  dimension: success_plan_owner_id {
-    group_label: "Success Plan Dimensions"
-    type: string
-    sql: ${TABLE}.success_plan_owner_id ;;
-    description: "Salesforce user ID associated with the GS User"
-  }
-
-  dimension: success_plan_owner_name {
-    group_label: "Success Plan Dimensions"
-    type: string
-    sql: ${TABLE}.success_plan_owner_name ;;
-    description: "Gainsight user name of the success plan owner."
-  }
-
-  dimension: success_plan_status {
-    group_label: "Success Plan Dimensions"
-    type: string
-    sql: ${TABLE}.success_plan_status ;;
-    description: "Name of the picklist object"
-  }
-
-  dimension_group: planned_go_live {
-    group_label: "Success Plan Dimensions"
-    type: time
-    timeframes: [raw, time, date, week, month, quarter, year]
-    sql: ${TABLE}.planned_go_live_date ;;
-    description: "Planned go live date of success plan"
-  }
-
-  dimension_group: actual_go_live {
-    group_label: "Success Plan Dimensions"
-    type: time
-    timeframes: [raw, time, date, week, month, quarter, year]
-    sql: ${TABLE}.actual_go_live_date ;;
-    description: "Actual go live date of success plan"
-  }
-
-  dimension: employees_onboarded {
-    group_label: "Success Plan Dimensions"
-    type: number
-    sql: ${TABLE}.employees_onboarded ;;
-    description: "Sum of employees onboarded in Gainsight projects for an entity"
-  }
-
-  dimension: has_embedded_payroll_enabled {
-    group_label: "Deel Admin Dimensions"
-    type: yesno
-    sql: ${TABLE}.has_embedded_payroll_enabled ;;
-    description: ""
-  }
-
-  dimension: is_soft_gp_enabled {
-    group_label: "Deel Admin Dimensions"
-    type: yesno
-    sql: ${TABLE}.is_soft_gp_enabled ;;
-    description: ""
-  }
-
-  dimension: is_pay_group {
-    group_label: "Deel Admin Dimensions"
-    type: yesno
-    sql: ${TABLE}.is_pay_group ;;
-    description: ""
-  }
-
-  dimension: experience_type {
-    group_label: "Deel Admin Dimensions"
-    type: string
-    sql: ${TABLE}.experience_type ;;
-    description: "Identifies the type of experience (GP or EOR) these settings refer to"
-  }
-
-  dimension: num_active_contracts {
-    group_label: "Deel Admin Dimensions"
-    type: number
-    sql: ${TABLE}.num_active_contracts ;;
-    description: "Count of contracts that ara active in the last month for an entity"
-  }
-
-  dimension: num_active_contracts_parallel {
-    group_label: "Deel Admin Dimensions"
-    type: number
-    sql: ${TABLE}.num_active_contracts_parallel ;;
-    description: "Count of parallel contracts that are active in the last month for an entity"
   }
 
   dimension: pipeline_class {
@@ -367,6 +257,7 @@ view: rpt_product_pipeline_forecast {
   dimension: num_days_estimated_to_onboarding {
     group_label: "Forecast Timings"
     type: number
+    value_format_name: decimal_0
     sql: ${TABLE}.num_days_estimated_to_onboarding ;;
     description: "Typical number of days to onboarding from stage"
   }
@@ -374,58 +265,25 @@ view: rpt_product_pipeline_forecast {
   dimension: num_days_estimated_in_stage {
     group_label: "Forecast Timings"
     type: number
+    value_format_name: decimal_0
     sql: ${TABLE}.num_days_estimated_in_stage ;;
     description: "Typical number of days on current stage"
   }
 
-  dimension_group: coalesced_go_live {
-    group_label: "Forecast Timings"
-    type: time
-    timeframes: [raw, time, date, week, month, quarter, year]
-    sql: ${TABLE}.coalesced_go_live_date ;;
-    description: "Coalesce of actual_go_live_date and planned_go_live_date in cs_onboarding"
-  }
-
-  dimension: quantity_sales {
-    group_label: "Forecast Quantities"
-    type: string
-    sql: ${TABLE}.quantity_sales ;;
-    description: "Equal to coalesced_line_item_quantity if onboarding has yet to begin, 0 otherwise"
-  }
-
-  dimension: quantity_onboarding {
+  dimension: adjusted_quantity {
     group_label: "Forecast Quantities"
     type: number
-    sql: ${TABLE}.quantity_onboarding ;;
-    description: "Equal to employees_onboarded if none of the contracts are on Deel HR yet, 0 otherwise"
-  }
-
-  dimension: adjusted_quantity_sales {
-    group_label: "Forecast Quantities"
-    type: string
-    sql: ${TABLE}.adjusted_quantity_sales ;;
+    value_format_name: decimal_0
+    sql: ${TABLE}.adjusted_quantity ;;
     description: "quantity_sales * typical win rates for sales stage"
   }
 
-  dimension: mrr_sales {
-    group_label: "Forecast Quantities"
-    type: string
-    sql: ${TABLE}.mrr_sales ;;
-    description: "quantity_sales * median_net_price"
-  }
-
-  dimension: mrr_onboarding {
+  dimension: mrr {
     group_label: "Forecast Quantities"
     type: number
-    sql: ${TABLE}.mrr_onboarding ;;
-    description: "quantity_onboarding * median_net_price"
-  }
-
-  dimension: mrr_total {
-    group_label: "Forecast Quantities"
-    type: string
-    sql: ${TABLE}.mrr_total ;;
-    description: "mrr_sales + mrr_onboarding"
+    value_format_name: usd
+    sql: ${TABLE}.mrr ;;
+    description: "adjusted_quantity * median_net_price"
   }
 
 #}
@@ -442,58 +300,22 @@ view: rpt_product_pipeline_forecast {
     sql: ${coalesced_line_item_quantity} ;;
   }
 
-  measure: sum_employees_onboarded {
-    group_label: "Success Plan Dimensions"
-    type: sum
-    sql: ${employees_onboarded} ;;
-  }
-
-  measure: sum_active_contracts {
-    group_label: "Deel Admin Dimensions"
-    type: sum
-    sql: ${num_active_contracts} ;;
-  }
-
-  measure: sum_active_contracts_parallel {
-    group_label: "Deel Admin Dimensions"
-    type: sum
-    sql: ${num_active_contracts_parallel} ;;
-  }
-
-  measure: sum_quantity_sales {
+  measure: sum_adjusted_quantity {
     group_label: "Forecast Quantities"
     type: sum
-    sql: ${quantity_sales} ;;
+    sql: ${adjusted_quantity} ;;
   }
 
-  measure: sum_adjusted_quantity_sales {
+  measure: sum_mrr {
     group_label: "Forecast Quantities"
     type: sum
-    sql: ${adjusted_quantity_sales} ;;
+    sql: ${mrr} ;;
   }
 
-  measure: sum_quantity_onboarding {
+  measure: count_new_entity {
     group_label: "Forecast Quantities"
-    type: sum
-    sql: ${quantity_onboarding} ;;
-  }
-
-  measure: sum_mrr_sales {
-    group_label: "Forecast Quantities"
-    type: sum
-    sql: ${mrr_sales} ;;
-  }
-
-  measure: sum_mrr_onboarding {
-    group_label: "Forecast Quantities"
-    type: sum
-    sql: ${mrr_onboarding} ;;
-  }
-
-  measure: sum_mrr_total {
-    group_label: "Forecast Quantities"
-    type: sum
-    sql: ${mrr_total} ;;
+    type:  count
+    filters: [opportunity_type: "New Business"]
   }
 
 #}
