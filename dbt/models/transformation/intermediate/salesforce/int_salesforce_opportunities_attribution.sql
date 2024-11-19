@@ -26,6 +26,7 @@ prospects as (
 opportunities as (
     select
         opportunity_id,
+        opportunity_owner_id,
         opportunity_name,
         opportunity_type,
         stage_name,
@@ -64,6 +65,7 @@ touchpoints_opportunities as (
         opportunities.sales_qualified_date,
         opportunities.opportunity_close_date,
         opportunities.opportunity_id,
+        opportunities.opportunity_owner_id,
         opportunities.opportunity_name,
         opportunities.opportunity_type,
         opportunities.stage_name,
@@ -129,6 +131,7 @@ final as (
         {{ dbt_utils.generate_surrogate_key(['touchpoint_id', 'opportunity_id']) }} as unique_key,
         touchpoint_id,
         opportunity_id,
+        opportunity_owner_id,
 
         --Strings
         opportunity_name,

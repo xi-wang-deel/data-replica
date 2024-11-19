@@ -35,6 +35,7 @@ select
     prospects.lead_id,
     prospects.hubspot_id,
     opportunities.opportunity_id,
+    opportunities.opportunity_owner_id,
     prospects.account_id,
     prospects.heap_id,
     prospects.prospect_owner_id,
