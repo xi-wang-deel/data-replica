@@ -1,0 +1,10 @@
+storage:
+  use_s3: yes
+  s3_bucket: "deel-data-dev"  # Only used if use_s3 is true
+  s3_prefix: "snowflake_snapshots/raw"  # Only used if use_s3 is true
+  local_path: "/airflow/dags/classification/ingestion_classification/s3_mock/snowflake_snapshots/raw"  # Only used if use_s3 is false
+
+file_names:
+  changes: "detected_changes.metadata.json"
+  results: "classification_results.metadata.json"
+  metrics: "performance_metrics.metadata.json"

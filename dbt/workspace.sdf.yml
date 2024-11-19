@@ -1,0 +1,107 @@
+workspace:
+  edition: '1.3'
+  name: snowflake
+  includes:
+  - path: target/compiled/sdf/models
+    index: catalog-schema-table-name
+  - path: target/compiled/sdf/snapshots
+    index: catalog-schema-table-name
+  - path: classification/target
+    index: catalog-schema-table-name
+  - path: classification/
+    type: metadata
+
+  defaults:
+    environment: dbg
+    dialect: snowflake
+    catalog: TRANSFORMATION
+    schema: DBT
+
+  integrations:
+    - provider: snowflake
+      type: database
+      sources:
+        - pattern: RAW.*.*
+        - pattern: SAND_ELIJAHE_RAW.*.*
+        - pattern: GONG.*.*
+        - pattern: FUNNEL_RAW_IMPORT.*.*
+        - pattern: BRAZE_RAW_EVENTS_DATA_SHARE.*.*
+        - pattern: TRANSFORMATION.*.*
+        - pattern: ANALYTICS.*.*
+        - pattern: PEOPLE_ANALYTICS.*.*
+        - pattern: OUTBOUND_INTEGRATIONS.*.*
+        - pattern: CUSTOMER_ANALYTICS_REPORTING.*.*
+        - pattern: DEV_CUSTOMER_ANALYTICS_REPORTING.*.*
+        - pattern: DEV_ANALYTICS.*.*
+        - pattern: DEV_TRANSFORMATION.*.*
+
+
+  excludes:
+    - path: target/compiled/sdf/models/**/*.sdf.yml
+    - path: target/compiled/sdf/models/SAND_ELIJAHE_TRANSFORMATION/sales/int_*gong*
+    - path: target/compiled/sdf/models/DEV_TRANSFORMATION/sales/int_*gong*
+    - path: target/compiled/sdf/models/sand_elijahe_transformation/staging/gong_deel/*.sql
+    - path: target/compiled/sdf/models/sand_elijahe_transformation/dbt_internal_metrics/airflow_logs.sql
+    - path: target/compiled/sdf/models/TRANSFORMATION/dbt_internal_metrics/airflow_logs.sql
+    - path: ddls/sand_elijahe_transformation/INTERNAL_METRICS/STG_DBT_ARTIFACTS*.sql
+    - path: ddls/TRANSFORMATION/INTERNAL_METRICS/STG_DBT_ARTIFACTS*.sql
+    - path: target/compiled/sdf/models/SAND_ELIJAHE_ANALYTICS/dbt_admin/dbt_project_evaluator_warnings.sql
+    - path: ddls/ANALYTICS/PUBLIC/DBT_CUSTOMER_TEST.sql
+    - path: ddls/ANALYTICS/PUBLIC/DBT_VIEW_CUSTOMER_TEST.sql
+    - path: ddls/SAND_ELIJAHE_ANALYTICS/PUBLIC/DBT_CUSTOMER_TEST.sql
+    - path: target/compiled/sdf/models/SAND_ELIJAHE_ANALYTICS/dbt_admin/fact_dbt_model_executions.sql
+    - path: ddls/SAND_ELIJAHE_ANALYTICS/PUBLIC/DBT_VIEW_CUSTOMER_TEST.sql
+    - path: target/compiled/sdf/models/DEV_CUSTOMER_ANALYTICS_REPORTING/**
+    - path: target/compiled/sdf/models/DEV_ANALYTICS/dbt_machine_learning/fincrime_monitoring_risk_scoring_signals.sql
+    - path: target/compiled/sdf/models/SAND_ELIJAHE_TRANSFORMATION/contracts/int_eor_duplicate_contracts.sql
+    - path: target/compiled/sdf/models/SAND_ELIJAHE_TRANSFORMATION/data_internal/int_snowflake_column_lineage_paths.sql
+    - path: target/compiled/sdf/models/SAND_ELIJAHE_TRANSFORMATION/fintech/int_client_balance_prefunding_transactions.sql
+    - path: target/compiled/sdf/models/DEV_ANALYTICS/treasury/ic_forecast_model_input_synthetic_due_payment.sql
+    - path: target/compiled/sdf/models/DEV_TRANSFORMATION/contracts/int_eor_duplicate_contracts.sql
+    - path: target/compiled/sdf/models/DEV_TRANSFORMATION/data_internal/int_snowflake_column_lineage_paths.sql
+    - path: target/compiled/sdf/models/DEV_TRANSFORMATION/fintech/int_client_balance_prefunding_transactions.sql
+    - path: target/compiled/sdf/models/DEV_TRANSFORMATION/marketing/int_paid_platforms_salesforce_campaigns.sql
+    - path: target/compiled/sdf/models/DEV_TRANSFORMATION/marketing/int_amplitude_sessions.sql
+    - path: target/compiled/sdf/models/DEV_TRANSFORMATION/marketing/int_amplitude_events.sql
+    - path: target/compiled/sdf/models/DEV_TRANSFORMATION/marketing/int_paid_platforms_salesforce_campaigns.sql
+    - path: target/compiled/sdf/models/DEV_TRANSFORMATION/core/int_sessions_daily.sql
+    - path: target/compiled/sdf/models/DEV_TRANSFORMATION/customer_success/int_organization_engagement_daily.sql
+    - path: target/compiled/sdf/models/DEV_ANALYTICS/rpt_commissions/rpt_sales_crediting_bookings.sql
+    - path: target/compiled/sdf/models/DEV_TRANSFORMATION/stg_snowflake_public/stg_snowflake_public_deel__database_storage_usage_history.sql
+
+---
+
+config:
+  name: scripts
+  description: Below are the 4 reserved keywords for scripts
+  properties:
+    pre-compile: >
+      python /Users/elijahevans/PycharmProjects/data/airflow/dags/classification/metadata_service/services/get_source_classifiers.py
+    post-compile: >
+      python classification/metadata_service/write_classifiers.py
+
+---
+table:
+  name: sand_elijahe_transformation.dbt.countries
+  dialect: snowflake
+  location: data/countries.csv
+  file-format: csv
+  with-header: true
+
+---
+table:
+  name: sand_elijahe_transformation.dbt.card_mcc_codes
+  dialect: snowflake
+  location: data/card_mcc_codes.csv
+  file-format: csv
+  with-header: true
+
+---
+table:
+  name: sand_elijahe_transformation.dbt.dim_typeform_questions
+  dialect: snowflake
+  location: data/dim_typeform_questions.csv
+  file-format: csv
+  with-header: true
+
+---

@@ -86,3 +86,4 @@ dbt/models/reporting/commissions @juliano-garcia-deel @floss-pearson-deel @elija
 /.github @leonardo-henriques-deel @muhammad-bilal-deel @martin-wanjiru-deel @juan-domingos-deel @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel
 /airflow/dags/dbt_dags @leonardo-henriques-deel @muhammad-bilal-deel @martin-wanjiru-deel @juan-domingos-deel @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel
 /orchestration/dbt_test @leonardo-henriques-deel @muhammad-bilal-deel @martin-wanjiru-deel @juan-domingos-deel @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel
+/dbt/classification @leonardo-henriques-deel @muhammad-bilal-deel @martin-wanjiru-deel @juan-domingos-deel @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel

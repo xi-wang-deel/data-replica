@@ -1,0 +1,69 @@
+classifier:
+  name: IDENTIFIER
+  description: Direct identifiers that can uniquely identify an individual
+  labels:
+      - name: NAME
+        description: First, middle, or last name of a person
+      - name: EMAIL
+        description: Email address
+      - name: URL
+        description: Web URL containing identifying information
+      - name: STREET_ADDRESS
+        description: Physical street address
+      - name: ORGANIZATION_IDENTIFIER
+        description: Unique identifier for an organization
+      - name: PASSPORT
+        description: Passport number or details
+      - name: PHONE_NUMBER
+        description: Telephone or mobile number
+      - name: IP_ADDRESS
+        description: Internet Protocol address
+      - name: BANK_ACCOUNT
+        description: Bank account information
+      - name: PAYMENT_CARD
+        description: Credit card or payment card details
+      - name: TAX_IDENTIFIER
+        description: Tax identification number
+      - name: NATIONAL_IDENTIFIER
+        description: National ID number or similar government identifier
+---
+
+classifier:
+  name: SENSITIVE
+  description: Information that requires special handling and protection
+  labels:
+      - name: SALARY
+        description: Income or salary information
+
+---
+
+classifier:
+  name: QUASI_IDENTIFIER
+  description: Attributes that could indirectly identify an individual when combined
+  labels:
+      - name: LONGITUDE
+        description: Geographic longitude coordinate
+      - name: COUNTRY
+        description: Country of residence or location
+      - name: ADMINISTRATIVE_AREA_1
+        description: First-level administrative area (e.g., state, province)
+      - name: ADMINISTRATIVE_AREA_2
+        description: Second-level administrative area (e.g., county, region)
+      - name: OCCUPATION
+        description: Job title or professional role
+      - name: POSTAL_CODE
+        description: Postal or ZIP code
+      - name: MARITAL_STATUS
+        description: Marital or relationship status
+      - name: LATITUDE
+        description: Geographic latitude coordinate
+      - name: CITY
+        description: City or municipality
+      - name: DATE_OF_BIRTH
+        description: Date of birth
+      - name: GENDER
+        description: Gender identity
+      - name: ETHNICITY
+        description: Ethnic background or identity
+      - name: AGE
+        description: Age of individual

@@ -135,66 +135,66 @@ touchpoints_opportunities as (
 touchpoints_conversions as (
     select
         -- IDs
-        top.touchpoint_id,
-        top.account_id,
-        top.salesforce_campaign_id,
-        top.opportunity_id,
+        topp.touchpoint_id,
+        topp.account_id,
+        topp.salesforce_campaign_id,
+        topp.opportunity_id,
 
         -- Strings
         ac.account_country_iso_code,
-        lower(top.utm_medium) as utm_medium,
-        lower(top.utm_source) as utm_source,
-        lower(top.utm_campaign) as utm_campaign,
-        top.utm_content,
-        top.utm_term,
-        top.utm_place,
-        top.salesforce_campaign_name,
-        top.touchpoint_source,
-        top.qualifying_source_category,
+        lower(topp.utm_medium) as utm_medium,
+        lower(topp.utm_source) as utm_source,
+        lower(topp.utm_campaign) as utm_campaign,
+        topp.utm_content,
+        topp.utm_term,
+        topp.utm_place,
+        topp.salesforce_campaign_name,
+        topp.touchpoint_source,
+        topp.qualifying_source_category,
         coalesce(oli.business_unit, 'no_business_unit_attributed') as business_unit,
         coalesce(oli.primary_product_code, 'no_primary_product_attributed') as primary_product_code,
         coalesce(ac.account_owner_region, 'no_region_attributed') as account_owner_region,
         coalesce(ac.account_owner_sub_region, 'no_sub_region_attributed') as account_owner_sub_region,
         coalesce(ac.account_owner_segment, 'no_segment_attributed') as account_owner_segment,
-        coalesce(top.opportunity_owner_region, 'no_sub_region_attributed') as opportunity_owner_region,
-        coalesce(top.opportunity_owner_sub_region, 'no_sub_region_attributed') as opportunity_owner_sub_region,
-        coalesce(top.opportunity_owner_segment, 'no_segment_attributed') as opportunity_owner_segment,
+        coalesce(topp.opportunity_owner_sub_region, 'no_sub_region_attributed') as opportunity_owner_sub_region,
+        coalesce(topp.opportunity_owner_segment, 'no_segment_attributed') as opportunity_owner_segment,
+        coalesce(topp.opportunity_owner_region, 'no_sub_region_attributed') as opportunity_owner_region,
 
         -- Numerics
         ac.accounts_marketing_qualified,
         ac.accounts_demo_occurred,
         ac.accounts_sales_ready,
         ac.accounts_sales_working,
-        top.marketing_direct,
-        top.marketing_influenced,
-        top.sales_qualified,
-        top.closed_won,
+        topp.marketing_direct,
+        topp.marketing_influenced,
+        topp.sales_qualified,
+        topp.closed_won,
         oli.expected_arr as pipeline_arr_generated,
         oli.expected_mrr as pipeline_mrr_generated,
-        top.sqo_closed_won_ratio_last_month * oli.expected_arr as estimated_arr_forecast,
-        iff(top.stage_name = 'Closed Won', oli.expected_arr, 0) as closed_won_arr,
+        topp.sqo_closed_won_ratio_last_month * oli.expected_arr as estimated_arr_forecast,
+        iff(topp.stage_name = 'Closed Won', oli.expected_arr, 0) as closed_won_arr,
         1 / iff(oli.opportunity_num_items = 0, 1, oli.opportunity_num_items) as product_opportunity_multiplier,
-        1 / iff(top.opportunity_num_touches = 0, 1, top.opportunity_num_touches) as opportunity_multiplier,
+        1 / iff(topp.opportunity_num_touches = 0, 1, topp.opportunity_num_touches) as opportunity_multiplier,
         -- account gets the touches of all its Opps!
-        coalesce(count(top.touchpoint_id) over (partition by top.account_id), 1) as account_num_touches,
+        coalesce(count(topp.touchpoint_id) over (partition by topp.account_id), 1) as account_num_touches,
         1 / iff(account_num_touches = 0, 1, account_num_touches) as account_multiplier,
 
         -- Booleans
-        top.is_marketing_direct,
-        top.is_marketing_influenced,
+        topp.is_marketing_direct,
+        topp.is_marketing_influenced,
 
         -- Dates
-        top.sales_qualified_date,
+        topp.sales_qualified_date,
 
         -- Timestamps
-        top.touched_at
+        topp.touched_at
 
     from
-        touchpoints_opportunities as top
+        touchpoints_opportunities as topp
         left join opportunity_line_items as oli
-            on top.opportunity_id = oli.opportunity_id
+            on topp.opportunity_id = oli.opportunity_id
         left join account_conversions as ac
-            on top.account_id = ac.account_id
+            on topp.account_id = ac.account_id
 ),
 
 

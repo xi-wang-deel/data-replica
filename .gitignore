@@ -184,6 +184,12 @@ package-lock.json
 package.json
 node_modules/
 
+# Classification Target
+dbt/classification/classification_target
+dbt/classification/classification_output
+
+# SDF Target
+dbt/sdftarget
 
 # tmp files generated for ERD
 orchestration/erd_generator/outputs/*
