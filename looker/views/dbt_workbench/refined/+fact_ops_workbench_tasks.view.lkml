@@ -182,6 +182,61 @@ view: +fact_ops_workbench_tasks {
     filters: [is_breached_sla: "yes"]
     value_format_name: decimal_0
   }
+
+  measure: count_completed_tasks {
+    type: count_distinct
+    sql: ${task_id};;
+    filters: [status: "COMPLETED"]
+    drill_fields: [drill_details*]
+    description: "The number of completed status tasks"
+    value_format_name: decimal_0
+  }
+
+  measure: count_closed_tasks {
+    type: count_distinct
+    sql: ${task_id};;
+    filters: [status: "CLOSED"]
+    drill_fields: [drill_details*]
+    description: "The number of CLOSED status tasks"
+    value_format_name: decimal_0
+  }
+
+  measure: count_on_hold_tasks {
+    type: count_distinct
+    sql: ${task_id};;
+    filters: [status: "ON_HOLD"]
+    drill_fields: [drill_details*]
+    description: "The number of ON_HOLD status tasks"
+    value_format_name: decimal_0
+  }
+
+  measure: count_escalated_tasks {
+    type: count_distinct
+    sql: ${task_id};;
+    filters: [status: "ESCALATED"]
+    drill_fields: [drill_details*]
+    description: "The number of ESCALATED status tasks"
+    value_format_name: decimal_0
+  }
+
+  measure: count_in_progress_tasks {
+    type: count_distinct
+    sql: ${task_id};;
+    filters: [status: "IN_PROGRESS"]
+    drill_fields: [drill_details*]
+    description: "The number of IN_PROGRESS status tasks"
+    value_format_name: decimal_0
+  }
+
+  measure: count_to_do_tasks {
+    type: count_distinct
+    sql: ${task_id};;
+    filters: [status: "TO_DO"]
+    drill_fields: [drill_details*]
+    description: "The number of TO_DO status tasks"
+    value_format_name: decimal_0
+  }
+
 #}
 
 #########################################
