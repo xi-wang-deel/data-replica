@@ -23,7 +23,19 @@ time_off_requests as (
 
 invoices as (
     select distinct organization_id
-    from {{ ref('base_invoices') }}
+    from {{ ref('int_child_invoices') }}
+    where is_paid
+
+    union
+
+    select distinct organization_id
+    from {{ ref('int_payment_statements') }}
+    where is_paid
+
+    union
+
+    select distinct organization_id
+    from {{ ref('int_refund_statements') }}
     where is_paid
 ),
 
