@@ -6,17 +6,19 @@ models:
       group: payroll
     description: |
 
-      Table storing active global payroll contracts in day granularity.
+      Table storing active global payroll contracts with payroll cycle information in day granularity
+
     columns:
       - name: unique_key
-        description: Surrogate key generated with the fields "activity_date" and "contract_oid"
+        description: |
+          {{ doc("fact_gp_employments_activity__unique_key") }}
         data_tests:
           - not_null
           - unique
 
       - name: contract_oid
         description: |
-          {{ doc("fact_gp_employments_activity__contract_oid") }}
+          {{ doc("int_contract_milestone_dates__contract_oid") }}
 
       - name: contractor_profile_id
         description: |
@@ -24,7 +26,7 @@ models:
 
       - name: employment_id
         description: |
-          {{ doc("fact_gp_employments_activity__employment_id") }}
+          {{ doc("int_deel_employment_enriched__employment_id") }}
 
       - name: gp_contract_id
         description: |
@@ -32,15 +34,15 @@ models:
 
       - name: organization_id
         description: |
-          {{ doc("fact_gp_employments_activity__organization_id") }}
+          {{ doc("int_contract_activity_daily__organization_id") }}
 
       - name: payroll_event_id
         description: |
-          {{ doc("fact_gp_employments_activity__payroll_event_id") }}
+          {{ doc("int_deel_employment_payroll_events_joined__payroll_event_id") }}
 
       - name: payroll_legal_entity_id
         description: |
-          {{ doc("fact_gp_employments_activity__payroll_legal_entity_id") }}
+          {{ doc("int_deel_employment_payroll_events_joined__payroll_legal_entity_id") }}
 
       - name: is_parallel_payroll
         description: |
@@ -48,7 +50,7 @@ models:
 
       - name: payroll_event_type
         description: |
-          {{ doc("fact_gp_employments_activity__payroll_event_type") }}
+          {{ doc("int_deel_employment_payroll_events_joined__payroll_event_type") }}
 
       - name: activity_date
         description: |
