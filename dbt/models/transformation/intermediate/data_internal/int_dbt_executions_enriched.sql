@@ -1,4 +1,4 @@
--- int_dbt_executions_enriched.sql
+-- int_dbt_executions_enriched
 
 {{ config(
     schema = 'data_internal',
@@ -90,7 +90,10 @@ parent_mapping as ( -- todo: update this to use a historical perspective
         *,
         'test.snowflake.' || split_part(node_id, '.', 3) as node_id_cleaned
     from {{ ref('stg_dbt_manifest_deel__parent_map') }}
-    where node_resource_type = 'test'
+    where
+        node_resource_type = 'test'
+        and parent_node_resource_type in ('model', 'snapshot')
+
 ),
 
 manifest_nodes as ( -- todo: update this to use a historical perspective
