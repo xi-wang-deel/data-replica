@@ -6,10 +6,10 @@ from datetime import timedelta, datetime
 from deel_custom_packages.utils.airflow_utils import log, is_prod
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
 from deel_custom_packages.utils.slack_utils import slack, SlackFormatter, TEST_SLACK_CHANNEL
+from deel_custom_packages.operators.bash import CustomBashOperator
 from deel_custom_packages.utils.snowflake_utils import execute_query
 import ast
 import os
-import subprocess
 import yaml
 
 
@@ -72,20 +72,10 @@ for alert in alert_configs:
             op_args=[alert.get("dbt_command")],
         )
 
-        @task
-        def run_dbt(dbt_command: str):
-            """
-            Executed a dbt command
-            """
-            log.info(f"running the dbt command: {dbt_command} {DBT_CONFIG}")
-            result = subprocess.run(
-                f"{dbt_command} {DBT_CONFIG}",
-                shell=True,
-                check=True,
-                text=True,
-                capture_output=True
-            )
-            return result.stdout.strip()
+        run_dbt = CustomBashOperator(
+            task_id="run_dbt",
+            bash_command=f"{alert.get('dbt_command')} {DBT_CONFIG}"
+        )
 
         @task
         def skip_dbt():
@@ -196,7 +186,6 @@ for alert in alert_configs:
             print("ending task")
 
         t_start_task = start_task()
-        t_run_dbt = run_dbt(alert.get("dbt_command"))
         t_skip_dbt = skip_dbt()
         t_run_query = run_query(alert["query_path"])
         t_send_alert = send_slack_alert(
@@ -209,6 +198,6 @@ for alert in alert_configs:
         )
         t_end_task = end_task()
 
-        t_start_task >> branch_task >> [t_run_dbt, t_skip_dbt] >> t_run_query >> t_send_alert >> t_end_task
+        t_start_task >> branch_task >> [run_dbt, t_skip_dbt] >> t_run_query >> t_send_alert >> t_end_task
 
     slack_alerts_dag()
