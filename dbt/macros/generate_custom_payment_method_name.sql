@@ -11,6 +11,9 @@ case
             and w.type in ('philippinesmobile', 'kenya_mobile', 'russiarapida', 'ghana_mobile', 'singapore_paynow',
                             'hong_kong_fps', 'malaysian_duitnow', 'indian_upi', 'indonesianmobile', 'australian_bpay')
         then 'E-wallet Bank Transfer'
+    when w.payment_method = 'pix'
+            and p.provider = 'dlocal'
+        then 'E-wallet Bank Transfer'
     -- bank transfer slicing
     when w.payment_method = 'bank_transfer'
             and p.provider = 'jpmorgan'
@@ -40,6 +43,7 @@ case
     when w.payment_method = 'bank_transfer' and p.provider = 'bts' then 'Local Bank Transfer'
     when w.payment_method = 'bank_transfer' and p.provider = 'payoneer' then 'Local Bank Transfer'
     when w.payment_method = 'bank_transfer' and p.provider = 'paysend' then 'Local Bank Transfer'
+    when w.payment_method = 'bank_transfer' and p.provider = 'rapyd' then 'Local Bank Transfer'
     when w.payment_method = 'bank_transfer' and p.provider is null then 'Local Bank Transfer'
     -- wallet transfers
     when w.payment_method in ('transferwise', 'revolut', 'payoneer', 'pay_pal', 'astropay', 'dolarapp') then 'Wallet Transfer'
