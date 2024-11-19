@@ -1,0 +1,91 @@
+name: 'Get Changed Files'
+description: 'A reusable composite action to detect changed files and set flags for checks'
+
+runs:
+  using: "composite"
+  steps:
+    - name: Get all changed files
+      id: changed-files
+      uses: tj-actions/changed-files@v40
+      with:
+        files_yaml: |
+          dbt:            
+            - dbt/**
+          airflow:
+            - airflow/**
+          sql:
+            - '**.sql'
+          python:
+            - '**.py'
+          every:
+            - '**'
+        include_all_old_new_renamed_files: true
+
+    - name: Set Changed Files Outputs
+      id: set-outputs
+      env:
+        DBT_ALL_CHANGED_FILES: ${{ steps.changed-files.outputs.dbt_all_changed_files }}
+        AIRFLOW_ALL_CHANGED_FILES: ${{ steps.changed-files.outputs.airflow_all_changed_files }}
+        SQL_ALL_CHANGED_FILES: ${{ steps.changed-files.outputs.sql_all_changed_files }}
+        PYTHON_ALL_CHANGED_FILES: ${{ steps.changed-files.outputs.python_all_changed_files }}
+        DELETED_FILES: ${{ steps.changed-files.outputs.every_deleted_files }}
+        RENAMED_FILES: ${{ steps.changed-files.outputs.all_old_new_renamed_files }}
+        CHANGED_FILES: ${{ steps.changed-files.outputs.every_all_changed_files }}
+      shell: bash
+      run: |
+        echo "dbt changed files:\n $DBT_ALL_CHANGED_FILES"
+        echo "SQL changed files:\n $SQL_ALL_CHANGED_FILES"
+        echo "PYTHON changed files:\n $PYTHON_ALL_CHANGED_FILES"
+        echo "AIRFLOW changed files:\n $AIRFLOW_ALL_CHANGED_FILES"
+        echo "CHANGED FILES:\n $CHANGED_FILES"
+
+        # Handle renamed files
+        IFS=' ' read -r -a renamed_files_array <<< "$RENAMED_FILES"
+        old_file_names=()
+        for element in "${renamed_files_array[@]}"; do
+          old_file_names+=("$(echo $element | cut -d',' -f1)")
+        done
+        
+        changed_dbt_models=()
+        # removes dbt/ prefix.
+        for file in ${DBT_ALL_CHANGED_FILES[@]}; do          
+              changed_dbt_models+=($(echo "$file" | sed 's|^dbt/||'))
+        done
+        
+        # merge renamed files old name with deleted files.
+        all_deleted_files=("${old_file_names[@]} $DELETED_FILES")
+        echo "Deleted files all: ${all_deleted_files[@]}"
+        
+        # Set outputs                
+        echo "changed_files=$CHANGED_FILES" >> "$GITHUB_ENV"
+        echo "changed_py_files=$PYTHON_ALL_CHANGED_FILES" >> "$GITHUB_ENV"
+        echo "changed_sql_files=$SQL_ALL_CHANGED_FILES" >> "$GITHUB_ENV"
+        echo "changed_dbt_files=$DBT_ALL_CHANGED_FILES" >> "$GITHUB_ENV"
+        echo "changed_dbt_models=$changed_dbt_models" >> "$GITHUB_ENV"
+        echo "changed_airflow_files=$AIRFLOW_ALL_CHANGED_FILES" >> "$GITHUB_ENV"
+        echo "deleted_files=${all_deleted_files[@]}" >> "$GITHUB_ENV"
+        
+        # Set branching checkers
+        if [ "${PYTHON_ALL_CHANGED_FILES[*]}" != "" ]; then
+          echo "run_py_checks=true" >> "$GITHUB_ENV"
+        else
+          echo "run_py_checks=false" >> "$GITHUB_ENV"
+        fi
+
+        if [ "${SQL_ALL_CHANGED_FILES[*]}" != "" ]; then
+          echo "run_sql_checks=true" >> "$GITHUB_ENV"
+        else
+          echo "run_sql_checks=false" >> "$GITHUB_ENV"
+        fi
+
+        if [ "${DBT_ALL_CHANGED_FILES[*]}" != "" ]; then
+          echo "run_dbt_checks=true" >> "$GITHUB_ENV"
+        else
+          echo "run_dbt_checks=false" >> "$GITHUB_ENV"
+        fi
+
+        if [ "${AIRFLOW_ALL_CHANGED_FILES[*]}" != "" ]; then
+          echo "run_airflow_checks=true" >> "$GITHUB_ENV"
+        else
+          echo "run_airflow_checks=false" >> "$GITHUB_ENV"
+        fi

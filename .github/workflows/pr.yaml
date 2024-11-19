@@ -18,133 +18,32 @@ env:
     SNOWFLAKE_PEOPLE_ANALYTICS_DB: PR${{ github.event.number }}_PEOPLE_ANALYTICS
     SNOWFLAKE_CUSTOMER_ANALYTICS_REPORTING_DB: PR${{ github.event.number }}_CUSTOMER_ANALYTICS_REPORTING
     PYTHONPATH: ${{ github.workspace }}
-    CI: 'true'  # Setting CI variable to true for DBT standard CI checks
+    CI: 'true'  # Setting CI variable to true for DBT standard CI checks.
     ENVIRONMENT: "ci"
+    PYTHON_VERSION: "3.11.7"
 jobs:
-  # Job to use the composite action to detect changed files and set check flags
   get_changed_files:
     runs-on: [global-general]
     outputs:
-      run_py_checks: ${{ steps.set-branching-checkers.outputs.run_py_checks }}
-      run_sql_checks: ${{ steps.set-branching-checkers.outputs.run_sql_checks }}
-      run_dbt_checks: ${{ steps.changed-dbt-models.outputs.run_dbt_checks }}
-      run_airflow_checks: ${{ steps.changed-airflow-files.outputs.run_airflow_checks }}
-      changed_files: ${{ steps.changed-files.outputs.all_changed_files }}
-      deleted_files: ${{ steps.append-renamed-files.outputs.deleted_files }}
-      changed_sql_files: ${{ steps.changed-sql-files.outputs.all_changed_files }}
-      changed_py_files: ${{ steps.changed-py-files.outputs.all_changed_files }}
-      changed_dbt_models: ${{ steps.changed-dbt-models.outputs.changed_dbt_models }}
-      changed_airflow_files: ${{ steps.changed-airflow-files.outputs.changed_airflow_files }}
-      deleted_airflow_files: ${{ steps.changed-airflow-files.outputs.deleted_airflow_files }}      
-      
+      changed_files: ${{ env.changed_files }}
+      changed_py_files: ${{ env.changed_py_files }}
+      changed_dbt_files: ${{ env.changed_dbt_files }}
+      changed_dbt_models: ${{ env.changed_dbt_models }}
+      changed_airflow_files: ${{ env.changed_airflow_files }}
+      deleted_files: ${{ env.deleted_files }}
+      changed_sql_files: ${{ env.changed_sql_files }}
+      # add the other outputs here
+      run_sql_checks: ${{ env.run_sql_checks }}
+      run_py_checks: ${{ env.run_py_checks }}
+      run_dbt_checks: ${{ env.run_dbt_checks }}
+      run_airflow_checks: ${{ env.run_airflow_checks }}
     steps:
       - uses: actions/checkout@v3
-      - name: Get changed files
-        id: changed-files
-        uses: tj-actions/changed-files@v40
-        with:
-          include_all_old_new_renamed_files: true
 
-      - name: Get changed sql files
-        id: changed-sql-files
-        uses: tj-actions/changed-files@v40
-        with:
-          files: |
-            **.sql
-
-      - name: Get changed python files
-        id: changed-py-files
-        uses: tj-actions/changed-files@v40
-        with:
-          files: |
-            **.py
-
-      - name: Get change dbt models
-        id: changed-dbt-models
-        env:
-          CHANGED_FILES: ${{ steps.changed-files.outputs.all_changed_files }}
-        run: |
-          EMPTY_ARRAY=()
-          echo EMPTY_ARRAY=${EMPTY_ARRAY[@]} >> $GITHUB_ENV
-          changed_models=()
-          for file in ${CHANGED_FILES[@]}; do
-            if [[ $file == "dbt/"* ]]; then
-                changed_models+=($(echo "$file" | sed 's|^dbt/||'))
-            fi
-          done
-          echo "Found ${#changed_models[@]} dbt file."
-          echo "changed_dbt_models=${changed_models[@]}" >> "$GITHUB_OUTPUT"
-          if [ "${changed_models[*]}" != "${EMPTY_ARRAY[*]}" ]; then
-            echo "run_dbt_checks=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "run_dbt_checks=false" >> "$GITHUB_OUTPUT"
-          fi
-
-      # Gets files old name/path that were renamed/moved and adds it to the deleted files list.
-      - name: Append renamed files
-        id: append-renamed-files
-        env:
-          DELETED_FILES: ${{ steps.changed-files.outputs.deleted_files }}
-          RENAMED_FILES: ${{ steps.changed-files.outputs.all_old_new_renamed_files }}
-        run: | 
-          IFS=' ' read -r -a array <<< "$RENAMED_FILES"
-          new_deleted_files=""
-          for element in "${array[@]}"; do
-            first_value=$(echo $element | cut -d',' -f1)
-            new_deleted_files="$new_deleted_files $first_value"
-          done
-          new_deleted_files=$(echo $new_deleted_files | xargs)
-          DELETED_FILES="$DELETED_FILES $new_deleted_files"
-          echo "deleted_files=${DELETED_FILES[@]}" >> "$GITHUB_OUTPUT"
-          echo "Renamed files: ${RENAMED_FILES[@]}"
-          echo "Deleted files: ${DELETED_FILES[@]}"
-
-      - name: Get changed Airflow files
-        id: changed-airflow-files
-        env:
-          CHANGED_FILES: ${{ steps.changed-files.outputs.all_changed_files }}
-          DELETED_FILES: ${{ steps.append-renamed-files.outputs.deleted_files }}
-        run: |
-          EMPTY_ARRAY=()
-          echo EMPTY_ARRAY=${EMPTY_ARRAY[@]} >> $GITHUB_ENV
-          changed_airflow_files=()
-          deleted_airflow_files=()          
-          for file in ${CHANGED_FILES[@]}; do
-            if [[ $file == "airflow/"* ]]; then
-                changed_airflow_files+=($file)
-            fi          
-          done
-          for file in ${DELETED_FILES[@]}; do
-            if [[ $file == "airflow/"* ]]; then
-                deleted_airflow_files+=($file)
-            fi          
-          done
-          if [ "${changed_airflow_files[*]}" != "${EMPTY_ARRAY[*]}" ] || [ "${deleted_airflow_files[*]}" != "${EMPTY_ARRAY[*]}" ]; then
-            echo "run_airflow_checks=true" >> "$GITHUB_OUTPUT"
-          else            
-            echo "run_airflow_checks=false" >> "$GITHUB_OUTPUT"
-          fi
-          echo "Found ${#changed_airflow_files[@]} airflow file."
-          echo "changed_airflow_files=${changed_airflow_files[@]}" >> "$GITHUB_OUTPUT"
-          echo "deleted_airflow_files=${deleted_airflow_files[@]}" >> "$GITHUB_OUTPUT"
-      - name: set branching checkers
-        id: set-branching-checkers
-        env:
-          CHANGED_SQL_FILES: ${{ steps.changed-sql-files.outputs.all_changed_files }}
-          CHANGED_PYTHON_FILES: ${{ steps.changed-py-files.outputs.all_changed_files }}
-          EMPTY_ARRAY: ${{ env.EMPTY_ARRAY }}
-        run: |
-          if [ "${CHANGED_PYTHON_FILES[*]}" != "${EMPTY_ARRAY[*]}" ]; then
-            echo "run_py_checks=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "run_py_checks=false" >> "$GITHUB_OUTPUT"
-          fi
-          if [ "${CHANGED_SQL_FILES[*]}" != "${EMPTY_ARRAY[*]}" ]; then
-            echo "run_sql_checks=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "run_sql_checks=false" >> "$GITHUB_OUTPUT"
-          fi
-
+      - name: Get Changed Files
+        id: get-changed-files
+        uses: ./.github/actions/get-changed-files
+      
       - name: Check for Spaces in File Paths
         run: |
           changed_files=$(git diff --name-only $(git merge-base HEAD origin/master)...HEAD)
@@ -158,6 +57,17 @@ jobs:
             echo "All changed file paths are clean and do not contain spaces."
           fi
 
+      - name: use variables
+        run: |
+          echo "GITHIB_OUTPUT:" 
+          cat ${GITHUB_OUTPUT}
+          echo "python files changed: ${changed_py_files}"
+          echo "deleted files: ${deleted_files}"
+          echo "airflow files changed: ${changed_airflow_files}"
+          echo "sql files changed: ${changed_sql_files}"
+          echo "dbt files changed: ${changed_dbt_files}"
+          echo "changed dbt models: ${changed_dbt_models}"
+          echo "ALL changed files": "${changed_files}"
 
   airflow_tests:
     runs-on: [global-general]
@@ -168,16 +78,43 @@ jobs:
         working-directory: ${{ github.workspace }}
     env:
       CHANGED_AIRFLOW_FILES: ${{ needs.get_changed_files.outputs.changed_airflow_files }}
+      CHANGED_DBT_MODELS: ${{ needs.get_changed_files.outputs.changed_dbt_models }}
+      CHANGED_DBT_FILES: ${{ needs.get_changed_files.outputs.changed_dbt_files }}
       CHANGED_FILES: ${{ needs.get_changed_files.outputs.changed_files }}
       DELETED_FILES: ${{ needs.get_changed_files.outputs.deleted_files }}
-      S3_PATH: s3://deel-data/airflow_dev/
+      S3_PATH: s3://deel-data/airflow_dev
+      DBT_PROFILES_DIR: ${{ github.workspace }}/dbt
+      DBT_PROJECT_DIR: ${{ github.workspace }}/dbt
+      DBT_TARGET_DIR: ${{ github.workspace }}/dbt/target
     steps:
       - uses: actions/checkout@v3
       - uses: ./.github/actions/aws-credentials-setup
       - uses: ./.github/actions/get-secrets
       - uses: actions/setup-python@v4
         with:
-          python-version: 3.11.7
+          python-version: ${{ env.PYTHON_VERSION }}
+      - uses: ./.github/actions/install-uv
+      - name: set dbt profile
+        uses: ./.github/actions/dbt-sf-conn
+        with:
+          environment: 'dev'
+
+      - name: dbt profile vars
+        uses: ./.github/actions/dbt-profile-vars
+        with:
+          environment: 'dev'
+      
+      - name: Generate dbt manifest and target folder
+        if: ${{ needs.get_changed_files.outputs.run_dbt_checks == 'true' }} 
+        run: |            
+            echo "Running dbt clean, deps and parse..."
+            mkdir $DBT_PROFILES_DIR/prod_manifest
+            uv pip install --no-build-isolation -r orchestration/dbt_test/requirements.txt
+            # cd dbt                       
+            dbt debug --connection
+            dbt clean
+            dbt deps
+            dbt parse                       
 
       - name: airflow CI s3 sync
         id: airflow-ci-s3-sync
@@ -188,50 +125,64 @@ jobs:
           echo ${{ env.DELETED_FILES }}
           restart_airflow="False"
           zip_plugins="False"
-          for file in $CHANGED_FILES; do                      
-              if [[ "$file" == airflow/* ]]; then
-                if [[ "$file" == airflow/startup.sh ]]; then
-                  restart_airflow="True"
-                  aws s3 cp airflow/startup.sh "${S3_PATH}startup.sh"
-                fi
-                if [[ "$file" == airflow/requirements.txt ]] || [[ "$file" == airflow/plugins/* ]]; then
-                  restart_airflow="True"
-                  zip_plugins="True"
-                fi
-                if [[ "$file" == airflow/dags/* ]]; then
-                  aws s3 cp "$file" "${S3_PATH}dags/${file#airflow/dags/}"
-                fi
-              elif [[ "$file" == dbt/* ]]; then
-                aws s3 cp "$file" "${S3_PATH}dags/${file}"
-              fi
+
+          echo "Number of airflow files to sync: ${#CHANGED_AIRFLOW_FILES[@]}"  
+          for file in $CHANGED_AIRFLOW_FILES; do            
+            if [[ "$file" == airflow/startup.sh ]]; then
+              restart_airflow="True"
+              aws s3 cp airflow/startup.sh "${S3_PATH}/startup.sh"
+            fi
+            if [[ "$file" == airflow/requirements.txt ]] || [[ "$file" == airflow/plugins/* ]]; then
+              restart_airflow="True"
+              zip_plugins="True"
+            fi
+            if [[ "$file" == airflow/dags/* ]]; then
+              aws s3 cp "$file" "${S3_PATH}/dags/${file#airflow/dags/}"
+            fi
           done
+
+          if [[ "$run_dbt_checks" == "true" ]]; then
+            echo "syncing dbt files"
+            echo "Number of dbt files to sync: ${#CHANGED_DBT_FILES[@]}"
+            for file in $CHANGED_DBT_FILES; do            
+              aws s3 cp "$file" "${S3_PATH}/dags/${file}"
+            done
+            echo "syncing dbt target folder"
+            aws s3 sync "dbt/target" "${S3_PATH}/dags/dbt/target" --delete
+            echo "syncing dbt profiles"
+            aws s3 sync "dbt/dbt_profiles.yml" "${S3_PATH}/dags/dbt/dbt_profiles.yml"
+          fi  
+
           if [ "${DELETED_FILES[*]}" != "${EMPTY_ARRAY[*]}" ]; then
+            echo "Number of files to delete: ${#DELETED_FILES[@]}"
             for file in $DELETED_FILES; do
               if [[ "$file" == airflow/* ]]; then
-                aws s3 rm "${S3_PATH}${file#airflow/}"
+                aws s3 rm "${S3_PATH}/${file#airflow/}"
               elif [[ "$file" == dbt/* ]]; then
-                aws s3 rm "${S3_PATH}dags/${file}"
+                aws s3 rm "${S3_PATH}/dags/${file}"
               fi
             done
           else
-            echo "Found no deleted or renamed files"
-          fi
+            echo "Found no deleted or renamed files."
+          fi                
+          
           if [[ "$zip_plugins" == "True" ]]; then
+            echo "Creating Python Wheel..."
             pip3 download -r "airflow/requirements.txt" -d "airflow/plugins"
             sed -i '1d' airflow/requirements.txt
             sed -i '1i--find-links /usr/local/airflow/plugins' airflow/requirements.txt
             sed -i '1i--no-index' airflow/requirements.txt
             sed -i '1i--constraint "/usr/local/airflow/dags/constraints.txt"' airflow/requirements.txt
-            echo "Zipping plugins"
+            echo "Zipping plugins..."
             sudo apt update -y
             sudo apt install zip -y
             cd airflow/plugins
             chmod -R 755 .
             zip -r plugins.zip .
             cd -
-            aws s3 cp "airflow/plugins/plugins.zip" "${S3_PATH}plugins.zip"
-            aws s3 cp "airflow/requirements.txt" "${S3_PATH}requirements.txt"
-            aws s3 cp "aws-mwaa-local-runner/docker/config/constraints.txt" "${S3_PATH}dags/constraints.txt"
+            aws s3 cp "airflow/plugins/plugins.zip" "${S3_PATH}/plugins.zip"
+            aws s3 cp "airflow/requirements.txt" "${S3_PATH}/requirements.txt"
+            aws s3 cp "aws-mwaa-local-runner/docker/config/constraints.txt" "${S3_PATH}/dags/constraints.txt"
           fi          
           echo "Sync Airflow Files Complete!"
           echo "Airflow restart needed? ${restart_airflow}"
@@ -256,7 +207,7 @@ jobs:
       - uses: actions/checkout@v3
       - uses: actions/setup-python@v4
         with:
-          python-version: 3.11.7
+          python-version: ${{ env.PYTHON_VERSION }}
       - uses: ./.github/actions/aws-credentials-setup
       - uses: ./.github/actions/install-uv
       - uses: ./.github/actions/get-secrets
@@ -324,7 +275,7 @@ jobs:
       - uses: actions/checkout@v3
       - uses: actions/setup-python@v4
         with:
-          python-version: 3.11.7
+          python-version: ${{ env.PYTHON_VERSION }}
       - uses: ./.github/actions/aws-credentials-setup
       - uses: ./.github/actions/install-uv
       - uses: ./.github/actions/get-secrets
@@ -376,7 +327,7 @@ jobs:
       - uses: actions/checkout@v3
       - uses: actions/setup-python@v4
         with:
-          python-version: 3.11.7
+          python-version: ${{ env.PYTHON_VERSION }}
       - uses: ./.github/actions/install-uv
 
       - name: validate slack alert config
@@ -411,7 +362,7 @@ jobs:
       - uses: actions/checkout@v3
       - uses: actions/setup-python@v4
         with:
-          python-version: 3.11.7
+          python-version: ${{ env.PYTHON_VERSION }}
       - uses: ./.github/actions/aws-credentials-setup
       - uses: ./.github/actions/install-uv
       - uses: ./.github/actions/get-secrets     
@@ -433,7 +384,7 @@ jobs:
       - uses: actions/checkout@v3
       - uses: actions/setup-python@v4
         with:
-          python-version: 3.11.7
+          python-version: ${{ env.PYTHON_VERSION }}
       - uses: ./.github/actions/aws-credentials-setup
       - uses: ./.github/actions/install-uv
       - uses: ./.github/actions/get-secrets        
@@ -470,7 +421,7 @@ jobs:
       - uses: actions/checkout@v3
       - uses: actions/setup-python@v4
         with:
-          python-version: 3.11.7
+          python-version: ${{ env.PYTHON_VERSION }}
       - uses: ./.github/actions/aws-credentials-setup
       - uses: ./.github/actions/install-uv
       - uses: ./.github/actions/get-secrets
@@ -503,7 +454,7 @@ jobs:
       - uses: actions/checkout@v3
       - uses: actions/setup-python@v4
         with:
-          python-version: 3.11.7
+          python-version: ${{ env.PYTHON_VERSION }}
       - uses: ./.github/actions/install-uv
       - name: run unit tests
         run: |
