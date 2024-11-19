@@ -607,6 +607,47 @@ view: rpt_payroll_quality_by_contract {
     description: "Count number of total G2N"
   }
 
+  dimension: count_liabilities_content_changed {
+    type: number
+    value_format_name: decimal_0
+    sql: ${TABLE}.count_liabilities_content_changed ;;
+    description: "Count number of liability content changed"
+  }
+
+  dimension: payroll_submission_datediff {
+    type: number
+    value_format_name: decimal_0
+    sql: ${TABLE}.payroll_submission_datediff ;;
+    description: "Date difference from last client submission date to expected submission date, if this number is positive then it was submitted late"
+  }
+
+  dimension: was_payroll_submission_late {
+    type: yesno
+    sql: ${TABLE}.was_payroll_submission_late ;;
+    description: "Boolean flag indicates if the payroll cycle was submitted late by client"
+  }
+
+  dimension: has_support_ticket_closed_after_publish {
+    type: yesno
+    sql: ${TABLE}.has_support_ticket_closed_after_publish ;;
+    description: "TRUE if the employee in cycle has a Zendesk support ticket closed after payslip is already published"
+  }
+
+  dimension_group: ticket_last_solved_or_closed {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.ticket_last_solved_or_closed_at ;;
+    description: "The last timestamp of when the support ticket was solved or closed"
+  }
+
   measure: count_deleted_g2n {
     type: sum
     value_format_name: decimal_0

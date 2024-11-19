@@ -1858,6 +1858,14 @@ explore: rpt_payroll_quality_by_contract {
     relationship: many_to_one
     sql_on: ${dim_legal_entity.organization_id} = ${dim_organization.organization_id} ;;
   }
+
+join: dim_entity_assignments {
+  view_label: "Current PRM Entity Assignment"
+  type: left_outer
+  relationship: many_to_many
+  sql_on: ${fact_payroll_cycles.payroll_legal_entity_id} = ${dim_entity_assignments.legal_entity_id} ;;
+  sql_where:  ${dim_entity_assignments.assigned_role} = 'PRM' ;;
+  }
 }
 
 explore: fact_paygroup_entity_data {
