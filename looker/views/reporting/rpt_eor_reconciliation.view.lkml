@@ -174,6 +174,12 @@ view: rpt_eor_reconciliation {
     'under_invoiced' for invoices with a value lower than the G2N"
   }
 
+  dimension: payroll_legal_entity_country_code {
+    type: string
+    sql: ${TABLE}.payroll_legal_entity_country_code ;;
+    description: "Country, in alpha 2 format, of the entity running the payroll"
+  }
+
 #}
 
 ##################
