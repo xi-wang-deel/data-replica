@@ -294,3 +294,11 @@ models:
         description: |
           {{ doc("braze_users_organizations__has_usp_invoice_outstanding_3d_plus") }}
 
+      - name: kyc
+        description: |
+          {{ doc("stg_deel_public__profile__kyc") }}
+
+      - name: tax_residence_country
+        description: |
+          {{ doc("stg_deel_public__profile__tax_residence_country") }}
+

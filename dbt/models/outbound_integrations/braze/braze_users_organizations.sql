@@ -24,7 +24,7 @@
     'profile_country', 'job_title', 'industry', 'dhr_setup_date', 'dhr_aha_date', 'dhr_habit_date', 'is_employee', 'count_invoices_gp_outstanding',
     'count_invoices_gp_pending', 'count_invoices_eor_outstanding',  'count_invoices_ic_pending', 'count_invoices_peo_outstanding', 'is_deel_engage_enabled', 'has_usp_enabled', 'is_golden_organization',
     'has_hourly_compensated_worker', 'count_invoices_usp_outstanding', 'total_amount_usd_invoices_usp_outstanding', 'has_ic_invoice_outstanding_5d_plus', 'has_gp_invoice_outstanding_3d_plus',
-     'has_gp_invoice_pending_2d_plus', 'has_ic_invoice_pending_2d_plus', 'has_peo_invoice_outstanding_3d_plus', 'has_usp_invoice_outstanding_3d_plus'] %}
+     'has_gp_invoice_pending_2d_plus', 'has_ic_invoice_pending_2d_plus', 'has_peo_invoice_outstanding_3d_plus', 'has_usp_invoice_outstanding_3d_plus','kyc','tax_residence_country'] %}
 
 {% set old_column_names = get_column_names_in_table(this) %}
 
@@ -38,7 +38,9 @@ with profiles as (
         profile_type,
         is_employee,
         country as profile_country,
-        is_eligible_for_advance
+        is_eligible_for_advance,
+        kyc,
+        tax_residence_country
     from {{ ref('dim_profile') }}
     where not is_unsubscribed
 ),
@@ -171,6 +173,8 @@ users_all_orgs as (
         coalesce(profiles.profile_type, '') as profile_type,
         coalesce(profiles.is_employee, false) as is_employee,
         coalesce(profiles.profile_country, '') as profile_country,
+        coalesce(profiles.kyc, '') as kyc,
+        coalesce(profiles.tax_residence_country, '') as tax_residence_country,
         coalesce(organization_properties.has_multiple_entities, false) as has_multiple_entities,
         coalesce(profiles.is_eligible_for_advance, false) as is_eligible_for_advance,
         coalesce(organization_properties.salesforce_account_name, '') as salesforce_account_name,
