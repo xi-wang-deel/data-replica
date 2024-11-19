@@ -22,6 +22,8 @@ with final as (
         creative_name__linkedin as ad_name,
         campaign_id__linkedin as campaign_id,
         campaign__linkedin as campaign_name,
+        -- This account provides free spend quotas where costs are reported by the API but not actually billed.
+        iff(data_source_id = '860481dc-38be-4bea-8355-28266f853110', true, false) as is_free_spend,
         clicks as num_clicks,
         impressions as num_impressions,
         cost,
@@ -30,7 +32,7 @@ with final as (
         video_views__linkedin as num_platform_video_views,
         video__75__linkedin as num_platform_video_views_75
     from {{ source('funnel__nig9bo63rtl_nmjzfyy', 'funnel_data_linkedin') }}
-    where data_source_id = '8f820d1d-2592-4dbe-aa19-720d752514b9'
+    where data_source_id in ('8f820d1d-2592-4dbe-aa19-720d752514b9', '860481dc-38be-4bea-8355-28266f853110')
 )
 
 select * from final

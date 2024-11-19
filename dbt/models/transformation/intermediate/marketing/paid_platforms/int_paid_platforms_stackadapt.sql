@@ -23,6 +23,7 @@ final as (
         sd.campaign_id,
         c.campaign_name,
         c.campaign_name as campaign_join_key,
+        false as is_free_spend,
         'stackadapt' as platform_source,
         case
             when sd.campaign_type = 'DisplayCampaign' then 'display'

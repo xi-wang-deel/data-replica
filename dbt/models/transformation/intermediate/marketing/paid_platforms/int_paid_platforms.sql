@@ -93,6 +93,7 @@ aggregated as (
         ad_name,
         lower(campaign_name) as campaign_name,
         lower(campaign_join_key) as campaign_join_key,
+        is_free_spend,
         platform_source,
         platform_medium,
         budget_team,

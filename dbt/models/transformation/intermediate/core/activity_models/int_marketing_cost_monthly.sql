@@ -8,6 +8,8 @@
 
 with paid_platforms as (
     select * from {{ ref('int_paid_platforms') }}
+    -- LinkedIn provides free spend quotas (where costs are reported by the API but not actually billed). These are excluded to ensure accurate cost-to-budget comparisons.
+    where is_free_spend = false
 ),
 
 paid_search_keywords as (

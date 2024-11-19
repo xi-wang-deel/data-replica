@@ -46,6 +46,12 @@ final as (
             platform_stats.iso_country_code_2,
             conversions.iso_country_code_2
         ) as iso_country_code_2,
+        -- LinkedIn provides free spend quotas where costs are reported by the API but not actually billed.
+        -- get that at campaign level whether it is from free spend or not
+        coalesce(
+            max(platform_stats.is_free_spend) over (partition by coalesce(platform_stats.campaign_join_key, conversions.utm_campaign)),
+            false
+        ) as is_free_spend,
         platform_stats.num_clicks,
         platform_stats.num_impressions,
         platform_stats.cost,

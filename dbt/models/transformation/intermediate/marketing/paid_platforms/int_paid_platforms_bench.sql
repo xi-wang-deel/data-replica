@@ -19,6 +19,7 @@ final as (
         null as campaign_id,
         campaign_name,
         campaign_name as campaign_join_key,
+        false as is_free_spend,
         case
             when platform = 'Yahoo DSP' then 'yahoo-ads'
             when platform = 'Taboola Ads' then 'taboola'

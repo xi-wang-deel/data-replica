@@ -19,6 +19,7 @@ final as (
         campaign_id,
         campaign_name,
         campaign_name as campaign_join_key,
+        is_free_spend,
         'linkedin' as platform_source,
         case
             when split_part(split_part(campaign_name, '_', 6), '-', 3) = 'ctv' then 'ctv' else 'paid-social'

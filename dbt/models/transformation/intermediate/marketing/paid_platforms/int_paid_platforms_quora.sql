@@ -19,6 +19,7 @@ final as (
         campaign_id,
         campaign_name,
         campaign_name as campaign_join_key,
+        false as is_free_spend,
         'quora' as platform_source,
         'paid-social' as platform_medium,
         'paid' as budget_team,

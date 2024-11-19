@@ -32,6 +32,7 @@ final as (
         campaign_stats.campaign_id,
         current_names.campaign_name,
         campaign_stats.campaign_id::varchar as campaign_join_key,
+        false as is_free_spend,
         'bing' as platform_source,
         iff(current_names.campaign_name ilike '%_native_%', 'native-ads', 'paid-search') as platform_medium,
         'paid' as budget_team,

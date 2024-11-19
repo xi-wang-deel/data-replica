@@ -27,6 +27,7 @@ final as (
         null as campaign_id,
         c.campaign_name,
         c.campaign_name as campaign_join_key,
+        false as is_free_spend,
         'peoplemanagingpeople' as platform_source,
         'paid-listicle' as platform_medium,
         'paid' as budget_team,

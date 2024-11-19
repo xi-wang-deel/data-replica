@@ -87,6 +87,7 @@ final as (
         campaign_id,
         campaign_name,
         campaign_join_key,
+        false as is_free_spend,
         case
             when split_part(campaign_name, '_', 4) = 'ytube' then 'youtube' else 'google'
         end as platform_source,

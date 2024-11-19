@@ -58,6 +58,7 @@ final as (
         null as campaign_id,
         campaign_name,
         campaign_join_key,
+        false as is_free_spend,
         platform_source,
         platform_medium,
         null as num_clicks,
