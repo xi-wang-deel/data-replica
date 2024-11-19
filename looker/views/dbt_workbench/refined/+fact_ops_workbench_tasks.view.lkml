@@ -237,6 +237,24 @@ view: +fact_ops_workbench_tasks {
     value_format_name: decimal_0
   }
 
+  measure: count_active_tasks {
+    type: count_distinct
+    sql: ${task_id} ;;
+    filters: [status: "TO_DO,IN_PROGRESS"]
+    drill_fields: [drill_details*]
+    description: "The number of active tasks"
+    value_format_name: decimal_0
+  }
+
+  measure: count_active_breached_sla_tasks {
+    type: count_distinct
+    sql: ${task_id} ;;
+    filters: [status: "TO_DO,IN_PROGRESS", is_breached_sla: "yes"]
+    drill_fields: [drill_details*]
+    description: "The number of active tasks that breached SLA"
+    value_format_name: decimal_0
+  }
+
 #}
 
 #########################################
