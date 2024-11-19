@@ -1,4 +1,4 @@
--- outbound_salesforce_legal_entities.sql
+-- outbound_salesforce_account.sql
 
 {{ config(
     materialized = 'incremental',
@@ -88,7 +88,9 @@ final as ( -- Final dataset to sync to Salesforce. Only include accounts which h
             on os.organization_id = o.organization_id
         left join survey_answers as sa
             on os.organization_id = sa.organization_id
-    where o.organization_id is not null or sa.organization_id is not null
+    where
+        coalesce(o.organization_id, sa.organization_id) is not null
+        and coalesce(o.account_id, sa.account_id) is not null
 )
 
 select * from final

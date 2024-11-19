@@ -1,4 +1,4 @@
--- outbound_salesforce_legal_entities.sql
+-- outbound_salesforce_opportunity.sql
 
 {{ config(
     materialized = 'incremental',
