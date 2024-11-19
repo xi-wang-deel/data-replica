@@ -86,7 +86,7 @@ def dbt_deel_core_databases():
     def dbt_build(**context):
         logger.info("Starting dbt build execution for core database models.")
 
-        dbt_command = f"dbt --use-experimental-parser test -s tag:airflow {DBT_CONFIG} "
+        dbt_command = f"dbt --use-experimental-parser build -s tag:hourly {DBT_CONFIG} "
 
         try:
             CustomBashOperator(
