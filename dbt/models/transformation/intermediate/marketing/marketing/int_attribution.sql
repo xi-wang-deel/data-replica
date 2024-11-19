@@ -39,6 +39,7 @@ select
     prospects.account_id,
     prospects.heap_id,
     prospects.prospect_owner_id,
+    prospects.prospect_sdr_owner_id,
     prospects.amplitude_device_id,
     prospects.amplitude_session_id,
     prospects.salesforce_campaign_id,
