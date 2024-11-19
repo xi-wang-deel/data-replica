@@ -382,6 +382,24 @@ explore: order_form_line_items_monthly {
   }
 }
 
+explore: order_form_opportunity_product_country_monthly {
+  from: rpt_order_form_opportunity_product_country_monthly
+  view_label: "» Order Form Opportunity Product Country Monthly"
+
+  join: dim_organization {
+    view_label: "Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${order_form_opportunity_product_country_monthly.organization_id} = ${dim_organization.organization_id} ;;
+  }
+
+  join: salesforce_opportunities {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${order_form_opportunity_product_country_monthly.opportunity_id} = ${salesforce_opportunities.opportunity_id} ;;
+  }
+}
+
 explore: order_form_revenue_comparison_monthly {
   from: rpt_order_form_revenue_comparison_monthly
   view_label: "» Order Form Revenue Comparison Monthly"
