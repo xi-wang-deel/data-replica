@@ -11,6 +11,8 @@
 with base_revenue as (/* child invoice IC and EOR revenue */
     select
         invoice_id,
+        sum(iff(revenue_stream_id = 76, revenue_in_local_currency, 0)) as late_payment_fee_lc,
+        sum(iff(revenue_stream_id = 76, revenue_in_usd, 0)) as late_payment_fee_usd,
         sum(iff(revenue_stream_id = 28, revenue_in_local_currency, 0)) as contractor_saas_fees_revenue_lc,
         sum(iff(revenue_stream_id = 28, revenue_in_usd, 0)) as contractor_saas_fees_revenue_usd,
         sum(iff(revenue_stream_id = 29, revenue_in_local_currency, 0)) as contractor_service_fees_revenue_lc,
@@ -53,7 +55,7 @@ with base_revenue as (/* child invoice IC and EOR revenue */
     where
         revenue_category in (
             'EOR', 'Contractor fees', 'Global payroll', 'EOR immigration fees', 'TravelInsurance',
-            'WeWork Access Fee', 'hofyEquipment', 'Premium', 'Background Checks Fee'
+            'WeWork Access Fee', 'hofyEquipment', 'Premium', 'Background Checks Fee', 'Fintech invoice'
         )
         and invoice_id is not null
     group by all
@@ -250,6 +252,8 @@ base_invoices as ( /* select child invoices */
             when i.status = 'refunded' and i.contract_id < 0 then i.amount_usd * -1
             else 0
         end as refunded_revenue_usd,
+        iff(i.contract_id = -217, i.amount, 0) as outstanding_balance_lc,
+        iff(i.contract_id = -217, i.amount_usd, 0) as outstanding_balance_usd,
 
         bc.contract_aggregation,
         bc.eor_contracts_exclusivity_end,
@@ -273,6 +277,11 @@ base_invoices as ( /* select child invoices */
         case when i.issued_at <= bc.eor_contracts_exclusivity_end then coalesce(h.management_fee_revenue_lc, 0) else 0 end as eor_exclusivity_fee_lc,
         case when i.issued_at <= bc.eor_contracts_exclusivity_end then coalesce(h.management_fee_revenue_usd, 0) else 0 end
             as eor_exclusivity_fee_usd,
+        iff(i.type in ('PEO'), i.amount, 0) as peo_amount_lc,
+        iff(i.type in ('PEO'), i.amount_usd, 0) as peo_amount_usd,
+
+        iff(i.type in ('PREPAID_BILLING_FUNDING_STATEMENT'), i.amount, 0) as prepaid_funding_amount_lc,
+        iff(i.type in ('PREPAID_BILLING_FUNDING_STATEMENT'), i.amount_usd, 0) as prepaid_funding_amount_usd,
 
         case /* if it's a shield without parent_invoice_id, deposit amount is the sum of deposit and refund */
             when sd.type = 'shield_without_parent_invoice_id' then (sd.total_shield_deposit_lc + sd.total_shield_refund_usd)
@@ -341,7 +350,7 @@ base_invoices as ( /* select child invoices */
         and (
             ibis.invoice_id is not null  /* child invoice with paid parent */
             or (ibis.invoice_id is null and sd.type = 'shield_without_parent_invoice_id') /* internal (shield) child invoice without parent */
-            or (i.status in ('pending') and i.type = 'EOR_MANAGEMENT_FEE' and ibis.invoice_id is null) /* pending child invoices with revenue, and without parent invoice. Only Applicable for eor_management_fee */
+            or (i.status in ('pending') and i.type in ('EOR_MANAGEMENT_FEE', 'LATE_PAYMENT_FEE') and ibis.invoice_id is null) /* pending child invoices with revenue, and without parent invoice. Only Applicable for eor_management_fee */
         )
 ),
 
@@ -403,14 +412,23 @@ final as (
         i.others_usd,
         coalesce(i.to_contractor_balance_usd, 0) as to_contractor_balance_usd,
         coalesce(i.to_contractor_balance_lc, 0) as to_contractor_balance_lc,
+        coalesce(i.peo_amount_lc, 0) as peo_amount_lc,
+        coalesce(i.peo_amount_usd, 0) as peo_amount_usd,
+        coalesce(i.prepaid_funding_amount_lc, 0) as prepaid_funding_amount_lc,
+        coalesce(i.prepaid_funding_amount_lc, 0) as prepaid_funding_amount_usd,
+
 
         -- revenue
         coalesce(i.refunded_revenue_lc, 0) as refunded_revenue_lc,
         coalesce(i.refunded_revenue_usd, 0) as refunded_revenue_usd,
+        coalesce(i.outstanding_balance_lc, 0) as outstanding_balance_lc,
+        coalesce(i.outstanding_balance_usd, 0) as outstanding_balance_usd,
         coalesce(i.deel_shield_fee_lc, 0) as deel_shield_fee_lc,
         coalesce(i.deel_shield_fee_usd, 0) as deel_shield_fee_usd,
         coalesce(i.deel_shield_extra_fee_lc, 0) as deel_shield_extra_fee_lc,
         coalesce(i.deel_shield_extra_fee_usd, 0) as deel_shield_extra_fee_usd,
+        coalesce(r.late_payment_fee_lc, 0) as late_payment_fee_lc,
+        coalesce(r.late_payment_fee_usd, 0) as late_payment_fee_usd,
         coalesce(r.contractor_saas_fees_revenue_lc, 0) as contractor_saas_fees_revenue_lc,
         coalesce(r.contractor_saas_fees_revenue_usd, 0) as contractor_saas_fees_revenue_usd,
         coalesce(r.contractor_service_fees_revenue_lc, 0) as contractor_service_fees_revenue_lc,
@@ -460,10 +478,16 @@ final as (
             + coalesce(i.to_contractor_balance_lc, 0)
             + coalesce(i.others_lc, 0)
 
-            -- revenue
+            -- invoice
+            + coalesce(i.peo_amount_lc, 0)
+            + coalesce(i.prepaid_funding_amount_lc, 0)
             - coalesce(refunded_revenue_lc, 0) /* is negative */
+            + coalesce(outstanding_balance_lc, 0)
             + coalesce(eor_partner_fee_lc, 0)
             + coalesce(i.eor_exclusivity_fee_lc, 0)
+            -- revenue
+
+            + coalesce(r.late_payment_fee_lc, 0)
             + coalesce(r.contractor_saas_fees_revenue_lc, 0)
             + coalesce(r.contractor_service_fees_revenue_lc, 0)
             + coalesce(r.eor_management_fee_lc, 0)
@@ -479,7 +503,7 @@ final as (
             + coalesce(r.hofy_equipment_revenue_lc, 0)
             + coalesce(r.premium_revenue_lc, 0)
             + coalesce(r.backgroup_checks_revenue_lc, 0)
-        ) as amount_diff_lc,
+        ) as other_diff_lc,
         i.amount_usd - (
             -- hourly report
             coalesce(i.employee_funding_usd, 0)
@@ -489,10 +513,15 @@ final as (
             + coalesce(i.to_contractor_balance_usd, 0)
             + coalesce(i.others_usd, 0)
 
-            -- revenue
+            -- invoice
+            + coalesce(i.peo_amount_usd, 0)
+            + coalesce(i.prepaid_funding_amount_usd, 0)
             - coalesce(refunded_revenue_usd, 0) /* is negative */
+            + coalesce(outstanding_balance_usd, 0)
             + coalesce(eor_partner_fee_usd, 0)
             + coalesce(i.eor_exclusivity_fee_usd, 0)
+            -- revenue
+            + coalesce(r.late_payment_fee_usd, 0)
             + coalesce(r.contractor_saas_fees_revenue_usd, 0)
             + coalesce(r.contractor_service_fees_revenue_usd, 0)
             + coalesce(r.eor_management_fee_usd, 0)
@@ -507,10 +536,10 @@ final as (
             + coalesce(r.hofy_equipment_revenue_usd, 0)
             + coalesce(r.premium_revenue_usd, 0)
             + coalesce(r.backgroup_checks_revenue_usd, 0)
-        ) as amount_diff_usd,
+        ) as other_diff_usd,
         -- Booleans
-        coalesce(abs(amount_diff_lc) < 1, false) as is_amount_lc_consistent,
-        coalesce(abs(amount_diff_usd) < 1, false) as is_amount_usd_consistent,
+        coalesce(abs(other_diff_lc) < 1, false) as is_amount_lc_consistent,
+        coalesce(abs(other_diff_usd) < 1, false) as is_amount_usd_consistent,
         i.is_contractor_balances_invoice,
         i.is_eor_contract_partner,
         -- Dates

@@ -8,6 +8,14 @@ Revenue stream id ('38') realized by deel, in LC
 Revenue stream id ('38') realized by deel, in USD 
 {% enddocs %}
 
+{% docs int_fintech_child_invoices__late_payment_fee_lc %}
+Revenue stream id ('17') realized by deel, in LC 
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__late_payment_fee_usd %}
+Revenue stream id ('17') realized by deel, in USD 
+{% enddocs %}
+
 {% docs int_fintech_child_invoices__contractor_saas_fees_revenue_lc %}
 Revenue stream id ('28') realized by deel, in LC 
 {% enddocs %}
@@ -90,11 +98,11 @@ Revenue revenue_category = 'TravelInsurance' (stream_id 67 and 71) realized by d
 Revenue revenue_category = 'TravelInsurance' (stream_id 67 and 71) realized by deel, in USD
 {% enddocs %}
 
-{% docs int_fintech_child_invoices__amount_diff_lc %}
+{% docs int_fintech_child_invoices__other_diff_lc %}
 Difference between revenue amount (lc) and invoice amount. If invoice has hourly report fees, the difference will be calculated using the hourly report amount
 {% enddocs %}
 
-{% docs int_fintech_child_invoices__amount_diff_usd %}
+{% docs int_fintech_child_invoices__other_diff_usd %}
 Difference between revenue amount (USD) and invoice amount. If invoice has hourly report fees, the difference will be calculated using the hourly report amount
 {% enddocs %}
 
@@ -216,4 +224,28 @@ When eor_type = 'Partner' there's a revenue share between deel and the partner.
 
 {% docs int_fintech_child_invoices___fivetran_synced %}
 Timestamp of when the record was synced via Fivetran, from base_invoices
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__peo_amount_lc %}
+Invoice amount (LC) when invoice.type = 'PEO'
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__peo_amount_usd %}
+Invoice amount (USD) when invoice.type = 'PEO'
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__prepaid_funding_amount_lc %}
+Invoice amount (LC) when invoice.type = 'PREPAID_BILLING_FUNDING_STATEMENT'
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__prepaid_funding_amount_usd %}
+Invoice amount (USD) when invoice.type = 'PREPAID_BILLING_FUNDING_STATEMENT'
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__outstanding_balance_lc %}
+Invoice amount (LC) when invoice.contract_id = -217
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__outstanding_balance_usd %}
+Invoice amount (USD) when invoice.contract_id = -217
 {% enddocs %}

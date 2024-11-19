@@ -128,13 +128,29 @@ models:
         description: |
           {{ doc("stg_deel_public__invoice__type") }}               
 
-      - name: amount_diff_lc
+      - name: other_diff_lc
         description: |
-          {{ doc("int_fintech_child_invoices__amount_diff_lc") }}
+          {{ doc("int_fintech_child_invoices__other_diff_lc") }}
 
-      - name: amount_diff_usd
+      - name: other_diff_usd
         description: |
-          {{ doc("int_fintech_child_invoices__amount_diff_usd") }}          
+          {{ doc("int_fintech_child_invoices__other_diff_usd") }}          
+
+      - name: peo_amount_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__peo_amount_lc") }}
+
+      - name: peo_amount_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__peo_amount_usd") }}          
+
+      - name: prepaid_funding_amount_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__prepaid_funding_amount_lc") }}
+
+      - name: prepaid_funding_amount_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__prepaid_funding_amount_usd") }}                    
 
       - name: refunded_revenue_lc
         description: |
@@ -144,6 +160,14 @@ models:
         description: |
           {{ doc("int_fintech_child_invoices__refunded_revenue_usd") }}
 
+      - name: outstanding_balance_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__outstanding_balance_lc") }}
+
+      - name: outstanding_balance_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__outstanding_balance_usd") }}  
+
       - name: deel_shield_fee_lc
         description: |
           {{ doc("int_fintech_child_invoices_shield__deel_shield_fee_lc") }}
@@ -151,6 +175,14 @@ models:
       - name: deel_shield_fee_usd
         description: |
           {{ doc("int_fintech_child_invoices_shield__deel_shield_fee_usd") }}          
+
+      - name: late_payment_fee_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__late_payment_fee_lc") }}
+
+      - name: late_payment_fee_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__late_payment_fee_usd") }}  
 
       - name: deel_shield_extra_fee_lc
         description: |
