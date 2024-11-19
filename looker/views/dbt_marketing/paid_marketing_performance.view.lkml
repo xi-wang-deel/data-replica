@@ -41,6 +41,12 @@ view: paid_marketing_performance {
     sql: ${TABLE}."UTM_CAMPAIGN" ;;
   }
 
+  dimension: is_free_spend {
+    type: yesno
+    sql: ${TABLE}."IS_FREE_SPEND" ;;
+    description: "Flags whether a marketing spend is free (yes) or paid (no). Set to no to exclude free ad costs from metrics; set to yes to view and analyze free spend ads."
+  }
+
   dimension: utm_content {
     group_label: "UTM Parameters"
     type: string
@@ -440,7 +446,8 @@ view: paid_marketing_performance {
     hidden: yes
     description: "Sum of Amount Spent"
     type: sum
-    sql: ${TABLE}."COST" ;;
+    sql: case when ${is_free_spend} = true then 0 else ${TABLE}."COST" end;;
+    #sql: ${TABLE}."COST";;
     value_format_name: usd
   }
 
