@@ -1,6 +1,6 @@
 version: 2
 models:
- - name: rpt_quota_comp_multipliers
+ - name: deel_quota_comp_multipliers
    config:
      group: sales
    description: |
@@ -11,7 +11,7 @@ models:
    columns:
      - name: unique_key
        description: |
-         {{ doc("rpt_quota_comp_multipliers__unique_id") }}
+         {{ doc("deel_quota_comp_multipliers__unique_id") }}
        data_tests:
          - unique
          - not_null
@@ -19,7 +19,7 @@ models:
 
      - name: month
        description: |
-         {{ doc("rpt_quota_comp_multipliers__month") }}
+         {{ doc("deel_quota_comp_multipliers__month") }}
 
 
      - name: user_id
@@ -84,60 +84,60 @@ models:
 
      - name: quota_category
        description: |
-         {{ doc("int_sales_employee_quotas__quota_category") }}
+         {{ doc("int_deel_sales_employee_quotas__quota_category") }}
 
 
      - name: quota_sub_category
        description: |
-         {{ doc("int_sales_employee_quotas__quota_sub_category") }}
+         {{ doc("int_deel_sales_employee_quotas__quota_sub_category") }}
 
 
      - name: employee_start_date
        description: |
-         {{ doc("int_sales_employee_quotas__employee_start_date") }}
+         {{ doc("int_deel_sales_employee_quotas__employee_start_date") }}
 
 
      - name: quota_month_start_date
        description: |
-         {{ doc("int_sales_employee_quotas__quota_month_start_date") }}
+         {{ doc("int_deel_sales_employee_quotas__quota_month_start_date") }}
 
 
      - name: monthly_quota_weighting
        description: |
-         {{ doc("int_sales_employee_quotas__monthly_quota_weighting") }}
+         {{ doc("int_deel_sales_employee_quotas__monthly_quota_weighting") }}
 
 
      - name: monthly_quota_ramping
        description: |
-         {{ doc("int_sales_employee_quotas__monthly_quota_ramping") }}
+         {{ doc("int_deel_sales_employee_quotas__monthly_quota_ramping") }}
 
 
      - name: month_quota
        description: |
-         {{ doc("rpt_quota_comp_multipliers__month_quota") }}
+         {{ doc("deel_quota_comp_multipliers__month_quota") }}
 
 
      - name: quota_quarter_start_date
        description: |
-         {{ doc("rpt_quota_comp_multipliers__quota_quarter_start_date") }}
+         {{ doc("deel_quota_comp_multipliers__quota_quarter_start_date") }}
 
 
      - name: quota_half_year_start_date
        description: |
-         {{ doc("rpt_quota_comp_multipliers__quota_half_year_start_date") }}
+         {{ doc("deel_quota_comp_multipliers__quota_half_year_start_date") }}
 
 
      - name: quarter_quota
        description: |
-         {{ doc("rpt_quota_comp_multipliers__quarter_quota") }}
+         {{ doc("deel_quota_comp_multipliers__quarter_quota") }}
 
 
      - name: half_year_quota
        description: |
-         {{ doc("rpt_quota_comp_multipliers__half_year_quota") }}
+         {{ doc("deel_quota_comp_multipliers__half_year_quota") }}
 
 
      - name: month_attainment
        description: |
-         {{ doc("rpt_quota_comp_multipliers__month_attainment") }}
+         {{ doc("deel_quota_comp_multipliers__month_attainment") }}
 

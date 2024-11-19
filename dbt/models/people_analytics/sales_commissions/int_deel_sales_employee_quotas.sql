@@ -1,8 +1,9 @@
--- int_sales_employee_quotas.sql
+-- int_deel_sales_employee_quotas.sql
 
 {{ config(
     materialized = 'table',
-    schema = 'sales',
+    database = env_var('SNOWFLAKE_PEOPLE_ANALYTICS_DB'),
+    schema = 'sales_commissions',
     tags = ['hourly']
 ) }}
 

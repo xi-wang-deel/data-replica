@@ -1,12 +1,12 @@
 version: 2
 models:
-  - name: int_sales_employee_quotas
+  - name: int_deel_sales_employee_quotas
     config:
       group: sales
     columns:
       - name: unique_key
         description: |
-          {{ doc("int_sales_employee_quotas__unique_key") }}
+          {{ doc("int_deel_sales_employee_quotas__unique_key") }}
         data_tests:
           - unique
           - not_null
@@ -17,28 +17,28 @@ models:
 
       - name: quota_category
         description: |
-          {{ doc("int_sales_employee_quotas__quota_category") }}
+          {{ doc("int_deel_sales_employee_quotas__quota_category") }}
             
       - name: quota_sub_category
         description: |
-          {{ doc("int_sales_employee_quotas__quota_sub_category") }}
+          {{ doc("int_deel_sales_employee_quotas__quota_sub_category") }}
                     
       - name: employee_start_date
         description: |
-          {{ doc("int_sales_employee_quotas__employee_start_date") }}
+          {{ doc("int_deel_sales_employee_quotas__employee_start_date") }}
                     
       - name: quota_month_start_date
         description: |
-          {{ doc("int_sales_employee_quotas__quota_month_start_date") }}
+          {{ doc("int_deel_sales_employee_quotas__quota_month_start_date") }}
 
       - name: monthly_quota_value
         description: |
-          {{ doc("int_sales_employee_quotas__monthly_quota_value") }}
+          {{ doc("int_deel_sales_employee_quotas__monthly_quota_value") }}
 
       - name: monthly_quota_weighting
         description: |
-          {{ doc("int_sales_employee_quotas__monthly_quota_weighting") }}
+          {{ doc("int_deel_sales_employee_quotas__monthly_quota_weighting") }}
 
       - name: monthly_quota_ramping
         description: |
-          {{ doc("int_sales_employee_quotas__monthly_quota_ramping") }}
+          {{ doc("int_deel_sales_employee_quotas__monthly_quota_ramping") }}

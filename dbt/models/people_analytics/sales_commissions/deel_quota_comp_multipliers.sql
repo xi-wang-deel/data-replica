@@ -1,11 +1,11 @@
--- rpt_quota_comp_multipliers
+-- deel_quota_comp_multipliers
 
 
 {{ config(
-   materialized = 'table',
-   database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-   schema = 'commissions',
-   tags = ['hourly']
+    materialized = 'table',
+    database = env_var('SNOWFLAKE_PEOPLE_ANALYTICS_DB'),
+    schema = 'sales_commissions',
+    tags = ['hourly']
 ) }}
 
 {% set years = range(1, 6) %}
@@ -242,7 +242,7 @@ pipeline as (
 ================================================*/
 union_quotas as (
     (
-        select * from {{ ref('int_sales_employee_quotas') }}
+        select * from {{ ref('int_deel_sales_employee_quotas') }}
         where quota_month_start_date >= '2024-10-01'
     )
     union all
