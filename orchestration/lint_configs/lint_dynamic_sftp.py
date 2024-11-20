@@ -1,0 +1,97 @@
+import logging
+import sys
+from typing import Any, Dict, List
+from jsonschema import Draft7Validator
+import yaml
+
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s: %(message)s")
+
+
+def define_schema() -> Dict[str, Any]:
+    """
+    Define and return a JSON schema for validating the send_dynamic_sftp configuration.
+    """
+    return {
+        "type": "array",
+        "items": {
+            "type": "object",
+            "properties": {
+                "name": {"type": "string"},
+                "owner": {"type": "string"},
+                "schedule_interval": {"type": "string"},
+                "secret": {"type": "string"},
+                "query_path": {"type": "string"},
+                "sftp_folder_name": {"type": "string"},
+                "file_prefix": {"type": "string"},
+                "description": {"type": "string"},
+            },
+            "required": [
+                "name",
+                "owner",
+                "schedule_interval",
+                "secret",
+                "query_path",
+                "sftp_folder_name",
+                "file_prefix",
+                "description",
+            ],
+            "additionalProperties": False,
+        },
+    }
+
+
+def get_config_yaml(file_path: str) -> Any:
+    """
+    Load the YAML configuration file.
+    """
+    with open(file_path, "r") as file:
+        logging.info(f"Loading YAML configuration from {file_path}")
+        return yaml.safe_load(file)
+
+
+def check_unique_names(configs: List[Dict[str, str]]) -> bool:
+    """
+    Ensure that each configuration has a unique name.
+    """
+    names = set()
+    for config in configs:
+        if config["name"] in names:
+            logging.error(f"Duplicate name found: {config['name']}")
+            return False
+        names.add(config["name"])
+    return True
+
+
+def validate_configs(configs: List[Dict[str, str]], schema: Dict[str, Any]) -> bool:
+    """
+    Validate the configurations against the schema.
+    """
+    validator = Draft7Validator(schema)
+    errors = list(validator.iter_errors(configs))
+    if errors:
+        for error in errors:
+            logging.error(f"Validation error: {error.message}")
+        return False
+    logging.info("Configuration validation successful.")
+    return True
+
+
+def main():
+    # Path to the YAML file
+    file_path = "airflow/dags/send/send_dynamic_sftp/config.yaml"
+
+    # Load the configuration and schema
+    configs = get_config_yaml(file_path)
+    schema = define_schema()
+
+    # Validate schema and unique names
+    is_valid_schema = validate_configs(configs, schema)
+    has_unique_names = check_unique_names(configs)
+
+    # Exit with error code if validation fails
+    if not is_valid_schema or not has_unique_names:
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

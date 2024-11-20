@@ -322,6 +322,7 @@ jobs:
       CHANGED_FILES: ${{ needs.get_changed_files.outputs.changed_files }}
       ALERTS_CONFIG: "airflow/dags/notifications/slack_alerts_config.yaml"
       DBT_CONFIG: "airflow/dags/dbt_dags/dbt_dynamic_dags/config.yaml"
+      SFTP_CONFIG: "airflow/dags/send/send_dynamic_sftp/config.yaml"
       GITHUB_WORKSPACE: ${{ github.workspace }}
     steps:
       - uses: actions/checkout@v3
@@ -330,12 +331,15 @@ jobs:
           python-version: ${{ env.PYTHON_VERSION }}
       - uses: ./.github/actions/install-uv
 
+      - name: install requirements
+        run: |
+          uv pip install --no-build-isolation -r orchestration/lint_configs/requirements.txt
+
       - name: validate slack alert config
         run: |
           if [[ $CHANGED_FILES[[@]] =~ $ALERTS_CONFIG ]]
           then
-            uv pip install --no-build-isolation -r orchestration/alert_yaml_lint/requirements.txt
-            python3 orchestration/alert_yaml_lint/alert_yaml_lint.py
+            python3 orchestration/lint_configs/lint_slack_alert.py
           else
             echo "No changes in slack_alerts_config.yaml. Exiting..."
           fi
@@ -344,10 +348,18 @@ jobs:
         run: |
           if [[ $CHANGED_FILES[[@]] =~ $DBT_CONFIG ]]
           then
-            uv pip install --no-build-isolation -r orchestration/dbt_dynamic_lint/requirements.txt
-            python3 orchestration/dbt_dynamic_lint/config_lint.py
+            python3 orchestration/lint_configs/lint_dynamic_dbt.py
           else
             echo "No changes in dbt_dynamic_dags/config.yaml. Exiting..."
+          fi
+
+      - name: validate send dynamic sftp
+        run: |
+          if [[ $CHANGED_FILES[[@]] =~ $SFTP_CONFIG ]]
+          then
+            python3 orchestration/lint_configs/lint_dynamic_sftp.py
+          else
+            echo "No changes in send_dynamic_sftp/config.yaml. Exiting..."
           fi
 
   airflow-infra-changes-check:
