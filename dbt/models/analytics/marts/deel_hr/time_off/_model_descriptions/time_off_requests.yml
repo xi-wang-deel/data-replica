@@ -2,109 +2,139 @@ version: 2
 
 models:
   - name: time_off_requests
+    config:
+      group: deelhr_engage_onboarding
     description: |
-      Data Owner: Elijah Evans, Platform Team
-      Slack Channel ID: C05B5SLE8CX
-      Dev Owner: None
-
-      Description: Mart table with individual time off requests and associated information about the request.
+      Mart table with individual time off requests and associated information about the request.
 
     columns:
       - name: time_off_id
-        description: "Unique key for model"
+        description: |
+          {{ doc("time_off_id") }}
         data_tests:
           - unique
           - not_null
 
       - name: approval_rule_id
-        description: "Related id for approval rule"
+        description: |
+          {{ doc("approval_rule_id") }}
 
       - name: organization_id
-        description: "FK to public.Organizations.id"
+        description: |
+          {{ doc("organization_id") }}
 
       - name: policy_id
-        description: "Key related to policies table"
+        description: |
+          {{ doc("policy_id") }}
 
       - name: recipient_profile_id
-        description: "Key to profile table in time off schema for time off recipient"
+        description: |
+          {{ doc("recipient_profile_id") }}
 
       - name: requestor_profile_id
-        description: ""
+        description: |
+          {{ doc("requestor_profile_id") }}
 
       - name: time_off_event_id
-        description: "Event table primary key"
+        description: |
+          {{ doc("time_off_event_id") }}
 
       - name: time_off_id
-        description: "Related id for time off requests"
+        description: |
+          {{ doc("time_off_id") }}
 
       - name: contract_type
-        description: ""
+        description: |
+          {{ doc("contract_type") }}
 
       - name: description
-        description: ""
+        description: |
+          {{ doc("description") }}
 
       - name: hris_relationship
-        description: ""
+        description: |
+          {{ doc("hris_relationship") }}
 
       - name: is_client_profile
-        description: ""
+        description: |
+          {{ doc("is_client_profile") }}
 
       - name: is_hris_profile
-        description: ""
+        description: |
+          {{ doc("is_hris_profile") }}
 
       - name: policy_country
-        description: "Country that policy applies to"
+        description: |
+          {{ doc("policy_country") }}
 
       - name: profile_type
-        description: ""
+        description: |
+          {{ doc("profile_type") }}
 
       - name: requires_attachment_for_time_off
-        description: ""
+        description: |
+          {{ doc("requires_attachment_for_time_off") }}
 
       - name: status
-        description: "Status field for approval"
+        description: |
+          {{ doc("status") }}
 
       - name: time_off_can_allow_half_day
-        description: ""
+        description: |
+          {{ doc("time_off_can_allow_half_day") }}
 
       - name: time_off_can_allow_unpaid_time_off
-        description: ""
+        description: |
+          {{ doc("time_off_can_allow_unpaid_time_off") }}
 
       - name: time_off_description
-        description: ""
+        description: |
+          {{ doc("time_off_description") }}
 
       - name: time_off_granted_amount
-        description: ""
+        description: |
+          {{ doc("time_off_granted_amount") }}
 
       - name: time_off_request_amount
-        description: ""
+        description: |
+          {{ doc("time_off_request_amount") }}
 
       - name: time_off_type
-        description: ""
+        description: |
+          {{ doc("time_off_type") }}
 
       - name: time_off_type_requires_description_for_time_off
-        description: ""
+        description: |
+          {{ doc("time_off_type_requires_description_for_time_off") }}
 
       - name: tracking_period
-        description: "First day of the tracking cycle"
+        description: |
+          {{ doc("tracking_period") }}
 
       - name: worker_country
-        description: ""
+        description: |
+          {{ doc("worker_country") }}
 
       - name: approved_at
-        description: ""
+        description: |
+          {{ doc("approved_at") }}
 
       - name: created_at
-        description: ""
+        description: |
+          {{ doc("created_at") }}
 
       - name: end_date
-        description: "employment ending date"
+        description: |
+          {{ doc("end_date") }}
 
       - name: event_date
-        description: ""
+        description: |
+          {{ doc("event_date") }}
 
       - name: start_date
-        description: "Date of employee start"
+        description: |
+          {{ doc("start_date") }}
 
       - name: updated_at
-        description: ""
+        description: |
+          {{ doc("updated_at") }}
