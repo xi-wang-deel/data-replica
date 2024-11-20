@@ -15,6 +15,8 @@ with final as (
         id as ic_organization_settings_id,
         public_id,
         organization_id,
+        approval_policy_id,
+
 
         -- Numerics
         milestone_reminder_due_days,

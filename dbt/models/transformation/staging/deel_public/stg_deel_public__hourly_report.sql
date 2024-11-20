@@ -24,6 +24,8 @@ with final as (
         invoice_report_category_id,
         service_report_id,
         adjustment_service_id,
+        approval_request_id,
+
         -- Strings
         description,
         status,

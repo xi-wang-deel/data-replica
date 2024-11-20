@@ -273,4 +273,3 @@ Profiles are not eligible if any of the below is met:
 - only has active shield contract
 - has active eor contract but the hris profile is not enabled for eor equity service
 {% enddocs %}
-

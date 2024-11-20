@@ -12,6 +12,10 @@ System public id
 Reference to Organization entity
 {% enddocs %}
 
+{% docs deel_public__ic_organization_settings__approval_policy_id %}
+Id of the policy used for line item approval framework.
+{% enddocs %}
+
 {% docs deel_public__ic_organization_settings__milestone_reminder_due_days %}
 Milestones due days reminder value
 {% enddocs %}

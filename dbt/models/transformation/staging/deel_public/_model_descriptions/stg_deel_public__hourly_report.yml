@@ -164,3 +164,7 @@ models:
       - name: adjustment_service_id
         description: |
           {{ doc("stg_deel_public__hourly_report__adjustment_service_id") }}
+
+      - name: approval_request_id
+        description: |
+          {{ doc("stg_deel_public__hourly_report__approval_request_id") }}

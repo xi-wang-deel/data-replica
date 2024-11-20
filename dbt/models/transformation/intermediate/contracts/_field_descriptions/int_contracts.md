@@ -495,3 +495,7 @@ Shows true if the given contract was initiated using the contract transition fea
 {% docs int_contracts__is_initiating_contract_of_transition_flow %}
 Shows true if the given contract was the old contract initiating a transition to different contract type using the contract transition feature.
 {% enddocs %}
+
+{% docs int_contracts__ic_is_used_in_line_item_approval_framework %}
+Shows true if the given contract had line items that is using the new approval framework.
+{% enddocs %}

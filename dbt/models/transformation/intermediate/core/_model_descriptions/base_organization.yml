@@ -706,3 +706,7 @@ models:
       - name: org_has_bgc_account
         description: |
           {{ doc("base_organization__org_has_bgc_account") }}
+
+      - name: line_item_approval_policy_type
+        description: |
+          {{ doc("base_organization__line_item_approval_policy_type") }}

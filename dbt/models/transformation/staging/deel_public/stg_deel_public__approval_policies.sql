@@ -1,4 +1,4 @@
--- stg_deel_public__document_submissions.sql
+-- stg_deel_public__approval_policies.sql
 
 {{
   config(

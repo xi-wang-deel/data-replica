@@ -1202,3 +1202,7 @@ models:
         description: |
           {{ doc("int_contracts__is_initiating_contract_of_transition_flow") }}
 
+      - name: ic_is_used_in_line_item_approval_framework
+        description: |
+          {{ doc("int_contracts__ic_is_used_in_line_item_approval_framework") }}
+

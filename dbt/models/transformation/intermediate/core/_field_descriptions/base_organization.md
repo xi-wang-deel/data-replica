@@ -394,3 +394,7 @@ boolean for has the organization ever requested a BGC
 boolean for does the organization have a BGC account
 {% enddocs %}
 
+{% docs base_organization__line_item_approval_policy_type %}
+Shows the type of approval policy the organization has for the line item approval. Can be custom, default or null.
+{% enddocs %}
+

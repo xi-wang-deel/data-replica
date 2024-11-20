@@ -514,6 +514,16 @@ bgc_orgs as (
     group by 1
 ),
 
+line_item_approval as (
+    select
+        io.organization_id,
+        iff(ap.approval_policy_name ilike '%default payment items%', 'default', 'custom') as line_item_approval_policy_type
+    from {{ ref('stg_deel_public__ic_organization_settings') }} as io
+        left join {{ ref('stg_deel_public__approval_policies') }} as ap
+            on io.approval_policy_id = ap.approval_policy_id
+    where ap.approval_policy_domain = 'payment_items'
+),
+
 final as (
     select
         -- IDs
@@ -591,7 +601,7 @@ final as (
         oss.slack_channel_name,
         hrx.peo_hrx_manager_full_name,
         hrx.peo_hrx_manager_email,
-
+        lia.line_item_approval_policy_type,
 
         -- Numbers
         lepo.count_entities,
@@ -864,6 +874,8 @@ final as (
             on org.organization_id = hrx.organization_id
         left join bgc_orgs
             on org.organization_id = bgc_orgs.organization_id
+        left join line_item_approval as lia
+            on org.organization_id = lia.organization_id
 
 )
 

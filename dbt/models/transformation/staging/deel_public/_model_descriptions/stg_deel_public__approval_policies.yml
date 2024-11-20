@@ -2,11 +2,9 @@ version: 2
 
 models:
   - name: stg_deel_public__approval_policies
+    config:
+      group: deelhr_engage_onboarding
     description:  |
-        Data Owner: Orest Tokovenko, Deel HR, Engage & Onboarding
-        Slack Channel ID: C05B5SLE8CX
-        Dev Owner: None
-        
         this table contains the approval policies for requests made by users, such as data changes, time offs, time tracking, etc
 
     columns:

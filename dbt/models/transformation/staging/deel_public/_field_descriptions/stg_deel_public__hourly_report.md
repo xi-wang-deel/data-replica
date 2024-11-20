@@ -148,6 +148,10 @@ Defines accrual type; standard or severance
 External key to adjustments.Adjustment.id
 {% enddocs %}
 
+{% docs stg_deel_public__hourly_report__approval_request_id %}
+Requst if of the line item approval flow
+{% enddocs %}
+
 {% docs stg_deel_public__hourly_report__hourly_report_uuid %}
 UUID of hourly report
 {% enddocs %}

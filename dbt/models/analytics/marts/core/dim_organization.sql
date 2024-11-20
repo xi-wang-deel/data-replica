@@ -348,6 +348,7 @@ final as (
         base_organization.slack_channel_name,
         base_organization.peo_hrx_manager_full_name,
         base_organization.peo_hrx_manager_email,
+        base_organization.line_item_approval_policy_type,
 
         -- Numbers
         base_organization.count_entities,
@@ -637,6 +638,7 @@ final as (
             on base_organization.organization_id = ios.organization_id
         left join eor_org_settings as eos
             on base_organization.organization_id = eos.organization_id
+
         -- TODO: delete lines after new NavBar release EoQ2 2024
         ----
         left join top_nav_orgs

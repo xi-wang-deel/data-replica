@@ -127,6 +127,7 @@ with final as (
         contracts.is_abandoned_ic_contract,
         iff(cpm.contract_id is not null, true, false) as is_contract_payable_current_month,
         contracts.ic_is_multirate_active,
+        contracts.ic_is_used_in_line_item_approval_framework,
         contracts.shield_sow_client_signed_at,
 
         -- Contract EOR specific info

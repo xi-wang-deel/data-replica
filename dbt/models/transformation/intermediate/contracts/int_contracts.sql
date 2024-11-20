@@ -423,6 +423,15 @@ multirate_contracts as (
     group by 1
 ),
 
+approval_framework as (
+    select
+        contract_id,
+        boolor_agg(approval_request_id is not null) as ic_is_used_in_line_item_approval_framework
+    from {{ ref('int_hourly_report') }}
+    group by all
+
+),
+
 final as (
     select
         -- Grouping is made according to context except IDs.
@@ -576,6 +585,8 @@ final as (
             else false
         end as is_contract_misclassification_assesment_eligible,
         mrc.ic_is_multirate_active,
+        iff(contracts.contract_type_main = 'ic', approval_framework.ic_is_used_in_line_item_approval_framework, null)
+            as ic_is_used_in_line_item_approval_framework,
         shield_contracts.client_signed_at as shield_sow_client_signed_at,
 
 
@@ -918,11 +929,35 @@ final as (
                 contracts.contract_oid = ctr_old.old_contract_oid
                 and ctr_old.transition_status != 'CANCELLED'
 
+        -- Joins on Intermediate Models
+        left join {{ ref('int_contract_milestone_dates') }} as milestones
+            on contracts.contract_oid = milestones.contract_oid
+        left join {{ ref('int_client_profile_to_contract_mapping') }} as client_profiles
+            on contracts.contract_id = client_profiles.contract_id
+        left join {{ ref('int_worker_profile_to_contract_mapping') }} as worker_profiles
+            on contracts.contract_id = worker_profiles.contract_id
+        left join {{ ref('int_w9_required_profiles') }} as required_contracts
+            on contracts.contract_id = required_contracts.contract_id
+        left join {{ ref('int_contract_terminations') }} as ct
+            on contracts.contract_id = ct.contract_id
+        left join {{ ref('int_eor_expected_pay_dates') }} as eor_pay_dates
+            on eor_contracts.eor_id = eor_pay_dates.eor_id
+        left join {{ ref('int_contract_hiring_objectives') }} as ho
+            on contracts.contract_id = ho.contract_id
+        left join {{ ref('int_contract_msa') }} as msa
+            on contracts.contract_id = msa.contract_id
+        left join {{ ref('int_employment_terms') }} as et
+            on
+                contracts.contract_id = et.contract_id
+                and et.is_active_employment_term
+        left join {{ ref('int_eors') }} as eors
+            on contracts.eor_id = eors.eor_id
+        left join {{ ref('int_contract_email_invitations') }} as inv
+            on contracts.contract_id = inv.contract_id
+
         -- Joins on CTE's
         left join tags
             on contracts.contract_id = tags.contract_id
-        --         left join tags as emp_tags
-        --             on eor_contracts.employee_contract_id = tags.contract_id
         left join payg_work_submitted
             on contracts.contract_id = payg_work_submitted.contract_id
         left join has_benefit_flag
@@ -959,34 +994,17 @@ final as (
             on contracts.contract_oid = api.contract_oid
         left join multirate_contracts as mrc
             on contracts.contract_id = mrc.contract_id
-
-        -- Joins on Intermediate Models
-        left join {{ ref('int_contract_milestone_dates') }} as milestones
-            on contracts.contract_oid = milestones.contract_oid
-        left join {{ ref('int_client_profile_to_contract_mapping') }} as client_profiles
-            on contracts.contract_id = client_profiles.contract_id
-        left join {{ ref('int_worker_profile_to_contract_mapping') }} as worker_profiles
-            on contracts.contract_id = worker_profiles.contract_id
-        left join {{ ref('int_w9_required_profiles') }} as required_contracts
-            on contracts.contract_id = required_contracts.contract_id
-        left join {{ ref('int_contract_terminations') }} as ct
-            on contracts.contract_id = ct.contract_id
-        left join {{ ref('int_eor_expected_pay_dates') }} as eor_pay_dates
-            on eor_contracts.eor_id = eor_pay_dates.eor_id
-        left join {{ ref('int_contract_hiring_objectives') }} as ho
-            on contracts.contract_id = ho.contract_id
-        left join {{ ref('int_contract_msa') }} as msa
-            on contracts.contract_id = msa.contract_id
-        left join {{ ref('int_employment_terms') }} as et
-            on
-                contracts.contract_id = et.contract_id
-                and et.is_active_employment_term
+        left join draft_contracts as dc
+            on contracts.contract_id = dc.contract_id
+        left join abandoned_contracts as ac
+            on contracts.contract_id = ac.contract_id
         left join int_contract_payment_aggregates as contract_payments
             on contracts.contract_id = contract_payments.contract_id
         left join int_mobility_contract_documents as c_visas
             on contracts.contract_oid = c_visas.contract_oid
-        left join {{ ref('int_eors') }} as eors
-            on contracts.eor_id = eors.eor_id
+        left join approval_framework as approval_framework
+            on contracts.contract_id = approval_framework.contract_id
+
         -- Joins on Seeds
         left join {{ ref('countries') }} as org_country
             on org.billing_country_code = org_country.alpha_2
@@ -996,12 +1014,6 @@ final as (
             on worker_profiles.country = worker_country.alpha_2
         left join {{ ref('countries') }} as employment_country
             on coalesce(et.country, eor_contracts.employment_country) = employment_country.alpha_2
-        left join {{ ref('int_contract_email_invitations') }} as inv
-            on contracts.contract_id = inv.contract_id
-        left join draft_contracts as dc
-            on contracts.contract_id = dc.contract_id
-        left join abandoned_contracts as ac
-            on contracts.contract_id = ac.contract_id
 )
 
 select *

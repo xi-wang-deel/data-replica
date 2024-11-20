@@ -986,6 +986,10 @@ models:
         description: |
           {{ doc("stg_deel_eor_experience__organization_settings__is_eor_ea_library_enabled") }}
 
+      - name: line_item_approval_policy_type
+        description: |
+          {{ doc("base_organization__line_item_approval_policy_type") }}
+
       - name: is_onboarding_completed
         description: |
           {{ doc("dim_signup_and_onboarding_organizations__is_onboarding_completed") }}
@@ -1001,4 +1005,4 @@ models:
       - name: deel_hr_onboarding_completed_at
         description: |
           {{ doc("dim_signup_and_onboarding_organizations__deel_hr_completed_at") }}
-      
+    

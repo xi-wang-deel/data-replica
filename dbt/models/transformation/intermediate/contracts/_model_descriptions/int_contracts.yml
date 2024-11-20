@@ -1207,3 +1207,7 @@ models:
       - name: hris_profile_oid
         description: |
           {{ doc("deel_public_hris_profiles__oid") }}
+
+      - name: ic_is_used_in_line_item_approval_framework
+        description: |
+          {{ doc("int_contracts__ic_is_used_in_line_item_approval_framework") }}

@@ -26,6 +26,10 @@ models:
         description: |
           {{ doc("deel_public__ic_organization_settings__organization_id") }}
 
+      - name: approval_policy_id
+        description: |
+          {{ doc("deel_public__ic_organization_settings__approval_policy_id") }}
+
       - name: milestone_reminder_due_days
         description: |
           {{ doc("deel_public__ic_organization_settings__milestone_reminder_due_days") }}
