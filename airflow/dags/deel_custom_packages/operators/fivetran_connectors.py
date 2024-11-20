@@ -133,7 +133,8 @@ class FivetranApiOperator(BaseOperator, SkipMixin):
         csv_files = [write_dict_csv(file_name, data)]  # File_name is .csv
         logging.info(csv_files)
         s3 = S3Interface()
-        return prep_copy_file(s3, csv_files, archive=False, do_truncate=True)
+        # Upload files to S3 and remove them from local storage
+        return prep_copy_file(s3, csv_files, archive=False, do_truncate=True, wipe_local_files=True)
 
     def _process_and_store(self):
         logging.info("getting connector data...")

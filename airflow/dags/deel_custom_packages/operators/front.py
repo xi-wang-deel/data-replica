@@ -100,8 +100,14 @@ class FrontApiOperator(BaseOperator):
 
         print(file_path)
 
+        # Upload files to S3 and remove them from local storage
         query = prep_copy_file(
-            s3, [file_path], "front", do_truncate=True, add_column_quotes=True
+            s3,
+            [file_path],
+            "front",
+            do_truncate=True,
+            add_column_quotes=True,
+            wipe_local_files=True
         )
         print(query)
         return query

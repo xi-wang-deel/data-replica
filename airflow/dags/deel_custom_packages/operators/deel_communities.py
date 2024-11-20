@@ -104,7 +104,8 @@ class DeelCommunitiesOperator(BaseOperator):
         csv_files = [self.csv_path]
         logging.info(f"Staging file: {csv_files}")
         s3 = S3Interface()
-        return prep_copy_file(s3, csv_files, "deel_communities", do_truncate=False)
+        # Upload files to S3 and remove them from local storage
+        return prep_copy_file(s3, csv_files, "deel_communities", do_truncate=False, wipe_local_files=True)
 
     def check_columns(self, csv_headers):
         self.existing_columns = get_table_column_names(

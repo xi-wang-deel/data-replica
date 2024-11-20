@@ -88,7 +88,15 @@ def audit_logs():
             conn.close()
 
         s3 = S3Interface()
-        copy_sql = prep_copy_file(s3, [file_path], archive=False)
+
+        # Upload files to S3 and remove them from local storage
+        copy_sql = prep_copy_file(
+            s3,
+            [file_path],
+            archive=False,
+            wipe_local_files=True
+        )
+
         copy_sql += f"""
             insert into {raw_db}.public.audit_cdc
             select *

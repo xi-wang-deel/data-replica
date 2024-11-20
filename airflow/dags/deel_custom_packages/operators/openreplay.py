@@ -36,7 +36,8 @@ class OpenReplayOpperator(BaseOperator):
             for table, missing in self.missing_cols.items()
         ]
 
-        query = prep_copy_file(s3, csv_files, "openreplay")
+        # Upload files to S3 and remove them from local storage
+        query = prep_copy_file(s3, csv_files, "openreplay", wipe_local_files=True)
 
         return query
 

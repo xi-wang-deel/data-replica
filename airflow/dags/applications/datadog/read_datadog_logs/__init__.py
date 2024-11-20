@@ -68,7 +68,14 @@ def main():
 
     # Save and load into Snowflake
 
-    sql_command = prep_copy_file(s3, csv_files, "datadog_logs", do_truncate=False)
+    # Upload files to S3 and remove them from local storage
+    sql_command = prep_copy_file(
+        s3,
+        csv_files,
+        "datadog_logs",
+        do_truncate=False,
+        wipe_local_files=True
+    )
 
     logging.info("File Uploaded to S3")
 

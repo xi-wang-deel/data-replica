@@ -71,7 +71,7 @@ class GainsightApiOperator(BaseOperator):
 
         if data.get("rows", []) != []:
             csv_files = write_dict_csv(f"{table_name}.csv", data)
-
+            # Upload files to S3 and remove them from local storage
             return prep_copy_file(
                 S3Interface(), [csv_files], "gainsight", do_truncate=False, wipe_local_files=True
             )
