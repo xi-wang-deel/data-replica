@@ -73,12 +73,12 @@ sessions as (
         sub_region,
         account_owner_segment as segment,
         {{ dbt_utils.generate_surrogate_key(['reporting_month', 'region', 'sub_region', 'segment']) }} as unique_key,
-        sum(website_sessions) as website_sessions,
-        sum(user_sessions) as user_sessions,
-        sum(mobile_app_sessions) as mobile_app_sessions,
-        sum(demo_booked_sessions) as demo_booked_sessions,
-        sum(call_booked_sessions) as call_booked_sessions,
-        sum(resource_download_sessions) as resource_download_sessions
+        count(distinct session_id) as website_sessions,
+        count(distinct case when is_user_session then session_id end) as user_sessions,
+        count(distinct case when is_mobile_app_session then session_id end) as mobile_app_sessions,
+        count(distinct case when has_demo_booking then session_id end) as demo_booked_sessions,
+        count(distinct case when has_call_booking then session_id end) as call_booked_sessions,
+        count(distinct case when has_resource_download then session_id end) as resource_download_sessions
     from {{ ref('int_sessions_daily') }}
     group by all
 ),

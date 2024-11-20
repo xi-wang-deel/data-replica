@@ -1,4 +1,4 @@
--- int_website_sessions.sql
+-- int_sessions_daily.sql
 
 {{ config(
     materialized = 'incremental',
@@ -77,7 +77,7 @@ events_product as (-- TODO: replace this mapping with actual product info coming
         end as primary_product_code,
         coalesce(organization_uuid, organization_id)::varchar as organization_join_key
     from events
-    where not is_deel_internal
+    where is_deel_internal = false or is_deel_internal is null
 ),
 
 aggregated as (
@@ -86,19 +86,18 @@ aggregated as (
         ep.organization_id,
         ep.user_id,
         ep.event_at::date as event_date,
-        max(c.deel_region) as region,
-        max(c.sub_region) as sub_region,
-        bu.business_unit,
-        ep.primary_product_code,
-        max(coalesce(o1.account_owner_segment, o2.account_owner_segment)) as account_owner_segment,
+        coalesce(max(c.deel_region), 'no_region_attributed') as region,
+        coalesce(max(c.sub_region), 'no_sub_region_attributed') as sub_region,
+        coalesce(bu.business_unit, 'no_business_unit_attributed') as business_unit,
+        coalesce(ep.primary_product_code, 'no_primary_product_attributed') as primary_product_code,
+        max(coalesce(o1.account_owner_segment, o2.account_owner_segment, 'no_segment_attributed')) as account_owner_segment,
         coalesce(sp.marketing_program, 'no_marketing_program_attributed') as marketing_program,
         coalesce(sp.marketing_team, 'no_marketing_team_attributed') as marketing_team,
-        1 as website_sessions,
-        max(iff(ep.user_id is not null, 1, 0)) as user_sessions,
-        max(iff(ep.event_area = 'Native', 1, 0)) as mobile_app_sessions,
-        max(iff(ep.event_type = 'Request a demo - Book a demo', 1, 0)) as demo_booked_sessions,
-        max(iff(ep.event_type = 'Request a demo - Book a call', 1, 0)) as call_booked_sessions,
-        max(iff(ep.event_type = 'Resources - Download Now', 1, 0)) as resource_download_sessions,
+        max(ep.user_id is not null) as is_user_session,
+        max(ep.event_area = 'Native') as is_mobile_app_session,
+        max(ep.event_type = 'Request a demo - Book a demo') as has_demo_booking,
+        max(ep.event_type = 'Request a demo - Book a call') as has_call_booking,
+        max(ep.event_type = 'Resources - Download Now') as has_resource_download,
         count(*) as num_events,
         count(distinct ep.page_path) as num_pages_viewed
 
