@@ -75,7 +75,7 @@ for config in configs:
             abs_query_path = os.path.join(current_dir, query_path)
             with open(abs_query_path, 'r') as query:
                 query = query.read()
-                result = execute_query(query, returns_results=True, warehouse=WAREHOUSE)
+                result = execute_query(query, returns_results=True, role=ROLE, warehouse=WAREHOUSE)
 
             headers = list(result[0].keys())
             csv_data = {"headers": headers, "rows": result}
