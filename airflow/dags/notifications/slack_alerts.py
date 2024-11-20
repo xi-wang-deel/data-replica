@@ -163,7 +163,7 @@ for alert in alert_configs:
                     tagged_users_column = tagged_users.upper()
                     users = results[tagged_users_column].dropna().unique().tolist()
                     for user in users:
-                        if tagged_users_col_type == "str":
+                        if tagged_users_col_type == "string":
                             message = f"{SlackFormatter.format_slack_id(user)} \n" + comment
                             channel = user if alert_type == "send_query_results_dm" else channel
                         elif tagged_users_col_type == "array":
