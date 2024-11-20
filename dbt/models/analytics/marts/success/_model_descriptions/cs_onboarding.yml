@@ -240,6 +240,10 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__created_date") }}
 
+      - name: active_date
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__active_date") }}
+
       - name: cancelled_date
         description: |
           {{ doc("int_gainsight_success_plan__cancelled_date") }}

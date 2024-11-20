@@ -262,6 +262,10 @@ Timestamp of creation for the success plan
 Creation date of the success plan
 {% enddocs %}
 
+{% docs stg_gainsight_deel__success_plan__active_date %}
+Date when the success plan becomes active (from 'not started' to 'in progress')
+{% enddocs %}
+
 {% docs stg_gainsight_deel__success_plan__closed_date %}
 Date when success plan was closed
 {% enddocs %}

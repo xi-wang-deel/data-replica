@@ -219,6 +219,7 @@ final as (
         actual_start_date,
         due_date,
         created_date,
+        active_date,
         cancelled_date,
         closed_date,
         actual_go_live_date,

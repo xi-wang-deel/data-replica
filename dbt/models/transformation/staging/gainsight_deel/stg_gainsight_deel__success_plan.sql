@@ -111,6 +111,7 @@ with final as (
         actual_start_date_gc::date as actual_start_date,
         due_date::date as due_date,
         created_date::date as created_date,
+        active_date::date as active_date,
         closed_date::date as closed_date,
         actual_go_live_date_gc::date as actual_go_live_date,
         planned_go_live_date_gc::date as planned_go_live_date,

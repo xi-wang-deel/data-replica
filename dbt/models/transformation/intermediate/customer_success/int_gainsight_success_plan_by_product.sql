@@ -127,6 +127,7 @@ final as (
         success_plan.actual_start_date,
         success_plan.due_date,
         success_plan.created_date,
+        success_plan.active_date,
         success_plan.cancelled_date,
         success_plan.closed_date,
         success_plan.actual_go_live_date,
