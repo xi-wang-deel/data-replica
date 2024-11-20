@@ -388,6 +388,18 @@ models:
         description: |
           {{ doc("rpt_payroll_quality_by_contract__liability_content_changed_2plus") }}
 
+      - name: count_payslips_uploaded_after_publishing_date
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__count_payslips_uploaded_after_publishing_date") }}
+
+      - name: count_payslips_rejected
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__count_payslips_rejected") }}
+
+      - name: has_payslip_rejected
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__has_payslip_rejected") }}
+
 
       
 
