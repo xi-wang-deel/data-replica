@@ -44,6 +44,10 @@ Typical number of days on current stage
 quantity_sales * typical win rates for sales stage
 {% enddocs %}
 
+{% docs rpt_product_pipeline_sales_forecast__adjusted_entity_quantity %}
+1 * typical win rates for sales stage if opportunity_type = 'New Business'
+{% enddocs %}
+
 {% docs rpt_product_pipeline_sales_forecast__mrr %}
 adjusted_quantity * median_net_price
 {% enddocs %}

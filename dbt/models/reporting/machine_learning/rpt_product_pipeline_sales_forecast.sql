@@ -235,6 +235,18 @@ final as (
             when soli.stage_name = 'Mutual Agreement' then soli.coalesced_line_item_quantity * 0.61
             when soli.stage_name in ('Onboarding', 'Closed Won') then soli.coalesced_line_item_quantity * 1
         end as adjusted_quantity,
+        case
+            when soli.opportunity_type = 'New Business'
+                then
+                    case
+                        when soli.stage_name = 'Sales Qualified' then 0.0371
+                        when soli.stage_name = 'Evaluation' then 0.0811
+                        when soli.stage_name = 'Proposal \\ Negotiation' then 0.2116
+                        when soli.stage_name = 'Mutual Agreement' then 0.61
+                        when soli.stage_name in ('Onboarding', 'Closed Won') then 1
+                    end
+            else 0
+        end as adjusted_entity_quantity,
         adjusted_quantity * soli.median_net_price as mrr
     from
         salesforce_opportunity_line_items as soli

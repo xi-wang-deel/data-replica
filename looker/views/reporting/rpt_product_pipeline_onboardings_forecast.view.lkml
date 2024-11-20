@@ -481,7 +481,7 @@ view: rpt_product_pipeline_onboardings_forecast {
       quarter,
       year
     ]
-    sql: ${TABLE}.coalesced_go_live ;;
+    sql: ${TABLE}.coalesced_go_live_date ;;
   }
 
 #}
@@ -500,7 +500,7 @@ view: rpt_product_pipeline_onboardings_forecast {
 
   measure: count_new_entity {
     description: "Count of new entities"
-    type: sum
+    type: count
     filters: [is_new_entity: "yes"]
   }
 

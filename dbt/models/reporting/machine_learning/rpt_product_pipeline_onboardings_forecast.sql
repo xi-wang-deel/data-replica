@@ -11,6 +11,7 @@ select
     co.*,
     case
         when so.opportunity_type = 'Existing Business' then co.employees_onboarded
+        when (co.employees_onboarded - co.activated_contracts) < 0 then 0
         else co.employees_onboarded - co.activated_contracts
     end as adjusted_quantity,
     (co.employees_onboarded > 0 and co.activated_contracts = 0) as is_new_entity,
