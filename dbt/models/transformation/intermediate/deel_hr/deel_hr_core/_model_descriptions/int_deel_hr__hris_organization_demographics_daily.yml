@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: int_deel_hr__hris_organization_demographics_daily
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      Intermediate model for hris profile demographics grouped daily
+    columns:
+      - name: unique_key
+        description: '{{ doc("int_deel_hr__pk_unique_key") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: count_demographic_fields_enabled_to_date
+        description: '{{ doc("int_deel_hr__count_demographic_fields_enabled_to_date") }}'
+
+      - name: count_demographic_fields_disabled_to_date
+        description: '{{ doc("int_deel_hr__count_demographic_fields_disabled_to_date") }}'
+
+      - name: count_workers_filled_demographic_fields_on_date
+        description: '{{ doc("int_deel_hr__count_filled_demographic_fields_on_date") }}'
+
+      - name: count_workers_filled_demographic_fields_to_date
+        description: '{{ doc("int_deel_hr__count_filled_demographic_fields_to_date") }}'

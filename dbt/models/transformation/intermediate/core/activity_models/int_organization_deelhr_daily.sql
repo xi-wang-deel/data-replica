@@ -754,6 +754,7 @@ aggregated_results as (
             on
                 cross_join.organization_id = worker_relationships.organization_id
                 and cross_join.date = worker_relationships.created_date
+
         --noqa: disable=LT02
         {% for product in products %}
         left join {{ product }}_product_events

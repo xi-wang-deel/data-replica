@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: dim_hris_organization_demographic_configs
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This table returns HRIS Demographics Fields configs, one row per HRIS demographic field and organization.
+
+    columns:
+      - name: hris_organization_demographic_config_id
+        description: '{{ doc("int_deel_hr__hris_organization_demographic_config_id") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: demographic_option_type
+        description: '{{ doc("int_deel_hr__demographic_option_type") }}'
+
+      - name: is_enabled
+        description: '{{ doc("int_deel_hr__is_enabled") }}'
+
+      - name: is_all_selected
+        description: '{{ doc("int_deel_hr__is_all_selected") }}'

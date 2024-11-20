@@ -77,6 +77,8 @@ sources:
       - name: hris_profiles_custom_fields
       - name: new_hris_profile_demographics
       - name: hris_profile_demographic_options
+      - name: hris_organization_demographic_configs
+      - name: hris_organization_demographic_config_countries
       - name: hris_profile_static
       - name: hris_relationships
       - name: hris_relationship_types

@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: dim_hris_organization_demographic_config_countries
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This table returns the inclusion and exclusion at a country level from each int_deel_hr__hris_organization_demographic_configs.hris_organization_demographic_config_id.
+
+    columns:
+      - name: hris_organization_demographic_config_country_id
+        description: '{{ doc("int_deel_hr__hris_organization_demographic_config_country_id") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: hris_organization_demographic_config_id
+        description: '{{ doc("int_deel_hr__hris_organization_demographic_config_id") }}'
+
+      - name: country_status
+        description: '{{ doc("int_deel_hr__country_status") }}'

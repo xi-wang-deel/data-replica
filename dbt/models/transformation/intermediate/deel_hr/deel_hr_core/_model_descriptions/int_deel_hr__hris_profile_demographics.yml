@@ -2,13 +2,9 @@ version: 2
 
 models:
   - name: int_deel_hr__hris_profile_demographics
+    config:
+      group: deelhr_engage_onboarding
     description: |
-      Data Owner: Guillermo Garcia, Deel HR, Engage & Onboarding
-
-      Slack Channel ID: C05B5SLE8CX
-
-      DEV Owner: 
-
       Intermediate model for hris profile demographics
 
     columns:

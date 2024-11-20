@@ -2,14 +2,10 @@ version: 2
 
 models:
   - name: stg_deel_hr__hris_profile_demographic_options
+    config:
+      group: deelhr_engage_onboarding
     description: |
-      Data Owner: Guillermo Garcia, Deel HR
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner: Deel HR
-
-      Model description: Staging file for possible demographic fields options (excluding "other").
+      Staging file for possible demographic fields options (excluding "other").
 
     columns:
       - name: demographic_option_id
