@@ -55,6 +55,17 @@ client_wallets_join as (
             on client_wallet_accounts.legal_entity_id = client_tnc_tasks.legal_entity_id
 ),
 
+client_wallet_enablement as (
+    select
+        org_settings.organization_id,
+        legal_entities.legal_entity_id,
+        org_settings.value::boolean as is_wallet_enabled
+    from {{ ref('stg_deel_public__organization_settings') }} as org_settings
+        left join {{ ref('stg_deel_public__legal_entities') }} as legal_entities
+            on org_settings.organization_id = legal_entities.organization_id
+    where org_settings.key = 'deel-payments-usc-alviere'
+),
+
 final as (
     select
         -- IDs
@@ -69,6 +80,7 @@ final as (
         client_wallets_join.status_error_description_details,
         -- Booleans
         cwtnc.terms_and_condition_accepted_at is not null as has_accepted_tnc,
+        coalesce(client_wallet_enablement.is_wallet_enabled, false) as is_wallet_enabled,
         -- Integers
         -- Timestamps
         client_wallets_join.created_at,
@@ -76,6 +88,8 @@ final as (
     from client_wallets_join
         left join {{ ref('stg_deel_client_payments__client_wallet_terms_and_conditions') }} as cwtnc
             on client_wallets_join.legal_entity_id = cwtnc.legal_entity_id
+        left join client_wallet_enablement
+            on client_wallets_join.legal_entity_id = client_wallet_enablement.legal_entity_id
 )
 
 select *

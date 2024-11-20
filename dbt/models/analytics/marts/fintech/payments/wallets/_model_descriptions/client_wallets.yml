@@ -24,6 +24,10 @@ models:
         description: |
           {{ doc("int_client_wallets__has_accepted_tnc") }}
 
+      - name: is_wallet_enabled
+        description: |
+          {{ doc("int_client_wallets__is_wallet_enabled") }}
+
       - name: provider
         description: |
           {{ doc("int_client_wallets__provider") }}

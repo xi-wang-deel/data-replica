@@ -24,6 +24,7 @@ with final as (
         status_error_description_details,
         -- Booleans
         has_accepted_tnc,
+        is_wallet_enabled,
         -- Integers
         -- Timestamps
         tnc_accepted_at,

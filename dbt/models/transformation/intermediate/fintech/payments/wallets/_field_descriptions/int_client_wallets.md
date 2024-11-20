@@ -12,6 +12,10 @@ Screening provider wallet id
 terms_and_condition_accepted_at is not null ie accepted t&cs
 {% enddocs %}
 
+{% docs int_client_wallets__is_wallet_enabled %}
+True if the client wallet is enabled. Enablement is done at Organization level
+{% enddocs %}
+
 {% docs int_client_wallets__provider %}
 Provider name
 {% enddocs %}
