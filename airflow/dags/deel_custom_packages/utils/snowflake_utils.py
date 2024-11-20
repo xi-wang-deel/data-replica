@@ -79,9 +79,10 @@ def snowflake_connection(
             "warehouse": "CI_TESTING",
         }
     elif user == "dbt":
-        pk_path = Secrets.get_secret("SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH")
+        # pk_path = Secrets.get_secret("SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH")
+        key_content = Secrets.get_secret("SNOWFLAKE_DBT_USER_PRIVATE_KEY")
         passphrase = Secrets.get_secret("SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE")
-        pk = get_private_key(key_path=pk_path, passphrase=passphrase)
+        pk = get_private_key(key_path="", passphrase=passphrase, key_content=key_content)
 
         config = {
             "user": Secrets.get_secret("SNOWFLAKE_DBT_USER"),
