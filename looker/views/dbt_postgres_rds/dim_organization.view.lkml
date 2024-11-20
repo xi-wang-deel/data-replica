@@ -92,6 +92,22 @@ view: dim_organization {
     sql: ${TABLE}."SDR_OWNER_ID" ;;
   }
 
+  dimension: deel_it_sdr_account_owner_id {
+    group_label: "1) Organization Dimensions"
+    type: string
+    hidden:  yes
+    description: "SDR Account Owner ID from salesforce for Deel IT (Hofy)"
+    sql: ${TABLE}."DEEL_IT_SDR_ACCOUNT_OWNER_ID" ;;
+  }
+
+  dimension: deel_it_solutions_consultant_id {
+    group_label: "1) Organization Dimensions"
+    type: string
+    hidden:  yes
+    description: "Solution Consultant ID from salesforce for Deel IT (Hofy)"
+    sql: ${TABLE}."DEEL_IT_SOLUTIONS_CONSULTANT_ID" ;;
+  }
+
   dimension: organization_payment_terms_id {
     group_label: "1) Organization Dimensions"
     type: number
@@ -296,6 +312,20 @@ view: dim_organization {
     group_label: "1) Organization Dimensions"
     type: string
     sql: ${TABLE}."SDR_OWNER" ;;
+  }
+
+  dimension: deel_it_sdr_owner {
+    group_label: "1) Organization Dimensions"
+    type: string
+    description: "Deel IT (Hofy) SDR Account Owner Name from salesforce user"
+    sql: ${TABLE}."DEEL_IT_SDR_OWNER" ;;
+  }
+
+  dimension: deel_it_solutions_consultant {
+    group_label: "1) Organization Dimensions"
+    type: string
+    description: "Deel IT (Hofy) Solution Consultant Name from salesforce user"
+    sql: ${TABLE}."DEEL_IT_SOLUTION_CONSULTANT" ;;
   }
 
   dimension: credit_control_email {
@@ -1257,6 +1287,14 @@ view: dim_organization {
     sql: ${gp_contracts_active} > 0 ;;
     description: "True if the organization has active GP contract(s)."
   }
+
+  dimension: is_deel_it_enabled {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: ${TABLE}."IS_DEEL_IT_ENABLED" ;;
+    description: "True if the organization has active Deel IT (Hofy)."
+  }
+
 
   dimension: has_integration {
     group_label: "2) Organization Booleans"
