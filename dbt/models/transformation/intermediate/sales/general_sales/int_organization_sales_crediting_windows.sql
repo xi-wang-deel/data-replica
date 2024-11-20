@@ -18,20 +18,26 @@
 with payments as (
 
     select
-        *,
-        iff(contract_id in (-208, -207) or contract_type_main = 'ic', true, false) as ic_flag,
-        iff(contract_id in (-230, -243), true, false) as bc_flag, -- picking out ic & background check invoices to be used in the window logic
-        iff(status = 'processing', datediff(day, paid_at, current_date), null) as time_in_processing
+        i.*,
+        iff(i.contract_id in (-208, -207) or i.contract_type_main = 'ic', true, false) as ic_flag,
+        iff(i.contract_id in (-230, -243), true, false) as bc_flag, -- picking out ic & background check invoices to be used in the window logic
+        iff(i.status = 'processing', datediff(day, i.paid_at, current_date), null) as time_in_processing
     from
-        {{ ref('int_child_invoices') }}
+        {{ ref('int_child_invoices') }} as i
+
+        left join transformation.fintech.int_hourly_report as hr
+            on
+                i.invoice_id = hr.invoice_id
+                and hr.type = 'gp_payroll_connect_fee'
+
     where
 
-        type in {{ crediting_window_invoice_types }}
-        and paid_at is not null
-        and status in ('paid', 'processing', 'pending')
-        and is_parent_invoice = false
+        i.type in {{ crediting_window_invoice_types }}
+        and i.paid_at is not null
+        and i.status in ('paid', 'processing', 'pending')
+        and i.is_parent_invoice = false
         and (time_in_processing is null or time_in_processing <= 15)
-
+--  and hr.invoice_id is null --removing payroll connect invoices 
 ),
 
 all_org_payments as ( --This CTE is ued to identify the last papyments for an org - it's used later to restart the crediting window after no payments for 180days+. It will group by month the firstand last payment made for a given org. The lag will show the last payment of the previous month
@@ -71,8 +77,6 @@ first_prod_payments as ( -- used to identify the first invoice payments for IC a
         min(iff(p.ic_flag, p.paid_at, null)) as ic_first_payment_or_deposit,
         min(iff(not p.ic_flag and not p.bc_flag, p.paid_at, null)) as non_ic_bc_first_payment_or_deposit, -- background checks are skewing the crediting window start as they are often bought at the same time as IC
         min(iff(not p.ic_flag, p.paid_at, null)) as non_ic_first_payment_or_deposit
-    --  coalesce(non_ic_bc_first_payment_or_deposit, non_ic_first_payment_or_deposit) as non_ic_or_bc_first_payment_or_deposit -- needed for when there's no background checks
-
     from org_new_biz_window as nbw
 
         inner join payments as p
