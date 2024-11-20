@@ -268,7 +268,7 @@ organization_payable_metric as (
     where
         reporting_month = date_trunc(month, current_date)::date - interval '1 month'
         and is_organization_payable_monthly = true
-        and try_to_number(organization_id) is not null -- remove string organization_ids
+        and organization_id != 'no_organization_attributed'
 ),
 
 final as (
