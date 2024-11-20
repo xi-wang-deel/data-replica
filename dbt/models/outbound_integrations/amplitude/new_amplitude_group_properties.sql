@@ -147,7 +147,9 @@ final as (
             'global_payroll_enabled', profiles.is_global_payroll_enabled,
             'is_deel_card_user', profiles.is_deel_card_user,
             'cs_customer_tier', organizations.cs_customer_tier,
-            'is_deel_employee', profiles.is_deel_employee
+            'is_deel_employee', profiles.is_deel_employee,
+            'is_onboarding_completed', organizations.is_onboarding_completed,
+            'is_deel_hr_onboarding_completed', organizations.is_deel_hr_onboarding_completed
         ) as group_properties,
         current_timestamp as updated_at
     from

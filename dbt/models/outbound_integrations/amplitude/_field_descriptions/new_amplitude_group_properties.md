@@ -38,6 +38,9 @@ A dictionary to map status to value, based on dim_profile, dim_organization and 
     global_payroll_enabled: is_global_payroll_enabled,
     is_deel_card_user: is_deel_card_user,
     cs_customer_tier: cs_customer_tier,
-    is_deel_employee: is_deel_employee
+    is_deel_employee: is_deel_employee,
+    is_onboarding_completed: is_onboarding_completed,
+    is_deel_hr_onboarding_completed: is_deel_hr_onboarding_completed
+
 }
 {% enddocs %}
