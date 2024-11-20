@@ -5,7 +5,7 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'core',
     unique_key = 'organization_id',
-    tags = ['daily', 'product'],
+    tags = ['daily', 'product', 'golden_deel'],
 ) }}
 
 

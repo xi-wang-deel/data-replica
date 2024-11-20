@@ -6,7 +6,7 @@
     schema = 'core',
     on_schema_change='append_new_columns',
     full_refresh = false,
-    tags = ['daily', 'product'],
+    tags = ['daily', 'product', 'golden_deel'],
 ) }}
 
 

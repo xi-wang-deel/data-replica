@@ -4,7 +4,7 @@
     materialized = 'table',
     schema = 'core',
     unique_key = 'organization_id',
-    tags = ['daily', 'product'],
+    tags = ['daily', 'product', 'golden_deel'],
 ) }}
 
 
