@@ -3,10 +3,61 @@
 
 {% macro compare_models(database, schema, model, dev_model, pk, row_limit, exclude_columns=[], renamed_columns={}) %}
 
+    /* Set production relation (ground truth)
+       Set development relation (refactored/modified)
+       Standardize table naming convention */
+
+    {%- set original_relation = adapter.get_relation(
+          database = database,
+          schema = schema,
+          identifier = model) -%}
+
+    {% set tested_relation = ref(dev_model) %}
+
     /* This section for setting the default row_limit value to 10 */
 
     {% if row_limit is none %}
         {% set row_limit = 10 %}
+    {% endif %}
+
+    /* Check for primary_key uniqueness in both tables */
+
+    {% set pk_uniqueness_check_sql %}
+        with original_pk_check as (
+            select
+                {{ pk }},
+                count(*) as pk_count
+            from {{ original_relation }}
+            group by {{ pk }}
+            having count(*) > 1
+        ),
+        tested_pk_check as (
+            select
+                {{ pk }},
+                count(*) as pk_count
+            from {{ tested_relation }}
+            group by {{ pk }}
+            having count(*) > 1
+        )
+
+        select
+            'original' as table_name,
+            {{ pk }} as primary_key,
+            pk_count
+        from original_pk_check
+        union all
+        select
+            'tested' as table_name,
+            {{ pk }} as primary_key,
+            pk_count
+        from tested_pk_check
+    {% endset %}
+
+    {% set pk_uniqueness_results = run_query(pk_uniqueness_check_sql) %}
+
+    {% if pk_uniqueness_results.rows | length > 0 %}
+        {% set duplicate_pks = pk_uniqueness_results.rows %}
+        {{ exceptions.raise_compiler_error('[ERROR] Duplicate primary key values detected. Ensure primary keys are unique before proceeding.') }}
     {% endif %}
 
     /* This section is for cleaning the renamed_columns argument.
@@ -33,17 +84,6 @@
         {% do renamed_column_names_case.append(renamed_case) %}
     {% endfor %}
     {% set test_case = renamed_column_names_case|join(' ') %}
-
-    /* Set production relation (ground truth)
-       Set development relation (refactored/modified)
-       Standardize table naming convention */
-
-    {%- set original_relation = adapter.get_relation(
-          database = database,
-          schema = schema,
-          identifier = model) -%}
-
-    {% set tested_relation = ref(dev_model) %}
 
     {% set original_table_name = (original_relation.database | upper) ~ '.' ~ (original_relation.schema | upper) ~ '.' ~ (original_relation.identifier | upper) %}
     {% set tested_table_name = (tested_relation.database | upper) ~ '.' ~ (tested_relation.schema | upper) ~ '.' ~ (tested_relation.identifier | upper) %}
@@ -416,9 +456,10 @@
 
                 {% if partial_table_records_only_in_original + partial_table_records_only_in_modified > 0 %}
 
-                    {{ log("\n\nTesting for the following column: \n\033[31m[FAILED]\033[0m " ~ field, true) }}
+                    {{ log("\n\nTesting for the following column: \n\033[31m[FAILED]\033[0m " ~ field ~  "\n", true) }}
 
                     {% do partial_table_comparison_results.print_table(max_rows = none, max_columns = none) %}
+                    {{ log("\n", true) }}
 
                     {% set list_records_for_field_sql %}
                         with old_table as (
