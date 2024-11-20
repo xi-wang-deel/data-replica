@@ -3,7 +3,7 @@
 {{ config(
     materialized = 'view',
     schema = 'deel_accounting',
-    tags = ['hourly']
+    tags = ['bi_daily']
 ) }}
 
 with renamed as (
@@ -81,6 +81,18 @@ final as (
         v as data_json
 
     from renamed
+    where
+        error_message is null  -- include rows with no error message
+        or (
+            not error_message like any (  -- exclude irrelevant error messages
+                '%invalid%reference%id%not%found%',
+                '%authorised documents%',
+                '%reached the limit%',
+                '%amount%outstanding%',
+                '%taxtype%code%cannot%be%used%',
+                '%user_error%location%'
+            )
+        )
 
 )
 

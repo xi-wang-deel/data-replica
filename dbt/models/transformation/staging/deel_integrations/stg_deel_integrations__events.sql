@@ -3,7 +3,7 @@
 {{ config(
     materialized = 'view',
     schema = 'deel_integrations',
-    tags = ['hourly']
+    tags = ['bi_daily']
 ) }}
 
 -- mapping sync resource types to plugins
@@ -44,8 +44,7 @@
     'plugin error': "'%plugin is not enabled%'"
 } %}
 
--- last sync per resource_id per day
-with sync_events as (
+with sync_events as (  -- last sync event per resource_id per day
 
     select
         *,
@@ -54,12 +53,12 @@ with sync_events as (
     where
         changed_at::date >= '2023-08-01'  -- having data from Aug 2023
         and lower(type) != 'integration_status_change'
-    qualify  -- we currently have multiple rows by this partition and are expecting to see one row per day going forward
+    qualify  -- dedup rows to one per resource and day
         row_number() over (partition by resource_id, changed_at::date order by changed_at desc) = 1
 
 ),
 
-status_events as (
+status_events as (  -- integration status change events
 
     select
         *,
@@ -144,6 +143,18 @@ final as (
         _fivetran_synced::timestamp as fivetran_synced_at
 
     from unioned
+    where
+        error_message is null  -- include rows with no error message
+        or (
+            not error_message like any (  -- exclude irrelevant error messages
+                '%invalid%reference%id%not%found%',
+                '%authorised documents%',
+                '%reached the limit%',
+                '%amount%outstanding%',
+                '%taxtype%code%cannot%be%used%',
+                '%user_error%location%'
+            )
+        )
 
 )
 
