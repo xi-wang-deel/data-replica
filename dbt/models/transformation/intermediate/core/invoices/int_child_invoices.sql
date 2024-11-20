@@ -62,7 +62,6 @@ base_team as (
     where team_id is not null
 ),
 
-
 final as (
     select
         -- IDs
