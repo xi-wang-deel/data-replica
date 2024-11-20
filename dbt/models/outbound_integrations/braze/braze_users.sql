@@ -13,7 +13,7 @@
     'num_active_contracts', 'profile_country', 'job_title', 'is_employee'] %}
 
 {% set organization_properties = [
-    'salesforce_account_name', 'company_size',  'company_segment', 'account_csm_segment', 'owned_entities', 'csm_name',
+    'salesforce_account_name', 'company_size',  'company_segment', 'account_csm_segment', 'csm_name',
     'csm_email_alias', 'csm_calendar_link', 'account_owner_name', 'account_owner_email_alias', 'onboarding_journey_types', 'active_eor_country_list', 'active_ic_country_list',
     'active_gp_country_list', 'active_immigration_country_list', 'has_had_timeoff_request', 'has_used_workflows', 'deel_hr_enabled', 'has_active_eor',
     'is_main_poc', 'has_active_ic', 'has_active_immigration', 'has_paid_invoice', 'is_scale_control_group', 'has_multiple_entities',
@@ -23,7 +23,8 @@
     'eor_hiring_objectives_list', 'is_churned', 'industry', 'dhr_setup_date', 'dhr_aha_date', 'dhr_habit_date', 'count_invoices_gp_outstanding',
     'count_invoices_gp_pending', 'count_invoices_eor_outstanding',  'count_invoices_ic_pending', 'count_invoices_peo_outstanding', 'is_deel_engage_enabled', 'has_usp_enabled', 'is_golden_organization', 'has_hourly_compensated_worker',
     'count_invoices_usp_outstanding', 'total_amount_usd_invoices_usp_outstanding', 'has_ic_invoice_outstanding_5d_plus', 'has_gp_invoice_outstanding_3d_plus',
-     'has_gp_invoice_pending_2d_plus', 'has_ic_invoice_pending_2d_plus', 'has_peo_invoice_outstanding_3d_plus', 'has_usp_invoice_outstanding_3d_plus','kyc','tax_residence_country'] %}
+     'has_gp_invoice_pending_2d_plus', 'has_ic_invoice_pending_2d_plus', 'has_peo_invoice_outstanding_3d_plus', 'has_usp_invoice_outstanding_3d_plus','kyc','tax_residence_country',
+     'onboarding_completed_at', 'deel_hr_onboarding_completed_at', 'legal_entity_country_list'] %}
 
 {% set organization_time_properties = ['first_contract_start_date', 'first_shield_contractor_start_date'] %}
 

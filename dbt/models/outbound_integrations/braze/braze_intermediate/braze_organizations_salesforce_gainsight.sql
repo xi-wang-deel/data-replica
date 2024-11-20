@@ -58,7 +58,6 @@ salesforce as (
         salesforce_accounts.account_owner_id,
         salesforce_accounts.account_name as salesforce_account_name,
         salesforce_accounts.account_csm_segment,
-        salesforce_accounts.owned_entities,
         salesforce_accounts.account_company_hq_country_name,
         salesforce_accounts.current_accounting_software,
         salesforce_accounts.current_hris,

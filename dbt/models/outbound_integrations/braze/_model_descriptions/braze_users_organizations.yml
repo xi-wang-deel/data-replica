@@ -100,10 +100,6 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_accounts__cs_customer_tier") }}
 
-      - name: owned_entities
-        description: |
-          {{ doc("stg_salesforce_deel_accounts__owned_entities") }}
-
       - name: max_stage_name
         description: |
           {{ doc("stg_salesforce_deel_opportunities__stage_name") }}
@@ -302,3 +298,14 @@ models:
         description: |
           {{ doc("stg_deel_public__profile__tax_residence_country") }}
 
+      - name: onboarding_completed_at
+        description: |
+          {{ doc("dim_signup_and_onboarding_organizations__onboarding_completed_at") }}
+
+      - name: deel_hr_onboarding_completed_at
+        description: |
+          {{ doc("dim_signup_and_onboarding_organizations__deel_hr_completed_at") }}
+
+      - name: legal_entity_country_list
+        description: |
+          {{ doc("braze_users_organizations__legal_entity_country_list") }}

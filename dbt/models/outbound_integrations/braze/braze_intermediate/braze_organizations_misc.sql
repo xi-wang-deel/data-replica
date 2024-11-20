@@ -99,6 +99,14 @@ golden_deel as (
         {{ ref('golden_deel') }}
 ),
 
+legal_entity_country as (
+    select
+        organization_id,
+        listagg(distinct country_code, ' | ') within group (order by country_code) as legal_entity_country_list
+    from {{ ref('dim_legal_entity') }}
+    group by 1
+),
+
 final as (
     select
         organizations.organization_id,
@@ -112,7 +120,8 @@ final as (
         deel_hr_activation.dhr_setup_date,
         deel_hr_activation.dhr_aha_date,
         deel_hr_activation.dhr_habit_date,
-        golden_deel.is_golden_organization
+        golden_deel.is_golden_organization,
+        legal_entity_country.legal_entity_country_list
     from
         organizations
         left join time_off_requests
@@ -133,6 +142,8 @@ final as (
             on organizations.organization_id = deel_hr_activation.organization_id
         left join golden_deel
             on organizations.organization_id = golden_deel.organization_id
+        left join legal_entity_country
+            on organizations.organization_id = legal_entity_country.organization_id
 )
 
 select * from final

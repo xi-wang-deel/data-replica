@@ -93,3 +93,7 @@ True if the highest number of days between the due date and current date, pulled
 {% docs braze_users_organizations__has_usp_invoice_outstanding_3d_plus %}
 True if the highest number of days between the due date and current date, pulled from the oldest outstanding invoice, is greater than or equal to 3
 {% enddocs %}
+
+{% docs braze_users_organizations__legal_entity_country_list %}
+Aggregated list of codes of the countries in which an org has legal entities in
+{% enddocs %}

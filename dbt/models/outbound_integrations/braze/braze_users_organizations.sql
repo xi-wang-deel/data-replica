@@ -13,7 +13,7 @@
 -- All user and organization level properties we want to export to Braze
 {% set properties = [
     'profile_type', 'is_eligible_for_advance', 'role', 'first_name', 'last_name', 'salesforce_account_name',
-    'company_size',  'company_segment', 'account_csm_segment', 'owned_entities', 'onboarding_journey_types', 'csm_name',
+    'company_size',  'company_segment', 'account_csm_segment', 'onboarding_journey_types', 'csm_name',
     'csm_email_alias', 'csm_calendar_link', 'account_owner_name', 'account_owner_email_alias', 'active_eor_country_list', 'active_ic_country_list',
     'active_gp_country_list', 'active_immigration_country_list', 'has_had_timeoff_request', 'has_used_workflows', 'deel_hr_enabled', 'has_active_eor',
     'has_active_ic', 'has_active_immigration', 'first_contract_start_date', 'first_shield_contractor_start_date', 'num_active_contracts', 'is_main_poc',
@@ -24,7 +24,8 @@
     'profile_country', 'job_title', 'industry', 'dhr_setup_date', 'dhr_aha_date', 'dhr_habit_date', 'is_employee', 'count_invoices_gp_outstanding',
     'count_invoices_gp_pending', 'count_invoices_eor_outstanding',  'count_invoices_ic_pending', 'count_invoices_peo_outstanding', 'is_deel_engage_enabled', 'has_usp_enabled', 'is_golden_organization',
     'has_hourly_compensated_worker', 'count_invoices_usp_outstanding', 'total_amount_usd_invoices_usp_outstanding', 'has_ic_invoice_outstanding_5d_plus', 'has_gp_invoice_outstanding_3d_plus',
-     'has_gp_invoice_pending_2d_plus', 'has_ic_invoice_pending_2d_plus', 'has_peo_invoice_outstanding_3d_plus', 'has_usp_invoice_outstanding_3d_plus','kyc','tax_residence_country'] %}
+     'has_gp_invoice_pending_2d_plus', 'has_ic_invoice_pending_2d_plus', 'has_peo_invoice_outstanding_3d_plus', 'has_usp_invoice_outstanding_3d_plus','kyc','tax_residence_country',
+     'onboarding_completed_at', 'deel_hr_onboarding_completed_at', 'legal_entity_country_list'] %}
 
 {% set old_column_names = get_column_names_in_table(this) %}
 
@@ -82,11 +83,12 @@ organization_properties as (
         organizations.poc_email,
         organizations.count_entities > 1 as has_multiple_entities,
         organizations.industry as industry,
+        organizations.onboarding_completed_at,
+        organizations.deel_hr_onboarding_completed_at,
         salesforce_gainsight.salesforce_account_name,
         salesforce_gainsight.account_company_hq_country_name,
         split_part(organizations.company_size_segment, ': ', 2) as company_size,
         split_part(organizations.company_size_segment, ': ', 1) as company_segment,
-        salesforce_gainsight.owned_entities,
         salesforce_gainsight.account_csm_segment,
         salesforce_gainsight.onboarding_journey_types,
         salesforce_gainsight.current_accounting_software,
@@ -118,6 +120,7 @@ organization_properties as (
         organization_contracts.active_ic_country_list,
         organization_contracts.active_gp_country_list,
         organization_contracts.active_immigration_country_list,
+        misc.legal_entity_country_list,
         misc.has_had_timeoff_request,
         misc.has_used_workflows,
         misc.has_paid_invoice,
@@ -181,7 +184,6 @@ users_all_orgs as (
         coalesce(organization_properties.account_company_hq_country_name, '') as account_company_hq_country_name,
         coalesce(organization_properties.company_size, '') as company_size,
         coalesce(organization_properties.company_segment, '') as company_segment,
-        coalesce(organization_properties.owned_entities, '') as owned_entities,
         coalesce(organization_properties.industry, '') as industry,
         coalesce(organization_properties.account_csm_segment, '') as account_csm_segment,
         coalesce(organization_properties.onboarding_journey_types, '') as onboarding_journey_types,
@@ -214,6 +216,7 @@ users_all_orgs as (
         coalesce(organization_properties.active_ic_country_list, '') as active_ic_country_list,
         coalesce(organization_properties.active_gp_country_list, '') as active_gp_country_list,
         coalesce(organization_properties.active_immigration_country_list, '') as active_immigration_country_list,
+        coalesce(organization_properties.legal_entity_country_list, '') as legal_entity_country_list,
         coalesce(user_contracts.num_active_contracts, 0) as num_active_contracts,
         coalesce(organization_properties.has_had_timeoff_request, false) as has_had_timeoff_request,
         coalesce(organization_properties.has_used_workflows, false) as has_used_workflows,
@@ -238,6 +241,8 @@ users_all_orgs as (
         organization_properties.dhr_setup_date as dhr_setup_date,
         organization_properties.dhr_aha_date as dhr_aha_date,
         organization_properties.dhr_habit_date as dhr_habit_date,
+        organization_properties.onboarding_completed_at,
+        organization_properties.deel_hr_onboarding_completed_at,
         coalesce(profiles.profile_id = organization_properties.poc_profile_id, false) as is_main_poc,
         (organization_properties.poc_profile_id is null and roles.profile_id is not null)
         or is_main_poc as is_poc
