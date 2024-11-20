@@ -96,5 +96,13 @@ view: +fact_mobility_payment_plans {
     description: "Average number of days it took for the client to pay the quote"
   }
 
+  measure: total_amount {
+    type: sum
+    sql: ${amount} ;;
+    drill_fields: [detail*]
+    description: "Measure for the total amount"
+    value_format_name: usd_0
+  }
+
 
 }

@@ -30,6 +30,8 @@ final as (
         payment_plans.percentage,
         number_splits.quote_splits,
         inv.paid_at as invoice_paid_at,
+        inv.due_date as invoice_due_date,
+        inv.is_overdue as is_invoice_overdue,
         payment_plans.processed_at,
         payment_plans.created_at,
         payment_plans.updated_at

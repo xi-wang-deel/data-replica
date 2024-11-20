@@ -77,6 +77,12 @@ view: fact_mobility_payment_plans {
     description: "The percentage used for the split"
   }
 
+  dimension: is_invoice_overdue {
+    type: yesno
+    sql: ${TABLE}.is_invoice_overdue ;;
+    description: "Is the invoice overdue for payment"
+  }
+
   dimension_group: processed_at {
     type: time
     timeframes: [
@@ -135,6 +141,21 @@ view: fact_mobility_payment_plans {
     ]
     sql: ${TABLE}.invoice_paid_at ;;
     description: "The date the payment split was paid"
+  }
+
+  dimension_group: invoice_due {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.invoice_due_date ;;
+    description: "The date the payment split is supposed to be paid"
   }
 
 #}
