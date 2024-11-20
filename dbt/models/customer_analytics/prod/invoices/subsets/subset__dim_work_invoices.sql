@@ -13,4 +13,4 @@
 }}
 
 
-{{ dynamic_table_secure_filter('dim_work_invoices_source') }}
+{{ dynamic_table_secure_filter('dim_work_invoices_source', ['invoice_id_internal']) }}

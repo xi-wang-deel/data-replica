@@ -1,24 +1,28 @@
 version: 2
 
 models:
-  - name: dim_client_payment_statements
+  - name: invoices
     config:
       group: data_platform
     description: |
-      
-      Each line in this table represents 1 payment statement which is an invoice issued to the client for payment. It is a wrapper for child “work” invoices.
+        
+        Each line in this table represents 1 “work” invoice, which is an invoice issued for a specific service / contract related to a customer
 
     columns:
       - name: invoice_id
         description: |
-          {{ doc("dim_work_invoices_source__invoice_id") }}
+          {{ doc("dim_work_invoices_source__invoice_oid") }}
         data_tests:
           - unique
           - not_null
 
-      - name: invoice_oid
+      - name: contract_id
         description: |
-          {{ doc("dim_work_invoices_source__invoice_oid") }}
+          {{ doc("dim_work_invoices_source__contract_oid") }}
+
+      - name: worker_hris_profile_id
+        description: |
+          {{ doc("dim_work_invoices_source__worker_hris_profile_id") }}
 
       - name: is_paid
         description: |
@@ -26,17 +30,13 @@ models:
 
       - name: organization_id
         description: |
-          {{ doc("dim_work_invoices_source__organization_id") }}
-
-      - name: profile_id
-        description: |
-          {{ doc("dim_client_payment_statements_source__profile_id") }}
+          {{ doc("dim_work_invoices_source__organization_uuid") }}
 
       - name: recipient_legal_entity_id
         description: |
           {{ doc("dim_work_invoices_source__recipient_legal_entity_id") }}
 
-      - name: root_invoice_id
+      - name: payment_statement_id
         description: |
           {{ doc("dim_work_invoices_source__root_invoice_id") }}
 

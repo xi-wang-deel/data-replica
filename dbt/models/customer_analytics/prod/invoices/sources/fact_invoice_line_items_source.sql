@@ -23,7 +23,6 @@ with final as (
         -- Strings
         ili.type,
         ili.description,
-        ili.original_currency,
 
         -- Booleans
         ili._fivetran_deleted as is_record_deleted,
@@ -38,7 +37,7 @@ with final as (
 
     from {{ ref('stg_deel_public__invoice_line_item') }} as ili
         left join {{ ref('dim_work_invoices_source') }} as dw
-            on ili.invoice_id = dw.invoice_id
+            on ili.invoice_id = dw.invoice_id_internal
 )
 
 select *

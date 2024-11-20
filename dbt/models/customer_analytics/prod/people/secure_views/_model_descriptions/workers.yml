@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: dim_workers
+  - name: workers
     config:
       group: data_platform
     description: |
@@ -234,12 +234,6 @@ models:
           {{ doc("ddd_int_employment_terms__user_id") }}
 
       - name: organization_id
-        description: |
-          {{ doc("ddd_int_employment_terms__organization_id") }}
-        data_tests:
-          - not_null
-
-      - name: organization_uuid
         description: |
           {{ doc("ddd_int_employment_terms__organization_uuid") }}
         data_tests:

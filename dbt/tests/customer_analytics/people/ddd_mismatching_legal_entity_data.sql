@@ -17,13 +17,14 @@ raw as (
 
     select
         le.id as legal_entity_id,
-        le.name,
-        le.address
+        le.name as legal_entity_name
     from {{ source('deel_public', 'legalentities') }} as le
     left join {{ ref('bad_entities_data') }} as be
         on le.id = be.entity_id
+    left join {{ source('deel_public', 'organizations') }} as orgs
+        on le.organizationid = orgs.id
     inner join ddd_orgs
-        on le.organizationid = ddd_orgs.organization_id
+        on orgs.public_id = ddd_orgs.organization_id
     where
         le._fivetran_deleted = false
         and le.deletedat is null
@@ -41,7 +42,7 @@ ddd as (
 )
 
 {{ get_mismatching_data(
-        column_list = ['name', 'address'],
+        column_list = ['legal_entity_name'],
         table_1 = 'raw',
         table_2 = 'ddd',
         alias_1 = 'raw',

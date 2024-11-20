@@ -2,10 +2,6 @@
 Unique identifier for the payslip
 {% enddocs %}
 
-{% docs fact_worker_payslips_source__contract_id %}
-Identifier for the associated contract
-{% enddocs %}
-
 {% docs fact_worker_payslips_source__contract_oid %}
 Object identifier for the associated contract
 {% enddocs %}
@@ -54,6 +50,6 @@ Timestamp when the payslip was published
 Timestamp of the last update to the payslip
 {% enddocs %}
 
-{% docs fact_worker_payslips_source__organization_id %}
-Identifier for the organization
+{% docs fact_worker_payslips_source__organization_uuid %}
+Alphanumeric identifier for the organization
 {% enddocs %}

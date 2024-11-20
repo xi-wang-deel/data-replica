@@ -26,11 +26,14 @@ raw as (
         on settings.payroll_legal_entity_id = entities.id
     left join {{ ref('bad_entities_data') }} as be
         on entities.id = be.entity_id
+    left join {{ source('deel_public', 'organizations') }} as orgs
+        on entities.organizationid = orgs.id
     inner join ddd_orgs
-        on entities.organizationid = ddd_orgs.organization_id
-    where events._fivetran_deleted = false
-    and entities.deletedat is null
-    and be.entity_id is null
+        on orgs.public_id = ddd_orgs.organization_id
+    where
+        events._fivetran_deleted = false
+        and entities.deletedat is null
+        and be.entity_id is null
 
 ),
 

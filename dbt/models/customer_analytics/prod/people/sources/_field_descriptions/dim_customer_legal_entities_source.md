@@ -1,11 +1,7 @@
 # dim_customer_legal_entities_source
 
 {% docs dim_customer_legal_entities_source__legal_entity_id %}
-legal entity id
-{% enddocs %}
-
-{% docs dim_customer_legal_entities_source__public_id %}
-public generated id
+Unique ID for a legal entity in the Deel platform
 {% enddocs %}
 
 {% docs dim_customer_legal_entities_source__name %}

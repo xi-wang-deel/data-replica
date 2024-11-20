@@ -1,4 +1,4 @@
--- fact_invoice_line_items.sql
+-- payment_statements.sql
 
 {{
   config(
@@ -10,4 +10,4 @@
     )
 }}
 
-{{ ddd_secure_view_by_organization('subset__fact_invoice_line_items') }}
+{{ ddd_secure_view_by_organization('subset__dim_client_payment_statements') }}

@@ -1,4 +1,4 @@
--- dim_customer_legal_entities.sql
+-- legal_entities.sql
 
 {{
   config(

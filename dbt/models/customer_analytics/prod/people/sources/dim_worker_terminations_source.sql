@@ -21,8 +21,7 @@ with final as (
         t.termination_reason_id,
         t.termination_impact_id,
         c.hris_profile_id,
-        c.organization_id,
-        c.organization_uuid,
+        c.organization_uuid as organization_id,
 
         -- Strings
         -- To-Do: Include Worker Name

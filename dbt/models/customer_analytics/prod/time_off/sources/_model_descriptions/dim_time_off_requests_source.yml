@@ -27,7 +27,7 @@ models:
 
       - name: organization_id
         description: |
-          {{ doc("dim_time_off_requests_source__organization_id") }}
+          {{ doc("dim_time_off_requests_source__organization_uuid") }}
 
       - name: time_off_type
         description: |

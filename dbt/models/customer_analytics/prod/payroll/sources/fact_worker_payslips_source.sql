@@ -58,14 +58,20 @@ payroll_events as (
     from {{ ref('stg_deel_employment__payroll_events') }}
 ),
 
+organizations as (
+    select
+        organization_id,
+        organization_uuid
+    from {{ ref('stg_deel_public__organizations') }}
+),
+
 final as (
     select
         -- IDs
         payslips.payslip_id,
-        payslips.contract_id,
-        payslips.contract_oid,
+        payslips.contract_oid as contract_id,
         payslips.hris_profile_id,
-        payslips.organization_id,
+        orgs.organization_uuid as organization_id,
 
         -- Strings
         payslips.contract_type_main,
@@ -94,6 +100,8 @@ final as (
         left join payroll_events
             -- N payslip for 1 payroll cycle
             on payslips.payroll_event_external_id = payroll_events.payroll_event_id
+        left join organizations as orgs
+            on payslips.organization_id = orgs.organization_id
 
 )
 

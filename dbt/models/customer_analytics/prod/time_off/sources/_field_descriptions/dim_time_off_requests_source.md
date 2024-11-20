@@ -10,8 +10,8 @@ The HRIS profile ID of the employee requesting the time off.
 The HRIS profile ID of the employee for whom the time off is requested (may be different from the requestor in some cases).
 {% enddocs %}
 
-{% docs dim_time_off_requests_source__organization_id %}
-Identifier for the organization
+{% docs dim_time_off_requests_source__organization_uuid %}
+Alphanumeric identifier for the organization
 {% enddocs %}
 
 {% docs dim_time_off_requests_source__time_off_type %}

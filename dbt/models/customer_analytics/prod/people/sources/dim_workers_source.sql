@@ -36,8 +36,7 @@ final as (
         he.worker_id,
         he.hris_employment_id,
         he.client_legal_entity_id,
-        he.organization_id,
-        he.organization_uuid,
+        he.organization_uuid as organization_id,
         he.team_id,
         he.contract_oid,
         he.contract_id,
@@ -116,7 +115,7 @@ final as (
     from hris_employees as he
         left join direct_report_count as drc
             on he.hris_profile_id = drc.manager_hris_profile_id
-    where he.organization_id is not null
+    where he.organization_uuid is not null
 )
 
 select *

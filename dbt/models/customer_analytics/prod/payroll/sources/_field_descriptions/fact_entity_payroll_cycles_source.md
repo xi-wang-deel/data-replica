@@ -6,8 +6,8 @@ Unique identifier for the payroll event
 Identifier for the legal entity associated with the payroll
 {% enddocs %}
 
-{% docs fact_entity_payroll_cycles_source__organization_id %}
-Identifier for the organization
+{% docs fact_entity_payroll_cycles_source__organization_uuid %}
+Alphanumeric identifier for the organization
 {% enddocs %}
 
 {% docs fact_entity_payroll_cycles_source__g2n_report_id %}

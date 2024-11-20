@@ -41,7 +41,7 @@ Primary key
 {% enddocs %}
 
 {% docs dim_client_payment_statements_source__invoice_oid %}
-alphanumeric id (also used as slug name for invoice)
+Primary key and alphanumeric id
 {% enddocs %}
 
 {% docs dim_client_payment_statements_source__is_early_paid %}
@@ -56,8 +56,8 @@ Whether or not the invoice is paid
 References public.users.id
 {% enddocs %}
 
-{% docs dim_client_payment_statements_source__organization_id %}
-References public.organization.id
+{% docs dim_client_payment_statements_source__organization_uuid %}
+References public.organization.uuid
 {% enddocs %}
 
 {% docs dim_client_payment_statements_source__organization_payment_terms_id %}

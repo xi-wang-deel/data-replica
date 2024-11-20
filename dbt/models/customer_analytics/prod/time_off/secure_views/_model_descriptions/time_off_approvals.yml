@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: fact_time_off_approvals
+  - name: time_off_approvals
     config:
       group: data_platform
     description: |
@@ -23,9 +23,9 @@ models:
           description: |
             {{ doc("fact_time_off_approvals_source__reviewer_hris_profile_id") }}
 
-        - name: organization_id
+        - name: organization_uuid
           description: |
-            {{ doc("fact_time_off_approvals_source__organization_id") }}
+            {{ doc("fact_time_off_approvals_source__organization_uuid") }}
 
         - name: approval_status
           description: |

@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: dim_time_off_requests
+  - name: timeoff_requests
     config:
       group: data_platform
     description: |
@@ -25,9 +25,9 @@ models:
         description: |
           {{ doc("dim_time_off_requests_source__recipient_hris_profile_id") }}
 
-      - name: organization_id
+      - name: organization_uuid
         description: |
-          {{ doc("dim_time_off_requests_source__organization_id") }}
+          {{ doc("dim_time_off_requests_source__organization_uuid") }}
 
       - name: time_off_type
         description: |

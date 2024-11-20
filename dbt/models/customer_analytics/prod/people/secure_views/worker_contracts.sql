@@ -1,13 +1,13 @@
--- dim_time_off_requests.sql
+-- worker_contracts.sql
 
 {{
   config(
     materialized = 'view',
     database = env_var('SNOWFLAKE_CUSTOMER_ANALYTICS_REPORTING_DB'),
-    schema = 'time_off',
+    schema = 'people',
     tags = ['ddd'],
     secure = True
     )
 }}
 
-{{ ddd_secure_view_by_organization('subset__dim_time_off_requests') }}
+{{ ddd_secure_view_by_organization('subset__dim_worker_contracts') }}

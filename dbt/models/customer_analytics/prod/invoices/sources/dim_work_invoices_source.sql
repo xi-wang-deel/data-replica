@@ -36,6 +36,23 @@ with conversion as (
     from {{ ref('ddd_daily_forex_rates') }}
 ),
 
+organizations as (
+    select
+        organization_id,
+        organization_uuid
+    from {{ ref('stg_deel_public__organizations') }}
+),
+
+legal_entities as (
+    select
+        le.legal_entity_id,
+        le.organization_id,
+        o.organization_uuid
+    from {{ ref('stg_deel_public__legal_entities') }} as le
+        left join organizations as o
+            on le.organization_id = o.organization_id
+),
+
 -- sequencing books data for constructing document label id string
 most_recent_sequencing_books as (
     select
@@ -46,6 +63,15 @@ most_recent_sequencing_books as (
     from {{ ref('stg_deel_public__sequencing_books') }}
     where prefix = 'INV'
     group by 1
+),
+
+-- Imports payment statements to get invoice_oid of root_invoice_id
+payment_statements as (
+    select
+        invoice_id,
+        invoice_oid as payment_statement_oid
+    from {{ ref('stg_deel_public__invoice') }}
+    where contract_id in (-223, -200)
 ),
 
 -- imports child invoices which by definition excludes payment statements (contracts -223 & -200), refund statements (contract -218), and is not a credit note or credit statement (as filtered by type)
@@ -98,21 +124,19 @@ refund_aggregations as (
 final as (
     select
         -- IDs
-        i.invoice_oid,
-        i.invoice_id,
-        i.root_invoice_id,
-        i.contract_id,
+        i.invoice_oid as invoice_id,
+        i.invoice_id as invoice_id_internal,
+        pays.payment_statement_oid as payment_statement_id,
+        c.contract_oid as contract_id,
         c.hris_profile_id as worker_hris_profile_id,
-        i.profile_id as client_profile_id,
-        i.team_id,
-        i.eor_team_id,
-        coalesce(i.organization_id, le.organization_id) as organization_id,
+        coalesce(orgs.organization_uuid, le.organization_uuid) as organization_id,
         i.recipient_legal_entity_id,
         i.sender_legal_entity_id,
 
         -- Strings
         books.output_prefix || '-' || books.year || '-' || books.sequencing_book_index as invoice_document,
         c.contract_type,
+        c.contract_type_main as contract_category,
         i.type,
         i.status,
         i.currency,
@@ -149,9 +173,13 @@ final as (
         i._fivetran_synced as synced_at
 
     from child_invoices as i
+        left join organizations as orgs
+            on i.organization_id = orgs.organization_id
+        left join payment_statements as pays
+            on i.root_invoice_id = pays.invoice_id
         left join {{ ref('stg_deel_public__contract') }} as c
             on i.contract_id = c.contract_id
-        left join {{ ref('stg_deel_public__legal_entities') }} as le
+        left join legal_entities as le
             on c.client_legal_entity_id = le.legal_entity_id
         left join most_recent_sequencing_books as books
             on i.invoice_id = books.invoice_id
@@ -169,3 +197,5 @@ final as (
 
 select * exclude (amount_local, fx_exchange_fee_local_currency, conversion_rate)
 from final
+where invoice_id not in ('45se7Kbs7mRuHVoyyyFGT', '6fUMYWtLGdvu0SQBUVhow', 'A9M1x9HlPGs6VkLYsxNSx',
+                         'Z0VFn7TaE8cUl66vWue50', 'bI9GHCKMHpTLoyyGCOPc7', 'mmcXcAvoWSg-EMHlAfcpi')

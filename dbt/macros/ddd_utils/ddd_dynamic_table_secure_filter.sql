@@ -1,7 +1,7 @@
-{% macro dynamic_table_secure_filter(table_name) %}
+{% macro dynamic_table_secure_filter(table_name, exclude_columns=[]) %}
 
 with final as (
-    select *
+    select {% if exclude_columns %}* exclude({{ exclude_columns | join(", ") }}){% else %}*{% endif %}
     from {{ ref(table_name) }} as table_ref
     where table_ref.organization_id in (
         select organization_id

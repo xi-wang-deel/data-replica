@@ -36,6 +36,13 @@ with conversion as (
     from {{ ref('ddd_daily_forex_rates') }}
 ),
 
+organizations as (
+    select
+        organization_id,
+        organization_uuid
+    from {{ ref('stg_deel_public__organizations') }}
+),
+
 -- sequencing books data for constructing document label id string
 most_recent_sequencing_books as (
     select
@@ -58,11 +65,8 @@ payment_statements as (
 final as (
     select
         -- IDs
-        i.invoice_oid,
-        i.invoice_id,
-        i.profile_id,
-        i.team_id,
-        i.organization_id,
+        i.invoice_oid as client_payment_statement_id,
+        orgs.organization_uuid as organization_id,
         i.recipient_legal_entity_id,
         i.sender_legal_entity_id,
 
@@ -102,6 +106,8 @@ final as (
         i._fivetran_synced as synced_at
 
     from payment_statements as i
+        left join organizations as orgs
+            on i.organization_id = orgs.organization_id
         left join most_recent_sequencing_books as books
             on i.invoice_id = books.invoice_id
         left join conversion as fx

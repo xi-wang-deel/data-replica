@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: fact_entity_payroll_cycles
+  - name: entity_payroll_cycles
     config:
       group: data_platform
     description: |
@@ -21,7 +21,7 @@ models:
 
       - name: organization_id
         description: |
-          {{ doc("fact_entity_payroll_cycles_source__organization_id") }}
+          {{ doc("fact_entity_payroll_cycles_source__organization_uuid") }}
 
       - name: g2n_report_id
         description: |

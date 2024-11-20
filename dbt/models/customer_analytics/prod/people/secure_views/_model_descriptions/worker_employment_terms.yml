@@ -1,23 +1,17 @@
 version: 2
 
 models:
-  - name: dim_worker_contracts
+  - name: worker_employment_terms
     config:
       group: data_platform
-    description:
-      This table shows contracts and their corresponding details. A single worker may have multiple contracts.
+    description:  |
+
+        Table containing all historical Employment Terms tied to each Contract
 
     columns:
-      - name: contract_id
+      - name: unique_key
         description: |
-          {{ doc("ddd_int_employment_terms__contract_id") }}
-        data_tests:
-          - unique
-          - not_null
-
-      - name: contract_oid
-        description: |
-          {{ doc("ddd_int_employment_terms__contract_oid") }}
+          {{ doc("ddd_int_employment_terms__unique_key") }}
         data_tests:
           - unique
           - not_null
@@ -25,6 +19,16 @@ models:
       - name: client_legal_entity_id
         description: |
           {{ doc("ddd_int_employment_terms__client_legal_entity_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("ddd_int_employment_terms__contract_id") }}
+        data_tests:
+          - not_null
+
+      - name: contract_oid
+        description: |
+          {{ doc("ddd_int_employment_terms__contract_oid") }}
 
       - name: hris_employment_id
         description: |
@@ -35,12 +39,6 @@ models:
           {{ doc("ddd_int_employment_terms__hris_profile_id") }}
 
       - name: organization_id
-        description: |
-          {{ doc("ddd_int_employment_terms__organization_id") }}
-        data_tests:
-          - not_null
-
-      - name: organization_uuid
         description: |
           {{ doc("ddd_int_employment_terms__organization_uuid") }}
         data_tests:
@@ -90,19 +88,23 @@ models:
         description: |
           {{ doc("ddd_int_employment_terms__contract_state") }}
 
-      - name: contract_type_main
+      - name: effective_from
         description: |
-          {{ doc("ddd_int_worker_contracts__contract_type_main") }}
+          {{ doc("ddd_int_employment_terms__effective_from") }}
 
-      - name: description
+      - name: effective_to
         description: |
-          {{ doc("ddd_int_worker_contracts__description") }}
+          {{ doc("ddd_int_employment_terms__effective_to") }}
+
+      - name: is_active_employment_term
+        description: |
+          {{ doc("ddd_int_employment_terms__is_active_employment_term") }}
 
       - name: is_hourly_compensation
         description: |
           {{ doc("ddd_int_employment_terms__is_hourly_compensation") }}
 
-      - name: is_primary_employment
+      - name: is_primary
         description: |
           {{ doc("ddd_int_employment_terms__is_primary") }}
 
@@ -110,17 +112,9 @@ models:
         description: |
           {{ doc("ddd_int_employment_terms__job_title") }}
 
-      - name: pdf
-        description: |
-          {{ doc("ddd_int_worker_contracts__pdf") }}
-
       - name: seniority_level
         description: |
           {{ doc("ddd_int_employment_terms__seniority_level") }}
-
-      - name: status
-        description: |
-          {{ doc("ddd_int_worker_contracts__status") }}
 
       - name: worker_status
         description: |
@@ -130,26 +124,14 @@ models:
         description: |
           {{ doc("ddd_int_employment_terms__actual_end_date") }}
 
-      - name: created_at
-        description: |
-          {{ doc("ddd_int_worker_contracts__created_at") }}
-
       - name: end_date
         description: |
-          {{ doc("ddd_int_worker_contracts__end_date") }}
+          {{ doc("ddd_int_employment_terms__end_date") }}
 
       - name: expected_end_date
         description: |
           {{ doc("ddd_int_employment_terms__expected_end_date") }}
 
-      - name: first_work_date
+      - name: start_date
         description: |
           {{ doc("ddd_int_employment_terms__start_date") }}
-
-      - name: on_deel_at
-        description: |
-          {{ doc("ddd_int_worker_contracts__on_deel_at") }}
-
-      - name: termination_end_date
-        description: |
-          {{ doc("ddd_int_terminations__termination_end_date") }}

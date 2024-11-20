@@ -19,8 +19,7 @@ with final as (
         team_id,
         client_legal_entity_id,
         user_id,
-        organization_id,
-        organization_uuid,
+        organization_uuid as organization_id,
         worker_id,
         worker_status,
         is_primary,
@@ -43,7 +42,7 @@ with final as (
         effective_from,
         effective_to
     from {{ ref('ddd_int_employment_terms') }}
-    where organization_id is not null
+    where organization_uuid is not null
 )
 
 select *

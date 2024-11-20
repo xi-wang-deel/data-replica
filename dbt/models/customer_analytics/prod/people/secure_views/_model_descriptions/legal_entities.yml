@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: dim_customer_legal_entities
+  - name: legal_entities
     config:
       group: data_platform
     description: |
@@ -15,19 +15,11 @@ models:
         description: |
           {{ doc('dim_customer_legal_entities_source__legal_entity_id') }}
 
-      - name: public_id
-        description: |
-          {{ doc("dim_customer_legal_entities_source__public_id") }}
-
       - name: organization_id
         description: |
-          {{ doc("dim_customer_legal_entities_source__public_id") }}
+          {{ doc("dim_customer_legal_entities_source__organization_uuid") }}          
 
-      - name: organization_uuid
-        description: |
-          {{ doc("dim_customer_legal_entities_source__public_id") }}          
-
-      - name: name
+      - name: legal_entity_name
         description: |
           {{ doc("dim_customer_legal_entities_source__name") }}
 

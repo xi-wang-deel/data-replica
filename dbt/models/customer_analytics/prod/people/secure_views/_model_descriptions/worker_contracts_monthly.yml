@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: fact_worker_contracts_monthly
+  - name: worker_contracts_monthly
     config:
       group: data_platform
     description: |
@@ -49,12 +49,6 @@ models:
           {{ doc('ddd_int_worker_contracts__end_date') }}
 
       - name: organization_id
-        description: |
-          {{ doc("ddd_int_employment_terms__organization_id") }}
-        data_tests:
-          - not_null
-
-      - name: organization_uuid
         description: |
           {{ doc("ddd_int_employment_terms__organization_uuid") }}
         data_tests:

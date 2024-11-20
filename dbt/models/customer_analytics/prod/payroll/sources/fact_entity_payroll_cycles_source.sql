@@ -71,12 +71,19 @@ g2n_reports as (
     qualify row_number() over (partition by g2n.payroll_event_external_id order by g2n.g2n_created_at desc) = 1
 ),
 
+organizations as (
+    select
+        organization_id,
+        organization_uuid
+    from {{ ref('stg_deel_public__organizations') }}
+),
+
 final as (
     select
         -- IDs
         events.payroll_event_id,
         events.payroll_legal_entity_id,
-        events.organization_id,
+        orgs.organization_uuid as organization_id,
         g2n.g2n_report_id,
 
         -- Strings
@@ -106,6 +113,8 @@ final as (
     from payroll_events as events
         left join g2n_reports as g2n
             on events.payroll_event_id = g2n.payroll_event_external_id
+        left join organizations as orgs
+            on events.organization_id = orgs.organization_id
 )
 
 select *

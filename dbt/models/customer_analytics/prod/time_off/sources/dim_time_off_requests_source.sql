@@ -71,11 +71,18 @@ hris_profiles as (
     from {{ ref('stg_deel_public__hris_profiles') }}
 ),
 
+organizations as (
+    select
+        organization_id,
+        organization_uuid
+    from {{ ref('stg_deel_public__organizations') }}
+),
+
 final as (
     select
         timeoffs.time_off_id,
         types.policy_id,
-        requestor_hris.organization_id,
+        orgs.organization_uuid as organization_id,
         requestor_hris.hris_profile_id as requestor_hris_profile_id,
         recipient_hris.hris_profile_id as recipient_hris_profile_id,
         types.time_off_type,
@@ -102,6 +109,8 @@ final as (
             on requestor.hris_profile_id = requestor_hris.hris_profile_oid
         left join hris_profiles as recipient_hris
             on recipient.hris_profile_id = recipient_hris.hris_profile_oid
+        left join organizations as orgs
+            on requestor_hris.organization_id = orgs.organization_id
 )
 
 select *

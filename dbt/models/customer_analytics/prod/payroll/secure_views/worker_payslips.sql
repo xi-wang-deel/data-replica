@@ -1,4 +1,4 @@
--- fact_entity_payroll_cycles.sql
+-- worker_payslips.sql
 
 {{
   config(
@@ -10,4 +10,4 @@
     )
 }}
 
-{{ ddd_secure_view_by_organization('subset__fact_entity_payroll_cycles') }}
+{{ ddd_secure_view_by_organization('subset__fact_worker_payslips') }}

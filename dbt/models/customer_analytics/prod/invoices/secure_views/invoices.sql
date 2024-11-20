@@ -1,4 +1,4 @@
--- dim_work_invoices.sql
+-- invoices.sql
 
 {{
   config(

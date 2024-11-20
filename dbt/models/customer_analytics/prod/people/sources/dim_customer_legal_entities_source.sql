@@ -24,31 +24,26 @@ organizations as (
 final as (
     select
         entity.legal_entity_id,
-        entity.public_id,
-        entity.organization_id,
-        org.organization_uuid,
-        entity.name,
+        org.organization_uuid as organization_id,
+        entity.name as legal_entity_name,
         entity.entity_type,
-        entity.legal_entity_country,
-        entity.country_code,
-        entity.province,
-        entity.city,
         entity.street,
+        entity.city,
         entity.zip,
-        entity.address,
-        entity.registration_address,
-        entity.postal_address,
-        entity.postal_address_country,
-        entity.postal_address_province,
-        entity.postal_address_city,
+        entity.province,
+        entity.country_code,
         entity.postal_address_street,
+        entity.postal_address_city,
         entity.postal_address_zip,
+        entity.postal_address_province,
+        entity.postal_address_country,
         entity.phone,
         entity.created_at,
         entity.updated_at
     from legal_entities as entity
         left join organizations as org
             on entity.organization_id = org.organization_id
+    where entity.organization_id is not null
 )
 
 select *

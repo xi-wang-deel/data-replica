@@ -303,6 +303,7 @@ final as (
         left join all_milestones as m
             on c.contract_id = m.contract_id
 
+
 )
 
 select *

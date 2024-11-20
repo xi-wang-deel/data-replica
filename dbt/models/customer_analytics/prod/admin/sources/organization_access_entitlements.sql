@@ -11,8 +11,8 @@
 
 with final as (
     select
+        organization_id_raw,
         organization_id,
-        organization_uuid,
         snowflake_account
     from {{ ref('seed__organization_access_entitlements') }}
 )

@@ -22,8 +22,10 @@ raw as (
     from {{ source('deel_public', 'contract') }} as c
     left join {{ source('deel_public', 'teams') }} as t
         on c.team_id = t.id
+    left join {{ source('deel_public', 'organizations') }} as orgs
+        on t.organizationid = orgs.id
     inner join ddd_orgs
-        on t.organizationid = ddd_orgs.organization_id
+        on orgs.public_id = ddd_orgs.organization_id
     where
         {{ generate_contract_type_main('c.contract_type') }} is not null
         and c._fivetran_deleted = false

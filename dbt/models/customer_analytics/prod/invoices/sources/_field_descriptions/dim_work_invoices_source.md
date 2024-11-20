@@ -1,7 +1,7 @@
  # dim_work_invoices_source
 
-{% docs dim_work_invoices_source__contract_id %}
-References the contract that the invoice has been issued against. Some fees and system invoices will have a negative contract id. 
+{% docs dim_work_invoices_source__contract_oid %}
+References the contract that the invoice has been issued against.  
 {% enddocs %}
 
 {% docs dim_work_invoices_source__worker_hris_profile_id %}
@@ -18,15 +18,14 @@ Primary key for the table, integer
 {% enddocs %}
 
 {% docs dim_work_invoices_source__invoice_oid %}
-Alphanumeric id, also a unique identifier for an invoice
+Alphanumeric id, unique identifier for an invoice
 {% enddocs %}
 
 {% docs dim_work_invoices_source__is_paid %}
 Boolean, indicating whether the invoice is paid
 {% enddocs %}
-{% enddocs %}
 
-{% docs dim_work_invoices_source__organization_id %}
+{% docs dim_work_invoices_source__organization_uuid %}
 Indicates the organization that an invoice was issued to / from
 {% enddocs %}
 

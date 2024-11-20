@@ -37,12 +37,19 @@ hris_profiles as (
     from {{ ref('stg_deel_public__hris_profiles') }}
 ),
 
+organizations as (
+    select
+        organization_id,
+        organization_uuid
+    from {{ ref('stg_deel_public__organizations') }}
+),
+
 final as (
     select
         approvals.time_off_approval_id,
         approvals.time_off_id,
         reviewer_hris.hris_profile_id as reviewer_hris_profile_id,
-        reviewer_hris.organization_id,
+        orgs.organization_uuid as organization_id,
         approvals.approval_status,
         approvals.approval_comment,
         approvals.approved_at,
@@ -53,6 +60,8 @@ final as (
             on approvals.reviewer_profile_id = reviewer.time_off_profile_id
         left join hris_profiles as reviewer_hris
             on reviewer.hris_profile_id = reviewer_hris.hris_profile_oid
+        left join organizations as orgs
+            on reviewer_hris.organization_id = orgs.organization_id
 )
 
 select *

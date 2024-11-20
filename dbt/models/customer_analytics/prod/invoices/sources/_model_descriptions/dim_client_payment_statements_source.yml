@@ -10,16 +10,12 @@ models:
 
 
     columns:
-      - name: invoice_id
+      - name: client_payment_statement_id
         description: |
-          {{ doc("dim_work_invoices_source__invoice_id") }}
+          {{ doc("dim_work_invoices_source__invoice_oid") }}
         data_tests:
           - unique
           - not_null
-
-      - name: invoice_oid
-        description: |
-          {{ doc("dim_work_invoices_source__invoice_oid") }}
 
       - name: is_paid
         description: |
@@ -27,7 +23,7 @@ models:
 
       - name: organization_id
         description: |
-          {{ doc("dim_work_invoices_source__organization_id") }}
+          {{ doc("dim_work_invoices_source__organization_uuid") }}
 
       - name: profile_id
         description: |

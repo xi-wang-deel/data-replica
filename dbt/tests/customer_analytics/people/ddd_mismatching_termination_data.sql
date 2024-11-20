@@ -74,8 +74,10 @@ raw_filtered as (
         on raw.contract_id = c.id
     left join {{ source('deel_public', 'teams') }} as t
         on c.team_id = t.id
+    left join {{ source('deel_public', 'organizations') }} as orgs
+        on t.organizationid = orgs.id
     inner join ddd_orgs
-        on t.organizationid = ddd_orgs.organization_id
+        on orgs.public_id = ddd_orgs.organization_id
     where c._fivetran_deleted = false
     and c.deleted_at is null
     and t._fivetran_deleted = false

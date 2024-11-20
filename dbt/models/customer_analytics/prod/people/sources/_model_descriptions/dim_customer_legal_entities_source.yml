@@ -15,17 +15,9 @@ models:
         description: |
           {{ doc('dim_customer_legal_entities_source__legal_entity_id') }}
 
-      - name: public_id
-        description: |
-          {{ doc("dim_customer_legal_entities_source__public_id") }}
-
       - name: organization_id
         description: |
-          {{ doc("dim_customer_legal_entities_source__public_id") }}
-
-      - name: organization_uuid
-        description: |
-          {{ doc("dim_customer_legal_entities_source__public_id") }}          
+          {{ doc("dim_customer_legal_entities_source__organization_uuid") }}          
 
       - name: name
         description: |

@@ -23,8 +23,10 @@ raw as (
         on t.reviewer_profile_id = p.id
     left join {{ source('deel_public', 'hris_profiles') }} as h
         on p.hris_profile_id = h.oid
+    left join {{ source('deel_public', 'organizations') }} as orgs
+        on h.organization_id = orgs.id
     inner join ddd_orgs
-        on h.organization_id = ddd_orgs.organization_id
+        on orgs.public_id = ddd_orgs.organization_id
     where t._fivetran_deleted = false
     and p._fivetran_deleted = false
     and h._fivetran_deleted = false

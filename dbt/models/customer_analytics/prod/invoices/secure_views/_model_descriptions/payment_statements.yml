@@ -1,33 +1,20 @@
 version: 2
 
 models:
-  - name: dim_work_invoices
+  - name: payment_statements
     config:
       group: data_platform
     description: |
-        
-        Each line in this table represents 1 “work” invoice, which is an invoice issued for a specific service / contract related to a customer
+      
+      Each line in this table represents 1 payment statement which is an invoice issued to the client for payment. It is a wrapper for child “work” invoices.
 
     columns:
-      - name: invoice_id
+      - name: client_payment_statement_id
         description: |
-          {{ doc("dim_work_invoices_source__invoice_id") }}
+          {{ doc("dim_work_invoices_source__invoice_oid") }}
         data_tests:
           - unique
           - not_null
-
-      - name: invoice_oid
-        description: |
-          {{ doc("dim_work_invoices_source__invoice_oid") }}
-
-
-      - name: contract_id
-        description: |
-          {{ doc("dim_work_invoices_source__contract_id") }}
-
-      - name: worker_hris_profile_id
-        description: |
-          {{ doc("dim_work_invoices_source__worker_hris_profile_id") }}
 
       - name: is_paid
         description: |
@@ -35,27 +22,19 @@ models:
 
       - name: organization_id
         description: |
-          {{ doc("dim_work_invoices_source__organization_id") }}
+          {{ doc("dim_work_invoices_source__organization_uuid") }}
 
-      - name: client_profile_id
+      - name: profile_id
         description: |
-          {{ doc("dim_work_invoices_source__client_profile_id") }}
+          {{ doc("dim_client_payment_statements_source__profile_id") }}
 
       - name: recipient_legal_entity_id
         description: |
           {{ doc("dim_work_invoices_source__recipient_legal_entity_id") }}
 
-      - name: root_invoice_id
-        description: |
-          {{ doc("dim_work_invoices_source__root_invoice_id") }}
-
       - name: sender_legal_entity_id
         description: |
           {{ doc("dim_work_invoices_source__sender_legal_entity_id") }}
-
-      - name: team_id
-        description: |
-          {{ doc("dim_work_invoices_source__team_id") }}
 
       - name: amount_local
         description: |

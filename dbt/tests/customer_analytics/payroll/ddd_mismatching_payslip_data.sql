@@ -17,7 +17,7 @@ raw as (
 
     select
         payslips.id as payslip_id,
-        contracts.id as contract_id
+        contracts.oid as contract_id
     from {{ source('deel_public', 'payslips') }} as payslips
     left join {{ source('deel_public', 'eorcontracts') }} as eorc
         on payslips.eorcontractid = eorc.id
@@ -31,8 +31,10 @@ raw as (
     left join {{ source('deel_public', 'teams') }} as t
         on contracts.team_id = t.id
         and t._fivetran_deleted = false
+    left join {{ source('deel_public', 'organizations') }} as orgs
+        on t.organizationid = orgs.id
     inner join ddd_orgs
-        on t.organizationid = ddd_orgs.organization_id
+        on orgs.public_id = ddd_orgs.organization_id
     where payslips.deletedat is null
     and payslips._fivetran_deleted = false
 

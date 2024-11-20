@@ -25,7 +25,7 @@ models:
 
         - name: organization_id
           description: |
-            {{ doc("fact_time_off_approvals_source__organization_id") }}
+            {{ doc("fact_time_off_approvals_source__organization_uuid") }}
 
         - name: approval_status
           description: |

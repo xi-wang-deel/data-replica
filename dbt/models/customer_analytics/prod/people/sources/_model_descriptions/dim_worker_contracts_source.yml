@@ -36,13 +36,9 @@ models:
 
       - name: organization_id
         description: |
-          {{ doc("ddd_int_employment_terms__organization_id") }}
+          {{ doc("ddd_int_employment_terms__organization_uuid") }}
         data_tests:
           - not_null
-
-      - name: organization_uuid
-        description: |
-          {{ doc("ddd_int_employment_terms__organization_uuid") }}
 
       - name: team_id
         description: |

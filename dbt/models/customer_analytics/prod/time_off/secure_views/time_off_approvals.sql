@@ -1,4 +1,4 @@
--- fact_time_off_approvals.sql
+-- time_off_approvals.sql
 
 {{
   config(
