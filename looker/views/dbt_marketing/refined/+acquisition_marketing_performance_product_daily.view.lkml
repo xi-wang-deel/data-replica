@@ -113,7 +113,7 @@ view: +acquisition_marketing_performance_product_daily {
     type: number
     sql: ${opportunities_closed_won_marketing_direct} / nullif(${opportunities_sales_qualified_marketing_direct}, 0)  ;;
     description: "% of new logo SQOs qualified through direct marketing that where Won."
-    value_format_name: percent_2
+    value_format_name: percent_1
   }
 
   measure: sqo_to_closed_won_marketing_influenced {
@@ -122,7 +122,7 @@ view: +acquisition_marketing_performance_product_daily {
     type: number
     sql: ${opportunities_closed_won_marketing_influenced} / nullif(${opportunities_sales_qualified_marketing_influenced}, 0)  ;;
     description: "% of new logo SQOs qualified through marketing influence that where Won."
-    value_format_name: percent_2
+    value_format_name: percent_1
   }
 
   measure: roi {
@@ -131,7 +131,7 @@ view: +acquisition_marketing_performance_product_daily {
     type: number
     sql: ${acquisition_marketing_performance_product_daily.estimated_arr_forecast_marketing_direct} / nullif(${acquisition_marketing_performance_product_daily.cost}, 0)  ;;
     description: "% expected ARR over Cost."
-    value_format_name: percent_2
+    value_format_name: percent_1
   }
 
   measure: impression_to_click {
@@ -156,11 +156,11 @@ view: +acquisition_marketing_performance_product_daily {
 
   measure: cost_per_sqo {
     group_label: "Cost per Metric"
-    label: "$ Cost per SQO"
+    label: "$ Cost per SQO - Marketing Direct"
     type: number
     sql: nullif(${acquisition_marketing_performance_product_daily.cost}, 0) / nullif(${opportunities_sales_qualified_marketing_direct}, 0)  ;;
     description: "The average amount a SQO costs."
-    value_format_name: usd
+    value_format_name: usd_0
   }
 
   measure: cost_per_click {

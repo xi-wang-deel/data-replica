@@ -318,7 +318,7 @@ view: acquisition_marketing_performance_product_daily {
     label: "$ MRR - Marketing Direct"
     sql: ${TABLE}.pipeline_mrr_marketing_direct ;;
     description: "MRR [$] of new logo SQOs qualified through direct marketing."
-    value_format_name: usd
+    value_format_name: usd_0
   }
 
   measure: pipeline_mrr_marketing_influenced {
@@ -327,7 +327,7 @@ view: acquisition_marketing_performance_product_daily {
     label: "$ MRR - Marketing Inluenced "
     sql: ${TABLE}.pipeline_mrr_marketing_influenced ;;
     description: "MRR [$] of new logo SQOs qualified through marketing influence."
-    value_format_name: usd
+    value_format_name: usd_0
   }
 
   measure: estimated_arr_forecast_marketing_direct {
@@ -336,7 +336,7 @@ view: acquisition_marketing_performance_product_daily {
     label: "$ Estimated ARR Forecast - Marketing Direct"
     sql: ${TABLE}.estimated_arr_forecast_marketing_direct ;;
     description: "Estimated ARR [$] forecast of new logo SQOs qualified through direct marketing, based on the win rate from the last 30 days."
-    value_format_name: usd
+    value_format_name: usd_0
   }
 
   measure: estimated_arr_forecast_marketing_influenced {
@@ -345,7 +345,7 @@ view: acquisition_marketing_performance_product_daily {
     label: "$ Estimated ARR Forecast - Marketing Influenced"
     sql: ${TABLE}.estimated_arr_forecast_marketing_influenced ;;
     description: "Estimated ARR [$] forecast of new logo SQOs qualified through marketing influence, based on the win rate from the last 30 days."
-    value_format_name: usd
+    value_format_name: usd_0
   }
 
 }
