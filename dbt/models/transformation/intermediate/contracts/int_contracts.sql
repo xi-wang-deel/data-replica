@@ -888,7 +888,7 @@ final as (
             on
                 contracts.contract_id = work_statments.contract_id
                 and work_statments.status = 'active'
-                and work_statments.work_statement_id not in ('1641701', '1295272')
+                and work_statments.work_statement_id not in ('1641701', '1295272', '1533442')
                 -- hotfix for two active work statements for same contract id
         left join {{ ref('stg_salesforce_deel__users') }} as account_owner
             on sf_owner.account_owner_id = account_owner.user_id
