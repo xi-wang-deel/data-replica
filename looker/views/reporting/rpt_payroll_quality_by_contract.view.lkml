@@ -841,6 +841,33 @@ view: rpt_payroll_quality_by_contract {
     drill_fields: [cycle_details*]
   }
 
+  measure: count_cycles_ticket_closed_post_publish {
+    type: count_distinct
+    group_label: "Satisfactory Cycles"
+    sql: ${TABLE}.payroll_event_id ;;
+    description: "Count distinct payroll cycles that have any support ticket closed after payslip publishing"
+    filters: [ has_support_ticket_closed_after_publish: "yes"]
+    drill_fields: [cycle_details*]
+  }
+
+  measure: count_cycles_liability_content_changed_once {
+    type: count_distinct
+    group_label: "Satisfactory Cycles"
+    sql: ${TABLE}.payroll_event_id ;;
+    description: "Count distinct payroll cycles that have liability report content changed one time"
+    filters: [ count_liabilities_content_changed: "2"]
+    drill_fields: [cycle_details*]
+  }
+
+  measure: count_cycles_submitted_1_day_late {
+    type: count_distinct
+    group_label: "Satisfactory Cycles"
+    sql: ${TABLE}.payroll_event_id ;;
+    description: "Count distinct payroll cycles that were submitted 1 day later than expected submission date"
+    filters: [ payroll_submission_datediff: "1"]
+    drill_fields: [cycle_details*]
+  }
+
 
 
   set: detail {
