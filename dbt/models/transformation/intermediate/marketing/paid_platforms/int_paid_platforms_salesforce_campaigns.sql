@@ -16,12 +16,8 @@ with campaign_stats as (
         split_part(split_part(campaign, '-', 3), '_', 1) as country
     from {{ ref('stg_salesforce_deel__campaigns') }}
     where
-        utm_campaign is not null
-        and start_date is not null
-        and (
-            campaign_type in ('Tradeshow', 'Hosted Event', 'Webinar')
-            or is_download_campaign = true
-        )
+        campaign_type in ('Tradeshow', 'Hosted Event', 'Webinar')
+        or is_download_campaign = true
 ),
 
 campaign_members as (
@@ -35,8 +31,8 @@ campaign_members as (
 aggregated as (
     select
         cs.start_date as traffic_date,
-        cs.campaign_name,
-        cs.campaign_name as campaign_join_key,
+        cs.campaign as campaign_name,
+        cs.campaign as campaign_join_key,
         cs.source as platform_source,
         cs.medium as platform_medium,
         upper(cs.country) as iso_country_code_2,
