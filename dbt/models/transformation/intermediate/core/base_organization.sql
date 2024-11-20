@@ -541,6 +541,8 @@ final as (
         salesforce_accounts.sf_main_poc_id,
         oss.slack_channel_id,
         hrx.peo_hrx_manager_id,
+        salesforce_accounts.deel_it_sdr_account_owner_id,
+        salesforce_accounts.deel_it_solutions_consultant_id,
 
         -- Strings
         org.name,
@@ -602,6 +604,10 @@ final as (
         hrx.peo_hrx_manager_full_name,
         hrx.peo_hrx_manager_email,
         lia.line_item_approval_policy_type,
+        salesforce_accounts.deel_it_sdr_owner,
+        salesforce_accounts.deel_it_sdr_email,
+        salesforce_accounts.deel_it_solution_consultant,
+        salesforce_accounts.deel_it_solution_consultant_email,
 
         -- Numbers
         lepo.count_entities,

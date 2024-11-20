@@ -1005,4 +1005,27 @@ models:
       - name: deel_hr_onboarding_completed_at
         description: |
           {{ doc("dim_signup_and_onboarding_organizations__deel_hr_completed_at") }}
-    
+
+      - name: deel_it_sdr_owner
+        description: |
+          {{ doc("stg_salesforce_deel_users__name") }}
+
+      - name: deel_it_sdr_email
+        description: |
+          {{ doc("stg_salesforce_deel_users__email") }}
+
+      - name: deel_it_solution_consultant
+        description: |
+          {{ doc("stg_salesforce_deel_users__name") }}
+
+      - name: deel_it_solution_consultant_email
+        description: |
+          {{ doc("stg_salesforce_deel_users__email") }}
+
+      - name: deel_it_sdr_account_owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__deel_it_sdr_account_owner_id") }}
+
+      - name: deel_it_solutions_consultant_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__deel_it_solutions_consultant_id") }}

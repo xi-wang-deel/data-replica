@@ -289,6 +289,8 @@ final as (
         base_organization.deel_it_agreement_id,
         base_organization.deel_it_activated_by_id,
         base_organization.peo_hrx_manager_id,
+        base_organization.deel_it_sdr_account_owner_id,
+        base_organization.deel_it_solutions_consultant_id,
 
         -- Strings
         base_organization.name,
@@ -349,6 +351,10 @@ final as (
         base_organization.peo_hrx_manager_full_name,
         base_organization.peo_hrx_manager_email,
         base_organization.line_item_approval_policy_type,
+        base_organization.deel_it_sdr_owner,
+        base_organization.deel_it_sdr_email,
+        base_organization.deel_it_solution_consultant,
+        base_organization.deel_it_solution_consultant_email,
 
         -- Numbers
         base_organization.count_entities,

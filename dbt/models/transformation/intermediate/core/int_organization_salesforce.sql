@@ -43,6 +43,8 @@ denormalized_accounts as (
         salesforce_accounts.account_owner_id as owner_id,
         salesforce_accounts.csm_id,
         salesforce_accounts.sdr_owner_id,
+        salesforce_accounts.deel_it_sdr_account_owner_id,
+        salesforce_accounts.deel_it_solutions_consultant_id,
         salesforce_accounts.account_onboarding_manager_id as sf_onboarding_manager_id,
         salesforce_accounts.account_main_poc_contact_id as sf_main_poc_id,
         salesforce_accounts.account_name,
@@ -88,7 +90,11 @@ denormalized_accounts as (
         partner_ref_codes.partner_ref_code,
         salesforce_accounts.account_initial_mrr,
         salesforce_accounts.crediting_window_exception_days,
-        salesforce_accounts.is_opted_out_of_reference_participation
+        salesforce_accounts.is_opted_out_of_reference_participation,
+        deel_it_sdr.name as deel_it_sdr_owner,
+        deel_it_sdr.email as deel_it_sdr_email,
+        deel_it_solution_consultant.name as deel_it_solution_consultant,
+        deel_it_solution_consultant.email as deel_it_solution_consultant_email,
     from
         {{ ref('stg_deel_public__salesforce_accounts') }} as salesforce_accounts_platform
         left join {{ ref('base_salesforce_deel__accounts') }} as salesforce_accounts
@@ -112,6 +118,12 @@ denormalized_accounts as (
                 salesforce_accounts.sdr_owner_id = sdr.user_id
         left join partner_ref_codes
             on salesforce_accounts.account_id = partner_ref_codes.account_id
+        left join salesforce_users as deel_it_sdr
+            on
+                salesforce_accounts.deel_it_sdr_account_owner_id = deel_it_sdr.user_id
+        left join salesforce_users as deel_it_solution_consultant
+            on
+                salesforce_accounts.deel_it_solutions_consultant_id = deel_it_solution_consultant.user_id
 ),
 
 hofy_accounts as (
@@ -137,6 +149,8 @@ final as (
         owner_id,
         csm_id,
         sdr_owner_id,
+        deel_it_sdr_account_owner_id,
+        deel_it_solutions_consultant_id,
         sf_onboarding_manager_id,
         sf_main_poc_id,
         account_name,
@@ -160,6 +174,10 @@ final as (
         csm_email,
         sdr_owner,
         sdr_owner_email,
+        deel_it_sdr_owner,
+        deel_it_sdr_email,
+        deel_it_solution_consultant,
+        deel_it_solution_consultant_email,
         alliance_account_name,
         total_workforce,
         total_workforce_nam,
@@ -187,6 +205,8 @@ final as (
         null as owner_id,
         null as csm_id,
         null as sdr_owner_id,
+        null as deel_it_sdr_account_owner_id,
+        null as deel_it_solutions_consultant_id,
         null as sf_onboarding_manager_id,
         null as sf_main_poc_id,
         name as account_name,
@@ -210,6 +230,10 @@ final as (
         null as csm_email,
         null as sdr_owner,
         null as sdr_owner_email,
+        null as deel_it_sdr_owner,
+        null as deel_it_sdr_email,
+        null as deel_it_solution_consultant,
+        null as deel_it_solution_consultant_email,
         null as alliance_account_name,
         null as total_workforce,
         null as total_workforce_nam,

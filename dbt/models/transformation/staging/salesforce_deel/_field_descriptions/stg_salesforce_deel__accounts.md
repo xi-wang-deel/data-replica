@@ -249,4 +249,13 @@ Number of potential ICs to be sold for each Account. Mandatory field in the Acco
 Additional details about the Potential ICs for each Account.
 {% enddocs %}
 
+{% docs stg_salesforce_deel_accounts__deel_it_sdr_account_owner_id %}
+User ID of the Deel IT (HOFY) SDR Account Owner, mapping to Salesforce Users.
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__deel_it_solutions_consultant_id %}
+User ID of the Deel IT (HOFY) Solutions Consultant, mapping to Salesforce Users.
+{% enddocs %}
+
+
 

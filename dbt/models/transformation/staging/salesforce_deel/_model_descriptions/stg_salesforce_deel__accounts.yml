@@ -234,3 +234,10 @@ models:
       - name: is_opted_out_of_reference_participation
         description: |
           {{ doc("stg_salesforce_deel_accounts__is_opted_out_of_reference_participation") }}
+
+      - name: deel_it_sdr_account_owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__deel_it_sdr_account_owner_id") }}
+      - name: deel_it_solutions_consultant_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__deel_it_solutions_consultant_id") }}

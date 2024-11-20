@@ -25,6 +25,8 @@ with final as (
         peo_obm_c as peo_obm_id,
         parent_id as parent_account_id,
         hofy_organization_id_c as hofy_organization_id,
+        deel_it_sdr_account_owner_c as deel_it_sdr_account_owner_id,
+        deel_it_solutions_consultant_c as deel_it_solutions_consultant_id,
 
         -- Strings
         name as account_name,
