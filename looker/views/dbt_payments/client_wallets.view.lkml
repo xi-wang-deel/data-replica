@@ -68,6 +68,12 @@ view: client_wallets {
     sql: ${TABLE}."HAS_ACCEPTED_TNC" ;;
   }
 
+  dimension: is_wallet_enabled {
+    type: yesno
+    description: "True if the client wallet is enabled. Enablement is done at Organization level"
+    sql: ${TABLE}."IS_WALLET_ENABLED" ;;
+  }
+
   dimension_group: created {
     type: time
     description: "When the account was created"
