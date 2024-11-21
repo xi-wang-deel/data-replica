@@ -570,6 +570,15 @@ view: +dim_eor_contracts {
       then true else false end ;;
   }
 
+  dimension: is_benefit_exception {
+    type: yesno
+    group_label: "Benefit Info"
+    description: "Boolean field to flag cases we make Benefits discrimination exceptions and approve the risk"
+    sql:  case when ARRAY_CONTAINS('benefit exception'::VARIANT,${current_tags}) = true
+      then true else false end ;;
+  }
+
+
 #}
 
 #################
