@@ -114,8 +114,7 @@ success_plan_enriched_by_entity as (
                 lower(spec.success_plan_type) = 'peo'
                 and spec.expected_first_payroll_start_date is not null
                 and dle.first_peo_regular_cycle_start_date is not null
-                and month(spec.expected_first_payroll_start_date)
-                = month(dle.first_peo_regular_cycle_start_date)
+                and date_trunc(month, dle.first_peo_regular_cycle_start_date) <= date_trunc(month, spec.expected_first_payroll_start_date)
                 then true
             when
                 (
@@ -125,8 +124,7 @@ success_plan_enriched_by_entity as (
                 and spec.expected_first_payroll_start_date is not null
                 and dge.first_regular_payroll_cycle_generated_at is not null
                 and dge.first_regular_payroll_cycle_completed_at is not null
-                and month(spec.expected_first_payroll_start_date)
-                = month(dge.first_regular_payroll_cycle_generated_at)
+                and date_trunc(month, dge.first_regular_payroll_cycle_generated_at) <= date_trunc(month, spec.expected_first_payroll_start_date)
                 then true
             else false
         end as is_completed_on_time
