@@ -2,7 +2,7 @@ with terminations as (
 select
     ec.organization_id,
     do.csm,
-    r.slack_user_id,
+    array_construct(r.slack_user_id, m.slack_user_id) as slack_user_ids,
     do.name as organization_name,
     ec.termination_created_at,
     ec.termination_reason,
@@ -15,6 +15,8 @@ from
         on ec.organization_id = do.organization_id
     left join analytics.data_internal.dim_deel_org_chart_relationships as r
         on r.deel_work_email = do.csm_email
+    left join analytics.data_internal.dim_deel_org_chart_relationships as m
+        on m.deel_work_email = r.manager_deel_work_email
 where ec.is_shielded = true
 and ec.is_termination_addressable = true
 and ec.termination_created_at::date = current_date - interval '1 day'
@@ -53,7 +55,7 @@ select
     t.organization_id,
     t.organization_name,
     t.csm,
-    t.slack_user_id,
+    t.slack_user_ids,
     t.termination_created_at,
     t.contract_id,
     t.termination_reason,
