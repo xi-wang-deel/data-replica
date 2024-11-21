@@ -17,6 +17,7 @@ class OSUtils:
         Returns:
             None
         """
+        log.info(f"Removing {path} from Airflow local storage.")
         os.remove(path=path)
 
 

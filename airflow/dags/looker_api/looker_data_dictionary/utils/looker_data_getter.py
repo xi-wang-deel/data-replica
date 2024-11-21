@@ -17,6 +17,7 @@ from deel_custom_packages.utils.snowflake_utils import (
 from deel_custom_packages.utils.airflow_utils import is_prod, log
 from concurrent.futures import ThreadPoolExecutor
 
+from deel_custom_packages.utils.os_utils import OSUtils
 
 ROLE = "LOADER" if is_prod() else "DEVELOPER"
 WAREHOUSE = "LOADING" if is_prod() else "DEV"
@@ -260,6 +261,9 @@ class LookerDataGetter(DeelLooker):
                 f"""The insert to table operation failed.
                 COPY INTO STATEMENT STATUS: {res[1][0].get('status', 'UNKNOWN')}."""
             )
+
+        # Remove File from Local File Storage after Processing
+        OSUtils.remove_file(file_to_put)
 
     def execute_etl(self):
         """
