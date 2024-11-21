@@ -8,41 +8,38 @@ import logging
 from pathlib import Path
 import argparse
 
-DEFAULT_DBT_FOLDER = "models/transformation/intermediate/data_internal/"
-DEFAULT_DBDOCS_PROJECT_NAME = "data_internal"
-DEFAULT_DBDOCS_PROJECT_PASSWORD = "password"
+DEFAULT_DBDOCS_PROJECT_NAME = "ERD Test"
 
 current_dir = Path(__file__).resolve().parent
 OUTPUT_DIR = f"{current_dir}/outputs"
 SQL_FILE = f"{OUTPUT_DIR}/ddl_statements.sql"
 DBML_FILE = f"{OUTPUT_DIR}/erd_creation.dbml"
-DBT_MODELS_IN_FOLDER_FILE = (
-    f"{current_dir}/sql_queries/dbt_models_in_folder.sql"
-)
-SNOWFLAKE_OBJECT_COLUMN_INFOS_FILE = (
-    f"{current_dir}/sql_queries/snowflake_object_column_infos.sql"
-)
+DBT_MODELS_INFORMATION = f"{current_dir}/sql_queries/dbt_models_information.sql"
+SNOWFLAKE_OBJECT_COLUMN_INFOS_FILE = f"{current_dir}/sql_queries/snowflake_object_column_infos.sql"
 
 logger = logging.getLogger(__name__)
 logger.addHandler(logging.StreamHandler())
 logger.setLevel(logging.INFO)
 
 
-def list_snowflake_objects_in_dbt_folder(
-    dbt_folder: str,
-) -> List[dict[str, Any]]:
+def list_snowflake_objects(dbt_model_selector: str) -> List[dict[str, Any]]:
     """
-    Return the list of all snowflake objects (views and tables) within a dbt
-    folder in the format database.schema.object.
-    ⚠️Warning️: we assume that the snowflake object's name matches the dbt
+    Return the list of all snowflake objects (views and tables) that match the dbt model
+    selector in the format database.schema.object.
+    ⚠️ Warning️: we assume that the snowflake object's name matches the dbt
     model's name (no use of aliases)
     """
-    with open(DBT_MODELS_IN_FOLDER_FILE, "r") as f:
+
+    # create a regexp that will be used to find all dbt nodes which names are
+    # included in the dbt_model_selector variable
+    dbt_model_selector_regexp = ".*" + ".*|.*".join(dbt_model_selector) + ".*"
+
+    with open(DBT_MODELS_INFORMATION, "r") as f:
         query = f.read()
-        query = query.replace("{dbt_folder}", dbt_folder)
+        query = query.replace("{dbt_model_selector_regexp}", dbt_model_selector_regexp)
 
     query_results = execute_query(query=query, returns_results=True)
-    logger.info(f"Read snowflake objects in dbt folder {dbt_folder}")
+    logger.info(f"Read snowflake objects for dbt models: {dbt_model_selector}")
     return [
         {
             "node_name": row.get("NODE_NAME"),
@@ -50,14 +47,13 @@ def list_snowflake_objects_in_dbt_folder(
             "object_type": row.get("SNOWFLAKE_OBJECT_TYPE"),
             "database": row.get("DATABASE"),
             "schema": row.get("SCHEMA"),
+            "file_path": row.get("NODE_FILE_PATH"),
         }
         for row in query_results
     ]
 
 
-def get_object_column_information(
-    object: Dict[str, Any]
-) -> List[Dict[str, str]]:
+def get_object_column_information(object: Dict[str, Any]) -> List[Dict[str, str]]:
     """
     Return the list of all columns of a snowflake object.
     """
@@ -67,29 +63,27 @@ def get_object_column_information(
         query = query.replace("{schema}", object.get("schema").upper())
         query = query.replace("{node_name}", object.get("node_name").upper())
     query_results = execute_query(query=query, returns_results=True)
-    logger.info(
-        f"Read all columns for snowflake object {object.get('node_name')}"
-    )
+    logger.info(f"Read all columns for snowflake object {object.get('node_name')}")
     return query_results
 
 
-def read_model_description_yml_dbt_file(
-    dbt_folder: str, model_name: str
-) -> Dict[str, Any] | None:
+def read_model_description_yml_dbt_file(model_path: str) -> Dict[str, Any] | None:
     """
     Read yml model description file of a dbt model
     """
-    yml_file = f"dbt/{dbt_folder}_model_descriptions/{model_name}.yml"
+
+    model_name = model_path.replace(".sql", "").split("/")[-1]
+
+    # model yml file is in the _model_description subfolder
+    model_yml_file = model_path.replace(f"{model_name}.sql", f"_model_descriptions/{model_name}.yml")
     try:
-        with open(yml_file, "r") as f:
+        with open(model_yml_file, "r") as f:
             try:
                 yml_content = yaml.safe_load(f)
             except yaml.YAMLError as e:
-                logger.error(f"Error reading yml file {yml_file}: {e}")
+                logger.error(f"Error reading yml file {model_yml_file}: {e}")
     except FileNotFoundError:
-        logger.warning(
-            f"File {yml_file} do not exist. Skipping model {model_name}"
-        )
+        logger.warning(f"File {model_yml_file} do not exist. Skipping model {model_name}")
         return None
     logger.info(f"Read yml description file for {model_name}")
     return yml_content
@@ -113,9 +107,7 @@ def get_model_primary_keys(yml_content: Dict[str, Any]) -> List[str] | None:
     return primary_keys_list
 
 
-def get_model_foreign_key(
-    yml_content: Dict[str, Any]
-) -> Dict[str, Dict[str, str]] | None:
+def get_model_foreign_key(yml_content: Dict[str, Any]) -> Dict[str, Dict[str, str]] | None:
     """
     Extract foreign keys information from yml content
     """
@@ -130,6 +122,9 @@ def get_model_foreign_key(
             continue
         fk_list = column.get("meta", {}).get("foreign_key")
         for fk in fk_list:
+            # ref_model looks like this: ref('model_name') so we want to extract the model_name from it.
+            # we choose to use this naming to mimic the behavior of dbt constraints starting from v1.9
+            # https://docs.getdbt.com/reference/resource-properties/constraints#defining-constraints
             match_model_ref = re.search(r"ref\('(.+?)'\)", fk.get("ref_model"))
             if match_model_ref:
                 foreign_keys_dict[column.get("name")] = {
@@ -144,8 +139,7 @@ def generate_object_ddl_statement(obj) -> str:
     Generate DDL statement for a given snowflake object
     and its column information
     """
-    ddl_statement = (f"CREATE OR REPLACE TRANSIENT TABLE "
-                     f"{obj.get('node_name').upper()} ( \n")
+    ddl_statement = f"CREATE OR REPLACE TRANSIENT TABLE " f"{obj.get('node_name').upper()} ( \n"
     if obj.get("columns_information"):
         for col in obj.get("columns_information"):
             col_name = col.get("COLUMN_NAME")
@@ -166,18 +160,16 @@ def generate_object_ddl_statement(obj) -> str:
     return ddl_statement
 
 
-def generate_sql_file_ddl_statements(dbt_folder: str, combined_ddl_file: str):
+def generate_sql_file_ddl_statements(dbt_model_selector: str, combined_ddl_file: str):
     """
     Generate SQL file with combined DDL statements of all dbt models selected
     """
+
     ddl_list = []
-    snowflake_objects_list = list_snowflake_objects_in_dbt_folder(
-        dbt_folder=dbt_folder
-    )
+    snowflake_objects_list = list_snowflake_objects(dbt_model_selector=dbt_model_selector)
+
     for obj in snowflake_objects_list:
-        yml_content = read_model_description_yml_dbt_file(
-            dbt_folder=dbt_folder, model_name=obj.get("node_name")
-        )
+        yml_content = read_model_description_yml_dbt_file(model_path=obj.get("file_path"))
         if not yml_content:
             continue
 
@@ -199,9 +191,7 @@ def generate_sql_file_ddl_statements(dbt_folder: str, combined_ddl_file: str):
         for ddl in ddl_list:
             f.write(ddl)
             f.write("\n")
-    logger.info(
-        f"Generated SQL file with combined DDL statements: {combined_ddl_file}"
-    )
+    logger.info(f"Generated SQL file with combined DDL statements: {combined_ddl_file}")
 
 
 def run_sql2dbml(sql_file, dml_file):
@@ -226,13 +216,9 @@ def ensure_directory_exists(directory):
         os.makedirs(directory)
 
 
-def generate_erd_generator(
-    dbt_folder: str, dbdocs_project_name: str, dbdocs_project_password: str
-):
+def generate_erd_generator(dbt_model_selector: str, dbdocs_project_name: str, dbdocs_project_password: str):
     ensure_directory_exists(OUTPUT_DIR)
-    generate_sql_file_ddl_statements(
-        dbt_folder=dbt_folder, combined_ddl_file=SQL_FILE
-    )
+    generate_sql_file_ddl_statements(dbt_model_selector=dbt_model_selector, combined_ddl_file=SQL_FILE)
     run_sql2dbml(sql_file=SQL_FILE, dml_file=DBML_FILE)
     subprocess.run(["dbdocs", "login"], check=True, text=True)
     subprocess.run(["dbdocs", "validate", DBML_FILE], check=True, text=True)
@@ -254,17 +240,8 @@ def generate_erd_generator(
 
 
 def main():
-    parser = argparse.ArgumentParser(
-        description="Run local tests with optional dbt parse and SQLFluff fix."
-    )
+    parser = argparse.ArgumentParser(description="Generate ERD for selected dbt models")
 
-    parser.add_argument(
-        "-f",
-        "--dbt-folder",
-        type=str,
-        default=DEFAULT_DBT_FOLDER,
-        help="""Specify the dbt folder for which to generate the ERD""",
-    )
     parser.add_argument(
         "-n",
         "--project-name",
@@ -276,13 +253,21 @@ def main():
         "-p",
         "--password",
         type=str,
-        default=DEFAULT_DBDOCS_PROJECT_PASSWORD,
         help="""Set password for dbdocs project protection""",
+        required=True,
+    )
+    parser.add_argument(
+        "-s",
+        "--select",
+        type=str,
+        required=True,
+        nargs="+",
+        help="""Select dbt models (just like a dbt run command). Can be a dbt folder as well""",
     )
 
     args = parser.parse_args()
     generate_erd_generator(
-        dbt_folder=args.dbt_folder,
+        dbt_model_selector=args.select,
         dbdocs_project_name=args.project_name,
         dbdocs_project_password=args.password,
     )
