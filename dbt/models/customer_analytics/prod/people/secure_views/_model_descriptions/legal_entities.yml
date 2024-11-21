@@ -5,7 +5,7 @@ models:
     config:
       group: data_platform
     description: |
-      This model represents legal entities and their details
+      This table shows legal entities and their corresponding details
 
     columns:
       - name: legal_entity_id

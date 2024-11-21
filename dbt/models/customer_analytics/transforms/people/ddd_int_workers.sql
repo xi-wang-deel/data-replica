@@ -30,7 +30,6 @@ hris_profiles as ( -- Get spine of all HRIS profiles
         hp.user_id,
         hp.organization_id,
         org.organization_uuid,
-        hp.slack_user_id,
         hp.address_id,
         hp.worker_id,
         hp.zavvy_company_user_id,
@@ -43,6 +42,7 @@ hris_profiles as ( -- Get spine of all HRIS profiles
         hp.preferred_last_name,
         hp.preferred_name,
         dm.manager_hris_profile_id,
+        manager_information.hris_profile_oid as manager_hris_profile_oid,
         manager_information.preferred_first_name as manager_first_name,
         manager_information.preferred_last_name as manager_last_name,
         manager_information.preferred_name as manager_preferred_name,
@@ -69,12 +69,10 @@ hris_profiles as ( -- Get spine of all HRIS profiles
 
 final as ( -- Get all HRIS employments for Deel HRIS Profiles + add additional attributes
     select
-        hp.hris_profile_id,
-        hp.hris_profile_oid,
+        hp.hris_profile_oid as deel_people_id,
         hp.user_id,
         hp.organization_id,
         hp.organization_uuid,
-        hp.slack_user_id,
         hp.address_id,
         hp.worker_id,
         hp.zavvy_company_user_id,
@@ -83,7 +81,7 @@ final as ( -- Get all HRIS employments for Deel HRIS Profiles + add additional a
         c.team_id,
         c.client_legal_entity_id,
         c.contract_id,
-        hp.manager_hris_profile_id,
+        hp.manager_hris_profile_oid as manager_deel_people_id,
         hp.manager_worker_id,
 
         c.job_title,
@@ -96,6 +94,7 @@ final as ( -- Get all HRIS employments for Deel HRIS Profiles + add additional a
         c.termination_end_date,
         c.end_date,
         c.created_at as contract_created_at,
+        c.contract_type,
         c.contract_type_main,
         c.status as contract_status,
         c.pdf as contract_url,

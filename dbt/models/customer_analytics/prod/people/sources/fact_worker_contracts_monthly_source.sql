@@ -34,9 +34,10 @@ final as (
     select
         {{ dbt_utils.generate_surrogate_key(['d.month', 'c.contract_id']) }} as unique_key,
         d.month,
-        c.contract_id,
-        c.contract_type_main as contract_type,
-        c.hris_profile_id,
+        c.contract_oid as contract_id,
+        c.contract_type,
+        c.contract_category,
+        c.deel_people_id,
         c.organization_uuid as organization_id,
         d.month >= date_trunc(month, c.on_deel_at) as is_on_deel,
         c.first_work_date,

@@ -8,14 +8,8 @@ models:
       This table shows contracts and their corresponding details. A single worker may have multiple contracts.
 
     columns:
-      - name: contract_id
-        description: |
-          {{ doc("ddd_int_employment_terms__contract_id") }}
-        data_tests:
-          - unique
-          - not_null
 
-      - name: contract_oid
+      - name: contract_id
         description: |
           {{ doc("ddd_int_employment_terms__contract_oid") }}
         data_tests:
@@ -30,9 +24,9 @@ models:
         description: |
           {{ doc("ddd_int_employment_terms__hris_employment_id") }}
 
-      - name: hris_profile_id
+      - name: deel_people_id
         description: |
-          {{ doc("ddd_int_employment_terms__hris_profile_id") }}
+          {{ doc("ddd_int_employment_terms__deel_people_id") }}
 
       - name: organization_id
         description: |
@@ -84,9 +78,9 @@ models:
         description: |
           {{ doc("ddd_int_employment_terms__contract_state") }}
 
-      - name: contract_type_main
+      - name: contract_category
         description: |
-          {{ doc("ddd_int_worker_contracts__contract_type_main") }}
+          {{ doc("ddd_int_worker_contracts__contract_category") }}
 
       - name: description
         description: |
@@ -151,3 +145,7 @@ models:
       - name: is_contract_active
         description: |
           {{ doc("ddd_int_worker_contracts__is_contract_active") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("ddd_int_worker_contracts__contract_type") }}

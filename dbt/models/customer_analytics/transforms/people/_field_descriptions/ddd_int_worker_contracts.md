@@ -1,14 +1,15 @@
 # ddd_int_worker_contracts
 
-{% docs ddd_int_worker_contracts__contract_type_main %}
+{% docs ddd_int_worker_contracts__contract_category %}
 Contract Type. Possible values are: 
 
-ic = Individual Contributor
-eor = Employer of Record
-gp = Global Payroll
-hris = HRIS Direct Employee
-peo = Professional Employer Organization
-cmod = Contractor Outside Deel
+independent_contractor
+contractor_of_record
+eor (Employer of Record)
+global_payroll
+hris_direct_employee
+hris_independent_contractor
+peo (Professional Employer Organization)
 {% enddocs %}
 
 {% docs ddd_int_worker_contracts__description %}
@@ -47,17 +48,24 @@ When contract was created
 {% enddocs %}
 
 {% docs ddd_int_worker_contracts__end_date %}
-The actual end date of the contract if actual end date is available. Otherwise, the expected end date of the contract.
+The actual_end_date of the contract if actual end date is available. Otherwise, the expected_end_date of the contract.
 {% enddocs %}
 
 {% docs ddd_int_worker_contracts__on_deel_at %}
-Date in which the contract was first on the Deel platform
+Date in which the contract was first on the Deel platform.
+This date can be after the contract's first_work_date in the case of Global Payroll or HRIS contracts that were previously
+managed outside of the Deel platform.
 {% enddocs %}
 
 {% docs ddd_int_worker_contracts__termination_end_date %}
-Contract's final termination date
+Contract's final termination date.
+This may be a future date if the contract already has an in-progress termination that is expected to be effective in the future.
 {% enddocs %}
 
 {% docs ddd_int_worker_contracts__is_contract_active %}
 Boolean indicating whether or not contract is currently active, i.e. the contract has started and has not yet ended.
+{% enddocs %}
+
+{% docs ddd_int_worker_contracts__contract_type %}
+Specific type of contract. Refer to contract_category for broader categories of contracts (e.g. independent_contractor, eor, etc.)
 {% enddocs %}

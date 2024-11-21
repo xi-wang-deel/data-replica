@@ -8,14 +8,14 @@ models:
       This model represents worker information, including personal details, contract information, compensation, and organizational structure.
 
     columns:
-      - name: hris_profile_id
+      - name: deel_people_id
         data_tests:
           - unique:
               config:
                 severity: warn
           - not_null
         description: |
-          {{ doc('ddd_int_employment_terms__hris_profile_id') }}
+          {{ doc('ddd_int_employment_terms__deel_people_id') }}
 
       - name: worker_id
         description: |
@@ -40,10 +40,6 @@ models:
       - name: contract_id
         description: |
           {{ doc('ddd_int_employment_terms__contract_id') }}
-
-      - name: slack_user_id
-        description: |
-          {{ doc('ddd_int_workers__slack_user_id') }}
 
       - name: preferred_first_name
         description: |
@@ -117,9 +113,9 @@ models:
         description: |
           {{ doc('ddd_int_workers__gender') }}
 
-      - name: contract_type_main
+      - name: contract_category
         description: |
-          {{ doc('ddd_int_worker_contracts__contract_type_main') }}
+          {{ doc('ddd_int_worker_contracts__contract_category') }}
 
       - name: contract_created_at
         description: |
@@ -241,9 +237,9 @@ models:
         description: |
           {{ doc('ddd_int_workers__zavvy_company_user_id') }}
 
-      - name: manager_hris_profile_id
+      - name: manager_deel_people_id
         description: |
-          {{ doc('ddd_int_workers__manager_hris_profile_id') }}
+          {{ doc('ddd_int_workers__manager_deel_people_id') }}
 
       - name: contract_name
         description: |

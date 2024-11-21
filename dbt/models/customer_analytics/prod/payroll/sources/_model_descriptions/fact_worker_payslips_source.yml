@@ -19,17 +19,17 @@ models:
         description: |
           {{ doc("fact_worker_payslips_source__contract_oid") }}
 
-      - name: hris_profile_id
+      - name: deel_people_id
         description: |
-          {{ doc("fact_worker_payslips_source__hris_profile_id") }}
+          {{ doc("fact_worker_payslips_source__deel_people_id") }}
 
       - name: organization_id
         description: |
           {{ doc("fact_worker_payslips_source__organization_uuid") }}
 
-      - name: contract_type_main
+      - name: contract_category
         description: |
-          {{ doc("fact_worker_payslips_source__contract_type_main") }}
+          {{ doc("ddd_int_worker_contracts__contract_category") }}
 
       - name: payslip_status
         description: |
@@ -66,3 +66,7 @@ models:
       - name: payslip_updated_at
         description: |
           {{ doc("fact_worker_payslips_source__payslip_updated_at") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("ddd_int_worker_contracts__contract_type") }}

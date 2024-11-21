@@ -17,15 +17,15 @@ models:
         description: |
           {{ doc("dim_time_off_requests_source__policy_id") }}
 
-      - name: requestor_hris_profile_id
+      - name: requestor_deel_people_id
         description: |
-          {{ doc("dim_time_off_requests_source__requestor_hris_profile_id") }}
+          {{ doc("dim_time_off_requests_source__requestor_deel_people_id") }}
 
-      - name: recipient_hris_profile_id
+      - name: recipient_deel_people_id
         description: |
-          {{ doc("dim_time_off_requests_source__recipient_hris_profile_id") }}
+          {{ doc("dim_time_off_requests_source__recipient_deel_people_id") }}
 
-      - name: organization_uuid
+      - name: organization_id
         description: |
           {{ doc("dim_time_off_requests_source__organization_uuid") }}
 

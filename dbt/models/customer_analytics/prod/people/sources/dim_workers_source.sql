@@ -16,8 +16,8 @@ with hris_employees as (
 
 direct_report_count as ( -- Counts the number of direct reports per Manager
     select
-        he.manager_hris_profile_id,
-        count(distinct he.hris_profile_id) as count_direct_reports
+        he.manager_deel_people_id,
+        count(distinct he.deel_people_id) as count_direct_reports
     from hris_employees as he
     where
         he.manager_worker_id is not null
@@ -32,15 +32,13 @@ direct_report_count as ( -- Counts the number of direct reports per Manager
 final as (
     select
         -- IDs
-        he.hris_profile_id,
+        he.deel_people_id,
         he.worker_id,
         he.hris_employment_id,
         he.client_legal_entity_id,
         he.organization_uuid as organization_id,
         he.team_id,
-        he.contract_oid,
-        he.contract_id,
-        he.slack_user_id,
+        he.contract_oid as contract_id,
 
         -- Identity Fields
         he.preferred_first_name,
@@ -69,7 +67,8 @@ final as (
         he.gender,
 
         -- Contract
-        he.contract_type_main,
+        he.contract_type,
+        c.contract_category,
         he.contract_created_at,
         he.start_date,
         he.contract_start_date,
@@ -114,7 +113,9 @@ final as (
 
     from hris_employees as he
         left join direct_report_count as drc
-            on he.hris_profile_id = drc.manager_hris_profile_id
+            on he.deel_people_id = drc.manager_deel_people_id
+        left join {{ ref('ddd_int_worker_contracts') }} as c
+            on he.contract_oid = c.contract_oid
     where he.organization_uuid is not null
 )
 

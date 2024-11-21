@@ -14,13 +14,14 @@ with payslips_source as (
         payslips.* exclude (global_payroll_contract_id, peo_contract_id, hris_contract_id, from_date, to_date),
         contracts.contract_id,
         contracts.contract_oid,
-        contracts.hris_profile_id,
+        contracts.deel_people_id,
         teams.organization_id,
-        contracts.contract_type_main
+        contracts.contract_type,
+        contracts.contract_category
     from {{ ref('stg_deel_public__payslips') }} as payslips
         left join {{ ref('stg_deel_public__eor_contracts') }} as eorc
             on payslips.eor_contract_id = eorc.eor_contract_id
-        left join {{ ref('stg_deel_public__contract') }} as contracts
+        left join {{ ref('ddd_int_worker_contracts') }} as contracts
             on
                 coalesce(eorc.contract_id, payslips.global_payroll_contract_id, payslips.peo_contract_id, payslips.hris_contract_id)
                 = contracts.contract_id
@@ -70,11 +71,12 @@ final as (
         -- IDs
         payslips.payslip_id,
         payslips.contract_oid as contract_id,
-        payslips.hris_profile_id,
+        payslips.deel_people_id,
         orgs.organization_uuid as organization_id,
 
         -- Strings
-        payslips.contract_type_main,
+        payslips.contract_type,
+        payslips.contract_category,
         payslips.payslip_status,
 
         -- Numerics

@@ -17,15 +17,16 @@ with final as (
         t.termination_id,
 
         -- ID's
-        t.contract_id,
+        c.contract_oid as contract_id,
         t.termination_reason_id,
         t.termination_impact_id,
-        c.hris_profile_id,
+        c.deel_people_id,
         c.organization_uuid as organization_id,
 
         -- Strings
         -- To-Do: Include Worker Name
-        t.contract_type_main,
+        t.contract_type,
+        c.contract_category,
         t.termination_reason,
         t.termination_impact,
         t.termination_initiated_by,

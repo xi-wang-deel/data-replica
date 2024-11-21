@@ -16,7 +16,7 @@ with ddd_orgs as (
 raw as (
 
     select
-        h.id as hris_profile_id,
+        h.oid as deel_people_id,
         coalesce(h.preferred_first_name, first_name) as preferred_first_name,
         coalesce(h.preferred_last_name, last_name) as preferred_last_name
     from {{ source('deel_public', 'hris_profiles') }} as h
@@ -43,4 +43,4 @@ ddd as (
         table_2 = 'ddd',
         alias_1 = 'raw',
         alias_2 = 'ddd',
-        join_key = 'hris_profile_id') }}
+        join_key = 'deel_people_id') }}

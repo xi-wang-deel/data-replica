@@ -132,7 +132,7 @@ Technical ID of Worker Address
 User ID for Zavvy
 {% enddocs %}
 
-{% docs ddd_int_workers__manager_hris_profile_id %}
+{% docs ddd_int_workers__manager_deel_people_id %}
 HRIS Profile ID of worker's manager
 {% enddocs %}
 

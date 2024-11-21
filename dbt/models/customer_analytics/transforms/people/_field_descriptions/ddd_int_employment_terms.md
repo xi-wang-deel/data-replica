@@ -18,7 +18,7 @@ This is not unique, as a single HRIS Employment can change details (e.g. compens
 Refer to the unique_key column for unique Employment Terms.
 {% enddocs %}
 
-{% docs ddd_int_employment_terms__hris_profile_id %}
+{% docs ddd_int_employment_terms__deel_people_id %}
 HRIS Profile ID of the Worker
 {% enddocs %}
 
@@ -124,7 +124,9 @@ inactive - Worker is no longer active
 {% enddocs %}
 
 {% docs ddd_int_employment_terms__actual_end_date %}
-Actual End Date of Contract
+Actual End Date of Contract.
+This field is only filled if the contract's end date has already transpired.
+It may be  different from the expected end date (e.g. Termination took a while to process, or expected end date is on a weekend/holiday, etc.)
 {% enddocs %}
 
 {% docs ddd_int_employment_terms__end_date %}
@@ -134,7 +136,8 @@ in a future Employment Term for the contract.
 {% enddocs %}
 
 {% docs ddd_int_employment_terms__expected_end_date %}
-The expected end date of the contract based on the initially agreed terms of employment/termination.
+The expected end date of the contract based on the agreed terms of employment/termination.
+Examples include a.) fixed-term contracts, or b.) contracts with an in-progress termination
 {% enddocs %}
 
 {% docs ddd_int_employment_terms__start_date %}

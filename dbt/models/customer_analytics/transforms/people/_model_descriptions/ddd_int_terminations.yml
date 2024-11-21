@@ -36,9 +36,9 @@ models:
         description: |
           {{ doc("ddd_int_terminations__termination_end_date") }}
 
-      - name: contract_type_main
+      - name: contract_category
         description: |
-          {{ doc("ddd_int_worker_contracts__contract_type_main") }}
+          {{ doc("ddd_int_worker_contracts__contract_category") }}
 
       - name: termination_description
         description: |

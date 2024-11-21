@@ -19,7 +19,7 @@ models:
         description: |
           {{ doc("dim_customer_legal_entities_source__organization_uuid") }}          
 
-      - name: name
+      - name: legal_entity_name
         description: |
           {{ doc("dim_customer_legal_entities_source__name") }}
 

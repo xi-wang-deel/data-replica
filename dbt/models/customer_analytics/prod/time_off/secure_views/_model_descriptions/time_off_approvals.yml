@@ -19,11 +19,11 @@ models:
           description: |
             {{ doc("deel_time_off_approvals__time_off_id") }}
 
-        - name: reviewer_hris_profile_id
+        - name: reviewer_deel_people_id
           description: |
-            {{ doc("fact_time_off_approvals_source__reviewer_hris_profile_id") }}
+            {{ doc("fact_time_off_approvals_source__reviewer_deel_people_id") }}
 
-        - name: organization_uuid
+        - name: organization_id
           description: |
             {{ doc("fact_time_off_approvals_source__organization_uuid") }}
 

@@ -6,11 +6,11 @@ Unique identifier for the payslip
 Object identifier for the associated contract
 {% enddocs %}
 
-{% docs fact_worker_payslips_source__hris_profile_id %}
+{% docs fact_worker_payslips_source__deel_people_id %}
 Identifier for the associated HRIS profile
 {% enddocs %}
 
-{% docs fact_worker_payslips_source__contract_type_main %}
+{% docs fact_worker_payslips_source__contract_category %}
 Main type of the contract associated with the payslip
 {% enddocs %}
 

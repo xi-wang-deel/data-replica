@@ -16,6 +16,7 @@ with contracts as (
         c.contract_oid,
         he.hris_employment_id,
         c.hris_profile_id,
+        hp.hris_profile_oid,
         c.contractor_profile_id,
         he.user_id,
         he.worker_id,
@@ -29,13 +30,23 @@ with contracts as (
         org.organization_id,
         org.organization_uuid,
         coalesce(shield_agreements.client_legal_entity_id, c.client_legal_entity_id) as client_legal_entity_id,
+        c.contract_type,
         c.contract_type_main,
+        case
+            when c.contract_type_main = 'ic' and shield_contracts.contract_id is not null then 'contractor_of_record'
+            when c.contract_type_main = 'ic' then 'independent_contractor'
+            when c.contract_type_main = 'hris' then 'hris_direct_employee'
+            when c.contract_type_main = 'cmod' then 'hris_independent_contractor'
+            when c.contract_type_main = 'gp' then 'global_payroll'
+            else c.contract_type_main
+        end as contract_category,
         c.status,
         he.worker_status,
         c.pdf,
         c.description,
         he.is_primary as is_primary_employment,
         he.is_hourly_compensation,
+        shield_contracts.contract_id is not null as is_shielded,
         he.compensation_currency,
         he.compensation_scale,
         he.compensation_rate,
@@ -69,6 +80,8 @@ with contracts as (
             on c.team_id = teams.team_id
         left join {{ ref('stg_deel_public__organizations') }} as org
             on teams.organization_id = org.organization_id
+        left join {{ ref('stg_deel_public__hris_profiles') }} as hp
+            on c.hris_profile_id = hp.hris_profile_id
         left join {{ ref('ddd_int_employment_terms') }} as he
             on
                 c.contract_oid = he.contract_oid
@@ -267,6 +280,7 @@ final as (
         c.contract_oid,
         c.hris_employment_id,
         c.hris_profile_id,
+        c.hris_profile_oid as deel_people_id,
         c.contractor_profile_id,
         c.user_id,
         c.worker_id,
@@ -280,7 +294,9 @@ final as (
         c.organization_id,
         c.organization_uuid,
         c.client_legal_entity_id,
+        c.contract_type,
         c.contract_type_main,
+        c.contract_category,
         c.status,
         c.worker_status,
         c.pdf,

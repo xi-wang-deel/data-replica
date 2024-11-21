@@ -128,7 +128,7 @@ final as (
         i.invoice_id as invoice_id_internal,
         pays.payment_statement_oid as payment_statement_id,
         c.contract_oid as contract_id,
-        c.hris_profile_id as worker_hris_profile_id,
+        c.deel_people_id as worker_deel_people_id,
         coalesce(orgs.organization_uuid, le.organization_uuid) as organization_id,
         i.recipient_legal_entity_id,
         i.sender_legal_entity_id,
@@ -136,7 +136,7 @@ final as (
         -- Strings
         books.output_prefix || '-' || books.year || '-' || books.sequencing_book_index as invoice_document,
         c.contract_type,
-        c.contract_type_main as contract_category,
+        c.contract_category,
         i.type,
         i.status,
         i.currency,
@@ -177,7 +177,7 @@ final as (
             on i.organization_id = orgs.organization_id
         left join payment_statements as pays
             on i.root_invoice_id = pays.invoice_id
-        left join {{ ref('stg_deel_public__contract') }} as c
+        left join {{ ref('ddd_int_worker_contracts') }} as c
             on i.contract_id = c.contract_id
         left join legal_entities as le
             on c.client_legal_entity_id = le.legal_entity_id

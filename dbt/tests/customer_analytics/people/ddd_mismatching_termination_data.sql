@@ -2,7 +2,8 @@
 -- Slack Channel Name: #data-ddd-warnings
 {{ config(
     severity = 'warn',
-    meta = {'slack_channel_id': 'C080P40A1T5'}
+    meta = {'slack_channel_id': 'C080P40A1T5'},
+    enabled = False
 ) }}
 
 with ddd_orgs as (

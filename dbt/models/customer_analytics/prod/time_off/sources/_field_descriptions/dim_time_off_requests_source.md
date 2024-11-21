@@ -2,11 +2,11 @@
 The unique identifier for the time off policy associated with this request.
 {% enddocs %}
 
-{% docs dim_time_off_requests_source__requestor_hris_profile_id %}
+{% docs dim_time_off_requests_source__requestor_deel_people_id %}
 The HRIS profile ID of the employee requesting the time off.
 {% enddocs %}
 
-{% docs dim_time_off_requests_source__recipient_hris_profile_id %}
+{% docs dim_time_off_requests_source__recipient_deel_people_id %}
 The HRIS profile ID of the employee for whom the time off is requested (may be different from the requestor in some cases).
 {% enddocs %}
 

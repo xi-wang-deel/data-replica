@@ -16,7 +16,7 @@ with ddd_orgs as (
 raw as (
 
     select
-        c.id as contract_id,
+        c.oid as contract_id,
         c.status,
         c.name as contract_name
     from {{ source('deel_public', 'contract') }} as c

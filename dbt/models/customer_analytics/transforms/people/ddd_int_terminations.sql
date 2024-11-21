@@ -25,7 +25,8 @@ terminations as (
         termination_reasons.termination_reason_id,
         contract_terminations.termination_impact_id,
         contract_terminations.contract_id,
-        'ic' as contract_type_main,
+        contracts.contract_type,
+        contracts.contract_type_main,
         termination_reasons.termination_reason,
         case
             when contract_terminations.initiated_by_side = 'CONTRACTOR' then 'WORKER'
@@ -50,7 +51,8 @@ terminations as (
         null as termination_reason_id,
         t.termination_impact_id,
         ec.contract_id,
-        'eor' as contract_type_main,
+        c.contract_type,
+        c.contract_type_main,
         initcap(replace(t.request_step__reason, '_', ' ')) as termination_reason,
         case
             when t.type = 'TERMINATION' then 'CLIENT'
@@ -77,7 +79,8 @@ terminations as (
         null as termination_reason_id,
         t.termination_impact_id,
         peo.deel_contract_id as contract_id,
-        'peo' as contract_type_main,
+        c.contract_type,
+        c.contract_type_main,
         t.reason as termination_reason,
         case
             when t.type = 'TERMINATION' then 'CLIENT'
@@ -102,7 +105,8 @@ terminations as (
         t.termination_reason_id,
         t.termination_impact_id,
         t.contract_id,
-        'hris' as contract_type_main,
+        c.contract_type,
+        c.contract_type_main,
         htr.termination_reason,
         case
             when t.is_voluntary = true then 'WORKER'
@@ -157,6 +161,7 @@ final as (
 
         -- Strings
         -- To-Do: Include Worker Name
+        t.contract_type,
         t.contract_type_main,
         t.termination_reason,
         term_impact.termination_impact,

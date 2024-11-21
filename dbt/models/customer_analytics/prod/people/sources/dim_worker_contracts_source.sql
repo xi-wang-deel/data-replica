@@ -11,10 +11,9 @@
 
 with final as (
     select
-        contract_id,
-        contract_oid,
+        contract_oid as contract_id,
         hris_employment_id,
-        hris_profile_id,
+        deel_people_id,
         organization_uuid as organization_id,
         user_id,
         worker_id,
@@ -26,7 +25,8 @@ with final as (
         contract_state,
         team_id,
         client_legal_entity_id,
-        contract_type_main,
+        contract_type,
+        contract_category,
         status,
         worker_status,
         pdf,

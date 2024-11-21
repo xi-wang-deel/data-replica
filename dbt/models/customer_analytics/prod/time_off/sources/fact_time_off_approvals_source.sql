@@ -48,7 +48,7 @@ final as (
     select
         approvals.time_off_approval_id,
         approvals.time_off_id,
-        reviewer_hris.hris_profile_id as reviewer_hris_profile_id,
+        reviewer_hris.hris_profile_oid as reviewer_deel_people_id,
         orgs.organization_uuid as organization_id,
         approvals.approval_status,
         approvals.approval_comment,

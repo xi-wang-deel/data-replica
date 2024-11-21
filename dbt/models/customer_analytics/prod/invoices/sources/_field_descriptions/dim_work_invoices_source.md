@@ -4,7 +4,7 @@
 References the contract that the invoice has been issued against.  
 {% enddocs %}
 
-{% docs dim_work_invoices_source__worker_hris_profile_id %}
+{% docs dim_work_invoices_source__worker_deel_people_id %}
 References the hris profile id for the worker that the invoice was issued for. 
 This typically indicates that the invoice is for a specific product / service related to that worker. 
 {% enddocs %}

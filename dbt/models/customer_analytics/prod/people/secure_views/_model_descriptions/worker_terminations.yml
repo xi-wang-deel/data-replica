@@ -5,7 +5,7 @@ models:
     config:
       group: data_platform
     description: |
-      This model represents contract terminations and their details
+      This table represents contract terminations and their details
 
     columns:
       - name: termination_id
@@ -19,7 +19,7 @@ models:
 
       - name: contract_id
         description: | 
-          {{ doc("ddd_int_employment_terms__contract_id") }}
+          {{ doc("ddd_int_employment_terms__contract_oid") }}
         data_tests:
           - unique
           - not_null
@@ -36,9 +36,9 @@ models:
         description: |
           {{ doc("ddd_int_terminations__termination_end_date") }}
 
-      - name: contract_type_main
+      - name: contract_category
         description: |
-          {{ doc("ddd_int_worker_contracts__contract_type_main") }}
+          {{ doc("ddd_int_worker_contracts__contract_category") }}
 
       - name: termination_description
         description: |
@@ -73,3 +73,11 @@ models:
           {{ doc("ddd_int_employment_terms__organization_uuid") }}
         data_tests:
           - not_null
+
+      - name: deel_people_id
+        description: |
+          {{ doc("ddd_int_employment_terms__deel_people_id") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("ddd_int_worker_contracts__contract_type") }}

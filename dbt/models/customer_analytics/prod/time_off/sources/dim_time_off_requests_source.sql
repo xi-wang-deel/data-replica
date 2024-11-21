@@ -33,7 +33,7 @@ time_off_approval_base as (
     select
         time_off_id,
         time_off_approval_id,
-        reviewer_hris_profile_id,
+        reviewer_deel_people_id,
         approval_status,
         approved_at
     from {{ ref('fact_time_off_approvals_source') }}
@@ -45,7 +45,7 @@ time_off_approval_object as (
         array_agg(
             object_construct(
                 'time_off_approval_id', time_off_approval_id,
-                'reviewer_hris_profile_id', reviewer_hris_profile_id,
+                'reviewer_deel_people_id', reviewer_deel_people_id,
                 'approval_status', approval_status,
                 'approved_at', approved_at
             )
@@ -83,8 +83,8 @@ final as (
         timeoffs.time_off_id,
         types.policy_id,
         orgs.organization_uuid as organization_id,
-        requestor_hris.hris_profile_id as requestor_hris_profile_id,
-        recipient_hris.hris_profile_id as recipient_hris_profile_id,
+        requestor_hris.hris_profile_oid as requestor_deel_people_id,
+        recipient_hris.hris_profile_oid as recipient_deel_people_id,
         types.time_off_type,
         timeoffs.start_date,
         timeoffs.end_date,

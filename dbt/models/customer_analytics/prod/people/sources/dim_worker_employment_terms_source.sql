@@ -11,38 +11,41 @@
 
 with final as (
     select
-        unique_key,
-        contract_id,
-        contract_oid,
-        hris_employment_id,
-        hris_profile_id,
-        team_id,
-        client_legal_entity_id,
-        user_id,
-        organization_uuid as organization_id,
-        worker_id,
-        worker_status,
-        is_primary,
-        contract_name,
-        job_title,
-        seniority_level,
-        contract_scope,
-        contract_country,
-        contract_state,
-        is_active_employment_term,
-        is_hourly_compensation,
-        compensation_currency,
-        compensation_scale,
-        compensation_rate,
-        annualized_compensation_estimated,
-        start_date,
-        expected_end_date,
-        actual_end_date,
-        end_date,
-        effective_from,
-        effective_to
-    from {{ ref('ddd_int_employment_terms') }}
-    where organization_uuid is not null
+        et.unique_key,
+        et.contract_oid as contract_id,
+        et.hris_employment_id,
+        et.deel_people_id,
+        et.team_id,
+        et.client_legal_entity_id,
+        et.user_id,
+        et.organization_uuid as organization_id,
+        et.worker_id,
+        et.contract_type,
+        c.contract_category,
+        et.worker_status,
+        et.is_primary,
+        et.contract_name,
+        et.job_title,
+        et.seniority_level,
+        et.contract_scope,
+        et.contract_country,
+        et.contract_state,
+        et.is_active_employment_term,
+        et.is_hourly_compensation,
+        et.compensation_currency,
+        et.compensation_scale,
+        et.compensation_rate,
+        et.annualized_compensation_estimated,
+        et.start_date,
+        et.expected_end_date,
+        et.actual_end_date,
+        et.end_date,
+        et.effective_from,
+        et.effective_to
+    from {{ ref('ddd_int_employment_terms') }} as et
+        left join {{ ref('ddd_int_worker_contracts') }} as c
+            on et.contract_oid = c.contract_oid
+    where et.organization_uuid is not null
 )
 
 select *

@@ -384,9 +384,9 @@ models:
         description: |
           {{ doc("stg_deel_public__contract__contract_type_group") }}
 
-      - name: contract_type_main
+      - name: contract_category
         description: |
-          {{ doc("stg_deel_public__contract__contract_type_main") }}
+          {{ doc("ddd_int_worker_contracts__contract_category") }}
 
       - name: fx_exchange_fee_local_currency
         description: |

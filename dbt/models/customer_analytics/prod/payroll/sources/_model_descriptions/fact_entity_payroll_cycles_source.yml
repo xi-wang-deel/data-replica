@@ -19,7 +19,7 @@ models:
         description: |
           {{ doc("fact_entity_payroll_cycles_source__payroll_legal_entity_id") }}
 
-      - name: organization_uuid
+      - name: organization_id
         description: |
           {{ doc("fact_entity_payroll_cycles_source__organization_uuid") }}
 

@@ -22,21 +22,17 @@ models:
 
       - name: contract_id
         description: |
-          {{ doc("ddd_int_employment_terms__contract_id") }}
+          {{ doc("ddd_int_employment_terms__contract_oid") }}
         data_tests:
           - not_null
-
-      - name: contract_oid
-        description: |
-          {{ doc("ddd_int_employment_terms__contract_oid") }}
 
       - name: hris_employment_id
         description: |
           {{ doc("ddd_int_employment_terms__hris_employment_id") }}
 
-      - name: hris_profile_id
+      - name: deel_people_id
         description: |
-          {{ doc("ddd_int_employment_terms__hris_profile_id") }}
+          {{ doc("ddd_int_employment_terms__deel_people_id") }}
 
       - name: organization_id
         description: |
@@ -135,3 +131,11 @@ models:
       - name: start_date
         description: |
           {{ doc("ddd_int_employment_terms__start_date") }}
+
+      - name: contract_category
+        description: |
+          {{ doc("ddd_int_worker_contracts__contract_category") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("ddd_int_worker_contracts__contract_type") }}
