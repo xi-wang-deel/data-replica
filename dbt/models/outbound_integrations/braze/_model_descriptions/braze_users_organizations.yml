@@ -309,3 +309,7 @@ models:
       - name: legal_entity_country_list
         description: |
           {{ doc("braze_users_organizations__legal_entity_country_list") }}
+
+      - name: is_whitelabel_enabled
+        description: |
+          {{ doc("deel_public_organization__is_whitelabel_enabled") }}

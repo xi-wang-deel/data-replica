@@ -25,7 +25,7 @@
     'count_invoices_gp_pending', 'count_invoices_eor_outstanding',  'count_invoices_ic_pending', 'count_invoices_peo_outstanding', 'is_deel_engage_enabled', 'has_usp_enabled', 'is_golden_organization',
     'has_hourly_compensated_worker', 'count_invoices_usp_outstanding', 'total_amount_usd_invoices_usp_outstanding', 'has_ic_invoice_outstanding_5d_plus', 'has_gp_invoice_outstanding_3d_plus',
      'has_gp_invoice_pending_2d_plus', 'has_ic_invoice_pending_2d_plus', 'has_peo_invoice_outstanding_3d_plus', 'has_usp_invoice_outstanding_3d_plus','kyc','tax_residence_country',
-     'onboarding_completed_at', 'deel_hr_onboarding_completed_at', 'legal_entity_country_list'] %}
+     'onboarding_completed_at', 'deel_hr_onboarding_completed_at', 'legal_entity_country_list', 'is_whitelabel_enabled'] %}
 
 {% set old_column_names = get_column_names_in_table(this) %}
 
@@ -85,6 +85,7 @@ organization_properties as (
         organizations.industry as industry,
         organizations.onboarding_completed_at,
         organizations.deel_hr_onboarding_completed_at,
+        organizations.is_whitelabel_enabled,
         salesforce_gainsight.salesforce_account_name,
         salesforce_gainsight.account_company_hq_country_name,
         split_part(organizations.company_size_segment, ': ', 2) as company_size,
@@ -236,6 +237,7 @@ users_all_orgs as (
         coalesce(organization_properties.has_embedded_payroll_enabled, false) as has_embedded_payroll_enabled,
         coalesce(organization_properties.is_scale_control_group, false) as is_scale_control_group,
         coalesce(organization_properties.is_golden_organization, false) as is_golden_organization,
+        coalesce(organization_properties.is_whitelabel_enabled, false) as is_whitelabel_enabled,
         organization_properties.first_contract_start_date as first_contract_start_date,
         organization_properties.first_shield_contractor_start_date as first_shield_contractor_start_date,
         organization_properties.dhr_setup_date as dhr_setup_date,
