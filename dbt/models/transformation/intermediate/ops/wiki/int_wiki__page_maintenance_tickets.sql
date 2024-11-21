@@ -12,7 +12,7 @@
 with maintenance_tickets as (
     select *
     from {{ ref('stg_deel_wiki__page_maintenance_tickets') }}
-    where ticket_created_at >= '2024-11-23'  /* first date of the first cycle, previous records were tests made in production */
+    where ticket_created_at >= '2024-10-23'  /* first date of the first cycle, previous records were tests made in production */
 ),
 
 maintenance_cycles as (
