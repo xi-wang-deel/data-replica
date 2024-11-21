@@ -68,9 +68,9 @@ for config in configs:
             logging.info("starting DAG run...")
 
         @task
-        def run_query(query_path: str, execution_date: datetime):
+        def extract_and_upload(query_path: str, secret: str, execution_date: datetime):
             """
-            Takes in a query path and returns a df of the results
+            Extracts data from Snowfake and sends it to SFTP
             """
             abs_query_path = os.path.join(current_dir, query_path)
             with open(abs_query_path, 'r') as query:
@@ -83,14 +83,6 @@ for config in configs:
 
             local_file_path = write_dict_csv(file_name, csv_data)
 
-            return local_file_path
-
-        @task
-        def send_file(secret: str, ti):
-            """
-            Send file to SFTP
-            """
-            local_file_path = ti.xcom_pull(task_ids="run_query", key="return_value")
             auth_credentials_str = Secrets.get_secret(secret)
             auth_credentials = json.loads(auth_credentials_str)
             file_name = os.path.basename(local_file_path)
@@ -103,11 +95,6 @@ for config in configs:
             client.list_files(sftp_folder_name)
             client.close()
 
-        @task
-        def cleanup():
-            """
-            delete local file created above
-            """
             pattern = f"/tmp/{file_prefix}*"
             files = glob.glob(pattern)
 
@@ -129,9 +116,7 @@ for config in configs:
 
         (
             start_task()
-            >> run_query(query_path=query_path)
-            >> send_file(secret=secret)
-            >> cleanup()
+            >> extract_and_upload(query_path=query_path, secret=secret)
             >> end_task()
         )
 
