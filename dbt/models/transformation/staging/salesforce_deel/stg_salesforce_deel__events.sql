@@ -14,6 +14,7 @@ with final as (
         account_id,
         who_id,
         what_id,
+        created_by_id as activity_creator_id,
 
         -- Strings
         'Event' as activity_category,

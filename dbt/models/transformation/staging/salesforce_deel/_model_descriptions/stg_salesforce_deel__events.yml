@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: stg_salesforce_deel__events
+    config:
+      group: marketing
     description: |
-      Data Owner: Petter Premberg, Revenue & Growth
-
-      Slack Channel ID: C04SEHYPA85
 
       Events from Salesforce, feeding into the Salesforce Activities model
 
@@ -28,6 +27,10 @@ models:
       - name: who_id
         description: |
           {{ doc("stg_salesforce_deel_activities__who_id") }}
+
+      - name: activity_creator_id
+        description: |
+          {{ doc("stg_salesforce_deel_activities__activity_creator_id") }}
 
       - name: activity_category
         description: |

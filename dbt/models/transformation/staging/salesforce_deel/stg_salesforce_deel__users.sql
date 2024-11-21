@@ -50,6 +50,7 @@ with final as (
         -- Booleans
         is_manager_c as is_manager,
         is_active as is_currently_active,
+        name like '%Integration%' as is_integration,
 
         -- Timestamps
         created_date as user_created_at,

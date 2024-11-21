@@ -18,6 +18,10 @@ the external user that received a phone call or email). This matches lead_id or 
 respective tables
 {% enddocs %}
 
+{% docs stg_salesforce_deel_activities__activity_creator_id %}
+User ID of the creator of the activity
+{% enddocs %}
+
 {% docs stg_salesforce_deel_activities__activity_category %}
 'Event' or 'Task'
 {% enddocs %}
