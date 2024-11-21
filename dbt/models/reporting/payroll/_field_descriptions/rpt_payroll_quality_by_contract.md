@@ -410,11 +410,11 @@ TRUE if the count of liabilities reports with content changes is more than 2
 Count the number of payslips that were uploaded after expected payslip publishing date
 {% enddocs %}
 
-{% docs rpt_payroll_quality_by_contract__count_payslips_rejected %}
-Count the number of payslips that were rejected of each contract in a specific payroll cycle
+{% docs rpt_payroll_quality_by_contract__count_packages_rejected %}
+Count the number of payslips packages that were rejected of a specific payroll cycle
 {% enddocs %}
 
-{% docs rpt_payroll_quality_by_contract__has_payslip_rejected %}
+{% docs rpt_payroll_quality_by_contract__has_package_rejected %}
 TRUE if the count of payslip rejected > 0
 {% enddocs %}
 

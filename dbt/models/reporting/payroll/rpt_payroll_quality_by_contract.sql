@@ -158,10 +158,10 @@ payslip_deleted as (
     select
         ps.payroll_event_external_id as payroll_event_id,
         c.contract_oid,
-        count(case when ps.payslip_rejected_at is not null then ps.payslip_id end) as count_payslips_rejected,
-        count(case when ps.payslip_deleted_at is not null and ps.payslip_deleted_at > ps.payslip_published_at then ps.payslip_id end)
+        count(distinct case when ps.payslip_rejected_at is not null then ps.payroll_package_id end) as count_packages_rejected,
+        count(distinct case when ps.payslip_deleted_at is not null and ps.payslip_deleted_at > ps.payslip_published_at then ps.payslip_id end)
             as count_payslips_deleted_after_publishing,
-        count(case when date_trunc(day, ps.payslip_created_at) > cal.expected_payslips_published_date then ps.payslip_id end)
+        count(distinct case when date_trunc(day, ps.payslip_created_at) > cal.expected_payslips_published_date then ps.payslip_id end)
             as count_payslips_uploaded_after_publishing_date
 
     from {{ ref('stg_deel_public__payslips') }} as ps
@@ -233,7 +233,7 @@ quality_join as (
             false
         ) as was_cycle_accurate,
         coalesce(pd.count_payslips_deleted_after_publishing > 0, false) as has_payslip_deleted,
-        coalesce(pd.count_payslips_rejected > 0, false) as has_payslip_rejected,
+        coalesce(pd.count_packages_rejected > 0, false) as has_package_rejected,
         payslip_publishing_status = 'late' or payslip_publishing_status = 'overdue' as is_payslip_published_late,
         coalesce(r.count_rejection > 0, false) as was_rejected,
         coalesce(r.count_rejected_by_client > 0, false) as was_rejected_by_client,
@@ -254,7 +254,7 @@ quality_join as (
         r.count_rejection,
         r.count_rejected_by_client,
         i.count_items_adjusted_on_payroll_report,
-        pd.count_payslips_rejected,
+        pd.count_packages_rejected,
         pd.count_payslips_deleted_after_publishing,
         pd.count_payslips_uploaded_after_publishing_date,
         cc.error_pcc_messages_per_contract as count_error_pcc_messages_per_contract,
@@ -440,7 +440,7 @@ final as (
         count_rejection,
         count_rejected_by_client,
         count_items_adjusted_on_payroll_report,
-        count_payslips_rejected,
+        count_packages_rejected,
         count_payslips_deleted_after_publishing,
         count_payslips_uploaded_after_publishing_date,
         count_error_pcc_messages_per_contract,
@@ -464,7 +464,7 @@ final as (
         was_payroll_submission_late_more_than_2days,
         has_payslip_published_ontime,
         has_payslip_reuploaded_after_publishing_date,
-        has_payslip_rejected,
+        has_package_rejected,
         has_payslip_deleted,
         has_single_g2n_uploaded,
         g2n_regen_over_2,

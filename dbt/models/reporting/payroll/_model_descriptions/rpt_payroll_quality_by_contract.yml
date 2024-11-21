@@ -392,13 +392,13 @@ models:
         description: |
           {{ doc("rpt_payroll_quality_by_contract__count_payslips_uploaded_after_publishing_date") }}
 
-      - name: count_payslips_rejected
+      - name: count_packages_rejected
         description: |
-          {{ doc("rpt_payroll_quality_by_contract__count_payslips_rejected") }}
+          {{ doc("rpt_payroll_quality_by_contract__count_packages_rejected") }}
 
-      - name: has_payslip_rejected
+      - name: has_package_rejected
         description: |
-          {{ doc("rpt_payroll_quality_by_contract__has_payslip_rejected") }}
+          {{ doc("rpt_payroll_quality_by_contract__has_package_rejected") }}
 
 
       
