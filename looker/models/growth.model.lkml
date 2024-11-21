@@ -602,6 +602,13 @@ explore: salesforce_activities {
     sql_on: ${salesforce_accounts.sdr_owner_id} = ${sdr_owner.user_id} ;;
   }
 
+  join: activity_creator {
+    view_label: "Users"
+    from: salesforce_users
+    relationship: many_to_one
+    sql_on: ${salesforce_activities.activity_creator_id} = ${activity_creator.user_id} ;;
+  }
+
   join: contacts {
     view_label: "Contacts"
     fields: [contacts.prospect_dims*]
@@ -622,6 +629,13 @@ explore: salesforce_activities {
     fields: [contact_sdr_owner.name]
     relationship: many_to_one
     sql_on: ${contacts.prospect_sdr_owner_id} = ${contact_sdr_owner.user_id} ;;
+  }
+
+  join: opportunity_owner {
+    view_label: "Users"
+    from: salesforce_users
+    relationship: many_to_one
+    sql_on: ${salesforce_opportunities.opportunity_owner_id} = ${opportunity_owner.user_id} ;;
   }
 }
 

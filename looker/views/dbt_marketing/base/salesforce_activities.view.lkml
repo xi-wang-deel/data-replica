@@ -31,6 +31,12 @@ view: salesforce_activities {
     description: "User ID of the Deel user performing an activity"
   }
 
+  dimension: activity_creator_id {
+    type: string
+    sql: ${TABLE}.activity_creator_id ;;
+    description: "User ID of the Deel user that created the activity (may be an integration like Outreach)"
+  }
+
   dimension: account_id {
     type: string
     sql: ${TABLE}.account_id ;;
@@ -131,6 +137,7 @@ view: salesforce_activities {
       raw,
       time,
       date,
+      hour,
       week,
       month,
       quarter,
@@ -146,6 +153,7 @@ view: salesforce_activities {
       raw,
       time,
       date,
+      hour,
       week,
       month,
       quarter,
@@ -161,6 +169,7 @@ view: salesforce_activities {
       raw,
       time,
       date,
+      hour,
       week,
       month,
       quarter,

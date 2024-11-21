@@ -41,6 +41,12 @@ view: salesforce_users {
     sql: ${TABLE}."IS_MANAGER" ;;
   }
 
+  dimension: is_integration {
+    group_label: "{% assign words = _view._name | split: '_' %} {% for word in words %}{{ word | capitalize }} {% endfor %}"
+    type: yesno
+    sql: ${TABLE}.is_integration ;;
+  }
+
   dimension: is_currently_active {
     group_label: "{% assign words = _view._name | split: '_' %} {% for word in words %}{{ word | capitalize }} {% endfor %}"
     type: yesno
