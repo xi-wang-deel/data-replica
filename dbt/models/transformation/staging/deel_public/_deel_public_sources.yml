@@ -66,6 +66,7 @@ sources:
       - name: health_providers
       - name: hourly_report
       - name: hofy_equipments
+      - name: hris_automation_analytics
       - name: hris_usage_snapshots
       - name: hris_termination_details
       - name: hris_termination_request_notes

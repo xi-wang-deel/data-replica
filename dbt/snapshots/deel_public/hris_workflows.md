@@ -45,3 +45,10 @@ last modification at
 {% docs deel_public_hris_workflows__created_at %}
 date of assignment creation
 {% enddocs %}
+
+{% docs deel_public_hris_workflows__archived_at %}
+date the workflow was archived
+{% enddocs %}
+
+
+

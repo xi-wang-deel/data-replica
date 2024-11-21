@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: int_automation_analytics_workflows
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+        Data Owner: Kwesi Abrampah, Deel HR, Engage & Onboarding
+        Dev Owner: Umang Pamar
+        
+        This table contains workflow data from the raw.deel_public.automation_analytics table, filtered to workflows only 
+
+    columns:
+      - name: hris_workflow_id
+        description: |
+          {{ doc("int_automation_analytics_workflows__hris_workflow_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: hris_automation_analytics_id
+        description: |
+          {{ doc("int_automation_analytics_workflows__hris_automation_analytics_id") }}
+
+      - name: workflow_creation_started
+        description: |
+          {{ doc("int_automation_analytics_workflows__workflow_creation_started") }}
+
+      - name: workflow_creation_completed
+        description: |
+          {{ doc("int_automation_analytics_workflows__workflow_creation_completed") }}
+
+      - name: feature
+        description: |
+          {{ doc("int_automation_analytics_workflows__feature") }}
+
+      - name: created_at
+        description: |
+          {{ doc("int_automation_analytics_workflows__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("int_automation_analytics_workflows__updated_at") }}
+

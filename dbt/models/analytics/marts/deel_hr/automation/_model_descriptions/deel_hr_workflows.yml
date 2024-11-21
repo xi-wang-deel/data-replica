@@ -2,15 +2,62 @@ version: 2
 
 models:
   - name: deel_hr_workflows
+    config:
+      group: deelhr_engage_onboarding
     description: |
-      Owner: Elijah Evans, Platform Team
-      Slack Channel ID: C053J8H89K2
-
-      Table used by Deel HR product team to understand Deel HR workflow automation feature. This includes a row for each workflow.
+      This table contains deel hr workflows data from the raw.deel_public.hris_workflows and raw.deel_public.hris_automation_analytics table
 
     columns:
       - name: hris_workflow_id
-        description: "Unique identifier of each row"
+        description: |
+          {{ doc('deel_hr_workflows__hris_workflow_id') }}
         data_tests:
           - unique
           - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_hr_workflows__organization_id") }}
+
+      - name: created_by
+        description: |
+          {{ doc("deel_hr_workflows__created_by") }}
+
+      - name: modified_by
+        description: |
+          {{ doc("deel_hr_workflows__modified_by") }}
+
+      - name: is_active
+        description: |
+          {{ doc("deel_hr_workflows__is_active") }}
+
+      - name: last_triggered_at
+        description: |
+          {{ doc("deel_hr_workflows__last_triggered_at") }}
+
+      - name: next_trigger_at
+        description: |
+          {{ doc("deel_hr_workflows__next_trigger_at") }}
+
+      - name: modified_at
+        description: |
+          {{ doc("deel_hr_workflows__modified_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_hr_workflows__created_at") }}
+
+      - name: archived_at
+        description: |
+          {{ doc("deel_hr_workflows__archived_at") }}
+
+      - name: workflow_creation_started
+        description: |
+          {{ doc("deel_hr_workflows__workflow_creation_started") }}
+
+      - name: workflow_creation_completed
+        description: |
+          {{ doc("deel_hr_workflows__workflow_creation_completed") }}
+
+
+

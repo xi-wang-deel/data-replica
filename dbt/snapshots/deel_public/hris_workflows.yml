@@ -62,3 +62,9 @@ snapshots:
       - name: created_at
         description: |
           {{ doc("deel_public_hris_workflows__created_at") }}
+
+      - name: archived_at
+        description: |
+          {{ doc("deel_public_hris_workflows__archived_at") }}
+
+

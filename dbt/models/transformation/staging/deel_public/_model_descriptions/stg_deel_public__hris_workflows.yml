@@ -2,13 +2,12 @@ version: 2
 
 models:
   - name: stg_deel_public__hris_workflows
+    config:
+      group: deelhr_engage_onboarding
     description: |
-      Data Owner: Elijah Evans, Platform Team
-      Slack Channel ID: C053J8H89K2
-
       DEV Owner: Gadi Maizler, HRIS-Automation Team Lead
-
       This stg file is for the active data from our deel_public.hris_workflows data source in PostgreSQL.
+
 
     columns:
       - name: hris_workflow_id
@@ -61,3 +60,10 @@ models:
       - name: created_at
         description: |
           {{ doc("deel_public_hris_workflows__created_at") }}
+
+      - name: archived_at
+        description: |
+          {{ doc("deel_public_hris_workflows__archived_at") }}
+
+
+

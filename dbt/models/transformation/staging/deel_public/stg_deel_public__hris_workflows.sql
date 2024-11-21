@@ -32,7 +32,8 @@ with final as (
         last_triggered_at,
         next_trigger_at,
         modified_at,
-        created_at
+        created_at,
+        archived_at
 
         -- Semi-structured data
 
