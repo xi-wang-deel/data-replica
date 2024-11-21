@@ -45,6 +45,7 @@ view: dim_gp_countries {
 
   dimension: country_name {
     type: string
+    map_layer_name: countries
     sql: ${TABLE}.country_name ;;
     description: "Common name of country"
   }
@@ -71,19 +72,37 @@ view: dim_gp_countries {
   }
 
   dimension: is_payspace_activated {
-    type: string
-    sql: ${TABLE}.is_payspace_activated ;;
+    type: yesno
+    sql: ${TABLE}.is_payspace_actived ;;
     description: "Indicates whether Payspace engine activated in coutry or not"
   }
 
-  dimension: first_payspace_cycle_start_date {
-    type: string
+  dimension_group: first_payspace_cycle_start_date {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
     sql: ${TABLE}.first_payspace_cycle_start_date ;;
     description: "Date of the first payroll cycle with payspace integration"
   }
 
-  dimension: last_payspace_cycle_start_date {
-    type: string
+  dimension_group: last_payspace_cycle_start_date {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
     sql: ${TABLE}.last_payspace_cycle_start_date ;;
     description: "Date of the last payroll cycle with payspace integration"
   }
@@ -93,6 +112,19 @@ view: dim_gp_countries {
     hidden: yes
     sql: ${TABLE}.count_payspace_payroll_cycles ;;
     description: "Number of payroll cycles with payspace integration"
+  }
+
+  dimension: has_payspace_presence {
+    type: yesno
+    sql: ${TABLE}.has_payspace_presence ;;
+    description: "Number of payroll cycles with payspace integration"
+  }
+
+  dimension: payspace_integration_stage {
+    type: number
+    sql: case when ${TABLE}.is_payspace_actived = true then 2
+      when  ${TABLE}.has_payspace_presence = true then 1 else 0 end;;
+    description: "0 - no payspace in the country, 1 - payspace present in the country, 2 - there is at leadt one payroll cycle with payspace integration in the country"
   }
 
 #}
