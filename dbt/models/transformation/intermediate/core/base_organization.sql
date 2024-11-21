@@ -338,7 +338,8 @@ first_and_last_paid_invoice_per_org as (
         max(
             iff(ins.is_paid = true and ins.type in ('PAYMENT', 'EOR_DEPOSIT', 'GP_DEPOSIT_STATEMENT', 'SHIELD_DEPOSIT'), ins.paid_at, null)
         )::date as last_payment_date_including_deposits,
-        min(ins.first_due_date) as first_due_date
+        min(ins.first_due_date) as first_due_date,
+        max(iff(ins.status not in ('cancelled', 'skipped'), ins.created_at, null)) as first_real_invoice_created_at
     from {{ ref('base_invoices') }} as ins
         left join {{ ref('stg_deel_public__teams') }} as dt
             on ins.team_id = dt.team_id
@@ -743,6 +744,7 @@ final as (
         -- Timestamps
         ocp.churn_predicted_at,
         falpipo.first_due_date,
+        falpipo.first_real_invoice_created_at,
         org.max_eor_overdue_invoice_due_at,
         org.min_eor_overdue_invoice_due_at,
         org.insights_enabled_at,

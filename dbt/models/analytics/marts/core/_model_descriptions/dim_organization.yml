@@ -1029,3 +1029,7 @@ models:
       - name: deel_it_solutions_consultant_id
         description: |
           {{ doc("stg_salesforce_deel_accounts__deel_it_solutions_consultant_id") }}
+
+      - name: first_real_invoice_created_at
+        description: |
+          {{ doc("base_organization__first_real_invoice_created_at") }}

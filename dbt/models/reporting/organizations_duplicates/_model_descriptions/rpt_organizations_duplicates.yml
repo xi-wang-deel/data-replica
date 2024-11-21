@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: rpt_organizations_duplicates
+    config:
+      group: data_platform
+    description: |   
+      Model at the organization grain used to identify duplicates
+      See this doc for more details: https://docs.google.com/document/d/1I86SV8UgphErLx_JEeYg_Ypb4tYxJZA4AqeXcqpoEsQ/
+
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: most_frequent_email_domain
+        description: |
+          {{ doc("rpt_organizations_duplicates__most_frequent_email_domain") }}
+
+      - name: has_duplicates
+        description: |
+          {{ doc("rpt_organizations_duplicates__has_duplicates") }}
+
+      - name: is_dead_organization
+        description: |
+          {{ doc("rpt_organizations_duplicates__is_dead_organization") }}

@@ -569,6 +569,7 @@ final as (
         oo.deel_hr_onboarding_completed_at,
         base_organization.deel_hr_access_status_changed_at,
         base_organization.first_due_date,
+        base_organization.first_real_invoice_created_at,
         base_organization.max_eor_overdue_invoice_due_at,
         base_organization.min_eor_overdue_invoice_due_at,
         base_organization.ea_redlining_enabled_date,

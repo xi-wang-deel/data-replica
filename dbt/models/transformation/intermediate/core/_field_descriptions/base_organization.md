@@ -398,3 +398,7 @@ boolean for does the organization have a BGC account
 Shows the type of approval policy the organization has for the line item approval. Can be custom, default or null.
 {% enddocs %}
 
+{% docs base_organization__first_real_invoice_created_at %}
+Creation timestamp of the first invoice which is neither `cancelled` nor `skipped`. Used to determine if the 
+organization ever had an economic activity
+{% enddocs %}
