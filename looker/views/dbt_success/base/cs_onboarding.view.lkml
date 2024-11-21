@@ -290,6 +290,20 @@
     description: "Creation date of the success plan"
   }
 
+  dimension_group: active {
+    group_label: "Success Plan Dates"
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.active_date ;;
+    description: "Date when the success plan becomes active (from 'not started' to 'in progress')"
+  }
+
   dimension: cancelled_date {
     group_label: "Success Plan Dates"
     type: date
