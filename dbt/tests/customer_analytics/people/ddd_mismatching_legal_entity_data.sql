@@ -22,9 +22,9 @@ raw as (
     left join {{ ref('bad_entities_data') }} as be
         on le.id = be.entity_id
     left join {{ source('deel_public', 'organizations') }} as orgs
-        on le.organizationid::varchar = orgs.id::varchar
+        on le.organizationid = orgs.id
     inner join ddd_orgs
-        on orgs.public_id::varchar = ddd_orgs.organization_id::varchar
+        on orgs.public_id = ddd_orgs.organization_id
     where
         le._fivetran_deleted = false
         and le.deletedat is null
