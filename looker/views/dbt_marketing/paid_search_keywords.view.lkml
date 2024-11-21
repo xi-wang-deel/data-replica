@@ -7,7 +7,7 @@ view: paid_search_keywords {
   dimension_group: traffic {
     type: time
     group_label: "Date: Traffic"
-    timeframes: [raw,date,week,month,quarter,year]
+    timeframes: [raw, date, day_of_week, week, month, quarter, year]
     convert_tz: no
     datatype: date
     sql: ${TABLE}."TRAFFIC_DATE" ;;
@@ -59,6 +59,12 @@ view: paid_search_keywords {
     group_label: "Keyword | UTM Params"
     type: string
     sql: ${TABLE}."KEYWORD" ;;
+  }
+
+  dimension: funnel_stage {
+    hidden: yes
+    type: string
+    sql: ${marketing_campaigns.funnel_stage} ;;
   }
 
   dimension: business_unit {
@@ -159,6 +165,16 @@ view: paid_search_keywords {
     value_format_name: usd_0
   }
 
+  measure: conversion_cost {
+    group_label: "Platform Metrics"
+    description: "Total cost [$]"
+    label: "$ Cost: Conversion"
+    type: sum
+    sql: ${TABLE}."COST" ;;
+    value_format_name: usd_0
+    filters: [funnel_stage: "conversion"]
+  }
+
   measure: ctr {
     group_label: "Ratios"
     description: "Clicks / Impressions"
@@ -240,6 +256,17 @@ view: paid_search_keywords {
     value_format_name: decimal_1
   }
 
+  measure: num_sales_qualified_conversion {
+    group_label: "Conversions"
+    label: "# SQO: Conversion Stage"
+    description: "Count of Sales Qualified Opportunities"
+    hidden: yes
+    type: sum
+    sql: ${TABLE}."NUM_SALES_QUALIFIED" ;;
+    value_format_name: decimal_1
+    filters: [funnel_stage: "conversion"]
+  }
+
   measure: num_closed_won {
     group_label: "Conversions"
     label: "# Closed Won"
@@ -306,6 +333,14 @@ view: paid_search_keywords {
     value_format_name: usd_0
   }
 
+  measure: conversion_cost_per_sqo {
+    group_label: "Cost per Metric"
+    label: "$ Cost per SQO: Conversion"
+    type:  number
+    sql: ${conversion_cost} / nullif(${num_sales_qualified},0) ;;
+    value_format_name: usd_0
+  }
+
   measure: cost_per_closed_won {
     group_label: "Cost per Metric"
     label: "$ Cost per Closed Won"
@@ -323,7 +358,7 @@ view: paid_search_keywords {
   }
 
   measure: estimated_sqo_arr_forecast {
-    group_label: "Revenues"
+    group_label: "Revenue Metrics"
     label: "$ Est. ARR Forecast"
     description: "An estimate for Closed Won ARR Forecast, based on historic values for conversion from SQO to Closed Won"
     type: sum
@@ -335,15 +370,24 @@ view: paid_search_keywords {
   measure: roi {
     group_label: "Efficiency"
     label: "% ROI"
-    description: "Est. ARR Forecast [$] / Total Marketing Cost [$]"
+    description: "Est. ARR Forecast [$] / Total Cost [$]"
     type:  number
     sql:  ${estimated_sqo_arr_forecast} / nullif(${cost},0);;
     value_format_name: percent_0
   }
 
+  measure: roi_conversion {
+    group_label: "Efficiency"
+    label: "% ROI: Conversion"
+    description: "Est. ARR Forecast [$] / Conversion Cost [$]"
+    type:  number
+    sql:  ${estimated_sqo_arr_forecast} / nullif(${conversion_cost},0);;
+    value_format_name: percent_0
+  }
+
 ## Revenue per Metric
   measure: est_arr_per_sqo {
-    group_label: "Revenue per Metrics"
+    group_label: "Revenue Metrics"
     label: "$ Est. ARR per SQO"
     type:  number
     sql: ${estimated_sqo_arr_forecast} / NULLIF(${num_sales_qualified},0) ;;
@@ -368,6 +412,14 @@ view: paid_search_keywords {
     sql: 1.0 * ${num_sales_qualified} / nullif(${num_demos}, 0) ;;
     value_format_name: percent_1
 }
+
+  measure: srl_to_sqo {
+    label: "% SRL to SQO"
+    group_label: "Ratios"
+    type: number
+    sql: 1.0 * ${num_sales_qualified} / nullif(${num_sales_ready}, 0) ;;
+    value_format_name: percent_1
+  }
 
   measure: demo_occurred_to_closed_won {
     label: "% Demo to Closed Won"
