@@ -24,7 +24,7 @@ time_offs as (
         time_offs.updated_at::date as time_off_date
     from {{ ref('deel_time_off__time_offs_snapshot') }} as time_offs
         inner join {{ ref('stg_deel_time_off__profiles') }} as profile
-            on time_offs.requester_profile_id = profile.time_off_profile_id
+            on time_offs.recipient_profile_id = profile.time_off_profile_id
         inner join {{ ref('stg_deel_public__hris_profiles') }} as hris_profile
             on profile.hris_profile_id = hris_profile.hris_profile_oid
         inner join {{ ref('int_contracts') }} as contracts
