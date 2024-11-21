@@ -1740,7 +1740,7 @@ explore: fact_us_tax_registrations {
   join: dim_legal_entity {
     view_label: "Legal Entities"
     type: left_outer
-    relationship: one_to_one
+    relationship: many_to_one
     sql_on: ${fact_us_tax_registrations.legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
   }
 
@@ -1750,6 +1750,14 @@ explore: fact_us_tax_registrations {
     relationship: many_to_one
     sql_on: ${dim_legal_entity.organization_id} = ${dim_organization.organization_id} ;;
   }
+
+  join: dim_gp_entities {
+    view_label: "GP Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_us_tax_registrations.legal_entity_id} = ${dim_gp_entities.payroll_legal_entity_id} ;;
+  }
+
 
 }
 

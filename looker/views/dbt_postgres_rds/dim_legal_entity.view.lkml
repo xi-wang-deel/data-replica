@@ -409,6 +409,12 @@ view: dim_legal_entity {
     sql: ${TABLE}."SEQUENCE_NUMBER_OF_ENTITY_PER_ORG" ;;
   }
 
+  dimension: payroll_type {
+    type: string
+    sql: ${TABLE}.payroll_type ;;
+    description: "The payroll type based on the payroll settings for entities. Values can be PAYROLL_CONNECT, US_PAYROLL, GP, EOR, PEO and NOT_AVAILABLE for entities without payroll settings created"
+  }
+
   ##### MEASURES #####
 
   measure: count_entities {
