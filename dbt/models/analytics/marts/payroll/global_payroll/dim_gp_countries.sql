@@ -28,6 +28,12 @@ payspace_country_activation as (
     group by all
 ),
 
+payspace_presence_coutries as (
+    select distinct country
+    from {{ ref('fact_payspace_entity_metrics') }}
+    where is_managed_payspace = true
+),
+
 final as (
     select
         d.alpha_2,
@@ -37,13 +43,16 @@ final as (
         payspace.country_code is not null as is_payspace_actived,
         payspace.first_payspace_cycle_start_date,
         payspace.last_payspace_cycle_start_date,
-        payspace.count_payspace_payroll_cycles
+        payspace.count_payspace_payroll_cycles,
+        pp.country is not null as has_payspace_presence
     from
         {{ ref('dim_country') }} as d
         left join gp_country_activation as rules
             on d.alpha_2 = rules.country_code
         left join payspace_country_activation as payspace
             on d.alpha_2 = payspace.country_code
+        left join payspace_presence_coutries pp
+            on pp.country = d.name
 )
 
 select *

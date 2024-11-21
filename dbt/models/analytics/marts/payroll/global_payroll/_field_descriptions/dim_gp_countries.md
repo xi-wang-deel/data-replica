@@ -31,3 +31,7 @@ Start date of the last cycle with payspace payroll engine
 {% docs dim_gp_countries__count_payspace_payroll_cycles %}
 Number of payroll cycles in the country with payspace payroll engine
 {% enddocs %}
+
+{% docs dim_gp_countries__has_payspace_presence %}
+Payspace has operation in the country, even if it's not integrated with deel platform
+{% enddocs %}

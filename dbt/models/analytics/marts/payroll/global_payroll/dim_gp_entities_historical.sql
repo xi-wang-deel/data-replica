@@ -268,6 +268,9 @@ final as (
         entity_prm.list_emails as entity_prm,
         entity_pim.list_emails as entity_pim,
         country_cfms.country_cfm,
+        settings.deactivation_reason,
+        settings.deactivation_subreason,
+        settings.deactivation_reason_additional_details,
 
         -- Booleans
         gp_pricing.legal_entity_id is not null as has_pricing_set,

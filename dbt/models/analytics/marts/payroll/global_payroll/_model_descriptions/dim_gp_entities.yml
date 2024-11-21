@@ -140,3 +140,15 @@ models:
       - name: country_cfm
         description: |
           {{ doc("dim_gp_entities_historical__country_cfm") }}
+
+      - name: deactivation_reason
+        description: |
+          {{ doc("dim_gp_entities_historical__deactivation_reason") }}
+
+      - name: deactivation_subreason
+        description: |
+          {{ doc("dim_gp_entities_historical__deactivation_subreason") }}
+
+      - name: deactivation_reason_additional_details
+        description: |
+          {{ doc("dim_gp_entities_historical__deactivation_reason_additional_details") }}

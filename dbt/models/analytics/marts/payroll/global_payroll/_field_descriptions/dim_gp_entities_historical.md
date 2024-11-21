@@ -11,3 +11,15 @@ List of assigned PIMs at entity level
 {% docs dim_gp_entities_historical__country_cfm %}
 List of assigned CFMs at entity's country level
 {% enddocs %}
+
+{% docs dim_gp_entities_historical__deactivation_reason %}
+Reason why entity has been deactivated
+{% enddocs %}
+
+{% docs dim_gp_entities_historical__deactivation_subreason %}
+Subreason why entity has been deactivated
+{% enddocs %}
+
+{% docs dim_gp_entities_historical__deactivation_reason_additional_details %}
+Custom additional details of entity deactivation
+{% enddocs %}

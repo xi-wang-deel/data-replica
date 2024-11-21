@@ -42,3 +42,7 @@ models:
       - name: count_payspace_payroll_cycles
         description: |
           {{ doc("dim_gp_countries__count_payspace_payroll_cycles") }}
+
+      - name: has_payspace_presence
+        description: |
+          {{ doc("dim_gp_countries__has_payspace_presence") }}
