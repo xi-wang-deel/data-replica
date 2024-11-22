@@ -209,3 +209,19 @@ This is a rolling sum that tracks whether the number of distinct parent-child re
 {% docs int_organization_deelhr_daily__has_org_structure_or_worker_relations_adopted %}
 This column tracks whether an organization has adopted either Org Structures or Worker Relations, or both
 {% enddocs %}
+
+{% docs count_demographic_fields_enabled_to_date %}
+The count of demographic fields enabled till the date
+{% enddocs %}
+
+{% docs count_demographic_fields_disabled_to_date %}
+The count of demographic fields disabled till the date
+{% enddocs %}
+
+{% docs count_demographic_fields_filled_on_date %}
+The count of demographic fields filled on the date
+{% enddocs %}
+
+{% docs count_demographic_fields_filled_to_date %}
+The count of demographic fields filled till the date
+{% enddocs %}

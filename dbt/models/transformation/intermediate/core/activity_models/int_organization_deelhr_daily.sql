@@ -479,6 +479,17 @@ custom_role_assignments as (
     group by organization_id, created_at::date
 ),
 
+hris_demographic_fields as (
+    select
+        organization_id,
+        date,
+        count_demographic_fields_enabled_to_date,
+        count_demographic_fields_disabled_to_date,
+        count_demographic_fields_filled_on_date,
+        count_demographic_fields_filled_to_date
+    from {{ ref('int_deel_hr__hris_organization_demographics_daily') }}
+),
+
 organizations as ( -- import organization ids
     select
         organization_id,
@@ -656,7 +667,13 @@ aggregated_results as (
             partition by cross_join.organization_id
             order by cross_join.date
             rows between 28 preceding and current row
-        ) as sum_features_used_28d
+        ) as sum_features_used_28d,
+
+        --demographic fields 
+        demo.count_demographic_fields_enabled_to_date,
+        demo.count_demographic_fields_disabled_to_date,
+        demo.count_demographic_fields_filled_on_date,
+        demo.count_demographic_fields_filled_to_date
 
     from cross_join
         left join custom_fields_agg
@@ -754,6 +771,10 @@ aggregated_results as (
             on
                 cross_join.organization_id = worker_relationships.organization_id
                 and cross_join.date = worker_relationships.created_date
+        left join hris_demographic_fields as demo
+            on
+                cross_join.organization_id = demo.organization_id
+                and cross_join.date = demo.date
 
         --noqa: disable=LT02
         {% for product in products %}
@@ -822,6 +843,11 @@ final as (
         has_org_structure_or_worker_relations_adopted,
         count_relationships_assigned,
         count_teams_created,
+
+        count_demographic_fields_enabled_to_date,
+        count_demographic_fields_disabled_to_date,
+        count_demographic_fields_filled_on_date,
+        count_demographic_fields_filled_to_date,
 
         -- habit moments
         conditional_true_event(

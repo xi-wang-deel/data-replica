@@ -25,3 +25,19 @@ models:
           - dbt_utils.accepted_range:
               min_value: 0
               max_value: 10
+
+      - name: count_demographic_fields_enabled_to_date
+        description: |
+          {{ doc('count_demographic_fields_enabled_to_date') }}
+
+      - name: count_demographic_fields_disabled_to_date
+        description: |
+          {{ doc('count_demographic_fields_disabled_to_date') }}
+
+      - name: count_demographic_fields_filled_on_date
+        description: |
+          {{ doc('count_demographic_fields_filled_on_date') }}
+
+      - name: count_demographic_fields_filled_to_date
+        description: |
+          {{ doc('count_demographic_fields_filled_to_date') }}

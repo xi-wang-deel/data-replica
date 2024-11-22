@@ -213,3 +213,19 @@ models:
       - name: has_org_structure_or_worker_relations_adopted
         description: |
           {{ doc('int_organization_deelhr_daily__has_org_structure_or_worker_relations_adopted') }}
+
+      - name: count_demographic_fields_enabled_to_date
+        description: |
+          {{ doc('count_demographic_fields_enabled_to_date') }}
+
+      - name: count_demographic_fields_disabled_to_date
+        description: |
+          {{ doc('count_demographic_fields_disabled_to_date') }}
+
+      - name: count_demographic_fields_filled_on_date
+        description: |
+          {{ doc('count_demographic_fields_filled_on_date') }}
+
+      - name: count_demographic_fields_filled_to_date
+        description: |
+          {{ doc('count_demographic_fields_filled_to_date') }}

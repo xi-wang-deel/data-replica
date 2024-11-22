@@ -61,6 +61,10 @@ with final as (
         has_aha_moment_on_date,
         has_habit_moment_on_date,
         has_retained_custom_report_last_30d,
+        count_demographic_fields_enabled_to_date,
+        count_demographic_fields_disabled_to_date,
+        count_demographic_fields_filled_on_date,
+        count_demographic_fields_filled_to_date,
 
         daily_sum_features_used
 
