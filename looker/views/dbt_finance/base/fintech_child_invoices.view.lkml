@@ -324,6 +324,73 @@ invoice status:
     description: "Total (USD) from invoice hourly report, all types not categorized          "
   }
 
+  dimension: peo_amount_lc {
+    type: number
+    group_label: " LC"
+    value_format_name: usd
+    sql: ${TABLE}.peo_amount_lc ;;
+    description: "Invoice amount (LC) when invoice.type = 'PEO'"
+  }
+
+  dimension: peo_amount_usd {
+    type: number
+    group_label: " USD"
+    value_format_name: usd
+    sql: ${TABLE}.peo_amount_usd ;;
+    description: "Invoice amount (USD) when invoice.type = 'PEO'"
+  }
+
+  dimension: prepaid_funding_amount_lc {
+    type: number
+    group_label: " Local Currency"
+    value_format_name: decimal_2
+    sql: ${TABLE}.prepaid_funding_amount_lc ;;
+    description: "Invoice amount (LC) when invoice.type = 'PREPAID_BILLING_FUNDING_STATEMENT'"
+  }
+
+  dimension: prepaid_funding_amount_usd {
+    type: number
+    group_label: " USD"
+    value_format_name: usd
+    sql: ${TABLE}.prepaid_funding_amount_usd ;;
+    description: "Invoice amount (USD) when invoice.type = 'PREPAID_BILLING_FUNDING_STATEMENT'                    "
+  }
+
+  dimension: refunded_revenue_lc {
+    type: number
+    group_label: " Local Currency"
+    value_format_name: decimal_2
+    sql: ${TABLE}.refunded_revenue_lc ;;
+    description: "The invoice amount when status = 'refunded' and contract_id < 0
+    Negative contracts are revenue only contracts"
+  }
+
+  dimension: refunded_revenue_usd {
+    type: number
+    group_label: " USD"
+    value_format_name: usd
+    sql: ${TABLE}.refunded_revenue_usd ;;
+    description: "The invoice amount_usd when status = 'refunded' and contract_id < 0
+    Negative contracts are revenue only contracts"
+  }
+
+  dimension: outstanding_balance_lc {
+    type: number
+    group_label: " Local Currency"
+    value_format_name: decimal_2
+    sql: ${TABLE}.outstanding_balance_lc ;;
+    description: "Invoice amount (LC) when invoice.contract_id = -217"
+  }
+
+  dimension: outstanding_balance_usd {
+    type: number
+    group_label: " USD"
+    value_format_name: usd
+    sql: ${TABLE}.outstanding_balance_usd ;;
+    description: "Invoice amount (USD) when invoice.contract_id = -217  "
+  }
+
+
   dimension: deel_shield_fee_lc {
     type: number
     group_label: " Local Currency"
@@ -338,6 +405,22 @@ invoice status:
     value_format_name: usd
     sql: ${TABLE}.deel_shield_fee_usd ;;
     description: "Deel shield fee, Revenue stream id ('5') realized by deel, in USD          "
+  }
+
+  dimension: late_payment_fee_lc {
+    type: number
+    group_label: " Local Currency"
+    value_format_name: decimal_2
+    sql: ${TABLE}.late_payment_fee_lc ;;
+    description: "Revenue stream id ('17') realized by deel, in LC"
+  }
+
+  dimension: late_payment_fee_usd {
+    type: number
+    group_label: " USD"
+    value_format_name: usd
+    sql: ${TABLE}.late_payment_fee_usd ;;
+    description: "Revenue stream id ('17') realized by deel, in USD  "
   }
 
   dimension: contractor_saas_fees_revenue_lc {
@@ -440,7 +523,7 @@ invoice status:
     type: number
       group_label: " Local Currency"
     value_format_name: decimal_2
-    sql: ${TABLE}.amount_diff_lc ;;
+    sql: ${TABLE}.other_diff_lc ;;
     description: "Difference between revenue amount (lc) and invoice amount. If invoice has hourly report fees, the difference will be calculated using the hourly report amount"
   }
 
@@ -448,7 +531,7 @@ invoice status:
     type: number
     group_label: " USD"
     value_format_name: usd
-    sql: ${TABLE}.amount_diff_usd ;;
+    sql: ${TABLE}.other_diff_usd ;;
     description: "Difference between revenue amount (USD) and invoice amount. If invoice has hourly report fees, the difference will be calculated using the hourly report amount          "
   }
 

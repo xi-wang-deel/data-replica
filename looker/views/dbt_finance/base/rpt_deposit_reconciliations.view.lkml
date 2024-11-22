@@ -42,6 +42,17 @@ view: rpt_deposit_reconciliations {
     }
   }
 
+  dimension: ns_invoice_id {
+    type: string
+    group_label: " IDs"
+    sql: ${TABLE}.ns_invoice_id ;;
+    description: "Id of the invoice"
+    link: {
+      label: "View Invoice in Admin"
+      url: "https://admin.deel.network/invoices/single/{{ value | round }}"
+    }
+  }
+
   dimension: ns_journal_entry_id {
     type: string
     group_label: " IDs"
@@ -104,6 +115,12 @@ view: rpt_deposit_reconciliations {
     type: string
     sql: ${TABLE}.ns_currency ;;
     description: "Currency from NetSuite transaction lines"
+  }
+
+  dimension: create_by_email {
+    type: string
+    sql: ${TABLE}.create_by_email ;;
+    description: "NS employee email that created the transaction"
   }
 
   dimension: lc_amount {

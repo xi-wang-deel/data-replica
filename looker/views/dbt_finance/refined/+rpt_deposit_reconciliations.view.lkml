@@ -47,11 +47,14 @@ view: +rpt_deposit_reconciliations {
   set: detail {
     fields: [
         invoice_id,
+        ns_invoice_id,
         ns_journal_entry_id,
         contract_id,
         ns_account_number,
         source,
         type,
+        transaction_type,
+        create_by_email,
         transaction_type,
         deposit_currency,
         ns_currency,
@@ -139,6 +142,7 @@ view: +rpt_deposit_reconciliations {
 
   measure: total_diff_lc {
     type: sum
+    group_label: " Diff"
     sql: ${diff_lc} ;;
     value_format_name: decimal_0
     description: "Total difference between deposit lc_amount and ns_lc_amount"
@@ -147,7 +151,17 @@ view: +rpt_deposit_reconciliations {
 
   measure: total_diff_usd {
     type: sum
+    group_label: " Diff"
     sql: ${diff_usd} ;;
+    value_format_name: usd_0
+    description: "Total difference between deposit usd_amount and ns_usd_amount"
+    drill_fields: [detail*]
+  }
+
+  measure: total_abs_diff_usd {
+    type: sum
+    group_label: " Diff"
+    sql: abs(${diff_usd}) ;;
     value_format_name: usd_0
     description: "Total difference between deposit usd_amount and ns_usd_amount"
     drill_fields: [detail*]
