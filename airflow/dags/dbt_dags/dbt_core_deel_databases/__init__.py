@@ -129,6 +129,8 @@ def dbt_deel_core_databases():
         sql=Variable.get("delete_dups_query"),
         database=os.getenv("SNOWFLAKE_TRANSFORMATION_DB"),
         execution_timeout=datetime.timedelta(minutes=60),
+        warehouse="TRANSFORMING",
+        role="TRANSFORMER",
         schema="public",
     )
 

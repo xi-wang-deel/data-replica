@@ -82,7 +82,9 @@ def snowflake_connection(
         # pk_path = Secrets.get_secret("SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH")
         key_content = Secrets.get_secret("SNOWFLAKE_DBT_USER_PRIVATE_KEY")
         passphrase = Secrets.get_secret("SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE")
-        pk = get_private_key(key_path="", passphrase=passphrase, key_content=key_content)
+        pk = get_private_key(
+            key_path="", passphrase=passphrase, key_content=key_content
+        )
 
         config = {
             "user": Secrets.get_secret("SNOWFLAKE_DBT_USER"),
@@ -244,7 +246,6 @@ def check_snapshot_duplicates() -> object:
     # to avoid SF connector to pollute the log unnecessary info
     log.info("Checking for snapshot duplicates")
     manifest = get_snapshot_tables_from_manifest()
-    con = snowflake_connection()
     dup_query = """
         select 1
         from {db}.{schema}.{table}
@@ -264,13 +265,13 @@ def check_snapshot_duplicates() -> object:
         pk = info["unique_key"].strip()
         cnt += 1
         try:
-            results = (
-                con.cursor()
-                .execute(
-                    dup_query.format(db=target_db, schema=schema, table=table, pk=pk)
-                )
-                .fetchall()
+            results = execute_query(
+                dup_query.format(db=target_db, schema=schema, table=table, pk=pk),
+                returns_results=True,
+                warehouse="TRANSFORMING",
+                role="TRANSFORMER",
             )
+
             if results:
                 sql = delete_sql(target_db, schema, table, pk)
                 delete_dups.append(sql)
@@ -279,7 +280,6 @@ def check_snapshot_duplicates() -> object:
             log.error("ERROR!!")
             log.error(e.msg)
             continue
-    con.close()
 
     log.info(f"Processed {str(cnt)} Snapshot tables.")
     if delete_dups:
