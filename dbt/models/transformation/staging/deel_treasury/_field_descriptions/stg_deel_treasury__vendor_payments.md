@@ -96,6 +96,10 @@ The timestamp when the row was created
 The timestamp when the row was updated.
 {% enddocs %}
 
+{% docs stg_deel_treasury__vendor_payments__first_failed_at %}
+The timestamp when the payment failed for the first time.
+{% enddocs %}
+
 {% docs stg_deel_treasury__vendor_payments___fivetran_synced %}
 The UTC timestamp when Fivetran last successfully synced the row.
 {% enddocs %}

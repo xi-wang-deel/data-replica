@@ -107,6 +107,10 @@ models:
       - name: updated_at
         description: |
           {{ doc("stg_deel_treasury__vendor_payments__updated_at") }}
+      
+      - name: first_failed_at
+        description: |
+          {{ doc("stg_deel_treasury__vendor_payments__first_failed_at") }}
 
       - name: _fivetran_synced
         description: |

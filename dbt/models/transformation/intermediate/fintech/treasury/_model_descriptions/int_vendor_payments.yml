@@ -156,6 +156,10 @@ models:
         description: |
           {{ doc("int_vendor_payments__updated_at") }}
 
+      - name: first_failed_at
+        description: |
+          {{ doc("int_vendor_payments__first_failed_at") }}
+
       - name: _fivetran_synced
         description: |
           {{ doc("int_vendor_payments___fivetran_synced") }}

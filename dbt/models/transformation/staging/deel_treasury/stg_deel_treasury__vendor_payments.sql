@@ -40,6 +40,7 @@ with final as (
         -- Timestamps
         created_at,
         updated_at,
+        first_failed_at,
         _fivetran_synced
         -- Semi-structured data
 

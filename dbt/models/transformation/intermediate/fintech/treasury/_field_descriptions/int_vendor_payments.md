@@ -144,6 +144,10 @@ The timestamp when the row was updated
 The UTC timestamp when Fivetran last successfully synced the row.
 {% enddocs %}
 
+{% docs int_vendor_payments__first_failed_at %}
+The timestamp when the payment failed for the first time.
+{% enddocs %}
+
 {% docs int_vendor_payments__unique_key %}
 surrogate key for vendor_payment_id , bill_id and credit_id
 {% enddocs %}

@@ -52,6 +52,7 @@ with final as (
         -- Timestamps
         p.created_at,
         p.updated_at,
+        p.first_failed_at,
         p._fivetran_synced
         -- Semi-structured data
     from {{ ref('stg_deel_treasury__vendor_payments') }} as p
