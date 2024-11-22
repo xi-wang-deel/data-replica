@@ -348,4 +348,40 @@ view: acquisition_marketing_performance_product_daily {
     value_format_name: usd_0
   }
 
+  measure: prospects {
+    type: sum
+    group_label: "Conversions"
+    label: "# Prospects"
+    sql: ${TABLE}.prospects ;;
+    description: "Total number of prospects."
+    value_format_name: decimal_0
+  }
+
+  measure: prospects_sales_working {
+    type: sum
+    group_label: "Conversions"
+    label: "# Prospects Sales Working"
+    sql: ${TABLE}.prospects_sales_working ;;
+    description: "The number of prospects stamped with sales working date."
+    value_format_name: decimal_0
+  }
+
+  measure: prospects_demo_occurred {
+    type: sum
+    group_label: "Conversions"
+    label: "# Prospects Demo Occured"
+    sql: ${TABLE}.prospects_demo_occurred ;;
+    description: "The number of prospects stamped with first demo date."
+    value_format_name: decimal_0
+  }
+
+  measure: prospects_sales_ready {
+    type: sum
+    group_label: "Conversions"
+    label: "# Prospects Sales Ready"
+    sql: ${TABLE}.prospects_sales_ready ;;
+    description: "The number of prospects stamped with sales ready date."
+    value_format_name: decimal_0
+  }
+
 }

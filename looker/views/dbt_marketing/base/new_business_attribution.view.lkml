@@ -32,7 +32,6 @@ view: new_business_attribution {
         {% endif %} ;;
   }
 
-
   dimension: touchpoint_id {
     type: string
     group_label: "IDs"
@@ -179,27 +178,11 @@ view: new_business_attribution {
     description: "Segment of the Opportunity Owner on Salesforce"
   }
 
-  dimension: account_multiplier {
-    type: number
-    hidden: yes
-    sql: ${TABLE}.account_multiplier ;;
-    description: "% of accounts attributed to the touchpoint in question, according to an even touch attribution model (i.e. all an account's
-    touchpoints will get the same share, so 1 / # touchpoints)"
-  }
-
   dimension: opportunity_multiplier {
     type: number
     sql: ${TABLE}.opportunity_multiplier ;;
     description: "% of opportunities attributed to the touchpoint in question, according to an even touch attribution model (i.e. all an opps'
     touchpoints will get the same share, so 1 / # touchpoints)"
-  }
-
-  dimension: product_account_multiplier {
-    hidden: yes
-    type: number
-    sql: ${TABLE}.product_account_multiplier ;;
-    description: "1 / number of product line items for new business opportunities under the account in question, used to be able to sum
-    non-additive Conversions in our account level attribution models"
   }
 
   dimension: product_opportunity_multiplier {
@@ -235,7 +218,7 @@ view: new_business_attribution {
       year
     ]
     sql: ${TABLE}.sales_qualified_date ;;
-    description: "Timestamp when the account's first New Business opportunity becomes sales qualified"
+    description: "Timestamp when the opportunity becomes sales qualified"
   }
 
 dimension: d_touched_date {
@@ -266,15 +249,6 @@ dimension: d_touched_date {
 ##################
 #----MEASURES----#
 ##################
-
-  measure: accounts_marketing_qualified {
-    hidden: yes
-    type: sum
-    group_label: "Conversions"
-    sql: ${TABLE}.accounts_marketing_qualified * ${account_multiplier} * ${product_multiplier} ;;
-    description: "The number of accounts with at least one marketing qualified contact"
-    value_format_name: decimal_0
-  }
 
   measure: opportunities_sales_qualified {
     type: sum
@@ -327,51 +301,6 @@ dimension: d_touched_date {
     label: "# Opportunities Closed Won - Marketing Influenced"
     sql: ${TABLE}.closed_won * ${TABLE}.marketing_influenced * ${opportunity_multiplier} * ${product_multiplier} ;;
     description: "The number of new logo opportunities qualified through marketing influence and stamped with sales qualified date."
-    value_format_name: decimal_0
-  }
-
-  measure: accounts_demo_occurred {
-    hidden: yes
-    type: sum
-    group_label: "Conversions"
-    sql: ${TABLE}.accounts_demo_occurred * ${account_multiplier} * ${product_multiplier} ;;
-    description: "The number of accounts with at least one demo occurred contact    "
-    value_format_name: decimal_0
-  }
-
-  measure: accounts_sales_ready {
-    hidden: yes
-    type: sum
-    group_label: "Conversions"
-    sql: ${TABLE}.accounts_sales_ready * ${account_multiplier} * ${product_multiplier} ;;
-    description: "The number of accounts with at least one sales ready contact    "
-    value_format_name: decimal_0
-  }
-
-  measure: accounts_sales_working {
-    hidden: yes
-    type: sum
-    group_label: "Conversions"
-    sql: ${TABLE}.accounts_sales_working * ${account_multiplier} * ${product_multiplier} ;;
-    description: "The number of accounts with at least one sales working contact  "
-    value_format_name: decimal_0
-  }
-
-  measure: accounts_sales_qualified {
-    hidden: yes
-    type: sum
-    group_label: "Conversions"
-    sql: ${TABLE}.accounts_sales_qualified * ${account_multiplier} * ${product_multiplier} ;;
-    description: "1 if the opportunity has become sales qualified, 0 if not"
-    value_format_name: decimal_0
-  }
-
-  measure: accounts_closed_won {
-    hidden: yes
-    type: sum
-    group_label: "Conversions"
-    sql: ${TABLE}.accounts_closed_won * ${account_multiplier} * ${product_multiplier} ;;
-    description: "1 if the opportunity was closed won, 0 if lost or still open"
     value_format_name: decimal_0
   }
 
