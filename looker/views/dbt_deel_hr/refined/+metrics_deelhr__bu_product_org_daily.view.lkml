@@ -24,6 +24,22 @@ dimension: number_of_features_used {
           ) ;;
 }
 
+dimension: has_any_demographic_fields_enabled {
+  type: yesno
+  sql: ${count_demographic_fields_enabled_to_date}>0 ;;
+  description: "If the org enabled any demographic field"
+}
+dimension: has_any_demographic_fields_disabled {
+  type: yesno
+  sql: ${count_demographic_fields_disabled_to_date}>0 ;;
+  description: "If the org manually disabled any demographic field"
+}
+dimension: has_disabled_all_demographic_fields {
+  type: yesno
+  sql: ${count_demographic_fields_enabled_to_date}=${count_demographic_fields_disabled_to_date} ;;
+  description: "If the org manually disabled all the demographic field it had enabled"
+}
+
 measure: sum_direct_employees_onboarded {
   group_label: "Deel HR Measures"
   description: "The sum of the onboarded workers per date"
@@ -242,4 +258,22 @@ measure: count_organizations_feature_active_on_date {
   type: count_distinct
   sql: ${organization_id} ;;
 }
+
+  measure: count_organizations_with_demographic_fields_enabled {
+    group_label: "Deel HR Measures"
+    description: "Count of Organizations which had enabled any demographic field"
+    type: count_distinct
+    sql: ${organization_id} ;;
+    filters: [has_any_demographic_fields_enabled: "Yes"]
+  }
+
+  measure: count_organizations_with_demographic_fields_disabled {
+    group_label: "Deel HR Measures"
+    description: "Count of Organizations which had manually disabled any demographic field"
+    type: count_distinct
+    sql: ${organization_id} ;;
+    filters: [has_any_demographic_fields_disabled: "Yes"]
+  }
+
+
 }

@@ -283,6 +283,27 @@ view: metrics_deelhr__bu_product_org_daily {
     description: "Boolean for are the majority of the orgs workers assigned a relationship"
   }
 
+  dimension: count_demographic_fields_enabled_to_date {
+    type: number
+    sql: ${TABLE}.count_demographic_fields_enabled_to_date ;;
+    description: "How many different demographic fields has the org enabled up to date"
+  }
+  dimension: count_demographic_fields_disabled_to_date {
+    type: number
+    sql: ${TABLE}.count_demographic_fields_disabled_to_date ;;
+    description: "How many different demographic fields has the org manually disabled up to date"
+  }
+  dimension: count_demographic_fields_filled_on_date {
+    type: number
+    sql: ${TABLE}.count_demographic_fields_filled_on_date ;;
+    description: "How many different demographic fields has the org enabled on said date"
+  }
+  dimension: count_demographic_fields_filled_to_date {
+    type: number
+    sql: ${TABLE}.count_demographic_fields_filled_to_date ;;
+    description: "How many different demographic fields has the org manually disabled on said date"
+  }
+
 #}
 
 ##################

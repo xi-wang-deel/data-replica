@@ -349,6 +349,61 @@ explore: dim_hris_profiles {
 }
 
 
+
+
+
+
+explore: deel_hr {
+  from: dim_organization
+  view_label: "Organizations"
+
+  join: dim_hris_profiles {
+    view_label: "Dim HRIS Profiles"
+    from: dim_hris_profiles
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_hris_profiles.organization_id} = ${deel_hr.organization_id} ;;
+  }
+
+  join: dim_country {
+    view_label: "Profile Country"
+    relationship: many_to_one
+    sql_on: ${dim_hris_profiles.country} = ${dim_country.alpha_2} ;;
+  }
+
+  ######## ONE TO MANY HERE
+  join: dim_hris_organization_demographic_configs {
+    view_label: "HRIS Orgs Demographic Fields Enablement"
+    from: dim_hris_organization_demographic_configs
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_hris_organization_demographic_configs.organization_id} = ${deel_hr.id} ;;
+  }
+  join: dim_hris_organization_demographic_config_countries {
+    view_label: "HRIS Orgs Demographic Fields Country Level Enablement"
+    from: dim_hris_organization_demographic_config_countries
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_hris_organization_demographic_configs.hris_organization_demographic_config_id} = ${dim_hris_organization_demographic_config_countries.hris_organization_demographic_config_id} ;;
+  }
+
+  join: dim_hris_profile_demographics {
+    view_label: "HRIS Profile Demographic Fields Filling"
+    from: dim_hris_profile_demographics
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_hris_profile_demographics.hris_profile_id} = ${dim_hris_profiles.hris_profile_id} ;;
+  }
+
+
+
+}
+
+
+
+
+
+
 named_value_format: currency_value_format {
   value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
 }

@@ -10,9 +10,9 @@ view: dim_hris_profile_demographics {
 
 #{
 
-## Owner:'GUILLERMO_GARCIA' ;;
+## Owner:'LEONARDO RABAJOLI' ;;
 ## Created date:07/10/24;;
-## Updated date:07/10/24;;
+## Updated date:11/15/24;;
 ## Description:'';;
 
 #}
@@ -25,6 +25,7 @@ view: dim_hris_profile_demographics {
 
   dimension: unique_record_id {
     type: string
+    primary_key: yes
     sql: ${TABLE}.unique_record_id ;;
     description: "Primary key"
   }
@@ -33,6 +34,18 @@ view: dim_hris_profile_demographics {
     type: number
     sql: ${TABLE}.organization_id ;;
     description: "Organization ID of the HRIS profile for which the demographic field was created"
+  }
+
+  dimension: hris_profile_id {
+    type: number
+    sql: ${TABLE}.hris_profile_id ;;
+    description: "HRIS Profile ID of the worker."
+  }
+
+  dimension: hris_organization_demographic_config_id {
+    type: number
+    sql: ${TABLE}.hris_organization_demographic_config_id ;;
+    description: "FK, one row per org per demographic field."
   }
 
   dimension: demographic_option_type {

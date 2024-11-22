@@ -262,4 +262,10 @@ Profiles are not eligible if any of the below is met:
 
 #}
 
+  measure: count {
+    hidden: no
+    type: count_distinct
+    sql: ${hris_profile_id}  ;;
+  }
+
 }
