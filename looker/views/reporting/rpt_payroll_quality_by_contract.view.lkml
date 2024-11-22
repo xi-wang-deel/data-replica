@@ -607,6 +607,20 @@ view: rpt_payroll_quality_by_contract {
     description: "Count number of total G2N"
   }
 
+  dimension: count_g2n_content_changed {
+    type: number
+    value_format_name: decimal_0
+    sql: ${TABLE}.count_g2n_content_changed ;;
+    description: "Count number G2N reports with content changed"
+  }
+
+  dimension: count_packages_rejected {
+    type: number
+    value_format_name: decimal_0
+    sql: ${TABLE}.count_packages_rejected ;;
+    description: "Count number of payslips packages rejected"
+  }
+
   dimension: count_liabilities_content_changed {
     type: number
     value_format_name: decimal_0
@@ -728,6 +742,11 @@ view: rpt_payroll_quality_by_contract {
     description: "TRUE if the count of liabilities reports with content changes is more than 2"
   }
 
+  dimension: has_g2n_content_changed_2plus {
+    type: yesno
+    sql: ${TABLE}.has_g2n_content_changed_2plus ;;
+    description: "TRUE if the count of g2n content changes is more than 2 times"
+  }
 
   measure: count_payroll_cycles_drilldown {
     type: count_distinct
@@ -787,6 +806,15 @@ view: rpt_payroll_quality_by_contract {
     drill_fields: [cycle_details*]
   }
 
+  measure: count_payroll_cycles_g2n_content_changed_2plus {
+    type: count_distinct
+    group_label: "Bad Cycles"
+    sql: ${TABLE}.payroll_event_id ;;
+    description: "Count distinct payroll cycles with g2n report contents changed more than 2 times"
+    filters: [has_g2n_content_changed_2plus: "yes"]
+    drill_fields: [cycle_details*]
+  }
+
   measure: count_payroll_cycles_submitted_later_than_2_days {
     type: count_distinct
     group_label: "Satisfactory Cycles"
@@ -837,7 +865,7 @@ view: rpt_payroll_quality_by_contract {
     group_label: "Satisfactory Cycles"
     sql: ${TABLE}.payroll_event_id ;;
     description: "Count distinct payroll cycles that g2n content changed once"
-    filters: [ count_g2n: "2"]
+    filters: [ count_g2n_content_changed: "2"]
     drill_fields: [cycle_details*]
   }
 
@@ -867,6 +895,16 @@ view: rpt_payroll_quality_by_contract {
     filters: [ payroll_submission_datediff: "1"]
     drill_fields: [cycle_details*]
   }
+
+  measure: count_cycles_payslips_package_rejected_once {
+    type: count_distinct
+    group_label: "Satisfactory Cycles"
+    sql: ${TABLE}.payroll_event_id ;;
+    description: "Count distinct payroll cycles with payslips package rejected once"
+    filters: [ count_packages_rejected: "1"]
+    drill_fields: [cycle_details*]
+  }
+
 
 
 
