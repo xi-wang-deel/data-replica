@@ -73,3 +73,4 @@ SMB/MM REV (Quarter M3 Ramp),Percentage of ramping for SMB/MM Revenue metric of 
 SMB/MM REV (Quarterly Quota),SMB/MM Revenue quota (amount of the entire quarter),SMB/MM,AE,Quarter,Quarter,3,Quota,ARR,Revenue
 SMB/MM REV (Weight),Weight of the metric SMB/MM revenue (we multiply this by the annual commission target) - this is only applicable for Country Leaders plans,SMB/MM,All,Annual,Annual,12,Weight,ARR,Revenue
 Strategic Overlay BKG (Weight),Weight of the metric Strategic Overlay New Business ARR (we multiply this by the annual commission target) - this is only applicable for Enterprise Manager plan,ENT,Manager,Annual,Annual,12,Weight,Bookings,
+EXP ARR (Quarterly Quota),Expansion ARR quota (amount of the entire quarter),SMB/MM,GWC,Quarter,Quarter,3,Quota,ARR,Expansion
