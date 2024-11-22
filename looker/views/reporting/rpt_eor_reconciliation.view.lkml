@@ -86,17 +86,17 @@ view: rpt_eor_reconciliation {
     description: "Type of payroll cycle. It could be REGULAR or OFF CYCLE"
   }
 
-  dimension: start_plain_date {
+  dimension: cycle_start_date {
     type: date
     group_label: "Payroll and Entity Information"
-    sql: ${TABLE}.start_plain_date ;;
+    sql: ${TABLE}.cycle_start_date ;;
     description: "First date of the payroll cycle"
   }
 
-  dimension: end_plain_date {
+  dimension: cycle_end_date {
     type: date
     group_label: "Payroll and Entity Information"
-    sql: ${TABLE}.end_plain_date ;;
+    sql: ${TABLE}.cycle_end_date ;;
     description: "Last date of the payroll cycle"
   }
 
@@ -149,6 +149,22 @@ view: rpt_eor_reconciliation {
     sql: ${TABLE}.invoice_paid_at ;;
     description: "Timestamp when the invoice was paid"
   }
+
+  dimension_group: invoice_issued_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.invoice_issued_at ;;
+    description: "Date when the invoice was issued"
+  }
+
 
   dimension: invoice_component_type {
     type: string
