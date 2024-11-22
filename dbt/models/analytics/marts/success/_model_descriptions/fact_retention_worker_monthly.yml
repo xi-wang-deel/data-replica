@@ -1,0 +1,111 @@
+version: 2
+
+models:
+  - name: fact_retention_worker_monthly
+    config:
+      group: customer_success
+    description: |
+      This model aggregates revenue activity by month, organization and hris profile, to establish base retention metrics.
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_retention_worker_monthly__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: reporting_month
+        description: |
+          {{ doc("int_organization_revenue_monthly__reporting_month") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_contract_revenue_daily__organization_id") }}
+
+      - name: hris_profile_id
+        description: |
+          {{ doc("stg_deel_public__contract__hris_profile_id") }}
+
+      - name: primary_product_code
+        description: |
+          {{ doc("business_unit_revenue_mapping__primary_product_code") }}
+
+      - name: saas_revenue_activity_type
+        description: |
+          {{ doc("int_retention_organization_monthly__saas_revenue_activity_type") }}
+
+      - name: prev_primary_product_code_1mth
+        description: |
+          {{ doc("int_retention_worker_monthly__prev_primary_product_code_1mth") }}
+
+      - name: product_activity_type
+        description: |
+          {{ doc("int_retention_worker_monthly__product_activity_type") }}
+
+      - name: workers_new_business_mom
+        description: |
+          {{ doc("int_retention_worker_monthly__workers_new_business_mom") }}
+          
+      - name: workers_flat_mom
+        description: |
+          {{ doc("int_retention_worker_monthly__workers_flat_mom") }}
+          
+      - name: workers_upgrade_mom
+        description: |
+          {{ doc("int_retention_worker_monthly__workers_upgrade_mom") }}
+          
+      - name: workers_downgrade_mom
+        description: |
+          {{ doc("int_retention_worker_monthly__workers_downgrade_mom") }}
+          
+      - name: workers_at_risk_mom
+        description: |
+          {{ doc("int_retention_worker_monthly__workers_at_risk_mom") }}
+          
+      - name: workers_return_mom
+        description: |
+          {{ doc("int_retention_worker_monthly__workers_return_mom") }}
+          
+      - name: workers_churn_mom
+        description: |
+          {{ doc("int_retention_worker_monthly__workers_churn_mom") }}
+          
+      - name: workers_win_back_mom
+        description: |
+          {{ doc("int_retention_worker_monthly__workers_win_back_mom") }}
+
+      - name: mrr_new_mom
+        description: |
+          {{ doc("int_retention_worker_monthly__mrr_new_mom") }}
+
+      - name: mrr_expanded_mom
+        description: |
+          {{ doc("int_retention_worker_monthly__mrr_expanded_mom") }}
+
+      - name: mrr_contracted_mom
+        description: |
+          {{ doc("int_retention_worker_monthly__mrr_contracted_mom") }}
+
+      - name: mrr_at_risk_mom
+        description: |
+          {{ doc("int_retention_worker_monthly__mrr_at_risk_mom") }}
+
+      - name: mrr_returned_mom
+        description: |
+          {{ doc("int_retention_worker_monthly__mrr_returned_mom") }}
+
+      - name: mrr_won_back_mom
+        description: |
+          {{ doc("int_retention_worker_monthly__mrr_won_back_mom") }}
+
+      - name: mrr_churned_mom
+        description: |
+          {{ doc("int_retention_worker_monthly__mrr_churned_mom") }}
+
+      - name: saas_revenue_usd
+        description: |
+          {{ doc("int_contract_revenue_daily__saas_revenue_usd") }}
+
+      - name: num_of_contracts
+        description: |
+          {{ doc("int_retention_worker_monthly__num_of_contracts") }}
