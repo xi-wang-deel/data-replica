@@ -7,6 +7,7 @@
     unique_key = 'invoice_id',
     incremental_strategy = 'merge',
     schema = 'core',
+    snowflake_warehouse = 'TRANSFORMING_S',
     on_schema_change = 'append_new_columns',
     tags = ['hourly'],
     post_hook = ['delete from {{this}} where deleted_at is not null or _fivetran_deleted = true'],
