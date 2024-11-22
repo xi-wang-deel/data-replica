@@ -29,6 +29,7 @@ include: "../views/dbt_postgres_rds/fact_invoices.view.lkml"
 include: "../views/dbt_postgres_rds/fact_invoice_sanity_checks.view.lkml"
 include: "../views/dbt_postgres_rds/fact_invoice_payments_transactions.view.lkml"
 include: "../views/dbt_postgres_rds/fact_work_statements.view.lkml"
+include: "../views/dbt_postgres_rds/dim_legal_entity.view.lkml"
 
 
 include: "../views/dbt_payments/*/*automation_approval_results.view.lkml"
@@ -230,6 +231,13 @@ explore: payment_transactions {
     relationship: many_to_one
     sql_on: ${admin_payments_transaction_info.organization_id} = ${dim_organization.organization_id} ;;
   }
+  join: dim_legal_entity {
+    from: dim_legal_entity
+    view_label: "Invoice Recipient Legal Entity"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${invoices.recipient_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
 }
 
 explore: withdrawal_notifications {
@@ -294,10 +302,10 @@ explore: fact_pricing_applied {
     sql_on: ${fact_pricing_applied.organization_id} = ${dim_organization.id} ;;
   }
   join: dim_legal_entity {
-    from: dim_organization
+    from: dim_legal_entity
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_pricing_applied.legal_entity_id} = ${dim_legal_entity.id} ;;
+    sql_on: ${fact_pricing_applied.legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
   }
 }
 
