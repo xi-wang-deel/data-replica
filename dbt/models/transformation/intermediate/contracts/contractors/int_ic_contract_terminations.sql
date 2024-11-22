@@ -12,6 +12,7 @@
 with contract_terminations as (
     select *
     from {{ ref('stg_deel_public__contract_terminations') }}
+    where coalesce(version_status, 'ACTUAL') = 'ACTUAL'
 ),
 
 termination_reasons as (
@@ -32,6 +33,19 @@ teams as (
 letters as (
     select *
     from {{ ref('stg_deel_public__termination_letters') }}
+),
+
+contract_extensions as (
+    select distinct
+        contract_terminations.contract_id,
+        contract_terminations.created_at as extended_at,
+        previous_termination.completion_plain_date as old_completion_plain_date
+    from contract_terminations as contract_terminations
+        left join {{ ref('stg_deel_public__contract_terminations') }} as previous_termination
+            on contract_terminations.amended_contract_termination_id = previous_termination.contract_termination_id
+    where contract_terminations.prolongation_type = 'EXTENSION'
+    qualify row_number() over (partition by previous_termination.contract_id order by previous_termination.created_at desc) = 1
+
 ),
 
 final as (
@@ -72,6 +86,8 @@ final as (
 
         -- Dates
         contract_terminations.completion_date,
+        contract_terminations.completion_plain_date,
+        contract_extensions.old_completion_plain_date,
 
         -- Timestamps
         contract_terminations.created_at,
@@ -79,9 +95,9 @@ final as (
         letters.created_at as termination_letter_created_at,
         letters.client_signed_at as termination_letter_client_signed_at,
         letters.worker_signed_at as termination_letter_worker_signed_at,
-        greatest(letters.client_signed_at, letters.worker_signed_at) as termination_letter_signed_at
+        greatest(letters.client_signed_at, letters.worker_signed_at) as termination_letter_signed_at,
+        contract_extensions.extended_at
 
-        -- Semi-structured data
 
     from
         contract_terminations
@@ -93,6 +109,8 @@ final as (
             on contracts.team_id = teams.team_id
         left join letters
             on contract_terminations.termination_letter_id = letters.termination_letter_id
+        left join contract_extensions
+            on contract_terminations.contract_id = contract_extensions.contract_id
 )
 
 select *

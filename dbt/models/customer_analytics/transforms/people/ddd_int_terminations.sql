@@ -43,6 +43,7 @@ terminations as (
             on contract_terminations.termination_reason_id = termination_reasons.termination_reason_id
         left join contracts
             on contract_terminations.contract_id = contracts.contract_id
+    where coalesce(contract_terminations.version_status, 'ACTUAL') = 'ACTUAL'
 
     union all
 

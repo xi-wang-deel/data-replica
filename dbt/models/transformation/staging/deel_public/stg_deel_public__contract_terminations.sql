@@ -18,6 +18,7 @@ with final as (
         termination_letter_id,
         termination_impact_id,
         custom_termination_reason_id,
+        amended_contract_termination_id,
 
         -- Strings
         initiated_by_side,
@@ -25,6 +26,8 @@ with final as (
         eligible_for_rehire_reason,
         application_type,
         payment_strategy,
+        version_status,
+        prolongation_type,
 
         -- Numerics
 
@@ -33,6 +36,7 @@ with final as (
 
         -- Dates
         completion_date,
+        completion_plain_date,
 
         -- Timestamps
         created_at,
@@ -42,8 +46,7 @@ with final as (
 
     from {{ source('deel_public', 'contract_terminations') }}
     where
-        coalesce(version_status, 'ACTUAL') = 'ACTUAL'
-        and _fivetran_deleted = false
+        _fivetran_deleted = false
         and id != 390515 --TODO: this should be fixed by talking to engineering to see which record is correct
 )
 

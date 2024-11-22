@@ -45,3 +45,19 @@ models:
       - name: updated_at
         description: |
           {{ doc("deel_public_contract_terminations__updated_at") }}
+
+      - name: amended_contract_termination_id
+        description: |
+          {{ doc("deel_public_contract_terminations__amended_contract_termination_id") }}
+
+      - name: prolongation_type
+        description: |
+          {{ doc("deel_public_contract_terminations__prolongation_type") }}          
+
+      - name: version_status
+        description: |
+          {{ doc("deel_public_contract_terminations__version_status") }}
+
+      - name: completion_plain_date
+        description: |
+          {{ doc("deel_public_contract_terminations__completion_plain_date") }}

@@ -20,6 +20,8 @@ with final as (
         contract_id,
         termination_letter_id,
         termination_letter_file_id,
+        termination_impact_id,
+        custom_termination_reason_id,
 
         -- Strings
         contract_type,
@@ -38,9 +40,13 @@ with final as (
         -- Booleans
         is_addressable,
         is_termination_letter_signed,
+        is_eligible_for_rehire,
 
 
         -- Dates
+        completion_date,
+        completion_plain_date,
+        old_completion_plain_date,
 
         -- Timestamps
         created_at,
@@ -48,7 +54,8 @@ with final as (
         termination_letter_client_signed_at,
         termination_letter_worker_signed_at,
         termination_letter_signed_at,
-        termination_letter_created_at
+        termination_letter_created_at,
+        extended_at
 
 
         -- Semi-structured data

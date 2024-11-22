@@ -23,3 +23,21 @@ CONTRACTOR | CLIENT - side who initiate termination
 
 {% docs deel_public_contract_terminations__updated_at %}
 {% enddocs %}
+
+{% docs deel_public_contract_terminations__amended_contract_termination_id %}
+Id of the Previous active termination
+{% enddocs %}
+
+{% docs deel_public_contract_terminations__prolongation_type %}
+If termination is extension of previous or created separately
+{% enddocs %}
+
+{% docs deel_public_contract_terminations__version_status %}
+Status of current version
+{% enddocs %}
+
+{% docs deel_public_contract_terminations__completion_plain_date %}
+Completion date
+{% enddocs %}
+
+

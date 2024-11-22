@@ -110,3 +110,11 @@ timestamp for the last time the record was updated
 {% docs int_ic_contract_terminations__is_eligible_for_rehire %}
 Boolean indicating if the worker is eligible for being rehired
 {% enddocs %}
+
+{% docs int_ic_contract_terminations__extended_at %}
+Timestamp when the contract termination date was extended.
+{% enddocs %}
+
+{% docs int_ic_contract_terminations__old_completion_plain_date %}
+Old expected termination date before there was an extension made to the termination. 
+{% enddocs %}

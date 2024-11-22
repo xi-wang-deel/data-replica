@@ -5,9 +5,6 @@ models:
     config:
       group: contractors
     description: |
-      Data Owner: 
-
-      DEV Owner: 
 
       This model is for storing transformed contract termination data.
 
@@ -118,3 +115,15 @@ models:
       - name: is_eligible_for_rehire
         description: |
             {{ doc("int_ic_contract_terminations__is_eligible_for_rehire") }}
+
+      - name: completion_plain_date
+        description: |
+          {{ doc("deel_public_contract_terminations__completion_plain_date") }}
+
+      - name: extended_at
+        description: |
+            {{ doc("int_ic_contract_terminations__extended_at") }}
+
+      - name: old_completion_plain_date
+        description: |
+            {{ doc("int_ic_contract_terminations__old_completion_plain_date") }}
