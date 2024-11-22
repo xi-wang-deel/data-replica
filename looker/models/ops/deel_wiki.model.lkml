@@ -89,11 +89,19 @@ explore: fact_wiki_pages {
     relationship: one_to_many
   }
 
-  join: fact_wiki_conversation_contents {
+  join: fact_wiki_conversation_pages {
     view_label: "6 Deel AI Conversations"
     type: left_outer
-    sql_on: ${fact_wiki_pages.page_id} = ${fact_wiki_conversation_contents.page_id};;
+    sql_on: ${fact_wiki_pages.page_id} = ${fact_wiki_conversation_pages.page_id};;
     relationship: one_to_many
+  }
+
+  join: conversation_content_users {
+    from: dim_wiki_users
+    view_label: "6.1 Deel AI Conversations User Details"
+    type: left_outer
+    sql_on:  ${fact_wiki_conversation_pages.user_id} = ${conversation_content_users.user_id};;
+    relationship: many_to_one
   }
 }
 #}

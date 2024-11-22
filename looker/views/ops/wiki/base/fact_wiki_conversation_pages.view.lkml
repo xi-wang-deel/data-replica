@@ -1,7 +1,7 @@
-view: fact_wiki_conversation_contents {
+view: fact_wiki_conversation_pages {
   sql_table_name:
-   -- if dev -- dev_analytics.deel_wiki.fact_wiki_conversation_contents
-   -- if prod -- analytics.deel_wiki.fact_wiki_conversation_contents
+   -- if dev -- dev_analytics.deel_wiki.fact_wiki_conversation_pages
+   -- if prod -- analytics.deel_wiki.fact_wiki_conversation_pages
    ;;
 
 ##################
@@ -25,7 +25,7 @@ view: fact_wiki_conversation_contents {
 
   dimension: conversation_content_pages_id {
     label: "Conversation Content Page ID"
-    group_label: "1 - Conversation Details"
+    group_label: "0 - Conversation Details"
     type: string
     sql: ${TABLE}.conversation_content_pages_id ;;
     description: "Unique identifier for conversation content ID and Wiki article."
@@ -33,7 +33,7 @@ view: fact_wiki_conversation_contents {
 
   dimension: conversation_content_id {
     label: "Conversation Content ID"
-    group_label: "1 - Conversation Details"
+    group_label: "0 - Conversation Details"
     type: string
     sql: ${TABLE}.conversation_content_id ;;
     description: "ID of the conversation content."
@@ -41,7 +41,7 @@ view: fact_wiki_conversation_contents {
 
   dimension: conversation_id {
     label: "Conversation ID"
-    group_label: "1 - Conversation Details"
+    group_label: "0 - Conversation Details"
     type: string
     sql: ${TABLE}.conversation_id ;;
     description: "ID of the conversation, linked to the conversations table."
@@ -56,7 +56,7 @@ view: fact_wiki_conversation_contents {
 
   dimension: user_id {
     label: "User ID"
-    group_label: "2 - User Details"
+    group_label: "1 - User Details"
     type: string
     sql: ${TABLE}.user_id ;;
     description: "Reference to the user ID."
@@ -64,7 +64,7 @@ view: fact_wiki_conversation_contents {
 
   dimension: user_type {
     label: "User Type"
-    group_label: "2 - User Details"
+    group_label: "1 - User Details"
     type: string
     sql: ${TABLE}.user_type ;;
     description: "Specifies the type of user (e.g., Deel internal user)."
@@ -72,7 +72,7 @@ view: fact_wiki_conversation_contents {
 
   dimension: user_category {
     label: "User Category"
-    group_label: "2 - User Details"
+    group_label: "1 - User Details"
     type: string
     sql: ${TABLE}.user_category ;;
     description: "Category of the user who initiated the conversation."
@@ -96,7 +96,7 @@ view: fact_wiki_conversation_contents {
 
   dimension: feedback_group {
     label: "Feedback Group"
-    group_label: "4 - Feedback"
+    group_label: "2 - Feedback"
     type: string
     sql: ${TABLE}.feedback_group ;;
     description: "The feedback group of the answer, e.g., amazing, not_enough_details, irrelevant, no_answer, etc."
@@ -104,7 +104,7 @@ view: fact_wiki_conversation_contents {
 
   dimension: feedback_score {
     label: "Feedback Score"
-    group_label: "4 - Feedback"
+    group_label: "2 - Feedback"
     type: number
     sql: ${TABLE}.feedback_score ;;
     description: "User feedback score given for the provided answer, from 1 to 4."
@@ -158,9 +158,9 @@ view: fact_wiki_conversation_contents {
     description: "True if the question is the last in the conversation."
   }
 
-  dimension_group: created_at {
+  dimension_group: message_created_at {
     label: "Created At"
-    group_label: "5 - Timeframes"
+    group_label: "4 - Timeframes"
     type: time
     timeframes: [
       raw,
@@ -171,7 +171,7 @@ view: fact_wiki_conversation_contents {
       quarter,
       year
     ]
-    sql: ${TABLE}.created_at ;;
+    sql: ${TABLE}.message_created_at ;;
     description: "Timestamp when the message is created in a conversation."
   }
 
