@@ -76,13 +76,13 @@ models:
         description: |
           {{ doc("rpt_eor_reconciliation__invoice_paid_at") }}          
 
-      - name: start_plain_date
+      - name: cycle_start_date
         description: |
-          {{ doc("rpt_eor_reconciliation__start_plain_date") }}          
+          {{ doc("rpt_eor_reconciliation__cycle_start_date") }}          
 
-      - name: end_plain_date
+      - name: cycle_end_date
         description: |
-          {{ doc("rpt_eor_reconciliation__end_plain_date") }}
+          {{ doc("rpt_eor_reconciliation__cycle_end_date") }}
 
       - name: invoice_component_type
         description: |
@@ -131,3 +131,7 @@ models:
       - name: is_entity_validated
         description: |
           {{ doc("rpt_eor_reconciliation__is_entity_validated") }}
+
+      - name: invoice_issued_at
+        description: |
+          {{ doc("rpt_eor_reconciliation__invoice_issued_at") }}

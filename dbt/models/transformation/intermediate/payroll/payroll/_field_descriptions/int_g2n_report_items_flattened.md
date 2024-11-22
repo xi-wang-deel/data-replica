@@ -166,3 +166,15 @@ Allowance offered to contracts in specific countries
 {% docs int_g2n_report_items_flattened___life_insurance_benefit %}
 Life insurance benefit
 {% enddocs %}
+
+{% docs int_g2n_report_items_flattened___expenses %}
+Expense g2n component
+{% enddocs %}
+
+{% docs int_g2n_report_items_flattened___healthcare_benefit_in_kind %}
+Healthcare benefit in kind g2n component
+{% enddocs %}
+
+{% docs int_g2n_report_items_flattened___life_insurance %}
+Life insurance g2n component
+{% enddocs %}

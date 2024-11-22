@@ -167,3 +167,15 @@ models:
       - name: life_insurance_benefit
         description: |
           {{ doc("int_g2n_report_items_flattened___life_insurance_benefit") }}
+
+      - name: expenses
+        description: |
+          {{ doc("int_g2n_report_items_flattened___expenses") }}
+
+      - name: healthcare_benefit_in_kind
+        description: |
+          {{ doc("int_g2n_report_items_flattened___healthcare_benefit_in_kind") }}
+
+      - name: life_insurance
+        description: |
+          {{ doc("int_g2n_report_items_flattened___life_insurance") }}

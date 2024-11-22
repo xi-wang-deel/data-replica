@@ -53,6 +53,9 @@ with final as (
         health__wellness_allowance,
         remote_work_allowance,
         life_insurance_benefit,
+        expenses,
+        healthcare_benefit_in_kind,
+        life_insurance,
 
         -- Booleans
         -- Dates

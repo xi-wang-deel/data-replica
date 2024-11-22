@@ -37,7 +37,8 @@
         'Private Medical Insurance', 'Health and Safety Training', '13th/14th Month',
         'Bonus - Other', 'Sign-on Bonus', 'Bonus Payment', 'Taxable allowance - other',
         'Allowance - Other', 'Other Taxes ER', 'ER - Social Security',
-        'Health & Wellness Allowance', 'Remote Work Allowance', 'Life insurance benefit'
+        'Health & Wellness Allowance', 'Remote Work Allowance', 'Life insurance benefit',
+        'Expenses', 'Healthcare Benefit in Kind', 'Life Insurance', 'Other Allowances'
     ]
 -%}
 
@@ -227,12 +228,15 @@ coalescing_transformed_fields as (
         sign_on_bonus,
         bonus_payment,
         taxable_allowance___other,
-        allowance___other,
+        coalesce(allowance___other, other_allowances) as allowance___other, --South Africa only has other_allowances
         other_taxes_er,
         er___social_security,
         health__wellness_allowance,
         remote_work_allowance,
-        life_insurance_benefit
+        life_insurance_benefit,
+        expenses,
+        healthcare_benefit_in_kind,
+        life_insurance
 
     from all_transformed_fields
 ),
@@ -281,6 +285,9 @@ final as (
         coalesce(ctf.health__wellness_allowance, 0) as health__wellness_allowance,
         coalesce(ctf.remote_work_allowance, 0) as remote_work_allowance,
         coalesce(ctf.life_insurance_benefit, 0) as life_insurance_benefit,
+        coalesce(ctf.expenses, 0) as expenses,
+        coalesce(ctf.healthcare_benefit_in_kind, 0) as healthcare_benefit_in_kind,
+        coalesce(ctf.life_insurance, 0) as life_insurance,
 
         -- Booleans
 

@@ -12,8 +12,8 @@
 {% set hourly_report_types = ['anytime_payroll_fee', 'deposit', 'local_collection_fee', 'management_fee'] %}
 
 /* creating a list of EOR entity ID to be added in report */
-/* ID 27644 = EOR SPAIN, 27670 = EOR CHILE, 27639 = EOR BRAZIL */
-{% set validated_eor_entity_id = ['27670', '27644', '27639'] %} -- Todo: add a mapping of EOR ID and Country
+/* ID 27644 = EOR SPAIN, 27670 = EOR CHILE, 27689 = EOR Deel South Africa */
+{% set validated_eor_entity_id = ['27670', '27644', '27689'] %} -- Todo: add a mapping of EOR ID and Country
 
 with date_spine as (
     select distinct first_day_of_month from {{ ref('dim_date') }}
@@ -57,6 +57,9 @@ deduction_hourly_report as (
 
 fact_invoices as (
     select * from {{ ref('fact_invoices') }}
+    where
+        fact_invoices.is_paid = true
+        and fact_invoices.issued_at >= '2023-06-01'
 ),
 
 invoice_components as (
@@ -91,10 +94,14 @@ invoice_components_joined as (
         ic.invoice_component_amount,
         fact_invoices.is_paid as is_invoice_paid,
         fact_invoices.paid_at as invoice_paid_at,
+        fact_invoices.issued_at as invoice_issued_at,
         off.invoice_id is not null as is_offycle,
         off.payroll_event_external_id as off_cycle_payroll_event_external_id,
-        iff(is_offycle = false, pc.start_at::date, fact_invoices.paid_at::date) as start_plain_date, --coalesce to get date for off cycle
-        iff(is_offycle = false, pc.end_at::date, fact_invoices.paid_at::date) as end_plain_date --coalesce to get date for off cycle
+        pc.start_at::date as payment_cycle_start_date,
+        pc.end_at::date as payment_cycle_end_date
+
+--         iff(is_offycle = false, pc.start_at::date, fact_invoices.paid_at::date) as start_plain_date, --coalesce to get date for off cycle
+--         iff(is_offycle = false, pc.end_at::date, fact_invoices.paid_at::date) as end_plain_date --coalesce to get date for off cycle
 
     from invoice_components as ic
         inner join fact_invoices
@@ -105,9 +112,6 @@ invoice_components_joined as (
             on ipc.payment_cycle_id = pc.payment_cycle_id
         left join off_cycles as off
             on ic.invoice_id = off.invoice_id
-    where
-        fact_invoices.is_paid = true
-        and fact_invoices.issued_at >= '2023-06-01'
 ),
 
 /* splitting invoice cte to join G2N CTEs with different join logic */
@@ -134,7 +138,7 @@ g2n_regular_cycles as ( -- todo: simplify the logic of getting g2n regular and o
         ri.contract_id,
         ri.contract_oid,
         ri.g2n_report_id,
-        array_agg(ri.g2n_report_item_id) within group (order by ri.created_at asc) as g2n_report_item_id,
+        array_agg(ri.g2n_report_item_id) within group (order by ri.created_at asc, ri.g2n_report_item_id asc) as g2n_report_item_id,
         max(ri.base_salary) as base_salary,
         sum(ri.gross_pay) as gross_pay,
         sum(ri.remote_working_expenses) as remote_working_expenses,
@@ -158,7 +162,10 @@ g2n_regular_cycles as ( -- todo: simplify the logic of getting g2n regular and o
         sum(ri.health__wellness_allowance) as health__wellness_allowance,
         sum(ri.remote_work_allowance) as remote_work_allowance,
         sum(ri.life_insurance_benefit) as life_insurance_benefit,
-        sum(ri.funding_amount) as funding_amount
+        sum(ri.funding_amount) as funding_amount,
+        sum(ri.expenses) as expenses,
+        sum(ri.healthcare_benefit_in_kind) as healthcare_benefit_in_kind,
+        sum(ri.life_insurance) as life_insurance
 
     from {{ ref('gross_to_net_payroll_report_items') }} as ri
         inner join {{ ref('gross_to_net_payroll_reports') }} as r
@@ -208,7 +215,10 @@ g2n_off_cycles as (
         sum(ri.health__wellness_allowance) as health__wellness_allowance,
         sum(ri.remote_work_allowance) as remote_work_allowance,
         sum(ri.life_insurance_benefit) as life_insurance_benefit,
-        sum(ri.funding_amount) as funding_amount
+        sum(ri.funding_amount) as funding_amount,
+        sum(ri.expenses) as expenses,
+        sum(ri.healthcare_benefit_in_kind) as healthcare_benefit_in_kind,
+        sum(ri.life_insurance) as life_insurance
 
     from {{ ref('gross_to_net_payroll_report_items') }} as ri
         inner join {{ ref('gross_to_net_payroll_reports') }} as r
@@ -228,7 +238,7 @@ invoice_joined_regular_g2n as (
         inner join g2n_regular_cycles as g2nrc
             on
                 i.contract_id = g2nrc.contract_id
-                and i.end_plain_date = g2nrc.cycle_end_date
+                and i.payment_cycle_end_date = g2nrc.cycle_end_date
 ),
 
 /* joining G2N and invoice for OFF CYCLES */
@@ -274,8 +284,8 @@ reconciliation as ( -- TODO: separate offcycle from regular cycle logic
         ig2n.g2n_report_item_id,
         ig2n.payroll_event_external_id,
         ig2n.payroll_event_type,
-        ig2n.start_plain_date,
-        ig2n.end_plain_date,
+        ig2n.cycle_start_date,
+        ig2n.cycle_end_date,
         ig2n.payroll_legal_entity_id in ('{{ validated_eor_entity_id | join("', '") }}') as is_entity_validated, --noqa
 
         --- Invoice fields
@@ -285,6 +295,7 @@ reconciliation as ( -- TODO: separate offcycle from regular cycle logic
         ig2n.invoice_currency_fx_rate,
         ig2n.is_invoice_paid,
         ig2n.invoice_paid_at,
+        ig2n.invoice_issued_at,
 
         --- Reconciliation fields
         ig2n.invoice_component_type,
@@ -298,13 +309,15 @@ reconciliation as ( -- TODO: separate offcycle from regular cycle logic
                         For some reason this month is the only one with value 0 in field employer contribution which is wrong
                     */
                     iff(ig2n.eor_ops_employer_contributions > 0, ig2n.eor_ops_employer_contributions, ig2n.er___social_security + ig2n.other_taxes_er)
-                    + ig2n.gross_pay -- gross pay = base salary + wage additions country specific
+                    + ig2n.gross_pay -- gross pay = base salary + other additions; for offcycles gross pay should be calculated using other components
                     + ig2n.net_addition
                     + ig2n.remote_working_expenses
                     + ig2n.expense_reimbursement_not_taxable
                     + ig2n.health_and_safety_training
-                    + ig2n.eor_ops_vacation_accrual_payout
-                    + ig2n.eor_ops_severance_payout
+                    + iff(ig2n.payroll_event_type = 'REGULAR', 0, ig2n.eor_ops_vacation_accrual_payout)
+                    + iff(ig2n.payroll_event_type = 'REGULAR', 0, ig2n.eor_ops_severance_payout)
+                    + ig2n.healthcare_benefit_in_kind
+                    + ig2n.life_insurance
                     - ig2n.remote_work_allowance -- it is counted inside gross pay
 
             when ig2n.invoice_component_type = 'allowance'
@@ -333,16 +346,16 @@ reconciliation as ( -- TODO: separate offcycle from regular cycle logic
                                 + ig2n.health_and_safety_training
                             )
                     end
-            when ig2n.invoice_component_type = 'expense' then ig2n.expense_reimbursement_not_taxable
+            when ig2n.invoice_component_type = 'expense' then ig2n.expense_reimbursement_not_taxable + ig2n.expenses
             when ig2n.invoice_component_type = 'work' then ig2n.base_salary
             when ig2n.invoice_component_type = 'bonus'
                 then
                     ig2n.bonus___country_specific + ig2n.bonus___other + ig2n.sign_on_bonus + ig2n.bonus_payment
-            when ig2n.invoice_component_type = 'health_allowance' then ig2n.private_medical_insurance + ig2n.health__wellness_allowance
+            when ig2n.invoice_component_type = 'health_allowance' then ig2n.private_medical_insurance + ig2n.health__wellness_allowance + ig2n.healthcare_benefit_in_kind
             when ig2n.invoice_component_type = 'accrued_holiday' then ig2n.eor_ops_vacation_accrual_payout
             when ig2n.invoice_component_type = 'severance' then ig2n.eor_ops_severance_payout
             when ig2n.invoice_component_type = '13th_14th_month_salary' then ig2n._13th_14th_month
-            when ig2n.invoice_component_type = 'life_insurance' then ig2n.life_insurance_benefit
+            when ig2n.invoice_component_type = 'life_insurance' then ig2n.life_insurance_benefit + ig2n.life_insurance
 
             else 0
         end as g2n_amount,
@@ -369,7 +382,7 @@ reconciliation as ( -- TODO: separate offcycle from regular cycle logic
 
     from date_spine
         inner join all_invoices_joined_g2n as ig2n
-            on date_spine.first_day_of_month = date_trunc(month, ig2n.start_plain_date)
+            on date_spine.first_day_of_month = date_trunc(month, ig2n.invoice_issued_at::date)
         inner join {{ ref('dim_legal_entity') }} as le
             on ig2n.payroll_legal_entity_id = le.legal_entity_id
 ),
@@ -392,8 +405,8 @@ final as (
         g2n_report_item_id,
         payroll_event_external_id,
         payroll_event_type,
-        start_plain_date,
-        end_plain_date,
+        cycle_start_date,
+        cycle_end_date,
         is_entity_validated,
 
         --- Invoice fields
@@ -403,6 +416,7 @@ final as (
         invoice_currency_fx_rate,
         is_invoice_paid,
         invoice_paid_at,
+        invoice_issued_at,
 
         --- Reconciliation fields
         invoice_component_type,

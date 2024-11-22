@@ -6,7 +6,7 @@ Need all fields because for the same month, the same contract, for the same invo
 {% enddocs %}
 
 {% docs rpt_eor_reconciliation__first_day_of_month %}
-Represents the first day of the month in the date format yyyy-mm-dd
+Represents the first day of the month in the date format yyyy-mm-dd and represents the month of invoice issued at.
 {% enddocs %}
 
 {% docs rpt_eor_reconciliation__contract_id %}
@@ -65,11 +65,11 @@ TRUE if the invoice was paid
 Timestamp when the invoice was paid
 {% enddocs %}
 
-{% docs rpt_eor_reconciliation__start_plain_date %}
+{% docs rpt_eor_reconciliation__cycle_start_date %}
 First date of the payroll cycle
 {% enddocs %}
 
-{% docs rpt_eor_reconciliation__end_plain_date %}
+{% docs rpt_eor_reconciliation__cycle_end_date %}
 Last date of the payroll cycle
 {% enddocs %}
 
@@ -125,4 +125,8 @@ Status of the difference between invoice component and g2n funding amount.
 
 {% docs rpt_eor_reconciliation__is_entity_validated %}
 Boolean field to identify the entity IDs validated in the EOR reconciliation project with finance team 
+{% enddocs %}
+
+{% docs rpt_eor_reconciliation__invoice_issued_at %}
+Date when the invoice was issued  
 {% enddocs %}
