@@ -18,24 +18,34 @@ custom_attributes as (
         {{ ref('stg_simplesat__custom_attributes') }}
 ),
 
+base_org as (
+    select
+        organization_id,
+        is_churn
+    from
+        {{ ref('base_organization') }}
+),
+
 profiles as (
     select
         nps.customer_email,
         iff(tp.role is not null, 'client', 'worker') as survey_profile_type,
         max(iff(tp.role is not null, tp.organization_id, coalesce(aca.organization_id, p.last_organization_id))) as organization_id,
-        max(iff(tp.role is not null, tp.profile_id, p.profile_id)) as profile_id,
+        max(iff(tp.role is not null, tp.profile_id, coalesce(p.profile_id, ca.worker_profile_id))) as profile_id,
         max(aca.contract_id) as contract_id,
         max(aca.business_unit) as business_unit,
         max(aca.primary_product_code) as primary_product_code
     from
         nps_surveys as nps
+        left join custom_attributes as ca
+            on nps.session = ca.session_id
         left join {{ ref('int_team_profiles') }} as tp
             on nps.customer_email = lower(tp.email)
         left join {{ ref('int_profile') }} as p
             on nps.customer_email = lower(p.email)
         left join {{ ref('int_contract_activity_daily') }} as aca
             on
-                p.profile_id = aca.worker_profile_id
+                coalesce(p.profile_id, ca.worker_profile_id) = aca.worker_profile_id
                 and nps.created::date = aca.date
                 and aca.is_active_on_date = true
     group by 1, 2
@@ -97,6 +107,7 @@ final as (
             previous_customer_sentiment in ('negative', 'neutral') and nps.sentiment = 'positive'
             or previous_customer_sentiment = 'positive' and nps.sentiment in ('negative', 'neutral'), true, null
         ) as is_converted_customer,
+        og.is_churn,
 
         -- Dates
 
@@ -116,9 +127,12 @@ final as (
             on nps.session = ca.session_id
         left join profiles as p
             on nps.customer_email = p.customer_email
+        left join base_org as og
+            on p.organization_id = og.organization_id
     where
         nps.question_metric = 'nps'
         and nps.survey_name ilike '%NPS%'
+        and not (og.is_churn = true and date_trunc('month', nps.created) = '2024-11-01' and p.survey_profile_type = 'client')-- clause to remove sendout error to churned clients
 )
 
 select *

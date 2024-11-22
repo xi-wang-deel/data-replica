@@ -21,7 +21,11 @@ select
     customer_json:external_id::string as external_id,
     customer_json:custom_attributes:"Employee Profile ID"::string as employee_profile_id,
     customer_json:custom_attributes:"Contractor Profile ID"::string as contractor_profile_id,
-    customer_json:custom_attributes:"Worker Profile ID"::string as worker_profile_id,
+    coalesce(
+        customer_json:custom_attributes:"Worker Profile ID"::string,
+        customer_json:custom_attributes:"contract.worker_profile_id"::string,
+        customer_json:custom_attributes:"fact_contracts.worker_profile_id"::string
+    ) as worker_profile_id,
     customer_json:custom_attributes:"Worker Profile Type"::string as worker_profile_type,
 
     -- Strings

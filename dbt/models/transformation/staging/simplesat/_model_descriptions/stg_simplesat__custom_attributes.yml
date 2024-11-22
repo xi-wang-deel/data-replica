@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_simplesat__custom_attributes
+    config:
+      group: ops
     description: |
       Data Owner: Javier Gamboa
 

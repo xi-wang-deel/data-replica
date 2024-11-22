@@ -12,40 +12,51 @@ with zd_users as (
     from {{ ref('int_zendesk_support_deel__users') }}
 ),
 
+org_chart_relationships as (--CTE to get users TLs details
+    select *
+    from
+        {{ ref('int_deel_hr_deel_org_chart') }}
+),
+
 zd_tickets as (
     select
-        ticket_id,
-        ticket_linked_organization_id,
-        escalated_from_ticket_id,
-        csat_owner_agent_id,
-        csat_group_id,
+        t.ticket_id,
+        t.ticket_linked_organization_id,
+        t.escalated_from_ticket_id,
+        t.csat_owner_agent_id,
+        t.csat_group_id,
 
-        csat_source,
-        csat_agent_email as agent_csat_email,
-        csat_reason,
-        csat_group_name as csat_group_assigned_name,
-        agent_resolution,
-        other_feedback,
-        agent_csat_followup,
-        csat_channel,
-        csat_enduser_type,
-        csat_answer1,
-        csat_answer2,
-        csat_additional_feedback,
-        last_group_category_ever,
-        csat_group_category as csat_group_assigned_category,
-        is_negative_csat,
+        t.csat_source,
+        t.csat_agent_email as agent_csat_email,
+        t.csat_reason,
+        t.csat_group_name as csat_group_assigned_name,
+        t.agent_resolution,
+        t.other_feedback,
+        t.agent_csat_followup,
+        t.csat_channel,
+        t.csat_enduser_type,
+        t.csat_answer1,
+        t.csat_answer2,
+        t.csat_additional_feedback,
+        t.last_group_category_ever,
+        t.csat_group_category as csat_group_assigned_category,
+        org.department as csat_agent_department,
+        org.manager_deel_work_email as csat_agent_direct_manager_email,
+        org.manager_name as csat_agent_direct_manager_name,
 
-        agent_csat_score,
+        t.agent_csat_score,
 
-        is_tagged_cx_dsat_followup_created,
-        is_tagged_phone_support_dsat_ticket,
-        is_tagged_dsat,
+        t.is_negative_csat,
+        t.is_tagged_cx_dsat_followup_created,
+        t.is_tagged_phone_support_dsat_ticket,
+        t.is_tagged_dsat,
 
-        created_at,
-        csat_inserted_at,
-        tag_agent_csat_at
-    from {{ ref('int_zendesk_support_deel__tickets') }}
+        t.created_at,
+        t.csat_inserted_at,
+        t.tag_agent_csat_at
+    from {{ ref('int_zendesk_support_deel__tickets') }} as t
+        left join org_chart_relationships as org
+            on t.csat_agent_email = org.deel_work_email
 ),
 
 final as (
@@ -73,6 +84,9 @@ final as (
         t.csat_answer2,
         t.csat_additional_feedback,
         t.last_group_category_ever,
+        t.csat_agent_department,
+        t.csat_agent_direct_manager_email,
+        t.csat_agent_direct_manager_name,
 
         -- Numerics
         users.user_age as csat_agent_age,

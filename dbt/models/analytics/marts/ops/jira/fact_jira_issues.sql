@@ -419,6 +419,7 @@ final as (
         issues.opsf_nps_first_call_result,
         issues.opsf_nps_first_email_result,
         issues.opsf_nps_second_call_result,
+        issues.customfield_14572_ai_nps_case_summary,
         issues.opsf_support_fast_lane_type,
         issues.opsf_support_fast_lane_reason,
         issues.opsf_support_fast_lane_request_type,
@@ -705,6 +706,8 @@ final as (
         issues.number_of_impacted_users,
         issues.customfield_16784_onboarding_escalation_qa_final_score,
         issues.customfield_10089_satisfaction_rating,
+        issues.customfield_17406_offboarding_stage,
+        issues.customfield_17407_reason_for_offboarding,
 
         -- Booleans
         issues.is_assignee_account_deactivated,

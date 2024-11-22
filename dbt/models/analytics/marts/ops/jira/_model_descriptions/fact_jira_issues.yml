@@ -189,6 +189,14 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__customfield_10090_satisfaction_rating_date") }}
 
+      - name: customfield_17406_offboarding_stage
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_17406_offboarding_stage") }}
+
+      - name: customfield_17407_reason_for_offboarding
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_17407_reason_for_offboarding") }}
+
       - name: first_release_date
         description: |
           {{ doc("int_jira_deel_issues__first_release_date") }}
@@ -1064,6 +1072,10 @@ models:
       - name: opsf_nps_second_call_result
         description: |
           {{ doc("int_jira_deel_issues__opsf_nps_second_call_result") }}
+
+      - name: customfield_14572_ai_nps_case_summary
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_14572_ai_nps_case_summary") }}
 
       - name: opsf_support_fast_lane_type
         description: |

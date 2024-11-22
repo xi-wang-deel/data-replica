@@ -90,3 +90,15 @@ models:
       - name: csat_group_id
         description: |
           {{ doc("int_zendesk_support_deel_tickets__csat_group_id") }}
+
+      - name: csat_agent_department
+        description: |
+          {{ doc("int_deel_hr_deel_org_chart__department") }}
+
+      - name: csat_agent_direct_manager_email
+        description: |
+          {{ doc("int_deel_hr_deel_org_chart__deel_work_email") }}
+
+      - name: csat_agent_direct_manager_name
+        description: |
+          {{ doc("int_deel_hr_deel_org_chart__name") }}

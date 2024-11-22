@@ -85,6 +85,20 @@ Source: JIRA  -customfield_10090 -
 Business Owner: juraj.podgajski@deel.com.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__customfield_17406_offboarding_stage %}
+OSHD Project: Offboarding Stage
+label: Offboarding Stage - 
+Source: JIRA  -customfield_17406 - 
+Business Owner: rafaela.tord@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_17407_reason_for_offboarding %}
+OSHD Project: Reason for Offboarding
+label: Reason for Offboarding - 
+Source: JIRA  -customfield_17407 - 
+Business Owner: rafaela.tord@deel.com.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__first_release_date %}
 GTM First original Release Date - JIRA Project Customfield
 {% enddocs %}
@@ -1530,6 +1544,13 @@ POST OPS Feedback Project: NPS 2nd Call Result -
 label: NPS 2nd Call Result - 
 Source: JIRA  -customfield_14288 - 
 Business Owner: Jaafar Al Tell.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_14572_ai_nps_case_summary %}
+POST OPS Feedback Project: AI NPS Case Summary -
+label: AI NPS Case Summary- 
+Source: JIRA  -customfield_14572 - 
+Business Owner: jakub.lupa@deel.com.
 {% enddocs %}
 
 {% docs int_jira_deel_issues__opsf_support_fast_lane_type %}

@@ -488,6 +488,8 @@ final as ( -- final to combine all CTEs
         aifhf.customfield_14542_sop_central_qa_poc,
         try_to_number(aifhf.customfield_10089_satisfaction_rating) as customfield_10089_satisfaction_rating,
         try_to_date(aifhf.customfield_10090_satisfaction_rating_date) as customfield_10090_satisfaction_rating_date,
+        aifhf.customfield_17406_offboarding_stage,
+        aifhf.customfield_17407_reason_for_offboarding,
         ---go_to_market_project
         ijc_fields.first_release_date,
         aifhf.current_release_date,
@@ -740,6 +742,7 @@ final as ( -- final to combine all CTEs
         aifhf.opsf_nps_first_call_result,
         aifhf.opsf_nps_first_email_result,
         aifhf.opsf_nps_second_call_result,
+        aifhf.customfield_14572_ai_nps_case_summary,
         --ops_feedback_project -- Support Fast Lane
         aifhf.opsf_support_fast_lane_type,
         aifhf.opsf_support_fast_lane_reason,
