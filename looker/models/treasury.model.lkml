@@ -325,6 +325,12 @@ explore: rpt_treasury_liquidity_unpivot {
   description: "Pivoted table of the rpt_treasury_liquidity explore"
 }
 
+explore: rpt_treasury_liquidity_daily_unpivot {
+  label: "Treasury Liquidity Daily Unpivot"
+  view_label: "» Treasury Liquidity Daily Unpivot"
+  description: "Pivoted table of the rpt_treasury_liquidity_daily explore"
+}
+
 explore: rpt_fx_monthly_activity {
   label: "FX Monthly Activity"
   view_label: "» FX Monthly Activity"
