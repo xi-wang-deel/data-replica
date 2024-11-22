@@ -8,7 +8,53 @@
 
 -- CLIENTS
 
-with deduping_team_profile as (
+with invoices as (
+    select
+        profile_id,
+        invoice_id,
+        contractor_profile_id,
+        type,
+        organization_id,
+        paid_at,
+        payment_processed_at,
+        is_paid
+    from {{ ref('int_child_invoices') }}
+    union
+    select
+        profile_id,
+        invoice_id,
+        contractor_profile_id,
+        type,
+        organization_id,
+        paid_at,
+        payment_processed_at,
+        is_paid
+    from {{ ref('int_refund_statements') }}
+    union
+    select
+        profile_id,
+        invoice_id,
+        contractor_profile_id,
+        type,
+        organization_id,
+        paid_at,
+        payment_processed_at,
+        is_paid
+    from {{ ref('int_credit_notes') }}
+    union
+    select
+        profile_id,
+        invoice_id,
+        contractor_profile_id,
+        type,
+        organization_id,
+        paid_at,
+        payment_processed_at,
+        is_paid
+    from {{ ref('int_payment_statements') }}
+),
+
+deduping_team_profile as (
     select
         tps.profile_id,
         tps.team_id,
@@ -18,7 +64,7 @@ with deduping_team_profile as (
         {{ ref('stg_deel_public__team_profiles') }} as tps
         left join {{ ref('base_team') }} as bt
             on tps.team_id = bt.team_id
-    qualify row_number() over (partition by tps.profile_id order by tps._fivetran_synced asc) = 1
+    qualify row_number() over (partition by tps.profile_id order by tps._fivetran_synced asc, tps.team_id asc) = 1
 ),
 
 deduping_organization_profile as (
@@ -33,7 +79,7 @@ deduping_organization_profile as (
         {{ ref('stg_deel_public__organization_profiles') }} as ops
         left join {{ ref('base_organization') }} as bo
             on ops.organization_id = bo.organization_id
-    qualify row_number() over (partition by ops.profile_id order by ops._fivetran_synced asc) = 1
+    qualify row_number() over (partition by ops.profile_id order by ops._fivetran_synced asc, bo.creator_profile_id asc) = 1
 ),
 
 last_client_org as (
@@ -47,9 +93,9 @@ last_client_org as (
 
 last_org_per_profile_invoice as (
     select distinct
-        iff(inv.contractor_profile_id > 0, inv.contractor_profile_id, inv.client_profile_id) as profile_id,
-        first_value(inv.organization_id) over (partition by profile_id order by inv.paid_at desc) as last_organization_id
-    from {{ ref('base_invoices') }} as inv
+        iff(inv.contractor_profile_id > 0, inv.contractor_profile_id, inv.profile_id) as profile_id_new,
+        first_value(inv.organization_id) over (partition by profile_id_new order by inv.paid_at desc, invoice_id desc) as last_organization_id
+    from invoices as inv
     where
         inv.is_paid = true
 ),
@@ -73,19 +119,19 @@ first_profile_with_domain as (
 
 clean_sf_contact_info as (
     select distinct
-        ssc.email as contact_email,
-        first_value(ssc.contact_id) over (partition by ssc.email order by ssc.contact_created_at desc) as last_sf_contact_id
-    from {{ ref('stg_salesforce_deel__contacts') }} as ssc
+        email as contact_email,
+        first_value(contact_id) over (partition by email order by contact_created_at desc, contact_id asc) as last_sf_contact_id
+    from {{ ref('stg_salesforce_deel__contacts') }}
     where
-        ssc.email is not null
-        and ssc.contact_id is not null
+        email is not null
+        and contact_id is not null
 ),
 
 last_paid_invoice as (
     select
-        client_profile_id as profile_id,
+        profile_id,
         max(paid_at) as last_paid_invoice
-    from {{ ref('base_invoices') }}
+    from invoices
     where
         type = 'PAYMENT'
         and is_paid = true
@@ -108,9 +154,9 @@ churn_input as (
 
 client_first_inv as (
     select
-        client_profile_id,
+        profile_id,
         min(payment_processed_at) as first_client_invoice_at
-    from {{ ref('base_invoices') }}
+    from invoices
     group by 1
 ),
 
@@ -280,7 +326,7 @@ tags as (
 
     select
         profile_id,
-        array_agg(tag_name) as profile_current_admin_tags
+        array_agg(tag_name) within group (order by tag_name) as profile_current_admin_tags
     from {{ ref('product_admin_tags') }}
     where profile_id is not null
     group by 1
@@ -325,196 +371,202 @@ mass_uploads as (
             on ej.etl_job_id = edr.job_id
     where ej.preset in ('payg_work_reports', 'milestone_reports', 'adjustment_reports')
     group by 1
+),
+
+final as (
+    select distinct
+        bp.profile_id,
+        bp.profile_uuid,
+        bp.user_id,
+        bp.team_id,
+        bp.profile_type,
+        bp.is_employee,
+        bp.created_at,
+        bp.email,
+        bp.domain,
+        bp.domain_type,
+        bp.name,
+        bp.country as country,
+        bp.kyc,
+        coalesce(demo_profiles.demo_profile_id is not null, false) as is_demo_profile,
+        bp.job_title,
+        bp.is_compliance_review_confirmed,
+        bp.first_time_invoice_review_status,
+        bp.has_accepted_get_hired_program,
+        case
+            when bp.profile_id = 270222 then 9644 -- ciklum -- TODO to be removed after shield release + comp. strucutre review https://letsdeel.atlassian.net/browse/DR-1864
+            when bp.profile_id = 100996 then 3884 -- bitpanda
+            when bp.profile_id = 146894 then 33070 -- atelusinternational
+            else coalesce(bp.last_organization_id, lco.last_organization_id, lop.last_organization_id)
+        end as last_organization_id,
+        bp.timezone,
+        bp.first_name,
+        bp.middle_name,
+        bp.last_name,
+        {{ english_characters_only('bp.first_name') }} as first_name_english_characters,
+        {{ english_characters_only('bp.last_name') }} as last_name_english_characters,
+        bp.username,
+        coalesce(bp.birth_date, pi.birth_date) as birth_date,
+        bp.age,
+        bp.age_bracket,
+        bp.age_bracket_year,
+        bp.citizen_country,
+        bp.residential_country,
+        bp.tax_residence_country,
+        bp.residential_province,
+        bp.city,
+        bp.street,
+        bp.zip,
+        bp.phone_number,
+        bp.legal_company_name,
+        bp.company_country,
+        bp.company_province,
+        bp.company_city,
+        bp.company_zip,
+        bp.company_street,
+        bp.company_timezone,
+        bp.company_type,
+        bp.company_tax_id,
+        bp.company_personal_citizen,
+        bp.company_personal_id_type,
+        bp.company_personal_id,
+        bp.is_auto_withdraw_enabled,
+        coalesce(int_emp.profile_id is not null, false) as is_deel_employee,
+
+        -- Clients
+        ci.last_saas_revenue_date,
+        case
+            when ci.last_saas_revenue_date is null then null
+            when
+                date_trunc('month', ci.last_saas_revenue_date)
+                < date_trunc('month', current_timestamp() - interval '2 months') then true
+            else false
+        end as is_churn,
+        lpi.last_paid_invoice,
+        csci.last_sf_contact_id,
+        case
+            when dtp.owner_id is null then 'no_team'
+            when dtp.owner_id = bp.profile_id then 'team_owner'
+            else 'team_member'
+        end as team_status,
+        case
+            when dop.creator_profile_id is null then 'no_org'
+            when dop.creator_profile_id = bp.profile_id then 'org_owner'
+            else 'org_member'
+        end as org_status,
+        dtp.role as team_role_latest,
+        dop.role as org_role_latest,
+        bp.last_login,
+        iff(od.opp_domain is null, false, true) as is_opportunity_with_that_domain,
+        fpwd.profile_id as pid_test,
+        iff(fpwd.profile_id is not null, true, false) as is_first_profile_with_domain,
+        iff(
+            bp.domain_type = 'professional_domain'
+            and team_status in ('no_team', 'team_owner')
+            and org_status in ('no_org', 'org_owner')
+            and is_opportunity_with_that_domain = false
+            and is_first_profile_with_domain = true, true, false
+        ) as is_self_signup,
+        dd2.days_from_dispute_to_cdd1_approval,
+        mass_uploads.count_ic_mass_work_uploads,
+        mass_uploads.count_ic_mass_work_uploads_with_errors,
+        dd2.cdd1_approval_date,
+        fci.first_client_invoice_at,
+        cea.last_email_login_at,
+        eo.email_onboarded_at, -- for clients and contractors
+        os.onboarding_status,
+
+        -- Contractors
+        cu.card_user_id,
+        cu.contractor_id is not null as is_deel_card_user,
+        cu.created_at as got_deel_card_at,
+        cu.card_user_id is not null and cu.has_active_card as has_active_deel_card,
+        cu.card_user_id is not null and cu.has_active_card and cu.num_approved_transactions > 0 as is_active_deel_card_user,
+        cadv.total_advances,
+        case
+            when cadv.total_advances = 1 then 'one-time'
+            when cadv.total_advances > 1 then 'repeat'
+            else 'no advances'
+        end as advance_user_type,
+        cwm.preferred_withdrawal_method,
+        cwm.preferred_withdrawal_currency::varchar as preferred_withdrawal_currency,
+        cf.total_contractor_uploaded_files,
+        case
+            when fri.invitee_profile_id is not null then 'referral'
+            when fl.lead_email is not null then 'firstbase'
+        end as user_source_type,
+        (bc.profile_id is not null) as is_contractor_blocked,
+        bc.profile_blocked_at,
+        bp.archived_at,
+        ebp.employee_has_contractor_profile,
+        dc.profile_id is not null as is_deel_community_user,
+        dop.is_deel_hr_enabled,
+        dop.is_global_payroll_enabled,
+        ea.contractor_id is not null as is_eligible_for_advance,
+        tg.profile_current_admin_tags
+    from
+        {{ ref('stg_deel_public__profile') }} as bp
+        -- Clients
+        left join deduping_team_profile as dtp
+            on bp.profile_id = dtp.profile_id
+        left join deduping_organization_profile as dop
+            on bp.profile_id = dop.profile_id
+        left join opportunity_domains as od
+            on split_part(split_part(bp.email, '@', 2), '.', 1) = od.opp_domain
+        left join first_profile_with_domain as fpwd
+            on bp.profile_id = fpwd.profile_id
+        left join last_client_org as lco
+            on bp.profile_id = lco.profile_id
+        left join last_org_per_profile_invoice as lop
+            on bp.profile_id = lop.profile_id_new
+        left join clean_sf_contact_info as csci
+            on bp.email = csci.contact_email
+        left join last_paid_invoice as lpi
+            on bp.profile_id = lpi.profile_id
+        left join churn_input as ci
+            on bp.profile_id = ci.profile_id
+        left join {{ ref('stg_deel_public__referral_invitations') }} as fri
+            on bp.profile_id = fri.invitee_profile_id
+        left join firstbase_leads as fl
+            on bp.email = fl.lead_email
+        left join dispute_duration_2 as dd2
+            on bp.profile_id = dd2.profileid
+        -- Contractors
+        left join deel_cards_users as cu
+            on bp.profile_id = cu.contractor_id
+        left join contractor_advances as cadv
+            on bp.profile_id = cadv.profile_id
+        left join contractor_withdrawal_method as cwm
+            on bp.profile_id = cwm.profile_id
+        left join contractor_files_count as cf
+            on bp.profile_id = cf.profile_id
+        left join employee_profiles_with_both_profiles as ebp
+            on bp.profile_id = ebp.profile_id
+        left join blocked_contractors as bc
+            on bp.profile_id = bc.profile_id
+        left join deel_community as dc
+            on bp.profile_id = dc.profile_id
+        left join eligible_for_advance as ea
+            on bp.profile_id = ea.contractor_id
+        left join client_first_inv as fci
+            on bp.profile_id = fci.profile_id
+        left join client_email_active as cea
+            on bp.profile_id = cea.profile_id
+        left join email_onboarded as eo
+            on bp.profile_id = eo.profile_id
+        left join onboarding_status as os
+            on bp.profile_id = os.profile_id
+        left join tags as tg
+            on bp.profile_id = tg.profile_id
+        left join personal_info as pi
+            on bp.profile_id = pi.employee_id
+        left join internal_employees as int_emp
+            on bp.profile_id = int_emp.profile_id
+        left join demo_profiles
+            on bp.profile_id = demo_profiles.demo_profile_id
+        left join mass_uploads as mass_uploads
+            on bp.profile_id = mass_uploads.profile_id
 )
 
-select distinct
-    bp.profile_id,
-    bp.profile_uuid,
-    bp.user_id,
-    bp.team_id,
-    bp.profile_type,
-    bp.is_employee,
-    bp.created_at,
-    bp.email,
-    bp.domain,
-    bp.domain_type,
-    bp.name,
-    bp.country as country,
-    bp.kyc,
-    coalesce(demo_profiles.demo_profile_id is not null, false) as is_demo_profile,
-    bp.job_title,
-    bp.is_compliance_review_confirmed,
-    bp.first_time_invoice_review_status,
-    bp.has_accepted_get_hired_program,
-    case
-        when bp.profile_id = 270222 then 9644 -- ciklum -- TODO to be removed after shield release + comp. strucutre review https://letsdeel.atlassian.net/browse/DR-1864
-        when bp.profile_id = 100996 then 3884 -- bitpanda
-        when bp.profile_id = 146894 then 33070 -- atelusinternational
-        else coalesce(bp.last_organization_id, lco.last_organization_id, lop.last_organization_id)
-    end as last_organization_id,
-    bp.timezone,
-    bp.first_name,
-    bp.middle_name,
-    bp.last_name,
-    {{ english_characters_only('bp.first_name') }} as first_name_english_characters,
-    {{ english_characters_only('bp.last_name') }} as last_name_english_characters,
-    bp.username,
-    coalesce(bp.birth_date, pi.birth_date) as birth_date,
-    bp.age,
-    bp.age_bracket,
-    bp.age_bracket_year,
-    bp.citizen_country,
-    bp.residential_country,
-    bp.tax_residence_country,
-    bp.residential_province,
-    bp.city,
-    bp.street,
-    bp.zip,
-    bp.phone_number,
-    bp.legal_company_name,
-    bp.company_country,
-    bp.company_province,
-    bp.company_city,
-    bp.company_zip,
-    bp.company_street,
-    bp.company_timezone,
-    bp.company_type,
-    bp.company_tax_id,
-    bp.company_personal_citizen,
-    bp.company_personal_id_type,
-    bp.company_personal_id,
-    bp.is_auto_withdraw_enabled,
-    coalesce(int_emp.profile_id is not null, false) as is_deel_employee,
-
-    -- Clients
-    ci.last_saas_revenue_date,
-    case
-        when ci.last_saas_revenue_date is null then null
-        when
-            date_trunc('month', ci.last_saas_revenue_date)
-            < date_trunc('month', current_timestamp() - interval '2 months') then true
-        else false
-    end as is_churn,
-    lpi.last_paid_invoice,
-    csci.last_sf_contact_id,
-    case
-        when dtp.owner_id is null then 'no_team'
-        when dtp.owner_id = bp.profile_id then 'team_owner'
-        else 'team_member'
-    end as team_status,
-    case
-        when dop.creator_profile_id is null then 'no_org'
-        when dop.creator_profile_id = bp.profile_id then 'org_owner'
-        else 'org_member'
-    end as org_status,
-    dtp.role as team_role_latest,
-    dop.role as org_role_latest,
-    bp.last_login,
-    iff(od.opp_domain is null, false, true) as is_opportunity_with_that_domain,
-    iff(fpwd.profile_id is not null, true, false) as is_first_profile_with_domain,
-    iff(
-        bp.domain_type = 'professional_domain'
-        and team_status in ('no_team', 'team_owner')
-        and org_status in ('no_org', 'org_owner')
-        and is_opportunity_with_that_domain = false
-        and is_first_profile_with_domain = true, true, false
-    ) as is_self_signup,
-    dd2.days_from_dispute_to_cdd1_approval,
-    mass_uploads.count_ic_mass_work_uploads,
-    mass_uploads.count_ic_mass_work_uploads_with_errors,
-    dd2.cdd1_approval_date,
-    fci.first_client_invoice_at,
-    cea.last_email_login_at,
-    eo.email_onboarded_at, -- for clients and contractors
-    os.onboarding_status,
-
-    -- Contractors
-    cu.card_user_id,
-    cu.contractor_id is not null as is_deel_card_user,
-    cu.created_at as got_deel_card_at,
-    cu.card_user_id is not null and cu.has_active_card as has_active_deel_card,
-    cu.card_user_id is not null and cu.has_active_card and cu.num_approved_transactions > 0 as is_active_deel_card_user,
-    cadv.total_advances,
-    case
-        when cadv.total_advances = 1 then 'one-time'
-        when cadv.total_advances > 1 then 'repeat'
-        else 'no advances'
-    end as advance_user_type,
-    cwm.preferred_withdrawal_method,
-    cwm.preferred_withdrawal_currency::varchar as preferred_withdrawal_currency,
-    cf.total_contractor_uploaded_files,
-    case
-        when fri.invitee_profile_id is not null then 'referral'
-        when fl.lead_email is not null then 'firstbase'
-    end as user_source_type,
-    (bc.profile_id is not null) as is_contractor_blocked,
-    bc.profile_blocked_at,
-    bp.archived_at,
-    ebp.employee_has_contractor_profile,
-    dc.profile_id is not null as is_deel_community_user,
-    dop.is_deel_hr_enabled,
-    dop.is_global_payroll_enabled,
-    ea.contractor_id is not null as is_eligible_for_advance,
-    tg.profile_current_admin_tags
-from
-    {{ ref('stg_deel_public__profile') }} as bp
-    -- Clients
-    left join deduping_team_profile as dtp
-        on bp.profile_id = dtp.profile_id
-    left join deduping_organization_profile as dop
-        on bp.profile_id = dop.profile_id
-    left join opportunity_domains as od
-        on split_part(split_part(bp.email, '@', 2), '.', 1) = od.opp_domain
-    left join first_profile_with_domain as fpwd
-        on bp.profile_id = fpwd.profile_id
-    left join last_client_org as lco
-        on bp.profile_id = lco.profile_id
-    left join last_org_per_profile_invoice as lop
-        on bp.profile_id = lop.profile_id
-    left join clean_sf_contact_info as csci
-        on bp.email = csci.contact_email
-    left join last_paid_invoice as lpi
-        on bp.profile_id = lpi.profile_id
-    left join churn_input as ci
-        on bp.profile_id = ci.profile_id
-    left join {{ ref('stg_deel_public__referral_invitations') }} as fri
-        on bp.profile_id = fri.invitee_profile_id
-    left join firstbase_leads as fl
-        on bp.email = fl.lead_email
-    left join dispute_duration_2 as dd2
-        on bp.profile_id = dd2.profileid
-    -- Contractors
-    left join deel_cards_users as cu
-        on bp.profile_id = cu.contractor_id
-    left join contractor_advances as cadv
-        on bp.profile_id = cadv.profile_id
-    left join contractor_withdrawal_method as cwm
-        on bp.profile_id = cwm.profile_id
-    left join contractor_files_count as cf
-        on bp.profile_id = cf.profile_id
-    left join employee_profiles_with_both_profiles as ebp
-        on bp.profile_id = ebp.profile_id
-    left join blocked_contractors as bc
-        on bp.profile_id = bc.profile_id
-    left join deel_community as dc
-        on bp.profile_id = dc.profile_id
-    left join eligible_for_advance as ea
-        on bp.profile_id = ea.contractor_id
-    left join client_first_inv as fci
-        on bp.profile_id = fci.client_profile_id
-    left join client_email_active as cea
-        on bp.profile_id = cea.profile_id
-    left join email_onboarded as eo
-        on bp.profile_id = eo.profile_id
-    left join onboarding_status as os
-        on bp.profile_id = os.profile_id
-    left join tags as tg
-        on bp.profile_id = tg.profile_id
-    left join personal_info as pi
-        on bp.profile_id = pi.employee_id
-    left join internal_employees as int_emp
-        on bp.profile_id = int_emp.profile_id
-    left join demo_profiles
-        on bp.profile_id = demo_profiles.demo_profile_id
-    left join mass_uploads as mass_uploads
-        on bp.profile_id = mass_uploads.profile_id
+select *
+from final
