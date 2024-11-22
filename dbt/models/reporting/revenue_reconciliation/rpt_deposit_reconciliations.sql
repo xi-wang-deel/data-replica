@@ -18,6 +18,26 @@ with account_mapping as (
             as account_mapping (account_number, type)
 ),
 
+child_invoices as (
+    select *
+    from {{ ref('int_child_invoices') }}
+),
+
+deposit_liabilities as (
+    select *
+    from {{ ref('deposit_liabilities') }}
+),
+
+refund_statements as (
+    select *
+    from {{ ref('int_refund_statements') }}
+),
+
+credit_notes as (
+    select *
+    from {{ ref('int_credit_notes') }}
+),
+
 base_ns as (
     select
         case
@@ -30,17 +50,22 @@ base_ns as (
         tl.journal_entry_id::string as journal_entry_id,
         tl.account_number as ns_account_number,
         am.type,
+        tl.created_by_email as ns_created_by_email,
+        coalesce(rs.invoice_id is not null, false) as is_refund_statement_invoice,
+
         sum(tl.lc_amount) as ns_lc_amount,
-        sum(tl.usd_amount) as ns_usd_amount
+        sum(tl.usd_amount) as ns_usd_amount,
+        iff(ns_lc_amount < 0, 'refund', 'deposit') as transaction_type,
 
     from {{ ref('rpt_netsuite_transaction_lines') }} as tl
         left join account_mapping as am
             on tl.account_number::string = am.account_number::string
+        left join refund_statements as rs
+            on tl.invoice_id = rs.invoice_id
     where
         true
         and ns_account_number in ('210442', '210221', '210440', '210222') /* eor, shield and gp accounts */
         and tl.reversal_date is null
-        and tl.lc_amount > 0
     group by all
 ),
 
@@ -49,7 +74,6 @@ base_deposits as (
         l.invoice_id,
         l.contract_id,
         l.parent_invoice_id,
-        c.adjusted_parent_invoice_id, /* it's used for gp and shield invoices */
         am.account_number,
 
         l.type,
@@ -57,14 +81,16 @@ base_deposits as (
         l.deposit_currency,
         l.payment_currency,
 
-        l.transacted_date,
+        ci.issued_at,
 
         sum(l.amount) as lc_amount,
         sum(l.invoice_amount_usd) as usd_amount
 
-    from {{ ref('deposit_liabilities') }} as l
+    from deposit_liabilities as l
         left join {{ ref('fintech_child_invoices') }} as c
             on l.invoice_id = c.invoice_id
+        left join child_invoices as ci
+            on l.invoice_id = ci.invoice_id
         left join account_mapping as am
             on
                 l.type = am.type
@@ -74,19 +100,44 @@ base_deposits as (
     group by all
 ),
 
-joined_data as ( /* join ns and deposit liabilities*/
+base_refunds as (
+    select
+        l.contract_id,
+        l.parent_invoice_id as invoice_id,
+
+        l.type,
+        l.transaction_type,
+        rs.currency as deposit_currency,
+        rs.payment_currency,
+
+        ci.issued_at,
+
+        sum(rs.payment_amount) as lc_amount,
+        sum(rs.payment_amount_usd) as usd_amount
+    from deposit_liabilities as l
+        left join child_invoices as ci
+            on l.invoice_id = ci.invoice_id
+        left join credit_notes as rs
+            on l.invoice_id = rs.invoice_id
+    where
+        l.transaction_type = 'refund'
+        and l.type = 'eor'
+    group by all
+),
+
+base_deposits_joined_ns as ( /* join ns and deposit liabilities*/
     select
         l.invoice_id,
         l.contract_id,
         coalesce(ns.type, ns_shield_gp.type, l.type) as type,
-        l.transaction_type,
+        coalesce(ns.transaction_type, ns_shield_gp.transaction_type, l.transaction_type) as transaction_type,
         l.deposit_currency,
         l.lc_amount,
         l.usd_amount,
-        l.transacted_date,
+        l.issued_at,
         l.payment_currency,
 
-
+        coalesce(ns.ns_created_by_email, ns_shield_gp.ns_created_by_email) as ns_created_by_email,
         coalesce(ns.ns_transaction_id, ns_shield_gp.ns_transaction_id) as ns_transaction_id,
         coalesce(ns.invoice_id, ns_shield_gp.invoice_id) as ns_invoice_id,
         coalesce(ns.ns_transaction_date, ns_shield_gp.ns_transaction_date) as ns_transaction_date,
@@ -105,11 +156,56 @@ joined_data as ( /* join ns and deposit liabilities*/
             on
                 l.invoice_id = ns.invoice_id
                 and l.type in ('eor')
+                and ns.is_refund_statement_invoice = false
 
         left join base_ns as ns_shield_gp
             on
                 l.invoice_id = ns_shield_gp.invoice_id
                 and l.type in ('gp', 'shield')
+                and ns_shield_gp.is_refund_statement_invoice = false
+),
+
+base_refunds_joined_ns as (
+    select
+        l.invoice_id,
+        l.contract_id,
+        coalesce(l.type, ns.type) as type,
+        coalesce(l.transaction_type, ns.transaction_type) as transaction_type,
+        l.deposit_currency,
+        l.lc_amount,
+        l.usd_amount,
+        l.issued_at,
+        l.payment_currency,
+
+        ns.ns_created_by_email,
+        ns.ns_transaction_id as ns_transaction_id,
+        ns.invoice_id as ns_invoice_id,
+        ns.ns_transaction_date as ns_transaction_date,
+        ns.ns_account_number as ns_account_number,
+        ns.ns_currency as ns_currency,
+        ns.journal_entry_id as ns_journal_entry_id,
+        ns.ns_usd_amount as ns_usd_amount_support,
+        ns.ns_lc_amount as ns_lc_amount_support,
+
+        coalesce(ns_lc_amount_support, 0) as ns_lc_amount,
+        coalesce(ns_usd_amount_support, 0) as ns_usd_amount
+
+    from base_refunds as l
+        left join base_ns as ns
+            on
+                l.invoice_id = ns.invoice_id
+                and l.type in ('eor')
+                and ns.is_refund_statement_invoice = true
+),
+
+platform_joined_ns as (
+    select *
+    from base_deposits_joined_ns
+
+    union all
+
+    select *
+    from base_refunds_joined_ns
 ),
 
 only_ns as ( /* union NS JE that were not able to join in the CTE above, many cases because it's missing the invoice_id */
@@ -117,13 +213,14 @@ only_ns as ( /* union NS JE that were not able to join in the CTE above, many ca
         null as invoice_id,
         null as contract_id,
         type,
-        null as transaction_type,
+        transaction_type,
         null as deposit_currency,
         null as lc_amount,
         null as usd_amount,
-        null as transacted_date,
+        null as issued_at,
         null as payment_currency,
 
+        ns_created_by_email,
         ns_transaction_id,
         invoice_id as ns_invoice_id,
         ns_transaction_date,
@@ -138,18 +235,18 @@ only_ns as ( /* union NS JE that were not able to join in the CTE above, many ca
 
     where not exists (
         select 1
-        from joined_data as t
+        from platform_joined_ns as t
         where t.ns_journal_entry_id = b.journal_entry_id
     )
 ),
 
 unioned_data as ( /* join all data */
-    select * from joined_data
+    select * from platform_joined_ns
     union all
     select * from only_ns
 ),
 
-unioned_data_joined as (
+unioned_data_with_invoice_categorization as ( /* bring invoice field to categorize rows in match_case_description */
     select
         ud.*,
         ps.invoice_id is not null as is_parent_invoice,
@@ -157,14 +254,14 @@ unioned_data_joined as (
     from unioned_data as ud
         left join {{ ref('int_payment_statements') }} as ps
             on ud.ns_invoice_id = ps.invoice_id
-        left join {{ ref('int_child_invoices') }} as ci
+        left join child_invoices as ci
             on ud.ns_invoice_id = ci.invoice_id
 ),
 
 final as ( /* add categorical fields and booleans descriptions */
     select
     -- IDs
-        {{ dbt_utils.generate_surrogate_key(['invoice_id', 'ns_journal_entry_id', 'contract_id', 'ns_transaction_id', 'ns_account_number']) }}
+        {{ dbt_utils.generate_surrogate_key(['invoice_id','payment_currency', 'ns_invoice_id','ns_journal_entry_id', 'contract_id', 'ns_transaction_id', 'ns_account_number']) }}
             as unique_key,
         invoice_id,
         ns_invoice_id,
@@ -184,6 +281,7 @@ final as ( /* add categorical fields and booleans descriptions */
         deposit_currency,
         payment_currency,
         ns_currency,
+        ns_created_by_email,
         -- fullname,
 
         -- Numerics
@@ -196,8 +294,8 @@ final as ( /* add categorical fields and booleans descriptions */
 
         -- Booleans
         coalesce(abs(lc_amount - ns_lc_amount) < 5, false) as close_match,
-        coalesce(transacted_date::date = ns_transaction_date::date, false) as is_deposit_date_match,
-        coalesce(date_trunc(month, transacted_date) = date_trunc(month, ns_transaction_date), false) as is_deposit_year_month_match,
+        coalesce(issued_at::date = ns_transaction_date::date, false) as is_deposit_date_match,
+        coalesce(date_trunc(month, issued_at) = date_trunc(month, ns_transaction_date), false) as is_deposit_year_month_match,
         abs(diff_lc) <= 1 as is_lc_amount_approximate_match,
         abs(diff_usd) <= 5 as is_usd_amount_approximate_match,
         coalesce(deposit_currency = ns_currency, false) as is_currency_match,
@@ -222,13 +320,13 @@ final as ( /* add categorical fields and booleans descriptions */
         count(*) over (partition by ns_journal_entry_id) > 1 as is_dup_ns_je,
 
         -- Dates
-        transacted_date,
+        issued_at as transacted_date,
         ns_transaction_date
 
         -- Timestamps
 
         -- Semi-structured data
-    from unioned_data_joined
+    from unioned_data_with_invoice_categorization
 )
 
 select *

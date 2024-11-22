@@ -27,3 +27,7 @@ models:
       - name: net_amount
         description: |
           {{ doc("stg_netsuite_deel__transaction_lines__net_amount") }}
+
+      - name: created_by_email
+        description: |
+          {{ doc("rpt_netsuite_transaction_lines__created_by_email") }}          

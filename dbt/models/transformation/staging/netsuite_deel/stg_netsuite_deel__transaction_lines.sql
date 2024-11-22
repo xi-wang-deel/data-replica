@@ -2,7 +2,7 @@
 
 {{
   config(
-    materialized = 'table',
+    materialized = 'view',
     schema = 'netsuite',
     unique_key = 'uniquekey',
     tags = ['daily']
@@ -15,7 +15,8 @@ with final as (
         uniquekey as unique_key,
         transaction as transaction_id,
         expenseaccount as account_id,
-
+        custcol_original_deposit_invoiceid,
+        custcol_deal_inv_number,
         -- Strings
         memo,
         -- Numerics

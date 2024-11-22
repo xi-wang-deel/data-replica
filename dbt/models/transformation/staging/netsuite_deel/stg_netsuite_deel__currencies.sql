@@ -2,7 +2,7 @@
 
 {{
   config(
-    materialized = 'table',
+    materialized = 'view',
     schema = 'netsuite',
     unique_key = 'id',
     tags = ['daily']

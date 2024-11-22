@@ -10,8 +10,11 @@
 with stg_netsuite_deel__transaction_lines as (
     select
         *,
-        memo like 'https://admin.deel.network/invoices/single%' as is_tl_memo_invoice,
-        iff(is_tl_memo_invoice, replace(memo, 'https://admin.deel.network/invoices/single/', ''), null)::string as transaction_line_invoice_id
+        iff(memo like 'https://admin.deel.network/invoices/single%', replace(memo, 'https://admin.deel.network/invoices/single/', ''), null)::string
+            as admin_link_invoice_id,
+        iff(memo like 'Client deposit%', replace(memo, 'Client deposit ', ''), null)::string as client_deposit_invoice_id,
+        coalesce(admin_link_invoice_id, client_deposit_invoice_id, custcol_original_deposit_invoiceid, custcol_deal_inv_number)
+            as transaction_line_invoice_id
     from {{ ref('stg_netsuite_deel__transaction_lines') }}
 ),
 
@@ -32,6 +35,8 @@ final as (
         nsacc.account_type,
         c.symbol as currency,
         tl.memo,
+        e.email as created_by_email,
+
         -- Numerics
         tl.net_amount * -1 as lc_amount,
         round((tl.net_amount * t.exchange_rate), 2) * -1 as usd_amount,
@@ -58,6 +63,9 @@ final as (
             on tl.account_id = nsacc.account_id
         left join {{ ref('stg_netsuite_deel__currencies') }} as c
             on t.currency_id = c.currency_id
+        left join {{ ref('stg_netsuite_deel__employee') }} as e
+            on t.created_by_employee_id = e.employee_id
+
 )
 
 select *

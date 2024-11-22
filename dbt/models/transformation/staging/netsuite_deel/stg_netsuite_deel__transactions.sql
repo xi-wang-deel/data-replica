@@ -2,7 +2,7 @@
 
 {{
   config(
-    materialized = 'table',
+    materialized = 'view',
     schema = 'netsuite',
     unique_key = 'id',
     tags = ['daily']
@@ -18,6 +18,7 @@ with final as (
         tranid as journal_entry_id,
         currency as currency_id,
         externalid as external_id,
+        createdby as created_by_employee_id,
 
         -- Strings
         custbody_deel_link_to_inv as link_to_inv,

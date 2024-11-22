@@ -31,6 +31,10 @@ models:
         description: |
           {{ doc("rpt_deposit_reconciliations__ns_journal_entry_id") }}
 
+      - name: created_by_email
+        description: |
+          {{ doc("rpt_netsuite_transaction_lines__created_by_email") }}          
+
       - name: close_match
         description: |
           {{ doc("rpt_deposit_reconciliations__close_match") }}
