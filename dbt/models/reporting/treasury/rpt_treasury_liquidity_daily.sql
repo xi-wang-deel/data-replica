@@ -1,0 +1,254 @@
+-- rpt_treasury_liquidity_daily
+
+{{ config(
+    materialized = 'table',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = 'treasury',
+    tags = ['hourly']
+) }}
+
+with load_dim_date as (
+    select
+        date,
+        date_trunc('month', date) as month,
+        is_month_last_day_or_now
+
+    from {{ ref('dim_date') }}
+    where date between '2020-01-01' and dateadd('month', 1, current_date)
+),
+
+-- cash components
+cash_base as (
+    select
+        bal.date as date,
+        sum(bal.usd_balance) as total_cash,
+        sum(
+            case
+                when
+                    bal.currency in ('AMD', 'ALL', 'BAM', 'INR', 'IDR', 'PHP', 'TWD', 'KRW', 'RWF', 'COP', 'BOB', 'ARS', 'BRL', 'RUB', 'CNY', 'UAY')
+                    then bal.usd_balance
+            end
+        ) as exotic_currency_accounts,
+
+        sum(case
+            when bal.financial_account_id in (
+                8455, 8456, 5541, 5546, 5543, 4969, 5544, 5542, 5545, 4970, 5547, 4019,
+                4020, 4016, 4018, 4015, 4014, 4021, 4012, 4013, 4022, 4011, 4024, 4017, 4023, 4025
+            ) then bal.usd_balance
+        end) as notional_pool_accounts,
+        sum(case when acc.financial_account_id in (482, 480, 1001) then bal.usd_balance end) as short_term_investments,
+        sum(case when acc.account_type = 'Investments' and acc.financial_account_id not in (482, 480, 1001) then bal.usd_balance end)
+            as medium_long_term_investments,
+        sum(case when acc.account_type = 'Local Bank' then bal.usd_balance end) as local_bank_accounts,
+        sum(case when acc.account_type = 'PSP' then bal.usd_balance end) as psp_accounts
+
+    from {{ ref('fact_last_treasury_balance_per_day') }} as bal
+        left join {{ ref('dim_treasury_account') }} as acc
+            on bal.financial_account_id = acc.financial_account_id
+    group by all
+),
+
+-- liability components
+liability_base as (
+    select
+        date,
+        eor_usd_amount_out,
+        contractor_usd_amount_out,
+        gp_usd_amount_out,
+        tms_taxes_and_exp_usd_amount_out,
+        tms_ap_usd_amount_out
+
+    from {{ ref('rpt_cash_burn_daily') }}
+),
+
+-- liability components monthly
+liability_base_monthly as (
+    select
+        date_trunc('month', date) as month,
+        sum(tms_ap_usd_amount_out) as tms_ap_usd_monthly_amount_out
+
+    from {{ ref('rpt_cash_burn_daily') }}
+        group by all
+),
+
+ic_balance as (
+    select
+        balance_date as date,
+        sum(balance_eod_usd) as ic_balance_usd
+
+    from {{ ref('contractor_balances_daily') }}
+    group by all
+),
+
+-- deposits
+deposits_outstanding as (
+    select
+        transacted_date as date,
+        sum(case when transaction_type = 'deposit' then invoice_amount_usd_todays_fx_rate else 0 end) as deposit_in,
+        sum(case when transaction_type = 'refund' then abs(invoice_amount_usd_todays_fx_rate) else 0 end) as deposit_out,
+        coalesce(sum(invoice_amount_usd_todays_fx_rate), 0) as daily_deposits,
+        sum(daily_deposits) over (order by date) as deposit_usd_running_bal
+
+    from {{ ref('deposit_liabilities') }}
+    group by all
+),
+
+--eor payouts
+pre_compute_eor_payouts as (
+    select
+        pp.due_date as due_date,
+        round(sum(pp.amount / fx.fx_rate), 2) as amount_expected_payouts_usd
+
+    from {{ ref('stg_deel_employment__payout_packages') }} as pp
+        left join {{ ref('int_forex') }} as fx
+            on
+                pp.currency = fx.to_currency
+                and pp.created_at::date = fx.conversion_date
+        left join {{ ref('fact_payroll_cycles') }} as pc
+            on pp.payroll_event_id = pc.payroll_event_id
+    where
+        pp.deleted_at is null
+        and pp.status in ('CREATED', 'IN_PROGRESS')
+        and pp.payout_type in ('EOR_LIABILITIES', 'EOR_OFFCYCLE', 'EOR_SALARY')
+        and pp.informational_status in ('EXECUTIONAL')
+        and pc.experience_type not in ('PEO')
+    group by all
+),
+
+eor_payouts as (
+    select
+        due_date as date,
+        sum(amount_expected_payouts_usd) as eor_expected_payouts_usd
+
+    from pre_compute_eor_payouts
+    group by all
+),
+
+eor_payouts_monthly as (
+    select
+        date_trunc('month', due_date) as month,
+        sum(amount_expected_payouts_usd) as eor_monthly_expected_payouts_usd
+
+    from pre_compute_eor_payouts
+    group by all
+),
+
+-- expected gp payouts
+pre_compute_gp_payouts as (
+    select
+        pp.due_date as due_date,
+        round(sum(pp.amount / fx.fx_rate), 2) as amount_expected_payouts_usd
+
+    from {{ ref('stg_deel_employment__payout_packages') }} as pp
+        left join {{ ref('int_forex') }} as fx
+            on
+                pp.currency = fx.to_currency
+                and pp.created_at::date = fx.conversion_date
+        left join {{ ref('fact_payroll_cycles') }} as pc
+            on pp.payroll_event_id = pc.payroll_event_id
+    where
+        pp.deleted_at is null
+        and pp.status in ('CREATED', 'IN_PROGRESS')
+        and pp.payout_type in ('GP_LIABILITIES', 'GP_SALARY', 'GP_OFFCYCLE')
+        and pp.informational_status in ('EXECUTIONAL')
+        and pc.experience_type not in ('PEO')
+    group by all
+),
+
+gp_payouts as (
+    select
+        due_date as date,
+        sum(amount_expected_payouts_usd) as gp_expected_payouts_usd
+
+    from pre_compute_gp_payouts
+    group by all
+),
+
+gp_payouts_monthly as (
+    select
+        date_trunc('month', due_date) as month,
+        sum(amount_expected_payouts_usd) as gp_monthly_expected_payouts_usd
+
+    from pre_compute_gp_payouts
+    group by all
+),
+
+pending_payments as (
+    select
+        date as date,
+        is_month_last_day_or_now,
+        sum(case when overdue_days_cnt <= 30 then round(amount_usd, 2) end) as pending_invoice_payments_usd -- 30 days or less overdue
+
+    from {{ ref('fact_credit_control') }}
+    group by all
+),
+
+final as (
+    select
+        -- date
+        ldd.date,
+
+        -- eom identifiers
+        ldd.is_month_last_day_or_now,
+
+        -- cash base
+        cb.total_cash,
+        cb.exotic_currency_accounts,
+        cb.notional_pool_accounts,
+        cb.short_term_investments,
+        cb.medium_long_term_investments,
+        cb.local_bank_accounts,
+        cb.psp_accounts,
+
+        -- pending payments
+        pp.pending_invoice_payments_usd,
+
+        -- liabilities
+        b.tms_taxes_and_exp_usd_amount_out,
+        b.tms_ap_usd_amount_out,
+        lbm.tms_ap_usd_monthly_amount_out,
+
+        -- eor payouts
+        b.eor_usd_amount_out,
+        coalesce(eor.eor_expected_payouts_usd, 0) as eor_expected_payouts_usd,
+        coalesce(epm.eor_monthly_expected_payouts_usd, 0) as eor_monthly_expected_payouts_usd,
+
+        -- gp payouts
+        b.gp_usd_amount_out,
+        coalesce(gp.gp_expected_payouts_usd, 0) as gp_expected_payouts_usd,
+        coalesce(gpm.gp_monthly_expected_payouts_usd, 0) as gp_monthly_expected_payouts_usd,
+
+        -- deposit outstanding
+        d.deposit_in,
+        d.deposit_out,
+        d.deposit_usd_running_bal,
+
+        -- ic payouts
+        b.contractor_usd_amount_out,
+        ic.ic_balance_usd
+
+
+    from load_dim_date as ldd
+        left join cash_base as cb
+            on ldd.date = cb.date
+        left join liability_base as b
+            on ldd.date = b.date
+        left join liability_base_monthly as lbm
+            on ldd.month = lbm.month
+        left join ic_balance as ic
+            on ldd.date = ic.date
+        left join deposits_outstanding as d
+            on ldd.date = d.date
+        left join eor_payouts as eor
+            on ldd.date = eor.date
+        left join eor_payouts_monthly as epm
+            on ldd.month = epm.month
+        left join gp_payouts as gp
+            on ldd.date = gp.date
+        left join gp_payouts_monthly as gpm
+            on ldd.month = gpm.month
+        left join pending_payments as pp
+            on ldd.date = pp.date
+)
+
+select * from final
