@@ -533,6 +533,13 @@ view: dim_organization {
     sql: ${TABLE}.slack_channel_name ;;
   }
 
+  dimension: line_item_approval_policy_type {
+    group_label: "1) Organization Dimensions"
+    type: string
+    sql: ${TABLE}.line_item_approval_policy_type ;;
+    description: "Shows the type of approval policy the organization has for the line item approval. Can be custom, default or null."
+  }
+
 #}
 
 ##################

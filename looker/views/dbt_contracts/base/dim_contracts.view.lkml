@@ -769,6 +769,13 @@ with a single user_id. This id is only used in the back-end of the app"
     description: "Boolean flag to indicate that contractor is paid through external payment provider"
   }
 
+  dimension: ic_is_used_in_line_item_approval_framework {
+    group_label: "Contract IC specific info"
+    type: yesno
+    sql: ${TABLE}.ic_is_used_in_line_item_approval_framework ;;
+    description: "Shows true if the given contract had line items that is using the new approval framework."
+  }
+
   dimension: is_abandoned_ic_contract {
     group_label: "Contract IC specific info"
     type: yesno
