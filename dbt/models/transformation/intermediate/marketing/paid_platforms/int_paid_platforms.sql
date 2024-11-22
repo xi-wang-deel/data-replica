@@ -89,7 +89,7 @@ unioned as (
 aggregated as (
     select
         traffic_date,
-        iso_country_code_2,
+        upper(iso_country_code_2) as iso_country_code_2,
         ad_name,
         lower(campaign_name) as campaign_name,
         lower(campaign_join_key) as campaign_join_key,

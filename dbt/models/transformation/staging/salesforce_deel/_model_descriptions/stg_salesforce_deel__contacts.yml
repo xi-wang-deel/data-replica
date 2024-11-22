@@ -155,6 +155,34 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_contacts__mql_reason") }}
 
+      - name: utm_params
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__utm_params") }}
+
+      - name: utm_campaign
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__utm_campaign") }}
+
+      - name: utm_medium
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__utm_medium") }}
+
+      - name: utm_source
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__utm_source") }}
+
+      - name: utm_content
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__utm_content") }}
+
+      - name: utm_term
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__utm_term") }}
+
+      - name: utm_place
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__utm_place") }}
+
       - name: sales_ready_date
         description: |
           {{ doc("stg_salesforce_deel_contacts__sales_ready_date") }}

@@ -9,15 +9,12 @@
 with campaign_stats as (
     select
         *,
-        iff(contains(utm_campaign, ':'), split_part(utm_campaign, ':', 1), null) as medium,
-        iff(contains(utm_campaign, ':'), split_part(utm_campaign, ':', 2), null) as source,
+        coalesce(start_date, campaign_created_at::date) as traffic_date,
+        iff(contains(utm_campaign, ':'), split_part(utm_campaign, ':', 1), null) as platform_medium,
+        iff(contains(utm_campaign, ':'), split_part(utm_campaign, ':', 2), null) as platform_source,
         iff(contains(utm_campaign, ':'), split_part(utm_campaign, ':', 3), null) as campaign,
-        split_part(campaign, '_', 1) as region,
-        split_part(split_part(campaign, '-', 3), '_', 1) as country
+        split_part(split_part(campaign, '-', 3), '_', 1) as iso_country_code_2,
     from {{ ref('stg_salesforce_deel__campaigns') }}
-    where
-        campaign_type in ('Tradeshow', 'Hosted Event', 'Webinar')
-        or is_download_campaign = true
 ),
 
 campaign_members as (
@@ -28,21 +25,50 @@ campaign_members as (
     group by 1
 ),
 
-aggregated as (
+events_base as (
     select
-        cs.start_date as traffic_date,
+        cs.traffic_date,
         cs.campaign as campaign_name,
         cs.campaign as campaign_join_key,
-        cs.source as platform_source,
-        cs.medium as platform_medium,
-        upper(cs.country) as iso_country_code_2,
+        cs.platform_source,
+        cs.platform_medium,
+        cs.iso_country_code_2,
         coalesce(sum(cs.cost), 0) as cost,
-        coalesce(sum(case when cs.campaign_type in ('Tradeshow', 'Hosted Event', 'Webinar') then cm.num_campaign_members end), 0) as num_attendees,
-        count(distinct case when cs.campaign_type in ('Tradeshow', 'Hosted Event', 'Webinar') then cs.campaign_id end) as num_events,
-        coalesce(sum(case when cs.is_download_campaign = true then cm.num_campaign_members end), 0) as num_downloads
+        count(cs.campaign_id) as num_events,
+        coalesce(sum(num_campaign_members), 0) as num_attendees,
+        null as num_downloads
     from campaign_stats as cs
-        left join campaign_members as cm on cs.campaign_id = cm.campaign_id
+        left join campaign_members as cm
+            on cs.campaign_id = cm.campaign_id
+    where cs.campaign_type in ('Tradeshow', 'Hosted Event', 'Webinar')
     group by all
+),
+
+downloads_base as (
+    select
+        cs.traffic_date,
+        cs.campaign_name as campaign_name,
+        cs.campaign_name as campaign_join_key,
+        cs.platform_source,
+        cs.platform_medium,
+        cs.iso_country_code_2,
+        coalesce(sum(cs.cost), 0) as cost,
+        null as num_events,
+        null as num_attendees,
+        coalesce(sum(num_campaign_members), 0) as num_downloads
+    from campaign_stats as cs
+        left join campaign_members as cm
+            on cs.campaign_id = cm.campaign_id
+    where cs.is_download_campaign = true
+    group by all
+),
+
+unioned as (
+    select * from events_base
+
+    union all
+
+    select * from downloads_base
 ),
 
 final as (
@@ -77,7 +103,7 @@ final as (
                                     'iso_country_code_2'
                                     ]
                                       ) }} as date_campaign_country_id
-    from aggregated
+    from unioned
 )
 
 select * from final

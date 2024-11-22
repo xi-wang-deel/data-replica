@@ -195,9 +195,6 @@ date_spine as (
             on d.date::date between r.start_date::date and r.end_date::date
 ),
 
-/* event though paid_platforms is aggregated, since we replace medium and source with marketing_program, we should re-aggregate to avoid duplicates.
-   e.g both facebook&paid-social and linkedin& paid-social are now marketing_program = paid_social
-*/
 final as (
     select
         ds.unique_key,

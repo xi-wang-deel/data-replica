@@ -16,10 +16,9 @@ with opportunities as (
         iff(is_marketing_influenced, 1, 0) as marketing_influenced,
         iff(sales_qualified_date is not null, 1, 0) as sales_qualified,
         iff(opportunity_won_date is not null, 1, 0) as closed_won
-    from {{ ref('int_salesforce_opportunities') }} -- TO DO: update with int_salesforce_opportunity_type_gtm model and opportunity_type_gtm field
+    from {{ ref('int_salesforce_opportunities') }}
     where opportunity_type_gtm = 'new_logo'
 ),
-
 
 opportunity_line_items as (
     select
@@ -33,26 +32,9 @@ opportunity_line_items as (
     group by 1, 2, 3
 ),
 
-
 accounts as (
     select * from {{ ref('stg_salesforce_deel__accounts') }}
 ),
-
-
-account_owner as (
-    select
-        user_id,
-        region,
-        sub_region,
-        segment
-    from {{ ref('stg_salesforce_deel__users') }}
-),
-
-
-contacts as (
-    select * from {{ ref('stg_salesforce_deel__contacts') }}
-),
-
 
 -- Contact Roles is used to identify all contacts linked to an opportunity
 opportunity_contact_roles as (
@@ -62,13 +44,11 @@ opportunity_contact_roles as (
     from {{ ref('stg_salesforce_deel__opportunity_contact_roles') }}
 ),
 
-
 touchpoints as (
     select *
     from {{ ref('int_attribution_touchpoints') }}
     where touchpoint_source != 'braze'
 ),
-
 
 touchpoints_with_opportunity_id as (
     select
@@ -79,28 +59,6 @@ touchpoints_with_opportunity_id as (
         left join opportunity_contact_roles as ocr
             on t.contact_id = ocr.contact_id
 ),
-
-
-account_conversions as (
-    select
-        a.account_id,
-        a.account_country_iso_code,
-        ao.region as account_owner_region,
-        ao.sub_region as account_owner_sub_region,
-        ao.segment as account_owner_segment,
-        max(iff(c.marketing_qualified_at is not null, 1, 0)) as accounts_marketing_qualified,
-        max(iff(c.first_demo_occurred_date is not null, 1, 0)) as accounts_demo_occurred,
-        max(iff(c.sales_ready_date is not null, 1, 0)) as accounts_sales_ready,
-        max(iff(c.sales_working_at is not null, 1, 0)) as accounts_sales_working
-    from
-        accounts as a
-        left join contacts as c
-            on a.account_id = c.account_id
-        left join account_owner as ao
-            on a.account_owner_id = ao.user_id
-    group by all
-),
-
 
 -- Join touchpoints to opportunities
 touchpoints_opportunities as (
@@ -145,26 +103,19 @@ touchpoints_conversions as (
         lower(topp.utm_medium) as utm_medium,
         lower(topp.utm_source) as utm_source,
         lower(topp.utm_campaign) as utm_campaign,
-        topp.utm_content,
-        topp.utm_term,
-        topp.utm_place,
+        lower(topp.utm_content) as utm_content,
+        lower(topp.utm_term) as utm_term,
+        lower(topp.utm_place) as utm_place,
         topp.salesforce_campaign_name,
         topp.touchpoint_source,
         topp.qualifying_source_category,
         coalesce(oli.business_unit, 'no_business_unit_attributed') as business_unit,
         coalesce(oli.primary_product_code, 'no_primary_product_attributed') as primary_product_code,
-        coalesce(ac.account_owner_region, 'no_region_attributed') as account_owner_region,
-        coalesce(ac.account_owner_sub_region, 'no_sub_region_attributed') as account_owner_sub_region,
-        coalesce(ac.account_owner_segment, 'no_segment_attributed') as account_owner_segment,
         coalesce(topp.opportunity_owner_sub_region, 'no_sub_region_attributed') as opportunity_owner_sub_region,
         coalesce(topp.opportunity_owner_segment, 'no_segment_attributed') as opportunity_owner_segment,
         coalesce(topp.opportunity_owner_region, 'no_sub_region_attributed') as opportunity_owner_region,
 
         -- Numerics
-        ac.accounts_marketing_qualified,
-        ac.accounts_demo_occurred,
-        ac.accounts_sales_ready,
-        ac.accounts_sales_working,
         topp.marketing_direct,
         topp.marketing_influenced,
         topp.sales_qualified,
@@ -175,9 +126,6 @@ touchpoints_conversions as (
         iff(topp.stage_name = 'Closed Won', oli.expected_arr, 0) as closed_won_arr,
         1 / iff(oli.opportunity_num_items = 0, 1, oli.opportunity_num_items) as product_opportunity_multiplier,
         1 / iff(topp.opportunity_num_touches = 0, 1, topp.opportunity_num_touches) as opportunity_multiplier,
-        -- account gets the touches of all its Opps!
-        coalesce(count(topp.touchpoint_id) over (partition by topp.account_id), 1) as account_num_touches,
-        1 / iff(account_num_touches = 0, 1, account_num_touches) as account_multiplier,
 
         -- Booleans
         topp.is_marketing_direct,
@@ -193,7 +141,7 @@ touchpoints_conversions as (
         touchpoints_opportunities as topp
         left join opportunity_line_items as oli
             on topp.opportunity_id = oli.opportunity_id
-        left join account_conversions as ac
+        left join accounts as ac
             on topp.account_id = ac.account_id
 ),
 

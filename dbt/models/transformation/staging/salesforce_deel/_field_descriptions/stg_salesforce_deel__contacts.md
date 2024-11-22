@@ -161,6 +161,34 @@ Reason for a contact being given its marketing_qualified status
 Reason details for a contact being given its marketing_qualified status 
 {% enddocs %}
 
+{% docs stg_salesforce_deel_contacts__utm_params %}
+Coalesce of utm_medium_c, utm_source_c, utm_campaign_c, utm_content_c, utm_term_c, utm_place_c from Salesforce
+{% enddocs %}
+
+{% docs stg_salesforce_deel_contacts__utm_campaign %}
+UTM Campaign of a contact in Salesforce
+{% enddocs %}
+
+{% docs stg_salesforce_deel_contacts__utm_medium %}
+UTM Medium of a contact in Salesforce
+{% enddocs %}
+
+{% docs stg_salesforce_deel_contacts__utm_source %}
+UTM Source of a contact in Salesforce
+{% enddocs %}
+
+{% docs stg_salesforce_deel_contacts__utm_content %}
+UTM Content of a contact in Salesforce
+{% enddocs %}
+
+{% docs stg_salesforce_deel_contacts__utm_term %}
+UTM Term of a contact in Salesforce
+{% enddocs %}
+
+{% docs stg_salesforce_deel_contacts__utm_place %}
+UTM Place of a contact in Salesforce
+{% enddocs %}
+
 {% docs stg_salesforce_deel_contacts__sales_ready_date %}
 The first time the lead reached sales_ready status - (Sales Ready means A or B graded MQLs)
 It is casted as date because logic runs once a day

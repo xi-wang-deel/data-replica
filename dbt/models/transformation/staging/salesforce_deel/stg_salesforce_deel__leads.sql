@@ -1,4 +1,4 @@
--- stg_salesforce_deel__leads.sql
+-- stg_salesforce_deel__leads
 
 {{ config(
     materialized = 'view',
@@ -7,8 +7,20 @@
   )
 }}
 
-with final as (
+with leads_base as (
     select
+        *,
+        coalesce(utm_medium_c, utm_source_c, utm_campaign_c, utm_content_c, utm_term_c, utm_place_c) is null as has_null_utm_params
+    from {{ source('salesforce', 'lead') }}
+    where
+        name not ilike '%test%'
+        and not email ilike any ('%test%', '%deel%')
+        and is_deleted = false
+)
+
+, final as (
+    select
+        -- IDs
         id as lead_id,
         converted_contact_id as contact_id,
         converted_opportunity_id as opportunity_id,
@@ -32,7 +44,8 @@ with final as (
         email,
         industry,
         title,
-        country as country_name, -- TODO: Try to get SF to track country code
+        country as country_name,
+        country_iso_code_c as country_code,
         company,
         website,
         phone,
@@ -61,6 +74,25 @@ with final as (
         email_validation_detail_c as email_validation_detail,
         mql_reason_c as mql_reason,
         mql_reason_details_c as mql_reason_details,
+        utm_campaign_c as utm_campaign,
+        case
+            when lead_source_category_v_2_c = 'Inbound-Product' and lead_source_v_2_c = 'Self-Sign-Up' and has_null_utm_params = true then 'self-signup'
+            when lead_source_category_v_2_c = 'Inbound-Product' and lead_source_v_2_c = 'In-App' and has_null_utm_params = true then 'in-app'
+            when lead_source_category_v_2_c = 'Inbound-Marketing' and lead_source_v_2_c = 'Organic' and has_null_utm_params = true then 'organic'
+            when lead_source_category_v_2_c = 'Inbound-Marketing' and lead_source_v_2_c is null then 'direct'
+            else utm_medium_c
+        end as utm_medium,
+        case
+            when lead_source_category_v_2_c = 'Inbound-Product' and lead_source_v_2_c = 'Self-Sign-Up' and has_null_utm_params = true then 'self-signup'
+            when lead_source_category_v_2_c = 'Inbound-Product' and lead_source_v_2_c = 'In-App' and has_null_utm_params = true then 'in-app'
+            when lead_source_category_v_2_c = 'Inbound-Marketing' and lead_source_v_2_c = 'Organic' and has_null_utm_params = true then 'organic'
+            when lead_source_category_v_2_c = 'Inbound-Marketing' and has_null_utm_params = true then 'direct'
+            else utm_source_c
+        end as utm_source,
+        utm_content_c as utm_content,
+        utm_term_c as utm_term,
+        utm_place_c as utm_place,
+
 
         -- Ints
         of_scheduled_demos_c as num_scheduled_demos,
@@ -83,14 +115,7 @@ with final as (
         last_activity_date,
         nurture_date_c as nurtured_at
 
-    from {{ source('salesforce', 'lead') }}
-
-    where
-        name not ilike '%test%'
-        and email is not null
-        and email not ilike '%test%'
-        and email not ilike '%deel%'
-        and is_deleted = false
+    from leads_base
 )
 
 select * from final

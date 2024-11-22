@@ -12,7 +12,8 @@ with prospects_base as (
 
 prospects as (
     select
-        *,
+        -- UTM params should come from touchpoints
+        * exclude (utm_campaign, utm_medium, utm_source, utm_content, utm_term, utm_place),
         iff(marketing_qualified_at is not null, 1, 0) as marketing_qualified,
         iff(sales_ready_date is not null, 1, 0) as sales_ready,
         iff(first_demo_occurred_date is not null, 1, 0) as demo_occurred,

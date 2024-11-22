@@ -26,6 +26,10 @@ opportunities as (
     from {{ ref('stg_salesforce_deel__opportunities') }}
 ),
 
+users as (
+    select * from {{ ref('stg_salesforce_deel__users') }}
+),
+
 demandbase_abm_account as (
     select * from {{ ref('demandbase_abm_account_ids') }}
 ),
@@ -84,12 +88,19 @@ lead_contact as (
         contact_opportunity.opportunity_type,
         coalesce(contacts.account_industry, leads.industry) as prospect_company_industry,
         coalesce(contacts.country_name, leads.country_name) as prospect_country_name,
+        coalesce(contacts.country_code, leads.country_code) as prospect_country_code,
         coalesce(contacts.account_name, leads.company) as prospect_company,
         coalesce(contacts.account_website, leads.website) as prospect_company_website,
         coalesce(contacts.frontier_score, leads.frontier_score) as prospect_frontier_score,
         coalesce(contacts.mql_reason, leads.mql_reason) as mql_reason,
         coalesce(contacts.mql_reason_details, leads.mql_reason_details) as mql_reason_details,
         contacts.bda_account_status,
+        lower(coalesce(contacts.utm_campaign, leads.utm_campaign)) as utm_campaign,
+        lower(coalesce(contacts.utm_medium, leads.utm_medium)) as utm_medium,
+        lower(coalesce(contacts.utm_source, leads.utm_source)) as utm_source,
+        lower(coalesce(contacts.utm_content, leads.utm_content)) as utm_content,
+        lower(coalesce(contacts.utm_term, leads.utm_term)) as utm_term,
+        lower(coalesce(contacts.utm_place, leads.utm_place)) as utm_place,
 
         -- Numerics
         coalesce(contacts.num_scheduled_demos, leads.num_scheduled_demos) as num_scheduled_demos,
@@ -139,16 +150,25 @@ lead_contact as (
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['contact_id', 'lead_id']) }} as prospect_id,
-        *,
+        {{ dbt_utils.generate_surrogate_key(['lc.contact_id', 'lc.lead_id']) }} as prospect_id,
+        lc.*,
+        coalesce(u.region, 'no_region_attributed') as prospect_owner_region,
+        coalesce(u.sub_region, 'no_sub_region_attributed') as prospect_owner_sub_region,
+        coalesce(u.segment, 'no_segment_attributed') as prospect_owner_segment,
+        coalesce(count(iff(lc.account_id is not null, prospect_id, null)) over (partition by lc.account_id), 0) as account_num_prospects,
+        iff(account_num_prospects = 0, 1, account_num_prospects) as account_multiplier,
         least(
-            coalesce(cast(lead_created_at as timestamp), current_timestamp),
-            coalesce(cast(contact_created_at as timestamp), current_timestamp)
+            coalesce(cast(lc.lead_created_at as timestamp), current_timestamp),
+            coalesce(cast(lc.contact_created_at as timestamp), current_timestamp)
         ) as prospect_created_at
-    from lead_contact
+    from lead_contact as lc
+
+    left join users as u
+            on lc.prospect_owner_id = u.user_id
+
     qualify row_number() over (
-        partition by coalesce(contact_id, lead_id)
-        order by coalesce(lead_created_at, contact_created_at)
+        partition by coalesce(lc.contact_id, lc.lead_id)
+        order by coalesce(lc.lead_created_at, lc.contact_created_at)
     ) = 1
 
 )
