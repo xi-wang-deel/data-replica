@@ -68,7 +68,7 @@ include: "/looker/views/ops/zendesk/*/*users.view.lkml"
 
 include: "../views/dbt_product/platform_core/*/fact_legal_entity_calendar_events.view.lkml"
 
-
+include: "../views/dbt_product/notifications/*/fact_push_notification_tokens.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -612,6 +612,8 @@ explore: upselling_deel_premium_new {
   }
 }
 
+####### NOTIFICATIONS #########
+
 explore: fact_emails {
   from: fact_emails
   label: "Emails"
@@ -658,6 +660,18 @@ explore: fact_emails {
     sql_on: ${fact_daily_digest_content.email_id}::varchar = ${fact_emails.email_id}::varchar;;
   }
 
+}
+
+explore: profile_push_optin {
+  from: dim_profile
+  label: "Push Notifications Opt-in"
+
+  join: push_notification_tokens {
+    from: fact_push_notification_tokens
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${profile_push_optin.profile_id} = ${push_notification_tokens.profile_id} ;;
+  }
 }
 
 explore: growth_tools_events {
