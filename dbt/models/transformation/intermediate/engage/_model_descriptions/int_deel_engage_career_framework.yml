@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: int_deel_engage_career_framework
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+      This table contains data about career frameworks within the deel engage career module
+
+      ex. career_framework_name Department
+          career_leveling_structure_name Product Design
+          career_path_name Senior Product Designer
+
+    columns:
+      - name: role_card_id
+        description: |
+          {{ doc("stg_deel_engage__role_cards__role_card_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: company_id
+        description: |
+          {{ doc("stg_deel_engage__role_cards__company_id") }}
+
+      - name: career_path_name
+        description: |
+          {{ doc("stg_deel_engage__role_cards__title") }}
+
+      - name: career_path_created_at
+        description: |
+          {{ doc("stg_deel_engage__role_cards__created_at") }}
+
+      - name: career_framework_name
+        description: |
+          {{ doc("stg_deel_engage__role_card_groups__role_card_group_name") }}
+
+      - name: career_leveling_structure_name
+        description: |
+          {{ doc("stg_deel_engage__career_leveling_frameworks__career_leveling_framework_name") }}
+
+      - name: career_leveling_structure_created_at
+        description: |
+          {{ doc("stg_deel_engage__career_leveling_frameworks__created_at") }}

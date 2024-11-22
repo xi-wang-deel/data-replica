@@ -29,6 +29,7 @@ with final as (
         count_ai_created_career_paths,
         count_career_frameworks,
         count_career_competencies,
+        count_career_career_level_resources,
 
         -- learning
 

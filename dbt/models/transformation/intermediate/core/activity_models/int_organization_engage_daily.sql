@@ -81,15 +81,29 @@ deel_engage_career_paths as ( -- count of career paths
     group by companies.deel_organization_id, role_cards.created_at::date
 ),
 
-deel_engage_career_competencies as ( -- count of career competencies
+deel_engage_career_competencies as ( -- count of total competencies on career path
     select
         companies.deel_organization_id as organization_id,
         competencies.created_at::date as created_date,
         count(distinct competencies.competency_id) as count_career_competencies
-    from {{ ref('stg_deel_engage__competencies') }} as competencies
+    from {{ ref('int_deel_engage_career_competencies') }} as competencies
         inner join {{ ref('stg_deel_engage__companies') }} as companies
             on competencies.company_id = companies.company_id
     group by companies.deel_organization_id, competencies.created_at::date
+),
+
+deel_engage_career_career_level_resources as ( -- count of total resources on career level
+    select
+        companies.deel_organization_id as organization_id,
+        resources.created_at::date as created_date,
+        count(resources.linkable_id) as count_career_career_level_resources
+    from {{ ref('stg_deel_engage__linked_resources') }} as resources
+        inner join {{ ref('stg_deel_engage__role_card_levels') }} as role_card_levels
+            on resources.linkable_id = role_card_levels.role_card_level_id
+            and resources.linkable_type = 'RoleCardLevel'
+        inner join {{ ref('stg_deel_engage__companies') }} as companies
+            on resources.company_id = companies.company_id
+    group by companies.deel_organization_id, resources.created_at::date
 ),
 
 hr_suite_active_user_snapshots as (
@@ -316,6 +330,7 @@ final as (
         coalesce(ai_created_career_paths.count_ai_created_career_paths, 0) as count_ai_created_career_paths,
         coalesce(deel_engage_career_frameworks.count_career_frameworks, 0) as count_career_frameworks,
         coalesce(deel_engage_career_competencies.count_career_competencies, 0) as count_career_competencies,
+        coalesce(deel_engage_career_career_level_resources.count_career_career_level_resources, 0) as count_career_career_level_resources,
 
         -- learning
 
@@ -365,6 +380,10 @@ final as (
             on
                 joined_data_spine.reporting_date = deel_engage_career_competencies.created_date
                 and joined_data_spine.organization_id = deel_engage_career_competencies.organization_id
+        left join deel_engage_career_career_level_resources
+            on
+                joined_data_spine.reporting_date = deel_engage_career_career_level_resources.created_date
+                and joined_data_spine.organization_id = deel_engage_career_career_level_resources.organization_id
 )
 
 

@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: int_deel_engage_career_competencies
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+        This table contains data about competencies connected to Deel Engage career paths
+
+        ex. Senior Designer must `Mentor` and do `Design`
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_deel_engage_career_competencies__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: company_id
+        description: |
+          {{ doc("stg_deel_engage__competencies__company_id") }}
+
+      - name: competency_id
+        description: |
+          {{ doc("stg_deel_engage__competencies__competency_id") }}
+
+      - name: role_card_id
+        description: |
+          {{ doc("stg_deel_engage__role_card_competencies__role_card_id") }}
+
+      - name: competency_title
+        description: |
+          {{ doc("stg_deel_engage__competencies__competency_title") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_engage__competencies__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_engage__competencies__updated_at") }}

@@ -65,6 +65,10 @@ models:
         description: |
           {{ doc("int_organization_engage_daily__count_career_competencies") }}
 
+      - name: count_career_career_path_competencies
+        description: |
+          {{ doc("int_organization_engage_daily__count_career_career_path_competencies") }}
+
       - name: total_active_worker_users_count
         description: |
           {{ doc("int_organization_engage_daily__total_active_worker_users_count") }}

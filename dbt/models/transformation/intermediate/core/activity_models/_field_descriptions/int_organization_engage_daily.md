@@ -52,8 +52,12 @@ The number of AI-created career paths for the organization
 The number of career frameworks available for the organization
 {% enddocs %}
 
+{% docs int_organization_engage_daily__count_career_career_path_competencies %}
+The number of competencies defined per career level structure
+{% enddocs %}
+
 {% docs int_organization_engage_daily__count_career_competencies %}
-The number of competencies defined for the career framework in the organization
+The number of competencies defined (including competency levels, role cards, tags, journeys, events, certificates, and other related entities)
 {% enddocs %}
 
 {% docs int_organization_engage_daily__total_active_worker_users_count %}

@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: fact_deel_engage_completions
+  - name: dim_deel_engage_completions
     config:
       group: deelhr_engage_onboarding
     description:  |

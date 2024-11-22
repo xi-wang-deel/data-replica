@@ -3,9 +3,9 @@
 {{
   config(
     materialized = 'view',
-    schema = 'deel_public',
+    schema = 'engage',
     unique_key = 'completion_id',
-    tags = ['hourly']
+    tags = ['daily', 'engage']
   )
 }}
 

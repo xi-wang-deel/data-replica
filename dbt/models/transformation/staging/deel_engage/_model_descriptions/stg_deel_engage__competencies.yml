@@ -5,56 +5,56 @@ models:
     config:
       group: deelhr_engage_onboarding
     description:  |
-        This model is for staging the data from the zavvy_public.competency source
+        This model is for staging the data from the zavvy_public.competencies source
 
     columns:
       - name: competency_id
         description: |
-          {{ doc("stg_deel_engage__competency__competency_id") }}
+          {{ doc("stg_deel_engage__competencies__competency_id") }}
         data_tests:
           - unique
           - not_null
 
       - name: company_id
         description: |
-          {{ doc("stg_deel_engage__competency__company_id") }}
+          {{ doc("stg_deel_engage__competencies__company_id") }}
 
       - name: competency_title
         description: |
-          {{ doc("stg_deel_engage__competency__competency_title") }}
+          {{ doc("stg_deel_engage__competencies__competency_title") }}
 
       - name: slug_as_translation_key
         description: |
-          {{ doc("stg_deel_engage__competency__slug_as_translation_key") }}
+          {{ doc("stg_deel_engage__competencies__slug_as_translation_key") }}
 
       - name: created_at
         description: |
-          {{ doc("stg_deel_engage__competency__created_at") }}
+          {{ doc("stg_deel_engage__competencies__created_at") }}
 
       - name: updated_at
         description: |
-          {{ doc("stg_deel_engage__competency__updated_at") }}
+          {{ doc("stg_deel_engage__competencies__updated_at") }}
 
       - name: created_by_company_user_id
         description: |
-          {{ doc("stg_deel_engage__competency__created_by_company_user_id") }}
+          {{ doc("stg_deel_engage__competencies__created_by_company_user_id") }}
 
       - name: updated_by_company_user_id
         description: |
-          {{ doc("stg_deel_engage__competency__updated_by_company_user_id") }}
+          {{ doc("stg_deel_engage__competencies__updated_by_company_user_id") }}
 
       - name: is_deel_engage_verified
         description: |
-          {{ doc("stg_deel_engage__competency__is_deel_engage_verified") }}
+          {{ doc("stg_deel_engage__competencies__is_deel_engage_verified") }}
 
       - name: archived_at
         description: |
-          {{ doc("stg_deel_engage__competency__archived_at") }}
+          {{ doc("stg_deel_engage__competencies__archived_at") }}
 
       - name: last_activity_at
         description: |
-          {{ doc("stg_deel_engage__competency__last_activity_at") }}
+          {{ doc("stg_deel_engage__competencies__last_activity_at") }}
 
       - name: _fivetran_synced
         description: |
-          {{ doc("stg_deel_engage__competency__fivetran_synced") }}
+          {{ doc("stg_deel_engage__competencies__fivetran_synced") }}

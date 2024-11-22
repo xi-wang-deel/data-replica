@@ -22,4 +22,7 @@ sources:
       - name: completions
       - name: journeys
       - name: journey_repetitions
+      - name: linked_resources
+      - name: career_leveling_frameworks
+      - name: career_leveling_framework_levels
       

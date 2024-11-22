@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: stg_deel_engage__role_card_competencies
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+        This model is for staging the data from the zavvy_public.role_card_groups source
+
+    columns:
+      - name: role_card_competency_id
+        description: |
+          {{ doc("stg_deel_engage__role_card_competencies__role_card_competency_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: competency_id
+        description: |
+          {{ doc("stg_deel_engage__role_card_competencies__competency_id") }}
+
+      - name: role_card_id
+        description: |
+          {{ doc("stg_deel_engage__role_card_competencies__role_card_id") }}
+
+      - name: position
+        description: |
+          {{ doc("stg_deel_engage__role_card_competencies__position") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_engage__role_card_competencies__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_engage__role_card_competencies__updated_at") }}

@@ -2,9 +2,9 @@
 
 {{
   config(
-    materialized = 'table',
+    materialized = 'view',
     schema = 'engage',
-    unique_key = '',
+    unique_key = 'role_card_id',
     tags = ['daily', 'engage']
   )
 }}
