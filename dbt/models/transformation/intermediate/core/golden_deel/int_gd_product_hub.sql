@@ -440,6 +440,21 @@ misclassification_assessments_per_profile as (
     group by 1
 ),
 
+-- PAYMENT METHODS
+payment_method_per_org as (
+    select
+        organization_id,
+        case
+            when
+                boolor_agg(payment_method_type = 'pull') = true
+                then 'adopted'
+            else 'no_adoption'
+        end as has_autopay_enabled
+    from {{ ref('int_auto_billing_configurations') }}
+    group by all
+    having has_autopay_enabled = true
+),
+
 -----------------------------------------
 -- AGGREGATES
 -----------------------------------------
@@ -687,12 +702,9 @@ aggregates as (
             as pct_active_contracts_with_autopay,
         '% of active contracts (IC and EOR) with at least one invoice paid with automation; no_adoption = 0%; early_adoption <30%; adopted >=30%'
             as autopay_threshold_definition,
-        case
-            when pct_active_contracts_with_autopay = 0 then 'no_adoption'
-            when pct_active_contracts_with_autopay < 0.3 then 'early_adoption'
-            when pct_active_contracts_with_autopay >= 0.3 then 'adopted'
-        end as autopay_usage_level,
-        autopay_usage_level = 'adopted' as has_feature_autopay_adopted,
+        -- new logic as of 21/11/2024, we get rid of old logic since feature was broken and there was no adoption of the feature
+        coalesce(pm.has_autopay_enabled, 'no_adoption') as autopay_usage_level,
+        autopay_usage_level as has_feature_autopay_adopted,
 
         -- documents - all contract types
         acl.active_contracts_with_documents,
@@ -808,6 +820,8 @@ aggregates as (
             on org.organization_id = peoap.organization_id
         left join background_checks_per_org as bgc
             on org.organization_id = bgc.organization_id
+        left join payment_method_per_org as pm
+            on org.organization_id = pm.organization_id
 
         -- PER CONTRACT CTEs
         left join aggregate_contract_features_to_organization_level as acl

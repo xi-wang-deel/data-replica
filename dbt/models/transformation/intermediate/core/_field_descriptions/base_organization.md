@@ -398,6 +398,22 @@ boolean for does the organization have a BGC account
 Shows the type of approval policy the organization has for the line item approval. Can be custom, default or null.
 {% enddocs %}
 
+{% docs base_organization__has_entities_w_gp_early_payouts_allowed %}
+Shows if GP early payouts are allowed, logic is: TRUE = Payout always allowed / FALSE = Payout never allowed / NULL = Payout is allowed if no overdue invoices for org
+{% enddocs %}
+
+{% docs base_organization__has_entities_w_gp_notifications_enabled %}
+Shows if GP notifications are enabled, logic is: TRUE = Payout always allowed / FALSE = Payout never allowed / NULL = Payout is allowed if no overdue invoices for org
+{% enddocs %}
+
+{% docs base_organization__has_entities_w_eor_early_payouts_allowed %}
+Shows if EOR early payouts are allowed, logic is: TRUE = Payout always allowed / FALSE = Payout never allowed / NULL = Payout is allowed if no overdue invoices for org
+{% enddocs %}
+
+{% docs base_organization__has_entities_w_eor_notifications_enabled %}
+Shows if EOR notifications are allowed, logic is: TRUE = Payout always allowed / FALSE = Payout never allowed / NULL = Payout is allowed if no overdue invoices for org
+{% enddocs %}
+
 {% docs base_organization__first_real_invoice_created_at %}
 Creation timestamp of the first invoice which is neither `cancelled` nor `skipped`. Used to determine if the 
 organization ever had an economic activity

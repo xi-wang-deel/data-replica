@@ -17,6 +17,8 @@ with final as (
         payment_method_id::integer as payment_method_id,
         include_group_id::integer as include_group_id,
         sender_legal_entity_id::array as sender_legal_entity_id,
+        profile_id::integer as profile_id,
+        attach_payment_statement_to_email_consented_by_profile_id::integer as attach_payment_statement_to_email_consented_by_profile_id,
 
         -- Strings
         notification_type::string as notification_type,
@@ -26,9 +28,14 @@ with final as (
         emails::array as emails,
         include_contract_types::array as include_contract_types,
         include_currencies::array as include_currencies,
+        include_invoice_types::array as include_invoice_types,
 
         billing_schedule['frequency']::string as billing_schedule_frequency,
         billing_schedule['type']::string as billing_schedule_type,
+        attachment_payment_statement_type::string as attachment_payment_statement_type,
+
+        product_types::array as product_types,
+
 
         -- Numerics
         billing_schedule['dayOfMonth']::integer as billing_schedule_day_of_month,
@@ -36,6 +43,11 @@ with final as (
         include_legal_entities::array as include_legal_entities,
 
         -- Booleans
+        is_pay_group::boolean as is_pay_group,
+        attach_invoice_to_email::boolean as attach_invoice_to_email,
+        should_initiate_payment::boolean as should_initiate_payment,
+        include_fees::boolean as include_fees,
+        use_client_balance::boolean as use_client_balance,
 
         -- Dates
 
@@ -43,19 +55,20 @@ with final as (
         created_at::timestamp_ntz as created_at,
         updated_at::timestamp_ntz as updated_at,
         deleted_at::timestamp_ntz as deleted_at,
+        attach_payment_statement_to_email_consented_at::timestamp_ntz as attach_payment_statement_to_email_consented_at,
+
         _fivetran_synced::timestamp_ntz as _fivetran_synced,
         _fivetran_deleted::boolean as _fivetran_deleted,
 
         -- Semi-structured data
-        billing_schedule
+        billing_schedule,
+        custom_payment_instructions
     from {{ source('deel_public', 'auto_billing_configurations') }}
-    where true
+    where
+        true
         and _fivetran_deleted = false
         and deleted_at is null
 )
 
 select *
 from final
-
-
-

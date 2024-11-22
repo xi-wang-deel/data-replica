@@ -16,6 +16,7 @@ with final as (
 
         -- Strings
         payment_method,
+        payment_method_type,
         verification_status,
 
         -- Numerics
