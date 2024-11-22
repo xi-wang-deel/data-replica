@@ -1006,6 +1006,28 @@ view: fact_jira_issues {
     Business Owner: juraj.podgajski@deel.com."
   }
 
+  dimension: customfield_17406_offboarding_stage {
+    label: "Offboarding Stage"
+    type: string
+    sql: ${TABLE}.customfield_17406_offboarding_stage ;;
+    description: "OSHD Project: Offboarding Stage
+    label: Offboarding Stage -
+    Source: JIRA  -customfield_17406 -
+    Business Owner: rafaela.tord@deel.com."
+
+  }
+
+  dimension: customfield_17407_reason_for_offboarding {
+    label: "Reason For Offboarding"
+    type: string
+    sql: ${TABLE}.customfield_17407_reason_for_offboarding ;;
+    description: "OSHD Project: Reason for Offboarding
+    label: Reason for Offboarding -
+    Source: JIRA  -customfield_17407 -
+    Business Owner: rafaela.tord@deel.com."
+
+  }
+
   dimension: sop_team {
     label: "Team"
     type: string
@@ -4873,6 +4895,17 @@ dimension_group: sla_starting_timer{
                   label: NPS 2nd Call Result -
                   Source: JIRA  -customfield_14288 -
                   Business Owner: Jaafar Al Tell."
+  }
+
+  dimension: customfield_14572_ai_nps_case_summary {
+    type: string
+    label: "AI NPS Case Summary"
+    group_label: "Issue Log - NPS"
+    sql: ${TABLE}.customfield_14572_ai_nps_case_summary ;;
+    description: "POST OPS Feedback Project: AI NPS Case Summary -
+    label: AI NPS Case Summary-
+    Source: JIRA  -customfield_14572 -
+    Business Owner: jakub.lupa@deel.com.."
   }
 
   dimension: opsf_support_fast_lane_type {

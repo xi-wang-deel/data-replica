@@ -66,14 +66,35 @@
     group_label: "CSAT Agent"
     type: string
     sql: ${TABLE}.csat_agent_team_lead ;;
-    description: "Team the agent belongs to"
+    description: "Team the agent belongs to in ZD"
   }
 
   dimension: csat_agent_pod {
     group_label: "CSAT Agent"
     type: string
     sql: ${TABLE}.csat_agent_pod ;;
-    description: "Pod the agent belongs to"
+    description: "Pod the agent belongs to in ZD"
+  }
+
+  dimension: csat_agent_department {
+    group_label: "CSAT Agent"
+    type: string
+    sql: ${TABLE}.csat_agent_department ;;
+    description: "Agent Org Chart Department"
+  }
+
+  dimension: csat_agent_direct_manager_email {
+    group_label: "CSAT Agent"
+    type: string
+    sql: ${TABLE}.csat_agent_direct_manager_email ;;
+    description: "Agent Org Chart Direct Manager Email"
+  }
+
+  dimension: csat_agent_direct_manager_name {
+    group_label: "CSAT Agent"
+    type: string
+    sql: ${TABLE}.csat_agent_direct_manager_name ;;
+    description: "Agent Org Chart Direct Manager Name"
   }
 
   dimension: csat_reason {
