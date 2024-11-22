@@ -40,11 +40,11 @@ liability_items as (
         payroll_event_version,
         third_party_name,
         third_party_payer,
-        lag(third_party_payer) over (partition by third_party_id order by payroll_event_version asc) as pre_payer,
+        lag(third_party_payer) over (partition by payroll_event_id, third_party_id order by payroll_event_version asc) as pre_payer,
         reference1,
-        lag(reference1) over (partition by third_party_id order by payroll_event_version asc) as pre_reference1,
+        lag(reference1) over (partition by payroll_event_id, third_party_id order by payroll_event_version asc) as pre_reference1,
         amount,
-        lag(amount) over (partition by third_party_id order by payroll_event_version asc) as pre_amount
+        lag(amount) over (partition by payroll_event_id, third_party_id order by payroll_event_version asc) as pre_amount
 
     from {{ ref('fact_deel_liability_report_items') }}
 ),
@@ -71,6 +71,49 @@ count_reports_content_changed as (
 
     from compare_report
     where no_change_item = false
+    group by payroll_event_id
+),
+
+g2n_reports as (
+    select
+        g2n_report_id,
+        client_legal_entity_id,
+        payroll_event_external_id as payroll_event_id,
+        net_salaries,
+        lag(net_salaries) over (partition by payroll_event_external_id order by g2n_created_at asc) as pre_net_salaries,
+        liabilities,
+        lag(liabilities) over (partition by payroll_event_external_id order by g2n_created_at asc) as pre_liabilities,
+        g2n_total_employees,
+        lag(g2n_total_employees) over (partition by payroll_event_external_id order by g2n_created_at asc) as pre_g2n_total_employees,
+        order_g2n_per_payroll_cycle,
+        g2n_created_at
+
+
+    from {{ ref('int_g2n_reports') }}
+),
+
+compare_g2n as (
+    select
+        *,
+        coalesce(net_salaries = pre_net_salaries, false) as no_change_salaries,
+        coalesce(liabilities = pre_liabilities, false) as no_change_liabilities,
+        coalesce(g2n_total_employees = pre_g2n_total_employees, false) as no_change_employees,
+        coalesce(
+            net_salaries = pre_net_salaries
+            and liabilities = pre_liabilities
+            and g2n_total_employees = pre_g2n_total_employees, false
+        ) as no_change_report
+
+    from g2n_reports
+),
+
+count_g2n_content_changed as (
+    select
+        payroll_event_id,
+        count(distinct g2n_report_id) as count_g2n_content_changed
+
+    from compare_g2n
+    where no_change_report = false
     group by payroll_event_id
 ),
 
@@ -244,12 +287,14 @@ quality_join as (
         coalesce(gc.count_g2n > 2, false) as g2n_regen_over_2,
         coalesce(pd.count_payslips_uploaded_after_publishing_date > 0, false) as has_payslip_reuploaded_after_publishing_date,
         gc.count_g2n,
+        gcc.count_g2n_content_changed,
         gc.count_deleted_g2n,
         gc.count_g2n_after_payroll_published,
         lr.count_liability,
         lr.count_liability_packages,
         rcc.count_liabilities_content_changed,
         coalesce(rcc.count_liabilities_content_changed > 2, false) as liability_content_changed_2plus,
+        coalesce(gcc.count_g2n_content_changed > 2, false) as has_g2n_content_changed_2plus,
         coalesce(lr.count_liability = 1, false) as has_single_liability_uploaded,
         r.count_rejection,
         r.count_rejected_by_client,
@@ -289,6 +334,8 @@ quality_join as (
         left join count_reports_content_changed as rcc
             on
                 pp.payroll_event_id = rcc.payroll_event_id
+        left join count_g2n_content_changed as gcc
+            on pp.payroll_event_id = gcc.payroll_event_id
 ),
 
 quality_cat as (
@@ -328,6 +375,7 @@ quality_cat as (
                 has_payslip_deleted = true
                 or has_customer_contact = true
                 or liability_content_changed_2plus = true
+                or has_g2n_content_changed_2plus = true
                 then 'bad'
             when
                 has_single_g2n_uploaded = true
@@ -346,6 +394,7 @@ quality_cat as (
                 or has_payslip_deleted = true
                 or has_customer_contact = true
                 or liability_content_changed_2plus = true
+                or has_g2n_content_changed_2plus = true
                 then 'bad'
             when
                 has_payslip_published_ontime = true
@@ -432,6 +481,7 @@ final as (
         /* payroll quality fields */
         payroll_submission_datediff,
         count_g2n,
+        count_g2n_content_changed,
         count_liability,
         count_liability_packages,
         count_liabilities_content_changed,
@@ -470,6 +520,7 @@ final as (
         g2n_regen_over_2,
         has_single_liability_uploaded,
         liability_content_changed_2plus,
+        has_g2n_content_changed_2plus,
         was_rejected_by_client,
         was_payroll_reverted,
         was_payment_ontime,

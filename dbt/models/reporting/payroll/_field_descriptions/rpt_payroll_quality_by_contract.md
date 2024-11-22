@@ -418,3 +418,10 @@ Count the number of payslips packages that were rejected of a specific payroll c
 TRUE if the count of payslip rejected > 0
 {% enddocs %}
 
+{% docs rpt_payroll_quality_by_contract__has_g2n_content_changed_2plus %}
+TRUE if the count of g2n content changes > 2
+{% enddocs %}
+
+{% docs rpt_payroll_quality_by_contract__count_g2n_content_changed %}
+Count number of G2N content changed by looking at employees count, net salaries and liabilities
+{% enddocs %}

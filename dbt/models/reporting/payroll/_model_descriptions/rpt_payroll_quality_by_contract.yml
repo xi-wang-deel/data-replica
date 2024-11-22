@@ -400,6 +400,14 @@ models:
         description: |
           {{ doc("rpt_payroll_quality_by_contract__has_package_rejected") }}
 
+      - name: has_g2n_content_changed_2plus
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__has_g2n_content_changed_2plus") }}
+      
+      - name: count_g2n_content_changed
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__count_g2n_content_changed") }}
+
 
       
 
