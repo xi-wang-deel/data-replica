@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: stg_deel_public__shield_questionnaire_assessments
+    config:
+      group: contractors
+    description: |   
+
+      DEV Owner: Oleksandr Kukla, Deel Core
+
+      Staging model of the deel_public.shield_questionnaire_assessments source.
+
+    columns:
+      - name: shield_questionnaire_assessments_id
+        description: |
+          {{ doc("deel_public_shield_questionnaire_assessments__shield_questionnaire_assessments_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("deel_public_shield_questionnaire_assessments__contract_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("deel_public_shield_questionnaire_assessments__profile_id") }}
+
+      - name: assessment_questionnaire_id
+        description: |
+          {{ doc("deel_public_shield_questionnaire_assessments__assessment_questionnaire_id") }}
+
+      - name: type
+        description: |
+          {{ doc("deel_public_shield_questionnaire_assessments__type") }}
+
+      - name: answers
+        description: |
+          {{ doc("deel_public_shield_questionnaire_assessments__answers") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_shield_questionnaire_assessments__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public_shield_questionnaire_assessments__updated_at") }}
