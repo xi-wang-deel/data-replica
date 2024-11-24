@@ -133,7 +133,7 @@ def check_parent_child_nodes(changed_files: list):
             "\n\n🚨 The following parent-child relationships have slower parent refresh intervals than their children:"
             f"\n```\n    - {issues_str}"
             "\n```"
-            "\nPlease investigate and run the Adhoc DAG to avoid sequencing errors."
+            "\nPlease investigate for sequencing issues, and run the Adhoc DAG after a successful push action."
         )
         log.error(message)
         comment_on_pr(comment_body=message)
