@@ -63,7 +63,7 @@ DJ,DJI,Djibouti,Djibouti,262,Republic of Djibouti,,EMEA,ROEMEA,TRUE,Djibouti Fra
 DM,DMA,Dominica,Dominica,212,Commonwealth of Dominica,,AMS,LATAM NON-BRAZIL,TRUE,East Caribbean Dollar,XCD,951,Low,T3,dominica,FALSE,AMERICAS,Caribbean,X - None
 DO,DOM,Dominican Republic,Dominican Republic,214,,,AMS,LATAM NON-BRAZIL,TRUE,Dominican Peso,DOP,214,Medium,T2,dominican_republic,FALSE,AMERICAS,Caribbean,T3
 EC,ECU,Ecuador,Ecuador,218,Republic of Ecuador,,AMS,LATAM NON-BRAZIL,TRUE,US Dollar,USD,840,Medium,T2,ecuador,FALSE,AMERICAS,South America,T3
-EG,EGY,Egypt,Egypt,818,Arab Republic of Egypt,,EMEA,MENA,TRUE,Egyptian Pound,EGP,818,High,T5,egypt,FALSE,Africa,Northern Africa,T3
+EG,EGY,Egypt,Egypt,818,Arab Republic of Egypt,,EMEA,MENA,TRUE,Egyptian Pound,EGP,818,High,T5,egypt,FALSE,GCC+,not_defined,T3
 SV,SLV,El Salvador,El Salvador,222,Republic of El Salvador,,AMS,LATAM NON-BRAZIL,TRUE,El Salvador Colon,SVC,222,Medium,T2,el_salvador,FALSE,AMERICAS,Central America,T4
 GQ,GNQ,Equatorial Guinea,Equatorial Guinea,226,Republic of Equatorial Guinea,,EMEA,ROEMEA,FALSE,CFA Franc BEAC,XAF,950,Low,T4,,FALSE,Africa,Middle Africa,T4
 ER,ERI,Eritrea,Eritrea,232,the State of Eritrea,,EMEA,ROEMEA,FALSE,Nakfa,ERN,232,Extreme,T4,eritrea,FALSE,not_defined,not_defined,not_defined
