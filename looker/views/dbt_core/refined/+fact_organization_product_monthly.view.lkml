@@ -179,6 +179,25 @@ dimension: has_product {
     drill_fields: [detail*, count_contracts_payable_new]
   }
 
+
+  measure: count_contracts_payable_activated {
+    group_label: "Contracts"
+    label: "# Activated Contracts Payable"
+    description: "Distinct count of contracts that became payable in a given month, but weren't payable in the previous month"
+    type: number
+    sql: ${contracts_payable_activated} ;;
+    drill_fields: [detail*, count_contracts_payable_activated]
+  }
+
+  measure: count_contracts_payable_deactivated {
+    group_label: "Contracts"
+    label: "# Deactivated Contracts Payable"
+    description: "Total number of contracts that aren't payable in a given month, but were payable in the previous month"
+    type: number
+    sql: ${contracts_payable_deactivated} ;;
+    drill_fields: [detail*, count_contracts_payable_deactivated]
+  }
+
   measure: sum_gmv_amount_usd_by_issue_date {
     group_label: "GMV by Issue Date"
     label: "$ GMV by Issue Date"

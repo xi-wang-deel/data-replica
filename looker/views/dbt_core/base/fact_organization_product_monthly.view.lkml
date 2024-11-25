@@ -277,6 +277,24 @@ view: fact_organization_product_monthly {
     description: "Total number of contracts with paid/issued invoices for the first time EVER, in a given month paid by the organization "
   }
 
+  dimension: contracts_payable_activated_dim {
+    hidden: yes
+    type: number
+    label: "Activated Contracts Payable"
+    group_label: "Contract Dimensions"
+    sql: ${TABLE}.contracts_payable_activated ;;
+    description: "Total number of contracts that became payable in a given month, but weren't payable in the previous month"
+  }
+
+  dimension: contracts_payable_deactivated_dim {
+    hidden: yes
+    type: number
+    label: "Deactivated Contracts Payable"
+    group_label: "Contract Dimensions"
+    sql: ${TABLE}.contracts_payable_deactivated ;;
+    description: "Total number of contracts that aren't payable in a given month, but were payable in the previous month"
+  }
+
   dimension: has_contracts_payable_monthly {
     hidden: yes
     type: yesno
@@ -863,6 +881,24 @@ view: fact_organization_product_monthly {
     hidden: yes
     sql: ${TABLE}.contracts_payable_new ;;
     description: "Total number of contracts with paid/issued invoices for the first time EVER, in a given month paid by the organization "
+  }
+
+  measure: contracts_payable_activated {
+    type: sum
+    label: "Activated Contracts Payable"
+    hidden: yes
+    group_label: "Contract Dimensions"
+    sql: ${TABLE}.contracts_payable_activated ;;
+    description: "Total number of contracts that became payable in a given month, but weren't payable in the previous month"
+  }
+
+  measure: contracts_payable_deactivated {
+    type: sum
+    label: "Deactivated Contracts Payable"
+    hidden: yes
+    group_label: "Contract Dimensions"
+    sql: ${TABLE}.contracts_payable_deactivated ;;
+    description: "Total number of contracts that aren't payable in a given month, but were payable in the previous month"
   }
 
   measure: gmv_amount_usd_by_issue_date_m {

@@ -140,4 +140,11 @@ explore: fact_activation_payable_contracts {
       dim_contracts.effective_date, dim_contracts.effective_month,
       dim_contracts.actual_end_date, dim_contracts.actual_end_month]
   }
+
+  join: dim_organization {
+    view_label: "Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_organization.organization_id} = ${dim_contracts.organization_id} ;;
+  }
 }
