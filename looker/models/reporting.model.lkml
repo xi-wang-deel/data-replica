@@ -77,24 +77,48 @@ explore: rpt_product_pipeline_sales_forecast {
   label: "Product Pipeline Sales Forecast"
   view_label: "» Product Pipeline Sales Forecast"
   description: "Product-wise forecast of onboardings at Salesforce stage and new mrr per month"
-}
-
-explore: rpt_product_pipeline_stage_analysis {
-  label: "Product Pipeline Stage Analysis"
-  view_label: "» Product Pipeline Stage Analysis"
-  description: "Product winrates and estimated time to onboarding by segment and Salesforce opportunity stage"
+  join: dim_organization {
+    view_label: "Organizations"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${rpt_product_pipeline_sales_forecast.organization_id} = ${dim_organization.organization_id} ;;
+  }
+  join: dim_gp_entities {
+    view_label: "Global Payroll Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_gp_entities.payroll_legal_entity_id} = ${rpt_product_pipeline_sales_forecast.entity_id} ;;
+  }
+  join: dim_legal_entity {
+    view_label: "Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${rpt_product_pipeline_sales_forecast.entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
+  join: salesforce_opportunities {
+    from: salesforce_opportunities
+    view_label: "Salesforce Opportunities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${rpt_product_pipeline_sales_forecast.opportunity_id} = ${salesforce_opportunities.opportunity_id} ;;
+  }
+  join: salesforce_accounts {
+    view_label: "Salesforce Accounts"
+    type:  left_outer
+    relationship: many_to_one
+    sql_on: ${salesforce_accounts.account_id} = ${rpt_product_pipeline_sales_forecast.account_id} ;;
+  }
 }
 
 explore: rpt_product_pipeline_onboardings_forecast {
   label: "Product Pipeline Onboarding Forecast"
   view_label: ">> CS Onboarding"
   description: "Product-wise forecast of onboardings at Gainsight stage and new mrr per month"
-  join: salesforce_opportunities {
-    from: salesforce_opportunities
-    view_label: "Salesforce Opportunities"
+  join: dim_organization {
+    view_label: "Organizations"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${rpt_product_pipeline_onboardings_forecast.sf_opportunity_id} = ${salesforce_opportunities.opportunity_id} ;;
+    sql_on: ${rpt_product_pipeline_onboardings_forecast.organization_id} = ${dim_organization.organization_id} ;;
   }
   join: dim_gp_entities {
     view_label: "Global Payroll Entities"
@@ -108,4 +132,29 @@ explore: rpt_product_pipeline_onboardings_forecast {
     relationship: many_to_one
     sql_on: ${rpt_product_pipeline_onboardings_forecast.entity_id} = ${dim_legal_entity.legal_entity_id} ;;
   }
+  join: salesforce_accounts {
+    view_label: "Salesforce Accounts"
+    type:  left_outer
+    relationship: many_to_one
+    sql_on: ${salesforce_accounts.account_id} = ${rpt_product_pipeline_onboardings_forecast.sf_account_id} ;;
+  }
+}
+
+explore: rpt_product_pipeline_joined_forecast {
+  label: "Product Pipeline Joined Forecast"
+  description: "Used to QA Salesforce <> Gainsight"
+  view_name: rpt_product_pipeline_sales_forecast
+  view_label: "» Product Pipeline Sales Forecast"
+  join: rpt_product_pipeline_onboardings_forecast {
+    view_label: "Product Pipeline Onboarding Forecast"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${rpt_product_pipeline_sales_forecast.opportunity_id} = ${rpt_product_pipeline_onboardings_forecast.sf_opportunity_id} ;;
+  }
+}
+
+explore: rpt_product_pipeline_stage_analysis {
+  label: "Product Pipeline Stage Analysis"
+  view_label: "» Product Pipeline Stage Analysis"
+  description: "Product winrates and estimated time to onboarding by segment and Salesforce opportunity stage"
 }

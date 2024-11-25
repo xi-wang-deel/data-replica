@@ -68,6 +68,13 @@ view: rpt_product_pipeline_onboardings_forecast {
     description: "Identifier for a user (Deel employee) in Salesforce"
   }
 
+  dimension: sf_account_id {
+    group_label: "Success Plan FK"
+    type: string
+    sql: ${TABLE}.sf_account_id ;;
+    description: "Identifier for account of client in Salesforce"
+  }
+
   dimension: gs_owner_id {
     group_label: "Success Plan FK"
     type: string

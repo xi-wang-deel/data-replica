@@ -24,7 +24,7 @@ view: rpt_product_pipeline_sales_forecast {
 #{
 
   dimension: account_id {
-    group_label: "Salesforce Accounts"
+    group_label: "Organizations"
     type: number
     value_format_name: id
     sql: ${TABLE}.account_id ;;
@@ -48,7 +48,7 @@ view: rpt_product_pipeline_sales_forecast {
   }
 
   dimension: country_code {
-    group_label: "Organizations"
+    group_label: "Salesforce Opportunity Dimensions"
     type: string
     sql: ${TABLE}.country_code ;;
     description: "2 letter country code"
@@ -58,7 +58,7 @@ view: rpt_product_pipeline_sales_forecast {
     group_label: "Organizations"
     type: string
     sql: ${TABLE}.segment ;;
-    description: "Segment the user is supporting, mapped to SMB / MM / ENT. In case of multiple segments specified 'no_business_unit_attributed' will be used"
+    description: "Segment of the company, mapped to to SMB / MM / ENT"
   }
 
   dimension: opportunity_id {
@@ -218,7 +218,7 @@ view: rpt_product_pipeline_sales_forecast {
   dimension_group: naive_start {
     group_label: "Forecast Timings"
     type: time
-    timeframes: [raw, time, date, week, month, quarter, year]
+    timeframes: [raw, date, week, month, quarter, year]
     sql: ${TABLE}.naive_start_date ;;
     description: "Coalesce of order_form_start_date and opportunity_close_date in salesforce_opportunity_line_items"
   }
@@ -226,7 +226,7 @@ view: rpt_product_pipeline_sales_forecast {
   dimension_group: estimated_start {
     group_label: "Forecast Timings"
     type: time
-    timeframes: [raw, time, date, week, month, quarter, year]
+    timeframes: [raw, date, week, month, quarter, year]
     sql: ${TABLE}.estimated_start_date ;;
     description: "Estimate of onboarding start date based on current opportunity stage"
   }
@@ -234,7 +234,7 @@ view: rpt_product_pipeline_sales_forecast {
   dimension_group: later_naive_or_estimated_start {
     group_label: "Forecast Timings"
     type: time
-    timeframes: [raw, time, date, week, month, quarter, year]
+    timeframes: [raw, date, week, month, quarter, year]
     sql: ${TABLE}.later_naive_or_estimated_start_date ;;
     description: "Maximum of naive_start_date and estimated_start_date"
   }
@@ -249,7 +249,7 @@ view: rpt_product_pipeline_sales_forecast {
   dimension_group: adjusted_estimated_start {
     group_label: "Forecast Timings"
     type: time
-    timeframes: [raw, time, date, week, month, quarter, year]
+    timeframes: [raw, date, week, month, quarter, year]
     sql: ${TABLE}.adjusted_estimated_start_date ;;
     description: "Final estimate of onboarding's start date"
   }
