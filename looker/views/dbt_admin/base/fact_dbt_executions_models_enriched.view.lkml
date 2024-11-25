@@ -1,7 +1,7 @@
 view: fact_dbt_executions_models_enriched {
   sql_table_name:
-   -- if dev -- sand_trevorp_analytics.data_internal.fact_dbt_executions_models_enriched
-   -- if prod -- sand_trevorp_analytics.data_internal.fact_dbt_executions_models_enriched
+   -- if dev -- dev_analytics.data_internal.fact_dbt_executions_models_enriched
+   -- if prod -- analytics.data_internal.fact_dbt_executions_models_enriched
        ;;
 
 ##################
