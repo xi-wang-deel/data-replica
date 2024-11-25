@@ -19,12 +19,20 @@ models:
       - name: client_legal_entity_id
         description: |
           {{ doc("ddd_int_employment_terms__client_legal_entity_id") }}
+        meta:
+          foreign_key:
+            - ref_model: ref('legal_entities')
+              ref_column: legal_entity_id
 
       - name: contract_id
         description: |
           {{ doc("ddd_int_employment_terms__contract_oid") }}
         data_tests:
           - not_null
+        meta:
+          foreign_key:
+            - ref_model: ref('worker_contracts')
+              ref_column: contract_id
 
       - name: hris_employment_id
         description: |
@@ -33,6 +41,10 @@ models:
       - name: deel_people_id
         description: |
           {{ doc("ddd_int_employment_terms__deel_people_id") }}
+        meta:
+          foreign_key:
+            - ref_model: ref('workers')
+              ref_column: deel_people_id
 
       - name: organization_id
         description: |

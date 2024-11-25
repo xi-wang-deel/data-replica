@@ -20,10 +20,18 @@ models:
       - name: requestor_deel_people_id
         description: |
           {{ doc("dim_time_off_requests_source__requestor_deel_people_id") }}
+        meta:
+          foreign_key:
+            - ref_model: ref('workers')
+              ref_column: deel_people_id
 
       - name: recipient_deel_people_id
         description: |
           {{ doc("dim_time_off_requests_source__recipient_deel_people_id") }}
+        meta:
+          foreign_key:
+            - ref_model: ref('workers')
+              ref_column: deel_people_id
 
       - name: organization_id
         description: |

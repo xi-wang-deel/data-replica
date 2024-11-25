@@ -13,4 +13,4 @@
 }}
 
 
-{{ dynamic_table_secure_filter('fact_invoice_line_items_source') }}
+{{ dynamic_table_secure_filter('fact_invoice_line_items_source', ['public_id', 'report_id']) }}

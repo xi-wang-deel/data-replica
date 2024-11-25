@@ -24,17 +24,21 @@ models:
         description: |
           {{ doc("dim_work_invoices_source__organization_uuid") }}
 
-      - name: profile_id
-        description: |
-          {{ doc("dim_client_payment_statements_source__profile_id") }}
-
       - name: recipient_legal_entity_id
         description: |
           {{ doc("dim_work_invoices_source__recipient_legal_entity_id") }}
+        meta:
+          foreign_key:
+            - ref_model: ref('legal_entities')
+              ref_column: legal_entity_id
 
       - name: sender_legal_entity_id
         description: |
           {{ doc("dim_work_invoices_source__sender_legal_entity_id") }}
+        meta:
+          foreign_key:
+            - ref_model: ref('legal_entities')
+              ref_column: legal_entity_id
 
       - name: amount_local
         description: |

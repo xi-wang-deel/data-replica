@@ -1,4 +1,4 @@
--- time_off_approvals.sql
+-- timeoff_approvals.sql
 
 {{
   config(

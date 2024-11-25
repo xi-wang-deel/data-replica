@@ -7,6 +7,8 @@ import subprocess
 import logging
 from pathlib import Path
 import argparse
+import shutil
+import sys
 
 DEFAULT_DBDOCS_PROJECT_NAME = "ERD Test"
 
@@ -20,6 +22,71 @@ SNOWFLAKE_OBJECT_COLUMN_INFOS_FILE = f"{current_dir}/sql_queries/snowflake_objec
 logger = logging.getLogger(__name__)
 logger.addHandler(logging.StreamHandler())
 logger.setLevel(logging.INFO)
+
+
+def ensure_npm_installed():
+    """Check if npm is installed and accessible"""
+    try:
+        subprocess.run(["npm", "--version"], check=True, capture_output=True)
+        return True
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        logger.error("npm is not installed. Please install Node.js and npm first: https://nodejs.org/")
+        sys.exit(1)
+
+
+def install_npm_package(package_name: str, global_install: bool = True):
+    """Install an npm package globally"""
+    try:
+        cmd = ["npm", "install", "-g", package_name] if global_install else ["npm", "install", package_name]
+        subprocess.run(cmd, check=True, capture_output=True, text=True)
+        logger.info(f"Successfully installed {package_name}")
+    except subprocess.CalledProcessError as e:
+        logger.error(f"Failed to install {package_name}: {e.stderr}")
+        sys.exit(1)
+
+
+def check_and_install_dependencies():
+    """Check if required npm packages are installed and install if missing"""
+    ensure_npm_installed()
+    packages = [
+        ("@dbml/cli", "sql2dbml"),  # (package name, binary name)
+        ("dbdocs", "dbdocs")
+    ]
+
+    for package, binary in packages:
+        try:
+            subprocess.run([binary, "--version"], check=True, capture_output=True)
+            logger.info(f"{binary} is already installed")
+        except (subprocess.CalledProcessError, FileNotFoundError):
+            logger.info(f"{binary} not found, installing {package}...")
+            install_npm_package(package)
+
+
+def find_npm_binary(binary_name: str) -> str:
+    """Find the path to an npm binary, checking both global and local installations"""
+    path_binary = shutil.which(binary_name)
+    if path_binary:
+        return path_binary
+
+    possible_paths = [
+        os.path.expanduser(f"~/.npm-global/bin/{binary_name}"),
+        os.path.expanduser(f"%userprofile%\\AppData\\Roaming\\npm\\{binary_name}"),  # Windows
+        f"/usr/local/bin/{binary_name}",
+        f"/usr/bin/{binary_name}",
+        os.path.expanduser(f"~/.nvm/versions/node/*/bin/{binary_name}")
+    ]
+
+    for path in possible_paths:
+        if os.path.exists(path):
+            return path
+
+        if '*' in path:
+            import glob
+            matches = glob.glob(path)
+            if matches:
+                return matches[0]
+
+    raise FileNotFoundError(f"Could not find {binary_name} in PATH or common npm locations.")
 
 
 def list_snowflake_objects(dbt_model_selector: str) -> List[dict[str, Any]]:
@@ -195,15 +262,31 @@ def generate_sql_file_ddl_statements(dbt_model_selector: str, combined_ddl_file:
 
 
 def run_sql2dbml(sql_file, dml_file):
-    """Run sql2dbml command and generate DBML file."""
     try:
-        subprocess.run(
-            ["sql2dbml", sql_file, "--snowflake", "-o", dml_file],
-            check=True,
-            capture_output=True,
+        sql2dbml_path = find_npm_binary("sql2dbml")
+        process = subprocess.Popen(
+            [sql2dbml_path, sql_file, "--snowflake", "-o", dml_file],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
             text=True,
+            universal_newlines=True
         )
-        logger.info(f"Ran sql2dbml for {sql_file}")
+
+        # Log stdout in real-time
+        for stdout_line in iter(process.stdout.readline, ''):
+            logger.info(f"sql2dbml stdout: {stdout_line.strip()}")
+
+        # Wait for the process to complete and get return code
+        return_code = process.wait()
+
+        # Read any remaining stderr
+        stderr = process.stderr.read()
+        if stderr:
+            logger.info(f"sql2dbml stderr: {stderr}")
+
+        if return_code != 0:
+            raise subprocess.CalledProcessError(return_code, process.args, stderr=stderr)
+
         return dml_file
     except subprocess.CalledProcessError as e:
         logger.error(f"Error processing {sql_file}: {e.stderr}")
@@ -217,25 +300,26 @@ def ensure_directory_exists(directory):
 
 
 def generate_erd_generator(dbt_model_selector: str, dbdocs_project_name: str, dbdocs_project_password: str):
+    check_and_install_dependencies()
     ensure_directory_exists(OUTPUT_DIR)
+    logger.info(f"Output directory: {OUTPUT_DIR}")
+
     generate_sql_file_ddl_statements(dbt_model_selector=dbt_model_selector, combined_ddl_file=SQL_FILE)
+
     run_sql2dbml(sql_file=SQL_FILE, dml_file=DBML_FILE)
-    subprocess.run(["dbdocs", "login"], check=True, text=True)
-    subprocess.run(["dbdocs", "validate", DBML_FILE], check=True, text=True)
+    if not os.path.exists(DBML_FILE):
+        raise FileNotFoundError(f"DBML file not created at {DBML_FILE}")
+    logger.info(f"DBML file created at {DBML_FILE}")
+
+    dbdocs_path = find_npm_binary("dbdocs")
+    subprocess.run([dbdocs_path, "login"], check=True, text=True)
+    subprocess.run([dbdocs_path, "validate", DBML_FILE], check=True, text=True)
     subprocess.run(
-        [
-            "dbdocs",
-            "build",
-            DBML_FILE,
-            "--project",
-            dbdocs_project_name,
-            "-p",
-            dbdocs_project_password,
-        ],
+        [dbdocs_path, "build", DBML_FILE, "--project", dbdocs_project_name, "-p", dbdocs_project_password],
         check=True,
         text=True,
     )
-    subprocess.run(["dbdocs", "logout"], check=True, text=True)
+    subprocess.run([dbdocs_path, "logout"], check=True, text=True)
     subprocess.run(["rm", "-rf", f"{OUTPUT_DIR}/"], check=True, text=True)
 
 

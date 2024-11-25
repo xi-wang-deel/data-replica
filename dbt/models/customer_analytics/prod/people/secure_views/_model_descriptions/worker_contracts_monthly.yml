@@ -23,10 +23,18 @@ models:
       - name: contract_id
         description: |
           {{ doc('ddd_int_employment_terms__contract_oid') }}
+        meta:
+          foreign_key:
+            - ref_model: ref('worker_contracts')
+              ref_column: contract_id
 
       - name: deel_people_id
         description: |
           {{ doc("ddd_int_employment_terms__deel_people_id") }}
+        meta:
+          foreign_key:
+            - ref_model: ref('workers')
+              ref_column: deel_people_id
 
       - name: is_on_deel
         description: |

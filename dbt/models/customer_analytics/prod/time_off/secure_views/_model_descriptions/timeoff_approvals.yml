@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: time_off_approvals
+  - name: timeoff_approvals
     config:
       group: data_platform
     description: |
@@ -18,10 +18,18 @@ models:
         - name: time_off_id
           description: |
             {{ doc("deel_time_off_approvals__time_off_id") }}
+          meta:
+            foreign_key:
+              - ref_model: ref('timeoff_requests')
+                ref_column: time_off_id
 
         - name: reviewer_deel_people_id
           description: |
             {{ doc("fact_time_off_approvals_source__reviewer_deel_people_id") }}
+          meta:
+            foreign_key:
+              - ref_model: ref('workers')
+                ref_column: deel_people_id
 
         - name: organization_id
           description: |

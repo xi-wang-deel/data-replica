@@ -10,6 +10,10 @@ setup(
     install_requires=[
         "colorama",
     ],
+    package_data={
+        'orchestration.erd_generator': ['sql_queries/*.sql'],
+    },
+    include_package_data=True,
     entry_points={
         "console_scripts": [
             "run_local_tests=orchestration.local_test_suite.run_local_tests:main",

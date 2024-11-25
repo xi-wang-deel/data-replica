@@ -19,14 +19,10 @@ models:
       - name: invoice_id
         description: |
           {{ doc("fact_invoice_line_items_source__invoice_id") }}
-
-      - name: report_id
-        description: |
-          {{ doc("fact_invoice_line_items_source__report_id") }}
-
-      - name: public_id
-        description: |
-          {{ doc("fact_invoice_line_items_source__public_id") }}
+        meta:
+          foreign_key:
+            - ref_model: ref('invoices')
+              ref_column: invoice_id
 
       - name: refunded_line_item_id
         description: |

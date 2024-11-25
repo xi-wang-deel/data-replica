@@ -24,10 +24,20 @@ models:
       - name: hris_employment_id
         description: |
           {{ doc('ddd_int_employment_terms__hris_employment_id') }}
+        meta:
+          foreign_key:
+            - ref_model: ref('worker_employment_terms')
+              ref_column: hris_employment_id
+            - ref_model: ref('worker_contracts')
+              ref_column: hris_employment_id
 
       - name: client_legal_entity_id
         description: |
           {{ doc('ddd_int_employment_terms__client_legal_entity_id') }}
+        meta:
+          foreign_key:
+            - ref_model: ref('legal_entities')
+              ref_column: legal_entity_id
 
       - name: team_id
         description: |
@@ -36,6 +46,10 @@ models:
       - name: contract_id
         description: |
           {{ doc('ddd_int_employment_terms__contract_oid') }}
+        meta:
+          foreign_key:
+            - ref_model: ref('worker_contracts')
+              ref_column: contract_id
 
       - name: preferred_first_name
         description: |

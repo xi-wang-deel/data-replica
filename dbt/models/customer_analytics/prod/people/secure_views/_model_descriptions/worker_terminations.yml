@@ -23,6 +23,10 @@ models:
         data_tests:
           - unique
           - not_null
+        meta:
+          foreign_key:
+            - ref_model: ref('worker_contracts')
+              ref_column: contract_id
 
       - name: termination_impact
         description: |
@@ -47,10 +51,6 @@ models:
       - name: termination_reason
         description: |
           {{ doc("ddd_int_terminations__termination_reason") }}
-
-      - name: termination_reason_id
-        description: |
-          {{ doc("ddd_int_terminations__termination_reason_id") }}
 
       - name: termination_created_at
         description: |
@@ -77,6 +77,10 @@ models:
       - name: deel_people_id
         description: |
           {{ doc("ddd_int_employment_terms__deel_people_id") }}
+        meta:
+          foreign_key:
+            - ref_model: ref('workers')
+              ref_column: deel_people_id
 
       - name: contract_type
         description: |
