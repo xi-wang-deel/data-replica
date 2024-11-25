@@ -490,6 +490,7 @@ final as ( -- final to combine all CTEs
         try_to_date(aifhf.customfield_10090_satisfaction_rating_date) as customfield_10090_satisfaction_rating_date,
         aifhf.customfield_17406_offboarding_stage,
         aifhf.customfield_17407_reason_for_offboarding,
+        try_to_number(aifhf.customfield_14642_new_entity_id) as customfield_14642_new_entity_id,
         ---go_to_market_project
         ijc_fields.first_release_date,
         aifhf.current_release_date,

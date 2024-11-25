@@ -99,6 +99,13 @@ Source: JIRA  -customfield_17407 -
 Business Owner: rafaela.tord@deel.com.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__customfield_14642_new_entity_id %}
+OSHD Project: New Entity ID
+label: New Entity ID - 
+Source: JIRA  -customfield_14642 - 
+Business Owner: rafaela.tord@deel.com.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__first_release_date %}
 GTM First original Release Date - JIRA Project Customfield
 {% enddocs %}

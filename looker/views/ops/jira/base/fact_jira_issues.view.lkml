@@ -1028,6 +1028,16 @@ view: fact_jira_issues {
 
   }
 
+  dimension: customfield_14642_new_entity_id {
+    label: "New Entity ID"
+    type: number
+    sql: ${TABLE}.customfield_14642_new_entity_id ;;
+    description: "OSHD Project: New Entity ID
+    label: New Entity ID -
+    Source: JIRA  -customfield_14642 -
+    Business Owner: rafaela.tord@deel.com."
+  }
+
   dimension: sop_team {
     label: "Team"
     type: string

@@ -197,6 +197,10 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__customfield_17407_reason_for_offboarding") }}
 
+      - name: customfield_14642_new_entity_id
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_14642_new_entity_id") }}
+
       - name: first_release_date
         description: |
           {{ doc("int_jira_deel_issues__first_release_date") }}

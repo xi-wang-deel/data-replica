@@ -40,9 +40,6 @@ zd_tickets as (
         t.csat_additional_feedback,
         t.last_group_category_ever,
         t.csat_group_category as csat_group_assigned_category,
-        org.department as csat_agent_department,
-        org.manager_deel_work_email as csat_agent_direct_manager_email,
-        org.manager_name as csat_agent_direct_manager_name,
 
         t.agent_csat_score,
 
@@ -55,8 +52,6 @@ zd_tickets as (
         t.csat_inserted_at,
         t.tag_agent_csat_at
     from {{ ref('int_zendesk_support_deel__tickets') }} as t
-        left join org_chart_relationships as org
-            on t.csat_agent_email = org.deel_work_email
 ),
 
 final as (
@@ -84,9 +79,9 @@ final as (
         t.csat_answer2,
         t.csat_additional_feedback,
         t.last_group_category_ever,
-        t.csat_agent_department,
-        t.csat_agent_direct_manager_email,
-        t.csat_agent_direct_manager_name,
+        org.department as csat_agent_department,
+        org.manager_deel_work_email as csat_agent_direct_manager_email,
+        org.manager_name as csat_agent_direct_manager_name,
 
         -- Numerics
         users.user_age as csat_agent_age,
@@ -124,6 +119,8 @@ final as (
         zd_tickets as t
         left join zd_users as users
             on t.csat_owner_agent_id = users.user_id
+        left join org_chart_relationships as org
+            on users.email = org.deel_work_email
 
     where t.csat_source is not null and t.agent_csat_score is not null
 )

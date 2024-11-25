@@ -708,6 +708,7 @@ final as (
         issues.customfield_10089_satisfaction_rating,
         issues.customfield_17406_offboarding_stage,
         issues.customfield_17407_reason_for_offboarding,
+        issues.customfield_14642_new_entity_id,
 
         -- Booleans
         issues.is_assignee_account_deactivated,
