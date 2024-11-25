@@ -388,6 +388,9 @@
         {{ log("\n\n\033[32m[SUCCESS]\033[0m Models fully match!", true) }}
     {% else %}
         {{ log("\n\n\033[33m[WARNING]\033[0m Models don't match fully, continuing the search for vioaliting fields.", true) }}
+
+        {% set summary_results = [] %}
+
         {% for field in looping_matching_column_names %}
             {% if field != (pk | upper) %} -- Comparison is CASE SENSITIVE!
 
@@ -450,70 +453,103 @@
                 {% endset %}
 
                 {% set partial_table_comparison_results = run_query(compare_records_for_one_field) %}
-
-                -- Only print it out if there are violations:
                 {% set partial_table_records_only_in_original, partial_table_records_only_in_modified = partial_table_comparison_results.columns[3].values()[1:3] %}
 
                 {% if partial_table_records_only_in_original + partial_table_records_only_in_modified > 0 %}
-
-                    {{ log("\n\nTesting for the following column: \n\033[31m[FAILED]\033[0m " ~ field ~  "\n", true) }}
-
-                    {% do partial_table_comparison_results.print_table(max_rows = none, max_columns = none) %}
-                    {{ log("\n", true) }}
-
-                    {% set list_records_for_field_sql %}
-                        with old_table as (
-                            select
-                                {{ pk }},
-                                {{ field }}
-                            from {{ original_relation }}
-                        ),
-                    new_table as (
-                            select
-                                {{ pk }},
-                                {% if renamed_columns_cleaned|length > 0 %}
-                                    {% for key, value in renamed_columns_cleaned.items() %}
-                                        {% if field == (key | upper) %}
-                                            {{ renamed_columns_cleaned[key] }} as {{ key }}
-                                        {% endif %}
-                                    {% endfor %}
-                                {% endif %}
-
-                                {% if (field | lower) not in renamed_columns_cleaned.keys() %}
-                                    {{ field }}
-                                {% endif %}
-                            from {{ tested_relation }}
-                        ),
-                        old_minus_new as (
-                            select * from old_table
-                            minus
-                            select * from new_table
-                        ),
-                        new_minus_old as (
-                            select * from new_table
-                            minus
-                            select * from old_table
-                        ),
-                        final as (
-                            select 'Only in original' as record_status, * from old_minus_new
-                            union all
-                            select 'Only in modified' as record_status, * from new_minus_old
-                        )
-                        select *
-                        from final
-                        order by 2,1
-                        limit {{ row_limit }}
-                    {% endset %}
-
-                    {% set violating_results_for_field = run_query(list_records_for_field_sql) %}
-
-                    {% do violating_results_for_field.print_table(max_rows = none, max_columns = none, max_column_width = 100) %}
+                    {% set status = 'FAILED' %}
                 {% else %}
-                    {{ log("\n\nTesting for the following column: \n\033[32m[PASSED]\033[0m " ~ field, true) }}
+                    {% set status = 'PASSED' %}
                 {% endif %}
 
+                -- Append detailed results to summary
+                {% do summary_results.append({
+                    'column_name': field,
+                    'status': status,
+                    'query': compare_records_for_one_field
+                }) %}
             {% endif %}
         {% endfor %}
+
+        -- Print Enhanced Summary Table with Colors:
+        {{ log("\n\nSummary of Column Comparisons:", true) }}
+
+        {% set sorted_summary_results = summary_results | sort(attribute='status') | reverse %}
+
+        {% set table_header = "Column Name                     | Status" %}
+        {% set table_border = "=" * table_header | length %}
+        {% set separator = "-" * table_header | length %}
+
+        {{ log(table_border, true) }}
+        {{ log(table_header, true) }}
+        {{ log(separator, true) }}
+
+        -- Append each result with color formatting:
+        {% for result in sorted_summary_results %}
+            {% set column_name = result['column_name'] ~ (" " * (30 - result['column_name'] | length)) %}
+            {% set status_color = "\033[32m[PASSED]\033[0m" if result['status'] == "PASSED" else "\033[31m[FAILED]\033[0m" %}
+            {{ log(column_name ~ " | " ~ status_color, true) }}
+        {% endfor %}
+
+        {{ log(table_border, true) }}
+
+        -- Print Preview Details for Failed Columns:
+        {% for result in summary_results if result['status'] == 'FAILED' %}
+            {{ log("\n\n\033[1m\033[31m[FAILED]\033[0m Column comparison for " ~ result['column_name'] ~ ", see details below:\n\033[0m", true) }}
+
+            -- Log Aggregate Comparison Results
+            {% set aggregate_comparison = run_query(result['query']) %}
+            {% do aggregate_comparison.print_table(max_rows = none, max_columns = none) %}
+
+            -- Query and Log Failing Records
+            {% set list_records_for_field_sql %}
+                with old_table as (
+                    select
+                        {{ pk }},
+                        {{ result['column_name'] }}
+                    from {{ original_relation }}
+                ),
+                new_table as (
+                    select
+                        {{ pk }},
+                        {% if renamed_columns_cleaned|length > 0 %}
+                            {% for key, value in renamed_columns_cleaned.items() %}
+                                {% if result['column_name'] == (key | upper) %}
+                                    {{ renamed_columns_cleaned[key] }} as {{ key }}
+                                {% endif %}
+                            {% endfor %}
+                        {% endif %}
+
+                        {% if (result['column_name'] | lower) not in renamed_columns_cleaned.keys() %}
+                            {{ result['column_name'] }}
+                        {% endif %}
+                    from {{ tested_relation }}
+                ),
+                old_minus_new as (
+                    select * from old_table
+                    minus
+                    select * from new_table
+                ),
+                new_minus_old as (
+                    select * from new_table
+                    minus
+                    select * from old_table
+                ),
+                final as (
+                    select 'Only in original' as record_status, * from old_minus_new
+                    union all
+                    select 'Only in modified' as record_status, * from new_minus_old
+                )
+                select *
+                from final
+                order by 2,1
+                limit {{ row_limit }}
+            {% endset %}
+
+            {% set violating_results_for_field = run_query(list_records_for_field_sql) %}
+            {{ log("\n\nPreview of Failing Records:", true) }}
+            {% do violating_results_for_field.print_table(max_rows = none, max_columns = none, max_column_width = 100) %}
+        {% endfor %}
+
     {% endif %}
 
 {% endmacro %}
