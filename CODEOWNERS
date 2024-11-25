@@ -16,17 +16,17 @@
 /looker/models/people_analytics.model.lkml @elijah-evans-deel @marlon-moro-deel
 
 # All jira dbt model and looker changes require Javier approval
-/dbt/models/analytics/marts/ops/jira/ @javier-gamboa-deel @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel @hannah-webb-deel
-/dbt/models/transformation/intermediate/ops/jira/ @javier-gamboa-deel @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel @hannah-webb-deel
-/looker/views/dbt_jira/ @javier-gamboa-deel @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel @hannah-webb-deel
-/looker/models/jira.model.lkml @javier-gamboa-deel @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel @hannah-webb-deel
+/dbt/models/analytics/marts/ops/jira/ @javier-gamboa-deel @hannah-webb-deel @ignacio-chaia-deel
+/dbt/models/transformation/intermediate/ops/jira/ @javier-gamboa-deel @hannah-webb-deel @ignacio-chaia-deel
+/looker/views/dbt_jira/ @javier-gamboa-deel @hannah-webb-deel @ignacio-chaia-deel
+/looker/models/jira.model.lkml @javier-gamboa-deel @hannah-webb-deel @ignacio-chaia-deel
 
 
 # All zendesk dbt model and looker changes require Javier approval
-/dbt/models/analytics/marts/ops/zendesk/ @javier-gamboa-deel @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel @hannah-webb-deel
-/dbt/models/transformation/intermediate/ops/zendesk/ @javier-gamboa-deel @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel @hannah-webb-deel
-/looker/views/dbt_zendesk/ @javier-gamboa-deel @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel @hannah-webb-deel
-/looker/models/zendesk.model.lkml @javier-gamboa-deel @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel @hannah-webb-deel
+/dbt/models/analytics/marts/ops/zendesk/ @javier-gamboa-deel @hannah-webb-deel @ignacio-chaia-deel
+/dbt/models/transformation/intermediate/ops/zendesk/ @javier-gamboa-deel @hannah-webb-deel @ignacio-chaia-deel
+/looker/views/dbt_zendesk/ @javier-gamboa-deel @hannah-webb-deel @ignacio-chaia-deel
+/looker/models/zendesk.model.lkml @javier-gamboa-deel @hannah-webb-deel @ignacio-chaia-deel
 
 # All dbt and looker model changes to Core require Trevor, Elijah, or Petter's approval
 /dbt/models/transformation/intermediate/core/ @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel @petter-premberg-deel
