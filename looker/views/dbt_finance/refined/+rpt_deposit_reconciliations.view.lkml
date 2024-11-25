@@ -54,7 +54,7 @@ view: +rpt_deposit_reconciliations {
         source,
         type,
         transaction_type,
-        create_by_email,
+        ns_created_by_email,
         transaction_type,
         deposit_currency,
         ns_currency,

@@ -117,9 +117,9 @@ view: rpt_deposit_reconciliations {
     description: "Currency from NetSuite transaction lines"
   }
 
-  dimension: create_by_email {
+  dimension: ns_created_by_email {
     type: string
-    sql: ${TABLE}.create_by_email ;;
+    sql: ${TABLE}.ns_created_by_email ;;
     description: "NS employee email that created the transaction"
   }
 
