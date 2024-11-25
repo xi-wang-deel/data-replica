@@ -7,7 +7,7 @@ include: "@{wiki_PATH}/*/*.view.lkml"
 # Specific other schemas includes, order alphabetically
 include: "/looker/views/ops/jira/*/*fact_jira_issues.view.lkml"
 include: "/looker/views/ops/jira/*/*fact_jira__daily_activity.view.lkml"
-#include: "/looker/views/ops/jira/*/*.view.lkml"
+include: "/looker/views/dbt_postgres_rds/*dim_user.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -96,12 +96,20 @@ explore: fact_wiki_pages {
     relationship: one_to_many
   }
 
-  join: conversation_content_users {
-    from: dim_wiki_users
-    view_label: "6.1 Deel AI Conversations User Details"
+  join: conversation_dim_user {
+    from: dim_user
+    view_label: "6.1 Deel AI Conversations Core User Details"
     type: left_outer
-    sql_on:  ${fact_wiki_conversation_pages.user_id} = ${conversation_content_users.user_id};;
+    sql_on:  ${fact_wiki_conversation_pages.user_id} = ${conversation_dim_user.user_id};;
     relationship: many_to_one
+  }
+
+  join: conversation_wiki_user {
+    from: dim_wiki_users
+    view_label: "6.2 Deel AI Conversations Wiki User Details"
+    type: left_outer
+    sql_on: lower(${conversation_dim_user.email}) = lower(${conversation_wiki_user.user_email});;
+    relationship: one_to_one
   }
 }
 #}

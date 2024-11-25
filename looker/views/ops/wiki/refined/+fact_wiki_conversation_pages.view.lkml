@@ -212,12 +212,10 @@ view: +fact_wiki_conversation_pages {
     group_label: "3 - Feedback Statistics"
     group_item_label: "Average Feedback Score"
     type: average
-    sql: iff(
-       row_number() over (partition by ${conversation_content_id} order by ${feedback_score} desc) = 1,
-       ${feedback_score},
-       null
-     ) ;;
-    description: "Average feedback score."
+    value_format: "0.00"
+    sql: ${feedback_score} ;;
+    filters: [conversation_content_page_rank: "1"]
+    description: "Average feedback score, considering only the top-ranked record for each conversation content ID."
   }
 
   measure: avg_feedback_score_answered {
@@ -225,13 +223,10 @@ view: +fact_wiki_conversation_pages {
     group_label: "3 - Feedback Statistics"
     group_item_label: "Average Feedback Score for Answered Questions"
     type: average
-    sql: iff(
-       row_number() over (partition by ${conversation_content_id} order by ${feedback_score} desc) = 1,
-       ${feedback_score},
-       null
-     ) ;;
-    filters: [is_question_answered: "Yes"]
-    description: "Average feedback score for questions that were answered."
+    value_format: "0.00"
+    sql: ${feedback_score} ;;
+    filters: [conversation_content_page_rank: "1", is_question_answered: "Yes"]
+    description: "Average feedback score for answered questions, considering only the top-ranked record for each conversation content ID."
   }
 
   measure: avg_feedback_score_unanswered {
@@ -239,60 +234,40 @@ view: +fact_wiki_conversation_pages {
     group_label: "3 - Feedback Statistics"
     group_item_label: "Average Feedback Score for Unanswered Questions"
     type: average
-    sql: iff(
-       row_number() over (partition by ${conversation_content_id} order by ${feedback_score} desc) = 1,
-       ${feedback_score},
-       null
-     ) ;;
-    filters: [is_question_answered: "No"]
-    description: "Average feedback score for questions that were not answered."
+    value_format: "0.00"
+    sql: ${feedback_score} ;;
+    filters: [conversation_content_page_rank: "1", is_question_answered: "No"]
+    description: "Average feedback score for unanswered questions, considering only the top-ranked record for each conversation content ID."
   }
 
   measure: median_feedback_score {
     label: "Median Feedback Score"
     group_label: "3 - Feedback Statistics"
     group_item_label: "Median Feedback Score"
-    type: number
-    sql: median(
-         iff(
-           row_number() over (partition by ${conversation_content_id} order by ${feedback_score} desc) = 1,
-           ${feedback_score},
-           null
-         )
-       ) ;;
-    description: "Median feedback score across all feedback provided, keeping only one record per conversation content ID."
+    type: median
+    sql: ${feedback_score} ;;
+    filters: [conversation_content_page_rank: "1"]
+    description: "Median feedback score across all feedback provided, considering only the top-ranked record for each conversation content ID."
   }
 
   measure: median_feedback_score_answered {
     label: "Median Feedback Score (Answered)"
     group_label: "3 - Feedback Statistics"
     group_item_label: "Median Feedback Score for Answered Questions"
-    type: number
-    sql: median(
-         iff(
-           row_number() over (partition by ${conversation_content_id} order by ${feedback_score} desc) = 1
-           and ${is_question_answered} = 'Yes',
-           ${feedback_score},
-           null
-         )
-       ) ;;
-    description: "Median feedback score for answered questions, keeping only one record per conversation content ID."
+    type: median
+    sql: ${feedback_score} ;;
+    filters: [conversation_content_page_rank: "1", is_question_answered: "Yes"]
+    description: "Median feedback score for answered questions, considering only the top-ranked record for each conversation content ID."
   }
 
   measure: median_feedback_score_unanswered {
     label: "Median Feedback Score (Unanswered)"
     group_label: "3 - Feedback Statistics"
     group_item_label: "Median Feedback Score for Unanswered Questions"
-    type: number
-    sql: median(
-         iff(
-           row_number() over (partition by ${conversation_content_id} order by ${feedback_score} desc) = 1
-           and ${is_question_answered} = 'No',
-           ${feedback_score},
-           null
-         )
-       ) ;;
-    description: "Median feedback score for unanswered questions, keeping only one record per conversation content ID."
+    type: median
+    sql: ${feedback_score} ;;
+    filters: [conversation_content_page_rank: "1", is_question_answered: "No"]
+    description: "Median feedback score for unanswered questions, considering only the top-ranked record for each conversation content ID."
   }
 
 #}

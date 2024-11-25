@@ -158,6 +158,15 @@ view: fact_wiki_conversation_pages {
     description: "True if the question is the last in the conversation."
   }
 
+  dimension: conversation_content_page_rank {
+    label: "Page ID Rank / Chat Content ID"
+    group_label: "3 - Message Details"
+    hidden: yes
+    type: number
+    sql: ${TABLE}.conversation_content_page_rank ;;
+    description: "Rank of page_id within each conversation content ID group."
+  }
+
   dimension_group: message_created_at {
     label: "Created At"
     group_label: "4 - Timeframes"
