@@ -124,8 +124,15 @@ view: time_off_requests {
     sql: ${TABLE}."POLICY_ID" ;;
   }
 
+  dimension: recipient_profile_id {
+    type: number
+    description: "The worker which uses the requested time off"
+    sql: ${TABLE}."RECIPIENT_PROFILE_ID" ;;
+  }
+
   dimension: requestor_profile_id {
     type: number
+    description: "The person opening the time off request"
     sql: ${TABLE}."REQUESTOR_PROFILE_ID" ;;
   }
 
@@ -297,14 +304,14 @@ view: time_off_requests {
   measure: total_days_requested {
     type: sum
     sql: ${time_off_request_amount} ;;
-    drill_fields: [time_off_id, requestor_profile_id, created_date, type, time_off_description, count_time_off_requests, time_off_request_amount, total_days_requested]
+    drill_fields: [time_off_id, recipient_profile_id, requestor_profile_id, created_date, type, time_off_description, count_time_off_requests, time_off_request_amount, total_days_requested]
     description: "Sum of days requested"
   }
 
   measure: count_time_off_requests {
     type: count_distinct
     sql: ${time_off_id} ;;
-    drill_fields: [time_off_id, requestor_profile_id, created_date, type, time_off_description, count_time_off_requests, time_off_request_amount, total_days_requested]
+    drill_fields: [time_off_id, recipient_profile_id,  requestor_profile_id, created_date, type, time_off_description, count_time_off_requests, time_off_request_amount, total_days_requested]
     description: "Total number of time off requests"
   }
 }
