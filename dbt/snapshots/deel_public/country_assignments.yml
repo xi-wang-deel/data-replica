@@ -1,0 +1,49 @@
+version: 2
+
+snapshots:
+  - name: deel_public__country_assignments_snapshot
+    config:
+      group: ops
+    description: |
+      Data Owner: 
+
+      DEV Owner: 
+
+      This snapshot is for tracking historical logs from our deel_public.country_assignments data source in PostgreSQL.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("deel_public_country_assignments__id") }}
+        data_tests:
+          - unique:
+              where: "dbt_valid_to is null"
+          - not_null
+
+      - name: country
+        description: |
+          {{ doc("deel_public_country_assignments__country") }}
+
+      - name: assignment_id
+        description: |
+          {{ doc("deel_public_country_assignments__assignment_id") }}
+
+      - name: admin_profile_id
+        description: |
+          {{ doc("deel_public_country_assignments__admin_profile_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_country_assignments__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public_country_assignments__updated_at") }}
+
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("deel_public_country_assignments___fivetran_deleted") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("deel_public_country_assignments___fivetran_synced") }}

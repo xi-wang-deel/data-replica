@@ -1,0 +1,53 @@
+version: 2
+
+snapshots:
+  - name: deel_public__admin_profile_entities_snapshot
+    config:
+      group: ops
+    description: |
+      Data Owner: 
+
+      DEV Owner: 
+
+      This snapshot is for tracking historical logs from our deel_public.admin_profile_entities data source in PostgreSQL.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("deel_public_admin_profile_entities__id") }}
+        data_tests:
+          - unique:
+              where: "dbt_valid_to is null"
+          - not_null
+
+      - name: type
+        description: |
+          {{ doc("deel_public_admin_profile_entities__type") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("deel_public_admin_profile_entities__legal_entity_id") }}
+
+      - name: admin_profile_id
+        description: |
+          {{ doc("deel_public_admin_profile_entities__admin_profile_id") }}
+
+      - name: assignment_id
+        description: |
+          {{ doc("deel_public_admin_profile_entities__admin_profile_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_admin_profile_entities__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public_admin_profile_entities__updated_at") }}
+
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("deel_public_admin_profile_entities___fivetran_deleted") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("deel_public_admin_profile_entities___fivetran_synced") }}
