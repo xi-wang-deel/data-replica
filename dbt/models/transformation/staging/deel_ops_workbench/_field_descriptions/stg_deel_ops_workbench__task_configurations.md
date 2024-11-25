@@ -27,3 +27,39 @@ When the record was synced via Fivetran
 {% docs stg_deel_ops_workbench__task_configurations___team_id %}
 Reference to the Ops Team entity
 {% enddocs %}
+
+{% docs stg_deel_ops_workbench__task_configurations__task_type_name %}
+The name of task type.
+{% enddocs %}
+
+{% docs stg_deel_ops_workbench__task_configurations__task_config_description %}
+Description for the task configuration.
+{% enddocs %}
+
+{% docs stg_deel_ops_workbench__task_configurations__task_config_type %}
+The type of task configuration, can be `automatic`, `escalation` or `manual`.
+{% enddocs %}
+
+{% docs stg_deel_ops_workbench__task_configurations__slack_channel_to_notify %}
+Slack channel to notify about the updates.
+{% enddocs %}
+
+{% docs stg_deel_ops_workbench__task_configurations__is_country_required %}
+Boolean indicating if the task requires a country.
+{% enddocs %}
+
+{% docs stg_deel_ops_workbench__task_configurations__is_manually_created %}
+Boolean indicating if the task is manually created.
+{% enddocs %}
+
+{% docs stg_deel_ops_workbench__task_configurations__is_sla_excluding_weekends %}
+Boolean indicating if the SLA computation excludes the weekends.
+{% enddocs %}
+
+{% docs stg_deel_ops_workbench__task_configurations__sla_start_statuses %}
+Task statuses for which the SLA should start.
+{% enddocs %}
+
+{% docs stg_deel_ops_workbench__task_configurations__sla_pause_statuses %}
+Task statuses for which the SLA should pause.
+{% enddocs %}

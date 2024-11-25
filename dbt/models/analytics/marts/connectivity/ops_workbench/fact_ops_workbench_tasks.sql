@@ -24,6 +24,7 @@ with final as (
         name,
         description,
         source_type,
+        task_type_name,
         status,
         assignee_email,
         created_by_user_email,

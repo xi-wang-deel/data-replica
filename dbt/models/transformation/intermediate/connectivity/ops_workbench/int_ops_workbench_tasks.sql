@@ -103,6 +103,7 @@ final as (
         tasks.name,
         tasks.description,
         task_configs.source_type,
+        task_configs.task_type_name,
         tasks.status,
         assignee_ops.email as assignee_email,
         creator_ops.email as created_by_user_email,

@@ -56,6 +56,10 @@ models:
         description: |
           {{ doc("stg_deel_ops_workbench__task_configurations__source_type") }}
 
+      - name: task_type_name
+        description: |
+          {{ doc("stg_deel_ops_workbench__task_configurations__task_type_name") }}
+
       - name: status
         description: |
           {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__status") }}
