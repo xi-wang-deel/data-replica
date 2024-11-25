@@ -68,9 +68,7 @@ requester_profiles as ( --getting the requestor profile id
         coalesce(bp.profile_id, p.client_profile_id)::int as requestor_profile_id,
         p.organization_id,
         p.is_client_profile,
-        p.is_hris_profile,
-        hp.country as worker_country,
-        bp.profile_type
+        p.is_hris_profile
     from time_off as t
         left join time_off_profiles as p
             on t.requester_profile_id = p.time_off_profile_id
@@ -84,6 +82,8 @@ recipient_profiles as ( --getting the recipient profile id
     select
         t.time_off_id,
         bpt.profile_id as recipient_profile_id,
+        hpt.country as worker_country,
+        bpt.profile_type,
         row_number() over (partition by t.time_off_id order by bpt.profile_type desc) as rn
     from time_off as t
         left join time_off_profiles as pt
@@ -144,8 +144,8 @@ time_off_details as ( --combining all tables from above
         rp.organization_id,
         rp.is_client_profile,
         rp.is_hris_profile,
-        rp.worker_country,
-        rp.profile_type,
+        rcp.worker_country,
+        rcp.profile_type,
         rcp.recipient_profile_id,
         p.policy_country,
         a.approval_rule_id,
