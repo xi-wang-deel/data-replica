@@ -452,7 +452,7 @@ payment_method_per_org as (
         end as has_autopay_enabled
     from {{ ref('int_auto_billing_configurations') }}
     group by all
-    having has_autopay_enabled = true
+    having has_autopay_enabled = 'adopted'
 ),
 
 -----------------------------------------
