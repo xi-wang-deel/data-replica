@@ -125,6 +125,7 @@ payslip_approval as (
 g2n_amount as (
     select
         contract_id,
+        contract_oid,
         payroll_event_external_id,
         net_pay
     from {{ ref('int_g2n_items_grouped_by_contracts') }}
@@ -205,6 +206,7 @@ final as (
             -- 1 G2N record per contract per cycle for 1 payslip
             on
                 payslips.contract_id = g2n_amount.contract_id
+                and payslips.contract_oid = g2n_amount.contract_oid
                 and payslips.payroll_event_external_id = g2n_amount.payroll_event_external_id
         left join payroll_events
             -- N payslip for 1 payroll cycle
