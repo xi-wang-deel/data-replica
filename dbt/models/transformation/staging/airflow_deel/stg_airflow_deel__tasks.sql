@@ -21,6 +21,7 @@ with airflow_tasks as (
             else dag_id
         end as dag_id_cleaned,
         {{ dbt_utils.generate_surrogate_key(['dag_id_cleaned', 'execution_date']) }} as dag_key,
+        {{ dbt_utils.generate_surrogate_key(['dag_id', 'task_id', 'map_index', 'execution_date']) }} as unique_key,
         task_key,
         task_id,
         dbt_invocation_id,
@@ -44,24 +45,15 @@ with airflow_tasks as (
         dag_end_date as dag_end_at
 
     from {{ ref('airflow_logs') }}
-
-    where
-        dag_id_cleaned in (
-            'dbt_weekly',
-            'dbt_gainsight',
-            'dbt_core_customer_support',
-            'dbt_bi_daily',
-            'dbt_core_deel_databases',
-            'dbt_core_midnight'
-        )
-        and (task_id ilike 'dbt_build%' or task_id = 'run_dbt_models')
-        and date_trunc(day, dag_start_date) != '2024-4-25' -- remove day where we migrated naming conventions
+    where date_trunc(day, dag_start_date) != '2024-4-25' -- remove day where we migrated naming conventions
+        and dag_id not in ('snowflake_sandbox_environments')
 ),
 
 final as (
     select
 
         -- IDs
+        unique_key,
         dag_id_cleaned as dag_id,
         dag_key,
         task_key,

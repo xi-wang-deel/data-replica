@@ -1,9 +1,9 @@
 -- fact_dbt_executions_models_enriched.sql
 
 {{ config(
-    schema = 'data_internal',
-    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     materialized = 'view',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = 'data_internal',
     tags = ['daily']
 ) }}
 
@@ -22,6 +22,7 @@ with final as (
         error_message,
         error_result,
         total_run_time_seconds_dbt,
+        total_invocation_run_time_seconds_dbt,
         is_model_success,
         is_invocation_success,
         has_failing_tests,

@@ -1,8 +1,8 @@
 -- int_dbt_executions_enriched
 
 {{ config(
-    schema = 'data_internal',
     materialized = 'table',
+    schema = 'data_internal',
     tags = ['daily']
 ) }}
 
@@ -12,78 +12,13 @@ with executions as (
         exclude node_id,
         iff(resource_type = 'test', 'test.snowflake.' || model, node_id) as node_id -- todo: move this upstream
     from {{ ref('int_dbt_model_executions') }}
-    where
-        dbt_run_started_at >= date_trunc(month, current_date) - interval '3 months'
-        and (database is null or lower(database) in (
-            'data_science',
-            'customer_analytics_reporting',
-            'analytics',
-            'transformation',
-            'raw',
-            'people_analytics',
-            'outbound_integrations'
-        ))
+    where dbt_run_started_at >= date_trunc(month, current_date) - interval '3 months'
 ),
 
-invocation_tags as ( -- todo: this is a proxy for dag assignment, we will not include this in the final version and add a join to airflow tasks
-    select
-        invocation_id,
-        tags
-    from executions
-    where resource_type in ('model')
+airflow_tasks as (
+    select *
+    from {{ ref('stg_airflow_deel__tasks') }}
 ),
-
-exploded_data as (
-    -- unnest tags for each row into individual tag entries
-    select
-        it.invocation_id,
-        tag.value::varchar as tag
-    from
-        invocation_tags as it,
-        lateral flatten(input => it.tags) as tag
-),
-
-tag_counts as (
-    -- count each unique tag's occurrences within each invocation_id
-    select
-        invocation_id,
-        tag,
-        count(*) as tag_count
-    from exploded_data
-    group by 1, 2
-),
-
-invocation_counts as (
-    -- count total rows per invocation_id
-    select
-        invocation_id,
-        count(*) as row_count
-    from invocation_tags
-    group by 1
-),
-
-invocation_with_tags as (
-    -- join to find tags that appear in all rows for each invocation_id
-    select
-        t.invocation_id,
-        t.tag
-    from
-        tag_counts as t
-        inner join invocation_counts as i
-            on t.invocation_id = i.invocation_id
-    where t.tag_count = i.row_count
-),
-
-invocations_with_single_tag as (
-    select
-        invocation_id,
-        listagg(tag)::varchar as invocation_custom_tag,
-        count(*) as count_tags
-    from invocation_with_tags
-    group by 1
-    having count_tags = 1
-),
------------- end of proxy for dag
 
 parent_mapping as ( -- todo: update this to use a historical perspective
     select
@@ -112,7 +47,7 @@ errors as (
 executions_enriched as (
     select
         {{ dbt_utils.generate_surrogate_key(['dme.invocation_id', 'dme.node_id', 'coalesce(parent.node_name, dme.model)']) }} as unique_key,
-        iwst.invocation_custom_tag as dag_id,
+        airflow.dag_id,
         dme.invocation_id,
         dme.node_id,
         coalesce(parent.node_id, dme.node_id) as parent_node_id,
@@ -137,8 +72,8 @@ executions_enriched as (
             on
                 dme.invocation_id = errors.invocation_id
                 and dme.node_id = errors.node_id
-        left join invocations_with_single_tag as iwst
-            on dme.invocation_id = iwst.invocation_id
+        left join airflow_tasks as airflow
+            on dme.invocation_id = airflow.dbt_invocation_id
         left join manifest_nodes as node
             on dme.node_id = node.node_id
         left join parent_mapping as pm
@@ -149,13 +84,13 @@ executions_enriched as (
             on
                 pm.parent_node_id = parent.node_id
                 and dme.resource_type = 'test'
-
 ),
 
 invocation_status as (
     select
         invocation_id,
         -- returns 1 if all statuses are success or pass
+        max(invocation_completed_at) as invocation_completed_at,
         min(execution_status in ('success', 'pass', 'warn'))::boolean as is_invocation_success
     from executions_enriched
     group by all
@@ -187,11 +122,12 @@ final as (
         execs.error_result,
         execs.error_message,
         execs.total_run_time_seconds_dbt,
+        datediff(second, execs.invocation_started_at, invocation_status.invocation_completed_at) as total_invocation_run_time_seconds_dbt,
         model_status.is_model_success,
         invocation_status.is_invocation_success,
         max(model_status.num_tests_fail > 0) over (partition by execs.invocation_id, execs.model) as has_failing_tests,
         execs.invocation_started_at,
-        execs.invocation_completed_at,
+        invocation_status.invocation_completed_at,
         execs.model_started_at,
         execs.model_completed_at,
         execs.tags

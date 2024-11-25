@@ -42,6 +42,10 @@ models:
         description: |
           {{ doc('stg_airflow_deel__tasks__dag_key') }}
         data_tests:
+          - not_null
+
+      - name: unique_key
+        data_tests:
           - unique
           - not_null
 
