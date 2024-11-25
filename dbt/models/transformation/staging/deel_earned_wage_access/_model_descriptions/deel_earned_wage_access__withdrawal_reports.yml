@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: deel_earned_wage_access__withdrawal_reports
+    config:
+      group: payments
+    description: |
+
+      Earned wage access withdrawal reports which link to the EWA report model
+
+    columns:
+      - name: ewa_withdrawal_reports_id
+        description: |
+          {{ doc("deel_earned_wage_access__withdrawal_reports__ewa_withdrawal_reports_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: report_id
+        description: |
+          {{ doc("deel_earned_wage_access__withdrawal_reports__report_id") }}
+
+      - name: withdrawal_id
+        description: |
+          {{ doc("deel_earned_wage_access__withdrawal_reports__withdrawal_id") }}
+
+      - name: type
+        description: |
+          {{ doc("deel_earned_wage_access__withdrawal_reports__type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("common_fields__created_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("common_fields__deleted_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("common_fields__updated_at") }}

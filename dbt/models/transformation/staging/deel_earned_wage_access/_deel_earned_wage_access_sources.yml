@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: deel_earned_wage_access
+    database: RAW
+    tables:
+      - name: organizations
+      - name: reports
+      - name: withdrawal_reports
+      - name: withdrawal_requests
+      - name: withdrawals
+      - name: workers

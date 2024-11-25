@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: deel_earned_wage_access__reports
+    config:
+      group: payments
+    description: |
+
+      Reports based on earned wage access. 
+
+    columns:
+      - name: ewa_reports_id
+        description: |
+          {{ doc("deel_earned_wage_access__reports__ewa_reports_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: s3_url
+        description: |
+          {{ doc("deel_earned_wage_access__reports__s3_url") }}
+
+      - name: type
+        description: |
+          {{ doc("deel_earned_wage_access__reports__type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("common_fields__created_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("common_fields__deleted_at") }}
+
+      - name: delivered_at
+        description: |
+          {{ doc("deel_earned_wage_access__reports__delivered_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("common_fields__updated_at") }}
