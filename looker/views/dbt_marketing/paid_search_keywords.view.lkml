@@ -90,7 +90,8 @@ view: paid_search_keywords {
             when ${primary_product_code} = 'eor' then 'EOR'
               when ${primary_product_code} = 'mob' then 'MOB'
                 when ${primary_product_code} in ('peo','usp') then 'PEO / USP'
-                when ${primary_product_code} = 'dhr' then 'DHR'
+                  when ${primary_product_code} = 'dhr' then 'DHR'
+                when ${primary_product_code} = 'eng' then 'ENG'
               when ${primary_product_code} = 'it' then 'IT'
             else 'General / Other'
           end;;
@@ -229,6 +230,15 @@ view: paid_search_keywords {
     value_format_name: decimal_1
   }
 
+  measure: num_marketing_qualified {
+    group_label: "Conversions"
+    label: "# MQL"
+    description: "Count of Marketing Qualified Leads"
+    type: sum
+    sql: ${TABLE}."NUM_MARKETING_QUALIFIED" ;;
+    value_format_name: decimal_1
+  }
+
   measure: num_sales_ready {
     group_label: "Conversions"
     label: "# SRL"
@@ -298,6 +308,14 @@ view: paid_search_keywords {
     label: "$ Cost per Prospect"
     type:  number
     sql: ${cost} / nullif(${num_prospects},0) ;;
+    value_format_name: usd_0
+  }
+
+  measure: cost_per_mql {
+    group_label: "Cost per Metric"
+    label: "$ Cost per MQL"
+    type:  number
+    sql: ${cost} / nullif(${num_marketing_qualified},0) ;;
     value_format_name: usd_0
   }
 
@@ -412,6 +430,22 @@ view: paid_search_keywords {
     sql: 1.0 * ${num_sales_qualified} / nullif(${num_demos}, 0) ;;
     value_format_name: percent_1
 }
+
+  measure: mql_to_demo {
+    label: "% MQL to Demo"
+    group_label: "Ratios"
+    type: number
+    sql: 1.0 * ${num_demos} / nullif(${num_marketing_qualified}, 0) ;;
+    value_format_name: percent_1
+  }
+
+  measure: mql_to_srl {
+    label: "% MQL to SRL"
+    group_label: "Ratios"
+    type: number
+    sql: 1.0 * ${num_sales_ready} / nullif(${num_marketing_qualified}, 0) ;;
+    value_format_name: percent_1
+  }
 
   measure: srl_to_sqo {
     label: "% SRL to SQO"
