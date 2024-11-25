@@ -34,7 +34,7 @@ with final as (
     from {{ source('netsuite2', 'employee') }}
     where
         _fivetran_deleted = false
-        and date_deleted is not null
+        and date_deleted is null
 )
 
 select *

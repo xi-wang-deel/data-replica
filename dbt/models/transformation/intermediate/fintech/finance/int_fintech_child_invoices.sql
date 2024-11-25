@@ -8,7 +8,40 @@
   )
 }}
 
-with base_revenue as (/* child invoice IC and EOR revenue */
+with int_child_invoices as (
+    select *
+    from {{ ref('int_child_invoices') }}
+),
+
+fintech_child_invoices_shield as (
+    select *
+    from {{ ref('int_fintech_child_invoices_shield') }}
+),
+
+revenues_base as (
+    select *
+    from {{ ref('fact_revenues_base') }}
+),
+
+payment_statements as ( /* select only paid parent invoices. This will be inner joined in the final CTE to keep only child invoices with paid parents */
+    select invoice_id
+    from {{ ref('int_payment_statements') }}
+    where
+        status in ('paid', 'processing')
+),
+
+base_tms as ( /* select tms provider per invoice */
+    select
+        invoice_id,
+        provider
+    from {{ ref('int_reconciliation_invoices') }}
+    /* filter only one provider per invoice.
+     it's prioritizing the most recent INCOMING transaction */
+    qualify
+        row_number() over (partition by invoice_id order by direction asc, transaction_created_at desc) = 1
+),
+
+base_revenue as (/* child invoice IC and EOR revenue */
     select
         invoice_id,
         sum(iff(revenue_stream_id = 76, revenue_in_local_currency, 0)) as late_payment_fee_lc,
@@ -47,15 +80,24 @@ with base_revenue as (/* child invoice IC and EOR revenue */
         sum(iff(revenue_category = 'Premium', revenue_in_usd, 0)) as premium_revenue_usd,
         sum(iff(revenue_category = 'Background Checks Fee', revenue_in_local_currency, 0)) as backgroup_checks_revenue_lc,
         sum(iff(revenue_category = 'Background Checks Fee', revenue_in_usd, 0)) as backgroup_checks_revenue_usd,
+        sum(iff(revenue_category = 'Not SaaS EOR', revenue_in_local_currency, 0)) as eor_mass_termination_fee_lc,
+        sum(iff(revenue_category = 'Not SaaS EOR', revenue_in_usd, 0)) as eor_mass_termination_fee_usd,
+        sum(iff(revenue_category = 'Global HR Consulting', revenue_in_local_currency, 0)) as global_hr_consulting_fee_lc,
+        sum(iff(revenue_category = 'Global HR Consulting', revenue_in_usd, 0)) as global_hr_consulting_fee_usd,
+        sum(iff(revenue_category = 'Equity', revenue_in_local_currency, 0)) as equity_fee_lc,
+        sum(iff(revenue_category = 'Equity', revenue_in_usd, 0)) as equity_fee_usd,
+        sum(iff(revenue_category = 'Deel Engage', revenue_in_local_currency, 0)) as deel_engage_fee_lc,
+        sum(iff(revenue_category = 'Deel Engage', revenue_in_usd, 0)) as deel_engage_fee_usd,
 
         sum(revenue_in_local_currency) as total_revenue_lc,
         sum(revenue_in_usd) as total_revenue_usd
 
-    from {{ ref('fact_revenues_base') }}
+    from revenues_base
     where
         revenue_category in (
             'EOR', 'Contractor fees', 'Global payroll', 'EOR immigration fees', 'TravelInsurance',
-            'WeWork Access Fee', 'hofyEquipment', 'Premium', 'Background Checks Fee', 'Fintech invoice'
+            'WeWork Access Fee', 'hofyEquipment', 'Premium', 'Background Checks Fee', 'Fintech invoice',
+            'Not SaaS EOR', 'Global HR Consulting', 'Equity', 'Deel Engage'
         )
         and invoice_id is not null
     group by all
@@ -163,14 +205,6 @@ base_hourly_report_type_breakdown as ( /* aggregating per child invoice id the h
     group by all
 ),
 
-base_parent as ( /* select only paid parent invoices. This will be inner joined in the final CTE to keep only child invoices with paid parents */
-    select invoice_id
-    from {{ ref('base_invoices') }}
-    where
-        is_parent_invoice = true
-        and status in ('paid', 'processing')
-),
-
 base_contracts as ( /* product per contract */
     select
         ic.contract_id,
@@ -220,7 +254,7 @@ contractor_balances as ( /* list the same transactions that are in contractor_ba
         and ft.amount != 0
 ),
 
-base_invoices as ( /* select child invoices */
+child_invoices as ( /* select child invoices */
     select
         i.invoice_id,
         i.contract_id,
@@ -237,8 +271,8 @@ base_invoices as ( /* select child invoices */
         i.payment_amount,
         i.payment_amount_usd,
         i.exchange_fees,
-        i.fx_rate,
-        i.fx_rate_payment,
+        i.conversion_rate as fx_rate,
+        i.payment_conversion_rate as fx_rate_payment,
         i.adjustment as adjustment_vat,
         i.issued_at,
         i.paid_at,
@@ -317,13 +351,13 @@ base_invoices as ( /* select child invoices */
         sd.deel_shield_extra_fee_usd,
         coalesce(bc.eor_type = 'partner', false) as is_eor_contract_partner
 
-    from {{ ref('base_invoices') }} as i
-        left join base_parent as ibis
+    from int_child_invoices as i
+        left join payment_statements as ibis
             on i.parent_invoice_id = ibis.invoice_id
-        left join {{ ref('int_fintech_child_invoices_shield') }} as sd
+        left join fintech_child_invoices_shield as sd
             on i.invoice_id = sd.invoice_id
         /*remove the duplicate msa invoices*/
-        left join {{ ref('int_fintech_child_invoices_shield') }} as sd_remove
+        left join fintech_child_invoices_shield as sd_remove
             on i.invoice_id = sd_remove.shield_child_invoice_id
         left join base_hourly_report_type_breakdown as h
             on
@@ -352,17 +386,6 @@ base_invoices as ( /* select child invoices */
             or (ibis.invoice_id is null and sd.type = 'shield_without_parent_invoice_id') /* internal (shield) child invoice without parent */
             or (i.status in ('pending') and i.type in ('EOR_MANAGEMENT_FEE', 'LATE_PAYMENT_FEE') and ibis.invoice_id is null) /* pending child invoices with revenue, and without parent invoice. Only Applicable for eor_management_fee */
         )
-),
-
-base_tms as ( /* select tms provider per invoice */
-    select
-        invoice_id,
-        provider
-    from {{ ref('int_reconciliation_invoices') }}
-    /* filter only one provider per invoice.
-     it's prioritizing the most recent INCOMING transaction */
-    qualify
-        row_number() over (partition by invoice_id order by direction asc, transaction_created_at desc) = 1
 ),
 
 final as (
@@ -417,7 +440,6 @@ final as (
         coalesce(i.prepaid_funding_amount_lc, 0) as prepaid_funding_amount_lc,
         coalesce(i.prepaid_funding_amount_lc, 0) as prepaid_funding_amount_usd,
 
-
         -- revenue
         coalesce(i.refunded_revenue_lc, 0) as refunded_revenue_lc,
         coalesce(i.refunded_revenue_usd, 0) as refunded_revenue_usd,
@@ -441,7 +463,6 @@ final as (
         coalesce(r.eor_benefits_share_usd, 0) as eor_benefits_share_usd,
         coalesce(r.eor_offboarding_fee_lc, 0) as eor_offboarding_fee_lc,
         coalesce(r.eor_offboarding_fee_usd, 0) as eor_offboarding_fee_usd,
-
         /* when eor_type = 'partner', there's a revenue share with the partner.
          it's calculated using the eor_management_commission */
         coalesce(
@@ -468,6 +489,14 @@ final as (
         coalesce(r.premium_revenue_usd, 0) as premium_revenue_usd,
         coalesce(r.backgroup_checks_revenue_lc, 0) as backgroup_checks_revenue_lc,
         coalesce(r.backgroup_checks_revenue_usd, 0) as backgroup_checks_revenue_usd,
+        coalesce(r.eor_mass_termination_fee_lc, 0) as eor_mass_termination_fee_lc,
+        coalesce(r.eor_mass_termination_fee_usd, 0) as eor_mass_termination_fee_usd,
+        coalesce(r.global_hr_consulting_fee_lc, 0) as global_hr_consulting_fee_lc,
+        coalesce(r.global_hr_consulting_fee_usd, 0) as global_hr_consulting_fee_usd,
+        coalesce(r.equity_fee_lc, 0) as equity_fee_lc,
+        coalesce(r.equity_fee_usd, 0) as equity_fee_usd,
+        coalesce(r.deel_engage_fee_lc, 0) as deel_engage_fee_lc,
+        coalesce(r.deel_engage_fee_usd, 0) as deel_engage_fee_usd,
 
         i.amount - (
             -- hourly report
@@ -503,6 +532,10 @@ final as (
             + coalesce(r.hofy_equipment_revenue_lc, 0)
             + coalesce(r.premium_revenue_lc, 0)
             + coalesce(r.backgroup_checks_revenue_lc, 0)
+            + coalesce(r.eor_mass_termination_fee_lc, 0)
+            + coalesce(r.global_hr_consulting_fee_lc, 0)
+            + coalesce(r.equity_fee_lc, 0)
+            + coalesce(r.deel_engage_fee_lc, 0)
         ) as other_diff_lc,
         i.amount_usd - (
             -- hourly report
@@ -536,6 +569,10 @@ final as (
             + coalesce(r.hofy_equipment_revenue_usd, 0)
             + coalesce(r.premium_revenue_usd, 0)
             + coalesce(r.backgroup_checks_revenue_usd, 0)
+            + coalesce(r.eor_mass_termination_fee_usd, 0)
+            + coalesce(r.global_hr_consulting_fee_usd, 0)
+            + coalesce(r.equity_fee_usd, 0)
+            + coalesce(r.deel_engage_fee_usd, 0)
         ) as other_diff_usd,
         -- Booleans
         coalesce(abs(other_diff_lc) < 1, false) as is_amount_lc_consistent,
@@ -550,7 +587,7 @@ final as (
         -- Semi-structured data
 
     from
-        base_invoices as i
+        child_invoices as i
         left join base_revenue as r
             on i.invoice_id = r.invoice_id
         left join eor_partner_management_fee_revenue as er

@@ -374,4 +374,36 @@ models:
 
       - name: backgroup_checks_revenue_usd
         description: |
-          {{ doc("int_fintech_child_invoices__backgroup_checks_revenue_usd") }}              
+          {{ doc("int_fintech_child_invoices__backgroup_checks_revenue_usd") }}       
+
+      - name: eor_mass_termination_fee_lc
+        description: |
+          { doc("int_fintech_child_invoices__eor_mass_termination_fee_lc") }
+
+      - name: eor_mass_termination_fee_usd
+        description: |
+          { doc("int_fintech_child_invoices__eor_mass_termination_fee_usd") }
+
+      - name: global_hr_consulting_fee_lc
+        description: |
+          { doc("int_fintech_child_invoices__global_hr_consulting_fee_lc") }
+
+      - name: global_hr_consulting_fee_usd
+        description: |
+          { doc("int_fintech_child_invoices__global_hr_consulting_fee_usd") }
+
+      - name: equity_fee_lc
+        description: |
+          { doc("int_fintech_child_invoices__equity_fee_lc") }
+
+      - name: equity_fee_usd
+        description: |
+          { doc("int_fintech_child_invoices__equity_fee_usd") }
+
+      - name: deel_engage_fee_lc
+        description: |
+          { doc("int_fintech_child_invoices__deel_engage_fee_lc") }
+
+      - name: deel_engage_fee_usd
+        description: |
+          { doc("int_fintech_child_invoices__deel_engage_fee_usd") }

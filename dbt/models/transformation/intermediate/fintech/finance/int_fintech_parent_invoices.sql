@@ -556,7 +556,7 @@ final as (
         iff(t.financial_account_id is not null, true, false) as is_paired_tms_transaction,
         iff(t.currency_code = i.payment_currency, true, false) as is_currency_consistent,
         abs(parent_child_amount_diff) < 1
-        or abs(parent_child_amount_diff) / i.sum_child_invoice_amount_usd <= 0.0005 as is_parent_child_amount_consistent,
+        or div0(abs(parent_child_amount_diff), i.sum_child_invoice_amount_usd) <= 0.0005 as is_parent_child_amount_consistent,
         row_number() over (partition by i.invoice_id order by i.paid_at desc) = 1 as unique_invoice_filter, /* filter unique invoice_ids. Duplications may happen due process issues (less than 1% of invoices) */
         -- Timestamps
         i.issued_at,
