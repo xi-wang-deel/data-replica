@@ -59,6 +59,10 @@ models:
 
       - name: num_marketing_qualified
         description: |
+          {{ doc("marketing_deel_paid_marketing_performance__num_marketing_qualified") }}
+
+      - name: num_marketing_qualified
+        description: |
           {{ doc("deel_marketing_int_attribution_prospects__marketing_qualified") }}
 
       - name: num_sales_working
