@@ -15,7 +15,7 @@ from deel_custom_packages.utils.snowflake_utils import (
     FILE_TYPE_MAP,
 )
 from deel_custom_packages.utils.airflow_utils import is_prod, log
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from deel_custom_packages.utils.os_utils import OSUtils
 
@@ -298,24 +298,45 @@ def get_dashboards():
 def get_dashboard_elements(
     ids: list[str], batch_size: int = 100, threads=5, timeout=900
 ):
+    log.info(timeout)
     TABLE_NAME = f"{DB_PREFIX}raw.api.looker_dashboard_elements"
     batched_ids = [
         ",".join(ids[i : i + batch_size]) for i in range(0, len(ids) + 1, batch_size)
     ]
-
+    files_to_put = []
     with ThreadPoolExecutor(max_workers=threads) as executor:
-        files_to_put = executor.map(
-            lambda x: LookerDataGetter(
-                full_table_name=TABLE_NAME,
-                func="search_dashboard_elements",
-                func_kwargs={
-                    "transport_options": {"timeout": timeout},
-                    "dashboard_id": x,
-                },
-            ).extract(),
-            batched_ids,
-        )
-    files_to_put = list(files_to_put)
+        tasks = [
+            executor.submit(
+                lambda x: LookerDataGetter(
+                    full_table_name=TABLE_NAME,
+                    func="search_dashboard_elements",
+                    func_kwargs={
+                        "transport_options": {"timeout": timeout},
+                        "dashboard_id": x,
+                    },
+                ).extract(),
+                batch,
+            )
+            for batch in batched_ids
+        ]
+        for task in as_completed(tasks):
+            if task.exception():
+                log.info("Killing ALL tasks...")
+                executor.shutdown(wait=True, cancel_futures=True)
+
+                log.error("Deleting Files from Airflow Worker..")
+                files_to_delete = OSUtils.list_files(
+                    path="/tmp", pattern="looker_dashboard_elements*.json"
+                )
+                for file in files_to_delete:
+                    OSUtils.remove_file(file)
+                raise RuntimeError(
+                    f"ERROR while fetching Dashboard elements from Looker: {task.exception()}"
+                )
+            else:
+                file_path = task.result()
+                files_to_put.append(file_path)
+
     db, schema, table = tuple(TABLE_NAME.split("."))
     drop_table(db=db, schema=schema, table_name=table, role=ROLE, warehouse=WAREHOUSE)
     # TODO: Decouple getting data from the Load part (use Snowflake Data Loader.)

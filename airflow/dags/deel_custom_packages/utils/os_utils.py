@@ -1,14 +1,15 @@
 import os
 import inspect
 import logging
+import glob
 
 log = logging.getLogger(__name__)
 
 
 class OSUtils:
 
-    @classmethod
-    def remove_file(self, path: str) -> None:
+    @staticmethod
+    def remove_file(path: str) -> None:
         """
         Removes temporary files after processing.
         Args:
@@ -19,6 +20,30 @@ class OSUtils:
         """
         log.info(f"Removing {path} from Airflow local storage.")
         os.remove(path=path)
+
+    @staticmethod
+    def list_files(path: str, pattern: str = "*") -> list:
+        """
+        Lists files in a directory with an optional pattern for filtering.
+        Args:
+            path (str): The directory path.
+            pattern (str): Optional Glob pattern to filter files (default is '*' for all files).
+
+        Returns:
+            list: A list of file paths matching the pattern.
+        """
+        # Check if the path is a valid directory
+        if not os.path.isdir(path):
+            raise ValueError(f"The path '{path}' is not a valid directory.")
+
+        # Use glob to match files based on the pattern
+        search_pattern = os.path.join(path, pattern)
+        files = glob.glob(search_pattern)
+
+        # Filter only files (exclude directories if any)
+        files = [f for f in files if os.path.isfile(f)]
+        log.info(f"Found: {len(files)} files, matching the pattern: {search_pattern}")
+        return files
 
 
 def get_current_folder_path():
