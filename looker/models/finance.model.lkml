@@ -8,6 +8,7 @@ include: "../views/dbt_finance/*/*.view.lkml"
 
 include: "../views/dbt_contracts/*/*dim_contracts.view.lkml"
 include: "../views/dbt/dim_country.view.lkml"
+include: "../views/dbt_postgres_rds/dim_legal_entity.view.lkml"
 include: "../views/dbt_postgres_rds/dim_profile.view.lkml"
 include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
 include: "../views/dbt_postgres_rds/dim_team.view.lkml"
@@ -37,8 +38,25 @@ explore: fintech__margin_payin {
 }
 
 explore: deposit_liabilities {
-  view_label: "Deel Deposit + Refunds (EOR, GP, Shield)"
+  view_label: "» Deel Deposit + Refunds (EOR, GP, Shield)"
   description: "This model captures all deposits and refunds across EOR, SHIELD & GP"
+  join: fact_invoices {
+    from: fact_invoices
+    type: left_outer
+    fields: [fact_invoices.invoice_id,
+      fact_invoices.issued_time,
+      fact_invoices.paid_time,
+      fact_invoices.sender_legal_entity_id]
+    relationship: many_to_one
+    sql_on: ${fact_invoices.invoice_id} = ${deposit_liabilities.invoice_id} ;;
+  }
+  join: sender_dim_legal_entity {
+    from:  dim_legal_entity
+    view_label: "1. Sender Legal Entity"
+    relationship: many_to_one
+    type: left_outer
+    sql_on: ${fact_invoices.sender_legal_entity_id} = ${sender_dim_legal_entity.legal_entity_id} ;;
+  }
 }
 
 explore: contractor_withdrawals_fintech_margin {

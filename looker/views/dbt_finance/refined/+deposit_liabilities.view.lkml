@@ -27,13 +27,24 @@ view: +deposit_liabilities {
 ##################
 
 #{
+## Add issued date and paid date
   set: detail {
     fields: [
+      invoice_id,
       contract_id,
       contract_oid,
-      invoice_id,
+      organization_id,
+      organization_name,
+      sender_dim_legal_entity.legal_entity_name,
       transaction_type,
-      type
+      type,
+      deposit_currency,
+      amount,
+      amount_usd,
+      payment_currency,
+      payment_amount,
+      fact_invoices.issued_time,
+      fact_invoices.paid_time
     ]
   }
 
