@@ -24,7 +24,7 @@ with pool as (
     from {{ ref('int_treasury_transactions') }} as t
         left join {{ ref('int_treasury_reconciliations') }} as r
             on t.reconciliation_id = r.reconciliation_id
-        left join {{ ref('base_invoices') }} as i
+        left join {{ ref('int_payment_statements') }} as i
             on r.deel_platform_id = i.invoice_id
         left join {{ ref('int_treasury_account') }} as a
             on t.financial_account_id = a.financial_account_id
