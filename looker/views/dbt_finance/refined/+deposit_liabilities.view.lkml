@@ -44,7 +44,9 @@ view: +deposit_liabilities {
       payment_currency,
       payment_amount,
       fact_invoices.issued_time,
-      fact_invoices.paid_time
+      fact_invoices.paid_time,
+      fact_invoices.money_received_time,
+      fact_invoices.updated_time
     ]
   }
 

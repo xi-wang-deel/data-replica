@@ -46,6 +46,8 @@ explore: deposit_liabilities {
     fields: [fact_invoices.invoice_id,
       fact_invoices.issued_time,
       fact_invoices.paid_time,
+      fact_invoices.money_received_time,
+      fact_invoices.updated_time,
       fact_invoices.sender_legal_entity_id]
     relationship: many_to_one
     sql_on: ${fact_invoices.invoice_id} = ${deposit_liabilities.invoice_id} ;;
