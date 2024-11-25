@@ -23,8 +23,6 @@ explore: fivetran_destination_usage_monthly {}
 
 explore: fivetran_table_usage_monthly {}
 
-explore: airflow_runs_daily {}
-
 explore: dim_dbt_models {}
 
 explore: fact_dbt_executions_models_enriched {

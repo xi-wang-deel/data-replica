@@ -38,6 +38,22 @@ view: +fact_dbt_executions_models_enriched {
     ]
   }
 
+  dimension: total_run_time_mins_dbt {
+    group_label: "Node Dimensions"
+    type: number
+    value_format: "0.00"
+    sql: ${TABLE}.total_run_time_seconds_dbt / 60 ;;
+    description: "The time the node took to run in dbt, in minutes"
+  }
+
+  dimension: total_invocation_run_time_mins_dbt {
+    group_label: "Invocation Dimensions"
+    type: number
+    value_format: "0.00"
+    sql: ${TABLE}.total_invocation_run_time_seconds_dbt / 60 ;;
+    description: "The time the invocation took to run in dbt, in minutes. Taking the start and end times of the run to calculate a difference in minutes"
+  }
+
   measure: count_invocations {
     group_label: "Invocation Measures"
     type: count_distinct
@@ -188,5 +204,34 @@ view: +fact_dbt_executions_models_enriched {
     drill_fields: [model_started_date, invocation_id, model, database, schema, group_name, total_run_time_seconds_dbt]
   }
 
+  measure: avg_model_run_time_mins_dbt {
+    group_label: "Model Measures"
+    type: average
+    filters: [resource_type: "model, snapshot"]
+    sql: ${total_run_time_mins_dbt} ;;
+    value_format: "0.00"
+    description: "Average run time for the dbt model or snapshot (in minutes), does not include tests"
+    drill_fields: [model_started_date, invocation_id, model, database, schema, group_name, total_run_time_seconds_dbt]
+  }
+
+  measure: avg_total_invocation_run_time_seconds_dbt {
+    group_label: "Invocation Measures"
+    type: average_distinct
+    sql_distinct_key: ${invocation_id} ;;
+    sql: ${TABLE}.total_invocation_run_time_seconds_dbt ;;
+    value_format: "0.00"
+    description: "Average run time for the dbt invocation"
+    drill_fields: [invocation_dimensions*, total_invocation_run_time_seconds_dbt]
+  }
+
+  measure: avg_total_invocation_run_time_mins_dbt {
+    group_label: "Invocation Measures"
+    type: average_distinct
+    sql_distinct_key: ${invocation_id} ;;
+    sql: ${total_invocation_run_time_mins_dbt} ;;
+    value_format: "0.00"
+    description: "Average run time for the dbt invocation (in minutes)"
+    drill_fields: [invocation_dimensions*, total_invocation_run_time_seconds_dbt]
+  }
 
 }

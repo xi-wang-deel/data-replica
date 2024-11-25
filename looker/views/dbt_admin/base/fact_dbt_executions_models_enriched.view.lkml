@@ -1,7 +1,7 @@
 view: fact_dbt_executions_models_enriched {
   sql_table_name:
-   -- if dev -- dev_analytics.data_internal.fact_dbt_executions_models_enriched
-   -- if prod -- analytics.data_internal.fact_dbt_executions_models_enriched
+   -- if dev -- sand_trevorp_analytics.data_internal.fact_dbt_executions_models_enriched
+   -- if prod -- sand_trevorp_analytics.data_internal.fact_dbt_executions_models_enriched
        ;;
 
 ##################
@@ -33,7 +33,7 @@ view: fact_dbt_executions_models_enriched {
     dimension: dag_id {
       type: string
       sql: ${TABLE}.dag_id ;;
-      description: "This is a proxy value created by fetching tags that appear on all nodes within a single invocation"
+      description: "The Airflow dag name, same value as shown in the Airflow UI."
     }
 
     dimension: invocation_id {
@@ -111,6 +111,14 @@ view: fact_dbt_executions_models_enriched {
       sql: ${TABLE}.total_run_time_seconds_dbt ;;
       description: "The time the node took to run in dbt, in seconds"
     }
+
+  dimension: total_invocation_run_time_seconds_dbt {
+    group_label: "Invocation Dimensions"
+    type: number
+    value_format: "0"
+    sql: ${TABLE}.total_invocation_run_time_seconds_dbt ;;
+    description: "The time the invocation took to run in dbt, in seconds. Taking the start and end times of the run to calculate a difference in seconds"
+  }
 
     dimension: is_model_success {
       group_label: "Model Dimensions"
