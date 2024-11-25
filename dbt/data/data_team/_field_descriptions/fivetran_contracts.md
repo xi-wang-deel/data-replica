@@ -20,3 +20,8 @@
     A boolean flag that indicates if it's a valid Fivetran contract.
     Where a valid contract means a non-canceled contract.
 {% enddocs %}
+
+{% docs data_team__fivetran_contracts__previous_contract_balance %}
+    Previous contract remaining balance to be sum to current Fivetran
+    contract.
+{% enddocs %}

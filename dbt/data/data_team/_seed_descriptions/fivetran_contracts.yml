@@ -11,7 +11,7 @@ seeds:
       - name: contract_id
         description: |
           {{ doc('data_team__fivetran_contracts__contract_id') }}
-        data_type: INTEGER 
+        data_type: integer 
         data_tests:
           - unique
           - not_null
@@ -19,7 +19,7 @@ seeds:
       - name: contract_start_date
         description: |
           {{ doc('data_team__fivetran_contracts__contract_start_date') }}
-        data_type: DATE
+        data_type: date
         data_tests:
           - unique
           - not_null
@@ -27,7 +27,7 @@ seeds:
       - name: contract_end_date
         description: |
           {{ doc('data_team__fivetran_contracts__contract_end_date') }}
-        data_type: DATE
+        data_type: date
         data_tests:
           - unique
           - not_null
@@ -35,14 +35,21 @@ seeds:
       - name: contract_commitment
         description: |
           {{ doc('data_team__fivetran_contracts__contract_commitment') }}
-        data_type: FLOAT
+        data_type: float
+        data_tests:
+          - not_null
+
+      - name: previous_contract_balance
+        description: |
+          {{ doc('data_team__fivetran_contracts__previous_contract_balance') }}
+        data_type: float
         data_tests:
           - not_null
 
       - name: enabled
         description: |
           {{ doc('data_team__fivetran_contracts__enabled') }}
-        data_type: BOOLEAN
+        data_type: boolean
         data_tests:
           - not_null
           - accepted_values:
