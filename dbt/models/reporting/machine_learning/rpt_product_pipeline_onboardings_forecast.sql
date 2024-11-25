@@ -9,6 +9,7 @@
 
 select
     co.*,
+    so.account_id,
     case
         when so.opportunity_type = 'Existing Business' then co.employees_onboarded
         when (co.employees_onboarded - co.activated_contracts) < 0 then 0
