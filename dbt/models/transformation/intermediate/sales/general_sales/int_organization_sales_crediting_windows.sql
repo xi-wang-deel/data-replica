@@ -37,7 +37,7 @@ with payments as (
         and i.status in ('paid', 'processing', 'pending')
         and i.is_parent_invoice = false
         and (time_in_processing is null or time_in_processing <= 15)
---  and hr.invoice_id is null --removing payroll connect invoices 
+        and hr.invoice_id is null --removing payroll connect invoices 
 ),
 
 all_org_payments as ( --This CTE is ued to identify the last papyments for an org - it's used later to restart the crediting window after no payments for 180days+. It will group by month the firstand last payment made for a given org. The lag will show the last payment of the previous month
