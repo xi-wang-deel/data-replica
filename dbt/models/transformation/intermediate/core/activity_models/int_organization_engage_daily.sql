@@ -34,6 +34,29 @@ deel_engage_companies as ( -- some organizations have multiple zavvy companies, 
     qualify row_number() over (partition by deel_organization_id order by created_at desc) = 1
 ),
 
+deel_engage_performance_goals as ( -- count of goals created
+    select
+        companies.deel_organization_id as organization_id,
+        goals.created_at::date as created_date,
+        count(goals.goal_id) as count_performance_goals
+    from {{ ref('stg_deel_engage__goals') }} as goals
+        inner join {{ ref('stg_deel_engage__companies') }} as companies
+            on goals.company_id = companies.company_id
+    group by companies.deel_organization_id, goals.created_at::date
+),
+
+deel_engage_performance_goal_reports as ( -- count of goal reports created
+    select
+        companies.deel_organization_id as organization_id,
+        goal_reports.report_created_at::date as created_date,
+        count(goal_reports.goal_report_id) as count_performance_goal_reports
+    from {{ ref('stg_deel_engage__goal_reports') }} as goal_reports
+        inner join {{ ref('stg_deel_engage__companies') }} as companies
+            on goal_reports.company_id = companies.company_id
+    group by companies.deel_organization_id, goal_reports.report_created_at::date
+
+),
+
 ai_created_career_paths as ( -- count of career paths created by AI
     select
         aicr.organization_id,
@@ -335,6 +358,8 @@ final as (
         -- learning
 
         -- performance
+        coalesce(deel_engage_performance_goals.count_performance_goals, 0) as count_performance_goals,
+        coalesce(deel_engage_performance_goal_reports.count_performance_goal_reports, 0) as count_performance_goal_reports,
 
         -- misc
         coalesce(hr_suite_active_user_snapshots.total_active_worker_users_count, 0) as total_active_worker_users_count,
@@ -380,6 +405,14 @@ final as (
             on
                 joined_data_spine.reporting_date = deel_engage_career_competencies.created_date
                 and joined_data_spine.organization_id = deel_engage_career_competencies.organization_id
+        left join deel_engage_performance_goal_reports
+            on
+                joined_data_spine.reporting_date = deel_engage_performance_goal_reports.created_date
+                and joined_data_spine.organization_id = deel_engage_performance_goal_reports.organization_id
+        left join deel_engage_performance_goals
+            on
+                joined_data_spine.reporting_date = deel_engage_performance_goals.created_date
+                and joined_data_spine.organization_id = deel_engage_performance_goals.organization_id
         left join deel_engage_career_career_level_resources
             on
                 joined_data_spine.reporting_date = deel_engage_career_career_level_resources.created_date

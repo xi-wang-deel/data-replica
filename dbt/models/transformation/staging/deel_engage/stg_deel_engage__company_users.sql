@@ -22,7 +22,6 @@ with final as (
         latest_analytics_company_user_snapshot_id,
         sendinblue_contact_id,
 
-
         -- Strings
         email,
         invite_code,
@@ -35,11 +34,10 @@ with final as (
 
         -- Numerics
 
+        -- Booleans
         ms_teams_is_guest as is_ms_teams_guest,
         should_send_invitation,
         is_active_on_zavvy as is_active_on_deel_engage,
-
-        -- Booleans
 
         -- Dates
         date_of_birth,

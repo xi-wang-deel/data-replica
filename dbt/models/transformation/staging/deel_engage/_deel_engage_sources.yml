@@ -19,6 +19,10 @@ sources:
       - name: hris_organization_user_role_card_levels
       - name: linked_urls
       - name: role_card_competencies
+      - name: goals
+      - name: goal_status_goals
+      - name: goal_statuses
+      - name: goals_reports
       - name: completions
       - name: journeys
       - name: journey_repetitions

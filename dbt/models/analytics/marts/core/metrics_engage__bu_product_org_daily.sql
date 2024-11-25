@@ -34,6 +34,8 @@ with final as (
         -- learning
 
         -- performance
+        count_performance_goals,
+        count_performance_goal_reports,
 
         -- misc
         total_active_worker_users_count,
