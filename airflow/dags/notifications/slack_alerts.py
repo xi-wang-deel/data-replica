@@ -171,6 +171,9 @@ for alert in alert_configs:
                             message = f"{','.join([SlackFormatter.format_slack_id(u) for u in u_lst])} \n" + comment
                             channel = ",".join(u_lst) if alert_type == "send_query_results_dm" else channel
 
+                        else:
+                            raise ValueError(f"unknown tagged_users_col_type {tagged_users_col_type}")
+
                         user_results = results[results[tagged_users_column] == user]
                         user_results = user_results.drop(tagged_users_column, axis=1)
                         user_results.to_csv(file_name, index=False)
@@ -193,7 +196,7 @@ for alert in alert_configs:
             comment=alert["message"],
             channel=alert["channel"] if is_prod() else TEST_SLACK_CHANNEL,
             tagged_users=alert.get("slack_users_column"),
-            tagged_users_col_type=alert.get("slack_users_column_type"),
+            tagged_users_col_type=alert.get("slack_users_column_type", "string"),
             file_name=alert["name"]
         )
         t_end_task = end_task()
