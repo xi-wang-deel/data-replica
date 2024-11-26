@@ -106,6 +106,11 @@ view: withdrawals {
         end ;;
   }
 
+  dimension: payment_provider {
+    type: string
+    sql: ${TABLE}."PAYMENT_PROVIDER" ;;
+  }
+
   dimension: purpose {
     type: string
     sql: ${TABLE}."PURPOSE" ;;

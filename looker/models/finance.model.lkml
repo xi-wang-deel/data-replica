@@ -13,6 +13,8 @@ include: "../views/dbt_postgres_rds/dim_profile.view.lkml"
 include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
 include: "../views/dbt_postgres_rds/dim_team.view.lkml"
 include: "../views/dbt_postgres_rds/fact_invoices.view.lkml"
+include: "../views/dbt_postgres_rds/fact_transactions.view.lkml"
+include: "../views/dbt_postgres_rds/withdrawals.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -42,6 +44,7 @@ explore: deposit_liabilities {
   description: "This model captures all deposits and refunds across EOR, SHIELD & GP"
   join: fact_invoices {
     from: fact_invoices
+    view_label: "1. Fact Invoices"
     type: left_outer
     fields: [fact_invoices.invoice_id,
       fact_invoices.issued_time,
@@ -54,10 +57,45 @@ explore: deposit_liabilities {
   }
   join: sender_dim_legal_entity {
     from:  dim_legal_entity
-    view_label: "1. Sender Legal Entity"
+    view_label: "2. Sender Legal Entity"
     relationship: many_to_one
     type: left_outer
     sql_on: ${fact_invoices.sender_legal_entity_id} = ${sender_dim_legal_entity.legal_entity_id} ;;
+  }
+  join: fintech__margin_payin {
+    from:  fintech__margin_payin
+    view_label: "3. Deposits - Fintech Margin Payin"
+    relationship: many_to_one
+    type: left_outer
+    sql_on: ${deposit_liabilities.parent_invoice_id} = ${fintech__margin_payin.invoice_id} ;;
+  }
+  join: parent_fact_transactions {
+    from:  fact_transactions
+    view_label: "4. Refunds - Parent Fact Transactions"
+    relationship: many_to_one
+    type: left_outer
+    sql_on: ${parent_fact_transactions.item_id}::text = ${deposit_liabilities.parent_invoice_id}::text ;;
+  }
+  join: child_fact_transactions {
+    from:  fact_transactions
+    view_label: "5. Refunds - Child Fact Transactions"
+    relationship: many_to_one
+    type: left_outer
+    sql_on: ${child_fact_transactions.invoice_id} = ${deposit_liabilities.invoice_id} ;;
+  }
+  join: withdrawals {
+    from:  withdrawals
+    view_label: "6. Refunds - Withdrawals"
+    fields: [withdrawals.transaction_id,
+      withdrawals.payment_method,
+      withdrawals.payment_method_group,
+      withdrawals.payment_provider,
+      withdrawals.used_psp,
+      withdrawals.type,
+      withdrawals.account_number]
+    relationship: many_to_one
+    type: left_outer
+    sql_on: ${withdrawals.transaction_id} = ${parent_fact_transactions.transaction_id} ;;
   }
 }
 

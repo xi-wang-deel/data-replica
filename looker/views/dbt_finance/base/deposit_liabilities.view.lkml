@@ -30,7 +30,6 @@ view: deposit_liabilities {
       invoice_id,
       transaction_type,
       type
-
     ]
   }
 
@@ -69,6 +68,13 @@ view: deposit_liabilities {
     group_label: " IDs"
     sql: ${TABLE}.invoice_id ;;
     description: "Invoice ID from deel public invoices"
+  }
+
+  dimension: parent_invoice_id {
+    type: number
+    group_label: " IDs"
+    sql: ${TABLE}.parent_invoice_id ;;
+    description: "Parent Invoice ID from deel public invoices"
   }
 
   dimension: hourly_report_id {
