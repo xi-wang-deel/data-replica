@@ -126,7 +126,7 @@ class CalComV2(BaseOperator):
         start_date = context["logical_date"].strftime("%Y-%m-%d")
         end_date = (context["logical_date"] + timedelta(days=7)).strftime("%Y-%m-%d")
         events_query = f"""
-            select distinct event_id from {raw_db}.api.cal_event_types where event_id is not null
+            select distinct event_id from {raw_db}.api.cal_group_event_types where event_id is not null
             union
             select distinct event_id from {raw_db}.api.cal_user_event_types where event_id is not null
         """
