@@ -130,6 +130,18 @@ view: dim_signup_and_onboarding_organizations {
     description: "Total minutes spent in the onboarding process"
   }
 
+  dimension: is_activation_email_ab_test {
+    type: yesno
+    sql: ${TABLE}.is_activation_email_ab_test ;;
+    description: "Boolean which indicates if the organization is part of the email AB test"
+  }
+
+  dimension: activation_email_test_group {
+    type: string
+    sql: ${TABLE}.activation_email_test_group ;;
+    description: "Flag for which group the organization belongs to in the email AB test"
+  }
+
   dimension: is_basic_onboarding_completed {
     type: yesno
     sql: ${TABLE}.is_onboarding_completed ;;

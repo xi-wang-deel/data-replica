@@ -63,9 +63,11 @@ mandatory_steps_completed as ( -- getting the count of mandatory total steps and
             when checklist_type != 'basic_set_up' then 1
         end) as total_steps,
         count(case
-            when step_completed_at is not null then 1
+            when step_completed_at is not null and not is_dismissible then 1
         end) as completed_steps,
-        max(step_completed_at) as onboarding_completed_at
+        max(case
+            when not is_dismissible then step_completed_at
+        end) as onboarding_completed_at
     from base_steps
     group by checklist_type, organization_id
 ),

@@ -7,7 +7,15 @@
     tags = ['hourly', 'product', 'onboarding']
 ) }}
 
-with final as (
+with ab_test as (
+-- this cte will be deleted with the seed file once the AB test has concluded
+    select
+        organization_id,
+        group_name
+    from {{ ref('activation_emails_ab_test') }}
+),
+
+final as (
     select
         dso.organization_id,
         dso.profile_type,
@@ -31,7 +39,8 @@ with final as (
         dso.set_your_org_structure_step_at,
         dso.first_paid_invoice_at,
         -- booleans
-
+        ab.group_name as activation_email_test_group,
+        ab.group_name is not null as is_activation_email_ab_test,
         dso.is_onboarded_using_new_framework,
         dso.is_deel_hr_onboarded_using_new_framework,
         dso.is_add_your_people_step_completed,
@@ -51,7 +60,10 @@ with final as (
         datediff(minute, dso.earliest_deel_hr_step_completed_at, dso.deel_hr_completed_at) as minutes_in_deel_hr,
         datediff(day, dso.first_paid_invoice_at, dso.basic_set_up_completed_at) <= 30 as is_activated_30days_after_onboarding,
         datediff(day, dso.first_paid_invoice_at, dso.basic_set_up_completed_at) <= 60 as is_activated_60days_after_onboarding
-    from {{ ref('int_organization_onboarding_pivoted') }} as dso
+    from
+        {{ ref('int_organization_onboarding_pivoted') }} as dso
+        left join ab_test as ab
+            on dso.organization_id = ab.organization_id
 )
 
 select * from final
