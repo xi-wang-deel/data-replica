@@ -210,6 +210,12 @@ view: fact_ops_workbench_tasks {
     description: "Model type of the associated entity based on sourceId"
   }
 
+  dimension: task_type_name {
+    type: string
+    sql: ${TABLE}."TASK_TYPE_NAME" ;;
+    description: "Task type name from task configuration. Same field as shown in Admin."
+  }
+
   dimension: status {
     type: string
     sql: ${TABLE}."STATUS" ;;
