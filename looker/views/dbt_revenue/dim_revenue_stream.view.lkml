@@ -47,6 +47,12 @@ view: dim_revenue_stream {
     sql: ${TABLE}."IS_ARR" ;;
   }
 
+  dimension: is_recurring {
+    type: yesno
+    sql: ${TABLE}."IS_RECURRING" ;;
+    description: "Yes/No field identifying revenue streams that are considered recurring for ARR calculations."
+  }
+
   dimension: is_saas {
     type: yesno
     sql: ${TABLE}."IS_SAAS" ;;
