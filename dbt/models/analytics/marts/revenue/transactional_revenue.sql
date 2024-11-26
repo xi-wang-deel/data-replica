@@ -12,8 +12,8 @@ with cards_fee_id as (
         dc.transaction_id,
         dc.card_id
     from
-        {{ ref('rev_deel_cards_fee') }} dc
-    group by 1,2
+        {{ ref('rev_deel_cards_fee') }} as dc
+    group by 1, 2
 
 ),
 
@@ -36,24 +36,26 @@ final as (
         sum(r.revenue_in_local_currency) as revenue_local_currency,
         sum(r.revenue_in_usd) as revenue_usd
     from
-        {{ ref('fact_revenues') }} r
-        left join {{ ref('dim_revenue_stream') }} dr
-            on dr.revenue_stream_id = r.revenue_stream_id
-        left join {{ ref('fact_transactions') }} t
+        {{ ref('fact_revenues') }} as r
+        left join {{ ref('dim_revenue_stream') }} as dr
+            on r.revenue_stream_id = dr.revenue_stream_id
+        left join {{ ref('fact_transactions') }} as t
             on r.transaction_id = t.transaction_id
-        left join {{ ref('fact_withdrawals') }} w
+        left join {{ ref('fact_withdrawals') }} as w
             on r.transaction_id = w.transaction_id
-        left join {{ ref('base_invoices') }} fi
+        left join {{ ref('int_child_invoices') }} as fi
             on r.invoice_id = fi.invoice_id
         left join cards_fee_id as cf
-            on cf.transaction_id = r.card_transaction_id
+            on r.card_transaction_id = cf.transaction_id
         left join {{ ref('fact_cards') }} as fc
-            on fc.card_transaction_id = r.card_transaction_id
+            on r.card_transaction_id = fc.card_transaction_id
     group by
         1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14
 )
 
 select
     *,
-    {{ dbt_utils.generate_surrogate_key(['revenue_date', 'transaction_id', 'card_transaction_id', 'invoice_id', 'withdrawal_id', 'revenue_stream_id', 'currency']) }} as unique_key
+    {{ dbt_utils.generate_surrogate_key(['revenue_date', 'transaction_id', 'card_transaction_id', 'invoice_id',
+    'withdrawal_id', 'revenue_stream_id', 'currency']) }}
+        as unique_key
 from final
