@@ -70,23 +70,23 @@ organizations_with_seniorities as (
 -- stakeholder_seniority
 stakeholder_seniority as (
     select
-        organization_id,
-        stakeholder_seniority_level_finance,
-        'Finance sponsor seniority level in Gainsights; adopted = score 4 or 5 (VP+);
-        no_adoption = score below 4 or missing' as stakeholder_seniority_level_finance_definition,
-        iff(stakeholder_seniority_level_finance in (4, 5), 'adopted', 'no_adoption')
+        ows.organization_id,
+        ows.stakeholder_seniority_level_finance,
+        pf_finance.adoption_threshold_definition as stakeholder_seniority_level_finance_definition,
+        iff(ows.stakeholder_seniority_level_finance in (4, 5), 'adopted', 'no_adoption')
             as stakeholder_seniority_level_finance_usage_level,
         iff(stakeholder_seniority_level_finance_usage_level = 'adopted', true, false)
             as has_engagement_seniority_level_finance_adopted,
 
-        stakeholder_seniority_level_hr,
-        'HR sponsor seniority level in Gainsights; adopted = score 4 or 5 (VP+);
-        no_adoption = score below 4 or missing' as stakeholder_seniority_level_hr_definition,
-        iff(stakeholder_seniority_level_hr in (4, 5), 'adopted', 'no_adoption')
+        ows.stakeholder_seniority_level_hr,
+        pf_hr.adoption_threshold_definition as stakeholder_seniority_level_hr_definition,
+        iff(ows.stakeholder_seniority_level_hr in (4, 5), 'adopted', 'no_adoption')
             as stakeholder_seniority_level_hr_usage_level,
         iff(stakeholder_seniority_level_hr_usage_level = 'adopted', true, false)
             as has_engagement_seniority_level_hr_adopted
-    from organizations_with_seniorities
+    from organizations_with_seniorities as ows
+        left join {{ ref('stg_data_team__product_features') }} as pf_finance on pf_finance.feature_name = 'engagement_stakeholder_seniority_finance'
+        left join {{ ref('stg_data_team__product_features') }} as pf_hr on pf_hr.feature_name = 'engagement_stakeholder_seniority_hr'
 
 ),
 
@@ -96,8 +96,7 @@ organizations_documents_engagement as (
         ob.organization_id,
         coalesce(opud.input_metric_1, 0) as active_profiles_with_documents,
         coalesce(opud.output_metric, 0) as pct_active_profiles_with_documents,
-        '% of active profiles with document engagement (submission, signature, acknowledgement) in last 180 days;'
-        || 'no_adoption = 0%; early_adoption <2%; adopted >=2%' as documents_threshold_definition,
+        pf.adoption_threshold_definition as documents_threshold_definition,
         coalesce(opud.adoption_status, 'no_adoption') as documents_usage_level,
         coalesce(opud.is_adopted, false) as has_feature_documents_adopted
     from organizations_base as ob
@@ -106,6 +105,7 @@ organizations_documents_engagement as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'documents_engagement'
+        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- background_check
@@ -113,8 +113,7 @@ organizations_background_check as (
     select
         ob.organization_id,
         coalesce(opud.input_metric_1, 0) as count_contracts_w_bgc_last_3_contracts,
-        'One BGC requested out of the last three active contracts'
-        || ' created of the relevant type' as background_check_threshold_definition,
+        pf.adoption_threshold_definition as background_check_threshold_definition,
         coalesce(opud.adoption_status, 'no_adoption') as background_check_usage_level,
         coalesce(opud.is_adopted, false) as has_background_check_adopted
     from organizations_base as ob
@@ -123,6 +122,7 @@ organizations_background_check as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'background_checks'
+        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- contracts_travel_insurance
@@ -131,8 +131,7 @@ organizations_contracts_travel_insurance as (
         ob.organization_id,
         coalesce(opud.input_metric_1, 0) as active_contracts_with_travel_insurance,
         coalesce(opud.output_metric, 0) as pct_active_contracts_with_travel_insurance,
-        '% of active contracts with travel insurance; no_adoption = 0%; early_adoption <5%; adopted >=5%'
-            as travel_insurance_threshold_definition,
+        pf.adoption_threshold_definition as travel_insurance_threshold_definition,
         coalesce(opud.adoption_status, 'no_adoption') as travel_insurance_usage_level,
         coalesce(opud.is_adopted, false) as has_feature_travel_insurance_adopted
     from organizations_base as ob
@@ -141,6 +140,7 @@ organizations_contracts_travel_insurance as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'contracts_travel_insurance'
+        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
 
 ),
 
@@ -150,8 +150,7 @@ organizations_eor_expenses as (
         ob.organization_id,
         coalesce(opud.input_metric_1, 0) as active_contracts_with_expenses,
         coalesce(opud.output_metric, 0) as pct_active_contracts_with_expenses,
-        '% of active contracts with expense in last 3 months; no_adoption 0%; early_adoption <30%; adopted >=30%'
-            as expenses_threshold_definition,
+        pf.adoption_threshold_definition as expenses_threshold_definition,
         coalesce(opud.adoption_status, 'no_adoption') as expenses_usage_level,
         coalesce(opud.is_adopted, false) as has_feature_expenses_adopted
     from organizations_base as ob
@@ -160,6 +159,7 @@ organizations_eor_expenses as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'eor_expenses'
+        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- equity_grants
@@ -168,8 +168,7 @@ organizations_equity_grants as (
         ob.organization_id,
         coalesce(opud.input_metric_1, 0) as active_contracts_with_equity,
         coalesce(opud.output_metric, 0) as pct_active_contracts_with_equity,
-        '% of active contracts with equity tracked (granted or offered); no_adoption 0%; early_adoption <5%; '
-        || 'adopted >=5%' as equity_threshold_definition,
+        pf.adoption_threshold_definition as equity_threshold_definition,
         coalesce(opud.adoption_status, 'no_adoption') as equity_usage_level,
         coalesce(opud.is_adopted, false) as has_feature_equity_adopted
     from organizations_base as ob
@@ -178,6 +177,7 @@ organizations_equity_grants as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'equity_grants'
+        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- deel_hr_time_off
@@ -186,8 +186,7 @@ organizations_deel_hr_time_off as (
         ob.organization_id,
         coalesce(opud.input_metric_1, 0) as active_contracts_with_time_off,
         coalesce(opud.output_metric, 0) as pct_active_contracts_with_time_off,
-        '% of active contracts (all except IC) with time off requests submitted in the last 30 days; '
-        || 'no_adoption 0%; early_adoption <20%; adopted >=20%' as time_off_threshold_definition,
+        pf.adoption_threshold_definition as time_off_threshold_definition,
         coalesce(opud.adoption_status, 'no_adoption') as time_off_usage_level,
         coalesce(opud.is_adopted, false) as has_feature_time_off_adopted
     from organizations_base as ob
@@ -196,6 +195,7 @@ organizations_deel_hr_time_off as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'deel_hr_time_off'
+        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- deel_hr_custom_fields
@@ -204,8 +204,7 @@ organizations_deel_hr_custom_fields as (
         ob.organization_id,
         coalesce(opud.input_metric_1, 0) as active_workers_using_custom_fields_with_value,
         coalesce(opud.output_metric, 0) as pct_active_workers_with_custom_field_value,
-        '% of active contracts with at least one custom field value applied; no_adoption =0%; '
-        || 'early_adoption <10%; adopted >=10%' as custom_field_threshold_definition,
+        pf.adoption_threshold_definition as custom_field_threshold_definition,
         coalesce(opud.adoption_status, 'no_adoption') as custom_field_usage_level,
         coalesce(opud.is_adopted, false) as has_feature_custom_field_adopted
     from organizations_base as ob
@@ -214,6 +213,7 @@ organizations_deel_hr_custom_fields as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'deel_hr_custom_fields'
+        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- eor_benefits
@@ -222,9 +222,7 @@ organizations_eor_benefits as (
         ob.organization_id,
         coalesce(opud.input_metric_1, 0) as active_contracts_with_benefits,
         coalesce(opud.output_metric, 0) as pct_active_contracts_with_benefits,
-        'Percentage of active EOR contract enrolled to benefits (of any type); no_adoption: 0 contracts enrolled; '
-        || 'early_adoption: Less than 30% EOR active contracts enrolled; '
-        || 'adopted: 30% or more EOR active contracts enrolled"' as benefits_threshold_definition,
+        pf.adoption_threshold_definition as benefits_threshold_definition,
         coalesce(opud.adoption_status, 'no_adoption') as benefits_usage_level,
         coalesce(opud.is_adopted, false) as has_feature_benefits_adopted
     from organizations_base as ob
@@ -233,6 +231,7 @@ organizations_eor_benefits as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'eor_benefits'
+        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- misclassification_assessment
@@ -241,8 +240,7 @@ organizations_misclassification_assessment as (
         ob.organization_id,
         coalesce(opud.input_metric_1, 0) as active_profiles_with_misclassification_assessment,
         coalesce(opud.output_metric, 0) as pct_active_profiles_with_misclassification_assessment,
-        '% of active profiles (IC) with misclassification assessment in the last 12 months; no_adoption 0%; '
-        || 'early_adoption <10%; adopted >=10%' as misclassification_assessment_threshold_definition,
+        pf.adoption_threshold_definition as misclassification_assessment_threshold_definition,
         coalesce(opud.adoption_status, 'no_adoption') as misclassification_assessment_usage_level,
         coalesce(opud.is_adopted, false) as has_feature_misclassification_assessment_adopted
     from organizations_base as ob
@@ -251,6 +249,7 @@ organizations_misclassification_assessment as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'misclassification_assessment'
+        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- deel_ai
@@ -258,9 +257,7 @@ organizations_deel_ai as (
     select
         ob.organization_id,
         coalesce(opud.input_metric_1, 0) as deel_ai_conversations_last_30_days,
-        '>=1 conversation from client or worker in last 30 day; '
-        || 'no_adoption: 0 conversations in the last 30 days; adoption: '
-        || 'at least 1 conversation in the last 30 days' as deel_ai_threshold_definition,
+        pf.adoption_threshold_definition as deel_ai_threshold_definition,
         coalesce(opud.adoption_status, 'no_adoption') as deel_ai_usage_level,
         coalesce(opud.is_adopted, false) as has_feature_deel_ai_adopted
     from organizations_base as ob
@@ -269,6 +266,7 @@ organizations_deel_ai as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'deel_ai'
+        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- peo_autopayroll
@@ -276,7 +274,7 @@ organizations_peo_autopayroll as (
     select
         ob.organization_id,
         coalesce(opud.is_adopted, false) as is_peo_autopayroll_adopted,
-        '0 if it\'s not adopted, 1 if it\'s adopted' as peo_autopayroll_threshold_definition,
+        pf.adoption_threshold_definition as peo_autopayroll_threshold_definition,
         coalesce(opud.adoption_status, 'no_adoption') as peo_autopayroll_usage_level,
         coalesce(opud.is_adopted, false) as has_feature_peo_autopayroll_adopted
     from organizations_base as ob
@@ -285,6 +283,7 @@ organizations_peo_autopayroll as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'peo_autopayroll'
+        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- deel_hr_workflows
@@ -292,7 +291,7 @@ organizations_deel_hr_workflows as (
     select
         ob.organization_id,
         coalesce(opud.output_metric, false) as total_active_workflows_per_org,
-        'active workflows per org; no_adoption =0; adopted >=1' as workflows_threshold_definition,
+        pf.adoption_threshold_definition as workflows_threshold_definition,
         coalesce(opud.adoption_status, 'no_adoption') as workflows_usage_level,
         coalesce(opud.is_adopted, false) as has_feature_workflows_adopted
     from organizations_base as ob
@@ -301,13 +300,14 @@ organizations_deel_hr_workflows as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'deel_hr_workflows'
+        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- deel_hr_org_chart_relationships
 organizations_deel_hr_org_chart_relationships as (
     select
         ob.organization_id,
-        'no_adoption: no usage; adoption:  >=1 uses' as org_chart_threshold_definition,
+        pf.adoption_threshold_definition as org_chart_threshold_definition,
         coalesce(opud.adoption_status, 'no_adoption') as org_chart_usage_level,
         coalesce(opud.is_adopted, false) as is_org_chart_adopted
     from organizations_base as ob
@@ -316,14 +316,14 @@ organizations_deel_hr_org_chart_relationships as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'deel_hr_org_chart_relationships'
+        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- deel_hr_setup
 organizations_deel_hr_setup as (
     select
         ob.organization_id,
-        'If an org has active contracts and deel HR setup date is in place, '
-        || 'we consider it as adopted.' as deel_hr_threshold_definition,
+        pf.adoption_threshold_definition as deel_hr_threshold_definition,
         coalesce(opud.adoption_status, 'no_adoption') as deel_hr_usage_level,
         coalesce(opud.is_adopted, false) as is_deel_hr_adopted
     from organizations_base as ob
@@ -332,6 +332,7 @@ organizations_deel_hr_setup as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'deel_hr_setup'
+        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- contracts_provided_equipment
@@ -340,9 +341,7 @@ organizations_contracts_provided_equipment as (
         ob.organization_id,
         coalesce(opud.input_metric_1, 0) as active_contracts_with_equipment,
         coalesce(opud.output_metric, 0) as pct_active_contracts_with_equipment,
-        'Percentage of active contracts with at least one equipment currently tracked out of all relevant contracts. '
-        || 'This DOES NOT includes HOFY or equipment tracked through Deel. no_adoption: 0%; '
-        || 'early_adoption: <10% of contracts; adopted: >10% of contracts' as equipment_threshold_definition,
+        pf.adoption_threshold_definition as equipment_threshold_definition,
         coalesce(opud.adoption_status, 'no_adoption') as equipment_usage_level,
         coalesce(opud.is_adopted, false) as has_feature_equipment_adopted
     from organizations_base as ob
@@ -351,6 +350,7 @@ organizations_contracts_provided_equipment as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'contracts_provided_equipment'
+        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- client_payment_autopay
@@ -359,9 +359,7 @@ organizations_client_payment_autopay as (
         ob.organization_id,
         coalesce(opud.input_metric_1, 0) as active_contracts_with_autopay,
         coalesce(opud.output_metric, 0) as pct_active_contracts_with_autopay,
-        '%active contracts with autopay enabled on a team level; '
-        || 'no_adoption: 0%; early_adoption: Less than 30% of contracts; '
-        || 'adopted: 30% or more contracts' as autopay_threshold_definition,
+        pf.adoption_threshold_definition as autopay_threshold_definition,
         coalesce(opud.adoption_status, 'no_adoption') as autopay_usage_level,
         coalesce(opud.is_adopted, false) as has_feature_autopay_adopted
     from organizations_base as ob
@@ -370,6 +368,7 @@ organizations_client_payment_autopay as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'client_payment_autopay'
+        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- roles
@@ -378,8 +377,7 @@ organizations_roles as (
         ob.organization_id,
         coalesce(opud.input_metric_1, 0) as count_profiles_w_non_admin_roles_assigned,
         coalesce(opud.output_metric, 0) as pct_profiles_w_non_admin_roles_assigned,
-        'Number of profiles with non-admin role (any other role than org or group admin);
-        no_adoption: 0; early_adoption: 1, adopted: 2+' as roles_threshold_definition,
+        pf.adoption_threshold_definition as roles_threshold_definition,
         coalesce(opud.adoption_status, 'no_adoption') as roles_usage_level,
         coalesce(opud.is_adopted, false) as has_feature_roles_adopted
     from organizations_base as ob
@@ -388,6 +386,7 @@ organizations_roles as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'roles'
+        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- ic_contracts
@@ -396,7 +395,7 @@ organizations_ic_contracts as (
         ob.organization_id,
         coalesce(opud.input_metric_1, 0) as active_ic_contracts,
         coalesce(opud.output_metric, 0) as pct_active_ic_contracts,
-        'adopted: at least 1 active IC contract' as ic_contracts_threshold_definition,
+        pf.adoption_threshold_definition as ic_contracts_threshold_definition,
         coalesce(opud.adoption_status, 'no_adoption') as ic_contracts_usage_level,
         coalesce(opud.is_adopted, false) as has_ic_contracts_adopted
     from organizations_base as ob
@@ -405,6 +404,7 @@ organizations_ic_contracts as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'ic_contracts'
+        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- gp_contracts
@@ -413,7 +413,7 @@ organizations_gp_contracts as (
         ob.organization_id,
         coalesce(opud.input_metric_1, 0) as active_gp_contracts,
         coalesce(opud.output_metric, 0) as pct_active_gp_contracts,
-        'adopted: at least 1 active GP contract' as gp_contracts_threshold_definition,
+        pf.adoption_threshold_definition as gp_contracts_threshold_definition,
         coalesce(opud.adoption_status, 'no_adoption') as gp_contracts_usage_level,
         coalesce(opud.is_adopted, false) as has_gp_contracts_adopted
     from organizations_base as ob
@@ -422,6 +422,7 @@ organizations_gp_contracts as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'gp_contracts'
+        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- hris_contracts
@@ -430,7 +431,7 @@ organizations_hris_contracts as (
         ob.organization_id,
         coalesce(opud.input_metric_1, 0) as active_hris_contracts,
         coalesce(opud.output_metric, 0) as pct_active_hris_contracts,
-        'adopted: at least 1 active hris contract' as hris_contracts_threshold_definition,
+        pf.adoption_threshold_definition as hris_contracts_threshold_definition,
         coalesce(opud.adoption_status, 'no_adoption') as hris_contracts_usage_level,
         coalesce(opud.is_adopted, false) as has_hris_contracts_adopted
     from organizations_base as ob
@@ -439,6 +440,7 @@ organizations_hris_contracts as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'hris_contracts'
+        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 
@@ -448,7 +450,7 @@ organizations_eor_contracts as (
         ob.organization_id,
         coalesce(opud.input_metric_1, 0) as active_eor_contracts,
         coalesce(opud.output_metric, 0) as pct_active_eor_contracts,
-        'adopted: at least 1 active eor contract' as eor_contracts_threshold_definition,
+        pf.adoption_threshold_definition as eor_contracts_threshold_definition,
         coalesce(opud.adoption_status, 'no_adoption') as eor_contracts_usage_level,
         coalesce(opud.is_adopted, false) as has_eor_contracts_adopted
     from organizations_base as ob
@@ -457,6 +459,7 @@ organizations_eor_contracts as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'eor_contracts'
+        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- peo_contracts
@@ -465,7 +468,7 @@ organizations_peo_contracts as (
         ob.organization_id,
         coalesce(opud.input_metric_1, 0) as active_peo_contracts,
         coalesce(opud.output_metric, 0) as pct_active_peo_contracts,
-        'adopted: at least 1 active peo contract' as peo_contracts_threshold_definition,
+        pf.adoption_threshold_definition as peo_contracts_threshold_definition,
         coalesce(opud.adoption_status, 'no_adoption') as peo_contracts_usage_level,
         coalesce(opud.is_adopted, false) as has_peo_contracts_adopted
     from organizations_base as ob
@@ -474,6 +477,7 @@ organizations_peo_contracts as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'peo_contracts'
+        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- ic_shielded_contracts
@@ -482,7 +486,7 @@ organizations_ic_shielded_contracts as (
         ob.organization_id,
         coalesce(opud.input_metric_1, 0) as active_ic_shielded_contracts,
         coalesce(opud.output_metric, 0) as pct_active_ic_shielded_contracts,
-        'adopted: at least 1 active ic_shielded contract' as ic_shielded_contracts_threshold_definition,
+        pf.adoption_threshold_definition as ic_shielded_contracts_threshold_definition,
         coalesce(opud.adoption_status, 'no_adoption') as ic_shielded_contracts_usage_level,
         coalesce(opud.is_adopted, false) as has_ic_shielded_contracts_adopted
     from organizations_base as ob
@@ -491,6 +495,7 @@ organizations_ic_shielded_contracts as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'ic_shielded_contracts'
+        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- eor_mobility_contracts
@@ -499,7 +504,7 @@ organizations_eor_mobility_contracts as (
         ob.organization_id,
         coalesce(opud.input_metric_1, 0) as active_eor_contracts_with_mobility,
         coalesce(opud.output_metric, 0) as pct_eor_contracts_with_mobility,
-        'adopted: at least 1 active eor_mobility contract' as eor_mobility_contracts_threshold_definition,
+        pf.adoption_threshold_definition as eor_mobility_contracts_threshold_definition,
         coalesce(opud.adoption_status, 'no_adoption') as eor_mobility_contracts_usage_level,
         coalesce(opud.is_adopted, false) as has_eor_mobility_contracts_adopted
     from organizations_base as ob
@@ -508,6 +513,7 @@ organizations_eor_mobility_contracts as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'eor_mobility_contracts'
+        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- eor_hourly_contracts
@@ -516,7 +522,7 @@ organizations_eor_hourly_contracts as (
         ob.organization_id,
         coalesce(opud.input_metric_1, 0) as active_hourly_eor_contracts,
         coalesce(opud.output_metric, 0) as pct_active_hourly_eor_contracts,
-        'adopted: at least 1 active eor_hourly contract' as hourly_eor_contracts_threshold_definition,
+        pf.adoption_threshold_definition as hourly_eor_contracts_threshold_definition,
         coalesce(opud.adoption_status, 'no_adoption') as hourly_eor_contracts_usage_level,
         coalesce(opud.is_adopted, false) as has_hourly_eor_contracts_adopted
     from organizations_base as ob
@@ -525,6 +531,7 @@ organizations_eor_hourly_contracts as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'eor_hourly_contracts'
+        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- integrations_ats
@@ -533,7 +540,7 @@ organizations_integrations_ats as (
         ob.organization_id,
         coalesce(opud.input_metric_1, 0) as count_active_ats_integrations,
         coalesce(opud.output_metric, 0) as pct_active_ats_integrations,
-        'adopted: the organization has an ats integration' as integrations_ats_threshold_definition,
+        pf.adoption_threshold_definition as integrations_ats_threshold_definition,
         coalesce(opud.adoption_status, 'no_adoption') as integrations_ats_usage_level,
         coalesce(opud.is_adopted, false) as has_integration_ats_adopted
     from organizations_base as ob
@@ -542,6 +549,7 @@ organizations_integrations_ats as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'integrations_ats'
+        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- integrations_accounting
@@ -550,7 +558,7 @@ organizations_integrations_accounting as (
         ob.organization_id,
         coalesce(opud.input_metric_1, 0) as count_active_bookkeeping_integrations,
         coalesce(opud.output_metric, 0) as pct_active_bookkeeping_integrations,
-        'adopted: the organization has an accounting integration' as integrations_accounting_threshold_definition,
+        pf.adoption_threshold_definition as integrations_accounting_threshold_definition,
         coalesce(opud.adoption_status, 'no_adoption') as integrations_accounting_usage_level,
         coalesce(opud.is_adopted, false) as has_integration_accounting_adopted
     from organizations_base as ob
@@ -559,6 +567,7 @@ organizations_integrations_accounting as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'integrations_accounting'
+        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- integrations_calendar
@@ -567,7 +576,7 @@ organizations_integrations_calendar as (
         ob.organization_id,
         coalesce(opud.input_metric_1, 0) as count_active_calendar_integrations,
         coalesce(opud.output_metric, 0) as pct_active_calendar_integrations,
-        'adopted: the organization has a calendar integration' as integrations_calendar_threshold_definition,
+        pf.adoption_threshold_definition as integrations_calendar_threshold_definition,
         coalesce(opud.adoption_status, 'no_adoption') as integrations_calendar_usage_level,
         coalesce(opud.is_adopted, false) as has_integration_calendar_adopted
     from organizations_base as ob
@@ -576,6 +585,7 @@ organizations_integrations_calendar as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'integrations_calendar'
+        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- integrations_company_communications
@@ -584,8 +594,7 @@ organizations_integrations_company_communications as (
         ob.organization_id,
         coalesce(opud.input_metric_1, 0) as count_active_company_communications_integrations,
         coalesce(opud.output_metric, 0) as pct_active_company_communications_integrations,
-        'adopted: the organization has a
-        company_communications integration' as company_communications_integrations_threshold_definition,
+        pf.adoption_threshold_definition as company_communications_integrations_threshold_definition,
         coalesce(opud.adoption_status, 'no_adoption') as company_communications_integrations_usage_level,
         coalesce(opud.is_adopted, false) as has_integration_company_communications_adopted
     from organizations_base as ob
@@ -594,6 +603,7 @@ organizations_integrations_company_communications as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'integrations_company_communications'
+        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- integrations_expense_management
@@ -602,8 +612,7 @@ organizations_integrations_expense_management as (
         ob.organization_id,
         coalesce(opud.input_metric_1, 0) as count_active_expense_management_integrations,
         coalesce(opud.output_metric, 0) as pct_active_expense_management_integrations,
-        'adopted: the organization has an '
-        || 'expense_management integration' as integrations_expense_management_threshold_definition,
+        pf.adoption_threshold_definition as integrations_expense_management_threshold_definition,
         coalesce(opud.adoption_status, 'no_adoption') as integrations_expense_management_usage_level,
         coalesce(opud.is_adopted, false) as has_integration_expense_management_adopted
     from organizations_base as ob
@@ -612,6 +621,7 @@ organizations_integrations_expense_management as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'integrations_expense_management'
+        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- integrations_hris
@@ -620,7 +630,7 @@ organizations_integrations_hris as (
         ob.organization_id,
         coalesce(opud.input_metric_1, 0) as count_active_hris_integrations,
         coalesce(opud.output_metric, 0) as pct_active_hris_integrations,
-        'adopted: the organization has an hris integration' as integrations_hris_threshold_definition,
+        pf.adoption_threshold_definition as integrations_hris_threshold_definition,
         coalesce(opud.adoption_status, 'no_adoption') as integrations_hris_usage_level,
         coalesce(opud.is_adopted, false) as has_integration_hris_adopted
     from organizations_base as ob
@@ -629,6 +639,7 @@ organizations_integrations_hris as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'integrations_hris'
+        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- integrations_sso
@@ -637,7 +648,7 @@ organizations_integrations_sso as (
         ob.organization_id,
         coalesce(opud.input_metric_1, 0) as count_active_sso_integrations,
         coalesce(opud.output_metric, 0) as pct_active_sso_integrations,
-        'adopted: the organization has an sso integration' as sso_integrations_threshold_definition,
+        pf.adoption_threshold_definition as sso_integrations_threshold_definition,
         coalesce(opud.adoption_status, 'no_adoption') as sso_integrations_usage_level,
         coalesce(opud.is_adopted, false) as has_sso_integrationso_adopted
     from organizations_base as ob
@@ -646,6 +657,7 @@ organizations_integrations_sso as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'integrations_sso'
+        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- integrations_equity
@@ -654,7 +666,7 @@ organizations_integrations_equity as (
         ob.organization_id,
         coalesce(opud.input_metric_1, 0) as count_active_equity_integrations,
         coalesce(opud.output_metric, 0) as pct_active_equity_integrations,
-        'adopted: the organization has an equity integration' as integrations_equity_threshold_definition,
+        pf.adoption_threshold_definition as integrations_equity_threshold_definition,
         coalesce(opud.adoption_status, 'no_adoption') as integrations_equity_usage_level,
         coalesce(opud.is_adopted, false) as has_integration_equity_adopted
     from organizations_base as ob
@@ -663,6 +675,7 @@ organizations_integrations_equity as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'integrations_equity'
+        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
 )
 
 select

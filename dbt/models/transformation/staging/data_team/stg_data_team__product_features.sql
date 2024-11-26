@@ -15,6 +15,7 @@ with final as (
         -- Strings
         product_item_name as feature_name,
         ownership,
+        adoption_threshold_definition,
 
         -- Booleans
         is_recommendable,

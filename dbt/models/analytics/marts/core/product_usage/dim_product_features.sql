@@ -18,6 +18,7 @@ with final as (
         -- Strings
         feature_name,
         ownership,
+        adoption_threshold_definition,
 
         -- Booleans
         is_recommendable,
