@@ -291,6 +291,21 @@ view: treasury_vendor_payments {
     description: "The timestamp when the row was updated"
   }
 
+  dimension_group: first_failed_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_failed_at ;;
+    description: "The timestamp when the payment failed for the first time"
+  }
+
   dimension_group: _fivetran_synced {
     type: time
     timeframes: [
