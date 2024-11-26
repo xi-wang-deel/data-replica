@@ -1,6 +1,6 @@
 def configs():
 
-    cal_event_types_delta_cols = {
+    cal_group_event_types_delta_cols = {
             "event_id": "integer",
             "event_title": "varchar",
             "event_description": "varchar",
@@ -65,10 +65,10 @@ def configs():
 
     table_configs = [
         {
-            "table_name": "cal_event_types",
+            "table_name": "cal_group_event_types",
             "unique_keys": ["extracted_date"],
-            "delta_table_cols": cal_event_types_delta_cols,
-            "main_table_cols": {**cal_event_types_delta_cols, **airflow_audit_cols},
+            "delta_table_cols": cal_group_event_types_delta_cols,
+            "main_table_cols": {**cal_group_event_types_delta_cols, **airflow_audit_cols},
         },
         {
             "table_name": "cal_slots",

@@ -1,5 +1,9 @@
 """
-
+This DAG loads data to
+- raw.api.cal_users
+- raw.api.cal_user_event_types
+- raw.api.cal_group_events_types
+- raw.api.cal_slots
 """
 from applications.read_cal_com.read_cal_com_slots_api.utils import configs
 from datetime import datetime, timedelta
@@ -26,7 +30,7 @@ role = "LOADER" if is_prod() else "PLATFORM_DEVELOPER"
 warehouse = os.getenv("SNOWFLAKE_LOADING_WAREHOUSE", "LOADING")
 schema = "api"
 default_args = {
-    "owner": get_owner("payments"),
+    "owner": get_owner("data_platform"),
     "retries": 2,
     "retry_delay": timedelta(minutes=5),
 }
@@ -80,6 +84,8 @@ def main():
                 schema=schema,
                 table_name=table_name,
                 cols_dict=main_table_cols,
+                role=role,
+                warehouse=warehouse,
             )
 
         @task
@@ -89,6 +95,9 @@ def main():
                 schema=schema,
                 table_name=f"{table_name}_delta",
                 cols_dict=delta_table_cols,
+                drop_first=True,
+                role=role,
+                warehouse=warehouse,
             )
 
         @task

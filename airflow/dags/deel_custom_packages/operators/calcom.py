@@ -30,8 +30,8 @@ class CalComV2(BaseOperator):
         super().__init__(*args, **kwargs)
 
     def execute(self, context: dict):
-        if self.dataset == "cal_event_types":
-            data = self._get_event_types(context)
+        if self.dataset == "cal_group_event_types":
+            data = self._get_group_event_types(context)
 
         elif self.dataset == "cal_slots":
             data = self._get_slots(context)
@@ -96,7 +96,7 @@ class CalComV2(BaseOperator):
                     error_message = f"Error in creating the report: {e}"
                     raise AirflowException(error_message)
 
-    def _get_event_types(self, context: dict):
+    def _get_group_event_types(self, context: dict):
         response = self._get_endpoint_data("event-types")
         results = response["data"]["eventTypeGroups"]
         execution_date = context["logical_date"]
