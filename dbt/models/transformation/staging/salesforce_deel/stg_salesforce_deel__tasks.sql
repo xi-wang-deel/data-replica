@@ -20,10 +20,12 @@ with final as (
         'Task' as activity_category,
         task_subtype as activity_sub_category,
         type as activity_type,
+        meeting_type_cp_c as meeting_type,
         inbound_product_interest_c as inbound_product_interest,
         response_status_cp_c as response_status,
         subject,
         call_disposition,
+        task_type_details_c as task_type_details,
 
         -- Numerics
         call_duration_in_seconds as call_duration_seconds,

@@ -39,6 +39,10 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_activities__activity_type") }}
 
+      - name: meeting_type
+        description: |
+          {{ doc("stg_salesforce_deel_activities__meeting_type") }}   
+
       - name: inbound_product_interest
         description: |
           {{ doc("stg_salesforce_deel_activities__inbound_product_interest") }}
@@ -46,6 +50,10 @@ models:
       - name: response_status
         description: |
           {{ doc("stg_salesforce_deel_activities__response_status") }}
+
+      - name: task_type_details
+        description: |
+          {{ doc("stg_salesforce_deel_activities__task_type_details") }}
 
       - name: call_duration_in_seconds
         description: |

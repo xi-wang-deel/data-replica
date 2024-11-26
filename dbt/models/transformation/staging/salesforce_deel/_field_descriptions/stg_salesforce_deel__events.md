@@ -1,5 +1,5 @@
-
 # stg_salesforce_deel_events / stg_salesforce_deel_tasks
+
 {% docs stg_salesforce_deel_activities__activity_id %}
 Identifier for an event or a task
 {% enddocs %}
@@ -39,6 +39,10 @@ Confusingly called sub_type in Salesforce, but really a superset of task/event t
 A specific type of event or task, subtype of activity_sub_category
 {% enddocs %}
 
+{% docs stg_salesforce_deel_activities__meeting_type %}
+A specific type of meeting, can be used to filter out personal ones. meeting_type_cp_c in Salesforce
+{% enddocs %}
+
 {% docs stg_salesforce_deel_activities__inbound_product_interest %}
 Product interest that relates to the task/event
 {% enddocs %}
@@ -49,6 +53,10 @@ The contact's response to an event invite:
 - NotResponded
 - Accepted
 - Maybe 
+{% enddocs %}
+- 
+{% docs stg_salesforce_deel_activities__task_type_details %}
+Details about what the task was about, task_type_details_c on Salesforce
 {% enddocs %}
 
 {% docs stg_salesforce_deel_activities__call_duration_in_seconds %}
