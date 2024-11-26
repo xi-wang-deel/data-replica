@@ -104,6 +104,8 @@ view: deposit_liabilities {
 
   dimension: amount {
     type: number
+    group_label: " LC"
+    value_format_name: decimal_2
     sql: ${TABLE}.amount ;;
     description: "transactional value"
   }
@@ -142,6 +144,8 @@ view: deposit_liabilities {
 
   dimension: payment_amount  {
     type: number
+    group_label: " LC"
+    value_format_name: decimal_2
     sql: ${TABLE}.payment_amount ;;
     description: "transactional amount of payment"
   }
@@ -154,8 +158,20 @@ view: deposit_liabilities {
 
   dimension: amount_usd {
     type: number
+    group_label: " USD"
+    value_format_name: decimal_2
+    label: "Amount USD (Today FX)"
     sql: ${TABLE}.invoice_amount_usd_todays_fx_rate ;;
     description: "invoice amount converted to USD amount based current daily forex rates"
+  }
+
+
+  dimension: invoice_amount_usd {
+    type: number
+    group_label: " USD"
+    value_format_name: decimal_2
+    sql: ${TABLE}.invoice_amount_usd ;;
+    description: "Invoice amount usd"
   }
 
   dimension: contract_name {

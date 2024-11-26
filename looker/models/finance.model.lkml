@@ -48,6 +48,9 @@ explore: deposit_liabilities {
     type: left_outer
     fields: [fact_invoices.invoice_id,
       fact_invoices.issued_time,
+      fact_invoices.issued_date,
+      fact_invoices.issued_month,
+      fact_invoices.issued_quarter,
       fact_invoices.paid_time,
       fact_invoices.money_received_time,
       fact_invoices.updated_time,

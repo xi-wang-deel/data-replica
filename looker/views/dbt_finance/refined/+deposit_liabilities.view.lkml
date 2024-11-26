@@ -92,8 +92,18 @@ view: +deposit_liabilities {
 
   measure: sum_amount_usd {
     type: sum
-    sql: ${TABLE}.invoice_amount_usd_todays_fx_rate;;
+    label: " Sum Amount USD (Today FX)"
+    sql: ${amount_usd};;
     description: "transactional value in USD calculated with current daily fx rates"
+    value_format_name: million_thousand_value_format
+    drill_fields: [detail*]
+  }
+
+  measure: sum_invoice_amount_usd {
+    type: sum
+    label: " Sum Invoice Amount USD"
+    sql: ${invoice_amount_usd};;
+    description: "transactional value in USD"
     value_format_name: million_thousand_value_format
     drill_fields: [detail*]
   }
