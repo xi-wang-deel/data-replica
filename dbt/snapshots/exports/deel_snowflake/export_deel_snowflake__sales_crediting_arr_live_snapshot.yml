@@ -1,0 +1,94 @@
+version: 2
+
+snapshots:
+  - name: export_deel_snowflake__sales_crediting_arr_live_snapshot
+    config:
+      group: sales
+    description: |
+      Data Owner: Sales Analytics Engineering
+
+      DEV Owner: Rev-Ops
+
+      This snapshot is for tracking updated records for the arr credits
+
+      This table utilizes a snapshot to track the timestamp of the latest change per credit. Using this timestamp - we can incrmentally import records to MySales that uses the table.
+    columns:
+      - name: uid
+        description: |
+          {{ doc("int_sales_crediting_arr_live__uid") }}
+        data_tests:
+          - unique:
+              where: "dbt_valid_to is null"
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("int_sales_crediting_arr_contract_based__organization_id") }}
+
+      - name: crediting_owner_id
+        description: |
+          {{ doc("int_sales_crediting_arr_pre_audit__crediting_owner_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("int_sales_crediting_arr_contract_based__contract_id") }}
+
+      - name: crediting_date
+        description: |
+          {{ doc("int_sales_crediting_arr_contract_based__crediting_date") }}
+
+      - name: contract_category
+        description: |
+          {{ doc("int_sales_crediting_arr_contract_based__contract_category") }}
+
+      - name: revenue_stream_id
+        description: |
+          {{ doc("int_sales_crediting_arr_contract_based__revenue_stream_id") }}
+
+      - name: crediting_value_rule
+        description: |
+          {{ doc("int_sales_crediting_arr_contract_based__crediting_value_rule") }}
+
+      - name: crediting_mrr
+        description: |
+          {{ doc("int_sales_crediting_arr_contract_based__crediting_mrr") }}
+
+      - name: crediting_window_start
+        description: |
+          {{ doc("int_organization_sales_crediting_windows__crediting_window_start") }}
+
+      - name: crediting_window_end
+        description: |
+          {{ doc("int_organization_sales_crediting_windows__crediting_window_end") }}
+
+      - name: crediting_owner_email
+        description: |
+          {{ doc("stg_salesforce_deel_users__email") }}
+
+      - name: crediting_owner_name
+        description: |
+          {{ doc("stg_salesforce_deel_users__name") }}
+
+      - name: crediting_role
+        description: |
+          {{ doc("int_sales_crediting_arr_pre_audit__crediting_role") }}
+
+      - name: crediting_owner_job_title
+        description: |
+          {{ doc("stg_salesforce_deel_users__role") }}
+
+      - name: crediting_owner_manager
+        description: |
+          {{ doc("salesforce_users__manager_name") }}
+
+      - name: crediting_status
+        description: |
+          {{ doc("int_sales_crediting_arr_pre_audit__crediting_status") }}
+
+      - name: is_admin_synced
+        description: |
+          {{ doc("int_sales_crediting_arr_live__is_admin_synced") }}
+
+      - name: is_credited
+        description: |
+          {{ doc("int_sales_crediting_arr_pre_audit__is_credited") }}

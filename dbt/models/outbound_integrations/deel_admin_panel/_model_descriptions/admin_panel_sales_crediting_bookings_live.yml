@@ -1,0 +1,87 @@
+version: 2
+
+models:
+  - name: admin_panel_sales_crediting_bookings_live
+    config:
+      group: sales
+    description: |
+      This table is the admin_panel outbound_integration of sales_crediting_bookings_live. It keeps the exact same structure as the referenced table.
+      Description: Query for  Sales Crediting ARR values used in commisisons calculation & Deel Admin MySales.
+      Data Owner: Floss Pearson
+      Business Owner: Austing Kiessig
+      Slack Channel ID: U06MAQTMF40
+
+    columns:
+      - name: uid
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__uid") }}
+        data_tests:
+          - unique
+
+      - name: crediting_month
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__crediting_month") }}
+
+      - name: company_name
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__company_name") }}
+
+      - name: credited_owner_type
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__credited_owner_type") }}
+
+      - name: credited_owner_id
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__credited_owner_id") }}
+
+      - name: organization_id
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__organization_id") }}
+
+      - name: opportunity_id
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__opportunity_id") }}
+
+      - name: signed_date
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__signed_date") }}
+
+      - name: first_contract_created_date
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__contract_created_at") }}
+
+      - name: first_payment_at
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__first_payment_at") }}
+
+      - name: credit_at
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__credit_at") }}
+
+      - name: year_1
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__year_1") }}
+
+      - name: year_2
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__year_2") }}
+
+      - name: year_3
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__year_3") }}
+
+      - name: year_4
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__year_4") }}
+
+      - name: year_5
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__year_5") }}
+
+      - name: credited_owner_name
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__credited_owner_name") }}
+
+      - name: credited_owner_email
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__credited_owner_email") }}
