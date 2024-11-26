@@ -29,6 +29,11 @@ sources:
       - name: completions
       - name: journeys
       - name: journey_repetitions
+      - name: section_items
+      - name: sections
+      - name: ai_generation_request_generations
+      - name: assignment_automations
+      - name: ai_generation_requests
       - name: feedback_cycle_tasks
       - name: feedback_cycle_task_feedbacks
       - name: linked_resources

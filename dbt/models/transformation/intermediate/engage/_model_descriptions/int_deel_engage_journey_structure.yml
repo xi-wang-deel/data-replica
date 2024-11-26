@@ -1,0 +1,57 @@
+version: 2
+
+models:
+  - name: int_deel_engage_journey_structure
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+      This model describes the journey, sections, and section items in the engage platform
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_deel_engage_journey_structure__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: company_id
+        description: |
+          {{ doc("int_deel_engage_journey_structure__company_id") }}
+
+      - name: journey_id
+        description: |
+          {{ doc("int_deel_engage_journey_structure__journey_id") }}
+
+      - name: step_id
+        description: |
+          {{ doc("int_deel_engage_journey_structure__step_id") }}
+
+      - name: task_id
+        description: |
+          {{ doc("int_deel_engage_journey_structure__task_id") }}
+
+      - name: journey_title
+        description: |
+          {{ doc("int_deel_engage_journey_structure__journey_title") }}
+
+      - name: step_title
+        description: |
+          {{ doc("int_deel_engage_journey_structure__step_title") }}
+
+      - name: task_type
+        description: |
+          {{ doc("int_deel_engage_journey_structure__task_type") }}
+
+      - name: journey_published_at
+        description: |
+          {{ doc("int_deel_engage_journey_structure__journey_published_at") }}
+
+      - name: step_created_at
+        description: |
+          {{ doc("int_deel_engage_journey_structure__step_created_at") }}
+
+      - name: task_created_at
+        description: |
+          {{ doc("int_deel_engage_journey_structure__task_created_at") }}

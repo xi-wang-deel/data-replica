@@ -48,10 +48,14 @@ models:
       - name: count_career_assignments
         description: |
           {{ doc("int_organization_engage_daily__count_career_assignments") }}
+        data_tests:
+          - sum_greater_than_zero
 
       - name: count_career_paths
         description: |
           {{ doc("int_organization_engage_daily__count_career_paths") }}
+        data_tests:
+          - sum_greater_than_zero
 
       - name: count_ai_created_career_paths
         description: |
@@ -60,10 +64,14 @@ models:
       - name: count_career_frameworks
         description: |
           {{ doc("int_organization_engage_daily__count_career_frameworks") }}
+        data_tests:
+          - sum_greater_than_zero
 
       - name: count_career_competencies
         description: |
           {{ doc("int_organization_engage_daily__count_career_competencies") }}
+        data_tests:
+          - sum_greater_than_zero
 
       - name: count_career_career_path_competencies
         description: |
@@ -72,7 +80,25 @@ models:
       - name: total_active_worker_users_count
         description: |
           {{ doc("int_organization_engage_daily__total_active_worker_users_count") }}
+        data_tests:
+          - sum_greater_than_zero
 
       - name: pricing_plan_fee
         description: |
           {{ doc("int_organization_engage_daily__pricing_plan_fee") }}
+        data_tests:
+          - sum_greater_than_zero
+        
+      - name: count_learning_journeys  
+        description: |
+          {{ doc("int_organization_engage_daily__count_learning_journeys") }}
+        data_tests:
+          - sum_greater_than_zero
+
+      - name: count_learning_journeys_ai_generated  
+        description: |
+          {{ doc("int_organization_engage_daily__count_learning_journeys_ai_generated") }}
+        
+      - name: count_automations  
+        description: |
+          {{ doc("int_organization_engage_daily__count_automations") }}

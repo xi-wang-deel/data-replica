@@ -20,11 +20,9 @@ with final as (
         -- Numerics
         seniority_level_position,
 
-        -- Dates
+        -- Timestamps
         created_at,
         updated_at,
-
-        -- Timestamps
         _fivetran_synced
 
     from {{ source('zavvy_public', 'career_leveling_framework_levels') }}

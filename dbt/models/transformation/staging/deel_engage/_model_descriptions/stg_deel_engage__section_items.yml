@@ -1,0 +1,53 @@
+version: 2
+
+models:
+  - name: stg_deel_engage__section_items
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+      This model is for staging the data from the zavvy_public.section_items source
+
+    columns:
+      - name: section_item_id
+        description: |
+          {{ doc("stg_deel_engage__section_items__section_item_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: draft_for_id
+        description: |
+          {{ doc("stg_deel_engage__section_items__draft_for_id") }}
+
+      - name: item_id
+        description: |
+          {{ doc("stg_deel_engage__section_items__item_id") }}
+
+      - name: lineage_uuid
+        description: |
+          {{ doc("stg_deel_engage__section_items__lineage_uuid") }}
+
+      - name: section_id
+        description: |
+          {{ doc("stg_deel_engage__section_items__section_id") }}
+
+      - name: is_completion_required
+        description: |
+          {{ doc("stg_deel_engage__section_items__is_completion_required") }}
+
+      - name: position
+        description: |
+          {{ doc("stg_deel_engage__section_items__position") }}
+
+      - name: section_item_type
+        description: |
+          {{ doc("stg_deel_engage__section_items__section_item_type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_engage__section_items__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_engage__section_items__updated_at") }}

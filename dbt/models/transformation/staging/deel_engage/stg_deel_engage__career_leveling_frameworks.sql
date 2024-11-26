@@ -22,11 +22,9 @@ with final as (
         company_id,
         position,
 
-        -- Dates
+        -- Timestamps
         created_at,
         updated_at,
-
-        -- Timestamps
         _fivetran_synced
 
     from {{ source('zavvy_public', 'career_leveling_frameworks') }}

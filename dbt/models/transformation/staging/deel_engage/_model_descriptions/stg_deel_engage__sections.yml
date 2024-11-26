@@ -1,0 +1,89 @@
+version: 2
+
+models:
+  - name: stg_deel_engage__sections
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+
+      This model is for staging the data from the zavvy_public.sections source
+
+    columns:
+      - name: section_id
+        description: |
+          {{ doc("stg_deel_engage__sections__section_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: color_theme_id
+        description: |
+          {{ doc("stg_deel_engage__sections__color_theme_id") }}
+
+      - name: draft_for_id
+        description: |
+          {{ doc("stg_deel_engage__sections__draft_for_id") }}
+
+      - name: journey_id
+        description: |
+          {{ doc("stg_deel_engage__sections__journey_id") }}
+
+      - name: lineage_uuid
+        description: |
+          {{ doc("stg_deel_engage__sections__lineage_uuid") }}
+
+      - name: is_using_new_content_html
+        description: |
+          {{ doc("stg_deel_engage__sections__is_using_new_content_html") }}
+
+      - name: optimal_group_learning_size
+        description: |
+          {{ doc("stg_deel_engage__sections__optimal_group_learning_size") }}
+
+      - name: position
+        description: |
+          {{ doc("stg_deel_engage__sections__position") }}
+
+      - name: repeat_due_date_reminder_in_unit
+        description: |
+          {{ doc("stg_deel_engage__sections__repeat_due_date_reminder_in_unit") }}
+
+      - name: repeat_due_date_reminder_unit_slug
+        description: |
+          {{ doc("stg_deel_engage__sections__repeat_due_date_reminder_unit_slug") }}
+
+      - name: should_send_due_date_reminder
+        description: |
+          {{ doc("stg_deel_engage__sections__should_send_due_date_reminder") }}
+
+      - name: should_send_notification
+        description: |
+          {{ doc("stg_deel_engage__sections__should_send_notification") }}
+
+      - name: time_to_deadline_in_unit
+        description: |
+          {{ doc("stg_deel_engage__sections__time_to_deadline_in_unit") }}
+
+      - name: time_to_deadline_unit_slug
+        description: |
+          {{ doc("stg_deel_engage__sections__time_to_deadline_unit_slug") }}
+
+      - name: section_title
+        description: |
+          {{ doc("stg_deel_engage__sections__section_title") }}
+
+      - name: section_type
+        description: |
+          {{ doc("stg_deel_engage__sections__section_type") }}
+
+      - name: wait_days_from_last_section
+        description: |
+          {{ doc("stg_deel_engage__sections__wait_days_from_last_section") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_engage__sections__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_engage__sections__updated_at") }}

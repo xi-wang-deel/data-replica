@@ -5,7 +5,7 @@ models:
     config:
       group: deelhr_engage_onboarding
     description:  |
-        This model represents completions data for Engage assignments
+      This model describes the completions of the entities in the engage platform, ex journeys, goals, feedback cycles
 
     columns:
       - name: completion_id

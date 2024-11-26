@@ -27,12 +27,12 @@ with final as (
         is_mandatory,
 
         -- Dates
-        deleted_at,
 
         -- Timestamps
         created_at,
         updated_at,
         _fivetran_synced
+        deleted_at,
 
     from {{ source('zavvy_public', 'linked_resources') }}
     where

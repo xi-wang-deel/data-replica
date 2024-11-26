@@ -19,6 +19,10 @@ models:
         description: |
           {{ doc("stg_deel_engage__assignments__assignment_id") }}
 
+      - name: supplmentary_assignment_id
+        description: |
+          {{ doc("fact_deel_engage_assignments__supplementary_assignment_id") }}
+
       - name: company_id
         description: |
           {{ doc("stg_deel_engage__company_users__company_id") }}

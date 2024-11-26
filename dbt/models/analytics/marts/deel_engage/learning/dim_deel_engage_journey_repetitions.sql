@@ -2,13 +2,12 @@
 
 {{
   config(
-    materialized = 'table',
+    materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'engage',
     tags = ['daily', 'engage']
   )
 }}
-
 
 with final as (
     select

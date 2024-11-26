@@ -19,7 +19,7 @@ with company_users as (
 
 assignments as (
     select
-        assignment_id,
+        assignable_id,
         created_at,
         updated_at,
         company_user_id,
@@ -29,7 +29,8 @@ assignments as (
 
 goals as (
     select
-        assignments.assignment_id,
+        assignments.assignable_id as assignment_id, -- goal_id
+        null as supplementary_assignment_id,
         assignments.created_at,
         assignments.updated_at,
         company_users.company_user_id,
@@ -44,7 +45,8 @@ goals as (
 
 journeys as (
     select
-        assignments.assignment_id,
+        assignments.assignable_id as assignment_id, -- journey_id
+        null as supplementary_assignment_id,
         assignments.created_at,
         assignments.updated_at,
         company_users.company_user_id,
@@ -55,17 +57,23 @@ journeys as (
         inner join company_users
             on assignments.company_user_id = company_users.company_user_id
     where assignments.assignable_type = 'Journey'
+    -- filtering out duplicates
+    qualify
+        row_number()
+            over (partition by assignments.assignable_id, company_users.company_user_id, assignments.created_at order by assignments.created_at desc)
+        = 1
 ),
 
-career_assignments as (
+careers as (
     select
-        role_card_levels.company_user_role_card_level_id as assignment_id,
+        role_card_levels.role_card_id as assignment_id,
+        role_card_levels.role_card_level_id as supplementary_assignment_id,
         role_card_levels.created_at,
         role_card_levels.updated_at,
         company_users.company_user_id,
         company_users.user_id,
         company_users.company_id,
-        'career_assignment' as assignment_type
+        'career' as assignment_type
     from {{ ref('stg_deel_engage__company_user_role_card_levels') }} as role_card_levels
         inner join company_users
             on role_card_levels.company_user_id = company_users.company_user_id
@@ -73,7 +81,8 @@ career_assignments as (
 
 reviews as (
     select
-        fccu.feedback_cycle_company_user_id as assignment_id,
+        fccu.feedback_cycle_id as assignment_id,
+        fccu.feedback_cycle_company_user_id as supplementary_assignment_id,
         fccu.created_at,
         fccu.updated_at,
         company_users.company_user_id,
@@ -90,15 +99,16 @@ union_cte as (
     union all
     select * from journeys
     union all
-    select * from career_assignments
+    select * from careers
     union all
     select * from reviews
 ),
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['assignment_id', 'company_user_id', 'assignment_type']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['assignment_id', 'company_user_id', 'created_at']) }} as unique_key,
         assignment_id,
+        supplementary_assignment_id,
         created_at,
         updated_at,
         company_user_id,

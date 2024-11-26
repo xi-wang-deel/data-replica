@@ -32,6 +32,8 @@ with final as (
         count_career_career_level_resources,
 
         -- learning
+        count_learning_journeys,
+        count_learning_journeys_ai_generated,
 
         -- performance
         count_performance_feedback_cycle_reports,
@@ -41,7 +43,8 @@ with final as (
 
         -- misc
         total_active_worker_users_count,
-        pricing_plan_fee
+        pricing_plan_fee,
+        count_automations
 
     from {{ ref('int_organization_engage_daily') }}
 )

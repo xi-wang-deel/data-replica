@@ -40,3 +40,11 @@ macros:
     arguments:
       - name: column_name
         description: "The name of the column to test. It has to be an ARRAY or VARIANT."
+
+  - name: test_sum_greater_than_zero
+    description: "A test that fails if the sum of the specified column is less than or equal to zero, ensuring joins or calculations are working correctly."
+    arguments:
+      - name: model
+        description: "The name of the model to test."
+      - name: column_name
+        description: "The name of the column to check for a positive sum."

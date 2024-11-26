@@ -19,10 +19,13 @@ with final as (
         -- Numerics
         position,
 
-        -- Timestamps
+        -- Booleans
+        _fivetran_deleted,
+
+        -- Dates
+        _fivetran_synced
         created_at,
         updated_at,
-        _fivetran_synced
 
     from {{ source('zavvy_public', 'role_card_competencies') }}
     where

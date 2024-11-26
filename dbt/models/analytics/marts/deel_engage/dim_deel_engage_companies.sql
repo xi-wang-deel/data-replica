@@ -9,7 +9,6 @@
   )
 }}
 
-
 with final as (
     select
         companies.company_id,

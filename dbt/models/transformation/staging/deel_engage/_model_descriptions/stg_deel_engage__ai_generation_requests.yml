@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: stg_deel_engage__ai_generation_requests
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+      This model is for staging the data from the zavvy_public.ai_generation_requests source
+
+    columns:
+      - name: ai_generation_request_id
+        description: |
+          {{ doc("stg_deel_engage__ai_generation_requests__ai_generation_request_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: requested_by_company_user_id
+        description: |
+          {{ doc("stg_deel_engage__ai_generation_requests__requested_by_company_user_id") }}
+
+      - name: params
+        description: |
+          {{ doc("stg_deel_engage__ai_generation_requests__params") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_deel_engage__ai_generation_requests__type") }}
+
+      - name: ai_generation_enqueued_at
+        description: |
+          {{ doc("stg_deel_engage__ai_generation_requests__ai_generation_enqueued_at") }}
+
+      - name: ai_generation_failed_at
+        description: |
+          {{ doc("stg_deel_engage__ai_generation_requests__ai_generation_failed_at") }}
+
+      - name: ai_generation_started_at
+        description: |
+          {{ doc("stg_deel_engage__ai_generation_requests__ai_generation_started_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_engage__ai_generation_requests__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_engage__ai_generation_requests__updated_at") }}
