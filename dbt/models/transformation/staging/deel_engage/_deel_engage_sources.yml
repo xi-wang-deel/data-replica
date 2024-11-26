@@ -19,6 +19,9 @@ sources:
       - name: hris_organization_user_role_card_levels
       - name: linked_urls
       - name: role_card_competencies
+      - name: feedbacks
+      - name: feedback_cycles
+      - name: feedback_cycle_reports
       - name: goals
       - name: goal_status_goals
       - name: goal_statuses
@@ -26,6 +29,8 @@ sources:
       - name: completions
       - name: journeys
       - name: journey_repetitions
+      - name: feedback_cycle_tasks
+      - name: feedback_cycle_task_feedbacks
       - name: linked_resources
       - name: career_leveling_frameworks
       - name: career_leveling_framework_levels

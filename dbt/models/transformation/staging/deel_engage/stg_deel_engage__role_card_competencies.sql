@@ -19,14 +19,9 @@ with final as (
         -- Numerics
         position,
 
-        -- Booleans
-        _fivetran_deleted,
-
-        -- Dates
+        -- Timestamps
         created_at,
         updated_at,
-
-        -- Timestamps
         _fivetran_synced
 
     from {{ source('zavvy_public', 'role_card_competencies') }}

@@ -20,8 +20,8 @@ with final as (
         duplicated_from_id,
 
         -- Strings
-        linkable_type,
-        resourceable_type,
+        lower(regexp_replace(linkable_type, '([a-z])([A-Z])', '\\1_\\2')) as linkable_type,
+        lower(regexp_replace(resourceable_type, '([a-z])([A-Z])', '\\1_\\2')) as resourceable_type,
 
         -- Booleans
         is_mandatory,

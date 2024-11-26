@@ -20,7 +20,8 @@ with final as (
         force_completed_by_company_user_id,
 
         -- strings
-        completable_type,
+        -- converting camelCase to snake_case
+        lower(regexp_replace(completable_type, '([a-z])([A-Z])', '\\1_\\2')) as completable_type,
 
         -- numerics
         percentage,

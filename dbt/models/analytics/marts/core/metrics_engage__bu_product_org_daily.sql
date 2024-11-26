@@ -34,6 +34,8 @@ with final as (
         -- learning
 
         -- performance
+        count_performance_feedback_cycle_reports,
+        count_performance_feedback_cycles,
         count_performance_goals,
         count_performance_goal_reports,
 

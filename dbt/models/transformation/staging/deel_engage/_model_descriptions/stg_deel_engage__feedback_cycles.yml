@@ -1,0 +1,73 @@
+version: 2
+
+models:
+  - name: stg_deel_engage__feedback_cycles
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+      This model is for staging the data from the zavvy_public.feedback_cycles source
+
+    columns:
+      - name: feedback_cycle_id
+        description: |
+          {{ doc("stg_deel_engage__feedback_cycles__feedback_cycle_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: company_id
+        description: |
+          {{ doc("stg_deel_engage__feedback_cycles__company_id") }}
+
+      - name: created_by_company_user_id
+        description: |
+          {{ doc("stg_deel_engage__feedback_cycles__created_by_company_user_id") }}
+
+      - name: duplicated_from_id
+        description: |
+          {{ doc("stg_deel_engage__feedback_cycles__duplicated_from_id") }}
+
+      - name: published_by_company_user_id
+        description: |
+          {{ doc("stg_deel_engage__feedback_cycles__published_by_company_user_id") }}
+
+      - name: recent_editor_company_user_id
+        description: |
+          {{ doc("stg_deel_engage__feedback_cycles__recent_editor_company_user_id") }}
+
+      - name: versioned_feedback_cycle_id
+        description: |
+          {{ doc("stg_deel_engage__feedback_cycles__versioned_feedback_cycle_id") }}
+
+      - name: feedback_cycle_description
+        description: |
+          {{ doc("stg_deel_engage__feedback_cycles__feedback_cycle_description") }}
+
+      - name: feedback_cycle_title
+        description: |
+          {{ doc("stg_deel_engage__feedback_cycles__feedback_cycle_title") }}
+
+      - name: repetition_frequency
+        description: |
+          {{ doc("stg_deel_engage__feedback_cycles__repetition_frequency") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_engage__feedback_cycles__created_at") }}
+
+      - name: published_at
+        description: |
+          {{ doc("stg_deel_engage__feedback_cycles__published_at") }}
+
+      - name: starts_at
+        description: |
+          {{ doc("stg_deel_engage__feedback_cycles__starts_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_engage__feedback_cycles__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_engage__feedback_cycles___fivetran_synced") }}

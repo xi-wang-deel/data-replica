@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: stg_deel_engage__feedback_cycle_task_feedbacks
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+      This model is for staging the data from the zavvy_public.feedback_cycle_task_feedbacks source
+
+    columns:
+      - name: feedback_cycle_task_feedback_id
+        description: |
+          {{ doc("stg_deel_engage__feedback_cycle_task_feedbacks__feedback_cycle_task_feedback_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: feedback_cycle_task_id
+        description: |
+          {{ doc("stg_deel_engage__feedback_cycle_task_feedbacks__feedback_cycle_task_id") }}
+
+      - name: feedback_id
+        description: |
+          {{ doc("stg_deel_engage__feedback_cycle_task_feedbacks__feedback_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_engage__feedback_cycle_task_feedbacks__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_engage__feedback_cycle_task_feedbacks__updated_at") }}

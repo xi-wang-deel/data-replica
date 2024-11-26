@@ -1,0 +1,85 @@
+version: 2
+
+models:
+  - name: stg_deel_engage__feedbacks
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+      This model is for staging the data from the zavvy_public.feedbacks source
+
+    columns:
+      - name: feedback_id
+        description: |
+          {{ doc("stg_deel_engage__feedbacks__feedback_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: approved_by_company_user_id
+        description: |
+          {{ doc("stg_deel_engage__feedbacks__approved_by_company_user_id") }}
+
+      - name: created_by_company_user_id
+        description: |
+          {{ doc("stg_deel_engage__feedbacks__created_by_company_user_id") }}
+
+      - name: feedback_cycle_feedback_type_id
+        description: |
+          {{ doc("stg_deel_engage__feedbacks__feedback_cycle_feedback_type_id") }}
+
+      - name: feedback_cycle_id
+        description: |
+          {{ doc("stg_deel_engage__feedbacks__feedback_cycle_id") }}
+
+      - name: form_id
+        description: |
+          {{ doc("stg_deel_engage__feedbacks__form_id") }}
+
+      - name: reviewee_company_user_id
+        description: |
+          {{ doc("stg_deel_engage__feedbacks__reviewee_company_user_id") }}
+
+      - name: reviewer_company_user_id
+        description: |
+          {{ doc("stg_deel_engage__feedbacks__reviewer_company_user_id") }}
+
+      - name: shared_by_company_user_id
+        description: |
+          {{ doc("stg_deel_engage__feedbacks__shared_by_company_user_id") }}
+
+      - name: feedback_type
+        description: |
+          {{ doc("stg_deel_engage__feedbacks__feedback_type") }}
+
+      - name: approved_at
+        description: |
+          {{ doc("stg_deel_engage__feedbacks__approved_at") }}
+
+      - name: approved_by_reviewer_company_user_at
+        description: |
+          {{ doc("stg_deel_engage__feedbacks__approved_by_reviewer_company_user_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_engage__feedbacks__created_at") }}
+
+      - name: rejected_at
+        description: |
+          {{ doc("stg_deel_engage__feedbacks__rejected_at") }}
+
+      - name: rejected_by_reviewer_company_user_at
+        description: |
+          {{ doc("stg_deel_engage__feedbacks__rejected_by_reviewer_company_user_at") }}
+
+      - name: shared_at
+        description: |
+          {{ doc("stg_deel_engage__feedbacks__shared_at") }}
+
+      - name: submitted_at
+        description: |
+          {{ doc("stg_deel_engage__feedbacks__submitted_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_engage__feedbacks__updated_at") }}
