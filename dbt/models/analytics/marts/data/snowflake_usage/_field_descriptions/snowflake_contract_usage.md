@@ -5,7 +5,7 @@ Unique ID of the query
 {% enddocs %}
 
 {% docs snowflake_contract_usage__consumption_period %}
-Snowflake usage period, formatted as month.
+Snowflake usage period, formatted as month day.
 {% enddocs %}
 
 {% docs snowflake_contract_usage__contract_period_usage_usd %}

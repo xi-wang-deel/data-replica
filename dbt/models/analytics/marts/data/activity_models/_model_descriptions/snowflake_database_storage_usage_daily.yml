@@ -10,7 +10,7 @@ models:
       - name: unique_key
         description: |
           {{ doc("stg_snowflake_public_deel__database_storage_usage_history__unique_key") }}
-        data_type: VARCHAR
+        data_type: varchar
         data_tests:
           - unique
           - not_null
@@ -18,51 +18,70 @@ models:
       - name: usage_date
         description: |
           {{ doc("stg_snowflake_public_deel__database_storage_usage_history__usage_date") }}
-        data_type: DATE
+        data_type: date
         data_tests:
           - not_null
       
       - name: account_name
         description: |
           {{ doc("stg_snowflake_public_deel__database_storage_usage_history__account_name") }}
-        data_type: VARCHAR
+        data_type: varchar
         data_tests:
           - not_null
 
       - name: database_name
         description: |
           {{ doc("stg_snowflake_public_deel__database_storage_usage_history__database_name") }}
-        data_type: VARCHAR
+        data_type: varchar
         data_tests:
           - not_null
 
       - name: is_sandbox_db
         description: |
           {{ doc("snowflake_database_storage_usage_daily__is_sandbox_db") }}
-        data_type: BOOLEAN
+        data_type: boolean
         data_tests:
           - not_null
 
       - name: is_pr_db
         description: |
           {{ doc("snowflake_database_storage_usage_daily__is_pr_db") }}
-        data_type: BOOLEAN
+        data_type: boolean
+        data_tests:
+          - not_null
+
+      - name: is_month_final_state
+        description: |
+          {{ doc("snowflake_database_storage_usage_daily__is_month_final_state") }}
+        data_type: boolean
+        data_tests:
+          - not_null
+
+      - name: group_database_name
+        description: |
+          {{ doc("snowflake_database_storage_usage_daily__group_database_name") }}
+        data_type: varchar
         data_tests:
           - not_null
 
       - name: average_database_gigabytes
         description: |
           {{ doc("stg_snowflake_public_deel__database_storage_usage_history__average_database_gigabytes") }}
-        data_type: FLOAT
+        data_type: float
         data_tests:
           - not_null
 
       - name: average_failsafe_gigabytes
         description: |
           {{ doc("stg_snowflake_public_deel__database_storage_usage_history__average_failsafe_gigabytes") }}
-        data_type: FLOAT
+        data_type: float
+
+      - name: average_total_storage_gigabytes
+        description: |
+          {{ doc("snowflake_database_storage_usage_daily__average_total_storage_gigabytes") }}
+        data_type: float
 
       - name: deleted
         description: |
           {{ doc("stg_snowflake_public_deel__database_storage_usage_history__deleted") }}
-        data_type: FLOAT
+        data_type: float

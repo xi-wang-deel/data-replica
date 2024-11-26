@@ -1,0 +1,74 @@
+version: 2
+
+models:
+  - name: looker_contract_usage
+    config:
+      group: data_platform
+    description: |
+      A table containing Looker contracts usage information, this table contains a month data grain
+      and has informations like contract accumulated usage and contract available commitment.
+    columns:
+      
+      - name: unique_key
+        description: |
+          A unique hash value generated based on the columns looker_contract_id and consumption_period.
+        data_type: varchar
+        data_tests:
+          - unique
+          - not_null
+
+      - name: looker_contract_id
+        description: |
+          {{ doc('data_team__looker_contracts__looker_contract_id') }}
+        data_type: varchar
+        data_tests:
+          - not_null
+
+      - name: contract_start_date
+        description: |
+          {{ doc('data_team__looker_contracts__contract_start_date') }}
+        data_type: date
+        data_tests:
+          - not_null
+
+      - name: contract_end_date
+        description: |
+          {{ doc('data_team__looker_contracts__contract_end_date') }}
+        data_type: date
+        data_tests:
+          - not_null
+
+      - name: consumption_period
+        description: |
+          {{ doc('looker_contract_usage__consumption_period') }}
+        data_type: date
+        data_tests:
+          - not_null
+
+      - name: contract_period_usage_usd
+        description: |
+          {{ doc('looker_contract_usage__contract_period_usage_usd') }}
+        data_type: float
+        data_tests:
+          - not_null
+
+      - name: contract_period_usage_accumulated_usd
+        description: |
+          {{ doc('looker_contract_usage__contract_period_usage_accumulated_usd') }}
+        data_type: float
+        data_tests:
+          - not_null
+
+      - name: available_commitment_usd
+        description: |
+          {{ doc('looker_contract_usage__available_commitment_usd') }}
+        data_type: float
+        data_tests:
+          - not_null
+
+      - name: is_current_contract
+        description: |
+          {{ doc('int_looker_contracts__is_currently_active') }}
+        data_type: boolean
+        data_tests:
+          - not_null

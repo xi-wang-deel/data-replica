@@ -39,6 +39,7 @@ final as ( -- join user data with the highest priced role info
         doc.manager_deel_work_email as manager_email,
         doc.manager_name,
         urp.highest_value_role_name,
+        urp.highest_value_role_billing_group,
 
         -- Numbers
         urp.highest_value_role_price,

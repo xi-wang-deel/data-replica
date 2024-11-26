@@ -37,6 +37,11 @@ models:
       - name: highest_value_role_name
         description: |
           {{ doc("int_looker_user_role_price__highest_value_role_name") }}
+
+      - name: highest_value_role_billing_group
+        description: |
+          {{ doc("int_looker_user_role_price__highest_value_role_billing_group") }}
+          
       - name: highest_value_role_price
         description: |
           {{ doc("int_looker_user_role_price__highest_value_role_price") }}

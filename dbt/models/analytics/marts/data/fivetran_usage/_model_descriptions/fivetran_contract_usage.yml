@@ -38,6 +38,13 @@ models:
         data_tests:
           - not_null
 
+      - name: destination_name
+        description: |
+          {{ doc('data_team__fivetran_contracts__destination_name') }}
+        data_type: varchar
+        data_tests:
+          - not_null
+
       - name: consumption_period
         description: |
           {{ doc('fivetran_contract_usage__consumption_period') }}

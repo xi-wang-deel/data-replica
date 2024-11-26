@@ -1,0 +1,59 @@
+version: 2
+
+models:
+  - name: int_looker_contracts
+    config:
+      group: data_platform
+    description: |
+      This view contains information about Looker contracts, its commitment values
+      and due dates.
+    columns:
+      - name: looker_contract_id
+        description: |
+          {{ doc('data_team__looker_contracts__looker_contract_id') }}
+        data_type: integer
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_start_date
+        description: |
+          {{ doc('data_team__looker_contracts__contract_start_date') }}
+        data_type: date
+        data_tests:
+          - not_null
+
+      - name: contract_end_date
+        description: |
+          {{ doc('data_team__looker_contracts__contract_end_date') }}
+        data_type: date
+        data_tests:
+          - not_null
+
+      - name: users_contract_commitment_usd
+        description: |
+          {{ doc('data_team__looker_contracts__user_count_commitment') }}
+        data_type: float
+        data_tests:
+          - not_null
+
+      - name: hosting_contract_commitment_usd
+        description: |
+          {{ doc('data_team__looker_contracts__hosting_commitment') }}
+        data_type: float
+        data_tests:
+          - not_null
+
+      - name: total_contract_commitment_usd
+        description: |
+          {{ doc('data_team__looker_contracts__contract_commitment') }}
+        data_type: float
+        data_tests:
+          - not_null
+
+      - name: is_currently_active
+        description: |
+          {{ doc('int_looker_contracts__is_currently_active') }}
+        data_type: boolean
+        data_tests:
+          - not_null

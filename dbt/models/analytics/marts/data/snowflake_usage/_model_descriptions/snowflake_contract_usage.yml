@@ -24,6 +24,20 @@ models:
         data_tests:
           - not_null
 
+      - name: contract_start_date
+        description: |
+          {{ doc('int_snowflake_contracts__contract_start_date') }}
+        data_type: date
+        data_tests:
+          - not_null
+
+      - name: contract_end_date
+        description: |
+          {{ doc('int_snowflake_contracts__contract_end_date') }}
+        data_type: date
+        data_tests:
+          - not_null
+
       - name: consumption_period
         description: |
           {{ doc('snowflake_contract_usage__consumption_period') }}

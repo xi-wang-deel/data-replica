@@ -16,11 +16,12 @@ with current_fivetran_contact_monthly_usage as (
         fc.previous_contract_balance,
         fc.contract_start_date,
         fc.contract_end_date,
+        fdum.destination_name,
         sum(fdum.dollars_spent) as contract_period_usage_usd
     from {{ ref('fivetran_destination_usage_monthly') }} as fdum
         inner join {{ ref('int_fivetran_contracts') }} as fc
             on date(fdum.date_month) between fc.contract_start_date and fc.contract_end_date
-    group by 1, 2, 3, 4, 5, 6, 7
+    group by 1, 2, 3, 4, 5, 6, 7, 8
 ),
 
 current_fivetran_contract_accumulated_usage as (
@@ -30,10 +31,11 @@ current_fivetran_contract_accumulated_usage as (
         contract_end_date,
         consumption_period,
         contract_commitment,
-        contract_period_usage_usd,
+        coalesce(contract_period_usage_usd, 00.00) as contract_period_usage_usd,
         is_currently_active,
-        sum(contract_period_usage_usd) over (partition by contract_id order by consumption_period)
-        + (previous_contract_balance * -1) as contract_period_usage_accumulated_usd
+        destination_name,
+        sum(coalesce(contract_period_usage_usd, 0.00)) over (partition by contract_id order by consumption_period)
+        + (coalesce(previous_contract_balance, 00.00) * -1) as contract_period_usage_accumulated_usd
     from current_fivetran_contact_monthly_usage
 ),
 
@@ -42,6 +44,7 @@ final as (
         contract_id,
         contract_start_date,
         contract_end_date,
+        'All Destinations' as destination_name,
         date_trunc('month', contract_start_date) as consumption_period,
         00.00 as contract_period_usage_usd,
         00.00 as contract_period_usage_accumulated_usd,
@@ -53,6 +56,7 @@ final as (
         contract_id,
         contract_start_date,
         contract_end_date,
+        destination_name,
         consumption_period,
         contract_period_usage_usd,
         contract_period_usage_accumulated_usd,
@@ -62,6 +66,6 @@ final as (
 )
 
 select
-    {{ dbt_utils.generate_surrogate_key(['contract_id', 'consumption_period', 'contract_period_usage_usd']) }} as unique_key,
+    {{ dbt_utils.generate_surrogate_key(['contract_id', 'consumption_period', 'contract_period_usage_usd', 'destination_name']) }} as unique_key,
     *
 from final
