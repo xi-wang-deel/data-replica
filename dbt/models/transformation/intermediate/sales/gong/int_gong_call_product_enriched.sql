@@ -34,6 +34,7 @@ tracker_mapping as (
             when call_tracker_name = 'Deel Engage' then 'eng'
             when call_tracker_name in ('US Payroll', 'Embedded Payroll') then 'usp'
             when call_tracker_name = 'Immigration and Mobility' then 'mob'
+            when call_tracker_name = 'Hofy + Deel IT' then 'it'
             else 'no_primary_product'
         end as primary_product_code
 
