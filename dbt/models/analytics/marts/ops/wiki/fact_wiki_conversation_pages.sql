@@ -5,7 +5,7 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'deel_wiki',
-    unique_key = 'conversation_pages_id',
+    unique_key = 'conversation_content_pages_id',
     tags = ['daily']
   )
 }}
@@ -18,7 +18,11 @@ with int_deel_ai_conversations as (
 flattened_conversations_page as (
     select
         dai.*,
-        page_details.value:id::int as page_id
+        page_details.value['id']::int as page_id,
+        row_number() over (
+            partition by dai.conversation_content_id
+            order by page_id
+        ) as conversation_content_page_rank
 
     from int_deel_ai_conversations as dai,
         lateral flatten(input => dai.deel_kb_pages) as page_details
@@ -52,6 +56,7 @@ final as (
         is_question_answered,
         is_first_question_in_conversation,
         is_last_question_in_conversation,
+        conversation_content_page_rank,
 
         -- Timestamps
         message_created_at

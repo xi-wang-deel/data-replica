@@ -84,6 +84,10 @@ models:
         description: |
           {{ doc("fact_deel_ai_conversations__conversation_is_last_question_in_conversation") }}
 
+      - name: conversation_content_page_rank
+        description: |
+          {{ doc("fact_wiki_conversation_pages__conversation_content_page_rank") }}
+
       - name: created_at
         description: |
           {{ doc("deel_wiki_conversation_content__created_at") }}
