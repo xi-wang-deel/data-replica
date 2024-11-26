@@ -35,6 +35,26 @@ base_mobility as ( /* using the same definition as rpt_mobility_invoicing_by_typ
     group by all
 ),
 
+child_invoices as (
+    select *
+    from {{ ref('int_child_invoices') }}
+
+    union all
+
+    select *
+    from {{ ref('int_credit_notes') }}
+),
+
+parent_invoices as (
+    select *
+    from {{ ref('int_payment_statements') }}
+
+    union all
+
+    select *
+    from {{ ref('int_refund_statements') }}
+),
+
 base_invoices as (
     select
         case
@@ -57,14 +77,14 @@ base_invoices as (
         div0(fi.amount_usd, total_amount) as proportion_amount,
         coalesce(proportion_payment, proportion_amount) as proportion
 
-    from {{ ref('base_invoices') }} as fi
+    from child_invoices as fi
         left join base_contracts as bc
             on fi.contract_id = bc.contract_id
         left join base_deposits as bd
             on fi.invoice_id = bd.invoice_id
         left join base_mobility as bm
             on fi.invoice_id = bm.invoice_id
-        left join {{ ref('base_invoices') }} as pfi
+        left join parent_invoices as pfi
             on fi.parent_invoice_id = pfi.invoice_id
     where
         fi.is_parent_invoice = false
