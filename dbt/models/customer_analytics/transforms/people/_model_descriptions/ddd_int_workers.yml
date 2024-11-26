@@ -6,6 +6,7 @@ models:
       group: data_platform
     description: |
       This model represents worker information, including personal details, contract information, compensation, and organizational structure.
+      Contract data in this table corresponds to the "primary" employment of the worker.
 
     columns:
       - name: deel_people_id
@@ -39,7 +40,7 @@ models:
 
       - name: contract_id
         description: |
-          {{ doc('ddd_int_employment_terms__contract_id') }}
+          {{ doc('ddd_int_workers__contract_id') }}
 
       - name: preferred_first_name
         description: |

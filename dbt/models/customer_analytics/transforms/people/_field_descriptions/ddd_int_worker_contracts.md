@@ -69,3 +69,8 @@ Boolean indicating whether or not contract is currently active, i.e. the contrac
 {% docs ddd_int_worker_contracts__contract_type %}
 Specific type of contract. Refer to contract_category for broader categories of contracts (e.g. independent_contractor, eor, etc.)
 {% enddocs %}
+
+{% docs ddd_int_worker_contracts__hris_employment_id %}
+ID corresponding to the currently-active employment terms linked to the contract.
+This can be joined to worker_employment_terms, indicating where fields such as compensation are retrieved.
+{% enddocs %}

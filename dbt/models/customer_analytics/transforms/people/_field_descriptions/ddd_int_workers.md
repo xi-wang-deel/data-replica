@@ -167,3 +167,8 @@ The country part of the worker's address.
 {% docs ddd_int_workers__zip %}
 The country part of the worker's address.
 {% enddocs %}
+
+{% docs ddd_int_workers__contract_id %}
+Unique Identifier of the Worker Contract.
+The contract corresponds to the worker's "primary" employment.
+{% enddocs %}

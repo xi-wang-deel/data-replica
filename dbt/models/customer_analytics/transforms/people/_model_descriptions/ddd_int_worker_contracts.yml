@@ -6,6 +6,7 @@ models:
       group: data_platform
     description:
       This table shows contracts and their corresponding details. A single worker may have multiple contracts.
+      This table includes data from the worker_employment_terms table corresponding to the currently active employment terms linked to the contract.
 
     columns:
       - name: contract_id
@@ -28,7 +29,7 @@ models:
 
       - name: hris_employment_id
         description: |
-          {{ doc("ddd_int_employment_terms__hris_employment_id") }}
+          {{ doc("ddd_int_worker_contracts__hris_employment_id") }}
 
       - name: deel_people_id
         description: |
