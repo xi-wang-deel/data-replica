@@ -404,7 +404,9 @@ view: attribution {
               when replace(${product_code_list},'_','-')  like any ('eor') then 'EOR'
                 when replace(${product_code_list},'_','-')  like any ('%ic%','%shd%') then 'IC / SHD'
                   when replace(${product_code_list},'_','-')  like any ('%peo%','%usp%') then 'PEO / USP'
-                when replace(${product_code_list},'_','-')  like any ('%dhr%','%eng%') then 'DHR'
+                    when replace(${product_code_list},'_','-')  like any ('%dhr%') then 'DHR'
+                  when replace(${product_code_list},'_','-')  like any ('%eng%') then 'ENG'
+                when replace(${product_code_list},'_','-')  like any ('%it%') then 'IT'
               else 'General / Other'
             end;;
     }
