@@ -17,11 +17,21 @@ include: "../views/dbt_admin/*/*.view.lkml"
 
 explore: snowflake_account_usage_daily {}
 
+explore: snowflake_contract_usage {}
+
+explore: snowflake_database_storage_usage_daily {}
+
 explore: snowflake_warehouse_usage_daily {}
+
+explore: fivetran_contract_usage {}
 
 explore: fivetran_destination_usage_monthly {}
 
 explore: fivetran_table_usage_monthly {}
+
+explore: looker_contract_usage {}
+
+explore: looker_users_by_role_daily {}
 
 explore: dim_dbt_models {}
 

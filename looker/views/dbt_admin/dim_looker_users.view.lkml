@@ -31,6 +31,7 @@ view: dim_looker_users {
       user_job_title,
       user_department,
       highest_value_role_name,
+      highest_value_role_billing_group,
       highest_value_role_price,
       highest_value_role_price_annualized,
       max_login_date
@@ -99,6 +100,13 @@ view: dim_looker_users {
     type: string
     sql: ${TABLE}.highest_value_role_name ;;
     description: "Role name for the highest priced role that the user is assigned"
+  }
+
+  dimension: highest_value_role_billing_group {
+    group_label: "Role Dimensions"
+    type: string
+    sql: ${TABLE}.highest_value_role_billing_group ;;
+    description: "Role group for the highest priced role that the user is assigned"
   }
 
   dimension: highest_value_role_price {

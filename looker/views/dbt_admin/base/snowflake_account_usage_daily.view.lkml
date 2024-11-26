@@ -25,6 +25,13 @@ view: snowflake_account_usage_daily {
 
   set: detail {
     fields: [
+      date_date,
+      compute_spend_usd,
+      storage_spend_usd,
+      automatic_clustering_spend_usd,
+      data_transfer_spend_usd,
+      snowpipe_spend_usd,
+      total_spend_usd
     ]
   }
 
@@ -229,6 +236,16 @@ view: snowflake_account_usage_daily {
   measure: count {
     hidden: no
     type: count
+    drill_fields: [detail*]
+  }
+
+  measure: sum_total_spend_usd {
+    group_label: "Sum Total Spend USD"
+    hidden: no
+    type: sum
+    value_format_name: usd
+    sql: ${TABLE}.total_spend_usd ;;
+    description: "Sum total spent value in a given period."
     drill_fields: [detail*]
   }
 
