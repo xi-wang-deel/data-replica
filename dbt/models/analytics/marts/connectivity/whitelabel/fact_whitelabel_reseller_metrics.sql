@@ -15,7 +15,12 @@ with resellers as (
         organization_id,
         client_category,
         is_whitelabel_enabled,
-        whitelabel_enabled_at
+        whitelabel_enabled_at,
+        reseller_tagged_at,
+        case
+            when client_category in ('white-label reseller', 'white-label only') then whitelabel_enabled_at
+            when client_category = 'reseller only' then reseller_tagged_at
+        end as reporting_start_at
     from {{ ref('dim_whitelabel_resellers') }}
 
 ),
@@ -88,7 +93,8 @@ final as (
         iff(count_active_contracts > 0, coalesce(revenue_monthly.arr_usd, 0), 0) as arr_usd,
 
         resellers.is_whitelabel_enabled,
-        resellers.whitelabel_enabled_at
+        resellers.whitelabel_enabled_at,
+        resellers.reseller_tagged_at
 
     from calendar
         cross join resellers
@@ -100,6 +106,8 @@ final as (
             on
                 resellers.organization_id = revenue_monthly.organization_id
                 and calendar.reporting_month = revenue_monthly.reporting_month
+
+    where calendar.reporting_month >= date_trunc('month', resellers.reporting_start_at) -- include data starting from reporting start month
 
 )
 

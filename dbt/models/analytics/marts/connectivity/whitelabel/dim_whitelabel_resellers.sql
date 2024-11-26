@@ -13,7 +13,7 @@ with resellers as (
     select
         organization_id::string as organization_id,
         tag_name,
-        tag_created_at
+        tag_created_at as reseller_tagged_at
     from {{ ref('product_admin_tags') }}
     where
         tag_id = 499  /* returning reseller tag */
@@ -23,7 +23,9 @@ with resellers as (
 
 orgs_enabled_wl as (
 
-    select organization_id::string as organization_id
+    select
+        organization_id::string as organization_id,
+        whitelabel_enabled_at
     from {{ ref('base_organization') }}
     where
         is_whitelabel_enabled = true
@@ -39,7 +41,9 @@ combined as (
             when resellers.organization_id is not null and wl.organization_id is not null then 'white-label reseller'
             when resellers.organization_id is not null then 'reseller only'
             when wl.organization_id is not null then 'white-label only'
-        end as client_category
+        end as client_category,
+        resellers.reseller_tagged_at,
+        wl.whitelabel_enabled_at
     from resellers
         full outer join orgs_enabled_wl as wl
             on resellers.organization_id = wl.organization_id
@@ -59,7 +63,8 @@ final as (
         org.industry,
         org.is_whitelabel_enabled,
         org.created_at as organization_created_at,
-        org.whitelabel_enabled_at
+        combined.whitelabel_enabled_at,
+        combined.reseller_tagged_at
 
     from combined
         inner join {{ ref('base_organization') }} as org

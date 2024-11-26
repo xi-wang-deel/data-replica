@@ -58,3 +58,7 @@ models:
       - name: whitelabel_enabled_at
         description: |
           {{ doc("deel_public_organization__whitelabel_enabled_at") }}
+      
+      - name: reseller_tagged_at
+        description: |
+          {{ doc("dim_whitelabel_resellers__reseller_tagged_at") }}
