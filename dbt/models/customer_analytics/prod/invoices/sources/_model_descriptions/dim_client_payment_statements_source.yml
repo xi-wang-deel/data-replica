@@ -120,3 +120,7 @@ models:
       - name: amount_usd
         description: |
           {{ doc("dim_refund_statements_source__amount_usd") }}
+
+      - name: deel_reference
+        description: |
+          {{ doc("dim_client_payment_statements_source__deeL_reference") }}

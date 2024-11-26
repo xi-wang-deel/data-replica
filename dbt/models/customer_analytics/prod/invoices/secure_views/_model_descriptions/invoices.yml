@@ -144,4 +144,20 @@ models:
 
       - name: amount_usd
         description: |
-          {{ doc("dim_refund_statements_source__amount_usd") }}
+          {{ doc("dim_work_invoices_source__amount_usd") }}
+
+      - name: num_refunds_issued
+        description: |
+          {{ doc("dim_work_invoices_source__num_refunds_issued") }}
+
+      - name: total_refunded_amount_usd
+        description: |
+          {{ doc("dim_work_invoices_source__total_refunded_amount_usd") }}
+
+      - name: first_refund_issued_date
+        description: |
+          {{ doc("dim_work_invoices_source__first_refund_issued_date") }}
+
+      - name: last_refund_issued_date
+        description: |
+          {{ doc("dim_work_invoices_source__last_refund_issued_date") }}

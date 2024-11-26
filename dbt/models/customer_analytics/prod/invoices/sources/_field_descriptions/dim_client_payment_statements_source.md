@@ -386,3 +386,7 @@ Whether or not the record is deleted via Fivetran
 {% docs dim_client_payment_statements_source___fivetran_synced %}
 Timestamp of when the record was synced via Fivetran
 {% enddocs %}
+
+{% docs dim_client_payment_statements_source__deeL_reference %}
+External invoice reference that is on the customer Payment Statement from Deel
+{% enddocs %}

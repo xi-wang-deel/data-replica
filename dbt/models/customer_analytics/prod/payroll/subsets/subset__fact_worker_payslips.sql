@@ -4,8 +4,8 @@
   config(
     materialized = 'dynamic_table',
     on_configuration_change = 'apply',
-    target_lag = '12 hours',
-    snowflake_warehouse = 'DEV',
+    target_lag = '2 hours',
+    snowflake_warehouse = 'TRANSFORMING_S',
     database = env_var('SNOWFLAKE_CUSTOMER_ANALYTICS_REPORTING_DB'),
     schema = 'ddd_payroll',
     tags = ['ddd', 'ddd_dynamic'],

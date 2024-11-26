@@ -78,6 +78,7 @@ final as (
         i.payment_currency,
         i.description,
         i.cancellation_reason,
+        i.ref as deel_reference,
 
         -- Numerics
         i.amount as amount_local,

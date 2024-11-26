@@ -10,6 +10,9 @@
 /dbt/data/ @letsdeel/analytics-engineer-data-team
 /dbt/macros/ @letsdeel/analytics-engineer-data-team
 
+# All Customer Analytics changes require Data Platform AE + Mikael's approval
+/dbt/models/customer_analytics/ @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel @mikael-alafriz-deel
+
 # All People Analytics dbt model and looker changes require Marlon or Elijah approval
 /dbt/models/people_analytics/ @elijah-evans-deel @marlon-moro-deel
 /looker/views/people_analytics/ @elijah-evans-deel @marlon-moro-deel

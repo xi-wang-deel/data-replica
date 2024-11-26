@@ -53,6 +53,11 @@ References public.teams.id
 subTotal + totalTax: sum of the hourly and service report amounts and corresponding line level taxes
 {% enddocs %}
 
+{% docs dim_work_invoices_source__amount_usd %}
+The sum of the line item amounts and corresponding line level taxes, converted to USD based on internal FX logic
+{% enddocs %}
+
+
 {% docs dim_work_invoices_source__cancellation_reason %}
 Reason for invoice cancellation
 {% enddocs %}
@@ -136,4 +141,20 @@ Timestamp of when the record was synced via ingestion
 
 {% docs dim_work_invoices_source__client_profile_id %}
 On a Work Invoice, this represents the Profile of the invoice recipient
+{% enddocs %}
+
+{% docs dim_work_invoices_source__num_refunds_issued %}
+Count of refunds issued for a particular invoice.
+{% enddocs %}
+
+{% docs dim_work_invoices_source__total_refunded_amount_usd %}
+Total amount refunded against an invoice, converted to USD based on internal Deel FX rates
+{% enddocs %}
+
+{% docs dim_work_invoices_source__first_refund_issued_date %}
+Date of the first refund issued against an invoice
+{% enddocs %}
+
+{% docs dim_work_invoices_source__last_refund_issued_date %}
+Date of the most recent refund issued against an invoice
 {% enddocs %}
