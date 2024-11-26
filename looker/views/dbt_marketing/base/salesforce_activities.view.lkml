@@ -106,6 +106,18 @@ view: salesforce_activities {
     - Maybe"
   }
 
+  dimension: meeting_type {
+    type: string
+    sql: ${TABLE}.meeting_type ;;
+    description: "Type of meeting, to filter out personal ones"
+  }
+
+  dimension: task_type_details {
+    type: string
+    sql: ${TABLE}.task_type_details ;;
+    description: "Details of the type of task, for Task activities only"
+  }
+
   dimension: call_duration_seconds {
     type: number
     sql: ${TABLE}.call_duration_seconds ;;
