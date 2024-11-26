@@ -508,6 +508,90 @@ dimension: has_product {
     group_label: "Equity Product"
   }
 
+# Connectivity Product Metrics
+
+  measure: count_distinct_organizations_w_active_deel_integration {
+    type: count_distinct
+    label: "# Organizations w/ Active Deel Integration"
+    filters: [count_active_deel_integrations: ">0"]
+    sql: ${organization_id} ;;
+    description: "Count of organizations with an active Deel-built integration in a given month"
+    group_label: "Connectivity Product"
+  }
+
+  measure: count_distinct_organizations_w_active_partner_integration {
+    type: count_distinct
+    label: "# Organizations w/ Active Partner Integration"
+    filters: [count_active_deel_integrations: ">0"]
+    sql: ${organization_id} ;;
+    description: "Count of organizations with an active Partner-built integration in a given month"
+    group_label: "Connectivity Product"
+  }
+
+  measure: count_distinct_organizations_w_active_api_usage {
+    type: count_distinct
+    label: "# Organizations w/ Active API Usage"
+    filters: [has_active_api_usage: "yes"]
+    sql: ${organization_id} ;;
+    description: "Count of organizations with an active Deel API usage in a given month"
+    group_label: "Connectivity Product"
+  }
+
+  measure: count_distinct_organizations_w_active_ai_usage {
+    type: count_distinct
+    label: "# Organizations w/ Active AI Usage"
+    filters: [has_active_ai_usage: "yes"]
+    sql: ${organization_id} ;;
+    description: "Count of organizations with an active Deel AI usage in a given month"
+    group_label: "Connectivity Product"
+  }
+
+  measure: sum_api_gmv_amount_usd {
+    group_label: "Connectivity Product"
+    label: "$ GMV by Deel API"
+    description: "The total transaction value processed by Deel API for an organization in a given month."
+    type: max
+    value_format_name: currency_value_format
+    sql: ${api_gmv_usd} ;;
+    drill_fields: [detail*, api_gmv_usd]
+  }
+
+  measure: count_total_active_deel_integrations {
+    group_label: "Connectivity Product"
+    label: "Active Deel Integrations"
+    description: "Count of active Deel-built integrations for an organization in a given month."
+    type: max
+    sql: ${count_active_deel_integrations} ;;
+    drill_fields: [detail*, count_total_active_deel_integrations]
+  }
+
+  measure: count_total_active_partner_integrations {
+    group_label: "Connectivity Product"
+    label: "Active Partner Integrations"
+    description: "Count of active Partner-built integrations for an organization in a given month."
+    type: max
+    sql: ${count_active_partner_integrations} ;;
+    drill_fields: [detail*, count_total_active_partner_integrations]
+  }
+
+  measure: count_total_api_requests {
+    group_label: "Connectivity Product"
+    label: "API Requests"
+    description: "Count of API requests for an organization in a given month."
+    type: max
+    sql: ${count_api_requests} ;;
+    drill_fields: [detail*, count_api_requests]
+  }
+
+  measure: count_webhook_subscriptions {
+    group_label: "Connectivity Product"
+    label: "Webhook Subscriptions"
+    description: "Count of webhook subscriptions for an organization in a given month."
+    type: max
+    sql: ${count_webhook_subs} ;;
+    drill_fields: [detail*, count_webhook_subs]
+  }
+
 # Non additive measures   ((product_selection._parameter_value == "'Business Unit'" or product_selection._parameter_value == "'Primary Product'")
 
   measure: opportunities_closed_won {

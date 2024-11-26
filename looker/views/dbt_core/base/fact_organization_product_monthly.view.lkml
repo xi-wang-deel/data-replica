@@ -748,6 +748,64 @@ view: fact_organization_product_monthly {
     group_label: "Equity info"
   }
 
+
+  dimension: has_active_api_usage {
+    hidden: yes
+    type: yesno
+    sql: ${TABLE}.has_active_api_usage ;;
+    description: "Flags if the organization has active usage of Deel API. This means the organization is directly or indirectly using API or webhook."
+    group_label: "Connectivity info"
+  }
+
+  dimension: has_active_ai_usage {
+    hidden: yes
+    type: yesno
+    sql: ${TABLE}.has_active_ai_usage ;;
+    description: "Flags if the organization has a client or worker user with a conversation with Deel AI in the last 30 days."
+    group_label: "Connectivity info"
+  }
+
+  dimension: count_active_deel_integrations {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.count_active_deel_integrations ;;
+    description: "The number of Deel integrations for the organization in a given month."
+    group_label: "Connectivity info"
+  }
+
+  dimension: count_active_partner_integrations {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.count_active_partner_integrations ;;
+    description: "The number of partner integrations for the organization in a given month."
+    group_label: "Connectivity info"
+  }
+
+  dimension: count_api_requests {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.count_api_requests ;;
+    description: "The total number of successful API requests made by the organization in a given month, including direct and indirect use."
+    group_label: "Connectivity info"
+  }
+
+  dimension: api_gmv_usd {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.api_gmv_usd ;;
+    description: "The total transaction value processed by Deel API in USD."
+    group_label: "Connectivity info"
+    value_format_name: currency_value_format
+  }
+
+  dimension: count_webhook_subs {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.count_webhook_subs ;;
+    description: "The total number of webhook subscriptions by the organization in a given month, including direct and indirect use."
+    group_label: "Connectivity info"
+  }
+
 #}
 
 ##################
