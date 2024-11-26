@@ -5,6 +5,8 @@ sources:
     database: RAW
     tables:
       - name: amendments
+      - name: signatures
+      - name: signature_requests
 
 
 

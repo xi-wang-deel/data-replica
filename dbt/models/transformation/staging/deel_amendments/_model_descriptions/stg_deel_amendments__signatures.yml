@@ -1,0 +1,59 @@
+version: 2
+
+models:
+  - name: stg_deel_amendments__signatures
+    config:
+      group: contractors
+    description: |
+
+      DEV Owner: Kiril Chasnakou (Framework Team)
+
+      This model is for storing all records from the raw.deel_public.signatures table, which stores signatures and signature placeholders for the requested entities
+
+    columns:
+      - name: signature_id
+        description: |
+          {{ doc("stg_deel_amendments__signatures__signature_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: signature_request_id
+        description: |
+          {{ doc("stg_deel_amendments__signatures__signature_request_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_amendments__signatures__profile_id") }}
+
+      - name: profile_type
+        description: |
+          {{ doc("stg_deel_amendments__signatures__profile_type") }}
+
+      - name: signature
+        description: |
+          {{ doc("stg_deel_amendments__signatures__signature") }}
+
+      - name: invited_email
+        description: |
+          {{ doc("stg_deel_amendments__signatures__invited_email") }}
+
+      - name: order
+        description: |
+          {{ doc("stg_deel_amendments__signatures__order") }}
+
+      - name: is_pending
+        description: |
+          {{ doc("stg_deel_amendments__signatures__is_pending") }}
+
+      - name: signed_at
+        description: |
+          {{ doc("stg_deel_amendments__signatures__signed_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_amendments__signatures__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_amendments__signatures__updated_at") }}

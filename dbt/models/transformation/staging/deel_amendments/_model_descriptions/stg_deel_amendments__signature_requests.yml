@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: stg_deel_amendments__signature_requests
+    config:
+      group: contractors
+    description: |
+
+      DEV Owner: Kiril Chasnakou (Framework Team)
+
+      This model is for storing all records from the raw.deel_public.signatures table, which stores signature requests
+
+    columns:
+      - name: signature_request_id
+        description: |
+          {{ doc("stg_deel_amendments__signature_requests__signature_request_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_amendments__signature_requests__status") }}
+
+      - name: signature_order
+        description: |
+          {{ doc("stg_deel_amendments__signature_requests__signature_order") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_amendments__signature_requests__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_amendments__signature_requests__updated_at") }}
