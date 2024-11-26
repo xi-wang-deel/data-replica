@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: dim_hris_data_change_policy_countries
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This table returns the countries for which HRIS Data change policies are enabled/disabled.
+
+    columns:
+      - name: data_change_policy_field_country_id
+        description: |
+          '{{ doc("int_deel_hr__data_change_policy_field_country_id") }}'
+
+      - name: data_change_policy_field_id
+        description: |
+          '{{ doc("int_deel_hr__data_change_policy_field_id") }}'
+
+      - name: country_status
+        description: |
+          '{{ doc("int_deel_hr__country_status") }}'
+
+      - name: country_code
+        description: |
+          '{{ doc("int_deel_hr__country_code") }}'
