@@ -1,0 +1,144 @@
+-- int_client_balance_transactions_reconciliation
+
+{{
+  config(
+    materialized = 'table',
+    schema = 'fintech',
+    tags = ['hourly']
+  )
+}}
+
+with int_client_balance_transactions as (
+    select *
+    from {{ ref('int_client_balance_transactions') }}
+    where
+        cancelled_at is null
+),
+
+stg_deel_client_payments__payments_transaction_allocations as (
+    select *
+    from {{ ref('stg_deel_client_payments__payments_transaction_allocations') }}
+    where
+        resource_type = 'CLIENT_BALANCE'
+),
+
+int_fintech_parent_invoices as (
+    select *
+    from {{ ref('int_fintech_parent_invoices') }}
+    where
+        unique_invoice_filter = true
+),
+
+int_treasury_transactions as (
+    select *
+    from {{ ref('int_treasury_transactions') }}
+),
+
+int_treasury_reconciliations as (
+    select *
+    from {{ ref('int_treasury_reconciliations') }}
+    where
+        deel_platform_type = 'Withdrawal'
+),
+
+int_fintech_refund_payin as (
+    select *
+    from {{ ref('int_fintech_refund_payin') }}
+),
+
+client_balance_transactions_joined as ( /*join int_client_balance_transactions with all models*/
+    select
+        cb.client_balance_transaction_id,
+        cb.organization_id,
+        cb.item_id,
+        cb.client_balance_transaction_oid,
+        cb.idempotency_key,
+        cb.currency,
+        cb.type,
+        cb.amount,
+        cb.amount_usd,
+        cb.available_at,
+        cb.created_at,
+        ftt.financial_transaction_id,
+
+        case
+            when cb.type = 'BALANCE_TRANSFER' then 'payments_transaction_allocations'
+            when cb.type in ('OVERPAYMENT', 'PAYMENT') then 'fintech__margin_payin'
+            when cb.type in ('WITHDRAWAL') then 'tms_withdrawls'
+            when cb.type in ('REFUND', 'DEPOSIT_REFUND', 'MANUAL_ADJUSTMENT') then 'fintech_margin_refund_payin'
+        end as join_type,
+
+        case
+        /* only calculate the amount_diff for TMS. the other models already have a formula to calculate the amount diff */
+            when join_type in ('payments_transaction_allocations', 'fintech__margin_payin', 'fintech_margin_refund_payin') then 0
+            when join_type = 'tms_withdrawls' then abs(cb.amount) - ftt.amount
+        end as amount_diff_lc,
+        abs(amount_diff_lc) < 1 as is_amount_consistent_lc,
+
+        pa.payments_transaction_id is not null as is_payments_transaction_allocations,
+        fi.invoice_id is not null as is_payin,
+        ftr.deel_platform_id is not null as is_tms_withdrawal,
+        fmr.invoice_id is not null as is_refund_invoice,
+
+        is_payments_transaction_allocations or is_payin or is_tms_withdrawal or is_refund_invoice as is_paired
+
+    from int_client_balance_transactions as cb
+        left join stg_deel_client_payments__payments_transaction_allocations as pa
+            on
+                cb.item_id = pa.payments_transaction_id
+                and cb.type = 'BALANCE_TRANSFER'
+
+        left join int_fintech_parent_invoices as fi
+            on
+                cb.item_id = fi.invoice_id
+                and cb.type in ('OVERPAYMENT', 'PAYMENT')
+
+        left join int_treasury_reconciliations as ftr
+            on
+                cb.item_id = ftr.deel_platform_id
+                and cb.type in ('WITHDRAWAL')
+
+        left join int_treasury_transactions as ftt
+            on ftr.reconciliation_id = ftt.reconciliation_id
+
+        left join int_fintech_refund_payin as fmr
+            on
+                cb.item_id = fmr.invoice_id
+                and cb.type in ('REFUND', 'DEPOSIT_REFUND', 'MANUAL_ADJUSTMENT')
+),
+
+final as (
+    select
+        -- IDs
+        {{ dbt_utils.generate_surrogate_key(['client_balance_transaction_id' , 'financial_transaction_id']) }}
+            as unique_key,
+        client_balance_transaction_id,
+        organization_id,
+        item_id,
+        client_balance_transaction_oid,
+        idempotency_key,
+        financial_transaction_id,
+        -- Strings
+        currency,
+        type,
+        join_type,
+
+        -- Numerics
+        amount,
+        amount_usd,
+        amount_diff_lc,
+
+        -- Booleans
+        is_paired,
+        is_amount_consistent_lc,
+        -- Dates
+
+        -- Timestamps
+        available_at,
+        created_at
+        -- Semi-structured data
+    from client_balance_transactions_joined
+)
+
+select *
+from final

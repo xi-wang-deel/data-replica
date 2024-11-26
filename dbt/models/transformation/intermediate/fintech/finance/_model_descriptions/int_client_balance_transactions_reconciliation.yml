@@ -1,0 +1,82 @@
+version: 2
+
+models:
+  - name: int_client_balance_transactions_reconciliation
+    config:
+      group: finance
+    description: |
+
+      This data model explains each ‘client balance transaction’ using other models (payments_transaction_allocations, fintech_margin_payin, tms, refunds) 
+      to ensure data consistency (verifying the bridge and matching amounts)
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_contract_deposits__contract_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: client_balance_transaction_id
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__client_balance_transaction_id") }}
+
+      - name: client_balance_transaction_oid
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__client_balance_transaction_oid") }}
+
+      - name: financial_transaction_id
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__financial_transaction_id") }}
+
+      - name: item_id
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__item_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__organization_id") }}
+
+      - name: amount
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__amount") }}
+
+      - name: amount_diff_lc
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__amount_diff_lc") }}
+
+      - name: amount_usd
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__amount_usd") }}
+
+      - name: currency
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__currency") }}
+
+      - name: idempotency_key
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__idempotency_key") }}
+
+      - name: is_amount_consistent_lc
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__is_amount_consistent_lc") }}
+
+      - name: is_paired
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__is_paired") }}
+
+      - name: join_type
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__join_type") }}
+
+      - name: type
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__type") }}
+
+      - name: available_at
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__available_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__created_at") }}
