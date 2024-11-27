@@ -113,7 +113,7 @@ JM,JAM,Jamaica,Jamaica,388,,,AMS,LATAM NON-BRAZIL,TRUE,Jamaican Dollar,JMD,388,H
 JP,JPN,Japan,Japan,392,,,APAC,NASIA,TRUE,Yen,JPY,392,Low,T2,japan,FALSE,APAC,Eastern Asia,T2
 JE,JEY,Jersey,Jersey,832,,,EMEA,UKI,TRUE,,,,Low,T3,jersey,FALSE,not_defined,not_defined,not_defined
 JO,JOR,Jordan,Jordan,400,Hashemite Kingdom of Jordan,,EMEA,MENA,TRUE,Jordanian Dinar,JOD,400,Low,T5,jordan,FALSE,GCC+,Western Asia,T4
-KZ,KAZ,Kazakhstan,Kazakhstan,398,Republic of Kazakhstan,,EMEA,ROEMEA,TRUE,Tenge,KZT,398,Medium,T3,kazakhstan,FALSE,APAC,Central Asia,T4
+KZ,KAZ,Kazakhstan,Kazakhstan,398,Republic of Kazakhstan,,EMEA,ROEMEA,TRUE,Tenge,KZT,398,Medium,T3,kazakhstan,FALSE,EME,not_defined,T4
 KE,KEN,Kenya,Kenya,404,Republic of Kenya,,EMEA,ROEMEA,TRUE,Kenyan Shilling,KES,404,Medium,T4,kenya,FALSE,Africa,Eastern Africa,T3
 KI,KIR,Kiribati,Kiribati,296,Republic of Kiribati,,APAC,ANZ,TRUE,Australian Dollar,AUD,36,Low,T2,kiribati,FALSE,APAC,Micronesia,X - None
 KP,PRK,"Korea, Democratic People's Republic of","Korea, Democratic People's Republic of",408,Democratic People's Republic of Korea,,APAC,NASIA,FALSE,North Korean Won,KPW,408,Extreme,T2,,FALSE,not_defined,not_defined,not_defined
@@ -237,7 +237,7 @@ GB,GBR,United Kingdom,United Kingdom,826,United Kingdom of Great Britain and Nor
 US,USA,United States,The United States of America,840,United States of America,,AMS,NAM,TRUE,US Dollar,USD,840,Low,T1,united_states,FALSE,USA,Northern America,T1
 UM,UMI,United States Minor Outlying Islands,United States Minor Outlying Islands,581,,,AMS,NAM,FALSE,US Dollar,USD,840,Low,T3,,FALSE,not_defined,not_defined,not_defined
 UY,URY,Uruguay,Uruguay,858,Eastern Republic of Uruguay,,AMS,LATAM NON-BRAZIL,TRUE,Peso Uruguayo,UYU,858,Low,T2,uruguay,FALSE,AMERICAS,South America,T4
-UZ,UZB,Uzbekistan,Uzbekistan,860,Republic of Uzbekistan,,EMEA,CEE & BALTICS,FALSE,Uzbekistan Sum,UZS,860,High,T3,uzbekistan,FALSE,APAC,Central Asia,T4
+UZ,UZB,Uzbekistan,Uzbekistan,860,Republic of Uzbekistan,,EMEA,CEE & BALTICS,FALSE,Uzbekistan Sum,UZS,860,High,T3,uzbekistan,FALSE,EME,not_defined,T4
 VU,VUT,Vanuatu,Vanuatu,548,Republic of Vanuatu,,APAC,ANZ,FALSE,Vatu,VUV,548,Extreme,T2,,FALSE,not_defined,not_defined,not_defined
 VE,VEN,"Venezuela, Bolivarian Republic of",Venezuela,862,Bolivarian Republic of Venezuela,Venezuela,AMS,LATAM NON-BRAZIL,FALSE,Bolivar,VEB,862,Extreme,T2,venezuela,FALSE,not_defined,not_defined,not_defined
 VN,VNM,Viet Nam,Vietnam,704,Socialist Republic of Viet Nam,Vietnam,APAC,ASEAN,TRUE,Dong,VND,704,Medium,T2,viet_nam,FALSE,APAC,South-eastern Asia,T2
