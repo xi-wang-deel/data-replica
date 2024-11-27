@@ -38,6 +38,8 @@ include: "../views/dbt_payments/fact_payment_transactions.view.lkml"
 include: "../views/dbt_payments/payment_classifier_automation_rate.view.lkml"
 include: "../views/dbt_payments/withdrawal_notifications.view.lkml"
 
+include: "../views/dbt_sales/customer_success_manager.view.lkml"
+
 
 
 ################
@@ -379,5 +381,11 @@ explore: fact_credit_control {
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_invoices.team_id} = ${team.team_id} ;;
+  }
+  join: customer_success_manager {
+    from: customer_success_manager
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_organization.csm_id} = ${customer_success_manager.user_id} ;;
   }
 }
