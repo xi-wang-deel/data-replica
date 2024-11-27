@@ -206,11 +206,13 @@ jobs:
   
       - name: dbt clean
         run: |
+          uv pip install --no-build-isolation pyopenssl --upgrade
           uv pip install --no-build-isolation -r orchestration/dbt_cd/clean_dbt_test/requirements.txt
           python3 orchestration/dbt_cd/clean_dbt_test/drop_dbs.py
 
       - name: send airflow infra changes alert
         run: |
+          uv pip install --no-build-isolation pyopenssl --upgrade
           uv pip install --no-build-isolation -r orchestration/airflow/requirements.txt
           python3 orchestration/airflow/alert_airflow_infra_changes.py
 
@@ -218,5 +220,6 @@ jobs:
         id: notify-slack
         if: ${{ failure() }}
         run: |
+          uv pip install --no-build-isolation pyopenssl --upgrade
           uv pip install --no-build-isolation -r orchestration/workflow_failure/requirements.txt
           python3 orchestration/workflow_failure/workflow_failure.py

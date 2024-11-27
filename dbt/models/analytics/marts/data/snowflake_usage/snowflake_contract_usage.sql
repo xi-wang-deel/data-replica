@@ -1,4 +1,4 @@
--- snowflake_contract_usage
+-- snowflake_contract_usage.sql
 
 {{ config(
     materialized = 'table',
