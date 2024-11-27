@@ -313,3 +313,8 @@ models:
       - name: is_whitelabel_enabled
         description: |
           {{ doc("deel_public_organization__is_whitelabel_enabled") }}
+          
+      - name: is_deel_it_enabled
+        description: |
+          {{ doc("base_organization__is_deel_it_enabled") }}
+          
