@@ -21,12 +21,12 @@ with client_for_contractor_pay_ins as (
         dorg.company_size_segment,
         dorg.cs_customer_tier
     from
-        {{ ref('fact_transactions') }} as tr
+        {{ ref('int_transactions') }} as tr
         left join {{ ref('int_contracts') }} as cont
             on tr.contract_id = cont.contract_id
-        left join {{ ref('dim_profile') }} as profco
+        left join {{ ref('int_profile') }} as profco
             on tr.profile_id = profco.profile_id
-        left join {{ ref('dim_organization') }} as dorg
+        left join {{ ref('base_organization') }} as dorg
             on cont.organization_id = dorg.organization_id
     where
         tr.transaction_type = 'pay_in'
@@ -35,14 +35,22 @@ with client_for_contractor_pay_ins as (
         and cont.client_domain not in ('deel', 'letsdeel')
 ),
 
+one_off_invoice as (
+    select
+        invoice_id,
+        due,
+        type
+    from {{ ref('stg_deel_public__off_cycles') }}
+),
+
 client_for_contractor_pay_ins_last_month as (
     select
         pins.*,
-        coalesce(finv.admin_invoice_cycle_type = 'one_off', false) as is_one_off
+        finv.type = 'NORMAL' as is_one_off
     from
         client_for_contractor_pay_ins as pins
-        left join {{ ref('base_invoices') }} as finv
-            on pins.transaction_id = finv.transaction_id
+        left join one_off_invoice as finv
+            on pins.invoice_id = finv.invoice_id
     where
         pins.created_at >= dateadd(day, -30, current_timestamp())
 ),

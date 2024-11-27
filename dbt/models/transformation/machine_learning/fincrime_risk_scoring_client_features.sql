@@ -15,7 +15,7 @@ with cdd1_screenings as (
             else 0
         end as score_cdd1_status
     from
-        {{ ref('fact_cdd1_screenings') }}
+        {{ ref('stg_deel_public__cdd1_screenings') }}
     qualify row_number() over (partition by profile_id order by created_at desc) = 1
 ),
 
@@ -28,7 +28,7 @@ cdd2_screenings as (
             else 0
         end as score_cdd2_status
     from
-        {{ ref('fact_cdd2_screenings') }}
+        {{ ref('stg_deel_public__cdd2_screenings') }}
     qualify row_number() over (partition by profile_id order by created_at desc) = 1
 ),
 
@@ -41,7 +41,7 @@ profile_info as (
             else 0
         end as score_first_invoice_review
     from
-        {{ ref('dim_profile') }}
+        {{ ref('int_profile') }}
     where
         profile_type = 'client'
 ),
@@ -81,7 +81,7 @@ payment_methods as (
             else 0
         end) as score_payment_methods_risk
     from
-        {{ ref('fact_payment_methods') }}
+        {{ ref('stg_deel_public__payment_methods') }}
     where
         profile_id is not null and is_active = true
     group by
@@ -90,7 +90,7 @@ payment_methods as (
 
 invoice_info as (
     select
-        i.client_profile_id as profile_id,
+        i.profile_id,
         -- Periodic automation rule
         min(case when i.automation_rule_id is not null and i.issued_at > dateadd(month, -1, current_date()) then -0.33 else 0 end)
             as has_automation_rule_last_month,
@@ -116,12 +116,12 @@ invoice_info as (
         sum(case when oc.invoice_id is not null and i.amount_usd > 7000 then 1 else 0 end) as number_of_large_offcycles,
         min(case when i.status = 'paid' then i.issued_at end) as first_successfull_payment
     from
-        {{ ref('base_invoices') }} as i
+        {{ ref('int_payment_statements') }} as i
         left join
             {{ ref('stg_deel_public__off_cycles') }} as oc
             on i.invoice_id = oc.invoice_id
     group by
-        i.client_profile_id
+        i.profile_id
 ),
 
 monthly_invoice_info as (
