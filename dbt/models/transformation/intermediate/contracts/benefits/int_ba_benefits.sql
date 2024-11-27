@@ -307,10 +307,10 @@ final as (
         ) as is_ben_admin,
 
         case
-            when date_part(day, contracts.actual_start_date) = 1 then contracts.actual_start_date::date
-            else date_trunc(month, dateadd(month, 1, contracts.actual_start_date))::date
+            when date_part(day, start_at) = 1 then start_at::date
+            else date_trunc(month, dateadd(month, 1, start_at))::date
         end as eligibility_start_date,
-        last_day(contracts.contract_end_date, month)::date as eligibility_end_date
+        last_day(least_ignore_nulls(ba_contract_benefits.offering_ended_at, contracts.contract_end_date), month)::date as eligibility_end_date
 
     from ba_contract_benefits
         left join ba_benefit_providers as client_selected_provider
