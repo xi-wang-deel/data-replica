@@ -68,6 +68,10 @@ models:
         description: |
           {{ doc("rpt_payroll_forecast__base_salary_fact") }}
 
+      - name: base_salary_predict_with_g2n
+        description: |
+          {{ doc("rpt_payroll_forecast__base_salary_predict_with_g2n") }}
+
       - name: gross_pay_predict
         description: |
           {{ doc("rpt_payroll_forecast__gross_pay_predict") }}
@@ -76,6 +80,10 @@ models:
         description: |
           {{ doc("rpt_payroll_forecast__gross_pay_fact") }}
 
+      - name: gross_pay_predict_with_g2n
+        description: |
+          {{ doc("rpt_payroll_forecast__gross_pay_predict_with_g2n") }}
+
       - name: net_pay_predict
         description: |
           {{ doc("rpt_payroll_forecast__net_pay_predict") }}
@@ -83,6 +91,10 @@ models:
       - name: net_pay_fact
         description: |
           {{ doc("rpt_payroll_forecast__net_pay_fact") }}
+
+      - name: net_pay_predict_with_g2n
+        description: |
+          {{ doc("rpt_payroll_forecast__net_pay_predict_with_g2n") }}
 
       - name: salary_expected_pay_date
         description: |
@@ -99,6 +111,10 @@ models:
       - name: liabilities_fact
         description: |
           {{ doc("rpt_payroll_forecast__liabilities_fact") }}
+
+      - name: liabilities_predict_with_g2n
+        description: |
+          {{ doc("rpt_payroll_forecast__liabilities_predict_with_g2n") }}
           
           
 

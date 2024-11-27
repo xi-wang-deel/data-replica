@@ -57,6 +57,10 @@ Predict value for the base salary (contract salary)
 Fact value for the base salary (contract salary). The amount that we calculate for the contract in G2N. 
 {% enddocs %}
 
+{% docs rpt_payroll_forecast__base_salary_predict_with_g2n %}
+Predict value for the base salary (contract salary). When data with g2n for the cycle available and approved, it's g2n value.
+{% enddocs %}
+
 {% docs rpt_payroll_forecast__gross_pay_predict %}
 Predict value for the gross pay (including gross base salary, gross bonuses and other payments)
 {% enddocs %}
@@ -65,12 +69,20 @@ Predict value for the gross pay (including gross base salary, gross bonuses and 
 Fact value for the gross pay (including gross base salary, gross bonuses and other payments)
 {% enddocs %}
 
+{% docs rpt_payroll_forecast__gross_pay_predict_with_g2n %}
+Predict value for the gross pay (including gross base salary, gross bonuses and other payments). When data with g2n for the cycle available and approved, it's g2n value.
+{% enddocs %}
+
 {% docs rpt_payroll_forecast__net_pay_predict %}
 Predict value for the net pay (including net base salary, net bonuses and other payments)
 {% enddocs %}
 
 {% docs rpt_payroll_forecast__net_pay_fact %}
 Fact value for the net pay (including net base salary, net bonuses and other payments)
+{% enddocs %}
+
+{% docs rpt_payroll_forecast__net_pay_predict_with_g2n %}
+Predict value for the net pay (including net base salary, net bonuses and other payments). When data with g2n for the cycle available and approved, it's g2n value.
 {% enddocs %}
 
 {% docs rpt_payroll_forecast__salary_expected_pay_date %}
@@ -87,4 +99,8 @@ Predicted value for liabilities
 
 {% docs rpt_payroll_forecast__liabilities_fact %}
 Fact value for liabilities
+{% enddocs %}
+
+{% docs rpt_payroll_forecast__liabilities_predict_with_g2n %}
+Predicted value for liabilities. When data with g2n for the cycle available and approved, it's g2n value.
 {% enddocs %}

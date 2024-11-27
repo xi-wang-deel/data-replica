@@ -154,6 +154,7 @@ payroll_processing as (
         pc.expected_pay_date,
         pp.cycle_start_date,
         pp.cycle_end_date,
+        pc.cycle_state,
         pp.payroll_event_id,
         pp.payroll_legal_entity_country_code as country,
         coalesce(pp.base_salary, i.base_salary) as base_salary,
@@ -166,7 +167,11 @@ payroll_processing as (
         left join g2n_report_items as i
             on pp.contract_oid = i.contract_oid and pp.payroll_event_id = i.payroll_event_external_id
     where
-        pp.contract_type_main in ('gp', 'eor')
+        (
+            (pp.contract_type_main = 'gp' and pc.last_payroll_approved_at is not null)
+            or
+            (pp.contract_type_main = 'eor')
+        )
         and pp.payroll_event_type = 'REGULAR'
 ),
 
@@ -226,12 +231,19 @@ final_predict as (
         pp.payroll_event_id,
         f.cl_annual_salary / 12 / f.days_in_month as base_salary_predict,
         pp.base_salary / datediff('d', pp.cycle_start_date, pp.cycle_end_date) as base_salary_fact,
+        case when pp.cycle_state = 'CLOSED' or pp.cycle_state is null then base_salary_fact else coalesce(base_salary_fact, base_salary_predict) end
+            as base_salary_predict_with_g2n,
         base_salary_predict + (coalesce(bonuses_per_contract.median_bonus, 0) / f.days_in_month) as gross_pay_predict,
         pp.gross_pay / datediff('d', pp.cycle_start_date, pp.cycle_end_date) as gross_pay_fact,
+        case when pp.cycle_state = 'CLOSED' or pp.cycle_state is null then gross_pay_fact else coalesce(gross_pay_fact, gross_pay_predict) end
+            as gross_pay_predict_with_g2n,
         gross_pay_predict * (1 - coalesce(contract_tax_rate.median_tax_rate_per_contract, country_tax_rate.median_tax_rate)) as net_pay_predict,
         pp.net_pay / datediff('d', pp.cycle_start_date, pp.cycle_end_date) as net_pay_fact,
+        case when pp.cycle_state = 'CLOSED' or pp.cycle_state is null then net_pay_fact else coalesce(net_pay_fact, net_pay_predict) end
+            as net_pay_predict_with_g2n,
         gross_pay_predict - net_pay_predict as liabilities_predict,
-        gross_pay_fact - net_pay_fact as liabilities_fact
+        gross_pay_fact - net_pay_fact as liabilities_fact,
+        gross_pay_predict_with_g2n - net_pay_predict_with_g2n as liabilities_predict_with_g2n
     from contracts_final as f
         left join payroll_processing as pp
             on
@@ -263,12 +275,16 @@ select
     fp.contract_type_main,
     sum(fp.base_salary_predict) as base_salary_predict,
     sum(fp.base_salary_fact) as base_salary_fact,
+    sum(fp.base_salary_predict_with_g2n) as base_salary_predict_with_g2n,
     sum(fp.gross_pay_predict) as gross_pay_predict,
     sum(fp.gross_pay_fact) as gross_pay_fact,
+    sum(fp.gross_pay_predict_with_g2n) as gross_pay_predict_with_g2n,
     sum(fp.net_pay_predict) as net_pay_predict,
     sum(fp.net_pay_fact) as net_pay_fact,
+    sum(fp.net_pay_predict_with_g2n) as net_pay_predict_with_g2n,
     sum(fp.liabilities_predict) as liabilities_predict,
-    sum(fp.liabilities_fact) as liabilities_fact
+    sum(fp.liabilities_fact) as liabilities_fact,
+    sum(fp.liabilities_predict_with_g2n) as liabilities_predict_with_g2n
 from final_predict as fp
     left join {{ ref('int_contracts') }} as c
         on fp.contract_id = c.contract_id
