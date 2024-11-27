@@ -49,6 +49,7 @@ child_invoices as (
 payment_statements as (
     select
         invoice_id,
+        team_id,
         organization_id
     from {{ ref('stg_deel_public__invoice') }}
     where
@@ -74,7 +75,7 @@ final as (
         i.transaction_id,
         i.contractor_tx_id,
         coalesce(i.organization_id, ps.organization_id, t1.organization_id) as organization_id,
-        i.team_id,
+        coalesce(i.team_id, ps.team_id) as team_id,
         i.eor_team_id,
         i.payment_method_id,
         i.organization_payment_terms_id,
