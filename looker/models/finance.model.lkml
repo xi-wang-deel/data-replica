@@ -77,14 +77,16 @@ explore: deposit_liabilities {
     view_label: "4. Refunds - Parent Fact Transactions"
     relationship: many_to_one
     type: left_outer
-    sql_on: ${parent_fact_transactions.item_id}::text = ${deposit_liabilities.parent_invoice_id}::text ;;
+    sql_on: ${deposit_liabilities.transaction_type} = 'refund'
+              and ${parent_fact_transactions.item_id}::text = ${deposit_liabilities.parent_invoice_id}::text ;;
   }
   join: child_fact_transactions {
     from:  fact_transactions
     view_label: "5. Refunds - Child Fact Transactions"
     relationship: many_to_one
     type: left_outer
-    sql_on: ${child_fact_transactions.invoice_id} = ${deposit_liabilities.invoice_id} ;;
+    sql_on: ${deposit_liabilities.transaction_type} = 'refund'
+            and ${child_fact_transactions.invoice_id} = ${deposit_liabilities.invoice_id} ;;
   }
   join: withdrawals {
     from:  withdrawals
