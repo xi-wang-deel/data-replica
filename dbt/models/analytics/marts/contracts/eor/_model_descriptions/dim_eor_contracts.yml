@@ -3254,3 +3254,10 @@ models:
         description: |
           {{ doc("dim_eor_contracts__ea_template_id") }}
 
+      - name: first_offboarding_calculator_usage_at
+        description: |
+          {{ doc("int_eor_contracts__first_offboarding_calculator_usage_at") }} 
+
+      - name: is_offboarding_calculator_used_before_termination
+        description: |
+          {{ doc("int_eor_contracts__is_offboarding_calculator_used_before_termination") }} 

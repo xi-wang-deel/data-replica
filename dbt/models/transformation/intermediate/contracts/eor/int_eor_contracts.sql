@@ -343,6 +343,17 @@ monthly_allowances as (
 
 ),
 
+cost_calculator_usage as (
+
+    select
+        contract_oid,
+        min(event_at) as first_offboarding_calculator_usage_at
+    from {{ ref('int_amplitude_events') }}
+    where event_type = 'Offboarding Calculator - Calculate Cost'
+    group by 1
+
+),
+
 -- For this CTE, order columns by source or business area.
 final as (
     select
@@ -814,7 +825,13 @@ final as (
         -- Identify Duplicate Contracts
         coalesce(dupes.is_duplicate, false) as is_duplicate,
         coalesce(dupes.is_or_has_duplicates, false) as is_or_has_duplicates,
-        dupes.duplicate_original_eor_contract_id
+        dupes.duplicate_original_eor_contract_id,
+
+        -- Cost Calculator Usage
+        ccu.first_offboarding_calculator_usage_at,
+        -- Null if contract has no termination
+        coalesce(ccu.first_offboarding_calculator_usage_at, '2100-01-01')
+        < c.termination_created_at as is_offboarding_calculator_used_before_termination
 
     from
         -- Primary Joins
@@ -901,6 +918,8 @@ final as (
                 and trim(es.scope) = scopes.content
         left join monthly_allowances as ma
             on es.eor_sow_id = ma.eor_sow_id
+        left join cost_calculator_usage as ccu
+            on c.contract_oid = ccu.contract_oid
         left join {{ ref('int_fake_contract_flags') }} as fake
             on ec.contract_id = fake.contract_id
         left join {{ ref('stg_deel_public__draft_quotes') }} as dq
@@ -1119,6 +1138,7 @@ select
     is_termination_executed,
     is_duplicate,
     is_or_has_duplicates,
+    is_offboarding_calculator_used_before_termination,
 
     -- Dates
     contract_effective_date,
@@ -1179,7 +1199,7 @@ select
     migrated_to_gp_at,
     amended_start_timezone,
     resubmitted_at,
-
+    first_offboarding_calculator_usage_at,
 
     -- Semi Structured Data
     ending_additional_info
