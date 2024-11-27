@@ -418,3 +418,7 @@ Shows if EOR notifications are allowed, logic is: TRUE = Payout always allowed /
 Creation timestamp of the first invoice which is neither `cancelled` nor `skipped`. Used to determine if the 
 organization ever had an economic activity
 {% enddocs %}
+
+{% docs base_organization__is_deel_it_enabled %}
+TRUE if organization has deel_it enabled or organization is hofy customer 
+{% enddocs %}

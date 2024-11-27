@@ -1033,3 +1033,8 @@ models:
       - name: first_real_invoice_created_at
         description: |
           {{ doc("base_organization__first_real_invoice_created_at") }}
+
+      - name: is_deel_it_enabled
+        description: |
+          {{ doc("base_organization__is_deel_it_enabled") }}          
+

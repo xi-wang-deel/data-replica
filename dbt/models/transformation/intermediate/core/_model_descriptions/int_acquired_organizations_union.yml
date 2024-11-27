@@ -232,3 +232,7 @@ models:
         description: |
           {{ doc("deel_public_organization__is_skip_sensitive_severance_deposit_enabled") }}
 
+      - name: is_deel_it_enabled
+        description: |
+          {{ doc("base_organization__is_deel_it_enabled") }}
+
