@@ -25,7 +25,13 @@ with deel_profiles as (
         left join {{ ref('stg_roots_engage_org__company_department') }} as cd
             on p.department_id = cd.engage_org_department_id
     where p.company_id = '9c944a1b-d86c-4b8f-921a-ee0ebe5525ff' --and p.is_authorized = true
-    qualify row_number() over (partition by p.external_id order by p.created_at desc) = 1
+        and u.email like '%@deel.com'
+    qualify row_number() over (partition by u.email order by p.created_at desc) = 1
+),
+
+active_slack_users as (
+    select *
+    from {{ ref('stg_slack_deel__users') }}
 ),
 
 final as (
@@ -41,14 +47,14 @@ final as (
         f2.name as manager_name,
         f2.job_title as manager_job_title,
         f2.department as manager_department,
-        'direct_manager' as work_relationship
+        'direct_manager' as work_relationship,
+        u.is_deactivated as is_slack_user_deactivated
     from
         deel_profiles as f
         left join deel_profiles as f2
             on f.reports_to_id = f2.engage_org_profile_id
-    where
-        f.reports_to_id is not null
-        and f.deel_work_email is not null
+        left join active_slack_users as u
+            on f.slack_user_id = u.slack_user_id
 )
 
 select *

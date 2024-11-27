@@ -11,6 +11,7 @@
 with org_chart_today as (
     select *
     from {{ ref('int_deel_hr_deel_org_chart') }}
+    where is_slack_user_deactivated = false
 ),
 
 salesforce_users_today as (

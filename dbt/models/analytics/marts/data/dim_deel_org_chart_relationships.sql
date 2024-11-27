@@ -21,6 +21,7 @@ with final as (
         manager_department,
         work_relationship
     from {{ ref('int_deel_hr_deel_org_chart') }}
+    where is_slack_user_deactivated = false
     --where deel_work_email is not null
 )
 
