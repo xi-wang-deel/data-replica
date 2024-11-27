@@ -34,3 +34,7 @@ select  *
     -- and was_rejected_by_deel = false
     and payroll_legal_entity_country_code = 'NL'
     and date_trunc(day, rejected_at) between current_date() - INTERVAL '2 DAY' and  current_date()
+/* Join with stg_deel_public__profile is duplicating rows for some cases
+    because N profiles could have one user ID
+*/
+qualify row_number() over (partition by PAYROLL_EVENT_ID, version order by job_title asc) = 1
