@@ -43,3 +43,7 @@ The id of the contract created
 {% docs deel_public_contract_action_events__team_id %}
 The id of the team of the organization
 {% enddocs %}
+
+{% docs deel_public_contract_action_events__new_team_id %}
+The id of the team that is moved into. The new team.
+{% enddocs %}

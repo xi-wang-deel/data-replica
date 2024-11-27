@@ -4,7 +4,8 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'payments',
-    tags = ['mischarging_alerts']
+    tags = ['mischarging_alerts'],
+    enabled = false
 ) }}
 
 
