@@ -15,10 +15,16 @@ with wallet_transactions as (
         w.wallet_transaction_id,
         t.profile_id,
         t.contract_id,
-        t.transaction_type,
+        case
+            when w.transaction_type = 'BALANCE_MIGRATION' then 'balance_migration'
+            else t.transaction_type
+        end as transaction_type,
         t.currency,
         w.status,
-        t.amount,
+        case
+            when w.transaction_type = 'BALANCE_MIGRATION' then abs(t.amount)
+            else t.amount
+        end as amount,
         t.created_at,
         t.updated_at
     from {{ ref('stg_deel_public__transactions') }} as t
