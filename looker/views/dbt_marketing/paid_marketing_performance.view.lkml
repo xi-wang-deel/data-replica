@@ -208,6 +208,80 @@ view: paid_marketing_performance {
         end ;;
   }
 
+  ##L3 OKR Custom Groupings
+
+  dimension: paid_ads_okr_channel_grouping {
+    group_label: "Paid Ads OKRs: Groupings"
+    label: "Paid Ads OKR: Channel Grouping"
+    type: string
+    sql: case
+          --Acquisition
+          when ${utm_source} = 'google' and ${marketing_campaigns.campaign_group} = 'acq' and ${utm_medium} = 'paid-search' then 'Acq - Google Search'
+          when ${utm_source} in ('google','youtube') and ${marketing_campaigns.campaign_group} = 'acq' and ${utm_medium} in ('paid-video','display') then 'Acq - Google/YT Display'
+          when ${utm_source} = 'bing' and ${marketing_campaigns.campaign_group} = 'acq' then 'Acq - Bing'
+          when ${utm_source} = 'facebook' and ${marketing_campaigns.campaign_group} in ('acq','q3') then 'Acq - Meta'
+          when ${utm_source} = 'tiktok' and ${marketing_campaigns.campaign_group} = 'tt' then 'Acq - Test Paid-Search'
+          when ${utm_medium} = 'ctv' and ${marketing_campaigns.campaign_group} = 'acq' then 'Acq - CTV'
+          when ${utm_source} = 'linkedin' and ${marketing_campaigns.campaign_group} in ('acq', 'prosp', 'sc', 'conversations', 'li-lgf', 'conversation','retargeting') then 'Acq - LinkedIn'
+          when ${utm_medium} in ('paid-listicle','paid-lead-buy','paid-company-listing') then 'Acq - ReviewSites/PaidListicle/LeadBuy'
+          when ${marketing_campaigns.campaign_group} = 'acq' and ${utm_medium} in ('paid-search') then 'Acq - Test Paid-Search'
+          when ${marketing_campaigns.campaign_group} = 'acq' and ${utm_medium} in ('paid-social') then 'Acq - Test Paid-Social'
+          when ${marketing_campaigns.utm_medium} = 'paid-search' and ${utm_source} in ('google','googlr') and ${marketing_campaigns.campaign_group} not in ('engage','consider') then 'Acq - Google Search'
+          when ${utm_source} = 'quora' and ${marketing_campaigns.campaign_group} != 'acq' and ${marketing_campaigns.campaign_group} != 'consider' then 'Acq - Test Paid-Social'
+          when ${marketing_campaigns.campaign_group} = 'acq' then 'Acq - TestChannels'
+          --Awareness
+          when ${utm_source} = 'facebook' and ${marketing_campaigns.campaign_group} = 'aware' then 'Aware - Meta'
+          when ${utm_medium} = 'ctv' and ${marketing_campaigns.campaign_group} = 'aware' then 'Aware - CTV'
+          when ${utm_source} = 'linkedin' and ${marketing_campaigns.campaign_group} = 'aware' then 'Aware - LinkedIn'
+          when ${utm_source} = 'tiktok' and ${marketing_campaigns.campaign_group} in ('aware','awareness') then 'Aware - Tiktok'
+          when ${utm_source} in ('google','youtube') and ${marketing_campaigns.campaign_group} = 'aware' then 'Aware - Google/YT'
+          when ${utm_source} = 'demandbase' and ${marketing_campaigns.campaign_group} = 'aware' then 'Aware - Test Display'
+          when ${utm_medium} = 'display' and ${marketing_campaigns.campaign_group} = 'aware' then 'Aware - Test Display'
+          when ${utm_medium} = 'podcast' and ${marketing_campaigns.campaign_group} = 'aware' then 'Aware - Podcast'
+          --Consider
+          when ${utm_source} = 'facebook' and ${marketing_campaigns.campaign_group} in ('engage','consider','engage-consideration') then 'Consider - Meta'
+          when ${utm_medium} = 'ctv' and ${marketing_campaigns.campaign_group} in ('engage','consider') then 'Consider - CTV'
+          when ${utm_source} = 'linkedin' and ${marketing_campaigns.campaign_group} in ('engage','consider','engage-consideration') then 'Consider - LinkedIn'
+          when ${utm_source} = 'bing' and ${marketing_campaigns.campaign_group} in ('engage','consider') and ${utm_medium} != 'native-ads' then 'Consider - Bing'
+          when ${utm_source} = 'google' and ${marketing_campaigns.campaign_group} in ('engage','consider') and ${utm_medium} = 'paid-search' then 'Consider - Google Search'
+          when ${utm_source} in ('google','youtube') and ${marketing_campaigns.campaign_group} in ('engage','consider') and ${utm_medium} in ('paid-video','display') then 'Consider - Google/YT Display'
+          when ${utm_medium} = 'sponsored-newsletter' then 'Consider - Newsletter'
+          when ${utm_medium} = 'paid-content-syndication' and ${marketing_campaigns.campaign_group} in ('engage','consider') then 'Consider - ContentSync'
+          when ${utm_medium} = 'sponsored-post' and ${marketing_campaigns.campaign_group} in ('engage','consider') then 'Consider - SponsoredPost'
+          when ${marketing_campaigns.campaign_group} = 'consider' and ${utm_medium} in ('paid-search','paid-search') then 'Consider - Test Paid-Search'
+          when ${marketing_campaigns.campaign_group} = 'consider' and ${utm_medium} in ('paid-social','paid-social') then 'Consider - Test Paid-Social'
+          when ${utm_source} = 'demandbase' and ${marketing_campaigns.campaign_group} = 'engage' then 'Consider - Test Display'
+          when ${utm_medium} = 'native-ads' and ${utm_source} = 'bing' and ${marketing_campaigns.campaign_group} = 'engage' then 'Consider - Test Paid Social '
+          when ${marketing_campaigns.campaign_group} = 'consider' then 'Consider - TestChannels'
+          else 'other' end ;;
+  }
+
+  dimension: paid_ads_okr_region_grouping {
+    group_label: "Paid Ads OKRs: Groupings"
+    label: "Paid Ads OKR: Region Grouping"
+    type: string
+    sql: case
+        when ${marketing_campaigns.campaign_name} like '%^_ind-%' ESCAPE '^' then 'IND'
+        when ${marketing_campaigns.campaign_name} like '%abm%' then 'IND'
+        when ${marketing_campaigns.campaign_name} like '%abtest%' then 'WW'
+        when ${marketing_campaigns.utm_source} like '%nytimes%' then 'WW'
+        when ${marketing_campaigns.utm_source} = 'facebook' AND ${marketing_campaigns.campaign_name} like '%ww%' then 'WW'
+        when ${paid_marketing_performance.combo_region_tier} in ('AMS-T1','NAM-T1') then 'AMS-T1'
+        when ${paid_marketing_performance.combo_region_tier} in ('AMS-T2','LATAM-T2') then 'AMS-T2'
+        when ${paid_marketing_performance.combo_region_tier} in ('AMS-T3','NAM-T2') then 'AMS-T3'
+        when ${paid_marketing_performance.combo_region_tier} = 'APAC-T1' then 'APAC-T1'
+        when ${paid_marketing_performance.combo_region_tier} = 'APAC-T2' then 'APAC-T2'
+        when ${paid_marketing_performance.combo_region_tier} = 'APAC-T3' then 'APAC-T3'
+        when ${paid_marketing_performance.combo_region_tier} in ('BRAZIL-T1','LATAM-T1') then 'BRAZIL-T1'
+        when ${paid_marketing_performance.combo_region_tier} in ('EMEA-T1','EMEA-T1A','EMEA-T1B') then 'EMEA-T1'
+        when ${paid_marketing_performance.combo_region_tier} = 'EMEA-T2' then 'EMEA-T2'
+        when ${paid_marketing_performance.combo_region_tier} = 'EMEA-T3' then 'EMEA-T3'
+        when ${paid_marketing_performance.combo_region_tier} in ('EMEA-T4','Africa') OR ${paid_marketing_performance.combo_region_tier} like '%AFRICA%' then 'EMEA-T4'
+        when ${paid_marketing_performance.combo_region_tier} = 'EMEA-T5' then 'EMEA-T5'
+        when ${paid_marketing_performance.combo_region_tier} = 'WW' then 'WW'
+        else 'other' end;;
+  }
+
 #dynamic_period_over_period_comparison
   parameter: period_comparison_selector {
     group_label: "Parameter"
