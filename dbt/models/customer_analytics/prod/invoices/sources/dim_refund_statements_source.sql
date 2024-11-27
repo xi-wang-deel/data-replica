@@ -9,7 +9,7 @@
     incremental_strategy = 'merge',
     schema = 'ddd_invoices',
     on_schema_change = 'sync_all_columns',
-    tags = ['ddd'],
+    tags = ['ddd', 'ddd_source'],
     post_hook = ['delete from {{this}} where deleted_at is not null or _fivetran_deleted = true'],
   )
 }}
