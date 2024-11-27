@@ -134,3 +134,11 @@ models:
       - name: deactivated_at
         description: |
           {{ doc("int_hris_profiles__deactivated_at") }}
+
+      - name: app_experience
+        description: |
+          {{ doc("int_hris_profiles__app_experience") }}
+
+      - name: is_app_experience_lightweight
+        description: |
+          {{ doc("int_hris_profiles__is_app_experience_lightweight") }}          

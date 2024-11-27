@@ -65,6 +65,7 @@ final as (
         equity.enabled_as_type as eor_equity_enabled_as_type,
         ma.assessment_status as missclassification_status,
         ma.misclassification_assessment_result,
+        hp.app_experience,
 
         -- Booleans
         iff(ehp.total_active_contracts > 0, true, false) as is_hris_profile_active,
@@ -84,6 +85,7 @@ final as (
         iff(equity.is_enabled, true, false) as is_hris_profile_eor_equity_enabled,
         ehp.is_hris_profile_misclass_assesment_eligible,
         iff(ma.hris_profile_id is not null, true, false) as has_misclassification_assessment,
+        iff(hp.app_experience = 'LIGHTWEIGHT', true, false) as is_app_experience_lightweight,
 
         -- Dates
         hp.date_of_birth,

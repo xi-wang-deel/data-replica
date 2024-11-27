@@ -75,3 +75,7 @@ The worker preferred first name
 {% docs deel_public_hris_profiles__preferred_name %}
 The worker preferred full name
 {% enddocs %}
+
+{% docs deel_public_hris_profiles__app_experience %}
+App UX the worker sees. Only contains a value if it's different from the standard one.
+{% enddocs %}

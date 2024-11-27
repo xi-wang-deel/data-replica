@@ -55,3 +55,11 @@ Activation date of the hris profile. Taken as the creation date or the start dat
 Deactivation date of the hris profile. 
 This date is set if 6 months passed after the latest deactivation of the contract that belong to this profile.
 {% enddocs %}
+
+{% docs int_hris_profiles__app_experience %}
+App UX the worker sees. Only contains a value if it's different from the standard one.
+{% enddocs %}
+
+{% docs int_hris_profiles__is_app_experience_lightweight %}
+True if the worker doesn't have any associated contracts. 
+{% enddocs %}

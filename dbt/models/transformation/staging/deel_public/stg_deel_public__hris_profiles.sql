@@ -29,6 +29,7 @@ with final as (
         email,
         work_email,
         nationality,
+        app_experience,
         date_of_birth,
         created_at,
         updated_at,

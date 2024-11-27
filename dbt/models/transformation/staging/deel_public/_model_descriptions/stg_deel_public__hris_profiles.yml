@@ -87,3 +87,7 @@ models:
       - name: preferred_name
         description: |
           {{ doc('deel_public_hris_profiles__preferred_name') }}
+
+      - name: app_experience
+        description: |
+          {{ doc('deel_public_hris_profiles__app_experience') }}    
