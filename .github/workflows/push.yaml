@@ -101,6 +101,7 @@ jobs:
 
       - name: build dbt          
         run: |
+          uv pip install --no-build-isolation pyopenssl --upgrade
           uv pip install --no-build-isolation -r orchestration/build_dbt/requirements.txt
           cd airflow/dags/dbt          
           echo "Testing dbt snowflake connection..."
@@ -121,6 +122,7 @@ jobs:
 
       - name: run adhoc sql
         run: |
+          uv pip install --no-build-isolation pyopenssl --upgrade
           uv pip install --no-build-isolation -r orchestration/adhoc_sql/requirements.txt
           python3 orchestration/adhoc_sql/run_sql.py adhoc
         env:
