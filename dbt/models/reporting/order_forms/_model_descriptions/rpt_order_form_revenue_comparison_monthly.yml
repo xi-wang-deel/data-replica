@@ -51,9 +51,25 @@ models:
         description: |
           {{ doc("rpt_order_form_opportunity_product_country_monthly__committed_primary_recurring_quantity") }}
 
+      - name: committed_quantity
+        description: |
+          {{ doc("rpt_order_form_opportunity_product_country_monthly__committed_quantity") }}
+
       - name: count_primary_products_this_month
         description: |
           {{ doc("rpt_order_form_revenue_comparison_monthly__count_primary_products_this_month") }}
+
+      - name: actual_revenue
+        description: |
+          {{ doc("rpt_order_form_revenue_comparison_monthly__actual_revenue") }}
+
+      - name: actual_recurring_revenue
+        description: |
+          {{ doc("rpt_order_form_revenue_comparison_monthly__actual_recurring_revenue") }}
+
+      - name: unrealized_commitment_fee
+        description: |
+          {{ doc("rpt_order_form_revenue_comparison_monthly__unrealized_commitment_fee") }}
 
       - name: net_realized_commitment
         description: |
@@ -74,6 +90,26 @@ models:
       - name: committed_no_comparison
         description: |
           {{ doc("rpt_order_form_revenue_comparison_monthly__committed_no_comparison") }}
+
+      - name: net_realized_recurring_commitment
+        description: |
+          {{ doc("rpt_order_form_revenue_comparison_monthly__net_realized_recurring_commitment") }}
+
+      - name: gross_realized_recurring_commitment
+        description: |
+          {{ doc("rpt_order_form_revenue_comparison_monthly__gross_realized_recurring_commitment") }}
+
+      - name: under_realized_recurring_commitment
+        description: |
+          {{ doc("rpt_order_form_revenue_comparison_monthly__under_realized_recurring_commitment") }}
+
+      - name: over_realized_recurring_commitment
+        description: |
+          {{ doc("rpt_order_form_revenue_comparison_monthly__over_realized_recurring_commitment") }}
+
+      - name: recurring_committed_no_comparison
+        description: |
+          {{ doc("rpt_order_form_revenue_comparison_monthly__recurring_committed_no_comparison") }}
 
       - name: number_opportunities
         description: |
@@ -146,6 +182,10 @@ models:
       - name: has_revenue_comparison
         description: |
           {{ doc("rpt_order_form_revenue_comparison_monthly__has_revenue_comparison") }}
+
+      - name: has_missing_product_only
+        description: |
+          {{ doc("rpt_order_form_revenue_comparison_monthly__has_missing_product_only") }}
 
       - name: activated_comparison_month
         description: |

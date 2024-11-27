@@ -31,6 +31,7 @@ of_primary_products_rollup as (
             sum({{ prefix ~ column }}) as {{ prefix ~ column }}{% if not (columnloop.last and loop.last) %},{% endif %}
         {% endfor %}
         {% endfor %}
+
     from of_line_items_monthly
     group by all
 ),
@@ -40,8 +41,14 @@ of_primary_products_monthly as (
         *,
 
         -- window function on number of other primary product line items this month
-        -- will be used downstream
-        count(*) over (partition by reporting_month, organization_id) as count_primary_products_this_month
+        count(*) over (partition by reporting_month, organization_id) as count_primary_products_this_month,
+
+        -- if this month only has an Admin-only OF that has no product allocations
+        (
+            primary_product_code = 'missing_product'
+            and count_primary_products_this_month = 1
+        ) as has_missing_product_only
+
     from of_primary_products_rollup
 ),
 
@@ -49,15 +56,24 @@ of_primary_products_monthly as (
 revenues_primary_products_monthly as (
     -- revenues per org and primary product
     select
-        date_trunc(month, fr.revenue_date) as revenue_month,
+        date_trunc(month, fr.revenue_date) as reporting_month,
         fr.organization_id,
+        o.name as organization_name,
         rs.primary_product_code,
-        sum(fr.revenue_in_usd) as total_revenue,
-        sum(case when rs.is_recurring then fr.revenue_in_usd end) as total_recurring_revenue
+        {{ dbt_utils.generate_surrogate_key(['reporting_month', 'fr.organization_id', 'rs.primary_product_code']) }} as unique_key,
+
+        sum(case when not rs.new_revenue_stream rlike '.*Unrealized Commitment Fee$' then fr.revenue_in_usd end) as actual_revenue,
+        sum(case when rs.is_recurring and not rs.new_revenue_stream rlike '.*Unrealized Commitment Fee$' then fr.revenue_in_usd end)
+            as actual_recurring_revenue,
+        sum(case when rs.new_revenue_stream rlike '.*Unrealized Commitment Fee$' then fr.revenue_in_usd end) as unrealized_commitment_fee
     from {{ ref('fact_revenues') }} as fr
-        left join {{ ref('stg_deel_revenue__revenue_streams') }} as rs
+        left join {{ ref('dim_revenue_stream') }} as rs
             on fr.revenue_stream_id = rs.revenue_stream_id
-    where rs.primary_product_code is not null
+        left join {{ ref('dim_organization') }} as o
+            on fr.organization_id = o.organization_id
+    where
+        rs.primary_product_code is not null
+        and fr.organization_id is not null
     group by all
 ),
 
@@ -65,69 +81,113 @@ revenues_monthly as (
     -- revenues from primary product, but without the product grain
     -- used for OFs with missing revenues
     select
-        revenue_month,
+        reporting_month,
         organization_id,
-        sum(total_revenue) as total_revenue,
-        sum(total_recurring_revenue) as total_recurring_revenue
+        organization_name,
+        sum(actual_revenue) as actual_revenue,
+        sum(actual_recurring_revenue) as actual_recurring_revenue,
+        sum(unrealized_commitment_fee) as unrealized_commitment_fee
     from revenues_primary_products_monthly
     group by all
 ),
 
-add_realized_metrics as (
+months_and_products as (
     select
-        ppm.*,
-        ppm.primary_product_code != 'other' or (
-            ppm.primary_product_code = 'missing_product'
-            and ppm.count_primary_products_this_month = 1
-        ) as has_revenue_comparison,
+        unique_key,
+        reporting_month,
+        organization_id,
+        organization_name,
+        primary_product_code,
+        has_missing_product_only
+    from of_primary_products_monthly
 
-        -- two versions: committed revenue and committed recurring revenue
-        -- failing lint; manual compiled below
-        {# /*
-        {% for prefix in ["", "recurring_"] %}
-            case
-                when has_revenue_comparison
-                    then coalesce(rppm.total_{{ prefix }}revenue, missing_rm.total_{{ prefix }}revenue, 0)
-            end as net_realized_{{ prefix }}commitment,
-            least(ppm.committed_{{ prefix }}revenue, net_realized_{{ prefix }}commitment)
-                as gross_realized_{{ prefix }}commitment,
-            greatest(ppm.committed_{{ prefix }}revenue - net_realized_{{ prefix }}commitment, 0)
-                as under_realized_{{ prefix }}commitment,
-            greatest(net_realized_{{ prefix }}commitment - ppm.committed_{{ prefix }}revenue, 0)
-                as over_realized_{{ prefix }}commitment,
-            case when net_realized_{{ prefix }}commitment is null then ppm.committed_{{ prefix }}revenue end
-                as {{ prefix }}committed_no_comparison
-            {% if not loop.last %},{% endif %}
+    union all
+
+    -- join primary products with revenue that isn't committed
+    select
+        unique_key,
+        reporting_month,
+        organization_id,
+        organization_name,
+        primary_product_code,
+        false as has_missing_product_only
+    from revenues_primary_products_monthly as rppm
+    where not exists (
+        select 1 from of_primary_products_monthly as oppm
+        where
+            oppm.reporting_month = rppm.reporting_month
+            and oppm.organization_id = rppm.organization_id
+            and oppm.organization_name = rppm.organization_name
+            -- if the primary product is already committed, exclude since it's in the above query
+            -- if the only OF is missing_product, then exclude since we want the revenue comparison with the product grain
+            and (
+                oppm.primary_product_code = rppm.primary_product_code
+                or oppm.has_missing_product_only
+            )
+    )
+
+
+),
+
+add_revenue_metrics as (
+    select
+        mp.*,
+
+        -- change the default values for committed revenues to 0 (instead of null)
+        -- each column has two version (with different prefix): no prefix and net_change_in_
+        {% for column in ["committed_recurring_revenue", "committed_one_time_revenue", "committed_revenue",
+                        "committed_primary_recurring_quantity", "committed_quantity"] %}
+            {% set columnloop = loop %}
+            {% for prefix in ["", "net_change_in_"] %}
+                coalesce(ppm.{{ prefix ~ column }}, 0) as {{ prefix ~ column }},
+            {% endfor %}
         {% endfor %}
-        */ #}
 
-        case when has_revenue_comparison then coalesce(rppm.total_revenue, missing_rm.total_revenue, 0) end as net_realized_commitment,
-        least(ppm.committed_revenue, net_realized_commitment) as gross_realized_commitment,
-        greatest(ppm.committed_revenue - net_realized_commitment, 0) as under_realized_commitment,
-        greatest(net_realized_commitment - ppm.committed_revenue, 0) as over_realized_commitment,
-        case when net_realized_commitment is null then ppm.committed_revenue end as committed_no_comparison,
+        coalesce(ppm.count_primary_products_this_month, 0) as count_primary_products_this_month,
 
-        case when has_revenue_comparison then coalesce(rppm.total_recurring_revenue, missing_rm.total_recurring_revenue, 0) end
-            as net_realized_recurring_commitment,
-        least(ppm.committed_recurring_revenue, net_realized_recurring_commitment) as gross_realized_recurring_commitment,
-        greatest(ppm.committed_recurring_revenue - net_realized_recurring_commitment, 0) as under_realized_recurring_commitment,
-        greatest(net_realized_recurring_commitment - ppm.committed_recurring_revenue, 0) as over_realized_recurring_commitment,
-        case when net_realized_recurring_commitment is null then ppm.committed_recurring_revenue end as recurring_committed_no_comparison
+        coalesce(rppm.actual_revenue, missing_rm.actual_revenue, 0) as actual_revenue,
+        coalesce(rppm.actual_recurring_revenue, missing_rm.actual_recurring_revenue, 0) as actual_recurring_revenue,
+        coalesce(rppm.unrealized_commitment_fee, missing_rm.unrealized_commitment_fee, 0) as unrealized_commitment_fee
 
-    from of_primary_products_monthly as ppm
+    from months_and_products as mp
+        left join of_primary_products_monthly as ppm
+            on mp.unique_key = ppm.unique_key
         left join revenues_primary_products_monthly as rppm
-            on
-                ppm.reporting_month = rppm.revenue_month
-                and ppm.organization_id = rppm.organization_id
-                and ppm.primary_product_code = rppm.primary_product_code
+            on mp.unique_key = rppm.unique_key
         left join revenues_monthly as missing_rm
             on
                 -- only join to missing_product if the org has no other primary products that month
-                ppm.reporting_month = missing_rm.revenue_month
-                and ppm.organization_id = missing_rm.organization_id
-                and ppm.primary_product_code = 'missing_product'
-                and ppm.count_primary_products_this_month = 1
+                mp.reporting_month = missing_rm.reporting_month
+                and mp.organization_id = missing_rm.organization_id
+                and mp.has_missing_product_only
     group by all
+),
+
+
+add_realized_metrics as (
+    select
+        *,
+
+        committed_revenue > 0
+        and (primary_product_code != 'other' or has_missing_product_only) as has_revenue_comparison,
+
+        -- two versions: committed revenue and committed recurring revenue
+    {% for prefix in ["", "recurring_"] %}
+        case
+            when has_revenue_comparison
+                then actual_{{ prefix }}revenue
+        end as net_realized_{{ prefix }}commitment,
+        least(committed_{{ prefix }}revenue, net_realized_{{ prefix }}commitment)
+            as gross_realized_{{ prefix }}commitment,
+        greatest(committed_{{ prefix }}revenue - net_realized_{{ prefix }}commitment, 0)
+            as under_realized_{{ prefix }}commitment,
+        greatest(net_realized_{{ prefix }}commitment - committed_{{ prefix }}revenue, 0)
+            as over_realized_{{ prefix }}commitment,
+        case when net_realized_{{ prefix }}commitment is null then committed_{{ prefix }}revenue end
+            as {{ prefix }}committed_no_comparison{% if not loop.last %},{% endif %}
+    {% endfor %}
+
+    from add_revenue_metrics
 ),
 
 /*============================ ASSIGNING OPPORTUNITY ID AND TIME TO REALIZED METRICS ============================*/
@@ -238,20 +298,20 @@ cte_activatable_recurring_revenue as (
             when m.reporting_month < date_trunc(month, current_date) then m.reporting_month
             else date_trunc(month, current_date) - interval '1 month'
         end as activated_comparison_month,
-        coalesce(rppm.total_recurring_revenue, missing_rm.total_recurring_revenue, 0) as activated_recurring_revenue_estimate,
+        coalesce(rppm.actual_recurring_revenue, missing_rm.actual_recurring_revenue, 0) as activated_recurring_revenue_estimate,
         greatest_ignore_nulls(0, m.committed_recurring_revenue - activated_recurring_revenue_estimate)
             as activatable_recurring_revenue
 
     from add_opportunity_metrics as m
         left join revenues_primary_products_monthly as rppm
             on
-                activated_comparison_month = rppm.revenue_month
+                activated_comparison_month = rppm.reporting_month
                 and m.organization_id = rppm.organization_id
                 and m.primary_product_code = rppm.primary_product_code
         left join revenues_monthly as missing_rm
             on
             -- only join to missing_product if the org has no other primary products that month
-                activated_comparison_month = missing_rm.revenue_month
+                activated_comparison_month = missing_rm.reporting_month
                 and m.organization_id = missing_rm.organization_id
                 and m.primary_product_code = 'missing_product'
                 and m.count_primary_products_this_month = 1

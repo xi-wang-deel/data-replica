@@ -12,8 +12,24 @@ The month to compare commitment and realized commitment.
 Number of primary products for this organization this month.
 {% enddocs %}
 
+{% docs rpt_order_form_revenue_comparison_monthly__actual_revenue %}
+Reported Revenue for the Reporting Month, Organization ID, and Primary Product.
+Only includes revenue streams with a Primary Product Code, and excluding Unrealized Commitment Fees.
+Includes Products that do have Committed Revenues that month.
+If the primary_product_code is 'missing_product' and the count of products is equal to 1 (i.e. there is no committed revenues for another product that month), then Actual Revenue is calculated without considering Primary Product.
+{% enddocs %}
+
+{% docs rpt_order_form_revenue_comparison_monthly__actual_recurring_revenue %}
+Same as Actual Revenue, but only includes revenue streams that are considered Recurring in dim_revenue_stream.
+{% enddocs %}
+
+{% docs rpt_order_form_revenue_comparison_monthly__unrealized_commitment_fee %}
+Unrealized commitment fees that were recognized as Revenue.
+Not included in Actual Revenues or Actual Recurring Revenues.
+{% enddocs %}
+
 {% docs rpt_order_form_revenue_comparison_monthly__net_realized_commitment %}
-Reported Revenues for Primary Products only.
+Reported Recurring Revenue for Primary Products that have Committed Recurring Revenue.
 A comparison is only made when either the primary_product_code is not 'other', or if the primary_product_code is 'missing_product' and the count of products is equal to 1 (i.e. there is no committed revenues for another product that month). 
 {% enddocs %}
 
@@ -31,6 +47,27 @@ If Net Realized Commitment is greater than Committed Revenue, then it is Net Rea
 
 {% docs rpt_order_form_revenue_comparison_monthly__committed_no_comparison %}
 The Committed Revenue that does not have a Net Realized Commitment comparison. See Net Realized Commitment for the scenarios where we don't make a comparison.
+{% enddocs %}
+
+{% docs rpt_order_form_revenue_comparison_monthly__net_realized_recurring_commitment %}
+Reported Recurring Revenue for Primary Products that have Committed Recurring Revenue.
+A comparison is only made when either the primary_product_code is not 'other', or if the primary_product_code is 'missing_product' and the count of products is equal to 1 (i.e. there is no committed revenues for another product that month). 
+{% enddocs %}
+
+{% docs rpt_order_form_revenue_comparison_monthly__gross_realized_recurring_commitment %}
+Net Realized Recurring Commitment capped at Committed Recurring Revenue.
+{% enddocs %}
+
+{% docs rpt_order_form_revenue_comparison_monthly__under_realized_recurring_commitment %}
+Committed Recurring Revenue minus Gross Realized Recurring Commitment.
+{% enddocs %}
+
+{% docs rpt_order_form_revenue_comparison_monthly__over_realized_recurring_commitment %}
+If Net Realized Recurring Commitment is greater than Committed Recurring Revenue, then it is Net Realized Recurring Commitment minus Committed Recurring Revenue.
+{% enddocs %}
+
+{% docs rpt_order_form_revenue_comparison_monthly__recurring_committed_no_comparison %}
+The Committed Recurring Revenue that does not have a Net Realized Recurring Commitment comparison. See Net Realized Recurring Commitment for the scenarios where we don't make a comparison.
 {% enddocs %}
 
 
@@ -87,6 +124,11 @@ Number of months between the Committed Start Month and the current month.
 
 {% docs rpt_order_form_revenue_comparison_monthly__has_revenue_comparison %}
 Logic for whether we can determine the Realized Commitment for the given organization and primary_product_code.
+{% enddocs %}
+
+{% docs rpt_order_form_revenue_comparison_monthly__has_missing_product_only %}
+For the Organization and Reporting Month, the only Commitment is an Admin-only OF without product allocations.
+In these scenarios, Realized Commitment compares all Primary Product Revenue.
 {% enddocs %}
 
 {% docs rpt_order_form_revenue_comparison_monthly__activated_comparison_month %}
