@@ -41,6 +41,7 @@ int_treasury_account as (/* TMS financial accounts */
 int_invoice_payments_allocation as (/* Allocation of transaction amount to invoices (many-many, one-many, one-one) */
     select
         invoice_id,
+        financial_transaction_id,
         iff(is_duplicated_ipt or is_financial_transaction_duplicated, 0, 1) as issues_boolean,
         /* For duplicate invoices or financial transactions, IPA allocation will be used, and the result will show as underpaid or unpaid */
         iff(direction = 'INCOMING', allocated_amount, allocated_amount * -1) * issues_boolean as allocated_amount,
@@ -329,6 +330,14 @@ tms_reconciliations_invoices as (
     group by all
 ),
 
+financial_transaction_relationship as (
+    select
+        financial_transaction_id,
+        count(distinct invoice_id) as count_invoices
+    from int_invoice_payments_allocation
+    group by all
+),
+
 reconciliation_invoices_agg as (
     select
         invoice_id,
@@ -357,6 +366,11 @@ tms_base_table as (
         tmt.invoice_payment_amount,
         tmt.deel_platform_type,
         tmt.count_currency,
+        case
+            when tmt.deel_platform_type = 'Invoice' then 1
+            when tmt.deel_platform_type = 'InvoicePaymentTransaction' then 99 /*IPT are always many transactions */
+            when tmt.deel_platform_type = 'InvoicePaymentsAllocation' then fr.count_invoices
+        end as count_invoices,
         tmt.reconciliation_approach,
         ria.provider,
         tmt.count_financial_accounts,
@@ -393,6 +407,8 @@ tms_base_table as (
             on tmt.invoice_id = i.invoice_id
         left join int_treasury_account as a
             on ria.financial_account_id = a.financial_account_id
+        left join financial_transaction_relationship as fr
+            on ria.financial_transaction_id = fr.financial_transaction_id
     where
         tmt.invoice_id is not null
 ),
@@ -425,26 +441,31 @@ final as (
         end as reconciliation_approach,
         t.deel_platform_type,
         case
-            when t.deel_platform_type = 'Invoice' and t.total_financial_transactions = 1
+            when
+                t.count_invoices = 1 and t.total_financial_transactions = 1 and t.count_financial_accounts = 1 and t.count_currency = 1
                 then 'one invoice one transaction'
-            when t.deel_platform_type = 'Invoice' and t.total_financial_transactions > 1 and t.count_financial_accounts = 1 and t.count_currency = 1
+            when
+                t.count_invoices = 1 and t.total_financial_transactions > 1 and t.count_financial_accounts = 1 and t.count_currency = 1
                 then 'one invoice many transactions - same account'
-            when t.deel_platform_type = 'Invoice' and t.total_financial_transactions > 1 and t.count_financial_accounts > 1 and t.count_currency = 1
+            when
+                t.count_invoices = 1 and t.total_financial_transactions > 1 and t.count_financial_accounts > 1 and t.count_currency = 1
                 then 'one invoice many transactions - same currency multiple accounts'
-            when t.deel_platform_type = 'Invoice' and t.total_financial_transactions > 1 and t.count_financial_accounts > 1 and t.count_currency > 1
+            when
+                t.count_invoices = 1 and t.total_financial_transactions > 1 and t.count_financial_accounts > 1 and t.count_currency > 1
                 then 'one invoice many transactions - multiple currencies'
-            when t.deel_platform_type = 'InvoicePaymentTransaction' and t.count_financial_accounts = 1 and t.count_currency = 1
+            when
+                t.count_invoices > 1 and t.total_financial_transactions = 1 and t.count_financial_accounts = 1 and t.count_currency = 1
                 then 'many invoices one transaction'
             when
-                t.deel_platform_type in ('InvoicePaymentTransaction', 'InvoicePaymentAllocation')
-                and t.total_financial_transactions > 1
-                and t.count_financial_accounts > 1
-                and t.count_currency = 1
-                then 'many invoice many transactions - same currency multiple accounts'
-            when t.deel_platform_type = 'InvoicePaymentTransaction' and t.count_financial_accounts > 1 and t.count_currency > 1
+                t.count_invoices > 1 and t.total_financial_transactions > 1 and t.count_financial_accounts = 1 and t.count_currency = 1
+                then 'many invoices many transaction'
+            when
+                t.count_invoices > 1 and t.total_financial_transactions > 1 and t.count_financial_accounts > 1 and t.count_currency = 1
+                then 'many invoices many transactions - same currency multiple accounts'
+            when
+                t.count_invoices > 1 and t.total_financial_transactions > 1 and t.count_financial_accounts > 1 and t.count_currency > 1
                 then 'many invoices many transaction - multiple currencies'
-            when t.financial_account_id is null
-                then 'not paired tms transaction'
+            when t.financial_account_id is null then 'not paired tms transaction'
         end as client_payment_invoice_type,
         i.deel_organization_type,
         -- Numerics
