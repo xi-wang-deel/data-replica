@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: int_organization_lifecycle_status_monthly
+    config:
+      group: revenue
+    description: |
+      This model is a intermediate model that is used to trigger the organization lifecycle status in revenue models. Currently There are three classifications on revenue:
+      1. New logo - First month SaaS generating - where customer did not generate revenue for 6 months or it’s generating SaaS for the first time
+      2. Cross Sell - First month SaaS in new products for an existing customer - where customer did generate revenue in the last 6 months, but not in this primary product for more than 6 months
+      3. Existent Business - All SaaS revenue that is not New Logo, or CrossSell SaaS 
+      
+      Once this classification is done, we apply the status for revenues in fact_revenues_base
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_organization_lifecycle_status_monthly__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: reporting_date
+        description: |
+          {{ doc("int_organization_revenue_monthly__reporting_month") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_contract_revenue_daily__organization_id") }}
+
+      - name: primary_product_code
+        description: |
+          {{ doc("business_unit_revenue_mapping__primary_product_code") }}
+
+      - name: total_saas_rev_usd
+        description: |
+          {{ doc("int_contract_revenue_daily__saas_revenue_usd") }}
+
+      - name: org_lifecycle_status
+        description: |
+          {{ doc("int_organization_lifecycle_status_monthly__org_lifecycle_status") }}

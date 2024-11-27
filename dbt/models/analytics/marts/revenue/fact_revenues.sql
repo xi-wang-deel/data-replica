@@ -50,6 +50,7 @@ final as (
         b.account_owner_id,
         b.previous_account_owner_id,
         irom.organization_revenue_status,
+        b.org_product_lifecycle_status,
         b.is_new_contract,
         b.is_org_active_in_revenue_month,
         b.payment_method,

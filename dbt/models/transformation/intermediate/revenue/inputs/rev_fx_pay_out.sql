@@ -129,7 +129,7 @@ union_payout as (
 
         from joins_payout as p
             left join {{ ref('stg_deel_revenue__revenue_streams') }} as s
-                on s.revenue_stream_name_mapping = '{{ type }}'
+                on s.revenue_stream_code = '{{ type }}'
         where
             {{ type }} != 0
 

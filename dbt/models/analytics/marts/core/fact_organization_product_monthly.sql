@@ -69,6 +69,7 @@ organization_contracts_monthly as (
     {% endif %}
 ),
 
+
 organization_payables_monthly as (
     select *
     from {{ ref('int_organization_payables_monthly') }}
@@ -237,12 +238,28 @@ final as ( -- join all aggregations together and use date spine to represent all
         rc.service_revenue_usd,
         rc.revenue_usd,
         rc.arr_usd,
+        rc.new_logo_revenue_usd,
+        rc.cross_sell_revenue_usd,
+        rc.existing_business_revenue_usd,
+        round(
+            rc.existing_business_revenue_usd
+            - lag(rc.existing_business_revenue_usd, 1)
+                over (partition by acods.organization_id, acods.primary_product_code, acods.business_unit order by acods.reporting_month asc), 2
+        ) as existing_business_revenue_usd_mom,
+        rc.new_logo_saas_revenue_usd,
+        rc.cross_sell_saas_revenue_usd,
+        rc.existing_business_saas_revenue_usd,
+        round(
+            rc.existing_business_saas_revenue_usd
+            - lag(rc.existing_business_saas_revenue_usd, 1)
+                over (partition by acods.organization_id, acods.primary_product_code, acods.business_unit order by acods.reporting_month asc), 2
+        ) as existing_business_saas_revenue_usd_mom,
         rc.contracts_generating_revenue > 0 as is_organization_generating_revenue_monthly,
         rc.is_organization_generating_saas_service_revenue_monthly,
         rc.saas_revenue_usd > 0 or rc.service_revenue_usd > 0 or ocm.contracts_active_monthly > 0 as is_organization_active_monthly,
 
         -- nrr and churn metrics
-        coalesce(orm.organization_revenue_status = 'new_business', false) as is_organization_new,
+        rc.is_organization_new,
         orm.saas_revenue_usd_0m,
         orm.saas_revenue_usd_12m,
         orm.least_saas_revenue_usd_0m_12m,

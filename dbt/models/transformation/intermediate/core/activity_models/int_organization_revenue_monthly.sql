@@ -60,21 +60,29 @@ revenue_org_date_spine as ( -- create spine using start and end dates for each o
     from
         date_base as d
         inner join enhanced_revenue_org_ranges as ror
-            on d.date::date between ror.start_date::date and ror.end_date::date
+        --adding the 1 month interval because we are adding a month over month comparison, so we need to following month to show negative when it stop
+            --to generate revenue and make the correct MoM comparison
+            on d.date::date between ror.start_date::date and ror.end_date::date + interval '1 months'
 ),
 
 revenue_metrics_monthly as ( -- group by month and list key revenue KPIs at organization level
     select
-        date_trunc(month, r.reporting_date) as date,
-        r.organization_id,
-        r.business_unit,
-        r.primary_product_code,
-        sum(r.saas_revenue_usd) as saas_revenue_usd,
-        sum(r.saas_revenue_deel_governed_usd) as saas_revenue_deel_governed_usd,
-        sum(r.service_revenue_usd) as service_revenue_usd,
-        sum(r.revenue_usd) as revenue_usd,
-        sum(r.arr_usd) as arr_usd
-    from revenues as r
+        date_trunc(month, reporting_date) as date,
+        organization_id,
+        business_unit,
+        primary_product_code,
+        sum(new_logo_revenue_usd) as new_logo_revenue_usd,
+        sum(cross_sell_revenue_usd) as cross_sell_revenue_usd,
+        sum(existing_business_revenue_usd) as existing_business_revenue_usd,
+        sum(new_logo_saas_revenue_usd) as new_logo_saas_revenue_usd,
+        sum(cross_sell_saas_revenue_usd) as cross_sell_saas_revenue_usd,
+        sum(existing_business_saas_revenue_usd) as existing_business_saas_revenue_usd,
+        sum(saas_revenue_usd) as saas_revenue_usd,
+        sum(saas_revenue_deel_governed_usd) as saas_revenue_deel_governed_usd,
+        sum(service_revenue_usd) as service_revenue_usd,
+        sum(revenue_usd) as revenue_usd,
+        sum(arr_usd) as arr_usd
+    from revenues
     group by all
 ),
 
@@ -98,13 +106,19 @@ final as ( -- combine date spine and key revenue metrics at organization level
         rods.organization_id,
         rods.business_unit,
         rods.primary_product_code,
-
+        coalesce(iols.organization_id is not null, false) as is_organization_new,
         rcm.contracts_generating_revenue,
-        round(rmd.saas_revenue_usd, 2) as saas_revenue_usd,
-        round(rmd.saas_revenue_deel_governed_usd, 2) as saas_revenue_deel_governed_usd,
-        round(rmd.service_revenue_usd, 2) as service_revenue_usd,
-        round(rmd.revenue_usd, 2) as revenue_usd,
-        round(rmd.arr_usd, 2) as arr_usd,
+        coalesce(round(rmd.new_logo_revenue_usd, 2), 0) as new_logo_revenue_usd,
+        coalesce(round(rmd.cross_sell_revenue_usd, 2), 0) as cross_sell_revenue_usd,
+        coalesce(round(rmd.existing_business_revenue_usd, 2), 0) as existing_business_revenue_usd,
+        coalesce(round(rmd.new_logo_saas_revenue_usd, 2), 0) as new_logo_saas_revenue_usd,
+        coalesce(round(rmd.cross_sell_saas_revenue_usd, 2), 0) as cross_sell_saas_revenue_usd,
+        coalesce(round(rmd.existing_business_saas_revenue_usd, 2), 0) as existing_business_saas_revenue_usd,
+        coalesce(round(rmd.saas_revenue_usd, 2), 0) as saas_revenue_usd,
+        coalesce(round(rmd.saas_revenue_deel_governed_usd, 2), 0) as saas_revenue_deel_governed_usd,
+        coalesce(round(rmd.service_revenue_usd, 2), 0) as service_revenue_usd,
+        coalesce(round(rmd.revenue_usd, 2), 0) as revenue_usd,
+        coalesce(round(rmd.arr_usd, 2), 0) as arr_usd,
         rmd.saas_revenue_usd > 0 or rmd.service_revenue_usd > 0 as is_organization_generating_saas_service_revenue_monthly
     from
         revenue_org_date_spine as rods
@@ -120,6 +134,13 @@ final as ( -- combine date spine and key revenue metrics at organization level
                 and rods.date = rcm.date
                 and rods.organization_id = rcm.organization_id
                 and rods.primary_product_code = rcm.primary_product_code
+        left join {{ ref('int_organization_lifecycle_status_monthly') }} as iols
+            on
+                rods.date = iols.reporting_month
+                and rods.organization_id = iols.organization_id
+                and rods.business_unit = iols.business_unit
+                and rods.primary_product_code = iols.primary_product_code
+                and iols.org_product_lifecycle_status = 'new_logo'
 )
 
 select *

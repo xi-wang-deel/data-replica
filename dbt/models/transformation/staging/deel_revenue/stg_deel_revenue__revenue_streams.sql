@@ -23,15 +23,15 @@ with final as (
         new_revenue_stream,
         recognition_date_source,
         governing_company,
-        revenue_stream_name_mapping,
+        revenue_stream_code,
 
         -- Numbers
         active,
 
         -- Booleans
         coalesce(new_revenue_type = 'SaaS Subscription', false) as is_saas,
-        is_mrr,
-        is_arr,
+        is_recurring as is_mrr,
+        is_recurring as is_arr,
         is_manual,
         is_recurring,
 

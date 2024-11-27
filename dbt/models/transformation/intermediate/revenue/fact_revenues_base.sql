@@ -56,6 +56,7 @@ base as (
         i.pro_rata_percentage,
         rs.is_mrr,
         rs.is_arr,
+        rs.primary_product_code,
         r.is_revenue_switched,
         r.governing_company,
         count(*) over (partition by r.revenue_stream_id, to_char(r.revenue_date, 'YYYY-MM')) as rows_in_mth_per_rev_stream
@@ -176,26 +177,13 @@ final as (
                 then b.reve_in_usd + (133722 / b.rows_in_mth_per_rev_stream)
             else b.reve_in_usd
         end as revenue_in_usd,
-        revenue_in_usd as mrr_in_usd,
-        case
-            when
-                to_char(b.revenue_date, 'YYYY-MM') = '2023-03' and b.revenue_stream_id = 36
-                then (b.reve_in_usd * 12 + (100291 / b.rows_in_mth_per_rev_stream))
-            when
-                to_char(b.revenue_date, 'YYYY-MM') = '2023-04' and b.revenue_stream_id = 36
-                then (b.reve_in_usd + (56069 / b.rows_in_mth_per_rev_stream)) * 12
-            when
-                to_char(b.revenue_date, 'YYYY-MM') = '2023-03' and b.revenue_stream_id = 52
-                then (b.reve_in_usd * 12 - (367443 / b.rows_in_mth_per_rev_stream))
-            when
-                to_char(b.revenue_date, 'YYYY-MM') = '2023-04' and b.revenue_stream_id = 52
-                then (b.reve_in_usd * 12 + (33430 / b.rows_in_mth_per_rev_stream) + (133722 / b.rows_in_mth_per_rev_stream) * 12)
-            else b.reve_in_usd * 12
-        end as arr_in_usd,
+        iff(rs.is_recurring, revenue_in_usd, 0) as mrr_in_usd,
+        iff(rs.is_recurring, revenue_in_usd * 12, 0) as arr_in_usd,
         b.revenue_key,
         b.is_revenue_switched,
         b.status,
         b.modification_category,
+        src.org_product_lifecycle_status,
         rs.business_unit,
         rs.primary_product_code,
         rs.new_revenue_type,
@@ -218,6 +206,12 @@ final as (
                 and fpao.mth = to_char(b.revenue_date, 'YYYY-MM')
         left join {{ ref('stg_deel_revenue__revenue_streams') }} as rs
             on b.revenue_stream_id = rs.revenue_stream_id
+        left join {{ ref('int_organization_lifecycle_status_monthly') }} as src
+            on
+                b.organization_id = try_to_number(src.organization_id)
+                and date_trunc('month', b.revenue_date) = src.reporting_month
+                and b.primary_product_code = src.primary_product_code
+                and rs.business_unit = src.business_unit
 )
 
 select *
