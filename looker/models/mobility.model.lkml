@@ -231,7 +231,7 @@ explore:  deel_mobility_visa_applicants {
   join: processes {
     from: fact_mobility_processes
     view_label: "MBP Processes"
-    type: full_outer
+    type: left_outer
     relationship: one_to_many
     sql_on: ${cases.case_id} = ${processes.case_id};;
   }
@@ -344,6 +344,15 @@ explore:  deel_mobility_visa_applicants {
       fact_jira_issues.gm_request_type , fact_jira_issues.gm_request_subtype , fact_jira_issues.gm_visa_type_array , fact_jira_issues.created_at_date,
       fact_jira_issues.global_mobility_ticket_category, fact_jira_issues.project_key]
   }
+
+  join: h1b_visa_activity {
+    from: rpt_mobility_customer_h1b_activity
+    view_label: "MBP H1B Visa Activity"
+    type: full_outer
+    relationship: one_to_many
+    sql_on: ${dim_organization.organization_id} = ${h1b_visa_activity.organization_id};;
+  }
+
 }
 
 explore: fact_form_builder_forms {
