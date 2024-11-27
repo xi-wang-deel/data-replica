@@ -372,21 +372,37 @@ explore: deel_hr {
   }
 
   ######## ONE TO MANY HERE
+  # JOINING TO ORGANIZATION_ID
   join: dim_hris_organization_demographic_configs {
-    view_label: "HRIS Orgs Demographic Fields Enablement"
+    view_label: "Orgs Demographic Fields Enablement"
     from: dim_hris_organization_demographic_configs
     type: left_outer
     relationship: one_to_many
     sql_on: ${dim_hris_organization_demographic_configs.organization_id} = ${deel_hr.id} ;;
   }
   join: dim_hris_organization_demographic_config_countries {
-    view_label: "HRIS Orgs Demographic Fields Country Level Enablement"
+    view_label: "Orgs Demographic Fields Country Level Enablement"
     from: dim_hris_organization_demographic_config_countries
     type: left_outer
     relationship: one_to_many
     sql_on: ${dim_hris_organization_demographic_configs.hris_organization_demographic_config_id} = ${dim_hris_organization_demographic_config_countries.hris_organization_demographic_config_id} ;;
   }
 
+  join: dim_hris_data_change_policies {
+    view_label: "Orgs Data Change Policies"
+    from: dim_hris_data_change_policies
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_hris_data_change_policies.organization_id} = ${deel_hr.id} ;;
+  }
+  join: dim_hris_data_change_policy_countries {
+    view_label: "Orgs Data Change Policy Countries"
+    from: dim_hris_data_change_policy_countries
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_hris_data_change_policies.data_change_policy_field_id} = ${dim_hris_data_change_policy_countries.data_change_policy_field_id} ;;
+  }
+  # JOINING TO DIM_PROFILES
   join: dim_hris_profile_demographics {
     view_label: "HRIS Profile Demographic Fields Filling"
     from: dim_hris_profile_demographics
