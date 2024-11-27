@@ -2,12 +2,13 @@
 This DAG loads data to
 - raw.api.cal_users
 - raw.api.cal_user_event_types
-- raw.api.cal_group_events_types
+- raw.api.cal_group_event_types
 - raw.api.cal_slots
 """
 from applications.read_cal_com.read_cal_com_slots_api.utils import configs
 from datetime import datetime, timedelta
 from airflow.decorators import dag, task, task_group
+from airflow.utils.helpers import chain
 from dag_owners.owners import get_owner
 from deel_custom_packages.utils.airflow_utils import is_prod
 from deel_custom_packages.utils.slack_utils import slack
@@ -135,13 +136,28 @@ def main():
         """
         log.info("ending task successfully")
 
-    task_groups = []
+    users_and_group_events_tasks = []
+    user_events_tasks = []
+    slots_tasks = []
     for config in configs():
         table_name = config["table_name"]
-        group = extract_load.override(group_id=f"load_{table_name}")(**config)
-        task_groups.append(group)
+        if table_name == "cal_users" or table_name == "cal_group_event_types":
+            group = extract_load.override(group_id=f"load_{table_name}")(**config)
+            users_and_group_events_tasks.append(group)
+        elif table_name == "cal_user_event_types":
+            user_event_types = extract_load.override(group_id=f"load_{table_name}")(**config)
+            user_events_tasks.append(user_event_types)
+        elif table_name == "cal_slots":
+            slots = extract_load.override(group_id=f"load_{table_name}")(**config)
+            slots_tasks.append(slots)
 
-    start_task() >> task_groups >> end_task()
+    chain(
+        start_task(),
+        *users_and_group_events_tasks,
+        *user_events_tasks,
+        *slots_tasks,
+        end_task()
+    )
 
 
 main()
