@@ -5754,6 +5754,39 @@ view: dim_eor_contracts {
     sql: ${TABLE}.ea_template_id ;;
   }
 
+  dimension_group: first_offboarding_calculator_usage_at {
+    type: time
+    description: "Timestamp when the client first used the offboarding calculator for the contract."
+    timeframes: [
+      date,
+      week,
+      month
+    ]
+    sql: ${TABLE}."FIRST_OFFBOARDING_CALCULATOR_USAGE_AT" ;;
+    group_label: "Termination Info"
+  }
+
+  dimension: is_offboarding_calculator_used_before_termination {
+    type: yesno
+    description: "Flag indicating if client used the offboarding calculator for the contract before creating a termination. This is null if the contract does not have a corresponding termination."
+    group_label: "Termination Info"
+    sql: ${TABLE}."IS_OFFBOARDING_CALCULATOR_USED_BEFORE_TERMINATION" ;;
+  }
+
+  dimension: work_arrangement {
+    type: string
+    group_label: "IDs"
+    description: "Arrangement type of work."
+    sql: ${TABLE}.WORK_ARRANGEMENT ;;
+  }
+
+  dimension: work_arrangement_description {
+    type: string
+    group_label: "IDs"
+    description: "Description (free text) for the work arrangement."
+    sql: ${TABLE}.WORK_ARRANGEMENT_DESCRIPTION ;;
+  }
+
 #}
 
 ##################

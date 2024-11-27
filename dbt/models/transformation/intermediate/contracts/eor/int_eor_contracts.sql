@@ -1029,6 +1029,8 @@ select
     allowance_descriptions,
     current_tags,
     eor_name,
+    work_arrangement,
+    work_arrangement_description,
 
     -- Numerics
     first_month_employer_cost,

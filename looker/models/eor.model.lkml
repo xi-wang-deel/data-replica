@@ -816,6 +816,11 @@ explore: eor_contracts {
     relationship: one_to_one
     sql_on: ${eor_contract_templates.template_id} = ${eor_contracts_base.ea_template_id} ;;
   }
+  join: eor_termination_next_employer_trackers {
+    view_label: "EOR Take Deel to Your Next Employer"
+    relationship: one_to_one
+    sql_on: ${eor_contracts_base.eor_contract_id} = ${eor_contracts_base.eor_contract_id} ;;
+  }
 }
 
 explore: eor_payslip_approvals {
