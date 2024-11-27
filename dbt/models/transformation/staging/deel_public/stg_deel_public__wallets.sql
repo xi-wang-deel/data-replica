@@ -17,6 +17,7 @@ with final as (
         account_id,
         -- Strings
         status,
+        status_reason['error']::string as error_reason,
         provider_ref,
         provider,
         -- Booleans

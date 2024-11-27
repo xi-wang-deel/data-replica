@@ -19,7 +19,10 @@ with final as (
         -- Strings
         wallet.status,
         account.status_reason,
-        account.status_error_description,
+        case
+            when wallet.status = 'NEW' then wallet.error_reason
+            else account.status_error_description
+        end as status_error_description,
         account.status_error_description_details,
         wallet.provider_ref,
         wallet.provider,

@@ -37,6 +37,10 @@ models:
         description: |
           {{ doc("stg_deel_public__wallets__status") }}
 
+      - name: error_reason
+        description: |
+          {{ doc("stg_deel_public__wallets__error_reason") }}
+
       - name: created_at
         description: |
           {{ doc("stg_deel_public__wallets__created_at") }}

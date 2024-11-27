@@ -24,6 +24,10 @@ Reference to the wallet in the provider system
 The status of the wallet
 {% enddocs %}
 
+{% docs stg_deel_public__wallets__error_reason %}
+Error reason when the back-end to fin_account_factory step in wallet creation fails. Only relevant for wallets with status = NEW
+{% enddocs %}
+
 {% docs stg_deel_public__wallets__created_at %}
 when wallet was created
 {% enddocs %}

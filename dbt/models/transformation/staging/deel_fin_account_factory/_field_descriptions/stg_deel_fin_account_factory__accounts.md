@@ -49,7 +49,7 @@ Status reason raw data
 {% enddocs %}
 
 {% docs stg_deel_fin_account_factory__accounts__status_error_description %}
-Description of the error provided by Alviere. Null if no error
+Description of the error provided by Alviere or by fin_account_factory for contractor wallets with status = NEW. Null if no error
 {% enddocs %}
 
 {% docs stg_deel_fin_account_factory__accounts__status_error_description_details %}
