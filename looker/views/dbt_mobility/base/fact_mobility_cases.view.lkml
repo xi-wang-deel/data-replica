@@ -11,8 +11,8 @@ view: fact_mobility_cases {
 #{
 
 ## Owner:'JAVIER_DIEZ' ;;
-## Created date:04/01/24;;
-## Updated date:04/01/24;;
+## Created date:11/27/24;;
+## Updated date:11/27/24;;
 ## Description:'';;
 
 #}
@@ -22,10 +22,14 @@ view: fact_mobility_cases {
 ##################
 
 #{
-
   set: detail {
-    fields: [
-    ]
+    fields: [case_id,
+      contract_oid,
+      created_at_date,
+      closed_at_date,
+      is_onboarding,
+      has_new_case,
+      updated_by_id]
   }
 
 #}
@@ -40,10 +44,6 @@ view: fact_mobility_cases {
     type: string
     sql: ${TABLE}.case_id ;;
     primary_key: yes
-    link: {
-      label: "Internal Website Link"
-      url: "https://admin.deel.network/mobility/case-management/cases/{{ value }}"
-    }
     description: "Unique ID for the record"
   }
 
@@ -51,6 +51,12 @@ view: fact_mobility_cases {
     type: string
     sql: ${TABLE}.contract_oid ;;
     description: "Contract id, external key to the deel contract.oid"
+  }
+
+  dimension: contract_id {
+    type: number
+    sql: ${TABLE}.contract_id ;;
+    description: ""
   }
 
   dimension: applicant_id {
@@ -74,19 +80,37 @@ view: fact_mobility_cases {
   dimension: created_by_id {
     type: string
     sql: ${TABLE}.created_by_id ;;
-    description: "Id of the user who created the case"
-  }
-
-  dimension: draft_contract_oid {
-    type: string
-    sql: ${TABLE}.draft_contract_oid ;;
-    description: "Id of the draft contract used for the standalone visa"
+    description: ""
   }
 
   dimension: document_type_id {
     type: string
     sql: ${TABLE}.document_type_id ;;
-    description: "Unique ID for the visa type of the case, includes both immigration wallets and case visa type"
+    description: ""
+  }
+
+  dimension: draft_contract_oid {
+    type: string
+    sql: ${TABLE}.draft_contract_oid ;;
+    description: ""
+  }
+
+  dimension: old_process_id {
+    type: string
+    sql: ${TABLE}.old_process_id ;;
+    description: ""
+  }
+
+  dimension: current_process_id {
+    type: string
+    sql: ${TABLE}.current_process_id ;;
+    description: ""
+  }
+
+  dimension: current_process_assignee_id {
+    type: string
+    sql: ${TABLE}.current_process_assignee_id ;;
+    description: "Unique ID for the gm agent handling the current process"
   }
 
   dimension: status {
@@ -95,22 +119,16 @@ view: fact_mobility_cases {
     description: "Current status of the case"
   }
 
-  dimension: case_migration_status {
-    type: string
-    sql: ${TABLE}.case_migration_status ;;
-    description: "Was the case created normally, through product migration or soft deleted"
-  }
-
-  dimension: origin {
-    type: string
-    sql: ${TABLE}.origin ;;
-    description: "How the case was originated"
-  }
-
   dimension: case_type_name {
     type: string
     sql: ${TABLE}.case_type_name ;;
     description: "Name of the case type"
+  }
+
+  dimension: current_process_assignee {
+    type: string
+    sql: ${TABLE}.current_process_assignee ;;
+    description: "Name of gm agent handling the current process"
   }
 
   dimension: is_onboarding {
@@ -129,6 +147,42 @@ view: fact_mobility_cases {
     type: string
     sql: ${TABLE}.closure_note ;;
     description: "Detailed reason for closing the case"
+  }
+
+  dimension: origin {
+    type: string
+    sql: ${TABLE}.origin ;;
+    description: ""
+  }
+
+  dimension: case_migration_status {
+    type: string
+    sql: ${TABLE}.case_migration_status ;;
+    description: ""
+  }
+
+  dimension: is_for_client {
+    type: yesno
+    sql: ${TABLE}.is_for_client ;;
+    description: ""
+  }
+
+  dimension: shown_to_applicant_after_closure {
+    type: yesno
+    sql: ${TABLE}.shown_to_applicant_after_closure ;;
+    description: ""
+  }
+
+  dimension: applicant_type {
+    type: string
+    sql: ${TABLE}.applicant_type ;;
+    description: ""
+  }
+
+  dimension: salesforce_url {
+    type: string
+    sql: ${TABLE}.salesforce_url ;;
+    description: ""
   }
 
   dimension: has_new_case {
@@ -158,7 +212,7 @@ view: fact_mobility_cases {
   dimension: deel_region {
     type: string
     sql: ${TABLE}.deel_region ;;
-    description: "Region the country is in, as defined by the RevOps team"
+    description: ""
   }
 
   dimension: sub_region {
@@ -216,6 +270,36 @@ view: fact_mobility_cases {
     ]
     sql: ${TABLE}.closed_at ;;
     description: "timestamp for record closure"
+  }
+
+  dimension_group: hidden_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.hidden_at ;;
+    description: ""
+  }
+
+  dimension_group: deleted_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.deleted_at ;;
+    description: ""
   }
 
   dimension: days_to_close {

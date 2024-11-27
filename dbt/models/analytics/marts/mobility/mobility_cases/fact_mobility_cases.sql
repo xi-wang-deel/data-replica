@@ -29,10 +29,13 @@ final as (
         cases.organization_id,
         cases.updated_by_id,
         cases.created_by_id,
+        process.gm_agent_id as current_process_assignee_id,
+
         -- new name for object visa/wav/via -> document
         coalesce(last_document.document_type_id, cases.visa_type_id) as document_type_id,
         cases.draft_contract_oid,
         cases.old_process_id,
+        cases.current_process_id,
 
         -- other case data
         cases.status,
@@ -42,10 +45,15 @@ final as (
         cases.closure_note,
         cases.origin,
         case
-            when cases.hidden_at is not null then 'soft_delete'
+            when cases.hidden_at is not null or cases.deleted_at is not null then 'soft_delete'
             when cases.old_process_id is not null then 'migrated'
             else 'original'
         end as case_migration_status,
+        cases.is_for_client,
+        cases.shown_to_applicant_after_closure,
+        cases.applicant_type,
+        cases.salesforce_url,
+        gm_prof.signature as current_process_assignee,
 
         -- new case data
         coalesce(cases.new_case_id is not null, false) as has_new_case,
@@ -63,6 +71,7 @@ final as (
         cases.updated_at,
         cases.closed_at,
         cases.hidden_at,
+        cases.deleted_at,
         datediff('days', cases.created_at, cases.closed_at) as days_to_close,
         datediff('days', cases.expected_completion_date, cases.closed_at) as days_difference_to_expected_completion_date
 
@@ -80,6 +89,10 @@ final as (
             on new_cases.case_type_id = new_case_types.case_type_id
         left join last_document
             on cases.case_id = last_document.case_id
+        left join {{ ref('stg_deel_mobility__processes') }} as process
+            on cases.current_process_id = process.process_id
+        left join {{ ref('stg_deel_public__profile') }} as gm_prof
+            on process.gm_agent_id = gm_prof.profile_uuid
 
 )
 

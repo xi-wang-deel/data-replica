@@ -23,7 +23,9 @@ with final as (
         draft_contract_oid,
         created_by as created_by_id,
         visa_type_id,
+        team_id,
         old_process_id,
+        current_process_id,
 
         -- Strings
         country,
@@ -31,12 +33,16 @@ with final as (
         closure_reason_type,
         closure_note,
         origin,
+        applicant_type,
+        salesforce_url,
 
 
         -- Numerics
 
         -- Booleans
         is_onboarding,
+        shown_to_applicant_after_closure,
+        is_for_client,
 
         -- Dates
         expected_completion_date::date as expected_completion_date,
@@ -46,6 +52,8 @@ with final as (
         updated_at,
         closed_at,
         hidden_at,
+        deleted_at,
+        salesforce_url_updated_at,
         _fivetran_synced
         -- Semi-structured data
 
