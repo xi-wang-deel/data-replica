@@ -642,3 +642,13 @@
     :bell: Here are today’s NL payroll cycle rejections:
   query_path: alert_queries/payroll_nl_cycles_rejected.sql
   
+- name: pdh_and_gd_long_dbt_runtimes
+  owner: data_platform
+  type: send_query_results_dm
+  schedule_interval: '@weekly'
+  channel: U07LQ3J2W3B # Thomas Couzineau
+  message: | 
+    These Product Data Hub and Golden Deel dbt models had an average runtime of more than 22 minutes last week.
+    Once the 2000s is reached (33 minutes) the query will fail in production. 
+    Consider review them for performance improvements
+  query_path: alert_queries/data_platform/pdh_and_gd_long_dbt_runtimes.sql
