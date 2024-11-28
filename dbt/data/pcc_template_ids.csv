@@ -9,7 +9,7 @@ phases_id,phases_name,groups_id,groups_name,tasks_id,tasks_name,tasks_label
 1,Payroll preparation,2,Download reports,30,Pre-submission documents,Pre submission documents
 2,Payroll package generation,3,Payroll package,9,Upload ICP G2N,Upload document
 2,Payroll package generation,3,Payroll package,10,Generate Deel G2N,Manual validation
-2,Payroll package generation,3,Payroll package,11,QA for Deel G2N,Manual validation
+2,Payroll package generation,3,Payroll package,11,Balancing flags,Manual validation
 2,Payroll package generation,3,Payroll package,12,Upload payslips,Upload document
 2,Payroll package generation,3,Payroll package,13,Payslip splitting,System processing
 2,Payroll package generation,3,Payroll package,14,Payslip matching,System processing
@@ -48,7 +48,7 @@ phases_id,phases_name,groups_id,groups_name,tasks_id,tasks_name,tasks_label
 1,Payroll preparation,5,Timesheets,315,Timesheet Reports,System processing
 2,Payroll Processing ,6,G2N,316,Upload ICP G2N ,Upload document
 2,Payroll Processing ,6,G2N,317,Generate Deel G2N,User synchronous call
-2,Payroll Processing ,6,G2N,318,[QA] Deel G2N QA (eor_output),System processing
+2,Payroll Processing ,6,G2N,318,Balancing flags,System processing
 2,Payroll Processing ,7,Payslips,319,Upload Payslips,Upload document
 2,Payroll Processing ,7,Payslips,320,[QA] Payslips QA (eor_payslips),System processing
 2,Payroll Processing ,7,Payslips,321,Payslip splitting,System processing
@@ -86,3 +86,14 @@ phases_id,phases_name,groups_id,groups_name,tasks_id,tasks_name,tasks_label
 2,Payroll Package generation,3,Payroll package,515,Funding request sent to client,Manual
 4,Publish Payslips,7,Payslips,512,GSC matching,Manual
 4,Publish Payslips,7,Payslips,513,Publish Payslips to employees,Manual
+5,Deel G2N Report,6,G2N,349,Payroll QA,Manual
+5,Deel G2N Report,6,G2N,351,Other QA flags,Manual
+5,Deel G2N Report,6,G2N,339,Previous to current cycle,Manual
+5,Deel G2N Report,6,G2N,350,Employee discrepancies,Manual
+5,Deel G2N Report,6,G2N,348,Negative or zero pay,Manual
+5,Deel G2N Report,6,G2N,347,Joiners and leavers,Manual
+6,Deel G2N Report,10,G2N,59,Payroll QA,Manual
+6,Deel G2N Report,10,G2N,54,Inputs vs outputs,Manual
+6,Deel G2N Report,10,G2N,58,Employee discrepancies,Manual
+6,Deel G2N Report,10,G2N,56,Negative or zero pay,Manual
+6,Deel G2N Report,10,G2N,60,Joiners and leavers,Manual
