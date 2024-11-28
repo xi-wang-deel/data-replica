@@ -37,6 +37,7 @@ view: +deposit_liabilities {
       organization_id,
       organization_name,
       sender_dim_legal_entity.legal_entity_name,
+      sender_dim_legal_entity.legal_entity_id,
       fintech__margin_payin.financial_transaction_id,
       fintech__margin_payin.financial_account_id,
       fintech__margin_payin.reconciliation_id,
