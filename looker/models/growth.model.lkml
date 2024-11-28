@@ -145,12 +145,11 @@ explore: acquisition_marketing_performance_product_daily {
     relationship: many_to_one
     sql_on: ${acquisition_marketing_performance_product_daily.unique_key_wo_product} = ${acquisition_marketing_performance_daily.unique_key};;
   }
-  join: marketing_campaigns {
+  join: tmp_marketing_campaigns {
     relationship: many_to_one
-    sql_on: lower(${acquisition_marketing_performance_product_daily.marketing_program}) = lower(${marketing_campaigns.marketing_program})
-          AND lower(${acquisition_marketing_performance_product_daily.traffic_source}) = lower(${marketing_campaigns.utm_source})
-          AND lower(${acquisition_marketing_performance_product_daily.campaign_join_key}) = lower(${marketing_campaigns.campaign_join_key})
-          AND lower(${marketing_campaigns.marketing_program_and_source}) not in ('webinar / webinar','prospect_email / hs_email','paid_other / hrm','paid_other / -1','no_marketing_program_attributed / partner','no_marketing_program_attributed / -1','event / partnership','event / partner','event / event','customer_braze_communications / braze');;
+    sql_on: lower(${acquisition_marketing_performance_product_daily.marketing_program}) = lower(${tmp_marketing_campaigns.marketing_program})
+          AND lower(${acquisition_marketing_performance_product_daily.traffic_source}) = lower(${tmp_marketing_campaigns.utm_source})
+          AND lower(${acquisition_marketing_performance_product_daily.campaign_join_key}) = lower(${tmp_marketing_campaigns.campaign_join_key});;
   }
 }
 

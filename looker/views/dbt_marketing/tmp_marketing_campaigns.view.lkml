@@ -1,0 +1,218 @@
+view: tmp_marketing_campaigns {
+  sql_table_name:
+   -- if dev -- dev_analytics.marketing.tmp_marketing_campaigns
+   -- if prod -- analytics.marketing.tmp_marketing_campaigns
+   ;;
+
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:NILAY TURMEN ;;
+## Created date:25/11/2024;;
+## Updated date:11/25/24;;
+## Description:'';;
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
+
+  dimension: unique_key {
+    primary_key: yes
+    type: string
+    hidden: yes
+    sql: ${TABLE}.unique_key ;;
+    description: "Surrogate key of campaign, source and marketing program. The unique identifier for our advertising campaigns."
+  }
+
+  dimension: campaign_id {
+    type: number
+    sql: ${TABLE}.campaign_id ;;
+    description: "The identifier of the campaign"
+  }
+
+  dimension: funnel_stage {
+    type: string
+    sql: ${TABLE}.funnel_stage ;;
+    description: "Lifecycle stage the campaign is targeting, e.g., awareness, conversion"
+    }
+
+    dimension: marketing_program {
+    type: string
+    hidden: yes
+    sql: ${TABLE}.marketing_program ;;
+    description: "The program the marketing campaign belongs to"
+  }
+
+  dimension: marketing_team {
+    type: string
+    sql: ${TABLE}.marketing_team ;;
+    description: "The team owning the budget for the campaign, e.g., Paid"
+  }
+
+  dimension: utm_source {
+    type: string
+    hidden: yes
+    sql: ${TABLE}.utm_source ;;
+    description: "UTM Source sent for the campaign"
+  }
+
+  dimension: campaign_name {
+    type: string
+    sql: ${TABLE}.campaign_name ;;
+    description: "The name fo the campaign"
+  }
+
+  dimension: campaign_join_key {
+    type: string
+    hidden: yes
+    sql: ${TABLE}.campaign_join_key ;;
+    description: "The field used to join different traffic sources. This will match the entity sent as utm_campaign
+    for each networks, either the name or ID of the campaign"
+  }
+
+  dimension: campaign_group {
+    type: string
+    sql: ${TABLE}.campaign_group ;;
+    description: "The campaign group info extracted from campaign name"
+  }
+
+  dimension: campaign_type {
+    type: string
+    sql: ${TABLE}.campaign_type ;;
+    description: "The campaign type info extracted from campaign name"
+  }
+
+  dimension: campaign_details {
+    type: string
+    sql: ${TABLE}.campaign_details ;;
+    description: "The details of campaign extracted from campaign name. It contains audience, targeting and other details of campaign"
+  }
+
+  dimension: campaign_category {
+    type: string
+    sql: ${TABLE}.campaign_category ;;
+    description: "The category of campaign extracted from campaign name"
+  }
+
+  dimension: business_unit {
+    type: string
+    sql: ${TABLE}.business_unit ;;
+    description: "Mapping of campaign category to deel business units"
+  }
+
+  dimension: primary_product_code {
+    type: string
+    sql: ${TABLE}.primary_product_code ;;
+    description: "Mapping of campaign category to deel primary product codes"
+  }
+
+  dimension: campaign_vendor {
+    type: string
+    sql: ${TABLE}.vendor ;;
+    description: "The vendor of campaign extracted from campaign name"
+  }
+
+  dimension: campaign_ad_type {
+    type: string
+    sql: ${TABLE}.ad_type ;;
+    description: "The ad type extracted from campaign name"
+  }
+
+  dimension: geo_info {
+    type: string
+    sql: ${TABLE}.geo_info ;;
+    description: "The geo info extracted from campaign name. It contains region, tier and country code info"
+  }
+
+  dimension: campaign_region {
+    type: string
+    sql: ${TABLE}.region ;;
+    description: "The region of the campaign"
+  }
+
+  dimension: campaign_tier {
+    type: string
+    sql: ${TABLE}.tier ;;
+    description: "The tier of the campaign"
+  }
+
+  dimension: campaign_country_code {
+    type: string
+    sql: ${TABLE}.country_code ;;
+    description: "The country the campaign is targeting"
+  }
+
+  dimension: deel_region {
+    type: string
+    sql: ${TABLE}.deel_region ;;
+    description: "Grouping of campaign region to deel region definitions. For instance: NAM + LATAM = AMS"
+  }
+
+  dimension: campaign_audience {
+    type: string
+    sql: ${TABLE}.audience ;;
+    description: "The audience the campaign is targeting"
+  }
+
+  dimension: campaign_targeting {
+    type: string
+    sql: ${TABLE}.targeting ;;
+    description: "The way the campaign is targeting the audience"
+  }
+
+  dimension: other_details {
+    type: string
+    sql: ${TABLE}.other_details ;;
+    description: "Other details of campaign"
+  }
+
+  dimension: segment {
+    type: string
+    sql: ${TABLE}.segment ;;
+    description: "Grouping of campaign company size to deel company segments"
+  }
+
+  dimension: is_searchbrand_type {
+    type: yesno
+    sql: ${TABLE}.is_searchbrand_type ;;
+    description: "The flag to identify whether the campaign is a search brand one"
+  }
+
+  dimension: is_abm_campaign {
+    type: yesno
+    sql: ${TABLE}.is_abm_campaign ;;
+    description: "The flag to identify whether the campaign is an ABM one"
+  }
+
+  dimension: has_utm_content {
+    type: number
+    sql: ${TABLE}.has_utm_content ;;
+    description: "The flag to identify whether the campaign source has content"
+  }
+
+  dimension_group: campaign_created {
+    type: time
+    timeframes: [date, week, month, quarter, year]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}.created_at ;;
+  }
+
+  dimension_group: campaign_last_seen {
+    type: time
+    timeframes: [date, week, month, quarter, year]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}.last_seen_at ;;
+  }
+
+#}
+
+}
