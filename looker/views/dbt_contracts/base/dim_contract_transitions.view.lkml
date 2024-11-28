@@ -17,6 +17,39 @@ view: dim_contract_transitions {
 
 #}
 
+############
+#---SETS---#
+############
+
+
+#{
+
+  set: detail {
+    fields: [
+      old_contract_oid,
+      old_organization_id,
+      old_hris_profile_id,
+      old_contract_type,
+      old_contract_type_main,
+      old_activated_at_date,
+      old_deactivated_at_date,
+      is_old_contract_shielded,
+      new_contract_oid,
+      new_organization_id,
+      new_hris_profile_id,
+      new_activated_at_month,
+      new_deactivated_at_date,
+      new_contract_type,
+      new_contract_type_main,
+      transition_status,
+      is_new_contract_shielded
+
+    ]
+  }
+
+
+#}
+
 ##################
 #---DIMENSIONS---#
 ##################
@@ -121,13 +154,6 @@ view: dim_contract_transitions {
     All successfully finished transitions are marked as TERMINATION_COMPLETED."
   }
 
-  dimension: is_old_contract_shielded {
-    type: yesno
-    sql: ${TABLE}.is_old_contract_shielded ;
-    group_label: "Old Contract";
-    description: "True if the old contract was a shielded contract"
-  }
-
   dimension: is_new_contract_shielded {
     type: yesno
     sql: ${TABLE}.is_new_contract_shielded ;;
@@ -135,6 +161,12 @@ view: dim_contract_transitions {
     description: "True if the new contract is a shielded contract"
   }
 
+  dimension: is_old_contract_shielded {
+    type: yesno
+    sql: ${TABLE}.is_old_contract_shielded ;;
+    group_label: "Old Contract"
+    description: "True if the old contract is a shielded contract"
+  }
 
   dimension_group: created_at {
     type: time
@@ -232,6 +264,15 @@ view: dim_contract_transitions {
     description: "Timestamp when the new contract got deactivated."
   }
 
+  dimension: days_to_reactivate {
+    group_label: "Contract Transitions"
+    label: "# Days to reactivation"
+    description: "Number of days between the deactivation date of the old contract and activation date of the new contract"
+    type: number
+    value_format: "0.00"
+    sql: datediff('day', ${TABLE}.old_deactivated_at, ${TABLE}.new_activated_at) ;;
+  }
+
 #}
 
 #################
@@ -244,42 +285,57 @@ view: dim_contract_transitions {
     type: count_distinct
     sql: ${contract_transition_id} ;;
     description: "Count all distinct transitions"
+    drill_fields: [detail*]
   }
 
   measure: count_old_contracts {
     type: count_distinct
     sql: ${old_contract_oid} ;;
     description: "Count distinct contracts that have transitioned from"
+    drill_fields: [detail*]
   }
 
   measure: count_new_contracts {
     type: count_distinct
     sql: ${new_contract_oid} ;;
     description: "Count distinct contracts that are being/have been transitioned into"
+    drill_fields: [detail*]
   }
 
   measure: count_old_organizations {
     type: count_distinct
     sql: ${old_organization_id} ;;
     description: "Count distinct organizations of contracts that have transitioned from"
+    drill_fields: [detail*]
   }
 
   measure: count_new_organizations {
     type: count_distinct
     sql: ${new_organization_id} ;;
     description: "Count distinct organizations of contracts that are being/have been transitioned into"
+    drill_fields: [detail*]
   }
 
   measure: count_old_hris_profiles {
     type: count_distinct
     sql: ${old_hris_profile_id} ;;
     description: "Count distinct hris profiles of contracts that have transitioned from"
+    drill_fields: [detail*]
   }
 
   measure: count_new_hris_profiles {
     type: count_distinct
     sql: ${new_hris_profile_id} ;;
     description: "Count distincthris profiles of contracts that are being/have been transitioned into"
+    drill_fields: [detail*]
+  }
+
+  measure: avg_days_to_reactivate{
+    type: average
+    sql: ${days_to_reactivate} ;;
+    value_format_name: duration_days
+    description: "AVG number of days between the deactivation date of the old contract and activation date of the new contract"
+    drill_fields: [detail*]
   }
 
 #}

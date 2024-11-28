@@ -27,7 +27,7 @@ with final as (
         ct.new_contract_type_main,
         ct.transition_status,
 
-        -- Booelans,
+        -- Booelans
         c_old.is_shielded as is_old_contract_shielded,
         c_new.is_shielded as is_new_contract_shielded,
 
@@ -43,7 +43,7 @@ with final as (
         left join {{ ref('int_contracts') }} as c_old
             on ct.old_contract_oid = c_old.contract_oid
         left join {{ ref('int_contracts') }} as c_new
-            on ct.new_contract_oid = c_old.contract_oid
+            on ct.new_contract_oid = c_new.contract_oid
 
 )
 
