@@ -132,7 +132,7 @@ view: attribution {
 
   dimension: paid_ads_okr_channel_grouping {
     group_label: "Paid Ads OKRs: Groupings"
-    label: "UTM: Paid Ads OKR Grouping"
+    label: "Paid Ads OKR: Channel Grouping"
     type: string
     sql: case
     --Acquisition
@@ -168,10 +168,10 @@ view: attribution {
     when ${utm_medium} = 'sponsored-newsletter' then 'Consider - Newsletter'
     when ${utm_medium} = 'paid-content-syndication' and ${marketing_campaigns.campaign_group} in ('engage','consider') then 'Consider - ContentSync'
     when ${utm_medium} = 'sponsored-post' and ${marketing_campaigns.campaign_group} in ('engage','consider') then 'Consider - SponsoredPost'
-    when ${marketing_campaigns.campaign_group} = 'consider' and ${utm_medium} in ('paid-search','paid-search') then 'Consider - Test Paid-Search'
-    when ${marketing_campaigns.campaign_group} = 'consider' and ${utm_medium} in ('paid-social','paid-social') then 'Consider - Test Paid-Social'
+    when ${marketing_campaigns.campaign_group} = 'consider' and ${utm_medium} in ('paid-search') then 'Consider - Test Paid-Search'
+    when ${marketing_campaigns.campaign_group} = 'consider' and ${utm_medium} in ('paid-social') then 'Consider - Test Paid-Social'
     when ${utm_source} = 'demandbase' and ${marketing_campaigns.campaign_group} = 'engage' then 'Consider - Test Display'
-    when ${utm_medium} = 'native-ads' and ${utm_source} = 'bing' and ${marketing_campaigns.campaign_group} = 'engage' then 'Consider - Test Paid Social '
+    when ${utm_medium} = 'native-ads' and ${utm_source} = 'bing' and ${marketing_campaigns.campaign_group} = 'engage' then 'Consider - Test Paid-Social'
     when ${marketing_campaigns.campaign_group} = 'consider' then 'Consider - TestChannels'
     else 'other' end ;;
   }
