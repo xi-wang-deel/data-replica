@@ -377,7 +377,7 @@ base_refunds as (
         fi.payment_amount_usd,
         ft.transaction_id
     from {{ ref('fintech_margin_refund_payin') }} as rp
-        left join {{ ref('base_invoices') }} as fi
+        left join {{ ref('int_child_invoices') }} as fi
             on rp.invoice_id = fi.parent_invoice_id
         left join int_transactions as ft
             on fi.invoice_id = ft.invoice_id
@@ -424,7 +424,10 @@ base_contractors_balance as (
         -- Booleans
         (rank() over (partition by cb.profile_id, cb.transaction_currency order by cb.paid_at desc) = 1) as is_current_balance,
         row_number()
-            over (partition by cb.profile_id, cb.paid_at::date order by cb.paid_at desc, abs(cumulative_sum_amount_local_currency) asc)
+            over (
+                partition by cb.profile_id, cb.paid_at::date
+                order by cb.paid_at desc, cb.transaction_type desc, abs(amount_local_currency) desc, abs(cumulative_sum_amount_local_currency) asc
+            )
         = 1 as is_eod_balance,
         dp.is_contractor_blocked,
         do.is_trading_company,
