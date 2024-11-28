@@ -16,10 +16,11 @@ with final as (
         objectable_id,
         company_id,
         source_objectable_id,
+        
         -- Strings
+        {{ convert_pascal_to_snake_case('objectable_type') }} as objectable_type,
+        {{ convert_pascal_to_snake_case('source_objectable_type') }} as source_objectable_type,
 
-        objectable_type,
-        source_objectable_type,
         -- Numerics
 
         -- Booleans

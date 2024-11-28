@@ -61,3 +61,11 @@ macros:
       - name: ratings
         type: integer
         description: Column with individual CSAT ratings.
+
+  - name: convert_pascal_to_snake_case
+    description: |
+      Converts a PascalCase string into snake_case
+    arguments:
+      - name: input_string
+        type: string
+        description: The PascalCase string to convert

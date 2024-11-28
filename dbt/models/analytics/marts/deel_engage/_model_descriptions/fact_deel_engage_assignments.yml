@@ -46,3 +46,7 @@ models:
       - name: updated_at
         description: |
           {{ doc("stg_deel_engage__assignments__updated_at") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}

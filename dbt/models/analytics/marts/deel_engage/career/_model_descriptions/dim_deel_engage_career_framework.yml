@@ -36,6 +36,10 @@ models:
         description: |
           {{ doc("stg_deel_engage__role_card_groups__role_card_group_name") }}
 
+      - name: role_card_group_id
+        description: |
+          {{ doc("stg_deel_engage__role_card_groups__role_card_group_id") }}
+
       - name: career_leveling_structure_name
         description: |
           {{ doc("stg_deel_engage__career_leveling_frameworks__career_leveling_framework_name") }}

@@ -24,7 +24,7 @@ with final as (
 
         -- strings
         -- converting camelCase to snake_case
-        lower(regexp_replace(type, '([a-z])([A-Z])', '\\1_\\2')) as feedback_type,
+        {{ convert_pascal_to_snake_case('type') }} as feedback_type,
 
         -- timestamps
         submitted_at,

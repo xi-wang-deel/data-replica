@@ -5,7 +5,7 @@
     materialized = 'view',
     schema = 'deel_hr_suite',
     unique_key = 'ai_creation_request_id',
-    tags = ['hourly', 'deel_hr_suite']
+    tags = ['daily', 'deel_hr_suite', 'engage']
   )
 }}
 

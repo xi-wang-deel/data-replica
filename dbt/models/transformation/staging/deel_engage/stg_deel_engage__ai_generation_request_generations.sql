@@ -17,7 +17,7 @@ with final as (
         generation_id,
 
         -- Strings
-        generation_type,
+        {{ convert_pascal_to_snake_case('generation_type') }} as generation_type,
 
         -- Timestamps
         ai_generation_finished_at,

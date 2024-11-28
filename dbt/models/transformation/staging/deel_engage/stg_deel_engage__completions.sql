@@ -21,7 +21,7 @@ with final as (
 
         -- strings
         -- converting camelCase to snake_case
-        lower(regexp_replace(completable_type, '([a-z])([A-Z])', '\\1_\\2')) as completable_type,
+        {{ convert_pascal_to_snake_case('completable_type') }} as completable_type,
 
         -- numerics
         percentage,

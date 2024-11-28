@@ -13,6 +13,7 @@ with final as (
         rc.title as career_path_name,
         rc.created_at as career_path_created_at,
         rcg.role_card_group_name as career_framework_name,
+        rcg.role_card_group_id,
         rcg.created_at as career_framework_created_at,
         clf.career_leveling_framework_name as career_leveling_structure_name,
         clf.created_at as career_leveling_structure_created_at

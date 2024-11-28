@@ -20,8 +20,8 @@ with final as (
         duplicated_from_id,
 
         -- Strings
-        lower(regexp_replace(linkable_type, '([a-z])([A-Z])', '\\1_\\2')) as linkable_type,
-        lower(regexp_replace(resourceable_type, '([a-z])([A-Z])', '\\1_\\2')) as resourceable_type,
+        {{ convert_pascal_to_snake_case('linkable_type') }} as linkable_type,
+        {{ convert_pascal_to_snake_case('resourceable_type') }} as resourceable_type,
 
         -- Booleans
         is_mandatory,

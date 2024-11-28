@@ -32,6 +32,10 @@ models:
         description: |
           {{ doc("stg_deel_engage__role_cards__created_at") }}
 
+      - name: role_card_group_id
+        description: |
+          {{ doc("stg_deel_engage__role_card_groups__role_card_group_id") }}
+
       - name: career_framework_name
         description: |
           {{ doc("stg_deel_engage__role_card_groups__role_card_group_name") }}

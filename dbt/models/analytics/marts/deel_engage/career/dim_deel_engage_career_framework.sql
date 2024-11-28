@@ -16,6 +16,7 @@ with final as (
         career_path_name,
         career_path_created_at,
         career_framework_name,
+        role_card_group_id,
         career_framework_created_at,
         career_leveling_structure_name,
         career_leveling_structure_created_at
