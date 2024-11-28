@@ -174,6 +174,7 @@ def generate_dev_environment(prefix: str, db: str, manual_config: bool = False):
     # No need to add create stage for now as it developer owns the schemas.
     stage_grants = """
         grant ownership on all stages in database IDENTIFIER($dev_env) to role PLATFORM_DEVELOPER revoke current grants;
+        grant usage on all stages in database IDENTIFIER($dev_env) to role DEV_AIRFLOW_ROLE;
     """
     reporter_grants = """
         grant usage on database IDENTIFIER($dev_env) to role {role};
@@ -243,6 +244,17 @@ def generate_dev_environment(prefix: str, db: str, manual_config: bool = False):
         "customer_analytics_reporting",
     ):
         sql += clone_sql + developer_grants
+
+        # TODO: Remove the below privileges once the sales commissions on Deel admin panel integration is done.
+        # temp fix remove once we remove future grants for deel_admin_panel. This role has permissions at
+        # the schema level, which will take precedence over future grants at DB level.
+
+        if db.lower() == "outbound_integrations" and original_prefix == "dev":
+            sql += """
+               grant ownership on all tables in schema dev_outbound_integrations.dbt_deel_admin_panel to role developer;
+               grant ownership on future tables in schema dev_outbound_integrations.dbt_deel_admin_panel
+               to role developer;
+            """
     # granting select on all tables for the people_analytics_reader for access from Looker.
     elif db.lower() == "people_analytics":
         sql += (

@@ -59,24 +59,24 @@ def snowflake_connection(
             "role": snowflake_extra["extra__snowflake__role"],
             "warehouse": snowflake_extra["extra__snowflake__warehouse"],
         }
+    # TODO: Take all parameters from the snowflake config once the connection Secrets back end is setup.
     elif airflow_env == "dev":
-
-        key_content = Secrets.get_secret("SNOWFLAKE_DRONE_USER_PRIVATE_KEY")
+        logging.info("Using dev snowflake connection")
+        key_content = Secrets.get_secret("SNOWFLAKE_DEV_AIRFLOW_USER_PRIVATE_KEY")
         key_passphrase = Secrets.get_secret(
-            "SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE"
+            "SNOWFLAKE_DEV_AIRFLOW_USER_PRIVATE_KEY_PASSPHRASE"
         )
-        print("Key content:", key_content)
         pk = get_private_key(
             key_path="", key_content=key_content, passphrase=key_passphrase
         )
         snowflake_account = Secrets.get_secret("SNOWFLAKE_ACCOUNT")
-        snowflake_user = Secrets.get_secret("SNOWFLAKE_DRONE_USER")
+        snowflake_user = snowflake_config.login
         config = {
             "user": snowflake_user,
             "account": snowflake_account,
             "private_key": pk,
-            "role": "CLONER",
-            "warehouse": "CI_TESTING",
+            "role": "DEV_AIRFLOW_ROLE",
+            "warehouse": "DEV_AIRFLOW",
         }
     elif user == "dbt":
         # pk_path = Secrets.get_secret("SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH")

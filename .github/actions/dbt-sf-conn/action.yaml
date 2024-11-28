@@ -38,10 +38,10 @@ runs:
       with:
         cmd: |
           yq -i '.snowflake.outputs.transformation.threads = 12' 'dbt/profiles.yml'
-          yq -i '.snowflake.outputs.transformation.role = "cloner"' 'dbt/profiles.yml'
+          yq -i '.snowflake.outputs.transformation.role = "DEV_AIRFLOW_ROLE"' 'dbt/profiles.yml'
           yq -i '.snowflake.outputs.transformation.database = "${{ env.DB_PREFIX }}_TRANSFORMATION"' 'dbt/profiles.yml'
-          yq -i '.snowflake.outputs.transformation.warehouse = "CI_TESTING"' 'dbt/profiles.yml'
-          yq -i '.snowflake.outputs.transformation.query_tag = "${{ env.DB_PREFIX }}_DBT_CI"' 'dbt/profiles.yml'
+          yq -i '.snowflake.outputs.transformation.warehouse = "DEV_AIRFLOW"' 'dbt/profiles.yml'
+          yq -i '.snowflake.outputs.transformation.query_tag = "${{ env.DB_PREFIX }}_AIRFLOW_DBT"' 'dbt/profiles.yml'
           yq -i '.snowflake.outputs.analytics.database = "${{ env.DB_PREFIX }}_analytics"' 'dbt/profiles.yml'
           yq -i '.snowflake.outputs.analitics.database = "${{ env.DB_PREFIX }}_analitics"' 'dbt/profiles.yml'
           yq -i '.snowflake.outputs.people_analytics.database = "${{ env.DB_PREFIX }}_people_analytics"' 'dbt/profiles.yml'

@@ -60,14 +60,12 @@ class EnvVarPlugin(AirflowPlugin):
 
         # Set dbt profile vars for Staging and Prod environments
         if airflow_env == "dev":
-            os.environ["SNOWFLAKE_DBT_USER"] = doppler_secrets.get(
-                "SNOWFLAKE_DRONE_USER"
-            )
+            os.environ["SNOWFLAKE_DBT_USER"] = doppler_secrets.get("SNOWFLAKE_DEV_AIRFLOW_USER")
             os.environ["SNOWFLAKE_DBT_USER_PRIVATE_KEY"] = doppler_secrets.get(
-                "SNOWFLAKE_DRONE_USER_PRIVATE_KEY"
+                "SNOWFLAKE_DEV_AIRFLOW_USER_PRIVATE_KEY"
             )
             os.environ["SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE"] = (
-                doppler_secrets.get("SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE")
+                doppler_secrets.get("SNOWFLAKE_DEV_AIRFLOW_USER_PRIVATE_KEY_PASSPHRASE")
             )
         if airflow_env == "prod":
             os.environ["SNOWFLAKE_DBT_USER"] = doppler_secrets.get("SNOWFLAKE_DBT_USER")

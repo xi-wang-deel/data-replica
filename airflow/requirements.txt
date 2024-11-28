@@ -3,6 +3,7 @@
 apache-airflow-providers-slack
 apache-airflow-providers-snowflake
 apache-airflow-providers-amazon
+apache-airflow-providers-cncf-kubernetes
 python-dotenv
 beautifulsoup4
 cron-descriptor

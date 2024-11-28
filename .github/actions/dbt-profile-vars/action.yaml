@@ -13,7 +13,16 @@ runs:
           id: dbt-profile-vars          
           shell: bash
           run: |
-            if [[ ${{ inputs.environment }} == "ci" || "${{ inputs.environment }}" == "dev" ]]; then
+            if [[ "${{ inputs.environment }}" == "dev" ]]; then
+                echo "Setting the profile vars for the dev environment."
+                echo "SNOWFLAKE_DBT_USER=${DATA_PROD_DOPPLER_SNOWFLAKE_DEV_AIRFLOW_USER}" >> $GITHUB_ENV
+                echo "SNOWFLAKE_DBT_USER_PRIVATE_KEY<<EOF" >> $GITHUB_ENV
+                echo "${DATA_PROD_DOPPLER_SNOWFLAKE_DEV_AIRFLOW_USER_PRIVATE_KEY}" >> $GITHUB_ENV
+                echo "EOF" >> $GITHUB_ENV
+                echo "SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE=${DATA_PROD_DOPPLER_SNOWFLAKE_DEV_AIRFLOW_USER_PRIVATE_KEY_PASSPHRASE}" >> $GITHUB_ENV
+                echo "SNOWFLAKE_ACCOUNT=${DATA_PROD_DOPPLER_SNOWFLAKE_ACCOUNT}" >> $GITHUB_ENV
+            fi
+            if [[ ${{ inputs.environment }} == "ci" ]]; then
                 echo "Setting the profile vars for the ci environment."
                 echo "SNOWFLAKE_DBT_USER=${DATA_PROD_DOPPLER_SNOWFLAKE_DRONE_USER}" >> $GITHUB_ENV
                 echo "SNOWFLAKE_DBT_USER_PRIVATE_KEY<<EOF" >> $GITHUB_ENV
