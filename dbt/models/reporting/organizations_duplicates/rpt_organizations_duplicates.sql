@@ -32,7 +32,7 @@ organizations_most_frequent_email_domain as (
 ),
 
 -- enrich organizations with duplicates information
-final as (
+join_organizations_with_duplicates as (
     select
         o.organization_id,
         datediff(month, o.created_date, current_date) as months_since_org_creation,
@@ -41,6 +41,7 @@ final as (
         iff(o.first_real_invoice_created_at is not null, true, false) as has_real_invoices,
         coalesce(omfed.nb_admins_on_organization, 0) as nb_admins_on_organization,
         omfed.most_frequent_email_domain,
+
         iff(
             omfed.organization_id is not null,
             count(*) over (partition by omfed.most_frequent_email_domain) > 1,
@@ -64,13 +65,24 @@ final as (
 
     from {{ ref('dim_organization') }} as o
         left join organizations_most_frequent_email_domain as omfed on o.organization_id = omfed.organization_id
+),
+
+final as (
+    select
+        organization_id,
+        nb_admins_on_organization,
+        most_frequent_email_domain,
+        nb_duplicates,
+        is_dead_organization,
+        iff(
+            is_dead_organization,
+            array_agg(iff(is_dead_organization, null, organization_id))
+                over (partition by most_frequent_email_domain),
+            null
+        ) as non_dead_duplicates_organizations
+    from join_organizations_with_duplicates
+    where has_duplicates = true
 )
 
-select
-    organization_id,
-    nb_admins_on_organization,
-    most_frequent_email_domain,
-    has_duplicates,
-    nb_duplicates,
-    is_dead_organization
+select *
 from final

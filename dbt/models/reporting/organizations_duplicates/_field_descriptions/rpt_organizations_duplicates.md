@@ -14,3 +14,7 @@ Boolean that indicates if the organization is considered dead: organization that
 than 6 months ago, with only 1 admin, zero or one entity, no revenue and no contract.
 These organizations should be cleaned up
 {% enddocs %}
+
+{% docs rpt_organizations_duplicates__non_dead_duplicates_organizations %}
+For a given dead organization, array that contains the list of duplicates non-dead organizations 
+{% enddocs %}

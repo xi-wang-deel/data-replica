@@ -27,3 +27,7 @@ models:
       - name: is_dead_organization
         description: |
           {{ doc("rpt_organizations_duplicates__is_dead_organization") }}
+
+      - name: non_dead_duplicates_organizations
+        description: |
+          {{ doc("rpt_organizations_duplicates__non_dead_duplicates_organizations") }}
