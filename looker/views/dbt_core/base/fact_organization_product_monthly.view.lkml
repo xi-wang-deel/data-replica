@@ -468,7 +468,7 @@ view: fact_organization_product_monthly {
     hidden: yes
     type: yesno
     sql: ${TABLE}.is_organization_new ;;
-    description: ""
+    description: "Based on the Organization Lifecycle Status, whether the Primary Product Revenue is considered New Logo."
   }
 
   dimension: saas_revenue_usd_0m_dim {
@@ -1071,6 +1071,80 @@ view: fact_organization_product_monthly {
     type: sum
     sql: ${TABLE}.arr_usd ;;
     description: "Annual Recurring Revenue (ARR) is the total money we expect to make from our subscription services in a year. It helps us understand our steady income from ongoing subscriptions, excluding one-time fees and variable charges."
+  }
+
+  measure: new_logo_revenue_usd {
+    label: "New Logo Revenue USD"
+    type: sum
+    sql: ${TABLE}.new_logo_revenue_usd ;;
+    description: "All Revenue when Organization Lifecycle Status is New Logo. New Logo is in the first month where a customer generates SaaS revenue for the first time or after 6 months of no SaaS revenue."
+    drill_fields: [detail*, new_logo_revenue_usd]
+    value_format_name: currency_value_format
+  }
+
+  measure: cross_sell_revenue_usd {
+    label: "Cross-Sell Revenue USD"
+    type: sum
+    sql: ${TABLE}.cross_sell_revenue_usd ;;
+    description: "All Revenue when Organization Lifecycle Status is Cross-Sell. Cross-Sell is in the first month where an existing customer has generated SaaS revenue in the last 6 months, but not for this primary product."
+    drill_fields: [detail*, cross_sell_revenue_usd]
+    value_format_name: currency_value_format
+  }
+
+  measure: existing_business_revenue_usd {
+    label: "Existing Business Revenue USD"
+    type: sum
+    sql: ${TABLE}.existing_business_revenue_usd ;;
+    description: "All Revenue when Organization Lifecycle Status is Existing Business. Existing Business is all revenue not considered New Logo or Cross-Sell, meaning the primary product had SaaS Revenue within the last 6 months."
+    drill_fields: [detail*, existing_business_revenue_usd]
+    value_format_name: currency_value_format
+  }
+
+  measure: existing_business_revenue_usd_mom {
+    label: "Existing Business Revenue USD Month-over-Month"
+    type: sum
+    sql: ${TABLE}.existing_business_revenue_usd_mom ;;
+    description: "Month-over-Month change in Existing Business Revenue USD."
+    drill_fields: [detail*, existing_business_revenue_usd_mom]
+    value_format_name: currency_value_format
+
+  }
+
+  measure: new_logo_saas_revenue_usd {
+    label: "New Logo SaaS Revenue USD"
+    type: sum
+    sql: ${TABLE}.new_logo_saas_revenue_usd ;;
+    description: "SaaS Revenue when Organization Lifecycle Status is New Logo. New Logo is in the first month where a customer generates SaaS revenue for the first time or after 6 months of no SaaS revenue."
+    drill_fields: [detail*, new_logo_saas_revenue_usd]
+    value_format_name: currency_value_format
+  }
+
+  measure: cross_sell_saas_revenue_usd {
+    label: "Cross-Sell SaaS Revenue USD"
+    type: sum
+    sql: ${TABLE}.cross_sell_saas_revenue_usd ;;
+    description: "SaaS Revenue when Organization Lifecycle Status is Cross-Sell. Cross-Sell is in the first month where an existing customer has generated SaaS revenue in the last 6 months, but not for this primary product."
+    drill_fields: [detail*, cross_sell_saas_revenue_usd]
+    value_format_name: currency_value_format
+  }
+
+  measure: existing_business_saas_revenue_usd {
+    label: "Existing Business SaaS Revenue USD"
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.existing_business_saas_revenue_usd ;;
+    description: "SaaS Revenue when Organization Lifecycle Status is Existing Business. Existing Business is all revenue not considered New Logo or Cross-Sell, meaning the primary product had SaaS Revenue within the last 6 months."
+    drill_fields: [detail*, existing_business_saas_revenue_usd]
+    value_format_name: currency_value_format
+  }
+
+  measure: existing_business_saas_revenue_usd_mom {
+    label: "Existing Business SaaS Revenue USD Month-over-Month"
+    type: sum
+    sql: ${TABLE}.existing_business_saas_revenue_usd_mom ;;
+    description: "Month-over-Month change in Existing Business SaaS Revenue USD."
+    drill_fields: [detail*, existing_business_saas_revenue_usd_mom]
+    value_format_name: currency_value_format
   }
 
   measure: saas_revenue_usd_0m_m {

@@ -329,6 +329,25 @@ dimension: has_product {
     drill_fields: [detail*, sum_arr_usd]
   }
 
+  measure: existing_business_revenue_usd_mom_pct {
+    group_label: "Revenue"
+    label: "% Change Existing Business Revenue - Month-over-Month"
+    description: "Month-over-Month percentage change in Existing Business Revenue USD."
+    type: number
+    value_format_name: percent_1
+    sql: ${existing_business_revenue_usd_mom} / nullif(${existing_business_revenue_usd} - ${existing_business_revenue_usd_mom}, 0) ;;
+    drill_fields: [detail*, existing_business_revenue_usd, existing_business_revenue_usd_mom, existing_business_revenue_usd_mom_pct]
+  }
+
+  measure: existing_business_saas_revenue_usd_mom_pct {
+    group_label: "Revenue"
+    label: "% Change Existing Business SaaS Revenue - Month-over-Month"
+    description: "Month-over-Month percentage change in Existing Business SaaS Revenue USD."
+    type: number
+    value_format_name: percent_1
+    sql: ${existing_business_saas_revenue_usd_mom} / nullif(${existing_business_saas_revenue_usd} - ${existing_business_saas_revenue_usd_mom}, 0) ;;
+    drill_fields: [detail*, existing_business_saas_revenue_usd, existing_business_saas_revenue_usd_mom, existing_business_saas_revenue_usd_mom_pct]
+  }
 
   measure: count_distinct_organizations_generating_revenue {
     group_label: "Organizations"

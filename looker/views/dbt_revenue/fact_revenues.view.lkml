@@ -259,6 +259,12 @@ view: revenues {
     description: "The internal company (Deel, PayGroup, or PaySpace) that manages this revenue stream."
   }
 
+  dimension: org_product_lifecycle_status {
+    type: string
+    sql: ${TABLE}.org_product_lifecycle_status ;;
+    description: "Classifying revenues by new_logo, cross_sell, or existing_business, depending on whether the primary product had SaaS Revenue in the last 6 months."
+  }
+
 
   ####### CUSTOM DIMENSIONS #######
 
