@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: rpt_mobility_customer_h1b_activity
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+      Table containing all companies that requested H1B visas since 2017 and their relationships with Deel
+
+    columns:
+      - name: employer
+        description: |
+          {{ doc("stg_deel_mobility__h1b_visa_customers__employer") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: opportunity_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}
+
+      - name: prospect_id
+        description: |
+          {{ doc("deel_marketing_int_salesforce_prospects__prospect_id") }}
+
+      - name: has_mobility_case
+        description: |
+          {{ doc("rpt_mobility_customer_h1b_activity__has_mobility_case") }}
+
+      - name: last_request_year
+        description: |
+          {{ doc("rpt_mobility_customer_h1b_activity__last_request_year") }}
+
+      - name: total_h1b_approvals
+        description: |
+          {{ doc("rpt_mobility_customer_h1b_activity__total_h1b_approvals") }}
