@@ -100,7 +100,10 @@ view: ba_benefit_enrollment_history {
 
   dimension: benefit_provider_name {
     type: string
-    sql: ${TABLE}.benefit_provider_name ;;
+    sql: case
+            when ${TABLE}.benefit_provider_name in ('United Healthcare', 'UnitedHealthcare', 'UnitedHealthcare 2024') then 'UnitedHealthcare' --Multiple names of the same provider in Admin
+            else ${TABLE}.benefit_provider_name
+         end;;
     description: "Benefit Provider Name"
   }
 
