@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: stg_deel_payroll_control_center__task_overdue_justifications
+    config:
+      group: payroll
+    description:  |
+
+      This table stores the justifications and reasons for overdue tasks in the Payroll Control Center, along with related details.
+
+    columns:
+      - name: overdue_justifications_id
+        description: |
+          {{ doc("stg_deel_payroll_control_center__task_overdue_justifications__overdue_justifications_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: tracking_cycle_id
+        description: |
+          {{ doc("stg_deel_payroll_control_center__task_overdue_justifications__tracking_cycle_id") }}
+
+      - name: eta
+        description: |
+          {{ doc("stg_deel_payroll_control_center__task_overdue_justifications__eta") }}
+
+      - name: justification
+        description: |
+          {{ doc("stg_deel_payroll_control_center__task_overdue_justifications__justification") }}
+
+      - name: reason
+        description: |
+          {{ doc("stg_deel_payroll_control_center__task_overdue_justifications__reason") }}
+
+      - name: ticket_link
+        description: |
+          {{ doc("stg_deel_payroll_control_center__task_overdue_justifications__ticket_link") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_payroll_control_center__task_overdue_justifications__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_payroll_control_center__task_overdue_justifications__updated_at") }}
