@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: stg_outreach_data_connection
+    config:
+      group: sales
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_outreach_data_connection__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: outreach_data_connection_id
+        description: |
+          {{ doc("stg_outreach_data_connection__outreach_data_connection_id") }}
+ 
+      - name: outreach_data_connection_parent_id
+        description: |
+          {{ doc("stg_outreach_data_connection__outreach_data_connection_parent_id") }}
+
+      - name: outreach_data_connection_parent_type
+        description: |
+          {{ doc("stg_outreach_data_connection__outreach_data_connection_parent_type") }}
+      
+      - name: outreach_data_connection_type
+        description: |
+          {{ doc("stg_outreach_data_connection__outreach_data_connection_type") }}
+

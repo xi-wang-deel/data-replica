@@ -3,7 +3,7 @@
 {{ config(
     materialized = 'table',
     schema = 'sales',
-    tags = ['salesforce']
+    tags = ['daily']
 ) }}
 
 with outreach_emails as (

@@ -1,11 +1,12 @@
 version: 2
 
 models:
-  - name: stg_outreach_users
+  - name: outreach_calls
     config:
       group: sales
     columns:
-      - name: outreach_user_id
+      - name: outreach_call_id
+        description: ""
         data_tests:
           - unique
           - not_null

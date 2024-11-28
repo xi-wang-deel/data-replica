@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: stg_outreach_call_purpose
+    config:
+      group: sales
+    columns:
+      - name: call_purpose_id
+        description: |
+          {{ doc("stg_outreach_call_purpose__call_purpose_id") }}
+        data_tests:
+          - unique
+          - not_null
+                
+      - name: call_purpose
+        description: |
+          {{ doc("stg_outreach_call_purpose__call_purpose") }}

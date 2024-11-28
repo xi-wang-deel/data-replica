@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: rpt_outreach_emails
+  - name: outreach_emails
     config:
       group: sales
     columns:

@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: stg_outreach_prospects
+    config:
+      group: sales
+    columns:
+      - name: outreach_prospect_id
+        description: |
+          {{ doc("stg_outreach_prospects__outreach_prospect_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: relationship_account_id
+        description: |
+          {{ doc("stg_outreach_prospects__relationship_account_id") }}
+                
+      - name: prospect_company
+        description: |
+          {{ doc("stg_outreach_prospects__prospect_company") }}
+                
+      - name: prospect_name
+        description: |
+          {{ doc("stg_outreach_prospects__prospect_name") }}
+                
+      - name: propsect_job_title
+        description: |
+          {{ doc("stg_outreach_prospects__propsect_job_title") }}

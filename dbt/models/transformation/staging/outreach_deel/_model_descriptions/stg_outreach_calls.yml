@@ -1,0 +1,53 @@
+version: 2
+
+models:
+  - name: stg_outreach_calls
+    config:
+      group: sales
+    columns:
+      - name: outreach_call_id
+        description: |
+          {{ doc("stg_outreach_calls__outreach_call_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: relationship_user_id
+        description: |
+          {{ doc("stg_outreach_calls__relationship_user_id") }}
+                
+      - name: relationship_prospect_id
+        description: |
+          {{ doc("stg_outreach_calls__relationship_prospect_id") }}
+                
+      - name: relationship_call_purpose_id
+        description: |
+          {{ doc("stg_outreach_calls__relationship_call_purpose_id") }}
+                
+      - name: relationship_call_disposition_id
+        description: |
+          {{ doc("stg_outreach_calls__relationship_call_disposition_id") }}
+                
+      - name: call_state
+        description: |
+          {{ doc("stg_outreach_calls__call_state") }}
+                
+      - name: call_notes
+        description: |
+          {{ doc("stg_outreach_calls__call_notes") }}
+                
+      - name: call_dialed_at
+        description: |
+          {{ doc("stg_outreach_calls__call_dialed_at") }}
+                
+      - name: call_answered_at
+        description: |
+          {{ doc("stg_outreach_calls__call_answered_at") }}
+                          
+      - name: call_completed_at
+        description: |
+          {{ doc("stg_outreach_calls__call_completed_at") }}
+                          
+      - name: call_created_at
+        description: |
+          {{ doc("stg_outreach_calls__call_created_at") }}

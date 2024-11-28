@@ -2,8 +2,8 @@
 
 {{ config(
     materialized = 'table',
-    schema = 'dbt_emails',
-    tags = ['daily', 'emails']
+    schema = 'outreach_deel',
+    tags = ['daily']
 ) }}
 
 select

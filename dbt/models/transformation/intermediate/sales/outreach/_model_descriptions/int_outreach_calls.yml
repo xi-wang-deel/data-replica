@@ -1,0 +1,89 @@
+version: 2
+
+models:
+  - name: int_outreach_calls
+    config:
+      group: sales
+    columns:
+      - name: outreach_call_id
+        description: |
+          {{ doc("stg_outreach_calls__outreach_call_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: call_state
+        description: |
+          {{ doc("stg_outreach_calls__call_state") }}
+
+      - name: call_notes
+        description: |
+          {{ doc("stg_outreach_calls__call_notes") }}
+
+      - name: call_dialed_at
+        description: |
+          {{ doc("stg_outreach_calls__call_dialed_at") }}
+
+      - name: call_answered_at
+        description: |
+          {{ doc("stg_outreach_calls__call_answered_at") }}
+
+      - name: call_completed_at
+        description: |
+          {{ doc("stg_outreach_calls__call_completed_at") }}
+
+      - name: call_created_at
+        description: |
+          {{ doc("stg_outreach_calls__call_created_at") }}
+
+      - name: salesforce_user_id
+        description: |
+          {{ doc("int_outreach_calls__salesforce_user_id") }}
+
+      - name: salesforce_account_id
+        description: |
+          {{ doc("int_outreach_calls__salesforce_account_id") }}
+
+      - name: outreach_user_name
+        description: |
+          {{ doc("stg_outreach_users__outreach_user_name") }}
+
+      - name: outreach_user_email
+        description: |
+          {{ doc("stg_outreach_users__outreach_user_email") }}
+
+      - name: outreach_region
+        description: |
+          {{ doc("stg_outreach_users__outreach_region") }}
+
+      - name: outreach_sub_region
+        description: |
+          {{ doc("stg_outreach_users__outreach_sub_region") }}
+
+      - name: outreach_prospect_id
+        description: |
+          {{ doc("stg_outreach_prospects__outreach_prospect_id") }}
+
+      - name: prospect_company
+        description: |
+          {{ doc("stg_outreach_prospects__prospect_company") }}
+ 
+      - name: prospect_name
+        description: |
+          {{ doc("stg_outreach_prospects__prospect_name") }}
+
+      - name: propsect_job_title
+        description: |
+          {{ doc("stg_outreach_prospects__propsect_job_title") }}
+
+      - name: call_purpose
+        description: |
+          {{ doc("stg_outreach_call_purpose__call_purpose") }}
+
+      - name: call_disposition
+        description: |
+          {{ doc("stg_outreach_call_disposition__call_disposition") }}
+
+      - name: tag_array
+        description: |
+          {{ doc("int_outreach_calls__tag_array") }}
