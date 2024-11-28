@@ -24,17 +24,17 @@ contracts as (
 
 contract_revenue_monthly as (
     select
-        date_trunc(month, icr.reporting_date) as reporting_month,
+        icr.reporting_month,
         coalesce(contracts.hris_profile_id::int::text, 'no_worker_attributed') as hris_profile_id_clean,
         icr.organization_id::text as organization_id,
         icr.business_unit,
         icr.primary_product_code,
-        {{ dbt_utils.generate_surrogate_key(['reporting_month', 'hris_profile_id_clean', 'icr.organization_id',
+        {{ dbt_utils.generate_surrogate_key(['icr.reporting_month', 'hris_profile_id_clean', 'icr.organization_id',
             'icr.business_unit', 'icr.primary_product_code']) }} as unique_key,
         sum(icr.saas_revenue_usd) as saas_revenue_usd,
         sum(icr.service_revenue_usd) as service_revenue_usd,
         sum(icr.revenue_usd) as revenue_usd
-    from {{ ref('int_contract_revenue_daily') }} as icr
+    from {{ ref('int_contract_revenue_monthly') }} as icr
         left join contracts
             on icr.contract_id = contracts.contract_id
     group by all

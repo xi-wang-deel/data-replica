@@ -5,7 +5,7 @@ models:
     config:
       group: data_platform
     description: |
-      This model is intended to aggegate Invoice activity at the day, contract, business unit, and product code granularity.
+      This model is intended to aggregate Invoice activity at the day, contract, business unit, and product code granularity.
     columns:
       - name: unique_key
         description: |
