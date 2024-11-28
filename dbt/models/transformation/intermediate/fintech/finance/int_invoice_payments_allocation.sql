@@ -20,7 +20,7 @@ with base_ipt as (/* payment_transaction and invoice allocated amount */
         tr.created_at,
         pt.allocation_status
     from {{ ref('stg_deel_client_payments__payments_transaction_allocations') }} as i
-        left join {{ ref('base_invoices') }} as bi
+        left join {{ ref('int_payment_statements') }} as bi
             on i.invoice_id = bi.invoice_id
         left join {{ ref('base_deel_payments__payment_transactions') }} as tr
             on i.payments_transaction_id = tr.payment_transaction_id
