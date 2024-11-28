@@ -13,6 +13,7 @@ with hofy_orgs as (
     select
         hofy_organization_id,
         hofy_organization_int_id,
+        deel_organization_uuid,
         organization_name,
         company_headcount_salesforce,
         contract_signed_date,
@@ -48,11 +49,24 @@ many_to_many_exact_matches as (
             order by deel_public_orgs.created_at desc
         ) as duplicate_rank
     from hofy_orgs
+        /**
+        For the join we want to say - if the org exists in both hofy and deel
+        data and has the deel_organization_uuid then join on that. If we do not
+        have a value for deel_organization_uuid then match on either email
+        domain or organization name (or which there are two variants in deel
+        public)
+        **/
         inner join deel_public_orgs
             on
-                hofy_orgs.domain = deel_public_orgs.extracted_domain
-                or lower(hofy_orgs.organization_name) = lower(deel_public_orgs.extracted_name)
-                or lower(hofy_orgs.organization_name) = lower(deel_public_orgs.name)
+                hofy_orgs.deel_organization_uuid = deel_public_orgs.organization_uuid
+                or (
+                    hofy_orgs.deel_organization_uuid is null
+                    and (
+                        hofy_orgs.domain = deel_public_orgs.extracted_domain
+                        or lower(hofy_orgs.organization_name) = lower(deel_public_orgs.extracted_name)
+                        or lower(hofy_orgs.organization_name) = lower(deel_public_orgs.name)
+                    )
+                )
 
 ),
 

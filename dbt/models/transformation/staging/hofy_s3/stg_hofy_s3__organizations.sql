@@ -36,6 +36,7 @@ final as (
 
     select
         "hofy_organization_id" as hofy_organization_id,
+        "deel_uuid" as deel_organization_uuid,
         100000000 + abs(hash("hofy_organization_id")) as hofy_organization_int_id,
         "hofy_salesforce_account_id" as hofy_salesforce_account_id,
         "organization_name" as organization_name,

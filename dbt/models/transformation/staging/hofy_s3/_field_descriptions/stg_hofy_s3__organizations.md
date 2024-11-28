@@ -2,6 +2,10 @@
 Hofy's internal platform identifier for a customer organization. These are incrementing integers. We have an organization entry for every organization that has ever had an account, including those who do trials and then churn. One organization can have multiple subsidiaries which we refer to in our data model as billing entities. 
 {% enddocs %}
 
+{% docs stg_hofy_s3__deel_organization_uuid %}
+Deel Organization UUID pulled from the Deel IT platform. Syncing between Deel IT and Deel core platforms is managed by the Deel IT backend.
+{% enddocs %}
+
 {% docs stg_hofy_s3__hofy_salesforce_account_id %}
 The salesforce account ID for this organization. When a deal is closed with a new customer the accounts team will create their account in the Hofy platform, then copy paste the Hofy organization id back into salesforce. Not all salesforce accounts get an entry in this table as organizations that do not convert never get a hofy platform organization id.
 {% enddocs %}
