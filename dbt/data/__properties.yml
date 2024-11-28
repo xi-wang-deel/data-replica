@@ -44,11 +44,9 @@ seeds:
           {{ doc("dbt_seed__inc_versions__version_date") }}
 
   - name: integration_categories
+    config:
+      group: connectivity
     description: |
-      Data Owner: Kadir Senkaya, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
       This seed maps integration names to integration categories.
 
     columns:
@@ -81,3 +79,13 @@ seeds:
     config:
       database: DEV_CUSTOMER_ANALYTICS_REPORTING
       schema: DDD_ADMIN
+
+  - name: workbench_source_types
+    config:
+      group: connectivity
+    description: |
+      A list of Workbench task configuration source types to exclude from analytics.
+
+    columns:
+      - name: source_type
+        description: '{{ doc("stg_deel_ops_workbench__task_configurations__source_type") }}'
