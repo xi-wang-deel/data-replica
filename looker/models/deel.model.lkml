@@ -367,6 +367,14 @@ explore: contracts_activity {
     sql_on: ${dim_payroll_employments.payroll_legal_entity_id} = ${dim_payroll_entities.payroll_legal_entity_id}  ;;
     fields: [payroll_region, payroll_subregion, payroll_region_tier]
   }
+
+  join: dim_hris_profiles {
+    from: dim_hris_profiles
+    view_label: "HRIS Profiles"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${contracts_activity.hris_profile_id} = ${dim_hris_profiles.hris_profile_id}  ;;
+  }
 }
 
 explore: contractor_balances {
