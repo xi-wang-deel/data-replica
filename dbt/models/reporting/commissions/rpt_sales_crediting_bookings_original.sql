@@ -119,10 +119,8 @@ admin_prepaid_contract_periods as ( -- Retrieves all prepaid contracts from admi
         fi.status as invoice_status,
         fi.issued_at as invoice_issued_at,
         fi.paid_at as invoice_paid_at,
-
         convert_timezone('UTC', dp.timezone, cc.created_at::timestamp) as contract_created_at_local,
         convert_timezone('UTC', dp.timezone, fi.paid_at::timestamp) as invoice_paid_at_local
-
     from prepaid_billing_client_contracts as cc
         left join prepaid_billing_periods as bp
             on
@@ -137,14 +135,11 @@ admin_prepaid_contract_periods as ( -- Retrieves all prepaid contracts from admi
 
 admin_of_grouped as ( -- Groups admin contracts on opportunity level
     select
-        -- organization_id,
         sync_reference as opportunity_id,
         boolor_agg(is_superseding) as is_superseding, -- One Opp cannot create superseding and non-superseding contracts
         not booland_agg(contract_status in ('CANCELLED', 'TERMINATED')) as has_valid_contract,
         listagg(distinct contract_id_with_status, ', ') within group (order by contract_id_with_status) as prepaid_contract_ids,
-
         max(superseding_sync_reference) as superseded_opportunity_id, -- For now we assume each Opp supersedes over only 1 Opp. TO BE CHANGED
-
         array_agg(distinct organization_id) as organization_ids_array,
         listagg(distinct organization_id, ', ') within group (order by organization_id) as organization_ids,
 
@@ -168,6 +163,16 @@ superseded_order_forms as ( -- CTE that lists all the superseded OFs
         and sync_reference != superseding_sync_reference
 ),
 
+original_order_forms as ( -- CTE that lists all the renewed OFs
+    select distinct
+        o.opportunity_id,
+        s.value::string as original_opportunity_id,
+        true as is_renewed
+    from salesforce_opportunity as o,
+        lateral flatten(input => split(o.original_order_form_opportunity_ids, ',')) as s
+    where o.is_sales_led_renewal_quote
+),
+
 sfdc_order_forms as ( -- Joins SFDC and Admin on Order form level
     select
         so.account_id,
@@ -181,6 +186,7 @@ sfdc_order_forms as ( -- Joins SFDC and Admin on Order form level
         sq.quote_number,
         sq.quote_id,
         sq.quote_name,
+        so.deal_type,
         sq.quote_status,
         so.quote_agreement_term,
         regexp_replace(so.quote_agreement_term, '[^0-9]') as quote_agreement_term_years,
@@ -190,6 +196,9 @@ sfdc_order_forms as ( -- Joins SFDC and Admin on Order form level
         so.closed_won_date,
         sd.signed_at,
         coalesce(admin.is_superseding, false) as is_superseding,
+        coalesce(so.is_sales_led_renewal_quote, false) as is_renewal,
+        ro_.original_opportunity_id,
+        ro.is_renewed,
         admin.prepaid_contract_ids,
         admin.first_contract_created_at,
         admin.first_payment_at,
@@ -201,7 +210,8 @@ sfdc_order_forms as ( -- Joins SFDC and Admin on Order form level
         admin.superseded_opportunity_id,
         admin.first_payment_at is not null as is_paid,
         ss.is_superseded,
-        so.billing_term
+        so.billing_term,
+        so.opportunity_type
 
     from salesforce_opportunity as so
         left join salesforce_quote as sq
@@ -212,12 +222,18 @@ sfdc_order_forms as ( -- Joins SFDC and Admin on Order form level
             on so.opportunity_id = admin.opportunity_id
         left join superseded_order_forms as ss
             on so.opportunity_id = ss.superseded_opportunity_id
+        left join original_order_forms as ro
+            on so.opportunity_id = ro.original_opportunity_id
+        left join original_order_forms as ro_
+            on so.opportunity_id = ro_.opportunity_id
     where
         so.deal_type = 'Committed'
         and (
             sq.quote_status = 'Won'
             or admin.first_contract_created_at is not null
+            or ro.is_renewed
         ) -- Take only DH Won or Synced Opps to account for offline admin contract creation
+    qualify (row_number() over (partition by so.opportunity_id order by ro_.original_opportunity_id) = 1) -- this will be removed to allow for multiple opps to be used in the incremental logic 
 ),
 
 sfdc_of_line_items as ( -- Explodes Order Froms into line items to get Product details & dates
@@ -236,7 +252,7 @@ sfdc_of_line_items as ( -- Explodes Order Froms into line items to get Product d
         ol.order_form_end_date as product_end_date,
         ol.cross_sell_eligibility as product_cross_sell_eligibility,
         ol.line_item_country_name as line_item_country,
-        ol.order_form_duration as product_duration,
+        coalesce(ol.order_form_duration, datediff(month, ol.order_form_start_date, ol.order_form_end_date) + 1) as product_duration, -- the +1 is needed due to the manual input of product start and end for renewals
         ol.dealhub_quantity as product_quantity,
         ol.total_price,
 
@@ -254,7 +270,7 @@ sfdc_of_line_items as ( -- Explodes Order Froms into line items to get Product d
                 when is_annual_product
                     then line_item_start_month
                 when ol.order_form_end_date is not null
-                    then dateadd('month', ol.order_form_duration - 1, line_item_start_month)
+                    then dateadd('month', product_duration - 1, line_item_start_month)
                 when ol.order_form_end_date is null and ol.order_form_start_date is not null
                     then ol.order_form_start_date
                 else so.quote_start_date
@@ -302,6 +318,9 @@ monthly_products as ( -- Aggregates monthly line items into monthly opportunity 
         quote_start_date,
         is_paid,
         is_superseding,
+        is_renewal,
+        is_renewed,
+        original_opportunity_id,
         superseded_opportunity_id,
         product_code,
         product_name_sfdc,
@@ -317,13 +336,24 @@ monthly_products as ( -- Aggregates monthly line items into monthly opportunity 
     group by all
 ),
 
+run_rate_working as (
+    select distinct
+        opportunity_id,
+        product_code,
+        last_value(committed_usd) over (partition by opportunity_id, product_code order by reporting_month desc) as run_rate_revenue
+    from monthly_products
+    where is_renewed
+),
+
 account_opp_product_spine as ( -- Creates a spine where each opp can potentially have all months and product of the related account
     select distinct
         t1.account_id,
         t2.opportunity_id,
         t2.quote_start_date,
         t2.is_superseding,
+        t2.is_renewal,
         t2.superseded_opportunity_id,
+        t2.original_opportunity_id,
         t1.product_code,
         t1.product_name_sfdc,
         t1.product_category_comp,
@@ -341,7 +371,9 @@ monthly_incremental as ( -- Joins the current and past OFs to the spine to calcu
         sp.account_id,
         sp.opportunity_id,
         sp.is_superseding,
+        sp.is_renewal,
         sp.superseded_opportunity_id,
+        sp.original_opportunity_id,
         sp.product_code,
         sp.product_name_sfdc,
         sp.product_category_comp,
@@ -351,10 +383,6 @@ monthly_incremental as ( -- Joins the current and past OFs to the spine to calcu
         coalesce(curr.product_credit_type, past.product_credit_type) as product_credit_type,
         sp.reporting_month,
         coalesce(curr.product_first_start_date, past.product_first_start_date) as product_first_start_date,
-        coalesce(curr.committed_usd, 0) as current_committed_usd,
-        coalesce(past.committed_usd, 0) as past_committed_usd,
-        current_committed_usd - past_committed_usd as incremental_committed_usd,
-
         date_trunc(
             'month',
             case
@@ -373,7 +401,16 @@ monthly_incremental as ( -- Joins the current and past OFs to the spine to calcu
         ) as starting_rollup_month,
 
         datediff(month, starting_rollup_month, sp.reporting_month) + 1 as product_month,
-        ceil(product_month / 12) as product_year
+        rrw.run_rate_revenue,
+        ceil(product_month / 12) as product_year,
+        coalesce(curr.committed_usd, 0) as current_committed_usd,
+        coalesce(past.committed_usd, 0) as past_committed_usd,
+        coalesce(rrw.run_rate_revenue, 0) as run_rate_usd,
+        past_committed_usd + run_rate_usd as prior_usd,
+        case
+            when sp.is_renewal and product_year = 1 then (current_committed_usd - run_rate_usd)
+            when sp.is_superseding then current_committed_usd - past_committed_usd
+        end as incremental_committed_usd
 
     from account_opp_product_spine as sp
         left join monthly_products as curr
@@ -390,6 +427,11 @@ monthly_incremental as ( -- Joins the current and past OFs to the spine to calcu
                 and sp.reporting_month = past.reporting_month
                 and sp.is_superseding
                 and past.is_paid
+        left join run_rate_working as rrw
+            on
+                sp.original_opportunity_id = rrw.opportunity_id
+                and sp.product_code = rrw.product_code
+
     where coalesce(curr.committed_usd, past.committed_usd) is not null
 ),
 
@@ -398,6 +440,7 @@ pivoted_credits as ( -- Pivots the yearly values based on buckets of 12 months
         account_id,
         opportunity_id,
         is_superseding,
+        is_renewal,
         product_code,
         product_name_sfdc,
         product_category_comp,
@@ -423,7 +466,7 @@ pivoted_credits as ( -- Pivots the yearly values based on buckets of 12 months
         end as superseding_product_type,
 
         iff(
-            is_superseding,
+            is_superseding or is_renewal,
             sum(iff(product_year = 1, incremental_committed_usd, 0)),
             sum(iff(product_year = 1, current_committed_usd, 0))
         ) as year_1,
@@ -449,10 +492,10 @@ pivoted_credits as ( -- Pivots the yearly values based on buckets of 12 months
         ) as year_5,
 
         sum(current_committed_usd) as total_commitment_usd,
-        sum(iff(is_superseding, past_committed_usd, 0)) as prior_commitment_usd,
+        sum(iff(is_superseding or is_renewal, prior_usd, 0)) as prior_commitment_usd,
         iff(
-            is_superseding,
-            sum(current_committed_usd) - sum(past_committed_usd),
+            is_superseding or is_renewal,
+            sum(current_committed_usd) - sum(prior_usd),
             0
         ) as incremental_commitment_usd
 
@@ -469,6 +512,7 @@ core_credits as ( -- Define the Core AE crediting lines and related OF attribute
         sof.opportunity_stage,
         sof.opportunity_owner_id,
         sof.superseded_opportunity_id,
+        sof.original_opportunity_id,
         sof.global_payroll_account_owner_id,
         sof.opportunity_hr_solutions_consultant_id,
         sof.global_payroll_solution_engineer_user_id,
@@ -506,7 +550,10 @@ core_credits as ( -- Define the Core AE crediting lines and related OF attribute
         pc.incremental_commitment_usd,
 
         pc.is_superseding,
+        pc.is_renewal,
         coalesce(sof.is_superseded, false) as is_superseded,
+        coalesce(sof.is_renewed, false) as is_renewed,
+
         coalesce(sof.has_valid_contract, false) as has_valid_contract,
         (sof.signed_at is not null) as is_signed,
         (sof.opportunity_stage = 'Closed Won') as is_closed_won,
@@ -531,7 +578,10 @@ core_credits as ( -- Define the Core AE crediting lines and related OF attribute
         left join salesforce_accounts as sa
             on pc.account_id = sa.account_id
 
-    where not (pc.total_commitment_usd = 0 and pc.prior_commitment_usd = 0)
+    where
+        not (pc.total_commitment_usd = 0 and pc.prior_commitment_usd = 0)
+        and sof.opportunity_type != 'Auto-Renewal'
+
 ),
 
 core_specialist_double_credit as ( -- Duplicates the records for Speciliast AE crediting
@@ -588,6 +638,8 @@ original as ( -- Joins owner data and stipulates crediting rules
         dc.is_monthly_in_arrears,
         dc.is_superseding,
         dc.is_superseded,
+        dc.is_renewal,
+        dc.is_renewed,
 
         dc.is_product_credit_eligible,
         dc.is_signed,
@@ -604,7 +656,7 @@ original as ( -- Joins owner data and stipulates crediting rules
         dc.opportunity_stage,
         dc.company_name,
         dc.opportunity_id,
-        dc.superseded_opportunity_id,
+        coalesce(dc.superseded_opportunity_id, dc.original_opportunity_id) as original_opportunity_id,
         dc.quote_number,
         dc.quote_status,
         dc.prepaid_contract_ids,

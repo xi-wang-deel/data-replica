@@ -21,6 +21,7 @@ with final as (
         global_payroll_solution_engineer_user_c as global_payroll_solution_engineer_user_id,
         deel_hr_account_owner_c as opportunity_hr_solutions_consultant_id,
         peo_solutions_consultant_c as peo_solutions_consultant_id,
+        original_of_opp_id_c as original_order_form_opportunity_ids,
 
         -- Strings
         billing_term_c as billing_term,
@@ -102,6 +103,7 @@ with final as (
         no_show_c as is_no_show,
         order_form_c as order_form,
         lp_opportunity_id_c is not null as is_from_legal_pad_migration,
+        iff(type = 'Sales Led Renewal', true, false) as is_sales_led_renewal_quote,
 
         -- Numeric
         expected_contractors_c as num_expected_ic,

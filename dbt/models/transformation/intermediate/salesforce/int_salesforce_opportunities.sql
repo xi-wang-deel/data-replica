@@ -241,6 +241,7 @@ final as (
         opportunities.billing_term,
         opportunities.closed_won_reason,
         opportunities.closed_won_details,
+        opportunities.original_order_form_opportunity_ids,
 
         -- Numeric
         opportunity_line_items.num_products,
@@ -282,6 +283,7 @@ final as (
         opportunities.order_form,
         opportunity_contact_roles.opportunity_id is not null as is_created_from_prospect,
         opportunities.superseding_quote = 'Yes' as is_superseding_quote,
+        opportunities.is_sales_led_renewal_quote,
         opportunities.is_from_legal_pad_migration,
         opportunity_line_items.num_products > 1 as is_multi_product,
         quotes.opportunity_id is not null as has_quote,
