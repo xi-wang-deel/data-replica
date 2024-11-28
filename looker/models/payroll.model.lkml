@@ -1929,5 +1929,39 @@ explore: dim_payroll_entities {
     relationship: many_to_one
     sql_on: ${fact_organization_christmas_early_payout.profile_id} = ${dim_profile.profile_id} ;;
   }
+}
+
+explore: dim_organization {
+  label: "Organizations"
+  view_label: "» Organizations"
+  description: "Explore with all organizations (clients) and the payroll related data"
+
+  join: dim_legal_entity {
+    view_label: "Entities"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_organization.organization_id} = ${dim_legal_entity.organization_id} ;;
+  }
+
+  join: fact_organization_christmas_early_payout {
+    view_label: "Christmas Early Payout"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_organization.organization_id} = ${fact_organization_christmas_early_payout.organization_id} ;;
+  }
+
+  join: dim_payroll_entities {
+    view_label: "Payroll Entities"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_legal_entity.legal_entity_id} = ${dim_payroll_entities.payroll_legal_entity_id} ;;
+  }
+
+  join: dim_profile {
+    view_label: "Profile Information"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_organization_christmas_early_payout.profile_id} = ${dim_profile.profile_id} ;;
+  }
 
 }
