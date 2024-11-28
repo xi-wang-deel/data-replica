@@ -216,10 +216,18 @@ jobs:
           uv pip install --no-build-isolation -r orchestration/airflow/requirements.txt
           python3 orchestration/airflow/alert_airflow_infra_changes.py
 
-      - name: notify slack
-        id: notify-slack
+      - name: retry failure and notify slack
+        id: retry-failure-and-notify-slack
         if: ${{ failure() }}
+        env:
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ env.DATA_PROD_DOPPLER_GITHUB_AUTH_TOKEN }}
         run: |
-          uv pip install --no-build-isolation pyopenssl --upgrade
-          uv pip install --no-build-isolation -r orchestration/workflow_failure/requirements.txt
-          python3 orchestration/workflow_failure/workflow_failure.py
+          if [ "${{ github.run_attempt }}" -lt 2 ]; then
+            echo "Retrying workflow... Attempt: ${{ github.run_attempt }}"
+            gh workflow run retry-workflow.yaml -F run_id=${{ github.run_id }}
+          else
+            echo "Second attempt failed. Notifying slack"
+            uv pip install --no-build-isolation -r orchestration/workflow_failure/requirements.txt
+            python3 orchestration/workflow_failure/workflow_failure.py
+          fi
