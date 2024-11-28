@@ -59,7 +59,7 @@ models:
         description: |
           {{ doc("deel_public_contract_action_events__team_id") }}
 
-      - name: new_team_id
+      - name: team_id_new
         description: |
-          {{ doc("deel_public_contract_action_events__new_team_id") }}
+          {{ doc("deel_public_contract_action_events__team_id_new") }}
 

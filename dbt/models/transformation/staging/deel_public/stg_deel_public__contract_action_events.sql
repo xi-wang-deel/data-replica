@@ -15,7 +15,7 @@ with final as (
         initiated_by_profile_id,
         contract_id,
         team_id,
-        data['contract']['teamId']::text as new_team_id,
+        data['contract']['teamId']::text as team_id_new,
 
         -- Strings
         type as event_type,

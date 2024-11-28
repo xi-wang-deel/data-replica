@@ -182,11 +182,11 @@ team_changelog as (
     select
         contract_action_event_id,
         contract_id,
-        new_team_id,
+        team_id_new,
         created_at as valid_from,
         lead(created_at) over (partition by contract_id order by created_at) as valid_to
     from contract_action_events
-    where new_team_id is not null
+    where team_id_new is not null
 ),
 
 -- Create team history overview
@@ -196,7 +196,7 @@ team_history as (
         d.date,
         p.contract_action_event_id,
         p.contract_id,
-        p.new_team_id,
+        p.team_id_new,
         p.valid_from,
         p.valid_to
     from dim_date as d
@@ -295,7 +295,7 @@ base_expected_actual_billing as (
     select
         date_trunc('month', p.date) as month,
         coalesce(p.organization_id, l.organization_id) as organization_id,
-        round(coalesce(th.new_team_id, p.team_id), 0)::string as team_id_at_time_of_check,
+        round(coalesce(th.team_id_new, p.team_id), 0)::string as team_id_at_time_of_check,
         p.org_or_team_level,
         p.fee,
         p.fee_type,
