@@ -21,6 +21,10 @@ models:
       - name: account_id
         description: |
           {{ doc("stg_salesforce_deel_accounts__account_id") }}
+        meta:
+          foreign_key:
+            - ref_model: ref('salesforce_accounts')
+              ref_column: organization_id
 
       - name: creator_profile_id
         description: |

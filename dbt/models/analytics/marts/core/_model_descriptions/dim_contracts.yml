@@ -21,6 +21,10 @@ models:
       - name: client_profile_id
         description: |
           {{ doc("stg_deel_public__contract__client_profile_id") }}
+        meta:
+          foreign_key:
+            - ref_model: ref('dim_profile')
+              ref_column: profile_id
 
       - name: contractor_profile_id
         description: |
@@ -33,6 +37,11 @@ models:
       - name: hris_profile_id
         description: |
           {{ doc("stg_deel_public__contract__hris_profile_id") }}
+        meta:
+          foreign_key:
+            - ref_model: ref('dim_hris_profiles')
+              ref_column: hris_profile_id
+
 
       - name: hris_profile_oid
         description: |
@@ -45,6 +54,10 @@ models:
       - name: organization_id
         description: |
           {{ doc("deel_public_hris_profiles__organization_id") }}
+        meta:
+          foreign_key:
+            - ref_model: ref('dim_organization')
+              ref_column: organization_id
 
       - name: client_legal_entity_id
         description: |
@@ -493,6 +506,10 @@ models:
       - name: worker_profile_id
         description: |
           {{ doc("int_contracts__worker_profile_id") }}
+        meta:
+          foreign_key:
+            - ref_model: ref('dim_profile')
+              ref_column: profile_id
 
       - name: worker_profile_type
         description: |

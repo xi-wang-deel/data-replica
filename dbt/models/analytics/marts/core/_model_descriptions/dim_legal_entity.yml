@@ -17,6 +17,10 @@ models:
 
       - name: organization_id
         description: "Id of the organization to which this entity belongs. Every organization can have more than one entity"
+        meta:
+          foreign_key:
+            - ref_model: ref('dim_organization')
+              ref_column: organization_id
 
       - name: legal_entity_name
         description: "The name of the legal entity"

@@ -1,14 +1,17 @@
 select
-    COLUMN_NAME,
-    DATA_TYPE,
-    CHARACTER_MAXIMUM_LENGTH,
-    NUMERIC_PRECISION
-from {database}.INFORMATION_SCHEMA.COLUMNS
-where TABLE_SCHEMA = '{schema}'
-  and TABLE_NAME = '{node_name}'
-  and (COLUMN_NAME like '%_ID'
-   or COLUMN_NAME like '%_KEY'
-   or COLUMN_NAME like 'PK'
+    table_catalog,
+    table_schema,
+    table_name,
+    column_name,
+    data_type,
+    character_maximum_length,
+    numeric_precision,
+    ordinal_position
+from {database}.information_schema.columns --noqa: PRS
+where
+    regexp_like(concat(table_catalog, '.', table_schema, '.', table_name), '{schema_table_regexp}')
+    and (
+        column_name like '%_ID'
+        or column_name like '%_KEY'
+        or column_name like 'PK'
     )
-order by ORDINAL_POSITION
-;

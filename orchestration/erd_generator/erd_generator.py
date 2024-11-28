@@ -7,17 +7,28 @@ import subprocess
 import logging
 from pathlib import Path
 import argparse
+from dotenv import load_dotenv
 import shutil
 import sys
 
-DEFAULT_DBDOCS_PROJECT_NAME = "ERD Test"
-
+load_dotenv()
 current_dir = Path(__file__).resolve().parent
 OUTPUT_DIR = f"{current_dir}/outputs"
 SQL_FILE = f"{OUTPUT_DIR}/ddl_statements.sql"
 DBML_FILE = f"{OUTPUT_DIR}/erd_creation.dbml"
 DBT_MODELS_INFORMATION = f"{current_dir}/sql_queries/dbt_models_information.sql"
-SNOWFLAKE_OBJECT_COLUMN_INFOS_FILE = f"{current_dir}/sql_queries/snowflake_object_column_infos.sql"
+SNOWFLAKE_OBJECT_COLUMN_INFOS_FILE = (
+    f"{current_dir}/sql_queries/snowflake_object_column_infos.sql"
+)
+
+# list of databases to search for columns
+DATABASES_LIST = [
+    "ANALYTICS",
+    "TRANSFORMATION",
+    "CUSTOMER_ANALYTICS_REPORTING",
+    "OUTBOUND_INTEGRATIONS",
+    "PEOPLE_ANALYTICS",
+]
 
 logger = logging.getLogger(__name__)
 logger.addHandler(logging.StreamHandler())
@@ -30,14 +41,20 @@ def ensure_npm_installed():
         subprocess.run(["npm", "--version"], check=True, capture_output=True)
         return True
     except (subprocess.CalledProcessError, FileNotFoundError):
-        logger.error("npm is not installed. Please install Node.js and npm first: https://nodejs.org/")
+        logger.error(
+            "npm is not installed. Please install Node.js and npm first: https://nodejs.org/"
+        )
         sys.exit(1)
 
 
 def install_npm_package(package_name: str, global_install: bool = True):
     """Install an npm package globally"""
     try:
-        cmd = ["npm", "install", "-g", package_name] if global_install else ["npm", "install", package_name]
+        cmd = (
+            ["npm", "install", "-g", package_name]
+            if global_install
+            else ["npm", "install", package_name]
+        )
         subprocess.run(cmd, check=True, capture_output=True, text=True)
         logger.info(f"Successfully installed {package_name}")
     except subprocess.CalledProcessError as e:
@@ -50,7 +67,7 @@ def check_and_install_dependencies():
     ensure_npm_installed()
     packages = [
         ("@dbml/cli", "sql2dbml"),  # (package name, binary name)
-        ("dbdocs", "dbdocs")
+        ("dbdocs", "dbdocs"),
     ]
 
     for package, binary in packages:
@@ -70,23 +87,51 @@ def find_npm_binary(binary_name: str) -> str:
 
     possible_paths = [
         os.path.expanduser(f"~/.npm-global/bin/{binary_name}"),
-        os.path.expanduser(f"%userprofile%\\AppData\\Roaming\\npm\\{binary_name}"),  # Windows
+        os.path.expanduser(
+            f"%userprofile%\\AppData\\Roaming\\npm\\{binary_name}"
+        ),  # Windows
         f"/usr/local/bin/{binary_name}",
         f"/usr/bin/{binary_name}",
-        os.path.expanduser(f"~/.nvm/versions/node/*/bin/{binary_name}")
+        os.path.expanduser(f"~/.nvm/versions/node/*/bin/{binary_name}"),
     ]
 
     for path in possible_paths:
         if os.path.exists(path):
             return path
 
-        if '*' in path:
+        if "*" in path:
             import glob
+
             matches = glob.glob(path)
             if matches:
                 return matches[0]
 
-    raise FileNotFoundError(f"Could not find {binary_name} in PATH or common npm locations.")
+    raise FileNotFoundError(
+        f"Could not find {binary_name} in PATH or common npm locations."
+    )
+
+
+def ensure_dbdocs_access_token_is_defined():
+    check_and_install_dependencies()
+    dbdocs_token = os.getenv("DBDOCS_TOKEN")
+    if dbdocs_token:
+        logger.info("✅ dbdocs access token defined in DBDOCS_TOKEN env variable")
+        return None
+
+    logger.warning(
+        "⚠️ DBDOCS_TOKEN env variable is not defined, please login to dbdocs from your browser:"
+    )
+    subprocess.run(["dbdocs", "login"], check=True, text=True)
+    subprocess.run(["dbdocs", "token", "-r"], check=True, text=True)
+    subprocess.run(["dbdocs", "token", "-g"], check=True, text=True)
+    input(
+        "👉 Set DBDOCS_TOKEN env variable with access token just above and then press enter"
+    )
+    load_dotenv()
+    dbdocs_token = os.getenv("DBDOCS_TOKEN")
+    if not dbdocs_token:
+        raise ValueError("❌ DBDOCS_TOKEN env variable has not been properly set")
+    return None
 
 
 def list_snowflake_objects(dbt_model_selector: str) -> List[dict[str, Any]]:
@@ -97,6 +142,12 @@ def list_snowflake_objects(dbt_model_selector: str) -> List[dict[str, Any]]:
     model's name (no use of aliases)
     """
 
+    # if model is selected by name (instead of by filepath), add .sql suffix so that other models that begin with
+    # the same name do not get selected
+    dbt_model_selector = [
+        f"/{elem}.sql" if not re.match(".*/.*", elem) else elem
+        for elem in dbt_model_selector
+    ]
     # create a regexp that will be used to find all dbt nodes which names are
     # included in the dbt_model_selector variable
     dbt_model_selector_regexp = ".*" + ".*|.*".join(dbt_model_selector) + ".*"
@@ -120,17 +171,33 @@ def list_snowflake_objects(dbt_model_selector: str) -> List[dict[str, Any]]:
     ]
 
 
-def get_object_column_information(object: Dict[str, Any]) -> List[Dict[str, str]]:
+def get_objects_list_column_information(
+    snowflake_objects_list: List[Dict],
+) -> List[Dict[str, str]]:
     """
-    Return the list of all columns of a snowflake object.
+    Return the list of all columns of a snowflake object list.
     """
+    # create regexp to search for all snowflake objects' columns
+    schema_table_regexp = "|".join(
+        [
+            f"{obj.get('database').upper()}.{obj.get('schema').upper()}.{obj.get('node_name').upper()}"
+            for obj in snowflake_objects_list
+        ]
+    )
     with open(SNOWFLAKE_OBJECT_COLUMN_INFOS_FILE, "r") as f:
-        query = f.read()
-        query = query.replace("{database}", object.get("database"))
-        query = query.replace("{schema}", object.get("schema").upper())
-        query = query.replace("{node_name}", object.get("node_name").upper())
-    query_results = execute_query(query=query, returns_results=True)
-    logger.info(f"Read all columns for snowflake object {object.get('node_name')}")
+        template_subquery = f.read().replace(
+            "{schema_table_regexp}", schema_table_regexp
+        )
+
+    unioned_query = str()
+    for database in DATABASES_LIST:
+        unioned_query = (
+            f"{unioned_query} {template_subquery.replace('{database}', database)} "
+            f"\n union all \n "
+        )
+    unioned_query = f"{unioned_query.rsplit('union all', 1)[0]};"
+
+    query_results = execute_query(query=unioned_query, returns_results=True)
     return query_results
 
 
@@ -142,7 +209,9 @@ def read_model_description_yml_dbt_file(model_path: str) -> Dict[str, Any] | Non
     model_name = model_path.replace(".sql", "").split("/")[-1]
 
     # model yml file is in the _model_description subfolder
-    model_yml_file = model_path.replace(f"{model_name}.sql", f"_model_descriptions/{model_name}.yml")
+    model_yml_file = model_path.replace(
+        f"{model_name}.sql", f"_model_descriptions/{model_name}.yml"
+    )
     try:
         with open(model_yml_file, "r") as f:
             try:
@@ -150,7 +219,9 @@ def read_model_description_yml_dbt_file(model_path: str) -> Dict[str, Any] | Non
             except yaml.YAMLError as e:
                 logger.error(f"Error reading yml file {model_yml_file}: {e}")
     except FileNotFoundError:
-        logger.warning(f"File {model_yml_file} do not exist. Skipping model {model_name}")
+        logger.warning(
+            f"File {model_yml_file} do not exist. Skipping model {model_name}"
+        )
         return None
     logger.info(f"Read yml description file for {model_name}")
     return yml_content
@@ -174,7 +245,20 @@ def get_model_primary_keys(yml_content: Dict[str, Any]) -> List[str] | None:
     return primary_keys_list
 
 
-def get_model_foreign_key(yml_content: Dict[str, Any]) -> Dict[str, Dict[str, str]] | None:
+def get_model_description(yml_content: Dict[str, Any]) -> str | None:
+    """
+    Extract model description from from yml content
+    """
+    if not yml_content.get("models"):
+        return None
+    if not yml_content.get("models")[0].get("description"):
+        return None
+    return yml_content.get("models")[0].get("description").replace("'", "`").strip()
+
+
+def get_model_foreign_key(
+    yml_content: Dict[str, Any]
+) -> Dict[str, Dict[str, str]] | None:
     """
     Extract foreign keys information from yml content
     """
@@ -206,7 +290,11 @@ def generate_object_ddl_statement(obj) -> str:
     Generate DDL statement for a given snowflake object
     and its column information
     """
-    ddl_statement = f"CREATE OR REPLACE TRANSIENT TABLE " f"{obj.get('node_name').upper()} ( \n"
+
+    ddl_statement = (
+        f"CREATE OR REPLACE TRANSIENT TABLE "
+        f"{obj.get('schema').upper()}.{obj.get('node_name').upper()} ( \n"
+    )
     if obj.get("columns_information"):
         for col in obj.get("columns_information"):
             col_name = col.get("COLUMN_NAME")
@@ -223,7 +311,9 @@ def generate_object_ddl_statement(obj) -> str:
             ddl_statement += f"    PRIMARY KEY ({pk}),\n"
 
     ddl_statement = "".join(ddl_statement.rsplit(",", 1))
-    ddl_statement += ");"
+    ddl_statement += ") \n"
+    ddl_statement += f"comment = '{obj['model_description']}'\n"
+    ddl_statement += ";"
     return ddl_statement
 
 
@@ -233,26 +323,53 @@ def generate_sql_file_ddl_statements(dbt_model_selector: str, combined_ddl_file:
     """
 
     ddl_list = []
-    snowflake_objects_list = list_snowflake_objects(dbt_model_selector=dbt_model_selector)
-
+    snowflake_objects_list = list_snowflake_objects(
+        dbt_model_selector=dbt_model_selector
+    )
+    objects_list_column_information = get_objects_list_column_information(
+        snowflake_objects_list
+    )
     for obj in snowflake_objects_list:
-        yml_content = read_model_description_yml_dbt_file(model_path=obj.get("file_path"))
+        yml_content = read_model_description_yml_dbt_file(
+            model_path=obj.get("file_path")
+        )
         if not yml_content:
             continue
 
-        object_column_information = get_object_column_information(object=obj)
+        # retrieve columns for the snowflake object considered in the loop
+        object_column_information = [
+            col
+            for col in objects_list_column_information
+            if f"{col.get('TABLE_CATALOG')}.{col.get('TABLE_SCHEMA')}.{col.get('TABLE_NAME')}"
+            == f"{obj.get('full_object_name').upper()}"
+        ]
+
         if object_column_information:
             obj["columns_information"] = object_column_information
 
         foreign_keys_dict = get_model_foreign_key(yml_content=yml_content)
         if foreign_keys_dict:
+            # foreign keys of non-selected entities should not be included in ERD because they case the
+            # dbml command to fail
+            foreign_keys_dict = {
+                fk: value
+                for fk, value in foreign_keys_dict.items()
+                if fk in [elem.get("node_name") for elem in snowflake_objects_list]
+            }
             obj["foreign_keys"] = foreign_keys_dict
 
         primary_keys = get_model_primary_keys(yml_content=yml_content)
         if primary_keys:
             obj["primary_keys"] = primary_keys
 
-        ddl_list.append(generate_object_ddl_statement(obj=obj))
+        model_description = get_model_description(yml_content=yml_content)
+        if model_description:
+            obj["model_description"] = model_description
+
+        # if no column is found for a snowflake object then it is not included in the ERD
+        # (dbdocs do not support empty entities)
+        if obj.get("columns_information"):
+            ddl_list.append(generate_object_ddl_statement(obj=obj))
 
     with open(combined_ddl_file, "w") as f:
         for ddl in ddl_list:
@@ -269,11 +386,11 @@ def run_sql2dbml(sql_file, dml_file):
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
             text=True,
-            universal_newlines=True
+            universal_newlines=True,
         )
 
         # Log stdout in real-time
-        for stdout_line in iter(process.stdout.readline, ''):
+        for stdout_line in iter(process.stdout.readline, ""):
             logger.info(f"sql2dbml stdout: {stdout_line.strip()}")
 
         # Wait for the process to complete and get return code
@@ -285,7 +402,9 @@ def run_sql2dbml(sql_file, dml_file):
             logger.info(f"sql2dbml stderr: {stderr}")
 
         if return_code != 0:
-            raise subprocess.CalledProcessError(return_code, process.args, stderr=stderr)
+            raise subprocess.CalledProcessError(
+                return_code, process.args, stderr=stderr
+            )
 
         return dml_file
     except subprocess.CalledProcessError as e:
@@ -299,12 +418,16 @@ def ensure_directory_exists(directory):
         os.makedirs(directory)
 
 
-def generate_erd_generator(dbt_model_selector: str, dbdocs_project_name: str, dbdocs_project_password: str):
-    check_and_install_dependencies()
+def generate_erd(
+    dbt_model_selector: str, dbdocs_project_name: str, dbdocs_project_password: str
+):
+    ensure_dbdocs_access_token_is_defined()
     ensure_directory_exists(OUTPUT_DIR)
     logger.info(f"Output directory: {OUTPUT_DIR}")
 
-    generate_sql_file_ddl_statements(dbt_model_selector=dbt_model_selector, combined_ddl_file=SQL_FILE)
+    generate_sql_file_ddl_statements(
+        dbt_model_selector=dbt_model_selector, combined_ddl_file=SQL_FILE
+    )
 
     run_sql2dbml(sql_file=SQL_FILE, dml_file=DBML_FILE)
     if not os.path.exists(DBML_FILE):
@@ -312,10 +435,17 @@ def generate_erd_generator(dbt_model_selector: str, dbdocs_project_name: str, db
     logger.info(f"DBML file created at {DBML_FILE}")
 
     dbdocs_path = find_npm_binary("dbdocs")
-    subprocess.run([dbdocs_path, "login"], check=True, text=True)
     subprocess.run([dbdocs_path, "validate", DBML_FILE], check=True, text=True)
     subprocess.run(
-        [dbdocs_path, "build", DBML_FILE, "--project", dbdocs_project_name, "-p", dbdocs_project_password],
+        [
+            dbdocs_path,
+            "build",
+            DBML_FILE,
+            "--project",
+            dbdocs_project_name,
+            "-p",
+            dbdocs_project_password,
+        ],
         check=True,
         text=True,
     )
@@ -330,15 +460,15 @@ def main():
         "-n",
         "--project-name",
         type=str,
-        default=DEFAULT_DBDOCS_PROJECT_NAME,
+        default=os.getenv("DBDOCS_PROJECT_NAME"),
         help="""Set dbdocs project's name to create""",
     )
     parser.add_argument(
         "-p",
         "--password",
         type=str,
+        default=os.getenv("DBDOCS_PROJECT_PASSWORD"),
         help="""Set password for dbdocs project protection""",
-        required=True,
     )
     parser.add_argument(
         "-s",
@@ -350,7 +480,15 @@ def main():
     )
 
     args = parser.parse_args()
-    generate_erd_generator(
+    if not args.project_name:
+        raise ValueError(
+            "Project name is required, please use -n argument or set DBDOCS_PROJECT_NAME env variable"
+        )
+    if not args.password:
+        raise ValueError(
+            "Project password is required, please use -p argument or set DBDOCS_PROJECT_PASSWORD env variable"
+        )
+    generate_erd(
         dbt_model_selector=args.select,
         dbdocs_project_name=args.project_name,
         dbdocs_project_password=args.password,
