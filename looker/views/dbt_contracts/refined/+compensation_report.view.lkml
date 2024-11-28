@@ -182,6 +182,16 @@ view: +compensation_report {
     drill_fields: [detail*]
   }
 
+  measure: avg_pct_yoy_change_annualized_earnings {
+    type: average
+    label: "AVG % YoY change annualized earnings"
+    sql: ${pct_yoy_change_annualized_earnings} ;;
+    description: "AVG Percentage year-over-year change of annualized earnings. Measure calculates average out of % YoY change annualized earnings."
+    value_format_name: percent_1
+    drill_fields: [detail*]
+  }
+
+
 # ANNUALIZED EARNINGS
 
 # Annualized earnings - YoY change median
