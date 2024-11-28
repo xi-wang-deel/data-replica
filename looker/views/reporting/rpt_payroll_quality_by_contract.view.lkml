@@ -748,13 +748,42 @@ view: rpt_payroll_quality_by_contract {
     description: "TRUE if the count of g2n content changes is more than 2 times"
   }
 
+  dimension: has_no_qa_flags_before_publish {
+    type: yesno
+    sql: ${TABLE}.has_no_qa_flags_before_publish ;;
+    description: "TRUE if the payroll cycle has no QA flags created before payroll publishing"
+  }
+
+  dimension: has_termination_completed_ontime {
+    type: yesno
+    sql: ${TABLE}.has_termination_completed_ontime ;;
+    description: "TRUE if termination process task in PCC is completed before first payroll published timestamp"
+  }
+
+  dimension: has_timeoff_completed_ontime {
+    type: yesno
+    sql: ${TABLE}.has_timeoff_completed_ontime ;;
+    description: "TRUE if the timeoff process task in PCC is completed before first payroll published timestamp"
+  }
+
+  dimension: has_datachange_completed_ontime {
+    type: yesno
+    sql: ${TABLE}.has_datachange_completed_ontime ;;
+    description: "TRUE if the data changes task in PCC is completed before first payroll published timestamp"
+  }
+
+  dimension: was_rejected_by_client_2plus {
+    type: yesno
+    sql: ${TABLE}.was_rejected_by_client_2plus ;;
+    description: "TRUE if the payroll cycle was rejected by client >= 2 times"
+  }
+
   measure: count_payroll_cycles_drilldown {
     type: count_distinct
     sql: ${TABLE}.payroll_event_id ;;
     description: "Count distinct payroll cycles with drill down on contract level"
     drill_fields: [detail*]
   }
-
 
   measure: count_contracts_in_cycles {
     type: count_distinct
@@ -812,6 +841,15 @@ view: rpt_payroll_quality_by_contract {
     sql: ${TABLE}.payroll_event_id ;;
     description: "Count distinct payroll cycles with g2n report contents changed more than 2 times"
     filters: [has_g2n_content_changed_2plus: "yes"]
+    drill_fields: [cycle_details*]
+  }
+
+  measure: count_payroll_cycles_rejected_by_client_2plus {
+    type: count_distinct
+    group_label: "Bad Cycles"
+    sql: ${TABLE}.payroll_event_id ;;
+    description: "Count distinct payroll cycles that were rejected by client more than 2 times"
+    filters: [was_rejected_by_client_2plus: "yes"]
     drill_fields: [cycle_details*]
   }
 
