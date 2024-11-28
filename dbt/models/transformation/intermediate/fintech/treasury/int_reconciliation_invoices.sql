@@ -17,6 +17,26 @@ with payment_transaction as (
         {{ ref('stg_deel_public__invoice_payments_transactions') }}
 ),
 
+base_invoices as (
+    select *
+    from {{ ref('int_child_invoices') }}
+
+    union all
+
+    select *
+    from {{ ref('int_refund_statements') }}
+
+    union all
+
+    select *
+    from {{ ref('int_payment_statements') }}
+
+    union all
+
+    select *
+    from {{ ref('int_credit_notes') }}
+),
+
 final as (
     select
         reconciliations.deel_platform_id,
@@ -51,12 +71,12 @@ final as (
 
     from {{ ref('int_treasury_transactions') }} as transactions
         left join {{ ref('int_treasury_reconciliations') }} as reconciliations
-            on reconciliations.reconciliation_id = transactions.reconciliation_id
+            on transactions.reconciliation_id = reconciliations.reconciliation_id
         left join payment_transaction
             on
                 reconciliations.deel_platform_id = payment_transaction.payment_transaction_id
                 and reconciliations.deel_platform_type in ('InvoicePaymentTransaction')
-        left join {{ ref('base_invoices') }} as base_invoices
+        left join base_invoices
             on
                 iff(reconciliations.deel_platform_type = 'Invoice', reconciliations.deel_platform_id, payment_transaction.invoice_id)
                 = base_invoices.invoice_id
