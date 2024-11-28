@@ -737,13 +737,6 @@ view: golden_deel {
     description: "Number of active contracts with travel insurance"
   }
 
-  dimension: active_contracts_with_background_check {
-    type: number
-    group_label: "Feature: Background Check"
-    sql: ${TABLE}.active_contracts_with_background_check ;;
-    description: "Number of active contracts that have background check done"
-  }
-
   dimension: active_contracts_with_expenses {
     type: number
     group_label: "Feature: Expenses"

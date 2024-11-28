@@ -58,7 +58,6 @@ view: +golden_deel {
       org_chart_usage_level,
       is_org_chart_adopted,
       background_check_usage_level,
-      active_contracts_with_background_check,
       expenses_usage_level,
       pct_active_contracts_with_expenses,
       deel_hr_usage_level,
