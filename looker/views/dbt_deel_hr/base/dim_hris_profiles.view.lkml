@@ -128,6 +128,13 @@ view: dim_hris_profiles {
     group_label: "HRIS Profile info"
   }
 
+  dimension: app_experience {
+    type: string
+    sql: ${TABLE}.app_experience ;;
+    description: "App UX the worker sees. Only contains a value if it's different from the standard one."
+    group_label: "HRIS Profile info"
+  }
+
   dimension: eor_equity_enabled_as_type {
     type: string
     sql: ${TABLE}.eor_equity_enabled_as_type ;;
@@ -181,6 +188,13 @@ view: dim_hris_profiles {
     type: yesno
     sql: ${TABLE}.has_active_contracts_from_multiple_countries ;;
     description: "True if the hris profile has active contracts from multiple countries"
+    group_label: "HRIS Profile booleans"
+  }
+
+  dimension: is_app_experience_lightweight {
+    type: yesno
+    sql: ${TABLE}.is_app_experience_lightweight ;;
+    description: "True if the hris profile has lightweight UX in the App"
     group_label: "HRIS Profile booleans"
   }
 
