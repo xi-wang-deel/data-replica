@@ -24,6 +24,21 @@ view: +fact_ops_workbench_tasks {
 ############
 
 #{
+
+  set: drill_details_2 {
+    fields: [
+      task_id,
+      admin_link,
+      name,
+      task_type_name,
+      assignee_email,
+      country,
+      avg_resolution_time,
+      avg_first_response_time,
+      avg_handling_time_from_in_progress,
+      avg_resolution_time_excluding_escalated_and_on_hold
+    ]
+}
 #}
 
 #########################
@@ -64,7 +79,7 @@ view: +fact_ops_workbench_tasks {
     type: count_distinct
     sql: ${task_id};;
     filters: [is_breached_sla: "yes"]
-    drill_fields: [drill_details*]
+    drill_fields: [drill_details_2*]
     description: "The number of tasks that breached SLA"
     value_format_name: decimal_0
   }
@@ -73,7 +88,7 @@ view: +fact_ops_workbench_tasks {
     type: count_distinct
     sql: ${task_id};;
     filters: [is_reopened: "yes"]
-    drill_fields: [drill_details*]
+    drill_fields: [drill_details_2*]
     description: "The number of tasks that were reopened"
     value_format_name: decimal_0
   }
@@ -81,7 +96,7 @@ view: +fact_ops_workbench_tasks {
   measure: count_source_types {
     type: count_distinct
     sql: ${source_type};;
-    drill_fields: [drill_details*]
+    drill_fields: [drill_details_2*]
     description: "The number of distinct source types"
     value_format_name: decimal_0
   }
@@ -89,7 +104,7 @@ view: +fact_ops_workbench_tasks {
   measure: avg_handling_time {
     type: average
     sql: datediff(minutes, ${assigned_raw}, ${completed_raw});;
-    drill_fields: [drill_details*]
+    drill_fields: [drill_details_2*]
     description: "Time case was first assigned till DONE status in minutes"
     value_format_name: decimal_0
   }
@@ -97,7 +112,7 @@ view: +fact_ops_workbench_tasks {
   measure: avg_handling_time_excluding_on_hold {
     type: average
     sql: datediff(minutes, ${assigned_raw}, ${completed_raw}) - coalesce(${time_on_hold_minutes}, 0);;
-    drill_fields: [drill_details*]
+    drill_fields: [drill_details_2*]
     description: "Time case was first assigned till COMPLETED status excluding time task was in ON_HOLD status in minutes"
     value_format_name: decimal_0
   }
@@ -105,7 +120,7 @@ view: +fact_ops_workbench_tasks {
   measure: avg_handling_time_from_in_progress {
     type: average
     sql: datediff(minutes, ${moved_in_progress_raw}, ${completed_raw});;
-    drill_fields: [drill_details*]
+    drill_fields: [drill_details_2*]
     description: "Time case was first moved to IN PROGRESS till DONE status in minutes"
     value_format_name: decimal_0
   }
@@ -113,7 +128,7 @@ view: +fact_ops_workbench_tasks {
   measure: avg_resolution_time {
     type: average
     sql: datediff(minutes, ${created_raw}, ${completed_raw});;
-    drill_fields: [drill_details*]
+    drill_fields: [drill_details_2*]
     description: "Time from the creation to resolution in minutes"
     value_format_name: decimal_0
   }
@@ -121,7 +136,7 @@ view: +fact_ops_workbench_tasks {
   measure: avg_resolution_time_excluding_escalated {
     type: average
     sql: datediff(minutes, ${created_raw}, ${completed_raw}) - coalesce(${time_in_escalated_minutes}, 0);;
-    drill_fields: [drill_details*]
+    drill_fields: [drill_details_2*]
     description: "Time from the creation to resolution excluding time task was in ESCALATED status in minutes"
     value_format_name: decimal_0
   }
@@ -129,7 +144,7 @@ view: +fact_ops_workbench_tasks {
   measure: avg_resolution_time_excluding_escalated_and_on_hold {
     type: average
     sql: datediff(minutes, ${created_raw}, ${completed_raw}) - coalesce(${time_in_escalated_minutes}, 0) - coalesce(${time_on_hold_minutes}, 0);;
-    drill_fields: [drill_details*]
+    drill_fields: [drill_details_2*]
     description: "Time from the creation to resolution excluding time task was in ESCALATED and ON_HOLD status in minutes"
     value_format_name: decimal_0
   }
@@ -137,7 +152,7 @@ view: +fact_ops_workbench_tasks {
   measure: avg_escalated_time {
     type: average
     sql: ${time_in_escalated_minutes};;
-    drill_fields: [drill_details*]
+    drill_fields: [drill_details_2*]
     description: "Time task was in ESCALATED status in minutes"
     value_format_name: decimal_0
   }
@@ -145,7 +160,7 @@ view: +fact_ops_workbench_tasks {
   measure: avg_on_hold_time {
     type: average
     sql: ${time_on_hold_minutes};;
-    drill_fields: [drill_details*]
+    drill_fields: [drill_details_2*]
     description: "Time task was in ON_HOLD status in minutes"
     value_format_name: decimal_0
   }
@@ -153,7 +168,7 @@ view: +fact_ops_workbench_tasks {
   measure: avg_first_assign_time {
     type: average
     sql: datediff(minutes, ${created_raw}, ${assigned_raw});;
-    drill_fields: [drill_details*]
+    drill_fields: [drill_details_2*]
     description: "Time from the creation to first assign in minutes"
     value_format_name: decimal_0
   }
@@ -161,7 +176,7 @@ view: +fact_ops_workbench_tasks {
   measure: avg_first_response_time {
     type: average
     sql: datediff(minutes, ${created_raw}, ${first_status_change_raw});;
-    drill_fields: [drill_details*]
+    drill_fields: [drill_details_2*]
     description: "Time from the creation to first status change in minutes"
     value_format_name: decimal_0
   }
@@ -169,7 +184,7 @@ view: +fact_ops_workbench_tasks {
   measure: pct_breached_sla {
     type: number
     sql: ${count_breached_sla_tasks}/${count_tasks};;
-    drill_fields: [drill_details*]
+    drill_fields: [drill_details_2*]
     description: "The share of tasks that breached SLA"
     value_format_name: percent_1
   }
@@ -177,7 +192,7 @@ view: +fact_ops_workbench_tasks {
   measure: avg_time_to_complete_after_breached_sla_hours {
     type: average
     sql: datediff(hour, ${due_raw}, ${completed_raw});;
-    drill_fields: [drill_details*]
+    drill_fields: [drill_details_2*]
     description: "Hours between when the task breached SLA and completed afterwards"
     filters: [is_breached_sla: "yes"]
     value_format_name: decimal_0
@@ -187,7 +202,7 @@ view: +fact_ops_workbench_tasks {
     type: count_distinct
     sql: ${task_id};;
     filters: [status: "COMPLETED"]
-    drill_fields: [drill_details*]
+    drill_fields: [drill_details_2*]
     description: "The number of completed status tasks"
     value_format_name: decimal_0
   }
@@ -196,7 +211,7 @@ view: +fact_ops_workbench_tasks {
     type: count_distinct
     sql: ${task_id};;
     filters: [status: "CLOSED"]
-    drill_fields: [drill_details*]
+    drill_fields: [drill_details_2*]
     description: "The number of CLOSED status tasks"
     value_format_name: decimal_0
   }
@@ -205,7 +220,7 @@ view: +fact_ops_workbench_tasks {
     type: count_distinct
     sql: ${task_id};;
     filters: [status: "ON_HOLD"]
-    drill_fields: [drill_details*]
+    drill_fields: [drill_details_2*]
     description: "The number of ON_HOLD status tasks"
     value_format_name: decimal_0
   }
@@ -214,7 +229,7 @@ view: +fact_ops_workbench_tasks {
     type: count_distinct
     sql: ${task_id};;
     filters: [status: "ESCALATED"]
-    drill_fields: [drill_details*]
+    drill_fields: [drill_details_2*]
     description: "The number of ESCALATED status tasks"
     value_format_name: decimal_0
   }
@@ -223,7 +238,7 @@ view: +fact_ops_workbench_tasks {
     type: count_distinct
     sql: ${task_id};;
     filters: [status: "IN_PROGRESS"]
-    drill_fields: [drill_details*]
+    drill_fields: [drill_details_2*]
     description: "The number of IN_PROGRESS status tasks"
     value_format_name: decimal_0
   }
@@ -232,7 +247,7 @@ view: +fact_ops_workbench_tasks {
     type: count_distinct
     sql: ${task_id};;
     filters: [status: "TO_DO"]
-    drill_fields: [drill_details*]
+    drill_fields: [drill_details_2*]
     description: "The number of TO_DO status tasks"
     value_format_name: decimal_0
   }
@@ -241,7 +256,7 @@ view: +fact_ops_workbench_tasks {
     type: count_distinct
     sql: ${task_id} ;;
     filters: [status: "TO_DO,IN_PROGRESS"]
-    drill_fields: [drill_details*]
+    drill_fields: [drill_details_2*]
     description: "The number of active tasks"
     value_format_name: decimal_0
   }
@@ -250,7 +265,7 @@ view: +fact_ops_workbench_tasks {
     type: count_distinct
     sql: ${task_id} ;;
     filters: [status: "TO_DO,IN_PROGRESS", is_breached_sla: "yes"]
-    drill_fields: [drill_details*]
+    drill_fields: [drill_details_2*]
     description: "The number of active tasks that breached SLA"
     value_format_name: decimal_0
   }
@@ -263,7 +278,5 @@ view: +fact_ops_workbench_tasks {
 
 #{
 #}
-
-
 
 }

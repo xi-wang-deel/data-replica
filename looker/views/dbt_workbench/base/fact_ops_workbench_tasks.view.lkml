@@ -18,7 +18,10 @@ view: fact_ops_workbench_tasks {
     fields: [
       task_id,
       admin_link,
-      name
+      name,
+      task_type_name,
+      assignee_email,
+      country
     ]
   }
 #}
