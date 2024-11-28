@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: fact_hris_termination_details
+    config:
+      group: deelhr_engage_onboarding
     description: |
       Data Owner: 
 
@@ -64,6 +66,10 @@ models:
       - name: confirmed_vacation_days_used
         description: |
           {{ doc("deel_public_hris_termination_details__confirmed_vacation_days_used") }}
+
+      - name: confirmed_vacation_days_to_be_paid_out
+        description: |
+          {{ doc("deel_public_hris_termination_details__confirmed_vacation_days_to_be_paid_out") }}
 
       - name: agent_profile_id
         description: |

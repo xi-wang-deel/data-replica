@@ -82,6 +82,7 @@ final as (
 
         -- Numerics
         t.confirmed_vacation_days_used,
+        t.confirmed_vacation_days_to_be_paid_out,
         tpt.total_processing_minutes,
         tstr.minutes_to_submit_termination_request,
 

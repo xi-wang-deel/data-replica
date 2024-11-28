@@ -34,6 +34,7 @@ with final as (
 
         -- Numerics
         confirmed_vacation_days_used,
+        confirmed_vacation_days_to_be_paid_out,
 
         -- Booleans
         is_voluntary,

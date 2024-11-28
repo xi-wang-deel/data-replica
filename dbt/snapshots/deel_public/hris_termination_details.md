@@ -60,6 +60,10 @@ contract id
 number of vacation days used out of defined yearly policy
 {% enddocs %}
 
+{% docs deel_public_hris_termination_details__confirmed_vacation_days_to_be_paid_out %}
+number of confirmed vacation days that should be paid out
+{% enddocs %}
+
 
 {% docs deel_public_hris_termination_details__agent_profile_id %}
 ref to a GP agent responsible for the termination point
