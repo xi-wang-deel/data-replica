@@ -42,7 +42,7 @@ view: wallet_transactions {
 
   dimension: transaction_type {
     type: string
-    description: "Wallet transaction type. 'pay-in' for money coming into the wallet and 'pay-out' for money going out of the wallet"
+    description: "Wallet transaction type. 'pay_in' for money coming into the wallet, 'pay_out' for money going out of the wallet, 'balance_migration' for the migration of the contractor balance into the new wallet"
     sql: ${TABLE}.transaction_type ;;
   }
 
@@ -100,7 +100,7 @@ view: wallet_transactions {
     type: count_distinct
     description: "Count of distinct pay in Transaction IDs"
     sql: ${transaction_id}  ;;
-    filters: [transaction_type: "pay_in"]
+    filters: [transaction_type: "pay_in, balance_migration"]
     value_format_name: decimal_0
   }
 
@@ -123,7 +123,7 @@ view: wallet_transactions {
     type: sum
     description: "Sum of pay in transaction amounts in USD"
     sql: ${amount_usd}  ;;
-    filters: [transaction_type: "pay_in"]
+    filters: [transaction_type: "pay_in, balance_migration"]
     value_format_name: currency_value_format
   }
 
