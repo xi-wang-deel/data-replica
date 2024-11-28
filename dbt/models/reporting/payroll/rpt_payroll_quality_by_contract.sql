@@ -241,6 +241,33 @@ customers_contact as (
     group by psm.payroll_event_id, c.contract_oid
 ),
 
+qa_flag as (
+    select
+        f.payroll_event_id,
+        count(distinct case when f.created_at <= pc.first_payslip_published_at then f.flag_id end) as count_flags_before_published
+    from {{ ref('payroll_qa_flags') }} as f
+        left join {{ ref('fact_payroll_cycles') }} as pc
+            on f.payroll_event_id = pc.payroll_event_id
+    group by f.payroll_event_id
+),
+
+pcc_tasks as (
+    select
+        pcc.payroll_event_id,
+        pcc.task_template_id,--noqa
+        coalesce(pcc.task_template_id = 2 and pcc.task_completed_at <= pc.first_payslip_published_at, false)
+            as has_termination_completed_ontime,
+        coalesce(pcc.task_template_id = 3 and pcc.task_completed_at <= pc.first_payslip_published_at, false)
+            as has_timeoff_completed_ontime,
+        coalesce(pcc.task_template_id = 4 and pcc.task_completed_at <= pc.first_payslip_published_at, false)
+            as has_datachange_completed_ontime
+
+    from {{ ref('fact_pcc_tasks') }} as pcc
+        left join {{ ref('fact_payroll_cycles') }} as pc
+            on pcc.payroll_event_id = pc.payroll_event_id
+    where pcc.task_template_id in (2, 3, 4)
+),
+
 quality_join as (
     select
         pp.* exclude (unique_key),
@@ -280,6 +307,7 @@ quality_join as (
         payslip_publishing_status = 'late' or payslip_publishing_status = 'overdue' as is_payslip_published_late,
         coalesce(r.count_rejection > 0, false) as was_rejected,
         coalesce(r.count_rejected_by_client > 0, false) as was_rejected_by_client,
+        coalesce(r.count_rejected_by_client >= 2, false) as was_rejected_by_client_2plus,
         coalesce(pc.first_payroll_reverted_at is not null, false) as was_payroll_reverted,
         coalesce(date_trunc(day, pp.last_request_created_at) <= pc.expected_pay_date, false) as was_payment_ontime,
         coalesce(cc.error_pcc_messages_per_contract > 0, false) as has_customer_contact,
@@ -304,7 +332,12 @@ quality_join as (
         pd.count_payslips_uploaded_after_publishing_date,
         cc.error_pcc_messages_per_contract as count_error_pcc_messages_per_contract,
         cc.ticket_last_solved_or_closed_at,
-        coalesce(cc.ticket_last_solved_or_closed_at > pp.last_payslip_published_at, false) as has_support_ticket_closed_after_publish
+        coalesce(cc.ticket_last_solved_or_closed_at > pp.last_payslip_published_at, false) as has_support_ticket_closed_after_publish,
+        qa_flag.count_flags_before_published,
+        coalesce(coalesce(qa_flag.count_flags_before_published, 0) = 0, false) as has_no_qa_flags_before_publish,
+        p2.has_termination_completed_ontime,
+        p3.has_timeoff_completed_ontime,
+        p4.has_datachange_completed_ontime
     from
         {{ ref('fact_payroll_processing') }} as pp
         left join
@@ -336,6 +369,20 @@ quality_join as (
                 pp.payroll_event_id = rcc.payroll_event_id
         left join count_g2n_content_changed as gcc
             on pp.payroll_event_id = gcc.payroll_event_id
+        left join qa_flag
+            on pp.payroll_event_id = qa_flag.payroll_event_id
+        left join pcc_tasks as p2
+            on
+                pp.payroll_event_id = p2.payroll_event_id
+                and p2.task_template_id = 2
+        left join pcc_tasks as p3
+            on
+                pp.payroll_event_id = p3.payroll_event_id
+                and p3.task_template_id = 3
+        left join pcc_tasks as p4
+            on
+                pp.payroll_event_id = p4.payroll_event_id
+                and p4.task_template_id = 4
 ),
 
 quality_cat as (
@@ -376,11 +423,15 @@ quality_cat as (
                 or has_customer_contact = true
                 or liability_content_changed_2plus = true
                 or has_g2n_content_changed_2plus = true
+                or was_rejected_by_client_2plus = true
                 then 'bad'
             when
                 has_single_g2n_uploaded = true
                 and has_single_liability_uploaded = true
                 and was_rejected_by_client = false
+                -- and has_termination_completed_ontime
+                -- and has_timeoff_completed_ontime
+                -- and has_datachange_completed_ontime
                 then 'perfect'
             else 'satisfactory'
         end as payroll_accuracy,
@@ -395,6 +446,7 @@ quality_cat as (
                 or has_customer_contact = true
                 or liability_content_changed_2plus = true
                 or has_g2n_content_changed_2plus = true
+                or was_rejected_by_client_2plus = true
                 then 'bad'
             when
                 has_payslip_published_ontime = true
@@ -402,6 +454,9 @@ quality_cat as (
                 and was_payment_ontime = true
                 and has_single_g2n_uploaded = true
                 and has_single_liability_uploaded = true
+                -- and has_termination_completed_ontime
+                -- and has_timeoff_completed_ontime
+                -- and has_datachange_completed_ontime
                 then 'perfect'
             else 'satisfactory'
         end as contract_payroll_quality_v2
@@ -494,6 +549,7 @@ final as (
         count_payslips_deleted_after_publishing,
         count_payslips_uploaded_after_publishing_date,
         count_error_pcc_messages_per_contract,
+        count_flags_before_published,
 
 
         -- BOOLEANS
@@ -522,10 +578,15 @@ final as (
         liability_content_changed_2plus,
         has_g2n_content_changed_2plus,
         was_rejected_by_client,
+        was_rejected_by_client_2plus,
         was_payroll_reverted,
         was_payment_ontime,
         has_customer_contact,
         has_support_ticket_closed_after_publish,
+        has_no_qa_flags_before_publish,
+        has_termination_completed_ontime,
+        has_timeoff_completed_ontime,
+        has_datachange_completed_ontime,
 
         -- DATES
         /* employee / employment fields */

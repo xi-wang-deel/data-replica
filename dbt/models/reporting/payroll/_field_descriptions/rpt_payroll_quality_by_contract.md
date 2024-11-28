@@ -425,3 +425,23 @@ TRUE if the count of g2n content changes > 2
 {% docs rpt_payroll_quality_by_contract__count_g2n_content_changed %}
 Count number of G2N content changed by looking at employees count, net salaries and liabilities
 {% enddocs %}
+
+{% docs rpt_payroll_quality_by_contract__has_termination_completed_ontime %}
+TRUE if termination process task in PCC is completed before first payroll published timestamp
+{% enddocs %}
+
+{% docs rpt_payroll_quality_by_contract__has_timeoff_completed_ontime %}
+TRUE if the timeoff process task in PCC is completed before first payroll published timestamp
+{% enddocs %}
+
+{% docs rpt_payroll_quality_by_contract__has_datachange_completed_ontime %}
+TRUE if the data changes task in PCC is completed before first payroll published timestamp
+{% enddocs %}
+
+{% docs rpt_payroll_quality_by_contract__was_rejected_by_client_2plus %}
+TRUE if the payroll cycle was rejected by client >= 2 times
+{% enddocs %}
+
+{% docs rpt_payroll_quality_by_contract__has_no_qa_flags_before_publish %}
+TRUE if the payroll cycle has no QA flags created before payroll publishing
+{% enddocs %}
