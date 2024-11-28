@@ -272,6 +272,13 @@ view: fact_pcc_tasks {
     description: "Boolean field indicates whether task is a milestone task"
   }
 
+  dimension: is_qa_list_tasks {
+    type: yesno
+    sql: ${task_template_id} in (59, 54, 11, 56, 58, 60, 349, 318, 351, 339, 350, 348, 347)  ;;
+    description: "Boolean field indicates if task is a QA list task"
+  }
+
+
 
 #}
 
@@ -574,6 +581,14 @@ view: fact_pcc_tasks {
     drill_fields: [detail*]
   }
 
+  measure: count_qa_list_task {
+    hidden: no
+    type: count_distinct
+    sql: ${unique_key} ;;
+    description: "Count QA list tasks"
+    filters: [is_qa_list_tasks: "yes"]
+    drill_fields: [detail*]
+  }
 
   measure: task_completed_no_due_date_rate {
     type: number
