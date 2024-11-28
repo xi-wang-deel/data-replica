@@ -77,6 +77,8 @@ base_contracts as (
         contract.state as state_code, -- Redundant. Deprecate? Also, make sure this aligns with HRIS
         contract.termination_end_date,
         contract.is_termination_executed,
+        contract.termination_reason,
+        contract.termination_description,
 
         -- Main PEO-Specific Contract Data
         peo_contracts.prism_client_id,
@@ -533,6 +535,9 @@ final as (
         coalesce(base_contracts.created_at = first_act.org_first_peo_contract_created_at, false) as is_org_first_peo_contract_created,
 
         qle_docs.deel_contract_id is not null as is_qle_compliance_doc_submitted,
+
+        base_contracts.termination_reason,
+        base_contracts.termination_description,
 
         -- Dates
         base_contracts.birth_date,

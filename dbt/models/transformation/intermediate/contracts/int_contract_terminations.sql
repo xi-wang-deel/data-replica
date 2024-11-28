@@ -98,13 +98,13 @@ ic_eor_and_peo as (
 
     select
         t.peo_employee_termination_id as termination_id,
-        null as termination_reason_id,
+        htr.termination_reason_id,
         t.termination_impact_id,
         peo.deel_contract_id as contract_id,
         'peo' as contract_type_main,
-        t.reason as termination_reason,
+        htr.termination_reason,
         t.type as termination_type,
-        null as termination_description,
+        t.reason as termination_description,
         c.status in ('completed', 'cancelled', 'user_cancelled') and t.status = 'EXECUTED' as is_termination_executed,
         null as is_termination_addressable,
         t.created_at as termination_created_at,
@@ -132,6 +132,10 @@ ic_eor_and_peo as (
             on t.peo_contract_id = peo.id
         left join contracts as c
             on peo.deel_contract_id = c.contract_id
+        left join {{ ref('stg_deel_public__hris_termination_reasons') }} as htr
+            on
+                t.deel_termination_reason_id = htr.termination_reason_public_id
+                and htr.is_peo = true
 
 ),
 

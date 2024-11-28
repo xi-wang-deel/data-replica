@@ -12,6 +12,7 @@ with final as (
     select
         -- IDs
         id as termination_reason_id,
+        public_id as termination_reason_public_id,
         organization_id,
 
         -- Strings
@@ -21,7 +22,8 @@ with final as (
 
         -- Booleans
         is_common,
-        is_global_payroll
+        is_global_payroll,
+        is_peo
 
         -- Dates
 
