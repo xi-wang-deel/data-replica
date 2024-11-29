@@ -41,6 +41,9 @@ models:
       - name: build_method
         description: '{{ doc("stg_deel_integrations__integrations_base__build_method") }}'
 
+      - name: count_of_enabled_gp_entities
+        description: '{{ doc("fact_integrations__count_of_enabled_gp_entities") }}'
+
       - name: is_activated
         description: '{{ doc("stg_deel_integrations__integrations_base__is_activated") }}'
 

@@ -28,7 +28,8 @@ gp_legal_entities as (
 
     select
         integration_id,
-        array_distinct(array_agg(legal_entity_id)) as gp_legal_entity_ids
+        array_distinct(array_agg(legal_entity_id)) as gp_legal_entity_ids,
+        array_size(gp_legal_entity_ids) as count_of_enabled_gp_entities
     from {{ ref('int_integration_syncs') }}
     where
         is_gp_resource
@@ -55,6 +56,7 @@ final as (
         integrations.build_method,
 
         -- Numerics
+        gp_legal_entities.count_of_enabled_gp_entities,
 
         -- Booleans
         integrations.is_activated,

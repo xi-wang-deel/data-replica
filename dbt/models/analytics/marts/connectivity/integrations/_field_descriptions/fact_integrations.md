@@ -16,3 +16,7 @@ Flag whether integration was synced an invoice within first month since it was c
 {% docs fact_integrations__integration_details %}
 Details of the integration in json, storing data for audit purposes.
 {% enddocs %}
+
+{% docs fact_integrations__count_of_enabled_gp_entities %}
+Number of GP entities synced by the integration.
+{% enddocs %}
