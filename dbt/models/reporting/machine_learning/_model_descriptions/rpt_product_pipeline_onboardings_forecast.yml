@@ -287,10 +287,6 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__onboarding_project_name") }}
 
-      - name: account_id
-        description: |
-          {{ doc("stg_salesforce_deel_accounts__account_id") }}
-
       - name: adjusted_quantity
         description: |
           {{ doc("rpt_product_pipeline_onboardings_forecast__adjusted_quantity") }}
