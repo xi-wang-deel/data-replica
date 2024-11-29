@@ -83,18 +83,6 @@ explore: rpt_product_pipeline_sales_forecast {
     relationship: many_to_one
     sql_on: ${rpt_product_pipeline_sales_forecast.organization_id} = ${dim_organization.organization_id} ;;
   }
-  join: dim_gp_entities {
-    view_label: "Global Payroll Entities"
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${dim_gp_entities.payroll_legal_entity_id} = ${rpt_product_pipeline_sales_forecast.entity_id} ;;
-  }
-  join: dim_legal_entity {
-    view_label: "Entities"
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${rpt_product_pipeline_sales_forecast.entity_id} = ${dim_legal_entity.legal_entity_id} ;;
-  }
   join: salesforce_opportunities {
     from: salesforce_opportunities
     view_label: "Salesforce Opportunities"

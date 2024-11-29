@@ -39,14 +39,6 @@ view: rpt_product_pipeline_sales_forecast {
     description: "The id of each organization in the Deel platform"
   }
 
-  dimension: entity_id {
-    group_label: "Organizations"
-    type: number
-    value_format_name: id
-    sql: ${TABLE}.entity_id ;;
-    description: "Entity number - this is sourced from the gainsight field: vitaly_entity_id_gc"
-  }
-
   dimension: country_code {
     group_label: "Salesforce Opportunity Dimensions"
     type: string
