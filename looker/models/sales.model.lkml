@@ -77,6 +77,26 @@ explore: rpt_outreach_emails {
 }
 
 
+explore: outreach_calls {
+  view_label: ">> 1.0.Outreach Calls"
+
+  join: salesforce_users {
+    view_label: "1.1.Sales Call User"
+    from: salesforce_users
+    type:  left_outer
+    relationship: many_to_one
+    sql_on: ${outreach_calls.salesforce_user_id} = ${salesforce_users.user_id} ;;
+  }
+
+  join: dim_organization {
+    view_label: "1.2.Organization"
+    from: dim_organization
+    type:  left_outer
+    relationship: many_to_one
+    sql_on: ${outreach_calls.salesforce_account_id} = ${dim_organization.account_id} ;;
+}
+}
+
 
 # explore: dim_crediting_multipliers {
 #   required_access_grants: [can_access_crediting_data]
@@ -418,8 +438,6 @@ explore: order_form_revenue_comparison_monthly {
     fields: [salesforce_opportunities.opportunities_dimensions*]
   }
 }
-
-
 
 
 # VALUE FORMATS
