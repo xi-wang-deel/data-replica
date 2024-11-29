@@ -139,7 +139,7 @@ invoice_modelation as (
 final as (
     select
         -- IDs
-        {{ dbt_utils.generate_surrogate_key(['inv.invoice_id', 'inv.revenue_date']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['inv.invoice_id', 'inv.revenue_date', 'inv.report_id']) }} as unique_key,
         null as line_item_id,
         coalesce(tr.transaction_id, inv.transaction_id) as transaction_id,
         inv.invoice_id,
