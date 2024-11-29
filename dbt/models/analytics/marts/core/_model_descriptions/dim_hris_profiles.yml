@@ -120,3 +120,6 @@ models:
         description: |
           {{ doc("int_hris_profiles__is_hris_profile_eor_equity_enabled") }}
 
+      - name: has_ic_health_insurance
+        description: |
+          {{ doc("int_hris_profiles__has_ic_health_insurance") }}

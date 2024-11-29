@@ -63,3 +63,7 @@ App UX the worker sees. Only contains a value if it's different from the standar
 {% docs int_hris_profiles__is_app_experience_lightweight %}
 True if the worker doesn't have any associated contracts. 
 {% enddocs %}
+
+{% docs int_hris_profiles__has_ic_health_insurance %}
+True if the worker has ic health insurance feature
+{% enddocs %}

@@ -141,4 +141,8 @@ models:
 
       - name: is_app_experience_lightweight
         description: |
-          {{ doc("int_hris_profiles__is_app_experience_lightweight") }}          
+          {{ doc("int_hris_profiles__is_app_experience_lightweight") }} 
+
+      - name: has_ic_health_insurance
+        description: |
+          {{ doc("int_hris_profiles__has_ic_health_insurance") }}

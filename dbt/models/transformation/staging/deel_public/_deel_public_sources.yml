@@ -353,3 +353,4 @@ sources:
       - name: organization_christmas_early_payout
       - name: shield_questionnaire_assessments
       - name: hris_data_change_policies
+      - name: health_insurance_enrollments

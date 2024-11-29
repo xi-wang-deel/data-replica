@@ -1,0 +1,75 @@
+version: 2
+
+models:
+  - name: stg_deel_public__health_insurance_enrollments
+    config:
+      group: contractors
+    description: |
+
+      DEV Owner: Fabio Percivaldi (Equity & Contracts Extra)
+
+      This model is for storing all records from the raw.deel_public.health_insurance_enrollments.
+
+    columns:
+      - name: health_insurance_enrollment_id
+        description: |
+          {{ doc("deel_public_health_insurance_enrollments__health_insurance_enrollment_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: public_id
+        description: |
+          {{ doc("deel_public_health_insurance_enrollments__public_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("deel_public_health_insurance_enrollments__contract_id") }}
+        data_tests:
+          - unique
+
+      - name: plan_id
+        description: |
+          {{ doc("deel_public_health_insurance_enrollments__plan_id") }}
+
+      - name: hris_profile_id
+        description: |
+          {{ doc("deel_public_health_insurance_enrollments__hris_profile_id") }}
+        data_tests:
+          - unique
+
+      - name: group_id
+        description: |
+          {{ doc("deel_public_health_insurance_enrollments__group_id") }}
+
+      - name: external_member_id
+        description: |
+          {{ doc("deel_public_health_insurance_enrollments__external_member_id") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_public_health_insurance_enrollments__status") }}
+
+      - name: enrollment_type
+        description: |
+          {{ doc("deel_public_health_insurance_enrollments__enrollment_type") }}
+
+      - name: price_when_subscribed
+        description: |
+          {{ doc("deel_public_health_insurance_enrollments__price_when_subscribed") }}
+
+      - name: next_invoicing_date
+        description: |
+          {{ doc("deel_public_health_insurance_enrollments__next_invoicing_date") }}
+
+      - name: start_date
+        description: |
+          {{ doc("deel_public_health_insurance_enrollments__start_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_health_insurance_enrollments__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public_health_insurance_enrollments__updated_at") }}

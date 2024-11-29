@@ -129,6 +129,7 @@ with final as (
         contracts.ic_is_multirate_active,
         contracts.ic_is_used_in_line_item_approval_framework,
         contracts.shield_sow_client_signed_at,
+        contracts.ic_has_health_insurance,
 
         -- Contract EOR specific info
         -- Fields related to the contract itself and specific to EOR contracts

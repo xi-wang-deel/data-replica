@@ -1223,3 +1223,6 @@ models:
         description: |
           {{ doc("int_contracts__ic_is_used_in_line_item_approval_framework") }}
 
+      - name: ic_has_health_insurance
+        description: |
+          {{ doc("int_contracts__ic_has_health_insurance") }}

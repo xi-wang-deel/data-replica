@@ -588,6 +588,7 @@ final as (
         iff(contracts.contract_type_main = 'ic', approval_framework.ic_is_used_in_line_item_approval_framework, null)
             as ic_is_used_in_line_item_approval_framework,
         shield_contracts.client_signed_at as shield_sow_client_signed_at,
+        iff(contracts.contract_type_main = 'ic', hie.start_date <= current_date, null) as ic_has_health_insurance, ----enrollment can be at a future date
 
 
         -- Contract EOR specific info
@@ -928,6 +929,8 @@ final as (
             on
                 contracts.contract_oid = ctr_old.old_contract_oid
                 and ctr_old.transition_status != 'CANCELLED'
+        left join {{ ref('stg_deel_public__health_insurance_enrollments') }} as hie
+            on contracts.contract_id = hie.contract_id
 
         -- Joins on Intermediate Models
         left join {{ ref('int_contract_milestone_dates') }} as milestones

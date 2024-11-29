@@ -86,6 +86,7 @@ final as (
         ehp.is_hris_profile_misclass_assesment_eligible,
         iff(ma.hris_profile_id is not null, true, false) as has_misclassification_assessment,
         iff(hp.app_experience = 'LIGHTWEIGHT', true, false) as is_app_experience_lightweight,
+        iff(hie.start_date <= current_date, true, false) as has_ic_health_insurance, --enrollment can be at a future date
 
         -- Dates
         hp.date_of_birth,
@@ -105,6 +106,8 @@ final as (
             on hp.hris_profile_id = ma.hris_profile_id
         left join {{ ref('stg_deel_public__equity_enabled_profiles') }} as equity
             on hp.hris_profile_id = equity.hris_profile_id
+        left join {{ ref('stg_deel_public__health_insurance_enrollments') }} as hie
+            on hp.hris_profile_id = hie.hris_profile_id
 )
 
 select *

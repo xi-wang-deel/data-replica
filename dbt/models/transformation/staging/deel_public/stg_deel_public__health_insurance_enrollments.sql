@@ -1,0 +1,42 @@
+-- stg_deel_public__health_insurance_enrollments.sql
+
+{{
+  config(
+    materialized = 'view',
+    schema = 'deel_public',
+    tags = ['hourly']
+  )
+}}
+
+with final as (
+    select
+        -- IDs
+        id as health_insurance_enrollment_id,
+        public_id,
+        contract_id,
+        plan_id,
+        hris_profile_id,
+        group_id,
+        external_member_id,
+
+        -- Strings
+        status,
+        enrollment_type,
+
+        -- Numerics
+        price_when_subscribed,
+
+        -- Dates
+        next_invoicing_date,
+        start_date,
+
+        -- Timestamps
+        created_at,
+        updated_at
+
+    from {{ source('deel_public', 'health_insurance_enrollments') }}
+    where _fivetran_deleted = false
+)
+
+select *
+from final

@@ -45,6 +45,7 @@ with final as (
         is_hris_profile_misclass_assesment_eligible,
         has_misclassification_assessment,
         is_app_experience_lightweight,
+        has_ic_health_insurance,
 
         -- Dates
         date_of_birth,

@@ -499,3 +499,8 @@ Shows true if the given contract was the old contract initiating a transition to
 {% docs int_contracts__ic_is_used_in_line_item_approval_framework %}
 Shows true if the given contract had line items that is using the new approval framework.
 {% enddocs %}
+
+{% docs int_contracts__ic_has_health_insurance %}
+Shows true if the contract has ic health insurance attached to it.
+{% enddocs %}
+
