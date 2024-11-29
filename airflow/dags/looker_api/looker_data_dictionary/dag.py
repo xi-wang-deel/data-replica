@@ -56,7 +56,7 @@ def looker_data_dictionary():
 
     @task
     def load_dashboard_elements(ids):
-        get_dashboard_elements(ids, batch_size=25, threads=8, timeout=2000)
+        get_dashboard_elements(ids, batch_size=25, threads=4, timeout=2000)
 
     @task_group(group_id="view_sql_table_tasks")
     def views_sql_table():
