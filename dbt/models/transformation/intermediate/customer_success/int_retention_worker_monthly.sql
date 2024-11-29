@@ -11,10 +11,14 @@
 {% set activity_type = ["new_business", "flat", "upgrade", "downgrade", "at_risk", "return", "churn", "win_back"] %}
 
 {% set product_list = {
+    'dhr' : 0,
     'ic' : 1,
     'shd' : 2,
-    'eor' : 3
-} %} -- todo: In the future we should add peo (4), gp (5) and usp (5?) and set a deterministic order for each product. Assigning the same weight to 2 products would create ambiguity when mapping back to product codes at the end.
+    'eor' : 3,
+    'peo' : 4,
+    'usp' : 5,
+    'gp' : 6
+} %}
 
 /*
  * Applying a product weight to establish a downgrade/upgrade logic,
@@ -22,46 +26,31 @@
  * In cases of multiple products per worker in a month, use the maximum value, e.g., if shd = 2 and eor = 3, the result will be eor.
  */
 
-with revenue as ( -- get all revenues records per existing worker ids
-    select
-        date_trunc('month', r.revenue_date) as reporting_month,
-        r.organization_id,
-        c.hris_profile_id,
-        r.primary_product_code,
-
-        case
-            {% for key, value in product_list.items() %}
-                when r.primary_product_code = '{{ key }}' then '{{ value }}'
-            {% endfor %}
-        end as product_weight,
-
-        r.revenue_in_usd as saas_revenue_usd,
-        c.contract_id
-
-    from {{ ref('fact_revenues_base') }} as r
-        left join {{ ref('int_contracts') }} as c
-            on r.contract_id = c.contract_id
-    where
-        lower(r.new_revenue_type) = 'saas subscription'
-        and r.contract_id is not null
-        and c.hris_profile_id is not null -- remove missing worker ids, as they might be aggregated incorrectly to one worker
-        and r.revenue_date <= current_date()
-        and r.organization_id is not null -- manual revenue streams cannot be reflected correctly for retention as they are aggregated to the one worker
-
-),
-
-revenue_agg as ( -- group by month and list key revenue KPIs at worker level
+with revenue_agg as ( -- group by month and list key revenue KPIs at worker level
     select
         reporting_month,
         organization_id,
         hris_profile_id,
-        max(product_weight) as product_weight,
-        sum(saas_revenue_usd) as saas_revenue_usd,
-        count(distinct contract_id) as num_of_contracts
-    from revenue
+        max(
+            case
+                {% for key, value in product_list.items() %}
+                    when primary_product_code = '{{ key }}' then '{{ value }}'
+                {% endfor %}
+            end
+        ) as product_weight,
+        nullif(sum(revenue_usd), 0) as revenue_usd,
+        nullif(sum(saas_revenue_usd), 0) as saas_revenue_usd,
+        coalesce(sum(contracts_generating_saas_revenue), 0) as num_of_contracts
+    from {{ ref('int_worker_product_monthly') }}
+    where hris_profile_id != 'no_worker_attributed'
     group by all
-
 ),
+
+/*
+ * Date spine needs to be rebuilt in retention model
+ * In upstream worker monthly model the spine ends last worker contract is deactivated
+ * But for retention we need to carry 2 extra months due to churn definiton os 2 months no SaaS
+ */
 
 date_spine as ( -- import month values for date spine
     select distinct first_day_of_month as reporting_month
@@ -77,6 +66,7 @@ revenue_ranges as ( -- get start and end dates
         min(reporting_month) as start_date_saas_rev,
         max(reporting_month) as end_date_saas_rev
     from revenue_agg
+    where saas_revenue_usd is not null
     group by all
 ),
 
@@ -102,6 +92,7 @@ revenue_base as ( -- combine date spine and key revenue metrics at org-worker le
         rods.organization_id,
         rods.hris_profile_id,
         rmd.product_weight,
+        rmd.revenue_usd,
         rmd.saas_revenue_usd,
         rmd.num_of_contracts
     from
@@ -180,7 +171,12 @@ enriched_worker_org as ( -- map product weight to product codes
             {% endfor %}
         end as prev_primary_product_code_1mth,
 
-        abs(coalesce(saas_revenue_usd, 0) - coalesce(prev_saas_revenue_usd_1mth, prev_saas_revenue_usd_2mth, 0)) as saas_rev_diff
+        abs(coalesce(saas_revenue_usd, 0) - coalesce(prev_saas_revenue_usd_1mth, prev_saas_revenue_usd_2mth, 0)) as saas_rev_diff,
+
+        saas_revenue_activity_type = 'churn' as is_churning_end_of_month, -- churning at the end of the analyzed month
+        saas_revenue_activity_type in ('churn', 'churned') as is_churned_end_of_month, -- churned at the end of the month
+        saas_revenue_activity_type not in ('new_business', 'churned', 'win_back') as is_active_start_of_month,  -- active at the start of the month
+        saas_revenue_activity_type not in ('churned', 'churn') as is_active_end_of_month  -- active at the end of the month
     from activity_status
 
 ),
@@ -201,8 +197,15 @@ final as (
         primary_product_code,
         prev_primary_product_code_1mth,
 
+        -- Booleans
+        is_churning_end_of_month,
+        is_churned_end_of_month,
+        is_active_start_of_month,
+        is_active_end_of_month,
+
         -- Numerics
         -- Product Activity Type
+        iff(is_active_start_of_month, 1, 0) as workers_active_start_of_month,
         {% for type in activity_type %}
 
             iff(product_activity_type = '{{ type }}', 1, 0) as workers_{{ type }}_mom,
@@ -220,6 +223,7 @@ final as (
         iff(saas_revenue_activity_type = 'churn', saas_rev_diff, 0) as mrr_churned_mom,
 
         -- Various
+        revenue_usd,
         saas_revenue_usd,
         num_of_contracts
     from enriched_worker_org

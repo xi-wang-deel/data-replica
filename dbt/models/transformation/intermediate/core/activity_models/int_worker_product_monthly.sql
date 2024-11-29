@@ -31,6 +31,7 @@ contract_revenue_monthly as (
         icr.primary_product_code,
         {{ dbt_utils.generate_surrogate_key(['icr.reporting_month', 'hris_profile_id_clean', 'icr.organization_id',
             'icr.business_unit', 'icr.primary_product_code']) }} as unique_key,
+        count(distinct case when icr.saas_revenue_usd > 0 then icr.contract_id end) as contracts_generating_saas_revenue,
         sum(icr.saas_revenue_usd) as saas_revenue_usd,
         sum(icr.service_revenue_usd) as service_revenue_usd,
         sum(icr.revenue_usd) as revenue_usd
@@ -147,6 +148,7 @@ final as ( -- combine date spine and key revenue metrics at organization level
         wods.primary_product_code,
 
         -- Numerics
+        crm.contracts_generating_saas_revenue,
         crm.revenue_usd,
         crm.saas_revenue_usd,
         crm.service_revenue_usd,

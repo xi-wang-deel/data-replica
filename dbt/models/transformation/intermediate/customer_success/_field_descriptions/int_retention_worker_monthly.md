@@ -85,3 +85,23 @@ MRR lost due to workers who churned.
 {% docs int_retention_worker_monthly__num_of_contracts %}
 The count of distinct contracts per worker per month, which may involve different products.
 {% enddocs %}
+
+{% docs int_retention_worker_monthly__is_churning_end_of_month %}
+Returns TRUE for hris profiles that completes their 2nd consecutive month with no SaaS revenue in a given month.
+{% enddocs %}
+
+{% docs int_retention_worker_monthly__is_churned_end_of_month %}
+Returns TRUE for hris profiles that completes 2 or more consecutive months with no SaaS revenue in a given month.
+{% enddocs %}
+
+{% docs int_retention_worker_monthly__is_active_start_of_month %}
+Returns TRUE for hris profiles that starts as active in a given month.
+{% enddocs %}
+
+{% docs int_retention_worker_monthly__is_active_end_of_month %}
+Returns TRUE for hris profiles that are or become active in a given month.
+{% enddocs %}
+
+{% docs int_retention_worker_monthly__workers_active_start_of_month %}
+The number of workers which are active at the start of the reporting month.
+{% enddocs %}

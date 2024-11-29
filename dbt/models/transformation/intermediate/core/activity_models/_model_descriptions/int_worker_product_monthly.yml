@@ -66,3 +66,7 @@ models:
       - name: saas_revenue_usd
         description: |
           {{ doc("int_contract_revenue_daily__saas_revenue_usd") }}
+
+      - name: contracts_generating_saas_revenue
+        description: |
+          {{ doc("int_worker_product_monthly__contracts_generating_saas_revenue") }}

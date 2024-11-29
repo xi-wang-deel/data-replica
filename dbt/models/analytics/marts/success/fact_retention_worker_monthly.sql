@@ -30,8 +30,15 @@ final as (
         primary_product_code,
         prev_primary_product_code_1mth,
 
+        -- Booleans
+        is_churning_end_of_month,
+        is_churned_end_of_month,
+        is_active_start_of_month,
+        is_active_end_of_month,
+
         -- Numerics
         -- Product Activity Type
+        workers_active_start_of_month,
         workers_new_business_mom,
         workers_flat_mom,
         workers_upgrade_mom,
@@ -51,6 +58,7 @@ final as (
         mrr_churned_mom,
 
         -- Various
+        revenue_usd,
         saas_revenue_usd,
         num_of_contracts
     from worker_retention

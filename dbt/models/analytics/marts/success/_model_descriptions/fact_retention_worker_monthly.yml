@@ -102,6 +102,10 @@ models:
         description: |
           {{ doc("int_retention_worker_monthly__mrr_churned_mom") }}
 
+      - name: revenue_usd
+        description: |
+          {{ doc("int_contract_revenue_daily__revenue_usd") }}
+
       - name: saas_revenue_usd
         description: |
           {{ doc("int_contract_revenue_daily__saas_revenue_usd") }}
@@ -109,3 +113,23 @@ models:
       - name: num_of_contracts
         description: |
           {{ doc("int_retention_worker_monthly__num_of_contracts") }}
+
+      - name: is_churning_end_of_month
+        description: |
+          {{ doc("int_retention_worker_monthly__is_churning_end_of_month") }}
+
+      - name: is_churned_end_of_month
+        description: |
+          {{ doc("int_retention_worker_monthly__is_churned_end_of_month") }}
+
+      - name: is_active_start_of_month
+        description: |
+          {{ doc("int_retention_worker_monthly__is_active_start_of_month") }}
+
+      - name: is_active_end_of_month
+        description: |
+          {{ doc("int_retention_worker_monthly__is_active_end_of_month") }}
+
+      - name: workers_active_start_of_month
+        description: |
+          {{ doc("int_retention_worker_monthly__workers_active_start_of_month") }}

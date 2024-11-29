@@ -35,3 +35,7 @@ Returns TRUE for hris profiles that have SAAS subscription revenue from any SAAS
 {% docs int_worker_product_monthly__is_services_revenue_generating %}
 Returns TRUE for hris profiles that have Services revenue from any Services revenue stream in a given month.
 {% enddocs %}
+
+{% docs int_worker_product_monthly__contracts_generating_saas_revenue %}
+Number of contracts that the hris profile has generating saas revenue in a given month.
+{% enddocs %}
