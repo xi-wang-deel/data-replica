@@ -2,7 +2,6 @@ connection: "snowflake_analytics"
 
 # Source schema includes
 
-include: "../views/dbt_deel_shield/*.view.lkml"
 include: "../views/dbt_deel_shield/*/*.view.lkml"
 
 # Specific other schemas includes, order alphabetically

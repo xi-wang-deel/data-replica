@@ -1287,6 +1287,14 @@ explore: contract_doc {
       relationship: one_to_many
     }
 
+    join: file_uploader_profile {
+      from:  dim_profile
+      view_label: "DOC File Upload Profile"
+      type:  full_outer
+      relationship: many_to_many
+      sql_on:  ${dim_public_files.uploader_id} = ${file_uploader_profile.profile_id};;
+    }
+
     join: dim_profile_document_submissions {
       view_label: "DOC Profile Submissions"
       type: left_outer
