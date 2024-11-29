@@ -40,7 +40,12 @@ paid_platforms_programs as (
         coalesce(amp.marketing_team, 'no_marketing_team_attributed') as marketing_team,
         coalesce(amp.utm_source, 'no_traffic_source_attributed') as traffic_source,
         coalesce(amp.business_unit, 'no_business_unit_attributed') as business_unit,
-        coalesce(amp.primary_product_code, 'no_primary_product_attributed') as primary_product_code,
+        -- get the ad-level product code if available. if not, fall back to the campaign-level product code.
+        coalesce(
+            nullif(pp.primary_product_code, 'no_primary_product_attributed'),
+            amp.primary_product_code,
+            'no_primary_product_attributed'
+        ) as primary_product_code,
         coalesce(amp.company_size, 'no_segment_attributed') as segment,
         coalesce(c.region, 'no_region_attributed') as region,
         coalesce(c.sub_region, 'no_sub_region_attributed') as sub_region,

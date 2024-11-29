@@ -58,6 +58,10 @@ salesforce_campaigns as (
     select * from {{ ref('int_paid_platforms_salesforce_campaigns') }}
 ),
 
+category_mapping as (
+    select * from {{ ref('business_unit_campaign_category_mapping') }}
+),
+
 unioned as (
     select * from bing
     union all
@@ -91,6 +95,7 @@ aggregated as (
         traffic_date,
         upper(iso_country_code_2) as iso_country_code_2,
         ad_name,
+        lower(iff(contains(ad_name, '_'), split_part(ad_name, '_', 2), null)) as ad_category,
         lower(campaign_name) as campaign_name,
         lower(campaign_join_key) as campaign_join_key,
         is_free_spend,
@@ -113,6 +118,16 @@ aggregated as (
     group by all
 ),
 
+with_products as (
+    select
+        a.* exclude(ad_category),
+        coalesce(cm.business_unit, 'no_business_unit_attributed') as business_unit,
+        coalesce(cm.primary_product_code, 'no_primary_product_attributed') as primary_product_code
+    from aggregated as a
+        left join category_mapping as cm
+            on a.ad_category = cm.domain_product_name
+),
+
 final as (
     select
         {{ dbt_utils.generate_surrogate_key(['traffic_date',
@@ -124,7 +139,7 @@ final as (
                                     ]
                                       ) }} as date_campaign_country_id,
         *
-    from aggregated
+    from with_products
 )
 
 select * from final
