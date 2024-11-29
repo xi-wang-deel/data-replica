@@ -10,3 +10,8 @@ BSN (Citizen service number)
 {% docs dim_employee_contract_additional_info__contract_type %}
 Type of the contract
 {% enddocs %}
+
+{% docs dim_employee_contract_additional_info__has_opted_in_spain_medical_check %}
+Flag indicating if employee opted-in medical check in the Spain Medical Check fillable template.
+If null, contract never had to fill this form.
+{% enddocs %}

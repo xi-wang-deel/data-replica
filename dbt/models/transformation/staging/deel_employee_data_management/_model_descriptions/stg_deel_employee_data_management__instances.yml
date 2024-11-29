@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: stg_deel_employee_data_management__instances
+    config:
+      group: eor
+    description:  |
+
+     Table containing instances of Employee data
+
+    columns:
+
+      - name: instance_id
+        description: |
+          {{ doc("stg_deel_employee_data_management__instances__instance_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: external_entity_id
+        description: |
+          {{ doc("stg_deel_employee_data_management__instances__external_entity_id") }}
+
+      - name: template_id
+        description: |
+          {{ doc("stg_deel_employee_data_management__instances__template_id") }}
+
+      - name: external_entity_type
+        description: |
+          {{ doc("stg_deel_employee_data_management__instances__external_entity_type") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_employee_data_management__instances__status") }}
+
+      - name: tenant
+        description: |
+          {{ doc("stg_deel_employee_data_management__instances__tenant") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_employee_data_management__instances__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_employee_data_management__instances__updated_at") }}

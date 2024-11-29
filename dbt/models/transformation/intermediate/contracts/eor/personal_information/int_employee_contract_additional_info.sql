@@ -6,7 +6,26 @@
     tags = ['hourly', 'eor']
 ) }}
 
-with final as (
+with spain_medical_check as (
+
+    select
+        c.contract_id,
+        idpv.value = 'yes' as has_opted_in_spain_medical_check
+    from {{ ref('stg_deel_public__contract') }} as c
+        inner join {{ ref('stg_deel_employee_data_management__instances') }} as edmi
+            on c.contract_id = edmi.external_entity_id
+        inner join {{ ref('stg_deel_employee_data_management__instance_data_point_values') }} as idpv
+            on edmi.instance_id = idpv.instance_id
+        inner join {{ ref('stg_deel_employee_data_management__data_points') }} as dp
+            on idpv.data_point_id = dp.data_point_id
+    where
+        edmi.template_id = 'eb6e192c-f395-4aad-95a7-94f65bd3c842'
+        and dp.alias = 'deel_compliance-docs_es_spain-medical-check-yes-no'
+    qualify row_number() over (partition by c.contract_id order by idpv.value desc) = 1
+
+),
+
+final as (
     select
         c.contract_id as employee_contract_id,
         c.contract_type,
@@ -95,11 +114,14 @@ with final as (
         c.data['additionalInfo']['EEAddress']::varchar as employee_address,
         c.data['additionalInfo']['ahvNumber']::varchar as ahv_number,
         c.data['additionalInfo']['yearsInSamePosition']::varchar as years_in_same_position,
-        c.data['additionalInfo']['BSN']::varchar as bsn
+        c.data['additionalInfo']['BSN']::varchar as bsn,
+        smc.has_opted_in_spain_medical_check
 
 
     from
         {{ ref('stg_deel_public__contract') }} as c
+        left join spain_medical_check as smc
+            on c.contract_id = smc.contract_id
     where
         c.contract_type in ('employee', 'global_payroll')
 )

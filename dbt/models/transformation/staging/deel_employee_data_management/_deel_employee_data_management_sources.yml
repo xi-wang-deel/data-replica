@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: deel_employee_data_management
+    database: RAW
+    tables:
+      - name: data_points
+      - name: instance_data_point_values
+      - name: instances

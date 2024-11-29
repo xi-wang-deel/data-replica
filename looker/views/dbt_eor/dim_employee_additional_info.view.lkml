@@ -416,6 +416,14 @@ view: dim_employee_contract_additional_info {
     description: "BSN (Citizen Service Number)"
   }
 
+    dimension: has_opted_in_spain_medical_check {
+    type: yesno
+    group_label: "Spain Specific fields"
+    description: "Flag indicating if employee opted-in medical check in the Spain Medical Check fillable template. If null, contract never had to fill this form."
+    sql: ${TABLE}.has_opted_in_spain_medical_check ;;
+
+  }
+
   ####### MEASURES ##########
 
   measure: count {
