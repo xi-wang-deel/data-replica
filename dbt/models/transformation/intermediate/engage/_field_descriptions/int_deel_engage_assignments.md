@@ -1,0 +1,18 @@
+# int_deel_engage_assignments
+
+{% docs int_deel_engage_assignments__assignment_type %}
+The type of the product used
+{% enddocs %}
+
+{% docs int_deel_engage_assignments__unique_key %}
+unique key
+{% enddocs %}
+
+{% docs int_deel_engage_assignments__supplementary_assignment_id %}
+Supplementary id for assignments which require two ids
+{% enddocs %}
+
+{% docs int_deel_engage_assignments__first_assignment_created_at%}
+Date of the first assignment created by the organization
+{% enddocs %}
+

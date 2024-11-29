@@ -19,6 +19,10 @@ models:
         description: |
           {{ doc("stg_deel_engage__role_card_levels__role_card_id") }}
 
+      - name: role_card_id
+        description: |
+          {{ doc("stg_deel_engage__role_card_levels__role_card_id") }}
+
       - name: role_card_level_title
         description: |
           {{ doc("stg_deel_engage__role_card_levels__role_card_level_title") }}

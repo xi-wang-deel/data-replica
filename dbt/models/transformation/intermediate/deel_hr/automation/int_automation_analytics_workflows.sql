@@ -11,8 +11,8 @@ with final as (
     select
         entity_ref as hris_workflow_id,
         max(hris_automation_analytics_id) as hris_automation_analytics_id,
-        max(case when key = 'workflowCreationStarted' then value end) as workflow_creation_started,
-        max(case when key = 'workflowCreationCompleted' then value end) as workflow_creation_completed,
+        try_to_timestamp(max(case when key = 'workflowCreationStarted' then value end)) as workflow_creation_started,
+        try_to_timestamp(max(case when key = 'workflowCreationCompleted' then value end)) as workflow_creation_completed,
         max(entity_type) as feature,
         max(created_at) as created_at,
         max(updated_at) as updated_at

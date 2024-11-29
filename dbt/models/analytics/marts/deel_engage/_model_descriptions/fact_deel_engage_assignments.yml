@@ -10,7 +10,7 @@ models:
     columns:
       - name: unique_key
         description: |
-          {{ doc("fact_deel_engage_assignments__unique_key") }}
+          {{ doc("int_deel_engage_assignments__unique_key") }}
         data_tests:
           - unique
           - not_null
@@ -21,7 +21,7 @@ models:
 
       - name: supplmentary_assignment_id
         description: |
-          {{ doc("fact_deel_engage_assignments__supplementary_assignment_id") }}
+          {{ doc("int_deel_engage_assignments__supplementary_assignment_id") }}
 
       - name: company_id
         description: |
@@ -37,7 +37,7 @@ models:
 
       - name: assignment_type
         description: |
-          {{ doc("fact_deel_engage_assignments__assignment_type") }}
+          {{ doc("int_deel_engage_assignments__assignment_type") }}
 
       - name: created_at
         description: |
@@ -50,3 +50,8 @@ models:
       - name: organization_id
         description: |
           {{ doc("deel_public_organization__id") }}
+
+      - name: first_assignment_created_at
+        description: |
+          {{ doc("int_deel_engage_assignments__first_assignment_created_at") }}
+

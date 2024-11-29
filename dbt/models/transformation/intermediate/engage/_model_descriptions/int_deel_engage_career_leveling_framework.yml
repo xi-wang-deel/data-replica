@@ -20,6 +20,10 @@ models:
           - unique
           - not_null
 
+      - name: company_id
+        description: |
+          {{ doc("stg_deel_engage__role_cards__company_id") }}
+
       - name: career_level_name
         description: |
           {{ doc("stg_deel_engage__role_card_levels__role_card_level_title") }}
