@@ -609,3 +609,7 @@ models:
       - name: is_qle_compliance_doc_submitted
         description: |
           {{ doc("int_peo_contracts__is_qle_compliance_doc_submitted") }}
+
+      - name: job_scope_type
+        description: |
+          {{ doc("int_peo_contracts__job_scope_type") }}

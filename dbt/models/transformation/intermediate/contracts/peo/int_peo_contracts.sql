@@ -604,7 +604,13 @@ final as (
         coalesce(base_contracts.first_payment_at, fp.first_payroll_issued_at) as first_payment_at,
         base_contracts.last_payment_at,
 
-        qle_docs.created_at as qle_compliance_doc_submitted_at
+        qle_docs.created_at as qle_compliance_doc_submitted_at,
+
+        case
+            when sow.peo_contract_id is not null and (scopes.team_id is not null or scopes.profile_id is not null) then 'custom_template'
+            when sow.peo_contract_id is not null then 'deel_template'
+            else 'no_template'
+        end as job_scope_type
 
     from
         base_contracts
@@ -640,6 +646,10 @@ final as (
             on base_contracts.client_legal_entity_id = le.legal_entity_id
         left join first_payroll as fp
             on base_contracts.deel_contract_oid = fp.contract_oid
+        left join {{ ref('stg_deel_peo__peo_scope_of_works') }} as sow
+            on base_contracts.peo_contract_id = sow.peo_contract_id
+        left join {{ ref('stg_deel_public__scopes') }} as scopes
+            on sow.scope_id = scopes.scope_of_work_id
 )
 
 select *

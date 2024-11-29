@@ -287,3 +287,7 @@ Time of QLE Compliance Doc Submission
 {% docs int_peo_contracts__is_qle_compliance_doc_submitted %}
 Boolean indicating if QLE Compliance Doc has been submitted for the contract
 {% enddocs %}
+
+{% docs int_peo_contracts__job_scope_type %}
+Indicates whether the job scope was made via a Custom Template, a Deel Template, or no template.
+{% enddocs %}
