@@ -7,9 +7,19 @@
     tags = ['bi_daily']
 ) }}
 
-with distinct_currencies as ( -- all distinct currencies
+with base_invoices as (
+    select * from {{ ref('int_child_invoices') }}
+    union all
+    select * from {{ ref('int_credit_notes') }}
+    union all
+    select * from {{ ref('int_refund_statements') }}
+    union all
+    select * from {{ ref('int_payment_statements') }}
+),
+
+distinct_currencies as ( -- all distinct currencies
     select distinct currency
-    from {{ ref('base_invoices') }}
+    from base_invoices
 ),
 
 base_contracts as ( -- product per contract
@@ -50,8 +60,7 @@ base_invoices_currency as ( -- Invoice currency amount
         coalesce(bc.contract_aggregation, 'others') as contract_aggregation,
         round(sum(i.amount), 1) as sum_amount_,
         round(sum(i.amount_usd), 1) as sum_amount_usd_
-
-    from {{ ref('base_invoices') }} as i
+    from base_invoices as i
         left join base_contracts as bc
             on i.contract_id = bc.contract_id
     where
@@ -69,7 +78,7 @@ base_invoices_payment_currency as ( -- Invoice payment currency amount
         round(sum(i.payment_amount), 1) as sum_of_payment_amount_,
         round(sum(i.payment_amount_usd), 1) as sum_of_payment_amount_usd_
 
-    from {{ ref('base_invoices') }} as i
+    from base_invoices as i
         left join base_contracts as bc
             on i.contract_id = bc.contract_id
     where
