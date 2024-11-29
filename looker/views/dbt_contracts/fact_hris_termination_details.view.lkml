@@ -22,6 +22,7 @@ view: fact_hris_termination_details {
             hris_termination_severance_currency as severance_currency,
             hris_termination_severance_amount as severance_amount,
             hris_termination_confirmed_vacation_days_used as confirmed_vacation_days_used,
+            hris_termination_confirmed_vacation_days_to_be_paid_out as confirmed_vacation_days_to_be_paid_out,
             hris_termination_total_processing_minutes as total_processing_minutes,
             hris_termination_minutes_to_submit_termination_request as minutes_to_submit_termination_request,
             hris_termination_is_voluntary as is_voluntary,
@@ -84,6 +85,11 @@ view: fact_hris_termination_details {
   dimension: confirmed_vacation_days_used {
     type: number
     sql: ${TABLE}."CONFIRMED_VACATION_DAYS_USED" ;;
+  }
+
+  dimension: confirmed_vacation_days_to_be_paid_out {
+    type: number
+    sql: ${TABLE}."CONFIRMED_VACATION_DAYS_TO_BE_PAID_OUT" ;;
   }
 
   dimension: contract_id {

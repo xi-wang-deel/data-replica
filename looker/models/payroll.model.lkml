@@ -64,6 +64,8 @@ include: "../views/dbt_success/base/gainsight_success_plan.view.lkml"
 include: "/looker/views/ops/zendesk/base/tickets.view.lkml"
 include: "/looker/views/ops/zendesk/*/*zendesk_support_deel__events_history.view.lkml"
 
+include: "/looker/views/dbt_deel_hr/time_off_requests.view.lkml"
+
 
 
 
@@ -727,6 +729,13 @@ explore: dim_gp_employments {
       dim_deel_org_chart_relationships.parent_profile_work_email,
       dim_deel_org_chart_relationships.custom_label_manager_name
     ]
+  }
+
+  join: time_off_requests {
+    view_label: "Time Off Requests"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${time_off_requests.recipient_profile_id} = ${dim_gp_employments.contractor_profile_id};;
   }
 
 }
