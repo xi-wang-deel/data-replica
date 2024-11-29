@@ -1,3 +1,4 @@
+from airflow.models.variable import Variable
 from airflow.exceptions import AirflowException
 from airflow.utils.decorators import apply_defaults
 from deel_custom_packages.utils.aws_utils import Secrets
@@ -22,6 +23,10 @@ class CustomFivetranOperator(FivetranOperator):
         self.session = ""
 
     def execute(self, context, retries=1, max_retries=3):
+        airflow_env = str(Variable.get("airflow_env", "local")).lower()
+        if airflow_env != "prod":
+            log.info(f"Running on '{airflow_env}' environment. Skipping Fivetran sync.")
+            return None
         connector_status = self.check_connector_status()
 
         if connector_status == "connected":
