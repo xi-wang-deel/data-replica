@@ -2,6 +2,9 @@ version: 2
 
 models:
   - name: int_amplitude_events
+    config:
+      group: marketing
+
     description: |
       Data Owner: Petter Premberg
 

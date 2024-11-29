@@ -21,7 +21,7 @@ upsell_referrals as (
     select
         {{ dbt_utils.generate_surrogate_key(['sf.sf_account_id', 'a.event_at']) }} as unique_key,
         org.organization_id,
-        pr.profile_id as details,
+        to_variant(coalesce(a.details, pr.profile_id::varchar)) as details,
         sf.sf_account_id,
         a.campaign_name as referral_name,
         coalesce(a.upsell_product, 'Core') as product,
