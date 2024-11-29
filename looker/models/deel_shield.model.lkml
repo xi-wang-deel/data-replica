@@ -43,3 +43,7 @@ explore: contract_compliance_statuses {
 explore: misclassification_signals {
   view_label: "» Misclassification Signals"
 }
+
+explore: shield_approvals {
+  view_label: "» Shield Approvals"
+}
