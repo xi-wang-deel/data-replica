@@ -1815,36 +1815,31 @@ with revenue_union as (
 
     select
         null as unique_key,
-        report_id,
+        null as report_id,
         transaction_id,
         invoice_id,
-        invoice_oid,
+        null as invoice_oid,
         contract_id,
-        case
-            when type = 'global_hr_consulting_monthly_subscription_fee' then 48
-            when type = 'global_hr_consulting_project_fee' then 84
-            when type = 'global_hr_consulting_annual_subscription_fee' then 85
-            when type = 'global_hr_consulting_managed_hr_monthly_subscription_fee' then 114
-        end as revenue_stream_id,
-        null as payment_method,
-        profile_id,
-        team_id,
+        revenue_stream_id,
+        payment_method,
+        null as profile_id,
+        null as team_id,
         organization_id,
         false as is_card_transaction,
-        recognition_date as revenue_date,
-        recognition_date as sales_revenue_date,
-        type,
+        revenue_date,
+        sales_revenue_date,
+        'early_payout' as type,
         currency,
-        global_hr_monthly_fee_usd as amount_usd,
-        global_hr_monthly_fee_usd as amount_in_local_currency,
-        _fx_rate as fx_rate,
-        status,
+        revenue_in_usd,
+        amount_in_local_currency,
+        fx_rate,
+        invoice_status as status,
         'Regular revenue' as modification_category
     from {{ ref('rev_global_hr') }}
     --revenue global hr automated starts in Feb 2024. Previously the source was manually revenue streams coming from finance
     where
-        issued_at >= '2024-02-01'
-        and global_hr_monthly_fee_usd > 0
+        revenue_date >= '2024-02-01'
+        and revenue_in_usd > 0
 
     union all
 

@@ -1,0 +1,85 @@
+version: 2
+
+models:
+  - name: rev_global_hr
+    config:
+      group: revenue
+    description: |
+      Input model where we bring together the global hr revenues. They are:
+        1- revenue_stream id 48 | Global HR Consulting Monthly Fee
+        2- revenue_stream id 84 | Global HR Consulting Project Fee
+        3- revenue_stream id 85 | Global HR Consulting Annual Fee
+        4- revenue_stream id 114 | Managed HR Monthly Subscription
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("rev_common_fields__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: line_item_id
+        description: |
+          {{ doc("rev_common_fields__line_item_id") }}
+
+      - name: transaction_id
+        description: |
+          {{ doc("rev_fx_pay_out__transaction_id") }}
+
+      - name: invoice_id
+        description: |
+          {{ doc("rev_fx_pay_out__invoice_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("rev_fx_pay_out__contract_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("rev_fx_pay_out__organization_id") }}
+
+      - name: revenue_stream_id
+        description: |
+          {{ doc("rev_common_fields__revenue_stream_id") }}
+
+      - name: currency
+        description: |
+          {{ doc("rev_fx_pay_out__currency") }}
+
+      - name: line_item_type
+        description: |
+          {{ doc("rev_common_fields__line_item_type") }}
+
+      - name: invoice_status
+        description: |
+          {{ doc("rev_fx_pay_out__invoice_status") }}
+
+      - name: payment_method
+        description: |
+          {{ doc("rev_fx_pay_out__payment_method") }}
+
+      - name: fx_rate
+        description: |
+          {{ doc("rev_fx_pay_out__fx_rate") }}
+
+      - name: amount_in_local_currency
+        description: |
+          {{ doc("rev_saas_fees_and_premium__amount_in_local_currency") }}
+        data_tests:
+          - not_null
+
+      - name: revenue_in_usd
+        description: |
+          {{ doc("rev_saas_fees_and_premium__revenue_in_usd") }}
+        data_tests:
+          - not_null
+
+      - name: revenue_date
+        description: |
+          {{ doc("rev_payins__revenue_date") }}
+
+      - name: sales_revenue_date
+        description: |
+          {{ doc("rev_payins__revenue_date") }}
+          

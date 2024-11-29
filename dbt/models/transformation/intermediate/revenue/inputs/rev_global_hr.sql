@@ -39,7 +39,9 @@ service_reports as (
             'global_hr_consulting_project_fee',
             'global_hr_consulting_annual_subscription_fee',
             'global_hr_consulting_monthly_subscription_fee',
-            'global_hr_consulting_managed_hr_monthly_subscription_fee'
+            'global_hr_consulting_managed_hr_monthly_subscription_fee',
+            'managed_hr_monthly_subscription_fee'
+
         )
         and status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
 ),
@@ -59,19 +61,20 @@ invoices as (
         issued_at,
         status,
         currency_rates,
+        payment_method,
         --subscriptions semi annual periods
         date_trunc('month', issued_at) as start_month,
         date_trunc('month', issued_at) + interval '11 month' as end_month --11 months considering the first month is counted in start month
     from {{ ref('stg_deel_public__invoice') }}
     where
         status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
-        and contract_id in (-233)
-        and type in ('LEGAL_CONSULTING')
+        and contract_id in (-233, -256)
+        and type in ('LEGAL_CONSULTING', 'MANAGED_HR')
 ),
 
 invoice_modelation as (
     select
-        dd.date_month as recognition_date,
+        dd.date_month as revenue_date,
         sr.report_id,
         inv.transaction_id,
         inv.invoice_id,
@@ -86,6 +89,7 @@ invoice_modelation as (
         inv.status,
         'USD' as currency, --service reports just works in USD
         inv.currency_rates,
+        inv.payment_method,
         sr.type,
         sr.global_hr_monthly_fee_usd
     from
@@ -100,7 +104,7 @@ invoice_modelation as (
     union all
 
     select
-        inv.issued_at as recognition_date,
+        inv.issued_at as revenue_date,
         sr.report_id,
         inv.transaction_id,
         inv.invoice_id,
@@ -115,6 +119,7 @@ invoice_modelation as (
         inv.status,
         'USD' as currency, --service reports just works in USD
         inv.currency_rates,
+        inv.payment_method,
         sr.type,
         sr.global_hr_monthly_fee_usd
     from
@@ -126,35 +131,44 @@ invoice_modelation as (
         sr.type in (
             'global_hr_consulting_project_fee',
             'global_hr_consulting_monthly_subscription_fee',
-            'global_hr_consulting_managed_hr_monthly_subscription_fee'
+            'global_hr_consulting_managed_hr_monthly_subscription_fee',
+            'managed_hr_monthly_subscription_fee'
         )
 ),
 
 final as (
     select
-        inv.recognition_date,
-        inv.report_id,
+        -- IDs
+        {{ dbt_utils.generate_surrogate_key(['inv.invoice_id', 'inv.revenue_date']) }} as unique_key,
+        null as line_item_id,
         coalesce(tr.transaction_id, inv.transaction_id) as transaction_id,
         inv.invoice_id,
-        inv.invoice_oid,
-        inv.root_invoice_id,
-        inv.invoice_description,
         null as contract_id, --global_hr has no dedicated contract at this moment
-        null as contract_oid,
-        null as contract_type,
-        inv.profile_id,
-        inv.team_id,
         inv.organization_id,
-        inv.paid_at,
-        inv.issued_at,
-        inv.type,
-        inv.status,
+        case
+            when inv.type = 'global_hr_consulting_monthly_subscription_fee' then 48
+            when inv.type = 'global_hr_consulting_project_fee' then 84
+            when inv.type = 'global_hr_consulting_annual_subscription_fee' then 85
+            when inv.type = 'global_hr_consulting_managed_hr_monthly_subscription_fee' then 114
+            when inv.type = 'managed_hr_monthly_subscription_fee' then 114
+        end as revenue_stream_id,
+        inv.profile_id,
+
+        -- Strings
         'USD' as currency, --service reports just works in USD
-        coalesce(inv.currency_rates['rates'][tr.currency], 1)::numeric(38, 8) as rate,
-        inv.currency_rates['risks'][tr.currency]::numeric(38, 8) as fx_risks,
-        inv.currency_rates['risk']::numeric(38, 8) as fx_risk,
-        rate * (1 + coalesce(fx_risks, fx_risk, 0)) as _fx_rate,
-        inv.global_hr_monthly_fee_usd
+        null as line_item_type,
+        inv.status as invoice_status,
+        inv.payment_method,
+
+        -- Numbers
+        1 as fx_rate, --service reports just works in USD
+        inv.global_hr_monthly_fee_usd as amount_in_local_currency,
+        inv.global_hr_monthly_fee_usd as revenue_in_usd,
+
+        -- Timestamps
+        inv.revenue_date,
+        inv.revenue_date as sales_revenue_date
+
     from
         invoice_modelation as inv
         left join transactions as tr
