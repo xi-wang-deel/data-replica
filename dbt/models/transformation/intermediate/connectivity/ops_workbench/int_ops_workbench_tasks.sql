@@ -151,7 +151,7 @@ final as (
             on tasks.assignee_id = assignee_ops.ops_user_id
         left join ops_users as creator_ops
             on tasks.created_by_user_id = creator_ops.ops_user_id
-        left join {{ ref('stg_deel_ops_workbench__task_configurations') }} as task_configs
+        inner join {{ ref('stg_deel_ops_workbench__task_configurations') }} as task_configs
             on tasks.task_configuration_id = task_configs.task_configuration_id
     where
         tasks.created_at > '2023-09-05 12:30' --select tasks that were created after the introduction of ops_workbench_task_logs table --noqa
