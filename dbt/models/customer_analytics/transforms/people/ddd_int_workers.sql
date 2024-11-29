@@ -14,13 +14,10 @@ with direct_managers as (
         hr.child_hris_profile_id as hris_profile_id,
         hr.parent_hris_profile_id as manager_hris_profile_id
     from {{ ref('stg_deel_public__hris_relationships') }} as hr
-        left join {{ ref('stg_deel_public__hris_relationship_types') }} as hrt
-            on hr.hris_relationship_type_id = hrt.hris_relationship_type_id
     where
-        hrt.parent_name = 'Direct Manager'
-        and hrt.child_name = 'Direct Report'
-        and hr.child_hris_profile_id is not null
+        hr.child_hris_profile_id is not null
         and hr.parent_hris_profile_id is not null
+    qualify row_number() over (partition by hr.child_hris_profile_id order by hr.created_at desc) = 1
 ),
 
 hris_profiles as ( -- Get spine of all HRIS profiles
