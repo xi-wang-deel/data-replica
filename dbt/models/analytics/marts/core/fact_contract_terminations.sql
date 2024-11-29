@@ -49,6 +49,7 @@ with final as (
         -- Numerics
         hris_termination_severance_amount,
         hris_termination_confirmed_vacation_days_used,
+        hris_termination_confirmed_vacation_days_to_be_paid_out,
         hris_termination_total_processing_minutes,
         hris_termination_minutes_to_submit_termination_request,
 

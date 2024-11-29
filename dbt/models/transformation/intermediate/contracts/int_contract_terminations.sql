@@ -213,6 +213,7 @@ all_contracts as (
         hris.severance_amount as hris_termination_severance_amount,
         hris.severance_currency as hris_termination_severance_currency,
         hris.confirmed_vacation_days_used as hris_termination_confirmed_vacation_days_used,
+        hris.confirmed_vacation_days_to_be_paid_out as hris_termination_confirmed_vacation_days_to_be_paid_out,
         hris.total_processing_minutes as hris_termination_total_processing_minutes,
         hris.minutes_to_submit_termination_request as hris_termination_minutes_to_submit_termination_request,
         hris.is_voluntary as hris_termination_is_voluntary,
@@ -275,6 +276,7 @@ final as (
         -- Numerics
         ac.hris_termination_severance_amount,
         ac.hris_termination_confirmed_vacation_days_used,
+        ac.hris_termination_confirmed_vacation_days_to_be_paid_out,
         ac.hris_termination_total_processing_minutes,
         ac.hris_termination_minutes_to_submit_termination_request,
 
