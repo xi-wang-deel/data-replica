@@ -42,10 +42,6 @@ Salesforce Account Owner's Segment.
 Salesforce Account Owner's Sub Region.
 {% enddocs %}
 
-{% docs rpt_order_form_line_items__calculated_product_duration_months %}
-Recalculated number of months between product start and end date. Sometimes different from duration stated in Line Item.
-{% enddocs %}
-
 {% docs rpt_order_form_line_items__committed_annual_recurring_revenue %}
 Committed ARR. Equal to MRR * 12.
 {% enddocs %}

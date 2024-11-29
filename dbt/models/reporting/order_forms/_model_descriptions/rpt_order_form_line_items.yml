@@ -57,10 +57,6 @@ models:
         description: |
           {{ doc("rpt_order_form_line_items__account_owner_sub_region") }}
 
-      - name: calculated_product_duration_months
-        description: |
-          {{ doc("rpt_order_form_line_items__calculated_product_duration_months") }}
-
       - name: committed_annual_recurring_revenue
         description: |
           {{ doc("rpt_order_form_line_items__committed_annual_recurring_revenue") }}

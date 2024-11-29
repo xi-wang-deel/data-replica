@@ -169,9 +169,12 @@ add_realized_metrics as (
         *,
 
         committed_revenue > 0
-        and (primary_product_code != 'other' or has_missing_product_only) as has_revenue_comparison,
+        and (
+            primary_product_code not in ('other', 'missing_product')
+            or (primary_product_code = 'missing_product' and has_missing_product_only)
+        ) as has_revenue_comparison,
 
-        -- two versions: committed revenue and committed recurring revenue
+    -- two versions: committed revenue and committed recurring revenue
     {% for prefix in ["", "recurring_"] %}
         case
             when has_revenue_comparison

@@ -199,7 +199,6 @@ admin_contracts_yearly as (
         y.year as product_year,
         max(a.of_product_duration_years) over (partition by a.prepaid_contract_id) as order_form_duration_years,
         datediff('month', product_start_date, product_end_date + interval '1 day') as product_duration_months,
-        product_duration_months as calculated_product_duration_months,
         a.is_recurring,
         a.quantity_type,
         a.primary_product_code,
@@ -233,7 +232,6 @@ admin_of_line_items as (
         acy.product_year,
         acy.order_form_duration_years,
         acy.product_duration_months,
-        acy.calculated_product_duration_months,
         acy.is_recurring,
         acy.quantity_type,
         null as first_invoice_date,
@@ -322,12 +320,17 @@ sfdc_of_line_items as (
         oli.order_form_end_date as product_end_date,
         coalesce(regexp_replace(oli.order_form_year, '[^0-9]'), 1)::int as product_year, -- Assumes year 1 when year not assigned as product_year,
         (max(product_year) over (partition by oli.opportunity_id))::int as order_form_duration_years,
-        coalesce(oli.order_form_duration, 1) as product_duration_months, -- Assumes minimum 1 month
-
         case
             when oli.product_code = 'GP End of the Year Report' then 1
-            else coalesce(datediff(month, product_start_date, product_end_date + interval '1 day'), 1)
-        end as calculated_product_duration_months,
+            else
+                coalesce(
+                    oli.order_form_duration,
+                    greatest_ignore_nulls(
+                        datediff(month, product_start_date, product_end_date + interval '1 day'),
+                        1
+                    ) -- Assumes minimum 1 month
+                )
+        end as product_duration_months,
 
         rp.product_code is not null as is_recurring,
         case
@@ -430,12 +433,17 @@ union_sources as (
     select * exclude (count_opportunity_id_used_min_1, primary_product_percentage) from sfdc_of_line_items
     union
     select * from admin_of_line_items as a
-    -- avoid double counting: exclude admin contracts if it's already synced, or if the org has Salesforce only OFs
+    -- avoid double counting: exclude admin contracts if it's already synced, and exclude if the org has a Salesforce-only OFs
     where not exists (
         select 1 from sfdc_of_line_items as s
         where
             s.prepaid_contract_id = a.prepaid_contract_id
-            or s.organization_id = a.organization_id
+    )
+    and not exists (
+        select 1 from sfdc_of_line_items as s
+        where
+            s.sync_status = 'Salesforce only'
+            and s.organization_id = a.organization_id
     )
 ),
 
