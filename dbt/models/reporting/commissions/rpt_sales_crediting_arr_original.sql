@@ -18,7 +18,7 @@ dim_contracts as (select * from {{ ref('dim_contracts') }}),
 
 dim_eor_contracts as (select * from {{ ref('dim_eor_contracts') }}),
 
-shield_contracts as (select * from {{ ref('shield_contracts') }}),
+shield_contracts as (select * from {{ ref('int_shield_contracts') }}),
 
 dim_organization as (select * from {{ ref('dim_organization') }}),
 

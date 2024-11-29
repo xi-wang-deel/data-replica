@@ -5,7 +5,8 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'shield',
-    tags = ['hourly']
+    tags = ['hourly'],
+    enabled = false
   )
 }}
 

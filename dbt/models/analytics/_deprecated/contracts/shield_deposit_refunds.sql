@@ -1,10 +1,11 @@
 {{
   config(
     materialized = 'table',
-    unique_key = 'shielded_contract_refund_method_id',
+    unique_key = 'shield_deposit_refund_id',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'shield',
-    tags = ['hourly']
+    tags = ['hourly'],
+    enabled = false
   )
 }}
 
@@ -12,23 +13,26 @@
 select
 
     -- IDs
-    shielded_contract_refund_method_id,
+    shield_deposit_refund_id,
     contract_id,
-    refund_client_method_id,
-    selected_by_profile_id,
+    client_method_id,
 
     -- Strings
+    currency,
 
     -- Numerics
+    total,
 
     -- Booleans
+    refunded_off_platform,
 
     -- Dates
 
     -- Timestamps
+    paid_at,
     created_at,
     updated_at
 
     -- Semi-structured data
 
-from {{ ref('stg_deel_public__shielded_contract_refund_methods') }}
+from {{ ref('stg_deel_public__shield_deposit_refunds') }}
