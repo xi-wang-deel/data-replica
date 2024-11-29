@@ -46,6 +46,10 @@ models:
         description: |
           {{ doc("deel_treasury__financial_transactions__provider") }}
 
+      - name: connectivity_type
+        description: |
+          {{ doc("deel_treasury__financial_transactions__connectivity_type") }}      
+
       - name: direction
         description: |
           {{ doc("deel_treasury__financial_transactions__direction") }}

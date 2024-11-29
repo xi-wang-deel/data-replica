@@ -72,6 +72,10 @@ models:
         description: |
           {{ doc("treasury_int_treasury_transactions__direction") }}
 
+      - name: connectivity_type
+        description: |
+          {{ doc("deel_treasury__financial_transactions__connectivity_type") }}     
+
       - name: usd_amount
         description: |
           {{ doc("treasury_int_treasury_transactions__usd_amount") }}

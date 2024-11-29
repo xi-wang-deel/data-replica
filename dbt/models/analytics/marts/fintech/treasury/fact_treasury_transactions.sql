@@ -22,6 +22,7 @@ with final as (
         description,
         provider,
         direction,
+        connectivity_type,
         counter_party_currency,
         provider_tax_fee_currency,
         -- Numerics

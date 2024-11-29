@@ -68,6 +68,10 @@ models:
         description: |
           {{ doc("treasury_int_treasury_transactions__account_no") }}
 
+      - name: connectivity_type
+        description: |
+          {{ doc("deel_treasury__financial_transactions__connectivity_type") }}      
+
       - name: direction
         description: |
           {{ doc("treasury_int_treasury_transactions__direction") }}

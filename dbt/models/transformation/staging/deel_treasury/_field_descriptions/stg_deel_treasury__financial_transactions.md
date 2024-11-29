@@ -40,6 +40,10 @@ Added by type
 Direction of transaction
 {% enddocs %}
 
+{% docs deel_treasury__financial_transactions__connectivity_type %}
+Describes the financial transaction connectivity between TMS and the bank (API,Manually,Webhook,Swift,SFTP)
+{% enddocs %}
+
 {% docs deel_treasury__financial_transactions__counter_party_currency %}
 The currency the other party gets/sent
 {% enddocs %}

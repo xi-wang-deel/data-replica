@@ -4,7 +4,7 @@
   config(
     materialized = 'view',
     schema = 'deel_treasury',
-    tags = ['hourly']
+    tags = ['quicksync']
   )
 }}
 
@@ -21,6 +21,7 @@ with final as (
         description,
         providerref as provider_ref,
         provider,
+        connectivity_type,
         direction,
         counterpartycurrency as counter_party_currency,
         data:amount_details:taxes:total::float as provider_tax_fee,
@@ -45,8 +46,9 @@ with final as (
         -- semi-structured data
         data
     from {{ source('deelquicksync_treasury', 'financial_transactions') }}
-    where not _fivetran_deleted
-    and deletedat is null
+    where
+        not _fivetran_deleted
+        and deletedat is null
 )
 
 select *
