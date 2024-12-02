@@ -119,6 +119,12 @@ summary_reports_invoice_details as (
     having invoice_oid is not null
 ),
 
+invoices as (
+    select * from {{ ref('int_child_invoices') }}
+    union all
+    select * from {{ ref('int_credit_notes') }} where type = 'CREDIT_STATEMENT'
+),
+
 child_invoices as (
     select
         sr.*,
@@ -147,7 +153,7 @@ child_invoices as (
         i.paid_at,
         i.processed_at
     from summary_reports as sr
-        left join {{ ref('base_invoices') }} as i
+        left join invoices as i
             on
                 sr.organization_id = i.organization_id
                 and (array_contains(i.team_id::variant, sr.team_ids) or (i.team_id is null and i.type = 'PAYMENT_PROCESSING_FEE'))
@@ -354,8 +360,10 @@ final as (
         input_contract_oids,
         input_contract_ids,
         array_unique_agg(file_name) as file_names,
-        array_agg(case when report_invoice_oid is null then db_invoice_oid end) as invoices_exist_only_in_db,
-        array_agg(case when db_invoice_oid is null then report_invoice_oid end) as invoices_exist_only_in_report
+        array_agg(case when report_invoice_oid is null then db_invoice_oid end) within group (order by db_invoice_oid)
+            as invoices_exist_only_in_db,
+        array_agg(case when db_invoice_oid is null then report_invoice_oid end) within group (order by report_invoice_oid)
+            as invoices_exist_only_in_report
     from joined_and_apply_input_filters
     group by all
 )
