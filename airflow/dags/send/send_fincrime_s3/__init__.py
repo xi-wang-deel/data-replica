@@ -65,6 +65,14 @@ TABLES_TO_EXPORT = {
         "add_date_folder": True,  # adds a date folder to the s3 path (YYYYMMDD)
         "file_format": "json_format",
         "compression": "None",
+    },
+    "deel_rewards_popular_perks": {
+        "s3_path": "external_data/deel_rewards",
+        "is_delta": False,
+        "add_date_folder": False,  # adds a date folder to the s3 path (YYYYMMDD)
+        "file_format": "json_format",
+        "compression": "None",
+        "single_file": True
     }
 }
 
@@ -73,7 +81,7 @@ TABLES_TO_EXPORT = {
 #       or separate into different dags??
 
 
-def extract_delta(start_date, end_date, table_name, file_size=10485760, **context):
+def extract_delta(start_date, end_date, table_name, file_size=10485760, single_file=False, **context):
     """Runs the dbt model to build the daily extraction table and outputs unload to s3 query"""
     # imports inside the function according to AF's best practices
     import os
@@ -100,7 +108,12 @@ def extract_delta(start_date, end_date, table_name, file_size=10485760, **contex
         csv_file_name = f"{table_name}_{start_date.replace('-', '')}.csv"
     else:
         dbt_cmd = f"dbt run -s {table_name}"
-        csv_file_name = f"{table_name}"
+
+        # Added this if because the command removes the file extension for Single file copies
+        if single_file:
+            csv_file_name = f"{table_name}" + ".json" if file_format == "json_format" else ".csv"
+        else:
+            csv_file_name = f"{table_name}"
 
     # max file size = 100 MB
     if add_date_folder:
@@ -113,6 +126,7 @@ def extract_delta(start_date, end_date, table_name, file_size=10485760, **contex
         FILE_FORMAT = (FORMAT_NAME = '{file_format}'
                       {f'COMPRESSION = {compression}' if compression else ''} )
         OVERWRITE = TRUE
+        SINGLE = {str(single_file).upper()}
         HEADER = {'TRUE' if 'csv' in file_format.lower() else 'FALSE'}
         max_file_size={file_size};
     """
@@ -159,6 +173,7 @@ for table, configs in TABLES_TO_EXPORT.items():
             "end_date": "{{ data_interval_end | ds }}",
             "table_name": table,
             "file_size": configs.get("file_size", 10485760),
+            "single_file": configs.get("single_file", False)
         },
     )
 

@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: deel_rewards_popular_perks
+    config:
+      group: data_platform
+    description: |
+      This table contains data from ampliture events_100002313 which is going to be unloaded to S3.
+    columns:
+      - name: data
+        description: |
+          A json column containing the data from events_100002313 table.
+        data_tests:
+          - not_null
+
