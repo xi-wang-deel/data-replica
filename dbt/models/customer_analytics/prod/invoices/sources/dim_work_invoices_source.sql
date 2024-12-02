@@ -53,8 +53,7 @@ legal_entities as (
             on le.organization_id = o.organization_id
 ),
 
--- sequencing books data for constructing document label id string
-most_recent_sequencing_books as (
+most_recent_sequencing_books as ( -- sequencing books data for constructing document label id string
     select
         invoice_id,
         max(sequencing_book_index) as sequencing_book_index,
@@ -65,8 +64,8 @@ most_recent_sequencing_books as (
     group by 1
 ),
 
--- Imports payment statements to get invoice_oid of root_invoice_id
-payment_statements as (
+
+payment_statements as ( -- Imports payment statements to get invoice_oid of root_invoice_id
     select
         invoice_id,
         invoice_oid as payment_statement_oid
@@ -121,13 +120,27 @@ refund_aggregations as (
     group by all
 ),
 
+line_items as (
+    select
+        invoice_id,
+        contract_id
+    from {{ ref('fact_invoice_line_items_source') }}
+    where contract_id is not null
+    qualify row_number() over (partition by invoice_id order by created_date) = 1
+),
+
 final as (
     select
         -- IDs
         i.invoice_oid as invoice_id,
         i.invoice_id as invoice_id_internal,
         pays.payment_statement_oid as payment_statement_id,
-        c.contract_oid as contract_id,
+        case
+            when c.contract_oid is not null and c.contract_id > 0 then c.contract_oid
+            when c.contract_oid is null then li.contract_id
+            when c.contract_id < 0 then li.contract_id
+            else null
+        end as contract_id,
         c.deel_people_id as worker_deel_people_id,
         coalesce(orgs.organization_uuid, le.organization_uuid) as organization_id,
         i.recipient_legal_entity_id,
@@ -189,6 +202,8 @@ final as (
             on
                 i.currency = fx.to_currency
                 and coalesce(i.paid_at, i.updated_at)::date = fx.conversion_date
+        left join line_items as li
+            on i.invoice_oid = li.invoice_id
     {% if is_incremental() %}
     where i._fivetran_synced >= '{{ max_date }}' -- noqa
     {% endif %}

@@ -6,7 +6,7 @@
     database = env_var('SNOWFLAKE_CUSTOMER_ANALYTICS_REPORTING_DB'),
     unique_key = 'forex_id',
     schema = 'ddd_utils',
-    tags = ['ddd']
+    tags = ['ddd', 'ddd_source']
   )
 }}
 

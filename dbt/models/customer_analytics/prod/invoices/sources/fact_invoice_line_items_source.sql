@@ -14,11 +14,12 @@ with final as (
     select
         -- IDs
         ili.line_item_id,
-        ili.invoice_id,
+        inv.invoice_oid as invoice_id,
         ili.report_id,
         ili.public_id,
         ili.refunded_line_item_id,
-        dw.organization_id,
+        org.organization_uuid as organization_id,
+        reports.contract_id,
 
         -- Strings
         ili.type,
@@ -36,8 +37,13 @@ with final as (
         ili.deleted_at::date as deleted_date
 
     from {{ ref('stg_deel_public__invoice_line_item') }} as ili
-        left join {{ ref('dim_work_invoices_source') }} as dw
-            on ili.invoice_id = dw.invoice_id_internal
+        left join {{ ref('stg_deel_public__invoice') }} as inv
+            on ili.invoice_id = inv.invoice_id
+        left join {{ ref('stg_deel_public__organizations') }} as org
+            on inv.organization_id = org.organization_id
+        left join {{ ref('ddd_int_invoice_report_union') }} as reports
+            on ili.report_id = reports.report_public_id
+
 )
 
 select *

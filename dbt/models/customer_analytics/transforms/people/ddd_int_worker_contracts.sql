@@ -5,7 +5,7 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_CUSTOMER_ANALYTICS_REPORTING_DB'),
     schema = 'int_ddd_people',
-    tags = ['ddd'],
+    tags = ['ddd', 'ddd_source'],
     )
 }}
 
@@ -20,6 +20,7 @@ with contracts as (
         c.contractor_profile_id,
         he.user_id,
         he.worker_id,
+        shield_contracts.shield_msa_contract_id,
         coalesce(he.contract_name, c.name) as contract_name,
         coalesce(he.job_title, c.job_title_name) as job_title,
         he.seniority_level,
@@ -29,11 +30,11 @@ with contracts as (
         c.team_id,
         org.organization_id,
         org.organization_uuid,
-        coalesce(shield_agreements.client_legal_entity_id, c.client_legal_entity_id) as client_legal_entity_id,
+        coalesce(shield_contracts.shield_client_legal_entity_id, c.client_legal_entity_id) as client_legal_entity_id,
         c.contract_type,
         c.contract_type_main,
         case
-            when c.contract_type_main = 'ic' and shield_contracts.contract_id is not null then 'contractor_of_record'
+            when c.contract_type_main = 'ic' and shield_contracts.worker_contract_id is not null then 'contractor_of_record'
             when c.contract_type_main = 'ic' then 'independent_contractor'
             when c.contract_type_main = 'hris' then 'hris_direct_employee'
             when c.contract_type_main = 'cmod' then 'hris_independent_contractor'
@@ -46,7 +47,7 @@ with contracts as (
         c.description,
         he.is_primary as is_primary_employment,
         he.is_hourly_compensation,
-        shield_contracts.contract_id is not null as is_shielded,
+        shield_contracts.worker_contract_id is not null as is_shielded,
         he.compensation_currency,
         he.compensation_scale,
         he.compensation_rate,
@@ -88,10 +89,8 @@ with contracts as (
                 and he.is_active_employment_term
         left join {{ ref('ddd_int_terminations') }} as ct
             on c.contract_id = ct.contract_id
-        left join {{ ref('stg_deel_public__shield_contracts') }} as shield_contracts
-            on c.contract_id = shield_contracts.contract_id
-        left join {{ ref('stg_deel_public__shield_agreements') }} as shield_agreements
-            on shield_contracts.shield_agreement_datum_id = shield_agreements.shield_agreement_id
+        left join {{ ref('ddd_int_shield_msas') }} as shield_contracts
+            on c.contract_id = shield_contracts.worker_contract_id
     where c.contract_type_main is not null -- Also removes Employee contracts so as not to double EOR contracts
 
 ),
@@ -282,6 +281,7 @@ final as (
         c.hris_profile_id,
         c.hris_profile_oid as deel_people_id,
         c.contractor_profile_id,
+        c.shield_msa_contract_id,
         c.user_id,
         c.worker_id,
         c.contract_name,

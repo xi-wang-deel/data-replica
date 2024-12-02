@@ -7,7 +7,7 @@
     unique_key = 'g2n_report_item_id',
     database = env_var('SNOWFLAKE_CUSTOMER_ANALYTICS_REPORTING_DB'),
     schema = 'int_ddd_payroll',
-    tags = ['ddd'],
+    tags = ['ddd', 'ddd_source'],
     on_schema_change = 'sync_all_columns',
     post_hook = [
     "
