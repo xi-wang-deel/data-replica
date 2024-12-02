@@ -32,6 +32,27 @@ cdd2_screenings as (
     qualify row_number() over (partition by profile_id order by created_at desc) = 1
 ),
 
+invoices as (
+    select *
+    from {{ ref('int_refund_statements') }}
+
+
+    union all
+
+    select *
+    from {{ ref('int_payment_statements') }}
+
+    union all
+
+    select *
+    from {{ ref('int_credit_notes') }}
+
+    union all
+
+    select *
+    from {{ ref('int_child_invoices') }}
+),
+
 profile_info as (
     select
         profile_id,
@@ -126,15 +147,15 @@ invoice_info as (
 
 monthly_invoice_info as (
     select
-        client_profile_id as profile_id,
+        profile_id,
         to_char(issued_at, 'YYYY-MM') as year_month,
         count(case when status = 'paid' then 1 end) as monthly_number_of_success_payments
     from
-        {{ ref('base_invoices') }}
+        invoices
     where
         issued_at > dateadd(month, -4, current_date())
     group by
-        client_profile_id,
+        profile_id,
         year_month
 ),
 
