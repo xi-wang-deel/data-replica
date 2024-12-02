@@ -460,6 +460,19 @@ explore: ic_forecast_model_output_daily_payout {
   }
 }
 
+explore: rpt_fx_forecast_daily {
+  label: "Treasury | FX Forecast"
+  view_label: "» Treasury | FX Forecast"
+  join: fx_forecast_consolidated {
+    from: fx_forecast_consolidated
+    view_label: "01. FX Forecast Breakdown"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${rpt_fx_forecast_daily.currency} = ${fx_forecast_consolidated.currency}
+      and ${rpt_fx_forecast_daily.forecast_date} = ${fx_forecast_consolidated.forecast_date} ;;
+  }
+}
+
 #
 
 #######################
