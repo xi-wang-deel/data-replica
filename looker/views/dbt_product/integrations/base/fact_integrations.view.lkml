@@ -114,6 +114,12 @@ view: fact_integrations {
     - `partner based`: the partner using Deel API"
   }
 
+  dimension: count_of_enabled_gp_entities {
+    type: number
+    sql: ${TABLE}.count_of_enabled_gp_entities ;;
+    description: "Number of GP entities synced by the integration."
+  }
+
   dimension: is_activated {
     type: yesno
     sql: ${TABLE}.is_activated ;;

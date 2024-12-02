@@ -44,6 +44,12 @@ view: +fact_integrations {
     description: "Flag whether the integration is deleted."
   }
 
+  dimension: gp_legal_entities {
+    type: number
+    sql: array_size(${gp_legal_entity_ids}) ;;
+    description: "number of gp legal entities for the organization"
+  }
+
 #}
 
 ##################
@@ -136,6 +142,13 @@ measure: count_activated_integration {
     drill_fields: [detail*]
   }
 
+  measure: total_enabled_gp_entities {
+    type: sum_distinct
+    sql_distinct_key: ${organization_id} ;;
+    description: "total enabled unique gp entities"
+    sql: ${count_of_enabled_gp_entities};;
+    drill_fields: [detail*]
+  }
 #}
 
 }
