@@ -23,6 +23,8 @@ explore: snowflake_database_storage_usage_daily {}
 
 explore: snowflake_warehouse_usage_daily {}
 
+explore: snowflake_table_usage {}
+
 explore: fivetran_contract_usage {}
 
 explore: fivetran_destination_usage_monthly {}
@@ -34,6 +36,10 @@ explore: looker_contract_usage {}
 explore: looker_users_by_role_daily {}
 
 explore: dim_dbt_models {}
+
+explore: dim_snowflake_users {}
+
+explore: dim_snowflake_grants {}
 
 explore: fact_dbt_executions_models_enriched {
   label: "dbt Pipeline Executions"
