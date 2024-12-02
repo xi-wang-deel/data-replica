@@ -46,9 +46,7 @@ BGR-M-C-Filing tax returns for disability,gp,payroll,,FALSE,FALSE
 PGGP,gp,payroll,,FALSE,FALSE
 GBR-O-C-Pension,gp,payroll,,FALSE,FALSE
 NOR-M-C-Liability payment report,gp,payroll,,FALSE,FALSE
-"PER-M-C-Process and payslips for Mandatory
-  Explore
-  Filter on PER-M-C-Process and payslips for Mandatory,gp,payroll,,FALSE,FALSE"
+PER-M-C-Process and payslips for Mandatory,gp,payroll,,FALSE,FALSE
 BEL-O-C-Accidents at Work Insurance,gp,payroll,,FALSE,FALSE
 NLD-O-C- ruling request,gp,payroll,,FALSE,FALSE
 PRT-M-C-registration on social security,gp,payroll,,FALSE,FALSE
@@ -103,7 +101,7 @@ UK Payroll,gp,payroll,GP,TRUE,TRUE
 PTF,gp,payroll,GP,FALSE,TRUE
 IC-P,ic,contractor,PREMIUM,FALSE,TRUE
 Managed HR,gp,payroll,GP,FALSE,TRUE
-PAY-OB,gp,payroll,GP,FALSE,TRUE
+PAY-OB,gp,payroll,GP,FALSE,FALSE
 NLD-O-C-Taxation split payroll,gp,payroll,,FALSE,FALSE
 BGR-M-C-Sibmit Declaration Form 1,gp,payroll,,FALSE,FALSE
 NLD-O-C-Reimbursement request for maternity,gp,payroll,,FALSE,FALSE
@@ -157,3 +155,5 @@ PSP-CPR,pysp,payroll,PAYSPACE,FALSE,FALSE
 PSP-IMP,pysp,payroll,PAYSPACE,FALSE,TRUE
 US - Consular Support,,,OTHER,FALSE,FALSE
 Implementation_Fees_One_Time,,,,FALSE,TRUE
+GP_Country_Fee,gp,payroll,GP,FALSE,TRUE
+GP_Software_Fee,gp,payroll,GP,FALSE,TRUE
