@@ -1,0 +1,117 @@
+-- outbound_salesforce_referral.sql
+
+{{ config(
+    materialized = 'incremental',
+    transient = false,
+    database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
+    schema = 'outbound_salesforce',
+    on_schema_change = 'sync_all_columns',
+    tags = ['daily']
+) }}
+
+with amplitude_events as (
+    select
+        *,
+        event_at::date as event_date
+    from {{ ref('int_amplitude_events') }}
+    {% if is_incremental() %}
+        where event_at::date > (select max(updated_at::date) from {{ this }})
+    {% endif %}
+),
+
+organizations as (
+    select * from {{ ref('base_organization') }}
+),
+
+profiles as (
+    select * from {{ ref('stg_deel_public__profile') }}
+),
+
+eor_signals as (
+    select *
+    from {{ ref('eor_organization_product_signals') }}
+    {% if is_incremental() %} --noqa
+        where created_at::date >= (select max(updated_at::date) from {{ this }})
+    {% endif %}
+),
+
+peo_signals as (
+    select *
+    from {{ ref('peo_organization_product_signals') }}
+    {% if is_incremental() %} --noqa
+        where created_at::date >= (select max(updated_at::date) from {{ this }})
+    {% endif %}
+),
+
+upsell_signals as (
+    select
+        {{ dbt_utils.generate_surrogate_key(['org.account_id', 'a.event_date']) }} as unique_key,
+        org.account_id,
+        min(a.campaign_name) as referral_name,
+        'Upsell' as signal_names,
+        1 as count_signals,
+        listagg(distinct pr.profile_id, ', ') as unit_details,
+        listagg(distinct pr.email, ', ') as profile_email_list,
+        null as additional_details,
+        min(a.upsell_product) as recommended_product,
+        to_varchar(min(a.event_at), 'yyyy-MM-ddTHH:mm:ss.000000Z') as created_at,
+        current_timestamp as updated_at
+    from amplitude_events as a
+        left join organizations as org
+            on a.organization_uuid = org.organization_uuid
+        left join profiles as pr
+            on a.profile_uuid = pr.profile_uuid
+    where
+        a.event_action = 'Referral'
+        and a.event_product = 'Upsell'
+    group by all
+),
+
+eor_organization_signals as ( -- pull in all signals
+    select
+        unique_key,
+        sf_account_id as account_id,
+        referral_name,
+        signal_names,
+        count_signals,
+        unit_details,
+        null as profile_email_list,
+        null as additional_details,
+        recommended_product,
+        created_at,
+        updated_at
+    from eor_signals
+),
+
+peo_organization_signals as (
+    select
+        unique_key,
+        sf_account_id as account_id,
+        referral_name,
+        signal_names,
+        count_signals,
+        unit_details,
+        null as profile_email_list,
+        null as additional_details,
+        recommended_product,
+        created_at,
+        updated_at
+    from peo_signals
+),
+
+final as (
+    select *
+    from eor_organization_signals
+
+    union all
+
+    select *
+    from peo_organization_signals
+
+    union all
+
+    select *
+    from upsell_signals
+)
+
+select * from final

@@ -1,0 +1,57 @@
+version: 2
+
+models:
+  - name: outbound_salesforce_referral
+    config:
+        group: marketing
+    description: |
+      Outbound integration model to create referrals in Salesforce based on product signals and upsell clicks 
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("outbound_salesforce_referral__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: account_id
+        description: |
+          {{ doc("base_organization__account_id") }}
+
+      - name: referral_name
+        description: |
+          {{ doc("outbound_salesforce_referral__referral_name") }}
+
+      - name: signal_names
+        description: |
+          {{ doc("outbound_salesforce_referral__signal_names") }}
+
+      - name: count_signals
+        description: |
+          {{ doc("outbound_salesforce_referral__count_signals") }}
+
+      - name: unit_details
+        description: |
+          {{ doc("outbound_salesforce_referral__unit_details") }}
+
+      - name: profile_email_list
+        description: |
+          {{ doc("outbound_salesforce_referral__profile_email_list") }}
+
+      - name: additional_details
+        description: |
+          {{ doc("outbound_salesforce_referral__additional_details") }}
+
+      - name: recommended_product
+        description: |
+          {{ doc("outbound_salesforce_referral__recommended_product") }}
+
+      - name: created_at
+        description: |
+          {{ doc("outbound_salesforce_referral__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("outbound_salesforce_referral__updated_at") }}
+
