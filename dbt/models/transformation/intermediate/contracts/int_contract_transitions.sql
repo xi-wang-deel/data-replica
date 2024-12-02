@@ -14,9 +14,11 @@ with final as (
         -- IDs
         ct.contract_transition_id,
         ct.old_contract_oid,
+        c_old.contract_id as old_contract_id,
         c_old.organization_id as old_organization_id,
         c_old.hris_profile_id as old_hris_profile_id,
         ct.new_contract_oid,
+        c_new.contract_id as new_contract_id,
         c_new.organization_id as new_organization_id,
         c_new.hris_profile_id as new_hris_profile_id,
 

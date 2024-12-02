@@ -105,3 +105,11 @@ models:
       - name: total_revenue
         description: |
           {{ doc("int_contract_movements__total_revenue") }}
+
+      - name: is_created_through_contract_transition_flow
+        description: |
+          {{ doc("int_contracts__is_created_through_contract_transition_flow") }}
+
+      - name: is_initiating_contract_of_transition_flow
+        description: |
+          {{ doc("int_contracts__is_initiating_contract_of_transition_flow") }}

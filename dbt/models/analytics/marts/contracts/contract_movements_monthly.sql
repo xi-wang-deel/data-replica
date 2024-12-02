@@ -4,7 +4,7 @@
   config(
     materialized= 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'core',
+    schema = 'contracts',
     tags = ['daily']
   )
 }}
@@ -22,6 +22,8 @@ int_contract_movements_temp as (
         organization_id,
         contract_type_main,
         contract_type_group,
+        is_initiating_contract_of_transition_flow,
+        is_created_through_contract_transition_flow,
         count(distinct iff(contract_type_main_next = 'ic', contract_id_next, null)) as num_converted_contracts_to_ic,
         count(distinct iff(contract_type_main_next = 'shielded ic', contract_id_next, null)) as num_converted_contracts_to_shield,
         count(distinct iff(contract_type_main_next = 'eor', contract_id_next, null)) as num_converted_contracts_to_eor,
@@ -48,11 +50,14 @@ fact_contracts_activity as (
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['date_trunc(month, d.date)', 'fo.organization_id', 'cm.contract_type_group']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['date_trunc(month, d.date)', 'fo.organization_id', 'cm.contract_type_group',
+            'cm.is_created_through_contract_transition_flow', 'cm.is_initiating_contract_of_transition_flow']) }} as unique_key,
         date_trunc('month', d.date) as activation_month,
         fo.organization_id,
         cm.contract_type_main,
         cm.contract_type_group,
+        cm.is_initiating_contract_of_transition_flow,
+        cm.is_created_through_contract_transition_flow,
         fo.active_contract_count,
         cm.num_converted_contracts_to_ic,
         cm.num_converted_contracts_to_shield,

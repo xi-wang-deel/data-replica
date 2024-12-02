@@ -93,3 +93,11 @@ models:
       - name: is_new_contract_shielded
         description: |
           {{ doc("int_contract_transitions__is_new_contract_shielded") }}
+
+      - name: old_contract_id
+        description: |
+          {{ doc("int_contract_transitions__old_contract_id") }}
+
+      - name: new_contract_id
+        description: |
+          {{ doc("int_contract_transitions__new_contract_id") }}

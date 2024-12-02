@@ -73,4 +73,12 @@ models:
 
       - name: avg_active_duration
         description: |
-          {{ doc("contract_movements__avg_active_duration") }}
+          {{ doc("contract_movements__avg_active_duration") }}   
+
+      - name: is_created_through_contract_transition_flow
+        description: |
+          {{ doc("int_contracts__is_created_through_contract_transition_flow") }}
+
+      - name: is_initiating_contract_of_transition_flow
+        description: |
+          {{ doc("int_contracts__is_initiating_contract_of_transition_flow") }}

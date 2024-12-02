@@ -123,6 +123,8 @@ final as (
         oa.activated_at_next,
         oa.deactivated_at,
         oa.deactivated_at_next,
+        iff(ctr_old.old_contract_id is not null, true, false) as is_initiating_contract_of_transition_flow,
+        iff(ctr_new.new_contract_id is not null, true, false) as is_created_through_contract_transition_flow,
         iff(oa.deactivated_at is null, null, datediff(day, oa.activated_at, oa.deactivated_at)) as active_duration,
         iff(oa.deactivated_at_next is null, null, datediff(day, oa.activated_at_next, oa.deactivated_at_next)) as active_duration_next,
         coalesce(cr1.avg_monthly_revenue, gp_mapped1.avg_monthly_revenue) as avg_monthly_revenue,
@@ -142,6 +144,14 @@ final as (
             on oa.contract_id = gp_mapped1.contract_id
         left join gp_contracts_mapped as gp_mapped2
             on oa.contract_id_next = gp_mapped2.contract_id
+
+        -- official contract transition flow
+        left join {{ ref('int_contract_transitions') }} as ctr_old
+            on
+                oa.contract_id = ctr_old.old_contract_id
+                and ctr_old.transition_status != 'CANCELLED'
+        left join {{ ref('int_contract_transitions') }} as ctr_new
+            on oa.contract_id_next = ctr_new.new_contract_id
 
 )
 

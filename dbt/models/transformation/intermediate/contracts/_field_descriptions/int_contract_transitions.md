@@ -39,3 +39,11 @@ True if the old contract was a shielded contract
 {% docs int_contract_transitions__is_new_contract_shielded %}
 True if the new contract is a shielded contract
 {% enddocs %}
+
+{% docs int_contract_transitions__old_contract_id %}
+Id of the old contract
+{% enddocs %}
+
+{% docs int_contract_transitions__new_contract_id %}
+Id of the new contract
+{% enddocs %}

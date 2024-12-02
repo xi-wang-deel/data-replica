@@ -1,5 +1,5 @@
 
-# contract_movements_daily
+# contract_movements_monthly
 
 {% docs contract_movements__activation_month %}
 Activation month of the contract that has been converted into (next contracts).
