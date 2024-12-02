@@ -19,6 +19,7 @@ derived_table: {
           on e.payroll_legal_entity_id = ea.legal_entity_id
           where date_trunc(month, a.date) = date_trunc(month, current_date)
           and c.contract_type_group in ('gp', 'eor')
+          and ea.assigned_role = 'PRM'
           group by all ;;
 }
 

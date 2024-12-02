@@ -25,7 +25,7 @@ view: fact_pcc_tasks {
 #{
 
   set: detail {
-    fields: [dim_legal_entity.legal_entity_name, cycle_start_date, cycle_end_date ,task_template_id, task_name, task_completed_at, task_due_date, action_source, completed_by_email]
+    fields: [dim_legal_entity.legal_entity_name, cycle_start_date, cycle_end_date ,task_template_id, task_name, task_completed_at, task_due_date, action_source, completed_by_email, task_completed_ontime]
   }
 #}
 
@@ -587,7 +587,7 @@ view: fact_pcc_tasks {
     sql: ${unique_key} ;;
     description: "Count QA list tasks"
     filters: [is_qa_list_tasks: "yes"]
-    drill_fields: [detail*]
+    drill_fields: [dim_legal_entity.legal_entity_name, cycle_start_date, cycle_end_date ,task_template_id, task_name, task_completed_at, task_due_date, task_completed_ontime, completed_by_email]
   }
 
   measure: task_completed_no_due_date_rate {
