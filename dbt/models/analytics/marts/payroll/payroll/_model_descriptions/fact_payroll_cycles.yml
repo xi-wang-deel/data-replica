@@ -484,7 +484,11 @@ models:
 
       - name: funding_created_at
         description: |
-          {{ doc("stg_deel_public__payroll_funding__funding_created_at") }}          
+          {{ doc("stg_deel_public__payroll_funding__funding_created_at") }}    
+
+      - name: expected_auto_published_date
+        description: |
+          {{ doc("fact_payroll_cycles__expected_auto_published_date") }}  
                 
 
                 

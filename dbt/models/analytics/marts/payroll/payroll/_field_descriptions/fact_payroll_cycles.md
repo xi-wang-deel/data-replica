@@ -432,3 +432,7 @@ Deactivate if the cycle was turned off by PRM, activate if the deactivate action
 {% docs fact_payroll_cycles__last_status_changed_by_id %}
 The user_id of the PRM who took action on the cycle in PCC
 {% enddocs %}
+
+{% docs fact_payroll_cycles__expected_auto_published_date %}
+The expected date when payslips in the cycle should be auto published
+{% enddocs %}

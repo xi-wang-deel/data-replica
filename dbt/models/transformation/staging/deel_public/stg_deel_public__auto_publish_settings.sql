@@ -31,6 +31,7 @@ with final as (
         published_at,
         run_at,
         notified_at,
+        publish_date_utc as expected_auto_published_date,
 
 
         --Booleans
