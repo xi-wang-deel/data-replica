@@ -12,13 +12,13 @@ view: attribution {
     dimension: utm_medium {
       group_label: "UTM Parameters"
       type: string
-      sql: ${TABLE}."UTM_MEDIUM" ;;
+      sql: lower(${TABLE}."UTM_MEDIUM");;
     }
 
     dimension: utm_source {
       group_label: "UTM Parameters"
       type: string
-      sql: ${TABLE}."UTM_SOURCE" ;;
+      sql: lower(${TABLE}."UTM_SOURCE");;
     }
 
     dimension: is_acceptable_medium {
@@ -55,16 +55,16 @@ view: attribution {
       description: "Paid mediums are article, display, native-ads, paid-company-listing, paid-content-syndication, paid-listicle, paid-lead-buy, paid-search, paid-social and paid-video, sponsored-newsletter."
       type: string
       sql:case --paid properly stamped mediums
-        when ${TABLE}."UTM_MEDIUM" in ('article','display','native-ads','paid-company-listing','paid-content-syndication','paid-listicle','paid-lead-buy','paid-search','paid-social','paid-video','podcast','print-ad','sponsored-newsletter','sponsored-post') then 'paid'
+        when ${utm_medium} in ('article','display','native-ads','paid-company-listing','paid-content-syndication','paid-listicle','paid-lead-buy','paid-search','paid-social','paid-video','podcast','print-ad','sponsored-newsletter','sponsored-post') then 'paid'
         --paid old or wrongly stamped mediums
-        when ${TABLE}."UTM_MEDIUM" in ('cpc','cpm','email-newsletter','ppc','paidsocial','paid','paid social') then 'paid'
-        when regexp_like(${TABLE}."UTM_MEDIUM", '^[0-9]{11}$') and ${TABLE}."UTM_SOURCE" = 'google' then 'paid'
+        when ${utm_medium} in ('cpc','cpm','email-newsletter','ppc','paidsocial','paid','paid social') then 'paid'
+        when regexp_like(${utm_medium}, '^[0-9]{11}$') and ${utm_source} = 'google' then 'paid'
         --nonpaid properly stamped mediums
-        when ${TABLE}."UTM_MEDIUM" in ('organic','direct','free-company-profile','company_profile' ,'contributed-content','email-sequence','email','event-sponsored-ad','intent-data','ooh','mm-content-synd','pdf','webinar','tradeshow-sponsorship','tradeshow-attendance-only','event','hosted-deel-event','in-app','self-signup','organic-community') then 'nonpaid'
-        when left(${TABLE}."UTM_MEDIUM", 4) = 'int-' then 'nonpaid'
+        when ${utm_medium} in ('organic','direct','free-company-profile','company_profile' ,'contributed-content','email-sequence','email','event-sponsored-ad','intent-data','ooh','mm-content-synd','pdf','webinar','tradeshow-sponsorship','tradeshow-attendance-only','event','hosted-deel-event','in-app','self-signup','organic-community') then 'nonpaid'
+        when left(${utm_medium}, 4) = 'int-' then 'nonpaid'
         --nonpaid old or wrongly stamped mediums
-        when ${TABLE}."UTM_MEDIUM" in ('nonpaid','referral','email-blast','copy_mail','survey','Tradeshow','mql-email','deel-hosted-event','Webinar','direct-referral','direct','organic','content','banner', 'tradeshow', 'email+sequence', 'prospect newsletter') then 'nonpaid'
-        when ${TABLE}."UTM_MEDIUM" is null and (${TABLE}."UTM_SOURCE" is null or ${TABLE}."UTM_SOURCE" in ('direct', 'tradeshow-sponsorship', 'google')) then 'nonpaid'
+        when ${utm_medium} in ('nonpaid','referral','email-blast','copy_mail','survey','Tradeshow','mql-email','deel-hosted-event','Webinar','direct-referral','direct','organic','content','banner', 'tradeshow', 'email+sequence', 'prospect newsletter') then 'nonpaid'
+        when ${utm_medium} is null and (${utm_source} is null or ${utm_source} in ('direct', 'tradeshow-sponsorship', 'google')) then 'nonpaid'
         --else
         else 'other' end;;
     }
@@ -72,7 +72,7 @@ view: attribution {
     dimension: utm_medium_source {
       group_label: "UTM Parameters"
       type: string
-      sql: CONCAT(${TABLE}."UTM_MEDIUM", ' / ', ${TABLE}."UTM_SOURCE") ;;
+      sql: CONCAT(${utm_medium}, ' / ', ${utm_source}) ;;
     }
 
   dimension: utm_source_pl_group {
@@ -213,7 +213,7 @@ view: attribution {
     dimension: utm_campaign {
       group_label: "UTM Parameters"
       type: string
-      sql: ${TABLE}."UTM_CAMPAIGN" ;;
+      sql: lower(${TABLE}."UTM_CAMPAIGN");;
     }
 
     dimension: utm_content {
@@ -225,19 +225,19 @@ view: attribution {
     dimension: utm_term {
       group_label: "UTM Parameters"
       type: string
-      sql: ${TABLE}."UTM_TERM" ;;
+      sql: lower(${TABLE}."UTM_TERM");;
     }
 
     dimension: utm_place {
       group_label: "UTM Parameters"
       type: string
-      sql: ${TABLE}."UTM_PLACE" ;;
+      sql: ${TABLE}."UTM_PLACE");;
     }
 
     dimension: referrer {
       group_label: "UTM Parameters"
       type: string
-      sql: ${TABLE}."REFERRER" ;;
+      sql: lower(${TABLE}."REFERRER") ;;
     }
 #}
 

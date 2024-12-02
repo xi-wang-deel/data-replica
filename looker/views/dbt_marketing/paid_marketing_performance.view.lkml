@@ -38,7 +38,7 @@ view: paid_marketing_performance {
   dimension: utm_campaign {
     group_label: "UTM Parameters"
     type: string
-    sql: ${TABLE}."UTM_CAMPAIGN" ;;
+    sql: lower(${TABLE}."UTM_CAMPAIGN");;
   }
 
   dimension: is_free_spend {
