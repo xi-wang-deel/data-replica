@@ -37,7 +37,7 @@ with root_causes_object as ( -- CTE to get all json pair key values
             input =>
             parse_json(replace(nullif(t.custom_object_fields, 'None'), 'None', 'null'))
         ) as f
-    qualify row_number() over (partition by t.external_id, field_name order by t._audit_created_date desc) = 1
+    qualify row_number() over (partition by root_cause_id order by t._audit_created_date desc) = 1
 ),
 
 root_causes_mapping as ( -- CTE to group all pair key values by root cause
