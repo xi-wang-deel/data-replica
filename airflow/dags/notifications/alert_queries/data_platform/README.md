@@ -34,7 +34,7 @@ This document outlines various data integrity checks and automated Slack notific
 
 ### Snowflake Admin Usage (Daily)
 * **Purpose:** Scans through admin query usage to output aggregate count of queries per user.
-* **Threshold:** Outputs usage for yesterday only
+* **Threshold:** Outputs usage for yesterday only, accounts for non-client generated queries
 * **Query:** [snowflake_admin_usage](snowflake_security/snowflake_admin_usage.sql)
 * **Alert Output:**
 <img width="724" alt="Screenshot 2024-11-07 at 11 58 08 AM" src="https://github.com/user-attachments/assets/fadb8763-9b77-468c-b6a1-3ba252b675ea">
@@ -49,11 +49,17 @@ This document outlines various data integrity checks and automated Slack notific
 <img width="775" alt="Screenshot 2024-11-07 at 12 03 49 PM" src="https://github.com/user-attachments/assets/7e733738-f05e-43de-9b58-9694ab35bc01">
 
 ### Snowflake Warehouse Change (Daily)
-* **Purpose:** Scans Snowflake warehouse history to check for `alter warehouse` statements.
+* **Purpose:** Scans Snowflake warehouse to check for warehouse state change, comparing the current state to the values set on `raw.security_monitoring.account_warehouse_configurations`
 * **Threshold:** Checks for yesterday only
 * **Query:** [snowflake_warehouse_change](snowflake_security/snowflake_warehouse_change.sql)
 * **Alert Output:**
 <img width="690" alt="Screenshot 2024-11-07 at 11 59 13 AM" src="https://github.com/user-attachments/assets/b44d24f3-d5b1-4f43-9423-8cf0182bddc0">
+
+### Snowflake Warehouse Alter (Daily)
+* **Purpose:** Scans Snowflake warehouse history to check for `alter warehouse` statements.
+* **Threshold:** Checks for yesterday only
+* **Query:** [snowflake_warehouse_change](snowflake_security/snowflake_warehouse_alter.sql)
+* **Alert Output:**
 
 ## Conclusion
 Implementing data integrity checks is a crucial step in maintaining the reliability and accuracy of our data at Deel.

@@ -403,10 +403,11 @@
 
 - name: test_snowflake_admin_usage
   owner: data_platform
-  type: query_output_to_message
+  type: send_query_results
   schedule_interval: '0 1 * * *'
   channel: C06FPFFQKS9
-  message: ''
+  message: 'Yesterday, following people used high end roles:'
+  slack_users_column: slack_user_id
   query_path: alert_queries/data_platform/snowflake_security/snowflake_admin_usage.sql
 
 - name: test_snowflake_warehouse_change
@@ -417,12 +418,22 @@
   message: ''
   query_path: alert_queries/data_platform/snowflake_security/snowflake_warehouse_change.sql
 
+- name: snowflake_warehouse_alter
+  owner: data_platform
+  type: send_query_results
+  schedule_interval: '0 1 * * *'
+  channel: C06FPFFQKS9
+  message: 'Yesterday, following people used ALTER WAREHOUSE queries:'
+  slack_users_column: slack_user_id
+  query_path: alert_queries/data_platform/snowflake_security/snowflake_warehouse_alter.sql
+
 - name: snowflake_crud_usage
   owner: data_platform
   type: send_query_results
   schedule_interval: '0 1 * * *'
   channel: C06FPFFQKS9
   message: 'Yesterday, following people used key CRUD statements:'
+  slack_users_column: slack_user_id
   query_path: alert_queries/data_platform/snowflake_security/snowflake_crud_usage.sql
 
 - name: contracts_activity_qc_comparison
@@ -641,7 +652,7 @@
   message: |
     :bell: Here are today’s NL payroll cycle rejections:
   query_path: alert_queries/payroll_nl_cycles_rejected.sql
-  
+
 - name: pdh_and_gd_long_dbt_runtimes
   owner: data_platform
   type: send_query_results_dm

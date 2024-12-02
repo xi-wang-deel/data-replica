@@ -6,12 +6,28 @@ with query_text_cleaned as (
     from raw.security_monitoring.admin_account_usage_query_history_archive
 ),
 
+snowflake_users as (
+    select
+        name as user_name,
+        lower(email) as user_email
+    from raw.security_monitoring.users_active
+),
+
+deel_org_chart as (
+    select
+        lower(deel_work_email) as deel_work_email,
+        slack_user_id
+    from analytics.data_internal.dim_deel_org_chart_relationships
+),
+
 queries_parsed as (
     /* utilize case statements to parse and enrich query type and object references in the CRUD statement.
        parse the object reference to assign database, schema, and table */
     select
         query_id,
-        user_name,
+        query_text_cleaned.user_name,
+        user_email,
+        slack_user_id,
         database_name,
         schema_name,
         role_name,
@@ -32,9 +48,14 @@ queries_parsed as (
         split_part(object_reference, '.', 2) as schema_extracted,
         split_part(object_reference, '.', 3) as table_extracted,
     from query_text_cleaned
+        left join snowflake_users
+            on query_text_cleaned.user_name = snowflake_users.user_name
+        left join deel_org_chart
+            on deel_org_chart.deel_work_email = snowflake_users.user_email
+
     where
         start_time::date = current_date - 1
-        and upper(user_name) not in ('ADAPTIVE_MONITOR')
+        and upper(query_text_cleaned.user_name) not in ('ADAPTIVE_MONITOR')
         and role_name not in ('USERADMIN')
         and query_type in ('DROP', 'UPDATE', 'DELETE')
         and query_type_enriched in ('DROP VIEW', 'DROP SCHEMA', 'DROP TABLE', 'DROP DATABASE', 'UPDATE', 'DELETE')
@@ -52,6 +73,7 @@ table_output as (
     /* aggregate for table output */
     select
         user_name,
+        coalesce(slack_user_id, 'S07T0112Q5U') as slack_user_id,
         upper(database_extracted) as database_extracted,
         query_type_enriched,
         count(*) as query_count
