@@ -15,18 +15,15 @@ runs:
       run: |
         if [ "${{ inputs.environment }}" == "ci" ]; then
           export DB_PREFIX="PR${{ github.event.number }}"
-          echo "Setting environment to CI and DB_PREFIX to $DB_PREFIX"
           echo "DB_PREFIX=$DB_PREFIX" >> $GITHUB_ENV
           echo "ENVIRONMENT=ci" >> $GITHUB_ENV
         elif [ "${{ inputs.environment }}" == "dev" ]; then
-          echo "Setting environment to DEV and DB_PREFIX to DEV"
           echo "ENVIRONMENT=dev" >> $GITHUB_ENV
           echo "DB_PREFIX=DEV" >> $GITHUB_ENV
-        else
-          echo "Setting environment to PROD"
+        elif [ "${{ inputs.environment }}" == "prod" ]; then
           echo "ENVIRONMENT=prod" >> $GITHUB_ENV
         fi
-        echo "The value of DB_PREFIX is $DB_PREFIX"
+        echo "The value of DB_PREFIX is $DB_PREFIX and ENVIRONMENT is $ENVIRONMENT"
         uv pip install --no-build-isolation -r orchestration/dbt_config/requirements.txt
         python3 orchestration/dbt_config/dbt_project_and_profile_config.py
         cat dbt/profiles.yml
