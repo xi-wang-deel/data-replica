@@ -10,61 +10,23 @@ runs:
   using: "composite"
   steps:
     - name: Set profile for PR dbt tests
-      if: ${{ inputs.environment == 'ci' }}
-      id: dbt-tests-profile
-      env:
-        DB_PREFIX: "PR${{ env.GITHUB_PULL_REQUEST }}"
-        RAW_DB: RAW
-      uses: ./.github/actions/yq
-      with:
-        cmd: |
-          yq -i '.snowflake.outputs.transformation.threads = 12' 'dbt/profiles.yml'
-          yq -i '.snowflake.outputs.transformation.role = "cloner"' 'dbt/profiles.yml'
-          yq -i '.snowflake.outputs.transformation.database = "${{ env.DB_PREFIX }}_TRANSFORMATION"' 'dbt/profiles.yml'
-          yq -i '.snowflake.outputs.transformation.warehouse = "CI_TESTING"' 'dbt/profiles.yml'
-          yq -i '.snowflake.outputs.transformation.query_tag = "${{ env.DB_PREFIX }}_DBT_CI"' 'dbt/profiles.yml'
-          yq -i '.snowflake.outputs.analytics.database = "${{ env.DB_PREFIX }}_analytics"' 'dbt/profiles.yml'
-          yq -i '.snowflake.outputs.analitics.database = "${{ env.DB_PREFIX }}_analitics"' 'dbt/profiles.yml'
-          yq -i '.snowflake.outputs.people_analytics.database = "${{ env.DB_PREFIX }}_people_analytics"' 'dbt/profiles.yml'
-          yq -i '.vars.raw_db = "${{ env.RAW_DB }}"' 'dbt/dbt_project.yml'
-
-    - name: Set profile for Dev Airflow
-      if: ${{ inputs.environment == 'dev' }}
-      id: airflow-dev-profile
-      env:
-        DB_PREFIX: "DEV"
-        RAW_DB: RAW
-      uses: ./.github/actions/yq
-      with:
-        cmd: |
-          yq -i '.snowflake.outputs.transformation.threads = 12' 'dbt/profiles.yml'
-          yq -i '.snowflake.outputs.transformation.role = "DEV_AIRFLOW_ROLE"' 'dbt/profiles.yml'
-          yq -i '.snowflake.outputs.transformation.database = "${{ env.DB_PREFIX }}_TRANSFORMATION"' 'dbt/profiles.yml'
-          yq -i '.snowflake.outputs.transformation.warehouse = "DEV_AIRFLOW"' 'dbt/profiles.yml'
-          yq -i '.snowflake.outputs.transformation.query_tag = "${{ env.DB_PREFIX }}_AIRFLOW_DBT"' 'dbt/profiles.yml'
-          yq -i '.snowflake.outputs.analytics.database = "${{ env.DB_PREFIX }}_analytics"' 'dbt/profiles.yml'
-          yq -i '.snowflake.outputs.analitics.database = "${{ env.DB_PREFIX }}_analitics"' 'dbt/profiles.yml'
-          yq -i '.snowflake.outputs.people_analytics.database = "${{ env.DB_PREFIX }}_people_analytics"' 'dbt/profiles.yml'
-          yq -i '.vars.raw_db = "${{ env.RAW_DB }}"' 'dbt/dbt_project.yml'
-
-    - name: Set profile for Production Airflow
-      if: ${{ inputs.environment == 'prod' }}
-      id: airflow-prod-profile
-      env:
-        RAW_DB: RAW
-      uses: ./.github/actions/yq
-      with:
-        cmd: |
-          yq -i '.snowflake.outputs.transformation.threads = 12' 'dbt/profiles.yml'        
-          yq -i '.vars.raw_db = "${{ env.RAW_DB }}"' 'dbt/dbt_project.yml'
-        
-    - name: Set dbt profile jinja env vars
-      id: remove-private-key-path
-      uses: ./.github/actions/yq
-      with:
-        cmd: |
-          VAR="{{ env_var('SNOWFLAKE_ACCOUNT') }}" yq -i '.snowflake.outputs.transformation.account = strenv(VAR)' 'dbt/profiles.yml'
-          VAR="{{ env_var('SNOWFLAKE_DBT_USER') }}" yq -i '.snowflake.outputs.transformation.user = strenv(VAR)' 'dbt/profiles.yml'
-          VAR="{{ env_var('SNOWFLAKE_DBT_USER_PRIVATE_KEY') }}" yq -i '.snowflake.outputs.transformation.private_key = strenv(VAR)' 'dbt/profiles.yml'      
-          VAR="{{ env_var('SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE') }}" yq -i '.snowflake.outputs.transformation.private_key_passphrase = strenv(VAR)' 'dbt/profiles.yml'
-    
+      id: dbt-set-profile
+      shell: bash
+      run: |
+        if [ "${{ inputs.environment }}" == "ci" ]; then
+          export DB_PREFIX="PR${{ github.event.number }}"
+          echo "Setting environment to CI and DB_PREFIX to $DB_PREFIX"
+          echo "DB_PREFIX=$DB_PREFIX" >> $GITHUB_ENV
+          echo "ENVIRONMENT=ci" >> $GITHUB_ENV
+        elif [ "${{ inputs.environment }}" == "dev" ]; then
+          echo "Setting environment to DEV and DB_PREFIX to DEV"
+          echo "ENVIRONMENT=dev" >> $GITHUB_ENV
+          echo "DB_PREFIX=DEV" >> $GITHUB_ENV
+        else
+          echo "Setting environment to PROD"
+          echo "ENVIRONMENT=prod" >> $GITHUB_ENV
+        fi
+        echo "The value of DB_PREFIX is $DB_PREFIX"
+        uv pip install --no-build-isolation -r orchestration/dbt_config/requirements.txt
+        python3 orchestration/dbt_config/dbt_project_and_profile_config.py
+        cat dbt/profiles.yml
