@@ -24,6 +24,11 @@ runs:
           echo "ENVIRONMENT=prod" >> $GITHUB_ENV
         fi
         echo "The value of DB_PREFIX is $DB_PREFIX and ENVIRONMENT is $ENVIRONMENT"
+
+    - name: dbt-sf-conn-setup
+      id: dbt-sf-conn-setup
+      shell: bash
+      run: |
+        echo "The value of DB_PREFIX is $DB_PREFIX and ENVIRONMENT is $ENVIRONMENT"
         uv pip install --no-build-isolation -r orchestration/dbt_config/requirements.txt
         python3 orchestration/dbt_config/dbt_project_and_profile_config.py
-        cat dbt/profiles.yml
