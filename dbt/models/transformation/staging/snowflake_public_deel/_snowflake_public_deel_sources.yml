@@ -11,6 +11,14 @@ sources:
       - name: warehouse_metering_history
       - name: database_storage_usage_history
 
+  - name: snowflake_account_usage
+    database: snowflake
+    schema: account_usage
+    tables:
+      - name: grants_to_users
+      - name: grants_to_roles
+      - name: roles
+
   - name: public
     database: RAW
     tables:
