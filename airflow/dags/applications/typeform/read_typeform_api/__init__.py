@@ -1,6 +1,6 @@
 from datetime import datetime, timedelta
 import os
-from airflow import DAG
+from airflow.decorators import dag
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 from dag_owners.owners import get_owner
 from deel_custom_packages.utils.os_utils import get_current_folder_name
@@ -41,7 +41,8 @@ default_args = {
 
 raw_db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
 
-dag = DAG(
+
+@dag(
     dag_id=get_current_folder_name(),  # read_typeform_api
     schedule_interval="0 */3 * * *" if is_prod() else None,
     tags=["typeform", "api", "dbt"],
@@ -51,27 +52,42 @@ dag = DAG(
     doc_md="README.md",
     catchup=False,
 )
+def main():
+    dbt_build = CustomBashOperator(
+        task_id="dbt_build",
+        bash_command=f"dbt --use-experimental-parser build -s tag:typeform {DBT_CONFIG}",
+        on_failure_callback=slack.send_dbt_failure_alert,
+    )
 
-dbt_build = CustomBashOperator(
-    dag=dag,
-    task_id="dbt_build",
-    bash_command=f"dbt --use-experimental-parser build -s tag:typeform {DBT_CONFIG}",
-    on_failure_callback=slack.send_dbt_failure_alert,
-)
+    api_task = TypeformOpperator(
+        task_id="fetch_endpoints",
+        dataset="TYPEFORM_API_DATA",
+        date_from="{{ params.date_from }}",
+        force_resync="{{ params.force_resync }}",
+        endpoints="{{ params.endpoints }}",
+    )
 
-api_task = TypeformOpperator(
-    task_id="fetch_endpoints",
-    dag=dag,
-    date_from="{{ params.date_from }}",
-    force_resync="{{ params.force_resync }}",
-    endpoints="{{ params.endpoints }}",
-)
+    stage_task = SnowflakeOperator(
+        task_id="stage_data",
+        snowflake_conn_id="snowflake_load_conn",
+        sql="{{ task_instance.xcom_pull(task_ids='fetch_endpoints') }}",
+    )
 
-stage_task = SnowflakeOperator(
-    task_id="stage_data",
-    snowflake_conn_id="snowflake_load_conn",
-    sql="{{ task_instance.xcom_pull(task_ids='fetch_endpoints') }}",
-    dag=dag,
-)
+    get_form_questions = TypeformOpperator(
+        task_id="get_form_questions",
+        dataset="TYPEFORM_QUESTIONS",
+        endpoints="{{ params.endpoints }}",
+    )
 
-api_task >> stage_task >> dbt_build
+    stage_form_questions = SnowflakeOperator(
+        task_id="stage_form_questions",
+        snowflake_conn_id="snowflake_load_conn",
+        sql="{{ task_instance.xcom_pull(task_ids='get_form_questions') }}",
+    )
+
+    api_task >> stage_task >> dbt_build
+
+    get_form_questions >> stage_form_questions
+
+
+main()

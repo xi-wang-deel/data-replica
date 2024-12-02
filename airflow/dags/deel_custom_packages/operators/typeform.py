@@ -20,22 +20,29 @@ class TypeformOpperator(BaseOperator):
     def __init__(
         self,
         *,
-        date_from: str,
-        endpoints: list[str],
-        force_resync: bool,
+        dataset: str = None,
+        date_from: str = None,
+        endpoints: list[str] = None,
+        force_resync: bool = False,
         **kwargs,
     ):
         super().__init__(**kwargs)
-
+        self.dataset = dataset
         self.endpoints = endpoints
         self.force_resync = force_resync
         self.date_from = date_from
+        token = Secrets.get_secret("TYPEFORM_API_TOKEN")
+        self.headers = {"Authorization": f"Bearer {token}"}
 
     def execute(self, context: dict):
-        self.missing_cols: Dict[str, set] = {}
-        data = self._fetch_records()
+        if self.dataset == "TYPEFORM_API_DATA":
+            self.missing_cols: Dict[str, set] = {}
+            data = self._fetch_records()
 
-        csv_files = [write_dict_csv("TYPEFORM_API_DATA.csv", data)]
+        elif self.dataset == "TYPEFORM_QUESTIONS":
+            data = self._get_form_questions()
+
+        csv_files = [write_dict_csv(f"{self.dataset}.csv", data)]
 
         logging.info(csv_files)
         s3 = S3Interface()
@@ -89,9 +96,6 @@ class TypeformOpperator(BaseOperator):
         return (final_list, column_list)
 
     def _fetch_records(self):
-        token = Secrets.get_secret("TYPEFORM_API_TOKEN")
-        headers = {"Authorization": f"Bearer {token}"}
-
         table_name = "typeform_api_data"
         self.existing_columns = get_table_column_names(
             os.getenv("SNOWFLAKE_RAW_DB"), "api", table_name
@@ -117,7 +121,7 @@ class TypeformOpperator(BaseOperator):
             count = 0
             while count != 1:
                 logging.info(f"Calling URL {endpoint_url}")
-                r = make_request(endpoint_url, headers=headers).json()
+                r = make_request(endpoint_url, headers=self.headers).json()
                 if not r.get("total_items") or int(r.get("total_items")) == 0:
                     logging.info("No new records found for " + endpoint)
                     break
@@ -151,3 +155,17 @@ class TypeformOpperator(BaseOperator):
         complete_data, column_list = self._normalize_answers(complete_data, column_list)
 
         return {"headers": column_list, "rows": complete_data}
+
+    def _get_form_questions(self):
+        merged_data = []
+        for endpoint in self.endpoints:
+            try:
+                url = f"https://api.typeform.com/forms/{endpoint}"
+                r = make_request(url, headers=self.headers).json()
+                merged_data.append(r)
+            except Exception as e:
+                logging.info(e)
+
+        csv_headers = list({key for dat in merged_data for key in dat.keys()})
+
+        return {"headers": csv_headers, "rows": merged_data}
