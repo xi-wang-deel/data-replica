@@ -31,6 +31,7 @@ include: "../views/dbt_contracts/contract_terminations.view.lkml"
 include: "../views/dbt_contracts/refined/+contract_terminations.view.lkml"
 include: "../views/dbt_contracts/fact_ba_change_report.view.lkml"
 include: "../views/dbt_contracts/deel_service_reports.view.lkml"
+include: "../views/dbt_contracts/base/ic_contract_terminations.view.lkml"
 
 
 include: "../views/dbt_deel_extra/*/*provided_equipments.view.lkml"
@@ -237,6 +238,10 @@ explore: compensation_report {
 
 explore: dim_contract_transitions {
   view_label: "» Contract Transitions"
+}
+
+explore: ic_contract_terminations {
+  view_label: "» IC Contract Terminations"
 }
 
 explore: contracts_activity {
