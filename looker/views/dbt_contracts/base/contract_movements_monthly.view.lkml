@@ -99,6 +99,20 @@ view: contract_movements_monthly {
     4. PEO: peo"
   }
 
+  dimension: is_created_through_contract_transition_flow {
+    type: yesno
+    group_label: "Contract movement metrics"
+    sql: ${TABLE}.is_created_through_contract_transition_flow ;;
+    description: "Shows true if the given contract was initiated using the contract transition feature."
+  }
+
+  dimension: is_initiating_contract_of_transition_flow {
+    type: yesno
+    group_label: "Contract movement metrics"
+    sql: ${TABLE}.is_initiating_contract_of_transition_flow ;;
+    description: "Shows true if the given contract was the old contract initiating a transition to a different contract type using the contract transition feature."
+  }
+
   dimension: avg_active_duration {
     type: number
     group_label: "Origin contract"
