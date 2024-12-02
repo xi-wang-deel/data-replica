@@ -28,6 +28,27 @@ with payout as (
     group by 1, 2
 ),
 
+payout_null_provider as (
+    -- This CTE is to differentiate contractor withdrawals that have tms_provider_name null ie that are not reconciled
+    -- It is relevant when computing a revenue metric to achieve revenue parity with revenue models, but not for costs and margins
+    select
+        date_trunc('month', withdrawal_paid_at) as month,
+        tms_provider_name as provider,
+        round(sum(final_withdrawal_amount_usd), 2) as total_volumes_usd,
+        round(sum(fintech_revenue_usd), 2) as revenue_usd,
+        round(sum(fintech_cost_usd), 2) as cost_usd,
+        round(sum(fintech_margin_usd), 2) as margin_usd,
+        round(sum(payout_exchange_fixed_revenue_usd), 2) as payment_exchange_fixed_revenue_usd,
+        round(sum(iff(initial_withdrawal_currency = final_withdrawal_currency, 0, final_withdrawal_amount_usd)), 2) as fx_final_usd_amount,
+        count(distinct transaction_id) as count_transactions,
+        false as is_not_paid_revenue
+    from {{ ref('contractor_withdrawals_fintech_margin') }}
+    where
+        not is_deel_card
+        and tms_provider_name is null
+    group by 1, 2
+),
+
 paysend_contractor_withdrawal as (
     select
         c.withdrawal_paid_at,
@@ -416,6 +437,25 @@ unioned as (
         is_not_paid_revenue
 
     from payout
+    where month is not null
+
+    union all
+
+    select
+        'payout_margin' as type,
+        'contractor_withdrawals_margin_unreconciled' as sub_type,
+        month,
+        provider,
+        total_volumes_usd,
+        revenue_usd,
+        cost_usd,
+        margin_usd,
+        payment_exchange_fixed_revenue_usd,
+        fx_final_usd_amount,
+        count_transactions,
+        is_not_paid_revenue
+
+    from payout_null_provider
     where month is not null
 
     union all
