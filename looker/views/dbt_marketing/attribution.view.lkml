@@ -21,25 +21,10 @@ view: attribution {
       sql: lower(${TABLE}."UTM_SOURCE");;
     }
 
-    dimension: is_acceptable_medium {
+   dimension: is_paid_medium {
       group_label: "UTM Parameters"
-      description: "Filter to check if medium is one of mediums that are defined in campaign name generator"
       type: yesno
-      sql: ${utm_medium} in ('free-company-profile','free-newsletter','contributed-content','email-sequence','email','intent-data','ooh','social','pdf','course','webinar','tradeshow-sponsorship','tradeshow-attendance-only','event','hosted-deel-event','partner','in-app','self-signup','organic-community','article','ctv','display','native-ads','paid-company-listing','paid-content-syndication','paid-listicle','paid-lead-buy','paid-search','paid-social','paid-video','podcast','print-ad','sponsored-newsletter','sponsored-post','int-content-synd','int-display','int-email','int-event','int-lead-buy','int-partner','int-social','int-sponsored-newsletter','int-webinar','int-website') ;;
-    }
-
-    dimension: is_paid_medium {
-      group_label: "UTM Parameters"
-      description: "Filter to check if medium is reported on paid marketing performance explore. Please use that explore for this kind of medium"
-      type: yesno
-      sql:  ${utm_source_pl_group} in ('other_paid','other_paid-social','paid-company-listing','paid-lead-buy','paid-listicle','paid-search / bing','paid-search / google','paid-social / facebook','paid-social / linkedin','sponsored-newsletter','sponsored-post');;
-    }
-
-    dimension: is_intl_mkt_medium {
-      group_label: "UTM Parameters"
-      description: "Filter to check if medium is reported on paid marketing performance explore. Please use that explore for this kind of medium"
-      type: yesno
-      sql: left(${utm_medium}, 4) = 'int-';;
+      sql:  ${utm_source_pl_group} in ('other_paid','other_paid-social','paid-company-listing','paid-lead-buy','paid-listicle','paid-search / bing','paid-search / google','paid-social / facebook','paid-social / linkedin','sponsored-newsletter','sponsored-post') ;;
     }
 
     dimension: is_content_cost_reported_paid_medium_source {
@@ -50,23 +35,11 @@ view: attribution {
         and ${utm_source} in ('linkedin','facebook','quora','selectsoftwarereviews','tiktok','hr-brew','producthunt','techno-advice','hrpronews','recruiterslineup','hrdive','cfotrends','cfobrew','paved','ceotrends','shortlister','cooupdate','entrepreneur','remoteworkingtrends','entbusinessnews','hr-grapevine','sifted','selecthub','employeeexperiencepro','inc-this-morning','hrci','insideoffice','digitalworkplacetrends','peoplemanagingpeople','human-times','personnel-today','planetcompliance','caotrends','enterprisewebpro','emergingtechupdate','accountingtoday','fintechupdate','ere','internalcommspro','houcks','prospectpath','nedonboard','trendsvc','future-of-work-essentials','techround','slidebean','franchisemagazine','founderspass','failory','refind','fintechnext','build-raise-scale','remotive','eemagazine','builttosellnews','talentinsights','founder-pass','ee-magazine','pitchwall','demand-works','pitch-club','cashnut');;
     }
 
-    dimension: utm_medium_paid_nonpaid_group {
+    dimension: utm_paid_nonpaid_group {
       group_label: "UTM Parameters"
       description: "Paid mediums are article, display, native-ads, paid-company-listing, paid-content-syndication, paid-listicle, paid-lead-buy, paid-search, paid-social and paid-video, sponsored-newsletter."
       type: string
-      sql:case --paid properly stamped mediums
-        when ${utm_medium} in ('article','display','native-ads','paid-company-listing','paid-content-syndication','paid-listicle','paid-lead-buy','paid-search','paid-social','paid-video','podcast','print-ad','sponsored-newsletter','sponsored-post') then 'paid'
-        --paid old or wrongly stamped mediums
-        when ${utm_medium} in ('cpc','cpm','email-newsletter','ppc','paidsocial','paid','paid social') then 'paid'
-        when regexp_like(${utm_medium}, '^[0-9]{11}$') and ${utm_source} = 'google' then 'paid'
-        --nonpaid properly stamped mediums
-        when ${utm_medium} in ('organic','direct','free-company-profile','company_profile' ,'contributed-content','email-sequence','email','event-sponsored-ad','intent-data','ooh','mm-content-synd','pdf','webinar','tradeshow-sponsorship','tradeshow-attendance-only','event','hosted-deel-event','in-app','self-signup','organic-community') then 'nonpaid'
-        when left(${utm_medium}, 4) = 'int-' then 'nonpaid'
-        --nonpaid old or wrongly stamped mediums
-        when ${utm_medium} in ('nonpaid','referral','email-blast','copy_mail','survey','Tradeshow','mql-email','deel-hosted-event','Webinar','direct-referral','direct','organic','content','banner', 'tradeshow', 'email+sequence', 'prospect newsletter') then 'nonpaid'
-        when ${utm_medium} is null and (${utm_source} is null or ${utm_source} in ('direct', 'tradeshow-sponsorship', 'google')) then 'nonpaid'
-        --else
-        else 'other' end;;
+      sql:iff(${utm_source_pl_group} in ('other_paid','other_paid-social','paid-company-listing','paid-lead-buy','paid-listicle','paid-search / bing','paid-search / google','paid-social / facebook','paid-social / linkedin','sponsored-newsletter','sponsored-post'), 'paid', 'nonpaid');;
     }
 
     dimension: utm_medium_source {
@@ -84,7 +57,7 @@ view: attribution {
               when ${utm_medium} in ('sponsored-post') then 'sponsored-post'
               when ${utm_medium} in ('sponsored-newsletter') then 'sponsored-newsletter'
               --social
-              when ${utm_medium} in ('social','organic-social','Linkedin','free-company-profile','company_profile','boosted-social') then 'social'
+              when ${utm_medium} in ('social','organic-social','Linkedin','free-company-profile','company_profile','boosted-social','linktree') then 'social'
               when ${utm_medium} is null and ${utm_source} in ('linkedin') then 'social'
               --paid-social facebook/linkedin/other
               when ${utm_source} = 'linkedin' and ${utm_medium} in ('cpc','cpm','paid','paid-social') then 'paid-social / linkedin'
@@ -102,7 +75,7 @@ view: attribution {
               when ${utm_medium} in ('paid-lead-buy', 'Paid-Lead-Buy') then 'paid-lead-buy'
               when ${utm_medium} in ('paid-company-listing') then 'paid-company-listing'
               --other_paid
-              when ${utm_medium} in ('display','paid-video','podcast') then 'other_paid'
+              when ${utm_medium} in ('display','paid-video','podcast','native-ads') then 'other_paid'
               when ${utm_medium} in ('cpc','cpm') and ${utm_source} in ('partner') then 'other_paid'
               when ${utm_medium} in ('course','organic') and ${utm_source} in ('partner') then 'other_paid'
               --organic
@@ -111,15 +84,13 @@ view: attribution {
               when ${utm_medium} is null and ${utm_source} in ('webinar') then 'organic'
               --mktg
               when ${utm_medium} in ('webinar','Webinar') and ${utm_source} in ('partnership','pave','Partner') then 'mktg'
-              when ${utm_medium} in ('community','direct-referral','email','in-app','referral','self-signup','intercom','global-hiring-toolkit') then 'mktg'
+              when ${utm_medium} in ('organic-community','direct-referral','email','in-app','referral','self-signup','intercom','global-hiring-toolkit','lead-buy','banner') then 'mktg'
               when ${utm_medium} is null and ${utm_source} in ('direct','global-hiring-toolkit','intercom') then 'mktg'
               --international
-              when ${utm_medium} in ('int-content-synd','int-email','int-event','int-lead-buy','int-partner','int-parner','int-social','int-tradeshow','int-sponsored-newsletter','int-webinar','int-website','mm-content-synd') then 'international'
-              when ${utm_medium} in ('event') and ${utm_source} in ('int-event') then 'international'
               when left(${utm_medium}, 4) = 'int-' then 'international'
               --events
               when ${utm_medium} in ('event') and ${utm_source} in ('Partner','event','partnership','partner') then 'events'
-              when ${utm_medium} in ('deel-hosted-event','hosted-deel-event','tradeshow-attendance-only','tradeshow-sponsorship', 'Tradeshow', 'Hosted-Event') then 'events'
+              when ${utm_medium} in ('event','deel-hosted-event','hosted-deel-event','tradeshow-attendance-only','tradeshow-sponsorship', 'Tradeshow', 'Hosted-Event') then 'events'
               -- direct
               when ${utm_medium} is null and ${utm_source} is null then 'direct'
               when ${utm_medium} in ('direct-referral') then 'direct'
@@ -889,7 +860,7 @@ view: attribution {
       description: "Dynamic UTM grouping. It will be updated with UTM Component parameter."
       sql:
       case
-        when {% parameter utm_component %} = 'medium-paid' then  ${utm_medium_paid_nonpaid_group}
+        when {% parameter utm_component %} = 'medium-paid' then  ${utm_paid_nonpaid_group}
         when {% parameter utm_component %} = 'medium' then ${utm_medium}
         when {% parameter utm_component %} = 'medium-source' then ${utm_medium_source}
         when {% parameter utm_component %} = 'source-pl-group' then ${utm_source_pl_group}
