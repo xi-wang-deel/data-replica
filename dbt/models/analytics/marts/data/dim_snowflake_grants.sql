@@ -22,7 +22,8 @@ with snowflake_grants as (
             on ua.name = isg.grantee_name
     where
         isg.is_active = true
-        and isg.grantee_name != isg.granted_by
+        -- This condition removes cases of role owners to help us to track roles with no assignees
+        and (isg.grantee_name != isg.granted_by or isg.granted_by is null)
     union all
     select
         r.role_name as grantee_name,
@@ -36,7 +37,8 @@ with snowflake_grants as (
             on r.role_name = isg.grantee_name
     where
         isg.is_active = true
-        and isg.grantee_name != isg.granted_by
+        -- This condition removes cases of role owners to help us to track roles with no assignees
+        and (isg.grantee_name != isg.granted_by or isg.granted_by is null)
 ),
 
 final as (
