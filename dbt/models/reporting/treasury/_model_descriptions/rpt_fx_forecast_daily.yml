@@ -1,0 +1,145 @@
+version: 2
+
+models:
+  - name: rpt_fx_forecast_daily
+    config:
+      group: finance
+    description:  |
+
+      Table storing upcoming fx in & out at a daily & currency granularity. 
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("rpt_fx_forecast_daily__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: cash_pooling_list_financial_account_id
+        description: |
+          {{ doc("rpt_fx_forecast_daily__cash_pooling_list_financial_account_id") }}
+
+      - name: cash_pooling_list_account_name
+        description: |
+          {{ doc("rpt_fx_forecast_daily__cash_pooling_list_account_name") }}
+
+      - name: currency
+        description: |
+          {{ doc("rpt_fx_forecast_daily__currency") }}
+
+      - name: date
+        description: |
+          {{ doc("rpt_fx_forecast_daily__date") }}
+
+      - name: cash_polling_balance_dod_diff_usd
+        description: |
+          {{ doc("rpt_fx_forecast_daily__cash_polling_balance_dod_diff_usd") }}
+
+      - name: cash_pooling_balance_previous_day_usd
+        description: |
+          {{ doc("rpt_fx_forecast_daily__cash_pooling_balance_previous_day_usd") }}
+
+      - name: cash_pooling_balance_usd
+        description: |
+          {{ doc("rpt_fx_forecast_daily__cash_pooling_balance_usd") }}
+
+      - name: cash_pooling_incoming_transaction_amount_usd
+        description: |
+          {{ doc("rpt_fx_forecast_daily__cash_pooling_incoming_transaction_amount_usd") }}
+
+      - name: cash_pooling_outgoing_transaction_amount_usd
+        description: |
+          {{ doc("rpt_fx_forecast_daily__cash_pooling_outgoing_transaction_amount_usd") }}
+
+      - name: cash_pooling_transaction_amount_usd
+        description: |
+          {{ doc("rpt_fx_forecast_daily__cash_pooling_transaction_amount_usd") }}
+
+      - name: fx_forecast_amount_usd
+        description: |
+          {{ doc("rpt_fx_forecast_daily__fx_forecast_amount_usd") }}
+
+      - name: fx_forecast_outgoing_amount_usd
+        description: |
+          {{ doc("rpt_fx_forecast_daily__fx_forecast_outgoing_amount_usd") }}
+
+      - name: fx_forecast_incoming_amount_usd
+        description: |
+          {{ doc("rpt_fx_forecast_daily__fx_forecast_incoming_amount_usd") }}
+
+      - name: fx_fact_amount_usd
+        description: |
+          {{ doc("rpt_fx_forecast_daily__fx_fact_amount_usd") }}
+
+      - name: fx_fact_outgoing_amount_usd
+        description: |
+          {{ doc("rpt_fx_forecast_daily__fx_fact_outgoing_amount_usd") }}
+
+      - name: fx_fact_incoming_amount_usd
+        description: |
+          {{ doc("rpt_fx_forecast_daily__fx_fact_incoming_amount_usd") }}
+
+      - name: cash_polling_balance_dod_diff_lc
+        description: |
+          {{ doc("rpt_fx_forecast_daily__cash_polling_balance_dod_diff_lc") }}
+
+      - name: cash_pooling_balance_previous_day_lc
+        description: |
+          {{ doc("rpt_fx_forecast_daily__cash_pooling_balance_previous_day_lc") }}
+
+      - name: cash_pooling_balance_lc
+        description: |
+          {{ doc("rpt_fx_forecast_daily__cash_pooling_balance_lc") }}
+
+      - name: cash_pooling_incoming_transaction_amount_lc
+        description: |
+          {{ doc("rpt_fx_forecast_daily__cash_pooling_incoming_transaction_amount_lc") }}
+
+      - name: cash_pooling_outgoing_transaction_amount_lc
+        description: |
+          {{ doc("rpt_fx_forecast_daily__cash_pooling_outgoing_transaction_amount_lc") }}
+
+      - name: cash_pooling_transaction_amount_lc
+        description: |
+          {{ doc("rpt_fx_forecast_daily__cash_pooling_transaction_amount_lc") }}
+
+      - name: fx_forecast_amount_lc
+        description: |
+          {{ doc("rpt_fx_forecast_daily__fx_forecast_amount_lc") }}
+
+      - name: fx_forecast_outgoing_amount_lc
+        description: |
+          {{ doc("rpt_fx_forecast_daily__fx_forecast_outgoing_amount_lc") }}
+
+      - name: fx_forecast_incoming_amount_lc
+        description: |
+          {{ doc("rpt_fx_forecast_daily__fx_forecast_incoming_amount_lc") }}
+
+      - name: fx_fact_amount_lc
+        description: |
+          {{ doc("rpt_fx_forecast_daily__fx_fact_amount_lc") }}
+
+      - name: fx_fact_outgoing_amount_lc
+        description: |
+          {{ doc("rpt_fx_forecast_daily__fx_fact_outgoing_amount_lc") }}
+
+      - name: fx_fact_incoming_amount_lc
+        description: |
+          {{ doc("rpt_fx_forecast_daily__fx_fact_incoming_amount_lc") }}
+
+      - name: fx_forecast_rolling_amount_usd
+        description: |
+          {{ doc("rpt_fx_forecast_daily__fx_forecast_rolling_amount_usd") }}
+
+      - name: fx_forecast_balance_amount_usd
+        description: |
+          {{ doc("rpt_fx_forecast_daily__fx_forecast_balance_amount_usd") }}
+
+      - name: fx_forecast_balance_amount_lc
+        description: |
+          {{ doc("rpt_fx_forecast_daily__fx_forecast_balance_amount_lc") }}
+
+      - name: fx_forecast_balance_amount_lc
+        description: |
+          {{ doc("rpt_fx_forecast_daily__fx_forecast_balance_amount_lc") }}
