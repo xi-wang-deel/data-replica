@@ -58,8 +58,13 @@ salesforce_campaigns as (
     select * from {{ ref('int_paid_platforms_salesforce_campaigns') }}
 ),
 
+-- Import CTEs for extra dimensions
 category_mapping as (
     select * from {{ ref('business_unit_campaign_category_mapping') }}
+),
+
+ marketing_programs as (
+    select * from {{ ref('int_marketing_programs') }}
 ),
 
 unioned as (
@@ -99,8 +104,13 @@ aggregated as (
         lower(campaign_name) as campaign_name,
         lower(campaign_join_key) as campaign_join_key,
         is_free_spend,
+        -- campaign name part 6 is 'campaign details' of which part 2 is 'target'
+        coalesce(lower(split_part(split_part(campaign_name, '_', 6), '-', 2)) = 'abm', false) as is_abm_campaign,
+        -- campaign name part 3 is 'campaign type'
+        coalesce(lower(split_part(campaign_name, '_', 3)) = 'searchbrand', false) as is_searchbrand_type,
         platform_source,
         platform_medium,
+        {{ dbt_utils.generate_surrogate_key(['platform_medium', 'platform_source', 'is_searchbrand_type', 'is_abm_campaign']) }} as marketing_program_unique_key,
         budget_team,
         max(campaign_id) as campaign_id,
         sum(num_clicks) as num_clicks,
@@ -118,14 +128,18 @@ aggregated as (
     group by all
 ),
 
-with_products as (
+enriched as (
     select
-        a.* exclude(ad_category),
+        a.* exclude(ad_category, marketing_program_unique_key),
         coalesce(cm.business_unit, 'no_business_unit_attributed') as business_unit,
-        coalesce(cm.primary_product_code, 'no_primary_product_attributed') as primary_product_code
+        coalesce(cm.primary_product_code, 'no_primary_product_attributed') as primary_product_code,
+        coalesce(mp.marketing_program, 'no_marketing_program_attributed') as marketing_program,
+        coalesce(mp.marketing_team, 'no_marketing_team_attributed') as marketing_team
     from aggregated as a
         left join category_mapping as cm
             on a.ad_category = cm.domain_product_name
+        left join marketing_programs as mp
+            on a.marketing_program_unique_key = mp.unique_key
 ),
 
 final as (
@@ -139,7 +153,7 @@ final as (
                                     ]
                                       ) }} as date_campaign_country_id,
         *
-    from with_products
+    from enriched
 )
 
 select * from final

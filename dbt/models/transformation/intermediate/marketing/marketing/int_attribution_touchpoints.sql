@@ -221,7 +221,13 @@ with_key as (
             ]
         ) }} as touchpoint_id,
         *,
-        lag(touchpoint_id) over (partition by prospect_id order by touched_at) as previous_touchpoint_id
+        lag(touchpoint_id) over (partition by prospect_id order by touched_at) as previous_touchpoint_id,
+        -- campaign name part 6 is 'campaign details' of which part 2 is 'target'
+        coalesce(lower(split_part(split_part(utm_campaign, '_', 6), '-', 2)) = 'abm', false) as is_abm_campaign,
+        /* The logic to determine if a campaign is a searchbrand campaign is unreliable due to ID-like utm_campaign.
+           Directly setting to false and making necessary adjustments in attribution part later.
+        */
+        false as is_searchbrand_type
     from unioned
 ),
 

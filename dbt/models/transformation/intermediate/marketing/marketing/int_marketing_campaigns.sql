@@ -31,7 +31,7 @@ email_campaigns as (
     select
         utm_source,
         utm_medium,
-        campaign_id::varchar as campaign_id,
+        campaign_id,
         campaign_name,
         campaign_join_key,
         created_at,
@@ -94,7 +94,13 @@ braze_campaigns as (
 
 utm_campaigns as (
     select
-        * exclude unique_key,
+        utm_source,
+        utm_medium,
+        campaign_id,
+        campaign_name,
+        campaign_join_key,
+        created_at,
+        last_seen_at,
         2 as priority
     from {{ ref('int_utm_campaigns') }}
 ),

@@ -125,3 +125,15 @@ models:
       - name: product_account_multiplier
         description: |
           {{ doc("int_new_business_attribution__product_account_multiplier") }}
+
+      - name: marketing_team
+        description: |
+          {{ doc("int_new_business_attribution__marketing_team") }}
+
+      - name: marketing_program
+        description: |
+          {{ doc("int_new_business_attribution__marketing_program") }}
+
+      - name: funnel_stage
+        description: |
+          {{ doc("int_new_business_attribution__funnel_stage") }}

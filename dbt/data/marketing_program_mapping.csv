@@ -4,7 +4,6 @@ int-webinar,inthrtechwebinar,FALSE,FALSE,FALSE,webinar,content
 sponsored-newsletter,hrdive,FALSE,FALSE,FALSE,paid_other,paid
 email,sengrid.com,FALSE,FALSE,FALSE,prospect_email,lifecycle
 int-webinar,intwebinar,FALSE,FALSE,FALSE,webinar,content
-ooh,stellarce,FALSE,FALSE,FALSE,ooh,no_team_attributed
 native-ads,taboola,FALSE,FALSE,FALSE,paid_other,paid
 paid-search,mercury,FALSE,FALSE,FALSE,paid_search,paid
 int-content-synd,culturerh,FALSE,FALSE,FALSE,paid_other,paid
@@ -434,12 +433,10 @@ int-lead-buy,strongoak,FALSE,FALSE,FALSE,listicle_leadbuy_listing,paid
 paid-search,elevate-delegate,FALSE,FALSE,FALSE,paid_search,paid
 sponsored-newsletter,ceotrends,FALSE,FALSE,FALSE,paid_other,paid
 sponsored-newsletter,strategicnetworker,FALSE,FALSE,FALSE,paid_other,paid
-ooh,stellarace,FALSE,FALSE,FALSE,ooh,no_team_attributed
 sponsored-post,testsource,FALSE,FALSE,FALSE,paid_other,paid
 email,email_marketing,FALSE,FALSE,FALSE,prospect_email,lifecycle
 article,reddit,FALSE,FALSE,FALSE,paid_other,paid
 int-lead-buy,managementevents,FALSE,FALSE,FALSE,listicle_leadbuy_listing,paid
-ooh,ooh,FALSE,FALSE,FALSE,ooh,no_team_attributed
 paid-social,,FALSE,FALSE,FALSE,paid_social,paid
 email,email,FALSE,FALSE,FALSE,prospect_email,lifecycle
 sponsored-newsletter,cfosecrets,FALSE,FALSE,FALSE,paid_other,paid

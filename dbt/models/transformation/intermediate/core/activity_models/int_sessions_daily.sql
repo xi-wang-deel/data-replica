@@ -22,7 +22,7 @@ marketing_programs as (
         utm_source,
         marketing_program,
         marketing_team
-    from {{ ref('marketing_program_mapping') }}
+    from {{ ref('int_marketing_programs') }}
     qualify row_number() over (partition by utm_medium, utm_source order by marketing_program asc) = 1
 ),
 

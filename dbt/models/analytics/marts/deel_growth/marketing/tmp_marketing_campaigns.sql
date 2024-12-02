@@ -10,12 +10,7 @@
 with final as (
     select
         -- IDs
-        {{ dbt_utils.generate_surrogate_key([
-                            'campaign_join_key',
-                            'utm_source',
-                            'marketing_program'
-                            ]
-        ) }} as unique_key,
+        unique_key,
         campaign_id,
 
         -- Strings
@@ -49,10 +44,9 @@ with final as (
         has_utm_content,
 
         -- Timestamps
-        min(created_at)   as created_at,
-        max(last_seen_at) as last_seen_at
-    from {{ ref('int_marketing_campaigns') }}
-    group by all
+        created_at,
+        last_seen_at
+    from {{ ref('int_tmp_marketing_campaigns') }}
 )
 
 select * from final

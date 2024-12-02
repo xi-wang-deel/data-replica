@@ -15,3 +15,11 @@ Unique identifier for a touchpoint (the event of a prospect interacting with a m
 Number of touchpoints that belong to a Download campaign ("Download" or "Guide" in the name, case insensitive), 
 meaning the user has downloaded some content
 {% enddocs %}
+
+{% docs deel_marketing_int_attribution_touchpoints__is_searchbrand_type %}
+The flag to identify whether the campaign is a search brand one
+{% enddocs %}
+
+{% docs deel_marketing_int_attribution_touchpoints__is_abm_campaign %}
+The flag to identify whether the campaign is an ABM one
+{% enddocs %}

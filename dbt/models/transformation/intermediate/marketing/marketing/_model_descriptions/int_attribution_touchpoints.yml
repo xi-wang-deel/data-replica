@@ -38,3 +38,11 @@ models:
       - name: touched_at
         description: |
           {{ doc("deel_marketing_int_attribution_touchpoints__touched_at") }}
+
+      - name: is_abm_campaign
+        description: |
+          {{ doc("deel_marketing_int_attribution_touchpoints__is_abm_campaign") }}
+
+      - name: is_searchbrand_type
+        description: |
+          {{ doc("deel_marketing_int_attribution_touchpoints__is_searchbrand_type") }}

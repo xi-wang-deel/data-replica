@@ -27,26 +27,31 @@ paid_platforms as (
     where is_free_spend = false
 ),
 
-acquisition_marketing_programs as (
-    select * from {{ ref('int_marketing_campaigns') }}
+marketing_campaigns as (
+    select * from {{ ref('int_tmp_marketing_campaigns') }}
 ),
 
 -- Aggregate platform stats on the model's grain
 paid_platforms_programs as (
     select
         pp.traffic_date as reporting_date,
-        coalesce(amp.funnel_stage, 'no_funnel_stage_attributed') as funnel_stage,
-        coalesce(amp.marketing_program, 'no_marketing_program_attributed') as marketing_program,
-        coalesce(amp.marketing_team, 'no_marketing_team_attributed') as marketing_team,
-        coalesce(amp.utm_source, 'no_traffic_source_attributed') as traffic_source,
-        coalesce(amp.business_unit, 'no_business_unit_attributed') as business_unit,
+        coalesce(mc.funnel_stage, 'no_funnel_stage_attributed') as funnel_stage,
+        pp.marketing_program,
+        pp.marketing_team,
+        coalesce(lower(pp.platform_source), 'no_traffic_source_attributed') as traffic_source,
+        -- get the ad-level BU if available. if not, fall back to the campaign-level BU.
+        coalesce(
+            nullif(pp.business_unit, 'no_business_unit_attributed'),
+            mc.business_unit,
+            'no_business_unit_attributed'
+        ) as business_unit,
         -- get the ad-level product code if available. if not, fall back to the campaign-level product code.
         coalesce(
             nullif(pp.primary_product_code, 'no_primary_product_attributed'),
-            amp.primary_product_code,
+            mc.primary_product_code,
             'no_primary_product_attributed'
         ) as primary_product_code,
-        coalesce(amp.company_size, 'no_segment_attributed') as segment,
+        coalesce(mc.company_size, 'no_segment_attributed') as segment,
         coalesce(c.region, 'no_region_attributed') as region,
         coalesce(c.sub_region, 'no_sub_region_attributed') as sub_region,
         coalesce(pp.iso_country_code_2, 'no_country_attributed') as country_code,
@@ -65,11 +70,11 @@ paid_platforms_programs as (
         sum(pp.num_downloads) as downloads
     from
         paid_platforms as pp
-        left join acquisition_marketing_programs as amp
+        left join marketing_campaigns as mc
             on
-                pp.platform_medium = amp.utm_medium
-                and pp.platform_source = amp.utm_source
-                and pp.campaign_join_key = amp.campaign_join_key
+                pp.platform_source = mc.utm_source
+                and pp.campaign_join_key = mc.campaign_join_key
+                and pp.marketing_program = mc.marketing_program
         left join countries as c
             on pp.iso_country_code_2 = c.country_code
     group by all

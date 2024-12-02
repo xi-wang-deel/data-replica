@@ -52,3 +52,15 @@ non-additive metrics in our account level attribution models
 % of accounts attributed to the touchpoint in question, according to an even touch attribution model (i.e. all an account's 
 touchpoints will get the same share, so 1 / # touchpoints)
 {% enddocs %}
+
+{% docs int_new_business_attribution__marketing_program %}
+The program the marketing campaign belongs to, see https://docs.google.com/spreadsheets/d/1h0k6xhrMPNZnaJ1224e5o0F6zC1OnvtUlVo7Efidl3w/edit?gid=1488863523#gid=1488863523
+{% enddocs %}
+
+{% docs int_new_business_attribution__marketing_team %}
+The team owning the budget for the campaign, e.g. "Paid"
+{% enddocs %}
+
+{% docs int_new_business_attribution__funnel_stage %}
+Lifecycle stage the campaign is targeting, e.g. "awareness", "conversion"
+{% enddocs %}

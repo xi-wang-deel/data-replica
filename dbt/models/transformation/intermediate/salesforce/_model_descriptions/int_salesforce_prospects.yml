@@ -248,3 +248,23 @@ models:
       - name: lead_source_category
         description: |
           {{ doc("stg_salesforce_deel_contacts__lead_source_category") }}
+
+      - name: funnel_stage
+        description: |
+          {{ doc("deel_marketing_int_salesforce_prospects__funnel_stage") }}
+
+      - name: is_searchbrand_type
+        description: |
+          {{ doc("deel_marketing_int_salesforce_prospects__is_searchbrand_type") }}
+
+      - name: is_abm_campaign
+        description: |
+          {{ doc("deel_marketing_int_salesforce_prospects__is_abm_campaign") }}
+
+      - name: marketing_program
+        description: |
+          {{ doc("deel_marketing_int_salesforce_prospects__marketing_program") }}
+
+      - name: marketing_team
+        description: |
+          {{ doc("deel_marketing_int_salesforce_prospects__marketing_team") }}

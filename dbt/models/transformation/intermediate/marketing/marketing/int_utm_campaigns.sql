@@ -46,28 +46,60 @@ website_sessions as (
     group by all
 ),
 
+marketing_programs as (
+    select * from {{ ref('int_marketing_programs') }}
+),
+
 unioned as (
     select * from sf_campaigns
     union
     select * from website_sessions
 ),
 
-final as (
+base as (
     select
-        {{ dbt_utils.generate_surrogate_key(['utm_source',
-                                    'utm_medium',
-                                    'utm_campaign'
-                                    ]
-        ) }} as unique_key,
         lower(utm_source) as utm_source,
         lower(utm_medium) as utm_medium,
         null as campaign_id,
         lower(utm_campaign) as campaign_name,
         lower(utm_campaign) as campaign_join_key,
+        -- campaign name/utm_campaign part 6 is 'campaign details' of which part 2 is 'target'
+        coalesce(lower(split_part(split_part(utm_campaign, '_', 6), '-', 2)) = 'abm', false) as is_abm_campaign,
+        -- campaign name part 3 is 'campaign type'
+        coalesce(lower(split_part(utm_campaign, '_', 3)) = 'searchbrand', false) as is_searchbrand_type,
+        {{ dbt_utils.generate_surrogate_key(['utm_medium', 'utm_source', 'is_searchbrand_type', 'is_abm_campaign']) }} as marketing_program_unique_key,
+        created_at,
+        last_seen_at
+    from unioned
+),
+
+with_marketing_programs as (
+    select
+        b.utm_source,
+        b.utm_medium,
+        coalesce(mp.marketing_program, 'no_marketing_program_attributed') as marketing_program,
+        coalesce(mp.marketing_team, 'no_marketing_team_attributed') as marketing_team,
+        b.campaign_id,
+        b.campaign_name,
+        b.campaign_join_key,
         min(created_at) as created_at,
         max(last_seen_at) as last_seen_at
-    from unioned
+    from base as b
+        left join marketing_programs as mp
+            on b.marketing_program_unique_key = mp.unique_key
     group by all
+),
+
+final as (
+    select
+        {{ dbt_utils.generate_surrogate_key(['utm_source',
+                                    'utm_medium',
+                                    'campaign_join_key',
+                                    'marketing_program'
+                                    ]
+        ) }} as unique_key, -- TODO: remove utm_medium once old models are deprecated
+        *
+    from with_marketing_programs
 )
 
 select * from final

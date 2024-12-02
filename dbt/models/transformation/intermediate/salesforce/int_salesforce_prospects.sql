@@ -55,6 +55,20 @@ contact_opportunity as (
     ) = 1
 ),
 
+marketing_programs as (
+    select * from {{ ref('int_marketing_programs') }}
+),
+
+marketing_campaigns as (
+    select
+        *,
+        /* The logic to determine if a campaign is a searchbrand campaign is unreliable due to ID-like utm_campaign from Salesforce.
+           Creating marketing_program_adjusted just to enable join with Salesforce data, with corrections to be applied later.
+        */
+        iff(marketing_program = 'paid_brand_search', 'paid_search', marketing_program) as marketing_program_adjusted
+    from {{ ref('int_tmp_marketing_campaigns') }}
+),
+
 lead_contact as (
     select
         -- IDs
@@ -115,6 +129,14 @@ lead_contact as (
         coalesce(demandbase_abm_account.is_lifecycle_abm, false) as is_demandbase_lifecycle_abm_account,
         coalesce(contacts.is_email_valid, leads.is_email_valid) as is_email_valid,
         coalesce(contacts.email_validation_detail, leads.email_validation_detail) as email_validation_detail,
+        -- campaign name/utm_campaign part 6 is 'campaign details' of which part 2 is 'target'
+        coalesce(
+            lower(split_part(split_part(coalesce(contacts.utm_campaign, leads.utm_campaign), '_', 6), '-', 2)) = 'abm', false
+        ) as is_abm_campaign,
+        /* The logic to determine if a campaign is a searchbrand campaign is unreliable due to ID-like utm_campaign.
+           Directly setting to false and making necessary adjustments later.
+        */
+        false as is_searchbrand_type,
 
         -- Dates
         coalesce(contacts.last_activity_date, leads.last_activity_date) as last_activity_date,
@@ -146,31 +168,54 @@ lead_contact as (
 
         left join demandbase_abm_account
             on contacts.account_id = demandbase_abm_account.account_id
+
+    qualify row_number() over (
+        partition by coalesce(contacts.contact_id, leads.lead_id)
+        order by coalesce(leads.lead_created_at, contacts.contact_created_at)
+    ) = 1
 ),
 
-final as (
+with_marketing_programs as (
     select
-        {{ dbt_utils.generate_surrogate_key(['lc.contact_id', 'lc.lead_id']) }} as prospect_id,
+        {{ dbt_utils.generate_surrogate_key(['lc.utm_medium', 'lc.utm_source', 'lc.is_searchbrand_type', 'lc.is_abm_campaign']) }} as marketing_program_unique_key,
         lc.*,
         coalesce(u.region, 'no_region_attributed') as prospect_owner_region,
         coalesce(u.sub_region, 'no_sub_region_attributed') as prospect_owner_sub_region,
         coalesce(u.segment, 'no_segment_attributed') as prospect_owner_segment,
-        coalesce(count(iff(lc.account_id is not null, prospect_id, null)) over (partition by lc.account_id), 0) as account_num_prospects,
+        coalesce(mp.marketing_program, 'no_marketing_program_attributed') as marketing_program,
+        coalesce(mp.marketing_team, 'no_marketing_team_attributed') as marketing_team,
+    from lead_contact as lc
+        left join users as u
+            on lc.prospect_owner_id = u.user_id
+        left join marketing_programs as mp
+            on marketing_program_unique_key = mp.unique_key
+),
+
+marketing_programs_fixed as (
+    select
+        wmp.* exclude (marketing_program),
+        /* Get the correct marketing programs based on reliable searchbrand flag in marketing_campaigns which were all set to 'paid_search' previously*/
+        iff(mc.is_searchbrand_type = true and mc.marketing_program_adjusted = 'paid_search', mc.marketing_program, wmp.marketing_program) as marketing_program,
+        coalesce(mc.funnel_stage, 'no_funnel_stage_attributed') as funnel_stage,
+        coalesce(mc.business_unit, 'no_business_unit_attributed') as business_unit,
+    from with_marketing_programs as wmp
+        left join marketing_campaigns as mc
+            on wmp.utm_source = mc.utm_source
+            and wmp.utm_campaign = mc.campaign_join_key
+            and wmp.marketing_program = mc.marketing_program_adjusted
+),
+
+final as (
+    select
+        {{ dbt_utils.generate_surrogate_key(['contact_id', 'lead_id']) }} as prospect_id,
+        *,
+        coalesce(count(iff(account_id is not null, prospect_id, null)) over (partition by account_id), 0) as account_num_prospects,
         iff(account_num_prospects = 0, 1, account_num_prospects) as account_multiplier,
         least(
-            coalesce(cast(lc.lead_created_at as timestamp), current_timestamp),
-            coalesce(cast(lc.contact_created_at as timestamp), current_timestamp)
+            coalesce(cast(lead_created_at as timestamp), current_timestamp),
+            coalesce(cast(contact_created_at as timestamp), current_timestamp)
         ) as prospect_created_at
-    from lead_contact as lc
-
-    left join users as u
-            on lc.prospect_owner_id = u.user_id
-
-    qualify row_number() over (
-        partition by coalesce(lc.contact_id, lc.lead_id)
-        order by coalesce(lc.lead_created_at, lc.contact_created_at)
-    ) = 1
-
+    from marketing_programs_fixed
 )
 
 select * from final

@@ -18,7 +18,7 @@ models:
     columns:
       - name: unique_key
         description: |
-          {{ doc('tmp_marketing_campaigns__unique_key') }}
+          {{ doc('int_tmp_marketing_campaigns__unique_key') }}
         data_tests:
           - unique
           - not_null
