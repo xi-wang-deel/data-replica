@@ -1,7 +1,7 @@
 from airflow.providers.amazon.aws.operators.eks import EksPodOperator
 from airflow import DAG
 from datetime import datetime
-from eks_pod_operator_example.defenitions import env_vars
+from maintenance.kubernetes.eks_pod_operator_example.defenitions import env_vars
 
 default_args = {
     "owner": "data-team",
