@@ -1100,7 +1100,20 @@ integrations__integration_categories__count_active_orgs__cte1 as (
                 acc.date = integrations.reporting_date
                 and acc.organization_id = integrations.organization_id
                 and integration_features.feature_name = integrations.feature_name
-    where acc.total_contracts_active > 0
+    where true
+    -- explicitly only include the integration features that have been added in manual_product_feature_ssot source table
+    and integration_features.feature_name in (
+        'integrations_equity',
+        'integrations_company_communications',
+        'integrations_ats',
+        'integrations_internal',
+        'integrations_accounting',
+        'integrations_expense_management',
+        'integrations_calendar',
+        'integrations_hris',
+        'integrations_sso'
+    )
+    and acc.total_contracts_active > 0
 ),
 
 api__api_requests__cte1 as (
