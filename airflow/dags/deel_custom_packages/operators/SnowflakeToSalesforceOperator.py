@@ -1,25 +1,35 @@
 import csv
-import logging
 import json
-import requests
+import logging
+import time
+from copy import deepcopy
+from datetime import datetime
 from io import StringIO
+
 import boto3
+import requests
+from airflow.exceptions import AirflowSkipException, AirflowFailException
 from airflow.models import BaseOperator, Variable
 from airflow.utils.decorators import apply_defaults
-from deel_custom_packages.utils.snowflake_utils import snowflake_connection
+from deel_custom_packages.utils.airflow_utils import is_prod
 from deel_custom_packages.utils.aws_utils import aws_secret
-from airflow.exceptions import AirflowSkipException
 from deel_custom_packages.utils.os_utils import OSUtils
 from deel_custom_packages.utils.slack_utils import slack
-from datetime import datetime
+from deel_custom_packages.utils.snowflake_utils import snowflake_connection
 
 log = logging.getLogger("airflow.task")
 
+API_TIMEOUT = 60
+API_VERSION = "v62.0"
+RAW_DB = "raw" if is_prod() else "dev_raw"
+SF_ROLE = "loader" if is_prod() else "platform_developer"
+SF_WF = "loading" if is_prod() else "dev"
+
 FAILURE_LOG_QUERY = """
-use role loader;
-use warehouse loading;
-use schema raw.api;
-insert into raw.api.salesforce_failures(
+use role {SF_ROLE};
+use warehouse {SF_WF};
+use schema {RAW_DB}.api;
+insert into {RAW_DB}.api.salesforce_failures(
     sf__Id,
     sf__Error,
     data,
@@ -41,17 +51,32 @@ from @s3_salesforce_stage
 
 DEBUG_QUERY = """
 select *
-from raw.api.salesforce_failures
+from {RAW_DB}.api.salesforce_failures
 where run_id = '{run_id}'
 and SF__OBJECT = '{sf_object}'
 """
+
+FAILED_RECORDS_QUERY = """
+with cte_latest_run_id as (
+    select run_id from {RAW_DB}.api.salesforce_failures
+    where run_timestamp = (select max(run_timestamp) from
+    {RAW_DB}.api.salesforce_failures where SF__OBJECT = '{sf_object}')
+)
+select data
+from {RAW_DB}.api.salesforce_failures
+where run_id = (select max(run_id) from cte_latest_run_id)
+and SF__OBJECT = '{sf_object}'
+"""
+
+
+SALESFORCE_SANDBOX = "deel" if is_prod() else "deel--uat.sandbox"
 
 
 class SnowflakeToSalesforceOperator(BaseOperator):
     @apply_defaults
     def __init__(
         self,
-        model_config: str,
+        model_config: dict,
         model_name: str,
         salesforce_object: str,
         operation: str = "insert",
@@ -64,7 +89,37 @@ class SnowflakeToSalesforceOperator(BaseOperator):
         self.salesforce_object = salesforce_object
         self.operation = operation
         self.max_csv_size = 100 * 1024 * 1024  # 100 MB
-        self.AUTH_URL = "https://deel.my.salesforce.com/services/oauth2/token"
+        self.AUTH_URL = (
+            f"https://{SALESFORCE_SANDBOX}.my.salesforce.com/services/oauth2/token"
+        )
+
+    def parse_variant_column(self, variant_column, columns):
+        variant_dict = json.loads(variant_column)
+
+        parsed_data = {col: variant_dict.get(col) for col in columns}
+
+        return parsed_data
+
+    def replace_empty_with_none(self, data):
+        return [tuple(None if item == "" else item for item in row) for row in data]
+
+    def get_previous_failed_records(self, columns):
+
+        snowflake_query = FAILED_RECORDS_QUERY.format(
+            sf_object=self.salesforce_object, RAW_DB=RAW_DB
+        )
+        log.info(snowflake_query)
+        with snowflake_connection() as conn:
+            cursor = conn.cursor()
+            cursor.execute(snowflake_query)
+            rows = cursor.fetchall()
+
+        result = []
+        for row in rows:
+            processed_row = self.parse_variant_column(row[0], columns)
+
+            result.append(tuple(processed_row.values()))
+        return self.replace_empty_with_none(result)
 
     def get_snowflake_data(self, last_updated_at):
         """Fetch data from Snowflake"""
@@ -76,7 +131,7 @@ class SnowflakeToSalesforceOperator(BaseOperator):
 
         snowflake_query = f"""select {','.join(columns)} from {table_name}
             where updated_at > '{last_updated_at}' order by updated_at asc;"""
-        last_update_query = f"select max(updated_at) from {table_name}"
+        last_update_query = f"select max(updated_at::timestamp_ntz) from {table_name}"
         log.info(snowflake_query)
         with snowflake_connection() as conn:
             cursor = conn.cursor()
@@ -136,14 +191,16 @@ class SnowflakeToSalesforceOperator(BaseOperator):
 
         headers = {"User-Agent": "Mozilla/5.0"}
 
-        response = requests.post(self.AUTH_URL, data=params, headers=headers)
+        response = requests.post(
+            self.AUTH_URL, data=params, headers=headers, timeout=API_TIMEOUT
+        )
 
         response.raise_for_status()
         return response.json()["access_token"], response.json()["instance_url"]
 
     def create_bulk_job(self, access_token, instance_url):
         """Create a Salesforce Bulk Job"""
-        job_url = f"{instance_url}/services/data/v62.0/jobs/ingest/"
+        job_url = f"{instance_url}/services/data/{API_VERSION}/jobs/ingest/"
         headers = {
             "Authorization": f"Bearer {access_token}",
             "Content-Type": "application/json",
@@ -159,9 +216,9 @@ class SnowflakeToSalesforceOperator(BaseOperator):
             "lineEnding": "CRLF",
         }
 
-        log.info(payload)
-
-        response = requests.post(job_url, headers=headers, json=payload)
+        response = requests.post(
+            job_url, headers=headers, json=payload, timeout=API_TIMEOUT
+        )
         response.raise_for_status()
         log.info("Bulk Job Created")
         log.info(response.json())
@@ -169,19 +226,25 @@ class SnowflakeToSalesforceOperator(BaseOperator):
 
     def upload_csv(self, access_token, instance_url, job_id, csv_file):
         """Upload CSV to Salesforce Bulk API"""
-        upload_url = f"{instance_url}/services/data/v62.0/jobs/ingest/{job_id}/batches"
+        upload_url = (
+            f"{instance_url}/services/data/{API_VERSION}/jobs/ingest/{job_id}/batches"
+        )
         headers = {
             "Authorization": f"Bearer {access_token}",
             "Content-Type": "text/csv",
         }
 
         with open(csv_file, "rb") as f:
-            response = requests.put(upload_url, headers=headers, data=f)
+            response = requests.put(
+                upload_url, headers=headers, data=f, timeout=API_TIMEOUT
+            )
         response.raise_for_status()
 
     def close_bulk_job(self, access_token, instance_url, job_id):
         """Close Salesforce bulk job after CSV upload"""
-        job_close_url = f"{instance_url}/services/data/v62.0/jobs/ingest/{job_id}"
+        job_close_url = (
+            f"{instance_url}/services/data/{API_VERSION}/jobs/ingest/{job_id}"
+        )
         headers = {
             "Authorization": f"Bearer {access_token}",
             "Content-Type": "application/json",
@@ -193,13 +256,13 @@ class SnowflakeToSalesforceOperator(BaseOperator):
 
     def check_job_status(self, access_token, instance_url, job_id):
         """Check the status of the Salesforce Bulk Job"""
-        status_url = f"{instance_url}/services/data/v62.0/jobs/ingest/{job_id}"
+        status_url = f"{instance_url}/services/data/{API_VERSION}/jobs/ingest/{job_id}"
         headers = {
             "Authorization": f"Bearer {access_token}",
             "Accept": "application/json",
         }
 
-        response = requests.get(status_url, headers=headers)
+        response = requests.get(status_url, headers=headers, timeout=API_TIMEOUT)
         response.raise_for_status()
 
         log.info(response.json())
@@ -208,16 +271,13 @@ class SnowflakeToSalesforceOperator(BaseOperator):
 
     def get_failed_records(self, access_token, instance_url, job_id):
         """Check the failed records of the Salesforce Bulk Job"""
-        status_url = (
-            f"{instance_url}/services/data/v62.0/jobs/ingest/{job_id}/failedResults"
-        )
+        status_url = f"{instance_url}/services/data/{API_VERSION}/jobs/ingest/{job_id}/failedResults"
         headers = {
             "Authorization": f"Bearer {access_token}",
             "Accept": "application/json",
         }
 
-        log.info(status_url)
-        response = requests.get(status_url, headers=headers)
+        response = requests.get(status_url, headers=headers, timeout=API_TIMEOUT)
 
         response.raise_for_status()
         csv_content = response.text.splitlines()
@@ -234,15 +294,11 @@ class SnowflakeToSalesforceOperator(BaseOperator):
             data = {}
             for key, value in row.items():
                 if key not in ["sf__Id", "sf__Error"]:
-                    data[key] = value
-            new_row["data"] = data
-            log.info(new_row)
-            jsonl_data.write(json.dumps(new_row) + "\n")
-            new_row = None
-            data = None
+                    data[key] = deepcopy(value)
+            new_row["data"] = deepcopy(data)
+            jsonl_data.write(json.dumps(deepcopy(new_row)) + "\n")
 
-        # Reset the in-memory file's pointer to the beginning
-        jsonl_data.seek(0)
+        # log.info(jsonl_data.getvalue())
 
         s3_client = boto3.client("s3")
         bucket_name = Variable.get("s3_bucket", None)
@@ -250,6 +306,7 @@ class SnowflakeToSalesforceOperator(BaseOperator):
         s3_key = (
             f"staging/salesforce/{self.salesforce_object}/failures/{dt}/{job_id}.json"
         )
+        # log.info(jsonl_data.getvalue())
         s3_client.put_object(
             Bucket=bucket_name,
             Key=s3_key,
@@ -261,7 +318,9 @@ class SnowflakeToSalesforceOperator(BaseOperator):
 
     def load_failed_records_to_snowflake(self, pattern):
         """Load failed records to Snowflake"""
-        queries = FAILURE_LOG_QUERY.format(file_pattern=pattern)
+        queries = FAILURE_LOG_QUERY.format(
+            file_pattern=pattern, RAW_DB=RAW_DB, SF_ROLE=SF_ROLE, SF_WF=SF_WF
+        )
         log.info(queries)
         with snowflake_connection() as con:
             cursor = con.cursor()
@@ -270,52 +329,57 @@ class SnowflakeToSalesforceOperator(BaseOperator):
 
     def execute(self, context):
 
+        full_refresh = context["params"]["full_refresh"]
         self.run_id = context["ti"].run_id
 
-        sf_update_at = Variable.get(
-            "SALESFORCE_LAST_UPDATE", deserialize_json=True, default_var={}
-        )
-
         last_updated_at = (
-            sf_update_at[self.model_name]
-            if self.model_name in sf_update_at and sf_update_at[self.model_name]
+            Variable.get(
+                f"SALESFORCE_{self.salesforce_object}_LAST_UPDATE",
+                default_var="1900-01-01",
+            )
+            if not full_refresh
             else "1900-01-01"
         )
 
-        log.info(last_updated_at)
+        is_full_resync = (
+            True if last_updated_at == "1900-01-01" or full_refresh else False
+        )
 
-        # Step 1: Fetch data from Snowflake and updated latest updated_at
+        # Fetch data from Snowflake and updated latest updated_at
         columns, rows, latest_updated_at = self.get_snowflake_data(last_updated_at)
+        if not is_full_resync:
+            rows_failed = self.get_previous_failed_records(columns)
+            log.info(f"Previous Failed Records count: {len(rows_failed)}")
+            rows = rows_failed + rows
 
         if not rows:
             log.info("No new data to upload")
             raise AirflowSkipException("No new data to upload")
 
-        sf_update_at[self.model_name] = str(latest_updated_at)
-
-        # Step 2: Create CSV files in chunks of 100 MB
+        # Create CSV files in chunks of 100 MB
         csv_files = self.create_csv_files(columns, rows)
 
-        # Step 3: Authenticate with Salesforce
+        # Authenticate with Salesforce
         access_token, instance_url = self.authenticate_salesforce()
 
-        # Step 4: Create a Salesforce Bulk Job
+        # Create a Salesforce Bulk Job
         job_id = self.create_bulk_job(access_token, instance_url)
 
-        # Step 5: Upload CSV files to Salesforce
+        # Upload CSV files to Salesforce
         for csv_file in csv_files:
             self.upload_csv(access_token, instance_url, job_id, csv_file)
             OSUtils.remove_file(csv_file)
 
-        # Step 6: Close the Salesforce job
+        # Close the Salesforce job
         self.close_bulk_job(access_token, instance_url, job_id)
 
-        # Step 7: Check job status
+        # Check job status
         status, status_response = self.check_job_status(
             access_token, instance_url, job_id
         )
         while status not in ["JobComplete", "Failed", "Aborted"]:
-            log.info(f"Job status: {status}, waiting for completion...")
+            time.sleep(15)
+            log.info("Job status: %s, waiting for completion...", status)
             status, status_response = self.check_job_status(
                 access_token, instance_url, job_id
             )
@@ -325,13 +389,16 @@ class SnowflakeToSalesforceOperator(BaseOperator):
 
         if status == "JobComplete":
             log.info("Salesforce job completed successfully.")
-            Variable.set("SALESFORCE_LAST_UPDATE", sf_update_at, serialize_json=True)
+            Variable.set(
+                f"SALESFORCE_{self.salesforce_object}_LAST_UPDATE",
+                latest_updated_at,
+            )
             if failed_records != 0:
                 log.info("Sending slack notification because some records failed.")
                 pattern = self.get_failed_records(access_token, instance_url, job_id)
                 self.load_failed_records_to_snowflake(pattern)
                 query = DEBUG_QUERY.format(
-                    run_id=self.run_id, sf_object=self.salesforce_object
+                    run_id=self.run_id, sf_object=self.salesforce_object, RAW_DB=RAW_DB
                 )
                 slack.send_message(
                     message=f"""{failed_records} records failed to be inserted into Salesforce
@@ -341,13 +408,8 @@ class SnowflakeToSalesforceOperator(BaseOperator):
                 )
 
         else:
-            log.error(
-                f"""Salesforce job failed with status: {status}
+            error_message = f"""Salesforce job failed with status: {status}
                 and numberRecordsProcessed: {processed_records}
                 and numberRecordsFailed: {failed_records}"""
-            )
-            raise Exception(
-                f"""Salesforce job failed with status: {status}
-                and numberRecordsProcessed: {processed_records}
-                and numberRecordsFailed: {failed_records}"""
-            )
+            log.error(error_message)
+            raise AirflowFailException(error_message)

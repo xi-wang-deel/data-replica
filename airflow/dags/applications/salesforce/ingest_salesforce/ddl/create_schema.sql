@@ -1,4 +1,4 @@
-{% from 'vars.jinja' import warehouse_, role_, salesforce_failures_table, file_format, stage_, url_, s3_int with context %}
+{% from 'vars.jinja' import warehouse_, role_, api_schema, salesforce_failures_table, file_format, stage_, url_, s3_int with context %}
 
 {% set warehouse_ = warehouse_ | default("placeholder") %}
 {% set role_ = role_ | default("placeholder") %}
@@ -7,12 +7,13 @@
 {% set stage_ = stage_ | default("placeholder") %}
 {% set url_ = url_ | default("placeholder") %}
 {% set s3_int = s3_int | default("placeholder") %}
+{% set api_schema = api_schema | default("placeholder") %}
 
 
 use role {{ role_ }};
 use warehouse {{ warehouse_ }};
 
-use schema raw.api;
+use schema {{ api_schema }};
 
 
 create table if not exists {{ salesforce_failures_table }}
@@ -24,6 +25,7 @@ create table if not exists {{ salesforce_failures_table }}
     run_id varchar,
     run_timestamp timestamp_ltz default current_timestamp()
 );
+
 
 create or replace file format {{ file_format }}
     type = 'JSON'
