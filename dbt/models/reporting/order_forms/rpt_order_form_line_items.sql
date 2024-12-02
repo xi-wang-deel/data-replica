@@ -423,9 +423,9 @@ sfdc_of_line_items as (
         -- TODO: revisit this exclusion
         and
         iff(
-            sync_status = 'Salesforce only',
-            not exists (select 1 from terminated_prepaid_billing_client_contracts as t where t.sync_reference = oli.opportunity_id),
-            true
+            cc.opportunity_id is not null, -- synced
+            true,
+            not exists (select 1 from terminated_prepaid_billing_client_contracts as t where t.sync_reference = oli.opportunity_id)
         )
 ),
 
