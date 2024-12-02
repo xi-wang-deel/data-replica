@@ -3,6 +3,9 @@ include: "/looker/views/dbt_sales/base/outreach_calls.view.lkml"
 
 view: +outreach_calls {
 
+  ########################
+  #---   DIMENSIONS   ---#
+  ########################
 
   dimension: call_duration_minutes {
     label: "Call Duration (Minutes)"
@@ -12,6 +15,36 @@ view: +outreach_calls {
     value_format: "#,##0.00"
     sql: TIMESTAMPDIFF(MINUTE, LEAST(${TABLE}.call_created_at, ${TABLE}.call_dialed_at), ${TABLE}.call_answered_at) ;;
   }
+
+  dimension: d_completed_date {
+    group_label: "Dynamic Dimension"
+    description: "Dynamic date based on Call Created Date"
+    sql:
+      case
+        when {% parameter outreach_calls.period_component %} = 'Date' then  to_char(${call_created_date})
+        when {% parameter outreach_calls.period_component %} = 'Week' then  to_char(${call_created_week})
+        when {% parameter outreach_calls.period_component %} = 'Month' then to_char(${call_created_month})
+        when {% parameter outreach_calls.period_component %} = 'Quarter' then to_char(${call_created_quarter})
+      end ;;
+  }
+
+  ########################
+  #---   PARAMETERS   ---#
+  ########################
+
+  parameter: period_component {
+    group_label: "Parameters"
+    type: string
+    allowed_value: {label: "Date" value: "Date"}
+    allowed_value: {label: "Week" value: "Week"}
+    allowed_value: {label: "Month" value: "Month"}
+    allowed_value: {label: "Quarter" value: "Quarter"}
+  }
+
+
+  ########################
+  #---     MEASURES   ---#
+  ########################
 
   measure: total_calls {
       group_label: "Count"
