@@ -14,6 +14,7 @@ select
 
     state as call_state,
     note as call_notes,
+    direction as call_direction,
 
     dialed_at as call_dialed_at,
     answered_at as call_answered_at,

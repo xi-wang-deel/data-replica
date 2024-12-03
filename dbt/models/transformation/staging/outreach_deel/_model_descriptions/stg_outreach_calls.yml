@@ -35,7 +35,11 @@ models:
       - name: call_notes
         description: |
           {{ doc("stg_outreach_calls__call_notes") }}
-                
+
+      - name: call_direction
+        description: |
+          {{ doc("stg_outreach_calls__call_direction") }}
+
       - name: call_dialed_at
         description: |
           {{ doc("stg_outreach_calls__call_dialed_at") }}

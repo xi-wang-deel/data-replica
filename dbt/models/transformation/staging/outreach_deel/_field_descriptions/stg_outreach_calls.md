@@ -44,3 +44,8 @@ Time stamp of when the call was completed
 {% docs stg_outreach_calls__call_created_at %}
 Time stamp of when the call record was created
 {% enddocs %}
+
+{% docs stg_outreach_calls__call_direction %}
+Call Direction can be outbound or inbound
+{% enddocs %}
+

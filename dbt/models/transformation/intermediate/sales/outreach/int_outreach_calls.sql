@@ -35,6 +35,7 @@ final as (
         account.outreach_data_connection_id as salesforce_account_id,
         c.call_state,
         c.call_notes,
+        c.call_direction,
         u.outreach_user_name,
         u.outreach_user_email,
         u.outreach_region,
