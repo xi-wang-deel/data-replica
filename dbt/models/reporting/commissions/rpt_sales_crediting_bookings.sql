@@ -92,6 +92,7 @@ sales_crediting_bookings_live as ( -- Unifies original table with cancelled cont
 
     select *
     from post_cancelled_deals
+    where is_product_credit_eligible
 
 ),
 
