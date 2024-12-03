@@ -6,15 +6,6 @@
     tags = ['salesforce']
 ) }}
 
-{% set utm_medium_allowlist = (
-    'free-company-profile', 'free-newsletter', 'contributed-content', 'email-sequence', 'email', 'intent-data', 'ooh', 'social', 'pdf',
-     'course', 'webinar', 'tradeshow-sponsorship', 'tradeshow-attendance-only', 'event', 'hosted-deel-event', 'partner', 'in-app',
-     'self-signup', 'organic-community', 'article', 'ctv', 'display', 'native-ads', 'paid-company-listing', 'paid-content-syndication',
-     'paid-listicle', 'paid-lead-buy', 'paid-search', 'paid-social', 'paid-video', 'podcast', 'print-ad', 'sponsored-newsletter',
-     'sponsored-post', 'int-content-synd', 'int-display', 'int-email', 'int-event', 'int-lead-buy', 'int-partner', 'int-social',
-     'int-sponsored-newsletter', 'int-webinar', 'int-website')
-%}
-
 with sf_campaigns as (
     select
         utm_source,
@@ -27,7 +18,6 @@ with sf_campaigns as (
     where
         created_at >= '2023-01-01'
         and (utm_source != 'braze' or utm_source is null) /* filter out braze to avoid double counting of touchpoints */
-        and utm_medium in {{ utm_medium_allowlist }}
     group by all
 ),
 
@@ -42,7 +32,6 @@ website_sessions as (
     -- filter as early as possible
     where
         utm_source != 'braze' /* filter out braze to avoid double counting of touchpoints */
-        and utm_medium in {{ utm_medium_allowlist }}
     group by all
 ),
 
