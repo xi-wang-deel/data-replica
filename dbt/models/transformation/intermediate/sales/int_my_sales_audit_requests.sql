@@ -32,10 +32,10 @@ dedupe_overwrites as (
 -- latest request as the one to use. Note that it is not valid for additions - any incorrect additions will be deleted and added again
     select
         *,
-        coalesce(uid::string, my_sales_snowflake_audit_id::string) as group_id,--needed downstream so we dont group all the additions into one row
-        iff(adjustment_type = 'addition', 1, row_number() over (partition by uid, field_changed order by request_created_at desc))
-            as dedupe_row_number
+        coalesce(uid::string, my_sales_snowflake_audit_id::string) as group_id--needed downstream so we dont group all the additions into one row
     from flattened_raw_audits
+    qualify (iff(adjustment_type = 'addition', 1, row_number() over (partition by uid, field_changed order by request_created_at desc)) = 1)
+
 ),
 
 email_data as ( -- pulling out only the email data to flatten and then bring back and join to the other columns later
@@ -71,7 +71,6 @@ pivoted_data as (
         {% endfor %}
         max(case when field_changed in ('credit_status', 'crediting_status') then value_changed end) as crediting_status -- this is singled out due to the duplicated column names in the UI. Will be removed once this is fixed
     from dedupe_overwrites
-    where dedupe_row_number = 1 -- only taking the latest approved request
     group by all
 ),
 
