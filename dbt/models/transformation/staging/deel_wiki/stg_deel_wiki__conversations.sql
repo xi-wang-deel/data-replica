@@ -37,23 +37,26 @@ with final as (
         end as profile_type_filled,
 
         case
-            when
-                lower(user_type) in ('deel_user', 'slack_external_user')
-                and (profile_type_filled is null or profile_type_filled = 'client') then 'client'
-            when
-                lower(user_type) in ('deel_user', 'slack_external_user')
-                and profile_type_filled in ('employee', 'direct_employee', 'peo_employee', 'contractor') then 'worker'
-            when
-                lower(user_type) = 'support_user' and profile_type_filled = 'client' then 'chat_support_client'
-            when
-                lower(user_type) = 'support_user'
-                and profile_type_filled in ('employee', 'direct_employee', 'hris_direct_employee', 'peo_employee', 'contractor')
-                then 'chat_support_worker'
-            when
-                lower(user_type) = 'slack_community_user' then 'slack_community_user'
+            when lower(user_type) in ('deel_user', 'slack_external_user')
+                then
+                    case
+                        when profile_type_filled is null or profile_type_filled = 'client' then 'client'
+                        when profile_type_filled in ('employee', 'direct_employee', 'peo_employee', 'contractor') then 'worker'
+                        when profile_type_filled = 'deel' then 'deel_internal'
+                        else 'unknown'
+                    end
+            when lower(user_type) = 'support_user'
+                then
+                    case
+                        when profile_type_filled in ('client', 'client_temporary') then 'chat_support_client'
+                        when
+                            profile_type_filled in ('employee', 'direct_employee', 'hris_direct_employee', 'peo_employee', 'contractor')
+                            then 'chat_support_worker'
+                        else 'chat_support_other'
+                    end
             when lower(user_type) in ('deel_admin', 'deel_slack', 'zapier_user', 'extension_user', 'deel_user') then 'deel_internal'
             when lower(user_type) = 'deel_people_slack' then 'internal_slack_ask_people'
-            when lower(user_type) = 'deel_web' then 'deel_web'
+            when lower(user_type) in ('slack_community_user', 'deel_web', 'deel_everywhere') then lower(user_type)
             else 'unknown'
         end as user_category,
 
@@ -66,7 +69,7 @@ with final as (
         end as channel,
 
         case
-            when profile_type_filled = 'client' then 'client'
+            when profile_type_filled in ('client', 'client_temporary') then 'client'
             when profile_type_filled = 'deel' or user_category = 'deel_internal' then 'deel_internal'
             when profile_type_filled = 'direct_employee' then 'gp'
             when profile_type_filled = 'hris_direct_employee' then 'hris_direct_employee'
