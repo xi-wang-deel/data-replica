@@ -112,7 +112,7 @@ def run_impact_analysis(changed_models: list, model_arguments: list, is_ci: bool
 
             # check if any keyword is part of the database value
             for keyword in keywords:
-                if keyword in item['database']:
+                if keyword.lower() in item['database'].lower():
                     database = keyword
                     break  # stop checking once a match is found
 
