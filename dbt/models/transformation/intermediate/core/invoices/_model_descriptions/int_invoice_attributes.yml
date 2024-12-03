@@ -1,0 +1,57 @@
+version: 2
+
+models:
+  - name: int_invoice_attributes
+    config:
+      group: payments
+    description: |
+      
+      This model creates invoice attributes that are relevant for invoices, keeping the logic separate to keep main models light.
+
+    columns:
+      - name: invoice_id
+        description: |
+          {{ doc("int_child_invoices__invoice_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("int_child_invoices__invoice_id") }}
+
+      - name: transformed_contract_oid
+        description: |
+          {{ doc("int_child_invoices__invoice_id") }}
+
+      - name: invoice_contract_type
+        description: |
+          {{ doc("int_child_invoices__invoice_id") }}
+
+      - name: internal_invoice_contract_type
+        description: |
+          {{ doc("int_child_invoices__invoice_id") }}
+
+      - name: final_invoice_contract_type
+        description: |
+          {{ doc("int_child_invoices__invoice_id") }}
+
+      - name: primary_product_code
+        description: |
+          {{ doc("int_child_invoices__invoice_id") }}
+
+      - name: first_due_date
+        description: |
+          {{ doc("int_child_invoices__invoice_id") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("int_child_invoices__invoice_id") }}
+
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("int_child_invoices__invoice_id") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("int_child_invoices__invoice_id") }}
