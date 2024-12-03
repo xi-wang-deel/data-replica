@@ -1105,6 +1105,23 @@ view: fact_payroll_cycles {
     group_label: "Auto-Publish Timestamps"
   }
 
+  dimension_group: expected_auto_published_date {
+    type: time
+    datatype: datetime
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.expected_auto_published_date ;;
+    description: "Timestamp for when the auto publish action expecting to be created for the payslip on entity + cycle level"
+    group_label: "Auto-Publish Timestamps"
+  }
+
   dimension_group: g2n_created {
     type: time
     datatype: datetime
