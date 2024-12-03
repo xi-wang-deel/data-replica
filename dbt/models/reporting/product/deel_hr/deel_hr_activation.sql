@@ -24,7 +24,9 @@ habit_moments as ( -- This CTE is used to find the earliest setup, aha, and habi
         min(case when has_setup_moment_on_date then reporting_date end) as setup_date,
         min(case when has_aha_moment_on_date then reporting_date end) as aha_date,
         min(case when has_habit_moment_on_date then reporting_date end) as habit_date,
-        max_by(active_count, reporting_date) as current_active_workers
+        max_by(active_count, reporting_date) as current_active_workers,
+        max_by(sum_features_used_28d, reporting_date) as count_feature_actions_performed_last_28d
+
     from
         {{ ref('int_organization_deelhr_daily') }}
     group by
@@ -135,6 +137,7 @@ final as (
         habit_moments.aha_date,
         habit_moments.habit_date,
         habit_moments.current_active_workers,
+        habit_moments.count_feature_actions_performed_last_28d,
         habit_moments.company_size_segment,
         case when habit_moments.setup_date is not null then td.diff end as worker_diff_on_setup_date,
         td.diff as worker_diff_on_termination_date,
