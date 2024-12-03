@@ -920,46 +920,29 @@ eor__eor_offboarding_cost_calculator__cte1 as ( -- final calculation for EOR Off
     group by all
 ),
 
-fintech__client_payment_autopay_cte1 as ( -- initial aggregation for Fintech Client Payment AutoPay Feature metrics
+fintech__client_payment_autopay as (
     select
-        acc.date,
-        acc.organization_id::string as organization_id,
-        'fintech' as feature_category,
-        'client_payment_autopay' as feature_name,
-        count_if(icfd.feature_name = 'client_payment_autopay') as contracts_active_w_autopay_enabled,
-        acc.eor_contracts_active + acc.ic_contracts_active as ic_eor_contracts_active
-    from active_contract_counts as acc
-        left join {{ ref('int_contract_features_daily') }} as icfd
-            on
-                acc.date = icfd.date
-                and acc.organization_id = icfd.organization_id
-                and icfd.feature_name = 'client_payment_autopay'
-    where
-        acc.eor_contracts_active > 0
-        or acc.ic_contracts_active > 0
-    group by all
-),
-
-fintech__client_payment_autopay_cte2 as ( -- final calculation for Fintech Client Payment AutoPay Feature metrics
-    select
-        date,
-        organization_id,
-        feature_category,
-        feature_name,
-        'contracts_active_w_autopay_enabled' as input_metric_1_name,
-        'contracts_active' as input_metric_2_name,
-        'pct_contracts_active_w_autopay_enabled' as output_metric_name,
-        contracts_active_w_autopay_enabled as input_metric_1,
-        ic_eor_contracts_active as input_metric_2,
-        round(input_metric_1 / nullif(input_metric_2, 0), 2) as output_metric,
+        ccs.reporting_date as date,
+        iofd.organization_id,
+        iofd.feature_category,
+        iofd.feature_name,
+        iofd.metric_name as input_metric_1_name,
+        null as input_metric_2_name,
+        iofd.metric_name as output_metric_name,
+        iofd.metric_result as input_metric_1,
+        null as input_metric_2,
+        input_metric_1 as output_metric,
         case
-            when output_metric != 0 and output_metric < .30 then 'early_adoption'
-            when output_metric >= .30 then 'adopted'
+            when input_metric_1 > 0 then 'adopted'
             else 'no_adoption'
         end as adoption_status,
         coalesce(adoption_status = 'adopted', false) as is_adopted
-
-    from fintech__client_payment_autopay_cte1
+    from contract_counts as ccs
+        inner join {{ ref('int_organization_features_daily') }} as iofd
+            on
+                ccs.organization_id = iofd.organization_id
+                and ccs.reporting_date = iofd.reporting_date
+                and iofd.feature_name = 'client_payment_autopay'
 ),
 
 fintech__deel_billing_credits__cte1 as (
@@ -2214,11 +2197,6 @@ feature_metric_union as (
     union all
 
     select *
-    from fintech__client_payment_autopay_cte2
-
-    union all
-
-    select *
     from fintech__deel_billing_credits__cte1
 
     union all
@@ -2411,6 +2389,11 @@ feature_metric_union as (
 
     select *
     from platform__roles_cte1
+
+    union all
+
+    select *
+    from fintech__client_payment_autopay
 ),
 
 final as ( -- Join daily_contract_spine to the contract features union cte

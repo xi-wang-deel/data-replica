@@ -357,8 +357,7 @@ organizations_contracts_provided_equipment as (
 organizations_client_payment_autopay as (
     select
         ob.organization_id,
-        coalesce(opud.input_metric_1, 0) as active_contracts_with_autopay,
-        coalesce(opud.output_metric, 0) as pct_active_contracts_with_autopay,
+        coalesce(opud.output_metric, 0) as count_clients_payment_autopay,
         pf.adoption_threshold_definition as autopay_threshold_definition,
         coalesce(opud.adoption_status, 'no_adoption') as autopay_usage_level,
         coalesce(opud.is_adopted, false) as has_feature_autopay_adopted
