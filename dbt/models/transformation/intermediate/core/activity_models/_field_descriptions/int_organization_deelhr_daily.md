@@ -210,6 +210,27 @@ This is a rolling sum that tracks whether the number of distinct parent-child re
 This column tracks whether an organization has adopted either Org Structures or Worker Relations, or both
 {% enddocs %}
 
+
+{% docs int_organization_deelhr_daily__count_active_workers_eor %}
+Count of active eor workers
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__count_active_workers_gp %}
+Count of active gp workers
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__count_recipients_last_3_months_eor %}
+Count of eor recipients in last 3 months
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__count_recipients_last_3_months_gp %}
+Count of gp recipients in last 3 months
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__has_time_off_sync_last_90d %}
+A flag if the org had a time off integration sync in last 90d
+{% enddocs %}
+
 {% docs count_demographic_fields_enabled_to_date %}
 The count of demographic fields enabled till the date
 {% enddocs %}

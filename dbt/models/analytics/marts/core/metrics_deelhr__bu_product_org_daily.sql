@@ -66,6 +66,12 @@ with final as (
         count_demographic_fields_filled_on_date,
         count_demographic_fields_filled_to_date,
 
+        count_active_workers_eor,
+        count_active_workers_gp,
+        count_recipients_last_3_months_eor,
+        count_recipients_last_3_months_gp,
+        has_time_off_sync_last_90d,
+
         daily_sum_features_used
 
     from {{ ref('int_organization_deelhr_daily') }}

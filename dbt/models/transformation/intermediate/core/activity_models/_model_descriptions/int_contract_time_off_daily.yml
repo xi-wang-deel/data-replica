@@ -6,6 +6,8 @@ models:
       group: data_platform
     description: |
 
+      Contains the time off activity details on a contract per day level
+
     columns:
       - name: unique_key
         description: |
@@ -20,8 +22,24 @@ models:
 
       - name: contract_id
         description: |
-          {{ doc("stg_deel_public__contract__contract_id") }}
+          {{ doc("int_contract_time_off_daily__contract_id") }}
 
       - name: has_time_off_activity_last_90d
         description: |
-          {{ doc("int_contract_time_off_daily__has_time_off_activity_last_90d") }}
+          {{ doc("int_contract_time_off_daily_has_time_off_activity_last_90d") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_contract_time_off_daily__organization_id") }}
+
+      - name: contract_type_main
+        description: |
+          {{ doc("int_contract_time_off_daily__contract_type_main") }}
+
+      - name: recipient_profile_id
+        description: |
+          {{ doc("int_contract_time_off_daily__recipient_profile_id") }}
+
+      - name: count_time_offs_received_on_date
+        description: |
+          {{ doc("int_contract_time_off_daily__rcount_time_offs_received_on_date") }}

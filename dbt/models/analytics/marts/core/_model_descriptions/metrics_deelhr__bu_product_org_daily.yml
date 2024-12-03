@@ -26,6 +26,26 @@ models:
               min_value: 0
               max_value: 10
 
+      - name: count_active_workers_eor
+        description: |
+          {{ doc("int_organization_deelhr_daily__count_active_workers_eor") }}
+
+      - name: count_active_workers_gp
+        description: |
+          {{ doc("int_organization_deelhr_daily__count_active_workers_gp") }}
+
+      - name: count_recipients_last_3_months_eor
+        description: |
+          {{ doc("int_organization_deelhr_daily__count_recipients_last_3_months_eor") }}
+
+      - name: count_recipients_last_3_months_gp
+        description: |
+          {{ doc("int_organization_deelhr_daily__count_recipients_last_3_months_gp") }}
+
+      - name: has_time_off_sync_last_90d
+        description: |
+          {{ doc("int_organization_deelhr_daily__has_time_off_sync_last_90d") }}
+
       - name: count_demographic_fields_enabled_to_date
         description: |
           {{ doc('count_demographic_fields_enabled_to_date') }}
@@ -41,3 +61,4 @@ models:
       - name: count_demographic_fields_filled_to_date
         description: |
           {{ doc('count_demographic_fields_filled_to_date') }}
+

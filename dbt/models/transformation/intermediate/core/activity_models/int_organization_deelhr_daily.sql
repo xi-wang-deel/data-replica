@@ -511,6 +511,56 @@ cross_join as ( -- cross join date_spine with organization ids
         cross join organizations
 ),
 
+orgs_with_integrations as ( -- in order to flag all orgs who have had a time off sync in the last 3 months
+    select distinct
+        organization_id,
+        true as has_time_off_sync_last_90d
+    from {{ ref('int_integration_syncs_unioned') }}
+    where
+        sync_item in ('gp_time_off', 'time_off')
+        and sync_created_at >= dateadd(month, -3, current_date)
+),
+
+time_off_activity_base as (
+    select
+        tod.reporting_date,
+        tod.contract_type_main,
+        tod.organization_id,
+        coalesce(owi.has_time_off_sync_last_90d, false) as has_time_off_sync_last_90d,
+        coalesce(count(distinct tod.contract_id), 0) as count_active_workers_contract_type,
+        coalesce(count(distinct case when tod.count_time_offs_received_on_date > 0 then tod.recipient_profile_id end), 0) as count_recipients_on_date,
+        sum(count_recipients_on_date)
+            over (
+                partition by tod.organization_id, tod.contract_type_main
+                order by tod.reporting_date asc rows between 90 preceding and current row
+            )
+            as count_recipients_last_3_months
+    from {{ ref('int_contract_time_off_daily') }} as tod
+        left join orgs_with_integrations as owi
+            on tod.organization_id = owi.organization_id
+    group by
+        tod.reporting_date,
+        tod.contract_type_main,
+        tod.organization_id,
+        has_time_off_sync_last_90d
+),
+
+time_off_activity_final as (
+    select
+        reporting_date,
+        organization_id,
+        has_time_off_sync_last_90d,
+        coalesce(max(case when contract_type_main = 'eor' then count_active_workers_contract_type end), 0) as count_active_workers_eor,
+        coalesce(max(case when contract_type_main = 'gp' then count_active_workers_contract_type end), 0) as count_active_workers_gp,
+        coalesce(max(case when contract_type_main = 'eor' then count_recipients_last_3_months end), 0) as count_recipients_last_3_months_eor,
+        coalesce(max(case when contract_type_main = 'gp' then count_recipients_last_3_months end), 0) as count_recipients_last_3_months_gp
+    from time_off_activity_base
+    group by
+        reporting_date,
+        organization_id,
+        has_time_off_sync_last_90d
+),
+
 aggregated_results as (
     select
         {{ dbt_utils.generate_surrogate_key(['cross_join.date',
@@ -669,6 +719,13 @@ aggregated_results as (
             rows between 28 preceding and current row
         ) as sum_features_used_28d,
 
+        --time off activity
+        time_off_activity_final.count_active_workers_eor,
+        time_off_activity_final.count_active_workers_gp,
+        time_off_activity_final.count_recipients_last_3_months_eor,
+        time_off_activity_final.count_recipients_last_3_months_gp,
+        time_off_activity_final.has_time_off_sync_last_90d,
+
         --demographic fields 
         demo.count_demographic_fields_enabled_to_date,
         demo.count_demographic_fields_disabled_to_date,
@@ -784,6 +841,10 @@ aggregated_results as (
                 and cross_join.date = {{ product }}_product_events.created_date
         {% endfor %}
         --noqa: enable=LT02
+        left join time_off_activity_final
+            on
+                cross_join.organization_id = time_off_activity_final.organization_id
+                and cross_join.date = time_off_activity_final.reporting_date
 ),
 
 -- window functions cannot be used as inputs or parameters to other window functions, so we need to create another CTE to use the sum_features_used_5d column
@@ -844,6 +905,12 @@ final as (
         count_relationships_assigned,
         count_teams_created,
 
+        count_active_workers_eor,
+        count_active_workers_gp,
+        count_recipients_last_3_months_eor,
+        count_recipients_last_3_months_gp,
+        has_time_off_sync_last_90d,
+  
         count_demographic_fields_enabled_to_date,
         count_demographic_fields_disabled_to_date,
         count_demographic_fields_filled_on_date,
