@@ -241,3 +241,7 @@ True if the user has opted out from being contacted at all
 {% docs stg_salesforce_deel_leads__has_opted_out_of_email %}
 True if the user has opted out of being contacted by email
 {% enddocs %}
+
+{% docs stg_salesforce_deel_leads__meeting_type_booked %}
+Meeting type that prospect booked on our website - it is stamped by Chilipiper/Cal.com widgets - 75% populated as inbound demo
+{% enddocs %}

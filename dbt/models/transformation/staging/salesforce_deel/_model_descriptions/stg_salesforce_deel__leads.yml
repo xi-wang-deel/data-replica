@@ -242,3 +242,7 @@ models:
       - name: email_validation_detail
         description: |
           {{ doc("base_salesforce_deel_contacts__email_validation_detail") }}
+
+      - name: meeting_type_booked
+        description: |
+          {{ doc("stg_salesforce_deel_leads__meeting_type_booked") }}

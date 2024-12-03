@@ -268,3 +268,7 @@ models:
       - name: marketing_team
         description: |
           {{ doc("deel_marketing_int_salesforce_prospects__marketing_team") }}
+
+      - name: meeting_type_booked
+        description: |
+          {{ doc("stg_salesforce_deel_leads__meeting_type_booked") }}

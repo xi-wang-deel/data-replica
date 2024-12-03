@@ -87,6 +87,7 @@ final as (
         utm_content_c as utm_content,
         utm_term_c as utm_term,
         utm_place_c as utm_place,
+        meeting_type_cp_c as meeting_type_booked,
 
         -- Ints
         of_scheduled_demos_c as num_scheduled_demos,

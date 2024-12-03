@@ -206,3 +206,7 @@ models:
       - name: nurtured_at
         description: |
           {{ doc("stg_salesforce_deel_contacts__nurtured_at") }}
+
+      - name: meeting_type_booked
+        description: |
+          {{ doc("stg_salesforce_deel_leads__meeting_type_booked") }}

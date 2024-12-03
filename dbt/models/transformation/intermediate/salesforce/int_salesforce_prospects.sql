@@ -115,6 +115,7 @@ lead_contact as (
         lower(coalesce(contacts.utm_content, leads.utm_content)) as utm_content,
         lower(coalesce(contacts.utm_term, leads.utm_term)) as utm_term,
         lower(coalesce(contacts.utm_place, leads.utm_place)) as utm_place,
+        lower(coalesce(contacts.meeting_type_booked, leads.meeting_type_booked)) as meeting_type_booked,
 
         -- Numerics
         coalesce(contacts.num_scheduled_demos, leads.num_scheduled_demos) as num_scheduled_demos,
@@ -177,13 +178,14 @@ lead_contact as (
 
 with_marketing_programs as (
     select
-        {{ dbt_utils.generate_surrogate_key(['lc.utm_medium', 'lc.utm_source', 'lc.is_searchbrand_type', 'lc.is_abm_campaign']) }} as marketing_program_unique_key,
+        {{ dbt_utils.generate_surrogate_key(['lc.utm_medium', 'lc.utm_source', 'lc.is_searchbrand_type', 'lc.is_abm_campaign']) }}
+            as marketing_program_unique_key,
         lc.*,
         coalesce(u.region, 'no_region_attributed') as prospect_owner_region,
         coalesce(u.sub_region, 'no_sub_region_attributed') as prospect_owner_sub_region,
         coalesce(u.segment, 'no_segment_attributed') as prospect_owner_segment,
         coalesce(mp.marketing_program, 'no_marketing_program_attributed') as marketing_program,
-        coalesce(mp.marketing_team, 'no_marketing_team_attributed') as marketing_team,
+        coalesce(mp.marketing_team, 'no_marketing_team_attributed') as marketing_team
     from lead_contact as lc
         left join users as u
             on lc.prospect_owner_id = u.user_id
@@ -195,14 +197,16 @@ marketing_programs_fixed as (
     select
         wmp.* exclude (marketing_program),
         /* Get the correct marketing programs based on reliable searchbrand flag in marketing_campaigns which were all set to 'paid_search' previously*/
-        iff(mc.is_searchbrand_type = true and mc.marketing_program_adjusted = 'paid_search', mc.marketing_program, wmp.marketing_program) as marketing_program,
+        iff(mc.is_searchbrand_type = true and mc.marketing_program_adjusted = 'paid_search', mc.marketing_program, wmp.marketing_program)
+            as marketing_program,
         coalesce(mc.funnel_stage, 'no_funnel_stage_attributed') as funnel_stage,
-        coalesce(mc.business_unit, 'no_business_unit_attributed') as business_unit,
+        coalesce(mc.business_unit, 'no_business_unit_attributed') as business_unit
     from with_marketing_programs as wmp
         left join marketing_campaigns as mc
-            on wmp.utm_source = mc.utm_source
-            and wmp.utm_campaign = mc.campaign_join_key
-            and wmp.marketing_program = mc.marketing_program_adjusted
+            on
+                wmp.utm_source = mc.utm_source
+                and wmp.utm_campaign = mc.campaign_join_key
+                and wmp.marketing_program = mc.marketing_program_adjusted
 ),
 
 final as (
