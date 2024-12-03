@@ -62,6 +62,26 @@ fx_spread_invoices as (
         and root_invoice_id is null
 ),
 
+invoice_base as (
+    select *
+    from {{ ref('int_child_invoices') }}
+
+    union all
+
+    select *
+    from {{ ref('int_credit_notes') }}
+
+    union all
+
+    select *
+    from {{ ref('int_refund_statements') }}
+
+    union all
+
+    select *
+    from {{ ref('int_payment_statements') }}
+),
+
 contract_attribution as (
     --Once the source of fx revenues is the payment statements/parent invoices and by standard they don't have the attribution by contract_id
     --We use this CTE to calculate the % attribution between the invoices that contributes to the Payin Spread.
@@ -71,7 +91,7 @@ contract_attribution as (
         sum(amount_usd) as root_and_contract_total,
         sum(root_and_contract_total) over (partition by parent_invoice_id) as root_total,
         div0null(root_and_contract_total, root_total) as perc_attribution
-    from {{ ref('base_invoices') }}
+    from invoice_base
 
     where
         --The invoices that contributes to the Payin Spread is when the payment currency is different from the invoice currency
