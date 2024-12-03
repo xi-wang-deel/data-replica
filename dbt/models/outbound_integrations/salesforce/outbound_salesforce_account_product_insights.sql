@@ -1,0 +1,32 @@
+-- outbound_salesforce_account_product_insights.sql
+
+{{ config(
+    materialized = 'incremental',
+    transient = false,
+    unique_key = 'unique_key',
+    database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
+    schema = 'outbound_salesforce',
+    tags = ['daily']
+) }}
+
+with account_product_insights as (
+    select * from {{ ref('fact_organization_product_monthly') }}
+    {% if is_incremental() %} --noqa
+        where reporting_month >= (select max(reporting_month) from {{ this }})
+    {% endif %}
+),
+
+final as (
+    select
+        {{ dbt_utils.generate_surrogate_key(['account_id', 'reporting_month', 'primary_product_code']) }} as unique_key,
+        account_id,
+        reporting_month,
+        primary_product_code,
+        sum(contracts_active_monthly) as contracts_active,
+        sum(saas_revenue_usd) as saas_revenue,
+        current_timestamp as updated_at
+    from account_product_insights
+    group by all
+)
+
+select * from final

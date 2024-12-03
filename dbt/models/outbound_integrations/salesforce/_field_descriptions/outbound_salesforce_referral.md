@@ -35,5 +35,5 @@ Time the signal was collected on Snowflake / Amplitude
 {% enddocs %}
 
 {% docs outbound_salesforce_referral__updated_at %}
-Time the row was added to the aggregated outbound model, can be used to extract referrals accrued since the last sync to Salesforce 
+Time the row was added to the aggregated outbound model, can be used to extract rows accrued since the last sync to Salesforce 
 {% enddocs %}

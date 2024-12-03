@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: outbound_salesforce_account_product_insights
+    config:
+        group: marketing
+    description: |
+      Outbound integration model to send monthly account + product level insights from our platform (revenue/contracts).
+      This will be shown on each account's page to highlight performance and opportunities for improvement in spend,
+      product activation, etc
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("outbound_salesforce_account_product_insights_account__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: account_id
+        description: |
+          {{ doc("base_organization__account_id") }}
+
+      - name: reporting_month
+        description: |
+          {{ doc("fact_organization_product_monthly__date") }} 
+
+      - name: primary_product_code
+        description: |
+          {{ doc("business_units__primary_product_code") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("outbound_salesforce_referral__updated_at") }}
+
+      - name: contracts_active
+        description: |
+          {{ doc("int_organization_contracts_monthly__contracts_active_monthly") }}
+
+      - name: saas_revenue_usd
+        description: |
+          {{ doc("int_contract_revenue_daily__saas_revenue_usd") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("outbound_salesforce_referral__updated_at") }}
