@@ -48,6 +48,13 @@ view: outreach_calls {
     description: "Any written notes aboout the call"
   }
 
+  dimension: call_direction {
+    group_label: "Call Details"
+    type: string
+    sql: ${TABLE}.call_direction ;;
+    description: "Inbound or Outbound"
+  }
+
   dimension_group: call_dialed {
     type: time
     timeframes: [

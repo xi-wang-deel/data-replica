@@ -16,7 +16,7 @@ view: +outreach_calls {
     sql: TIMESTAMPDIFF(MINUTE, LEAST(${TABLE}.call_created_at, ${TABLE}.call_dialed_at), ${TABLE}.call_answered_at) ;;
   }
 
-  dimension: d_completed_date {
+  dimension: d_created_date {
     group_label: "Dynamic Dimension"
     description: "Dynamic date based on Call Created Date"
     sql:
