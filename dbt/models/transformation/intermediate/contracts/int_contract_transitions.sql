@@ -8,7 +8,24 @@
   )
 }}
 
-with final as (
+with contracts as (
+    select
+        c.*,
+        org.organization_id,
+        shield_contracts.contract_id is not null as is_shielded
+    from {{ ref('stg_deel_public__contract') }} as c
+        left join {{ ref('stg_deel_public__teams') }} as teams
+            on c.team_id = teams.team_id
+        left join {{ ref('stg_deel_public__organizations') }} as org
+            on teams.organization_id = org.organization_id
+        left join {{ ref('stg_deel_public__shield_contracts') }} as shield_contracts
+            on c.contract_id = shield_contracts.contract_id
+        left join {{ ref('stg_deel_public__shield_agreements') }} as shield_agreements
+            on shield_contracts.shield_agreement_datum_id = shield_agreements.shield_agreement_id
+    where c.hris_profile_id is not null
+),
+
+final as (
     select
 
         -- IDs
@@ -42,9 +59,9 @@ with final as (
         c_new.deactivated_at as new_deactivated_at
 
     from {{ ref('stg_deel_transitions__contract_transitions') }} as ct
-        left join {{ ref('int_contracts') }} as c_old
+        left join contracts as c_old
             on ct.old_contract_oid = c_old.contract_oid
-        left join {{ ref('int_contracts') }} as c_new
+        left join contracts as c_new
             on ct.new_contract_oid = c_new.contract_oid
 
 )

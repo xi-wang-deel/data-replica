@@ -27,7 +27,7 @@ select
     ec.employment_country,
     ec.eor_type,
     ec.eor_name,
-    ec.organization_name,
+    ec.company_name as organization_name,
     baben.client_selected_provider_name as health_provider,
     baben.client_selected_plan_name as health_plan,
     baben.start_at as benefit_start_date,
@@ -35,10 +35,10 @@ select
     baben.provider_custom_status as status,
 
     -- Personal details
-    trim(ec.employee_legal_name) as employee_legal_name,
-    coalesce(iff(trim(p.first_name) = '', null, trim(p.first_name)), split_part(trim(ec.employee_legal_name), ' ', 1)) as first_name,
+    trim(ec.worker_name) as employee_legal_name,
+    coalesce(iff(trim(p.first_name) = '', null, trim(p.first_name)), split_part(trim(ec.worker_name), ' ', 1)) as first_name,
     iff(trim(coninfo.middle_name) = '', null, trim(coninfo.middle_name)) as middle_name,
-    coalesce(iff(trim(p.last_name) = '', null, trim(p.last_name)), split_part(trim(ec.employee_legal_name), ' ', -1)) as last_name,
+    coalesce(iff(trim(p.last_name) = '', null, trim(p.last_name)), split_part(trim(ec.worker_name), ' ', -1)) as last_name,
     p.birth_date,
     p.street,
     case
@@ -49,7 +49,7 @@ select
     p.city,
     p.email as employee_email,
     p.phone_number,
-    ec.job_title,
+    ec.worker_job_title as job_title,
     coninfo.gender,
     coninfo.mother_last_name as mother_maiden_name,
     ec.employee_personal_id,
@@ -65,11 +65,11 @@ select
     baben.client_selected_plan_name as benefit_name,
 
     -- Sterling (Canada)
-    coalesce(p.residential_province, ec.employment_state) as residential_province,
+    coalesce(p.residential_province, ec.employment_state_final) as residential_province,
     p.residential_country as residential_country_code,
-    coalesce(rescoun.name, ec.employment_country_name) as residential_country,
-    coalesce(ec.employment_state, p.residential_province) as working_province,
-    ec.employment_country_name as working_country,
+    coalesce(rescoun.name, ec.employment_country_common_name) as residential_country,
+    coalesce(ec.employment_state_final, p.residential_province) as working_province,
+    ec.employment_country_common_name as working_country,
     org.legal_company_name_clean,
 
     -- Unisure
@@ -80,11 +80,11 @@ select
 from
     {{ ref('int_eor_contracts') }} as ec
     left join {{ ref('int_profile') }} as p
-        on ec.employee_profile_id = p.profile_id
+        on ec.worker_profile_id = p.profile_id
     left join {{ ref('int_ba_benefits') }} as baben
         on ec.contract_id = baben.contract_id
     left join {{ ref('dim_employee_contract_additional_info') }} as coninfo
-        on ec.employee_contract_id = coninfo.employee_contract_id
+        on ec.eor_employee_contract_id = coninfo.employee_contract_id
     left join {{ ref('countries') }} as rescoun
         on p.residential_country = rescoun.alpha_2
     left join {{ ref('base_organization') }} as org

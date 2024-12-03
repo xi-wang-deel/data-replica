@@ -1,7 +1,7 @@
-view: peo_contracts {
+view: dim_peo_contracts {
   sql_table_name:
-    -- if dev -- dev_analytics.peo.peo_contracts
-    -- if prod -- analytics.peo.peo_contracts
+    -- if dev -- dev_analytics.peo.dim_peo_contracts
+    -- if prod -- analytics.peo.dim_peo_contracts
     ;;
 
 ##################
@@ -27,7 +27,7 @@ view: peo_contracts {
     type: number
     primary_key: yes
     group_label: "IDs"
-    sql: ${TABLE}.deel_contract_id ;;
+    sql: ${TABLE}.contract_id ;;
     description: "Deel contract id to have the relation between the backend Deel contract"
   }
 
@@ -41,7 +41,7 @@ view: peo_contracts {
   dimension: deel_contract_oid {
     type: string
     group_label: "IDs"
-    sql: ${TABLE}.deel_contract_oid ;;
+    sql: ${TABLE}.contract_oid ;;
     description: "Deel contract oid to map employeeNumber on PrismHR"
   }
 
@@ -62,7 +62,7 @@ view: peo_contracts {
   dimension: peo_employee_profile_id {
     type: number
     group_label: "IDs"
-    sql: ${TABLE}.peo_employee_profile_id ;;
+    sql: ${TABLE}.worker_profile_id ;;
     description: "Table row identification value"
   }
 
@@ -146,7 +146,7 @@ view: peo_contracts {
   dimension: compensation_scale {
     type: string
     group_label: "Contract details"
-    sql: ${TABLE}.compensation_scale ;;
+    sql: ${TABLE}.compensation_scale_y_or_h ;;
     description: "Contract compensation scale"
   }
 
@@ -221,7 +221,7 @@ view: peo_contracts {
   dimension: state_code {
     type: string
     group_label: "Employee details"
-    sql: ${TABLE}.state_code ;;
+    sql: ${TABLE}.state ;;
     description: "The employee state code on PrismHR"
   }
 
@@ -256,14 +256,14 @@ view: peo_contracts {
   dimension: first_name {
     type: string
     group_label: "Employee details"
-    sql: ${TABLE}.first_name ;;
+    sql: ${TABLE}.worker_first_name ;;
     description: "The employee firstName on PrismHR"
   }
 
   dimension: last_name {
     type: string
     group_label: "Employee details"
-    sql: ${TABLE}.last_name ;;
+    sql: ${TABLE}.worker_last_name ;;
     description: "The employee lastName on PrismHR"
   }
 
@@ -302,21 +302,21 @@ view: peo_contracts {
   dimension: admin_contract_status {
     type: string
     group_label: "Contract details"
-    sql: ${TABLE}.admin_contract_status ;;
+    sql: ${TABLE}.status ;;
     description: "Status of a contract on Deel Admin"
   }
 
   dimension: job_title {
     type: string
     group_label: "Contract details"
-    sql: ${TABLE}.job_title ;;
+    sql: ${TABLE}.job_title_name ;;
     description: "Job title of an employee"
   }
 
   dimension: employee_email {
     type: string
     group_label: "Employee details"
-    sql: ${TABLE}.employee_email ;;
+    sql: ${TABLE}.worker_email ;;
     description: "Email of an employee from profile table."
   }
 
@@ -520,7 +520,7 @@ view: peo_contracts {
   dimension: client_name {
     type: string
     group_label: "Organization details"
-    sql: ${TABLE}.client_name ;;
+    sql: ${TABLE}.peo_company_name ;;
     description: "Name of the client"
   }
 
@@ -804,7 +804,7 @@ view: peo_contracts {
   dimension: is_active {
     type: yesno
     group_label: "Activity details"
-    sql: ${TABLE}.is_active ;;
+    sql: ${TABLE}.is_active_now ;;
   }
 
   dimension_group: client_activated_at {
@@ -1371,7 +1371,7 @@ view: peo_contracts {
     ]
     group_label: "Status"
     description: "Timestamp when first payroll was issued for the PEO contract"
-    sql: ${TABLE}.first_payment_at ;;
+    sql: ${TABLE}.peo_first_payment_at ;;
   }
 
   dimension: is_qle_compliance_doc_submitted {

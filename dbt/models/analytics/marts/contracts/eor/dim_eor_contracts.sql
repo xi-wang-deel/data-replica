@@ -11,17 +11,6 @@ with
 
 -- The CTEs below are in the Analytics layer because they query from sources that depend on int_eor_contracts
 
-mobility_flags as (
-
-    select
-        contract_id,
-        boolor_agg(mobility_revenue_usd > '0') as has_mobility_revenue,
-        boolor_agg(mobility_management_fee_usd > '0') as has_mobility_management_fee_revenue
-    from {{ ref('int_eor_revenues') }}
-    group by 1
-
-),
-
 benefits_flags as (
 
     select
@@ -50,7 +39,7 @@ terminations as (
 org_first_eor_contract_activity as (
     select
         organization_id,
-        min(deel_countersign_ea_at) as org_first_eor_contract_onboarded_at,
+        min(eor_signed_ea_at) as org_first_eor_contract_onboarded_at,
         min(created_at) as org_first_eor_contract_created_at
     from {{ ref('int_eor_contracts') }}
     group by 1
@@ -67,7 +56,7 @@ all_tags as (
         left join {{ ref('product_admin_tags') }} as c_tags
             on ec.contract_id = c_tags.contract_id
         left join {{ ref('product_admin_tags') }} as p_tags
-            on ec.employee_profile_id = p_tags.profile_id
+            on ec.worker_profile_id = p_tags.profile_id
         left join {{ ref('product_admin_tags') }} as o_tags
             on ec.organization_id = o_tags.organization_id
     group by 1
@@ -90,20 +79,16 @@ final as (
 
         -- Organization-wide Activity Fields
         org_act.org_first_eor_contract_onboarded_at,
-        coalesce(ec.deel_countersign_ea_at = org_act.org_first_eor_contract_onboarded_at, false) as is_org_first_eor_contract_onboarded,
+        coalesce(ec.eor_signed_ea_at = org_act.org_first_eor_contract_onboarded_at, false) as is_org_first_eor_contract_onboarded,
         org_act.org_first_eor_contract_created_at,
         coalesce(ec.created_at = org_act.org_first_eor_contract_created_at, false) as is_org_first_eor_contract_created,
-        coalesce(min(ec.deel_countersign_ea_at) over (partition by ec.organization_id) > ec.created_at, true) as is_new_eor_organization,
+        coalesce(min(ec.eor_signed_ea_at) over (partition by ec.organization_id) > ec.created_at, true) as is_new_eor_organization,
 
         -- Tags
         all_tags.contract_tags,
         all_tags.profile_tags,
         all_tags.organization_tags,
         all_tags.all_tags,
-
-        -- Mobility Fields
-        mob.has_mobility_revenue,
-        mob.has_mobility_management_fee_revenue,
 
         -- Benefits offer and enrollment fields
         bf.is_healthcare_benefit_offered,
@@ -158,7 +143,7 @@ final as (
         {{ dbt_utils.star(from=ref('int_eors'),
                           except=['eor_id', 'is_internal', 'eor_type', 'has_work_visa','eor_profile_id', 'eor_taxdata_id',
                                   'eor_internal_name', 'eor_name', 'eor_email','eor_legal_name', 'eor_state', 'eor_city',
-                                  'eor_address', 'eor_zip'],
+                                  'eor_address', 'eor_zip', 'team_id'],
                                   relation_alias = 'eors', prefix = 'EOR_') }},
 
         -- Team Fields
@@ -168,10 +153,10 @@ final as (
 
         -- I9 Fields
         {{ dbt_utils.star(from=ref('stg_deel_public__i9_sections_1'),
-                          except=['contract_id'],
+                          except=['contract_id', 'status'],
                                   relation_alias = 'i9_1', prefix = 'I9_SECTIONS_1_') }},
         {{ dbt_utils.star(from=ref('stg_deel_public__i9_sections_2'),
-                          except=['contract_id'],
+                          except=['contract_id', 'status'],
                                   relation_alias = 'i9_2', prefix = 'I9_SECTIONS_2_') }},
         -- Deposit Fields
         depo.deposit_currency,
@@ -193,7 +178,8 @@ final as (
         iff(t.created_at < ec.end_of_probation_period, true, false) as has_termination_requested_during_probation_period,
         convert_timezone(ec.timezone, t.desired_end_date) as requested_termination_timezone,
         {{ dbt_utils.star(from=ref('int_eor_termination_flows'),
-                          except=['eor_contract_id', 'contract_id','desired_end_date', 'end_date','created_at'],
+                          except=['eor_contract_id', 'contract_id','desired_end_date', 'end_date','created_at', 'type',
+                                  'updated_at'],
                           relation_alias = 't', prefix = 'TERMINATION_') }},
 
         -- EOR Tax Reduction Fields
@@ -214,8 +200,7 @@ final as (
 
         -- To consider: Should we add organization-level fields?
 
-        {{ dbt_greatest(['ec.eor_contract_updated_at', 'ec.sow_updated_at']) }} as updated_at,
-        {{ dbt_greatest(['ec.eor_contract_updated_at', 'ec.contract_updated_at', 'ec.sow_updated_at', 'ec.employee_profile_updated_at']
+        {{ dbt_greatest(['ec.updated_at', 'ec.sow_updated_at', 'ec.employee_profile_updated_at']
         ) }} as start_end_date_updated_at --noqa: PRS
 
     from
@@ -238,15 +223,13 @@ final as (
         left join deposits as depo
             on ec.contract_id = depo.contract_id
         left join {{ ref('stg_deel_public__i9_sections_1') }} as i9_1
-            on ec.employee_contract_id = i9_1.contract_id
+            on ec.eor_employee_contract_id = i9_1.contract_id
         left join {{ ref('stg_deel_public__i9_sections_2') }} as i9_2
-            on ec.employee_contract_id = i9_2.contract_id
+            on ec.eor_employee_contract_id = i9_2.contract_id
         left join {{ ref('stg_deel_eor_experience__tax_reduction') }} as tax
             on ec.eor_contract_id = tax.eor_contract_id
         left join {{ ref('int_eor_quote_validation_logs') }} as qvl
             on ec.eor_contract_id = qvl.eor_contract_id
-        left join mobility_flags as mob
-            on ec.contract_id = mob.contract_id
         left join benefits_flags as bf
             on ec.contract_id = bf.contract_id
         left join org_first_eor_contract_activity as org_act

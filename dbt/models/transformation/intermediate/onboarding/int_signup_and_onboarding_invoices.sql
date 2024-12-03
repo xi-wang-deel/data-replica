@@ -50,7 +50,7 @@ eor_invoices as (
         inner join {{ ref('int_eor_contracts') }} as eor_contracts
             on int_contracts.contract_id = eor_contracts.eor_contract_id
         inner join profile
-            on eor_contracts.employee_profile_id = profile.profile_id
+            on eor_contracts.worker_profile_id = profile.profile_id
         inner join int_transactions
             on int_contracts.contract_id = int_transactions.contract_id
     where

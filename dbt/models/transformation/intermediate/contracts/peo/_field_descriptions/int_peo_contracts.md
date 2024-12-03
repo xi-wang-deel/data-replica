@@ -288,6 +288,30 @@ Time of QLE Compliance Doc Submission
 Boolean indicating if QLE Compliance Doc has been submitted for the contract
 {% enddocs %}
 
+{% docs int_peo_contracts__i9_representative_name %}
+Full name of I9 section 2 representative name
+{% enddocs %}
+
+{% docs int_peo_contracts__poc_email %}
+Email of Organization POC
+{% enddocs %}
+
+{% docs int_peo_contracts__poc_first_name %}
+First Name of Organization POC
+{% enddocs %}
+
+{% docs int_peo_contracts__poc_last_name %}
+Last Name of Organization POC
+{% enddocs %}
+
+{% docs int_peo_contracts__poc_phone_number %}
+Phone Number of Organization POC
+{% enddocs %}
+
+{% docs int_peo_contracts__employee_profile_created_at %}
+When the Employee Profile was creaeted
+{% enddocs %}
+
 {% docs int_peo_contracts__job_scope_type %}
 Indicates whether the job scope was made via a Custom Template, a Deel Template, or no template.
 {% enddocs %}

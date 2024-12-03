@@ -72,7 +72,7 @@ view: dim_eor_contracts {
     hidden: yes
     type: number
     description: "Link to contracts table where contract_type = 'employee'. ID of contract between EOR (usually Deel) and employee"
-    sql: ${TABLE}.employee_contract_id ;;
+    sql: ${TABLE}.eor_employee_contract_id ;;
 
   }
 
@@ -80,7 +80,7 @@ view: dim_eor_contracts {
     hidden: yes
     type: string
     description: "Hashed ID for the employee's contract, used on Deel Platform."
-    sql: ${TABLE}.employee_contract_oid ;;
+    sql: ${TABLE}.eor_employee_contract_oid ;;
 
   }
 
@@ -88,7 +88,7 @@ view: dim_eor_contracts {
     type: number
     group_label: "IDs"
     description: "Link to profile table for the profile of the employee"
-    sql: ${TABLE}.employee_profile_id ;;
+    sql: ${TABLE}.worker_profile_id ;;
 
   }
 
@@ -202,7 +202,7 @@ view: dim_eor_contracts {
     type: string
     group_label: "Admin Links"
     description: "Link to the contract on the admin dashboard."
-    sql: ${TABLE}.contract_admin_dash_link ;;
+    sql: ${TABLE}.admin_dash_link ;;
 
   }
 
@@ -210,7 +210,7 @@ view: dim_eor_contracts {
     type: string
     group_label: "Admin Links"
     description: "Link to the employee's contract on the admin dashboard."
-    sql: ${TABLE}.employee_contract_admin_dash_link ;;
+    sql: ${TABLE}.eor_employee_contract_admin_dash_link ;;
 
   }
 
@@ -218,7 +218,7 @@ view: dim_eor_contracts {
     type: string
     group_label: "Organization"
     description: "Name of the organization associated with the contract."
-    sql: ${TABLE}.organization_name ;;
+    sql: ${TABLE}.company_name ;;
 
   }
 
@@ -234,7 +234,7 @@ view: dim_eor_contracts {
     type: string
     group_label: "Contract Core Info"
     description: "Name of the country of employment"
-    sql: ${TABLE}.employment_country_name ;;
+    sql: ${TABLE}.employment_country_full_name ;;
 
   }
 
@@ -242,7 +242,7 @@ view: dim_eor_contracts {
     type: string
     group_label: "Contract Core Info"
     description: "Deel region where the contract is active."
-    sql: ${TABLE}.deel_region ;;
+    sql: ${TABLE}.employment_country_deel_region ;;
 
   }
 
@@ -387,8 +387,8 @@ view: dim_eor_contracts {
     group_label: "Worker Info"
     sql:
       case
-        when ${organization_id} = '3536' then sha2(${TABLE}.employee_legal_name, 224)
-        else ${TABLE}.employee_legal_name
+        when ${organization_id} = '3536' then sha2(${TABLE}.worker_name, 224)
+        else ${TABLE}.worker_name
       end ;;
     description: "Employee full name"
   }
@@ -398,8 +398,8 @@ view: dim_eor_contracts {
     hidden: yes
     sql:
       case
-         when ${organization_id} = '3536' then sha2(${TABLE}.employee_email, 224)
-        else ${TABLE}.employee_email
+         when ${organization_id} = '3536' then sha2(${TABLE}.worker_email, 224)
+        else ${TABLE}.worker_email
       end
      ;;
     description: "Employee email"
@@ -420,7 +420,7 @@ view: dim_eor_contracts {
     type: string
     group_label: "Worker Info"
     description: "Employee nationality"
-    sql: ${TABLE}.employee_nationality ;;
+    sql: ${TABLE}.worker_citizen_country ;;
 
   }
 
@@ -663,7 +663,7 @@ view: dim_eor_contracts {
     hidden: yes
     type: number
     description: "Flag indicating if there is a probation period"
-    sql: ${TABLE}.probation_period ;;
+    sql: ${TABLE}.eor_probation_period ;;
 
   }
 
@@ -1216,7 +1216,7 @@ view: dim_eor_contracts {
     ]
     group_label: "Contract Milestones"
     description: "Timestamp when the EOR contract was last updated"
-    sql: ${TABLE}.eor_contract_updated_at ;;
+    sql: ${TABLE}.updated_at ;;
 
   }
 
@@ -1273,7 +1273,7 @@ view: dim_eor_contracts {
       month
     ]
     group_label: "Contract Milestones"
-    sql: ${TABLE}.actual_start_date ;;
+    sql: ${TABLE}.start_date ;;
 
   }
 
@@ -1568,7 +1568,7 @@ view: dim_eor_contracts {
     ]
     group_label: "Contract Milestones"
     description: "Date when Deel signed the SOW"
-    sql: ${TABLE}.deel_sign_sow_at ;;
+    sql: ${TABLE}.eor_signed_sow_at ;;
 
   }
 
@@ -1583,7 +1583,7 @@ view: dim_eor_contracts {
     ]
     group_label: "Contract Milestones"
     description: "Date when the client signed the SOW"
-    sql: ${TABLE}.client_sign_sow_at ;;
+    sql: ${TABLE}.client_signed_at ;;
 
   }
 
@@ -1598,7 +1598,7 @@ view: dim_eor_contracts {
       year
     ]
     group_label: "Contract Milestones"
-    sql: ${TABLE}.contract_effective_date ;;
+    sql: ${TABLE}.effective_date ;;
     description: "Date when contract becomes effective (start date)"
   }
 
@@ -1613,7 +1613,7 @@ view: dim_eor_contracts {
     ]
     group_label: "Contract Milestones"
     description: "Date when the employee signed the EA"
-    sql: ${TABLE}.employee_sign_ea_at ;;
+    sql: ${TABLE}.worker_signed_at ;;
 
   }
 
@@ -1628,7 +1628,7 @@ view: dim_eor_contracts {
     ]
     group_label: "Contract Milestones"
     description: "Date when Deel countersigned the EA"
-    sql: ${TABLE}.deel_countersign_ea_at ;;
+    sql: ${TABLE}.eor_signed_ea_at ;;
 
   }
 
@@ -1762,7 +1762,7 @@ view: dim_eor_contracts {
       month
     ]
     group_label: "Contract Milestones"
-    sql: ${TABLE}.step_signup_at ;;
+    sql: ${TABLE}.sign_up_date ;;
 
   }
 
@@ -4570,7 +4570,7 @@ view: dim_eor_contracts {
       week,
       month
     ]
-    sql: ${TABLE}.termination_requested_at ;;
+    sql: ${TABLE}.termination_created_at ;;
 
   }
 
@@ -5530,7 +5530,7 @@ view: dim_eor_contracts {
       week,
       month
     ]
-    sql: ${TABLE}."INVITATION_SENT_AT" ;;
+    sql: ${TABLE}.invitation_date ;;
     group_label: "Contract Milestones"
   }
   dimension: was_in_mass_upload {
@@ -5550,7 +5550,7 @@ view: dim_eor_contracts {
       week,
       month
     ]
-    sql: ${TABLE}."STEP_ADDITIONAL_DETAILS_COMPLETED_AT" ;;
+    sql: ${TABLE}.additional_docs_submitted_date ;;
   }
 
   dimension_group: step_bank_details_completed_at {
@@ -5563,7 +5563,7 @@ view: dim_eor_contracts {
       week,
       month
     ]
-    sql: ${TABLE}."STEP_BANK_DETAILS_COMPLETED_AT" ;;
+    sql: ${TABLE}.bank_details_completed_date ;;
   }
 
   dimension_group: step_compliance_docs_completed_at {
@@ -5576,7 +5576,7 @@ view: dim_eor_contracts {
       week,
       month
     ]
-    sql: ${TABLE}."STEP_COMPLIANCE_DOCS_COMPLETED_AT" ;;
+    sql: ${TABLE}.compliance_docs_submitted_date ;;
   }
 
   dimension_group: step_deposit_completed_at {
@@ -5628,7 +5628,7 @@ view: dim_eor_contracts {
       week,
       month
     ]
-    sql: ${TABLE}."STEP_SIGN_UP_COMPLETED_AT" ;;
+    sql: ${TABLE}.sign_up_date ;;
   }
 
   dimension_group: step_signing_bonus_completed_at {

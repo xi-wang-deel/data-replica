@@ -844,8 +844,24 @@ final as (
         iff(contracts.contract_type_main = 'eor' and mobility_rev.eor_has_mobility_management_fee_revenue, true, null)
             as eor_has_mobility_management_fee_revenue,
         cr.total_revenue,
-        cr.first_revenue_date
+        cr.first_revenue_date,
 
+        -- Contract Movements
+        -- These fields are only filled if there is a following contract started after the original
+        -- contract for the same hris_profile_id
+        movements.contract_id_next,
+        movements.contract_type_group_next,
+        movements.contract_type_main_next,
+        movements.avg_monthly_revenue_next,
+        movements.total_revenue_diff,
+        movements.days_to_reactivate,
+        movements.reactivation_is_within_abs90_days,
+        movements.is_activated_before_reactivation,
+        movements.deactivated_at_next,
+        movements.activated_at_next,
+
+        -- Is Contract Payable on the Current Month
+        iff(cpm.contract_id is not null, true, false) as is_contract_payable_current_month
 
     from
         -- Main Table
@@ -957,6 +973,12 @@ final as (
             on contracts.eor_id = eors.eor_id
         left join {{ ref('int_contract_email_invitations') }} as inv
             on contracts.contract_id = inv.contract_id
+        left join {{ ref('int_contract_movements') }} as movements
+            on contracts.contract_id = movements.contract_id
+        left join {{ ref('int_contract_payable_monthly') }} as cpm
+            on
+                contracts.contract_id = cpm.contract_id
+                and date_trunc('month', current_date) = cpm.reporting_month
 
         -- Joins on CTE's
         left join tags

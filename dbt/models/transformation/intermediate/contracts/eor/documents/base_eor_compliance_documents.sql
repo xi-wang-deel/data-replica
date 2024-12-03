@@ -36,7 +36,7 @@ final as (
     select
         {{ dbt_utils.generate_surrogate_key(['ec.eor_contract_id', 'cr.contract_requirement_id']) }} as unique_key,
         ec.eor_contract_id,
-        ec.employee_profile_id,
+        ec.worker_profile_id as employee_profile_id,
         cr.contract_requirement_id,
         cr.title,
         cr.country,
@@ -68,10 +68,10 @@ final as (
         left join contract_requirements as cr
             on
                 (ec.employment_country = cr.country or cr.country is null)
-                and (ec.employment_state = cr.state or cr.state is null)
+                and (ec.employment_state_final = cr.state or cr.state is null)
         left join {{ ref('stg_deel_public__contractor_files') }} as cf
             on
-                ec.employee_profile_id = cf.profile_id
+                ec.worker_profile_id = cf.profile_id
                 and cr.contract_requirement_id = cf.requirement_id
         left join {{ ref('stg_deel_public__contract_files') }} as ctf
             on
@@ -80,7 +80,7 @@ final as (
         left join {{ ref('stg_deel_public__employee_document_data') }} as edd
             on
                 cr.contract_requirement_id = edd.contract_requirement_id
-                and ec.employee_profile_id = edd.profile_id
+                and ec.worker_profile_id = edd.profile_id
 )
 
 select *

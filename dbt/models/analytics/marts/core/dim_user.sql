@@ -46,18 +46,18 @@ amplitude_users as (
 eor_contracts_by_user as (
     select
         dp.user_id,
-        sum(case when ec.deel_countersign_ea_at is not null and fc.status not in ('in_progress', 'processing_payment') then 1 else 0 end)
+        sum(case when ec.eor_signed_ea_at is not null and fc.status not in ('in_progress', 'processing_payment') then 1 else 0 end)
             as count_completed_eor_contracts,
         sum(case when fc.status in ('in_progress', 'processing_payment') and fc.actual_end_date is null then 1 else 0 end)
             as count_in_progress_eor_contracts
     from
         {{ ref('stg_deel_public__profile') }} as dp
         left join {{ ref('int_eor_contracts') }} as ec
-            on dp.profile_id = ec.employee_profile_id
+            on dp.profile_id = ec.worker_profile_id
         left join {{ ref('int_contracts') }} as fc
             on ec.contract_id = fc.contract_id
         left join {{ ref('int_contracts') }} as fce
-            on ec.employee_contract_id = fce.contract_id
+            on ec.eor_employee_contract_id = fce.contract_id
     where
         true
         and fc.contract_id is not null

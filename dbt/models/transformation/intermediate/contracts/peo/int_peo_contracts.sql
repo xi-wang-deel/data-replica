@@ -3,7 +3,7 @@
 {{
   config(
     materialized = 'table',
-    unique_key = 'deel_contract_id',
+    unique_key = 'contract_id',
     schema = 'contracts',
     tags = ['hourly'],
   )
@@ -25,60 +25,28 @@ peo_clients as (
 
 ),
 
+first_payroll as (
+
+    select
+        e.contract_oid,
+        min(coalesce(pc.first_payroll_mark_paid_at, pc.first_payroll_mark_completed_at)) as first_payroll_issued_at
+    from {{ ref('stg_deel_employment__employment_payroll_events') }} as epe
+        inner join {{ ref('stg_deel_employment__employments') }} as e
+            on epe.employment_id = e.employment_id
+        inner join {{ ref('int_payroll_calendar_steps_mapped') }} as pc
+            on epe.payroll_event_id = pc.payroll_event_id
+    where pc.expected_pay_date <= current_date
+    group by 1
+
+),
+
 base_contracts as (
     select
         peo_contracts.id as peo_contract_id,
-        peo_contracts.deel_contract_id,
         peo_contracts.deel_address_id,
-        peo_contracts.deel_contract_oid,
 
         -- Fields taken directly from int_contracts
-        contract.created_at,
-        contract.updated_at,
-        contract.start_date,
-        contract.activated_at,
-        contract.deactivated_at,
-        contract.is_active_now as is_active, -- Double-check; Many cases aren't aligning
-        contract.worker_first_name as first_name,
-        contract.worker_last_name as last_name,
-        contract.invited_worker_email,
-        contract.country,
-        contract.state,
-        contract.legal_company_name_clean,
-        contract.worker_profile_id as peo_employee_profile_id,
-        contract.admin_dash_link,
-        contract.status as admin_contract_status,
-        contract.job_title_name as job_title,
-        contract.organization_id,
-        contract.client_legal_entity_id,
-        contract.worker_email as employee_email,
-        contract.client_signed_at,
-        contract.worker_signed_at,
-        contract.expected_end_date,
-        contract.actual_end_date,
-        contract.end_date,
-        contract.msa_client_signed_at,
-        contract.sign_up_date,
-        contract.bank_details_completed_date,
-        contract.additional_docs_submitted_date,
-        contract.compliance_docs_submitted_date,
-        contract.invitation_date,
-        contract.compensation_rate,
-        contract.compensation_scale,
-        contract.compensation_currency,
-        contract.compensation_rate_usd,
-        contract.annualized_compensation_estimated,
-        contract.annualized_compensation_estimated_usd,
-        contract.is_hourly_compensation,
-        contract.compensation_effective_date,
-        contract.first_payment_at,
-        contract.last_payment_at,
-
-        contract.state as state_code, -- Redundant. Deprecate? Also, make sure this aligns with HRIS
-        contract.termination_end_date,
-        contract.is_termination_executed,
-        contract.termination_reason,
-        contract.termination_description,
+        {{ dbt_utils.star(from=ref('int_contracts'), relation_alias = 'contract') }},
 
         -- Main PEO-Specific Contract Data
         peo_contracts.prism_client_id,
@@ -126,12 +94,15 @@ base_contracts as (
         peo_contracts.prism_client_id is not null as is_prism_client_profile_created,
 
         peo_clients.id as peo_client_id,
-        peo_clients.client_name, -- Consider re-naming; client_name is the client POC in int_contracts, but the company name in int_peo_contracts
+        coalesce(peo_clients.client_name, contract.company_name) as peo_company_name,
         peo_clients.activated_at as client_activated_at,
         peo_clients.deactivated_at as client_deactivated_at,
         peo_clients.is_active as is_client_active,
 
-        le.created_at as client_legal_entity_created_at
+        le.created_at as client_legal_entity_created_at,
+
+        -- TO-DO: Remove coalesce once PEO Payroll logic is fixed (@Joao)
+        coalesce(contract.first_payment_at, fp.first_payroll_issued_at) as peo_first_payment_at
 
 
     from
@@ -144,6 +115,8 @@ base_contracts as (
             on contract.client_legal_entity_id = peo_clients.deel_entity_id
         left join {{ ref('stg_deel_public__legal_entities') }} as le
             on peo_clients.deel_entity_id = le.legal_entity_id
+        left join first_payroll as fp
+            on peo_contracts.deel_contract_oid = fp.contract_oid
 ),
 
 peo_employees as (
@@ -190,7 +163,7 @@ i9_section2 as (
 
 compliance_documents as (
     select
-        base_contracts.deel_contract_id,
+        base_contracts.contract_id,
         contract_requirements.contract_requirement_id,
         contract_requirements.title,
         contract_requirement_product_types.required_type,
@@ -213,13 +186,13 @@ compliance_documents as (
         left join {{ ref('stg_deel_peo__peo_file_submissions') }} as submissions
             on
                 contract_requirements.contract_requirement_id = submissions.contract_requirement_id
-                and base_contracts.deel_contract_id = submissions.deel_contract_id
+                and base_contracts.contract_id = submissions.deel_contract_id
     where contract_requirements.title not in ('I-9')
 ),
 
 compliance_documents_agg as (
     select
-        deel_contract_id,
+        contract_id,
         count(case when contract_requirement_id is not null then 1 end) as count_mandatory_compliance_documents,
         count(case when peo_file_submission_id is not null then 1 end) as count_submitted_mandatory_compliance_documents,
         count(case when contract_requirement_id is not null and is_required_in_30_days = true then 1 end)
@@ -269,7 +242,7 @@ compliance_documents_agg as (
 
 peo_documents as (
     select
-        base_contracts.deel_contract_id,
+        base_contracts.contract_id,
         count(case when peo_agreements.peo_agreement_type = 'EMPLOYEE_COMMUNICATION_CONSENT' then 1 end)
             as count_employee_communication_consent_completed,
         count_employee_communication_consent_completed > 0 as has_employee_communication_consent_completed,
@@ -278,7 +251,7 @@ peo_documents as (
 
     from base_contracts
         left join peo_employees
-            on base_contracts.peo_employee_profile_id = peo_employees.deel_employee_profile_id
+            on base_contracts.worker_profile_id = peo_employees.deel_employee_profile_id
         left join {{ ref('stg_deel_peo__peo_agreements') }} as peo_agreements
             on peo_employees.id = peo_agreements.employee_profile_id
     group by 1
@@ -370,21 +343,6 @@ sf_opportunities as (
     qualify row_number() over (partition by a.organization_id order by o.opportunity_close_date) = 1
 ),
 
-first_payroll as (
-
-    select
-        e.contract_oid,
-        min(coalesce(pc.first_payroll_mark_paid_at, pc.first_payroll_mark_completed_at)) as first_payroll_issued_at
-    from {{ ref('stg_deel_employment__employment_payroll_events') }} as epe
-        inner join {{ ref('stg_deel_employment__employments') }} as e
-            on epe.employment_id = e.employment_id
-        inner join {{ ref('int_payroll_calendar_steps_mapped') }} as pc
-            on epe.payroll_event_id = pc.payroll_event_id
-    where pc.expected_pay_date <= current_date
-    group by 1
-
-),
-
 qle_docs as (
 
     select
@@ -400,57 +358,12 @@ qle_docs as (
 final as (
     select
 
-    -- IDs
-        base_contracts.peo_contract_id,
-        base_contracts.deel_contract_id,
-        base_contracts.deel_address_id,
-        base_contracts.deel_contract_oid,
-        base_contracts.prism_client_id,
-        base_contracts.prism_employee_id,
-        base_contracts.peo_employee_profile_id,
-        base_contracts.organization_id,
-        base_contracts.peo_client_id,
-        base_contracts.client_legal_entity_id as peo_client_legal_entity_id,
+        base_contracts.*,
 
-        -- Strings
-        base_contracts.i9_alien_registration_number,
-        base_contracts.i94_admission_number,
-        base_contracts.i9_foreign_passport_number,
-        base_contracts.i9_passport_issuing_country,
-        base_contracts.citizen_status,
-        base_contracts.fed_file_status,
-        base_contracts.employee_status_code,
-        base_contracts.employee_type_code,
-        base_contracts.benefits_group,
         case
             when base_contracts.compensation_scale = 'annual' then 'Y'
             when base_contracts.compensation_scale = 'hourly' then 'H'
-        end as compensation_scale,
-        base_contracts.compensation_currency,
-        base_contracts.pay_method,
-        base_contracts.work_state_file_status,
-        base_contracts.home_state_file_status,
-        base_contracts.prism_contract_status,
-        base_contracts.prism_contract_admin_status,
-        base_contracts.job_code,
-        base_contracts.gender,
-        base_contracts.marital_status,
-        base_contracts.work_location_code,
-        base_contracts.state_code,
-        base_contracts.zip_code,
-        base_contracts.address,
-        base_contracts.city,
-        base_contracts.ssn,
-        base_contracts.first_name,
-        base_contracts.last_name,
-        base_contracts.pay_group,
-        base_contracts.country,
-        base_contracts.state,
-        base_contracts.admin_dash_link,
-        base_contracts.admin_contract_status,
-        base_contracts.job_title,
-        base_contracts.employee_email,
-        base_contracts.client_name,
+        end as compensation_scale_y_or_h,
 
         peo_employees.employee_emergency_contact_phone,
         peo_employees.employee_emergency_contact_name,
@@ -477,8 +390,6 @@ final as (
         compliance_documents_agg.missing_compliance_documents_titles,
         compliance_documents_agg.missing_compliance_documents_titles_required_before_start,
 
-        base_contracts.legal_company_name_clean,
-
         vitally_accounts.poc_profile_id,
         vitally_accounts.poc_email,
         vitally_accounts.poc_first_name,
@@ -487,15 +398,7 @@ final as (
 
         pfua.previous_address,
 
-        base_contracts.invited_worker_email as invited_email,
-
         qle_docs.status as qle_compliance_doc_status,
-
-        -- Numerics
-        base_contracts.compensation_rate,
-        base_contracts.compensation_rate_usd,
-        base_contracts.annualized_compensation_estimated,
-        base_contracts.annualized_compensation_estimated_usd,
 
         -- Only apply datediff (excluding weekends) if resulting value >= 4 days
         iff(
@@ -505,15 +408,8 @@ final as (
         ) as days_missed_past_72_sla,
 
         -- Booleans
-        base_contracts.is_hourly_compensation,
-        base_contracts.is_employee_profile_created,
-        base_contracts.is_prism_employee_profile_created,
-        base_contracts.is_prism_client_profile_created,
-        base_contracts.is_active,
-        base_contracts.is_client_active,
         peo_employees.has_accepted_electronic_consent_fill,
         peo_employees.is_waiting_for_ssn,
-        base_contracts.is_termination_executed,
 
         base_contracts.invited_worker_email is not null as is_employee_invited_to_deel,
         iff(onboarding_steps.additional_details_status = 'done', true, false) as has_additional_details_submitted,
@@ -536,28 +432,6 @@ final as (
 
         qle_docs.deel_contract_id is not null as is_qle_compliance_doc_submitted,
 
-        base_contracts.termination_reason,
-        base_contracts.termination_description,
-
-        -- Dates
-        base_contracts.birth_date,
-        base_contracts.start_date,
-        base_contracts.orig_hire_date,
-        base_contracts.last_hire_date,
-        base_contracts.i9_alien_registration_expiration_date,
-        base_contracts.prism_active_date,
-        base_contracts.termination_end_date,
-        base_contracts.compensation_effective_date,
-
-        -- Timestamps
-        base_contracts.created_at,
-        base_contracts.updated_at,
-        base_contracts.employee_profile_created_at,
-        base_contracts.activated_at,
-        base_contracts.deactivated_at,
-        base_contracts.client_activated_at,
-        base_contracts.client_deactivated_at,
-        base_contracts.client_legal_entity_created_at,
         i9sec1.i9_section_1_approved_at,
         i9sec1.i9_section_1_rejected_at,
         pfua.address_updated_at,
@@ -582,27 +456,10 @@ final as (
 
         sfo.opportunity_close_date as client_salesforce_opportunity_close_date,
 
-        base_contracts.msa_client_signed_at as peo_csa_signed_at,
-
-        base_contracts.sign_up_date as step_sign_up_completed_at,
-        base_contracts.bank_details_completed_date as step_bank_details_completed_at,
-        base_contracts.additional_docs_submitted_date as step_additional_details_completed_at,
-        base_contracts.compliance_docs_submitted_date as step_compliance_documents_completed_at,
-        base_contracts.invitation_date as invitation_email_sent_at,
-        base_contracts.client_signed_at,
-        base_contracts.worker_signed_at,
-        base_contracts.expected_end_date,
-        base_contracts.actual_end_date,
-        base_contracts.end_date,
-
         le.services_selected_timestamp,
         le.ghq_started_timestamp,
         le.ghq_submitted_timestamp,
         le.ru_started_timestamp,
-        le.ru_submitted_timestamp,
-        -- TO-DO: Remove coalesce once PEO Payroll logic is fixed (@Joao)
-        coalesce(base_contracts.first_payment_at, fp.first_payroll_issued_at) as first_payment_at,
-        base_contracts.last_payment_at,
 
         qle_docs.created_at as qle_compliance_doc_submitted_at,
 
@@ -615,41 +472,40 @@ final as (
     from
         base_contracts
         left join peo_employees
-            on base_contracts.peo_employee_profile_id = peo_employees.deel_employee_profile_id
+            on base_contracts.worker_profile_id = peo_employees.deel_employee_profile_id
         left join i9_section1 as i9sec1
-            on base_contracts.deel_contract_id = i9sec1.contract_id
+            on base_contracts.contract_id = i9sec1.contract_id
         left join i9_section2 as i9sec2
-            on base_contracts.deel_contract_id = i9sec2.contract_id
+            on base_contracts.contract_id = i9sec2.contract_id
         left join compliance_documents_agg
-            on base_contracts.deel_contract_id = compliance_documents_agg.deel_contract_id
+            on base_contracts.contract_id = compliance_documents_agg.contract_id
         left join qle_docs
-            on base_contracts.deel_contract_id = qle_docs.deel_contract_id
+            on base_contracts.contract_id = qle_docs.deel_contract_id
         left join peo_documents
-            on base_contracts.deel_contract_id = peo_documents.deel_contract_id
+            on base_contracts.contract_id = peo_documents.contract_id
         left join {{ ref('base_organization') }} as organization
             on base_contracts.organization_id = organization.organization_id
         left join vitally_accounts
             on organization.organization_id = vitally_accounts.organization_id
         left join {{ ref('int_contract_onboarding_steps') }} as onboarding_steps
-            on base_contracts.deel_contract_id = onboarding_steps.contract_id
+            on base_contracts.contract_id = onboarding_steps.contract_id
         left join {{ ref('stg_deel_public__i9_representative_invitations') }} as i9ri
-            on base_contracts.deel_contract_id = i9ri.contract_id
+            on base_contracts.contract_id = i9ri.contract_id
         left join peo_fields_updated_at as pfua
-            on base_contracts.deel_contract_id = pfua.deel_contract_id
+            on base_contracts.contract_id = pfua.deel_contract_id
         left join org_first_peo_contract_activity as first_act
             on base_contracts.organization_id = first_act.organization_id
         left join status_timestamps as st
-            on base_contracts.deel_contract_id = st.contract_id
+            on base_contracts.contract_id = st.contract_id
         left join sf_opportunities as sfo
             on base_contracts.organization_id = sfo.organization_id
         left join {{ ref('int_legal_entity') }} as le
             on base_contracts.client_legal_entity_id = le.legal_entity_id
-        left join first_payroll as fp
-            on base_contracts.deel_contract_oid = fp.contract_oid
         left join {{ ref('stg_deel_peo__peo_scope_of_works') }} as sow
             on base_contracts.peo_contract_id = sow.peo_contract_id
         left join {{ ref('stg_deel_public__scopes') }} as scopes
             on sow.scope_id = scopes.scope_of_work_id
+
 )
 
 select *

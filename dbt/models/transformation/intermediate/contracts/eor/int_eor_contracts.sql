@@ -354,82 +354,38 @@ cost_calculator_usage as (
 
 ),
 
+mobility_flags as (
+
+    select
+        contract_id,
+        boolor_agg(mobility_revenue_usd > '0') as has_mobility_revenue,
+        boolor_agg(mobility_management_fee_usd > '0') as has_mobility_management_fee_revenue
+    from {{ ref('int_eor_revenues') }}
+    group by 1
+
+),
+
 -- For this CTE, order columns by source or business area.
 final as (
     select
 
+        ec.eor_contract_id,
+
         -- Fields taken directly from int_contracts
-        c.contract_id,
-        c.contract_oid,
-        c.eor_employee_contract_id as employee_contract_id,
-        c.eor_employee_contract_oid as employee_contract_oid,
-        c.worker_profile_id as employee_profile_id,
-        c.hris_profile_id,
-        c.hris_profile_oid,
-        c.eor_id,
-        c.organization_id,
-        c.team_id,
-        c.client_legal_entity_id,
-        c.admin_dash_link as contract_admin_dash_link,
-        c.eor_employee_contract_admin_dash_link as employee_contract_admin_dash_link,
-        c.company_name as organization_name,
-        c.employment_country,
-        c.employment_country_full_name as employment_country_name,
-        c.employment_country_deel_region as deel_region, -- To-Do: Consider renaming this to specify employment country
-        c.status,
-        c.job_title, -- Consider using c.job_title_clean
-        c.worker_name as employee_legal_name,
-        c.worker_email as employee_email,
-        c.compensation_currency as currency,
-        c.worker_citizen_country as employee_nationality,
-        c.has_work_visa,
-        c.compensation_rate as salary,
-        c.is_hourly_compensation as is_hourly,
-        c.timezone,
-        c.eor_probation_period as probation_period,
-        c.effective_date as contract_effective_date,
-        c.created_at,
-        c.updated_at as contract_updated_at,
-        c.updated_at as eor_contract_updated_at, -- Do we still need both these fields?
-        c.expected_end_date,
-        c.actual_end_date,
-        c.end_date,
-        c.start_date as actual_start_date,
-        c.eor_signed_sow_at as deel_sign_sow_at,
-        c.client_signed_at as client_sign_sow_at,
-        c.worker_signed_at as employee_sign_ea_at,
-        c.eor_signed_ea_at as deel_countersign_ea_at,
-        c.invitation_date as invitation_sent_at,
-        c.msa_effective_date,
-        c.msa_deel_signed_at,
-        c.msa_client_signed_at,
-        c.sign_up_date as step_signup_at,
-        c.sign_up_date as step_sign_up_completed_at,
-        c.additional_docs_submitted_date as step_additional_details_completed_at,
-        c.bank_details_completed_date as step_bank_details_completed_at,
-        c.compliance_docs_submitted_date as step_compliance_docs_completed_at,
-        c.termination_created_at as termination_requested_at,
-        c.has_termination_details,
-        c.is_active_now,
+        {{ dbt_utils.star(from=ref('int_contracts'), except=['eor_contract_id', 'current_tags'], relation_alias = 'c') }},
+
+        -- Fields derived from int_contracts fields
+        to_char(c.start_date, 'DD-MM-YYYY') as actual_start_date_dd_mm_yyyy,
+        coalesce(c.start_date, c.effective_date) as benefit_effective_date,
+        c.worker_signed_at is not null as is_onboarding_solved,
+        c.worker_citizen_country != c.employment_country as is_employment_country_different_from_nationality,
+        c.eor_probation_period is not null as has_probation_period,
         array_cat(
             coalesce(c.current_tags, []),
             coalesce(empc.current_tags, [])
         ) as current_tags,
-        c.has_background_check,
-        c.was_in_mass_upload,
-        c.termination_end_date,
-        c.is_termination_executed,
-        c.is_created_through_contract_transition_flow,
 
-        -- Fields derived from int_contracts fields
-        to_char(actual_start_date, 'DD-MM-YYYY') as actual_start_date_dd_mm_yyyy,
-        coalesce(actual_start_date, c.effective_date) as benefit_effective_date,
-        c.worker_signed_at is not null as is_onboarding_solved,
-        c.worker_citizen_country != c.employment_country as is_employment_country_different_from_nationality,
-        c.eor_probation_period is not null as has_probation_period,
-
-        -- Primary & Secondary IDs
-        ec.eor_contract_id,
+        -- Secondary IDs
         es.eor_sow_id as active_eor_sow_id,
         ti.template_id as ea_template_id,
 
@@ -446,6 +402,7 @@ final as (
 
         -- Creation/Modification Timestamps
         coalesce(ec.quote_requested_at, c.created_at) as quote_requested_at_final,
+        quote_requested_at_final as quote_requested_at,
         ec.resubmitted_at,
 
         -- Organization Data
@@ -458,7 +415,6 @@ final as (
             when c.employment_country = eors.country and eors.is_deel = 'true' then 1
             else 0
         end as is_deel_covered_country, -- Maybe rename this to specify employment country
-        c.employment_state_final,
         case
             when c.employment_state_final = 'ON' then 'Ontario'
             when c.employment_state_final = 'QC' then 'Quebec'
@@ -499,9 +455,8 @@ final as (
             es.late_start_date
         ) as late_start_date,
 
-        dateadd(day, es.probation_period, actual_start_date) as end_of_probation_period,
+        dateadd(day, es.probation_period, c.start_date) as end_of_probation_period,
         es.end_date as sow_end_date,
-        epd.eor_expected_pay_date,
         es.end_date is not null as is_definite_contract,
         ec.exclusivity_end,
         ec.seniority_date,
@@ -514,10 +469,6 @@ final as (
             and c.eor_signed_ea_at is not null,
             true, false
         ) as is_fully_countersigned,
-        case
-            when datediff('day', c.created_at, current_date()) > 30 then ' 30 days +'
-            else to_char(c.created_at, 'yyyy-mm-dd')
-        end as created_date_category,
         empc.eor_employee_additional_information_reviewed_at as additional_information_reviewed_at,
         datediff(hours, c.client_signed_at, c.eor_signed_ea_at) as time_to_onboard_employee_hours,
         datediff(days, c.client_signed_at, c.eor_signed_ea_at) as time_to_onboard_employee_days,
@@ -615,12 +566,6 @@ final as (
         end as amended_start_timezone,
 
         -- Employment Terms
-        c.compensation_currency,
-        c.compensation_scale,
-        c.compensation_rate,
-        c.annualized_compensation_estimated,
-        c.annualized_compensation_estimated_usd,
-        c.is_hourly_compensation,
         replace(replace(to_decimal(round(iff(
             c.is_hourly_compensation,
             es.salary,
@@ -628,12 +573,10 @@ final as (
         ), 2), 38, 2)::text,
         '.', ''), ',', '')
             as compensation_rate_number_2dp,
-        c.compensation_rate_usd,
         convert_timezone(
             c.timezone,
             coalesce(c.compensation_effective_date, sow_effective_date)
         ) as compensation_rate_effective_timezone,
-        greatest_ignore_nulls(actual_start_date, compensation_rate_effective_timezone) as compensation_effective_date,
 
         -- MSA Data
         msa.msa_template_name,
@@ -669,16 +612,13 @@ final as (
         iff(ted.status = 'COMPLETED', c.termination_end_date::timestamp_ntz, null) as termination_completed_end_date,
         iff(
             ted.status = 'COMPLETED',
-            c.termination_end_date::timestamp_ntz - interval '6 months' + interval '1 day' < actual_start_date::timestamp_ntz,
+            c.termination_end_date::timestamp_ntz - interval '6 months' + interval '1 day' < c.start_date::timestamp_ntz,
             null
         )
             as is_tenure_shorter_than_6_months,
 
         -- Final Payments
         iff(efp.eor_contract_id is null, false, true) as is_final_invoice_paid, --Note: This column has not been used. Consider deprecating
-
-        -- Mobility Management Fee
-        sub.contract_oid is not null as has_mobility_management_fee_subscription,
 
         -- Proof of Work
         coalesce(
@@ -774,30 +714,26 @@ final as (
         rr.first_redline_requested_at,
         rr.redline_request_count,
 
-        -- Hiring Objectives Fields
-        ho.hiring_objective,
-        ho.hiring_objective_details,
-
         -- Update Timestamps
         es.updated_at as sow_updated_at,
         emp.updated_at as employee_profile_updated_at,
 
         -- I9 Fields
-        iff(actual_start_date::date >= '2023-08-01'::date, true, false) as is_new_i9_process,
+        iff(c.start_date::date >= '2023-08-01'::date, true, false) as is_new_i9_process,
         case
             when ec.employment_country = 'US' and is_new_i9_process = 'no' and i9_2.status != 'approved' or i9_2.status is null
                 then '2023-08-31'::date
             when ec.employment_country = 'US' and is_new_i9_process = 'yes' and i9_2.status != 'approved' or i9_2.status is null
-                then dateadd('day', 3, actual_start_date::date)
+                then dateadd('day', 3, c.start_date::date)
         end as i9_deadline,
         iff(ec.employment_country = 'US', datediff('hour', current_timestamp(), i9_deadline) / 24, null) as i9_days_left_before_deadline,
         iff(i9_2.status = 'approved', true, false) as is_i9_section_2_approved,
 
         -- Benefit Fields
-        deel_sign_sow_at is not null
-        and client_sign_sow_at is not null
-        and employee_sign_ea_at is not null
-        and deel_countersign_ea_at is not null
+        c.eor_signed_sow_at is not null
+        and c.client_signed_at is not null
+        and c.worker_signed_at is not null
+        and c.eor_signed_ea_at is not null
         and c.status in ('in_progress', 'processing_payment', 'completed', 'cancelled', 'user_cancelled') as is_insurer_full_file,
 
         -- EOR Country Fields
@@ -831,7 +767,11 @@ final as (
         ccu.first_offboarding_calculator_usage_at,
         -- Null if contract has no termination
         coalesce(ccu.first_offboarding_calculator_usage_at, '2100-01-01')
-        < c.termination_created_at as is_offboarding_calculator_used_before_termination
+        < c.termination_created_at as is_offboarding_calculator_used_before_termination,
+
+        -- Mobility Flags
+        mob.has_mobility_revenue,
+        mob.has_mobility_management_fee_revenue
 
     from
         -- Primary Joins
@@ -874,8 +814,6 @@ final as (
             on ec.eor_contract_id = efp.eor_contract_id
         left join severance_accruals as sa
             on ec.eor_contract_id = sa.eor_contract_id
-        left join {{ ref('int_eor_expected_pay_dates') }} as epd
-            on ec.eor_id = epd.eor_id
         left join termination_end_date as ted
             on ec.eor_contract_id = ted.eor_contract_id
         left join {{ ref('int_contract_onboarding_steps') }} as onb
@@ -930,280 +868,10 @@ final as (
             on ec.eor_contract_id = dupes.eor_contract_id
         left join {{ ref('stg_deel_eor_experience__template_instances') }} as ti
             on ec.ea_template_instance_id = ti.template_instance_id
+        left join mobility_flags as mob
+            on ec.contract_id = mob.contract_id
 
 )
 
--- Order columns by type
-
-select
-
-    -- IDs
-    eor_contract_id,
-    active_eor_sow_id,
-    contract_id,
-    contract_oid,
-    employee_contract_id,
-    employee_contract_oid,
-    employee_profile_id,
-    hris_profile_id,
-    hris_profile_oid,
-    eor_id,
-    organization_id,
-    team_id,
-    client_legal_entity_id,
-    country_data_version_id,
-    refund_client_method_id,
-    employee_personal_id,
-    duplicate_original_eor_contract_id,
-    ea_template_id,
-
-    -- Strings
-    status,
-    compensation_currency,
-    compensation_rate_number_2dp,
-    compensation_scale,
-    timezone,
-    eor_type,
-    eor_type_order,
-    contract_admin_dash_link,
-    employee_contract_admin_dash_link,
-    organization_name,
-    eor_early_invoice_currency,
-    employment_country,
-    employment_country_name,
-    deel_region,
-    employment_state_final as employment_state,
-    employment_state_name,
-    quote_rejection_reason,
-    first_rejection_type,
-    first_rejection_reason,
-    first_rejection_message,
-    created_date_category,
-    quote,
-    ea_request_changes_reason,
-    ending_type,
-    ending_info_reason,
-    ending_approval_status,
-    cancellation_reason,
-    cancellation_message,
-    origin,
-    sow_status,
-    sow_amendment_type,
-    scope,
-    job_title,
-    employee_legal_name,
-    employee_email,
-    employee_address,
-    employee_nationality,
-    employment_type,
-    employee_qualification,
-    time_off_type,
-    variable,
-    organization_type,
-    holidays_type,
-    probation_period_type,
-    compensation_rate_effective_timezone,
-    msa_template_name,
-    step_additional_details,
-    step_bank_details,
-    step_compliance_docs,
-    step_deposit,
-    step_sexual_harassment_training,
-    step_sign_contract,
-    step_sign_up,
-    step_signing_bonus,
-    step_verify_your_identity,
-    step_additional_details_completed_at,
-    step_bank_details_completed_at,
-    step_compliance_docs_completed_at,
-    step_deposit_completed_at,
-    step_sexual_harassment_training_completed_at,
-    step_sign_contract_completed_at,
-    step_sign_up_completed_at,
-    step_signing_bonus_completed_at,
-    step_verify_your_identity_completed_at,
-    proof_of_work_status,
-    severance_accrual_status,
-    hiring_objective,
-    hiring_objective_details,
-    allowance_descriptions,
-    current_tags,
-    eor_name,
-    work_arrangement,
-    work_arrangement_description,
-
-    -- Numerics
-    first_month_employer_cost,
-    first_month_salary,
-    signing_bonus,
-    signing_bonus_usd,
-    deposit_months,
-    number_of_dependents_on_plan,
-    employer_cost,
-    compensation_rate,
-    compensation_rate_usd,
-    annualized_compensation_estimated,
-    annualized_compensation_estimated_usd,
-    annual_variable_compensation,
-    probation_period,
-    management_fee,
-    management_fee_usd,
-    health_benefit,
-    count_deposits,
-    total_deposit_paid,
-    total_deposit_paid_usd,
-    eor_management_commission,
-    pay_day,
-    severance_accrual_amount_paid,
-    severance_accrual_total_amount,
-    severance_accrual_paid_months,
-    severance_accrual_total_months,
-    total_requirements,
-    total_non_optional_requirements,
-    total_uploaded_files,
-    total_non_optional_uploaded_files,
-    total_missing_files,
-    total_non_optional_missing_files,
-    total_acrrual_deposit_paid,
-    total_acrrual_deposit_paid_usd,
-    total_active_payslips,
-    total_active_payslips_pending_approval,
-    total_active_payslips_approved,
-    redline_request_count,
-    ammendments_count,
-    i9_days_left_before_deadline,
-    time_to_quote_responded_minutes,
-    time_to_onboard_employee_hours,
-    time_to_onboard_employee_days,
-    time_quote_responded_to_client_signs_msa_hours,
-    time_client_signs_msa_to_deposit_paid_minutes,
-    time_employee_signs_ea_to_client_signs_ea_minutes,
-    time_quote_requested_to_ea_sign_by_both_parties_hours,
-    time_quote_requested_to_ea_sign_by_both_parties_days,
-    time_from_quote_request_to_quote_send_to_client_hours,
-    time_quote_requested_to_deposit_created_hours,
-    time_deposit_paid_to_ea_sign_by_both_parties_hours,
-    total_monthly_allowance,
-    total_non_recurring_allowance,
-
-    -- Booleans
-    is_internal,
-    supports_automatic_quote_generation,
-    is_definite_contract,
-    is_fully_countersigned,
-    has_signing_bonus,
-    has_work_visa,
-    is_ea_review_enabled,
-    is_fx_contract,
-    is_auto_quote_validation_passed,
-    is_registered_by_icp,
-    was_migrated_to_gp,
-    is_payroll_eligible,
-    is_employee_onboarding_delayed,
-    sow_is_initial,
-    has_variable_compensation,
-    has_probation_period,
-    msa_has_attachment,
-    is_offboarding_fee_required,
-    is_fx_currency_allowed,
-    is_ea_wet_ink_signature_required,
-    has_adjs_to_approve,
-    has_fixed_adjustment_from_quote_flow,
-    is_tenure_shorter_than_6_months,
-    is_final_invoice_paid,
-    has_mobility_management_fee_subscription,
-    is_deel_covered_country,
-    is_active_payroll,
-    is_active_payslip,
-    invoice_updated_after_15th,
-    invoice_updated_after_25th,
-    is_ex_onhold,
-    has_redline_request,
-    is_early_invoice_enabled,
-    is_hourly_compensation,
-    is_consultant_contract,
-    is_insurer_full_file,
-    is_employment_country_different_from_nationality,
-    has_up_to_date_bank_info,
-    has_nonoptional_missing_contract_requirements,
-    is_i9_section_2_approved,
-    is_onboarding_solved,
-    was_job_title_or_scope_edited_by_deel_employee,
-    is_early_invoice_in_contract_currency,
-    is_job_scope_and_title_from_template,
-    is_probable_fake_quote,
-    is_quote_from_draft,
-    has_termination_details,
-    is_active_now,
-    has_background_check,
-    was_in_mass_upload,
-    is_termination_executed,
-    is_duplicate,
-    is_or_has_duplicates,
-    is_offboarding_calculator_used_before_termination,
-
-    -- Dates
-    contract_effective_date,
-    compensation_effective_date,
-    created_at,
-    eor_contract_updated_at,
-    contract_updated_at,
-    sow_updated_at,
-    employee_profile_updated_at,
-    quote_requested_at_final as quote_requested_at,
-    raw_start_date,
-    late_start_date,
-    actual_start_date,
-    end_of_probation_period,
-    sow_end_date,
-    expected_end_date,
-    actual_end_date,
-    end_date,
-    eor_expected_pay_date,
-    exclusivity_end,
-    ending_approved_at,
-    end_date_confirmed_at,
-    ending_documents_confirmed_at,
-    ending_final_payment_confirmed_at,
-    sow_effective_date,
-    msa_effective_date,
-    proof_of_work_expiration_date,
-    i9_deadline,
-    seniority_date,
-    termination_end_date,
-
-    -- Timestamps
-    invitation_sent_at,
-    first_rejection_at,
-    quote_responded_at,
-    quote_sent_to_client_at,
-    deel_sign_sow_at,
-    client_sign_sow_at,
-    employee_sign_ea_at,
-    deel_countersign_ea_at,
-    additional_information_reviewed_at,
-    ea_client_reviewed_at,
-    registered_by_icp_at,
-    sent_to_client_at,
-    sent_to_employee_at,
-    msa_deel_signed_at,
-    msa_client_signed_at,
-    step_signup_at,
-    eor_early_invoice_enabled_at,
-    first_deposit_created_at,
-    first_deposit_due_at,
-    first_deposit_paid_at,
-    termination_requested_at,
-    bank_info_updated_at,
-    last_onhold_note_created_at,
-    last_profile_note_created_at,
-    first_redline_requested_at,
-    migrated_to_gp_at,
-    amended_start_timezone,
-    resubmitted_at,
-    first_offboarding_calculator_usage_at,
-
-    -- Semi Structured Data
-    ending_additional_info
-
+select *
 from final

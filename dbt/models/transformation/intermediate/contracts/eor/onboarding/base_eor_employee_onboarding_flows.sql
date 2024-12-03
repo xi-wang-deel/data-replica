@@ -562,7 +562,7 @@ final as (
         left join {{ ref('stg_deel_public__contract') }} as fc
             on eor.contract_id = fc.contract_id
         left join {{ ref('stg_deel_public__contract') }} as efc
-            on eor.employee_contract_id = efc.contract_id
+            on eor.eor_employee_contract_id = efc.contract_id
 
     where
         eof.xstate_template_id != 404

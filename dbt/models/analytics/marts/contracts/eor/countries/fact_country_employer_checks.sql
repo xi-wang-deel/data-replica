@@ -29,7 +29,7 @@ with final as (
     from
         {{ ref('int_eor_contracts') }} as ec
         left join {{ ref('stg_deel_public__country_employer_work_items') }} as cewi
-            on cewi.employee_contract_id = ec.employee_contract_id
+            on cewi.employee_contract_id = ec.eor_employee_contract_id
         left join {{ ref('stg_deel_public__country_employer_checks') }} as cec
             on cewi.country_employer_check_id = cec.check_id
 )

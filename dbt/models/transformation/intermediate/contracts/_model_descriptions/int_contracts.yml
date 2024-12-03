@@ -1212,6 +1212,50 @@ models:
         description: |
           {{ doc("int_contracts__ic_is_used_in_line_item_approval_framework") }}
 
+      - name: is_activated_before_reactivation
+        description: |
+          {{ doc("int_contract_movements__is_activated_before_reactivation") }}
+
+      - name: avg_monthly_revenue_next
+        description: |
+          {{ doc("int_contract_movements__avg_monthly_revenue_next") }}
+
+      - name: contract_id_next
+        description: |
+          {{ doc("int_contract_movements__contract_id_next") }}
+
+      - name: contract_type_group_next
+        description: |
+          {{ doc("int_contract_movements__contract_type_group_next") }}
+
+      - name: contract_type_main_next
+        description: |
+          {{ doc("int_contract_movements__contract_type_main_next") }}
+
+      - name: days_to_reactivate
+        description: |
+          {{ doc("int_contract_movements__days_to_reactivate") }}
+
+      - name: activated_at_next
+        description: |
+          {{ doc("int_contract_movements__deactivated_at_next") }}
+
+      - name: deactivated_at_next
+        description: |
+          {{ doc("int_contract_movements__deactivated_at_next") }}
+
+      - name: reactivation_is_within_abs90_days
+        description: |
+          {{ doc("int_contract_movements__reactivation_is_within_abs90_days") }}
+
+      - name: total_revenue_diff
+        description: |
+          {{ doc("int_contract_movements__total_revenue_diff") }}
+
+      - name: is_contract_payable_current_month
+        description: |
+          {{ doc("dim_contracts__is_contract_payable_current_month") }}
+
       - name: ic_has_health_insurance
         description: |
           {{ doc("int_contracts__ic_has_health_insurance") }}

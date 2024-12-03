@@ -27,6 +27,39 @@ saas_fees as (
 
 ),
 
+contract_addons as (
+    select
+        contract_id,
+        product_type,
+        is_active
+    from {{ ref('int_contract_addon_activation_dates') }}
+    qualify row_number() over (partition by contract_id order by activated_at desc) = 1
+),
+
+contracts as (
+    select
+        c.*,
+        org.organization_id,
+        case
+            when
+                c.contract_type_main = 'ic' and addons.is_active and addons.product_type = 'premium' and addons.contract_id is not null
+                then true
+            when c.contract_type_main = 'ic' and addons.contract_id is null then false
+            when c.contract_type_main != 'ic' and addons.contract_id is null then null
+        end as ic_is_premium_active,
+        shield_contracts.contract_id is not null as is_shielded
+    from {{ ref('stg_deel_public__contract') }} as c
+        left join {{ ref('stg_deel_public__teams') }} as teams
+            on c.team_id = teams.team_id
+        left join {{ ref('stg_deel_public__organizations') }} as org
+            on teams.organization_id = org.organization_id
+        left join {{ ref('stg_deel_public__shield_contracts') }} as shield_contracts
+            on c.contract_id = shield_contracts.contract_id
+        left join contract_addons as addons
+            on c.contract_id = addons.contract_id
+
+),
+
 payable_invoice_base as (
     select
         i.invoice_id,
@@ -59,7 +92,7 @@ payable_invoice_base as (
             when c.contract_type_main not in ('gp', 'ic') and i.status in ('pending', 'preprocessing', 'processing', 'paid', 'open') then true
             else false
         end as is_rev_recognition_aligned
-    from {{ ref('int_contracts') }} as c
+    from contracts as c
         left join {{ ref('base_invoices') }} as i
             on c.contract_id = i.contract_id
         left join {{ ref('business_unit_contract_mapping') }} as bucm

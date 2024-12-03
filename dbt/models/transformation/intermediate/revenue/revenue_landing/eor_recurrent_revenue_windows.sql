@@ -32,7 +32,7 @@ as of the reporting_date
             -- no charge for exclusivity
             when eor.exclusivity_end >= reporting_month then 0
             -- when the EOR starts on the last day of the previous month, then two invoices will be issued this month (1st + end of month)
-            when reporting_month - interval '1 day' = eor.actual_start_date then 2 * management_fee_revenue
+            when reporting_month - interval '1 day' = eor.start_date then 2 * management_fee_revenue
             -- to be conservative, assume we only charge 40% for EORs that end on the 1st of the month (historically we charge 40% of the time)
             when coalesce(eor.end_date::date, '3000-01-01') = reporting_month then 0.4 * management_fee_revenue
             -- charge for all other scenarios
@@ -52,10 +52,10 @@ as of the reporting_date
         -- contracts that are active started on or before this month
         -- and ends on or after this month
         -- if they start on the last day, the management fee invoice falls in the next month based on issued date
-        and eor.actual_start_date < last_day(reporting_month)
+        and eor.start_date < last_day(reporting_month)
         and coalesce(eor.end_date, '3000-01-01') >= reporting_month
         -- we can't be certain until the actual countersign date; otherwise it is still in the funnel
-        and eor.deel_countersign_ea_at <= current_date
+        and eor.eor_signed_ea_at <= current_date
 )
 
 select

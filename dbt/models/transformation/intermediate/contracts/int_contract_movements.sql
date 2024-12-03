@@ -6,9 +6,16 @@
     tags = ['hourly']
 ) }}
 
-with int_contracts as (
-    select * from {{ ref('int_contracts') }}
-    where hris_profile_id is not null
+with contracts as (
+    select
+        c.*,
+        org.organization_id
+    from {{ ref('stg_deel_public__contract') }} as c
+        left join {{ ref('stg_deel_public__teams') }} as teams
+            on c.team_id = teams.team_id
+        left join {{ ref('stg_deel_public__organizations') }} as org
+            on teams.organization_id = org.organization_id
+    where c.hris_profile_id is not null
 ),
 
 int_shield_contracts as (
@@ -28,7 +35,7 @@ ordering_contracts as (
         c.organization_id,
 
         -- selecting all contracts that belong to each hris_profile_id.
-        c.contract_id as contract_id,
+        c.contract_id,
         iff(sa.contract_id is not null, concat('shielded ', c.contract_type_group), c.contract_type_group) as contract_type_group,
         iff(sa.contract_id is not null, 'shielded ic', c.contract_type_main) as contract_type_main,
         c.activated_at::date as activated_at,
@@ -48,7 +55,7 @@ ordering_contracts as (
 
         --calculating the days to activate the next contract
         datediff(day, c.deactivated_at::date, activated_at_next) as days_to_reactivate
-    from int_contracts as c
+    from contracts as c
         left join int_shield_contracts as sa
             on c.contract_id = sa.contract_id
     where
@@ -61,9 +68,9 @@ ordering_contracts as (
 -- GP contracts, gp client agreements mapping in order to pull revenue for gp contracts (revenue comes from gp client agreements)
 entity_agreement as (
     select distinct
-        msa_contract_id as gp_client_agreement_contract_id,
+        contract_id as gp_client_agreement_contract_id,
         client_legal_entity_id
-    from int_contracts
+    from contracts
     where
         contract_type in ('gp_client_agreement')
 ),
@@ -72,7 +79,7 @@ gp_contract as (
     select distinct
         contract_id,
         client_legal_entity_id
-    from int_contracts
+    from contracts
     where
         contract_type in ('global_payroll')
 ),

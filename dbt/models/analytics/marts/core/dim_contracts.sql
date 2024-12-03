@@ -125,7 +125,7 @@ with final as (
         contracts.ic_latest_misclassification_signal_created_at,
         contracts.ic_is_paid_outside_of_deel,
         contracts.is_abandoned_ic_contract,
-        iff(cpm.contract_id is not null, true, false) as is_contract_payable_current_month,
+        contracts.is_contract_payable_current_month,
         contracts.ic_is_multirate_active,
         contracts.ic_is_used_in_line_item_approval_framework,
         contracts.shield_sow_client_signed_at,
@@ -139,7 +139,7 @@ with final as (
         --ec.employment_type,
         -- contracts.eor_has_work_visa,
         contracts.eor_start_date_buffer,
-        ec.probation_period as eor_probation_period,
+        contracts.eor_probation_period,
         contracts.time_to_countersign_eor_ea,
         contracts.eor_signed_sow_at,
         contracts.eor_signed_ea_at,
@@ -346,27 +346,19 @@ with final as (
         -- Contract Movements
         -- These fields are only filled if there is a following contract started after the original
         -- contract for the same hris_profile_id
-        movements.contract_id_next,
-        movements.contract_type_group_next,
-        movements.contract_type_main_next,
-        movements.avg_monthly_revenue_next,
-        movements.total_revenue_diff,
-        movements.days_to_reactivate,
-        movements.reactivation_is_within_abs90_days,
-        movements.is_activated_before_reactivation,
-        movements.deactivated_at_next,
-        movements.activated_at_next
+        contracts.contract_id_next,
+        contracts.contract_type_group_next,
+        contracts.contract_type_main_next,
+        contracts.avg_monthly_revenue_next,
+        contracts.total_revenue_diff,
+        contracts.days_to_reactivate,
+        contracts.reactivation_is_within_abs90_days,
+        contracts.is_activated_before_reactivation,
+        contracts.deactivated_at_next,
+        contracts.activated_at_next
 
     from
         {{ ref('int_contracts') }} as contracts
-        left join {{ ref('int_contract_payable_monthly') }} as cpm
-            on
-                contracts.contract_id = cpm.contract_id
-                and date_trunc('month', current_date) = cpm.reporting_month
-        left join {{ ref('int_contract_movements') }} as movements
-            on contracts.contract_id = movements.contract_id
-        left join {{ ref('int_eor_contracts') }} as ec
-            on contracts.contract_id = ec.contract_id
 )
 
 select *

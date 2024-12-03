@@ -205,7 +205,7 @@ contracts as ( -- Build a contract level table that will be used for contract-ba
         fp.first_payroll_at,
         sd.deposit_paid_at as shield_deposit_paid_at,
         ec.exclusivity_end as eor_exclusivity_end,
-        ec.actual_start_date as eor_actual_start_date,
+        ec.start_date as eor_actual_start_date,
         fp.first_eor_deposit_paid_at as eor_first_deposit_paid_at,
 
         ec.management_fee_usd as eor_management_fee_usd,

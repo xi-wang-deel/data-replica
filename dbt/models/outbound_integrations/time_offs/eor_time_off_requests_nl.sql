@@ -10,13 +10,13 @@
 with eor_contracts as (
 
     select
-        employee_profile_id,
+        worker_profile_id as employee_profile_id,
         contract_oid,
-        employee_legal_name,
+        worker_name as employee_legal_name,
         employment_country,
         has_termination_details
     from {{ ref('int_eor_contracts') }}
-    qualify row_number() over (partition by employee_profile_id order by is_active_now desc, created_at desc) = 1
+    qualify row_number() over (partition by worker_profile_id order by is_active_now desc, created_at desc) = 1
 
 ),
 

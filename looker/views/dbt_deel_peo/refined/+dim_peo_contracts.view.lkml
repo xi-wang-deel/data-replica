@@ -1,6 +1,6 @@
-include: "/looker/views/dbt_deel_peo/base/peo_contracts.view.lkml"
+include: "/looker/views/dbt_deel_peo/base/dim_peo_contracts.view.lkml"
 
-view: +peo_contracts {
+view: +dim_peo_contracts {
 
 ##################
 #---VIEW ADMIN---#

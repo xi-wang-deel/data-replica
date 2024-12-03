@@ -33,12 +33,12 @@ with funnel_contracts as (
         -- funnel step and signature dates
         status,
         created_at,
-        deel_sign_sow_at,
-        client_sign_sow_at,
+        eor_signed_sow_at as deel_sign_sow_at,
+        client_signed_at as client_sign_sow_at,
         additional_information_reviewed_at,
-        employee_sign_ea_at,
-        deel_countersign_ea_at,
-        actual_start_date
+        worker_signed_at as employee_sign_ea_at,
+        eor_signed_ea_at as deel_countersign_ea_at,
+        start_date as actual_start_date
 
     from {{ ref('int_eor_contracts') }}
 

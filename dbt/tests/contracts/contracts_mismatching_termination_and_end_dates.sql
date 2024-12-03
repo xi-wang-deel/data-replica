@@ -29,11 +29,11 @@ and termination_end_date::date != end_date::date
 union all
 
 select
-    deel_contract_id as contract_id,
+    contract_id as contract_id,
     'peo_contracts' as source,
     termination_end_date::date as termination_end_date,
     end_date::date as end_date
-from {{ ref('peo_contracts') }}
+from {{ ref('dim_peo_contracts') }}
 where termination_end_date is not null
 and termination_end_date::date != end_date::date
 

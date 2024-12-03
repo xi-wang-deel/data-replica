@@ -23,9 +23,9 @@ where created_at is null
 union all
 
 select
-    deel_contract_id as contract_id,
+    contract_id as contract_id,
     'peo_contracts' as source
-from {{ ref('peo_contracts') }}
+from {{ ref('dim_peo_contracts') }}
 where created_at is null
 
 union all

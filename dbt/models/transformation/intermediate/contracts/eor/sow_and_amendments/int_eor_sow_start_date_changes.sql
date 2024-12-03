@@ -16,7 +16,7 @@ with window_cte as (
         sow.dbt_updated_at,
         sow.eor_sow_id,
         sow.eor_contract_id,
-        c.deel_countersign_ea_at,
+        c.eor_signed_ea_at as deel_countersign_ea_at,
         lag(sow.start_date) over (partition by sow.eor_contract_id order by sow.created_at, sow.dbt_updated_at) as previous_start_date,
         sow.start_date,
         lag(sow.late_start_date) over (partition by sow.eor_contract_id order by sow.created_at, sow.dbt_updated_at) as previous_late_start_date,

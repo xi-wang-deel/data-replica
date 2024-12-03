@@ -32,13 +32,13 @@ key_timestamps as (
     select
         ec.contract_oid,
         ec.status,
-        ec.client_sign_sow_at,
-        ec.deel_countersign_ea_at,
-        ec.deel_sign_sow_at,
+        ec.client_signed_at as client_sign_sow_at,
+        ec.eor_signed_ea_at as deel_countersign_ea_at,
+        ec.eor_signed_sow_at as deel_sign_sow_at,
         coalesce(least(min(case
             when ol.previous_status like '%Onboarding%' then ol.previous_status_timestamp
             when ol.next_status like '%Onboarding%' then ol.next_status_timestamp
-        end), ec.deel_sign_sow_at), ec.deel_sign_sow_at) as onboarding_start_at
+        end), ec.eor_signed_sow_at), ec.eor_signed_sow_at) as onboarding_start_at
     from {{ ref('int_eor_contracts') }} as ec
         left join {{ ref('stg_deel_public__eor_employee_onboarding_flows') }} as o
             on ec.eor_contract_id = o.eor_contract_id
@@ -78,13 +78,13 @@ id_groupings as (
 
     select
         c.contract_oid,
-        dense_rank() over (order by c.employee_nationality, trim(lower(ad.last_name)), coalesce(ad.passport_number, ad.id_number)) as id_group
+        dense_rank() over (order by c.worker_citizen_country, trim(lower(ad.last_name)), coalesce(ad.passport_number, ad.id_number)) as id_group
     from {{ ref('int_employee_contract_additional_info') }} as ad
         left join eor_contracts as c
-            on ad.employee_contract_id = c.employee_contract_id
+            on ad.employee_contract_id = c.eor_employee_contract_id
     where
         coalesce(ad.passport_number, ad.id_number) is not null
-        and c.employee_nationality is not null
+        and c.worker_citizen_country is not null
         and lower(coalesce(ad.passport_number, ad.id_number)) not in ('', '#ref!', 'na', 'n/a', 'none')
 
 ),
@@ -92,7 +92,7 @@ id_groupings as (
 snap_joined as (
 
     select
-        c.employee_profile_id,
+        c.worker_profile_id as employee_profile_id,
         snap.*,
         fip.min_in_progress,
         fop.min_out_of_progress,
@@ -169,12 +169,12 @@ final as (
         fop.out_status as first_contract_resolution_status,
         second_fop.min_out_of_progress as second_contract_out_of_progress_at,
         second_fop.out_status as second_contract_resolution_status,
-        array_min([c.termination_requested_at, second_c.termination_requested_at])::timestamp as soonest_termination_requested_at,
+        array_min([c.termination_created_at, second_c.termination_created_at])::timestamp as soonest_termination_requested_at,
         array_min([c.end_date, second_c.end_date])::timestamp
             as soonest_contract_end_at,
-        c.termination_requested_at as first_contract_termination_requested_at,
+        c.termination_created_at as first_contract_termination_requested_at,
         c.end_date as first_contract_end_at,
-        second_c.termination_requested_at as second_contract_termination_requested_at,
+        second_c.termination_created_at as second_contract_termination_requested_at,
         second_c.end_date as second_contract_end_at,
         kt.onboarding_start_at as first_contract_onboarding_start_at,
         second_kt.onboarding_start_at as second_contract_onboarding_start_at,

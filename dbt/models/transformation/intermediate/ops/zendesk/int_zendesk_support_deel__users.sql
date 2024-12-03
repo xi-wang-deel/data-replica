@@ -37,14 +37,14 @@ zd_email_admin_data as (
         max(iff(coalesce(profile_pt.tag_name, contract_pt.tag_name) = 'expedite', true, false)) as is_profile_tagged_in_admin_as_expedite,
         max(org.organization_id) as profile_organization_id,
         listagg(distinct org.name, ', ') within group (order by org.name) as organization_name,
-        min(eor.actual_start_date) as employee_start_date,
+        min(eor.start_date) as employee_start_date,
         min(p.is_employee) as is_employee
     from
         zd_users as u
         left join {{ ref('stg_deel_public__profile') }} as p
             on lower(u.email) = lower(p.email)
         left join {{ ref('int_eor_contracts') }} as eor
-            on p.profile_id = eor.employee_profile_id
+            on p.profile_id = eor.worker_profile_id
         left join {{ ref('product_admin_tags') }} as profile_pt
             on p.profile_id = profile_pt.profile_id
         left join {{ ref('product_admin_tags') }} as contract_pt

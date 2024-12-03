@@ -60,7 +60,7 @@ invoice_data_eor as (
         min(t.created_at) as first_paid_invoice_at
     from {{ ref('int_contracts') }} as fc
         left join {{ ref('int_eor_contracts') }} as eor on fc.contract_id = eor.contract_id
-        left join {{ ref('dim_profile') }} as p on eor.employee_profile_id = p.profile_id
+        left join {{ ref('dim_profile') }} as p on eor.worker_profile_id = p.profile_id
         left join {{ ref('fact_transactions') }} as t on fc.contract_id = t.contract_id
     where
         fc.contract_type = 'eor'

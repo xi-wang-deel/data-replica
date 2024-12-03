@@ -22,7 +22,7 @@ with eor_contracts as (
         left join {{ ref('int_eor_contracts') }} as ec
             on fc.contract_id = ec.contract_id
         left join {{ ref('int_contracts') }} as fce
-            on ec.employee_contract_id = fce.contract_id
+            on ec.eor_employee_contract_id = fce.contract_id
         left join {{ ref('dim_profile') }} as employee
             on
                 fce.worker_profile_id = employee.profile_id

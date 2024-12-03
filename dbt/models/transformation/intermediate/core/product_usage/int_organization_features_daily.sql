@@ -208,7 +208,7 @@ eor_onboarding_ai_passport_validation___count_eor_contracts_w_ai_passport_valida
             on org.organization_id = eor.organization_id
         inner join {{ ref('stg_deel_public__compliance_docs_validation_logs') }} as logs
             on
-                eor.employee_contract_id = logs.contract_id
+                eor.eor_employee_contract_id = logs.contract_id
                 and eor.eor_type in ('affiliate', 'deel')
                 and eor.is_internal = false
                 and eor.is_probable_fake_quote = false
@@ -234,7 +234,7 @@ eor_time_off_request___count_eor_contracts_with_time_off_requested as (
             on org.organization_id = eor.organization_id
         inner join {{ ref('time_off_requests') }} as tor
             on
-                eor.employee_profile_id = tor.requestor_profile_id
+                eor.worker_profile_id = tor.requestor_profile_id
                 and eor.has_termination_details = false
                 and eor.eor_type in ('affiliate', 'deel')
                 and eor.is_internal = false

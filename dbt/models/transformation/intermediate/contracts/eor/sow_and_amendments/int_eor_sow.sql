@@ -80,7 +80,7 @@ select
     sow.eor_employee_signed_at,
     sow.client_signed_at,
     sow.employee_signed_at,
-    c.deel_countersign_ea_at,
+    c.eor_signed_ea_at as deel_countersign_ea_at,
 
     -- Variants
     sow.amended_items,
@@ -98,8 +98,8 @@ select
     {{ datediff_hours_excluding_weekends('sow.updated_at', current_timestamp()) }} as business_hours_since_last_sow_update,
     business_hours_since_last_sow_update / 24 as business_days_since_last_sow_update,
     coalesce(sow.eor_client_signed_at, current_timestamp()) as countersinged_at_or_now,
-    iff(c.deel_countersign_ea_at is not null, true, false) as is_ea_countersigned,
-    iff(sow.created_at < c.deel_countersign_ea_at, true, false) as is_amendment_pre_ea_countersignature,
+    iff(c.eor_signed_ea_at is not null, true, false) as is_ea_countersigned,
+    iff(sow.created_at < c.eor_signed_ea_at, true, false) as is_amendment_pre_ea_countersignature,
 
     -- Custom processing times
     iff(sow.sent_to_client_at < sow.client_signed_at, datediff(minute, sow.sent_to_client_at, sow.client_signed_at) / 60, null)

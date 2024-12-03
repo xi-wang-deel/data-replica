@@ -93,7 +93,7 @@ eor_contracts as (
     select
         fec.contract_id,
         ec.contract_oid,
-        fec.employee_legal_name as employee_or_contractor_name,
+        fec.worker_name as employee_or_contractor_name,
         fec.job_title,
         ec.organization_name,
         fec.employment_country,

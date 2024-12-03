@@ -29,7 +29,7 @@ eor_contracts as ( -- get eor contract level data
     select
         eor_contract_id,
         contract_id,
-        actual_start_date as actual_start_at,
+        start_date as actual_start_at,
         employment_country,
         compensation_rate,
         management_fee_usd,

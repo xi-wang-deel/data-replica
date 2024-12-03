@@ -1,4 +1,4 @@
--- peo_contracts.sql
+-- dim_peo_contracts.sql
 
 {{
   config(
@@ -25,7 +25,8 @@ with final as (
         t.peo_employee_termination_id,
         t.termination_impact_id,
         {{ dbt_utils.star(from=ref('stg_deel_peo__peo_employee_terminations'),
-                          except=['peo_employee_termination_id', 'peo_contract_id', 'public_id', 'termination_impact_id', 'reason'],
+                          except=['peo_employee_termination_id', 'peo_contract_id', 'public_id', 'termination_impact_id',
+                                  'reason', 'type', 'created_at', 'updated_at'],
                                   relation_alias = 't', prefix = 'TERMINATION_') }},
         -- Prospects
         pp.peo_prospect_id,

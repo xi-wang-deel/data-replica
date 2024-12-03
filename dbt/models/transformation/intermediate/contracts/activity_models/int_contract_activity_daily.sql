@@ -251,6 +251,7 @@ final as (
         contracts.is_shielded,
         iff(premium.contract_id is not null, true, false) as ic_is_premium_active_on_date,
         contracts.has_mobility_management_fee_subscription,
+        eor_contracts.has_mobility_revenue,
         contracts.has_background_check,
         iff(
             advance_eligibility.contractor_id is null,
