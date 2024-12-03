@@ -100,6 +100,10 @@ models:
 
       - name: residential_province
 
+      - name: invoicing_country
+        description: |
+          {{ doc("stg_deel_public__profile__invoicing_country") }}
+
       - name: city
         description: "City of the profile registration"
 

@@ -170,6 +170,10 @@ The user's country
 
 {% enddocs %}
 
+{% docs stg_deel_public__profile__invoicing_country %}
+Country of the address that appears in the user's invoices
+{% enddocs %}
+
 {% docs stg_deel_public__profile__residential_province %}
 
 {% enddocs %}

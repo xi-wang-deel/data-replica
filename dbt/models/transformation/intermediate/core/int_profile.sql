@@ -413,6 +413,7 @@ final as (
         bp.citizen_country,
         bp.residential_country,
         bp.tax_residence_country,
+        bp.invoicing_country,
         bp.residential_province,
         bp.city,
         bp.street,

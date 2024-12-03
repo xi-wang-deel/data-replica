@@ -113,6 +113,10 @@ models:
         description: |
           {{ doc("stg_deel_public__profile__tax_residence_country") }}
 
+      - name: invoicing_country
+        description: |
+          {{ doc("stg_deel_public__profile__invoicing_country") }}
+
       - name: residential_province
         description: |
           {{ doc("stg_deel_public__profile__residential_province") }}

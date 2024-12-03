@@ -102,6 +102,7 @@ with final as (
         end as age_bracket_year,
         company['personal']['country']::varchar as residential_country,
         company['personal']['taxResidence']::varchar as tax_residence_country,
+        company['invoice']['country']::varchar as invoicing_country,
         coalesce(
             company['personal']['province']::varchar,
             company['province']::varchar,

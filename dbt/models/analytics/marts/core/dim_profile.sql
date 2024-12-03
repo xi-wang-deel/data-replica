@@ -47,6 +47,7 @@ final as (
         i.citizen_country,
         i.residential_country,
         i.tax_residence_country,
+        i.invoicing_country,
         i.residential_province,
         i.city,
         i.street,

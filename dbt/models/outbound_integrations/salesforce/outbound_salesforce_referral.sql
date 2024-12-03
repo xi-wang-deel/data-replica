@@ -6,7 +6,8 @@
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     schema = 'outbound_salesforce',
     on_schema_change = 'sync_all_columns',
-    tags = ['daily']
+    tags = ['daily'],
+    unique_key = 'unique_key'
 ) }}
 
 with amplitude_events as (
