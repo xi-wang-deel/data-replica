@@ -1,4 +1,4 @@
-view: dim_peo_contracts {
+view: peo_contracts {
   sql_table_name:
     -- if dev -- dev_analytics.peo.dim_peo_contracts
     -- if prod -- analytics.peo.dim_peo_contracts

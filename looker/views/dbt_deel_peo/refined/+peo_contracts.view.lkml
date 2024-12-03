@@ -1,6 +1,6 @@
 include: "/looker/views/dbt_deel_peo/base/dim_peo_contracts.view.lkml"
 
-view: +dim_peo_contracts {
+view: +peo_contracts {
 
 ##################
 #---VIEW ADMIN---#

@@ -250,7 +250,7 @@ view: dim_eor_contracts {
     type: string
     group_label: "Contract Core Info"
     description: "State of employment"
-    sql: ${TABLE}.employment_state ;;
+    sql: ${TABLE}.employment_state_final ;;
 
   }
 

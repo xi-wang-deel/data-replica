@@ -25,7 +25,7 @@ include: "../views/dbt_postgres_rds/dim_profile.view.lkml"
 #---EXPLORES---#
 ################
 
-explore: dim_peo_contracts {
+explore: peo_contracts {
   view_label: "» PEO contracts"
 
   join: dim_organization {
@@ -33,7 +33,7 @@ explore: dim_peo_contracts {
     view_label: "Organization"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${dim_peo_contracts.organization_id} = ${dim_organization.organization_id} ;;
+    sql_on: ${peo_contracts.organization_id} = ${dim_organization.organization_id} ;;
   }
 
   join: dim_profile {
@@ -41,7 +41,7 @@ explore: dim_peo_contracts {
     fields: []
     type: left_outer
     relationship: many_to_many
-    sql_on: ${dim_peo_contracts.organization_id} = ${dim_profile.last_organization_id} ;;
+    sql_on: ${peo_contracts.organization_id} = ${dim_profile.last_organization_id} ;;
   }
 
   join: dim_contracts {
@@ -49,7 +49,7 @@ explore: dim_peo_contracts {
     view_label: "Contract"
     type: left_outer
     relationship: one_to_one
-    sql_on: ${dim_peo_contracts.deel_contract_id} = ${dim_contracts.contract_id} ;;
+    sql_on: ${peo_contracts.deel_contract_id} = ${dim_contracts.contract_id} ;;
   }
 
   join: fact_emails {
@@ -57,7 +57,7 @@ explore: dim_peo_contracts {
     view_label: "Emails"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_emails.email_address} = ${dim_peo_contracts.employee_email} ;;
+    sql_on: ${fact_emails.email_address} = ${peo_contracts.employee_email} ;;
   }
 
   join: peo_benefit_groups {
@@ -65,7 +65,7 @@ explore: dim_peo_contracts {
     view_label: "PEO Benefit Groups"
     type: left_outer
     relationship: many_to_many
-    sql_on: ${peo_benefit_groups.peo_client_id} = ${dim_peo_contracts.peo_client_id} ;;
+    sql_on: ${peo_benefit_groups.peo_client_id} = ${peo_contracts.peo_client_id} ;;
   }
 
   join: peo_organization_applications {
@@ -73,7 +73,7 @@ explore: dim_peo_contracts {
     view_label: "PEO Organization Applications"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${peo_organization_applications.organization_id} = ${dim_peo_contracts.organization_id} ;;
+    sql_on: ${peo_organization_applications.organization_id} = ${peo_contracts.organization_id} ;;
   }
 
   join: prism_resource_requests {
@@ -81,7 +81,7 @@ explore: dim_peo_contracts {
     view_label: "Prism Resource Requests "
     type: left_outer
     relationship: one_to_many
-    sql_on: ARRAY_CONTAINS(${dim_peo_contracts.deel_contract_id}::VARIANT,${prism_resource_requests.contract_id}) = true ;;
+    sql_on: ARRAY_CONTAINS(${peo_contracts.deel_contract_id}::VARIANT,${prism_resource_requests.contract_id}) = true ;;
   }
 
   join: peo_contract_events {
@@ -97,7 +97,7 @@ explore: dim_peo_contracts {
     ]
     type: left_outer
     relationship: one_to_many
-    sql_on: ${peo_contract_events.deel_contract_id} = ${dim_peo_contracts.deel_contract_id} ;;
+    sql_on: ${peo_contract_events.deel_contract_id} = ${peo_contracts.deel_contract_id} ;;
   }
 
   join: peo_client_events {
@@ -123,7 +123,7 @@ explore: dim_peo_contracts {
     fields: []
     type: left_outer
     relationship: many_to_one
-    sql_on: ${salesforce_accounts.organization_id} = ${dim_peo_contracts.organization_id} ;;
+    sql_on: ${salesforce_accounts.organization_id} = ${peo_contracts.organization_id} ;;
   }
 
   join: salesforce_opportunities {
@@ -145,7 +145,7 @@ explore: dim_peo_contracts {
   join: peo_contract_changelog {
     from: fact_peo_contract_changelog
     relationship: one_to_many
-    sql_on: ${dim_peo_contracts.deel_contract_id} = ${peo_contract_changelog.contract_id} ;;
+    sql_on: ${peo_contracts.deel_contract_id} = ${peo_contract_changelog.contract_id} ;;
   }
 
   join: peo_pricing {
@@ -153,12 +153,12 @@ explore: dim_peo_contracts {
     view_label: "PEO Pricing Fees"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${dim_peo_contracts.organization_id} = ${peo_pricing.organization_id} ;;
+    sql_on: ${peo_contracts.organization_id} = ${peo_pricing.organization_id} ;;
   }
 
   join: peo_benefit_windows {
     from: peo_benefit_windows
     relationship: one_to_many
-    sql_on: ${dim_peo_contracts.peo_client_id} = ${peo_benefit_windows.peo_client_id} ;;
+    sql_on: ${peo_contracts.peo_client_id} = ${peo_benefit_windows.peo_client_id} ;;
   }
 }
