@@ -87,7 +87,6 @@ sales_crediting_bookings_live as ( -- Unifies original table with cancelled cont
         year_4,
         year_5
     from rpt_sales_crediting_bookings_original
-    where opportunity_id not in (select distinct opportunity_id from post_cancelled_deals)
 
     union all
 
