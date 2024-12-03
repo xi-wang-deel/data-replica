@@ -27,7 +27,7 @@ with final as (
         payment_method,
 
         -- Numbers
-        fx_rate,
+        conversion_rate as fx_rate,
         amount as amount_in_local_currency,
         amount_usd as revenue_in_usd,
 
@@ -36,7 +36,7 @@ with final as (
         created_at::date as sales_revenue_date
 
     from
-        {{ ref('base_invoices') }}
+        {{ ref('int_child_invoices') }}
     where
         (
             (status = 'processing' and paid_at is not null)
