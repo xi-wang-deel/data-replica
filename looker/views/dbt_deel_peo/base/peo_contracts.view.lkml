@@ -1240,7 +1240,7 @@ view: peo_contracts {
     ]
     group_label: "Status"
     description: "Timestamp when step additional details is completed"
-    sql: ${TABLE}.step_additional_details_completed_at ;;
+    sql: ${TABLE}.additional_docs_submitted_date ;;
   }
 
   dimension_group: step_bank_details_completed {
@@ -1252,7 +1252,7 @@ view: peo_contracts {
     ]
     group_label: "Status"
     description: "Timestamp when step bank details is completed"
-    sql: ${TABLE}.step_bank_details_completed_at ;;
+    sql: ${TABLE}.bank_details_completed_date ;;
   }
 
   dimension_group: step_compliance_documents_completed {
@@ -1264,7 +1264,7 @@ view: peo_contracts {
     ]
     group_label: "Status"
     description: "Timestamp when step compliance documents is completed"
-    sql: ${TABLE}.step_compliance_documents_completed_at ;;
+    sql: ${TABLE}.compliance_docs_submitted_date ;;
   }
 
   dimension_group: services_selected {
@@ -1359,7 +1359,7 @@ view: peo_contracts {
     ]
     group_label: "Status"
     description: "Timestamp when invitation email is sent for the PEO contract"
-    sql: ${TABLE}.invitation_email_sent_at ;;
+    sql: ${TABLE}.invitation_date ;;
   }
 
   dimension_group: first_payroll_issued_at {
