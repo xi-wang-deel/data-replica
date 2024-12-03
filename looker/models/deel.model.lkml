@@ -2275,6 +2275,7 @@ explore: client_wallets {
       dim_profile.company_type,
       dim_profile.country,
       dim_profile.tax_residence_country,
+      dim_profile.invoicing_country,
       dim_profile.count_distinct,
       dim_profile.email]
     relationship: one_to_one
@@ -2303,6 +2304,7 @@ explore: contractor_wallets {
       dim_profile.company_type,
       dim_profile.country,
       dim_profile.tax_residence_country,
+      dim_profile.invoicing_country,
       dim_profile.email,
       dim_profile.is_auto_withdraw_enabled]
     relationship: one_to_one

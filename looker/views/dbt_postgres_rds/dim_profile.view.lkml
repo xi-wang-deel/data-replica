@@ -531,14 +531,20 @@ view: dim_profile {
     group_label: "Client dimensions"
   }
 
-  dimension: user_source_type{
+  dimension: user_source_type {
     type: string
     sql: ${TABLE}."USER_SOURCE_TYPE" ;;
   }
 
-  dimension: tax_residence_country{
+  dimension: tax_residence_country {
     type: string
     sql: ${TABLE}."TAX_RESIDENCE_COUNTRY" ;;
+  }
+
+  dimension: invoicing_country {
+    type: string
+    description: "Country of the address that appears in the user's invoices"
+    sql: ${TABLE}."INVOICING_COUNTRY" ;;
   }
 
   dimension: is_hris_beta_flag {
