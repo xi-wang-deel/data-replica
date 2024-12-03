@@ -24,7 +24,7 @@ invoice as (--handling small transformation to get contract_oid by description a
         nullif(split_part(description, ' | ', 2), '') as description_contract_oid_v3,
         coalesce(description_contract_oid_v1, description_contract_oid_v2, description_contract_oid_v3) as description_contract_oid,
         description,
-        client_profile_id as profile_id,
+        profile_id,
         organization_id,
         issued_at,
         status,
@@ -32,7 +32,7 @@ invoice as (--handling small transformation to get contract_oid by description a
         status as invoice_status,
         payment_method,
         coalesce(paid_at, money_received_at)::date as paid_date
-    from {{ ref('base_invoices') }}
+    from {{ ref('int_child_invoices') }}
     where
         (
             is_paid = true
