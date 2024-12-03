@@ -1055,7 +1055,6 @@ view: salesforce_opportunities {
 
 
   dimension: d_opportunity_created_date {
-    hidden: yes
     group_label: "Dynamic Dimension"
     sql:
       case
@@ -1067,7 +1066,6 @@ view: salesforce_opportunities {
   }
 
   dimension: d_opportunity_sales_qualified_date {
-    hidden: yes
     group_label: "Dynamic Dimension"
     sql:
       case
@@ -1079,7 +1077,6 @@ view: salesforce_opportunities {
   }
 
   dimension: d_opportunity_close_date {
-    hidden: yes
     group_label: "Dynamic Dimension"
     sql:
         case
