@@ -32,13 +32,14 @@ with daily_hris_profile_spine as ( -- import date / hris_profile_id values for d
 ai_misclassification_assessment__count_misclassification_assessments as ( -- CTE for the count_misclassification_assessments metric
     select
         created_at::date as start_date,
-        created_at::date as end_date,
+        updated_at::date as end_date,
         hris_profile_id,
         'ai' as feature_category,
         'misclassification_assessment' as feature_name,
         'count_misclassification_assessments' as metric_name,
         count(distinct misclassification_assessment_id) as metric_result
     from {{ ref('stg_deel_public__worker_misclassification_assessments') }}
+    where assessment_status = 'COMPLETED'
     group by all
 ),
 
