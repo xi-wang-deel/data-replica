@@ -163,8 +163,16 @@ view: deel_hr_activation {
 
   dimension: relationships_to_active_ratio_on_threshold_reached_date {
     type: number
+    group_label: "3) Org Data"
     description: "Date on which the org chart relationships to active workers ratio of 0.85 was reached"
     sql: ${TABLE}."RELATIONSHIPS_TO_ACTIVE_RATIO_ON_THRESHOLD_REACHED_DATE" ;;
+  }
+
+  dimension: count_feature_actions_performed_last_28d {
+    type: number
+    group_label: "1) Feature usage"
+    description: "Number of feature actions the org performed in the last 4 weeks."
+    sql: ${TABLE}."COUNT_FEATURE_ACTIONS_PERFORMED_LAST_28D" ;;
   }
 
   dimension_group: setup_date {
