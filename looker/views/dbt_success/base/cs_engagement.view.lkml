@@ -201,6 +201,18 @@ view: cs_engagement {
     description: "Defines if organization is golden in the reporting date."
   }
 
+  dimension: is_onboarding_complete {
+    type: yesno
+    sql: ${TABLE}.is_onboarding_complete ;;
+    description: "Defines if organization has completed the onboarding process by the reporting date."
+  }
+
+  dimension: was_onboarding_complete_end_last_quarter {
+    type: yesno
+    sql: ${TABLE}.is_onboarding_complete ;;
+    description: "Defines if organization had completed the onboarding process by the end of the previous quarter."
+  }
+
   dimension: has_slack_channel {
     type: yesno
     sql: ${TABLE}.has_slack_channel ;;
@@ -258,6 +270,14 @@ view: cs_engagement {
     hidden: no
     sql: ${TABLE}.reporting_date ;;
     description: "The date value."
+  }
+
+  dimension: onboarding_completion_date {
+    type: date
+    allow_fill: no
+    hidden: no
+    sql: ${TABLE}.onboarding_completion_date ;;
+    description: "Date when the organization completed the onboarding process."
   }
 
   dimension: last_activity_date {

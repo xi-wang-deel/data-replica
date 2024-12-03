@@ -170,8 +170,8 @@ view: +cs_engagement {
     drill_fields: [detail*]
   }
 
-  measure: total_active_clients_excluding_scale {
-    label: "# Active Clients excluding scale"
+  measure: total_active_clients_in_portfolio {
+    label: "# Active Clients, excluding 'pooled scale' and non-onboarded"
     description: "Number of CS Active clients. A CS Active Client is a client that has started generating SaaS Revenue and is not churned or churning in the reporting month."
     label_from_parameter: reporting_timeframe
     sql: ${organization_id};;
@@ -191,8 +191,8 @@ view: +cs_engagement {
     value_format_name: decimal_0
   }
 
-  measure: total_active_clients_end_last_quarter_excluding_scale {
-    label: "# Active Clients End of Last Quarter excluding scale"
+  measure: total_active_clients_in_portfolio_end_last_quarter {
+    label: "# Active Clients End of Last Quarter, excluding 'pooled scale' and non-onboarded"
     description: ""
     label_from_parameter: reporting_timeframe
     sql: ${organization_id};;
@@ -261,7 +261,7 @@ view: +cs_engagement {
   measure: csm_engagement_framework_score_final {
     label: "CSM Engagement Portfolio Score"
     description: "Final score for the CSM Engagement Framework on the client portfolio. Calculated by the weigthed average of client scores. 4 points if client has an Order Form, 3 points if its Golden and expanding, 2 if Goldenn but not expanding, 1 if it's engaged and 0 for disengaged clients."
-    sql:${csm_engagement_framework_score_sum} / nullif(${total_active_clients_excluding_scale}, 0) ;;
+    sql:${csm_engagement_framework_score_sum} / nullif(${total_active_clients_in_portfolio}, 0) ;;
     type: number
     value_format_name: decimal_3
     drill_fields: [detail*]
@@ -272,8 +272,8 @@ view: +cs_engagement {
     description: "Target score for the CSM Engagement Framework on the client portfolio. Defined as 20% increase over Score on the last day of previous quarter."
     sql:
     case
-      when ${target_baseline_csm_engagement_framework_score_sum}*1.2 / nullif(${total_active_clients_end_last_quarter_excluding_scale}, 0) > 4 then 4
-      else ${target_baseline_csm_engagement_framework_score_sum}*1.2 / nullif(${total_active_clients_end_last_quarter_excluding_scale}, 0)
+      when ${target_baseline_csm_engagement_framework_score_sum}*1.2 / nullif(${total_active_clients_in_portfolio_end_last_quarter}, 0) > 4 then 4
+      else ${target_baseline_csm_engagement_framework_score_sum}*1.2 / nullif(${total_active_clients_in_portfolio_end_last_quarter}, 0)
     end;;
     type: number
     value_format_name: decimal_3
