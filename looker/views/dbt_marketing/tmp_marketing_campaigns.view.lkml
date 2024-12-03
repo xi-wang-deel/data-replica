@@ -39,6 +39,7 @@ view: tmp_marketing_campaigns {
 
   dimension: funnel_stage {
     type: string
+    hidden: yes
     sql: ${TABLE}.funnel_stage ;;
     description: "Lifecycle stage the campaign is targeting, e.g., awareness, conversion"
     }
@@ -52,6 +53,7 @@ view: tmp_marketing_campaigns {
 
   dimension: marketing_team {
     type: string
+    hidden: yes
     sql: ${TABLE}.marketing_team ;;
     description: "The team owning the budget for the campaign, e.g., Paid"
   }

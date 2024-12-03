@@ -130,11 +130,11 @@ explore: new_business_attribution {
     sql_on: ${salesforce_accounts.account_owner_id_current} = ${account_owner_current.user_id} ;;
   }
 
-  join: marketing_campaigns {
+  join: tmp_marketing_campaigns {
     relationship: many_to_one
-    sql_on: lower(${new_business_attribution.utm_medium}) = lower(${marketing_campaigns.utm_medium})
-          AND lower(${new_business_attribution.utm_source}) = lower(${marketing_campaigns.utm_source})
-          AND lower(${new_business_attribution.utm_campaign}) = lower(${marketing_campaigns.campaign_join_key});;
+    sql_on: ${new_business_attribution.marketing_program} = ${tmp_marketing_campaigns.marketing_program}
+          AND ${new_business_attribution.utm_source} = ${tmp_marketing_campaigns.utm_source}
+          AND ${new_business_attribution.utm_campaign} = ${tmp_marketing_campaigns.campaign_join_key};;
   }
 }
 

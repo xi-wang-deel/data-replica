@@ -142,6 +142,24 @@ view: new_business_attribution {
     sql: ${TABLE}.touchpoint_source ;;
   }
 
+  dimension: marketing_program {
+    type: string
+    sql: ${TABLE}.marketing_program ;;
+    description: "The program the marketing campaign belongs to e.g., 'paid_social', 'event' etc."
+  }
+
+  dimension: marketing_team {
+    type: string
+    sql: ${TABLE}.marketing_team ;;
+    description: "The team owning the budget for the campaign, e.g., 'Paid'"
+  }
+
+  dimension: funnel_stage {
+    type: string
+    sql: ${TABLE}.funnel_stage ;;
+    description: "Lifecycle stage the campaign is targeting, e.g., 'awareness', 'conversion'"
+  }
+
   dimension: business_unit {
     type: string
     sql: ${TABLE}.business_unit ;;
