@@ -302,7 +302,7 @@ monthly_line_items as ( -- Splits each OF line item into monthly based on the st
         end as product_credit_type,
 
         dd.reporting_month,
-        li.total_price / ceil(li.calculated_duration) as committed_usd
+        li.total_price / nullifzero(ceil(li.calculated_duration)) as committed_usd
 
     from sfdc_of_line_items as li
         left join dim_date as dd
