@@ -242,6 +242,12 @@ view: salesforce_prospects {
     sql: ${TABLE}."BDA_ACCOUNT_STATUS" ;;
   }
 
+  dimension: meeting_type_booked {
+    type: string
+    description: "Meeting type that prospect booked on our website - it is stamped by Chilipiper/Cal.com widgets"
+    sql: ${TABLE}."MEETING_TYPE_BOOKED" ;;
+  }
+
   ################
   #--TIMESTAMPS--#
   ################
