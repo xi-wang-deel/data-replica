@@ -154,6 +154,42 @@ view: +rpt_fx_forecast_daily {
     description: "Factual total amount (incoming - outgoing) from for the given currency."
   }
 
+  measure: fx_forecast_rolling_amount_usd {
+    type: sum
+    label: "Fx Forecast Rolling Amount USD"
+    group_label: "Forecast"
+    sql: ${TABLE}.fx_forecast_rolling_amount_usd ;;
+    value_format_name: currency_value_format
+    description: "Rolling sum of fx forecast from starting from last day of balance available in USD."
+  }
+
+  measure: fx_forecast_rolling_amount_lc {
+    type: sum
+    label: "Fx Forecast Rolling Amount LC"
+    group_label: "Forecast"
+    sql: ${TABLE}.fx_forecast_rolling_amount_lc ;;
+    value_format_name: currency_value_format
+    description: "Rolling sum of fx forecast from starting from last day of balance available in LC."
+  }
+
+  measure: fx_forecast_balance_amount_usd {
+    type: sum
+    label: "Fx Forecast Balance Amount Amount USD"
+    group_label: "Forecast"
+    sql: ${TABLE}.fx_forecast_balance_amount_usd ;;
+    value_format_name: currency_value_format
+    description: "Forecasted balance for the upcoming days computed as balance + incoming - outgoing for a given currency in USD."
+  }
+
+  measure: fx_forecast_balance_amount_lc {
+    type: sum
+    label: "Fx Forecast Balance Amount Amount LC"
+    group_label: "Forecast"
+    sql: ${TABLE}.fx_forecast_balance_amount_lc ;;
+    value_format_name: currency_value_format
+    description: "Forecasted balance for the upcoming days computed as balance + incoming - outgoing for a given currency in LC."
+  }
+
   measure: cash_pooling_balance_previous_day_usd {
     type: sum
     label: "Cash Pooling Balance Previous Day USD"

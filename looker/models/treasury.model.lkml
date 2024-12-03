@@ -471,6 +471,44 @@ explore: rpt_fx_forecast_daily {
     sql_on: ${rpt_fx_forecast_daily.currency} = ${fx_forecast_consolidated.currency}
       and ${rpt_fx_forecast_daily.forecast_date} = ${fx_forecast_consolidated.forecast_date} ;;
   }
+  join: all_transactions {
+    from: fact_treasury_transactions
+    view_label: "02. Treasury Transactions"
+    relationship: one_to_many
+    type: full_outer
+    sql_on: ${rpt_fx_forecast_daily.currency} = ${all_transactions.currency}
+      and ${rpt_fx_forecast_daily.forecast_date} = ${all_transactions.created_date};;
+  }
+  join: dim_treasury_account {
+    from:  dim_treasury_account
+    view_label: "03. Treasury Account"
+    relationship: many_to_one
+    type: left_outer
+    sql_on:  ${all_transactions.financial_account_id} = ${dim_treasury_account.financial_account_id} ;;
+  }
+  join: reconciliations {
+    from: fact_treasury_reconciliations
+    view_label: "04. Treasury Reconciliations"
+    type: left_outer
+    relationship: many_to_one
+    sql_on:  ${all_transactions.reconciliation_id} = ${reconciliations.reconciliation_id} ;;
+  }
+  join: src_fact_fx_orders {
+    from: fact_fx_orders
+    view_label: "05. Source Currency FX orders"
+    type:  left_outer
+    relationship: one_to_many
+    sql_on: ${src_fact_fx_orders.source_currency_code} = ${rpt_fx_forecast_daily.currency}
+      and ${src_fact_fx_orders.value__date} = ${rpt_fx_forecast_daily.forecast_date};;
+  }
+  join: dest_fact_fx_orders {
+    from: fact_fx_orders
+    view_label: "06. Destination Currency FX orders"
+    type:  left_outer
+    relationship: one_to_many
+    sql_on: ${dest_fact_fx_orders.destination_currency_code} = ${rpt_fx_forecast_daily.currency}
+      and ${dest_fact_fx_orders.value__date} = ${rpt_fx_forecast_daily.forecast_date};;
+  }
 }
 
 #

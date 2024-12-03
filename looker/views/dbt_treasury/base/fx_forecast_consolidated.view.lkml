@@ -25,6 +25,7 @@ view: fx_forecast_consolidated {
 
   dimension: unique_key {
     type: string
+    primary_key: yes
     sql: ${TABLE}.unique_key ;;
     description: "PK. Surrogate of currency, direction, forecast_type & forecast_date."
   }

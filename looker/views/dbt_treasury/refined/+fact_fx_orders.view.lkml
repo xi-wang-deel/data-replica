@@ -43,6 +43,18 @@ view: +fact_fx_orders {
     description: "Count of fx_orders"
     sql: ${fx_orders_id} ;;
   }
+  measure: total_source_amount {
+    type: sum
+    value_format_name: currency_value_format
+    description: "Sum of source amount."
+    sql: ${source_amount} ;;
+  }
+    measure: total_destination_amount {
+    type: sum
+    value_format_name: negative_currency_value_format
+    description: "Sum of destination amount."
+    sql: ${destination_amount} ;;
+  }
   measure: total_admin_fx_trades {
     type: count_distinct
     value_format_name: decimal_0
