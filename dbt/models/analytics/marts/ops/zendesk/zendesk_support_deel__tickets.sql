@@ -366,11 +366,14 @@ select
     t.eor_quote_decision,
     t.product_area,
     t.request_type,
-    rci.last_chat_load_root_cause,
-    rci.root_cause_team,
-    iff(rci.root_cause_domain_mapping = 'Payroll Calulations', 'Payroll Calculations', rci.root_cause_domain_mapping) as custom_domain,
-    rci.domain_product_team_mapping,
-    rci.program_mapping,
+    rci.last_chat_load_root_cause, --to be deleted
+    rci.root_cause_team, -- to be deleted
+    coalesce(
+        t.custom_domain,
+        iff(rci.root_cause_domain_mapping = 'Payroll Calulations', 'Payroll Calculations', rci.root_cause_domain_mapping)
+    ) as custom_domain,
+    coalesce(t.custom_product_team, rci.domain_product_team_mapping) as domain_product_team_mapping,
+    rci.program_mapping,--to be deleted
     jira.team_owning_the_request as jira_escalated_team_owner,
     iff(jira.has_jira_l4_escalation >= 1 and t.jira_escalated_at is not null, true, false) as is_escalated_to_jira_eng_l3,
     coalesce(t.custom_root_cause_support, original_ticket.custom_root_cause_support) as custom_root_cause_support,

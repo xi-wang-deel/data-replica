@@ -73,6 +73,32 @@ final as (
         rcm.contract_type,
         rcm.product_feature_list,
         rcm.relevant_ops_team,
+        regexp_replace(
+            regexp_replace(
+                regexp_replace(
+                    regexp_replace(
+                        rcm.product_team,
+                        '^product_team_', '' -- Remove 'product_team_' at the start
+                    ),
+                    '_product_team$', '' -- Remove '_product_team' at the end
+                ),
+                '___', ' & ' -- Replace '___' with ' & '
+            ),
+            '_', ' ' -- Replace single underscores with spaces
+        ) as formatted_product_team,
+        regexp_replace(
+            regexp_replace(
+                regexp_replace(
+                    regexp_replace(
+                        rcm.domain,
+                        '^domain_', '' -- Remove 'domain_' at the start
+                    ),
+                    '_domain', '' -- Remove '_domain' at the end
+                ),
+                '___', ' & ' -- Replace '___' with ' & '
+            ),
+            '_', ' ' -- Replace single underscores with spaces
+        ) as formatted_domain,
 
         -- Numerics
 

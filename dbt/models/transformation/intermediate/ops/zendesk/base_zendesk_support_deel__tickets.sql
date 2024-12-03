@@ -34,6 +34,21 @@ with tickets as (
     from {{ ref('stg_zendesk_support_deel__tickets') }}
 ),
 
+root_causes_custom_mappings as (
+    select *
+    from {{ ref('stg_zendesk_support_deel__root_causes_custom_object_mapping') }}
+),
+
+field_option as (
+    select
+        fo.*,
+        iff(fo.name = 'Payroll Calulations', 'Payroll Calculations', fo.name) as name_reformatted
+    from {{ ref('stg_zendesk_support_deel__tickets_field_option') }} as fo
+    where
+        fo.value like '%_product_team'
+        or fo.value like '%_domain'
+),
+
 business_unit_zendesk_mapping as (
     select *
     from {{ ref('business_unit_zendesk_mapping') }}
@@ -142,6 +157,22 @@ channel_mappings as (
 
 ),
 
+domain_product_team_matching as (
+    select
+        cm.root_cause_raw_name,
+        cm.root_cause_display_name,
+        tfo1.name_reformatted as domain_label,
+        tfo2.name_reformatted as product_team_label
+
+    from
+        root_causes_custom_mappings as cm
+        left join field_option as tfo1
+            on cm.formatted_domain = lower(tfo1.name)
+        left join field_option as tfo2
+            on cm.formatted_product_team = lower(tfo2.name)
+    group by all
+),
+
 final as (
     select
 
@@ -213,8 +244,8 @@ final as (
         tickets.csat_answer1,
         tickets.csat_answer2,
         tickets.csat_additional_feedback,
-        tickets.custom_domain,
-        tickets.custom_product_team,
+        coalesce(tfo1.name_reformatted, cm.domain_label) as custom_domain,
+        coalesce(tfo2.name_reformatted, cm.product_team_label) as custom_product_team,
         coalesce(buzm.business_unit, 'no_business_unit_attributed') as business_unit, -- used for core modeling
         coalesce(buzm.primary_product_code, 'no_primary_product_attributed') as primary_product_code, -- used for core modeling
         tickets.internal_help_reason,
@@ -302,6 +333,8 @@ final as (
 
     from
         tickets
+        left join domain_product_team_matching as cm
+            on tickets.custom_root_cause_support = cm.root_cause_raw_name
         left join channel_mappings as channel
             on tickets.ticket_id = channel.ticket_id
         left join sf_tier as sft
@@ -320,6 +353,10 @@ final as (
             on tickets.ticket_form_id = ticket_form.form_id
         left join business_unit_zendesk_mapping as buzm
             on tickets.custom_product_team = buzm.custom_product_team
+        left join field_option as tfo1
+            on tickets.custom_domain = tfo1.value
+        left join field_option as tfo2
+            on tickets.custom_product_team = tfo2.value
     -- removes duplicates due to sunshine error --noqa
     where contains(all_tags.all_tags_aggregated, 'sunshine_error1201') = false --noqa
         and tickets.status != 'deleted'
