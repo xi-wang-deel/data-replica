@@ -1,4 +1,4 @@
--- rpt_fintech_revenue_monthly_rev_shift
+-- rpt_fintech_revenue_monthly_rev_shift.sql
 
 {{ config(
     materialized = 'table',

@@ -256,9 +256,9 @@ jobs:
         run: |
           python3 orchestration/dbt_test/dbt_tag_sequencing_check.py      
 
-      - name: dbt lkml combined changes check
+      - name: files types combined changes check
         run: |
-          python3 orchestration/dbt_test/dbt_lkml_combined_changes_check.py          
+          python3 orchestration/dbt_test/files_types_combined_changes_check.py          
 
       - name: validate impact analysis configs
         run: |

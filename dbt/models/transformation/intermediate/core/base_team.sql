@@ -1,4 +1,4 @@
--- base_team
+-- base_team.sql
 
 {{ config(
     materialized = 'table',

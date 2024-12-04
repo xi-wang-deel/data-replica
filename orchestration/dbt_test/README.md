@@ -217,13 +217,14 @@ See code [here.](dbt_tag_sequencing_check.py)
 </details>
 
 <details>
-<summary> dbt_lkml_combined_changes_check.py </summary><p></p>
+<summary> files_types_combined_changes_check.py </summary><p></p>
 
-The check is for alerting developers of file changes that combine both Looker and Non-Looker file types. This alert is to ensure that developers take proper steps in validating Looker changes through the Looker UI.
-
+The check is for alerting developers of file changes that combine different files types. Two scenarios are checked: 
+- Looker and non-Looker files changes: looks for changes that combine both Looker and Non-Looker file types. This alert is to ensure that developers take proper steps in validating Looker changes through the Looker UI. 
 We execute lkml Validation directly in the Looker tool. Without properly validating our code, we can miss syntax errors that have widespread impacts across the Looker platform.
+- Core and non-core dbt models changes: looks for changes that combine both core and non-core dbt model files, as the PR review process is not the same for these two file types.
 
-See code [here.](dbt_lkml_combined_changes_check.py)
+See code [here.](files_types_combined_changes_check.py)
 
 </details>
 

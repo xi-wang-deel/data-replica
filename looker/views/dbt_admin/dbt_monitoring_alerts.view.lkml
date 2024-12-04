@@ -1,4 +1,5 @@
 view: dbt_monitoring_alerts {
+
   sql_table_name:
     -- if dev -- dev_analytics.data_internal.dbt_monitoring_alerts
     -- if prod -- analytics.data_internal.dbt_monitoring_alerts
