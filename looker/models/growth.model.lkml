@@ -644,7 +644,7 @@ explore: paid_channels_targets {
 explore: paid_search_keywords {
   join: marketing_campaigns {
     relationship: many_to_one
-    fields: [campaign_name, campaign_group, campaign_audience, campaign_country_code, campaign_details, campaign_region, campaign_tier, campaign_type, geo_info, funnel_stage, marketing_program]
+    fields: [campaign_name, campaign_group, campaign_audience, campaign_country_code, campaign_details, campaign_region, campaign_tier, campaign_type, geo_info, funnel_stage, marketing_program, flag_evergreen_campaigns]
     sql_on: lower(${paid_search_keywords.utm_medium}) = lower(${marketing_campaigns.utm_medium})
           and lower(${paid_search_keywords.utm_source}) = lower(${marketing_campaigns.utm_source})
           and lower(${paid_search_keywords.utm_campaign}) = lower(${marketing_campaigns.campaign_join_key});;

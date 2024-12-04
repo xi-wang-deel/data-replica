@@ -42,6 +42,8 @@ view: paid_marketing_performance {
   }
 
   dimension: is_free_spend {
+    group_label: "Flags"
+    label: "Flag: Is Free Ad-SPend"
     type: yesno
     sql: ${TABLE}."IS_FREE_SPEND" ;;
     description: "Flags whether a marketing spend is free (yes) or paid (no). Set to no to exclude free ad costs from metrics; set to yes to view and analyze free spend ads."
@@ -280,6 +282,12 @@ view: paid_marketing_performance {
         when ${paid_marketing_performance.combo_region_tier} = 'EMEA-T5' then 'EMEA-T5'
         when ${paid_marketing_performance.combo_region_tier} = 'WW' then 'WW'
         else 'other' end;;
+  }
+
+  dimension: flag_evergreen_campaigns {
+    hidden: yes
+    type: string
+    sql: ${marketing_campaigns.flag_evergreen_campaigns};;
   }
 
 #dynamic_period_over_period_comparison

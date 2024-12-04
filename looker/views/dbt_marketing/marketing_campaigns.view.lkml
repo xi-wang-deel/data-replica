@@ -177,6 +177,18 @@ view: marketing_campaigns {
         end;;
   }
 
+  dimension: flag_evergreen_campaigns {
+    group_label: "Flags"
+    label: "Flag: Is Evergreen Campaign"
+    type: string
+    sql: case when ${marketing_program} = 'abm' then 'no'
+            when ${campaign_group} = 'decision' then 'no'
+              when ${campaign_group} = 'community' then 'no'
+            when ${marketing_program} = 'cycle' then 'no'
+          else 'yes'
+        end;;
+  }
+
   dimension: marketing_program_and_source {
     hidden: yes
     type: string
