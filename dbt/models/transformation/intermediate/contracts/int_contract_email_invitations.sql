@@ -33,11 +33,11 @@ contract_events as (
         type = 'EMAIL_SENT'
         and payload_type in (
             'PEO_EMPLOYEE_SIGNUP_INVITATION',
+            'PEO_GENERAL_ONBOARDING',
             'DIRECT_EMPLOYEE_SIGNUP_INVITATION',
             'DIRECT_EMPLOYEE_SIGNUP_INVITATION_KLARNA_SPECIFIC',
             'GP_EMPLOYEE_ACTIVATE_ACCOUNT'
         )
-
 ),
 
 ic_contract_action_events as (
@@ -127,7 +127,7 @@ peo_invitations as (
         left join contract_events as ce
             on
                 c.contract_id = ce.contract_id
-                and ce.email_template_name = 'PEO_EMPLOYEE_SIGNUP_INVITATION'
+                and ce.email_template_name in ('PEO_EMPLOYEE_SIGNUP_INVITATION', 'PEO_GENERAL_ONBOARDING')
         left join aws_emails as aws
             on
                 coalesce(c.invited_contractor_email, p.email) = aws.invited_worker_email
