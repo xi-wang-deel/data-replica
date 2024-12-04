@@ -171,6 +171,7 @@ class ZendeskApiOperator(BaseOperator, SkipMixin):
 
     def _get_ticket_metric_events(self):
         from_time = Variable.get("zendesk_metric_events_start_time", "0")
+        to_time = int(Variable.get("zendesk_metric_events_end_time", "0"))
         endpoint_url = (
             self.base_url + "/incremental/ticket_metric_events?start_time=" + from_time
         )
@@ -188,7 +189,7 @@ class ZendeskApiOperator(BaseOperator, SkipMixin):
             all_keys = all_keys.union(
                 set().union(*(d.keys() for d in links.get("ticket_metric_events")))
             )
-            if links.get("end_of_stream"):
+            if links.get("end_of_stream") or (to_time != 0 and to_time < end_time):
                 break
 
         Variable.set("zendesk_metric_events_start_time", end_time)
