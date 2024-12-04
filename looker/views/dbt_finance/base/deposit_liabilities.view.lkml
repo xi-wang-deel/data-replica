@@ -152,8 +152,18 @@ view: deposit_liabilities {
 
   dimension: fx_rate {
     type: number
+    group_label: " FX"
+    value_format_name: decimal_4
     sql: ${TABLE}.fx_rate ;;
     description: "fx rate generated on a daily basis from int_forex model"
+  }
+
+  dimension: fx_rate_2023_eoy {
+    type: number
+    group_label: " FX"
+    value_format_name: decimal_4
+    sql: ${TABLE}.fx_rate_2023_eoy ;;
+    description: "2023-12-31 fx rate which is generated from int_forex model"
   }
 
   dimension: amount_usd {
@@ -165,6 +175,15 @@ view: deposit_liabilities {
     description: "invoice amount converted to USD amount based current daily forex rates"
   }
 
+
+  dimension: invoice_amount_usd_fx_2023_eoy {
+    type: number
+    group_label: " USD"
+    value_format_name: decimal_2
+    label: "Amount USD (2023 FX)"
+    sql: ${TABLE}.invoice_amount_usd_fx_2023_eoy ;;
+    description: "this field converts invoice amount to a USD amount by dividing 2023-12-31 rate for that specific currency"
+  }
 
   dimension: invoice_amount_usd {
     type: number

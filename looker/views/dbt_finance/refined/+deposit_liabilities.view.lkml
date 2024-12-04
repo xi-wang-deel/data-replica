@@ -20,6 +20,13 @@ view: +deposit_liabilities {
 ##################
 
 #{
+  parameter: amount_usd_parameter_filter {
+    description: ""
+    type: string
+    allowed_value: { value: "Invoice Amount USD" }
+    allowed_value: { value: "Todays FX - Amount USD" }
+    allowed_value: { value: "2023 EOY FX - Amount USD" }
+  }
 #}
 
 ##################
@@ -85,6 +92,7 @@ view: +deposit_liabilities {
 #{
   measure: sum_amount_lc {
     type: sum
+    group_label: " LC"
     sql: ${TABLE}.amount;;
     description: "transactional value in local currency"
     value_format_name: million_thousand_value_format
@@ -93,6 +101,7 @@ view: +deposit_liabilities {
 
   measure: sum_amount_usd {
     type: sum
+    group_label: " USD"
     label: " Sum Amount USD (Today FX)"
     sql: ${amount_usd};;
     description: "transactional value in USD calculated with current daily fx rates"
@@ -100,8 +109,19 @@ view: +deposit_liabilities {
     drill_fields: [detail*]
   }
 
+  measure: sum_invoice_amount_usd_fx_2023_eoy {
+    type: sum
+    group_label: " USD"
+    label: " Sum Amount USD (2023 FX)"
+    sql: ${invoice_amount_usd_fx_2023_eoy};;
+    description: "transactional value in USD calculated with current 2023-12-31 fx rates"
+    value_format_name: million_thousand_value_format
+    drill_fields: [detail*]
+  }
+
   measure: sum_invoice_amount_usd {
     type: sum
+    group_label: " USD"
     label: " Sum Invoice Amount USD"
     sql: ${invoice_amount_usd};;
     description: "transactional value in USD"
@@ -111,6 +131,7 @@ view: +deposit_liabilities {
 
   measure: sum_deposit_amount_lc {
     type: sum
+    group_label: " LC"
     filters: [transaction_type: "deposit"]
     sql: ${TABLE}.amount;;
     description: "sum_deposit_amount in contract currency"
@@ -120,6 +141,7 @@ view: +deposit_liabilities {
 
   measure: sum_refund_amount_lc {
     type: sum
+    group_label: " LC"
     filters: [transaction_type: "refund"]
     sql: ${TABLE}.amount;;
     description: "sum_refund_amount in contract currency"
@@ -129,6 +151,7 @@ view: +deposit_liabilities {
 
   measure: sum_deposit_amount_usd {
     type: sum
+    group_label: " USD"
     filters: [transaction_type: "deposit"]
     sql: ${TABLE}.invoice_amount_usd_todays_fx_rate;;
     description: "sum_deposit_amount converted to USD with daily rates"
@@ -138,6 +161,7 @@ view: +deposit_liabilities {
 
   measure: sum_refund_amount_usd {
     type: sum
+    group_label: " USD"
     filters: [transaction_type: "refund"]
     sql: ${TABLE}.invoice_amount_usd_todays_fx_rate;;
     description: "sum_refund_amount converted to USD with daily rates"
@@ -145,6 +169,17 @@ view: +deposit_liabilities {
     drill_fields: [detail*]
   }
 
+  measure: amount_usd_parameter {
+    type: number
+    description: "Invoice amount selection"
+    value_format_name: million_thousand_value_format
+    sql:
+    CASE
+      WHEN {% parameter amount_usd_parameter_filter %} = 'Invoice Amount USD' THEN ${sum_invoice_amount_usd}
+      WHEN {% parameter amount_usd_parameter_filter %} = 'Todays FX - Amount USD' THEN ${sum_amount_usd}
+      WHEN {% parameter amount_usd_parameter_filter %} = '2023 EOY FX - Amount USD' THEN ${sum_invoice_amount_usd_fx_2023_eoy}
+      END ;;
+  }
 #}
 
 }
