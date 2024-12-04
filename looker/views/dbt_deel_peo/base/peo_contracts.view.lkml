@@ -1347,7 +1347,7 @@ view: peo_contracts {
     ]
     group_label: "Status"
     description: "Timestamp when CSA is signed"
-    sql: ${TABLE}.peo_csa_signed_at ;;
+    sql: ${TABLE}.msa_client_signed_at ;;
   }
 
   dimension_group: invitation_email_sent {
