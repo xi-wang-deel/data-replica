@@ -69,6 +69,10 @@ models:
         description: |
           {{ doc("stg_api_calcom_deel__bookings__salesforce_opportunity_id") }}
 
+      - name: requestor_email_id
+        description: |
+          {{ doc("fact_calcom_bookings__requestor_email_id") }}
+
       - name: attendees_email_list
         description: |
           {{ doc("int_calcom_bookings__attendees_email_list") }}

@@ -12,3 +12,6 @@ Direct Manager email defined in the Deel platform
 Direct Manager Name defined in the Deel platform
 {% enddocs %}
 
+{% docs fact_calcom_bookings__requestor_email_id %}
+The hashed email of the individual who requested/booked the event.
+{% enddocs %}

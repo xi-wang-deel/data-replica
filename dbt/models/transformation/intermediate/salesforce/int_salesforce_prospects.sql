@@ -212,6 +212,7 @@ marketing_programs_fixed as (
 final as (
     select
         {{ dbt_utils.generate_surrogate_key(['contact_id', 'lead_id']) }} as prospect_id,
+        {{ dbt_utils.generate_surrogate_key(['prospect_email']) }} as prospect_email_id,
         *,
         coalesce(count(iff(account_id is not null, prospect_id, null)) over (partition by account_id), 0) as account_num_prospects,
         iff(account_num_prospects = 0, 1, account_num_prospects) as account_multiplier,

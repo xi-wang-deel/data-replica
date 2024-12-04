@@ -54,6 +54,8 @@ final as (
         end as location,
         b.location_details,
         b.salesforce_opportunity_id,
+        b.responses:email::string as requestor_email_address,
+        b.responses:guests as guests_email_list,
         r.attendees_email_list,
         r.attendees_name_list,
 
