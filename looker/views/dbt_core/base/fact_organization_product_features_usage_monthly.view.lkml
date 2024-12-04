@@ -1,7 +1,7 @@
-view: fact_organization_product_usage_daily {
+view: fact_organization_product_features_usage_monthly {
   sql_table_name:
-   -- if dev -- dev_analytics.core.fact_organization_product_features_usage_daily
-   -- if prod -- analytics.core.fact_organization_product_features_usage_daily
+   -- if dev -- dev_analytics.core.fact_organization_product_features_usage_monthly
+   -- if prod -- analytics.core.fact_organization_product_features_usage_monthly
    ;;
 
 ##################
@@ -34,15 +34,10 @@ view: fact_organization_product_usage_daily {
   dimension_group: reporting {
     type: time
     timeframes: [
-      date,
-      week,
-      month,
-      day_of_week,
-      day_of_week_index,
-      day_of_month
+      month
     ]
-    sql: ${TABLE}.reporting_date ;;
-    description: "Date field formatted as a timestamp"
+    sql: ${TABLE}.reporting_month ;;
+    description: "Reporting month. When a month is completed - it displays last day of a month. If a month is current month - it displays most recent date from the PDH model."
   }
 
   dimension: organization_id {

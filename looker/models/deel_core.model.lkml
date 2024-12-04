@@ -75,15 +75,15 @@ explore: fact_region_segment_product_monthly {
   }
 }
 
-explore: fact_organization_product_usage_daily {
-  label: "Product Data Hub: Core Deel Product KPIs (Daily KPIs by Org)"
-  view_label: "» Product Data Hub: Core Deel Product KPIs (Daily KPIs by Org)"
-  description: "This explore contains organization level product metrics at the granularity of organization / date. We join to Organization metadata."
+explore: fact_organization_product_features_usage_monthly {
+  label: "Product Data Hub: Core Deel Product KPIs (Monthly KPIs by Org)"
+  view_label: "» Product Data Hub: Core Deel Product KPIs (Monthly KPIs by Org)"
+  description: "This explore contains organization level product metrics at the granularity of organization / month. We join to Organization metadata."
   join: dim_organization {
     view_label: "Organization"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_organization_product_usage_daily.organization_id} = to_char(${dim_organization.organization_id}) ;;
+    sql_on: ${fact_organization_product_features_usage_monthly.organization_id} = to_char(${dim_organization.organization_id}) ;;
   }
 
   join: salesforce_users {

@@ -1,6 +1,6 @@
-include: "/looker/views/dbt_core/base/fact_organization_product_usage_daily.view.lkml"
+include: "/looker/views/dbt_core/base/fact_organization_product_features_usage_monthly.view.lkml"
 
-view: +fact_organization_product_usage_daily {
+view: +fact_organization_product_features_usage_monthly {
 
 
 ##################
@@ -11,7 +11,7 @@ view: +fact_organization_product_usage_daily {
 
 ## Owner:'Maciej Szturo' ;;
 ## Created date:06/24/24;;
-## Description: 'Refined model fact_organization_product_features_usage_daily. Model is the SSOT for all product data on Organization level
+## Description: 'Refined model fact_organization_product_features_usage_monthly. Model is the SSOT for all product data on Organization level
 ##               and it aims to standardize reporting across all products and ensure unified naming conventions for metrics.';
 
 #}
@@ -113,16 +113,6 @@ view: +fact_organization_product_usage_daily {
     description: "Use this parameter to select a product item to track."
   }
 
-  parameter: timeframe_picker {
-    label: "Parameter: Date Aggregation"
-    type: string
-    allowed_value: { value: "Day" }
-    allowed_value: { value: "Week" }
-    allowed_value: { value: "Month" }
-    default_value: "Month"
-    description: "Use this parameter to select a date cadence (daily / weekly/ monthly)"
-  }
-
 #}
 
 ############
@@ -133,7 +123,7 @@ view: +fact_organization_product_usage_daily {
 
   set: detail {
     fields: [
-      reporting_date,
+      reporting_month,
       organization_id,
       feature_name,
       feature_category,
@@ -151,25 +141,6 @@ view: +fact_organization_product_usage_daily {
 ###########################
 #----CUSTOM DIMENSIONS----#
 ###########################
-
-  dimension: dynamic_timeframe_observed {
-    type: string
-    sql:
-        -- Due to the fact we have daily records of each feature per organization we cannot apply standard weekly/monthly aggregation.
-        -- As a result following logic was applied for each of timeframe picker values:
-        --    day: use date
-        --    week: use records from 1st day of the week (Monday)
-        --    month: use records from last day of the month or previous day if month hasn't ended yet
-        case
-          when {% parameter timeframe_picker %} = 'Day' then ${reporting_date}
-          when {% parameter timeframe_picker %} = 'Week' and ${reporting_day_of_week_index} + 1 = 1 then ${reporting_week}
-          when {% parameter timeframe_picker %} = 'Month' and (last_day(${reporting_date}::date) = ${reporting_date}::date or ${reporting_date}::date = current_date() - 2) then ${reporting_month}
-        end ;;
-    description: "Date of a product item adoption. Use Product Item to track parameter to select a product item to track:
-                    - Day - you will see data on a daily basis
-                    - Week - wou will see a weekly snapshot data from each Monday
-                    - Month - you will see a monthly snapshot data from last day of each month or last available date for current month"
-  }
 
   dimension: feature_name_clean {
     type: string

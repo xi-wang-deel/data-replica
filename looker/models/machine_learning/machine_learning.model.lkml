@@ -8,8 +8,6 @@ include: "/looker/views/machine_learning/*/*.view.lkml"
 
 include: "/looker/views/dbt/dim_country.view.lkml"
 
-include: "/looker/views/dbt_core/*/*fact_organization_product_usage_daily.view.lkml"
-
 include: "/looker/views/dbt_marketing/*/*salesforce_users.view.lkml"
 
 include: "/looker/views/dbt_postgres_rds/dim_organization.view.lkml"
