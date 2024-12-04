@@ -437,6 +437,7 @@ quality_cat as (
             when
                 has_payslip_published_ontime = true
                 and was_payment_ontime = true
+                and was_payroll_published_ontime = true
                 then 'perfect'
             else 'satisfactory'
         end as payroll_external_timeliness,
@@ -478,6 +479,7 @@ quality_cat as (
                 and was_payment_ontime = true
                 and has_single_g2n_uploaded = true
                 and has_single_liability_uploaded = true
+                and was_payroll_published_ontime = true
                 -- and has_termination_completed_ontime
                 -- and has_timeoff_completed_ontime
                 -- and has_datachange_completed_ontime
