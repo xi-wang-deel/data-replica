@@ -4,13 +4,6 @@ This document outlines various data integrity checks and automated Slack notific
 
 ## Query Details
 
-### Run Time Performance (Weekly)
-* **Purpose:** Evaluate the runtime performance of our dbt models on a weekly basis.
-* **Threshold:** Identify models that have had over a 25% increase in runtime in the last 7 days, compared to the average last 30 days. Only consider models with a runtime over 3 mins.
-* **Query:** [dbt_worst_performers](dbt_worst_performers.sql)
-* **Alert Output:**
-<img width="602" alt="Screenshot 2024-11-07 at 12 06 39 PM" src="https://github.com/user-attachments/assets/b94231e8-1e89-417e-8cb8-173ebb4725f9">
-
 ### Core Revenue Comparison (Daily)
 * **Purpose:** Compare the intermediate SSOT with the incremental metrics table to alert to large differences.
 * **Threshold:** Only report for instances where the difference is over 10K.

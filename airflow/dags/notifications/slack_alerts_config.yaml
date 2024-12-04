@@ -48,17 +48,6 @@
   query_path: alert_queries/risky_payment_query.sql
   dbt_command: "dbt --use-experimental-parser build -s tag:risky_payments"
 
-- name: dbt_worst_performers
-  owner: data_platform
-  type: send_query_results_loop
-  schedule_interval: '0 10 * * 1'
-  channel: C0514AZSN9Z
-  message: |
-    A dbt model owned by your group showed a increase in model run-time last week. Please review the performance and report back any possible improvements.
-    cc: <!subteam^S06H6R3UG7K>
-  query_path: alert_queries/data_platform/dbt_worst_performers.sql
-  slack_users_column: slack_group_id
-
 - name: fivetran_mar_delta_over_25_perc
   owner: data_platform
   type: send_query_results
