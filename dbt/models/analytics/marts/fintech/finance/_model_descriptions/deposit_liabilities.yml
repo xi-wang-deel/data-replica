@@ -92,9 +92,17 @@ models:
         description: |
           {{ doc("int_deposit_liabilities__invoice_amount_usd_todays_fx_rate") }}
 
+      - name: invoice_amount_usd_fx_2023_eoy
+        description: |
+          {{ doc("int_deposit_liabilities__invoice_amount_usd_fx_2023_eoy") }}          
+
       - name: fx_rate
         description: |
           {{ doc("int_deposit_liabilities__fx_rate") }}
+
+      - name: fx_rate_2023_eoy
+        description: |
+          {{ doc("int_deposit_liabilities__fx_rate_2023_eoy") }}
 
       - name: contract_name
         description: |

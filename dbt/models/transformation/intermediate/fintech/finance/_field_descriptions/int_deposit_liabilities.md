@@ -101,8 +101,16 @@ Surrogate key generated from contract_id and invoice_id
 this field converts invoice amount to a USD amount by dividing todays USD rate for that specific currency
 {% enddocs %}
 
+{% docs int_deposit_liabilities__invoice_amount_usd_fx_2023_eoy %}
+this field converts invoice amount to a USD amount by dividing 2023-12-31 rate for that specific currency
+{% enddocs %}
+
 {% docs int_deposit_liabilities__fx_rate %}
 daily fx rate which is generated from int_forex model
+{% enddocs %}
+
+{% docs int_deposit_liabilities__fx_rate_2023_eoy %}
+2023-12-31 fx rate which is generated from int_forex model
 {% enddocs %}
 
 {% docs int_deposit_liabilities__status %}

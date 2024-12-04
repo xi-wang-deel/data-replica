@@ -8,13 +8,17 @@
   )
 }}
 
-with today_forex as (
+with forex as (
     select
         fx_rate,
         conversion_date,
-        to_currency
+        to_currency,
+        date_trunc(day, conversion_date) = current_date() as is_today_fx,
+        date_trunc(day, conversion_date) = '2023-12-31' as is_2023_eoy_fx
     from {{ ref('int_forex') }}
-    where date_trunc(day, conversion_date) = current_date()
+    where
+        date_trunc(day, conversion_date) = current_date()
+        or date_trunc(day, conversion_date) = '2023-12-31'
 ),
 
 contracts as (
@@ -154,6 +158,8 @@ final as (
         u.invoice_amount_usd,
         round((u.amount / fx.fx_rate), 2) as invoice_amount_usd_todays_fx_rate,
         fx.fx_rate,
+        round((u.amount / fx_2023.fx_rate), 2) as invoice_amount_usd_fx_2023_eoy,
+        fx_2023.fx_rate as fx_rate_2023_eoy,
         -- Booleans
         u.is_contract_refunded_off_platform,
         u.is_money_received_at_missing,
@@ -164,8 +170,16 @@ final as (
     -- Timestamps
 
     from unioned as u
-        inner join today_forex as fx
-            on u.deposit_currency = fx.to_currency
+        left join forex as fx
+            on
+                u.deposit_currency = fx.to_currency
+                and fx.is_today_fx
+
+        left join forex as fx_2023
+            on
+                u.deposit_currency = fx_2023.to_currency
+                and fx_2023.is_2023_eoy_fx
+
         inner join contracts as c
             on u.contract_id = c.contract_id
 )

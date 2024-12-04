@@ -38,6 +38,8 @@ with final as (
         invoice_amount_usd,
         invoice_amount_usd_todays_fx_rate,
         fx_rate,
+        invoice_amount_usd_fx_2023_eoy,
+        fx_rate_2023_eoy,
         -- Booleans
         is_contract_refunded_off_platform,
         is_money_received_at_missing,
