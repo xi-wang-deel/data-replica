@@ -43,6 +43,7 @@ with final as (
         -- Timestamps
         bgc.completed_at,
         bgc.requested_at,
+        bgc.response['approvedat']::timestamp_ntz as approved_at,
         bgc.created_at,
         bgc.updated_at
 

@@ -58,6 +58,7 @@ with final as (
         -- Timestamps
         bc.requested_at,
         bc.completed_at,
+        bc.approved_at,
         bc.created_at,
         bc.updated_at
     from

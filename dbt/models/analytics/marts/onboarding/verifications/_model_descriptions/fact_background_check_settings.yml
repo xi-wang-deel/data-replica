@@ -1,0 +1,73 @@
+version: 2
+
+models:
+  - name: fact_background_check_settings
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+      Table that contains data on all BGC settings organizations have chosen, including automatic, signature and storage
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("fact_background_check_settings__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: background_check_setting_id
+        description: |
+          {{ doc("stg_deel_verifications__background_check_settings__background_check_setting_id") }}
+
+      - name: background_check_setting_public_id
+        description: |
+          {{ doc("stg_deel_verifications__background_check_settings__background_check_setting_public_id") }}
+
+      - name: check_individual_item_id
+        description: |
+          {{ doc("stg_deel_verifications__background_check_automation_settings__check_individual_item_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_verifications__background_check_settings__organization_id") }}
+
+      - name: package_id
+        description: |
+          {{ doc("stg_deel_verifications__background_check_automation_settings__package_id") }}
+
+      - name: team_id
+        description: |
+          {{ doc("stg_deel_verifications__background_check_automation_settings__team_id") }}
+
+      - name: allow_background_check_storage
+        description: |
+          {{ doc("stg_deel_verifications__background_check_settings__allow_background_check_storage") }}
+
+      - name: auto_create_background_check
+        description: |
+          {{ doc("stg_deel_verifications__background_check_settings__auto_create_background_check") }}
+
+      - name: request_background_check_on_eor_quote_generation
+        description: |
+          {{ doc("stg_deel_verifications__background_check_settings__request_background_check_on_eor_quote_generation") }}
+
+      - name: is_contractor_blocked
+        description: |
+          {{ doc("stg_deel_verifications__background_check_signature_dependencies_settings__is_contractor_blocked") }}
+
+      - name: is_eor_blocked
+        description: |
+          {{ doc("stg_deel_verifications__background_check_signature_dependencies_settings__is_eor_blocked") }}
+
+      - name: is_signature_dependency_enabled
+        description: |
+          {{ doc("stg_deel_verifications__background_check_signature_dependencies_settings__is_enabled") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_verifications__background_check_settings__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_verifications__background_check_settings__updated_at") }}

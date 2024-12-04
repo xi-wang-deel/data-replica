@@ -91,6 +91,12 @@ view: dim_user {
     sql: ${TABLE}."LAST_LOGIN_METHOD" ;;
   }
 
+  dimension: preferred_language {
+    description: "What language the user has chosen for the Deel App"
+    type: string
+    sql: ${TABLE}."PREFERRED_LANGUAGE" ;;
+  }
+
   dimension: can_fallback_to_email_otp {
     description: "If there is a problem with the MFA, the user can fallback to email authentification"
     type: string

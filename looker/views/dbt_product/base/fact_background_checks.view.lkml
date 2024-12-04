@@ -272,6 +272,21 @@ view: fact_background_checks {
     description: "Timestamp of record last update"
   }
 
+  dimension_group: approved_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.approved_at ;;
+    description: "Timestamp of record approval by the client"
+  }
+
 #}
 
 }

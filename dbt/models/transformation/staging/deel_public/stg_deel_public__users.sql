@@ -33,6 +33,7 @@ with final as (
         lastlogindata,
         backup_email,
         othersource as other_source,
+        lang as preferred_language,
 
         -- Booleans
         can_fallback_to_email_otp,

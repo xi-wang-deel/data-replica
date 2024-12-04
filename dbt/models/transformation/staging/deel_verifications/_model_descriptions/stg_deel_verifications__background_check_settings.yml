@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: stg_deel_verifications__background_check_settings
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+      Table that replicates the BGC settings from BE
+
+    columns:
+      - name: background_check_setting_id
+        description: |
+          {{ doc("stg_deel_verifications__background_check_settings__background_check_setting_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: background_check_setting_public_id
+        description: |
+          {{ doc("stg_deel_verifications__background_check_settings__background_check_setting_public_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_verifications__background_check_settings__organization_id") }}
+
+      - name: allow_background_check_storage
+        description: |
+          {{ doc("stg_deel_verifications__background_check_settings__allow_background_check_storage") }}
+
+      - name: auto_create_background_check
+        description: |
+          {{ doc("stg_deel_verifications__background_check_settings__auto_create_background_check") }}
+
+      - name: request_background_check_on_eor_quote_generation
+        description: |
+          {{ doc("stg_deel_verifications__background_check_settings__request_background_check_on_eor_quote_generation") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_verifications__background_check_settings__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_verifications__background_check_settings__updated_at") }}

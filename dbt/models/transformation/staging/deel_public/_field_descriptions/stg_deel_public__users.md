@@ -1,4 +1,4 @@
-# stg_deel_public__deel_public_users
+# stg_deel_public__users
 
 {% docs deel_public_users__user_id %}
 The id associated with a user's account which can contain more than a user profile id 

@@ -60,6 +60,8 @@ include: "../views/dbt_payroll/payroll/*/*fact_payslips.view.lkml"
 
 include: "../views/dbt_product/fact_admin_tags.view.lkml"
 
+include: "../views/dbt_product/base/fact_background_check_settings.view.lkml"
+
 include: "../views/dbt_sales/customer_success_manager.view.lkml"
 
 
@@ -820,6 +822,11 @@ explore: eor_contracts {
     view_label: "EOR Take Deel to Your Next Employer"
     relationship: one_to_one
     sql_on: ${eor_contracts_base.eor_contract_id} = ${eor_contracts_base.eor_contract_id} ;;
+  }
+  join: fact_background_check_settings {
+    view_label: "BGC Settings"
+    relationship: many_to_many
+    sql_on: ${eor_contracts_base.organization_id} = ${fact_background_check_settings.organization_id} and ${eor_contracts_base.created_at_date} > ${fact_background_check_settings.created_at_date};;
   }
 }
 

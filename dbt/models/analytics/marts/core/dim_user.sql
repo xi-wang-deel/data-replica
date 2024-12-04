@@ -182,6 +182,7 @@ final as (
         ucc.user_contract_classifier,
         u.backup_email,
         u.other_source,
+        u.preferred_language,
 
         -- Booleans
         u.can_fallback_to_email_otp,

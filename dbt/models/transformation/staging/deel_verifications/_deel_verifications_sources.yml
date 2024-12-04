@@ -9,3 +9,6 @@ sources:
       - name: background_check_individual_item_prices
       - name: background_check_individual_items
       - name: background_check_packages
+      - name: background_check_settings
+      - name: background_check_signature_dependencies_settings
+      - name: background_check_automation_settings

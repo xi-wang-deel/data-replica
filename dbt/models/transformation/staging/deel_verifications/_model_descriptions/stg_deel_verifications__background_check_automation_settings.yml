@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: stg_deel_verifications__background_check_automation_settings
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+      Table that replicates the BGC automation settings from BE
+
+    columns:
+      - name: background_check_automation_setting_id
+        description: |
+          {{ doc("stg_deel_verifications__background_check_automation_settings__background_check_automation_setting_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: background_check_automation_setting_public_id
+        description: |
+          {{ doc("stg_deel_verifications__background_check_automation_settings__background_check_automation_setting_public_id") }}
+
+      - name: background_check_setting_id
+        description: |
+          {{ doc("stg_deel_verifications__background_check_settings__background_check_setting_id") }}
+
+      - name: check_individual_item_id
+        description: |
+          {{ doc("stg_deel_verifications__background_check_automation_settings__check_individual_item_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_verifications__background_check_automation_settings__organization_id") }}
+
+      - name: package_id
+        description: |
+          {{ doc("stg_deel_verifications__background_check_automation_settings__package_id") }}
+
+      - name: team_id
+        description: |
+          {{ doc("stg_deel_verifications__background_check_automation_settings__team_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_verifications__background_check_automation_settings__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_verifications__background_check_automation_settings__updated_at") }}

@@ -1189,6 +1189,13 @@ explore: contract {
       relationship: one_to_one
     }
 
+    join: fact_background_check_settings {
+      view_label: "VER BGC Settings"
+      type: left_outer
+      sql_on: ${dim_organization.organization_id} = ${fact_background_check_settings.organization_id} ;;
+      relationship: one_to_many
+    }
+
     join: fact_combined_background_checks {
       view_label: "VER BGC Manual vs Product"
       type: full_outer

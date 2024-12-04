@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: stg_deel_verifications__background_check_signature_dependencies_settings
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+      Table that replicates the BGC signature dependencies settings from BE
+
+    columns:
+      - name: background_check_signature_dependencies_setting_id
+        description: |
+          {{ doc("stg_deel_verifications__background_check_signature_dependencies_settings__background_check_signature_dependencies_setting_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: background_check_setting_id
+        description: |
+          {{ doc("stg_deel_verifications__background_check_settings__background_check_setting_id") }}
+
+      - name: is_enabled
+        description: |
+          {{ doc("stg_deel_verifications__background_check_signature_dependencies_settings__is_enabled") }}
+
+      - name: is_contractor_blocked
+        description: |
+          {{ doc("stg_deel_verifications__background_check_signature_dependencies_settings__is_contractor_blocked") }}
+
+      - name: is_eor_blocked
+        description: |
+          {{ doc("stg_deel_verifications__background_check_signature_dependencies_settings__is_eor_blocked") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_verifications__background_check_signature_dependencies_settings__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_verifications__background_check_signature_dependencies_settings__updated_at") }}
