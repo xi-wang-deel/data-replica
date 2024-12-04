@@ -1,14 +1,14 @@
 version: 2
 
 models:
-  - name: int_new_business_attribution
+  - name: int_tmp_attribution
     config:
       group: marketing
     description: |
       Data Owner: Petter Premberg, GTM
       Slack Channel ID: C04SEHYPA85
       
-      Fact table to be used for attribution analysis of new business opportunities. The grain here is product + touchpoint; 
+      Fact table to be used for attribution analysis of opportunities. The grain here is product + touchpoint; 
       an event triggered by a user interacting with one of our advertising elements (ads/on-site content, emails, banners etc). 
       We assign a weight (multiplier) to each touchpoint given the strength of each campaign's influence according to an even 
       touch attribution model.

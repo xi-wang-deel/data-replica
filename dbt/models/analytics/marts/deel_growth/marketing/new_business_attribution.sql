@@ -9,7 +9,7 @@
 
 with final as (
     select *
-    from {{ ref('int_new_business_attribution') }}
+    from {{ ref('int_tmp_attribution') }}
 )
 
 select *

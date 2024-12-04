@@ -14,8 +14,8 @@ with date_base as (
 ),
 
 opportunity_attribution as (
-    select * from {{ ref('int_new_business_attribution') }}
-    where sales_qualified_date is not null
+    select * from {{ ref('int_tmp_attribution') }}
+    where sales_qualified_date is not null and opportunity_type_gtm = 'new_logo'
 ),
 
 -- pre-opportunity attribution

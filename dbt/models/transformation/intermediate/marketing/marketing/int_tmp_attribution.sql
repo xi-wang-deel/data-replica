@@ -1,4 +1,4 @@
--- int_new_business_attribution
+-- int_tmp_attribution
 
 {{ config(
    schema = 'marketing',
@@ -17,7 +17,6 @@ with opportunities as (
         iff(sales_qualified_date is not null, 1, 0) as sales_qualified,
         iff(opportunity_won_date is not null, 1, 0) as closed_won
     from {{ ref('int_salesforce_opportunities') }}
-    where opportunity_type_gtm = 'new_logo'
 ),
 
 opportunity_line_items as (
@@ -25,11 +24,12 @@ opportunity_line_items as (
         opportunity_id,
         business_unit,
         primary_product_code,
+        opportunity_type_gtm,
         count(primary_product_code) over (partition by opportunity_id) as opportunity_num_items,
         sum(expected_mrr) as expected_mrr,
         sum(expected_mrr * 12) as expected_arr
     from {{ ref('int_salesforce_opportunity_line_items') }}
-    group by 1, 2, 3
+    group by 1, 2, 3, 4
 ),
 
 accounts as (
@@ -47,7 +47,6 @@ opportunity_contact_roles as (
 touchpoints as (
     select *
     from {{ ref('int_attribution_touchpoints') }}
-    where touchpoint_source != 'braze'
 ),
 
 touchpoints_with_opportunity_id as (
@@ -136,6 +135,7 @@ touchpoints_conversions as (
         topp.salesforce_campaign_name,
         topp.touchpoint_source,
         topp.qualifying_source_category,
+        coalesce(oli.opportunity_type_gtm, 'no_products') as opportunity_type_gtm,
         coalesce(oli.business_unit, 'no_business_unit_attributed') as business_unit,
         coalesce(oli.primary_product_code, 'no_primary_product_attributed') as primary_product_code,
         coalesce(topp.opportunity_owner_sub_region, 'no_sub_region_attributed') as opportunity_owner_sub_region,

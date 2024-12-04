@@ -6,7 +6,7 @@ models:
       group: marketing
     description: |
 
-      Fact table to be used for attribution analysis of new business opportunities. The grain here is product + touchpoint; 
+      Fact table to be used for attribution analysis of opportunities. The grain here is product + touchpoint; 
       an event triggered by a user interacting with one of our advertising elements (ads/on-site content, emails, banners etc). 
       We assign a weight (multiplier) to each touchpoint given the strength of each campaign's influence according to an even 
       touch attribution model.
