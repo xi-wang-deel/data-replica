@@ -268,6 +268,14 @@ pcc_tasks as (
     where pcc.task_template_id in (2, 3, 4)
 ),
 
+first_submit as (
+    select
+        payroll_legal_entity_id,
+        min(first_payroll_submitted_at) as entity_first_submitted_at
+    from {{ ref('fact_payroll_cycles') }}
+    group by payroll_legal_entity_id
+),
+
 quality_join as (
     select
         pp.* exclude (unique_key),
@@ -276,6 +284,18 @@ quality_join as (
         coalesce(date_trunc(day, pc.last_payroll_submitted_at) > pc.expected_payroll_submission_date, false)
             as was_payroll_submission_late,
         datediff(day, pc.expected_payroll_submission_date, pc.last_payroll_submitted_at) as payroll_submission_datediff,
+        coalesce(date_trunc(day, pc.last_payroll_published_at) <= pc.expected_payroll_publishing_date, false)
+            as was_payroll_published_ontime,
+        coalesce(pc.last_payroll_published_at is null and fs.entity_first_submitted_at < pc.cycle_start_date, false)
+            as was_payroll_not_published,
+        coalesce(
+            fs.entity_first_submitted_at < pc.cycle_start_date
+            and datediff(day, pc.expected_payroll_publishing_date, pc.last_payroll_published_at) >= 1,
+            false
+        )
+            as was_payroll_published_late_1day_plus,
+        pc.last_payroll_published_at,
+        fs.entity_first_submitted_at,
         pc.last_payroll_submitted_at,
         pc.expected_payroll_submission_date,
         pc.expected_pay_date,
@@ -383,6 +403,8 @@ quality_join as (
             on
                 pp.payroll_event_id = p4.payroll_event_id
                 and p4.task_template_id = 4
+        left join first_submit as fs
+            on pp.payroll_legal_entity_id = fs.payroll_legal_entity_id
 ),
 
 quality_cat as (
@@ -410,6 +432,7 @@ quality_cat as (
             when payment_request_status = 'missing_payment' then 'missing_payment'
             when
                 was_payment_ontime = false
+                or was_payroll_not_published = true
                 then 'bad'
             when
                 has_payslip_published_ontime = true
@@ -447,6 +470,7 @@ quality_cat as (
                 or liability_content_changed_2plus = true
                 or has_g2n_content_changed_2plus = true
                 or was_rejected_by_client_2plus = true
+                or was_payroll_not_published = true
                 then 'bad'
             when
                 has_payslip_published_ontime = true
@@ -587,6 +611,9 @@ final as (
         has_termination_completed_ontime,
         has_timeoff_completed_ontime,
         has_datachange_completed_ontime,
+        was_payroll_published_ontime,
+        was_payroll_not_published,
+        was_payroll_published_late_1day_plus,
 
         -- DATES
         /* employee / employment fields */
@@ -601,6 +628,8 @@ final as (
         /* payslips fields */
         expected_payslips_published_date,
         expected_pay_date,
+        last_payroll_published_at,
+        entity_first_submitted_at,
 
         -- TIMESTAMPS
         /* employee / employment fields */

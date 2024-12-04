@@ -445,3 +445,23 @@ TRUE if the payroll cycle was rejected by client >= 2 times
 {% docs rpt_payroll_quality_by_contract__has_no_qa_flags_before_publish %}
 TRUE if the payroll cycle has no QA flags created before payroll publishing
 {% enddocs %}
+
+{% docs rpt_payroll_quality_by_contract__was_payroll_published_ontime %}
+TRUE if the payroll cycle last published at is on or before expected payroll published in payroll calendar
+{% enddocs %}
+
+{% docs rpt_payroll_quality_by_contract__was_payroll_not_published %}
+TRUE if the payroll cycle has no published at timestamp but has at least one submitted cycle before
+{% enddocs %}
+
+{% docs rpt_payroll_quality_by_contract__was_payroll_published_late_1day_plus %}
+TRUE if the payroll cycle is at least 1 day later than expected payroll published date, and the entity has at least one submitted cycle before
+{% enddocs %}
+
+{% docs rpt_payroll_quality_by_contract__last_payroll_published_at %}
+Timestamp of the last payroll published of the cycle
+{% enddocs %}
+
+{% docs rpt_payroll_quality_by_contract__entity_first_submitted_at %}
+Timestamp of the first payroll submission of the entity
+{% enddocs %}

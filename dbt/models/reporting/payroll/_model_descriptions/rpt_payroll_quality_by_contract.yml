@@ -427,3 +427,23 @@ models:
       - name: was_rejected_by_client_2plus
         description: |
           {{ doc("rpt_payroll_quality_by_contract__was_rejected_by_client_2plus") }}
+      
+      - name: was_payroll_published_ontime
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__was_payroll_published_ontime") }}
+      
+      - name: was_payroll_not_published
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__was_payroll_not_published") }}
+      
+      - name: was_payroll_published_late_1day_plus
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__was_payroll_published_late_1day_plus") }}
+      
+      - name: last_payroll_published_at
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__last_payroll_published_at") }}
+
+      - name: entity_first_submitted_at
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__entity_first_submitted_at") }}
