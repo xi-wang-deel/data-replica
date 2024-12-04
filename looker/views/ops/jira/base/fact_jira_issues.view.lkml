@@ -4477,6 +4477,17 @@ dimension_group: sla_starting_timer{
     Business Owner: mihir.vibhu@deel.com."
   }
 
+  dimension: customfield_14780_count_assignee_change {
+    type: number
+    label: "Count Assignee change"
+    group_label: "Product Feedback"
+    sql: ${TABLE}.customfield_14780_count_assignee_change ;;
+    description: "Product Feedback Project: Count Assignee change -
+    label: Count Assignee change -
+    Source: JIRA - customfield_14780_count_assignee_change -
+    Business Owner: mihir.vibhu@deel.com."
+  }
+
 ################################
 #  OPS FEEDBACK DIMENSIONS  #
 ################################
