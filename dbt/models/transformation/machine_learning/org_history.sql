@@ -334,11 +334,11 @@ active_contracts_metrics_without_payable_infos as (
         sum(active_hris_contracts) as active_hris_contracts,
         sum(active_peo_contracts) as active_peo_contracts,
         sum(active_shield_contracts) as active_shield_contracts,
-        sum(active_contracts_daily_frequency) as contracts_daily_frequency,
-        sum(active_contracts_weekly_frequency) as contracts_weekly_frequency,
-        sum(active_contracts_semimonthly_frequency) as contracts_semimonthly_frequency,
-        sum(active_contracts_monthly_frequency) as contracts_monthly_frequency,
-        sum(active_contracts_other_frequency) as contracts_other_frequency
+        sum(contracts_active_daily_payment_frequency) as contracts_daily_frequency,
+        sum(contracts_active_weekly_payment_frequency) as contracts_weekly_frequency,
+        sum(contracts_active_semimonthly_payment_frequency) as contracts_semimonthly_frequency,
+        sum(contracts_active_monthly_payment_frequency) as contracts_monthly_frequency,
+        sum(contracts_active_other_payment_frequency) as contracts_other_frequency
     from
         {{ ref('int_organization_contracts_monthly') }}
     where organization_id != 'no_organization_attributed'

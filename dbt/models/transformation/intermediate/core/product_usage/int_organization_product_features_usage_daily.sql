@@ -23,9 +23,14 @@ contract_counts as ( -- Generic CTE for any daily count of contracts (not necess
     select
         org.reporting_date,
         org.organization_id,
-        count_if(c.contract_type_main = 'eor' and c.created_at::date between org.reporting_date - 90 and org.reporting_date)
+        count_if(
+            c.contract_type_main = 'eor' and c.created_at::date between org.reporting_date - 90 and org.reporting_date
+        )
             as total_eor_contracts_90d,
-        count_if(et.status = 'COMPLETED' and et.documents_step__confirmed_at::date between org.reporting_date - 90 and org.reporting_date)
+        count_if(
+            et.status = 'COMPLETED'
+            and et.documents_step__confirmed_at::date between org.reporting_date - 90 and org.reporting_date
+        )
             as total_terminated_eor_contracts_90d
     from daily_organization_spine as org
         left join {{ ref('int_contracts') }} as c
@@ -38,35 +43,49 @@ contract_counts as ( -- Generic CTE for any daily count of contracts (not necess
 
 active_contract_counts as ( -- CTE for daily count of active contracts per org
     select
-        ac.date,
+        ac.reporting_date as date,
         ac.organization_id::string as organization_id,
-        count_if(ac.is_active_on_date = true) as total_contracts_active,
-        count_if(ac.contract_type_main = 'gp' and ac.is_active_on_date = true) as gp_contracts_active,
-        count_if(ac.contract_type_main = 'eor' and ac.is_active_on_date = true) as eor_contracts_active,
-        count_if(ac.contract_type_main = 'eor' and ac.is_hourly_compensation and ac.is_active_on_date = true) as eor_hourly_contracts_active,
-        count_if(ac.contract_type_main = 'eor' and ac.has_mobility_management_fee_subscription and ac.is_active_on_date = true)
-            as eor_mobility_contracts_active,
-        count_if(ac.contract_type_main = 'ic' and ac.is_active_on_date = true) as ic_contracts_active,
-        count_if(ac.contract_type_main = 'ic' and ac.is_shielded and ac.is_active_on_date = true) as ic_shielded_contracts_active,
-        count_if(ac.contract_type_main = 'peo' and ac.is_active_on_date = true) as peo_contracts_active,
-        count_if(ac.contract_type_main = 'hris' and ac.is_active_on_date = true) as hris_contracts_active,
-        count_if(ac.contract_type_main = 'cmod' and ac.is_active_on_date = true) as cmod_contracts_active,
-        -- HRIS profiles active
-        count(distinct case when ac.contract_type_main = 'ic' and ac.is_active_on_date = true then ac.hris_profile_id end)
-            as hris_profiles_with_ic_contracts_active,
-        count(distinct case
-            when ac.contract_type_main = 'ic' and ac.ic_is_eligible_for_advance_on_date = true
-                then ac.worker_profile_id
-        end) as contractors_eligible_for_deel_advance,
-        count(distinct case when ac.contract_type_main = 'eor' and ac.is_active_on_date = true then ac.hris_profile_id end)
-            as hris_profiles_with_eor_contracts_active,
-        count(distinct case when ac.is_active_on_date = true then ac.hris_profile_id end)
-            as hris_profiles_active,
-        -- Profiles active
-        count(distinct case when ac.is_active_on_date = true then ac.worker_profile_id end)
-            as profiles_active
-    from {{ ref('int_contract_activity_daily') }} as ac
+
+        -- contracts
+        sum(ac.contracts_active_daily) as total_contracts_active,
+        sum(iff(ac.primary_product_code in ('gp', 'usp'), ac.contracts_active_daily, 0)) as gp_contracts_active,
+        sum(iff(ac.primary_product_code = 'eor', ac.contracts_active_daily, 0)) as eor_contracts_active,
+        sum(iff(ac.primary_product_code in ('ic', 'shd'), ac.contracts_active_daily, 0)) as ic_contracts_active,
+        sum(iff(ac.primary_product_code = 'shd', ac.contracts_active_daily, 0)) as ic_shielded_contracts_active,
+        sum(iff(ac.primary_product_code = 'peo', ac.contracts_active_daily, 0)) as peo_contracts_active,
+
+        -- profiles
+        sum(ac.hris_profiles_with_contract_active) as hris_profiles_with_contract_active,
+        sum(ac.profiles_with_contract_active) as profiles_with_contract_active,
+        sum(iff(ac.primary_product_code = 'ic', ac.hris_profiles_with_contract_active, 0)) as hris_profiles_with_ic_contracts_active,
+        sum(iff(ac.primary_product_code = 'eor', ac.hris_profiles_with_contract_active, 0)) as hris_profiles_with_eor_contracts_active
+
+    from {{ ref('int_organization_contracts_daily') }} as ac
+    where ac.organization_id::string != 'no_organization_attributed'
     group by all
+),
+
+contracts_additional_aggregates as (
+    select
+        date as date,
+        coalesce(organization_id::numeric::text, 'no_organization_attributed') as organization_id,
+
+        count(iff(
+            primary_product_code = 'eor' and is_hourly_compensation and is_active_on_date,
+            contract_id, null
+        ) = true) as eor_hourly_contracts_active,
+        count(iff(
+            primary_product_code = 'eor' and has_mobility_management_fee_subscription and is_active_on_date = true,
+            contract_id, null
+        )) as eor_mobility_contracts_active,
+        count(iff(contract_type_main = 'hris' and is_active_on_date = true, contract_id, null)) as hris_contracts_active,
+        count(iff(contract_type_main = 'cmod' and is_active_on_date = true, contract_id, null)) as cmod_contracts_active,
+        count(iff(primary_product_code = 'ic' and ic_is_eligible_for_advance_on_date = true, worker_profile_id, null))
+            as contractors_eligible_for_deel_advance
+
+    from {{ ref('int_contract_activity_daily') }}
+    where organization_id::string != 'no_organization_attributed'
+    group by date, organization_id
 ),
 
 total_contracts_cte as ( -- final calculation for all contracts product metric
@@ -113,37 +132,37 @@ eor__eor_contracts_cte1 as ( -- final calculation for EOR Contracts product metr
 
 eor__eor_hourly_contracts_cte1 as ( -- final calculation for EOR Hourly Contracts product metrics
     select
-        date,
-        organization_id,
+        acc.date,
+        acc.organization_id,
         'contract_type' as feature_category,
         'eor_hourly_contracts' as feature_name,
         'eor_hourly_contracts_active' as input_metric_1_name,
         'eor_contracts_active' as input_metric_2_name,
         'pct_active_eor_hourly_contracts' as output_metric_name,
-        eor_hourly_contracts_active as input_metric_1,
-        eor_contracts_active as input_metric_2,
+        cag.eor_hourly_contracts_active as input_metric_1,
+        acc.eor_contracts_active as input_metric_2,
         round(input_metric_1 / nullif(input_metric_2, 0), 2) as output_metric,
         case
             when output_metric > 0 then 'adopted'
             else 'no_adoption'
         end as adoption_status,
         coalesce(adoption_status = 'adopted', false) as is_adopted
-
-    from active_contract_counts
-    where eor_contracts_active > 0
+    from active_contract_counts as acc
+        left join contracts_additional_aggregates as cag on acc.date = cag.date and acc.organization_id = cag.organization_id
+    where acc.eor_contracts_active > 0
 ),
 
 eor__eor_mobility_contracts_cte1 as ( -- final calculation for EOR Contracts with mobility product metrics
     select
-        date,
-        organization_id,
+        acc.date,
+        acc.organization_id,
         'contract_type' as feature_category,
         'eor_mobility_contracts' as feature_name,
         'eor_mobility_contracts_active' as input_metric_1_name,
         'eor_contracts_active' as input_metric_2_name,
         'pct_active_eor_mobility_contracts' as output_metric_name,
-        eor_mobility_contracts_active as input_metric_1,
-        eor_contracts_active as input_metric_2,
+        cag.eor_mobility_contracts_active as input_metric_1,
+        acc.eor_contracts_active as input_metric_2,
         round(input_metric_1 / nullif(input_metric_2, 0), 2) as output_metric,
         case
             when output_metric > 0 then 'adopted'
@@ -151,8 +170,9 @@ eor__eor_mobility_contracts_cte1 as ( -- final calculation for EOR Contracts wit
         end as adoption_status,
         coalesce(adoption_status = 'adopted', false) as is_adopted
 
-    from active_contract_counts
-    where eor_contracts_active > 0
+    from active_contract_counts as acc
+        left join contracts_additional_aggregates as cag on acc.date = cag.date and acc.organization_id = cag.organization_id
+    where acc.eor_contracts_active > 0
 ),
 
 gp__gp_contracts_cte1 as ( -- final calculation for GP Contracts product metrics
@@ -249,15 +269,15 @@ peo__peo_contracts_cte1 as ( -- final calculation for PEO Contracts product metr
 
 hris__hris_contracts_cte1 as ( -- final calculation for HRIS Contracts product metrics
     select
-        date,
-        organization_id,
+        acc.date,
+        acc.organization_id,
         'contract_type' as feature_category,
         'hris_contracts' as feature_name,
         'hris_contracts_active' as input_metric_1_name,
         'total_contracts_active' as input_metric_2_name,
         'pct_active_hris_contracts' as output_metric_name,
-        hris_contracts_active as input_metric_1,
-        total_contracts_active as input_metric_2,
+        cag.hris_contracts_active as input_metric_1,
+        acc.total_contracts_active as input_metric_2,
         round(input_metric_1 / nullif(input_metric_2, 0), 2) as output_metric,
         case
             when output_metric > 0 then 'adopted'
@@ -265,21 +285,22 @@ hris__hris_contracts_cte1 as ( -- final calculation for HRIS Contracts product m
         end as adoption_status,
         coalesce(adoption_status = 'adopted', false) as is_adopted
 
-    from active_contract_counts
-    where total_contracts_active > 0
+    from active_contract_counts as acc
+        left join contracts_additional_aggregates as cag on acc.date = cag.date and acc.organization_id = cag.organization_id
+    where acc.total_contracts_active > 0
 ),
 
 cmod__cmod_contracts_cte1 as ( -- final calculation for CMOD Contracts product metrics
     select
-        date,
-        organization_id,
+        acc.date,
+        acc.organization_id,
         'contract_type' as feature_category,
         'cmod_contracts' as feature_name,
         'cmod_contracts_active' as input_metric_1_name,
         'total_contracts_active' as input_metric_2_name,
         'pct_active_cmod_contracts' as output_metric_name,
-        cmod_contracts_active as input_metric_1,
-        total_contracts_active as input_metric_2,
+        cag.cmod_contracts_active as input_metric_1,
+        acc.total_contracts_active as input_metric_2,
         round(input_metric_1 / nullif(input_metric_2, 0), 2) as output_metric,
         case
             when output_metric > 0 then 'adopted'
@@ -287,8 +308,9 @@ cmod__cmod_contracts_cte1 as ( -- final calculation for CMOD Contracts product m
         end as adoption_status,
         coalesce(adoption_status = 'adopted', false) as is_adopted
 
-    from active_contract_counts
-    where total_contracts_active > 0
+    from active_contract_counts as acc
+        left join contracts_additional_aggregates as cag on acc.date = cag.date and acc.organization_id = cag.organization_id
+    where acc.total_contracts_active > 0
 ),
 
 eor__eor_expenses_cte_1 as ( -- initial aggregation for EOR Expense Feature metrics
@@ -359,7 +381,8 @@ eor__eor_benefits_cte1 as ( -- initial aggregation for EOR Benefits Feature metr
         acc.organization_id::string as organization_id,
         'eor' as feature_category,
         'eor_benefits' as feature_name,
-        count(distinct case when icfd.feature_name = 'eor_benefits' then icfd.contract_id end) as count_eor_contracts_w_benefits,
+        count(distinct case when icfd.feature_name = 'eor_benefits' then icfd.contract_id end)
+            as count_eor_contracts_w_benefits,
         max(acc.eor_contracts_active) as eor_contracts_active
     from active_contract_counts as acc
         left join {{ ref('int_contract_features_daily') }} as icfd
@@ -399,7 +422,8 @@ eor__eor_benefits_healthcare_cte1 as ( -- initial aggregation for EOR Healthcare
         acc.organization_id::string as organization_id,
         'eor' as feature_category,
         'eor_benefits_healthcare' as feature_name,
-        count(distinct case when icfd.feature_name = 'eor_benefits_healthcare' then icfd.contract_id end) as count_eor_contracts_w_healthcare_benefit,
+        count(distinct case when icfd.feature_name = 'eor_benefits_healthcare' then icfd.contract_id end)
+            as count_eor_contracts_w_healthcare_benefit,
         max(acc.eor_contracts_active) as eor_contracts_active
     from active_contract_counts as acc
         left join {{ ref('int_contract_features_daily') }} as icfd
@@ -480,7 +504,8 @@ eor__eor_benefits_pension_cte1 as ( -- initial aggregation for EOR pension Benef
         acc.organization_id::string as organization_id,
         'eor' as feature_category,
         'eor_benefits_pension' as feature_name,
-        count(distinct case when icfd.feature_name = 'eor_benefits_pension' then icfd.contract_id end) as count_eor_contracts_w_pension_benefit,
+        count(distinct case when icfd.feature_name = 'eor_benefits_pension' then icfd.contract_id end)
+            as count_eor_contracts_w_pension_benefit,
         max(acc.eor_contracts_active) as eor_contracts_active
     from active_contract_counts as acc
         left join {{ ref('int_contract_features_daily') }} as icfd
@@ -968,7 +993,8 @@ fintech__deel_billing_credits__cte1 as (
                 acc.organization_id = iofd.organization_id
                 and iofd.feature_name = 'client_payment_billing_credits'
     where acc.total_contracts_active > 0
-    qualify row_number() over (partition by acc.date, acc.organization_id order by iofd.metric_result desc nulls last) = 1
+    qualify
+        row_number() over (partition by acc.date, acc.organization_id order by iofd.metric_result desc nulls last) = 1
 ),
 
 fintech__client_payment_prefunding__cte1 as (
@@ -994,7 +1020,8 @@ fintech__client_payment_prefunding__cte1 as (
                 acc.organization_id = iofd.organization_id
                 and iofd.feature_name = 'client_payment_prefunding'
     where acc.total_contracts_active > 0
-    qualify row_number() over (partition by acc.date, acc.organization_id order by iofd.metric_result desc nulls last) = 1
+    qualify
+        row_number() over (partition by acc.date, acc.organization_id order by iofd.metric_result desc nulls last) = 1
 ),
 
 fintech__client_payment_netx_fee__cte1 as (
@@ -1020,7 +1047,8 @@ fintech__client_payment_netx_fee__cte1 as (
                 acc.organization_id = iofd.organization_id
                 and iofd.feature_name = 'client_payment_netx_fee'
     where acc.total_contracts_active > 0
-    qualify row_number() over (partition by acc.date, acc.organization_id order by iofd.metric_result desc nulls last) = 1
+    qualify
+        row_number() over (partition by acc.date, acc.organization_id order by iofd.metric_result desc nulls last) = 1
 ),
 
 deel_ai__conversations__cte1 as (
@@ -1050,7 +1078,8 @@ deel_ai__conversations__cte1 as (
                 and acc.organization_id = iofd.organization_id
                 and iofd.feature_name = 'deel_ai'
     where acc.total_contracts_active > 0
-    qualify row_number() over (partition by acc.date, acc.organization_id order by iofd.metric_result desc nulls last) = 1
+    qualify
+        row_number() over (partition by acc.date, acc.organization_id order by iofd.metric_result desc nulls last) = 1
 ),
 
 integrations__integration_categories__count_active_orgs__cte1 as (
@@ -1124,7 +1153,8 @@ api__api_requests__cte1 as (
                 and acc.organization_id = iofd.organization_id
                 and iofd.feature_name = 'api_requests'
     where acc.total_contracts_active > 0
-    qualify row_number() over (partition by acc.date, acc.organization_id order by iofd.metric_result desc nulls last) = 1
+    qualify
+        row_number() over (partition by acc.date, acc.organization_id order by iofd.metric_result desc nulls last) = 1
 ),
 
 contracts__contracts_provided_equipment_cte1 as (
@@ -1174,7 +1204,8 @@ contracts__contracts_hofy_equipment_cte1 as (
         acc.organization_id::string as organization_id,
         'contracts' as feature_category,
         'contracts_hofy_equipment' as feature_name,
-        count(distinct case when icfd.feature_name = 'contracts_hofy_equipment' then icfd.contract_id end) as count_contracts_w_hofy_equipment,
+        count(distinct case when icfd.feature_name = 'contracts_hofy_equipment' then icfd.contract_id end)
+            as count_contracts_w_hofy_equipment,
         max(acc.total_contracts_active) as total_contracts_active
     from active_contract_counts as acc
         left join {{ ref('int_contract_features_daily') }} as icfd
@@ -1214,7 +1245,8 @@ contracts__contracts_travel_insurance_cte1 as (
         acc.organization_id::string as organization_id,
         'contracts' as feature_category,
         'contracts_travel_insurance' as feature_name,
-        count(distinct case when icfd.feature_name = 'contracts_travel_insurance' then icfd.contract_id end) as count_contracts_w_travel_insuarnce,
+        count(distinct case when icfd.feature_name = 'contracts_travel_insurance' then icfd.contract_id end)
+            as count_contracts_w_travel_insuarnce,
         max(acc.ic_shielded_contracts_active) as ic_shielded_contracts_active,
         max(acc.eor_contracts_active) as eor_contracts_active
     from active_contract_counts as acc
@@ -1257,7 +1289,8 @@ contracts__contracts_wework_cte1 as (
         acc.organization_id::string as organization_id,
         'contracts' as feature_category,
         'contracts_wework' as feature_name,
-        count(distinct case when icfd.feature_name = 'contracts_wework' then icfd.contract_id end) as count_contracts_w_wework_pass,
+        count(distinct case when icfd.feature_name = 'contracts_wework' then icfd.contract_id end)
+            as count_contracts_w_wework_pass,
         max(acc.total_contracts_active) as total_contracts_active
     from active_contract_counts as acc
         left join {{ ref('int_contract_features_daily') }} as icfd
@@ -1518,7 +1551,7 @@ equity__equity_grants_cte1 as (
         'equity' as feature_category,
         'equity_grants' as feature_name,
         coalesce(count(distinct ihpfd.hris_profile_id), 0) as count_hris_profiles_w_equity_grant,
-        max(acc.hris_profiles_active) as total_hris_profiles_active
+        max(acc.hris_profiles_with_contract_active) as total_hris_profiles_with_contract_active
     from active_contract_counts as acc
         left join {{ ref('int_hris_profile_features_daily') }} as ihpfd
             on
@@ -1527,7 +1560,7 @@ equity__equity_grants_cte1 as (
                 and ihpfd.feature_name = 'equity_grants'
                 and ihpfd.metric_result > 0 -- Only HRIS Profiles with equities
     where
-        acc.hris_profiles_active > 0
+        acc.hris_profiles_with_contract_active > 0
     group by 1, 2, 3, 4
 ),
 
@@ -1541,7 +1574,7 @@ equity__equity_grants_cte2 as (
         'total_active_hris_profiles' as input_metric_2_name,
         'pct_active_hris_profiles_w_equity' as output_metric_name,
         count_hris_profiles_w_equity_grant as input_metric_1,
-        total_hris_profiles_active as input_metric_2,
+        total_hris_profiles_with_contract_active as input_metric_2,
         round(input_metric_1 / nullif(input_metric_2, 0), 2) as output_metric,
         case
             when output_metric != 0 and output_metric < .05 then 'early_adoption'
@@ -1634,7 +1667,7 @@ fintech_ic_profiles_w_approved_advance_cte_1 as ( -- initial aggregation for dee
         'count_ic_profiles_eligible_for_advance' as input_metric_2_name,
         'pct_ic_profiles_w_ongoing_approved_advance' as output_metric_name,
         count(distinct ipfd.profile_id) as input_metric_1,
-        acc.contractors_eligible_for_deel_advance as input_metric_2,
+        cag.contractors_eligible_for_deel_advance as input_metric_2,
         round(input_metric_1 / nullif(input_metric_2, 0), 2) as output_metric,
         case
             when output_metric != 0 and output_metric < .2 then 'early_adoption'
@@ -1643,12 +1676,13 @@ fintech_ic_profiles_w_approved_advance_cte_1 as ( -- initial aggregation for dee
         end as adoption_status,
         coalesce(adoption_status = 'adopted', false) as is_adopted
     from active_contract_counts as acc
+        left join contracts_additional_aggregates as cag on acc.date = cag.date and acc.organization_id = cag.organization_id
         left join {{ ref('int_profile_features_daily') }} as ipfd
             on
                 acc.organization_id = ipfd.organization_id
                 and acc.date = ipfd.date
                 and feature_name = 'deel_advance'
-    where acc.contractors_eligible_for_deel_advance > 0
+    where cag.contractors_eligible_for_deel_advance > 0
     group by all
 ),
 
@@ -1676,7 +1710,8 @@ fintech__client_late_payment_fee__cte1 as (
                 and iofd.feature_name = 'client_late_payment_fee'
     where acc.total_contracts_active > 0
     -- duplicates on the org & date join. Qualify removes the incomplete null join records and leaves us with the records we desire in int_organization_features_daily.sql
-    qualify row_number() over (partition by acc.date, acc.organization_id order by iofd.metric_result desc nulls last) = 1
+    qualify
+        row_number() over (partition by acc.date, acc.organization_id order by iofd.metric_result desc nulls last) = 1
 ),
 
 fintech__client_balances__cte1 as (
@@ -1933,7 +1968,8 @@ contractors__mass_line_item_uploads__cte1 as (
                 and acc.organization_id = iofd.organization_id
                 and iofd.feature_name = 'mass_line_item_uploads'
     where acc.ic_contracts_active > 0
-    qualify row_number() over (partition by acc.date, acc.organization_id order by iofd.metric_result desc nulls last) = 1
+    qualify
+        row_number() over (partition by acc.date, acc.organization_id order by iofd.metric_result desc nulls last) = 1
 ),
 
 hr__deel_hr_setup__cte1 as (
@@ -2001,7 +2037,7 @@ hr__profiles_w_documents_engagement_cte1 as (
         'profiles_active' as input_metric_2_name,
         'pct_profiles_w_documents_engagements_last_180d' as output_metric_name,
         count(distinct ipfd.profile_id) as input_metric_1,
-        acc.profiles_active as input_metric_2,
+        acc.profiles_with_contract_active as input_metric_2,
         round(input_metric_1 / nullif(input_metric_2, 0), 2) as output_metric,
         case
             when output_metric != 0 and output_metric < .02 then 'early_adoption'
@@ -2056,7 +2092,7 @@ platform__roles_cte1 as (
         'profiles_active' as input_metric_2_name,
         'pct_profiles_w_non_admin_roles_assigned' as output_metric_name,
         count(distinct ipfd.profile_id) as input_metric_1,
-        acc.profiles_active as input_metric_2,
+        acc.profiles_with_contract_active as input_metric_2,
         round(input_metric_1 / nullif(input_metric_2, 0), 2) as output_metric,
         case
             when input_metric_1 != 0 and input_metric_1 < 2 then 'early_adoption'
@@ -2419,7 +2455,7 @@ final as ( -- Join daily_contract_spine to the contract features union cte
     from daily_organization_spine as spine
         left join feature_metric_union as metrics
             on
-                spine.reporting_date::date = metrics.date::date
+                spine.reporting_date = metrics.date
                 and spine.organization_id = metrics.organization_id
     where metrics.feature_name is not null
 )
