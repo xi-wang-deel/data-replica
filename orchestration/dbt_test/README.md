@@ -188,6 +188,8 @@ See code [here.](dbt_ci_impact_analysis.py)
 
 This check is for sending a message post `dbt build`. We review the run results for the dbt execution to trigger a message containing models that ran for over 3 minutes.
 
+In addition to outputting the runtime summary, we provide a link to the Snowflake Query Profile for a more indepth analysis of query performance.
+
 See code [here.](dbt_model_runtime_check.py)
 
 </details>

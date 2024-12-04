@@ -205,8 +205,8 @@ jobs:
       DBT_PROJECT_DIR: ${{ github.workspace }}/dbt
       DBT_TARGET_DIR: ${{ github.workspace }}/dbt/target
       CHANGED_MODELS: ${{ needs.get_changed_files.outputs.changed_dbt_models }}
-      CHANGED_FILES: ${{ needs.get_changed_files.outputs.changed_files }}      
-    
+      CHANGED_FILES: ${{ needs.get_changed_files.outputs.changed_files }}
+
     steps:
       - uses: actions/checkout@v3
       - uses: actions/setup-python@v4

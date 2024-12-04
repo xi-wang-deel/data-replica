@@ -52,13 +52,14 @@ def validate_files_types_changes(changed_files: list) -> None:
 
     dbt_core_count = len(dbt_core_files)
     dbt_all_count = len(dbt_all_files)
+    dbt_non_core_count = dbt_all_count - dbt_core_count
 
     # either there are no dbt files modified, or all dbt files should be in core
-    if dbt_all_count != dbt_core_count:
+    if dbt_non_core_count > 0 and dbt_core_count > 0:
         message = (
             "\n\n🚨 Mixed dbt models detected in this PR:\n"
             f"  - Count of core dbt models: {dbt_core_count}\n"
-            f"  - Count of non-core dbt models: {dbt_all_count - dbt_core_count}\n"
+            f"  - Count of non-core dbt models: {dbt_non_core_count}\n"
             "\nPlease consider opening a dedicated PR for the core models.\n"
         )
         log.info(message)
