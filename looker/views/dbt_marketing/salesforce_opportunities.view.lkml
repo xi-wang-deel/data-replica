@@ -63,28 +63,32 @@ view: salesforce_opportunities {
     description: "True if the prospect is willing to make an upfront commitment to pay for for up to 7 years. Based on the Opportunity tickbox in Salesforce, which is a manual field"
   }
 
-  dimension: has_quote {
-    view_label: "Quotes/Order Forms"
-    type: yesno
-    sql: ${TABLE}.has_quote ;;
-    description: "True if the opportunity is connected to a quote"
+  dimension: sales_cycle_days {
+    hidden: yes
+    type: number
+    sql: datediff(days, ${opportunity_created_date}, ${opportunity_close_date}) ;;
   }
 
-  dimension: has_approved_quote {
-    view_label: "Quotes/Order Forms"
-    type: yesno
-    sql: ${TABLE}.has_approved_quote ;;
-    description: "True if the opportunity is connected to a quote with final approval status = APPROVED in Dealhub"
+  dimension: opportunity_owner_region {
+    hidden: yes
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_OWNER_REGION" ;;
   }
 
-  dimension: has_auto_approved_quote {
-    view_label: "Quotes/Order Forms"
-    type: yesno
-    sql: ${TABLE}.has_auto_approved_quote ;;
-    description: "True if the opportunity is connected to a quote with final approval status = APPROVED in Dealhub where comment contains 'automatically approved'"
+  dimension: opportunity_owner_sub_region {
+    hidden: yes
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_OWNER_SUB_REGION" ;;
+  }
+
+  dimension: opportunity_owner_segment {
+    hidden: yes
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_OWNER_SEGMENT" ;;
   }
 
   dimension_group: opportunity_close {
+    view_label: "Pipeline Timing"
     type: time
     timeframes: [
       raw,
@@ -100,6 +104,7 @@ view: salesforce_opportunities {
   }
 
   dimension_group: first_invoice {
+    view_label: "Pipeline Timing"
     type: time
     description: "Date of the opportunity's first invoice, according to Salesforce"
     timeframes: [
@@ -270,6 +275,7 @@ view: salesforce_opportunities {
   }
 
   dimension_group: opportunity_signed {
+    hidden: yes
     label: "Opportunity Signed"
     type: time
     description: "The date when the opportunity was signed: first onboarding date, if blank, opportunity close date"
@@ -379,6 +385,7 @@ view: salesforce_opportunities {
   }
 
   dimension: opportunity_type {
+    hidden: yes
     type: string
     sql: ${TABLE}."OPPORTUNITY_TYPE" ;;
   }
@@ -396,6 +403,7 @@ view: salesforce_opportunities {
 
 
   dimension: lifecycle_opportunity_type {
+    hidden: yes
     type: string
     description: "The stage in the customer's lifecycle the opportunity falls under:
       - New Business: Opportunity Type is New Business
@@ -404,31 +412,15 @@ view: salesforce_opportunities {
     sql: ${TABLE}.lifecycle_opportunity_type ;;
   }
 
-  dimension: quote_number {
-    view_label: "Quotes/Order Forms"
-    type: string
-    sql: ${TABLE}."QUOTE_NUMBER" ;;
-  }
-
-  dimension: quote_id {
-    group_label: "IDs"
-    type: string
-    sql: ${TABLE}."QUOTE_ID" ;;
-  }
-
-  dimension: quote_owner_id {
-    group_label: "IDs"
-    type: string
-    sql: ${TABLE}."QUOTE_OWNER_ID" ;;
-  }
-
   dimension: missing_product_features {
+    hidden: yes
     group_label: "Loss Reason/Details"
     type: string
     sql: ${TABLE}."MISSING_PRODUCT_FEATURES" ;;
   }
 
   dimension: missing_product_features_detail {
+    hidden: yes
     group_label: "Loss Reason/Details"
     type: string
     sql: ${TABLE}."MISSING_PRODUCT_FEATURES_DETAIL" ;;
@@ -440,43 +432,6 @@ view: salesforce_opportunities {
     sql: ${TABLE}."QUOTE_STATUS" ;;
   }
 
-  dimension: final_quote_approval_status {
-    view_label: "Quotes/Order Forms"
-    type: string
-    sql: ${TABLE}."FINAL_QUOTE_APPROVAL_STATUS" ;;
-  }
-
-  dimension: first_quote_approver {
-    view_label: "Quotes/Order Forms"
-    type: string
-    sql: ${TABLE}."FIRST_QUOTE_APPROVER" ;;
-  }
-
-  dimension: last_quote_approver {
-    view_label: "Quotes/Order Forms"
-    type: string
-    sql: ${TABLE}."LAST_QUOTE_APPROVER" ;;
-  }
-
-  dimension: first_quote_approval_reason {
-    view_label: "Quotes/Order Forms"
-    type: string
-    sql: ${TABLE}."FIRST_QUOTE_APPROVAL_REASON" ;;
-  }
-
-  dimension: last_quote_approval_reason {
-    view_label: "Quotes/Order Forms"
-    type: string
-    sql: ${TABLE}."LAST_QUOTE_APPROVAL_REASON" ;;
-  }
-
-  dimension: auto_approver {
-    view_label: "Quotes/Order Forms"
-    description: "Quote comment contains: This quote was automatically approved by a senior manager. Quote was approved by X"
-    type: string
-    sql: ${TABLE}."AUTO_APPROVER" ;;
-  }
-
   dimension: quote_agreement_term {
     view_label: "Quotes/Order Forms"
     type: string
@@ -484,6 +439,7 @@ view: salesforce_opportunities {
   }
 
   dimension: discount_justification {
+    hidden: yes
     view_label: "Quotes/Order Forms"
     type: string
     sql: ${TABLE}."DISCOUNT_JUSTIFICATION" ;;
@@ -493,21 +449,6 @@ view: salesforce_opportunities {
     view_label: "Quotes/Order Forms"
     type: string
     sql: ${TABLE}."DISCOUNT_RATIONALE" ;;
-  }
-
-  dimension: opportunity_owner_region {
-    type: string
-    sql: ${TABLE}."OPPORTUNITY_OWNER_REGION" ;;
-  }
-
-  dimension: opportunity_owner_sub_region {
-    type: string
-    sql: ${TABLE}."OPPORTUNITY_OWNER_SUB_REGION" ;;
-  }
-
-  dimension: opportunity_owner_segment {
-    type: string
-    sql: ${TABLE}."OPPORTUNITY_OWNER_SEGMENT" ;;
   }
 
   dimension: deal_type {
@@ -523,12 +464,14 @@ view: salesforce_opportunities {
   }
 
   dimension: quote_payment_term {
+    hidden: yes
     view_label: "Quotes/Order Forms"
     type: string
     sql: ${TABLE}."QUOTE_PAYMENT_TERM" ;;
   }
 
   dimension: loss_stage {
+    hidden: yes
     group_label: "Loss Reason/Details"
     type: string
     sql: ${TABLE}."LOSS_STAGE" ;;
@@ -536,7 +479,7 @@ view: salesforce_opportunities {
   }
 
   dimension: num_days_since_last_stage_change {
-    group_label: "Pipeline Timing"
+    view_label: "Pipeline Timing"
     type: number
     label: "# Days Since Last Stage Change"
     description: "Number of days the opportunity has been in the current stage"
@@ -593,19 +536,20 @@ view: salesforce_opportunities {
     description: "This value is set by Rev Ops team. It uses qualifying_source_category_c field on opportunity object of salesforce"
     type: string
     sql: case when ${qualifying_source_category} in ('Inbound Marketing', 'Inbound Marketing Direct', 'Inbound-Marketing Direct', 'Marketing Direct') then 'Inbound Marketing Direct'
-             when ${qualifying_source_category} in ('Inbound Product', 'Inbound-Product') then 'Inbound Product'
-             when ${qualifying_source_category} in ('Outbound AE', 'Outbound-AE') then 'Outbound AE'
-             when ${qualifying_source_category} in ('Inbound Marketing Influenced', 'Inbound Marketing Influenced Demo with Evidence', 'Inbound-Marketing Influenced', 'Inbound-Marketing Influenced Demo with Evidence') then 'Inbound Marketing Influenced'
-             when ${qualifying_source_category} in ('Inbound Marketing Influenced Demo') then 'Inbound Marketing Influenced Demo'
-             when ${qualifying_source_category} in ('Inbound Partner Influenced') then 'Inbound Partner Influenced'
-             when ${qualifying_source_category} in ('Outbound SDR', 'Outbound-SDR') then 'Outbound SDR'
-             when ${qualifying_source_category} in ('Inbound Partner', 'Inbound-Partner') then 'Inbound Partner'
-             when ${qualifying_source_category} in ('Outbound GWC') then 'Outbound GWC'
-             when ${qualifying_source_category} in ('Existing Business') then 'Existing Business'
+            when ${qualifying_source_category} in ('Inbound Product', 'Inbound-Product') then 'Inbound Product'
+            when ${qualifying_source_category} in ('Outbound AE', 'Outbound-AE') then 'Outbound AE'
+            when ${qualifying_source_category} in ('Inbound Marketing Influenced', 'Inbound Marketing Influenced Demo with Evidence', 'Inbound-Marketing Influenced', 'Inbound-Marketing Influenced Demo with Evidence') then 'Inbound Marketing Influenced'
+            when ${qualifying_source_category} in ('Inbound Marketing Influenced Demo') then 'Inbound Marketing Influenced Demo'
+            when ${qualifying_source_category} in ('Inbound Partner Influenced') then 'Inbound Partner Influenced'
+            when ${qualifying_source_category} in ('Outbound SDR', 'Outbound-SDR') then 'Outbound SDR'
+            when ${qualifying_source_category} in ('Inbound Partner', 'Inbound-Partner') then 'Inbound Partner'
+            when ${qualifying_source_category} in ('Outbound GWC') then 'Outbound GWC'
+            when ${qualifying_source_category} in ('Existing Business') then 'Existing Business'
         else 'Other' end ;;
   }
 
   dimension: partner_lead_source {
+    hidden: yes
     group_label: "Source / Category"
     description: "This value is set by Partnerships team and it's also known as Partner Ref Code. It uses partner_lead_source_c field on opportunity object of salesforce"
     type: string
@@ -613,6 +557,7 @@ view: salesforce_opportunities {
   }
 
   dimension: deal_room_status {
+    hidden: yes
     type: string
     sql: ${TABLE}."DEAL_ROOM_STATUS" ;;
   }
@@ -638,13 +583,6 @@ view: salesforce_opportunities {
     sql: ${TABLE}."AI_NOTES_COMPETITOR" ;;
   }
 
-  dimension: ai_notes_pricing_specifics {
-    group_label: "Loss Reason/Details"
-    description: "AI notes about loss reason"
-    type: string
-    sql: ${TABLE}."AI_NOTES_PRICING_SPECIFICS" ;;
-  }
-
   dimension: ai_notes_prospects_pain_points {
     group_label: "Loss Reason/Details"
     description: "AI notes about loss reason"
@@ -653,6 +591,7 @@ view: salesforce_opportunities {
   }
 
   dimension: ai_notes_existing_systems {
+    hidden: yes
     group_label: "Loss Reason/Details"
     description: "AI notes about loss reason"
     type: string
@@ -660,6 +599,7 @@ view: salesforce_opportunities {
   }
 
   dimension: payspace_sale_type {
+    hidden: yes
     group_label: "Source / Category"
     type: string
     sql: ${TABLE}."PAYSPACE_SALE_TYPE" ;;
@@ -672,21 +612,17 @@ view: salesforce_opportunities {
   }
 
   dimension: closed_won_reason {
+    hidden: yes
     description: "The reason why the opportunity could won"
     type: string
     sql: ${TABLE}."CLOSED_WON_REASON" ;;
   }
 
   dimension: closed_won_details {
+    hidden: yes
     description: "The details of why we could won the opportunity"
     type: string
     sql: ${TABLE}."CLOSED_WON_DETAILS" ;;
-  }
-
-  dimension: is_created_from_prospect {
-    group_label: "Boolean Filters"
-    type: yesno
-    sql: ${TABLE}."IS_CREATED_FROM_PROSPECT" ;;
   }
 
   dimension: lost_sub_reason {
@@ -720,6 +656,7 @@ view: salesforce_opportunities {
   }
 
   dimension: competitor_detail {
+    hidden: yes
     group_label: "Loss Reason/Details"
     type: string
     sql: ${TABLE}."COMPETITOR_DETAIL" ;;
@@ -731,14 +668,6 @@ view: salesforce_opportunities {
     case_sensitive: no
     type: string
     sql: ${TABLE}."PRODUCT_CODE_LIST" ;;
-  }
-
-  dimension: num_products {
-    group_label: "Opportunity Products"
-    description: "Number of primary products in total on all the opportunity's line items, excluding DHR"
-    case_sensitive: no
-    type: number
-    sql: ${TABLE}."NUM_PRODUCTS" ;;
   }
 
   dimension: is_multiple_product {
@@ -843,7 +772,6 @@ view: salesforce_opportunities {
   }
 
   dimension: deal_size {
-    group_label: "MRR / ARR / Forecasts"
     description: "Total Expected MRR for the opportunity"
     type: number
     sql:${TABLE}."EXPECTED_MRR" ;;
@@ -852,7 +780,6 @@ view: salesforce_opportunities {
 
   dimension: deal_size_tier {
     type: string
-    group_label: "MRR / ARR / Forecasts"
     sql: case when ${deal_size} < 500 then '< $500'
           when ${deal_size} < 1000 then '$500 - $1000'
           when ${deal_size} < 2000 then '$1000 - $2000'
@@ -895,14 +822,6 @@ view: salesforce_opportunities {
     sql: ${TABLE}."STAGE_NAME" ;;
   }
 
-  dimension_group: sales_cycle{
-    type: duration
-    hidden: yes
-    intervals: [day]
-    sql_start: to_date(${TABLE}."OPPORTUNITY_CREATED_AT")  ;;
-    sql_end: ${TABLE}."OPPORTUNITY_CLOSE_DATE";;
-  }
-
   dimension: mtd_close_flag  {
     type: yesno
     hidden: yes
@@ -919,12 +838,6 @@ view: salesforce_opportunities {
     type: yesno
     hidden: yes
     sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${TABLE}."SALES_QUALIFIED_DATE" )  ;;
-  }
-
-  dimension: discovery_sheet {
-    description: "Link to the Pre-Sale: Global Payroll Discovery Sheet"
-    type: string
-    sql: ${TABLE}."DISCOVERY_SHEET" ;;
   }
 
   dimension: metrics {
@@ -966,13 +879,6 @@ view: salesforce_opportunities {
     sql: ${TABLE}."IDENTIFY_PAIN" ;;
   }
 
-  dimension: competitor_list_closed_won {
-    group_label: "MEDDICC"
-    description: "Name of the competitor we won the opportunity"
-    type: string
-    sql: ${TABLE}."COMPETITOR_LIST_CLOSED_WON" ;;
-  }
-
   dimension: champion {
     group_label: "MEDDICC"
     description: "Salesforce Contact ID identifying a stakeholder within the client’s organization who owns the pain and has influence, effectively advocating the solution internally."
@@ -985,6 +891,7 @@ view: salesforce_opportunities {
   }
 
   dimension: champion_details {
+    hidden: yes
     group_label: "MEDDICC"
     description: "Details about the opportunitiy champion"
     type: string
@@ -992,6 +899,7 @@ view: salesforce_opportunities {
   }
 
   dimension: loyalty_credits {
+    hidden: yes
     description: "Loyalty credit on the opportunity's quote"
     view_label: "Quotes/Order Forms"
     type: number
@@ -1000,6 +908,7 @@ view: salesforce_opportunities {
   }
 
   dimension: partner_credits {
+    hidden: yes
     description: "Partner credit on the opportunity's quote"
     view_label: "Quotes/Order Forms"
     type: number
@@ -1007,15 +916,8 @@ view: salesforce_opportunities {
     value_format_name: usd
   }
 
-  dimension: next_step_details {
-    group_label: "MEDDICC"
-    description: "Details about the next step required in the opportunity"
-    type: string
-    sql: ${TABLE}."NEXT_STEP" ;;
-  }
-
   dimension_group: medicc_last_updated {
-    group_label: "MEDDICC Dates"
+    group_label: "MEDDICC"
     #view_label: "Salesforce Opportunities"
     label: "MEDDICC Last Update"
     type: time
@@ -1032,7 +934,7 @@ view: salesforce_opportunities {
   }
 
   dimension_group: next_step {
-    group_label: "MEDDICC Dates"
+    group_label: "MEDDICC"
     #view_label: "Salesforce Opportunities"
     label: "Next Step"
     type: time
@@ -1294,98 +1196,13 @@ view: salesforce_opportunities {
     drill_fields: [drill_set*]
   }
 
-  measure: sum_ic_product_mtd {
-    hidden: yes
-    group_label: "Counts"
-    label: "Sum of IC Products MtD"
-    type: sum
-    #description: "The total number of expected ICs, given for each opportunity at creation time"
-    sql: case when date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${TABLE}."OPPORTUNITY_CREATED_AT" )
-      then ${TABLE}."IC_QUANTITY" end ;;
-    drill_fields: [drill_set*]
-  }
-
-  measure: sum_eor_product {
-    group_label: "Counts"
-    hidden: yes
-    type: sum
-    label: "# EOR Products"
-    #description: "The total number of expected EORs, given for each opportunity at creation time"
-    sql: ${TABLE}."EOR_QUANTITY" ;;
-    drill_fields: [drill_set*]
-  }
-
-  measure: sum_ic_product {
-    group_label: "Counts"
-    hidden: yes
-    type: sum
-    label: "# IC Products"
-    #description: "The total number of expected EORs, given for each opportunity at creation time"
-    sql: ${TABLE}."EOR_QUANTITY" ;;
-    drill_fields: [drill_set*]
-  }
-
-  measure: sum_eor_product_mtd {
-    hidden: yes
-    group_label: "Counts"
-    label: "Sum of EOR Products MtD"
-    type: sum
-    #description: "The total number of expected EORs, given for each opportunity at creation time"
-    sql: case when date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${TABLE}."OPPORTUNITY_CREATED_AT" )
-      then ${TABLE}."EOR_QUANTITY" end ;;
-    drill_fields: [drill_set*]
-  }
-
   measure: avg_sales_cycle_days {
-    group_label: "Averages"
+    view_label: "Pipeline Timing"
     description: "Average Number of days between Opp Created Date and Opp Closed Date "
     type: average
     #precision: 2
     value_format: "#.##"
-    sql: ${days_sales_cycle} ;;
-    drill_fields: [drill_set*]
-  }
-
-  measure: avg_sales_cycle_days_mtd {
-    group_label: "Averages"
-    description: "Average Number of days between Opp Created Date and Opp Closed Date Month to Date"
-    type: average
-    #precision: 2
-    value_format: "#.##"
-    sql:
-      case when date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${TABLE}."OPPORTUNITY_CLOSE_DATE" )
-            then ${days_sales_cycle} end ;;
-    drill_fields: [drill_set*]
-  }
-
-  measure: num_opportunities_created_from_prospects {
-    label: "# Opps Created From Prospect"
-    group_label: "Counts"
-    type: count
-    filters: [is_created_from_prospect: "Yes"]
-  }
-
-  measure: num_opportunities_created_from_scratch {
-    label: "# Opps Created From Scratch"
-    group_label: "Counts"
-    type: count
-    filters: [is_created_from_prospect: "No"]
-  }
-
-  measure: perc_created_from_prospects {
-    label: "% Opps Created From Prospect"
-    group_label: "Ratios"
-    type: number
-    sql: 1.0 * ${num_opportunities_created_from_prospects} / nullif(${num_opportunities}, 0) ;;
-    value_format_name: percent_1
-  }
-
-  measure: perc_created_from_scratch {
-    label: "% Opps Created From Scratch"
-    group_label: "Ratios"
-    type: number
-    sql: 1.0 * ${num_opportunities_created_from_scratch} / nullif(${num_opportunities}, 0) ;;
-    value_format_name: percent_1
+    sql: ${sales_cycle_days} ;;
     drill_fields: [drill_set*]
   }
 
@@ -1440,7 +1257,7 @@ view: salesforce_opportunities {
 
   measure: mrr_per_sqo {
     label: "MRR per SQO"
-    group_label: "MRR per SQO"
+    group_label: "MRR / ARR / Forecasts"
     type: number
     sql:${expected_mrr} / nullif(${num_sales_qualified_opportunities}, 0)   ;;
     value_format_name: usd_0
@@ -1527,56 +1344,6 @@ view: salesforce_opportunities {
     fields: [opportunity_name, opportunity_created_date, first_demo_date, sales_qualified_date, opportunity_close_date, stage_name, expected_mrr, opportunity_owner_id, opportunity_sdr_owner_id]
   }
 
-
-  ########################
-  #---DYNAMIC MEASURES---#
-  ########################
-
-
-  measure: d_avg_sales_cycle_days {
-    hidden: yes
-    type: average
-    group_label: "Dynamic Measures"
-    value_format: "#.##"
-    sql:
-     {% if  metric_aggregation_level._parameter_value == 'MTD' %}
-        case
-          when date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${TABLE}."OPPORTUNITY_CLOSE_DATE") then ${days_sales_cycle}
-        end
-      {% else %}
-        ${days_sales_cycle}
-      {% endif %};;
-    drill_fields: [opportunity_name, opportunity_created_date, opportunity_close_date, days_sales_cycle, stage_name, opportunity_owner_id]
-  }
-
-  measure: d_closed {
-    hidden: yes
-    type: number
-    group_label: "Dynamic Measures"
-    label_from_parameter: metric_aggregation_level
-    sql:
-      {% if  metric_aggregation_level._parameter_value == 'MTD' %}
-        ${num_closed_opportunities_mtd}
-      {% else %}
-        ${num_closed_opportunities}
-      {% endif %};;
-    drill_fields: [drill_set*]
-  }
-
-  measure: d_sqo {
-    hidden: yes
-    type: number
-    group_label: "Dynamic Measures"
-    label_from_parameter: metric_aggregation_level
-    sql:
-      {% if  metric_aggregation_level._parameter_value == 'MTD' %}
-        ${num_sales_qualified_opportunities_mtd}
-      {% else %}
-        ${num_sales_qualified_opportunities}
-      {% endif %};;
-    drill_fields: [drill_set*]
-  }
-
   measure: d_closed_won {
     hidden: yes
     type: number
@@ -1590,6 +1357,7 @@ view: salesforce_opportunities {
     drill_fields: [drill_set*]
   }
 
+
   measure: d_created_opps {
     hidden: yes
     type: number
@@ -1602,39 +1370,6 @@ view: salesforce_opportunities {
       {% endif %};;
     drill_fields: [drill_set*]
   }
-
-  measure: d_avg_IC_product {
-    hidden: yes
-    type: average
-    group_label: "Dynamic Measures"
-    value_format_name: decimal_1
-    sql:
-      {% if  metric_aggregation_level._parameter_value == 'MTD' %}
-        case
-          when date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${TABLE}."OPPORTUNITY_CLOSE_DATE" ) then ${TABLE}."IC_QUANTITY"
-        end
-      {% else %}
-        ${TABLE}."IC_QUANTITY"
-      {% endif %};;
-    drill_fields: [drill_set*]
-  }
-
-  measure: d_avg_EOR_product {
-    hidden: yes
-    type: average
-    group_label: "Dynamic Measures"
-    value_format_name: decimal_1
-    sql:
-      {% if  metric_aggregation_level._parameter_value == 'MTD' %}
-        case
-          when date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${TABLE}."OPPORTUNITY_CLOSE_DATE" ) then ${TABLE}."EOR_QUANTITY"
-        end
-      {% else %}
-        ${TABLE}."EOR_QUANTITY"
-      {% endif %};;
-    drill_fields: [drill_set*]
-  }
-
 
   ########################
   #---   PARAMETERS   ---#
@@ -1687,7 +1422,7 @@ view: salesforce_opportunities {
   }
 
   measure: creation_to_sqo_date_diff {
-    group_label: "Funnel Steps Date Diffs"
+    view_label: "Pipeline Timing"
     label: "Opp Creation to SQO day diff"
     description: "Average number of days between Opportunity Creation and Sales Qualified Date."
     type: average
@@ -1696,72 +1431,12 @@ view: salesforce_opportunities {
   }
 
   measure: sqo_to_closed_date_diff {
-    group_label: "Funnel Steps Date Diffs"
+    view_label: "Pipeline Timing"
     label: "SQO to Opp Closed day diff"
     description: "Average number of days between Sales Qualified and Opportunity Close Date."
     type: average
     value_format_name: decimal_1
     sql: DATEDIFF(day, ${sales_qualified_date}, ${opportunity_close_date}) ;;
-  }
-
-  measure: avg_first_quote_approval_time_hours {
-    view_label: "Quotes/Order Forms"
-    label: "Avg First Approval Time - Hours"
-    value_format_name: decimal_1
-    type: average
-    sql: datediff('hours', ${quote_created_raw}, ${first_quote_approval_raw}) ;;
-  }
-
-  measure: avg_final_quote_approval_time_hours {
-    view_label: "Quotes/Order Forms"
-    label: "Avg Final Approval Time - Hours"
-    value_format_name: decimal_1
-    type: average
-    sql: datediff('hours', ${quote_created_raw}, ${last_quote_approval_raw}) ;;
-  }
-
-  measure: num_quotes {
-    view_label: "Quotes/Order Forms"
-    label: "# Quotes"
-    type: count
-    filters: [
-      quote_id: "-NULL"
-    ]
-  }
-
-  measure: num_approved_quotes {
-    view_label: "Quotes/Order Forms"
-    label: "# Approved Quotes"
-    type: count
-    filters: [
-      final_quote_approval_status: "APPROVED"
-    ]
-  }
-
-  measure: num_rejected_quotes {
-    view_label: "Quotes/Order Forms"
-    label: "# Rejected Quotes"
-    type: count
-    filters: [
-      final_quote_approval_status: "REJECTED"
-    ]
-  }
-
-  measure: num_waiting_quotes {
-    view_label: "Quotes/Order Forms"
-    label: "# Waiting Quotes"
-    type: count
-    filters: [
-      final_quote_approval_status: "WAITING"
-    ]
-  }
-
-  measure: quote_approval_rate {
-    view_label: "Quotes/Order Forms"
-    label: "% Quote Approval Rate"
-    type: number
-    value_format_name: percent_1
-    sql: 1.0 * ${num_approved_quotes} / nullif(coalesce(${num_approved_quotes}, 0) + coalesce(${num_rejected_quotes}, 0), 0) ;;
   }
 
   set: opportunities_dimensions {
@@ -1843,7 +1518,6 @@ view: salesforce_opportunities {
       qualifying_horsemen,
       deal_room_status,
       lost_reason,
-      is_created_from_prospect,
       lost_sub_reason,
       loss_detail,
       main_challenge,
@@ -1851,7 +1525,6 @@ view: salesforce_opportunities {
       competitor,
       competitor_detail,
       product_code_list,
-      num_products,
       is_multiple_product,
       eor_quantity,
       ic_quantity,
@@ -1870,7 +1543,6 @@ view: salesforce_opportunities {
       mtd_close_flag,
       mtd_created_flag,
       mtd_sales_qualified_flag,
-      quote_number,
       missing_product_features,
       missing_product_features_detail,
       quote_status,
@@ -1882,16 +1554,13 @@ view: salesforce_opportunities {
       quote_payment_term,
       lifecycle_opportunity_type,
       opportunity_peo_solutions_consultant_id,
-      discovery_sheet,
       metrics,
       economic_buyer,
       decision_process,
       decision_criteria,
       identify_pain,
-      competitor_list_closed_won,
       champion,
       champion_details,
-      next_step_details,
       medicc_last_updated_date,
       next_step_date,
       closed_won_reason,
@@ -1935,7 +1604,6 @@ view: salesforce_opportunities {
       qualifying_horsemen,
       deal_room_status,
       lost_reason,
-      is_created_from_prospect,
       lost_sub_reason,
       loss_detail,
       main_challenge,
@@ -1943,7 +1611,6 @@ view: salesforce_opportunities {
       competitor,
       competitor_detail,
       product_code_list,
-      num_products,
       is_multiple_product,
       eor_quantity,
       ic_quantity,
@@ -1962,7 +1629,6 @@ view: salesforce_opportunities {
       mtd_close_flag,
       mtd_created_flag,
       mtd_sales_qualified_flag,
-      quote_number,
       missing_product_features,
       missing_product_features_detail,
       quote_status,
@@ -1975,16 +1641,13 @@ view: salesforce_opportunities {
       lifecycle_opportunity_type,
       opportunity_peo_solutions_consultant_id,
       opportunity_hr_solutions_consultant_id,
-      discovery_sheet,
       metrics,
       economic_buyer,
       decision_process,
       decision_criteria,
       identify_pain,
-      competitor_list_closed_won,
       champion,
       champion_details,
-      next_step_details,
       medicc_last_updated_date,
       next_step_date,
       closed_won_reason,
