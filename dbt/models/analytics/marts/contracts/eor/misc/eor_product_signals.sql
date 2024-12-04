@@ -42,82 +42,9 @@ signal_1 as (
     group by 1, 2, 3
 ),
 
-signal_2 as (
-    select
-        ec.organization_id,
-        'Client submits EOR quote and do not accept in 48 hours' as signal_name,
-        {{ dbt_utils.generate_surrogate_key(['signal_name']) }} as signal_id,
-        count(distinct ec.eor_contract_id) as unit_ct,
-        listagg(distinct ec.contract_oid, ', ') as unit_details
-    from eor_contracts as ec
-        left join {{ ref('int_eor_sow') }} as es
-            on ec.active_eor_sow_id = es.eor_sow_id
-    where
-        es.client_signed_at is null
-        and datediff(hour, ec.quote_requested_at, current_timestamp) between 48 and 72
-    group by 1, 2, 3
-),
-
-signal_3 as (
-    select
-        organization_id,
-        'Contractor - may become EOR hiring reason' as signal_name,
-        {{ dbt_utils.generate_surrogate_key(['signal_name']) }} as signal_id,
-        count(distinct contract_id) as unit_ct,
-        listagg(distinct contract_oid, ', ') as unit_details
-    from {{ ref('int_contracts') }}
-    where
-        hiring_objective = 'MAY_BE_CONVERTED_TO_EMPLOYEE_IN_FUTURE'
-    group by 1, 2, 3
-),
-
-signal_4_pre_cte as (
-
-    select
-        organization_id,
-        min(activated_at) as first_creation_date
-    from {{ ref('int_contract_activity_daily') }}
-    where is_active_on_date = true
-    group by 1
-
-),
-
-signal_4 as (
-    select
-        c.organization_id,
-        'First contract created' as signal_name,
-        {{ dbt_utils.generate_surrogate_key(['signal_name']) }} as signal_id,
-        count(distinct c.contract_id) as unit_ct,
-        listagg(distinct c.contract_oid, ', ') as unit_details
-    from {{ ref('int_contract_activity_daily') }} as c
-        inner join signal_4_pre_cte as pre
-            on
-                c.organization_id = pre.organization_id
-                and c.activated_at = pre.first_creation_date
-    where
-        datediff('day', c.activated_at, current_date) = 1
-        and c.is_active_on_date = true
-    group by 1, 2, 3
-),
-
 union_all_signal_results as (
     select *
     from signal_1
-
-    union all
-
-    select *
-    from signal_2
-
-    union all
-
-    select *
-    from signal_3
-
-    union all
-
-    select *
-    from signal_4
 ),
 
 final as (

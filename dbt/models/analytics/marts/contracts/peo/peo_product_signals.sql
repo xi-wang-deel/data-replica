@@ -38,7 +38,7 @@ amplitude_events as (
         {{ ref('int_amplitude_events') }}
     where
         organization_id is not null
-        and event_type in ('tbd_start_peo_employee_flow', 'tbd_complete_peo_employee_flow')
+        and event_type in ('PEO Activation - Add PEO employee', 'PEO Activation - Submit PEO Services')
 ),
 
 signal_1 as (
@@ -72,8 +72,8 @@ signal_3_pre_cte as (
     select
         organization_id,
         event_date,
-        boolor_agg(event_type = 'tbd_start_peo_employee_flow') as was_peo_employee_flow_started,
-        boolor_agg(event_type = 'tbd_complete_peo_employee_flow') as was_peo_employee_flow_completed
+        boolor_agg(event_type = 'PEO Activation - Add PEO employee') as was_peo_employee_flow_started,
+        boolor_agg(event_type = 'PEO Activation - Submit PEO Services') as was_peo_employee_flow_completed
     from
         amplitude_events
     group by 1, 2
