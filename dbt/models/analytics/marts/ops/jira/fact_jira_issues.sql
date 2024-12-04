@@ -682,6 +682,7 @@ final as (
         issues.reason_for_unsuccessful_upsell_or_cross_sell,
         issues.cross_sell_arr_added,
         issues.pf_times_duedate_updated,
+        issues.customfield_14780_count_assignee_change,
         case
             when issues.project_key = 'OSHD' and issues.issue_type != 'Subtask' then epics_child_esca.number_of_escalated_tickets
         end as oshd_number_of_escalated_tickets,

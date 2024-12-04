@@ -666,6 +666,7 @@ final as ( -- final to combine all CTEs
         aifhf.customfield_15954_cal_revenue_at_risk,
         aifhf.customfield_15955_status_revenue_at_risk,
         ijc_fields.pf_times_duedate_updated,
+        try_to_number(aifhf.customfield_14780_count_assignee_change) as customfield_14780_count_assignee_change,
 
         --product_customer_interview_project
         aifhf.pci_interview_type,

@@ -1092,6 +1092,13 @@ Source: Custom Calculation to get how many times the field value was updated -
 Business Owner: mihir.vibhu@deel.com.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__customfield_14780_count_assignee_change %}
+Product Feedback Project: Count Assignee change -
+label: Count Assignee change - 
+Source: JIRA - customfield_14780_count_assignee_change - 
+Business Owner: mihir.vibhu@deel.com.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__pci_interview_type %}
 Product Customer Interview Project: Interview Type -
 label: Interview Type - 

@@ -821,6 +821,10 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__pf_times_duedate_updated") }}
 
+      - name: customfield_14780_count_assignee_change
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_14780_count_assignee_change") }}
+
       - name: pci_interview_type
         description: |
           {{ doc("int_jira_deel_issues__pci_interview_type") }}
