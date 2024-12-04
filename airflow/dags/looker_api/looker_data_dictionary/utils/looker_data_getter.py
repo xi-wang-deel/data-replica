@@ -324,7 +324,7 @@ def get_dashboard_elements(
                 log.info("Killing ALL tasks...")
                 executor.shutdown(wait=True, cancel_futures=True)
 
-                log.error("Deleting Files from Airflow Worker..")
+                log.info("Deleting Files from Airflow Worker..")
                 files_to_delete = OSUtils.list_files(
                     path="/tmp", pattern="looker_dashboard_elements*.json"
                 )
