@@ -316,7 +316,7 @@ aliasing = explicit
 
 [sqlfluff:rules:aliasing.length]
 min_alias_length = 1
-max_alias_length = None
+max_alias_length = 20
 
 [sqlfluff:rules:aliasing.forbid]
 # Avoid table aliases in from clauses and join conditions.
