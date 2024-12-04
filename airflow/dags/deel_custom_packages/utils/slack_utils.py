@@ -133,11 +133,12 @@ class SlackMessages:
         )
 
         if scalate and not missing_config:
-            self.send_message(
-                message=scalate_config.get("message"),
-                context=context,
-                channel=scalate_config.get("channel"),
-            )
+            pass
+            # self.send_message(
+            #     message=scalate_config.get("message"),
+            #     context=context,
+            #     channel=scalate_config.get("channel"),
+            # )
 
         slack_msg = """
             :poop: Hi {owner_slack_id}, the *{dag}* dag failed! {emoji}
@@ -164,7 +165,7 @@ class SlackMessages:
                 "Also, the channel var must be an Airflow connection!"
             )
 
-        self.send_message(message=slack_msg, context=context)
+        # self.send_message(message=slack_msg, context=context)
         return
 
     def send_miss_sla(
