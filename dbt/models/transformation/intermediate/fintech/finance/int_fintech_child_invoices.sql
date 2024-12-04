@@ -88,6 +88,8 @@ base_revenue as (/* child invoice IC and EOR revenue */
         sum(iff(revenue_category = 'Equity', revenue_in_usd, 0)) as equity_fee_usd,
         sum(iff(revenue_category = 'Deel Engage', revenue_in_local_currency, 0)) as deel_engage_fee_lc,
         sum(iff(revenue_category = 'Deel Engage', revenue_in_usd, 0)) as deel_engage_fee_usd,
+        sum(iff(revenue_category = 'Deel shield', revenue_in_local_currency, 0)) as deel_shield_fee_lc,
+        sum(iff(revenue_category = 'Deel shield', revenue_in_usd, 0)) as deel_shield_fee_usd,
 
         sum(revenue_in_local_currency) as total_revenue_lc,
         sum(revenue_in_usd) as total_revenue_usd
@@ -97,7 +99,7 @@ base_revenue as (/* child invoice IC and EOR revenue */
         revenue_category in (
             'EOR', 'Contractor fees', 'Global payroll', 'EOR immigration fees', 'TravelInsurance',
             'WeWork Access Fee', 'hofyEquipment', 'Premium', 'Background Checks Fee', 'Fintech invoice',
-            'Not SaaS EOR', 'Global HR Consulting', 'Equity', 'Deel Engage'
+            'Not SaaS EOR', 'Global HR Consulting', 'Equity', 'Deel Engage', 'Deel shield'
         )
         and invoice_id is not null
     group by all
@@ -445,8 +447,8 @@ final as (
         coalesce(i.refunded_revenue_usd, 0) as refunded_revenue_usd,
         coalesce(i.outstanding_balance_lc, 0) as outstanding_balance_lc,
         coalesce(i.outstanding_balance_usd, 0) as outstanding_balance_usd,
-        coalesce(i.deel_shield_fee_lc, 0) as deel_shield_fee_lc,
-        coalesce(i.deel_shield_fee_usd, 0) as deel_shield_fee_usd,
+        coalesce(i.deel_shield_fee_lc, 0) + coalesce(r.deel_shield_fee_lc, 0) as deel_shield_fee_lc,
+        coalesce(i.deel_shield_fee_usd, 0) + coalesce(r.deel_shield_fee_usd, 0) as deel_shield_fee_usd,
         coalesce(i.deel_shield_extra_fee_lc, 0) as deel_shield_extra_fee_lc,
         coalesce(i.deel_shield_extra_fee_usd, 0) as deel_shield_extra_fee_usd,
         coalesce(r.late_payment_fee_lc, 0) as late_payment_fee_lc,
@@ -536,6 +538,7 @@ final as (
             + coalesce(r.global_hr_consulting_fee_lc, 0)
             + coalesce(r.equity_fee_lc, 0)
             + coalesce(r.deel_engage_fee_lc, 0)
+            + coalesce(r.deel_shield_fee_lc, 0)
         ) as other_diff_lc,
         i.amount_usd - (
             -- hourly report
@@ -573,6 +576,7 @@ final as (
             + coalesce(r.global_hr_consulting_fee_usd, 0)
             + coalesce(r.equity_fee_usd, 0)
             + coalesce(r.deel_engage_fee_usd, 0)
+            + coalesce(r.deel_shield_fee_usd, 0)
         ) as other_diff_usd,
         -- Booleans
         coalesce(abs(other_diff_lc) < 1, false) as is_amount_lc_consistent,
