@@ -863,18 +863,23 @@ deel_it_crediting as (
         o.organization_id as organization_id,
         c.public_id::string as contract_id,
         'deel_it' as contract_category,
-        case
-            when c.contract_type = 'rental' then 'deel_it_rental'
-            when c.contract_type = 'purchase' then 'deel_it_purchase'
-        end as crediting_value_rule,
+        'deel_it_' || concat(
+            case
+                when c.product_category in ('mobile_device', 'tablet') then 'mobile'
+                when c.product_category in ('laptop', 'desktop') then 'laptop'
+            end,
+            '_' || c.contract_type
+        ) as crediting_value_rule,
         case
             when c.contract_type = 'rental' then 121
             when c.contract_type = 'purchase' then 120
         end as revenue_stream_id,
         i.invoice_paid_date as credit_at,
         case
-            when c.contract_type = 'rental' then 900 / 12 -- $900 ARR
-            when c.contract_type = 'purchase' then 300 / 12 -- $300 ARR
+            when c.product_category in ('mobile_device', 'tablet') and c.contract_type = 'rental' then 450 / 12 -- $150 ARR
+            when c.product_category in ('mobile_device', 'tablet') and c.contract_type = 'purchase' then 150 / 12 -- $300 ARR
+            when c.product_category in ('laptop', 'desktop') and c.contract_type = 'rental' then 900 / 12 -- $900 ARR
+            when c.product_category in ('laptop', 'desktop') and c.contract_type = 'purchase' then 300 / 12 -- $300 ARR
         end as credited_mrr,
         {{ dbt_utils.generate_surrogate_key(['c.organization_id', 'c.id']) }} as uid
 
@@ -885,8 +890,9 @@ deel_it_crediting as (
             on c.organization_id = o.hofy_organization_id
     where
         c.contract_type in ('rental', 'purchase')
+        and c.product_category in ('laptop', 'desktop', 'mobile_device', 'tablet')
         and c.contract_status not in ('cancelled')
-        and c.active_on::date >= '2024-11-01' -- Starts crediting only November 2024 onwards
+        and c.created_date::date >= '2024-11-01' -- Starts crediting only November 2024 onwards
         and o.organization_id not in (1, 3536) -- Remove Deel HQ Orgs
 ),
 
