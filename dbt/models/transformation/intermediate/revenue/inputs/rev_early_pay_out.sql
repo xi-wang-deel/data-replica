@@ -6,7 +6,7 @@
     tags = ['hourly', 'revenue']
 ) }}
 
--- 8 
+-- 8
 with conversion as (
     select
         conversion_date,
@@ -14,6 +14,26 @@ with conversion as (
         to_currency,
         fx_rate as fx_rate_from_forex
     from {{ ref('int_forex') }}
+),
+
+invoice_base as (
+    select *
+    from {{ ref('int_child_invoices') }}
+
+    union all
+
+    select *
+    from {{ ref('int_credit_notes') }}
+
+    union all
+
+    select *
+    from {{ ref('int_payment_statements') }}
+
+    union all
+
+    select *
+    from {{ ref('int_refund_statements') }}
 ),
 
 org_map as (
@@ -50,8 +70,8 @@ invoices as (
         invoice_id,
         status as invoice_status,
         payment_method,
-        fx_rate
-    from {{ ref('base_invoices') }}
+        conversion_rate as fx_rate
+    from invoice_base
     where status not in ('failed')
 ),
 
