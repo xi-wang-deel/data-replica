@@ -331,6 +331,7 @@ jobs:
       ALERTS_CONFIG: "airflow/dags/notifications/slack_alerts_config.yaml"
       DBT_CONFIG: "airflow/dags/dbt_dags/dbt_dynamic_dags/config.yaml"
       SFTP_CONFIG: "airflow/dags/send/send_dynamic_sftp/config.yaml"
+      DEV_REQUIREMENTS: "dev_requirements.txt"
       GITHUB_WORKSPACE: ${{ github.workspace }}
     steps:
       - uses: actions/checkout@v3
@@ -368,6 +369,20 @@ jobs:
             python3 orchestration/lint_configs/lint_dynamic_sftp.py
           else
             echo "No changes in send_dynamic_sftp/config.yaml. Exiting..."
+          fi
+
+      - name: Set up Python 3.9
+        uses: actions/setup-python@v4
+        with:
+          python-version: 3.9 # dev requirements are for python 3.9
+
+      - name: validate dev requirements
+        run: |
+          if [[ $CHANGED_FILES[[@]] =~ $DEV_REQUIREMENTS ]]
+          then
+            pip install --dry-run -r dev_requirements.txt
+          else
+            echo "No changes in dev_requirements.txt. Exiting..."
           fi
 
   airflow-infra-changes-check:
