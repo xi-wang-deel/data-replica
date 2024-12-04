@@ -18,7 +18,7 @@ with final as (
         inv.currency as invoice_currency,
         inv.transaction_id,
         inv.currency as contract_currency,
-        inv.client_profile_id as profile_id,
+        inv.profile_id,
         inv.team_id,
         inv.organization_id,
         inv.currency_rates,
@@ -31,7 +31,7 @@ with final as (
         sum(hr.total) as management_fee,
         sum(hr.total_usd) as management_fee_usd
     from
-        {{ ref('base_invoices') }} as inv
+        {{ ref('int_child_invoices') }} as inv
         inner join {{ ref('stg_deel_public__contract') }} as c
             on
                 inv.contract_id = c.contract_id
