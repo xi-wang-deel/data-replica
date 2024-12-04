@@ -230,7 +230,7 @@ final as (
             eor.eor_contract_id is not null or m.contract_type = 'EOR',
             b.benefit_name,
             b.benefit_type
-        ) as benefit_type,
+        ) as benefit_type_final,
         b.ba_benefit_provider_id,
         b.benefit_provider_name,
         client_selection_mapping.provider_id is not null as is_offered,
@@ -271,11 +271,25 @@ final as (
         left join {{ ref('benefits_premiums') }} as p
             on
                 b.benefit_provider_name = p.benefit_provider_name
-                and b.benefit_type = p.benefit_type
+                and benefit_type_final = p.benefit_type
                 and (p.country_code = 'GLOBAL' or c.country = p.country_code)
         left join fx_conversion as fx
             on c.currency = fx.to_currency
     where k.month between coalesce(p.premium_start_date, '2000-01-01') and coalesce(p.premium_end_date, current_date)
+    qualify
+        row_number()
+            over (partition by
+                -- Edge-case: Remove duplicates for UnitedHealthcare 2024 in October 2024
+                -- Future long-term fix: Remove all edge-cases wherein contracts have duplicate providers per month.
+                -- This requires investigating which edge-cases are legitimate vs. otherwise
+                case
+                    when m.selected_benefit_provider_id = 'daf1a83b-97da-40f0-bbec-76790a9cc67f' and k.month = '2024-10-01'
+                        then {{ dbt_utils.generate_surrogate_key(['m.selected_benefit_provider_id', 'm.contract_id']) }}
+                    else k.ba_contract_benefit_id
+                end,
+                k.month
+            order by revenue_share_amount desc nulls last)
+        = 1
 
 )
 
@@ -295,7 +309,7 @@ select
     status_final as status,
     country,
     currency,
-    benefit_type,
+    benefit_type_final as benefit_type,
     benefit_provider_name,
 
     -- Numerics
