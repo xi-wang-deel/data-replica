@@ -25,19 +25,80 @@ dimension: number_of_features_used {
 }
 
 dimension: has_any_demographic_fields_enabled {
+  group_label: "Deel HR Dimensions"
   type: yesno
   sql: ${count_demographic_fields_enabled_to_date}>0 ;;
   description: "If the org enabled any demographic field"
 }
 dimension: has_any_demographic_fields_disabled {
+  group_label: "Deel HR Dimensions"
   type: yesno
   sql: ${count_demographic_fields_disabled_to_date}>0 ;;
   description: "If the org manually disabled any demographic field"
 }
 dimension: has_disabled_all_demographic_fields {
+  group_label: "Deel HR Dimensions"
   type: yesno
   sql: ${count_demographic_fields_enabled_to_date}=${count_demographic_fields_disabled_to_date} ;;
   description: "If the org manually disabled all the demographic field it had enabled"
+}
+
+dimension: count_active_workers_eor_gp {
+  type: number
+  sql: ${count_active_workers_eor}+${count_active_workers_gp};;
+  description: "How many active gp workers the org has on date"
+}
+
+dimension: count_time_off_recipients_last_3_months_eor_gp {
+  type: number
+  sql: ${count_time_off_recipients_last_3_months_eor}+${count_time_off_recipients_last_3_months_gp} ;;
+  group_label: "Deel HR Dimensions"
+  description: "How many active gp workers in the org have at least 1 time off request in previous 3 months"
+}
+
+dimension: time_off_recipients_to_active_ratio_eor {
+  type: number
+  value_format_name: percent_2
+  sql: LEAST(${count_time_off_recipients_last_3_months_eor}/NULLIF(${count_active_workers_eor},0),1) ;;
+  group_label: "Deel HR Dimensions"
+  description: "The ratio of eor requestors to active workers on a given date for a given org"
+}
+
+dimension: time_off_recipients_to_active_ratio_gp {
+  type: number
+  value_format_name: percent_2
+  sql: LEAST(${count_time_off_recipients_last_3_months_gp}/NULLIF(${count_active_workers_gp},0),1) ;;
+  group_label: "Deel HR Dimensions"
+  description: "The ratio of gp requestors to active workers on a given date for a given org"
+}
+
+dimension: time_off_recipients_to_active_ratio_eor_gp {
+  type: number
+  value_format_name: percent_2
+  sql: LEAST(${count_time_off_recipients_last_3_months_eor_gp}/NULLIF(${count_active_workers_eor_gp},0),1) ;;
+  group_label: "Deel HR Dimensions"
+  description: "The ratio of eor and gp requestors to active workers on a given date for a given org"
+}
+
+dimension: is_time_off_adopted_eor {
+  type: yesno
+  sql: ${time_off_recipients_to_active_ratio_eor}>0.2 ;;
+  group_label: "Deel HR Dimensions"
+  description: "True when eor time off recipients in last 3 months are at least 20% of active workers to date"
+}
+
+dimension: is_time_off_adopted_gp {
+  type: yesno
+  sql: ${time_off_recipients_to_active_ratio_gp}>0.2 ;;
+  group_label: "Deel HR Dimensions"
+  description: "True when gp time off recipients in last 3 months are at least 20% of active workers to date"
+}
+
+dimension: is_time_off_adopted_eor_gp {
+  type: yesno
+  sql: ${time_off_recipients_to_active_ratio_eor_gp}>0.2 ;;
+  group_label: "Deel HR Dimensions"
+  description: "True when eor and gp time off recipients in last 3 months are at least 20% of active workers to date"
 }
 
 measure: sum_direct_employees_onboarded {
@@ -259,6 +320,72 @@ measure: count_organizations_feature_active_on_date {
   sql: ${organization_id} ;;
 }
 
+measure: count_organizations_time_off_adopted_eor_on_date {
+  description: "Count of Organizations which had adopted Time Off for EOR workers on a given date"
+  type: count_distinct
+  sql: ${organization_id} ;;
+  group_label: "Time Off Adption"
+  filters: [is_time_off_adopted_eor: "Yes"]
+}
+
+measure: count_organizations_time_off_adopted_gp_on_date {
+  description: "Count of Organizations which had adopted Time Off for GP workers on a given date"
+  type: count_distinct
+  sql: ${organization_id} ;;
+  group_label: "Time Off Adption"
+  filters: [is_time_off_adopted_gp: "Yes"]
+  }
+
+measure: count_organizations_time_off_adopted_eor_gp_on_date {
+  description: "Count of Organizations which had adopted Time Off for EOR and GP workers on a given date"
+  type: count_distinct
+  sql: ${organization_id} ;;
+  group_label: "Time Off Adption"
+  filters: [is_time_off_adopted_eor_gp: "Yes"]
+  }
+
+measure: sum_active_workers_eor {
+  group_label: "Deel HR Measures"
+  description: "Number of active EOR workers on date"
+  type: sum
+  sql: ${count_active_workers_eor} ;;
+}
+
+measure: sum_active_workers_gp {
+  group_label: "Deel HR Measures"
+  description: "Number of active GP workers on date"
+  type: sum
+  sql: ${count_active_workers_gp} ;;
+}
+
+measure: sum_active_workers_eor_gp {
+  group_label: "Deel HR Measures"
+  description: "Number of active EOR/GP workers on date"
+  type: sum
+  sql: ${count_active_workers_eor_gp} ;;
+}
+
+measure: sum_time_off_recipients_last_3_months_eor {
+  description: "Number of EOR workers with Time Off requests in the previous 3 months"
+  type: sum
+  sql: ${count_time_off_recipients_last_3_months_eor} ;;
+  group_label: "Time Off Adption"
+}
+
+measure: sum_time_off_recipients_last_3_months_gp {
+  description: "Number of GP workers with Time Off requests in the previous 3 months"
+  type: sum
+  sql: ${count_time_off_recipients_last_3_months_gp} ;;
+  group_label: "Time Off Adption"
+}
+
+measure: sum_time_off_recipients_last_3_months_eor_gp {
+  description: "Number of EOR/GP workers with Time Off requests in the previous 3 months"
+  type: sum
+  sql: ${count_time_off_recipients_last_3_months_eor_gp} ;;
+  group_label: "Time Off Adption"
+}
+
   measure: count_organizations_with_demographic_fields_enabled {
     group_label: "Deel HR Measures"
     description: "Count of Organizations which had enabled any demographic field"
@@ -273,7 +400,7 @@ measure: count_organizations_feature_active_on_date {
     type: count_distinct
     sql: ${organization_id} ;;
     filters: [has_any_demographic_fields_disabled: "Yes"]
-  }
+}
 
 
 }
