@@ -28,6 +28,10 @@ The CSM Segment on the last day of the previous quarter.
 Boolean that flags if Organization was considered Active in the last day of the previous quarter from the reporting date. Organizations flagged as True are also included in reporting for target comparison purposes.
 {% enddocs %}
 
+{% docs cs_engagement__was_onboarding_complete_end_last_quarter %}
+Defines if organization had completed the onboarding process by the end of the previous quarter.
+{% enddocs %}
+
 {% docs cs_engagement__is_included_in_portfolio %}
 Boolean that flags whether or not the organization should be included in portfolio reports (organization must be active in the reporting month and not belong to the 'Pooled Scale' segment).
 {% enddocs %}

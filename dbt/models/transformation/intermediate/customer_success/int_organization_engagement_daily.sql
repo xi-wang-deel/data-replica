@@ -114,6 +114,15 @@ first_gainsight_snapshot as ( -- Used to get CS segment before Gainsight daily s
     qualify row_number() over (partition by organization_id_2_gc order by partition_date) = 1
 ),
 
+onboarding_dates as ( -- First onboarding_completion_date record per org
+    select
+        organization_id_2_gc,
+        min(onboarding_completed_at_gc) as onboarding_completed_at_gc
+    from {{ ref('stg_gainsight_deel__company_history') }}
+    where onboarding_completed_at_gc is not null
+    group by organization_id_2_gc
+),
+
 /*********************************************************************************************
 **                                     CALCULATION CTES                                     **
 *********************************************************************************************/
@@ -122,6 +131,8 @@ daily_clients as ( -- Joins org daily spine to GS clients history
     select
         ros.*,
         gch.sfdc_account_id,
+        od.onboarding_completed_at_gc as onboarding_completion_date,
+        coalesce(od.onboarding_completed_at_gc is not null, false) as is_onboarding_complete,
         case
             when ros.reporting_date < fgs.partition_date then fgs.csm_client_segment_gc
             else gch.csm_client_segment_gc
@@ -139,6 +150,12 @@ daily_clients as ( -- Joins org daily spine to GS clients history
         left join first_gainsight_snapshot as fgs
             on
                 ros.organization_id = fgs.organization_id_2_gc
+        left join onboarding_dates as od
+            on
+                ros.organization_id = od.organization_id_2_gc
+                and ros.reporting_date >= od.onboarding_completed_at_gc
+
+    group by all
 ),
 
 daily_clients_segment_lagged as ( -- Takes the last available segment if a GS snapshot is unavailable for the reporting date
@@ -317,6 +334,7 @@ final as ( -- Classify the engagement status on daily level
         saas_primary_product_codes_m0,
         -- Dates
         reporting_date,
+        onboarding_completion_date,
         last_activity_date,
         last_non_email_activity_date,
         latest_order_form_end_date,
@@ -339,6 +357,7 @@ final as ( -- Classify the engagement status on daily level
         is_low_engagement,
         is_high_engagement,
         is_golden_organization,
+        is_onboarding_complete,
         has_slack_channel,
         has_new_saas_primary_product_added,
         has_saas_expansion,

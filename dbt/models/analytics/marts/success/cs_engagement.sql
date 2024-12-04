@@ -50,6 +50,7 @@ quarterly_target_baseline as (
         organization_id,
         reporting_date,
         date_trunc('quarter', reporting_date + interval '1 day') as reporting_quarter, -- Adds a day to report on the following quarter
+        is_onboarding_complete,
         csm_engagement_framework_status as csm_engagement_framework_status_end_last_quarter,
         csm_engagement_framework_score as target_baseline_csm_engagement_framework_score,
         csm_client_segment_at_date as csm_client_segment_end_last_quarter
@@ -102,18 +103,20 @@ final as (
         de.is_low_engagement,
         de.is_high_engagement,
         de.is_golden_organization,
+        de.is_onboarding_complete,
+        tb.organization_id is not null and tb.is_onboarding_complete as was_onboarding_complete_end_last_quarter,
         de.has_slack_channel,
         de.has_new_saas_primary_product_added,
         de.has_saas_expansion,
         de.has_order_form,
         de.is_active_in_month,
         tb.organization_id is not null as was_active_end_last_quarter,
-        de.is_active_in_month and coalesce(lower(de.csm_client_segment_at_date), '') not like '%scale%' as is_included_in_portfolio,
-        tb.organization_id is not null
-        and coalesce(lower(tb.csm_client_segment_end_last_quarter), '') not like '%scale%' as was_included_in_portfolio_end_last_quarter,
+        de.is_active_in_month and coalesce(lower(de.csm_client_segment_at_date), '') not like '%scale%' and de.is_onboarding_complete as is_included_in_portfolio,
+        tb.organization_id is not null and coalesce(lower(tb.csm_client_segment_end_last_quarter), '') not like '%scale%' and tb.is_onboarding_complete as was_included_in_portfolio_end_last_quarter,
 
         -- Dates
         de.reporting_date,
+        de.onboarding_completion_date,
         de.last_activity_date,
         de.last_non_email_activity_date,
         de.latest_order_form_end_date
@@ -127,7 +130,7 @@ final as (
                 and date_trunc('quarter', de.reporting_date) = tb.reporting_quarter
     where
         de.is_active_in_month
-        or was_active_end_last_quarter -- We need to include clients active EOQ to properly calculate target
+        or was_active_end_last_quarter -- we need to include clients active EOQ to properly calculate target
 )
 
 select * from final
