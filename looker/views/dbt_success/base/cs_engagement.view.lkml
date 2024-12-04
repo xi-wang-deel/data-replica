@@ -122,12 +122,20 @@ view: cs_engagement {
     type: number
     sql: ${TABLE}.total_golden_points ;;
     description: "Part of CSM scoring system - sum of feature, product and integration points"
+    link: {
+      label: "Golden Deel Dashboard"
+      url: "/dashboards/2610?Industry=&Organization+ID={{ organization_id._value }}&Organization+Name=&CSM=&Organization+Country+Code=&Total+active+contracts=%3E0&Account+CSM+Segment=&Is+Organization+Churned+%28Yes+%2F+No%29=No&CS+Manager+Name=&Account+Owner=&CSM+Journey=CSM+Owned"
+    }
   }
 
   dimension: total_points_to_golden {
     type: number
     sql: ${TABLE}.total_points_to_golden ;;
     description: "Number of points remaining for the Organization to reach Golden status."
+    link: {
+      label: "Golden Deel Dashboard"
+      url: "/dashboards/2610?Industry=&Organization+ID={{ organization_id._value }}&Organization+Name=&CSM=&Organization+Country+Code=&Total+active+contracts=%3E0&Account+CSM+Segment=&Is+Organization+Churned+%28Yes+%2F+No%29=No&CS+Manager+Name=&Account+Owner=&CSM+Journey=CSM+Owned"
+    }
   }
 
   dimension: saas_revenue_growth_in_window {
@@ -199,6 +207,10 @@ view: cs_engagement {
     type: yesno
     sql: ${TABLE}.is_golden_organization ;;
     description: "Defines if organization is golden in the reporting date."
+    link: {
+      label: "Golden Deel Dashboard"
+      url: "/dashboards/2610?Industry=&Organization+ID={{ organization_id._value }}&Organization+Name=&CSM=&Organization+Country+Code=&Total+active+contracts=%3E0&Account+CSM+Segment=&Is+Organization+Churned+%28Yes+%2F+No%29=No&CS+Manager+Name=&Account+Owner=&CSM+Journey=CSM+Owned"
+    }
   }
 
   dimension: is_onboarding_complete {
