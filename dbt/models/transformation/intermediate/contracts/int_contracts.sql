@@ -647,7 +647,17 @@ final as (
         et.job_title_clean, -- Double check: What do do here?
         et.seniority_level_clean,
         et.job_title_clean_grouped, -- field used by AI team
-        et.employment_term_effective_date as compensation_effective_date,
+        case -- For EOR contracts, use modified logic that was pre-existing in int_eor_contracts.
+            when contracts.contract_type_main = 'eor'
+                then
+                    greatest_ignore_nulls(
+                        milestones.first_work_date, convert_timezone(
+                            contracts.timezone,
+                            coalesce(et.employment_term_effective_date, eor_sow.effective_date)
+                        )
+                    )
+            else et.employment_term_effective_date
+        end as compensation_effective_date,
 
         -- Payments and Invoices
         -- Fields for payments and invoices that the contract have.
