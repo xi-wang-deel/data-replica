@@ -74,3 +74,15 @@ models:
       - name: pricing_plan_fee
         description: |
           {{ doc("int_organization_engage_daily__pricing_plan_fee") }}
+
+      - name: count_surveys
+        description: |
+          {{ doc("int_organization_engage_daily__count_surveys") }}
+        
+      - name: count_surveys_with_descriptions
+        description: |
+          {{ doc("int_organization_engage_daily__count_surveys_with_descriptions") }}
+        
+      - name: count_surveys_with_attachments
+        description: |
+          {{ doc("int_organization_engage_daily__count_surveys_with_attachments") }}

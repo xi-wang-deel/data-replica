@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: stg_deel_hr_suite__survey_settings
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+      This model is for staging the data from the deel_hr_suite.survey_settings source
+
+    columns:
+      - name: survey_setting_id
+        description: |
+          {{ doc("stg_deel_hr_suite__survey_settings__survey_setting_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: survey_id
+        description: |
+          {{ doc("stg_deel_hr_suite__survey_settings__survey_id") }}
+
+      - name: survey_setting_type_slug
+        description: |
+          {{ doc("stg_deel_hr_suite__survey_settings__survey_setting_type_slug") }}
+
+      - name: survey_setting_value
+        description: |
+          {{ doc("stg_deel_hr_suite__survey_settings__survey_setting_value") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_hr_suite__survey_settings__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_hr_suite__survey_settings__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_hr_suite__survey_settings___fivetran_synced") }}

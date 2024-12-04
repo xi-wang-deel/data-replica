@@ -41,6 +41,13 @@ with final as (
         count_performance_goals,
         count_performance_goal_reports,
 
+        -- surveys
+        count_surveys,
+        count_surveys_with_descriptions,
+        count_surveys_with_attachments,
+        count_survey_submissions,
+
+
         -- misc
         total_active_worker_users_count,
         pricing_plan_fee,

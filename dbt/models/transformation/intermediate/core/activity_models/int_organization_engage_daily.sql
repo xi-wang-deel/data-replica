@@ -2,19 +2,19 @@
 
 {{
   config(
-    materialized = 'view',
+    materialized = 'table',
     schema = 'core',
     tags = ['daily', 'core', 'engage']
   )
 }}
 
--- TBA: deel_engage_survey
 -- TBA: deel_question_bank
 -- TBA: deel_learning_ai
 {% set products = [
     'deel_engage_performance',
     'deel_engage_career',
-    'deel_engage_learning'
+    'deel_engage_learning',
+    'deel_engage_surveys'
 ] %}
 
 with date_spine as ( -- import date values for date spine
@@ -219,6 +219,44 @@ deel_engage_career_career_level_resources as ( -- count of total resources on ca
     group by companies.deel_organization_id, resources.created_at::date
 ),
 
+surveys_with_attachments as ( -- identify surveys with attachments
+    select
+        survey_id
+    from {{ ref('stg_deel_hr_suite__surveys') }} as surveys
+    where
+        exists (
+            select 1
+            from {{ ref('stg_deel_hr_suite__attachments') }} as attachments
+            where
+                surveys.survey_id = attachments.attachable_id
+                and attachments.attachable_type = 'survey'
+        )
+),
+
+surveys as ( -- count of surveys, count of surveys with description and identify surveys with attachments
+    select
+        s.organization_id,
+        s.created_date,
+        count(s.survey_id) as count_surveys,
+        count_if(s.survey_description is not null) as count_surveys_with_description,
+        count(a.survey_id) as count_surveys_with_attachments
+    from {{ ref('stg_deel_hr_suite__surveys') }} as s
+    left join surveys_with_attachments as a
+        on s.survey_id = a.survey_id
+    group by organization_id, created_date
+),
+
+survey_submissions as ( -- count of surveys submissions
+    select 
+        b.organization_id,
+        b.created_date,
+        count(a.submission_id) as count_survey_submissions
+    from {{ ref('stg_deel_hr_suite__survey_submissions') }} as a
+    inner join {{ ref('stg_deel_hr_suite__surveys') }} as b
+        on a.survey_id = b.survey_id
+    group by b.organization_id, b.created_date
+),
+
 hr_suite_active_user_snapshots as (
     select
         companies.deel_organization_id as organization_id,
@@ -325,12 +363,39 @@ learning_product_usage as ( -- usage periods for learning product
     group by organization_id
 ),
 
+survey_product_usage as ( -- usage periods for learning product
+    select
+        organization_id,
+        min(case when status = 'activated' then created_at end) as activation_date,
+        max(case
+            when
+                status = 'deactivated'
+                and not exists (
+                    select 1
+                    from engage_event_data as t2
+                    where
+                        t2.organization_id = t1.organization_id
+                        and t2.product = t1.product
+                        and t2.created_at > t1.created_at
+                        and t2.status = 'activated'
+                )
+                then created_at
+            else current_date()
+        end) as deactivation_date
+    from engage_event_data as t1
+    where product = 'deel_engage_surveys'
+    group by organization_id
+),
+
+
 unified_product_usage as ( -- combining all product usage periods into a single table
     select * from performance_product_usage
     union all
     select * from career_product_usage
     union all
     select * from learning_product_usage
+    union all
+    select * from survey_product_usage
 ),
 
 overall_engage_usage as ( -- finding the overall earliest activation and latest deactivation for each organization accross all products
@@ -403,6 +468,22 @@ engage_learning_locf as ( -- last observation carried forward for learning produ
             on joined_data_spine.organization_id = engage_learning_data.organization_id
 ),
 
+engage_survey_locf as ( -- last observation carried forward for learning product
+    select
+        joined_data_spine.organization_id,
+        joined_data_spine.reporting_date,
+        engage_learning_data.status as engage_learning_status
+    from joined_data_spine
+        asof join (
+            select *
+            from engage_event_data
+            where product = 'deel_engage_surveys'
+        ) as engage_learning_data
+            match_condition (joined_data_spine.reporting_date >= engage_learning_data.created_at)
+            on joined_data_spine.organization_id = engage_learning_data.organization_id
+),
+
+
 final as (
     select
         {{ dbt_utils.generate_surrogate_key(
@@ -420,23 +501,27 @@ final as (
         coalesce(engage_performance_locf.engage_performance_status, 'not_yet_activated') as engage_performance_status,
         coalesce(engage_career_locf.engage_career_status, 'not_yet_activated') as engage_career_status,
         coalesce(engage_learning_locf.engage_learning_status, 'not_yet_activated') as engage_learning_status,
+        coalesce(engage_survey_locf.engage_learning_status, 'not_yet_activated') as engage_survey_status,
         -- to determine if deel engage is enabled
-        -- A OR B OR C = true
-        -- NOT A AND NOT B AND NOT C = false
+        -- A OR B OR C OR D = true
+        -- NOT A AND NOT B AND NOT C AND NOT D = false
         -- not yet activated is considered as false
         case
             when
                 coalesce(engage_performance_locf.engage_performance_status, 'not_yet_activated') = 'activated'
                 or coalesce(engage_career_locf.engage_career_status, 'not_yet_activated') = 'activated'
                 or coalesce(engage_learning_locf.engage_learning_status, 'not_yet_activated') = 'activated'
+                or coalesce(engage_survey_locf.engage_learning_status, 'not_yet_activated') = 'activated'
                 then true
             when
                 coalesce(engage_performance_locf.engage_performance_status, 'not_yet_activated') = 'deactivated'
                 and coalesce(engage_career_locf.engage_career_status, 'not_yet_activated') = 'deactivated'
                 and coalesce(engage_learning_locf.engage_learning_status, 'not_yet_activated') = 'deactivated'
+                and coalesce(engage_survey_locf.engage_learning_status, 'not_yet_activated') = 'deactivated'
                 then false
             else false
         end as is_deel_engage_enabled,
+
         -- career
         coalesce(deel_engage_career_assignments.count_career_assignments, 0) as count_career_assignments,
         coalesce(deel_engage_career_paths.count_career_paths, 0) as count_career_paths,
@@ -455,6 +540,12 @@ final as (
         coalesce(deel_engage_performance_goals.count_performance_goals, 0) as count_performance_goals,
         coalesce(deel_engage_performance_goal_reports.count_performance_goal_reports, 0) as count_performance_goal_reports,
 
+        -- surveys
+        coalesce(surveys.count_surveys, 0) as count_surveys,
+        coalesce(surveys.count_surveys_with_description, 0) as count_surveys_with_descriptions,
+        coalesce(surveys.count_surveys_with_attachments, 0) as count_surveys_with_attachments,
+        coalesce(ss.count_survey_submissions, 0) as count_survey_submissions,
+
         -- misc
         coalesce(hr_suite_active_user_snapshots.total_active_worker_users_count, 0) as total_active_worker_users_count,
         engage_pricing.pricing_plan_fee,
@@ -472,6 +563,10 @@ final as (
             on
                 joined_data_spine.reporting_date = engage_learning_locf.reporting_date
                 and joined_data_spine.organization_id = engage_learning_locf.organization_id
+        left join engage_survey_locf
+            on
+                joined_data_spine.reporting_date = engage_survey_locf.reporting_date
+                and joined_data_spine.organization_id = engage_survey_locf.organization_id
         left join deel_engage_career_assignments
             on
                 joined_data_spine.reporting_date = deel_engage_career_assignments.created_date
@@ -532,6 +627,14 @@ final as (
             on
                 joined_data_spine.reporting_date = deel_engage_career_career_level_resources.created_date
                 and joined_data_spine.organization_id = deel_engage_career_career_level_resources.organization_id
+        left join surveys
+            on
+                joined_data_spine.reporting_date = surveys.created_date
+                and joined_data_spine.organization_id = surveys.organization_id
+        left join survey_submissions as ss
+            on
+                joined_data_spine.reporting_date = ss.created_date
+                and joined_data_spine.organization_id = ss.organization_id
 )
 
 

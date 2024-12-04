@@ -102,3 +102,16 @@ models:
       - name: count_automations  
         description: |
           {{ doc("int_organization_engage_daily__count_automations") }}
+        
+      - name: count_surveys
+        description: |
+          {{ doc("int_organization_engage_daily__count_surveys") }}
+        
+      - name: count_surveys_with_descriptions
+        description: |
+          {{ doc("int_organization_engage_daily__count_surveys_with_descriptions") }}
+        
+      - name: count_surveys_with_attachments
+        description: |
+          {{ doc("int_organization_engage_daily__count_surveys_with_attachments") }}
+

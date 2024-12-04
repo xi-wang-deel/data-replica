@@ -8,3 +8,7 @@ sources:
       - name: ai_creation_requests
       - name: linked_urls
       - name: assignments
+      - name: surveys
+      - name: attachments
+      - name: survey_settings
+      - name: survey_submissions

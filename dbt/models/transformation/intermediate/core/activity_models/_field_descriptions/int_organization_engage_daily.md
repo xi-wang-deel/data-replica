@@ -79,3 +79,17 @@ The number of AI-created journeys for the organization
 {% docs int_organization_engage_daily__count_learning_journeys %}
 The number of AI-created journeys for the organization
 {% enddocs %}
+
+{% docs int_organization_engage_daily__count_surveys %}
+The number of surveys created by the organization
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_surveys_with_descriptions %}
+The number of surveys with a description created by the organization
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_surveys_with_attachments %}
+The number of surveys with a file or url attachment created by the organization
+{% enddocs %}
+
+

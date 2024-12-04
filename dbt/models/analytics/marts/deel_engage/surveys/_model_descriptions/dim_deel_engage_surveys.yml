@@ -1,0 +1,81 @@
+version: 2
+
+models:
+  - name: dim_deel_engage_surveys
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+      This model is for the data from the dim deel engage surveys model
+
+    columns:
+      - name: survey_id
+        description: |
+          {{ doc("stg_deel_hr_suite__surveys__survey_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_hr_suite__surveys__organization_id") }}
+
+      - name: versioned_survey_id
+        description: |
+          {{ doc("stg_deel_hr_suite__surveys__versioned_survey_id") }}
+
+      - name: answering_starts_rrule_string
+        description: |
+          {{ doc("stg_deel_hr_suite__surveys__answering_starts_rrule_string") }}
+
+      - name: repetition_rrule_string
+        description: |
+          {{ doc("stg_deel_hr_suite__surveys__repetition_rrule_string") }}
+
+      - name: submitting_deadline_rrule_string
+        description: |
+          {{ doc("stg_deel_hr_suite__surveys__submitting_deadline_rrule_string") }}
+
+      - name: survey_description
+        description: |
+          {{ doc("stg_deel_hr_suite__surveys__survey_description") }}
+
+      - name: survey_title
+        description: |
+          {{ doc("stg_deel_hr_suite__surveys__survey_title") }}
+
+      - name: closed_at
+        description: |
+          {{ doc("stg_deel_hr_suite__surveys__closed_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_hr_suite__surveys__created_at") }}
+
+      - name: created_date
+        description: |
+          {{ doc("stg_deel_hr_suite__surveys__created_date") }}
+
+      - name: due_at
+        description: |
+          {{ doc("stg_deel_hr_suite__surveys__due_at") }}
+
+      - name: last_edit_at
+        description: |
+          {{ doc("stg_deel_hr_suite__surveys__last_edit_at") }}
+
+      - name: published_at
+        description: |
+          {{ doc("stg_deel_hr_suite__surveys__published_at") }}
+
+      - name: published_date
+        description: |
+          {{ doc("stg_deel_hr_suite__surveys__published_date") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_hr_suite__surveys__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_hr_suite__surveys___fivetran_synced") }}
