@@ -1,4 +1,4 @@
--- stg_zavvy__company_users.sql
+--- stg_deel_engage__company_users
 
 {{
   config(
@@ -12,7 +12,7 @@
 with final as (
     select
         -- IDs
-        id as company_user_id,
+        id::varchar as company_user_id,
         company_id,
         user_id,
         invited_by_user_id,
