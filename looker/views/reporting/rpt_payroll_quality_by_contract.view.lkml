@@ -778,6 +778,24 @@ view: rpt_payroll_quality_by_contract {
     description: "TRUE if the payroll cycle was rejected by client >= 2 times"
   }
 
+  dimension: was_payroll_published_ontime {
+    type: yesno
+    sql: ${TABLE}.was_payroll_published_ontime ;;
+    description: "TRUE if the payroll cycle last published at is on or before expected payroll published in payroll calendar"
+  }
+
+  dimension: was_payroll_not_published {
+    type: yesno
+    sql: ${TABLE}.was_payroll_not_published ;;
+    description: "TRUE if the payroll cycle has no published at timestamp but has at least one submitted cycle before"
+  }
+
+  dimension: was_payroll_published_late_1day_plus {
+    type: yesno
+    sql: ${TABLE}.was_payroll_published_late_1day_plus ;;
+    description: "TRUE if the payroll cycle is at least 1 day later than expected payroll published date, and the entity has at least one submitted cycle before"
+  }
+
   measure: count_payroll_cycles_drilldown {
     type: count_distinct
     sql: ${TABLE}.payroll_event_id ;;
@@ -850,6 +868,15 @@ view: rpt_payroll_quality_by_contract {
     sql: ${TABLE}.payroll_event_id ;;
     description: "Count distinct payroll cycles that were rejected by client more than 2 times"
     filters: [was_rejected_by_client_2plus: "yes"]
+    drill_fields: [cycle_details*]
+  }
+
+  measure: count_payroll_cycles_not_published {
+    type: count_distinct
+    group_label: "Bad Cycles"
+    sql: ${TABLE}.payroll_event_id ;;
+    description: "Count distinct payroll cycles that were not published though the entity has at least one submitted cycle before"
+    filters: [was_payroll_not_published: "yes"]
     drill_fields: [cycle_details*]
   }
 
@@ -943,7 +970,14 @@ view: rpt_payroll_quality_by_contract {
     drill_fields: [cycle_details*]
   }
 
-
+  measure: count_cycles_published_late_1day_plus {
+    type: count_distinct
+    group_label: "Satisfactory Cycles"
+    sql: ${TABLE}.payroll_event_id ;;
+    description: "Count distinct payroll cycles with payroll published late 1 day or later"
+    filters: [ was_payroll_published_late_1day_plus: "yes"]
+    drill_fields: [cycle_details*]
+  }
 
 
   set: detail {
