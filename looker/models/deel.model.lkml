@@ -71,7 +71,7 @@ include: "../views/dbt_fintech/dim_card_user.view.lkml"
 include: "../views/dbt_fintech/fact_cards.view.lkml"
 
 
-include: "/looker/views/machine_learning/base/fincrime_risk_scoring_contractor.view.lkml"
+include: "/looker/views/analytics/machine_learning/base/fincrime_risk_scoring_contractor.view.lkml"
 
 
 include: "../views/dbt_marketing/salesforce_accounts.view.lkml"
