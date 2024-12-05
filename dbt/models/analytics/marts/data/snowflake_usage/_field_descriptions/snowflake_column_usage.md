@@ -1,4 +1,4 @@
-# Snowflake Column Usage 
+# snowflake_column_usage
 
 {% docs snowflake_column_usage__query_id %}
 Unique ID of the query

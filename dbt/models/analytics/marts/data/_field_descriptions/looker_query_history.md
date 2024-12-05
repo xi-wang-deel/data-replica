@@ -1,5 +1,4 @@
-
-# Looker Query History 
+# looker_query_history 
 
 {% docs looker_query_history__looker_dashboard_id %}
 ID of Looker Dashboard through which the query was run

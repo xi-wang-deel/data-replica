@@ -1,6 +1,4 @@
-
-
-# Snowflake Column Lineage Edgelist
+# snowflake_column_lineage_edgelist
 
 {% docs snowflake_column_lineage_edgelist__source %}
 Source column that is a dependency of the target column. Follows the format {model_name}.{column_name}

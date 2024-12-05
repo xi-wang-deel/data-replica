@@ -1,4 +1,3 @@
-
 # fact_looker_dashboard_element_fields
 
 {% docs fact_looker_dashboard_element_fields__pk %}

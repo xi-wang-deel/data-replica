@@ -258,8 +258,8 @@ def process_files(changed_files: list, file_paths: list, excluded_prefix_pattern
                             issue_with_details[issue_message][file] = []
                         issue_with_details[issue_message][file].append(details)
 
-            # process MD files
-            if file.endswith('.md'):
+            # process MD files that are field descriptions
+            if "/_field_descriptions/" in file and file.endswith('.md'):
                 issue = check_md_title(file=file)
                 if issue:
                     if issue not in issue_to_files:

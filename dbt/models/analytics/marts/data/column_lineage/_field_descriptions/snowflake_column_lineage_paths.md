@@ -1,6 +1,4 @@
-
-
-# Snowflake Column Lineage Paths
+# snowflake_column_lineage_paths
 
 {% docs snowflake_column_lineage_paths__column_reference %}
 Full table name of the table concatenated with column name
