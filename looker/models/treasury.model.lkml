@@ -313,6 +313,26 @@ explore: tms_cash_classified {
 
 }
 
+explore: treasury_cash_classified {
+  label: "Treasury | Cash Classified (New)"
+  view_label: "» Cash Classified"
+  description: "Cash Classified"
+  join: treasury_account {
+    from:  dim_treasury_account
+    view_label: "Treasury Account"
+    relationship: many_to_one
+    type: left_outer
+    sql_on: ${treasury_cash_classified.financial_account_id} = ${treasury_account.financial_account_id};;
+  }
+  join: rpt_treasury_financial_accounts {
+    from: rpt_treasury_financial_accounts
+    view_label: "Financial Account - Metrics"
+    relationship: one_to_many
+    type: left_outer
+    sql_on: ${treasury_account.financial_account_id} = ${rpt_treasury_financial_accounts.financial_account_id} ;;
+  }
+}
+
 explore: rpt_treasury_liquidity {
   label: "Treasury Liquidity"
   view_label: "» Treasury Liquidity"
