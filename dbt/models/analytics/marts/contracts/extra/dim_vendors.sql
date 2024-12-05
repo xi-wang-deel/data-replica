@@ -10,6 +10,7 @@
 with final as (
     select
         -- IDs
+        {{ dbt_utils.generate_surrogate_key(['v.vendor_id', 'ov.organization_id']) }} as unique_key,
         v.vendor_id,
         v.public_id,
         v.organization_id as vendor_owner_organization_id,
