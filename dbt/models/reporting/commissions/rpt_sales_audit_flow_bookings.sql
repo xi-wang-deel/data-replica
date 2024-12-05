@@ -96,11 +96,11 @@ final as (
             when crediting_owner_type = 'SPECIALIST' then ad.signed_date
             else ad.first_payment_date
         end as credit_date,
-        ad.year_1 as year_1_,
-        ad.year_2 as year_2_,
-        ad.year_3 as year_3_,
-        ad.year_4 as year_4_,
-        ad.year_5 as year_5_,
+        coalesce(try_to_double(replace(replace(ad.year_1, '$', ''), ',', '.')), 0) as year_1_,
+        coalesce(try_to_double(replace(replace(ad.year_2, '$', ''), ',', '.')), 0) as year_2_,
+        coalesce(try_to_double(replace(replace(ad.year_3, '$', ''), ',', '.')), 0) as year_3_,
+        coalesce(try_to_double(replace(replace(ad.year_4, '$', ''), ',', '.')), 0) as year_4_,
+        coalesce(try_to_double(replace(replace(ad.year_5, '$', ''), ',', '.')), 0) as year_5_,
         (year_1_ + year_2_ + year_3_ + year_4_ + year_5_) as total_commitment_usd_,
         null as prior_commitment_usd_,
         null as incremental_commitment_usd,
