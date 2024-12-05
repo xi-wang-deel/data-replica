@@ -237,6 +237,21 @@ view: time_off_policies {
     sql: ${TABLE}."ZERO_OUT_NEGATIVE_BALANCES_ON_ROLLOVER" ;;
   }
 
+  dimension_group: policy_first_assigned_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."POLICY_FIRST_ASSIGNED_AT";;
+  }
+
+
   measure: count {
     type: count
     drill_fields: [policy_name]
