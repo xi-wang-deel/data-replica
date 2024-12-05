@@ -2,30 +2,13 @@
 
 {{
   config(
-    materialized = 'incremental',
-    transient = false,
+    materialized = 'table',
     database = env_var('SNOWFLAKE_CUSTOMER_ANALYTICS_REPORTING_DB'),
     unique_key = 'invoice_id',
-    incremental_strategy = 'merge',
     schema = 'ddd_invoices',
-    on_schema_change = 'sync_all_columns',
     tags = ['ddd', 'ddd_source'],
-    post_hook = ['delete from {{this}} where deleted_date is not null or is_record_deleted = true'],
   )
 }}
-
-{%- if is_incremental() -%}
-    {%- set date_query -%}
-    select max(synced_at) from {{ this }} -- noqa
-    {% endset %}
-
-    {%- if execute -%}
-        {%- set date_result = run_query(date_query) -%}
-        {%- set max_date = date_result.columns[0].values()[0] -%}
-
-        {{ log("Max Date: " ~ max_date, True) }} -- noqa
-    {% endif %}
-{% endif %}
 
 with conversion as (
     select
@@ -119,10 +102,6 @@ final as (
             on
                 i.payment_currency = fx2.to_currency
                 and coalesce(i.paid_at, i.updated_at)::date = fx2.conversion_date
-    {% if is_incremental() %}
-    where i._fivetran_synced >= '{{ max_date }}' -- noqa
-    {% endif %}
-
 )
 
 select * exclude (amount_local, fx_exchange_fee_local_currency, conversion_rate, payment_conversion_rate)
