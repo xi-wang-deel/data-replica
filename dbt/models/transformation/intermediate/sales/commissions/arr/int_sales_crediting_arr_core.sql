@@ -6,7 +6,17 @@
     tags = ['hourly']
 ) }}
 
-with first_payments as (
+with invoices as (
+    select *
+    from {{ ref('int_child_invoices') }}
+
+    union all
+
+    select *
+    from {{ ref('int_payment_statements') }}
+),
+
+first_payments as (
     select
         contract_id,
         min(paid_at) as first_payment_date,
@@ -14,7 +24,7 @@ with first_payments as (
         min(case when type = 'EOR_DEPOSIT' then paid_at end) as first_eor_deposit_date,
         min(case when type = 'SHIELD_DEPOSIT' then paid_at end) as first_shield_deposit_date,
         min(case when type = 'SHIELD_DEPOSIT' then amount_usd end) as first_shield_deposit_amount
-    from {{ ref('base_invoices') }}
+    from invoices
     where
         type not in ('CREDIT_NOTE', 'REFUND_STATEMENT')
         and status not in ('failed', 'refunded')
