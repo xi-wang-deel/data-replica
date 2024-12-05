@@ -44,12 +44,38 @@ termination_data as (
     qualify n = 1
 ),
 
+eor_only_policies as ( --need to identify eor policies to exclude
+    select policy_id
+    from
+        {{ ref('time_off_policies') }}
+    where lower(worker_type) = 'eor'
+    group by
+        policy_id
+    having
+        count(distinct worker_type) = 1
+),
+
+base_time_off_policies as ( --excluding eor only policies
+    select
+        organization_id,
+        policy_id,
+        worker_type,
+        policy_first_assigned_at,
+        policy_created_at
+    from {{ ref('time_off_policies') }}
+    where policy_id not in (
+        select policy_id
+        from eor_only_policies
+    )
+),
+
 time_off_data as (
     select
         organization_id,
-        date_trunc(day, policy_created_at) as policy_created_at
-    from {{ ref('time_off_policies') }}
-    qualify row_number() over (partition by organization_id order by policy_created_at asc) = 1
+        min(policy_first_assigned_at) as policy_first_assigned_at,
+        min(policy_created_at) as policy_created_at
+    from base_time_off_policies
+    group by organization_id
 ),
 
 time_off_request_data as (
@@ -145,6 +171,7 @@ final as (
             as days_between_enable_and_setup,
         to_date(td.snapshot_date) as largest_termination_date,
         to_date(tod.policy_created_at) as first_time_off_policy_date,
+        to_date(tod.policy_first_assigned_at) as first_time_off_policy_assigned_date,
         to_date(tord.request_created_date) as first_time_off_request_date,
         to_date(torad.request_approved_date) as first_time_off_approval_date,
         to_date(wod.created_at) as first_workflow_date,

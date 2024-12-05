@@ -75,3 +75,7 @@ Date when the org chart ratio threshold (0.85) was met - the threshold is calcul
 {% docs deel_hr_deel_hr_activation__relationships_to_active_ratio_on_threshold_reached_date %}
 orgOorg chart ratio value on the day the threshold was met 
 {% enddocs %}
+
+{% docs deel_hr_deel_hr_activation__first_time_off_policy_assigned_date %}
+the date of the first non eor policy assigned
+{% enddocs %}

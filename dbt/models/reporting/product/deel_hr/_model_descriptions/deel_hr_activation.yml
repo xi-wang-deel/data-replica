@@ -14,3 +14,7 @@ models:
         data_tests:
           - unique
           - not_null
+      
+      - name: first_time_off_policy_assigned_date
+        description: |
+          {{ doc("deel_hr_deel_hr_activation__first_time_off_policy_assigned_date") }}

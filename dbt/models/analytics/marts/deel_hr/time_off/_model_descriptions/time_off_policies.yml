@@ -2,15 +2,156 @@ version: 2
 
 models:
   - name: time_off_policies
+    config:
+      group: deelhr_engage_onboarding
     description: |
-      Data Owner: Elijah Evans, Platform Team
-      Slack Channel ID: C053J8H89K2
-
-      Description: Mart table with individual time off policies and associated information about the policies.
+         Mart table with individual time off policies and associated information about the policies.
 
     columns:
       - name: time_off_policies_id
-        description: "Unique key for model"
+        description: |
+          {{ doc("time_off_policies_time_off_policies_id") }}
         data_tests:
           - unique
           - not_null
+
+      - name: policy_id
+        description: |
+          {{ doc("time_off_policies_policy_id") }}
+
+      - name: policy_type_id
+        description: |
+          {{ doc("time_off_policies_policy_type_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("time_off_policies_organization_id") }}
+
+      - name: policy_name
+        description: |
+          {{ doc("time_off_policies_policy_name") }}
+
+      - name: policy_type
+        description: |
+          {{ doc("time_off_policies_policy_type") }}
+
+      - name: policy_country
+        description: |
+          {{ doc("time_off_policies_policy_country") }}
+
+      - name: worker_type
+        description: |
+          {{ doc("time_off_policies_worker_type") }}
+
+      - name: policy_origin_type
+        description: |
+          {{ doc("time_off_policies_policy_origin_type") }}
+
+      - name: tracking_cadence
+        description: |
+          {{ doc("time_off_policies_tracking_cadence") }}
+
+      - name: entitlement_start_type
+        description: |
+          {{ doc("time_off_policies_entitlement_start_type") }}
+
+      - name: balance_tracking_type
+        description: |
+          {{ doc("time_off_policies_balance_tracking_type") }}
+
+      - name: rollover_type
+        description: |
+          {{ doc("time_off_policies_rollover_type") }}
+
+      - name: tracking_unit
+        description: |
+          {{ doc("time_off_policies_tracking_unit") }}
+
+      - name: entitlement_unit
+        description: |
+          {{ doc("time_off_policies_entitlement_unit") }}
+
+      - name: entitlement_start_unit
+        description: |
+          {{ doc("time_off_policies_entitlement_start_unit") }}
+
+      - name: rollover_expiration_unit
+        description: |
+          {{ doc("time_off_policies_rollover_expiration_unit") }}
+
+      - name: accrual_unit
+        description: |
+          {{ doc("time_off_policies_accrual_unit") }}
+
+      - name: rollover_limit_unit_amount
+        description: |
+          {{ doc("time_off_policies_rollover_limit_unit_amount") }}
+
+      - name: tracking_unit_amount
+        description: |
+          {{ doc("time_off_policies_tracking_unit_amount") }}
+
+      - name: entitlement_unit_amount
+        description: |
+          {{ doc("time_off_policies_entitlement_unit_amount") }}
+
+      - name: entitlement_start_unit_amount
+        description: |
+          {{ doc("time_off_policies_entitlement_start_unit_amount") }}
+
+      - name: rollover_expiration_unit_amount
+        description: |
+          {{ doc("time_off_policies_rollover_expiration_unit_amount") }}
+
+      - name: accrual_unit_amount
+        description: |
+          {{ doc("time_off_policies_accrual_unit_amount") }}
+
+      - name: max_time_off_per_tracking
+        description: |
+          {{ doc("time_off_policies_max_time_off_per_tracking") }}
+
+      - name: can_team_manager_approve
+        description: |
+          {{ doc("time_off_policies_can_team_manager_approve") }}
+
+      - name: can_direct_manager_approve
+        description: |
+          {{ doc("time_off_policies_can_direct_manager_approve") }}
+
+      - name: can_client_approve
+        description: |
+          {{ doc("time_off_policies_can_client_approve") }}
+
+      - name: enable_pay_out_balance
+        description: |
+          {{ doc("time_off_policies_enable_pay_out_balance") }}
+
+      - name: enable_bank_holidays
+        description: |
+          {{ doc("time_off_policies_enable_bank_holidays") }}
+
+      - name: zero_out_negative_balances_on_rollover
+        description: |
+          {{ doc("time_off_policies_zero_out_negative_balances_on_rollover") }}
+
+      - name: prorate_first_accrual
+        description: |
+          {{ doc("time_off_policies_prorate_first_accrual") }}
+
+      - name: tracking_start_date
+        description: |
+          {{ doc("time_off_policies_tracking_start_date") }}
+
+      - name: policy_first_assigned_at
+        description: |
+          {{ doc("time_off_policies_policy_first_assigned_at") }}
+
+      - name: policy_created_at
+        description: |
+          {{ doc("time_off_policies_policy_created_at") }}
+
+      - name: policy_updated_at
+        description: |
+          {{ doc("time_off_policies_policy_updated_at") }}
+
