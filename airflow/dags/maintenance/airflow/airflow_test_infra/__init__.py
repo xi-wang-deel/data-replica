@@ -2,7 +2,7 @@
 This DAG runs operations that mimic most of the DAGs we have. The DAG runs the following operations:
 - Testing API. We use the Simplesat API to get data and store in a temporary table. This tests API operators,writing to
  S3 bucket, and doing DB transactions.
-- Testing DBT. We test refreshing a Fivetran connector and running dbt commands
+- Testing DBT. We test refreshing a Fivetran connector and running `dbt commands`
 - Testing Query execution. We test running queries and returning results
 - Testing Secrets
 """

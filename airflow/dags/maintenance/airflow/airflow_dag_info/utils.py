@@ -1,6 +1,4 @@
 import re
-import os
-import yaml
 import logging
 import cron_descriptor as cd
 import snowflake.connector as sc
@@ -8,6 +6,9 @@ import snowflake.connector as sc
 from datetime import datetime
 
 from airflow import DAG
+from airflow.models.taskinstance import TaskInstance
+
+from sqlalchemy.exc import NoResultFound
 
 from deel_custom_packages.hooks.airflow_hook import AirflowHook
 
@@ -24,25 +25,16 @@ NON_CRON_EXPRESSIONS_MAP = {
     "@hourly": "0 * * * *",
 }
 
-DYNAMIC_GENERATED_DAGS = {
-    "dbt_dynamic_dags": {
-        "dag_file": "dbt_dynamic_dags/__init__.py"
-    },
-    "alert_dynamic_dags": {
-        "dag_file": "notifications/slack_alerts.py"
-    }
-}
-
 
 class AirflowDagInfoUtils():
 
     @staticmethod
-    def extract_dbt_commands(dag_source_code: str):
+    def extract_dbt_commands(command_line: str):
         """
             Get dbt commands from Airflow DAGs source code.
 
             Args:
-            dag_source_code (str): The Airflow DAG python code.
+            command_line (str): The command line to extract the dbt command.
 
             return:
                 list: A list of strings containing dbt commands within DAG's source code
@@ -51,28 +43,28 @@ class AirflowDagInfoUtils():
 
         dbt_commands = re.findall(
             pattern=r'(dbt(?:\s*[-a-zA-Z0-9:_]+\n*)+)',
-            string=dag_source_code
+            string=command_line
         )
 
         return [dbt_command for dbt_command in dbt_commands if "-" in dbt_command]
 
     @staticmethod
-    def extract_dbt_tags(dbt_command: str):
+    def extract_dbt_tags(command_line: str):
         """
             Get dbt tags from a given dbt command
 
             Args:
-            dag_source_code (str): The Airflow DAG python code.
+            command_line (str):  The command line to extract the dbt tags..
 
             return:
                 list: A list of strings containing dbt commands within DAG's source code
         """
         logger.info("Extracting dbt tags information.")
 
-        if not dbt_command:
+        if not command_line:
             return None
 
-        return re.findall(pattern=r'tag:([a-zA-Z0-9_]+)', string=dbt_command)
+        return re.findall(pattern=r'tag:([a-zA-Z0-9_]+)', string=command_line)
 
     @staticmethod
     def extract_fivetran_connectors(dag_source_code: str) -> list:
@@ -89,159 +81,73 @@ class AirflowDagInfoUtils():
         return list(set(re.findall(r"connector_id=\"([a-z_a-z]+)\"", dag_source_code)))
 
     @staticmethod
-    def get_dbt_dynamic_dags_dbt_commands(
-        dag_id: str,
-        dag_source_code: str,
-        dag_source_path: str
-    ) -> tuple[list, list]:
-        """
-            Returns dbt dynamic dags dbt commands as well as the
-            dbt tags associated to the DAG execution.
-
-            Args:
-                dag_id (str): Airflow DAG ID to be used to find the reference config,
-                    replacing its prefix.
-                dag_source_code (str): Airflow DAG source code to be used to extract dbt
-                    commands invocations.
-                dag_source_path (str): The source path of dbt dag to be used a a base path to
-                    get dynamic configuration files.
-
-            Returns:
-                tuple[list, list]: Two parameters containing dbt commands associated
-                    to the DAG as well as the dbt tags associated with them.
-        """
-
-        dag_path = os.path.dirname(dag_source_path)
-
-        dbt_commands = AirflowDagInfoUtils.extract_dbt_commands(
-            dag_source_code=dag_source_code
-        )
-
-        with open(file=f"{dag_path}/config.yaml") as config_file:
-            config_name = dag_id.replace("dbt_", "")
-
-            dynamic_configs = yaml.safe_load(config_file)
-
-            dynamic_configs = [
-                dynamic_config for dynamic_config in dynamic_configs if dynamic_config.get("name") == config_name
-            ]
-
-        dbt_tags = [dynamic_config.get("dbt_models_tags", None) for dynamic_config in dynamic_configs]
-        dbt_tags_str = ",tag:".join(dbt_tags)
-
-        dbt_commands = [
-            str(dbt_command).replace("tag:", f"tag:{dbt_tags_str}")
-            for dbt_command in dbt_commands if "-" in dbt_command
-        ]
-
-        return dbt_commands, dbt_tags
-
-    @staticmethod
-    def get_alert_dynamic_dags_dbt_commands(dag_id: str, dag_source_path: str) -> tuple[list, list]:
-        """
-            Returns alert dynamic dags dbt commands as well as the
-            dbt tags associated to the DAG execution.
-
-            Args:
-                dag_id (str): Airflow DAG ID to be used to find the reference config,
-                    replacing its prefix.
-                dag_source_path (str): The source path of dbt dag to be used a a base path
-                    to get dynamic configuration files.
-
-            Returns:
-                tuple[list, list]: Two parameters containing dbt commands associated to the
-                    DAG as well as the dbt tags associated with them.
-        """
-
-        dag_path = os.path.dirname(dag_source_path)
-
-        with open(file=f"{dag_path}/slack_alerts_config.yaml") as config_file:
-            config_name = dag_id.replace("z_alert_", "")
-
-            dynamic_configs = yaml.safe_load(config_file)
-
-            dynamic_configs = [
-                dynamic_config for dynamic_config in dynamic_configs if dynamic_config.get("name") == config_name
-            ]
-
-        dbt_commands = [dynamic_config.get("dbt_command", None) for dynamic_config in dynamic_configs]
-        dbt_commands = [dbt_command for dbt_command in dbt_commands if dbt_command]
-
-        dbt_tags = [AirflowDagInfoUtils.extract_dbt_tags(dbt_command) for dbt_command in dbt_commands]
-        dbt_tags = [dbt_tag for tag_group in dbt_tags for dbt_tag in tag_group]
-
-        return dbt_commands, dbt_tags
-
-    @staticmethod
-    def get_common_dags_dbt_commands(dag_source_code: str) -> tuple[list, list]:
+    def get_dbt_command_and_tags(dag: DAG) -> tuple[list, list]:
         """
             Returns Airflow dags' dbt commands as well as the
             dbt tags associated to the DAG execution.
 
             Args:
-                dag_source_code (str): Airflow DAG source code to be used to extract dbt commands invocations.
+                dag (DAG): An instance of the target dag to get information about.
 
             Returns:
                 tuple[list, list]: Two parameters containing dbt commands associated
                     to the DAG as well as the dbt tags associated with them.
         """
 
-        dbt_commands = AirflowDagInfoUtils.extract_dbt_commands(dag_source_code=dag_source_code)
-        dbt_commands = [dbt_command for dbt_command in dbt_commands if dbt_command]
+        dbt_commands = []
+        dbt_tags = []
 
-        dbt_tags = [AirflowDagInfoUtils.extract_dbt_tags(dbt_command) for dbt_command in dbt_commands]
-        dbt_tags = [dbt_tag for tag_group in dbt_tags for dbt_tag in tag_group]
+        for dag_task in dag.tasks:
+
+            if dag_task.operator_name not in ("CustomBashOperator", "BashOperator"):
+                continue
+
+            try:
+                task_instance = TaskInstance(dag_task, execution_date=dag.latest_execution_date)
+            except NoResultFound:
+                logger.warning(f"No task instance found for {dag_task.task_id}")
+                continue
+
+            if task_instance.run_id:
+                task_context = task_instance.get_template_context()
+
+                dag_task.render_template_fields(task_context)
+
+                task_command = getattr(dag_task, "bash_command", None)
+
+                dbt_command = AirflowDagInfoUtils.extract_dbt_commands(task_command)
+                dbt_tag = AirflowDagInfoUtils.extract_dbt_tags(task_command)
+
+                if len(dbt_command) > 0:
+                    dbt_commands.extend(dbt_command)
+
+                if len(dbt_tag) > 0:
+                    dbt_tags.extend(dbt_tag)
 
         return dbt_commands, dbt_tags
 
     @staticmethod
-    def get_dbt_and_fivetran_tasks(dag_id: str, dag_source_path: str) -> tuple[list, list, list]:
+    def get_fivetran_tasks(dag: DAG) -> list:
         """
             Parses the DAG's code and searchs for dbt commands, dbt tags and fivetran triggers.
 
             Args:
-                dag_id (str): The Airflow DAG ID.
-                dag_source_path (str): The Airflow DAG source python file path.
+                dag (DAG): An instance of the target dag to get information about.
 
             Returns:
-                tuple: A tuple containing dbt commands, dbt tags and fivetran connectors list.
+                list: A list containing found fivetran connectors.
         """
 
-        logger.info(f"Searching dbt and Fivetran tasks for {dag_id}")
+        logger.info(f"Searching dbt and Fivetran tasks for {dag.dag_id}")
 
-        dbt_dynamic_dags_config = DYNAMIC_GENERATED_DAGS.get("dbt_dynamic_dags")
-        alert_dynamic_dags_config = DYNAMIC_GENERATED_DAGS.get("alert_dynamic_dags")
-
-        with open(dag_source_path, 'r') as dag_file:
+        with open(dag.full_filepath, 'r') as dag_file:
             dag_code = dag_file.read()
-
-            if dbt_dynamic_dags_config.get("dag_file") in dag_source_path:
-                dbt_commands, dbt_tags = (
-                    AirflowDagInfoUtils.get_dbt_dynamic_dags_dbt_commands(
-                        dag_id=dag_id,
-                        dag_source_code=dag_code,
-                        dag_source_path=dag_source_path
-                    )
-                )
-            elif alert_dynamic_dags_config.get("dag_file") in dag_source_path:
-                dbt_commands, dbt_tags = (
-                    AirflowDagInfoUtils.get_alert_dynamic_dags_dbt_commands(
-                        dag_id=dag_id,
-                        dag_source_path=dag_source_path
-                    )
-                )
-            else:
-                dbt_commands, dbt_tags = (
-                    AirflowDagInfoUtils.get_common_dags_dbt_commands(
-                        dag_source_code=dag_code
-                    )
-                )
 
             fivetran_connectors = AirflowDagInfoUtils.extract_fivetran_connectors(
                 dag_source_code=dag_code
             )
 
-            return dbt_commands, dbt_tags, fivetran_connectors
+            return fivetran_connectors
 
     @staticmethod
     def get_create_table_command(
@@ -347,10 +253,15 @@ class AirflowDagInfoUtils():
                 )
             )
 
-            dbt_commands, dbt_tags, fivetran_connectors = (
-                AirflowDagInfoUtils.get_dbt_and_fivetran_tasks(
-                    dag_id=airflow_dag.dag_id,
-                    dag_source_path=airflow_dag.full_filepath
+            dbt_commands, dbt_tags = (
+                AirflowDagInfoUtils.get_dbt_command_and_tags(
+                    dag=airflow_dag
+                )
+            )
+
+            fivetran_connectors = (
+                AirflowDagInfoUtils.get_fivetran_tasks(
+                    dag=airflow_dag
                 )
             )
 
