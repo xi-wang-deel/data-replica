@@ -23,7 +23,7 @@ with final as (
         contract_scope,
         contract_country,
         contract_state,
-        team_id,
+        group_name,
         client_legal_entity_id,
         contract_type,
         contract_category,

@@ -10,7 +10,33 @@
   )
 }}
 
-with final as (
+with conversion as (
+    select
+        conversion_date,
+        from_currency,
+        to_currency,
+        fx_rate
+    from {{ ref('ddd_daily_forex_rates') }}
+),
+
+organizations as (
+    select
+        organization_id,
+        organization_uuid
+    from {{ ref('stg_deel_public__organizations') }}
+),
+
+legal_entities as (
+    select
+        le.legal_entity_id,
+        le.organization_id,
+        o.organization_uuid
+    from {{ ref('stg_deel_public__legal_entities') }} as le
+        left join organizations as o
+            on le.organization_id = o.organization_id
+),
+
+final as (
     select
         -- IDs
         ili.line_item_id,
@@ -18,12 +44,15 @@ with final as (
         ili.report_id,
         ili.public_id,
         ili.refunded_line_item_id,
-        org.organization_uuid as organization_id,
-        reports.contract_id,
+        coalesce(orgs.organization_uuid, le.organization_uuid) as organization_id,
+        iff(reports.shield_worker_contract_id is not null, reports.shield_worker_contract_id, reports.contract_id) as contract_id,
 
         -- Strings
+        inv.status as invoice_status,
         ili.type,
         ili.description,
+        inv.currency as invoice_currency,
+        iff(inv.currency in ('USD', 'USDC'), 1, coalesce(inv.invoice_local_currency_rate, fx.fx_rate)) as invoice_conversion_rate,
 
         -- Booleans
         ili._fivetran_deleted as is_record_deleted,
@@ -31,6 +60,7 @@ with final as (
         -- Numerics
         ili.total,
         ili.amount_refunded,
+        round(ili.total / invoice_conversion_rate, 2) as total_usd,
 
         -- Dates
         ili.created_at::date as created_date,
@@ -39,10 +69,16 @@ with final as (
     from {{ ref('stg_deel_public__invoice_line_item') }} as ili
         left join {{ ref('stg_deel_public__invoice') }} as inv
             on ili.invoice_id = inv.invoice_id
-        left join {{ ref('stg_deel_public__organizations') }} as org
-            on inv.organization_id = org.organization_id
+        left join conversion as fx
+            on
+                inv.currency = fx.to_currency
+                and coalesce(inv.paid_at, inv.updated_at)::date = fx.conversion_date
+        left join organizations as orgs
+            on inv.organization_id = orgs.organization_id
         left join {{ ref('ddd_int_invoice_report_union') }} as reports
             on ili.report_id = reports.report_public_id
+        left join legal_entities as le
+            on inv.recipient_legal_entity_id = le.legal_entity_id
 
 )
 

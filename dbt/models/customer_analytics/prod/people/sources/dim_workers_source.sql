@@ -79,6 +79,7 @@ final as (
         he.contract_scope,
         he.seniority_level,
         he.job_title,
+        c.group_name,
 
         -- Compensation
         he.compensation_currency,

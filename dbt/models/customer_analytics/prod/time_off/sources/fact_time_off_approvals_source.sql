@@ -44,7 +44,13 @@ organizations as (
     from {{ ref('stg_deel_public__organizations') }}
 ),
 
-final as (
+eor_contracts as ( -- Used to filter out EOR approvals
+    select distinct deel_people_id
+    from {{ ref('ddd_int_worker_contracts') }}
+    where contract_category = 'eor'
+),
+
+final as ( -- TODO - filter out approvals for EOR requestors. Not sure how to do this
     select
         approvals.time_off_approval_id,
         approvals.time_off_id,

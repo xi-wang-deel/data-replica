@@ -25,6 +25,8 @@ with final as (
         service_report_id,
         adjustment_service_id,
         approval_request_id,
+        shield_source_contract_id,
+        shield_source_invoice_id,
 
         -- Strings
         description,

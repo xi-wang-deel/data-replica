@@ -78,22 +78,43 @@ organizations as (
     from {{ ref('stg_deel_public__organizations') }}
 ),
 
+eor_contracts as ( -- Used to filter out EOR fields where applicable
+    select distinct deel_people_id
+    from {{ ref('ddd_int_worker_contracts') }}
+    where contract_category = 'eor'
+),
+
 final as (
     select
         timeoffs.time_off_id,
         types.policy_id,
         orgs.organization_uuid as organization_id,
         requestor_hris.hris_profile_oid as requestor_deel_people_id,
-        recipient_hris.hris_profile_oid as recipient_deel_people_id,
+        case
+            when eor.deel_people_id is not null then null
+            else recipient_hris.hris_profile_oid
+        end as recipient_deel_people_id,
         types.time_off_type,
         timeoffs.start_date,
         timeoffs.end_date,
-        timeoffs.status,
+        case
+            when eor.deel_people_id is not null then null
+            else timeoffs.status
+        end as status,
         timeoffs.reason,
         timeoffs.amount,
-        timeoffs.requested_at,
-        iff(timeoffs.status in ('APPROVED', 'USED'), approved_at.last_approved_at, null) as last_approved_at,
-        approvals.approval_details
+        case
+            when eor.deel_people_id is not null then null
+            else timeoffs.requested_at
+        end as requested_at,
+        case
+            when eor.deel_people_id is not null then null
+            else iff(timeoffs.status in ('APPROVED', 'USED'), approved_at.last_approved_at, null)
+        end as last_approved_at,
+        case
+            when eor.deel_people_id is not null then null
+            else approvals.approval_details
+        end as approval_details
     from timeoffs
         left join time_off_profiles as requestor
             on timeoffs.requester_profile_id = requestor.time_off_profile_id
@@ -111,6 +132,8 @@ final as (
             on recipient.hris_profile_id = recipient_hris.hris_profile_oid
         left join organizations as orgs
             on requestor_hris.organization_id = orgs.organization_id
+        left join eor_contracts as eor
+            on requestor_hris.hris_profile_oid = eor.deel_people_id
 )
 
 select *

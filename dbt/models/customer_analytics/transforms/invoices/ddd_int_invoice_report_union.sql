@@ -1,6 +1,5 @@
 -- ddd_int_invoice_report_union.sql
 
-
 {{
   config(
     materialized = 'table',
@@ -16,6 +15,7 @@ with hourly_reports as (
         hourly_report_id as report_id,
         hourly_report_uuid as report_public_id,
         contract_id::int::text as contract_id,
+        shield_source_contract_id as shield_worker_contract_id,
         invoice_id,
         type,
         description,
@@ -31,6 +31,7 @@ service_reports as (
         servicereports_id as report_id,
         public_id as report_public_id,
         contract_id::int::text as contract_id,
+        null as shield_worker_contract_id,
         invoice_id,
         type,
         description,
@@ -56,6 +57,7 @@ final as (
         combined.report_id,
         combined.report_public_id,
         contracts.contract_oid as contract_id,
+        contracts_shd.contract_oid as shield_worker_contract_id,
         combined.invoice_id,
         combined.type,
         combined.description,
@@ -63,6 +65,8 @@ final as (
     from combined
         left join {{ ref('stg_deel_public__contract') }} as contracts
             on combined.contract_id = contracts.contract_id
+        left join {{ ref('stg_deel_public__contract') }} as contracts_shd
+            on combined.shield_worker_contract_id = contracts_shd.contract_id
 )
 
 select *

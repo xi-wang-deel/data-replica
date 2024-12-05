@@ -42,7 +42,12 @@ g2n_amount as (
     select
         items.contract_id,
         g2n.payroll_event_external_id,
-        sum(items.net_pay) as net_pay
+        sum(items.net_pay) as net_pay,
+        sum(items.gross_pay) as gross_pay,
+        sum(items.base_salary) as base_salary,
+        sum(items.employer_cost) as employer_cost,
+        sum(items.employer_contribution) as employer_contribution,
+        sum(items.employer_other_liabilities) as employer_other_liabilities
     from {{ ref('ddd_int_g2n_report_items_flattened') }} as items
         left join g2n
             on items.g2n_report_id = g2n.g2n_report_id
@@ -81,6 +86,11 @@ final as (
 
         -- Numerics
         g2n_amount.net_pay,
+        g2n_amount.gross_pay,
+        g2n_amount.base_salary,
+        g2n_amount.employer_cost,
+        g2n_amount.employer_contribution,
+        g2n_amount.employer_other_liabilities,
 
         -- Dates
         payroll_events.cycle_start_date,
@@ -104,6 +114,9 @@ final as (
             on payslips.payroll_event_external_id = payroll_events.payroll_event_id
         left join organizations as orgs
             on payslips.organization_id = orgs.organization_id
+    where
+        payslips.contract_category is not null
+        and payslips.contract_category != 'eor'
 
 )
 

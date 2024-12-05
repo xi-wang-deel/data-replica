@@ -74,3 +74,7 @@ Specific type of contract. Refer to contract_category for broader categories of 
 ID corresponding to the currently-active employment terms linked to the contract.
 This can be joined to worker_employment_terms, indicating where fields such as compensation are retrieved.
 {% enddocs %}
+
+{% docs ddd_int_worker_contracts__group_name %}
+Name of the group that the Worker's contract is in. Groups can be created by a client to organize workers by team, type, or other classification.
+{% enddocs %}

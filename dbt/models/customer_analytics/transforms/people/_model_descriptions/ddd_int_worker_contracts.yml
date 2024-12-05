@@ -43,9 +43,9 @@ models:
         description: |
           {{ doc("ddd_int_employment_terms__organization_uuid") }}
 
-      - name: team_id
+      - name: group_name
         description: |
-          {{ doc("ddd_int_employment_terms__team_id") }}
+          {{ doc("ddd_int_worker_contracts__group_name") }}
 
       - name: user_id
         description: |

@@ -291,6 +291,7 @@ final as (
         c.contract_country,
         c.contract_state,
         c.team_id,
+        teams.name as group_name,
         c.organization_id,
         c.organization_uuid,
         c.client_legal_entity_id,
@@ -318,6 +319,8 @@ final as (
     from contracts as c
         left join all_milestones as m
             on c.contract_id = m.contract_id
+        left join {{ ref('stg_deel_public__teams') }} as teams
+            on c.team_id = teams.team_id
 
 
 )

@@ -30,10 +30,6 @@ models:
         description: |
           {{ doc('ddd_int_employment_terms__client_legal_entity_id') }}
 
-      - name: team_id
-        description: |
-          {{ doc('ddd_int_employment_terms__team_id') }}
-
       - name: contract_id
         description: |
           {{ doc('ddd_int_workers__contract_id') }}
@@ -113,6 +109,10 @@ models:
       - name: contract_category
         description: |
           {{ doc('ddd_int_worker_contracts__contract_category') }}
+
+      - name: group_name
+        description: |
+          {{ doc('ddd_int_worker_contracts__group_name') }}
 
       - name: contract_created_at
         description: |
