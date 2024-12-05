@@ -2,13 +2,10 @@
 
 {{
   config(
-    materialized = 'dynamic_table',
-    on_configuration_change = 'apply',
-    target_lag = '2 hours',
-    snowflake_warehouse = 'TRANSFORMING_S',
+    materialized = 'table',
     database = env_var('SNOWFLAKE_CUSTOMER_ANALYTICS_REPORTING_DB'),
     schema = 'ddd_invoices',
-    tags = ['ddd', 'ddd_dynamic'],
+    tags = ['ddd', 'ddd_subset'],
     )
 }}
 
