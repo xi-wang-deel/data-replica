@@ -24,7 +24,7 @@ dag = DAG(
         if datetime.datetime.utcnow().isoweekday() not in (6, 7)
         else "0 1-23/4 * * 6-7"
     ),
-    tags=["ddd_source"],
+    tags=["ddd_source", "ddd_subset"],
     default_args=default_args,
     description="Refresh source data models used for Customer Analytics (DDD)",
     catchup=False
@@ -43,7 +43,7 @@ download_manifest = PythonOperator(
 dbt_build = CustomBashOperator(
     dag=dag,
     task_id="dbt_build",
-    bash_command=f"dbt --use-experimental-parser build -s tag:ddd_source {DBT_CONFIG}",
+    bash_command=f"dbt --use-experimental-parser build -s tag:ddd_source tag:ddd_subset {DBT_CONFIG}",
     on_failure_callback=slack.send_dbt_failure_alert,
 )
 
