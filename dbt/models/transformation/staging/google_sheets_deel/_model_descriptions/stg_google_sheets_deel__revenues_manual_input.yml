@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: stg_google_sheets_deel__revenues_manual_input
+    config:
+      group: revenue
+    description: |
+      This model is for staging the google sheet data containing manual revenue inputs.
+      
+      Gsheet Link: https://docs.google.com/spreadsheets/d/1UvfUvWxMkoUa0vxzjRB2WFZ5SmUO7DKBew5XGplCLoE/edit?gid=0#gid=0
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_google_sheets_deel_revenues_manual_input__unique_key") }}
+        data_tests:
+          - unique
+          - not_null

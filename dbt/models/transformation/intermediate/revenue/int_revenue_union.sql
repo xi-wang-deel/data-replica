@@ -1460,7 +1460,7 @@ with revenue_union as (
         1 as fx_rate,
         null as status,
         'Regular revenue' as modification_category
-    from {{ source('google_sheets', 'revenues_manual_input') }}
+    from {{ ref('stg_google_sheets_deel__revenues_manual_input') }}
     --remove payspace revenues for every month but February. Other months are automated now
     where
         not
