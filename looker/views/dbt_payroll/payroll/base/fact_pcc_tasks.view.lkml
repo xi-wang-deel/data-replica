@@ -274,7 +274,7 @@ view: fact_pcc_tasks {
 
   dimension: is_qa_list_tasks {
     type: yesno
-    sql: ${task_template_id} in (59, 54, 11, 56, 58, 60, 349, 318, 351, 339, 350, 348, 347)  ;;
+    sql: ${task_template_id} in (54, 11, 56, 58, 60, 318, 351, 339, 350, 348, 347)  ;;
     description: "Boolean field indicates if task is a QA list task"
   }
 
