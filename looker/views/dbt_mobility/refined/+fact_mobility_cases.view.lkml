@@ -54,6 +54,18 @@ view: +fact_mobility_cases {
     description: "Link to the case in admin"
   }
 
+  dimension: has_salesforce_url {
+    type: yesno
+    sql: ${salesforce_url} is not null;;
+    description: "Boolean for if the case has a salesforce case attached"
+  }
+
+  dimension: is_worker_signup_expected_and_not_completed {
+    type: yesno
+    sql: ${has_worker_signup} and not ${is_worker_signup_expected} is not null;;
+    description: "Boolean for if the case is expected to have a worker signup but does not"
+  }
+
 #}
 
 #######################
@@ -88,6 +100,41 @@ view: +fact_mobility_cases {
     sql: case when ${has_new_case} then ${case_id} end ;;
     drill_fields: [detail*]
     description: "Measure for the number of cases that had a new case created as replacement at closure"
+  }
+
+  measure: number_cases_completed_before_eta {
+    type: count_distinct
+    sql: case when ${is_completed_before_eta} then ${case_id} end ;;
+    drill_fields: [detail*]
+    description: "Measure for the number of cases that were closed before ETA"
+  }
+
+  measure: number_cases_eta_breached {
+    type: count_distinct
+    sql: case when not ${is_completed_before_eta} then ${case_id} end ;;
+    drill_fields: [detail*]
+    description: "Measure for the number of cases that have breached ETA"
+  }
+
+  measure: number_worker_signup_cases {
+    type: count_distinct
+    sql: case when ${has_worker_signup} then ${case_id} end ;;
+    drill_fields: [detail*]
+    description: "Measure for the number of cases that do not have a contract attached to them"
+  }
+
+  measure: number_is_worker_signup_expected_and_not_completed_cases {
+    type: count_distinct
+    sql: case when ${is_worker_signup_expected_and_not_completed} then ${case_id} end ;;
+    drill_fields: [detail*]
+    description: "Measure for the number of cases that are expected to have a worker signup but does not"
+  }
+
+  measure: number_salesforce_cases {
+    type: count_distinct
+    sql: case when ${has_salesforce_url} then ${case_id} end ;;
+    drill_fields: [detail*]
+    description: "Measure for the number of cases that do not have a contract attached to them"
   }
 
   measure: avg_days_to_close {

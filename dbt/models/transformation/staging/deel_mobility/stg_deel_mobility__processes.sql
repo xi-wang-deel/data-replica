@@ -27,6 +27,9 @@ with final as (
         -- Strings
         rejection_reason,
         rejection_additional_details,
+        description,
+        purpose,
+
 
         -- Numerics
 
@@ -34,11 +37,13 @@ with final as (
 
         -- Dates
         expected_completion_date::date as expected_completion_date,
+        rfe_deadline as rfe_deadline_date,
 
         -- Timestamps
 
         created_at,
         updated_at,
+        deleted_at,
         _fivetran_synced
         -- Semi-structured data
 

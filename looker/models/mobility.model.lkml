@@ -27,6 +27,7 @@ include: "../views/dbt_form_builder/*/*fact_form_builder_submissions.view.lkml"
 
 
 include: "../views/ops/jira/*/*fact_jira_issues.view.lkml"
+include: "/looker/views/ops/zendesk/*/*.view.lkml"
 
 
 include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
@@ -151,6 +152,21 @@ explore:  deel_mobility_visa_applicants {
     type:  left_outer
     relationship: one_to_many
     sql_on:  ${dim_organization.account_id} = ${salesforce_model.account_id};;
+  }
+
+  join: zendesk_requester {
+    view_label: "SP Applicant Zendesk Requester"
+    from: users
+    relationship: many_to_many
+    sql_on: ${cases.applicant_email} = ${zendesk_requester.email} ;;
+  }
+
+  join: tickets {
+    view_label: "SP Applicant Zendesk Support Tickets"
+    type:  left_outer
+    relationship: one_to_many
+    sql_on:  ${zendesk_requester.id} = ${tickets.requester_id} and ${tickets.status} not in ('closed', 'solved') and ${tickets.form_name} = 'Immigration Experience';;
+    fields: [id, subject, description, via_channel, created_date, status]
   }
 
 

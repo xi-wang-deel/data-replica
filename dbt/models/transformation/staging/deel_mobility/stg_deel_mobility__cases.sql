@@ -26,6 +26,11 @@ with final as (
         team_id,
         old_process_id,
         current_process_id,
+        paralegal_agent_id,
+        print_ship_agent_id,
+        attorney_agent_id,
+        ae_agent_id,
+        gsc_agent_id,
 
         -- Strings
         country,
@@ -42,6 +47,7 @@ with final as (
         -- Booleans
         is_onboarding,
         shown_to_applicant_after_closure,
+        shown_to_client_after_closure,
         is_for_client,
 
         -- Dates

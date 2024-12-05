@@ -30,6 +30,9 @@ final as (
         cases.updated_by_id,
         cases.created_by_id,
         process.gm_agent_id as current_process_assignee_id,
+        pr.profile_id as applicant_profile_id,
+        hris.hris_profile_id as applicant_hris_profile_id,
+        coalesce(pr.email, hris.email) as applicant_email,
 
         -- new name for object visa/wav/via -> document
         coalesce(last_document.document_type_id, cases.visa_type_id) as document_type_id,
@@ -38,6 +41,7 @@ final as (
         cases.current_process_id,
 
         -- other case data
+        p_types.process_type_name as current_process_type_name,
         cases.status,
         types.case_type_name,
         cases.is_onboarding,
@@ -54,6 +58,20 @@ final as (
         cases.applicant_type,
         cases.salesforce_url,
         gm_prof.signature as current_process_assignee,
+        case
+            when cases.closed_at is null and cases.expected_completion_date < current_date then false
+            when cases.closed_at > cases.expected_completion_date then false
+            else true
+        end as is_completed_before_eta,
+        cases.applicant_id is not null as has_worker_signup,
+        case
+            when
+                types.case_type_name in ('PRE_HIRE_SPONSORSHIP_VISA_APPLICATION', 'PRE_HIRE_EOR_VISA_APPLICATION')
+                and p_types.process_type_name = 'PRE_HIRE_ASSESSMENT'
+                then false
+            when cases.is_for_client then false
+            else true
+        end as is_worker_signup_expected,
 
         -- new case data
         coalesce(cases.new_case_id is not null, false) as has_new_case,
@@ -91,8 +109,14 @@ final as (
             on cases.case_id = last_document.case_id
         left join {{ ref('stg_deel_mobility__processes') }} as process
             on cases.current_process_id = process.process_id
+        left join {{ ref('stg_deel_mobility__process_types') }} as p_types
+            on process.process_type_id = p_types.process_type_id
         left join {{ ref('stg_deel_public__profile') }} as gm_prof
             on process.gm_agent_id = gm_prof.profile_uuid
+        left join {{ ref('stg_deel_public__profile') }} as pr
+            on cases.applicant_id = pr.profile_uuid
+        left join {{ ref('stg_deel_public__hris_profiles') }} as hris
+            on cases.applicant_id = hris.hris_profile_oid
 
 )
 

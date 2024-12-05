@@ -44,17 +44,21 @@ final as (
         process.document_type_id,
         process.legal_entity_id,
 
-        -- other data
-        types.process_type_name,
-        process.rejection_reason,
-        process.rejection_additional_details,
-
         -- process status data
         updates.updated_at as last_status_change_at,
         updates.created_by_id as last_status_changed_by_id,
         status.process_status_name,
         status.process_status_kind,
         contains(lower(status.process_status_kind), 'final') as is_closed,
+        lower(status.process_status_name) = 'approved' as is_approved,
+        lower(status.process_status_name) = 'rejected' as is_rejected,
+
+        -- other data
+        types.process_type_name,
+        process.rejection_reason,
+        process.rejection_additional_details,
+        process.rfe_deadline_date is not null as has_rfe,
+        is_closed and process.updated_at < process.expected_completion_date as is_completed_before_eta,
 
         -- process status duration data
         {% for status in statuses %}
@@ -63,6 +67,8 @@ final as (
 
         -- dates & times
         process.expected_completion_date,
+        process.rfe_deadline_date,
+        process.deleted_at,
         process.created_at,
         process.updated_at,
         case when is_closed then process.updated_at end as closed_at,

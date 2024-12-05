@@ -65,6 +65,25 @@ view: fact_mobility_cases {
     description: "Visa applicant id"
   }
 
+  dimension: applicant_profile_id {
+    type: string
+    sql: ${TABLE}.applicant_profile_id ;;
+    description: "Visa applicant profile id"
+  }
+
+  dimension: applicant_hris_profile_id {
+    type: string
+    sql: ${TABLE}.applicant_hris_profile_id ;;
+    description: "Visa applicant hris profile id"
+  }
+
+  dimension: applicant_email {
+    type: string
+    hidden: yes
+    sql: ${TABLE}.applicant_email;;
+    description: "Visa applicant email"
+  }
+
   dimension: organization_id {
     type: string
     sql: ${TABLE}.organization_id ;;
@@ -165,6 +184,24 @@ view: fact_mobility_cases {
     type: yesno
     sql: ${TABLE}.is_for_client ;;
     description: ""
+  }
+
+  dimension: is_completed_before_eta {
+    type: yesno
+    sql: ${TABLE}.is_completed_before_eta ;;
+    description: "Was the case closed before the expected completion time"
+  }
+
+  dimension: has_worker_signup {
+    type: yesno
+    sql: ${TABLE}.has_worker_signup ;;
+    description: "Has the worker the case was created for signed into Deel"
+  }
+
+  dimension: is_worker_signup_expected {
+    type: yesno
+    sql: ${TABLE}.is_worker_signup_expected ;;
+    description: "Is the worker for the case expected to have signed up to Deel"
   }
 
   dimension: shown_to_applicant_after_closure {

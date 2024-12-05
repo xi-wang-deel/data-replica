@@ -124,6 +124,21 @@ view: fact_mobility_processes {
     description: "Timestamp for the record last updated status"
   }
 
+  dimension_group: rfe_deadline {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.rfe_deadline_date ;;
+    description: "Date for the record RFE deadline"
+  }
+
   dimension: last_status_changed_by_id {
     type: string
     sql: ${TABLE}.last_status_changed_by_id ;;
@@ -142,10 +157,34 @@ view: fact_mobility_processes {
     description: "Process Status kind"
   }
 
+  dimension: has_rfe {
+    type: yesno
+    sql: ${TABLE}.has_rfe ;;
+    description: "Boolean for the case going through the RFE process"
+  }
+
   dimension: is_closed {
     type: yesno
     sql: ${TABLE}.is_closed ;;
     description: "Boolean for the process being closed"
+  }
+
+  dimension: is_approved {
+    type: yesno
+    sql: ${TABLE}.is_approved ;;
+    description: "Was the process approved"
+  }
+
+  dimension: is_rejected {
+    type: yesno
+    sql: ${TABLE}.is_rejected ;;
+    description: "Was the process rejected"
+  }
+
+  dimension: is_completed_before_eta {
+    type: yesno
+    sql: ${TABLE}.is_completed_before_eta ;;
+    description: "Was the process closed before the expected completion time"
   }
 
   dimension: minutes_in_in_review {
@@ -242,6 +281,21 @@ view: fact_mobility_processes {
     ]
     sql: ${TABLE}.updated_at ;;
     description: "Timestamp for record last updated time"
+  }
+
+  dimension_group: deleted_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.deleted_at ;;
+    description: "Timestamp for record deletion"
   }
 
   dimension_group: closed_at {

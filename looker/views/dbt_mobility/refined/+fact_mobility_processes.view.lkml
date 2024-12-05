@@ -39,6 +39,41 @@ view: +fact_mobility_processes {
     description: "Measure for the number of processes that were closed"
   }
 
+  measure: number_finished_processes {
+    type: count_distinct
+    sql: case when ${is_approved} or ${is_rejected} then ${process_id} end ;;
+    drill_fields: [detail*]
+    description: "Measure for the number of processes that were finished"
+  }
+
+  measure: number_approved_processes {
+    type: count_distinct
+    sql: case when ${is_approved}then ${process_id} end ;;
+    drill_fields: [detail*]
+    description: "Measure for the number of processes that were approved"
+  }
+
+  measure: number_rejected_processes {
+    type: count_distinct
+    sql: case when ${is_approved} or ${is_rejected} then ${process_id} end ;;
+    drill_fields: [detail*]
+    description: "Measure for the number of processes that were rejected"
+  }
+
+  measure: number_rfe_processes {
+    type: count_distinct
+    sql: case when ${has_rfe} then ${process_id} end ;;
+    drill_fields: [detail*]
+    description: "Measure for the number of processes that went through the RFE process"
+  }
+
+  measure: number_processes_closed_before_eta {
+    type: count_distinct
+    sql: case when ${is_completed_before_eta} then ${process_id} end ;;
+    drill_fields: [detail*]
+    description: "Measure for the number of processes that were rejected"
+  }
+
   measure: avg_hours_in_progress {
     type: average
     sql: ${minutes_in_progress} / 60 ;;
