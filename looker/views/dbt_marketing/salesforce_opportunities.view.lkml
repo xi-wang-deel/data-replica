@@ -439,7 +439,6 @@ view: salesforce_opportunities {
   }
 
   dimension: discount_justification {
-    hidden: yes
     view_label: "Quotes/Order Forms"
     type: string
     sql: ${TABLE}."DISCOUNT_JUSTIFICATION" ;;
@@ -677,6 +676,22 @@ view: salesforce_opportunities {
     sql: ${TABLE}."IS_MULTI_PRODUCT";;
   }
 
+  dimension: is_credit_rollover_enabled {
+    view_label: "Quotes/Order Forms"
+    description: "True if the order form includes the year-over-year credit rollover term, which allows unused credits to be rolled over into next year"
+    type: yesno
+    sql: ${TABLE}.is_credit_rollover_enabled;;
+  }
+
+  dimension: credit_rollover_percent_allowed {
+    view_label: "Quotes/Order Forms"
+    label: "% Rollover Allowed"
+    type: number
+    description: "Specifies the percentage of the yearly order form cost than can be rolled over into the next year"
+    sql: ${TABLE}.credit_rollover_percent_allowed;;
+    value_format_name: percent_0
+  }
+
   dimension: eor_quantity {
     group_label: "Opportunity Products"
     label: "# EOR Contracts"
@@ -741,6 +756,14 @@ view: salesforce_opportunities {
     sql: ${TABLE}."PEO_QUANTITY" ;;
   }
 
+  dimension: quote_discount_d {
+    label: "% Quote Discount"
+    view_label: "Quotes/Order Forms"
+    type: number
+    sql: ${TABLE}."QUOTE_DISCOUNT" ;;
+    value_format_name: percent_0
+  }
+
   dimension: usp_quantity {
     group_label: "Opportunity Products"
     label: "# USP Products"
@@ -775,6 +798,15 @@ view: salesforce_opportunities {
     description: "Total Expected MRR for the opportunity"
     type: number
     sql:${TABLE}."EXPECTED_MRR" ;;
+    value_format_name: usd
+  }
+
+  dimension: tcv_usd_d {
+    label: "$ TCV"
+    view_label: "Quotes/Order Forms"
+    description: "Total expected revenue for the opportunity"
+    type: number
+    sql:${TABLE}.tcv_usd ;;
     value_format_name: usd
   }
 
@@ -1246,6 +1278,15 @@ view: salesforce_opportunities {
     value_format_name: usd_0
   }
 
+  measure: tcv_usd {
+    label: "$ TCV"
+    group_label: "MRR / ARR / Forecasts"
+    type: sum
+    sql:${TABLE}.tcv_usd ;;
+    value_format_name: usd_0
+  }
+
+
   measure: expected_arr {
     label: "Expected ARR $"
     description: "'Expected MRR $' * 12"
@@ -1260,14 +1301,6 @@ view: salesforce_opportunities {
     group_label: "MRR / ARR / Forecasts"
     type: number
     sql:${expected_mrr} / nullif(${num_sales_qualified_opportunities}, 0)   ;;
-    value_format_name: usd_0
-  }
-
-
-  measure: quote_discount {
-    group_label: "MRR / ARR / Forecasts"
-    type: sum
-    sql: ${TABLE}."QUOTE_DISCOUNT" ;;
     value_format_name: usd_0
   }
 
