@@ -155,7 +155,7 @@ def check_yml_file(changed_files: list):
     file_paths = [
         "dbt/models/transformation/staging",
         "dbt/models/transformation/intermediate",
-        "dbt/models/analytics/marts",
+        "dbt/models/analytics/marts"
     ]
     yaml_files = ["yaml", "yml"]
     all_file_types = yaml_files + ["sql"]

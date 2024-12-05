@@ -123,7 +123,29 @@ def check_incremental_transient(file_content: str) -> str:
     return None
 
 
-def run_syntax_checks(sql_content: str, file: str):
+def check_md_title(file: str) -> str | None:
+    """
+    Checks if the title in the MD file matches the filename.
+    """
+    with open(file, "r") as f:
+        md_first_line_content = f.readline().replace("#", "").strip()
+    if md_first_line_content != os.path.splitext(os.path.basename(file))[0]:
+        return "The following `.md` files are missing a first line title containing the model name"
+    return None
+
+
+def check_sql_first_comment(file: str) -> str | None:
+    """
+    Checks if the title in the first comment of the SQL file the filename.
+    """
+    with open(file, "r") as f:
+        sql_first_line_content = f.readline().replace("-", "").replace(".sql", "").strip()
+    if sql_first_line_content != os.path.splitext(os.path.basename(file))[0]:
+        return "The following `.sql` files are missing a first line comment containing the model name"
+    return None
+
+
+def run_sql_file_syntax_checks(sql_content: str, file: str):
     """
     Loop through functions and execute for syntax validation.
     This is the function to specify your checks to run and the alerting message.
@@ -151,10 +173,14 @@ def run_syntax_checks(sql_content: str, file: str):
         if db_issue:
             issues.append(db_issue)
 
+    sql_first_comment_issue = check_sql_first_comment(file=file)
+    if sql_first_comment_issue:
+        issues.append(f"{sql_first_comment_issue}")
+
     return issues
 
 
-def run_syntax_checks_with_details(sql_content: str, file: str):
+def run_sql_file_syntax_checks_with_details(sql_content: str, file: str):
     """
     Loop through functions and execute for syntax validation.
     This function specifies checks for hardcoded references and returns issues with details.
@@ -176,7 +202,7 @@ def run_syntax_checks_with_details(sql_content: str, file: str):
     return issues_with_details
 
 
-def process_sql_files(changed_files: list, file_paths: list, excluded_prefix_patterns: list):
+def process_files(changed_files: list, file_paths: list, excluded_prefix_patterns: list):
     """
     Processes SQL and YAML files in a dbt project to identify and log configuration issues.
 
@@ -192,47 +218,53 @@ def process_sql_files(changed_files: list, file_paths: list, excluded_prefix_pat
     issue_to_files = {}  # Dictionary to map issues to the list of files with that issue
     issue_with_details = {}  # Dictionary to map issues that contain sub-details
     processed_models = set()
-
     for file in changed_files:
-        if (
-                file.startswith(tuple(file_paths))
-                and file.endswith(('.sql', '.yml'))
-                and not file.startswith(tuple(excluded_prefix_patterns))
-        ):
-            model_name = os.path.splitext(os.path.basename(file))[0]
+        if (file.startswith(tuple(file_paths)) and not file.startswith(tuple(excluded_prefix_patterns))):
 
-            if model_name in processed_models:
-                continue
-            processed_models.add(model_name)
+            # process SQL files
+            if file.endswith(('.sql', '.yml')):
+                model_name = os.path.splitext(os.path.basename(file))[0]
 
-            # Process the corresponding SQL file (if it's a SQL file or a related YML file)
-            if file.endswith('.sql'):
-                sql_file_path = file
-            else:
-                sql_file_path = file.replace('.yml', '.sql').replace("_model_descriptions/", "")
-            if not os.path.exists(sql_file_path):
-                continue  # Skip if the SQL file does not exist
+                if model_name in processed_models:
+                    continue
+                processed_models.add(model_name)
 
-            with open(sql_file_path, "r") as sql_file:
-                sql_content = sql_file.read()
+                # Process the corresponding SQL file (if it's a SQL file or a related YML file)
+                if file.endswith('.sql'):
+                    sql_file_path = file
+                else:
+                    sql_file_path = file.replace('.yml', '.sql').replace("_model_descriptions/", "")
+                if not os.path.exists(sql_file_path):
+                    continue  # Skip if the SQL file does not exist
 
-                # Check for issues
-                issues = run_syntax_checks(sql_content, sql_file_path)
-                issues_with_details = run_syntax_checks_with_details(sql_content, sql_file_path)
+                with open(sql_file_path, "r") as sql_file:
+                    sql_content = sql_file.read()
 
-                # Add the issues to the issue_to_files dictionary
-                for issue in issues:
+                    # Check for issues
+                    issues = run_sql_file_syntax_checks(sql_content, sql_file_path)
+                    issues_with_details = run_sql_file_syntax_checks_with_details(sql_content, sql_file_path)
+
+                    # Add the issues to the issue_to_files dictionary
+                    for issue in issues:
+                        if issue not in issue_to_files:
+                            issue_to_files[issue] = []
+                        issue_to_files[issue].append(sql_file_path)
+
+                    # Aggregate and organize issues with their respective files and details
+                    for issue_message, details, file in issues_with_details:
+                        if issue_message not in issue_with_details:
+                            issue_with_details[issue_message] = {}
+                        if file not in issue_with_details[issue_message]:
+                            issue_with_details[issue_message][file] = []
+                        issue_with_details[issue_message][file].append(details)
+
+            # process MD files
+            if file.endswith('.md'):
+                issue = check_md_title(file=file)
+                if issue:
                     if issue not in issue_to_files:
                         issue_to_files[issue] = []
-                    issue_to_files[issue].append(sql_file_path)
-
-                # Aggregate and organize issues with their respective files and details
-                for issue_message, details, file in issues_with_details:
-                    if issue_message not in issue_with_details:
-                        issue_with_details[issue_message] = {}
-                    if file not in issue_with_details[issue_message]:
-                        issue_with_details[issue_message][file] = []
-                    issue_with_details[issue_message][file].append(details)
+                    issue_to_files[issue].append(file)
 
     # Log the error and list issues with their respective files
     if issue_to_files:
@@ -242,8 +274,8 @@ def process_sql_files(changed_files: list, file_paths: list, excluded_prefix_pat
             issue_messages.append(f"{issue}:\n```\n    - {file_list_str}\n```")
 
         issue_output = (
-            "\n\n" +
-            "\n\n".join(issue_messages)
+                "\n\n" +
+                "\n\n".join(issue_messages)
         )
         message += issue_output
 
@@ -267,7 +299,7 @@ def process_sql_files(changed_files: list, file_paths: list, excluded_prefix_pat
         log.info("No dbt configuration issues found.")
 
 
-def check_sql_file(changed_files: list):
+def check_files(changed_files: list):
     """
     Check modified SQL files in specified dbt model directories for configuration issues.
     This function filters the changed files to include only relevant dbt model files
@@ -288,7 +320,7 @@ def check_sql_file(changed_files: list):
     ]
     excluded_deprecated_patterns = [path for path in changed_files if "/_deprecated/" in path]
 
-    process_sql_files(changed_files, file_paths, excluded_deprecated_patterns)
+    process_files(changed_files, file_paths, excluded_deprecated_patterns)
 
 
 if __name__ == "__main__":
@@ -298,7 +330,7 @@ if __name__ == "__main__":
 
     if changed_files_str:
         changed_files = changed_files_str.split()
-        check_sql_file(changed_files=changed_files)
+        check_files(changed_files=changed_files)
     else:
         log.error("No changed files provided. Please set CHANGED_FILES env var or pass as command-line argument.")
         sys.exit(1)
