@@ -1,0 +1,87 @@
+version: 2
+
+models:
+  - name: int_treasury_cash_classified
+    config:
+      group: finance
+    description: |
+      
+      Classification of financial transactions by cash burn categories
+      The model create many layers of categories to understand the cashflow for financial accounts
+      Granularity: If the financial transaction is reconciled with more than 1 contract_type (EOR, IC, GP, PEO), it will show one line for each contract_type
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_treasury_cash_classified__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: financial_account_id
+        description: |
+          {{ doc("int_treasury_cash_classified__financial_account_id") }}
+
+      - name: financial_transaction_id
+        description: |
+          {{ doc("int_treasury_cash_classified__financial_transaction_id") }}
+
+      - name: reconciliation_id
+        description: |
+          {{ doc("int_treasury_cash_classified__reconciliation_id") }}
+
+      - name: amount_usd
+        description: |
+          {{ doc("int_treasury_cash_classified__amount_usd") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("int_treasury_cash_classified__contract_type") }}
+
+      - name: currency
+        description: |
+          {{ doc("int_treasury_cash_classified__currency") }}
+
+      - name: deel_platform_type
+        description: |
+          {{ doc("int_treasury_cash_classified__deel_platform_type") }}
+
+      - name: direction
+        description: |
+          {{ doc("int_treasury_cash_classified__direction") }}
+
+      - name: invoice_payment_method
+        description: |
+          {{ doc("int_treasury_cash_classified__invoice_payment_method") }}
+
+      - name: invoice_type
+        description: |
+          {{ doc("int_treasury_cash_classified__invoice_type") }}
+
+      - name: provider
+        description: |
+          {{ doc("int_treasury_cash_classified__provider") }}
+
+      - name: ull_cash_category
+        description: |
+          {{ doc("int_treasury_cash_classified__full_cash_category") }}
+
+      - name: cash_category_l1
+        description: |
+          {{ doc("int_treasury_cash_classified__cash_category_l1") }}
+
+      - name: cash_classification_2
+        description: |
+          {{ doc("int_treasury_cash_classified__cash_category_l2") }}
+
+      - name: cash_category_l3
+        description: |
+          {{ doc("int_treasury_cash_classified__cash_category_l3") }}
+
+      - name: cash_category_method
+        description: |
+          {{ doc("int_treasury_cash_classified__cash_category_method") }}
+
+      - name: created_at
+        description: |
+          {{ doc("int_treasury_cash_classified__created_at") }}
