@@ -203,7 +203,13 @@ view: dim_eor_contracts {
     group_label: "Admin Links"
     description: "Link to the contract on the admin dashboard."
     sql: ${TABLE}.admin_dash_link ;;
-
+    html:
+          <a href="{{ value }}" target="_blank">
+            <img src="http://www.google.com/s2/favicons?domain=admin.deel.network" height="16" width="16" style="vertical-align: middle;">
+            <span>{{ value }}</span>
+          </a>
+         ;;
+    label: "Contract Admin Dashboard Link"
   }
 
   dimension: employee_contract_admin_dash_link {
@@ -211,7 +217,13 @@ view: dim_eor_contracts {
     group_label: "Admin Links"
     description: "Link to the employee's contract on the admin dashboard."
     sql: ${TABLE}.eor_employee_contract_admin_dash_link ;;
-
+    html:
+          <a href="{{ value }}" target="_blank">
+            <img src="http://www.google.com/s2/favicons?domain=admin.deel.network" height="16" width="16" style="vertical-align: middle;">
+            <span>{{ value }}</span>
+          </a>
+         ;;
+    label: "Employee Contract Admin Dashboard Link"
   }
 
   dimension: organization_name {
@@ -2455,9 +2467,15 @@ view: dim_eor_contracts {
   dimension: onboarding_employee_manager_link {
     type: string
     group_label: "Admin Links"
-    description: "Admin link to the employee's manager"
+    description: "Admin link to the employee's manager."
     sql: ${TABLE}.onboarding_employee_manager_link ;;
-
+    html:
+          <a href="{{ value }}" target="_blank">
+            <img src="http://www.google.com/s2/favicons?domain=admin.deel.network" height="16" width="16" style="vertical-align: middle;">
+            <span>{{ value }}</span>
+          </a>
+         ;;
+    label: "Onboarding Employee Manager Link"
   }
 
   dimension: onboarding_is_completed {
