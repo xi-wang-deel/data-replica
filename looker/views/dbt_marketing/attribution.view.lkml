@@ -78,6 +78,7 @@ view: attribution {
               when ${utm_medium} in ('display','paid-video','podcast','native-ads') then 'other_paid'
               when ${utm_medium} in ('cpc','cpm') and ${utm_source} in ('partner') then 'other_paid'
               when ${utm_medium} in ('course','organic') and ${utm_source} in ('partner') then 'other_paid'
+              when ${utm_medium} in ('paid-content-syndication') then 'other_paid'
               --organic
               when ${utm_medium} in ('webinar','Webinar','banner','course') and ${utm_source} in ('webinar','Webinar','deel_blog','gated_assets') then 'organic'
               when ${utm_medium} in ('organic','pdf') then 'organic'
