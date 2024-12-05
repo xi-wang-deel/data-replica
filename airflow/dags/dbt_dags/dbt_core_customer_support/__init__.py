@@ -55,12 +55,12 @@ default_args = {
 
 dag = DAG(
     dag_id=get_current_folder_name(),  # dbt_core_customer_support
-    schedule_interval="*/30 * * * *" if is_prod() else None,
+    schedule_interval="0 * * * *" if is_prod() else None,
     tags=["zendesk", "fivetran", "api", "dbt", "cs"],
     default_args=default_args,
     description="Fetch zendesk and CS data and create data models",
     max_active_runs=1,
-    dagrun_timeout=timedelta(minutes=60),
+    dagrun_timeout=timedelta(minutes=180),
     catchup=False,
 )
 
