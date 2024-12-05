@@ -414,14 +414,14 @@ view: salesforce_opportunities {
 
   dimension: missing_product_features {
     hidden: yes
-    group_label: "Loss Reason/Details"
+    group_label: "Closed Won/Loss Reason"
     type: string
     sql: ${TABLE}."MISSING_PRODUCT_FEATURES" ;;
   }
 
   dimension: missing_product_features_detail {
     hidden: yes
-    group_label: "Loss Reason/Details"
+    group_label: "Closed Won/Loss Reason"
     type: string
     sql: ${TABLE}."MISSING_PRODUCT_FEATURES_DETAIL" ;;
   }
@@ -472,7 +472,7 @@ view: salesforce_opportunities {
 
   dimension: loss_stage {
     hidden: yes
-    group_label: "Loss Reason/Details"
+    group_label: "Closed Won/Loss Reason"
     type: string
     sql: ${TABLE}."LOSS_STAGE" ;;
     description: "The stage in which an opportunity was in before Closed Lost"
@@ -563,28 +563,28 @@ view: salesforce_opportunities {
   }
 
   dimension: ai_notes_closed_lost_reason_category {
-    group_label: "Loss Reason/Details"
+    group_label: "Closed Won/Loss Reason"
     description: "AI notes about loss reason"
     type: string
     sql: ${TABLE}."AI_NOTES_CLOSED_LOST_REASON_CATEGORY" ;;
   }
 
   dimension: ai_notes_closed_lost_summary {
-    group_label: "Loss Reason/Details"
+    group_label: "Closed Won/Loss Reason"
     description: "AI notes about loss reason"
     type: string
     sql: ${TABLE}."AI_NOTES_CLOSED_LOST_SUMMARY" ;;
   }
 
   dimension: ai_notes_competitor {
-    group_label: "Loss Reason/Details"
+    group_label: "Closed Won/Loss Reason"
     description: "AI notes about loss reason"
     type: string
     sql: ${TABLE}."AI_NOTES_COMPETITOR" ;;
   }
 
   dimension: ai_notes_prospects_pain_points {
-    group_label: "Loss Reason/Details"
+    group_label: "Closed Won/Loss Reason"
     description: "AI notes about loss reason"
     type: string
     sql: ${TABLE}."AI_NOTES_PROSPECTS_PAIN_POINTS" ;;
@@ -592,7 +592,7 @@ view: salesforce_opportunities {
 
   dimension: ai_notes_existing_systems {
     hidden: yes
-    group_label: "Loss Reason/Details"
+    group_label: "Closed Won/Loss Reason"
     description: "AI notes about loss reason"
     type: string
     sql: ${TABLE}."AI_NOTES_EXISTING_SYSTEMS" ;;
@@ -606,58 +606,58 @@ view: salesforce_opportunities {
   }
 
   dimension: lost_reason {
-    group_label: "Loss Reason/Details"
+    group_label: "Closed Won/Loss Reason"
     type: string
     sql: ${TABLE}."LOST_REASON" ;;
   }
 
   dimension: closed_won_reason {
-    hidden: yes
     description: "The reason why the opportunity could won"
+    group_label: "Closed Won/Loss Reason"
     type: string
     sql: ${TABLE}."CLOSED_WON_REASON" ;;
   }
 
   dimension: closed_won_details {
-    hidden: yes
     description: "The details of why we could won the opportunity"
+    group_label: "Closed Won/Loss Reason"
     type: string
     sql: ${TABLE}."CLOSED_WON_DETAILS" ;;
   }
 
   dimension: lost_sub_reason {
-    group_label: "Loss Reason/Details"
+    group_label: "Closed Won/Loss Reason"
     type: string
     sql: ${TABLE}."LOST_SUB_REASON" ;;
   }
 
   dimension: loss_detail {
-    group_label: "Loss Reason/Details"
+    group_label: "Closed Won/Loss Reason"
     type: string
     sql: ${TABLE}."LOSS_DETAIL" ;;
   }
 
   dimension: main_challenge {
-    group_label: "Loss Reason/Details"
+    group_label: "Closed Won/Loss Reason"
     type: string
     sql: ${TABLE}."MAIN_CHALLENGE" ;;
   }
 
   dimension: main_value {
-    group_label: "Loss Reason/Details"
+    group_label: "Closed Won/Loss Reason"
     type: string
     sql: ${TABLE}."MAIN_VALUE" ;;
   }
 
   dimension: competitor {
-    group_label: "Loss Reason/Details"
+    group_label: "Closed Won/Loss Reason"
     type: string
     sql: ${TABLE}."COMPETITOR" ;;
   }
 
   dimension: competitor_detail {
     hidden: yes
-    group_label: "Loss Reason/Details"
+    group_label: "Closed Won/Loss Reason"
     type: string
     sql: ${TABLE}."COMPETITOR_DETAIL" ;;
   }
