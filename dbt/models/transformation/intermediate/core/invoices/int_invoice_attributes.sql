@@ -158,52 +158,54 @@ invoice_contract_type_attributes as (
     select
         i.invoice_id,
         i.contract_id,
-        i.transformed_contract_oid,
+        dfrci.transformed_contract_oid,
         case
-                when cs.contract_type in ('eor', 'eor_management_fee', 'eor_one_off_management_fee') then 'eor'
-                when cs.contract_type in ('ongoing_time_based', 'pay_as_you_go_time_based', 'payg_milestones', 'payg_tasks') then cs.contract_type
-                when cs.contract_type in ('gp_client_agreement', 'global_payroll') then 'global_payroll'
+            when cs.contract_type in ('eor', 'eor_management_fee', 'eor_one_off_management_fee') then 'eor'
+            when cs.contract_type in ('ongoing_time_based', 'pay_as_you_go_time_based', 'payg_milestones', 'payg_tasks') then cs.contract_type
+            when cs.contract_type in ('gp_client_agreement', 'global_payroll') then 'global_payroll'
 
-                when cs.contract_type in ('peo') then cs.contract_type
-                else 'others'
-            end as invoice_contract_type,
-            case
-                when cs_internal.contract_type in ('eor', 'eor_management_fee', 'eor_one_off_management_fee') then 'eor'
-                when
-                    cs_internal.contract_type in ('ongoing_time_based', 'pay_as_you_go_time_based', 'payg_milestones', 'payg_tasks')
-                    then cs_internal.contract_type
-                when cs_internal.contract_type in ('gp_client_agreement', 'global_payroll') then 'global_payroll'
-                when cs_internal.contract_type in ('peo') then 'peo'
-                else 'others'
-            end as internal_invoice_contract_type,
-            case
-                when invoice_contract_type = 'others' and internal_invoice_contract_type != 'others' then internal_invoice_contract_type
-                when internal_invoice_contract_type = 'others' and invoice_contract_type != 'others' then invoice_contract_type
-                else 'others'
-            end as final_invoice_contract_type,
-            case
-                when final_invoice_contract_type = 'eor' then 'eor'
-                when final_invoice_contract_type = 'peo' then 'peo'
-                when
-                    final_invoice_contract_type in ('ongoing_time_based', 'pay_as_you_go_time_based', 'payg_milestones', 'payg_tasks')
-                    and cs.is_contract_shielded = true or cs_internal.is_contract_shielded = true
-                    then 'shd'
-                when
-                    final_invoice_contract_type in ('ongoing_time_based', 'pay_as_you_go_time_based', 'payg_milestones', 'payg_tasks')
-                    and coalesce(cs.is_contract_shielded, false) = false and coalesce(cs_internal.is_contract_shielded, false) = false
-                    then 'ic'
-                when final_invoice_contract_type = 'global_payroll' and i.type in ('US_PAYROLL_FUNDING_STATEMENT', 'US_PAYROLL_FEE', 'US_PAYROLL')
-                    then 'usp'
-                when final_invoice_contract_type = 'global_payroll' and i.type not in ('US_PAYROLL_FUNDING_STATEMENT', 'US_PAYROLL_FEE', 'US_PAYROLL')
-                    then 'gp'
-                when i.type = 'HRIS_SERVICE_AGREEMENT' then 'dhr'
-                when i.type in ('PEO', 'PEO_FUNDING_STATEMENT') then 'peo'
-                else final_invoice_contract_type
-            end as primary_product_code,
-            idd.first_due_date
-    from deel_fees_related_contract_id as i
+            when cs.contract_type in ('peo') then cs.contract_type
+            else 'others'
+        end as invoice_contract_type,
+        case
+            when cs_internal.contract_type in ('eor', 'eor_management_fee', 'eor_one_off_management_fee') then 'eor'
+            when
+                cs_internal.contract_type in ('ongoing_time_based', 'pay_as_you_go_time_based', 'payg_milestones', 'payg_tasks')
+                then cs_internal.contract_type
+            when cs_internal.contract_type in ('gp_client_agreement', 'global_payroll') then 'global_payroll'
+            when cs_internal.contract_type in ('peo') then 'peo'
+            else 'others'
+        end as internal_invoice_contract_type,
+        case
+            when invoice_contract_type = 'others' and internal_invoice_contract_type != 'others' then internal_invoice_contract_type
+            when internal_invoice_contract_type = 'others' and invoice_contract_type != 'others' then invoice_contract_type
+            else 'others'
+        end as final_invoice_contract_type,
+        case
+            when final_invoice_contract_type = 'eor' then 'eor'
+            when final_invoice_contract_type = 'peo' then 'peo'
+            when
+                final_invoice_contract_type in ('ongoing_time_based', 'pay_as_you_go_time_based', 'payg_milestones', 'payg_tasks')
+                and cs.is_contract_shielded = true or cs_internal.is_contract_shielded = true
+                then 'shd'
+            when
+                final_invoice_contract_type in ('ongoing_time_based', 'pay_as_you_go_time_based', 'payg_milestones', 'payg_tasks')
+                and coalesce(cs.is_contract_shielded, false) = false and coalesce(cs_internal.is_contract_shielded, false) = false
+                then 'ic'
+            when final_invoice_contract_type = 'global_payroll' and i.type in ('US_PAYROLL_FUNDING_STATEMENT', 'US_PAYROLL_FEE', 'US_PAYROLL')
+                then 'usp'
+            when final_invoice_contract_type = 'global_payroll' and i.type not in ('US_PAYROLL_FUNDING_STATEMENT', 'US_PAYROLL_FEE', 'US_PAYROLL')
+                then 'gp'
+            when i.type = 'HRIS_SERVICE_AGREEMENT' then 'dhr'
+            when i.type in ('PEO', 'PEO_FUNDING_STATEMENT') then 'peo'
+            else final_invoice_contract_type
+        end as primary_product_code,
+        idd.first_due_date
+    from invoices as i
+        left join deel_fees_related_contract_id as dfrci
+            on i.invoice_id = dfrci.invoice_id
         left join contracts as cs_internal
-            on i.transformed_contract_oid = cs_internal.contract_oid
+            on dfrci.transformed_contract_oid = cs_internal.contract_oid
         left join contracts as cs
             on i.contract_id = cs.contract_id
         left join invoices_due_dates as idd
