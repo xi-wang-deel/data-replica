@@ -47,23 +47,25 @@ terminations as (
 
     union all
 
+    -- For EOR, most fields are kept null to remain compliant. Actual logic is in comments.
     select
         t.termination_id,
         null as termination_reason_id,
-        t.termination_impact_id,
+        null as termination_impact_id, -- t.termination_impact_id,
         ec.contract_id,
         c.contract_type,
         c.contract_type_main,
-        initcap(replace(t.request_step__reason, '_', ' ')) as termination_reason,
-        case
-            when t.type = 'TERMINATION' then 'CLIENT'
-            when t.type = 'RESIGNATION' then 'WORKER'
-        end as termination_initiated_by,
-        t.request_step__reason_detail as termination_description,
+        null as termination_reason, -- initcap(replace(t.request_step__reason, '_', ' ')) as termination_reason,
+        --         case
+        --             when t.type = 'TERMINATION' then 'CLIENT'
+        --             when t.type = 'RESIGNATION' then 'WORKER'
+        --         end as termination_initiated_by,
+        null as termination_initiated_by,
+        null as termination_description, -- t.request_step__reason_detail as termination_description,
         c.status in ('completed', 'cancelled', 'user_cancelled')
         and (t.status = 'COMPLETED' or c.completed_at < current_date) as is_termination_executed,
-        t.created_at as termination_created_at,
-        t.updated_at as termination_updated_at,
+        null as termination_created_at, -- t.created_at as termination_created_at,
+        null as termination_updated_at, -- t.updated_at as termination_updated_at,
         coalesce(t.end_date::date, iff(is_termination_executed = true, c.completed_at::date, null)) as termination_end_date
 
     from {{ ref('stg_deel_eor_experience__termination_flows') }} as t
@@ -136,18 +138,6 @@ terminations as (
 
 ),
 
-
-/*
-
- TBD: Do we keep the following columns?
-
- - termination_id
- - contract_id (perhaps replace this with OID?)
- - termination_reason_id
- - termination_impact_id
- - contract_type_main (or maybe re-name it to something more user-friendly?)
-
- */
 final as (
 
     select

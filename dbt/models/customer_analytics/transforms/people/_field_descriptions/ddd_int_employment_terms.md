@@ -43,19 +43,22 @@ Worker ID of the Worker
 {% enddocs %}
 
 {% docs ddd_int_employment_terms__annualized_compensation_estimated %}
-Estimated Annual Compensation
+Estimated Annual Compensation.
+Null for EOR Employees.
 {% enddocs %}
 
 {% docs ddd_int_employment_terms__compensation_currency %}
-Compensation Currency
+Compensation Currency.
 {% enddocs %}
 
 {% docs ddd_int_employment_terms__compensation_rate %}
 Raw compensation amount, not necessarily scaled to annual.
+Null for EOR Employees.
 {% enddocs %}
 
 {% docs ddd_int_employment_terms__compensation_scale %}
-Frequency (Hourly / Daily / Monthly / Etc.) in which worker gets paid
+Frequency (Hourly / Daily / Monthly / Etc.) in which worker gets paid.
+Null for EOR Employees.
 {% enddocs %}
 
 {% docs ddd_int_employment_terms__contract_country %}
@@ -87,7 +90,8 @@ Flag indicating whether or not Employment term is currently active (only 1 activ
 {% enddocs %}
 
 {% docs ddd_int_employment_terms__is_hourly_compensation %}
-Flag indicating if compensation_scale is hourly
+Flag indicating if compensation_scale is hourly.
+Null for EOR Employees.
 {% enddocs %}
 
 {% docs ddd_int_employment_terms__is_primary %}

@@ -1,4 +1,4 @@
-# dim_workers_source
+# ddd_int_workers
 
 {% docs ddd_int_workers__slack_user_id %}
 The worker's Slack user identifier.
