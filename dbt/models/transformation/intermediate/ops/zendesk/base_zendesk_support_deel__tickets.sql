@@ -40,9 +40,7 @@ root_causes_custom_mappings as (
 ),
 
 field_option as (
-    select
-        fo.*,
-        iff(fo.name = 'Payroll Calulations', 'Payroll Calculations', fo.name) as name_reformatted
+    select fo.*
     from {{ ref('stg_zendesk_support_deel__tickets_field_option') }} as fo
     where
         fo.value like '%_product_team'
@@ -161,8 +159,8 @@ domain_product_team_matching as (
     select
         cm.root_cause_raw_name,
         cm.root_cause_display_name,
-        tfo1.name_reformatted as domain_label,
-        tfo2.name_reformatted as product_team_label
+        tfo1.name as domain_label,
+        tfo2.name as product_team_label
 
     from
         root_causes_custom_mappings as cm
@@ -244,8 +242,8 @@ final as (
         tickets.csat_answer1,
         tickets.csat_answer2,
         tickets.csat_additional_feedback,
-        coalesce(tfo1.name_reformatted, cm.domain_label) as custom_domain,
-        coalesce(tfo2.name_reformatted, cm.product_team_label) as custom_product_team,
+        coalesce(tfo1.name, cm.domain_label) as custom_domain,
+        coalesce(tfo2.name, cm.product_team_label) as custom_product_team,
         coalesce(buzm.business_unit, 'no_business_unit_attributed') as business_unit, -- used for core modeling
         coalesce(buzm.primary_product_code, 'no_primary_product_attributed') as primary_product_code, -- used for core modeling
         tickets.internal_help_reason,
