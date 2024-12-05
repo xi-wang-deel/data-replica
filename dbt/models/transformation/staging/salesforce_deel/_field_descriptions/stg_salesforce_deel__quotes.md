@@ -53,7 +53,7 @@ Payment term:
 {% enddocs %}
 
 {% docs stg_salesforce_deel_quotes__quote_discount %}
-Total discount for a quote, in USD
+Total discount for a quote, expressed as a decimal percentage.
 {% enddocs %}
 
 {% docs stg_salesforce_deel_quotes__quote_owner_id %}

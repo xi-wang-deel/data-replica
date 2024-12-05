@@ -99,6 +99,14 @@ models:
         description: |
           {{ doc("int_salesforce_opportunities__estimated_sqo_arr_forecast") }}
 
+      - name: quote_discount
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_discount") }}
+
+      - name: tcv_usd
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__tcv_usd") }}    
+
       - name: opportunity_created_at
         description: |
           {{ doc("stg_salesforce_deel_opportunities__opportunity_created_at") }}
@@ -118,6 +126,10 @@ models:
       - name: is_superseding_quote
         description: |
           {{ doc("int_salesforce_opportunities__is_superseding_quote") }}
+
+      - name: is_credit_rollover_enabled
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__is_credit_rollover_enabled") }}
 
       - name: has_quote
         description: |
@@ -298,3 +310,7 @@ models:
       - name: partner_credits
         description: |
           {{ doc("stg_salesforce_deel_opportunities__partner_credits") }}
+
+      - name: credit_rollover_percent_allowed
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__credit_rollover_percent_allowed") }}

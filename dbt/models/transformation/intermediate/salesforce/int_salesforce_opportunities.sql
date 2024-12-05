@@ -274,8 +274,10 @@ final as (
             else 0.0
         end as win_probability,
         quotes.quote_discount,
+        quotes.tcv_usd,
         opportunities.loyalty_credits,
         opportunities.partner_credits,
+        opportunities.credit_rollover_percent_allowed,
 
         -- Booleans
         opportunities.is_won,
@@ -285,6 +287,7 @@ final as (
         opportunities.superseding_quote = 'Yes' as is_superseding_quote,
         opportunities.is_sales_led_renewal_quote,
         opportunities.is_from_legal_pad_migration,
+        opportunities.is_credit_rollover_enabled,
         opportunity_line_items.num_products > 1 as is_multi_product,
         quotes.opportunity_id is not null as has_quote,
         quote_approvals.final_quote_approval_status = 'APPROVED' as has_approved_quote,

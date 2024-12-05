@@ -336,6 +336,10 @@ The date when the opportunity was converted to Onboarding Stage
 True if the opportunity in Salesforce came from the Legal Pad migration on Oct 5th 2024.
 {% enddocs %}
 
+{% docs stg_salesforce_deel_opportunities__is_credit_rollover_enabled %}
+True if the order form includes the year-over-year credit rollover term, which allows unused credits to be rolled over into next year.
+{% enddocs %}
+
 {% docs stg_salesforce_deel_opportunities__billing_term %}
 Defines how the billing is set up: Annual upfront, Monthly upfront, Quarterly upfroint, Semi-Annual upfront or Monthly in Arrears
 {% enddocs %}
@@ -354,4 +358,8 @@ Discounted amount in USD for loyalty credits, tracked on the Opportunity object 
 
 {% docs stg_salesforce_deel_opportunities__partner_credits %}
 Discounted amount in USD for partner credits, tracked on the Opportunity object in Salesforce
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__credit_rollover_percent_allowed %}
+Specifies the percentage of the yearly order form cost than can be rolled over into the next year.
 {% enddocs %}

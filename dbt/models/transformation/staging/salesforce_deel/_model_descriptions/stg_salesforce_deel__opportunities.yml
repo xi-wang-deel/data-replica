@@ -294,6 +294,10 @@ models:
       - name: legal_pad_opportunity_migration
         description: |
           {{ doc("stg_salesforce_deel_opportunities__is_from_legal_pad_migration") }}
+
+      - name: is_credit_rollover_enabled
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__is_credit_rollover_enabled") }}
           
       - name: billing_term
         description: |
@@ -314,3 +318,7 @@ models:
       - name: partner_credits
         description: |
           {{ doc("stg_salesforce_deel_opportunities__partner_credits") }}
+
+      - name: credit_rollover_percent_allowed
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__credit_rollover_percent_allowed") }}

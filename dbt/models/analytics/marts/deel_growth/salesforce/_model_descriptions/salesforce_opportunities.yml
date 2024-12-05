@@ -115,6 +115,14 @@ models:
       - name: closed_lost_arr_forecast
         description: |
           {{ doc("salesforce_opportunities__closed_lost_arr_forecast") }}
+          
+      - name: quote_discount
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_discount") }}
+
+      - name: tcv_usd
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__tcv_usd") }}    
 
       - name: num_expected_ic
         description: |
@@ -225,6 +233,10 @@ models:
         description: |
           {{ doc("int_salesforce_opportunities__is_superseding_quote") }}
 
+      - name: is_credit_rollover_enabled
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__is_credit_rollover_enabled") }}
+
       - name: order_form_signed_date
         description: |
           {{ doc("stg_salesforce_deel_opportunities__order_form_signed_date") }}
@@ -309,3 +321,7 @@ models:
       - name: partner_credits
         description: |
           {{ doc("stg_salesforce_deel_opportunities__partner_credits") }}
+
+      - name: credit_rollover_percent_allowed
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__credit_rollover_percent_allowed") }}

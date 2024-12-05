@@ -104,6 +104,7 @@ with final as (
         order_form_c as order_form,
         lp_opportunity_id_c is not null as is_from_legal_pad_migration,
         iff(type = 'Sales Led Renewal', true, false) as is_sales_led_renewal_quote,
+        credit_roll_over_enabled_c as is_credit_rollover_enabled,
 
         -- Numeric
         expected_contractors_c as num_expected_ic,
@@ -113,6 +114,7 @@ with final as (
         amount,
         loyalty_credits_c as loyalty_credits,
         partner_credits_c as partner_credits,
+        credit_rollover_allowed_c / 100 as credit_rollover_percent_allowed,
 
         -- Timestamps
         created_date as opportunity_created_at,

@@ -25,7 +25,7 @@ with final as (
         dh_payment_term_c as quote_payment_term,
 
         -- Numerics
-        discount as quote_discount,
+        discount / 100 as quote_discount,
         grand_total as tcv_usd,
 
         -- Booleans
