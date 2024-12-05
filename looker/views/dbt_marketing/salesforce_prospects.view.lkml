@@ -61,6 +61,13 @@ view: salesforce_prospects {
     sql: ${TABLE}."ACCOUNT_ID" ;;
   }
 
+  dimension: prospect_email_id {
+    group_label: "IDs"
+    hidden: yes
+    type: string
+    sql: ${TABLE}."PROSPECT_EMAIL_ID" ;;
+  }
+
   dimension: prospect_qualifying_sdr_id {
     group_label: "IDs"
     type: string
@@ -905,11 +912,19 @@ view: salesforce_prospects {
       prospect_company,
       prospect_company_industry,
       prospect_company_size,
+      prospect_company_size_segment,
+      lead_id,
+      contact_id,
+      account_id,
+      lead_source_category,
       lead_source,
       lead_source_assets,
-      lead_source_category,
+      lead_source_details,
       partner_lead_source,
+      prospect_company_website,
+      prospect_country_name,
       prospect_status,
+      prospect_status_details,
       prospect_sdr_owner_id
     ]
   }

@@ -129,6 +129,13 @@ view: fact_calcom_bookings {
     description: "List of attendees for the booking, typically including their names."
   }
 
+  dimension: requestor_email_id {
+    group_label: "3 - Attendees Details"
+    type: string
+    hidden: yes
+    sql: ${TABLE}.requestor_email_id ;;
+  }
+
   dimension: duration_in_seconds {
     hidden: yes
     type: number

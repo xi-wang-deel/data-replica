@@ -5,6 +5,7 @@ label: "Cal.com"
 include: "@{calcom_PATH}/*/*.view.lkml"
 
 # Specific other schemas includes, order alphabetically
+include: "/looker/views/dbt_marketing/salesforce_prospects.view.lkml"
 include: "/looker/views/dbt_marketing/salesforce_opportunities.view.lkml"
 include: "/looker/views/dbt_marketing/*/*salesforce_users.view.lkml"
 
@@ -25,17 +26,35 @@ explore: fact_calcom_bookings {
   from: fact_calcom_bookings
   view_label: "1. Bookings"
 
+  join: salesforce_prospects {
+    view_label: "2. Salesforce Prospects"
+    fields: [salesforce_prospects.prospect_dims*]
+    relationship: many_to_one
+    sql_on: ${fact_calcom_bookings.requestor_email_id} = ${salesforce_prospects.prospect_email_id} ;;
+  }
+
   join: salesforce_opportunities {
-    view_label: "2. Salesforce Opportunities"
+    view_label: "3. Salesforce Opportunities"
     fields: [salesforce_opportunities.opportunity_owner_id, salesforce_opportunities.opportunity_type, salesforce_opportunities.lifecycle_opportunity_type,
       salesforce_opportunities.product_code_list]
     relationship: many_to_one
     sql_on: ${fact_calcom_bookings.salesforce_opportunity_id} = ${salesforce_opportunities.opportunity_id} ;;
   }
-  join: salesforce_users {
-    view_label: "2.1 Opportunity Owner"
+
+  join: opportunity_owner {
+    view_label: "Salesforce Users"
+    from: salesforce_users
+    fields: [opportunity_owner.email, opportunity_owner.manager, opportunity_owner.manager_name, opportunity_owner.name, opportunity_owner.region, opportunity_owner.role, opportunity_owner.segment, opportunity_owner.sub_region, opportunity_owner.team, opportunity_owner.title]
     relationship: many_to_one
-    sql_on: ${salesforce_opportunities.opportunity_owner_id} = ${salesforce_users.user_id} ;;
+    sql_on: ${salesforce_opportunities.opportunity_owner_id} = ${opportunity_owner.user_id} ;;
+  }
+
+  join: booking_host {
+    view_label: "Salesforce Users"
+    from: salesforce_users
+    fields: [booking_host.email, booking_host.manager, booking_host.manager_name, booking_host.name, booking_host.region, booking_host.role, booking_host.segment, booking_host.sub_region, booking_host.team, booking_host.title]
+    relationship: many_to_one
+    sql_on: ${fact_calcom_bookings.booking_host_email} = ${booking_host.email} ;;
   }
 
 }
