@@ -821,7 +821,7 @@ explore: eor_contracts {
   join: eor_termination_next_employer_trackers {
     view_label: "EOR Take Deel to Your Next Employer"
     relationship: one_to_one
-    sql_on: ${eor_contracts_base.eor_contract_id} = ${eor_contracts_base.eor_contract_id} ;;
+    sql_on: ${eor_contracts_base.eor_contract_id} = ${eor_termination_next_employer_trackers.eor_contract_id} ;;
   }
   join: fact_background_check_settings {
     view_label: "BGC Settings"
