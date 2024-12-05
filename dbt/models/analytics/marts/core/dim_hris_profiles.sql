@@ -42,6 +42,7 @@ with final as (
         has_active_contracts_from_multiple_countries,
         is_hris_profile_equity_eligible,
         is_hris_profile_eor_equity_enabled,
+        has_approved_master_equity_grant,
         is_hris_profile_misclass_assesment_eligible,
         has_misclassification_assessment,
         is_app_experience_lightweight,

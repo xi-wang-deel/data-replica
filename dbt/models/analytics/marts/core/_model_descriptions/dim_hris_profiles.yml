@@ -123,3 +123,7 @@ models:
       - name: has_ic_health_insurance
         description: |
           {{ doc("int_hris_profiles__has_ic_health_insurance") }}
+
+      - name: has_approved_master_equity_grant
+        description: |
+          {{ doc("int_hris_profiles__has_approved_master_equity_grant") }}

@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: stg_deel_public__equity_grant_profiles
+    config:
+      group: contractors
+    description: |
+
+      Dev Owner: Fabio Percivaldi, Extra Team
+
+      Staging model for equity_grant_types.
+
+    columns:
+      - name: equity_grant_profile_id
+        description: |
+          {{ doc("deel_public_equity_grant_profiles__equity_grant_profile_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: public_id
+        description: |
+          {{ doc("deel_public_equity_grant_profiles__public_id") }}
+
+      - name: hris_profile_id
+        description: |
+          {{ doc("deel_public_equity_grant_profiles__hris_profile_id") }}
+
+      - name: is_archived
+        description: |
+          {{ doc("deel_public_equity_grant_profiles__is_archived") }}
+
+      - name: archived_at
+        description: |
+          {{ doc("deel_public_equity_grant_profiles__archived_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_equity_grant_profiles__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public_equity_grant_profiles__updated_at") }}

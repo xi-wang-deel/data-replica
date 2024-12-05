@@ -1,0 +1,96 @@
+version: 2
+
+models:
+  - name: stg_deel_public__equity_grants
+    config:
+      group: contractors
+    description: |
+
+      Dev Owner: Fabio Percivaldi, Extra Team
+
+      Staging model storing contents of approved master equity grants table.
+      These are grants manually approved by deel team and different than the grants added by clients on platform.
+
+    columns:
+      - name: equity_grant_id
+        description: |
+          {{ doc("stg_deel_public__equity_grants__equity_grant_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: equity_grant_profile_id
+        description: |
+          {{ doc("stg_deel_public__equity_grants__equity_grant_profile_id") }}
+
+      - name: reference_id
+        description: |
+          {{ doc("stg_deel_public__equity_grants__reference_id") }}
+
+      - name: tax_jurisdiction_country_when_granted
+        description: |
+          {{ doc("stg_deel_public__equity_grants__tax_jurisdiction_country_when_granted") }}
+
+      - name: current_tax_jurisdiction_country
+        description: |
+          {{ doc("stg_deel_public__equity_grants__current_tax_jurisdiction_country") }}
+
+      - name: eor_relationship
+        description: |
+          {{ doc("stg_deel_public__equity_grants__eor_relationship") }}
+
+      - name: grant_currency
+        description: |
+          {{ doc("stg_deel_public__equity_grants__grant_currency") }}
+
+      - name: equity_grant_type
+        description: |
+          {{ doc("stg_deel_public__equity_grants__equity_grant_type") }}
+
+      - name: verification_status
+        description: |
+          {{ doc("stg_deel_public__equity_grants__verification_status") }}
+
+      - name: quantity
+        description: |
+          {{ doc("stg_deel_public__equity_grants__quantity") }}
+
+      - name: exercise_price
+        description: |
+          {{ doc("stg_deel_public__equity_grants__exercise_price") }}
+
+      - name: fmv_when_granted
+        description: |
+          {{ doc("stg_deel_public__equity_grants__fmv_when_granted") }}
+
+      - name: is_archived
+        description: |
+          {{ doc("stg_deel_public__equity_grants__is_archived") }}
+
+      - name: vesting_start_date
+        description: |
+          {{ doc("stg_deel_public__equity_grants__vesting_start_date") }}
+
+      - name: first_vesting_event_date
+        description: |
+          {{ doc("stg_deel_public__equity_grants__first_vesting_event_date") }}
+
+      - name: grant_date
+        description: |
+          {{ doc("stg_deel_public__equity_grants__grant_date") }}
+
+      - name: option_expiration_date
+        description: |
+          {{ doc("stg_deel_public__equity_grants__option_expiration_date") }}
+
+      - name: archived_at
+        description: |
+          {{ doc("stg_deel_public__equity_grants__archived_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__equity_grants__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__equity_grants__updated_at") }}

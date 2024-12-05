@@ -43,6 +43,14 @@ enriched_hris_profiles as (
     group by all
 ),
 
+manually_approved_equity_grants as (
+    select distinct egp.hris_profile_id
+    from {{ ref('stg_deel_public__equity_grants') }} as eg
+        left join {{ ref('stg_deel_public__equity_grant_profiles') }} as egp
+            on eg.equity_grant_profile_id = egp.equity_grant_profile_id
+    where egp.is_archived = false
+),
+
 final as (
     select
         -- IDs
@@ -83,6 +91,7 @@ final as (
             else false
         end as is_hris_profile_equity_eligible,
         iff(equity.is_enabled, true, false) as is_hris_profile_eor_equity_enabled,
+        iff(maeg.hris_profile_id is not null, true, false) as has_approved_master_equity_grant,
         ehp.is_hris_profile_misclass_assesment_eligible,
         iff(ma.hris_profile_id is not null, true, false) as has_misclassification_assessment,
         iff(hp.app_experience = 'LIGHTWEIGHT', true, false) as is_app_experience_lightweight,
@@ -108,6 +117,8 @@ final as (
             on hp.hris_profile_id = equity.hris_profile_id
         left join {{ ref('stg_deel_public__health_insurance_enrollments') }} as hie
             on hp.hris_profile_id = hie.hris_profile_id
+        left join manually_approved_equity_grants as maeg
+            on hp.hris_profile_id = maeg.hris_profile_id
 )
 
 select *

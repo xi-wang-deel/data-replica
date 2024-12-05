@@ -354,3 +354,5 @@ sources:
       - name: shield_questionnaire_assessments
       - name: hris_data_change_policies
       - name: health_insurance_enrollments
+      - name: equity_grants
+      - name: equity_grant_profiles

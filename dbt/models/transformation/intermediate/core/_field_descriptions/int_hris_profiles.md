@@ -67,3 +67,8 @@ True if the worker doesn't have any associated contracts.
 {% docs int_hris_profiles__has_ic_health_insurance %}
 True if the worker has ic health insurance feature
 {% enddocs %}
+
+{% docs int_hris_profiles__has_approved_master_equity_grant %}
+True if the worker has master equity grants manually approved by deel team. This is different than having a standard added equity grant as those
+do not need Deel approval to be added.
+{% enddocs %}
