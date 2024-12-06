@@ -244,6 +244,10 @@ final as ( -- join all aggregations together and use date spine to represent all
         round(
             rc.existing_business_revenue_usd
             - lag(rc.existing_business_revenue_usd, 1)
+                over (partition by acods.organization_id, acods.primary_product_code, acods.business_unit order by acods.reporting_month asc)
+            - lag(rc.new_logo_revenue_usd, 1)
+                over (partition by acods.organization_id, acods.primary_product_code, acods.business_unit order by acods.reporting_month asc)
+            - lag(rc.cross_sell_revenue_usd, 1)
                 over (partition by acods.organization_id, acods.primary_product_code, acods.business_unit order by acods.reporting_month asc), 2
         ) as existing_business_revenue_usd_mom,
         rc.new_logo_saas_revenue_usd,
@@ -252,6 +256,10 @@ final as ( -- join all aggregations together and use date spine to represent all
         round(
             rc.existing_business_saas_revenue_usd
             - lag(rc.existing_business_saas_revenue_usd, 1)
+                over (partition by acods.organization_id, acods.primary_product_code, acods.business_unit order by acods.reporting_month asc)
+            - lag(rc.new_logo_saas_revenue_usd, 1)
+                over (partition by acods.organization_id, acods.primary_product_code, acods.business_unit order by acods.reporting_month asc)
+            - lag(rc.cross_sell_saas_revenue_usd, 1)
                 over (partition by acods.organization_id, acods.primary_product_code, acods.business_unit order by acods.reporting_month asc), 2
         ) as existing_business_saas_revenue_usd_mom,
         rc.contracts_generating_revenue > 0 as is_organization_generating_revenue_monthly,
