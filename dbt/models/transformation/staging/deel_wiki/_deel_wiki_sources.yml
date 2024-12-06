@@ -8,8 +8,8 @@ sources:
       - name: conversation_content
       - name: page_views
       - name: page_feedbacks
-      - name: page_maintenance_tickets
-      - name: page_maintenance_ticket_status_changes
+      - name: jira_tickets
+      - name: jira_ticket_status_changes
       - name: maintenance_cycles
 
 

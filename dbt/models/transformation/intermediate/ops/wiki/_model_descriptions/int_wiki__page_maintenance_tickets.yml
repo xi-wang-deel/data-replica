@@ -11,22 +11,22 @@ models:
     columns:
       - name: maintenance_ticket_id
         description: |
-          {{ doc("stg_deel_wiki__page_maintenance_tickets__maintenance_ticket_id") }}
+          {{ doc("stg_deel_wiki__jira_tickets__maintenance_ticket_id") }}
         data_tests:
           - unique
           - not_null
 
       - name: page_id
         description: |
-          {{ doc("stg_deel_wiki__page_maintenance_tickets__page_id") }}
+          {{ doc("stg_deel_wiki__jira_tickets__page_id") }}
 
       - name: assignee_email
         description: |
-          {{ doc("stg_deel_wiki__page_maintenance_tickets__assignee_email") }}
+          {{ doc("stg_deel_wiki__jira_tickets__assignee_email") }}
 
       - name: maintenance_ticket_status
         description: |
-          {{ doc("stg_deel_wiki__page_maintenance_tickets__maintenance_ticket_status") }}
+          {{ doc("stg_deel_wiki__jira_tickets__maintenance_ticket_status") }}
 
       - name: maintenance_adjusted_ticket_status
         description: |
@@ -34,11 +34,11 @@ models:
 
       - name: jira_issue_key
         description: |
-          {{ doc("stg_deel_wiki__page_maintenance_tickets__jira_issue_key") }}
+          {{ doc("stg_deel_wiki__jira_tickets__jira_issue_key") }}
 
       - name: jira_issue_url
         description: |
-          {{ doc("stg_deel_wiki__page_maintenance_tickets__jira_issue_url") }}
+          {{ doc("stg_deel_wiki__jira_tickets__jira_issue_url") }}
 
       - name: rank_newest
         description: |
@@ -74,11 +74,11 @@ models:
 
       - name: ticket_created_date
         description: |
-          {{ doc("stg_deel_wiki__page_maintenance_tickets__ticket_created_date") }}
+          {{ doc("stg_deel_wiki__jira_tickets__ticket_created_date") }}
 
       - name: ticket_due_date
         description: |
-          {{ doc("stg_deel_wiki__page_maintenance_tickets__ticket_due_date") }}
+          {{ doc("stg_deel_wiki__jira_tickets__ticket_due_date") }}
 
       - name: previous_maintenance_cycle_date
         description: |
@@ -90,11 +90,11 @@ models:
 
       - name: ticket_created_at
         description: |
-          {{ doc("stg_deel_wiki__page_maintenance_tickets__ticket_created_at") }}
+          {{ doc("stg_deel_wiki__jira_tickets__ticket_created_at") }}
 
       - name: ticket_updated_at
         description: |
-          {{ doc("stg_deel_wiki__page_maintenance_tickets__ticket_updated_at") }}
+          {{ doc("stg_deel_wiki__jira_tickets__ticket_updated_at") }}
 
       - name: page_created_at
         description: |

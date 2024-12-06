@@ -26,7 +26,7 @@ models:
 
       - name: page_id
         description: |
-          {{ doc("stg_deel_wiki__page_maintenance_tickets__page_id") }}
+          {{ doc("stg_deel_wiki__pages__page_id") }}
 
       - name: user_id
         description:  |

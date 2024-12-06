@@ -1,4 +1,4 @@
--- stg_deel_wiki__page_maintenance_tickets.sql
+-- stg_deel_wiki__jira_tickets.sql
 
 {{
   config(
@@ -30,7 +30,7 @@ with final as (
         updated_at::timestamp_tz as ticket_updated_at,
         _fivetran_synced
 
-    from {{ source('wiki_deel', 'page_maintenance_tickets') }}
+    from {{ source('wiki_deel', 'jira_tickets') }}
     where
         _fivetran_deleted = false
         and ticket_status not in ('Done') --used for testing in production, actual status being used is 'Resolved'

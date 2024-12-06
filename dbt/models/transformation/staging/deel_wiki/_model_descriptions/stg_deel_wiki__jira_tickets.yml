@@ -1,0 +1,58 @@
+version: 2
+
+models:
+  - name: stg_deel_wiki__jira_tickets
+    config:
+      group: ops
+    description: |
+      Data Owner: Analytics Engineering Team
+
+      This model is the staging layer for wiki page maintenance tickets.
+
+    columns:
+      - name: maintenance_ticket_id
+        description: |
+          {{ doc("stg_deel_wiki__jira_tickets__maintenance_ticket_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: page_id
+        description: |
+          {{ doc("stg_deel_wiki__jira_tickets__page_id") }}
+
+      - name: assignee_email
+        description: |
+          {{ doc("stg_deel_wiki__jira_tickets__assignee_email") }}
+
+      - name: maintenance_ticket_status
+        description: |
+          {{ doc("stg_deel_wiki__jira_tickets__maintenance_ticket_status") }}
+
+      - name: jira_issue_key
+        description: |
+          {{ doc("stg_deel_wiki__jira_tickets__jira_issue_key") }}
+
+      - name: jira_issue_url
+        description: |
+          {{ doc("stg_deel_wiki__jira_tickets__jira_issue_url") }}
+
+      - name: ticket_created_date
+        description: |
+          {{ doc("stg_deel_wiki__jira_tickets__ticket_created_date") }}
+
+      - name: ticket_due_date
+        description: |
+          {{ doc("stg_deel_wiki__jira_tickets__ticket_due_date") }}
+
+      - name: ticket_created_at
+        description: |
+          {{ doc("stg_deel_wiki__jira_tickets__ticket_created_at") }}
+
+      - name: ticket_updated_at
+        description: |
+          {{ doc("stg_deel_wiki__jira_tickets__ticket_updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_wiki__jira_tickets___fivetran_synced") }}
