@@ -46,7 +46,7 @@ class AirflowDagInfoUtils():
             string=command_line
         )
 
-        return [dbt_command for dbt_command in dbt_commands if "-" in dbt_command]
+        return [dbt_command for dbt_command in dbt_commands if "-s" in dbt_command]
 
     @staticmethod
     def extract_dbt_tags(command_line: str):

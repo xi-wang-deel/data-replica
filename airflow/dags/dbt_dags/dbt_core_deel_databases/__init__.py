@@ -8,7 +8,7 @@ from airflow.models import Variable
 
 from airflow.exceptions import AirflowException
 
-from airflow.operators.python import PythonOperator
+from airflow.operators.python import PythonOperator, BranchPythonOperator
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 
 from dag_owners.owners import get_owner
@@ -42,6 +42,25 @@ default_args = {
 }
 
 logger = logging.getLogger("airflow.task")
+
+
+def on_dbt_success_callback(context):
+    context["task_instance"].xcom_push(key="dbt_executed_successfully", value=True)
+
+
+def on_dbt_failure_callback(context):
+    context["task_instance"].xcom_push(key="dbt_executed_successfully", value=False)
+
+
+def branch_execution(**context):
+    dbt_executed_successfully = (
+        context['task_instance'].xcom_pull(task_ids='dbt_build', key='dbt_executed_successfully')
+    )
+
+    if dbt_executed_successfully:
+        return "clear_delete_query"
+    else:
+        return "get_dups"
 
 
 @dag(
@@ -82,33 +101,33 @@ def dbt_deel_core_databases():
         deferrable=False,
     )
 
-    @task.branch(
+    dbt_build = CustomBashOperator(
+        task_id="dbt_build",
+        bash_command=f"dbt --use-experimental-parser build -s tag:hourly {DBT_CONFIG} ",
         execution_timeout=datetime.timedelta(minutes=150),
-        provide_context=True,
-        on_failure_callback=slack.send_dbt_failure_alert
+        on_failure_callback=on_dbt_failure_callback,
+        on_success_callback=on_dbt_success_callback
     )
-    def dbt_build(**context):
-        logger.info("Starting dbt build execution for core database models.")
 
-        dbt_command = f"dbt --use-experimental-parser build -s tag:hourly {DBT_CONFIG} "
+    branch_workflow = BranchPythonOperator(
+        task_id="check_dbt_execution",
+        python_callable=branch_execution,
+        trigger_rule="all_done"
+    )
 
-        try:
-            CustomBashOperator(
-                task_id="dbt_build",
-                bash_command=dbt_command
-            ).execute(context=context)
-
-            Variable.set("delete_dups_query", "")
-
-            return "contract_changes"
-        except Exception as ex:
-            logger.warning(f"Error on executing dbt build, going to the exception workflow. Details: {ex}")
+    @task(
+        on_failure_callback=slack.send_dbt_failure_alert,
+        provide_context=True
+    )
+    def get_dups(**context):
+        logger.info("The dbt core model execution failed. Checking if there are duplicated records.")
 
         delete_query = check_snapshot_duplicates()
 
         if not delete_query:
             raise AirflowException(
-                "No duplicates were found! dbt build Failed with another error!! check the log above for details."
+                "No duplicates were found! dbt build Failed with another error!"
+                "check the log of dbt build task for details."
             )
 
         msg = ":large_blue_circle: Found duplicated snapshots.\n"
@@ -121,7 +140,10 @@ def dbt_deel_core_databases():
         dbt_log_path = os.environ["DBT_LOG_PATH"]
         upload_dbt_log_to_s3(dbt_log_path)
 
-        return "delete_dups"
+    @task
+    def clear_delete_query(**context):
+        logger.info("The dbt models were successfully executed, cleaning delete_dups_query variable.")
+        Variable.set("delete_dups_query", "")
 
     delete_dups = SnowflakeOperator(
         task_id="delete_dups",
@@ -139,7 +161,15 @@ def dbt_deel_core_databases():
         python_callable=insert_contract_data_changes
     )
 
-    start_task() >> download_manifest() >> deel_trigger >> dbt_build() >> [contract_changes, delete_dups] >> end_task()
+    get_duplicates_task = get_dups()
+    clear_delete_query_task = clear_delete_query()
+    finish_task = end_task()
+
+    start_task() >> download_manifest() >> deel_trigger >> \
+        dbt_build >> branch_workflow >> [clear_delete_query_task, get_duplicates_task]
+
+    clear_delete_query_task >> contract_changes >> finish_task
+    get_duplicates_task >> delete_dups >> finish_task
 
 
 dbt_deel_core_databases()
