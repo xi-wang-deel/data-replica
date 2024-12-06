@@ -8,14 +8,22 @@
   )
 }}
 
-with base_ipt as (/* payment_transaction and invoice allocated amount */
+with int_client_balance_transactions as (
+    select
+        item_id as payments_transaction_id,
+        sum(amount) as allocated_to_balance
+    from {{ ref('int_client_balance_transactions') }}
+    group by all
+),
+
+base_ipt as (/* payment_transaction and invoice allocated amount */
     select
         i.payments_transaction_allocations_id,
         i.invoice_id,
         i.payments_transaction_id,
         i.amount as allocated_amount,
         i.amount * div0(bi.amount_usd, bi.amount) as allocated_amount_usd,
-        coalesce(cb.amount, 0) as allocated_to_balance,
+        coalesce(cb.allocated_to_balance, 0) as allocated_to_balance,
         sum(i.amount) over (partition by i.payments_transaction_id) as total_allocated_to_invoices_amount,
         tr.created_at,
         pt.allocation_status
@@ -24,8 +32,8 @@ with base_ipt as (/* payment_transaction and invoice allocated amount */
             on i.invoice_id = bi.invoice_id
         left join {{ ref('base_deel_payments__payment_transactions') }} as tr
             on i.payments_transaction_id = tr.payment_transaction_id
-        left join {{ ref('int_client_balance_transactions') }} as cb
-            on i.payments_transaction_id = cb.item_id
+        left join int_client_balance_transactions as cb
+            on i.payments_transaction_id = cb.payments_transaction_id
         left join {{ ref('stg_deel_admin__payments_transaction_info') }} as pt
             on i.payments_transaction_id = pt.payments_transaction_id
 
@@ -136,6 +144,7 @@ base_ipt_tms as (/* join IPT (InvoicePaymentTransaction) with TMS */
             on
                 bi.payments_transaction_id = bt_ip.payments_transaction_id
                 and bt_ip.deel_platform_type in ('Invoice', 'InvoicePaymentTransaction')
+                and bt_p.deel_platform_id is null /*avoid duplicating if join InvoicePaymentTransaction has both deel_platform_id and payments_transaction_id*/
         left join base_tms as bt_i
             on
                 bi.invoice_id = bt_i.deel_platform_id
@@ -204,7 +213,8 @@ with_status as ( /* calculated fields */
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['payments_transaction_allocations_id' , 'financial_transaction_id']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['payments_transaction_allocations_id' , 'financial_transaction_id', 'reconciliation_id']) }}
+            as unique_key,
         -- IDs
         payments_transaction_allocations_id,
         payments_transaction_id,
@@ -246,7 +256,6 @@ final as (
 
         -- Semi-structured data
     from with_status
-    qualify row_number() over (partition by unique_key order by tms_reconciled_at desc) = 1
 )
 
 select * from final

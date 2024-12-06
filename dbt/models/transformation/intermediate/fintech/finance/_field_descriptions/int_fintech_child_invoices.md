@@ -65,13 +65,15 @@ Revenue stream id ('57') realized by deel, in USD
 {% enddocs %}
 
 {% docs int_fintech_child_invoices__refunded_revenue_lc %}
-The invoice amount when status = 'refunded' and contract_id < 0
-Negative contracts are revenue only contracts
+The invoice amount when status = 'refunded' and
+(1) i.contract_id < 0 and i.contract_id != -229 (usually negative contracts are for revenue, the -229 is an exception)
+or (2) type in ('SHIELD_PERCENTAGE_MANAGEMENT_FEE', 'GLOBAL_PAYROLL_FEES', 'MOBILITY_OFFCYCLE', 'US_PAYROLL_FEE')
 {% enddocs %}
 
 {% docs int_fintech_child_invoices__refunded_revenue_usd %}
-The invoice amount_usd when status = 'refunded' and contract_id < 0
-Negative contracts are revenue only contracts
+The invoice amount_usd when status = 'refunded' and
+ (1) i.contract_id < 0 and i.contract_id != -229 (usually negative contracts are for revenue, the -229 is an exception)
+or (2) type in ('SHIELD_PERCENTAGE_MANAGEMENT_FEE', 'GLOBAL_PAYROLL_FEES', 'MOBILITY_OFFCYCLE', 'US_PAYROLL_FEE')
 {% enddocs %}
 
 {% docs int_fintech_child_invoices__total_gp_revenue_lc %}

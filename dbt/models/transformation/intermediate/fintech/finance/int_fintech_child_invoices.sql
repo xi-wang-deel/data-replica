@@ -280,12 +280,19 @@ child_invoices as ( /* select child invoices */
         i.paid_at,
         i.type,
         i._fivetran_synced,
+
+        i.status = 'refunded'
+        and (
+            (i.contract_id < 0 and i.contract_id != -229) /*usually negative contracts are for revenue, the -229 is an exception*/
+            or i.type in ('SHIELD_PERCENTAGE_MANAGEMENT_FEE', 'GLOBAL_PAYROLL_FEES', 'MOBILITY_OFFCYCLE', 'US_PAYROLL_FEE')
+        )
+            as is_refunded_revenue,
         case
-            when i.status = 'refunded' and i.contract_id < 0 then i.amount * -1
+            when is_refunded_revenue then i.amount * -1
             else 0
         end as refunded_revenue_lc,
         case
-            when i.status = 'refunded' and i.contract_id < 0 then i.amount_usd * -1
+            when is_refunded_revenue then i.amount_usd * -1
             else 0
         end as refunded_revenue_usd,
         iff(i.contract_id = -217, i.amount, 0) as outstanding_balance_lc,
