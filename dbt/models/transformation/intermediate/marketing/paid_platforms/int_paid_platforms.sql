@@ -63,7 +63,7 @@ category_mapping as (
     select * from {{ ref('business_unit_campaign_category_mapping') }}
 ),
 
- marketing_programs as (
+marketing_programs as (
     select * from {{ ref('int_marketing_programs') }}
 ),
 
@@ -110,7 +110,9 @@ aggregated as (
         coalesce(lower(split_part(campaign_name, '_', 3)) = 'searchbrand', false) as is_searchbrand_type,
         platform_source,
         platform_medium,
-        {{ dbt_utils.generate_surrogate_key(['platform_medium', 'platform_source', 'is_searchbrand_type', 'is_abm_campaign']) }} as marketing_program_unique_key,
+        {{ dbt_utils.generate_surrogate_key(
+            ['platform_medium', 'platform_source', 'is_searchbrand_type', 'is_abm_campaign']
+        ) }} as marketing_program_unique_key,
         budget_team,
         max(campaign_id) as campaign_id,
         sum(num_clicks) as num_clicks,
@@ -130,7 +132,7 @@ aggregated as (
 
 enriched as (
     select
-        a.* exclude(ad_category, marketing_program_unique_key),
+        a.* exclude (ad_category, marketing_program_unique_key),
         coalesce(cm.business_unit, 'no_business_unit_attributed') as business_unit,
         coalesce(cm.primary_product_code, 'no_primary_product_attributed') as primary_product_code,
         coalesce(mp.marketing_program, 'no_marketing_program_attributed') as marketing_program,
@@ -142,9 +144,11 @@ enriched as (
             on a.marketing_program_unique_key = mp.unique_key
 ),
 
+-- TODO: once old paid perf models deprecated, remove and replace budget_team with marketing_team
 final as (
     select
         {{ dbt_utils.generate_surrogate_key(['traffic_date',
+                                    'budget_team',
                                     'platform_source',
                                     'platform_medium',
                                     'campaign_join_key',
