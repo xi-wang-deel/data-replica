@@ -4,43 +4,49 @@ import json
 from datetime import datetime
 from croniter import croniter
 from orchestration.utils.logging_utils import log
+from orchestration.utils.snowflake_utils import execute_query
 from orchestration.utils.github_utils import comment_on_pr
-
-# Hardcoded data for DAGs (currently utilizing the most frequently used DAGs)
-# todo: investigate DAG ingestion and switch to dynamic data extraction from raw.data_observability.airflow_dags
-hardcoded_dags = [
-    {"tag": "hourly", "dag_id": "dbt_core_deel_databases", "schedule_interval": "0 */2 * * 1-5"},
-    {"tag": "jira", "dag_id": "dbt_jira", "schedule_interval": "0 */1 * * *"},
-    {"tag": "playvox", "dag_id": "dbt_core_customer_support_playvox", "schedule_interval": "@hourly"},
-    {"tag": "gainsight", "dag_id": "dbt_gainsight", "schedule_interval": "0 * * * *"},
-    {"tag": "daily", "dag_id": "dbt_core_midnight", "schedule_interval": "0 3 * * *"},
-    {"tag": "salesforce", "dag_id": "dbt_attribution_model", "schedule_interval": "0 4-20/12 * * *"},
-    {"tag": "legalpad", "dag_id": "dbt_legalpad_models", "schedule_interval": "0 */4 * * *"},
-    {"tag": "quicksync", "dag_id": "dbt_deel_databases_quick_sync", "schedule_interval": "*/30 * * * *"},
-    {"tag": "bi_daily", "dag_id": "dbt_bi_daily", "schedule_interval": "0 */12 * * *"},
-    {"tag": "zendesk_support", "dag_id": "dbt_core_customer_support", "schedule_interval": "*/30 * * * *"},
-]
 
 
 def get_dag_intervals():
     """
-    The `get_dag_intervals` function calculates the execution intervals (in seconds) for a set of DAGs
-    based on their cron schedule expressions.
+    Retrieves and calculates execution intervals (in seconds) for DAGs based on their cron schedules.
 
-    Key functionality:
-    - Uses the `croniter` library to parse the `schedule_interval` for each DAG.
-    - Calculates the time between two consecutive runs to determine the interval.
-    - Stores the results in a dictionary with DAG tags as keys and interval times (in seconds) as values.
-    - Handles invalid cron expressions by logging an error and setting the interval to `None`.
-
-    This function is designed to provide an accurate mapping of DAG tags to their execution intervals
-    for monitoring or validation purposes.
+    Key Features:
+    - Queries the database to fetch DAG tags, IDs, and schedule intervals.
+    - Uses `croniter` to parse cron expressions and compute the time difference between consecutive runs.
+    - Returns a dictionary where keys are DAG tags and values are the calculated intervals in seconds.
+    - Logs errors for invalid cron expressions and assigns `None` to those DAGs.
     """
+    dag_query = """
+        select
+            tag.value::varchar as tag,
+            dag_id,
+            schedule_interval
+        from raw.data_observability.airflow_dags,
+        lateral flatten(input => parse_json(dbt_tags)) as tag
+        where
+            dag_id in (
+                'dbt_core_deel_databases',
+                'dbt_jira',
+                'dbt_core_customer_support_playvox',
+                'dbt_gainsight',
+                'dbt_core_midnight',
+                'dbt_attribution_model',
+                'dbt_legalpad_models',
+                'dbt_deel_databases_quick_sync',
+                'dbt_bi_daily',
+                'dbt_core_customer_support'
+            )
+            and tag is not null
+        ;
+    """
+    hardcoded_dags = execute_query(query=dag_query, returns_results=True)
     base_time = datetime.now()
     cron_intervals = {}
     for row in hardcoded_dags:
-        tag = row.get('tag')
-        cron_expr = row.get('schedule_interval')
+        tag = row.get('TAG')
+        cron_expr = row.get('SCHEDULE_INTERVAL')
         try:
             cron = croniter(cron_expr, base_time)
             # Calculate two consecutive runs to determine the interval
