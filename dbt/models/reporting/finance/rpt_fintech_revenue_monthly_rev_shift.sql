@@ -7,7 +7,12 @@
     tags = ['hourly']
 ) }}
 
-with base_invoices as (
+with int_child_invoices as (
+    select *
+    from {{ ref('int_child_invoices') }}
+),
+
+child_invoices as (
     select
         fi.issued_at,
         fi.paid_at,
@@ -48,15 +53,13 @@ with base_invoices as (
             when date_trunc(month, fi.paid_at) = dateadd(month, 1, date_trunc(month, dim_organization.last_saas_revenue_date)) and dim_organization.is_churn = true then 'churn' /* we can analyse this only after 2 months */
             else 'existing_business'
         end as organization_revenue_type
-    from {{ ref('base_invoices') }} as fi
+    from int_child_invoices as fi
         left join {{ ref('dim_contracts') }} as dc
             on fi.contract_id = dc.contract_id
         left join {{ ref('dim_organization') }} as dim_organization
             on fi.organization_id = dim_organization.organization_id
     where
-        fi.is_parent_invoice = false
-        and fi.issued_at >= '2023-01-01'
-        and fi.type not in ('CREDIT_NOTE', 'REFUND_STATEMENT')
+        fi.issued_at >= '2023-01-01'
         and date_trunc(month, fi.issued_at) < date_trunc(month, current_date())
 ),
 
@@ -104,7 +107,7 @@ paid_invoices as (/* on child invoice level, calculate if invoice has revenue sh
             when fi.month_diff < 0 then 'revenue_shift_paid_before_issue_date'
         end as revenue_shift_subtype
 
-    from base_invoices as fi
+    from child_invoices as fi
         left join {{ ref('fintech__margin_payin') }} as fm
             on
                 fi.parent_invoice_id = fm.invoice_id
@@ -158,7 +161,7 @@ union_issued_paid as (-- union by issued and paid dates
         concat('not_paid__', status) as revenue_shift_subtype,
         sum(amount_usd) as amount_usd,
         sum(projected_fx_payin_spread_usd) as fx_payin_spread_usd
-    from base_invoices
+    from child_invoices
     where
         status in ('processing', 'pending')
         and parent_invoice_id is null

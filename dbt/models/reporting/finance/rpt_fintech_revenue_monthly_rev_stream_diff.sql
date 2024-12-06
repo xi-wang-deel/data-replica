@@ -7,7 +7,13 @@
     tags = ['hourly']
 ) }}
 
-with base_parent_invoices as ( -- parent invoices paid pay-in
+with child_and_credit_notes_invoices as (
+    select * from {{ ref('int_child_invoices') }}
+    union all
+    select * from {{ ref('int_credit_notes') }}
+),
+
+base_parent_invoices as ( -- parent invoices paid pay-in
     select
         'payin' as type,
         invoice_id,
@@ -129,9 +135,7 @@ base_child_invoices as ( -- child invoices. Calculate what each child represents
         sum(payment_amount_usd) over (partition by parent_invoice_id) as total_payment_amount_usd,
         div0(payment_amount_usd, total_payment_amount_usd) as p_child_amount,
         currency != payment_currency as is_fx_invoices
-    from {{ ref('base_invoices') }}
-    where
-        is_parent_invoice = false
+    from child_and_credit_notes_invoices
 ),
 
 base_child_invoices_fx_perc as ( -- calculate for all parent invoices what is the % (in USD) of child invoices with FX
