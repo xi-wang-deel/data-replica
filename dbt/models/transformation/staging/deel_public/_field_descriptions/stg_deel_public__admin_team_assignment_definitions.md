@@ -29,6 +29,14 @@ Inferred category of the assignment. Uses a custom mapping on the assignment nam
 Options are; payroll, finance, mobility, hrx, legal, treasury, customer_support, fintech.
 {% enddocs %}
 
+{% docs stg_deel_public__admin_team_assignment_definitions__mandatory_countries %}
+Array of countries for which this role is mandatory. If empty then default is all countries
+{% enddocs %}
+
+{% docs stg_deel_public__admin_team_assignment_definitions__non_mandatory_countries %}
+Array of countries for which this role is available. If empty then default is all countries
+{% enddocs %}
+
 {% docs stg_deel_public__admin_team_assignment_definitions__created_at %}
 Timestamp when the assignment definition was created
 {% enddocs %}

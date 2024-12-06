@@ -14,11 +14,15 @@ with assignment_definitions as (
 countries_with_contracts as (
     select
         employment_country,
-        count(*) as active_contracts
+        count(*) as active_contracts,
+        count_if(contract_type_main = 'gp') as gp_active_contracts,
+        count_if(contract_type_main = 'eor') as eor_active_contracts,
+        count_if(contract_type_main = 'ic') as ic_active_contracts,
+        count_if(contract_type_main = 'peo') as peo_active_contracts
 
     from {{ ref('int_contracts') }}
 
-    where is_active_now = true
+    where is_active_now = true and employment_country is not null
 
     group by 1
 ),
@@ -32,11 +36,21 @@ country_requirements as (
         'country' as assignment_type,
         c.employment_country as country_code,
         a.assignment_id,
-        a.is_required_for_country_assignments as is_required
+        coalesce(array_contains(c.employment_country::variant, a.non_mandatory_countries), true) as is_available_in_country,
+        coalesce(array_contains(c.employment_country::variant, a.mandatory_countries), true) as is_required_in_country,
+        (
+            a.is_required_for_country_assignments and is_required_in_country
+        ) as is_required, -- checks whether the role is required for countries AND if its only required for specific countries. For specific countries, only return relevant countries, else return all.
+        c.gp_active_contracts,
+        c.eor_active_contracts,
+        c.ic_active_contracts,
+        c.peo_active_contracts
     from
         countries_with_contracts as c
 
         inner join assignment_definitions as a -- no join clause as we want to join each country with each role
+
+    where is_available_in_country = true or is_required_in_country = true -- filters for roles that are only available in certain countries eg PEO
 ),
 
 final as (
@@ -52,6 +66,10 @@ final as (
         r.assignment_type,
 
         -- Numerics
+        r.gp_active_contracts,
+        r.eor_active_contracts,
+        r.ic_active_contracts,
+        r.peo_active_contracts,
         -- Booleans
         r.is_required
         -- Dates

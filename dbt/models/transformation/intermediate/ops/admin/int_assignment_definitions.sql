@@ -35,7 +35,11 @@ final as (
         -- Dates
         -- Timestamps
         a.created_at,
-        a.updated_at
+        a.updated_at,
+
+        -- Semi structured
+        a.non_mandatory_countries,
+        a.mandatory_countries
 
     from
         assignment_definitions as a

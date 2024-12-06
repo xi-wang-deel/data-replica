@@ -1,4 +1,4 @@
--- dim_assignment_roles.sql
+-- dim_country_role_requirements.sql
 
 {{ config(
     materialized = 'table',
@@ -25,6 +25,10 @@ final as (
         r.assignment_type,
 
         -- Numerics
+        r.gp_active_contracts,
+        r.eor_active_contracts,
+        r.ic_active_contracts,
+        r.peo_active_contracts,
         -- Booleans
         r.is_required
         -- Dates
