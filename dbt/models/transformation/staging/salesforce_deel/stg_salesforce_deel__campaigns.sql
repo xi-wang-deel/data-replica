@@ -12,7 +12,7 @@ with final as (
         id as campaign_id,
         name as campaign_name,
         type as campaign_type,
-        lower(name) like '%download%' or lower(name) like '%guide%' as is_download_campaign,
+        type = 'Marketing Content' as is_download_campaign,
         type = 'Demo Signup / Trial' as is_demo_signup_campaign,
         type in ('Tradeshow', 'Hosted Event', 'Webinar') as is_event,
         created_date as campaign_created_at,
