@@ -45,11 +45,38 @@ logger = logging.getLogger("airflow.task")
 
 
 def on_dbt_success_callback(context):
+    logger.info("The dbt models were successfully executed, cleaning delete_dups_query variable.")
     context["task_instance"].xcom_push(key="dbt_executed_successfully", value=True)
+    Variable.set("delete_dups_query", "")
 
 
 def on_dbt_failure_callback(context):
+    logger.info("The dbt core model execution failed. Checking if there are duplicated records.")
+
     context["task_instance"].xcom_push(key="dbt_executed_successfully", value=False)
+
+    try:
+        delete_query = check_snapshot_duplicates()
+
+        if not delete_query:
+            raise AirflowException(
+                "No duplicates were found! dbt build Failed with another error!"
+                "check the log of dbt build task for details."
+            )
+
+        msg = ":large_blue_circle: Found duplicated snapshots.\n"
+        msg += "These are being deleetd and dbt will get built on the next run."
+
+        slack.send_message(msg, context)
+
+        Variable.set("delete_dups_query", delete_query)
+
+        dbt_log_path = os.environ["DBT_LOG_PATH"]
+        upload_dbt_log_to_s3(dbt_log_path)
+    except Exception as e:
+        slack.send_dbt_failure_alert(context)
+        Variable.set("delete_dups_query", "")
+        raise e
 
 
 def branch_execution(**context):
@@ -57,10 +84,15 @@ def branch_execution(**context):
         context['task_instance'].xcom_pull(task_ids='dbt_build', key='dbt_executed_successfully')
     )
 
+    delete_query = Variable.get("delete_dups_query", "")
+
     if dbt_executed_successfully:
-        return "clear_delete_query"
-    else:
-        return "get_dups"
+        return "contract_changes"
+
+    if not dbt_executed_successfully and delete_query != "":
+        return "delete_dups"
+
+    return "skip_all"
 
 
 @dag(
@@ -86,6 +118,10 @@ def dbt_deel_core_databases():
     @task(task_id="end_task", trigger_rule="none_failed")
     def end_task():
         logger.info("Finishing DAG execution.")
+
+    @task(task_id="skip_all")
+    def skip_all():
+        logger.info("DBT execution has failed and no duplicates were found, skipping all executions.")
 
     @task(task_id="download_manifest", provide_context=True)
     def download_manifest():
@@ -115,36 +151,6 @@ def dbt_deel_core_databases():
         trigger_rule="all_done"
     )
 
-    @task(
-        on_failure_callback=slack.send_dbt_failure_alert,
-        provide_context=True
-    )
-    def get_dups(**context):
-        logger.info("The dbt core model execution failed. Checking if there are duplicated records.")
-
-        delete_query = check_snapshot_duplicates()
-
-        if not delete_query:
-            raise AirflowException(
-                "No duplicates were found! dbt build Failed with another error!"
-                "check the log of dbt build task for details."
-            )
-
-        msg = ":large_blue_circle: Found duplicated snapshots.\n"
-        msg += "These are being deleetd and dbt will get built on the next run."
-
-        slack.send_message(msg, context)
-
-        Variable.set("delete_dups_query", delete_query)
-
-        dbt_log_path = os.environ["DBT_LOG_PATH"]
-        upload_dbt_log_to_s3(dbt_log_path)
-
-    @task
-    def clear_delete_query(**context):
-        logger.info("The dbt models were successfully executed, cleaning delete_dups_query variable.")
-        Variable.set("delete_dups_query", "")
-
     delete_dups = SnowflakeOperator(
         task_id="delete_dups",
         snowflake_conn_id="snowflake_dbt_conn",
@@ -161,15 +167,8 @@ def dbt_deel_core_databases():
         python_callable=insert_contract_data_changes
     )
 
-    get_duplicates_task = get_dups()
-    clear_delete_query_task = clear_delete_query()
-    finish_task = end_task()
-
     start_task() >> download_manifest() >> deel_trigger >> \
-        dbt_build >> branch_workflow >> [clear_delete_query_task, get_duplicates_task]
-
-    clear_delete_query_task >> contract_changes >> finish_task
-    get_duplicates_task >> delete_dups >> finish_task
+        dbt_build >> branch_workflow >> [delete_dups, contract_changes, skip_all()] >> end_task()
 
 
 dbt_deel_core_databases()
