@@ -123,6 +123,21 @@ view: dim_deel_engage_companies {
     description: "The timestamp when the company switched to using company users by company index"
   }
 
+  dimension_group: first_assignment_created {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_assignment_created_at ;;
+    description: "The timestamp when the company first created an assignment"
+  }
+
   dimension: is_paying {
     type: yesno
     sql: ${TABLE}.is_paying ;;

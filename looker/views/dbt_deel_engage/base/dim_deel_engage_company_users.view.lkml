@@ -37,7 +37,7 @@ view: dim_deel_engage_company_users {
 #{
 
   dimension: company_user_id {
-    type: number
+    type: string
     sql: ${TABLE}.company_user_id ;;
     description: "The unique key"
   }

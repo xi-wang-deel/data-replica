@@ -48,6 +48,19 @@ view: fact_deel_engage_assignments {
     description: "The unique key"
   }
 
+  dimension: organization_id {
+    type: number
+    sql: ${TABLE}.organization_id ;;
+    description: "The Deel organization id"
+  }
+
+  dimension: supplementary_assignment_id {
+    type: number
+    sql: ${TABLE}.assignment_id ;;
+    description: "ID is linked to career role card level id and review feedback cycle company user id. Filter on assignment type"
+  }
+
+
   dimension_group: created_at {
     type: time
     timeframes: [
@@ -79,7 +92,7 @@ view: fact_deel_engage_assignments {
   }
 
   dimension: company_user_id {
-    type: number
+    type: string
     sql: ${TABLE}.company_user_id ;;
     description: "The unique key"
   }
