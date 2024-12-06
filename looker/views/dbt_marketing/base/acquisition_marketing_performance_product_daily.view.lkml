@@ -23,7 +23,7 @@ view: acquisition_marketing_performance_product_daily {
 
   dimension_group: reporting {
     type: time
-    timeframes: [date, week, month, quarter, year]
+    timeframes: [date, day_of_month, week, month, quarter, year]
     convert_tz: no
     datatype: date
     sql: ${TABLE}."REPORTING_DATE" ;;
