@@ -207,10 +207,6 @@ view: cs_engagement {
     type: yesno
     sql: ${TABLE}.is_golden_organization ;;
     description: "Defines if organization is golden in the reporting date."
-    link: {
-      label: "Golden Deel Dashboard"
-      url: "/dashboards/2610?Industry=&Organization+ID={{ organization_id._value }}&Organization+Name=&CSM=&Organization+Country+Code=&Total+active+contracts=%3E0&Account+CSM+Segment=&Is+Organization+Churned+%28Yes+%2F+No%29=No&CS+Manager+Name=&Account+Owner=&CSM+Journey=CSM+Owned"
-    }
   }
 
   dimension: is_onboarding_complete {
