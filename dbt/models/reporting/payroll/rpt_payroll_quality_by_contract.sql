@@ -284,7 +284,7 @@ quality_join as (
         coalesce(date_trunc(day, pc.last_payroll_submitted_at) > pc.expected_payroll_submission_date, false)
             as was_payroll_submission_late,
         datediff(day, pc.expected_payroll_submission_date, pc.last_payroll_submitted_at) as payroll_submission_datediff,
-        coalesce(date_trunc(day, pc.last_payroll_published_at) <= pc.expected_payroll_publishing_date, false)
+        iff(pp.experience_type = 'EOR', true, coalesce(date_trunc(day, pc.last_payroll_published_at) <= pc.expected_payroll_publishing_date, false))
             as was_payroll_published_ontime,
         coalesce(pc.last_payroll_published_at is null and fs.entity_first_submitted_at < pc.cycle_start_date, false)
             as was_payroll_not_published,
