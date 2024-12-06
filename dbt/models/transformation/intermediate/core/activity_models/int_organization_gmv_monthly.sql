@@ -14,6 +14,13 @@ with date_base as ( -- import month values for date spine
     where date <= current_date()
 ),
 
+base_invoices as (
+    {{ dbt_utils.union_relations(
+        [ref('int_child_invoices'),
+        ref('int_payment_statements')]
+    ) }}
+),
+
 invoices as ( -- import invoices for gmv calcs
     select
         i.invoice_id,
@@ -24,9 +31,11 @@ invoices as ( -- import invoices for gmv calcs
         i.amount_usd,
         bu.primary_product_code,
         bu.business_unit
-    from {{ ref('base_invoices') }} as i
+    from base_invoices as i
+        left join {{ ref('int_invoice_attributes') }} as atts
+            on i.invoice_id = atts.invoice_id
         left join {{ ref('business_units') }} as bu
-            on i.primary_product_code = bu.primary_product_code
+            on atts.primary_product_code = bu.primary_product_code
     where
         (i.type not in ('REFUND_STATEMENT', 'CREDIT_NOTE') or i.type is null)
         and i.status in ('paid', 'processing', 'pending', 'open')
@@ -122,16 +131,15 @@ final as ( -- create unique key
         acods.primary_product_code,
 
         -- GMV Metrics by Issued At Month
-        iim.gmv_amount_usd_by_issue_date,
-        iim.gmv_paid_amount_usd_by_issue_date,
-        iim.gmv_processing_amount_usd_by_issue_date,
-        iim.gmv_pending_amount_usd_by_issue_date,
-        iim.gmv_open_amount_usd_by_issue_date,
-
+        iim.gmv_amount_usd_by_issue_date::numeric(38, 2) as gmv_amount_usd_by_issue_date,
+        iim.gmv_paid_amount_usd_by_issue_date::numeric(38, 2) as gmv_paid_amount_usd_by_issue_date,
+        iim.gmv_processing_amount_usd_by_issue_date::numeric(38, 2) as gmv_processing_amount_usd_by_issue_date,
+        iim.gmv_pending_amount_usd_by_issue_date::numeric(38, 2) as gmv_pending_amount_usd_by_issue_date,
+        iim.gmv_open_amount_usd_by_issue_date::numeric(38, 2) as gmv_open_amount_usd_by_issue_date,
         -- GMV Metrics by Paid At Month
-        pim.gmv_amount_usd_by_paid_date,
-        pim.gmv_paid_amount_usd_by_paid_date,
-        pim.gmv_processing_amount_usd_by_paid_date
+        pim.gmv_amount_usd_by_paid_date::numeric(38, 2) as gmv_amount_usd_by_paid_date,
+        pim.gmv_paid_amount_usd_by_paid_date::numeric(38, 2) as gmv_paid_amount_usd_by_paid_date,
+        pim.gmv_processing_amount_usd_by_paid_date::numeric(38, 2) as gmv_processing_amount_usd_by_paid_date
 
     from active_org_date_spine as acods
         left join issued_invoice_gmv_metrics as iim
