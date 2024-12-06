@@ -39,6 +39,10 @@ reviews as (
     select * from {{ ref('stg_deel_adjustments__reviews') }}
 ),
 
+ai_verify_adjustment_histories as (
+    select * from {{ ref('stg_deel_adjustments__ai_verify_adjustment_histories') }}
+),
+
 last_verification as (
     select
         b.adjustment_id,
@@ -105,7 +109,7 @@ final as (
         case when a.adjustment_status = 'DENIED' then reviews.reason end as decline_reason,
         reviews.status as review_status,
         reviews.reason as review_reason,
-
+        ai.result as ai_review_result,
         -- Numerics
         a.adjustment_amount,
         a.adjustment_amount / forex.fx_rate as adjustment_amount_usd,
@@ -118,7 +122,8 @@ final as (
         a.updated_at,
         a.adjustment_at,
         lv.last_verified_at,
-        reviews.created_at as reviewed_at
+        reviews.created_at as reviewed_at,
+        ai.reviewed_at as ai_reviewed_at
 
         -- Semi structured data
     from adjustments as a
@@ -140,6 +145,8 @@ final as (
             on
                 a.original_currency = forex.to_currency
                 and forex.conversion_date = a.created_at::date
+        left join ai_verify_adjustment_histories as ai
+            on a.adjustments_id = ai.adjustment_id
     -- filter out test profiles
     where t.test_profile_id is null
     qualify row_number() over (partition by a.adjustments_id order by reviews.created_at desc) = 1 -- choose latest reviewer when more than 1

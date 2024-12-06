@@ -18,3 +18,4 @@ sources:
       - name: attachments
       - name: on_demand_payroll
       - name: payroll_event_on_demand_payrolls
+      - name: ai_verify_adjustment_histories

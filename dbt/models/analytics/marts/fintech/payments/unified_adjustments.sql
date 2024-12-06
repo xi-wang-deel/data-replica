@@ -57,6 +57,7 @@ final as (
         a.decline_reason,
         a.review_status,
         a.review_reason,
+        a.ai_review_result,
         -- Numerics
         a.adjustment_amount,
         a.adjustment_amount_usd,
@@ -69,7 +70,8 @@ final as (
         a.updated_at,
         a.adjustment_at,
         a.last_verified_at,
-        a.reviewed_at
+        a.reviewed_at,
+        a.ai_reviewed_at
 
         -- Semi structured data
     from adjustments as a

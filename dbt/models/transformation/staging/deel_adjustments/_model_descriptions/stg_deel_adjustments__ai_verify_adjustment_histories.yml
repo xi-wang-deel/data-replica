@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: stg_deel_adjustments__ai_verify_adjustment_histories
+    config:
+      group: payments
+    description: |
+      
+      Table which stores the history of adjustments verified by AI Server
+
+    columns:
+      - name: attachment_id
+        description: |
+          {{ doc("stg_deel_adjustments__ai_verify_adjustment_histories__attachment_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: adjustment_id
+        description: |
+          {{ doc("stg_deel_adjustments__ai_verify_adjustment_histories__adjustment_id") }}
+
+      - name: result
+        description: |
+          {{ doc("stg_deel_adjustments__ai_verify_adjustment_histories__result") }}
+
+      - name: ai_server_response
+        description: |
+          {{ doc("stg_deel_adjustments__ai_verify_adjustment_histories__ai_server_response") }}
+
+      - name: category_regulation
+        description: |
+          {{ doc("stg_deel_adjustments__ai_verify_adjustment_histories__category_regulation") }}
+
+      - name: reviewed_at
+        description: |
+          {{ doc("stg_deel_adjustments__ai_verify_adjustment_histories__reviewed_at") }}

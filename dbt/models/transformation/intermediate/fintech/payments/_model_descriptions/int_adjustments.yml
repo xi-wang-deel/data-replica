@@ -175,3 +175,11 @@ models:
       - name: reviewed_at
         description: |
           {{ doc("stg_deel_adjustments__reviews__created_at") }}
+
+      - name: ai_review_result
+        description: |
+                {{ doc("stg_deel_adjustments__ai_verify_adjustment_histories__result") }}
+
+      - name: ai_reviewed_at
+        description: |
+                {{ doc("stg_deel_adjustments__ai_verify_adjustment_histories__reviewed_at") }}
