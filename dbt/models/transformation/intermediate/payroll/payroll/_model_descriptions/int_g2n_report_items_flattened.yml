@@ -179,3 +179,7 @@ models:
       - name: life_insurance
         description: |
           {{ doc("int_g2n_report_items_flattened___life_insurance") }}
+
+      - name: expenses_net
+        description: |
+          {{ doc("int_g2n_report_items_flattened___expenses_net") }}          

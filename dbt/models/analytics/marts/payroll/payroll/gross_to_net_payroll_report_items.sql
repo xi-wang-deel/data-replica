@@ -56,6 +56,7 @@ with final as (
         expenses,
         healthcare_benefit_in_kind,
         life_insurance,
+        expenses_net,
 
         -- Booleans
         -- Dates

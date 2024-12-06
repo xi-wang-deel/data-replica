@@ -38,7 +38,8 @@
         'Bonus - Other', 'Sign-on Bonus', 'Bonus Payment', 'Taxable allowance - other',
         'Allowance - Other', 'Other Taxes ER', 'ER - Social Security',
         'Health & Wellness Allowance', 'Remote Work Allowance', 'Life insurance benefit',
-        'Expenses', 'Healthcare Benefit in Kind', 'Life Insurance', 'Other Allowances'
+        'Expenses', 'Healthcare Benefit in Kind', 'Life Insurance', 'Other Allowances',
+        'Expenses (Net)'
     ]
 -%}
 
@@ -236,7 +237,8 @@ coalescing_transformed_fields as (
         life_insurance_benefit,
         expenses,
         healthcare_benefit_in_kind,
-        life_insurance
+        life_insurance,
+        expenses_net
 
     from all_transformed_fields
 ),
@@ -288,6 +290,7 @@ final as (
         coalesce(ctf.expenses, 0) as expenses,
         coalesce(ctf.healthcare_benefit_in_kind, 0) as healthcare_benefit_in_kind,
         coalesce(ctf.life_insurance, 0) as life_insurance,
+        coalesce(ctf.expenses_net, 0) as expenses_net,
 
         -- Booleans
 

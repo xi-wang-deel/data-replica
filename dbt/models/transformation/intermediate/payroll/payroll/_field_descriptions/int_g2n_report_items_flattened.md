@@ -178,3 +178,7 @@ Healthcare benefit in kind g2n component
 {% docs int_g2n_report_items_flattened___life_insurance %}
 Life insurance g2n component
 {% enddocs %}
+
+{% docs int_g2n_report_items_flattened___expenses_net %}
+Expense G2N component
+{% enddocs %}
