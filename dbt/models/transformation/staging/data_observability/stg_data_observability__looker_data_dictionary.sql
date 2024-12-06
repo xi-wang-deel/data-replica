@@ -11,6 +11,8 @@ with snowflake_source_sql_table as (--CTE to map views with sql_table references
         view_name,
         split_part(split_part(sql_table_name, '-- if prod -- ', 2), ' ;;', 1) as snowflake_source_table
     from {{ source('api', 'looker_views_sql_table_mapping') }}
+    -- raw.api.looker_views_sql_table_mapping table contains some duplicates so we need to filter them out
+    qualify row_number() over (partition by view_name order by inserted_at desc) = 1
 )
 
 select
