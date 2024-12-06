@@ -60,6 +60,7 @@ final as (
     where
         a.account_status = 'Active'
         and a.is_subledger_account = false
+        and (a.account_type not in ('Investments') or a.account_type is null)
     group by all
     having
         hours_since_last_tx > 120

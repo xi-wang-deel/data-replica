@@ -602,7 +602,7 @@
   schedule_interval: '0 8 * * 1'
   channel: C07TUHFJJP4
   message: |
-    :bell: +48h Last Transaction: Please review these financial accounts:
+    :bell: +5d Last Transaction: Please review these financial accounts:
 
   query_path: alert_queries/fintech/treasury_last_financial_transaction.sql
   slack_users_column: slack_user_id
