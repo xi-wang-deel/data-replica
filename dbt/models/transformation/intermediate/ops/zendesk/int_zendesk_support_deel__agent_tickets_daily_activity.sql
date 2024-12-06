@@ -24,6 +24,11 @@ tickets_base as (
 ),
 
 slas as (
+    select *
+    from {{ ref('int_zendesk_support_deel__slas') }}
+),
+
+sla_breaches as (
     select
         *,
         lead(sla_breached_at) over (partition by ticket_id, metric order by sla_breached_at) as next_instance_breached_at,
@@ -42,7 +47,7 @@ slas as (
                 then date(sla_end_at) - interval '1 day'
             else date(sla_end_at)
         end as sla_end_date
-    from {{ ref('int_zendesk_support_deel__slas') }}
+    from slas
     where is_sla_breached = true
 ),
 
@@ -124,7 +129,7 @@ tickets as ( -- gets some basic information about the ticket, including the star
             on tickets_base.ticket_id = end_date.ticket_id
 ),
 
-ticket_sla_count as ( -- aggregates SLA breach count on a ticket x assignee x day level
+ticket_sla_breach_count as ( -- aggregates SLA breach count on a ticket x assignee x day level
     select
         ticket_id,
         -- adding no_user_attributed means when there's no agent assigned means that we still capture these actions
@@ -151,7 +156,36 @@ ticket_sla_count as ( -- aggregates SLA breach count on a ticket x assignee x da
             and (is_metric_fulfilled = false or sla_breached_at::date < metric_fulfilled_at::date)
         ) as resolution_time_breach_unfulfilled_eod_count
     from
-        slas
+        sla_breaches
+    group by 1, 2, 3
+),
+
+ticket_sla_fulfillments as (
+    select
+        ticket_id,
+        -- adding no_user_attributed means when there's no agent assigned means that we still capture these actions
+        coalesce(nullif(metric_fulfilled_assignee_id, '-1'), 'no_user_attributed') as metric_fulfilled_assignee_id,
+        date_trunc('day', metric_fulfilled_at) as metric_fulfilled_date,
+        count_if(metric = 'first_reply_time') as first_reply_time_sla_fulfilled_count,
+        count_if(metric = 'next_reply_time') as next_reply_time_sla_fulfilled_count,
+        count_if(metric = 'requester_wait_time') as requester_wait_time_sla_fulfilled_count,
+        count_if(metric = 'resolution_time') as resolution_time_sla_fulfilled_count,
+        count_if(metric = 'first_reply_time' and sla_breach_assignee_id = metric_fulfilled_assignee_id)
+            as first_reply_time_sla_breached_fulfillment_count,
+        count_if(metric = 'next_reply_time' and sla_breach_assignee_id = metric_fulfilled_assignee_id)
+            as next_reply_time_sla_breached_fulfillment_count,
+        count_if(metric = 'requester_wait_time' and sla_breach_assignee_id = metric_fulfilled_assignee_id)
+            as requester_wait_time_sla_breached_fulfillment_count,
+        count_if(metric = 'resolution_time' and sla_breach_assignee_id = metric_fulfilled_assignee_id)
+            as resolution_time_sla_breached_fulfillment_count,
+        sum(case when metric = 'first_reply_time' then business_seconds_used_to_fulfill_sla else 0 end) as total_business_seconds_used_to_fulfill_frt,
+        sum(case when metric = 'next_reply_time' then business_seconds_used_to_fulfill_sla else 0 end) as total_business_seconds_used_to_fulfill_nrt,
+        sum(case when metric = 'requester_wait_time' then business_seconds_used_to_fulfill_sla else 0 end)
+            as total_business_seconds_used_to_fulfill_tpt,
+        sum(case when metric = 'resolution_time' then business_seconds_used_to_fulfill_sla else 0 end) as total_business_seconds_used_to_fulfill_trt
+
+    from slas
+    where has_sla_target = true
     group by 1, 2, 3
 ),
 
@@ -161,8 +195,7 @@ overdues_reflags as (
     This controls are:
     FRT breach and still unreplied after 24 hours
     NRT breach and still unreplied after 24 hours
-    No reply from agent in 3 days (72 hours)
-    Ticket is not solved by the end of 5 days since creation.
+    TPT breach and still not solved after 24 hours
 
     This overdues CTE handles the first 3 of these controls.
     */
@@ -202,7 +235,7 @@ overdues_reflags as (
 
     from date_spine
 
-        left join slas as overdues
+        left join sla_breaches as overdues
             on
                 date_spine.date between date(overdues.falcon_first_flagged_date) and date(overdues.sla_end_date)
                 and overdues.metric in ('first_reply_time', 'next_reply_time', 'requester_wait_time')
@@ -326,7 +359,14 @@ ticket_activity_joined as ( -- creates a ticket x user x date spine for the days
         sla_breach_assignee_id::string as user_id,
         sla_breached_date as date
     from
-        ticket_sla_count
+        ticket_sla_breach_count
+    union
+    select
+        ticket_id,
+        metric_fulfilled_assignee_id::string as user_id,
+        metric_fulfilled_date as date
+    from
+        ticket_sla_fulfillments
     union
     select
         ticket_id,
@@ -390,24 +430,56 @@ final as (
         datediff('days', t.created_date, date_spine.date) as days_since_created, -- to be migrated to int_tickets_daily
         iff(date_spine.date >= t.first_escalated_date, datediff('days', t.first_escalated_date, date_spine.date), null) as days_since_first_escalated, -- to be migrated to int_tickets_daily
         coalesce(r.times_reopened, 0) as ticket_times_reopened,
-        coalesce(sla.first_reply_breach_count, 0) as first_reply_breach_count_by_agent,
-        coalesce(sla.next_reply_breach_count, 0) as next_reply_breach_count_by_agent,
-        coalesce(sla.requester_wait_time_breach_count, 0) as requester_wait_time_breach_count_by_agent,
-        coalesce(sla.resolution_time_breach_count, 0) as resolution_time_breach_count_by_agent,
-        coalesce(sla.first_reply_breach_unfulfilled_eod_count, 0) as first_reply_breach_unfulfilled_eod_count_by_agent,
-        coalesce(sla.next_reply_breach_unfulfilled_eod_count, 0) as next_reply_breach_unfulfilled_eod_count_by_agent,
-        coalesce(sla.requester_wait_time_breach_unfulfilled_eod_count, 0) as requester_wait_time_breach_unfulfilled_eod_count_by_agent,
-        coalesce(sla.resolution_time_breach_unfulfilled_eod_count, 0) as resolution_time_breach_unfulfilled_eod_count_by_agent,
+
+        -- a.Metric timings
+        iff(sla_fulfillments.first_reply_time_sla_fulfilled_count = 0, null, sla_fulfillments.total_business_seconds_used_to_fulfill_frt)
+            as total_business_seconds_used_to_fulfill_frt,
+        iff(sla_fulfillments.next_reply_time_sla_fulfilled_count = 0, null, sla_fulfillments.total_business_seconds_used_to_fulfill_nrt)
+            as total_business_seconds_used_to_fulfill_nrt,
+        iff(sla_fulfillments.requester_wait_time_sla_fulfilled_count = 0, null, sla_fulfillments.total_business_seconds_used_to_fulfill_tpt)
+            as total_business_seconds_used_to_fulfill_tpt,
+        iff(sla_fulfillments.resolution_time_sla_fulfilled_count = 0, null, sla_fulfillments.total_business_seconds_used_to_fulfill_trt)
+            as total_business_seconds_used_to_fulfill_trt,
+
+        -- b. SLA breaches and fulfillments
+        coalesce(sla_fulfillments.first_reply_time_sla_fulfilled_count, 0) as first_reply_time_sla_fulfilled_count_by_agent,
+        coalesce(sla_fulfillments.next_reply_time_sla_fulfilled_count, 0) as next_reply_time_sla_fulfilled_count_by_agent,
+        coalesce(sla_fulfillments.requester_wait_time_sla_fulfilled_count, 0) as requester_wait_time_sla_fulfilled_count_by_agent,
+        coalesce(sla_fulfillments.resolution_time_sla_fulfilled_count, 0) as resolution_time_sla_fulfilled_count_by_agent,
+
+        coalesce(sla_breaches.first_reply_breach_count, 0) as first_reply_breach_count_by_agent,
+        coalesce(sla_breaches.next_reply_breach_count, 0) as next_reply_breach_count_by_agent,
+        coalesce(sla_breaches.requester_wait_time_breach_count, 0) as requester_wait_time_breach_count_by_agent,
+        coalesce(sla_breaches.resolution_time_breach_count, 0) as resolution_time_breach_count_by_agent,
+
+        coalesce(sla_fulfillments.first_reply_time_sla_breached_fulfillment_count, 0) as first_reply_time_sla_breached_fulfillment_count_by_agent,
+        coalesce(sla_fulfillments.next_reply_time_sla_breached_fulfillment_count, 0) as next_reply_time_sla_breached_fulfillment_count_by_agent,
+        coalesce(sla_fulfillments.requester_wait_time_sla_breached_fulfillment_count, 0)
+            as requester_wait_time_sla_breached_fulfillment_count_by_agent,
+        coalesce(sla_fulfillments.resolution_time_sla_breached_fulfillment_count, 0) as resolution_time_sla_breached_fulfillment_count_by_agent,
+
+        coalesce(sla_breaches.first_reply_breach_unfulfilled_eod_count, 0) as first_reply_breach_unfulfilled_eod_count_by_agent,
+        coalesce(sla_breaches.next_reply_breach_unfulfilled_eod_count, 0) as next_reply_breach_unfulfilled_eod_count_by_agent,
+        coalesce(sla_breaches.requester_wait_time_breach_unfulfilled_eod_count, 0) as requester_wait_time_breach_unfulfilled_eod_count_by_agent,
+        coalesce(sla_breaches.resolution_time_breach_unfulfilled_eod_count, 0) as resolution_time_breach_unfulfilled_eod_count_by_agent,
+
+        -- c.changes on ticket
         coalesce(solved.times_solved_by_agent, 0) as times_solved_by_agent,
         coalesce(assigned.times_assigned_to_agent, 0) as times_assigned_to_agent,
         coalesce(assigned.times_handled_by_agent, 0) as times_handled_by_agent,
+
+        -- d. Comment count
         coalesce(comments.count_public_comments, 0) as public_comment_count_by_agent,
         coalesce(comments.count_internal_comments, 0) as internal_comment_count_by_agent,
+
+        -- e. CSAT and QA
         iff(
             t.csat_inserted_date = date_spine.date and t.csat_user_id = ta.user_id,
             t.agent_csat_score, null
         ) as ticket_csat_score_for_agent,
         qa.qa_score as agent_qa_score,
+
+        -- Falcon flags
         max(overdues.days_since_frt_first_breached) as days_since_frt_first_breached_and_still_unreplied, -- max has be taken here as NRT and FRT can breach on the same day so this avoids duplicate rows
         max(overdues.days_since_nrt_first_breached) as days_since_nrt_first_breached_and_still_unreplied, -- max has be taken here as NRT and FRT can breach on the same day so this avoids duplicate rows
         case
@@ -453,11 +525,17 @@ final as (
                 t.ticket_id = ta.ticket_id
                 and date_spine.date = ta.date
         -- joins SLA breach count for each ticket x user on the day that it happened
-        left join ticket_sla_count as sla
+        left join ticket_sla_breach_count as sla_breaches
             on
-                t.ticket_id = sla.ticket_id
-                and date_spine.date = sla.sla_breached_date
-                and ta.user_id = sla.sla_breach_assignee_id
+                t.ticket_id = sla_breaches.ticket_id
+                and date_spine.date = sla_breaches.sla_breached_date
+                and ta.user_id = sla_breaches.sla_breach_assignee_id
+        -- joins SLA fulfilled count for each ticket x user on the day that it happened
+        left join ticket_sla_fulfillments as sla_fulfillments
+            on
+                t.ticket_id = sla_fulfillments.ticket_id
+                and date_spine.date = sla_fulfillments.metric_fulfilled_date
+                and ta.user_id = sla_fulfillments.metric_fulfilled_assignee_id
         -- joins solved tickets count for each ticket x user on the day that it happened
         left join solved_tickets as solved
             on

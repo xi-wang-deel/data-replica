@@ -155,12 +155,14 @@ final as (
         slas.unique_key,
         slas.ticket_id,
         slas.instance_id,
-        breach_assignee.event_starting_value_raw::string as sla_breach_assignee_id,
+        max_by(breach_assignee.event_starting_value_raw::string, breach_assignee.event_started_at) as sla_breach_assignee_id,
+        max_by(fulfill_assignee.event_starting_value_raw::string, fulfill_assignee.event_started_at) as metric_fulfilled_assignee_id,
 
         -- Strings
         slas.metric,
         slas.sla_name,
-        breach_assignee.event_starting_value_name as sla_breach_assignee_name,
+        max_by(breach_assignee.event_starting_value_name, breach_assignee.event_started_at) as sla_breach_assignee_name,
+        max_by(fulfill_assignee.event_starting_value_name, fulfill_assignee.event_started_at) as metric_fulfilled_assignee_name,
         slas.metric_source,
         case
             when slas.is_sla_policy_applied
@@ -196,8 +198,6 @@ final as (
                 then true
             else false
         end as is_core_sla_metric,
-        coalesce(boolor_agg(slas.sla_name in {{ core_sla_names }}) over (partition by slas.ticket_id), false) as is_core_sla_policy_applied_to_ticket,
-        coalesce(boolor_agg(slas.sla_target_in_minutes is not null) over (partition by slas.ticket_id), false) as is_sla_policy_applied_to_ticket,
 
         -- Dates
 
@@ -220,10 +220,14 @@ final as (
                 and slas.ticket_id = breach_assignee.ticket_id
                 and slas.sla_breached_at >= breach_assignee.event_started_at
 
-    -- qualify clause to get the latest assignee just before the sla breach time
-    -- without this clause, we'd have multiple rows where the assignee changes between breaches
-    qualify
-        row_number() over (partition by slas.unique_key order by breach_assignee.event_started_at desc) = 1
+        -- join to get the assigned user at the time that the metric was fulfilled
+        left join events_history as fulfill_assignee
+            on
+                fulfill_assignee.event_category = 'assign'
+                and slas.ticket_id = fulfill_assignee.ticket_id
+                and metric_fulfilled_at >= fulfill_assignee.event_started_at
+
+        group by all
 )
 
 select *

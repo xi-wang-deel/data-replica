@@ -97,9 +97,6 @@ ticket_metrics as (
     select
         ticket_id,
 
-        is_core_sla_policy_applied_to_ticket,
-        is_sla_policy_applied_to_ticket,
-
         -- metric timers
         -- for metrics where there is only one instances per ticket, get the business and calendar minutes for each metric
         {% for metric in single_instance_ticket_metrics %}
@@ -122,7 +119,7 @@ ticket_metrics as (
 
     from
         slas
-    group by 1, 2, 3
+    group by 1
 ),
 
 final as (
@@ -175,8 +172,7 @@ final as (
         sla.periodic_update_time_sla_target_in_minutes,
 
         -- Booleans
-        metric.is_core_sla_policy_applied_to_ticket,
-        metric.is_sla_policy_applied_to_ticket,
+        sla.ticket_id is not null as is_sla_policy_applied_to_ticket,
 
         metric.has_first_reply_time_sla_target,
         metric.has_next_reply_time_sla_target,

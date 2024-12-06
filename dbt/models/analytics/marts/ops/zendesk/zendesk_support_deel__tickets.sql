@@ -92,7 +92,8 @@ comments_aggregated as (
         max(case when role = 'agent' then created end) as last_agent_comment_created_at,
         max(case when role = 'end-user' then created end) as last_requester_comment_created_at,
         listagg(iff(role = 'agent', body, null), ' | ') within group (order by created) as agent_comments_list,
-        listagg(iff(role = 'end-user', body, null), ' | ') within group (order by created) as requester_comments_list
+        listagg(iff(role = 'end-user', body, null), ' | ') within group (order by created) as requester_comments_list,
+        listagg(body, ' | ') within group (order by created) as all_comments_list
     from base_conversation
     group by 1
 ),
@@ -462,6 +463,8 @@ select
     coalesce(internal_help.internal_help_assistance_requests, 0) as internal_help_assistance_requests_on_this_ticket,
     coalesce(internal_help.internal_help_transfer_approvals, 0) as internal_help_transfer_approvals_on_this_ticket,
     coalesce(internal_help.internal_help_escalations, 0) as internal_help_escalations_on_this_ticket,
+    t.seconds_spent_on_last_ticket_update,
+    t.total_seconds_spent_on_ticket,
 
     -- Booleans
     t.brand_is_active,
@@ -658,7 +661,8 @@ select
 
     -- Semi-structured data
     comments_aggregated.agent_comments_list,
-    comments_aggregated.requester_comments_list
+    comments_aggregated.requester_comments_list,
+    comments_aggregated.all_comments_list
 
 
 

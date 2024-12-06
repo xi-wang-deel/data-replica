@@ -128,6 +128,54 @@ models:
         description: |
           {{ doc("int_core_ops_agent_daily_activity__zd_resolution_time_breaches") }}
 
+      - name: zd_first_reply_time_fulfillments
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_first_reply_time_fulfillments") }}
+
+      - name: zd_next_reply_time_fulfillments
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_next_reply_time_fulfillments") }}
+
+      - name: zd_requester_wait_time_fulfillments
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_requester_wait_time_fulfillments") }}
+
+      - name: zd_resolution_time_fulfillments
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_resolution_time_fulfillments") }}
+
+      - name: zd_first_reply_time_breached_fulfillments
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_first_reply_time_breached_fulfillments") }}
+
+      - name: zd_next_reply_time_breached_fulfillments
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_next_reply_time_breached_fulfillments") }}
+
+      - name: zd_requester_wait_time_breached_fulfillments
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_requester_wait_time_breached_fulfillments") }}
+
+      - name: zd_resolution_time_breached_fulfillments
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_resolution_time_breached_fulfillments") }}
+
+      - name: zd_total_business_seconds_used_to_fulfill_frt
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_total_business_seconds_used_to_fulfill_frt") }}
+
+      - name: zd_total_business_seconds_used_to_fulfill_nrt
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_total_business_seconds_used_to_fulfill_nrt") }}
+
+      - name: zd_total_business_seconds_used_to_fulfill_tpt
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_total_business_seconds_used_to_fulfill_tpt") }}
+
+      - name: zd_total_business_seconds_used_to_fulfill_trt
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_total_business_seconds_used_to_fulfill_trt") }}
+
       - name: zd_tickets_with_frt_still_unreplied_at_least_24_hours_after_breach
         description: |
           {{ doc("int_core_ops_agent_daily_activity__zd_tickets_with_frt_still_unreplied_at_least_24_hours_after_breach") }}
@@ -171,3 +219,11 @@ models:
       - name: is_agent_active
         description: |
           {{ doc("int_core_ops_agent_daily_activity__is_agent_active") }}
+
+      - name: zd_public_comments
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_public_comments") }}
+
+      - name: zd_internal_comments
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_internal_comments") }}

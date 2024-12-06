@@ -34,3 +34,11 @@ models:
       - name: follow_up_from_ticket_id
         description: |
           {{ doc("zendesk_support_deel_tickets__follow_up_from_ticket_id") }}
+
+      - name: seconds_spent_on_last_ticket_update
+        description: |
+          {{ doc("zendesk_support_deel_tickets__seconds_spent_on_last_ticket_update") }}
+
+      - name: total_seconds_spent_on_ticket
+        description: |
+          {{ doc("zendesk_support_deel_tickets__total_seconds_spent_on_ticket") }}

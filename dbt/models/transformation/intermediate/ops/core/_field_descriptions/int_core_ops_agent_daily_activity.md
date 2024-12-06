@@ -116,6 +116,54 @@ Number of times the agent breached the TPT SLA on this day
 Number of times the agent breached the TRT SLA on this day
 {% enddocs %}
 
+{% docs int_core_ops_agent_daily_activity__zd_first_reply_time_fulfillments %}
+Number of times the agent fulfilled the FRT SLA on this day, regardless of whether the SLA was met or not
+{% enddocs %}
+
+{% docs int_core_ops_agent_daily_activity__zd_next_reply_time_fulfillments %}
+Number of times the agent fulfilled the NRT SLA on this day, regardless of whether the SLA was met or not
+{% enddocs %}
+
+{% docs int_core_ops_agent_daily_activity__zd_requester_wait_time_fulfillments %}
+Number of times the agent fulfilled the TPT SLA on this day, regardless of whether the SLA was met or not
+{% enddocs %}
+
+{% docs int_core_ops_agent_daily_activity__zd_resolution_time_fulfillments %}
+Number of times the agent fulfilled the TRT SLA on this day, regardless of whether the SLA was met or not
+{% enddocs %}
+
+{% docs int_core_ops_agent_daily_activity__zd_first_reply_time_breached_fulfillments %}
+Number of times the agent fulfilled the FRT SLA outside the SLA on this day (and the same agent breached the SLA)
+{% enddocs %}
+
+{% docs int_core_ops_agent_daily_activity__zd_next_reply_time_breached_fulfillments %}
+Number of times the agent fulfilled the NRT SLA outside the SLA on this day (and the same agent breached the SLA)
+{% enddocs %}
+
+{% docs int_core_ops_agent_daily_activity__zd_requester_wait_time_breached_fulfillments %}
+Number of times the agent fulfilled the TPT SLA outside the SLA on this day (and the same agent breached the SLA)
+{% enddocs %}
+
+{% docs int_core_ops_agent_daily_activity__zd_resolution_time_breached_fulfillments %}
+Number of times the agent fulfilled the TRT SLA outside the SLA on this day (and the same agent breached the SLA)
+{% enddocs %}
+
+{% docs int_core_ops_agent_daily_activity__zd_total_business_seconds_used_to_fulfill_frt %}
+Total number of business seconds taken for all FRT SLAs fulfilled by this agent across all tickets on this day.
+{% enddocs %}
+
+{% docs int_core_ops_agent_daily_activity__zd_total_business_seconds_used_to_fulfill_nrt %}
+Total number of business seconds taken for all NRT SLAs fulfilled by this agent across all tickets on this day.
+{% enddocs %}
+
+{% docs int_core_ops_agent_daily_activity__zd_total_business_seconds_used_to_fulfill_tpt %}
+Total number of business seconds taken for all TPT SLAs fulfilled by this agent across all tickets on this day.
+{% enddocs %}
+
+{% docs int_core_ops_agent_daily_activity__zd_total_business_seconds_used_to_fulfill_trt %}
+Total number of business seconds taken for all TRT SLAs fulfilled by this agent across all tickets on this day.
+{% enddocs %}
+
 {% docs int_core_ops_agent_daily_activity__zd_tickets_with_frt_still_unreplied_at_least_24_hours_after_breach %}
 Number of tickets the agent has had an FRT REFLAG on this day. 
 This means that the ticket breached FRT at least 24 hours ago and is still unreplied. Every day that the ticket remains unreplied will count as a flag towards the agent. 
@@ -179,4 +227,12 @@ The associated agent is the person who was assigned to the ticket at the time th
 {% docs int_core_ops_agent_daily_activity__is_agent_active %}
 Boolean to indicate if the agent is active on this day. 
 This is true if the 'contract end date' of the agent is after this day.
+{% enddocs %}
+
+{% docs int_core_ops_agent_daily_activity__zd_public_comments %}
+Number of public comments left by the agent across all tickets on this day
+{% enddocs %}
+
+{% docs int_core_ops_agent_daily_activity__zd_internal_comments %}
+Number of internal comments left by the agent across all tickets on this day
 {% enddocs %}

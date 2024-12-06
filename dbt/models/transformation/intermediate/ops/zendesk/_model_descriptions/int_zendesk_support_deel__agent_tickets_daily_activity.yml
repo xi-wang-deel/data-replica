@@ -180,3 +180,52 @@ models:
       - name: business_days_since_tpt_first_breached_and_still_unsolved
         description: |
           {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__business_days_since_tpt_first_breached_and_still_unsolved") }}
+
+      - name: first_reply_time_sla_fulfilled_count_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__first_reply_time_sla_fulfilled_count_by_agent") }}
+
+      - name: next_reply_time_sla_fulfilled_count_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__next_reply_time_sla_fulfilled_count_by_agent") }}
+
+      - name: requester_wait_time_sla_fulfilled_count_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__requester_wait_time_sla_fulfilled_count_by_agent") }}
+
+      - name: resolution_time_sla_fulfilled_count_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__resolution_time_sla_fulfilled_count_by_agent") }}
+
+      - name: first_reply_time_sla_breached_fulfilled_count_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__first_reply_time_sla_breached_fulfilled_count_by_agent") }}
+
+      - name: next_reply_time_sla_breached_fulfilled_count_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__next_reply_time_sla_breached_fulfilled_count_by_agent") }}
+
+      - name: requester_wait_time_sla_breached_fulfilled_count_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__requester_wait_time_sla_breached_fulfilled_count_by_agent") }}
+
+      - name: resolution_time_sla_breached_fulfilled_count_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__resolution_time_sla_breached_fulfilled_count_by_agent") }}
+
+      - name: total_business_seconds_used_to_fulfill_frt
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__total_business_seconds_used_to_fulfill_frt") }}
+
+      - name: total_business_seconds_used_to_fulfill_nrt
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__total_business_seconds_used_to_fulfill_nrt") }}
+
+      - name: total_business_seconds_used_to_fulfill_tpt
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__total_business_seconds_used_to_fulfill_tpt") }}
+
+      - name: total_business_seconds_used_to_fulfill_trt
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__total_business_seconds_used_to_fulfill_trt") }}
+

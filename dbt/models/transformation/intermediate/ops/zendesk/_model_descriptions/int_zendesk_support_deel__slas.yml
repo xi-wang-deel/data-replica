@@ -32,6 +32,10 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__slas__sla_breach_assignee_id") }}
 
+      - name: metric_fulfilled_assignee_id
+        description: |
+          {{ doc("int_zendesk_support_deel__slas__metric_fulfilled_assignee_id") }}
+
       - name: business_minutes_used_to_fulfill_sla
         description: |
           {{ doc("int_zendesk_support_deel__embedded_slas__business_minutes_used_to_fulfill_sla") }}
@@ -87,6 +91,10 @@ models:
       - name: sla_breach_assignee_name
         description: |
           {{ doc("int_zendesk_support_deel__slas__sla_breach_assignee_name") }}
+
+      - name: metric_fulfilled_assignee_name
+        description: |
+          {{ doc("int_zendesk_support_deel__slas__metric_fulfilled_assignee_name") }}
 
       - name: metric_duration_minutes
         description: |

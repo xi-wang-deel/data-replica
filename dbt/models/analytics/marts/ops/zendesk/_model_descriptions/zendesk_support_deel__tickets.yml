@@ -294,6 +294,10 @@ models:
       description: |
         {{ doc("zendesk_support_deel__tickets__requester_comments_list") }}
 
+    - name: all_comments_list
+      description: |
+        {{ doc("zendesk_support_deel__tickets__all_comments_list") }}
+
     - name: enduser_abandoned_after_5m_frt
       description: |
         {{ doc("zendesk_support_deel__tickets__enduser_abandoned_after_5m_frt") }}
@@ -1581,3 +1585,11 @@ models:
     - name: was_resolution_time_sla_breached
       description: |
         {{ doc("zendesk_support_deel__tickets__was_resolution_time_sla_breached") }}
+
+    - name: seconds_spent_on_last_ticket_update
+      description: |
+        {{ doc("zendesk_support_deel_tickets__seconds_spent_on_last_ticket_update") }}
+
+    - name: total_seconds_spent_on_ticket
+      description: |
+        {{ doc("zendesk_support_deel_tickets__total_seconds_spent_on_ticket") }}

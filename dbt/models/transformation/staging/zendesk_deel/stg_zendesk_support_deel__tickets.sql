@@ -156,6 +156,8 @@ with final as (
 
         -- Numerics
         tic.custom_ai_sentiment_comment_count as ai_sentiment_comment_count,
+        tic.custom_time_spent_last_update_sec_ as seconds_spent_on_last_ticket_update,
+        tic.custom_total_time_spent_sec_ as total_seconds_spent_on_ticket,
 
         -- Booleans
         tic.allow_channelback as is_allow_channelback,

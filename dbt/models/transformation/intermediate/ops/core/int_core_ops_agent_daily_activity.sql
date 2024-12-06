@@ -29,6 +29,7 @@ deel_employees as (
         job_title,
         department,
         team,
+        manager_deel_work_email,
         coalesce(end_date, current_date) as contract_end_date
     from {{ ref('int_deel_employees') }}
 ),
@@ -73,10 +74,24 @@ daily_agent_zendesk_events as (
         sum(next_reply_breach_count_by_agent) as next_reply_time_breaches,
         sum(requester_wait_time_breach_count_by_agent) as requester_wait_time_breaches,
         sum(resolution_time_breach_count_by_agent) as resolution_time_breaches,
+        sum(first_reply_time_sla_breached_fulfillment_count_by_agent) as first_reply_time_breached_fulfillments,
+        sum(next_reply_time_sla_breached_fulfillment_count_by_agent) as next_reply_time_breached_fulfillments,
+        sum(requester_wait_time_sla_breached_fulfillment_count_by_agent) as requester_wait_time_breached_fulfillments,
+        sum(resolution_time_sla_breached_fulfillment_count_by_agent) as resolution_time_breached_fulfillments,
+        sum(first_reply_time_sla_fulfilled_count_by_agent) as first_reply_time_fulfillments,
+        sum(next_reply_time_sla_fulfilled_count_by_agent) as next_reply_time_fulfillments,
+        sum(requester_wait_time_sla_fulfilled_count_by_agent) as requester_wait_time_fulfillments,
+        sum(resolution_time_sla_fulfilled_count_by_agent) as resolution_time_fulfillments,
         count(distinct case when first_reply_breach_count_by_agent > 0 then ticket_id end) as tickets_with_frt_breach,
         count(distinct case when next_reply_breach_count_by_agent > 0 then ticket_id end) as tickets_with_nrt_breach,
         count(distinct case when requester_wait_time_breach_count_by_agent > 0 then ticket_id end) as tickets_with_tpt_breach,
-        count(distinct case when resolution_time_breach_count_by_agent > 0 then ticket_id end) as tickets_with_trt_breach
+        count(distinct case when resolution_time_breach_count_by_agent > 0 then ticket_id end) as tickets_with_trt_breach,
+        sum(total_business_seconds_used_to_fulfill_frt) as total_business_seconds_used_to_fulfill_frt,
+        sum(total_business_seconds_used_to_fulfill_nrt) as total_business_seconds_used_to_fulfill_nrt,
+        sum(total_business_seconds_used_to_fulfill_tpt) as total_business_seconds_used_to_fulfill_tpt,
+        sum(total_business_seconds_used_to_fulfill_trt) as total_business_seconds_used_to_fulfill_trt,
+        sum(public_comment_count_by_agent) as public_comments,
+        sum(internal_comment_count_by_agent) as internal_comments
 
     from zendesk_agent_tickets_daily
     where agent_user_id != 'no_user_attributed'
@@ -127,6 +142,7 @@ user_activity_ranges as ( -- join min and max activity dates from ZD and Jira fo
         deel_employees.job_title,
         deel_employees.department,
         deel_employees.team,
+        deel_employees.manager_deel_work_email,
         deel_employees.contract_end_date,
         min(daily_agent_zendesk_events.date)::date as start_date,
         max(daily_agent_zendesk_events.date)::date as end_date
@@ -147,6 +163,7 @@ user_activity_ranges as ( -- join min and max activity dates from ZD and Jira fo
         deel_employees.job_title,
         deel_employees.department,
         deel_employees.team,
+        deel_employees.manager_deel_work_email,
         deel_employees.contract_end_date,
         min(daily_agent_jira_events.date)::date as start_date,
         max(daily_agent_jira_events.date)::date as end_date
@@ -167,6 +184,7 @@ user_activity_ranges as ( -- join min and max activity dates from ZD and Jira fo
         deel_employees.job_title,
         deel_employees.department,
         deel_employees.team,
+        deel_employees.manager_deel_work_email,
         deel_employees.contract_end_date,
         min(daily_assigned_zendesk_events.date)::date as start_date,
         max(daily_assigned_zendesk_events.date)::date as end_date
@@ -187,6 +205,7 @@ combined_user_ranges as ( -- gets the ultimate max and min activity dates per us
         job_title,
         department,
         team,
+        manager_deel_work_email,
         contract_end_date,
         min(start_date)::date as start_date,
         min(end_date)::date as end_date
@@ -207,6 +226,7 @@ final as (
         u.name as agent_name,
         u.department as agent_department, -- these columns could be removed from this model and referenced instead by a joined "Deel employees" model
         u.team as agent_team,
+        u.manager_deel_work_email,
         u.job_title as agent_job_title,
 
         -- Numerics
@@ -224,10 +244,22 @@ final as (
         z.avg_csat_score as zd_avg_csat_score,
         z.qa_score_total as zd_qa_score_total,
         z.avg_qa_score as zd_avg_qa_score,
+        z.total_business_seconds_used_to_fulfill_frt as zd_total_business_seconds_used_to_fulfill_frt,
+        z.total_business_seconds_used_to_fulfill_nrt as zd_total_business_seconds_used_to_fulfill_nrt,
+        z.total_business_seconds_used_to_fulfill_tpt as zd_total_business_seconds_used_to_fulfill_tpt,
+        z.total_business_seconds_used_to_fulfill_trt as zd_total_business_seconds_used_to_fulfill_trt,
         coalesce(z.first_reply_time_breaches, 0) as zd_first_reply_time_breaches,
         coalesce(z.next_reply_time_breaches, 0) as zd_next_reply_time_breaches,
         coalesce(z.requester_wait_time_breaches, 0) as zd_requester_wait_time_breaches,
         coalesce(z.resolution_time_breaches, 0) as zd_resolution_time_breaches,
+        coalesce(z.first_reply_time_breached_fulfillments, 0) as zd_first_reply_time_breached_fulfillments,
+        coalesce(z.next_reply_time_breached_fulfillments, 0) as zd_next_reply_time_breached_fulfillments,
+        coalesce(z.requester_wait_time_breached_fulfillments, 0) as zd_requester_wait_time_breached_fulfillments,
+        coalesce(z.resolution_time_breached_fulfillments, 0) as zd_resolution_time_breached_fulfillments,
+        coalesce(z.first_reply_time_fulfillments, 0) as zd_first_reply_time_fulfillments,
+        coalesce(z.next_reply_time_fulfillments, 0) as zd_next_reply_time_fulfillments,
+        coalesce(z.requester_wait_time_fulfillments, 0) as zd_requester_wait_time_fulfillments,
+        coalesce(z.resolution_time_fulfillments, 0) as zd_resolution_time_fulfillments,
         coalesce(z.tickets_with_frt_breach, 0) as zd_tickets_with_frt_breach,
         coalesce(z.tickets_with_nrt_breach, 0) as zd_tickets_with_nrt_breach,
         coalesce(z.tickets_with_tpt_breach, 0) as zd_tickets_with_tpt_breach,
@@ -244,6 +276,8 @@ final as (
             as zd_tickets_with_nrt_still_unreplied,
         zd_tickets_with_tpt_breach + zd_tickets_with_tpt_still_unsolved_at_least_24_hours_after_breach
             as zd_tickets_with_tpt_still_unsolved,
+        z.public_comments as zd_public_comments,
+        z.internal_comments as zd_internal_comments,
 
         coalesce(j.issues_touched, 0) as jira_issues_touched,
         coalesce(j.issues_assigned, 0) as jira_issues_assigned,

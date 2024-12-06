@@ -1,5 +1,4 @@
-
-# stg_zendesk_support_deel__tickets.sql
+# stg_zendesk_support_deel__tickets
 
 {% docs zendesk_support_deel_tickets__ticket_id %} 
 Primary key. Automatically assigned when the ticket is created
@@ -521,4 +520,12 @@ Custom field to show what action is needed from payroll
 1.clear_action_or_processing
 2.doesn’t_require_action_or_information
 3.knowledge_or_information
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__seconds_spent_on_last_ticket_update %} 
+Number of seconds spent during the last ticket update session
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__total_seconds_spent_on_ticket %} 
+Total number of seconds spent on this ticket
 {% enddocs %}

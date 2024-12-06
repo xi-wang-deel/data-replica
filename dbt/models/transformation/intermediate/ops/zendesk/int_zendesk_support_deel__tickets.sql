@@ -414,6 +414,8 @@ final as (
         t.g2n_why_do_we_still_need_to_escalate,
         t.g2n_what_was_the_reason_provided,
         t.g2n_have_you_been_overpaid_or_underpaid,
+        t.seconds_spent_on_last_ticket_update,
+        t.total_seconds_spent_on_ticket,
         proactive_call_assignee.first_proactive_call_assignee_name,
 
         active_features.deel_advance_decision,

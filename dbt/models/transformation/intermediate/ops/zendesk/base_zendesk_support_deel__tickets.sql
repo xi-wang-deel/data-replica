@@ -305,6 +305,8 @@ final as (
 
         -- Numerics
         tickets.ai_sentiment_comment_count,
+        tickets.seconds_spent_on_last_ticket_update,
+        tickets.total_seconds_spent_on_ticket,
 
         -- Booleans
         tickets.is_allow_channelback,

@@ -8,6 +8,14 @@ Name of the ZD user who was assigned to the ticket at the time the SLA was breac
 Unique ID of the ZD user who was assigned to the ticket at the time the SLA was breached
 {% enddocs %}
 
+{% docs int_zendesk_support_deel__slas__metric_fulfilled_assignee_name %}
+Name of the ZD user who was assigned to the ticket at the time the SLA was fulfilled
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__slas__metric_fulfilled_assignee_id %}
+Unique ID of the ZD user who was assigned to the ticket at the time the SLA was fulfilled
+{% enddocs %}
+
 {% docs int_zendesk_support_deel__slas__has_sla_target %}
 Boolean to indicate if the metric has an SLA target applied. This can be from a manual calculation or from an SLA policy.
 {% enddocs %}

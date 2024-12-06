@@ -117,11 +117,11 @@ Boolean to indicate the date that the ticket was first solved and by which agent
 {% enddocs %}
 
 {% docs int_zendesk_support_deel__agent_tickets_daily_activity__public_comment_count_by_agent %}
-Number of public comments made by the agent on each day.
+Number of public comments made by the agent on this ticket on each day.
 {% enddocs %}
 
 {% docs int_zendesk_support_deel__agent_tickets_daily_activity__internal_comment_count_by_agent %}
-Number of internal comments made by the agent on each day.
+Number of internal comments made by the agent on this ticket on each day.
 {% enddocs %}
 
 {% docs int_zendesk_support_deel__agent_tickets_daily_activity__is_first_escalated_by_agent %}
@@ -152,4 +152,52 @@ Number of business days since NRT breach has been flagged on this ticket. This i
 {% docs int_zendesk_support_deel__agent_tickets_daily_activity__business_days_since_tpt_first_breached_and_still_unsolved %}
 Number of business days since TPT breach has been flagged on this ticket. This is 0 on the day that the TPT is breached, then increases by 1 each business day until the breach is fulfilled (ie. the ticket is solved and not reopened). At the weekend, the count is paused and does not increase, although is still populated.
 On the days that the ticket is solved at the end of the day, this field is null.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__first_reply_time_sla_fulfilled_count_by_agent %}
+Number of FRT SLAs fulfilled by the agent on the ticket on each day. These are basically FRT replies sent by the agent, regardless of whether the SLA is adhered to or not.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__next_reply_time_sla_fulfilled_count_by_agent %}
+Number of NRT SLAs fulfilled by the agent on the ticket on each day. These are basically NRT replies sent by the agent, regardless of whether the SLA is adhered to or not.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__requester_wait_time_sla_fulfilled_count_by_agent %}
+Number of Requester Wait Time SLAs fulfilled by the agent on the ticket on each day. These are the number of tickets solved that are assigned to the agent at the time the ticket is solved, regardless of whether the SLA is adhered to or not.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__resolution_time_sla_fulfilled_count_by_agent %}
+Number of Resolution Time SLAs fulfilled by the agent on the ticket on each day. These are the number of tickets solved that are assigned to the agent at the time the ticket is solved, regardless of whether the SLA is adhered to or not.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__first_reply_time_sla_breached_fulfilled_count_by_agent %}
+Number of FRT SLAs fulfilled by the agent on the ticket on each day, that were also breached by the agent. These are basically FRT replies sent by the agent that do not meet the SLA.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__next_reply_time_sla_breached_fulfilled_count_by_agent %}
+Number of NRT SLAs fulfilled by the agent on the ticket on each day, that were also breached by the agent. These are basically NRT replies sent by the agent that do not meet the SLA.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__requester_wait_time_sla_breached_fulfilled_count_by_agent %}
+Number of Requester Wait Time SLAs fulfilled by the agent on the ticket on each day, that were also breached by the agent. These are the number of tickets solved outside the SLA that are assigned to the agent at the time the ticket is solved.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__resolution_time_sla_breached_fulfilled_count_by_agent %}
+Number of Resolution Time SLAs fulfilled by the agent on the ticket on each day, that were also breached by the agent. These are the number of tickets solved outside the SLA that are assigned to the agent at the time the ticket is solved.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__total_business_seconds_used_to_fulfill_frt %}
+Total number of business seconds taken by the agent to fulfill FRT across all tickets on this day.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__total_business_seconds_used_to_fulfill_nrt %}
+Total number of business seconds taken by the agent to fulfill NRT across all tickets on this day.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__total_business_seconds_used_to_fulfill_tpt %}
+Total number of business seconds taken by the agent to fulfill TPT across all tickets on this day.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__total_business_seconds_used_to_fulfill_trt %}
+Total number of business seconds taken by the agent to fulfill TRT across all tickets on this day.
 {% enddocs %}
