@@ -236,6 +236,106 @@ view: +fact_ops_agent_activity_daily {
     description: "Number of TRT breaches by the agent"
   }
 
+  measure: sum_zd_frt_fulfillments {
+    label: "Total # FRT Fulfillments"
+    group_label: "ZD SLA Fulfillments"
+    type: sum
+    sql: ${zd_frt_fulfillments} ;;
+    description: "Total number of FRT fulfillments by the agent"
+  }
+
+  measure: sum_zd_nrt_fulfillments {
+    label: "Total # NRT Fulfillments"
+    group_label: "ZD SLA Fulfillments"
+    type: sum
+    sql: ${zd_nrt_fulfillments} ;;
+    description: "Total number of NRT breaches by the agent"
+  }
+
+  measure: sum_zd_tpt_fulfillments {
+    label: "Total # TPT Fulfillments"
+    group_label: "ZD SLA Fulfillments"
+    type: sum
+    sql: ${zd_tpt_fulfillments} ;;
+    description: "Total number of TPT breaches by the agent"
+  }
+
+  measure: sum_zd_trt_fulfillments {
+    label: "Total # TRT Fulfillments"
+    group_label: "ZD SLA Fulfillments"
+    type: sum
+    sql: ${zd_trt_fulfillments} ;;
+    description: "Total number of TRT breaches by the agent"
+  }
+
+  measure: sum_zd_frt_breached_fulfillments {
+    label: "Total # FRT Breached Responses"
+    group_label: "ZD SLA Breaches"
+    type: sum
+    sql: ${zd_frt_breached_fulfillments} ;;
+    description: "Total number of FRT responses by the agent that they breached"
+  }
+
+  measure: sum_zd_nrt_breached_fulfillments {
+    label: "Total # NRT Breached Responses"
+    group_label: "ZD SLA Breaches"
+    type: sum
+    sql: ${zd_nrt_breached_fulfillments} ;;
+    description: "Total number of NRT responses by the agent that they breached"
+  }
+
+  measure: sum_zd_total_business_seconds_used_to_fulfill_frt {
+    label: "Total ZD FRT Business Seconds"
+    group_label: "ZD Metric Times"
+    type: sum
+    sql: ${zd_total_business_seconds_used_to_fulfill_frt} ;;
+    description: "Total number of business seconds used to fulfill FRT across all tickets"
+    hidden: yes
+  }
+
+  measure: sum_zd_total_business_seconds_used_to_fulfill_nrt {
+    label: "Total ZD NRT Business Seconds"
+    group_label: "ZD Metric Times"
+    type: sum
+    sql: ${zd_total_business_seconds_used_to_fulfill_nrt} ;;
+    description: "Total number of business seconds used to fulfill NRT across all tickets"
+    hidden: yes
+  }
+
+  measure: sum_zd_total_business_seconds_used_to_fulfill_tpt {
+    label: "Total ZD TPT Business Seconds"
+    group_label: "ZD Metric Times"
+    type: sum
+    sql: ${zd_total_business_seconds_used_to_fulfill_tpt} ;;
+    description: "Total number of business seconds used to fulfill TPT across all tickets"
+    hidden: yes
+  }
+
+  measure: sum_zd_total_business_seconds_used_to_fulfill_trt {
+    label: "Total ZD TRT Business Seconds"
+    group_label: "ZD Metric Times"
+    type: sum
+    sql: ${zd_total_business_seconds_used_to_fulfill_trt} ;;
+    description: "Total number of business seconds used to fulfill TRT across all tickets"
+    hidden: yes
+  }
+
+  measure: sum_zd_public_comments {
+    label: "Total # Public Comments"
+    group_label: "ZD Comments"
+    type: sum
+    sql: ${zd_public_comments} ;;
+    description: "Total number of public comments by the agent"
+  }
+
+  measure: sum_zd_internal_comments {
+    label: "Total # Internal Comments"
+    group_label: "ZD Comments"
+    type: sum
+    sql: ${zd_internal_comments} ;;
+    description: "Total number of internal comments by the agent"
+  }
+
   measure: sum_zd_tickets_with_frt_falcon_reflag_daily_drilldown {
     label: "Total # FRT Falcon Reflag Tickets (Daily drilldown)"
     group_label: "ZD Falcon Overdue Reflags (Daily drilldown)"
@@ -463,6 +563,78 @@ view: +fact_ops_agent_activity_daily {
     sql: ${sum_zd_tickets_with_negative_csat}/nullif(${sum_zd_tickets_with_csat}, 0) ;;
     description: "Percentage of ZD tickets with CSAT that were negative (scored 1 or 2)"
     group_label: "ZD CSAT"
+  }
+
+  measure: pct_zd_frt_breached_responses {
+    label: "% ZD FRT Responses with SLA Breach"
+    type: number
+    value_format_name: percent_2
+    sql: ${sum_zd_frt_breached_fulfillments}/nullif(${sum_zd_frt_fulfillments}, 0) ;;
+    description: "Percentage of ZD replies with FRT SLA breach"
+    group_label: "ZD SLA Breaches"
+  }
+
+  measure: pct_zd_nrt_breached_responses {
+    label: "% ZD NRT Responses with SLA Breach"
+    type: number
+    value_format_name: percent_2
+    sql: ${sum_zd_nrt_breached_fulfillments}/nullif(${sum_zd_nrt_fulfillments}, 0) ;;
+    description: "Percentage of ZD replies with NRT SLA breach"
+    group_label: "ZD SLA Breaches"
+  }
+
+  measure: avg_business_seconds_used_to_fulfill_zd_frt {
+    label: "Avg FRT (Business Seconds)"
+    type: number
+    value_format_name: decimal_2
+    sql: ${sum_zd_total_business_seconds_used_to_fulfill_frt}/nullif(${sum_zd_frt_fulfillments}, 0) ;;
+    description: "Average first reply time in business seconds on replies sent by the agent"
+    group_label: "ZD Metric Times"
+  }
+
+  measure: avg_business_seconds_used_to_fulfill_zd_nrt {
+    label: "Avg NRT (Business Seconds)"
+    type: number
+    value_format_name: decimal_2
+    sql: ${sum_zd_total_business_seconds_used_to_fulfill_nrt}/nullif(${sum_zd_nrt_fulfillments}, 0) ;;
+    description: "Average next reply time in business seconds on replies sent by the agent"
+    group_label: "ZD Metric Times"
+  }
+
+  measure: avg_business_minutes_used_to_fulfill_zd_frt {
+    label: "Avg FRT (Business Minutes)"
+    type: number
+    value_format_name: decimal_2
+    sql: ${avg_business_seconds_used_to_fulfill_zd_frt}/60.0 ;;
+    description: "Average next reply time in business minutes on replies sent by the agent"
+    group_label: "ZD Metric Times"
+  }
+
+  measure: avg_business_minutes_used_to_fulfill_zd_nrt {
+    label: "Avg NRT (Business Minutes)"
+    type: number
+    value_format_name: decimal_2
+    sql: ${avg_business_seconds_used_to_fulfill_zd_nrt}/60.0 ;;
+    description: "Average next reply time in business minutes on replies sent by the agent"
+    group_label: "ZD Metric Times"
+  }
+
+  measure: avg_business_hours_used_to_fulfill_zd_frt {
+    label: "Avg FRT (Business Hours)"
+    type: number
+    value_format_name: decimal_2
+    sql: ${avg_business_seconds_used_to_fulfill_zd_frt}/3600.0 ;;
+    description: "Average next reply time in business hours on replies sent by the agent"
+    group_label: "ZD Metric Times"
+  }
+
+  measure: avg_business_hours_used_to_fulfill_zd_nrt {
+    label: "Avg NRT (Business Hours)"
+    type: number
+    value_format_name: decimal_2
+    sql: ${avg_business_seconds_used_to_fulfill_zd_nrt}/3600.0 ;;
+    description: "Average next reply time in business hours on replies sent by the agent"
+    group_label: "ZD Metric Times"
   }
 
 #}

@@ -72,6 +72,13 @@ view: fact_ops_agent_activity_daily {
     group_label: "Agent"
   }
 
+  dimension: manager_deel_work_email {
+    type: string
+    sql: ${TABLE}.manager_deel_work_email ;;
+    description: "Deel email address of the agent's manager"
+    group_label: "Agent"
+  }
+
   dimension: agent_name {
     type: string
     sql: ${TABLE}.agent_name ;;
@@ -236,6 +243,122 @@ view: fact_ops_agent_activity_daily {
     description: "Number of times the agent breached the TRT SLA on this day"
   }
 
+  dimension: zd_frt_breached_fulfillments {
+    hidden: yes
+    label: "# ZD FRT Breached Responses"
+    group_label: "ZD SLA Breaches"
+    type: number
+    sql: ${TABLE}.zd_frt_breached_fulfillments ;;
+    description: "Number of times the agent fulfilled the FRT SLA on this day, but the SLA had previously been breached by the agent. This can be used to count a breach %."
+  }
+
+  dimension: zd_nrt_breached_fulfillments {
+    hidden: yes
+    label: "# ZD NRT Breached Responses"
+    group_label: "ZD SLA Breaches"
+    type: number
+    sql: ${TABLE}.zd_nrt_breached_fulfillments ;;
+    description: "Number of times the agent fulfilled the NRT SLA on this day, but the SLA had previously been breached by the agent. This can be used to count a breach %."
+  }
+
+  dimension: zd_tpt_breached_fulfillments {
+    hidden: yes
+    label: "# ZD TPT Breached Responses"
+    group_label: "ZD SLA Breaches"
+    type: number
+    sql: ${TABLE}.zd_tpt_breached_fulfillments ;;
+    description: "Number of times the agent fulfilled the TPT SLA on this day, but the SLA had previously been breached by the agent. This can be used to count a breach %."
+  }
+
+  dimension: zd_trt_breached_fulfillments {
+    hidden: yes
+    label: "# ZD TRT Breached Responses"
+    group_label: "ZD SLA Breaches"
+    type: number
+    sql: ${TABLE}.zd_trt_breached_fulfillments ;;
+    description: "Number of times the agent fulfilled the TRT SLA on this day, but the SLA had previously been breached by the agent. This can be used to count a breach %."
+  }
+
+  dimension: zd_frt_fulfillments {
+    label: "# ZD FRT Fulfillments"
+    group_label: "ZD SLA Fulfillments"
+    type: number
+    sql: ${TABLE}.zd_frt_fulfillments ;;
+    description: "Number of times the agent fulfilled the FRT SLA on this day"
+  }
+
+  dimension: zd_nrt_fulfillments {
+    label: "# ZD NRT Fulfillments"
+    group_label: "ZD SLA Fulfillments"
+    type: number
+    sql: ${TABLE}.zd_nrt_fulfillments ;;
+    description: "Number of times the agent fulfilled the NRT SLA on this day"
+  }
+
+  dimension: zd_tpt_fulfillments {
+    label: "# ZD TPT Fulfillments"
+    group_label: "ZD SLA Fulfillments"
+    type: number
+    sql: ${TABLE}.zd_tpt_fulfillments ;;
+    description: "Number of times the agent fulfilled the TPT SLA on this day"
+  }
+
+  dimension: zd_trt_fulfillments {
+    label: "# ZD TRT Fulfillments"
+    group_label: "ZD SLA Fulfillments"
+    type: number
+    sql: ${TABLE}.zd_trt_fulfillments ;;
+    description: "Number of times the agent fulfilled the TRT SLA on this day"
+  }
+
+  dimension: zd_total_business_seconds_used_to_fulfill_frt {
+    label: "ZD FRT Business Seconds"
+    group_label: "ZD Metric Times"
+    type: number
+    sql: ${TABLE}.zd_total_business_seconds_used_to_fulfill_frt ;;
+    description: "Total number of business seconds used to fulfill FRT across all tickets on this day"
+  }
+
+  dimension: zd_total_business_seconds_used_to_fulfill_nrt {
+    label: "ZD NRT Business Seconds"
+    group_label: "ZD Metric Times"
+    type: number
+    sql: ${TABLE}.zd_total_business_seconds_used_to_fulfill_nrt ;;
+    description: "Total number of business seconds used to fulfill NRT across all tickets on this day"
+  }
+
+  dimension: zd_total_business_seconds_used_to_fulfill_tpt {
+    label: "ZD TPT Business Seconds"
+    group_label: "ZD Metric Times"
+    type: number
+    sql: ${TABLE}.zd_total_business_seconds_used_to_fulfill_tpt ;;
+    description: "Total number of business seconds used to fulfill TPT across all tickets on this day"
+  }
+
+  dimension: zd_total_business_seconds_used_to_fulfill_trt {
+    label: "ZD TRT Business Seconds"
+    group_label: "ZD Metric Times"
+    type: number
+    sql: ${TABLE}.zd_total_business_seconds_used_to_fulfill_trt ;;
+    description: "Total number of business seconds used to fulfill TRT across all tickets on this day"
+  }
+
+  dimension: zd_public_comments {
+    label: "# ZD Public Comments"
+    group_label: "ZD Comments"
+    type: number
+    sql: ${TABLE}.zd_public_comments ;;
+    description: "Number of times the agent left a public comment on this day"
+  }
+
+  dimension: zd_internal_comments {
+    label: "# ZD Internal Comments"
+    group_label: "ZD Comments"
+    type: number
+    sql: ${TABLE}.zd_internal_comments ;;
+    description: "Number of times the agent left an internal comment on this day"
+  }
+
   dimension: zd_tickets_with_frt_breach {
     hidden: yes
     label: "# ZD FRT Breach Tickets"
@@ -248,6 +371,7 @@ view: fact_ops_agent_activity_daily {
   }
 
   dimension: zd_tickets_with_nrt_breach {
+    hidden: yes
     label: "# ZD NRT Breach Tickets"
     group_label: "ZD SLA Breaches"
     type: number

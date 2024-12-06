@@ -113,38 +113,6 @@ view: dim_country_assignments {
     description: "Full name of the assigned profile."
   }
 
-  dimension: gp_active_contracts {
-    type: number
-    group_label: "Active Contract counts"
-    sql: ${TABLE}.gp_active_contracts ;;
-    description: "Number of active GP contracts in this country.
-    Uses contract_type_main = 'gp' and 'employment country' from int_contracts."
-  }
-
-  dimension: eor_active_contracts {
-    type: number
-    group_label: "Active Contract counts"
-    sql: ${TABLE}.eor_active_contracts ;;
-    description: "Number of active EOR contracts in this country.
-    Uses contract_type_main = 'eor' and 'employment country' from int_contracts."
-  }
-
-  dimension: ic_active_contracts {
-    type: number
-    group_label: "Active Contract counts"
-    sql: ${TABLE}.ic_active_contracts ;;
-    description: "Number of active IC contracts in this country.
-    Uses contract_type_main = 'ic' and 'employment country' from int_contracts."
-  }
-
-  dimension: peo_active_contracts {
-    type: number
-    group_label: "Active Contract counts"
-    sql: ${TABLE}.peo_active_contracts ;;
-    description: "Number of active PEO contracts in this country.
-    Uses contract_type_main = 'peo' and 'employment country' from int_contracts."
-  }
-
   dimension: is_assignment_required {
     type: yesno
     sql: ${TABLE}.is_assignment_required ;;

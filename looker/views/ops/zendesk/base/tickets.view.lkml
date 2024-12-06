@@ -1764,6 +1764,14 @@ view: tickets{
       description: "List of all comments (both Internal & Public) left on the ticket by requesters. This dimension provides a comprehensive view of requesters interactions and should be only used with a 'contains' filter to search for specific comments within the comments list."
     }
 
+    dimension: all_comments_list {
+      group_label: "Comments - All(Public/Internal)"
+      label: "All - Comments Aggregated"
+      type: string
+      sql: ${TABLE}.all_comments_list ;;
+      description: "List of all comments (both Internal & Public) left on the ticket by requesters or agents. This dimension provides a comprehensive view of interactions and should be only used with a 'contains' filter to search for specific comments within the comments list."
+    }
+
     dimension_group: last_agent_comment_created_at {
       group_label: "Comments - All(Public/Internal)"
       label: "Agent - Last Comment At"
@@ -1973,6 +1981,24 @@ view: tickets{
       type: string
       sql:${TABLE}.product_area;;
       description: "Product Area linked to Ticket Root Cause"
+    }
+
+    dimension: seconds_spent_on_last_ticket_update {
+      label: "Seconds Actioning Last Update"
+      group_item_label: "Seconds - Last Update"
+      group_label: "Actioned Time"
+      type: number
+      sql:${TABLE}.seconds_spent_on_last_ticket_update;;
+      description: "Number of seconds spent on the last ticket update"
+    }
+
+    dimension: total_seconds_spent_on_ticket {
+      label: "Total Seconds Actioning Ticket"
+      group_item_label: "Seconds - Total"
+      group_label: "Actioned Time"
+      type: number
+      sql:${TABLE}.total_seconds_spent_on_ticket;;
+      description: "Total number of seconds spent on this ticket"
     }
 
     dimension: has_tag_client_churn_risk {

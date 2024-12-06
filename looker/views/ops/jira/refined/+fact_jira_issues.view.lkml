@@ -843,6 +843,12 @@ view: +fact_jira_issues {
   description: "Flags if NPS survey responder was reached out by team"
   }
 
+  dimension: days_open_or_resolved {
+    type: number
+    sql: coalesce(${days_open}, ${days_time_from_opened_to_resolved}) ;;
+    description: "The number of days that the issue has been open (if not resolved) or the number of days until it was resolved. This can be used if you want to look at time taken to resolve a ticket and include tickets that are not yet resolved."
+  }
+
 #}
 
 #######################
@@ -3274,6 +3280,18 @@ measure: count_cs_dev_tickets {
     sql: 1.00 * ${count_onbarding_escalation_on_time}/nullif(${count},0) * 100 ;;
     drill_fields: [issue_detail*]
     description: "Percentage of Onboarding Escalation On Time. When the Escalation Link is null"
+  }
+
+  measure: days_open_or_resolved_p90 {
+    type: percentile
+    percentile: 90
+    sql: ${days_open_or_resolved} ;;
+  }
+
+  measure: days_open_or_resolved_p90 {
+    type: percentile
+    percentile: 75
+    sql: ${days_open_or_resolved} ;;
   }
 #}
 

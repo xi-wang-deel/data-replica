@@ -724,6 +724,66 @@ view: +tickets {
     description: "Days elapsed between the last Comment by any User Type (Agent or Requester) on the ticket, whether internal or public and the current timestamp. This dimension helps measure the time gap since the most recent comment made by an any user type."
   }
 
+  dimension: minutes_spent_on_last_ticket_update {
+    label: "Minutes Actioning Last Update"
+    group_item_label: "Minutes - Last Update"
+    group_label: "Actioned Time"
+    type: number
+    sql:${seconds_spent_on_last_ticket_update}/60.0 ;;
+    value_format_name: duration_minutes
+    description: "Number of minutes spent on the last ticket update"
+  }
+
+  dimension: total_minutes_spent_on_ticket {
+    label: "Total Minutes Actioning Ticket"
+    group_item_label: "Minutes - Total"
+    group_label: "Actioned Time"
+    type: number
+    sql:${total_seconds_spent_on_ticket}/60.0 ;;
+    value_format_name: duration_minutes
+    description: "Total number of minutes spent on this ticket"
+  }
+
+  dimension: hours_spent_on_last_ticket_update {
+    label: "Hours Actioning Last Update"
+    group_item_label: "Hours - Last Update"
+    group_label: "Actioned Time"
+    type: number
+    sql:${seconds_spent_on_last_ticket_update}/3600.0 ;;
+    value_format_name: duration_hours
+    description: "Number of hours spent on the last ticket update"
+  }
+
+  dimension: total_hours_spent_on_ticket {
+    label: "Total Hours Actioning Ticket"
+    group_item_label: "Hours - Total"
+    group_label: "Actioned Time"
+    type: number
+    sql:${total_seconds_spent_on_ticket}/3600.0 ;;
+    value_format_name: duration_hours
+    description: "Total number of hours spent on this ticket"
+  }
+
+  dimension: days_spent_on_last_ticket_update {
+    label: "Days Actioning Last Update"
+    group_item_label: "Days - Last Update"
+    group_label: "Actioned Time"
+    type: number
+    sql:${seconds_spent_on_last_ticket_update}/86400.0 ;;
+    value_format_name: duration_days
+    description: "Number of days spent on the last ticket update"
+  }
+
+  dimension: total_days_spent_on_ticket {
+    label: "Total Days Actioning Ticket"
+    group_item_label: "Days - Total"
+    group_label: "Actioned Time"
+    type: number
+    sql:${total_seconds_spent_on_ticket}/86400.0 ;;
+    value_format_name: duration_days
+    description: "Total number of days spent on this ticket"
+  }
+
   #### TIME TO X fields ####
 
   dimension: trt_start_timestamp {
