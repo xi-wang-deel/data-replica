@@ -30,7 +30,7 @@ explore: fact_calcom_bookings {
     view_label: "2. Salesforce Prospects"
     fields: [salesforce_prospects.prospect_dims*]
     relationship: many_to_one
-    sql_on: ${fact_calcom_bookings.requestor_email_id} = ${salesforce_prospects.prospect_email_id} ;;
+    sql_on: lower(${fact_calcom_bookings.requestor_email_id}) = lower(${salesforce_prospects.prospect_email_id}) ;;
   }
 
   join: salesforce_opportunities {
@@ -54,7 +54,7 @@ explore: fact_calcom_bookings {
     from: salesforce_users
     fields: [booking_host.email, booking_host.manager, booking_host.manager_name, booking_host.name, booking_host.region, booking_host.role, booking_host.segment, booking_host.sub_region, booking_host.team, booking_host.title]
     relationship: many_to_one
-    sql_on: ${fact_calcom_bookings.booking_host_email} = ${booking_host.email} ;;
+    sql_on: lower(${fact_calcom_bookings.booking_host_email}) = lower(${booking_host.email}) ;;
   }
 
 }
