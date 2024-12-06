@@ -14,6 +14,13 @@ with date_base as ( -- import month values for date spine
     where date <= current_date()
 ),
 
+base_invoices as (
+    {{ dbt_utils.union_relations(
+        [ ref('int_child_invoices'),
+        ref('int_payment_statements') ]
+    ) }}
+),
+
 invoices as ( -- import invoice data
     select
         i.invoice_id,
@@ -25,9 +32,11 @@ invoices as ( -- import invoice data
         i.amount_usd,
         bu.primary_product_code,
         bu.business_unit
-    from {{ ref('base_invoices') }} as i
+    from base_invoices as i
+        left join {{ ref('int_invoice_attributes') }} as atts
+            on i.invoice_id = atts.invoice_id
         left join {{ ref('business_units') }} as bu
-            on i.primary_product_code = bu.primary_product_code
+            on atts.primary_product_code = bu.primary_product_code
     where i.type not in (
         'GP_DEPOSIT', 'EOR_DEPOSIT', 'SHIELD_DEPOSIT', 'GP_DEPOSIT_STATEMENT', 'REFUND_STATEMENT',
         'CREDIT_STATEMENT', 'CREDIT_NOTE', 'PREPAID_BILLING_FUNDING_STATEMENT', 'PREPAID_BILLING_STATEMENT'
