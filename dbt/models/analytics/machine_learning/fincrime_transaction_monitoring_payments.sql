@@ -232,12 +232,12 @@ select
     api.total_invoice_amount_usd_last_30_days,
     pag.total_pair_amount_usd_last_30_days,
     pag.total_pair_count_last_30_days,
-    round((mai.amount_usd - wm.weekly_median) / wm.weekly_median, 2) as increase_rate_from_weekly_median,
-    round((mai.amount_usd - mm.monthly_median) / mm.monthly_median, 2) as increase_rate_from_monthly_median,
-    round((mai.amount_usd - qm.quarterly_median) / qm.quarterly_median, 2) as increase_rate_from_quarterly_median,
-    round((mai.amount_usd - lm.lifetime_median) / lm.lifetime_median, 2) as increase_rate_from_lifetime_median,
-    round((mai.amount_usd - csm.company_size_median) / csm.company_size_median, 2) as increase_rate_from_company_size_median,
-    round((mai.amount_usd - ctm.company_tier_median) / ctm.company_tier_median, 2) as increase_rate_from_company_tier_median,
+    round((mai.amount_usd - wm.weekly_median) / nullifzero(wm.weekly_median), 2) as increase_rate_from_weekly_median,
+    round((mai.amount_usd - mm.monthly_median) / nullifzero(mm.monthly_median), 2) as increase_rate_from_monthly_median,
+    round((mai.amount_usd - qm.quarterly_median) / nullifzero(qm.quarterly_median), 2) as increase_rate_from_quarterly_median,
+    round((mai.amount_usd - lm.lifetime_median) / nullifzero(lm.lifetime_median), 2) as increase_rate_from_lifetime_median,
+    round((mai.amount_usd - csm.company_size_median) / nullifzero(csm.company_size_median), 2) as increase_rate_from_company_size_median,
+    round((mai.amount_usd - ctm.company_tier_median) / nullifzero(ctm.company_tier_median), 2) as increase_rate_from_company_tier_median,
     mai.created_at,
     current_timestamp() as saved_at
 from client_for_contractor_pay_ins_last_month as mai
