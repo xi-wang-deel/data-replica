@@ -56,6 +56,8 @@ transactions as (
     where
         transaction_type = 'pay_out'
         or transaction_type is null
+    -- deduplicate items as they are used in the join condition below (e.g. 24152371 is present twice)
+    qualify row_number() over (partition by item_id order by transaction_id) = 1
 ),
 
 deel_engage as (
