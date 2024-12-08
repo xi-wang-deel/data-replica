@@ -49,7 +49,7 @@ view: dim_deel_engage_completions {
   }
 
   dimension: assignment_id {
-    type: number
+    type: string
     sql: ${TABLE}.assignment_id ;;
     description: "ID of the specific assignment linked to this completion"
   }
