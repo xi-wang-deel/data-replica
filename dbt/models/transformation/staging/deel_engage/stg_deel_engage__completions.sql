@@ -16,7 +16,7 @@ with final as (
         completable_id,
         user_id,
         journey_repetition_id,
-        assignment_id,
+        assignment_id::varchar as assignment_id,
         force_completed_by_company_user_id,
 
         -- strings
