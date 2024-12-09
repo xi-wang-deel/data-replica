@@ -12,7 +12,7 @@ with events as (
     select *
     from {{ ref('stg_amplitude__events') }}
     {% if is_incremental() %}
-        where event_at >= (select max(event_date) from {{ this }})
+        where event_at >= (select max(event_date) from {{ this }}) and event_at <= current_date
     {% endif %}
 ),
 
