@@ -40,6 +40,7 @@ view: fact_approval_requests {
   dimension: approval_request_id {
     type: number
     sql: ${TABLE}.approval_request_id ;;
+    primary_key: yes
     description: "The primary key of the approval request. This is a unique identifier for each approval request"
   }
 
@@ -291,6 +292,11 @@ view: fact_approval_requests {
     hidden: no
     type: count
     drill_fields: [detail*]
+  }
+
+  measure: count_approval_requests{
+    type: count_distinct
+    sql: ${approval_request_id} ;;
   }
 
   measure: count_approval_policies{

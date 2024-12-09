@@ -138,6 +138,12 @@ explore: fact_approval_requests {
     relationship: many_to_one
     sql_on: ${fact_approval_requests.organization_id} = ${dim_organization.organization_id} ;;
   }
+
+  join: data_change_request_fields {
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_approval_requests.approval_request_id} = ${data_change_request_fields.approval_request_id} ;;
+  }
 }
 
 explore: deel_hr_workflows {
