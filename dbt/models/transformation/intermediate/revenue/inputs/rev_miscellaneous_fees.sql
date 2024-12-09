@@ -24,6 +24,7 @@ service_reports as (
         servicereports_id as report_id,
         invoice_id,
         type,
+        to_date(period_id || '-01', 'YYYY-MM-DD') as period_date,
         amount as miscellaneous_fee
     from {{ ref('stg_deel_public__service_reports') }}
     where
@@ -56,6 +57,7 @@ invoices as (
 miscellaneous_fees as (
     select
         service_reports.report_id,
+        service_reports.period_date,
         invoices.transaction_id as transaction_id,
         invoices.invoice_id,
         invoices.invoice_oid,
@@ -92,7 +94,21 @@ final as (
         mf.transaction_id,
         mf.invoice_id,
         mf.invoice_oid,
+        mf.period_date,
         mf.root_invoice_id,
+        case
+            when mf.type = 'deel_entity_setup_fee' then 111
+            when mf.type = 'netx_fee' then 112
+            when mf.type = 'office_solution_fee' then 113
+            when mf.type = 'cor_start_delay' then 133
+            when mf.type = 'ic_start_delay' then 134
+            when mf.type = 'eor_start_delay' then 135
+            when mf.type = 'gp_start_delay' then 136
+        end as revenue_stream_id,
+        case
+            when mf.type in ('cor_start_delay', 'ic_start_delay', 'eor_start_delay', 'gp_start_delay') then mf.period_date
+            else mf.issued_at::date
+        end as revenue_date,
         mf.contract_id,
         mf.contract_type,
         mf.contract_oid,

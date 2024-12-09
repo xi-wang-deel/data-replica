@@ -1850,22 +1850,14 @@ with revenue_union as (
         invoice_id,
         invoice_oid,
         contract_id,
-        case
-            when type = 'deel_entity_setup_fee' then 111
-            when type = 'netx_fee' then 112
-            when type = 'office_solution_fee' then 113
-            when type = 'cor_start_delay' then 133
-            when type = 'ic_start_delay' then 134
-            when type = 'eor_start_delay' then 135
-            when type = 'gp_start_delay' then 136
-        end as revenue_stream_id,
+        revenue_stream_id,
         null as payment_method,
         profile_id,
         team_id,
         organization_id,
         false as is_card_transaction,
-        issued_at::date as revenue_date,
-        paid_at::date as sales_revenue_date,
+        revenue_date,
+        revenue_date as sales_revenue_date,
         type,
         currency,
         miscellaneous_fee_usd as amount_usd,
