@@ -7,7 +7,33 @@
 ) }}
 
 --------- First Date CTEs --------------- todo: move this logic to transformation, blocked by lack contracts int_ file with organization
-with first_date_for_organization_profiles_input as ( -- noqa: PRS
+with base_invoices as (
+    {{ dbt_utils.union_relations(
+        [ref('int_child_invoices'),
+        ref('int_payment_statements')]
+    ) }}
+),
+
+invoice_atts as (
+    select
+        i.organization_id,
+        i.parent_invoice_id,
+        i.invoice_id,
+        i.team_id,
+        i.type,
+        i.status,
+        i.is_paid,
+        i.is_parent_invoice,
+        i.paid_at,
+        i.created_at,
+        i.due_date,
+        atts.first_due_date
+    from base_invoices as i
+        left join {{ ref('int_invoice_attributes') }} as atts
+            on i.invoice_id = atts.invoice_id
+),
+
+first_date_for_organization_profiles_input as ( -- noqa: PRS
     select
         base_team.organization_id,
         min(public_profile.created_at) as first_profile_date
@@ -39,14 +65,14 @@ first_date_for_organization_contracts_input as (
 
 first_date_for_organization_invoices_input as (
     select
-        base_team.organization_id,
-        min(base_invoices.created_at) as first_invoice_date
+        t.organization_id,
+        min(i.created_at) as first_invoice_date
     from
-        {{ ref('base_team') }} as base_team
-        inner join {{ ref('base_invoices') }} as base_invoices
-            on base_team.team_id = base_invoices.team_id
+        {{ ref('base_team') }} as t
+        inner join invoice_atts as i
+            on t.team_id = i.team_id
     where
-        base_invoices.created_at is not null
+        i.created_at is not null
     group by 1
 ),
 
@@ -56,19 +82,19 @@ first_date_for_organization as (
         min(
             least(
                 coalesce(base_team.created_at, '2999-12-31'),
-                coalesce(first_date_for_organization_profiles_input.first_profile_date, '2999-12-31'),
-                coalesce(first_date_for_organization_contracts_input.first_contract_date, '2999-12-31'),
-                coalesce(first_date_for_organization_invoices_input.first_invoice_date, '2999-12-31')
+                coalesce(fdop.first_profile_date, '2999-12-31'),
+                coalesce(fdoc.first_contract_date, '2999-12-31'),
+                coalesce(fdoi.first_invoice_date, '2999-12-31')
             )
         ) as first_org_date
     from
         {{ ref('base_team') }} as base_team
-        left join first_date_for_organization_profiles_input as first_date_for_organization_profiles_input
-            on base_team.organization_id = first_date_for_organization_profiles_input.organization_id
-        left join first_date_for_organization_contracts_input as first_date_for_organization_contracts_input
-            on base_team.organization_id = first_date_for_organization_contracts_input.organization_id
-        left join first_date_for_organization_invoices_input as first_date_for_organization_invoices_input
-            on base_team.organization_id = first_date_for_organization_invoices_input.organization_id
+        left join first_date_for_organization_profiles_input as fdop
+            on base_team.organization_id = fdop.organization_id
+        left join first_date_for_organization_contracts_input as fdoc
+            on base_team.organization_id = fdoc.organization_id
+        left join first_date_for_organization_invoices_input as fdoi
+            on base_team.organization_id = fdoi.organization_id
     group by 1
     having first_org_date is not null
     order by 1 desc
@@ -87,8 +113,8 @@ organization_slack_settings as (
 org_admins as (
     select
         organization_id,
-        listagg(distinct email, ', ') as organization_admin_emails,
-        listagg(distinct user_id, ', ') as organization_admin_user_ids
+        listagg(distinct email, ', ') within group (order by email) as organization_admin_emails,
+        listagg(distinct user_id, ', ') within group (order by user_id) as organization_admin_user_ids
     from {{ ref('int_organization_profiles') }}
     where role = 'ORGANIZATION_ADMIN'
     group by 1
@@ -97,7 +123,7 @@ org_admins as (
 org_team_managers as (
     select
         organization_id,
-        listagg(distinct email, ', ') as team_manager_emails
+        listagg(distinct email, ', ') within group (order by email) as team_manager_emails
     from {{ ref('int_team_profiles') }}
     group by 1
 ),
@@ -150,6 +176,7 @@ legal_entities_active_contracts as (
 
 organization_country_from_legal_entity_temp1 as (
     select
+        le.legal_entity_id,
         le.organization_id,
         le.country_code,
         le.province,
@@ -160,19 +187,7 @@ organization_country_from_legal_entity_temp1 as (
         left join legal_entities_active_contracts as leac
             on le.legal_entity_id = leac.legal_entity_id
     where le.country_code is not null
-    group by 1, 2, 3, 4
-),
-
-organization_country_from_legal_entity_temp2 as (
-    select *
-    from
-        organization_country_from_legal_entity_temp1
-    qualify
-        rank() over (
-            partition by
-                organization_id
-            order by active_contracts desc, country_code asc
-        ) = 1
+    group by all
 ),
 
 organization_country_from_legal_entity as (
@@ -182,10 +197,12 @@ organization_country_from_legal_entity as (
         province,
         city
     from
-        organization_country_from_legal_entity_temp2
+        organization_country_from_legal_entity_temp1
     qualify
         row_number() over (
-            partition by organization_id order by cnt desc, country_code asc
+            partition by
+                organization_id
+            order by active_contracts desc, cnt desc, legal_entity_id desc
         ) = 1
 ),
 
@@ -339,8 +356,8 @@ first_and_last_paid_invoice_per_org as (
             iff(ins.is_paid = true and ins.type in ('PAYMENT', 'EOR_DEPOSIT', 'GP_DEPOSIT_STATEMENT', 'SHIELD_DEPOSIT'), ins.paid_at, null)
         )::date as last_payment_date_including_deposits,
         min(ins.first_due_date) as first_due_date,
-        max(iff(ins.status not in ('cancelled', 'skipped'), ins.created_at, null)) as first_real_invoice_created_at
-    from {{ ref('base_invoices') }} as ins
+        min(iff(ins.status not in ('cancelled', 'skipped'), ins.created_at, null)) as first_real_invoice_created_at
+    from invoice_atts as ins
         left join {{ ref('stg_deel_public__teams') }} as dt
             on ins.team_id = dt.team_id
     group by 1
@@ -441,7 +458,7 @@ daily_digest_active as (
 engage_active_apps as (
     select
         organization_id,
-        listagg(distinct app_name, ', ') as engage_apps_active_list
+        listagg(distinct app_name, ', ') within group (order by app_name) as engage_apps_active_list
     from {{ ref('int_deel_hr_plugin_connections') }}
     where is_active = true
     group by 1
