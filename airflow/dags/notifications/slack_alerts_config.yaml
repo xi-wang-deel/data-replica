@@ -652,3 +652,12 @@
     Once the 2000s is reached (33 minutes) the query will fail in production. 
     Consider review them for performance improvements
   query_path: alert_queries/data_platform/pdh_and_gd_long_dbt_runtimes.sql
+
+- name: payroll_task_justification_alert
+  owner: payroll
+  type: send_query_results
+  schedule_interval: '@daily'
+  channel: C084XLNSMCG
+  message: |
+    :bell: Here are last 2 days' task justifications:
+  query_path: alert_queries/payroll_task_justification_alert.sql
