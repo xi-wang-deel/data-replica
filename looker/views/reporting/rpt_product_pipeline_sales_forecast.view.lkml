@@ -145,26 +145,26 @@ view: rpt_product_pipeline_sales_forecast {
     description: "The time when the line item was created"
   }
 
-  dimension_group: opportunity_close_date {
+  dimension_group: opportunity_close {
     group_label: "Salesforce Opportunity Dimensions"
     type: time
-    timeframes: [raw, time, date, week, month, quarter, year]
+    timeframes: [raw, date, week, month, quarter, year]
     sql: ${TABLE}.opportunity_close_date ;;
     description: "The date of when the opportunity was closed (with any outcome)"
   }
 
-  dimension_group: first_invoice_date {
+  dimension_group: first_invoice {
     group_label: "Salesforce Opportunity Dimensions"
     type: time
-    timeframes: [raw, time, date, week, month, quarter, year]
+    timeframes: [raw, date, week, month, quarter, year]
     sql: ${TABLE}.first_invoice_date ;;
     description: "The date of the first invoice for each line item"
   }
 
-  dimension_group: order_form_start_date {
+  dimension_group: order_form_start {
     group_label: "Salesforce Opportunity Dimensions"
     type: time
-    timeframes: [raw, time, date, week, month, quarter, year]
+    timeframes: [raw, date, week, month, quarter, year]
     sql: ${TABLE}.order_form_start_date ;;
     description: "The first date for which the deal is active"
   }
