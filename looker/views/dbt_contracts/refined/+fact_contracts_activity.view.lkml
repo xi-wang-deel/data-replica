@@ -23,12 +23,118 @@ view: +fact_contracts_activity {
 
 #{
 
+  parameter: breakdown_dimension_selector {
+    label: "Parameter: Breakdown dimension selector"
+    allowed_value: {label: "Worker: Hiring Country" value: "worker_hiring_country"}
+    allowed_value: {label: "Worker: Country" value: "worker_country"}
+    allowed_value: {label: "Worker: Hiring Region" value: "worker_hiring_region"}
+    allowed_value: {label: "Worker: Job Title Group" value: "worker_job_title_group"}
+    allowed_value: {label: "Worker: Seniority" value: "worker_seniority"}
+    allowed_value: {label: "Worker: Gender" value: "worker_gender"}
+    allowed_value: {label: "Worker: Employment Type" value: "worker_employment_type"}
+    allowed_value: {label: "Worker: Contract Duration" value: "worker_contract_duration"}
+    allowed_value: {label: "Worker: Is Remote" value: "worker_remote"}
+    allowed_value: {label: "Worker: Time Zone" value: "worker_time_zone"}
+    allowed_value: {label: "Worker: Age Bucket" value: "worker_age_bucket"}
+    allowed_value: {label: "Org: Country" value: "org_country"}
+    allowed_value: {label: "Org: Region" value: "org_region"}
+    allowed_value: {label: "Org: Industry" value: "org_industry"}
+    allowed_value: {label: "Org: Segment Size" value: "org_segment_size"}
+    allowed_value: {label: "Org: Segment" value: "org_segment"}
+
+    description: "Use this parameter to select a breakdown dimension."
+  }
 
 #}
 
   #########################
   #---CUSTOM DIMENSIONS---#
   #########################
+
+  dimension: dynamic_breakdown_dimension {
+    type: string
+    sql: case
+            when {% parameter breakdown_dimension_selector %} = 'worker_hiring_country' then ${hiring_country}
+            when {% parameter breakdown_dimension_selector %} = 'worker_country' then ${worker_country}
+            when {% parameter breakdown_dimension_selector %} = 'worker_hiring_region' then 'WIP' -- not present in contracts activity - to be added
+            when {% parameter breakdown_dimension_selector %} = 'worker_job_title_group' then ${job_title_clean_grouped}
+            when {% parameter breakdown_dimension_selector %} = 'worker_seniority' then ${seniority_level_group}
+            when {% parameter breakdown_dimension_selector %} = 'worker_gender' then 'WIP' -- not present in contracts activity - to be added
+            when {% parameter breakdown_dimension_selector %} = 'worker_employment_type' then ${worker_employment_type}
+            when {% parameter breakdown_dimension_selector %} = 'worker_contract_duration' then 'WIP' -- not present in contracts activity - to be added
+            when {% parameter breakdown_dimension_selector %} = 'worker_time_zone' then 'WIP' -- not present in contracts activity - to be added
+            when {% parameter breakdown_dimension_selector %} = 'worker_age_bucket' then ${worker_age_bucket}
+            when {% parameter breakdown_dimension_selector %} = 'org_country' then ${organization_country_code}
+            when {% parameter breakdown_dimension_selector %} = 'org_region' then 'WIP' -- not present in contracts activity - to be added
+            when {% parameter breakdown_dimension_selector %} = 'org_industry' then ${industry}
+            when {% parameter breakdown_dimension_selector %} = 'org_segment_size' then ${company_size_segment}
+            when {% parameter breakdown_dimension_selector %} = 'org_segment' then ${company_segment}
+            when {% parameter breakdown_dimension_selector %} = 'worker_remote' then ${is_worker_remote}
+         end
+            ;;
+    description: "Use this dimension to dinamically control displayed dimensions. Thanks to this you don't need to manually edit a chart or table and select new dimension. Just use Parameter: Breakdown dimension selector."
+  }
+
+  dimension: seniority_level_group {
+    type: string
+    group_label: "Employment Terms"
+    sql: case
+            when ${seniority_level_clean} = 1 then '1 - Junior'
+            when ${seniority_level_clean} = 2 then '2 - Mid'
+            when ${seniority_level_clean} = 3 then '3 - Senior'
+            when ${seniority_level_clean} in (4, 5) then '4 - Lead'
+            when ${seniority_level_clean} in (6, 7, 8, 9) then '5 - Management'
+            when ${seniority_level_clean} = 10 then '6 - Executive'
+          end ;;
+    description: "Seniority levels grouped into categories to increase population in each group and assign name to each category."
+  }
+
+  dimension: worker_age {
+    type: number
+    group_label: "Worker Fields"
+    sql: datediff('year', ${worker_date_of_birth}, current_date) ;;
+    description: "Worker age"
+  }
+
+  dimension: worker_age_bucket {
+    type: string
+    group_label: "Worker Fields"
+    sql: case
+            when ${worker_age} between 16 and 24 then '16 - 24'
+            when ${worker_age} between 25 and 34 then '25 - 34'
+            when ${worker_age} between 35 and 44 then '35 - 44'
+            when ${worker_age} between 45 and 54 then '45 - 54'
+            when ${worker_age} between 55 and 64 then '55 - 64'
+            when ${worker_age} between 65 and 80 then '65 - 80'
+          end ;;
+    description: "Worker age bucket"
+  }
+
+  dimension: worker_employment_type {
+    type: string
+    group_label: "Contract Core Info"
+    sql: case
+            when ${contract_type_group} in ('fixed') then 'IC'
+            when ${contract_type_group} in ('eor', 'gp', 'peo') then 'FTE'
+          end ;;
+    description: "Worker employment type:
+    - IC: IC fixed
+    - FTE: EOR, GP, PEO"
+  }
+
+  dimension: is_hired_abroad {
+    type: yesno
+    group_label: "Employment Terms"
+    sql: iff(${hiring_country} != ${country}, true, false) ;;
+    description: "Flag indicating if worker is hired abroad - worker country is different than hiring country."
+  }
+
+  dimension: is_hired_domestically {
+    type: yesno
+    group_label: "Employment Terms"
+    sql: iff(${hiring_country} = ${country}, true, false) ;;
+    description: "Flag indicating if worker is hired domestically - worker country is the same as hiring country."
+  }
 
   dimension: admin_web_link {
     group_label: "Contract Core Info"
