@@ -585,6 +585,78 @@ Details here: https://docs.google.com/document/d/1nqUmA7dPXSB-UMU5s0KlD7lZ2RupV-
     value_format_name: usd_0
   }
 
+  measure: new_logo_revenue_usd {
+    group_label: "Revenue"
+    label: "$ New Logo Revenue"
+    type: sum
+    sql: ${TABLE}."NEW_LOGO_REVENUE_USD" ;;
+    description: "All Revenue when Organization Lifecycle Status is New Logo. New Logo is in the first month where a customer generates SaaS revenue for the first time or after 6 months of no SaaS revenue."
+    value_format_name: usd_0
+  }
+
+  measure: cross_sell_revenue_usd {
+    group_label: "Revenue"
+    label: "$ Cross-Sell Revenue"
+    type: sum
+    sql: ${TABLE}."CROSS_SELL_REVENUE_USD" ;;
+    description: "All Revenue when Organization Lifecycle Status is Cross-Sell. Cross-Sell is in the first month where an existing customer has generated SaaS revenue in the last 6 months, but not for this primary product."
+    value_format_name: usd_0
+  }
+
+  measure: existing_business_revenue_usd {
+    group_label: "Revenue"
+    label: "$ Existing Business Revenue"
+    type: sum
+    sql: ${TABLE}."EXISTING_BUSINESS_REVENUE_USD" ;;
+    description: "All Revenue when Organization Lifecycle Status is Existing Business. Existing Business is all revenue not considered New Logo or Cross-Sell, meaning the primary product had SaaS Revenue within the last 6 months."
+    value_format_name: usd_0
+  }
+
+  measure: existing_business_revenue_usd_mom {
+    group_label: "Revenue"
+    label: "$ Change Existing Business Revenue - Month-over-Month"
+    type: sum
+    sql: ${TABLE}."EXISTING_BUSINESS_REVENUE_USD_MOM" ;;
+    description: "Month-over-Month change in Existing Business Revenue USD."
+    value_format_name: usd_0
+  }
+
+  measure: new_logo_saas_revenue_usd {
+    group_label: "Revenue"
+    label: "$ New Logo SaaS Revenue"
+    type: sum
+    sql: ${TABLE}."NEW_LOGO_SAAS_REVENUE_USD" ;;
+    description: "SaaS Revenue when Organization Lifecycle Status is New Logo. New Logo is in the first month where a customer generates SaaS revenue for the first time or after 6 months of no SaaS revenue."
+    value_format_name: usd_0
+  }
+
+  measure: cross_sell_saas_revenue_usd {
+    group_label: "Revenue"
+    label: "$ Cross-Sell SaaS Revenue"
+    type: sum
+    sql: ${TABLE}."CROSS_SELL_SAAS_REVENUE_USD" ;;
+    description: "SaaS Revenue when Organization Lifecycle Status is Cross-Sell. Cross-Sell is in the first month where an existing customer has generated SaaS revenue in the last 6 months, but not for this primary product."
+    value_format_name: usd_0
+  }
+
+  measure: existing_business_saas_revenue_usd {
+    group_label: "Revenue"
+    label: "$ Existing Business SaaS Revenue"
+    type: sum
+    sql: ${TABLE}."EXISTING_BUSINESS_SAAS_REVENUE_USD" ;;
+    description: "SaaS Revenue when Organization Lifecycle Status is Existing Business. Existing Business is all revenue not considered New Logo or Cross-Sell, meaning the primary product had SaaS Revenue within the last 6 months."
+    value_format_name: usd_0
+  }
+
+  measure: existing_business_saas_revenue_usd_mom {
+    group_label: "Revenue"
+    label: "$ Change Existing Business SaaS Revenue - Month-over-Month"
+    type: sum
+    sql: ${TABLE}."EXISTING_BUSINESS_SAAS_REVENUE_USD_MOM" ;;
+    description: "Month-over-Month change in Existing Business SaaS Revenue USD."
+    value_format_name: usd_0
+  }
+
   measure: sdr_active {
     group_label: "Headcount"
     label: "# Active SDRs"
