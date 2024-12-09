@@ -74,6 +74,14 @@ explore: dim_deel_engage_companies {
     sql_on: ${dim_deel_engage_companies.company_id} =  ${journeys.company_id};;
   }
 
+  join: journey_repetitions {
+    view_label: "Learning Journey Repetitions"
+    from: dim_deel_engage_journey_repetitions
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${journeys.journey_id} =  ${journey_repetitions.journey_id};;
+  }
+
   join: journey_ai_generation {
     view_label: "Learning AI Generation"
     from: dim_deel_engage_ai_generation_request_generations
