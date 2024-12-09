@@ -18,6 +18,7 @@ analytics,dbt/models/analytics/marts,core,core
 analytics,dbt/models/analytics/marts,core,utils
 analytics,dbt/models/analytics/marts,core,platform
 analytics,dbt/models/analytics/marts,data,data_internal
+analytics,dbt/models/analytics/marts,data_science,data_science
 analytics,dbt/models/analytics/marts,deel_growth,marketing
 analytics,dbt/models/analytics/marts,deel_growth,growth
 analytics,dbt/models/analytics/marts,deel_growth,revops
@@ -51,6 +52,7 @@ transformation,dbt/models/transformation/intermediate,core,core
 transformation,dbt/models/transformation/intermediate,core,utils
 transformation,dbt/models/transformation/intermediate,customer_success,customer_success
 transformation,dbt/models/transformation/intermediate,data_internal,data_internal
+transformation,dbt/models/transformation/intermediate,data_science,data_science
 transformation,dbt/models/transformation/intermediate,deel_hr,deel_hr
 transformation,dbt/models/transformation/intermediate,engage,engage
 transformation,dbt/models/transformation/intermediate,fintech,fintech

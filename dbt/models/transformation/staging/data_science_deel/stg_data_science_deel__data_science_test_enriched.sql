@@ -1,4 +1,4 @@
--- stg_data_observability__looker_query_history.sql
+-- stg_data_science_deel__data_science_test_enriched.sql
 
 {{ config(
     materialized = 'view',

@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: stg_data_science_deel__contract_jobtitle_cleaned
+    config:
+      group: data_science
+    description: |
+      A table that maps each job_title to a clean one
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_data_science_deel__contract_jobtitle_cleaned__unique_key") }}
+        data_tests:
+          - not_null
+          - unique

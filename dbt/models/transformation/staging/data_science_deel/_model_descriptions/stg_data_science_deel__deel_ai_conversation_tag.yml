@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: stg_data_science_deel__deel_ai_conversation_tag
+    config:
+      group: data_science
+    description: |
+      Tags all Deel AI conversation (topic, product, etc.)
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_data_science_deel__deel_ai_conversation_tag__unique_key") }}
+        data_tests:
+          - not_null
+          - unique

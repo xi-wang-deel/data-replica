@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: stg_data_science_deel__org_churn_prediction
+    config:
+      group: data_science
+    description: |
+      Stores monthly churn prediction for every active client organizations
+    columns:
+      - name: id
+        description: |
+          {{ doc("stg_data_science_deel__org_churn_prediction__id") }}
+        data_tests:
+          - not_null
+          - unique

@@ -52,6 +52,18 @@
   dbt_models_tags: ml
   description: "Prepare transformed data for ml projects"
 
+- name: ds_daily
+  owner: Data Science
+  schedule_interval: "0 9 * * *"
+  dbt_models_tags: ds_daily
+  description: "Builds dbt models daily, intended only for Data Science team."
+
+- name: ds_monthly
+  owner: Data Science
+  schedule_interval: "0 0 2 * *"
+  dbt_models_tags: ds_monthly
+  description: "Run dbt models monthly, intended only for Data Science team."
+
 - name: monthly
   owner: Data Platform
   schedule_interval: "0 0 1 * *"

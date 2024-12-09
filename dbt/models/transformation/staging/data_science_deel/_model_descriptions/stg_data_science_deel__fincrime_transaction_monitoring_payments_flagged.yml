@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: stg_data_science_deel__fincrime_transaction_monitoring_payments_flagged
+    config:
+      group: data_science
+    description: |
+      Stores all payments flagged for review by the transaction monitoring algorithm.
+    columns:
+      - name: invoice_id
+        description: |
+          {{ doc("stg_data_science_deel__fincrime_transaction_monitoring_payments_flagged__invoice_id") }}
+        data_tests:
+          - not_null
+          - unique

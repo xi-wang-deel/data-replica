@@ -5,3 +5,28 @@ sources:
     database: RAW
     tables:
       - name: data_science_test_enriched
+      - name: deel_ai_conversation_chat_support_tag
+      - name: deel_ai_conversation_tag
+      - name: org_churn_prediction
+      - name: product_recs_v1
+      - name: product_recs
+      - name: prospects_product_recs
+      - name: fincrime_duplicate_profiles
+      - name: fincrime_transaction_monitoring_payments_flagged
+      - name: fincrime_transaction_monitoring_withdrawals_flagged
+      - name: zd_keywords
+      - name: zd_rca_groups
+      - name: zd_summary
+      - name: contract_jobtitle_cleaned
+      - name: salary_insights_contracts
+      - name: salary_insights_grouped
+      - name: salary_insights_role_state
+      - name: salary_insights_role
+      - name: salary_insights_state
+      - name: salary_insights
+      - name: salary_quarterly_trends_role_state
+      - name: salary_quarterly_trends_role
+      - name: salary_quarterly_trends
+      - name: salary_quarterly_trends_state
+      - name: eor_quote_automation_logs
+      

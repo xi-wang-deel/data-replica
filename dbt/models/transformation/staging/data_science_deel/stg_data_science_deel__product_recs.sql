@@ -1,0 +1,34 @@
+-- stg_data_science_deel__product_recs.sql
+
+{{ config(
+    materialized = 'view',
+    schema = 'data_science_deel',
+    tags = ['ds_daily']
+) }}
+
+with final as (
+    select
+        -- IDs
+        {{ dbt_utils.generate_surrogate_key(['organization_id', 'product']) }} as unique_key,
+        organization_id,
+
+        -- Strings
+        product,
+        adoption_status,
+        ownership,
+        explanation,
+
+        -- Numbers
+        recommendation_score,
+
+        -- Booleans
+
+        -- Timestamps
+        saved_at
+
+        -- Semi-structured
+    from {{ source('data_science', 'product_recs') }}
+)
+
+select *
+from final
