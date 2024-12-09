@@ -1,4 +1,4 @@
--- dim_deel_engage__journey_repetitions
+-- dim_deel_engage_journey_repetitions
 
 {{
   config(
@@ -12,7 +12,7 @@
 with final as (
     select
         journey_repetition_id,
-        journey_id,
+        journey_id::varchar as journey_id,
         journey_repetition_schedule_id,
         starts_at,
         ends_at,

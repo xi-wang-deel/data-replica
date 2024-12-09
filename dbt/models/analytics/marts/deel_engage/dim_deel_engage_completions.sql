@@ -1,4 +1,4 @@
--- fact_deel_engage_completions
+-- dim_deel_engage_completions.sql
 
 {{
   config(
@@ -12,7 +12,7 @@
 with final as (
     select
         completion_id,
-        completable_id,
+        completable_id::varchar as completable_id,
         user_id,
         journey_repetition_id,
         assignment_id,

@@ -12,10 +12,11 @@
 with final as (
     select
         {{ dbt_utils.generate_surrogate_key(['journeys.journey_id', 'sections.section_id', 'section_items.section_item_id']) }} as unique_key,
-        journeys.journey_id as journey_id,
+        journeys.journey_id::varchar as journey_id,
         journeys.company_id as company_id,
         journeys.journey_title,
         journeys.published_at as journey_published_at,
+        journeys.visibility_id as visibility_id,
         sections.section_id as step_id,
         sections.section_title as step_title,
         sections.created_at as step_created_at,

@@ -32,6 +32,10 @@ models:
         description: |
           {{ doc("int_deel_engage_journey_structure__task_id") }}
 
+      - name: visibility_id
+        description: |
+          {{ doc("int_deel_engage_journey_structure__visibility_id") }}
+
       - name: journey_title
         description: |
           {{ doc("int_deel_engage_journey_structure__journey_title") }}

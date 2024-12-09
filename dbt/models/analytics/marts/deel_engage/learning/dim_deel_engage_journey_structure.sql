@@ -14,6 +14,7 @@ with final as (
         unique_key,
         journey_id,
         company_id,
+        visibility_id,
         journey_title,
         step_id,
         step_title,

@@ -20,6 +20,10 @@ Unique identifier for the journey step (referred to as "section" in the backend)
 Unique identifier for the journey task (referred to as "section_item" in the backend)
 {% enddocs %}
 
+{% docs int_deel_engage_journey_structure__visibility_id %}
+ID representing the visibility settings of the journey
+{% enddocs %}
+
 {% docs int_deel_engage_journey_structure__journey_title %}
 Title of the journey
 {% enddocs %}
