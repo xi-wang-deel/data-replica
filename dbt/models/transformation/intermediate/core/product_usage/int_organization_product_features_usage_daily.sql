@@ -75,7 +75,7 @@ contracts_additional_aggregates as (
             contract_id, null
         ) = true) as eor_hourly_contracts_active,
         count(iff(
-            primary_product_code = 'eor' and has_mobility_management_fee_subscription and is_active_on_date = true,
+            primary_product_code = 'eor' and has_mobility_revenue and is_active_on_date = true,
             contract_id, null
         )) as eor_mobility_contracts_active,
         count(iff(contract_type_main = 'hris' and is_active_on_date = true, contract_id, null)) as hris_contracts_active,
@@ -343,13 +343,13 @@ eor__eor_expenses_cte_1 as ( -- initial aggregation for EOR Expense Feature metr
                     max(date) as last_usage_date
                 from {{ ref('int_contract_features_daily') }}
                 where feature_name = 'eor_expenses'
-                group by 1, 2, 3
+                group by all
             ) as b_icfd --noqa
             on
                 acc.organization_id = b_icfd.organization_id
                 and acc.date >= b_icfd.first_usage_date
     where acc.eor_contracts_active > 0
-    group by 1, 2, 3, 4
+    group by all
 ),
 
 eor__eor_expenses_cte_2 as ( -- final calculation for EOR Expense Feature metrics
@@ -391,7 +391,7 @@ eor__eor_benefits_cte1 as ( -- initial aggregation for EOR Benefits Feature metr
                 and acc.organization_id = icfd.organization_id
                 and icfd.feature_name = 'eor_benefits'
     where acc.eor_contracts_active > 0
-    group by 1, 2, 3, 4
+    group by all
 ),
 
 eor__eor_benefits_cte2 as ( -- final calculation for EOR Benefits Feature metrics
@@ -432,7 +432,7 @@ eor__eor_benefits_healthcare_cte1 as ( -- initial aggregation for EOR Healthcare
                 and acc.organization_id = icfd.organization_id
                 and icfd.feature_name = 'eor_benefits_healthcare'
     where acc.eor_contracts_active > 0
-    group by 1, 2, 3, 4
+    group by all
 ),
 
 eor__eor_benefits_healthcare_cte2 as ( -- final calculation for EOR Healthcare Benefit Feature metrics
@@ -473,7 +473,7 @@ eor__eor_benefits_life_insurance_cte1 as ( -- initial aggregation for EOR life i
                 and acc.organization_id = icfd.organization_id
                 and icfd.feature_name = 'eor_benefits_life_insurance'
     where acc.eor_contracts_active > 0
-    group by 1, 2, 3, 4
+    group by all
 ),
 
 eor__eor_benefits_life_insurance_cte2 as ( -- final calculation for EOR life insurance Benefit Feature metrics
@@ -514,7 +514,7 @@ eor__eor_benefits_pension_cte1 as ( -- initial aggregation for EOR pension Benef
                 and acc.organization_id = icfd.organization_id
                 and icfd.feature_name = 'eor_benefits_pension'
     where acc.eor_contracts_active > 0
-    group by 1, 2, 3, 4
+    group by all
 ),
 
 eor__eor_benefits_pension_cte2 as ( -- final calculation for EOR pension Benefit Feature metrics
@@ -555,7 +555,7 @@ eor__eor_benefits_meal_voucher_cte1 as ( -- initial aggregation for EOR meal_vou
                 and acc.organization_id = icfd.organization_id
                 and icfd.feature_name = 'eor_benefits_meal_voucher'
     where acc.eor_contracts_active > 0
-    group by 1, 2, 3, 4
+    group by all
 ),
 
 eor__eor_benefits_meal_voucher_cte2 as ( -- final calculation for EOR meal_voucher Benefit Feature metrics
@@ -596,7 +596,7 @@ eor__eor_benefits_mental_health_cte1 as ( -- initial aggregation for EOR mental_
                 and acc.organization_id = icfd.organization_id
                 and icfd.feature_name = 'eor_benefits_mental_health'
     where acc.eor_contracts_active > 0
-    group by 1, 2, 3, 4
+    group by all
 ),
 
 eor__eor_benefits_mental_health_cte2 as ( -- final calculation for EOR mental_health Benefit Feature metrics
@@ -1173,7 +1173,7 @@ contracts__contracts_provided_equipment_cte1 as (
                 and acc.organization_id = icfd.organization_id
                 and icfd.feature_name = 'contracts_provided_equipment'
     where acc.total_contracts_active > 0
-    group by 1, 2, 3, 4
+    group by all
 ),
 
 contracts__contracts_provided_equipment_cte2 as (
@@ -1214,7 +1214,7 @@ contracts__contracts_hofy_equipment_cte1 as (
                 and acc.organization_id = icfd.organization_id
                 and icfd.feature_name = 'contracts_hofy_equipment'
     where acc.total_contracts_active > 0
-    group by 1, 2, 3, 4
+    group by all
 ),
 
 contracts__contracts_hofy_equipment_cte2 as (
@@ -1258,7 +1258,7 @@ contracts__contracts_travel_insurance_cte1 as (
     where
         acc.ic_shielded_contracts_active > 0
         or acc.eor_contracts_active > 0
-    group by 1, 2, 3, 4
+    group by all
 ),
 
 contracts__contracts_travel_insurance_cte2 as (
@@ -1300,7 +1300,7 @@ contracts__contracts_wework_cte1 as (
                 and icfd.feature_name = 'contracts_wework'
     where
         acc.total_contracts_active > 0
-    group by 1, 2, 3, 4
+    group by all
 ),
 
 contracts__contracts_wework_cte2 as (
@@ -1561,7 +1561,7 @@ equity__equity_grants_cte1 as (
                 and ihpfd.metric_result > 0 -- Only HRIS Profiles with equities
     where
         acc.hris_profiles_with_contract_active > 0
-    group by 1, 2, 3, 4
+    group by all
 ),
 
 equity__equity_grants_cte2 as (
@@ -1602,7 +1602,7 @@ equity__eor_equity_service_cte1 as (
                 and ihpfd.metric_result = 1 -- Only HRIS Profiles with that are enabled
     where
         acc.hris_profiles_with_eor_contracts_active > 0
-    group by 1, 2, 3, 4
+    group by all
 ),
 
 equity__eor_equity_service_cte2 as (
@@ -1803,13 +1803,13 @@ fintech__gp_expenses_cte_1 as ( -- initial aggregation for EOR Expense Feature m
                     max(date) as last_usage_date
                 from {{ ref('int_contract_features_daily') }}
                 where feature_name = 'gp_expenses'
-                group by 1, 2, 3
+                group by all
             ) as b_icfd --noqa
             on
                 acc.organization_id = b_icfd.organization_id
                 and acc.date >= b_icfd.first_usage_date
     where acc.gp_contracts_active > 0
-    group by 1, 2, 3, 4
+    group by all
 ),
 
 fintech__gp_expenses_cte_2 as ( -- final calculation for GP Expense Feature metrics
