@@ -1,4 +1,4 @@
-create or replace  {raw_db}.API.{table_name} -- noqa
+create or replace table {raw_db}.API.{table_name} -- noqa
     as
     select 
         t.$1 as date,
