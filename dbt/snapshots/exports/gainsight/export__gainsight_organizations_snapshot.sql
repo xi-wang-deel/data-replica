@@ -257,26 +257,37 @@
         group by 1
     ),
 
+    base_invoices as (
+        {{dbt_utils.union_relations(
+            [ref('int_child_invoices'),
+            ref('int_payment_statements'),
+            ref('int_credit_notes'),
+            ref('int_refund_statements')]
+        )}}
+    ),
+
     --------- Import Invoices ---------
     invoices as (
         select
             i.organization_id,
             i.invoice_id,
-            i.product_category,
+            atts.product_category,
             i.status,
             i.amount_usd,
             c.contract_type_main,
             dateadd('day', coalesce(org.count_netx_days_until_payment_due, 0), i.due_date)::date as modified_due_date,
             i.money_received_at,
             i.issued_at
-        from {{ ref('base_invoices') }} as i
+        from base_invoices as i
+            left join {{ ref('int_invoice_attributes') }} as atts
+                on i.invoice_id = atts.invoice_id
             left join organizations as org
                 on i.organization_id = org.organization_id
             left join {{ ref('int_contracts') }} as c
                 on i.contract_id = c.contract_id
         where
             i.amount > 0
-            and lower(i.invoice_category) != 'deposit'
+            and lower(atts.invoice_category) != 'deposit'
             and i.status in ('paid', 'pending', 'processing')
             and i.is_written_off = false
     ),
@@ -286,9 +297,12 @@
             cc.organization_id,
             cc.invoice_id,
             cc.amount_usd,
+            i.money_received_at,
+            cc.invoice_category,
             cc.product_category,
             cc.current_overdue_days_cnt,
-            cc.modified_due_date
+            cc.modified_due_date,
+            cc.is_written_off
         from {{ ref('int_credit_control') }} as cc
             left join invoices as i
                 on cc.invoice_id = i.invoice_id
@@ -377,6 +391,7 @@
             and (modified_due_date > current_date or modified_due_date is null) -- exclude overdue invoices with status = pending
         group by 1
     ),
+
     --------- Import further CTEs ---------
 
     golden_deel as ( -- pull in the golden deel data

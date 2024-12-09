@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: stg_deel_payments__product_category
+    config:
+      group: payments
+    description: |
+
+      This staging table is to bring in the product categories from the seed
+
+    columns:
+      - name: contract_type
+        description: |
+          {{ doc("stg_deel_payments__product_type") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: product_category
+        description: |
+          {{ doc("stg_deel_payments__product_category") }}
+

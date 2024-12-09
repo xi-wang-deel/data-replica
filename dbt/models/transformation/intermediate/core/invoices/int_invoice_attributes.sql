@@ -117,8 +117,6 @@ invoices_due_dates as (
 deel_fees_related_contract_id as (
     select distinct
         i.invoice_id,
-        i.contract_id,
-        i.type,
         case
             when
                 i.contract_id in ('-207', '-208')
@@ -200,6 +198,34 @@ invoice_contract_type_attributes as (
             when i.type in ('PEO', 'PEO_FUNDING_STATEMENT') then 'peo'
             else final_invoice_contract_type
         end as primary_product_code,
+        iff((i.contract_id > 0 or i.contract_id in (
+            -226, -227, -228, -229, -232,
+            -233, -235, -236, -241, -234,
+            -242, -243, -250, -244, -246
+        -- The list of contract_ids that supports current version of credit control dashboard in admin
+        ))
+        and (cs.is_contract_shielded or cs.contract_type not in (
+        -- We don not cover ICs, because technically we do not pay to ICs in advance if client didn't make a payment to us
+        -- So, for now, we assume that there is no debt
+            'milestones',
+            'time_based',
+            'ongoing_time_based',
+            'pay_as_you_go_time_based',
+            'commission',
+            'payg_milestones',
+            'payg_tasks',
+            'shield_msa'
+        )), true, false) as is_covered_by_credit_control,
+        iff(
+            is_covered_by_credit_control = true, -- Applying logic only for covered by credit control invoices
+            case
+                when cs.is_contract_shielded = true then 'Shield' else coalesce(pc.product_category, pc2.product_category, 'Deel Fee')
+            end, 'Unknown'
+        ) as product_category,
+        iff(
+            is_covered_by_credit_control = true,
+            coalesce(ic.invoice_category, 'Deel Fee'), 'Unknown'
+        ) as invoice_category,
         idd.first_due_date
     from invoices as i
         left join deel_fees_related_contract_id as dfrci
@@ -210,6 +236,19 @@ invoice_contract_type_attributes as (
             on i.contract_id = cs.contract_id
         left join invoices_due_dates as idd
             on i.invoice_id = idd.invoice_id
+        left join {{ ref('stg_deel_payments__product_category') }} as pc
+            on
+                cs.contract_type = pc.contract_type
+                and i.is_parent_invoice = false
+        -- Fall back to the invoice's type if its contract type is not conclusive
+        left join {{ ref('stg_deel_payments__product_category') }} as pc2
+            on
+                i.type = pc2.contract_type
+                and i.is_parent_invoice = false
+        left join {{ ref('stg_deel_payments__invoice_category') }} as ic
+            on
+                i.type = ic.invoice_type
+                and i.is_parent_invoice = false
 ),
 
 final as (
@@ -224,6 +263,8 @@ final as (
         internal_invoice_contract_type,
         final_invoice_contract_type,
         primary_product_code,
+        product_category,
+        invoice_category,
 
         -- Numerics
 

@@ -56,13 +56,13 @@ with overdue_invoices as (
             on child_invoice.organization_id = org.organization_id
         left join {{ ref('int_contracts') }} as contract
             on child_invoice.contract_id = contract.contract_id
-        left join {{ ref('invoice_category') }} as ic
+        left join {{ ref('stg_deel_payments__invoice_category') }} as ic
             on child_invoice.type = ic.invoice_type
-        left join {{ ref('product_category') }} as pc
+        left join {{ ref('stg_deel_payments__product_category') }} as pc
             on contract.contract_type = pc.contract_type
 
         -- Fall back to the invoice's type if its contract type is not conclusive
-        left join {{ ref('product_category') }} as pc2
+        left join {{ ref('stg_deel_payments__product_category') }} as pc2
             on child_invoice.type = pc2.contract_type
     where
         true
