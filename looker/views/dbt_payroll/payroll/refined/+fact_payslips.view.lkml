@@ -4,7 +4,7 @@ view: +fact_payslips {
   dimension: payslips_rejected_after_bot_approval {
     type: yesno
     description: "TRUE if the payslip got rejected after bot approval"
-    sql:${first_bot_approval_raw} < ${payslip_rejected_raw};;
+    sql:${last_bot_approval_raw} < ${payslip_rejected_raw};;
   }
 
   measure: count_uploaded_5_days_before_cycle_end {
@@ -59,7 +59,7 @@ view: +fact_payslips {
   measure: count_payslips_bot_approved {
     type: count_distinct
     sql: ${payslip_id};;
-    filters: [ first_bot_approval_date : "-NULL"]
+    filters: [ last_bot_approval_date : "-NULL"]
     description: "Number of payslips that got bot approved"
     drill_fields: [contract.admin_payslip_link, payslip_id, payslip_created_date, cycle_start_date, cycle_end_date, payslip_status]
   }
