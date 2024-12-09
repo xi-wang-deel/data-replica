@@ -147,7 +147,7 @@
             inner join {{ ref('stg_deel_revenue__revenue_streams') }} as rev_stream
                 on base.revenue_stream_id = rev_stream.revenue_stream_id
         where
-            lower(rev_stream.business_unit) = 'deel it'
+            lower(rev_stream.business_unit) = 'deel_it'
             and rev_stream.is_saas = true
             and date_trunc(month, base.revenue_date) = date_trunc(month, current_date) - interval '1 Month'
         group by all
@@ -258,12 +258,12 @@
     ),
 
     base_invoices as (
-        {{dbt_utils.union_relations(
+        {{ dbt_utils.union_relations(
             [ref('int_child_invoices'),
             ref('int_payment_statements'),
             ref('int_credit_notes'),
             ref('int_refund_statements')]
-        )}}
+        ) }}
     ),
 
     --------- Import Invoices ---------
