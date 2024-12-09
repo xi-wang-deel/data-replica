@@ -85,7 +85,7 @@ contracts_additional_aggregates as (
 
     from {{ ref('int_contract_activity_daily') }}
     where organization_id::string != 'no_organization_attributed'
-    group by date, organization_id
+    group by 1, 2
 ),
 
 total_contracts_cte as ( -- final calculation for all contracts product metric
@@ -947,27 +947,28 @@ eor__eor_offboarding_cost_calculator__cte1 as ( -- final calculation for EOR Off
 
 fintech__client_payment_autopay as (
     select
-        ccs.reporting_date as date,
-        iofd.organization_id,
-        iofd.feature_category,
-        iofd.feature_name,
-        iofd.metric_name as input_metric_1_name,
-        null as input_metric_2_name,
-        iofd.metric_name as output_metric_name,
-        iofd.metric_result as input_metric_1,
-        null as input_metric_2,
-        input_metric_1 as output_metric,
+        acc.date,
+        acc.organization_id,
+        'fintech' as feature_category,
+        'client_payment_autopay' as feature_name,
+        'count_clients_payment_autopay' as metric_name,
+        'orgs_active' as input_metric_2_name,
+        'pct_orgs_paid_via_autopay' as output_metric_name,
+        coalesce(iofd.metric_result, 0) as input_metric_1,
+        1::integer as input_metric_2,
+        input_metric_1 / input_metric_2 as output_metric,
         case
             when input_metric_1 > 0 then 'adopted'
             else 'no_adoption'
         end as adoption_status,
         coalesce(adoption_status = 'adopted', false) as is_adopted
-    from contract_counts as ccs
-        inner join {{ ref('int_organization_features_daily') }} as iofd
+    from active_contract_counts as acc
+        left join {{ ref('int_organization_features_daily') }} as iofd
             on
-                ccs.organization_id = iofd.organization_id
-                and ccs.reporting_date = iofd.reporting_date
+                acc.organization_id = iofd.organization_id
+                and acc.date = iofd.reporting_date
                 and iofd.feature_name = 'client_payment_autopay'
+    where acc.total_contracts_active > 0
 ),
 
 fintech__deel_billing_credits__cte1 as (
