@@ -34,6 +34,7 @@ view: fact_hris_termination_details {
             hris_termination_last_date_of_work as last_date_of_work,
             termination_desired_end_date as desired_end_date,
             termination_created_at as created_at,
+            termination_updated_at as updated_at,
             termination_end_date as effective_from,
             hris_termination_client_confirmed_at as client_confirmed_at,
             hris_termination_prm_confirmed_at as prm_confirmed_at
@@ -109,6 +110,20 @@ view: fact_hris_termination_details {
       year
     ]
     sql: ${TABLE}."CREATED_AT" ;;
+  }
+
+  dimension_group: updated_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."UPDATED_AT" ;;
   }
 
 

@@ -204,6 +204,13 @@ explore: hris_termination_details {
     sql_on: ${dim_contracts.contract_id} = ${hris_termination_details.contract_id} ;;
   }
 
+  join: dim_eor_contracts {
+    view_label: "Dim EOR Contracts"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${dim_contracts.eor_contract_id} = ${dim_eor_contracts.eor_contract_id} ;;
+  }
+
   join: organization {
     from: dim_organization
     type: left_outer
@@ -217,6 +224,7 @@ explore: hris_termination_details {
     relationship: one_to_one
     sql_on: ${dim_contracts.client_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
   }
+
 }
 
 explore: deel_hr_activation {
