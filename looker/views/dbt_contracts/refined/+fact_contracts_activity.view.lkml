@@ -27,17 +27,17 @@ view: +fact_contracts_activity {
     label: "Parameter: Breakdown dimension selector"
     allowed_value: {label: "Worker: Hiring Country" value: "worker_hiring_country"}
     allowed_value: {label: "Worker: Country" value: "worker_country"}
-    allowed_value: {label: "Worker: Hiring Region" value: "worker_hiring_region"}
+    allowed_value: {label: "[WIP] Worker: Hiring Region" value: "worker_hiring_region"}
     allowed_value: {label: "Worker: Job Title Group" value: "worker_job_title_group"}
     allowed_value: {label: "Worker: Seniority" value: "worker_seniority"}
-    allowed_value: {label: "Worker: Gender" value: "worker_gender"}
+    allowed_value: {label: "[WIP] Worker: Gender" value: "worker_gender"}
     allowed_value: {label: "Worker: Employment Type" value: "worker_employment_type"}
-    allowed_value: {label: "Worker: Contract Duration" value: "worker_contract_duration"}
-    allowed_value: {label: "Worker: Is Remote" value: "worker_remote"}
-    allowed_value: {label: "Worker: Time Zone" value: "worker_time_zone"}
+    allowed_value: {label: "[WIP] Worker: Contract Duration" value: "worker_contract_duration"}
+    allowed_value: {label: "[WIP] Worker: Is Remote" value: "worker_remote"}
+    allowed_value: {label: "[WIP] Worker: Time Zone" value: "worker_time_zone"}
     allowed_value: {label: "Worker: Age Bucket" value: "worker_age_bucket"}
     allowed_value: {label: "Org: Country" value: "org_country"}
-    allowed_value: {label: "Org: Region" value: "org_region"}
+    allowed_value: {label: "[WIP] Org: Region" value: "org_region"}
     allowed_value: {label: "Org: Industry" value: "org_industry"}
     allowed_value: {label: "Org: Segment Size" value: "org_segment_size"}
     allowed_value: {label: "Org: Segment" value: "org_segment"}
@@ -69,7 +69,7 @@ view: +fact_contracts_activity {
             when {% parameter breakdown_dimension_selector %} = 'org_industry' then ${industry}
             when {% parameter breakdown_dimension_selector %} = 'org_segment_size' then ${company_size_segment}
             when {% parameter breakdown_dimension_selector %} = 'org_segment' then ${company_segment}
-            when {% parameter breakdown_dimension_selector %} = 'worker_remote' then ${is_worker_remote}
+            when {% parameter breakdown_dimension_selector %} = 'worker_remote' then 'WIP'
          end
             ;;
     description: "Use this dimension to dinamically control displayed dimensions. Thanks to this you don't need to manually edit a chart or table and select new dimension. Just use Parameter: Breakdown dimension selector."
@@ -159,12 +159,6 @@ view: +fact_contracts_activity {
     type: string
     group_label: "Contract Core Info"
     sql: concat(${date_raw}, ${contract_id}) ;;
-  }
-
-  dimension: is_worker_remote {
-    type: yesno
-    group_label: "Worker fields"
-    sql: ${country} != ${hiring_country} ;;
   }
 
 
