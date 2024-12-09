@@ -83,4 +83,13 @@ view: +gross_to_net_payroll_reports {
     drill_fields: [detail*]
   }
 
+  measure: count_deleted_g2n {
+    type: count_distinct
+    label: "Count Deleted G2N"
+    sql: ${g2n_report_id} ;;
+    description: "Number of G2N reports that have been deleted"
+    filters: [deleted_at_date: "-NULL"]
+    drill_fields: [detail*]
+  }
+
 }
