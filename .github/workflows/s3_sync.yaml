@@ -87,15 +87,15 @@ jobs:
       run: |
         if [[ "${files_to_sync}" == "all" ]]; then
           echo "Syncing all files to ${S3_PATH}"
-          aws sync airflow/dags ${S3_PATH}/dags --delete
+          aws s3 sync airflow/dags ${S3_PATH}/dags --delete
 
         elif [[ "${files_to_sync}" == "dags" ]]; then
           echo "Syncing dags to ${S3_PATH}"
-          aws sync airflow/dags ${S3_PATH}/dags --delete --exclude "dbt/*"
+          aws s3 sync airflow/dags ${S3_PATH}/dags --delete --exclude "dbt/*"
 
         elif [[ "${files_to_sync}" == "dbt" ]]; then
           echo "Syncing dbt files to ${S3_PATH}"
-          aws sync airflow/dags/dbt ${S3_PATH}/dags/dbt --delete
+          aws s3 sync airflow/dags/dbt ${S3_PATH}/dags/dbt --delete
 
         elif [[ "${files_to_sync}" == "airflow_infra" ]]; then
           pip3 download -r "airflow/requirements.txt" -d "airflow/plugins"
@@ -116,5 +116,6 @@ jobs:
 
         else
           echo "Invalid files_to_sync value: ${files_to_sync}. The value must be one of: all | dbt | dags | airflow_infra"
+          exit 1
         fi
 
