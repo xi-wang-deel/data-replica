@@ -44,7 +44,7 @@ state_change_summary_one_row as (
 ),
 
 final_summary as (
-    select listagg('Following Warehouse state changed on ' || try_to_date(current_date - 1) || ': ' || nullif(summary_message, '')) as message
+    select listagg('Following Warehouse state changed on ' || try_to_date(current_date - 1) || ': ' || nullif(summary_message || '\n\n cc: <!subteam^S07T0112Q5U|data-platform-oncall-engineers> ', '')) as message
     from state_change_summary_one_row
     where nullif(summary_message, '') is not null
     group by summary_message
