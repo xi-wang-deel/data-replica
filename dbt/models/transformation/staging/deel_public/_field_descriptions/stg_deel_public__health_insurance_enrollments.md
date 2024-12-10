@@ -55,3 +55,15 @@ Timestamp when the record is created
 {% docs deel_public_health_insurance_enrollments__updated_at %}
 Timestamp when the record is updated
 {% enddocs %}
+
+{% docs deel_public_health_insurance_enrollments__is_worldwide %}
+Indicates true if the extended coverage toggle is turned on
+{% enddocs %}
+
+{% docs deel_public_health_insurance_enrollments__plan_type %}
+Type of the health insurance plan. (standard, premium etc)
+{% enddocs %}
+
+{% docs deel_public_health_insurance_enrollments__cancelled_at %}
+Timestamp when the health insurance is cancelled
+{% enddocs %}

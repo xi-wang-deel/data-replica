@@ -73,3 +73,15 @@ models:
       - name: updated_at
         description: |
           {{ doc("deel_public_health_insurance_enrollments__updated_at") }}
+
+      - name: is_worldwide
+        description: |
+          {{ doc("deel_public_health_insurance_enrollments__is_worldwide") }}
+
+      - name: plan_type
+        description: |
+          {{ doc("deel_public_health_insurance_enrollments__plan_type") }}
+
+      - name: cancelled_at
+        description: |
+          {{ doc("deel_public_health_insurance_enrollments__cancelled_at") }}

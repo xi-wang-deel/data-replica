@@ -24,6 +24,13 @@ with final as (
         -- Strings
         status,
         enrollment_type,
+        plan_type,
+
+        -- Numerics
+        price_when_subscribed,
+
+        -- Booelans
+        is_worldwide,
 
         -- Numerics
         price_when_subscribed,

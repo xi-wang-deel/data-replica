@@ -22,15 +22,20 @@ with final as (
         -- Strings
         status,
         enrollment_type,
+        plan_type,
 
         -- Numerics
         price_when_subscribed,
+
+        -- Booelans
+        is_worldwide,
 
         -- Dates
         next_invoicing_date,
         start_date,
 
         -- Timestamps
+        cancelled_at,
         created_at,
         updated_at
 
