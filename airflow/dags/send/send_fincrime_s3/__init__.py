@@ -72,8 +72,34 @@ TABLES_TO_EXPORT = {
         "add_date_folder": False,  # adds a date folder to the s3 path (YYYYMMDD)
         "file_format": "json_format",
         "compression": "None",
-        "single_file": True
-    }
+        "single_file": True,
+    },
+    # These are using a different schema than dbt_s3_unload
+    "admin_panel_sales_crediting_arr": {
+        "s3_path": "external_data/admin_panel/admin_panel_sales_crediting_arr",
+        "file_format": "csv_format",
+        "schema": "dbt_deel_admin_panel",
+    },
+    "admin_panel_sales_crediting_bookings": {
+        "s3_path": "external_data/admin_panel/admin_panel_sales_crediting_bookings",
+        "file_format": "csv_format",
+        "schema": "dbt_deel_admin_panel",
+    },
+    "admin_panel_sales_crediting_new_logos": {
+        "s3_path": "external_data/admin_panel/admin_panel_sales_crediting_new_logos",
+        "file_format": "csv_format",
+        "schema": "dbt_deel_admin_panel",
+    },
+    "admin_panel_sales_crediting_bookings_live": {
+        "s3_path": "external_data/admin_panel/admin_panel_sales_crediting_bookings_live",
+        "file_format": "csv_format",
+        "schema": "dbt_deel_admin_panel",
+    },
+    "admin_panel_sales_crediting_arr_live": {
+        "s3_path": "external_data/admin_panel/admin_panel_sales_crediting_arr_live",
+        "file_format": "csv_format",
+        "schema": "dbt_deel_admin_panel",
+    },
 }
 
 # TODO: Check possibility of sending file compressed. if so, create a new SF Stage.
@@ -81,7 +107,9 @@ TABLES_TO_EXPORT = {
 #       or separate into different dags??
 
 
-def extract_delta(start_date, end_date, table_name, file_size=10485760, single_file=False, **context):
+def extract_delta(
+    start_date, end_date, table_name, file_size=10485760, single_file=False, **context
+):
     """Runs the dbt model to build the daily extraction table and outputs unload to s3 query"""
     # imports inside the function according to AF's best practices
     import os
@@ -90,6 +118,7 @@ def extract_delta(start_date, end_date, table_name, file_size=10485760, single_f
     s3_path = TABLES_TO_EXPORT[table_name].get("s3_path")
     is_delta = TABLES_TO_EXPORT[table_name].get("is_delta")
     file_format = TABLES_TO_EXPORT[table_name].get("file_format", "csv_pipe_separated")
+    schema = TABLES_TO_EXPORT[table_name].get("schema", "dbt_s3_unload")
     raw_db = os.getenv("SNOWFLAKE_RAW_DB", "DEV_RAW")
     outbound_integrations_db = os.getenv("SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB")
     add_date_folder = TABLES_TO_EXPORT[table_name].get("add_date_folder", False)
@@ -111,7 +140,9 @@ def extract_delta(start_date, end_date, table_name, file_size=10485760, single_f
 
         # Added this if because the command removes the file extension for Single file copies
         if single_file:
-            csv_file_name = f"{table_name}" + ".json" if file_format == "json_format" else ".csv"
+            csv_file_name = (
+                f"{table_name}" + ".json" if file_format == "json_format" else ".csv"
+            )
         else:
             csv_file_name = f"{table_name}"
 
@@ -122,7 +153,7 @@ def extract_delta(start_date, end_date, table_name, file_size=10485760, single_f
     unload_sql = f"""
         USE SCHEMA {raw_db}.API;
         COPY INTO @S3_STAGE_LOOKER_EXPORTS/{s3_path}/{csv_file_name}
-        from {outbound_integrations_db}.dbt_s3_unload.{table_name}
+        from {outbound_integrations_db}.{schema}.{table_name}
         FILE_FORMAT = (FORMAT_NAME = '{file_format}'
                       {f'COMPRESSION = {compression}' if compression else ''} )
         OVERWRITE = TRUE
@@ -152,7 +183,7 @@ default_args = {
 dag = DAG(
     dag_id=get_current_folder_name(),  # send_fincrime_s3
     schedule_interval="30 3 * * *" if is_prod() else None,  # every day at 3:30 UTC
-    tags=["fincrime", "extraction", "s3_dump", "daily"],
+    tags=["fincrime", "outbound", "extraction", "s3_dump", "daily"],
     default_args=default_args,
     description="Daily dag to unload",
     # sla_miss_callback=slack_miss_sla,
@@ -173,7 +204,7 @@ for table, configs in TABLES_TO_EXPORT.items():
             "end_date": "{{ data_interval_end | ds }}",
             "table_name": table,
             "file_size": configs.get("file_size", 10485760),
-            "single_file": configs.get("single_file", False)
+            "single_file": configs.get("single_file", False),
         },
     )
 
