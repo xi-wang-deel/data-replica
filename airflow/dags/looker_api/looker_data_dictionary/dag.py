@@ -1,20 +1,27 @@
+import os
+import logging
+
 from datetime import datetime, timedelta
-from airflow.decorators import dag, task, task_group
+
+from airflow.decorators import dag
+from airflow.utils.task_group import TaskGroup
+from airflow.decorators import task
+
+from deel_custom_packages.utils.aws_utils import Secrets
+
 from dag_owners.owners import get_owner
+from deel_custom_packages.utils.airflow_utils import is_prod
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.utils.slack_utils import slack
-from looker_api.looker_data_dictionary.utils.looker_dictionary_utils import execute
-from looker_api.looker_data_dictionary.utils.views_sql_table_utils import (
-    get_looker_file_paths,
-    parse_lokml_views,
-    insert_snowflake,
-)
-from looker_api.looker_data_dictionary.utils.looker_data_getter import (
-    LookerDataGetter,
-    CONFIGS,
-    get_dashboards,
-    get_dashboard_elements,
-)
+
+from deel_custom_packages.operators.looker import LookerIngestionOperator
+from deel_custom_packages.hooks.looker_sdk_hook import LookerDatasets
+
+import looker_api.looker_data_dictionary.utils.looker_dictionary_utils as looker_dictionary_extractor
+import looker_api.looker_data_dictionary.utils.views_sql_table_utils as looker_views_extractor
+
+
+logger = logging.getLogger("airflow.task")
 
 default_args = {
     "owner": get_owner("data_platform"),
@@ -26,6 +33,16 @@ default_args = {
     "retry_delay": timedelta(minutes=5),
 }
 
+extraction_config = {
+    "snowflake_database": os.environ.get("SNOWFLAKE_RAW_DB"),
+    "snowflake_schema": "API",
+    "snowflake_role": "LOADER" if is_prod() else "DEVELOPER",
+    "snowflake_warehouse": "LOADING" if is_prod() else "DEV",
+    "looker_base_url" : Secrets.get_secret("LOOKER_BASE_URL"),
+    "looker_credentials_client_id" : Secrets.get_secret("AIRFLOW_LOOKER_CLIENT_ID"),
+    "looker_credentials_client_secret" : Secrets.get_secret("AIRFLOW_LOOKER_CLIENT_SECRET")
+}
+
 
 @dag(
     schedule="45 2 * * *",
@@ -35,53 +52,89 @@ default_args = {
     tags=["looker", "api", "data dictionary"],
     default_args=default_args,
     description="Gets All Looker Models and explores to build Looker's data dictionary.",
+    dagrun_timeout=timedelta(minutes=120),
 )
 def looker_data_dictionary():
 
     @task
-    def run_etl(**context):
-        execute()
+    def start():
+        logger.info("Starting Looker data ingestion DAG.")
 
     @task
-    def get_data_from_config(config: dict):
-        """
-        Gets data for the looker endpoints, using the LookerDataGetter().
-        All data from defined in the CONFIG
-        """
-        LookerDataGetter(**config).execute_etl()
+    def end():
+        logger.info("Finishing Looker data ingestion DAG.")
 
     @task
-    def load_dashboards():
-        return get_dashboards()
+    def extract_looker_dictionary_data():
+        logger.info("Starting looker data dictionary tables data extraction.")
+        looker_dictionary_extractor.execute()
 
-    @task
-    def load_dashboard_elements(ids):
-        get_dashboard_elements(ids, batch_size=25, threads=4, timeout=2000)
+    with TaskGroup(group_id="looker_boards_ingestion") as looker_boards_ingestion:
+        ingest_looker_boards = LookerIngestionOperator(
+            task_id="ingest_looker_boards",
+            target_dataset=LookerDatasets.ALL_BOARDS,
+            **extraction_config
+        )
 
-    @task_group(group_id="view_sql_table_tasks")
-    def views_sql_table():
-        # @task
-        # def get_file_paths():
-        #     return
+        ingest_looker_board_items = LookerIngestionOperator(
+            task_id="ingest_looker_board_items",
+            target_dataset=LookerDatasets.ALL_BOARD_ITEMS,
+            **extraction_config
+        )
 
+        ingest_looker_content_validation = LookerIngestionOperator(
+            task_id="ingest_looker_content_validation",
+            target_dataset=LookerDatasets.CONTENT_VALIDATION,
+            **extraction_config
+        )
+
+        [ingest_looker_boards, ingest_looker_board_items, ingest_looker_content_validation]
+
+    with TaskGroup(group_id="looker_dashboards_ingestion") as looker_dashboards_ingestion:
+        ingest_looker_dashboards = LookerIngestionOperator(
+            task_id="ingest_looker_dashboards",
+            target_dataset=LookerDatasets.ALL_DASHBOARDS,
+            **extraction_config
+        )
+
+        ingest_looker_dashboards_elements = LookerIngestionOperator(
+            task_id="ingest_looker_dashboards_elements",
+            target_dataset=LookerDatasets.DASHBOARD_ELEMENTS,
+            looker_requests_parameters={
+                "dashboards": """
+                    {{
+                        ti.xcom_pull(task_ids='looker_dashboards_ingestion.ingest_looker_dashboards',key='return_value')
+                    }}
+                """.strip(),
+                "batch_size": 25
+            },
+            **extraction_config
+        )
+
+        ingest_looker_dashboards >> ingest_looker_dashboards_elements
+
+    with TaskGroup(group_id="extract_view_sql_table_tasks") as extract_view_sql_table_tasks:
         @task
         def parse_views():
-            file_paths = get_looker_file_paths()
-            return parse_lokml_views(file_paths)
+            file_paths = looker_views_extractor.get_looker_file_paths()
+            return looker_views_extractor.parse_lokml_views(file_paths)
 
         @task
         def load_snowflake(data):
-            insert_snowflake(data)
+            looker_views_extractor.insert_snowflake(data)
 
         load_snowflake(parse_views())
 
-    all_other_data = get_data_from_config.expand(config=CONFIGS)
-    [
-        run_etl(),
-        all_other_data,
-        load_dashboard_elements(load_dashboards()),
-        views_sql_table(),
-    ]
+    (
+        start() >>
+        [
+            extract_looker_dictionary_data(),
+            looker_dashboards_ingestion,
+            looker_boards_ingestion,
+            extract_view_sql_table_tasks
+        ] >>
+        end()
+    )
 
 
 looker_data_dictionary()
