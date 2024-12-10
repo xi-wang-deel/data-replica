@@ -542,6 +542,12 @@ line_item_approval as (
     where ap.approval_policy_domain = 'payment_items'
 ),
 
+earned_wage_access_orgs as (
+    select
+        ewa_organizations_id
+    from {{ ref('deel_earned_wage_access__organizations')}}
+),
+
 final as (
     select
         -- IDs
@@ -719,6 +725,7 @@ final as (
         org.is_whitelabel_enabled,
         org.is_skip_severance_deposit_enabled,
         org.is_skip_sensitive_severance_deposit_enabled,
+        iff(ewa.ewa_organizations_id is null, false, true) as is_earned_wage_access_enabled,
 
         -- Booleans - Product Interest
         coalesce(point.organization_id is not null, false) as has_product_interest,
@@ -901,6 +908,8 @@ final as (
             on org.organization_id = bgc_orgs.organization_id
         left join line_item_approval as lia
             on org.organization_id = lia.organization_id
+        left join earned_wage_access_orgs as ewa
+            on org.organization_id = ewa.ewa_organizations_id
 
 )
 

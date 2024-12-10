@@ -187,6 +187,10 @@ models:
       - name: is_self_signup
         description: "True/False - did the profile sign up by themselves"
 
+      - name: is_earned_wage_access_user
+        description: |
+          {{ doc("int_profile__is_earned_wage_access_user") }}
+
       - name: days_from_dispute_to_cdd1_approval
         description: "Number of days from dispute to CDD1 approval"
 

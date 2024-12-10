@@ -373,6 +373,12 @@ mass_uploads as (
     group by 1
 ),
 
+earned_wage_access_workers as (
+    select
+        ewa_workers_id
+    from {{ ref('deel_earned_wage_access__workers')}}
+),
+
 final as (
     select distinct
         bp.profile_id,
@@ -468,6 +474,7 @@ final as (
             and is_opportunity_with_that_domain = false
             and is_first_profile_with_domain = true, true, false
         ) as is_self_signup,
+        iff(ewa.ewa_workers_id is null, false, true) as is_earned_wage_access_user,
         dd2.days_from_dispute_to_cdd1_approval,
         mass_uploads.count_ic_mass_work_uploads,
         mass_uploads.count_ic_mass_work_uploads_with_errors,
@@ -567,6 +574,8 @@ final as (
             on bp.profile_id = demo_profiles.demo_profile_id
         left join mass_uploads as mass_uploads
             on bp.profile_id = mass_uploads.profile_id
+        left join earned_wage_access_workers as ewa
+            on bp.profile_id = ewa.ewa_workers_id
 )
 
 select *

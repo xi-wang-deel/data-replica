@@ -1,6 +1,4 @@
-
-
-# base_organization.sql
+# base_organization
 
 {% docs base_organization__organization_id %}
 "Unique key"
@@ -177,6 +175,10 @@ Is the email daily digest activated for this organization
 
 {% docs base_organization__is_using_api %}
 True if organization uses API
+{% enddocs %}
+
+{% docs base_organization__is_earned_wage_access_enabled %}
+True if Earned Wage Access is enabled
 {% enddocs %}
 
 {% docs base_organization__has_product_interest %}

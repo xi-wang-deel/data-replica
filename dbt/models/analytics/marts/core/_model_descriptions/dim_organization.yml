@@ -854,6 +854,10 @@ models:
         description: |
           {{ doc("stg_deel_credit_control__credit_control_actions__has_blocked_withdrawals_from_balance") }}
 
+      - name: is_earned_wage_access_enabled
+        description: |
+          {{ doc("base_organization__is_earned_wage_access_enabled") }}
+
       - name: is_written_off
         description: |
           {{ doc("stg_deel_credit_control__credit_control_actions__is_written_off") }}

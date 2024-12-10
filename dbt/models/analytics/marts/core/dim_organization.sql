@@ -545,6 +545,7 @@ final as (
         base_organization.has_entities_w_eor_notifications_enabled,
         base_organization.has_blocked_withdrawals_from_balance,
         base_organization.is_written_off,
+        base_organization.is_earned_wage_access_enabled,
 
         -- Dates
         base_organization.first_payment_date_including_deposits,

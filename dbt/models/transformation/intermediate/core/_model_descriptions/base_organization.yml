@@ -319,6 +319,10 @@ models:
         description: |
           {{ doc("base_organization__is_using_api") }}
 
+      - name: is_earned_wage_access_enabled
+        description: |
+          {{ doc("base_organization__is_earned_wage_access_enabled") }}
+
       - name: has_product_interest
         description: |
           {{ doc("base_organization__has_product_interest") }}

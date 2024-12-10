@@ -36,6 +36,10 @@ True/False - checks if this is the first profile for this domain
 True/False - checks if the profile was self signed up. To be True, the check has to pass the following conditions domain_type = 'professional_domain' and team_status in ('no_team', 'team_owner') and org_status in ('no_org', 'org_owner') and is_opportunity_with_that_domain = false and is_first_profile_with_domain = true
 {% enddocs %}
 
+{% docs int_profile__is_earned_wage_access_user %}
+True if Earned Wage Access is enabled for this user
+{% enddocs %}
+
 {% docs int_profile__card_user_id %}
 Deel card user id
 {% enddocs %}

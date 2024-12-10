@@ -81,6 +81,7 @@ final as (
         i.is_opportunity_with_that_domain,
         i.is_first_profile_with_domain,
         i.is_self_signup,
+        i.is_earned_wage_access_user,
         i.days_from_dispute_to_cdd1_approval,
         i.count_ic_mass_work_uploads,
         i.count_ic_mass_work_uploads_with_errors,
