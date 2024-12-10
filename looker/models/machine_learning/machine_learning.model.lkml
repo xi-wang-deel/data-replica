@@ -12,6 +12,8 @@ include: "/looker/views/dbt_marketing/*/*salesforce_users.view.lkml"
 
 include: "/looker/views/dbt_postgres_rds/dim_organization.view.lkml"
 
+include: "/looker/views/dbt_core/base/dim_product_features.view.lkml"
+
 
 
 ################
@@ -68,6 +70,13 @@ explore: organization_product_recommendations {
     relationship: many_to_one
     fields: [salesforce_users.manager_name]
     sql_on: ${dim_organization.csm_id} = ${salesforce_users.user_id} ;;
+  }
+
+  join: dim_product_features {
+    from: dim_product_features
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization_product_recommendations.product} = ${dim_product_features.feature_name} ;;
   }
 }
 
