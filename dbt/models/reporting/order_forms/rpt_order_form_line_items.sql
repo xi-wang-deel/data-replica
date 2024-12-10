@@ -269,7 +269,7 @@ sfdc_recurring_products as (
         oli.product_code,
         oli.product_code in (
             'EOR',
-            'IC', 'IC-P',
+            'IC', 'IC-P', 'DCP', 'DCE',
             'SHD', 'SHD-A',
             'PEO-T1', 'PEO-T2',
             'USP',
@@ -284,7 +284,6 @@ sfdc_recurring_products as (
     where
         -- o.deal_type = 'Committed' -- excluded due to synced OFs to non-Committed deal_type
         o.deal_room_status = 'WON'
-        and oli.product_code != 'GP End of the Year Report' -- manual exclusion
         and oli.order_form_year is not null
 ),
 
@@ -323,13 +322,10 @@ sfdc_of_line_items as (
         case
             when oli.product_code = 'GP End of the Year Report' then 1
             else
-                coalesce(
-                    oli.order_form_duration,
-                    greatest_ignore_nulls(
-                        datediff(month, product_start_date, product_end_date + interval '1 day'),
-                        1
-                    ) -- Assumes minimum 1 month
-                )
+                greatest_ignore_nulls(
+                    datediff(month, product_start_date, product_end_date + interval '1 day'),
+                    1
+                ) -- Assumes minimum 1 month
         end as product_duration_months,
 
         rp.product_code is not null as is_recurring,
@@ -485,8 +481,8 @@ final as (
         case when product_year = 1 then committed_quantity end as year_1_committed_quantity,
         case when product_year = 1 then committed_primary_recurring_quantity end as year_1_committed_primary_recurring_quantity
 
-
     from union_sources
+    where {{ filter_out_test_org_id('organization_id') }}
 )
 
 select *

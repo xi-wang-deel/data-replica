@@ -115,7 +115,7 @@ DHR-P,dhr,hris,,FALSE,FALSE
 SWE-O-C-Reports to pension providers,gp,payroll,,FALSE,FALSE
 NLD-O-C-Employee enrollment and registration,gp,payroll,,FALSE,FALSE
 AUS-O-C-ATO PAYG Lodgement via STP,gp,payroll,,FALSE,FALSE
-Payroll Registration Setup & Service Fee,gp,payroll,OTHER,FALSE,FALSE
+Payroll Registration Setup & Service Fee,usp,payroll,OTHER,FALSE,FALSE
 PEO-T1,peo,peo,PEO,TRUE,TRUE
 Parallel Payroll Fee,gp,payroll,GP,FALSE,TRUE
 MOB-EOR,mob,mobility,EOR,FALSE,TRUE
