@@ -51,20 +51,11 @@ with final as (
 
         -- Timestamps
         submitted_at,
-        updated_at
+        updated_at,
 
         -- JSON
+        try_parse_json(answer_value) as value
     from {{ ref('typeform_api_data') }}
-    where
-        organization_id is not null
-        and endpoint in (
-            'dMKUxHlw',
-            'fiTacGjM',
-            'mgUwvsKu',
-            'dkXv5BrB',
-            'mChFUBrz',
-            'Stclo3y1'
-        ) -- filter to only include intended surveys
 )
 
 select *

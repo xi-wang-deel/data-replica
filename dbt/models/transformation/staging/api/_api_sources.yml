@@ -64,6 +64,7 @@ sources:
       - name: captivateiq_assumptions
       - name: captivateiq_employees
       - name: zd_support_root_cause_records
+      - name: typeform_questions
 
   - name: slack_api
     database: RAW

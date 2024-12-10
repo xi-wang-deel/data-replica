@@ -10,6 +10,18 @@
 with typeform_api_data as (
     select *
     from {{ ref('stg_typeform_deel__api_data') }}
+    where
+        organization_id is not null
+        and endpoint in (
+            'dMKUxHlw',
+            'fiTacGjM',
+            'mgUwvsKu',
+            'dkXv5BrB',
+            'mChFUBrz',
+            'Stclo3y1',
+            'pagiY5uG',
+            'Ku4xnuGR'
+        ) -- filter to only include intended surveys
 ),
 
 dim_typeform_questions as (

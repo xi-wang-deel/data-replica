@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: int_big_dot_course_product_mapping
+    config:
+      group: sales
     description: |
       Data Owner: Trevor Pahigian, Revenue & Growth
 
