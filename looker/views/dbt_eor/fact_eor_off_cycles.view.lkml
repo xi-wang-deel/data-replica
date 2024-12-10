@@ -10,6 +10,12 @@ view: fact_eor_off_cycles {
     sql: ${TABLE}."CONTRACT_ID" ;;
   }
 
+  dimension: payroll_event_external_id {
+    type: string
+    description: "EOR off cycle payroll event ID"
+    sql: ${TABLE}.payroll_event_external_id ;;
+  }
+
   dimension_group: created {
     type: time
     description: "Invoice creation date"

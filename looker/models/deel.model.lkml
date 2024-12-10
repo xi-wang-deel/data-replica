@@ -60,6 +60,7 @@ include: "../views/dbt_deel_hr/*/*dim_hris_profile_demographics.view.lkml"
 include: "../views/dbt_eor/*/*dim_eor_contracts.view.lkml"
 include: "../views/dbt_eor/dim_core_ops_country_owner.view.lkml"
 include: "../views/dbt_eor/*/*i9_sections_1.view.lkml"
+include: "../views/dbt_eor/fact_eor_off_cycles.view.lkml"
 
 
 include: "../views/dbt_finance/*/*contract_deposits.view.lkml"
@@ -1732,6 +1733,20 @@ explore: fact_invoices {
     type: left_outer
     relationship: many_to_one
     sql_on: ${organization.legal_entity_country_code} = ${legal_entity_country_details.alpha_2} ;;
+  }
+
+  join: fact_eor_off_cycles {
+    view_label: " Fact EOR Off Cycles"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${fact_invoices.invoice_id} = ${fact_eor_off_cycles.invoice_id} ;;
+  }
+
+  join: fact_payroll_cycles {
+    view_label: "Payroll Cycles"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_eor_off_cycles.payroll_event_external_id} = ${fact_payroll_cycles.payroll_event_id} ;;
   }
 
 }
