@@ -333,6 +333,18 @@ explore: treasury_cash_classified {
   }
 }
 
+explore: rpt_treasury_liquidity {
+  label: "Treasury Liquidity"
+  view_label: "» Treasury Liquidity"
+  description: "Cash Base Assets and Liabilities"
+}
+
+explore: rpt_treasury_liquidity_unpivot {
+  label: "Treasury Liquidity Unpivot"
+  view_label: "» Treasury Liquidity Unpivot"
+  description: "Pivoted table of the rpt_treasury_liquidity explore"
+}
+
 explore: rpt_treasury_liquidity_daily_unpivot {
   label: "Treasury Liquidity Daily Unpivot"
   view_label: "» Treasury Liquidity Daily Unpivot"
