@@ -141,7 +141,8 @@ with final as (
         end as fx_exchange_fee_local_currency,
         rates['rates'][currency]::float as invoice_local_currency_rate,
         rates['rates'][payment_currency]::float as invoice_payment_local_currency_rate,
-
+        rates['risks'][currency]::numeric(38, 8) as invoice_fx_risks,
+        rates['risk']::numeric(38, 8) as invoice_fx_risk,
         -- Booleans
         coalesce(contract_id in (-200, -223, -218), false) as is_parent_invoice,
         preserve,

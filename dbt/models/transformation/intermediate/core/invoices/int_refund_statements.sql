@@ -91,6 +91,7 @@ final as (
         'https://admin.deel.network/invoices/single/' || i.invoice_id as admin_dash_link,
         i.cancellation_reason,
         i.payment_method_type,
+        i.domain,
         -- Numerics
         i.shield_exchange_fee,
         i.sub_total,
@@ -114,6 +115,8 @@ final as (
         i.adjustment,
         i.fee_credit_applied,
         i.provider_variable,
+        i.invoice_fx_risks,
+        i.invoice_fx_risk,
         -- Booleans
         i.is_parent_invoice,
         i.preserve,

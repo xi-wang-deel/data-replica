@@ -409,3 +409,13 @@ Real reconciled amount of the payment statement, sum of all the related payment 
 {% docs stg_deel_public__invoice__domain %}
 Invoice Domain - invoice attribution to a product
 {% enddocs %}
+
+{% docs stg_deel_public__invoice__invoice_fx_risks %}
+(1/2) rate metadata for 'fx_risks' used in revenue models for fx rate attached to invoice. When absent we choose fx conversion
+second field that can be filled on invoice metadata
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__invoice_fx_risk %}
+(2/2) rate metadata for 'fx_risk' used in revenue models for fx rate attached to invoice. When absent we choose fx conversion
+second field that can be filled on invoice metadata.
+{% enddocs %}

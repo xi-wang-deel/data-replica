@@ -1,4 +1,4 @@
--- fact_invoice_refund_statements
+-- dim_invoice_refund_statements.sql
 
 {{ config(
     materialized = 'view',
@@ -60,6 +60,7 @@ final as (
         admin_dash_link,
         cancellation_reason,
         payment_method_type,
+        domain,
         -- Numerics
         shield_exchange_fee,
         sub_total,
@@ -82,6 +83,8 @@ final as (
         adjustment,
         fee_credit_applied,
         provider_variable,
+        invoice_fx_risks,
+        invoice_fx_risk,
         -- Booleans
         is_parent_invoice,
         preserve,

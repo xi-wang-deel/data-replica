@@ -427,3 +427,15 @@ models:
       - name: _fivetran_synced
         description: |
           {{ doc("dim_invoice_payment_statements___fivetran_synced") }}
+
+      - name: domain
+        description: |
+          {{ doc("stg_deel_public__invoice__domain") }}
+
+      - name: invoice_fx_risks
+        description: |
+          {{ doc("stg_deel_public__invoice__invoice_fx_risks") }}
+
+      - name: invoice_fx_risk
+        description: |
+          {{ doc("stg_deel_public__invoice__invoice_fx_risk") }}
