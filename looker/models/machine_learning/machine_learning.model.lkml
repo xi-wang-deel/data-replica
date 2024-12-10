@@ -46,8 +46,6 @@ explore: fincrime_aml_risk_scoring_legal_entity {}
 explore: fincrime_transaction_monitoring_payments {}
 explore: fincrime_transaction_monitoring_withdrawals {}
 
-explore: adverse_media_articles {}
-
 # Transaction Monitoring review dash
 explore: workbench_transaction_monitoring_rules_hit {}
 
