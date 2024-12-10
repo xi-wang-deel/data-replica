@@ -64,3 +64,7 @@ Seconds between when the task was last reopened and when the task was last close
 {% docs int_ops_workbench_tasks__created_by_user_email %}
 The email address of the user who created the task.
 {% enddocs %}
+
+{% docs int_ops_workbench_tasks__is_deprecated_task %}
+Indicates if the task is deprecated in the task configuration.
+{% enddocs %}

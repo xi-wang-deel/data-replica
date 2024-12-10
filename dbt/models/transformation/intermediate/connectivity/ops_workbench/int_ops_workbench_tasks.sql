@@ -114,6 +114,7 @@ final as (
         coalesce(tasks.completed_at, current_timestamp) > tasks.due_at as is_breached_sla,
         tasks.is_task_completed,
         reopened.task_id is not null as is_reopened,
+        task_configs.source_type is null as is_deprecated_task,
 
         -- Numerics
         status_time.time_in_escalated_minutes,
@@ -151,7 +152,7 @@ final as (
             on tasks.assignee_id = assignee_ops.ops_user_id
         left join ops_users as creator_ops
             on tasks.created_by_user_id = creator_ops.ops_user_id
-        inner join {{ ref('stg_deel_ops_workbench__task_configurations') }} as task_configs
+        left join {{ ref('stg_deel_ops_workbench__task_configurations') }} as task_configs
             on tasks.task_configuration_id = task_configs.task_configuration_id
     where
         tasks.created_at > '2023-09-05 12:30' --select tasks that were created after the introduction of ops_workbench_task_logs table --noqa

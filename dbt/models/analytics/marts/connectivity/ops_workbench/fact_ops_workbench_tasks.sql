@@ -59,6 +59,8 @@ with final as (
 
         -- Semi-structured data
     from {{ ref('int_ops_workbench_tasks') }}
+    where is_deprecated_task = false  -- to-do: handle in the upstream
+
 )
 
 select *
