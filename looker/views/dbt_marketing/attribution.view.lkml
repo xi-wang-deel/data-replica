@@ -157,6 +157,7 @@ view: attribution {
         when ${marketing_campaigns.campaign_name} like '%abm%' then 'IND'
         when ${marketing_campaigns.campaign_name} like '%abtest%' then 'WW'
         when ${marketing_campaigns.utm_source} like '%nytimes%' then 'WW'
+        when ${marketing_campaigns.utm_medium} like '%paid-content-syndication%' then 'WW'
         when ${marketing_campaigns.utm_source} = 'facebook' AND ${marketing_campaigns.campaign_name} like '%ww%' then 'WW'
         when ${dim_country.region_tier} in ('AMS-T1','NAM-T1') then 'AMS-T1'
         when ${dim_country.region_tier} in ('AMS-T2','LATAM-T2') then 'AMS-T2'
