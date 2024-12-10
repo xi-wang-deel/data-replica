@@ -9,7 +9,7 @@ view: +unified_adjustments {
 
 ## Owner: Bohdan Karasov
 ## Created date: 05/21/24
-## Updated date: 05/21/24
+## Updated date: 12/10/24
 ## Description: Table surfacing expense adjustments made on an invoice along with organization and team information
 
 ##################
@@ -34,6 +34,32 @@ view: +unified_adjustments {
 
 #{
 
+  dimension: ai_review_result_group {
+    group_label: "Review Details"
+    sql: case when ${ai_reviewed_raw} is not null and ${ai_category_regulation_bopt_action} is null then 'Not attempted to review by AI because of lacking category rule'
+              when ${ai_reviewed_raw} is not null and ${ai_category_regulation_bopt_action} is not null then 'Attempted to be reviewed by AI' end;;
+    description: "AI review results groupped"
+  }
+
+  dimension: ai_review_result_subgroup {
+    group_label: "Review Details"
+    sql: case
+            -- Not attempted to review by AI because of lacking category rule
+            when ${ai_reviewed_raw} is not null and ${ai_category_regulation_bopt_action} is null and ${deel_adjustment_category_id} is null and ${adjustment_category_label} != 'Other - Expense' then 'Reason: Simple Category Rule not updated or complex rule not in Deel Engine'
+            when ${ai_reviewed_raw} is not null and ${ai_category_regulation_bopt_action} is null and ${deel_adjustment_category_id} is not null and ${adjustment_category_label} != 'Other - Expense' then 'Reason: Custom category name not reviewed'
+            when ${ai_reviewed_raw} is not null and ${ai_category_regulation_bopt_action} is null and ${deel_adjustment_category_id} is null and ${adjustment_category_label} = 'Other - Expense' then 'Reason: Category Other - Expense selected'
+
+            -- Attempted to be reviewed by AI
+            -- Not able to approve by AI
+            when ${ai_reviewed_raw} is not null and ${is_document_validated_by_ai} = false and ${ai_review_result} = 'AWAITING_REVIEW' and ${ai_category_regulation_bopt_action} is not null then 'Reason: Invalid attachment (Not clear invoice or receipt)'
+            when ${ai_reviewed_raw} is not null and ${is_document_validated_by_ai} = true and ${ai_review_result} = 'AWAITING_REVIEW' and ${ai_category_regulation_bopt_action} is not null then 'Reason: Over threshold or document does not meet requirments (missing information)'
+
+            -- Reviewed and correclty processed by AI
+            when ${ai_reviewed_raw} is not null and ${ai_review_result} = 'APPROVED' then 'Expense auto-approved by AI'
+            when ${ai_reviewed_raw} is not null and ${ai_review_result} = 'ESCALATED' then 'Expense escalated to PRM'
+            end;;
+    description: "AI review results groupped with details"
+  }
 
 #}
 
@@ -100,7 +126,7 @@ view: +unified_adjustments {
     type: count_distinct
     sql: ${adjustments_id} ;;
     description: "The number of verified adjustments by AI"
-    filters: [is_last_verification_done_by_ai: "true"]
+    filters: [ai_review_result_subgroup: "Expense auto-approved by AI"]
     drill_fields: [detail*]
   }
 

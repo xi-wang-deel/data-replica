@@ -12,7 +12,7 @@ view: unified_adjustments {
 
 ## Owner: Bohdan Karasov
 ## Created date: 05/21/24
-## Updated date: 10/18/24
+## Updated date: 12/10/24
 ## Description: Table surfacing expense adjustments made on an invoice along with organization and team information
 
 #}
@@ -31,12 +31,15 @@ view: unified_adjustments {
       adjustment_status,
       adjustment_title,
       adjustment_type,
+      adjustment_category_label,
       created_raw,
       reviewed_raw,
       original_currency,
       adjustment_amount,
       adjustment_amount_usd,
-      is_last_verification_done_by_ai
+      is_last_verification_done_by_ai,
+      ai_review_result,
+      ai_reviewed_raw
     ]
   }
 
@@ -276,6 +279,34 @@ view: unified_adjustments {
     description: "True if last verification was done by AI"
   }
 
+  dimension: ai_category_regulation_bopt_action {
+    group_label: "Review Details"
+    type: string
+    sql: ${TABLE}.ai_category_regulation_bopt_action ;;
+    description: "Category regulation BOPT action"
+  }
+
+  dimension: is_document_validated_by_ai {
+    group_label: "Review Details"
+    type: yesno
+    sql: ${TABLE}.is_document_validated_by_ai ;;
+    description: "True when document was validated by AI"
+  }
+
+  dimension: deel_adjustment_category_id {
+    group_label: "Adjustment Details"
+    type: string
+    sql: ${TABLE}.deel_adjustment_category_id ;;
+    description: "Reference to deel adjustment category when creating custom categories"
+  }
+
+  dimension: ai_review_result {
+    group_label: "Adjustment Details"
+    type: string
+    sql: ${TABLE}.ai_review_result ;;
+    description: "Status of adjustment after validation by AI"
+  }
+
   dimension_group: created {
     group_label: "Timestamps"
     type: time
@@ -353,7 +384,23 @@ view: unified_adjustments {
       year
     ]
     sql: ${TABLE}.reviewed_at ;;
-    description: "Timestamp of when the record was created."
+    description: "Timestamp of when the adjustment was reviewed"
+  }
+
+  dimension_group: ai_reviewed {
+    group_label: "Timestamps"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.ai_reviewed_at ;;
+    description: "Timestamp of when the adjustment was reviewed by AI"
   }
 
 
