@@ -1,5 +1,6 @@
 -- int_payment_statements
 
+
 {{
   config(
     materialized = 'incremental',

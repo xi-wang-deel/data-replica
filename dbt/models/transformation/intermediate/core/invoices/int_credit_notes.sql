@@ -1,5 +1,6 @@
 -- int_credit_notes
 
+
 {{
   config(
     materialized = 'incremental',

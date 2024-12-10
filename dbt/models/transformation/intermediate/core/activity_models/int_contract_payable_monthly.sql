@@ -14,12 +14,35 @@ with dim_date as (
     where date_trunc('month', date) <= date_trunc(month, current_date())
 ),
 
+base_invoices as (
+    {{ dbt_utils.union_relations(
+        [ref('int_child_invoices'),
+        ref('int_credit_notes')]
+    ) }}
+),
+
+invoice_atts as (
+    select
+        i.invoice_id,
+        i.contract_id,
+        i.parent_invoice_id,
+        atts.transformed_contract_oid,
+        atts.final_invoice_contract_type,
+        i.status,
+        i.type,
+        i.issued_at,
+        i.amount_usd
+    from base_invoices as i
+        left join {{ ref('int_invoice_attributes') }} as atts
+            on i.invoice_id = atts.invoice_id
+),
+
 saas_fees as (
     select
         parent_invoice_id,
         transformed_contract_oid,
         min(issued_at) as min_issued
-    from {{ ref('base_invoices') }}
+    from invoice_atts
     where
         contract_id = -208
         and status in ('processing', 'paid')
@@ -83,7 +106,7 @@ payable_invoice_base as (
         c.contract_type_main as contract_type,
         c.is_shielded,
         c.ic_is_premium_active,
-        i.amount_usd,
+        round(i.amount_usd, 2) as amount_usd,
         date_trunc(month, i.issued_at) as issued_month,
         case
             --request made by business controls to keep the payable status aligned with how we recognize revenue from those streams
@@ -92,8 +115,8 @@ payable_invoice_base as (
             when c.contract_type_main not in ('gp', 'ic') and i.status in ('pending', 'preprocessing', 'processing', 'paid', 'open') then true
             else false
         end as is_rev_recognition_aligned
-    from contracts as c
-        left join {{ ref('base_invoices') }} as i
+    from invoice_atts as i
+        left join contracts as c
             on c.contract_id = i.contract_id
         left join {{ ref('business_unit_contract_mapping') }} as bucm
             on i.final_invoice_contract_type = bucm.contract_type

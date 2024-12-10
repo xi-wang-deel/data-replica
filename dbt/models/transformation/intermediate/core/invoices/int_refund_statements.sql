@@ -1,5 +1,6 @@
 -- int_refund_statements
 
+
 {{
   config(
     materialized = 'incremental',

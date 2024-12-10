@@ -1,5 +1,6 @@
 -- int_child_invoices
 
+
 {{
   config(
     materialized = 'incremental',
