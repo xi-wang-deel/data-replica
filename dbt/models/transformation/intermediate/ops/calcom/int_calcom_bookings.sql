@@ -15,11 +15,11 @@ responses as ( --Aggregates in a list all the booking attendees
     select
         b.booking_id,
         array_to_string(
-            array_compact(array_agg(case when r.value:email::string != '' then r.value:email::string end)),
+            array_compact(array_agg(case when r.value:email::string != '' then lower(r.value:email::string) end)),
             ', '
         ) as attendees_email_list,
         array_to_string(
-            array_compact(array_agg(case when r.value:name::string != '' then r.value:name::string end)),
+            array_compact(array_agg(case when r.value:name::string != '' then lower(r.value:name::string) end)),
             ', '
         ) as attendees_name_list
     from bookings as b,
