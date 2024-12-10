@@ -24,7 +24,7 @@ dag = DAG(
         if datetime.datetime.utcnow().isoweekday() not in (6, 7)
         else "0 1-23/4 * * 6-7"
     ),
-    tags=["ddd_source", "ddd_subset"],
+    tags=["ddd_source", "ddd_subset", "ddd_secure"],
     default_args=default_args,
     description="Refresh source data models used for Customer Analytics (DDD)",
     catchup=False

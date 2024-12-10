@@ -5,7 +5,7 @@
     materialized = 'view',
     database = env_var('SNOWFLAKE_CUSTOMER_ANALYTICS_REPORTING_DB'),
     schema = 'people_us_west',
-    tags = ['ddd'],
+    tags = ['ddd', 'ddd_secure'],
     secure = True,
     alias = 'worker_terminations'
     )
