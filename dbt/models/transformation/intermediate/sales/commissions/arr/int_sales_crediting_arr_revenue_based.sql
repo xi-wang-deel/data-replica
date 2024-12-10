@@ -42,7 +42,9 @@ revenue_credits_working as (
             when r.revenue_stream_id in (29, 81, 84, 85, 111) then r.revenue_in_usd / 12 -- contractor services, equity implementation fees & entity_setup
             else r.invoice_amount_usd
         end as crediting_mrr,
-        row_number() over (partition by r.organization_id, r.contract_id, r.revenue_stream_id order by r.sales_revenue_date) as latest_invoice_rn,
+        row_number()
+            over (partition by r.organization_id, r.contract_id, r.revenue_stream_id order by r.sales_revenue_date asc, r.revenue_in_usd desc)
+            as latest_invoice_rn,
         r.is_credited_each_invoice
     from revenue as r
 
@@ -62,7 +64,7 @@ final as (
         sum(crediting_mrr) as crediting_mrr --aggregating here to move all entity_setup payments to one row
     from revenue_credits_working
     where
-        crediting_date >= '2024-06-01'
+        crediting_date >= '2024-12-01'
         and (is_credited_each_invoice or latest_invoice_rn = 1) -- remove later invoices for those where we only credit the first
     group by all
 )

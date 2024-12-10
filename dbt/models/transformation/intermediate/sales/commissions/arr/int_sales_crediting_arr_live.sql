@@ -14,7 +14,6 @@ with credits as (
 account_attribution as (
     select *
     from {{ ref('int_salesforce_accounts_daily') }}
-    where partition_date >= '2024-05-01'
 ),
 
 final as (

@@ -75,7 +75,7 @@ final as (
         crediting_mrr
     from contract_credits_working
     where
-        crediting_date >= '2024-06-01'
+        crediting_date >= '2024-12-01'
         and (is_credited_each_invoice or latest_invoice_rn = 1) -- remove later invoices for those where we only credit the first
 )
 

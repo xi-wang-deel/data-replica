@@ -5,17 +5,58 @@
     tags = 'hourly'
 ) }}
 
-
-
 with audits as (
     select * exclude (comp_split_proportion, split_credit_rank)
     from {{ ref('int_sales_crediting_arr_audits') }}
+    where crediting_date >= '2024-12-07' -- November conmp was finalised on 6/12 so we will take the new infra from 07/12 
+
 ),
 
 credit_logic as (
     select * exclude (current_date_crediting_date)
     from {{ ref('int_sales_crediting_arr_pre_audit') }}
-    where uid not in (select uid from audits)
+    where
+        uid not in (select uid from audits)
+        and crediting_date >= '2024-12-07' -- November conmp was finalised on 6/12 so we will take the new infra from 07/12 
+),
+
+historical_data as (
+    select
+        uid,
+        id,
+        account_id,
+        company_name,
+        organization_id,
+        crediting_owner_id,
+        contract_id,
+        crediting_date,
+        crediting_month,
+        contract_category,
+        crediting_value_rule,
+        revenue_stream_id,
+        crediting_mrr,
+        crediting_arr,
+        crediting_window_start,
+        crediting_window_end,
+        crediting_owner_email,
+        crediting_owner_name,
+        crediting_role,
+        crediting_owner_job_title,
+        crediting_owner_manager,
+        segment,
+        region,
+        sub_region,
+        crediting_status,
+        is_primary_territory,
+        snapshot_date,
+        is_live,
+        is_admin_synced,
+        is_audit_override,
+        audit_file_row,
+        is_credit_status_due,
+        is_credited
+    from {{ ref('stg_deel_historical_data__rpt_sales_crediting_arr') }}
+    where uid not in (select uid from credit_logic) -- needed to remove credits where the invoice failed and then repaid so the credit appears in the old snapshot and the new data
 ),
 
 final as (
@@ -24,6 +65,10 @@ final as (
     union all
 
     select * from credit_logic
+
+    union all
+
+    select * from historical_data
 )
 
 select * from final

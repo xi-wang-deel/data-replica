@@ -38,7 +38,6 @@ sales_crediting_arr as (
 owner_meta as (
     select *
     from {{ ref('int_salesforce_users_daily') }}
-    where partition_date >= '2024-05-01'
     qualify row_number() over (partition by partition_date, email order by role, user_id) = 1 -- where there are 2 roles for a user on the same day
 
 ),
@@ -46,7 +45,6 @@ owner_meta as (
 account_attribution as (
     select *
     from {{ ref('int_salesforce_accounts_daily') }}
-    where partition_date >= '2024-05-01'
 ),
 
 

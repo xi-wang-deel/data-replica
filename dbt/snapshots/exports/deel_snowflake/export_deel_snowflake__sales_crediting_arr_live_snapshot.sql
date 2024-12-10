@@ -38,6 +38,7 @@ select
     -- BOOLEANs
     is_admin_synced,
     is_credited,
+    is_primary_territory,
 
     -- DATEs
     crediting_date,

@@ -177,7 +177,7 @@ final as (
         imc.crediting_mrr
     from incremental_mrr_crediting as imc
     where
-        imc.crediting_date >= '2024-06-01'
+        imc.crediting_date >= '2024-12-01'
 
     union all
 
@@ -191,7 +191,7 @@ final as (
         hc.crediting_date::date as crediting_date,
         hc.crediting_mrr
     from hris_crediting as hc
-    where hc.crediting_date >= '2024-06-01'
+    where hc.crediting_date >= '2024-12-01'
 
 )
 

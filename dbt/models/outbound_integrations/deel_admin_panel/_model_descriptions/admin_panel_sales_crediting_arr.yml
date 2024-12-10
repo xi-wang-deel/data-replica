@@ -12,17 +12,12 @@ models:
       Slack Channel ID: U06MAQTMF40
 
     columns:
-      - name: id
-        description: |
-            {{ doc("rpt_sales_crediting_arr__id") }}
-        data_tests:
-          - unique
-
       - name: uid
         description: |
             {{ doc("rpt_sales_crediting_arr__uid") }}
         data_tests:
           - unique
+          - not_null
 
       - name: crediting_month
         description: |

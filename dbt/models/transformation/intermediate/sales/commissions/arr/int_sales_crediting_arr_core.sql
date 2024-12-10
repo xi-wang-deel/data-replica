@@ -125,7 +125,7 @@ final as (
         left join {{ ref('crediting_value_rev_streams') }} as cv
             on c.crediting_value_rule = cv.crediting_value_rule
 
-    where c.crediting_date >= '2024-06-01'
+    where c.crediting_date >= '2024-12-01'
 )
 
 select * from final

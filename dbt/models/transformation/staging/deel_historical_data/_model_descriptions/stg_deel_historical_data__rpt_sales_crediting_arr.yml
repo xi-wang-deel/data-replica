@@ -1,0 +1,114 @@
+version: 2
+
+models:
+  - name: stg_deel_historical_data__rpt_sales_crediting_arr
+    config:
+      group: sales
+    description: |
+      This model is the raw static copy of sales_crediting_arr as of 09/12/2024. It keeps the exact same structure as the referenced table.
+      Description: Old query for Sales Crediting ARR values used to provide historical data to MySales and reporting
+      Data Owner: Floss Pearson
+      Slack Channel ID: U06MAQTMF40
+
+    columns:
+      - name: id
+        description: |
+            {{ doc("stg_deel_historical_data_rpt_sales_crediting_arr__id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: uid
+        description: |
+            {{ doc("stg_deel_historical_data_rpt_sales_crediting_arr__uid") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: crediting_month
+        description: |
+            {{ doc("stg_deel_historical_data_rpt_sales_crediting_arr__crediting_month") }}
+
+      - name: account_id
+        description: |
+            {{ doc("stg_deel_historical_data_rpt_sales_crediting_arr__account_id") }}
+
+      - name: company_name
+        description: |
+            {{ doc("stg_deel_historical_data_rpt_sales_crediting_arr__company_name") }}
+
+      - name: crediting_owner_id
+        description: |
+            {{ doc("stg_deel_historical_data_rpt_sales_crediting_arr__crediting_owner_id") }}
+
+      - name: organization_id
+        description: |
+            {{ doc("stg_deel_historical_data_rpt_sales_crediting_arr__organization_id") }}
+
+      - name: contract_id
+        description: |
+            {{ doc("stg_deel_historical_data_rpt_sales_crediting_arr__contract_id") }}
+
+      - name: contract_category
+        description: |
+            {{ doc("stg_deel_historical_data_rpt_sales_crediting_arr__contract_category") }}
+
+      - name: crediting_value_rule
+        description: |
+            {{ doc("stg_deel_historical_data_rpt_sales_crediting_arr__crediting_value_rule") }}
+
+      - name: revenue_stream_id
+        description: |
+            {{ doc("stg_deel_historical_data_rpt_sales_crediting_arr__revenue_stream_id") }}
+
+      - name: crediting_window_start
+        description: |
+            {{ doc("stg_deel_historical_data_rpt_sales_crediting_arr__crediting_window_start") }}
+
+      - name: crediting_window_end
+        description: |
+            {{ doc("stg_deel_historical_data_rpt_sales_crediting_arr__crediting_window_end") }}
+
+      - name: crediting_date
+        description: |
+            {{ doc("stg_deel_historical_data_rpt_sales_crediting_arr__crediting_date") }}
+
+      - name: crediting_mrr
+        description: |
+            {{ doc("stg_deel_historical_data_rpt_sales_crediting_arr__crediting_mrr") }}
+
+      - name: crediting_arr
+        description: |
+            {{ doc("stg_deel_historical_data_rpt_sales_crediting_arr__crediting_arr") }}
+
+      - name: crediting_owner_team
+        description: |
+            {{ doc("stg_deel_historical_data_rpt_sales_crediting_arr__crediting_owner_team") }}
+
+      - name: crediting_owner_name
+        description: |
+            {{ doc("stg_deel_historical_data_rpt_sales_crediting_arr__crediting_owner_name") }}
+
+      - name: crediting_owner_email
+        description: |
+            {{ doc("stg_deel_historical_data_rpt_sales_crediting_arr__crediting_owner_email") }}
+
+      - name: crediting_owner_manager
+        description: |
+            {{ doc("stg_deel_historical_data_rpt_sales_crediting_arr__crediting_owner_manager") }}
+
+      - name: crediting_owner_job_title
+        description: |
+            {{ doc("stg_deel_historical_data_rpt_sales_crediting_arr__crediting_owner_job_title") }}
+
+      - name: crediting_status
+        description: |
+            {{ doc("stg_deel_historical_data_rpt_sales_crediting_arr__crediting_status") }}
+
+      - name: is_credited
+        description: |
+            {{ doc("stg_deel_historical_data_rpt_sales_crediting_arr__is_credited") }}
+
+      - name: is_primary_territory
+        description: |
+            {{ doc("stg_deel_historical_data_rpt_sales_crediting_arr__is_primary_territory") }}

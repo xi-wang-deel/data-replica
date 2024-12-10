@@ -15,4 +15,4 @@ with final as (
     select * from {{ ref('int_sales_crediting_arr_incremental_based') }}
 )
 
-select * from final where crediting_date >= '2024-05-01'
+select * from final where crediting_date >= '2024-12-07' -- date used to be the day after the finalised November comp run
