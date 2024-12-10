@@ -1,0 +1,61 @@
+version: 2
+
+models:
+  - name: int_contract_country_mapping
+    config:
+      group: contracts
+    description: |
+      Table consolidating entity and country related fields that are tied to a contract and aims to be
+      the SSOT table for all contract types. Country fields collected in the Admin platform is used as a source here.
+
+    columns:
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__contract__contract_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_oid
+        description: |
+          {{ doc("stg_deel_public__contract__contract_oid") }}
+
+      - name: contract_type_main
+        description: |
+          {{ doc("stg_deel_public__contract__contract_type_main") }}
+
+      - name: contract_country
+        description: |
+          {{ doc("int_contract_country_mapping__contract_country") }}
+
+      - name: worker_residential_country
+        description: |
+          {{ doc("int_contract_country_mapping__worker_residential_country") }}
+
+      - name: worker_tax_residence_country
+        description: |
+          {{ doc("int_contract_country_mapping__worker_tax_residence_country") }}  
+
+      - name: worker_citizen_country
+        description: |
+          {{ doc("int_contract_country_mapping__worker_citizen_country") }}  
+
+      - name: worker_citizen_country_array
+        description: |
+          {{ doc("int_contract_country_mapping__worker_citizen_country_array") }} 
+
+      - name: contract_owning_legal_entity_id
+        description: |
+          {{ doc("int_contract_country_mapping__contract_owning_legal_entity_id") }}
+
+      - name: contract_owning_legal_entity_country
+        description: |
+          {{ doc("int_contract_country_mapping_contract_owning_legal_entity_country") }}
+
+      - name: client_legal_entity_id
+        description: |
+          {{ doc("int_contract_country_mapping__client_legal_entity_id") }}
+
+      - name: client_legal_entity_country
+        description: |
+          {{ doc("int_contract_country_mapping__client_legal_entity_country") }}
