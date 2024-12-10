@@ -20,6 +20,10 @@ models:
         description: |
           {{ doc("fact_mobility_cases__contract_oid") }}
 
+      - name: paralegal_agent_id
+        description: |
+          {{ doc("fact_mobility_cases__paralegal_agent_id") }}
+
       - name: applicant_id
         description: |
           {{ doc("fact_mobility_cases__applicant_id") }}
@@ -31,6 +35,10 @@ models:
       - name: organization_id
         description: |
           {{ doc("fact_mobility_cases__organization_id") }}
+
+      - name: paralegal_agent
+        description: |
+          {{ doc("fact_mobility_cases__paralegal_agent") }}
 
       - name: updated_by_id
         description: |

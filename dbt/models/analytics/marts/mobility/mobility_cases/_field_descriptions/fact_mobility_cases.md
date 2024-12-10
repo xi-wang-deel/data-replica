@@ -4,6 +4,10 @@
 Visa applicant id
 {% enddocs %}
 
+{% docs fact_mobility_cases__paralegal_agent_id %}
+Paralegal agent id
+{% enddocs %}
+
 {% docs fact_mobility_cases__case_id %}
 Unique ID for the record
 {% enddocs %}
@@ -62,6 +66,10 @@ what type of case was created in replacement of this one
 
 {% docs fact_mobility_cases__status %}
 Current status of the case
+{% enddocs %}
+
+{% docs fact_mobility_cases__paralegal_agent %}
+Paralegal agent name
 {% enddocs %}
 
 {% docs fact_mobility_cases__sub_region %}

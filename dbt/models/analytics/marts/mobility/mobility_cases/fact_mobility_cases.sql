@@ -29,6 +29,7 @@ final as (
         cases.organization_id,
         cases.updated_by_id,
         cases.created_by_id,
+        cases.paralegal_agent_id,
         process.gm_agent_id as current_process_assignee_id,
         pr.profile_id as applicant_profile_id,
         hris.hris_profile_id as applicant_hris_profile_id,
@@ -48,6 +49,7 @@ final as (
         cases.closure_reason_type,
         cases.closure_note,
         cases.origin,
+        gm_pprof.name as paralegal_agent,
         case
             when cases.hidden_at is not null or cases.deleted_at is not null then 'soft_delete'
             when cases.old_process_id is not null then 'migrated'
@@ -115,6 +117,8 @@ final as (
             on process.gm_agent_id = gm_prof.profile_uuid
         left join {{ ref('stg_deel_public__profile') }} as pr
             on cases.applicant_id = pr.profile_uuid
+        left join {{ ref('stg_deel_public__profile') }} as gm_pprof
+            on cases.paralegal_agent_id = gm_pprof.profile_uuid
         left join {{ ref('stg_deel_public__hris_profiles') }} as hris
             on cases.applicant_id = hris.hris_profile_oid
 
