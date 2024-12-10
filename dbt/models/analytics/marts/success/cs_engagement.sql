@@ -94,10 +94,11 @@ final as (
         de.num_saas_primary_products_added,
 
         -- Booleans
-        de.is_week_last_day_or_now,
-        de.is_month_last_day_or_now,
-        de.is_quarter_last_day_or_now,
-        de.is_year_last_day_or_now,
+        -- The model filters for all dates before today so we need the flag yesterday as "now"
+        (de.is_week_last_day_or_now or de.reporting_date = current_date - interval '1 day') as is_week_last_day_or_now,
+        (de.is_month_last_day_or_now or de.reporting_date = current_date - interval '1 day') as is_month_last_day_or_now,
+        (de.is_quarter_last_day_or_now or de.reporting_date = current_date - interval '1 day') as is_quarter_last_day_or_now,
+        (de.is_year_last_day_or_now or de.reporting_date = current_date - interval '1 day') as is_year_last_day_or_now,
         de.is_almost_disengaged,
         de.is_disengaged,
         de.is_low_engagement,
@@ -111,8 +112,16 @@ final as (
         de.has_order_form,
         de.is_active_in_month,
         tb.organization_id is not null as was_active_end_last_quarter,
-        de.is_active_in_month and coalesce(lower(de.csm_client_segment_at_date), '') not like '%scale%' and de.is_onboarding_complete as is_included_in_portfolio,
-        tb.organization_id is not null and coalesce(lower(tb.csm_client_segment_end_last_quarter), '') not like '%scale%' and tb.is_onboarding_complete as was_included_in_portfolio_end_last_quarter,
+        (
+            de.is_active_in_month
+            and coalesce(lower(de.csm_client_segment_at_date), '') not like '%scale%'
+            and de.is_onboarding_complete
+        ) as is_included_in_portfolio,
+        (
+            tb.organization_id is not null
+            and coalesce(lower(tb.csm_client_segment_end_last_quarter), '') not like '%scale%'
+            and tb.is_onboarding_complete
+        ) as was_included_in_portfolio_end_last_quarter,
 
         -- Dates
         de.reporting_date,

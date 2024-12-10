@@ -171,7 +171,7 @@ daily_clients_segment_lagged as ( -- Takes the last available segment if a GS sn
 daily_clients_with_activities_and_owners as ( -- Joins daily clients with GS activities
     select
         dc.*,
-        co.account_csm_id,
+        iff(co.partition_date is null, co_fallback.account_csm_id, co.account_csm_id) as account_csm_id,
         max(ac.activity_date) as last_activity_date,
         max(iff(ac.type_name != 'Email', ac.activity_date, null)) as last_non_email_activity_date
     from daily_clients_segment_lagged as dc
@@ -183,6 +183,10 @@ daily_clients_with_activities_and_owners as ( -- Joins daily clients with GS act
             on
                 dc.sfdc_account_id = co.account_id
                 and dc.reporting_date = co.partition_date
+        left join daily_csm_owner as co_fallback -- Take previous day as fallback in case daily snapshot fails
+            on
+                dc.sfdc_account_id = co_fallback.account_id
+                and dc.reporting_date - interval '1 day' = co_fallback.partition_date
     group by all
 ),
 
@@ -225,7 +229,7 @@ daily_client_engagement_base as ( -- Defines required fields on Org daily used f
         datediff('day', dc.last_non_email_activity_date, dc.reporting_date) as days_since_last_non_email_activity,
 
         coalesce(os.has_order_form, false) as has_order_form,
-        coalesce(gd.is_golden_organization, false) as is_golden_organization,
+        coalesce(gd.is_golden_organization, gd_fallback.is_golden_organization, false) as is_golden_organization,
         coalesce(rm.has_new_saas_primary_product_added, false) as has_new_saas_primary_product_added,
         coalesce(rm.has_saas_expansion, false) as has_saas_expansion,
         dc.saas_revenue_activity_type,
@@ -245,8 +249,8 @@ daily_client_engagement_base as ( -- Defines required fields on Org daily used f
             when dc.csm_client_segment_at_date like '% L2' then 45
         end as engagement_window_length,
 
-        gd.total_points as total_golden_points,
-        gd.golden_threshold,
+        coalesce(gd.total_points, gd_fallback.total_points) as total_golden_points,
+        coalesce(gd.golden_threshold, gd_fallback.golden_threshold) as golden_threshold,
 
         os.latest_order_form_end_date
 
@@ -259,6 +263,10 @@ daily_client_engagement_base as ( -- Defines required fields on Org daily used f
             on
                 dc.organization_id = gd.organization_id
                 and dc.reporting_date = gd.reporting_date
+        left join golden_deel as gd_fallback -- Fallback to day before if the GD daily snpshot fails
+            on
+                dc.organization_id = gd_fallback.organization_id
+                and dc.reporting_date - interval '1 day' = gd_fallback.reporting_date
         left join lagged_revenue_monthly as rm
             on
                 dc.organization_id = rm.organization_id
