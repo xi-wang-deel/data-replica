@@ -43,7 +43,7 @@ view: paid_marketing_performance {
 
   dimension: is_free_spend {
     group_label: "Flags"
-    label: "Flag: Is Free Ad-SPend"
+    label: "Flag: Is Free Ad-Spend"
     type: yesno
     sql: ${TABLE}."IS_FREE_SPEND" ;;
     description: "Flags whether a marketing spend is free (yes) or paid (no). Set to no to exclude free ad costs from metrics; set to yes to view and analyze free spend ads."
@@ -564,7 +564,8 @@ view: paid_marketing_performance {
     hidden: yes
     description: "Sum of Amount Spend of Acq camps"
     type: sum
-    sql: ${TABLE}."COST" ;;
+    #sql: ${TABLE}."COST" ;;
+    sql: case when ${is_free_spend} = true then 0 else ${TABLE}."COST" end;;
     filters: [acq_camp_flag: "yes"]
   }
 
