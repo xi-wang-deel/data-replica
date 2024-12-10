@@ -112,13 +112,17 @@ active_contract_stats as (
         count(distinct iff(fec.has_mobility_management_fee_revenue = true, aca.contract_oid, null)) as count_eor_contracts_active_with_mobility,
         count(distinct iff(fc.contract_type = 'eor' and fc.is_hourly_compensation, aca.contract_oid, null))
             as count_hourly_eor_contracts_active,
-        count(distinct iff(aca.is_usp_embedded_contract = true, aca.contract_oid, null)) as count_usp_contracts_active
+        count(distinct iff(aca.is_usp_embedded_contract = true, aca.contract_oid, null)) as count_usp_contracts_active,
+        count(distinct iff(aca.contract_type_group = 'hris' and not hp.is_app_experience_lightweight, aca.contract_oid, null)
+        ) as count_hris_not_lw_contracts_active
     from
         {{ ref('int_contract_activity_daily') }} as aca
         inner join {{ ref('int_contracts') }} as fc
             on aca.contract_oid = fc.contract_oid
         left join {{ ref('dim_eor_contracts') }} as fec
             on fc.contract_id = fec.contract_id
+        left join {{ ref('int_hris_profiles') }} as hp
+            on fc.hris_profile_id = hp.hris_profile_id
     where
         to_char(aca.date, 'YYYY-MM') = to_char(current_timestamp(), 'YYYY-MM')
         and aca.is_month_last_day_or_now = 1
@@ -397,6 +401,7 @@ final as (
         active_contract_stats.count_eor_contracts_active_with_mobility,
         active_contract_stats.count_hourly_eor_contracts_active,
         active_contract_stats.count_usp_contracts_active,
+        active_contract_stats.count_hris_not_lw_contracts_active,
 
         -- Contract Stats
         contracts_input.eor_contracts_count,

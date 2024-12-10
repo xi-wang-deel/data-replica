@@ -1,4 +1,3 @@
-
 # dim_organization
 
 {% docs dim_organization__max_discount_ic_end_at %}
@@ -272,4 +271,8 @@ Number of hris profiles that are equity eligible.
 Profiles are not eligible if any of the below is met:
 - only has active shield contract
 - has active eor contract but the hris profile is not enabled for eor equity service
+{% enddocs %}
+
+{% docs dim_organization__count_hris_not_lw_contracts_active %}
+Total number of active contracts, only for HRIS workers whose app experience is not lightweight
 {% enddocs %}

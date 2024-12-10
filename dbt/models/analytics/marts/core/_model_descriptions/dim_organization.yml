@@ -1044,5 +1044,8 @@ models:
 
       - name: is_deel_it_enabled
         description: |
-          {{ doc("base_organization__is_deel_it_enabled") }}          
+          {{ doc("base_organization__is_deel_it_enabled") }}
 
+      - name: count_hris_not_lw_contracts_active
+        description: |
+          {{ doc("dim_organization__count_hris_not_lw_contracts_active") }}    
