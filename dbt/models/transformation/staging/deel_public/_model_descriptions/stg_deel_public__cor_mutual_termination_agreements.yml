@@ -1,0 +1,99 @@
+version: 2
+
+models:
+  - name: stg_deel_public__cor_mutual_termination_agreements
+    config:
+      group: contractors
+    description: |
+
+      DEV Owner: Billi Ramirez | Contracts | Shield Team
+
+      This model is for storing records for mutual termination agreements of COR contracts.
+
+    columns:
+      - name: cor_mutual_termination_agreement_id
+        description: |
+          {{ doc("stg_deel_public__cor_mutual_termination_agreements__cor_mutual_termination_agreement_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_public__cor_mutual_termination_agreements__public_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__cor_mutual_termination_agreements__contract_id") }}
+
+      - name: proposed_termination_id
+        description: |
+          {{ doc("stg_deel_public__cor_mutual_termination_agreements__proposed_termination_id") }}
+
+      - name: honoring_notice_period_termination_id
+        description: |
+          {{ doc("stg_deel_public__cor_mutual_termination_agreements__honoring_notice_period_termination_id") }}
+
+      - name: document_instance_id
+        description: |
+          {{ doc("stg_deel_public__cor_mutual_termination_agreements__document_instance_id") }}
+
+      - name: submitted_by_profile_id
+        description: |
+          {{ doc("stg_deel_public__cor_mutual_termination_agreements__submitted_by_profile_id") }}
+
+      - name: worker_profile_id
+        description: |
+          {{ doc("stg_deel_public__cor_mutual_termination_agreements__worker_profile_id") }}
+
+      - name: client_profile_id
+        description: |
+          {{ doc("stg_deel_public__cor_mutual_termination_agreements__client_profile_id") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_public__cor_mutual_termination_agreements__status") }}
+
+      - name: document_file_path
+        description: |
+          {{ doc("stg_deel_public__cor_mutual_termination_agreements__document_file_path") }}
+
+      - name: worker_signature
+        description: |
+          {{ doc("stg_deel_public__cor_mutual_termination_agreements__worker_signature") }}     
+
+      - name: worker_signature_status
+        description: |
+          {{ doc("stg_deel_public__cor_mutual_termination_agreements__worker_signature_status") }}
+
+      - name: client_signature
+        description: |
+          {{ doc("stg_deel_public__cor_mutual_termination_agreements__client_signature") }}
+
+      - name: client_signature_status
+        description: |
+          {{ doc("stg_deel_public__cor_mutual_termination_agreements__client_signature_status") }}
+
+      - name: additional_comment
+        description: |
+          {{ doc("stg_deel_public__cor_mutual_termination_agreements__additional_comment") }}
+
+      - name: proposed_date
+        description: |
+          {{ doc("stg_deel_public__cor_mutual_termination_agreements__proposed_date") }}
+
+      - name: honoring_notice_period_date
+        description: |
+          {{ doc("stg_deel_public__cor_mutual_termination_agreements__honoring_notice_period_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__cor_mutual_termination_agreements__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__cor_mutual_termination_agreements__updated_at") }}
+
+      - name: applied_at
+        description: |
+          {{ doc("stg_deel_public__cor_mutual_termination_agreements__applied_at") }}
