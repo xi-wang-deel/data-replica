@@ -81,6 +81,7 @@ final as (
         a.adjuster_profile_id,
         a.adjustment_category_id,
         ac.adjustment_category_group_id,
+        ac.deel_adjustment_category_id,
         o.organization_id,
         pe.payroll_event_adjustment_id,
         a.integration_id,
@@ -110,11 +111,13 @@ final as (
         reviews.status as review_status,
         reviews.reason as review_reason,
         ai.result as ai_review_result,
+        ai.category_regulation['boptAction']::text as ai_category_regulation_bopt_action,
         -- Numerics
         a.adjustment_amount,
         a.adjustment_amount / forex.fx_rate as adjustment_amount_usd,
         -- Booleans
         lv.is_last_verification_done_by_ai,
+        ai.ai_server_response['document_validation']['is_validated']::boolean as is_document_validated_by_ai,
         -- Dates
 
         -- Timestamps

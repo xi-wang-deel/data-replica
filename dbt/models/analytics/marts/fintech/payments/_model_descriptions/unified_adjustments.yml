@@ -158,8 +158,20 @@ models:
 
       - name: ai_review_result
         description: |
-                {{ doc("stg_deel_adjustments__ai_verify_adjustment_histories__result") }}
+          {{ doc("stg_deel_adjustments__ai_verify_adjustment_histories__result") }}
 
       - name: ai_reviewed_at
         description: |
-                {{ doc("stg_deel_adjustments__ai_verify_adjustment_histories__reviewed_at") }}
+          {{ doc("stg_deel_adjustments__ai_verify_adjustment_histories__reviewed_at") }}
+
+      - name: deel_adjustment_category_id
+        description: |
+          {{ doc("int_adjustments__deel_adjustment_category_id") }}
+
+      - name: ai_category_regulation_bopt_action
+        description: |
+          {{ doc("int_adjustments__ai_category_regulation_bopt_action") }}
+
+      - name: is_document_validated_by_ai
+        description: |
+          {{ doc("int_adjustments__is_document_validated_by_ai") }}

@@ -119,3 +119,15 @@ latest record within verification table for verified date
 {% docs int_adjustments__amount_usd %}
 Conversion of local currency to adjustment amount in USD using the created date = fx conversion date
 {% enddocs %}
+
+{% docs int_adjustments__deel_adjustment_category_id %}
+Reference to deel adjustment category when creating custom categories
+{% enddocs %}
+
+{% docs int_adjustments__ai_category_regulation_bopt_action %}
+Category regulation BOPT action
+{% enddocs %}
+
+{% docs int_adjustments__is_document_validated_by_ai %}
+True when document was validated by AI
+{% enddocs %}

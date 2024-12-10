@@ -35,6 +35,7 @@ final as (
         a.on_demand_payroll_id,
         a.last_verified_by_user_id,
         a.review_id,
+        a.deel_adjustment_category_id,
         -- Strings
         a.integration_name,
         a.contract_type,
@@ -58,11 +59,13 @@ final as (
         a.review_status,
         a.review_reason,
         a.ai_review_result,
+        a.ai_category_regulation_bopt_action,
         -- Numerics
         a.adjustment_amount,
         a.adjustment_amount_usd,
         -- Booleans
         a.is_last_verification_done_by_ai,
+        a.is_document_validated_by_ai,
         -- Dates
 
         -- Timestamps
