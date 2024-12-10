@@ -71,6 +71,18 @@ view: fact_mobility_cases {
     description: "Visa applicant profile id"
   }
 
+  dimension: paralegal_agent_id {
+    type: string
+    sql: ${TABLE}.paralegal_agent_id ;;
+    description: "Paralegal agent id"
+  }
+
+  dimension: paralegal_agent_name {
+    type: string
+    sql: ${TABLE}.paralegal_agent ;;
+    description: "Paralegal agent name"
+  }
+
   dimension: applicant_hris_profile_id {
     type: string
     sql: ${TABLE}.applicant_hris_profile_id ;;
