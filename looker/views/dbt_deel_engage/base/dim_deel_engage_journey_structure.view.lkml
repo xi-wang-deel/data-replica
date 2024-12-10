@@ -32,7 +32,7 @@ view: dim_deel_engage_journey_structure {
 
   dimension: journey_id {
     primary_key: yes
-    type: number
+    type: string
     sql: ${TABLE}.journey_id ;;
     description: "Unique identifier for the journey"
   }
@@ -65,6 +65,12 @@ view: dim_deel_engage_journey_structure {
     type: number
     sql: ${TABLE}.task_id ;;
     description: "Unique identifier for the journey task (referred to as section_item in the backend)"
+  }
+
+  dimension: vsibility_id {
+    type: number
+    sql: ${TABLE}.visibility_id ;;
+    description: "Visibility id for journeys"
   }
 
   dimension: task_type {

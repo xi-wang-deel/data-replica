@@ -31,7 +31,7 @@ view: dim_deel_engage_journey_repetitions {
   }
 
   dimension: journey_id {
-    type: number
+    type: string
     sql: ${TABLE}.journey_id ;;
     description: "ID of the journey associated with this repetition"
   }

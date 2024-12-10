@@ -31,7 +31,7 @@ view: dim_deel_engage_completions {
   }
 
   dimension: completable_id {
-    type: number
+    type: string
     sql: ${TABLE}.completable_id ;;
     description: "ID of the item or task that can be completed within the journey"
   }

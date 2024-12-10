@@ -36,7 +36,7 @@ view: dim_deel_engage_ai_generation_request_generations {
   }
 
   dimension: generation_id {
-    type: number
+    type: string
     sql: ${TABLE}.generation_id ;;
     description: "Identifier for the generated object (e.g., journey, section) that was created as a result of the AI generation request"
   }

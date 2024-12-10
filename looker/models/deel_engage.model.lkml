@@ -98,6 +98,14 @@ explore: dim_deel_engage_companies {
     sql_on: ${assignments.assignment_id} = ${completions.assignment_id};;
 }
 
+  join: completions_global_assignments {
+    view_label: "Learning Global Completions"
+    from: dim_deel_engage_completions
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${journeys.journey_id} = ${completions.completable_id};;
+  }
+
   join: learning_automations {
     view_label: "Learnng Automations"
     from: dim_deel_engage_assignment_automations
