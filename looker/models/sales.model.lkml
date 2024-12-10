@@ -440,6 +440,8 @@ explore: order_form_revenue_comparison_monthly {
 }
 
 
+explore: sales_survey_typeform {}
+
 # VALUE FORMATS
 
 named_value_format: currency_value_format {
