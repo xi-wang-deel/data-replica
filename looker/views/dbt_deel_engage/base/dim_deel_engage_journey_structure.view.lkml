@@ -67,7 +67,7 @@ view: dim_deel_engage_journey_structure {
     description: "Unique identifier for the journey task (referred to as section_item in the backend)"
   }
 
-  dimension: vsibility_id {
+  dimension: visibility_id {
     type: number
     sql: ${TABLE}.visibility_id ;;
     description: "Visibility id for journeys"

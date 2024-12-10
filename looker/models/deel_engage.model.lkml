@@ -74,6 +74,14 @@ explore: dim_deel_engage_companies {
     sql_on: ${dim_deel_engage_companies.company_id} =  ${journeys.company_id};;
   }
 
+  join: journeys_assignments {
+    view_label: "Learning Global Journeys"
+    from: dim_deel_engage_journey_structure
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${assignments.assignment_id} = ${journeys_assignments.journey_id};;
+  }
+
   join: journey_repetitions {
     view_label: "Learning Journey Repetitions"
     from: dim_deel_engage_journey_repetitions
@@ -103,7 +111,7 @@ explore: dim_deel_engage_companies {
     from: dim_deel_engage_completions
     type: left_outer
     relationship: one_to_many
-    sql_on: ${journeys.journey_id} = ${completions.completable_id};;
+    sql_on: ${journeys_assignments.journey_id} = ${completions_global_assignments.completable_id};;
   }
 
   join: learning_automations {
