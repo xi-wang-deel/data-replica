@@ -333,18 +333,6 @@ explore: treasury_cash_classified {
   }
 }
 
-explore: rpt_treasury_liquidity {
-  label: "Treasury Liquidity"
-  view_label: "» Treasury Liquidity"
-  description: "Cash Base Assets and Liabilities"
-}
-
-explore: rpt_treasury_liquidity_unpivot {
-  label: "Treasury Liquidity Unpivot"
-  view_label: "» Treasury Liquidity Unpivot"
-  description: "Pivoted table of the rpt_treasury_liquidity explore"
-}
-
 explore: rpt_treasury_liquidity_daily_unpivot {
   label: "Treasury Liquidity Daily Unpivot"
   view_label: "» Treasury Liquidity Daily Unpivot"
@@ -362,8 +350,8 @@ explore: client_balance_prefunding_transactions {
   view_label: "» Client Balance Pre-funding transactions"
   description:
     "This tables calculates the pre-funding (ONE_OFF_FUNDING) balance for each client, to calculate potential earning in notional pooling accounts.
-     The calculation is an approximation and has many assumptions, as in the same balance many transactions other than pre-funding are processed
-     Each row is a pre-funding or outgoing client_balance_transaction"
+    The calculation is an approximation and has many assumptions, as in the same balance many transactions other than pre-funding are processed
+    Each row is a pre-funding or outgoing client_balance_transaction"
 }
 
 explore: rpt_client_balance_prefunding_daily_balance {
