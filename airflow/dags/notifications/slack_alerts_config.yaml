@@ -171,7 +171,7 @@
   schedule_interval: '30 * * * *'
   channel: C05JUCFC5U0
   message: |
-    :red-siren: <!subteam^S02MD8LNNUA|cx-aa-team> Alert! No new Zendesk chats have been created in the last 1hr! Please review the chat queue immediately! :red-siren:
+    :red-siren: <!subteam^S02MD8LNNUA|cx-aa-team> Alert! No new Zendesk chats have been created in the last 2hr! Please review the chat queue immediately! :red-siren:
     
     Check the <https://deel.cloud.looker.com/dashboards/570|"CX Daily Monitoring"> dashboard :looker_:
 
@@ -183,7 +183,7 @@
   schedule_interval: '30 * * * *'
   channel: C05JUCFC5U0
   message: |
-    :red-siren: <!subteam^S02MD8LNNUA|cx-aa-team> Alert! No new Zendesk emails have been created in the last 1hr! Please review the email queue immediately! :red-siren:
+    :red-siren: <!subteam^S02MD8LNNUA|cx-aa-team> Alert! No new Zendesk emails have been created in the last 2hr! Please review the email queue immediately! :red-siren:
     
     Check the <https://deel.cloud.looker.com/dashboards/570|"CX Daily Monitoring"> dashboard :looker_:
 

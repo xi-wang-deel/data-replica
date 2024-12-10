@@ -5,7 +5,7 @@ with base as (
     from raw.zendesk_support.ticket
     where via_channel in ('native_messaging', 'sunshine_conversations_api', 'chat')
     and date_trunc
-    ('hour', created_at) = date_trunc('hour', current_timestamp) - interval '1 hour'
+    ('hour', created_at) = date_trunc('hour', current_timestamp) - interval '2 hour'
     order by created_at desc
 )
 
