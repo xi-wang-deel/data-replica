@@ -335,10 +335,9 @@ fintech__count_paid_invoices_w_billing_credits as (
         'client_payment_billing_credits' as feature_name,
         'count_paid_invoices_w_billing_credits' as metric_name,
         count(*) as metric_result
-    from {{ ref('base_invoices') }}
+    from {{ ref('int_payment_statements') }}
     where
-        is_parent_invoice = true
-        and status = 'paid'
+        status = 'paid'
         and fee_credit_applied > 0
     group by all
 ),
@@ -352,7 +351,7 @@ fintech__count_invoices_w_prefunded_balance as (
         'client_payment_prefunding' as feature_name,
         'count_invoices_w_prefunded_balance' as metric_name,
         count(*) as metric_result
-    from {{ ref('base_invoices') }}
+    from {{ ref('int_child_invoices') }}
     where
         status = 'paid'
         and type = 'PREPAID_FUNDING_STATEMENT'
@@ -369,7 +368,14 @@ fintech__count_invoices_paid_w_netx_fee as (
         'count_invoices_paid_w_netx_fee' as metric_name,
         count(*) as metric_result
     from {{ ref('stg_deel_public__service_reports') }} as sr
-        left join {{ ref('base_invoices') }} as i
+        left join (
+                {{ dbt_utils.union_relations(
+                    [ref('int_child_invoices'),
+                    ref('int_payment_statements'),
+                    ref('int_refund_statements'),
+                    ref('int_credit_notes')]
+                ) }}
+        ) as i
             on sr.invoice_id = i.invoice_id
     where
         i.status = 'paid'
@@ -531,7 +537,7 @@ hr__count_dashboard_usage_30d as (
                 events.event_at::date as event_date
             from {{ ref('int_amplitude_events') }} as events
                 left join {{ ref('stg_deel_public__organizations') }} as org
-                    on events.organization_uuid = org.organization_uuid
+                    on org.organization_uuid = events.organization_uuid
             where
                 ((
                     contains(lower(events.page_url), 'analytics')
@@ -717,7 +723,14 @@ fintech__count_orgs_w_lpf_fee as (
         'cnt_invoices_w_paid_lpf' as metric_name,
         count(*) as metric_result
     from {{ ref('stg_deel_public__service_reports') }} as sr
-        inner join {{ ref('base_invoices') }} as i
+        inner join (
+                {{ dbt_utils.union_relations(
+                    [ref('int_child_invoices'),
+                    ref('int_payment_statements'),
+                    ref('int_refund_statements'),
+                    ref('int_credit_notes')]
+                ) }}
+        ) as i
             on sr.invoice_id = i.invoice_id
     where
         i.status = 'paid'
@@ -747,11 +760,9 @@ fintech__count_orgs_w_pull_payment_method as (
         'client_w_pull_payment_method' as feature_name,
         'cnt_client_pull_payment_org' as metric_name,
         1 as metric_result
-    from {{ ref('base_invoices') }}
+    from {{ ref('int_payment_statements') }}
     where
-        is_parent_invoice = true
-        and status = 'paid'
-        and type != 'REFUND_STATEMENT'
+        status = 'paid'
         and payment_method_type = 'pull'
     group by all
 ),
@@ -765,10 +776,9 @@ fintech__count_orgs_w_push_payment_method as (
         'client_w_push_payment_method' as feature_name,
         'cnt_client_push_payment_org' as metric_name,
         1 as metric_result
-    from {{ ref('base_invoices') }}
+    from {{ ref('int_payment_statements') }}
     where
-        is_parent_invoice = true
-        and status = 'paid'
+        status = 'paid'
         and type != 'REFUND_STATEMENT'
         and payment_method_type = 'push'
     group by all
