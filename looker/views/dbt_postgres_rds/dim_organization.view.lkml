@@ -505,6 +505,13 @@ view: dim_organization {
     sql: ${TABLE}.is_eor_ea_library_enabled ;;
   }
 
+  dimension: is_earned_wage_access_enabled {
+    group_label: "1) Organization Booleans"
+    description: "True if the organization has enabled Earned Wage Access"
+    type: yesno
+    sql: ${TABLE}.is_earned_wage_access_enabled ;;
+  }
+
   dimension_group: eor_early_invoice_enabled {
     description: "Time when EOR Early Invoices were enabled for the organization"
     type: time

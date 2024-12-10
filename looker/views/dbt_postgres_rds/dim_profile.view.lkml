@@ -304,6 +304,12 @@ view: dim_profile {
     description: "When true - we will automatically send money to this user when he is getting paid by a client, so he does not need to explicitly withdraw his funds"
   }
 
+  dimension: is_earned_wage_access_user {
+    type: yesno
+    sql: ${TABLE}.is_earned_wage_access_user ;;
+    description: "True if the user has been approved for Earned Wage Access use"
+  }
+
   dimension: has_accepted_get_hired_program {
     type: yesno
     sql: ${TABLE}."HAS_ACCEPTED_GET_HIRED_PROGRAM" ;;
