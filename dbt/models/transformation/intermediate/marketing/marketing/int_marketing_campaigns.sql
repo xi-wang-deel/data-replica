@@ -129,9 +129,12 @@ google_campaigns_fixed as (
 deduped as (
     select *
     from google_campaigns_fixed
+    /* Deduplicate campaigns by ranking records.
+       Prioritize platform data over SF campaign data in paid_platform_campaigns, as SF often lacks a Campaign ID.
+    */
     qualify row_number() over (
         partition by corrected_utm_source, corrected_utm_medium, lower(campaign_join_key)
-        order by priority asc, last_seen_at desc
+        order by priority asc, last_seen_at desc, campaign_id asc
     ) = 1
 ),
 
