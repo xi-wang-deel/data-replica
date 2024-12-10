@@ -135,11 +135,13 @@ class LookerSDKHook(BaseHook):
                 time.sleep(backoff*backoff_factor)
 
                 return self.__handle_sdk_request(
+                    looker_callback=looker_callback,
                     timeout=timeout,
                     max_retries=max_retries,
                     current_retry=current_retry+1,
                     backoff=backoff,
-                    backoff_factor=backoff_factor+1
+                    backoff_factor=backoff_factor+1,
+                    **kwargs
                 )
             else:
                 raise RuntimeError(

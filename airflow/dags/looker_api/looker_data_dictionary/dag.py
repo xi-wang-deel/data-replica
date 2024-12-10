@@ -106,7 +106,7 @@ def looker_data_dictionary():
                         ti.xcom_pull(task_ids='looker_dashboards_ingestion.ingest_looker_dashboards',key='return_value')
                     }}
                 """.strip(),
-                "batch_size": 25
+                "batch_size": 15
             },
             **extraction_config
         )
