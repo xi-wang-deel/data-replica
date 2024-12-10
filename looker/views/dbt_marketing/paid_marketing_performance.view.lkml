@@ -530,9 +530,9 @@ view: paid_marketing_performance {
     hidden: yes
     description: "Sum of Amount Spent"
     type: sum
-    sql: case when ${is_free_spend} = true then 0 else ${TABLE}."COST" end;;
-    #sql: ${TABLE}."COST";;
+    sql: ${TABLE}."COST";;
     value_format_name: usd
+    filters: [is_free_spend: "false"]
   }
 
   measure: amound_spend_usd_mtd {
@@ -540,7 +540,7 @@ view: paid_marketing_performance {
     description: "Sum of Amount Spent - Month to Date"
     type: sum
     sql: ${TABLE}."COST" ;;
-    filters: [mtd_flag: "yes"]
+    filters: [mtd_flag: "yes", is_free_spend: "false"]
   }
 
   measure: d_amount_spend_usd {
@@ -564,9 +564,8 @@ view: paid_marketing_performance {
     hidden: yes
     description: "Sum of Amount Spend of Acq camps"
     type: sum
-    #sql: ${TABLE}."COST" ;;
-    sql: case when ${is_free_spend} = true then 0 else ${TABLE}."COST" end;;
-    filters: [acq_camp_flag: "yes"]
+    sql: ${TABLE}."COST" ;;
+    filters: [acq_camp_flag: "yes", is_free_spend: "false"]
   }
 
   measure: amound_spend_usd_acq_mtd {
@@ -574,7 +573,7 @@ view: paid_marketing_performance {
     description: "Sum of Amount Spend of Acq camps - Month to Date"
     type: sum
     sql: ${TABLE}."COST" ;;
-    filters: [acq_camp_flag: "yes", mtd_flag: "yes"]
+    filters: [acq_camp_flag: "yes", mtd_flag: "yes", is_free_spend: "false"]
   }
 
   measure: d_amount_spend_usd_acq {
