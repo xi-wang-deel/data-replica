@@ -13,7 +13,8 @@ with final as (
     select
         organization_id_raw,
         organization_id,
-        snowflake_account
+        snowflake_account,
+        cloud_region
     from {{ ref('seed__organization_access_entitlements') }}
 )
 

@@ -1,0 +1,13 @@
+-- subset__eu__fact_entity_payroll_cycles.sql
+
+{{
+  config(
+    materialized = 'table',
+    database = env_var('SNOWFLAKE_CUSTOMER_ANALYTICS_REPORTING_DB'),
+    schema = 'ddd_payroll',
+    tags = ['ddd', 'ddd_subset'],
+    )
+}}
+
+
+{{ dynamic_table_secure_filter('fact_entity_payroll_cycles_source', 'eu-west') }}

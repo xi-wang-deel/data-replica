@@ -1,0 +1,163 @@
+version: 2
+
+models:
+  - name: invoices__eu
+    config:
+      group: data_platform
+    description: |
+        
+        Each line in this table represents 1 “work” invoice, which is an invoice issued for a specific service / contract related to a customer
+
+    columns:
+      - name: invoice_id
+        description: |
+          {{ doc("dim_work_invoices_source__invoice_oid") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("dim_work_invoices_source__contract_oid") }}
+        meta:
+          foreign_key:
+            - ref_model: ref('worker_contracts')
+              ref_column: contract_id
+            - ref_model: ref('worker_contracts_monthly')
+              ref_column: contract_id
+
+      - name: worker_deel_people_id
+        description: |
+          {{ doc("dim_work_invoices_source__worker_deel_people_id") }}
+        meta:
+          foreign_key:
+            - ref_model: ref('workers')
+              ref_column: deel_people_id
+
+      - name: is_paid
+        description: |
+          {{ doc("dim_work_invoices_source__is_paid") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("dim_work_invoices_source__organization_uuid") }}
+
+      - name: recipient_legal_entity_id
+        description: |
+          {{ doc("dim_work_invoices_source__recipient_legal_entity_id") }}
+        meta:
+          foreign_key:
+            - ref_model: ref('legal_entities')
+              ref_column: legal_entity_id
+
+      - name: payment_statement_id
+        description: |
+          {{ doc("dim_work_invoices_source__root_invoice_id") }}
+        meta:
+          foreign_key:
+            - ref_model: ref('payment_statements')
+              ref_column: payment_statement_id
+
+      - name: sender_legal_entity_id
+        description: |
+          {{ doc("dim_work_invoices_source__sender_legal_entity_id") }}
+        meta:
+          foreign_key:
+            - ref_model: ref('legal_entities')
+              ref_column: legal_entity_id
+
+      - name: team_id
+        description: |
+          {{ doc("dim_work_invoices_source__team_id") }}
+
+      - name: amount_local
+        description: |
+          {{ doc("dim_work_invoices_source__amount_local") }}
+
+      - name: cancellation_reason
+        description: |
+          {{ doc("dim_work_invoices_source__cancellation_reason") }}
+
+      - name: chargeback_date
+        description: |
+          {{ doc("dim_work_invoices_source__chargeback_date") }}
+
+      - name: currency
+        description: |
+          {{ doc("dim_work_invoices_source__currency") }}
+
+      - name: deel_fee
+        description: |
+          {{ doc("dim_work_invoices_source__deel_fee") }}
+
+      - name: description
+        description: |
+          {{ doc("dim_work_invoices_source__description") }}
+
+      - name: fee
+        description: |
+          {{ doc("dim_work_invoices_source__fee") }}
+
+      - name: fee_credit_applied
+        description: |
+          {{ doc("dim_work_invoices_source__fee_credit_applied") }}
+
+      - name: status
+        description: |
+          {{ doc("dim_work_invoices_source__status") }}
+
+      - name: type
+        description: |
+          {{ doc("dim_work_invoices_source__type") }}
+
+      - name: cancelled_date
+        description: |
+          {{ doc("dim_work_invoices_source__cancelled_date") }}
+
+      - name: deleted_date
+        description: |
+          {{ doc("dim_work_invoices_source__deleted_date") }}
+
+      - name: due_date
+        description: |
+          {{ doc("dim_work_invoices_source__due_date") }}
+
+      - name: issued_date
+        description: |
+          {{ doc("dim_work_invoices_source__issued_date") }}
+
+      - name: paid_date
+        description: |
+          {{ doc("dim_work_invoices_source__paid_date") }}
+
+      - name: is_record_deleted
+        description: |
+          {{ doc("dim_work_invoices_source___is_record_deleted") }}
+
+      - name: synced_at
+        description: |
+          {{ doc("dim_work_invoices_source___synced_at") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("stg_deel_public__contract__contract_type") }}
+
+      - name: amount_usd
+        description: |
+          {{ doc("dim_work_invoices_source__amount_usd") }}
+
+      - name: num_refunds_issued
+        description: |
+          {{ doc("dim_work_invoices_source__num_refunds_issued") }}
+
+      - name: total_refunded_amount_usd
+        description: |
+          {{ doc("dim_work_invoices_source__total_refunded_amount_usd") }}
+
+      - name: first_refund_issued_date
+        description: |
+          {{ doc("dim_work_invoices_source__first_refund_issued_date") }}
+
+      - name: last_refund_issued_date
+        description: |
+          {{ doc("dim_work_invoices_source__last_refund_issued_date") }}

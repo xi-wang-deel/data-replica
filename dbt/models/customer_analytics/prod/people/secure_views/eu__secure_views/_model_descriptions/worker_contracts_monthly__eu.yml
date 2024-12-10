@@ -1,0 +1,71 @@
+version: 2
+
+models:
+  - name: worker_contracts_monthly__eu
+    config:
+      group: data_platform
+    description: |
+      This table lists contracts on each month that they were active
+
+    columns:
+
+      - name: unique_key
+        description: |
+          {{ doc('fact_worker_contracts_monthly_source__unique_key') }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: month
+        description: |
+          {{ doc('fact_worker_contracts_monthly_source__month') }}
+
+      - name: contract_id
+        description: |
+          {{ doc('ddd_int_employment_terms__contract_oid') }}
+        meta:
+          foreign_key:
+            - ref_model: ref('worker_contracts')
+              ref_column: contract_id
+
+      - name: deel_people_id
+        description: |
+          {{ doc("ddd_int_employment_terms__deel_people_id") }}
+        meta:
+          foreign_key:
+            - ref_model: ref('workers')
+              ref_column: deel_people_id
+
+      - name: is_on_deel
+        description: |
+          {{ doc('fact_worker_contracts_monthly_source__is_on_deel') }}
+
+      - name: first_work_date
+        description: |
+          {{ doc('ddd_int_employment_terms__start_date') }}
+
+      - name: expected_end_date
+        description: |
+          {{ doc('ddd_int_employment_terms__expected_end_date') }}
+
+      - name: actual_end_date
+        description: |
+          {{ doc('ddd_int_employment_terms__actual_end_date') }}
+
+      - name: end_date
+        description: |
+          {{ doc('ddd_int_worker_contracts__end_date') }}
+
+      - name: organization_id
+        description: |
+          {{ doc("ddd_int_employment_terms__organization_uuid") }}
+        data_tests:
+          - not_null
+
+      - name: contract_category
+        description: |
+          {{ doc("ddd_int_worker_contracts__contract_category") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("ddd_int_worker_contracts__contract_type") }}
