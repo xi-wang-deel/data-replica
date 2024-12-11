@@ -1,0 +1,158 @@
+version: 2
+
+models:
+  - name: rpt_treasury_liquidity_daily
+    config:
+      group: finance
+    description:  |
+
+      A daily aggregated model defining usd amounts for both asset and liability components of our cash base.
+
+    columns:
+      - name: contractor_usd_amount_out
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily__contractor_usd_amount_out") }}
+
+      - name: date
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily__date") }}
+
+      - name: deposit_in
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily__deposit_in") }}
+
+      - name: deposit_out
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily__deposit_out") }}
+
+      - name: deposit_usd_running_bal
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily__deposit_usd_running_bal") }}
+
+      - name: eor_expected_payouts_usd
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily__eor_expected_payouts_usd") }}
+
+      - name: eor_monthly_expected_payouts_usd
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily__eor_monthly_expected_payouts_usd") }}
+
+      - name: eor_usd_amount_out
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily__eor_usd_amount_out") }}
+
+      - name: exotic_currency_accounts
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily__exotic_currency_accounts") }}
+
+      - name: gp_expected_payouts_usd
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily__gp_expected_payouts_usd") }}
+
+      - name: gp_monthly_expected_payouts_usd
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily__gp_monthly_expected_payouts_usd") }}
+
+      - name: gp_usd_amount_out
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily__gp_usd_amount_out") }}
+
+      - name: ic_balance_usd
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily__ic_balance_usd") }}
+
+      - name: is_month_last_day_or_now
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily__is_month_last_day_or_now") }}
+
+      - name: local_bank_accounts
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily__local_bank_accounts") }}
+
+      - name: medium_long_term_investments
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily__medium_long_term_investments") }}
+
+      - name: notional_pool_accounts
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily__notional_pool_accounts") }}
+
+      - name: pending_invoice_payments_usd
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily__pending_invoice_payments_usd") }}
+
+      - name: psp_accounts
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily__psp_accounts") }}
+
+      - name: short_term_investments
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily__short_term_investments") }}
+
+      - name: tms_ap_usd_amount_out
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily__tms_ap_usd_amount_out") }}
+
+      - name: tms_ap_usd_monthly_amount_out
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily__tms_ap_usd_monthly_amount_out") }}
+
+      - name: tms_taxes_and_exp_usd_amount_out
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily__tms_taxes_and_exp_usd_amount_out") }}
+
+      - name: total_cash
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily__total_cash") }}
+
+      - name: global_bank_payin_accounts
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily__global_bank_payin_accounts") }}
+
+      - name: global_bank_payout_accounts
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily__global_bank_payout_accounts") }}
+
+      - name: fbo_accounts
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily__fbo_accounts") }}
+
+      - name: bal_diff_psp_accounts
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily__bal_diff_psp_accounts") }}
+
+      - name: bal_diff_fbo_accounts
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily__bal_diff_fbo_accounts") }}
+
+      - name: bal_diff_total_cash_base
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily__bal_diff_total_cash_base") }}
+
+      - name: bal_diff_total_cash
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily__bal_diff_total_cash") }}
+
+      - name: bal_diff_notional_pool_accounts
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily__bal_diff_notional_pool_accounts") }}
+
+      - name: bal_diff_short_term_investments
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily__bal_diff_short_term_investments") }}
+
+      - name: bal_diff_medium_long_term_investments
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily__bal_diff_medium_long_term_investments") }}
+
+      - name: bal_diff_global_bank_payin_accounts
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily__bal_diff_global_bank_payin_accounts") }}
+
+      - name: bal_diff_global_bank_payout_accounts
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily__bal_diff_global_bank_payout_accounts") }}
+
+      - name: bal_diff_local_bank_accounts
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily__bal_diff_local_bank_accounts") }}

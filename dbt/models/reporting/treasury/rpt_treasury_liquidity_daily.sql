@@ -40,12 +40,58 @@ cash_base as (
         sum(case when acc.account_type = 'Investments' and acc.financial_account_id not in (482, 480, 1001) then bal.usd_balance end)
             as medium_long_term_investments,
         sum(case when acc.account_type = 'Local Bank' then bal.usd_balance end) as local_bank_accounts,
-        sum(case when acc.account_type = 'PSP' then bal.usd_balance end) as psp_accounts
+        sum(case when acc.account_type = 'Global Bank' and acc.account_use = 'Pay In - Deel Inc' then bal.usd_balance end)
+            as global_bank_payin_accounts,
+        sum(case when acc.account_type = 'Global Bank' and acc.account_use like 'Pay Out%' then bal.usd_balance end) as global_bank_payout_accounts,
+        sum(case when acc.account_type = 'PSP' and acc.account_use != 'FBO' then bal.usd_balance end) as psp_accounts,
+        sum(case when acc.account_type = 'PSP' and acc.account_use = 'FBO' then bal.usd_balance end) as fbo_accounts
 
     from {{ ref('fact_last_treasury_balance_per_day') }} as bal
         left join {{ ref('dim_treasury_account') }} as acc
             on bal.financial_account_id = acc.financial_account_id
     group by all
+),
+
+balance_diff_cash_base as (
+    select
+        bal_diff.balance_at::date as date,
+        sum(-bal_diff.balance_diff_usd) as bal_diff_total_cash,
+        sum(case
+            when bal_diff.financial_account_id in (
+                8455, 8456, 5541, 5546, 5543, 4969, 5544, 5542, 5545, 4970, 5547, 4019,
+                4020, 4016, 4018, 4015, 4014, 4021, 4012, 4013, 4022, 4011, 4024, 4017, 4023, 4025
+            ) then bal_diff.balance_diff_usd
+        end) as bal_diff_notional_pool_accounts,
+        sum(case when acc.financial_account_id in (482, 480, 1001) then -bal_diff.balance_diff_usd end) as bal_diff_short_term_investments,
+        sum(case when acc.account_type = 'Investments' and acc.financial_account_id not in (482, 480, 1001) then -bal_diff.balance_diff_usd end)
+            as bal_diff_medium_long_term_investments,
+        sum(case when acc.account_type = 'Local Bank' then -bal_diff.balance_diff_usd end) as bal_diff_local_bank_accounts,
+        sum(case when acc.account_type = 'Global Bank' and acc.account_use = 'Pay In - Deel Inc' then -bal_diff.balance_diff_usd end)
+            as bal_diff_global_bank_payin_accounts,
+        sum(case when acc.account_type = 'Global Bank' and acc.account_use like 'Pay Out%' then -bal_diff.balance_diff_usd end)
+            as bal_diff_global_bank_payout_accounts,
+        sum(case when acc.account_type = 'PSP' and acc.account_use != 'FBO' then -bal_diff.balance_diff_usd end) as bal_diff_psp_accounts,
+        sum(case when acc.account_type = 'PSP' and acc.account_use = 'FBO' then -bal_diff.balance_diff_usd end) as bal_diff_fbo_accounts
+
+    from {{ ref('fact_treasury_account_balance_diffs') }} as bal_diff
+        left join {{ ref('dim_treasury_account') }} as acc
+            on bal_diff.financial_account_id = acc.financial_account_id
+    group by all
+),
+
+total_balance_diff_cash_base as (
+    select
+        *,
+        bal_diff_notional_pool_accounts
+        + bal_diff_short_term_investments
+        + bal_diff_medium_long_term_investments
+        + bal_diff_local_bank_accounts
+        + bal_diff_global_bank_payin_accounts
+        + bal_diff_global_bank_payout_accounts
+        + bal_diff_psp_accounts
+        + bal_diff_fbo_accounts as bal_diff_total_cash_base
+
+    from balance_diff_cash_base
 ),
 
 -- liability components
@@ -68,7 +114,7 @@ liability_base_monthly as (
         sum(tms_ap_usd_amount_out) as tms_ap_usd_monthly_amount_out
 
     from {{ ref('rpt_cash_burn_daily') }}
-        group by all
+    group by all
 ),
 
 ic_balance as (
@@ -197,8 +243,23 @@ final as (
         cb.notional_pool_accounts,
         cb.short_term_investments,
         cb.medium_long_term_investments,
+        cb.global_bank_payin_accounts,
+        cb.global_bank_payout_accounts,
         cb.local_bank_accounts,
         cb.psp_accounts,
+        cb.fbo_accounts,
+
+        -- Balance diff
+        bd.bal_diff_total_cash,
+        bd.bal_diff_notional_pool_accounts,
+        bd.bal_diff_short_term_investments,
+        bd.bal_diff_medium_long_term_investments,
+        bd.bal_diff_global_bank_payin_accounts,
+        bd.bal_diff_global_bank_payout_accounts,
+        bd.bal_diff_local_bank_accounts,
+        bd.bal_diff_psp_accounts,
+        bd.bal_diff_fbo_accounts,
+        bd.bal_diff_total_cash_base,
 
         -- pending payments
         pp.pending_invoice_payments_usd,
@@ -231,6 +292,8 @@ final as (
     from load_dim_date as ldd
         left join cash_base as cb
             on ldd.date = cb.date
+        left join total_balance_diff_cash_base as bd
+            on ldd.date = bd.date
         left join liability_base as b
             on ldd.date = b.date
         left join liability_base_monthly as lbm

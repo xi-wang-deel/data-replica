@@ -16,8 +16,21 @@ with treasury_liquidity as (
         notional_pool_accounts::float as notional_pool_accounts,
         short_term_investments::float as short_term_investments,
         medium_long_term_investments::float as medium_long_term_investments,
+        global_bank_payin_accounts::float as global_bank_payin_accounts,
+        global_bank_payout_accounts::float as global_bank_payout_accounts,
         local_bank_accounts::float as local_bank_accounts,
         psp_accounts::float as psp_accounts,
+        fbo_accounts::float as fbo_accounts,
+        bal_diff_total_cash,
+        bal_diff_notional_pool_accounts,
+        bal_diff_short_term_investments,
+        bal_diff_medium_long_term_investments,
+        bal_diff_global_bank_payin_accounts,
+        bal_diff_global_bank_payout_accounts,
+        bal_diff_local_bank_accounts,
+        bal_diff_psp_accounts,
+        bal_diff_fbo_accounts,
+        bal_diff_total_cash_base,
         pending_invoice_payments_usd::float as pending_invoice_payments_usd,
         eor_expected_payouts_usd,
         eor_monthly_expected_payouts_usd,
@@ -44,9 +57,15 @@ treasury_liquidity_unpivot as (
         entity_name,
         amount_usd,
         case
+            when entity_name like 'BAL_DIFF%' then amount_usd
             when
                 entity_name in (
-                    'NOTIONAL_POOL_ACCOUNTS', 'SHORT_TERM_INVESTMENTS', 'MEDIUM_LONG_TERM_INVESTMENTS', 'PSP_ACCOUNTS', 'PENDING_INVOICE_PAYMENTS_USD'
+                    'NOTIONAL_POOL_ACCOUNTS',
+                    'SHORT_TERM_INVESTMENTS',
+                    'MEDIUM_LONG_TERM_INVESTMENTS',
+                    'PSP_ACCOUNTS',
+                    'FBO_ACCOUNTS',
+                    'PENDING_INVOICE_PAYMENTS_USD'
                 )
                 then abs(amount_usd)
             when
@@ -76,8 +95,21 @@ treasury_liquidity_unpivot as (
             notional_pool_accounts,
             short_term_investments,
             medium_long_term_investments,
+            global_bank_payin_accounts,
+            global_bank_payout_accounts,
             local_bank_accounts,
             psp_accounts,
+            fbo_accounts,
+            bal_diff_total_cash,
+            bal_diff_notional_pool_accounts,
+            bal_diff_short_term_investments,
+            bal_diff_medium_long_term_investments,
+            bal_diff_local_bank_accounts,
+            bal_diff_global_bank_payin_accounts,
+            bal_diff_global_bank_payout_accounts,
+            bal_diff_psp_accounts,
+            bal_diff_fbo_accounts,
+            bal_diff_total_cash_base,
             pending_invoice_payments_usd,
             eor_expected_payouts_usd,
             eor_monthly_expected_payouts_usd,
