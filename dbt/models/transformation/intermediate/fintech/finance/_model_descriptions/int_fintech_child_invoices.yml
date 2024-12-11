@@ -136,6 +136,14 @@ models:
         description: |
           {{ doc("int_fintech_child_invoices__other_diff_usd") }}          
 
+      - name: to_contractor_balance_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__to_contractor_balance_lc") }}
+
+      - name: to_contractor_balance_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__to_contractor_balance_usd") }}
+
       - name: peo_amount_lc
         description: |
           {{ doc("int_fintech_child_invoices__peo_amount_lc") }}
@@ -406,4 +414,12 @@ models:
 
       - name: deel_engage_fee_usd
         description: |
-          { doc("int_fintech_child_invoices__deel_engage_fee_usd") }          
+          { doc("int_fintech_child_invoices__deel_engage_fee_usd") }
+
+      - name: consulting_services_fee_lc
+        description: |
+          { doc("int_fintech_child_invoices__consulting_services_fee_lc") }
+
+      - name: consulting_services_fee_usd
+        description: |
+          { doc("int_fintech_child_invoices__consulting_services_fee_lc") }          

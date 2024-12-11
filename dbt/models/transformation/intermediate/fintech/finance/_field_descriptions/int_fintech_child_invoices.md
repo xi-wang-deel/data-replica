@@ -156,6 +156,16 @@ Total (LC) from invoice hourly report, all types not categorized
 Total (USD) from invoice hourly report, all types not categorized
 {% enddocs %}
 
+
+{% docs int_fintech_child_invoices__to_contractor_balance_lc %}
+Amount LC sent to the contractors balance
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__to_contractor_balance_usd %}
+Amount USD sent to the contractors balance
+{% enddocs %}
+
+
 {% docs int_fintech_child_invoices__salary_lc %}
 Total (LC) from invoice hourly report, types in ('work')
 {% enddocs %}
@@ -222,6 +232,14 @@ Total (LC) from invoice hourly report, types in ('Deel Engage')
 
 {% docs int_fintech_child_invoices__deel_engage_fee_usd %}
 Total (USD) from invoice hourly report, types in ('Deel Engage')
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__consulting_services_fee_lc %}
+Total (LC) from invoice hourly report, types in ('Consulting Services')
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__consulting_services_fee_usd %}
+Total (USD) from invoice hourly report, types in ('Consulting Services')
 {% enddocs %}
 
 {% docs int_fintech_child_invoices__backgroup_checks_revenue_usd %}

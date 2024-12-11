@@ -104,6 +104,8 @@ with final as (
         equity_fee_usd,
         deel_engage_fee_lc,
         deel_engage_fee_usd,
+        consulting_services_fee_lc,
+        consulting_services_fee_usd,
         other_diff_lc,
         other_diff_usd,
         -- Booleans

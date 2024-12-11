@@ -13,6 +13,11 @@ with int_child_invoices as (
     from {{ ref('int_child_invoices') }}
 ),
 
+int_hourly_report as (
+    select *
+    from {{ ref('int_hourly_report') }}
+),
+
 fintech_child_invoices_shield as (
     select *
     from {{ ref('int_fintech_child_invoices_shield') }}
@@ -39,6 +44,26 @@ base_tms as ( /* select tms provider per invoice */
      it's prioritizing the most recent INCOMING transaction */
     qualify
         row_number() over (partition by invoice_id order by direction asc, transaction_created_at desc) = 1
+),
+
+
+base_contracts as ( /* product per contract */
+    select
+        ic.contract_id,
+        ic.contract_type_main,
+        case
+            when ic.contract_type in ('eor', 'eor_management_fee', 'eor_one_off_management_fee') then 'eor'
+            when ic.contract_type in ('ongoing_time_based', 'pay_as_you_go_time_based', 'payg_milestones', 'payg_tasks') then 'ic'
+            when ic.contract_type in ('gp_client_agreement', 'global_payroll') then 'gp'
+            else 'others'
+        end as contract_aggregation, /* definition from revenue dashboard */
+        contract_aggregation = 'ic' as is_contract_ic,
+        ec.eor_type,
+        ec.exclusivity_end as eor_contracts_exclusivity_end
+    from {{ ref('int_contracts') }} as ic
+        left join {{ ref('int_eor_contracts') }} as ec
+            on ic.contract_id = ec.contract_id
+    group by all
 ),
 
 base_revenue as (/* child invoice IC and EOR revenue */
@@ -90,6 +115,8 @@ base_revenue as (/* child invoice IC and EOR revenue */
         sum(iff(revenue_category = 'Deel Engage', revenue_in_usd, 0)) as deel_engage_fee_usd,
         sum(iff(revenue_category = 'Deel shield', revenue_in_local_currency, 0)) as deel_shield_fee_lc,
         sum(iff(revenue_category = 'Deel shield', revenue_in_usd, 0)) as deel_shield_fee_usd,
+        sum(iff(revenue_category = 'Consulting Services', revenue_in_local_currency, 0)) as consulting_services_fee_lc,
+        sum(iff(revenue_category = 'Consulting Services', revenue_in_usd, 0)) as consulting_services_fee_usd,
 
         sum(revenue_in_local_currency) as total_revenue_lc,
         sum(revenue_in_usd) as total_revenue_usd
@@ -99,7 +126,7 @@ base_revenue as (/* child invoice IC and EOR revenue */
         revenue_category in (
             'EOR', 'Contractor fees', 'Global payroll', 'EOR immigration fees', 'TravelInsurance',
             'WeWork Access Fee', 'hofyEquipment', 'Premium', 'Background Checks Fee', 'Fintech invoice',
-            'Not SaaS EOR', 'Global HR Consulting', 'Equity', 'Deel Engage', 'Deel shield'
+            'Not SaaS EOR', 'Global HR Consulting', 'Equity', 'Deel Engage', 'Deel shield', 'Consulting Services'
         )
         and invoice_id is not null
     group by all
@@ -120,12 +147,13 @@ eor_partner_management_fee_revenue as ( /* % of the eor management fee between d
 
 base_hourly_report as ( /* invoice amount detail using invoice hourly report. This CTE categorize the most relevant hourly report type */
     select
-        invoice_id,
-        type,
-        total,
-        total_usd,
+        ihr.invoice_id,
+        ihr.type,
+        ihr.total,
+        ihr.total_usd,
+        bc.contract_aggregation,
         coalesce(
-            type in (
+            ihr.type in (
                 'management_fee', 'foreign_currency_contract_fee', 'anytime_payroll_fee', 'off_boarding_fee',
                 'wework_access', 'health_insurance_fee', 'local_collection_fee', 'life_insurance_fee',
                 'travel_insurance_monthly_subscription_fee', 'pension_fee',
@@ -143,22 +171,34 @@ base_hourly_report as ( /* invoice amount detail using invoice hourly report. Th
                 'mobility_immigration_work_permit', 'mobility_notification_change_of_employer', 'mobility_notification_general',
                 'mobility_document_issuance', 'mobility_immigration_dependant_renewal', 'mobility_immigration_fast_track'
             )
-            or description in ('Extra management fee for local payment')
+            or ihr.description in ('Extra management fee for local payment')
             /*  pension fee is ~15 USD, it can change slightly. If above 16 USD it will be employer cost, but they have the same type */
-            or type in ('pension') and total_usd <= 16,
+            or ihr.type in ('pension') and ihr.total_usd <= 16,
             false
         ) as is_revenue,
-        coalesce(type in ('management_fee'), false) as is_revenue_management_fee,    /* extra, already in is_revenue. To calculate eor_exclusivity_fee */
-        coalesce(type in ('gp_employee_funding', 'us_payroll_employee_funding', 'peo_employee_funding', 'eor_funding_statement'), false)
+        coalesce(ihr.type in ('management_fee'), false) as is_revenue_management_fee,    /* extra, already in is_revenue. To calculate eor_exclusivity_fee */
+        coalesce(ihr.type in ('gp_employee_funding', 'us_payroll_employee_funding', 'peo_employee_funding', 'eor_funding_statement'), false)
             as is_employee_funding,
-        coalesce(type in ('work'), false) as is_salary,
-        coalesce(
-            type in ('employer_cost', 'signing_bonus_employer_cost')
-            or type in ('pension') and total_usd > 16,
-            false
-        ) as is_employer_cost,
-        coalesce(type in ('gp_deposit', 'deposit'), false) as is_deposit
-    from {{ ref('int_hourly_report') }}
+
+        ihr.type in ('work') as is_hr_work,
+        ihr.type in ('employer_cost', 'signing_bonus_employer_cost')
+        or (ihr.type in ('pension') and ihr.total_usd > 16) as is_hr_employer_cost_pension,
+        case
+            when bc.is_contract_ic then false
+            when is_hr_work then true
+            else false
+        end as is_salary,
+        case
+            when bc.is_contract_ic then false
+            when is_hr_employer_cost_pension then true
+            else false
+        end as is_employer_cost,
+        coalesce(is_hr_work and is_hr_employer_cost_pension and bc.is_contract_ic, false) as is_to_contractor_balance,
+
+        coalesce(ihr.type in ('gp_deposit', 'deposit'), false) as is_deposit
+    from int_hourly_report as ihr
+        left join base_contracts as bc
+            on ihr.contract_id = bc.contract_id
 ),
 
 base_hourly_report_type_breakdown as ( /* aggregating per child invoice id the hourly report types */
@@ -174,13 +214,17 @@ base_hourly_report_type_breakdown as ( /* aggregating per child invoice id the h
         sum(iff(is_employer_cost, total_usd, 0)) as employer_cost_usd,
         sum(iff(is_deposit, total, 0)) as deposit_lc,
         sum(iff(is_deposit, total_usd, 0)) as deposit_usd,
+        sum(iff(is_to_contractor_balance, total, 0)) as to_contractor_balance_lc,
+        sum(iff(is_to_contractor_balance, total_usd, 0)) as to_contractor_balance_usd,
+
         sum(
             iff(
                 is_revenue = false
                 and is_employee_funding = false
                 and is_salary = false
                 and is_employer_cost = false
-                and is_deposit = false,
+                and is_deposit = false
+                and is_to_contractor_balance = false,
                 total,
                 0
             )
@@ -191,7 +235,8 @@ base_hourly_report_type_breakdown as ( /* aggregating per child invoice id the h
                 and is_employee_funding = false
                 and is_salary = false
                 and is_employer_cost = false
-                and is_deposit = false,
+                and is_deposit = false
+                and is_to_contractor_balance = false,
                 total_usd,
                 0
             )
@@ -204,25 +249,6 @@ base_hourly_report_type_breakdown as ( /* aggregating per child invoice id the h
         sum(iff(is_revenue_management_fee, total_usd, 0)) as management_fee_revenue_usd
 
     from base_hourly_report
-    group by all
-),
-
-base_contracts as ( /* product per contract */
-    select
-        ic.contract_id,
-        ic.contract_type_main,
-        case
-            when ic.contract_type in ('eor', 'eor_management_fee', 'eor_one_off_management_fee') then 'eor'
-            when ic.contract_type in ('ongoing_time_based', 'pay_as_you_go_time_based', 'payg_milestones', 'payg_tasks') then 'ic'
-            when ic.contract_type in ('gp_client_agreement', 'global_payroll') then 'gp'
-            else 'others'
-        end as contract_aggregation, /* definition from revenue dashboard */
-        ec.eor_type,
-        ec.exclusivity_end as eor_contracts_exclusivity_end
-    from {{ ref('int_contracts') }} as ic
-        left join {{ ref('int_eor_contracts') }} as ec
-            on ic.contract_id = ec.contract_id
-
     group by all
 ),
 
@@ -280,7 +306,6 @@ child_invoices as ( /* select child invoices */
         i.paid_at,
         i.type,
         i._fivetran_synced,
-
         i.status = 'refunded'
         and (
             (i.contract_id < 0 and i.contract_id != -229) /*usually negative contracts are for revenue, the -229 is an exception*/
@@ -295,13 +320,14 @@ child_invoices as ( /* select child invoices */
             when is_refunded_revenue then i.amount_usd * -1
             else 0
         end as refunded_revenue_usd,
-        iff(i.contract_id = -217, i.amount, 0) as outstanding_balance_lc,
-        iff(i.contract_id = -217, i.amount_usd, 0) as outstanding_balance_usd,
+        i.contract_id = -217 as is_outstanding_balance,
+        sd.invoice_id is not null as is_shield_invoice,
+
+        iff(is_outstanding_balance, i.amount, 0) as outstanding_balance_lc,
+        iff(is_outstanding_balance, i.amount_usd, 0) as outstanding_balance_usd,
 
         bc.contract_aggregation,
         bc.eor_contracts_exclusivity_end,
-
-        sd.invoice_id is not null as is_shield_invoice,
 
         coalesce(cb.transaction_id is not null, false) as is_contractor_balances_invoice,
         coalesce(h.revenue_lc, 0) as revenue_lc,
@@ -340,13 +366,17 @@ child_invoices as ( /* select child invoices */
         end as deposit_usd,
         coalesce(h.others_lc, 0) as others_lc,
         coalesce(h.others_usd, 0) as others_usd,
-        case /* if old shield and not shield_deposit, the full invoice amount is the amount to contractor balances */
-            when sd.type = 'shield_with_parent_invoice_id' and i.type != 'SHIELD_DEPOSIT' then i.amount
-            else (sd.total_shield_service_lc)
+        case
+            when bc.is_contract_ic = false then 0
+            when h.to_contractor_balance_usd is not null then h.to_contractor_balance_usd /*IC contracts will not have salary/employer cost. Everything will go to the contractor balance*/
+            when sd.type = 'shield_with_parent_invoice_id' and i.type != 'SHIELD_DEPOSIT' then i.amount /* if old shield and not shield_deposit, the full invoice amount is the amount to contractor balances */
+            else sd.total_shield_service_lc
         end as to_contractor_balance_lc,
         case
+            when bc.is_contract_ic = false then 0
+            when h.to_contractor_balance_usd is not null then h.to_contractor_balance_usd
             when sd.type = 'shield_with_parent_invoice_id' and i.type != 'SHIELD_DEPOSIT' then i.amount_usd
-            else (sd.total_shield_service_usd)
+            else sd.total_shield_service_usd
         end as to_contractor_balance_usd,
         coalesce(sd.shield_parent_invoice_id, i.parent_invoice_id) as adjusted_parent_invoice_id,
         sd.shield_child_invoice_id,
@@ -506,7 +536,8 @@ final as (
         coalesce(r.equity_fee_usd, 0) as equity_fee_usd,
         coalesce(r.deel_engage_fee_lc, 0) as deel_engage_fee_lc,
         coalesce(r.deel_engage_fee_usd, 0) as deel_engage_fee_usd,
-
+        coalesce(r.consulting_services_fee_lc, 0) as consulting_services_fee_lc,
+        coalesce(r.consulting_services_fee_usd, 0) as consulting_services_fee_usd,
         i.amount - (
             -- hourly report
             coalesce(i.employee_funding_lc, 0)
@@ -546,6 +577,7 @@ final as (
             + coalesce(r.equity_fee_lc, 0)
             + coalesce(r.deel_engage_fee_lc, 0)
             + coalesce(r.deel_shield_fee_lc, 0)
+            + coalesce(r.consulting_services_fee_lc, 0)
         ) as other_diff_lc,
         i.amount_usd - (
             -- hourly report
@@ -584,6 +616,7 @@ final as (
             + coalesce(r.equity_fee_usd, 0)
             + coalesce(r.deel_engage_fee_usd, 0)
             + coalesce(r.deel_shield_fee_usd, 0)
+            + coalesce(r.consulting_services_fee_usd, 0)
         ) as other_diff_usd,
         -- Booleans
         coalesce(abs(other_diff_lc) < 1, false) as is_amount_lc_consistent,
