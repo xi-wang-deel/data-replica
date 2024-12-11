@@ -41,14 +41,15 @@ with overdue_invoices as (
         child_invoice.issued_at,
         shield.shield_agreement_datum_id,
         coalesce(child_invoice.payment_method_type, 'unpaid') as payment_method_type_group,
+        child_invoice.status,
         case
             when shield.shield_agreement_datum_id is not null then 'Shield' else coalesce(pc.product_category, pc2.product_category, 'Deel Fee')
         end as product_category,
         coalesce(ic.invoice_category, 'Deel Fee') as invoice_category,
         child_invoice.type as invoice_type,
         child_invoice.amount_usd
-    from {{ ref('base_invoices') }} as child_invoice
-        left join {{ ref('base_invoices') }} as parent_invoice
+    from {{ ref('int_child_invoices') }} as child_invoice
+        left join {{ ref('int_payment_statements') }} as parent_invoice
             on child_invoice.parent_invoice_id = parent_invoice.invoice_id
         left join {{ ref('stg_deel_public__shield_contracts') }} as shield
             on child_invoice.contract_id = shield.contract_id
