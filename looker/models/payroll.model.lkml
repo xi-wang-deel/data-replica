@@ -1711,6 +1711,13 @@ explore: fact_deel_liability_report_items {
   label: "Deel Liability Reports"
   view_label: "» Deel Liability Reports"
   description: "Explore with information about Deel Liability Report and their items"
+
+  join: fact_payroll_cycles {
+    view_label: "Payroll Cycles"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_payroll_cycles.payroll_event_id} = ${fact_deel_liability_report_items.payroll_event_id} ;;
+  }
 }
 
 explore: derived_third_parties_missing_by_entity {
