@@ -661,3 +661,11 @@
   message: |
     :bell: Here are last 2 days' task justifications:
   query_path: alert_queries/payroll_task_justification_alert.sql
+
+- name: cx_core_contractors_multiple_escalations
+  owner: ops
+  type: query_output_to_message
+  schedule_interval: '0 10 * * *'
+  channel: C082FCE9NMB
+  message: None
+  query_path: cx_core_contractors_multiple_escalations.sql
