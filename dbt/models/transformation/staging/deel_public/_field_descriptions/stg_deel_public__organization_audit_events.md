@@ -25,7 +25,7 @@ The transaction ID of the event
 {% enddocs %}
 
 {% docs stg_deel_public__organization_audit_events__action %}
-The action that was performed
+The action that was performed, e.g. INSERT, UPDATE, DELETE.
 {% enddocs %}
 
 {% docs stg_deel_public__organization_audit_events__assigning_profile_email %}
@@ -53,7 +53,7 @@ The name of the table that was modified
 {% enddocs %}
 
 {% docs stg_deel_public__organization_audit_events__changed_at %}
-The date when the change was made inside the database
+The timestamp when the change was made in the database
 {% enddocs %}
 
 {% docs stg_deel_public__organization_audit_events__created_at %}

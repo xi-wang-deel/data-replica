@@ -2,12 +2,10 @@ version: 2
 
 models:
   - name: stg_deel_public__organization_audit_events
-    description:  |
-        Data Owner: Orest Tokovenko, Deel HR, Engage & Onboarding
-        Slack Channel ID: C05B5SLE8CX
-        Dev Owner: None
-        
-        This table contains the audit events for organizations
+    config:
+      group: connectivity
+    description: | 
+        This table contains the audit events for organizations.
 
     columns:
       - name: organization_audit_event_id

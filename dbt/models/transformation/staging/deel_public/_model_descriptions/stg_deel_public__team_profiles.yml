@@ -2,18 +2,35 @@ version: 2
 
 models:
   - name: stg_deel_public__team_profiles
+    config:
+      group: connectivity
     description: |
-      Data Owner: Elijah Evans, Platform Team
-
-      Slack Channel ID: C053J8H89K2
-
-      DEV Owner: Platform Engineering      
-
-      This model is for staging the records from the deel_public.team_profiles source.
+      This model returns profiles in each team (group).
 
     columns:
       - name: unique_key
-        description: ""
+        description: |
+          {{ doc("common_fields__unique_key") }}
         data_tests:
           - unique
           - not_null
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_public__team_profiles__profile_id") }}
+
+      - name: team_id
+        description: |
+          {{ doc("stg_deel_public__team_profiles__team_id") }}
+
+      - name: role_id
+        description: |
+          {{ doc("stg_deel_public__team_profiles__role_id") }}
+
+      - name: role
+        description: |
+          {{ doc("stg_deel_public__team_profiles__role") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("common_fields__fivetran_synced_at") }}

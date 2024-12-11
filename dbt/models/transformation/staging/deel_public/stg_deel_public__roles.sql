@@ -13,16 +13,21 @@ with final as (
     select
         -- IDs
         id as role_id,
+        public_id as role_uuid,
         organization_id,
         hris_org_structure_id,
-        public_id,
 
         -- Strings
-        role,
+        role,  -- DEPRECATED, do not use!
         type as role_type,
-        name as role_name,
+        trim(name) as role_name,
         description as role_description,
         role_scope,
+
+        -- Timestamps
+        _fivetran_synced as fivetran_synced_at,
+        created_at as role_created_at,
+        updated_at as role_updated_at,
 
         -- Semi-structured data
         permission_sets
@@ -30,6 +35,7 @@ with final as (
     from {{ source('deel_public', 'roles') }}
     where
         _fivetran_deleted = false
+        and {{ filter_out_test_org_id('organization_id') }}
 )
 
 select *

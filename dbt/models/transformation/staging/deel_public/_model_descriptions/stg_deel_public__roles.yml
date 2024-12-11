@@ -2,12 +2,12 @@ version: 2
 
 models:
   - name: stg_deel_public__roles
-    description:  |
-        Data Owner: Orest Tokovenko, Deel HR, Engage & Onboarding
-        Slack Channel ID: C05B5SLE8CX
-        Dev Owner: None
-        
-        Staging file containing source data from deel_public.roles
+    config:
+      group: connectivity
+    description: |
+        This model returns roles, a predefined set of permissions assigned to a user within an organization.
+        Org Admin users can create roles and assign users to roles at different scopes.
+        One user can only be assigned to a single role per group and/or organization level.
 
     columns:
       - name: role_id
@@ -25,7 +25,7 @@ models:
         description: |
           {{ doc("stg_deel_public__roles__organization_id") }}
 
-      - name: public_id
+      - name: role_uuid
         description: |
           {{ doc("stg_deel_public__roles__public_id") }}
 
@@ -52,3 +52,11 @@ models:
       - name: role_type
         description: |
           {{ doc("stg_deel_public__roles__role_type") }}
+
+      - name: role_created_at
+        description: |
+          {{ doc("stg_deel_public__roles__role_created_at") }}
+
+      - name: role_updated_at
+        description: |
+          {{ doc("stg_deel_public__roles__role_updated_at") }}

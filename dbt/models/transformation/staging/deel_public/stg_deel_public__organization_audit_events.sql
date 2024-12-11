@@ -13,10 +13,10 @@ with final as (
     select
         -- IDs
         id as organization_audit_event_id,
+        audit_id,
         organization_id,
         profile_id as assignee_profile_id,
         entity_id,
-        audit_id,
         transaction_id,
 
         -- Strings
@@ -44,6 +44,7 @@ with final as (
     from {{ source('deel_public', 'organization_audit_events') }}
     where
         _fivetran_deleted = false
+        and {{ filter_out_test_org_id('organization_id') }}
 )
 
 select *
