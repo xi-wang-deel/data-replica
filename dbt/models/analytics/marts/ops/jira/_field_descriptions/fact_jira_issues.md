@@ -1,4 +1,3 @@
-
 # fact_jira_issues
 
 {% docs fact_jira_issues__assignee_department %}

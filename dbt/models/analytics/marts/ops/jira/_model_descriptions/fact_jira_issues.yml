@@ -1330,6 +1330,42 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__customfield_15823_gsc_rfp_root_cause_3") }}
 
+      - name: customfield_11319_gsc_estimate_volumes_per_week_month
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_11319_gsc_estimate_volumes_per_week_month") }}
+
+      - name: customfield_11326_gsc_main_pocs_from_the_product_side
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_11326_gsc_main_pocs_from_the_product_side") }}
+
+      - name: customfield_11327_gsc_specific_country_is_impacted
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_11327_gsc_specific_country_is_impacted") }}
+
+      - name: customfield_14746_gsc_total_time_saved_in_hours_per_month
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_14746_gsc_total_time_saved_in_hours_per_month") }}
+
+      - name: customfield_17710_requested_date_gsc_to_fill_in
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_17710_requested_date_gsc_to_fill_in") }}
+
+      - name: customfield_17711_launched_date_gsc_to_fill_in
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_17711_launched_date_gsc_to_fill_in") }}
+
+      - name: customfield_17712_slack_channel_gsc_to_fill_in
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_17712_slack_channel_gsc_to_fill_in") }}
+
+      - name: customfield_17709_gsc_initiated_by
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_17709_gsc_initiated_by") }}
+
+      - name: customfield_17737_gsc_team_scope
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_17737_gsc_team_scope") }}    
+
       - name: gsc_team_to_action
         description: |
           {{ doc("int_jira_deel_issues__gsc_team_to_action") }}
