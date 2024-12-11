@@ -80,11 +80,10 @@ invoices as (
             amount / coalesce(currency_rates['rates'][currency], 1)::numeric(38, 8)
         ) as amount_usd,
         iff(contract_id > 0, 'real', 'deel') as invoice_type
-    from {{ ref('base_invoices') }}
+    from {{ ref('int_child_invoices') }}
     where
         is_paid = true
         and type = 'PAYMENT'
-        and is_parent_invoice = false
 ),
 
 
@@ -102,7 +101,15 @@ legal_entities as (
             on oma.organization_id = le.organization_id
     where le.created_at < oma.analysed_month
     group by 1, 2, 3
-    qualify row_number() over (partition by le.organization_id order by count(le.country_code) desc) = 1
+    qualify row_number() over (
+        partition by
+            le.organization_id
+        order by
+            count(le.country_code) desc,
+            sum(case when le.legal_type = 'company' then 1 else 0 end) desc,
+            sum(case when le.registration_number is not null then 1 else 0 end) desc,
+            le.organization_id desc
+    ) = 1
 ),
 
 invoice_metrics as (
