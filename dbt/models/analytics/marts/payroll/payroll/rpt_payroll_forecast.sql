@@ -1,3 +1,5 @@
+-- rpt_payroll_forecast
+
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
@@ -167,11 +169,7 @@ payroll_processing as (
         left join g2n_report_items as i
             on pp.contract_oid = i.contract_oid and pp.payroll_event_id = i.payroll_event_external_id
     where
-        (
-            (pp.contract_type_main = 'gp' and pc.last_payroll_approved_at is not null)
-            or
-            (pp.contract_type_main = 'eor')
-        )
+        pp.contract_type_main in ('gp', 'eor')
         and pp.payroll_event_type = 'REGULAR'
 ),
 
