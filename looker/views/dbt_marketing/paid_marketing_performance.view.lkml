@@ -211,6 +211,21 @@ view: paid_marketing_performance {
         end ;;
   }
 
+  dimension: region_tier_campaign {
+    hidden: yes
+    type: string
+    sql: case
+          when ${marketing_campaigns.campaign_region} = 'ww' then upper(${marketing_campaigns.campaign_region})
+          when ${marketing_campaigns.campaign_region} = 'nam' and ${marketing_campaigns.campaign_tier} = 't1' then 'AMS-T1'
+          when ${marketing_campaigns.campaign_region} = 'nam' and ${marketing_campaigns.campaign_tier} = 't2' then 'AMS-T3'
+          when ${marketing_campaigns.campaign_region} = 'emea' and ${marketing_campaigns.campaign_tier} = 't1a' then 'EMEA-T1'
+          when ${marketing_campaigns.campaign_region} = 'emea' and ${marketing_campaigns.campaign_tier} = 't1b' then 'EMEA-T1'
+          when ${marketing_campaigns.campaign_region} = 'latam' and ${marketing_campaigns.campaign_tier} = 't1' then 'BRAZIL-T1'
+          when ${marketing_campaigns.campaign_region} = 'latam' and ${marketing_campaigns.campaign_tier} = 't2' then 'AMS-T2'
+          else upper(concat(${marketing_campaigns.campaign_region}, '-', ${marketing_campaigns.campaign_tier}))
+        end ;;
+  }
+
   ##L3 OKR Custom Groupings
 
   dimension: paid_ads_okr_channel_grouping {
@@ -284,6 +299,33 @@ view: paid_marketing_performance {
         when ${paid_marketing_performance.combo_region_tier} = 'EMEA-T5' then 'EMEA-T5'
         when ${paid_marketing_performance.combo_region_tier} = 'WW' then 'WW'
         else 'other' end;;
+  }
+
+  dimension: paid_ads_okr_region_grouping_comparison {
+    group_label: "Paid Ads OKRs: Groupings"
+    label: "Paid Ads OKR: Region Grouping (CL)"
+    hidden: yes
+    type: string
+    sql: case
+      when ${marketing_campaigns.campaign_name} like '%^_ind-%' ESCAPE '^' then 'IND'
+      when ${marketing_campaigns.campaign_name} like '%abm%' then 'IND'
+      when ${marketing_campaigns.campaign_name} like '%abtest%' then 'WW'
+      when ${marketing_campaigns.utm_source} like '%nytimes%' then 'WW'
+      when ${marketing_campaigns.utm_source} = 'facebook' AND ${marketing_campaigns.campaign_name} like '%ww%' then 'WW'
+      when ${region_tier_campaign} in ('AMS-T1','NAM-T1') then 'AMS-T1'
+      when ${region_tier_campaign} in ('AMS-T2','LATAM-T2') then 'AMS-T2'
+      when ${region_tier_campaign} in ('AMS-T3','NAM-T2') then 'AMS-T3'
+      when ${region_tier_campaign} = 'APAC-T1' then 'APAC-T1'
+      when ${region_tier_campaign} = 'APAC-T2' then 'APAC-T2'
+      when ${region_tier_campaign} = 'APAC-T3' then 'APAC-T3'
+      when ${region_tier_campaign} in ('BRAZIL-T1','LATAM-T1') then 'BRAZIL-T1'
+      when ${region_tier_campaign} in ('EMEA-T1','EMEA-T1A','EMEA-T1B') then 'EMEA-T1'
+      when ${region_tier_campaign} = 'EMEA-T2' then 'EMEA-T2'
+      when ${region_tier_campaign} = 'EMEA-T3' then 'EMEA-T3'
+      when ${region_tier_campaign} in ('EMEA-T4','Africa') OR ${region_tier_campaign} like '%AFRICA%' then 'EMEA-T4'
+      when ${region_tier_campaign} = 'EMEA-T5' then 'EMEA-T5'
+      when ${region_tier_campaign} = 'WW' then 'WW'
+      else 'other' end;;
   }
 
   dimension: flag_evergreen_campaigns {
