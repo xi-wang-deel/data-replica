@@ -1,4 +1,4 @@
- # deel_earned_wage_access__withdrawal_requests
+ # stg_deel_earned_wage_access__withdrawal_requests
 
 {% docs deel_earned_wage_access__withdrawal_requests__ewa_withdrawal_requests_id %}
 PK of withdrawal requests table

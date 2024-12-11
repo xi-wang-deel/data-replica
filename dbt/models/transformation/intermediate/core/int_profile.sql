@@ -374,9 +374,8 @@ mass_uploads as (
 ),
 
 earned_wage_access_workers as (
-    select
-        ewa_workers_id
-    from {{ ref('deel_earned_wage_access__workers')}}
+    select ewa_workers_id
+    from {{ ref('stg_deel_earned_wage_access__workers') }}
 ),
 
 final as (

@@ -1,4 +1,4 @@
--- deel_earned_wage_access__withdrawal_requests
+-- stg_deel_earned_wage_access__withdrawal_requests.sql
 
 {{ config(
     materialized = 'view',

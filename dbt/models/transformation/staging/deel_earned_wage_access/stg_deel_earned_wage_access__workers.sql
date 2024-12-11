@@ -1,4 +1,4 @@
--- deel_earned_wage_access__workers
+-- stg_deel_earned_wage_access__workers.sql
 
 {{ config(
     materialized = 'view',

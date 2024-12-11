@@ -1,4 +1,4 @@
-# deel_earned_wage_access__reports
+# stg_deel_earned_wage_access__reports
 
 {% docs deel_earned_wage_access__reports__ewa_reports_id %}
 FK used to join to withdrawal_reports

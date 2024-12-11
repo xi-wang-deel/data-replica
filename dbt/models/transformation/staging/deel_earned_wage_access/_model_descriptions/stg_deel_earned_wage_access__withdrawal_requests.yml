@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: deel_earned_wage_access__withdrawal_requests
+  - name: stg_deel_earned_wage_access__withdrawal_requests
     config:
       group: payments
     description: |

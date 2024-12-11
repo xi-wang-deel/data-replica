@@ -1,4 +1,4 @@
-# deel_earned_wage_access__workers
+# stg_deel_earned_wage_access__workers
 
 {% docs deel_earned_wage_access__workers__ewa_workers_id %}
 PK of EWA workers table

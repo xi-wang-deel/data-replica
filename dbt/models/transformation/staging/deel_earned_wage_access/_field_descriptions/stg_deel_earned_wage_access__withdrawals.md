@@ -1,4 +1,4 @@
-# deel_earned_wage_access__withdrawals
+# stg_deel_earned_wage_access__withdrawals
 
 {% docs deel_earned_wage_access__withdrawals__ewa_withdrawals_id %}
 Can be used to join to:

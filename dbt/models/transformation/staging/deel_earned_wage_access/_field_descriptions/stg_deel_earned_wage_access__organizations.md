@@ -1,4 +1,4 @@
-# deel_earned_wage_access__organizations
+# stg_deel_earned_wage_access__organizations
 
 {% docs deel_earned_wage_access__organizations__ewa_organizations_id %}
 Fk which can be connected to ewa: workers, withdrawals & withdrawal_requests

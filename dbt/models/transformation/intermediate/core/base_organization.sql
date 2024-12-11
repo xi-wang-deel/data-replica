@@ -543,9 +543,8 @@ line_item_approval as (
 ),
 
 earned_wage_access_orgs as (
-    select
-        ewa_organizations_id
-    from {{ ref('deel_earned_wage_access__organizations')}}
+    select ewa_organizations_id
+    from {{ ref('stg_deel_earned_wage_access__organizations') }}
 ),
 
 final as (

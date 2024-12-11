@@ -1,4 +1,4 @@
--- deel_earned_wage_access__organizations
+-- stg_deel_earned_wage_access__reports.sql
 
 {{ config(
     materialized = 'view',
@@ -9,11 +9,10 @@
 with final as (
     select
         -- IDs
-        id as ewa_organizations_id,
+        id as ewa_reports_id,
         -- Strings
-        status,
-        tos_version,
-
+        type,
+        s3_url,
         -- Numerics
 
         -- Booleans
@@ -21,12 +20,12 @@ with final as (
         -- Dates
 
         -- Timestamps
-        accepted_tos_at,
+        delivered_at,
         created_at,
-        updated_at
+        updated_at,
+        deleted_at
         -- Semi-structured data
-
-    from {{ source('deel_earned_wage_access', 'organizations') }}
+    from {{ source('deel_earned_wage_access', 'reports') }}
     where _fivetran_deleted = false
 )
 

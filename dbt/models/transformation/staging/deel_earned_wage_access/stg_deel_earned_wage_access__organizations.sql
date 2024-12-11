@@ -1,4 +1,4 @@
--- deel_earned_wage_access__withdrawal_reports
+-- stg_deel_earned_wage_access__organizations.sql
 
 {{ config(
     materialized = 'view',
@@ -9,11 +9,11 @@
 with final as (
     select
         -- IDs
-        id as ewa_withdrawal_reports_id,
-        withdrawal_id,
-        report_id,
+        id as ewa_organizations_id,
         -- Strings
-        type,
+        status,
+        tos_version,
+
         -- Numerics
 
         -- Booleans
@@ -21,11 +21,12 @@ with final as (
         -- Dates
 
         -- Timestamps
+        accepted_tos_at,
         created_at,
-        updated_at,
-        deleted_at
+        updated_at
         -- Semi-structured data
-    from {{ source('deel_earned_wage_access', 'withdrawal_reports') }}
+
+    from {{ source('deel_earned_wage_access', 'organizations') }}
     where _fivetran_deleted = false
 )
 

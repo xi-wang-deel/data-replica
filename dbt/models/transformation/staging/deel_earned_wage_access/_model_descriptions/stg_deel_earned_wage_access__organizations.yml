@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: deel_earned_wage_access__organizations
+  - name: stg_deel_earned_wage_access__organizations
     config:
       group: payments
     description: |

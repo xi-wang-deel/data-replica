@@ -1,4 +1,4 @@
-# deel_earned_wage_access__withdrawal_reports
+# stg_deel_earned_wage_access__withdrawal_reports
 
 {% docs deel_earned_wage_access__withdrawal_reports__ewa_withdrawal_reports_id %}
 PK of withdrawal report table
