@@ -134,7 +134,7 @@ deduped as (
     */
     qualify row_number() over (
         partition by corrected_utm_source, corrected_utm_medium, lower(campaign_join_key)
-        order by priority asc, last_seen_at desc, campaign_id asc
+        order by priority asc, campaign_id asc, last_seen_at desc
     ) = 1
 ),
 
