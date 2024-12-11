@@ -27,6 +27,7 @@ with final as (
         hofy_organization_id_c as hofy_organization_id,
         deel_it_sdr_account_owner_c as deel_it_sdr_account_owner_id,
         deel_it_solutions_consultant_c as deel_it_solutions_consultant_id,
+        mobility_sdr_account_owner_c as mobility_sdr_account_owner_id,
 
         -- Strings
         name as account_name,

@@ -1,4 +1,3 @@
-
 # stg_salesforce_deel__accounts
 
 {% docs stg_salesforce_deel_accounts__account_id %}
@@ -257,5 +256,6 @@ User ID of the Deel IT (HOFY) SDR Account Owner, mapping to Salesforce Users.
 User ID of the Deel IT (HOFY) Solutions Consultant, mapping to Salesforce Users.
 {% enddocs %}
 
-
-
+{% docs stg_salesforce_deel_accounts__mobility_sdr_account_owner_id %}
+User ID of the Mobility SDR Owner listed in Salesforce.Account
+{% enddocs %}

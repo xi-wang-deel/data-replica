@@ -74,3 +74,7 @@ models:
       - name: deel_it_solutions_consultant_id
         description: |
           {{ doc("stg_salesforce_deel_accounts__deel_it_solutions_consultant_id") }}
+
+      - name: mobility_sdr_account_owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__mobility_sdr_account_owner_id") }}

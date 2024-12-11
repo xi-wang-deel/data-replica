@@ -38,7 +38,7 @@ partner_ref_codes as (
 
 denormalized_accounts as (
     select
-        salesforce_accounts_platform.organization_id,
+        sa_platform.organization_id,
         salesforce_accounts.account_id,
         salesforce_accounts.account_owner_id as owner_id,
         salesforce_accounts.csm_id,
@@ -74,14 +74,14 @@ denormalized_accounts as (
         csm.email as csm_email,
         sdr.name as sdr_owner,
         sdr.email as sdr_owner_email,
-        alliance_source_accounts.account_name as alliance_account_name,
+        as_accounts.account_name as alliance_account_name,
         salesforce_accounts.total_workforce,
         salesforce_accounts.total_workforce_nam,
         salesforce_accounts.total_workforce_latam,
         salesforce_accounts.total_workforce_emea,
         salesforce_accounts.total_workforce_apac,
         alliance_managers.name as alliance_manager,
-        salesforce_accounts_platform.credit_control_email,
+        sa_platform.credit_control_email,
         salesforce_accounts.cs_customer_tier,
         salesforce_accounts.main_poc_territory,
         salesforce_accounts.vitally_onboarding_status as sf_onboarding_status,
@@ -93,14 +93,17 @@ denormalized_accounts as (
         salesforce_accounts.is_opted_out_of_reference_participation,
         deel_it_sdr.name as deel_it_sdr_owner,
         deel_it_sdr.email as deel_it_sdr_email,
-        deel_it_solution_consultant.name as deel_it_solution_consultant,
-        deel_it_solution_consultant.email as deel_it_solution_consultant_email,
+        dits_consultant.name as deel_it_solution_consultant,
+        dits_consultant.email as deel_it_solution_consultant_email,
+        mobility_sdr.name as mobility_sdr_account_owner,
+        mobility_sdr.email as mobility_sdr_account_owner_email
+
     from
-        {{ ref('stg_deel_public__salesforce_accounts') }} as salesforce_accounts_platform
+        {{ ref('stg_deel_public__salesforce_accounts') }} as sa_platform
         left join {{ ref('base_salesforce_deel__accounts') }} as salesforce_accounts
-            on salesforce_accounts_platform.sf_account_id = salesforce_accounts.account_id
-        left join {{ ref('stg_salesforce_deel__accounts') }} as alliance_source_accounts
-            on salesforce_accounts.alliance_source_account_id = alliance_source_accounts.account_id
+            on sa_platform.sf_account_id = salesforce_accounts.account_id
+        left join {{ ref('stg_salesforce_deel__accounts') }} as as_accounts
+            on salesforce_accounts.alliance_source_account_id = as_accounts.account_id
         left join salesforce_users as alliance_managers
             on
                 salesforce_accounts.account_alliance_manager_id = alliance_managers.user_id
@@ -121,9 +124,13 @@ denormalized_accounts as (
         left join salesforce_users as deel_it_sdr
             on
                 salesforce_accounts.deel_it_sdr_account_owner_id = deel_it_sdr.user_id
-        left join salesforce_users as deel_it_solution_consultant
+        left join salesforce_users as dits_consultant
             on
-                salesforce_accounts.deel_it_solutions_consultant_id = deel_it_solution_consultant.user_id
+                salesforce_accounts.deel_it_solutions_consultant_id = dits_consultant.user_id
+        left join salesforce_users as mobility_sdr
+            on
+                salesforce_accounts.mobility_sdr_account_owner_id = mobility_sdr.user_id
+
 ),
 
 hofy_accounts as (
@@ -178,6 +185,8 @@ final as (
         deel_it_sdr_email,
         deel_it_solution_consultant,
         deel_it_solution_consultant_email,
+        mobility_sdr_account_owner,
+        mobility_sdr_account_owner_email,
         alliance_account_name,
         total_workforce,
         total_workforce_nam,
@@ -234,6 +243,8 @@ final as (
         null as deel_it_sdr_email,
         null as deel_it_solution_consultant,
         null as deel_it_solution_consultant_email,
+        null as mobility_sdr_account_owner,
+        null as mobility_sdr_account_owner_email,
         null as alliance_account_name,
         null as total_workforce,
         null as total_workforce_nam,

@@ -567,6 +567,8 @@ final as (
         hrx.peo_hrx_manager_id,
         salesforce_accounts.deel_it_sdr_account_owner_id,
         salesforce_accounts.deel_it_solutions_consultant_id,
+        salesforce_accounts.mobility_sdr_account_owner,
+        salesforce_accounts.mobility_sdr_account_owner_email,
 
         -- Strings
         org.name,

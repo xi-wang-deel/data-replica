@@ -359,6 +359,8 @@ final as (
         base_organization.deel_it_sdr_email,
         base_organization.deel_it_solution_consultant,
         base_organization.deel_it_solution_consultant_email,
+        base_organization.mobility_sdr_account_owner,
+        base_organization.mobility_sdr_account_owner_email,
 
         -- Numbers
         base_organization.count_entities,
@@ -384,7 +386,7 @@ final as (
         -- Equity Counts
         base_organization.count_equities,
         base_organization.count_profiles_w_equity,
-        equity_eligible_workers.count_profiles_eligible_for_equity,
+        equity_workers.count_profiles_eligible_for_equity,
 
         -- Active Contracts Stats
         active_contract_stats.count_total_contracts_active,
@@ -641,8 +643,8 @@ final as (
             on base_organization.organization_id = ccebo.organization_id
         left join {{ ref('stg_deel_public__equity_enabled_organizations') }} as eeo
             on base_organization.organization_id = eeo.organization_id
-        left join equity_eligible_workers as equity_eligible_workers
-            on base_organization.organization_id = equity_eligible_workers.organization_id
+        left join equity_eligible_workers as equity_workers
+            on base_organization.organization_id = equity_workers.organization_id
         left join organization_onboarding as oo
             on base_organization.organization_id = oo.organization_id
         left join payroll_payment_milestones as ppm

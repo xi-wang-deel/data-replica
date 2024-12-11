@@ -1044,7 +1044,11 @@ models:
 
       - name: is_deel_it_enabled
         description: |
-          {{ doc("base_organization__is_deel_it_enabled") }}
+          {{ doc("base_organization__is_deel_it_enabled") }}  
+
+      - name: mobility_sdr_account_owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__mobility_sdr_account_owner_id") }}        
 
       - name: count_hris_not_lw_contracts_active
         description: |
