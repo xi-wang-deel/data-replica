@@ -120,16 +120,13 @@ class LookerSDKHook(BaseHook):
             else:
                 looker_data = self.__parse_record(response)
 
-            if len(looker_data) > 0:
-                return looker_data
-
-            return None
+            return looker_data
 
         except SDKError as error:
             if current_retry < max_retries:
                 self.log.warning(
                     f"Error on calling looker API retying in {backoff*backoff_factor} seconds."
-                    "Details: {error.message}."
+                    f"Details: {error.message}."
                 )
 
                 time.sleep(backoff*backoff_factor)
