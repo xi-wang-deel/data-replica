@@ -19,6 +19,7 @@ from deel_custom_packages.utils.snowflake_utils import (
     drop_table,
     load_delta_table,
     insert_delta_data,
+    add_new_api_cols,
 )
 import logging
 import os
@@ -81,7 +82,7 @@ def main():
             return get_calcom_data.execute(kwargs)
 
         @task
-        def create_main_table():
+        def create_main_table(ti):
             create_table(
                 db=raw_db,
                 schema=schema,
@@ -91,8 +92,18 @@ def main():
                 warehouse=warehouse,
             )
 
+            add_new_api_cols(
+                ti=ti,
+                database=raw_db,
+                schema=schema,
+                table_name=table_name,
+                csv_headers_task=f"load_{table_name}.get_data",
+                csv_headers_xcom_key="csv_headers",
+                role=role,
+            )
+
         @task
-        def create_delta_table():
+        def create_delta_table(ti):
             create_table(
                 db=raw_db,
                 schema=schema,
@@ -101,6 +112,16 @@ def main():
                 drop_first=True,
                 role=role,
                 warehouse=warehouse,
+            )
+
+            add_new_api_cols(
+                ti=ti,
+                database=raw_db,
+                schema=schema,
+                table_name=f"{table_name}_delta",
+                csv_headers_task=f"load_{table_name}.get_data",
+                csv_headers_xcom_key="csv_headers",
+                role=role,
             )
 
         @task
