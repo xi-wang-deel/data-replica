@@ -1,32 +1,15 @@
--- int_child_invoices
+-- int_child_invoices.sql
 
 
 {{
   config(
-    materialized = 'incremental',
-    transient = false,
+    materialized = 'table',
     unique_key = 'invoice_id',
-    incremental_strategy = 'merge',
     schema = 'core',
     snowflake_warehouse = 'TRANSFORMING_S',
-    on_schema_change = 'append_new_columns',
-    tags = ['hourly'],
-    post_hook = ['delete from {{this}} where deleted_at is not null or _fivetran_deleted = true'],
+    tags = ['hourly']
   )
 }}
-
-{%- if is_incremental() -%}
-    {%- set date_query -%}
-    select max(_fivetran_synced) from {{ this }} -- noqa
-    {% endset %}
-
-    {%- if execute -%}
-        {%- set date_result = run_query(date_query) -%}
-        {%- set max_date = date_result.columns[0].values()[0] -%}
-
-        {{ log("Max Date: " ~ max_date, True) }} -- noqa
-    {% endif %}
-{% endif %}
 
 with conversion as (
     select
@@ -197,10 +180,6 @@ final as (
                 parent_invoice_id = ps.invoice_id
         left join base_team as t1
             on i.team_id = t1.team_id
-    {% if is_incremental() %}
-    where i._fivetran_synced >= '{{ max_date }}' -- noqa
-    {% endif %}
-
 )
 
 select *
