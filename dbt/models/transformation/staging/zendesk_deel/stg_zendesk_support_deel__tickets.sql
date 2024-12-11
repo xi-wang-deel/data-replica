@@ -190,6 +190,7 @@ with final as (
 
     from
         {{ source('zendesk_support', 'ticket') }} as tic
+    where tic.group_id != '30465450505617' -- removing internal equity tickets until access is removed from connector directly
 
 )
 
