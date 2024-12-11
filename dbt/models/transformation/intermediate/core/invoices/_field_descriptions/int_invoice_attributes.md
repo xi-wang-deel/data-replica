@@ -43,3 +43,11 @@ Whether or not the record is deleted via Fivetran
 {% docs int_invoice_attributes___fivetran_synced %}
 Timestamp of when the record was synced via Fivetran
 {% enddocs %}
+
+{% docs int_invoice_attributes__transformed_contractor_profile_id %}
+Contract internal contractor profile id or invoice contractor profile id.
+{% enddocs %}
+
+{% docs int_invoice_attributes__transformed_client_profile_id %}
+Contract internal client profile id or invoice (client) profile id
+{% enddocs %}

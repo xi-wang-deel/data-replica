@@ -17,7 +17,9 @@ with invoices as (
         contract_id,
         description,
         type,
-        is_parent_invoice
+        is_parent_invoice,
+        contractor_profile_id,
+        profile_id
     from {{ ref('stg_deel_public__invoice') }}
 ),
 
@@ -157,6 +159,8 @@ invoice_contract_type_attributes as (
         i.invoice_id,
         i.contract_id,
         dfrci.transformed_contract_oid,
+        coalesce(cs_internal.contractor_profile_id, i.contractor_profile_id) as transformed_contractor_profile_id,
+        coalesce(cs_internal.client_profile_id, i.profile_id) as transformed_client_profile_id,
         case
             when cs.contract_type in ('eor', 'eor_management_fee', 'eor_one_off_management_fee') then 'eor'
             when cs.contract_type in ('ongoing_time_based', 'pay_as_you_go_time_based', 'payg_milestones', 'payg_tasks') then cs.contract_type
@@ -257,7 +261,8 @@ final as (
         invoice_id,
         contract_id,
         transformed_contract_oid,
-
+        transformed_contractor_profile_id,
+        transformed_client_profile_id,
         -- Strings
         invoice_contract_type,
         internal_invoice_contract_type,

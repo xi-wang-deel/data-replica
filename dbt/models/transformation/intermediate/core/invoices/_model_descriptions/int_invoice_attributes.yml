@@ -55,3 +55,11 @@ models:
       - name: _fivetran_synced
         description: |
           {{ doc("int_child_invoices__invoice_id") }}
+
+      - name: transformed_contractor_profile_id
+        description: |
+          {{ doc("int_invoice_attributes__transformed_contractor_profile_id") }}
+
+      - name: transformed_client_profile_id
+        description: |
+          {{ doc("int_invoice_attributes__transformed_client_profile_id") }}
