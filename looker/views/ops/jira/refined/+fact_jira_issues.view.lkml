@@ -2988,6 +2988,54 @@ measure: count_cs_dev_tickets {
 #}
 
 ################################
+#  GSC MEASURES    #
+################################
+
+#{
+  measure: total_time_saved_in_hours_per_month {
+    label: "GSC Time Saved in Hours per Month Total"
+    group_label: "GSC"
+    type: sum
+    value_format: "0.0"
+    sql: ${customfield_14746_gsc_total_time_saved_in_hours_per_month} ;;
+    description: "How much time the save in hours per month"
+    drill_fields: [issue_detail*, total_time_saved_in_hours_per_month]
+  }
+
+  measure: avg_time_saved_in_hours_per_month {
+    label: "GSC Time Saved in Hours per Month AVG"
+    group_label: "GSC"
+    type: average
+    precision: 2
+    value_format: "0.0"
+    sql: ${customfield_14746_gsc_total_time_saved_in_hours_per_month} ;;
+    drill_fields: [issue_detail*, avg_time_saved_in_hours_per_month]
+    description: "Average time the save in hours per month"
+  }
+
+  measure: total_estimate_volumes_per_week_month {
+    label: "GSC Estimate Volumes per Week/Month Total"
+    group_label: "GSC"
+    type: sum
+    value_format: "0.0"
+    sql: ${customfield_11319_gsc_estimate_volumes_per_week_month} ;;
+    description: "Total Estimate Volumes per Week/Month"
+    drill_fields: [issue_detail*]
+  }
+
+  measure: avg_estimate_volumes_per_week_month {
+    label: "GSC Estimate Volumes per Week/Month AVG"
+    group_label: "GSC"
+    type: average
+    precision: 2
+    value_format: "0.0"
+    sql: ${customfield_11319_gsc_estimate_volumes_per_week_month} ;;
+    drill_fields: [issue_detail*]
+    description: "Average Estimate Volumes per Week/Month"
+  }
+#}
+
+################################
 #  GLOBAL MOBILITY MEASURES    #
 ################################
 
@@ -3280,6 +3328,17 @@ measure: count_cs_dev_tickets {
     sql: 1.00 * ${count_onbarding_escalation_on_time}/nullif(${count},0) * 100 ;;
     drill_fields: [issue_detail*]
     description: "Percentage of Onboarding Escalation On Time. When the Escalation Link is null"
+  }
+
+  measure: avg_escalation_qa_final_score {
+    label: "Escalation QA Final Score AVG"
+    group_label: "Issue Log - Onboarding"
+    type: average
+    precision: 2
+    value_format: "0.0"
+    sql: ${customfield_16784_onboarding_escalation_qa_final_score} ;;
+    drill_fields: [issue_detail*]
+    description: "Average QA Final Score for escalations"
   }
 
   measure: days_open_or_resolved_p90 {

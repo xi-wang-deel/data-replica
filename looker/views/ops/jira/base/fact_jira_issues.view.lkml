@@ -2437,6 +2437,96 @@ dimension_group: sla_starting_timer{
     Business Owner: abdur.siddiqui@deel.com"
   }
 
+  dimension: customfield_11319_gsc_estimate_volumes_per_week_month {
+    type: number
+    label: "GSC Estimate Volumes per Week/Month"
+    group_label: "GSC"
+    sql: ${TABLE}.customfield_11319_gsc_estimate_volumes_per_week_month ;;
+    description: "GSC Project: GSC What are the estimate volumes per week month -
+    Source: JIRA customfield_11319 -
+    Business Owner: nadia.alaee@deel.com"
+  }
+
+  dimension: customfield_11326_gsc_main_pocs_from_the_product_side {
+    type: string
+    label: "GSC Main Product POC"
+    group_label: "GSC"
+    sql: ${TABLE}.customfield_11326_gsc_main_pocs_from_the_product_side ;;
+    description: "GSC Project: GSC Who are main POCs from the product side ? -
+    Source: JIRA customfield_11326 -
+    Business Owner: nadia.alaee@deel.com"
+  }
+
+  dimension: customfield_11327_gsc_specific_country_is_impacted {
+    type: string
+    label: "GSC Specific Country Impacted"
+    group_label: "GSC"
+    sql: ${TABLE}.customfield_11327_gsc_specific_country_is_impacted ;;
+    description: "GSC Project: GSC Any specific Country is impacted -
+    Source: JIRA customfield_11327 -
+    Business Owner: nadia.alaee@deel.com"
+  }
+
+  dimension: customfield_14746_gsc_total_time_saved_in_hours_per_month {
+    type: number
+    label: "GSC Total Time Saved in Hours per Month"
+    group_label: "GSC"
+    sql: ${TABLE}.customfield_14746_gsc_total_time_saved_in_hours_per_month ;;
+    description: "GSC Project: GSC Total Time Saved in hours per month -
+    Source: JIRA customfield_14746 -
+    Business Owner: nadia.alaee@deel.com"
+  }
+
+  dimension: customfield_17710_requested_date_gsc_to_fill_in {
+    type: date
+    label: "GSC Requested Date"
+    group_label: "GSC"
+    sql: ${TABLE}.customfield_17710_requested_date_gsc_to_fill_in ;;
+    description: "GSC Project: GSC Requested date GSC to fill in -
+    Source: JIRA customfield_17710 -
+    Business Owner: nadia.alaee@deel.com"
+  }
+
+  dimension: customfield_17711_launched_date_gsc_to_fill_in {
+    type: date
+    label: "GSC Launched Date"
+    group_label: "GSC"
+    sql: ${TABLE}.customfield_17711_launched_date_gsc_to_fill_in ;;
+    description: "GSC Project: GSC Launched date GSC to fill in -
+    Source: JIRA customfield_17711 -
+    Business Owner: nadia.alaee@deel.com"
+  }
+
+  dimension: customfield_17712_slack_channel_gsc_to_fill_in {
+    type: string
+    label: "GSC Slack Channel"
+    group_label: "GSC"
+    sql: ${TABLE}.customfield_17712_slack_channel_gsc_to_fill_in ;;
+    description: "GSC Project: GSC Slack channel GSC to fill in -
+    Source: JIRA customfield_17712 -
+    Business Owner: nadia.alaee@deel.com"
+  }
+
+  dimension: customfield_17709_gsc_initiated_by {
+    type: string
+    label: "GSC Initiated By"
+    group_label: "GSC"
+    sql: ${TABLE}.customfield_17709_gsc_initiated_by ;;
+    description: "GSC Project: GSC Initiated by -
+    Source: JIRA customfield_17709 -
+    Business Owner: nadia.alaee@deel.com"
+  }
+
+  dimension: customfield_17737_gsc_team_scope {
+    type: string
+    label: "GSC Team Scope"
+    group_label: "GSC"
+    sql: ${TABLE}.customfield_17737_gsc_team_scope ;;
+    description: "GSC Project: GSC Team scope -
+    Source: JIRA customfield_17737 -
+    Business Owner: nadia.alaee@deel.com    "
+  }
+
   dimension: customfield_15061_deal_desk_order_form_creation {
     type: string
     label: "Deal Desk Order Form Creation"
