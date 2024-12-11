@@ -192,6 +192,22 @@ contracts_travel_insurance__count_travel_insurances as ( -- CTE for the count_tr
     group by all
 ),
 
+contracts_ic_health_insurance__count_ic_health_insurances as ( -- CTE for the count_ic_health_insurances metric.
+    select
+        start_date::date as start_date,
+        coalesce(cancelled_at::date, current_date) as end_date,
+        contract_id,
+        'contracts' as feature_category,
+        'contracts_ic_health_insurance' as feature_name,
+        'count_ic_health_insurances' as metric_name,
+        1::integer as metric_result
+    from {{ ref('stg_deel_public__health_insurance_enrollments') }}
+    where
+        start_date <= current_date()
+        and (cancelled_at is null or cancelled_at > current_date())
+    group by all
+),
+
 contracts_wework__count_wework_passes as ( -- CTE for the count_wework_passes metric.
     select
         activated_at::date as start_date,
@@ -348,6 +364,10 @@ contract_feature_union as ( -- Union all contract feature CTE's into one table
 
     select *
     from eor_benefits__is_enrolled_in_benefit_mental_health
+
+    union all
+    select *
+    from contracts_ic_health_insurance__count_ic_health_insurances
 ),
 
 final as ( -- Join daily_contract_spine to the contract features union cte
