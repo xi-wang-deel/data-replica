@@ -14,8 +14,7 @@ Number of primary products for this organization this month.
 
 {% docs rpt_order_form_revenue_comparison_monthly__actual_revenue %}
 Reported Revenue for the Reporting Month, Organization ID, and Primary Product.
-Only includes revenue streams with a Primary Product Code, and excluding Unrealized Commitment Fees.
-Includes Products that do have Committed Revenues that month.
+Only includes revenue streams with a Primary Product Code, and includes Unrealized Commitment Fees.
 If the primary_product_code is 'missing_product' and the count of products is equal to 1 (i.e. there is no committed revenues for another product that month), then Actual Revenue is calculated without considering Primary Product.
 {% enddocs %}
 
@@ -24,8 +23,9 @@ Same as Actual Revenue, but only includes revenue streams that are considered Re
 {% enddocs %}
 
 {% docs rpt_order_form_revenue_comparison_monthly__unrealized_commitment_fee %}
-Unrealized commitment fees that were recognized as Revenue.
-Not included in Actual Revenues or Actual Recurring Revenues.
+Unrealized Commitment Fees that were recognized as Revenue that month.
+Included in Actual Revenues, Realized Commitment metrics, and also the Recurring versions of these metrics.
+Excluded from Net and Gross Activated Recurring Revenue Estimate.
 {% enddocs %}
 
 {% docs rpt_order_form_revenue_comparison_monthly__net_realized_commitment %}
@@ -132,19 +132,24 @@ In these scenarios, Realized Commitment compares all Primary Product Revenue.
 {% enddocs %}
 
 {% docs rpt_order_form_revenue_comparison_monthly__activated_comparison_month %}
-Determines the month of comparison used to calculate activated_recurring_revenue_estimate.
+Determines the month of comparison used to calculate net_ and gross_activated_recurring_revenue_estimate.
+For past completed months, use the same month.
 For the current and future months, use the latest completed month.
-For prior months, use the same prior month.
 {% enddocs %}
 
-{% docs rpt_order_form_revenue_comparison_monthly__activated_recurring_revenue_estimate %}
-The actual or estimated recurring revenue realized in the activated_comparison_month.
-For the current and future months, use net_realized_commitment in the latest completed month (making this an estimate).
-For prior months, it is equal to net_realized_commitment in that month.
+{% docs rpt_order_form_revenue_comparison_monthly__net_activated_recurring_revenue_estimate %}
+The actual or estimated recurring revenue realized.
+For past completed months, it is equal to Net Realized Recurring Commitment excluding Unrealized Commitment Fees in that month.
+For the current and future months, use the amount from the latest completed month (making this an estimate).
+The exact month of comparison is activated_comparison_month.
+{% enddocs %}
+
+{% docs rpt_order_form_revenue_comparison_monthly__gross_activated_recurring_revenue_estimate %}
+Same logic used in net_activated_recurring_revenue_estimate, but is capped at Committed Recurring Revenue.
 {% enddocs %}
 
 {% docs rpt_order_form_revenue_comparison_monthly__activatable_recurring_revenue %}
 Estimates the amount of Committed Recurring Revenue that can be converted into client spending, which the client is not yet spending today.  
-Difference between committed_recurring_revenue and activated_recurring_revenue_estimate.
+Difference between committed_recurring_revenue and gross_activated_recurring_revenue_estimate.
 Can't be a negative amount.
 {% enddocs %}

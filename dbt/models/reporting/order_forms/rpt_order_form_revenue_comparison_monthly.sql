@@ -62,10 +62,12 @@ revenues_primary_products_monthly as (
         rs.primary_product_code,
         {{ dbt_utils.generate_surrogate_key(['reporting_month', 'fr.organization_id', 'rs.primary_product_code']) }} as unique_key,
 
-        sum(case when not rs.new_revenue_stream rlike '.*Unrealized Commitment Fee$' then fr.revenue_in_usd end) as actual_revenue,
-        sum(case when rs.is_recurring and not rs.new_revenue_stream rlike '.*Unrealized Commitment Fee$' then fr.revenue_in_usd end)
+        coalesce(sum(fr.revenue_in_usd), 0) as actual_revenue,
+        coalesce(sum(case when rs.is_recurring then fr.revenue_in_usd end), 0)
             as actual_recurring_revenue,
-        sum(case when rs.new_revenue_stream rlike '.*Unrealized Commitment Fee$' then fr.revenue_in_usd end) as unrealized_commitment_fee
+        coalesce(sum(case when rs.new_revenue_stream rlike '.*Unrealized Commitment Fee$' then fr.revenue_in_usd end), 0)
+            as unrealized_commitment_fee,
+        actual_recurring_revenue - unrealized_commitment_fee as actual_recurring_revenue_excluding_unrealized_commitment_fee
     from {{ ref('fact_revenues') }} as fr
         left join {{ ref('dim_revenue_stream') }} as rs
             on fr.revenue_stream_id = rs.revenue_stream_id
@@ -86,7 +88,8 @@ revenues_monthly as (
         organization_name,
         sum(actual_revenue) as actual_revenue,
         sum(actual_recurring_revenue) as actual_recurring_revenue,
-        sum(unrealized_commitment_fee) as unrealized_commitment_fee
+        sum(unrealized_commitment_fee) as unrealized_commitment_fee,
+        sum(actual_recurring_revenue_excluding_unrealized_commitment_fee) as actual_recurring_revenue_excluding_unrealized_commitment_fee
     from revenues_primary_products_monthly
     group by all
 ),
@@ -301,8 +304,13 @@ cte_activatable_recurring_revenue as (
             when m.reporting_month < date_trunc(month, current_date) then m.reporting_month
             else date_trunc(month, current_date) - interval '1 month'
         end as activated_comparison_month,
-        coalesce(rppm.actual_recurring_revenue, missing_rm.actual_recurring_revenue, 0) as activated_recurring_revenue_estimate,
-        greatest_ignore_nulls(0, m.committed_recurring_revenue - activated_recurring_revenue_estimate)
+        coalesce(
+            rppm.actual_recurring_revenue_excluding_unrealized_commitment_fee,
+            missing_rm.actual_recurring_revenue_excluding_unrealized_commitment_fee,
+            0
+        ) as net_activated_recurring_revenue_estimate,
+        least(m.committed_recurring_revenue, net_activated_recurring_revenue_estimate) as gross_activated_recurring_revenue_estimate,
+        coalesce(m.committed_recurring_revenue - gross_activated_recurring_revenue_estimate, 0)
             as activatable_recurring_revenue
 
     from add_opportunity_metrics as m
@@ -327,7 +335,8 @@ final as (
     select
         aom.*,
         a.activated_comparison_month,
-        a.activated_recurring_revenue_estimate,
+        a.net_activated_recurring_revenue_estimate,
+        a.gross_activated_recurring_revenue_estimate,
         a.activatable_recurring_revenue
     from add_opportunity_metrics as aom
         left join cte_activatable_recurring_revenue as a

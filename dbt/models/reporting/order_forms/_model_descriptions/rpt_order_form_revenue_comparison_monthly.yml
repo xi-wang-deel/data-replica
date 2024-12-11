@@ -191,9 +191,13 @@ models:
         description: |
           {{ doc("rpt_order_form_revenue_comparison_monthly__activated_comparison_month") }}
 
-      - name: activated_recurring_revenue_estimate
+      - name: net_activated_recurring_revenue_estimate
         description: |
-          {{ doc("rpt_order_form_revenue_comparison_monthly__activated_recurring_revenue_estimate") }}
+          {{ doc("rpt_order_form_revenue_comparison_monthly__net_activated_recurring_revenue_estimate") }}
+
+      - name: gross_activated_recurring_revenue_estimate
+        description: |
+          {{ doc("rpt_order_form_revenue_comparison_monthly__gross_activated_recurring_revenue_estimate") }}
 
       - name: activatable_recurring_revenue
         description: |
