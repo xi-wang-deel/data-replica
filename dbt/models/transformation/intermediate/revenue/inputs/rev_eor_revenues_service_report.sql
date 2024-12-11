@@ -10,16 +10,16 @@
     'mobility_immigration_fast_track', 'mobility_immigration_employer_transfer', 'mobility_immigration_renewal_extension',
     'mobility_immigration_nomad_visa', 'mobility_immigration_dependant', 'mobility_immigration_dependant_renewal',
     'mobility_immigration_package', 'mobility_immigration_visa_cancellation', 'mobility_business_visa_travel_letter',
-    'mobility_business_visa_document_preparation', 'mobility_business_visa_issuance', 'mobility_immigration_consultation')
+    'mobility_business_visa_document_preparation', 'mobility_business_visa_issuance', 'mobility_immigration_consultation', 'mobility_immigration_processing_fee')
     %}
 
 {% set documentation_fee_types = ('mobility_document_preparation', 'mobility_document_management',
     'mobility_notification_general', 'mobility_notification_change_of_employer', 'mobility_notification_prefecture_notification',
-    'mobility_document_issuance', 'mobility_document_collection', 'mobility_document_a1_certificate')
+    'mobility_document_issuance', 'mobility_document_collection', 'mobility_document_a1_certificate', 'mobility_document_review')
     %}
 
-/* {% set standalone_fee_type = ('mobility_standalone_general')
-    %} */
+{% set standalone_fee_type = ('mobility_standalone_general')
+    %}
 
 {% set expense_fee_types = ('mobility_expense_government_fees', 'mobility_expense_mail_transportation',
     'mobility_expense_printing', 'mobility_expense_translation', 'mobility_expense_other')
@@ -122,38 +122,14 @@ eor_invoices as (
         0 as adjustments,
         sum(
             iff(
-                sr.type not in ('expense', 'bonus', 'allowance')
-                and lower(sr.description) like any ('%immigration%processing%fee%', '%immigration%business%letter%'), sr.amount, 0
-            )
-        )
-        + sum(
-            iff(
-                sr.type = 'mobility_immigration_processing_fee'
-                and lower(sr.description) like any ('%applicant%cost%', '%dependent%cost%'), sr.amount, 0
-            )
-        )
-        + sum(
-            iff(
                 sr.type in {{ immigration_fee_types }}, sr.amount, 0
             )
         ) as immigration_fees,
         sum(
-            iff(
-                sr.type not in ('expense', 'bonus', 'allowance')
-                and lower(sr.description) like any ('%government%statutory%legal%', '%government%fee%'), sr.amount, 0
-            )
-        )
-        + sum(
             iff(sr.type in {{ expense_fee_types }}, sr.amount, 0
             )
         ) as expense_fees,
         sum(
-            iff(
-                sr.type not in ('expense', 'bonus', 'allowance')
-                and lower(sr.description) like any ('%documentation%fee%'), sr.amount, 0
-            )
-        )
-        + sum(
             iff(
                 sr.type in {{ documentation_fee_types }}, sr.amount, 0
             )
@@ -199,13 +175,13 @@ eor_invoices as (
     from
         {{ ref('stg_deel_public__invoice') }} as inv
         left join {{ ref('stg_deel_public__service_reports') }} as sr
-            on sr.invoice_id = inv.invoice_id
+            on inv.invoice_id = sr.invoice_id
         left join {{ ref('stg_deel_public__contract') }} as c
             on
                 sr.contract_id = c.contract_id
                 and c.contract_type in ('eor', null) -- eor mass termination and finance late fees will have null contract_ids
         left join {{ ref('stg_deel_public__eor_contracts') }} as eor_c
-            on eor_c.contract_id = c.contract_id
+            on c.contract_id = eor_c.contract_id
         left join {{ ref('stg_deel_public_eor__eor_sow') }} as es
             on
                 eor_c.eor_contract_id = es.eor_contract_id
@@ -215,24 +191,24 @@ eor_invoices as (
         left join conversion_for_pricing_amount as cfpa
             on c.currency = cfpa.to_currency
         left join {{ ref('int_eors') }} as eor
-            on eor.eor_id = eor_c.eor_id
+            on eor_c.eor_id = eor.eor_id
         left join platform_fees as eor_pf
             on
-                eor_pf.service_report_id = sr.servicereports_id
+                sr.servicereports_id = eor_pf.service_report_id
                 and eor_pf.fee_type = 'EOR_MONTHLY_FEE'
         left join platform_fees as mobility_pf
             on
-                mobility_pf.service_report_id = sr.servicereports_id
+                sr.servicereports_id = mobility_pf.service_report_id
                 and mobility_pf.fee_type = 'MOBILITY_FEE'
 
         left join {{ ref('stg_deel_public__invoice') }} as i
             on
-                i.reactivated_invoice_id = inv.invoice_id
+                inv.invoice_id = i.reactivated_invoice_id
                 and i.invoice_id != 2022772    -- TODO: #806 Remove this filter -> https://letsdeel.slack.com/archives/C67KH2S7J/p1642081082347700
         left join invoice_billing as ib
             on inv.invoice_oid = ib.invoice_oid
     where
-        inv.contract_id in (-233, -234, -235)
+        inv.contract_id in (-233, -234, -235, -253)
         and inv.status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
         and inv.type not in ('EOR_DEPOSIT', 'CREDIT_NOTE')
 

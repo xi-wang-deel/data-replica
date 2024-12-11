@@ -7,7 +7,6 @@
     tags = ['hourly', 'revenue']
   )
 }}
-
 -- TODO:
 -- Make model incremental
 -- Get missing contract IDs
