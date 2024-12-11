@@ -82,7 +82,7 @@ signal_3_pre_cte as (
 signal_3 as (
     select
         s.organization_id,
-        'Client has shown interested in PEO but has not selected the services' as signal_name,
+        'Client has shown interested in PEO but hasn''t elected the services' as signal_name,
         {{ dbt_utils.generate_surrogate_key(['signal_name']) }} as signal_id
     from signal_3_pre_cte as s
         left join organizations as o
