@@ -142,8 +142,20 @@ view: marketing_campaigns {
   }
 
   dimension: is_abm_campaign {
+    group_label: "ABM Campaigns"
     type: yesno
     sql: ${TABLE}.is_abm_campaign ;;
+  }
+
+  dimension: abm_campaign_abm_program_type {
+    group_label: "ABM Campaigns"
+    label: "ABM Program"
+    type: string
+    sql: case when ${campaign_name} like any ('%^_ind-%') ESCAPE '^' then '1 to Many'
+      when ${campaign_name} like '%-abm%' and ${campaign_name} like '%1to1%' then '1 to 1'
+        when ${campaign_name} like '%-abm%' and ${campaign_name} not like '%1to1%' then '1 to Few'
+      else 'No ABM Program' end;;
+
   }
 
   dimension: funnel_stage {
