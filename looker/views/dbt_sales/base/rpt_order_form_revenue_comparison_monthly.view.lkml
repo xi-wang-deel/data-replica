@@ -33,7 +33,8 @@ view: rpt_order_form_revenue_comparison_monthly {
       net_realized_commitment,
       committed_recurring_revenue,
       net_realized_recurring_commitment,
-      activated_recurring_revenue_estimate,
+      net_activated_recurring_revenue_estimate,
+      gross_activated_recurring_revenue_estimate,
       activatable_recurring_revenue
     ]
   }
@@ -81,6 +82,13 @@ view: rpt_order_form_revenue_comparison_monthly {
     description: "Primary Product Code of the Salesforce Product Code.
     For Admin-only OFs, makes the simplifying assumption that the categories in the order cost allocation are equivalent to primary products.
     For Admin-only OFs without an order cost allocation, assigns the code 'missing_product'."
+  }
+
+  dimension: has_missing_product_only {
+    type: yesno
+    sql: ${TABLE}.has_missing_product_only ;;
+    description: "For the Organization and Reporting Month, the only Commitment is an Admin-only OF without product allocations.
+    In these scenarios, Realized Commitment compares all Primary Product Revenue."
   }
 
   dimension: committed_recurring_revenue {
@@ -168,6 +176,42 @@ view: rpt_order_form_revenue_comparison_monthly {
     type: number
     sql: ${TABLE}.count_primary_products_this_month ;;
     description: "Number of primary products for this organization this month."
+  }
+
+  dimension: actual_revenue {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.actual_revenue ;;
+    value_format_name: usd_0
+    description: "Reported Revenue for the Reporting Month, Organization ID, and Primary Product.
+    Only includes revenue streams with a Primary Product Code, and includes Unrealized Commitment Fees.
+    Includes Products that do have Committed Revenues that month.
+    If the primary_product_code is 'missing_product' and the count of products is equal to 1 (i.e. there is no committed revenues for another product that month), then Actual Revenue is calculated without considering Primary Product."
+  }
+
+  dimension: actual_recurring_revenue {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.actual_recurring_revenue ;;
+    value_format_name: usd_0
+    description: "Same as Actual Revenue, but only includes revenue streams that are considered Recurring in dim_revenue_stream."
+  }
+
+  dimension: unrealized_commitment_fee {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.unrealized_commitment_fee ;;
+    value_format_name: usd_0
+    description: "Unrealized Commitment Fees that were recognized as Revenue that month.
+    Included in Actual Revenues, Realized Commitment metrics, and also the Recurring versions of these metrics.
+    Excluded from Net and Gross Activated Recurring Revenue Estimate."
+  }
+
+  dimension: has_revenue_comparison {
+    hidden: yes
+    type: yesno
+    sql: ${TABLE}.has_revenue_comparison ;;
+    description: "Logic for whether we can determine the Realized Commitment for the given organization and primary_product_code."
   }
 
   dimension: net_realized_commitment {
@@ -342,19 +386,29 @@ view: rpt_order_form_revenue_comparison_monthly {
   dimension: activated_comparison_month {
     type: date
     sql: ${TABLE}.activated_comparison_month ;;
-    description: "Determines the month of comparison used to calculate activated_recurring_revenue_estimate.
-    For the current and future months, use the latest completed month.
-    For prior months, use the same prior month."
+    group_label: "Activatable Recurring Revenue"
+    description: "Determines the month of comparison used to calculate net_ and gross_activated_recurring_revenue_estimate.
+    For past completed months, use the same month.
+    For the current and future months, use the latest completed month."
   }
 
-  dimension: activated_recurring_revenue_estimate {
+  dimension: net_activated_recurring_revenue_estimate {
     hidden: yes
     type: number
+    sql: ${TABLE}.net_activated_recurring_revenue_estimate ;;
     value_format_name: usd_0
-    sql: ${TABLE}.activated_recurring_revenue_estimate ;;
-    description: "The actual or estimated recurring revenue realized in the activated_comparison_month.
-    For the current and future months, use net_realized_commitment in the latest completed month (making this an estimate).
-    For prior months, it is equal to net_realized_commitment in that month."
+    description: "The actual or estimated recurring revenue realized.
+    For past completed months, it is equal to Net Realized Recurring Commitment excluding Unrealized Commitment Fees in that month.
+    For the current and future months, use the amount from the latest completed month (making this an estimate).
+    The exact month of comparison is activated_comparison_month."
+  }
+
+  dimension: gross_activated_recurring_revenue_estimate {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.gross_activated_recurring_revenue_estimate ;;
+    value_format_name: usd_0
+    description: "Same logic used in net_activated_recurring_revenue_estimate, but is capped at Committed Recurring Revenue."
   }
 
   dimension: activatable_recurring_revenue {
@@ -363,7 +417,7 @@ view: rpt_order_form_revenue_comparison_monthly {
     value_format_name: usd_0
     sql: ${TABLE}.activatable_recurring_revenue ;;
     description: "Estimates the amount of Committed Recurring Revenue that can be converted into client spending, which the client is not yet spending today.
-    Difference between committed_recurring_revenue and activated_recurring_revenue_estimate.
+    Difference between committed_recurring_revenue and gross_activated_recurring_revenue_estimate.
     Can't be a negative amount."
   }
 
@@ -472,6 +526,38 @@ view: rpt_order_form_revenue_comparison_monthly {
     drill_fields: [detail*]
   }
 
+  measure: sum_actual_revenue {
+    type: sum
+    sql: ${actual_revenue} ;;
+    value_format_name: usd_0
+    description: "Reported Revenue for the Reporting Month, Organization ID, and Primary Product.
+    Only includes revenue streams with a Primary Product Code, and includes Unrealized Commitment Fees.
+    Includes Products that do have Committed Revenues that month.
+    If the primary_product_code is 'missing_product' and the count of products is equal to 1 (i.e. there is no committed revenues for another product that month), then Actual Revenue is calculated without considering Primary Product."
+    group_label: "Actual Revenue"
+    drill_fields: [detail*]
+  }
+
+  measure: sum_actual_recurring_revenue {
+    type: sum
+    sql: ${actual_recurring_revenue} ;;
+    value_format_name: usd_0
+    description: "Same as Actual Revenue, but only includes revenue streams that are considered Recurring in dim_revenue_stream."
+    group_label: "Actual Revenue"
+    drill_fields: [detail*]
+  }
+
+  measure: sum_unrealized_commitment_fee {
+    type: sum
+    sql: ${unrealized_commitment_fee} ;;
+    value_format_name: usd_0
+    description: "Unrealized Commitment Fees that were recognized as Revenue that month.
+    Included in Actual Revenues, Realized Commitment metrics, and also the Recurring versions of these metrics.
+    Excluded from Net and Gross Activated Recurring Revenue Estimate."
+    group_label: "Actual Revenue"
+    drill_fields: [detail*]
+  }
+
   measure: sum_net_realized_commitment {
     type: sum
     sql: ${net_realized_commitment} ;;
@@ -564,14 +650,24 @@ view: rpt_order_form_revenue_comparison_monthly {
     drill_fields: [detail*]
   }
 
-  measure: sum_activated_recurring_revenue_estimate {
+  measure: sum_net_activated_recurring_revenue_estimate {
     type: sum
-    sql: ${activated_recurring_revenue_estimate} ;;
+    sql: ${net_activated_recurring_revenue_estimate} ;;
     value_format_name: usd_0
-    description: "The actual or estimated recurring revenue realized in the activated_comparison_month.
-    For the current and future months, use net_realized_commitment in the latest completed month (making this an estimate).
-    For prior months, it is equal to net_realized_commitment in that month."
-    group_label: "Activatable Revenue"
+    description: "The actual or estimated recurring revenue realized.
+    For past completed months, it is equal to Net Realized Recurring Commitment excluding Unrealized Commitment Fees in that month.
+    For the current and future months, use the amount from the latest completed month (making this an estimate).
+    The exact month of comparison is activated_comparison_month."
+    group_label: "Activatable Recurring Revenue"
+    drill_fields: [detail*]
+  }
+
+  measure: sum_gross_activated_recurring_revenue_estimate {
+    type: sum
+    sql: ${gross_activated_recurring_revenue_estimate} ;;
+    value_format_name: usd_0
+    description: "Same logic used in net_activated_recurring_revenue_estimate, but is capped at Committed Recurring Revenue."
+    group_label: "Activatable Recurring Revenue"
     drill_fields: [detail*]
   }
 
@@ -580,9 +676,9 @@ view: rpt_order_form_revenue_comparison_monthly {
     sql: ${activatable_recurring_revenue} ;;
     value_format_name: usd_0
     description: "Estimates the amount of Committed Recurring Revenue that can be converted into client spending, which the client is not yet spending today.
-    Difference between committed_recurring_revenue and activated_recurring_revenue_estimate.
+    Difference between committed_recurring_revenue and gross_activated_recurring_revenue_estimate.
     Can't be a negative amount."
-    group_label: "Activatable Revenue"
+    group_label: "Activatable Recurring Revenue"
     drill_fields: [detail*]
   }
 
