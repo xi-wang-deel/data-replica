@@ -1,7 +1,7 @@
 --stg_outreach_users.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     schema = 'outreach_deel',
     tags = ['daily']
 ) }}

@@ -1,7 +1,7 @@
 -- dim_dbt_models.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'data_internal',
     tags = ['dbt_manifest']

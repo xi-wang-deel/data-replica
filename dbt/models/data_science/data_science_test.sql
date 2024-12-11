@@ -1,7 +1,7 @@
 -- data_science_test.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     database = env_var('SNOWFLAKE_DATA_SCIENCE_DB'),
     schema = 'test'
 ) }}

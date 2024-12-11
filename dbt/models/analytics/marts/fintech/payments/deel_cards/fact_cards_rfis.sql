@@ -1,7 +1,7 @@
 -- fact_cards_rfis.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'deel_cards',
     tags = ['hourly']

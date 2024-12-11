@@ -1,7 +1,7 @@
 -- dim_invoicing_service_invoices.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'payments',
     tags = ['hourly', 'transform']

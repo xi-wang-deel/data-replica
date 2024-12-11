@@ -1,7 +1,7 @@
 -- fact_ops_workbench__team_roles.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'ops_workbench',
     tags = ['hourly']

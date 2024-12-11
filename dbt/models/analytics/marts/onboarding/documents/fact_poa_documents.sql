@@ -1,7 +1,7 @@
 -- fact_poa_documents.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'onboarding',
     tags = ['hourly', 'transform']

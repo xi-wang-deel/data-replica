@@ -1,7 +1,7 @@
 -- fact_stripe_charges.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'payments',
     tags = ['bi_daily']

@@ -1,6 +1,6 @@
 -- stg_outreach_data_connection
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     schema = 'outreach_deel',
     tags = ['daily']
 ) }}

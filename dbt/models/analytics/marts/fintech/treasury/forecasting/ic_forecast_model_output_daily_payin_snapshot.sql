@@ -2,7 +2,7 @@
 
 {{
   config(
-    materialized = 'table',
+    materialized = 'view',
     unique_key = 'ic_payin_forecast_snapshot_id',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'treasury',

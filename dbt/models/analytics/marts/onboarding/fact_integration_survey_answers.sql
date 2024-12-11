@@ -1,7 +1,7 @@
 -- fact_integration_survey_answers.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'onboarding',
     tags = ['hourly', 'product']

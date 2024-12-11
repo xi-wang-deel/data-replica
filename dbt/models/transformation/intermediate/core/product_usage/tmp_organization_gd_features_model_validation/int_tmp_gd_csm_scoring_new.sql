@@ -1,7 +1,7 @@
 --int_tmp_gd_csm_scoring_new.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     schema = 'core',
     unique_key = 'organization_id',
     tags = ['hourly', 'product'],

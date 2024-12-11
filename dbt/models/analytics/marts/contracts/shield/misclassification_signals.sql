@@ -1,7 +1,7 @@
 -- misclassification_signals.sql
 {{
   config(
-    materialized = 'table',
+    materialized = 'view',
     unique_key = 'shield_agreement_id',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'shield',

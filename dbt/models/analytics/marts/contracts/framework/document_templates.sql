@@ -1,6 +1,6 @@
 -- document_templates.sql
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'deel_framework',
     tags = ['daily']

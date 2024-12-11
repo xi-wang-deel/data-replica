@@ -1,7 +1,7 @@
 -- fact_mobility_wait_list_subscriptions
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'mobility',
     tags = ['hourly', 'mobility']

@@ -1,7 +1,7 @@
 -- dim_gp_client_input_files.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     unique_key = 'client_payroll_input_file_id',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'payroll',

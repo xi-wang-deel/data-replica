@@ -1,7 +1,7 @@
 -- fact_deel_it_collection_requests.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'deel_it',
     tags = ['hofy'],

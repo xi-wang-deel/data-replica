@@ -1,7 +1,7 @@
 -- fivetran_table_usage_monthly.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     schema = 'data_internal',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     tags = ['fivetran']

@@ -1,7 +1,7 @@
 -- fact_ba_benefits.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'benefits',
     tags = ['hourly', 'eor']

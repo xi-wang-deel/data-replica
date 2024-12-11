@@ -1,7 +1,7 @@
 -- financial_account_locks.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'treasury',
     tags = ['daily'],

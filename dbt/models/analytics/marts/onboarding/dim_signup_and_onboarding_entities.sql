@@ -1,7 +1,7 @@
 -- dim_signup_and_onboarding_entities.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'onboarding',
     unique_key = 'legal_entity_id',

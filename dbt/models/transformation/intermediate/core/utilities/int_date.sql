@@ -1,7 +1,7 @@
 -- int_date.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     tags = ['daily'],
     schema = 'utils'
 ) }}

@@ -1,7 +1,7 @@
 -- fact_eor_deposit_accruals.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'eor',
     tags = ['hourly', 'eor']

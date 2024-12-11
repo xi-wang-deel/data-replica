@@ -1,7 +1,7 @@
 -- fact_bts_payment_requests.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'payments',
     tags = ['payments', 'hourly', 'transform']

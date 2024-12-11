@@ -1,7 +1,7 @@
 --zendesk_support_deel__organizations.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'zendesk',
     tags = ['zendesk_support']

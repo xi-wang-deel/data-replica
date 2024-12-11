@@ -1,7 +1,7 @@
 -- fact_ba_benefit_enrollment_history.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'benefits',
     tags = ['daily', 'eor']

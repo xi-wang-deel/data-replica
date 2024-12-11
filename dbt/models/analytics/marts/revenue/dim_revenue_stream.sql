@@ -1,7 +1,7 @@
 --dim_revenue_stream.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'revenue',
     tags = ['hourly']

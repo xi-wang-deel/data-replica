@@ -1,7 +1,7 @@
 -- dim_country.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     tags = ['daily'],
     schema = 'utils'

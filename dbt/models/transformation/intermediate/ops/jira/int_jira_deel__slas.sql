@@ -1,7 +1,7 @@
 -- int_jira_deel__slas.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     schema = 'ops',
     tags = ['jira']
 ) }}

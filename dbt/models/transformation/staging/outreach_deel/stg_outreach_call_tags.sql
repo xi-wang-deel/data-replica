@@ -1,7 +1,7 @@
 -- stg_outreach_call_tags
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     schema = 'outreach_deel',
     tags = ['daily']
 ) }}

@@ -1,7 +1,7 @@
 -- fact_g2n_input_variances.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     unique_key = 'g2n_input_variance_id',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'payroll',

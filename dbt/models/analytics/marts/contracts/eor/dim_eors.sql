@@ -1,7 +1,7 @@
 -- dim_eors.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'eor',
     tags = ['hourly', 'eor']

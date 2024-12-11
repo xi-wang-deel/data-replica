@@ -1,7 +1,7 @@
 -- fact_profile_events.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'core',
     tags = ['postgres_rds_dimensions', 'hourly', 'transform']

@@ -1,7 +1,7 @@
 -- fact_payment_statement_fx_fees_comparisons.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'payments',
     tags = ['hourly'],

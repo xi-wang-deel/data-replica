@@ -2,7 +2,7 @@
 
 {{
   config(
-    materialized = 'table',
+    materialized = 'view',
     unique_key = 'payment_method_validation_id',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'payments',

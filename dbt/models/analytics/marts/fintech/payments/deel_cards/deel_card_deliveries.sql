@@ -2,7 +2,7 @@
 
 {{
   config(
-    materialized = 'table',
+    materialized = 'view',
     unique_key = 'delivery_id',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'deel_cards',

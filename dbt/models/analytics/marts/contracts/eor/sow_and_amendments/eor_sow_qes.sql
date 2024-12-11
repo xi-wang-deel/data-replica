@@ -1,7 +1,7 @@
 -- eor_sow_qes.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     unique_key = 'qes_db_id',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'eor',

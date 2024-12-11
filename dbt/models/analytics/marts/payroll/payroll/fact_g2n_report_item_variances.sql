@@ -1,7 +1,7 @@
 -- fact_g2n_report_item_variances.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     unique_key = 'unique_key',
     schema = 'payroll',

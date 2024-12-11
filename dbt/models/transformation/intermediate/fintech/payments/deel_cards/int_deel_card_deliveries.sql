@@ -2,7 +2,7 @@
 
 {{
   config(
-    materialized = 'table',
+    materialized = 'view',
     unique_key = 'delivery_id',
     schema = 'fintech',
     tags = ['hourly']

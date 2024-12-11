@@ -1,7 +1,7 @@
 -- fintech_margin_refund_payin
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'finance',
     tags = ['hourly']

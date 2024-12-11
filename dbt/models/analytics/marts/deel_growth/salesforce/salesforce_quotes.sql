@@ -1,7 +1,7 @@
 -- salesforce_quotes.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     schema = 'salesforce',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     tags = ['salesforce']

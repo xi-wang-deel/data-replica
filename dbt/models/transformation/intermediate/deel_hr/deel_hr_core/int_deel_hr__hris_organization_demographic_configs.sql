@@ -1,7 +1,7 @@
 -- int_deel_hr__hris_organization_demographic_configs.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     unique_key = 'hris_organization_demographic_config_id',
     schema = 'deel_hr',
     tags = ['hourly']

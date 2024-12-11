@@ -1,7 +1,7 @@
 -- fact_pro_rata_payments.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'payments',
     tags = ['payments', 'hourly', 'transform']

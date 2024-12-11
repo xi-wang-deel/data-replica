@@ -1,7 +1,7 @@
 -- master_country_teams.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'data_internal',
     tags = ['daily'],

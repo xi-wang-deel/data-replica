@@ -1,7 +1,7 @@
 -- fact_csat_ratings.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'core',
     tags = ['hourly', 'product']

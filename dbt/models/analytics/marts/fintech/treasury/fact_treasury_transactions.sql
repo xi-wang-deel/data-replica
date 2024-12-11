@@ -1,7 +1,7 @@
 -- fact_treasury_transactions
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'treasury',
     tags = ['quicksync']

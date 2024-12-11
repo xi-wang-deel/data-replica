@@ -1,7 +1,7 @@
 -- dim_third_parties.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     unique_key = 'unique_key',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'payroll',

@@ -1,7 +1,7 @@
 --zendesk_support_deel__tickets_status_duration.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'zendesk',
     tags = ['zendesk_support']

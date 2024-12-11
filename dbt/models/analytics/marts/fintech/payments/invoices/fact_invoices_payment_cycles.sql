@@ -1,7 +1,7 @@
 -- fact_invoices_payment_cycles.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'payments',
     tags = ['hourly', 'transform']

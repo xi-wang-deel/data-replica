@@ -2,7 +2,7 @@
 
 {{
   config(
-    materialized = 'table',
+    materialized = 'view',
     unique_key = 'eor_deposit_unique_id',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'eor',

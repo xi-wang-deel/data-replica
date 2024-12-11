@@ -1,7 +1,7 @@
 -- stg_sendgrid_campaigns.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     schema = 'dbt_emails',
     tags = ['daily', 'emails']
 ) }}

@@ -1,7 +1,7 @@
 -- dim_ba_benefit_providers_per_country.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'benefits',
     tags = ['daily', 'eor']

@@ -1,7 +1,7 @@
 -- fact_intryc_questions_scores.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'ops',
     tags = ['daily']

@@ -1,7 +1,7 @@
 -- paid_channels_targets.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'marketing',
     tags = ['daily'],

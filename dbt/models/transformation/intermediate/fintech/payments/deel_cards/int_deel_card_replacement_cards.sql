@@ -2,7 +2,7 @@
 
 {{
   config(
-    materialized = 'table',
+    materialized = 'view',
     unique_key = 'replacement_card_id',
     schema = 'fintech',
     tags = ['hourly']

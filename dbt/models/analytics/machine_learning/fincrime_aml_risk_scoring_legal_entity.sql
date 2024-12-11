@@ -1,7 +1,7 @@
 -- fincrime_aml_risk_scoring_legal_entity.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'machine_learning',
     tags = ['daily']

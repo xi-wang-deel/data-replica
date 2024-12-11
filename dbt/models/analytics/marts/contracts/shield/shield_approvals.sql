@@ -1,7 +1,7 @@
 -- shield_approvals.sql
 {{
   config(
-    materialized = 'table',
+    materialized = 'view',
     unique_key = 'shield_approval_id',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'shield',

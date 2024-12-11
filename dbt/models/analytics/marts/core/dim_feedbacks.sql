@@ -1,7 +1,7 @@
 -- dim_feedbacks.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'core',
     unique_key = 'feedback_id',

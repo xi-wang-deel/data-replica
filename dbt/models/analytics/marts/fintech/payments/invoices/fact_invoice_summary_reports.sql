@@ -1,7 +1,7 @@
 -- fact_invoice_summary_reports.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'payments',
     tags = ['daily']

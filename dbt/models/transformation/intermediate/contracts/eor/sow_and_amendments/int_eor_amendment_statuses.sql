@@ -2,7 +2,7 @@
 
 {{
   config(
-    materialized = 'table',
+    materialized = 'view',
     unique_key = 'status_id',
     schema = 'contracts',
     tags = ['hourly']

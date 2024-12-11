@@ -1,7 +1,7 @@
 -- fact_admin_payment_transaction_info.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'payments',
     tags = ['admin', 'hourly', 'transform']

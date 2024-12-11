@@ -1,7 +1,7 @@
 --int_gd_csm_scoring.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     schema = 'core',
     unique_key = 'organization_id',
     tags = ['hourly', 'product', 'golden_deel'],

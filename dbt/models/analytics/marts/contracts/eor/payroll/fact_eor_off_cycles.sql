@@ -1,7 +1,7 @@
 -- fact_eor_off_cycles.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'eor',
     tags = ['hourly', 'eor']

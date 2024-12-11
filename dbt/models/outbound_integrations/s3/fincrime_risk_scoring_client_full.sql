@@ -1,7 +1,7 @@
 -- fincrime_risk_scoring_client_full.sql
 {{
     config(
-    materialized = 'table',
+    materialized = 'view',
     transient = true,
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     schema = 's3_unload',

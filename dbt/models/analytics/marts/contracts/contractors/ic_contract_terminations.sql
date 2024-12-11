@@ -2,7 +2,7 @@
 
 {{
   config(
-    materialized = 'table',
+    materialized = 'view',
     unique_key = 'contract_termination_id',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'contracts',

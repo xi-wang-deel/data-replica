@@ -1,7 +1,7 @@
 -- dim_gp_report_template_rows.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'payroll',
     unique_key = 'payroll_report_item_template_row_id',

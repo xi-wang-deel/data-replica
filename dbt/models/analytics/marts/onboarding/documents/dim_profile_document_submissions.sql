@@ -2,7 +2,7 @@
 
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'onboarding',
     unique_key = 'profile_document_submissions_id',

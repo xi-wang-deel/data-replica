@@ -1,7 +1,7 @@
 -- fact_invoice_sanity_checks.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'payments',
     tags = ['hourly', 'transform']

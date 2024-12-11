@@ -1,7 +1,7 @@
 -- database_model_details.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     schema = 'data_internal',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     tags = ['daily']

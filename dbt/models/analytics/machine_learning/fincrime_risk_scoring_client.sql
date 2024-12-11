@@ -1,7 +1,7 @@
 -- fincrime_risk_scoring_client.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'machine_learning',
     tags = ['daily']

@@ -2,7 +2,7 @@
 
 {{
   config(
-    materialized = 'table',
+    materialized = 'view',
     schema = 'customer_success',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     tags = ['daily']

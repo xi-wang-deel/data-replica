@@ -1,7 +1,7 @@
 -- travel_insurances.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'extras',
     tags = ['daily']

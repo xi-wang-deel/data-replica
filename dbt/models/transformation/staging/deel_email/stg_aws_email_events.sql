@@ -1,7 +1,7 @@
 -- stg_aws_email_events
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     schema = 'dbt_emails',
     tags = ['daily', 'emails']
 ) }}
