@@ -838,6 +838,14 @@ view: dim_organization {
     sql: ${TABLE}.count_profiles_eligible_for_equity ;;
   }
 
+  dimension: hris_not_lw_contracts_active {
+    group_label: "3) Contract Dimensions"
+    description: "Total number of active contracts, only for HRIS workers excluding those with lightweight UI"
+    type: number
+    value_format: "0.00"
+    sql:  ${TABLE}."COUNT_HRIS_NOT_LW_CONTRACTS_ACTIVE" ;;
+  }
+
   #}
 
   ##################
@@ -2499,6 +2507,12 @@ view: dim_organization {
     sql: ${premium_contracts_active} ;;
   }
 
+  measure: count_hris_not_lw_contracts_active {
+    description: "Sum of active contracts, only for HRIS workers excluding those with lightweight UI"
+    type: sum
+    group_label: "Contract Measures"
+    sql: ${hris_not_lw_contracts_active} ;;
+  }
 #}
 
 ##################
