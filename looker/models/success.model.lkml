@@ -344,6 +344,17 @@ explore: cs_engagement {
   }
 }
 
+explore: fact_retention_worker_monthly {
+  label: "[IN DEVELOPMENT] Worker Retention"
+  view_label: "» Worker Retention"
+  join: dim_organization {
+    view_label: "Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_retention_worker_monthly.organization_id} = ${dim_organization.organization_id} ;;
+  }
+}
+
 explore: rpt_big_dot_gtm_pipeline {
   label: "BigDOT GTM"
   view_label: "BigDOT GTM"
