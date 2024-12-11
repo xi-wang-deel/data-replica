@@ -24,6 +24,8 @@ default_args = {
     on_failure_callback=slack.send_dag_failure_alert,
     max_active_runs=1,
     default_args=default_args,
+    description="Loads bookings data from CalCom API to Snowflake",
+    tags=["ingestion", "api", "cal"],
 )
 def main():
 

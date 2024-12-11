@@ -33,6 +33,7 @@ dbt_actions = ["run", "seed", "snapshot"]
     catchup=False,
     description="Applies the most recent dbt changes to the development environment.",
     default_args=default_args,
+    tags=["maintenance", "dbt"],
 )
 def main():
 
@@ -86,11 +87,14 @@ def main():
 
             CustomBashOperator(
                 task_id=f"internal_dbt_{action}",
-                bash_command=f"dbt {action} --select {dbt_flags} --target dev_refresh"
+                bash_command=f"dbt {action} --select {dbt_flags} --target dev_refresh",
             ).execute(context)
 
-        run_action(action, comparison_results_task) \
-            >> [skip_dbt(), run_dbt(action, comparison_results_task)] >> set_s3_manifest_task
+        (
+            run_action(action, comparison_results_task)
+            >> [skip_dbt(), run_dbt(action, comparison_results_task)]
+            >> set_s3_manifest_task
+        )
 
     set_s3_manifest_task >> end()
 

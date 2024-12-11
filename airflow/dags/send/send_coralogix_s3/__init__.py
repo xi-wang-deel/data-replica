@@ -1,6 +1,7 @@
 import os
 from airflow import DAG
 from datetime import datetime, timedelta
+
 # from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 from airflow.models import Variable
 from airflow.operators.python import PythonOperator
@@ -124,6 +125,7 @@ with DAG(
     schedule="5 * * * *",
     default_args=default_args,
     description="Unloads snowflake account usage logs to s3. These will be used by coralogix.",
+    tags=["infoSec", "logs", "snowflake", "coralogix", "s3"],
     catchup=False,
 ) as dag:
     last_dates = PythonOperator(

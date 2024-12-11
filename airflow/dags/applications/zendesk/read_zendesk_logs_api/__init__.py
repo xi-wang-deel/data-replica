@@ -57,6 +57,7 @@ default_args = {
     catchup=False,
     default_args=default_args,
     description="Load Zendesk logs",
+    tags=["ingestion", "api", "zendesk", "logs"],
 )
 def main():
 

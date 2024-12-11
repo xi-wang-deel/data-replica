@@ -54,6 +54,7 @@ OBJECTS_TO_CLEAN_DICT = [
     catchup=False,
     default_args=default_args,
     description="Cleanup Airflow DB",
+    tags=["maintenance", "airflow"],
 )
 def main():
     @task

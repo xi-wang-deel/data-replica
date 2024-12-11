@@ -55,6 +55,7 @@ default_args = {
     default_args=default_args,
     description="Load stripe Fee report data into snowflake",
     doc_md=__doc__,
+    tags=["stripe", "api", "load"],
 )
 def main():
 

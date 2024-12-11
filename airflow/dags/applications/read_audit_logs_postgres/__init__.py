@@ -25,6 +25,8 @@ default_args = {
     schedule_interval="@daily" if is_prod() else None,
     default_args=default_args,
     catchup=False,
+    description="Load audit logs from Postgres to Snowflake",
+    tags=["ingestion", "audit", "logs"],
 )
 def audit_logs():
     @task

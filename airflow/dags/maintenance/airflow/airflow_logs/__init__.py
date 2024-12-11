@@ -32,6 +32,8 @@ default_args = {
     schedule_interval="@hourly",
     default_args=default_args,
     catchup=False,
+    description="Load airflow logs into snowflake",
+    tags=["maintenance", "airflow"],
 )
 def airflow_logs():
     @task

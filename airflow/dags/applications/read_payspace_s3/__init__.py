@@ -32,6 +32,7 @@ default_args = {
     catchup=False,
     default_args=default_args,
     description="Load Payspace data from s3 to snowflake",
+    tags=["S3", "ingestion", "payspace"],
 )
 def main():
 

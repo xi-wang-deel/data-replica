@@ -3,7 +3,7 @@ from dag_owners.owners import get_owner
 from datetime import datetime
 from deel_custom_packages.operators.anonymization.anonymization import (
     AnonymizationOperator,
-    AnonymizationTablesOperator
+    AnonymizationTablesOperator,
 )
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 import logging
@@ -24,6 +24,7 @@ default_args = {
     max_active_runs=1,
     catchup=False,
     default_args=default_args,
+    tags=["tests", "anonymization"],
 )
 def main():
     @task
@@ -34,11 +35,11 @@ def main():
         log.info("starting task")
 
     get_anon_tables = AnonymizationTablesOperator(
-        task_id='get_anon_tables',
+        task_id="get_anon_tables",
         fivetran_connector=CONNECTOR_ID,
     )
     anonymize_tables = AnonymizationOperator.partial(
-        task_id='anonymize_tables',
+        task_id="anonymize_tables",
     ).expand(table=get_anon_tables.output)
 
     @task

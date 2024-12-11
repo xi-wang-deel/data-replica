@@ -20,7 +20,6 @@ DAG_ID = get_current_folder_name()  # snowflake_security
 default_args = {
     "owner": get_owner("data_platform"),
     "start_date": days_ago(1),
-    "tags": ["snowflake", "security"],
     "retry_delay": timedelta(seconds=30),
     "depends_on_past": False,
     "catchup": False,
@@ -38,6 +37,7 @@ with DAG(
     schedule_interval="@daily" if is_prod() else None,
     concurrency=2,
     doc_md="README.md",
+    tags=["snowflake", "security"],
 ) as dag:
     create_schema = SnowflakeOperator(
         task_id="create_schema",
@@ -69,7 +69,9 @@ with DAG(
                 sql=f"sql/load_{grant_type}.sql",
                 snowflake_conn_id="snowflake_security_conn",
             )
-            archive_type = 'admin' if grant_type == "account_usage_query_history" else "grants"
+            archive_type = (
+                "admin" if grant_type == "account_usage_query_history" else "grants"
+            )
             if grant_type not in [
                 "access_history",
                 "warehouses",

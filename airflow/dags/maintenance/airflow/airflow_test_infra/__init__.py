@@ -64,6 +64,7 @@ dummy_data_table = "test_infra_table"
     default_args=default_args,
     description="Test that most of the Airflow infrastructure is working",
     doc_md=__doc__,
+    tags=["maintenance", "test", "airflow", "infra"],
 )
 def main():
 

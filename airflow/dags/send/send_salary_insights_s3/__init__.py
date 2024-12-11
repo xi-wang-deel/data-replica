@@ -25,6 +25,8 @@ default_args = {
     max_active_runs=1,
     catchup=False,
     default_args=default_args,
+    description="Unloads salary insights data to S3",
+    tags=["s3", "outbound", "salary_insights"],
 )
 def main():
 

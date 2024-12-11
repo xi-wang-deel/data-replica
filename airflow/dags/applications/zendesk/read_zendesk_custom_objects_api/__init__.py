@@ -59,6 +59,7 @@ default_args = {
     catchup=False,
     default_args=default_args,
     description="Load Zendesk logs",
+    tags=["zendesk", "api"],
 )
 def main():
 
@@ -101,9 +102,7 @@ def main():
 
     @task
     def load_delta(ti):
-        load_delta_table(
-            task_id="get_data", ti=ti, role=role, warehouse=warehouse
-        )
+        load_delta_table(task_id="get_data", ti=ti, role=role, warehouse=warehouse)
 
     @task
     def merge_data():
@@ -117,7 +116,13 @@ def main():
 
     @task
     def drop_delta():
-        drop_table(db=raw_db, schema=schema, table_name=f"{table_name}_delta", role=role, warehouse=warehouse)
+        drop_table(
+            db=raw_db,
+            schema=schema,
+            table_name=f"{table_name}_delta",
+            role=role,
+            warehouse=warehouse,
+        )
 
     @task
     def end_task():

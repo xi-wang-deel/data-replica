@@ -50,8 +50,10 @@ airflow_audit_cols = {
     max_active_runs=1,
     catchup=False,
     default_args=default_args,
-    description="Load stripe Fee report data into snowflake",
+    description="Loads data from CalCom API slots to Snowflake",
     doc_md=__doc__,
+    tags=["ingestion", "api", "cal"],
+
 )
 def main():
 
