@@ -192,6 +192,14 @@ models:
         description: |
           {{ doc("classified_tms_transactions__is_tms_tags_stock_options_payout") }}
 
+      - name: account_name
+        description: |
+          {{ doc("classified_tms_transactions__account_name") }}
+
+      - name: is_subledger_account
+        description: |
+          {{ doc("classified_tms_transactions__is_subledger_account") }}          
+
       - name: provider
         description: |
           {{ doc("classified_tms_transactions__provider") }}

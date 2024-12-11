@@ -19,8 +19,9 @@ base_accounts as (
         lower(name) like '%paygroup%' as is_paygroup,
         financial_account_id = 12 as is_taxes_exp,
         financial_account_id in (11, 1806, 1035, 1876, 3172, 7082) as is_deel_emp_internal,
-        account_use = 'Pay Out - Payroll Software Serv' as is_payroll_software_serv
-    from {{ ref('stg_deel_treasury__accounts') }}
+        account_use = 'Pay Out - Payroll Software Serv' as is_payroll_software_serv,
+        is_subledger_account
+    from {{ ref('int_treasury_account') }}
 ),
 
 
@@ -270,11 +271,13 @@ base_tms as (
         t.created_at,
         t.direction,
         t.usd_amount is null as is_null_amount_usd,
+        ba.name as account_name,
         ba.is_investments,
         ba.is_cash_pooling,
         ba.is_paygroup,
         ba.is_payroll_software_serv,
         ba.is_deel_emp_internal,
+        ba.is_subledger_account,
         iff(ba.is_taxes_exp = true and tags.is_tms_tag_failed_payment = false, true, false) as is_taxes_exp,
 
         --incoming
@@ -340,6 +343,7 @@ final as (
         deel_platform_type,
         type,
         direction,
+        account_name,
         -- Numerics
         amount,
         usd_amount,
@@ -383,6 +387,7 @@ final as (
         is_payroll_software_serv,
         is_deel_emp_internal,
         is_taxes_exp,
+        is_subledger_account,
         -- Dates
         -- Timestamps
         created_at

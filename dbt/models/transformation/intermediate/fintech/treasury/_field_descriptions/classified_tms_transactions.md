@@ -180,6 +180,14 @@ Deel platform id
 "boolean for tms_tags_stock_options_payout"
 {% enddocs %}
 
+{% docs classified_tms_transactions__is_subledger_account %}
+Subledger accounts are accounts with transactions that are not from deel (e.g. clients)
+{% enddocs %}
+
+{% docs classified_tms_transactions__account_name %}
+Financial account account name
+{% enddocs %}
+
 {% docs classified_tms_transactions__provider %}
 "financial provider"
 {% enddocs %}
