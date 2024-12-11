@@ -1,0 +1,33 @@
+version: 2
+
+models:
+
+  - name: dim_country_cost_grid
+    config:
+      group: people
+    description: |
+      Temporary look up table of countries' fully loaded costs multipliers
+
+    columns:
+      - name: country_code
+        description: |
+          {{ doc('int_country__alpha_2')}}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: country
+        description: |
+          {{ doc('int_country__name')}}
+
+      - name: flc_multiplier
+        description: |
+          {{ doc('dim_country_cost_grid__flc_multiplier')}}
+
+      - name: estimated_employer_payroll_cost
+        description: |
+          {{ doc('dim_country_cost_grid__estimated_employer_payroll_cost')}}
+
+      - name: annual_benefits_plan_cost_usd
+        description: |
+          {{ doc('dim_country_cost_grid__annual_benefits_plan_cost_usd')}}

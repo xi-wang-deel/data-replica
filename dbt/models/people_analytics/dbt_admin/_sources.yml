@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: google_sheets
+    database: people_analytics_raw
+    tables:
+      - name: country_cost_grid
+      - name: department_lookup
