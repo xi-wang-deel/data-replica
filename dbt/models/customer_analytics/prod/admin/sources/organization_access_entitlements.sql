@@ -2,7 +2,7 @@
 
 {{
   config(
-    materialized = 'table', -- Leave as Table, necessary for Secure Sharing
+    materialized = 'table',
     database = env_var('SNOWFLAKE_CUSTOMER_ANALYTICS_REPORTING_DB'),
     schema = 'ddd_admin',
     tags = ['ddd', 'ddd_source'],
