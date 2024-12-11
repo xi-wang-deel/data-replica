@@ -108,6 +108,20 @@ view: dim_organization {
     sql: ${TABLE}."DEEL_IT_SOLUTIONS_CONSULTANT_ID" ;;
   }
 
+  dimension: mobility_sdr_account_owner {
+    group_label: "1) Organization Dimensions"
+    type: string
+    description: "Name of the account's mobility SDR owner in Salesforce"
+    sql: ${TABLE}.mobility_sdr_account_owner ;;
+  }
+
+  dimension: mobility_sdr_account_owner_email {
+    group_label: "1) Organization Dimensions"
+    type: string
+    description: "Email of the account's mobility SDR owner in Salesforce"
+    sql: ${TABLE}.mobility_sdr_account_owner_email ;;
+  }
+
   dimension: organization_payment_terms_id {
     group_label: "1) Organization Dimensions"
     type: number
