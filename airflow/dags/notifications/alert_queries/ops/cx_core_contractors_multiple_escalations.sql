@@ -8,13 +8,17 @@ with dim_organization as (
 ),
 
 processed_tickets as (
-    select *
-    from analytics.zendesk.zendesk_support_deel__tickets
+    select t.*
+    from analytics.zendesk.zendesk_support_deel__tickets t
+    left join analytics.zendesk.zendesk_support_deel__groups g
+        on t.group_id = g.group_id
+
     where
-        created_at >= dateadd(day, -1, current_date())
-        and created_at < dateadd(day, 2, dateadd(day, -1, current_date()))
-        and all_tags_aggregated like '%support^_ticket%' escape '^'
-        and status != 'deleted'
+        t.created_at >= dateadd(day, -1, current_date())
+        and t.created_at < dateadd(day, 2, dateadd(day, -1, current_date()))
+        and t.all_tags_aggregated like '%support^_ticket%' escape '^'
+        and t.status != 'deleted'
+        and (g.name not like '%Client Pod%' and g.name not like '%Client Senior%' or g.name is null)
 ),
 
 filtered_requesters as (
@@ -36,13 +40,22 @@ latest_ticket as (
 
 aggregated_data as (
     select
-        '<!subteam^S06DV2XHGTZ> ' as slack_group_user_id,
+        '<!subteam^S07P0P56LHZ> ' as slack_group_user_id,
         requester.name as profile_first_name,
         ifnull(enduser_profile.phone_number, 'not-provided') as phone_number,
+        ifnull(enduser_profile.email, 'not-provided') as email,
         organization.organization_id,
         ifnull(enduser_profile.country,'not-provided') as requester_country,
         latest_ticket.latest_ticket_id,
         latest_ticket.latest_ticket_date,
+                coalesce(
+            'https://letsdeel.zendesk.com/agent/tickets/' || latest_ticket.latest_ticket_id,
+            'not-provided'
+        ) as latest_ticket_link,
+        coalesce(
+            'https://admin.deel.network/users/' || organization.organization_id || '/contracts',
+            'not-provided'
+        ) as contract_link,
         latest_ticket.ticket_count
     from latest_ticket
     inner join filtered_requesters requester on latest_ticket.requester_id = requester.user_id
@@ -55,13 +68,12 @@ aggregated_data as (
 )
 
 select
-    slack_group_user_id || ', ' || profile_first_name || ' has reached out ' || ticket_count || ' times to support in 2 days. Please reach out and share the ticket link and findings on the thread.
-
-Latest ticket: <a href="https://letsdeel.zendesk.com/agent/tickets/' || latest_ticket_id || '">Click here</a>
-
-Contract Link: <a href="https://admin.deel.network/users/' || organization_id || '/contracts">Click here</a>
-
-Country: ' || requester_country || '
-
-Phone Number: ' || phone_number as message
+    ':bell: *Support Alert: ' || profile_first_name || '* :bell:\n' ||
+    slack_group_user_id || '\n\n' ||
+    '>*Ticket Count:* ' || profile_first_name || ' has reached out *' || ticket_count || ' times* to support in 2 days. Please review and respond.\n' ||
+    '>*Latest Ticket:* ' || latest_ticket_link || '\n' ||
+    '>*Contract Link:* ' || contract_link || '\n' ||
+    '>*Country:* ' || requester_country || '\n' ||
+    '>*Phone Number:* ' || phone_number || '\n' ||
+    '>*Email:* ' || email as message
 from aggregated_data
