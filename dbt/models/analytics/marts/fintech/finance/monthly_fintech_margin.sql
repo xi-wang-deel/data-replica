@@ -8,7 +8,16 @@
     persist_docs = {'relation': true, 'columns': true}
 ) }}
 
-with payout as (
+with base_invoices as (
+    {{ dbt_utils.union_relations([
+        ref('int_child_invoices'),
+        ref('int_credit_notes'),
+        ref('int_payment_statements'),
+        ref('int_refund_statements')
+    ]) }}
+),
+
+payout as (
     select
         date_trunc('month', withdrawal_paid_at) as month,
         tms_provider_name as provider,
@@ -226,7 +235,7 @@ child_invoices_gmv as (
         0 as fx_final_usd_amount,
         0 as count_transactions,
         true as is_not_paid_revenue
-    from {{ ref('base_invoices') }} as bi
+    from base_invoices as bi
         left join base_payin as p
             on bi.parent_invoice_id = p.invoice_id
     where
@@ -346,7 +355,7 @@ not_paid_invoices as (
         count(distinct fi.invoice_id) as count_transactions,
         false as is_not_paid_revenue
 
-    from {{ ref('base_invoices') }} as fi
+    from base_invoices as fi
         inner join {{ ref('transactional_revenue') }} as tr
             on
                 fi.invoice_id = tr.parent_invoice_id
@@ -375,7 +384,7 @@ payin_late_payment_fee as (
         0 as count_transactions,
         false as is_not_paid_revenue
 
-    from {{ ref('base_invoices') }} as fi
+    from base_invoices as fi
         inner join {{ ref('transactional_revenue') }} as tr
             on
                 fi.invoice_id = tr.invoice_id
