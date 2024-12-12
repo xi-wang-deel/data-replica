@@ -668,4 +668,4 @@
   schedule_interval: '0 10 * * *'
   channel: C082FCE9NMB
   message: None
-  query_path: cx_core_contractors_multiple_escalations.sql
+  query_path: alert_queries/ops/cx_core_contractors_multiple_escalations.sql

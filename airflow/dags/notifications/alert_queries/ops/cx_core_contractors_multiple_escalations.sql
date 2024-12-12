@@ -5,8 +5,8 @@ with dim_organization as (
         total_contracts_ever > 0
         or account_id is not null
         or is_deel_it_enabled
-)--select * from dim_organization where organization_id = 20134962337937;
-,
+),
+
 processed_tickets as (
     select *
     from analytics.zendesk.zendesk_support_deel__tickets
@@ -15,15 +15,15 @@ processed_tickets as (
         and created_at < dateadd(day, 2, dateadd(day, -1, current_date()))
         and all_tags_aggregated like '%support^_ticket%' escape '^'
         and status != 'deleted'
-)--select * from processed_tickets;
-,
+),
+
 filtered_requesters as (
     select *
     from analytics.zendesk.zendesk_support_deel__users
     where email not like '%@deel.com%' or email is null
     and profile_type like '%contractor%'
-)--select * from filtered_requesters where user_id = 20001316042769;
-,
+),
+
 latest_ticket as (
     select
         requester_id,
@@ -32,8 +32,8 @@ latest_ticket as (
         created_at as latest_ticket_date,
         count(*) over (partition by requester_id) as ticket_count
     from processed_tickets
-)--select * from latest_ticket where latest_ticket_id = 3967976;
-,
+),
+
 aggregated_data as (
     select
         '<!subteam^S06DV2XHGTZ> ' as slack_group_user_id,
@@ -52,8 +52,7 @@ aggregated_data as (
         on requester.email = enduser_profile.email
     where latest_ticket.ticket_count > 5
     qualify row_number() over (partition by latest_ticket.requester_id order by latest_ticket_date desc) = 1
-)--select * from aggregated_data;
-
+)
 
 select
     slack_group_user_id || ', ' || profile_first_name || ' has reached out ' || ticket_count || ' times to support in 2 days. Please reach out and share the ticket link and findings on the thread.
