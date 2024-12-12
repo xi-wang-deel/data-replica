@@ -70,6 +70,8 @@ include: "../views/dbt_product/platform_core/*/fact_legal_entity_calendar_events
 
 include: "../views/dbt_product/notifications/*/fact_push_notification_tokens.view.lkml"
 
+include: "../views/dbt_product/platform_core/*/fact_custom_role_events.view.lkml"
+
 ################
 #---EXPLORES---#
 ################
@@ -1425,6 +1427,12 @@ explore: dim_legal_entity {
     relationship: one_to_many
     sql_on: ${dim_legal_entity.legal_entity_id} = ${fact_legal_entity_calendar_events.legal_entity_id} ;;
   }
+}
+
+explore: fact_custom_role_events {
+  view_label: "Custom Role Events"
+  description: "Data regarding custom role creation and assignment"
+  from: fact_custom_role_events
 }
 
 # VALUE FORMATS
