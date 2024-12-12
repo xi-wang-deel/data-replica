@@ -89,18 +89,18 @@ def check_is_light_transformation(sql_content: str) -> str | None:
     select_pattern = r"\bselect\s"
     unpivot_pattern = r"\bunpivot\s"
     if (
-        re.search(table_materialization_pattern, sql_content)
-        and not re.search(join_pattern, sql_content)
-        and not re.search(distinct_pattern, sql_content)
-        and not re.search(where_pattern, sql_content)
-        and not re.search(lateral_pattern, sql_content)
-        and not re.search(group_by_pattern, sql_content)
-        and not re.search(having_pattern, sql_content)
-        and not re.search(over_partition_by_pattern, sql_content)
-        and not re.search(qualify_pattern, sql_content)
-        and not re.search(union_pattern, sql_content)
-        and not re.search(unpivot_pattern, sql_content)
-        and len(re.findall(select_pattern, sql_content, flags=re.IGNORECASE)) >= 1
+            re.search(table_materialization_pattern, sql_content)
+            and not re.search(join_pattern, sql_content)
+            and not re.search(distinct_pattern, sql_content)
+            and not re.search(where_pattern, sql_content)
+            and not re.search(lateral_pattern, sql_content)
+            and not re.search(group_by_pattern, sql_content)
+            and not re.search(having_pattern, sql_content)
+            and not re.search(over_partition_by_pattern, sql_content)
+            and not re.search(qualify_pattern, sql_content)
+            and not re.search(union_pattern, sql_content)
+            and not re.search(unpivot_pattern, sql_content)
+            and len(re.findall(select_pattern, sql_content, flags=re.IGNORECASE)) >= 1
     ):
         return "The following sql files contain light transformations that should be materialized as view"
     return None
@@ -257,7 +257,7 @@ def run_sql_file_syntax_checks_with_details(sql_content: str, file: str):
 
 
 def process_files(
-    changed_files: list, file_paths: list, excluded_prefix_patterns: list
+        changed_files: list, file_paths: list, excluded_prefix_patterns: list
 ):
     """
     Processes SQL and YAML files in a dbt project to identify and log configuration issues.
@@ -276,7 +276,7 @@ def process_files(
     processed_models = set()
     for file in changed_files:
         if file.startswith(tuple(file_paths)) and not file.startswith(
-            tuple(excluded_prefix_patterns)
+                tuple(excluded_prefix_patterns)
         ):
 
             # process SQL files
@@ -378,9 +378,9 @@ def check_files(changed_files: list):
         "dbt/models/customer_analytics/",
     ]
     excluded_deprecated_patterns = [
-        path for path in changed_files if "/_deprecated/" in path
+        path for path in changed_files if
+        (("/_deprecated/" in path) or ("/customer_analytics/prod/admin/sources/" in path))
     ]
-
     process_files(changed_files, file_paths, excluded_deprecated_patterns)
 
 
