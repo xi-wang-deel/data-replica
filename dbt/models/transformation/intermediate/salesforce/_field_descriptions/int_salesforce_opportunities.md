@@ -1,4 +1,3 @@
-
 # int_salesforce_opportunities
 
 {% docs int_salesforce_opportunity_revenue__pipeline_arr_generated %}

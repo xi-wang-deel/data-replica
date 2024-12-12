@@ -242,6 +242,7 @@ final as (
         opportunities.closed_won_reason,
         opportunities.closed_won_details,
         opportunities.original_order_form_opportunity_ids,
+        opportunities.method_of_booking,
 
         -- Numeric
         opportunity_line_items.num_products,

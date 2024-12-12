@@ -1,5 +1,4 @@
-
-# stg_salesforce_deel_opportunities
+# stg_salesforce_deel__opportunities
 
 {% docs stg_salesforce_deel_opportunities__opportunity_id %}
 Identifier for an opportunity in Salesforce
@@ -362,4 +361,10 @@ Discounted amount in USD for partner credits, tracked on the Opportunity object 
 
 {% docs stg_salesforce_deel_opportunities__credit_rollover_percent_allowed %}
 Specifies the percentage of the yearly order form cost than can be rolled over into the next year.
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__method_of_booking %}
+The field allows tracking which method was used to book the demo that generated the opportunity, in order to be able to check and measure success across each channel, enabling sequence optimizations.
+Mandatory since October 2024.
+Possible values are Phone Call, Email, Inbound, Linkedin, Whatsapp, Event, Discord, Telegram
 {% enddocs %}

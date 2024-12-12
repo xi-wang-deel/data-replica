@@ -314,3 +314,7 @@ models:
       - name: credit_rollover_percent_allowed
         description: |
           {{ doc("stg_salesforce_deel_opportunities__credit_rollover_percent_allowed") }}
+
+      - name: method_of_booking
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__method_of_booking") }}

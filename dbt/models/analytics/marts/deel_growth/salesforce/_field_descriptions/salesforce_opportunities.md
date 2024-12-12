@@ -1,5 +1,5 @@
-
 # salesforce_opportunities
+
 {% docs salesforce_opportunities__opportunity_owner_id_opportunity_creation %}
 User ID of the owner of the opportunity at the time it was created
 {% enddocs %}

@@ -97,6 +97,7 @@ with final as (
         discount_rationale_c as discount_rationale,
         closed_won_reason_c as closed_won_reason,
         other_reason_why_we_won_a_deal_c as closed_won_details,
+        method_of_booking_c as method_of_booking,
 
         -- Booleans
         is_won,
