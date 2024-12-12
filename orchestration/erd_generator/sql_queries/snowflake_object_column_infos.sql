@@ -4,6 +4,7 @@ select
     table_name,
     column_name,
     data_type,
+    comment,
     character_maximum_length,
     numeric_precision,
     ordinal_position

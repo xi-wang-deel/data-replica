@@ -285,7 +285,7 @@ def get_model_foreign_key(
     return foreign_keys_dict
 
 
-def generate_object_ddl_statement(obj) -> str:
+def generate_object_ddl_statement(obj, nodes_schema_mapping) -> str:
     """
     Generate DDL statement for a given snowflake object
     and its column information
@@ -298,12 +298,13 @@ def generate_object_ddl_statement(obj) -> str:
     if obj.get("columns_information"):
         for col in obj.get("columns_information"):
             col_name = col.get("COLUMN_NAME")
-            ddl_statement += f"    {col_name} {col.get('DATA_TYPE')},\n"
+            cleaned_comment = col.get("COMMENT").replace("'", "\\'")
+            ddl_statement += f"    {col_name} {col.get('DATA_TYPE')} comment '{cleaned_comment}',\n"
     if obj.get("foreign_keys"):
         for fk, ref in obj.get("foreign_keys").items():
             ddl_statement += (
                 f"    FOREIGN KEY ({fk.upper()}) REFERENCES "
-                f"{ref.get('ref_model').upper()} "
+                f"{nodes_schema_mapping.get(ref.get('ref_model')).upper()}.{ref.get('ref_model').upper()} "
                 f"({ref.get('ref_column').upper()}),\n"
             )
     if obj.get("primary_keys"):
@@ -326,6 +327,7 @@ def generate_sql_file_ddl_statements(dbt_model_selector: str, combined_ddl_file:
     snowflake_objects_list = list_snowflake_objects(
         dbt_model_selector=dbt_model_selector
     )
+    nodes_schema_mapping = {elem.get('node_name'): elem.get('schema') for elem in snowflake_objects_list}
     objects_list_column_information = get_objects_list_column_information(
         snowflake_objects_list
     )
@@ -354,7 +356,7 @@ def generate_sql_file_ddl_statements(dbt_model_selector: str, combined_ddl_file:
             foreign_keys_dict = {
                 fk: value
                 for fk, value in foreign_keys_dict.items()
-                if fk in [elem.get("node_name") for elem in snowflake_objects_list]
+                if value.get('ref_model') in [elem.get("node_name") for elem in snowflake_objects_list]
             }
             obj["foreign_keys"] = foreign_keys_dict
 
@@ -369,7 +371,7 @@ def generate_sql_file_ddl_statements(dbt_model_selector: str, combined_ddl_file:
         # if no column is found for a snowflake object then it is not included in the ERD
         # (dbdocs do not support empty entities)
         if obj.get("columns_information"):
-            ddl_list.append(generate_object_ddl_statement(obj=obj))
+            ddl_list.append(generate_object_ddl_statement(obj=obj, nodes_schema_mapping=nodes_schema_mapping))
 
     with open(combined_ddl_file, "w") as f:
         for ddl in ddl_list:
