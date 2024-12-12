@@ -6,15 +6,36 @@ from abc import ABC, abstractmethod
 
 from deel_custom_packages.utils.aws_utils import S3Interface
 
-from classification.utils.logger_config import get_logger
-from classification.models.base import PerformanceMetrics
-from classification.models.ingestion import (
+from deel_custom_packages.utils.airflow_utils import is_prod
+from data_classification.utils.logger_config import get_logger
+from data_classification.models.base import PerformanceMetrics
+from data_classification.models.ingestion import (
     TableChanges,
     TableChangeData,
     ChangesData,
     ColumnChange,
     SchemaSnapshot
 )
+
+
+def get_s3_bucket(config: dict) -> Optional[str]:
+    """
+    Get the appropriate S3 bucket based on environment and configuration.
+
+    Args:
+        config: Configuration dictionary containing s3_dev_bucket and s3_prod_bucket
+
+    Returns:
+        Optional[str]: The appropriate bucket name or None if S3 is not enabled
+    """
+    if not config.get('storage', {}).get('use_s3', False):
+        return None
+
+    return (
+        config['storage']['s3_prod_bucket']
+        if is_prod()
+        else config['storage']['s3_dev_bucket']
+    )
 
 
 class StorageBackend(ABC):

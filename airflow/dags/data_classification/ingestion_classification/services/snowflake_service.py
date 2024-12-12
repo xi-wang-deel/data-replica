@@ -3,12 +3,14 @@ from typing import List, Dict, Any, Optional
 import json
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-
-from classification.utils.logger_config import get_logger
+from deel_custom_packages.utils.airflow_utils import is_prod
+from data_classification.utils.logger_config import get_logger
 from deel_custom_packages.utils.snowflake_utils import execute_query, snowflake_connection
-from classification.models.ingestion import (
+from data_classification.models.ingestion import (
     SchemaSnapshot
 )
+
+RAW_DB = "RAW" if is_prod() else "DEV_RAW"
 
 
 class SnowflakeServiceError(Exception):
@@ -28,7 +30,7 @@ class SnowflakeService:
         self.execute_query = execute_query
         self.logger = logger or get_logger(__name__)
 
-    def get_raw_schema(self, database: str = 'RAW', timestamp: Optional[datetime] = None) -> SchemaSnapshot:
+    def get_raw_schema(self, database: str = RAW_DB, timestamp: Optional[datetime] = None) -> SchemaSnapshot:
         """
         Query Snowflake information schema to get current RAW database schema
 
@@ -48,7 +50,7 @@ class SnowflakeService:
                 table_catalog,
                 table_schema,
                 table_name
-            FROM raw.information_schema.tables
+            FROM {database}.information_schema.tables
             WHERE table_schema NOT IN (
                 'INFORMATION_SCHEMA',
                 'FIVETRAN_LOG_2_FIVETRAN_PLATFORM',
@@ -64,7 +66,7 @@ class SnowflakeService:
         SELECT
             CONCAT(c.table_catalog, '.', c.table_schema, '.', c.table_name) as table_reference,
             LOWER(c.column_name) as column_name
-        FROM '{database}'.information_schema.columns c
+        FROM {database}.information_schema.columns c
         INNER JOIN filtered_tables t
             ON  t.table_catalog = c.table_catalog
             AND t.table_schema = c.table_schema

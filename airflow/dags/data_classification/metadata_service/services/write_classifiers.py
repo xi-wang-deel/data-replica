@@ -7,8 +7,8 @@ from time import perf_counter
 import multiprocessing as mp
 from concurrent.futures import ProcessPoolExecutor
 
-from classification.utils.logger_config import get_logger
-from classification.models.metadata import ClassifierDiff, TableDiff, YamlDiffResult
+from data_classification.utils.logger_config import get_logger
+from data_classification.models.metadata import ClassifierDiff, TableDiff, YamlDiffResult
 
 # Logger Instance
 logger = get_logger(__name__)

@@ -1,6 +1,7 @@
 storage:
   use_s3: yes
-  s3_bucket: "deel-data-dev"  # Only used if use_s3 is true
+  s3_dev_bucket: "deel-data-dev"  # Only used if use_s3 is true AND in DEV env
+  s3_prod_bucket: "deel-data"  # Only used if use_s3 is true AND in PROD Airflow eng
   s3_prefix: "snowflake_snapshots/raw"  # Only used if use_s3 is true
   local_path: "/airflow/dags/classification/ingestion_classification/s3_mock/snowflake_snapshots/raw"  # Only used if use_s3 is false
 

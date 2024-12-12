@@ -4,17 +4,18 @@ import yaml
 from pathlib import Path
 from typing import Union
 
-from classification.utils.misc_utils import get_date_time_paths
-from classification.utils.logger_config import get_logger
-from classification.models.base import PerformanceMetrics
-from classification.models.ingestion import ChangesData
-from classification.ingestion_classification.services.snapshot_service import (
+from data_classification.utils.misc_utils import get_date_time_paths
+from data_classification.utils.logger_config import get_logger
+from data_classification.models.base import PerformanceMetrics
+from data_classification.models.ingestion import ChangesData
+from data_classification.ingestion_classification.services.snapshot_service import (
     SnapshotService,
     LocalFileBackend,
     S3Backend,
-    SnapshotServiceError
+    SnapshotServiceError,
+    get_s3_bucket
 )
-from classification.ingestion_classification.services.snowflake_service import (
+from data_classification.ingestion_classification.services.snowflake_service import (
     SnowflakeService,
     SnowflakeServiceError
 )
@@ -88,8 +89,12 @@ def main():
 
     # Initialize storage backend based on config. For dev purposes you can write to a local filesystem if desired
     if config['storage']['use_s3']:
+        bucket_name = get_s3_bucket(config)
+        if not bucket_name:
+            raise ValueError("S3 enabled but no bucket configured for environment")
+
         storage = S3Backend(
-            bucket_name=config['storage']['s3_bucket'],
+            bucket_name=bucket_name,
             prefix=config['storage']['s3_prefix']
         )
     else:
@@ -114,7 +119,7 @@ def main():
 
     try:
         # Generate new snapshot and save to storage
-        current_snapshot = snowflake_service.get_raw_schema(database='RAW', timestamp=execution_time)
+        current_snapshot = snowflake_service.get_raw_schema(timestamp=execution_time)
         snapshot_service.save_snapshot(current_snapshot, metrics)
 
         # Compare new snapshot to previous snapshot, and output diff as changes_data

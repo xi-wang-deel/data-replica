@@ -7,11 +7,11 @@ from time import perf_counter
 from datetime import datetime
 
 from deel_custom_packages.utils.snowflake_utils import execute_query
-from classification.models.metadata import (
+from data_classification.models.metadata import (
     ColumnClassifications, ExecutionResult, PerformanceMetrics,
     DatabaseConfig, DatabaseResult
 )
-from classification.utils.logger_config import get_logger
+from data_classification.utils.logger_config import get_logger
 
 # Logger Instance
 logger = get_logger(__name__)
