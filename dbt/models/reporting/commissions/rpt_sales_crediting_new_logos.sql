@@ -12,7 +12,14 @@ arr as (select * from {{ ref('rpt_sales_crediting_arr') }}),
 
 bookings as (select * from {{ ref('rpt_sales_crediting_bookings') }}),
 
-fact_invoices as (select * from {{ ref('fact_invoices') }}),
+fact_invoices as (
+    {{ dbt_utils.union_relations([
+        ref('int_child_invoices'),
+        ref('int_credit_notes'),
+        ref('int_payment_statements'),
+        ref('int_refund_statements'),
+    ]) }}
+),
 
 fact_organization_monthly as (select * from {{ ref('fact_organization_monthly') }}),
 
