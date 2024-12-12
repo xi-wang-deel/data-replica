@@ -15,6 +15,35 @@ with conversion as (
     from {{ ref('int_forex') }}
 ),
 
+base_invoices as (
+    {{ dbt_utils.union_relations([
+        ref('int_child_invoices'),
+        ref('int_credit_notes'),
+    ])}}
+),
+
+invoices as (
+    select
+        i.transaction_id,
+        i.invoice_id,
+        i.organization_id,
+        i.team_id,
+        i.contract_id,
+        atts.transformed_contract_oid,
+        atts.saas_fees_contract_id,
+        i.currency,
+        i.status,
+        i.payment_method,
+        i.amount,
+        i.conversion_rate as fx_rate,
+        i.is_paid,
+        i.paid_at,
+        i.issued_at,
+    from base_invoices as i
+        left join {{ ref('int_invoice_attributes') }} as atts
+            on i.invoice_id = atts.invoice_id
+),
+
 fees as (
     select
         {{ dbt_utils.generate_surrogate_key(['fees.transaction_id', 'fees.invoice_id', 'fees.saas_fees_contract_id']) }} as unique_key,
@@ -33,7 +62,7 @@ fees as (
         fees.amount,
         fees.amount / iff(fees.currency not like 'USD%' and fees.fx_rate = 1, c.fx_rate_from_forex, fees.fx_rate) as amount_usd
     from
-        {{ ref('base_invoices') }} as fees
+        invoices as fees
         left join conversion as c
             on
                 fees.currency = c.to_currency

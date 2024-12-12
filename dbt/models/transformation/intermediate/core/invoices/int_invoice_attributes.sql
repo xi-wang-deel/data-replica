@@ -169,6 +169,7 @@ invoice_contract_type_attributes as (
         i.invoice_id,
         i.contract_id,
         dfrci.transformed_contract_oid,
+        iff(dfrci.saas_fees_contract_oid is not null, cs.contract_id, null) as saas_fees_contract_id,
         coalesce(cs_internal.contractor_profile_id, i.contractor_profile_id) as transformed_contractor_profile_id,
         coalesce(cs_internal.client_profile_id, i.profile_id) as transformed_client_profile_id,
         case
@@ -277,6 +278,7 @@ final as (
         transformed_contract_oid,
         transformed_contractor_profile_id,
         transformed_client_profile_id,
+        saas_fees_contract_id,
         -- Strings
         invoice_contract_type,
         internal_invoice_contract_type,
