@@ -41,3 +41,5 @@ sources:
       - name: liabilities_calendar_items
       - name: payroll_calendar_change_log
       - name: global_ledger_report_payroll_events
+      - name: third_party_g2n_mapping_groups
+      - name: third_party_g2n_mapping_columns

@@ -1,0 +1,81 @@
+version: 2
+
+models:
+  - name: fact_third_party_g2n_mapping_groups
+    config:
+      group: payroll
+    description:  |
+
+      This fact table stores the third-party G2N mapping groups and their corresponding column mappings for each group. It supports reporting on the feature that enables third parties to be mapped to specific groups of columns for auto-fill functionality.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("fact_third_party_g2n_mapping_groups__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: g2n_column_id
+        description: |
+          {{ doc("fact_third_party_g2n_mapping_groups__g2n_column_id") }}
+
+      - name: icp_id
+        description: |
+          {{ doc("fact_third_party_g2n_mapping_groups__icp_id") }}
+
+      - name: third_party_g2n_mapping_group_id
+        description: |
+          {{ doc("fact_third_party_g2n_mapping_groups__third_party_g2n_mapping_group_id") }}
+
+      - name: third_party_id
+        description: |
+          {{ doc("fact_third_party_g2n_mapping_groups__third_party_id") }}
+
+      - name: category
+        description: |
+          {{ doc("fact_third_party_g2n_mapping_groups__category") }}
+
+      - name: g2n_column_name
+        description: |
+          {{ doc("fact_third_party_g2n_mapping_groups__g2n_column_name") }}
+
+      - name: g2n_mapping_group_name
+        description: |
+          {{ doc("fact_third_party_g2n_mapping_groups__g2n_mapping_group_name") }}
+
+      - name: group_mapping_scope
+        description: |
+          {{ doc("fact_third_party_g2n_mapping_groups__group_mapping_scope") }}
+
+      - name: icp_name
+        description: |
+          {{ doc("fact_third_party_g2n_mapping_groups__icp_name") }}
+
+      - name: state
+        description: |
+          {{ doc("fact_third_party_g2n_mapping_groups__state") }}
+
+      - name: sub_category
+        description: |
+          {{ doc("fact_third_party_g2n_mapping_groups__sub_category") }}
+
+      - name: column_created_at
+        description: |
+          {{ doc("fact_third_party_g2n_mapping_groups__column_created_at") }}
+
+      - name: column_updated_at
+        description: |
+          {{ doc("fact_third_party_g2n_mapping_groups__column_updated_at") }}
+
+      - name: group_created_at
+        description: |
+          {{ doc("fact_third_party_g2n_mapping_groups__group_created_at") }}
+
+      - name: group_reviewed_at
+        description: |
+          {{ doc("fact_third_party_g2n_mapping_groups__group_reviewed_at") }}
+
+      - name: group_updated_at
+        description: |
+          {{ doc("fact_third_party_g2n_mapping_groups__group_updated_at") }}
