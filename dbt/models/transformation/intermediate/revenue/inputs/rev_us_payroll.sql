@@ -15,6 +15,15 @@ with conversion as (
     from {{ ref('int_forex') }}
 ),
 
+invoices as (
+    select
+        i.*,
+        ia.transformed_contractor_profile_id
+    from {{ ref('int_child_invoices') }} as i
+        left join {{ ref('int_invoice_attributes') }} as ia
+            on i.invoice_id = ia.invoice_id
+),
+
 payroll_invoices as (
     select
         sr.servicereports_id as report_id,
@@ -32,9 +41,7 @@ payroll_invoices as (
         inv.issued_at,
         inv.status,
         1 as rate, --all US Payroll invoices works in USD
-        inv.currency_rates['risks'][inv.currency]::numeric(38, 8) as fx_risks,
-        inv.currency_rates['risk']::numeric(38, 8) as fx_risk,
-        rate * (1 + coalesce(fx_risks, fx_risk, 0)) as fx_rate_from_invoice,
+        rate * (1 + coalesce(inv.invoice_fx_risks, inv.invoice_fx_risk, 0)) as fx_rate_from_invoice,
         'USD' as invoice_item_currency,
         sr.contract_id as invoice_item_contract,
         sr.type as invoice_item_type,
@@ -44,7 +51,7 @@ payroll_invoices as (
         sum(iff(sr.type = 'us_payroll_franchise_registration_setup_fee', sr.amount, 0)) as us_payroll_franchise_registration_setup_fee
 
     from
-        {{ ref('base_invoices') }} as inv
+        invoices as inv
         inner join {{ ref('stg_deel_public__service_reports') }} as sr
             on inv.invoice_id = sr.invoice_id
     where
