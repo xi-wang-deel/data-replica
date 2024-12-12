@@ -97,23 +97,28 @@ total_balance_diff_cash_base as (
 -- liability components
 liability_base as (
     select
-        date,
-        eor_usd_amount_out,
-        contractor_usd_amount_out,
-        gp_usd_amount_out,
-        tms_taxes_and_exp_usd_amount_out,
-        tms_ap_usd_amount_out
-
-    from {{ ref('rpt_cash_burn_daily') }}
+        date_trunc(day, created_at) as date,
+        sum(iff(contract_type = 'eor', amount_usd, 0)) as eor_usd_amount_out,
+        sum(iff(contract_type = 'ic', amount_usd, 0)) as contractor_usd_amount_out,
+        sum(iff(contract_type = 'gp', amount_usd, 0)) as gp_usd_amount_out,
+        sum(iff(cash_category_l3 = 'taxes_and_exp', amount_usd, 0)) as tms_taxes_and_exp_usd_amount_out,
+        sum(iff(cash_category_l3 = 'account_payable', amount_usd, 0)) as tms_ap_usd_amount_out
+    from {{ ref('int_treasury_cash_classified') }}
+    where
+        direction = 'OUTGOING'
+        and cash_category_l1 not in ('intercompany')
+    group by all
 ),
 
 -- liability components monthly
 liability_base_monthly as (
     select
-        date_trunc('month', date) as month,
-        sum(tms_ap_usd_amount_out) as tms_ap_usd_monthly_amount_out
-
-    from {{ ref('rpt_cash_burn_daily') }}
+        date_trunc('month', created_at) as month,
+        sum(iff(cash_category_l3 = 'account_payable', amount_usd, 0)) as tms_ap_usd_monthly_amount_out
+    from {{ ref('int_treasury_cash_classified') }}
+    where
+        direction = 'OUTGOING'
+        and cash_category_l1 not in ('intercompany')
     group by all
 ),
 

@@ -3,6 +3,7 @@
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    enabled = false,
     schema = 'treasury',
     tags = ['hourly']
 ) }}

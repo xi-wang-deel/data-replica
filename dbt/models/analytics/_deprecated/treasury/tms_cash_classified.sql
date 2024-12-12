@@ -5,6 +5,7 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     unique_key = 'financial_transaction_id',
+    enabled = false,
     schema = 'treasury',
     tags = ['hourly']
   )
@@ -256,7 +257,6 @@ final as (
             when t.direction = 'OUTGOING' and t.is_reconciled = true and t.is_tms_tags_intercompany_payout then 'tags__intercompany_account_out'
             when t.direction = 'OUTGOING' and t.is_reconciled = true and t.is_paygroup then 'account__paygroup_out'
             when t.direction = 'OUTGOING' and t.is_reconciled = true and t.is_investments then 'account__investments_out'
-            when t.direction = 'OUTGOING' and t.is_reconciled = true and t.is_tms_tags_eor_payout then 'tags__eor_out'
             when t.direction = 'OUTGOING' and t.is_reconciled = true and t.is_tms_tags_gp_payout then 'tags__gp_out'
             when t.direction = 'OUTGOING' and t.is_reconciled = true and t.is_tms_tags_bank_fee_payout then 'tags__bank_fee_out'
             when t.direction = 'OUTGOING' and t.is_reconciled = true and t.is_cash_pooling and t.type in ('Interest') then 'account__cash_pooling_out'
