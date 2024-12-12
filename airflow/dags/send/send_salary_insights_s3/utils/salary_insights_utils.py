@@ -6,29 +6,8 @@ from deel_custom_packages.utils.airflow_utils import is_prod, log
 STAGE = "@S3_STAGE_LOOKER_EXPORTS"
 CONFIG = [
     {
-        "table_name": "outbound_integrations.dbt_s3_salary_insights.s3_all_active_contracts_org",
-        "output_filename": "all_active_contracts_org",
-        "file_format": "CSV_PIPE_SEPARATED",
-        "s3_key": "external_data/salary_insights",
-        "append_date": True,
-    },
-    {
         "table_name": "outbound_integrations.dbt_s3_salary_insights.s3_salary_insights",
         "output_filename": "salary_insights",
-        "file_format": "CSV_PIPE_SEPARATED",
-        "s3_key": "external_data/salary_insights",
-        "append_date": True,
-    },
-    {
-        "table_name": "outbound_integrations.dbt_s3_salary_insights.s3_salary_quarterly_trends",
-        "output_filename": "salary_quarterly_trends",
-        "file_format": "CSV_PIPE_SEPARATED",
-        "s3_key": "external_data/salary_insights",
-        "append_date": True,
-    },
-    {
-        "table_name": "outbound_integrations.dbt_s3_salary_insights.s3_last_month_active_contracts",
-        "output_filename": "last_month_active_contracts",
         "file_format": "CSV_PIPE_SEPARATED",
         "s3_key": "external_data/salary_insights",
         "append_date": True,

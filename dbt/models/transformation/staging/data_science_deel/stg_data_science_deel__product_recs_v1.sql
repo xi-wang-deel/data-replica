@@ -1,4 +1,4 @@
--- stg_data_science_deel__product_recs_v1.sql
+-- stg_data_science_deel__product_recs_v1
 
 {{ config(
     materialized = 'view',
