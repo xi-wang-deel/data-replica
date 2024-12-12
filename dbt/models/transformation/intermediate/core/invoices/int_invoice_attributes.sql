@@ -19,7 +19,8 @@ with invoices as (
         type,
         is_parent_invoice,
         contractor_profile_id,
-        profile_id
+        profile_id,
+        amount
     from {{ ref('stg_deel_public__invoice') }}
 ),
 
@@ -114,6 +115,15 @@ invoices_due_dates as (
             on i.invoice_id = pidd.parent_invoice_id
         left join child_invoice_due_dates as cidd
             on i.invoice_id = cidd.invoice_id
+),
+
+pro_rata_calculation as (
+    select
+        invoice_id,
+        sum(total) as pro_rata
+    from {{ ref('stg_deel_public__hourly_report') }}
+    where type in ('pro_rata')
+    group by 1
 ),
 
 deel_fees_related_contract_id as (
@@ -230,7 +240,9 @@ invoice_contract_type_attributes as (
             is_covered_by_credit_control = true,
             coalesce(ic.invoice_category, 'Deel Fee'), 'Unknown'
         ) as invoice_category,
-        idd.first_due_date
+        idd.first_due_date,
+        prc.pro_rata,
+        (i.amount / nullif((i.amount + abs(prc.pro_rata)), 0)) as pro_rata_percentage
     from invoices as i
         left join deel_fees_related_contract_id as dfrci
             on i.invoice_id = dfrci.invoice_id
@@ -253,6 +265,8 @@ invoice_contract_type_attributes as (
             on
                 i.type = ic.invoice_type
                 and i.is_parent_invoice = false
+        left join pro_rata_calculation as prc
+            on i.invoice_id = prc.invoice_id
 ),
 
 final as (
@@ -272,6 +286,8 @@ final as (
         invoice_category,
 
         -- Numerics
+        pro_rata,
+        pro_rata_percentage,
 
         -- Booleans
 

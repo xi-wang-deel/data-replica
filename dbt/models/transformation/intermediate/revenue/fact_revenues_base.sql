@@ -5,6 +5,7 @@
     schema = 'revenue',
     tags = ['hourly', 'revenue'],
 ) }}
+
 with account_owners as (
     select
         partition_date,
@@ -24,6 +25,29 @@ first_account_owners as (
         max(account_id) as account_id
     from account_owners
     group by 1
+),
+
+base_invoices as (
+    {{ dbt_utils.union_relations([
+        ref('int_child_invoices'),
+        ref('int_payment_statements'),
+        ref('int_credit_notes'),
+        ref('int_refund_statements'),
+    ])}}
+),
+
+invoices as (
+    select
+        i.invoice_id,
+        i.team_id,
+        i.is_paid,
+        i.paid_at,
+        i.amount_usd,
+        atts.pro_rata,
+        atts.pro_rata_percentage
+    from base_invoices as i
+        left join {{ ref('int_invoice_attributes') }} as atts
+            on i.invoice_id = atts.invoice_id
 ),
 
 base as (
@@ -69,7 +93,7 @@ base as (
                 and r.revenue_date::date = a.partition_date
         left join first_account_owners as fao
             on r.organization_id = fao.organization_id
-        left join {{ ref('base_invoices') }} as i
+        left join invoices as i
             on r.invoice_id = i.invoice_id
     where
         r.revenue_date <= current_date()
@@ -126,8 +150,7 @@ active_org_input as ( -- should be taken from fact_organization_activity but had
     select distinct
         te.organization_id,
         date_trunc('month', i.paid_at) as activity_month
-    from
-        {{ ref('base_invoices') }} as i
+    from invoices as i
         left join {{ ref('stg_deel_public__teams') }} as te
             on i.team_id = te.team_id
     where
