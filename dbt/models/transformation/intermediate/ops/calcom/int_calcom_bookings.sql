@@ -67,6 +67,7 @@ final as (
         -- Dates
 
         -- Timestamps
+        b.created_at,
         b.started_at,
         b.ended_at
 

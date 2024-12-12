@@ -39,6 +39,7 @@ with final as (
         -- Dates
 
         -- Timestamps
+        createdat as created_at,
         starttime as started_at,
         endtime as ended_at,
 

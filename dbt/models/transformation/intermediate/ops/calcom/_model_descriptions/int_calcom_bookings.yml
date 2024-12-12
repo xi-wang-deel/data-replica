@@ -96,3 +96,7 @@ models:
       - name: started_at
         description: |
           {{ doc("stg_api_calcom_deel__bookings__started_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings__created_at") }}

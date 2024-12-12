@@ -72,3 +72,7 @@ The date and time when the event is scheduled to end.
 {% docs stg_api_calcom_deel__bookings__started_at %}
 The date and time when the event is scheduled to start.
 {% enddocs %}
+
+{% docs stg_api_calcom_deel__bookings__created_at %}
+The date and time when the event booking is submitted.
+{% enddocs %}

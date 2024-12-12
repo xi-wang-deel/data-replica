@@ -104,3 +104,7 @@ models:
       - name: host_direct_manager_name
         description: |
           {{ doc("fact_calcom_bookings__host_direct_manager_name") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings__created_at") }}
