@@ -106,6 +106,7 @@ include: "../views/dbt_payments/withdrawal_notifications.view.lkml"
 
 include: "../views/dbt_payroll/*/*/*derived_prms_capacity.view.lkml"
 include: "../views/dbt_payroll/*/*/*dim_payroll_employments.view.lkml"
+include: "../views/dbt_payroll/*/*/*dim_gp_entities.view.lkml"
 include: "../views/dbt_payroll/*/*/*fact_gp_employments_activity.view.lkml"
 include: "../views/dbt_payroll/*/*/*fact_payroll_cycles.view.lkml"
 include: "../views/dbt_payroll/*/*/*dim_payroll_entities.view.lkml"
@@ -347,6 +348,14 @@ explore: contracts_activity {
     type: left_outer
     relationship: many_to_one
     sql_on: ${dim_legal_entity.legal_entity_id} = ${dim_payroll_employments.payroll_legal_entity_id} ;;
+  }
+
+  join: dim_gp_entities {
+    from: dim_gp_entities
+    view_label: "Global Payroll Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_gp_entities.payroll_legal_entity_id} = ${dim_payroll_employments.payroll_legal_entity_id} ;;
   }
 
   join: prm_capacity {
