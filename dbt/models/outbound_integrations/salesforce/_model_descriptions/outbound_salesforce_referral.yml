@@ -55,3 +55,14 @@ models:
         description: |
           {{ doc("outbound_salesforce_referral__updated_at") }}
 
+      - name: referral_type
+        description: |
+          {{ doc("outbound_salesforce_referral__referral_type") }}
+
+      - name: stage
+        description: |
+          {{ doc("outbound_salesforce_referral__stage") }}
+
+      - name: record_type_id
+        description: |
+          {{ doc("outbound_salesforce_referral__record_type_id") }}

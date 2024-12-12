@@ -1,3 +1,5 @@
+# outbound_salesforce_referral
+
 {% docs outbound_salesforce_referral__unique_key %}
 Surrogate key of organization/account + date the referral is for
 {% enddocs %}
@@ -36,4 +38,16 @@ Time the signal was collected on Snowflake / Amplitude
 
 {% docs outbound_salesforce_referral__updated_at %}
 Time the row was added to the aggregated outbound model, can be used to extract rows accrued since the last sync to Salesforce 
+{% enddocs %}
+
+{% docs outbound_salesforce_referral__referral_type %}
+Type of upsell to be stored in Salesforce. Hardcoded as "upsell" for all outbound referrals 
+{% enddocs %}
+
+{% docs outbound_salesforce_referral__stage %}
+Stage of the referral, hardcoded as 'Submitted' as there's no way to set a default value in Salesforce itself 
+{% enddocs %}
+
+{% docs outbound_salesforce_referral__record_type_id %}
+Dummy value required for Salesforce to process API requests
 {% enddocs %}

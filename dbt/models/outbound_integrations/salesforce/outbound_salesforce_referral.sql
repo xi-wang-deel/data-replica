@@ -100,7 +100,7 @@ peo_organization_signals as (
     from peo_signals
 ),
 
-final as (
+unioned as (
     select *
     from eor_organization_signals
 
@@ -113,6 +113,15 @@ final as (
 
     select *
     from upsell_signals
+),
+
+final as (
+    select
+        *,
+        'Upsell' as referral_type,
+        'Submitted' as stage,
+        '0126Q000000QB9tQAG' as record_type_id
+    from unioned
 )
 
 select * from final
