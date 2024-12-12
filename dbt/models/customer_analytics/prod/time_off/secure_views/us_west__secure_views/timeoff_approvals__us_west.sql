@@ -5,7 +5,7 @@
     materialized = 'view',
     database = env_var('SNOWFLAKE_CUSTOMER_ANALYTICS_REPORTING_DB'),
     schema = 'time_off_us_west',
-    tags = ['ddd', 'ddd_secure'],
+    tags = ['ddd'],
     secure = True,
     alias = 'timeoff_approvals'
     )

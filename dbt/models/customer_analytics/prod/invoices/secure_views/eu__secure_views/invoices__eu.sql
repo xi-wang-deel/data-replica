@@ -5,7 +5,7 @@
     materialized = 'view',
     database = env_var('SNOWFLAKE_CUSTOMER_ANALYTICS_REPORTING_DB'),
     schema = 'invoices_eu',
-    tags = ['ddd', 'ddd_secure'],
+    tags = ['ddd'],
     secure = True,
     alias = 'invoices'
     )
