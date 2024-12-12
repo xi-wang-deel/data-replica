@@ -397,6 +397,121 @@ view: revenues {
     drill_fields: [revenue_stream.revenue_category, revenue_stream.revenue_stream, organization.company_name, organization.company_size, revenue_mtd_in_usd]
   }
 
+  measure: new_logo_revenue_usd {
+    group_label: "Core Dimensions"
+    label: "$ New Logo Revenue"
+    type: sum
+    precision: 2
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: CASE WHEN
+       ${org_product_lifecycle_status} in ('new_logo')
+      THEN ${revenue_usd} ELSE 0 END;;
+    description: "All Revenue when Organization Lifecycle Status is New Logo. New Logo is in the first month where a customer generates SaaS revenue for the first time or after 6 months of no SaaS revenue."
+    drill_fields: [revenue_stream.revenue_category, revenue_stream.revenue_stream, organization.company_name, organization.company_size, revenue_in_usd]
+  }
+
+  measure: cross_sell_revenue_usd {
+    group_label: "Core Dimensions"
+    label: "$ Cross-Sell Revenue"
+    type: sum
+    precision: 2
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: CASE WHEN
+       ${org_product_lifecycle_status} in ('cross_sell')
+      THEN ${revenue_usd} ELSE 0 END;;
+    description: "All Revenue when Organization Lifecycle Status is Cross-Sell. Cross-Sell is in the first month where an existing customer has generated SaaS revenue in the last 6 months, but not for this primary product."
+    drill_fields: [revenue_stream.revenue_category, revenue_stream.revenue_stream, organization.company_name, organization.company_size, revenue_in_usd]
+  }
+
+  measure: existing_business_revenue_usd {
+    group_label: "Core Dimensions"
+    label: "$ Existing Business Revenue"
+    type: sum
+    precision: 2
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: CASE WHEN
+       ${org_product_lifecycle_status} in ('existing_business')
+      THEN ${revenue_usd} ELSE 0 END;;
+    description: "All Revenue when Organization Lifecycle Status is Existing Business. Existing Business is all revenue not considered New Logo or Cross-Sell, meaning the primary product had SaaS Revenue within the last 6 months."
+    drill_fields: [revenue_stream.revenue_category, revenue_stream.revenue_stream, organization.company_name, organization.company_size, revenue_in_usd]
+  }
+
+  measure: new_logo_saas_revenue_usd {
+    group_label: "Core Dimensions"
+    label: "$ New Logo SaaS Revenue"
+    type: sum
+    precision: 2
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: CASE WHEN
+       ${org_product_lifecycle_status} in ('new_logo') and ${new_revenue_type} = 'SaaS Subscription'
+      THEN ${revenue_usd} ELSE 0 END;;
+    description: "SaaS Revenue when Organization Lifecycle Status is New Logo. New Logo is in the first month where a customer generates SaaS revenue for the first time or after 6 months of no SaaS revenue."
+    drill_fields: [revenue_stream.revenue_category, revenue_stream.revenue_stream, organization.company_name, organization.company_size, revenue_in_usd]
+  }
+
+  measure: cross_sell_saas_revenue_usd {
+    group_label: "Core Dimensions"
+    label: "$ Cross-Sell SaaS Revenue"
+    type: sum
+    precision: 2
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: CASE WHEN
+       ${org_product_lifecycle_status} in ('cross_sell') and ${new_revenue_type} = 'SaaS Subscription'
+      THEN ${revenue_usd} ELSE 0 END;;
+    description: "SaaS Revenue when Organization Lifecycle Status is Cross-Sell. Cross-Sell is in the first month where an existing customer has generated SaaS revenue in the last 6 months, but not for this primary product."
+    drill_fields: [revenue_stream.revenue_category, revenue_stream.revenue_stream, organization.company_name, organization.company_size, revenue_in_usd]
+  }
+
+  measure: existing_business_saas_revenue_usd {
+    group_label: "Core Dimensions"
+    label: "$ Existing Business SaaS Revenue"
+    type: sum
+    precision: 2
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: CASE WHEN
+       ${org_product_lifecycle_status} in ('existing_business') and ${new_revenue_type} = 'SaaS Subscription'
+      THEN ${revenue_usd} ELSE 0 END;;
+    description: "SaaS Revenue when Organization Lifecycle Status is Existing Business. Existing Business is all revenue not considered New Logo or Cross-Sell, meaning the primary product had SaaS Revenue within the last 6 months."
+    drill_fields: [revenue_stream.revenue_category, revenue_stream.revenue_stream, organization.company_name, organization.company_size, revenue_in_usd]
+  }
+
+  measure: new_logo_count {
+    group_label: "Core Dimensions"
+    type: count_distinct
+    precision: 2
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: CASE WHEN
+       ${org_product_lifecycle_status} in ('new_logo')
+      THEN ${organization_id} ELSE 0 END;;
+    description: "Count of all logos when Organization Lifecycle Status is New Logo. New Logo is in the first month where a customer generates SaaS revenue for the first time or after 6 months of no SaaS revenue."
+    drill_fields: [organization.company_name]
+  }
+
+  measure: cross_sell_logo_count{
+    group_label: "Core Dimensions"
+    type: count_distinct
+    precision: 2
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: CASE WHEN
+       ${org_product_lifecycle_status} in ('cross_sell')
+      THEN ${organization_id} ELSE 0 END;;
+    description: "Count of all logos when Organization Lifecycle Status is Cross-Sell. Cross-Sell is in the first month where an existing customer has generated SaaS revenue in the last 6 months, but not for this primary product."
+
+    drill_fields: [organization.company_name]
+  }
+
+  measure: existing_business_logo_count {
+    group_label: "Core Dimensions"
+    type: count_distinct
+    precision: 2
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: CASE WHEN
+       ${org_product_lifecycle_status} in ('existing_business')
+      THEN ${organization_id} ELSE 0 END;;
+    description: "Count of all logos when Organization Lifecycle Status is Existing Business. Existing Business is all revenue not considered New Logo or Cross-Sell, meaning the primary product had SaaS Revenue within the last 6 months."
+    drill_fields: [organization.company_name]
+  }
+
   measure: avg_revenue_in_usd {
     type: average
     precision: 2
