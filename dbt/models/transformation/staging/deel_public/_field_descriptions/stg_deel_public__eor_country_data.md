@@ -1,3 +1,5 @@
+# stg_deel_public__eor_country_data
+
 {% docs stg_deel_public__eor_country_data__is_foreign_currency_allowed %}
 Whether clients are able to create contracts using different currency to local currency
 {% enddocs %}
@@ -148,4 +150,20 @@ Number of days estimated between payment is made to money arrives in the employe
 
 {% docs stg_deel_public__eor_country_data__odp_payroll_processing_sla %}
 Number of days estimated between client request to PRM issues the invoice.
+{% enddocs %}
+
+{% docs stg_deel_public__eor_country_data__life_insurance_fee_usd %}
+Life insurance benefit fee in USD
+{% enddocs %}
+
+{% docs stg_deel_public__eor_country_data__healthcare_fee_usd %}
+Healthcare benefit fee in USD
+{% enddocs %}
+
+{% docs stg_deel_public__eor_country_data__pension_fee_usd %}
+Pension benefit fee in USD
+{% enddocs %}
+
+{% docs stg_deel_public__eor_country_data__meal_voucher_fee_usd %}
+Meal voucher benefit fee in USD
 {% enddocs %}

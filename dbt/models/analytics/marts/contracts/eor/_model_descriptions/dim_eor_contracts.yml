@@ -4976,3 +4976,19 @@ models:
       - name: is_active_payslip
         description: |
             {{ doc("dim_eor_contracts__is_active_payslip") }}
+
+      - name: eor_country_life_insurance_fee_usd
+        description: |
+            {{ doc("stg_deel_public__eor_country_data__life_insurance_fee_usd") }}
+
+      - name: eor_country_healthcare_fee_usd
+        description: |
+            {{ doc("stg_deel_public__eor_country_data__healthcare_fee_usd") }}
+
+      - name: eor_country_pension_fee_usd
+        description: |
+            {{ doc("stg_deel_public__eor_country_data__pension_fee_usd") }}
+
+      - name: eor_country_meal_voucher_fee_usd
+        description: |
+            {{ doc("stg_deel_public__eor_country_data__meal_voucher_fee_usd") }}

@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_deel_public__eor_country_data
+    config:
+      group: eor
     description: |
       Data Owner: Charles Verrell, EOR Team
 
@@ -52,3 +54,19 @@ models:
       - name: eor_country_odp_payroll_processing_sla
         description: |
             {{ doc("stg_deel_public__eor_country_data__odp_payroll_processing_sla") }}
+
+      - name: life_insurance_fee_usd
+        description: |
+            {{ doc("stg_deel_public__eor_country_data__life_insurance_fee_usd") }}
+
+      - name: healthcare_fee_usd
+        description: |
+            {{ doc("stg_deel_public__eor_country_data__healthcare_fee_usd") }}
+
+      - name: pension_fee_usd
+        description: |
+            {{ doc("stg_deel_public__eor_country_data__pension_fee_usd") }}
+
+      - name: meal_voucher_fee_usd
+        description: |
+            {{ doc("stg_deel_public__eor_country_data__meal_voucher_fee_usd") }}

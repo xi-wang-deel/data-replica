@@ -52,6 +52,10 @@ with final as (
         odp_payroll_processing_sla,
         odp_payment_processing_sla,
         odp_payment_settlement_sla,
+        life_insurance_fee_usd,
+        healthcare_fee_usd,
+        pension_fee_usd,
+        meal_voucher_fee_usd,
 
         -- Booleans
         is_change_request_limited_to_vacations,

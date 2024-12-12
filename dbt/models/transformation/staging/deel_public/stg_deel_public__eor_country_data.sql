@@ -47,6 +47,10 @@ with final as (
         is_reduction_allowed,
         is_foreign_currency_allowed,
         foreign_currency_management_fee_usd,
+        life_insurance_fee_usd,
+        healthcare_fee_usd,
+        pension_fee_usd,
+        meal_voucher_fee_usd,
         is_foreign_currency_management_fee_required,
         case
             when incentive_plan = 'ALLOWED' then true
