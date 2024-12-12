@@ -22,6 +22,16 @@ view: salesforce_opportunities {
     sql: ${TABLE}.opportunity_hr_solutions_consultant_id ;;
   }
 
+  dimension: method_of_booking {
+    description: "The field allows tracking which method was used to book the demo that generated the opportunity, in order to be able to check and measure success across each channel, enabling sequence optimizations.
+    Mandatory since October 2024.
+    Possible values are Phone Call, Email, Inbound, Linkedin, Whatsapp, Event, Discord, Telegram"
+    view_label: "Source / Category"
+    type: string
+    sql: ${TABLE}.method_of_booking ;;
+
+  }
+
   dimension: is_won {
     hidden: yes
     group_label: "Boolean Filters"
