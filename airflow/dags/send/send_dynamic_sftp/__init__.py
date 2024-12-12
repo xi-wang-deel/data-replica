@@ -91,6 +91,7 @@ for config in configs:
             client.connect()
             client.test_connection()
             client.create_directory(sftp_folder_name)
+            client.list_directories("/")
             client.upload_file(local_file_path=local_file_path, remote_file_path=remote_file_path)
             client.list_files(sftp_folder_name)
             client.close()

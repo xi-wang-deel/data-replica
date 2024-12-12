@@ -102,6 +102,18 @@ class SFTPClient:
         except Exception as e:
             raise AirflowException(f"Failed to list files: {e}")
 
+    def list_directories(self, remote_directory: str):
+        """
+        Lists the directories in a directory on the SFTP server.
+        """
+        try:
+            all_items = self.sftp.listdir_attr(remote_directory)
+            directories = [item.filename for item in all_items]
+
+            log.info(f"Directories in {remote_directory}: {', '.join(directories)}")
+        except Exception as e:
+            raise AirflowException(f"Failed to list directories: {e}")
+
     def close(self):
         """
         Closes SFTP connection.
