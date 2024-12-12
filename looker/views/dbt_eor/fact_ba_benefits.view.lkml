@@ -19,9 +19,10 @@ view: fact_ba_benefits {
     sql: CAST(${TABLE}."BENEFIT_ENROLLMENT_WINDOW_STARTS_AT" AS TIMESTAMP_NTZ) ;;
   }
   dimension: benefit_type {
-    description: "The type of benefit the provider offers e.g. Healthcare/Life Insurance etc."
+    description: "The type of benefit the provider offers e.g. Healthcare, Life Insurance, Meal Voucher, Meantal Health, Pension"
     type: string
     sql: ${TABLE}."BENEFIT_TYPE" ;;
+    hidden: no
   }
   dimension: benefit_class {
     description: "Class of the benefit"
@@ -31,10 +32,17 @@ view: fact_ba_benefits {
   dimension: client_contribution_type {
     type: string
     sql: ${TABLE}."CLIENT_CONTRIBUTION_TYPE" ;;
+    description: "Contribution type selected by a client:
+                  - FIXED_AMOUNT
+                  - MATCH
+                  - PERCENTAGE"
+    hidden: no
   }
   dimension: client_contribution_value {
     type: number
     sql: ${TABLE}."CLIENT_CONTRIBUTION_VALUE" ;;
+    description: "Contribution value of a client in local currency."
+    hidden: no
   }
   dimension: client_max_contribution {
     type: number
@@ -59,6 +67,8 @@ view: fact_ba_benefits {
   dimension: client_selected_plan_name {
     type: string
     sql: ${TABLE}."CLIENT_SELECTED_PLAN_NAME" ;;
+    description: "Name of the plan selected by a client (offered to a worker)."
+    hidden: no
   }
   dimension: client_selected_plan_policy_number {
     type: string
@@ -81,9 +91,10 @@ view: fact_ba_benefits {
     sql: ${TABLE}."CLIENT_SELECTED_PROVIDER_ID" ;;
   }
   dimension: client_selected_provider_name {
-    description: "Plan name the client offered with the benefit"
+    description: "Name of the provider selected (offered) by a client."
     type: string
     sql: ${TABLE}."CLIENT_SELECTED_PROVIDER_NAME" ;;
+    hidden: no
   }
   dimension: client_selectedplan_price_period {
     type: string
@@ -105,10 +116,12 @@ view: fact_ba_benefits {
   dimension: cover_all {
     type: yesno
     sql: ${TABLE}."COVER_ALL" ;;
+    description: "Client contribution covers an employee but also dependents"
   }
   dimension: cover_dependents {
     type: yesno
     sql: ${TABLE}."COVER_DEPENDENTS" ;;
+    description: "Client contribution covers an employee but also dependents"
   }
   dimension_group: created {
     description: "When the client offered the benefit (this happens when the quote was requested) or the timestamp on the new benefit post an admin change"
@@ -117,10 +130,11 @@ view: fact_ba_benefits {
     sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
   dimension_group: deleted_at {
-    description: "When the benefit was changed in admin"
     type: time
-    timeframes: [raw, time, date, week, month, quarter, year]
+    timeframes: [date]
     sql: CAST(${TABLE}."DELETED_AT" AS TIMESTAMP_NTZ) ;;
+    description: "When the benefit was changed in admin, in a meaning that old version of a benefit record was deleted and replaced by the new version."
+    hidden: no
   }
   dimension_group: eligibility_start {
     type: time
@@ -128,6 +142,7 @@ view: fact_ba_benefits {
     sql: ${TABLE}.eligibility_start_date ;;
     description: "Start date of Benefit eligibility. Refers to the first day of the month following the contract's start date.
     If the contract's start date is already the first day of the month, then refers to that start date instead."
+    hidden: no
   }
   dimension_group: eligibility_end {
     type: time
@@ -187,6 +202,8 @@ view: fact_ba_benefits {
   dimension: employee_selected_plan_name {
     type: string
     sql: ${TABLE}."EMPLOYEE_SELECTED_PLAN_NAME" ;;
+    description: "Name of the plan selected by an employee (this is the correct plan name if employee is enrolled)."
+    hidden: no
   }
   dimension: employee_selected_plan_policy_number {
     type: string
@@ -208,10 +225,11 @@ view: fact_ba_benefits {
   }
   dimension_group: end_at {
     group_label: "Provider Report Timestamps"
-    description: "Either deleted_at of old benefit (when benefit is changed in admin) or timestamp when a contract is terminated/fixed contract ends or null"
+    description: "Either deleted_at of old benefit (when benefit is changed in admin) or timestamp when a contract is terminated or fixed contract ends. Otherwise null."
     type: time
-    timeframes: [raw, time, date, week, month, quarter, year]
+    timeframes: [date, week, month]
     sql: CAST(${TABLE}."END_AT" AS TIMESTAMP_NTZ) ;;
+    hidden: no
   }
   dimension_group: enrolled {
     type: time
@@ -239,9 +257,10 @@ view: fact_ba_benefits {
     description: "The time when the employee benefit billing ended."
   }
   dimension: has_admin_benefit_change {
-    description: "Whether the contract have an admin benefit change"
     type: yesno
     sql: ${TABLE}."HAS_ADMIN_BENEFIT_CHANGE" ;;
+    description: "Whether the contract have an admin benefit change. It means that benefit type or benefit name has changed at some point."
+    hidden: no
   }
   dimension: has_employee_disability {
     type: yesno
@@ -286,12 +305,21 @@ view: fact_ba_benefits {
     group_label: "Provider Report Timestamps"
     description: "Either actual start date for employee OR new offered Date (created_at) as a result of an admin benefit change"
     type: time
-    timeframes: [raw, time, date, week, month, quarter, year]
+    timeframes: [date, week, month]
     sql: CAST(${TABLE}."START_AT" AS TIMESTAMP_NTZ) ;;
+    hidden: no
   }
   dimension: status {
     type: string
     sql: ${TABLE}."STATUS" ;;
+    description: "One of following benefit statuses:
+                    -AWAITING_CONTRACT_ACTIVATION
+                    -AWAITING_ENROLLMENT
+                    -ENROLLED
+                    -EXPIRED
+                    -NOT_ENROLLED
+                    -OPTED_OUT"
+    hidden: no
   }
   dimension: is_client_selected_provider_administered_by_deel {
     type: yesno
@@ -337,7 +365,8 @@ view: fact_ba_benefits {
   dimension: is_active_offering {
     type:  yesno
     sql: iff(${end_at_date} is null or ${end_at_date} >= current_date(), true, false) ;;
-    description: "Flag (Y/N) that indicates if an employee has active offering (contract is not temrinated or will terminate in the future)."
+    description: "Flag (Y/N) that indicates if an employee has active offering (contract is not terminated or will terminate in the future)."
+    hidden: no
   }
   measure: benefit_count {
     type: count
