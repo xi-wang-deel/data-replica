@@ -283,40 +283,10 @@ explore: fact_fx_orders {
   description: "Table with FX orders created in TMS"
 }
 
-explore: tms_cash_classified {
-  label: "Treasury | Cash Classified"
-  view_label: "» Cash Classified"
-  description: "Cash Classified"
-  join: all_transactions {
-    from: fact_treasury_transactions
-    view_label: "Treasury Transactions"
-    relationship: one_to_one
-    type: full_outer
-    sql_on: ${tms_cash_classified.financial_transaction_id} = ${all_transactions.financial_transaction_id} ;;
-    fields: []
-  }
-  join: reconciliations {
-    from: fact_treasury_reconciliations
-    view_label: "Treasury Reconciliations"
-    type: left_outer
-    relationship: many_to_one
-    sql_on:  ${all_transactions.reconciliation_id} = ${reconciliations.reconciliation_id} ;;
-    fields: []
-  }
-  join: treasury_account {
-    from:  dim_treasury_account
-    view_label: "Treasury Account"
-    relationship: many_to_one
-    type: left_outer
-    sql_on: ${all_transactions.financial_account_id} = ${treasury_account.financial_account_id} ;;
-  }
-
-}
-
 explore: treasury_cash_classified {
   label: "Treasury | Cash Classified (New)"
   view_label: "» Cash Classified"
-  description: "Cash Classified"
+  description: "Treasury Financial transactions classified"
   join: treasury_account {
     from:  dim_treasury_account
     view_label: "Treasury Account"
