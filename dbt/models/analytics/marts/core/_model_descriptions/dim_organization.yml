@@ -1052,4 +1052,16 @@ models:
 
       - name: count_hris_not_lw_contracts_active
         description: |
-          {{ doc("dim_organization__count_hris_not_lw_contracts_active") }}    
+          {{ doc("dim_organization__count_hris_not_lw_contracts_active") }}
+
+      - name: is_autopay_enabled
+        description: |
+          {{ doc("base_organization__is_autopay_enabled") }}    
+
+      - name: credit_control_tags_list
+        description: |
+          {{ doc("base_organization__credit_control_tags_list") }}    
+
+      - name: first_credit_score_created_at
+        description: |
+          {{ doc("base_organization__first_credit_score_created_at") }}

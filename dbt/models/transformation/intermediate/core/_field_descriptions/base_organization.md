@@ -424,3 +424,15 @@ organization ever had an economic activity
 {% docs base_organization__is_deel_it_enabled %}
 TRUE if organization has deel_it enabled or organization is hofy customer 
 {% enddocs %}
+
+{% docs base_organization__is_autopay_enabled %}
+TRUE if organization has autobilling configuration with pull payment methods
+{% enddocs %}
+
+{% docs base_organization__credit_control_tags_list %}
+A list of human readable tag labels.
+{% enddocs %}
+
+{% docs base_organization__first_credit_score_created_at %}
+Creation timestamp of the first credit score for one of the entities of organization.
+{% enddocs %}

@@ -6,3 +6,13 @@ sources:
     tables:
       - name: credit_control_settings
       - name: credit_control_actions
+      - name: cached_overdue_invoices
+      - name: credit_control_tags
+      - name: entity_credit_control_tags
+      - name: credit_control_communications
+      - name: credit_control_organization_documents
+      - name: credit_control_organization_notes
+      - name: payout_package_whitelist_records
+      - name: workbench_processes
+
+

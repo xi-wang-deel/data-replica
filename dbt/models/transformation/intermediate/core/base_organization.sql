@@ -323,8 +323,11 @@ tier_four_release_tag as (
 ),
 
 auto_billing_enabled as (
-    select distinct organization_id
-    from {{ ref('stg_deel_public__auto_billing_configurations') }}
+    select
+        organization_id,
+        max(payment_method_type = 'pull') as is_autopay_enabled
+    from {{ ref('int_auto_billing_configurations') }}
+    group by all
 ),
 
 first_and_last_paid_invoice_per_org as (
@@ -495,6 +498,27 @@ credit_control_settings as (
     group by 1
 ),
 
+credit_contol_tags as (
+    select
+        entities.organization_id,
+        listagg(distinct tags.tag_label, ', ') within group (order by tags.tag_label) as credit_control_tags_list
+    from {{ ref('stg_deel_credit_control__credit_control_tags') }} as tags
+        left join {{ ref('stg_deel_credit_control__entity_credit_control_tags') }} as entities
+            on tags.tag_id = entities.tag_id
+    group by all
+),
+
+credit_scores as ( --cte to check when the org got first credit score from third parties
+    select
+        le.organization_id,
+        min(credit_scores.created_at) as first_credit_score_created_at
+    from {{ ref('stg_deel_public__legal_entity_credit_scores') }} as credit_scores
+        left join {{ ref('stg_deel_public__legal_entities') }} as le
+            on credit_scores.legal_entity_id = le.legal_entity_id
+    where le.organization_id is not null
+    group by all
+),
+
 usp_enablement as (
     select
         organization_id,
@@ -633,6 +657,7 @@ final as (
         salesforce_accounts.deel_it_sdr_email,
         salesforce_accounts.deel_it_solution_consultant,
         salesforce_accounts.deel_it_solution_consultant_email,
+        cct.credit_control_tags_list,
 
         -- Numbers
         lepo.count_entities,
@@ -669,6 +694,7 @@ final as (
         org.is_offboarding_fee_waived,
         org.has_insights_enabled,
         abe.organization_id is not null as is_auto_billing_enabled,
+        coalesce(abe.is_autopay_enabled, false) as is_autopay_enabled,
         case
             when ci.last_saas_revenue_date is null then null
             when
@@ -784,6 +810,7 @@ final as (
         ow.crediting_window_end,
         ow.crediting_window_end_original,
         aopt.netx_terms_created_at,
+        cs.first_credit_score_created_at,
 
         -- Timestamps - Product Activation
         org.deel_it_activated_at,
@@ -897,6 +924,10 @@ final as (
             on org.organization_id = cca.organization_id
         left join credit_control_settings as ccs
             on org.organization_id = ccs.organization_id
+        left join credit_contol_tags as cct
+            on org.organization_id = cct.organization_id
+        left join credit_scores as cs
+            on org.organization_id = cs.organization_id
         left join usp_enablement as usp
             on org.organization_id = usp.organization_id
         left join csm_journey_gainsight as gs

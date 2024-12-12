@@ -1,0 +1,81 @@
+version: 2
+
+models:
+  - name: stg_deel_credit_control__cached_overdue_invoices
+    config:
+      group: payments
+    description: |
+
+      Staging model for the deel_credit_control.stg_deel_credit_control__cached_overdue_invoices source.
+
+    columns:
+      - name: cached_record_id
+        description: |
+          {{ doc("stg_deel_credit_control__cached_overdue_invoices__cached_record_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_credit_control__cached_overdue_invoices__organization_id") }}
+
+      - name: recipient_legal_entity_id
+        description: |
+          {{ doc("stg_deel_credit_control__cached_overdue_invoices__recipient_legal_entity_id") }}
+
+      - name: shield_agreement_datum_id
+        description: |
+          {{ doc("stg_deel_credit_control__cached_overdue_invoices__shield_agreement_datum_id") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_credit_control__cached_overdue_invoices__currency") }}
+
+      - name: invoice_type
+        description: |
+          {{ doc("stg_deel_credit_control__cached_overdue_invoices__invoice_type") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("stg_deel_credit_control__cached_overdue_invoices__contract_type") }}
+
+      - name: product_category
+        description: |
+          {{ doc("stg_deel_credit_control__cached_overdue_invoices__product_category") }}
+
+      - name: invoice_category
+        description: |
+          {{ doc("stg_deel_credit_control__cached_overdue_invoices__invoice_category") }}
+
+      - name: amount_lc
+        description: |
+          {{ doc("stg_deel_credit_control__cached_overdue_invoices__amount_lc") }}
+
+      - name: amount_usd
+        description: |
+          {{ doc("stg_deel_credit_control__cached_overdue_invoices__amount_usd") }}
+
+      - name: days_overdue
+        description: |
+          {{ doc("stg_deel_credit_control__cached_overdue_invoices__days_overdue") }}
+
+      - name: net_x_days
+        description: |
+          {{ doc("stg_deel_credit_control__cached_overdue_invoices__net_x_days") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_credit_control__cached_overdue_invoices__created_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_credit_control__cached_overdue_invoices__updated_at") }}
+
+      - name: issued_at
+        description: |
+          {{ doc("stg_deel_credit_control__cached_overdue_invoices__issued_at") }}
+
+      - name: due_date
+        description: |
+          {{ doc("stg_deel_credit_control__cached_overdue_invoices__due_date") }}

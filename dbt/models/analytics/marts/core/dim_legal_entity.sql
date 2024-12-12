@@ -64,6 +64,8 @@ with final as (
         updated_at,
         deleted_at,
         archived_at,
+        credit_score_created_at,
+        credit_score_updated_at,
         gp_customer_deliverables_enabled_at,
         first_gp_cycle_start_date,
         first_gp_regular_cycle_start_date,

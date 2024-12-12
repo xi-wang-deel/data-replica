@@ -451,6 +451,7 @@ final as (
         -- Credit Control
         base_organization.credit_score_probability,
         base_organization.credit_score,
+        base_organization.credit_control_tags_list,
 
         -- Boolean
         coalesce(org_payable_metric.was_organization_payable_last_month, false) as was_organization_payable_last_month,
@@ -463,6 +464,7 @@ final as (
         base_organization.engage_billing_status,
         base_organization.is_offboarding_fee_waived,
         base_organization.is_auto_billing_enabled,
+        base_organization.is_autopay_enabled,
         base_organization.is_organization_churned_vitally,
         connected_integrations.has_integration,
         connected_integrations.has_active_integration,
@@ -587,7 +589,7 @@ final as (
         base_organization.eor_early_invoice_enabled_at,
         base_organization.created_at as created_date,
         base_organization.netx_terms_created_at,
-
+        base_organization.first_credit_score_created_at,
 
         -- Timestamps - Product Activation
         base_organization.deel_hr_last_enabled_at,

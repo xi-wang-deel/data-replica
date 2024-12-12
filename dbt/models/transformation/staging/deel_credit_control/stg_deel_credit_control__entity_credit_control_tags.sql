@@ -1,0 +1,32 @@
+-- stg_deel_credit_control__entity_credit_control_tags
+
+{{
+  config(
+    materialized = 'view',
+    schema = 'deel_credit_control',
+    tags = ['hourly']
+  )
+}}
+
+with final as (
+    select
+        -- IDs
+        id as tag_record_id,
+        tag_id,
+        tagger_id as tagger_profile_id,
+        organization_id,
+        -- Strings
+        -- Numerics
+        -- Booleans
+        -- Dates
+        -- Timestamps
+        created_at,
+        updated_at
+        -- Semi-structured data
+    from
+        {{ source('deel_credit_control', 'entity_credit_control_tags') }}
+    where _fivetran_deleted = false
+)
+
+select *
+from final

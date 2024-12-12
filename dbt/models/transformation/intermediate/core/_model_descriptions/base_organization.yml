@@ -750,4 +750,18 @@ models:
       - name: mobility_sdr_account_owner_id
         description: |
           {{ doc("stg_salesforce_deel_accounts__mobility_sdr_account_owner_id") }}
+
+      - name: is_autopay_enabled
+        description: |
+          {{ doc("base_organization__is_autopay_enabled") }}     
+
+      - name: credit_control_tags_list
+        description: |
+          {{ doc("base_organization__credit_control_tags_list") }}    
+
+      - name: first_credit_score_created_at
+        description: |
+          {{ doc("base_organization__first_credit_score_created_at") }}            
+          
+        
           

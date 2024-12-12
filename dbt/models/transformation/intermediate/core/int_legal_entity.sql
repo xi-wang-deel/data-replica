@@ -25,7 +25,9 @@ credit_score as (
         credit_score,
         credit_limit_currency,
         credit_limit,
-        insurance_amount
+        insurance_amount,
+        created_at,
+        updated_at
     from {{ ref('stg_deel_public__legal_entity_credit_scores') }}
 ),
 
@@ -176,6 +178,8 @@ final as (
         le.deleted_at,
         le.archived_at,
         gp_doc.created_at as gp_customer_deliverables_enabled_at,
+        cs.created_at as credit_score_created_at,
+        cs.updated_at as credit_score_updated_at,
 
         /*
             Payroll data at entity level
