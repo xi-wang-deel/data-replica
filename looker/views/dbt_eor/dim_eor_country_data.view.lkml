@@ -247,4 +247,36 @@ view: dim_eor_country_data {
     sql: ${TABLE}."ODP_PAYMENT_SETTLEMENT_SLA" ;;
     description: "On-demand payroll SLAs for settling payment in specific country in days"
   }
+
+  dimension: life_insurance_fee_usd {
+    group_label: "Benefit details"
+    type: number
+    value_format_name: usd
+    sql: ${TABLE}.life_insurance_fee_usd ;;
+    description: "Life insurance benefit fee in USD"
+  }
+
+  dimension: healthcare_fee_usd {
+    group_label: "Benefit details"
+    type: number
+    value_format_name: usd
+    sql: ${TABLE}.healthcare_fee_usd ;;
+    description: "Healthcare benefit fee in USD"
+  }
+
+  dimension: pension_fee_usd {
+    group_label: "Benefit details"
+    type: number
+    value_format_name: usd
+    sql: ${TABLE}.pension_fee_usd ;;
+    description: "Pension benefit fee in USD"
+  }
+
+  dimension: meal_voucher_fee_usd {
+    group_label: "Benefit details"
+    type: number
+    value_format_name: usd
+    sql: ${TABLE}.meal_voucher_fee_usd ;;
+    description: "Meal voucher benefit fee in USD"
+  }
 }
