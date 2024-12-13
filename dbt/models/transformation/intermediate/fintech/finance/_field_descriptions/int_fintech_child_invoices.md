@@ -301,3 +301,11 @@ Invoice amount (LC) when invoice.contract_id = -217
 {% docs int_fintech_child_invoices__outstanding_balance_usd %}
 Invoice amount (USD) when invoice.contract_id = -217
 {% enddocs %}
+
+{% docs int_fintech_child_invoices__prepaid_funding_statement_lc %}
+Invoice amount (LC) when invoice.contract_id = -251
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__prepaid_funding_statement_usd %}
+Invoice amount (USD) when invoice.contract_id = -251
+{% enddocs %}

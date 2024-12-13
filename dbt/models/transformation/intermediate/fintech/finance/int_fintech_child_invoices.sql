@@ -321,10 +321,14 @@ child_invoices as ( /* select child invoices */
             else 0
         end as refunded_revenue_usd,
         i.contract_id = -217 as is_outstanding_balance,
+        i.contract_id = -251 as is_prepaid_funding_statement,
+
         sd.invoice_id is not null as is_shield_invoice,
 
         iff(is_outstanding_balance, i.amount, 0) as outstanding_balance_lc,
         iff(is_outstanding_balance, i.amount_usd, 0) as outstanding_balance_usd,
+        iff(is_prepaid_funding_statement, i.amount, 0) as prepaid_funding_statement_lc,
+        iff(is_prepaid_funding_statement, i.amount_usd, 0) as prepaid_funding_statement_usd,
 
         bc.contract_aggregation,
         bc.eor_contracts_exclusivity_end,
@@ -484,6 +488,8 @@ final as (
         coalesce(i.refunded_revenue_usd, 0) as refunded_revenue_usd,
         coalesce(i.outstanding_balance_lc, 0) as outstanding_balance_lc,
         coalesce(i.outstanding_balance_usd, 0) as outstanding_balance_usd,
+        coalesce(i.prepaid_funding_statement_lc, 0) as prepaid_funding_statement_lc,
+        coalesce(i.prepaid_funding_statement_usd, 0) as prepaid_funding_statement_usd,
         coalesce(i.deel_shield_fee_lc, 0) + coalesce(r.deel_shield_fee_lc, 0) as deel_shield_fee_lc,
         coalesce(i.deel_shield_fee_usd, 0) + coalesce(r.deel_shield_fee_usd, 0) as deel_shield_fee_usd,
         coalesce(i.deel_shield_extra_fee_lc, 0) as deel_shield_extra_fee_lc,
@@ -552,6 +558,7 @@ final as (
             + coalesce(i.prepaid_funding_amount_lc, 0)
             - coalesce(refunded_revenue_lc, 0) /* is negative */
             + coalesce(outstanding_balance_lc, 0)
+            + coalesce(prepaid_funding_statement_lc, 0)
             + coalesce(eor_partner_fee_lc, 0)
             + coalesce(i.eor_exclusivity_fee_lc, 0)
             -- revenue
@@ -593,6 +600,7 @@ final as (
             + coalesce(i.prepaid_funding_amount_usd, 0)
             - coalesce(refunded_revenue_usd, 0) /* is negative */
             + coalesce(outstanding_balance_usd, 0)
+            + coalesce(prepaid_funding_statement_usd, 0)
             + coalesce(eor_partner_fee_usd, 0)
             + coalesce(i.eor_exclusivity_fee_usd, 0)
             -- revenue

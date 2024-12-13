@@ -58,6 +58,8 @@ with final as (
         refunded_revenue_usd,
         outstanding_balance_lc,
         outstanding_balance_usd,
+        prepaid_funding_statement_lc,
+        prepaid_funding_statement_usd,
         deel_shield_fee_lc,
         deel_shield_fee_usd,
         deel_shield_extra_fee_lc,
