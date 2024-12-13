@@ -56,14 +56,22 @@ final as (
             c.data['additionalInfo']['socicalSecurityIdNumber']::varchar,
             c.data['additionalInfo']['socialInsurance']::varchar,
             c.data['additionalInfo']['insuranceNumber']::varchar,
-            c.data['additionalInfo']['cprSocialSecurityNumber']::varchar,
+            iff(
+                empc.employment_country = 'DK',
+                replace(c.data['additionalInfo']['cprSocialSecurityNumber']::varchar, '-', ''),
+                c.data['additionalInfo']['cprSocialSecurityNumber']::varchar
+            ),
             c.data['additionalInfo']['nationalInsuranceNumber']::varchar,
             c.data['additionalInfo']['inszNumber']::varchar
         ) as social_security,
         social_security as social_insurance, -- to be deleted in the future, logic moved to social_security
         social_security as national_insurance_number, -- to be deleted in the future, logic moved to social_security
         social_security as insurance_number, -- to be deleted in the future, logic moved to social_security
-        social_security as cpr_social_security_number, -- to be deleted in the future, logic moved to social_security
+        iff(
+            empc.employment_country = 'DK', -- to be deleted in the future, logic moved to social_security
+            replace(c.data['additionalInfo']['cprSocialSecurityNumber']::varchar, '-', ''),
+            c.data['additionalInfo']['cprSocialSecurityNumber']::varchar
+        ) as cpr_social_security_number,
         c.data['additionalInfo']['taxId']::varchar as tax_id,
         c.data['additionalInfo']['occupation']::varchar as occupation,
         c.data['additionalInfo']['deductions']::varchar as deductions,
@@ -120,6 +128,8 @@ final as (
 
     from
         {{ ref('stg_deel_public__contract') }} as c
+        left join {{ ref('stg_deel_public__eor_contracts') }} as empc
+            on c.contract_id = empc.employee_contract_id
         left join spain_medical_check as smc
             on c.contract_id = smc.contract_id
     where
