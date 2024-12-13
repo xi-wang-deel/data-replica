@@ -274,7 +274,7 @@ def generate_dev_environment(prefix: str, db: str, manual_config: bool = False):
             + developer_grants
             + schema_developer_grants.format(
                 database=dev_env_name,
-                schema="DBT_SALES_COMMISIONS",
+                schema="DBT_SALES_COMMISSIONS",
                 role="PEOPLE_ANALYTICS_SALES_DEVELOPER",
             )
             + reporter_grants.format(role="PEOPLE_ANALYTICS_READER")
