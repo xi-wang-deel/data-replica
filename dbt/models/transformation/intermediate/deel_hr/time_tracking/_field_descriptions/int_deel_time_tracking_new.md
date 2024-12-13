@@ -1,4 +1,4 @@
-# -- int_deel_time_tracking
+# int_deel_time_tracking_new
 
 {% docs int_deel_time_tracking__contract_oid %}
 Contract_oid
@@ -138,4 +138,28 @@ Number of weekdays in a given cycle
 
 {% docs int_deel_time_tracking__deel_time_tracking_id %}
 unique key
+{% enddocs %}
+
+{% docs int_deel_time_tracking__hourly_report_id %}
+Hourly report of the shift
+{% enddocs %}
+
+{% docs int_deel_time_tracking__approval_request_id %}
+Approval request of the shift
+{% enddocs %}
+
+{% docs int_deel_time_tracking__shift_submit_type %}
+Source of the shift load (csv, clock, regular submission)
+{% enddocs %}
+
+{% docs int_deel_time_tracking__shift_calculated_payment %}
+Payment due to the shift hours
+{% enddocs %}
+
+{% docs int_deel_time_tracking__shift_is_half_day %}
+True if the shift is half day
+{% enddocs %}
+
+{% docs int_deel_time_tracking__shift_date_utc_start_at %}
+00:00 timestamp of the shift date, converted to UTC 
 {% enddocs %}

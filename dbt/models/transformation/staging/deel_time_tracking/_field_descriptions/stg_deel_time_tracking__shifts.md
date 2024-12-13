@@ -59,3 +59,27 @@ Shift creation date
 {% docs stg_deel_time_tracking__shifts__shift_last_updated_at %}
 Shift last update date
 {% enddocs %}
+
+{% docs stg_deel_time_tracking__shifts__hourly_report_id %}
+FK for hourly report
+{% enddocs %}
+
+{% docs stg_deel_time_tracking__shifts__approval_request_id %}
+FK for approval requests
+{% enddocs %}
+
+{% docs stg_deel_time_tracking__shifts__submit_type %}
+Source of the shift load (csv, clock, regular submission)
+{% enddocs %}
+
+{% docs stg_deel_time_tracking__shifts__calculated_payment %}
+Payment due to the shift hours
+{% enddocs %}
+
+{% docs stg_deel_time_tracking__shifts__is_half_day %}
+True if the shift is half day
+{% enddocs %}
+
+{% docs stg_deel_time_tracking__shifts__shift_date_utc_start_at %}
+00:00 timestamp of the shift date, converted to UTC 
+{% enddocs %}

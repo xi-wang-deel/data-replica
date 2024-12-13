@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: int_deel_time_tracking
+    config:
+      group: deelhr_engage_onboarding
     description: |
       Data Owner: Luiza Milene, EOR
       Slack Channel ID: C05C6K760TA
@@ -155,3 +157,27 @@ models:
       - name: weekdays_in_cycle
         description: |
           {{ doc("int_deel_time_tracking__weekdays_in_cycle") }}
+
+      - name: hourly_report_id
+        description: |
+          {{ doc("int_deel_time_tracking__hourly_report_id") }}
+
+      - name: approval_request_id
+        description: |
+          {{ doc("int_deel_time_tracking__approval_request_id") }}
+
+      - name: shift_submit_type
+        description: |
+          {{ doc("int_deel_time_tracking__shift_submit_type") }}
+
+      - name: shift_calculated_payment
+        description: |
+          {{ doc("int_deel_time_tracking__shift_calculated_payment") }}
+
+      - name: shift_is_half_day
+        description: |
+          {{ doc("int_deel_time_tracking__shift_is_half_day") }}
+
+      - name: shift_date_utc_start_at
+        description: |
+          {{ doc("int_deel_time_tracking__shift_date_utc_start_at") }}

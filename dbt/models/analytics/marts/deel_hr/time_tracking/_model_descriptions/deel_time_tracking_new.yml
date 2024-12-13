@@ -2,11 +2,10 @@ version: 2
 
 models:
   - name: deel_time_tracking_new
+    config:
+      group: deelhr_engage_onboarding
     description: |
-      Data Owner: Luiza Milene, EOR
-      Slack Channel ID: C05C6K760TA
-
-      Description: Mart table with individual shifts and associated information about client, worker and payment cycles
+      Mart table with time tracking data at contract, shift and schedule level.
 
     columns:
       - name: deel_time_tracking_id
@@ -150,3 +149,27 @@ models:
       - name: submission_cut_off_date
         description: |
           {{ doc("int_deel_time_tracking__submission_cut_off_date") }}
+
+      - name: hourly_report_id
+        description: |
+          {{ doc("int_deel_time_tracking__hourly_report_id") }}
+
+      - name: approval_request_id
+        description: |
+          {{ doc("int_deel_time_tracking__approval_request_id") }}
+
+      - name: shift_submit_type
+        description: |
+          {{ doc("int_deel_time_tracking__shift_submit_type") }}
+
+      - name: shift_calculated_payment
+        description: |
+          {{ doc("int_deel_time_tracking__shift_calculated_payment") }}
+
+      - name: shift_is_half_day
+        description: |
+          {{ doc("int_deel_time_tracking__shift_is_half_day") }}
+
+      - name: shift_date_utc_start_at
+        description: |
+          {{ doc("int_deel_time_tracking__shift_date_utc_start_at") }}
