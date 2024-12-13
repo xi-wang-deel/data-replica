@@ -1,16 +1,22 @@
 from datetime import datetime, timedelta
-import os
-from airflow.decorators import dag
-from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
+from airflow.decorators import dag, task, task_group
+from applications.typeform.read_typeform_api.utils import configs
 from dag_owners.owners import get_owner
-from deel_custom_packages.utils.os_utils import get_current_folder_name
-from deel_custom_packages.operators.typeform import TypeformOpperator
-from deel_custom_packages.operators.bash import CustomBashOperator
-from deel_custom_packages.utils.slack_utils import slack
-from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
+from deel_custom_packages.operators.typeform import TypeformOperator
 from deel_custom_packages.utils.airflow_utils import is_prod
+from deel_custom_packages.utils.os_utils import get_current_folder_name
+from deel_custom_packages.utils.snowflake_utils import (
+    create_table,
+    drop_table,
+    load_delta_table,
+    insert_delta_data,
+)
+from deel_custom_packages.utils.slack_utils import slack
+import logging
+import os
 
 
+log = logging.getLogger("airflow.task")
 default_args = {
     "owner": get_owner("data_platform"),
     "depends_on_past": False,
@@ -20,8 +26,8 @@ default_args = {
     "retry_delay": timedelta(minutes=1),
     "doc_md": "README.md",
     "params": {
-        "date_from": "2022-01-01T12:48:26Z",
-        "force_resync": False,
+        "date_from": None,
+        "date_to": None,
         "endpoints": [
             "mgUwvsKu",
             "dMKUxHlw",
@@ -40,6 +46,9 @@ default_args = {
 }
 
 raw_db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
+schema = "api"
+warehouse = os.getenv("SNOWFLAKE_LOADING_WAREHOUSE", "LOADING")
+role = "LOADER" if is_prod() else "PLATFORM_DEVELOPER"
 
 
 @dag(
@@ -53,41 +62,100 @@ raw_db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
     catchup=False,
 )
 def main():
-    dbt_build = CustomBashOperator(
-        task_id="dbt_build",
-        bash_command=f"dbt --use-experimental-parser build -s tag:typeform {DBT_CONFIG}",
-        on_failure_callback=slack.send_dbt_failure_alert,
-    )
 
-    api_task = TypeformOpperator(
-        task_id="fetch_endpoints",
-        dataset="TYPEFORM_API_DATA",
-        date_from="{{ params.date_from }}",
-        force_resync="{{ params.force_resync }}",
-        endpoints="{{ params.endpoints }}",
-    )
+    @task
+    def start_task():
+        """
+        Dummy task to mark the beginning of the dag
+        """
+        log.info("starting task")
 
-    stage_task = SnowflakeOperator(
-        task_id="stage_data",
-        snowflake_conn_id="snowflake_load_conn",
-        sql="{{ task_instance.xcom_pull(task_ids='fetch_endpoints') }}",
-    )
+    @task_group
+    def extract_load(
+        table_name: str,
+        unique_keys: list,
+        main_table_cols: dict,
+        delta_table_cols: dict,
+    ):
 
-    get_form_questions = TypeformOpperator(
-        task_id="get_form_questions",
-        dataset="TYPEFORM_QUESTIONS",
-        endpoints="{{ params.endpoints }}",
-    )
+        @task
+        def get_data(table_name, **kwargs):
+            current_ds = kwargs["ds"]
+            previous_ds = (datetime.strptime(current_ds, "%Y-%m-%d").date() - timedelta(days=1)).strftime("%Y-%m-%d")
+            op = TypeformOperator(
+                task_id="get_data",
+                dataset=table_name,
+                start_date=kwargs["params"]["date_from"] or previous_ds,
+                end_date=kwargs["params"]["date_to"] or current_ds,
+                endpoints=kwargs["params"]["endpoints"],
+            )
 
-    stage_form_questions = SnowflakeOperator(
-        task_id="stage_form_questions",
-        snowflake_conn_id="snowflake_load_conn",
-        sql="{{ task_instance.xcom_pull(task_ids='get_form_questions') }}",
-    )
+            return op.execute(kwargs)
 
-    api_task >> stage_task >> dbt_build
+        @task
+        def create_main_table():
+            create_table(
+                db=raw_db,
+                schema=schema,
+                table_name=table_name,
+                cols_dict=main_table_cols,
+                role=role,
+                warehouse=warehouse,
+            )
 
-    get_form_questions >> stage_form_questions
+        @task
+        def create_delta_table():
+            create_table(
+                db=raw_db,
+                schema=schema,
+                table_name=f"{table_name}_delta",
+                cols_dict=delta_table_cols,
+                drop_first=True,
+                role=role,
+                warehouse=warehouse,
+            )
+
+        @task
+        def load_delta(ti):
+            load_delta_table(
+                task_id=f"load_{table_name}.get_data", ti=ti, key="sql_copy", role=role, warehouse=warehouse)
+
+        @task
+        def merge_data():
+            insert_delta_data(
+                db=raw_db,
+                table_name=table_name,
+                unique_key=unique_keys,
+                role=role,
+                warehouse=warehouse,
+            )
+
+        @task
+        def drop_delta():
+            drop_table(db=raw_db, schema=schema, table_name=f"{table_name}_delta", role=role, warehouse=warehouse)
+
+        (
+            get_data(table_name)
+            >> [create_main_table(), create_delta_table()]
+            >> load_delta()
+            >> merge_data()
+            >> drop_delta()
+        )
+
+    @task
+    def end_task():
+        """
+        Dummy task to mark the end of the dag
+        """
+        log.info("ending task")
+
+    task_groups = []
+    for config in configs():
+        table_name = config["table_name"]
+        group = extract_load.override(group_id=f"load_{table_name}")(**config)
+        task_groups.append(group)
+
+    start_task() >> task_groups >> end_task()
 
 
 main()

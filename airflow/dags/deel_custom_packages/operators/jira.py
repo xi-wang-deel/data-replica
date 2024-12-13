@@ -103,6 +103,7 @@ class JiraApiOperator(BaseOperator, SkipMixin):
                 log_api_metadata(
                     dag_id=context['dag'].dag_id,
                     task_id=context['task_instance'].task_id,
+                    request_method="GET",
                     operator=self.__class__.__name__,
                     url=url,
                     rows_retrieved=len(response.json()["records"]) if response.status_code == 200 else 0,
@@ -133,6 +134,7 @@ class JiraApiOperator(BaseOperator, SkipMixin):
             log_api_metadata(
                 dag_id=context['dag'].dag_id,
                 task_id=context['task_instance'].task_id,
+                request_method="GET",
                 operator=self.__class__.__name__,
                 url=url,
                 rows_retrieved=len(response.json()),
@@ -216,6 +218,7 @@ class JiraApiOperator(BaseOperator, SkipMixin):
             log_api_metadata(
                 dag_id=context['dag'].dag_id,
                 task_id=context['task_instance'].task_id,
+                request_method="GET",
                 operator=self.__class__.__name__,
                 url=url,
                 rows_retrieved=len(response.json()["data"]),

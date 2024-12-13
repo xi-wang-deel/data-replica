@@ -1,0 +1,151 @@
+from airflow.hooks.base import BaseHook
+from datetime import datetime
+from deel_custom_packages.utils.api_utils import log_api_metadata, resolve_nested_key
+from requests.auth import AuthBase
+from requests.exceptions import RequestException
+import requests
+import time
+import logging
+
+log = logging.getLogger("airflow.task")
+
+
+class BaseApiHook(BaseHook):
+    """
+        This class should be inherited by all API hooks. It provides the following functionalities:
+        - Handles all API requests, including retries, backoff, and error handling.
+        - Logs metadata for API requests in Snowflake.
+
+        Attributes:
+            host (str): The base URL for the API.
+            auth (AuthBase | tuple | None): Authentication credentials for the API.
+            headers (dict | None): Headers to include in the API requests.
+            max_retries (int): Maximum number of retries for failed requests.
+            backoff_factor (int): Factor by which the backoff time increases after each retry.
+            session (requests.Session): Session object to manage and persist settings across requests.
+            kwargs (dict): Additional keyword arguments.
+
+        Methods:
+            _request_with_retries(method, url, data_keypath=None, output_type="json", **kwargs):
+                Makes an API request with retries and backoff.
+            request_handler(http_method, endpoint, data_keypath=None, output_type="json", **kwargs):
+                Handles the API request by constructing the URL and calling the request method.
+            get(endpoint, data_keypath, output_type="json", **kwargs):
+                Makes a GET request to the specified endpoint.
+            post(endpoint, data_keypath, output_type="json", **kwargs):
+                Makes a POST request to the specified endpoint.
+            put(endpoint, data_keypath, output_type="json", **kwargs):
+                Makes a PUT request to the specified endpoint.
+            delete(endpoint, data_keypath, output_type="json", **kwargs):
+                Makes a DELETE request to the specified endpoint.
+    """
+    def __init__(
+        self,
+        host: str,
+        auth: AuthBase | tuple | None = None,
+        headers: dict | None = None,
+        max_retries: int = 3,
+        backoff_factor: int = 2,
+        **kwargs
+    ):
+        self.host = host
+        self.auth = auth
+        self.headers = headers
+        self.max_retries = max_retries
+        self.backoff_factor = backoff_factor
+        self.session = requests.Session()
+        self.kwargs = kwargs
+
+    def _request_with_retries(
+        self, method: str, url: str, data_keypath: str = None, output_type: str = "json", **kwargs
+    ):
+        retries = 0
+        backoff = 1
+        while retries < self.max_retries:
+            try:
+                request_started_at = datetime.now()
+                response = self.session.request(method, url, auth=self.auth, headers=self.headers, **kwargs)
+                request_ended_at = datetime.now()
+                json_response = response.json()
+
+                log_api_metadata(
+                    dag_id=self.kwargs['dag'].dag_id,
+                    task_id=self.kwargs['task_instance'].task_id,
+                    request_method=method,
+                    operator=self.__class__.__name__,
+                    url=url,
+                    rows_retrieved=len(
+                        resolve_nested_key(json_response, data_keypath)
+                        ) if response.status_code == 200 else 0,
+                    request_started_at=request_started_at,
+                    request_ended_at=request_ended_at,
+                    status_code=response.status_code,
+                    error_message=response.text if response.status_code != 200 else None,
+                    parameters=kwargs.get("params"),
+                )
+
+                response.raise_for_status()
+                if output_type == "json":
+                    return response.json()
+                else:
+                    return response.text
+            except RequestException as e:
+                retries += 1
+                if retries == self.max_retries:
+                    log.error(f"Request failed after {self.max_retries} attempts: {e}")
+                    raise
+                else:
+                    log.warning(
+                        f"Attempt {retries} failed: {e}. Retrying in {backoff} seconds..."
+                    )
+                    time.sleep(backoff)
+                    backoff *= self.backoff_factor
+
+    def request_handler(
+        self, http_method: str, endpoint: str, data_keypath: str = None, output_type: str = "json", **kwargs
+    ):
+        http_method = http_method.lower()
+        url = f"{self.host.strip('/')}/{endpoint.strip('/')}"
+        if http_method not in ["get", "post", "put", "delete", "patch"]:
+            raise AttributeError(f"Unsupported HTTP method '{http_method}'")
+
+        log.info(f"Making {http_method.upper()} request to {url} with params {kwargs.get('params')}")
+        return self._request_with_retries(
+            method=http_method, url=url, data_keypath=data_keypath, output_type=output_type, **kwargs
+        )
+
+    def get(self, endpoint, data_keypath, output_type="json", **kwargs):
+        return self.request_handler(
+            "get",
+            endpoint=endpoint,
+            data_keypath=data_keypath,
+            output_type=output_type,
+            **kwargs
+        )
+
+    def post(self, endpoint, data_keypath, output_type="json", **kwargs):
+        return self.request_handler(
+            "post",
+            endpoint=endpoint,
+            data_keypath=data_keypath,
+            output_type=output_type,
+            **kwargs
+        )
+
+    def put(self, endpoint, data_keypath, output_type="json", **kwargs):
+        return self.request_handler(
+            "put",
+            endpoint=endpoint,
+            data_keypath=data_keypath,
+            output_type=output_type,
+            **kwargs
+        )
+
+    def delete(self, endpoint, data_keypath, output_type="json", **kwargs):
+        return self.request_handler(
+            "delete",
+            endpoint=endpoint,
+            data_keypath=data_keypath,
+            output_type=output_type,
+            **kwargs
+        )
