@@ -47,10 +47,6 @@ These contributions are in addition to the employee's regular salary.
 Employer total cost is the total expense incurred by the employer for an employee, including the gross salary, employer contributions, and any other additional costs such as bonuses or allowances.
 {% enddocs %}
 
-{% docs fact_contracts_payroll_calculations__employer_other_liabilities %}
-Include the employer's liabilities except employee's salary. It includes employer contributions and any other additional costs such as bonuses or allowances.
-{% enddocs %}
-
 {% docs fact_contracts_payroll_calculations__eor_ops_severance_payout %}
 This field represents any severance payments calculated by the EOR operations team that are due to an employee upon termination or resignation. 
 It includes any legally mandated or contractually agreed severance amounts.

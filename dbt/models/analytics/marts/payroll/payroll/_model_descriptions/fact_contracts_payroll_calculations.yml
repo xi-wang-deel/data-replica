@@ -60,10 +60,6 @@ models:
         description: |
           {{ doc("fact_contracts_payroll_calculations__employer_cost") }}
 
-      - name: employer_other_liabilities
-        description: |
-          {{ doc("fact_contracts_payroll_calculations__employer_other_liabilities") }}
-
       - name: eor_ops_severance_payout
         description: |
           {{ doc("fact_contracts_payroll_calculations__eor_ops_severance_payout") }}

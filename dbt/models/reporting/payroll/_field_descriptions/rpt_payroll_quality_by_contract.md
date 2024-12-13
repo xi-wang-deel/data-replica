@@ -161,10 +161,6 @@ Boolean field indicates whether the client sent messages about this contract
 Boolean flag to identify if the payroll setting has embedded payroll enabled. Embedded payroll is an internal term for US Payroll. More information: https://wiki.deel.network/en/internal/pkb/Embedded-payroll/us-embedded-payroll
 {% enddocs %}
 
-{% docs rpt_payroll_quality_by_contract__has_g2n_blocking_errors %}
-TRUE if the g2n report has at least one blocking error
-{% enddocs %}
-
 {% docs rpt_payroll_quality_by_contract__has_g2n_generated_after_payroll_published %}
 Boolean flag indicates if the contract has g2n generated after payroll published
 {% enddocs %}

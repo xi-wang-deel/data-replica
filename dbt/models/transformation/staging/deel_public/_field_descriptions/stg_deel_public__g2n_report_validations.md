@@ -39,3 +39,7 @@ Creation date of the g2n validation record
 {% docs stg_deel_public__g2n_report_validations__updated_at %}
 Last time when the g2n validation record was updated
 {% enddocs %}
+
+{% docs stg_deel_public__g2n_report_validations__is_contract_in_client_payroll_report %}
+TRUE value means the contract is present in the client's payroll report
+{% enddocs %}

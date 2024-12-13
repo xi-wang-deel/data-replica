@@ -35,7 +35,6 @@ with final as (
         net_pay,
         employer_cost,
         employer_contribution,
-        employer_other_liabilities,
         funding_amount,
         eor_ops_severance_payout,
         total_severance_pay,

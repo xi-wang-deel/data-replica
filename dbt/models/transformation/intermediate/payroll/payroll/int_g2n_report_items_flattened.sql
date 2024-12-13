@@ -46,9 +46,7 @@
 -- total hours = hours paid | need to me renamed
 /* add below the string fields to be extracted from json field 'data' */
 {%- set data_string_fields =
-    [
-        'Contract id', 'Employee Name'
-    ]
+    ['Employee Name']
 -%}
 
 /* The following CTEs are following the DRY principle.
@@ -75,15 +73,12 @@
 {% set string_column_names = [] %}
 {% for field in data_string_fields %}
     {% set new_field = field.lower().replace(' ', '_').replace('-', '_') %}
-    {% if new_field == 'contract_id' %}
-        {% set new_field = 'contract_oid' %}
-    {% endif %}
     {% do string_column_names.append(new_field) %}
 {% endfor %}
 
 /* Pulling data from staging model */
 with g2n_items_source as (
-    select * from {{ ref('stg_deel_public__g2n_report_items') }} as g2n --noqa
+    select * from {{ ref('int_g2n_report_item_enriched') }} as g2n --noqa
     {% if is_incremental() %}
         where g2n.fivetran_synced_at::date >= (select max(this.fivetran_synced_at::date) from {{ this }} as this) --noqa
     {% endif %}
@@ -178,6 +173,7 @@ End of CTEs to clean and standardize string fields from json 'data' field
 all_transformed_fields as (
     select
         g2ni.g2n_report_item_id,
+        g2ni.contract_oid,
 
         -- string transformed fields
         {% for field in string_column_names %}
@@ -261,7 +257,6 @@ final as (
         coalesce(ctf.net_pay, 0) as net_pay,
         coalesce(ctf.employer_cost, 0) as employer_cost,
         coalesce(ctf.employer_contribution, 0) as employer_contribution,
-        coalesce(ctf.employer_cost, 0) - coalesce(ctf.net_pay, 0) as employer_other_liabilities,
         coalesce(ctf.funding_amount, 0) as funding_amount,
         coalesce(ctf.eor_ops_severance_payout, 0) as eor_ops_severance_payout,
         coalesce(ctf.total_severance_pay, 0) as total_severance_pay,

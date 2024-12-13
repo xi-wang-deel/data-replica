@@ -16,6 +16,28 @@ g2n_items as (
     select * from {{ ref('int_g2n_items_grouped_by_contracts') }}
 ),
 
+/* Need to join g2n report to get payroll_cycle_id that to use in downstream join.
+    The join should use payroll event ID instead of G2N report ID because
+     some contracts in a cycle don't have a G2N report ID
+*/
+g2n_validations as (
+    select
+        g2nv.g2n_report_id,
+        g2nv.contract_oid,
+        g2nv.category as g2n_validation_category,
+        g2nv.is_contract_in_client_payroll_report,
+        g2n.payroll_event_external_id
+    from {{ ref('stg_deel_public__g2n_report_validations') }} as g2nv
+        inner join {{ ref('int_g2n_reports') }} as g2n
+            on g2nv.g2n_report_id = g2n.g2n_report_id
+),
+
+/* to check downstream if the cycle has at least one payroll_package created */
+payroll_packages as (
+    select distinct payroll_event_external_id
+    from {{ ref('int_payroll_package_enriched') }}
+),
+
 /* get distinct cycle and contracts to identify cases in G2N report but missing
     in employment.employment_payroll_events source  */
 cycle_contracts_employment_payroll_events as (
@@ -78,6 +100,14 @@ payout_requests as (
     from {{ ref('int_payout_requests_enriched') }}
     qualify row_number() over (partition by payroll_event_id, contract_oid order by first_request_created_at desc) = 1
 ),
+/* some cycles, all before Jun/2024 and most part for EOR payroll,
+     can have two or more g2n report ID with the cycle official G2N report being the one last updated.
+   example: cycle id = clwk6wn0h11yex201ra4hhxsz in May/2024
+ */
+last_g2n_report_per_cycle as (
+    select * from {{ ref('int_g2n_reports') }} where g2n_deleted_at is null
+    qualify row_number() over (partition by payroll_event_external_id order by g2n_updated_at desc) = 1
+),
 
 final as (
     select
@@ -115,12 +145,14 @@ final as (
         payrolls.payroll_event_type,
         payrolls.experience_type,
         payrolls.cycle_action_state,
+        payrolls.payroll_last_step_state,
         payrolls.payroll_payment_method,
         /* client fields */
         org.name as organization_name,
         payrolls.payroll_legal_entity_name,
         payrolls.payroll_legal_entity_country_code,
         /* G2N fields */
+        g2nv.g2n_validation_category,
         /* payout request fields */
         pr.payout_request_status,
         pr.payout_request_payment_timeliness,
@@ -149,15 +181,20 @@ final as (
         /* payroll cycle fields */
         payrolls.is_soft_gp_enabled,
         payrolls.has_embedded_payroll_enabled,
-        g2n.has_blocking_errors as has_g2n_blocking_errors,
+        pp.payroll_event_external_id is null as is_cycle_missing_payroll_package,
+        payrolls.payroll_last_step_state is null and payrolls.experience_type != 'EOR' as is_cycle_missing_payroll_step,
+        case
+            when payrolls.experience_type in ('PEO', 'GP')
+                then coalesce(g2nv.is_contract_in_client_payroll_report, true)
+            else false
+        end as is_contract_in_client_payroll_report,
         /* client fields */
         /* G2N fields */
+        g2nr.g2n_report_id is null as is_cycle_missing_g2n_report,
+        g2nr.g2n_report_id is not null and g2nr.has_blocking_errors as has_cycle_g2n_blocking_errors,
         /* payout request fields */
-        pr.last_request_created_at,
-        pr.last_request_approved_at,
-        pr.last_request_payment_done_at,
         /* payslips fields */
-        payslips.is_payslip_published_on_time,
+        coalesce(payslips.is_payslip_published_on_time, false) as is_payslip_published_on_time,
 
         -- DATES
         /* employee / employment fields */
@@ -179,6 +216,9 @@ final as (
         /* client fields */
         /* G2N fields */
         /* payout request fields */
+        pr.last_request_created_at,
+        pr.last_request_approved_at,
+        pr.last_request_payment_done_at,
         /* payslips fields */
         payslips.last_payslip_created_at,
         payslips.last_payslip_published_at
@@ -194,12 +234,12 @@ final as (
             on
                 acc.contract_oid = epe.contract_oid
                 and acc.payroll_event_id = epe.payroll_event_id
+        left join last_g2n_report_per_cycle as g2nr
+            on acc.payroll_event_id = g2nr.payroll_event_external_id
         left join g2n_items
             on
                 acc.contract_oid = g2n_items.contract_oid
                 and acc.payroll_event_id = g2n_items.payroll_event_external_id
-        left join {{ ref('int_g2n_reports') }} as g2n
-            on g2n_items.g2n_report_id = g2n.g2n_report_id
         left join {{ ref('int_deel_employees') }} as deel_contracts
             on contracts.worker_profile_id = deel_contracts.hris_profile_id
         left join payout_requests as pr
@@ -210,9 +250,13 @@ final as (
             on
                 acc.payroll_event_id = payslips.payroll_event_external_id
                 and acc.contract_oid = payslips.contract_oid
-    where
-        pr.payout_request_deleted_at is null
-        and deel_contracts.engage_org_profile_id is null --PK is null to remove deel employees
+        left join g2n_validations as g2nv
+            on
+                acc.payroll_event_id = g2nv.payroll_event_external_id
+                and acc.contract_oid = g2nv.contract_oid
+        left join payroll_packages as pp
+            on acc.payroll_event_id = pp.payroll_event_external_id
+    where deel_contracts.engage_org_profile_id is null --PK is null to remove deel employees
 )
 
 select *

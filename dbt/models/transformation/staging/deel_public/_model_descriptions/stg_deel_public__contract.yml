@@ -170,6 +170,10 @@ models:
         description: |
           {{ doc("stg_deel_public__contract__name") }}
 
+      - name: last_name
+        description: |
+          {{ doc("stg_deel_public__contract__last_name") }}          
+
       - name: national_register_number
         description: |
           {{ doc("stg_deel_public__contract__national_register_number") }}

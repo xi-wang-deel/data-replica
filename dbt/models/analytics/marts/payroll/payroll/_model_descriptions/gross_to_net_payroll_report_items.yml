@@ -44,10 +44,6 @@ models:
         description: |
           {{ doc("gross_to_net_payroll_report_items__employer_cost") }}
 
-      - name: employer_other_liabilities
-        description: |
-          {{ doc("gross_to_net_payroll_report_items__employer_other_liabilities") }}
-
       - name: eor_ops_severance_payout
         description: |
           {{ doc("gross_to_net_payroll_report_items__eor_ops_severance_payout") }}

@@ -238,3 +238,30 @@ Expected date to pay the payout request
 {% docs fact_payroll_processing__payroll_event_created_at %}
 Date when the payroll cycle was created
 {% enddocs %}
+
+{% docs fact_payroll_processing__g2n_validation_category %}
+Type of cycle G2N validation at contract level information. Only applies to GP and PEO payroll cycles and 
+it will be null for contracts without discrepancies between client payroll report and deel g2n report
+{% enddocs %}
+
+{% docs fact_payroll_processing__is_cycle_missing_payroll_package %}
+TRUE value means the contract cycle doesn't have a payroll package
+{% enddocs %}
+
+{% docs fact_payroll_processing__is_cycle_missing_payroll_step %}
+TRUE value means the contract cycle doesn't have a payroll at least one step
+{% enddocs %}
+
+{% docs fact_payroll_processing__is_contract_in_client_payroll_report %}
+TRUE value means the contract is in client payroll report. 
+Only relevant for GP and PEO, for EOR all records show FALSE value 
+{% enddocs %}
+
+{% docs fact_payroll_processing__is_cycle_missing_g2n_report %}
+TRUE value means the contract cycle doesn't have a Deel G2N report generated
+{% enddocs %}
+
+{% docs fact_payroll_processing__has_cycle_g2n_blocking_errors %}
+TRUE value means the contract cycle has a Deel G2N report generated but with blocking errors
+{% enddocs %}
+

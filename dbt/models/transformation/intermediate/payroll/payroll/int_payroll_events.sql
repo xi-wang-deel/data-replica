@@ -20,7 +20,9 @@ with general_ledger_report as (
 stg_payroll_event_steps as (
     select
         payroll_event_id,
-        user_id
+        user_id,
+        to_state,
+        created_at
     from {{ ref('stg_deel_employment__payroll_event_steps') }}
 ),
 
@@ -82,6 +84,15 @@ cycle_steps_pim_users as (
     group by pes.payroll_event_id
 ),
 
+/* getting the last payroll step */
+last_payroll_event_state as (
+    select
+        payroll_event_id,
+        to_state as payroll_last_step_state
+    from stg_payroll_event_steps
+    qualify row_number() over (partition by payroll_event_id order by created_at desc) = 1
+),
+
 final as (
     select
         -- IDs
@@ -102,6 +113,7 @@ final as (
         pe.payroll_cycle_reference,
         pe.state as cycle_state,
         pe.action_state as cycle_action_state,
+        last_step_state.payroll_last_step_state,
         ps.cycle_type,
         pe.payroll_event_type,
         ps.experience_type,
@@ -141,6 +153,8 @@ final as (
             on pe.payroll_event_id = cycle_steps_prm_users.payroll_event_id
         left join cycle_steps_pim_users
             on pe.payroll_event_id = cycle_steps_pim_users.payroll_event_id
+        left join last_payroll_event_state as last_step_state
+            on pe.payroll_event_id = last_step_state.payroll_event_id
 )
 
 select *

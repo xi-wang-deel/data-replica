@@ -27,7 +27,6 @@ with final as (
         net_pay,
         employer_cost,
         employer_contribution,
-        employer_other_liabilities,
         funding_amount,
         paid_through_deel,
         not_paid_through_deel,

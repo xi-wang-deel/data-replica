@@ -583,7 +583,7 @@ final as (
         /* payroll cycle fields */
         is_soft_gp_enabled,
         has_embedded_payroll_enabled,
-        has_g2n_blocking_errors,
+        has_cycle_g2n_blocking_errors,
         /* client fields */
         /* G2N fields */
         /* payout request fields */

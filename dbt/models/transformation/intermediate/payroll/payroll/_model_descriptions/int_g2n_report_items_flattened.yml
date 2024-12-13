@@ -48,10 +48,6 @@ models:
         description: |
           {{ doc("int_g2n_report_items_flattened__employer_cost") }}
 
-      - name: employer_other_liabilities
-        description: |
-          {{ doc("int_g2n_report_items_flattened__employer_other_liabilities") }}
-
       - name: eor_ops_severance_payout
         description: |
           {{ doc("int_g2n_report_items_flattened__eor_ops_severance_payout") }}

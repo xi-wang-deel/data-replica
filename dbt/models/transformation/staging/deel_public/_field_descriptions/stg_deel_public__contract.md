@@ -172,6 +172,10 @@ Boolean flag to identify if contract could have equity
 Contract(or) Name
 {% enddocs %}
 
+{% docs stg_deel_public__contract__last_name %}
+Contract(or) last name
+{% enddocs %}
+
 {% docs stg_deel_public__contract__national_register_number %}
 National ID number attached to the contract
 {% enddocs %}

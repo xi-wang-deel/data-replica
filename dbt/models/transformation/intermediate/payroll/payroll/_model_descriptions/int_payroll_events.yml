@@ -136,6 +136,6 @@ models:
         description: |
           {{ doc("int_payroll_events__payroll_cycle_prm") }}
 
-      - name: payroll_cycle_pim
+      - name: payroll_last_step_state
         description: |
-          {{ doc("int_payroll_events__payroll_cycle_pim") }}
+          {{ doc("int_payroll_events__payroll_last_step_state") }}

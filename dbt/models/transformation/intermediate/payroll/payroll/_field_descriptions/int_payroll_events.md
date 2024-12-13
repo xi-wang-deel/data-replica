@@ -130,3 +130,7 @@ The roles considered as PRM are: PRM, PRM Backup, PRM PEO, PYG PRM
 List of PIMs that executed at least ony action (payroll step) for each payroll cycle.
 The roles considered as PIM are: PIM, PIM Backup and PIM Team Lead
 {% enddocs %}
+
+{% docs int_payroll_events__payroll_last_step_state %}
+Last payroll cycle step coming from public.payroll_event_steps data source. Only applies to PEO and GP cycles
+{% enddocs %}

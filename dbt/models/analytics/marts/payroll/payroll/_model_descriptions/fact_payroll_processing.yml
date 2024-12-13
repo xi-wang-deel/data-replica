@@ -228,3 +228,32 @@ models:
       - name: payroll_event_created_at
         description: |
           {{ doc("fact_payroll_processing__payroll_event_created_at") }}
+
+      - name: payroll_last_step_state
+        description: |
+          {{ doc("int_payroll_events__payroll_last_step_state") }}          
+
+      - name: g2n_validation_category
+        description: |
+          {{ doc("fact_payroll_processing__g2n_validation_category") }}
+
+      - name: is_cycle_missing_payroll_package
+        description: |
+          {{ doc("fact_payroll_processing__is_cycle_missing_payroll_package") }}
+
+      - name: is_cycle_missing_payroll_step
+        description: |
+          {{ doc("fact_payroll_processing__is_cycle_missing_payroll_step") }}
+
+      - name: is_contract_in_client_payroll_report
+        description: |
+          {{ doc("fact_payroll_processing__is_contract_in_client_payroll_report") }}
+
+      - name: is_cycle_missing_g2n_report
+        description: |
+          {{ doc("fact_payroll_processing__is_cycle_missing_g2n_report") }}
+
+      - name: has_cycle_g2n_blocking_errors
+        description: |
+          {{ doc("fact_payroll_processing__has_cycle_g2n_blocking_errors") }}
+    

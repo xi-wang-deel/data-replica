@@ -51,3 +51,7 @@ models:
       - name: updated_at
         description: |
           {{ doc("stg_deel_public__g2n_report_validations__updated_at") }}
+
+      - name: is_contract_in_client_payroll_report
+        description: |
+          {{ doc("stg_deel_public__g2n_report_validations__is_contract_in_client_payroll_report") }}          

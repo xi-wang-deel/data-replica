@@ -30,6 +30,7 @@ with final as (
         'https://admin.deel.network/contracts/' || contract_oid as admin_dash_link,
         status,
         name,
+        data['additionalInfo']['lastName']::text as last_name,
         state,
         job_title_name,
         contract_type,

@@ -160,9 +160,9 @@ models:
         description: |
           {{ doc("rpt_payroll_quality_by_contract__has_embedded_payroll_enabled") }}
 
-      - name: has_g2n_blocking_errors
+      - name: has_cycle_g2n_blocking_errors
         description: |
-          {{ doc("rpt_payroll_quality_by_contract__has_g2n_blocking_errors") }}
+          {{ doc("fact_payroll_processing__has_cycle_g2n_blocking_errors") }}
 
       - name: has_g2n_generated_after_payroll_published
         description: |

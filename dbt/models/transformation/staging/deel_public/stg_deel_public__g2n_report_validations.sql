@@ -23,6 +23,7 @@ with final as (
         -- Numerics
 
         -- Booleans
+        data['payrollReportValue']::string = 'Exists' as is_contract_in_client_payroll_report,
 
         -- Dates
 
