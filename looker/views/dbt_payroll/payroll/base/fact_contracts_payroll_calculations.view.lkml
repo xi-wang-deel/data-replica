@@ -151,12 +151,6 @@ This includes taxes, social security contributions, and other withholdings."
 These contributions are in addition to the employee's regular salary."
   }
 
-  dimension: employer_other_liabilities {
-    type: number
-    sql: ${TABLE}.employer_other_liabilities ;;
-    description: "Include the employer's liabilities except employee's salary. It includes employer contributions and any other additional costs such as bonuses or allowances."
-  }
-
   dimension: funding_amount {
     type: number
     sql: ${TABLE}.funding_amount ;;

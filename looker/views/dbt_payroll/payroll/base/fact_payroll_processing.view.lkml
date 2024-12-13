@@ -225,68 +225,70 @@ view: fact_payroll_processing {
     description: "Current version of the same payroll cycle"
   }
 
-  measure: base_salary {
-    type: sum
-    sql: ${TABLE}.base_salary ;;
-    description: "The base salary is the fixed amount of money that an employee earns before any additional compensation, such as bonuses, allowances, or overtime pay, is added"
+  dimension: payroll_last_step_state {
+    type: string
+    sql: ${TABLE}.payroll_last_step_state ;;
+    description: "Last payroll cycle step coming from public.payroll_event_steps data source. Only applies to PEO and GP cycles"
   }
 
-  measure: gross_pay {
-    type: sum
-    sql: ${TABLE}.gross_pay ;;
-    description: "Gross pay is the total amount of money an employee earns in a pay period before any deductions are made. It includes the base salary plus any additional earnings such as bonuses, allowances, and other forms of compensation"
+  dimension: g2n_validation_category {
+    type: string
+    sql: ${TABLE}.g2n_validation_category ;;
+    description: "Type of cycle G2N validation at contract level information. Only applies to GP and PEO payroll cycles and  it will be null for contracts without discrepancies between client payroll report and deel g2n report"
   }
 
-  measure: net_pay {
-    type: sum
-    sql: ${TABLE}.net_pay ;;
-    description: "Net pay, also known as take-home pay, is the amount of money an employee receives after all deductions have been made from the gross pay. These deductions can include taxes, social security contributions, health insurance premiums, and other statutory or voluntary deductions"
+  dimension: is_cycle_missing_payroll_package {
+    type: yesno
+    group_label: "YES/NO Fields"
+    sql: ${TABLE}.is_cycle_missing_payroll_package ;;
+    description: "TRUE value means the contract cycle doesn't have a payroll package"
   }
 
-  measure: paid_through_deel {
-    type: sum
-    sql: ${TABLE}.paid_through_deel ;;
-    description: "Amount paid through Deel, where Deel owns the workers payment"
+  dimension: is_cycle_missing_payroll_step {
+    type: yesno
+    group_label: "YES/NO Fields"
+    sql: ${TABLE}.is_cycle_missing_payroll_step ;;
+    description: "TRUE value means the contract cycle doesn't have a payroll at least one step"
   }
 
-  measure: not_paid_through_deel {
-    type: sum
-    sql: ${TABLE}.not_paid_through_deel ;;
-    description: "Amount NOT paid through Deel, e.g, SELF payment by client"
+  dimension: is_contract_in_client_payroll_report {
+    type: yesno
+    group_label: "YES/NO Fields"
+    sql: ${TABLE}.is_contract_in_client_payroll_report ;;
+    description: "TRUE value means the contract is in client payroll report. Only relevant for GP and PEO, for EOR all records show FALSE value"
   }
 
-  measure: employer_cost {
-    type: sum
-    sql: ${TABLE}.employer_cost ;;
-    description: "Employer total cost is the total expense incurred by the employer for an employee, including the gross salary, employer contributions, and any other additional costs such as bonuses or allowances."
+  dimension: is_cycle_missing_g2n_report {
+    type: yesno
+    group_label: "YES/NO Fields"
+    sql: ${TABLE}.is_cycle_missing_g2n_report ;;
+    description: "TRUE value means the contract cycle doesn't have a Deel G2N report generated"
   }
 
-  measure: funding_amount {
-    type: sum
-    sql: ${TABLE}.funding_amount ;;
-    description: "Funding amount refers to the total sum collected from clients to ensure that Deel can pay employees and cover liabilities on behalf of the client. This is particularly relevant for entities that are Pay through Deel"
-  }
-
-  measure: payout_request_amount {
-    type: sum
-    sql: ${TABLE}.payout_request_amount ;;
-    description: "The payout request amount in local currency"
+  dimension: has_cycle_g2n_blocking_errors {
+    type: yesno
+    group_label: "YES/NO Fields"
+    sql: ${TABLE}.has_cycle_g2n_blocking_errors ;;
+    description: "TRUE value means the contract cycle has a Deel G2N report generated but with blocking errors"
   }
 
   dimension: is_soft_gp_enabled {
     type: yesno
+    group_label: "YES/NO Fields"
     sql: ${TABLE}.is_soft_gp_enabled ;;
     description: "Indicates that an entity payroll is processed by a third party"
   }
 
   dimension: has_embedded_payroll_enabled {
     type: yesno
+    group_label: "YES/NO Fields"
     sql: ${TABLE}.has_embedded_payroll_enabled ;;
     description: "Boolean flag to identify if the payroll setting has embedded payroll enabled. Embedded payroll is an internal term for US Payroll. More information: https://wiki.deel.network/en/internal/pkb/Embedded-payroll/us-embedded-payroll"
   }
 
   dimension: has_g2n_blocking_errors {
     type: yesno
+    group_label: "YES/NO Fields"
     sql: ${TABLE}.has_g2n_blocking_errors ;;
     description: "TRUE if the g2n report has at least one blocking error"
   }
@@ -338,6 +340,7 @@ view: fact_payroll_processing {
 
   dimension: is_payslip_published_on_time {
     type: yesno
+    group_label: "YES/NO Fields"
     sql: ${TABLE}.is_payslip_published_on_time ;;
     description: "TRUE if the payslip on time (in the expected day) or early (before the expected day)"
   }
@@ -465,10 +468,67 @@ view: fact_payroll_processing {
     This field shows the payslip publishing date for the last payslip for a specific contract and payroll cycle"
   }
 
+
+##################
+#----MEASURES----#
+##################
+
+#{
+
   measure: count_contracts {
     type: count_distinct
     sql: ${contract_oid} ;;
     description: "Count distinct contracts"
   }
+
+  measure: base_salary {
+    type: sum
+    sql: ${TABLE}.base_salary ;;
+    description: "The base salary is the fixed amount of money that an employee earns before any additional compensation, such as bonuses, allowances, or overtime pay, is added"
+  }
+
+  measure: gross_pay {
+    type: sum
+    sql: ${TABLE}.gross_pay ;;
+    description: "Gross pay is the total amount of money an employee earns in a pay period before any deductions are made. It includes the base salary plus any additional earnings such as bonuses, allowances, and other forms of compensation"
+  }
+
+  measure: net_pay {
+    type: sum
+    sql: ${TABLE}.net_pay ;;
+    description: "Net pay, also known as take-home pay, is the amount of money an employee receives after all deductions have been made from the gross pay. These deductions can include taxes, social security contributions, health insurance premiums, and other statutory or voluntary deductions"
+  }
+
+  measure: paid_through_deel {
+    type: sum
+    sql: ${TABLE}.paid_through_deel ;;
+    description: "Amount paid through Deel, where Deel owns the workers payment"
+  }
+
+  measure: not_paid_through_deel {
+    type: sum
+    sql: ${TABLE}.not_paid_through_deel ;;
+    description: "Amount NOT paid through Deel, e.g, SELF payment by client"
+  }
+
+  measure: employer_cost {
+    type: sum
+    sql: ${TABLE}.employer_cost ;;
+    description: "Employer total cost is the total expense incurred by the employer for an employee, including the gross salary, employer contributions, and any other additional costs such as bonuses or allowances."
+  }
+
+  measure: funding_amount {
+    type: sum
+    sql: ${TABLE}.funding_amount ;;
+    description: "Funding amount refers to the total sum collected from clients to ensure that Deel can pay employees and cover liabilities on behalf of the client. This is particularly relevant for entities that are Pay through Deel"
+  }
+
+  measure: payout_request_amount {
+    type: sum
+    sql: ${TABLE}.payout_request_amount ;;
+    description: "The payout request amount in local currency"
+  }
+
+#}
 
 }

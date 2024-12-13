@@ -339,7 +339,7 @@ view: rpt_payroll_quality_by_contract {
 
   dimension: has_g2n_blocking_errors {
     type: yesno
-    sql: ${TABLE}.has_g2n_blocking_errors ;;
+    sql: ${TABLE}.has_cycle_g2n_blocking_errors ;;
     description: "TRUE if the g2n report has at least one blocking error"
   }
 
