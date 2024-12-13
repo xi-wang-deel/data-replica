@@ -215,6 +215,18 @@ def generate_dev_environment(prefix: str, db: str, manual_config: bool = False):
         to role REPORTER;
     """
 
+    schema_developer_grants = """
+        -- grants to a developer role for a specific schema
+        GRANT USAGE ON DATABASE {database} TO ROLE {role};
+        GRANT OWNERSHIP ON SCHEMA {database}.{schema} TO ROLE {role} REVOKE CURRENT GRANTS;
+        GRANT OWNERSHIP ON ALL TABLES IN SCHEMA {database}.{schema} TO ROLE {role} REVOKE CURRENT GRANTS;
+        GRANT OWNERSHIP ON ALL VIEWS IN SCHEMA {database}.{schema} TO ROLE {role} REVOKE CURRENT GRANTS;
+        GRANT OWNERSHIP ON ALL FUNCTIONS IN SCHEMA {database}.{schema} TO ROLE {role} REVOKE CURRENT GRANTS;
+        GRANT OWNERSHIP ON FUTURE TABLES IN SCHEMA {database}.{schema} TO ROLE {role} REVOKE CURRENT GRANTS;
+        GRANT OWNERSHIP ON FUTURE VIEWS IN SCHEMA {database}.{schema} TO ROLE {role} REVOKE CURRENT GRANTS;
+        GRANT OWNERSHIP ON FUTURE FUNCTIONS IN SCHEMA {database}.{schema} TO ROLE {role} REVOKE CURRENT GRANTS;
+    """
+
     people_analytics_qry = """
         select distinct lower(coalesce(env.preferred_db_prefix, env.first_name||left(env.last_name,1))) as prefix
         from snowflake.account_usage.grants_to_users as grt
@@ -260,6 +272,11 @@ def generate_dev_environment(prefix: str, db: str, manual_config: bool = False):
         sql += (
             clone_sql
             + developer_grants
+            + schema_developer_grants.format(
+                database=dev_env_name,
+                schema="DBT_SALES_COMMISIONS",
+                role="PEOPLE_ANALYTICS_SALES_DEVELOPER",
+            )
             + reporter_grants.format(role="PEOPLE_ANALYTICS_READER")
         )
     elif db.lower() == "analytics":
