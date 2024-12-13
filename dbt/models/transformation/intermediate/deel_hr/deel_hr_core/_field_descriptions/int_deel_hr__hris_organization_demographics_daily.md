@@ -15,3 +15,7 @@ Count of total demographic fields filled out on said date for that org.
 {% docs int_deel_hr__count_filled_demographic_fields_to_date %}
 Count of total demographic fields filled out up to said date for that org.
 {% enddocs %}
+{% docs int_deel_hr__count_workers_eligible_for_demographic_fields %}
+Count of workers that were eligible to fill the fields on said date for that org.
+Workers counted once per demographic field
+{% enddocs %}

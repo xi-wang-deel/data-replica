@@ -22,6 +22,13 @@ with date_base as ( -- import date values for date spine
     where date between '2023-01-01' and current_date()
 ),
 
+direct_employees as (
+    select
+        hris_profile_id,
+        is_app_experience_lightweight
+    from {{ ref('int_hris_profiles') }}
+),
+
 amplitude_events as (
     select
         combined_profile_id as profile_id,
@@ -222,8 +229,12 @@ hris_direct_employees as ( -- calculating the number of hris direct employees ac
     select
         contracts_activity.organization_id as organization_id,
         contracts_activity.date as date,
-        count(contracts_activity.contract_id) as count_direct_employees
+        count(contracts_activity.contract_id) as count_direct_employees,
+        count(case when hp.is_app_experience_lightweight then contracts_activity.contract_id end)
+            as count_lightweight_profiles
     from {{ ref('int_contract_activity_daily') }} as contracts_activity
+        left join direct_employees as hp
+            on contracts_activity.hris_profile_id = hp.hris_profile_id
     where
         contracts_activity.contract_type_group = 'hris'
         and contracts_activity.is_active_on_date = true
@@ -234,10 +245,14 @@ hris_direct_employees_offboarding as ( -- calculating the number of hris direct 
     select
         c.organization_id as organization_id,
         ad.deactivated_at::date as deactivated_date,
-        count(ad.contract_id) as count_direct_employees
+        count(ad.contract_id) as count_direct_employees,
+        count(case when hp.is_app_experience_lightweight then ad.contract_id end)
+            as count_lightweight_profiles
     from {{ ref('int_contract_milestone_dates') }} as ad
         left join {{ ref('int_contracts') }} as c
             on ad.contract_oid = c.contract_oid
+        left join direct_employees as hp
+            on c.hris_profile_id = hp.hris_profile_id
     where
         ad.contract_type_group = 'hris'
         and ad.deactivated_at is not null
@@ -248,10 +263,14 @@ hris_direct_employees_onboarding as ( -- calculating the number of hris direct e
     select
         c.organization_id as organization_id,
         ad.activated_at::date as activated_date,
-        count(ad.contract_id) as count_direct_employees
+        count(ad.contract_id) as count_direct_employees,
+        count(case when hp.is_app_experience_lightweight then ad.contract_id end)
+            as count_lightweight_profiles
     from {{ ref('int_contract_milestone_dates') }} as ad
         left join {{ ref('int_contracts') }} as c
             on ad.contract_oid = c.contract_oid
+        left join direct_employees as hp
+            on c.hris_profile_id = hp.hris_profile_id
     where
         ad.contract_type_group = 'hris'
         and (ad.activated_at is not null and ad.deactivated_at is null)
@@ -486,7 +505,12 @@ hris_demographic_fields as (
         count_demographic_fields_enabled_to_date,
         count_demographic_fields_disabled_to_date,
         count_demographic_fields_filled_on_date,
-        count_demographic_fields_filled_to_date
+        count_demographic_fields_filled_to_date,
+        count_workers_eligible_for_demographic_fields,
+        count_gender_fields_filled_to_date,
+        count_workers_eligible_for_gender_field,
+        count_ethnicity_fields_filled_to_date,
+        count_workers_eligible_for_ethnicity_field
     from {{ ref('int_deel_hr__hris_organization_demographics_daily') }}
 ),
 
@@ -607,6 +631,17 @@ aggregated_results as (
         -- hris direct employees onboarding
         coalesce(hris_direct_employees_onboarding.count_direct_employees, 0) as count_direct_employees_onboarded,
         (hris_direct_employees_onboarding.count_direct_employees > 0) as are_direct_employees_onboarded_on_date,
+
+        -- pwacs
+        coalesce(hris_direct_employees.count_lightweight_profiles, 0) as count_lightweight_profiles,
+
+        -- pwacs
+        coalesce(hris_direct_employees_offboarding.count_lightweight_profiles, 0) as count_lightweight_profiles_offboarded,
+        (hris_direct_employees_offboarding.count_lightweight_profiles > 0) as are_lightweight_profiles_offboarded_on_date,
+
+        -- pwacs
+        coalesce(hris_direct_employees_onboarding.count_lightweight_profiles, 0) as count_lightweight_profiles_onboarded,
+        (hris_direct_employees_onboarding.count_lightweight_profiles > 0) as are_lightweight_profiles_onboarded_on_date,
 
         -- custom fields
         coalesce(custom_fields_agg.count_fields, 0) as count_custom_fields,
@@ -730,7 +765,12 @@ aggregated_results as (
         demo.count_demographic_fields_enabled_to_date,
         demo.count_demographic_fields_disabled_to_date,
         demo.count_demographic_fields_filled_on_date,
-        demo.count_demographic_fields_filled_to_date
+        demo.count_demographic_fields_filled_to_date,
+        demo.count_workers_eligible_for_demographic_fields,
+        demo.count_gender_fields_filled_to_date,
+        demo.count_workers_eligible_for_gender_field,
+        demo.count_ethnicity_fields_filled_to_date,
+        demo.count_workers_eligible_for_ethnicity_field,
 
     from cross_join
         left join custom_fields_agg
@@ -868,6 +908,11 @@ final as (
         are_direct_employees_offboarded_on_date,
         count_direct_employees_onboarded,
         are_direct_employees_onboarded_on_date,
+        count_lightweight_profiles,
+        count_lightweight_profiles_offboarded,
+        are_lightweight_profiles_offboarded_on_date,
+        count_lightweight_profiles_onboarded,
+        are_lightweight_profiles_onboarded_on_date,
         count_custom_fields,
         is_custom_fields_used_on_date,
         count_workflows_used,
@@ -910,11 +955,16 @@ final as (
         count_recipients_last_3_months_eor,
         count_recipients_last_3_months_gp,
         has_time_off_sync_last_90d,
-  
+
         count_demographic_fields_enabled_to_date,
         count_demographic_fields_disabled_to_date,
         count_demographic_fields_filled_on_date,
         count_demographic_fields_filled_to_date,
+        count_workers_eligible_for_demographic_fields,
+        count_gender_fields_filled_to_date,
+        count_workers_eligible_for_gender_field,
+        count_ethnicity_fields_filled_to_date,
+        count_workers_eligible_for_ethnicity_field,
 
         -- habit moments
         conditional_true_event(

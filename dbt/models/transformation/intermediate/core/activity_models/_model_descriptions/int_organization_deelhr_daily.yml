@@ -250,3 +250,42 @@ models:
         description: |
           {{ doc('count_demographic_fields_filled_to_date') }}
 
+      - name: count_workers_eligible_for_demographic_fields
+        description: |
+          {{ doc('count_workers_eligible_for_demographic_fields') }}
+
+      - name: count_gender_fields_filled_to_date
+        description: |
+          {{ doc('count_gender_fields_filled_to_date') }}
+
+      - name: count_workers_eligible_for_gender_field
+        description: |
+          {{ doc('count_workers_eligible_for_gender_field') }}
+
+      - name: count_ethnicity_fields_filled_to_date
+        description: |
+          {{ doc('count_ethnicity_fields_filled_to_date') }}
+
+      - name: count_workers_eligible_for_ethnicity_field
+        description: |
+          {{ doc('count_workers_eligible_for_ethnicity_field') }}
+
+      - name: count_lightweight_profiles
+        description: |
+          {{ doc('count_lightweight_profiles') }}
+
+      - name: count_lightweight_profiles_offboarded
+        description: |
+          {{ doc('count_lightweight_profiles_offboarded') }}
+
+      - name: are_lightweight_profiles_offboarded_on_date
+        description: |
+          {{ doc('are_lightweight_profiles_offboarded_on_date') }}
+
+      - name: count_lightweight_profiles_onboarded
+        description: |
+          {{ doc('count_lightweight_profiles_onboarded') }}
+
+      - name: are_lightweight_profiles_onboarded_on_date
+        description: |
+          {{ doc('are_lightweight_profiles_onboarded_on_date') }}

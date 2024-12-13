@@ -246,3 +246,41 @@ The count of demographic fields filled on the date
 {% docs count_demographic_fields_filled_to_date %}
 The count of demographic fields filled till the date
 {% enddocs %}
+
+{% docs count_workers_eligible_for_demographic_fields %}
+Count of workers that were eligible to fill the fields on said date for that org. Workers counted once per demographic field
+{% enddocs %}
+
+{% docs count_gender_fields_filled_to_date %}
+The count of demographic gender field filled till the date{% enddocs %}
+
+{% docs count_workers_eligible_for_gender_field %}
+Count of workers that were eligible to fill the gender field on said date for that org. Workers counted once per demographic field
+{% enddocs %}
+
+{% docs count_ethnicity_fields_filled_to_date %}
+The count of demographic ethnicity field filled till the date{% enddocs %}
+
+{% docs count_workers_eligible_for_ethnicity_field %}
+Count of workers that were eligible to fill the ethnicity field on said date for that org. Workers counted once per demographic field
+{% enddocs %}
+
+{% docs count_lightweight_profiles %}
+The count of active users with lightweight app experience
+{% enddocs %}
+
+{% docs count_lightweight_profiles_offboarded %}
+The count of users with lightweight app experience offboarded
+{% enddocs %}
+
+{% docs are_lightweight_profiles_offboarded_on_date %}
+If any users with lightweight app experience were offboarded on date
+{% enddocs %}
+
+{% docs count_lightweight_profiles_onboarded %}
+The count of users with lightweight app experience onboarded
+{% enddocs %}
+
+{% docs are_lightweight_profiles_onboarded_on_date %}
+If any users with lightweight app experience were onboarded on date
+{% enddocs %}
