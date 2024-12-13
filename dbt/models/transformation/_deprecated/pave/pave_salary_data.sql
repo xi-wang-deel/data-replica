@@ -16,7 +16,7 @@ with eor_contracts as (
         ec.job_title,
         sow.seniority_id,
         fc.organization_id,
-        fc.country as contract_country,
+        fc.contract_country,
         fc.contract_type,
         fc.status as contract_status,
         fc.created_at,

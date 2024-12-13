@@ -25,7 +25,7 @@ enriched_contracts as (
         fc.worker_name as employee_or_contractor_name,
         fc.job_title_name as job_title,
         o.name as organization_name,
-        fc.country as employment_country,
+        fc.contract_country as employment_country,
         fc.contract_type_group,
         fc.compensation_currency as currency,
         fc.status as contract_status,

@@ -133,7 +133,7 @@ active_contract_stats as (
 count_contract_by_country as (
     select
         organization_id,
-        country,
+        contract_country as country,
         count(*) as contracts_active
     from {{ ref('int_contracts') }}
     where

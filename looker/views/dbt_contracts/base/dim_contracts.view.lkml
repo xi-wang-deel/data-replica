@@ -130,7 +130,16 @@ with a single user_id. This id is only used in the back-end of the app"
     group_label: "IDs"
     type: number
     sql: ${TABLE}.client_legal_entity_id ;;
-    description: "Client legal entity ID"
+    description: "This is the legal entity id that the worker is doing the work for.
+Always shows the client LE entity that the contract is associated with for all contract types."
+  }
+
+  dimension: contract_owning_legal_entity_id {
+    group_label: "IDs"
+    type: number
+    sql: ${TABLE}.contract_owning_legal_entity_id ;;
+    description: "The legal entity id that the contract is legally tied to.
+Shows the Deel Hiring LE for Shield (Deel INC) and EOR, shows the client hiring LE entity for other contract types."
   }
 
   dimension: organization_id {
@@ -384,16 +393,36 @@ with a single user_id. This id is only used in the back-end of the app"
   dimension: state {
     group_label: "Contract Core Info"
     type: string
-    sql: coalesce(${TABLE}.state, ${TABLE}.employment_state_final) ;;
-    description: "Country state (location) of the contract"
+    sql: ${TABLE}.contract_state ;;
+    description: "State where the contract is legally based (employment country).
+This information is collected only for some countries like US or CA etc."
   }
 
   dimension: country {
     group_label: "Contract Core Info"
     map_layer_name: countries
     type: string
-    sql: ${TABLE}.country ;;
-    description: "Contract country"
+    sql: ${TABLE}.contract_country ;;
+    description: "Country where the contract is legally based (employment country).
+IC contracts will show tax residency country as a proxy as they don't have this concept."
+  }
+
+  dimension: contract_owning_legal_entity_country {
+    group_label: "Contract Core Info"
+    map_layer_name: countries
+    type: string
+    sql: ${TABLE}.contract_owning_legal_entity_country ;;
+    description: "Country of the legal entity that the contract is legally tied to.
+Shows the Deel Hiring LE for Shield (Deel INC) and EOR, shows the client hiring LE entity for other contract types."
+  }
+
+  dimension: client_legal_entity_country {
+    group_label: "Contract Core Info"
+    map_layer_name: countries
+    type: string
+    sql: ${TABLE}.client_legal_entity_country ;;
+    description: "Country of the legal entity that the worker is doing the work for.
+Always shows the client LE entity that the contract is associated with for all contract types."
   }
 
   dimension: employment_country {
@@ -1270,7 +1299,7 @@ eg. contract 1: ic and contract 2: eor ->> worker_profile_type = 'employee' as t
     type: string
     map_layer_name: countries
     sql: ${TABLE}.worker_citizen_country ;;
-    description: "citizen country"
+    description: "Country of citizenship. If worker has multiple nationalities, then just one of them is displayed here"
   }
 
   dimension: worker_residential_country {
@@ -1278,7 +1307,7 @@ eg. contract 1: ic and contract 2: eor ->> worker_profile_type = 'employee' as t
     type: string
     map_layer_name: countries
     sql: ${TABLE}.worker_residential_country ;;
-    description: "Residential country"
+    description: "The main address worker resides."
   }
 
   dimension: worker_tax_residence_country {
@@ -1286,7 +1315,7 @@ eg. contract 1: ic and contract 2: eor ->> worker_profile_type = 'employee' as t
     type: string
     map_layer_name: countries
     sql: ${TABLE}.worker_tax_residence_country ;;
-    description: "Tax residence country"
+    description: "Tax residency country of the worker. This can sometimes be different than contract_country for edge cases. Only 1 tax residency country is asked on platform"
   }
 
   dimension: worker_legal_company_name {

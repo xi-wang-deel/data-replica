@@ -69,6 +69,22 @@ view: fact_contracts_activity {
     description: "Contract_oid from contracts table"
   }
 
+  dimension: client_legal_entity_id {
+    type: number
+    group_label: "IDs"
+    sql: ${TABLE}.client_legal_entity_id ;;
+    description: "This is the legal entity id that the worker is doing the work for.
+Always shows the client LE entity that the contract is associated with for all contract types."
+  }
+
+  dimension: contract_owning_legal_entity_id {
+    type: number
+    group_label: "IDs"
+    sql: ${TABLE}.contract_owning_legal_entity_id ;;
+    description: "The legal entity id that the contract is legally tied to.
+Shows the Deel Hiring LE for Shield (Deel INC) and EOR, shows the client hiring LE entity for other contract types."
+  }
+
   dimension: client_profile_id {
     type: number
     group_label: "IDs"
@@ -165,15 +181,33 @@ view: fact_contracts_activity {
   dimension: country {
     type: string
     group_label: "Contract Core Info"
-    sql: ${TABLE}.country ;;
-    description: "Country of the contract. The country that the contract is based legally."
+    sql: ${TABLE}.contract_country ;;
+    description: "Country where the contract is legally based (employment country).
+IC contracts will show tax residency country as a proxy as they don't have this concept."
   }
 
   dimension: state {
     type: string
     group_label: "Contract Core Info"
-    sql: coalesce(${TABLE}.state, ${TABLE}.employment_state_final)  ;;
-    description: "State of the contract. The state that the contract is based legally."
+    sql: ${TABLE}.contract_state ;;
+    description: "State where the contract is legally based (employment country).
+This information is collected only for some countries like US or CA etc."
+  }
+
+  dimension: contract_owning_legal_entity_country {
+    type: string
+    group_label: "Contract Core Info"
+    sql: ${TABLE}.contract_owning_legal_entity_country ;;
+    description: "Country of the legal entity that the contract is legally tied to.
+Shows the Deel Hiring LE for Shield (Deel INC) and EOR, shows the client hiring LE entity for other contract types."
+  }
+
+  dimension: client_legal_entity_country {
+    type: string
+    group_label: "Contract Core Info"
+    sql: ${TABLE}.client_legal_entity_country ;;
+    description: "Country of the legal entity that the worker is doing the work for.
+Always shows the client LE entity that the contract is associated with for all contract types."
   }
 
   dimension: is_usp_embedded_contract {
@@ -896,8 +930,22 @@ view: fact_contracts_activity {
   dimension: worker_nationality {
     type: string
     group_label: "Worker Fields"
-    sql: ${TABLE}.worker_nationality ;;
-    description: "Worker nationality"
+    sql: ${TABLE}.worker_citizen_country ;;
+    description: "Country of citizenship. If worker has multiple nationalities, then just one of them is displayed here"
+  }
+
+  dimension: worker_tax_residence_country {
+    type: string
+    group_label: "Worker Fields"
+    sql: ${TABLE}.worker_tax_residence_country ;;
+    description: "Tax residency country of the worker. This can sometimes be different than contract_country for edge cases. Only 1 tax residency country is asked on platform.y"
+  }
+
+  dimension: worker_residential_country {
+    type: string
+    group_label: "Worker Fields"
+    sql: ${TABLE}.worker_residential_country ;;
+    description: "The main address worker resides."
   }
 
   dimension: client_name {

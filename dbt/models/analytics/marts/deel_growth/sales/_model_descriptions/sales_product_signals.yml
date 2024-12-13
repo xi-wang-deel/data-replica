@@ -3,6 +3,8 @@ version: 2
 models:
 
   - name: sales_product_signals
+    config:
+      group: sales
     description: |
       Data Owner: Trevor Pahigian, Revenue & Growth
 

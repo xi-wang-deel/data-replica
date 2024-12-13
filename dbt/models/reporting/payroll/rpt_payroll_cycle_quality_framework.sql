@@ -121,14 +121,14 @@ zendesk_payroll_tickets as (
 payslips_by_cycle_month as (
     select
         date_trunc(month, fp.cycle_start_date) as cycle_month,
-        c.country,
+        c.contract_country as country,
         count(distinct fp.payslip_id) as count_payslips
     from
         {{ ref('fact_payslips') }} as fp
         left join {{ ref('int_contracts') }} as c
             on fp.contract_oid = c.contract_oid
     where fp.payslip_published_at is not null
-    group by date_trunc(month, fp.cycle_start_date), c.country
+    group by date_trunc(month, fp.cycle_start_date), c.contract_country
 ),
 
 g2n_by_cycle as (

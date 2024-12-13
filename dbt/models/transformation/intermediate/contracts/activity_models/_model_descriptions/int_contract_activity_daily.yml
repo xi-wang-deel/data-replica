@@ -67,7 +67,7 @@ models:
 
       - name: client_legal_entity_id
         description: |
-          {{ doc("int_contract_activity_daily__client_legal_entity_id") }}
+          {{ doc("int_contract_country_mapping__client_legal_entity_id") }}
 
       - name: worker_profile_id
         description: |
@@ -113,13 +113,13 @@ models:
         description: |
           {{ doc("int_contract_activity_daily__job_title_name") }}
 
-      - name: country
+      - name: contract_country
         description: |
-          {{ doc("int_contract_activity_daily__country") }}
+          {{ doc("int_contract_country_mapping__contract_country") }}
 
-      - name: state
+      - name: contract_state
         description: |
-          {{ doc("int_contract_activity_daily__state") }}
+          {{ doc("int_contract_country_mapping__contract_state") }}
 
       - name: business_unit
         description: |
@@ -418,9 +418,9 @@ models:
         description: |
           {{ doc('deel_hr__hris_profiles__date_of_birth') }}
 
-      - name: worker_nationality
+      - name: worker_citizen_country
         description: |
-          {{ doc("deel_public_hris_profiles__nationality") }}      
+          {{ doc("int_contract_country_mapping__worker_citizen_country") }}      
 
       - name: worker_name
         description: |
@@ -529,3 +529,11 @@ models:
       - name: has_mobility_revenue
         description: |
             {{ doc("dim_eor_contracts__has_mobility_revenue") }}
+
+      - name: contract_owning_legal_entity_id
+        description: |
+          {{ doc("int_contract_country_mapping__contract_owning_legal_entity_id") }}
+
+      - name: contract_owning_legal_entity_country
+        description: |
+          {{ doc("int_contract_country_mapping__contract_owning_legal_entity_country") }}

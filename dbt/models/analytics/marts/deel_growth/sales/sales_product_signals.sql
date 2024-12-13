@@ -44,7 +44,7 @@ active_contracts as (
 ic_contract_job_title as (
     select
         organization_id,
-        country as ic_contract_country,
+        contract_country as ic_contract_country,
         contract_oid as ic_contract_oid,
         worker_name as ic_contractor_name,
         job_title_id as ic_job_title_id,
@@ -60,7 +60,7 @@ ic_contract_job_title as (
 eor_contract_job_title as (
     select
         organization_id,
-        country as eor_contract_country,
+        contract_country as eor_contract_country,
         contract_oid as eor_contract_oid,
         worker_name as eor_employee_name,
         job_title_id as eor_job_title_id,
@@ -74,20 +74,20 @@ eor_contract_job_title as (
 org_first_ic_contract_per_country as (
     select
         organization_id,
-        country,
+        contract_country as country,
         contract_oid as first_ic_contract_oid,
         worker_name as first_contractor_name,
-        concat(country, ': ', first_ic_contract_oid, ', ', first_contractor_name) as country_first_ic_contract_oid_contractor_name,
+        concat(contract_country, ': ', first_ic_contract_oid, ', ', first_contractor_name) as country_first_ic_contract_oid_contractor_name,
         created_at as first_ic_created_at,
         actual_end_date as first_ic_completed_at,
         is_shielded as first_ic_is_shielded,
-        count(distinct country) over (partition by organization_id) as org_ic_countries
+        count(distinct contract_country) over (partition by organization_id) as org_ic_countries
     from contracts
     where
         contract_type_main = 'ic'
         and activated_at is not null
     group by 1, 2, 3, 4, 5, 6, 7, 8
-    qualify row_number() over (partition by organization_id, country order by created_at asc) = 1
+    qualify row_number() over (partition by organization_id, contract_country order by created_at asc) = 1
     order by 1
 ),
 

@@ -11,7 +11,7 @@
 with active_contracts as (
     select
         date_trunc(month, date) as activity_month,
-        coalesce(eor_employment_country, country) as country_code,
+        coalesce(eor_employment_country, contract_country) as country_code,
         count(distinct case when contract_type_main = 'gp' then contract_id end) as count_gp_active_contracts,
         count(distinct case when contract_type_main = 'eor' then contract_id end) as count_eor_active_contracts
     from {{ ref('fact_contracts_activity') }}
@@ -49,7 +49,7 @@ prms_agg as (
 published_payslips as (
     select
         date_trunc('month', fp.cycle_start_date) as payslip_month,
-        coalesce(dc.employment_country, dc.country) as country_code,
+        coalesce(dc.employment_country, dc.contract_country) as country_code,
         count(distinct case when fp.contract_type_main = 'gp' then fp.payslip_id end) as count_gp_payslips,
         count(distinct case when fp.contract_type_main = 'eor' then fp.payslip_id end) as count_eor_payslips
     from {{ ref('fact_payslips') }} as fp

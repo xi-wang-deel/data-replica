@@ -45,14 +45,14 @@ int_contracts as (
 
 active_contracts as (
     select
-        country,
+        contract_country as country,
         count(distinct case when is_active_now and contract_type_main = 'peo' then contract_oid end) as count_total_active_peo_contracts,
         count(distinct case when is_active_now and contract_type_main = 'eor' then contract_oid end) as count_total_active_eor_contracts,
         count(distinct case when is_active_now and contract_type_main = 'gp' then contract_oid end) as count_total_active_gp_contracts,
         count(distinct case when is_active_now and contract_type_main = 'hris' then contract_oid end) as count_total_active_hris_contracts
     from int_contracts
     where contract_type_main in ('peo', 'eor', 'gp', 'hris')
-    group by country
+    group by contract_country
 ),
 
 final as (

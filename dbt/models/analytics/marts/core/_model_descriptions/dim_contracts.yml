@@ -61,7 +61,7 @@ models:
 
       - name: client_legal_entity_id
         description: |
-          {{ doc("stg_deel_public__contract__client_legal_entity_id") }}
+          {{ doc("int_contract_country_mapping__client_legal_entity_id") }}
 
       - name: eor_team_id
         description: |
@@ -147,13 +147,13 @@ models:
         description: |
           {{ doc("int_contracts__compensation_currency") }}
 
-      - name: state
+      - name: contract_country
         description: |
-          {{ doc("stg_deel_public__contract__state") }}
+          {{ doc("int_contract_country_mapping__contract_country") }}
 
-      - name: country
+      - name: contract_state
         description: |
-          {{ doc("stg_deel_public__contract__country") }}
+          {{ doc("int_contract_country_mapping__contract_state") }}
 
       - name: timezone
         description: |
@@ -539,17 +539,17 @@ models:
         description: |
           {{ doc("stg_deel_public__profile__country") }}
 
-      - name: worker_citizen_country
-        description: |
-          {{ doc("stg_deel_public__profile__citizen_country") }}
-
       - name: worker_residential_country
         description: |
-          {{ doc("stg_deel_public__profile__residential_country") }}
+          {{ doc("int_contract_country_mapping__worker_residential_country") }}
 
       - name: worker_tax_residence_country
         description: |
-          {{ doc("stg_deel_public__profile__tax_residence_country") }}
+          {{ doc("int_contract_country_mapping__worker_tax_residence_country") }}  
+
+      - name: worker_citizen_country
+        description: |
+          {{ doc("int_contract_country_mapping__worker_citizen_country") }}  
 
       - name: worker_legal_company_name
         description: |
@@ -1226,3 +1226,15 @@ models:
       - name: ic_has_health_insurance
         description: |
           {{ doc("int_contracts__ic_has_health_insurance") }}
+
+      - name: contract_owning_legal_entity_id
+        description: |
+          {{ doc("int_contract_country_mapping__contract_owning_legal_entity_id") }}
+
+      - name: contract_owning_legal_entity_country
+        description: |
+          {{ doc("int_contract_country_mapping__contract_owning_legal_entity_country") }}
+
+      - name: client_legal_entity_country
+        description: |
+          {{ doc("int_contract_country_mapping__client_legal_entity_country") }}

@@ -28,6 +28,10 @@ models:
         description: |
           {{ doc("int_contract_country_mapping__contract_country") }}
 
+      - name: contract_state
+        description: |
+          {{ doc("int_contract_country_mapping__contract_state") }}
+
       - name: worker_residential_country
         description: |
           {{ doc("int_contract_country_mapping__worker_residential_country") }}
@@ -50,12 +54,10 @@ models:
 
       - name: contract_owning_legal_entity_country
         description: |
-          {{ doc("int_contract_country_mapping_contract_owning_legal_entity_country") }}
+          {{ doc("int_contract_country_mapping__contract_owning_legal_entity_country") }}
 
       - name: client_legal_entity_id
         description: |
           {{ doc("int_contract_country_mapping__client_legal_entity_id") }}
 
-      - name: client_legal_entity_country
-        description: |
-          {{ doc("int_contract_country_mapping__client_legal_entity_country") }}
+

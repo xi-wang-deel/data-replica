@@ -30,6 +30,8 @@ with final as (
         organization_id,
         hris_profile_id,
         team_id,
+        contract_owning_legal_entity_id,
+        client_legal_entity_id,
 
         -- Contract Core Info
         -- This group collects info mainly from the source contract table and for mainly fields that are common to all contract types.
@@ -40,8 +42,10 @@ with final as (
         status as contract_status,
         admin_dash_link,
         job_title_name,
-        country,
-        state,
+        contract_country,
+        contract_state,
+        client_legal_entity_country,
+        contract_owning_legal_entity_country,
         employment_country,
         employment_state_final,
         is_usp_embedded_contract,
@@ -180,7 +184,9 @@ with final as (
         worker_email,
         worker_country,
         worker_date_of_birth,
-        worker_nationality,
+        worker_citizen_country,
+        worker_residential_country,
+        worker_tax_residence_country,
 
         -- Client fields
         -- Fields related to the information about the client profile of the contract.

@@ -71,7 +71,7 @@ gp_contracts as (
         o.onboarding_completed_at,
         fc.created_at,
         fc.expected_end_date as completion_date,
-        fc.state,
+        fc.contract_state as state,
         fc.creator_profile_id,
         p.is_deel_employee as is_creator_deel_employee,
         p.email as creator_email,

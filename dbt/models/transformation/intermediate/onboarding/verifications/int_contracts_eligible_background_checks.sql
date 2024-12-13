@@ -11,7 +11,7 @@ with contracts as (
     select
         contract_id,
         contract_oid,
-        coalesce(worker_residential_country, country) as country,
+        coalesce(worker_residential_country, contract_country) as country,
         created_at
     from {{ ref('int_contracts') }}
 ),

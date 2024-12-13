@@ -35,7 +35,7 @@ contracts_activity as (
                 then 'usp'
             else contract_type_main
         end as contract_type_main,
-        country,
+        contract_country as country,
         date_trunc(month, activated_at::date) as activated_month
     from {{ ref('int_contracts') }}
     where activated_at is not null

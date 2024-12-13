@@ -65,7 +65,7 @@
             client_profile_id as profile_id,
             termination_id as tech_id,
             contract_oid,
-            country,
+            contract_country as country,
             worker_profile_id as contractor_profile_id,
             termination_reason,
             expected_end_date,

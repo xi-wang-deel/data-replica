@@ -453,7 +453,8 @@ final as (
         client_profiles.legal_client_profile_id,
         client_profiles.user_id as client_user_id,
         client_country.numeric as client_country_id,
-        contracts.client_legal_entity_id,
+        coalesce(ccm.client_legal_entity_id, contracts.client_legal_entity_id) as client_legal_entity_id,  --use the old source if missing in ccm model
+        ccm.contract_owning_legal_entity_id,
         coalesce(base_team.organization_id, employee_org.organization_id) as organization_id,
         org_country.numeric as org_country_id,
         coalesce(contracts.team_id, employee_org.team_id) as team_id,
@@ -501,8 +502,10 @@ final as (
                 and embedded.has_embedded_payroll_enabled = true then 'usp'
             else bucm.primary_product_code
         end as primary_product_code,
-        contracts.state,
-        contracts.country,
+        iff(contracts.contract_type_main is not null, ccm.contract_state, contracts.state) as contract_state,
+        iff(contracts.contract_type_main is not null, ccm.contract_country, contracts.country) as contract_country,
+        ccm.client_legal_entity_country,
+        ccm.contract_owning_legal_entity_country,
         contracts.timezone,
         contracts.who_reports,
         contracts.note,
@@ -692,9 +695,9 @@ final as (
         worker_country.official_name as worker_country_official_name,
         worker_country.deel_region as worker_country_deel_region,
         worker_country.sub_region as worker_country_sub_region,
-        coalesce(worker_profiles.citizen_country, eor_sow.employee_nationality) as worker_citizen_country,
-        worker_profiles.residential_country as worker_residential_country,
-        worker_profiles.tax_residence_country as worker_tax_residence_country,
+        ccm.worker_citizen_country,
+        ccm.worker_residential_country,
+        ccm.worker_tax_residence_country,
         worker_profiles.legal_company_name as worker_legal_company_name,
         worker_profiles.company_country as worker_company_country,
         worker_profiles.domain as worker_domain,
@@ -945,8 +948,10 @@ final as (
             on contracts.contract_id = shield_contracts.contract_id
         left join {{ ref('stg_deel_public__shield_agreements') }} as shield_aggreements
             on shield_contracts.shield_agreement_datum_id = shield_aggreements.shield_agreement_id
+        left join {{ ref('int_contract_country_mapping') }} as ccm
+            on contracts.contract_id = ccm.contract_id
         left join {{ ref('stg_deel_public__legal_entities') }} as le
-            on contracts.client_legal_entity_id = le.legal_entity_id
+            on ccm.client_legal_entity_id = le.legal_entity_id
         left join {{ ref('stg_deel_public__profile') }} as emp
             on eor_contracts.employee_profile_id = emp.profile_id
         left join {{ ref('stg_deel_transitions__contract_transitions') }} as ctr_new
@@ -1020,7 +1025,7 @@ final as (
         left join contract_revenues as cr
             on contracts.contract_id = cr.contract_id
         left join embedded_contracts as embedded
-            on contracts.client_legal_entity_id = embedded.payroll_legal_entity_id
+            on ccm.client_legal_entity_id = embedded.payroll_legal_entity_id
         left join mobility_flags as mobility_rev
             on contracts.contract_id = mobility_rev.contract_id
         left join contract_field_skip_reasons as sr
@@ -1046,7 +1051,7 @@ final as (
         left join {{ ref('countries') }} as client_country
             on client_profiles.country = client_country.alpha_2
         left join {{ ref('countries') }} as worker_country
-            on worker_profiles.country = worker_country.alpha_2
+            on worker_profiles.residential_country = worker_country.alpha_2
         left join {{ ref('countries') }} as employment_country
             on coalesce(et.country, eor_contracts.employment_country) = employment_country.alpha_2
 )

@@ -9,45 +9,45 @@
 
 with final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['all_contracts_activity.organization_id', 'fact_contracts.country']) }} as unique_key,
-        all_contracts_activity.organization_id,
-        int_contract_milestone_dates.activated_at,
-        fact_contracts.country,
-        min(int_contract_milestone_dates.activated_at) as first_contract_activated_at,
+        {{ dbt_utils.generate_surrogate_key(['contracts_activity.organization_id', 'fact_contracts.contract_country']) }} as unique_key,
+        contracts_activity.organization_id,
+        contract_milestones.activated_at,
+        fact_contracts.contract_country as country,
+        min(contract_milestones.activated_at) as first_contract_activated_at,
         min(case
-            when int_contract_milestone_dates.contract_type_group = 'hris'
-                then int_contract_milestone_dates.activated_at
+            when contract_milestones.contract_type_group = 'hris'
+                then contract_milestones.activated_at
         end) as hris_first_contract_activated_at,
         min(case
-            when int_contract_milestone_dates.contract_type_group = 'gp'
-                then int_contract_milestone_dates.activated_at
+            when contract_milestones.contract_type_group = 'gp'
+                then contract_milestones.activated_at
         end) as gp_first_contract_activated_at,
         min(case
-            when int_contract_milestone_dates.contract_type_group = 'eor'
-                then int_contract_milestone_dates.activated_at
+            when contract_milestones.contract_type_group = 'eor'
+                then contract_milestones.activated_at
         end) as eor_first_contract_activated_at,
         min(case
             when
-                int_contract_milestone_dates.contract_type_group not in
+                contract_milestones.contract_type_group not in
                 ('hris', 'gp', 'eor')
-                then int_contract_milestone_dates.activated_at
+                then contract_milestones.activated_at
         end) as ic_first_contract_activated_at
-    from {{ ref('int_contract_activity_daily') }} as all_contracts_activity
-        inner join {{ ref('int_contract_milestone_dates') }} as int_contract_milestone_dates
-            on all_contracts_activity.contract_oid = int_contract_milestone_dates.contract_oid
+    from {{ ref('int_contract_activity_daily') }} as contracts_activity
+        inner join {{ ref('int_contract_milestone_dates') }} as contract_milestones
+            on contracts_activity.contract_oid = contract_milestones.contract_oid
         inner join {{ ref('int_contracts') }} as fact_contracts
-            on all_contracts_activity.contract_id = fact_contracts.contract_id
-    where all_contracts_activity.is_active_on_date = true
+            on contracts_activity.contract_id = fact_contracts.contract_id
+    where contracts_activity.is_active_on_date = true
     group by
-        all_contracts_activity.organization_id,
-        fact_contracts.country,
-        int_contract_milestone_dates.activated_at
+        contracts_activity.organization_id,
+        fact_contracts.contract_country,
+        contract_milestones.activated_at
     qualify row_number() over (
         partition by
-            all_contracts_activity.organization_id,
-            fact_contracts.country
+            contracts_activity.organization_id,
+            fact_contracts.contract_country
         order by
-            int_contract_milestone_dates.activated_at
+            contract_milestones.activated_at
     ) = 1
 )
 

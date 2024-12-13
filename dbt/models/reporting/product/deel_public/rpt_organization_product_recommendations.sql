@@ -1,3 +1,5 @@
+-- rpt_organization_product_recommendations
+
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
@@ -115,10 +117,10 @@ webpage_and_app_intent as (
         {% endfor %}
 
         -- looping through each condition defined in web_intent_values
-        {% for view in web_intent_values %}
+    {% for view in web_intent_values %}
             count(distinct case when int_amplitude_events.event_type = 'Page View' and contains(int_amplitude_events.page_path, '{{ view.path }}') then int_amplitude_events.event_uuid end) as {{ view.name }} --noqa
-            {% if not loop.last %},{% endif %}
-        {% endfor %}
+        {% if not loop.last %},{% endif %}
+    {% endfor %}
 
     from int_amplitude_events
         inner join base_profile_organization_mapping
@@ -147,10 +149,10 @@ opportunities as (
     select
         account_id,
         -- looping through each condition defined in product_codes
-        {% for product in product_codes %}
-            count(distinct case when contains(product_code_list, '{{ product.code }}') then opportunity_id end) as {{ product.name }}
-            {% if not loop.last %},{% endif %}
-        {% endfor %}
+        {% for product in product_codes %} --noqa
+            count(distinct case when contains(product_code_list, '{{ product.code }}') then opportunity_id end) as {{ product.name }} --noqa
+            {% if not loop.last %},{% endif %} --noqa
+        {% endfor %} --noqa
     from
         {{ ref('int_salesforce_opportunities') }}
     group by 1
@@ -159,7 +161,7 @@ opportunities as (
 contract_measures as (
     select
         organization_id,
-        count(distinct country) as contract_countries
+        count(distinct contract_country) as contract_countries
     from {{ ref('int_contracts') }}
     group by
         1

@@ -14,7 +14,7 @@ with country_assignments as (
 
 contracts as (
     select
-        employment_country,
+        contract_country as employment_country,
         count_if(contract_type_main = 'gp') as gp_active_contracts,
         count_if(contract_type_main = 'eor') as eor_active_contracts,
         count_if(contract_type_main = 'ic') as ic_active_contracts,

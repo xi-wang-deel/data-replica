@@ -171,6 +171,7 @@ final as (
         c.contract_id,
         contracts.client_profile_id,
         contracts.client_legal_entity_id,
+        contracts.contract_owning_legal_entity_id,
         contracts.worker_profile_id,
         contracts.organization_id,
         contracts.team_id,
@@ -184,8 +185,10 @@ final as (
         contracts.status,
         contracts.admin_dash_link,
         contracts.job_title_name,
-        contracts.country,
-        contracts.state,
+        contracts.contract_country,
+        contracts.contract_state,
+        contracts.client_legal_entity_country,
+        contracts.contract_owning_legal_entity_country,
         contracts.employment_country,
         contracts.employment_state_final,
         contracts.business_unit,
@@ -297,7 +300,9 @@ final as (
         contracts.worker_email,
         contracts.worker_country,
         hris.date_of_birth as worker_date_of_birth,
-        hris.nationality as worker_nationality,
+        contracts.worker_citizen_country,
+        contracts.worker_residential_country,
+        contracts.worker_tax_residence_country,
         time_offs.has_time_off_activity_last_90d,
 
         -- Client fields
@@ -310,7 +315,7 @@ final as (
         coalesce(
             iff(contracts.billing_country_code = 'Unknown', null, contracts.billing_country_code),
             iff(contracts.legal_entity_country_code = 'Unknown', null, contracts.legal_entity_country_code),
-            contracts.country
+            contracts.contract_country
         ) as hiring_country,
         contracts.organization_country_code,
         contracts.company_size_segment,

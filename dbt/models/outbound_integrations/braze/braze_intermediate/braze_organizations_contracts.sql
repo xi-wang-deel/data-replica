@@ -35,22 +35,22 @@ final as (
             )
         ) as has_active_shield,
         max(coalesce(has_mobility_management_fee_subscription, false)) as has_active_immigration,
-        listagg(distinct case when contract_type = 'eor' then country end, ', ')
-        within group (order by case when contract_type = 'eor' then country end) as active_eor_country_list,
+        listagg(distinct case when contract_type = 'eor' then contract_country end, ', ')
+        within group (order by case when contract_type = 'eor' then contract_country end) as active_eor_country_list,
         listagg(
             distinct case
                 when contract_type in ('payg_tasks', 'pay_as_you_go_time_based', 'ongoing_time_based', 'payg_milestones')
-                    then country
+                    then contract_country
             end, ', '
         )
         within group (order by case
             when contract_type in ('payg_tasks', 'pay_as_you_go_time_based', 'ongoing_time_based', 'payg_milestones')
-                then country
+                then contract_country
         end) as active_ic_country_list,
-        listagg(distinct case when contract_type = 'global_payroll' then country end, ', ')
-        within group (order by case when contract_type = 'global_payroll' then country end) as active_gp_country_list,
-        listagg(distinct case when coalesce(has_mobility_management_fee_subscription, false) = true then country end, ', ')
-        within group (order by case when coalesce(has_mobility_management_fee_subscription, false) = true then country end)
+        listagg(distinct case when contract_type = 'global_payroll' then contract_country end, ', ')
+        within group (order by case when contract_type = 'global_payroll' then contract_country end) as active_gp_country_list,
+        listagg(distinct case when coalesce(has_mobility_management_fee_subscription, false) = true then contract_country end, ', ')
+        within group (order by case when coalesce(has_mobility_management_fee_subscription, false) = true then contract_country end)
             as active_immigration_country_list,
         max(contract_type = 'peo') as has_active_peo,
         max(is_hourly_compensation = true) as has_hourly_compensated_worker,

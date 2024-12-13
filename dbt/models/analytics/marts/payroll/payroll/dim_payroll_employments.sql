@@ -61,7 +61,7 @@ final as (
         contracts.status as contract_status,
         active_contracts.is_active_now,
         contracts.contract_type,
-        contracts.country,
+        contracts.contract_country as country,
         onboarding_integration.vendor,
 
         -- Numerics

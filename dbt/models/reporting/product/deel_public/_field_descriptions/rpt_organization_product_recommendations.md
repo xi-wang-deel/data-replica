@@ -1,5 +1,3 @@
-
-
 # rpt_organization_product_recommendations
 
 {% docs rpt_organization_product_recommendations__organization_id %}

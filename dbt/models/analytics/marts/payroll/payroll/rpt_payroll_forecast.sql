@@ -14,7 +14,7 @@ with contracts as (
         c.activated_at::date as start_date,
         c.deactivated_at::date as end_date,
         c.status,
-        c.country,
+        c.contract_country as country,
         c.admin_dash_link,
         et.annualized_compensation_estimated as salary,
         et.compensation_currency as salary_currency,

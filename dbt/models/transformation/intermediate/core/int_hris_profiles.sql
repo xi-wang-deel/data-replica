@@ -21,7 +21,7 @@ enriched_hris_profiles as (
             as total_active_shield_contracts,
         sum(iff(contracts.contract_type_main = 'eor' and contracts.is_active_now = true, 1, 0)) as total_active_eor_contracts,
         coalesce(
-            count(distinct case when contracts.is_active_now = true then contracts.country end) > 1,
+            count(distinct case when contracts.is_active_now = true then contracts.contract_country end) > 1,
             false
         ) as has_active_contracts_from_multiple_countries,
         coalesce(max(contracts.is_contract_misclassification_assesment_eligible), false) as is_hris_profile_misclass_assesment_eligible,

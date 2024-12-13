@@ -126,7 +126,7 @@ ic_offboardings as ( -- grab all ic contracts with a completion date in any give
         null as eor_anticipated_or_realized_end_date,
         fact_c.expected_end_date,
         fact_c.termination_reason,
-        fact_c.country,
+        fact_c.contract_country as country,
         null as management_fee_usd,
         null as eor_management_commission
     from {{ ref('int_contracts') }} as fact_c

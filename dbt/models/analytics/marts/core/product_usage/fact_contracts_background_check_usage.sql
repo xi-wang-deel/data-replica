@@ -35,7 +35,7 @@ final as (
         contracts.activated_at as contract_activated_at,
         contracts.contract_type_main,
         contracts.job_title,
-        coalesce(contracts.employment_country, contracts.country) as contract_country,
+        contracts.contract_country,
         contracts.created_at as contract_created_at,
         org.account_csm_segment as organization_segment,
         org.legal_entity_country_code as organization_country,
