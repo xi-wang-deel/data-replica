@@ -305,6 +305,52 @@ funding as (
     qualify row_number() over (partition by payroll_event_external_id order by funding_updated_at desc) = 1
 ),
 
+data_contracts_changed as (
+       select payroll_event_id,
+        count(*) as count_data_changes_in_contracts
+from {{ ref('data_changes_management_logs') }} dc
+    left join {{ ref('int_deel_employment_payroll_events_joined') }} pe
+        on pe.contract_oid = dc.employee_contract_oid and synced_at::date >= cycle_start_date and synced_at::date <= cycle_end_date
+where status = 'UPDATED'
+    and pe.payroll_event_id is not null
+group by all
+    ),
+
+employee_status as (
+select payroll_event_id,
+        count(distinct case when employee_status = 'starter' then contract_oid else null end) as count_starter_contracts,
+        count(distinct case when employee_status = 'leaver' then contract_oid else null end) as count_leaver_contracts
+from {{ ref('int_deel_employment_payroll_events_joined') }}
+group by all
+),
+
+pre_submission_documents as (
+select payroll_event_external_id,
+        count(distinct client_payroll_input_file_id) as count_pre_submission_documents
+from {{ ref('dim_gp_client_input_files') }}
+where file_status = 'ACTIVE'
+group by all
+),
+
+expenses as (
+select payroll_event_id,
+        count(distinct contract_id) as count_contracts_with_expense
+from {{ ref('stg_deel_public__expense_requests') }}
+where status = 'APPROVED'
+group by all
+),
+
+payroll_packages as (
+select pp.payroll_event_external_id,
+        max(case when pp.package_type = 'timeoffReport' then 1 else 0 end) as has_time_off_report,
+        max(case when cd.document_name = 'Pension' then 1 else 0 end) as has_pension_report,
+        max(case when cd.document_name = 'Timesheet Summary' then 1 else 0 end) as has_timesheet_report
+from {{ ref('payroll_packages') }} pp
+    left join {{ ref('fact_gp_customer_deliverables') }} cd
+        on cd.customer_deliverable_id = pp.customer_deliverable_id
+group by all
+),
+
 final as (
     select
         -- IDs
@@ -374,6 +420,11 @@ final as (
         zpt.count_payroll_adjustments_tickets,
         zpt.count_payroll_payouts_tickets,
         funding.funding_amount,
+        data_contracts_changed.count_data_changes_in_contracts,
+        employee_status.count_starter_contracts,
+        employee_status.count_leaver_contracts,
+        pre_submission_documents.count_pre_submission_documents,
+        expenses.count_contracts_with_expense,
 
         -- Booleans
         pe.has_gl_generation_error, --flag with accurate information from 16th Feb, the date when the database in the backend was created
@@ -417,6 +468,16 @@ final as (
         coalesce(date_trunc(day, pe.payroll_setting_deactivated_at) <= pe.cycle_start_date, false) as is_cycle_post_deactivation,
         vm.legal_entity_id is not null as has_payroll_vendor_integration,
         coalesce(ca.is_active = false, false) as is_pcc_cycle_deactivated,
+        iff(crc.count_client_report_contracts is not null, true, false) as has_client_payroll_report,
+        iff(items.employments_w_recurring_items is not null, true, false) as has_recurring_payroll_items_report,
+        iff(data_contracts_changed.payroll_event_id is not null, true, false) as has_contracts_data_changes,
+        iff(employee_status.count_starter_contracts > 0, true, false) as has_starter_contracts,
+        iff(employee_status.count_leaver_contracts > 0, true, false) as has_leaver_contracts,
+        iff(pre_submission_documents.payroll_event_external_id is not null, true, false) as has_pre_submission_documents,
+        iff(expenses.payroll_event_id is not null, true, false) as has_expenses,
+        iff(payroll_packages.has_time_off_report = 1, true, false) as has_time_off_report,
+        iff(payroll_packages.has_pension_report = 1, true, false) as has_pension_report,
+        iff(payroll_packages.has_timesheet_report = 1, true, false) as has_timesheet_report,
 
 
         -- Dates
@@ -503,6 +564,16 @@ final as (
             on pe.payroll_event_id = ca.payroll_event_id
         left join funding
             on pe.payroll_event_id = funding.payroll_event_external_id
+        left join data_contracts_changed
+            on data_contracts_changed.payroll_event_id = pe.payroll_event_id
+        left join employee_status
+            on employee_status.payroll_event_id = pe.payroll_event_id
+        left join pre_submission_documents
+            on pre_submission_documents.payroll_event_external_id = pe.payroll_event_id
+        left join expenses
+            on expenses.payroll_event_id = pe.payroll_event_id
+        left join payroll_packages
+            on payroll_packages.payroll_event_external_id = pe.payroll_event_id
 )
 
 select *

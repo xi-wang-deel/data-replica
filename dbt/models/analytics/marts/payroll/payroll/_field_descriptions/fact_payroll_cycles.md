@@ -436,3 +436,63 @@ The user_id of the PRM who took action on the cycle in PCC
 {% docs fact_payroll_cycles__expected_auto_published_date %}
 The expected date when payslips in the cycle should be auto published
 {% enddocs %}
+
+{% docs fact_payroll_cycles__count_data_changes_in_contracts %}
+Number of the data changes in contracts between the cycle start and end date
+{% enddocs %}
+
+{% docs fact_payroll_cycles__count_starter_contracts %}
+Number of contracts with label 'Starter' in cycle
+{% enddocs %}
+
+{% docs fact_payroll_cycles__count_leaver_contracts %}
+Number of contracts with label 'Leaver' in cycle
+{% enddocs %}
+
+{% docs fact_payroll_cycles__count_pre_submission_documents %}
+Number of the pre submission documents in the cycle
+{% enddocs %}
+
+{% docs fact_payroll_cycles__count_contracts_with_expense %}
+Number of contracts with expenses.
+{% enddocs %}
+
+{% docs fact_payroll_cycles__has_client_payroll_report %}
+Flag if cycle has client payroll report uploaded
+{% enddocs %}
+
+{% docs fact_payroll_cycles__has_recurring_payroll_items_report %}
+Flag if cycle has recurring payroll items report uploaded
+{% enddocs %}
+
+{% docs fact_payroll_cycles__has_contracts_data_changes %}
+Flag if between cycle start and cycle end there were changes in contract data
+{% enddocs %}
+
+{% docs fact_payroll_cycles__has_starter_contracts %}
+Flag if cycle has contracts with 'Starter' label
+{% enddocs %}
+
+{% docs fact_payroll_cycles__has_leaver_contracts %}
+Flag if cycle has contracts with 'Leaver' label
+{% enddocs %}
+
+{% docs fact_payroll_cycles__has_pre_submission_documents %}
+Flag if cycle has pre submission documents uploaded
+{% enddocs %}
+
+{% docs fact_payroll_cycles__has_gp_expenses %}
+Flag if cycle has gp expenses
+{% enddocs %}
+
+{% docs fact_payroll_cycles__has_time_off_report %}
+Flag if cycle has time off report uploaded
+{% enddocs %}
+
+{% docs fact_payroll_cycles__has_pension_report %}
+Flag if cycle has pension report uploaded
+{% enddocs %}
+
+{% docs fact_payroll_cycles__has_timesheet_report %}
+Flag if cycle has timesheet report uploaded
+{% enddocs %}

@@ -489,6 +489,66 @@ models:
       - name: expected_auto_published_date
         description: |
           {{ doc("fact_payroll_cycles__expected_auto_published_date") }}  
-                
+
+      - name: count_data_changes_in_contracts
+        description: |
+          {{ doc("fact_payroll_cycles__count_data_changes_in_contracts") }} 
+
+      - name: count_starter_contracts
+        description: |
+          {{ doc("fact_payroll_cycles__count_starter_contracts") }} 
+
+      - name: count_leaver_contracts
+        description: |
+          {{ doc("fact_payroll_cycles__count_leaver_contracts") }} 
+
+      - name: count_pre_submission_documents
+        description: |
+          {{ doc("fact_payroll_cycles__count_pre_submission_documents") }} 
+
+      - name: count_contracts_with_expense
+        description: |
+          {{ doc("fact_payroll_cycles__count_contracts_with_expense") }} 
+
+      - name: has_client_payroll_report
+        description: |
+          {{ doc("fact_payroll_cycles__has_client_payroll_report") }} 
+
+      - name: has_recurring_payroll_items_report
+        description: |
+          {{ doc("fact_payroll_cycles__has_recurring_payroll_items_report") }} 
+
+      - name: has_contracts_data_changes
+        description: |
+          {{ doc("fact_payroll_cycles__has_contracts_data_changes") }} 
+
+      - name: has_starter_contracts
+        description: |
+          {{ doc("fact_payroll_cycles__has_starter_contracts") }} 
+
+      - name: has_leaver_contracts
+        description: |
+          {{ doc("fact_payroll_cycles__has_leaver_contracts") }} 
+
+      - name: has_pre_submission_documents
+        description: |
+          {{ doc("fact_payroll_cycles__has_pre_submission_documents") }} 
+
+      - name: has_gp_expenses
+        description: |
+          {{ doc("fact_payroll_cycles__has_gp_expenses") }} 
+
+      - name: has_time_off_report
+        description: |
+          {{ doc("fact_payroll_cycles__has_time_off_report") }} 
+
+      - name: has_pension_report
+        description: |
+          {{ doc("fact_payroll_cycles__has_pension_report") }} 
+
+      - name: has_timesheet_report
+        description: |
+          {{ doc("fact_payroll_cycles__has_timesheet_report") }} 
+
 
                 
