@@ -1,4 +1,4 @@
-# int_legal_entity__first_eor_msa_signed_at
+# int_legal_entity
 
 {% docs int_legal_entity__first_eor_msa_signed_at %}
 Timestamp when the client signed their first EOR MSA
@@ -23,4 +23,64 @@ Timestamp when client (legal entity) was added to the PEO Prospect Tracker
 {% docs int_legal_entity__payroll_type %}
 The payroll type based on the payroll settings for entities. 
 Values can be PAYROLL_CONNECT, US_PAYROLL, GP, EOR, PEO and NOT_AVAILABLE for entities without payroll settings created 
+{% enddocs %}
+
+{% docs int_legal_entity__count_total_contracts_active %}
+Total number of active contracts
+{% enddocs %}
+
+{% docs int_legal_entity__count_eor_contracts_active %}
+Total number of active contracts, only for EOR contracts
+{% enddocs %}
+
+{% docs int_legal_entity__count_milestone_contracts_active %}
+Total number of active contracts, only for milestone contracts
+{% enddocs %}
+
+{% docs int_legal_entity__count_fixed_contracts_active %}
+Total number of active contracts, only for ongoing_time_based contracts
+{% enddocs %}
+
+{% docs int_legal_entity__count_payg_contracts_active %}
+Total number of active contracts, only for pay_as_you_go_time_based and payg_tasks contracts
+{% enddocs %}
+
+{% docs int_legal_entity__count_shielded_contracts_active %}
+Total number of active contracts, only for shielded contracts
+{% enddocs %}
+
+{% docs int_legal_entity__count_hris_contracts_active %}
+Total number of active contracts, only for HRIS contracts
+{% enddocs %}
+
+{% docs int_legal_entity__count_gp_contracts_active %}
+Total number of active contracts, only for Global Payroll contracts
+{% enddocs %}
+
+{% docs int_legal_entity__count_peo_contracts_active %}
+Total number of active contracts, only for PEO contracts
+{% enddocs %}
+
+{% docs int_legal_entity__count_total_contracts_active_w_work_visa %}
+Total number of active contracts, only for EOR contracts with active work visa
+{% enddocs %}
+
+{% docs int_legal_entity__count_total_contracts_active_w_premium %}
+Total number of active contracts, only for premium contracts
+{% enddocs %}
+
+{% docs int_legal_entity__count_eor_contracts_active_with_mobility %}
+Total number of active contracts, only for EOR contracts with mobility
+{% enddocs %}
+
+{% docs int_legal_entity__count_hourly_eor_contracts_active %}
+Total number of active hourly EOR contracts
+{% enddocs %}
+
+{% docs int_legal_entity__count_usp_contracts_active %}
+Total number of active contracts, only for USP embedded contracts
+{% enddocs %}
+
+{% docs int_legal_entity__count_hris_not_lw_contracts_active %}
+Total number of active contracts, only for HRIS contracts with not light weight app experience
 {% enddocs %}

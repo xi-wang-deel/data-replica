@@ -47,6 +47,22 @@ with final as (
         sequence_number_of_entity_per_org,
         credit_limit,
         insurance_amount,
+        /* count of active contracts dimensions */
+        count_total_contracts_active,
+        count_eor_contracts_active,
+        count_milestone_contracts_active,
+        count_fixed_contracts_active,
+        count_payg_contracts_active,
+        count_shielded_contracts_active,
+        count_hris_contracts_active,
+        count_gp_contracts_active,
+        count_peo_contracts_active,
+        count_total_contracts_active_w_work_visa,
+        count_total_contracts_active_w_premium,
+        count_eor_contracts_active_with_mobility,
+        count_hourly_eor_contracts_active,
+        count_usp_contracts_active,
+        count_hris_not_lw_contracts_active,
 
         -- Booleans
         is_deel_shield,

@@ -101,7 +101,6 @@ payroll_entity as (
     from {{ ref('int_payroll_entities_enriched') }}
 ),
 
-
 payroll_type as (
     select
         payroll_legal_entity_id,
@@ -117,6 +116,75 @@ payroll_type as (
         all records will have the same payroll type therefore any record is suitable in the logic
     */
     qualify row_number() over (partition by payroll_legal_entity_id order by is_payroll_entity_setting_active desc) = 1
+),
+
+/*
+    Mirroring logic in dim_organization.sql but adapted to entity level to get count of active contracts for CLIENT entities
+ */
+client_legal_active_contracts as (
+    select
+        aca.client_legal_entity_id,
+        count(distinct aca.contract_id) as count_total_contracts_active,
+        count(distinct iff(aca.contract_type_main = 'eor', aca.contract_oid, null)) as count_eor_contracts_active,
+        count(distinct iff(aca.contract_type_group = 'milestone', aca.contract_oid, null)) as count_milestone_contracts_active,
+        count(distinct iff(aca.contract_type_group = 'fixed', aca.contract_oid, null)) as count_fixed_contracts_active,
+        count(distinct iff(aca.contract_type_group = 'payg', aca.contract_oid, null)) as count_payg_contracts_active,
+        count(
+            distinct iff(aca.contract_type_main = 'ic' and aca.is_shielded = true, aca.contract_oid, null)
+        ) as count_shielded_contracts_active,
+        count(distinct iff(aca.contract_type_group = 'hris', aca.contract_oid, null)) as count_hris_contracts_active,
+        count(distinct iff(aca.contract_type_group = 'gp', aca.contract_oid, null)) as count_gp_contracts_active,
+        count(distinct iff(aca.contract_type_group = 'peo', aca.contract_oid, null)) as count_peo_contracts_active,
+        count(distinct iff(fc.eor_has_work_visa = true, aca.contract_oid, null)) as count_total_contracts_active_w_work_visa,
+        count(distinct iff(fc.ic_is_premium_active = true, aca.contract_oid, null)) as count_total_contracts_active_w_premium,
+        count(distinct iff(fec.has_mobility_management_fee_revenue = true, aca.contract_oid, null)) as count_eor_contracts_active_with_mobility,
+        count(distinct iff(fc.contract_type = 'eor' and fc.is_hourly_compensation, aca.contract_oid, null))
+            as count_hourly_eor_contracts_active,
+        count(distinct iff(aca.is_usp_embedded_contract = true, aca.contract_oid, null)) as count_usp_contracts_active,
+        count(distinct iff(aca.contract_type_group = 'hris' and not hp.is_app_experience_lightweight, aca.contract_oid, null)
+        ) as count_hris_not_lw_contracts_active
+    from
+        {{ ref('int_contract_activity_daily') }} as aca
+        inner join {{ ref('int_contracts') }} as fc
+            on aca.contract_oid = fc.contract_oid
+        left join {{ ref('int_eor_contracts') }} as fec
+            on fc.contract_id = fec.contract_id
+        left join {{ ref('int_hris_profiles') }} as hp
+            on fc.hris_profile_id = hp.hris_profile_id
+    where
+        to_char(aca.date, 'YYYY-MM') = to_char(current_timestamp(), 'YYYY-MM')
+        and aca.is_month_last_day_or_now = 1
+        and aca.is_active_on_date = true
+    group by 1
+),
+
+/*
+    Mirroring logic in dim_organization.sql but adapted to entity level to get count of active contracts for EOR entities
+ */
+eor_legal_active_contracts as (
+    select
+        eors.legal_entity_id,
+        count(distinct aca.contract_id) as count_total_contracts_active,
+        count(distinct iff(aca.contract_type_main = 'eor', aca.contract_oid, null)) as count_eor_contracts_active,
+        count(distinct iff(fc.eor_has_work_visa = true, aca.contract_oid, null)) as count_total_contracts_active_w_work_visa,
+        count(distinct iff(fec.has_mobility_management_fee_revenue = true, aca.contract_oid, null)) as count_eor_contracts_active_with_mobility,
+        count(distinct iff(fc.contract_type = 'eor' and fc.is_hourly_compensation, aca.contract_oid, null))
+            as count_hourly_eor_contracts_active
+    from
+        {{ ref('int_contract_activity_daily') }} as aca
+        inner join {{ ref('int_contracts') }} as fc
+            on aca.contract_oid = fc.contract_oid
+        inner join {{ ref('int_eor_contracts') }} as fec
+            on fc.contract_id = fec.contract_id
+        inner join {{ ref('int_eors') }} as eors
+            on fec.eor_id = eors.eor_id
+        left join {{ ref('int_hris_profiles') }} as hp
+            on fc.hris_profile_id = hp.hris_profile_id
+    where
+        to_char(aca.date, 'YYYY-MM') = to_char(current_timestamp(), 'YYYY-MM')
+        and aca.is_month_last_day_or_now = 1
+        and aca.is_active_on_date = true
+    group by 1
 ),
 
 final as (
@@ -158,6 +226,25 @@ final as (
         row_number() over (partition by le.organization_id order by le.created_at) as sequence_number_of_entity_per_org,
         cs.credit_limit,
         cs.insurance_amount,
+
+        /* count of active contracts dimensions */
+        coalesce(cac.count_total_contracts_active, eac.count_total_contracts_active, 0) as count_total_contracts_active,
+        coalesce(cac.count_eor_contracts_active, eac.count_eor_contracts_active, 0) as count_eor_contracts_active,
+        coalesce(cac.count_milestone_contracts_active, 0) as count_milestone_contracts_active,
+        coalesce(cac.count_fixed_contracts_active, 0) as count_fixed_contracts_active,
+        coalesce(cac.count_payg_contracts_active, 0) as count_payg_contracts_active,
+        coalesce(cac.count_shielded_contracts_active, 0) as count_shielded_contracts_active,
+        coalesce(cac.count_hris_contracts_active, 0) as count_hris_contracts_active,
+        coalesce(cac.count_gp_contracts_active, 0) as count_gp_contracts_active,
+        coalesce(cac.count_peo_contracts_active, 0) as count_peo_contracts_active,
+        coalesce(cac.count_total_contracts_active_w_work_visa, eac.count_total_contracts_active_w_work_visa, 0)
+            as count_total_contracts_active_w_work_visa,
+        coalesce(cac.count_total_contracts_active_w_premium, 0) as count_total_contracts_active_w_premium,
+        coalesce(cac.count_eor_contracts_active_with_mobility, eac.count_eor_contracts_active_with_mobility, 0)
+            as count_eor_contracts_active_with_mobility,
+        coalesce(cac.count_hourly_eor_contracts_active, eac.count_hourly_eor_contracts_active, 0) as count_hourly_eor_contracts_active,
+        coalesce(cac.count_usp_contracts_active, 0) as count_usp_contracts_active,
+        coalesce(cac.count_hris_not_lw_contracts_active, 0) as count_hris_not_lw_contracts_active,
 
         -- Booleans
         le.is_deel_shield,
@@ -229,6 +316,10 @@ final as (
             on le.legal_entity_id = payroll_entity.payroll_legal_entity_id
         left join payroll_type
             on le.legal_entity_id = payroll_type.payroll_legal_entity_id
+        left join client_legal_active_contracts as cac
+            on le.legal_entity_id = cac.client_legal_entity_id
+        left join eor_legal_active_contracts as eac
+            on le.legal_entity_id = eac.legal_entity_id
 )
 
 select *
