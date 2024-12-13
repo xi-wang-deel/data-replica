@@ -120,7 +120,7 @@ view: compensation_report {
     label: "Country"
     group_label: "Contract fields"
     type: string
-    sql: ${TABLE}.country ;;
+    sql: ${TABLE}.contract_country ;;
     description: "Contract country"
   }
 
@@ -128,7 +128,7 @@ view: compensation_report {
     label: "State"
     group_label: "Contract fields"
     type: string
-    sql: ${TABLE}.state ;;
+    sql: ${TABLE}.contract_state ;;
     description: "Country state (location) of the contract"
   }
 
