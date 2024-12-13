@@ -1981,3 +1981,9 @@ explore: dim_organization {
   }
 
 }
+
+explore: derived_third_party_g2n_mappings {
+  label: "Third Parties and G2N Mappings"
+  view_label: "» Third Parties and G2N Mappings"
+  description: "This explore stores third parties and their mapping to G2N groups"
+}
