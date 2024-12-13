@@ -597,4 +597,16 @@ view: dim_legal_entity {
     sql: ${count_distinct_entities} / nullif(${count_distinct_organizations},0);;
   }
 
+  measure: avg_credit_score_age_days {
+    type: average
+    sql: datediff(day, ${credit_score_updated_date}, current_date);;
+    description: "The average diff between last date credit score updated and current date"
+  }
+
+  measure: median_credit_score_age_days {
+    type: median
+    sql: datediff(day, ${credit_score_updated_date}, current_date);;
+    description: "The average diff between last date credit score updated and current date"
+  }
+
 }

@@ -2153,7 +2153,21 @@ view: dim_organization {
       quarter,
       year
     ]
-    sql: CAST(${TABLE}.first_credit_score_created_at AS TIMESTAMP_NTZ) ;;
+    sql: ${TABLE}.first_credit_score_created_at ;;
+  }
+
+  dimension_group: onboarding_completed {
+    description: "Timestamp of when the onboarding process was completed"
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}.onboarding_completed_at AS TIMESTAMP_NTZ) ;;
   }
 #}
 
@@ -2246,6 +2260,13 @@ view: dim_organization {
       when datediff('day', ${last_payment_date}, current_date()) < 90 then 'Invoice Paid Last 90 days'
       else 'Inactive' end ;;
     description: "Custom dimension for Alviere Wallet rollout to allow to only show orgs that have paid an invoice or that are new"
+  }
+
+  dimension: has_credit_score_before_completed_onboarding{
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: ${first_credit_score_created_date} < ${onboarding_completed_date};;
+    description: "True if org has credit score populated before completed onboarding"
   }
 
 #}
