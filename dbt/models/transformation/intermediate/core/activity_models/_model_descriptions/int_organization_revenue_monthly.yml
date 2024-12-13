@@ -54,6 +54,38 @@ models:
         description: |
           {{ doc("int_contract_revenue_daily__arr_usd") }}
 
+      - name: is_organization_new
+        description: |
+          {{ doc("fact_organization_product_monthly__is_organization_new") }}
+
       - name: is_organization_generating_saas_service_revenue_monthly
         description: |
           {{ doc("int_organization_revenue_monthly__is_organization_generating_saas_service_revenue_monthly") }}
+
+      - name: is_organization_cross_sell
+        description: |
+          {{ doc("fact_organization_product_monthly__is_organization_cross_sell") }}
+
+      - name: new_logo_revenue_usd
+        description: |
+          {{ doc("fact_organization_product_monthly__new_logo_revenue_usd") }}
+
+      - name: cross_sell_revenue_usd
+        description: |
+          {{ doc("fact_organization_product_monthly__cross_sell_revenue_usd") }}
+
+      - name: existing_business_revenue_usd
+        description: |
+          {{ doc("fact_organization_product_monthly__existing_business_revenue_usd") }}
+
+      - name: new_logo_saas_revenue_usd
+        description: |
+          {{ doc("fact_organization_product_monthly__new_logo_saas_revenue_usd") }}
+
+      - name: cross_sell_saas_revenue_usd
+        description: |
+          {{ doc("fact_organization_product_monthly__cross_sell_saas_revenue_usd") }}
+
+      - name: existing_business_saas_revenue_usd
+        description: |
+          {{ doc("fact_organization_product_monthly__existing_business_saas_revenue_usd") }}

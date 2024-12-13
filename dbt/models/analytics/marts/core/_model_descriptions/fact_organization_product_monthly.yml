@@ -432,3 +432,43 @@ models:
       - name: products_win_back_mom
         description: |
           {{ doc("int_retention_organization_product_monthly__products_win_back_mom") }}
+
+      - name: is_organization_new
+        description: |
+          {{ doc("fact_organization_product_monthly__is_organization_new") }}
+
+      - name: is_organization_cross_sell
+        description: |
+          {{ doc("fact_organization_product_monthly__is_organization_cross_sell") }}
+
+      - name: new_logo_revenue_usd
+        description: |
+          {{ doc("fact_organization_product_monthly__new_logo_revenue_usd") }}
+
+      - name: cross_sell_revenue_usd
+        description: |
+          {{ doc("fact_organization_product_monthly__cross_sell_revenue_usd") }}
+
+      - name: existing_business_revenue_usd
+        description: |
+          {{ doc("fact_organization_product_monthly__existing_business_revenue_usd") }}
+
+      - name: existing_business_revenue_usd_mom
+        description: |
+          {{ doc("fact_organization_product_monthly__existing_business_revenue_usd_mom") }}
+
+      - name: new_logo_saas_revenue_usd
+        description: |
+          {{ doc("fact_organization_product_monthly__new_logo_saas_revenue_usd") }}
+
+      - name: cross_sell_saas_revenue_usd
+        description: |
+          {{ doc("fact_organization_product_monthly__cross_sell_saas_revenue_usd") }}
+
+      - name: existing_business_saas_revenue_usd
+        description: |
+          {{ doc("fact_organization_product_monthly__existing_business_saas_revenue_usd") }}
+
+      - name: existing_business_saas_revenue_usd_mom
+        description: |
+          {{ doc("fact_organization_product_monthly__existing_business_saas_revenue_usd_mom") }}

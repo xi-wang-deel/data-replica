@@ -216,6 +216,10 @@ models:
         description: |
           {{ doc("fact_region_segment_monthly__new_organizations") }}
 
+      - name: cross_sell_organizations
+        description: |
+          {{ doc("fact_region_segment_monthly__cross_sell_organizations") }}
+
       - name: opportunities_new_business_sales_qualified_target
         description: |
           {{ doc("stg_google_sheets_deel__horseman_subregion_sqo_targets__sqo_target") }}
@@ -347,3 +351,37 @@ models:
       - name: resource_download_sessions
         description: |
           {{ doc("int_sessions_daily__resource_download_sessions") }}
+          
+
+
+      - name: new_logo_revenue_usd
+        description: |
+          {{ doc("fact_organization_product_monthly__new_logo_revenue_usd") }}
+
+      - name: cross_sell_revenue_usd
+        description: |
+          {{ doc("fact_organization_product_monthly__cross_sell_revenue_usd") }}
+
+      - name: existing_business_revenue_usd
+        description: |
+          {{ doc("fact_organization_product_monthly__existing_business_revenue_usd") }}
+
+      - name: existing_business_revenue_usd_mom
+        description: |
+          {{ doc("fact_organization_product_monthly__existing_business_revenue_usd_mom") }}
+
+      - name: new_logo_saas_revenue_usd
+        description: |
+          {{ doc("fact_organization_product_monthly__new_logo_saas_revenue_usd") }}
+
+      - name: cross_sell_saas_revenue_usd
+        description: |
+          {{ doc("fact_organization_product_monthly__cross_sell_saas_revenue_usd") }}
+
+      - name: existing_business_saas_revenue_usd
+        description: |
+          {{ doc("fact_organization_product_monthly__existing_business_saas_revenue_usd") }}
+
+      - name: existing_business_saas_revenue_usd_mom
+        description: |
+          {{ doc("fact_organization_product_monthly__existing_business_saas_revenue_usd_mom") }}

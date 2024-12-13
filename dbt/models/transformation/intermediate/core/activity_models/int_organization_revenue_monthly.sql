@@ -106,7 +106,8 @@ final as ( -- combine date spine and key revenue metrics at organization level
         rods.organization_id,
         rods.business_unit,
         rods.primary_product_code,
-        coalesce(iols.organization_id is not null, false) as is_organization_new,
+        iff(iols.org_product_lifecycle_status = 'new_logo', true, false) as is_organization_new,
+        iff(iols.org_product_lifecycle_status = 'cross_sell', true, false) as is_organization_cross_sell,
         rcm.contracts_generating_revenue,
         coalesce(round(rmd.new_logo_revenue_usd, 2), 0) as new_logo_revenue_usd,
         coalesce(round(rmd.cross_sell_revenue_usd, 2), 0) as cross_sell_revenue_usd,
@@ -140,7 +141,6 @@ final as ( -- combine date spine and key revenue metrics at organization level
                 and rods.organization_id = iols.organization_id
                 and rods.business_unit = iols.business_unit
                 and rods.primary_product_code = iols.primary_product_code
-                and iols.org_product_lifecycle_status = 'new_logo'
 )
 
 select *

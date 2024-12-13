@@ -84,7 +84,11 @@ models:
 
       - name: new_organizations
         description: |
-          {{ doc("fact_region_segment_monthly__new_organizations") }}         
+          {{ doc("fact_region_segment_monthly__new_organizations") }} 
+
+      - name: cross_sell_organizations
+        description: |
+          {{ doc("fact_region_segment_monthly__cross_sell_organizations") }}
 
       - name: opportunities_sales_qualified
         description: |

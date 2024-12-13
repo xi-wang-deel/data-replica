@@ -29,7 +29,8 @@ organizations as ( -- get active organizations
         count(distinct case when is_organization_active_monthly = true then organization_id end) as active_organizations,
         count(distinct case when is_organization_generating_revenue_monthly = true then organization_id end) as rev_contributing_organizations,
         count(distinct case when is_organization_payable_monthly = true then organization_id end) as payable_organizations,
-        count(distinct case when is_organization_new = true then organization_id end) as new_organizations
+        count(distinct case when is_organization_new = true then organization_id end) as new_organizations,
+        count(distinct case when is_organization_cross_sell = true then organization_id end) as cross_sell_organizations
 
     from {{ ref('fact_organization_product_monthly') }}
     group by all
@@ -56,6 +57,7 @@ final as (
         o.rev_contributing_organizations,
         o.payable_organizations,
         o.new_organizations,
+        o.cross_sell_organizations,
 
         -- Opportunities Sales Qualified
         gtm.opportunities_sales_qualified,

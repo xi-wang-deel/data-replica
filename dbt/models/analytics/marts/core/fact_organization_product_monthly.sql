@@ -268,6 +268,7 @@ final as ( -- join all aggregations together and use date spine to represent all
 
         -- nrr and churn metrics
         rc.is_organization_new,
+        rc.is_organization_cross_sell,
         orm.saas_revenue_usd_0m,
         orm.saas_revenue_usd_12m,
         orm.least_saas_revenue_usd_0m_12m,
