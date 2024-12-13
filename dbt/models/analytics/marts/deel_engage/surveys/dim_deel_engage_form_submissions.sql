@@ -1,0 +1,24 @@
+-- dim_deel_engage_form_submissions.sql
+
+{{
+  config(
+    materialized = 'view',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = 'engage',
+    tags = ['daily', 'engage']
+  )
+}}
+
+with final as (
+    select
+        form_submissions_id,
+        company_user_id,
+        form_id,
+        created_at,
+        updated_at,
+        submitted_at
+    from {{ ref('stg_deel_engage__form_submissions') }}
+
+)
+
+select * from final

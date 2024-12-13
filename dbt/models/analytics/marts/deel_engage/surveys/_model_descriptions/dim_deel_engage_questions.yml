@@ -1,0 +1,62 @@
+version: 2
+
+models:
+  - name: dim_deel_engage_questions
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+      This table contains data about survey questions within deel engage
+      Every survey contains questions which are held in this table
+      This includes questions asked in each module after the completion of a task
+
+    columns:
+      - name: question_id
+        description: |
+          {{ doc("stg_deel_engage__questions__question_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: created_by_company_user_id
+        description: |
+          {{ doc("stg_deel_engage__questions__created_by_company_user_id") }}
+
+      - name: draft_for_id
+        description: |
+          {{ doc("stg_deel_engage__questions__draft_for_id") }}
+  
+      - name: versioned_question_id
+        description: |
+          {{ doc("stg_deel_engage__questions__versioned_question_id") }}
+
+      - name: company_id
+        description: |
+          {{ doc("stg_deel_engage__questions__company_id") }}
+
+      - name: recent_editor_company_user_id
+        description: |
+          {{ doc("stg_deel_engage__questions__recent_editor_company_user_id") }}
+
+      - name: duplicated_from_id
+        description: |
+          {{ doc("stg_deel_engage__questions__duplicated_from_id") }}
+
+      - name: question_text
+        description: |
+          {{ doc("stg_deel_engage__questions__question_text") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_engage__questions__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_engage__questions__updated_at") }}
+
+      - name: published_at
+        description: |
+          {{ doc("stg_deel_engage__questions__published_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_engage__questions___fivetran_synced") }}

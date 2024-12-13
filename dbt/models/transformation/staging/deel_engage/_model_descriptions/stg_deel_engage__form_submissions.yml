@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: stg_deel_engage__form_submissions
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+      This model is for staging the data from the zavvy_public.form_submissions source
+
+    columns:
+      - name: form_submissions_id
+        description: |
+          {{ doc("stg_deel_engage__form_submissions__form_submissions_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: company_user_id
+        description: |
+          {{ doc("stg_deel_engage__form_submissions__company_user_id") }}
+
+      - name: form_id
+        description: |
+          {{ doc("stg_deel_engage__form_submissions__form_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_engage__form_submissions__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_engage__form_submissions__updated_at") }}
+
+      - name: submitted_at
+        description: |
+          {{ doc("stg_deel_engage__form_submissions__submitted_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_engage__form_submissions___fivetran_synced") }}

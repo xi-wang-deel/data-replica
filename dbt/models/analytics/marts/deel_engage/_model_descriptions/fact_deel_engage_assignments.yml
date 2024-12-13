@@ -5,7 +5,8 @@ models:
     config:
       group: deelhr_engage_onboarding
     description:  |
-      This table contains data about assignments within deel engage
+      This table contains data about assignments within deel engage. The model contains Zavvy assignment data. Every module has can have an assignment i.e. a users
+      is assigned to a do a task.
 
     columns:
       - name: unique_key

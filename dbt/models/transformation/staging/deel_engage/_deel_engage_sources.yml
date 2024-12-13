@@ -39,4 +39,10 @@ sources:
       - name: linked_resources
       - name: career_leveling_frameworks
       - name: career_leveling_framework_levels
+      - name: answers
+      - name: answer_option_answers
+      - name: questions
+      - name: form_submissions
+      - name: form_submission_scopes
+      - name: answer_options
       

@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: dim_deel_engage_form_submission_scopes
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+      This model is for the data from the dim deel engage form submission scopes model
+      The scope of the forms that are filled in response to questions asked in the survey are contained in this model
+
+    columns:
+      - name: form_submission_scope_id
+        description: |
+          {{ doc("stg_deel_engage__form_submission_scopes__form_submission_scope_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: form_submission_id
+        description: |
+          {{ doc("stg_deel_engage__form_submission_scopes__form_submission_id") }}
+
+      - name: scopeable_id
+        description: |
+          {{ doc("stg_deel_engage__form_submission_scopes__scopeable_id") }}
+
+      - name: scopeable_type
+        description: |
+          {{ doc("stg_deel_engage__form_submission_scopes__scopeable_type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_engage__form_submission_scopes__form_submission_scope_id") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_engage__form_submission_scopes__form_submission_scope_id") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_engage__form_submission_scopes___fivetran_synced") }}
