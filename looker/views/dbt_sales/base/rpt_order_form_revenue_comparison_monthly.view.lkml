@@ -297,14 +297,14 @@ view: rpt_order_form_revenue_comparison_monthly {
   dimension: number_opportunities {
     type: number
     sql: ${TABLE}.number_opportunities ;;
-    group_label: "Salesforce Opportunity Realization"
+    group_label: "SF Opp Realization"
     description: "Number of Order Form opportunity_id's this month for this organization and primary_product_code."
   }
 
   dimension: has_multiple_opportunities {
     type: yesno
     sql: ${TABLE}.has_multiple_opportunities ;;
-    group_label: "Salesforce Opportunity Realization"
+    group_label: "SF Opp Realization"
     description: "Whether an organization has multiple Order Forms this month with the same primary product.
     If true, then not all the revenue can be associated with the ID chosen in the opportunity_id field."
   }
@@ -312,14 +312,14 @@ view: rpt_order_form_revenue_comparison_monthly {
   dimension: opportunity_id {
     type: string
     sql: ${TABLE}.opportunity_id ;;
-    group_label: "Salesforce Opportunity Realization"
+    group_label: "SF Opp Realization"
     description: "Single Order Form Opportunity ID that was active for the given month, organization, and primary product. If there are multiple opportunities, then the one with the maximal sign date is chosen."
   }
 
   dimension: list_opportunity_ids {
     type: string
     sql: ${TABLE}.list_opportunity_ids ;;
-    group_label: "Salesforce Opportunity Realization"
+    group_label: "SF Opp Realization"
     label: "List Opportunity IDs"
     description: "Comma separated list of all Order Form opportunity_id's that had committed revenue this month for this organization_id and primary_product_code."
   }
@@ -328,14 +328,14 @@ view: rpt_order_form_revenue_comparison_monthly {
     type: time
     timeframes: [month, quarter, year]
     sql: ${TABLE}.opportunity_product_committed_start_month ;;
-    group_label: "Salesforce Opportunity Realization"
+    group_label: "SF Opp Realization"
     description: "For the chosen opportunity_id and primary_product_code, provides the first committed revenue month."
   }
 
   dimension: is_opportunity_product_committed_start_month {
     type: yesno
     sql: ${TABLE}.is_opportunity_product_committed_start_month ;;
-    group_label: "Salesforce Opportunity Realization"
+    group_label: "SF Opp Realization"
     description: "Whether the reporting_month is equal to opportunity_product_committed_start_month.
     I.e. this month is the first month that the opportunity's product has Committed Revenue."
   }
@@ -344,42 +344,42 @@ view: rpt_order_form_revenue_comparison_monthly {
     type: time
     timeframes: [month, quarter, year]
     sql: ${TABLE}.first_realized_month ;;
-    group_label: "Salesforce Opportunity Realization"
+    group_label: "SF Opp Realization"
     description: "The first month when Revenue was Realized for this opportunity and product. This month is always on or after the Committed Start Month."
   }
 
   dimension: had_first_realized_month {
     type: yesno
     sql: ${TABLE}.had_first_realized_month ;;
-    group_label: "Salesforce Opportunity Realization"
+    group_label: "SF Opp Realization"
     description: "Whether this opportunity and product had realized revenue (all-time)."
   }
 
   dimension: months_to_realized {
     type: number
     sql: ${TABLE}.months_to_realized ;;
-    group_label: "Salesforce Opportunity Realization"
+    group_label: "SF Opp Realization"
     description: "Number of months between the Committed Start Month and First Realized Month. The minimum value is 0 (when both are in the same month)."
   }
 
   dimension: is_realized_in_committed_start_month {
     type: yesno
     sql: ${TABLE}.is_realized_in_committed_start_month ;;
-    group_label: "Salesforce Opportunity Realization"
+    group_label: "SF Opp Realization"
     description: "When Months to Realized is 0."
   }
 
   dimension: is_realized_in_committed_start_month_or_next_month {
     type: yesno
     sql: ${TABLE}.is_realized_in_committed_start_month_or_next_month ;;
-    group_label: "Salesforce Opportunity Realization"
+    group_label: "SF Opp Realization"
     description: "When Months to Realized is 0 or 1."
   }
 
   dimension: months_since_committed_start_month {
     type: number
     sql: ${TABLE}.months_since_committed_start_month ;;
-    group_label: "Salesforce Opportunity Realization"
+    group_label: "SF Opp Realization"
     description: "Number of months between the Committed Start Month and the current month."
   }
 
