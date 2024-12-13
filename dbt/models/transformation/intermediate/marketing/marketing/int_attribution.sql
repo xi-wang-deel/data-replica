@@ -2,7 +2,7 @@
 
 {{ config(
     schema = 'marketing',
-    materialized = 'view',
+    materialized = 'table',
     tags = ['salesforce']
 ) }}
 
