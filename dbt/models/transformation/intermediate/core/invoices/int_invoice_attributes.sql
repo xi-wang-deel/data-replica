@@ -126,6 +126,14 @@ pro_rata_calculation as (
     group by 1
 ),
 
+eor_invoice_line_item_check as (
+    select
+        invoice_id,
+        max(coalesce(type = 'management_fee', false)) as is_management_fee
+    from {{ ref('stg_deel_public__hourly_report') }}
+    group by 1
+),
+
 deel_fees_related_contract_id as (
     select distinct
         i.invoice_id,
@@ -255,7 +263,14 @@ invoice_contract_type_attributes as (
         idd.first_due_date,
         prc.pro_rata,
         (i.amount / nullif((i.amount + abs(prc.pro_rata)), 0)) as pro_rata_percentage,
-        coalesce(eori.invoice_id is not null, false) as is_eor_invoice
+        coalesce(eori.invoice_id is not null, false) as is_eor_invoice,
+        case
+            when ooi.type = 'NORMAL' then 'one_off'
+            when ooi.type = 'NO_INVOICE' then 'internal_data'
+            else 'cycle'
+        end as admin_invoice_cycle_type,
+        lic.is_management_fee
+
     from invoices as i
         left join deel_fees_related_contract_id as dfrci
             on i.invoice_id = dfrci.invoice_id
@@ -282,6 +297,10 @@ invoice_contract_type_attributes as (
             on i.invoice_id = prc.invoice_id
         left join eor_invoices as eori
             on i.invoice_id = eori.invoice_id
+        left join one_off_invoice as ooi
+            on i.invoice_id = ooi.invoice_id
+        left join eor_invoice_line_item_check as lic
+            on i.invoice_id = lic.invoice_id
 ),
 
 final as (
@@ -300,6 +319,7 @@ final as (
         primary_product_code,
         product_category,
         invoice_category,
+        admin_invoice_cycle_type,
 
         -- Numerics
         pro_rata,
@@ -307,6 +327,7 @@ final as (
 
         -- Booleans
         is_eor_invoice,
+        is_management_fee,
 
         -- Dates
         first_due_date

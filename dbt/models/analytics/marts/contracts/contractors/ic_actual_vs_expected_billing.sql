@@ -30,7 +30,33 @@ base_team as (select * from {{ ref('base_team') }}),
 
 revenues as (select * from {{ ref('fact_revenues_base') }}),
 
-base_invoices as (select * from {{ ref('base_invoices') }}),
+invoices as (
+    {{ dbt_utils.union_relations([
+        ref('int_child_invoices'),
+        ref('int_payment_statements'),
+        ref('int_credit_notes'),
+        ref('int_refund_statements')
+    ]) }}
+),
+
+base_invoices as (
+    select
+        i.invoice_id,
+        i.contract_id,
+        i.recipient_legal_entity_id,
+        i.team_id,
+        i.type,
+        i.status,
+        atts.admin_invoice_cycle_type,
+        atts.product_category,
+        atts.is_management_fee,
+        i.issued_at,
+        i.due_date,
+        i.payment_amount_usd
+    from invoices as i
+        left join {{ ref('int_invoice_attributes') }} as atts
+            on i.invoice_id = atts.invoice_id
+),
 
 legal_entities as (select * from {{ ref('int_legal_entity') }}),
 
@@ -305,7 +331,7 @@ base_expected_actual_billing as (
         l.legal_entity_id,
         coalesce(iff(cp.contract_id is not null, 1, 0), 0) as was_payable_previous_month,
         comp.compensation_previous_month,
-        sum(actual_billing_legal_entity.total_revenue_in_usd_previous_month) as total_revenue_in_usd_previous_month,
+        sum(ab_legal_entity.total_revenue_in_usd_previous_month) as total_revenue_in_usd_previous_month,
 
         case
             -- get expected fee for non_percentage_priced teams
@@ -327,12 +353,12 @@ base_expected_actual_billing as (
             on
                 c.contract_id = th.contract_id
                 and p.date = th.date
-        left join actual_billing as actual_billing_contract
-            on c.contract_id = actual_billing_contract.contract_id
-        left join actual_billing as actual_billing_legal_entity
+        left join actual_billing as ab_contract
+            on c.contract_id = ab_contract.contract_id
+        left join actual_billing as ab_legal_entity
             on
-                c.client_legal_entity_id = actual_billing_legal_entity.recipient_legal_entity_id
-                and coalesce(actual_billing_contract.first_saas_fee_issued_date, date_trunc('month', dateadd('month', -1, current_date))) = th.date --joins in the team that contract was in at the first saas fee issued invoice of the month we're checking
+                c.client_legal_entity_id = ab_legal_entity.recipient_legal_entity_id
+                and coalesce(ab_contract.first_saas_fee_issued_date, date_trunc('month', dateadd('month', -1, current_date))) = th.date --joins in the team that contract was in at the first saas fee issued invoice of the month we're checking
         left join worker_total_payments_previous_month as comp
             on c.contract_id = comp.contract_id
         left join contract_payable_expected_issue_date as cp
@@ -341,7 +367,7 @@ base_expected_actual_billing as (
             on c.client_legal_entity_id = l.legal_entity_id
     where
         p.date
-        = coalesce(date_trunc(month, actual_billing_contract.first_saas_fee_issued_date), date_trunc('month', dateadd('month', -1, current_date)))
+        = coalesce(date_trunc(month, ab_contract.first_saas_fee_issued_date), date_trunc('month', dateadd('month', -1, current_date)))
         and c.contract_type_main = 'ic' and not c.is_shielded
         and c.status != 'cancelled'
     group by all
