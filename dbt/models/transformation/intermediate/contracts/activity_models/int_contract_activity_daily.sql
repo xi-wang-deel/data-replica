@@ -72,6 +72,14 @@ employment_terms as (
     --where organization_id = 3536  -- todo: ask Marlon to change this to !=
 ),
 
+invoices as (
+    {{ dbt_utils.union_relations([
+        ref('int_child_invoices'),
+        ref('int_payment_statements'),
+        ref('int_credit_notes')
+    ]) }}
+),
+
 -- Invoices belonging to ic contractors
 contractor_invoices_paid_at as (
     select
@@ -79,7 +87,7 @@ contractor_invoices_paid_at as (
         contractor_profile_id,
         organization_id,
         count(*) as count_total_invoices_paid_at
-    from {{ ref('base_invoices') }}
+    from invoices
     where
         is_paid = true
         and contractor_profile_id is not null
