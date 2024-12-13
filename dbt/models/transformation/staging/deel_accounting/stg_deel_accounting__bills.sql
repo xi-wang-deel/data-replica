@@ -85,12 +85,15 @@ final as (
         error_message is null  -- include rows with no error message
         or (
             not error_message like any (  -- exclude irrelevant error messages
-                '%invalid%reference%id%not%found%',
+                '%invalid%reference%id%',
                 '%authorised documents%',
                 '%reached the limit%',
                 '%amount%outstanding%',
                 '%taxtype%code%cannot%be%used%',
-                '%user_error%location%'
+                '%user_error%',
+                '%invalid_key_or_ref%',
+                '%account period closed%',
+                '%business validation%'
             )
         )
 
