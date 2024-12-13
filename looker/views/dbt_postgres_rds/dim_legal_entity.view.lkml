@@ -443,6 +443,136 @@ view: dim_legal_entity {
     description: "The payroll type based on the payroll settings for entities. Values can be PAYROLL_CONNECT, US_PAYROLL, GP, EOR, PEO and NOT_AVAILABLE for entities without payroll settings created"
   }
 
+##################
+#----Contracts----#
+##################
+
+#{
+
+  dimension: total_contracts_active {
+    description: "Total number of active contracts"
+    type: number
+    value_format_name: decimal_0
+    group_label: "Active Contract Dimensions"
+    sql: ${TABLE}.count_total_contracts_active ;;
+  }
+
+  dimension: eor_contracts_active {
+    description: "Total number of active contracts, only for EOR contracts"
+    type: number
+    value_format_name: decimal_0
+    group_label: "Active Contract Dimensions"
+    sql: ${TABLE}.count_eor_contracts_active ;;
+  }
+
+  dimension: milestone_contracts_active {
+    description: "Total number of active contracts, only for milestone contracts"
+    type: number
+    value_format_name: decimal_0
+    group_label: "Active Contract Dimensions"
+    sql: ${TABLE}.count_milestone_contracts_active ;;
+  }
+
+  dimension: fixed_contracts_active {
+    description: "Total number of active contracts, only for ongoing_time_based contracts"
+    type: number
+    value_format_name: decimal_0
+    group_label: "Active Contract Dimensions"
+    sql: ${TABLE}.count_fixed_contracts_active ;;
+  }
+
+  dimension: payg_contracts_active {
+    description: "Total number of active contracts, only for pay_as_you_go_time_based and payg_tasks contracts"
+    type: number
+    value_format_name: decimal_0
+    group_label: "Active Contract Dimensions"
+    sql: ${TABLE}.count_payg_contracts_active ;;
+  }
+
+  dimension: shielded_contracts_active {
+    description: "Total number of active contracts, only for shielded contracts"
+    type: number
+    value_format_name: decimal_0
+    group_label: "Active Contract Dimensions"
+    sql: ${TABLE}.count_shielded_contracts_active ;;
+  }
+
+  dimension: gp_contracts_active {
+    description: "Total number of active contracts, only for Global Payroll contracts"
+    type: number
+    value_format_name: decimal_0
+    group_label: "Active Contract Dimensions"
+    sql: ${TABLE}.count_gp_contracts_active ;;
+  }
+
+  dimension: peo_contracts_active {
+    description: "Total number of active contracts, only for PEO contracts"
+    type: number
+    value_format_name: decimal_0
+    group_label: "Active Contract Dimensions"
+    sql: ${TABLE}.count_peo_contracts_active ;;
+  }
+
+  dimension: hris_contracts_active {
+    group_label: "Active Contract Dimensions"
+    description: "Total number of active contracts, only for HRIS contracts"
+    type: number
+    value_format_name: decimal_0
+    sql:  ${TABLE}.count_hris_contracts_active ;;
+  }
+
+  dimension: premium_contracts_active {
+    group_label: "Active Contract Dimensions"
+    description: "Total number of active contracts, only for Premium IC contracts"
+    type: number
+    value_format_name: decimal_0
+    sql:  ${TABLE}.count_total_contracts_active_w_premium ;;
+  }
+
+  dimension: eor_contracts_active_w_visa {
+    type: number
+    value_format_name: decimal_0
+    description: "Total number of active contracts, only for EOR contracts with active work visa"
+    group_label: "Active Contract Dimensions"
+    sql: ${TABLE}.count_total_contracts_active_w_work_visa ;;
+  }
+
+  dimension: eor_contracts_active_w_mobility {
+    type: number
+    value_format_name: decimal_0
+    description: "Total number of active contracts, only for EOR contracts with mobility"
+    group_label: "Active Contract Dimensions"
+    sql: ${TABLE}.count_eor_contracts_active_with_mobility ;;
+  }
+
+  dimension: eor_hourly_contracts_active {
+    type: number
+    value_format_name: decimal_0
+    description: "Total number of active hourly EOR contracts"
+    group_label: "Active Contract Dimensions"
+    sql: ${TABLE}.count_hourly_eor_contracts_active ;;
+  }
+
+  dimension: usp_contracts_active {
+    type: number
+    value_format_name: decimal_0
+    description: "Total number of active contracts, only for USP embedded contracts"
+    group_label: "Active Contract Dimensions"
+    sql: ${TABLE}.count_usp_contracts_active ;;
+  }
+
+  dimension: hris_not_lw_contracts_active {
+    type: number
+    value_format_name: decimal_0
+    description: "Total number of active contracts, only for HRIS contracts with not light weight app experience"
+    group_label: "Active Contract Dimensions"
+    sql: ${TABLE}.count_hris_not_lw_contracts_active ;;
+  }
+
+
+#}
+
+
   ##### MEASURES #####
 
   measure: count_entities {
