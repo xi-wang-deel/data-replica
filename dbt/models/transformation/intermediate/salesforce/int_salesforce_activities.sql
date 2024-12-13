@@ -3,7 +3,7 @@
 {{ config(
     schema = 'salesforce',
     tags = ['salesforce'],
-    materialized = 'view',
+    materialized = 'table',
 ) }}
 
 with activities as (
