@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: rpt_organizations_duplicates
+  - name: rpt_organizations_cleaning_duplicates
     config:
       group: data_platform
     description: |   
@@ -18,16 +18,16 @@ models:
 
       - name: most_frequent_email_domain
         description: |
-          {{ doc("rpt_organizations_duplicates__most_frequent_email_domain") }}
+          {{ doc("rpt_organizations_cleaning_duplicates__most_frequent_email_domain") }}
 
       - name: has_duplicates
         description: |
-          {{ doc("rpt_organizations_duplicates__has_duplicates") }}
+          {{ doc("rpt_organizations_cleaning_duplicates__has_duplicates") }}
 
       - name: is_dead_organization
         description: |
-          {{ doc("rpt_organizations_duplicates__is_dead_organization") }}
+          {{ doc("rpt_organizations_cleaning_duplicates__is_dead_organization") }}
 
       - name: non_dead_duplicates_organizations
         description: |
-          {{ doc("rpt_organizations_duplicates__non_dead_duplicates_organizations") }}
+          {{ doc("rpt_organizations_cleaning_duplicates__non_dead_duplicates_organizations") }}

@@ -1,4 +1,4 @@
--- rpt_organizations_duplicates.sql
+-- rpt_organizations_cleaning_duplicates.sql
 
 {{
   config(
