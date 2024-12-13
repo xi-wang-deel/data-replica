@@ -123,6 +123,27 @@ view: metrics_deelhr__bu_product_org_daily {
     description: ""
   }
 
+  dimension: lightweight_profiles {
+    type: number
+    group_label: "Deel HR Dimensions"
+    sql: ${TABLE}.count_lightweight_profiles ;;
+    description: ""
+  }
+
+  dimension: lightweight_profiles_offboarded {
+    type: number
+    group_label: "Deel HR Dimensions"
+    sql: ${TABLE}.count_lightweight_profiles_offboarded ;;
+    description: ""
+  }
+
+  dimension: lightweight_profiles_onboarded {
+    type: number
+    group_label: "Deel HR Dimensions"
+    sql: ${TABLE}.count_lightweight_profiles_onboarded ;;
+    description: ""
+  }
+
   dimension: mass_edits {
     type: number
     group_label: "Deel HR Dimensions"
@@ -249,6 +270,20 @@ view: metrics_deelhr__bu_product_org_daily {
     description: ""
   }
 
+  dimension: are_lightweight_profiles_offboarded_on_date {
+    type: yesno
+    group_label: "Deel HR Dimensions"
+    sql: ${TABLE}.are_lightweight_profiles_offboarded_on_date ;;
+    description: ""
+  }
+
+  dimension: are_lightweight_profiles_onboarded_on_date {
+    type: yesno
+    group_label: "Deel HR Dimensions"
+    sql: ${TABLE}.are_lightweight_profiles_onboarded_on_date ;;
+    description: ""
+  }
+
   dimension: is_custom_role_assigned_on_date {
     type: yesno
     group_label: "Deel HR Dimensions"
@@ -372,7 +407,50 @@ view: metrics_deelhr__bu_product_org_daily {
     type: number
     group_label: "Deel HR Dimensions"
     sql: ${TABLE}.count_demographic_fields_filled_to_date ;;
-    description: "How many different demographic fields has the org manually disabled on said date"
+    description: "Count of demographic fields filled up to date"
+  }
+  dimension: count_workers_eligible_for_demographic_fields {
+    type: number
+    group_label: "Deel HR Dimensions"
+    sql: ${TABLE}.count_workers_eligible_for_demographic_fields ;;
+    description: "Count of workers that were eligible to fill the fields on said date for that org. Workers counted once per demographic field"
+  }
+  dimension: count_gender_fields_filled_to_date {
+    type: number
+    group_label: "Deel HR Dimensions"
+    sql: ${TABLE}.count_gender_fields_filled_to_date ;;
+    description: "Count of gender fields filled up to date"
+  }
+  dimension: count_workers_eligible_for_gender_field {
+    type: number
+    group_label: "Deel HR Dimensions"
+    sql: ${TABLE}.count_workers_eligible_for_gender_field ;;
+    description: "Count of workers that were eligible to fill the gender field on said date for that org"
+  }
+  dimension: count_ethnicity_fields_filled_to_date {
+    type: number
+    group_label: "Deel HR Dimensions"
+    sql: ${TABLE}.count_ethnicity_fields_filled_to_date ;;
+    description: "Count of ethnicity fields filled up to date"
+  }
+  dimension: count_workers_eligible_for_ethnicity_field {
+    type: number
+    group_label: "Deel HR Dimensions"
+    sql: ${TABLE}.count_workers_eligible_for_ethnicity_field ;;
+    description: "Count of workers that were eligible to fill the ethnicity field on said date for that org"
+  }
+
+  dimension: count_time_off_policies_created_to_date {
+    type: number
+    group_label: "Deel HR Dimensions"
+    sql: ${TABLE}.count_time_off_policies_created_to_date ;;
+    description: "Cumulative count of Time Off policies"
+  }
+  dimension: count_time_off_policies_assigned_to_date {
+    type: number
+    group_label: "Deel HR Dimensions"
+    sql: ${TABLE}.count_time_off_policies_assigned_to_date ;;
+    description: "Cumulative count of Time Off policies that are assigned to any worker"
 
   }
 

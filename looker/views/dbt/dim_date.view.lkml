@@ -65,6 +65,11 @@ view: dim_date {
     sql: ${TABLE}."YEAR" ;;
   }
 
+  dimension: is_month_last_day_or_now {
+    type: number
+    sql: ${TABLE}."IS_MONTH_LAST_DAY_OR_NOW" ;;
+  }
+
   parameter: timeframe_picker {
     label: "Date Aggregation"
     type: string

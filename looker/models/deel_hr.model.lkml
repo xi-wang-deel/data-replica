@@ -20,7 +20,7 @@ include: "../views/dbt_eor/*/*dim_eor_contracts.view.lkml"
 include: "../views/dbt_postgres_rds/dim_legal_entity.view.lkml"
 include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
 include: "../views/dbt_postgres_rds/dim_user.view.lkml"
-include: "../views/dbt/dim_country.view.lkml"
+include: "../views/dbt/*.view.lkml"
 
 
 
@@ -32,6 +32,14 @@ explore: deel_hr_daily {
   label: "Deel HR KPIs (Daily KPIs by Org)"
   from: metrics_deelhr__bu_product_org_daily
   view_label: "Deel HR Daily"
+
+  join: dim_date {
+    view_label: "Dates"
+    type: left_outer
+    relationship: many_to_one
+    fields: [dim_date.is_month_last_day_or_now]
+    sql_on: ${deel_hr_daily.reporting_date} = ${dim_date.date} ;;
+  }
 
   join: dim_organization {
     view_label: "Organization"

@@ -52,7 +52,7 @@ dimension: count_active_workers_eor_gp {
 dimension: count_time_off_recipients_last_3_months_eor_gp {
   type: number
   sql: ${count_time_off_recipients_last_3_months_eor}+${count_time_off_recipients_last_3_months_gp} ;;
-  group_label: "Deel HR Dimensions"
+  group_label: "Time Off"
   description: "How many active gp workers in the org have at least 1 time off request in previous 3 months"
 }
 
@@ -60,7 +60,7 @@ dimension: time_off_recipients_to_active_ratio_eor {
   type: number
   value_format_name: percent_2
   sql: LEAST(${count_time_off_recipients_last_3_months_eor}/NULLIF(${count_active_workers_eor},0),1) ;;
-  group_label: "Deel HR Dimensions"
+  group_label: "Time Off"
   description: "The ratio of eor requestors to active workers on a given date for a given org"
 }
 
@@ -68,7 +68,7 @@ dimension: time_off_recipients_to_active_ratio_gp {
   type: number
   value_format_name: percent_2
   sql: LEAST(${count_time_off_recipients_last_3_months_gp}/NULLIF(${count_active_workers_gp},0),1) ;;
-  group_label: "Deel HR Dimensions"
+  group_label: "Time Off"
   description: "The ratio of gp requestors to active workers on a given date for a given org"
 }
 
@@ -76,113 +76,138 @@ dimension: time_off_recipients_to_active_ratio_eor_gp {
   type: number
   value_format_name: percent_2
   sql: LEAST(${count_time_off_recipients_last_3_months_eor_gp}/NULLIF(${count_active_workers_eor_gp},0),1) ;;
-  group_label: "Deel HR Dimensions"
+  group_label: "Time Off"
   description: "The ratio of eor and gp requestors to active workers on a given date for a given org"
 }
 
 dimension: is_time_off_adopted_eor {
   type: yesno
   sql: ${time_off_recipients_to_active_ratio_eor}>0.2 ;;
-  group_label: "Deel HR Dimensions"
+  group_label: "Time Off"
   description: "True when eor time off recipients in last 3 months are at least 20% of active workers to date"
 }
 
 dimension: is_time_off_adopted_gp {
   type: yesno
   sql: ${time_off_recipients_to_active_ratio_gp}>0.2 ;;
-  group_label: "Deel HR Dimensions"
+  group_label: "Time Off"
   description: "True when gp time off recipients in last 3 months are at least 20% of active workers to date"
 }
 
 dimension: is_time_off_adopted_eor_gp {
   type: yesno
   sql: ${time_off_recipients_to_active_ratio_eor_gp}>0.2 ;;
-  group_label: "Deel HR Dimensions"
+  group_label: "Time Off"
   description: "True when eor and gp time off recipients in last 3 months are at least 20% of active workers to date"
 }
+
+
+##### METRICS #####
+
 
 measure: sum_direct_employees_onboarded {
   group_label: "Deel HR Measures"
   description: "The sum of the onboarded workers per date"
   type: sum
-  sql: ${TABLE}.count_direct_employees_onboarded ;;
+  sql: ${direct_employees_onboarded} ;;
 }
 
 measure: sum_direct_employees {
   group_label: "Deel HR Measures"
   description: "The sum of the active workers per date"
   type: sum
-  sql: ${TABLE}.count_direct_employees ;;
+  sql: ${direct_employees} ;;
 }
 
 measure: sum_direct_employees_offboarded {
   group_label: "Deel HR Measures"
   description: "The sum of the offboarding workers per date"
   type: sum
-  sql: ${TABLE}.count_direct_employees_offboarded ;;
+  sql: ${direct_employees_offboarded} ;;
 }
 
 measure: sum_direct_employees_logged_in {
   group_label: "Deel HR Measures"
   description: "Direct employees logged per date"
   type: sum
-  sql: ${TABLE}.count_direct_employees_logged_in ;;
+  sql: ${direct_employees_logged_in} ;;
 }
+
+  measure: sum_lightweight_profiles_onboarded {
+    group_label: "Deel HR Measures"
+    description: "The sum of the onboarded lightweight profiles per date"
+    type: sum
+    sql: ${lightweight_profiles_onboarded} ;;
+  }
+
+  measure: sum_lightweight_profiles {
+    group_label: "Deel HR Measures"
+    description: "The sum of the active lightweight profiles per date"
+    type: sum
+    sql: ${lightweight_profiles} ;;
+  }
+
+  measure: sum_lightweight_profiles_offboarded {
+    group_label: "Deel HR Measures"
+    description: "The sum of the offboarding lightweight profiles per date"
+    type: sum
+    sql: ${lightweight_profiles_offboarded} ;;
+  }
 
 measure: sum_org_chart {
   group_label: "Deel HR Measures"
   description: "Count of Org chart feature used per date"
   type: sum
-  sql: ${TABLE}.count_org_chart ;;
+  sql: ${org_chart} ;;
 }
 
 measure: sum_direct_employees_onboarded {
   group_label: "Deel HR Measures"
   description: "Count of Direct employees onboarded per date"
   type: sum
-  sql: ${TABLE}.count_direct_employees_onboarded ;;
+  sql: ${direct_employees_onboarded} ;;
 }
 
 measure: sum_dashboards {
   group_label: "Deel HR Measures"
   description: "Count of Dashboards feature used per date"
   type: sum
-  sql: ${TABLE}.count_dashboards ;;
+  sql: ${dashboards} ;;
 }
 
 measure: sum_custom_data_reports {
   group_label: "Deel HR Measures"
   description: "Count of Reports feature used per date"
   type: sum
-  sql: ${TABLE}.count_custom_data_reports ;;
+  sql: ${count_custom_data_reports} ;;
 }
 
 measure: sum_mass_edits {
   group_label: "Deel HR Measures"
   description: "Count of Mass edits feature used per date"
   type: sum
-  sql: ${TABLE}.count_mass_edits ;;
+  sql: ${mass_edits} ;;
 }
 
 measure: sum_time_offs {
-  group_label: "Deel HR Measures"
+  group_label: "Time Off"
   description: "Count of Time off feature used per date"
   type: sum
-  sql: ${TABLE}.count_time_offs ;;
+  sql: ${time_offs} ;;
 }
 
 measure: sum_workflows {
   group_label: "Deel HR Measures"
   description: "Count of Workflows feature used per date"
   type: sum
-  sql: ${TABLE}.count_workflows_used ;;
+  sql: ${workflows_used} ;;
 }
 
 measure: count_custom_fields {
   group_label: "Deel HR Measures"
   description: "Count of Custom fields feature used per date"
   type: sum
-  sql: ${TABLE}.count_custom_fields ;;
+  sql: ${custom_fields} ;;
 }
 
 measure: count_organizations_used_custom_data_reports {
@@ -226,7 +251,7 @@ measure: count_organizations_used_org_chart {
 }
 
 measure: count_organizations_used_time_off {
-  group_label: "Deel HR Measures"
+  group_label: "Time Off"
   description: "Count of Organizations that used Time Off on date"
   type: count_distinct
   sql: ${organization_id} ;;
@@ -324,7 +349,7 @@ measure: count_organizations_time_off_adopted_eor_on_date {
   description: "Count of Organizations which had adopted Time Off for EOR workers on a given date"
   type: count_distinct
   sql: ${organization_id} ;;
-  group_label: "Time Off Adption"
+  group_label: "Time Off"
   filters: [is_time_off_adopted_eor: "Yes"]
 }
 
@@ -332,7 +357,7 @@ measure: count_organizations_time_off_adopted_gp_on_date {
   description: "Count of Organizations which had adopted Time Off for GP workers on a given date"
   type: count_distinct
   sql: ${organization_id} ;;
-  group_label: "Time Off Adption"
+  group_label: "Time Off"
   filters: [is_time_off_adopted_gp: "Yes"]
   }
 
@@ -340,7 +365,7 @@ measure: count_organizations_time_off_adopted_eor_gp_on_date {
   description: "Count of Organizations which had adopted Time Off for EOR and GP workers on a given date"
   type: count_distinct
   sql: ${organization_id} ;;
-  group_label: "Time Off Adption"
+  group_label: "Time Off"
   filters: [is_time_off_adopted_eor_gp: "Yes"]
   }
 
@@ -369,21 +394,21 @@ measure: sum_time_off_recipients_last_3_months_eor {
   description: "Number of EOR workers with Time Off requests in the previous 3 months"
   type: sum
   sql: ${count_time_off_recipients_last_3_months_eor} ;;
-  group_label: "Time Off Adption"
+  group_label: "Time Off"
 }
 
 measure: sum_time_off_recipients_last_3_months_gp {
   description: "Number of GP workers with Time Off requests in the previous 3 months"
   type: sum
   sql: ${count_time_off_recipients_last_3_months_gp} ;;
-  group_label: "Time Off Adption"
+  group_label: "Time Off"
 }
 
 measure: sum_time_off_recipients_last_3_months_eor_gp {
   description: "Number of EOR/GP workers with Time Off requests in the previous 3 months"
   type: sum
   sql: ${count_time_off_recipients_last_3_months_eor_gp} ;;
-  group_label: "Time Off Adption"
+  group_label: "Time Off"
 }
 
   measure: count_organizations_with_demographic_fields_enabled {
@@ -400,7 +425,76 @@ measure: sum_time_off_recipients_last_3_months_eor_gp {
     type: count_distinct
     sql: ${organization_id} ;;
     filters: [has_any_demographic_fields_disabled: "Yes"]
-}
+  }
 
+  measure: sum_demographic_fields_filled_to_date {
+    group_label: "Deel HR Measures"
+    description: "Count of demographic fields filled up to date"
+    type: sum
+    sql: ${count_demographic_fields_filled_to_date} ;;
+  }
+
+  measure: sum_workers_eligible_for_demographic_fields {
+    group_label: "Deel HR Measures"
+    description: "Count of workers that were eligible to fill the fields on said date for that org. Workers counted once per demographic field"
+    type: sum
+    sql: ${count_workers_eligible_for_demographic_fields} ;;
+  }
+
+  measure: sum_gender_fields_filled_to_date {
+    group_label: "Deel HR Measures"
+    description: "Count of demographic gender fields filled up to date"
+    type: sum
+    sql: ${count_gender_fields_filled_to_date} ;;
+  }
+
+  measure: sum_workers_eligible_for_gender_field {
+    group_label: "Deel HR Measures"
+    description: "Count of workers that were eligible to fill the gender field on said date for that org"
+    type: sum
+    sql: ${count_workers_eligible_for_gender_field} ;;
+  }
+
+  measure: sum_ethnicity_fields_filled_to_date {
+    group_label: "Deel HR Measures"
+    description: "Count of demographic ethnicity fields filled up to date"
+    type: sum
+    sql: ${count_ethnicity_fields_filled_to_date} ;;
+  }
+
+  measure: sum_workers_eligible_for_ethnicity_field {
+    group_label: "Deel HR Measures"
+    description: "Count of workers that were eligible to fill the ethnicity field on said date for that org"
+    type: sum
+    sql: ${count_workers_eligible_for_ethnicity_field} ;;
+  }
+
+  measure: sum_time_off_policies_created_to_date {
+    group_label: "Time Off"
+    description: "Total Time Off policies created to date"
+    type: sum
+    sql: ${count_time_off_policies_created_to_date} ;;
+  }
+
+  measure: sum_time_off_policies_assigned_to_date {
+    group_label: "Time Off"
+    description: "Total Time Off policies created to date that are assigned to any worker"
+    type: sum
+    sql: ${count_time_off_policies_assigned_to_date} ;;
+  }
+
+  measure: sum_time_off_policies_created_to_date {
+    group_label: "Time Off"
+    description: "Count of Organizations with Time Off policies created to date"
+    type: count_distinct
+    sql: case when ${count_time_off_policies_created_to_date} > 0 then ${organization_id} end;;
+  }
+
+  measure: sum_time_off_policies_assigned_to_date {
+    group_label: "Time Off"
+    description: "Count of Organizations with Time Off policies assigned to any worker"
+    type: count_distinct
+    sql: case when ${count_time_off_policies_assigned_to_date} > 0 then ${organization_id} end;;
+  }
 
 }
