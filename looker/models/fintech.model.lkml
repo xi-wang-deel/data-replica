@@ -13,7 +13,7 @@ include: "../views/dbt_admin/fact_admin_payment_transaction_info.view.lkml"
 
 include: "../views/dbt_contracts/*/*dim_contracts.view.lkml"
 
-include: "../views/dbt_credit_control/*/*fact_credit_control.view.lkml"
+include: "../views/dbt_credit_control/*/*overdue_invoices.view.lkml"
 
 include: "../views/dbt_deel_adjustments/*/*unified_adjustments.view.lkml"
 
@@ -39,8 +39,6 @@ include: "../views/dbt_payments/payment_classifier_automation_rate.view.lkml"
 include: "../views/dbt_payments/withdrawal_notifications.view.lkml"
 
 include: "../views/dbt_sales/customer_success_manager.view.lkml"
-
-
 
 ################
 #---EXPLORES---#
@@ -357,23 +355,23 @@ explore: fact_invoice_summary_reports {
   }
 }
 
-explore: fact_credit_control {
-  from: fact_credit_control
+explore: overdue_invoices {
+  from: overdue_invoices
   label: "Credit Control"
   view_label: "» Overdue Invoices"
   join: dim_organization {
     from: dim_organization
     view_label: "Organizations"
-    type: left_outer
+    type: full_outer
     relationship: many_to_one
-    sql_on: ${fact_credit_control.organization_id} = ${dim_organization.id} ;;
+    sql_on: ${overdue_invoices.organization_id} = ${dim_organization.id} ;;
   }
   join: fact_invoices {
     from: fact_invoices
     view_label: "All Invoices"
     type: full_outer
     relationship: many_to_one
-    sql_on: ${fact_credit_control.invoice_id} = ${fact_invoices.invoice_id} ;;
+    sql_on: ${overdue_invoices.invoice_id} = ${fact_invoices.invoice_id} ;;
   }
   join: team {
     from: dim_team
@@ -388,4 +386,5 @@ explore: fact_credit_control {
     relationship: many_to_one
     sql_on: ${dim_organization.csm_id} = ${customer_success_manager.user_id} ;;
   }
+
 }

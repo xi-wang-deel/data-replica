@@ -356,6 +356,34 @@ view: dim_legal_entity {
     sql: CAST(${TABLE}."CLIENT_ADDED_TO_PEO_PROSPECT_TRACKER_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: credit_score_created {
+    type: time
+    description: "Time when the legal entity credit score record was added"
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."CREDIT_SCORE_CREATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: credit_score_updated {
+    type: time
+    description: "Last time when the legal entity credit score record was updated"
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."CREDIT_SCORE_UPDATED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
   dimension_group: first_gp_cycle_start_date {
     label: "First GP cycle start"
     type: time

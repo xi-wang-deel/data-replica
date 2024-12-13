@@ -683,6 +683,13 @@ view: dim_organization {
     description: "The credit score that deel admins assign for the given organization. Is visible only for deel admins"
   }
 
+  dimension: credit_control_tags_list {
+    group_label: "1) Organization Dimensions"
+    type: string
+    sql: ${TABLE}."CREDIT_CONTROL_TAGS_LIST" ;;
+    description: "A list of human readable tag labels"
+  }
+
   dimension: total_workforce_d {
     group_label: "Workforce Size"
     type: number
@@ -1638,10 +1645,18 @@ view: dim_organization {
   }
 
   dimension: is_auto_billing_enabled {
-    group_label: "1) Organization Dimensions"
+    group_label: "2) Organization Booleans"
     description: "Boolean flag representing if the auto billing feature is enabled on the organization"
     type: yesno
     sql: ${TABLE}.is_auto_billing_enabled ;;
+  }
+
+
+  dimension: is_autopay_enabled {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: ${TABLE}."IS_AUTOPAY_ENABLED" ;;
+    description: "TRUE if organization has autobilling configuration with pull payment methods"
   }
 
   dimension: is_opted_out_of_reference_participation {
@@ -2125,6 +2140,20 @@ view: dim_organization {
       year
     ]
     sql: CAST(${TABLE}.netx_terms_created_at AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: first_credit_score_created {
+    description: "Creation timestamp of the first credit score for one of the entities of organization"
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}.first_credit_score_created_at AS TIMESTAMP_NTZ) ;;
   }
 #}
 
