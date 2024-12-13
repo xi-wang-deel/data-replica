@@ -11,26 +11,26 @@ models:
     columns:
       - name: ewa_withdrawal_requests_id
         description: |
-          {{ doc("deel_earned_wage_access__withdrawal_requests__ewa_withdrawal_requests_id") }}
+          {{ doc("stg_deel_earned_wage_access__withdrawal_requests__ewa_withdrawal_requests_id") }}
         data_tests:
           - unique
           - not_null
 
       - name: organization_id
         description: |
-          {{ doc("deel_earned_wage_access__withdrawal_requests__organization_id") }}
+          {{ doc("stg_deel_earned_wage_access__withdrawal_requests__organization_id") }}
 
       - name: reviewer_profile_id
         description: |
-          {{ doc("deel_earned_wage_access__withdrawal_requests__reviewer_profile_id") }}
+          {{ doc("stg_deel_earned_wage_access__withdrawal_requests__reviewer_profile_id") }}
 
       - name: withdrawal_id
         description: |
-          {{ doc("deel_earned_wage_access__withdrawal_requests__withdrawal_id") }}
+          {{ doc("stg_deel_earned_wage_access__withdrawal_requests__withdrawal_id") }}
 
       - name: status
         description: |
-          {{ doc("deel_earned_wage_access__withdrawal_requests__status") }}
+          {{ doc("stg_deel_earned_wage_access__withdrawal_requests__status") }}
 
       - name: created_at
         description: |
@@ -42,7 +42,7 @@ models:
 
       - name: reviewed_at
         description: |
-          {{ doc("deel_earned_wage_access__withdrawal_requests__reviewed_at") }}
+          {{ doc("stg_deel_earned_wage_access__withdrawal_requests__reviewed_at") }}
 
       - name: updated_at
         description: |

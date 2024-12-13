@@ -187,9 +187,9 @@ models:
       - name: is_self_signup
         description: "True/False - did the profile sign up by themselves"
 
-      - name: is_earned_wage_access_user
+      - name: earned_wage_access_status
         description: |
-          {{ doc("int_profile__is_earned_wage_access_user") }}
+          {{ doc("stg_deel_earned_wage_access__workers__status") }}
 
       - name: days_from_dispute_to_cdd1_approval
         description: "Number of days from dispute to CDD1 approval"

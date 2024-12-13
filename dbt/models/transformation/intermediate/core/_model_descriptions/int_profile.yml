@@ -195,9 +195,9 @@ models:
         description: |
           {{ doc("int_profile__is_self_signup") }}
 
-      - name: is_earned_wage_access_user
+      - name: earned_wage_access_status
         description: |
-          {{ doc("int_profile__is_earned_wage_access_user") }}
+          {{ doc("stg_deel_earned_wage_access__workers__status") }}
 
       - name: card_user_id
         description: |

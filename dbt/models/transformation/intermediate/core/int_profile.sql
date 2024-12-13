@@ -374,8 +374,11 @@ mass_uploads as (
 ),
 
 earned_wage_access_workers as (
-    select ewa_workers_id
+    select
+        profile_id,
+        status
     from {{ ref('stg_deel_earned_wage_access__workers') }}
+    qualify row_number() over(partition by profile_id order by iff(status = 'ACTIVE', 1, 0) desc) = 1
 ),
 
 final as (
@@ -438,6 +441,7 @@ final as (
         bp.company_personal_id,
         bp.is_auto_withdraw_enabled,
         coalesce(int_emp.profile_id is not null, false) as is_deel_employee,
+        ewa.status as earned_wage_access_status,
 
         -- Clients
         ci.last_saas_revenue_date,
@@ -473,7 +477,6 @@ final as (
             and is_opportunity_with_that_domain = false
             and is_first_profile_with_domain = true, true, false
         ) as is_self_signup,
-        iff(ewa.ewa_workers_id is null, false, true) as is_earned_wage_access_user,
         dd2.days_from_dispute_to_cdd1_approval,
         mass_uploads.count_ic_mass_work_uploads,
         mass_uploads.count_ic_mass_work_uploads_with_errors,
@@ -574,7 +577,7 @@ final as (
         left join mass_uploads as mass_uploads
             on bp.profile_id = mass_uploads.profile_id
         left join earned_wage_access_workers as ewa
-            on bp.profile_id = ewa.ewa_workers_id
+            on bp.profile_id = ewa.profile_id
 )
 
 select *

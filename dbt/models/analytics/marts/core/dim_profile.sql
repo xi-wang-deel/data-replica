@@ -67,6 +67,7 @@ final as (
         i.company_personal_id,
         i.is_auto_withdraw_enabled,
         i.is_deel_employee, -- DO NOT bring this field to Looker (Elijah)
+        i.earned_wage_access_status,
 
         -- Clients
         i.last_saas_revenue_date,
@@ -81,7 +82,6 @@ final as (
         i.is_opportunity_with_that_domain,
         i.is_first_profile_with_domain,
         i.is_self_signup,
-        i.is_earned_wage_access_user,
         i.days_from_dispute_to_cdd1_approval,
         i.count_ic_mass_work_uploads,
         i.count_ic_mass_work_uploads_with_errors,

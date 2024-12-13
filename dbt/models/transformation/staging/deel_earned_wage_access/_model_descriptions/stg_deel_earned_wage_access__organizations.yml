@@ -11,22 +11,22 @@ models:
     columns:
       - name: ewa_organizations_id
         description: |
-          {{ doc("deel_earned_wage_access__organizations__ewa_organizations_id") }}
+          {{ doc("stg_deel_earned_wage_access__organizations__ewa_organizations_id") }}
         data_tests:
           - unique
           - not_null
 
       - name: status
         description: |
-          {{ doc("deel_earned_wage_access__organizations__status") }}
+          {{ doc("stg_deel_earned_wage_access__organizations__status") }}
 
       - name: tos_version
         description: |
-          {{ doc("deel_earned_wage_access__organizations__tos_version") }}
+          {{ doc("stg_deel_earned_wage_access__organizations__tos_version") }}
 
       - name: accepted_tos_at
         description: |
-          {{ doc("deel_earned_wage_access__organizations__accepted_tos_at") }}
+          {{ doc("stg_deel_earned_wage_access__organizations__accepted_tos_at") }}
 
       - name: created_at
         description: |

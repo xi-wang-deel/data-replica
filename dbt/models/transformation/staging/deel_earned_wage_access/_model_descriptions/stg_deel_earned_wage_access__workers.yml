@@ -1,4 +1,4 @@
-version: 2
+stg_version: 2
 
 models:
   - name: stg_deel_earned_wage_access__workers
@@ -11,34 +11,34 @@ models:
     columns:
       - name: ewa_workers_id
         description: |
-          {{ doc("deel_earned_wage_access__workers__ewa_workers_id") }}
+          {{ doc("stg_deel_earned_wage_access__workers__ewa_workers_id") }}
         data_tests:
           - unique
           - not_null
 
       - name: granted_access_by_profile_id
         description: |
-          {{ doc("deel_earned_wage_access__workers__granted_access_by_profile_id") }}
+          {{ doc("stg_deel_earned_wage_access__workers__granted_access_by_profile_id") }}
 
       - name: organization_id
         description: |
-          {{ doc("deel_earned_wage_access__workers__organization_id") }}
+          {{ doc("stg_deel_earned_wage_access__workers__organization_id") }}
 
       - name: profile_id
         description: |
-          {{ doc("deel_earned_wage_access__workers__profile_id") }}
+          {{ doc("stg_deel_earned_wage_access__workers__profile_id") }}
 
       - name: status
         description: |
-          {{ doc("deel_earned_wage_access__workers__status") }}
+          {{ doc("stg_deel_earned_wage_access__workers__status") }}
 
       - name: tos_version
         description: |
-          {{ doc("deel_earned_wage_access__workers__tos_version") }}
+          {{ doc("stg_deel_earned_wage_access__workers__tos_version") }}
 
       - name: accepted_tos_at
         description: |
-          {{ doc("deel_earned_wage_access__workers__accepted_tos_at") }}
+          {{ doc("stg_deel_earned_wage_access__workers__accepted_tos_at") }}
 
       - name: created_at
         description: |
