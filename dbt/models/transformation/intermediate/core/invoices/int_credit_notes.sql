@@ -26,6 +26,15 @@ credit_notes as (
     where type in ('CREDIT_NOTE', 'CREDIT_STATEMENT')
 ),
 
+refund_statements as (
+    select
+        invoice_id,
+        team_id,
+        organization_id
+    from {{ ref('stg_deel_public__invoice') }}
+    where contract_id in (-218)
+),
+
 base_team as (
     select
         team_id,
@@ -44,7 +53,7 @@ final as (
         i.root_invoice_id as parent_invoice_id,
         i.transaction_id,
         i.contractor_tx_id,
-        coalesce(i.organization_id, t1.organization_id) as organization_id,
+        coalesce(i.organization_id, rs.organization_id, t1.organization_id) as organization_id,
         i.team_id,
         i.eor_team_id,
         i.payment_method_id,
@@ -163,6 +172,9 @@ final as (
                 and coalesce(i.paid_at, i.updated_at)::date = fx2.conversion_date
         left join base_team as t1
             on i.team_id = t1.team_id
+        left join refund_statements as rs
+            on
+                parent_invoice_id = rs.invoice_id
 )
 
 select *

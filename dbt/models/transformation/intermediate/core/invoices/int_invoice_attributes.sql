@@ -164,6 +164,17 @@ deel_fees_related_contract_id as (
     where i.contract_id in ('-207', '-208', '-214', '-215', '-217', '-221')
 ),
 
+eor_invoices as (
+    select i.invoice_id
+    from
+        invoices as i
+        left join contracts as c
+            on i.contract_id = c.contract_id
+    where
+        c.contract_type in ('eor', 'employee')
+        or i.type in ('EOR_DEPOSIT', 'EOR_FIRST_PAYMENT', 'EOR_TAX_RULING', 'EOR_TERMINATION_OFFCYCLE', 'EOR_MANAGEMENT_FEE')
+),
+
 invoice_contract_type_attributes as (
     select
         i.invoice_id,
@@ -243,7 +254,8 @@ invoice_contract_type_attributes as (
         ) as invoice_category,
         idd.first_due_date,
         prc.pro_rata,
-        (i.amount / nullif((i.amount + abs(prc.pro_rata)), 0)) as pro_rata_percentage
+        (i.amount / nullif((i.amount + abs(prc.pro_rata)), 0)) as pro_rata_percentage,
+        coalesce(eori.invoice_id is not null, false) as is_eor_invoice
     from invoices as i
         left join deel_fees_related_contract_id as dfrci
             on i.invoice_id = dfrci.invoice_id
@@ -268,6 +280,8 @@ invoice_contract_type_attributes as (
                 and i.is_parent_invoice = false
         left join pro_rata_calculation as prc
             on i.invoice_id = prc.invoice_id
+        left join eor_invoices as eori
+            on i.invoice_id = eori.invoice_id
 ),
 
 final as (
@@ -292,6 +306,7 @@ final as (
         pro_rata_percentage,
 
         -- Booleans
+        is_eor_invoice,
 
         -- Dates
         first_due_date
