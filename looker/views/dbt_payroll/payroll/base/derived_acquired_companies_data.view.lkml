@@ -84,7 +84,7 @@ view: derived_acquired_companies_data {
     select date_trunc('month', ca.date) as month
             , 'Deel' as company_name
             , 'EOR' as subsidiary_name
-            , ca.country as country
+            , ca.contract_country as country
             , count(distinct ca.organization_id) as count_organizations
             , count(distinct c.eor_legal_entity_id) as count_entities
             , count(distinct ca.contract_oid) as count_employees
@@ -101,7 +101,7 @@ view: derived_acquired_companies_data {
     select date_trunc('month', ca.date) as month
             , 'Deel' as company_name
             , 'PEO' as subsidiary_name
-            , ca.country as country
+            , ca.contract_country as country
             , count(distinct ca.organization_id) as count_organizations
             , count(distinct c.client_legal_entity_id) as count_entities
             , count(distinct ca.contract_oid) as count_employees
@@ -139,7 +139,7 @@ view: derived_acquired_companies_data {
     select date_trunc('month', ca.date) as month
             , 'Deel' as company_name
             , 'USP' as subsidiary_name
-            , ca.country as country
+            , ca.contract_country as country
             , count(distinct ca.organization_id) as count_organizations
             , count(distinct c.client_legal_entity_id) as count_entities
             , count(distinct ca.contract_oid) as count_employees
