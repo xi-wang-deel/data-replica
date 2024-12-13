@@ -1,0 +1,72 @@
+version: 2
+
+models:
+  - name: fact_managed_hr_activations
+    config:
+      group: ops
+    description:  |
+
+      Intermediate model combining country activation and product activation level data.
+      One row per country activation per product activation.
+      If a product activation does not have any country activations, it will still be included.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_managed_hr_activations__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: country_activation_id
+        description: |
+          {{ doc("stg_deel_managed_hr__country_activations__country_activation_id") }}
+
+      - name: country_status_changed_by_user_id
+        description: |
+          {{ doc("stg_deel_managed_hr__country_activations__status_changed_by_user_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_managed_hr__product_activations__organization_id") }}
+
+      - name: product_activation_id
+        description: |
+          {{ doc("stg_deel_managed_hr__country_activations__product_activation_id") }}
+
+      - name: country_code
+        description: |
+          {{ doc("stg_deel_managed_hr__country_activations__country_code") }}
+
+      - name: country_status
+        description: |
+          {{ doc("stg_deel_managed_hr__country_activations__status") }}
+
+      - name: product_status
+        description: |
+          {{ doc("stg_deel_managed_hr__product_activations__status") }}
+
+      - name: country_created_at
+        description: |
+          {{ doc("stg_deel_managed_hr__country_activations__created_at") }}
+
+      - name: country_end_at
+        description: |
+          {{ doc("stg_deel_managed_hr__country_activations__end_date") }}
+
+      - name: country_start_at
+        description: |
+          {{ doc("stg_deel_managed_hr__country_activations__start_date") }}
+
+      - name: country_updated_at
+        description: |
+          {{ doc("stg_deel_managed_hr__country_activations__updated_at") }}
+
+      - name: product_end_at
+        description: |
+          {{ doc("stg_deel_managed_hr__product_activations__end_date") }}
+
+      - name: product_start_at
+        description: |
+          {{ doc("stg_deel_managed_hr__product_activations__start_date") }}
+

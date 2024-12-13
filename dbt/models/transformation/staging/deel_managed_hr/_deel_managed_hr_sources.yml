@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: deel_managed_hr
+    database: RAW
+    tables:
+      - name: country_activations
+      - name: product_activations
