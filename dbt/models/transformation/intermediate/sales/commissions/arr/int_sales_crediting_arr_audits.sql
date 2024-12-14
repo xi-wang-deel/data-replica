@@ -213,6 +213,7 @@ googlesheet_overrides as (
             on
                 la.credited_owner_id = u.user_id
                 and crediting_date = u.partition_date
+    where la.contract_id != 'Manual'
 ),
 
 split_credit_overwrite as ( -- needing to explicitly call this out due to ambiguous.column_count
