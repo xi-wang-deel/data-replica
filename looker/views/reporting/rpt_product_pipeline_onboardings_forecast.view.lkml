@@ -466,19 +466,36 @@ view: rpt_product_pipeline_onboardings_forecast {
     description: "Expected start date coming from the opportunity product which is linked to the onboarding project"
   }
 
+  dimension: num_gp_active_contracts {
+    group_label: "Product Pipeline"
+    description: "GP and EOR onboarding pipeline defined active payroll contracts at an organization/country grain"
+    type: number
+    sql: ${TABLE}.num_gp_active_contracts ;;
+  }
+
+  dimension: num_gp_active_contracts_parallel {
+    group_label: "Product Pipeline"
+    description: "GP and EOR onboarding pipeline defined active parallel payroll contracts at an organization/country grain"
+    type: number
+    sql: ${TABLE}.num_gp_active_contracts_parallel ;;
+  }
+
   dimension: adjusted_quantity {
-  description: "Total number of new onboardings expected for the onboarding project"
-  type: number
-  sql: ${TABLE}.adjusted_quantity ;;
+    group_label: "Product Pipeline"
+    description: "Total number of new onboardings expected for the onboarding project"
+    type: number
+    sql: ${TABLE}.adjusted_quantity ;;
   }
 
   dimension: is_new_entity {
+    group_label: "Product Pipeline"
     description: "Boolean of whether or not onboarding project is for a new entity"
     type: yesno
     sql: ${TABLE}.is_new_entity ;;
   }
 
   dimension_group: coalesced_go_live {
+    group_label: "Product Pipeline"
     description: "Estimated go live date"
     type: time
     timeframes: [
@@ -509,6 +526,30 @@ view: rpt_product_pipeline_onboardings_forecast {
     description: "Count of new entities"
     type: count
     filters: [is_new_entity: "yes"]
+  }
+
+  measure: percent_null_employees_onboarded {
+    type: average
+    sql: case when ${obm_expected_first_paycycle_quantity} is null then 1.0 else 0.0 end ;;
+    value_format: "0.0%"
+  }
+
+  measure: percent_null_entity_id {
+    type: average
+    sql: case when ${entity_id} is null then 1.0 else 0.0 end ;;
+    value_format: "0.0%"
+  }
+
+  measure: percent_null_go_live_date {
+    type: average
+    sql: case when ${coalesced_go_live_date} is null then 1.0 else 0.0 end ;;
+    value_format: "0.0%"
+  }
+
+  measure: percent_null_country {
+    type: average
+    sql: case when ${country_code} is null then 1.0 else 0.0 end ;;
+    value_format: "0.0%"
   }
 
 #}
