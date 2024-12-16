@@ -95,3 +95,15 @@ Date the case is expected to be completed at
 {% docs fact_mobility_cases__updated_at %}
 Timestamp for record last updated time
 {% enddocs %}
+
+{% docs fact_mobility_cases__action_user_types %}
+An aggregated list of the user types for the actions
+{% enddocs %}
+
+{% docs fact_mobility_cases__action_form_names %}
+An aggregated list of the form names for the actions
+{% enddocs %}
+
+{% docs fact_mobility_cases__action_types %}
+An aggregated list of the action types pending in the case
+{% enddocs %}

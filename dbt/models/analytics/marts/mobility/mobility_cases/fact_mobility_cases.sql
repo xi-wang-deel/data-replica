@@ -19,6 +19,35 @@ with last_document as (
     qualify row_number() over (partition by case_id order by created_at desc) = 1
 ),
 
+mobility_actions_base as ( --flattening data and getting required granularity
+    select
+        actions.action_id,
+        actions.process_id,
+        actions.user_type,
+        actions.action_type,
+        flattened_meta.value::string as form_name
+    from
+        {{ ref('stg_deel_mobility__actions') }} as actions,
+        lateral flatten(input => actions.meta_data) as flattened_meta
+    where
+        flattened_meta.key = 'name'
+        and actions.user_type in ('CLIENT', 'APPLICANT')
+),
+
+mobility_actions_final as ( --aggregating strings per case_id
+    select
+        cases.case_id,
+        listagg(distinct actions.action_type, ', ') within group (order by actions.action_type) as action_types,
+        listagg(distinct actions.user_type, ', ') within group (order by actions.user_type) as action_user_types,
+        listagg(distinct actions.form_name, ', ') within group (order by actions.form_name) as action_form_names
+    from {{ ref('stg_deel_mobility__cases') }} as cases
+        left join {{ ref('stg_deel_mobility__processes') }} as process
+            on cases.current_process_id = process.process_id
+        left join mobility_actions_base as actions
+            on process.process_id = actions.process_id
+    group by 1
+),
+
 final as (
     select
         -- ids
@@ -74,6 +103,9 @@ final as (
             when cases.is_for_client then false
             else true
         end as is_worker_signup_expected,
+        actions.action_types,
+        actions.action_user_types,
+        actions.action_form_names,
 
         -- new case data
         coalesce(cases.new_case_id is not null, false) as has_new_case,
@@ -121,6 +153,8 @@ final as (
             on cases.paralegal_agent_id = gm_pprof.profile_uuid
         left join {{ ref('stg_deel_public__hris_profiles') }} as hris
             on cases.applicant_id = hris.hris_profile_oid
+        left join mobility_actions_final as actions
+            on cases.case_id = actions.case_id
 
 )
 

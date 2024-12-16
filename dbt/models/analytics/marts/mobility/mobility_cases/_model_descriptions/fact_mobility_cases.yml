@@ -107,3 +107,15 @@ models:
       - name: updated_at
         description: |
           {{ doc("fact_mobility_cases__updated_at") }}
+
+      - name: action_user_types
+        description: |
+          {{ doc("fact_mobility_cases__action_user_types") }}
+
+      - name: action_form_names
+        description: |
+          {{ doc("fact_mobility_cases__action_form_names") }}
+
+      - name: action_types
+        description: |
+          {{ doc("fact_mobility_cases__action_types") }}

@@ -363,6 +363,24 @@ view: fact_mobility_cases {
     description: "Amount of days between processed date and expected completion date"
   }
 
+  dimension: action_user_types {
+    type: string
+    sql: ${TABLE}.action_user_types ;;
+    description: "Aggregated list of the user types for the case actions"
+  }
+
+  dimension: action_form_names {
+    type: string
+    sql: ${TABLE}.action_form_names ;;
+    description: "Aggregated list of the form names for the case actions"
+  }
+
+  dimension: action_types {
+    type: string
+    sql: ${TABLE}.action_types ;;
+    description: "An aggregated list of the action types pending in the case"
+  }
+
 #}
 
 ##################

@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: stg_deel_mobility__actions
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      Stage of the deel mobility actions
+
+    columns:
+      - name: action_id
+        description: |
+          {{ doc("deel_mobility_actions__action_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: process_id
+        description: |
+          {{ doc("deel_mobility_actions__process_id") }}
+
+      - name: user_type
+        description: |
+          {{ doc("deel_mobility_actions__user_type") }}
+
+      - name: action_type
+        description: |
+          {{ doc("deel_mobility_actions__action_type") }}
+
+      - name: is_optional
+        description: |
+          {{ doc("deel_mobility_actions__is_optional") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_mobility_actions__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_mobility_actions__updated_at") }}
+
+      - name: due_date
+        description: |
+          {{ doc("deel_mobility_actions__due_date") }}
+
+      - name: meta_data
+        description: |
+          {{ doc("deel_mobility_actions__meta_data") }}
