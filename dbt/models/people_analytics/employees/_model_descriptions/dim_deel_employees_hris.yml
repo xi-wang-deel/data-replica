@@ -8,9 +8,9 @@ models:
       Table of all Deel Workers pulling from Deel HRIS system
 
     columns:
-      - name: unique_key
+      - name: deel_workers_hris_id
         description: |
-          {{ doc('dim_deel_employees_hris__unique_key') }}
+          {{ doc('dim_deel_employees_hris__deel_workers_hris_id') }}
         data_tests:
           - unique
           - not_null
@@ -511,6 +511,14 @@ models:
         description: |
           {{ doc('dim_deel_employees_hris__tenure_days') }}
 
+      - name: tenure_tier
+        description: |
+          {{ doc('dim_deel_employees_hris__tenure_tier') }}
+
+      - name: contract_tenure_days
+        description: |
+          {{ doc('dim_deel_employees_hris__contract_tenure_days') }}
+
       - name: sfdc_user_id
         description: |
           {{ doc('dim_deel_employees_hris__sfdc_user_id') }}
@@ -726,3 +734,15 @@ models:
       - name: custom_termination_reason
         description: |
           {{ doc("dim_deel_employees_hris__custom_termination_reason") }}
+
+      - name: is_last_amendment
+        description: |
+          {{ doc("dim_deel_employees_hris__is_last_amendment") }}
+
+      - name: flc_multiplier
+        description: |
+          {{ doc("dim_country_cost_grid__flc_multiplier") }}
+
+      - name: monthly_benefits_plan_cost_usd
+        description: |
+          {{ doc("dim_deel_employees_hris__monthly_benefits_plan_cost_usd") }}

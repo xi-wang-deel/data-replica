@@ -392,6 +392,14 @@ Boolean indicating if the worker is a Salesforce user
 How many completed days the worker is in Deel. If the worker was terminated, it indicates how many days the worker was in Deel from the start date until the termination date
 {% enddocs %}
 
+{% docs dim_deel_employees_hris__tenure_tier %}
+Tiers from tenure days. It has the following values: 0-5 months, 6-11 months, 1-2 years and 2+ years.
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__contract_tenure_days %}
+How many completed days the worker is in the contract. If the worker was terminated, it indicates how many days the worker was in the contract from the start date until the termination date
+{% enddocs %}
+
 {% docs dim_deel_employees_hris__tenure_months %}
 How many completed months the worker is in Deel. If the worker was terminated, it indicates how many months the worker was in Deel from the start date until the termination date
 {% enddocs %}
@@ -508,7 +516,7 @@ Boolean to indicate if that is the last record that we have for a given worker, 
 The date in where the employment term/work statement/amendment stops being valid
 {% enddocs %}
 
-{% docs dim_deel_employees_hris__unique_key %}
+{% docs dim_deel_employees_hris__deel_workers_hris_id %}
 The unique key for the table. It is built from the worker ID, contract oid, employment terms ID and work statement ID
 {% enddocs %}
 
@@ -530,4 +538,12 @@ A field where the customer can write with they own words what was the reason for
 
 {% docs dim_deel_employees_hris__department_top_level %}
 The top level department in the department hierarchy. Some examples are: R&D, S&M, G&A
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__is_last_amendment %}
+Flag to indicate if the amendment is the last one for a given contract
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__monthly_benefits_plan_cost_usd %}
+The monthly benefits plan, in USD, that each worker on a given country costs to Deel. This value is a fixed value, not related to the workers salary or OTE.
 {% enddocs %}

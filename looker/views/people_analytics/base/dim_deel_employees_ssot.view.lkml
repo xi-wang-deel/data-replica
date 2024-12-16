@@ -12,7 +12,7 @@ view: dim_deel_employees_ssot {
 
 ## Owner:'MARLON_MORO' ;;
 ## Created date:07/09/24;;
-## Updated date:10/31/24;;
+## Updated date:12/16/24;;
 ## Description:'';;
 
 #}
@@ -41,10 +41,9 @@ view: dim_deel_employees_ssot {
     
 #{
 
-  dimension: unique_key {
-    primary_key: yes
+  dimension: deel_workers_hris_id {
     type: string
-    sql: ${TABLE}.unique_key ;;
+    sql: ${TABLE}.deel_workers_hris_id ;;
     description: "The unique key for the table. It is built from the worker ID, contract oid, employment terms ID and work statement ID"
   }
 
@@ -216,6 +215,12 @@ view: dim_deel_employees_ssot {
     description: "The full address (street, city, state_province, zip, country) of the worker"
   }
 
+  dimension: zip_code {
+    type: string
+    sql: ${TABLE}.zip_code ;;
+    description: ""
+  }
+
   dimension: street {
     type: string
     sql: ${TABLE}.street ;;
@@ -292,6 +297,12 @@ view: dim_deel_employees_ssot {
     type: number
     sql: ${TABLE}.base_annual_compensation ;;
     description: "The base pay amount standardized as an annual payment"
+  }
+
+  dimension: estimated_usd_base_annual_compensation {
+    type: number
+    sql: ${TABLE}.estimated_usd_base_annual_compensation ;;
+    description: ""
   }
 
   dimension_group: bonus_effective_date {
@@ -461,7 +472,7 @@ view: dim_deel_employees_ssot {
   dimension: status {
     type: string
     sql: ${TABLE}.status ;;
-    description: "Employment hiring status"
+    description: "The simplified status of a worker. It comprises only the following statuses: Active, terminated and onboarding"
   }
 
   dimension: detailed_status {
@@ -488,6 +499,12 @@ view: dim_deel_employees_ssot {
     description: "How many completed days the worker is in Deel. If the worker was terminated, it indicates how many days the worker was in Deel from the start date until the termination date"
   }
 
+  dimension: contract_tenure_days {
+    type: number
+    sql: ${TABLE}.contract_tenure_days ;;
+    description: "How many completed days the worker is in the contract. If the worker was terminated, it indicates how many days the worker was in the contract from the start date until the termination date"
+  }
+
   dimension: tenure_months {
     type: number
     sql: ${TABLE}.tenure_months ;;
@@ -498,6 +515,12 @@ view: dim_deel_employees_ssot {
     type: number
     sql: ${TABLE}.tenure_years ;;
     description: "How many completed years the worker is in Deel. If the worker was terminated, it indicates how many years the worker was in Deel from the start date until the termination date"
+  }
+
+  dimension: tenure_tier {
+    type: string
+    sql: ${TABLE}.tenure_tier ;;
+    description: "Tiers from tenure days. It has the following values: 0-5 months, 6-11 months, 1-2 years and 2+ years."
   }
 
   dimension: contract_type_main {
@@ -1085,7 +1108,7 @@ view: dim_deel_employees_ssot {
     type: string
     sql: ${TABLE}.seniority_level_clean ;;
     description: "Includes the final seniority level to be used, which is either the one from dim_contracts table or the one extracted from job_title. 
-    In the cases where neither of this information is available, it is assumed to be '2' (mid seniority level)"
+  In the cases where neither of this information is available, it is assumed to be '2' (mid seniority level)"
   }
 
   dimension: scope {
@@ -1192,6 +1215,12 @@ for the last three months from the last paid invoice. The field is pulled from i
     description: "The first date on which the employment contract takes effect. It is null for HRIS contract type and missing contracts"
   }
 
+  dimension: is_last_amendment {
+    type: yesno
+    sql: ${TABLE}.is_last_amendment ;;
+    description: "Flag to indicate if the amendment is the last one for a given contract"
+  }
+
   dimension: et_effective_from {
     type: date
     sql: ${TABLE}.et_effective_from ;;
@@ -1286,6 +1315,18 @@ for the last three months from the last paid invoice. The field is pulled from i
     type: yesno
     sql: ${TABLE}.is_new_hire ;;
     description: "Boolean to indicate if some worker is a new hire, that is, if the worker has a contract in the future and does not have any past contracts."
+  }
+
+  dimension: flc_multiplier {
+    type: number
+    sql: ${TABLE}.flc_multiplier ;;
+    description: ""
+  }
+
+  dimension: monthly_benefits_plan_cost_usd {
+    type: number
+    sql: ${TABLE}.monthly_benefits_plan_cost_usd ;;
+    description: ""
   }
 
 #}

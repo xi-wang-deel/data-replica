@@ -86,7 +86,15 @@ hris_employees as ( -- Get all HRIS employments for Deel HRIS Profiles + add add
         a.zip,
         a.country,
         concat(
-            a.street, ', ', a.city, ', ', state_province, ', ', a.zip, ', ', a.country
+            coalesce(a.street, ''),
+            ', ',
+            coalesce(a.city, ''),
+            ', ',
+            coalesce(state_province, ''),
+            ', ',
+            coalesce(a.zip, ''),
+            ', ',
+            coalesce(a.country, '')
         ) as full_address,
 
         le.name as legal_entity_name,
@@ -166,10 +174,14 @@ last_hris_compensation as ( -- Get the most recent HRIS compensation record for 
         hc.scale,
         hc.currency,
         hc.compensation_type,
-        hc.created_at
+        hc.created_at,
+        round(hc.rate / fx_t.fx_rate, 2) as estimated_usd_rate
+
     from {{ ref('stg_deel_public__hris_compensations') }} as hc
         inner join hris_employees as he
             on hc.hris_employment_id = he.hris_employment_id
+        left join {{ ref('int_forex') }} as fx_t
+            on hc.currency = fx_t.to_currency and current_date() = fx_t.conversion_date
     where hc.compensation_type = 'MAIN'
     qualify row_number() over (partition by he.hris_employment_id order by hc.created_at desc) = 1
 ),
@@ -454,6 +466,15 @@ employment_terms_base as ( -- Get information in amendment/work statement/employ
 
 ),
 
+costs_rates as (
+    select
+        country_code,
+        flc_multiplier as worker_flc_multiplier,
+        estimated_employer_payroll_cost,
+        annual_benefits_plan_cost_usd
+    from {{ ref('dim_country_cost_grid') }}
+),
+
 employment_terms_active_effective_from as ( -- CTE to emulate scd from employment terms
     select
         contract_id,
@@ -498,7 +519,8 @@ employment_terms as ( -- CTE to bring all information about employment terms tog
             when base.is_active_employment_term then null
             else
                 lag(base.effective_from) over (partition by base.contract_id order by base.effective_from desc) - interval '1 day'
-        end as effective_to
+        end as effective_to,
+        row_number() over (partition by base.contract_oid order by coalesce(base.effective_from, current_date) desc) = 1 as is_last_amendment
     from employment_terms_base as base
         left join employment_terms_active_effective_from as aef
             on base.contract_id = aef.contract_id
@@ -600,7 +622,8 @@ slack_data as ( -- Get Slack data regarding workers
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['he.worker_id','he.contract_oid','et.employment_terms_id','et.work_statement_id'] ) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['he.worker_id','he.contract_oid','et.employment_terms_id','et.work_statement_id'] ) }}
+            as deel_workers_hris_id,
         he.hris_profile_id,
         he.hris_employment_id,
         he.client_legal_entity_id,
@@ -628,6 +651,7 @@ final as (
         he.ssn,
         he.passport_number,
         ha.full_address,
+        ha.zip as zip_code,
         ha.street,
         ha.state_province,
         ha.city,
@@ -651,8 +675,17 @@ final as (
         case
             when lhc.scale = 'annual' then lhc.rate
             when lhc.scale = 'monthly' then lhc.rate * 12
-            when lhc.scale = 'semimonthly' then lhc.rate * 24
+            when (lhc.scale = 'biweekly' or lhc.scale = 'semimonthly') then round(52.143 / 2 * lhc.rate, 2) --1y= 52.143 weeks x 2 (copied from int_employment_terms)
+            when lhc.scale = 'daily' then round(260 * lhc.rate, 2) --1y= 260 working days excluding public holidays (copied from int_employment_terms)
+            when lhc.scale = 'weekly' then round(52.143 * lhc.rate, 2) --1y= 52.143 weeks (copied from int_employment_terms)
         end as base_annual_compensation,
+        case
+            when lhc.scale = 'annual' then lhc.estimated_usd_rate
+            when lhc.scale = 'monthly' then lhc.estimated_usd_rate * 12
+            when (lhc.scale = 'biweekly' or lhc.scale = 'semimonthly') then round(52.143 / 2 * lhc.estimated_usd_rate, 2) --1y= 52.143 weeks x 2 (copied from int_employment_terms)
+            when lhc.scale = 'daily' then round(260 * lhc.estimated_usd_rate, 2) --1y= 260 working days excluding public holidays (copied from int_employment_terms)
+            when lhc.scale = 'weekly' then round(52.143 * lhc.estimated_usd_rate, 2) --1y= 52.143 weeks (copied from int_employment_terms)
+        end as estimated_usd_base_annual_compensation,
         bonus.effective_date as bonus_effective_date,
         bonus.currency as bonus_currency,
         bonus.type as bonus_type,
@@ -685,7 +718,7 @@ final as (
         end as status,
         he.hiring_status as detailed_status,
         coalesce(
-            he.contract_start_date < current_date
+            he.contract_start_date <= current_date
             and (
                 coalesce(ht.termination_end_date, he.completion_date) is null or coalesce(ht.termination_end_date, he.completion_date) >= current_date
             ), false
@@ -696,6 +729,11 @@ final as (
             when ht.termination_end_date is null or ht.termination_end_date > current_date then datediff(day, he.start_date, current_date)
             when ht.termination_end_date <= current_date then datediff(day, he.start_date, ht.termination_end_date)
         end as tenure_days,
+        case
+            when he.contract_start_date > current_date or he.contract_start_date is null then 0
+            when ht.termination_end_date is null or ht.termination_end_date > current_date then datediff(day, he.contract_start_date, current_date)
+            when ht.termination_end_date <= current_date then datediff(day, he.contract_start_date, ht.termination_end_date)
+        end as contract_tenure_days,
         floor((case
             when he.start_date > current_date or he.start_date is null then 0
             when ht.termination_end_date is null or ht.termination_end_date > current_date then datediff(day, he.start_date, current_date)
@@ -706,6 +744,12 @@ final as (
             when ht.termination_end_date is null or ht.termination_end_date > current_date then datediff(day, he.start_date, current_date)
             when ht.termination_end_date <= current_date then datediff(day, he.start_date, ht.termination_end_date)
         end) / 365) as tenure_years,
+        case
+            when tenure_months <= 5 then '0-5 Months'
+            when tenure_months >= 6 and tenure_months <= 11 then '6-11 Months'
+            when tenure_years >= 1 and tenure_years <= 2 then '1-2 Years'
+            when tenure_years > 2 then '2+ Years'
+        end as tenure_tier,
         he.contract_type_main,
         case when he.contract_type_main = 'ic' then 'contractor' else 'fte' end as type,
         null as overtime_exemption,
@@ -743,7 +787,7 @@ final as (
         cf.sales_product_line,
         cf.sales_team,
         he.seniority_level,
-        he.job_title,
+        coalesce(et.job_title, he.job_title) as job_title,
         null as location,
         null as duties,
         null as weekly_hours,
@@ -810,13 +854,14 @@ final as (
         et.actual_end_date,
         et.end_date,
         et.employment_term_effective_date::date as employment_term_effective_date,
+        et.is_last_amendment,
         (case when he.contract_type_main = 'hris' then he.contract_start_date else et.effective_from end)::date as et_effective_from,
         et.effective_to::date as et_effective_to,
         (he.contract_start_date > current_date) as is_future_contract,
         case
             when et_effective_from > current_date then false
             when
-                et_effective_from <= current_date
+                coalesce(et_effective_from, he.contract_start_date) <= current_date -- handle workers without amendments
                 and (et_effective_to > current_date or et_effective_to is null) then true
             else false
         end as is_worker_active_today_amendment,
@@ -845,11 +890,18 @@ final as (
                             is_worker_active_today_row desc,
                             he.contract_start_date desc,
                             coalesce(he.completion_date, current_date) desc,
-                            et_effective_from desc
+                            coalesce(et_effective_from, he.contract_start_date) desc
                     )
                 = 1
         end as is_last_record,
-        (is_last_record and is_future_contract) as is_new_hire
+        (is_last_record and is_future_contract) as is_new_hire,
+        case when he.contract_type_main != 'ic' then cr.worker_flc_multiplier else 1 end as flc_multiplier,
+        case
+            when he.contract_type_main != 'ic'
+                then
+                    round(coalesce(cr.annual_benefits_plan_cost_usd, 0) / 12, 2)
+            else 0
+        end as monthly_benefits_plan_cost_usd
 
     from hris_employees as he
         left join last_hris_compensation as lhc
@@ -894,9 +946,13 @@ final as (
             on
                 (concat(et.work_statement_id, commission.work_statement_id) is not null and et.work_statement_id = commission.work_statement_id)
                 or (concat(et.work_statement_id, commission.work_statement_id) is null and he.contract_oid = commission.contract_oid)
+        left join costs_rates as cr
+            on he.contract_country = cr.country_code
     where
         he.contract_status not in ('cancelled', 'rejected')
         and coalesce(ht.custom_termination_reason, '') != 'accepted not started (ans)'
+        and coalesce(ht.termination_end_date > he.contract_start_date, true)
+        and coalesce(he.completion_date > he.contract_start_date, true)
 
 )
 
