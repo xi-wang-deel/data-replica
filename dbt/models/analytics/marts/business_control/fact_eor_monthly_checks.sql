@@ -1,13 +1,15 @@
+--fact_eor_monthly_checks.sql
 {{
   config(
     materialized = 'view',
     database = env_var ('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'business_control',
-    tags = ['hourly', 'business_control'],
+    tags = ['daily', 'business_control'],
 ) }}
 
 with final as (
     select
+        unique_key,
         analyzed_month,
         contract_creation_date,
         contract_effective_date,
@@ -41,7 +43,7 @@ with final as (
         payment_fx_check,
         invoice_fx_check,
         contract_category
-    from {{ ref('fact_eor_monthly_checks') }}
+    from {{ ref('int_eor_monthly_checks') }}
 )
 
-    select * from final
+select * from final

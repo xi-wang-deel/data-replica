@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: int_eor_monthly_checks
+    config:
+      group: revenue
+    description: |
+      This model is used by business controls teams to automate the checks of each eor contract against the monthly price making 
+      sure all the contracts is charged monthly correctly
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_eor_monthly_checks__unique_key") }}
+        data_tests:
+          - unique
+          - not_null

@@ -1,16 +1,16 @@
--- fact_eor_monthly_checks.sql
+-- int_eor_monthly_checks.sql
 
 {{
   config(
     materialized = 'table',
     schema = 'business_control',
-    tags = ['hourly', 'business_control'],
+    tags = ['daily', 'business_control'],
 ) }}
 
 with invoices_contracts as (
     select
         fi.invoice_id,
-        fi.fx_rate as invoice_fx_rate,
+        fi.conversion_rate as invoice_fx_rate,
         fi.issued_at::date as invoice_issued_date,
         fi.paid_at::date as invoice_paid_date,
         fi.currency,
@@ -24,7 +24,7 @@ with invoices_contracts as (
         sum(coalesce(fi.amount, 0)) as total_eor_original_amount,
         sum(coalesce(fi.amount_usd, 0)) as total_eor_usd_amount
     from
-        {{ ref('base_invoices') }} as fi
+        {{ ref('int_child_invoices') }} as fi
         left join
             {{ ref('int_contracts') }} as fc
             on
@@ -33,7 +33,7 @@ with invoices_contracts as (
     where
         fi.is_paid
         and fi.type not in ('REFUND_STATEMENT', 'CREDIT_NOTE')
-    group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12
+    group by all
 ),
 
 mgmt_fee as (
@@ -71,13 +71,13 @@ base_model as (
         fc.invoice_id,
         fc.invoice_issued_date,
         fc.invoice_paid_date,
-        pc.start_at::date as payment_cycle_start,
-        pc.end_at::date as payment_cycle_end,
         fc.currency,
         do.name as organization_name,
         te.management_fee_usd as contract_mgmt_fee,
-        fc.total_eor_original_amount,
-        fc.total_eor_usd_amount
+        max(fc.total_eor_original_amount) as total_eor_original_amount,
+        max(fc.total_eor_usd_amount) as total_eor_usd_amount,
+        min(pc.start_at)::date as payment_cycle_start,
+        max(pc.end_at)::date as payment_cycle_end
     from
         {{ ref('int_date') }} as dd
         left join
@@ -89,24 +89,26 @@ base_model as (
                     and greatest(coalesce(fc.contract_completion_date, current_date()), fc.invoice_issued_date) >= analyzed_month
                 )
         left join
-            {{ ref('dim_organization') }} as do
+            {{ ref('base_organization') }} as do
             on fc.organization_id = do.organization_id
         left join
-            {{ ref('dim_eor_contracts') }} as te
+            {{ ref('int_eor_contracts') }} as te
             on fc.contract_id = te.contract_id
         left join
-            {{ ref('dim_eors') }} as de
+            {{ ref('int_eors') }} as de
             on te.eor_id = de.eor_id
-        left join {{ ref('dim_country') }} as dc
+        left join {{ ref('int_country') }} as dc
             on de.country = dc.alpha_2
         left join {{ ref('stg_deel_public__payment_cycle') }} as pc
             on
                 fc.contract_id = pc.contract_id
                 and fc.invoice_issued_date between pc.start_at and pc.end_at
+    group by all
 ),
 
 final as (
-    select distinct
+    select
+        {{ dbt_utils.generate_surrogate_key(['bm.analyzed_month','bm.contract_id', 'bm.invoice_id']) }} as unique_key,
         bm.analyzed_month,
         bm.contract_creation_date,
         bm.contract_effective_date,
