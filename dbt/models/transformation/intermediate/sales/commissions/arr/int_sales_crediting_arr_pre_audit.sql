@@ -37,9 +37,7 @@ sales_crediting_arr as (
 
 owner_meta as (
     select *
-    from {{ ref('int_salesforce_users_daily') }}
-    qualify row_number() over (partition by partition_date, email order by role, user_id) = 1 -- where there are 2 roles for a user on the same day
-
+    from {{ ref('int_sales_crediting_owner_meta') }}
 ),
 
 account_attribution as (
@@ -72,15 +70,11 @@ final as (
         c.crediting_window_end,
 
         -- owner info
-        u.email as crediting_owner_email,
-        u.name as crediting_owner_name,
+        u.crediting_owner_email,
+        u.crediting_owner_name,
         u.crediting_role,
-        u.role as crediting_owner_job_title,
-        u.manager as crediting_owner_manager,
-        -- credited_owner_manager_email_deelhr, --needed?
-        u.segment,
-        u.region,
-        u.sub_region,
+        u.crediting_owner_job_title,
+        u.crediting_owner_manager,
         case
             when u.crediting_role = 'Expansion' then 'Expansion'
             when crediting_owner_id is not null and c.crediting_window_start is null
@@ -117,7 +111,7 @@ final as (
 
         left join owner_meta as u
             on
-                c.crediting_owner_user_id = u.user_id
+                c.crediting_owner_user_id = u.crediting_owner_id
                 and c.current_date_crediting_date = u.partition_date
 )
 

@@ -8,7 +8,7 @@
 ) }}
 
 with
-arr as (select * from {{ ref('rpt_sales_crediting_arr') }}),
+arr as (select * from {{ ref('int_sales_crediting_arr') }}),
 
 bookings as (select * from {{ ref('rpt_sales_crediting_bookings') }}),
 
@@ -33,7 +33,7 @@ unified_credits as ( -- unified ARR and Bookings credits
         company_name,
         null as opportunity_id,
         contract_id::string as contract_ids,
-        credit_date,
+        crediting_date,
         contract_category,
         case
             when contract_category in ('contractor', 'eor', 'shield', 'gp')
@@ -45,9 +45,9 @@ unified_credits as ( -- unified ARR and Bookings credits
             when crediting_value_rule in ('engage', 'us_payroll', 'peo') then true
             else false
         end as is_product_sor,
-        credited_owner_id,
-        credited_owner_name,
-        credited_owner_email
+        crediting_owner_id,
+        crediting_owner_name,
+        crediting_owner_email
     from arr
     where
         is_credited
@@ -58,22 +58,22 @@ unified_credits as ( -- unified ARR and Bookings credits
     select
         'bookings' as source,
         uid as original_record_id,
-        crediting_month,
+        to_date(concat(crediting_month, '-01')) as crediting_month,
         account_id,
         organization_id,
         company_name,
         opportunity_id,
         prepaid_contract_ids as contract_ids,
-        credit_date,
+        credit_date as crediting_date,
         'prepaid_billing' as contract_category,
         lower(product_category_comp) as product,
         coalesce(
             is_product_sor,
             product_category_comp in ('ENGAGE', 'GP', 'PEO', 'US_PAYROLL')
         ) as is_product_sor,
-        credited_owner_id,
-        credited_owner_name,
-        credited_owner_email
+        credited_owner_id as crediting_owner_id,
+        credited_owner_name as crediting_owner_name,
+        credited_owner_email as crediting_owner_email
     from bookings
     where
         is_credited
@@ -122,14 +122,14 @@ credits as ( -- New Logo credits: First credit record for each new or returning 
     select
         pr.*,
         op.last_payment,
-        datediff('month', op.last_payment, pr.credit_date) as months_since_last_payment,
-        lag(pr.credit_date) over (partition by pr.organization_id order by pr.credit_date) as last_credit_date,
-        datediff('month', last_credit_date, pr.credit_date) as month_since_last_credit
+        datediff('month', op.last_payment, pr.crediting_date) as months_since_last_payment,
+        lag(pr.crediting_date) over (partition by pr.organization_id order by pr.crediting_date) as last_crediting_date,
+        datediff('month', last_crediting_date, pr.crediting_date) as month_since_last_credit
     from priority_records as pr
         left join monthly_org_payment as op
             on
                 pr.organization_id = op.organization_id
-                and date_trunc('month', pr.credit_date) = op.reporting_month
+                and date_trunc('month', pr.crediting_date) = op.reporting_month
     where
         months_since_last_payment > 6 -- if org spends >6 months w/o payment it counts as new
         or op.last_payment is null -- Accounts if there has never been a payment (brand new org)
@@ -143,7 +143,7 @@ final as (
     where
         month_since_last_credit > 6 -- Sanity validation: New logo credits should not be less than 7 months apart
         or month_since_last_credit is null
-        and credit_date >= '2024-08-01' -- Started in MySales in Sep/24 (Also show Aug for reconciliation)
+        and crediting_date >= '2024-08-01' -- Started in MySales in Sep/24 (Also show Aug for reconciliation)
 )
 
 select * from final

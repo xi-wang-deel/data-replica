@@ -20,3 +20,6 @@ User timezine based on time_zone_sid_key
 Calcualtion to find the difference in horus from utc and the user's timezone
 {% enddocs %}
 
+{% docs stg_salesforce_deel_users_daily__crediting_role %}
+When the role is GWC then 'Expansion' and when role is AE then 'New Business'. If the role is head of/hybrid/leader etc then 'Both'
+{% enddocs %}

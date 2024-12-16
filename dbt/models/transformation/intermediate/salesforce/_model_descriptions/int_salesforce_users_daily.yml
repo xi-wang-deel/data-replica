@@ -97,3 +97,7 @@ models:
       - name: products
         description: |
           {{ doc("stg_salesforce_deel_users_daily__products") }}
+
+      - name: crediting_role
+        description: |
+          {{ doc("stg_salesforce_deel_users_daily__crediting_role") }}

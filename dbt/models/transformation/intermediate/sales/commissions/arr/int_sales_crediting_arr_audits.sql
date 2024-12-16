@@ -18,10 +18,7 @@ with audits as (
 
 owner_meta as (
     select *
-    from {{ ref('int_salesforce_users_daily') }}
-    where partition_date >= '2024-12-01'
-    qualify row_number() over (partition by partition_date, email order by role, user_id) = 1 -- where there are 2 roles for a user on the same day
-
+    from {{ ref('int_sales_crediting_owner_meta') }}
 ),
 
 distinct_cred_value_rules as ( -- we have multiple revenue_stream_ids for one crediting_value_rule. Here we just need to have 1 value to show on the audit so can take the max
@@ -41,7 +38,7 @@ audit_overwrites as (
         f.account_id,
         f.company_name,
         f.organization_id,
-        u.user_id as crediting_owner_id,
+        u.crediting_owner_id,
 
         -- credit info
         f.contract_id,
@@ -59,13 +56,10 @@ audit_overwrites as (
 
         -- owner info
         coalesce(a.credited_owner_email, f.crediting_owner_email) as crediting_owner_email,
-        u.name as crediting_owner_name,
+        u.crediting_owner_name,
         u.crediting_role,
-        u.role as crediting_owner_job_title,
-        u.manager as crediting_owner_manager,
-        u.segment,
-        u.region,
-        u.sub_region,
+        u.crediting_owner_job_title,
+        u.crediting_owner_manager,
         coalesce(a.crediting_status, f.crediting_status) as crediting_status,
         true as is_primary_territory,
 
@@ -89,7 +83,7 @@ audit_overwrites as (
 
         left join owner_meta as u
             on
-                a.credited_owner_email = u.email
+                a.credited_owner_email = u.crediting_owner_email
                 and f.current_date_crediting_date = u.partition_date
 ),
 
@@ -100,7 +94,7 @@ additions as (
         bo.account_id,
         coalesce(bo.account_name, bo.name) as company_name,
         a.organization_id,
-        u.user_id as crediting_owner_id,
+        u.crediting_owner_id,
 
         -- credit info
         null as contract_id,
@@ -118,13 +112,10 @@ additions as (
 
         -- owner info
         a.credited_owner_email as crediting_owner_email,
-        u.name as crediting_owner_name,
+        u.crediting_owner_name,
         u.crediting_role,
-        u.role as crediting_owner_job_title,
-        u.manager as crediting_owner_manager,
-        u.segment,
-        u.region,
-        u.sub_region,
+        u.crediting_owner_job_title,
+        u.crediting_owner_manager,
         a.crediting_status,
         true as is_primary_territory,
 
@@ -144,7 +135,7 @@ additions as (
 
         left join owner_meta as u
             on
-                a.credited_owner_email = u.email
+                a.credited_owner_email = u.crediting_owner_email
                 and a.current_date_crediting_date = u.partition_date
 
         left join {{ ref('base_organization') }} as bo
@@ -180,14 +171,11 @@ googlesheet_overrides as (
         la.crediting_window_end,
 
         -- owner info
-        u.email as crediting_owner_email,
-        u.name as crediting_owner_name,
+        u.crediting_owner_email,
+        u.crediting_owner_name,
         la.crediting_role,
-        u.role as crediting_owner_job_title,
-        u.manager as crediting_owner_manager,
-        u.segment,
-        u.region,
-        u.sub_region,
+        u.crediting_owner_job_title,
+        u.crediting_owner_manager,
         la.credit_status as crediting_status,
         la.is_primary_territory,
 
@@ -211,7 +199,7 @@ googlesheet_overrides as (
     from {{ ref('stg_google_sheets_deel__override_mapped_audit_log_adjustment') }} as la
         left join owner_meta as u
             on
-                la.credited_owner_id = u.user_id
+                la.credited_owner_id = u.crediting_owner_id
                 and crediting_date = u.partition_date
     where la.contract_id != 'Manual'
 ),
@@ -245,9 +233,6 @@ split_credit_overwrite as ( -- needing to explicitly call this out due to ambigu
         a.crediting_role,
         a.crediting_owner_job_title,
         a.crediting_owner_manager,
-        a.segment,
-        a.region,
-        a.sub_region,
         a.crediting_status,
         a.is_primary_territory,
 

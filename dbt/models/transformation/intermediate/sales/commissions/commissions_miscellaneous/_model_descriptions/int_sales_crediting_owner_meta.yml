@@ -1,0 +1,36 @@
+version: 2
+models:
+  - name: int_sales_crediting_owner_meta
+    config:
+      group: sales
+    columns:
+      - name: user_date_id
+        description: |
+          {{ doc("int_salesforce_users_daily__user_date_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: crediting_owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_users_daily__user_id") }}
+
+      - name: crediting_owner_manager
+        description: |
+          {{ doc("stg_salesforce_deel_users_daily__manager_id") }}
+
+      - name: crediting_owner_name
+        description: |
+          {{ doc("stg_salesforce_deel_users_daily__name") }}
+
+      - name: crediting_owner_email
+        description: |
+          {{ doc("stg_salesforce_deel_users_daily__email") }}
+
+      - name: crediting_owner_job_title
+        description: |
+          {{ doc("stg_salesforce_deel_users_daily__role") }}
+
+      - name: crediting_role
+        description: |
+          {{ doc("stg_salesforce_deel_users_daily__crediting_role") }}

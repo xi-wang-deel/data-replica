@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: admin_panel_sales_crediting_opportunity_meta
+    config:
+      group: sales
+    description: |
+      This table is the admin_panel outbound_integration of the opportunity meta fields needed for the audit flow in MySales
+      Data Owner: Sales Analytics
+
+    columns:
+      - name: opportunity_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: opportunity_stage
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__stage_name") }}
+
+      - name: opportunity_owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_owner_id") }}
+
+      - name: opportunity_hr_solutions_consultant_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_hr_solutions_consultant_id") }}
+
+      - name: global_payroll_solution_engineer_user_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__global_payroll_solution_engineer_user_id") }}  
+
+      - name: peo_solutions_consultant_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__peo_solutions_consultant_id") }}  

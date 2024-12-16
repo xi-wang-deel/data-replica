@@ -18,15 +18,15 @@ select
     company_name,
     opportunity_id,
     contract_ids,
-    credit_date,
+    crediting_date as credit_date, -- this will be removed once the backend devs have made adjustments their side
     contract_category,
     product,
     is_product_sor,
-    credited_owner_id,
-    credited_owner_name,
-    credited_owner_email,
+    crediting_owner_id as credited_owner_id,
+    crediting_owner_name as credited_owner_name,
+    crediting_owner_email as credited_owner_email,
     last_payment,
     months_since_last_payment,
-    last_credit_date,
+    last_crediting_date as last_crediting_date,
     month_since_last_credit
 from {{ ref('rpt_sales_crediting_new_logos') }}

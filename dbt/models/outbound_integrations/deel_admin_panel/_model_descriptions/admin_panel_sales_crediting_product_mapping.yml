@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: admin_panel_sales_crediting_product_mapping
+    config:
+      group: sales
+    description: |
+      This table is the admin_panel outbound_integration of the bookings product mapping needed for the audit flow in MySales
+      Data Owner: Sales Analytics
+
+    columns:
+      - name: domain_product_name
+        description: |
+          {{ doc("admin_panel_sales_crediting_product_mapping__domain_product_name") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: primary_product_code
+        description: |
+          {{ doc("admin_panel_sales_crediting_product_mapping__primary_product_code") }}
+
+      - name: product_category_comp
+        description: |
+          {{ doc("admin_panel_sales_crediting_product_mapping__product_category_comp") }}
+
+      - name: is_product_sor
+        description: |
+          {{ doc("admin_panel_sales_crediting_product_mapping__is_product_sor") }}
+
+      - name: is_product_credit_eligible
+        description: |
+          {{ doc("admin_panel_sales_crediting_product_mapping__is_product_credit_eligible") }}
