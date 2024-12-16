@@ -453,7 +453,7 @@ explore: rpt_fx_forecast_daily {
     from: fact_treasury_transactions
     view_label: "02. Treasury Transactions"
     relationship: one_to_many
-    type: full_outer
+    type: left_outer
     sql_on: ${rpt_fx_forecast_daily.currency} = ${all_transactions.currency}
       and ${rpt_fx_forecast_daily.forecast_date} = ${all_transactions.created_date};;
   }
@@ -486,6 +486,13 @@ explore: rpt_fx_forecast_daily {
     relationship: one_to_many
     sql_on: ${dest_fact_fx_orders.destination_currency_code} = ${rpt_fx_forecast_daily.currency}
       and ${dest_fact_fx_orders.value__date} = ${rpt_fx_forecast_daily.forecast_date};;
+  }
+  join: treasury_cash_classified {
+    from: treasury_cash_classified
+    view_label: "07. TMS Cash Classified (New)"
+    type:  left_outer
+    relationship: one_to_many
+    sql_on: ${treasury_cash_classified.financial_transaction_id} = ${all_transactions.financial_transaction_id};;
   }
 }
 
