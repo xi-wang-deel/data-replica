@@ -3,7 +3,7 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'machine_learning',
-    tags = ['ml'],
+    tags = ['weekly'],
     persist_docs={"relation": true, "columns": true}
 ) }}
 
