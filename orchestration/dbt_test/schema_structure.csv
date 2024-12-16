@@ -28,6 +28,7 @@ analytics,dbt/models/analytics/marts,deel_hr,engage
 analytics,dbt/models/analytics/marts,deel_hr,deel_hr
 analytics,dbt/models/analytics/marts,deel_engage,engage
 analytics,dbt/models/analytics/marts,fintech,finance
+analytics,dbt/models/analytics/marts,fintech,accounting
 analytics,dbt/models/analytics/marts,fintech,payments
 analytics,dbt/models/analytics/marts,fintech,deel_cards
 analytics,dbt/models/analytics/marts,fintech,treasury

@@ -33,7 +33,7 @@ models:
 
       - name: created_by_email
         description: |
-          {{ doc("rpt_netsuite_transaction_lines__created_by_email") }}          
+          {{ doc("int_netsuite_transaction_lines__created_by_email") }}          
 
       - name: close_match
         description: |

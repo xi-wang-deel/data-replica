@@ -1,11 +1,12 @@
--- rpt_netsuite_transaction_lines
+-- int_netsuite_transaction_lines
 
-{{ config(
+{{
+  config(
     materialized = 'table',
-    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'revenue_reconciliation',
+    schema = 'fintech',
     tags = ['daily']
-) }}
+  )
+}}
 
 with stg_netsuite_deel__transaction_lines as (
     select

@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: rpt_netsuite_transaction_lines
+  - name: int_netsuite_transaction_lines
     config:
       group: finance
     description: |
@@ -30,4 +30,4 @@ models:
 
       - name: created_by_email
         description: |
-          {{ doc("rpt_netsuite_transaction_lines__created_by_email") }}          
+          {{ doc("int_netsuite_transaction_lines__created_by_email") }}          

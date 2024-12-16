@@ -19,7 +19,7 @@ with ns_transactions_lines as (
         lc_amount,
         usd_amount
 
-    from {{ ref('rpt_netsuite_transaction_lines') }}
+    from {{ ref('int_netsuite_transaction_lines') }}
     where
         account_number = '131001' -- Account receivable to track
         and reversal_date is null
