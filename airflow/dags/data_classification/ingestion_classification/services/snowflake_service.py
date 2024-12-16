@@ -61,6 +61,9 @@ class SnowflakeService:
             AND table_type = 'BASE TABLE'
             AND lower(table_name) NOT LIKE '%tmp%'
             AND lower(table_name) NOT LIKE 'STAGING_MERGE%' -- Filter to amplitude ingestion
+            AND lower(table_name) NOT LIKE 'STAGING_EVENT%' -- Filter to amplitude ingestion
+            AND lower(table_name) NOT LIKE 'TEST_INFRA_TABLE%' -- Filter to API test ingestion
+            AND lower(table_name) NOT LIKE '%_DELTA%%' -- Filter out delta tables
             AND lower(table_name) NOT LIKE 'MERGE_IDS%' -- Filter to amplitude ingestion
         )
         SELECT
