@@ -15,21 +15,18 @@ with resellers as (
         tag_name,
         tag_created_at as reseller_tagged_at
     from {{ ref('product_admin_tags') }}
-    where
-        tag_id = 499  /* returning reseller tag */
-        and organization_id != '40379' /* excluding whitelabel QA org */
+    where tag_id = 499  /* returning reseller tag */
 
 ),
 
 orgs_enabled_wl as (
 
     select
-        organization_id::string as organization_id,
+        organization_id,
+        true as is_whitelabel_enabled,
         whitelabel_enabled_at
-    from {{ ref('base_organization') }}
-    where
-        is_whitelabel_enabled = true
-        and organization_id != '40379' /* excluding whitelabel QA org */
+    from {{ ref('stg_deel_public__whitelabel_settings') }}
+    where is_whitelabel_disabled = false
 
 ),
 
@@ -37,6 +34,7 @@ combined as (
 
     select
         coalesce(resellers.organization_id, wl.organization_id) as organization_id,
+        coalesce(wl.is_whitelabel_enabled, false) as is_whitelabel_enabled,
         case
             when resellers.organization_id is not null and wl.organization_id is not null then 'white-label reseller'
             when resellers.organization_id is not null then 'reseller only'
@@ -61,7 +59,7 @@ final as (
         org.company_segment,
         org.company_size_segment,
         org.industry,
-        org.is_whitelabel_enabled,
+        combined.is_whitelabel_enabled,
         org.created_at as organization_created_at,
         combined.whitelabel_enabled_at,
         combined.reseller_tagged_at

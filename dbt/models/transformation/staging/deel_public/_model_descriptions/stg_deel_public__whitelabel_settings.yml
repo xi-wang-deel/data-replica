@@ -1,0 +1,87 @@
+version: 2
+
+models:
+  - name: stg_deel_public__whitelabel_settings
+    config:
+      group: connectivity
+    description: |
+      This table holds Whitelabel settings of organizations, with one per organization.
+
+    columns:
+      - name: whitelabel_setting_id
+        description: |
+          {{ doc("stg_deel_public__whitelabel_settings__whitelabel_setting_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: organization_name
+        description: |
+          {{ doc("base_organization__name") }}
+
+      - name: organization_address
+        description: |
+          {{ doc("stg_deel_public__whitelabel_settings__organization_address") }}
+
+      - name: custom_domain_url
+        description: |
+          {{ doc("stg_deel_public__whitelabel_settings__custom_domain_url") }}
+    
+      - name: sender_name
+        description: |
+          {{ doc("stg_deel_public__whitelabel_settings__sender_name") }}
+
+      - name: sender_email
+        description: |
+          {{ doc("stg_deel_public__whitelabel_settings__sender_email") }}
+
+      - name: email_light_mode_bg_color_header
+        description: |
+          {{ doc("stg_deel_public__whitelabel_settings__email_light_mode_bg_color_header") }}
+
+      - name: email_light_mode_bg_color_body
+        description: |
+          {{ doc("stg_deel_public__whitelabel_settings__email_light_mode_bg_color_body") }}
+
+      - name: email_light_mode_bg_color_footer
+        description: |
+          {{ doc("stg_deel_public__whitelabel_settings__email_light_mode_bg_color_footer") }}
+
+      - name: email_dark_mode_header_bg_color
+        description: |
+          {{ doc("stg_deel_public__whitelabel_settings__email_dark_mode_header_bg_color") }}
+
+      - name: email_dark_mode_body_bg_color
+        description: |
+          {{ doc("stg_deel_public__whitelabel_settings__email_dark_mode_body_bg_color") }}
+
+      - name: email_dark_mode_footer_bg_color
+        description: |
+          {{ doc("stg_deel_public__whitelabel_settings__email_dark_mode_footer_bg_color") }}
+
+      - name: is_whitelabel_disabled
+        description: |
+          {{ doc("stg_deel_public__whitelabel_settings__is_whitelabel_disabled") }}
+
+      - name: whitelabel_enabled_at
+        description: |
+          {{ doc("stg_deel_public__whitelabel_settings__whitelabel_enabled_at") }}
+    
+      - name: whitelabel_disabled_at
+        description: |
+          {{ doc("stg_deel_public__whitelabel_settings__whitelabel_disabled_at") }}
+      
+      - name: whitelabel_setting_updated_at
+        description: |
+          {{ doc("common_fields__updated_at") }}
+
+      - name: fivetran_synced_at
+        description: |
+          {{ doc("common_fields__fivetran_synced_at") }}
