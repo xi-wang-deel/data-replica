@@ -147,6 +147,70 @@ explore: dim_deel_engage_companies {
     sql_on: ${surveys.survey_id} = ${survey_settings.survey_id};;
   }
 
+  join: zavvy_assignments {
+    view_label: "Zavvy Assignments"
+    from: dim_deel_engage_assignments
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${zavvy_assignments.company_user_id} = ${company_users.company_user_id};;
+  }
+
+  join: form_submission_scopes {
+    view_label: "Form Submission Scopes"
+    from: dim_deel_engage_form_submission_scopes
+    type: inner
+    relationship: one_to_many
+    sql_on: ${zavvy_assignments.assignment_id} = ${form_submission_scopes.scopeable_id};;
+  }
+
+  join: form_submissions {
+    view_label: "Form Submissions"
+    from: dim_deel_engage_form_submissions
+    type: inner
+    relationship: many_to_one
+    sql_on: ${form_submission_scopes.form_submission_id} = ${form_submissions.form_submissions_id};;
+  }
+
+  join: answers {
+    view_label: "Answers"
+    from: dim_deel_engage_answers
+    type: inner
+    relationship: many_to_many
+    sql_on: ${form_submission_scopes.form_submission_id} = ${answers.form_submission_id};;
+  }
+
+  join: questions {
+    view_label: "Questions"
+    from: dim_deel_engage_questions
+    type: inner
+    relationship: many_to_one
+    sql_on: ${answers.question_id} = ${questions.question_id};;
+  }
+
+  join: answer_option_answers {
+    view_label: "Answer Options Answer"
+    from: dim_deel_engage_answer_option_answers
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${answers.answer_id} = ${answer_option_answers.answer_id};;
+  }
+
+  join: answer_options {
+    view_label: "Answer Options"
+    from: dim_deel_engage_answer_options
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${answer_option_answers.answer_option_id} = ${answer_options.answer_options_id};;
+  }
+
+  join: form_submissions_users {
+    view_label: "Form Submissions Users"
+    from: dim_deel_engage_form_submissions
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${company_users.company_user_id} = ${form_submissions.company_user_id};;
+  }
+
   join: attachments {
     view_label: "Survey Attachments"
     from: dim_deel_engage_attachments
