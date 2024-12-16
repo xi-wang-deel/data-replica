@@ -398,7 +398,7 @@ view: revenues {
   }
 
   measure: new_logo_revenue_usd {
-    group_label: "Core Dimensions"
+    group_label: "Core Measures"
     label: "$ New Logo Revenue"
     type: sum
     precision: 2
@@ -411,7 +411,7 @@ view: revenues {
   }
 
   measure: cross_sell_revenue_usd {
-    group_label: "Core Dimensions"
+    group_label: "Core Measures"
     label: "$ Cross-Sell Revenue"
     type: sum
     precision: 2
@@ -424,7 +424,7 @@ view: revenues {
   }
 
   measure: existing_business_revenue_usd {
-    group_label: "Core Dimensions"
+    group_label: "Core Measures"
     label: "$ Existing Business Revenue"
     type: sum
     precision: 2
@@ -437,7 +437,7 @@ view: revenues {
   }
 
   measure: new_logo_saas_revenue_usd {
-    group_label: "Core Dimensions"
+    group_label: "Core Measures"
     label: "$ New Logo SaaS Revenue"
     type: sum
     precision: 2
@@ -450,7 +450,7 @@ view: revenues {
   }
 
   measure: cross_sell_saas_revenue_usd {
-    group_label: "Core Dimensions"
+    group_label: "Core Measures"
     label: "$ Cross-Sell SaaS Revenue"
     type: sum
     precision: 2
@@ -463,7 +463,7 @@ view: revenues {
   }
 
   measure: existing_business_saas_revenue_usd {
-    group_label: "Core Dimensions"
+    group_label: "Core Measures"
     label: "$ Existing Business SaaS Revenue"
     type: sum
     precision: 2
@@ -476,7 +476,8 @@ view: revenues {
   }
 
   measure: new_logo_count {
-    group_label: "Core Dimensions"
+    group_label: "Core Measures"
+    label: "# Organizations New"
     type: count_distinct
     precision: 2
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
@@ -488,7 +489,8 @@ view: revenues {
   }
 
   measure: cross_sell_logo_count{
-    group_label: "Core Dimensions"
+    group_label: "Core Measures"
+    label: "# Organizations Cross-Sell"
     type: count_distinct
     precision: 2
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
@@ -497,18 +499,6 @@ view: revenues {
       THEN ${organization_id} ELSE 0 END;;
     description: "Count of all logos when Organization Lifecycle Status is Cross-Sell. Cross-Sell is in the first month where an existing customer has generated SaaS revenue in the last 6 months, but not for this primary product."
 
-    drill_fields: [organization.company_name]
-  }
-
-  measure: existing_business_logo_count {
-    group_label: "Core Dimensions"
-    type: count_distinct
-    precision: 2
-    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
-    sql: CASE WHEN
-       ${org_product_lifecycle_status} in ('existing_business')
-      THEN ${organization_id} ELSE 0 END;;
-    description: "Count of all logos when Organization Lifecycle Status is Existing Business. Existing Business is all revenue not considered New Logo or Cross-Sell, meaning the primary product had SaaS Revenue within the last 6 months."
     drill_fields: [organization.company_name]
   }
 

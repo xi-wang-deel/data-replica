@@ -157,6 +157,13 @@ Details here: https://docs.google.com/document/d/1nqUmA7dPXSB-UMU5s0KlD7lZ2RupV-
     sql: ${TABLE}.new_organizations ;;
   }
 
+  measure: cross_sell_organizations_non_additive {
+    hidden: yes
+    group_label: "Organizations"
+    type: sum
+    sql: ${TABLE}.cross_sell_organizations ;;
+  }
+
   measure: ae_active {
     group_label: "Headcount"
     label: "# Active AEs"

@@ -132,6 +132,13 @@ view: fact_region_segment_monthly {
     sql: ${TABLE}.new_organizations ;;
   }
 
+  measure: cross_sell_organizations {
+    hidden: yes
+    group_label: "Organizations"
+    type: sum
+    sql: ${TABLE}.cross_sell_organizations ;;
+  }
+
   measure: opportunities_new_business_ae_closed_won {
     type: sum
     sql: ${TABLE}."OPPORTUNITIES_NEW_BUSINESS_AE_CLOSED_WON" ;;

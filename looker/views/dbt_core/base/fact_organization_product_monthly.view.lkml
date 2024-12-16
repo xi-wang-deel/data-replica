@@ -471,6 +471,13 @@ view: fact_organization_product_monthly {
     description: "Based on the Organization Lifecycle Status, whether the Primary Product Revenue is considered New Logo."
   }
 
+  dimension: is_organization_cross_sell {
+    hidden: yes
+    type: yesno
+    sql: ${TABLE}.is_organization_cross_sell ;;
+    description: "Returns TRUE if an organization was flagged as cross sell in a given month by Organization Lifecycle Status."
+  }
+
   dimension: saas_revenue_usd_0m_dim {
     hidden: yes
     type: string

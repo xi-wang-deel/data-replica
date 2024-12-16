@@ -399,6 +399,16 @@ dimension: has_product {
     drill_fields: [detail*, count_distinct_organizations_new]
   }
 
+  measure: count_distinct_organizations_cross_sell {
+    group_label: "Organizations"
+    label: "# Organizations Cross-Sell"
+    description: "Distinct count of organizations that are cross in the user-defined time period, meaning that Cross-Sell is in the first month where an existing customer has generated SaaS revenue in the last 6 months, but not for this primary product."
+    filters: [is_organization_cross_sell: "Yes"]
+    type: count_distinct
+    sql: ${organization_id} ;;
+    drill_fields: [detail*, count_distinct_organizations_new]
+  }
+
   measure: count_distinct_organizations_gen_saas_service_revenue {
     group_label: "Organizations"
     label: "# Organizations w/ SaaS or Service Revenue"

@@ -620,6 +620,15 @@ view: +fact_region_segment_product_monthly {
     description: "Distinct count of organizations with their first issued invoice where revenue_type = 'SaaS Subscription' in the observed time-frame"
   }
 
+  measure: cross_sell_organizations {
+    group_label: "Organizations"
+    label: "# Cross-Sell Organizations"
+    type: number
+    sql: case when ${has_product} then ${cross_sell_organizations_non_additive}
+      else ${fact_region_segment_monthly.cross_sell_organizations} end ;;
+    description: "Distinct count of organizations with their first issued invoice where revenue_type = 'SaaS Subscription' in the observed time-frame"
+  }
+
   measure: opportunities_new_business_sales_qualified_target {
     group_label: "Targets"
     label: "# Opps NewBiz Sales Qualified Target"
