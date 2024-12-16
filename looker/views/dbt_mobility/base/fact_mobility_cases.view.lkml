@@ -77,12 +77,6 @@ view: fact_mobility_cases {
     description: "Paralegal agent id"
   }
 
-  dimension: paralegal_agent_name {
-    type: string
-    sql: ${TABLE}.paralegal_agent ;;
-    description: "Paralegal agent name"
-  }
-
   dimension: applicant_hris_profile_id {
     type: string
     sql: ${TABLE}.applicant_hris_profile_id ;;
@@ -379,6 +373,36 @@ view: fact_mobility_cases {
     type: string
     sql: ${TABLE}.action_types ;;
     description: "An aggregated list of the action types pending in the case"
+  }
+
+  dimension: ae_agent_name {
+    type: string
+    sql: ${TABLE}.ae_agent_name ;;
+    description: "The name of the AE agent that was assigned to the case"
+  }
+
+  dimension: gsc_agent_name {
+    type: string
+    sql: ${TABLE}.gsc_agent_name ;;
+    description: "The name of the GSC agent that was assigned to the case"
+  }
+
+  dimension: paralegal_agent_name {
+    type: string
+    sql: ${TABLE}.paralegal_agent_name ;;
+    description: "The name of the Paralegal agent that was assigned to the case"
+  }
+
+  dimension: attorney_agent_name {
+    type: string
+    sql: ${TABLE}.attorney_agent_name ;;
+    description: "The name of the Attorney agent that was assigned to the case"
+  }
+
+  dimension: print_ship_agent_name {
+    type: string
+    sql: ${TABLE}.print_ship_agent_name ;;
+    description: "The name of the Print and Ship agent that was assigned to the case"
   }
 
 #}

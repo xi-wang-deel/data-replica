@@ -48,6 +48,27 @@ mobility_actions_final as ( --aggregating strings per case_id
     group by 1
 ),
 
+case_agents as ( --getting all the names of the Case team in the UI
+    select
+        cases.case_id,
+        ae.name as ae_agent_name,
+        gsc.name as gsc_agent_name,
+        paralegal.name as paralegal_agent_name,
+        attorney.name as attorney_agent_name,
+        print_ship.name as print_ship_agent_name
+    from {{ ref('stg_deel_mobility__cases') }} as cases
+        left join {{ ref('int_profile') }} as ae
+            on cases.ae_agent_id = ae.profile_uuid
+        left join {{ ref('int_profile') }} as gsc
+            on cases.gsc_agent_id = gsc.profile_uuid
+        left join {{ ref('int_profile') }} as paralegal
+            on cases.paralegal_agent_id = paralegal.profile_uuid
+        left join {{ ref('int_profile') }} as attorney
+            on cases.attorney_agent_id = attorney.profile_uuid
+        left join {{ ref('int_profile') }} as print_ship
+            on cases.print_ship_agent_id = print_ship.profile_uuid
+),
+
 final as (
     select
         -- ids
@@ -78,7 +99,6 @@ final as (
         cases.closure_reason_type,
         cases.closure_note,
         cases.origin,
-        gm_pprof.name as paralegal_agent,
         case
             when cases.hidden_at is not null or cases.deleted_at is not null then 'soft_delete'
             when cases.old_process_id is not null then 'migrated'
@@ -106,6 +126,11 @@ final as (
         actions.action_types,
         actions.action_user_types,
         actions.action_form_names,
+        agents.ae_agent_name,
+        agents.gsc_agent_name,
+        agents.paralegal_agent_name,
+        agents.attorney_agent_name,
+        agents.print_ship_agent_name,
 
         -- new case data
         coalesce(cases.new_case_id is not null, false) as has_new_case,
@@ -149,12 +174,12 @@ final as (
             on process.gm_agent_id = gm_prof.profile_uuid
         left join {{ ref('stg_deel_public__profile') }} as pr
             on cases.applicant_id = pr.profile_uuid
-        left join {{ ref('stg_deel_public__profile') }} as gm_pprof
-            on cases.paralegal_agent_id = gm_pprof.profile_uuid
         left join {{ ref('stg_deel_public__hris_profiles') }} as hris
             on cases.applicant_id = hris.hris_profile_oid
         left join mobility_actions_final as actions
             on cases.case_id = actions.case_id
+        left join case_agents as agents
+            on cases.case_id = agents.case_id
 
 )
 
