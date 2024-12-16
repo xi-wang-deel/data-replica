@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: fx_forecast_open_orders
+    config:
+      group: finance
+    description:  |
+
+      Table consolidating all open FX orders used for the fx forecast.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("fx_forecast_open_orders__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: currency
+        description: |
+          {{ doc("fx_forecast_open_orders__currency") }}
+
+      - name: direction
+        description: |
+          {{ doc("fx_forecast_open_orders__direction") }}
+
+      - name: fact_amount_usd
+        description: |
+          {{ doc("fx_forecast_open_orders__fact_amount_usd") }}
+
+      - name: forecast_amount_usd
+        description: |
+          {{ doc("fx_forecast_open_orders__forecast_amount_usd") }}
+
+      - name: fact_amount_lc
+        description: |
+          {{ doc("fx_forecast_open_orders__fact_amount_lc") }}
+
+      - name: forecast_amount_lc
+        description: |
+          {{ doc("fx_forecast_open_orders__forecast_amount_lc") }}
+
+      - name: forecast_type
+        description: |
+          {{ doc("fx_forecast_open_orders__forecast_type") }}
+
+      - name: forecast_date
+        description: |
+          {{ doc("fx_forecast_open_orders__forecast_date") }}

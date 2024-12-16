@@ -22,12 +22,21 @@ eor_gp_payroll as (
     from {{ ref('fx_forecast_eor_gp_payroll') }}
 ),
 
+open_fx_orders as (
+    select *
+
+    from {{ ref('fx_forecast_open_orders') }}
+),
+
 unioned as (
     select *
     from ic_payment
     union all
     select *
     from eor_gp_payroll
+    union all
+    select *
+    from open_fx_orders
 ),
 
 final as (

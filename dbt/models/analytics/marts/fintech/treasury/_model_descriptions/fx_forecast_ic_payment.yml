@@ -6,7 +6,7 @@ models:
       group: finance
     description:  |
 
-      Table consolidating all diferences sources used for the fx forecast.
+      Table consolidating money in & out for IC withdrawals.
 
     columns:
       - name: unique_key
