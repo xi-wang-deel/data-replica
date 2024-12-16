@@ -1593,3 +1593,55 @@ models:
     - name: total_seconds_spent_on_ticket
       description: |
         {{ doc("zendesk_support_deel_tickets__total_seconds_spent_on_ticket") }}
+
+    - name: direct_escalations
+      description: |
+        {{ doc("zendesk_support_deel__tickets__direct_escalations") }}
+
+    - name: direct_zd_escalations
+      description: |
+        {{ doc("zendesk_support_deel__tickets__direct_zd_escalations") }}
+
+    - name: direct_jira_escalations
+      description: |
+        {{ doc("zendesk_support_deel__tickets__direct_jira_escalations") }}
+
+    - name: direct_deescalations
+      description: |
+        {{ doc("zendesk_support_deel__tickets__direct_deescalations") }}
+
+    - name: is_root_ticket
+      description: |
+        {{ doc("zendesk_support_deel__tickets__is_root_ticket") }}
+
+    - name: was_this_ticket_escalated_from_l1
+      description: |
+        {{ doc("zendesk_support_deel__tickets__is_this_an_escalated_ticket_from_l1") }}
+
+    - name: is_this_an_escalated_ticket
+      description: |
+        {{ doc("zendesk_support_deel__tickets__is_this_an_escalated_ticket") }}
+
+    - name: last_escalated_to_group
+      description: |
+        {{ doc("zendesk_support_deel__tickets__last_escalated_to_group") }}
+
+    - name: last_escalated_to_level
+      description: |
+        {{ doc("zendesk_support_deel__tickets__last_escalated_to_level") }}
+
+    - name: is_incorrectly_escalated_ticket
+      description: |
+        {{ doc("zendesk_support_deel__tickets__is_incorrectly_escalated_ticket") }}
+
+    - name: is_l1_customer_support_ticket
+      description: |
+        {{ doc("zendesk_support_deel__tickets__is_l1_customer_support_ticket") }}
+
+    - name: absorbed_by_level
+      description: |
+        {{ doc("zendesk_support_deel__tickets__absorbed_by_level") }}
+
+    - name: absorbed_by_group
+      description: |
+        {{ doc("zendesk_support_deel__tickets__absorbed_by_group") }}

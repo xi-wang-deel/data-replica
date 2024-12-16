@@ -24,9 +24,9 @@ zd_jira_links as (
     from {{ ref('int_zendesk_support_deel__jira_links') }}
 ),
 
-base_conversation as (
+comments_aggregated as (
     select *
-    from {{ ref('int_zendesk_support_deel__tickets_base_conversation') }}
+    from {{ ref('int_zendesk_support_deel__ticket_comments_aggregated') }}
 ),
 
 ticket_metrics as (
@@ -34,21 +34,30 @@ ticket_metrics as (
     from {{ ref('int_zendesk_support_deel__ticket_metrics') }}
 ),
 
-eor_onboarding_dimensions as (
-    select
-        fl.invited_employee_email,
-        fl.created_at,
-        fl.deel_countersigned_ea_timestamp,
-        fl.updated_at
-    from {{ ref('base_eor_employee_onboarding_flows') }} as fl
-    qualify
-        row_number() over (partition by fl.invited_employee_email order by fl.created_at desc) = 1
-),
-
 events_history as (
     select *
     from {{ ref('int_zendesk_support_deel__events_history') }}
-    where event_category in ('status', 'assign')
+),
+
+ticket_movements as ( -- CTE to get the movement events and rename them for readability in this model
+    select
+        ticket_id,
+        event_starting_value_raw::string as original_ticket_id,
+        event_ending_value_raw::string as linked_ticket_id,
+        author_user_id as movement_author_id,
+        ticket_id::string = event_starting_value_raw::string as is_movement_from_root,
+        event_started_at as moved_at,
+        event_category as movement_type,
+        event_starting_value_name as moved_from_group,
+        event_ending_value_name as moved_to_group,
+        event_starting_name as moved_from_level,
+        event_ending_name as moved_to_level,
+        iff(contains(linked_ticket_id, '-'), 'jira', 'zendesk') as moved_to_tool, -- this should be moved back upstream
+        iff(contains(original_ticket_id, '-'), 'jira', 'zendesk') as moved_from_tool -- this should be moved back upstream
+    from
+        events_history
+    where
+        event_category in ('escalation', 'deescalation')
 ),
 
 successful_calls as (
@@ -67,34 +76,34 @@ calcom_bookings as (
     group by 1
 ),
 
-comments_aggregated as (
+movements_from_original as ( -- this captures all tickets that started a movement (eg. the original ticket of an escalation) and aggregates
     select
-        -- consider "public" comments
-        ticket_id,
-        min(case when is_public = true then created end) as first_public_comment_created_at,
-        min(case when role = 'agent' and is_public = true then created end) as first_agent_public_comment_created_at,
-        min(case when role = 'end-user' and is_public = true then created end) as first_requester_public_comment_created_at,
-        max(case when is_public = true then created end) as last_public_comment_created_at,
-        max(case when role = 'agent' and is_public = true then created end) as last_agent_public_comment_created_at,
-        max(case when role = 'end-user' and is_public = true then created end) as last_requester_public_comment_created_at,
-        max(case when is_customer_support = true and is_public = true then created end) as last_cx_public_comment_created_at,
-        max(case when is_employee_experience = true and is_public = true then created end) as last_hrx_public_comment_created_at,
-        max(case when is_payroll = true and is_public = true then created end) as last_payroll_public_comment_created_at,
-        count(case when is_public = true then created end) as number_of_public_comments,
-        count(case when is_public = true and role = 'agent' then ticket_id end) as number_of_agent_public_comments,
-        count(case when is_public = true and role = 'end-user' then ticket_id end) as number_of_requester_public_comments,
-        count(case when body ilike any ('%employee%', '%experience%') and is_public = true then 1 end) as number_of_hrx_public_comments,
-        -- consider all comments types
-        min(created) as first_comment_created_at,
-        min(case when role = 'agent' then created end) as first_agent_comment_created_at,
-        min(case when role = 'end-user' then created end) as first_requester_comment_created_at,
-        max(created) as last_comment_created_at,
-        max(case when role = 'agent' then created end) as last_agent_comment_created_at,
-        max(case when role = 'end-user' then created end) as last_requester_comment_created_at,
-        listagg(iff(role = 'agent', body, null), ' | ') within group (order by created) as agent_comments_list,
-        listagg(iff(role = 'end-user', body, null), ' | ') within group (order by created) as requester_comments_list,
-        listagg(body, ' | ') within group (order by created) as all_comments_list
-    from base_conversation
+        original_ticket_id,
+        is_movement_from_root as is_root_ticket,
+        min(moved_at) as first_escalated_at,
+        count_if(movement_type = 'escalation') as direct_escalations_from_ticket,
+        count_if(movement_type = 'deescalation') as direct_deescalations_from_ticket,
+        count_if(movement_type = 'escalation' and moved_to_tool = 'jira') as direct_jira_escalations_from_ticket,
+        count_if(movement_type = 'escalation' and moved_to_tool = 'zendesk') as direct_zendesk_escalations_from_ticket,
+        max_by(moved_to_group, moved_at) as last_escalated_to_group,
+        max_by(moved_to_level, moved_at) as last_escalated_to_level
+    from ticket_movements
+
+    group by all
+),
+
+movements_to_linked as ( -- this captures all the tickets at the end of a movement (ie. the destination ticket of an escalation)
+    select
+        linked_ticket_id,
+        min_by(moved_from_level, case when movement_type = 'escalation' then moved_at end) as escalated_from_level,
+        min_by(moved_from_group, case when movement_type = 'escalation' then moved_at end) as escalated_from_group,
+        boolor_agg(movement_type = 'escalation') as is_this_an_escalated_ticket,
+        count_if(movement_type = 'deescalation') as incorrect_escalations_from_this_ticket,
+        count_if(movement_type = 'deescalation' and moved_from_tool = 'zendesk') as incorrect_zd_escalations_from_this_ticket,
+        count_if(movement_type = 'deescalation' and moved_from_tool = 'jira') as incorrect_jira_escalations_from_this_ticket,
+    from ticket_movements
+    where
+        moved_to_tool = 'zendesk' --filter out jira tickets as these cannot be joined
     group by 1
 ),
 
@@ -108,26 +117,6 @@ zd_jira_datapoints as (
 
     from
         zd_jira_links as jl
-    group by 1
-),
-
-first_status_update__and_comment_after_breach as (
-    select
-        b.ticket_id,
-        min(eh.event_started_at) as first_status_update_after_breach_at,
-        min(com.created) as first_comment_after_breach_at
-    from
-        ticket_metrics as b
-        left join events_history as eh
-            on
-                b.ticket_id = eh.ticket_id
-                and eh.event_category = 'status'
-                and b.requester_wait_time_breached_at <= eh.event_started_at
-        left join base_conversation as com
-            on
-                b.ticket_id = com.ticket_id
-                and b.requester_wait_time_breached_at <= com.created
-                and com.is_public = true
     group by 1
 ),
 
@@ -178,24 +167,6 @@ first_ever_assignee as (
     qualify row_number() over (partition by eh.ticket_id order by eh.event_started_at asc) = 1
 ),
 
-fintech_first_reply as (
-    select
-        bc.ticket_id,
-        bc.user_id as fintech_frt_user_id,
-        bc.created as fintech_frt_at
-    from
-        zd_tickets as t
-        left join base_conversation as bc
-            on
-                t.ticket_id = bc.ticket_id
-                and t.escalated_to_fintech_at <= bc.created
-                and bc.is_public = true
-        left join zd_users as users
-            on bc.user_id = users.user_id
-    where contains(users.group_ids, '9073098537745') --- need ot check that the person who answered belongs to group FinTech Support
-    qualify row_number() over (partition by bc.ticket_id order by bc.created asc) = 1
-),
-
 requester_previous_ticket as (
     select
         t.ticket_id,
@@ -228,13 +199,13 @@ select
     t.via_source_from_id,
     t.sunshine_user_id,
     t.sunshine_conversation_id,
-    t.ex_escalated_ticket_id,
+    --     t.ex_escalated_ticket_id,
     t.escalated_from_ticket_id,
-    t.fin_crime_escalated_ticket_id,
-    t.payroll_escalated_ticket_id,
-    t.legal_escalated_ticket_id,
-    t.mobility_escalated_ticket_id,
-    t.global_payroll_escalated_ticket_id,
+    --     t.fin_crime_escalated_ticket_id,
+    --     t.payroll_escalated_ticket_id,
+    --     t.legal_escalated_ticket_id,
+    --     t.mobility_escalated_ticket_id,
+    --     t.global_payroll_escalated_ticket_id,
     t.escalated_side_ticket_id,
     t.escalator_user_id,
     t.side_ticket_id,
@@ -245,7 +216,6 @@ select
     t.csat_owner_agent_id,
     t.first_escalation_assignee_id,
     t.first_proactive_call_assignee_id,
-    ffr.fintech_frt_user_id,
     rpt.requester_previous_ticket_id,
 
     -- Strings
@@ -282,7 +252,7 @@ select
     t.pod_priority_case,
     t.all_tags_aggregated,
     t.handoff_destination,
-    t.platform_internally_escalated_to,
+    --     t.platform_internally_escalated_to,
     t.first_group_ever,
     t.second_group_ever,
     t.last_group_ever,
@@ -328,6 +298,7 @@ select
     t.g2n_why_do_we_still_need_to_escalate,
     t.g2n_what_was_the_reason_provided,
     t.g2n_have_you_been_overpaid_or_underpaid,
+    t.escalation_decline_reason,
 
     t.first_proactive_call_assignee_name,
     feedback_agent.name as agent_filling_ticket_name,
@@ -336,7 +307,6 @@ select
     incident_agent.name as agent_assigned_atm_incident_raised,
     incident_agent.support_team_lead as team_assigned_atm_incident_raised,
     incident_agent.pod_affiliation as pod_agent_assigned_atm_incident_raised,
-    fintech_first_reply_agent.name as fintech_frt_user_name,
     first_assignee.first_assignee_name,
     first_assignee.first_assignee_support_team_lead,
     first_assignee.first_assignee_pod_affiliation,
@@ -375,20 +345,18 @@ select
     ) as custom_domain,
     coalesce(t.custom_product_team, rci.domain_product_team_mapping) as domain_product_team_mapping,
     rci.program_mapping,--to be deleted
-    jira.team_owning_the_request as jira_escalated_team_owner,
-    iff(jira.has_jira_l4_escalation >= 1 and t.jira_escalated_at is not null, true, false) as is_escalated_to_jira_eng_l3,
     coalesce(t.custom_root_cause_support, original_ticket.custom_root_cause_support) as custom_root_cause_support,
     escalated_ticket.status as escalated_side_ticket_status,
     escalated_ticket.priority as escalated_side_ticket_priority,
-    escalated_ticket_assignee.name as escalated_ticket_assignee,
+    escalated_assignee.name as escalated_ticket_assignee,
     metric.agent_work_time_sla_name,
     metric.requester_wait_time_sla_name,
     metric.first_reply_time_sla_name,
     metric.next_reply_time_sla_name,
     metric.periodic_update_time_sla_name,
     metric.resolution_time_sla_name,
-    escalated_from_ticket.handoff_destination as escalated_ticket_handoffed_to,
-    escalated_from_ticket.priority as ticket_escalated_from_priority,
+    escalated_from.handoff_destination as escalated_ticket_handoffed_to,
+    escalated_from.priority as ticket_escalated_from_priority,
     rpt.requester_previous_ticket_recipient_email,
     case
         when t.form_name = 'Support Internal requests' and submitter.role = 'agent'
@@ -415,6 +383,43 @@ select
             then 'L2'
     end as ticket_absorbed_by,
 
+    -- New escalation metrics
+    coalesce(movements_from_orig.direct_escalations_from_ticket, 0) as direct_escalations,
+    coalesce(movements_from_orig.direct_jira_escalations_from_ticket, 0) as direct_jira_escalations,
+    coalesce(movements_from_orig.direct_zendesk_escalations_from_ticket, 0) as direct_zd_escalations,
+    coalesce(movements_from_orig.direct_deescalations_from_ticket, 0) as direct_deescalations,
+    coalesce(movements_from_orig.is_root_ticket, false) as is_root_ticket,
+    coalesce((movements_to_linked.escalated_from_level = 'L1'), 0) as is_this_an_escalated_ticket_from_l1,
+    coalesce(movements_to_linked.is_this_an_escalated_ticket, false) as is_this_an_escalated_ticket,
+    (direct_deescalations > 0) as is_incorrectly_escalated_ticket,
+
+    movements_from_orig.last_escalated_to_group,
+    movements_from_orig.last_escalated_to_level,
+    movements_to_linked.escalated_from_group,
+    movements_to_linked.escalated_from_level,
+    coalesce(movements_to_linked.incorrect_escalations_from_this_ticket, 0) as incorrect_escalations_from_this_ticket,
+    coalesce(movements_to_linked.incorrect_zd_escalations_from_this_ticket, 0) as incorrect_zd_escalations_from_this_ticket,
+    coalesce(movements_to_linked.incorrect_jira_escalations_from_this_ticket, 0) as incorrect_jira_escalations_from_this_ticket,
+    (
+        t.is_tagged_support_ticket = true
+        and t.is_spam_root_cause = false
+        and coalesce(req.agent_department, '') != 'COGS - Customer Support'
+        and t.has_autoclosed_tag = false
+        and t.form_name != 'Support Internal requests'
+    ) as is_l1_customer_support_ticket,
+    case
+        when is_l1_customer_support_ticket = true and direct_escalations = 0
+            then 'L1'
+        when is_l1_customer_support_ticket = true
+            then movements_from_orig.last_escalated_to_level
+    end as absorbed_by_level,
+    case
+        when is_l1_customer_support_ticket = true and direct_escalations = 0
+            then 'L1'
+        when is_l1_customer_support_ticket = true
+            then movements_from_orig.last_escalated_to_group
+    end as absorbed_by_group,
+
     -- Numerics
     t.advance_amount,
     escalator.user_age as escalator_age,
@@ -424,10 +429,10 @@ select
     t.ai_sentiment_comment_count,
     tsd.hold_status_duration_hours,
     reopens.times_reopened,
-    comments_aggregated.number_of_public_comments,
-    comments_aggregated.number_of_agent_public_comments,
-    comments_aggregated.number_of_requester_public_comments,
-    comments_aggregated.number_of_hrx_public_comments,
+    comments.number_of_public_comments,
+    comments.number_of_agent_public_comments,
+    comments.number_of_requester_public_comments,
+    comments.number_of_hrx_public_comments,
     t.times_l2_escalated,
     metric.agent_work_time_sla_instances,
     metric.requester_wait_time_sla_instances,
@@ -551,9 +556,6 @@ select
     iff(t.poa_decision ilike '%approved%', true, false) as is_poa_approved,
     iff(t.eor_quote_decision ilike '%approved%', true, false) as is_eor_quote_approved,
     iff(t.tags_deescalate_to_support = true or jira.was_incorrectly_escalated = 'true', true, false) as was_incorrectly_escalated,
-    iff(t.status = 'hold' and jira.zd_has_active_jira_issues = 0, true, false) as zd_on_hold_with_jira_escalated_already_closed,
-    iff(t.created_at between eodi.created_at and coalesce(eodi.deel_countersigned_ea_timestamp, eodi.updated_at), true, false)
-        as is_submitted_during_employee_onboarding,
     ab.enduser_abandoned_after_5m_frt,
     case
         when t.handoff_destination is not null and t.last_handoff_at < (current_timestamp() - interval '27 hours') and tsd.hold_status_duration_hours > 24 then true   --27hs cause of GMT time
@@ -594,6 +596,7 @@ select
     internal_help.was_internal_help_requested_on_this_ticket,
     internal_help.latest_support_internal_help_request_type as type_of_internal_help_requested_on_this_ticket,
     iff(t.form_name = 'Support Internal requests', true, false) as is_internal_help_ticket,
+    t.is_spam_root_cause,
 
     -- Dates
     submitter.agent_cohort as internal_help_requester_cohort,
@@ -610,13 +613,11 @@ select
     t.updated_at,
     t.max_escalated_at, --This has all Escalations Stamps
     t.claimed_at,
-    t.jira_escalated_at,
     t.slack_consult_escalated_at,
     t.tag_l1_escalated_to_l2_support_at,
     t.first_solved_after_escalated_to_l2_support_at,
     t.last_handoff_at,   --- For SOP L2 only
     t.escalated_to_fintech_at,
-    ffr.fintech_frt_at,
     t.tag_handoff_breach_at,
     t.tag_internal_breach_at,
     t.tag_external_breach_at,
@@ -630,39 +631,37 @@ select
     t.tag_l1_incident_reviewed_at,
     t.tag_proactive_call_incident_at as proactive_call_incident_at,
     rpt.requester_previous_ticket_created_at,
-    t.first_escalated_at,
-    comments_aggregated.first_public_comment_created_at,
-    comments_aggregated.last_public_comment_created_at,
-    comments_aggregated.first_agent_public_comment_created_at,
-    comments_aggregated.last_agent_public_comment_created_at,
-    comments_aggregated.first_requester_public_comment_created_at,
-    comments_aggregated.last_requester_public_comment_created_at,
-    comments_aggregated.last_cx_public_comment_created_at,
-    comments_aggregated.last_hrx_public_comment_created_at,
-    comments_aggregated.last_payroll_public_comment_created_at,
-    comments_aggregated.first_comment_created_at,
-    comments_aggregated.last_comment_created_at,
-    comments_aggregated.first_agent_comment_created_at,
-    comments_aggregated.last_agent_comment_created_at,
-    comments_aggregated.first_requester_comment_created_at,
-    comments_aggregated.last_requester_comment_created_at,
+    movements_from_orig.first_escalated_at,
+    comments.first_public_comment_created_at,
+    comments.last_public_comment_created_at,
+    comments.first_agent_public_comment_created_at,
+    comments.last_agent_public_comment_created_at,
+    comments.first_requester_public_comment_created_at,
+    comments.last_requester_public_comment_created_at,
+    comments.last_cx_public_comment_created_at,
+    comments.last_hrx_public_comment_created_at,
+    comments.last_payroll_public_comment_created_at,
+    comments.first_comment_created_at,
+    comments.last_comment_created_at,
+    comments.first_agent_comment_created_at,
+    comments.last_agent_comment_created_at,
+    comments.first_requester_comment_created_at,
+    comments.last_requester_comment_created_at,
     rci.last_root_cause_date,
-    escalated_from_ticket.created_at as ticket_escalated_from_created_at,
+    escalated_from.created_at as ticket_escalated_from_created_at,
     metric.agent_work_time_breached_at,
     metric.requester_wait_time_breached_at,
     metric.first_reply_time_breached_at,
     metric.next_reply_time_breached_at,
     metric.periodic_update_time_breached_at,
     metric.resolution_time_breached_at,
-    after_breach.first_status_update_after_breach_at,
-    after_breach.first_comment_after_breach_at,
     calcom.first_booking_started_at as first_calcom_booking_started_at,
     calcom.last_booking_started_at as last_calcom_booking_started_at,
 
     -- Semi-structured data
-    comments_aggregated.agent_comments_list,
-    comments_aggregated.requester_comments_list,
-    comments_aggregated.all_comments_list
+    comments.agent_comments_list,
+    comments.requester_comments_list,
+    comments.all_comments_list
 
 
 
@@ -673,15 +672,13 @@ from
         on t.internal_request_original_ticket_id = original_ticket.ticket_id
     left join zd_tickets as escalated_ticket
         on t.escalated_side_ticket_id = escalated_ticket.ticket_id
-    left join zd_tickets as escalated_from_ticket
-        on t.escalated_from_ticket_id = escalated_from_ticket.ticket_id
+    left join zd_tickets as escalated_from
+        on t.escalated_from_ticket_id = escalated_from.ticket_id
     left join internal_help_tickets as internal_help
         on t.ticket_id = internal_help.internal_request_original_ticket_id
-    left join fintech_first_reply as ffr
-        on t.ticket_id = ffr.ticket_id
     -- user table joins
-    left join zd_users as escalated_ticket_assignee
-        on escalated_ticket.assignee_id = escalated_ticket_assignee.user_id
+    left join zd_users as escalated_assignee
+        on escalated_ticket.assignee_id = escalated_assignee.user_id
     left join zd_users as escalator
         on t.escalator_user_id = escalator.user_id
     left join zd_users as submitter
@@ -692,13 +689,11 @@ from
         on t.feedback_agent_id = feedback_agent.user_id
     left join zd_users as incident_agent
         on t.agent_assigned_atm_incident_raised_user_id = incident_agent.user_id
-    left join zd_users as fintech_first_reply_agent
-        on ffr.fintech_frt_user_id = fintech_first_reply_agent.user_id
     -- other joins
     left join first_ever_assignee as first_assignee
         on t.ticket_id = first_assignee.ticket_id
-    left join comments_aggregated
-        on t.ticket_id = comments_aggregated.ticket_id
+    left join comments_aggregated as comments
+        on t.ticket_id = comments.ticket_id
     left join {{ ref('int_zendesk_support_deel__tickets_abandoned_chats') }} as ab
         on t.ticket_id = ab.ticket_id
     left join {{ ref('int_zendesk_support_deel__tickets_status_duration') }} as tsd
@@ -713,11 +708,11 @@ from
         on t.ticket_id = reopens.ticket_id
     left join requester_previous_ticket as rpt
         on t.ticket_id = rpt.ticket_id
-    left join first_status_update__and_comment_after_breach as after_breach
-        on t.ticket_id = after_breach.ticket_id
     left join successful_calls as sc
         on t.ticket_id = sc.ticket_id
-    left join eor_onboarding_dimensions as eodi --Join for employee onboarding dashboard - inbound email
-        on submitter.email = eodi.invited_employee_email and inbound_or_outbound = 'inbound'
     left join calcom_bookings as calcom
         on t.ticket_id = calcom.zendesk_ticket_id
+    left join movements_from_original as movements_from_orig
+        on t.ticket_id = movements_from_orig.original_ticket_id
+    left join movements_to_linked
+        on t.ticket_id::string = movements_to_linked.linked_ticket_id::string

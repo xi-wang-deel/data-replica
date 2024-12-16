@@ -35,3 +35,15 @@ Profile type of the user
 {% docs int_zendesk_support_deel__users__employee_start_date %}
 Start date of the employee from Deel admin
 {% enddocs %}
+
+{% docs int_zendesk_support_deel__users__agent_department %}
+Department of the ZD user (Deel employee)
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__users__agent_direct_manager_email %}
+Manager's email of the ZD user (Deel employee)
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__users__agent_direct_manager_name %}
+Manager's name of the ZD user (Deel employee)
+{% enddocs %}

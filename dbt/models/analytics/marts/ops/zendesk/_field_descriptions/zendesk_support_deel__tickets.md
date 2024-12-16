@@ -513,3 +513,71 @@ Timestamp of the first calcom booking (not cancelled or rejected) start that is 
 {% docs zendesk_support_deel__tickets__last_calcom_booking_started_at %}
 Timestamp of the first calcom booking (not cancelled or rejected) start that is linked to the ticket
 {% enddocs %}
+
+{% docs zendesk_support_deel__tickets__direct_escalations %}
+The number of direct escalations triggered from this ticket. This includes Zendesk and Jira. This can be more than 1 if there were incorrect escalations, or if further teams needed to be involved.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__direct_zd_escalations %}
+The number of direct Zendesk escalations triggered from this ticket. This includes Zendesk and Jira. This can be more than 1 if there were incorrect escalations, or if further teams needed to be involved.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__direct_jira_escalations %}
+The number of direct Jira escalations triggered from this ticket. This includes Zendesk and Jira. This can be more than 1 if there were incorrect escalations, or if further teams needed to be involved.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__direct_deescalations %}
+The number of direct DEescalations triggered from this ticket. This should just be one.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__is_root_ticket %}
+Boolean to indicate if this ticket is the root of the movement chain. This means it was the start of this support case.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__is_this_an_escalated_ticket_from_l1 %}
+Boolean to indicate if this is an escalated ticket that started in L1.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__is_this_an_escalated_ticket %}
+Boolean to indicate if this is an escalated ticket
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__last_escalated_to_group %}
+The group that this ticket is last escalated to. ie if there were multiple escalations, this field shows the destination group of the last escalation.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__last_escalated_to_level %}
+The level that this ticket is last escalated to. ie if there were multiple escalations, this field shows the destination level of the last escalation.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__is_incorrectly_escalated_ticket %}
+Boolean to indicate if this ticket is an incorrectly escalated ticket. This usually means that this ticket has been closed and returned to the original.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__is_l1_customer_support_ticket %}
+Boolean to indicate if this ticket is considered a customer support ticket.
+It takes into account several filters; 
+tagged 'support_ticket', 
+does not have a spam root cause, 
+the requester is not within Customer Support in Deel, 
+is not auto closed
+is not 'Support Internal requests'
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__absorbed_by_level %}
+This indicates the level that absorbed the ticket. This is only relevant for tickets that have is_l1_customer_support_ticket = true.
+If the ticket is not escalated, this is L1, otherwise, this is the last_escalated_to_level
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__absorbed_by_group %}
+This indicates the group that absorbed the ticket. This is only relevant for tickets that have is_l1_customer_support_ticket = true.
+If the ticket is not escalated, this is L1, otherwise, this is the last_escalated_to_group
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__escalated_from_group %}
+Group that this ticket was escalated from
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__escalated_from_level %}
+Level that this ticket was escalated from
+{% enddocs %}

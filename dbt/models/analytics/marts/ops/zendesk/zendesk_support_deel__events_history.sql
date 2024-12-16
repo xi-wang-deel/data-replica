@@ -30,14 +30,17 @@ with final as (
         event_assigned_group,
         event_assigned_group_category,
         event_status,
-        case
-            when is_event_category_first_activity = true then concat('initial ', event_starting_name)
-            when
-                is_event_category_first_activity = false
-                and is_event_category_last_activity = false
-                then concat(event_starting_name, ' update')
-            when is_event_category_last_activity = true then concat('last ', event_starting_name)
-        end as event_subcategory,
+        coalesce(
+            event_movement_subcategory, -- this only applies to movement events eg escalations
+            case
+                when is_event_category_first_activity = true then concat('initial ', event_starting_name)
+                when
+                    is_event_category_first_activity = false
+                    and is_event_category_last_activity = false
+                    then concat(event_starting_name, ' update')
+                when is_event_category_last_activity = true then concat('last ', event_starting_name)
+            end
+        ) as event_subcategory,
 
         -- Numerics
         event_category_activity_rank_asc,

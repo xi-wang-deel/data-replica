@@ -88,3 +88,7 @@ Order of the ticket movements on this root ticket
 Descending order of the ticket movements on this root ticket
 {% enddocs %}
 
+{% docs int_zendesk_support_deel__ticket_movements__movement_reason %}
+Reason for ticket movement; for escalations this is either rfi or handoff. For deescalations this is the reason for deescalation
+{% enddocs %}
+

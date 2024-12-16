@@ -28,6 +28,15 @@
         {% set results_mapping_ops_programs = [] %}
     {% endif %}
 
+{% set spam_rc_list =
+    (
+    'other__random/spam__random/spam',
+    'l1_voicemail__spam',
+    'platform__account_log_in__2fa__authenticator_app',
+    'other__duplicate_conversation__duplicate_conversation',
+    'other__l1_voicemail_spam',
+    'other__random/spam')
+%}
 
 with tickets as (
     select *
@@ -289,6 +298,7 @@ final as (
         tickets.g2n_why_do_we_still_need_to_escalate,
         tickets.g2n_what_was_the_reason_provided,
         tickets.g2n_have_you_been_overpaid_or_underpaid,
+        tickets.escalation_decline_reason,
 
         sft.sf_tier,
         sfz.sf_team_size,
@@ -321,6 +331,7 @@ final as (
         tickets.is_long_process_workbench_link_valid,
         b.is_active as brand_is_active,
         b.is_default as brand_is_default,
+        (tickets.custom_root_cause_support in {{ spam_rc_list }} or tickets.custom_root_cause_support is null) as is_spam_root_cause,
 
         -- Dates
 

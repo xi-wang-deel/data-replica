@@ -529,3 +529,15 @@ Number of seconds spent during the last ticket update session
 {% docs zendesk_support_deel_tickets__total_seconds_spent_on_ticket %} 
 Total number of seconds spent on this ticket
 {% enddocs %}
+
+{% docs zendesk_support_deel_tickets__escalation_decline_reason %} 
+This is filled on escalated tickets that have been declined. - NOT on the original ticket. Options are
+incorrect_escalation
+knowledge_gap
+cannot_reproduce
+panic_button_incorrect_use
+incomplete/incorrect_information
+duplicate_or_obsolete
+rapid_support_false_positive
+team_is_on_jira
+{% enddocs %}

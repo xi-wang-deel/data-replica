@@ -34,7 +34,11 @@ tickets as (
         coalesce(t.is_deescalated_to_cx_by_hrx, false) as is_deescalated_to_cx_by_hrx,
         coalesce(t.is_declined_escalation_ticket, false) as is_escalation_declined,
         coalesce(t.tags_escalated_from_support, false) as is_escalated_from_support,
-        t.tag_escalation_declined_at as escalation_declined_at
+        t.tag_escalation_declined_at as escalation_declined_at,
+        t.escalation_declined_user_id,
+        t.escalation_decline_reason,
+        t.is_tagged_customer_escalation as is_operational_escalation,
+        t.is_tagged_operational_escalation as is_customer_escalation
     from {{ ref('int_zendesk_support_deel__tickets') }} as t
         left join {{ ref('stg_zendesk_support_deel__groups') }} as g
             on t.first_group_id_ever = g.group_id
@@ -110,7 +114,16 @@ movements as (
         coalesce(e.is_escalation_declined, false) as is_escalation_declined,
         e.escalation_declined_at,
         e.status,
-        j.jira_resolved_at as jira_issue_resolved_at
+        j.jira_resolved_at as jira_issue_resolved_at,
+        e.escalation_declined_user_id,
+        e.escalation_decline_reason,
+        case
+            when e.is_operational_escalation = true
+                then 'rfi'
+            when e.is_customer_escalation = true
+                then 'handoff'
+            else 'unknown'
+        end as escalation_reason
     from escalation_chain as c
         left join tickets as o
             on c.original_ticket_id = o.ticket_id
@@ -133,7 +146,7 @@ deescalations as ( -- This CTE creates records for each of the declined escalati
         m.linked_ticket_id as original_ticket_id,
         m.original_ticket_id as linked_ticket_id,
         null as linked_issue_key,
-        null as movement_author_id,
+        m.escalation_declined_user_id as movement_author_id,
         'deescalation' as movement_type,
         m.moved_from_tool,
         m.moved_to_tool,
@@ -145,7 +158,8 @@ deescalations as ( -- This CTE creates records for each of the declined escalati
         false as is_incorrect_escalation,
         false as is_escalation_declined,
         m.escalation_declined_at as moved_at,
-        null as jira_issue_resolved_at
+        null as jira_issue_resolved_at,
+        m.escalation_decline_reason as movement_reason
 
     from movements as m
     where is_escalation_declined = true
@@ -169,7 +183,8 @@ joined_movements as (
         is_incorrect_escalation,
         is_escalation_declined,
         moved_at,
-        jira_issue_resolved_at
+        jira_issue_resolved_at,
+        escalation_reason as movement_reason
 
     from movements
 
@@ -218,6 +233,7 @@ final as (
         joined.moved_to_level,
         joined.moved_from_group,
         joined.moved_to_group,
+        joined.movement_reason,
 
         -- Numerics
         joined.chain_depth,

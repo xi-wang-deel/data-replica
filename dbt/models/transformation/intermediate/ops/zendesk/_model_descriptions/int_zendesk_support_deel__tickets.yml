@@ -1182,3 +1182,23 @@ models:
       - name: total_seconds_spent_on_ticket
         description: |
           {{ doc("zendesk_support_deel_tickets__total_seconds_spent_on_ticket") }}
+          
+      - name: escalation_decline_reason
+        description: |
+          {{ doc("zendesk_support_deel_tickets__escalation_decline_reason") }}
+
+      - name: is_tagged_customer_escalation
+        description: |
+          {{ doc("base_int_zendesk_support_deel__tags_events__is_tagged_customer_escalation") }}
+
+      - name: is_tagged_operational_escalation
+        description: |
+          {{ doc("base_int_zendesk_support_deel__tags_events__is_tagged_operational_escalation") }}
+
+      - name: is_tagged_support_ticket
+        description: |
+          {{ doc("base_int_zendesk_support_deel__tags_events__is_tagged_support_ticket") }}
+
+      - name: escalation_declined_user_id
+        description: |
+          {{ doc("base_int_zendesk_support_deel__tags_events__is_tagged_escalation_declined_user_id") }}

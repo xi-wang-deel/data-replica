@@ -1547,3 +1547,19 @@ Cases tagged as variance_used
 {% docs base_int_zendesk_support_deel__tags_events__is_tagged_variance_reason_unclear %}
 Cases tagged as variance_reason_unclear
 {% enddocs %}
+
+{% docs base_int_zendesk_support_deel__tags_events__is_tagged_operational_escalation %}
+Cases tagged as an operational escalation. This means it is an RFI rather than a handoff.
+{% enddocs %}
+
+{% docs base_int_zendesk_support_deel__tags_events__is_tagged_customer_escalation %}
+Cases tagged as an customer escalation. This means it is a handoff rather than an RFI.
+{% enddocs %}
+
+{% docs base_int_zendesk_support_deel__tags_events__is_tagged_support_ticket %}
+Case tagged as "support ticket". These should be tickets that come in to L1.
+{% enddocs %}
+
+{% docs base_int_zendesk_support_deel__tags_events__is_tagged_escalation_declined_user_id %}
+User ID of the person who first tagged "escalation declined"
+{% enddocs %}

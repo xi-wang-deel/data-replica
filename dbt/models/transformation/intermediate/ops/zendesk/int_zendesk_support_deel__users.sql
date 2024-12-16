@@ -16,6 +16,11 @@ slack_users as (
     from {{ ref('stg_slack_deel__users') }}
 ),
 
+org_chart as (
+    select *
+    from {{ ref('int_deel_hr_deel_org_chart') }}
+),
+
 group_members as (
     select
         gm.user_id,
@@ -97,6 +102,9 @@ select
     g.group_categories,
     g.group_ids,
     su.time_zone as slack_user_timezone,
+    orga.department as agent_department,
+    orga.manager_deel_work_email as agent_direct_manager_email,
+    orga.manager_name as agent_direct_manager_name,
 
     -- Numerics
     u.user_age,
@@ -135,3 +143,5 @@ from
         on u.user_id = g.user_id
     left join slack_users as su
         on u.email = su.profile_email
+    left join org_chart as orga
+        on u.standarized_deel_email = orga.deel_work_email

@@ -221,3 +221,15 @@ models:
       - name: updated_at
         description: |
           {{ doc("zendesk_support_deel_users__updated_at") }}
+
+      - name: agent_department
+        description: |
+          {{ doc("int_zendesk_support_deel__users__agent_department") }}
+
+      - name: agent_direct_manager_email
+        description: |
+          {{ doc("int_zendesk_support_deel__users__agent_direct_manager_email") }}
+
+      - name: agent_direct_manager_name
+        description: |
+          {{ doc("int_zendesk_support_deel__users__agent_direct_manager_name") }}

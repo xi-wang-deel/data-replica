@@ -42,3 +42,11 @@ models:
       - name: total_seconds_spent_on_ticket
         description: |
           {{ doc("zendesk_support_deel_tickets__total_seconds_spent_on_ticket") }}
+
+      - name: escalation_decline_reason
+        description: |
+          {{ doc("zendesk_support_deel_tickets__escalation_decline_reason") }}
+          
+      - name: is_spam_root_cause
+        description: |
+          {{ doc("base_zendesk_support_deel__tickets__is_spam_root_cause") }}

@@ -223,22 +223,22 @@ first_proactive_call_assignee as ( --CTE to retrieve the assignee name and ID at
     select
         proactive_call.ticket_id,
         proactive_call.is_tagged_proactive_call_incident_min_at,
-        proactive_call_assignee.field_value_raw::string as first_proactive_call_assignee_id,
-        proactive_call_assignee.field_value as first_proactive_call_assignee_name
+        call_assignee.field_value_raw::string as first_proactive_call_assignee_id,
+        call_assignee.field_value as first_proactive_call_assignee_name
     from
         mapped_tagged_events as proactive_call
 
-        left join zd_tickets_field_history as proactive_call_assignee
+        left join zd_tickets_field_history as call_assignee
             on
-                proactive_call.ticket_id = proactive_call_assignee.ticket_id
-                and proactive_call.is_tagged_proactive_call_incident_min_at >= proactive_call_assignee.field_updated_at
+                proactive_call.ticket_id = call_assignee.ticket_id
+                and proactive_call.is_tagged_proactive_call_incident_min_at >= call_assignee.field_updated_at
     where
-        proactive_call_assignee.field_name = 'assignee_id'
+        call_assignee.field_name = 'assignee_id'
         and proactive_call.is_tagged_proactive_call_incident = true
     -- qualify clause to get the latest assignee just before the tag for proactive call was added
     -- without this clause, we'd have multiple rows where the assignee changes before this point
     qualify
-        row_number() over (partition by proactive_call.ticket_id order by proactive_call_assignee.field_updated_at desc) = 1
+        row_number() over (partition by proactive_call.ticket_id order by call_assignee.field_updated_at desc) = 1
 ),
 
 paygroup_admin_tags as ( --CTE to get organizations tagged as paygroup in Admin
@@ -286,6 +286,7 @@ final as (
         t.global_payroll_escalated_ticket_id,
         t.escalated_side_ticket_id,
         t.escalator_user_id,
+        tg.is_tagged_escalation_declined_user_id as escalation_declined_user_id,
         t.side_ticket_id,
         t.deel_ai_conversation_id,
         t.zowie_conversation_id,
@@ -300,7 +301,7 @@ final as (
         t.ticket_form_id,
         escalated_assignee.first_escalation_assignee_id,
         no_activity_assignee.no_activity_for_3_days_assignee_id,
-        proactive_call_assignee.first_proactive_call_assignee_id,
+        call_assignee.first_proactive_call_assignee_id,
         csat.csat_group_id,
 
         t.type,
@@ -416,7 +417,8 @@ final as (
         t.g2n_have_you_been_overpaid_or_underpaid,
         t.seconds_spent_on_last_ticket_update,
         t.total_seconds_spent_on_ticket,
-        proactive_call_assignee.first_proactive_call_assignee_name,
+        call_assignee.first_proactive_call_assignee_name,
+        t.escalation_decline_reason,
 
         active_features.deel_advance_decision,
         active_features.poa_decision,
@@ -469,6 +471,7 @@ final as (
         tg.is_tagged_client_pod as is_client_pod,
         tg.is_tagged_core_pod as is_core_pod,
         tg.is_tagged_country_pod as is_country_pod,
+        tg.is_tagged_support_ticket,
         tg.is_tagged_reviews_pod as is_reviews_pod,
         tg.is_tagged_long_hold_exit as is_long_hold_exit,
         tg.is_tagged_reopened_by_jira_update as is_reopened_by_jira_update,
@@ -502,6 +505,8 @@ final as (
         tg.is_tagged_no_activity_for_3_days,
         tg.is_tagged_variance_used as tags_variance_used,
         tg.is_tagged_variance_reason_unclear as tags_variance_reason_unclear,
+        tg.is_tagged_customer_escalation,
+        tg.is_tagged_operational_escalation,
 
         case
             when
@@ -700,6 +705,7 @@ final as (
         tg.is_tagged_proactive_call_incident_min_at as tag_proactive_call_incident_at,
         tg.is_tagged_escalation_declined_min_at as tag_escalation_declined_at,
         iff(admin_tags.organization_id is not null, true, false) as is_paygroup_tag_in_admin,
+        t.is_spam_root_cause,
 
         gp.first_group_ever,
         gp.first_group_id_ever,
@@ -738,8 +744,8 @@ final as (
             on t.ticket_id = escalated_assignee.ticket_id
         left join first_tagged_no_activity as no_activity_assignee
             on t.ticket_id = no_activity_assignee.ticket_id
-        left join first_proactive_call_assignee as proactive_call_assignee
-            on t.ticket_id = proactive_call_assignee.ticket_id
+        left join first_proactive_call_assignee as call_assignee
+            on t.ticket_id = call_assignee.ticket_id
         left join paygroup_admin_tags as admin_tags
             on tg.ticket_linked_organization_id = admin_tags.organization_id
         left join satisfaction_ratings as csat

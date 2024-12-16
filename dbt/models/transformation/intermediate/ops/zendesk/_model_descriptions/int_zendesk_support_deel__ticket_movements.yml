@@ -92,3 +92,7 @@ models:
       - name: movement_order_desc
         description: |
           {{ doc("int_zendesk_support_deel__ticket_movements__movement_order_desc") }}
+
+      - name: movement_reason
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_movements__movement_reason") }}

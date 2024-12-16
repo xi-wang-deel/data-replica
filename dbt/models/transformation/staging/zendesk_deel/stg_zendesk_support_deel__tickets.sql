@@ -153,6 +153,7 @@ with final as (
         nullif(tic.custom_why_do_we_still_need_to_escalate_, '') as g2n_why_do_we_still_need_to_escalate,
         nullif(tic.custom_what_was_the_reason_provided_, '') as g2n_what_was_the_reason_provided,
         nullif(tic.custom_have_you_been_overpaid_or_underpaid_, '') as g2n_have_you_been_overpaid_or_underpaid,
+        tic.custom_decline_reason as escalation_decline_reason,
 
         -- Numerics
         tic.custom_ai_sentiment_comment_count as ai_sentiment_comment_count,

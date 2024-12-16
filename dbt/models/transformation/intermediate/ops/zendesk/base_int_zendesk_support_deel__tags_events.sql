@@ -48,36 +48,13 @@ with filtered_tags as (
         {{ ref('stg_zendesk_support_deel__tickets_tag_history') }}
     where
         is_tagged = true
-        --and user_id not in (387334646758, 9673283190289)
-        and (
-            tag in-- Loop to create a list of all tags IN column tags_list_ins & LIKE tags_list_likes, to get only these from tag history
+        -- Loop to create a list of all tags IN column tags_list_ins & LIKE tags_list_likes, to get only these from tag history
+        and (--noqa
+            tag in--noqa
             {% for row in results_filtered_tags %}{{ row[0] }}--noqa
             {{ row[1] }})--noqa
     {% endfor %}
 ),----filtering tags in a list (list_ins) & filtering tags containing a specified pattern in the tag (list_likes)
-
-zd_tickets as (
-    select ticket_id
-    from
-        {{ ref('stg_zendesk_support_deel__tickets') }}
-),
-
-zd_tickets as (
-    select
-        group_id,
-        name,
-        group_category
-    from
-        {{ ref('stg_zendesk_support_deel__groups') }}
-),
-
-zd_tickets as (
-    select
-        user_id,
-        email
-    from
-        {{ ref('stg_zendesk_support_deel__users') }}
-),
 
 int_table as (-- 4:creating intermediate CTE joining other conditions mapped to events
     select
@@ -110,11 +87,22 @@ tags_boolean as (--5:CTE to determine if a ticket has a tag inserted from the li
 
 min_max as (--6:CTE to determine the moment the tag was inserted in the ticket
     select
-        ticket_id,{% for row in results_descriptions %}--noqa
+        ticket_id,
+        {% for row in results_descriptions %}--noqa
             min(case when {{ row[2] }} then updated end) as {{ row[0] }}_min_at,--noqa ---- Loop to bring sql_logic for each row and assign the event_name to the dimension
-            {% endfor %}{% for row in results_descriptions %}{% if row[0] in ['is_tagged_cx_escalated_to_external_teams', 'is_tagged_norah_pod', 'is_tagged_client_pod', 'is_tagged_country_pod', 'is_tagged_core_pod', 'is_tagged_reviews_pod'] %}--noqa -- filtering out only the dimension we care to get the max timestamp
-            max(case when user_id not in (387334646758, 9673283190289) and  {{ row[2] }} then updated end) as {{ row[0] }}_max_at,{% endif %}{% endfor %}--noqa
-            min(iff(tag like 'organization_id_%', right(tag, charindex('_', reverse(tag)) - 1), null)) as ticket_linked_organization_id --noqa
+        {% endfor %}
+        {% for row in results_descriptions %}
+            {% if row[0] in ['is_tagged_cx_escalated_to_external_teams', 'is_tagged_norah_pod', 'is_tagged_client_pod', 'is_tagged_country_pod', 'is_tagged_core_pod', 'is_tagged_reviews_pod'] %}--noqa -- filtering out only the dimension we care to get the max timestamp
+                max(case when user_id not in (387334646758, 9673283190289) and {{ row[2] }} then updated end) as {{ row[0] }}_max_at,
+            {% endif %}
+        {% endfor %}--noqa
+        {% for row in results_descriptions %}
+            {% if row[0] in ['is_tagged_escalation_declined'] %}--noqa -- filtering out only the dimension we care to get the tag user timestamp
+                min_by(user_id, updated) as {{ row[0] }}_user_id,
+            {% endif %}
+        {% endfor %}--noqa
+        min(iff(tag like 'organization_id_%', right(tag, charindex('_', reverse(tag)) - 1), null)) as ticket_linked_organization_id, --noqa
+--         min(iff(tag = 'escalation_declined', user_id, null)) as ticket_linked_organization_id, --noqa
     from
         int_table
     group by 1
