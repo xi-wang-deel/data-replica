@@ -537,3 +537,15 @@ models:
       - name: contract_owning_legal_entity_country
         description: |
           {{ doc("int_contract_country_mapping__contract_owning_legal_entity_country") }}
+
+      - name: is_working_remotely
+        description: |
+          {{ doc("int_contracts__is_working_remotely") }}
+
+      - name: worker_gender
+        description: |
+          {{ doc("int_contract_personal_information__gender_clean") }}
+
+      - name: contract_owning_legal_entity_deel_region
+        description: |
+          {{ doc("int_contract_activity_daily__contract_owning_legal_entity_deel_region") }}

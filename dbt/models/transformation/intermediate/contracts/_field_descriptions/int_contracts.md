@@ -1,4 +1,3 @@
-
 # int_contracts
 
 {% docs int_contracts__contract_po_number %}
@@ -502,5 +501,10 @@ Shows true if the given contract had line items that is using the new approval f
 
 {% docs int_contracts__ic_has_health_insurance %}
 Shows true if the contract has ic health insurance attached to it.
+{% enddocs %}
+
+{% docs int_contracts__is_working_remotely %}
+Shows true if the peo and eor worker is marked as remote/wfh or if the other worker types have residential country
+that differs from contract owning legal entity country.
 {% enddocs %}
 

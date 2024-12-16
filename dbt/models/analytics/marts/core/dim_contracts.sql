@@ -216,6 +216,7 @@ with final as (
         contracts.worker_domain,
         contracts.worker_job_title,
         contracts.worker_kyc,
+        contracts.is_working_remotely,
         contracts.is_worker_invited,
         contracts.invited_worker_email,
         contracts.worker_signature,

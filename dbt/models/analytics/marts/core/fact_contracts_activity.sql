@@ -46,6 +46,7 @@ with final as (
         contract_state,
         client_legal_entity_country,
         contract_owning_legal_entity_country,
+        contract_owning_legal_entity_deel_region,
         employment_country,
         employment_state_final,
         is_usp_embedded_contract,
@@ -184,9 +185,11 @@ with final as (
         worker_email,
         worker_country,
         worker_date_of_birth,
+        worker_gender,
         worker_citizen_country,
         worker_residential_country,
         worker_tax_residence_country,
+        is_working_remotely,
 
         -- Client fields
         -- Fields related to the information about the client profile of the contract.

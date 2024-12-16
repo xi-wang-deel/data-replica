@@ -197,6 +197,7 @@ final as (
         contracts.contract_state,
         contracts.client_legal_entity_country,
         contracts.contract_owning_legal_entity_country,
+        country.deel_region as contract_owning_legal_entity_deel_region,
         contracts.employment_country,
         contracts.employment_state_final,
         contracts.business_unit,
@@ -308,9 +309,11 @@ final as (
         contracts.worker_email,
         contracts.worker_country,
         hris.date_of_birth as worker_date_of_birth,
+        cpi.gender_clean as worker_gender,
         contracts.worker_citizen_country,
         contracts.worker_residential_country,
         contracts.worker_tax_residence_country,
+        contracts.is_working_remotely,
         time_offs.has_time_off_activity_last_90d,
 
         -- Client fields
@@ -411,6 +414,10 @@ final as (
             on
                 d.date = fx_t.conversion_date
                 and emp_terms.compensation_currency = fx_t.to_currency
+        left join {{ ref('int_contract_personal_information') }} as cpi
+            on contracts.contract_id = cpi.contract_id
+        left join {{ ref('int_country') }} as country
+            on contracts.contract_owning_legal_entity_country = country.alpha_2
     where d.date <= current_date
 )
 

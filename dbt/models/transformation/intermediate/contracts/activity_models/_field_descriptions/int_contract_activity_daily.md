@@ -177,3 +177,8 @@ It is the annualized amount, in USD, for the contract's earnings based in the pa
 for the last three months from the last paid invoice. The FX rate used for conversion is the rate of the given date.
 {% enddocs %}
 
+{% docs int_contract_activity_daily__contract_owning_legal_entity_deel_region %}
+Deel Region of the legal entity country that the contract is legally tied to.
+Shows the Deel Hiring LE for Shield (Deel INC) and EOR, shows the client hiring LE entity for other contract types.
+{% enddocs %}
+

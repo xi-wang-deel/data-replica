@@ -1271,3 +1271,7 @@ models:
       - name: contract_owning_legal_entity_country
         description: |
           {{ doc("int_contract_country_mapping__contract_owning_legal_entity_country") }}
+
+      - name: is_working_remotely
+        description: |
+          {{ doc("int_contracts__is_working_remotely") }}

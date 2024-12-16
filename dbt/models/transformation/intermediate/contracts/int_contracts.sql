@@ -704,6 +704,11 @@ final as (
         worker_profiles.job_title as worker_job_title,
         worker_profiles.kyc as worker_kyc,
         coalesce(inv.invited_worker_email, contracts.invited_contractor_email) is not null as is_worker_invited,
+        case
+            when lower(peo_contracts.work_location_code) ilike '%wfh%' or lower(peo_contracts.work_location_code) ilike '%remote%' then true
+            when lower(eor_contracts.work_arrangement) ilike '%remote%' then true
+            when ccm.worker_residential_country != ccm.contract_owning_legal_entity_country then true
+        end as is_working_remotely,
         coalesce(inv.invited_worker_email, contracts.invited_contractor_email) as invited_worker_email,
         contracts.contractor_signature as worker_signature,
         coalesce(milestones.worker_signed_at, contracts.contractor_signed_at) as worker_signed_at,
@@ -962,6 +967,7 @@ final as (
                 and ctr_old.transition_status != 'CANCELLED'
         left join {{ ref('stg_deel_public__health_insurance_enrollments') }} as hie
             on contracts.contract_id = hie.contract_id
+
 
         -- Joins on Intermediate Models
         left join {{ ref('int_contract_milestone_dates') }} as milestones
