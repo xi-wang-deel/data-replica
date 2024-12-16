@@ -479,8 +479,6 @@ view: revenues {
     group_label: "Core Measures"
     label: "# Organizations New"
     type: count_distinct
-    precision: 2
-    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     sql: CASE WHEN
        ${org_product_lifecycle_status} in ('new_logo')
       THEN ${organization_id} ELSE 0 END;;
@@ -492,8 +490,6 @@ view: revenues {
     group_label: "Core Measures"
     label: "# Organizations Cross-Sell"
     type: count_distinct
-    precision: 2
-    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     sql: CASE WHEN
        ${org_product_lifecycle_status} in ('cross_sell')
       THEN ${organization_id} ELSE 0 END;;
