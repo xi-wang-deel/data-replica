@@ -45,7 +45,7 @@ final as (
         ar.split_credit_rank,
         case
             when ar.request_created_at <= '2024-09-20' then to_date('2024-08-31') --removing techdebt of hardcoded date due to the date not being previosuly available in the UI
-            else ar.credit_at::date
+            else pre_audit.credit_at::date
         end as credit_date,
         coalesce(
             ar.crediting_month,
@@ -89,6 +89,9 @@ final as (
         ar.is_credited::boolean as is_credited,
         coalesce(ar.split_proportion, 1) as comp_split_proportion
     from {{ ref('int_my_sales_audit_requests') }} as ar
+
+        left join {{ ref('rpt_sales_crediting_arr_original') }} as pre_audit
+            on ar.uid = pre_audit.uid
 
         left join {{ ref('dim_organization') }} as do
             on ar.organization_id = do.organization_id

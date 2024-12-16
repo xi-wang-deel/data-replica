@@ -14,6 +14,7 @@ with audits as (
             else credit_at
         end as current_date_crediting_date -- this is needed to make sure we have data for the current day. We need the data at the end of each day but for the current day we take the latest snapshot in daily
     from {{ ref('int_my_sales_audit_requests') }}
+    where request_created_at >= '2024-12-07'  -- the migration to the new infra happened on 7th Decmeber after the november comp audit had finished
 ),
 
 owner_meta as (
@@ -73,7 +74,6 @@ audit_overwrites as (
         coalesce(a.is_credited, true) as is_credited,
         coalesce(a.split_proportion, 1) as comp_split_proportion,
         coalesce(a.split_credit_rank, 1) as split_credit_rank
-    --  f.current_date_crediting_date
     from {{ ref('int_sales_crediting_arr_pre_audit') }} as f
 
         inner join audits as a
@@ -85,6 +85,8 @@ audit_overwrites as (
             on
                 a.credited_owner_email = u.crediting_owner_email
                 and f.current_date_crediting_date = u.partition_date
+
+    where f.crediting_date >= '2024-12-07' -- the migration to the new infra happened on 7th Decmeber after the november comp audit had finished
 ),
 
 additions as (
@@ -129,8 +131,6 @@ additions as (
         true as is_credited, -- all additional credits approved are is_credited
         a.split_proportion as comp_split_proportion,
         a.split_credit_rank
-        -- a.current_date_crediting_date
-
     from audits as a
 
         left join owner_meta as u
@@ -185,23 +185,16 @@ googlesheet_overrides as (
         true as is_admin_synced,
         true as is_audit_override,
         la.sheet_row as audit_file_row,
-        case
-            when la.crediting_role = 'Expansion' then true
-            when la.crediting_role = 'New Business' and la.credit_status = 'New' then true
-            when la.crediting_role = 'Both' then true
-            else false
-        end as is_credit_status_due,
-        is_credit_status_due and la.is_primary_territory as is_credited,
+        null as is_credit_status_due,
+        true as is_credited,
         1 as comp_split_proportion,
         1 as split_credit_rank
-    --  null as current_date_crediting_date
-
     from {{ ref('stg_google_sheets_deel__override_mapped_audit_log_adjustment') }} as la
         left join owner_meta as u
             on
                 la.credited_owner_id = u.crediting_owner_id
                 and crediting_date = u.partition_date
-    where la.contract_id != 'Manual'
+    where la.sheet_row >= '8093' --the spreadsheet was used for manual audit entry for some late november audits
 ),
 
 split_credit_overwrite as ( -- needing to explicitly call this out due to ambiguous.column_count
@@ -246,7 +239,6 @@ split_credit_overwrite as ( -- needing to explicitly call this out due to ambigu
         a.is_credited,
         a.comp_split_proportion,
         a.split_credit_rank
-    --  a.current_date_crediting_date
     from audit_overwrites as a
     where a.split_credit_rank > 1
 ),

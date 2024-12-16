@@ -8,7 +8,7 @@
 with audits as (
     select * exclude (comp_split_proportion, split_credit_rank)
     from {{ ref('int_sales_crediting_arr_audits') }}
-    where crediting_date >= '2024-12-07' -- November conmp was finalised on 6/12 so we will take the new infra from 07/12 
+    -- where crediting_date >= '2024-12-07' -- November conmp was finalised on 6/12 so we will take the new infra from 07/12 
 
 ),
 
