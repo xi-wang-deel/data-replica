@@ -562,6 +562,111 @@ view: fact_payroll_cycles {
     description: "number of contracts in client payroll report"
   }
 
+  dimension: has_client_payroll_report {
+    type: yesno
+    group_label: "Payroll Information"
+    sql: ${TABLE}.has_client_payroll_report ;;
+    description: "Flag if cycle has client payroll report uploaded"
+  }
+
+  dimension: has_recurring_payroll_items_report {
+    type: yesno
+    group_label: "Payroll Information"
+    sql: ${TABLE}.has_recurring_payroll_items_report ;;
+    description: "Flag if cycle has recurring payroll items report uploaded"
+  }
+
+  dimension: has_contracts_data_changes {
+    type: yesno
+    group_label: "Payroll Information"
+    sql: ${TABLE}.has_contracts_data_changes ;;
+    description: "Flag if between cycle start and cycle end there were changes in contract data"
+  }
+
+  dimension: has_starter_contracts {
+    type: yesno
+    group_label: "Payroll Information"
+    sql: ${TABLE}.has_starter_contracts ;;
+    description: "Flag if cycle has contracts with 'Starter' label"
+  }
+
+  dimension: has_leaver_contracts {
+    type: yesno
+    group_label: "Payroll Information"
+    sql: ${TABLE}.has_leaver_contracts ;;
+    description: "Flag if cycle has contracts with 'Leaver' label"
+  }
+
+  dimension: has_pre_submission_documents {
+    type: yesno
+    group_label: "Payroll Information"
+    sql: ${TABLE}.has_pre_submission_documents ;;
+    description: "Flag if cycle has pre submission documents uploaded"
+  }
+
+  dimension: has_expences {
+    type: yesno
+    group_label: "Payroll Information"
+    sql: ${TABLE}.has_expenses ;;
+    description: "Flag if cycle has expenses"
+  }
+
+  dimension: has_time_off_report {
+    type: yesno
+    group_label: "Payroll Information"
+    sql: ${TABLE}.has_time_off_report ;;
+    description: "Flag if cycle has time off report uploaded"
+  }
+
+  dimension: has_pension_report {
+    type: yesno
+    group_label: "Payroll Information"
+    sql: ${TABLE}.has_pension_report ;;
+    description: "Flag if cycle has pension report uploaded"
+  }
+
+  dimension: has_timesheet_report {
+    type: yesno
+    group_label: "Payroll Information"
+    sql: ${TABLE}.has_timesheet_report ;;
+    description: "Flag if cycle has timesheet report uploaded"
+  }
+
+  dimension: count_data_changes_in_contracts {
+    type: number
+    group_label: "Payroll Information"
+    sql: ${TABLE}.count_data_changes_in_contracts ;;
+    description: "Number of the data changes in contracts between the cycle start and end date"
+  }
+
+  dimension: count_starter_contracts {
+    type: number
+    group_label: "Payroll Information"
+    sql: ${TABLE}.count_starter_contracts ;;
+    description: "Number of contracts with label 'Starter' in cycle"
+  }
+
+  dimension: count_leaver_contracts {
+    type: number
+    group_label: "Payroll Information"
+    sql: ${TABLE}.count_leaver_contracts ;;
+    description: "Number of contracts with label 'Leaver' in cycle"
+  }
+
+  dimension: count_pre_submission_documents {
+    type: number
+    group_label: "Payroll Information"
+    sql: ${TABLE}.count_pre_submission_documents ;;
+    description: "Number of the pre submission documents in the cycle"
+  }
+
+  dimension: count_contracts_with_expense {
+    type: number
+    group_label: "Payroll Information"
+    sql: ${TABLE}.count_contracts_with_expense ;;
+    description: "Number of contracts with expenses."
+  }
+
 
 
   dimension_group: cycle_start {
