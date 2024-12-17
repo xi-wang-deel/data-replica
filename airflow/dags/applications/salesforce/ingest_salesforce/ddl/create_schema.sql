@@ -22,6 +22,7 @@ create table if not exists {{ salesforce_failures_table }}
     sf__Error varchar,
     data variant,
     sf__Object varchar,
+    to_ignore boolean,
     run_id varchar,
     run_timestamp timestamp_ltz default current_timestamp()
 );

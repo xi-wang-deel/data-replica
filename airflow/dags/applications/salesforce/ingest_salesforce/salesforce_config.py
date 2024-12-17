@@ -2,6 +2,7 @@ MODELS_CONFIG = {
     "legal_entities": {
         "table_name": "OUTBOUND_INTEGRATIONS.DBT_OUTBOUND_SALESFORCE.OUTBOUND_SALESFORCE_LEGAL_ENTITY",
         "pk": "Legal_Entity_ID__c",
+        "ingestion_type": "upsert",
         "salesforce_object": "LegalEntity__c",
         "column_mappings": {
             "ORGANIZATION_ID": "ORGANIZATION_ID__c",
@@ -19,8 +20,8 @@ MODELS_CONFIG = {
         "table_name": "OUTBOUND_INTEGRATIONS.DBT_OUTBOUND_SALESFORCE.OUTBOUND_SALESFORCE_ACCOUNT",
         "pk": "ID",
         "salesforce_object": "Account",
+        "ingestion_type": "upsert",
         "column_mappings": {
-            # "ORGANIZATION_ID": "Deel_Company_ID__c",
             "ACCOUNT_ID": "ID",
             "DEEL_SURVEY_ANSWER_ACCOUNTING": "Deel_Survey_Answer_Accounting__c",
             "DEEL_SURVEY_FREE_TEXT_ACCOUNTING": "Deel_Survey_Free_Text_Account__c",
@@ -34,21 +35,49 @@ MODELS_CONFIG = {
             "DEEL_LAST_PREPAID_INVOICE_PAYMENT_DATE": "Deel_Last_Prepaid_Invoice_Payment_Date__c",
         },
     },
-    # "oppertunity": {
-    #     "table_name": "OUTBOUND_INTEGRATIONS.DBT_OUTBOUND_SALESFORCE.OUTBOUND_SALESFORCE_OPPORTUNITY",
-    #     "pk": "OpportunityId",
-    #     "salesforce_object": "Opportunity",
+    # "cross_sell_eligibility": {
+    #     "table_name": "OUTBOUND_INTEGRATIONS.DBT_OUTBOUND_SALESFORCE.outbound_salesforce_cross_sell_eligibility",
+    #     "pk": "Account__c",
+    #     "ingestion_type": "delete_insert",
+    #     "salesforce_object": "CrossSellEligibility__c",
     #     "column_mappings": {
-    #         "OPPORTUNITY_ID": "OpportunityId",
-    #         "DEEL_OPPORTUNITY_TYPE": "DeelOpportunityTypePick__c",
+    #         "account_id": "Account__c",
+    #         "product_name_id": "Product__c",
     #     },
     # },
-    # "oppertunity_line_item": {
-    #     "table_name": "OUTBOUND_INTEGRATIONS.DBT_OUTBOUND_SALESFORCE.OUTBOUND_SALESFORCE_OPPORTUNITY_LINE_ITEM",
-    #     "pk": "Legal_Entity_ID__c",
-    #     "salesforce_object": "OpportunityLineItem",
-    #     "column_mappings": {
-    #         "TBD": "TBD",
-    #     },
-    # }
+    "referral": {
+        "table_name": "OUTBOUND_INTEGRATIONS.DBT_OUTBOUND_SALESFORCE.outbound_salesforce_referral",
+        "pk": "Unique_Key__c",
+        "ingestion_type": "upsert",
+        "salesforce_object": "Referral__c",
+        "column_mappings": {
+            "unique_key": "Unique_Key__c",
+            "account_id": "Account__c",
+            "referral_name": "Name",
+            "signal_names": "Signals__c",
+            "count_signals": "Signal_Count__c",
+            "unit_details": "Details__c",
+            "profile_email_list": "Profile_Email_List__c",
+            "additional_details": "Additional_Details__c",
+            "recommended_product": "Products_of_Interest__c",
+            "stage": "Stage__c",
+            "referral_type": "Referral_Type__c",
+            "record_type_id": "RecordTypeId",
+        },
+        "ignore_errors_list": ["DUPLICATE_VALUE"],
+    },
+    "account_product_insights": {
+        "table_name": "OUTBOUND_INTEGRATIONS.DBT_OUTBOUND_SALESFORCE.OUTBOUND_SALESFORCE_ACCOUNT_PRODUCT_INSIGHTS",
+        "pk": "Unique_Key__c",
+        "ingestion_type": "upsert",
+        "salesforce_object": "Account_Product_Insights__c",
+        "column_mappings": {
+            "unique_key": "Unique_Key__c",
+            "account_id": "Account__c",
+            "reporting_month": "ReportingMonth__c",
+            "primary_product_code": "PrimaryProductCode__c",
+            "contracts_active": "ContractsActive__c",
+            "saas_revenue": "SaasRevenue__c",
+        },
+    },
 }

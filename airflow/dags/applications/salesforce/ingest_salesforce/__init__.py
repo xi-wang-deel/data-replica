@@ -81,7 +81,7 @@ def main():
             task_id=f"load_salesforce_{model}",
             model_config=config,
             model_name=model,
-            operation="upsert",
+            operation=config["ingestion_type"],
             salesforce_object=config["salesforce_object"],
             pre_execute=partial(skip_task, model),
         )
