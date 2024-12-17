@@ -65,7 +65,7 @@ base_hris_employments as ( --one row per contract / hris_employment_id
         The only calculation for salary/compensation/earning for these contract types comes from invoice
         therefore the rate and scale from hris_compensations they are not being used in this code
      */
-    qualify row_number() over (partition by s_he.contract_oid order by 1) = 1
+    qualify row_number() over (partition by s_he.contract_oid order by collate(s_hc.hris_compensation_id, 'en_US-trim') asc) = 1
 ),
 
 /* ALL EMPLOYMENT TERMS FOR EOR, GP AND PEO */
@@ -81,7 +81,11 @@ base_employment_terms as ( --could have multiples rows per contract
         s_et.rate as compensation_rate,
         s_et.effective_date as employment_term_effective_date,
         -- some contracts have the same created_at, fivetran_synced_at and status. Need to order by multiples fields
-        row_number() over (partition by s_e.employment_id order by s_et.created_at desc, employment_term_status asc, s_et.rate desc) as rn
+        -- in case all of the fields are still equal (it can happen) we take the first id of the employment terms
+        row_number() over (
+            partition by s_e.employment_id
+            order by s_et.created_at desc, employment_term_status asc, s_et.rate desc, s_et.employment_terms_id asc
+        ) as rn
     from {{ ref('stg_deel_employment__employments') }} as s_e
         left join {{ ref('stg_deel_employment__employment_terms') }} as s_et
             on s_e.employment_id = s_et.employment_id
@@ -106,7 +110,7 @@ base_work_statements as ( --could have multiples rows per contract
     from {{ ref('stg_deel_public__work_statements') }} as i_ws
         left join contracts as c
             on i_ws.contract_id = c.contract_id
-    qualify row_number() over (partition by i_ws.contract_id, i_ws.status order by i_ws.created_at desc) = 1
+    qualify row_number() over (partition by i_ws.contract_id, i_ws.status order by i_ws.created_at desc, i_ws.work_statement_id desc) = 1
     -- this filter is for pipeline bug on 10-07-2024 due to two work statements for contractid (1183950) being active at the same time
 ),
 
@@ -458,15 +462,23 @@ compensation_local_and_usd as (
     Annualized earnings was created to estimate the annual compensation for PAYG based in invoice and compare with the value based in their rates
  */
 
+invoices as (
+    {{ dbt_utils.union_relations([
+        ref('int_child_invoices'),
+        ref('int_payment_statements')
+    ]) }}
+),
+
 base_invoices as (
     select
+        invoice_id,
         contract_id,
         status,
         paid_at,
         amount,
         amount_usd,
         type
-    from {{ ref('base_invoices') }}
+    from invoices
     where status = 'paid'
 ),
 

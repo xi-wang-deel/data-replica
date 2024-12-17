@@ -51,7 +51,7 @@ final as ( -- Elijah hotfix for bad data from ML causing downstream explosion in
         job_title != 'TEMP_TITLE'
         and job_title_clean != 'temptitle'
     group by all
-    qualify row_number() over (partition by contract_id order by job_title asc) = 1
+    qualify row_number() over (partition by unique_key order by job_title asc) = 1
 )
 
 select *
