@@ -23,12 +23,10 @@ with stg_g2n_report_items as (
 
 int_contracts as (
     select
-        int.contract_id::text as contract_id,
-        int.contract_oid,
-        stg.last_name
-    from {{ ref('int_contracts') }} as int
-        inner join {{ ref('stg_deel_public__contract') }} as stg
-            on int.contract_id = stg.contract_id
+        contract_id::text as contract_id,
+        contract_oid,
+        last_name
+    from {{ ref('stg_deel_public__contract') }}
 ),
 
 /* getting the right CONTACT OID and ID for records
