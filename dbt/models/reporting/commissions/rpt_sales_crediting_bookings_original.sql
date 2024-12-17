@@ -10,7 +10,7 @@
 -- Importing CTEs Section
 with fact_invoices as (
     select *
-    from {{ ref('int_child_invoices') }}
+    from {{ ref('int_sales_invoice_settlement') }}
 ),
 
 salesforce_opportunity as (
@@ -118,9 +118,14 @@ admin_prepaid_contract_periods as ( -- Retrieves all prepaid contracts from admi
         bp.invoice_id,
         fi.status as invoice_status,
         fi.issued_at as invoice_issued_at,
-        fi.paid_at as invoice_paid_at,
+        fi.is_payment_settled,
+        case 
+            when fi.paid_at < '2024-12-01' then paid_at 
+            when fi.is_paid_within_48_hours then paid_at
+            else fi.money_received_at
+        end as invoice_paid_at, -- this is to ensure we are only crediting when the money has been recieved by Deel. This was impleneted in December so is valid from 1/12/24
         convert_timezone('UTC', dp.timezone, cc.created_at::timestamp) as contract_created_at_local,
-        convert_timezone('UTC', dp.timezone, fi.paid_at::timestamp) as invoice_paid_at_local
+        convert_timezone('UTC', dp.timezone, invoice_paid_at::timestamp) as invoice_paid_at_local
     from prepaid_billing_client_contracts as cc
         left join prepaid_billing_periods as bp
             on

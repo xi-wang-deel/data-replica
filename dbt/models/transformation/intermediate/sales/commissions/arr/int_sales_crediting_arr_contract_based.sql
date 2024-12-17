@@ -12,17 +12,47 @@ with contracts as (
     where contract_category in ('contractor', 'eor')
 ),
 
+crediting_seed as (select * from {{ ref('crediting_value_rev_streams') }}),
+
+distinct_crediting_seed as (
+    select
+        revenue_stream_id,
+        min(is_payment_credit_date) as is_payment_credit_date
+    from crediting_seed
+    group by 1
+), -- needed as we have mutliple crediting value rules for one rev stream
+
+frb as (
+    select
+        i.time_to_pay_hours,
+        i.is_paid_within_48_hours,
+        case
+            when cs.is_payment_credit_date and not i.is_paid_within_48_hours then i.money_received_at
+            else rb.sales_revenue_date
+        end as crediting_sales_revenue_date,
+        rb.*
+    from {{ ref('fact_revenues_base') }} as rb
+
+        left join {{ ref('int_sales_invoice_settlement') }} as i
+            on rb.invoice_id = i.invoice_id
+
+        left join distinct_crediting_seed as cs
+            on rb.revenue_stream_id = cs.revenue_stream_id
+),
+
 revenue as (
     select
         *,
         iff(revenue_stream_id in (29), true, false) as is_credited_each_invoice, -- used when there are crediting rules that apply to every invoice vs only the first invoice 
-        min(sales_revenue_date) over (partition by organization_id, contract_id order by sales_revenue_date) as first_payment_date,
+        min(crediting_sales_revenue_date)
+            over (partition by organization_id, contract_id)
+            as first_payment_date,
         (sum(iff(
             revenue_stream_id = 38, revenue_in_usd, null
         ))
-            over (partition by organization_id, contract_id order by sales_revenue_date)
+            over (partition by organization_id, contract_id order by crediting_sales_revenue_date)
         > 0) as is_mobility_history
-    from {{ ref('fact_revenues_base') }}
+    from frb
     where revenue_stream_id in ('29', '34', '38')
 ),
 
@@ -35,7 +65,7 @@ contract_credits_working as (
         cv.crediting_value_rule,
         rb.revenue_stream_id,
         case
-            when rb.revenue_stream_id = 29 then rb.sales_revenue_date
+            when rb.revenue_stream_id = 29 then rb.crediting_sales_revenue_date
             else rb.first_payment_date
         end as crediting_date,
 
@@ -57,7 +87,7 @@ contract_credits_working as (
         inner join revenue as rb
             on c.contract_id = rb.contract_id
 
-        left join {{ ref('crediting_value_rev_streams') }} as cv
+        left join crediting_seed as cv
             on rb.revenue_stream_id = cv.revenue_stream_id
 
     where is_included_for_credits

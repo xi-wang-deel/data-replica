@@ -6,15 +6,43 @@
     tags = ['hourly']
 ) }}
 
-with frb as (select * from {{ ref('fact_revenues_base') }}),
+with crediting_seed as (select * from {{ ref('crediting_value_rev_streams') }}
+),
+
+distinct_crediting_seed as (
+    select
+        revenue_stream_id,
+        min(is_payment_credit_date) as is_payment_credit_date
+    from crediting_seed
+    group by 1
+), -- needed as we have mutliple crediting value rules for one rev stream
+
+frb as (
+    select
+        i.time_to_pay_hours,
+        i.is_paid_within_48_hours,
+        i.is_payment_settled,
+        case
+            when cs.is_payment_credit_date and not i.is_paid_within_48_hours then i.money_received_at
+            else rb.sales_revenue_date
+        end as crediting_sales_revenue_date,
+        rb.*
+    from {{ ref('fact_revenues_base') }} as rb
+
+        left join {{ ref('int_sales_invoice_settlement') }} as i
+            on rb.invoice_id = i.invoice_id
+
+        left join distinct_crediting_seed as cs
+            on rb.revenue_stream_id = cs.revenue_stream_id
+),
 
 monthly_revenue as (
     select
         frb.organization_id,
         frb.contract_id::int as contract_id,
         frb.revenue_stream_id,
-        date_trunc(month, frb.sales_revenue_date) as mrr_month,
-        max(frb.sales_revenue_date) as monthly_sales_rev_date,
+        date_trunc(month, frb.crediting_sales_revenue_date) as mrr_month,
+        max(frb.crediting_sales_revenue_date) as monthly_sales_rev_date,
         -- gp looks at the largest fee payment per month
         max(
             case
@@ -32,7 +60,7 @@ monthly_revenue as (
     where
         frb.revenue_stream_id in (5, 115, 63, 36, 46)
         and (c.contract_type_group is null or c.contract_type_group != 'fixed')
-        and frb.sales_revenue_date is not null
+        and frb.crediting_sales_revenue_date is not null
 
     group by all
 ),
@@ -44,7 +72,7 @@ peo_payments as (
         contract_id,
         revenue_stream_id,
         date_trunc(month, revenue_date) as mrr_month,
-        sales_revenue_date::date as payment_date,
+        crediting_sales_revenue_date::date as payment_date,
         sum(revenue_in_usd) as fee_mrr
     from frb
     where revenue_stream_id = 73
@@ -109,7 +137,7 @@ incremental_mrr_crediting as (
         im.incremental_mrr as crediting_mrr
     from incremental_mrr as im
 
-        left join {{ ref('crediting_value_rev_streams') }} as cv
+        left join crediting_seed as cv
             on im.revenue_stream_id = cv.revenue_stream_id
     where
         crediting_mrr > 0
@@ -159,7 +187,7 @@ hris_crediting as ( -- Gets the crediting value for HRIS per organization based 
         ) * 5 as crediting_mrr
     from hris_usage as hu
 
-        left join {{ ref('crediting_value_rev_streams') }} as cv
+        left join crediting_seed as cv
             on cv.revenue_stream_id = -1
     where hu.perc_adoption >= 0.5
     qualify crediting_mrr > 0

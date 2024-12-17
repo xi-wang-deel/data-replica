@@ -26,7 +26,7 @@ The sales specific crediting rule: eor_exclusivity, shield_payg, gp_payroll_fund
 {% enddocs %}
 
 {% docs int_sales_crediting_arr_contract_based__crediting_date %}
-The date used to determine which month to credit the rep. This is either the invoice issued or paid date depending on the product. The definition of which is written in the sales rep contracts. 
+The date used to determine which month to credit the rep. This is either the invoice issued or paid date depending on the product. The definition of which is written in the sales rep contracts. For those that are credited on paid_at it takes the invoice paid at date if the invoice is paid within 48 hours. If it takes longer than this then we take the money_recieved_at date. This is to make sure we only credit when we have the money 
 {% enddocs %}
 
 {% docs int_sales_crediting_arr_contract_based__crediting_mrr %}

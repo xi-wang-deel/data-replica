@@ -33,7 +33,8 @@ revenue_credits_working as (
         cv.contract_category,
         r.revenue_stream_id,
         cv.crediting_value_rule,
-        r.sales_revenue_date as crediting_date,
+        isd.time_to_pay_hours,
+        iff(cv.is_payment_credit_date and not isd.is_paid_within_48_hours, isd.money_received_at, r.sales_revenue_date) as crediting_date, -- this is to ensure we are only crediting when the money has been recieved by Deel.
         r.revenue_in_usd,
         r.invoice_amount_usd,
         case
@@ -50,6 +51,9 @@ revenue_credits_working as (
 
         left join {{ ref('crediting_value_rev_streams') }} as cv
             on r.revenue_stream_id = cv.revenue_stream_id
+
+        left join {{ ref('int_sales_invoice_settlement') }} as isd
+            on r.invoice_id = isd.invoice_id
 ),
 
 final as (

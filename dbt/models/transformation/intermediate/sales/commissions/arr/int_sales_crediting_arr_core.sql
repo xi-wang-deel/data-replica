@@ -6,31 +6,18 @@
     tags = ['hourly']
 ) }}
 
-with invoices as (
-    select *
-    from {{ ref('int_child_invoices') }}
-
-    union all
-
-    select *
-    from {{ ref('int_payment_statements') }}
-),
-
-first_payments as (
+with first_payments as (
     select
         contract_id,
-        min(paid_at) as first_payment_date,
+        min(case when is_paid_within_48_hours then paid_at else money_received_at end) as first_payment_date,
         min(case when type = 'PAYMENT' then issued_at end) as first_payroll_date,
-        min(case when type = 'EOR_DEPOSIT' then paid_at end) as first_eor_deposit_date,
-        min(case when type = 'SHIELD_DEPOSIT' then paid_at end) as first_shield_deposit_date,
+        min(case when type = 'EOR_DEPOSIT' and is_paid_within_48_hours then paid_at when type = 'EOR_DEPOSIT' then money_received_at end)
+            as first_eor_deposit_date,
+        min(case when type = 'SHIELD_DEPOSIT' and is_paid_within_48_hours then paid_at when type = 'SHIELD_DEPOSIT' then money_received_at end)
+            as first_shield_deposit_date,
         min(case when type = 'SHIELD_DEPOSIT' then amount_usd end) as first_shield_deposit_amount
-    from invoices
-    where
-        type not in ('CREDIT_NOTE', 'REFUND_STATEMENT')
-        and status not in ('failed', 'refunded')
-        and issued_at <= current_date
+    from {{ ref('int_sales_invoice_settlement') }} -- we don't need the is_payment_credit_date from the crediting value stream seed here as all are credited on paid_at
     group by 1
-
 ),
 
 contracts as (

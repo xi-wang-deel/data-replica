@@ -33,7 +33,7 @@ models:
 
       - name: crediting_date
         description: |
-          {{ doc("int_sales_crediting_arr_contract_based__crediting_date") }}
+          {{ doc("int_sales_crediting_arr_core__crediting_date") }}
 
       - name: crediting_mrr
         description: |

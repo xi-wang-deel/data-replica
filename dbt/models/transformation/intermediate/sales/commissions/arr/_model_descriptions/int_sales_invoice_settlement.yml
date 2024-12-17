@@ -1,0 +1,40 @@
+version: 2
+models:
+  - name: int_sales_invoice_settlement
+    config:
+      group: sales
+    columns:
+      - name: invoice_id
+        description: |
+          {{ doc("stg_deel_public__invoice__invoice_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__invoice__contract_id") }}
+
+      - name: paid_at
+        description: |
+          {{ doc("stg_deel_public__invoice__paid_at") }}
+
+      - name: issued_at
+        description: |
+          {{ doc("stg_deel_public__invoice__issued_at") }}
+
+      - name: money_received_at
+        description: |
+          {{ doc("stg_deel_public__invoice__money_received_at") }}
+
+      - name: amount_usd
+        description: |
+          {{ doc("base_invoices__amount_usd") }}
+
+      - name: time_to_pay
+        description: |
+          {{ doc("int_sales_invoice_settlement__time_to_pay") }}
+
+      - name: is_paid_within_48_hours
+        description: |
+          {{ doc("int_sales_invoice_settlement__is_paid_within_48_hours") }}
