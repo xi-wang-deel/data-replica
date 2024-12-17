@@ -3,6 +3,7 @@ from airflow.decorators import dag, task, task_group
 from applications.typeform.read_typeform_api.utils import configs
 from dag_owners.owners import get_owner
 from deel_custom_packages.operators.typeform import TypeformOperator
+from deel_custom_packages.operators.bash import CustomBashOperator
 from deel_custom_packages.utils.airflow_utils import is_prod
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.utils.snowflake_utils import (
@@ -12,6 +13,7 @@ from deel_custom_packages.utils.snowflake_utils import (
     insert_delta_data,
 )
 from deel_custom_packages.utils.slack_utils import slack
+from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
 import logging
 import os
 
@@ -63,6 +65,12 @@ role = "LOADER" if is_prod() else "PLATFORM_DEVELOPER"
     catchup=False,
 )
 def main():
+
+    dbt_build = CustomBashOperator(
+        task_id="dbt_build",
+        bash_command=f"dbt --use-experimental-parser build -s tag:typeform {DBT_CONFIG}",
+        on_failure_callback=slack.send_dbt_failure_alert,
+    )
 
     @task
     def start_task():
@@ -156,7 +164,7 @@ def main():
         group = extract_load.override(group_id=f"load_{table_name}")(**config)
         task_groups.append(group)
 
-    start_task() >> task_groups >> end_task()
+    start_task() >> task_groups >> dbt_build >> end_task()
 
 
 main()
