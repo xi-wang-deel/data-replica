@@ -2223,7 +2223,8 @@ explore: client_wallets {
   join: fact_invoices {
     view_label: "Client Paid Invoices"
     sql_on: ${client_wallets.legal_entity_id} = ${fact_invoices.recipient_legal_entity_id}
-      and ${fact_invoices.status} = 'paid' and ${fact_invoices.is_parent_invoice} = false
+      and ${fact_invoices.status} in ('paid', 'processing')
+      and (${fact_invoices.is_parent_invoice} = false or ${fact_invoices.contract_id} = -200)
       and ${fact_invoices.type} != 'CREDIT_NOTE';;
     fields: [
       fact_invoices.invoice_id,
