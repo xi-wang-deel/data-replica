@@ -224,7 +224,7 @@ view: revenues {
     group_label: "Core Dimensions"
     type: string
     sql: ${TABLE}.sub_region ;;
-    description: "Sub-Region of the Organization's Account Owner."
+    description: "Sub Region of the Organization's Account Owner."
   }
 
   dimension: segment {
@@ -332,7 +332,7 @@ view: revenues {
     }
 
     allowed_value: {
-      label: "Sub-Region"
+      label: "Sub Region"
       value: "sub_region"
     }
 
