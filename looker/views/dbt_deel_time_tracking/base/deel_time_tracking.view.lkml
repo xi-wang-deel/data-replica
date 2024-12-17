@@ -123,11 +123,28 @@ view: deel_time_tracking_new {
     description: "If the contract had a shift submission in the last month"
   }
 
+
+##### SHIFT DIMENSIONS ######
+
   dimension: shift_id {
     type: number
     sql: ${TABLE}.shift_id ;;
     group_label: "Shifts Dimensions"
     description: "Shift Id"
+  }
+
+  dimension: hourly_report_id {
+    type: string
+    sql: ${TABLE}.hourly_report_id ;;
+    group_label: "Shifts Dimensions"
+    description: "Hourly report ID"
+  }
+
+  dimension: approval_request_id {
+    type: string
+    sql: ${TABLE}.approval_request_id ;;
+    group_label: "Shifts Dimensions"
+    description: "Approval request ID"
   }
 
   dimension_group: shift_created_at {
@@ -176,6 +193,13 @@ view: deel_time_tracking_new {
     description: "Type of the shift"
   }
 
+  dimension: shift_submit_type {
+    type: string
+    sql: ${TABLE}.shift_submit_type ;;
+    group_label: "Shifts Dimensions"
+    description: "How the shift was submitted"
+  }
+
   dimension: shift_total_hours {
     type: number
     sql: ${TABLE}.shift_total_hours ;;
@@ -195,6 +219,20 @@ view: deel_time_tracking_new {
     sql: ${TABLE}.shift_worked_hours ;;
     group_label: "Shifts Dimensions"
     description: "Total worked hours"
+  }
+
+  dimension: shift_calculated_payment {
+    type: number
+    sql: ${TABLE}.shift_calculated_payment ;;
+    value_format_name: decimal_2
+    group_label: "Shifts Dimensions"
+    description: "The due payment corresponding to the shift"
+  }
+  dimension: shift_is_half_day {
+    type: yesno
+    sql: ${TABLE}.shift_is_half_day ;;
+    group_label: "Shifts Dimensions"
+    description: "Whether the shift is half a day"
   }
 
   dimension_group: shift_start_at {
@@ -228,6 +266,25 @@ view: deel_time_tracking_new {
     group_label: "Shifts Dimensions"
     description: "End timestamp of the shift"
   }
+
+  dimension_group: shift_date_utc_start_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.shift_date_utc_start_at ;;
+    group_label: "Shifts Dimensions"
+    description: "The local 00:00 timestamp of the shift start date, converted to UTC"
+  }
+
+
+##### SCHEDULE DIMENSIONS ######
 
   dimension: schedule_organization_id {
     type: number
@@ -342,6 +399,9 @@ view: deel_time_tracking_new {
     group_label: "Schedule Dimensions"
     description: "The ID of the schedule"
   }
+
+
+
 
 #}
 
