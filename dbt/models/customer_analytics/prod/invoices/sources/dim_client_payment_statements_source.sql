@@ -48,7 +48,7 @@ payment_statements as (
 final as (
     select
         -- IDs
-        i.invoice_oid as client_payment_statement_id,
+        i.invoice_oid as payment_statement_id,
         orgs.organization_uuid as organization_id,
         i.recipient_legal_entity_id,
         i.sender_legal_entity_id,

@@ -25,6 +25,7 @@ final as (
         -- Strings
         n.original_file_path as node_file_path,
         n.name as node_name,
+        n.config_parsed['alias']::varchar as node_alias,
         n.resource_type,
         n.config_parsed['materialized']::varchar as materialization_type,
         n."group" as group_name,

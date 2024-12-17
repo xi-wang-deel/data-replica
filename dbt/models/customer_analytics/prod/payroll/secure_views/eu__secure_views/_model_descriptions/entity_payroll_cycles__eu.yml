@@ -20,7 +20,7 @@ models:
           {{ doc("fact_entity_payroll_cycles_source__payroll_legal_entity_id") }}
         meta:
           foreign_key:
-            - ref_model: ref('legal_entities')
+            - ref_model: ref('legal_entities__eu')
               ref_column: legal_entity_id
 
       - name: organization_id

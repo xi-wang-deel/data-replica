@@ -20,7 +20,7 @@ models:
             {{ doc("deel_time_off_approvals__time_off_id") }}
           meta:
             foreign_key:
-              - ref_model: ref('timeoff_requests')
+              - ref_model: ref('timeoff_requests__eu')
                 ref_column: time_off_id
 
         - name: reviewer_deel_people_id
@@ -28,7 +28,7 @@ models:
             {{ doc("fact_time_off_approvals_source__reviewer_deel_people_id") }}
           meta:
             foreign_key:
-              - ref_model: ref('workers')
+              - ref_model: ref('workers__eu')
                 ref_column: deel_people_id
 
         - name: organization_id

@@ -22,7 +22,7 @@ models:
           {{ doc("ddd_int_employment_terms__client_legal_entity_id") }}
         meta:
           foreign_key:
-            - ref_model: ref('legal_entities')
+            - ref_model: ref('legal_entities__us_west')
               ref_column: legal_entity_id
 
       - name: hris_employment_id
@@ -30,7 +30,7 @@ models:
           {{ doc("ddd_int_worker_contracts__hris_employment_id") }}
         meta:
           foreign_key:
-            - ref_model: ref('worker_employment_terms')
+            - ref_model: ref('worker_employment_terms__us_west')
               ref_column: hris_employment_id
 
       - name: deel_people_id
@@ -38,7 +38,7 @@ models:
           {{ doc("ddd_int_employment_terms__deel_people_id") }}
         meta:
           foreign_key:
-            - ref_model: ref('workers')
+            - ref_model: ref('workers__us_west')
               ref_column: deel_people_id
 
       - name: organization_id

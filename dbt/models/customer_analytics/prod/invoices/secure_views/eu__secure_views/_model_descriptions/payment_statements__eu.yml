@@ -9,7 +9,7 @@ models:
       Each line in this table represents 1 payment statement which is an invoice issued to the client for payment. It is a wrapper for child “work” invoices.
 
     columns:
-      - name: client_payment_statement_id
+      - name: payment_statement_id
         description: |
           {{ doc("dim_work_invoices_source__invoice_oid") }}
         data_tests:
@@ -29,7 +29,7 @@ models:
           {{ doc("dim_work_invoices_source__recipient_legal_entity_id") }}
         meta:
           foreign_key:
-            - ref_model: ref('legal_entities')
+            - ref_model: ref('legal_entities__eu')
               ref_column: legal_entity_id
 
       - name: sender_legal_entity_id
@@ -37,7 +37,7 @@ models:
           {{ doc("dim_work_invoices_source__sender_legal_entity_id") }}
         meta:
           foreign_key:
-            - ref_model: ref('legal_entities')
+            - ref_model: ref('legal_entities__eu')
               ref_column: legal_entity_id
 
       - name: amount_local

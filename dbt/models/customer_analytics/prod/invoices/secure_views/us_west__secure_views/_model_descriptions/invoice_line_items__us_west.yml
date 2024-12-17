@@ -21,7 +21,7 @@ models:
           {{ doc("fact_invoice_line_items_source__invoice_id") }}
         meta:
           foreign_key:
-            - ref_model: ref('invoices')
+            - ref_model: ref('invoices__us_west')
               ref_column: invoice_id
 
       - name: refunded_line_item_id

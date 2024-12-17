@@ -1,9 +1,10 @@
 select
     node_name,
+    node_alias,
     resource_type,
     database,
     schema,
-    concat(database, '.', schema, '.', node_name) as full_table_name,
+    concat(database, '.', schema, '.', coalesce(node_alias, node_name)) as full_table_name,
     iff(materialization_type = 'view', 'VIEW', 'TABLE') as snowflake_object_type,
     node_file_path
 from transformation.stg_dbt_manifest_deel.stg_dbt_manifest_deel__nodes

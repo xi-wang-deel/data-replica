@@ -27,9 +27,9 @@ models:
           {{ doc('ddd_int_employment_terms__hris_employment_id') }}
         meta:
           foreign_key:
-            - ref_model: ref('worker_employment_terms')
+            - ref_model: ref('worker_employment_terms__us_west')
               ref_column: hris_employment_id
-            - ref_model: ref('worker_contracts')
+            - ref_model: ref('worker_contracts__us_west')
               ref_column: hris_employment_id
 
       - name: client_legal_entity_id
@@ -37,7 +37,7 @@ models:
           {{ doc('ddd_int_employment_terms__client_legal_entity_id') }}
         meta:
           foreign_key:
-            - ref_model: ref('legal_entities')
+            - ref_model: ref('legal_entities__us_west')
               ref_column: legal_entity_id
 
       - name: team_id
@@ -49,7 +49,7 @@ models:
           {{ doc('ddd_int_workers__contract_id') }}
         meta:
           foreign_key:
-            - ref_model: ref('worker_contracts')
+            - ref_model: ref('worker_contracts__us_west')
               ref_column: contract_id
 
       - name: preferred_first_name
