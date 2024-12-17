@@ -54,7 +54,7 @@
   schedule_interval: '0 8 * * *'
   channel: C06FPFFQKS9
   message: |
-    <!subteam^S0585MZ2VU2|data-team-engineering> See below for changes in daily volume of Fivetran MAR over 25%.
+    <!subteam^S07T0112Q5U|data-platform-oncall-engineers> See below for changes in daily volume of Fivetran MAR over 25%.
       - Only consider tables that have a minimum of 10M MAR
   query_path: alert_queries/data_platform/fivetran_mar_delta_over_25_perc.sql
 
@@ -401,10 +401,11 @@
 
 - name: test_snowflake_warehouse_change
   owner: data_platform
-  type: query_output_to_message
+  type: send_query_results
   schedule_interval: '0 1 * * *'
   channel: C06FPFFQKS9
-  message: ''
+  message: |
+    <!subteam^S07T0112Q5U|data-platform-oncall-engineers> Following Warehouse States changed:
   query_path: alert_queries/data_platform/snowflake_security/snowflake_warehouse_change.sql
 
 - name: snowflake_warehouse_alter
