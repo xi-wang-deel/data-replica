@@ -405,6 +405,21 @@ view: fact_mobility_cases {
     description: "The name of the Print and Ship agent that was assigned to the case"
   }
 
+  dimension_group: shipped_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.shipped_at ;;
+    description: "The timestamp at which the process for the case became with APPLICATION_SHIPPED status"
+  }
+
 #}
 
 ##################

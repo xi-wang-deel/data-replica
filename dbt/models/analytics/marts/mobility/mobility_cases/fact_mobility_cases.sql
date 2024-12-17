@@ -69,6 +69,20 @@ case_agents as ( --getting all the names of the Case team in the UI
             on cases.print_ship_agent_id = print_ship.profile_uuid
 ),
 
+shipped_processes as ( --getting every case that passed the application_shipped status. This is done so we can create a leader board for shipped cases per deel employee
+    select
+        processes.case_id,
+        status_updates.updated_at as shipped_at
+    from {{ ref('stg_deel_mobility__processes') }} as processes
+        left join {{ ref('stg_deel_mobility__process_status_updates') }} as status_updates
+            on processes.process_id = status_updates.process_id
+        left join {{ ref('stg_deel_mobility__process_statuses') }} as process_statuses
+            on status_updates.process_status_id = process_statuses.process_status_id
+    where
+        process_statuses.process_status_name = 'APPLICATION_SHIPPED'
+    qualify row_number() over (partition by processes.case_id order by status_updates.updated_at desc) = 1 -- deduping and getting the latest status change
+),
+
 final as (
     select
         -- ids
@@ -131,6 +145,7 @@ final as (
         agents.paralegal_agent_name,
         agents.attorney_agent_name,
         agents.print_ship_agent_name,
+        shipped.shipped_at,
 
         -- new case data
         coalesce(cases.new_case_id is not null, false) as has_new_case,
@@ -180,6 +195,8 @@ final as (
             on cases.case_id = actions.case_id
         left join case_agents as agents
             on cases.case_id = agents.case_id
+        left join shipped_processes as shipped
+            on cases.case_id = shipped.case_id
 
 )
 
