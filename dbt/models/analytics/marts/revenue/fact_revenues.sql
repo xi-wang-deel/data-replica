@@ -1,4 +1,4 @@
--- fact_revenues.sq
+-- fact_revenues.sql
 
 {{ config(
     materialized = "table",
@@ -12,23 +12,12 @@ with revenue as (
     from {{ ref('fact_revenues_base') }}
 ),
 
-last_profile_activity as (
-    select distinct
-        profile_id,
-        revenue_stream_id,
-        to_char(sales_revenue_date, 'YYYY-MM') as sales_revenue_date
-    from revenue
-    where
-        revenue_date < to_char(current_timestamp(), 'YYYY-MM-01')
-        and profile_id is not null
-),
-
-first_deposit_or_payment_per_org as (
+organizations as (
     select
         organization_id,
-        account_csm_segment,
-        legal_entity_country_code,
-        first_payment_date_including_deposits
+        account_owner_region as region,
+        account_owner_sub_region as sub_region,
+        account_owner_segment as segment
     from {{ ref('base_organization') }}
 ),
 
@@ -67,24 +56,19 @@ final as (
         b.is_revenue_switched,
         b.status,
         b.modification_category,
-        fdoppo.account_csm_segment,
-        c.deel_region,
+        coalesce(o.region, 'no_region_attributed') as region,
+        coalesce(o.sub_region, 'no_sub_region_attributed') as sub_region,
+        coalesce(o.segment, 'no_segment_attributed') as segment,
         b.business_unit,
+        b.primary_product_code,
         b.new_revenue_type,
         b.revenue_category,
         b.new_revenue_stream,
         b.governing_company
 
     from revenue as b
-        left join first_deposit_or_payment_per_org as fdoppo
-            on b.organization_id = fdoppo.organization_id
-        left join {{ ref('dim_country') }} as c
-            on fdoppo.legal_entity_country_code = c.alpha_2
-        left join last_profile_activity as pa
-            on
-                b.profile_id = pa.profile_id
-                and b.revenue_stream_id = pa.revenue_stream_id
-                and pa.sales_revenue_date = to_char(b.sales_revenue_date - interval '1 month', 'YYYY-MM')
+        left join organizations as o
+            on b.organization_id = o.organization_id
         left join {{ ref('int_retention_organization_monthly') }} as irom
             on
                 b.organization_id = irom.organization_id
