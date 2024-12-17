@@ -146,6 +146,13 @@ Profiles are not eligible if any of the below is met:
     group_label: "Activity Booleans"
   }
 
+  dimension: has_approved_master_equity_grant_on_date {
+    type: yesno
+    sql: ${TABLE}.has_approved_master_equity_grant_on_date ;;
+    description: "True if the worker has master equity grants manually approved by deel team on a given date. This is different than having a standard added equity grant as those do not need Deel approval to be added."
+    group_label: "Activity Booleans"
+  }
+
   dimension: has_multiple_active_eor_contracts_on_date {
     type: yesno
     sql: ${TABLE}.has_multiple_active_eor_contracts_on_date ;;

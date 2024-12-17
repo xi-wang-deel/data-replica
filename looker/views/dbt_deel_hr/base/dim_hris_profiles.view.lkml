@@ -177,6 +177,13 @@ view: dim_hris_profiles {
     group_label: "HRIS Profile booleans"
   }
 
+  dimension: has_approved_master_equity_grant {
+    type: yesno
+    sql: ${TABLE}.has_approved_master_equity_grant ;;
+    description: "True if the worker has master equity grants manually approved by deel team. This is different than having a standard added equity grant as those do not need Deel approval to be added."
+    group_label: "HRIS Profile booleans"
+  }
+
   dimension: has_active_non_eor_contracts {
     type: yesno
     sql: ${TABLE}.has_active_non_eor_contracts ;;
