@@ -27,14 +27,13 @@ view: +fact_contracts_activity {
     label: "Parameter: Breakdown dimension selector"
     allowed_value: {label: "Worker: Hiring Country" value: "worker_hiring_country"}
     allowed_value: {label: "Worker: Country" value: "worker_country"}
-    allowed_value: {label: "[WIP] Worker: Hiring Region" value: "worker_hiring_region"}
+    allowed_value: {label: "Worker: Hiring Region" value: "worker_hiring_region"}
     allowed_value: {label: "Worker: Job Title Group" value: "worker_job_title_group"}
     allowed_value: {label: "Worker: Seniority" value: "worker_seniority"}
-    allowed_value: {label: "[WIP] Worker: Gender" value: "worker_gender"}
+    allowed_value: {label: "Worker: Gender" value: "worker_gender"}
     allowed_value: {label: "Worker: Employment Type" value: "worker_employment_type"}
-    allowed_value: {label: "[WIP] Worker: Contract Duration" value: "worker_contract_duration"}
-    allowed_value: {label: "[WIP] Worker: Is Remote" value: "worker_remote"}
-    allowed_value: {label: "[WIP] Worker: Time Zone" value: "worker_time_zone"}
+    allowed_value: {label: "Worker: Contract Duration" value: "worker_contract_duration"}
+    allowed_value: {label: "Is Remote" value: "worker_remote"}
     allowed_value: {label: "Worker: Age Bucket" value: "worker_age_bucket"}
     allowed_value: {label: "Org: Country" value: "org_country"}
     allowed_value: {label: "[WIP] Org: Region" value: "org_region"}
@@ -54,22 +53,21 @@ view: +fact_contracts_activity {
   dimension: dynamic_breakdown_dimension {
     type: string
     sql: case
-            when {% parameter breakdown_dimension_selector %} = 'worker_hiring_country' then ${hiring_country}
+            when {% parameter breakdown_dimension_selector %} = 'worker_hiring_country' then ${contract_owning_legal_entity_country}
             when {% parameter breakdown_dimension_selector %} = 'worker_country' then ${worker_country}
-            when {% parameter breakdown_dimension_selector %} = 'worker_hiring_region' then 'WIP' -- not present in contracts activity - to be added
+            when {% parameter breakdown_dimension_selector %} = 'worker_hiring_region' then ${contract_owning_legal_entity_deel_region}
             when {% parameter breakdown_dimension_selector %} = 'worker_job_title_group' then ${job_title_clean_grouped}
             when {% parameter breakdown_dimension_selector %} = 'worker_seniority' then ${seniority_level_group}
-            when {% parameter breakdown_dimension_selector %} = 'worker_gender' then 'WIP' -- not present in contracts activity - to be added
+            when {% parameter breakdown_dimension_selector %} = 'worker_gender' then ${worker_gender}
             when {% parameter breakdown_dimension_selector %} = 'worker_employment_type' then ${worker_employment_type}
-            when {% parameter breakdown_dimension_selector %} = 'worker_contract_duration' then 'WIP' -- not present in contracts activity - to be added
-            when {% parameter breakdown_dimension_selector %} = 'worker_time_zone' then 'WIP' -- not present in contracts activity - to be added
+            when {% parameter breakdown_dimension_selector %} = 'worker_contract_duration' then ${months_contract_duration_bucket}
             when {% parameter breakdown_dimension_selector %} = 'worker_age_bucket' then ${worker_age_bucket}
-            when {% parameter breakdown_dimension_selector %} = 'org_country' then ${organization_country_code}
+            when {% parameter breakdown_dimension_selector %} = 'org_country' then ${client_legal_entity_country}
             when {% parameter breakdown_dimension_selector %} = 'org_region' then 'WIP' -- not present in contracts activity - to be added
             when {% parameter breakdown_dimension_selector %} = 'org_industry' then ${industry}
             when {% parameter breakdown_dimension_selector %} = 'org_segment_size' then ${company_size_segment}
             when {% parameter breakdown_dimension_selector %} = 'org_segment' then ${company_segment}
-            when {% parameter breakdown_dimension_selector %} = 'worker_remote' then 'WIP'
+            when {% parameter breakdown_dimension_selector %} = 'worker_remote' then ${is_working_remotely}
          end
             ;;
     description: "Use this dimension to dinamically control displayed dimensions. Thanks to this you don't need to manually edit a chart or table and select new dimension. Just use Parameter: Breakdown dimension selector."
@@ -155,10 +153,34 @@ view: +fact_contracts_activity {
       url: "{{ value }}"
     }
   }
+
   dimension: date_contract_id {
     type: string
     group_label: "Contract Core Info"
     sql: concat(${date_raw}, ${contract_id}) ;;
+  }
+
+  dimension_group: contract_duration {
+    type: duration
+    group_label: "Contract Core Info"
+    sql_start: ${activated_at_raw} ;;
+    sql_end: coalesce(${deactivated_at_raw}, current_timestamp());;
+    intervals: [month]
+    description: "Contract duration from the activation date to deactivation date (if terminated) or current date (if active)"
+  }
+
+  dimension: months_contract_duration_bucket {
+    type: string
+    group_label: "Contract Core Info"
+    sql: case
+            when ${months_contract_duration} between 0 and 3 then 'A) 0-3 months'
+            when ${months_contract_duration} between 4 and 6 then 'B) 4-6 months'
+            when ${months_contract_duration} between 7 and 12 then 'C) 7-12 months'
+            when ${months_contract_duration} between 13 and 18 then 'D) 13-18 months'
+            when ${months_contract_duration} between 19 and 24 then 'E) 19-24 months'
+            when ${months_contract_duration} >= 25 then 'F) 24+ months'
+          end ;;
+    description: "Contract duration - months buckets"
   }
 
 

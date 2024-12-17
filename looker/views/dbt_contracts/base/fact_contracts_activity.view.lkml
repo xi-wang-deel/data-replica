@@ -202,6 +202,14 @@ This information is collected only for some countries like US or CA etc."
 Shows the Deel Hiring LE for Shield (Deel INC) and EOR, shows the client hiring LE entity for other contract types."
   }
 
+  dimension: contract_owning_legal_entity_deel_region {
+    type: string
+    group_label: "Contract Core Info"
+    sql: ${TABLE}.contract_owning_legal_entity_deel_region ;;
+    description: "Deel Region of the legal entity country that the contract is legally tied to.
+Shows the Deel Hiring LE for Shield (Deel INC) and EOR, shows the client hiring LE entity for other contract types."
+  }
+
   dimension: client_legal_entity_country {
     type: string
     group_label: "Contract Core Info"
@@ -948,6 +956,21 @@ Always shows the client LE entity that the contract is associated with for all c
     description: "The main address worker resides."
   }
 
+  dimension: worker_gender {
+    type: string
+    group_label: "Worker Fields"
+    sql: ${TABLE}.worker_gender ;;
+    description: "Cleaned-up version of gender data"
+  }
+
+  dimension: is_working_remotely {
+    type: yesno
+    group_label: "Worker Fields"
+    sql: ${TABLE}.is_working_remotely ;;
+    description: "Shows true if the peo and eor worker is marked as remote/wfh or if the other worker types have residential country
+    that differs from contract owning legal entity country."
+  }
+
   dimension: client_name {
     type: string
     group_label: "Client Fields"
@@ -1097,7 +1120,6 @@ Always shows the client LE entity that the contract is associated with for all c
     sql: ${TABLE}.account_owner_manager_name ;;
     description: "Manager name of the account owner"
   }
-
 
 #}
 
