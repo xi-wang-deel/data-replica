@@ -1987,3 +1987,9 @@ explore: derived_third_party_g2n_mappings {
   view_label: "» Third Parties and G2N Mappings"
   description: "This explore stores third parties and their mapping to G2N groups"
 }
+
+explore: derived_payroll_inputs_coverage_for_native_engine {
+  label: "Payroll Inputs Coverage for Native Engine"
+  view_label: "» Payroll Inputs Coverage for Native Engine"
+  description: "This explore provides the understanding of country coverage for payroll inputs if we automate them with integration"
+}
