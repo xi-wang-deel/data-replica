@@ -34,16 +34,20 @@
         'EOR-Ops Vacation Accrual Payout', 'EOR-Ops Employer Contributions',
         'EE - Income Tax', 'Total Taxes', 'Total Wage Additions',
         'Net Addition','Remote Working Expenses', 'Bonus - country specific',
-        'Expense Reimbursement (not taxable)', 'Wage additions - country specific'
+        'Expense Reimbursement (not taxable)', 'Wage additions - country specific',
+        'Private Medical Insurance', 'Health and Safety Training', '13th/14th Month',
+        'Bonus - Other', 'Sign-on Bonus', 'Bonus Payment', 'Taxable allowance - other',
+        'Allowance - Other', 'Other Taxes ER', 'ER - Social Security',
+        'Health & Wellness Allowance', 'Remote Work Allowance', 'Life insurance benefit',
+        'Expenses', 'Healthcare Benefit in Kind', 'Life Insurance', 'Other Allowances',
+        'Expenses (Net)'
     ]
 -%}
 
 -- total hours = hours paid | need to me renamed
 /* add below the string fields to be extracted from json field 'data' */
 {%- set data_string_fields =
-    [
-        'Contract id', 'Employee Name'
-    ]
+    ['Employee Name']
 -%}
 
 /* The following CTEs are following the DRY principle.
@@ -57,7 +61,10 @@
     The set will be used in CTEs to clean and transform numerical data fields  */
 {% set numerical_column_names = [] %}
 {% for field in data_numerical_fields %}
-    {% set new_field = field.lower().replace(' ', '_').replace('-', '_').replace('/', '_').replace('(', '').replace(')', '') %}
+    {% set new_field = field.lower().replace(' ', '_').replace('-', '_').replace('/', '_').replace('(', '').replace(')', '').replace('&', '') %}
+    {% if field[0].isdigit() %}
+        {% set new_field = '_' + new_field %}
+    {% endif %}
     {% do numerical_column_names.append(new_field) %}
 {% endfor %}
 
@@ -67,15 +74,12 @@
 {% set string_column_names = [] %}
 {% for field in data_string_fields %}
     {% set new_field = field.lower().replace(' ', '_').replace('-', '_') %}
-    {% if new_field == 'contract_id' %}
-        {% set new_field = 'contract_oid' %}
-    {% endif %}
     {% do string_column_names.append(new_field) %}
 {% endfor %}
 
 /* Pulling data from staging model */
 with g2n_items_source as (
-    select * from {{ ref('stg_deel_public__g2n_report_items') }} as g2n --noqa
+    select * from {{ ref('ddd_int_g2n_report_items_enriched') }} as g2n --noqa
     {% if is_incremental() %}
         where g2n.fivetran_synced_at::date >= (select max(this.fivetran_synced_at::date) from {{ this }} as this) --noqa
     {% endif %}
@@ -97,7 +101,10 @@ numerical_fields_transformed as (
     select
         g2n_report_item_id,
     {% for field in data_numerical_fields %}
-        {% set new_field = field.lower().replace(' ', '_').replace('-', '_').replace('/', '_').replace('(', '').replace(')', '') %}
+        {% set new_field = field.lower().replace(' ', '_').replace('-', '_').replace('/', '_').replace('(', '').replace(')', '').replace('&', '') %}
+        {% if field[0].isdigit() %}
+            {% set new_field = '_' + new_field %}
+        {% endif %}
         replace(
             case
                 /* Check if there are two or more periods in the value,
@@ -167,6 +174,7 @@ End of CTEs to clean and standardize string fields from json 'data' field
 all_transformed_fields as (
     select
         g2ni.g2n_report_item_id,
+        g2ni.contract_oid,
 
         -- string transformed fields
         {% for field in string_column_names %}
@@ -210,7 +218,25 @@ coalescing_transformed_fields as (
         net_addition,
         expense_reimbursement_not_taxable,
         wage_additions___country_specific,
-        bonus___country_specific
+        bonus___country_specific,
+        private_medical_insurance,
+        health_and_safety_training,
+        _13th_14th_month,
+        bonus___other,
+        sign_on_bonus,
+        bonus_payment,
+        taxable_allowance___other,
+        coalesce(allowance___other, other_allowances) as allowance___other, --South Africa only has other_allowances
+        other_taxes_er,
+        er___social_security,
+        health__wellness_allowance,
+        remote_work_allowance,
+        life_insurance_benefit,
+        expenses,
+        healthcare_benefit_in_kind,
+        life_insurance,
+        expenses_net
+
     from all_transformed_fields
 ),
 
@@ -220,6 +246,7 @@ final as (
         g2ni.g2n_report_item_id,
         g2ni.g2n_report_id,
         g2ni.contract_id,
+        g2n_report.payroll_event_external_id,
 
         -- Strings
         ctf.contract_oid,
@@ -230,8 +257,8 @@ final as (
         coalesce(ctf.gross_pay, 0) as gross_pay,
         coalesce(ctf.net_pay, 0) as net_pay,
         coalesce(ctf.employer_cost, 0) as employer_cost,
-        coalesce(ctf.employer_contribution, 0) as employer_contribution,
         coalesce(ctf.employer_cost, 0) - coalesce(ctf.net_pay, 0) as employer_other_liabilities,
+        coalesce(ctf.employer_contribution, 0) as employer_contribution,
         coalesce(ctf.funding_amount, 0) as funding_amount,
         coalesce(ctf.eor_ops_severance_payout, 0) as eor_ops_severance_payout,
         coalesce(ctf.total_severance_pay, 0) as total_severance_pay,
@@ -244,6 +271,23 @@ final as (
         coalesce(ctf.wage_additions___country_specific, 0) as wage_additions___country_specific,
         coalesce(ctf.eor_ops_employer_contributions, 0) as eor_ops_employer_contributions,
         coalesce(ctf.bonus___country_specific, 0) as bonus___country_specific,
+        coalesce(ctf.private_medical_insurance, 0) as private_medical_insurance,
+        coalesce(ctf.health_and_safety_training, 0) as health_and_safety_training,
+        coalesce(ctf._13th_14th_month, 0) as _13th_14th_month,
+        coalesce(ctf.bonus___other, 0) as bonus___other,
+        coalesce(ctf.sign_on_bonus, 0) as sign_on_bonus,
+        coalesce(ctf.bonus_payment, 0) as bonus_payment,
+        coalesce(ctf.taxable_allowance___other, 0) as taxable_allowance___other,
+        coalesce(ctf.allowance___other, 0) as allowance___other,
+        coalesce(ctf.other_taxes_er, 0) as other_taxes_er,
+        coalesce(ctf.er___social_security, 0) as er___social_security,
+        coalesce(ctf.health__wellness_allowance, 0) as health__wellness_allowance,
+        coalesce(ctf.remote_work_allowance, 0) as remote_work_allowance,
+        coalesce(ctf.life_insurance_benefit, 0) as life_insurance_benefit,
+        coalesce(ctf.expenses, 0) as expenses,
+        coalesce(ctf.healthcare_benefit_in_kind, 0) as healthcare_benefit_in_kind,
+        coalesce(ctf.life_insurance, 0) as life_insurance,
+        coalesce(ctf.expenses_net, 0) as expenses_net,
 
         -- Booleans
 
