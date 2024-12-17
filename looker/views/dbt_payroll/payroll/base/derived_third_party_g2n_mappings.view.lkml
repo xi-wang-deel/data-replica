@@ -7,7 +7,7 @@ view: derived_third_party_g2n_mappings {
               tp.third_party_country,
               g.third_party_g2n_mapping_group_id,
               g.icp_name,
-              coalesce(pc.experience_type,case when icp_name ilike '%DEEL%' then substr(g.icp_name,9,3) else null end) as experience_type,
+              case when icp_name ilike '%DEEL%' then substr(g.icp_name,9,3) else null end as experience_type,
               g.group_mapping_scope,
               g.state,
               g.group_created_at,
@@ -15,9 +15,7 @@ view: derived_third_party_g2n_mappings {
 
       from PAYROLL.DIM_THIRD_PARTIES tp
       left join PAYROLL.FACT_THIRD_PARTY_G2N_MAPPING_GROUPS g
-      on tp.third_party_id = g.third_party_id
-      left join PAYROLL.FACT_PAYROLL_CYCLES pc
-      on tp.legal_entity_id = pc.payroll_legal_entity_id ;;
+      on tp.third_party_id = g.third_party_id;;
     }
     dimension: third_party_id {
       type: string
