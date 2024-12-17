@@ -133,3 +133,16 @@ explore: slack_deel__ops_urgent_requests {
       fields: [fact_looker_model_explores.documentation_detail*]
       }
   }
+
+explore: slack_deel__centralized_payroll_reporting {
+  label: "Centralized Payroll Reporting"
+  view_label: "» Centralized Payroll Reporting"
+
+  join: fact_looker_model_explores {
+    view_label: "- Explore Documentation"
+    sql_where: ${fact_looker_model_explores.explore_name} in ('{{ _explore._name }}') ;;
+    relationship: one_to_one
+    fields: [fact_looker_model_explores.documentation_detail*]
+  }
+
+  }

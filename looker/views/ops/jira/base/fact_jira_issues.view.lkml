@@ -1533,7 +1533,7 @@ dimension_group: sla_starting_timer{
   }
 
   dimension: customfield_17014_sentry_issue_type {
-    label: "Issue Type"
+    label: "Sentry Issue Type"
     group_label: "Sentry"
     type: string
     sql: ${TABLE}.customfield_17014_sentry_issue_type;;
