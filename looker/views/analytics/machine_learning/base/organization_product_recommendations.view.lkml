@@ -74,8 +74,8 @@ view: organization_product_recommendations {
   dimension: recommendation_score {
     type: number
     sql: ${TABLE}.recommendation_score ;;
-    value_format_name: decimal_2
-    description: "Score between 0 and 1 representing recommendation strength."
+    value_format_name: percent_1
+    description: "Score between 0% and 100% representing recommendation strength."
   }
 
   dimension_group: saved {

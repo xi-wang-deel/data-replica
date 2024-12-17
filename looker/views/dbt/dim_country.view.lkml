@@ -8,6 +8,7 @@ view: dim_country {
     type: string
     sql: ${TABLE}."ALPHA_2" ;;
     description: "Two digit country code."
+    map_layer_name: countries
   }
 
   dimension: alpha_32 {

@@ -78,6 +78,13 @@ explore: organization_product_recommendations {
     relationship: many_to_one
     sql_on: ${organization_product_recommendations.product} = ${dim_product_features.feature_name} ;;
   }
+
+  join: organization_country {
+    from: dim_country
+    type: left_outer
+    sql_on: coalesce(${dim_organization.billing_country_code}, ${dim_organization.legal_entity_country_code}) = ${organization_country.alpha_2};;
+    relationship: many_to_one
+  }
 }
 
 explore: prospects_product_recommendations {
