@@ -20,7 +20,13 @@ products as (
 ),
 
 primary_products_mapping as (
-    select * from {{ ref('business_units_product_code_mapping') }}
+    select
+        *,
+        case
+            when domain_product_name = 'MOB-EOR' then 'eor'
+            else primary_product_code
+        end as adjusted_primary_product_code
+    from {{ ref('business_units_product_code_mapping') }}
 ),
 
 account_existing_products as (
@@ -32,7 +38,7 @@ account_existing_products as (
         inner join revenue_streams as rs
             on r.revenue_stream_id = rs.revenue_stream_id
         inner join primary_products_mapping as ppm
-            on r.primary_product_code = ppm.primary_product_code
+            on r.primary_product_code = ppm.adjusted_primary_product_code
         inner join products as p
             on ppm.domain_product_name = p.product_code
     where
