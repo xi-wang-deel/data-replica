@@ -433,8 +433,17 @@ explore: deel_hr {
     sql_on: ${dim_hris_profile_demographics.hris_profile_id} = ${dim_hris_profiles.hris_profile_id} ;;
   }
 
+}
 
+explore: fact_managed_hr_activations {
+  label: "Managed HR"
+  view_label: "» Managed HR Activations"
 
+  join: dim_organization {
+    view_label: "Organization"
+    relationship: many_to_one
+    sql_on: ${fact_managed_hr_activations.organization_id} = ${dim_organization.organization_id} ;;
+  }
 }
 
 
