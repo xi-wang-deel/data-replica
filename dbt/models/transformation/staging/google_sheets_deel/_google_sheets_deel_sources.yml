@@ -43,3 +43,4 @@ sources:
       - name: payspace_managed_payroll_input
       - name: payspace_professional_services_input
       - name: paid_channels_subregion_sqo_target
+      - name: centralized_payroll_reporting_ops_control
