@@ -251,6 +251,19 @@ view: new_business_attribution {
     description: "Timestamp when the opportunity becomes sales qualified"
   }
 
+  dimension_group: opportunity_won {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.opportunity_won_date ;;
+    description: "Timestamp when the opportunity is closed won"
+  }
+
 dimension: d_touched_date {
     type: date
     group_label: "Dynamic Dimension"
