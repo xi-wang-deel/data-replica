@@ -44,13 +44,13 @@ final as (
         pay-in outgoing transactions are refunds done in USD.
         we're using the counter party amount to get the LC refunded amount, so we're able to compute the net amount in LC
          */
-        iff(transactions.direction = 'OUTGOING', transactions.counter_party_amount, transactions.amount) * direction_multiplier as transaction_amount,
-        iff(
-            transactions.direction = 'OUTGOING',
-            transaction_amount * base_invoices.payment_amount_usd / base_invoices.payment_amount,
-            transactions.usd_amount)
-            as transaction_usd_amount,
         iff(transactions.direction = 'OUTGOING', transactions.counter_party_currency, transactions.currency) as transaction_currency,
+        iff(transactions.direction = 'OUTGOING', transactions.counter_party_amount, transactions.amount) * direction_multiplier as transaction_amount,
+        case
+            when transactions.direction = 'OUTGOING' and transaction_currency = 'USD' then transaction_amount
+            when transactions.direction = 'OUTGOING' then transaction_amount * base_invoices.payment_amount_usd / base_invoices.payment_amount
+            else transactions.usd_amount
+        end as transaction_usd_amount,
         base_invoices.payment_amount as invoice_payment_amount,
         base_invoices.payment_amount_usd as invoice_payment_amount_usd,
         transactions.provider,
