@@ -1,18 +1,18 @@
-{% snapshot deel_public__admin_profile_entities_snapshot %}
+{% snapshot deel_public__base_admin_profile_entities_snapshot %}
 
 {{
   config(
     tags = ['daily'],
     target_schema = 'deel_public',
-    unique_key = 'id',
+    unique_key = 'entity_role_profile_unique_key',
     strategy = 'check',
-    check_cols = 'all',
+    check_cols = ['fivetran_deleted']
   )
 }}
 
     select
-        {{ dbt_utils.star(source('deel_public', 'admin_profile_entities')) }}
+        *
     from
-        {{ source('deel_public', 'admin_profile_entities') }}
+        {{ ref('base_deel_public__admin_profile_entities') }}
 
 {% endsnapshot %}

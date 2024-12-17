@@ -23,3 +23,15 @@ Timestamp when the entity assignment was created
 {% docs stg_deel_public__admin_profile_entities__updated_at %}
 Timestamp when the entity assignment was updated
 {% enddocs %}
+
+{% docs stg_deel_public__admin_profile_entities__entity_role_profile_order_desc %}
+Descending order of records for each entity x assignment_id x admin_profile_id combination. Record 1 is the most recent one.
+{% enddocs %}
+
+{% docs stg_deel_public__admin_profile_entities__valid_from %}
+Timestamp when the record was active from.
+{% enddocs %}
+
+{% docs stg_deel_public__admin_profile_entities__valid_to %}
+Timestamp when the record was active until.
+{% enddocs %}

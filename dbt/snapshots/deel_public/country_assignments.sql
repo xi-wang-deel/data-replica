@@ -1,18 +1,18 @@
-{% snapshot deel_public__country_assignments_snapshot %}
+{% snapshot deel_public__base_country_assignments_snapshot %}
 
 {{
   config(
-    tags = ['daily'],
+    tags = ['bi_daily'],
     target_schema = 'deel_public',
-    unique_key = 'id',
+    unique_key = 'country_role_profile_unique_key',
     strategy = 'check',
-    check_cols = 'all',
+    check_cols = ['fivetran_deleted']
   )
 }}
 
     select
-        {{ dbt_utils.star(source('deel_public', 'country_assignments')) }}
+        *
     from
-        {{ source('deel_public', 'country_assignments') }}
+        {{ ref('base_deel_public__country_assignments') }}
 
 {% endsnapshot %}

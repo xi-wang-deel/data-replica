@@ -28,7 +28,7 @@ models:
 
       - name: assignment_name
         description: |
-          {{ doc("int_entity_assignments__assigned_role") }}
+          {{ doc("stg_deel_public__admin_team_assignment_definitions__assignment_name") }}
 
       - name: assignment_team
         description: |

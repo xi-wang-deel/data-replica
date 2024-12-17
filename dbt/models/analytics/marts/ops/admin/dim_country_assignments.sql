@@ -4,12 +4,14 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'ops',
-    tags = ['hourly']
+    tags = ['daily']
 ) }}
 
 with country_assignments as (
     select *
-    from {{ ref('int_country_assignments') }}
+    from {{ ref('int_country_assignments_activity') }}
+    where
+        is_current_state
 ),
 
 contracts as (
@@ -29,6 +31,8 @@ contracts as (
 
 final as (
     select
+
+
         -- IDs
         a.country_assignment_id,
         a.assignment_id,

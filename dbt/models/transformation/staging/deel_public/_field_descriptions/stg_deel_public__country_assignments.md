@@ -1,5 +1,17 @@
 # stg_deel_public__country_assignments
 
+{% docs stg_deel_public__country_assignments__country_role_profile_order_desc %}
+Descending order of records for each country x assignment_id x admin_profile_id combination. Record 1 is the most recent one.
+{% enddocs %}
+
+{% docs stg_deel_public__country_assignments__valid_from %}
+Timestamp when the record was active from.
+{% enddocs %}
+
+{% docs stg_deel_public__country_assignments__valid_to %}
+Timestamp when the record was active until.
+{% enddocs %}
+
 {% docs stg_deel_public__country_assignments__admin_profile_id %}
 Unique identifier of admin profile that is assigned to the country/role
 {% enddocs %}
@@ -23,3 +35,4 @@ Timestamp when the country assignment was created
 {% docs stg_deel_public__country_assignments__updated_at %}
 Timestamp when the country assignment was updated
 {% enddocs %}
+

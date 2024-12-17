@@ -2,36 +2,55 @@ version: 2
 
 models:
   - name: stg_deel_public__country_assignments
+    config:
+      group: ops
     description:  |
-        Data Owner: Hannah Webb [Central Ops]
-        
         Data from country level assignments in admin; one row per country per role per assignee.
         https://admin.deel.network/ticket-assignment-manager/countries
 
     columns:
-      - name: country_assignment_id
-        description: |
-          {{ doc("stg_deel_public__country_assignments__country_assignment_id") }}
+      - name: pk
+        description: 'Table Custom Primary key'
         data_tests:
           - not_null
           - unique
 
+      - name: country_role_profile_unique_key
+        description: |
+          {{ doc("base_deel_public__country_assignments__country_role_profile_unique_key") }}
+
+      - name: country_assignment_id
+        description: |
+          {{ doc("base_deel_public__country_assignments__id") }}
+
       - name: admin_profile_id
         description: |
-          {{ doc("stg_deel_public__country_assignments__admin_profile_id") }}
+          {{ doc("base_deel_public__country_assignments__admin_profile_id") }}
 
       - name: assignment_id
         description: |
-          {{ doc("stg_deel_public__country_assignments__assignment_id") }}
+          {{ doc("base_deel_public__country_assignments__assignment_id") }}
 
       - name: country_code
         description: |
-          {{ doc("stg_deel_public__country_assignments__country_code") }}
+          {{ doc("base_deel_public__country_assignments__country") }}
 
       - name: created_at
         description: |
-          {{ doc("stg_deel_public__country_assignments__created_at") }}
+          {{ doc("base_deel_public__country_assignments__created_at") }}
 
       - name: updated_at
         description: |
-          {{ doc("stg_deel_public__country_assignments__updated_at") }}
+          {{ doc("base_deel_public__country_assignments__updated_at") }}
+
+      - name: country_role_profile_order_desc
+        description: |
+          {{ doc("stg_deel_public__country_assignments__country_role_profile_order_desc") }}
+
+      - name: valid_from
+        description: |
+          {{ doc("stg_deel_public__country_assignments__valid_from") }}
+
+      - name: valid_to
+        description: |
+          {{ doc("stg_deel_public__country_assignments__valid_to") }}

@@ -39,9 +39,12 @@ country_assignments as (
         ca.assigned_role,
         ca.country_code,
         ap.user_id
-    from {{ ref('int_country_assignments') }} as ca
+    from {{ ref('int_country_assignments_activity') }} as ca
         left join {{ ref('stg_deel_public__admin_profile') }} as ap -- to get user IDs
             on ca.admin_profile_id = ap.admin_profile_id
+    where
+        is_most_recent_non_deleted = true
+    qualify row_number() over (partition by country_assignment_id order by calendar_activity_date desc) = 1
 ),
 
 /* getting the full list of PRMs */

@@ -4,17 +4,14 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'ops',
-    tags = ['hourly']
+    tags = ['daily']
 ) }}
 
 with entity_assignments as (
     select *
-    from {{ ref('int_entity_assignments') }}
-),
-
-admin_profiles as (
-    select *
-    from {{ ref('stg_deel_public__admin_profile') }}
+    from {{ ref('int_entity_assignments_activity') }}
+    where
+        is_current_state = true
 ),
 
 contracts as (
@@ -35,9 +32,9 @@ final as (
         e.legal_entity_id,
         e.admin_profile_id,
         e.assignment_id,
-        p.user_id as assigned_user_id,
-        p.admin_profile_email as assigned_email,
-        p.admin_profile_full_name as assigned_full_name,
+        e.assigned_user_id,
+        e.assigned_email,
+        e.assigned_full_name,
 
         -- Strings
         e.entity_assignment_type,
@@ -52,7 +49,7 @@ final as (
         coalesce(c.active_or_onboarding_contracts, 0) as active_or_onboarding_contracts,
 
         -- Booleans
-        p.is_admin_profile_active as is_assigned_profile_active,
+        e.is_assigned_profile_active,
         -- Dates
         -- Timestamps
         e.entity_assignment_created_at,
@@ -61,9 +58,6 @@ final as (
 
     from
         entity_assignments as e
-
-        left join admin_profiles as p
-            on e.admin_profile_id = p.admin_profile_id
 
         left join contracts as c
             on e.legal_entity_id = c.payroll_legal_entity_id

@@ -229,11 +229,14 @@ entity_assignments as (
         ea.legal_entity_id,
         ea.assigned_role,
         listagg(distinct u.email, ' | ') within group (order by u.email) over (partition by ea.legal_entity_id, ea.assigned_role) as list_emails
-    from {{ ref('int_entity_assignments') }} as ea
+    from {{ ref('int_entity_assignments_activity') }} as ea
         left join {{ ref('stg_deel_public__admin_profile') }} as ap -- to get user IDs
             on ea.admin_profile_id = ap.admin_profile_id
         left join {{ ref('stg_deel_public__users') }} as u
             on ap.user_id = u.user_id
+    where
+        ea.is_most_recent_non_deleted = true
+    qualify row_number() over (partition by ea.legal_entity_id order by ea.calendar_activity_date desc) = 1
 ),
 
 /* getting the CFM assigned to each country. The CFM for an specific entity will be the CFM of the entity's country  */
@@ -241,12 +244,14 @@ country_cfms as (
     select
         ca.country_code,
         listagg(distinct u.email, ' | ') within group (order by u.email) as country_cfm
-    from {{ ref('int_country_assignments') }} as ca
+    from {{ ref('int_country_assignments_activity') }} as ca
         left join {{ ref('stg_deel_public__admin_profile') }} as ap -- to get user IDs
             on ca.admin_profile_id = ap.admin_profile_id
         left join {{ ref('stg_deel_public__users') }} as u
             on ap.user_id = u.user_id
-    where ca.assigned_role in ('CFM', 'CFM Backup', 'CFM Regional Controller', 'CFM Team Lead')
+    where
+        ca.assigned_role in ('CFM', 'CFM Backup', 'CFM Regional Controller', 'CFM Team Lead')
+        and ca.calendar_activity_date = current_date()
     group by 1
 ),
 

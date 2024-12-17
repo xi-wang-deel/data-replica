@@ -2,19 +2,22 @@ version: 2
 
 models:
   - name: stg_deel_public__admin_profile_entities
+    config:
+      group: ops
     description:  |
-        Data Owner: Hannah Webb [Central Ops]
-        
         Data from entity level assignments in admin; these can be EOR or GP.
         https://admin.deel.network/ticket-assignment-manager/eor-entities
 
     columns:
-      - name: entity_assignment_id
-        description: |
-          {{ doc("stg_deel_public__admin_profile_entities__entity_assignment_id") }}
+      - name: pk
+        description: 'Table Custom Primary key'
         data_tests:
           - not_null
           - unique
+
+      - name: entity_assignment_id
+        description: |
+          {{ doc("stg_deel_public__admin_profile_entities__entity_assignment_id") }}
 
       - name: admin_profile_id
         description: |
@@ -39,3 +42,15 @@ models:
       - name: updated_at
         description: |
           {{ doc("stg_deel_public__admin_profile_entities__updated_at") }}
+
+      - name: entity_role_profile_order_desc
+        description: |
+          {{ doc("stg_deel_public__admin_profile_entities__entity_role_profile_order_desc") }}
+
+      - name: valid_from
+        description: |
+          {{ doc("stg_deel_public__admin_profile_entities__valid_from") }}
+
+      - name: valid_to
+        description: |
+          {{ doc("stg_deel_public__admin_profile_entities__valid_to") }}

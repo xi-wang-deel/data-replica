@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: base_deel_public__country_assignments
+    config:
+      group: ops
+    description:  |
+        Data from country level assignments in admin; one row per country per role per assignee.
+        https://admin.deel.network/ticket-assignment-manager/countries
+
+    columns:
+
+      - name: country_role_profile_unique_key
+        description: |
+          {{ doc("base_deel_public__country_assignments__country_role_profile_unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: country_assignment_id
+        description: |
+          {{ doc("base_deel_public__country_assignments__id") }}
+
+      - name: admin_profile_id
+        description: |
+          {{ doc("base_deel_public__country_assignments__admin_profile_id") }}
+
+      - name: assignment_id
+        description: |
+          {{ doc("base_deel_public__country_assignments__assignment_id") }}
+
+      - name: country_code
+        description: |
+          {{ doc("base_deel_public__country_assignments__country") }}
+
+      - name: created_at
+        description: |
+          {{ doc("base_deel_public__country_assignments__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("base_deel_public__country_assignments__updated_at") }}

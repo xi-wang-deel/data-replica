@@ -1,17 +1,5 @@
 # dim_country_assignments
 
-{% docs dim_country_assignments__assigned_user_id %}
-Unique identifier of the Deel user linked to the assigned profile.
-{% enddocs %}
-
-{% docs dim_country_assignments__assigned_email %}
-Work email address of the assigned profile.
-{% enddocs %}
-
-{% docs dim_country_assignments__assigned_full_name %}
-Full name of the assigned profile.
-{% enddocs %}
-
 {% docs dim_country_assignments__eor_active_contracts %}
 Number of active EOR contracts in this country.
 Uses contract_type_main = 'eor' and "employment country" from int_contracts.
