@@ -2,7 +2,7 @@
 
 {{ config(
     materialized = 'table',
-    schema = 'zendesk',
+    schema = 'ops',
     tags = ['zendesk_support']
 ) }}
 
