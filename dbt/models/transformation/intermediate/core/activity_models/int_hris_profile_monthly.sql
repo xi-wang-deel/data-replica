@@ -70,6 +70,11 @@ hris_profiles_w_activity_information as (
             c.month between date_trunc('month', e.enabled_at)
             and coalesce(date_trunc('month', e.disabled_at), current_date), true, false
         ) as is_hris_profile_eor_equity_enabled_on_date,
+
+        iff(
+            c.month between date_trunc('month', egp.created_at)
+            and coalesce(date_trunc('month', egp.archived_at), current_date), true, false
+        ) as has_approved_master_equity_grant_on_date,
         hp.eor_equity_enabled_as_type,
         iff(coalesce(c.total_active_contracts, 0) >= 1, true, false) as has_active_contract_on_date,
         iff(coalesce(c.total_active_eor_contracts, 0) >= 1, true, false) as has_active_eor_contract_on_date,
@@ -86,6 +91,10 @@ hris_profiles_w_activity_information as (
             on hp.hris_profile_id = c.hris_profile_id
         left join {{ ref('stg_deel_public__equity_enabled_profiles') }} as e
             on hp.hris_profile_id = e.hris_profile_id
+        left join {{ ref('stg_deel_public__equity_grant_profiles') }} as egp
+            on hp.hris_profile_id = egp.hris_profile_id
+        left join {{ ref('stg_deel_public__equity_grants') }} as eg
+            on eg.equity_grant_profile_id = egp.equity_grant_profile_id
 ),
 
 final as (
@@ -113,6 +122,7 @@ final as (
         -- Booleans
         max(coalesce(hpai.is_hris_profile_equity_eligible_on_date, 0)) as is_hris_profile_equity_eligible_on_date,
         max(coalesce(hpai.is_hris_profile_eor_equity_enabled_on_date, 0)) as is_hris_profile_eor_equity_enabled_on_date,
+        max(coalesce(hpai.has_approved_master_equity_grant_on_date, 0)) as has_approved_master_equity_grant_on_date,
         max(coalesce(hpai.has_active_contract_on_date, 0)) as has_active_contract_on_date,
         max(coalesce(hpai.has_active_eor_contract_on_date, 0)) as has_active_eor_contract_on_date,
         max(coalesce(hpai.has_multiple_active_eor_contracts_on_date, 0)) as has_multiple_active_eor_contracts_on_date,

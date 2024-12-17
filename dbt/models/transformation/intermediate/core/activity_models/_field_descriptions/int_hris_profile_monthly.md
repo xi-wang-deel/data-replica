@@ -76,3 +76,7 @@ Profiles are not eligible if any of the below is met:
 Latest deactivation date contract that the hris profile has. Null if there is still active contracts for that profile.
 {% enddocs %}
 
+{% docs int_hris_profile_monthly__has_approved_master_equity_grant_on_date %}
+True if the worker has master equity grants manually approved by deel team on a given date. This is different than having a standard added equity grant as those
+do not need Deel approval to be added.
+{% enddocs %}

@@ -32,6 +32,7 @@ with final as (
         -- Booleans
         is_hris_profile_equity_eligible_on_date,
         is_hris_profile_eor_equity_enabled_on_date,
+        has_approved_master_equity_grant_on_date,
         has_active_contract_on_date,
         has_active_eor_contract_on_date,
         has_multiple_active_eor_contracts_on_date,
