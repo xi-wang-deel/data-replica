@@ -62,6 +62,14 @@ models:
         description: |
           {{ doc('count_demographic_fields_filled_to_date') }}
 
+      - name: count_time_off_policies_created_to_date
+        description: |
+          {{ doc('count_time_off_policies_created_to_date') }}
+
+      - name: count_time_off_policies_assigned_to_date
+        description: |
+          {{ doc('count_time_off_policies_assigned_to_date') }}
+          
       - name: count_workers_eligible_for_demographic_fields
         description: |
           {{ doc('count_workers_eligible_for_demographic_fields') }}

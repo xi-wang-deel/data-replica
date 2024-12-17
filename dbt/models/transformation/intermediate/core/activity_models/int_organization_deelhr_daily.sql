@@ -585,6 +585,56 @@ time_off_activity_final as (
         has_time_off_sync_last_90d
 ),
 
+manually_created_policies as (
+    select
+        p.created_at::date as policy_created_date,
+        p.organization_id,
+        count(p.policy_id) as policies_created_on_date
+    from
+        {{ ref('stg_deel_time_off__policies') }} as p
+    where lower(p.policy_origin_type) = 'client' --manually created policies
+    group by policy_created_date, p.organization_id
+
+),
+
+time_off_policy_adopters as (
+    select
+        p.organization_id,
+        pa.policy_id,
+        min(pa.created_at::date) as policy_first_assigned_date
+    from {{ ref('int_deel_time_off_policy_adopters') }} as pa
+        left join {{ ref('stg_deel_time_off__policies') }} as p
+            on pa.policy_id = p.policy_id
+    where lower(p.policy_origin_type) = 'client' --manually created policies
+    group by p.organization_id, pa.policy_id
+),
+
+time_off_policy_adopters_final as (
+    select
+        policy_first_assigned_date,
+        organization_id,
+        count(policy_id) as policies_assigned_on_date
+    from time_off_policy_adopters
+    group by policy_first_assigned_date, organization_id
+),
+
+time_off_policies_final as (
+    select
+        cross_join.date,
+        cross_join.organization_id,
+        coalesce(mcp.policies_created_on_date, 0) as policies_created_on_date,
+        coalesce(pa.policies_assigned_on_date, 0) as policies_assigned_on_date
+    from cross_join
+        left join manually_created_policies as mcp
+            on
+                cross_join.organization_id = mcp.organization_id
+                and cross_join.date = mcp.policy_created_date
+        left join time_off_policy_adopters_final as pa
+            on
+                cross_join.organization_id = pa.organization_id
+                and cross_join.date = pa.policy_first_assigned_date
+),
+
 aggregated_results as (
     select
         {{ dbt_utils.generate_surrogate_key(['cross_join.date',
@@ -761,6 +811,18 @@ aggregated_results as (
         time_off_activity_final.count_recipients_last_3_months_gp,
         time_off_activity_final.has_time_off_sync_last_90d,
 
+        --time off policies
+        sum(time_off_policies_final.policies_created_on_date) over (
+            partition by cross_join.organization_id
+            order by cross_join.date
+            rows between unbounded preceding and current row
+        ) as count_time_off_policies_created_to_date,
+        sum(time_off_policies_final.policies_assigned_on_date) over (
+            partition by cross_join.organization_id
+            order by cross_join.date
+            rows between unbounded preceding and current row
+        ) as count_time_off_policies_assigned_to_date,
+
         --demographic fields 
         demo.count_demographic_fields_enabled_to_date,
         demo.count_demographic_fields_disabled_to_date,
@@ -770,7 +832,7 @@ aggregated_results as (
         demo.count_gender_fields_filled_to_date,
         demo.count_workers_eligible_for_gender_field,
         demo.count_ethnicity_fields_filled_to_date,
-        demo.count_workers_eligible_for_ethnicity_field,
+        demo.count_workers_eligible_for_ethnicity_field
 
     from cross_join
         left join custom_fields_agg
@@ -885,6 +947,10 @@ aggregated_results as (
             on
                 cross_join.organization_id = time_off_activity_final.organization_id
                 and cross_join.date = time_off_activity_final.reporting_date
+        left join time_off_policies_final
+            on
+                cross_join.organization_id = time_off_policies_final.organization_id
+                and cross_join.date = time_off_policies_final.date
 ),
 
 -- window functions cannot be used as inputs or parameters to other window functions, so we need to create another CTE to use the sum_features_used_5d column
@@ -965,6 +1031,9 @@ final as (
         count_workers_eligible_for_gender_field,
         count_ethnicity_fields_filled_to_date,
         count_workers_eligible_for_ethnicity_field,
+
+        count_time_off_policies_created_to_date,
+        count_time_off_policies_assigned_to_date,
 
         -- habit moments
         conditional_true_event(

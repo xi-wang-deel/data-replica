@@ -247,6 +247,14 @@ The count of demographic fields filled on the date
 The count of demographic fields filled till the date
 {% enddocs %}
 
+{% docs count_time_off_policies_created_to_date %}
+cumulative count of policies created
+{% enddocs %}
+
+{% docs count_time_off_policies_assigned_to_date %}
+cumulative count of policies assigned
+{% enddocs %}
+
 {% docs count_workers_eligible_for_demographic_fields %}
 Count of workers that were eligible to fill the fields on said date for that org. Workers counted once per demographic field
 {% enddocs %}

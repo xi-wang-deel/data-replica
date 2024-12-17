@@ -44,18 +44,7 @@ termination_data as (
     qualify n = 1
 ),
 
-eor_only_policies as ( --need to identify eor policies to exclude
-    select policy_id
-    from
-        {{ ref('time_off_policies') }}
-    where lower(worker_type) = 'eor'
-    group by
-        policy_id
-    having
-        count(distinct worker_type) = 1
-),
-
-base_time_off_policies as ( --excluding eor only policies
+base_time_off_policies as (
     select
         organization_id,
         policy_id,
@@ -63,10 +52,7 @@ base_time_off_policies as ( --excluding eor only policies
         policy_first_assigned_at,
         policy_created_at
     from {{ ref('time_off_policies') }}
-    where policy_id not in (
-        select policy_id
-        from eor_only_policies
-    )
+    where lower(policy_origin_type) = 'client' --manually created policies
 ),
 
 time_off_data as (

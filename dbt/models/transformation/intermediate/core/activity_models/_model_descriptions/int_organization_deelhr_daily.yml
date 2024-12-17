@@ -289,3 +289,12 @@ models:
       - name: are_lightweight_profiles_onboarded_on_date
         description: |
           {{ doc('are_lightweight_profiles_onboarded_on_date') }}
+          
+      - name: count_time_off_policies_created_to_date
+        description: |
+          {{ doc('count_time_off_policies_created_to_date') }}
+
+      - name: count_time_off_policies_assigned_to_date
+        description: |
+          {{ doc('count_time_off_policies_assigned_to_date') }}
+
