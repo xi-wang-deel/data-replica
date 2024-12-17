@@ -304,10 +304,13 @@ view: dim_profile {
     description: "When true - we will automatically send money to this user when he is getting paid by a client, so he does not need to explicitly withdraw his funds"
   }
 
-  dimension: is_earned_wage_access_user {
-    type: yesno
-    sql: ${TABLE}.is_earned_wage_access_user ;;
-    description: "True if the user has been approved for Earned Wage Access use"
+  dimension: earned_wage_access_status {
+    type: string
+    sql: ${TABLE}.earned_wage_access_status ;;
+    description: "The status of the worker
+    ACCESS_GRANTED : an org/entity admin has granted access to the worker, but the worker hasn't activated their access
+    ACTIVE: the worker has activated EWA, after previously granted access by the org admin
+    INACTIVE: the worker has disabled EWA"
   }
 
   dimension: has_accepted_get_hired_program {
