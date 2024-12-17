@@ -132,6 +132,23 @@ view:  +cs_onboarding {
     sql: 1=1 ;;
   }
 
+  measure: count_in_progress_success_plan {
+    group_label: "SP Measures"
+    type: count_distinct
+    sql: ${TABLE}.success_plan_id ;;
+    description: "Count distinct in progress success plans"
+    filters: [success_plan_status: "In Progress"]
+    drill_fields: [success_plan_detail*]
+  }
+
+  measure: count_inprogress_success_plan_closing_in_2months {
+    group_label: "SP Measures"
+    type: count_distinct
+    sql: case when ${success_plan_status} = 'In Progress' and ${current_expected_go_live_date} between date_trunc(month, current_date()) and (date_trunc(month, current_date()) +  INTERVAL '2 MONTH') then ${success_plan_id} end ;;
+    description: "Count distinct in progress success plans with expected go-live in 2 months"
+    drill_fields: [success_plan_detail*]
+  }
+
 # ---------------- Drill Sets ----------------
   set: organization_detail {
     fields: [
