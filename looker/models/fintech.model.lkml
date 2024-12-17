@@ -386,5 +386,11 @@ explore: overdue_invoices {
     relationship: many_to_one
     sql_on: ${dim_organization.csm_id} = ${customer_success_manager.user_id} ;;
   }
+  join: recipient_legal_entity {
+    from: dim_legal_entity
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${overdue_invoices.recipient_legal_entity_id} = ${recipient_legal_entity.legal_entity_id} ;;
+  }
 
 }
