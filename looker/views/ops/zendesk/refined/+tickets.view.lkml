@@ -128,11 +128,9 @@ view: +tickets {
       subject,
       assignee.name,
       groups.name,
-      minutes_seconds_to_first_assigment,
-      minutes_seconds_between_first_assigment_and_first_response,
-      first_reply_time_calendar_minutes,
-      requester_wait_time_calendar_hours,
-      p90_calendar_hours_requester_wait_time
+      speed_of_answer_business_hours,
+      first_assigned_at_time,
+      first_agent_public_comment_created_at_time,
 
     ]
   }
@@ -1053,50 +1051,25 @@ view: +tickets {
     description: "Average next reply time across the ticket, in calendar minutes. NRT is defined as time between oldest unanswered customer comment and the next public comment from an agent."
   }
 
-  # dimension: minutes_to_first_response {
-  #   type: number
-  #   #value_format: "0.00"
-  #   sql: 1.00 * TIMESTAMPDIFF(minute, ${created_raw},  ${tickets_history_fact.first_response_raw}) ;;
-  #   group_label: "DEPRECATED SLAS"
-  #   description: "Minutes between ticket creation & First Response"
-  # }
+  #### Speed of Answer ####
 
-  # dimension: seconds_to_first_response {
-  #   type: number
-  #   #value_format: "0.00"
-  #   sql: 1.00 * TIMESTAMPDIFF(seconds, ${created_raw},  ${tickets_history_fact.first_response_raw}) ;;
-  #   group_label: "DEPRECATED SLAS"
-  #   description: "Seconds between ticket creation & First Response"
-  # }
+  dimension: speed_of_answer_business_minutes {
+    label: "Speed of Answer Business Minutes"
+    group_label: "SLAs - Speed of Answer"
+    group_item_label: "Business Minutes"
+    type: number
+    sql: ${speed_of_answer_business_seconds}/60.0 ;;
+    description: "Minutes from first assignment to first agent response, excluding weekends."
+  }
 
-  # dimension: minutes_seconds_to_first_response {
-  #   type: number
-  #   value_format: "[hh]:mm:ss"
-  #   sql: case when (1.00 * TIMESTAMPDIFF(seconds, ${created_raw},  ${tickets_history_fact.first_response_raw})/ 86400.0 >= 0)
-  #         then (1.00 * TIMESTAMPDIFF(seconds, ${created_raw},  ${tickets_history_fact.first_response_raw})/ 86400.0)
-  #         else 0
-  #         end;;
-  #   group_label: "DEPRECATED SLAS"
-  #   description: "Time between ticket creation & FRT"
-  # }
-
-  # dimension: minutes_to_fintech_first_response {
-  #   label: "Fintech FRT after CX escalation"
-  #   type: number
-  #   value_format: "[hh]:mm:ss"
-  #   sql: (1.00 * TIMESTAMPDIFF(seconds,${escalated_to_fintech_at_raw}, ${fintech_frt_at_raw})/ 86400.0);;
-  #   group_label: "Processing Times"
-  #   description: "Time between ticket esccalated to Fintech & FRT by a Fintech agent"
-  # }
-#
-
-  # dimension: hours_to_first_response {
-  #   label: "FRT Hs"
-  #   group_label: "DEPRECATED SLAS"
-  #   type: number
-  #   sql: 1.00 * TIMESTAMPDIFF(hour, ${created_raw},  ${tickets_history_fact.first_response_raw}) ;;
-  #   description: "Hs between ticket creation & FRT"
-  # }
+  dimension: speed_of_answer_business_hours {
+    label: "Speed of Answer Business Hours"
+    group_label: "SLAs - Speed of Answer"
+    group_item_label: "Business Hours"
+    type: number
+    sql: ${speed_of_answer_business_seconds}/3600.0 ;;
+    description: "Hours from first assignment to first agent response, excluding weekends."
+  }
 
   dimension: minutes_to_first_assigment {
     label: "First Assignment Calendar Minutes"
@@ -1162,72 +1135,6 @@ view: +tickets {
           end;;
     description: "Time between ticket 1st Assignement & FRT"
   }
-
-  # dimension: hours_minutes_seconds_to_solve {
-  #   label: "TRT [hh]:mm:ss"
-  #   group_label: "DEPRECATED SLAS"
-  #   type: number
-  #   value_format: "[hh]:mm:ss"
-  #   sql: 1.00 * TIMESTAMPDIFF(seconds, ${trt_start_timestamp}, ${tickets_history_fact.solved_raw})/ 86400.0 ;;
-  #   description: "Total Resolution Time: between ticket Creation & Solved"
-  # }
-
-  # dimension: hours_to_solve {
-  #   label: "TRT Hs"
-  #   group_label: "DEPRECATED SLAS"
-  #   type: number
-  #   sql: 1.00 * DATEDIFF(hour, ${trt_start_timestamp},  ${tickets_history_fact.solved_raw}) ;;
-  #   description: "Hs between ticket TRT Start Timestamp & Solved"
-  # }
-
-  # dimension: minutes_to_solve {
-  #   label: "TRT Minutes"
-  #   group_label: "DEPRECATED SLAS"
-  #   type: number
-  #   sql: 1.00 * DATEDIFF(minute, ${trt_start_timestamp},${tickets_history_fact.solved_raw}) ;;
-  #   description: "Minutes between ticket TRT Start Timestamp & Solved"
-  # }
-
-  # dimension: minutes_to_close {
-  #   label: "Time to Close Minutes"
-  #   group_label: "DEPRECATED SLAS"
-  #   type: number
-  #   sql: 1.00 * DATEDIFF(minute, ${created_raw},  ${tickets_history_fact.closed_raw}) ;;
-  #   description: "Minutes between ticket Creation & Closed Status"
-  # }
-
-  # dimension: hours_to_solve_excluding_onhold {
-  #   label: "Time to Solve Hs Excluding On Hold"
-  #   group_label: "DEPRECATED SLAS"
-  #   type: number
-  #   sql: case when(1.00 * DATEDIFF(hour, ${created_raw}, ${tickets_history_fact.solved_raw}) - coalesce(${tickets_status_duration.hold_status_duration_hours},0) >=0)
-  #         then (1.00 * DATEDIFF(hour, ${created_raw}, ${tickets_history_fact.solved_raw}) - coalesce(${tickets_status_duration.hold_status_duration_hours},0))
-  #         else 0
-  #         end;;
-  #   description: "Hs between ticket Creation & Solved excluding onhold status"
-  # }
-
-  # dimension: hours_to_solve_excluding_onhold_and_pending {
-  #   label: "DPT Hs to solve excluding onhold and pending"
-  #   group_label: "DEPRECATED SLAS"
-  #   type: number
-  #   sql: case when( 1.00 * DATEDIFF(hour, ${created_raw}, ${tickets_history_fact.solved_raw}) - coalesce(${tickets_status_duration.hold_status_duration_hours},0) - coalesce(${tickets_status_duration.pending_status_duration_hours},0)>=0)
-  #         then ( 1.00 * DATEDIFF(hour, ${created_raw},  ${tickets_history_fact.solved_raw}) - coalesce(${tickets_status_duration.hold_status_duration_hours},0) - coalesce(${tickets_status_duration.pending_status_duration_hours},0))
-  #         else 0
-  #         end;;
-  #   description: "Hs between ticket Creation & Solved excluding onhold & pending status"
-  # }
-
-  # dimension: hours_to_solve_excluding_pending_and_partial_inbetween_solved {
-  #   label: "TPT Hs to solve excluding pending & Partial Inbetween Solved"
-  #   group_label: "DEPRECATED SLAS"
-  #   type: number
-  #   sql: case when(1.00 * DATEDIFF(hour,${created_raw},coalesce(${tickets_history_fact.solved_raw}, ${tickets_history_fact.closed_raw})) - coalesce(${tickets_status_duration.pending_status_duration_hours},0) - coalesce(${tickets_status_duration.partial_inbetween_solved_status_duration_hours},0)>=0)
-  #         then (1.00 * DATEDIFF(hour, ${created_raw},coalesce(${tickets_history_fact.solved_raw}, ${tickets_history_fact.closed_raw})) - coalesce(${tickets_status_duration.pending_status_duration_hours},0) - coalesce(${tickets_status_duration.partial_inbetween_solved_status_duration_hours},0))
-  #         else 0
-  #         end;;
-  #   description: "Total Processing Time: Hs between ticket Creation & Solved excluding pending status & temporary inbetween Solved status until the ticket was finally Solved"
-  # }
 
   dimension: is_tpt_less_24 {
     label: "Is TPT less than 24hs?"
@@ -3558,6 +3465,50 @@ view: +tickets {
     description: "Median time from assigned to first response"
   }
 
+  measure: avg_business_minutes_speed_of_answer {
+    label: "Speed of Answer Avg Business Minutes"
+    group_label: "SLAs - Speed of Answer"
+    group_item_label: "Avg Business Minutes"
+    type: average
+    sql: ${speed_of_answer_business_minutes} ;;
+    value_format_name: decimal_2
+    drill_fields: [response_detail*]
+    description: "Average business minutes from assigned to first response"
+  }
+
+  measure: avg_business_hours_speed_of_answer {
+    label: "Speed of Answer Avg Business Hours"
+    group_label: "SLAs - Speed of Answer"
+    group_item_label: "Avg Business Hours"
+    type: average
+    sql: ${speed_of_answer_business_hours} ;;
+    value_format_name: decimal_2
+    drill_fields: [response_detail*]
+    description: "Average business hours from assigned to first response"
+  }
+
+  measure: median_business_minutes_speed_of_answer {
+    label: "Speed of Answer Median Business Minutes"
+    group_label: "SLAs - Speed of Answer"
+    group_item_label: "Median Business Minutes"
+    type: median
+    sql: ${speed_of_answer_business_minutes} ;;
+    value_format_name: decimal_2
+    drill_fields: [response_detail*]
+    description: "Median business minutes from assigned to first response"
+  }
+
+  measure: median_business_hours_speed_of_answer {
+    label: "Speed of Answer Median Business Hours"
+    group_label: "SLAs - Speed of Answer"
+    group_item_label: "Median Business Hours"
+    type: median
+    sql: ${speed_of_answer_business_hours} ;;
+    value_format_name: decimal_2
+    drill_fields: [response_detail*]
+    description: "Median business hours from assigned to first response"
+  }
+
   # measure: avg_hours_to_first_response {
   #   label: "FRT Avg Hs"
   #   group_label: "DEPRECATED SLAS"
@@ -3785,15 +3736,68 @@ view: +tickets {
   ################ CUSTOM SLAS #################################
 
   dimension: is_chats_breach_higher_1m {
-    label: "Speed of Answer (1m) is Breached?"
+    label: "Speed of Answer (1m Calendar) is Breached?"
     group_label: "SLAs - Speed of Answer"
     type: yesno
     hidden: yes
     sql: case when(case when ${is_unreplied_ticket} = false then ((${seconds_between_first_assigment_and_first_response})/60) end)>1 then true else false end;;
   }
 
+  dimension: is_speed_of_answer_higher_24_business_hs {
+    label: "Speed of Answer (24hs Business) is Breached?"
+    group_label: "SLAs - Speed of Answer"
+    type: yesno
+    hidden: yes
+    sql: ${speed_of_answer_business_hours} > 24 and ${is_unreplied_ticket} = false;;
+  }
+
+  measure: count_speed_of_answer_breach_higher_24_business_hs {
+    label: "Speed Of Answer (24hs Business) Breach Count"
+    group_label: "SLAs - Speed of Answer"
+    group_item_label: "(24hs Business) Breach Count"
+    type: count_distinct
+    value_format: "0"
+    filters: [is_speed_of_answer_higher_24_business_hs: "Yes"]
+    sql: ${id};;
+    drill_fields: [response_detail2*]
+    description: "Total tickets where speed of answer was higher than 24 business hours"
+  }
+  measure: count_speed_of_answer_adherence_higher_24_business_hs {
+    label: "Speed Of Answer (24hs Business) Adherence Count"
+    group_label: "SLAs - Speed of Answer"
+    group_item_label: "(24hs Business) Adherence Count"
+    type: count_distinct
+    value_format: "0"
+    filters: [is_speed_of_answer_higher_24_business_hs: "No"]
+    sql: ${id};;
+    drill_fields: [response_detail2*]
+    description: "Total emails where speed of answer was lower than 24 hours"
+  }
+
+  measure: pct_speed_of_answer_breach_higher_24_business_hs {
+    label: "Speed Of Answer (24hs Business) Breach %"
+    group_label: "SLAs - Speed of Answer"
+    group_item_label: "(24hs Business) Breach %"
+    type: number
+    value_format: "0.00\%"
+    sql: coalesce(${count_speed_of_answer_breach_higher_24_business_hs}/nullif(${count_distinct_tickets},0),0) * 100;;
+    drill_fields: [response_detail2*]
+    description: "Percentage of tickets where speed of answer was higher than 24 hours"
+  }
+
+  measure: pct_speed_of_answer_adherence_higher_24_business_hs {
+    label: "Speed Of Answer (24hs Business) Adherence %"
+    group_label: "SLAs - Speed of Answer"
+    group_item_label: "(24hs Business) Adherence %"
+    type: number
+    value_format: "0.00\%"
+    sql: coalesce(${count_speed_of_answer_adherence_higher_24_business_hs}/nullif(${count_distinct_tickets},0),0) * 100;;
+    drill_fields: [response_detail2*]
+    description: "Percentage of tickets where speed of answer was lower than 24 hours"
+  }
+
   measure: count_chats_breach_higher_1m {
-    label: "Speed Of Answer (1m) Breach Count"
+    label: "Speed Of Answer (1m Calendar) Breach Count"
     group_item_label: "(1m) Breach Count"
     group_label: "SLAs - Speed of Answer"
     type: count_distinct
@@ -3805,7 +3809,7 @@ view: +tickets {
   }
 
   measure: count_chats_adherence_higher_1m {
-    label: "Speed Of Answer (1m) Adherence Count"
+    label: "Speed Of Answer (1m Calendar) Adherence Count"
     group_label: "SLAs - Speed of Answer"
     group_item_label: "(1m) Adherence Count"
     type: count_distinct
@@ -3817,7 +3821,7 @@ view: +tickets {
   }
 
   measure: pct_breach_higher_1m {
-    label: "Speed Of Answer (1m) Breach %"
+    label: "Speed Of Answer (1m Calendar) Breach %"
     group_label: "SLAs - Speed of Answer"
     group_item_label: "(1m) Breach %"
     type: number
@@ -3829,7 +3833,7 @@ view: +tickets {
   }
 
   measure: pct_adherence_higher_1m {
-    label: "Speed Of Answer (1m) Adherence %"
+    label: "Speed Of Answer (1m Calendar) Adherence %"
     group_label: "SLAs - Speed of Answer"
     group_item_label: "(1m) Adherence %"
     type: number
@@ -3841,7 +3845,7 @@ view: +tickets {
   }
 
   dimension: is_email_breach_higher_8hs {
-    label: "Speed of Answer (8hs) is Breached?"
+    label: "Speed of Answer (8hs Calendar) is Breached?"
     group_label: "SLAs - Speed of Answer"
     type: yesno
     hidden: yes
@@ -3849,7 +3853,7 @@ view: +tickets {
   }
 
   measure: count_email_breach_higher_8hs {
-    label: "Speed Of Answer (8hs) Breach Count"
+    label: "Speed Of Answer (8hs Calendar) Breach Count"
     group_label: "SLAs - Speed of Answer"
     group_item_label: "(8hs) Breach Count"
     type: count_distinct
@@ -3861,7 +3865,7 @@ view: +tickets {
   }
 
   measure: count_email_adherence_higher_8hs {
-    label: "Speed Of Answer (8hs) Adherence Count"
+    label: "Speed Of Answer (8hs Calendar) Adherence Count"
     group_label: "SLAs - Speed of Answer"
     group_item_label: "(8hs) Adherence Count"
     type: count_distinct
@@ -3873,7 +3877,7 @@ view: +tickets {
   }
 
   measure: pct_breach_higher_8hs {
-    label: "Speed Of Answer (8hs) Breach %"
+    label: "Speed Of Answer (8hs Calendar) Breach %"
     group_label: "SLAs - Speed of Answer"
     group_item_label: "(8hs) Breach %"
     type: number
@@ -3884,7 +3888,7 @@ view: +tickets {
   }
 
   measure: pct_adherence_higher_8hs {
-    label: "Speed Of Answer (8hs) Adherence %"
+    label: "Speed Of Answer (8hs Calendar) Adherence %"
     group_label: "SLAs - Speed of Answer"
     group_item_label: "(8hs) Adherence %"
     type: number
@@ -3895,7 +3899,7 @@ view: +tickets {
   }
 
   dimension: is_email_breach_higher_24hs {
-    label: "Speed of Answer (24hs) is Breached?"
+    label: "Speed of Answer (24hs Calendar) is Breached?"
     group_label: "SLAs - Speed of Answer"
     type: yesno
     hidden: yes
@@ -3903,7 +3907,7 @@ view: +tickets {
   }
 
   measure: count_email_breach_higher_24hs {
-    label: "Speed Of Answer (24hs) Breach Count"
+    label: "Speed Of Answer (24hs Calendar) Breach Count"
     group_label: "SLAs - Speed of Answer"
     group_item_label: "(24hs) Breach Count"
     type: count_distinct
@@ -3914,7 +3918,7 @@ view: +tickets {
     description: "Total tickets where speed of answer was higher than 24 hours"
   }
   measure: count_email_adherence_higher_24hs {
-    label: "Speed Of Answer (24hs) Adherence Count"
+    label: "Speed Of Answer (24hs Calendar) Adherence Count"
     group_label: "SLAs - Speed of Answer"
     group_item_label: "(24hs) Adherence Count"
     type: count_distinct
@@ -3926,7 +3930,7 @@ view: +tickets {
   }
 
   measure: pct_breach_higher_24hs {
-    label: "Speed Of Answer (24hs) Breach %"
+    label: "Speed Of Answer (24hs Calendar) Breach %"
     group_label: "SLAs - Speed of Answer"
     group_item_label: "(24hs) Breach %"
     type: number
@@ -3937,7 +3941,7 @@ view: +tickets {
   }
 
   measure: pct_adherence_higher_24hs {
-    label: "Speed Of Answer (24hs) Adherence %"
+    label: "Speed Of Answer (24hs Calendar) Adherence %"
     group_label: "SLAs - Speed of Answer"
     group_item_label: "(24hs) Adherence %"
     type: number
@@ -3955,7 +3959,7 @@ view: +tickets {
   }
 
   measure: count_tickets_breach_speed_of_answer_threshold {
-    label: "Speed Of Answer (Manual Threshold) Breach Count"
+    label: "Speed Of Answer (Manual Threshold Calendar) Breach Count"
     group_label: "SLAs - Speed of Answer"
     group_item_label: "(Manual Threshold) Breach Count"
     type: count_distinct
@@ -3966,7 +3970,7 @@ view: +tickets {
   }
 
   measure: pct_tickets_breach_speed_of_answer_threshold {
-    label: "Speed Of Answer (Manual Threshold) Breach %"
+    label: "Speed Of Answer (Manual Threshold Calendar) Breach %"
     group_label: "SLAs - Speed of Answer"
     group_item_label: "(Manual Threshold) Breach %"
     type: number
@@ -3977,7 +3981,7 @@ view: +tickets {
   }
 
   measure: count_tickets_adherence_speed_of_answer_threshold {
-    label: "Speed Of Answer (Manual Threshold) Adherence Count"
+    label: "Speed Of Answer (Manual Threshold Calendar) Adherence Count"
     group_label: "SLAs - Speed of Answer"
     group_item_label: "(Manual Threshold) Adherence Count"
     type: count_distinct
@@ -3988,7 +3992,7 @@ view: +tickets {
   }
 
   measure: pct_tickets_adherence_speed_of_answer_threshold {
-    label: "Speed Of Answer (Manual Threshold) Adherence %"
+    label: "Speed Of Answer (Manual Threshold Calendar) Adherence %"
     group_label: "SLAs - Speed of Answer"
     group_item_label: "(Manual Threshold) Adherence %"
     type: number

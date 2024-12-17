@@ -811,6 +811,22 @@ view: tickets{
       description: "Average next reply time across the ticket, in calendar minutes. NRT is defined as time between oldest unanswered customer comment and the next public comment from an agent."
     }
 
+    dimension: speed_of_answer_business_seconds {
+      group_label: "SLAs - Speed of Answer"
+      group_item_label: "Business Seconds"
+      type: number
+      sql: ${TABLE}.speed_of_answer_business_seconds ;;
+      description: "Number of seconds from when the ticket is first assigned, to the first public agent comment; excluding weekends"
+    }
+
+    dimension: speed_of_answer_calendar_seconds {
+      group_label: "SLAs - Speed of Answer"
+      group_item_label: "Calendar Seconds"
+      type: number
+      sql: ${TABLE}.speed_of_answer_calendar_seconds ;;
+      description: "Number of seconds from when the ticket is first assigned, to the first public agent comment; including weekends"
+    }
+
     ######## SLAs - Breach Timestamps ########
 
     dimension_group: resolution_time_breached_at {
@@ -1656,6 +1672,20 @@ view: tickets{
       ]
       sql: ${TABLE}.last_agent_public_comment_created_at ;;
       description: "Timestamp for the last public comment made by an agent on the ticket. This metric captures the creation time of the most recent agent comment in the ticket."
+    }
+
+    dimension_group: first_agent_public_comment_created_at {
+      group_label: "Comments - Public"
+      label: "Agent - First Public Comment At"
+      type: time
+      datatype: timestamp
+      timeframes: [
+        raw,
+        date,
+        time
+      ]
+      sql: ${TABLE}.first_agent_public_comment_created_at ;;
+      description: "Timestamp for the first public comment made by an agent on the ticket. This metric captures the creation time of the first agent comment in the ticket."
     }
 
     dimension_group: last_requester_public_comment_created_at {
@@ -3322,6 +3352,21 @@ view: tickets{
       sql: ${TABLE}.num_days_flagged_by_falcon ;;
       description: "Number of days that the ticket has been flagged by Falcon. This means that the ticket has been unactioned for this many days, despite being raised in Falcon."
     }
+
+  dimension_group: first_assigned_at {
+    label: "First Assigned"
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+    ]
+    sql: ${TABLE}.first_assigned_at ;;
+    description: "Timestamp when the ticket was first assigned to an agent"
+  }
 
 #}
 
