@@ -213,11 +213,39 @@ view: revenues {
   }
 
   # proof of concept for core dimensions
+  dimension: region {
+    group_label: "Core Dimensions"
+    type: string
+    sql: ${TABLE}.region ;;
+    description: "Region of the Organization's Account Owner."
+  }
+
+  dimension: sub_region {
+    group_label: "Core Dimensions"
+    type: string
+    sql: ${TABLE}.sub_region ;;
+    description: "Sub-Region of the Organization's Account Owner."
+  }
+
+  dimension: segment {
+    group_label: "Core Dimensions"
+    type: string
+    sql: ${TABLE}.segment ;;
+    description: "Segment of the Organization's Account Owner."
+  }
+
   dimension: business_unit {
     group_label: "Core Dimensions"
     type: string
     sql: ${TABLE}."BUSINESS_UNIT" ;;
     case_sensitive: no
+  }
+
+  dimension: primary_product_code {
+    group_label: "Core Dimensions"
+    type: string
+    sql: ${TABLE}.primary_product_code ;;
+    description: "Field to categorize data by different primary products owned by BU's within Deel. This field is utilizing the revenue_stream_id and business_unit to map to primary product codes."
   }
 
   dimension: new_revenue_type {
@@ -236,21 +264,6 @@ view: revenues {
     group_label: "Core Dimensions"
     type: string
     sql: ${TABLE}."NEW_REVENUE_STREAM" ;;
-  }
-
-  dimension: account_csm_segment {
-    label: "Account CSM Segment"
-    group_label: "Core Dimensions"
-    type: string
-    sql: ${TABLE}."ACCOUNT_CSM_SEGMENT" ;;
-    description: "Account CSM Segment based on the Organization."
-  }
-
-  dimension: deel_region {
-    group_label: "Core Dimensions"
-    type: string
-    sql: ${TABLE}."DEEL_REGION" ;;
-    description: "Deel Region based on the Organization's Legal Entity country code."
   }
 
   dimension: governing_company {
@@ -299,28 +312,33 @@ view: revenues {
     }
 
     allowed_value: {
+      label: "Primary Product"
+      value: "primary_product_code"
+    }
+
+    allowed_value: {
       label: "Revenue Type"
-      value: "revenue_type"
+      value: "new_revenue_type"
     }
 
     allowed_value: {
-      label: "Revenue Category"
-      value: "revenue_category"
-    }
-
-    allowed_value: {
-      label: "New Revenue Stream"
+      label: "Revenue Stream"
       value: "new_revenue_stream"
     }
 
     allowed_value: {
-      label: "Account CSM Segment"
-      value: "account_csm_segment"
+      label: "Region"
+      value: "region"
     }
 
     allowed_value: {
-      label: "Deel Region"
-      value: "deel_region"
+      label: "Sub-Region"
+      value: "sub_region"
+    }
+
+    allowed_value: {
+      label: "Segment"
+      value: "segment"
     }
   }
 
@@ -580,24 +598,23 @@ view: revenues {
     sql:
     {% if core_dimensions_parameter._parameter_value == 'business_unit' %}
       ${business_unit}
-    {% elsif core_dimensions_parameter._parameter_value == 'revenue_type' %}
+    {% elsif core_dimensions_parameter._parameter_value == 'primary_product_code' %}
+      ${primary_product_code}
+    {% elsif core_dimensions_parameter._parameter_value == 'new_revenue_type' %}
       ${new_revenue_type}
-    {% elsif core_dimensions_parameter._parameter_value == 'revenue_category' %}
-      ${revenue_category}
     {% elsif core_dimensions_parameter._parameter_value == 'new_revenue_stream' %}
       ${new_revenue_stream}
-    {% elsif core_dimensions_parameter._parameter_value == 'account_csm_segment' %}
-      ${account_csm_segment}
-    {% elsif core_dimensions_parameter._parameter_value == 'deel_region' %}
-      ${deel_region}
+    {% elsif core_dimensions_parameter._parameter_value == 'region' %}
+      ${region}
+    {% elsif core_dimensions_parameter._parameter_value == 'sub_region' %}
+      ${sub_region}
+    {% elsif core_dimensions_parameter._parameter_value == 'segment' %}
+      ${segment}
     {% else %}
       NULL
     {% endif %}
     ;;
   }
-
-
-
 
 
   ###################################################
