@@ -214,7 +214,6 @@ select
     t.quote_contract_id,
     t.internal_request_original_ticket_id,
     t.csat_owner_agent_id,
-    t.first_escalation_assignee_id,
     t.first_proactive_call_assignee_id,
     rpt.requester_previous_ticket_id,
 
@@ -330,8 +329,6 @@ select
     submitter.support_team_lead as submitter_team_lead,
     submitter.pod_affiliation as submitter_pod,
 
-    t.hrx_form_sla_breached_explain_what_happened,
-    t.hrx_form_why_was_sla_breached,
     t.deel_advance_decision,
     t.poa_decision,
     t.eor_quote_decision,
@@ -433,7 +430,6 @@ select
     comments.number_of_agent_public_comments,
     comments.number_of_requester_public_comments,
     comments.number_of_hrx_public_comments,
-    t.times_l2_escalated,
     metric.agent_work_time_sla_instances,
     metric.requester_wait_time_sla_instances,
     metric.first_reply_time_sla_instances,
@@ -470,6 +466,8 @@ select
     coalesce(internal_help.internal_help_escalations, 0) as internal_help_escalations_on_this_ticket,
     t.seconds_spent_on_last_ticket_update,
     t.total_seconds_spent_on_ticket,
+    {{ datediff_seconds_excluding_weekends('t.first_assigned_at', 'comments.first_agent_public_comment_created_at') }} as speed_of_answer_business_seconds,
+    datediff('second', t.first_assigned_at, comments.first_agent_public_comment_created_at) as speed_of_answer_calendar_seconds,
 
     -- Booleans
     t.brand_is_active,
@@ -615,7 +613,7 @@ select
     t.claimed_at,
     t.slack_consult_escalated_at,
     t.tag_l1_escalated_to_l2_support_at,
-    t.first_solved_after_escalated_to_l2_support_at,
+    t.first_assigned_at,
     t.last_handoff_at,   --- For SOP L2 only
     t.escalated_to_fintech_at,
     t.tag_handoff_breach_at,

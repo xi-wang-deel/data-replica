@@ -28,29 +28,6 @@ slas as (
     from {{ ref('int_zendesk_support_deel__slas') }}
 ),
 
-sla_breaches as (
-    select
-        *,
-        lead(sla_breached_at) over (partition by ticket_id, metric order by sla_breached_at) as next_instance_breached_at,
-        date_trunc('day', sla_breached_at) as sla_breached_date,
-        -- next_instance_breached_at needs to be included in this coalesce for the edge cases where two SLAs overlap in a day
-        coalesce(
-            dateadd(day, -1, metric_fulfilled_at), -- when metric is fulfilled, stop the flag the previous day
-            next_instance_breached_at,
-            current_timestamp
-        ) as sla_end_at,
-        dateadd(hour, 24, sla_breached_at) as sla_breached_at_plus_24_hours, -- this is the time that the first RT Falcon flag would be raised if the SLA is not fulfilled
-        iff(sla_breached_at_plus_24_hours < sla_end_at, sla_breached_at_plus_24_hours, null) as falcon_first_flagged_at,
-        date_trunc('day', falcon_first_flagged_at) as falcon_first_flagged_date,
-        case
-            when date(sla_end_at) = date(next_instance_breached_at)
-                then date(sla_end_at) - interval '1 day'
-            else date(sla_end_at)
-        end as sla_end_date
-    from slas
-    where is_sla_breached = true
-),
-
 events_history as (
     select
         *,
@@ -91,6 +68,40 @@ tickets_status_history as ( -- calculates some window functions on a subset of t
     where event_category = 'status'
 ),
 
+sla_breaches as (
+    select
+        *,
+        lead(sla_breached_at) over (partition by ticket_id, metric order by sla_breached_at) as next_instance_breached_at,
+        date_trunc('day', sla_breached_at) as sla_breached_date,
+        -- next_instance_breached_at needs to be included in this coalesce for the edge cases where two SLAs overlap in a day
+        coalesce(
+            dateadd(day, -1, metric_fulfilled_at), -- when metric is fulfilled, stop the flag the previous day
+            next_instance_breached_at,
+            current_timestamp
+        ) as sla_end_at,
+        dateadd(hour, 24, sla_breached_at) as sla_breached_at_plus_24_hours, -- this is the time that the first RT Falcon flag would be raised if the SLA is not fulfilled
+        iff(sla_breached_at_plus_24_hours < sla_end_at, sla_breached_at_plus_24_hours, null) as falcon_first_flagged_at,
+        date_trunc('day', falcon_first_flagged_at) as falcon_first_flagged_date,
+        case
+            when date(sla_end_at) = date(next_instance_breached_at)
+                then date(sla_end_at) - interval '1 day'
+            else date(sla_end_at)
+        end as sla_end_date
+    from slas
+    where is_sla_breached = true
+),
+
+ticket_escalations as ( --TODO: configure metrics for ticket movements
+    select
+        ticket_id,
+        min_by(author_user_id, event_started_at)::string as first_escalation_user_id,
+        min(event_started_at) as first_escalated_at
+    from
+        events_history
+    where event_category = 'escalation'
+    group by all
+),
+
 end_date as ( -- assigns an "end date" to a ticket.
 -- Tickets are only considered closed if they do not move into a "non closed" status in the future
     select
@@ -109,10 +120,10 @@ tickets as ( -- gets some basic information about the ticket, including the star
     select
         tickets_base.ticket_id,
         -- adding no_user_attributed means when there's no agent assigned means that we still capture these actions
-        coalesce(nullif(tickets_base.first_escalation_assignee_id, '-1'), 'no_user_attributed') as first_escalation_assignee_id,
+        coalesce(nullif(escalations.first_escalation_user_id::string, '-1'), 'no_user_attributed') as first_escalation_assignee_id,
         coalesce(nullif(tickets_base.csat_owner_agent_id, '-1'), 'no_user_attributed') as csat_user_id,
         tickets_base.ticket_linked_organization_id,
-        date_trunc('day', tickets_base.first_escalated_at) as first_escalated_date,
+        date_trunc('day', escalations.first_escalated_at) as first_escalated_date,
         date_trunc('day', tickets_base.created_at) as created_date,
         date_trunc('day', tickets_base.csat_inserted_at) as csat_inserted_date,
         created_date as custom_start_date,
@@ -127,6 +138,8 @@ tickets as ( -- gets some basic information about the ticket, including the star
         tickets_base
         left join end_date
             on tickets_base.ticket_id = end_date.ticket_id
+        left join ticket_escalations as escalations
+            on tickets_base.ticket_id = escalations.ticket_id
 ),
 
 ticket_sla_breach_count as ( -- aggregates SLA breach count on a ticket x assignee x day level

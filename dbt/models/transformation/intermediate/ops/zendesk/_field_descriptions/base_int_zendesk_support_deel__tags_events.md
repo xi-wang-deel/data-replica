@@ -1549,11 +1549,13 @@ Cases tagged as variance_reason_unclear
 {% enddocs %}
 
 {% docs base_int_zendesk_support_deel__tags_events__is_tagged_operational_escalation %}
-Cases tagged as an operational escalation. This means it is an RFI rather than a handoff.
+Cases tagged as an operational escalation (ie. contains the words 'operational_escalation' in the tag name). This means it is an RFI rather than a handoff.
+An RFI is a Request For Information and is an escalation that requires a higher level team to provide information to faciliate support, rather than take over the support case.
 {% enddocs %}
 
 {% docs base_int_zendesk_support_deel__tags_events__is_tagged_customer_escalation %}
-Cases tagged as an customer escalation. This means it is a handoff rather than an RFI.
+Cases tagged as an customer escalation (ie. contains the words 'customer_escalation' in the tag name). This means it is a handoff rather than an RFI.
+A handoff is an escalation that requires a higher level team to take over the support case and communicate directly with the customer.
 {% enddocs %}
 
 {% docs base_int_zendesk_support_deel__tags_events__is_tagged_support_ticket %}

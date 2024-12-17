@@ -25,6 +25,11 @@ satisfaction_ratings_base as (
     from {{ ref('int_zendesk_support_deel__satisfaction_rating') }}
 ),
 
+tickets_field_history_aggregated as (
+    select *
+    from {{ ref('int_zendesk_support_deel__tickets_field_history_aggregated') }}
+),
+
 satisfaction_ratings as (
     select
         csat.*,
@@ -38,185 +43,6 @@ satisfaction_ratings as (
                 and csat.csat_inserted_at >= field_history.field_updated_at
     where field_history.field_name = 'group_id'
     group by all
-),
-
-group_positions as (
-    select
-        ticket_id,
-        max(iff(field_sequence_order_asc = 1, field_value, null)) as first_group_ever,
-        max(iff(field_sequence_order_asc = 1, field_value_raw, null)) as first_group_id_ever,
-        max(iff(field_sequence_order_asc = 2, field_value, null)) as second_group_ever,
-        max(iff(field_sequence_order_desc = 1, field_value, null)) as last_group_ever_base,
-        case
-            when last_group_ever_base like '%CSM%' then 'CSM'
-            when last_group_ever_base like '%L2%' then 'L2 Support'
-            else last_group_ever_base
-        end as last_group_ever,
-        max(iff(field_sequence_order_desc = 1, assigned_group_category, null)) as last_group_category_ever,
-        max(iff(field_sequence_order_asc = 1, assigned_group_category, null)) as first_group_category_ever
-    from
-        zd_tickets_field_history
-    where field_name = 'group_id'
-    group by 1
-),
-
-ticket_first_features as ( -- TODO: combine this with CTE below or create int model
-/*
-    This CTE takes the first value of various features for each ticket from the tickets field history.
-    */
-    select
-        ticket_id,
-        max(iff(field_name_raw = '15434374746641', field_value, null)) as hrx_form_sla_breached_explain_what_happened,
-        max(iff(field_name_raw = '15238652109841', field_value, null)) as hrx_form_why_was_sla_breached,
-
-        max(iff(field_name_raw = 'ticket_form_id', field_value, null)) as first_ever_form_name
-    from
-        zd_tickets_field_history
-    where
-        field_name_raw in ('15434374746641', '15238652109841', 'ticket_form_id')
-        and field_sequence_order_asc = 1
-    --         and field_value_raw is not null
-    group by 1
-),
-
-first_ever_solver as (
-    select
-        ticket_id,
-        updated_by_user_name as first_solver_name
-    from zd_tickets_field_history
-    where field_value_raw = 'solved'
-    qualify row_number() over (partition by ticket_id order by field_updated_at asc) = 1
-),
-
-count_l2_escalated_tickets as (
-    select
-        ticket_id,
-        count(*) as times_l2_escalated
-    from zd_tickets_field_history
-    where
-        field_name in ('Payroll Escalated ticket', 'Ex escalated ticket')
-        and field_value_raw != ''
-    group by 1
-    having times_l2_escalated > 0
-),
-
-ticket_features_still_active as (
-    select
-        ticket_id,
-        max(iff(field_name = '1900004961013', field_value_raw, null)) as deel_advance_decision,
-        max(iff(field_name = '1900004963053', field_value_raw, null)) as poa_decision,
-        max(iff(field_name = 'EOR Quotes - Root Cause', field_value_raw, null)) as eor_quote_decision, -- is a custom_field, already joined in field_history
-        max(iff(field_name = 'Product Area', field_value_raw, null)) as product_area,
-        max(iff(field_name = 'What is your request or inquiry related to?', field_value_raw, null)) as request_type,
-        max(iff(field_name = 'How easy/difficult was this to handle?', user_id, null)) as agent_filling_difficulty_user_id,
-        max(iff(field_name = 'Agent Feedback', user_id, null)) as agent_filling_feedback_user_id,
-
-        max(iff(
-            field_name in (
-                'Is there a relevant OpenDeel article?',
-                'Is the relevant information available in Open Deel?',
-                'Would you suggest adding it in Open Deel?'
-            ),
-            user_id, null
-        )) as agent_filling_if_article_user_id,
-        max(iff(field_name = 'Link to OpenDeel article used', user_id, null)) as agent_filling_article_link_user_id,
-        max(iff(field_name = 'Was screen sharing used?', user_id, null)) as agent_filling_screensharing_user_id,
-        max(iff(field_name = 'Incident Type', assigned_user_id, null)) as agent_assigned_atm_incident_raised_user_id,
-        max(iff(field_name = 'Falcon reported', field_value_raw, null)) as falcon_reported,
-        max(iff(field_name = 'Agent CSAT Score', assigned_group_category, null)) as csat_group_assigned_category,
-        max(iff(field_name = 'Agent CSAT Score', assigned_user_id, null)) as csat_owner_agent_id,
-        max(iff(field_name = 'Agent CSAT Score', field_updated_at, null)) as csat_created_at,
-        max(iff(field_name = 'Agent CSAT Score', field_value, null)) as csat_score,
-        max(iff(field_name = 'Agent CSAT Followup', field_value_raw, null)) as csat_agent_csat_followup,
-        max(iff(field_name = 'CSAT Issue Type', field_value, null)) as csat_reason,
-        max(iff(field_name = 'Negative CSAT', field_value, null)) as is_negative_csat
-    from
-        zd_tickets_field_history
-    where
-        field_name in (
-            -- below field names relate to Deel Decision on Root cause
-            '1900004961013',
-            '1900004963053',
-            'EOR Quotes - Root Cause',
-            'Product Area',
-            'What is your request or inquiry related to?',
-            -- below field names relate to "Agent feedback fields"
-            'How easy/difficult was this to handle?',
-            'Agent Feedback',
-            'Is there a relevant OpenDeel article?',
-            'Link to OpenDeel article used',
-            'Was screen sharing used?',
-            'Incident Type',
-            'Falcon reported',
-            -- below field names relate to Agent CSATs
-            'Agent CSAT Score',
-            'Agent CSAT Followup',
-            'CSAT Issue Type',
-            'Negative CSAT'
-        )
-        and field_value_raw != ''
-        and is_update_active = true
-    group by 1
-),
-
-first_solved_after_escalated_to_l2_support as (
-    select
-        tg.ticket_id,
-        tg.is_tagged__escalated_to_l2_support_min_at,
-        min(case when tfh.field_updated_at >= tg.is_tagged__escalated_to_l2_support_min_at then tfh.field_updated_at end)
-            as first_solved_after_escalated_to_l2_support_at
-
-    from mapped_tagged_events as tg
-        left join zd_tickets_field_history as tfh
-            on tg.ticket_id = tfh.ticket_id
-    where
-        tg.is_tagged__escalated_to_l2_support_min_at is not null
-        and tfh.field_name = 'status' and tfh.field_value_raw = 'solved'
-    group by 1, 2
-),
-
-first_escalated_assignee as ( --CTE to retrieve the assignee name and ID at the time of the first escalation
-    select
-        escalation.ticket_id,
-        escalation.is_tagged_cx_escalated_to_external_teams_min_at,
-        escalation_assignee.field_value_raw::string as first_escalation_assignee_id,
-        escalation_assignee.field_value as first_escalation_assignee_name
-    from
-        mapped_tagged_events as escalation
-
-        left join zd_tickets_field_history as escalation_assignee
-            on
-                escalation.ticket_id = escalation_assignee.ticket_id
-                and escalation.is_tagged_cx_escalated_to_external_teams_min_at >= escalation_assignee.field_updated_at
-    where
-        escalation_assignee.field_name = 'assignee_id'
-        and escalation.is_tagged_cx_escalated_to_external_teams = true
-    -- qualify clause to get the latest assignee just before the ticket was escalated
-    -- without this clause, we'd have multiple rows where the assignee changes before escalation
-    qualify
-        row_number() over (partition by escalation.ticket_id order by escalation_assignee.field_updated_at desc) = 1
-),
-
-first_tagged_no_activity as ( --CTE to retrieve the assignee name and ID at the time of the first no_activity tag
-    select
-        no_activity.ticket_id,
-        no_activity.is_tagged_no_activity_for_3_days_min_at,
-        no_activity_assignee.field_value_raw::string as no_activity_for_3_days_assignee_id,
-        no_activity_assignee.field_value as no_activity_for_3_days_assignee_name
-    from
-        mapped_tagged_events as no_activity
-
-        left join zd_tickets_field_history as no_activity_assignee
-            on
-                no_activity.ticket_id = no_activity_assignee.ticket_id
-                and no_activity.is_tagged_no_activity_for_3_days_min_at >= no_activity_assignee.field_updated_at
-    where
-        no_activity_assignee.field_name = 'assignee_id'
-        and no_activity.is_tagged_no_activity_for_3_days = true
-    -- qualify clause to get the latest assignee just before the ticket was escalated
-    -- without this clause, we'd have multiple rows where the assignee changes before escalation
-    qualify
-        row_number() over (partition by no_activity.ticket_id order by no_activity_assignee.field_updated_at desc) = 1
 ),
 
 first_proactive_call_assignee as ( --CTE to retrieve the assignee name and ID at the time of the first proactive call incident
@@ -290,17 +116,9 @@ final as (
         t.side_ticket_id,
         t.deel_ai_conversation_id,
         t.zowie_conversation_id,
-        coalesce(
-            active_features.agent_filling_difficulty_user_id,
-            active_features.agent_filling_feedback_user_id,
-            active_features.agent_filling_if_article_user_id,
-            active_features.agent_filling_article_link_user_id,
-            active_features.agent_filling_screensharing_user_id
-        ) as feedback_agent_id,
-        active_features.agent_assigned_atm_incident_raised_user_id,
+        field_history.feedback_agent_id,
+        field_history.agent_assigned_atm_incident_raised_user_id,
         t.ticket_form_id,
-        escalated_assignee.first_escalation_assignee_id,
-        no_activity_assignee.no_activity_for_3_days_assignee_id,
         call_assignee.first_proactive_call_assignee_id,
         csat.csat_group_id,
 
@@ -343,16 +161,16 @@ final as (
         -- CSAT details
         coalesce(csat.csat_source, 'Zendesk') as csat_source,
         csat.csat_agent_email,
-        coalesce(csat.csat_group_category, active_features.csat_group_assigned_category) as csat_group_category,
-        coalesce(csat.csat_owner_agent_id, active_features.csat_owner_agent_id::string, t.csat_owner_agent_id::string) as csat_owner_agent_id,
+        coalesce(csat.csat_group_category, field_history.csat_group_assigned_category) as csat_group_category,
+        coalesce(csat.csat_owner_agent_id, field_history.csat_owner_agent_id::string, t.csat_owner_agent_id::string) as csat_owner_agent_id,
         t.csat_owner_agent_name,
-        coalesce(csat.csat_reason, active_features.csat_reason, t.csat_reason) as csat_reason,
+        coalesce(csat.csat_reason, field_history.csat_reason, t.csat_reason) as csat_reason,
         t.agent_resolution,
         coalesce(csat.csat_other_feedback, t.other_feedback) as other_feedback,
-        coalesce(csat.csat_followup_answer, active_features.csat_agent_csat_followup, t.agent_csat_followup) as agent_csat_followup,
-        coalesce(csat.csat_score, active_features.csat_score, t.agent_csat_score) as agent_csat_score,
+        coalesce(csat.csat_followup_answer, field_history.csat_agent_csat_followup, t.agent_csat_followup) as agent_csat_followup,
+        coalesce(csat.csat_score, field_history.csat_score, t.agent_csat_score) as agent_csat_score,
         iff(
-            coalesce(csat.csat_score, active_features.csat_score, t.agent_csat_score) is not null,
+            coalesce(csat.csat_score, field_history.csat_score, t.agent_csat_score) is not null,
             true, false
         ) as has_csat_score,
         t.csat_answer1,
@@ -362,10 +180,10 @@ final as (
         csat.enduser_profile_type as csat_enduser_type,
         iff(
             has_csat_score = true,
-            coalesce(csat.csat_inserted_at, active_features.csat_created_at, t.created_at),
+            coalesce(csat.csat_inserted_at, field_history.csat_created_at, t.created_at),
             null
         ) as csat_inserted_at,
-        active_features.is_negative_csat,
+        field_history.is_negative_csat,
         csat.csat_group_name,
 
         -- Custom fields
@@ -420,11 +238,11 @@ final as (
         call_assignee.first_proactive_call_assignee_name,
         t.escalation_decline_reason,
 
-        active_features.deel_advance_decision,
-        active_features.poa_decision,
-        active_features.eor_quote_decision,
-        active_features.product_area,
-        active_features.request_type,
+        field_history.deel_advance_decision,
+        field_history.poa_decision,
+        field_history.eor_quote_decision,
+        field_history.product_area,
+        field_history.request_type,
         t.brand_name,
         t.sf_tier,
         t.sf_team_size,
@@ -435,15 +253,14 @@ final as (
         substring(t.description, position('Contract ID', t.description) + 15, 7) as quote_contract_id,
         {{ datediff_hours_excluding_weekends('t.created_at', current_timestamp()) }} as time_from_created_to_now_business_hours,
         (datediff(minute, t.created_at, current_timestamp()) / 60) as time_from_created_to_now_hours,
-        l2_count.times_l2_escalated,
-        nullif(active_features.falcon_reported, '') as num_days_flagged_by_falcon,
+        nullif(field_history.falcon_reported, '') as num_days_flagged_by_falcon,
 
         iff(t.form_name in ('Employee Experience', 'HR Experience'), 'HR Experience', t.form_name) as form_name,
         case
             when t.form_name = 'Support Internal requests' and t.external_id is not null
                 then nullif(substring(t.external_id, position('ticket:', t.external_id) + 7), '')
         end as internal_request_original_ticket_id,
-        first_features.first_ever_form_name,
+        field_history.first_ever_form_name,
         t.all_tags_aggregated,
 
         t.is_jira_active,
@@ -656,7 +473,7 @@ final as (
             true
         )
             as has_tag_l2_slack_consult,
-        gp.last_group_category_ever,
+        field_history.last_group_category_ever,
         iff(tg.is_tagged_smb_pooled_scale = true, true, false) as has_smb_pooled_scale_tag,
         iff(tg.is_tagged_pooled_scale_tx_to_support = true, true, false) as has_pooled_scale_tx_to_support_tag,
         iff(tg.is_tagged_smb = true, true, false) as has_smb_tag,
@@ -668,7 +485,6 @@ final as (
         tg.is_tagged_escalated_to__jira_min_at as jira_escalated_at,
         tg.is_tagged_escalated_to_slack_consult_min_at as slack_consult_escalated_at,
         tg.is_tagged__escalated_to_l2_support_min_at as tag_l1_escalated_to_l2_support_at,
-        tia2.first_solved_after_escalated_to_l2_support_at,
         tg.is_tagged_cx_escalated_to_external_teams_max_at as last_handoff_at,   --- For SOP L2 only
         tg.is_tagged_escalated_to__fintech_min_at as escalated_to_fintech_at,
         tg.last_escalated_to as handoff_destination, ---dummy
@@ -707,43 +523,28 @@ final as (
         iff(admin_tags.organization_id is not null, true, false) as is_paygroup_tag_in_admin,
         t.is_spam_root_cause,
 
-        gp.first_group_ever,
-        gp.first_group_id_ever,
-        gp.second_group_ever,
-        gp.last_group_ever,
-        gp.first_group_category_ever,
+        field_history.first_group_ever,
+        field_history.first_group_id_ever,
+        field_history.second_group_ever,
+        field_history.last_group_ever,
+        field_history.first_group_category_ever,
         escalated_gp.last_group_ever as escalated_ticket_last_group_ever,
-        coalesce(escalated_gp.last_group_ever, gp.last_group_ever) as last_group_ever_incl_escalated_ticket,
-        first_features.hrx_form_sla_breached_explain_what_happened,
-        first_features.hrx_form_why_was_sla_breached,
+        coalesce(escalated_gp.last_group_ever, field_history.last_group_ever) as last_group_ever_incl_escalated_ticket,
 
         iff(tg.is_tagged_cx_escalated_to_external_teams = true, tg.is_tagged_cx_escalated_to_external_teams_min_at, null) as first_escalated_at,
         iff(tg.is_tagged_no_activity_for_3_days = true, tg.is_tagged_no_activity_for_3_days_min_at, null) as tagged_no_activity_for_3_days_at,
-        first_solver.first_solver_name
+        field_history.first_solver_name,
+        field_history.first_assigned_at
 
 
     from
         tickets_base as t
         left join mapped_tagged_events as tg
             on t.ticket_id = tg.ticket_id
-        left join ticket_first_features as first_features
-            on t.ticket_id = first_features.ticket_id
-        left join ticket_features_still_active as active_features
-            on t.ticket_id = active_features.ticket_id
-        left join group_positions as gp
-            on t.ticket_id = gp.ticket_id
-        left join first_ever_solver as first_solver
-            on t.ticket_id = first_solver.ticket_id
-        left join group_positions as escalated_gp
+        left join tickets_field_history_aggregated as field_history
+            on t.ticket_id = field_history.ticket_id
+        left join tickets_field_history_aggregated as escalated_gp
             on t.escalated_side_ticket_id = escalated_gp.ticket_id
-        left join first_solved_after_escalated_to_l2_support as tia2
-            on t.ticket_id = tia2.ticket_id
-        left join count_l2_escalated_tickets as l2_count
-            on t.ticket_id = l2_count.ticket_id
-        left join first_escalated_assignee as escalated_assignee
-            on t.ticket_id = escalated_assignee.ticket_id
-        left join first_tagged_no_activity as no_activity_assignee
-            on t.ticket_id = no_activity_assignee.ticket_id
         left join first_proactive_call_assignee as call_assignee
             on t.ticket_id = call_assignee.ticket_id
         left join paygroup_admin_tags as admin_tags

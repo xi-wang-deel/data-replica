@@ -1,0 +1,129 @@
+# int_zendesk_support_deel__tickets_field_history_aggregated
+
+{% docs int_zendesk_support_deel__tickets_field_history_aggregated__agent_assigned_atm_incident_raised_user_id %}
+Unique Identifier of the user assigned to the ticket at the time the incident was raised (when field_name = 'Incident Type')
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets_field_history_aggregated__feedback_agent_id %}
+Unique identifier of the agent giving feedback (from agent filling custom fields)
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets_field_history_aggregated__deel_advance_decision %}
+
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets_field_history_aggregated__eor_quote_decision %}
+
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets_field_history_aggregated__falcon_reported %}
+
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets_field_history_aggregated__first_ever_form_name %}
+First form attached to the ticket
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets_field_history_aggregated__first_group_category_ever %}
+First group category on the ticket
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets_field_history_aggregated__first_group_ever %}
+Unique ID of the first group on the ticket
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets_field_history_aggregated__first_group_id_ever %}
+Unique ID of the first group on the ticket
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets_field_history_aggregated__first_solver_name %}
+Name of the first solver on the ticket
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets_field_history_aggregated__last_group_category_ever %}
+Most recent group category on the ticket
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets_field_history_aggregated__last_group_ever %}
+Most recent group on the ticket
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets_field_history_aggregated__number_of_assignee_changes %}
+Number of times the assignee of the ticket has changed
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets_field_history_aggregated__number_of_cx_distinct_assignees %}
+Number of unique assignees that are in L1 Support group category
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets_field_history_aggregated__number_of_cx_distinct_groups %}
+Number of unique groups on the ticket that are in L1 Support group category
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets_field_history_aggregated__number_of_distinct_assignees %}
+Number of unique assignees on the ticket
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets_field_history_aggregated__number_of_distinct_groups %}
+Number of unique groups assigned to the ticket
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets_field_history_aggregated__poa_decision %}
+
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets_field_history_aggregated__product_area %}
+
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets_field_history_aggregated__request_type %}
+
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets_field_history_aggregated__second_group_ever %}
+Second group on the ticket
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets_field_history_aggregated__closed_at %}
+Timestamp when the ticket was last moved to 'closed'
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets_field_history_aggregated__csat_created_at %}
+
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets_field_history_aggregated__first_assigned_at %}
+Timestamp when the ticket was first assigned to an agent
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets_field_history_aggregated__first_closed_at %}
+Timestamp when the ticket was first moved to 'closed'
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets_field_history_aggregated__first_open_at %}
+Timestamp when the ticket was first moved to 'open'
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets_field_history_aggregated__first_solved_or_closed_at %}
+Timestamp when the ticket was first moved to 'closed' or 'solved'
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets_field_history_aggregated__first_updated_status_at %}
+Timestamp when the ticket status was first changed
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets_field_history_aggregated__last_updated_by_assignee_at %}
+Timestamp when the assignee field was last updated
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets_field_history_aggregated__last_updated_by_requester_at %}
+Timestamp when the requester field was last updated
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets_field_history_aggregated__last_updated_status_at %}
+Timestamp when the status field was last updated
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets_field_history_aggregated__solved_at %}
+Timestamp when the ticket was last solved
+{% enddocs %}
