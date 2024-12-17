@@ -6,7 +6,7 @@ models:
       group: marketing
     description: |
 
-      Fact table to be used for attribution analysis of opportunities. The grain here is product + touchpoint; 
+      Fact table to be used for attribution analysis of opportunities. The grain here is opportunity product + touchpoint; 
       an event triggered by a user interacting with one of our advertising elements (ads/on-site content, emails, banners etc). 
       We assign a weight (multiplier) to each touchpoint given the strength of each campaign's influence according to an even 
       touch attribution model.
@@ -17,6 +17,13 @@ models:
       e.g. sum(opportunity_multiplier * product_multiplier * sales_qualified), as an opportunity can be split between multiple products.
 
     columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_tmp_attribution__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
       - name: touchpoint_id
         description: |
           {{ doc("deel_marketing_int_attribution_touchpoints__touchpoint_id") }}
@@ -24,6 +31,10 @@ models:
       - name: account_id
         description: |
           {{ doc("stg_salesforce_deel_accounts__account_id") }}
+
+      - name: opportunity_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_id") }}
 
       - name: utm_source
         description: |
@@ -45,9 +56,25 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_campaign_members__utm_term") }}
 
+      - name: utm_place
+        description: |
+          {{ doc("stg_salesforce_deel_campaign_members__utm_place") }}
+
       - name: salesforce_campaign_name
         description: |
           {{ doc("stg_salesforce_deel_campaigns__campaign_name") }}  
+
+      - name: touchpoint_source
+        description: |
+          {{ doc("deel_marketing_int_attribution_touchpoints__touchpoint_source") }} 
+
+      - name: qualifying_source_category
+        description: |
+          {{ doc("int_tmp_attribution__qualifying_source_category") }} 
+
+      - name: opportunity_type_gtm
+        description: |
+          {{ doc("int_salesforce_opportunity_type_gtm__opportunity_type_gtm") }} 
 
       - name: business_unit
         description: |
@@ -55,35 +82,27 @@ models:
 
       - name: primary_product_code
         description: |
-          {{ doc("business_units__primary_product_code") }}   
+          {{ doc("business_units__primary_product_code") }} 
 
-      - name: accounts_marketing_qualified
+      - name: opportunity_owner_sub_region
         description: |
-          {{ doc("int_new_business_attribution__accounts_marketing_qualified") }}           
+          {{ doc("int_tmp_attribution__opportunity_owner_sub_region") }}
 
-      - name: accounts_sales_ready
+      - name: opportunity_owner_segment
         description: |
-          {{ doc("int_new_business_attribution__accounts_sales_ready") }}    
+          {{ doc("int_tmp_attribution__opportunity_owner_segment") }}
 
-      - name: accounts_sales_working
+      - name: opportunity_owner_region
         description: |
-          {{ doc("int_new_business_attribution__accounts_sales_working") }}  
-
-      - name: accounts_sales_qualified
-        description: |
-          {{ doc("deel_marketing_int_attribution_opportunities__sales_qualified") }}
-
-      - name: accounts_closed_won
-        description: |
-          {{ doc("deel_marketing_int_attribution_opportunities__closed_won") }}
+          {{ doc("int_tmp_attribution__opportunity_owner_region") }}
 
       - name: pipeline_arr_generated
         description: |
-          {{ doc("int_new_business_attribution__pipeline_arr_generated") }}
+          {{ doc("int_tmp_attribution__pipeline_arr_generated") }}
 
       - name: estimated_arr_forecast
         description: |
-          {{ doc("int_new_business_attribution__estimated_arr_forecast") }}
+          {{ doc("int_tmp_attribution__estimated_arr_forecast") }}
 
       - name: closed_won_arr
         description: |
@@ -93,18 +112,58 @@ models:
         description: |
           {{ doc("deel_marketing_int_attribution_touchpoints__touched_at") }}
 
-      - name: first_contact_created_at
+      - name: sales_qualified_date
         description: |
-          {{ doc("int_new_business_attribution__first_contact_created_at") }}
+          {{ doc("int_tmp_attribution__sales_qualified_date") }}
 
-      - name: last_new_business_opportunity_created_at
+      - name: opportunity_multiplier
         description: |
-          {{ doc("int_new_business_attribution__last_new_business_opportunity_created_at") }}
+          {{ doc("int_tmp_attribution__opportunity_multiplier") }}
 
-      - name: account_multiplier
+      - name: product_opportunity_multiplier
         description: |
-          {{ doc("int_new_business_attribution__account_multiplier") }}
+          {{ doc("int_tmp_attribution__product_opportunity_multiplier") }}
 
-      - name: product_account_multiplier
+      - name: sales_qualified
         description: |
-          {{ doc("int_new_business_attribution__product_account_multiplier") }}
+          {{ doc("int_tmp_attribution__sales_qualified") }}
+
+      - name: closed_won
+        description: |
+          {{ doc("int_tmp_attribution__closed_won") }}
+
+      - name: pipeline_arr_generated
+        description: |
+          {{ doc("int_tmp_attribution__pipeline_arr_generated") }}
+
+      - name: estimated_arr_forecast
+        description: |
+          {{ doc("int_tmp_attribution__estimated_arr_forecast") }}
+
+      - name: closed_won_arr
+        description: |
+          {{ doc("int_tmp_attribution__closed_won_arr") }}
+
+      - name: is_marketing_direct
+        description: |
+          {{ doc("int_tmp_attribution__is_marketing_direct") }}
+
+      - name: is_marketing_influenced
+        description: |
+          {{ doc("int_tmp_attribution__is_marketing_influenced") }}
+
+      - name: opportunity_won_date
+        description: |
+          {{ doc("int_tmp_attribution__opportunity_won_date") }}
+
+      - name: marketing_team
+        description: |
+          {{ doc("int_tmp_attribution__marketing_team") }}
+
+      - name: marketing_program
+        description: |
+          {{ doc("int_tmp_attribution__marketing_program") }}
+
+      - name: funnel_stage
+        description: |
+          {{ doc("int_tmp_attribution__funnel_stage") }}

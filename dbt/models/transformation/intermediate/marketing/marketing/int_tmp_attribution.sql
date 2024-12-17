@@ -98,6 +98,7 @@ touchpoints_opportunities as (
         o.marketing_influenced,
         o.sales_qualified_date,
         o.sales_qualified,
+        o.opportunity_won_date,
         o.closed_won,
         o.sqo_closed_won_ratio_last_month,
         o.stage_name,
@@ -162,6 +163,7 @@ touchpoints_conversions as (
 
         -- Dates
         topp.sales_qualified_date,
+        topp.opportunity_won_date,
 
         -- Timestamps
         topp.touched_at,
