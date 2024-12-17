@@ -611,7 +611,7 @@ final as (
         -- Termination End Date
         iff(ted.status = 'COMPLETED', c.termination_end_date::timestamp_ntz, null) as termination_completed_end_date,
         iff(
-            ted.status = 'COMPLETED',
+            ted.status in ('COMPLETED', 'AWAITING_REFUND'),
             c.termination_end_date::timestamp_ntz - interval '6 months' + interval '1 day' < c.start_date::timestamp_ntz,
             null
         )
