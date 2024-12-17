@@ -118,13 +118,6 @@ view: tickets{
       description: "This dimension represents the timestamp when an issue was created. It provides information about the exact date and time an issue was initially reported or registered within the system. The dimension offers various timeframes for analysis, from raw timestamp to higher-level time units like hour, day, week, month, quarter, and year. This information is valuable for understanding the distribution of issue creation over different time intervals and identifying any patterns or trends in issue creation over time."
     }
 
-    # dimension: created_30m_interval {
-    #   type: date_time
-    #   sql: ${TABLE}.created_half_interval ;;
-    #   html: {{ rendered_value | date: "%R" }};;
-    #   description: "This dimension groups the creating timestamp in 30 minutes intervals."
-    # }
-
     dimension: hofy_product_area {
       label: "Hofy Product Area"
       group_label: "Root Cause"
@@ -141,13 +134,6 @@ view: tickets{
       description: "L1 Support assignes a root cause to identify and address the underlying issues related to the ticket"
     }
 
-    #dimension: custom_root_cause_employee_experience {
-    #   label: "Root Cause - HRX"
-    #   group_label: "Root Cause"
-    #  type: string
-    #  sql: ${TABLE}.root_cause_employee_experience ;;
-    #  description: "L2 HRX assignes a root cause to identify and address the underlying issues related to the ticket"
-    #}
 
     dimension: ticket_absorbed_by{
       label: " Ticket Absorbed by"
@@ -156,6 +142,22 @@ view: tickets{
       sql: ${TABLE}.ticket_absorbed_by;;
       description: "Indicates what Level absorbed aka resolved the ticket. Applies if ticket is 'inbound',RC is not 'other__random/spam__random/spam' & doesnt have any of these tags 'alicia_auto_closed', 'ex_email_auto_closed', 'email_auto_closed', 'closed_thread_auto_closed', 'non-monitored_notification', 'gabriella_auto_closed'
       Business Owner: Hamdy Mohamed."
+    }
+
+  dimension: absorbed_by_level {
+    label: " Absorbed by level"
+    group_label: "Absorption V2"
+    type: string
+    sql: ${TABLE}.absorbed_by_level ;;
+    description: "For tickets that start in L1 support, this is the level that absorbs the enquiry. For escalated cases this is either L2, L3 or Scale. For non-escalated cases, it is L1."
+  }
+
+    dimension: absorbed_by_group {
+      label: " Absorbed by group"
+      group_label: "Absorption V2"
+      type: string
+      sql: ${TABLE}.absorbed_by_group ;;
+      description: "For tickets that start in L1 support, this is the group that absorbs the enquiry. For escalated cases this is either often an L2 or L3 group. For non-escalated cases, it is a L1"
     }
 
     dimension: core_ops_program {
@@ -310,12 +312,12 @@ view: tickets{
 
 
 ### this dimension is to know the group the escalated ticket was assigned to and calculate measures
-    dimension: escalated_ticket_handoffed_to {
-      group_label: "Escalated Side Ticket"
-      type: string
-      sql: ${TABLE}.escalated_ticket_handoffed_to ;;
-      description: "Indicates the destination for the ticket escalation"
-    }
+    # dimension: escalated_ticket_handoffed_to {
+    #   group_label: "Escalated Side Ticket"
+    #   type: string
+    #   sql: ${TABLE}.escalated_ticket_handoffed_to ;;
+    #   description: "Indicates the destination for the ticket escalation"
+    # }
 
     dimension_group: escalated_at {
       type: time
@@ -332,85 +334,6 @@ view: tickets{
       description: "Indicates the escalation timestamp for the ticket escalated"
     }
 
-    #dimension_group: escalated_to_fintech_at {
-    #  type: time
-    #  datatype: timestamp
-    #  timeframes: [
-    #    raw,
-    #    date,
-    #    week,
-    #    month,
-    #    quarter,
-    #    year
-    #  ]
-    #  sql: ${TABLE}.escalated_to_fintech_at ;;
-    #  description: "Indicates the timestamp for the ticket escalation: 'escalated_to_fintech'"
-    #}
-
-    #dimension_group: fintech_frt_at {
-    #  type: time
-    #  datatype: timestamp
-    #  timeframes: [
-    #    raw,
-    #    date,
-    #    week,
-    #    month,
-    #    quarter,
-    #    year
-    #  ]
-    #  sql: ${TABLE}.fintech_frt_at ;;
-    #  description: "Indicates the timestamp for Fintechs' FRT (First Reply Time) after the ticket was escalated to them with the macro: 'escalated_to_fintech'.
-    #                  The ticket is escalated and handled within the same conversation/ticket, this is a custom separate calculation to track this timestamp.
-    #                  CX Owner: Anamarija Tkalec. "
-    #}
-
-    #dimension_group: claimed_at {
-    #  type: time
-    #  datatype: timestamp
-    #  timeframes: [
-    #    raw,
-    #    date,
-    #    week,
-    #    month,
-    #    quarter,
-    #    year
-    #  ]
-    #  sql: ${TABLE}.claimed_at ;;
-    #  description: "Indicates the claim timestamp for the ticket escalated"
-    #}
-
-    #dimension_group: handoff_at {
-    #  type: time
-    #  datatype: timestamp
-    #  timeframes: [
-    #    raw,
-    #    date,
-    #    week,
-    #    month,
-    #    quarter,
-    #    year
-    #  ]
-    #  sql: ${TABLE}.last_handoff_at ;;
-    #  description: "Indicates the hand-off timestamp for the ticket escalated"
-    #}
-
-    #dimension: handoff_destination {
-    #  type: string
-    #  sql: ${TABLE}.handoff_destination ;;
-    #  description: "Indicates the destination for the handoff escalation"
-    #}
-
-# dimension: is_delayed_handoff {
-#   type: yesno
-#   sql: ${TABLE}.is_delayed_handoff ;;
-#   description: "Is true if a ticket has been escalated and on-hold for more than 24hs"
-# }
-
-# dimension: is_handoffed {
-#   type: yesno
-#   sql: ${TABLE}.handoff_destination is not null ;;
-#   description: "Is true if a ticket has been escalated internally in ZD"
-# }
 
     dimension: is_jira_escalated {
       label: "Is JIRA Escalated?"
@@ -508,6 +431,143 @@ view: tickets{
       sql: ${TABLE}.jira_escalated_team_owner ;;
       description: "Team Owner for the Jira escalation"
     }
+
+    ######## ESCALATIONS ########
+
+    dimension: escalation_decline_reason {
+      label: "Escalation Decline Reason"
+      type: string
+      group_label: "Escalations to this ticket"
+      sql: ${TABLE}.escalation_decline_reason ;;
+      description: "Reason why the escalation to this ticket was declined (only filled for escalated tickets)"
+    }
+
+    dimension: direct_escalations {
+      group_item_label: "Direct Escalations"
+      group_label: "[NEW] Escalations from this ticket"
+      type: number
+      sql: ${TABLE}.direct_escalations ;;
+      description: "Number of escalations made directly from this ticket; including Zendesk and Jira"
+    }
+
+    dimension: direct_jira_escalations {
+      group_item_label: "Direct Jira Escalations"
+      group_label: "[NEW] Escalations from this ticket"
+      type: number
+      sql: ${TABLE}.direct_jira_escalations ;;
+      description: "Number of Jira escalations made directly from this ticket"
+    }
+
+    dimension: direct_zd_escalations {
+      group_item_label: "Direct Zendesk Escalations"
+      group_label: "[NEW] Escalations from this ticket"
+      type: number
+      sql: ${TABLE}.direct_zd_escalations ;;
+      description: "Number of Zendesk escalations made directly from this ticket"
+    }
+
+    dimension: direct_deescalations {
+      group_item_label: "Direct Deescalations"
+      group_label: "[NEW] Deescalations from this ticket"
+      type: number
+      sql: ${TABLE}.direct_deescalations ;;
+      description: "Number of deescalations made directly from this ticket"
+    }
+
+    dimension: is_incorrectly_escalated_ticket {
+      group_item_label: "Is Incorrectly Escalated?"
+      group_label: "[NEW] Escalations to this ticket"
+      type: yesno
+      sql: ${TABLE}.is_incorrectly_escalated_ticket ;;
+      description: "True if this ticket was incorrectly escalated"
+    }
+
+    dimension: last_escalated_to_group {
+      group_item_label: "Escalated to Group"
+      group_label: "[NEW] Escalations from this ticket"
+      type: string
+      sql: ${TABLE}.last_escalated_to_group ;;
+      description: "The group that this ticket was most recently escalated to. If there was a deescalation, this could be an L1 group"
+    }
+
+    dimension: last_escalated_to_level {
+      group_item_label: "Escalated to Level"
+      group_label: "[NEW] Escalations from this ticket"
+      type: string
+      sql: ${TABLE}.last_escalated_to_level ;;
+      description: "The level that this ticket was most recently escalated to. If there was a deescalation, this could be L1"
+    }
+
+    dimension: escalated_from_group {
+      group_item_label: "Escalated from Group"
+      group_label: "[NEW] Escalations to this ticket"
+      type: string
+      sql: ${TABLE}.escalated_from_group ;;
+      description: "The group that this ticket was escalated from."
+    }
+
+    dimension: escalated_from_level {
+      group_item_label: "Escalated from Level"
+      group_label: "[NEW] Escalations to this ticket"
+      type: string
+      sql: ${TABLE}.escalated_from_level ;;
+      description: "The level that this ticket was escalated from"
+    }
+
+    dimension: is_this_an_escalated_ticket_from_l1 {
+      group_item_label: "Escalated from L1?"
+      group_label: "[NEW] Escalations to this ticket"
+      type: yesno
+      sql: ${TABLE}.is_this_an_escalated_ticket_from_l1 ;;
+      description: "Boolean to indicate if the ticket where this was escalated from was L1."
+    }
+
+    dimension: is_this_an_escalated_ticket {
+      group_item_label: "Is an Escalated Ticket?"
+      group_label: "[NEW] Escalations to this ticket"
+      type: yesno
+      sql: ${TABLE}.is_this_an_escalated_ticket ;;
+      description: "Boolean to indicate if the ticket where this was escalated from was L1."
+    }
+
+    dimension: incorrect_escalations_from_this_ticket {
+      group_item_label: "Incorrect Escalations"
+      group_label: "[NEW] Escalations from this ticket"
+      type: number
+      sql: ${TABLE}.has_incorrect_escalation_from_this_ticket ;;
+      description: "Number of incorrect escalations from this ticket"
+    }
+
+    dimension: incorrect_zd_escalations_from_this_ticket {
+      group_item_label: "Incorrect Zendesk Escalations"
+      group_label: "[NEW] Escalations from this ticket"
+      type: number
+      sql: ${TABLE}.incorrect_zd_escalations_from_this_ticket ;;
+      description: "Number of incorrect Zendesk escalations from this ticket"
+    }
+
+    dimension: incorrect_jira_escalations_from_this_ticket {
+      group_item_label: "Incorrect Jira Escalations"
+      group_label: "[NEW] Escalations from this ticket"
+      type: number
+      sql: ${TABLE}.incorrect_jira_escalations_from_this_ticket ;;
+      description: "Number of incorrect Jira escalations from this ticket"
+    }
+
+    dimension: is_l1_customer_support_ticket {
+      group_item_label: "Is L1 Support Ticket?"
+      group_label: "» Tickets"
+      type: yesno
+      sql: ${TABLE}.is_l1_customer_support_ticket ;;
+      description: "Boolean to indicate if this ticket is considered a customer support ticket.
+      It takes into account several filters;
+      tagged 'support_ticket',
+      does not have a spam root cause,
+      the requester is not within Customer Support in Deel,
+      is not auto closed
+      is not 'Support Internal requests'"
+    }
+
 
     ######## SLAs - WAS BREACHED flags ########
 

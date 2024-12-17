@@ -102,21 +102,20 @@ view: +tickets {
   }
 
   set: ticket_escalated_detail {
-    fields: [ticket_link , created_date, status, via_channel, requester.name, subject, assignee.name, groups.name, was_incorrectly_escalated, escalator_name  ]
+    fields: [ticket_link , created_date, status, via_channel, assignee.name, groups.name, escalated_from_group, ticket_escalated_from, is_incorrectly_escalated_ticket, escalation_decline_reason]
   }
 
   set: side_ticket_escalated_detail {
-    fields: [ticket_link , created_date, status, assignee.name, groups.name, custom_root_cause_support, escalated_side_ticket_id, escalated_side_ticket_status, escalated_ticket_assignee, escalated_at_raw, escalated_ticket_handoffed_to]
+    fields: [ticket_link , created_date, status, assignee.name, groups.name, custom_root_cause_support, escalated_side_ticket_id, escalated_side_ticket_status, escalated_ticket_assignee, escalated_at_raw]
   }
 
-  #set: cs_aggregates {
-  #  fields: [first_cs_group, count_csm_emails, count_csm_internal, count_csm_client, count_csm_owned, count_csm_partner, count_csm_to_norah, rate_csm_to_norah, count_csm_norah_to_ex, count_csm_to_other
-  #  ]
-  #}
+  set: escalation_detail {
+    fields: [ticket_link , created_date, status, via_channel, assignee.name, groups.name, direct_escalations, last_escalated_to_group]
+  }
 
-  # set: score_detail {
-  #   fields: [ticket_link , created_date, status, csat_source, via_channel, subject, agent_owning_csat, agent_csat_score, csat_reason, agent_csat_followup, csat_other_feedback]
-  # }
+  set: deescalation_detail {
+    fields: [ticket_link , created_date, status, via_channel, assignee.name, groups.name, direct_deescalations, escalated_from_group]
+  }
 
   set: response_detail {
     fields: [
@@ -463,20 +462,6 @@ view: +tickets {
     description: "Custom Filter to capture tickets coming from Binance Form, ticket has a binance tag or requester has a binance email"
   }
 
-  # Customize: Define your subject category buckets
-  #dimension: subject_category {
-  #  sql: CASE
-  #      WHEN ${subject} LIKE 'Chat%' THEN 'Chat'
-  #      WHEN ${subject} LIKE 'Offline message%' THEN 'Offline Message'
-  #      WHEN ${subject} LIKE 'Phone%' THEN 'Phone Call'
-  #      ELSE 'Other'
-  #      END
-  #       ;;
-  #  description: "Custom Channel Category created from the ticket subject:
-  #                if subject contains the word 'Chat' => 'Chat'
-  #                if subject contains the word 'Offline message' => 'Offline message'
-  #                if subject contains the word 'Phone' => 'Phone Call'"
-  #}
 
   dimension: standardised_custom_employee_country {
     group_label: "Country"
@@ -603,6 +588,39 @@ view: +tickets {
     description: "Total Processing Time: True if less than 24hs between ticket TPT breached and following Comment."
   }
 
+  #### CUSTOM ESCALATION DIMENSIONS ####
+
+  dimension: is_escalated_l1_to_l2 {
+    group_label: "[NEW] Escalations from this ticket"
+    type: yesno
+    sql: ${direct_escalations} > 0 and ${is_l1_customer_support_ticket} = true;;
+    description: "True if ticket was escalated from L1"
+  }
+
+  dimension: has_escalations {
+    label: "Has Any Escalations?"
+    group_label: "[NEW] Escalations from this ticket"
+    type: yesno
+    sql: ${direct_escalations} > 0 ;;
+    description: "True if ticket was escalated to either ZD or Jira"
+  }
+
+  dimension: has_zd_escalations {
+    label: "Has ZD Escalations?"
+    group_label: "[NEW] Escalations from this ticket"
+    type: yesno
+    sql: ${direct_zd_escalations} > 0 ;;
+    description: "True if ticket was escalated to Zendesk"
+  }
+
+  dimension: has_jira_escalations {
+    label: "Has Jira Escalations?"
+    group_label: "[NEW] Escalations from this ticket"
+    type: yesno
+    sql: ${direct_jira_escalations} > 0 ;;
+    description: "True if ticket was escalated to Jira"
+  }
+
 
   #### CUSTOM ABSORPTION DIMENSIONS ####
 
@@ -611,6 +629,15 @@ view: +tickets {
     group_label: "Absorption"
     type: yesno
     sql: ${TABLE}.ticket_absorbed_by is not null;;
+    description: "True if ticket is 'inbound',RC is not 'other__random/spam__random/spam' & doesnt have any of these tags 'alicia_auto_closed', 'ex_email_auto_closed', 'email_auto_closed', 'closed_thread_auto_closed', 'non-monitored_notification', 'gabriella_auto_closed'
+    Business Owner: Hamdy Mohamed."
+  }
+
+  dimension: is_absorbed_v2 {
+    label: "Is Ticket Absorbed?"
+    group_label: "Absorption V2"
+    type: yesno
+    sql: ${absorbed_by_level} is not null;;
     description: "True if ticket is 'inbound',RC is not 'other__random/spam__random/spam' & doesnt have any of these tags 'alicia_auto_closed', 'ex_email_auto_closed', 'email_auto_closed', 'closed_thread_auto_closed', 'non-monitored_notification', 'gabriella_auto_closed'
     Business Owner: Hamdy Mohamed."
   }
@@ -624,11 +651,29 @@ view: +tickets {
     Business Owner: Hamdy Mohamed."
   }
 
+  dimension: is_l1_absorbed_v2 {
+    label: "Is Ticket L1 Absorbed?"
+    group_label: "Absorption V2"
+    type: yesno
+    sql: ${absorbed_by_level} = 'L1';;
+    description: "True if ticket is 'inbound',RC is not 'other__random/spam__random/spam' , doesnt have any of these tags 'alicia_auto_closed', 'ex_email_auto_closed', 'email_auto_closed', 'closed_thread_auto_closed', 'non-monitored_notification', 'gabriella_auto_closed', 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility', 'escalated_to_fintech' and solved by groups categories ('L1 Support', 'L2 Support')
+    Business Owner: Hamdy Mohamed."
+  }
+
   dimension: is_l2_absorbed{
     label: "Is Ticket L2 Absorbed?"
     group_label: "Absorption"
     type: yesno
     sql: ${TABLE}.ticket_absorbed_by = 'L2';;
+    description: "True if ticket is 'inbound',RC is not 'other__random/spam__random/spam' , has 'escalated_from_support' tag but doesnt have any of these tags 'alicia_auto_closed', 'ex_email_auto_closed', 'email_auto_closed', 'closed_thread_auto_closed', 'non-monitored_notification', 'gabriella_auto_closed' and not solved by groups categories ('L1 Support', 'L2 Support')
+    Business Owner: Hamdy Mohamed."
+  }
+
+  dimension: is_l2_absorbed_v2 {
+    label: "Is Ticket L2 Absorbed?"
+    group_label: "Absorption V2"
+    type: yesno
+    sql: ${absorbed_by_level} = 'L2';;
     description: "True if ticket is 'inbound',RC is not 'other__random/spam__random/spam' , has 'escalated_from_support' tag but doesnt have any of these tags 'alicia_auto_closed', 'ex_email_auto_closed', 'email_auto_closed', 'closed_thread_auto_closed', 'non-monitored_notification', 'gabriella_auto_closed' and not solved by groups categories ('L1 Support', 'L2 Support')
     Business Owner: Hamdy Mohamed."
   }
@@ -5143,12 +5188,40 @@ view: +tickets {
     Business Owner: Hamdy Mohamed."
   }
 
+  measure: count_absorbed_v2{
+    label: "Count Absorbed"
+    group_label: "Absorption V2"
+    type: count_distinct
+    filters: {
+      field: is_absorbed_v2
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count tickets that are considered L1 or L2 absorbed
+    Business Owner: Hamdy Mohamed."
+  }
+
   measure: count_l1_absorbed{
     label: "Count L1 Absorbed"
     group_label: "Absorption"
     type: count_distinct
     filters: {
       field: is_l1_absorbed
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count tickets that are considered L1 absorbed
+    Business Owner: Hamdy Mohamed."
+  }
+
+  measure: count_l1_absorbed_v2 {
+    label: "Count L1 Absorbed"
+    group_label: "Absorption V2"
+    type: count_distinct
+    filters: {
+      field: is_l1_absorbed_v2
       value: "Yes"
     }
     sql: ${id};;
@@ -5171,11 +5244,36 @@ view: +tickets {
     Business Owner: Hamdy Mohamed."
   }
 
+  measure: count_l2_absorbed_v2 {
+    label: "Count L2 Absorbed"
+    group_label: "Absorption V2"
+    type: count_distinct
+    filters: {
+      field: is_l2_absorbed_v2
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count tickets that are considered L2 absorbed
+    Business Owner: Hamdy Mohamed."
+  }
+
   measure: pct_l1_absorbed {
     label: "% L1 Absorbed"
     group_label: "Absorption"
     type: number
     sql: ${count_l1_absorbed} / nullif(${count_absorbed}, 0) ;;
+    value_format_name: percent_1
+    drill_fields: [ticket_detail*]
+    description: "Percentage of tickets L1 absorbed
+    Business Owner: Hamdy Mohamed."
+  }
+
+  measure: pct_l1_absorbed_v2 {
+    label: "% L1 Absorbed"
+    group_label: "Absorption V2"
+    type: number
+    sql: ${count_l1_absorbed_v2} / nullif(${count_absorbed_v2}, 0) ;;
     value_format_name: percent_1
     drill_fields: [ticket_detail*]
     description: "Percentage of tickets L1 absorbed
@@ -5193,7 +5291,186 @@ view: +tickets {
     Business Owner: Hamdy Mohamed."
   }
 
+  measure: pct_l2_absorbed_v2 {
+    label: "% L2 Absorbed"
+    group_label: "Absorption V2"
+    type: number
+    sql: ${count_l2_absorbed_v2} / nullif(${count_absorbed_v2}, 0) ;;
+    value_format_name: percent_1
+    drill_fields: [ticket_detail*]
+    description: "Percentage of tickets L2 absorbed
+    Business Owner: Hamdy Mohamed."
+  }
 
+  ##### NEW ESCALATIONS MEASURES #####
+
+  measure: count_l1_to_l2_escalated_tickets {
+    label: "Count L1 Escalated to L2"
+    group_label: "Escalations V2"
+    type: count_distinct
+    filters: {
+      field: is_escalated_l1_to_l2
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [escalation_detail*]
+    description: "Count of tickets that were escalated from L1"
+  }
+
+  measure: count_l1_customer_support_tickets {
+    label: "Count L1 Support Tickets"
+    group_label: "Count"
+    type: count_distinct
+    filters: {
+      field: is_l1_customer_support_ticket
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count of tickets that are L1 Support tickets"
+  }
+
+  measure: count_tickets_with_escalations {
+    label: "Count Tickets with Any Escalations"
+    group_label: "Escalations V2"
+    type: count_distinct
+    filters: {
+      field: has_escalations
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [escalation_detail*]
+    description: "Count of tickets that were escalated"
+  }
+
+  measure: count_tickets_with_zd_escalations {
+    label: "Count Tickets with ZD Escalations"
+    group_label: "Escalations V2"
+    type: count_distinct
+    filters: {
+      field: has_zd_escalations
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [escalation_detail*]
+    description: "Count of tickets that were escalated to Zendesk"
+  }
+
+  measure: count_tickets_with_jira_escalations {
+    label: "Count Tickets with Jira Escalations"
+    group_label: "Escalations V2"
+    type: count_distinct
+    filters: {
+      field: has_jira_escalations
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [escalation_detail*]
+    description: "Count of tickets that were escalated to Jira"
+  }
+
+  measure: escalation_rate_cx_to_l2_v2 {
+    label: "Escalation Rate (CX to L2)"
+    group_label: "Escalations V2"
+    type: number
+    value_format: "0.00%"
+    sql: ${count_l1_to_l2_escalated_tickets} / nullif(${count_l1_customer_support_tickets},0);;
+    drill_fields: [escalation_detail*]
+    description: "Number of tickets that started in L1 Support, that were escalated (this is the opposite of Absorption Rate)"
+  }
+
+  measure: count_escalations {
+    label: "Count All Escalations"
+    group_label: "Escalations V2"
+    type: sum
+    sql: ${direct_escalations};;
+    drill_fields: [escalation_detail*]
+    description: "Total number of escalations, including ZD and Jira"
+  }
+
+  measure: count_escalations_to_zd {
+    label: "Count Escalations to ZD"
+    group_label: "Escalations V2"
+    type: sum
+    sql: ${direct_zd_escalations};;
+    drill_fields: [escalation_detail*]
+    description: "Total number of escalations to ZD"
+  }
+
+  measure: count_escalations_to_jira {
+    label: "Count Escalations to Jira"
+    group_label: "Escalations V2"
+    type: sum
+    sql: ${direct_jira_escalations};;
+    drill_fields: [escalation_detail*]
+    description: "Total number of escalations to Jira"
+  }
+
+  measure: count_incorrectly_escalated_tickets {
+    label: "Count Incorrectly Escalated Tickets"
+    group_label: "Escalations V2"
+    type: count_distinct
+    sql: ${id};;
+    filters: {
+      field: is_incorrectly_escalated_ticket
+      value: "Yes"
+    }
+    drill_fields: [ticket_escalated_detail*]
+    description: "Total number of tickets that were escalated incorrectly"
+  }
+
+  measure: count_escalated_tickets {
+    label: "Count Escalated ZD Tickets"
+    group_label: "Escalations V2"
+    type: count_distinct
+    sql: ${id};;
+    filters: {
+      field: is_this_an_escalated_ticket
+      value: "Yes"
+    }
+    drill_fields: [ticket_escalated_detail*]
+    description: "Total number of tickets that were escalated"
+  }
+
+  measure: pct_incorrectly_escalated {
+    label: "Incorrect Escalation Rate"
+    group_label: "Escalations V2"
+    type: number
+    value_format: "0.00%"
+    sql: ${count_incorrectly_escalated_tickets} / nullif(${count_escalated_tickets},0);;
+    drill_fields: [ticket_escalated_detail*]
+    description: "Number of escalated tickets that were declined and de-escalated"
+  }
+
+  measure: pct_tickets_with_escalations {
+    label: "Escalation Rate (any team)"
+    group_label: "Escalations V2"
+    type: number
+    value_format: "0.00%"
+    sql: ${count_tickets_with_escalations} / nullif(${count},0);;
+    drill_fields: [escalation_detail*]
+    description: "Number of tickets that have an escalation out of all tickets"
+  }
+
+  measure: pct_tickets_with_zd_escalations {
+    label: "Escalation Rate to ZD"
+    group_label: "Escalations V2"
+    type: number
+    value_format: "0.00%"
+    sql: ${count_tickets_with_zd_escalations} / nullif(${count},0);;
+    drill_fields: [escalation_detail*]
+    description: "Number of tickets that have escalations to Zendesk out of all tickets"
+  }
+
+  measure: pct_tickets_with_jira_escalations {
+    label: "Escalation Rate to Jira"
+    group_label: "Escalations V2"
+    type: number
+    value_format: "0.00%"
+    sql: ${count_tickets_with_jira_escalations} / nullif(${count},0);;
+    drill_fields: [escalation_detail*]
+    description: "Number of tickets that have escalations to Jira out of all tickets"
+  }
 
 
   ###############
