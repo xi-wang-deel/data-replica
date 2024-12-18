@@ -11,8 +11,4 @@ select
 from {database}.information_schema.columns --noqa: PRS
 where
     regexp_like(concat(table_catalog, '.', table_schema, '.', table_name), '{schema_table_regexp}')
-    and (
-        column_name like '%_ID'
-        or column_name like '%_KEY'
-        or column_name like 'PK'
-    )
+    and regexp_like(column_name, '{columns_regexp}')

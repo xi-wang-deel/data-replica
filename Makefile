@@ -52,6 +52,9 @@ setup-env-vars: verify-zshrc
 	done
 	@grep -q "export DBT_PROFILES_DIR=" ~/.zshrc || echo "export DBT_PROFILES_DIR=~/.dbt" >> ~/.zshrc
 	@grep -q "export DBT_PROJECT_DIR=" ~/.zshrc || echo "export DBT_PROJECT_DIR=$(shell pwd)/dbt" >> ~/.zshrc
+	@grep -q 'export PATH=$(PATH):/usr/local/lib/node_modules' ~/.zshrc || echo 'export PATH=$(PATH):/usr/local/lib/node_modules' >> ~/.zshrc
+	@grep -q 'export PATH=$(PATH):$(npm config get prefix)/bin' ~/.zshrc || echo 'export PATH=$(PATH):$(npm config get prefix)/bin' >> ~/.zshrc
+
 	@grep -q "alias dbtc=" ~/.zshrc || echo "alias dbtc='dbt --cache-selected-only'" >> ~/.zshrc
 	@echo "Updated ~/.zshrc with Snowflake environment variables (if not already present)"
 

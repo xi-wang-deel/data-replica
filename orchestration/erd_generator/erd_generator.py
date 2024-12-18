@@ -175,6 +175,7 @@ def list_snowflake_objects(dbt_model_selector: str) -> List[dict[str, Any]]:
 
 def get_objects_list_column_information(
     snowflake_objects_list: List[Dict],
+    selected_columns: str
 ) -> List[Dict[str, str]]:
     """
     Return the list of all columns of a snowflake object list.
@@ -182,14 +183,21 @@ def get_objects_list_column_information(
     # create regexp to search for all snowflake objects' columns
     schema_table_regexp = "|".join(
         [
-            f"{obj.get('database').upper()}.{obj.get('schema').upper()}.{obj.get('node_alias').upper()}"
+            f"{obj.get('database').upper()}."
+            f"{obj.get('schema').upper()}."
+            f"{obj.get('node_alias').upper() if obj.get('node_alias') else obj.get('node_name').upper()}"
             for obj in snowflake_objects_list
         ]
     )
-    with open(SNOWFLAKE_OBJECT_COLUMN_INFOS_FILE, "r") as f:
+
+    columns_regexp = ".*_ID|.*_KEY|PK|"
+    if selected_columns == "all":
+        columns_regexp = ".*"
+
+    with (open(SNOWFLAKE_OBJECT_COLUMN_INFOS_FILE, "r") as f):
         template_subquery = f.read().replace(
-            "{schema_table_regexp}", schema_table_regexp
-        )
+            "{schema_table_regexp}", schema_table_regexp).replace(
+            "{columns_regexp}", columns_regexp)
 
     unioned_query = str()
     for database in DATABASES_LIST:
@@ -313,7 +321,9 @@ def generate_object_ddl_statement(obj, fk_nodes_schema_mapping, snowflake_object
 
     ddl_statement = (
         f"CREATE OR REPLACE TRANSIENT TABLE "
-        f"{obj.get('schema').upper()}.{obj.get('node_alias').upper()} ( \n"
+        f"{obj.get('schema').upper()}."
+        f"{obj.get('node_alias').upper() if obj.get('node_alias') else obj.get('node_name').upper()}"
+        f" ( \n"
     )
     if obj.get("columns_information"):
         for col in obj.get("columns_information"):
@@ -339,7 +349,7 @@ def generate_object_ddl_statement(obj, fk_nodes_schema_mapping, snowflake_object
     return ddl_statement
 
 
-def generate_sql_file_ddl_statements(dbt_model_selector: str, combined_ddl_file: str):
+def generate_sql_file_ddl_statements(dbt_model_selector: str, combined_ddl_file: str, selected_columns: str):
     """
     Generate SQL file with combined DDL statements of all dbt models selected
     """
@@ -350,7 +360,8 @@ def generate_sql_file_ddl_statements(dbt_model_selector: str, combined_ddl_file:
     )
     fk_nodes_schema_mapping = {elem.get('node_name'): elem.get('schema') for elem in snowflake_objects_list}
     objects_list_column_information = get_objects_list_column_information(
-        snowflake_objects_list
+        snowflake_objects_list=snowflake_objects_list,
+        selected_columns=selected_columns
     )
     for obj in snowflake_objects_list:
         yml_content = read_model_description_yml_dbt_file(
@@ -448,14 +459,14 @@ def ensure_directory_exists(directory):
 
 
 def generate_erd(
-    dbt_model_selector: str, dbdocs_project_name: str, dbdocs_project_password: str
+    dbt_model_selector: str, dbdocs_project_name: str, dbdocs_project_password: str, selected_columns: str
 ):
     ensure_dbdocs_access_token_is_defined()
     ensure_directory_exists(OUTPUT_DIR)
     logger.info(f"Output directory: {OUTPUT_DIR}")
 
     generate_sql_file_ddl_statements(
-        dbt_model_selector=dbt_model_selector, combined_ddl_file=SQL_FILE
+        dbt_model_selector=dbt_model_selector, combined_ddl_file=SQL_FILE, selected_columns=selected_columns
     )
 
     run_sql2dbml(sql_file=SQL_FILE, dml_file=DBML_FILE)
@@ -508,6 +519,14 @@ def main():
         help="""Select dbt models (just like a dbt run command). Can be a dbt folder as well""",
     )
 
+    parser.add_argument(
+        "-c",
+        "--columns",
+        type=str,
+        default="ids",
+        help="""Select columns to be included in the ERD. all: all columns, ids: only primary keys and foreign keys""",
+    )
+
     args = parser.parse_args()
     if not args.project_name:
         raise ValueError(
@@ -521,6 +540,7 @@ def main():
         dbt_model_selector=args.select,
         dbdocs_project_name=args.project_name,
         dbdocs_project_password=args.password,
+        selected_columns=args.columns,
     )
 
 

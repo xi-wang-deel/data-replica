@@ -20,6 +20,7 @@ In broad terms, here are the steps involved in this code:
 To generate the ERD, execute the command `generate_erd` from the `dbt/` folder.
 Arguments available for the `generate_erd` command: 
 - `-s` (`--selector`, required): Select dbt models (just like a dbt run command). Can be a dbt folder as well.
+- `-c` (`--columns`): Select columns to be included in the ERD. all: all columns, ids: only primary keys and foreign keys. Default is ids 
 - `-n` (`--project-name`): sets dbdocs project's name to create.
 - `-p` (`--password`): sets password for dbdocs project protection (by default projects are accessible publicly. You'll need to share the password with people who want to view the ERD)
 
@@ -62,7 +63,25 @@ They are not required in our dbt project.
 
 
 ## Troubleshooting 
-### Issues with token validationwhen login to dbdocs: 
+
+### `generate_erd` command not found 
+```
+zsh: command not found: generate_erd
+```
+From the root `data/` folder, **run `make venv-setup` and close terminal.** Then try running again `generate_erd` from the `dbt/` directory in a new terminal.
+
+### Issue when installing dbdocs package: 
+```
+FileNotFoundError: [Errno 2] No such file or directory: 'dbdocs'
+```
+Add the following two lines in your local `~/.zshrc` file:
+```
+export PATH="$PATH:/usr/local/lib/node_modules"
+export PATH="$PATH:$(npm config get prefix)/bin"
+```
+
+
+### Issue with token validation when login to dbdocs: 
 ```
 ✖ Validate token
  ›   Error: Invalid token. Please login again and/or check your DBDOCS_TOKEN.
@@ -71,11 +90,6 @@ subprocess.CalledProcessError: Command '['dbdocs', 'build', 'outputs/erd_creatio
 ```
 **Deactivate VPN and run command again**. Once dbdocs project is generated you can reactivate VPN again
 
-### `generate_erd` command not found 
-```
-zsh: command not found: generate_erd
-```
-From the root `data/` folder, **run `make venv-setup` and close terminal.** Then try running again `generate_erd` from the `dbt/` directory in a new terminal.
 
 
 ## Current limitations
