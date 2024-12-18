@@ -47,6 +47,7 @@ logger = logging.getLogger("airflow.task")
 def on_dbt_success_callback(context):
     logger.info("The dbt models were successfully executed, cleaning delete_dups_query variable.")
     context["task_instance"].xcom_push(key="dbt_executed_successfully", value=True)
+    slack.send_dbt_failure_alert(context)
     Variable.set("delete_dups_query", "")
 
 
@@ -74,9 +75,10 @@ def on_dbt_failure_callback(context):
         dbt_log_path = os.environ["DBT_LOG_PATH"]
         upload_dbt_log_to_s3(dbt_log_path)
     except Exception as e:
-        slack.send_dbt_failure_alert(context)
         Variable.set("delete_dups_query", "")
         raise e
+    finally:
+        slack.send_dbt_failure_alert(context)
 
 
 def branch_execution(**context):
