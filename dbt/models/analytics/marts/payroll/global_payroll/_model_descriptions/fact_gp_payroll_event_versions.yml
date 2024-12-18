@@ -1,0 +1,82 @@
+version: 2
+
+models:
+  - name: fact_gp_payroll_event_versions
+    config:
+      group: payroll
+    description:  |
+
+      Fact model with payroll version information of each payroll cycle, users with payroll actions and actions date. 
+      Only for Global Payroll
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_deel_employment__payroll_event_versions__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("stg_deel_employment__payroll_event_versions__payroll_event_id") }}
+
+      - name: approved_by
+        description: |
+          {{ doc("stg_deel_employment__payroll_event_versions__approved_by") }}
+
+      - name: published_by
+        description: |
+          {{ doc("stg_deel_employment__payroll_event_versions__published_by") }}
+
+      - name: rejected_by
+        description: |
+          {{ doc("stg_deel_employment__payroll_event_versions__rejected_by") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_employment__payroll_event_versions__status") }}
+
+      - name: submitted_by
+        description: |
+          {{ doc("stg_deel_employment__payroll_event_versions__submitted_by") }}
+
+      - name: version
+        description: |
+          {{ doc("stg_deel_employment__payroll_event_versions__version") }}
+
+      - name: approved_at
+        description: |
+          {{ doc("stg_deel_employment__payroll_event_versions__approved_at") }}
+
+      - name: published_at
+        description: |
+          {{ doc("stg_deel_employment__payroll_event_versions__published_at") }}
+
+      - name: rejected_at
+        description: |
+          {{ doc("stg_deel_employment__payroll_event_versions__rejected_at") }}
+
+      - name: submitted_at
+        description: |
+          {{ doc("stg_deel_employment__payroll_event_versions__submitted_at") }}
+
+      - name: rejection_reason
+        description: |
+          {{ doc("stg_deel_employment__payroll_event_versions__rejection_reason") }}
+
+      - name: submitter_email
+        description: |
+          {{ doc("fact_gp_payroll_event_versions__submitter_email") }}
+
+      - name: approver_email
+        description: |
+          {{ doc("fact_gp_payroll_event_versions__approver_email") }}
+
+      - name: rejector_email
+        description: |
+          {{ doc("fact_gp_payroll_event_versions__rejector_email") }}
+
+      - name: publisher_email
+        description: |
+          {{ doc("fact_gp_payroll_event_versions__publisher_email") }}

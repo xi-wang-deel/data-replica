@@ -6,7 +6,8 @@ models:
       group: payroll
     description: |
 
-      Table description: This staging model captured all versions of each payroll cycle and their status
+      Staging model with payroll version information of each payroll cycle, users with payroll actions and actions date. 
+      Only for Global Payroll
 
     columns:
       - name: unique_key
