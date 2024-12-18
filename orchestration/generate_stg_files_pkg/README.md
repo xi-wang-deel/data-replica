@@ -3,6 +3,8 @@
 ## Context  
 `generate_stg_files` is a utility script designed to streamline the creation of staging files in a dbt project. It generates `sql`, `yml`, and `md` files based on input configurations, adhering to predefined templates based on our internal dbt standards.
 
+Demo Video 🎦: [generate_stg_files Demo Video](https://drive.google.com/file/d/1SoroP1SsfiXoYqzNu1yqaAybP7fOTZZK/view?usp=sharing)
+
 ## Technical Details  
 
 ### Procedure  
