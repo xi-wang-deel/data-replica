@@ -6,16 +6,25 @@ with dim_organization as (
         or account_id is not null
         or is_deel_it_enabled
 ),
+zendesk_tickets as (
+    select t.*
+    from analytics.zendesk.zendesk_support_deel__tickets t
+),
+
+latest_timestamp as (
+    select max(created_at) as latest_created_at
+    from zendesk_tickets
+),
 
 processed_tickets as (
     select t.*
-    from analytics.zendesk.zendesk_support_deel__tickets t
+    from zendesk_tickets t
     left join analytics.zendesk.zendesk_support_deel__groups g
         on t.group_id = g.group_id
-
+    cross join latest_timestamp lt
     where
-        t.created_at >= dateadd(day, -1, current_date())
-        and t.created_at < dateadd(day, 2, dateadd(day, -1, current_date()))
+         t.created_at >= dateadd(hour, -2, lt.latest_created_at)
+        and t.created_at <= lt.latest_created_at
         and t.all_tags_aggregated like '%support^_ticket%' escape '^'
         and t.status != 'deleted'
         and (g.name not like '%Client Pod%' and g.name not like '%Client Senior%' or g.name is null)
@@ -63,14 +72,14 @@ aggregated_data as (
         on coalesce(requester.profile_organization_id, latest_ticket.ticket_linked_organization_id) = organization.organization_id
     left join analytics.core.dim_profile enduser_profile
         on requester.email = enduser_profile.email
-    where latest_ticket.ticket_count > 5
+    where latest_ticket.ticket_count > 2
     qualify row_number() over (partition by latest_ticket.requester_id order by latest_ticket_date desc) = 1
 )
 
 select
     ':bell: *Support Alert: ' || profile_first_name || '* :bell:\n' ||
     slack_group_user_id || '\n\n' ||
-    '>*Ticket Count:* ' || profile_first_name || ' has reached out *' || ticket_count || ' times* to support in 2 days. Please review and respond.\n' ||
+    '>*Ticket Count:* ' || profile_first_name || ' has reached out *' || ticket_count || ' times* to support in the last 2 hours. Please review and respond.\n' ||
     '>*Latest Ticket:* ' || latest_ticket_link || '\n' ||
     '>*Contract Link:* ' || contract_link || '\n' ||
     '>*Country:* ' || requester_country || '\n' ||
