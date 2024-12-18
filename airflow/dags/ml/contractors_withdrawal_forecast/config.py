@@ -56,7 +56,7 @@ INPUT_QUERY_PAY_IN_TO_PAYOUT_TABLE_NAME = 'ic_forecast_model_input_payin_to_payo
 ####################
 ### DATA OUTPUTS ###
 ####################
-OUTPUT_DB = 'dev_transformation'
+OUTPUT_DB = 'transformation'
 OUTPUT_SCHEMA = 'machine_learning_deel'
 OUTPUT_TABLE_LIST = {
     'daily_payin': 'ic_forecast_model_output_daily_payin_snapshot',
