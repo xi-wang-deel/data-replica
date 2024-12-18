@@ -3,7 +3,7 @@
 {{
   config(
     materialized = 'table',
-    unique_key = 'legal_entity_id',
+    unique_key = 'unique_key',
     schema = 'fintech',
     tags = ['hourly']
   )
@@ -19,9 +19,10 @@ with client_wallet_accounts as (
         status_error_description,
         status_error_description_details,
         currency,
-        created_at
+        created_at,
+        account_type
     from {{ ref('stg_deel_fin_account_factory__accounts') }}
-    where account_type = 'BUSINESS_CONTRACTOR'
+    where account_type in ('BUSINESS_CONTRACTOR', 'BUSINESS')
 ),
 
 client_tnc_tasks as (
@@ -49,7 +50,8 @@ client_wallets_join as (
         client_wallet_accounts.status_reason,
         client_wallet_accounts.status_error_description,
         client_wallet_accounts.status_error_description_details,
-        client_wallet_accounts.created_at
+        client_wallet_accounts.created_at,
+        client_wallet_accounts.account_type
     from client_wallet_accounts
         full outer join client_tnc_tasks
             on client_wallet_accounts.legal_entity_id = client_tnc_tasks.legal_entity_id
@@ -69,9 +71,11 @@ client_wallet_enablement as (
 final as (
     select
         -- IDs
+        {{ dbt_utils.generate_surrogate_key(['client_wallets_join.legal_entity_id' , 'client_wallets_join.account_type', 'client_wallets_join.status']) }} as unique_key,
         client_wallets_join.provider_wallet_id,
         client_wallets_join.legal_entity_id,
         -- Strings
+        client_wallets_join.account_type,
         client_wallets_join.provider,
         client_wallets_join.currency,
         client_wallets_join.status,

@@ -3,7 +3,7 @@
 {{
   config(
     materialized = 'view',
-    unique_key = 'legal_entity_id',
+    unique_key = 'unique_key',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'payments',
     tags = ['hourly']
@@ -13,9 +13,11 @@
 with final as (
     select
         -- IDs
+        unique_key,
         provider_wallet_id,
         legal_entity_id,
         -- Strings
+        account_type,
         provider,
         currency,
         status,

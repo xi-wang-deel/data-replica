@@ -1,5 +1,9 @@
  # int_client_wallets
 
+{% docs int_client_wallets__unique_key %}
+Unique Key consisting of legal_entity_id, account_type and status
+{% enddocs %}
+
 {% docs int_client_wallets__legal_entity_id %}
 Foreign key referencing the LegalEntities table.
 {% enddocs %}
@@ -34,4 +38,11 @@ Timestamp when the terms and conditions were accepted.
 
 {% docs int_client_wallets__created_at %}
 Account created timestamp
+{% enddocs %}
+
+{% docs int_client_wallets__account_type %}
+Account Type. 
+BUSINESS_CONTRACTOR: Clients with Contractors
+BUSINESS: US Payroll Clients
+null: Clients with no wallet yet
 {% enddocs %}

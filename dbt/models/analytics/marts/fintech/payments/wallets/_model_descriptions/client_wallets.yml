@@ -9,12 +9,16 @@ models:
       Tracks client wallets at the 'account' granularity. Dimension table
 
     columns:
-      - name: legal_entity_id
+      - name: unique_key
         description: |
-          {{ doc("int_client_wallets__legal_entity_id") }}
+          {{ doc("int_client_wallets__unique_key") }}
         data_tests:
           - unique
           - not_null
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("int_client_wallets__legal_entity_id") }}
 
       - name: provider_wallet_id
         description: |
@@ -59,3 +63,7 @@ models:
       - name: status_error_description_details
         description: |
           {{ doc("stg_deel_fin_account_factory__accounts__status_error_description_details") }}
+
+      - name: account_type
+        description: |
+          {{ doc("int_client_wallets__account_type") }}
