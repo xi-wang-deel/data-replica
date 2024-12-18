@@ -674,7 +674,7 @@
 - name: ddd_skysystems_ic_work_w_time_tracked
   owner: data_platform
   type: send_query_results
-  schedule_interval: '0 9 * * 1/2'
+  schedule_interval: '30 8 1,15 * *'
   channel: U07SZJJF3NG # User ID for Nicole Flaherty, CSM for SkySystems
   message: |
     Here is the bi-weekly SkySystems report on PAYG IC_WORK invoices and Time Tracked per Contract.
