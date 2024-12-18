@@ -945,6 +945,35 @@ eor__eor_offboarding_cost_calculator__cte1 as ( -- final calculation for EOR Off
     group by all
 ),
 
+-- final calculation for Organizations using the EOR Bulk Cost Calculator
+eor__eor_bulk_cost_calculator__cte1 as ( -- final calculation for EOR Bulk Cost Calculator Usage
+    select
+        acc.date as date,
+        acc.organization_id,
+        'eor' as feature_category,
+        'eor_bulk_cost_calculator' as feature_name,
+        'is_org_a_bulk_cost_calculator_user' as input_metric_1_name,
+        'orgs_with_active_eor_contracts' as input_metric_2_name,
+        'is_org_a_bulk_cost_calculator_user' as output_metric_name,
+        coalesce(iofd.metric_result, 0) as input_metric_1,
+        1::integer as input_metric_2,
+        round(input_metric_1 / nullif(input_metric_2, 0), 2) as output_metric,
+        case
+            when output_metric > 0 then 'adopted'
+            else 'no_adoption'
+        end as adoption_status,
+        coalesce(adoption_status = 'adopted', false) as is_adopted
+    from active_contract_counts as acc
+        left join {{ ref('int_organization_features_daily') }} as iofd
+            on
+                acc.date = iofd.reporting_date
+                and acc.organization_id = iofd.organization_id
+                and iofd.feature_name = 'eor_bulk_cost_calculator'
+    where
+        acc.eor_contracts_active > 0
+    group by all
+),
+
 fintech__client_payment_autopay as (
     select
         acc.date,
@@ -2293,6 +2322,11 @@ feature_metric_union as (
 
     select *
     from eor__eor_offboarding_cost_calculator__cte1
+
+    union all
+
+    select *
+    from eor__eor_bulk_cost_calculator__cte1
 
     union all
 

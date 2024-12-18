@@ -289,6 +289,28 @@ eor_offboarding_cost_calculator___is_org_an_offboarding_cost_calculator_user as 
 
 ),
 
+-- CTE for the is_org_a_bulk_cost_calculator_user metric
+-- Only counts contracts with calculator usage between 90 days prior to the reporting_date and the reporting_date itself
+eor_bulk_cost_calculator___is_org_a_bulk_cost_calculator_user as (
+
+    select
+        org.reporting_date::date as start_date,
+        org.reporting_date::date as end_date,
+        org.organization_id,
+        'eor' as feature_category,
+        'eor_bulk_cost_calculator' as feature_name,
+        'is_org_a_bulk_cost_calculator_user' as metric_name,
+        1::integer as metric_result
+    from daily_organization_spine as org
+        inner join {{ ref('int_amplitude_events') }} as evt
+            on
+                org.organization_id = evt.organization_id
+                and lower(evt.event_type) = 'eor cost calculator - start multi employee cost calculation'
+                and evt.event_at::date between org.reporting_date::date - 90 and org.reporting_date::date
+    group by all
+
+),
+
 /*  one row per activity by organization and integration_category
     organization is considered to be active for the entire month by definition */
 integrations__count_active_orgs as (
@@ -976,6 +998,11 @@ organization_feature_union as ( -- Union all organization feature CTE's into one
 
     select *
     from eor_offboarding_cost_calculator___is_org_an_offboarding_cost_calculator_user
+
+    union all
+
+    select *
+    from eor_bulk_cost_calculator___is_org_a_bulk_cost_calculator_user
 
     union all
 
