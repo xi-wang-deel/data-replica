@@ -35,16 +35,16 @@ MODELS_CONFIG = {
             "DEEL_LAST_PREPAID_INVOICE_PAYMENT_DATE": "Deel_Last_Prepaid_Invoice_Payment_Date__c",
         },
     },
-    # "cross_sell_eligibility": {
-    #     "table_name": "OUTBOUND_INTEGRATIONS.DBT_OUTBOUND_SALESFORCE.outbound_salesforce_cross_sell_eligibility",
-    #     "pk": "Account__c",
-    #     "ingestion_type": "delete_insert",
-    #     "salesforce_object": "CrossSellEligibility__c",
-    #     "column_mappings": {
-    #         "account_id": "Account__c",
-    #         "product_name_id": "Product__c",
-    #     },
-    # },
+    "cross_sell_eligibility": {
+        "table_name": "OUTBOUND_INTEGRATIONS.DBT_OUTBOUND_SALESFORCE.outbound_salesforce_cross_sell_eligibility",
+        "pk": "Account__c",
+        "ingestion_type": "delete_insert",
+        "salesforce_object": "CrossSellEligibility__c",
+        "column_mappings": {
+            "account_id": "Account__c",
+            "product_name_id": "Product__c",
+        },
+    },
     "referral": {
         "table_name": "OUTBOUND_INTEGRATIONS.DBT_OUTBOUND_SALESFORCE.outbound_salesforce_referral",
         "pk": "Unique_Key__c",
