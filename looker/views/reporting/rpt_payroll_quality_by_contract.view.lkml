@@ -345,53 +345,62 @@ view: rpt_payroll_quality_by_contract {
 
   dimension: was_payroll_submission_late_more_than_2days {
     type: yesno
+    group_label: "Satisfactory Events"
     sql: ${TABLE}.was_payroll_submission_late_more_than_2days ;;
     description: "TRUE if the client payroll submission was later than 2 days compared to the expected submission date on the calendar"
   }
 
   dimension: has_payslip_published_ontime {
     type: yesno
+    group_label: "Perfect Events"
     sql: ${TABLE}.has_payslip_published_ontime ;;
     description: "Boolean flag indicates if the contract has payslips published ontime"
   }
 
   dimension: has_payslip_reuploaded_after_publishing_date {
     type: yesno
+    group_label: "Satisfactory Events"
     sql: ${TABLE}.has_payslip_reuploaded_after_publishing_date ;;
     description: "TRUE if the contract in that cycle has any payslip reuploaded after the expected publishing date"
   }
 
   dimension: has_payslip_deleted {
     type: yesno
+    group_label: "Bad Events"
     sql: ${TABLE}.has_payslip_deleted ;;
     description: "TRUE if the contract in that cycle has any payslip deleted"
   }
 
   dimension: has_single_g2n_uploaded {
     type: yesno
+    group_label: "Perfect Events"
     sql: ${TABLE}.has_single_g2n_uploaded ;;
     description: "TRUE if the cycle only has one g2n report uploaded"
   }
 
   dimension: has_single_liability_uploaded {
     type: yesno
+    group_label: "Perfect Events"
     sql: ${TABLE}.has_single_liability_uploaded ;;
     description: "TRUE if the cycle only has one liability report uploaded"
   }
 
   dimension: was_rejected_by_client {
     type: yesno
+    group_label: "Perfect Events"
     sql: ${TABLE}.was_rejected_by_client ;;
     description: "TRUE if the cycle has any rejection from a client user"
   }
 
   dimension: was_payroll_reverted {
     type: yesno
+    group_label: "Satisfactory Events"
     sql: ${TABLE}.was_payroll_reverted ;;
     description: "TRUE if the cycle has any payroll revert timestamp"
   }
 
   dimension: was_payment_ontime {
+    group_label: "Bad Events"
     type: yesno
     sql: ${TABLE}.was_payment_ontime ;;
     description: "Boolean flag indicates if the contract gets their payment ontime"
@@ -463,6 +472,7 @@ view: rpt_payroll_quality_by_contract {
 
   dimension: has_customer_contact {
     type: yesno
+    group_label: "Bad Events"
     sql: ${TABLE}.has_customer_contact ;;
     description: "Boolean field indicates whether the client sent messages about this contract"
   }
@@ -616,6 +626,7 @@ view: rpt_payroll_quality_by_contract {
 
   dimension: count_packages_rejected {
     type: number
+    group_label: "Satisfactory Events"
     value_format_name: decimal_0
     sql: ${TABLE}.count_packages_rejected ;;
     description: "Count number of payslips packages rejected"
@@ -623,6 +634,7 @@ view: rpt_payroll_quality_by_contract {
 
   dimension: count_liabilities_content_changed {
     type: number
+    group_label: "Satisfactory Events"
     value_format_name: decimal_0
     sql: ${TABLE}.count_liabilities_content_changed ;;
     description: "Count number of liability content changed"
@@ -630,6 +642,7 @@ view: rpt_payroll_quality_by_contract {
 
   dimension: payroll_submission_datediff {
     type: number
+    group_label: "Satisfactory Events"
     value_format_name: decimal_0
     sql: ${TABLE}.payroll_submission_datediff ;;
     description: "Date difference from last client submission date to expected submission date, if this number is positive then it was submitted late"
@@ -637,12 +650,14 @@ view: rpt_payroll_quality_by_contract {
 
   dimension: was_payroll_submission_late {
     type: yesno
+    group_label: "Satisfactory Events"
     sql: ${TABLE}.was_payroll_submission_late ;;
     description: "Boolean flag indicates if the payroll cycle was submitted late by client"
   }
 
   dimension: has_support_ticket_closed_after_publish {
     type: yesno
+    group_label: "Satisfactory Events"
     sql: ${TABLE}.has_support_ticket_closed_after_publish ;;
     description: "TRUE if the employee in cycle has a Zendesk support ticket closed after payslip is already published"
   }
@@ -685,6 +700,7 @@ view: rpt_payroll_quality_by_contract {
 
   dimension: count_rejected_by_client {
     type: number
+    group_label: "Bad Events"
     value_format_name: decimal_0
     sql: ${TABLE}.count_rejected_by_client ;;
     description: "Count rejections by client"
@@ -738,12 +754,14 @@ view: rpt_payroll_quality_by_contract {
 
   dimension: liability_content_changed_2plus {
     type: yesno
+    group_label: "Bad Events"
     sql: ${TABLE}.liability_content_changed_2plus ;;
     description: "TRUE if the count of liabilities reports with content changes is more than 2"
   }
 
   dimension: has_g2n_content_changed_2plus {
     type: yesno
+    group_label: "Bad Events"
     sql: ${TABLE}.has_g2n_content_changed_2plus ;;
     description: "TRUE if the count of g2n content changes is more than 2 times"
   }
@@ -780,18 +798,21 @@ view: rpt_payroll_quality_by_contract {
 
   dimension: was_payroll_published_ontime {
     type: yesno
+    group_label: "Perfect Events"
     sql: ${TABLE}.was_payroll_published_ontime ;;
     description: "TRUE if the payroll cycle last published at is on or before expected payroll published in payroll calendar"
   }
 
   dimension: was_payroll_not_published {
     type: yesno
+    group_label: "Bad Events"
     sql: ${TABLE}.was_payroll_not_published ;;
     description: "TRUE if the payroll cycle has no published at timestamp but has at least one submitted cycle before"
   }
 
   dimension: was_payroll_published_late_1day_plus {
     type: yesno
+    group_label: "Satisfactory Events"
     sql: ${TABLE}.was_payroll_published_late_1day_plus ;;
     description: "TRUE if the payroll cycle is at least 1 day later than expected payroll published date, and the entity has at least one submitted cycle before"
   }
