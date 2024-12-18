@@ -40,7 +40,9 @@ with final as (
         updated_at
 
     from {{ source('deel_public', 'health_insurance_enrollments') }}
-    where _fivetran_deleted = false
+    where
+        _fivetran_deleted = false
+        and id != 578 -- TODO: Devs said this is not the expected behaviour, remove this filter after the issue has a permanent fix
 )
 
 select *
