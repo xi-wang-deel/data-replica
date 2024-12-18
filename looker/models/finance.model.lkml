@@ -219,12 +219,6 @@ explore: contract_deposits {
   view_label: "» Contract Deposits"
 }
 
-explore: rpt_deposit_reconciliations {
-  description: "This table reconciles deposit data with NetSuite transaction lines, providing transactio details, currency, and amount comparisons to identify discrepancies and ensure data consistency"
-  label: "NetSuite | Deposit Reconciliations"
-  view_label: "» Deposit Reconciliations"
-}
-
 explore: rpt_open_invoice_reconciliation {
   description: "This table reconciles open invoices data with NetSuite transaction lines, providing transaction details, currency, and amount comparisons to identify discrepancies and ensure data consistency."
   label: "NetSuite | Open Invoice Reconciliation"

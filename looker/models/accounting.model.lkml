@@ -3,7 +3,6 @@ connection: "snowflake_analytics"
 # Source schema includes
 
 include: "../views/dbt_accounting/*/*.view.lkml"
-include: "../views/dbt_finance/*/*.view.lkml"
 
 # Specific other schemas includes, order alphabetically
 
@@ -11,6 +10,12 @@ include: "../views/dbt_finance/*/*.view.lkml"
 ################
 #---EXPLORES---#
 ################
+
+explore: deposit_reconciliations {
+  description: "This table reconciles deposit data with NetSuite transaction lines, providing transactio details, currency, and amount comparisons to identify discrepancies and ensure data consistency"
+  label: "NetSuite | Deposit Reconciliations"
+  view_label: "» Deposit Reconciliations"
+}
 
 # VALUE FORMATS
 

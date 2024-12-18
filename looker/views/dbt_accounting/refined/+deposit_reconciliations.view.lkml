@@ -1,5 +1,5 @@
-include: "/looker/views/dbt_finance/base/rpt_deposit_reconciliations.view.lkml"
-view: +rpt_deposit_reconciliations {
+include: "/looker/views/dbt_accounting/base/deposit_reconciliations.view.lkml"
+view: +deposit_reconciliations {
 
 
 ##################

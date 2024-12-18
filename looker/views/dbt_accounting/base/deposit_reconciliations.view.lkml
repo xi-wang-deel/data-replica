@@ -1,4 +1,4 @@
-view: rpt_deposit_reconciliations {
+view: deposit_reconciliations {
   sql_table_name:
    -- if dev -- dev_analytics.accounting.reconciliation_deposits
    -- if prod -- analytics.accounting.reconciliation_deposits
