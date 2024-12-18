@@ -38,29 +38,29 @@ def main():
 
         model_infer_engine.run()
 
-    snapshot_daily_payout = SnowflakeOperator(
-        task_id="snapshot_daily_payout",
+    create_table_daily_payout = SnowflakeOperator(
+        task_id="create_table_daily_payout",
         snowflake_conn_id="snowflake_load_conn",
-        sql="sql/snapshot_daily_payout.sql"
+        sql="sql/create_table_daily_payout.sql"
     )
 
-    snapshot_daily_payin = SnowflakeOperator(
-        task_id="snapshot_daily_payin",
+    create_table_daily_payin = SnowflakeOperator(
+        task_id="create_table_daily_payin",
         snowflake_conn_id="snowflake_load_conn",
-        sql="sql/snapshot_daily_payin.sql"
+        sql="sql/create_table_daily_payin.sql"
     )
 
-    snapshot_monthly_payout = SnowflakeOperator(
-        task_id="snapshot_monthly_payout",
+    create_table_monthly_payout = SnowflakeOperator(
+        task_id="create_table_monthly_payout",
         snowflake_conn_id="snowflake_load_conn",
-        sql="sql/snapshot_monthly_payout.sql"
+        sql="sql/create_table_monthly_payout.sql"
     )
 
     @task
     def end():
         logging.info("Finishing ML Model Infer Workflow")
 
-    start() >> infer() >> [snapshot_daily_payout, snapshot_daily_payin, snapshot_monthly_payout] >> end()
+    start() >> infer() >> [create_table_daily_payout, create_table_daily_payin, create_table_monthly_payout] >> end()
 
 
 main()

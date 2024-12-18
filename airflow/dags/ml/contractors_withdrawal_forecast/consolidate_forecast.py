@@ -1,6 +1,6 @@
 import numpy as np
 import pandas as pd
-from datetime import timedelta
+from datetime import timedelta, date
 import glob
 import os
 
@@ -443,12 +443,13 @@ class ConsolidateForecast(ConfigConstruct):
             list_df.append(df_current)
 
         df = pd.concat(list_df, ignore_index=True)
+        df['snapshot_saved_date'] = date.today()
         self.snowflake_client.write(
             df,
             table_name=table_name,
             schema=self.output_schema,
             database=self.output_db,
-            overwrite=True
+            overwrite=False
         )
 
     def save_forecast_to_snowflake(self, list_exec_params, is_run_mode_forecast):

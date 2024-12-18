@@ -13,7 +13,7 @@ LIST_EXEC_PARAMS = [
         'required_agg': 'payment_method_and_currency',
         'agg_column': 'previous_payout_custom_payment_method_and_currency',
         'agg_column_force_run': [],
-        'n_top_records': 15,
+        'n_top_records': 25,
     },
     {
         'required_agg': 'financial_account',
@@ -25,13 +25,13 @@ LIST_EXEC_PARAMS = [
         'required_agg': 'payin_currency',
         'agg_column': 'payin_currency',
         'agg_column_force_run': [],
-        'n_top_records': 15,
+        'n_top_records': 25,
     },
     {
         'required_agg': 'payout_currency',
         'agg_column': 'previous_payout_currency',
         'agg_column_force_run': [],
-        'n_top_records': 15,
+        'n_top_records': 25,
     }
 ]
 
@@ -56,13 +56,13 @@ INPUT_QUERY_PAY_IN_TO_PAYOUT_TABLE_NAME = 'ic_forecast_model_input_payin_to_payo
 ####################
 ### DATA OUTPUTS ###
 ####################
-OUTPUT_DB = 'transformation'
+OUTPUT_DB = 'dev_transformation'
 OUTPUT_SCHEMA = 'machine_learning_deel'
 OUTPUT_TABLE_LIST = {
-    'daily_payin': 'ic_forecast_model_output_daily_payin',
-    'daily_payout': 'ic_forecast_model_output_daily_payout',
-    'monthly_payin': 'ic_forecast_model_output_monthly_payin',
-    'monthly_payout': 'ic_forecast_model_output_monthly_payout'
+    'daily_payin': 'ic_forecast_model_output_daily_payin_snapshot',
+    'daily_payout': 'ic_forecast_model_output_daily_payout_snapshot',
+    'monthly_payin': 'ic_forecast_model_output_monthly_payin_snapshot',
+    'monthly_payout': 'ic_forecast_model_output_monthly_payout_snapshot'
 }
 
 OUTPUT_PATH_LIST = {
@@ -82,18 +82,19 @@ OUTPUT_PATH_LIST = {
 ### DATES ###
 #############
 DATE_START_TRAINING = '2023-01-01'  # Start date of the dataset
-TOP_AGG_COLUMN_DATE_FILTER = ('2024-06-01', '2024-07-01')  # Filter to determine the list of agg to forecast
+TOP_AGG_COLUMN_DATE_FILTER = ('2024-10-01', '2024-11-01')  # Filter to determine the list of agg to forecast
 LIST_DATE_FORECAST_INTERVAL = [
-    ('2024-01-01', '2024-02-01'),
-    ('2024-02-01', '2024-03-01'),
-    ('2024-03-01', '2024-04-01'),
-    ('2024-04-01', '2024-05-01'),
-    ('2024-05-01', '2024-06-01'),
-    ('2024-06-01', '2024-07-01'),
-    ('2024-07-01', '2024-08-01'),
-    ('2024-08-01', '2024-09-01'),
-    ('2024-09-01', '2024-10-01'),
+    # ('2024-01-01', '2024-02-01'),
+    # ('2024-02-01', '2024-03-01'),
+    # ('2024-03-01', '2024-04-01'),
+    # ('2024-04-01', '2024-05-01'),
+    # ('2024-05-01', '2024-06-01'),
+    # ('2024-06-01', '2024-07-01'),
+    # ('2024-07-01', '2024-08-01'),
+    # ('2024-08-01', '2024-09-01'),
+    # ('2024-09-01', '2024-10-01'),
     ('2024-10-01', '2024-11-01'),
     ('2024-11-01', '2024-12-01'),
     ('2024-12-01', '2025-01-01'),
+    ('2025-01-01', '2025-02-01'),
 ]
