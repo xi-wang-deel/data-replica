@@ -811,18 +811,6 @@ aggregated_results as (
         time_off_activity_final.count_recipients_last_3_months_gp,
         time_off_activity_final.has_time_off_sync_last_90d,
 
-        --time off policies
-        sum(time_off_policies_final.policies_created_on_date) over (
-            partition by cross_join.organization_id
-            order by cross_join.date
-            rows between unbounded preceding and current row
-        ) as count_time_off_policies_created_to_date,
-        sum(time_off_policies_final.policies_assigned_on_date) over (
-            partition by cross_join.organization_id
-            order by cross_join.date
-            rows between unbounded preceding and current row
-        ) as count_time_off_policies_assigned_to_date,
-
         --demographic fields 
         demo.count_demographic_fields_enabled_to_date,
         demo.count_demographic_fields_disabled_to_date,
@@ -1031,9 +1019,6 @@ final as (
         count_workers_eligible_for_gender_field,
         count_ethnicity_fields_filled_to_date,
         count_workers_eligible_for_ethnicity_field,
-
-        count_time_off_policies_created_to_date,
-        count_time_off_policies_assigned_to_date,
 
         -- habit moments
         conditional_true_event(

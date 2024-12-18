@@ -80,10 +80,8 @@ with final as (
         count_recipients_last_3_months_eor,
         count_recipients_last_3_months_gp,
         has_time_off_sync_last_90d,
+        daily_sum_features_used
 
-        daily_sum_features_used,
-        count_time_off_policies_created_to_date,
-        count_time_off_policies_assigned_to_date
 
     from {{ ref('int_organization_deelhr_daily') }}
 )
