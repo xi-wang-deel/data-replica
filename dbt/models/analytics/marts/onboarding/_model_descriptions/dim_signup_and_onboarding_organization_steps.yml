@@ -72,6 +72,6 @@ models:
         description: |
           {{ doc("int_organization_onboarding_steps__is_new_deel_hr_onboarding") }}
 
-      - name: is_new_basic_set_up_onboarding
+      - name: is_new_set_up_basics_onboarding
         description: |
-          {{ doc("int_organization_onboarding_steps__is_new_basic_set_up_onboarding") }}
+          {{ doc("int_organization_onboarding_steps__is_new_set_up_basics_onboarding") }}

@@ -36,7 +36,7 @@ organization_onboarding as (
         organization_id,
         date_trunc(
             'month',
-            basic_set_up_completed_at::timestamp_ntz
+            set_up_basics_completed_at::timestamp_ntz
         ) as onboarded_month
     from {{ ref('int_organization_onboarding_pivoted') }}
 

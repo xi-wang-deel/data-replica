@@ -32,6 +32,6 @@ Timestamp of when the organization was created
 Did the organization onboard to the Deel HR product using the new onboarding framework
 {% enddocs %}
 
-{% docs int_organization_onboarding_steps__is_new_basic_set_up_onboarding %}
+{% docs int_organization_onboarding_steps__is_new_set_up_basics_onboarding %}
 Did the organization onboard using the new onboarding framework
 {% enddocs %}

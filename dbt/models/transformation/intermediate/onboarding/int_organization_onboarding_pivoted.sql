@@ -1,3 +1,4 @@
+--int_organization_onboarding_pivoted.sql
 {{
   config(
     materialized = 'table',
@@ -59,8 +60,8 @@ mandatory_steps_completed as ( -- getting the count of mandatory total steps and
         -- count only mandatory steps for 'set_up_basics' but all steps for other checklist types
         -- since 'set_up_basics' has optional steps but most orgs don't complete them
         count(case
-            when checklist_type = 'basic_set_up' and not is_dismissible then 1
-            when checklist_type != 'basic_set_up' then 1
+            when checklist_type = 'set_up_basics' and not is_dismissible then 1
+            when checklist_type != 'set_up_basics' then 1
         end) as total_steps,
         count(case
             when step_completed_at is not null and not is_dismissible then 1
@@ -151,7 +152,7 @@ pivot_steps as (
             {{ step }}_step_at is not null as is_{{ step }}_step_completed,
         {% endfor %}
         max(case when current_step = 'first_profile_completed' then current_step_completed_at end) as first_profile_completed_at,
-        max(current_step != 'connect_integrations' and checklist_type = 'basic_set_up' and is_new_setup_basics_onboarding)
+        max(current_step != 'connect_integrations' and checklist_type = 'set_up_basics' and is_new_setup_basics_onboarding)
             as is_onboarded_using_new_framework,
         max(checklist_type = 'deel_hr' and is_new_deel_hr_onboarding) as is_deel_hr_onboarded_using_new_framework
     from
@@ -171,7 +172,7 @@ at_least_one_client as (
     group by org_profiles.organization_id
 ),
 
-final as (
+pre_final as (
     select
         pivot_steps.organization_id,
         pivot_steps.organization_created_at,
@@ -214,6 +215,47 @@ final as (
             on pivot_steps.organization_id = invoice_data_orgs.organization_id
         left join at_least_one_client
             on pivot_steps.organization_id = at_least_one_client.organization_id
+),
+
+final as (
+    select
+        organization_id,
+        organization_created_at,
+        profile_type,
+        signup_completed_at,
+        is_onboarded_using_new_framework,
+        is_deel_hr_onboarded_using_new_framework,
+        first_paid_invoice_at,
+        set_up_basics_completed_at,
+        deel_hr_completed_at,
+        is_set_up_basics_completed,
+        is_deel_hr_completed,
+        earliest_set_up_basics_step_completed_at,
+        earliest_deel_hr_step_completed_at,
+        create_client_account_step_at,
+        first_user_verified_step_at,
+        first_team_created_step_at,
+        provide_your_company_details_step_at,
+        first_profile_completed_step_at,
+        add_your_people_step_at,
+        select_a_time_off_policy_step_at,
+        set_up_a_payment_method_step_at,
+        first_personal_details_completed_step_at,
+        connect_integrations_step_at,
+        set_your_org_structure_step_at,
+        is_create_client_account_step_completed,
+        is_first_user_verified_step_completed,
+        is_first_team_created_step_completed,
+        is_provide_your_company_details_step_completed,
+        is_first_profile_completed_step_completed,
+        is_add_your_people_step_completed,
+        is_select_a_time_off_policy_step_completed,
+        is_set_up_a_payment_method_step_completed,
+        is_first_personal_details_completed_step_completed,
+        is_connect_integrations_step_completed,
+        is_set_your_org_structure_step_completed
+    from pre_final
 )
 
-select * from final
+select *
+from final

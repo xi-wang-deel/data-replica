@@ -27,7 +27,7 @@ final as (
         dso.create_client_account_step_at,
         dso.deel_hr_completed_at,
         dso.earliest_deel_hr_step_completed_at,
-        dso.earliest_basic_set_up_step_completed_at,
+        dso.earliest_set_up_basics_step_completed_at,
         dso.first_personal_details_completed_step_at,
         dso.first_profile_completed_step_at,
         dso.first_team_created_step_at,
@@ -35,7 +35,7 @@ final as (
         dso.connect_integrations_step_at,
         dso.provide_your_company_details_step_at,
         dso.set_up_a_payment_method_step_at,
-        dso.basic_set_up_completed_at as onboarding_completed_at,
+        dso.set_up_basics_completed_at as onboarding_completed_at,
         dso.set_your_org_structure_step_at,
         dso.first_paid_invoice_at,
         -- booleans
@@ -54,12 +54,12 @@ final as (
         dso.is_connect_integrations_step_completed,
         dso.is_provide_your_company_details_step_completed,
         dso.is_set_up_a_payment_method_step_completed,
-        dso.is_basic_set_up_completed as is_onboarding_completed,
+        dso.is_set_up_basics_completed as is_onboarding_completed,
         dso.is_set_your_org_structure_step_completed,
-        datediff(minute, dso.earliest_basic_set_up_step_completed_at, dso.basic_set_up_completed_at) as minutes_in_onboarding,
+        datediff(minute, dso.earliest_set_up_basics_step_completed_at, dso.set_up_basics_completed_at) as minutes_in_onboarding,
         datediff(minute, dso.earliest_deel_hr_step_completed_at, dso.deel_hr_completed_at) as minutes_in_deel_hr,
-        datediff(day, dso.first_paid_invoice_at, dso.basic_set_up_completed_at) <= 30 as is_activated_30days_after_onboarding,
-        datediff(day, dso.first_paid_invoice_at, dso.basic_set_up_completed_at) <= 60 as is_activated_60days_after_onboarding
+        datediff(day, dso.first_paid_invoice_at, dso.set_up_basics_completed_at) <= 30 as is_activated_30days_after_onboarding,
+        datediff(day, dso.first_paid_invoice_at, dso.set_up_basics_completed_at) <= 60 as is_activated_60days_after_onboarding
     from
         {{ ref('int_organization_onboarding_pivoted') }} as dso
         left join ab_test as ab

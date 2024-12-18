@@ -1,3 +1,4 @@
+--weekly_onboarding_and_activation_metrics.sql
 {{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
@@ -68,13 +69,13 @@ onboarded as (
     from {{ ref('int_signup_and_onboarding_pivoted') }}
     group by all
 
-    union all
+   union all
 
     select
-        date_trunc(week, fo.basic_set_up_completed_at) as date,
+        date_trunc(week, fo.set_up_basics_completed_at) as date,
         fo.profile_type,
         coalesce(bo.cs_customer_tier, 'no tier') as tier,
-        count(distinct case when fo.basic_set_up_completed_at is not null then fo.organization_id end) as count_onboarded_orgs
+        count(distinct case when fo.set_up_basics_completed_at is not null then fo.organization_id end) as count_onboarded_orgs
     from {{ ref('int_organization_onboarding_pivoted') }} as fo
         left join {{ ref('base_organization') }} as bo
             on fo.organization_id = bo.organization_id
