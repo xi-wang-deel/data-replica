@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: {{ model_name }}
+    config:
+      group: {{ dbt_group }}
+    description: |
+      This staging file is for preparing the {{ database }}.{{ schema_name }}.{{ table_name }} source for downstream data modeling.
+    columns:
+      {%- for column in columns %}
+      - name: {{ column.column_name }}
+        description: |
+          {{ column.doc_block_reference }}
+      {% endfor %}

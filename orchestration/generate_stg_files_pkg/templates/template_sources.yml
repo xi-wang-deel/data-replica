@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: {{ schema_name }}
+    database: {{ database }}
+    tables:
+      {%- for source in sources_list %}
+      - name: {{ source }}
+      {%- endfor %}
