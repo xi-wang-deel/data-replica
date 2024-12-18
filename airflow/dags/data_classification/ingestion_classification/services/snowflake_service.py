@@ -3,6 +3,7 @@ from typing import List, Dict, Any, Optional
 import json
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
+from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.airflow_utils import is_prod
 from data_classification.utils.logger_config import get_logger
 from deel_custom_packages.utils.snowflake_utils import execute_query, snowflake_connection
@@ -68,7 +69,9 @@ class SnowflakeService:
         )
         SELECT
             CONCAT(c.table_catalog, '.', c.table_schema, '.', c.table_name) as table_reference,
-            LOWER(c.column_name) as column_name
+            LOWER(c.column_name) as column_name,
+            lower(c.data_type) as data_type,
+            c.table_schema
         FROM {database}.information_schema.columns c
         INNER JOIN filtered_tables t
             ON  t.table_catalog = c.table_catalog
@@ -80,6 +83,11 @@ class SnowflakeService:
         try:
             self.logger.info(f"Fetching current '{database}' database schema from Snowflake...")
             results = self.execute_query(query=query, returns_results=True)
+
+            # Check for VARIANT columns
+            variant_columns = self._check_variant_columns(results)
+            if variant_columns:
+                self._send_variant_notification(variant_columns, database)
 
             # Group results by table
             tables = {}
@@ -101,6 +109,81 @@ class SnowflakeService:
             error_msg = f"Failed to fetch '{database}' schema: {str(e)}"
             self.logger.error(error_msg)
             raise SnowflakeServiceError(error_msg) from e
+
+    def _check_variant_columns(self, results: List[dict]) -> Dict[str, List[str]]:
+        """
+        Check for VARIANT columns in DEEL_ schemas.
+
+        Args:
+            results: List of dictionaries containing column information from information_schema
+
+        Returns:
+            Dict mapping table references to lists of VARIANT column names
+        """
+        variant_columns = {}
+
+        self.logger.info("Starting VARIANT column detection in DEEL_ schemas")
+
+        for row in results:
+            schema_name = row['TABLE_SCHEMA']
+
+            if not schema_name.startswith('DEEL_'):
+                continue
+
+            if row['DATA_TYPE'].upper() == 'VARIANT':
+                table_ref = row['TABLE_REFERENCE']
+                column_name = row['COLUMN_NAME']
+
+                if table_ref not in variant_columns:
+                    variant_columns[table_ref] = []
+                    self.logger.debug(f"Found first VARIANT column in new table {table_ref}")
+
+                variant_columns[table_ref].append(column_name)
+                self.logger.info(
+                    f"Detected VARIANT column: {column_name} "
+                    f"in table: {table_ref} "
+                    f"schema: {schema_name}"
+                )
+
+        # Summary logging
+        self.logger.info(
+            f"VARIANT column detection complete. "
+            f"Found {sum(len(cols) for cols in variant_columns.values())} "
+            f"VARIANT columns across {len(variant_columns)} tables."
+        )
+
+        return variant_columns
+
+    def _send_variant_notification(self, variant_columns: Dict[str, List[str]], database: str):
+        """
+        Send Slack notification about VARIANT columns.
+        """
+
+        channel = "C06FPFFQKS9" if is_prod() else "C06E8Q1SF1R"
+
+        message = [
+            ":warning: *VARIANT Column Detection in DEEL_ Schemas*",
+            f"Database: `{database}`\n",
+            "The following tables contain VARIANT columns that require custom classification:"
+        ]
+
+        for table_ref, columns in variant_columns.items():
+            message.append(f"\n*Table*: `{table_ref}`")
+            message.append("*VARIANT Columns*:")
+            for col in columns:
+                message.append(f"  • `{col}`")
+
+        message.append(
+            "\n:point_right: Please manually classify these Variant columns just ingested.")
+
+        try:
+            slack.send_message(
+                message="\n".join(message),
+                context={},  # Empty context is fine for basic messages
+                channel=channel
+            )
+        except Exception as e:
+            self.logger.error(f"Failed to send VARIANT column notification: {str(e)}")
 
     def _classify_single_table(
             self,
