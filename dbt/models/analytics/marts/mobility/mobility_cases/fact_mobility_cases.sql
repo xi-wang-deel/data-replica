@@ -79,7 +79,7 @@ shipped_processes as ( --getting every case that passed the application_shipped 
         left join {{ ref('stg_deel_mobility__process_statuses') }} as process_statuses
             on status_updates.process_status_id = process_statuses.process_status_id
     where
-        process_statuses.process_status_name = 'APPLICATION_SHIPPED'
+        process_statuses.process_status_name in ('APPLICATION_SHIPPING', 'APPLICATION_SHIPPED')
     qualify row_number() over (partition by processes.case_id order by status_updates.updated_at desc) = 1 -- deduping and getting the latest status change
 ),
 
