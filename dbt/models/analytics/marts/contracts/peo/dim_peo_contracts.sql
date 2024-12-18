@@ -23,7 +23,6 @@ with final as (
 
         -- Terminations
         t.peo_employee_termination_id,
-        t.termination_impact_id,
         {{ dbt_utils.star(from=ref('stg_deel_peo__peo_employee_terminations'),
                           except=['peo_employee_termination_id', 'peo_contract_id', 'public_id', 'termination_impact_id',
                                   'reason', 'type', 'created_at', 'updated_at'],
