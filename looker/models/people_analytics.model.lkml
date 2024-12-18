@@ -87,5 +87,20 @@ explore: fact_slack_users_analytics_weekly {
   label: "Slack Analytics Deelers"
   view_label: "Slack Weekly Activity"
   description: "This explore contains data about Deelers regarding their weekly activities on Slack"
+}
+
+explore: fact_workers_daily_activity {
+  label: "Deelers Daily Activity"
+  join: dim_deel_employees_ssot {
+    view_label: "Worker Dimensions"
+    relationship: many_to_one
+    type: left_outer
+    sql_on:
+    ${fact_workers_daily_activity.deel_workers_hris_id} = ${dim_deel_employees_ssot.deel_workers_hris_id} ;;
+}
+}
+
+explore: fact_workers_monthly_activity {
+  label: "Deelers Monthly Activity"
 
 }

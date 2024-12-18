@@ -1,0 +1,145 @@
+version: 2
+
+models:
+  - name: fact_workers_monthly_activity
+    config:
+      group: people
+    description: |
+      Table containing aggregate information about workers' monthly activity. Each row is a month related to the fields in the 
+      unique_key column.
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc('fact_workers_monthly_activity__unique_key') }} 
+        data_tests:
+          - unique
+          - not_null
+          
+      - name: contract_oid
+        description: |
+          {{ doc('stg_deel_public__hris_employments__contract_oid') }}
+          
+      - name: contract_id
+        description: |
+          {{ doc('dim_deel_employees_hris__contract_id') }}
+          
+      - name: contract_country_code
+        description: |
+          {{ doc('dim_deel_employees_hris__contract_country_code') }}
+
+      - name: contract_country
+        description: |
+          {{ doc('dim_deel_employees_hris__contract_country') }}
+
+      - name: contract_type_main
+        description: |
+          {{ doc('stg_deel_public__contract__contract_type_main') }}
+         
+      - name: department
+        description: |
+          {{ doc('dim_deel_employees_hris__department') }}
+
+      - name: is_manager
+        description: |
+          {{ doc('dim_deel_employees_hris__is_manager') }}
+          
+      - name: legal_entity_name
+        description: |
+          {{ doc('dim_deel_employees_hris__legal_entity_name') }}
+          
+      - name: acquired_org
+        description: |
+          {{ doc('dim_deel_employees_hris__acquired_org') }}
+                
+
+      - name: business_control
+        description: |
+          {{ doc('dim_deel_employees_hris__business_control') }}
+
+      - name: nationality
+        description: |
+          {{ doc('dim_deel_employees_hris__nationality') }}
+
+      - name: hr_business_partner
+        description: |
+          {{ doc('dim_deel_employees_hris__hr_business_partner') }}
+
+      - name: parent_department
+        description: |
+          {{ doc('dim_department_lookup__parent_department') }}
+
+      - name: finance_department
+        description: |
+          {{ doc('dim_deel_employees_hris__finance_department') }}
+
+      - name: department_tier_2
+        description: |
+          {{ doc('dim_deel_employees_hris__department_tier_2') }}
+
+      - name: department_tier_3
+        description: |
+          {{ doc('dim_deel_employees_hris__department_tier_3') }}
+
+      - name: department_tier_4
+        description: |
+          {{ doc('dim_deel_employees_hris__department_tier_4') }}
+
+      - name: department_tier_5
+        description: |
+          {{ doc('dim_deel_employees_hris__department_tier_5') }}
+
+      - name: department_tier_6
+        description: |
+          {{ doc('dim_deel_employees_hris__department_tier_6') }}
+
+      - name: total_monthly_compensation_estimated_usd
+        description: |
+          {{ doc('fact_workers_monthly_activity__total_monthly_compensation_estimated_usd') }}
+
+      - name: total_on_target_bonus_monthly_usd
+        description: |
+          {{ doc('fact_workers_monthly_activity__total_on_target_bonus_monthly_usd') }}
+
+      - name: total_on_target_commission_monthly_usd
+        description: |
+          {{ doc('fact_workers_monthly_activity__total_on_target_commission_monthly_usd') }}
+
+      - name: total_ote_usd
+        description: |
+          {{ doc('fact_workers_monthly_activity__total_ote_usd') }}
+
+      - name: total_benefits_plan_cost_usd
+        description: |
+          {{ doc('fact_workers_monthly_activity__total_benefits_plan_cost_usd') }}
+
+      - name: total_worker_cost_usd_estimated
+        description: |
+          {{ doc('fact_workers_monthly_activity__total_worker_cost_usd_estimated') }}
+
+      - name: total_active_workers
+        description: |
+          {{ doc('fact_workers_monthly_activity__total_active_workers') }}
+
+      - name: total_hired_workers
+        description: |
+          {{ doc('fact_workers_monthly_activity__total_hired_workers') }}
+
+      - name: total_terminated_workers
+        description: |
+          {{ doc('fact_workers_monthly_activity__total_terminated_workers') }}
+
+      - name: total_whole_month_workers
+        description: |
+          {{ doc('fact_workers_monthly_activity__total_whole_month_workers') }}
+
+      - name: total_changed_job_titles
+        description: |
+          {{ doc('fact_workers_monthly_activity__total_changed_job_titles') }}
+
+      - name: total_key_hires
+        description: |
+          {{ doc('fact_workers_monthly_activity__total_key_hires') }}
+
+      - name: base_month
+        description: |
+          {{ doc('fact_workers_monthly_activity__base_month') }}
