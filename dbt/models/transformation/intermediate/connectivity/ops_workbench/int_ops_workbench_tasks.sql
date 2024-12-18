@@ -109,6 +109,7 @@ final as (
         creator_ops.email as created_by_user_email,
         tasks.country,
         tasks.redirect_to_url,
+        ops_teams.team_name,
 
         -- Booleans
         coalesce(tasks.completed_at, current_timestamp) > tasks.due_at as is_breached_sla,
@@ -154,6 +155,8 @@ final as (
             on tasks.created_by_user_id = creator_ops.ops_user_id
         left join {{ ref('stg_deel_ops_workbench__task_configurations') }} as task_configs
             on tasks.task_configuration_id = task_configs.task_configuration_id
+        left join {{ ref('stg_deel_ops_workbench__ops_teams') }} as ops_teams
+            on task_configs.team_id = ops_teams.ops_team_id
     where
         tasks.created_at > '2023-09-05 12:30' --select tasks that were created after the introduction of ops_workbench_task_logs table --noqa
 )

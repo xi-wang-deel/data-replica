@@ -30,6 +30,7 @@ with final as (
         created_by_user_email,
         country,
         redirect_to_url,
+        team_name,
 
         -- Numerics
         time_in_escalated_minutes,
