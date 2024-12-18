@@ -148,6 +148,12 @@ view: fact_ops_workbench_tasks {
     description: "Redirect URL to redirect the user to"
   }
 
+  dimension: team_name {
+    type: string
+    sql: ${TABLE}."TEAM_NAME" ;;
+    description: "Team name of the task configuration"
+  }
+
   dimension_group: escalated {
     type: time
     timeframes: [raw, time, date, week, month, quarter, year]
