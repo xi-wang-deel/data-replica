@@ -666,7 +666,16 @@
 - name: cx_core_contractors_multiple_escalations
   owner: ops
   type: query_output_to_message
-  schedule_interval: '0 10 * * *'
+  schedule_interval: '0 10 * * *' # Every two weeks on Monday at 9AM UTC
   channel: C082FCE9NMB
   message: None
   query_path: alert_queries/ops/cx_core_contractors_multiple_escalations.sql
+
+- name: ddd_skysystems_ic_work_w_time_tracked
+  owner: data_platform
+  type: send_query_results_dm
+  schedule_interval: '0 9 * * 1/2'
+  channel: U07SZJJF3NG # User ID for Nicole Flaherty, CSM for SkySystems
+  message: |
+    :book: Here is the bi-weekly SkySystems report on PAYG IC_WORK invoices and Time Tracked per Contract:
+  query_path: alert_queries/customer_analytics/skysystems_ic_work_time_tracked.sql
