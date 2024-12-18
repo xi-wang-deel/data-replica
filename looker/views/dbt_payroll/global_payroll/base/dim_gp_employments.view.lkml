@@ -421,6 +421,12 @@ view: dim_gp_employments {
     description: "Boolean for if compliance documents have been completed for this employee"
   }
 
+  dimension: has_onboarding_email_sent {
+    type: yesno
+    sql: case when ${TABLE}.gp_onboarding_emails::string like '%GP_EMPLOYEE_ACTIVATE_ACCOUNT%' = true then true else false end ;;
+    description: "Boolean to indicate whether the onboarding invitation email has been sent for an employee. "
+  }
+
 #########################
 #--------MEASURE--------#
 #########################
