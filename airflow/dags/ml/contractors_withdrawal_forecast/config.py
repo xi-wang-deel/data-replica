@@ -82,7 +82,7 @@ OUTPUT_PATH_LIST = {
 ### DATES ###
 #############
 DATE_START_TRAINING = '2023-01-01'  # Start date of the dataset
-TOP_AGG_COLUMN_DATE_FILTER = ('2024-10-01', '2024-11-01')  # Filter to determine the list of agg to forecast
+TOP_AGG_COLUMN_DATE_FILTER = ('2024-11-01', '2024-12-01')  # Filter to determine the list of agg to forecast
 LIST_DATE_FORECAST_INTERVAL = [
     # ('2024-01-01', '2024-02-01'),
     # ('2024-02-01', '2024-03-01'),
