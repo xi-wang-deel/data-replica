@@ -10,6 +10,7 @@ with final as (
     select
         -- IDs
         id as request_id,
+        request_id as payment_request_id,
         external_id,
         legal_entity_id,
         payroll_id,

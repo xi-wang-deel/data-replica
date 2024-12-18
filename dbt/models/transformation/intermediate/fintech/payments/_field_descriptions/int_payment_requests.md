@@ -43,3 +43,7 @@ Most recent assignee user id for a given employment_country derived from assignm
 {% docs int_payment_requests__debit_confirmed_at %}
 Timestamp when the debit was confirmed from debit_confirmation_data JSON
 {% enddocs %}
+
+{% docs int_payment_requests__is_earned_wage_access %}
+True if the payment request comes from an Earned Wage Access withdrawal
+{% enddocs %}

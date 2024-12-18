@@ -85,6 +85,11 @@ most_recent_assignee_per_country_from_assignment_rules as (
         max_by(assignee_user_id, created_at) as assignee_per_country_user_id
     from {{ ref('stg_deel_payments_admin__assignment_rules') }}
     group by all
+),
+
+earned_wage_access_withdrawals as (
+    select payment_request_id
+    from {{ ref('stg_deel_earned_wage_access__withdrawals') }}
 )
 
 select
@@ -140,6 +145,7 @@ select
     (prp.external_id is not null) as is_package_executed_via_api,
     prp.is_debit_confirmed,
     prp.is_automation_triggered,
+    (ewa.payment_request_id is not null) as is_earned_wage_access,
 
     -- Dates
     prs.payroll_cycle_start,
@@ -182,3 +188,5 @@ from {{ ref('base_deel_payments_admin__payment_requests') }} as prs
         on pp.reference = epp.payout_package_id
     left join most_recent_assignee_per_country_from_assignment_rules as apc
         on prs.employment_country = apc.country
+    left join earned_wage_access_withdrawals as ewa
+        on prs.payment_request_id = ewa.payment_request_id

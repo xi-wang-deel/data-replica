@@ -59,6 +59,7 @@ select
     is_package_executed_via_api,
     is_debit_confirmed,
     is_automation_triggered,
+    is_earned_wage_access,
 
     -- Dates
     payroll_cycle_start,

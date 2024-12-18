@@ -25,6 +25,7 @@ final as (
     select
         -- IDs
         aprs.request_id,
+        aprs.payment_request_id,
         aprs.external_id,
         aprs.legal_entity_id,
         aprs.payroll_id,

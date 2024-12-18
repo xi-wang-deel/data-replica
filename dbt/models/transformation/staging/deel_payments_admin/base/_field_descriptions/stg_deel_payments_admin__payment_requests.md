@@ -1,8 +1,11 @@
-
 # stg_deel_payments_admin__payment_requests
 
 {% docs stg_deel_payments_admin__payment_requests__request_id %}
 Primary key
+{% enddocs %}
+
+{% docs stg_deel_payments_admin__payment_requests__payment_request_id %}
+Unique payment request identifier, it’s the idempotency key that should be used for safely retrying payment requests preventing sending the money twice in case of a timeout or server error when is unknown if the payment started or not
 {% enddocs %}
 
 {% docs stg_deel_payments_admin__payment_requests__external_id %}

@@ -271,3 +271,7 @@ models:
       - name: is_automation_triggered
         description: |
           {{ doc("stg_deel_payments_admin__payment_request_parts__is_automation_triggered") }}
+
+      - name: is_earned_wage_access
+        description: |
+          {{ doc("int_payment_requests__is_earned_wage_access") }}
