@@ -61,7 +61,7 @@ view: acquisition_marketing_performance_product_daily {
     description: "Marketing team responsible for the campaign's budget"
   }
 
-  dimension: traffic_source{
+  dimension: traffic_source {
     type: string
     sql: ${TABLE}.traffic_source ;;
     description: "Source / provider generating the traffic, e.g. Google"
@@ -103,6 +103,23 @@ view: acquisition_marketing_performance_product_daily {
     description: "Region based on Opportunity Owner, Account Owner, or Campaign, depending on the relevant metric."
   }
 
+  dimension: combo_region_tier {
+    label: "Region Tier Combo"
+    description: "This combo dimension uses prospect region tier for cost by country breakdown provided paid channels and it uses campaign region tier for others."
+    type: string
+    sql: case
+          when ${dim_country.region_tier} is not null then ${dim_country.region_tier}
+          when ${tmp_marketing_campaigns.campaign_region} = 'ww' then upper(${tmp_marketing_campaigns.campaign_region})
+          when ${tmp_marketing_campaigns.campaign_region} = 'nam' and ${tmp_marketing_campaigns.campaign_tier} = 't1' then 'AMS-T1'
+          when ${tmp_marketing_campaigns.campaign_region} = 'nam' and ${tmp_marketing_campaigns.campaign_tier} = 't2' then 'AMS-T3'
+          when ${tmp_marketing_campaigns.campaign_region} = 'emea' and ${tmp_marketing_campaigns.campaign_tier} = 't1a' then 'EMEA-T1'
+          when ${tmp_marketing_campaigns.campaign_region} = 'emea' and ${tmp_marketing_campaigns.campaign_tier} = 't1b' then 'EMEA-T1'
+          when ${tmp_marketing_campaigns.campaign_region} = 'latam' and ${tmp_marketing_campaigns.campaign_tier} = 't1' then 'BRAZIL-T1'
+          when ${tmp_marketing_campaigns.campaign_region} = 'latam' and ${tmp_marketing_campaigns.campaign_tier} = 't2' then 'AMS-T2'
+          else upper(concat(${tmp_marketing_campaigns.campaign_region}, '-', ${tmp_marketing_campaigns.campaign_tier}))
+        end ;;
+  }
+
   dimension: business_unit {
     type: string
     sql: ${TABLE}.business_unit ;;
@@ -117,7 +134,7 @@ view: acquisition_marketing_performance_product_daily {
 
 #parameters {
   parameter: period_component {
-    group_label: "Parameter"
+    group_label: "Parameters"
     description: "Selection of granularity of date from day to quarter"
     type: string
     allowed_value: {label: "Date" value: "Date"}
@@ -125,6 +142,14 @@ view: acquisition_marketing_performance_product_daily {
     allowed_value: {label: "Month" value: "Month"}
     allowed_value: {label: "Quarter" value: "Quarter"}
     default_value: "Date"
+  }
+
+  parameter: utm_component {
+    group_label: "Parameters"
+    description: "Selection of granularity of utm parameters"
+    type: string
+    allowed_value: {label: "Marketing Program" value: "marketing_program"}
+    allowed_value: {label: "Traffic Source" value: "traffic_source"}
   }
 #}
 
@@ -135,10 +160,20 @@ view: acquisition_marketing_performance_product_daily {
     description: "Dynamic report date. It will be updated with Period Component parameter."
     sql:
       case
-        when {% parameter period_component %} = 'Date' then date_trunc(day, ${TABLE}."REPORT_DATE")
-        when {% parameter period_component %} = 'Week' then date_trunc(week, ${TABLE}."REPORT_DATE")
-        when {% parameter period_component %} = 'Month' then date_trunc(month, ${TABLE}."REPORT_DATE")
-        when {% parameter period_component %} = 'Quarter' then date_trunc(quarter, ${TABLE}."REPORT_DATE")
+        when {% parameter period_component %} = 'Date' then date_trunc(day, ${TABLE}."REPORTING_DATE")
+        when {% parameter period_component %} = 'Week' then date_trunc(week, ${TABLE}."REPORTING_DATE")
+        when {% parameter period_component %} = 'Month' then date_trunc(month, ${TABLE}."REPORTING_DATE")
+        when {% parameter period_component %} = 'Quarter' then date_trunc(quarter, ${TABLE}."REPORTING_DATE")
+      end ;;
+  }
+
+  dimension: d_utm_medium_source {
+    group_label: "Dynamic Dimension"
+    description: "Dynamic UTM grouping. It will be updated with UTM Component parameter."
+    sql:
+      case
+        when {% parameter utm_component %} = 'marketing_program' then  ${marketing_program}
+        when {% parameter utm_component %} = 'traffic_source' then ${traffic_source}
       end ;;
   }
 #}
@@ -333,7 +368,7 @@ view: acquisition_marketing_performance_product_daily {
   measure: estimated_arr_forecast_marketing_direct {
     type: sum
     group_label: "MRR / ARR"
-    label: "$ Estimated ARR Forecast - Marketing Direct"
+    label: "$ Est. ARR: Marketing Direct"
     sql: ${TABLE}.estimated_arr_forecast_marketing_direct ;;
     description: "Estimated ARR [$] forecast of new logo SQOs qualified through direct marketing, based on the win rate from the last 30 days."
     value_format_name: usd_0
@@ -342,7 +377,7 @@ view: acquisition_marketing_performance_product_daily {
   measure: estimated_arr_forecast_marketing_influenced {
     type: sum
     group_label: "MRR / ARR"
-    label: "$ Estimated ARR Forecast - Marketing Influenced"
+    label: "$ Est. ARR: Marketing Influenced"
     sql: ${TABLE}.estimated_arr_forecast_marketing_influenced ;;
     description: "Estimated ARR [$] forecast of new logo SQOs qualified through marketing influence, based on the win rate from the last 30 days."
     value_format_name: usd_0
@@ -383,5 +418,4 @@ view: acquisition_marketing_performance_product_daily {
     description: "The number of prospects stamped with sales ready date."
     value_format_name: decimal_0
   }
-
 }

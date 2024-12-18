@@ -141,6 +141,12 @@ explore: new_business_attribution {
 explore: acquisition_marketing_performance_product_daily {
   label: "Acquisition Marketing Performance"
   view_label: "Acquisition Marketing Performance - by Date / Sub-Region / Segment / Product"
+  join: dim_country {
+    view_label: "Campaign Geo"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${acquisition_marketing_performance_product_daily.country_code} = ${dim_country.alpha_2} ;;
+  }
   join: acquisition_marketing_performance_daily {
     relationship: many_to_one
     sql_on: ${acquisition_marketing_performance_product_daily.unique_key_wo_product} = ${acquisition_marketing_performance_daily.unique_key};;

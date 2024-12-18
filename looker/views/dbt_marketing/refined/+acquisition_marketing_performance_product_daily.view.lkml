@@ -40,6 +40,17 @@ view: +acquisition_marketing_performance_product_daily {
     value_format_name: decimal_1
   }
 
+  measure: opportunities_sales_qualified_marketing_total {
+    type: number
+    group_label: "Conversions"
+    label: "# SQOs"
+    sql: case
+          when ${has_product} then (${acquisition_marketing_performance_product_daily.opportunities_sales_qualified_marketing_influenced_non_additive} + ${acquisition_marketing_performance_product_daily.opportunities_sales_qualified_marketing_direct_non_additive})
+          else (${acquisition_marketing_performance_daily.opportunities_sales_qualified_marketing_influenced} + ${acquisition_marketing_performance_daily.opportunities_sales_qualified_marketing_direct})
+        end ;;
+    value_format_name: decimal_1
+  }
+
   measure: opportunities_closed_won_marketing_direct {
     type: number
     group_label: "Conversions"
@@ -134,6 +145,24 @@ view: +acquisition_marketing_performance_product_daily {
     value_format_name: percent_1
   }
 
+  measure: roi_acq {
+    group_label: "Ratios"
+    label: "% ROI: Acq"
+    type: number
+    sql: ${acquisition_marketing_performance_product_daily.estimated_arr_forecast_marketing_direct} / nullif(${acquisition_marketing_performance_product_daily.cost_acq}, 0)  ;;
+    description: "% expected ARR over $ Acq. Cost."
+    value_format_name: percent_1
+  }
+
+  measure: est_arr_per_sqo_marketing_direct {
+    group_label: "MRR / ARR"
+    label: "$ Est. ARR per SQO [$]: Marketing Direct"
+    type: number
+    sql:  ${acquisition_marketing_performance_product_daily.estimated_arr_forecast_marketing_direct} / nullif(${opportunities_sales_qualified_marketing_direct}, 0)  ;;
+    description: "% Est. ARR per SQO: Marketing Direct"
+    value_format_name: usd_0
+  }
+
   measure: impression_to_click {
     group_label: "Ratios"
     label: "% CTR"
@@ -152,7 +181,70 @@ view: +acquisition_marketing_performance_product_daily {
     value_format_name: percent_2
   }
 
+  measure: download_to_srl_ratio {
+    group_label: "Ratios"
+    label: "% Download to SRL"
+    type: number
+    sql: nullif(${acquisition_marketing_performance_product_daily.prospects_sales_ready}, 0) / nullif(${acquisition_marketing_performance_product_daily.downloads}, 0)  ;;
+    description: "Avg. percentage of Downloads which turn to SRL"
+    value_format_name: percent_2
+  }
+
+  measure: download_to_sqo_ratio {
+    group_label: "Ratios"
+    label: "% Download to SQO"
+    type: number
+    sql: nullif(${opportunities_sales_qualified_marketing_direct}, 0) / nullif(${acquisition_marketing_performance_product_daily.downloads}, 0)  ;;
+    description: "Avg. percentage of Downloads which turn to SQO"
+    value_format_name: percent_2
+  }
+
+  measure: demo_to_sqo_ratio {
+    group_label: "Ratios"
+    label: "% Demo to SQO"
+    type: number
+    sql: nullif(${opportunities_sales_qualified_marketing_direct}, 0) / nullif(${acquisition_marketing_performance_product_daily.prospects_demo_occurred}, 0)  ;;
+    description: "Avg. percentage of Demos which turn to SQO"
+    value_format_name: percent_2
+  }
+
 #---Cost per Metric---#
+
+  measure: cost_per_closed_won {
+    group_label: "Cost per Metric"
+    label: "$ Cost per Closed Won - Marketing Direct"
+    type: number
+    sql: nullif(${acquisition_marketing_performance_product_daily.cost}, 0) / nullif(${opportunities_closed_won_marketing_direct}, 0)  ;;
+    description: "The average amount a Closed Won Opportunity costs."
+    value_format_name: usd_0
+  }
+
+  measure: cost_per_prospects_demo {
+    group_label: "Cost per Metric"
+    label: "$ Cost per Prospect: Demo"
+    type: number
+    sql: nullif(${acquisition_marketing_performance_product_daily.cost}, 0) / nullif(${acquisition_marketing_performance_product_daily.prospects_demo_occurred}, 0)  ;;
+    description: "The average amount a Prospect Demo costs."
+    value_format_name: usd_0
+  }
+
+  measure: cost_per_prospects_sales_working {
+    group_label: "Cost per Metric"
+    label: "$ Cost per Prospect: Sales Working"
+    type: number
+    sql: nullif(${acquisition_marketing_performance_product_daily.cost}, 0) / nullif(${acquisition_marketing_performance_product_daily.prospects_sales_working}, 0)  ;;
+    description: "The average amount a Sales Working Prospect costs."
+    value_format_name: usd_0
+  }
+
+  measure: cost_per_prospects_sales_ready {
+    group_label: "Cost per Metric"
+    label: "$ Cost per Prospect: Sales Ready"
+    type: number
+    sql: nullif(${acquisition_marketing_performance_product_daily.cost}, 0) / nullif(${acquisition_marketing_performance_product_daily.prospects_sales_ready}, 0)  ;;
+    description: "The average amount a Sales Ready Prospect costs."
+    value_format_name: usd_0
+  }
 
   measure: cost_per_sqo {
     group_label: "Cost per Metric"
@@ -191,7 +283,7 @@ view: +acquisition_marketing_performance_product_daily {
   }
 
   measure: cost_per_download {
-    group_label: "Cost per Download"
+    group_label: "Cost per Metric"
     label: "$ Cost per Download"
     type: number
     sql: nullif(${acquisition_marketing_performance_product_daily.cost}, 0) / nullif((${acquisition_marketing_performance_product_daily.downloads}/1000), 0)  ;;
