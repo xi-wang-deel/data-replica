@@ -90,6 +90,12 @@ view: dim_legal_entity {
     we simply just check if the registration number is null or not."
   }
 
+  dimension: has_org_opted_in_ghq_for_peo {
+    type: yesno
+    description: "Whether or not the org requires a General Health Questionnaire. This happens when they select Benefits Admin under Services"
+    sql: ${TABLE}."HAS_ORG_OPTED_IN_GHQ_FOR_PEO" ;;
+  }
+
   dimension: country_code {
     type: string
     map_layer_name: countries

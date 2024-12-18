@@ -5805,6 +5805,13 @@ view: dim_eor_contracts {
     sql: ${TABLE}.WORK_ARRANGEMENT_DESCRIPTION ;;
   }
 
+  dimension: origin {
+    type: string
+    group_label: "Onboarding Info"
+    description: "Inidicates whether the EOR Contract was created through the link in the EOR Cost Calculator."
+    sql: ${TABLE}.ORIGIN ;;
+  }
+
 #}
 
 ##################
