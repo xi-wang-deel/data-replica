@@ -117,7 +117,7 @@ view: +fact_calcom_bookings {
     type: count_distinct
     group_label: "Hosts"
     sql: ${booking_host_email} ;;
-    filters: [user_id: "NOT NULL"]
+    filters: [calcom_user_id: "NOT NULL"]
     drill_fields: [user_detail*]
   }
 

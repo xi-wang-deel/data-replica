@@ -59,4 +59,26 @@ explore: fact_calcom_bookings {
 
 }
 
+explore: fact_calcom_user_event_slots {
+  label: "Event Slots"
+  description: "This Explore provides detailed insights into user event slots, including bookings, availability, and user details."
+
+  from: fact_calcom_user_event_slots
+  view_label: "1. Event Slots"
+
+  join: dim_calcom_users {
+    view_label: "2. User Information"
+    relationship: many_to_one
+    sql_on: ${fact_calcom_user_event_slots.calcom_user_id} = ${dim_calcom_users.calcom_user_id} ;;
+  }
+
+  join: salesforce_users {
+    view_label: "Salesforce Users"
+    from: salesforce_users
+    fields: [salesforce_users.email, salesforce_users.manager, salesforce_users.manager_name, salesforce_users.name, salesforce_users.region, salesforce_users.role, salesforce_users.segment, salesforce_users.sub_region, salesforce_users.team, salesforce_users.title]
+    relationship: many_to_one
+    sql_on: lower(${dim_calcom_users.email}) = lower(${salesforce_users.email}) ;;
+  }
+}
+
 #}

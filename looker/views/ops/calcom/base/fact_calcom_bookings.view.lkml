@@ -37,11 +37,11 @@ view: fact_calcom_bookings {
     description: "Identifier for the type of event associated with the booking."
   }
 
-  dimension: user_id {
+  dimension: calcom_user_id {
     hidden: yes
     type: number
-    sql: ${TABLE}.user_id ;;
-    description: "Unique identifier for the user who made the booking."
+    sql: ${TABLE}.calcom_user_id ;;
+    description: "Unique identifier for the Calcom user who made the booking."
   }
 
   dimension: zendesk_ticket_id {
