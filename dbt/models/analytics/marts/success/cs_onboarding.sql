@@ -188,6 +188,21 @@ final as (
         pim_manager_name,
         product,
         onboarding_project_name,
+        kickoff_status,
+        payroll_activation_status,
+        payroll_discovery_call_status,
+        onboarding_status,
+        document_submission_status,
+        deposit_payment_status,
+        pay_pro_setup,
+        review_benefits_requirements,
+        future_benefits_deduction_alignment,
+        benefits_deduction_setup_status,
+        ytdparallel_data_review_status,
+        state_and_local_registration_status,
+        deel_training_status,
+        pim_first_payroll_status,
+        onboarding_internal_handover_status,
 
         -- Numbers
         sales_expected_total_quantity,
@@ -199,6 +214,7 @@ final as (
         initial_mrr_obm,
         activated_contracts * sales_price_cpq as realized_mrr,
         days_onboarding_completion,
+        onboarding_complexity_score,
         percent_complete,
 
         -- Booleans

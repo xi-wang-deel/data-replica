@@ -123,6 +123,21 @@ final as (
         success_plan.entity_services_required_for_onboarding,
         success_plan.payment_method,
         success_plan.onboarding_project_name,
+        success_plan.kickoff_status,
+        success_plan.payroll_activation_status,
+        success_plan.payroll_discovery_call_status,
+        success_plan.onboarding_status,
+        success_plan.document_submission_status,
+        success_plan.deposit_payment_status,
+        success_plan.pay_pro_setup,
+        success_plan.review_benefits_requirements,
+        success_plan.future_benefits_deduction_alignment,
+        success_plan.benefits_deduction_setup_status,
+        success_plan.ytdparallel_data_review_status,
+        success_plan.state_and_local_registration_status,
+        success_plan.deel_training_status,
+        success_plan.pim_first_payroll_status,
+        success_plan.onboarding_internal_handover_status,
 
         -- Numbers
         success_plan.objective_closed_won,
@@ -145,6 +160,7 @@ final as (
 
         success_plan.days_onboarding_delay,
         success_plan.days_onboarding_completion,
+        success_plan.onboarding_complexity_score,
         success_plan.expected_total_mass_termination_contracts,
 
         -- Booleans

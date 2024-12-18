@@ -1,4 +1,3 @@
-
 # stg_gainsight_deel__success_plan
 
 {% docs stg_gainsight_deel__success_plan__gs_company_id %}
@@ -218,6 +217,10 @@ Number of days between the planned and actual go-live date for a CS Success Plan
 Number of days between the actual start date and closed date for a CS Success Plan Onboarding
 {% enddocs %}
 
+{% docs stg_gainsight_deel__success_plan__onboarding_complexity_score %}
+Complexity Score of the OB Project (pulled from SFDC).
+{% enddocs %}
+
 {% docs stg_gainsight_deel__success_plan__is_overdue %}
 Returns TRUE if the Success Plan was past its due date on the current day
 {% enddocs %}
@@ -368,4 +371,64 @@ This is defined whether or not there are benefits for PEO.
 
 {% docs stg_gainsight_deel__success_plan__onboarding_project_name %}
 The name of the onboarding project. It contains values such as “OB Proj-15020”.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__kickoff_status %}
+Indicates the status of the onboarding kick-off call.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__payroll_activation_status %}
+Tracking CDD2/Alviere confirmation and Payroll Product Activation.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__payroll_discovery_call_status %}
+Payroll Discovery call completion status.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__onboarding_status %}
+Status of Client's Employee set-up on Admin.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__document_submission_status %}
+Are all required documents uploaded and signed off by Payroll.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__deposit_payment_status %}
+Status of the deposit payment.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__pay_pro_setup %}
+PayPro Setup for US Payroll.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__review_benefits_requirements %}
+If Action Required - Confirm requirements for Benefits deduction set-up.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__future_benefits_deduction_alignment %}
+If Action Required - Align on expected actions on Client side.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__benefits_deduction_setup_status %}
+If Action Required - Track progress with Benefits deduction set-up.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__ytdparallel_data_review_status %}
+Tracking Data review status for signing-off on YTD or Parallel run start.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__state_and_local_registration_status %}
+Has Client provided all Registration docs and are they signed-off.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__deel_training_status %}
+Has OBM completed client trainings.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__pim_first_payroll_status %}
+PIM: First Payroll Status.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__onboarding_internal_handover_status %}
+Confirming all internal handovers are completed.
 {% enddocs %}

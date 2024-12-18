@@ -46,6 +46,21 @@ with final as (
         entity_services_requred_gc as entity_services_required_for_onboarding,
         pay_by_deel_vs_self_gc as payment_method,
         onboarding_project_name_new_gc as onboarding_project_name,
+        kickoff_status_gc as kickoff_status,
+        payroll_activation_status_gc as payroll_activation_status,
+        payroll_discovery_call_status_gc as payroll_discovery_call_status,
+        onboarding_status_2_gc as onboarding_status, -- to be reviewed (not sure if this is the right field for "EE Onboarding Status")
+        document_submission_status_gc as document_submission_status,
+        deposit_status_gc as deposit_payment_status,
+        pay_pro_setup_gc as pay_pro_setup,
+        review_benefits_requirements_gc as review_benefits_requirements,
+        future_benefits_deduction_alignment_gc as future_benefits_deduction_alignment,
+        benefits_deduction_setup_status_gc as benefits_deduction_setup_status,
+        ytdparallel_data_review_status_gc as ytdparallel_data_review_status,
+        state_and_local_registration_status_gc as state_and_local_registration_status,
+        deel_training_status_gc as deel_training_status,
+        pim_first_payroll_status_gc as pim_first_payroll_status,
+        onboarding_internal_handover_status_gc as onboarding_internal_handover_status,
 
         -- Numbers
         closed_won_objective_count as objective_closed_won,
@@ -94,6 +109,7 @@ with final as (
             null
         ) as days_onboarding_delay,
         datediff(days, actual_start_date_gc::date, closed_date::date) as days_onboarding_completion,
+        onboarding_complexity_score_gc as onboarding_complexity_score,
 
         -- Booleans
         created_date::date = current_date() as is_created,

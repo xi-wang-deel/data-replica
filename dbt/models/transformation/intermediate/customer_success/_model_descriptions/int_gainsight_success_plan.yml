@@ -226,6 +226,10 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__days_onboarding_completion") }}
 
+      - name: onboarding_complexity_score
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__onboarding_complexity_score") }}
+
       - name: is_overdue
         description: |
           {{ doc("stg_gainsight_deel__success_plan__is_overdue") }}
@@ -453,3 +457,63 @@ models:
       - name: onboarding_project_name
         description: |
           {{ doc("stg_gainsight_deel__success_plan__onboarding_project_name") }}
+      
+      - name: kickoff_status
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__kickoff_status") }}
+
+      - name: payroll_activation_status
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__payroll_activation_status") }}
+
+      - name: payroll_discovery_call_status
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__payroll_discovery_call_status") }}
+
+      - name: onboarding_status
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__onboarding_status") }}
+
+      - name: document_submission_status
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__document_submission_status") }}
+
+      - name: deposit_payment_status
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__deposit_payment_status") }}
+
+      - name: pay_pro_setup
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__pay_pro_setup") }}
+
+      - name: review_benefits_requirements
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__review_benefits_requirements") }}
+
+      - name: future_benefits_deduction_alignment
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__future_benefits_deduction_alignment") }}
+
+      - name: benefits_deduction_setup_status
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__benefits_deduction_setup_status") }}
+
+      - name: ytdparallel_data_review_status
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__ytdparallel_data_review_status") }}
+
+      - name: state_and_local_registration_status
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__state_and_local_registration_status") }}
+
+      - name: deel_training_status
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__deel_training_status") }}
+
+      - name: pim_first_payroll_status
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__pim_first_payroll_status") }}
+
+      - name: onboarding_internal_handover_status
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__onboarding_internal_handover_status") }}
