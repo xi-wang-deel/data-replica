@@ -901,6 +901,23 @@ fintech__client_payment_autopay as (
     group by all
 ),
 
+fintech__client_payment_autobilling as (
+    select
+        org.reporting_date::date as start_date,
+        org.reporting_date::date as end_date,
+        org.organization_id,
+        'fintech' as feature_category,
+        'client_payment_autobilling' as feature_name,
+        'count_clients_payment_autobilling' as metric_name,
+        1 as metric_result
+    from daily_organization_spine as org
+        inner join {{ ref('int_auto_billing_configurations') }} as abc
+            on
+                org.reporting_date >= abc.created_at and org.reporting_date <= coalesce(abc.deleted_at, current_date)
+                and org.organization_id = abc.organization_id
+    group by all
+),
+
 organization_feature_union as ( -- Union all organization feature CTE's into one table
     select *
     from deel_ai__count_deel_ai_conversations
@@ -1089,6 +1106,11 @@ organization_feature_union as ( -- Union all organization feature CTE's into one
 
     select *
     from fintech__client_payment_autopay
+
+    union all
+
+    select *
+    from fintech__client_payment_autobilling
 
 ),
 
