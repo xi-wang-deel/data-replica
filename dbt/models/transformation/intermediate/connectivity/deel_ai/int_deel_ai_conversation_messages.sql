@@ -15,6 +15,7 @@ with conversations as (
         organization_id,
         user_id,
         profile_id,
+        sunshine_conversation_id,
         user_type,
         profile_type,
         user_category,
@@ -68,6 +69,7 @@ final as (
         conversations.organization_id,
         conversations.user_id,
         conversations.profile_id,
+        conversations.sunshine_conversation_id,
 
         -- Strings
         messages.question,

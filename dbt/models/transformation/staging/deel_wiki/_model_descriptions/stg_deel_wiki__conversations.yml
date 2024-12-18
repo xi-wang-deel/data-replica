@@ -12,6 +12,10 @@ models:
           expression: "user_category is not null or user_category != 'unknown'"
           config:
             severity: warn
+      - dbt_utils.expression_is_true:
+          expression: "sunshine_conversation_id is null or user_type = 'DEEL_EVERYWHERE'"
+          config:
+            severity: warn
 
     columns:
       - name: conversation_id
@@ -32,7 +36,7 @@ models:
           - accepted_values:
               values: ['DEEL_ADMIN', 'DEEL_SLACK', 'DEEL_USER', 'DEEL_WEB',
               'EXTENSION_USER', 'SLACK_COMMUNITY_USER', 'SLACK_EXTERNAL_USER', 
-              'SUPPORT_USER', 'ZAPIER_USER']
+              'SUPPORT_USER', 'ZAPIER_USER', 'DEEL_EVERYWHERE']
               config:
                 severity: warn
 
@@ -66,6 +70,10 @@ models:
       - name: profile_id
         description: |
           {{ doc("deel_wiki_conversations__profile_id") }}
+
+      - name: sunshine_conversation_id
+        description: |
+          {{ doc("zendesk_support_deel_tickets__sunshine_conversation_id") }}
 
       - name: user_category
         description: |

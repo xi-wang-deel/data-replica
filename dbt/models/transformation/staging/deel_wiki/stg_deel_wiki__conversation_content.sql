@@ -16,8 +16,8 @@ with final as (
         conversation_id::varchar as conversation_id,
 
         -- Strings
-        trim(question) as question,
-        trim(answer) as answer,
+        {{ nullify('question') }} as question,
+        {{ nullify('answer') }} as answer,
         trim(feedback) as feedback,
         lower(feedback_group) as feedback_group,
         lower(status) as feedback_status,

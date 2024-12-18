@@ -25,6 +25,7 @@ with final as (
             when profile_id is null then last_value(profile_id ignore nulls) over (partition by user_id order by created_at)::varchar
             else profile_id::varchar
         end as profile_id,
+        sunshine_conversation_id,
 
         -- Strings
         user_type,

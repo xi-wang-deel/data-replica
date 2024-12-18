@@ -37,6 +37,10 @@ models:
         description: |
           {{ doc("deel_wiki_conversations__profile_id") }}
 
+      - name: sunshine_conversation_id
+        description: |
+          {{ doc("zendesk_support_deel_tickets__sunshine_conversation_id") }}
+
       - name: ticket_ids
         description: |
           {{ doc("int_deel_ai_chat_support_conversation_statuses__ticket_ids") }}

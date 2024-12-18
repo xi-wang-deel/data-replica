@@ -14,6 +14,7 @@ with chat_support_conversations as (
         conversation_pk_id,
         conversation_content_id,
         conversation_id,
+        sunshine_conversation_id,
         user_category,
         question,
         answer,
@@ -22,7 +23,9 @@ with chat_support_conversations as (
         message_created_at,
         conversation_initiated_at
     from {{ ref('int_deel_ai_conversation_messages') }}
-    where user_category in ('chat_support_client', 'chat_support_worker')
+    where
+        user_type in ('SUPPORT_USER', 'DEEL_EVERYWHERE')
+        or sunshine_conversation_id is not null
 
 ),
 
@@ -48,8 +51,11 @@ final as (
         tickets.count_of_zendesk_tickets,
 
         case
-        -- escalated: any answer type is 'support_request_agent'
-            when max(case when cs.answer_type = 'support_request_agent' then 1 else 0 end) over (partition by cs.conversation_id) = 1 then 'escalated'
+        -- escalated: if sunshine_conversation_id is not null OR any answer type is 'support_request_agent'
+            when
+                cs.sunshine_conversation_id is not null
+                or max(case when cs.answer_type = 'support_request_agent' then 1 else 0 end) over (partition by cs.conversation_id) = 1
+                then 'escalated'
             -- abandoned: last answer type is 'support_clarification'
             when
                 last_value(cs.answer_type ignore nulls) over (partition by cs.conversation_id order by cs.message_created_at)
@@ -74,7 +80,10 @@ final as (
 
         -- conversation is escalated but no ticket is created
         coalesce(
-            max(case when cs.answer_type = 'support_request_agent' then 1 else 0 end) over (partition by cs.conversation_id) = 1
+            (
+                cs.sunshine_conversation_id is not null
+                or max(case when cs.answer_type = 'support_request_agent' then 1 else 0 end) over (partition by cs.conversation_id) = 1
+            )
             and tickets.deel_ai_conversation_id is null
             and cs.conversation_initiated_at::date >= '2024-08-23', false
         ) as is_escalated_without_ticket,

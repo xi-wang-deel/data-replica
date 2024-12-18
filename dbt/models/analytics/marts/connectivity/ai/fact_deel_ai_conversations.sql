@@ -21,6 +21,7 @@ chat_support_statuses as (
     select
         conversation_pk_id,
         ticket_ids,
+        sunshine_conversation_id,
         chat_support_conversation_status,
         count_of_zendesk_tickets,
         is_escalated_without_ticket,
@@ -40,6 +41,7 @@ final as (
         messages.organization_id,
         messages.user_id,
         messages.profile_id,
+        cs.sunshine_conversation_id,
         cs.ticket_ids,
 
         messages.user_type,
