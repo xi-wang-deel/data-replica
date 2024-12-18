@@ -27,14 +27,23 @@
 
 ## Local Usage  
 
+### Requirements
+- Install the new command by running `pip install -e .` from the `/data` directory in the project CLI
+- We require a user to have a predefined `.env` file containing their Snowflake Credentials. 
+  - This file is part of the **makefile** setup, you can use the following command to establish your local environment and configurations:
+    - `make venv-setup && make setup-env-vars && source ~/.zshrc`
+
 ### Configuration File  
 To stage a new set of sources, a user must define a configuration file with the required arguments used by the script. The structure of the file is as follows:
 ```
-dbt_group: ''               # The dbt group associated with the models.
-target_schema: ''           # The target schema where the models will be created.
-model_tag: ''               # Tags to associate with the generated models.
-sources: []                 # A list of fully qualified table names to be staged.
-filter_fivetran_deleted:    # Option to include or exclude rows flagged as deleted by Fivetran.
+dbt_group: 'string'               # The dbt group associated with the models (ie. payments).
+target_schema: 'string'           # The target schema where the models will be created (ie. deel_payments).
+model_tag: 'string'               # Tags to associate with the generated models (ie. daily, hourly).
+sources: [                        # A list of fully qualified table names to be staged (ie. 'raw.deel_payments.payment_listings').
+      'database.schema.table',
+      'database.schema.table'
+   ]
+filter_fivetran_deleted: true    # Boolean option, if TRUE we will include a WHERE clause to remove Fivetran Deletes.
 ```
 Users can find the team-wide config file here, [generate_stg_files_config.yml](generate_stg_files/generate_stg_files_config.yml).
 
@@ -116,6 +125,7 @@ with final as (
         updated_at
 
     from {{ source('deel_payments', 'payment_limits') }}
+    where _fivetran_deleted = false    
 )
 
 select *

@@ -96,7 +96,7 @@ def categorize_column(column):
         return "Booleans"
     elif column_type in ["date"]:
         return "Dates"
-    elif column_type in ["timestamp", "datetime"]:
+    elif column_type in ["timestamp", "datetime", "timestamp_tz", "timestamp_ntz"]:
         return "Timestamps"
     elif column_type in ["json", "variant", "array"]:
         return "Semi-structured data"
