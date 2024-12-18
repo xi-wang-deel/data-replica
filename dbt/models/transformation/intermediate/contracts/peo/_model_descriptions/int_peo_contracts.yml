@@ -1705,3 +1705,7 @@ models:
       - name: job_scope_type
         description: |
           {{ doc("int_peo_contracts__job_scope_type") }}
+
+      - name: termination_impact
+        description: |
+          {{ doc("int_contract_terminations__termination_impact") }}

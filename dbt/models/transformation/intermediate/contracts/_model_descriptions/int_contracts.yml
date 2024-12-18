@@ -1259,6 +1259,10 @@ models:
       - name: ic_has_health_insurance
         description: |
           {{ doc("int_contracts__ic_has_health_insurance") }}
+          
+      - name: termination_impact
+        description: |
+          {{ doc("int_contract_terminations__termination_impact") }}
 
       - name: client_legal_entity_country
         description: |

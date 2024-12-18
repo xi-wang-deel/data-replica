@@ -1227,6 +1227,10 @@ models:
         description: |
           {{ doc("int_contracts__ic_has_health_insurance") }}
 
+      - name: termination_impact
+        description: |
+          {{ doc("int_contract_terminations__termination_impact") }}
+
       - name: contract_owning_legal_entity_id
         description: |
           {{ doc("int_contract_country_mapping__contract_owning_legal_entity_id") }}

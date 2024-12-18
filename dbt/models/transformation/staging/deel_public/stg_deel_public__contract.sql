@@ -51,6 +51,7 @@ with final as (
             when 'America/Punta_Arenas' then 'America/Santiago'
             when 'London' then 'Europe/London'
             when 'New York' then 'America/New_York'
+            when 'Mumbai' then 'Asia/Kolkata'
             else timezone
         end as timezone,
         invited_client_email,

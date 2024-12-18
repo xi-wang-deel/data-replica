@@ -22,11 +22,22 @@ with all_contracts as (
         c.created_at,
         coalesce(et.start_date, c.effective_date) as first_work_date, -- Coalesce in case Employment Terms aren't available
         coalesce(et.expected_end_date, c.completion_date) as expected_end_date,
-        coalesce(ct.termination_end_date, et.actual_end_date, c.completed_at) as actual_end_date,
-        coalesce(
-            ct.termination_end_date, et.actual_end_date, c.completed_at, -- Logic for actual_end_date
-            et.expected_end_date, c.completion_date) -- Logic for expected_end_date
-            as end_date,
+        iff(
+            coalesce(ct.termination_end_date, et.actual_end_date, c.completed_at) <= current_date,
+            coalesce(ct.termination_end_date, et.actual_end_date, c.completed_at),
+            null
+        ) as actual_end_date,
+        case
+            when
+                coalesce(ct.termination_end_date, et.actual_end_date, c.completed_at) is null -- actual_end_date is null
+                and coalesce(et.expected_end_date, c.completion_date) < current_date -- expected_end_date < current_date
+                and c.status not in ('cancelled', 'completed', 'user_cancelled', 'rejected')
+                then null
+            else coalesce(
+                ct.termination_end_date, et.actual_end_date, c.completed_at, -- coalesce(actual_end_date,
+                et.expected_end_date, c.completion_date -- expected_end_date)
+            )
+        end as end_date,
         inv.worker_invited_at as invitation_date,
         onb.sign_up_completed_at as sign_up_date,
         onb.additional_details_completed_at as additional_docs_submitted_date,

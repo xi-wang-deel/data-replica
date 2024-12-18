@@ -42,6 +42,7 @@ with final as (
         contracts.custom_template_id,
         contracts.termination_id,
         contracts.termination_reason_id,
+        contracts.termination_impact_id,
         contracts.account_id,
         contracts.account_owner_id,
         contracts.msa_unique_key,
@@ -290,6 +291,7 @@ with final as (
         -- Fields related to the termination flow of the contract.
         -- Termination flow is initiated when there is going to be a termination. This are not set from the beginning of contract creation flow.
         contracts.termination_reason,
+        contracts.termination_impact,
         contracts.termination_type,
         contracts.termination_description,
         contracts.hris_termination_status,

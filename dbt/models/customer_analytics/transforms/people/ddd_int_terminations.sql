@@ -13,7 +13,15 @@ with
 
 contracts as (
 
-    select *
+    select
+        contract_id,
+        team_id,
+        contract_type,
+        contract_type_main,
+        status,
+        timezone,
+        convert_timezone(timezone, completed_at) as completed_at,
+        convert_timezone(timezone, completion_date) as completion_date
     from {{ ref('stg_deel_public__contract') }}
 
 ),
@@ -84,12 +92,12 @@ terminations as (
         peo.deel_contract_id as contract_id,
         c.contract_type,
         c.contract_type_main,
-        t.reason as termination_reason,
+        htr.termination_reason,
         case
             when t.type = 'TERMINATION' then 'CLIENT'
             when t.type = 'RESIGNATION' then 'WORKER'
         end as termination_initiated_by,
-        null as termination_description,
+        t.reason as termination_description,
         c.status in ('completed', 'cancelled', 'user_cancelled') and t.status = 'EXECUTED' as is_termination_executed,
         t.created_at as termination_created_at,
         t.updated_at as termination_updated_at,
@@ -100,6 +108,10 @@ terminations as (
             on t.peo_contract_id = peo.id
         left join contracts as c
             on peo.deel_contract_id = c.contract_id
+        left join {{ ref('stg_deel_public__hris_termination_reasons') }} as htr
+            on
+                t.deel_termination_reason_id = htr.termination_reason_public_id
+                and htr.is_peo = true
 
     union all
 

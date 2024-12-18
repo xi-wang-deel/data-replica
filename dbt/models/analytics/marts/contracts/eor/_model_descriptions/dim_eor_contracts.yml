@@ -4977,6 +4977,10 @@ models:
         description: |
             {{ doc("dim_eor_contracts__is_active_payslip") }}
 
+      - name: termination_impact
+        description: |
+          {{ doc("int_contract_terminations__termination_impact") }}
+
       - name: eor_country_life_insurance_fee_usd
         description: |
             {{ doc("stg_deel_public__eor_country_data__life_insurance_fee_usd") }}

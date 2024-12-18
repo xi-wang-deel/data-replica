@@ -2014,3 +2014,7 @@ models:
       - name: has_mobility_revenue
         description: |
             {{ doc("dim_eor_contracts__has_mobility_revenue") }}
+
+      - name: termination_impact
+        description: |
+          {{ doc("int_contract_terminations__termination_impact") }}

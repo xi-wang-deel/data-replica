@@ -1769,3 +1769,7 @@ models:
       - name: termination_updated_at
         description: |
           {{ doc("stg_deel_peo__peo_employee_terminations__updated_at") }}
+
+      - name: termination_impact
+        description: |
+          {{ doc("int_contract_terminations__termination_impact") }}
