@@ -84,11 +84,6 @@ class SnowflakeService:
             self.logger.info(f"Fetching current '{database}' database schema from Snowflake...")
             results = self.execute_query(query=query, returns_results=True)
 
-            # Check for VARIANT columns
-            variant_columns = self._check_variant_columns(results)
-            if variant_columns:
-                self._send_variant_notification(variant_columns, database)
-
             # Group results by table
             tables = {}
             for row in results:
@@ -109,50 +104,6 @@ class SnowflakeService:
             error_msg = f"Failed to fetch '{database}' schema: {str(e)}"
             self.logger.error(error_msg)
             raise SnowflakeServiceError(error_msg) from e
-
-    def _check_variant_columns(self, results: List[dict]) -> Dict[str, List[str]]:
-        """
-        Check for VARIANT columns in DEEL_ schemas.
-
-        Args:
-            results: List of dictionaries containing column information from information_schema
-
-        Returns:
-            Dict mapping table references to lists of VARIANT column names
-        """
-        variant_columns = {}
-
-        self.logger.info("Starting VARIANT column detection in DEEL_ schemas")
-
-        for row in results:
-            schema_name = row['TABLE_SCHEMA']
-
-            if not schema_name.startswith('DEEL_'):
-                continue
-
-            if row['DATA_TYPE'].upper() == 'VARIANT':
-                table_ref = row['TABLE_REFERENCE']
-                column_name = row['COLUMN_NAME']
-
-                if table_ref not in variant_columns:
-                    variant_columns[table_ref] = []
-                    self.logger.debug(f"Found first VARIANT column in new table {table_ref}")
-
-                variant_columns[table_ref].append(column_name)
-                self.logger.info(
-                    f"Detected VARIANT column: {column_name} "
-                    f"in table: {table_ref} "
-                    f"schema: {schema_name}"
-                )
-
-        # Summary logging
-        self.logger.info(
-            f"VARIANT column detection complete. "
-            f"Found {sum(len(cols) for cols in variant_columns.values())} "
-            f"VARIANT columns across {len(variant_columns)} tables."
-        )
-
-        return variant_columns
 
     def _send_variant_notification(self, variant_columns: Dict[str, List[str]], database: str):
         """
@@ -349,6 +300,81 @@ class SnowflakeService:
             return classification_results
 
         start_time = datetime.now()
+
+        # First, check for VARIANT columns in changes
+        variant_query = """
+        SELECT
+            CONCAT(c.table_catalog, '.', c.table_schema, '.', c.table_name) as table_reference,
+            LOWER(c.column_name) as column_name,
+            c.data_type as data_type
+        FROM raw.information_schema.columns c
+        WHERE CONCAT(c.table_catalog, '.', c.table_schema, '.', c.table_name) IN (
+            {table_refs}
+        )
+        """
+
+        # Get list of changed tables and format for SQL IN clause
+        table_refs = ", ".join(f"'{table}'" for table in changes_data["changes"].keys())
+        if table_refs:
+            self.logger.info(f"Checking for VARIANT columns in {len(changes_data['changes'])} changed tables")
+
+            variant_results = self.execute_query(
+                query=variant_query.format(table_refs=table_refs),
+                returns_results=True
+            )
+            self.logger.info(f"Retrieved {len(variant_results)} columns to check for VARIANT type")
+
+            new_variant_columns = {}
+            deel_schemas_checked = 0
+            variant_columns_found = 0
+
+            for row in variant_results:
+                table_ref = row['TABLE_REFERENCE']
+                col_name = row['COLUMN_NAME']
+                schema_name = table_ref.split('.')[1]
+                data_type = row['DATA_TYPE'].upper()
+
+                # Log DEEL_ schema check
+                if schema_name.startswith('DEEL_'):
+                    deel_schemas_checked += 1
+
+                    if data_type == 'VARIANT':
+                        variant_columns_found += 1
+                        self.logger.debug(
+                            f"Found VARIANT column: {col_name} "
+                            f"in DEEL_ table: {table_ref}"
+                        )
+
+                        # Check if it's a new column
+                        if col_name in changes_data["changes"][table_ref]["new_columns"]:
+                            if table_ref not in new_variant_columns:
+                                new_variant_columns[table_ref] = []
+                                self.logger.info(f"Found first new VARIANT column in table {table_ref}")
+
+                            new_variant_columns[table_ref].append(col_name)
+                            self.logger.info(
+                                f"New VARIANT column detected - "
+                                f"Column: {col_name}, "
+                                f"Table: {table_ref}, "
+                                f"Schema: {schema_name}"
+                            )
+
+            # Send notification if new VARIANT columns found
+            if new_variant_columns:
+                self.logger.info(
+                    f"VARIANT column detection complete - "
+                    f"Found {sum(len(cols) for cols in new_variant_columns.values())} new VARIANT columns "
+                    f"across {len(new_variant_columns)} tables. "
+                    f"(Checked {deel_schemas_checked} DEEL_ columns, "
+                    f"found {variant_columns_found} total VARIANT columns)"
+                )
+                self._send_variant_notification(new_variant_columns, RAW_DB)
+            else:
+                self.logger.info(
+                    f"No new VARIANT columns found "
+                    f"(Checked {deel_schemas_checked} DEEL_ columns, "
+                    f"found {variant_columns_found} total VARIANT columns)"
+                )
 
         # Create single connection for all threads to use
         with snowflake_connection() as connection:
