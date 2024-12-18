@@ -17,6 +17,7 @@ include: "../views/dbt_marketing/salesforce_accounts.view.lkml"
 include: "../views/dbt_marketing/salesforce_opportunities.view.lkml"
 include: "../views/dbt_marketing/salesforce_opportunity_line_items.view.lkml"
 include: "../views/dbt_marketing/*/*salesforce_users.view.lkml"
+include: "../views/dbt_marketing/*/*salesforce_users_daily.view.lkml"
 
 include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
 include: "../views/dbt_postgres_rds/fact_saas_fees.view.lkml"
@@ -208,10 +209,11 @@ explore: sales_crediting_arr {
 
   join: salesforce_user {
     view_label: "2.1 Credited User"
-    from: salesforce_users
+    from: salesforce_users_daily
     type: left_outer
     relationship: many_to_one
-    sql_on: ${sales_crediting_arr.credited_owner_id} = ${salesforce_user.user_id};;
+    sql_on: ${sales_crediting_arr.credited_owner_id} = ${salesforce_user.user_id}
+            and ${sales_crediting_arr.credited_date} = ${salesforce_user.partition_date} ;;
   }
 
   join: organization {

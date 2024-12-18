@@ -10,10 +10,10 @@ view: +outreach_calls {
   dimension: call_duration_minutes {
     label: "Call Duration (Minutes)"
     group_label: "Call Details"
-    description: "Call duration represents the difference between answeredand the lesser of created and dialed."
+    description: "Call duration represents the difference between answered and completed."
     type: number
     value_format: "#,##0.00"
-    sql: TIMESTAMPDIFF(MINUTE, LEAST(${TABLE}.call_created_at, ${TABLE}.call_dialed_at), ${TABLE}.call_answered_at) ;;
+    sql: case when ${TABLE}.call_answered_at > ${TABLE}.call_completed_at then 0 else TIMESTAMPDIFF(MINUTE, ${TABLE}.call_answered_at, ${TABLE}.call_completed_at) end;;
   }
 
   dimension: d_created_date {

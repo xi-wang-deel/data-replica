@@ -13,12 +13,6 @@ dimension: audit_source {
 }
 
 
-  measure: count_distinct {
-    hidden: no
-    type: count_distinct
-    drill_fields: [detail*]
-  }
-
  ################
  #     SUM      #
  ################

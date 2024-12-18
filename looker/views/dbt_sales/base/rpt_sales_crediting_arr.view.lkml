@@ -1,7 +1,7 @@
 view: rpt_sales_crediting_arr {
   sql_table_name:
-   -- if dev -- dev_analytics.rpt_commissions.rpt_sales_crediting_arr
-   -- if prod -- analytics.rpt_commissions.rpt_sales_crediting_arr
+   -- if dev -- dev_analytics.sales.sales_crediting_arr
+   -- if prod -- analytics.sales.sales_crediting_arr
    ;;
 
 ##################
@@ -78,7 +78,7 @@ view: rpt_sales_crediting_arr {
   dimension: credited_owner_id {
     group_label: "IDs"
     type: string
-    sql: ${TABLE}.credited_owner_id ;;
+    sql: ${TABLE}.crediting_owner_id ;;
     description: "SFDC User ID of the credited owner. Assigned Account owner at the date of the crediting event."
   }
 
@@ -139,84 +139,56 @@ view: rpt_sales_crediting_arr {
   dimension_group: credited {
     type: time
     timeframes: [date,week,month,quarter,year]
-    sql: ${TABLE}.credit_at ;;
+    sql: ${TABLE}.crediting_date ;;
     description: "The related crediting event timestamp"
   }
 
   dimension: credited_mrr {
     hidden: yes
     type: string
-    sql: ${TABLE}.credited_mrr ;;
+    sql: ${TABLE}.crediting_mrr ;;
     description: "The total credited MRR"
   }
 
   dimension: credited_arr {
     hidden: yes
     type: string
-    sql: ${TABLE}.credited_arr ;;
+    sql: ${TABLE}.crediting_arr ;;
     description: "The total credited ARR (MRR * 12)"
-  }
-
-  dimension: segment {
-    group_label: "> Sales Rep"
-    type: string
-    sql: ${TABLE}.segment ;;
-    description: "Segment of the assigned crediting owner in SFDC"
-  }
-
-  dimension: region {
-    group_label: "> Sales Rep"
-    type: string
-    sql: ${TABLE}.region ;;
-    description: "Region of the assigned crediting owner in SFDC"
-  }
-
-  dimension: sub_region {
-    group_label: "> Sales Rep"
-    type: string
-    sql: ${TABLE}.sub_region ;;
-    description: "Sub-Region of the assigned crediting owner in SFDC"
-  }
-
-  dimension: credited_owner_team {
-    group_label: "> Sales Rep"
-    type: string
-    sql: ${TABLE}.credited_owner_team ;;
-    description: "Team of the assigned crediting owner in SFDC"
   }
 
   dimension: credited_owner_name {
     group_label: "> Sales Rep"
     type: string
-    sql: ${TABLE}.credited_owner_name ;;
+    sql: ${TABLE}.crediting_owner_name ;;
     description: "Name of the assigned crediting owner in SFDC"
   }
 
   dimension: credited_owner_email {
     hidden: yes
     type: string
-    sql: ${TABLE}.credited_owner_email ;;
+    sql: ${TABLE}.crediting_owner_email ;;
     description: "Email of the assigned crediting owner in SFDC"
   }
 
   dimension: credited_owner_manager {
     group_label: "> Sales Rep"
     type: string
-    sql: ${TABLE}.credited_owner_manager ;;
+    sql: ${TABLE}.crediting_owner_manager ;;
     description: "Name of the assigned crediting owner Manager in SFDC"
   }
 
   dimension: credited_owner_current_manager_email_deelhr {
     hidden: yes
     type: string
-    sql: ${TABLE}.credited_owner_current_manager_email_deelhr ;;
+    sql: ${TABLE}.crediting_owner_current_manager_email_deelhr ;;
     description: "Email of the assigned crediting owner Manager in SFDC"
   }
 
   dimension: credited_owner_job_title {
     group_label: "> Sales Rep"
     type: string
-    sql: ${TABLE}.credited_owner_job_title ;;
+    sql: ${TABLE}.crediting_owner_job_title ;;
     description: "Job title of the assigned crediting owner in DeelHR"
   }
 
@@ -231,7 +203,7 @@ view: rpt_sales_crediting_arr {
   dimension: credit_status {
     group_label: "Crediting Details"
     type: string
-    sql: ${TABLE}.credit_status ;;
+    sql: ${TABLE}.crediting_status ;;
     description: "Defines if it's new business or expansion"
   }
 
@@ -254,20 +226,6 @@ view: rpt_sales_crediting_arr {
     type: yesno
     sql: ${TABLE}.is_live ;;
     description: "Defines if the credit is already live or not."
-  }
-
-  dimension: is_window_exception {
-    group_label: "Booleans"
-    type: yesno
-    sql: ${TABLE}.is_window_exception ;;
-    description: "True if the crediting event falls inside a crediting window extension exception"
-  }
-
-  dimension: requested_exception_days {
-    group_label: "Crediting Details"
-    type: number
-    sql: ${TABLE}.requested_exception_days ;;
-    description: "Number of days requested for the crediting window extension exception"
   }
 
   dimension: is_audit_override {
@@ -294,7 +252,7 @@ view: rpt_sales_crediting_arr {
   dimension: is_credited {
     group_label: "Booleans"
     type: yesno
-    sql: ${TABLE}.is_credited ;;
+    sql:  ${TABLE}.is_credited ='true'  ;;
     description: "Defines if the credit was already paid."
   }
 
