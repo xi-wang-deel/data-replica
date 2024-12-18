@@ -1132,6 +1132,13 @@ explore: fact_payroll_cycles {
     sql_on: ${dim_legal_entity.country_code} = ${dim_gp_countries.alpha_2} ;;
   }
 
+  join: fact_gp_payroll_event_versions {
+    view_label: "GP Payroll Event Version"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_payroll_cycles.payroll_event_id} = ${fact_gp_payroll_event_versions.payroll_event_id} ;;
+  }
+
 
 }
 
