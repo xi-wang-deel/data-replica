@@ -30,6 +30,7 @@ select
     crediting_role,
     crediting_owner_job_title,
     crediting_status,
+    is_primary_territory,
     is_admin_synced,
     is_credited,
     dbt_valid_from as updated_at

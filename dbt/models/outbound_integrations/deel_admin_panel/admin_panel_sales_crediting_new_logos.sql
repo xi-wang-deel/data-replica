@@ -12,7 +12,7 @@ select
     uid,
     source,
     original_record_uid,
-    crediting_month,
+    to_varchar(crediting_month, 'YYYY-mm') as crediting_month,
     account_id,
     organization_id,
     company_name,
@@ -27,6 +27,6 @@ select
     crediting_owner_email as credited_owner_email,
     last_payment,
     months_since_last_payment,
-    last_crediting_date as last_crediting_date,
+    last_crediting_date as last_credit_date,
     month_since_last_credit
 from {{ ref('rpt_sales_crediting_new_logos') }}

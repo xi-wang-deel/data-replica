@@ -6,14 +6,14 @@
 ) }}
 
 with audits as (
-    select * exclude (comp_split_proportion, split_credit_rank)
+    select * exclude (id, comp_split_proportion, split_credit_rank)
     from {{ ref('int_sales_crediting_arr_audits') }}
     -- where crediting_date >= '2024-12-07' -- November conmp was finalised on 6/12 so we will take the new infra from 07/12 
 
 ),
 
 credit_logic as (
-    select * exclude (current_date_crediting_date)
+    select * exclude (id, current_date_crediting_date)
     from {{ ref('int_sales_crediting_arr_pre_audit') }}
     where
         uid not in (select uid from audits)
@@ -23,7 +23,6 @@ credit_logic as (
 historical_data as (
     select
         uid,
-        id,
         account_id,
         company_name,
         organization_id,
@@ -56,7 +55,7 @@ historical_data as (
     where uid not in (select uid from credit_logic) -- needed to remove credits where the invoice failed and then repaid so the credit appears in the old snapshot and the new data
 ),
 
-final as (
+unioned as (
     select * from audits
 
     union all
@@ -66,6 +65,13 @@ final as (
     union all
 
     select * from historical_data
+),
+
+final as (
+    select
+        row_number() over (order by crediting_date, organization_id, contract_id, crediting_value_rule, uid) as id,
+        *
+    from unioned
 )
 
 select * from final
