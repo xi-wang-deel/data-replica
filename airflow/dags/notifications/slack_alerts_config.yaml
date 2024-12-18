@@ -673,7 +673,7 @@
 
 - name: ddd_skysystems_ic_work_w_time_tracked
   owner: data_platform
-  type: send_query_results_dm
+  type: send_query_results
   schedule_interval: '0 9 * * 1/2'
   channel: U07SZJJF3NG # User ID for Nicole Flaherty, CSM for SkySystems
   message: |
