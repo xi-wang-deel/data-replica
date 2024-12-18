@@ -32,7 +32,7 @@ view: +fact_contracts_activity {
     allowed_value: {label: "Worker: Seniority" value: "worker_seniority"}
     allowed_value: {label: "Worker: Gender" value: "worker_gender"}
     allowed_value: {label: "Worker: Employment Type" value: "worker_employment_type"}
-    allowed_value: {label: "Worker: Contract Duration" value: "worker_contract_duration"}
+    allowed_value: {label: "[WIP] Worker: Contract Duration" value: "worker_contract_duration"}
     allowed_value: {label: "Is Remote" value: "worker_remote"}
     allowed_value: {label: "Worker: Age Bucket" value: "worker_age_bucket"}
     allowed_value: {label: "Org: Country" value: "org_country"}
@@ -123,14 +123,14 @@ view: +fact_contracts_activity {
   dimension: is_hired_abroad {
     type: yesno
     group_label: "Employment Terms"
-    sql: iff(${hiring_country} != ${country}, true, false) ;;
+    sql: iff(${contract_owning_legal_entity_country} != ${country}, true, false) ;;
     description: "Flag indicating if worker is hired abroad - worker country is different than hiring country."
   }
 
   dimension: is_hired_domestically {
     type: yesno
     group_label: "Employment Terms"
-    sql: iff(${hiring_country} = ${country}, true, false) ;;
+    sql: iff(${contract_owning_legal_entity_country} = ${country}, true, false) ;;
     description: "Flag indicating if worker is hired domestically - worker country is the same as hiring country."
   }
 
