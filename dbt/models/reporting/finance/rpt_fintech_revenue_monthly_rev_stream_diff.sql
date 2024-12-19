@@ -8,9 +8,10 @@
 ) }}
 
 with child_and_credit_notes_invoices as (
-    select * from {{ ref('int_child_invoices') }}
-    union all
-    select * from {{ ref('int_credit_notes') }}
+    {{ dbt_utils.union_relations([
+        ref('int_child_invoices'),
+        ref('int_credit_notes')
+    ]) }}
 ),
 
 base_parent_invoices as ( -- parent invoices paid pay-in

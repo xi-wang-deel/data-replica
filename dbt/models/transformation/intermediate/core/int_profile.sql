@@ -19,7 +19,7 @@ with invoices as (
         payment_processed_at,
         is_paid
     from {{ ref('int_child_invoices') }}
-    union
+    union all
     select
         profile_id,
         invoice_id,
@@ -30,7 +30,7 @@ with invoices as (
         payment_processed_at,
         is_paid
     from {{ ref('int_refund_statements') }}
-    union
+    union all
     select
         profile_id,
         invoice_id,
@@ -41,7 +41,7 @@ with invoices as (
         payment_processed_at,
         is_paid
     from {{ ref('int_credit_notes') }}
-    union
+    union all
     select
         profile_id,
         invoice_id,

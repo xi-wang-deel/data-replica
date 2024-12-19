@@ -18,6 +18,16 @@ with contracts as (
 /*
     Payment related fields for EOR and IC come from invoice database
  */
+
+base_invoices as (
+    {{ dbt_utils.union_relations([
+        ref('int_child_invoices'),
+        ref('int_credit_notes'),
+        ref('int_payment_statements'),
+        ref('int_refund_statements')
+    ]) }}
+),
+
 invoices as (
     select
         contract_id,
@@ -26,34 +36,7 @@ invoices as (
         created_at,
         paid_at,
         is_paid
-    from {{ ref('int_child_invoices') }}
-    union all
-    select
-        contract_id,
-        invoice_id,
-        is_parent_invoice,
-        created_at,
-        paid_at,
-        is_paid
-    from {{ ref('int_payment_statements') }}
-    union all
-    select
-        contract_id,
-        invoice_id,
-        is_parent_invoice,
-        created_at,
-        paid_at,
-        is_paid
-    from {{ ref('int_credit_notes') }}
-    union all
-    select
-        contract_id,
-        invoice_id,
-        is_parent_invoice,
-        created_at,
-        paid_at,
-        is_paid
-    from {{ ref('int_refund_statements') }}
+    from base_invoices
 ),
 
 /*

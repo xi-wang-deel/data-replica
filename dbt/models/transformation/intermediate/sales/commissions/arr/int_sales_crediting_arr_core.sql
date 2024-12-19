@@ -6,7 +6,14 @@
     tags = ['hourly']
 ) }}
 
-with first_payments as (
+with invoices as (
+    {{ dbt_utils.union_relations([
+        ref('int_child_invoices'),
+        ref('int_payment_statements')
+    ]) }}
+),
+
+first_payments as (
     select
         contract_id,
         min(case when is_paid_within_48_hours then paid_at else money_received_at end) as first_payment_date,

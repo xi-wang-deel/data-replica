@@ -1,3 +1,5 @@
+-- signup_and_onboarding.sql
+
 {{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
@@ -6,13 +8,12 @@
 ) }}
 
 with child_invoices_and_payment_statements as (
-    select * from {{ ref('int_child_invoices') }}
-    union all
-    select * from {{ ref('int_payment_statements') }}
-    union all
-    select * from {{ ref('int_credit_notes') }}
-    union all
-    select * from {{ ref('int_refund_statements') }}
+    {{ dbt_utils.union_relations([
+        ref('int_child_invoices'),
+        ref('int_credit_notes'),
+        ref('int_payment_statements'),
+        ref('int_refund_statements')
+    ]) }}
 ),
 
 invoice_data_client as (

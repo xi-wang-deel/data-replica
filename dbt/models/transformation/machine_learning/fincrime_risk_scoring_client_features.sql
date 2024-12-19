@@ -33,24 +33,12 @@ cdd2_screenings as (
 ),
 
 invoices as (
-    select *
-    from {{ ref('int_refund_statements') }}
-
-
-    union all
-
-    select *
-    from {{ ref('int_payment_statements') }}
-
-    union all
-
-    select *
-    from {{ ref('int_credit_notes') }}
-
-    union all
-
-    select *
-    from {{ ref('int_child_invoices') }}
+    {{ dbt_utils.union_relations([
+        ref('int_child_invoices'),
+        ref('int_credit_notes'),
+        ref('int_payment_statements'),
+        ref('int_refund_statements')
+    ]) }}
 ),
 
 profile_info as (

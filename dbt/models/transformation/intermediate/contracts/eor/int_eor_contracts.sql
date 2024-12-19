@@ -218,9 +218,10 @@ active_payslips as (
 ),
 
 child_invoices_and_credit_notes as (
-    select * from {{ ref('int_child_invoices') }}
-    union all
-    select * from {{ ref('int_credit_notes') }}
+    {{ dbt_utils.union_relations([
+        ref('int_child_invoices'),
+        ref('int_credit_notes')
+    ]) }}
 ),
 
 invoices_updated as (

@@ -37,23 +37,18 @@ base_mobility as ( /* using the same definition as rpt_mobility_invoicing_by_typ
 ),
 
 child_invoices as (
-    select *
-    from {{ ref('int_child_invoices') }}
-
-    union all
-
-    select *
-    from {{ ref('int_credit_notes') }}
+    {{ dbt_utils.union_relations([
+        ref('int_child_invoices'),
+        ref('int_credit_notes')
+    ]) }}
 ),
 
 parent_invoices as (
-    select *
-    from {{ ref('int_payment_statements') }}
+    {{ dbt_utils.union_relations([
+        ref('int_payment_statements'),
+        ref('int_refund_statements')
+    ]) }}
 
-    union all
-
-    select *
-    from {{ ref('int_refund_statements') }}
 ),
 
 base_invoices as (

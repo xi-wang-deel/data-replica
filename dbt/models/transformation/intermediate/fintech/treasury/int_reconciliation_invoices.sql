@@ -18,12 +18,12 @@ with payment_transaction as (
 ),
 
 base_invoices as (
-    {{ dbt_utils.union_relations(
-        [ ref('int_child_invoices'),
+    {{ dbt_utils.union_relations([
+        ref('int_child_invoices'),
         ref('int_payment_statements'),
         ref('int_credit_notes'),
-        ref('int_refund_statements')]
-    ) }}
+        ref('int_refund_statements')
+    ]) }}
 ),
 
 final as (

@@ -15,10 +15,10 @@ with date_base as ( -- import month values for date spine
 ),
 
 base_invoices as (
-    {{ dbt_utils.union_relations(
-        [ ref('int_child_invoices'),
-        ref('int_payment_statements') ]
-    ) }}
+    {{ dbt_utils.union_relations([
+        ref('int_child_invoices'),
+        ref('int_payment_statements')
+    ]) }}
 ),
 
 invoices as ( -- import invoice data

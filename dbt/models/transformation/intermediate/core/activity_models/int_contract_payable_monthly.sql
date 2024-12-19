@@ -15,10 +15,10 @@ with dim_date as (
 ),
 
 base_invoices as (
-    {{ dbt_utils.union_relations(
-        [ref('int_child_invoices'),
-        ref('int_credit_notes')]
-    ) }}
+    {{ dbt_utils.union_relations([
+        ref('int_child_invoices'),
+        ref('int_credit_notes')
+    ]) }}
 ),
 
 invoice_atts as (

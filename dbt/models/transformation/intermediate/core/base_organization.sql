@@ -8,10 +8,10 @@
 
 --------- First Date CTEs --------------- todo: move this logic to transformation, blocked by lack contracts int_ file with organization
 with base_invoices as (
-    {{ dbt_utils.union_relations(
-        [ref('int_child_invoices'),
-        ref('int_payment_statements')]
-    ) }}
+    {{ dbt_utils.union_relations([
+        ref('int_child_invoices'),
+        ref('int_payment_statements')
+    ]) }}
 ),
 
 invoice_atts as (

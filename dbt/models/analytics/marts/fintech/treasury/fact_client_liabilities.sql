@@ -1,3 +1,5 @@
+-- fact_client_liabilities.sql
+
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
@@ -6,13 +8,10 @@
 ) }}
 
 with child_and_credit_invoices as (
-    select *
-    from {{ ref('int_child_invoices') }}
-
-    union all
-
-    select *
-    from {{ ref('int_credit_notes') }}
+    {{ dbt_utils.union_relations([
+        ref('int_child_invoices'),
+        ref('int_credit_notes')
+    ]) }}
 ),
 
 --- calculations for Treasury FX Exposure

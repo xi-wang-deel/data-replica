@@ -391,12 +391,12 @@ fintech__count_invoices_paid_w_netx_fee as (
         count(*) as metric_result
     from {{ ref('stg_deel_public__service_reports') }} as sr
         left join (
-                {{ dbt_utils.union_relations(
-                    [ref('int_child_invoices'),
+                {{ dbt_utils.union_relations([
+                    ref('int_child_invoices'),
                     ref('int_payment_statements'),
                     ref('int_refund_statements'),
-                    ref('int_credit_notes')]
-                ) }}
+                    ref('int_credit_notes')
+                ]) }}
         ) as i
             on sr.invoice_id = i.invoice_id
     where
@@ -746,12 +746,12 @@ fintech__count_orgs_w_lpf_fee as (
         count(*) as metric_result
     from {{ ref('stg_deel_public__service_reports') }} as sr
         inner join (
-                {{ dbt_utils.union_relations(
-                    [ref('int_child_invoices'),
+                {{ dbt_utils.union_relations([
+                    ref('int_child_invoices'),
                     ref('int_payment_statements'),
                     ref('int_refund_statements'),
-                    ref('int_credit_notes')]
-                ) }}
+                    ref('int_credit_notes')
+                ]) }}
         ) as i
             on sr.invoice_id = i.invoice_id
     where
