@@ -289,6 +289,10 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__expected_first_payroll_start_date") }}
 
+      - name: sales_expected_go_live_date 
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__sales_expected_go_live_date") }}
+
       - name: created_at
         description: |
           {{ doc("stg_gainsight_deel__success_plan__updated_at") }}

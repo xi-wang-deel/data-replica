@@ -152,6 +152,10 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__percent_complete") }}
 
+      - name: days_implementation_completion
+        description: |
+          {{ doc("cs_onboarding__days_implementation_completion") }}
+
       - name: days_onboarding_completion
         description: |
           {{ doc("stg_gainsight_deel__success_plan__days_onboarding_completion") }}
@@ -271,6 +275,14 @@ models:
       - name: expected_first_payroll_start_date 
         description: |
           {{ doc("stg_gainsight_deel__success_plan__expected_first_payroll_start_date") }}
+
+      - name: sales_expected_go_live_date 
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__sales_expected_go_live_date") }}
+
+      - name: actual_go_live_date_corrected
+        description: |
+          {{ doc("cs_onboarding__actual_go_live_date_corrected") }}
 
       - name: created_at
         description: |

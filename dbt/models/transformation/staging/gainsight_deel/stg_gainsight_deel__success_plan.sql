@@ -108,7 +108,7 @@ with final as (
             datediff(days, planned_go_live_date_gc::date, actual_go_live_date_gc::date),
             null
         ) as days_onboarding_delay,
-        datediff(days, actual_start_date_gc::date, closed_date::date) as days_onboarding_completion,
+        datediff(days, active_date::date, closed_date::date) as days_onboarding_completion,
         onboarding_complexity_score_gc as onboarding_complexity_score,
 
         -- Booleans
@@ -117,7 +117,7 @@ with final as (
         due_date::date = current_date() and closed_date is null as is_due,
         due_date::date < current_date() and closed_date is null as is_overdue,
         closed_date <= current_date() as is_closed,
-        actual_go_live_date_gc::date > planned_go_live_date_gc::date as is_onboarding_delayed,
+        planned_go_live_date_gc::date > expected_first_payroll_start_date_gc::date as is_onboarding_delayed,
         payroll_parallel_run_gc as has_payroll_parallel_run,
         payroll_gl_configurations_gc as has_payroll_gl_configurations,
         benefits_included_gc as is_benefit_included,
@@ -133,6 +133,7 @@ with final as (
         planned_go_live_date_gc::date as planned_go_live_date,
         target_first_payment_date_gc::date as target_first_payment_date,
         expected_first_payroll_start_date_gc::date as expected_first_payroll_start_date,
+        expected_first_payroll_start_date_gc::date as sales_expected_go_live_date,
         onboarding_project_created_date_gc::date as onboarding_project_created_date,
         target_start_date_gc as target_start_date,
 

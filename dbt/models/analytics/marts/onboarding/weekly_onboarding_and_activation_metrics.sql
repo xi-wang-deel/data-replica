@@ -69,7 +69,7 @@ onboarded as (
     from {{ ref('int_signup_and_onboarding_pivoted') }}
     group by all
 
-   union all
+    union all
 
     select
         date_trunc(week, fo.set_up_basics_completed_at) as date,

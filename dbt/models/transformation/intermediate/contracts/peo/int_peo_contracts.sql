@@ -205,11 +205,13 @@ compliance_documents_agg as (
         ) within group (order by title)
             as missing_compliance_documents_titles_required_before_start,
 
-        iff(has_all_mandatory_compliance_documents_submitted = true, max(submitted_at), null) as timestamp_all_mandatory_compliance_documents_submitted
+        iff(has_all_mandatory_compliance_documents_submitted = true, max(submitted_at), null)
+            as timestamp_all_mandatory_compliance_documents_submitted
 
     from {{ ref('int_peo_compliance_document_submissions') }}
-    where required_type in ('REQUIRED_NOW', 'REQUIRED_CAN_SUBMIT_LATER')
-    and title not in ('I-9')
+    where
+        required_type in ('REQUIRED_NOW', 'REQUIRED_CAN_SUBMIT_LATER')
+        and title not in ('I-9')
     group by 1
 ),
 

@@ -71,7 +71,8 @@ client_wallet_enablement as (
 final as (
     select
         -- IDs
-        {{ dbt_utils.generate_surrogate_key(['client_wallets_join.legal_entity_id' , 'client_wallets_join.account_type', 'client_wallets_join.status']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['client_wallets_join.legal_entity_id' , 'client_wallets_join.account_type', 'client_wallets_join.status']) }}
+            as unique_key,
         client_wallets_join.provider_wallet_id,
         client_wallets_join.legal_entity_id,
         -- Strings

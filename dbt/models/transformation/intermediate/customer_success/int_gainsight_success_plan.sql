@@ -188,6 +188,7 @@ final as (
         success_plan.planned_go_live_date,
         success_plan.target_first_payment_date,
         success_plan.expected_first_payroll_start_date,
+        success_plan.sales_expected_go_live_date,
         success_plan.target_start_date,
 
         -- Timestamps

@@ -378,7 +378,7 @@ earned_wage_access_workers as (
         profile_id,
         status
     from {{ ref('stg_deel_earned_wage_access__workers') }}
-    qualify row_number() over(partition by profile_id order by iff(status = 'ACTIVE', 1, 0) desc) = 1
+    qualify row_number() over (partition by profile_id order by iff(status = 'ACTIVE', 1, 0) desc) = 1
 ),
 
 final as (

@@ -12,7 +12,8 @@
 with final as (
 
     select
-        {{ dbt_utils.generate_surrogate_key(['contracts.contract_id', 'contract_req.contract_requirement_id', 'submissions.peo_file_submission_id']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['contracts.contract_id', 'contract_req.contract_requirement_id', 'submissions.peo_file_submission_id']) }}
+            as unique_key,
         contracts.contract_id,
         contract_req.contract_requirement_id,
         submissions.peo_file_submission_id,
@@ -43,6 +44,3 @@ with final as (
 
 select *
 from final
-
-
-
