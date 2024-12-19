@@ -12,7 +12,7 @@
 with final as (
     select
         -- IDs
-        {{ dbt_utils.generate_surrogate_key(['ic_payin_forecast_id', 'snapshot_saved_date']) }} as ic_payin_forecast_snapshot_id,
+        {{ dbt_utils.generate_surrogate_key(['ic_payin_forecast_id', 'saved_at']) }} as ic_payin_forecast_snapshot_id,
         ic_payin_forecast_id,
 
         -- Strings
@@ -48,5 +48,3 @@ with final as (
 
 select *
 from final
--- hot fix as saved date is returning two records for the same date with only a few hours difference
-qualify row_number() over (partition by ic_payin_forecast_snapshot_id order by saved_at desc) = 1
