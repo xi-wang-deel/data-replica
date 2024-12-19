@@ -161,4 +161,10 @@ explore: peo_contracts {
     relationship: one_to_many
     sql_on: ${peo_contracts.peo_client_id} = ${peo_benefit_windows.peo_client_id} ;;
   }
+
+  join: fact_peo_compliance_document_submissions {
+    from: fact_peo_compliance_document_submissions
+    relationship: one_to_many
+    sql_on: ${peo_contracts.deel_contract_id} = ${fact_peo_compliance_document_submissions.contract_id} ;;
+  }
 }
