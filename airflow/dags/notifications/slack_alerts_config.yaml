@@ -679,3 +679,11 @@
   message: |
     Here is the bi-weekly SkySystems report on PAYG IC_WORK invoices and Time Tracked per Contract.
   query_path: alert_queries/customer_analytics/skysystems_ic_work_time_tracked.sql
+
+- name: outstanding_errors_daily_alert
+  owner: connectivity
+  type: query_output_to_message
+  schedule_interval: '0 15 * * *'
+  channel: C07ECN04GPK
+  message: ''
+  query_path: alert_queries/connectivity/outstanding_errors_daily_alert.sql
