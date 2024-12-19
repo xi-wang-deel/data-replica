@@ -331,7 +331,7 @@ final as (
         tickets.is_long_process_workbench_link_valid,
         b.is_active as brand_is_active,
         b.is_default as brand_is_default,
-        (tickets.custom_root_cause_support in {{ spam_rc_list }} or tickets.custom_root_cause_support is null) as is_spam_root_cause,
+        (coalesce(tickets.custom_root_cause_support, '') in {{ spam_rc_list }}) as is_spam_root_cause,
 
         -- Dates
 

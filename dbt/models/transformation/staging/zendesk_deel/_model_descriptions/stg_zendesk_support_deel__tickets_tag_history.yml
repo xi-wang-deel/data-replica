@@ -29,6 +29,10 @@ models:
         description: |
           {{ doc("zendesk_support_deel_tickets_tag_history__tagged") }}
 
+      - name: is_still_tagged
+        description: |
+          {{ doc("zendesk_support_deel_tickets_tag_history__is_still_tagged") }}
+
       - name: user_id
         description: |
           {{ doc("zendesk_support_deel_users__user_id") }}

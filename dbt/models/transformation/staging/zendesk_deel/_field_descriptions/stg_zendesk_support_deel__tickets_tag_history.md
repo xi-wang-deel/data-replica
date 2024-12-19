@@ -4,6 +4,10 @@
 Flags if the the ticket has a certain tag (true/false)
 {% enddocs %}
 
+{% docs zendesk_support_deel_tickets_tag_history__is_still_tagged %}
+Flags if this tag is currently active on the ticket
+{% enddocs %}
+
 {% docs zendesk_support_deel_tickets_tag_history__updated %}
 Timestamp showing when the tag was updated
 {% enddocs %}

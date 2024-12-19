@@ -21,6 +21,7 @@ with final as (
 
         -- Booleans
         t.tagged as is_tagged,
+        last_value(t.tagged) over (partition by t.ticket_id, t.tag order by t.updated) as is_still_tagged,
 
         -- Dates
 
@@ -30,6 +31,7 @@ with final as (
         -- Semi-structured data
 
     from {{ source('zendesk_support', 'ticket_tag_history') }} as t
+
 )
 
 select *

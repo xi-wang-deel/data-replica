@@ -100,7 +100,7 @@ movements_to_linked as ( -- this captures all the tickets at the end of a moveme
         boolor_agg(movement_type = 'escalation') as is_this_an_escalated_ticket,
         count_if(movement_type = 'deescalation') as incorrect_escalations_from_this_ticket,
         count_if(movement_type = 'deescalation' and moved_from_tool = 'zendesk') as incorrect_zd_escalations_from_this_ticket,
-        count_if(movement_type = 'deescalation' and moved_from_tool = 'jira') as incorrect_jira_escalations_from_this_ticket,
+        count_if(movement_type = 'deescalation' and moved_from_tool = 'jira') as incorrect_jira_escalations_from_this_ticket
     from ticket_movements
     where
         moved_to_tool = 'zendesk' --filter out jira tickets as these cannot be joined
@@ -253,6 +253,7 @@ select
     t.handoff_destination,
     --     t.platform_internally_escalated_to,
     t.first_group_ever,
+    t.first_group_category_ever,
     t.second_group_ever,
     t.last_group_ever,
     t.last_group_category_ever,
@@ -398,7 +399,7 @@ select
     coalesce(movements_to_linked.incorrect_zd_escalations_from_this_ticket, 0) as incorrect_zd_escalations_from_this_ticket,
     coalesce(movements_to_linked.incorrect_jira_escalations_from_this_ticket, 0) as incorrect_jira_escalations_from_this_ticket,
     (
-        t.is_tagged_support_ticket = true
+        contains(t.all_tags_aggregated, 'support_ticket') -- will replace this with a boolean once currently active tag is fixed
         and t.is_spam_root_cause = false
         and coalesce(req.agent_department, '') != 'COGS - Customer Support'
         and t.has_autoclosed_tag = false
@@ -466,7 +467,8 @@ select
     coalesce(internal_help.internal_help_escalations, 0) as internal_help_escalations_on_this_ticket,
     t.seconds_spent_on_last_ticket_update,
     t.total_seconds_spent_on_ticket,
-    {{ datediff_seconds_excluding_weekends('t.first_assigned_at', 'comments.first_agent_public_comment_created_at') }} as speed_of_answer_business_seconds,
+    {{ datediff_seconds_excluding_weekends('t.first_assigned_at', 'comments.first_agent_public_comment_created_at') }}
+        as speed_of_answer_business_seconds,
     datediff('second', t.first_assigned_at, comments.first_agent_public_comment_created_at) as speed_of_answer_calendar_seconds,
 
     -- Booleans
@@ -490,6 +492,7 @@ select
     t.tags_employee_profiletype,
     t.tags_contractor_profiletype,
     t.is_tagged_email_ticket,
+    t.is_tagged_support_ticket,
     t.is_allow_channelback,
     t.has_incidents,
     t.is_public,
