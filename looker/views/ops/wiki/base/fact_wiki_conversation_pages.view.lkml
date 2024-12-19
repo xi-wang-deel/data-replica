@@ -54,6 +54,13 @@ view: fact_wiki_conversation_pages {
     description: "Related page ID for the maintenance ticket."
   }
 
+  dimension: page_title {
+    hidden: yes
+    type: number
+    sql: ${fact_wiki_pages.page_title} ;;
+    description:"The title of the page associated with this maintenance ticket."
+  }
+
   dimension: user_id {
     label: "User ID"
     group_label: "1 - User Details"

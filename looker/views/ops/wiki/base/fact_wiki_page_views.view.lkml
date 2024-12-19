@@ -39,6 +39,13 @@ view: fact_wiki_page_views {
     description: "Page ID link to pages tables"
   }
 
+  dimension: page_title {
+    hidden: yes
+    type: string
+    sql: ${fact_wiki_pages.page_title} ;;
+    description: "The title of the page associated with this maintenance ticket."
+  }
+
   dimension: user_id {
     hidden: yes
     type: number

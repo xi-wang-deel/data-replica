@@ -38,15 +38,37 @@ view: fact_wiki_maintenance_tickets {
     description: "Related page ID for the maintenance ticket."
   }
 
+  dimension: page_title {
+    type:  string
+    hidden: yes
+    sql: ${fact_wiki_pages.page_title} ;;
+    description: "The title of the page."
+  }
+
+  dimension: page_author_name {
+    type:  string
+    hidden: yes
+    sql: ${fact_wiki_pages.author_name} ;;
+    description: "The name of the author of the page."
+  }
+
+  dimension: assignee_name {
+    group_label: "1 - Jira Details"
+    type: string
+    sql: ${TABLE}.assignee_name ;;
+    description: "User Name assigned in JIRA."
+  }
+
   dimension: assignee_email {
     group_label: "1 - Jira Details"
     type: string
     sql: ${TABLE}.assignee_email ;;
-    description: "Email of the ticket assignee."
+    description: "The email address of the user. Depending on the user’s privacy setting, this may be returned as null."
   }
 
   dimension: ticket_status {
     group_label: "0 - Maintenance Cycle Details"
+    hidden: yes
     type: string
     sql: ${TABLE}.ticket_status ;;
     description: "Actual ticket status as shown in JIRA"

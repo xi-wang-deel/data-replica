@@ -14,6 +14,15 @@ view: +fact_wiki_conversation_pages {
 ## Description:'This model provides enriched data for analyzing conversations, with dynamic timeframes, custom measures, and user-driven parameters.';;
 
 #}
+##################
+#------SETS------#
+##################
+
+#{
+
+  set: conversation_chat_details {
+    fields: [ conversation_content_id, conversation_id, page_id, page_title, question, answer, feedback_group, is_question_answered, items_in_interest, reason_for_chat, message_created_at_time]
+  }
 
 #######################
 #  CUSTOM DIMENSIONS  #
@@ -76,6 +85,7 @@ view: +fact_wiki_conversation_pages {
     group_item_label: "Count of Conversation Contents"
     type: count_distinct
     sql: ${conversation_content_id} ;;
+    drill_fields: [conversation_chat_details*]
     description: "Total number of unique conversation contents."
   }
 
@@ -86,6 +96,7 @@ view: +fact_wiki_conversation_pages {
     type: count_distinct
     sql: ${conversation_content_id} ;;
     filters: [is_question_answered: "Yes"]
+    drill_fields: [conversation_chat_details*]
     description: "Total number of questions that were answered by AI."
   }
 
@@ -96,6 +107,7 @@ view: +fact_wiki_conversation_pages {
     type: count_distinct
     sql: ${conversation_content_id} ;;
     filters: [is_question_answered: "No"]
+    drill_fields: [conversation_chat_details*]
     description: "Total number of questions that were not answered."
   }
 
@@ -106,6 +118,7 @@ view: +fact_wiki_conversation_pages {
     type: number
     value_format: "0.0%"
     sql: ${total_questions_answered} * 1.0 / nullif(${total_conversation_contents}, 0) ;;
+    drill_fields: [conversation_chat_details*]
     description: "Percentage of questions that received an answer."
   }
 
@@ -116,6 +129,7 @@ view: +fact_wiki_conversation_pages {
     type: number
     value_format: "0.0%"
     sql: ${total_unanswered_questions} * 1.0 / nullif(${total_conversation_contents}, 0) ;;
+    drill_fields: [conversation_chat_details*]
     description: "Percentage of questions that were not answered."
   }
 
@@ -130,6 +144,7 @@ view: +fact_wiki_conversation_pages {
     type: count_distinct
     sql: ${conversation_content_id} ;;
     filters: [feedback_group: "-null"]
+    drill_fields: [conversation_chat_details*]
     description: "Total number of feedback records provided."
   }
 
@@ -140,6 +155,7 @@ view: +fact_wiki_conversation_pages {
     type: count_distinct
     sql: ${conversation_content_id} ;;
     filters: [feedback_group_summary: "Positive"]
+    drill_fields: [conversation_chat_details*]
     description: "Count of feedback categorized as Positive."
   }
 
@@ -150,6 +166,7 @@ view: +fact_wiki_conversation_pages {
     type: count_distinct
     sql: ${conversation_content_id} ;;
     filters: [feedback_group_summary: "Negative"]
+    drill_fields: [conversation_chat_details*]
     description: "Count of feedback categorized as Negative."
   }
 
@@ -160,6 +177,7 @@ view: +fact_wiki_conversation_pages {
     type: count_distinct
     sql: ${conversation_content_id} ;;
     filters: [feedback_group_summary: "Uncategorized"]
+    drill_fields: [conversation_chat_details*]
     description: "Count of feedback records that are null or 'Other'."
   }
 
@@ -170,6 +188,7 @@ view: +fact_wiki_conversation_pages {
     type: number
     value_format: "0.0%"
     sql: ${total_feedback_provided} * 1.0 / nullif(${total_conversation_contents}, 0) ;;
+    drill_fields: [conversation_chat_details*]
     description: "Percentage of conversation contents that received feedback."
   }
 
@@ -180,6 +199,7 @@ view: +fact_wiki_conversation_pages {
     type: number
     value_format: "0.0%"
     sql: ${total_positive_feedback} * 1.0 / nullif(${total_feedback_provided}, 0) ;;
+    drill_fields: [conversation_chat_details*]
     description: "Percentage of feedback categorized as Positive."
   }
 
@@ -190,6 +210,7 @@ view: +fact_wiki_conversation_pages {
     type: number
     value_format: "0.0%"
     sql: ${total_negative_feedback} * 1.0 / nullif(${total_feedback_provided}, 0) ;;
+    drill_fields: [conversation_chat_details*]
     description: "Percentage of feedback categorized as Negative."
   }
 
@@ -200,6 +221,7 @@ view: +fact_wiki_conversation_pages {
     type: number
     value_format: "0.0%"
     sql: ${total_uncategorized_feedback} * 1.0 / nullif(${total_feedback_provided}, 0) ;;
+    drill_fields: [conversation_chat_details*]
     description: "Percentage of feedback that is null or 'Other'."
   }
 
@@ -215,6 +237,7 @@ view: +fact_wiki_conversation_pages {
     value_format: "0.00"
     sql: ${feedback_score} ;;
     filters: [conversation_content_page_rank: "1"]
+    drill_fields: [conversation_chat_details*]
     description: "Average feedback score, considering only the top-ranked record for each conversation content ID."
   }
 
@@ -226,6 +249,7 @@ view: +fact_wiki_conversation_pages {
     value_format: "0.00"
     sql: ${feedback_score} ;;
     filters: [conversation_content_page_rank: "1", is_question_answered: "Yes"]
+    drill_fields: [conversation_chat_details*]
     description: "Average feedback score for answered questions, considering only the top-ranked record for each conversation content ID."
   }
 
@@ -237,6 +261,7 @@ view: +fact_wiki_conversation_pages {
     value_format: "0.00"
     sql: ${feedback_score} ;;
     filters: [conversation_content_page_rank: "1", is_question_answered: "No"]
+    drill_fields: [conversation_chat_details*]
     description: "Average feedback score for unanswered questions, considering only the top-ranked record for each conversation content ID."
   }
 
@@ -247,6 +272,7 @@ view: +fact_wiki_conversation_pages {
     type: median
     sql: ${feedback_score} ;;
     filters: [conversation_content_page_rank: "1"]
+    drill_fields: [conversation_chat_details*]
     description: "Median feedback score across all feedback provided, considering only the top-ranked record for each conversation content ID."
   }
 
@@ -257,6 +283,7 @@ view: +fact_wiki_conversation_pages {
     type: median
     sql: ${feedback_score} ;;
     filters: [conversation_content_page_rank: "1", is_question_answered: "Yes"]
+    drill_fields: [conversation_chat_details*]
     description: "Median feedback score for answered questions, considering only the top-ranked record for each conversation content ID."
   }
 
@@ -267,6 +294,7 @@ view: +fact_wiki_conversation_pages {
     type: median
     sql: ${feedback_score} ;;
     filters: [conversation_content_page_rank: "1", is_question_answered: "No"]
+    drill_fields: [conversation_chat_details*]
     description: "Median feedback score for unanswered questions, considering only the top-ranked record for each conversation content ID."
   }
 

@@ -22,9 +22,9 @@ view: +fact_wiki_maintenance_tickets {
 #{
 
   set: maintenance_tickets_details {
-    fields: [maintenance_ticket_id, page_id, assignee_email, ticket_status, jira_issue_key, jira_issue_url,ticket_created_date,ticket_due_date, open_at_time, resolved_at_time, hours_open_to_resolved_status ]
-
+    fields: [maintenance_ticket_id, page_id, page_title, page_author_name, assignee_name, assignee_email, ticket_status, jira_issue_key, jira_issue_url,ticket_created_date,ticket_due_date, next_maintenance_cycle_at_date,  open_at_time, resolved_at_time, hours_open_to_resolved_status ]
   }
+
 #######################
 #------PARAMETERS-----#
 #######################
