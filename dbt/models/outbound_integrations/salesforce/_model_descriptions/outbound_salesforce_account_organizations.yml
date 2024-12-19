@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: outbound_salesforce_account_organizations
+    config:
+        group: marketing
+    description: |
+      Outbound integration model to update Deel_Company_ID_C (organization_id) on the Account object in Salesforce
+
+    columns:
+      - name: account_id
+        description: |
+          {{ doc("outbound_salesforce_account_organizations__account_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("outbound_salesforce_account_organizations__organization_id") }}           

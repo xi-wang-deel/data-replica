@@ -26,6 +26,7 @@ final as (
         sum(saas_revenue_usd) as saas_revenue,
         current_timestamp as updated_at
     from account_product_insights
+    where account_id is not null
     group by all
 )
 

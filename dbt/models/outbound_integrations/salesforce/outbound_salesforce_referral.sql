@@ -3,6 +3,7 @@
 {{ config(
     materialized = 'incremental',
     transient = false,
+    full_refresh = false,
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     schema = 'outbound_salesforce',
     on_schema_change = 'sync_all_columns',
@@ -15,9 +16,11 @@ with amplitude_events as (
         *,
         event_at::date as event_date
     from {{ ref('int_amplitude_events') }}
-    {% if is_incremental() %}
-        where event_at::date > (select max(updated_at::date) from {{ this }})
-    {% endif %}
+    where
+        event_at::date <= current_date
+        {% if is_incremental() %}
+            and event_at::date > (select max(updated_at::date) from {{ this }})
+        {% endif %}
 ),
 
 organizations as (
@@ -122,6 +125,7 @@ final as (
         'Submitted' as stage,
         '0126Q000000QB9tQAG' as record_type_id
     from unioned
+    where account_id is not null
 )
 
 select * from final

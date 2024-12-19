@@ -11,9 +11,11 @@
 with events as (
     select *
     from {{ ref('stg_amplitude__events') }}
-    {% if is_incremental() %}
-        where event_at >= (select max(event_date) from {{ this }}) and event_at <= current_date
-    {% endif %}
+    where
+        event_at::date <= current_date
+        {% if is_incremental() %}
+            and event_at >= (select max(event_date) from {{ this }})
+        {% endif %}
 ),
 
 marketing_programs as (
