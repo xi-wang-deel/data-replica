@@ -32,7 +32,10 @@ with load_contractor_balances as (
 load_withdrawals as (
     select
         transaction_id,
-        tms_financial_account_id,
+        case
+            when payment_method = 'alviere' and payment_provider_name = 'alviere' then -1 -- We set to financial account -1 the alviere accounts
+            else tms_financial_account_id
+        end as financial_account_id,
         final_withdrawal_currency,
         case
             -- Bank transfer
@@ -61,15 +64,15 @@ load_withdrawals as (
             when payment_method = 'deel_card' and payment_provider_name = 'airwallex' then 'AIRWALLEX'
             -- Nium
             when payment_method = 'deel_card' and payment_provider_name = 'nium' then 'NIUM'
+            -- Alviere
+            when payment_method = 'alviere' and payment_provider_name = 'alviere' then 'ALVIERE'
             else 'OTHER'
         end as custom_payment_method,
         concat(custom_payment_method, '_', final_withdrawal_currency) as custom_payment_method_and_currency
 
 
     from {{ ref('contractor_withdrawals_fintech_margin') }}
-    where
-        tms_transaction_date >= dateadd(month, -18, current_date())
-        and is_deel_card = false
+    where is_deel_card = false
 ),
 
 load_contractor_balances_with_withdrawals_financial_account as (
@@ -85,7 +88,7 @@ load_contractor_balances_with_withdrawals_financial_account as (
         cb.cumulative_sum_amount_usd,
         cb.created_at,
         cb.created_month,
-        wi.tms_financial_account_id,
+        wi.financial_account_id,
         wi.custom_payment_method,
         wi.final_withdrawal_currency,
         wi.custom_payment_method_and_currency
@@ -111,8 +114,8 @@ load_contracts as (
 balance_suroundings_pay_out as (
     select
         *,
-        lag(tms_financial_account_id) ignore nulls over (partition by profile_id order by created_at) as previous_payout_financial_account_id,
-        lead(tms_financial_account_id) ignore nulls over (partition by profile_id order by created_at) as next_payout_financial_account_id,
+        lag(financial_account_id) ignore nulls over (partition by profile_id order by created_at) as previous_payout_financial_account_id,
+        lead(financial_account_id) ignore nulls over (partition by profile_id order by created_at) as next_payout_financial_account_id,
         lag(custom_payment_method_and_currency) ignore nulls
             over (partition by profile_id order by created_at)
             as previous_payout_custom_payment_method_and_currency,

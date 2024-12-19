@@ -24,13 +24,14 @@ with load_payout as (
 load_withdrawals as (
     select
         transaction_id,
-        tms_financial_account_id,
+        case
+            when payment_method = 'alviere' and payment_provider_name = 'alviere' then -1 -- We set to financial_account_id -1 to the alviere accounts.
+            else tms_financial_account_id
+        end as tms_financial_account_id,
         initial_withdrawal_amount_usd
 
     from {{ ref('contractor_withdrawals_fintech_margin') }}
-    where
-        is_deel_card = false
-        and tms_transaction_date >= dateadd(month, -18, current_date())
+    where is_deel_card = false
 ),
 
 load_payout_enriched as (
