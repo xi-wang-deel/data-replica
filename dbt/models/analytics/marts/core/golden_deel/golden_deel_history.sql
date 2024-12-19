@@ -10,7 +10,7 @@
     tags = ['daily', 'product', 'golden_deel']
 ) }}
 
-with final as (
+with history as (
     select hist.*
     from {{ ref('int_golden_deel_history_deduped') }} as hist
     where
@@ -18,749 +18,568 @@ with final as (
     {% if is_incremental() %}
         and hist.observed_date >= (select max(observed_date) from {{ this }})
     {% endif %}
+),
+
+history_w_generated_columns as (
+    select
+        history.* rename (unique_key as golden_deel_history_id),
+
+        -- Golden Deel flag
+        coalesce(history.is_golden_organization, false) = true
+        and coalesce(history_day.is_golden_organization, false) = true as is_org_ongoing_adopter_of_golden_status_day,
+        coalesce(history.is_golden_organization, false) = true
+        and coalesce(history_day.is_golden_organization, false) = false as is_org_new_adopter_of_golden_status_day,
+        coalesce(history.is_golden_organization, false) = false
+        and coalesce(history_day.is_golden_organization, false) = true as is_org_churned_adopter_of_golden_status_day,
+
+        coalesce(history.is_golden_organization, false) = true
+        and coalesce(history_week.is_golden_organization, false) = true as is_org_ongoing_adopter_of_golden_status_week,
+        coalesce(history.is_golden_organization, false) = true
+        and coalesce(history_week.is_golden_organization, false) = false as is_org_new_adopter_of_golden_status_week,
+        coalesce(history.is_golden_organization, false) = false
+        and coalesce(history_week.is_golden_organization, false) = true as is_org_churned_adopter_of_golden_status_week,
+
+        coalesce(history.is_golden_organization, false) = true
+        and coalesce(history_month.is_golden_organization, false) = true as is_org_ongoing_adopter_of_golden_status_month,
+        coalesce(history.is_golden_organization, false) = true
+        and coalesce(history_month.is_golden_organization, false) = false as is_org_new_adopter_of_golden_status_month,
+        coalesce(history.is_golden_organization, false) = false
+        and coalesce(history_month.is_golden_organization, false) = true as is_org_churned_adopter_of_golden_status_month,
+
+        {{ generate_golden_deel_history_features_columns() }}
+
+    from history
+        left join history as history_day
+            on
+                history.organization_id = history_day.organization_id
+                and date_trunc('day', history.observed_date) - interval '1 day' = date_trunc('day', history_day.observed_date)
+        left join history as history_week
+            on
+                history.organization_id = history_week.organization_id
+                and date_trunc('day', history.observed_date) - interval '1 week'
+                = date_trunc('day', history_week.observed_date)
+        left join history as history_month
+            on
+                history.organization_id = history_month.organization_id
+                and date_trunc('day', history.observed_date) - interval '1 month'
+                = date_trunc('day', history_month.observed_date)
+),
+
+final as (
+    select
+        golden_deel_history_id,
+        observed_date,
+        organization_id,
+        legal_company_name_clean,
+        organization_admin_emails,
+        company_size_segment,
+        company_segment,
+        account_csm_segment,
+        industry,
+        active_ic_contracts,
+        active_gp_contracts,
+        active_hris_contracts,
+        active_eor_contracts,
+        active_peo_contracts,
+        total_active_contracts,
+        total_active_workflows_per_org,
+        active_contracts_with_equipment,
+        active_contracts_with_autopay,
+        active_contracts_with_documents,
+        pct_active_contracts_with_equipment,
+        pct_active_contracts_with_autopay,
+        pct_active_contracts_with_documents,
+        is_org_chart_adopted,
+        is_deel_hr_adopted,
+        csm,
+        workflows_usage_level,
+        org_chart_usage_level,
+        deel_hr_usage_level,
+        roles_usage_level,
+        equipment_usage_level,
+        autopay_usage_level,
+        documents_usage_level,
+        travel_insurance_usage_level,
+        background_check_usage_level,
+        expenses_usage_level,
+        workflows_threshold_definition,
+        org_chart_threshold_definition,
+        deel_hr_threshold_definition,
+        roles_threshold_definition,
+        equipment_threshold_definition,
+        autopay_threshold_definition,
+        documents_threshold_definition,
+        travel_insurance_threshold_definition,
+        background_check_threshold_definition,
+        expenses_threshold_definition,
+        active_ic_milestone_contracts,
+        active_ic_fixed_contracts,
+        active_ic_payg_contracts,
+        active_ic_shielded_contracts,
+        active_eor_contracts_with_mobility,
+        active_contracts_with_premium,
+        count_active_ats_integrations,
+        count_active_bookkeeping_integrations,
+        count_active_calendar_integrations,
+        count_active_company_communications_integrations,
+        count_active_expense_management_integrations,
+        count_active_hris_integrations,
+        count_active_sso_integrations,
+        active_contracts_with_travel_insurance,
+        active_contracts_with_background_check,
+        active_contracts_with_expenses,
+        profiles_with_org_admin_role,
+        profiles_with_team_admin_role,
+        profiles_with_non_admin_role,
+        pct_active_contracts_with_travel_insurance,
+        pct_active_contracts_with_expenses,
+        feature_points,
+        product_points,
+        integration_points,
+        total_points,
+        has_deel_iq_enabled,
+        is_golden_organization,
+        is_deel_engage_enabled,
+        equity_usage_level,
+        time_off_usage_level,
+        custom_field_usage_level,
+        equity_threshold_definition,
+        time_off_threshold_definition,
+        custom_field_threshold_definition,
+        active_hourly_eor_contracts,
+        count_entities,
+        active_contracts_with_equity,
+        active_contracts_with_time_off,
+        active_workers_using_custom_fields_with_value,
+        pct_active_contracts_with_equity,
+        pct_active_contracts_with_time_off,
+        pct_active_workers_with_custom_field_value,
+        golden_threshold,
+        benefits_usage_level,
+        misclassification_assessment_usage_level,
+        benefits_threshold_definition,
+        misclassification_assessment_threshold_definition,
+        active_contracts_with_benefits,
+        active_contracts_with_misclassification_assessment,
+        pct_active_contracts_with_benefits,
+        pct_active_contracts_with_misclassification_assessment,
+        points_feature_workflows,
+        points_feature_org_chart,
+        points_feature_deel_hr,
+        points_feature_roles,
+        points_feature_equipment,
+        points_feature_autopay,
+        points_feature_documents,
+        points_feature_travel_insurance,
+        points_feature_background_check,
+        points_feature_expenses,
+        points_feature_equity,
+        points_feature_time_off,
+        points_feature_custom_field,
+        points_feature_benefits,
+        points_feature_misclassification_assessment,
+        points_product_gp,
+        points_product_eor,
+        points_product_peo,
+        points_product_ic,
+        points_product_ic_shielded,
+        points_product_eor_with_mobility,
+        points_product_hourly_eor,
+        points_product_org_entities,
+        points_integration_ats,
+        points_integration_bookkeeping,
+        points_integration_calendar,
+        points_integration_company_communications,
+        points_integration_expense_management,
+        points_integration_hris,
+        points_integration_deel_engage,
+        points_integration_sso,
+        deel_ai_usage_level,
+        deel_ai_threshold_definition,
+        deel_ai_conversations_last_30_days,
+        deel_ai_conversations_last_90_days,
+        points_feature_deel_ai,
+        referral_made_usage_level,
+        referral_closed_usage_level,
+        referral_made_definition,
+        referral_closed_definition,
+        count_made_referrals,
+        count_closed_referrals,
+        points_engagement_referral_made,
+        points_engagement_referral_closed,
+        engagement_points,
+        is_organization_churned,
+        stakeholder_seniority_level_finance_usage_level,
+        stakeholder_seniority_level_hr_usage_level,
+        stakeholder_seniority_level_finance_definition,
+        stakeholder_seniority_level_hr_definition,
+        points_engagement_stakeholder_seniority_finance,
+        points_engagement_stakeholder_seniority_hr,
+        points_integration_api,
+        is_api_integration_adopted,
+        csm_journey,
+        count_active_equity_integrations,
+        count_active_time_tracking_integrations,
+        points_integration_equity,
+        points_integration_time_tracking,
+        peo_autopayroll_usage_level,
+        peo_autopayroll_threshold_definition,
+        is_peo_autopayroll_adopted,
+        points_feature_peo_autopayroll,
+        is_org_ongoing_adopter_of_golden_status_day,
+        is_org_new_adopter_of_golden_status_day,
+        is_org_churned_adopter_of_golden_status_day,
+        is_org_ongoing_adopter_of_golden_status_week,
+        is_org_new_adopter_of_golden_status_week,
+        is_org_churned_adopter_of_golden_status_week,
+        is_org_ongoing_adopter_of_golden_status_month,
+        is_org_new_adopter_of_golden_status_month,
+        is_org_churned_adopter_of_golden_status_month,
+        is_org_ongoing_adopter_of_feature_workflows_day,
+        is_org_new_adopter_of_feature_workflows_day,
+        is_org_churned_adopter_of_feature_workflows_day,
+        is_org_ongoing_adopter_of_feature_workflows_week,
+        is_org_new_adopter_of_feature_workflows_week,
+        is_org_churned_adopter_of_feature_workflows_week,
+        is_org_ongoing_adopter_of_feature_workflows_month,
+        is_org_new_adopter_of_feature_workflows_month,
+        is_org_churned_adopter_of_feature_workflows_month,
+        is_org_ongoing_adopter_of_feature_org_chart_day,
+        is_org_new_adopter_of_feature_org_chart_day,
+        is_org_churned_adopter_of_feature_org_chart_day,
+        is_org_ongoing_adopter_of_feature_org_chart_week,
+        is_org_new_adopter_of_feature_org_chart_week,
+        is_org_churned_adopter_of_feature_org_chart_week,
+        is_org_ongoing_adopter_of_feature_org_chart_month,
+        is_org_new_adopter_of_feature_org_chart_month,
+        is_org_churned_adopter_of_feature_org_chart_month,
+        is_org_ongoing_adopter_of_feature_deel_hr_day,
+        is_org_new_adopter_of_feature_deel_hr_day,
+        is_org_churned_adopter_of_feature_deel_hr_day,
+        is_org_ongoing_adopter_of_feature_deel_hr_week,
+        is_org_new_adopter_of_feature_deel_hr_week,
+        is_org_churned_adopter_of_feature_deel_hr_week,
+        is_org_ongoing_adopter_of_feature_deel_hr_month,
+        is_org_new_adopter_of_feature_deel_hr_month,
+        is_org_churned_adopter_of_feature_deel_hr_month,
+        is_org_ongoing_adopter_of_feature_roles_day,
+        is_org_new_adopter_of_feature_roles_day,
+        is_org_churned_adopter_of_feature_roles_day,
+        is_org_ongoing_adopter_of_feature_roles_week,
+        is_org_new_adopter_of_feature_roles_week,
+        is_org_churned_adopter_of_feature_roles_week,
+        is_org_ongoing_adopter_of_feature_roles_month,
+        is_org_new_adopter_of_feature_roles_month,
+        is_org_churned_adopter_of_feature_roles_month,
+        is_org_ongoing_adopter_of_feature_equipment_day,
+        is_org_new_adopter_of_feature_equipment_day,
+        is_org_churned_adopter_of_feature_equipment_day,
+        is_org_ongoing_adopter_of_feature_equipment_week,
+        is_org_new_adopter_of_feature_equipment_week,
+        is_org_churned_adopter_of_feature_equipment_week,
+        is_org_ongoing_adopter_of_feature_equipment_month,
+        is_org_new_adopter_of_feature_equipment_month,
+        is_org_churned_adopter_of_feature_equipment_month,
+        is_org_ongoing_adopter_of_feature_autopay_day,
+        is_org_new_adopter_of_feature_autopay_day,
+        is_org_churned_adopter_of_feature_autopay_day,
+        is_org_ongoing_adopter_of_feature_autopay_week,
+        is_org_new_adopter_of_feature_autopay_week,
+        is_org_churned_adopter_of_feature_autopay_week,
+        is_org_ongoing_adopter_of_feature_autopay_month,
+        is_org_new_adopter_of_feature_autopay_month,
+        is_org_churned_adopter_of_feature_autopay_month,
+        is_org_ongoing_adopter_of_feature_documents_day,
+        is_org_new_adopter_of_feature_documents_day,
+        is_org_churned_adopter_of_feature_documents_day,
+        is_org_ongoing_adopter_of_feature_documents_week,
+        is_org_new_adopter_of_feature_documents_week,
+        is_org_churned_adopter_of_feature_documents_week,
+        is_org_ongoing_adopter_of_feature_documents_month,
+        is_org_new_adopter_of_feature_documents_month,
+        is_org_churned_adopter_of_feature_documents_month,
+        is_org_ongoing_adopter_of_feature_travel_insurance_day,
+        is_org_new_adopter_of_feature_travel_insurance_day,
+        is_org_churned_adopter_of_feature_travel_insurance_day,
+        is_org_ongoing_adopter_of_feature_travel_insurance_week,
+        is_org_new_adopter_of_feature_travel_insurance_week,
+        is_org_churned_adopter_of_feature_travel_insurance_week,
+        is_org_ongoing_adopter_of_feature_travel_insurance_month,
+        is_org_new_adopter_of_feature_travel_insurance_month,
+        is_org_churned_adopter_of_feature_travel_insurance_month,
+        is_org_ongoing_adopter_of_feature_background_check_day,
+        is_org_new_adopter_of_feature_background_check_day,
+        is_org_churned_adopter_of_feature_background_check_day,
+        is_org_ongoing_adopter_of_feature_background_check_week,
+        is_org_new_adopter_of_feature_background_check_week,
+        is_org_churned_adopter_of_feature_background_check_week,
+        is_org_ongoing_adopter_of_feature_background_check_month,
+        is_org_new_adopter_of_feature_background_check_month,
+        is_org_churned_adopter_of_feature_background_check_month,
+        is_org_ongoing_adopter_of_feature_expenses_day,
+        is_org_new_adopter_of_feature_expenses_day,
+        is_org_churned_adopter_of_feature_expenses_day,
+        is_org_ongoing_adopter_of_feature_expenses_week,
+        is_org_new_adopter_of_feature_expenses_week,
+        is_org_churned_adopter_of_feature_expenses_week,
+        is_org_ongoing_adopter_of_feature_expenses_month,
+        is_org_new_adopter_of_feature_expenses_month,
+        is_org_churned_adopter_of_feature_expenses_month,
+        is_org_ongoing_adopter_of_feature_equity_day,
+        is_org_new_adopter_of_feature_equity_day,
+        is_org_churned_adopter_of_feature_equity_day,
+        is_org_ongoing_adopter_of_feature_equity_week,
+        is_org_new_adopter_of_feature_equity_week,
+        is_org_churned_adopter_of_feature_equity_week,
+        is_org_ongoing_adopter_of_feature_equity_month,
+        is_org_new_adopter_of_feature_equity_month,
+        is_org_churned_adopter_of_feature_equity_month,
+        is_org_ongoing_adopter_of_feature_time_off_day,
+        is_org_new_adopter_of_feature_time_off_day,
+        is_org_churned_adopter_of_feature_time_off_day,
+        is_org_ongoing_adopter_of_feature_time_off_week,
+        is_org_new_adopter_of_feature_time_off_week,
+        is_org_churned_adopter_of_feature_time_off_week,
+        is_org_ongoing_adopter_of_feature_time_off_month,
+        is_org_new_adopter_of_feature_time_off_month,
+        is_org_churned_adopter_of_feature_time_off_month,
+        is_org_ongoing_adopter_of_feature_custom_field_day,
+        is_org_new_adopter_of_feature_custom_field_day,
+        is_org_churned_adopter_of_feature_custom_field_day,
+        is_org_ongoing_adopter_of_feature_custom_field_week,
+        is_org_new_adopter_of_feature_custom_field_week,
+        is_org_churned_adopter_of_feature_custom_field_week,
+        is_org_ongoing_adopter_of_feature_custom_field_month,
+        is_org_new_adopter_of_feature_custom_field_month,
+        is_org_churned_adopter_of_feature_custom_field_month,
+        is_org_ongoing_adopter_of_feature_benefits_day,
+        is_org_new_adopter_of_feature_benefits_day,
+        is_org_churned_adopter_of_feature_benefits_day,
+        is_org_ongoing_adopter_of_feature_benefits_week,
+        is_org_new_adopter_of_feature_benefits_week,
+        is_org_churned_adopter_of_feature_benefits_week,
+        is_org_ongoing_adopter_of_feature_benefits_month,
+        is_org_new_adopter_of_feature_benefits_month,
+        is_org_churned_adopter_of_feature_benefits_month,
+        is_org_ongoing_adopter_of_feature_misclassification_assessment_day,
+        is_org_new_adopter_of_feature_misclassification_assessment_day,
+        is_org_churned_adopter_of_feature_misclassification_assessment_day,
+        is_org_ongoing_adopter_of_feature_misclassification_assessment_week,
+        is_org_new_adopter_of_feature_misclassification_assessment_week,
+        is_org_churned_adopter_of_feature_misclassification_assessment_week,
+        is_org_ongoing_adopter_of_feature_misclassification_assessment_month,
+        is_org_new_adopter_of_feature_misclassification_assessment_month,
+        is_org_churned_adopter_of_feature_misclassification_assessment_month,
+        is_org_ongoing_adopter_of_feature_deel_ai_day,
+        is_org_new_adopter_of_feature_deel_ai_day,
+        is_org_churned_adopter_of_feature_deel_ai_day,
+        is_org_ongoing_adopter_of_feature_deel_ai_week,
+        is_org_new_adopter_of_feature_deel_ai_week,
+        is_org_churned_adopter_of_feature_deel_ai_week,
+        is_org_ongoing_adopter_of_feature_deel_ai_month,
+        is_org_new_adopter_of_feature_deel_ai_month,
+        is_org_churned_adopter_of_feature_deel_ai_month,
+        is_org_ongoing_adopter_of_feature_peo_autopayroll_day,
+        is_org_new_adopter_of_feature_peo_autopayroll_day,
+        is_org_churned_adopter_of_feature_peo_autopayroll_day,
+        is_org_ongoing_adopter_of_feature_peo_autopayroll_week,
+        is_org_new_adopter_of_feature_peo_autopayroll_week,
+        is_org_churned_adopter_of_feature_peo_autopayroll_week,
+        is_org_ongoing_adopter_of_feature_peo_autopayroll_month,
+        is_org_new_adopter_of_feature_peo_autopayroll_month,
+        is_org_churned_adopter_of_feature_peo_autopayroll_month,
+        is_org_ongoing_adopter_of_engagement_stakeholder_seniority_finance_day,
+        is_org_new_adopter_of_engagement_stakeholder_seniority_finance_day,
+        is_org_churned_adopter_of_engagement_stakeholder_seniority_finance_day,
+        is_org_ongoing_adopter_of_engagement_stakeholder_seniority_finance_week,
+        is_org_new_adopter_of_engagement_stakeholder_seniority_finance_week,
+        is_org_churned_adopter_of_engagement_stakeholder_seniority_finance_week,
+        is_org_ongoing_adopter_of_engagement_stakeholder_seniority_finance_month,
+        is_org_new_adopter_of_engagement_stakeholder_seniority_finance_month,
+        is_org_churned_adopter_of_engagement_stakeholder_seniority_finance_month,
+        is_org_ongoing_adopter_of_engagement_stakeholder_seniority_hr_day,
+        is_org_new_adopter_of_engagement_stakeholder_seniority_hr_day,
+        is_org_churned_adopter_of_engagement_stakeholder_seniority_hr_day,
+        is_org_ongoing_adopter_of_engagement_stakeholder_seniority_hr_week,
+        is_org_new_adopter_of_engagement_stakeholder_seniority_hr_week,
+        is_org_churned_adopter_of_engagement_stakeholder_seniority_hr_week,
+        is_org_ongoing_adopter_of_engagement_stakeholder_seniority_hr_month,
+        is_org_new_adopter_of_engagement_stakeholder_seniority_hr_month,
+        is_org_churned_adopter_of_engagement_stakeholder_seniority_hr_month,
+        is_org_ongoing_adopter_of_product_gp_day,
+        is_org_new_adopter_of_product_gp_day,
+        is_org_churned_adopter_of_product_gp_day,
+        is_org_ongoing_adopter_of_product_gp_week,
+        is_org_new_adopter_of_product_gp_week,
+        is_org_churned_adopter_of_product_gp_week,
+        is_org_ongoing_adopter_of_product_gp_month,
+        is_org_new_adopter_of_product_gp_month,
+        is_org_churned_adopter_of_product_gp_month,
+        is_org_ongoing_adopter_of_product_eor_day,
+        is_org_new_adopter_of_product_eor_day,
+        is_org_churned_adopter_of_product_eor_day,
+        is_org_ongoing_adopter_of_product_eor_week,
+        is_org_new_adopter_of_product_eor_week,
+        is_org_churned_adopter_of_product_eor_week,
+        is_org_ongoing_adopter_of_product_eor_month,
+        is_org_new_adopter_of_product_eor_month,
+        is_org_churned_adopter_of_product_eor_month,
+        is_org_ongoing_adopter_of_product_peo_day,
+        is_org_new_adopter_of_product_peo_day,
+        is_org_churned_adopter_of_product_peo_day,
+        is_org_ongoing_adopter_of_product_peo_week,
+        is_org_new_adopter_of_product_peo_week,
+        is_org_churned_adopter_of_product_peo_week,
+        is_org_ongoing_adopter_of_product_peo_month,
+        is_org_new_adopter_of_product_peo_month,
+        is_org_churned_adopter_of_product_peo_month,
+        is_org_ongoing_adopter_of_product_ic_day,
+        is_org_new_adopter_of_product_ic_day,
+        is_org_churned_adopter_of_product_ic_day,
+        is_org_ongoing_adopter_of_product_ic_week,
+        is_org_new_adopter_of_product_ic_week,
+        is_org_churned_adopter_of_product_ic_week,
+        is_org_ongoing_adopter_of_product_ic_month,
+        is_org_new_adopter_of_product_ic_month,
+        is_org_churned_adopter_of_product_ic_month,
+        is_org_ongoing_adopter_of_product_ic_shielded_day,
+        is_org_new_adopter_of_product_ic_shielded_day,
+        is_org_churned_adopter_of_product_ic_shielded_day,
+        is_org_ongoing_adopter_of_product_ic_shielded_week,
+        is_org_new_adopter_of_product_ic_shielded_week,
+        is_org_churned_adopter_of_product_ic_shielded_week,
+        is_org_ongoing_adopter_of_product_ic_shielded_month,
+        is_org_new_adopter_of_product_ic_shielded_month,
+        is_org_churned_adopter_of_product_ic_shielded_month,
+        is_org_ongoing_adopter_of_product_eor_with_mobility_day,
+        is_org_new_adopter_of_product_eor_with_mobility_day,
+        is_org_churned_adopter_of_product_eor_with_mobility_day,
+        is_org_ongoing_adopter_of_product_eor_with_mobility_week,
+        is_org_new_adopter_of_product_eor_with_mobility_week,
+        is_org_churned_adopter_of_product_eor_with_mobility_week,
+        is_org_ongoing_adopter_of_product_eor_with_mobility_month,
+        is_org_new_adopter_of_product_eor_with_mobility_month,
+        is_org_churned_adopter_of_product_eor_with_mobility_month,
+        is_org_ongoing_adopter_of_product_hourly_eor_day,
+        is_org_new_adopter_of_product_hourly_eor_day,
+        is_org_churned_adopter_of_product_hourly_eor_day,
+        is_org_ongoing_adopter_of_product_hourly_eor_week,
+        is_org_new_adopter_of_product_hourly_eor_week,
+        is_org_churned_adopter_of_product_hourly_eor_week,
+        is_org_ongoing_adopter_of_product_hourly_eor_month,
+        is_org_new_adopter_of_product_hourly_eor_month,
+        is_org_churned_adopter_of_product_hourly_eor_month,
+        is_org_ongoing_adopter_of_product_org_entities_day,
+        is_org_new_adopter_of_product_org_entities_day,
+        is_org_churned_adopter_of_product_org_entities_day,
+        is_org_ongoing_adopter_of_product_org_entities_week,
+        is_org_new_adopter_of_product_org_entities_week,
+        is_org_churned_adopter_of_product_org_entities_week,
+        is_org_ongoing_adopter_of_product_org_entities_month,
+        is_org_new_adopter_of_product_org_entities_month,
+        is_org_churned_adopter_of_product_org_entities_month,
+        is_org_ongoing_adopter_of_integration_ats_day,
+        is_org_new_adopter_of_integration_ats_day,
+        is_org_churned_adopter_of_integration_ats_day,
+        is_org_ongoing_adopter_of_integration_ats_week,
+        is_org_new_adopter_of_integration_ats_week,
+        is_org_churned_adopter_of_integration_ats_week,
+        is_org_ongoing_adopter_of_integration_ats_month,
+        is_org_new_adopter_of_integration_ats_month,
+        is_org_churned_adopter_of_integration_ats_month,
+        is_org_ongoing_adopter_of_integration_bookkeeping_day,
+        is_org_new_adopter_of_integration_bookkeeping_day,
+        is_org_churned_adopter_of_integration_bookkeeping_day,
+        is_org_ongoing_adopter_of_integration_bookkeeping_week,
+        is_org_new_adopter_of_integration_bookkeeping_week,
+        is_org_churned_adopter_of_integration_bookkeeping_week,
+        is_org_ongoing_adopter_of_integration_bookkeeping_month,
+        is_org_new_adopter_of_integration_bookkeeping_month,
+        is_org_churned_adopter_of_integration_bookkeeping_month,
+        is_org_ongoing_adopter_of_integration_calendar_day,
+        is_org_new_adopter_of_integration_calendar_day,
+        is_org_churned_adopter_of_integration_calendar_day,
+        is_org_ongoing_adopter_of_integration_calendar_week,
+        is_org_new_adopter_of_integration_calendar_week,
+        is_org_churned_adopter_of_integration_calendar_week,
+        is_org_ongoing_adopter_of_integration_calendar_month,
+        is_org_new_adopter_of_integration_calendar_month,
+        is_org_churned_adopter_of_integration_calendar_month,
+        is_org_ongoing_adopter_of_integration_company_communications_day,
+        is_org_new_adopter_of_integration_company_communications_day,
+        is_org_churned_adopter_of_integration_company_communications_day,
+        is_org_ongoing_adopter_of_integration_company_communications_week,
+        is_org_new_adopter_of_integration_company_communications_week,
+        is_org_churned_adopter_of_integration_company_communications_week,
+        is_org_ongoing_adopter_of_integration_company_communications_month,
+        is_org_new_adopter_of_integration_company_communications_month,
+        is_org_churned_adopter_of_integration_company_communications_month,
+        is_org_ongoing_adopter_of_integration_expense_management_day,
+        is_org_new_adopter_of_integration_expense_management_day,
+        is_org_churned_adopter_of_integration_expense_management_day,
+        is_org_ongoing_adopter_of_integration_expense_management_week,
+        is_org_new_adopter_of_integration_expense_management_week,
+        is_org_churned_adopter_of_integration_expense_management_week,
+        is_org_ongoing_adopter_of_integration_expense_management_month,
+        is_org_new_adopter_of_integration_expense_management_month,
+        is_org_churned_adopter_of_integration_expense_management_month,
+        is_org_ongoing_adopter_of_integration_hris_day,
+        is_org_new_adopter_of_integration_hris_day,
+        is_org_churned_adopter_of_integration_hris_day,
+        is_org_ongoing_adopter_of_integration_hris_week,
+        is_org_new_adopter_of_integration_hris_week,
+        is_org_churned_adopter_of_integration_hris_week,
+        is_org_ongoing_adopter_of_integration_hris_month,
+        is_org_new_adopter_of_integration_hris_month,
+        is_org_churned_adopter_of_integration_hris_month,
+        is_org_ongoing_adopter_of_integration_deel_engage_day,
+        is_org_new_adopter_of_integration_deel_engage_day,
+        is_org_churned_adopter_of_integration_deel_engage_day,
+        is_org_ongoing_adopter_of_integration_deel_engage_week,
+        is_org_new_adopter_of_integration_deel_engage_week,
+        is_org_churned_adopter_of_integration_deel_engage_week,
+        is_org_ongoing_adopter_of_integration_deel_engage_month,
+        is_org_new_adopter_of_integration_deel_engage_month,
+        is_org_churned_adopter_of_integration_deel_engage_month,
+        is_org_ongoing_adopter_of_integration_sso_day,
+        is_org_new_adopter_of_integration_sso_day,
+        is_org_churned_adopter_of_integration_sso_day,
+        is_org_ongoing_adopter_of_integration_sso_week,
+        is_org_new_adopter_of_integration_sso_week,
+        is_org_churned_adopter_of_integration_sso_week,
+        is_org_ongoing_adopter_of_integration_sso_month,
+        is_org_new_adopter_of_integration_sso_month,
+        is_org_churned_adopter_of_integration_sso_month,
+        is_org_ongoing_adopter_of_integration_equity_day,
+        is_org_new_adopter_of_integration_equity_day,
+        is_org_churned_adopter_of_integration_equity_day,
+        is_org_ongoing_adopter_of_integration_equity_week,
+        is_org_new_adopter_of_integration_equity_week,
+        is_org_churned_adopter_of_integration_equity_week,
+        is_org_ongoing_adopter_of_integration_equity_month,
+        is_org_new_adopter_of_integration_equity_month,
+        is_org_churned_adopter_of_integration_equity_month,
+        is_org_ongoing_adopter_of_integration_time_tracking_day,
+        is_org_new_adopter_of_integration_time_tracking_day,
+        is_org_churned_adopter_of_integration_time_tracking_day,
+        is_org_ongoing_adopter_of_integration_time_tracking_week,
+        is_org_new_adopter_of_integration_time_tracking_week,
+        is_org_churned_adopter_of_integration_time_tracking_week,
+        is_org_ongoing_adopter_of_integration_time_tracking_month,
+        is_org_new_adopter_of_integration_time_tracking_month,
+        is_org_churned_adopter_of_integration_time_tracking_month,
+        is_org_ongoing_adopter_of_integration_api_day,
+        is_org_new_adopter_of_integration_api_day,
+        is_org_churned_adopter_of_integration_api_day,
+        is_org_ongoing_adopter_of_integration_api_week,
+        is_org_new_adopter_of_integration_api_week,
+        is_org_churned_adopter_of_integration_api_week,
+        is_org_ongoing_adopter_of_integration_api_month,
+        is_org_new_adopter_of_integration_api_month,
+        is_org_churned_adopter_of_integration_api_month
+    from history_w_generated_columns
+
 )
 
-select
-    final.* rename (unique_key as golden_deel_history_id),
-
-    -- Golden Deel flag
-    coalesce(final.is_golden_organization, false) = true
-    and coalesce(history_day.is_golden_organization, false) = true as is_org_ongoing_adopter_of_golden_status_day,
-    coalesce(final.is_golden_organization, false) = true
-    and coalesce(history_day.is_golden_organization, false) = false as is_org_new_adopter_of_golden_status_day,
-    coalesce(final.is_golden_organization, false) = false
-    and coalesce(history_day.is_golden_organization, false) = true as is_org_churned_adopter_of_golden_status_day,
-
-    coalesce(final.is_golden_organization, false) = true
-    and coalesce(history_week.is_golden_organization, false) = true as is_org_ongoing_adopter_of_golden_status_week,
-    coalesce(final.is_golden_organization, false) = true
-    and coalesce(history_week.is_golden_organization, false) = false as is_org_new_adopter_of_golden_status_week,
-    coalesce(final.is_golden_organization, false) = false
-    and coalesce(history_week.is_golden_organization, false) = true as is_org_churned_adopter_of_golden_status_week,
-
-    coalesce(final.is_golden_organization, false) = true
-    and coalesce(history_month.is_golden_organization, false) = true as is_org_ongoing_adopter_of_golden_status_month,
-    coalesce(final.is_golden_organization, false) = true
-    and coalesce(history_month.is_golden_organization, false) = false as is_org_new_adopter_of_golden_status_month,
-    coalesce(final.is_golden_organization, false) = false
-    and coalesce(history_month.is_golden_organization, false) = true as is_org_churned_adopter_of_golden_status_month,
-
-
-    --_feature_workflows
-    coalesce(final.points_feature_workflows, 0) = 1
-    and coalesce(history_day.points_feature_workflows, 0) = 1 as is_org_ongoing_adopter_of_feature_workflows_day,
-    coalesce(final.points_feature_workflows, 0) = 1
-    and coalesce(history_day.points_feature_workflows, 0) = 0 as is_org_new_adopter_of_feature_workflows_day,
-    coalesce(final.points_feature_workflows, 0) = 0
-    and coalesce(history_day.points_feature_workflows, 0) = 1 as is_org_churned_adopter_of_feature_workflows_day,
-    coalesce(final.points_feature_workflows, 0) = 1
-    and coalesce(history_week.points_feature_workflows, 0) = 1 as is_org_ongoing_adopter_of_feature_workflows_week,
-    coalesce(final.points_feature_workflows, 0) = 1
-    and coalesce(history_week.points_feature_workflows, 0) = 0 as is_org_new_adopter_of_feature_workflows_week,
-    coalesce(final.points_feature_workflows, 0) = 0
-    and coalesce(history_week.points_feature_workflows, 0) = 1 as is_org_churned_adopter_of_feature_workflows_week,
-    coalesce(final.points_feature_workflows, 0) = 1
-    and coalesce(history_month.points_feature_workflows, 0) = 1 as is_org_ongoing_adopter_of_feature_workflows_month,
-    coalesce(final.points_feature_workflows, 0) = 1
-    and coalesce(history_month.points_feature_workflows, 0) = 0 as is_org_new_adopter_of_feature_workflows_month,
-    coalesce(final.points_feature_workflows, 0) = 0
-    and coalesce(history_month.points_feature_workflows, 0) = 1 as is_org_churned_adopter_of_feature_workflows_month,
-    --_feature_org_chart
-    coalesce(final.points_feature_org_chart, 0) = 1
-    and coalesce(history_day.points_feature_org_chart, 0) = 1 as is_org_ongoing_adopter_of_feature_org_chart_day,
-    coalesce(final.points_feature_org_chart, 0) = 1
-    and coalesce(history_day.points_feature_org_chart, 0) = 0 as is_org_new_adopter_of_feature_org_chart_day,
-    coalesce(final.points_feature_org_chart, 0) = 0
-    and coalesce(history_day.points_feature_org_chart, 0) = 1 as is_org_churned_adopter_of_feature_org_chart_day,
-    coalesce(final.points_feature_org_chart, 0) = 1
-    and coalesce(history_week.points_feature_org_chart, 0) = 1 as is_org_ongoing_adopter_of_feature_org_chart_week,
-    coalesce(final.points_feature_org_chart, 0) = 1
-    and coalesce(history_week.points_feature_org_chart, 0) = 0 as is_org_new_adopter_of_feature_org_chart_week,
-    coalesce(final.points_feature_org_chart, 0) = 0
-    and coalesce(history_week.points_feature_org_chart, 0) = 1 as is_org_churned_adopter_of_feature_org_chart_week,
-    coalesce(final.points_feature_org_chart, 0) = 1
-    and coalesce(history_month.points_feature_org_chart, 0) = 1 as is_org_ongoing_adopter_of_feature_org_chart_month,
-    coalesce(final.points_feature_org_chart, 0) = 1
-    and coalesce(history_month.points_feature_org_chart, 0) = 0 as is_org_new_adopter_of_feature_org_chart_month,
-    coalesce(final.points_feature_org_chart, 0) = 0
-    and coalesce(history_month.points_feature_org_chart, 0) = 1 as is_org_churned_adopter_of_feature_org_chart_month,
-    --_feature_deel_hr
-    coalesce(final.points_feature_deel_hr, 0) >= 1
-    and coalesce(history_day.points_feature_deel_hr, 0) >= 1 as is_org_ongoing_adopter_of_feature_deel_hr_day,
-    coalesce(final.points_feature_deel_hr, 0) >= 1
-    and coalesce(history_day.points_feature_deel_hr, 0) = 0 as is_org_new_adopter_of_feature_deel_hr_day,
-    coalesce(final.points_feature_deel_hr, 0) = 0
-    and coalesce(history_day.points_feature_deel_hr, 0) >= 1 as is_org_churned_adopter_of_feature_deel_hr_day,
-    coalesce(final.points_feature_deel_hr, 0) >= 1
-    and coalesce(history_week.points_feature_deel_hr, 0) >= 1 as is_org_ongoing_adopter_of_feature_deel_hr_week,
-    coalesce(final.points_feature_deel_hr, 0) >= 1
-    and coalesce(history_week.points_feature_deel_hr, 0) = 0 as is_org_new_adopter_of_feature_deel_hr_week,
-    coalesce(final.points_feature_deel_hr, 0) = 0
-    and coalesce(history_week.points_feature_deel_hr, 0) >= 1 as is_org_churned_adopter_of_feature_deel_hr_week,
-    coalesce(final.points_feature_deel_hr, 0) >= 1
-    and coalesce(history_month.points_feature_deel_hr, 0) >= 1 as is_org_ongoing_adopter_of_feature_deel_hr_month,
-    coalesce(final.points_feature_deel_hr, 0) >= 1
-    and coalesce(history_month.points_feature_deel_hr, 0) = 0 as is_org_new_adopter_of_feature_deel_hr_month,
-    coalesce(final.points_feature_deel_hr, 0) = 0
-    and coalesce(history_month.points_feature_deel_hr, 0) >= 1 as is_org_churned_adopter_of_feature_deel_hr_month,
-    --_feature_roles
-    coalesce(final.points_feature_roles, 0) = 1 and coalesce(history_day.points_feature_roles, 0) = 1 as is_org_ongoing_adopter_of_feature_roles_day,
-    coalesce(final.points_feature_roles, 0) = 1 and coalesce(history_day.points_feature_roles, 0) = 0 as is_org_new_adopter_of_feature_roles_day,
-    coalesce(final.points_feature_roles, 0) = 0 and coalesce(history_day.points_feature_roles, 0) = 1 as is_org_churned_adopter_of_feature_roles_day,
-    coalesce(final.points_feature_roles, 0) = 1
-    and coalesce(history_week.points_feature_roles, 0) = 1 as is_org_ongoing_adopter_of_feature_roles_week,
-    coalesce(final.points_feature_roles, 0) = 1 and coalesce(history_week.points_feature_roles, 0) = 0 as is_org_new_adopter_of_feature_roles_week,
-    coalesce(final.points_feature_roles, 0) = 0
-    and coalesce(history_week.points_feature_roles, 0) = 1 as is_org_churned_adopter_of_feature_roles_week,
-    coalesce(final.points_feature_roles, 0) = 1
-    and coalesce(history_month.points_feature_roles, 0) = 1 as is_org_ongoing_adopter_of_feature_roles_month,
-    coalesce(final.points_feature_roles, 0) = 1 and coalesce(history_month.points_feature_roles, 0) = 0 as is_org_new_adopter_of_feature_roles_month,
-    coalesce(final.points_feature_roles, 0) = 0
-    and coalesce(history_month.points_feature_roles, 0) = 1 as is_org_churned_adopter_of_feature_roles_month,
-    --_feature_equipment
-    coalesce(final.points_feature_equipment, 0) = 1
-    and coalesce(history_day.points_feature_equipment, 0) = 1 as is_org_ongoing_adopter_of_feature_equipment_day,
-    coalesce(final.points_feature_equipment, 0) = 1
-    and coalesce(history_day.points_feature_equipment, 0) = 0 as is_org_new_adopter_of_feature_equipment_day,
-    coalesce(final.points_feature_equipment, 0) = 0
-    and coalesce(history_day.points_feature_equipment, 0) = 1 as is_org_churned_adopter_of_feature_equipment_day,
-    coalesce(final.points_feature_equipment, 0) = 1
-    and coalesce(history_week.points_feature_equipment, 0) = 1 as is_org_ongoing_adopter_of_feature_equipment_week,
-    coalesce(final.points_feature_equipment, 0) = 1
-    and coalesce(history_week.points_feature_equipment, 0) = 0 as is_org_new_adopter_of_feature_equipment_week,
-    coalesce(final.points_feature_equipment, 0) = 0
-    and coalesce(history_week.points_feature_equipment, 0) = 1 as is_org_churned_adopter_of_feature_equipment_week,
-    coalesce(final.points_feature_equipment, 0) = 1
-    and coalesce(history_month.points_feature_equipment, 0) = 1 as is_org_ongoing_adopter_of_feature_equipment_month,
-    coalesce(final.points_feature_equipment, 0) = 1
-    and coalesce(history_month.points_feature_equipment, 0) = 0 as is_org_new_adopter_of_feature_equipment_month,
-    coalesce(final.points_feature_equipment, 0) = 0
-    and coalesce(history_month.points_feature_equipment, 0) = 1 as is_org_churned_adopter_of_feature_equipment_month,
-    --_feature_autopay
-    coalesce(final.points_feature_autopay, 0) = 1
-    and coalesce(history_day.points_feature_autopay, 0) = 1 as is_org_ongoing_adopter_of_feature_autopay_day,
-    coalesce(final.points_feature_autopay, 0) = 1
-    and coalesce(history_day.points_feature_autopay, 0) = 0 as is_org_new_adopter_of_feature_autopay_day,
-    coalesce(final.points_feature_autopay, 0) = 0
-    and coalesce(history_day.points_feature_autopay, 0) = 1 as is_org_churned_adopter_of_feature_autopay_day,
-    coalesce(final.points_feature_autopay, 0) = 1
-    and coalesce(history_week.points_feature_autopay, 0) = 1 as is_org_ongoing_adopter_of_feature_autopay_week,
-    coalesce(final.points_feature_autopay, 0) = 1
-    and coalesce(history_week.points_feature_autopay, 0) = 0 as is_org_new_adopter_of_feature_autopay_week,
-    coalesce(final.points_feature_autopay, 0) = 0
-    and coalesce(history_week.points_feature_autopay, 0) = 1 as is_org_churned_adopter_of_feature_autopay_week,
-    coalesce(final.points_feature_autopay, 0) = 1
-    and coalesce(history_month.points_feature_autopay, 0) = 1 as is_org_ongoing_adopter_of_feature_autopay_month,
-    coalesce(final.points_feature_autopay, 0) = 1
-    and coalesce(history_month.points_feature_autopay, 0) = 0 as is_org_new_adopter_of_feature_autopay_month,
-    coalesce(final.points_feature_autopay, 0) = 0
-    and coalesce(history_month.points_feature_autopay, 0) = 1 as is_org_churned_adopter_of_feature_autopay_month,
-    --_feature_documents
-    coalesce(final.points_feature_documents, 0) = 1
-    and coalesce(history_day.points_feature_documents, 0) = 1 as is_org_ongoing_adopter_of_feature_documents_day,
-    coalesce(final.points_feature_documents, 0) = 1
-    and coalesce(history_day.points_feature_documents, 0) = 0 as is_org_new_adopter_of_feature_documents_day,
-    coalesce(final.points_feature_documents, 0) = 0
-    and coalesce(history_day.points_feature_documents, 0) = 1 as is_org_churned_adopter_of_feature_documents_day,
-    coalesce(final.points_feature_documents, 0) = 1
-    and coalesce(history_week.points_feature_documents, 0) = 1 as is_org_ongoing_adopter_of_feature_documents_week,
-    coalesce(final.points_feature_documents, 0) = 1
-    and coalesce(history_week.points_feature_documents, 0) = 0 as is_org_new_adopter_of_feature_documents_week,
-    coalesce(final.points_feature_documents, 0) = 0
-    and coalesce(history_week.points_feature_documents, 0) = 1 as is_org_churned_adopter_of_feature_documents_week,
-    coalesce(final.points_feature_documents, 0) = 1
-    and coalesce(history_month.points_feature_documents, 0) = 1 as is_org_ongoing_adopter_of_feature_documents_month,
-    coalesce(final.points_feature_documents, 0) = 1
-    and coalesce(history_month.points_feature_documents, 0) = 0 as is_org_new_adopter_of_feature_documents_month,
-    coalesce(final.points_feature_documents, 0) = 0
-    and coalesce(history_month.points_feature_documents, 0) = 1 as is_org_churned_adopter_of_feature_documents_month,
-    --_feature_travel_insurance
-    coalesce(final.points_feature_travel_insurance, 0) = 1
-    and coalesce(history_day.points_feature_travel_insurance, 0) = 1 as is_org_ongoing_adopter_of_feature_travel_insurance_day,
-    coalesce(final.points_feature_travel_insurance, 0) = 1
-    and coalesce(history_day.points_feature_travel_insurance, 0) = 0 as is_org_new_adopter_of_feature_travel_insurance_day,
-    coalesce(final.points_feature_travel_insurance, 0) = 0
-    and coalesce(history_day.points_feature_travel_insurance, 0) = 1 as is_org_churned_adopter_of_feature_travel_insurance_day,
-    coalesce(final.points_feature_travel_insurance, 0) = 1
-    and coalesce(history_week.points_feature_travel_insurance, 0) = 1 as is_org_ongoing_adopter_of_feature_travel_insurance_week,
-    coalesce(final.points_feature_travel_insurance, 0) = 1
-    and coalesce(history_week.points_feature_travel_insurance, 0) = 0 as is_org_new_adopter_of_feature_travel_insurance_week,
-    coalesce(final.points_feature_travel_insurance, 0) = 0
-    and coalesce(history_week.points_feature_travel_insurance, 0) = 1 as is_org_churned_adopter_of_feature_travel_insurance_week,
-    coalesce(final.points_feature_travel_insurance, 0) = 1
-    and coalesce(history_month.points_feature_travel_insurance, 0) = 1 as is_org_ongoing_adopter_of_feature_travel_insurance_month,
-    coalesce(final.points_feature_travel_insurance, 0) = 1
-    and coalesce(history_month.points_feature_travel_insurance, 0) = 0 as is_org_new_adopter_of_feature_travel_insurance_month,
-    coalesce(final.points_feature_travel_insurance, 0) = 0
-    and coalesce(history_month.points_feature_travel_insurance, 0) = 1 as is_org_churned_adopter_of_feature_travel_insurance_month,
-    --_feature_background_check
-    coalesce(final.points_feature_background_check, 0) = 1
-    and coalesce(history_day.points_feature_background_check, 0) = 1 as is_org_ongoing_adopter_of_feature_background_check_day,
-    coalesce(final.points_feature_background_check, 0) = 1
-    and coalesce(history_day.points_feature_background_check, 0) = 0 as is_org_new_adopter_of_feature_background_check_day,
-    coalesce(final.points_feature_background_check, 0) = 0
-    and coalesce(history_day.points_feature_background_check, 0) = 1 as is_org_churned_adopter_of_feature_background_check_day,
-    coalesce(final.points_feature_background_check, 0) = 1
-    and coalesce(history_week.points_feature_background_check, 0) = 1 as is_org_ongoing_adopter_of_feature_background_check_week,
-    coalesce(final.points_feature_background_check, 0) = 1
-    and coalesce(history_week.points_feature_background_check, 0) = 0 as is_org_new_adopter_of_feature_background_check_week,
-    coalesce(final.points_feature_background_check, 0) = 0
-    and coalesce(history_week.points_feature_background_check, 0) = 1 as is_org_churned_adopter_of_feature_background_check_week,
-    coalesce(final.points_feature_background_check, 0) = 1
-    and coalesce(history_month.points_feature_background_check, 0) = 1 as is_org_ongoing_adopter_of_feature_background_check_month,
-    coalesce(final.points_feature_background_check, 0) = 1
-    and coalesce(history_month.points_feature_background_check, 0) = 0 as is_org_new_adopter_of_feature_background_check_month,
-    coalesce(final.points_feature_background_check, 0) = 0
-    and coalesce(history_month.points_feature_background_check, 0) = 1 as is_org_churned_adopter_of_feature_background_check_month,
-    --_feature_expenses
-    coalesce(final.points_feature_expenses, 0) = 1
-    and coalesce(history_day.points_feature_expenses, 0) = 1 as is_org_ongoing_adopter_of_feature_expenses_day,
-    coalesce(final.points_feature_expenses, 0) = 1
-    and coalesce(history_day.points_feature_expenses, 0) = 0 as is_org_new_adopter_of_feature_expenses_day,
-    coalesce(final.points_feature_expenses, 0) = 0
-    and coalesce(history_day.points_feature_expenses, 0) = 1 as is_org_churned_adopter_of_feature_expenses_day,
-    coalesce(final.points_feature_expenses, 0) = 1
-    and coalesce(history_week.points_feature_expenses, 0) = 1 as is_org_ongoing_adopter_of_feature_expenses_week,
-    coalesce(final.points_feature_expenses, 0) = 1
-    and coalesce(history_week.points_feature_expenses, 0) = 0 as is_org_new_adopter_of_feature_expenses_week,
-    coalesce(final.points_feature_expenses, 0) = 0
-    and coalesce(history_week.points_feature_expenses, 0) = 1 as is_org_churned_adopter_of_feature_expenses_week,
-    coalesce(final.points_feature_expenses, 0) = 1
-    and coalesce(history_month.points_feature_expenses, 0) = 1 as is_org_ongoing_adopter_of_feature_expenses_month,
-    coalesce(final.points_feature_expenses, 0) = 1
-    and coalesce(history_month.points_feature_expenses, 0) = 0 as is_org_new_adopter_of_feature_expenses_month,
-    coalesce(final.points_feature_expenses, 0) = 0
-    and coalesce(history_month.points_feature_expenses, 0) = 1 as is_org_churned_adopter_of_feature_expenses_month,
-    --_feature_equity
-    coalesce(final.points_feature_equity, 0) = 1
-    and coalesce(history_day.points_feature_equity, 0) = 1 as is_org_ongoing_adopter_of_feature_equity_day,
-    coalesce(final.points_feature_equity, 0) = 1 and coalesce(history_day.points_feature_equity, 0) = 0 as is_org_new_adopter_of_feature_equity_day,
-    coalesce(final.points_feature_equity, 0) = 0
-    and coalesce(history_day.points_feature_equity, 0) = 1 as is_org_churned_adopter_of_feature_equity_day,
-    coalesce(final.points_feature_equity, 0) = 1
-    and coalesce(history_week.points_feature_equity, 0) = 1 as is_org_ongoing_adopter_of_feature_equity_week,
-    coalesce(final.points_feature_equity, 0) = 1 and coalesce(history_week.points_feature_equity, 0) = 0 as is_org_new_adopter_of_feature_equity_week,
-    coalesce(final.points_feature_equity, 0) = 0
-    and coalesce(history_week.points_feature_equity, 0) = 1 as is_org_churned_adopter_of_feature_equity_week,
-    coalesce(final.points_feature_equity, 0) = 1
-    and coalesce(history_month.points_feature_equity, 0) = 1 as is_org_ongoing_adopter_of_feature_equity_month,
-    coalesce(final.points_feature_equity, 0) = 1
-    and coalesce(history_month.points_feature_equity, 0) = 0 as is_org_new_adopter_of_feature_equity_month,
-    coalesce(final.points_feature_equity, 0) = 0
-    and coalesce(history_month.points_feature_equity, 0) = 1 as is_org_churned_adopter_of_feature_equity_month,
-    --_feature_time_off
-    coalesce(final.points_feature_time_off, 0) = 1
-    and coalesce(history_day.points_feature_time_off, 0) = 1 as is_org_ongoing_adopter_of_feature_time_off_day,
-    coalesce(final.points_feature_time_off, 0) = 1
-    and coalesce(history_day.points_feature_time_off, 0) = 0 as is_org_new_adopter_of_feature_time_off_day,
-    coalesce(final.points_feature_time_off, 0) = 0
-    and coalesce(history_day.points_feature_time_off, 0) = 1 as is_org_churned_adopter_of_feature_time_off_day,
-    coalesce(final.points_feature_time_off, 0) = 1
-    and coalesce(history_week.points_feature_time_off, 0) = 1 as is_org_ongoing_adopter_of_feature_time_off_week,
-    coalesce(final.points_feature_time_off, 0) = 1
-    and coalesce(history_week.points_feature_time_off, 0) = 0 as is_org_new_adopter_of_feature_time_off_week,
-    coalesce(final.points_feature_time_off, 0) = 0
-    and coalesce(history_week.points_feature_time_off, 0) = 1 as is_org_churned_adopter_of_feature_time_off_week,
-    coalesce(final.points_feature_time_off, 0) = 1
-    and coalesce(history_month.points_feature_time_off, 0) = 1 as is_org_ongoing_adopter_of_feature_time_off_month,
-    coalesce(final.points_feature_time_off, 0) = 1
-    and coalesce(history_month.points_feature_time_off, 0) = 0 as is_org_new_adopter_of_feature_time_off_month,
-    coalesce(final.points_feature_time_off, 0) = 0
-    and coalesce(history_month.points_feature_time_off, 0) = 1 as is_org_churned_adopter_of_feature_time_off_month,
-    --_feature_custom_field
-    coalesce(final.points_feature_custom_field, 0) = 1
-    and coalesce(history_day.points_feature_custom_field, 0) = 1 as is_org_ongoing_adopter_of_feature_custom_field_day,
-    coalesce(final.points_feature_custom_field, 0) = 1
-    and coalesce(history_day.points_feature_custom_field, 0) = 0 as is_org_new_adopter_of_feature_custom_field_day,
-    coalesce(final.points_feature_custom_field, 0) = 0
-    and coalesce(history_day.points_feature_custom_field, 0) = 1 as is_org_churned_adopter_of_feature_custom_field_day,
-    coalesce(final.points_feature_custom_field, 0) = 1
-    and coalesce(history_week.points_feature_custom_field, 0) = 1 as is_org_ongoing_adopter_of_feature_custom_field_week,
-    coalesce(final.points_feature_custom_field, 0) = 1
-    and coalesce(history_week.points_feature_custom_field, 0) = 0 as is_org_new_adopter_of_feature_custom_field_week,
-    coalesce(final.points_feature_custom_field, 0) = 0
-    and coalesce(history_week.points_feature_custom_field, 0) = 1 as is_org_churned_adopter_of_feature_custom_field_week,
-    coalesce(final.points_feature_custom_field, 0) = 1
-    and coalesce(history_month.points_feature_custom_field, 0) = 1 as is_org_ongoing_adopter_of_feature_custom_field_month,
-    coalesce(final.points_feature_custom_field, 0) = 1
-    and coalesce(history_month.points_feature_custom_field, 0) = 0 as is_org_new_adopter_of_feature_custom_field_month,
-    coalesce(final.points_feature_custom_field, 0) = 0
-    and coalesce(history_month.points_feature_custom_field, 0) = 1 as is_org_churned_adopter_of_feature_custom_field_month,
-    --_feature_benefits
-    coalesce(final.points_feature_benefits, 0) = 1
-    and coalesce(history_day.points_feature_benefits, 0) = 1 as is_org_ongoing_adopter_of_feature_benefits_day,
-    coalesce(final.points_feature_benefits, 0) = 1
-    and coalesce(history_day.points_feature_benefits, 0) = 0 as is_org_new_adopter_of_feature_benefits_day,
-    coalesce(final.points_feature_benefits, 0) = 0
-    and coalesce(history_day.points_feature_benefits, 0) = 1 as is_org_churned_adopter_of_feature_benefits_day,
-    coalesce(final.points_feature_benefits, 0) = 1
-    and coalesce(history_week.points_feature_benefits, 0) = 1 as is_org_ongoing_adopter_of_feature_benefits_week,
-    coalesce(final.points_feature_benefits, 0) = 1
-    and coalesce(history_week.points_feature_benefits, 0) = 0 as is_org_new_adopter_of_feature_benefits_week,
-    coalesce(final.points_feature_benefits, 0) = 0
-    and coalesce(history_week.points_feature_benefits, 0) = 1 as is_org_churned_adopter_of_feature_benefits_week,
-    coalesce(final.points_feature_benefits, 0) = 1
-    and coalesce(history_month.points_feature_benefits, 0) = 1 as is_org_ongoing_adopter_of_feature_benefits_month,
-    coalesce(final.points_feature_benefits, 0) = 1
-    and coalesce(history_month.points_feature_benefits, 0) = 0 as is_org_new_adopter_of_feature_benefits_month,
-    coalesce(final.points_feature_benefits, 0) = 0
-    and coalesce(history_month.points_feature_benefits, 0) = 1 as is_org_churned_adopter_of_feature_benefits_month,
-    --_feature_misclassification_assessment
-    coalesce(final.points_feature_misclassification_assessment, 0) = 1
-    and coalesce(history_day.points_feature_misclassification_assessment, 0)
-    = 1 as is_org_ongoing_adopter_of_feature_misclassification_assessment_day,
-    coalesce(final.points_feature_misclassification_assessment, 0) = 1
-    and coalesce(history_day.points_feature_misclassification_assessment, 0) = 0 as is_org_new_adopter_of_feature_misclassification_assessment_day,
-    coalesce(final.points_feature_misclassification_assessment, 0) = 0
-    and coalesce(history_day.points_feature_misclassification_assessment, 0)
-    = 1 as is_org_churned_adopter_of_feature_misclassification_assessment_day,
-    coalesce(final.points_feature_misclassification_assessment, 0) = 1
-    and coalesce(history_week.points_feature_misclassification_assessment, 0)
-    = 1 as is_org_ongoing_adopter_of_feature_misclassification_assessment_week,
-    coalesce(final.points_feature_misclassification_assessment, 0) = 1
-    and coalesce(history_week.points_feature_misclassification_assessment, 0) = 0 as is_org_new_adopter_of_feature_misclassification_assessment_week,
-    coalesce(final.points_feature_misclassification_assessment, 0) = 0
-    and coalesce(history_week.points_feature_misclassification_assessment, 0)
-    = 1 as is_org_churned_adopter_of_feature_misclassification_assessment_week,
-    coalesce(final.points_feature_misclassification_assessment, 0) = 1
-    and coalesce(history_month.points_feature_misclassification_assessment, 0)
-    = 1 as is_org_ongoing_adopter_of_feature_misclassification_assessment_month,
-    coalesce(final.points_feature_misclassification_assessment, 0) = 1
-    and coalesce(history_month.points_feature_misclassification_assessment, 0)
-    = 0 as is_org_new_adopter_of_feature_misclassification_assessment_month,
-    coalesce(final.points_feature_misclassification_assessment, 0) = 0
-    and coalesce(history_month.points_feature_misclassification_assessment, 0)
-    = 1 as is_org_churned_adopter_of_feature_misclassification_assessment_month,
-
-    --_engagement_stakeholder_seniority_finance
-    coalesce(final.points_engagement_stakeholder_seniority_finance, 0) = 1
-    and coalesce(history_day.points_engagement_stakeholder_seniority_finance, 0)
-    = 1 as is_org_ongoing_adopter_of_engagement_stakeholder_seniority_finance_day,
-    coalesce(final.points_engagement_stakeholder_seniority_finance, 0) = 1
-    and coalesce(history_day.points_engagement_stakeholder_seniority_finance, 0)
-    = 0 as is_org_new_adopter_of_engagement_stakeholder_seniority_finance_day,
-    coalesce(final.points_engagement_stakeholder_seniority_finance, 0) = 0
-    and coalesce(history_day.points_engagement_stakeholder_seniority_finance, 0)
-    = 1 as is_org_churned_adopter_of_engagement_stakeholder_seniority_finance_day,
-    coalesce(final.points_engagement_stakeholder_seniority_finance, 0) = 1
-    and coalesce(history_week.points_engagement_stakeholder_seniority_finance, 0)
-    = 1 as is_org_ongoing_adopter_of_engagement_stakeholder_seniority_finance_week,
-    coalesce(final.points_engagement_stakeholder_seniority_finance, 0) = 1
-    and coalesce(history_week.points_engagement_stakeholder_seniority_finance, 0)
-    = 0 as is_org_new_adopter_of_engagement_stakeholder_seniority_finance_week,
-    coalesce(final.points_engagement_stakeholder_seniority_finance, 0) = 0
-    and coalesce(history_week.points_engagement_stakeholder_seniority_finance, 0)
-    = 1 as is_org_churned_adopter_of_engagement_stakeholder_seniority_finance_week,
-    coalesce(final.points_engagement_stakeholder_seniority_finance, 0) = 1
-    and coalesce(history_month.points_engagement_stakeholder_seniority_finance, 0)
-    = 1 as is_org_ongoing_adopter_of_engagement_stakeholder_seniority_finance_month,
-    coalesce(final.points_engagement_stakeholder_seniority_finance, 0) = 1
-    and coalesce(history_month.points_engagement_stakeholder_seniority_finance, 0)
-    = 0 as is_org_new_adopter_of_engagement_stakeholder_seniority_finance_month,
-    coalesce(final.points_engagement_stakeholder_seniority_finance, 0) = 0
-    and coalesce(history_month.points_engagement_stakeholder_seniority_finance, 0)
-    = 1 as is_org_churned_adopter_of_engagement_stakeholder_seniority_finance_month,
-    --_engagement_stakeholder_seniority_hr
-    coalesce(final.points_engagement_stakeholder_seniority_hr, 0) = 1
-    and coalesce(history_day.points_engagement_stakeholder_seniority_hr, 0) = 1 as is_org_ongoing_adopter_of_engagement_stakeholder_seniority_hr_day,
-    coalesce(final.points_engagement_stakeholder_seniority_hr, 0) = 1
-    and coalesce(history_day.points_engagement_stakeholder_seniority_hr, 0) = 0 as is_org_new_adopter_of_engagement_stakeholder_seniority_hr_day,
-    coalesce(final.points_engagement_stakeholder_seniority_hr, 0) = 0
-    and coalesce(history_day.points_engagement_stakeholder_seniority_hr, 0) = 1 as is_org_churned_adopter_of_engagement_stakeholder_seniority_hr_day,
-    coalesce(final.points_engagement_stakeholder_seniority_hr, 0) = 1
-    and coalesce(history_week.points_engagement_stakeholder_seniority_hr, 0)
-    = 1 as is_org_ongoing_adopter_of_engagement_stakeholder_seniority_hr_week,
-    coalesce(final.points_engagement_stakeholder_seniority_hr, 0) = 1
-    and coalesce(history_week.points_engagement_stakeholder_seniority_hr, 0) = 0 as is_org_new_adopter_of_engagement_stakeholder_seniority_hr_week,
-    coalesce(final.points_engagement_stakeholder_seniority_hr, 0) = 0
-    and coalesce(history_week.points_engagement_stakeholder_seniority_hr, 0)
-    = 1 as is_org_churned_adopter_of_engagement_stakeholder_seniority_hr_week,
-    coalesce(final.points_engagement_stakeholder_seniority_hr, 0) = 1
-    and coalesce(history_month.points_engagement_stakeholder_seniority_hr, 0)
-    = 1 as is_org_ongoing_adopter_of_engagement_stakeholder_seniority_hr_month,
-    coalesce(final.points_engagement_stakeholder_seniority_hr, 0) = 1
-    and coalesce(history_month.points_engagement_stakeholder_seniority_hr, 0) = 0 as is_org_new_adopter_of_engagement_stakeholder_seniority_hr_month,
-    coalesce(final.points_engagement_stakeholder_seniority_hr, 0) = 0
-    and coalesce(history_month.points_engagement_stakeholder_seniority_hr, 0)
-    = 1 as is_org_churned_adopter_of_engagement_stakeholder_seniority_hr_month,
-    --_feature_deel_ai
-    coalesce(final.points_feature_deel_ai, 0) = 1
-    and coalesce(history_day.points_feature_deel_ai, 0) = 1 as is_org_ongoing_adopter_of_feature_deel_ai_day,
-    coalesce(final.points_feature_deel_ai, 0) = 1
-    and coalesce(history_day.points_feature_deel_ai, 0) = 0 as is_org_new_adopter_of_feature_deel_ai_day,
-    coalesce(final.points_feature_deel_ai, 0) = 0
-    and coalesce(history_day.points_feature_deel_ai, 0) = 1 as is_org_churned_adopter_of_feature_deel_ai_day,
-    coalesce(final.points_feature_deel_ai, 0) = 1
-    and coalesce(history_week.points_feature_deel_ai, 0) = 1 as is_org_ongoing_adopter_of_feature_deel_ai_week,
-    coalesce(final.points_feature_deel_ai, 0) = 1
-    and coalesce(history_week.points_feature_deel_ai, 0) = 0 as is_org_new_adopter_of_feature_deel_ai_week,
-    coalesce(final.points_feature_deel_ai, 0) = 0
-    and coalesce(history_week.points_feature_deel_ai, 0) = 1 as is_org_churned_adopter_of_feature_deel_ai_week,
-    coalesce(final.points_feature_deel_ai, 0) = 1
-    and coalesce(history_month.points_feature_deel_ai, 0) = 1 as is_org_ongoing_adopter_of_feature_deel_ai_month,
-    coalesce(final.points_feature_deel_ai, 0) = 1
-    and coalesce(history_month.points_feature_deel_ai, 0) = 0 as is_org_new_adopter_of_feature_deel_ai_month,
-    coalesce(final.points_feature_deel_ai, 0) = 0
-    and coalesce(history_month.points_feature_deel_ai, 0) = 1 as is_org_churned_adopter_of_feature_deel_ai_month,
-    --_feature_peo_autopayroll
-    coalesce(final.points_feature_peo_autopayroll, 0) >= 1
-    and coalesce(history_day.points_feature_peo_autopayroll, 0) >= 1 as is_org_ongoing_adopter_of_feature_peo_autopayroll_day,
-    coalesce(final.points_feature_peo_autopayroll, 0) >= 1
-    and coalesce(history_day.points_feature_peo_autopayroll, 0) = 0 as is_org_new_adopter_of_feature_peo_autopayroll_day,
-    coalesce(final.points_feature_peo_autopayroll, 0) = 0
-    and coalesce(history_day.points_feature_peo_autopayroll, 0) >= 1 as is_org_churned_adopter_of_feature_peo_autopayroll_day,
-    coalesce(final.points_feature_peo_autopayroll, 0) >= 1
-    and coalesce(history_week.points_feature_peo_autopayroll, 0) >= 1 as is_org_ongoing_adopter_of_feature_peo_autopayroll_week,
-    coalesce(final.points_feature_peo_autopayroll, 0) >= 1
-    and coalesce(history_week.points_feature_peo_autopayroll, 0) = 0 as is_org_new_adopter_of_feature_peo_autopayroll_week,
-    coalesce(final.points_feature_peo_autopayroll, 0) = 0
-    and coalesce(history_week.points_feature_peo_autopayroll, 0) >= 1 as is_org_churned_adopter_of_feature_peo_autopayroll_week,
-    coalesce(final.points_feature_peo_autopayroll, 0) >= 1
-    and coalesce(history_month.points_feature_peo_autopayroll, 0) >= 1 as is_org_ongoing_adopter_of_feature_peo_autopayroll_month,
-    coalesce(final.points_feature_peo_autopayroll, 0) >= 1
-    and coalesce(history_month.points_feature_peo_autopayroll, 0) = 0 as is_org_new_adopter_of_feature_peo_autopayroll_month,
-    coalesce(final.points_feature_peo_autopayroll, 0) = 0
-    and coalesce(history_month.points_feature_peo_autopayroll, 0) >= 1 as is_org_churned_adopter_of_feature_peo_autopayroll_month,
-    --_product_gp
-    coalesce(final.points_product_gp, 0) = 1 and coalesce(history_day.points_product_gp, 0) = 1 as is_org_ongoing_adopter_of_product_gp_day,
-    coalesce(final.points_product_gp, 0) = 1 and coalesce(history_day.points_product_gp, 0) = 0 as is_org_new_adopter_of_product_gp_day,
-    coalesce(final.points_product_gp, 0) = 0 and coalesce(history_day.points_product_gp, 0) = 1 as is_org_churned_adopter_of_product_gp_day,
-    coalesce(final.points_product_gp, 0) = 1 and coalesce(history_week.points_product_gp, 0) = 1 as is_org_ongoing_adopter_of_product_gp_week,
-    coalesce(final.points_product_gp, 0) = 1 and coalesce(history_week.points_product_gp, 0) = 0 as is_org_new_adopter_of_product_gp_week,
-    coalesce(final.points_product_gp, 0) = 0 and coalesce(history_week.points_product_gp, 0) = 1 as is_org_churned_adopter_of_product_gp_week,
-    coalesce(final.points_product_gp, 0) = 1 and coalesce(history_month.points_product_gp, 0) = 1 as is_org_ongoing_adopter_of_product_gp_month,
-    coalesce(final.points_product_gp, 0) = 1 and coalesce(history_month.points_product_gp, 0) = 0 as is_org_new_adopter_of_product_gp_month,
-    coalesce(final.points_product_gp, 0) = 0 and coalesce(history_month.points_product_gp, 0) = 1 as is_org_churned_adopter_of_product_gp_month,
-    --_product_eor
-    coalesce(final.points_product_eor, 0) = 1 and coalesce(history_day.points_product_eor, 0) = 1 as is_org_ongoing_adopter_of_product_eor_day,
-    coalesce(final.points_product_eor, 0) = 1 and coalesce(history_day.points_product_eor, 0) = 0 as is_org_new_adopter_of_product_eor_day,
-    coalesce(final.points_product_eor, 0) = 0 and coalesce(history_day.points_product_eor, 0) = 1 as is_org_churned_adopter_of_product_eor_day,
-    coalesce(final.points_product_eor, 0) = 1 and coalesce(history_week.points_product_eor, 0) = 1 as is_org_ongoing_adopter_of_product_eor_week,
-    coalesce(final.points_product_eor, 0) = 1 and coalesce(history_week.points_product_eor, 0) = 0 as is_org_new_adopter_of_product_eor_week,
-    coalesce(final.points_product_eor, 0) = 0 and coalesce(history_week.points_product_eor, 0) = 1 as is_org_churned_adopter_of_product_eor_week,
-    coalesce(final.points_product_eor, 0) = 1 and coalesce(history_month.points_product_eor, 0) = 1 as is_org_ongoing_adopter_of_product_eor_month,
-    coalesce(final.points_product_eor, 0) = 1 and coalesce(history_month.points_product_eor, 0) = 0 as is_org_new_adopter_of_product_eor_month,
-    coalesce(final.points_product_eor, 0) = 0 and coalesce(history_month.points_product_eor, 0) = 1 as is_org_churned_adopter_of_product_eor_month,
-    --_product_peo
-    coalesce(final.points_product_peo, 0) = 1 and coalesce(history_day.points_product_peo, 0) = 1 as is_org_ongoing_adopter_of_product_peo_day,
-    coalesce(final.points_product_peo, 0) = 1 and coalesce(history_day.points_product_peo, 0) = 0 as is_org_new_adopter_of_product_peo_day,
-    coalesce(final.points_product_peo, 0) = 0 and coalesce(history_day.points_product_peo, 0) = 1 as is_org_churned_adopter_of_product_peo_day,
-    coalesce(final.points_product_peo, 0) = 1 and coalesce(history_week.points_product_peo, 0) = 1 as is_org_ongoing_adopter_of_product_peo_week,
-    coalesce(final.points_product_peo, 0) = 1 and coalesce(history_week.points_product_peo, 0) = 0 as is_org_new_adopter_of_product_peo_week,
-    coalesce(final.points_product_peo, 0) = 0 and coalesce(history_week.points_product_peo, 0) = 1 as is_org_churned_adopter_of_product_peo_week,
-    coalesce(final.points_product_peo, 0) = 1 and coalesce(history_month.points_product_peo, 0) = 1 as is_org_ongoing_adopter_of_product_peo_month,
-    coalesce(final.points_product_peo, 0) = 1 and coalesce(history_month.points_product_peo, 0) = 0 as is_org_new_adopter_of_product_peo_month,
-    coalesce(final.points_product_peo, 0) = 0 and coalesce(history_month.points_product_peo, 0) = 1 as is_org_churned_adopter_of_product_peo_month,
-    --_product_ic
-    coalesce(final.points_product_ic, 0) = 1 and coalesce(history_day.points_product_ic, 0) = 1 as is_org_ongoing_adopter_of_product_ic_day,
-    coalesce(final.points_product_ic, 0) = 1 and coalesce(history_day.points_product_ic, 0) = 0 as is_org_new_adopter_of_product_ic_day,
-    coalesce(final.points_product_ic, 0) = 0 and coalesce(history_day.points_product_ic, 0) = 1 as is_org_churned_adopter_of_product_ic_day,
-    coalesce(final.points_product_ic, 0) = 1 and coalesce(history_week.points_product_ic, 0) = 1 as is_org_ongoing_adopter_of_product_ic_week,
-    coalesce(final.points_product_ic, 0) = 1 and coalesce(history_week.points_product_ic, 0) = 0 as is_org_new_adopter_of_product_ic_week,
-    coalesce(final.points_product_ic, 0) = 0 and coalesce(history_week.points_product_ic, 0) = 1 as is_org_churned_adopter_of_product_ic_week,
-    coalesce(final.points_product_ic, 0) = 1 and coalesce(history_month.points_product_ic, 0) = 1 as is_org_ongoing_adopter_of_product_ic_month,
-    coalesce(final.points_product_ic, 0) = 1 and coalesce(history_month.points_product_ic, 0) = 0 as is_org_new_adopter_of_product_ic_month,
-    coalesce(final.points_product_ic, 0) = 0 and coalesce(history_month.points_product_ic, 0) = 1 as is_org_churned_adopter_of_product_ic_month,
-    --_product_ic_shielded
-    coalesce(final.points_product_ic_shielded, 0) = 1
-    and coalesce(history_day.points_product_ic_shielded, 0) = 1 as is_org_ongoing_adopter_of_product_ic_shielded_day,
-    coalesce(final.points_product_ic_shielded, 0) = 1
-    and coalesce(history_day.points_product_ic_shielded, 0) = 0 as is_org_new_adopter_of_product_ic_shielded_day,
-    coalesce(final.points_product_ic_shielded, 0) = 0
-    and coalesce(history_day.points_product_ic_shielded, 0) = 1 as is_org_churned_adopter_of_product_ic_shielded_day,
-    coalesce(final.points_product_ic_shielded, 0) = 1
-    and coalesce(history_week.points_product_ic_shielded, 0) = 1 as is_org_ongoing_adopter_of_product_ic_shielded_week,
-    coalesce(final.points_product_ic_shielded, 0) = 1
-    and coalesce(history_week.points_product_ic_shielded, 0) = 0 as is_org_new_adopter_of_product_ic_shielded_week,
-    coalesce(final.points_product_ic_shielded, 0) = 0
-    and coalesce(history_week.points_product_ic_shielded, 0) = 1 as is_org_churned_adopter_of_product_ic_shielded_week,
-    coalesce(final.points_product_ic_shielded, 0) = 1
-    and coalesce(history_month.points_product_ic_shielded, 0) = 1 as is_org_ongoing_adopter_of_product_ic_shielded_month,
-    coalesce(final.points_product_ic_shielded, 0) = 1
-    and coalesce(history_month.points_product_ic_shielded, 0) = 0 as is_org_new_adopter_of_product_ic_shielded_month,
-    coalesce(final.points_product_ic_shielded, 0) = 0
-    and coalesce(history_month.points_product_ic_shielded, 0) = 1 as is_org_churned_adopter_of_product_ic_shielded_month,
-    --_product_eor_with_mobility
-    coalesce(final.points_product_eor_with_mobility, 0) = 1
-    and coalesce(history_day.points_product_eor_with_mobility, 0) = 1 as is_org_ongoing_adopter_of_product_eor_with_mobility_day,
-    coalesce(final.points_product_eor_with_mobility, 0) = 1
-    and coalesce(history_day.points_product_eor_with_mobility, 0) = 0 as is_org_new_adopter_of_product_eor_with_mobility_day,
-    coalesce(final.points_product_eor_with_mobility, 0) = 0
-    and coalesce(history_day.points_product_eor_with_mobility, 0) = 1 as is_org_churned_adopter_of_product_eor_with_mobility_day,
-    coalesce(final.points_product_eor_with_mobility, 0) = 1
-    and coalesce(history_week.points_product_eor_with_mobility, 0) = 1 as is_org_ongoing_adopter_of_product_eor_with_mobility_week,
-    coalesce(final.points_product_eor_with_mobility, 0) = 1
-    and coalesce(history_week.points_product_eor_with_mobility, 0) = 0 as is_org_new_adopter_of_product_eor_with_mobility_week,
-    coalesce(final.points_product_eor_with_mobility, 0) = 0
-    and coalesce(history_week.points_product_eor_with_mobility, 0) = 1 as is_org_churned_adopter_of_product_eor_with_mobility_week,
-    coalesce(final.points_product_eor_with_mobility, 0) = 1
-    and coalesce(history_month.points_product_eor_with_mobility, 0) = 1 as is_org_ongoing_adopter_of_product_eor_with_mobility_month,
-    coalesce(final.points_product_eor_with_mobility, 0) = 1
-    and coalesce(history_month.points_product_eor_with_mobility, 0) = 0 as is_org_new_adopter_of_product_eor_with_mobility_month,
-    coalesce(final.points_product_eor_with_mobility, 0) = 0
-    and coalesce(history_month.points_product_eor_with_mobility, 0) = 1 as is_org_churned_adopter_of_product_eor_with_mobility_month,
-    --_product_hourly_eor
-    coalesce(final.points_product_hourly_eor, 0) = 1
-    and coalesce(history_day.points_product_hourly_eor, 0) = 1 as is_org_ongoing_adopter_of_product_hourly_eor_day,
-    coalesce(final.points_product_hourly_eor, 0) = 1
-    and coalesce(history_day.points_product_hourly_eor, 0) = 0 as is_org_new_adopter_of_product_hourly_eor_day,
-    coalesce(final.points_product_hourly_eor, 0) = 0
-    and coalesce(history_day.points_product_hourly_eor, 0) = 1 as is_org_churned_adopter_of_product_hourly_eor_day,
-    coalesce(final.points_product_hourly_eor, 0) = 1
-    and coalesce(history_week.points_product_hourly_eor, 0) = 1 as is_org_ongoing_adopter_of_product_hourly_eor_week,
-    coalesce(final.points_product_hourly_eor, 0) = 1
-    and coalesce(history_week.points_product_hourly_eor, 0) = 0 as is_org_new_adopter_of_product_hourly_eor_week,
-    coalesce(final.points_product_hourly_eor, 0) = 0
-    and coalesce(history_week.points_product_hourly_eor, 0) = 1 as is_org_churned_adopter_of_product_hourly_eor_week,
-    coalesce(final.points_product_hourly_eor, 0) = 1
-    and coalesce(history_month.points_product_hourly_eor, 0) = 1 as is_org_ongoing_adopter_of_product_hourly_eor_month,
-    coalesce(final.points_product_hourly_eor, 0) = 1
-    and coalesce(history_month.points_product_hourly_eor, 0) = 0 as is_org_new_adopter_of_product_hourly_eor_month,
-    coalesce(final.points_product_hourly_eor, 0) = 0
-    and coalesce(history_month.points_product_hourly_eor, 0) = 1 as is_org_churned_adopter_of_product_hourly_eor_month,
-    --_product_org_entities
-    coalesce(final.points_product_org_entities, 0) = 1
-    and coalesce(history_day.points_product_org_entities, 0) = 1 as is_org_ongoing_adopter_of_product_org_entities_day,
-    coalesce(final.points_product_org_entities, 0) = 1
-    and coalesce(history_day.points_product_org_entities, 0) = 0 as is_org_new_adopter_of_product_org_entities_day,
-    coalesce(final.points_product_org_entities, 0) = 0
-    and coalesce(history_day.points_product_org_entities, 0) = 1 as is_org_churned_adopter_of_product_org_entities_day,
-    coalesce(final.points_product_org_entities, 0) = 1
-    and coalesce(history_week.points_product_org_entities, 0) = 1 as is_org_ongoing_adopter_of_product_org_entities_week,
-    coalesce(final.points_product_org_entities, 0) = 1
-    and coalesce(history_week.points_product_org_entities, 0) = 0 as is_org_new_adopter_of_product_org_entities_week,
-    coalesce(final.points_product_org_entities, 0) = 0
-    and coalesce(history_week.points_product_org_entities, 0) = 1 as is_org_churned_adopter_of_product_org_entities_week,
-    coalesce(final.points_product_org_entities, 0) = 1
-    and coalesce(history_month.points_product_org_entities, 0) = 1 as is_org_ongoing_adopter_of_product_org_entities_month,
-    coalesce(final.points_product_org_entities, 0) = 1
-    and coalesce(history_month.points_product_org_entities, 0) = 0 as is_org_new_adopter_of_product_org_entities_month,
-    coalesce(final.points_product_org_entities, 0) = 0
-    and coalesce(history_month.points_product_org_entities, 0) = 1 as is_org_churned_adopter_of_product_org_entities_month,
-    --_integration_ats
-    coalesce(final.points_integration_ats, 0) = 1
-    and coalesce(history_day.points_integration_ats, 0) = 1 as is_org_ongoing_adopter_of_integration_ats_day,
-    coalesce(final.points_integration_ats, 0) = 1
-    and coalesce(history_day.points_integration_ats, 0) = 0 as is_org_new_adopter_of_integration_ats_day,
-    coalesce(final.points_integration_ats, 0) = 0
-    and coalesce(history_day.points_integration_ats, 0) = 1 as is_org_churned_adopter_of_integration_ats_day,
-    coalesce(final.points_integration_ats, 0) = 1
-    and coalesce(history_week.points_integration_ats, 0) = 1 as is_org_ongoing_adopter_of_integration_ats_week,
-    coalesce(final.points_integration_ats, 0) = 1
-    and coalesce(history_week.points_integration_ats, 0) = 0 as is_org_new_adopter_of_integration_ats_week,
-    coalesce(final.points_integration_ats, 0) = 0
-    and coalesce(history_week.points_integration_ats, 0) = 1 as is_org_churned_adopter_of_integration_ats_week,
-    coalesce(final.points_integration_ats, 0) = 1
-    and coalesce(history_month.points_integration_ats, 0) = 1 as is_org_ongoing_adopter_of_integration_ats_month,
-    coalesce(final.points_integration_ats, 0) = 1
-    and coalesce(history_month.points_integration_ats, 0) = 0 as is_org_new_adopter_of_integration_ats_month,
-    coalesce(final.points_integration_ats, 0) = 0
-    and coalesce(history_month.points_integration_ats, 0) = 1 as is_org_churned_adopter_of_integration_ats_month,
-    --_integration_bookkeeping
-    coalesce(final.points_integration_bookkeeping, 0) = 1
-    and coalesce(history_day.points_integration_bookkeeping, 0) = 1 as is_org_ongoing_adopter_of_integration_bookkeeping_day,
-    coalesce(final.points_integration_bookkeeping, 0) = 1
-    and coalesce(history_day.points_integration_bookkeeping, 0) = 0 as is_org_new_adopter_of_integration_bookkeeping_day,
-    coalesce(final.points_integration_bookkeeping, 0) = 0
-    and coalesce(history_day.points_integration_bookkeeping, 0) = 1 as is_org_churned_adopter_of_integration_bookkeeping_day,
-    coalesce(final.points_integration_bookkeeping, 0) = 1
-    and coalesce(history_week.points_integration_bookkeeping, 0) = 1 as is_org_ongoing_adopter_of_integration_bookkeeping_week,
-    coalesce(final.points_integration_bookkeeping, 0) = 1
-    and coalesce(history_week.points_integration_bookkeeping, 0) = 0 as is_org_new_adopter_of_integration_bookkeeping_week,
-    coalesce(final.points_integration_bookkeeping, 0) = 0
-    and coalesce(history_week.points_integration_bookkeeping, 0) = 1 as is_org_churned_adopter_of_integration_bookkeeping_week,
-    coalesce(final.points_integration_bookkeeping, 0) = 1
-    and coalesce(history_month.points_integration_bookkeeping, 0) = 1 as is_org_ongoing_adopter_of_integration_bookkeeping_month,
-    coalesce(final.points_integration_bookkeeping, 0) = 1
-    and coalesce(history_month.points_integration_bookkeeping, 0) = 0 as is_org_new_adopter_of_integration_bookkeeping_month,
-    coalesce(final.points_integration_bookkeeping, 0) = 0
-    and coalesce(history_month.points_integration_bookkeeping, 0) = 1 as is_org_churned_adopter_of_integration_bookkeeping_month,
-    --_integration_calendar
-    coalesce(final.points_integration_calendar, 0) = 1
-    and coalesce(history_day.points_integration_calendar, 0) = 1 as is_org_ongoing_adopter_of_integration_calendar_day,
-    coalesce(final.points_integration_calendar, 0) = 1
-    and coalesce(history_day.points_integration_calendar, 0) = 0 as is_org_new_adopter_of_integration_calendar_day,
-    coalesce(final.points_integration_calendar, 0) = 0
-    and coalesce(history_day.points_integration_calendar, 0) = 1 as is_org_churned_adopter_of_integration_calendar_day,
-    coalesce(final.points_integration_calendar, 0) = 1
-    and coalesce(history_week.points_integration_calendar, 0) = 1 as is_org_ongoing_adopter_of_integration_calendar_week,
-    coalesce(final.points_integration_calendar, 0) = 1
-    and coalesce(history_week.points_integration_calendar, 0) = 0 as is_org_new_adopter_of_integration_calendar_week,
-    coalesce(final.points_integration_calendar, 0) = 0
-    and coalesce(history_week.points_integration_calendar, 0) = 1 as is_org_churned_adopter_of_integration_calendar_week,
-    coalesce(final.points_integration_calendar, 0) = 1
-    and coalesce(history_month.points_integration_calendar, 0) = 1 as is_org_ongoing_adopter_of_integration_calendar_month,
-    coalesce(final.points_integration_calendar, 0) = 1
-    and coalesce(history_month.points_integration_calendar, 0) = 0 as is_org_new_adopter_of_integration_calendar_month,
-    coalesce(final.points_integration_calendar, 0) = 0
-    and coalesce(history_month.points_integration_calendar, 0) = 1 as is_org_churned_adopter_of_integration_calendar_month,
-    --_integration_company_communications
-    coalesce(final.points_integration_company_communications, 0) = 1
-    and coalesce(history_day.points_integration_company_communications, 0) = 1 as is_org_ongoing_adopter_of_integration_company_communications_day,
-    coalesce(final.points_integration_company_communications, 0) = 1
-    and coalesce(history_day.points_integration_company_communications, 0) = 0 as is_org_new_adopter_of_integration_company_communications_day,
-    coalesce(final.points_integration_company_communications, 0) = 0
-    and coalesce(history_day.points_integration_company_communications, 0) = 1 as is_org_churned_adopter_of_integration_company_communications_day,
-    coalesce(final.points_integration_company_communications, 0) = 1
-    and coalesce(history_week.points_integration_company_communications, 0) = 1 as is_org_ongoing_adopter_of_integration_company_communications_week,
-    coalesce(final.points_integration_company_communications, 0) = 1
-    and coalesce(history_week.points_integration_company_communications, 0) = 0 as is_org_new_adopter_of_integration_company_communications_week,
-    coalesce(final.points_integration_company_communications, 0) = 0
-    and coalesce(history_week.points_integration_company_communications, 0) = 1 as is_org_churned_adopter_of_integration_company_communications_week,
-    coalesce(final.points_integration_company_communications, 0) = 1
-    and coalesce(history_month.points_integration_company_communications, 0)
-    = 1 as is_org_ongoing_adopter_of_integration_company_communications_month,
-    coalesce(final.points_integration_company_communications, 0) = 1
-    and coalesce(history_month.points_integration_company_communications, 0) = 0 as is_org_new_adopter_of_integration_company_communications_month,
-    coalesce(final.points_integration_company_communications, 0) = 0
-    and coalesce(history_month.points_integration_company_communications, 0)
-    = 1 as is_org_churned_adopter_of_integration_company_communications_month,
-    --_integration_expense_management
-    coalesce(final.points_integration_expense_management, 0) = 1
-    and coalesce(history_day.points_integration_expense_management, 0) = 1 as is_org_ongoing_adopter_of_integration_expense_management_day,
-    coalesce(final.points_integration_expense_management, 0) = 1
-    and coalesce(history_day.points_integration_expense_management, 0) = 0 as is_org_new_adopter_of_integration_expense_management_day,
-    coalesce(final.points_integration_expense_management, 0) = 0
-    and coalesce(history_day.points_integration_expense_management, 0) = 1 as is_org_churned_adopter_of_integration_expense_management_day,
-    coalesce(final.points_integration_expense_management, 0) = 1
-    and coalesce(history_week.points_integration_expense_management, 0) = 1 as is_org_ongoing_adopter_of_integration_expense_management_week,
-    coalesce(final.points_integration_expense_management, 0) = 1
-    and coalesce(history_week.points_integration_expense_management, 0) = 0 as is_org_new_adopter_of_integration_expense_management_week,
-    coalesce(final.points_integration_expense_management, 0) = 0
-    and coalesce(history_week.points_integration_expense_management, 0) = 1 as is_org_churned_adopter_of_integration_expense_management_week,
-    coalesce(final.points_integration_expense_management, 0) = 1
-    and coalesce(history_month.points_integration_expense_management, 0) = 1 as is_org_ongoing_adopter_of_integration_expense_management_month,
-    coalesce(final.points_integration_expense_management, 0) = 1
-    and coalesce(history_month.points_integration_expense_management, 0) = 0 as is_org_new_adopter_of_integration_expense_management_month,
-    coalesce(final.points_integration_expense_management, 0) = 0
-    and coalesce(history_month.points_integration_expense_management, 0) = 1 as is_org_churned_adopter_of_integration_expense_management_month,
-    --_integration_hris
-    coalesce(final.points_integration_hris, 0) = 1
-    and coalesce(history_day.points_integration_hris, 0) = 1 as is_org_ongoing_adopter_of_integration_hris_day,
-    coalesce(final.points_integration_hris, 0) = 1
-    and coalesce(history_day.points_integration_hris, 0) = 0 as is_org_new_adopter_of_integration_hris_day,
-    coalesce(final.points_integration_hris, 0) = 0
-    and coalesce(history_day.points_integration_hris, 0) = 1 as is_org_churned_adopter_of_integration_hris_day,
-    coalesce(final.points_integration_hris, 0) = 1
-    and coalesce(history_week.points_integration_hris, 0) = 1 as is_org_ongoing_adopter_of_integration_hris_week,
-    coalesce(final.points_integration_hris, 0) = 1
-    and coalesce(history_week.points_integration_hris, 0) = 0 as is_org_new_adopter_of_integration_hris_week,
-    coalesce(final.points_integration_hris, 0) = 0
-    and coalesce(history_week.points_integration_hris, 0) = 1 as is_org_churned_adopter_of_integration_hris_week,
-    coalesce(final.points_integration_hris, 0) = 1
-    and coalesce(history_month.points_integration_hris, 0) = 1 as is_org_ongoing_adopter_of_integration_hris_month,
-    coalesce(final.points_integration_hris, 0) = 1
-    and coalesce(history_month.points_integration_hris, 0) = 0 as is_org_new_adopter_of_integration_hris_month,
-    coalesce(final.points_integration_hris, 0) = 0
-    and coalesce(history_month.points_integration_hris, 0) = 1 as is_org_churned_adopter_of_integration_hris_month,
-    --_integration_deel_engage
-    coalesce(final.points_integration_deel_engage, 0) = 1
-    and coalesce(history_day.points_integration_deel_engage, 0) = 1 as is_org_ongoing_adopter_of_integration_deel_engage_day,
-    coalesce(final.points_integration_deel_engage, 0) = 1
-    and coalesce(history_day.points_integration_deel_engage, 0) = 0 as is_org_new_adopter_of_integration_deel_engage_day,
-    coalesce(final.points_integration_deel_engage, 0) = 0
-    and coalesce(history_day.points_integration_deel_engage, 0) = 1 as is_org_churned_adopter_of_integration_deel_engage_day,
-    coalesce(final.points_integration_deel_engage, 0) = 1
-    and coalesce(history_week.points_integration_deel_engage, 0) = 1 as is_org_ongoing_adopter_of_integration_deel_engage_week,
-    coalesce(final.points_integration_deel_engage, 0) = 1
-    and coalesce(history_week.points_integration_deel_engage, 0) = 0 as is_org_new_adopter_of_integration_deel_engage_week,
-    coalesce(final.points_integration_deel_engage, 0) = 0
-    and coalesce(history_week.points_integration_deel_engage, 0) = 1 as is_org_churned_adopter_of_integration_deel_engage_week,
-    coalesce(final.points_integration_deel_engage, 0) = 1
-    and coalesce(history_month.points_integration_deel_engage, 0) = 1 as is_org_ongoing_adopter_of_integration_deel_engage_month,
-    coalesce(final.points_integration_deel_engage, 0) = 1
-    and coalesce(history_month.points_integration_deel_engage, 0) = 0 as is_org_new_adopter_of_integration_deel_engage_month,
-    coalesce(final.points_integration_deel_engage, 0) = 0
-    and coalesce(history_month.points_integration_deel_engage, 0) = 1 as is_org_churned_adopter_of_integration_deel_engage_month,
-    --_integration_sso
-    coalesce(final.points_integration_sso, 0) = 1
-    and coalesce(history_day.points_integration_sso, 0) = 1 as is_org_ongoing_adopter_of_integration_sso_day,
-    coalesce(final.points_integration_sso, 0) = 1
-    and coalesce(history_day.points_integration_sso, 0) = 0 as is_org_new_adopter_of_integration_sso_day,
-    coalesce(final.points_integration_sso, 0) = 0
-    and coalesce(history_day.points_integration_sso, 0) = 1 as is_org_churned_adopter_of_integration_sso_day,
-    coalesce(final.points_integration_sso, 0) = 1
-    and coalesce(history_week.points_integration_sso, 0) = 1 as is_org_ongoing_adopter_of_integration_sso_week,
-    coalesce(final.points_integration_sso, 0) = 1
-    and coalesce(history_week.points_integration_sso, 0) = 0 as is_org_new_adopter_of_integration_sso_week,
-    coalesce(final.points_integration_sso, 0) = 0
-    and coalesce(history_week.points_integration_sso, 0) = 1 as is_org_churned_adopter_of_integration_sso_week,
-    coalesce(final.points_integration_sso, 0) = 1
-    and coalesce(history_month.points_integration_sso, 0) = 1 as is_org_ongoing_adopter_of_integration_sso_month,
-    coalesce(final.points_integration_sso, 0) = 1
-    and coalesce(history_month.points_integration_sso, 0) = 0 as is_org_new_adopter_of_integration_sso_month,
-    coalesce(final.points_integration_sso, 0) = 0
-    and coalesce(history_month.points_integration_sso, 0) = 1 as is_org_churned_adopter_of_integration_sso_month,
-    --_integration_equity
-    coalesce(final.points_integration_equity, 0) = 1
-    and coalesce(history_day.points_integration_equity, 0) = 1 as is_org_ongoing_adopter_of_integration_equity_day,
-    coalesce(final.points_integration_equity, 0) = 1
-    and coalesce(history_day.points_integration_equity, 0) = 0 as is_org_new_adopter_of_integration_equity_day,
-    coalesce(final.points_integration_equity, 0) = 0
-    and coalesce(history_day.points_integration_equity, 0) = 1 as is_org_churned_adopter_of_integration_equity_day,
-    coalesce(final.points_integration_equity, 0) = 1
-    and coalesce(history_week.points_integration_equity, 0) = 1 as is_org_ongoing_adopter_of_integration_equity_week,
-    coalesce(final.points_integration_equity, 0) = 1
-    and coalesce(history_week.points_integration_equity, 0) = 0 as is_org_new_adopter_of_integration_equity_week,
-    coalesce(final.points_integration_equity, 0) = 0
-    and coalesce(history_week.points_integration_equity, 0) = 1 as is_org_churned_adopter_of_integration_equity_week,
-    coalesce(final.points_integration_equity, 0) = 1
-    and coalesce(history_month.points_integration_equity, 0) = 1 as is_org_ongoing_adopter_of_integration_equity_month,
-    coalesce(final.points_integration_equity, 0) = 1
-    and coalesce(history_month.points_integration_equity, 0) = 0 as is_org_new_adopter_of_integration_equity_month,
-    coalesce(final.points_integration_equity, 0) = 0
-    and coalesce(history_month.points_integration_equity, 0) = 1 as is_org_churned_adopter_of_integration_equity_month,
-    --_integration_time_tracking
-    coalesce(final.points_integration_time_tracking, 0) = 1
-    and coalesce(history_day.points_integration_time_tracking, 0) = 1 as is_org_ongoing_adopter_of_integration_time_tracking_day,
-    coalesce(final.points_integration_time_tracking, 0) = 1
-    and coalesce(history_day.points_integration_time_tracking, 0) = 0 as is_org_new_adopter_of_integration_time_tracking_day,
-    coalesce(final.points_integration_time_tracking, 0) = 0
-    and coalesce(history_day.points_integration_time_tracking, 0) = 1 as is_org_churned_adopter_of_integration_time_tracking_day,
-    coalesce(final.points_integration_time_tracking, 0) = 1
-    and coalesce(history_week.points_integration_time_tracking, 0) = 1 as is_org_ongoing_adopter_of_integration_time_tracking_week,
-    coalesce(final.points_integration_time_tracking, 0) = 1
-    and coalesce(history_week.points_integration_time_tracking, 0) = 0 as is_org_new_adopter_of_integration_time_tracking_week,
-    coalesce(final.points_integration_time_tracking, 0) = 0
-    and coalesce(history_week.points_integration_time_tracking, 0) = 1 as is_org_churned_adopter_of_integration_time_tracking_week,
-    coalesce(final.points_integration_time_tracking, 0) = 1
-    and coalesce(history_month.points_integration_time_tracking, 0) = 1 as is_org_ongoing_adopter_of_integration_time_tracking_month,
-    coalesce(final.points_integration_time_tracking, 0) = 1
-    and coalesce(history_month.points_integration_time_tracking, 0) = 0 as is_org_new_adopter_of_integration_time_tracking_month,
-    coalesce(final.points_integration_time_tracking, 0) = 0
-    and coalesce(history_month.points_integration_time_tracking, 0) = 1 as is_org_churned_adopter_of_integration_time_tracking_month,
-    --_integration_API
-    coalesce(final.points_integration_api, 0) = 1
-    and coalesce(history_day.points_integration_api, 0) = 1 as is_org_ongoing_adopter_of_integration_api_day,
-    coalesce(final.points_integration_api, 0) = 1
-    and coalesce(history_day.points_integration_api, 0) = 0 as is_org_new_adopter_of_integration_api_day,
-    coalesce(final.points_integration_api, 0) = 0
-    and coalesce(history_day.points_integration_api, 0) = 1 as is_org_churned_adopter_of_integration_api_day,
-    coalesce(final.points_integration_api, 0) = 1
-    and coalesce(history_week.points_integration_api, 0) = 1 as is_org_ongoing_adopter_of_integration_api_week,
-    coalesce(final.points_integration_api, 0) = 1
-    and coalesce(history_week.points_integration_api, 0) = 0 as is_org_new_adopter_of_integration_api_week,
-    coalesce(final.points_integration_api, 0) = 0
-    and coalesce(history_week.points_integration_api, 0) = 1 as is_org_churned_adopter_of_integration_api_week,
-    coalesce(final.points_integration_api, 0) = 1
-    and coalesce(history_month.points_integration_api, 0) = 1 as is_org_ongoing_adopter_of_integration_api_month,
-    coalesce(final.points_integration_api, 0) = 1
-    and coalesce(history_month.points_integration_api, 0) = 0 as is_org_new_adopter_of_integration_api_month,
-    coalesce(final.points_integration_api, 0) = 0
-    and coalesce(history_month.points_integration_api, 0) = 1 as is_org_churned_adopter_of_integration_api_month
-
+select *
 from final
-    left join final as history_day
-        on
-            final.organization_id = history_day.organization_id
-            and date_trunc('day', final.observed_date) - interval '1 day' = date_trunc('day', history_day.observed_date)
-    left join final as history_week
-        on
-            final.organization_id = history_week.organization_id
-            and date_trunc('day', final.observed_date) - interval '1 week'
-            = date_trunc('day', history_week.observed_date)
-    left join final as history_month
-        on
-            final.organization_id = history_month.organization_id
-            and date_trunc('day', final.observed_date) - interval '1 month'
-            = date_trunc('day', history_month.observed_date)

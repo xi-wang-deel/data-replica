@@ -23,6 +23,7 @@ with final as (
         -- Booleans
         is_recommendable,
         is_revenue_generating,
+        is_golden_deel_feature,
 
         -- Timestamps
         created_at,

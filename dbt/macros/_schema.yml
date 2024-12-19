@@ -69,3 +69,7 @@ macros:
       - name: input_string
         type: string
         description: The PascalCase string to convert
+
+  - name: generate_golden_deel_history_features_columns
+    description: |
+      Generates the new/ongoing/churned adopter columns at day/week/month grain for all features in `int_gd_csm_scoring` model
