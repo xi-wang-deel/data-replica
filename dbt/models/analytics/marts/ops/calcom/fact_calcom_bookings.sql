@@ -17,8 +17,8 @@ final as (
 
         -- IDs
         b.booking_id,
-        b.event_type_id,
-        b.user_id,
+        b.event_id,
+        b.calcom_user_id,
         b.zendesk_ticket_id,
 
         -- Strings

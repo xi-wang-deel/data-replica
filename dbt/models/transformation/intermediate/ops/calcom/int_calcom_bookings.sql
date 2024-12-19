@@ -1,10 +1,12 @@
 -- int_calcom_bookings.sql
 
-{{ config(
+{{
+  config(
     materialized = 'table',
     schema = 'ops',
-    tags = ['daily'],
-) }}
+    tags = ['daily']
+  )
+}}
 
 with bookings as (
     select *
@@ -32,8 +34,8 @@ final as (
 
         -- IDs
         b.booking_id,
-        b.event_type_id,
-        b.user_id,
+        b.event_id,
+        b.calcom_user_id,
         try_to_number(split_part(b.title, '- #', 2)) as zendesk_ticket_id,
 
         -- Strings

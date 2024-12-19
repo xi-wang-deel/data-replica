@@ -23,7 +23,7 @@ models:
 
       - name: event_type_id
         description: |
-          {{ doc("stg_api_calcom_deel__bookings__event_type_id") }}
+          {{ doc("stg_api_calcom_deel__bookings__event_id") }}
 
       - name: user_id
         description: |

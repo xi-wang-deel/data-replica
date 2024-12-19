@@ -1,0 +1,204 @@
+--fact_calcom_user_event_slots.sql
+
+{{ config(
+    materialized = 'table',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = 'ops',
+    unique_key = 'user_slot_event_id',
+    tags = ['daily']
+) }}
+
+with user_event_slots as (
+    select *
+    from {{ ref('int_calcom_user_slot_events') }}
+),
+
+bookings as (
+    select *
+    from {{ ref('int_calcom_bookings') }}
+),
+
+users_groups_unique_events as (
+    select
+        --IDs
+        calcom_user_id,
+        event_id,
+        parent_event_id,
+        team_id,
+
+        --Strings
+        event_title,
+        event_description,
+
+        --Integers
+        event_length_minutes,
+
+        --Booleans
+        false as is_group_event,
+        true as is_user_event
+
+    from user_event_slots
+    group by all
+),
+
+booking_user_slot_events as (
+    select
+        -- IDs
+        {{ dbt_utils.generate_surrogate_key(['b.event_id', 'b.started_at', 'b.calcom_user_id']) }} as user_slot_event_id,
+        b.booking_id,
+        b.calcom_user_id,
+        b.event_id,
+        uge.parent_event_id,
+        uge.team_id,
+
+        -- Strings
+        uge.event_title,
+        uge.event_description,
+
+        --Integers
+        uge.event_length_minutes,
+
+        -- Dates
+        b.started_at::date as slot_date,
+
+        --Booleans
+        uge.is_group_event,
+        uge.is_user_event,
+        case when b.status = 'Accepted' then true end as is_booked,
+
+        --Timestamps
+        b.started_at as slot_start_at,
+        b.ended_at as slot_end_at,
+        1 as rank
+
+    from bookings as b
+        inner join users_groups_unique_events as uge
+            on
+                b.calcom_user_id = uge.calcom_user_id
+                and b.event_id = uge.event_id
+
+    union all
+
+    select
+        -- IDs
+        ues.user_slot_event_id,
+        null as booking_id,
+        ues.calcom_user_id,
+        ues.event_id,
+        ues.parent_event_id,
+        ues.team_id,
+
+        -- Strings
+        ues.event_title,
+        ues.event_description,
+
+        --Integers
+        ues.event_length_minutes,
+
+        -- Dates
+        ues.slot_date,
+
+        --Booleans
+        ues.is_group_event,
+        ues.is_user_event,
+        false as is_booked,
+
+        --Timestamps
+        ues.slot_start_at,
+        ues.slot_end_at,
+        2 as rank
+
+    from user_event_slots as ues
+),
+
+calculations as (
+    select
+        -- IDs
+        user_slot_event_id,
+        booking_id,
+        calcom_user_id,
+        event_id,
+        parent_event_id,
+        team_id,
+
+        -- Strings
+        event_title,
+        event_description,
+
+        -- Integers
+        event_length_minutes,
+
+        -- Dates
+        slot_date,
+
+        --Booleans
+        is_group_event,
+        is_user_event,
+        is_booked,
+        coalesce(slot_start_at > current_timestamp() and is_booked = false, false) as is_slot_available,
+        coalesce(
+            conditional_true_event(is_slot_available = true)
+                over (
+                    partition by calcom_user_id
+                    order by slot_start_at
+                )
+            = 1,
+            false
+        ) as is_user_first_available_slot,
+        coalesce(
+            conditional_true_event(is_slot_available = true)
+                over (
+                    partition by calcom_user_id, event_id
+                    order by slot_start_at
+                )
+            = 1,
+            false
+        ) as is_user_event_first_available_slot,
+
+        --Timestamps
+        slot_start_at,
+        slot_end_at
+
+    from booking_user_slot_events
+    --Removing duplicates for when the event and slot are found within bookings and the event_slots tables
+    --Rank sorting ensure we keep the bookings related record.
+    qualify row_number() over (partition by user_slot_event_id order by rank) = 1
+),
+
+final as (
+    select
+        -- IDs
+        user_slot_event_id,
+        booking_id,
+        calcom_user_id,
+        event_id,
+        parent_event_id,
+        team_id,
+
+        -- Strings
+        event_title,
+        event_description,
+
+        -- Integers
+        event_length_minutes,
+
+        -- Dates
+        slot_date,
+
+        --Booleans
+        is_group_event,
+        is_user_event,
+        is_booked,
+        is_slot_available,
+        is_user_first_available_slot,
+        is_user_event_first_available_slot,
+
+        --Timestamps
+        slot_start_at,
+        slot_end_at
+
+    from calculations
+)
+
+select *
+from final

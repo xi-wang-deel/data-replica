@@ -4,8 +4,8 @@
 The unique identifier for each booking record.
 {% enddocs %}
 
-{% docs stg_api_calcom_deel__bookings__event_type_id %}
-The identifier that links the booking to a specific type of event.
+{% docs stg_api_calcom_deel__bookings__event_id %}
+The identifier that links the booking to a specific event.
 {% enddocs %}
 
 {% docs stg_api_calcom_deel__bookings__user_id %}

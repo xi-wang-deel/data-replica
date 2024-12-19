@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: dim_calcom_users
+    config:
+      group: ops
+    description: |
+      This model contains calcom users profile data.
+
+    columns:
+      - name: calcom_user_id
+        description: |
+          {{ doc("stg_api_calcom_deel__users__calcom_user_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: user_username
+        description: |
+          {{ doc("stg_api_calcom_deel__users__username") }}
+
+      - name: user_name
+        description: |
+          {{ doc("stg_api_calcom_deel__users__full_name") }}
+
+      - name: user_email
+        description: |
+          {{ doc("stg_api_calcom_deel__users__email") }}
+
+      - name: user_bio
+        description: |
+          {{ doc("stg_api_calcom_deel__users__bio") }}
+
+      - name: user_timezone
+        description: |
+          {{ doc("stg_api_calcom_deel__users__user_timezone") }}
+
+      - name: user_department
+        description: |
+          {{ doc("dim_calcom_users__user_department") }}
+
+      - name: user_direct_manager_email
+        description: |
+          {{ doc("dim_calcom_users__user_direct_manager_email") }}
+
+      - name: user_direct_manager_name
+        description: |
+          {{ doc("dim_calcom_users__user_direct_manager_name") }}
+
+      - name: user_created_date
+        description: |
+          {{ doc("stg_api_calcom_deel__users__user_created_date") }}

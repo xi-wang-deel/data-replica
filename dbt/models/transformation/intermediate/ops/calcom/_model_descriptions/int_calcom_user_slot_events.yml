@@ -1,0 +1,72 @@
+version: 2
+
+models:
+  - name: int_calcom_user_slot_events
+    config:
+      group: ops
+    description: |
+      This model combines slot availability data with event details, providing enriched information about slots and their corresponding events.
+
+    columns:
+      - name: user_slot_event_id
+        description: |
+          {{ doc("int_calcom_user_slot_events__user_slot_event_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: user_slot_event_id
+        description: |
+          {{ doc("int_calcom_user_slot_events__user_slot_event_id") }}
+
+      - name: user_date_event_id
+        description: |
+          {{ doc("int_calcom_user_slot_events__user_date_event_id") }}
+
+      - name: user_event_id
+        description: |
+          {{ doc("int_calcom_user_slot_events__user_event_id") }}
+
+      - name: user_date_id
+        description: |
+          {{ doc("int_calcom_user_slot_events__user_date_id") }}
+
+      - name: event_id
+        description: |
+          {{ doc("stg_api_calcom_deel__user_event_types__event_id") }}
+
+      - name: calcom_user_id
+        description: |
+          {{ doc("stg_api_calcom_deel__user_event_types__calcom_user_id") }}
+
+      - name: event_title
+        description: |
+          {{ doc("stg_api_calcom_deel__user_event_types__event_title") }}
+
+      - name: event_description
+        description: |
+          {{ doc("stg_api_calcom_deel__user_event_types__event_description") }}
+
+      - name: event_length_minutes
+        description: |
+          {{ doc("stg_api_calcom_deel__user_event_types__event_length_minutes") }}
+
+      - name: is_group_event
+        description: |
+          {{ doc("int_calcom_user_slot_events__is_group_event") }}
+
+      - name: is_user_event
+        description: |
+          {{ doc("int_calcom_user_slot_events__is_user_event") }}
+
+      - name: slot_date
+        description: |
+          {{ doc("stg_api_calcom_deel__slots__slot_date") }}
+
+      - name: slot_start_at
+        description: |
+          {{ doc("stg_api_calcom_deel__slots__slot_time") }}
+
+      - name: slot_end_at
+        description: |
+          {{ doc("int_calcom_user_slot_events__slot_end_at") }}

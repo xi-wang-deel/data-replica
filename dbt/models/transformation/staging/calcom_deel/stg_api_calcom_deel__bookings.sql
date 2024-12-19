@@ -11,8 +11,8 @@ with final as (
 
         -- IDs
         uid as booking_id,
-        eventtypeid as event_type_id,
-        userid as user_id,
+        eventtypeid as event_id,
+        userid as calcom_user_id,
 
         -- Strings
         title,
