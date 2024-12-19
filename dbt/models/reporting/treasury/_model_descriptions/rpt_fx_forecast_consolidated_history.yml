@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: rpt_fx_forecast_consolidated_history
+    config:
+      group: finance
+    description:  |
+
+      The table is for building a daily appending perspective to understand how the forecast is changing day-over-day. 
+      This will help to validate/improve the fx forecast
+
+    columns:
+      - name: currency
+        description: |
+          {{ doc("fx_forecast_consolidated__currency") }}
+
+      - name: direction
+        description: |
+          {{ doc("fx_forecast_consolidated__direction") }}
+
+      - name: forecast_amount_lc
+        description: |
+          {{ doc("fx_forecast_consolidated__forecast_amount_lc") }}
+
+      - name: forecast_amount_usd
+        description: |
+          {{ doc("fx_forecast_consolidated__fact_amount_usd") }}
+
+      - name: forecast_type
+        description: |
+          {{ doc("fx_forecast_consolidated__forecast_type") }}
+
+      - name: unique_key
+        description: |
+          {{ doc("fx_forecast_consolidated__unique_key") }}
+
+      - name: forecast_date
+        description: |
+          {{ doc("fx_forecast_consolidated__forecast_date") }}
