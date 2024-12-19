@@ -2000,3 +2000,9 @@ explore: derived_payroll_inputs_coverage_for_native_engine {
   view_label: "» Payroll Inputs Coverage for Native Engine"
   description: "This explore provides the understanding of country coverage for payroll inputs if we automate them with integration"
 }
+
+explore: derived_jira_issues_for_native_engine {
+  label: "Jira Issues Native Engine"
+  view_label: "» Jira Issues Native Engine"
+  description: "This explore consists custom data about jira issues for Native Engine project"
+}
