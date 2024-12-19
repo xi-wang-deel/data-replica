@@ -64,6 +64,30 @@ timestamp of case being hidden
 timestamp of case last update
 {% enddocs %}
 
+{% docs stg_deel_mobility__cases__applicant_name %}
+"The name of the immigration applicant"
+{% enddocs %}
+
+{% docs stg_deel_mobility__cases__paralegal_agent_id %}
+"The id of the paralegal agent"
+{% enddocs %}
+
+{% docs stg_deel_mobility__cases__print_ship_agent_id %}
+"The id of the print and ship agent"
+{% enddocs %}
+
+{% docs stg_deel_mobility__cases__attorney_agent_id %}
+"The id of the attorney agent"
+{% enddocs %}
+
+{% docs stg_deel_mobility__cases__ae_agent_id %}
+"The id of the ae agent"
+{% enddocs %}
+
+{% docs stg_deel_mobility__cases__gsc_agent_id %}
+"The id of the gsc agent"
+{% enddocs %}
+
 {% docs stg_deel_mobility__cases___fivetran_synced %}
 ""
 {% enddocs %}

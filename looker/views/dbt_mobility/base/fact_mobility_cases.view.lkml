@@ -417,7 +417,13 @@ view: fact_mobility_cases {
       year
     ]
     sql: ${TABLE}.shipped_at ;;
-    description: "The timestamp at which the process for the case became with APPLICATION_SHIPPED status"
+    description: "The timestamp at which the case was moved to APPLICATION SHIPPED or APPLICATION SHIPPING status"
+  }
+
+  dimension: applicant_name {
+    type: string
+    sql: ${TABLE}.applicant_name ;;
+    description: "The name of the immigration applicant"
   }
 
 #}

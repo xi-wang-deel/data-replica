@@ -40,7 +40,7 @@ with final as (
         origin,
         applicant_type,
         salesforce_url,
-
+        applicant_name,
 
         -- Numerics
 

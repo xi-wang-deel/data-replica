@@ -107,3 +107,31 @@ An aggregated list of the form names for the actions
 {% docs fact_mobility_cases__action_types %}
 An aggregated list of the action types pending in the case
 {% enddocs %}
+
+{% docs fact_mobility_cases__ae_agent_name %}
+The name of the AE agent that was assigned to the case
+{% enddocs %}
+
+{% docs fact_mobility_cases__gsc_agent_name %}
+The name of the GSC agent that was assigned to the case
+{% enddocs %}
+
+{% docs fact_mobility_cases__paralegal_agent_name %}
+The name of the Paralegal agent that was assigned to the case
+{% enddocs %}
+
+{% docs fact_mobility_cases__attorney_agent_name %}
+The name of the Attorney agent that was assigned to the case
+{% enddocs %}
+
+{% docs fact_mobility_cases__print_ship_agent_name %}
+The name of the Print and Ship agent that was assigned to the case
+{% enddocs %}
+
+{% docs fact_mobility_cases__shipped_at %}
+The timestamp at which the case was moved to APPLICATION SHIPPED or APPLICATION SHIPPING status
+{% enddocs %}
+
+{% docs fact_mobility_cases__applicant_name %}
+The timestamp at which the case was moved to APPLICATION SHIPPED or APPLICATION SHIPPING status
+{% enddocs %}

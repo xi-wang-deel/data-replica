@@ -90,6 +90,7 @@ final as (
         cases.contract_oid,
         contracts.contract_id,
         cases.applicant_id,
+        cases.applicant_name,
         cases.organization_id,
         cases.updated_by_id,
         cases.created_by_id,

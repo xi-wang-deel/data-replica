@@ -80,3 +80,27 @@ models:
       - name: expected_completion_date
         description: |
           {{ doc("stg_deel_mobility__cases__expected_completion_date") }}
+
+      - name: applicant_name
+        description: |
+          {{ doc("stg_deel_mobility__cases__applicant_name") }}
+
+      - name: paralegal_agent_id
+        description: |
+          {{ doc("stg_deel_mobility__cases__paralegal_agent_id") }}
+
+      - name: print_ship_agent_id
+        description: |
+          {{ doc("stg_deel_mobility__cases__print_ship_agent_id") }}
+
+      - name: attorney_agent_id
+        description: |
+          {{ doc("stg_deel_mobility__cases__attorney_agent_id") }}
+
+      - name: ae_agent_id
+        description: |
+          {{ doc("stg_deel_mobility__cases__ae_agent_id") }}
+
+      - name: gsc_agent_id
+        description: |
+          {{ doc("stg_deel_mobility__cases__gsc_agent_id") }}

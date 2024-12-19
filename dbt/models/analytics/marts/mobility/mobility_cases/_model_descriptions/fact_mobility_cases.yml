@@ -119,3 +119,31 @@ models:
       - name: action_types
         description: |
           {{ doc("fact_mobility_cases__action_types") }}
+
+      - name: ae_agent_name
+        description: |
+          {{ doc("fact_mobility_cases__ae_agent_name") }}
+
+      - name: gsc_agent_name
+        description: |
+          {{ doc("fact_mobility_cases__gsc_agent_name") }}
+
+      - name: paralegal_agent_name
+        description: |
+          {{ doc("fact_mobility_cases__paralegal_agent_name") }}
+
+      - name: attorney_agent_name
+        description: |
+          {{ doc("fact_mobility_cases__attorney_agent_name") }}
+
+      - name: print_ship_agent_name
+        description: |
+          {{ doc("fact_mobility_cases__print_ship_agent_name") }}
+
+      - name: shipped_at
+        description: |
+          {{ doc("fact_mobility_cases__shipped_at") }}
+
+      - name: applicant_name
+        description: |
+          {{ doc("fact_mobility_cases__applicant_name") }}
