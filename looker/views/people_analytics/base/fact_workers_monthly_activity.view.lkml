@@ -256,6 +256,13 @@ view: fact_workers_monthly_activity {
     description: "The total key hires on a given month. A key hire would be a worker that has some of these words in their job title: president, director or head"
   }
 
+
+  dimension: job_title {
+    type: number
+    sql: ${TABLE}.job_title ;;
+    description: "Employment job title"
+  }
+
 #}
 
 

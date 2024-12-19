@@ -143,3 +143,7 @@ models:
       - name: base_month
         description: |
           {{ doc('fact_workers_monthly_activity__base_month') }}
+
+      - name: job_title
+        description: |
+          {{ doc('stg_deel_public__hris_employments__job_title') }}
