@@ -1,0 +1,58 @@
+version: 2
+
+models:
+  - name: fact_peo_compliance_document_submissions
+    config:
+      group: eor
+    description:  |
+
+      This table shows compliance document requirements per PEO contract, and whether or not they've been submited
+
+    columns:
+
+      - name: unique_key
+        description: |
+          {{ doc("int_peo_compliance_document_submissions__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("int_peo_compliance_document_submissions__contract_id") }}
+
+      - name: contract_requirement_id
+        description: |
+          {{ doc("int_peo_compliance_document_submissions__contract_requirement_id") }}
+
+      - name: peo_file_submission_id
+        description: |
+          {{ doc("int_peo_compliance_document_submissions__peo_file_submission_id") }}
+
+      - name: is_optional
+        description: |
+          {{ doc("int_peo_compliance_document_submissions__is_optional") }}
+
+      - name: is_required_immediately
+        description: |
+          {{ doc("int_peo_compliance_document_submissions__is_required_immediately") }}
+
+      - name: is_required_in_30_days
+        description: |
+          {{ doc("int_peo_compliance_document_submissions__is_required_in_30_days") }}
+
+      - name: is_submitted
+        description: |
+          {{ doc("int_peo_compliance_document_submissions__is_submitted") }}
+
+      - name: required_type
+        description: |
+          {{ doc("int_peo_compliance_document_submissions__required_type") }}
+
+      - name: title
+        description: |
+          {{ doc("int_peo_compliance_document_submissions__title") }}
+
+      - name: submitted_at
+        description: |
+          {{ doc("int_peo_compliance_document_submissions__submitted_at") }}

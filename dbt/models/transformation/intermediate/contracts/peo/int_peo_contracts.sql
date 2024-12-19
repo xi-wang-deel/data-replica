@@ -161,35 +161,6 @@ i9_section2 as (
     from {{ ref('stg_deel_public__i9_sections_2') }}
 ),
 
-compliance_documents as (
-    select
-        base_contracts.contract_id,
-        contract_req.contract_requirement_id,
-        contract_req.title,
-        contract_req_p_t.required_type,
-        contract_req_p_t.required_type = 'REQUIRED_CAN_SUBMIT_LATER' as is_required_in_30_days,
-        contract_req_p_t.required_type = 'REQUIRED_NOW' as is_required_immediately,
-        submissions.peo_file_submission_id,
-        submissions.status,
-        submissions.created_at
-
-    from base_contracts
-        left join {{ ref('stg_deel_public__contract_requirements') }} as contract_req
-            on
-                (base_contracts.contract_country = contract_req.country or base_contracts.contract_country is null)
-                and (base_contracts.contract_state = contract_req.state or contract_req.state is null)
-        inner join {{ ref('stg_deel_public__contract_requirement_product_types') }} as contract_req_p_t
-            on
-                contract_req.contract_requirement_id = contract_req_p_t.contract_requirement_id
-                and contract_req_p_t.product_type = 'peo_employee'
-                and contract_req_p_t.required_type in ('REQUIRED_NOW', 'REQUIRED_CAN_SUBMIT_LATER')
-        left join {{ ref('stg_deel_peo__peo_file_submissions') }} as submissions
-            on
-                contract_req.contract_requirement_id = submissions.contract_requirement_id
-                and base_contracts.contract_id = submissions.deel_contract_id
-    where contract_req.title not in ('I-9')
-),
-
 compliance_documents_agg as (
     select
         contract_id,
@@ -234,9 +205,11 @@ compliance_documents_agg as (
         ) within group (order by title)
             as missing_compliance_documents_titles_required_before_start,
 
-        iff(has_all_mandatory_compliance_documents_submitted = true, max(created_at), null) as timestamp_all_mandatory_compliance_documents_submitted
+        iff(has_all_mandatory_compliance_documents_submitted = true, max(submitted_at), null) as timestamp_all_mandatory_compliance_documents_submitted
 
-    from compliance_documents
+    from {{ ref('int_peo_compliance_document_submissions') }}
+    where required_type in ('REQUIRED_NOW', 'REQUIRED_CAN_SUBMIT_LATER')
+    and title not in ('I-9')
     group by 1
 ),
 
