@@ -43,7 +43,8 @@ final as (
         case
             when c.crediting_date = current_date then dateadd(day, -1, c.crediting_date)
             else c.crediting_date
-        end as current_date_crediting_date -- this is needed to make sure we have data for the current day. We need the data at the end of each day but for the current day we take the latest snapshot in daily
+        end as current_date_crediting_date, -- this is needed to make sure we have data for the current day. We need the data at the end of each day but for the current day we take the latest snapshot in daily
+        c.contract_id_str
 
     from credits as c
 

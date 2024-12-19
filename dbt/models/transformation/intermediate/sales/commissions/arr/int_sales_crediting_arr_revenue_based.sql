@@ -34,7 +34,7 @@ revenue_credits_working as (
         r.revenue_stream_id,
         cv.crediting_value_rule,
         isd.time_to_pay_hours,
-        iff(cv.is_payment_credit_date and not isd.is_paid_within_48_hours, isd.money_received_at, r.sales_revenue_date) as crediting_date, -- this is to ensure we are only crediting when the money has been recieved by Deel.
+        iff(cv.is_payment_credit_date and not isd.is_within_payment_window and not isd.is_paid_within_x_hours, isd.money_received_at, r.sales_revenue_date) as crediting_date, -- this is to ensure we are only crediting when the money has been recieved by Deel.
         r.revenue_in_usd,
         r.invoice_amount_usd,
         case
@@ -61,6 +61,7 @@ final as (
         uid,
         organization_id,
         contract_id,
+        contract_id::string as contract_id_str, -- added to allow for deel it string contract ids and not disrupt the daily snapshot
         contract_category,
         revenue_stream_id,
         crediting_value_rule,

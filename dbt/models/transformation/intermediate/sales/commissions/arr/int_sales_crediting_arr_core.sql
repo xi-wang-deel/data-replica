@@ -16,11 +16,23 @@ with invoices as (
 first_payments as (
     select
         contract_id,
-        min(case when is_paid_within_48_hours then paid_at else money_received_at end) as first_payment_date,
+        min(case when is_paid_within_x_hours or is_within_payment_window then paid_at else money_received_at end) as first_payment_date,
         min(case when type = 'PAYMENT' then issued_at end) as first_payroll_date,
-        min(case when type = 'EOR_DEPOSIT' and is_paid_within_48_hours then paid_at when type = 'EOR_DEPOSIT' then money_received_at end)
+        min(
+            case
+                when type = 'EOR_DEPOSIT' and is_paid_within_x_hours or is_within_payment_window then paid_at when
+                    type = 'EOR_DEPOSIT'
+                    then money_received_at
+            end
+        )
             as first_eor_deposit_date,
-        min(case when type = 'SHIELD_DEPOSIT' and is_paid_within_48_hours then paid_at when type = 'SHIELD_DEPOSIT' then money_received_at end)
+        min(
+            case
+                when type = 'SHIELD_DEPOSIT' and is_paid_within_x_hours or is_within_payment_window then paid_at when
+                    type = 'SHIELD_DEPOSIT'
+                    then money_received_at
+            end
+        )
             as first_shield_deposit_date,
         min(case when type = 'SHIELD_DEPOSIT' then amount_usd end) as first_shield_deposit_amount
     from {{ ref('int_sales_invoice_settlement') }} -- we don't need the is_payment_credit_date from the crediting value stream seed here as all are credited on paid_at
@@ -109,6 +121,7 @@ final as (
         {{ dbt_utils.generate_surrogate_key(['c.organization_id', 'c.contract_id', 'c.crediting_value_rule']) }} as uid,
         c.organization_id,
         c.contract_id,
+        c.contract_id::string as contract_id_str,-- added to allow for deel it string contract ids and not disrupt the daily snapshot
         c.contract_category,
         cv.revenue_stream_id,
         c.crediting_value_rule,

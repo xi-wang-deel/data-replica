@@ -20,10 +20,10 @@ distinct_crediting_seed as (
 frb as (
     select
         i.time_to_pay_hours,
-        i.is_paid_within_48_hours,
+        i.is_paid_within_x_hours,
         i.is_payment_settled,
         case
-            when cs.is_payment_credit_date and not i.is_paid_within_48_hours then i.money_received_at
+            when cs.is_payment_credit_date and not i.is_within_payment_window and not i.is_paid_within_x_hours then i.money_received_at
             else rb.sales_revenue_date
         end as crediting_sales_revenue_date,
         rb.*
@@ -198,6 +198,7 @@ final as (
         imc.uid,
         imc.organization_id,
         imc.contract_id,
+        imc.contract_id::string as contract_id_str,-- added to allow for deel it string contract ids and not disrupt the daily snapshot
         imc.contract_category,
         imc.revenue_stream_id,
         imc.crediting_value_rule,
@@ -213,6 +214,7 @@ final as (
         hc.uid,
         hc.organization_id,
         hc.contract_id,
+        hc.contract_id::string as contract_id_str,-- added to allow for deel it string contract ids and not disrupt the daily snapshot
         hc.contract_category,
         hc.revenue_stream_id,
         hc.crediting_value_rule,

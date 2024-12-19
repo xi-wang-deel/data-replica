@@ -25,9 +25,9 @@ distinct_crediting_seed as (
 frb as (
     select
         i.time_to_pay_hours,
-        i.is_paid_within_48_hours,
+        i.is_paid_within_x_hours,
         case
-            when cs.is_payment_credit_date and not i.is_paid_within_48_hours then i.money_received_at
+            when cs.is_payment_credit_date and not i.is_paid_within_x_hours and not i.is_within_payment_window then i.money_received_at
             else rb.sales_revenue_date
         end as crediting_sales_revenue_date,
         rb.*
@@ -93,11 +93,12 @@ contract_credits_working as (
     where is_included_for_credits
 ),
 
-final as (
+final_core as (
     select
         uid,
         organization_id,
         contract_id,
+        contract_id::string as contract_id_str,-- added to allow for deel it string contract ids and not disrupt the daily snapshot
         contract_category,
         revenue_stream_id,
         crediting_value_rule,
@@ -107,6 +108,78 @@ final as (
     where
         crediting_date >= '2024-12-01'
         and (is_credited_each_invoice or latest_invoice_rn = 1) -- remove later invoices for those where we only credit the first
+),
+
+deel_it_first_fully_paid_invoice_by_contract as ( -- deel_it credits on contract level
+    select
+        e.contract_id,
+        min(i.paid_on::date) as invoice_paid_date
+    from {{ ref('stg_hofy_s3__invoice_entries') }} as e
+
+        left join {{ ref('stg_hofy_s3__invoices') }} as i
+            on e.invoice_id = i.id
+
+    where
+        i.status = 'paid'
+        and not i.is_credit_note
+    group by all
+),
+
+deel_it_contracts as (
+    select
+        public_id::string as contract_id,
+        id as deel_it_contract_id,
+        organization_id,
+        case
+            when product_category in ('mobile_device', 'tablet') and contract_type = 'rental' then 'deel_it_mobile_rental'
+            when product_category in ('mobile_device', 'tablet') and contract_type = 'purchase' then 'deel_it_mobile_purchase'
+            when product_category in ('laptop', 'desktop') and contract_type = 'rental' then 'deel_it_laptop_rental'
+            when product_category in ('laptop', 'desktop') and contract_type = 'purchase' then 'deel_it_laptop_purchase'
+        end as crediting_value_rule
+    from {{ ref('stg_hofy_s3__contracts') }}
+    where
+        contract_type in ('rental', 'purchase')
+        and product_category in ('laptop', 'desktop', 'mobile_device', 'tablet')
+        and contract_status not in ('cancelled')
+        and created_date >= '2024-11-01' -- Starts crediting only November 2024 onwards
+),
+
+deel_it_crediting as (
+    select
+        {{ dbt_utils.generate_surrogate_key(['o.organization_id', 'c.deel_it_contract_id']) }} as uid,
+        o.organization_id,
+        try_cast(c.contract_id as integer) as contract_id,
+        c.contract_id as contract_id_str,
+        cv.contract_category,
+        cv.revenue_stream_id,
+        c.crediting_value_rule,
+        i.invoice_paid_date as crediting_date,
+        case
+            when c.crediting_value_rule = 'deel_it_mobile_rental' then 450 / 12 -- $150 ARR
+            when c.crediting_value_rule = 'deel_it_mobile_purchase' then 150 / 12 -- $300 ARR
+            when c.crediting_value_rule = 'deel_it_laptop_rental' then 900 / 12 -- $900 ARR
+            when c.crediting_value_rule = 'deel_it_laptop_purchase' then 300 / 12 -- $300 ARR
+        end as crediting_mrr
+    from deel_it_contracts as c
+
+        inner join deel_it_first_fully_paid_invoice_by_contract as i
+            on c.deel_it_contract_id = i.contract_id
+        inner join {{ ref('base_hofy_organizations') }} as o
+            on c.organization_id = o.hofy_organization_id
+
+        left join crediting_seed as cv
+            on c.crediting_value_rule = cv.crediting_value_rule
+
+    where
+        o.organization_id not in (1, 3536) -- Remove Deel HQ Orgs
+),
+
+final as (
+    select * from final_core
+
+    union all
+
+    select * from deel_it_crediting
 )
 
 select * from final

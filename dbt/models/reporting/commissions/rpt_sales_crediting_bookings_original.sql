@@ -119,9 +119,9 @@ admin_prepaid_contract_periods as ( -- Retrieves all prepaid contracts from admi
         fi.status as invoice_status,
         fi.issued_at as invoice_issued_at,
         fi.is_payment_settled,
-        case 
-            when fi.paid_at < '2024-12-01' then paid_at 
-            when fi.is_paid_within_48_hours then paid_at
+        case
+            when fi.paid_at < '2024-12-01' then fi.paid_at
+            when fi.is_paid_within_x_hours or fi.is_within_payment_window then fi.paid_at
             else fi.money_received_at
         end as invoice_paid_at, -- this is to ensure we are only crediting when the money has been recieved by Deel. This was impleneted in December so is valid from 1/12/24
         convert_timezone('UTC', dp.timezone, cc.created_at::timestamp) as contract_created_at_local,

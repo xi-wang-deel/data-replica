@@ -56,9 +56,9 @@ final as (
         c.crediting_owner_user_id as crediting_owner_id,
 
         -- credit info 
-        c.contract_id,
-        c.crediting_date,
-        c.crediting_month,
+        coalesce(c.contract_id, c.contract_id_str) as contract_id, -- needed to pull in the contract_id for deel it which is a string
+        c.crediting_date::date as crediting_date,
+        c.crediting_month::date as crediting_month,
         c.contract_category,
         c.crediting_value_rule,
         c.revenue_stream_id,

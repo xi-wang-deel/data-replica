@@ -23,3 +23,7 @@ premium,34,organization,TRUE
 shield_fixed,5,shield,TRUE
 shield_payg,5,shield,TRUE
 us_payroll,63,organization,TRUE
+deel_it_mobile_rental,121,deel_it,FALSE
+deel_it_laptop_rental,121,deel_it,FALSE
+deel_it_mobile_purchase,120,deel_it,FALSE
+deel_it_laptop_purchase,120,deel_it,FALSE
