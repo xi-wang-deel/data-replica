@@ -16,6 +16,7 @@ with final as (
         page_id,
 
         -- Strings
+        assignee_name,
         assignee_email,
         ticket_status,
         adjusted_ticket_status,

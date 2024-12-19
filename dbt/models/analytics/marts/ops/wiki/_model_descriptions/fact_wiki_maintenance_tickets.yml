@@ -20,9 +20,13 @@ models:
         description: |
           {{ doc("stg_deel_wiki__jira_tickets__page_id") }}
 
+      - name: assignee_name
+        description: |
+          {{ doc("jira_deel_user__username") }}
+
       - name: assignee_email
         description: |
-          {{ doc("stg_deel_wiki__jira_tickets__assignee_email") }}
+          {{ doc("jira_deel_user__email") }}
 
       - name: maintenance_ticket_status
         description: |

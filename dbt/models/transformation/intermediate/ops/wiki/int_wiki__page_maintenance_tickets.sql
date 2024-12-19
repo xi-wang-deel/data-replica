@@ -37,6 +37,17 @@ pages as (
     from {{ ref('int_wiki__pages') }}
 ),
 
+base_jira_issues as (
+    select
+        issue_key,
+        assignee_name,
+        assignee_email,
+        status_name as ticket_status
+
+    from {{ ref('base_jira_deel__issues') }}
+    where project_key = 'ODF'
+),
+
 -- Assign numerical ranks to each status to represent the workflow's progression
 maintenance_tickets_status_ranks as (
     select
@@ -117,8 +128,10 @@ maintenance_tickets_calculations as (
         mt.page_id,
 
         -- Strings
-        mt.assignee_email,
-        mt.ticket_status,
+        --assignees on the wiki db are not updated when changed in jira
+        bji.assignee_name,
+        bji.assignee_email,
+        bji.ticket_status,
         mtsr.adjusted_ticket_status,
         mt.jira_issue_key,
         mt.jira_issue_url,
@@ -155,8 +168,11 @@ maintenance_tickets_calculations as (
     from maintenance_tickets as mt
         left join tickets_status_changes as tsc
             on mt.maintenance_ticket_id = tsc.maintenance_ticket_id
+        left join base_jira_issues as bji
+            on mt.jira_issue_key = bji.issue_key
         left join maintenance_tickets_status_ranks as mtsr
-            on mt.ticket_status = mtsr.ticket_status
+            on bji.ticket_status = mtsr.ticket_status
+
 ),
 
 maintenance_settings as (
@@ -222,6 +238,7 @@ final as (
         page_id,
 
         -- Strings
+        assignee_name,
         assignee_email,
         ticket_status,
         adjusted_ticket_status,
