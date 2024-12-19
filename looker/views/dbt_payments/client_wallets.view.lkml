@@ -31,6 +31,15 @@ view: client_wallets {
     sql: ${TABLE}."LEGAL_ENTITY_ID" ;;
   }
 
+  dimension: account_type {
+    type: string
+    description: "Account Type.
+    BUSINESS_CONTRACTOR: Clients with Contractors
+    BUSINESS: US Payroll Clients
+    null: Clients with no wallet yet"
+    sql: ${TABLE}."ACCOUNT_TYPE" ;;
+  }
+
   dimension: provider {
     type: string
     description: "Provider of the Wallet"
