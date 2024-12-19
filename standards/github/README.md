@@ -38,6 +38,11 @@ For more details on installation and the different checks we include, [see here]
 
 
 ## Pull Requests
+
+### PR guidelines
+Here are some guidelines that are important to follow when opening up a PR. Following these guidelines will help the review process and make it faster. <br>
+**It is in the developer's interest to follow these guidelines as much as possible as it helps the PR to be merged faster.** <br>
+
 <details>
 <summary> When creating a Pull Request, use a <code>draft</code> before the PR is ready for final review </summary><p></p>
 
@@ -46,6 +51,32 @@ Draft PRs allows us to have a place for collaborative work (commenting) before a
 See below for a screenshot of where the Draft option exists in Github UI.
 <img width="530" alt="" src="https://github.com/letsdeel/data/assets/102390158/6f8f9fa8-119b-4856-8440-56859c87b01d">
 </details> 
+
+**Sharing specification doc before opening up a PR** <br> 
+For big initiatives, or if the PR is expected to have some significant impacts, please share a specification doc beforehand to stakeholders and people who will review the PR. 
+* This doc might be as simple as a 1 page document with the explanation of why the change is needed and the approach that is evaluated. 
+* As there might be several ways of implementing a given change, you should validate the approach before implementing it. 
+* The PR review stage should be about validating the actual implementation of a unit of work, it should not be about discussing the design choices. This conversation should happen before opening up the PR, hence the spec doc. <br>
+This quick additional step is crucial as it will make the PR review much faster, and will avoid having sometimes-not-pleasant back and forth discussions in the PR comments. 
+If you need to share the spec doc to the data platform team you can either share it on Slack (in a `data_ae_` channel), or discuss it live during one of the daily AE Office Hours (slots can de found in the AE team members' calendar: Elijah Evans, Trevor Prahigian, Thomas Couzineau).
+
+
+**Adding comments in code** <br>
+When applying a specific logic in the code add a comment that explains _**WHY**_ this logic is implemented. <br>
+For dbt models, the `.md` files should contain _**WHAT**_ logic is implemented - the _**WHY**_ should be explained in a code comment. 
+Bear in mind that all code that is written will be at some point refactored in the future, most probably by someone else. Make this person a favor and be kind to them by making their life easier.
+
+
+**PR length and splitting units of work into separate PRs**
+* General rule: the smaller the PR, the quicker it is merged 
+* If several units of work are independent of each other they should be implemented into separate PRs: 
+2 smaller PRs are easier to review (and therefore can be merged quicker) than a single PR that contain the same exact changes.
+For instance the PR review might lead to a longer discussion about one unit of work. Although the other unit of work is ready to be merged it is blocked as long as the discussion on the first unit of work is not finished.
+* Rule of thumb: most PRs should change a maximum of 5-6 files. If it is more than that you likely want to split it into several PRs
+* It is perfectly acceptable to “chain” PRs, meaning that several PRs are created and need to be merged one after the other. Just reference the PRs links in the description.
+* We usually want to avoid having PRs that mix core and non-core dbt changes, as the review process is not the same.
+
+
 
 ### PR Titles
 The naming convention of a PR title is important for our code readability. Most of the time, PR title will end up as the commit message, having a consistent format of PR title and commit message improve our code quality and maintainability.
@@ -104,6 +135,10 @@ It is important to apply and fill out the proper PR template for your dbt and Lo
 * If you have any comments to make, use GitHub to communicate. 
   * It’s slower than Slack, but it will persist and is much easier to find in the future, especially if we migrate to a different service for communication. 
   * Also, you can highlight specific snippets of code and suggest commits to make.
+
+
+
+
 
 ## CI/CD
 On the creation of a Pull Request, we run GitHub Actions to execute our PR Workflows.
