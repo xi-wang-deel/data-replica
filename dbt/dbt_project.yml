@@ -98,6 +98,7 @@ vars:
   start_date: "2000-01-01" # Date variable for Airflow Amplitude model
   end_date: "2000-01-01" # Date variable for Airflow Amplitude model
   model_execution: false # Variable used to apply conditional filtering
+  'dbt_date:time_zone': 'UTC'
 
 on-run-start: 
   - "{{create_udfs()}}"
