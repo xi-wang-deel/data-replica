@@ -29,6 +29,7 @@ opportunities as (
         opportunity_owner_id,
         opportunity_name,
         opportunity_type,
+        opportunity_type_gtm,
         stage_name,
         product_code_list,
         case
@@ -68,6 +69,7 @@ touchpoints_opportunities as (
         opportunities.opportunity_owner_id,
         opportunities.opportunity_name,
         opportunities.opportunity_type,
+        opportunities.opportunity_type_gtm,
         opportunities.stage_name,
         opportunities.product_code_list,
         opportunities.qualifying_source_category,
@@ -136,6 +138,7 @@ final as (
         --Strings
         opportunity_name,
         opportunity_type,
+        opportunity_type_gtm,
         stage_name,
         product_code_list,
         qualifying_source_category,

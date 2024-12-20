@@ -68,6 +68,7 @@ select
     prospects.touchpoint_category,
     opportunities.opportunity_name,
     opportunities.opportunity_type,
+    opportunities.opportunity_type_gtm,
     opportunities.stage_name,
     opportunities.product_code_list,
     opportunities.qualifying_source_category,
