@@ -23,6 +23,7 @@ with final as (
         country_code,
         currency,
         status,
+        last_rule_updated_by_email,
         -- Numerics
         version,
         -- Booleans

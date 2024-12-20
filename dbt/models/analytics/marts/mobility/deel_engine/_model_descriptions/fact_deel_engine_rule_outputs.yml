@@ -2,11 +2,11 @@ version: 2
 
 models:
   - name: fact_deel_engine_rule_outputs
+    config:
+      group: payroll
     description: |
-      Data Owner: Joao Ducatti, Payroll
-      Slack Channel ID: C05BGTUMZ9Q
+      
       Dev Owner: None
-
       Fact model with records of deel engine rule outputs
 
     columns:

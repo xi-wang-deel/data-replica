@@ -2,11 +2,11 @@ version: 2
 
 models:
   - name: stg_deel_engine__rules
+    config:
+      group: payroll
     description: |
-      Data Owner: Joao Ducatti, Payroll
-      Slack Channel ID: C05BGTUMZ9Q        
+      
       DEV Owner: Deel Engineer and EOR Contract Management Dev
-
       This model holds all the information on Deel Engine Rules
 
     columns:

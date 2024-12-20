@@ -2,14 +2,12 @@ version: 2
 
 models:
   - name: int_deel_engine_rules
-    description: |
-      Data Owner: Joao Ducatti, Payroll
+    config:
+      group: payroll
+    description:  |
 
-      Slack Channel ID: C05BGTUMZ9Q      
-
-      DEV Owner: Deel Engineer and EOR Contract Management Dev
-
-      This intermediate models joins rule staging models
+      Intermediate model for deel engine rules and their types.
+      Admin link for rules: https://admin.deel.network/deel-engine/rules
 
     columns:
       - name: rule_id
@@ -19,17 +17,17 @@ models:
           - unique
           - not_null
 
-      - name: rule_type_id
-        description: |
-          {{ doc("stg_deel_engine__rule_types__rule_type_id") }}
-
       - name: last_updated_by_id
         description: |
           {{ doc("stg_deel_engine__rules__last_updated_by_id") }}
 
-      - name: rule_name
+      - name: rule_type_id
         description: |
-          {{ doc("stg_deel_engine__rules__rule_name") }}
+          {{ doc("stg_deel_engine__rules__type_id") }}
+
+      - name: code
+        description: |
+          {{ doc("stg_deel_engine__rule_types__code") }}
 
       - name: country_code
         description: |
@@ -39,6 +37,34 @@ models:
         description: |
           {{ doc("stg_deel_engine__rules__currency") }}
 
+      - name: is_latest_version
+        description: |
+          {{ doc("stg_deel_engine__rules__is_latest_version") }}
+
+      - name: is_migrated_to_engine
+        description: |
+          {{ doc("stg_deel_engine__rules__is_migrated_to_engine") }}
+
+      - name: last_rule_updated_by_email
+        description: |
+          {{ doc("int_deel_engine_rules__last_rule_updated_by_email") }}
+
+      - name: notes
+        description: |
+          {{ doc("stg_deel_engine__rules__notes") }}
+
+      - name: region_codes
+        description: |
+          {{ doc("stg_deel_engine__rules__region_codes") }}
+
+      - name: rule_name
+        description: |
+          {{ doc("stg_deel_engine__rules__rule_name") }}
+
+      - name: rule_type
+        description: |
+          {{ doc("stg_deel_engine__rule_types__rule_type") }}
+
       - name: status
         description: |
           {{ doc("stg_deel_engine__rules__status") }}
@@ -47,18 +73,26 @@ models:
         description: |
           {{ doc("stg_deel_engine__rules__user_types") }}
 
-      - name: region_codes
+      - name: version
         description: |
-          {{ doc("stg_deel_engine__rules__region_codes") }}
+          {{ doc("stg_deel_engine__rules__version") }}
 
-      - name: notes
+      - name: activated_at
         description: |
-          {{ doc("stg_deel_engine__rules__notes") }}
+          {{ doc("stg_deel_engine__rules__activated_at") }}
 
-      - name: rule_type
+      - name: archived_at
         description: |
-          {{ doc("stg_deel_engine__rule_types__rule_type") }}
+          {{ doc("stg_deel_engine__rules__archived_at") }}
 
-      - name: code
+      - name: created_at
         description: |
-          {{ doc("stg_deel_engine__rule_types__code") }}
+          {{ doc("stg_deel_engine__rules__created_at") }}
+
+      - name: effective_at
+        description: |
+          {{ doc("stg_deel_engine__rules__effective_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_engine__rules__updated_at") }}

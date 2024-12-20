@@ -1,0 +1,57 @@
+version: 2
+
+models:
+  - name: int_deel_engine_rule_categories
+    config:
+      group: payroll
+    description:  |
+
+      Intermediate model getting the dimension for each rule's category. One rule can have one or more category with multiple dimensions
+
+    columns:
+      - name: rule_category_id
+        description: |
+          {{ doc("int_deel_engine_rule_categories__rule_category_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: rule_id
+        description: |
+          {{ doc("int_deel_engine_rule_categories__rule_id") }}
+
+      - name: bopt_action
+        description: |
+          {{ doc("int_deel_engine_rule_categories__bopt_action") }}
+
+      - name: category_name
+        description: |
+          {{ doc("int_deel_engine_rule_categories__category_name") }}
+
+      - name: is_document_required
+        description: |
+          {{ doc("int_deel_engine_rule_categories__is_document_required") }}
+
+      - name: bopt_created_at
+        description: |
+          {{ doc("int_deel_engine_rule_categories__bopt_created_at") }}
+
+      - name: bopt_updated_at
+        description: |
+          {{ doc("int_deel_engine_rule_categories__bopt_updated_at") }}
+
+      - name: category_created_at
+        description: |
+          {{ doc("int_deel_engine_rule_categories__category_created_at") }}
+
+      - name: category_updated_at
+        description: |
+          {{ doc("int_deel_engine_rule_categories__category_updated_at") }}
+
+      - name: is_doc_required_created_at
+        description: |
+          {{ doc("int_deel_engine_rule_categories__is_doc_required_created_at") }}
+
+      - name: is_doc_required_updated_at
+        description: |
+          {{ doc("int_deel_engine_rule_categories__is_doc_required_updated_at") }}

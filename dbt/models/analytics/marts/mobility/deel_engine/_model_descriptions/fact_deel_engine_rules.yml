@@ -2,13 +2,11 @@ version: 2
 
 models:
   - name: fact_deel_engine_rules
+    config:
+      group: payroll
     description: |
-      Data Owner: Joao Ducatti, Payroll
-
-      Slack Channel ID: C05BGTUMZ9Q      
 
       DEV Owner: Deel Engineer and EOR Contract Management Dev
-
       This fact model is for analytics consumption regarding deel engine rules
 
     columns:
@@ -94,3 +92,8 @@ models:
       - name: updated_at
         description: |
           {{ doc("fact_deel_engine_rules__updated_at") }}
+
+      - name: last_rule_updated_by_email
+        description: |
+          {{ doc("int_deel_engine_rules__last_rule_updated_by_email") }}          
+          
