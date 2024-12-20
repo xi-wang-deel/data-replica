@@ -1,0 +1,595 @@
+version: 2
+
+models:
+  - name: fact_deel_it_organizations
+    config:
+      group: deel_it
+    description:  |
+
+      Organizations on the Deel IT platform, both past and present. Provides organization level metrics based on present date.
+
+    columns:
+
+      - name: hofy_organization_id
+        description: |
+          {{ doc("fact_deel_it_organizations__hofy_organization_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: cognism_id
+        description: |
+          {{ doc("fact_deel_it_organizations__cognism_id") }}
+
+      - name: deel_organization_uuid
+        description: |
+          {{ doc("fact_deel_it_organizations__deel_organization_uuid") }}
+
+      - name: default_subsidiary_id
+        description: |
+          {{ doc("fact_deel_it_organizations__default_subsidiary_id") }}
+
+      - name: hofy_organization_int_id
+        description: |
+          {{ doc("fact_deel_it_organizations__hofy_organization_int_id") }}
+
+      - name: hofy_salesforce_account_id
+        description: |
+          {{ doc("fact_deel_it_organizations__hofy_salesforce_account_id") }}
+
+      - name: partner_organization_id
+        description: |
+          {{ doc("fact_deel_it_organizations__partner_organization_id") }}
+
+      - name: referral_partner_account_id
+        description: |
+          {{ doc("fact_deel_it_organizations__referral_partner_account_id") }}
+
+      - name: account_executive_owner
+        description: |
+          {{ doc("fact_deel_it_organizations__account_executive_owner") }}
+
+      - name: account_website_domain
+        description: |
+          {{ doc("fact_deel_it_organizations__account_website_domain") }}
+
+      - name: auto_approval_enabled
+        description: |
+          {{ doc("fact_deel_it_organizations__auto_approval_enabled") }}
+
+      - name: byod_activation_fee_amount
+        description: |
+          {{ doc("fact_deel_it_organizations__byod_activation_fee_amount") }}
+
+      - name: byod_activation_fee_currency
+        description: |
+          {{ doc("fact_deel_it_organizations__byod_activation_fee_currency") }}
+
+      - name: byod_storage_fee_amount
+        description: |
+          {{ doc("fact_deel_it_organizations__byod_storage_fee_amount") }}
+
+      - name: byod_storage_fee_currency
+        description: |
+          {{ doc("fact_deel_it_organizations__byod_storage_fee_currency") }}
+
+      - name: company_headcount_salesforce
+        description: |
+          {{ doc("fact_deel_it_organizations__company_headcount_salesforce") }}
+
+      - name: company_size_segment
+        description: |
+          {{ doc("fact_deel_it_organizations__company_size_segment") }}
+
+      - name: company_size_segment_simple
+        description: |
+          {{ doc("fact_deel_it_organizations__company_size_segment_simple") }}
+
+      - name: contract_signed_quarter
+        description: |
+          {{ doc("fact_deel_it_organizations__contract_signed_quarter") }}
+
+      - name: count_all_contracts
+        description: |
+          {{ doc("fact_deel_it_organizations__count_all_contracts") }}
+
+      - name: count_all_users
+        description: |
+          {{ doc("fact_deel_it_organizations__count_all_users") }}
+
+      - name: count_contract_countries
+        description: |
+          {{ doc("fact_deel_it_organizations__count_contract_countries") }}
+
+      - name: count_contract_regions
+        description: |
+          {{ doc("fact_deel_it_organizations__count_contract_regions") }}
+
+      - name: count_devices_over_platform_tier_limit
+        description: |
+          {{ doc("fact_deel_it_organizations__count_devices_over_platform_tier_limit") }}
+
+      - name: count_dse_completed_users
+        description: |
+          {{ doc("fact_deel_it_organizations__count_dse_completed_users") }}
+
+      - name: count_equipped_users
+        description: |
+          {{ doc("fact_deel_it_organizations__count_equipped_users") }}
+
+      - name: count_laptop_equipped_users
+        description: |
+          {{ doc("fact_deel_it_organizations__count_laptop_equipped_users") }}
+
+      - name: count_managers
+        description: |
+          {{ doc("fact_deel_it_organizations__count_managers") }}
+
+      - name: count_managers_logged_in
+        description: |
+          {{ doc("fact_deel_it_organizations__count_managers_logged_in") }}
+
+      - name: count_managers_logged_in_more_then_once
+        description: |
+          {{ doc("fact_deel_it_organizations__count_managers_logged_in_more_then_once") }}
+
+      - name: count_users_first_three_months
+        description: |
+          {{ doc("fact_deel_it_organizations__count_users_first_three_months") }}
+
+      - name: country_penetration
+        description: |
+          {{ doc("fact_deel_it_organizations__country_penetration") }}
+
+      - name: created_quarter
+        description: |
+          {{ doc("fact_deel_it_organizations__created_quarter") }}
+
+      - name: credit_limit_amount
+        description: |
+          {{ doc("fact_deel_it_organizations__credit_limit_amount") }}
+
+      - name: credit_limit_currency
+        description: |
+          {{ doc("fact_deel_it_organizations__credit_limit_currency") }}
+
+      - name: currency
+        description: |
+          {{ doc("fact_deel_it_organizations__currency") }}
+
+      - name: customer_acquisition_channel_l1
+        description: |
+          {{ doc("fact_deel_it_organizations__customer_acquisition_channel_l1") }}
+
+      - name: customer_since
+        description: |
+          {{ doc("fact_deel_it_organizations__customer_since") }}
+
+      - name: customer_starting_terms_type
+        description: |
+          {{ doc("fact_deel_it_organizations__customer_starting_terms_type") }}
+
+      - name: customer_success_owner
+        description: |
+          {{ doc("fact_deel_it_organizations__customer_success_owner") }}
+
+      - name: days_pursuit_to_first_order
+        description: |
+          {{ doc("fact_deel_it_organizations__days_pursuit_to_first_order") }}
+
+      - name: days_pursuit_to_signed
+        description: |
+          {{ doc("fact_deel_it_organizations__days_pursuit_to_signed") }}
+
+      - name: days_signed_to_first_order
+        description: |
+          {{ doc("fact_deel_it_organizations__days_signed_to_first_order") }}
+
+      - name: days_since_onboarded
+        description: |
+          {{ doc("fact_deel_it_organizations__days_since_onboarded") }}
+
+      - name: deel_customer_type
+        description: |
+          {{ doc("fact_deel_it_organizations__deel_customer_type") }}
+
+      - name: default_contract_end_option_accessories
+        description: |
+          {{ doc("fact_deel_it_organizations__default_contract_end_option_accessories") }}
+
+      - name: default_contract_end_option_devices
+        description: |
+          {{ doc("fact_deel_it_organizations__default_contract_end_option_devices") }}
+
+      - name: default_contract_extend_option_accessories
+        description: |
+          {{ doc("fact_deel_it_organizations__default_contract_extend_option_accessories") }}
+
+      - name: default_contract_extend_option_devices
+        description: |
+          {{ doc("fact_deel_it_organizations__default_contract_extend_option_devices") }}
+
+      - name: default_payment_type
+        description: |
+          {{ doc("fact_deel_it_organizations__default_payment_type") }}
+
+      - name: default_subsidiary_country
+        description: |
+          {{ doc("fact_deel_it_organizations__default_subsidiary_country") }}
+
+      - name: default_subsidiary_country_code
+        description: |
+          {{ doc("fact_deel_it_organizations__default_subsidiary_country_code") }}
+
+      - name: default_subsidiary_name
+        description: |
+          {{ doc("fact_deel_it_organizations__default_subsidiary_name") }}
+
+      - name: default_subsidiary_registered_company_number
+        description: |
+          {{ doc("fact_deel_it_organizations__default_subsidiary_registered_company_number") }}
+
+      - name: device_acquisition_type
+        description: |
+          {{ doc("fact_deel_it_organizations__device_acquisition_type") }}
+
+      - name: device_has_extended_service
+        description: |
+          {{ doc("fact_deel_it_organizations__device_has_extended_service") }}
+
+      - name: device_has_extended_warranty
+        description: |
+          {{ doc("fact_deel_it_organizations__device_has_extended_warranty") }}
+
+      - name: device_rental_payment_schema
+        description: |
+          {{ doc("fact_deel_it_organizations__device_rental_payment_schema") }}
+
+      - name: device_rental_term
+        description: |
+          {{ doc("fact_deel_it_organizations__device_rental_term") }}
+
+      - name: device_service_bundle_name
+        description: |
+          {{ doc("fact_deel_it_organizations__device_service_bundle_name") }}
+
+      - name: device_service_has_loaner
+        description: |
+          {{ doc("fact_deel_it_organizations__device_service_has_loaner") }}
+
+      - name: device_service_length
+        description: |
+          {{ doc("fact_deel_it_organizations__device_service_length") }}
+
+      - name: device_service_payment_schema
+        description: |
+          {{ doc("fact_deel_it_organizations__device_service_payment_schema") }}
+
+      - name: device_tracked_limit
+        description: |
+          {{ doc("fact_deel_it_organizations__device_tracked_limit") }}
+
+      - name: device_warranty_payment_schema
+        description: |
+          {{ doc("fact_deel_it_organizations__device_warranty_payment_schema") }}
+
+      - name: devices_requiring_config
+        description: |
+          {{ doc("fact_deel_it_organizations__devices_requiring_config") }}
+
+      - name: devices_with_hofy_agent_installed
+        description: |
+          {{ doc("fact_deel_it_organizations__devices_with_hofy_agent_installed") }}
+
+      - name: domain
+        description: |
+          {{ doc("fact_deel_it_organizations__domain") }}
+
+      - name: employees_on_hofy
+        description: |
+          {{ doc("fact_deel_it_organizations__employees_on_hofy") }}
+
+      - name: final_deal_target_amount_gbp
+        description: |
+          {{ doc("fact_deel_it_organizations__final_deal_target_amount_gbp") }}
+
+      - name: first_90_days_pct_of_target
+        description: |
+          {{ doc("fact_deel_it_organizations__first_90_days_pct_of_target") }}
+
+      - name: first_order_quarter
+        description: |
+          {{ doc("fact_deel_it_organizations__first_order_quarter") }}
+
+      - name: first_terms_and_conditions_name
+        description: |
+          {{ doc("fact_deel_it_organizations__first_terms_and_conditions_name") }}
+
+      - name: has_device_config_requirements
+        description: |
+          {{ doc("fact_deel_it_organizations__has_device_config_requirements") }}
+
+      - name: has_enabled_hris
+        description: |
+          {{ doc("fact_deel_it_organizations__has_enabled_hris") }}
+
+      - name: has_non_manager_orders
+        description: |
+          {{ doc("fact_deel_it_organizations__has_non_manager_orders") }}
+
+      - name: has_salesforce_account
+        description: |
+          {{ doc("fact_deel_it_organizations__has_salesforce_account") }}
+
+      - name: has_uploaded_own_assets
+        description: |
+          {{ doc("fact_deel_it_organizations__has_uploaded_own_assets") }}
+
+      - name: has_used_asset_clearance
+        description: |
+          {{ doc("fact_deel_it_organizations__has_used_asset_clearance") }}
+
+      - name: has_used_data_erasure
+        description: |
+          {{ doc("fact_deel_it_organizations__has_used_data_erasure") }}
+
+      - name: has_used_rentals
+        description: |
+          {{ doc("fact_deel_it_organizations__has_used_rentals") }}
+
+      - name: has_used_store_and_reuse
+        description: |
+          {{ doc("fact_deel_it_organizations__has_used_store_and_reuse") }}
+
+      - name: hofy_account_owner
+        description: |
+          {{ doc("fact_deel_it_organizations__hofy_account_owner") }}
+
+      - name: hofy_opportunity_owner
+        description: |
+          {{ doc("fact_deel_it_organizations__hofy_opportunity_owner") }}
+
+      - name: hofy_sales_territory
+        description: |
+          {{ doc("fact_deel_it_organizations__hofy_sales_territory") }}
+
+      - name: host_agent_enabled
+        description: |
+          {{ doc("fact_deel_it_organizations__host_agent_enabled") }}
+
+      - name: hris_platform
+        description: |
+          {{ doc("fact_deel_it_organizations__hris_platform") }}
+
+      - name: id_deprecated
+        description: |
+          {{ doc("fact_deel_it_organizations__id_deprecated") }}
+
+      - name: id_to_md5_to_hex
+        description: |
+          {{ doc("fact_deel_it_organizations__id_to_md5_to_hex") }}
+
+      - name: industry_l1
+        description: |
+          {{ doc("fact_deel_it_organizations__industry_l1") }}
+
+      - name: industry_l1_source
+        description: |
+          {{ doc("fact_deel_it_organizations__industry_l1_source") }}
+
+      - name: is_currently_inactive
+        description: |
+          {{ doc("fact_deel_it_organizations__is_currently_inactive") }}
+
+      - name: is_deel
+        description: |
+          {{ doc("fact_deel_it_organizations__is_deel") }}
+
+      - name: is_revenue_generating
+        description: |
+          {{ doc("fact_deel_it_organizations__is_revenue_generating") }}
+
+      - name: is_self_service
+        description: |
+          {{ doc("fact_deel_it_organizations__is_self_service") }}
+
+      - name: is_self_sign_up
+        description: |
+          {{ doc("fact_deel_it_organizations__is_self_sign_up") }}
+
+      - name: laptop_config_fee_amount
+        description: |
+          {{ doc("fact_deel_it_organizations__laptop_config_fee_amount") }}
+
+      - name: laptop_config_fee_currency
+        description: |
+          {{ doc("fact_deel_it_organizations__laptop_config_fee_currency") }}
+
+      - name: latest_terms_and_conditions_name
+        description: |
+          {{ doc("fact_deel_it_organizations__latest_terms_and_conditions_name") }}
+
+      - name: manager_only_organization
+        description: |
+          {{ doc("fact_deel_it_organizations__manager_only_organization") }}
+
+      - name: mdm_count
+        description: |
+          {{ doc("fact_deel_it_organizations__mdm_count") }}
+
+      - name: mdm_enabled
+        description: |
+          {{ doc("fact_deel_it_organizations__mdm_enabled") }}
+
+      - name: mdm_fee_amount
+        description: |
+          {{ doc("fact_deel_it_organizations__mdm_fee_amount") }}
+
+      - name: mdm_fee_currency
+        description: |
+          {{ doc("fact_deel_it_organizations__mdm_fee_currency") }}
+
+      - name: number_of_assets
+        description: |
+          {{ doc("fact_deel_it_organizations__number_of_assets") }}
+
+      - name: number_of_assets_uploaded
+        description: |
+          {{ doc("fact_deel_it_organizations__number_of_assets_uploaded") }}
+
+      - name: number_of_devices
+        description: |
+          {{ doc("fact_deel_it_organizations__number_of_devices") }}
+
+      - name: number_of_devices_added_last_6m
+        description: |
+          {{ doc("fact_deel_it_organizations__number_of_devices_added_last_6m") }}
+
+      - name: number_of_devices_uploaded
+        description: |
+          {{ doc("fact_deel_it_organizations__number_of_devices_uploaded") }}
+
+      - name: onboarding_specialist_owner
+        description: |
+          {{ doc("fact_deel_it_organizations__onboarding_specialist_owner") }}
+
+      - name: org__laptop_config__tcv_first_90days_gbp
+        description: |
+          {{ doc("fact_deel_it_organizations__org__laptop_config__tcv_first_90days_gbp") }}
+
+      - name: org__mdm__tcv_first_90days_gbp
+        description: |
+          {{ doc("fact_deel_it_organizations__org__mdm__tcv_first_90days_gbp") }}
+
+      - name: org__store_and_reuse__tcv_first_90days_gbp
+        description: |
+          {{ doc("fact_deel_it_organizations__org__store_and_reuse__tcv_first_90days_gbp") }}
+
+      - name: org_has_duplicate_salesforce_accounts
+        description: |
+          {{ doc("fact_deel_it_organizations__org_has_duplicate_salesforce_accounts") }}
+
+      - name: org_tcv_all_time_gbp
+        description: |
+          {{ doc("fact_deel_it_organizations__org_tcv_all_time_gbp") }}
+
+      - name: org_tcv_all_time_usd
+        description: |
+          {{ doc("fact_deel_it_organizations__org_tcv_all_time_usd") }}
+
+      - name: org_tcv_first_30days_gbp
+        description: |
+          {{ doc("fact_deel_it_organizations__org_tcv_first_30days_gbp") }}
+
+      - name: org_tcv_first_56days_gbp
+        description: |
+          {{ doc("fact_deel_it_organizations__org_tcv_first_56days_gbp") }}
+
+      - name: org_tcv_first_56days_usd
+        description: |
+          {{ doc("fact_deel_it_organizations__org_tcv_first_56days_usd") }}
+
+      - name: org_tcv_first_7days_gbp
+        description: |
+          {{ doc("fact_deel_it_organizations__org_tcv_first_7days_gbp") }}
+
+      - name: org_tcv_first_90days_gbp
+        description: |
+          {{ doc("fact_deel_it_organizations__org_tcv_first_90days_gbp") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("fact_deel_it_organizations__organization_name") }}
+
+      - name: organization_type
+        description: |
+          {{ doc("fact_deel_it_organizations__organization_type") }}
+
+      - name: partner_organization_name
+        description: |
+          {{ doc("fact_deel_it_organizations__partner_organization_name") }}
+
+      - name: pct_employees_on_hofy
+        description: |
+          {{ doc("fact_deel_it_organizations__pct_employees_on_hofy") }}
+
+      - name: platform_tier
+        description: |
+          {{ doc("fact_deel_it_organizations__platform_tier") }}
+
+      - name: pursuit_started_quarter
+        description: |
+          {{ doc("fact_deel_it_organizations__pursuit_started_quarter") }}
+
+      - name: referral_partner_organization_name
+        description: |
+          {{ doc("fact_deel_it_organizations__referral_partner_organization_name") }}
+
+      - name: rental_cancellation_discount
+        description: |
+          {{ doc("fact_deel_it_organizations__rental_cancellation_discount") }}
+
+      - name: saas_fee_amount
+        description: |
+          {{ doc("fact_deel_it_organizations__saas_fee_amount") }}
+
+      - name: saas_fee_currency
+        description: |
+          {{ doc("fact_deel_it_organizations__saas_fee_currency") }}
+
+      - name: salesforce_account_classification
+        description: |
+          {{ doc("fact_deel_it_organizations__salesforce_account_classification") }}
+
+      - name: service_desk_enabled
+        description: |
+          {{ doc("fact_deel_it_organizations__service_desk_enabled") }}
+
+      - name: status
+        description: |
+          {{ doc("fact_deel_it_organizations__status") }}
+
+      - name: tcv_gbp_per_user_equipped
+        description: |
+          {{ doc("fact_deel_it_organizations__tcv_gbp_per_user_equipped") }}
+
+      - name: user_email_domain
+        description: |
+          {{ doc("fact_deel_it_organizations__user_email_domain") }}
+
+      - name: welcome_packs_enabled
+        description: |
+          {{ doc("fact_deel_it_organizations__welcome_packs_enabled") }}
+
+      - name: cohort_start_date
+        description: |
+          {{ doc("fact_deel_it_organizations__cohort_start_date") }}
+
+      - name: contract_signed_date
+        description: |
+          {{ doc("fact_deel_it_organizations__contract_signed_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("fact_deel_it_organizations__created_at") }}
+
+      - name: created_date
+        description: |
+          {{ doc("fact_deel_it_organizations__created_date") }}
+
+      - name: first_order_date
+        description: |
+          {{ doc("fact_deel_it_organizations__first_order_date") }}
+
+      - name: handover_date
+        description: |
+          {{ doc("fact_deel_it_organizations__handover_date") }}
+
+      - name: opportunity_close_date
+        description: |
+          {{ doc("fact_deel_it_organizations__opportunity_close_date") }}
+
+      - name: pursuit_started_date
+        description: |
+          {{ doc("fact_deel_it_organizations__pursuit_started_date") }}
+
