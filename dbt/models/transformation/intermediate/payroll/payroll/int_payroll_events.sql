@@ -43,8 +43,8 @@ country_assignments as (
         left join {{ ref('stg_deel_public__admin_profile') }} as ap -- to get user IDs
             on ca.admin_profile_id = ap.admin_profile_id
     where
-        is_most_recent_non_deleted = true
-    qualify row_number() over (partition by country_assignment_id order by calendar_activity_date desc) = 1
+        ca.is_most_recent_non_deleted = true
+    qualify row_number() over (partition by ca.country_assignment_id order by ca.calendar_activity_date desc) = 1
 ),
 
 /* getting the full list of PRMs */
@@ -112,7 +112,7 @@ final as (
         gl.gl_report_id_list,
         le.name as payroll_legal_entity_name,
         le.country_code as payroll_legal_entity_country_code,
-        pe.payroll_payment_method,
+        iff(ps.experience_type = 'EOR', 'DEEL', coalesce(pe.payroll_payment_method, le.payment_method)) as payroll_payment_method,
         pe.payroll_cycle_reference,
         pe.state as cycle_state,
         pe.action_state as cycle_action_state,

@@ -83,3 +83,7 @@ Last document rejection in the payroll cycle
 {% docs int_payroll_event_steps_mapped__first_payroll_rejected_at %}
 First document rejection in the payroll cycle
 {% enddocs %}
+
+{% docs int_payroll_event_steps_mapped__calendar_cycle_start_date %}
+Payroll cycle start date added to the payroll calendar 
+{% enddocs %}

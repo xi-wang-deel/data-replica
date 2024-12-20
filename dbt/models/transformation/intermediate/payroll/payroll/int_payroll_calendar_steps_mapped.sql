@@ -144,6 +144,7 @@ final as (
         payroll_calendar.payment_receipt_date as expected_payment_receipt_date,
         payroll_calendar.payslips_published_date as expected_payslips_published_date,
         payroll_calendar.pay_date as expected_pay_date,
+        payroll_calendar.cycle_start_date as calendar_cycle_start_date,
 
         -- Timestamps
         payroll_events.payroll_event_created_at,
