@@ -175,3 +175,7 @@ models:
       - name: mrr_churned_mom
         description: |
           {{ doc("int_organization_retention_monthly__mrr_churned_mom") }}
+
+      - name: products_w_saas_revenue
+        description: |
+          {{ doc("fact_organization_monthly__products_w_saas_revenue") }}

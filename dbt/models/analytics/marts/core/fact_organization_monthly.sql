@@ -104,6 +104,20 @@ organization_retention_monthly as (
     {% endif %}
 ),
 
+organization_revenue_monthly as (
+    select
+        {{ dbt_utils.generate_surrogate_key(['reporting_month', 'organization_id']) }} as unique_key,
+        reporting_month,
+        organization_id,
+        count(case when saas_revenue_usd > 0
+            then nullif(primary_product_code, 'no_primary_product_attributed') end) as products_w_saas_revenue
+    from {{ ref('int_organization_revenue_monthly') }}
+    {% if is_incremental() %}
+    where reporting_month >= '{{ max_date }}' -- noqa
+    {% endif %}
+    group by all
+),
+
 final as ( -- join all aggregations together and use date spine to represent all days for organization
     select
         acods.unique_key,
@@ -180,7 +194,10 @@ final as ( -- join all aggregations together and use date spine to represent all
 
         -- golden deel metrics
         ogdm.golden_deel_points,
-        ogdm.is_organization_golden
+        ogdm.is_organization_golden,
+
+        -- products active
+        orevm.products_w_saas_revenue
 
     from active_org_date_spine as acods
         left join organization_closed_won_monthly as ocwm
@@ -191,6 +208,8 @@ final as ( -- join all aggregations together and use date spine to represent all
             on acods.unique_key = orgcm.unique_key
         left join organization_golden_deel_monthly as ogdm
             on acods.unique_key = ogdm.unique_key
+        left join organization_revenue_monthly as orevm
+            on acods.unique_key = orevm.unique_key
 )
 
 select *
