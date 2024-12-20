@@ -53,3 +53,14 @@ models:
         description: |
           {{ doc('stg_deel_public__hris_triggers__condition_mapping') }}
 
+      - name: trigger_description
+        description: |
+          {{ doc('deel_public_hris_triggers__trigger_description') }}
+
+      - name: trigger_field
+        description: |
+          {{ doc('deel_public_hris_triggers__trigger_field') }}
+
+      - name: trigger_type
+        description: |
+          {{ doc('deel_public_hris_triggers__trigger_type') }}

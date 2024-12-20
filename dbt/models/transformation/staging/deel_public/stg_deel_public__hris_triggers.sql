@@ -21,6 +21,9 @@ with final as (
         assigned_event,
         offset_direction,
         trigger_condition['displayName']::varchar as display_name,
+        trigger_condition['TRIGGER_DESCRIPTION']::varchar as trigger_description,
+        trigger_condition['field']::varchar as trigger_field,
+        trigger_condition['type']::varchar as trigger_type,
         case
             when trigger_condition['selectedConditionScheme'] = 'DATA_CHANGE' then 'Data Changes Dropdown'
             when trigger_condition['selectedConditionScheme'] = 'DATE_OFFSET' then 'On <fieldname>'

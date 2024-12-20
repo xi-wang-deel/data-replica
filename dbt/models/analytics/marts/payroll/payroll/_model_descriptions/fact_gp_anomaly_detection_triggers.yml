@@ -1,0 +1,65 @@
+version: 2
+
+models:
+  - name: fact_gp_anomaly_detection_triggers
+    config:
+      group: payroll
+    description:  |
+
+      This table stores anomaly detection and reporting triggers for GP clients, along with related details about each trigger.
+
+    columns:
+      - name: hris_triggers_id
+        description: |
+          {{ doc("fact_gp_anomaly_detection_triggers__hris_triggers_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: hris_trigger_type_id
+        description: |
+          {{ doc("fact_gp_anomaly_detection_triggers__hris_trigger_type_id") }}
+
+      - name: hris_workflow_id
+        description: |
+          {{ doc("fact_gp_anomaly_detection_triggers__hris_workflow_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("fact_gp_anomaly_detection_triggers__organization_id") }}
+
+      - name: is_fully_defined
+        description: |
+          {{ doc("fact_gp_anomaly_detection_triggers__is_fully_defined") }}
+
+      - name: offset_direction
+        description: |
+          {{ doc("fact_gp_anomaly_detection_triggers__offset_direction") }}
+
+      - name: offset_units
+        description: |
+          {{ doc("fact_gp_anomaly_detection_triggers__offset_units") }}
+
+      - name: repeat_interval
+        description: |
+          {{ doc("fact_gp_anomaly_detection_triggers__repeat_interval") }}
+
+      - name: trigger_description
+        description: |
+          {{ doc("fact_gp_anomaly_detection_triggers__trigger_description") }}
+
+      - name: trigger_field
+        description: |
+          {{ doc("fact_gp_anomaly_detection_triggers__trigger_field") }}
+
+      - name: trigger_type
+        description: |
+          {{ doc("fact_gp_anomaly_detection_triggers__trigger_type") }}
+
+      - name: last_triggered_at
+        description: |
+          {{ doc("fact_gp_anomaly_detection_triggers__last_triggered_at") }}
+
+      - name: next_trigger_at
+        description: |
+          {{ doc("fact_gp_anomaly_detection_triggers__next_trigger_at") }}

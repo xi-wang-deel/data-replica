@@ -65,3 +65,15 @@ The `condition_scheme` column contains the underlying workflow trigger data, ext
 
 This column can be used in conjunction with the `display_name` field to provide insights into the specific conditions that trigger workflows
 {% enddocs %}
+
+{% docs deel_public_hris_triggers__trigger_description %}
+Description of the trigger.
+{% enddocs %}
+
+{% docs deel_public_hris_triggers__trigger_field %}
+Field that got triggered. E.g, 'dateOfBirth'.
+{% enddocs %}
+
+{% docs deel_public_hris_triggers__trigger_type %}
+Type of the trigger. E.g, 'date'.
+{% enddocs %}
