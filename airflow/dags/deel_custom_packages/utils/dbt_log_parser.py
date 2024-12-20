@@ -70,6 +70,17 @@ class RunResultsProcessor:
     def __init__(self, file_path, notification_status=["fail", "warn", "error"]):
         self.file_path = file_path
         self.notification_status = notification_status
+        self.result_columns = [
+            'node',
+            'status',
+            'timing',
+            'result',
+            'message',
+            'process_type',
+            'schema_name',
+            'object_name',
+            'clean_node_name'
+        ]
 
     def parse_data(self):
         with open(self.file_path) as f:
@@ -92,7 +103,7 @@ class RunResultsProcessor:
             rows.append(row_dict)
 
         # Create dataframe from rows list
-        df = pd.DataFrame(rows)
+        df = pd.DataFrame(data=rows, columns=self.result_columns)
 
         return df
 
@@ -100,21 +111,22 @@ class RunResultsProcessor:
         # Call parse_data to get the parsed data as a DataFrame
         df = self.parse_data()
 
-        # Count the rows where status is 'skipped'
-        skipped_count = df[df['status'] == 'skipped'].shape[0]
+        if len(df) > 0:
+            # Count the rows where status is 'skipped'
+            skipped_count = df[df['status'] == 'skipped'].shape[0]
 
-        # Split node and create 3 new fields based on split node (unique_id)
-        df2 = df["node"].str.split(".", expand=True)
-        df["process_type"] = df2[0]
-        df["schema_name"] = df2[1]
-        df["object_name"] = df2[2]
-        df["clean_node_name"] = df.apply(
-            lambda row: ".".join(
-                [row["process_type"], row["schema_name"], row["object_name"]]
-            ),
-            axis=1,
-        )
-        df["models_skipped"] = skipped_count
+            # Split node and create 3 new fields based on split node (unique_id)
+            df2 = df["node"].str.split(".", expand=True)
+            df["process_type"] = df2[0]
+            df["schema_name"] = df2[1]
+            df["object_name"] = df2[2]
+            df["clean_node_name"] = df.apply(
+                lambda row: ".".join(
+                    [row["process_type"], row["schema_name"], row["object_name"]]
+                ),
+                axis=1,
+            )
+            df["models_skipped"] = skipped_count
 
         # Filter to just failures / warn statuses in run log
         df_flagged = df[df.status.isin(self.notification_status)]
@@ -163,6 +175,7 @@ class DBTLogParser:
 
     def dbt_log_parser(self):
         logging.info("Parsing Manifest and run_results!")
+
         with open(self.manifest_file_path) as fh:
             data = json.load(fh)
 

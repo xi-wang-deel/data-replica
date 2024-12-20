@@ -299,6 +299,7 @@ class SlackMessages:
                 log.info("There are no dbt failures or warnings, skipping the dbt notification process.")
                 return
         except Exception as err:
+            log.error(f"Failure while parsing the dbt log. Details: {err}")
             self.send_message(
                 message=msg.format(reason="Failure while parsing the dbt log.", err=err),
                 context=context,
