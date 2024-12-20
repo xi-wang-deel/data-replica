@@ -39,6 +39,7 @@ final as (
         ps.platform_form_submissions,
         ps.platform_calculate_conversions,
         ps.platform_video_views,
+        ps.platform_video_views_75,
         ps.attendees,
         ps.events,
         ps.downloads,

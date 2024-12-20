@@ -97,6 +97,7 @@ final as (
         pas.platform_form_submissions,
         pas.platform_calculate_conversions,
         pas.platform_video_views,
+        pas.platform_video_views_75,
         pas.attendees,
         pas.events,
         pas.downloads,
