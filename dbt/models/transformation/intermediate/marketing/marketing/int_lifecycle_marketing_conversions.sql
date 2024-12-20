@@ -6,56 +6,37 @@
     tags = ['salesforce']
 ) }}
 
+-- Get existing biz opps
 with attribution as (
-    select * from {{ ref('int_existing_business_attribution') }}
-),
-
--- get only Braze for the moment!
-lifecycle_marketing_programs as (
-    select
-        utm_medium,
-        utm_source,
-        campaign_join_key,
-        marketing_program,
-        marketing_team
-    from {{ ref('int_marketing_campaigns') }}
-    where
-        marketing_program = 'customer_braze_communications'
-),
-
-lifecycle_marketing_attribution as (
-    select
-        a.*,
-        amp.marketing_program,
-        amp.marketing_team
-    from attribution as a
-        inner join lifecycle_marketing_programs
-            as amp on a.utm_medium = amp.utm_medium
-        and a.utm_source = amp.utm_source
-        and a.utm_campaign = amp.campaign_join_key
+    select * from {{ ref('int_tmp_attribution') }}
+    where sales_qualified_date is not null
+      and opportunity_type_gtm != 'new_logo'
 ),
 
 metrics as (
     select
-        sales_qualified_date,
+        sales_qualified_date::date as reporting_date,
+        funnel_stage,
         marketing_program,
         marketing_team,
-        utm_campaign,
-        sum(sales_qualified * opportunity_multiplier * product_opportunity_multiplier) as num_sales_qualified,
-        sum(closed_won * opportunity_multiplier * product_opportunity_multiplier) as num_closed_won
-    from lifecycle_marketing_attribution
-    where sales_qualified_date is not null
+        coalesce(utm_source, 'no_traffic_source_attributed') as traffic_source,
+        coalesce(utm_campaign, 'no_campaign_attributed') as campaign_join_key,
+        sum(sales_qualified * opportunity_multiplier * product_opportunity_multiplier) as opportunities_sales_qualified,
+        sum(closed_won * opportunity_multiplier * product_opportunity_multiplier) as opportunities_closed_won
+    from attribution
     group by all
 ),
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['sales_qualified_date',
-                                    'utm_campaign',
+        {{ dbt_utils.generate_surrogate_key(['reporting_date',
+                                    'funnel_stage',
                                     'marketing_program',
-                                    'marketing_team'
+                                    'marketing_team',
+                                    'traffic_source',
+                                    'campaign_join_key'
                                     ]
-                                    ) }} as date_campaign_id,
+                                    ) }} as unique_key,
         *
     from metrics
 )

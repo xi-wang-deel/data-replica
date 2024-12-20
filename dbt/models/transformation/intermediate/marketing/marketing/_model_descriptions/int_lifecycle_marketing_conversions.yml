@@ -8,7 +8,7 @@ models:
       This model stores conversions from lifecycle marketing efforts.
       It is designed to be joined with the lifecycle marketing performance data later to calculate ROI.
     columns:
-      - name: date_campaign_id
+      - name: unique_key
         data_tests:
           - unique
           - not_null

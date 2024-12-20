@@ -3,7 +3,8 @@
 {{ config(
     schema = 'marketing',
     materialized = 'table',
-    tags = ['salesforce']
+    tags = ['salesforce'],
+    enabled = false
 ) }}
 
 -- Import Salesforce models

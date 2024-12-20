@@ -15,15 +15,16 @@ with braze_stats as (
 
 conversions as (
     select * from {{ ref('int_lifecycle_marketing_conversions') }}
+    where marketing_program = 'customer_braze_communications'
 ),
 
 final as (
     select
-        coalesce(bs.braze_performance_unique_key, c.date_campaign_id) as braze_performance_unique_key,
-        coalesce(bs.traffic_date, c.sales_qualified_date) as traffic_date,
-        min(bs.minimum_campaign_traffic_date) over (partition by coalesce(bs.campaign_id, c.utm_campaign)) as minimum_campaign_traffic_date,
-        coalesce(bs.campaign_id, c.utm_campaign) as campaign_id,
-        min(bs.is_canvas) over (partition by coalesce(bs.campaign_id, c.utm_campaign)) as is_canvas,
+        coalesce(bs.braze_performance_unique_key, c.unique_key) as braze_performance_unique_key,
+        coalesce(bs.traffic_date, c.reporting_date) as traffic_date,
+        min(bs.minimum_campaign_traffic_date) over (partition by coalesce(bs.campaign_id, c.campaign_join_key)) as minimum_campaign_traffic_date,
+        coalesce(bs.campaign_id, c.campaign_join_key) as campaign_id,
+        min(bs.is_canvas) over (partition by coalesce(bs.campaign_id, c.campaign_join_key)) as is_canvas,
         -- if data is coming only from conversions canvas_step_id will be 'no_canvas_step_id' even if is_canvas = TRUE !
         coalesce(bs.canvas_step_id, 'no_canvas_step_id') as canvas_step_id,
         coalesce(bs.email_sends, 0) as email_sends,
@@ -40,12 +41,12 @@ final as (
         coalesce(bs.unique_banner_clicks_in_campaign_all_time, 0) as unique_banner_clicks_in_campaign_all_time,
         coalesce(bs.banner_dismissals, 0) as banner_dismissals,
         -- aligning Braze vs conversion metrics grain
-        coalesce(c.num_sales_qualified / coalesce(bs.num_canvas_per_campaign_in_date, 1), 0) as num_sales_qualified
+        coalesce(c.opportunities_sales_qualified / coalesce(bs.num_canvas_per_campaign_in_date, 1), 0) as num_sales_qualified
     from braze_stats as bs
         full outer join conversions as c
             on
-                bs.campaign_id = c.utm_campaign
-                and bs.traffic_date = c.sales_qualified_date
+                bs.campaign_id = c.campaign_join_key
+                and bs.traffic_date = c.reporting_date
 )
 
 select * from final
