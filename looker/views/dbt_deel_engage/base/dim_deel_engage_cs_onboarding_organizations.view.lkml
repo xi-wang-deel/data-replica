@@ -1,7 +1,7 @@
 view: dim_deel_engage_cs_onboarding_organizations {
   sql_table_name:
-   -- if dev -- dev_analytics.deel_hr.dim_deel_engage_cs_onboarding_organizations
-   -- if prod -- analytics.deel_hr.dim_deel_engage_cs_onboarding_organizations
+   -- if dev -- dev_analytics.engage.dim_deel_engage_cs_onboarding_organizations
+   -- if prod -- analytics.engage.dim_deel_engage_cs_onboarding_organizations
    ;;
 
 ##################

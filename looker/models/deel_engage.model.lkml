@@ -220,6 +220,14 @@ explore: dim_deel_engage_companies {
             AND ${attachments.attachable_type} = 'survey' ;;
   }
 
+  join: onboarding_funnel {
+    view_label: "Onboarding Funnel"
+    from: dim_deel_engage_cs_onboarding_organizations
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_deel_engage_companies.deel_organization_id} = ${onboarding_funnel.organization_id};;
+  }
+
   join: dim_organization {
     view_label: ">>> Organization Dimensions"
     type: left_outer
