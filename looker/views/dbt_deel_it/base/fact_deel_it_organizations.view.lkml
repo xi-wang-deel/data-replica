@@ -50,7 +50,7 @@ view: fact_deel_it_organizations {
     group_label: "IDs"
     html: <a href="[https://admin.deel.network/organizations/{{ value }}](https://admin.app.hofy.com/organizations/%7B%7B%20value%20%7D%7D/details)" target="_blank"><img src="https://www.deel.com/favicon.ico" height=16 width=16> {{ value }}</a> ;;
     sql: ${TABLE}.hofy_organization_id ;;
-    description: "Hofy's internal platform identifier for a customer organization. These are incrementing integers. We have an organization entry for every organization that has ever had an account, including those who do trials and then churn. One organization can have multiple subsidiaries which we refer to in our data model as billing entities."
+    description: "Hofys internal platform identifier for a customer organization. These are incrementing integers. We have an organization entry for every organization that has ever had an account, including those who do trials and then churn. One organization can have multiple subsidiaries which we refer to in our data model as billing entities."
   }
 
   dimension: hofy_organization_int_id {
@@ -225,7 +225,7 @@ view: fact_deel_it_organizations {
     type: string
     group_label: "Location"
     sql: ${TABLE}.default_subsidiary_country_code ;;
-    description: "Geographical region for where the customer is located. We take the two digit ISO country code for where the "main subsidiary" of the organization is located, as entered into salesforce by the account execs."
+    description: "Geographical region for where the customer is located. We take the two digit ISO country code for where the main subsidiary of the organization is located, as entered into salesforce by the account execs."
   }
 
   dimension: default_subsidiary_name {
@@ -281,7 +281,7 @@ view: fact_deel_it_organizations {
     type: string
     group_label: "Organization"
     sql: ${TABLE}.domain ;;
-    description: "The web domain for the customer organization with the pre-pending `www.` removed. We capture this in salesforce at account creation and where missing patch it with the email domain of the customer's users (managment level)."
+    description: "The web domain for the customer organization with the pre-pending `www.` removed. We capture this in salesforce at account creation and where missing patch it with the email domain of the customers users (managment level)."
   }
 
   dimension: first_terms_and_conditions_name {
@@ -617,7 +617,7 @@ view: fact_deel_it_organizations {
     type: number
     group_label: "Legacy Salesforce"
     sql: ${TABLE}.final_deal_target_amount_gbp ;;
-    description: "Total expected value the sales rep thought we'd get from this customer"
+    description: "Total expected value the sales rep thought wed get from this customer"
   }
 
   dimension: first_90_days_pct_of_target {
