@@ -596,6 +596,16 @@
     <!here> The following model(s) are the top 10 least queried fintech models.
   query_path: alert_queries/fintech/fintech_dbt_least_queried_models.sql
 
+- name: fintech_dbt_invoice_models_monitoring
+  owner: finance
+  type: send_query_results
+  schedule_interval: '0 9 * * 1'
+  channel: C07RLCELSGG
+  message: |
+    <!here> This performance of the invoice models for the past week, with comparisons
+    agains the previous 2 weeks. 
+  query_path: alert_queries/fintech/fintech_invoice_models_monitoring.sql
+
 
 - name: treasury_last_financial_transaction
   owner: finance
