@@ -1,6 +1,5 @@
 -- deel_quota_comp_multipliers
 
-
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_PEOPLE_ANALYTICS_DB'),
@@ -13,33 +12,73 @@
 {% set weights = [1.00, 0.50, 0.25, 0.20, 0.15] %}
 {% set types = ['', 'existing_product_','cross_sell_'] %}
 
+
 /*================================================
-               Users by Day
+              Users by Day
 ================================================*/
 
-with user_by_day as (
+with daily_users as (
     select
-        to_char(date_trunc(month, partition_date), 'YYYY-MM') as month,
-        user_id,
-        manager_id,
-        name,
-        email,
-        title,
-        region,
-        sub_region,
-        segment,
-        sales_role,
-        manager,
-        role
-    from {{ ref('int_salesforce_users_daily') }}
+        u.partition_date,
+        to_char(date_trunc(month, u.partition_date), 'YYYY-MM') as month_date,
+        u.user_id,
+        u.manager_id,
+        u.name,
+        u.email,
+        u.title,
+        u.region,
+        u.sub_region,
+        u.segment,
+        u.sales_role,
+        m.name as manager,
+        u.role,
+        u.is_manager
+    from {{ ref('int_salesforce_users_daily') }} as u
+        left join {{ ref('stg_salesforce_deel__users') }} as m --join to get the manager as the manager in users_daily comes with ID instead of name sometimes
+            on u.manager_id = m.user_id
 
-    -- get the latest user information per month (mainly for role and segment)
-    qualify row_number() over (partition by user_id, month order by partition_date desc) = 1
-)
-,
+),
+
+users_current as (
+    select *
+    from {{ ref('salesforce_users') }}
+
+),
+
+dim_date as (
+    select
+        date,
+        date_trunc(month, date) as month_date
+    from {{ ref('dim_date') }}
+    where month_date between current_date() - 365 and current_date() + 365
+),
+
+combined_users as (
+    select *
+    from daily_users
+    union
+    select
+        d.date as partition_date,
+        to_char(d.month_date, 'YYYY-MM') as month_date,
+        c.user_id,
+        c.manager_id,
+        c.name,
+        c.email,
+        c.title,
+        c.region,
+        c.sub_region,
+        c.segment,
+        c.sales_role,
+        c.manager,
+        c.role,
+        c.is_manager
+    from dim_date as d
+        cross join users_current as c
+    where d.date > (select max(partition_date) from daily_users) --only get the data from users_current after the last day in the daily_users
+),
 
 /*================================================
-             Bookings Multipliers
+            Bookings Multipliers
 ================================================*/
 quota_multipliers as (
     select *
@@ -48,10 +87,11 @@ quota_multipliers as (
 
 year_multipliers as (
     select
+        credit_at as crediting_date,
         crediting_month,
         credited_owner_name,
         crediting_owner_type,
-        credited_owner_job_title,
+        min(credited_owner_job_title) as credited_owner_job_title, -- to remove the "Not Defined" Titles
         credited_owner_id,
         segment,
         credited_owner_email,
@@ -63,22 +103,18 @@ year_multipliers as (
 
         {# Sum each year based on product_credit_type conditions #}
         {% for product_type in product_types %}
-            {% set condition = "product_credit_type = 'existing_product'"
-                if product_type == 'existing_product'
-                else "product_credit_type != 'existing_product'"
-            %}
-
+           {% set condition = "product_credit_type = 'existing_product'"
+               if product_type == 'existing_product'
+               else "(product_credit_type != 'existing_product' or product_credit_type is null)"
+           %}
             sum(case when {{ condition }} then total_commitment_usd else 0 end) as sum_{{ product_type }}_total_commitment,
-
             {% for year in years %}
                 sum(case when {{ condition }} then year_{{ year }} else 0 end) as sum_{{ product_type }}_year_{{ year }},
             {% endfor %}
-
         {% endfor %}
 
         -- Year multiplier total
         {% for type in types %}
-
             -- Sum all years times the weight
             (
                 {% for year in years %}
@@ -86,7 +122,6 @@ year_multipliers as (
                     {% if not loop.last %} + {% endif %}
                 {% endfor %}
             )
-
             -- Leftover (total commitment - all 5 years) * 0.15
             + (
                 coalesce(
@@ -107,20 +142,28 @@ year_multipliers as (
                 )
             ) * 0.15 as {{ type }}year_multiplier,
         {% endfor %}
-
         --product multiplier
+
+        coalesce(
+            product_category_comp != 'PREMIUM'
+            and (product_credit_type != 'na' or product_credit_type is null)
+            and total_commitment_usd > 0
+            and is_product_credit_eligible, false
+        ) as product_criteria,
+
         sum(case when product_category_comp != 'PREMIUM' and product_credit_type = 'existing_product' then 1 else 0 end) as prod_lock_in,
-        sum(case when product_category_comp != 'PREMIUM' and product_credit_type = 'cross_sell' then 1 else 0 end) as prod_cross_sell,
-        count(distinct case when product_category_comp != 'PREMIUM' and product_credit_type != 'na' then product_category_comp end) as total_products,
-        count(distinct case when product_category_comp != 'PREMIUM' and is_product_sor then product_category_comp end) as sor_prod,
-        count(
-            distinct case
-                when not is_product_sor and product_category_comp != 'PREMIUM' and product_credit_type != 'na' then product_category_comp
-            end
-        ) as core_prod
+        sum(case when product_category_comp != 'PREMIUM' and (product_credit_type = 'cross_sell' or product_credit_type is null) then 1 else 0 end)
+            as prod_cross_sell,
+
+        count(distinct case when product_criteria then product_category_comp end) as total_products,
+
+        count(distinct case when product_criteria and is_product_sor then product_category_comp end) as sor_prod,
+
+        total_products - sor_prod as core_prod
 
     from {{ ref('rpt_sales_crediting_bookings') }}
-    where is_credited = true
+    where
+        is_credited
     group by all
 ),
 
@@ -128,34 +171,33 @@ prod_multipliers as (
     select
         ym.*,
         coalesce(qm.cross_sell_multiplier, 1) as prod_multiplier,
-        ym.cross_sell_year_multiplier * prod_multiplier as final_cross_sell_attainment,
+        ym.cross_sell_year_multiplier * prod_multiplier as final_cross_sell_attainment, --all reps have cross sell multipliers
         case
-            when ym.credited_owner_job_title = 'Account Executive' then ym.existing_product_year_multiplier * prod_multiplier
+            when ym.credited_owner_job_title like 'Account Executive%' then ym.existing_product_year_multiplier * prod_multiplier --only AEs have Expansion Multipliers
             else ym.existing_product_year_multiplier
         end as final_expansion_attainment,
         case
-            when ym.credited_owner_job_title = 'Account Executive' then ym.year_multiplier * prod_multiplier
+            when ym.credited_owner_job_title like 'Account Executive%' then ym.year_multiplier * prod_multiplier --only AEs have Expansion Multipliers
             else ym.cross_sell_year_multiplier * prod_multiplier + ym.existing_product_year_multiplier
         end as final_attainment
 
     from year_multipliers as ym
         left join quota_multipliers as qm
             on
-                ym.prod_cross_sell >= 1
-                and ym.crediting_owner_type = 'CORE'
+                ym.crediting_owner_type = 'CORE' --Specialists dont have Product Mutlipliers
                 and ym.sor_prod = qm.sor
+                and ym.core_prod = qm.core
                 and ym.total_products = qm.total
 
                 --adding date limit in case the multiplier rules change in the future
                 and ym.crediting_month >= to_char(qm.valid_from, 'YYYY-MM')
                 and ym.crediting_month < to_char(qm.valid_until, 'YYYY-MM')
     group by all
-
-
 ),
 
 booking_attainment as (
     select
+        crediting_date,
         crediting_month,
         segment,
         crediting_owner_type,
@@ -171,6 +213,7 @@ booking_attainment as (
 
 bookings_unpivot as (
     select
+        crediting_date,
         crediting_month,
         segment,
         crediting_owner_type,
@@ -178,67 +221,41 @@ bookings_unpivot as (
         credited_owner_email,
         credited_owner_id,
         'Bookings' as credit_type,
-        credit_status,
+        case
+            when credit_status = 'CROSS_SELL_ATTAINMENT' and credited_owner_job_title = 'Global Workforce Consultant' then 'cross_sell'
+            when credit_status = 'CROSS_SELL_ATTAINMENT' then 'new_logo'
+            when credit_status = 'EXPANSION_ATTAINMENT' then 'expansion'
+        end as credit_status,
         attainment
     from booking_attainment
         unpivot (
             attainment for credit_status in (cross_sell_attainment, expansion_attainment)
         ) as unpiv
-
-
 ),
 
 /*================================================
-                  Crediting ARR
+                 Crediting ARR
 ================================================*/
 crediting_attainment as (
     select
+        crediting_date,
         crediting_month,
-        segment,
-        region,
-        sub_region,
-        credited_owner_id,
-        credited_owner_name,
+        crediting_owner_id,
+        crediting_owner_name,
         'ARR' as credit_type,
-        credit_status,
-        sum(credited_arr) as attainment
-    from {{ ref('rpt_sales_crediting_arr') }}
+        case
+            when crediting_status = 'New' then 'new_logo'
+            when crediting_status = 'Expansion' then 'expansion'
+            else crediting_status
+        end as crediting_status,
+        sum(crediting_arr) as attainment
+    from {{ ref('int_sales_crediting_arr') }}
     where is_credited = true
     group by all
-
 ),
 
 /*================================================
- todo               Pipeline
-================================================*/
-/*
-pipeline as (
-
-
-   select
-       id,
-       account_id,
-       owner_id,
-       name,
-       stage_name,
-       amount,
-       close_date,
-       type,
-       next_step,
-       date_trunc(month, partition_date) as month,
-       partition_date,
-       row_number() over (partition by id, month order by partition_date desc) as rn
-   from analytics.salesforce.salesforce_opportunities
-   qualify rn = 1
-   limit 10
-
-
-),
-*/
-
-
-/*================================================
-                   User Quotas
+                  User Quotas
 ================================================*/
 union_quotas as (
     (
@@ -255,6 +272,7 @@ union_quotas as (
 
 quotas as (
     select
+        d.date as quota_date,
         q.*,
         date_trunc(quarter, q.quota_month_start_date) as quota_quarter_start_date,
         case
@@ -267,101 +285,110 @@ quotas as (
 
         to_char(q.quota_month_start_date, 'YYYY-MM') as quota_month,
 
-        sum(q.monthly_quota_value)
+        div0(q.monthly_quota_value, extract(day from last_day(q.quota_month_start_date))) as quota_daily,
+        sum(quota_daily)
+            over (partition by q.sf_user_id, q.quota_category, q.quota_sub_category, q.quota_month_start_date) as month_quota,
+        sum(quota_daily)
             over (partition by q.sf_user_id, q.quota_category, q.quota_sub_category, quota_quarter_start_date) as quarter_quota,
-        sum(q.monthly_quota_value)
+        sum(quota_daily)
             over (partition by q.sf_user_id, q.quota_category, q.quota_sub_category, quota_half_year_start_date) as half_year_quota
-    from union_quotas as q
+    from dim_date as d
+        left join union_quotas as q
+            on date_trunc(month, d.date) = q.quota_month_start_date
 ),
 
-
 /*================================================
-                  Final
+                 Combine
 ================================================*/
-final as (
+combine_quota_attainment as (
     select
         u.*,
         q.*,
         case when q.unique_key = 'na' then 'historical_data' else 'ciq' end as quota_source,
-        sum(coalesce(b.attainment, c.attainment)) as monthly_attainment,
-        sum(monthly_attainment)
+        sum(coalesce(b.attainment, c.attainment)) as daily_attainment,
+        sum(daily_attainment)
+            over (partition by u.user_id, q.quota_category, q.quota_sub_category, q.quota_month_start_date) as month_attainment,
+        sum(daily_attainment)
             over (partition by u.user_id, q.quota_category, q.quota_sub_category, q.quota_quarter_start_date) as quarter_attainment,
-        sum(monthly_attainment)
+        sum(daily_attainment)
             over (partition by u.user_id, q.quota_category, q.quota_sub_category, q.quota_half_year_start_date) as half_year_attainment
-    from user_by_day as u
+    from combined_users as u
         inner join quotas as q
             on
                 u.user_id = q.sf_user_id
-                and u.month = q.quota_month
+                and u.partition_date = q.quota_date
         left join bookings_unpivot as b
             on
                 u.user_id = b.credited_owner_id
-                and u.month = b.crediting_month
+                and u.partition_date = b.crediting_date
                 and q.quota_category = b.credit_type
-                and q.quota_sub_category
-                = case
-                    when b.credit_status = 'CROSS_SELL_ATTAINMENT' then 'New Business' when b.credit_status = 'EXPANSION_ATTAINMENT' then 'Expansion'
-                end
+                and q.quota_sub_category = b.credit_status
+
         left join crediting_attainment as c
             on
-                u.user_id = c.credited_owner_id
-                and u.month = c.crediting_month
+                u.user_id = c.crediting_owner_id
+                and u.partition_date = c.crediting_date
                 and q.quota_category = c.credit_type
-                and q.quota_sub_category = case when c.credit_status = 'New' then 'New Business' else c.credit_status end
-    where
-        1 = 1
-        and u.month >= '2024-06'
+                and q.quota_sub_category = c.crediting_status
+    where u.month_date >= '2024-06'
     group by all
     order by 2, 1 desc
+),
+
+final as (
+    select
+        {{ dbt_utils.generate_surrogate_key(['captivateiq_employee_id', 'quota_category', 'quota_sub_category', 'partition_date']) }}
+            as unique_key,
+        quota_source,
+        --dates
+        partition_date as date,
+        month_date,
+        quota_half_year_start_date,
+        quota_quarter_start_date,
+        quota_month_start_date,
+        employee_start_date,
+
+        --ids
+        captivateiq_employee_id,
+        user_id,
+        manager_id,
+
+        --user data
+        name,
+        email,
+        title,
+        region,
+        sub_region,
+        segment,
+        role,
+        sales_role,
+        manager,
+        is_manager,
+
+        --quota data
+        quota_category,
+        quota_sub_category,
+        monthly_quota_weighting,
+        monthly_quota_ramping,
+        half_year_quota,
+        quarter_quota,
+        month_quota,
+        quota_daily,
+
+        --attainment
+        half_year_attainment,
+        quarter_attainment,
+        month_attainment,
+        daily_attainment,
+        --todo => add number of deals
+        --pipeline coverage
+
+        -- quota attainment
+        div0(half_year_attainment, half_year_quota) as half_year_quota_attainment,
+        div0(quarter_attainment, quarter_quota) as quarter_quota_attainment,
+        div0(month_attainment, month_quota) as month_quota_attainment,
+        div0(daily_attainment, quota_daily) as daily_quota_attainment
+    from combine_quota_attainment
 )
 
-select
-    {{ dbt_utils.generate_surrogate_key(['captivateiq_employee_id', 'quota_category', 'quota_sub_category', 'quota_month_start_date']) }}
-        as unique_key,
-    quota_source,
-    --dates
-    month,
-    quota_half_year_start_date,
-    quota_quarter_start_date,
-    quota_month_start_date,
-    employee_start_date,
-
-    --ids
-    captivateiq_employee_id,
-    user_id,
-    manager_id,
-
-    --user data
-    name,
-    email,
-    title,
-    region,
-    sub_region,
-    segment,
-    role,
-    sales_role,
-    manager,
-
-    --quota data
-    quota_category,
-    quota_sub_category,
-    monthly_quota_weighting,
-    monthly_quota_ramping,
-    half_year_quota,
-    quarter_quota,
-    monthly_quota_value as month_quota,
-
-    --attainment
-    half_year_attainment,
-    quarter_attainment,
-    monthly_attainment as month_attainment,
-    --todo => add number of deals
-
-    --pipeline coverage
-
-    -- quota attainment
-    div0(half_year_attainment, half_year_quota) as half_year_quota_attainment,
-    div0(quarter_attainment, quarter_quota) as quarter_quota_attainment,
-    div0(monthly_attainment, monthly_quota_value) as month_quota_attainment
-
-from final
+select * from final
