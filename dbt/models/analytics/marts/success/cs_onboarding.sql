@@ -247,6 +247,7 @@ final as (
         target_first_payment_date,
         expected_first_payroll_start_date,
         sales_expected_go_live_date,
+        latest_commitment_month,
         actual_go_live_date_corrected,
 
         -- Timestamps

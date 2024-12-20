@@ -71,6 +71,21 @@ countries as (
     from {{ ref('int_country') }}
 ),
 
+sp_history as (
+    select
+        success_plan_id,
+        max(date_trunc('month', planned_go_live_date)) as latest_commitment_month
+
+    from {{ ref('int_gainsight_success_plan_history') }}
+
+    where
+        day(partition_date) = 1 -- only consider cases when the reporting date is the 1st of the month (Monthly Commitment Cohort Scope)
+        and partition_date <= date_trunc('month', planned_go_live_date)
+        and success_plan_status in ('in progress', 'not started yet', 'not started yet old', 'planned', 'planned old')
+
+    group by all
+),
+
 final as (
     select
         -- IDs
@@ -190,6 +205,7 @@ final as (
         success_plan.expected_first_payroll_start_date,
         success_plan.sales_expected_go_live_date,
         success_plan.target_start_date,
+        sph.latest_commitment_month,
 
         -- Timestamps
         success_plan.created_at,
@@ -214,6 +230,8 @@ final as (
             on gs_user.gs_manager_id = gs_manager.gs_user_id
         left join countries as countries
             on success_plan.success_plan_country = countries.name
+        left join sp_history as sph
+            on success_plan.success_plan_id = sph.success_plan_id
         left join sf_account as sf_account
             on gs_company.sf_account_id = sf_account.account_id
         left join gs_user as pim

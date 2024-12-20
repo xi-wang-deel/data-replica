@@ -1,5 +1,3 @@
-
-
 # int_gainsight_success_plan
 
 {% docs int_gainsight_success_plan__owner_email %}
@@ -24,6 +22,10 @@ Returns TRUE if the Success Plan has a status of 'Cancelled'
 
 {% docs int_gainsight_success_plan__cancelled_date %}
 Date that the success plan status was changed to Cancelled - this is created through an activity timeline triggered on the status change for a given SP. Please note we backfill some data using the closed_date, this is due to the cancellation event being created after Gainsight implementation.
+{% enddocs %}
+
+{% docs int_gainsight_success_plan__latest_commitment_month %}
+Latest planned go-live month, as established on the last available 1st day of the month (if status is 'in progress', 'not started yet' or 'planned').
 {% enddocs %}
 
 {% docs int_gainsight_success_plan__pim_email %}
