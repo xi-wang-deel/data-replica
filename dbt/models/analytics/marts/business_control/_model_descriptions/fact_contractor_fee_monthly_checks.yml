@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: fact_contractor_fee_monthly_checks
+    config:
+      group: revenue
+    description: |
+      This model brings the business controls monthly checks for on going contracts.
+
+    columns:
+      - name: unique_key
+        data_tests:
+          - unique
+          - not_null

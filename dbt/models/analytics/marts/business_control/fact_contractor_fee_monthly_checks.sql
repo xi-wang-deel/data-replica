@@ -1,14 +1,16 @@
+--fact_contractor_fee_monthly_checks.sql
 {{
   config(
     materialized = 'view',
     database = env_var ('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'business_control',
-    tags = ['hourly', 'business_control'],
+    tags = ['daily', 'business_control'],
 ) }}
 
 with final as (
 
     select
+        unique_key,
         month,
         team_id,
         contract_id,
@@ -19,7 +21,6 @@ with final as (
         invoice_id,
         invoice_created_at,
         invoice_issued_at,
-        saas_fee_pricing,
         saas_fee_contract_amount,
         charged_saas_fee,
         description,
@@ -27,11 +28,12 @@ with final as (
         standard_price_deviation,
         checking_flag,
         month_description
-    from {{ ref('fact_ongoing_contractor_monthly_checks') }}
+    from {{ ref('int_ongoing_contractor_monthly_checks') }}
 
     union all
 
     select
+        unique_key,
         month,
         team_id,
         contract_id,
@@ -42,7 +44,6 @@ with final as (
         invoice_id,
         invoice_created_at,
         invoice_issued_at,
-        saas_fee_pricing,
         saas_fee_contract_amount,
         charged_saas_fee,
         description,
@@ -50,7 +51,7 @@ with final as (
         standard_price_deviation,
         checking_flag,
         month_description
-    from {{ ref('fact_payg_contractor_monthly_checks') }}
+    from {{ ref('int_payg_contractor_monthly_checks') }}
 )
 
-    select * from final
+select * from final

@@ -1,3 +1,5 @@
+## fact_fintech_invoice_monthly_checks
+
 {% docs fintech_invoice_monthly_checks__analysed_month %}
 Month to be analysed base on the issue date of the parent invoice
 {% enddocs %}

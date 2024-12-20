@@ -1,8 +1,10 @@
+--int_fintech_invoice_checks.sql
+
 {{
   config(
     materialized = 'view',
     schema = 'business_control',
-    tags = ['hourly', 'business_control'],
+    tags = ['daily', 'business_control'],
 ) }}
 
 with revenues as (
@@ -10,7 +12,7 @@ with revenues as (
         invoice_id,
         revenue_stream_id,
         sum(revenue_in_usd) as revenue_in_usd
-    from {{ ref('fact_revenues') }}
+    from {{ ref('fact_revenues_base') }}
     where revenue_stream_id in (16, 18, 19)
     group by 1, 2
 ),
@@ -24,6 +26,10 @@ refunded_input as (
     group by 1
 ),
 
+invoice_base as (
+    {{ dbt_utils.union_relations([ ref('int_child_invoices'), ref('int_payment_statements') ]) }} --noqa
+),
+
 invoice as (
     select
         date_trunc('month', fi.issued_at)::date as analysed_month,
@@ -33,7 +39,7 @@ invoice as (
         fi.organization_id,
         fi.currency,
         fi.payment_currency,
-        fi.fx_rate as fx_rate,
+        fi.conversion_rate as fx_rate,
         fi.payment_method,
         fi.fee,
         fi.status,
@@ -53,11 +59,11 @@ invoice as (
         sum(case
             when r.revenue_stream_id = 19 then r.revenue_in_usd
         end) as providervariable_revenue_in_usd
-    from {{ ref('base_invoices') }} as fi
+    from invoice_base as fi
         left join revenues as r
-            on r.invoice_id = fi.invoice_id
+            on fi.invoice_id = r.invoice_id
         left join refunded_input as ri
-            on ri.root_invoice_id = fi.invoice_id
+            on fi.invoice_id = ri.root_invoice_id
     group by all
 ),
 
@@ -81,6 +87,7 @@ child_invoices as (
 
 base as (
     select
+        {{ dbt_utils.generate_surrogate_key(['parent.analysed_month','parent.invoice_id']) }} as unique_key,
         parent.analysed_month,
         parent.invoice_id as parent_invoice_id,
         parent.currency,

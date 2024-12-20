@@ -1,11 +1,18 @@
 version: 2
 
 models:
-  - name: fintech_invoice_monthly_checks
+  - name: fact_fintech_invoice_monthly_checks
+    config:
+      group: revenue
     description: |
-      Data Owner: Marketing & Revenue Analytics
       This model brings the business controls monthly checks for the revenue streams under Fintech Invoice
+
     columns:
+      - name: unique_key
+        data_tests:
+          - unique
+          - not_null
+
       - name: analysed_month
         description: |
           {{ doc("fintech_invoice_monthly_checks__analysed_month") }}

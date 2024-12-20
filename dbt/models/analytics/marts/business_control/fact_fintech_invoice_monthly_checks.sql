@@ -1,13 +1,15 @@
+--fact_fintech_invoice_monthly_checks.sql
 {{
   config(
     materialized = 'view',
     database = env_var ('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'business_control',
-    tags = ['hourly', 'business_control'],
+    tags = ['daily', 'business_control'],
 ) }}
 
 with final as (
     select
+        unique_key,
         analysed_month,
         parent_invoice_id,
         currency,
@@ -29,7 +31,7 @@ with final as (
         payinspread_flag,
         providerfixed_flag,
         providervariable_flag
-    from {{ ref('fact_fintech_invoice_checks') }}
+    from {{ ref('int_fintech_invoice_checks') }}
 )
 
-    select * from final
+select * from final

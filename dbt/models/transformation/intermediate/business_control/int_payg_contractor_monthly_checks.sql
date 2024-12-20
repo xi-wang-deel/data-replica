@@ -1,12 +1,14 @@
+--int_payg_contractor_monthly_checks.sql
+
 {{
   config(
     materialized = 'table',
     schema = 'business_control',
-    tags = ['hourly', 'business_control'],
+    tags = ['daily', 'business_control'],
 ) }}
 
 with fee as ( -- noqa: PRS
-        select distinct
+    select distinct
         date_trunc('month', contractor.issued_at) as contractor_invoice_issued_at,
         contractor.contract_id,
         contractor.team_id as contractor_team_id,
@@ -18,21 +20,22 @@ with fee as ( -- noqa: PRS
         fee.description as fee_invoice_description,
         fee.amount_usd as fee_amount_usd,
         split_part(fee.description, 'for contract ', 2) as contract_oid,
-        ifnull(contracts.contract_type, 'payg') as contract_type
+        coalesce(contracts.contract_type, 'payg') as contract_type
     from
-        {{ ref('base_invoices') }} as contractor
+        {{ ref('int_child_invoices') }} as contractor
         left join
-        {{ ref('int_contracts') }} as contracts
+            {{ ref('int_contracts') }} as contracts
             on contractor.contract_id = contracts.contract_id
         left join
-        {{ ref('base_invoices') }} as fee
-            on date_trunc('month', contractor.issued_at) = date_trunc('month', fee.issued_at)
+            {{ ref('int_child_invoices') }} as fee
+            on
+                date_trunc('month', contractor.issued_at) = date_trunc('month', fee.issued_at)
                 and split_part(fee.description, 'for contract ', 2) = contracts.contract_oid
                 and fee.contract_id = -208
                 and fee.is_paid
                 and fee.parent_invoice_id is not null
-        left join {{ ref('dim_organization') }} as do
-            on do.organization_id = contractor.organization_id
+        left join {{ ref('base_organization') }} as do
+            on contractor.organization_id = do.organization_id
 
     where
         contractor.contract_id > 0 --filtering by this contract to get all contractor fees invoices
@@ -41,7 +44,7 @@ with fee as ( -- noqa: PRS
 ),
 
 base as (
-  select
+    select
         date_trunc('month', fee.contractor_invoice_issued_at)::date as month,
         fee.contractor_team_id as team_id,
         fee.contract_id,
@@ -52,30 +55,27 @@ base as (
         fee.fee_invoice_id as invoice_id,
         fee.fee_invoice_created_at as invoice_created_at,
         fee.fee_invoice_issued_at as invoice_issued_at,
-        case
-            when contract_fee.type = 'per_contract' then concat('$', contract_fee.amount, '/month/contract')
-            when contract_fee.type = 'flat' then concat(contract_fee.amount, '/month')
-            when contract_fee.type = 'free' then 'Free'
-        end as saas_fee_pricing,
-        contract_fee.amount as saas_fee_contract_amount,
         fee.fee_amount_usd as charged_saas_fee,
         fee.fee_invoice_description as description,
-        fee.fee_amount_usd - contract_fee.amount as impact,
-        -(49 - contract_fee.amount) as standard_price_deviation
+        max(contract_fee.amount) as saas_fee_contract_amount
     from
         fee
         left join {{ ref('saasfees_snapshot') }} as contract_fee
-            on contract_fee.team_id = fee.contractor_team_id
-            and (ifnull(contract_fee.dbt_valid_to, current_date()) >= fee.contractor_invoice_issued_at::date
-                and contract_fee.dbt_valid_from::date < fee.contractor_invoice_issued_at)
-            and contract_fee.type != 'per_equipment'
+            on
+                fee.contractor_team_id = contract_fee.team_id
+                and (
+                    coalesce(contract_fee.dbt_valid_to, current_date()) >= fee.contractor_invoice_issued_at::date
+                    and contract_fee.dbt_valid_from::date < fee.contractor_invoice_issued_at
+                )
+                and contract_fee.type != 'per_equipment'
     where
         date_trunc('month', fee.contractor_invoice_issued_at) < date_trunc('month', current_date())
-    order by 1
+    group by all
 ),
 
 final as (
     select
+        {{ dbt_utils.generate_surrogate_key(['month','contract_id', 'invoice_id', 'organization_id']) }} as unique_key,
         month,
         team_id,
         contract_id,
@@ -86,12 +86,11 @@ final as (
         invoice_id,
         invoice_created_at,
         invoice_issued_at,
-        saas_fee_pricing,
         saas_fee_contract_amount,
         charged_saas_fee,
         description,
-        ifnull(impact, -saas_fee_contract_amount) as total_impact,
-        standard_price_deviation,
+        charged_saas_fee - saas_fee_contract_amount as total_impact,
+        -(49 - total_impact) as standard_price_deviation,
         case
             when description ilike '%January%' then 'January'
             when description ilike '%February%' then 'February'
@@ -107,15 +106,18 @@ final as (
             when description ilike '%December%' then 'December'
         end as month_description,
         case
-            when impact = 0
+            when
+                total_impact = 0
                 and invoice_id is not null then 'Correct'
-            when impact < 0
+            when
+                total_impact < 0
                 and invoice_id is not null then 'Undercharged'
-            when impact > 0
+            when
+                total_impact > 0
                 and invoice_id is not null then 'Overcharged'
             else 'Not charged'
         end as checking_flag
     from base
 )
 
-    select * from final
+select * from final
