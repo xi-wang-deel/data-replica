@@ -147,3 +147,7 @@ explore: fact_deel_it_suppliers {
 explore: fact_deel_it_variants {
   view_label: "» Deel IT Variants"
 }
+
+explore: fact_deel_it_organizations {
+  view_label: "» Deel IT Organizations"
+}
