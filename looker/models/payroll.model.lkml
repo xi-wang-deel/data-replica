@@ -2006,3 +2006,26 @@ explore: derived_jira_issues_for_native_engine {
   view_label: "» Jira Issues Native Engine"
   description: "This explore consists custom data about jira issues for Native Engine project"
 }
+
+
+explore: fact_gp_anomaly_detection_triggers {
+  label: "GP Anomaly Detection Triggers"
+  view_label: "» GP Anomaly Detection Triggers"
+  description: "This explore stores anomaly detection and reporting triggers for GP clients, along with related details about each trigger"
+
+  join: dim_gp_entities {
+    view_label: "GP Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_gp_anomaly_detection_triggers.organization_id} = ${dim_gp_entities.organization_id} ;;
+  }
+
+  join: dim_organization {
+    view_label: "Organizations"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_gp_anomaly_detection_triggers.organization_id} = ${dim_organization.organization_id} ;;
+
+  }
+
+}
