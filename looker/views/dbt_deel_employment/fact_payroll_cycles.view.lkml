@@ -193,6 +193,14 @@ view: fact_payroll_cycles {
     description: "List of PIMs that executed at least ony action (payroll step) for each payroll cycle. The roles considered as PIM are: PIM, PIM Backup and PIM Team Lead"
   }
 
+  dimension: payroll_payment_method {
+    label: "Payroll Payment Method"
+    type: string
+    group_label: "Payroll Information"
+    sql: ${TABLE}.payroll_payment_method ;;
+    description: "Payroll payment method: DEEL or SELF"
+  }
+
   dimension: employments_w_recurring_items {
     type: number
     group_label: "Recurring Items"
@@ -701,6 +709,13 @@ view: fact_payroll_cycles {
     description: "End date of payroll cycle"
   }
 
+  dimension: calendar_cycle_start_date {
+    type: date
+      sql: ${TABLE}.calendar_cycle_start_date ;;
+      description: "Cycle start date in calendar admin page"
+    group_label: "Payroll Calendar Dates"
+  }
+
   dimension_group: expected_payroll_submission {
     type: time
     datatype: datetime
@@ -715,7 +730,7 @@ view: fact_payroll_cycles {
     ]
     sql: ${TABLE}.expected_payroll_submission_date ;;
     description: "Deadline for client to submit client payroll report"
-    group_label: "Payroll Expected Timestamps"
+    group_label: "Payroll Calendar Dates"
   }
 
   dimension_group: expected_payroll_publishing {
@@ -732,7 +747,7 @@ view: fact_payroll_cycles {
     ]
     sql: ${TABLE}.expected_payroll_publishing_date ;;
     description: "Deadline for PRM to publish payroll package"
-    group_label: "Payroll Expected Timestamps"
+    group_label: "Payroll Calendar Dates"
   }
 
   dimension_group: expected_payroll_approval {
@@ -749,7 +764,7 @@ view: fact_payroll_cycles {
     ]
     sql: ${TABLE}.expected_payroll_approval_date ;;
     description: "Deadline for client to approve payroll package"
-    group_label: "Payroll Expected Timestamps"
+    group_label: "Payroll Calendar Dates"
   }
 
   dimension_group: expected_payroll_funding {
@@ -766,7 +781,7 @@ view: fact_payroll_cycles {
     ]
     sql: ${TABLE}.expected_payroll_funding_date ;;
     description: "Deadline for client to fund Deel"
-    group_label: "Payroll Expected Timestamps"
+    group_label: "Payroll Calendar Dates"
   }
 
   dimension_group: expected_payment_receipt {
@@ -783,7 +798,7 @@ view: fact_payroll_cycles {
     ]
     sql: ${TABLE}.expected_payment_receipt_date ;;
     description: "Deadline for receipt of client funds"
-    group_label: "Payroll Expected Timestamps"
+    group_label: "Payroll Calendar Dates"
   }
 
   dimension_group: expected_payslips_published {
@@ -800,7 +815,7 @@ view: fact_payroll_cycles {
     ]
     sql: ${TABLE}.expected_payslips_published_date ;;
     description: "Deadline for PRM to publish employee payslips"
-    group_label: "Payroll Expected Timestamps"
+    group_label: "Payroll Calendar Dates"
   }
 
   dimension_group: expected_pay {
@@ -817,7 +832,7 @@ view: fact_payroll_cycles {
     ]
     sql: ${TABLE}.expected_pay_date ;;
     description: "Deadline for paying the contractor"
-    group_label: "Payroll Expected Timestamps"
+    group_label: "Payroll Calendar Dates"
   }
 
   dimension_group: payroll_event_created {

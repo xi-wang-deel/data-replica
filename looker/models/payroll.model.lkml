@@ -1018,7 +1018,6 @@ explore: fact_payroll_cycles {
     type: left_outer
     relationship: many_to_one
     sql_on: ${dim_legal_entity.organization_id} = ${dim_organization.organization_id} ;;
-    fields: [dim_organization.company_name]
   }
 
   join: fact_payment_requests {
