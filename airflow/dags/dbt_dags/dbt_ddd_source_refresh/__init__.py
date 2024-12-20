@@ -45,6 +45,7 @@ dbt_build = CustomBashOperator(
     task_id="dbt_build",
     bash_command=f"dbt --use-experimental-parser build -s tag:ddd_source tag:ddd_subset {DBT_CONFIG}",
     on_failure_callback=slack.send_dbt_failure_alert,
+    on_success_callback=slack.send_dbt_failure_alert
 )
 
 start_task >> download_manifest >> dbt_build >> end_task

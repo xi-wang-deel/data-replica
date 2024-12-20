@@ -32,4 +32,5 @@ dbt_build = CustomBashOperator(
     task_id="build_dbt_snowflake_monitoring",
     bash_command=f"dbt --use-experimental-parser build -s package:dbt_snowflake_monitoring {DBT_CONFIG}",
     on_failure_callback=slack.send_dbt_failure_alert,
+    on_success_callback=slack.send_dbt_failure_alert
 )

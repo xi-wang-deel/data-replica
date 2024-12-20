@@ -45,6 +45,7 @@ dbt_build = CustomBashOperator(
     task_id="dbt_build",
     bash_command=f"dbt --use-experimental-parser build -s tag:stripe_api {DBT_CONFIG}",
     on_failure_callback=slack.send_dbt_failure_alert,
+    on_success_callback=slack.send_dbt_failure_alert
 )
 
 api_task = StripeOperator(task_id="fetch_endpoints", dag=dag)

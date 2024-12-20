@@ -152,6 +152,7 @@ dbt_build = CustomBashOperator(
     task_id="dbt_build",
     bash_command=f"dbt --use-experimental-parser build -s tag:{tags} {DBT_CONFIG} --target {TARGET_WAREHOUSE}",
     on_failure_callback=slack.send_dbt_failure_alert,
+    on_success_callback=slack.send_dbt_failure_alert
 )
 
 dbt_build_metrics = CustomBashOperator(
@@ -164,6 +165,7 @@ dbt_build_metrics = CustomBashOperator(
         f" --target {TARGET_WAREHOUSE}"
     ),
     on_failure_callback=slack.send_dbt_failure_alert,
+    on_success_callback=slack.send_dbt_failure_alert
 )
 
 remove_duplicates = PythonOperator(

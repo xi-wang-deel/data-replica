@@ -34,6 +34,7 @@ def main():
         task_id="build_dbt",
         bash_command="dbt build -s tag:s3_unload_salary_insights",
         on_failure_callback=slack.send_dbt_failure_alert,
+        on_success_callback=slack.send_dbt_failure_alert
     )
 
     @task

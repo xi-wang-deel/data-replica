@@ -75,6 +75,7 @@ for source, conn_id in fivetran_ids.items():
         execution_timeout=timedelta(minutes=90),
         bash_command=f"dbt --use-experimental-parser build -s tag:{source} {DBT_CONFIG}",
         on_failure_callback=slack.send_dbt_failure_alert,
+        on_success_callback=slack.send_dbt_failure_alert
     )
     start_task >> download_manifest >> opt >> dbt_build >> dbt_build_legalpad_product >> end_task
 
