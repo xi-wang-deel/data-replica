@@ -673,13 +673,13 @@
     :bell: Here are last 2 days' task justifications:
   query_path: alert_queries/payroll_task_justification_alert.sql
 
-- name: cx_core_contractors_multiple_escalations
+- name: zendesk_cx_core_reachout
   owner: ops
   type: query_output_to_message
   schedule_interval: '0 */2 * * *'
   channel: C082FCE9NMB
   message: None
-  query_path: alert_queries/ops/cx_core_contractors_multiple_escalations.sql
+  query_path: alert_queries/ops/zendesk_cx_core_reachout.sql
 
 - name: ddd_skysystems_ic_work_w_time_tracked
   owner: data_platform
@@ -697,3 +697,11 @@
   channel: C07ECN04GPK
   message: ''
   query_path: alert_queries/connectivity/outstanding_errors_daily_alert.sql
+
+- name: zendesk_abusive_worker_alert
+  owner: ops
+  type: query_output_to_message
+  schedule_interval: '0 */2 * * *'
+  channel: C0858LUFPDK
+  message: None
+  query_path: alert_queries/ops/zendesk_abusive_worker_alert.sql

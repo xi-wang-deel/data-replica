@@ -26,6 +26,11 @@ processed_tickets as (
          t.created_at >= dateadd(hour, -2, lt.latest_created_at)
         and t.created_at <= lt.latest_created_at
         and t.all_tags_aggregated like '%support^_ticket%' escape '^'
+        and not (
+            t.all_tags_aggregated like '%peo^_domain%' escape '^'
+         or t.all_tags_aggregated like '%assigned^_to^_credit^_control%' escape '^'
+         or t.all_tags_aggregated like '%country^_pod%' escape '^'
+        )
         and t.status != 'deleted'
         and (g.name not like '%Client Pod%' and g.name not like '%Client Senior%' or g.name is null)
 ),
