@@ -3864,7 +3864,7 @@ dimension_group: sla_starting_timer{
   }
 
   dimension: rr_due_date {
-    type: string
+    type: date
     label: "Risk Due Date"
     group_label: "Risk Reporting"
     sql: ${TABLE}.rr_due_date ;;
