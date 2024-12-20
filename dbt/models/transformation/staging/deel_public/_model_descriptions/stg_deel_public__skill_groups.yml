@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: stg_deel_public__skill_groups
+    config:
+      group: connectivity
+    description: |
+      This table holds skill groups in People Assignment Manager in Deel Admin.
+
+    columns:
+      - name: skill_group_id
+        description: |
+          {{ doc("common_fields__pk") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: skill_group_name
+        description: |
+          {{ doc("stg_deel_public__skill_groups__skill_group_name") }}
+
+      - name: skill_group_created_at
+        description: |
+          {{ doc("common_fields__created_at") }}
+
+      - name: skill_group_updated_at
+        description: |
+          {{ doc("common_fields__updated_at") }}
+
+      - name: fivetran_synced_at
+        description: |
+          {{ doc("common_fields__fivetran_synced_at") }}
