@@ -51,6 +51,15 @@ manually_approved_equity_grants as (
     where egp.is_archived = false
 ),
 
+ic_health_insurance as (
+    select
+        hris_profile_id,
+        iff(start_date <= current_date, true, false) as has_ic_health_insurance --enrollment can be at a future date
+    from {{ ref('stg_deel_public__health_insurance_enrollments') }}
+    qualify row_number() over (partition by hris_profile_id order by created_at desc) = 1
+-- TODO: Qualify will be removed once devs implement a db constraint for hris profile id
+),
+
 final as (
     select
         -- IDs
@@ -95,7 +104,7 @@ final as (
         ehp.is_hris_profile_misclass_assesment_eligible,
         iff(ma.hris_profile_id is not null, true, false) as has_misclassification_assessment,
         iff(hp.app_experience = 'LIGHTWEIGHT', true, false) as is_app_experience_lightweight,
-        iff(hie.start_date <= current_date, true, false) as has_ic_health_insurance, --enrollment can be at a future date
+        hie.has_ic_health_insurance,
 
         -- Dates
         hp.date_of_birth,
@@ -115,7 +124,7 @@ final as (
             on hp.hris_profile_id = ma.hris_profile_id
         left join {{ ref('stg_deel_public__equity_enabled_profiles') }} as equity
             on hp.hris_profile_id = equity.hris_profile_id
-        left join {{ ref('stg_deel_public__health_insurance_enrollments') }} as hie
+        left join ic_health_insurance as hie
             on hp.hris_profile_id = hie.hris_profile_id
         left join manually_approved_equity_grants as maeg
             on hp.hris_profile_id = maeg.hris_profile_id
