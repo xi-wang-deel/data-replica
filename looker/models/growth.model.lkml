@@ -86,36 +86,6 @@ explore: emails {
   }
 }
 
-explore: existing_business_attribution {
-  join: marketing_campaigns {
-    relationship: many_to_one
-    sql_on: lower(${existing_business_attribution.utm_medium}) = lower(${marketing_campaigns.utm_medium})
-          AND lower(${existing_business_attribution.utm_source}) = lower(${marketing_campaigns.utm_source})
-          AND lower(${existing_business_attribution.utm_campaign}) = lower(${marketing_campaigns.campaign_join_key});;
-  }
-
-  join: salesforce_accounts {
-    relationship: many_to_one
-    fields: [salesforce_accounts.accounts_dimensions*]
-    sql_on: ${existing_business_attribution.account_id} = ${salesforce_accounts.account_id} ;;
-  }
-
-  join: account_owner_current {
-    view_label: "Users"
-    from: salesforce_users
-    relationship: many_to_one
-    sql_on: ${salesforce_accounts.account_owner_id_current} = ${account_owner_current.user_id} ;;
-  }
-
-  join: salesforce_opportunities {
-    relationship: many_to_one
-    sql_on: ${existing_business_attribution.opportunity_id} = ${salesforce_opportunities.opportunity_id} ;;
-    fields: [
-      salesforce_opportunities.opportunities_dimensions_attribution*
-    ]
-  }
-}
-
 explore: new_business_attribution {
   join: salesforce_accounts {
     relationship: many_to_one
