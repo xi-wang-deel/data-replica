@@ -45,6 +45,7 @@ view: fact_deel_engine_rules {
 
   dimension: rule_id {
     type: string
+    primary_key: yes
     group_label: "IDs"
     sql: ${TABLE}.rule_id ;;
     description: "Identifier of the rule table PK"
@@ -126,6 +127,14 @@ view: fact_deel_engine_rules {
     sql: ${TABLE}.is_migrated_to_engine ;;
     description: "Is this rule migrated to Deel Engine from another source?"
   }
+
+  dimension: last_rule_updated_by_email {
+    type: string
+    group_label: "Rule Information"
+    sql: ${TABLE}.last_rule_updated_by_email ;;
+    description: "Profile email of the person who last updated the rule"
+  }
+
 
   dimension_group: created_at {
     type: time

@@ -26,6 +26,13 @@ explore: fact_deel_engine_rules {
     sql_on: ${fact_deel_engine_rules.rule_id} = ${fact_deel_engine_rule_outputs.rule_id} ;;
   }
 
+  join: fact_deel_engine_rule_categories {
+    view_label: "Rule Categories"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_deel_engine_rules.rule_id} = ${fact_deel_engine_rule_categories.rule_id} ;;
+  }
+
   join: dim_country  {
     view_label: "Country"
     type: left_outer
