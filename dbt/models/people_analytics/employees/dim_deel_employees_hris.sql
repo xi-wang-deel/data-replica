@@ -675,14 +675,16 @@ final as (
         case
             when lhc.scale = 'annual' then lhc.rate
             when lhc.scale = 'monthly' then lhc.rate * 12
-            when (lhc.scale = 'biweekly' or lhc.scale = 'semimonthly') then round(52.143 / 2 * lhc.rate, 2) --1y= 52.143 weeks x 2 (copied from int_employment_terms)
+            when (lhc.scale = 'biweekly') then round(52.143 / 2 * lhc.rate, 2) --1y= 52.143 weeks x 2 (copied from int_employment_terms)
+            when lhc.scale = 'semimonthly' then lhc.rate * 24
             when lhc.scale = 'daily' then round(260 * lhc.rate, 2) --1y= 260 working days excluding public holidays (copied from int_employment_terms)
             when lhc.scale = 'weekly' then round(52.143 * lhc.rate, 2) --1y= 52.143 weeks (copied from int_employment_terms)
         end as base_annual_compensation,
         case
             when lhc.scale = 'annual' then lhc.estimated_usd_rate
             when lhc.scale = 'monthly' then lhc.estimated_usd_rate * 12
-            when (lhc.scale = 'biweekly' or lhc.scale = 'semimonthly') then round(52.143 / 2 * lhc.estimated_usd_rate, 2) --1y= 52.143 weeks x 2 (copied from int_employment_terms)
+            when (lhc.scale = 'biweekly') then round(52.143 / 2 * lhc.estimated_usd_rate, 2) --1y= 52.143 weeks x 2 (copied from int_employment_terms)
+            when lhc.scale = 'semimonthly' then lhc.estimated_usd_rate * 24
             when lhc.scale = 'daily' then round(260 * lhc.estimated_usd_rate, 2) --1y= 260 working days excluding public holidays (copied from int_employment_terms)
             when lhc.scale = 'weekly' then round(52.143 * lhc.estimated_usd_rate, 2) --1y= 52.143 weeks (copied from int_employment_terms)
         end as estimated_usd_base_annual_compensation,
