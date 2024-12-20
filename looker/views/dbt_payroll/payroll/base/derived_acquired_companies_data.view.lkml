@@ -129,8 +129,8 @@ view: derived_acquired_companies_data {
         left join analytics.platform.fact_admin_tags t
             on t.organization_id = e.organization_id
     where 1=1
-        and is_soft_gp_enabled = false
-        and has_embedded_payroll_enabled = false
+        and (e.is_soft_gp_enabled = false or e.is_soft_gp_enabled is null)
+        and (has_embedded_payroll_enabled = false or has_embedded_payroll_enabled is null)
         and month >= '2024-01-01'
         and (t.is_pay_group = false or t.is_pay_group is null)
     group by all)
