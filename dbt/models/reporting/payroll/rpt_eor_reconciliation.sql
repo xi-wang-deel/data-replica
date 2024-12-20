@@ -12,8 +12,8 @@
 {% set hourly_report_types = ['anytime_payroll_fee', 'deposit', 'local_collection_fee', 'management_fee'] %}
 
 /* creating a list of EOR entity ID to be added in report */
-/* ID 27644 = EOR SPAIN, 27670 = EOR CHILE, 27689 = EOR Deel South Africa */
-{% set validated_eor_entity_id = ['27670', '27644', '27689', '27673'] %} -- Todo: add a mapping of EOR ID and Country
+/* ID 27644 = EOR SPAIN, 27670 = EOR CHILE, 27689 = EOR Deel South Africa, 27673 = Deel Korea Ltd, 27672 = EOR Canada */
+{% set validated_eor_entity_id = ['27670', '27644', '27689', '27673', '27672'] %} -- Todo: add a mapping of EOR ID and Country
 
 with date_spine as (
     select distinct first_day_of_month from {{ ref('dim_date') }}
@@ -122,56 +122,93 @@ invoice_off_cycle as (
 
 /* Some cycles, specially OFF CYCLES can create more than one G2N report item ID per contract per cycle
    The idea to have an  array agg for the field is to keep the data at G2N report level for each contract
-    and therefore match the cycle amount from G2N document with invoice amount without duplicating records
+    and therefore match the cycle amount from G2N document with invoice amount without duplicating records.
+    REGULAR cycles could generate G2N in monthly or biweekly frequency. The next two CTEs is to prepare the G2N data for both frequencies
 */
-g2n_regular_cycles as ( -- todo: simplify the logic of getting g2n regular and off cycle in different ctes
+
+prep_g2n_regular_cycles as (
     select
-        r.payroll_event_external_id,
+        ri.*,
+        /*
+            payroll_event_external_id should be in string format to be used by OFF CYCLE records to join with OFF CYCLE invoices.
+            REGULAR records don't use this ID for downstream transformation so it can be kept as a list in string format
+        */
+        listagg(r.payroll_event_external_id, ' | ') within group (order by r.g2n_created_at asc)
+            over (partition by date_trunc(month, r.g2n_created_at), ri.contract_id)
+            as payroll_event_external_id,
         pc.payroll_legal_entity_id,
         pc.payroll_legal_entity_country_code,
         pc.payroll_event_type,
-        pc.cycle_start_date,
-        pc.cycle_end_date,
-        ri.contract_id,
-        ri.contract_oid,
-        ri.g2n_report_id,
-        array_agg(ri.g2n_report_item_id) within group (order by ri.created_at asc, ri.g2n_report_item_id asc) as g2n_report_item_id,
-        max(ri.base_salary) as base_salary,
-        sum(ri.gross_pay) as gross_pay,
-        sum(ri.remote_working_expenses) as remote_working_expenses,
-        sum(ri.expense_reimbursement_not_taxable) as expense_reimbursement_not_taxable,
-        sum(ri.wage_additions___country_specific) as wage_additions___country_specific,
-        sum(ri.eor_ops_employer_contributions) as eor_ops_employer_contributions,
-        sum(ri.bonus___country_specific) as bonus___country_specific,
-        sum(ri.net_addition) as net_addition,
-        sum(ri.eor_ops_vacation_accrual_payout) as eor_ops_vacation_accrual_payout,
-        sum(ri.total_severance_pay) as total_severance_pay,
-        sum(ri.eor_ops_severance_payout) as eor_ops_severance_payout,
-        sum(ri.private_medical_insurance) as private_medical_insurance,
-        sum(ri.health_and_safety_training) as health_and_safety_training,
-        sum(ri._13th_14th_month) as _13th_14th_month,
-        sum(ri.bonus___other) as bonus___other,
-        sum(ri.sign_on_bonus) as sign_on_bonus,
-        sum(ri.bonus_payment) as bonus_payment,
-        sum(ri.taxable_allowance___other) as taxable_allowance___other,
-        sum(ri.allowance___other) as allowance___other,
-        sum(ri.other_taxes_er) as other_taxes_er,
-        sum(ri.er___social_security) as er___social_security,
-        sum(ri.health__wellness_allowance) as health__wellness_allowance,
-        sum(ri.remote_work_allowance) as remote_work_allowance,
-        sum(ri.life_insurance_benefit) as life_insurance_benefit,
-        sum(ri.funding_amount) as funding_amount,
-        sum(ri.expenses) as expenses,
-        sum(ri.healthcare_benefit_in_kind) as healthcare_benefit_in_kind,
-        sum(ri.life_insurance) as life_insurance,
-        sum(ri.expenses_net) as expenses_net
-
+        /*
+            invoice connects with payment database that is MONTHLY regardless of the G2N generation being MONTHLY or BIWEEKLY.
+            Therefore I am adjusting the cycle start date of both cycles to be YYYY-MM-01 and cycle end date to be YYYY-MM-LAST_DAY
+             what makes it possible to join downstream with payment and invoice data.
+        */
+        date_trunc(month, pc.cycle_start_date) as cycle_start_date,
+        last_day(pc.cycle_end_date, month) as cycle_end_date
     from {{ ref('gross_to_net_payroll_report_items') }} as ri
         inner join {{ ref('gross_to_net_payroll_reports') }} as r
             on ri.g2n_report_id = r.g2n_report_id
         inner join {{ ref('fact_payroll_cycles') }} as pc
             on r.payroll_event_external_id = pc.payroll_event_id
-    where pc.payroll_event_type = 'REGULAR'
+    where
+        pc.payroll_event_type = 'REGULAR'
+        and ri.contract_id is not null
+),
+
+/*
+    CTE to aggregate G2N data to have one line per contract per month. The CTE above prepared BIWEEKLY cycles
+    in which the same contract has two cycles in the same month.
+*/
+g2n_regular_cycles as (
+    select
+        payroll_event_external_id,
+        payroll_legal_entity_id,
+        payroll_legal_entity_country_code,
+        payroll_event_type,
+        cycle_start_date,
+        cycle_end_date,
+        contract_id,
+        contract_oid,
+        listagg(g2n_report_id, ' | ') within group (order by g2n_report_id asc) as g2n_report_id,
+        array_agg(g2n_report_item_id) within group (order by created_at asc, g2n_report_item_id asc) as g2n_report_item_id,
+        sum(base_salary) as base_salary,
+        sum(gross_pay) as gross_pay,
+        sum(remote_working_expenses) as remote_working_expenses,
+        sum(expense_reimbursement_not_taxable) as expense_reimbursement_not_taxable,
+        sum(wage_additions___country_specific) as wage_additions___country_specific,
+        sum(eor_ops_employer_contributions) as eor_ops_employer_contributions,
+        sum(bonus___country_specific) as bonus___country_specific,
+        sum(net_addition) as net_addition,
+        sum(eor_ops_vacation_accrual_payout) as eor_ops_vacation_accrual_payout,
+        sum(total_severance_pay) as total_severance_pay,
+        sum(eor_ops_severance_payout) as eor_ops_severance_payout,
+        sum(private_medical_insurance) as private_medical_insurance,
+        sum(health_and_safety_training) as health_and_safety_training,
+        sum(_13th_14th_month) as _13th_14th_month,
+        sum(bonus___other) as bonus___other,
+        sum(sign_on_bonus) as sign_on_bonus,
+        sum(bonus_payment) as bonus_payment,
+        sum(taxable_allowance___other) as taxable_allowance___other,
+        sum(allowance___other) as allowance___other,
+        sum(other_taxes_er) as other_taxes_er,
+        sum(er___social_security) as er___social_security,
+        sum(health__wellness_allowance) as health__wellness_allowance,
+        sum(remote_work_allowance) as remote_work_allowance,
+        sum(life_insurance_benefit) as life_insurance_benefit,
+        sum(funding_amount) as funding_amount,
+        sum(expenses) as expenses,
+        sum(healthcare_benefit_in_kind) as healthcare_benefit_in_kind,
+        sum(life_insurance) as life_insurance,
+        sum(expenses_net) as expenses_net,
+        sum(notice_pay) as notice_pay,
+        sum(sales_commission_transaction_bonus) as sales_commission_transaction_bonus,
+        sum(allianz_health_ins) as allianz_health_ins,
+        sum(allianz_life_ins) as allianz_life_ins,
+        sum(allowance_txb) as allowance_txb,
+        sum(er_rrsp) as er_rrsp
+
+    from prep_g2n_regular_cycles
     group by all
 ),
 
@@ -191,7 +228,7 @@ g2n_off_cycles as (
         ri.contract_oid,
         ri.g2n_report_id,
         array_agg(ri.g2n_report_item_id) within group (order by ri.created_at asc) as g2n_report_item_id,
-        max(ri.base_salary) as base_salary,
+        sum(ri.base_salary) as base_salary,
         sum(ri.gross_pay) as gross_pay,
         sum(ri.remote_working_expenses) as remote_working_expenses,
         sum(ri.expense_reimbursement_not_taxable) as expense_reimbursement_not_taxable,
@@ -219,14 +256,22 @@ g2n_off_cycles as (
         sum(ri.expenses) as expenses,
         sum(ri.healthcare_benefit_in_kind) as healthcare_benefit_in_kind,
         sum(ri.life_insurance) as life_insurance,
-        sum(ri.expenses_net) as expenses_net
+        sum(ri.expenses_net) as expenses_net,
+        sum(ri.notice_pay) as notice_pay,
+        sum(ri.sales_commission_transaction_bonus) as sales_commission_transaction_bonus,
+        sum(ri.allianz_health_ins) as allianz_health_ins,
+        sum(ri.allianz_life_ins) as allianz_life_ins,
+        sum(ri.allowance_txb) as allowance_txb,
+        sum(ri.er_rrsp) as er_rrsp
 
     from {{ ref('gross_to_net_payroll_report_items') }} as ri
         inner join {{ ref('gross_to_net_payroll_reports') }} as r
             on ri.g2n_report_id = r.g2n_report_id
         inner join {{ ref('fact_payroll_cycles') }} as pc
             on r.payroll_event_external_id = pc.payroll_event_id
-    where pc.payroll_event_type = 'OFFCYCLE'
+    where
+        pc.payroll_event_type = 'OFFCYCLE'
+        and ri.contract_id is not null
     group by all
 ),
 
@@ -305,10 +350,6 @@ reconciliation as ( -- TODO: separate offcycle from regular cycle logic
             when
                 ig2n.invoice_component_type = 'total'
                 then
-                    /*
-                        Indirect calculation of employer contribution for EOR Spain in Au-24
-                        For some reason this month is the only one with value 0 in field employer contribution which is wrong
-                    */
                     iff(ig2n.eor_ops_employer_contributions > 0, ig2n.eor_ops_employer_contributions, ig2n.er___social_security + ig2n.other_taxes_er)
                     + ig2n.gross_pay -- gross pay = base salary + other additions; for offcycles gross pay should be calculated using other components
                     + ig2n.net_addition
@@ -316,15 +357,17 @@ reconciliation as ( -- TODO: separate offcycle from regular cycle logic
                     + ig2n.expenses_net
                     + ig2n.expense_reimbursement_not_taxable
                     + ig2n.health_and_safety_training
-                    + iff(ig2n.payroll_event_type = 'REGULAR', 0, ig2n.eor_ops_vacation_accrual_payout)
-                    + iff(ig2n.total_severance_pay > 0 and ig2n.payroll_event_type = 'REGULAR', 0, ig2n.eor_ops_severance_payout)
                     + ig2n.healthcare_benefit_in_kind
                     + ig2n.life_insurance
                     - ig2n.remote_work_allowance -- it is counted inside gross pay
 
             when ig2n.invoice_component_type = 'allowance'
                 then
-                    ig2n.remote_working_expenses + ig2n.net_addition + ig2n.taxable_allowance___other + ig2n.allowance___other
+                    case
+                        when ig2n.payroll_legal_entity_id = '27672' then ig2n.allowance_txb
+                        when ig2n.payroll_legal_entity_id = '27644' then ig2n.allowance___other
+                        else ig2n.remote_working_expenses + ig2n.net_addition + ig2n.taxable_allowance___other + ig2n.allowance___other
+                    end
             when
                 ig2n.invoice_component_type = 'employer_cost'
                 then
@@ -353,16 +396,47 @@ reconciliation as ( -- TODO: separate offcycle from regular cycle logic
             when ig2n.invoice_component_type = 'work' then ig2n.base_salary
             when ig2n.invoice_component_type = 'bonus'
                 then
-                    ig2n.bonus___country_specific + ig2n.bonus___other + ig2n.sign_on_bonus + ig2n.bonus_payment
-            when
-                ig2n.invoice_component_type = 'health_allowance'
-                then ig2n.private_medical_insurance + ig2n.health__wellness_allowance + ig2n.healthcare_benefit_in_kind
+                    case
+                        when
+                            ig2n.payroll_legal_entity_id = '27670' and date_spine.first_day_of_month >= '2024-04-01'
+                            then ig2n.bonus___country_specific + ig2n.bonus___other + ig2n.bonus_payment
+                        else ig2n.bonus___country_specific + ig2n.bonus___other + ig2n.bonus_payment + ig2n.sales_commission_transaction_bonus
+                    end
+            when ig2n.invoice_component_type = 'health_allowance'
+                then
+                    case
+                        when ig2n.payroll_legal_entity_id = '27673' then ig2n.allianz_health_ins
+                        else ig2n.private_medical_insurance + ig2n.health__wellness_allowance + ig2n.healthcare_benefit_in_kind
+                    end
             when ig2n.invoice_component_type = 'accrued_holiday' then ig2n.eor_ops_vacation_accrual_payout
             when ig2n.invoice_component_type = 'severance' then ig2n.eor_ops_severance_payout
             when ig2n.invoice_component_type = '13th_14th_month_salary' then ig2n._13th_14th_month
-            when ig2n.invoice_component_type = 'life_insurance' then ig2n.life_insurance_benefit + ig2n.life_insurance
+            when ig2n.invoice_component_type = 'life_insurance'
+                then
+                    case
+                        when ig2n.payroll_legal_entity_id = '27673' then ig2n.allianz_life_ins
+                        else ig2n.life_insurance_benefit + ig2n.life_insurance
+                    end
+            -- to address records for EOR South Africa (27689)
+            when ig2n.invoice_component_type = 'other' then ig2n.notice_pay
+            when ig2n.invoice_component_type = 'pension'
+                then
+                    case
+                        when ig2n.payroll_legal_entity_id = '27672' then ig2n.er_rrsp --mapped for Canada
+                        else 0 -- to be mapped other countries
+                    end
+            when ig2n.invoice_component_type = 'signing_bonus'
+                then
+                    case
+                        when ig2n.payroll_legal_entity_id = '27644' then ig2n.sign_on_bonus
+                        /* few records with invoice signing_bonus and G2N considering bonus country specific as bonus value */
+                        when ig2n.payroll_legal_entity_id = '27670' then ig2n.sign_on_bonus + ig2n.bonus___country_specific
+                        /* few records have signing_bonus in invoice with G2N bonus_payment matching the value */
+                        when ig2n.payroll_legal_entity_id in ('27689', '27673') then ig2n.bonus_payment
+                    end
 
             else 0
+
         end as g2n_amount,
 
         ig2n.funding_amount as g2n_funding_amount,

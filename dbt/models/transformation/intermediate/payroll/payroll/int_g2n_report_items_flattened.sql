@@ -39,7 +39,8 @@
         'Allowance - Other', 'Other Taxes ER', 'ER - Social Security',
         'Health & Wellness Allowance', 'Remote Work Allowance', 'Life insurance benefit',
         'Expenses', 'Healthcare Benefit in Kind', 'Life Insurance', 'Other Allowances',
-        'Expenses (Net)'
+        'Expenses (Net)', 'Notice Pay', 'Sales Commission/Transaction Bonus',
+        'Allianz Health Ins', 'Allianz Life Ins', 'ALLOWANCE_TXB', 'ER_RRSP'
     ]
 -%}
 
@@ -234,7 +235,13 @@ coalescing_transformed_fields as (
         expenses,
         healthcare_benefit_in_kind,
         life_insurance,
-        expenses_net
+        expenses_net,
+        notice_pay,
+        sales_commission_transaction_bonus,
+        allianz_health_ins,
+        allianz_life_ins,
+        allowance_txb,
+        er_rrsp
 
     from all_transformed_fields
 ),
@@ -286,6 +293,12 @@ final as (
         coalesce(ctf.healthcare_benefit_in_kind, 0) as healthcare_benefit_in_kind,
         coalesce(ctf.life_insurance, 0) as life_insurance,
         coalesce(ctf.expenses_net, 0) as expenses_net,
+        coalesce(ctf.notice_pay, 0) as notice_pay,
+        coalesce(ctf.sales_commission_transaction_bonus, 0) as sales_commission_transaction_bonus,
+        coalesce(ctf.allianz_health_ins, 0) as allianz_health_ins,
+        coalesce(ctf.allianz_life_ins, 0) as allianz_life_ins,
+        coalesce(ctf.allowance_txb, 0) as allowance_txb,
+        coalesce(ctf.er_rrsp, 0) as er_rrsp,
 
         -- Booleans
 

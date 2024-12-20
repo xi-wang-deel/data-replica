@@ -56,6 +56,12 @@ with final as (
         healthcare_benefit_in_kind,
         life_insurance,
         expenses_net,
+        notice_pay,
+        sales_commission_transaction_bonus,
+        allianz_health_ins,
+        allianz_life_ins,
+        allowance_txb,
+        er_rrsp,
 
         -- Booleans
         -- Dates

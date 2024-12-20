@@ -178,3 +178,27 @@ Life insurance g2n component
 {% docs int_g2n_report_items_flattened___expenses_net %}
 Expense G2N component
 {% enddocs %}
+
+{% docs int_g2n_report_items_flattened___notice_pay %}
+Notice pay G2N component
+{% enddocs %}
+
+{% docs int_g2n_report_items_flattened___sales_commission_transaction_bonus %}
+Sales commission bonus G2N component
+{% enddocs %}
+
+{% docs int_g2n_report_items_flattened___allianz_health_ins %}
+Health insurance G2N component 
+{% enddocs %}
+
+{% docs int_g2n_report_items_flattened___allianz_life_ins %}
+Life insurance G2N component
+{% enddocs %}
+
+{% docs int_g2n_report_items_flattened___allowance_txb %}
+Allowance G2N component
+{% enddocs %}
+
+{% docs int_g2n_report_items_flattened___er_rrsp %}
+Pension G2N component 
+{% enddocs %}

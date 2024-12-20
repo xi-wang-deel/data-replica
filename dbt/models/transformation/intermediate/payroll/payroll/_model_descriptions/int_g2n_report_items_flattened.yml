@@ -178,4 +178,29 @@ models:
 
       - name: expenses_net
         description: |
-          {{ doc("int_g2n_report_items_flattened___expenses_net") }}          
+          {{ doc("int_g2n_report_items_flattened___expenses_net") }}  
+
+      - name: notice_pay
+        description: |
+          {{ doc("int_g2n_report_items_flattened___notice_pay") }}  
+
+      - name: sales_commission_transaction_bonus
+        description: |
+          {{ doc("int_g2n_report_items_flattened___sales_commission_transaction_bonus") }}  
+
+      - name: allianz_health_ins
+        description: |
+          {{ doc("int_g2n_report_items_flattened___allianz_health_ins") }}  
+
+      - name: allianz_life_ins
+        description: |
+          {{ doc("int_g2n_report_items_flattened___allianz_life_ins") }}            
+
+      - name: allowance_txb
+        description: |
+          {{ doc("int_g2n_report_items_flattened___allowance_txb") }}            
+
+      - name: allianz_life_ins
+        description: |
+          {{ doc("int_g2n_report_items_flattened___er_rrsp") }}            
+
