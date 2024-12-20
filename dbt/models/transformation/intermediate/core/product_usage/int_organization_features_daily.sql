@@ -350,46 +350,55 @@ api__count_active_orgs as (
 
 fintech__count_paid_invoices_w_billing_credits as (
     select
-        created_at::date as start_date,
-        created_at::date as end_date, -- measuring occurrence as instance in time
-        organization_id,
+        org.reporting_date as start_date,
+        org.reporting_date as end_date, -- measuring occurrence as instance in time
+        org.organization_id,
         'fintech' as feature_category,
         'client_payment_billing_credits' as feature_name,
         'count_paid_invoices_w_billing_credits' as metric_name,
         count(*) as metric_result
-    from {{ ref('int_payment_statements') }}
+    from daily_organization_spine as org
+        left join {{ ref('int_payment_statements') }} as ps
+            on
+                org.organization_id = ps.organization_id
+                -- we want to be able to count occurences in the last 30 days to be able to report on monthly
+                and ps.created_at::date between org.reporting_date::date - 30 and org.reporting_date::date
     where
-        status = 'paid'
-        and fee_credit_applied > 0
+        ps.status = 'paid'
+        and ps.fee_credit_applied > 0
     group by all
 ),
 
 fintech__count_invoices_w_prefunded_balance as (
     select
-        created_at::date as start_date,
-        created_at::date as end_date, -- measuring occurrence as instance in time
-        organization_id,
+        org.reporting_date as start_date,
+        org.reporting_date as end_date, -- measuring occurrence as instance in time
+        org.organization_id,
         'fintech' as feature_category,
         'client_payment_prefunding' as feature_name,
         'count_invoices_w_prefunded_balance' as metric_name,
         count(*) as metric_result
-    from {{ ref('int_child_invoices') }}
+    from daily_organization_spine as org
+        left join {{ ref('int_child_invoices') }} as ci
+            on
+                org.organization_id = ci.organization_id
+                and ci.created_at::date between org.reporting_date::date - 30 and org.reporting_date::date
     where
-        status = 'paid'
-        and type = 'PREPAID_FUNDING_STATEMENT'
+        ci.status = 'paid'
+        and ci.type = 'PREPAID_FUNDING_STATEMENT'
     group by all
 ),
 
 fintech__count_invoices_paid_w_netx_fee as (
     select
-        i.created_at::date as start_date,
-        i.created_at::date as end_date, -- measuring occurrence as instance in time
-        i.organization_id,
+        org.reporting_date as start_date,
+        org.reporting_date as end_date, -- measuring occurrence as instance in time
+        org.organization_id,
         'fintech' as feature_category,
         'client_payment_netx_fee' as feature_name,
         'count_invoices_paid_w_netx_fee' as metric_name,
         count(*) as metric_result
-    from {{ ref('stg_deel_public__service_reports') }} as sr
+    from daily_organization_spine as org
         left join (
                 {{ dbt_utils.union_relations([
                     ref('int_child_invoices'),
@@ -398,7 +407,11 @@ fintech__count_invoices_paid_w_netx_fee as (
                     ref('int_credit_notes')
                 ]) }}
         ) as i
-            on sr.invoice_id = i.invoice_id
+            on
+                org.organization_id = i.organization_id
+                and i.created_at::date between org.reporting_date::date - 30 and org.reporting_date::date
+        left join {{ ref('stg_deel_public__service_reports') }} as sr
+            on i.invoice_id = sr.invoice_id
     where
         i.status = 'paid'
         and sr.type = 'netx_fee'
@@ -737,14 +750,14 @@ equity__count_hris_profiles_eor_equity_enabled as (
 
 fintech__count_orgs_w_lpf_fee as (
     select
-        i.created_at::date as start_date,
-        i.created_at::date as end_date, -- measuring occurrence as instance in time
-        i.organization_id,
+        org.reporting_date as start_date,
+        org.reporting_date as end_date, -- measuring occurrence as instance in time
+        org.organization_id,
         'fintech' as feature_category,
         'client_late_payment_fee' as feature_name,
         'cnt_invoices_w_paid_lpf' as metric_name,
         count(*) as metric_result
-    from {{ ref('stg_deel_public__service_reports') }} as sr
+    from daily_organization_spine as org
         inner join (
                 {{ dbt_utils.union_relations([
                     ref('int_child_invoices'),
@@ -753,7 +766,11 @@ fintech__count_orgs_w_lpf_fee as (
                     ref('int_credit_notes')
                 ]) }}
         ) as i
-            on sr.invoice_id = i.invoice_id
+            on
+                org.organization_id = i.organization_id
+                and i.created_at::date between org.reporting_date::date - 30 and org.reporting_date::date
+        left join {{ ref('stg_deel_public__service_reports') }} as sr
+            on i.invoice_id = sr.invoice_id
     where
         i.status = 'paid'
         and sr.type = 'finance_late_payment_fee'
@@ -762,47 +779,58 @@ fintech__count_orgs_w_lpf_fee as (
 
 fintech__count_orgs_w_client_balances as (
     select
-        bt.created_at::date as start_date,
-        bt.created_at::date as end_date, -- measuring occurrence as instance in time
-        bt.organization_id,
+        org.reporting_date as start_date,
+        org.reporting_date as end_date, -- measuring occurrence as instance in time
+        org.organization_id,
         'fintech' as feature_category,
         'client_w_client_balances' as feature_name,
         'cnt_client_balance_transactions' as metric_name,
         count(*) as metric_result
-    from {{ ref('int_client_balance_transactions') }} as bt
+    from daily_organization_spine as org
+        inner join {{ ref('int_client_balance_transactions') }} as bt
+            on
+                org.organization_id = bt.organization_id
+                and bt.created_at::date between org.reporting_date::date - 30 and org.reporting_date::date
     group by all
 ),
 
 fintech__count_orgs_w_pull_payment_method as (
     select
-        paid_at::date as start_date,
-        paid_at::date as end_date, -- measuring occurrence as instance in time
-        organization_id,
+        org.reporting_date as start_date,
+        org.reporting_date as end_date, -- measuring occurrence as instance in time
+        org.organization_id,
         'fintech' as feature_category,
         'client_w_pull_payment_method' as feature_name,
         'cnt_client_pull_payment_org' as metric_name,
         1 as metric_result
-    from {{ ref('int_payment_statements') }}
+    from daily_organization_spine as org
+        left join {{ ref('int_payment_statements') }} as ps
+            on
+                org.organization_id = ps.organization_id
+                and ps.paid_at::date between org.reporting_date::date - 30 and org.reporting_date::date
     where
-        status = 'paid'
-        and payment_method_type = 'pull'
+        ps.status = 'paid'
+        and ps.payment_method_type = 'pull'
     group by all
 ),
 
 fintech__count_orgs_w_push_payment_method as (
     select
-        paid_at::date as start_date,
-        paid_at::date as end_date, -- measuring occurrence as instance in time
-        organization_id,
+        org.reporting_date as start_date,
+        org.reporting_date as end_date, -- measuring occurrence as instance in time
+        org.organization_id,
         'fintech' as feature_category,
         'client_w_push_payment_method' as feature_name,
         'cnt_client_push_payment_org' as metric_name,
         1 as metric_result
-    from {{ ref('int_payment_statements') }}
+    from daily_organization_spine as org
+        left join {{ ref('int_payment_statements') }} as ps
+            on
+                org.organization_id = ps.organization_id
+                and ps.paid_at::date between org.reporting_date::date - 30 and org.reporting_date::date
     where
-        status = 'paid'
-        and type != 'REFUND_STATEMENT'
-        and payment_method_type = 'push'
+        ps.status = 'paid'
+        and ps.payment_method_type = 'push'
     group by all
 ),
 
