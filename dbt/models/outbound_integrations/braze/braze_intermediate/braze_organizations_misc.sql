@@ -107,6 +107,29 @@ legal_entity_country as (
     group by 1
 ),
 
+recomendation_engine as (
+    select
+        organization_id,
+        product,
+        row_number() over (partition by organization_id order by recommendation_score desc) as rec_rank
+    from
+        {{ ref('product_recs') }}
+    where
+        adoption_status = 'no_adoption'
+),
+
+recomendation_engine_lists as (
+    select
+        organization_id,
+        listagg(case when rec_rank = 1 then product end, ', ') within group (order by product) as top_recommended_product,
+        listagg(case when rec_rank <= 2 then product end, ', ') within group (order by product) as top_2_highest_recommended_products,
+        listagg(case when rec_rank <= 3 then product end, ', ') within group (order by product) as top_3_highest_recommended_products
+    from
+        recomendation_engine
+    group by
+        all
+),
+
 final as (
     select
         organizations.organization_id,
@@ -121,7 +144,10 @@ final as (
         deel_hr_activation.dhr_aha_date,
         deel_hr_activation.dhr_habit_date,
         golden_deel.is_golden_organization,
-        legal_entity_country.legal_entity_country_list
+        legal_entity_country.legal_entity_country_list,
+        recomendation_engine_lists.top_recommended_product,
+        recomendation_engine_lists.top_2_highest_recommended_products,
+        recomendation_engine_lists.top_3_highest_recommended_products
     from
         organizations
         left join time_off_requests
@@ -144,6 +170,8 @@ final as (
             on organizations.organization_id = golden_deel.organization_id
         left join legal_entity_country
             on organizations.organization_id = legal_entity_country.organization_id
+        left join recomendation_engine_lists
+            on organizations.organization_id = recomendation_engine_lists.organization_id
 )
 
 select * from final

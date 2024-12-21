@@ -316,5 +316,18 @@ models:
           
       - name: is_deel_it_enabled
         description: |
-          {{ doc("base_organization__is_deel_it_enabled") }}
+          {{ doc("base_organization__is_deel_it_enabled") }}     
+
+      - name: top_recommended_product
+        description: |
+          {{ doc("braze_users_organizations__top_recommended_product") }}
+
+      - name: top_2_highest_recommended_products
+        description: |
+          {{ doc("braze_users_organizations__top_2_highest_recommended_products") }}
+
+      - name: top_3_highest_recommended_products
+        description: |
+          {{ doc("braze_users_organizations__top_3_highest_recommended_products") }}
+          
           

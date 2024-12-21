@@ -97,3 +97,16 @@ True if the highest number of days between the due date and current date, pulled
 {% docs braze_users_organizations__legal_entity_country_list %}
 Aggregated list of codes of the countries in which an org has legal entities in
 {% enddocs %}
+
+{% docs braze_users_organizations__top_recommended_product %}
+The highest recommended product for an organization, as determined by the product recommendation engine
+{% enddocs %}
+
+{% docs braze_users_organizations__top_2_highest_recommended_products %}
+A comma-separated list containing the top two recommended products for an organization, as determined by the product recommendation engine
+{% enddocs %}
+
+{% docs braze_users_organizations__top_3_highest_recommended_products %}
+A comma-separated list containing the top three recommended products for an organization, as determined by the product recommendation engine
+{% enddocs %}
+
