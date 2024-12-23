@@ -7,11 +7,16 @@
   )
 }}
 
-{% set steps = dbt_utils.get_column_values(
+{% set steps_raw = dbt_utils.get_column_values(
         table=ref('int_organization_onboarding_steps'),
         column='lower(current_step)',
         default=['None']
 ) %}
+
+{% set steps_with_cleaned = [] %} -- This is very fragile logic due to upstream Eng changes in product, like a '-' column value. Adding this step as a fix for recurring pipeline errors
+{% for step in steps_raw %}
+    {% set _ = steps_with_cleaned.append({'raw': step, 'cleaned': step.replace('-', '_')}) %}
+{% endfor %}
 
 {% set checklist_types = dbt_utils.get_column_values(
         table=ref('int_organization_onboarding_steps'),
@@ -145,11 +150,11 @@ pivot_steps as (
         organization_id,
         organization_created_at,
         profile_type,
-        {% for step in steps %}
-            max(case when current_step = '{{ step }}' then current_step_completed_at end) as {{ step }}_step_at,
+        {% for step in steps_with_cleaned %}
+            max(case when current_step = '{{ step.raw }}' then current_step_completed_at end) as {{ step.cleaned }}_step_at,
         {% endfor %}
-        {% for step in steps %}
-            {{ step }}_step_at is not null as is_{{ step }}_step_completed,
+        {% for step in steps_with_cleaned %}
+            {{ step.cleaned }}_step_at is not null as is_{{ step.cleaned }}_step_completed,
         {% endfor %}
         max(case when current_step = 'first_profile_completed' then current_step_completed_at end) as first_profile_completed_at,
         max(current_step != 'connect_integrations' and checklist_type = 'set_up_basics' and is_new_setup_basics_onboarding)
@@ -199,11 +204,11 @@ pre_final as (
         {% for checklist_type in checklist_types %}
             pivot_earliest_step.earliest_{{ checklist_type }}_step_completed_at,
         {% endfor %}
-        {% for step in steps %}
-            pivot_steps.{{ step }}_step_at,
+        {% for step in steps_with_cleaned %}
+            pivot_steps.{{ step.cleaned }}_step_at,
         {% endfor %}
-        {% for step in steps %}
-            pivot_steps.is_{{ step }}_step_completed
+        {% for step in steps_with_cleaned %}
+            pivot_steps.is_{{ step.cleaned }}_step_completed
         {% if not loop.last %}, {% endif %}
         {% endfor %}
     from pivot_steps
