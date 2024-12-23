@@ -4,8 +4,66 @@ models:
   - name: int_zendesk_support_deel__jira_links
     config:
       group: ops
+    description:  |
+
+      Table description
+
     columns:
       - name: link_id
+        description: |
+          {{ doc("int_zendesk_support_deel__jira_links__link_id") }}
         data_tests:
           - not_null
           - unique
+
+      - name: first_incorrectly_escalated_jira_user_id
+        description: |
+          {{ doc("int_zendesk_support_deel__jira_links__first_incorrectly_escalated_jira_user_id") }}
+
+      - name: jira_issue_id
+        description: |
+          {{ doc("int_zendesk_support_deel__jira_links__jira_issue_id") }}
+
+      - name: ticket_id
+        description: |
+          {{ doc("int_zendesk_support_deel__jira_links__ticket_id") }}
+
+      - name: correct_team
+        description: |
+          {{ doc("int_zendesk_support_deel__jira_links__correct_team") }}
+
+      - name: issue_type
+        description: |
+          {{ doc("jira_deel_issue__issue_type") }}
+
+      - name: jira_issue_key
+        description: |
+          {{ doc("int_zendesk_support_deel__jira_links__jira_issue_key") }}
+
+      - name: status_category
+        description: |
+          {{ doc("jira_deel_status_category__name") }}
+
+      - name: team_owning_the_request
+        description: |
+          {{ doc("int_zendesk_support_deel__jira_links__team_owning_the_request") }}
+
+      - name: was_incorrectly_escalated
+        description: |
+          {{ doc("int_zendesk_support_deel__jira_links__was_incorrectly_escalated") }}
+
+      - name: first_incorrectly_escalated_at
+        description: |
+          {{ doc("int_zendesk_support_deel__jira_links__first_incorrectly_escalated_at") }}
+
+      - name: jira_link_created_at
+        description: |
+          {{ doc("int_zendesk_support_deel__jira_links__jira_link_created_at") }}
+
+      - name: jira_link_updated_at
+        description: |
+          {{ doc("int_zendesk_support_deel__jira_links__jira_link_updated_at") }}
+
+      - name: jira_resolved_at
+        description: |
+          {{ doc("int_zendesk_support_deel__jira_links__jira_resolved_at") }}

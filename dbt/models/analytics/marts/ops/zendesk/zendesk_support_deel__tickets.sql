@@ -52,8 +52,8 @@ ticket_movements as ( -- CTE to get the movement events and rename them for read
         event_ending_value_name as moved_to_group,
         event_starting_name as moved_from_level,
         event_ending_name as moved_to_level,
-        iff(contains(linked_ticket_id, '-'), 'jira', 'zendesk') as moved_to_tool, -- this should be moved back upstream
-        iff(contains(original_ticket_id, '-'), 'jira', 'zendesk') as moved_from_tool -- this should be moved back upstream
+        iff(contains(linked_ticket_id::string, '-'), 'jira', 'zendesk') as moved_to_tool, -- this should be moved back upstream
+        iff(contains(original_ticket_id::string, '-'), 'jira', 'zendesk') as moved_from_tool -- this should be moved back upstream
     from
         events_history
     where
@@ -78,7 +78,7 @@ calcom_bookings as (
 
 movements_from_original as ( -- this captures all tickets that started a movement (eg. the original ticket of an escalation) and aggregates
     select
-        original_ticket_id,
+        original_ticket_id::string as original_ticket_id,
         is_movement_from_root as is_root_ticket,
         min(moved_at) as first_escalated_at,
         count_if(movement_type = 'escalation') as direct_escalations_from_ticket,
@@ -88,7 +88,8 @@ movements_from_original as ( -- this captures all tickets that started a movemen
         max_by(moved_to_group, moved_at) as last_escalated_to_group,
         max_by(moved_to_level, moved_at) as last_escalated_to_level
     from ticket_movements
-
+    where
+        moved_from_tool = 'zendesk' --filter out jira tickets as these cannot be joined
     group by all
 ),
 
@@ -714,6 +715,6 @@ from
     left join calcom_bookings as calcom
         on t.ticket_id = calcom.zendesk_ticket_id
     left join movements_from_original as movements_from_orig
-        on t.ticket_id = movements_from_orig.original_ticket_id
+        on t.ticket_id::string = movements_from_orig.original_ticket_id::string
     left join movements_to_linked
         on t.ticket_id::string = movements_to_linked.linked_ticket_id::string

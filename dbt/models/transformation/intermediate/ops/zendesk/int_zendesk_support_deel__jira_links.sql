@@ -6,16 +6,37 @@
     tags = ['zendesk_support']
 ) }}
 
-with jira_datapoints as (
+with
+
+incorrectly_requested as (
+    select
+        issue_id,
+        min(case when field_value_raw = '11014' then field_updated_at end) as first_incorrectly_escalated_at,
+        min_by(author_id, case when field_value_raw = '11014' then field_updated_at end) as first_incorrectly_escalated_user_id,
+        min_by(field_value_name, case when field_id = 'customfield_10413' then field_updated_at end) as correct_team
+    from
+        {{ ref('base_jira_deel__field_history') }}
+    where
+        field_value_raw = '11014' -- this is the "incorrectly requested" entry for for the field "corresponding_type_of_this_request"
+        or field_id = 'customfield_10413' -- this is the "reason" for incorrect escalations
+    group by 1
+),
+
+jira_datapoints as (
     select
         ji.issue_id,
         iff(ji.corresponding_type_of_this_request = 'Incorrectly Requested', true, false) as was_incorrectly_escalated,
         ji.status_category,
         coalesce(ji.team_owning_the_request, ji.sop_team) as team_owning_the_request,
         ji.issue_type,
-        ji.resolved_at
+        ji.resolved_at,
+        i.first_incorrectly_escalated_at,
+        i.first_incorrectly_escalated_user_id,
+        i.correct_team
     from
         {{ ref('int_jira_deel__issues') }} as ji
+        left join incorrectly_requested as i
+            on ji.issue_id = i.issue_id
 )
 
 select
@@ -24,12 +45,14 @@ select
     jl.link_id,
     jl.ticket_id,
     jl.issue_id as jira_issue_id,
+    ji.first_incorrectly_escalated_user_id as first_incorrectly_escalated_jira_user_id,
 
     -- Strings
     jl.issue_key as jira_issue_key,
     ji.status_category,
     ji.team_owning_the_request,
     ji.issue_type,
+    ji.correct_team,
 
     -- Numerics
 
@@ -43,7 +66,8 @@ select
     -- Timestamps
     jl.created_at as jira_link_created_at,
     jl.updated_at as jira_link_updated_at,
-    ji.resolved_at as jira_resolved_at
+    ji.resolved_at as jira_resolved_at,
+    ji.first_incorrectly_escalated_at
 
     -- Semi-structured data
 

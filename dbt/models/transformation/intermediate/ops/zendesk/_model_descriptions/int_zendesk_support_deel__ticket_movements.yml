@@ -7,6 +7,7 @@ models:
     description: |
       
       This model tracks movements between tickets in the form of escalations, transfers and followups.
+      Currently it contains escalations and deescalations (to ZD and Jira)
       One row per movement (unique by the original_ticket and new_ticket)
 
     columns:

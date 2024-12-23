@@ -35,6 +35,7 @@ tickets as (
         coalesce(t.is_declined_escalation_ticket, false) as is_escalation_declined,
         coalesce(t.tags_escalated_from_support, false) as is_escalated_from_support,
         t.tag_escalation_declined_at as escalation_declined_at,
+        t.tag_l1_incorrect_level_raise_at as incorrect_escalation_at,
         t.escalation_declined_user_id,
         t.escalation_decline_reason,
         t.is_tagged_customer_escalation as is_operational_escalation,
@@ -46,10 +47,23 @@ tickets as (
 
 jira_escalations as (
     select
-        *,
-        split(issue_type, ' - ')[0]::text as issue_type_team,
-        lower(replace(issue_type_team, ' ', '_')) as group_category
-    from {{ ref('int_zendesk_support_deel__jira_links') }}
+        jira.*,
+        users.zendesk_user_id as first_incorrectly_escalated_zendesk_user_id,
+        split(jira.issue_type, ' - ')[0]::text as issue_type_team,
+        lower(replace(issue_type_team, ' ', '_')) as group_category,
+        lower(replace(jira.correct_team, ' ', '_')) as correct_team_formatted,
+        'wrong_team_should_be_' || correct_team_formatted as incorrect_escalation_reason
+    from {{ ref('int_zendesk_support_deel__jira_links') }} as jira
+        left join {{ ref('int_deel_employees') }} as users
+            on jira.first_incorrectly_escalated_jira_user_id = users.jira_user_id
+),
+
+users as (
+    select
+        user_id,
+        name,
+        role
+    from {{ ref('int_zendesk_support_deel__users') }}
 ),
 
 escalated_tickets as (
@@ -110,13 +124,27 @@ movements as (
         'zendesk' as moved_from_tool,
         iff(c.escalated_issue_key is not null, 'jira', 'zendesk') as moved_to_tool,
         c.escalation_depth as chain_depth,
-        coalesce(e.is_incorrect_escalation, j.was_incorrectly_escalated, false) as is_incorrect_escalation,
-        coalesce(e.is_escalation_declined, false) as is_escalation_declined,
-        e.escalation_declined_at,
+        coalesce(
+            e.is_escalation_declined, -- new de-escalation macro tags
+            e.is_incorrect_escalation, -- old de-escalation macro tags
+            j.was_incorrectly_escalated, -- jira de-escalation indicator
+            false
+        ) as is_escalation_declined,
+        coalesce(
+            e.escalation_declined_at, -- new de-escalation macro tags
+            e.incorrect_escalation_at, -- old de-escalation macro tags
+            j.first_incorrectly_escalated_at -- jira de-escalation indicator
+        ) as escalation_declined_at,
         e.status,
         j.jira_resolved_at as jira_issue_resolved_at,
-        e.escalation_declined_user_id,
-        e.escalation_decline_reason,
+        coalesce(
+            e.escalation_declined_user_id, -- user ID of the agent who added the declined escalation tag
+            j.first_incorrectly_escalated_zendesk_user_id -- ZD user ID that aligns with the Jira user declining the escalation
+        ) as escalation_declined_user_id,
+        coalesce(
+            e.escalation_decline_reason, -- new escalation macro reason
+            j.incorrect_escalation_reason -- jira decline reason from "FOR INCORRECTLY REQUESTED - Where this ticket should have been created?" field
+        ) as escalation_decline_reason,
         case
             when e.is_operational_escalation = true
                 then 'rfi'
@@ -144,18 +172,18 @@ deescalations as ( -- This CTE creates records for each of the declined escalati
     select
         m.root_ticket_id,
         m.linked_ticket_id as original_ticket_id,
+        m.linked_issue_key as original_issue_key,
         m.original_ticket_id as linked_ticket_id,
         null as linked_issue_key,
         m.escalation_declined_user_id as movement_author_id,
         'deescalation' as movement_type,
-        m.moved_from_tool,
-        m.moved_to_tool,
+        m.moved_to_tool as moved_from_tool,
+        m.moved_from_tool as moved_to_tool,
         m.moved_to_level as moved_from_level,
         m.moved_from_level as moved_to_level,
         m.moved_to_group as moved_from_group,
         m.moved_from_group as moved_to_group,
         m.chain_depth - 1 as chain_depth,
-        false as is_incorrect_escalation,
         false as is_escalation_declined,
         m.escalation_declined_at as moved_at,
         null as jira_issue_resolved_at,
@@ -169,6 +197,7 @@ joined_movements as (
     select
         root_ticket_id,
         original_ticket_id,
+        null as original_issue_key,
         linked_ticket_id,
         linked_issue_key,
         movement_author_id,
@@ -180,7 +209,6 @@ joined_movements as (
         moved_from_group,
         moved_to_group,
         chain_depth,
-        is_incorrect_escalation,
         is_escalation_declined,
         moved_at,
         jira_issue_resolved_at,
@@ -196,8 +224,9 @@ joined_movements as (
 
 movement_end as (
     select
-        {{ dbt_utils.generate_surrogate_key(['movement.original_ticket_id', 'movement.linked_ticket_id', 'movement.linked_issue_key']) }}
-            as temp_unique_key,
+        {{ dbt_utils.generate_surrogate_key(
+            ['movement.original_ticket_id', 'movement.linked_ticket_id', 'movement.linked_issue_key', 'movement.original_issue_key']
+        ) }} as temp_unique_key,
         movement.root_ticket_id,
         movement.original_ticket_id,
         movement.linked_ticket_id,
@@ -218,9 +247,12 @@ movement_end as (
 final as (
     select
         -- IDs
-        {{ dbt_utils.generate_surrogate_key(['joined.original_ticket_id', 'joined.linked_ticket_id', 'joined.linked_issue_key']) }} as unique_key, -- whilst tickets can be deescalated (so original -> new and new -> original), each movement direction should only happen once
+        {{ dbt_utils.generate_surrogate_key(
+            ['joined.original_ticket_id', 'joined.linked_ticket_id', 'joined.linked_issue_key', 'joined.original_issue_key']
+        ) }} as unique_key, -- whilst tickets can be deescalated (so original -> new and new -> original), each movement direction should only happen once
         joined.root_ticket_id,
         joined.original_ticket_id,
+        joined.original_issue_key,
         joined.linked_ticket_id,
         joined.linked_issue_key,
         joined.movement_author_id,
@@ -234,6 +266,8 @@ final as (
         joined.moved_from_group,
         joined.moved_to_group,
         joined.movement_reason,
+        users.name as movement_author_name,
+        users.role as movement_author_role,
 
         -- Numerics
         joined.chain_depth,
@@ -241,7 +275,6 @@ final as (
         row_number() over (partition by joined.root_ticket_id order by joined.moved_at desc) as movement_order_desc,
 
         -- Booleans
-        joined.is_incorrect_escalation,
         joined.is_escalation_declined,
 
         -- Timestamps
@@ -251,11 +284,11 @@ final as (
     from
         joined_movements as joined
 
-        left join tickets as tickets
-            on joined.root_ticket_id = tickets.ticket_id
-
         left join movement_end as ending
             on unique_key = ending.temp_unique_key
+
+        left join users as users
+            on joined.movement_author_id = users.user_id
 )
 
 select *
