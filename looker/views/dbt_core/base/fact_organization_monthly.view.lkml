@@ -39,7 +39,6 @@ view: fact_organization_monthly {
   }
 
   dimension_group: reporting {
-    hidden:  no
     type: time
     timeframes: [month, quarter, year]
     convert_tz: no
@@ -50,7 +49,6 @@ view: fact_organization_monthly {
   }
 
   dimension: organization_id {
-    hidden:  no
     type: string
     sql: ${TABLE}.organization_id ;;
     description: "The id of each organization in the Deel platform"
@@ -90,6 +88,15 @@ view: fact_organization_monthly {
     sql: ${TABLE}.segment ;;
     description: "The segment (segment_c) currently assigned to the account_owner of the organization / account. This is pulled from the Salesforce User source."
     group_label: "Account owner info"
+  }
+
+  dimension: products_w_saas_revenue {
+    type: number
+    hidden: no
+    label: "# Products w/ SaaS Revenue"
+    view_label: ">> Core Monthly KPIs - by Org / BU / Product"
+    sql: ${TABLE}.products_w_saas_revenue ;;
+    description: "Number of products on which the organization has SaaS revenue in the observed month"
   }
 
 #}
@@ -307,6 +314,7 @@ view: fact_organization_monthly {
       is_organization_golden: "Yes"
     ]
   }
+
 
 #}
 

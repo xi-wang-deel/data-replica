@@ -832,6 +832,26 @@ dimension: has_product {
     value_format_name: percent_1
   }
 
+  measure: count_distinct_organizations_multi_product {
+    type: count_distinct
+    hidden: no
+    label: "# Organizations Multi-Product"
+    group_label: "Organizations"
+    view_label: ">> Core Monthly KPIs - by Org / BU / Product"
+    sql: ${organization_id} ;;
+    filters: [
+      fact_organization_monthly.products_w_saas_revenue: ">1",
+      is_organization_generating_saas_service_revenue_monthly: "Yes"
+    ]
+  }
+
+  measure: perc_organizations_multi_product {
+    group_label: "Organizations"
+    label: "% Organizations Multi-Product"
+    sql: ${count_distinct_organizations_multi_product} / nullif(${count_distinct_organizations_gen_saas_service_revenue}, 0) ;;
+    value_format_name: percent_0
+  }
+
 #}
 
 ##################
