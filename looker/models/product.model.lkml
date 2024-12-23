@@ -183,6 +183,18 @@ explore: fact_whitelabel_reseller_metrics  {
   }
 }
 
+explore: fact_organization_whitelabel_monthly  {
+  label: "Monthly White Label activities"
+  group_label: "Connectivity - White Label"
+  view_label: "» Monthly White Label activities"
+  join: organization {
+    from: dim_organization
+    relationship: one_to_many
+    type: left_outer
+    sql_on: ${organization.organization_id} = ${fact_organization_whitelabel_monthly.organization_id} ;;
+  }
+}
+
 explore: fact_api_requests {
   label: "API Activity"
   group_label: "Connectivity - API"
