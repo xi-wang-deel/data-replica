@@ -121,9 +121,9 @@ recomendation_engine as (
 recomendation_engine_lists as (
     select
         organization_id,
-        listagg(case when rec_rank = 1 then product end, ', ') within group (order by product) as top_recommended_product,
-        listagg(case when rec_rank <= 2 then product end, ', ') within group (order by product) as top_2_highest_recommended_products,
-        listagg(case when rec_rank <= 3 then product end, ', ') within group (order by product) as top_3_highest_recommended_products
+        listagg(case when rec_rank = 1 then product end, ', ') within group (order by product) as recommended_product_list_1,
+        listagg(case when rec_rank <= 2 then product end, ', ') within group (order by product) as recommended_product_list_2,
+        listagg(case when rec_rank <= 3 then product end, ', ') within group (order by product) as recommended_product_list_3
     from
         recomendation_engine
     group by
@@ -145,9 +145,9 @@ final as (
         deel_hr_activation.dhr_habit_date,
         golden_deel.is_golden_organization,
         legal_entity_country.legal_entity_country_list,
-        recomendation_engine_lists.top_recommended_product,
-        recomendation_engine_lists.top_2_highest_recommended_products,
-        recomendation_engine_lists.top_3_highest_recommended_products
+        recomendation_engine_lists.recommended_product_list_1,
+        recomendation_engine_lists.recommended_product_list_2,
+        recomendation_engine_lists.recommended_product_list_3
     from
         organizations
         left join time_off_requests

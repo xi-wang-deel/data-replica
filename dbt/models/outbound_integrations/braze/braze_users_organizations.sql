@@ -25,8 +25,8 @@
     'count_invoices_gp_pending', 'count_invoices_eor_outstanding',  'count_invoices_ic_pending', 'count_invoices_peo_outstanding', 'is_deel_engage_enabled', 'has_usp_enabled', 'is_golden_organization',
     'has_hourly_compensated_worker', 'count_invoices_usp_outstanding', 'total_amount_usd_invoices_usp_outstanding', 'has_ic_invoice_outstanding_5d_plus', 'has_gp_invoice_outstanding_3d_plus',
      'has_gp_invoice_pending_2d_plus', 'has_ic_invoice_pending_2d_plus', 'has_peo_invoice_outstanding_3d_plus', 'has_usp_invoice_outstanding_3d_plus','kyc','tax_residence_country',
-     'onboarding_completed_at', 'deel_hr_onboarding_completed_at', 'legal_entity_country_list', 'is_whitelabel_enabled', 'is_deel_it_enabled', 'top_recommended_product',
-     'top_2_highest_recommended_products', 'top_3_highest_recommended_products'] %}
+     'onboarding_completed_at', 'deel_hr_onboarding_completed_at', 'legal_entity_country_list', 'is_whitelabel_enabled', 'is_deel_it_enabled', 'recommended_product_list_3',
+     'recommended_product_list_1', 'recommended_product_list_2', ] %}
 
 {% set old_column_names = get_column_names_in_table(this) %}
 
@@ -129,9 +129,9 @@ organization_properties as (
         misc.has_paid_invoice,
         misc.has_embedded_payroll_enabled,
         misc.is_golden_organization,
-        misc.top_recommended_product,
-        misc.top_2_highest_recommended_products,
-        misc.top_3_highest_recommended_products,
+        misc.recommended_product_list_1,
+        misc.recommended_product_list_2,
+        misc.recommended_product_list_3,
         right(organizations.organization_id::varchar, 1) = '0' as is_scale_control_group,
         organizations.deel_hr_enabled,
         organizations.is_deel_engage_enabled,
@@ -223,9 +223,9 @@ users_all_orgs as (
         coalesce(organization_properties.active_gp_country_list, '') as active_gp_country_list,
         coalesce(organization_properties.active_immigration_country_list, '') as active_immigration_country_list,
         coalesce(organization_properties.legal_entity_country_list, '') as legal_entity_country_list,
-        coalesce(organization_properties.top_recommended_product, '') as top_recommended_product,
-        coalesce(organization_properties.top_2_highest_recommended_products, '') as top_2_highest_recommended_products,
-        coalesce(organization_properties.top_3_highest_recommended_products, '') as top_3_highest_recommended_products,
+        coalesce(organization_properties.recommended_product_list_1, '') as recommended_product_list_1,
+        coalesce(organization_properties.recommended_product_list_2, '') as recommended_product_list_2,
+        coalesce(organization_properties.recommended_product_list_3, '') as recommended_product_list_3,
         coalesce(user_contracts.num_active_contracts, 0) as num_active_contracts,
         coalesce(organization_properties.has_had_timeoff_request, false) as has_had_timeoff_request,
         coalesce(organization_properties.has_used_workflows, false) as has_used_workflows,
