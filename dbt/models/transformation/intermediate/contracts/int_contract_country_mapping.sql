@@ -182,7 +182,7 @@ country_fields as (
             on c.contract_id = ca.contract_id
         left join {{ ref('stg_deel_public__addresses') }} as a
             on ca.address_id = a.address_id
-        inner join {{ ref('stg_deel_public__hris_profile_nationalities') }} as pn
+        left join {{ ref('stg_deel_public__hris_profile_nationalities') }} as pn
             on c.hris_profile_id = pn.hris_profile_id
     where c.contract_type_main = 'gp'
 
