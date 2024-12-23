@@ -73,7 +73,7 @@ view: fact_ops_workbench_tasks {
   }
 
   dimension: assignee_user_id {
-    type: number
+    type: string
     sql: ${TABLE}."ASSIGNEE_USER_ID" ;;
     description: "The user that is assigned to the onboarding case, null if not assigned"
   }
@@ -85,7 +85,7 @@ view: fact_ops_workbench_tasks {
   }
 
   dimension: created_by_id {
-    type: number
+    type: string
     sql: ${TABLE}."CREATED_BY_USER_ID" ;;
     description: "The Ops User that created the task. Only applies to EOR_EXPENSES"
   }
@@ -208,7 +208,7 @@ view: fact_ops_workbench_tasks {
   }
 
   dimension: source_id {
-    type: number
+    type: string
     sql: ${TABLE}."SOURCE_ID" ;;
     description: "The source entity for which this task was created"
   }
