@@ -6,6 +6,7 @@
     unique_key = 'account_id',
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     schema = 'outbound_salesforce',
+    on_schema_change = 'sync_all_columns',
     tags = ['daily'],
 ) }}
 
@@ -19,7 +20,7 @@ with organizations as (
             and first_prepaid_invoice_payment_date >= (select max(updated_at::date) from {{ this }}) --noqa
             or last_prepaid_invoice_payment_date >= (select max(updated_at::date) from {{ this }}) --noqa
     {% else %} --noqa
-        and (first_prepaid_invoice_payment_date is not null or last_prepaid_invoice_payment_date is not null) --noqa
+            and (first_prepaid_invoice_payment_date is not null or last_prepaid_invoice_payment_date is not null) --noqa
         {% endif %} --noqa
 ),
 
@@ -36,10 +37,51 @@ fact_survey_answers as (
     {% endif %} --noqa
 ),
 
+crediting_windows_admin as ( -- crediting windows per account in admin
+    select
+        account_id,
+        organization_id,
+        {{ dbt_utils.generate_surrogate_key(['account_id', 'crediting_window_start', 'crediting_window_end_original',
+            'crediting_window_end']) }} as crediting_dates_id,
+        crediting_window_start,
+        crediting_window_end_original,
+        crediting_window_end
+    from {{ ref('base_organization') }}
+),
+
+crediting_windows_salesforce as ( -- crediting windows per account in Salesforce
+    select
+        account_id,
+        {{ dbt_utils.generate_surrogate_key(['account_id', 'crediting_window_start_date', 'crediting_window_end_date',
+            'adjusted_crediting_window_end_date']) }} as crediting_dates_id,
+        crediting_window_start_date,
+        crediting_window_end_date,
+        adjusted_crediting_window_end_date
+    from {{ ref('stg_salesforce_deel__accounts') }}
+),
+
+crediting_windows as ( -- crediting windows that differ in admin vs Salesforce
+    select
+        cwa.account_id,
+        cwa.organization_id,
+        cwa.crediting_window_start as deel_crediting_window_start_date,
+        cwa.crediting_window_end_original as deel_crediting_window_end_date,
+        cwa.crediting_window_end as deel_adjusted_crediting_window_end_date
+    from
+        crediting_windows_admin as cwa
+        left join crediting_windows_salesforce as cws
+            on cwa.account_id = cws.account_id
+    where
+        cws.account_id is null
+        or cwa.crediting_dates_id != cws.crediting_dates_id
+),
+
 org_spine as ( -- Spine for all orgs that should be sent as part of the current push
     select organization_id from organizations
     union
     select organization_id from fact_survey_answers
+    union
+    select organization_id from crediting_windows
 ),
 
 survey_answers as ( -- Pivot survey answers to two columns per answer (option + free text)
@@ -65,7 +107,7 @@ final as ( -- Final dataset to sync to Salesforce. Only include accounts which h
     select
         -- IDs
         os.organization_id,
-        coalesce(o.account_id, sa.account_id) as account_id,
+        coalesce(o.account_id, sa.account_id, cw.account_id) as account_id,
 
         -- Strings
         sa.deel_survey_answer_accounting,
@@ -80,6 +122,9 @@ final as ( -- Final dataset to sync to Salesforce. Only include accounts which h
         -- Dates
         o.first_prepaid_invoice_payment_date as deel_first_prepaid_invoice_payment_date,
         o.last_prepaid_invoice_payment_date as deel_last_prepaid_invoice_payment_date,
+        cw.deel_crediting_window_start_date,
+        cw.deel_crediting_window_end_date,
+        cw.deel_adjusted_crediting_window_end_date,
 
         -- Timestamps
         current_timestamp as updated_at
@@ -88,9 +133,9 @@ final as ( -- Final dataset to sync to Salesforce. Only include accounts which h
             on os.organization_id = o.organization_id
         left join survey_answers as sa
             on os.organization_id = sa.organization_id
-    where
-        coalesce(o.organization_id, sa.organization_id) is not null
-        and coalesce(o.account_id, sa.account_id) is not null
+        left join crediting_windows as cw
+            on os.organization_id = cw.organization_id
+    where coalesce(o.account_id, sa.account_id, cw.account_id) is not null
 )
 
 select * from final

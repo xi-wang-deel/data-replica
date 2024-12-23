@@ -6,6 +6,7 @@
     unique_key = 'account_id',
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     schema = 'outbound_salesforce',
+    on_schema_change = 'sync_all_columns',
     tags = ['daily']
 ) }}
 
@@ -28,11 +29,14 @@ final as (
     select
         aoa.account_id,
         aoa.organization_id,
+        old_account.account_id as old_account_id,
         current_timestamp as updated_at
     from
         admin_org_accounts as aoa
         left join salesforce_org_accounts as soa
             on aoa.account_id = soa.account_id
+        left join salesforce_org_accounts as old_account
+            on aoa.organization_id = old_account.organization_id
     where
         soa.organization_id is null
         or aoa.organization_id != soa.organization_id

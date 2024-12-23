@@ -246,3 +246,16 @@ models:
       - name: mobility_sdr_account_owner_id
         description: |
           {{ doc("stg_salesforce_deel_accounts__mobility_sdr_account_owner_id") }}
+
+      - name: crediting_window_start_date
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__crediting_window_start_date") }}
+
+      - name: crediting_window_end_date
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__crediting_window_end_date") }}
+
+      - name: adjusted_crediting_window_end_date
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__adjusted_crediting_window_end_date") }}
+

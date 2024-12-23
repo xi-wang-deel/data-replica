@@ -17,4 +17,8 @@ models:
 
       - name: organization_id
         description: |
-          {{ doc("outbound_salesforce_account_organizations__organization_id") }}           
+          {{ doc("outbound_salesforce_account_organizations__organization_id") }}
+
+      - name: old_account_id
+        description: |
+          {{ doc("outbound_salesforce_account_organizations__old_account_id") }}     

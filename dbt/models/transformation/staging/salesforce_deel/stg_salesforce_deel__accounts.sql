@@ -94,10 +94,15 @@ with final as (
         high_potential_account_c as is_high_potential_account,
         opted_out_of_reference_participation_c as is_opted_out_of_reference_participation,
 
-        -- Timestamps
-        created_date as account_created_at,
+        --Dates
+        crediting_window_start_date_c as crediting_window_start_date,
+        crediting_window_end_date_c as crediting_window_end_date,
+        adjusted_crediting_window_end_date_c as adjusted_crediting_window_end_date,
         bda_account_status_date_c as bda_account_status_date,
         crunchbase_latest_round_date_c as crunchbase_latest_round_date,
+
+        -- Timestamps
+        created_date as account_created_at,
 
         -- Demandbase Fields
         engagio_status_c as demandbase_journey_stage_status,

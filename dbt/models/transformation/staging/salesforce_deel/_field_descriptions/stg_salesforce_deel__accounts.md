@@ -259,3 +259,15 @@ User ID of the Deel IT (HOFY) Solutions Consultant, mapping to Salesforce Users.
 {% docs stg_salesforce_deel_accounts__mobility_sdr_account_owner_id %}
 User ID of the Mobility SDR Owner listed in Salesforce.Account
 {% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__crediting_window_start_date %}
+Start of the account's crediting window, used for sales compensation
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__crediting_window_end_date %}
+End of the account's crediting window, used for sales compensation
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__adjusted_crediting_window_end_date %}
+Adjusted end of the account's crediting window, used for sales compensation
+{% enddocs %}
