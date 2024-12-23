@@ -51,9 +51,10 @@ final as (
         tickets.count_of_zendesk_tickets,
 
         case
-        -- escalated: if sunshine_conversation_id is not null OR any answer type is 'support_request_agent'
+        -- escalated: sunshine_conversation_id or Zendesk ticket exists, or any answer type is 'support_request_agent'
             when
                 cs.sunshine_conversation_id is not null
+                or tickets.count_of_zendesk_tickets > 0
                 or max(case when cs.answer_type = 'support_request_agent' then 1 else 0 end) over (partition by cs.conversation_id) = 1
                 then 'escalated'
             -- abandoned: last answer type is 'support_clarification'
