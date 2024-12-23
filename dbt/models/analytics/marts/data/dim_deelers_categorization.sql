@@ -15,13 +15,14 @@ with final as (
         hris_profile_id,
         hris_employment_id,
         worker_id,
+        slack_user_id,
+        manager_hris_profile_id,
+        manager_worker_id,
         preferred_first_name,
         preferred_last_name,
         preferred_name,
         work_email,
-        start_date,
         status,
-        is_worker_active,
         department_top_level,
         parent_department,
         department,
@@ -33,16 +34,16 @@ with final as (
         department_tier_6,
         department_route,
         team_name,
-        manager_hris_profile_id,
         manager_preferred_name,
         manager_work_email,
-        manager_worker_id,
         job_title,
         timezone,
         acquired_org,
         region,
         residence_country,
-        is_on_pto_now
+        start_date,
+        is_on_pto_now,
+        is_worker_active
     from {{ ref('dim_deel_employees_hris') }}
     where is_last_record
     qualify row_number() over (partition by worker_id order by is_last_record) = 1 --exclude hybrids

@@ -118,3 +118,7 @@ models:
       - name: department_tier_6
         description: |
           {{ doc('dim_deel_employees_hris__department_tier_6') }}
+
+      - name: slack_user_id
+        description: |
+          {{ doc('stg_slack_deel__analytics_members__slack_user_id') }}
