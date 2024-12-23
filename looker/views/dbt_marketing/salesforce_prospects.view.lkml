@@ -255,6 +255,49 @@ view: salesforce_prospects {
     sql: ${TABLE}."MEETING_TYPE_BOOKED" ;;
   }
 
+  dimension: marketing_program {
+    type: string
+    group_label: "Traffic Source - DO NOT USE FOR ANALYSIS"
+    description: "The program the marketing campaign belongs to."
+    sql: ${TABLE}.marketing_program ;;
+  }
+
+  dimension: marketing_team {
+    type: string
+    group_label: "Traffic Source - DO NOT USE FOR ANALYSIS"
+    description: "The team owning the budget for the campaign, e.g. Paid"
+    sql: ${TABLE}.marketing_team ;;
+  }
+
+  dimension: utm_source {
+    type: string
+    group_label: "Traffic Source - DO NOT USE FOR ANALYSIS"
+    description: "UTM Source of a contact in Salesforce"
+    sql: ${TABLE}.utm_source ;;
+  }
+
+  dimension: utm_medium {
+    type: string
+    group_label: "Traffic Source - DO NOT USE FOR ANALYSIS"
+    description: "UTM Medium of a contact in Salesforce"
+    sql: ${TABLE}.utm_medium ;;
+  }
+
+  dimension: utm_campaign {
+    type: string
+    group_label: "Traffic Source - DO NOT USE FOR ANALYSIS"
+    description: "UTM Campaign of a contact in Salesforce"
+    sql: ${TABLE}.utm_campaign ;;
+  }
+
+  dimension: utm_content {
+    type: string
+    group_label: "Traffic Source - DO NOT USE FOR ANALYSIS"
+    description: "UTM Content of a contact in Salesforce"
+    sql: ${TABLE}.utm_content ;;
+  }
+
+
   ################
   #--TIMESTAMPS--#
   ################
