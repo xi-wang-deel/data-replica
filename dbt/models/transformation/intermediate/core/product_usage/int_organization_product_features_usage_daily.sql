@@ -768,21 +768,21 @@ eor__eor_termination_documents_signed_in_platform_employee__cte as (
     group by all
 ),
 
--- final calculation for EOR Contracts created through Cost Calculator
-eor__eor_cost_calculator__cte as (
+-- final calculation for Organizations using the EOR Cost Calculator
+eor__eor_cost_calculator__cte1 as ( -- final calculation for EOR Cost Calculator Usage
     select
-        acc.date,
+        acc.date as date,
         acc.organization_id,
         'eor' as feature_category,
         'eor_cost_calculator' as feature_name,
-        'has_org_created_eor_contract_w_cost_calculator' as input_metric_1_name,
-        'orgs_active' as input_metric_2_name,
-        'has_org_created_eor_contract_w_cost_calculator' as output_metric_name,
-        iff(iofd.metric_result > 0, 1, 0) as input_metric_1,
+        'is_org_an_eor_cost_calculator_user' as input_metric_1_name,
+        'orgs_with_active_eor_contracts' as input_metric_2_name,
+        'is_org_an_eor_cost_calculator_user' as output_metric_name,
+        coalesce(iofd.metric_result, 0) as input_metric_1,
         1::integer as input_metric_2,
         round(input_metric_1 / nullif(input_metric_2, 0), 2) as output_metric,
         case
-            when output_metric = 1 then 'adopted'
+            when output_metric > 0 then 'adopted'
             else 'no_adoption'
         end as adoption_status,
         coalesce(adoption_status = 'adopted', false) as is_adopted
@@ -2281,7 +2281,7 @@ feature_metric_union as (
     union all
 
     select *
-    from eor__eor_cost_calculator__cte
+    from eor__eor_cost_calculator__cte1
 
     union all
 

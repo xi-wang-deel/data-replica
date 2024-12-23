@@ -148,9 +148,9 @@ eor_terminations___count_terminations_sign_off_in_platform_employee_90d as (
 
 ),
 
--- CTE for the cum_count_contracts_created_w_cost_calculator metric
--- Counts contracts created via the cost calculator through the org's history from 2024-08-27 (when data was made available) onwards
-eor_cost_calculator___cum_count_contracts_created_w_cost_calculator as (
+-- CTE for the is_org_an_eor_cost_calculator_user metric
+-- Only counts contracts with calculator usage between 90 days prior to the reporting_date and the reporting_date itself
+eor_cost_calculator___is_org_an_eor_cost_calculator_user as (
 
     select
         org.reporting_date::date as start_date,
@@ -158,15 +158,14 @@ eor_cost_calculator___cum_count_contracts_created_w_cost_calculator as (
         org.organization_id,
         'eor' as feature_category,
         'eor_cost_calculator' as feature_name,
-        'cum_count_contracts_created_w_cost_calculator' as metric_name,
-        count(distinct eor.eor_contract_id) as metric_result
+        'is_org_an_eor_cost_calculator_user' as metric_name,
+        1::integer as metric_result
     from daily_organization_spine as org
-        inner join {{ ref('int_eor_contracts') }} as eor
+        inner join {{ ref('int_amplitude_events') }} as evt
             on
-                org.organization_id = eor.organization_id
-                and eor.created_at::date <= org.reporting_date::date
-                and eor.origin = 'COST_CALCULATOR'
-                and eor.created_at::date >= '2024-08-27' -- This is when data was made available for contract being created through cost calculator
+                org.organization_id = evt.organization_id
+                and lower(evt.event_type) = 'eor cost calculator - start employee cost calculation'
+                and evt.event_at::date between org.reporting_date::date - 90 and org.reporting_date::date
     group by all
 
 ),
@@ -1000,7 +999,7 @@ organization_feature_union as ( -- Union all organization feature CTE's into one
     union all
 
     select *
-    from eor_cost_calculator___cum_count_contracts_created_w_cost_calculator
+    from eor_cost_calculator___is_org_an_eor_cost_calculator_user
 
     union all
 
