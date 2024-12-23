@@ -648,6 +648,18 @@ view: fact_invoices {
     sql: ${TABLE}."RECEIVABLE_STATUS" ;;
   }
 
+  dimension: reconciliation_status {
+    description: "Represents the reconciliation status of the payment statement"
+    type: string
+    sql: ${TABLE}."RECONCILIATION_STATUS" ;;
+  }
+
+  dimension: reconciled_amount {
+    description: "Real reconciled amount of the payment statement, sum of all the related payment transactions."
+    type: number
+    sql: ${TABLE}."RECONCILED_AMOUNT" ;;
+  }
+
   dimension: team_id {
     description: "References public.teams.id. When the invoice's team id is null, uses the team id from the root invoice."
     type: number
