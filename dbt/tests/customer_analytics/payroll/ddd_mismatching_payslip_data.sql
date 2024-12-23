@@ -19,12 +19,9 @@ raw as (
         payslips.id as payslip_id,
         contracts.oid as contract_id
     from {{ source('deel_public', 'payslips') }} as payslips
-    left join {{ source('deel_public', 'eorcontracts') }} as eorc
-        on payslips.eorcontractid = eorc.id
-        and eorc._fivetran_deleted = false
     left join {{ source('deel_public', 'contract') }} as contracts
             on
-                coalesce(eorc.contractid, payslips.global_payroll_contract_id, payslips.peo_contract_id, payslips.hris_contract_id)
+                coalesce(payslips.global_payroll_contract_id, payslips.peo_contract_id, payslips.hris_contract_id)
                 = contracts.id
             and contracts._fivetran_deleted = false
             and contracts.deleted_at is null
@@ -37,6 +34,7 @@ raw as (
         on orgs.public_id = ddd_orgs.organization_id
     where payslips.deletedat is null
     and payslips._fivetran_deleted = false
+    and contracts.contract_type != 'eor'
 
 ),
 
