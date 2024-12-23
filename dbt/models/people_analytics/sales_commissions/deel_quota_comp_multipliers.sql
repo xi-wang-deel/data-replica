@@ -23,7 +23,7 @@ with daily_users as (
         to_char(date_trunc(month, u.partition_date), 'YYYY-MM') as month_date,
         u.user_id,
         u.manager_id,
-        u.name,
+        ud.name,
         u.email,
         u.title,
         u.region,
@@ -34,6 +34,8 @@ with daily_users as (
         u.role,
         u.is_manager
     from {{ ref('int_salesforce_users_daily') }} as u
+        left join {{ ref('stg_salesforce_deel__users') }} as ud --join to get the latest name of the user to avoid duplicate rows when the user changes name
+            on u.user_id = ud.user_id
         left join {{ ref('stg_salesforce_deel__users') }} as m --join to get the manager as the manager in users_daily comes with ID instead of name sometimes
             on u.manager_id = m.user_id
 
@@ -69,7 +71,7 @@ combined_users as (
         c.sub_region,
         c.segment,
         c.sales_role,
-        c.manager,
+        c.manager_name as manager,
         c.role,
         c.is_manager
     from dim_date as d
