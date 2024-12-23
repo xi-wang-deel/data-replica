@@ -6,12 +6,13 @@ models:
       group: connectivity
     description: |
       This model returns API requests (calls) to Deel API, with one row per request.
-    # TO-DO: tackle count diff with upstream model
-    #data_tests:
-    #  - dbt_utils.equal_rowcount:
-    #        compare_model: ref('int_api_logs_unioned')
-    #        config:
-    #          severity: warn
+    data_tests:
+      - dbt_utils.equal_rowcount:
+            compare_model: ref('int_api_logs_unioned')
+            config:
+              severity: warn
+              warn_if: ">=100"
+              meta: {'slack_channel_id': 'C07USEC0JP4'}
 
     columns:
       - name: request_id
