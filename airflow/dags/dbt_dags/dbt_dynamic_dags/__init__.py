@@ -107,7 +107,6 @@ for dbt_run in dbt_configs:
             task_id="run_dbt_models",
             bash_command=dbt_command,
             on_failure_callback=slack.send_dbt_failure_alert,
-            on_success_callback=slack.send_dbt_failure_alert,
             trigger_rule="one_success",
         )
 

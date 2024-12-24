@@ -164,8 +164,7 @@ transform = CustomBashOperator(
     dag=dag,
     task_id="dbt_build",
     bash_command=f"dbt --use-experimental-parser build -s tag:api_front {DBT_CONFIG}",
-    on_failure_callback=slack.send_dbt_failure_alert,
-    on_success_callback=slack.send_dbt_failure_alert
+    on_failure_callback=slack.send_dbt_failure_alert
 )
 
 for endpoint in ["messages", "events"]:

@@ -350,8 +350,7 @@ with DAG(
         dag=dag,
         task_id="dbt_build",
         bash_command=f"dbt --use-experimental-parser build -s tag:health_care {DBT_CONFIG}",
-        on_failure_callback=slack.send_dbt_failure_alert,
-        on_success_callback=slack.send_dbt_failure_alert
+        on_failure_callback=slack.send_dbt_failure_alert
     )
 
     master = BranchPythonOperator(task_id="date_lookup", python_callable=date_lookup)
