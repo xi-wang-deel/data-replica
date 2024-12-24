@@ -11,6 +11,7 @@ with final as (
         -- IDs
         id as overdue_justifications_id,
         tracking_cycle_id,
+        tracking_task_id,
 
         -- Strings
         reason,

@@ -19,6 +19,10 @@ models:
       - name: tracking_cycle_id
         description: |
           {{ doc("stg_deel_payroll_control_center__task_overdue_justifications__tracking_cycle_id") }}
+      
+      - name: tracking_task_id
+        description: |
+          {{ doc("stg_deel_payroll_control_center__task_overdue_justifications__tracking_task_id") }}
 
       - name: eta
         description: |

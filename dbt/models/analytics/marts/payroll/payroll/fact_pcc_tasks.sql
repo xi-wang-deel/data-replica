@@ -32,6 +32,10 @@ with all_tasks as (
         ide.department,
         coalesce(prm.deel_work_email is not null, false) as is_prm,
         coalesce(ide.end_date is null, false) as is_prm_active_now,
+        j.reason as justification_reason,
+        j.ticket_link as justification_ticket_link,
+        j.eta as justification_eta,
+        j.justification as overdue_justification,
         row_number() over (partition by c.cycle_id, t.template_id order by t.completed_at desc nulls last, t.created_at desc nulls last) as rank_task
     from {{ ref('stg_deel_payroll_control_center__payroll_tracking_cycles') }} as c
         left join {{ ref('stg_deel_payroll_control_center__payroll_tracking_tasks') }} as t
@@ -48,6 +52,8 @@ with all_tasks as (
             on
                 replace(replace(lower(pro.email), '+prm', ''), '_archived', '') = prm.deel_work_email
                 and prm.manager_type ilike 'prm%'
+        left join {{ ref('stg_deel_payroll_control_center__task_overdue_justifications') }} as j
+            on t.pcc_task_id = j.tracking_task_id
     where t.cycle_version = c.cycle_current_version
 ),
 
@@ -75,7 +81,12 @@ final as (
         is_prm_active_now,
         completed_by_name,
         completed_by_email,
-        completed_by_title
+        completed_by_title,
+        justification_reason,
+        justification_ticket_link,
+        justification_eta,
+        overdue_justification
+
     from all_tasks
     where rank_task = 1
 )

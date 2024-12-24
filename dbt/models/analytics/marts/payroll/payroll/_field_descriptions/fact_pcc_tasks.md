@@ -1,7 +1,4 @@
-
-
- # fact_pcc_tasks
-
+# fact_pcc_tasks
 {% docs fact_pcc_tasks__payroll_event_id %}
 Payroll event id
 {% enddocs %}
@@ -92,4 +89,20 @@ Legal entity ID of the task
 
 {% docs fact_pcc_tasks__legal_entity_name %}
 Legal entity name of the task
+{% enddocs %}
+
+{% docs fact_pcc_tasks__justification_reason %}
+Reason why there is a justicatification. E.g 'INACTIVE_ENTITY'.
+{% enddocs %}
+
+{% docs fact_pcc_tasks__justification_ticket_link %}
+Zendesk ticket linked to the task if applicable
+{% enddocs %}
+
+{% docs fact_pcc_tasks__justification_eta %}
+ETA of when the task is done if it is overdue
+{% enddocs %}
+
+{% docs fact_pcc_tasks__overdue_justification %}
+Task overdue justificiation description
 {% enddocs %}

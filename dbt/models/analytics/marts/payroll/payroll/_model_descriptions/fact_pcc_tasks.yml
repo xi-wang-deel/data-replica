@@ -103,3 +103,20 @@ models:
       - name: legal_entity_name
         description: |
           {{ doc("fact_pcc_tasks__legal_entity_name") }}
+      
+      - name: justification_reason
+        description: |
+          {{ doc("fact_pcc_tasks__justification_reason") }}
+      
+      - name: justification_ticket_link
+        description: |
+          {{ doc("fact_pcc_tasks__justification_ticket_link") }}
+      
+      - name: justification_eta
+        description: |
+          {{ doc("fact_pcc_tasks__justification_eta") }}
+
+      - name: overdue_justification
+        description: |
+          {{ doc("fact_pcc_tasks__overdue_justification") }}
+
