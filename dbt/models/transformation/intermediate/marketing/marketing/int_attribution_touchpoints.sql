@@ -55,7 +55,18 @@ sf_campaigns as (
         case when is_download_campaign then 1 end as downloads,
         case when is_demo_signup_campaign then 1 end as demo_signups
     from {{ ref('stg_salesforce_deel__campaigns') }}
-    where campaign_type not in ('Operational', 'Sales Prospecting', 'Partner')
+    where
+        campaign_type not in (
+            'Operational',
+            'Sales Prospecting',
+            'Partner',
+            'Partner: Tradeshow',
+            'Partner Hosted Event: In Person',
+            'Partner Demo Request',
+            'Partner Referral Form',
+            'Partner Hosted Webinar',
+            'Partner Content Download'
+        )
 ),
 
 website_sessions as (
