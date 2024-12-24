@@ -11,7 +11,7 @@
 
 with goal_statuses_dedupe as ( -- dedupe goal statuses
     select
-        goal_status_goals.goal_id,
+        goal_status_goals.goal_id::varchar as goal_id,
         goal_statuses.goal_status_slug as goal_status,
         goal_statuses.created_at as status_created_at
     from {{ ref('stg_deel_engage__goal_status_goals') }} as goal_status_goals

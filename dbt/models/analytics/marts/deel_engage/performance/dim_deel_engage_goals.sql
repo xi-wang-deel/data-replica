@@ -11,7 +11,7 @@
 
 with final as (
     select
-        goal_id,
+        goal_id::varchar as goal_id,
         legacy_parent_goal_id,
         company_id,
         created_by_company_user_id,
