@@ -245,7 +245,7 @@
     group_label: "SP Onboarding Dimensions"
     type: number
     sql: ${TABLE}.days_onboarding_completion ;;
-    description: "Number of days between the actual start date and closed date of a success plan"
+    description: "Number of days between the active date and closed date for a CS Success Plan Onboarding."
   }
 
   dimension: onboarding_project_name {
@@ -480,4 +480,157 @@
     description: "Expected start date coming from the opportunity product which is linked to the onboarding project"
   }
 
+  dimension: kickoff_status {
+    group_label: "Success Plan Dimensions"
+    type: string
+    sql: ${TABLE}.kickoff_status ;;
+    description: "Indicates the status of the onboarding kick-off call."
+  }
+
+  dimension: payroll_activation_status {
+    group_label: "Success Plan Dimensions"
+    type: string
+    sql: ${TABLE}.payroll_activation_status ;;
+    description: "Tracking CDD2/Alviere confirmation and Payroll Product Activation."
+  }
+
+  dimension: payroll_discovery_call_status {
+    group_label: "Success Plan Dimensions"
+    type: string
+    sql: ${TABLE}.payroll_discovery_call_status ;;
+    description: "Payroll Discovery call completion status."
+  }
+
+  dimension: onboarding_status {
+    group_label: "Success Plan Dimensions"
+    type: string
+    sql: ${TABLE}.onboarding_status ;;
+    description: "Status of Client's Employee set-up on Admin."
+  }
+
+  dimension: document_submission_status {
+    group_label: "Success Plan Dimensions"
+    type: string
+    sql: ${TABLE}.document_submission_status ;;
+    description: "Are all required documents uploaded and signed off by Payroll."
+  }
+
+  dimension: deposit_payment_status {
+    group_label: "Success Plan Dimensions"
+    type: string
+    sql: ${TABLE}.deposit_payment_status ;;
+    description: "Status of the deposit payment."
+  }
+
+  dimension: pay_pro_setup {
+    group_label: "Success Plan Dimensions"
+    type: string
+    sql: ${TABLE}.pay_pro_setup ;;
+    description: "PayPro Setup for US Payroll."
+  }
+
+  dimension: review_benefits_requirements {
+    group_label: "Success Plan Dimensions"
+    type: string
+    sql: ${TABLE}.review_benefits_requirements ;;
+    description: "If Action Required - Confirm requirements for Benefits deduction set-up."
+  }
+
+  dimension: future_benefits_deduction_alignment {
+    group_label: "Success Plan Dimensions"
+    type: string
+    sql: ${TABLE}.future_benefits_deduction_alignment ;;
+    description: "If Action Required - Align on expected actions on Client side."
+  }
+
+  dimension: benefits_deduction_setup_status {
+    group_label: "Success Plan Dimensions"
+    type: string
+    sql: ${TABLE}.benefits_deduction_setup_status ;;
+    description: "If Action Required - Track progress with Benefits deduction set-up."
+  }
+
+  dimension: ytdparallel_data_review_status {
+    group_label: "Success Plan Dimensions"
+    type: string
+    sql: ${TABLE}.ytdparallel_data_review_status ;;
+    description: "Tracking Data review status for signing-off on YTD or Parallel run start."
+  }
+
+  dimension: state_and_local_registration_status {
+    group_label: "Success Plan Dimensions"
+    type: string
+    sql: ${TABLE}.state_and_local_registration_status ;;
+    description: "Has Client provided all Registration docs and are they signed-off."
+  }
+
+  dimension: deel_training_status {
+    group_label: "Success Plan Dimensions"
+    type: string
+    sql: ${TABLE}.deel_training_status ;;
+    description: "Has OBM completed client trainings."
+  }
+
+  dimension: pim_first_payroll_status {
+    group_label: "Success Plan Dimensions"
+    type: string
+    sql: ${TABLE}.pim_first_payroll_status ;;
+    description: "PIM: First Payroll Status."
+  }
+
+  dimension: onboarding_internal_handover_status {
+    group_label: "Success Plan Dimensions"
+    type: string
+    sql: ${TABLE}.onboarding_internal_handover_status ;;
+    description: "Confirming all internal handovers are completed."
+  }
+
+  dimension: onboarding_complexity_score {
+    group_label: "Success Plan Dimensions"
+    type: number
+    sql: ${TABLE}.onboarding_complexity_score ;;
+    description: "Complexity Score of the OB Project (pulled from SFDC)."
+  }
+
+  dimension: days_implementation_completion {
+    group_label: "Success Plan Dimensions"
+    type: number
+    sql: ${TABLE}.days_implementation_completion ;;
+    description: "Number of days between the actual start date and the go live date of an implementation."
+  }
+
+  dimension_group: sales_expected_go_live {
+    group_label: "Success Plan Dates"
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.sales_expected_go_live_date ;;
+    description: "Go-live date Sales committed to within the Order Form (same as expected_first_payroll_start_date)."
+  }
+
+  dimension: latest_commitment_month {
+    group_label: "Success Plan Dates"
+    type: date
+    sql: ${TABLE}.latest_commitment_month ;;
+    description: "Latest planned go-live month, as established on the last available 1st day of the month (if status is 'in progress', 'not started yet' or 'planned')."
+  }
+
+  dimension_group: actual_go_live_corrected {
+    group_label: "Success Plan Dates"
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.actual_go_live_date_corrected ;;
+    description: "This date represents the end of the implementation (and depends on the project type)."
+  }
 }
