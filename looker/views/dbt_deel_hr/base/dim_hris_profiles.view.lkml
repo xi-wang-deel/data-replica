@@ -205,6 +205,13 @@ view: dim_hris_profiles {
     group_label: "HRIS Profile booleans"
   }
 
+  dimension: has_ic_health_insurance {
+    type: yesno
+    sql: ${TABLE}.has_ic_health_insurance ;;
+    description: "True if the worker has ic health insurance feature"
+    group_label: "HRIS Profile booleans"
+  }
+
   dimension: is_hris_profile_equity_eligible {
     type: yesno
     sql: ${TABLE}.is_hris_profile_equity_eligible ;;

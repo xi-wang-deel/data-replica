@@ -843,6 +843,13 @@ A contract is payable if it has any invoice issued in a given month (open, pendi
     description: "Timestamp when the client signed the SOW of the shield contract"
   }
 
+  dimension: ic_has_health_insurance {
+    group_label: "Contract IC specific info"
+    type: yesno
+    sql: ${TABLE}.ic_has_health_insurance ;;
+    description: "Shows true if the contract has ic health insurance attached to it."
+  }
+
   dimension: eor_employee_contract_admin_dash_link {
     group_label: "Contract EOR specific info"
     type: string
