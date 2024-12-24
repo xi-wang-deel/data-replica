@@ -24,7 +24,9 @@ with final as (
         conditions_met
 
     from {{ source('data_science', 'fincrime_transaction_monitoring_payments_flagged') }}
+    where invoice_id is not null
 )
 
 select *
 from final
+qualify row_number() over (partition by invoice_id order by saved_at desc) = 1
