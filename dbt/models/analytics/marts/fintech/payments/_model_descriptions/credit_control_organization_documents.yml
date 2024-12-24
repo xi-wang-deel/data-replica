@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: credit_control_organization_documents
+    config:
+      group: payments
+    description:  |
+
+      Table containing credit control related documents. Each document is tied to an organization.
+
+    columns:
+      - name: organization_documents_id
+        description: |
+          {{ doc("stg_deel_credit_control__organization_documents__organization_documents_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_credit_control__organization_documents__organization_id") }}
+
+      - name: details
+        description: |
+          {{ doc("stg_deel_credit_control__organization_documents__details") }}
+
+      - name: document_type
+        description: |
+          {{ doc("stg_deel_credit_control__organization_documents__document_type") }}
+
+      - name: key
+        description: |
+          {{ doc("stg_deel_credit_control__organization_documents__key") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_credit_control__organization_documents__organization_documents_status") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_credit_control__organization_documents__created_at") }}
+
+      - name: generation_requested_at
+        description: |
+          {{ doc("stg_deel_credit_control__organization_documents__generation_requested_at") }}
