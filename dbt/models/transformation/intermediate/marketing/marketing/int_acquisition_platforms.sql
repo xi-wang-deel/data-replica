@@ -13,18 +13,23 @@ with date_base as (
     where date <= current_date()
 ),
 
-countries as (
-    select
-        alpha_2 as country_code,
-        deel_region as region,
-        sub_region
-    from {{ ref('int_country') }}
-),
-
 paid_platforms as (
     select * from {{ ref('int_paid_platforms') }}
     -- LinkedIn provides free spend quotas (where costs are reported by the API but not actually billed). These are excluded to ensure accurate cost-to-budget comparisons.
     where is_free_spend = false
+),
+
+website_sessions as (
+    select * from {{ ref('int_sessions_daily') }}
+),
+
+search_console as (
+    select * from {{ ref('int_search_console_google') }}
+),
+
+hubspot_marketing_emails as (
+    select * from {{ ref('int_marketing_emails') }}
+    where traffic_source = 'hubspot'
 ),
 
 marketing_campaigns as (
@@ -52,8 +57,8 @@ paid_platforms_programs as (
             'no_primary_product_attributed'
         ) as primary_product_code,
         coalesce(mc.company_size, 'no_segment_attributed') as segment,
-        coalesce(c.region, 'no_region_attributed') as region,
-        coalesce(c.sub_region, 'no_sub_region_attributed') as sub_region,
+        pp.region,
+        pp.sub_region,
         coalesce(pp.iso_country_code_2, 'no_country_attributed') as country_code,
         coalesce(pp.campaign_join_key, 'no_campaign_attributed') as campaign_join_key,
         coalesce(pp.ad_name, 'no_ad_attributed') as ad_name,
@@ -75,8 +80,6 @@ paid_platforms_programs as (
                 pp.platform_source = mc.utm_source
                 and pp.campaign_join_key = mc.campaign_join_key
                 and pp.marketing_program = mc.marketing_program
-        left join countries as c
-            on pp.iso_country_code_2 = c.country_code
     group by all
 ),
 
@@ -91,7 +94,7 @@ paid_platforms_programs_with_key as (
 ),
 
 -- Aggregate website session stats from Amplitude on the model's grain
-website_sessions as (
+website_sessions_metrics as (
     select
         event_date as reporting_date,
         'awareness' as funnel_stage,
@@ -114,7 +117,60 @@ website_sessions as (
         count(distinct case when has_demo_booking then session_id end) as demo_booked_sessions,
         count(distinct case when has_call_booking then session_id end) as call_booked_sessions,
         count(distinct case when has_resource_download then session_id end) as resource_download_sessions
-    from {{ ref('int_sessions_daily') }}
+    from website_sessions
+    group by all
+),
+
+-- Aggregate search console stats from Google on the model's grain
+search_console_metrics as (
+    select
+        traffic_date as reporting_date,
+        'no_funnel_stage_attributed' as funnel_stage,
+        marketing_program,
+        marketing_team,
+        traffic_source,
+        business_unit,
+        primary_product_code,
+        'no_segment_attributed' as segment,
+        region,
+        sub_region,
+        country_code,
+        'no_campaign_attributed' as campaign_join_key,
+        'no_ad_attributed' as ad_name,
+        {{ dbt_utils.generate_surrogate_key(['reporting_date', 'funnel_stage', 'marketing_program', 'marketing_team', 'traffic_source',
+            'business_unit', 'primary_product_code', 'segment', 'region', 'sub_region', 'country_code',
+            'campaign_join_key', 'ad_name']) }} as unique_key,
+        sum(num_organic_clicks) as organic_clicks,
+        sum(num_organic_impressions) as organic_impressions
+    from search_console
+    group by all
+),
+
+-- Get marketing emails stats from Hubspot on the model's grain
+marketing_email_metrics as (
+    select
+        traffic_date as reporting_date,
+        funnel_stage,
+        marketing_program,
+        marketing_team,
+        traffic_source,
+        business_unit,
+        primary_product_code,
+        segment,
+        region,
+        'no_sub_region_attributed' as sub_region,
+        country_code,
+        campaign_join_key,
+        'no_ad_attributed' as ad_name,
+        {{ dbt_utils.generate_surrogate_key(['reporting_date', 'funnel_stage', 'marketing_program', 'marketing_team', 'traffic_source',
+            'business_unit', 'primary_product_code', 'segment', 'region', 'sub_region', 'country_code',
+            'campaign_join_key', 'ad_name']) }} as unique_key,
+        emails_sent,
+        emails_opened,
+        emails_clicked,
+        emails_delivered,
+        emails_unsubscribed
+    from hubspot_marketing_emails
     group by all
 ),
 
@@ -137,7 +193,9 @@ ranges_unioned as (
         max(reporting_date) as end_date
     from paid_platforms_programs_with_key
     group by all
+
     union all
+
     select
         funnel_stage,
         marketing_program,
@@ -153,7 +211,47 @@ ranges_unioned as (
         ad_name,
         min(reporting_date) as start_date,
         max(reporting_date) as end_date
-    from website_sessions
+    from website_sessions_metrics
+    group by all
+
+    union all
+
+    select
+        funnel_stage,
+        marketing_program,
+        marketing_team,
+        traffic_source,
+        business_unit,
+        primary_product_code,
+        segment,
+        region,
+        sub_region,
+        country_code,
+        campaign_join_key,
+        ad_name,
+        min(reporting_date) as start_date,
+        max(reporting_date) as end_date
+    from search_console_metrics
+    group by all
+
+    union all
+
+    select
+        funnel_stage,
+        marketing_program,
+        marketing_team,
+        traffic_source,
+        business_unit,
+        primary_product_code,
+        segment,
+        region,
+        sub_region,
+        country_code,
+        campaign_join_key,
+        ad_name,
+        min(reporting_date) as start_date,
+        max(reporting_date) as end_date
+    from marketing_email_metrics
     group by all
 ),
 
@@ -233,18 +331,28 @@ final as (
         pp.attendees,
         pp.events,
         pp.downloads,
-        ws.website_sessions,
-        ws.user_sessions,
-        ws.demo_booked_sessions,
-        ws.call_booked_sessions,
-        ws.resource_download_sessions
+        wsm.website_sessions,
+        wsm.user_sessions,
+        wsm.demo_booked_sessions,
+        wsm.call_booked_sessions,
+        wsm.resource_download_sessions,
+        scm.organic_clicks,
+        scm.organic_impressions,
+        mem.emails_sent,
+        mem.emails_opened,
+        mem.emails_clicked,
+        mem.emails_delivered,
+        mem.emails_unsubscribed
     from
         date_spine as ds
         left join paid_platforms_programs_with_key as pp
             on ds.unique_key = pp.unique_key
-        left join website_sessions as ws
-            on ds.unique_key = ws.unique_key
-    group by all
+        left join website_sessions_metrics as wsm
+            on ds.unique_key = wsm.unique_key
+        left join search_console_metrics as scm
+            on ds.unique_key = scm.unique_key
+        left join marketing_email_metrics as mem
+            on ds.unique_key = mem.unique_key
 )
 
 select * from final

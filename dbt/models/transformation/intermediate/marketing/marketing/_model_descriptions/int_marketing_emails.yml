@@ -1,0 +1,78 @@
+version: 2
+
+models:
+
+    - name: int_marketing_emails
+      config:
+        group: marketing
+      description: |
+        
+        Table that contains marketing emails stats.
+
+      columns:
+        - name: unique_key
+          description: |
+            {{ doc("int_marketing_emails__unique_key") }}
+          data_tests:
+            - unique
+            - not_null
+
+        - name: traffic_date
+          description: |
+            {{ doc("int_marketing_emails__traffic_date") }}
+
+        - name: country_code
+          description: |
+            {{ doc("int_marketing_emails__country_code") }}
+
+        - name: traffic_source
+          description: |
+            {{ doc("int_marketing_emails__traffic_source") }}
+
+        - name: region
+          description: |
+            {{ doc("int_marketing_emails__region") }}
+
+        - name: segment
+          description: |
+            {{ doc("int_marketing_emails__segment") }}
+
+        - name: funnel_stage
+          description: |
+            {{ doc("int_marketing_emails__funnel_stage") }}
+
+        - name: marketing_program
+          description: |
+            {{ doc("int_marketing_emails__marketing_program") }}
+
+        - name: marketing_team
+          description: |
+            {{ doc("int_marketing_emails__marketing_team") }}
+
+        - name: business_unit
+          description: |
+            {{ doc("int_marketing_emails__business_unit") }}
+
+        - name: primary_product_code
+          description: |
+            {{ doc("int_marketing_emails__primary_product_code") }}
+
+        - name: emails_sent
+          description: |
+            {{ doc("int_marketing_emails__emails_sent") }}
+
+        - name: emails_opened
+          description: |
+            {{ doc("int_marketing_emails__emails_opened") }}
+
+        - name: emails_clicked
+          description: |
+            {{ doc("int_marketing_emails__emails_clicked") }}
+
+        - name: emails_delivered
+          description: |
+            {{ doc("int_marketing_emails__emails_delivered") }}
+
+        - name: emails_unsubscribed
+          description: |
+            {{ doc("int_marketing_emails__emails_unsubscribed") }}

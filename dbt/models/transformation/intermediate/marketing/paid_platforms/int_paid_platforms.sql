@@ -1,4 +1,4 @@
--- int_paid_platforms.sql
+-- int_paid_platforms
 
 {{ config(
     schema = 'marketing',
@@ -65,6 +65,10 @@ category_mapping as (
 
 marketing_programs as (
     select * from {{ ref('int_marketing_programs') }}
+),
+
+countries as (
+    select * from {{ ref('int_country') }}
 ),
 
 unioned as (
@@ -136,12 +140,16 @@ enriched as (
         coalesce(cm.business_unit, 'no_business_unit_attributed') as business_unit,
         coalesce(cm.primary_product_code, 'no_primary_product_attributed') as primary_product_code,
         coalesce(mp.marketing_program, 'no_marketing_program_attributed') as marketing_program,
-        coalesce(mp.marketing_team, 'no_marketing_team_attributed') as marketing_team
+        coalesce(mp.marketing_team, 'no_marketing_team_attributed') as marketing_team,
+        coalesce(c.deel_region, 'no_region_attributed') as region,
+        coalesce(c.sub_region, 'no_sub_region_attributed') as sub_region
     from aggregated as a
         left join category_mapping as cm
             on a.ad_category = cm.domain_product_name
         left join marketing_programs as mp
             on a.marketing_program_unique_key = mp.unique_key
+        left join countries as c
+            on a.iso_country_code_2 = c.alpha_2
 ),
 
 -- TODO: once old paid perf models deprecated, remove and replace budget_team with marketing_team

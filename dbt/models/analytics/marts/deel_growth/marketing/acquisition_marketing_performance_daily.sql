@@ -37,7 +37,14 @@ with platform_stats_aggregated as (
         sum(user_sessions) as user_sessions,
         sum(demo_booked_sessions) as demo_booked_sessions,
         sum(call_booked_sessions) as call_booked_sessions,
-        sum(resource_download_sessions) as resource_download_sessions
+        sum(resource_download_sessions) as resource_download_sessions,
+        sum(organic_clicks) as organic_clicks,
+        sum(organic_impressions) as organic_impressions,
+        sum(emails_sent) as emails_sent,
+        sum(emails_opened) as emails_opened,
+        sum(emails_clicked) as emails_clicked,
+        sum(emails_delivered) as emails_delivered,
+        sum(emails_unsubscribed) as emails_unsubscribed
     from {{ ref('int_acquisition_platforms') }}
     group by all
 ),
@@ -106,6 +113,13 @@ final as (
         pas.demo_booked_sessions,
         pas.call_booked_sessions,
         pas.resource_download_sessions,
+        pas.organic_clicks,
+        pas.organic_impressions,
+        pas.emails_sent,
+        pas.emails_opened,
+        pas.emails_clicked,
+        pas.emails_delivered,
+        pas.emails_unsubscribed,
         ca.prospects,
         ca.prospects_sales_working,
         ca.prospects_demo_occurred,

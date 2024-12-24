@@ -1,0 +1,58 @@
+version: 2
+
+models:
+
+    - name: int_search_console_google
+      config:
+        group: marketing
+      description: |
+        
+        Table that contains keyword performance data from Google Search Console.
+
+      columns:
+        - name: unique_key
+          description: |
+            {{ doc("stg_google_search_console_deel__keyword_page_report__unique_key") }}
+          data_tests:
+            - unique
+            - not_null
+
+        - name: traffic_date
+          description: |
+            {{ doc("stg_google_search_console_deel__keyword_page_report__traffic_date") }}
+
+        - name: country_code
+          description: |
+            {{ doc("int_search_console_google__country_code") }}
+
+        - name: keyword
+          description: |
+            {{ doc("stg_google_search_console_deel__keyword_page_report__keyword") }}
+
+        - name: traffic_source
+          description: |
+            {{ doc("int_search_console_google__traffic_source") }}
+
+        - name: region
+          description: |
+            {{ doc("int_search_console_google__region") }}
+
+        - name: sub_region
+          description: |
+            {{ doc("int_search_console_google__sub_region") }}
+
+        - name: business_unit
+          description: |
+            {{ doc("int_search_console_google__business_unit") }}
+
+        - name: primary_product_code
+          description: |
+            {{ doc("int_search_console_google__primary_product_code") }}
+
+        - name: num_organic_clicks
+          description: |
+            {{ doc("stg_google_search_console_deel__keyword_page_report__num_organic_clicks") }}
+
+        - name: num_organic_impressions
+          description: |
+            {{ doc("stg_google_search_console_deel__keyword_page_report__num_organic_impressions") }}
