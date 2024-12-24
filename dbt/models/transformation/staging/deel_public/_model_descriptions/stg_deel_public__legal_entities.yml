@@ -190,4 +190,12 @@ models:
 
       - name: registration_status
         description: |
-          {{ doc("stg_deel_public__legal_entities__registration_status") }}               
+          {{ doc("stg_deel_public__legal_entities__registration_status") }}       
+
+      - name: industry_name
+        description: |
+          {{ doc("stg_deel_public__legal_entities__industry_name") }}
+      
+      - name: sic_number
+        description: |
+          {{ doc("stg_deel_public__legal_entities__sic_number") }}

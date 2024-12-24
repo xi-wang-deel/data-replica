@@ -21,6 +21,7 @@ with final as (
         legal_type,
         entity_type,
         registration_number,
+        sic_number,
         country_code,
         province,
         city,
@@ -42,6 +43,7 @@ with final as (
         alviere_status_reason,
         registration_status,
         payroll_type,
+        industry_name,
 
         -- Numerics
         sequence_number_of_entity_per_org,

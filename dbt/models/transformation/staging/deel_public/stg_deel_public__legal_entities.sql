@@ -52,8 +52,10 @@ with final as (
         coalesce(le.handover_status, 'NOT_STARTED') as handover_status,
         le.handover_outcome,
         le.registration_status,
+        le.industry_name,
         -- Numerics
         le.registrationnumber as registration_number,
+        le.sic_number,
         le.phone,
         le.debughash,
         -- Booleans

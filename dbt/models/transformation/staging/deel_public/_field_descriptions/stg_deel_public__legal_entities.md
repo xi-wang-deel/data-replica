@@ -179,3 +179,11 @@ Date when it was archived. If active, should be null
 {% docs stg_deel_public__legal_entities__registration_status %}
 Indicates the registration status of an entity
 {% enddocs %}
+
+{% docs stg_deel_public__legal_entities__industry_name %}
+User-provided industry name if not in the default list.
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entities__sic_number %}
+Standard Industrial Classification code identifying the industry of the legal entity.
+{% enddocs %}

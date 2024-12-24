@@ -271,4 +271,12 @@ models:
 
       - name: count_hris_not_lw_contracts_active
         description: |
-          {{ doc("int_legal_entity__count_hris_not_lw_contracts_active") }}          
+          {{ doc("int_legal_entity__count_hris_not_lw_contracts_active") }}
+
+      - name: industry_name
+        description: |
+          {{ doc("stg_deel_public__legal_entities__industry_name") }}
+      
+      - name: sic_number
+        description: |
+          {{ doc("stg_deel_public__legal_entities__sic_number") }}     
