@@ -102,7 +102,7 @@ view: paid_search_keywords {
     group_label: "Keyword: Product Details"
     label: "Flag: Keyword Product Category Unmapped"
     description: "This flag (Yes / No) allows us to identify all new keywords, which haven't been mapped to a product category yet."
-    sql: case when ${primary_product_code} is null then True else False end ;;
+    sql: coalesce(${primary_product_code} is null, False) ;;
   }
 
   dimension: suggested_product_category {

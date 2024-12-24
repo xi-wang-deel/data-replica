@@ -106,6 +106,14 @@ explore: new_business_attribution {
           AND ${new_business_attribution.utm_source} = ${tmp_marketing_campaigns.utm_source}
           AND ${new_business_attribution.utm_campaign} = ${tmp_marketing_campaigns.campaign_join_key};;
   }
+
+  join: marketing_ads {
+    relationship: many_to_one
+    sql_on: ${new_business_attribution.marketing_program} = ${marketing_ads.marketing_program}
+          AND ${new_business_attribution.utm_source} = ${marketing_ads.utm_source}
+          AND ${new_business_attribution.utm_campaign} = ${marketing_ads.campaign_join_key}
+          AND lower(${new_business_attribution.utm_content}) = ${marketing_ads.ad_name};;
+  }
 }
 
 explore: acquisition_marketing_performance_product_daily {
@@ -121,11 +129,20 @@ explore: acquisition_marketing_performance_product_daily {
     relationship: many_to_one
     sql_on: ${acquisition_marketing_performance_product_daily.unique_key_wo_product} = ${acquisition_marketing_performance_daily.unique_key};;
   }
+
   join: tmp_marketing_campaigns {
     relationship: many_to_one
     sql_on: lower(${acquisition_marketing_performance_product_daily.marketing_program}) = lower(${tmp_marketing_campaigns.marketing_program})
           AND lower(${acquisition_marketing_performance_product_daily.traffic_source}) = lower(${tmp_marketing_campaigns.utm_source})
           AND lower(${acquisition_marketing_performance_product_daily.campaign_join_key}) = lower(${tmp_marketing_campaigns.campaign_join_key});;
+  }
+
+  join: marketing_ads {
+    relationship: many_to_one
+    sql_on: ${acquisition_marketing_performance_product_daily.marketing_program} = ${marketing_ads.marketing_program}
+          AND ${acquisition_marketing_performance_product_daily.traffic_source} = ${marketing_ads.utm_source}
+          AND ${acquisition_marketing_performance_product_daily.campaign_join_key} = ${marketing_ads.campaign_join_key}
+          AND lower(${acquisition_marketing_performance_product_daily.ad_name}) = ${marketing_ads.ad_name};;
   }
 }
 

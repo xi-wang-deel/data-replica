@@ -103,21 +103,11 @@ view: acquisition_marketing_performance_product_daily {
     description: "Region based on Opportunity Owner, Account Owner, or Campaign, depending on the relevant metric."
   }
 
-  dimension: combo_region_tier {
-    label: "Region Tier Combo"
-    description: "This combo dimension uses prospect region tier for cost by country breakdown provided paid channels and it uses campaign region tier for others."
+  dimension: region_tier {
+    label: "Region Tier"
+    description: "This dimension combines region-tier values based on context: it uses prospect region-tier for cost by country breakdown provided paid channels and fallbacks on campaign region-tier for others."
     type: string
-    sql: case
-          when ${dim_country.region_tier} is not null then ${dim_country.region_tier}
-          when ${tmp_marketing_campaigns.campaign_region} = 'ww' then upper(${tmp_marketing_campaigns.campaign_region})
-          when ${tmp_marketing_campaigns.campaign_region} = 'nam' and ${tmp_marketing_campaigns.campaign_tier} = 't1' then 'AMS-T1'
-          when ${tmp_marketing_campaigns.campaign_region} = 'nam' and ${tmp_marketing_campaigns.campaign_tier} = 't2' then 'AMS-T3'
-          when ${tmp_marketing_campaigns.campaign_region} = 'emea' and ${tmp_marketing_campaigns.campaign_tier} = 't1a' then 'EMEA-T1'
-          when ${tmp_marketing_campaigns.campaign_region} = 'emea' and ${tmp_marketing_campaigns.campaign_tier} = 't1b' then 'EMEA-T1'
-          when ${tmp_marketing_campaigns.campaign_region} = 'latam' and ${tmp_marketing_campaigns.campaign_tier} = 't1' then 'BRAZIL-T1'
-          when ${tmp_marketing_campaigns.campaign_region} = 'latam' and ${tmp_marketing_campaigns.campaign_tier} = 't2' then 'AMS-T2'
-          else upper(concat(${tmp_marketing_campaigns.campaign_region}, '-', ${tmp_marketing_campaigns.campaign_tier}))
-        end ;;
+    sql: coalesce(${dim_country.region_tier}, ${tmp_marketing_campaigns.campaign_region_tier});;
   }
 
   dimension: business_unit {

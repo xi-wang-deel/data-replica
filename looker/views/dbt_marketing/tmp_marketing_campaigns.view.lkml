@@ -181,22 +181,74 @@ view: tmp_marketing_campaigns {
     description: "Grouping of campaign company size to deel company segments"
   }
 
+  dimension: campaign_region_tier {
+    type: string
+    sql: ${TABLE}.campaign_region_tier ;;
+    description: "Specifies the regional tier of the campaign, categorizing regions into hierarchical levels e.g., AMS-T1, AMS-T3"
+  }
+
+  dimension: marketing_program_source {
+    type: string
+    sql: ${TABLE}.marketing_program_source ;;
+    description: "Combines markeitng program and source"
+  }
+
+  dimension: abm_campaign_program_type {
+    type: string
+    group_label: "ABM Campaigns"
+    sql: ${TABLE}.abm_campaign_program_type ;;
+    description: "Specifies the ABM program type associated with the campaign"
+  }
+
+  dimension: paid_ads_okr_region_group {
+    type: string
+    group_label: "Paid Ads OKRs: Groups"
+    label: "Paid Ads OKR: Region Group"
+    sql: ${TABLE}.paid_ads_okr_region_group ;;
+    description: "Defines the regional grouping for paid ads, aligning campaigns with regional OKRs"
+  }
+
+  dimension: paid_ads_okr_channel_group {
+    type: string
+    group_label: "Paid Ads OKRs: Groups"
+    label: "Paid Ads OKR: Channel Group"
+    sql: ${TABLE}.paid_ads_okr_channel_group ;;
+    description: "Defines the channel grouping for paid ads, aligning campaigns with channel-specific OKRs"
+  }
+
   dimension: is_searchbrand_type {
     type: yesno
+    group_label: "Flags"
     sql: ${TABLE}.is_searchbrand_type ;;
     description: "The flag to identify whether the campaign is a search brand one"
   }
 
   dimension: is_abm_campaign {
     type: yesno
+    group_label: "Flags"
     sql: ${TABLE}.is_abm_campaign ;;
     description: "The flag to identify whether the campaign is an ABM one"
   }
 
   dimension: has_utm_content {
-    type: number
+    type: yesno
+    group_label: "Flags"
     sql: ${TABLE}.has_utm_content ;;
     description: "The flag to identify whether the campaign source has content"
+  }
+
+  dimension: is_evergreen_campaign {
+    type: yesno
+    group_label: "Flags"
+    sql: ${TABLE}.is_evergreen_campaign ;;
+    description: "Flag to identify whether the campaign is an evergreen campaign"
+  }
+
+  dimension: is_paid_program {
+    type: yesno
+    group_label: "Flags"
+    sql: ${TABLE}.is_paid_program ;;
+    description: "Flag to identify whether the campaign is part of a paid program"
   }
 
   dimension_group: campaign_created {
