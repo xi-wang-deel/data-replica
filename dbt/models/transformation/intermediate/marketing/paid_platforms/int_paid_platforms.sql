@@ -99,7 +99,7 @@ aggregated as (
     select
         traffic_date,
         upper(iso_country_code_2) as iso_country_code_2,
-        ad_name,
+        lower(ad_name) as ad_name,
         lower(iff(contains(ad_name, '_'), split_part(ad_name, '_', 2), null)) as ad_category,
         lower(campaign_name) as campaign_name,
         lower(campaign_join_key) as campaign_join_key,

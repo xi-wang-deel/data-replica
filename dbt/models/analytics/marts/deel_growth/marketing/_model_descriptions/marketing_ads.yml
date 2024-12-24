@@ -1,0 +1,79 @@
+version: 2
+
+models:
+  - name: marketing_ads
+    config:
+      group: marketing
+    description: |
+      Dim table that parses ad names generated from ad platforms.
+      
+      It provides detailed information about ads, including attributes such as category, type, language, and other metadata, enabling consistent enrichment.
+      It can be joined with other tables on source, campaign join key, marketing program and ad name, allowing analysis of ad performance, traffic sources, and campaign effectiveness.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc('int_marketing_ads__unique_key') }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: campaign_id
+        description: |
+          {{ doc("int_marketing_campaigns__campaign_id") }}
+
+      - name: campaign_join_key
+        description: |
+          {{ doc('int_marketing_campaigns__campaign_join_key') }}
+
+      - name: campaign_name
+        description: |
+          {{ doc('int_marketing_campaigns__campaign_name') }}
+
+      - name: marketing_program
+        description: |
+          {{ doc("int_marketing_campaigns__marketing_program") }}
+
+      - name: marketing_team
+        description: |
+          {{ doc("int_marketing_campaigns__marketing_team") }}
+
+      - name: utm_source
+        description: |
+          {{ doc("int_marketing_campaigns__utm_source") }}
+
+      - name: ad_primary_product_code
+        description: |
+          {{ doc("int_marketing_ads__ad_primary_product_code") }}
+
+      - name: ad_name
+        description: |
+          {{ doc("int_marketing_ads__ad_name") }}
+
+      - name: ad_stage
+        description: |
+          {{ doc("int_marketing_ads__ad_stage") }}
+
+      - name: ad_category
+        description: |
+          {{ doc("int_marketing_ads__ad_category") }}
+
+      - name: ad_type
+        description: |
+          {{ doc("int_marketing_ads__ad_type") }}
+
+      - name: ad_details
+        description: |
+          {{ doc("int_marketing_ads__ad_details") }}
+
+      - name: ad_language
+        description: |
+          {{ doc("int_marketing_ads__ad_language") }}
+
+      - name: ad_other_details
+        description: |
+          {{ doc("int_marketing_ads__ad_other_details") }}
+
+      - name: ad_other_details2
+        description: |
+          {{ doc("int_marketing_ads__ad_other_details2") }}

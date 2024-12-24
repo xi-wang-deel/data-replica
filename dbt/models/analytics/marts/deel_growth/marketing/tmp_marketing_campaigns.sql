@@ -24,6 +24,7 @@ with final as (
         campaign_type,
         campaign_details,
         campaign_category,
+        campaign_region_tier,
         business_unit,
         primary_product_code,
         vendor,
@@ -37,11 +38,17 @@ with final as (
         targeting,
         other_details,
         segment,
+        abm_campaign_program_type,
+        marketing_program_source,
+        paid_ads_okr_region_group,
+        paid_ads_okr_channel_group,
 
         -- Booleans
         is_searchbrand_type,
         is_abm_campaign,
         has_utm_content,
+        is_evergreen_campaign,
+        is_paid_program,
 
         -- Timestamps
         created_at,

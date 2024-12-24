@@ -106,3 +106,31 @@ models:
       - name: deel_region
         description: |
           {{ doc("int_marketing_campaigns__deel_region") }}
+
+      - name: is_paid_program
+        description: |
+          {{ doc("int_marketing_campaigns__is_paid_program") }}
+
+      - name: is_evergreen_campaign
+        description: |
+          {{ doc("int_marketing_campaigns__is_evergreen_campaign") }}
+
+      - name: abm_campaign_program_type
+        description: |
+          {{ doc("int_marketing_campaigns__abm_campaign_program_type") }}
+
+      - name: paid_ads_okr_region_group
+        description: |
+          {{ doc("int_marketing_campaigns__paid_ads_okr_region_group") }}
+
+      - name: paid_ads_okr_channel_group
+        description: |
+          {{ doc("int_marketing_campaigns__paid_ads_okr_channel_group") }}
+
+      - name: campaign_region_tier
+        description: |
+          {{ doc("int_marketing_campaigns__campaign_region_tier") }}
+
+      - name: marketing_program_source
+        description: |
+          {{ doc("int_marketing_campaigns__marketing_program_source") }}

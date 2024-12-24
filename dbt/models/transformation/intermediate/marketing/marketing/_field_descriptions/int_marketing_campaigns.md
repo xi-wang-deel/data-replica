@@ -1,3 +1,5 @@
+# int_marketing_campaigns
+
 {% docs int_marketing_campaigns__unique_key %}
 Surrogate key of source, medium and campaign, unique identifier for our advertising campaigns
 {% enddocs %}
@@ -87,4 +89,32 @@ Grouping of campaign company size to deel company segment
 
 {% docs int_marketing_campaigns__deel_region %}
 Grouping of campaign region to deel region definitions. For instance: NAM + LATAM = AMS
+{% enddocs %}
+
+{% docs int_marketing_campaigns__is_paid_program %}
+Flag to identify whether the campaign is part of a paid program.
+{% enddocs %}
+
+{% docs int_marketing_campaigns__is_evergreen_campaign %}
+Flag to identify whether the campaign is an evergreen campaign.
+{% enddocs %}
+
+{% docs int_marketing_campaigns__abm_campaign_program_type %}
+Specifies the ABM program type associated with the campaign.
+{% enddocs %}
+
+{% docs int_marketing_campaigns__paid_ads_okr_region_group %}
+Defines the regional grouping for paid ads, aligning campaigns with regional OKRs.
+{% enddocs %}
+
+{% docs int_marketing_campaigns__paid_ads_okr_channel_group %}
+Defines the channel grouping for paid ads, aligning campaigns with channel-specific OKRs.
+{% enddocs %}
+
+{% docs int_marketing_campaigns__campaign_region_tier %}
+Specifies the regional tier of the campaign, categorizing regions into hierarchical levels e.g., AMS-T1, AMS-T3.
+{% enddocs %}
+
+{% docs int_marketing_campaigns__marketing_program_source %}
+Combination of marketing program and utm source fields.
 {% enddocs %}
