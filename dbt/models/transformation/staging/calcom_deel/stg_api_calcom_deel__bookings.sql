@@ -50,6 +50,9 @@ with final as (
         metadata
 
     from {{ source('api', 'cal_bookings') }}
+
+    --Certain event slots are 'double booked' keeping the latest booking_id for those cases
+    qualify row_number() over (partition by event_id, calcom_user_id, started_at, status order by created_at desc) = 1
 )
 
 select *
