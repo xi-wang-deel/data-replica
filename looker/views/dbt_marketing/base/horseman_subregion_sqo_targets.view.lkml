@@ -24,8 +24,7 @@ view: horseman_subregion_sqo_targets {
 #{
 
   set: detail {
-    fields: [
-    ]
+    fields: [sqo_metric, sqo_target_current_month_adjusted, mrr_metric,  mrr_target_current_month_adjusted]
   }
 
 #}
@@ -243,6 +242,7 @@ view: horseman_subregion_sqo_targets {
     type: number
     sql: ${actual_metric} / nullif(${expected_target_current_date_adjusted}, 0) ;;
     value_format_name: percent_0
+    drill_fields: [detail*]
   }
 
   measure: num_sqo_vs_target {
@@ -251,6 +251,7 @@ view: horseman_subregion_sqo_targets {
     type: number
     sql: 1.0 * ${sqo_metric} / nullif(${sqo_target}, 0) ;;
     value_format_name: percent_1
+    drill_fields: [detail*]
   }
 
   measure: num_mrr_vs_target {
@@ -259,6 +260,7 @@ view: horseman_subregion_sqo_targets {
     type: number
     sql: 1.0 * ${mrr_metric} / nullif(${mrr_target}, 0) ;;
     value_format_name: percent_1
+    drill_fields: [detail*]
   }
 
 
