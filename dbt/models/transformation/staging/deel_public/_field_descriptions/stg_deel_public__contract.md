@@ -6,22 +6,24 @@ Client legal entity ID
 
 {% docs stg_deel_public__contract__client_profile_id %}
 Id that corresponds to the client profile. This is the profile where profile_type = client in profile table.
+Client profiles are individuals (e.g. HR person) with an organization that have some superior rights in Deel platform. 
 {% enddocs %}
 
 {% docs stg_deel_public__contract__contract_id %}
-Numerical contract ID from Deel platform
+Numerical contract ID from Deel platform. Unique identifier of the contract and FK to other tables.
 {% enddocs %}
 
 {% docs stg_deel_public__contract__contract_oid %}
-Hashed ID for the contract, used on Deel Platform.
+Hashed ID for the contract, used on Deel Platform.Unique identifier of the contract and FK to other tables.
 {% enddocs %}
 
 {% docs stg_deel_public__contract__contractor_profile_id %}
-Contractor profile ID
+Contractor profile ID. Contractor profile (although naming suggest only IC) in fact covers most of the workers types like eor, ic, peo etc.
+One worker can have multiple contractor profiles at the same time.
 {% enddocs %}
 
 {% docs stg_deel_public__contract__creator_profile_id %}
-Contract creator profile ID
+Contract creator profile ID. FK to profile table to get the profile that created this contract.
 {% enddocs %}
 
 {% docs stg_deel_public__contract__custom_template_id %}
@@ -33,15 +35,15 @@ EOR Team ID
 {% enddocs %}
 
 {% docs stg_deel_public__contract__hris_profile_id %}
-Reference to profile on hris_profiles table
+Reference to profile on hris_profiles table. Most accurate way to identify a single worker.
 {% enddocs %}
 
 {% docs stg_deel_public__contract__job_title_id %}
-Job title ID
+Identifier of the Job Title. Note: this does not actually have a 1:1 relationship with job_title.
 {% enddocs %}
 
 {% docs stg_deel_public__contract__seniority_id %}
-Seniority ID
+ID of the seniority level the worker is assigned in the given contract.
 {% enddocs %}
 
 {% docs stg_deel_public__contract__team_id %}
@@ -49,11 +51,11 @@ Id of the team that the worker belongs to. Reference to the team table.
 {% enddocs %}
 
 {% docs stg_deel_public__contract__template_id %}
-Contract template ID
+Unique identifier of contract template used
 {% enddocs %}
 
 {% docs stg_deel_public__contract__admin_dash_link %}
-Contract admin dashboard link
+Link to the contract in admin dashboard/platform
 {% enddocs %}
 
 {% docs stg_deel_public__contract__approves %}
@@ -61,15 +63,15 @@ Number of approves required
 {% enddocs %}
 
 {% docs stg_deel_public__contract__attachment %}
-Contract attachments
+Contract attachments for ic contracts
 {% enddocs %}
 
 {% docs stg_deel_public__contract__client_signature %}
-Client signature
+Client (profile_type = client) signature
 {% enddocs %}
 
 {% docs stg_deel_public__contract__contract_type %}
-Type of contract (payg tasks, time based, etc.)
+Type of contract (payg tasks, time based, etc.). This type includes all types of contracts (agreements, MSAs etc. as well) that exists in contract table.
 {% enddocs %}
 
 {% docs stg_deel_public__contract__contract_type_group %}
@@ -79,12 +81,10 @@ Shows the type of contract. There are 4 main contract type groupings deel has;
     b. Fixed-term contract: ongoing_time_based
     c. Milestone: payg_milestones
 2. EOR: eor
-3. Direct Employee
-    a. GP: global_payroll
-    b. HRIS: hris_direct_employee
-    C. CMOD: contractor_outside_deel
-4. PEO: peo 
-5. CMOD: Contractors managed outside of Deel
+3. GP: global_payroll
+4. HRIS: hris_direct_employee
+5. PEO: peo 
+6. CMOD: contractor_outside_deel (Contractors managed outside of Deel)
 {% enddocs %}
 
 {% docs stg_deel_public__contract__contract_type_main %}
@@ -106,7 +106,7 @@ Contract country
 {% enddocs %}
 
 {% docs stg_deel_public__contract__country_specific_check_items_done %}
-Boolean flag to identify if contract has completed country specific items
+Boolean flag to identify if contract has completed country specific items. Valid for eor contracts.
 {% enddocs %}
 
 {% docs stg_deel_public__contract__currency %}
@@ -118,7 +118,7 @@ extra data not requiring indexing
 {% enddocs %}
 
 {% docs stg_deel_public__contract__days_to_start %}
-Days until contract start date
+Days until contract effective date
 {% enddocs %}
 
 {% docs stg_deel_public__contract__days_to_start_bucket %}
@@ -141,11 +141,11 @@ Shows whether the contract has required documents
 {% enddocs %}
 
 {% docs stg_deel_public__contract__invited_client_email %}
-Client email when sending invitation
+Client email (profile = client) when sending invitation
 {% enddocs %}
 
 {% docs stg_deel_public__contract__invited_contractor_email %}
-Contractor email when sending invitation
+Worker email when sending invitation
 {% enddocs %}
 
 {% docs stg_deel_public__contract__is_active_now %}
@@ -153,7 +153,7 @@ Boolean flag to identify if contract is currently active
 {% enddocs %}
 
 {% docs stg_deel_public__contract__is_contractor_invited %}
-Boolean flag to identify if contractor invitation has been sent
+Boolean flag to identify if worker invitation has been sent
 {% enddocs %}
 
 {% docs stg_deel_public__contract__is_main_income %}
@@ -161,7 +161,7 @@ Boolean flag to identify if contract is main income of contractor.
 {% enddocs %}
 
 {% docs stg_deel_public__contract__job_title_name %}
-Name of the contract's job title
+Name of the job title that the worker is hired for within this contract.
 {% enddocs %}
 
 {% docs stg_deel_public__contract__may_have_equity %}
@@ -169,7 +169,7 @@ Boolean flag to identify if contract could have equity
 {% enddocs %}
 
 {% docs stg_deel_public__contract__name %}
-Contract(or) Name
+Name given to this contract, sometimes can be the name of the worker.
 {% enddocs %}
 
 {% docs stg_deel_public__contract__last_name %}
@@ -189,7 +189,7 @@ Contract PDF
 {% enddocs %}
 
 {% docs stg_deel_public__contract__special_clause %}
-Special Clauses description
+Special Clauses description for ic contracts (if any)
 {% enddocs %}
 
 {% docs stg_deel_public__contract__state %}
@@ -229,7 +229,7 @@ Bucket for which the contract's termination notice days fits into
 {% enddocs %}
 
 {% docs stg_deel_public__contract__time_to_countersign %}
-Time elapsed to countersign contract
+Time elapsed to countersign (worker + client) contract
 {% enddocs %}
 
 {% docs stg_deel_public__contract__timezone %}
@@ -245,11 +245,11 @@ Withholding tax rate for the contract
 {% enddocs %}
 
 {% docs stg_deel_public__contract__additional_information_reviewed_at %}
-Date when additional information was reviewed
+Date when additional information added to the contract was reviewed. Valid for eor contracts.
 {% enddocs %}
 
 {% docs stg_deel_public__contract__client_signed_at %}
-Client signature date
+Date when the client signed the contract.
 {% enddocs %}
 
 {% docs stg_deel_public__contract__completed_at %}
@@ -261,7 +261,7 @@ Date of (estimated) contract completion
 {% enddocs %}
 
 {% docs stg_deel_public__contract__contractor_signed_at %}
-Contractor signature date
+Date when the worker signed the contract.
 {% enddocs %}
 
 {% docs stg_deel_public__contract__created_at %}
@@ -269,7 +269,7 @@ Contract creation timestamp
 {% enddocs %}
 
 {% docs stg_deel_public__contract__effective_date %}
-Date when contract becomes effective (start date)
+Date when contract becomes effective (start date).
 {% enddocs %}
 
 {% docs stg_deel_public__contract__initial_effective_date %}
@@ -277,11 +277,11 @@ The start date when the contract was first signed
 {% enddocs %}
 
 {% docs stg_deel_public__contract__signed_completion_date %}
-Contract completion date, signed
+Contract completion date, signed.
 {% enddocs %}
 
 {% docs stg_deel_public__contract__updated_at %}
-Contract update date
+The timestamp when an information in Contract table for the given contract is updated.
 {% enddocs %}
 
 {% docs stg_deel_public__contract__is_paid_outside_of_deel %}

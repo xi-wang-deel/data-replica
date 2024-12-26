@@ -29,7 +29,10 @@ duplicate_scores as (
         jarowinkler_similarity(
             regexp_replace({{ english_characters_only('c_1.worker_email') }}, '[^a-zA-Z0-9]', ''),
             regexp_replace({{ english_characters_only('c_2.worker_email') }}, '[^a-zA-Z0-9]', '')
-        ) as email_similarity
+        ) as email_similarity,
+        array_distinct(split(lower(c_1.worker_name), ' ')) as name_array_1,
+        array_distinct(split(lower(c_2.worker_name), ' ')) as name_array_2,
+        array_intersection(name_array_1, name_array_2) as common_elements
     from contracts as c_1
         inner join contracts as c_2
             on
@@ -48,6 +51,9 @@ duplicate_scores as (
                 or email_similarity = 100
             )
         )
+        or (array_size(common_elements) >= 2 -- At least 2 common names
+            and array_size(common_elements) = least(array_size(name_array_1), array_size(name_array_2))
+            and abs(array_size(name_array_1) - array_size(name_array_2)) <= 1) -- At most 1 additional name between the 2 arrays
 ),
 
 duplicate_union as (

@@ -25,6 +25,10 @@ models:
         description: |
           {{ doc("int_contract_terminations__termination_type") }}
 
+      - name: termination_impact_id
+        description: |
+          {{ doc("int_contract_terminations__termination_impact_id") }}
+
       - name: termination_impact
         description: |
           {{ doc("int_contract_terminations__termination_impact") }}

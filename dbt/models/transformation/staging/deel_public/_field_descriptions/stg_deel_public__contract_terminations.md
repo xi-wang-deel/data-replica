@@ -1,3 +1,5 @@
+# stg_deel_public__contract_terminations
+
 {% docs deel_public_contract_terminations__id %}
 {% enddocs %}
 
@@ -19,9 +21,11 @@ CONTRACTOR | CLIENT - side who initiate termination
 {% enddocs %}
 
 {% docs deel_public_contract_terminations__created_at %}
+Timestamp when the termination record is created
 {% enddocs %}
 
 {% docs deel_public_contract_terminations__updated_at %}
+Timestamp when the termination record is updated
 {% enddocs %}
 
 {% docs deel_public_contract_terminations__amended_contract_termination_id %}

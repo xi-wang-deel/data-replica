@@ -44,6 +44,7 @@ who filed the request
 
 
 {% docs deel_public_hris_termination_details__status %}
+Status coming from hris termination details table
 {% enddocs %}
 
 

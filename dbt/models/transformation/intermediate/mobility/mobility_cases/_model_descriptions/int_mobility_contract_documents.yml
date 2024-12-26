@@ -23,9 +23,17 @@ models:
         description: |
           {{ doc("int_mobility_contract_documents__document_id") }}
 
+      - name: case_type_id
+        description: |
+          {{ doc("int_mobility_contract_documents__case_type_id") }}
+
       - name: case_type_name
         description: |
           {{ doc("int_mobility_contract_documents__case_type_name") }}
+
+      - name: document_type_id
+        description: |
+          {{ doc("int_mobility_contract_documents__document_type_id") }}
 
       - name: document_type_name
         description: |

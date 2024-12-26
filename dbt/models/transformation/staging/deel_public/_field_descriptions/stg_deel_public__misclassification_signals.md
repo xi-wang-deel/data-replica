@@ -17,11 +17,11 @@ Status of the signal
 {% enddocs %}
 
 {% docs stg_deel_public__misclassification_signals__created_at %}
-Timestamp of when signal was created
+Timestamp of when the misclassifcation signal was created
 {% enddocs %}
 
 {% docs stg_deel_public__misclassification_signals__updated_at %}
-Timestamp of when signal was updated
+Timestamp of when the misclassifcation signal was updated
 {% enddocs %}
 
 ## stg_deel_public__platform_fees

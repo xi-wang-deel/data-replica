@@ -37,7 +37,7 @@ Job seniority level
 {% enddocs %}
 
 {% docs int_contracts__is_shielded %}
-Boolean flag to identify if contract is shielded. Shielded contracts can not be downgraded to normal contracts.
+Boolean flag to identify if contract is an IC shielded (COR). Shielded contracts can not be downgraded to normal contracts.
 {% enddocs %}
 
 {% docs int_contracts__ic_is_premium_active%}
@@ -49,7 +49,7 @@ Boolean flag (true/false) to identify if contract is latest contract
 {% enddocs %}
 
 {% docs int_contracts__was_in_mass_upload %}
- True if the contract was created using the mass upload tool from the add people page
+True if the contract was created using the mass upload tool from the add people page
 {% enddocs %}
 
 {% docs int_contracts__has_background_check %}
@@ -57,7 +57,7 @@ True if the contract is associated with a background check
 {% enddocs %}
 
 {% docs int_contracts__has_pending_ws %}
-Boolean flag to identify if the contract has pending work statement
+Boolean flag to identify if the contract has pending work statement.
 {% enddocs %}
 
 {% docs int_contracts__is_salary_insight_match %}
@@ -73,7 +73,7 @@ Boolean flag to identify if w9 tax form is uploaded
 {% enddocs %}
 
 {% docs int_contracts__has_misclassification_signal %}
-Boolean flag to identify if contract has a missclassification signal
+Boolean flag to identify if contract has a missclassification signal.
 {% enddocs %}
 
 {% docs int_contracts__first_payment_at %}
@@ -93,7 +93,7 @@ Is the status that shows up in App People List for each workers status
 {% enddocs %}
 
 {% docs int_contracts__has_work_visa %} 
-Boolean flag to identify if worker has work visa from contract object
+Boolean flag to identify if worker has work visa from contract object. Valid for eor and gp contracts.
 {% enddocs %}
 
 {% docs int_contracts__has_mobility_management_fee_subscription %} 
@@ -114,7 +114,7 @@ Name from the tags object
 {% enddocs %}
 
 {% docs int_contracts__compensation_currency %} 
-Currency chosen by the contract in the term of employment to receive the money
+Currency chosen during contract creation for the term of employment to receive the money.
 {% enddocs %}
 
 {% docs int_contracts__compensation_scale %} 
@@ -146,7 +146,7 @@ Confidence level from salaryinsights table
 {% enddocs %}
 
 {% docs int_contracts__payment_cycle_scale %} 
-Cycle scale from work statements
+Payment cycle scale of the contract (one of monthly, weekly, biweekly, semimonthly).
 {% enddocs %}
 
 {% docs int_contracts__new_or_renewal_payment %} 
@@ -170,15 +170,16 @@ Timestamp of the last invitation sent by the creator of the contract (contractor
 {% enddocs %}
 
 {% docs int_contracts__eor_start_date_buffer %}
-Buffer for start date of eor employee
+Country-scoped buffer for start date of eor employee. 
+This is the number of days added to the start date of the employee to account for additional necessary processes like visa approval.
 {% enddocs %}
 
 {% docs int_contracts__last_status_updated_at %}
-Timestamp of last update of status field
+Timestamp of last update of contract.status field
 {% enddocs %}
 
 {% docs int_contracts__email_onboarded_at %} 
- Date when an email started to use the platform or was deemed Onboarded
+Date when an email started to use the platform or was deemed Onboarded
 {% enddocs %}
 
 {% docs int_contracts__first_client_invoice_at %}
@@ -194,15 +195,15 @@ Boolean showing whether the contract is terminated or not
 {% enddocs %}
 
 {% docs int_contracts__hourly_report_type %}
-Type of the last line item
+Type of the last line item from hourly report table
 {% enddocs %}
 
 {% docs int_contracts__hourly_report_status %}
-Status of the last line item
+Status of the last line item from hourly report table
 {% enddocs %}
 
 {% docs int_contracts__latest_hourly_report_reported_at %}
-When the last line item was reported
+When the last line item was reported in hourly report table
 {% enddocs %}
 
 {% docs int_contracts__cdd1_status %}
@@ -218,11 +219,11 @@ Timestamp of update of the cdd1 screening
 {% enddocs %}
 
 {% docs int_contracts__cdd2_status %}
-Status of the cdd1 screening
+Status of the last cdd1 screening
 {% enddocs %}
 
 {% docs int_contracts__cdd2_created_at %}
-Timestamp of creation of the  cdd1 screening
+Timestamp of creation of the cdd1 screening
 {% enddocs %}
 
 {% docs int_contracts__cdd2_updated_at %}
@@ -263,23 +264,23 @@ For eor contracts, this shows the contractor_profile_id of the corresponding emp
 {% enddocs %}
 
 {% docs int_contracts__org_country_official_name %}
-Official name of the org country
+Official name of the billing organization country
 {% enddocs %}
 
 {% docs int_contracts__org_country_deel_region %}
-Region the org country is in, as defined by the RevOps team
+Region the billing organization country is in, as defined by the RevOps team
 {% enddocs %}
 
 {% docs int_contracts__org_country_sub_region %}
-Sub-region the org country is in, as defined by the RevOps team
+Sub-region the billing organization country is in, as defined by the RevOps team
 {% enddocs %}
 
 {% docs int_contracts__org_country_id %}
-Numeric ID of the org country
+Numeric ID of the billing organization country
 {% enddocs %}
 
 {% docs int_contracts__org_country_common_name %}
-Common name of the org country
+Common name of the billing organization country
 {% enddocs %}
 
 {% docs int_contracts__worker_country %}
@@ -307,19 +308,19 @@ Common name of the worker country
 {% enddocs %}
 
 {% docs int_contracts__client_country %}
-2 letter client country code
+2 letter client (profile_type = client) country code
 {% enddocs %}
 
 {% docs int_contracts__client_deel_region %}
-Region the client country is in, as defined by the RevOps team
+Region the client (profile_type = client) country is in, as defined by the RevOps team
 {% enddocs %}
 
 {% docs int_contracts__client_sub_region %}
-Sub-region the client country is in, as defined by the RevOps team
+Sub-region the client (profile_type = client) country is in, as defined by the RevOps team
 {% enddocs %}
 
 {% docs int_contracts__client_country_id %}
-Numeric ID of the client country
+Numeric ID of the client (profile_type = client) country
 {% enddocs %}
 
 {% docs int_contracts__worker_country_full_name %}
@@ -327,7 +328,7 @@ Full name of the worker country
 {% enddocs %}
 
 {% docs int_contracts__client_country_full_name %}
-Full name of the client country
+Full name of the client (profile_type = client) country
 {% enddocs %}
 
 {% docs int_contracts__org_country_full_name %}
@@ -407,7 +408,8 @@ Csm sub department
 {% enddocs %}
 
 {% docs int_contracts__is_usp_embedded_contract %}
-TRUE for US Payroll (USP) contracts, also called Embedded Payroll. USP is not a type of contract in itself, it is a global payroll contract, but with specificities of the payroll process
+TRUE for US Payroll (USP) contracts, also called Embedded Payroll. 
+USP is not a type of contract in itself, it is a global payroll contract, but with specificities of the payroll process
 {% enddocs %}
 
 {% docs int_contracts__unique_months_generating_revenue %}
@@ -435,7 +437,7 @@ Signature of the worker.
 {% enddocs %}
 
 {% docs int_contracts__employment_country %}
-Country of the employment of the contract 
+Country of the employment of the contract. Only valid for eors.
 {% enddocs %}
 
 {% docs int_contracts__has_termination_details %}
@@ -506,5 +508,17 @@ Shows true if the contract has ic health insurance attached to it.
 {% docs int_contracts__is_working_remotely %}
 Shows true if the peo and eor worker is marked as remote/wfh or if the other worker types have residential country
 that differs from contract owning legal entity country.
+{% enddocs %}
+
+{% docs int_contracts__is_visa_sponsored_by_deel %}
+Whether or not the visa type is supported by deel
+{% enddocs %}
+
+{% docs int_contracts__worker_email %}
+Worker's Email Address
+{% enddocs %}
+
+{% docs int_contracts__job_title %}
+Raw job title
 {% enddocs %}
 

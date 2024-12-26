@@ -1,5 +1,8 @@
+# stg_deel_public__eor_contracts
+
 {% docs stg_deel_public__eor_contracts__eor_contract_id %}
-Primary key for eor contract
+Primary key for EOR contract.
+An EOR contract is a representation of two distinct contracts: one between the client and Deel, and one between the employee and Deel.
 {% enddocs %}
 
 {% docs stg_deel_public__eor_contracts__contract_id %}
@@ -11,10 +14,11 @@ Link to contracts table where contract_type = 'employee'. ID of contract between
 {% enddocs %}
 
 {% docs stg_deel_public__eor_contracts__employee_profile_id %}
-Link to profile table for the profile of the employee
+Link to profile table for the profile of the eor employee.
 {% enddocs %}
 
 {% docs stg_deel_public__eor_contracts__eor_id %}
+Unique identifier of the Employer of Record (usually Deel). 
 Link to eors table
 {% enddocs %}
 

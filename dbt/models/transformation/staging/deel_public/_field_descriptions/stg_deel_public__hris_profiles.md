@@ -5,11 +5,11 @@ Primary key for each record
 {% enddocs %}
 
 {% docs deel_public_hris_profiles__oid %}
-Oid for each profile
+Oid for each hris profile.
 {% enddocs %}
 
 {% docs deel_public_hris_profiles__organization_id %}
-Related id to organization table
+Related id to the organization table. Unique identifier of an organization.
 {% enddocs %}
 
 {% docs deel_public_hris_profiles__user_id %}

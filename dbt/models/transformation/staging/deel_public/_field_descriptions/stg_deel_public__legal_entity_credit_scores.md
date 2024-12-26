@@ -109,7 +109,7 @@ Client's signature
 {% enddocs %}
 
 {% docs deel_public_shield_contracts__client_signed_at %}
-When did client signed the contract
+The timestamp that the client signed the shield sow.
 {% enddocs %}
 
 {% docs deel_public_shield_contracts__client_signature_audit %}

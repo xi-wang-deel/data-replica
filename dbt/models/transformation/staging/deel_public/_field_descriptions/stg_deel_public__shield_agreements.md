@@ -5,7 +5,7 @@ Id of the shield agreement
 {% enddocs %}
 
 {% docs deel_public_shield_agreements__msa_contract_id %}
-Id of the MSA contract
+Id of the shield MSA contract. This is the contract complementing the shielded ic contract.
 {% enddocs %}
 
 {% docs deel_public_shield_agreements__provider_legal_entity_id %}

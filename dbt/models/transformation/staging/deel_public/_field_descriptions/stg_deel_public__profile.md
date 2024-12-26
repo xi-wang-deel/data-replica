@@ -51,15 +51,15 @@ for each profile we create a matching stripe user. this holds its customer id
 {% enddocs %}
 
 {% docs stg_deel_public__profile__first_name %}
-first name
+First name
 {% enddocs %}
 
 {% docs stg_deel_public__profile__middle_name %}
-middle name
+Middle name
 {% enddocs %}
 
 {% docs stg_deel_public__profile__last_name %}
-last name/ surname / family name
+Last name/ surname / family name
 {% enddocs %}
 
 {% docs stg_deel_public__profile__name_generated %}
@@ -67,15 +67,15 @@ This is a customer case statement to generate a name value from first_name, midd
 {% enddocs %}
 
 {% docs stg_deel_public__profile__name %}
-generated full name
+Generated full name of the worker
 {% enddocs %}
 
 {% docs stg_deel_public__profile__email %}
-user email address (not being used anymore)
+User email address (not being used anymore)
 {% enddocs %}
 
 {% docs stg_deel_public__profile__domain %}
-
+Domain of the profile
 {% enddocs %}
 
 {% docs stg_deel_public__profile__domain_type %}
@@ -95,7 +95,7 @@ phone number
 {% enddocs %}
 
 {% docs stg_deel_public__profile__job_title %}
-
+Job title
 {% enddocs %}
 
 {% docs stg_deel_public__profile__username %}
@@ -291,15 +291,16 @@ date of birth
 {% enddocs %}
 
 {% docs stg_deel_public__profile__last_login %}
-timestamp of last login attempt
+Timestamp of last login attempt of the worker. This doesn't cover the mobile logins where users select "trust this device" option as
+this is not recognized as new login.
 {% enddocs %}
 
 {% docs stg_deel_public__profile__created_at %}
-
+Timestamp when the profile record is created
 {% enddocs %}
 
 {% docs stg_deel_public__profile__updated_at %}
-
+Timestamp when the profile record is updated
 {% enddocs %}
 
 {% docs stg_deel_public__profile__archived_at %}

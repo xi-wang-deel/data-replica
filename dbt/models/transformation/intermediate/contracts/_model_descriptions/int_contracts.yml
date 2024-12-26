@@ -96,6 +96,10 @@ models:
         description: |
           {{ doc("stg_deel_public__contract__name") }}
 
+      - name: job_title
+        description: |
+          {{ doc("int_contracts__job_title") }}
+
       - name: job_title_name
         description: |
           {{ doc("stg_deel_public__contract__job_title_name") }}
@@ -202,7 +206,7 @@ models:
 
       - name: new_or_renewal_payment
         description: |
-          {{ doc("int_contracts__new_or_renewal_payment") }}
+          {{ doc("int_contract_payment_aggregates__new_or_renewal_payment") }}
 
       - name: payment_cycle_scale
         description: |
@@ -210,27 +214,27 @@ models:
 
       - name: compensation_scale
         description: |
-          {{ doc("int_contracts__compensation_scale") }}
+          {{ doc("int_employment_terms__compensation_scale") }}
 
       - name: compensation_rate
         description: |
-          {{ doc("int_contracts__compensation_rate") }}
+          {{ doc("int_employment_terms__compensation_rate") }}
 
       - name: compensation_rate_usd
         description: |
-          {{ doc("int_contracts__compensation_rate_usd") }}
+          {{ doc("int_employment_terms__compensation_rate_usd") }}
 
       - name: annualized_compensation_estimated
         description: |
-          {{ doc("int_contracts__annualized_compensation_estimated") }}
+          {{ doc("int_employment_terms__annualized_compensation_estimated") }}
 
       - name: annualized_compensation_estimated_usd
         description: |
-          {{ doc("int_contracts__annualized_compensation_estimated_usd") }}          
+          {{ doc("int_employment_terms__annualized_compensation_estimated_usd") }}          
 
       - name: payment_cycle_status
         description: |
-          {{ doc("int_contracts__payment_cycle_status") }}
+          {{ doc("int_contract_payment_aggregates__payment_cycle_status") }}
 
       - name: created_date_category
         description: |
@@ -268,7 +272,7 @@ models:
         description: |
           {{ doc("stg_deel_public__contract__time_to_countersign") }}
 
-      - name: days_to_start
+      - name: days_to_effective
         description: |
           {{ doc("stg_deel_public__contract__days_to_start") }}
 
@@ -302,7 +306,7 @@ models:
 
       - name: is_hourly_compensation
         description: |
-          {{ doc("int_contracts__is_hourly_compensation") }}
+          {{ doc("int_employment_terms__is_hourly_compensation") }}
 
       - name: ic_is_premium_active
         description: |
@@ -315,6 +319,10 @@ models:
       - name: eor_has_work_visa
         description: |
           {{ doc("int_contracts_eor_has_work_visa") }}
+
+      - name: has_work_visa
+        description: |
+          {{ doc("int_contracts__has_work_visa") }}
 
       - name: has_mobility_management_fee_subscription
         description: |
@@ -494,7 +502,7 @@ models:
 
       - name: worker_user_id
         description: |
-          {{ doc("stg_deel_public__profile__profile_id") }}
+          {{ doc("int_contracts__worker_profile_id") }}
 
       - name: worker_profile_id
         description: |
@@ -522,7 +530,7 @@ models:
 
       - name: worker_email
         description: |
-          {{ doc("stg_deel_public__profile__email") }}
+          {{ doc("int_contracts__worker_email") }}
 
       - name: worker_country
         description: |
@@ -570,7 +578,7 @@ models:
 
       - name: client_user_id
         description: |
-          {{ doc("stg_deel_public__profile__profile_id") }}
+          {{ doc("deel_public_users__user_id") }}
 
       - name: client_profile_type
         description: |
@@ -1134,11 +1142,19 @@ models:
 
       - name: is_visa_sponsored_by_deel
         description: |
-          {{ doc("int_mobility_contract_documents__is_eor_mobility_document") }}
+          {{ doc("int_contracts__is_visa_sponsored_by_deel") }}
+
+      - name: case_type_id
+        description: |
+          {{ doc("int_mobility_contract_documents__case_type_id") }}
 
       - name: case_type_name
         description: |
           {{ doc("int_mobility_contract_documents__case_type_name") }}
+
+      - name: document_type_id
+        description: |
+          {{ doc("int_mobility_contract_documents__document_type_id") }}
 
       - name: eor_has_mobility_management_fee_revenue
         description: |
@@ -1259,6 +1275,10 @@ models:
       - name: ic_has_health_insurance
         description: |
           {{ doc("int_contracts__ic_has_health_insurance") }}
+
+      - name: termination_impact_id
+        description: |
+          {{ doc("int_contract_terminations__termination_impact_id") }}
           
       - name: termination_impact
         description: |
@@ -1279,3 +1299,7 @@ models:
       - name: is_working_remotely
         description: |
           {{ doc("int_contracts__is_working_remotely") }}
+
+      - name: first_payment_date
+        description: |
+          {{ doc("base_organization__first_payment_date") }}

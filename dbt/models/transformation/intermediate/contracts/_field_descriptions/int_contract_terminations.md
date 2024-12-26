@@ -6,11 +6,15 @@ For EOR terminations, corresponds to contract where contract_type = 'eor'
 {% enddocs %}
 
 {% docs int_contract_terminations__termination_id %}
-Termination id
+Unique identifier of the contract termination, if the contract has been terminated or is in the process of termination.
 {% enddocs %}
 
 {% docs int_contract_terminations__termination_type %}
 Type of the termination
+{% enddocs %} 
+
+{% docs int_contract_terminations__termination_impact_id %}
+Technical identifier of the termination impact
 {% enddocs %} 
 
 {% docs int_contract_terminations__termination_impact %}
