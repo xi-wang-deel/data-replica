@@ -278,7 +278,29 @@ view: fact_pcc_tasks {
     description: "Boolean field indicates if task is a QA list task"
   }
 
+  dimension: justification_reason {
+    type: string
+    sql: ${TABLE}.justification_reason ;;
+    description: "Reason why there is a justicatification. E.g 'INACTIVE_ENTITY'."
+  }
 
+  dimension: justification_ticket_link {
+    type: string
+    sql: ${TABLE}.justification_ticket_link ;;
+    description: "Zendesk ticket linked to the task if applicable"
+  }
+
+  dimension: justification_eta {
+    type: number
+    sql: ${TABLE}.justification_eta ;;
+    description: "ETA of when the task is done if it is overdue"
+  }
+
+  dimension: overdue_justification {
+    type: string
+    sql: ${TABLE}.overdue_justification ;;
+    description: "Task overdue justificiation description"
+  }
 
 #}
 
