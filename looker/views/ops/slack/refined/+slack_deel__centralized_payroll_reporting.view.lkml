@@ -21,7 +21,15 @@
 #{
 
     set: detail {
-      fields: [submission_id, reporting_week_week, reporting_created_at_date, country_name, is_reporting_submission_late, is_any_delta_above_threshold, total_cases_delta_above_threshold
+      fields: [submission_id, submission_week_week, reporting_created_at_date, country_name,
+        assigned_prm_emails, assigned_regional_leads_list, assigned_team_leads_list,
+        is_reporting_submission_late, is_any_delta_above_threshold, total_cases_delta_above_threshold
+      ]
+    }
+
+    set: base_detail {
+      fields: [submission_id, submission_week_week, reporting_created_at_date, country_name,
+        assigned_prm_emails, assigned_regional_leads_list, assigned_team_leads_list
       ]
     }
 
@@ -78,9 +86,117 @@
 #{
 
     measure: count {
-      hidden: no
       type: count
       drill_fields: [detail*]
+      link: {label: "Sorted list"  url: "{{ sorted_submissions._link }}&sorts=slack_deel__centralized_payroll_reporting.submission_id+asc"}
+    }
+
+    measure: sorted_submissions {
+      drill_fields: [detail*]
+      hidden:yes
+      sql: 1=1 ;;
+    }
+
+    measure: count_cases_with_any_diff {
+      label: "# Cases w/Any KPI diff"
+      group_label: "3 - Controls Delta"
+      type: count
+      filters: [is_any_delta_above_threshold: "Yes"]
+      drill_fields: [detail*]
+    }
+
+    measure: count_cases_with_late_submission{
+      label: "# Cases w/Late Submission"
+      group_label: "3 - Controls Delta"
+      type: count
+      filters: [is_reporting_submission_late: "Yes"]
+      drill_fields: [detail*]
+    }
+
+  ############ZD############
+
+    measure: count_cases_with_zd_solved_diff {
+      label: "# Cases w/ZD Solved diff"
+      group_label: "3 - Controls Delta"
+      type: count
+      filters: [is_zd_solved_tickets_delta_above_threshold: "Yes"]
+      drill_fields: [base_detail*, zd_total_tickets_resolved, tickets_total_solved, zd_solved_tickets_delta ]
+    }
+
+    measure: count_cases_with_zd_frt_diff {
+      label: "# Cases w/ZD FRT diff"
+      group_label: "3 - Controls Delta"
+      type: count
+      filters: [is_zd_frt_delta_above_threshold: "Yes"]
+      drill_fields: [base_detail*, zd_frt_pct, tickets_pct_first_reply_time_sla_tickets_adherence, zd_frt_delta ]
+    }
+
+    measure: count_cases_with_zd_nrt_diff {
+      label: "# Cases w/ZD NRT diff"
+      group_label: "3 - Controls Delta"
+      type: count
+      filters: [is_zd_nrt_delta_above_threshold: "Yes"]
+      drill_fields: [base_detail*, zd_nrt_pct, tickets_pct_next_reply_time_sla_instances_adherence, zd_nrt_delta ]
+    }
+
+    measure: count_cases_with_zd_tpt_diff {
+      label: "# Cases w/ZD TPT diff"
+      group_label: "3 - Controls Delta"
+      type: count
+      filters: [is_zd_tpt_delta_above_threshold: "Yes"]
+      drill_fields: [base_detail*, zd_tpt_solved_within_24hs_pct, pct_requester_wait_time_sla_tpt_tickets_adherence, zd_tpt_delta ]
+    }
+
+    measure: count_cases_with_zd_csat_diff {
+      label: "# Cases w/ZD CSAT diff"
+      group_label: "3 - Controls Delta"
+      type: count
+      filters: [is_zd_csat_delta_above_threshold: "Yes"]
+      drill_fields: [base_detail*, zd_tickets_with_csat_higher_than_4_pct, pct_csat_score_positive, zd_csat_delta ]
+    }
+
+  ############JIRA############
+
+    measure: count_cases_with_jira_risks_diff {
+      label: "# Cases w/JIRA Risks diff"
+      group_label: "3 - Controls Delta"
+      type: count
+      filters: [is_jira_risks_delta_above_threshold: "Yes"]
+      drill_fields: [base_detail*, total_number_of_risk_events, total_jira_risks, jira_risks_delta ]
+    }
+
+  ############ODP############
+
+    measure: count_cases_with_odp_eor_diff {
+      label: "# Cases w/EOR Active diff"
+      group_label: "3 - Controls Delta"
+      type: count
+      filters: [is_odp_eor_cycles_delta_above_threshold: "Yes"]
+      drill_fields: [base_detail*, odp_total_number_of_eor, total_eor_payroll_cycles, odp_eor_cycles_delta ]
+    }
+
+    measure: count_cases_with_odp_gp_diff {
+      label: "# Cases w/GP Active diff"
+      group_label: "3 - Controls Delta"
+      type: count
+      filters: [is_odp_gp_cycles_delta_above_threshold: "Yes"]
+      drill_fields: [base_detail*, odp_total_number_of_gp, total_gp_payroll_cycles, odp_gp_cycles_delta ]
+    }
+
+    measure: count_cases_with_eor_handled_per_prm_diff {
+      label: "# Cases w/EOR Handled x PRM diff"
+      group_label: "3 - Controls Delta"
+      type: count
+      filters: [is_eor_ees_by_prm_delta_above_threshold: "Yes"]
+      drill_fields: [base_detail*, total_number_of_eor_ees_handled_per_prm, eor_ees_per_prm, eor_ees_by_prm_delta ]
+    }
+
+    measure: count_cases_with_gp_handled_per_prm_diff {
+      label: "# Cases w/GP Handled x PRM diff"
+      group_label: "3 - Controls Delta"
+      type: count
+      filters: [ is_gp_ees_by_prm_delta_above_threshold: "Yes"]
+      drill_fields: [base_detail*, total_number_of_gp_ees_handled_per_prm, gp_ees_per_prm, gp_ees_by_prm_delta ]
     }
 
 #}

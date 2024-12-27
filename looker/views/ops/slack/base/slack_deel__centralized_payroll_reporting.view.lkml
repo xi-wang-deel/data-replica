@@ -26,7 +26,7 @@ view: slack_deel__centralized_payroll_reporting {
   dimension: submission_id {
     label: "Submission ID"
     group_label: "1 - Submission Details"
-    hidden:  yes
+    #hidden:  yes
     primary_key: yes
     type: number
     sql: ${TABLE}.submission_id ;;
@@ -73,6 +73,31 @@ view: slack_deel__centralized_payroll_reporting {
     description: "Brief summary describing the root cause of the risk"
   }
 
+  dimension: assigned_prm_emails {
+    label: "Assigned PRM"
+    group_label: "1 - Submission Details"
+    type: string
+    sql: ${TABLE}.assigned_prm_emails ;;
+    description: "Deel email address of the slack user"
+  }
+
+  dimension: assigned_regional_leads_list {
+    label: "Assigned RL"
+    group_label: "1 - Submission Details"
+    type: string
+    sql: ${TABLE}.assigned_regional_leads_list ;;
+    description: "Deel email of the admin profile"
+  }
+
+  dimension: assigned_team_leads_list {
+    label: "Assigned TL"
+    group_label: "1 - Submission Details"
+    type: string
+    sql: ${TABLE}.assigned_team_leads_list ;;
+    description: "Deel email of the admin profile"
+  }
+
+
   dimension: zd_total_tickets_resolved {
     label: "Zendesk Solved #"
     group_label: "1 - Submission Details"
@@ -84,7 +109,7 @@ view: slack_deel__centralized_payroll_reporting {
   dimension: zd_frt_pct {
     label: "Zendesk FRT SLA Adherence %"
     group_label: "1 - Submission Details"
-    type: string
+    type: number
     sql: ${TABLE}.zd_frt_pct ;;
     description: "First response time percentage in Zendesk"
   }
@@ -92,7 +117,7 @@ view: slack_deel__centralized_payroll_reporting {
   dimension: zd_nrt_pct {
     label: "Zendesk NRT SLA Adherence %"
     group_label: "1 - Submission Details"
-    type: string
+    type: number
     sql: ${TABLE}.zd_nrt_pct ;;
     description: "Next response time percentage in Zendesk"
   }
@@ -100,7 +125,7 @@ view: slack_deel__centralized_payroll_reporting {
   dimension: zd_tpt_solved_within_24hs_pct {
     label: "Zendesk TPT SLA Adherence %"
     group_label: "1 - Submission Details"
-    type: string
+    type: number
     sql: ${TABLE}.zd_tpt_solved_within_24hs_pct ;;
     description: "Percentage of tickets solved within 24 hours in Zendesk"
   }
@@ -108,7 +133,7 @@ view: slack_deel__centralized_payroll_reporting {
   dimension: zd_tickets_with_csat_higher_than_4_pct {
     label: "Zendesk CSAT Positive %"
     group_label: "1 - Submission Details"
-    type: string
+    type: number
     sql: ${TABLE}.zd_tickets_with_csat_higher_than_4_pct ;;
     description: "Percentage of tickets with a CSAT rating higher than 4 in Zendesk"
   }
@@ -233,10 +258,19 @@ view: slack_deel__centralized_payroll_reporting {
     description: "The total number of active GP contracts within the reporting week, calculated from the `fact_contracts_activity` table, filtered by the 'gp' contract type group."
   }
 
+  dimension: prm_capacity_per_country {
+    label: "C - PRM Capacity x Country"
+    group_label: "2 - Controls Details"
+    #hidden:  yes
+    type: number
+    sql: ${TABLE}.prm_capacity_per_country ;;
+    description: "The PRM capacity per country, calculated based on the distinct number of country assignments per PRM, as defined in the `prms_capacity` CTE."
+  }
+
   dimension: eor_ees_per_prm {
     label: "C - EOR x PRM"
     group_label: "2 - Controls Details"
-    type: string
+    type: number
     sql: ${TABLE}.eor_ees_per_prm ;;
     description: "The number of EOR employees per PRM, calculated as the total active EOR contracts divided by the PRM capacity per country."
   }
@@ -244,7 +278,7 @@ view: slack_deel__centralized_payroll_reporting {
   dimension: gp_ees_per_prm {
     label: "C - GP x PRM"
     group_label: "2 - Controls Details"
-    type: string
+    type: number
     sql: ${TABLE}.gp_ees_per_prm ;;
     description: "The number of GP employees per PRM, calculated as the total active GP contracts divided by the PRM capacity per country."
   }
@@ -260,7 +294,7 @@ view: slack_deel__centralized_payroll_reporting {
   dimension: zd_frt_delta {
     label: "D - ZD FRT SLA Adherence % diff"
     group_label: "3 - Controls Delta"
-    type: string
+    type: number
     sql: ${TABLE}.zd_frt_delta ;;
     description: "The difference between Zendesk's first reply time SLA and the adherence to the first reply time SLA, used to track performance deviations."
   }
@@ -268,7 +302,7 @@ view: slack_deel__centralized_payroll_reporting {
   dimension: zd_nrt_delta {
     label: "D - ZD NRT SLA Adherence % diff"
     group_label: "3 - Controls Delta"
-    type: string
+    type: number
     sql: ${TABLE}.zd_nrt_delta ;;
     description: "The difference between Zendesk's next reply time SLA and the adherence to the next reply time SLA, used to track performance deviations."
   }
@@ -276,7 +310,7 @@ view: slack_deel__centralized_payroll_reporting {
   dimension: zd_tpt_delta {
     label: "D - ZD TPT SLA Adherence % diff"
     group_label: "3 - Controls Delta"
-    type: string
+    type: number
     sql: ${TABLE}.zd_tpt_delta ;;
     description: "The difference between Zendesk's solved tickets within 24 hours percentage and the requester's wait time SLA adherence, used to track performance discrepancies."
   }
@@ -284,7 +318,7 @@ view: slack_deel__centralized_payroll_reporting {
   dimension: zd_csat_delta {
     label: "D - ZD CSAT Positive diff"
     group_label: "3 - Controls Delta"
-    type: string
+    type: number
     sql: ${TABLE}.zd_csat_delta ;;
     description: "The difference between Zendesk's CSAT score for tickets with a score higher than 4 and the actual CSAT score adherence, used to track performance and customer satisfaction."
   }
@@ -308,7 +342,7 @@ view: slack_deel__centralized_payroll_reporting {
   dimension: eor_ees_by_prm_delta {
     label: "D - EOR x PRM diff"
     group_label: "3 - Controls Delta"
-    type: string
+    type: number
     sql: ${TABLE}.eor_ees_by_prm_delta ;;
     description: "The difference between the total number of EOR employees handled per PRM and the expected EOR employees per PRM, used to track discrepancies in employee management."
   }
@@ -316,7 +350,7 @@ view: slack_deel__centralized_payroll_reporting {
   dimension: gp_ees_by_prm_delta {
     label: "D - GP x PRM diff"
     group_label: "3 - Controls Delta"
-    type: string
+    type: number
     sql: ${TABLE}.gp_ees_by_prm_delta ;;
     description: "The difference between the total number of GP employees handled per PRM and the expected GP employees per PRM, used to track discrepancies in employee management."
   }
@@ -435,7 +469,7 @@ view: slack_deel__centralized_payroll_reporting {
   }
 
 
-  dimension_group: reporting_week {
+  dimension_group: submission_week {
     label: "Submitted"
     group_label: "0 - Submitted At Timeframes"
     type: time
@@ -446,7 +480,7 @@ view: slack_deel__centralized_payroll_reporting {
       quarter,
       year
     ]
-    sql: ${TABLE}.reporting_week ;;
+    sql: ${TABLE}.submission_week ;;
     description: "Week for which the PRM has submitted the report"
   }
 

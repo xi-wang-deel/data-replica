@@ -3033,6 +3033,33 @@ measure: count_cs_dev_tickets {
     drill_fields: [issue_detail*]
     description: "Average Estimate Volumes per Week/Month"
   }
+
+  measure: gsc_total_prms_per_country {
+    label: "GSC Total PRMs x Country"
+    group_label: "GSC"
+    type: sum
+    sql: ${total_prms_per_country} ;;
+    description: "Indicates the total number of PRMs assigned to the employment country"
+  }
+
+
+  measure: gsc_prms_hs_saved_target_per_country {
+    label: "GSC PRMs Saved Hs Target"
+    group_label: "GSC"
+    type: number
+    sql: (avg(${total_prms_per_country}) * 3) ;;
+    description: "Indicates the total number of PRMs assigned to the employment country mutiplied per their individual 3Hs target"
+  }
+
+  measure: prms_hs_saved_target_vs_actual {
+    label: "GSC PRMs Saved Hs Diff (Target vs Actuals)"
+    group_label: "GSC"
+    type: number
+    sql: (sum(${customfield_14746_gsc_total_time_saved_in_hours_per_month}) - (avg(${total_prms_per_country}) * 3)) ;;
+    drill_fields: [issue_detail*, total_time_saved_in_hours_per_month, total_prms_per_country, gsc_prms_hs_saved_target_per_country]
+    description: "Indicates the total number of PRMs assigned to the employment country mutiplied per their individual 3Hs target"
+  }
+
 #}
 
 ################################

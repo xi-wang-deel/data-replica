@@ -2487,10 +2487,17 @@ dimension_group: sla_starting_timer{
     Business Owner: nadia.alaee@deel.com"
   }
 
-  dimension: customfield_17711_launched_date_gsc_to_fill_in {
-    type: date
-    label: "GSC Launched Date"
+  dimension_group: customfield_17711_launched_date_gsc_to_fill_in {
+    type: time
+    label: "GSC Launched at"
     group_label: "GSC"
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
     sql: ${TABLE}.customfield_17711_launched_date_gsc_to_fill_in ;;
     description: "GSC Project: GSC Launched date GSC to fill in -
     Source: JIRA customfield_17711 -
@@ -2525,6 +2532,26 @@ dimension_group: sla_starting_timer{
     description: "GSC Project: GSC Team scope -
     Source: JIRA customfield_17737 -
     Business Owner: nadia.alaee@deel.com    "
+  }
+
+  dimension: customfield_18066_gsc_is_for_specific_client {
+    type: yesno
+    label: "GSC Is it for an Specific client?"
+    group_label: "GSC"
+    sql: ${TABLE}.customfield_18066_gsc_is_for_specific_client ;;
+    description: "GSC Project: Is it for an Specific client? -
+    Source: JIRA customfield_18066 -
+    Business Owner: nadia.alaee@deel.com    "
+  }
+
+  dimension: customfield_18068_gsc_type_of_process {
+    type: string
+    label: "GSC Type of Process"
+    group_label: "GSC"
+    sql: ${TABLE}.customfield_18068_gsc_type_of_process ;;
+    description: "GSC Project: Type of Process -
+    Source: JIRA customfield_18068 -
+    Business Owner: nadia.alaee@deel.com "
   }
 
   dimension: customfield_15061_deal_desk_order_form_creation {
@@ -2699,6 +2726,30 @@ dimension_group: sla_starting_timer{
     Source: JIRA  -customfield_16672 -
     Business Owner: ."
 
+  }
+
+  dimension: total_prms_per_country {
+    label: "Total PRMs assigned to Employment Country"
+    group_label: "GSC"
+    type: number
+    sql: ${TABLE}.total_prms_per_country ;;
+    description: "Indicates the total number of PRMs assigned to the employment country field inserted in the jira ticket"
+  }
+
+  dimension: assigned_regional_leads_list {
+    label: "Country Assigned RL"
+    group_label: "GSC"
+    type: string
+    sql: ${TABLE}.assigned_regional_leads_list ;;
+    description: "PRMs assigned in the People Assignment Manager to the specific country mentioned in the ticket"
+  }
+
+  dimension: assigned_team_leads_list {
+    label: "Country Assigned TL"
+    group_label: "GSC"
+    type: string
+    sql: ${TABLE}.assigned_team_leads_list ;;
+    description: "PRMs assigned in the People Assignment Manager to the specific country mentioned in the ticket"
   }
 
   dimension: global_payroll_area {
@@ -3272,6 +3323,17 @@ dimension_group: sla_starting_timer{
     description: "GTM Project: Release impact scale -
                 label: Release impact scale
                 Source: JIRA customfield_14604 -
+                Business Owner: Ivan Ivanko."
+  }
+
+  dimension: customfield_10820_gtm_release_figma_link {
+    label: "Release Figma link"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.customfield_10820_gtm_release_figma_link;;
+    description: "GTM Project: Release Figma link GTM -
+                label: Release Figma link GTM
+                Source: JIRA customfield_10820 -
                 Business Owner: Ivan Ivanko."
   }
 
