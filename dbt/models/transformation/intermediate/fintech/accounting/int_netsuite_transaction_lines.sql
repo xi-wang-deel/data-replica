@@ -29,6 +29,8 @@ final as (
         t.journal_entry_id,
         t.transaction_id,
         tl.transaction_line_invoice_id,
+        iff(cu.external_id_type in ('contractor'), cu.external_id, null) as profile_id,
+        iff(cu.external_id_type in ('organization'), cu.external_id, null) as organization_id,
 
         -- Strings
         nsacc.account_description,
@@ -66,7 +68,8 @@ final as (
             on t.currency_id = c.currency_id
         left join {{ ref('stg_netsuite_deel__employee') }} as e
             on t.created_by_employee_id = e.employee_id
-
+        left join {{ ref('stg_netsuite_deel__customer') }} as cu
+            on tl.entity_id = cu.customer_id
 )
 
 select *

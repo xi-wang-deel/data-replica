@@ -37,5 +37,6 @@ sources:
       - name: transaction
       - name: transactionline
       - name: account
+      - name: customer
       - name: currency
       - name: employee

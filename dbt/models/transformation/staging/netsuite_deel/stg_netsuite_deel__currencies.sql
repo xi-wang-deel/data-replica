@@ -1,10 +1,10 @@
--- stg_netsuite_deel__transaction_lines.sql
+-- stg_netsuite_deel__currencies
 
 {{
   config(
     materialized = 'view',
     schema = 'netsuite',
-    unique_key = 'id',
+    unique_key = 'currency_id',
     tags = ['daily']
   )
 }}

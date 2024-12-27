@@ -4,7 +4,7 @@
   config(
     materialized = 'view',
     schema = 'netsuite',
-    unique_key = 'id',
+    unique_key = 'transaction_id',
     tags = ['daily']
   )
 }}

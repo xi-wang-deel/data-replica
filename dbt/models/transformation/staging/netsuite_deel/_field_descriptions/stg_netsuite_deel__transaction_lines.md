@@ -12,6 +12,10 @@ NetSuite transaction_id
 Transaction line text field, might contain invoice_id or transaction detail
 {% enddocs %}
 
+{% docs stg_netsuite_deel__transaction_lines__entity_id %}
+Identifier for the entity associated with the transaction line (profile, customer, organization)
+{% enddocs %}
+
 {% docs stg_netsuite_deel__transaction_lines__net_amount %}
 The net amount for the transaction line
 {% enddocs %}

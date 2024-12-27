@@ -4,7 +4,7 @@
   config(
     materialized = 'view',
     schema = 'netsuite',
-    unique_key = 'uniquekey',
+    unique_key = 'unique_key',
     tags = ['daily']
   )
 }}
@@ -17,6 +17,7 @@ with final as (
         expenseaccount as account_id,
         custcol_original_deposit_invoiceid,
         custcol_deal_inv_number,
+        entity as entity_id,
         -- Strings
         memo,
         -- Numerics
