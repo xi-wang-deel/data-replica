@@ -36,7 +36,7 @@ include: "../views/dbt_postgres_rds/fact_cdd2_screenings.view.lkml"
 
 include: "../views/dbt_product/base/dim_organization_all_document_status.view.lkml"
 include: "../views/dbt_product/base/dim_signup_and_onboarding_entities.view.lkml"
-include: "../views/dbt_product/dim_public_files.view.lkml"
+include: "../views/dbt_product/*/*dim_public_files.view.lkml"
 include: "../views/dbt_product/fact_admin_tags.view.lkml"
 include: "../views/dbt_product/fact_compliance_documents.view.lkml"
 

@@ -166,12 +166,12 @@ include: "../views/dbt_product/*/*dim_signup_and_onboarding_organization_steps.v
 include: "../views/dbt_product/*/*rpt_product_recommendation_ab_test.view.lkml"
 include: "../views/dbt_product/*/*rpt_organization_document_summary.view.lkml"
 include: "../views/dbt_product/dim_feedbacks.view.lkml"
-include: "../views/dbt_product/dim_public_files.view.lkml"
+include: "../views/dbt_product/*/*dim_public_files.view.lkml"
 include: "../views/dbt_product/fact_admin_tags.view.lkml"
 include: "../views/dbt_product/first_contract_type_per_country.view.lkml"
 include: "../views/dbt_product/first_contract_type_per_organization.view.lkml"
 include: "../views/dbt_product/rpt_product_adoption_date.view.lkml"
-include: "../views/dbt_product/worker_document_requirements.view.lkml"
+include: "../views/dbt_product/*/*worker_document_requirements.view.lkml"
 
 
 include: "../views/dbt_sales/customer_success_manager.view.lkml"
@@ -1875,6 +1875,14 @@ explore: organization {
     type: full_outer
     sql_on: ${organization.organization_id} = ${dim_public_files.organization_id} ;;
     relationship: one_to_many
+  }
+
+  join: uploader_profile {
+    from:  dim_profile
+    view_label: "File Upload Profile"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_public_files.uploader_id} = ${uploader_profile.profile_id} ;;
   }
 
   join: fact_gp_employments_activity {

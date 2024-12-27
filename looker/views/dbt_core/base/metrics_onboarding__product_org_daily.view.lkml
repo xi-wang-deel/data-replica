@@ -139,6 +139,18 @@ view: metrics_onboarding__product_org_daily {
     description: "The number of non sponsored mobility cases created by the organization on the specified date."
   }
 
+  dimension: count_ndas {
+    type: number
+    sql: ${TABLE}.count_ndas ;;
+    description: "The number of ndas created by the organization on the specified date."
+  }
+
+  dimension: count_dpas {
+    type: number
+    sql: ${TABLE}.count_dpas ;;
+    description: "The number of dpas created by the organization on the specified date."
+  }
+
   dimension: total_onboarding_services_revenue_usd {
     type: string
     sql: ${TABLE}.total_onboarding_services_revenue_usd ;;
@@ -211,6 +223,18 @@ view: metrics_onboarding__product_org_daily {
     description: "Total number of created Non Sponsored Mobility Cases by organization up until the specified date"
   }
 
+  dimension: total_ndas {
+    type: number
+    sql: ${TABLE}.total_ndas ;;
+    description: "Total number of created NDAs by organization up until the specified date"
+  }
+
+  dimension: total_dpas {
+    type: number
+    sql: ${TABLE}.total_dpas ;;
+    description: "Total number of created DPAs by organization up until the specified date"
+  }
+
   dimension: is_background_checks_adopted {
     type: yesno
     sql: ${TABLE}.is_background_checks_adopted ;;
@@ -251,6 +275,18 @@ view: metrics_onboarding__product_org_daily {
     type: yesno
     sql: ${TABLE}.is_mobility_adopted ;;
     description: "Boolean for the organization adoption of Mobility"
+  }
+
+  dimension: is_nda_adopted {
+    type: yesno
+    sql: ${TABLE}.is_nda_adopted ;;
+    description: "Boolean for the organization adoption of NDAs"
+  }
+
+  dimension: is_dpa_adopted {
+    type: yesno
+    sql: ${TABLE}.is_dpa_adopted ;;
+    description: "Boolean for the organization adoption of DPAs"
   }
 
 #}

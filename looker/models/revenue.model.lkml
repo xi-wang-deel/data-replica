@@ -32,7 +32,7 @@ include: "../views/dbt_postgres_rds/fact_saas_fees.view.lkml"
 include: "../views/dbt_postgres_rds/dim_profile.view.lkml"
 include: "../views/dbt_postgres_rds/fact_hourly_report.view.lkml"
 
-include: "../views/dbt_product/dim_public_files.view.lkml"
+include: "../views/dbt_product/*/*dim_public_files.view.lkml"
 
 include: "../views/dbt_sales/customer_success_manager.view.lkml"
 include: "../views/dbt_sales/dim_partnerships_manager.view.lkml"

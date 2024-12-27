@@ -4,8 +4,6 @@ view: worker_document_requirements {
     -- if prod -- analytics.onboarding.worker_document_requirements
     ;;
 
-  drill_fields: [worker_document_requirement_id]
-
   dimension: worker_document_requirement_id {
     primary_key: yes
     type: number
@@ -30,6 +28,16 @@ view: worker_document_requirements {
   dimension: template_id {
     type: number
     sql: ${TABLE}."TEMPLATE_ID" ;;
+  }
+
+  dimension: template_type {
+    type: string
+    sql: ${TABLE}."TEMPLATE_TYPE" ;;
+  }
+
+  dimension: deel_template_type {
+    type: string
+    sql: ${TABLE}."DEEL_TEMPLATE_TYPE" ;;
   }
 
   dimension_group: created {
@@ -96,29 +104,19 @@ view: worker_document_requirements {
     sql: ${TABLE}."IS_REQUIRED" ;;
   }
 
-#### MEASURES ####
-
-  measure: count {
-    type: count
-    drill_fields: [requirement_set*]
+  dimension: has_client_signature {
+    type: yesno
+    sql: ${TABLE}."HAS_CLIENT_SIGNATURE" ;;
   }
 
-  measure: total_uploaded_documents{
-    type: sum
-    sql: ${total_uploaded_files} ;;
-    drill_fields: [requirement_set*]
+  dimension: has_worker_signature {
+    type: yesno
+    sql: ${TABLE}."HAS_WORKER_SIGNATURE" ;;
   }
 
-  measure: number_organizations{
-    type: count_distinct
-    sql: ${organization_id} ;;
-    drill_fields: [requirement_set*]
-  }
-
-#### SETS ####
-
-  set: requirement_set {
-    fields:[worker_document_requirement_id, name, is_required, created_date, document_type]
+  dimension: number_worker_signatures {
+    type: number
+    sql: ${TABLE}."NUMBER_WORKER_SIGNATURES" ;;
   }
 
 }

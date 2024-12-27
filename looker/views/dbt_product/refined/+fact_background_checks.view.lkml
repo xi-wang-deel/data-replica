@@ -34,6 +34,18 @@ view: +fact_background_checks {
           end;;
   }
 
+  dimension: hours_to_approve {
+    type: number
+    sql: datediff('hours', ${requested_at_raw}, ${approved_at_raw}) ;;
+    description: "How many hours it takes for the third party provider to approve the BGC"
+  }
+
+  dimension: is_approved {
+    type:  yesno
+    sql: ${approved_at_raw} is not null ;;
+    description: "Has the BGC been approved by the third party provider"
+  }
+
 
 #}
 
@@ -45,6 +57,13 @@ view: +fact_background_checks {
     label: "Count Background Checks"
     type: count_distinct
     sql: ${background_check_id} ;;
+    drill_fields: [detail*]
+  }
+
+  measure: count_approved_background_checks {
+    label: "Count Approved Background Checks"
+    type: count_distinct
+    sql: case when ${is_approved} then ${background_check_id} end ;;
     drill_fields: [detail*]
   }
 
@@ -129,6 +148,14 @@ view: +fact_background_checks {
     type: average
     value_format_name: decimal_0
     sql: ${minutes_since_contract_creation};;
+    drill_fields: [detail*]
+  }
+
+  measure: avg_hours_to_approve {
+    label: "Average Hours to Approve"
+    type: average
+    value_format_name: decimal_0
+    sql: ${hours_to_approve};;
     drill_fields: [detail*]
   }
 

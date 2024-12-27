@@ -92,6 +92,20 @@ view: +metrics_onboarding__product_org_daily {
     description: "Organizations that have created a case or had mobility revenue in its live at Deel"
   }
 
+  measure: organizations_nda_active {
+    type: count_distinct
+    sql: case when ${is_nda_adopted} then  ${organization_id} end;;
+    drill_fields: [detail*]
+    description: "Organizations that have created at least one NDA document in its live at Deel"
+  }
+
+  measure: organizations_dpa_active {
+    type: count_distinct
+    sql: case when ${is_dpa_adopted} then  ${organization_id} end;;
+    drill_fields: [detail*]
+    description: "Organizations that have created at least one DPA document in its live at Deel"
+  }
+
   measure: average_percentage_active_contracts_with_bgc {
     type: average
     sql: ${pctg_active_contracts_with_background_checks} ;;
@@ -170,6 +184,18 @@ view: +metrics_onboarding__product_org_daily {
     drill_fields: [detail*]
   }
 
+  measure: activated_ndas {
+    type: sum
+    sql: ${count_ndas} ;;
+    drill_fields: [detail*]
+  }
+
+  measure: activated_dpas {
+    type: sum
+    sql: ${count_dpas} ;;
+    drill_fields: [detail*]
+  }
+
   measure: background_checks_adoption_rate {
     type: number
     sql: ${organizations_background_checks_active} / ${number_organizations} ;;
@@ -222,6 +248,20 @@ view: +metrics_onboarding__product_org_daily {
   measure: mobility_adoption_rate {
     type: number
     sql: ${organizations_mobility_active} / ${number_organizations} ;;
+    drill_fields: [detail*]
+    value_format_name: percent_2
+  }
+
+  measure: nda_adoption_rate {
+    type: number
+    sql: ${organizations_nda_active} / ${number_organizations} ;;
+    drill_fields: [detail*]
+    value_format_name: percent_2
+  }
+
+  measure: dpa_adoption_rate {
+    type: number
+    sql: ${organizations_dpa_active} / ${number_organizations} ;;
     drill_fields: [detail*]
     value_format_name: percent_2
   }

@@ -59,6 +59,7 @@ view: dim_public_files {
 
   dimension: file_id {
     type: number
+    primary_key: yes
     sql: ${TABLE}."FILE_ID" ;;
   }
 
@@ -102,50 +103,30 @@ view: dim_public_files {
     description: "The id of the user or the profile which deleted the file from the secure vault"
   }
 
+  dimension: secure_vault_file_has_folder {
+    type: number
+    sql: ${TABLE}."SV_FILE_HAS_FOLDER" ;;
+    description: "Boolean for the Secure Vault file being in a folder"
+  }
+
+  dimension_group: secure_vault_last_downloaded {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year]
+    sql: CAST(${TABLE}."SV_LAST_DOWNLOADED_AT" AS TIMESTAMP_NTZ) ;;
+  }
+
   ##### MEASURES #####
 
   measure: count {
     type: count
     drill_fields: [original_file_name]
-  }
-
-  measure: organizations_with_uploaded_msa {
-    type: count_distinct
-    label: "Distinct count Orgs with uploaded GP MSA"
-    sql: case when ${public_file_key} like '%_msa.pdf%' then ${organization_id} end ;;
-    description: "Count the organizations with uploaded GP MSA"
-    drill_fields: [organization_id, original_file_name, file_id]
-  }
-
-  measure: total_organizations_with_files {
-    type: count_distinct
-    sql: ${organization_id};;
-    description: "Count the number of organizations that have uploaded a file"
-    drill_fields: [organization_id, original_file_name, file_id]
-  }
-
-  measure: organizations_with_uploaded_msa_ratio {
-    type: number
-    value_format: "0.00%"
-    label: "Orgs with Uploaded GP MSA on Total Active GP Orgs - Ratio %"
-    sql: ${organizations_with_uploaded_msa} / ${fact_gp_employments_activity.count_active_organizations} ;;
-    description: "Organizations with uploaded GP MSA over total Active GP Orgs - ratio"
-    drill_fields: [original_file_name]
-  }
-
-  measure: organizations_with_secure_vault_files {
-    type: count_distinct
-    label: "Distinct count Orgs with Secure Vault Files"
-    sql: case when ${process_type} = 'secure_vault_files' then ${organization_id} end ;;
-    description: "Count the organizations with at least one file uploaded to the secure vault"
-    drill_fields: [organization_id, original_file_name, file_id]
-  }
-
-  measure: total_secure_vault_files {
-    type: count_distinct
-    sql: case when ${process_type} = 'secure_vault_files' then ${file_id} end ;;
-    description: "Count the number of files that have been uploaded to the secure vault"
-    drill_fields: [organization_id, original_file_name, file_id]
   }
 
 }

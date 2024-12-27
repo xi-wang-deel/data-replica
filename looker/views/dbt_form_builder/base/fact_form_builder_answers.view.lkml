@@ -72,6 +72,12 @@ dimension: is_element_required {
   description: "Boolean for the element being mandatory"
 }
 
+  dimension: is_dropdown_answer {
+    type: yesno
+    sql: ${TABLE}.is_dropdown_answer ;;
+    description: "Boolean for the element being a dropdown"
+  }
+
 dimension: element_position {
   type: number
   sql: ${TABLE}.element_position ;;

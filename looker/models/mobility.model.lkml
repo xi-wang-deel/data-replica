@@ -301,6 +301,14 @@ explore:  deel_mobility_visa_applicants {
     sql_on: ${process_quotes.quote_id} = ${payment_plans.process_quote_id};;
   }
 
+  join: mobility_actions {
+    from: fact_mobility_actions
+    view_label: "MBP Actions"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${processes.process_id} = ${mobility_actions.process_id};;
+  }
+
   join: file_exports {
     from: fact_mobility_file_exports
     view_label: "MBP File Exports"
@@ -384,18 +392,6 @@ explore: fact_form_builder_forms {
     type: left_outer
     relationship: one_to_many
     sql_on: ${fact_form_builder_answers.form_submission_id} = ${fact_form_builder_submissions.form_submission_id} ;;
-  }
-
-  join: dim_organization {
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${fact_form_builder_forms.organization_public_id} = ${dim_organization.organization_uuid} ;;
-  }
-
-  join: dim_profile {
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${fact_form_builder_forms.creator_profile_public_id} = ${dim_profile.profile_uuid} ;;
   }
 }
 
