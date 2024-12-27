@@ -847,9 +847,10 @@ dimension: has_product {
 
   measure: perc_organizations_multi_product {
     group_label: "Organizations"
+    type:  number
     label: "% Organizations Multi-Product"
     sql: ${count_distinct_organizations_multi_product} / nullif(${count_distinct_organizations_gen_saas_service_revenue}, 0) ;;
-    value_format_name: percent_0
+    value_format_name: percent_1
   }
 
 #}

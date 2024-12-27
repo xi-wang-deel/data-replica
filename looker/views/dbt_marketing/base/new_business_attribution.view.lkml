@@ -198,7 +198,7 @@ view: new_business_attribution {
 
   dimension: opportunity_owner_sub_region {
     type: string
-    sql: ${TABLE}.opportunity_owner_region ;;
+    sql: ${TABLE}.opportunity_owner_sub_region ;;
     description: "Sub Region of the Opportunity Owner on Salesforce"
   }
 
@@ -209,6 +209,7 @@ view: new_business_attribution {
   }
 
   dimension: opportunity_multiplier {
+    hidden: yes
     type: number
     sql: ${TABLE}.opportunity_multiplier ;;
     description: "% of opportunities attributed to the touchpoint in question, according to an even touch attribution model (i.e. all an opps'
@@ -298,7 +299,7 @@ dimension: d_touched_date {
     group_label: "Conversions"
     label: "# SQO"
     sql: ${TABLE}.sales_qualified * ${opportunity_multiplier} * ${product_multiplier} ;;
-    description: "The number of new logo opportunities stamped with sales qualified date."
+    description: "The number of opportunities stamped with sales qualified date."
     value_format_name: decimal_0
   }
 
@@ -307,7 +308,7 @@ dimension: d_touched_date {
     group_label: "Conversions"
     label: "# SQO - Marketing Direct"
     sql: ${TABLE}.sales_qualified * ${TABLE}.marketing_direct * ${opportunity_multiplier} * ${product_multiplier} ;;
-    description: "The number of new logo opportunities qualified through direct marketing and stamped with sales qualified date."
+    description: "The number of opportunities qualified through direct marketing and stamped with sales qualified date."
     value_format_name: decimal_0
   }
 
@@ -316,7 +317,16 @@ dimension: d_touched_date {
     group_label: "Conversions"
     label: "# SQO - Marketing Influenced"
     sql: ${TABLE}.sales_qualified * ${TABLE}.marketing_influenced * ${opportunity_multiplier} * ${product_multiplier} ;;
-    description: "The number of new logo opportunities qualified through marketing influence and stamped with sales qualified date."
+    description: "The number of opportunities qualified through marketing influence and stamped with sales qualified date."
+    value_format_name: decimal_0
+  }
+
+  measure: opportunities_sales_qualified_nonmarketing_horsemen {
+    type: number
+    group_label: "Conversions"
+    label: "# SQO - Nonmarketing Horsemen"
+    sql: ${opportunities_sales_qualified} - ${opportunities_sales_qualified_marketing_direct} - ${opportunities_sales_qualified_marketing_influenced} ;;
+    description: "The number of opportunities qualified through nonmarketing horsemen and stamped with sales qualified date."
     value_format_name: decimal_0
   }
 
@@ -325,7 +335,7 @@ dimension: d_touched_date {
     group_label: "Conversions"
     label: "# Opportunities Closed Won"
     sql: ${TABLE}.closed_won * ${opportunity_multiplier} * ${product_multiplier} ;;
-    description: "The number of new logo opportunities that have closed as won."
+    description: "The number of opportunities that have closed as won."
     value_format_name: decimal_0
   }
 
@@ -334,7 +344,7 @@ dimension: d_touched_date {
     group_label: "Conversions"
     label: "# Opportunities Closed Won - Marketing Direct"
     sql: ${TABLE}.closed_won * ${TABLE}.marketing_direct * ${opportunity_multiplier} * ${product_multiplier} ;;
-    description: "The number of new logo opportunities qualified through direct marketing and stamped with sales qualified date."
+    description: "The number of opportunities qualified through direct marketing and stamped with sales qualified date."
     value_format_name: decimal_0
   }
 
@@ -343,7 +353,7 @@ dimension: d_touched_date {
     group_label: "Conversions"
     label: "# Opportunities Closed Won - Marketing Influenced"
     sql: ${TABLE}.closed_won * ${TABLE}.marketing_influenced * ${opportunity_multiplier} * ${product_multiplier} ;;
-    description: "The number of new logo opportunities qualified through marketing influence and stamped with sales qualified date."
+    description: "The number of opportunities qualified through marketing influence and stamped with sales qualified date."
     value_format_name: decimal_0
   }
 
@@ -361,7 +371,7 @@ dimension: d_touched_date {
     group_label: "MRR / ARR"
     label: "$ MRR - Marketing Direct"
     sql: ${TABLE}.pipeline_mrr_generated * ${TABLE}.sales_qualified * ${TABLE}.marketing_direct * ${opportunity_multiplier} ;;
-    description: "MRR [$] of new logo SQOs qualified through direct marketing."
+    description: "MRR [$] of SQOs qualified through direct marketing."
     value_format_name: usd_0
   }
 
@@ -370,7 +380,16 @@ dimension: d_touched_date {
     group_label: "MRR / ARR"
     label: "$ MRR - Marketing Inluenced "
     sql: ${TABLE}.pipeline_mrr_generated * ${TABLE}.sales_qualified * ${TABLE}.marketing_influenced * ${opportunity_multiplier} ;;
-    description: "MRR [$] of new logo SQOs qualified through marketing influence."
+    description: "MRR [$] of SQOs qualified through marketing influence."
+    value_format_name: usd_0
+  }
+
+  measure: pipeline_mrr_nonmarketing_horsemen {
+    type: number
+    group_label: "MRR / ARR"
+    label: "$ MRR - Nonmarketing Horsemen "
+    sql: ${pipeline_mrr_generated} - ${pipeline_mrr_marketing_direct} - ${pipeline_mrr_marketing_influenced} ;;
+    description: "MRR [$] of SQOs qualified through nonmarketing horsemen. eg Partner, SDR."
     value_format_name: usd_0
   }
 
@@ -388,7 +407,7 @@ dimension: d_touched_date {
     group_label: "MRR / ARR"
     label: "$ ARR - Marketing Direct"
     sql: ${TABLE}.pipeline_arr_generated * ${TABLE}.sales_qualified * ${TABLE}.marketing_direct * ${opportunity_multiplier} ;;
-    description: "ARR [$] of new logo SQOs qualified through direct marketing."
+    description: "ARR [$] of SQOs qualified through direct marketing."
     value_format_name: usd_0
   }
 
@@ -397,7 +416,7 @@ dimension: d_touched_date {
     group_label: "MRR / ARR"
     label: "$ ARR - Marketing Inluenced"
     sql: ${TABLE}.pipeline_arr_generated * ${TABLE}.sales_qualified * ${TABLE}.marketing_influenced * ${opportunity_multiplier} ;;
-    description: "ARR [$] of new logo SQOs qualified through marketing influence."
+    description: "ARR [$] of SQOs qualified through marketing influence."
     value_format_name: usd_0
   }
 
@@ -415,7 +434,7 @@ dimension: d_touched_date {
     group_label: "MRR / ARR"
     label: "$ Estimated ARR Forecast - Marketing Direct"
     sql: ${TABLE}.estimated_arr_forecast * ${TABLE}.sales_qualified * ${TABLE}.marketing_direct * ${opportunity_multiplier} ;;
-    description: "Estimated ARR [$] forecast of new logo SQOs qualified through direct marketing, based on the win rate from the last 30 days."
+    description: "Estimated ARR [$] forecast of SQOs qualified through direct marketing, based on the win rate from the last 30 days."
     value_format_name: usd_0
   }
 
@@ -424,7 +443,7 @@ dimension: d_touched_date {
     group_label: "MRR / ARR"
     label: "$ Estimated ARR Forecast - Marketing Inluenced"
     sql: ${TABLE}.estimated_arr_forecast * ${TABLE}.sales_qualified * ${TABLE}.marketing_influenced * ${opportunity_multiplier} ;;
-    description: "Estimated ARR [$] forecast of new logo SQOs qualified through marketing influence, based on the win rate from the last 30 days."
+    description: "Estimated ARR [$] forecast of SQOs qualified through marketing influence, based on the win rate from the last 30 days."
     value_format_name: usd_0
   }
 
@@ -442,7 +461,7 @@ dimension: d_touched_date {
     group_label: "MRR / ARR"
     label: "$ Closed Won ARR - Marketing Direct"
     sql: ${TABLE}.closed_won_arr * ${TABLE}.marketing_direct * ${opportunity_multiplier} ;;
-    description: "Attributed [$] Closed Won ARR of new logo SQOs qualified through direct marketing."
+    description: "Attributed [$] Closed Won ARR of SQOs qualified through direct marketing."
     value_format_name: usd_0
   }
 
@@ -451,7 +470,7 @@ dimension: d_touched_date {
     group_label: "MRR / ARR"
     label: "$ Closed Won ARR - Marketing Inluenced"
     sql: ${TABLE}.closed_won_arr * ${TABLE}.marketing_influenced * ${opportunity_multiplier} ;;
-    description: "Attributed [$] Closed Won ARR of new logo SQOs qualified through marketing influence."
+    description: "Attributed [$] Closed Won ARR of SQOs qualified through marketing influence."
     value_format_name: usd_0
   }
 #}
