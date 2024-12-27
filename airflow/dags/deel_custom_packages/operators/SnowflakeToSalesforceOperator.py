@@ -483,6 +483,6 @@ class SnowflakeToSalesforceOperator(BaseOperator):
         self.upload_bulk_data(columns, rows, context, injest_action)
 
         Variable.set(
-            f"SALESFORCE_{self.salesforce_object}_LAST_UPDATE",
+            f"SALESFORCE_{self.salesforce_object}_{self.model_name}_LAST_UPDATE",
             latest_updated_at,
         )
