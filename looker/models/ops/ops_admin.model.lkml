@@ -20,6 +20,14 @@ include: "/looker/views/dbt_product/fact_admin_tags.view.lkml"
 explore: dim_country_assignments {
   label: "Country Assignments"
   view_label: "» Country Assignments"
+
+  join: dim_payroll_entities {
+    view_label: "Payroll Countries"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_country_assignments.country_code} = ${dim_payroll_entities.country_code} ;;
+    fields: [dim_payroll_entities.payroll_region, dim_payroll_entities.payroll_subregion, dim_payroll_entities.payroll_region_tier]
+  }
 }
 
 explore: dim_country_role_requirements {
