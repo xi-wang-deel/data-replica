@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: fact_prms_capacity_per_country_activity
+    config:
+      group: ops
+    description:  |
+        
+        Marts model for PRM capacity per Country; one row per assigned profile x Country x day.
+
+    columns:
+      - name: pk
+        description: 'Table Primary Key'
+        data_tests:
+          - not_null
+          - unique
+
+      - name: admin_profile_id
+        description: |
+          {{ doc("stg_deel_public__admin_profile_entities__admin_profile_id") }}
+
+      - name: assigned_email
+        description: |
+          {{ doc("stg_deel_public__admin_profile__admin_profile_email") }}
+
+      - name: assigned_full_name
+        description: |
+          {{ doc("stg_deel_public__admin_profile__admin_profile_full_name") }} 
+
+      - name: calendar_activity_date
+        description: |
+          {{ doc("int_date__date") }}
+
+      - name: prm_capacity_per_country
+        description: |
+          {{ doc("fact_prms_capacity_per_country_activity__prm_capacity_per_country") }}
+
+      - name: is_month_last_day_or_now
+        description: |
+          {{ doc("int_date__is_month_last_day_or_now") }}

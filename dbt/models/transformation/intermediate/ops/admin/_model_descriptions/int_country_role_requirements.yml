@@ -41,3 +41,19 @@ models:
       - name: is_required
         description: |
           {{ doc("stg_deel_public__admin_team_assignment_definitions__is_required_for_country_assignments") }}
+
+      - name: eor_active_contracts
+        description: |
+          {{ doc("dim_country_assignments__eor_active_contracts") }}
+
+      - name: gp_active_contracts
+        description: |
+          {{ doc("dim_country_assignments__gp_active_contracts") }}
+
+      - name: ic_active_contracts
+        description: |
+          {{ doc("dim_country_assignments__ic_active_contracts") }}
+
+      - name: peo_active_contracts
+        description: |
+          {{ doc("dim_country_assignments__peo_active_contracts") }}

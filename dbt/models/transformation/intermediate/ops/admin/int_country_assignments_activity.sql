@@ -58,6 +58,7 @@ final as (
         p.is_admin_profile_active as is_assigned_profile_active,
         (c.country_role_profile_order_desc = 1 and c.valid_to is null) as is_most_recent_non_deleted,
         (d.date = current_date and is_most_recent_non_deleted) as is_current_state,
+        d.is_month_last_day_or_now,
 
         -- Dates
         d.date as calendar_activity_date,

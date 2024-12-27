@@ -4,7 +4,7 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'jira',
-    tags = ['jira'],
+    tags = ['jira']
 ) }}
 
 with int_jira_issues as (
@@ -43,6 +43,18 @@ dim_gp_entities as (
         legal_entity_name,
         has_embedded_payroll_enabled
     from {{ ref('dim_gp_entities') }}
+),
+
+country_assignments as (
+    select
+        country_name,
+        count(distinct case when assigned_role = 'PRM' then assigned_email end) as total_prms_per_country,
+        listagg(distinct case when assigned_role = 'Payroll Regional Lead' then assigned_email end, ', ') as assigned_regional_leads_list,
+        listagg(distinct case when assigned_role = 'Payroll Team Lead' then assigned_email end, ', ') as assigned_team_leads_list
+    from {{ ref('dim_country_assignments') }}
+    where
+        assigned_role in ('PRM', 'Payroll Regional Lead', 'Payroll Team Lead')
+    group by 1
 ),
 
 oshd_epics_child_info as (
@@ -280,6 +292,7 @@ final as (
         issues.gtm_comms_notes,
         issues.gtm_compliance_related_details,
         issues.gtm_release_impact_scale,
+        issues.customfield_10820_gtm_release_figma_link,
         issues.number_of_questions_processed,
         issues.number_of_questions_in_questionnaire,
         issues.customfield_15142_number_of_questions_escalated,
@@ -516,6 +529,7 @@ final as (
         issues.customfield_17712_slack_channel_gsc_to_fill_in,
         issues.customfield_17709_gsc_initiated_by,
         issues.customfield_17737_gsc_team_scope,
+        issues.customfield_18068_gsc_type_of_process,
         issues.gsc_peo_preferred_go_live_date,
         issues.goisd_additional_score_1,
         issues.goisd_additional_score_2,
@@ -757,6 +771,7 @@ final as (
         issues.customfield_14447_is_client_in_onboarding,
         issues.customfield_16780_onboarding_is_delay_category_confirmed,
         issues.customfield_16781_onboarding_is_delay_preventable_by_obm,
+        issues.customfield_18066_gsc_is_for_specific_client,
         core_ops_slas.is_coreops_sla_response_breached,
         core_ops_slas.is_coreops_sla_resolution_breached,
         core_ops_slas.is_any_coreops_sla_breached,
@@ -821,7 +836,10 @@ final as (
         issues.caused_by_issue_ids,
         issues.caused_by_issue_keys,
         issues.caused_by_issue_statuses,
-        issues.gm_visa_type_array
+        issues.gm_visa_type_array,
+        ca.total_prms_per_country,
+        ca.assigned_regional_leads_list,
+        ca.assigned_team_leads_list
 
     from int_jira_issues as issues
         left join {{ ref('int_jira_deel__oshd_tier_mapping') }} as tier_mapping
@@ -846,6 +864,8 @@ final as (
             on issues.contract_oid = ic.contract_oid
         left join dim_gp_entities as gpe
             on ic.client_legal_entity_id = gpe.payroll_legal_entity_id
+        left join country_assignments as ca
+            on issues.employment_country = ca.country_name
 )
 
 select *

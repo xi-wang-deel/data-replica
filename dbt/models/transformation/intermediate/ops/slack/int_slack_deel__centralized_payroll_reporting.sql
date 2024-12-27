@@ -25,6 +25,7 @@ slack_users as (
 
 country_assignments as (
     select
+        date_trunc('week', calendar_activity_date) as assignments_week,
         assignment_id,
         admin_profile_id,
         assigned_role,
@@ -33,7 +34,6 @@ country_assignments as (
     from {{ ref('int_country_assignments_activity') }} -- to be replaced with snapshot and join by date as well
     where
         assigned_role in ('Payroll Regional Lead', 'Payroll Team Lead')
-        and is_current_state = true
 ),
 
 roles as (
@@ -51,18 +51,6 @@ country as (
         webflow_name
     from {{ ref('int_country') }}
 ),
-
--- prms_capacity as (
---     select
---         admin_profile_id,
---         assigned_email,
---         country_code
---         --count(distinct country_code) as country_assigned,
---         --1.0 / count(distinct country_code) as prm_capacity_per_country
---     from country_assignments
---     where assigned_role = 'PRM'
---     --group by 1, 2
--- ),
 
 final as (
     select
@@ -95,7 +83,7 @@ final as (
 
 
         -- Dates
-        s.reporting_week,
+        s.submission_week,
         s.reporting_created_at,
 
         -- Timestamps
@@ -103,10 +91,8 @@ final as (
 
         -- JSON/Lists
         listagg(distinct su.profile_email, ', ') as assigned_prm_emails,
-        listagg(case when ca.assigned_role = 'Payroll Regional Lead' then ca.assigned_email end, ', ') as assigned_regional_leads_list,
-        listagg(case when ca.assigned_role = 'Payroll Team Lead' then ca.assigned_email end, ', ') as assigned_team_leads_list
-        --count(distinct pc.country_code) as country_assigned,
-        --coalesce(1.0 / nullif(count(distinct pc.country_code), 0), 0) as prm_capacity_per_country
+        listagg(distinct case when ca.assigned_role = 'Payroll Regional Lead' then ca.assigned_email end, ', ') as assigned_regional_leads_list,
+        listagg(distinct case when ca.assigned_role = 'Payroll Team Lead' then ca.assigned_email end, ', ') as assigned_team_leads_list
 
     from submissions as s
         left join slack_users as su
@@ -119,8 +105,7 @@ final as (
             on
                 r.assignment_id = ca.assignment_id
                 and r.country_code = ca.country_code
-    --left join prms_capacity as pc
-    --    on ca.admin_profile_id = pc.admin_profile_id
+                and s.submission_week = ca.assignments_week
     group by all
 
 )

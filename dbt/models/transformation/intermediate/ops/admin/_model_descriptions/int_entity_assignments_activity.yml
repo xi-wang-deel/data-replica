@@ -25,6 +25,10 @@ models:
         description: |
           {{ doc("stg_deel_public__admin_profile_entities__admin_profile_id") }}
 
+      - name: assignment_id
+        description: |
+          {{ doc("stg_deel_public__country_assignments__assignment_id") }}
+
       - name: legal_entity_id
         description: |
           {{ doc("stg_deel_public__admin_profile_entities__legal_entity_id") }}
@@ -44,6 +48,10 @@ models:
       - name: entity_country_code
         description: |
           {{ doc("stg_deel_public__legal_entities__country_code") }}
+
+      - name: entity_name
+        description: |
+          {{ doc("stg_deel_public__legal_entities__name") }}
 
       - name: entity_assignment_type
         description: |
@@ -87,6 +95,22 @@ models:
 
       - name: is_assignment_required
         description: |
-          {{ doc("int_entity_assignments__is_assignment_required") }}
+          {{ doc("int_entity_assignments_activity__is_assignment_required") }}
+
+      - name: is_most_recent_non_deleted
+        description: |
+          {{ doc("int_entity_assignments_activity__is_most_recent_non_deleted") }}
+
+      - name: is_current_state
+        description: |
+          {{ doc("int_entity_assignments_activity__is_current_state") }}
+
+      - name: entity_role_profile_unique_key
+        description: |
+          {{ doc("int_country_assignments_activity__entity_role_profile_unique_key") }}
+
+      - name: is_month_last_day_or_now
+        description: |
+          {{ doc("int_date__is_month_last_day_or_now") }}
           
           

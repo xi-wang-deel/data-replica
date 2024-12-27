@@ -133,6 +133,7 @@ final as (
         nps.question_metric = 'nps'
         and nps.survey_name ilike '%NPS%'
         and not (og.is_churn = true and date_trunc('month', nps.created) = '2024-11-01' and p.survey_profile_type = 'client')-- clause to remove sendout error to churned clients
+        and not (p.organization_id = '151533' and date_trunc('month', nps.created) = '2024-12-01')--removing reseller Alignerr from December survey
 )
 
 select *

@@ -73,3 +73,7 @@ Custom logic to flag if an OPS SLA was breached
 
 {% docs fact_jira_issues__documents_oshd_tier %}
 {% enddocs %}
+
+{% docs fact_jira_issues__total_prms_per_country %}
+Indicates the total number of PRMs assigned to the employment country field inserted in the jira ticket
+{% enddocs %}

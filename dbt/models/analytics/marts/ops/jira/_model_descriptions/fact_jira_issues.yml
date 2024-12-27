@@ -437,6 +437,10 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__gtm_release_impact_scale") }}
 
+      - name: customfield_10820_gtm_release_figma_link
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_10820_gtm_release_figma_link") }}
+
       - name: number_of_questions_processed
         description: |
           {{ doc("int_jira_deel_issues__number_of_questions_processed") }}
@@ -1364,7 +1368,15 @@ models:
 
       - name: customfield_17737_gsc_team_scope
         description: |
-          {{ doc("int_jira_deel_issues__customfield_17737_gsc_team_scope") }}    
+          {{ doc("int_jira_deel_issues__customfield_17737_gsc_team_scope") }}
+
+      - name: customfield_18066_gsc_is_for_specific_client
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_18066_gsc_is_for_specific_client") }}  
+
+      - name: customfield_18068_gsc_type_of_process
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_18068_gsc_type_of_process") }}
 
       - name: gsc_team_to_action
         description: |
@@ -2549,3 +2561,15 @@ models:
       - name: customfield_14447_is_client_in_onboarding
         description: |
           {{ doc("int_jira_deel_issues__customfield_14447_is_client_in_onboarding") }}
+          
+      - name: total_prms_per_country
+        description: |
+          {{ doc("fact_jira_issues__total_prms_per_country") }}
+
+      - name: assigned_regional_leads_list
+        description: |
+          {{ doc("stg_deel_public__admin_profile__admin_profile_email") }}
+
+      - name: assigned_team_leads_list
+        description: |
+          {{ doc("stg_deel_public__admin_profile__admin_profile_email") }}

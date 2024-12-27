@@ -28,24 +28,29 @@ with submissions as (
     from {{ ref('int_slack_deel__centralized_payroll_reporting') }}
 ),
 
-country_assignments as (
+country_assignments_activity as (
     select *
-    from {{ ref('int_country_assignments_activity') }}  -- to be replaced with snapshot and join by date as well
-    where is_current_state = true
+    from {{ ref('int_country_assignments_activity') }}
 ),
 
 prms_capacity as (
-    -- Replicates Lookml Derived table calculating the capacity of PRMs (Payroll Relationship Managers) to handle assigned countries,
-    -- to be replaced by new dbt model and remove derived table
+    select *
+    from {{ ref('fact_prms_capacity_per_country_activity') }}
+),
+
+contracts_activity as (
     select
-        admin_profile_id,
-        assigned_email,
-        assigned_full_name,
-        count(distinct country_code) as country_assigned,
-        1 / count(distinct country_code) as prm_capacity_per_country
-    from country_assignments
-    where assigned_role = 'PRM'
-    group by all
+        date_trunc('week', ca.date) as contracts_activity_week,
+        ca.employment_country as country_code,
+        count(distinct case when ca.contract_type_group = 'gp' then ca.contract_id end) as total_active_contracts_gp,
+        count(distinct case when ca.contract_type_group = 'eor' then ca.contract_id end) as total_active_contracts_eor
+    from {{ ref('fact_contracts_activity') }} as ca
+    where
+        (ca.contract_type_group) in ('eor', 'gp')
+        and (ca.is_active_on_date)
+        and (ca.eor_is_internal is null or ca.eor_is_internal = false)
+        and date_trunc('week', ca.date) >= {{ reporting_start_week }}
+    group by 1, 2
 ),
 
 zendesk__country_tickets as (-- Extracts Zendesk ticket information for payroll-related tickets,
@@ -110,28 +115,23 @@ odp_gp_cycles as (  -- Summarizes off-cycle payroll events for GP (Global Payrol
 
 contracts_active as (    -- Calculates weekly active contracts (EOR and GP) by country and PRM capacity
     select
-        ca.employment_country as country_code,
-        --ca.contract_type_group,
-        date_trunc('week', ca.date) as contracts_activity_week,
-        count(distinct case when ca.contract_type_group = 'gp' then ca.contract_id end) as total_active_contracts_gp,
-        count(distinct case when ca.contract_type_group = 'eor' then ca.contract_id end) as total_active_contracts_eor,
-        round(coalesce(cast((sum(
-            distinct(cast(floor(coalesce((prm.prm_capacity_per_country), 0) * (1000000 * 1.0)) as decimal(38, 0)))
-            + (to_number(md5(prm.admin_profile_id), 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx') % 1.0e27)::numeric(38, 0)
-        )
-        - sum(distinct(to_number(md5(prm.admin_profile_id), 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx') % 1.0e27)::numeric(38, 0)))
-        as double precision) / cast((1000000 * 1.0) as double precision), 0), 2) as prm_capacity_per_country --same formula as looker
-    from {{ ref('fact_contracts_activity') }} as ca --dev might have discrepancies, qa with analytics.core.fact_contracts_activity as ca
-        left join country_assignments as co
-            on ca.employment_country = co.country_code
+        ca.contracts_activity_week,
+        ca.country_code,
+        ca.total_active_contracts_gp,
+        ca.total_active_contracts_eor,
+        round(sum(prm_capacity_per_country), 2) as prm_capacity_per_country
+
+    from contracts_activity as ca
+        left join country_assignments_activity as co
+            on
+                ca.country_code = co.country_code
+                and ca.contracts_activity_week = co.calendar_activity_date
         left join prms_capacity as prm
-            on co.admin_profile_id = prm.admin_profile_id
-    where
-        (ca.contract_type_group) in ('eor', 'gp')
-        and (ca.is_active_on_date)
-        and (ca.eor_is_internal is null or ca.eor_is_internal = false)
-        and date_trunc('week', ca.date) >= {{ reporting_start_week }}
-    group by 1, 2
+            on
+                co.admin_profile_id = prm.admin_profile_id
+                and ca.contracts_activity_week = prm.calendar_activity_date
+                and ca.contracts_activity_week = co.calendar_activity_date
+    group by all
 ),
 
 jira_country_risks as (-- Aggregates Jira risk events for payroll by country and week, focusing on specific project keys and incident types.
@@ -202,6 +202,9 @@ final as (
         s.weekly_highlights,
         s.weekly_lowlights,
         s.brief_summary_of_the_risk_root_cause,
+        s.assigned_prm_emails,
+        s.assigned_regional_leads_list,
+        s.assigned_team_leads_list,
 
         -- Numerics
         s.zd_total_tickets_resolved,
@@ -229,14 +232,14 @@ final as (
 
         ca.total_active_contracts_eor,
         ca.total_active_contracts_gp,
-        --ca.prm_capacity_per_country,
+        ca.prm_capacity_per_country,
 
         round(coalesce(ca.total_active_contracts_eor / ca.prm_capacity_per_country, 0), 2) as eor_ees_per_prm,
         round(coalesce(ca.total_active_contracts_gp / ca.prm_capacity_per_country, 0), 2) as gp_ees_per_prm,
 
         --Calculates the diff between the submitted number and calculated number SOT
         {% for row in kpis_to_compare %}
-            ({{ row[0] }} - {{ row[1] }}) as {{ row[2] }}_delta,
+            round(({{ row[0] }} - {{ row[1] }}), 2) as {{ row[2] }}_delta,
         {% endfor %}
 
         -- Booleans
@@ -273,7 +276,7 @@ final as (
 
 
         -- Timestamps
-        s.reporting_week,
+        s.submission_week,
         s.reporting_created_at
 
 
@@ -284,27 +287,27 @@ final as (
         left join odp_eor_cycles as eor
             on
                 s.country_code = eor.country_code
-                and s.reporting_week = eor.odp_eor_cycle_closed_week
+                and s.submission_week = eor.odp_eor_cycle_closed_week
         left join odp_gp_cycles as gp
             on
                 s.country_code = gp.country_code
-                and s.reporting_week = gp.odp_gp_cycle_end_week
+                and s.submission_week = gp.odp_gp_cycle_end_week
         left join jira_country_risks as jira
             on
                 s.country_name = jira.country_name
-                and s.reporting_week = jira.issues_created_week
+                and s.submission_week = jira.issues_created_week
         left join zd_kpis_by_created_week as zdc
             on
                 s.country_name = zdc.country_name
-                and s.reporting_week = zdc.tickets_created_week
+                and s.submission_week = zdc.tickets_created_week
         left join zd_kpis_by_solved_week as zds
             on
                 s.country_name = zds.country_name
-                and s.reporting_week = zds.tickets_solved_week
+                and s.submission_week = zds.tickets_solved_week
         left join contracts_active as ca
             on
                 s.country_code = ca.country_code
-                and s.reporting_week = ca.contracts_activity_week
+                and s.submission_week = ca.contracts_activity_week
 
 )
 

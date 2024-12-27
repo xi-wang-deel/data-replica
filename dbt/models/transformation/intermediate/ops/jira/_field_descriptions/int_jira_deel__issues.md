@@ -448,6 +448,13 @@ Source: JIRA customfield_14604 -
 Business Owner: Ivan Ivanko.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__customfield_10820_gtm_release_figma_link %}
+GTM Project: Release Figma link GTM -
+label: Release Figma link GTM
+Source: JIRA customfield_10820 -
+Business Owner: Ivan Ivanko.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__number_of_questions_processed %}
 RSD Project: Number of Questions Processed -
 label: Number of Questions Processed
@@ -2163,6 +2170,18 @@ Business Owner: nadia.alaee@deel.com
 {% docs int_jira_deel_issues__customfield_17737_gsc_team_scope %}
 GSC Project: GSC Team scope -
 Source: JIRA customfield_17737 -
+Business Owner: nadia.alaee@deel.com
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_18066_gsc_is_for_specific_client %}
+GSC Project: Is it for an Specific client? -
+Source: JIRA customfield_18066 -
+Business Owner: nadia.alaee@deel.com
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_18068_gsc_type_of_process %}
+GSC Project: Type of Process -
+Source: JIRA customfield_18068 -
 Business Owner: nadia.alaee@deel.com
 {% enddocs %}
 

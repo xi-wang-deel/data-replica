@@ -14,6 +14,15 @@ with country_assignments as (
         is_current_state
 ),
 
+country as (
+    select
+        alpha_2,
+        official_name,
+        webflow_name,
+        name
+    from {{ ref('int_country') }}
+),
+
 contracts as (
     select
         contract_country as employment_country,
@@ -42,6 +51,9 @@ final as (
 
         -- Strings
         a.country_code,
+        cou.official_name as country_official_name,
+        cou.name as country_name,
+        cou.webflow_name as country_webflow_name,
         a.assigned_role,
         a.assigned_role_category,
         a.assigned_role_team,
@@ -68,6 +80,8 @@ final as (
 
         left join contracts as c
             on a.country_code = c.employment_country
+        left join country as cou
+            on a.country_code = cou.alpha_2
 )
 
 select *

@@ -41,7 +41,7 @@ with final as (
 
 
         -- Timestamps
-        try_to_date(week_date) as reporting_week,
+        try_to_date(week_date) - interval '1 week' as submission_week,
         case
             when try_to_timestamp(timestamp, 'MM/DD/YYYY') is not null then try_to_timestamp(timestamp, 'MM/DD/YYYY')
             when try_to_timestamp(timestamp, 'MON DD, YYYY, HH:MI:SS AM') is not null then try_to_timestamp(timestamp, 'MON DD, YYYY, HH:MI:SS AM')

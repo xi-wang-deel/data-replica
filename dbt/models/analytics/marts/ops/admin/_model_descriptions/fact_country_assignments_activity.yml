@@ -71,3 +71,15 @@ models:
       - name: country_assignment_updated_at
         description: |
           {{ doc("stg_deel_public__country_assignments__updated_at") }}
+
+      - name: country_role_profile_unique_key
+        description: |
+          {{ doc("int_country_assignments_activity__country_role_profile_unique_key") }}
+
+      - name: calendar_activity_date
+        description: |
+          {{ doc("int_date__date") }}
+
+      - name: is_current_state
+        description: |
+          {{ doc("int_country_assignments_activity__is_current_state") }}

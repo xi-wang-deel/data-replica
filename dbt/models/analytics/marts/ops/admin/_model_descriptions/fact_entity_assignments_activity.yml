@@ -75,3 +75,7 @@ models:
       - name: entity_assignment_updated_at
         description: |
           {{ doc("stg_deel_public__admin_profile_entities__updated_at") }}
+
+      - name: is_current_state
+        description: |
+          {{ doc("int_entity_assignments_activity__is_current_state") }}

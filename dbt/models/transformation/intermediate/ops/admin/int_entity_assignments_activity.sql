@@ -69,6 +69,7 @@ final as (
         end as is_assignment_required,
         (e.entity_role_profile_order_desc = 1 and e.valid_to is null) as is_most_recent_non_deleted,
         (d.date = current_date and is_most_recent_non_deleted) as is_current_state,
+        d.is_month_last_day_or_now,
 
         -- Dates
         d.date as calendar_activity_date,

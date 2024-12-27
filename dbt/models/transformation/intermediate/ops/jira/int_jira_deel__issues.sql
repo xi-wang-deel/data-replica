@@ -550,6 +550,7 @@ final as ( -- final to combine all CTEs
         iff(aifhf.gtm_release_caused_by_compliance_reason = 'Yes', true, null) as gtm_release_caused_by_compliance_reason,
         aifhf.gtm_compliance_related_details,
         aifhf.gtm_release_impact_scale,
+        aifhf.customfield_10820_gtm_release_figma_link,
         try_to_number(aifhf.number_of_questions_processed) as number_of_questions_processed,
         try_to_number(aifhf.number_of_questions_in_questionnaire) as number_of_questions_in_questionnaire,
         try_to_number(aifhf.customfield_15142_number_of_questions_escalated) as customfield_15142_number_of_questions_escalated,
@@ -839,6 +840,8 @@ final as ( -- final to combine all CTEs
         aifhf.customfield_17712_slack_channel_gsc_to_fill_in,
         aifhf.customfield_17709_gsc_initiated_by,
         aifhf.customfield_17737_gsc_team_scope,
+        iff(aifhf.customfield_18066_gsc_is_for_specific_client = 'Yes', true, false) as customfield_18066_gsc_is_for_specific_client,
+        aifhf.customfield_18068_gsc_type_of_process,
         try_to_date(aifhf.gsc_peo_preferred_go_live_date) as gsc_peo_preferred_go_live_date,
         try_to_date(aifhf.gsc_peo_prospect_confirmation_date) as gsc_peo_prospect_confirmation_date,
         --GOISD_project

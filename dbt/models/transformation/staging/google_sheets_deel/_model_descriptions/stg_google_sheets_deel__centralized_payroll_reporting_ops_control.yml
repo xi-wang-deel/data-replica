@@ -79,9 +79,9 @@ models:
         description: |
           {{ doc("stg_google_sheets_deel__centralized_payroll_reporting_ops_control__total_number_of_risk_events") }}
 
-      - name: reporting_week
+      - name: submission_week
         description: |
-          {{ doc("stg_google_sheets_deel__centralized_payroll_reporting_ops_control__reporting_week") }}
+          {{ doc("stg_google_sheets_deel__centralized_payroll_reporting_ops_control__submission_week") }}
 
       - name: reporting_created_at
         description: |

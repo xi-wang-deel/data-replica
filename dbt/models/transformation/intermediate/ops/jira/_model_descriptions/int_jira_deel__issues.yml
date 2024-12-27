@@ -445,6 +445,10 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__gtm_release_impact_scale") }}
 
+      - name: customfield_10820_gtm_release_figma_link
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_10820_gtm_release_figma_link") }}
+
       - name: number_of_questions_processed
         description: |
           {{ doc("int_jira_deel_issues__number_of_questions_processed") }}
@@ -1491,7 +1495,15 @@ models:
 
       - name: customfield_17737_gsc_team_scope
         description: |
-          {{ doc("int_jira_deel_issues__customfield_17737_gsc_team_scope") }}          
+          {{ doc("int_jira_deel_issues__customfield_17737_gsc_team_scope") }} 
+
+      - name: customfield_18066_gsc_is_for_specific_client
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_18066_gsc_is_for_specific_client") }}  
+
+      - name: customfield_18068_gsc_type_of_process
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_18068_gsc_type_of_process") }}  
 
       - name: customfield_15061_deal_desk_order_form_creation
         description: |

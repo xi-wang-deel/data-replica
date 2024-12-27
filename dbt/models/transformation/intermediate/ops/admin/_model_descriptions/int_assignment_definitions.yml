@@ -52,3 +52,11 @@ models:
       - name: updated_at
         description: |
           {{ doc("stg_deel_public__admin_team_assignment_definitions__updated_at") }}
+
+      - name: mandatory_countries
+        description: |
+          {{ doc("stg_deel_public__admin_team_assignment_definitions__mandatory_countries") }}
+
+      - name: non_mandatory_countries
+        description: |
+          {{ doc("stg_deel_public__admin_team_assignment_definitions__non_mandatory_countries") }}

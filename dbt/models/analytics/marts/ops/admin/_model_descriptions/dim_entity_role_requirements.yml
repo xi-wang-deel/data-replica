@@ -40,4 +40,4 @@ models:
 
       - name: is_required
         description: |
-          {{ doc("int_entity_assignments__is_assignment_required") }}
+          {{ doc("int_entity_assignments_activity__is_assignment_required") }}

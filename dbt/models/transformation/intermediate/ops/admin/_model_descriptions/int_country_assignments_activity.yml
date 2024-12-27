@@ -84,3 +84,15 @@ models:
       - name: is_most_recent_non_deleted
         description: |
           {{ doc("int_country_assignments_activity__is_most_recent_non_deleted") }}
+
+      - name: is_current_state
+        description: |
+          {{ doc("int_country_assignments_activity__is_current_state") }}
+
+      - name: country_role_profile_unique_key
+        description: |
+          {{ doc("int_country_assignments_activity__country_role_profile_unique_key") }}
+
+      - name: is_month_last_day_or_now
+        description: |
+          {{ doc("int_date__is_month_last_day_or_now") }}

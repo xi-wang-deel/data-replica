@@ -64,7 +64,7 @@ Total number of GP employees handled per PRM
 Total number of risk events reported
 {% enddocs %}
 
-{% docs stg_google_sheets_deel__centralized_payroll_reporting_ops_control__reporting_week %}
+{% docs stg_google_sheets_deel__centralized_payroll_reporting_ops_control__submission_week %}
 Week for which the PRM has submitted the report
 {% enddocs %}
 
