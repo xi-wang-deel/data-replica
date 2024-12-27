@@ -698,6 +698,14 @@
   message: ''
   query_path: alert_queries/connectivity/outstanding_errors_daily_alert.sql
 
+- name: csm_outstanding_errors_alert
+  owner: connectivity
+  type: query_output_to_message
+  schedule_interval: '0 14 * * 1,4'
+  channel: C086KAF1Z2R
+  message: ''
+  query_path: alert_queries/connectivity/csm_outstanding_errors_alert.sql
+
 - name: zendesk_abusive_worker_alert
   owner: ops
   type: query_output_to_message
