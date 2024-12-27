@@ -40,6 +40,8 @@ include: "../views/dbt_payments/withdrawal_notifications.view.lkml"
 
 include: "../views/dbt_sales/customer_success_manager.view.lkml"
 
+include: "../views/dbt_credit_control/*/*credit_control_organization_documents.view.lkml"
+
 ################
 #---EXPLORES---#
 ################
@@ -391,6 +393,13 @@ explore: overdue_invoices {
     type: left_outer
     relationship: many_to_one
     sql_on: ${overdue_invoices.recipient_legal_entity_id} = ${recipient_legal_entity.legal_entity_id} ;;
+  }
+  join: credit_control_organization_documents {
+    from: credit_control_organization_documents
+    view_label: "Credit Control Documents"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${overdue_invoices.organization_id} = ${credit_control_organization_documents.organization_id} ;;
   }
 
 }

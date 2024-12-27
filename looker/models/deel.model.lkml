@@ -185,6 +185,8 @@ include: "../views/dbt_workbench/*/*fact_ops_workbench_tasks.view.lkml"
 
 include: "../views/dbt_deel_peo/*/*peo_pricing.view.lkml"
 
+include: "../views/dbt_credit_control/*/*credit_control_organization_documents.view.lkml"
+
 
 
 
@@ -1973,6 +1975,14 @@ explore: organization {
     type: left_outer
     relationship: one_to_one
     sql_on: ${organization.organization_id} = ${peo_pricing.organization_id} ;;
+  }
+
+  join: credit_control_organization_documents {
+    from: credit_control_organization_documents
+    view_label: "Credit Control Documents"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${organization.organization_id} = ${credit_control_organization_documents.organization_id} ;;
   }
 
 }
