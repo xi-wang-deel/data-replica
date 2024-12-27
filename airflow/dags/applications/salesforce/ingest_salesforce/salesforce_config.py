@@ -33,6 +33,9 @@ MODELS_CONFIG = {
             "DEEL_SURVEY_FREE_TEXT_HRIS": "Deel_Survey_Free_Text_HRIS__c",
             "DEEL_FIRST_PREPAID_INVOICE_PAYMENT_DATE": "Deel_First_Prepaid_Invoice_Payment_Date__c",
             "DEEL_LAST_PREPAID_INVOICE_PAYMENT_DATE": "Deel_Last_Prepaid_Invoice_Payment_Date__c",
+            "deel_crediting_window_start_date": "crediting_window_start_date__c",
+            "deel_crediting_window_end_date": "crediting_window_end_date__c",
+            "deel_adjusted_crediting_window_end_date": "adjusted_crediting_window_end_date__c",
         },
     },
     "cross_sell_eligibility": {
@@ -80,4 +83,27 @@ MODELS_CONFIG = {
             "saas_revenue": "SaasRevenue__c",
         },
     },
+    # "accounts_organizations": {
+    #     "table_name": "OUTBOUND_INTEGRATIONS.DBT_OUTBOUND_SALESFORCE.OUTBOUND_SALESFORCE_ACCOUNT_ORGANIZATIONS",
+    #     "pk": "ID",
+    #     "salesforce_object": "Account",
+    #     "ingestion_type": "upsert",
+    #     "column_mappings": {
+    #         "ACCOUNT_ID": "ID",
+    #         "ORGANIZATION_ID": "Deel_Company_ID__c",
+    #     },
+    # },
+    # "accounts_organizations_adhoc": {
+    #     "table_name": "OUTBOUND_INTEGRATIONS.DBT_OUTBOUND_SALESFORCE.OUTBOUND_SALESFORCE_ACCOUNT_ORGANIZATIONS",
+    #     "query": """select OLD_ACCOUNT_ID as ID, NULL as Deel_Company_ID__c from
+    # OUTBOUND_INTEGRATIONS.DBT_OUTBOUND_SALESFORCE.OUTBOUND_SALESFORCE_ACCOUNT_ORGANIZATIONS
+    #  where OLD_ACCOUNT_ID is not null""",
+    #     "pk": "ID",
+    #     "salesforce_object": "Account",
+    #     "ingestion_type": "upsert",
+    #     "column_mappings": {
+    #         "ACCOUNT_ID": "ID",
+    #         "ORGANIZATION_ID": "Deel_Company_ID__c",
+    #     },
+    # },
 }

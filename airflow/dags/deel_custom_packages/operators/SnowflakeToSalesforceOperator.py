@@ -122,7 +122,7 @@ class SnowflakeToSalesforceOperator(BaseOperator):
         Retrieves and processes previously failed records from Snowflake.
         """
         snowflake_query = FAILED_RECORDS_QUERY.format(
-            sf_object=self.salesforce_object, RAW_DB=RAW_DB
+            sf_object=self.salesforce_object + "_" + self.model_name, RAW_DB=RAW_DB
         )
         log.info(snowflake_query)
         with snowflake_connection() as conn:
@@ -140,6 +140,7 @@ class SnowflakeToSalesforceOperator(BaseOperator):
     def get_snowflake_data(self, last_updated_at):
         """Fetch data from Snowflake"""
         table_name = self.model_config["table_name"]
+        query = self.model_config["query"] if "query" in self.model_config else None
 
         columns = [
             x + " as " + y for x, y in self.model_config["column_mappings"].items()
@@ -147,6 +148,8 @@ class SnowflakeToSalesforceOperator(BaseOperator):
 
         snowflake_query = f"""select {','.join(columns)} from {table_name}
             where updated_at > '{last_updated_at}' order by updated_at asc;"""
+        if query:
+            snowflake_query = query
         last_update_query = f"select max(updated_at::timestamp_ntz) from {table_name}"
         log.info(snowflake_query)
         with snowflake_connection() as conn:
@@ -304,7 +307,7 @@ class SnowflakeToSalesforceOperator(BaseOperator):
             new_row = {
                 "sf__Id": row["sf__Id"],
                 "sf__Error": row["sf__Error"],
-                "sf__Object": self.salesforce_object,
+                "sf__Object": self.salesforce_object + "_" + self.model_name,
                 "run_id": self.run_id,
             }
             data = {}
@@ -417,7 +420,7 @@ class SnowflakeToSalesforceOperator(BaseOperator):
                     self.load_failed_records_to_snowflake(pattern)
                     query = DEBUG_QUERY.format(
                         run_id=self.run_id,
-                        sf_object=self.salesforce_object,
+                        sf_object=self.salesforce_object + "_" + self.model_name,
                         RAW_DB=RAW_DB,
                     )
                     log.info(query)
@@ -449,7 +452,7 @@ class SnowflakeToSalesforceOperator(BaseOperator):
 
         last_updated_at = (
             Variable.get(
-                f"SALESFORCE_{self.salesforce_object}_LAST_UPDATE",
+                f"SALESFORCE_{self.salesforce_object}_{self.model_name}_LAST_UPDATE",
                 default_var="1900-01-01",
             )
             if not full_refresh

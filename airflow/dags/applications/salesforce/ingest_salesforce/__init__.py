@@ -23,7 +23,9 @@ default_args = {
     "on_failure_callback": slack.send_dag_failure_alert,
     "retries": 0,
     "params": {
-        "salesforce_objects": list(MODELS_CONFIG.keys()),
+        "salesforce_objects": [
+            obj for obj in MODELS_CONFIG.keys() if obj != "accounts_organizations_adhoc"
+        ],
         "full_refresh": False,
     },
     "retry_delay": timedelta(minutes=1),
