@@ -1,3 +1,5 @@
+-- fact_contractor_liabilities.sql
+
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),

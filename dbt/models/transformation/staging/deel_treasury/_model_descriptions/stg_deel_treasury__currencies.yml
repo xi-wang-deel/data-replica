@@ -6,6 +6,8 @@ models:
       group: finance
     description: |
 
+      Table holding data for all supported currencies, without rates.
+
     columns:
       - name: currency_id
         description: |

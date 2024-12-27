@@ -38,23 +38,19 @@ models:
 
       - name: financial_transaction_id
         description: |
-          {{ doc("treasury_int_treasury_transactions__financial_transaction_id") }}
+          {{ doc("int_treasury_transactions__financial_transaction_id") }}
 
       - name: netsuite_journal_entry_id
         description: |
-          {{ doc("treasury_int_treasury_reconciliations__netsuite_journal_entry_id") }}
+          {{ doc("int_treasury_reconciliations__netsuite_journal_entry_id") }}
 
       - name: reconciliation_id
         description: |
-          {{ doc("treasury_int_treasury_reconciliations__reconciliation_id") }}
+          {{ doc("int_treasury_reconciliations__reconciliation_id") }}
 
       - name: payment_method
         description: |
           {{ doc("int_fintech_parent_invoices__payment_method") }}
-
-      - name: provider
-        description: |
-          {{ doc("treasury_int_treasury_transactions__provider") }}
 
       - name: status
         description: |
@@ -71,6 +67,10 @@ models:
       - name: payment_currency
         description: |
           {{ doc("fintech_invoice_monthly_checks__payment_currency") }}
+
+      - name: provider
+        description: |
+          {{ doc("int_treasury_transactions__provider") }}
 
       - name: name
         description: |
@@ -216,6 +216,22 @@ models:
         description: |
           {{ doc("int_fintech_parent_invoices__tms_fees_usd") }}
 
+      - name: tms_cashin
+        description: |
+          {{ doc("int_fintech_parent_invoices__net_tms_cashin") }}
+
+      - name: tms_cashin_usd
+        description: |
+          {{ doc("int_fintech_parent_invoices__net_tms_cashin_usd") }}
+
+      - name: tms_cashout
+        description: |
+          {{ doc("int_fintech_parent_invoices__tms_cashout") }}
+
+      - name: tms_cashout_usd
+        description: |
+          {{ doc("int_fintech_parent_invoices__tms_cashout_usd") }}
+
       - name: net_tms_cashin
         description: |
           {{ doc("int_fintech_parent_invoices__net_tms_cashin") }}
@@ -280,6 +296,10 @@ models:
         description: |
           {{ doc("int_fintech_parent_invoices__fintech_margin_usd") }}
 
+      - name: parent_child_amount_diff
+        description: |
+          {{ doc("int_fintech_parent_invoices___parent_child_amount_diff") }}
+
       - name: fintech_cost_reconciliation
         description: |
           {{ doc("int_fintech_parent_invoices__fintech_cost_reconciliation") }}
@@ -291,6 +311,10 @@ models:
       - name: has_invoice_more_than_1_reconciliation
         description: |
           {{ doc("int_fintech_parent_invoices__has_invoice_more_than_1_reconciliation") }}
+
+      - name: has_outgoing_tms_transaction
+        description: |
+          {{ doc("int_fintech_parent_invoices__has_outgoing_tms_transaction") }}
 
       - name: is_paired_tms_transaction
         description: |
@@ -322,7 +346,11 @@ models:
 
       - name: reconciled_at
         description: |
-          {{ doc("treasury_int_treasury_reconciliations__reconciled_at") }}
+          {{ doc("int_treasury_reconciliations__reconciled_at") }}
+
+      - name: money_received_at
+        description: |
+          {{ doc("stg_deel_public__invoice__money_received_at") }}") }}
 
       - name: paid_at
         description: |

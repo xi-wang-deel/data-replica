@@ -6,6 +6,8 @@ models:
       group: finance
     description: |
 
+      Table holding data for the different tags that can be attached to reconciliations.
+
     columns:
       - name: tag_id
         description: |

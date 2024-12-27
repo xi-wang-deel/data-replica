@@ -22,7 +22,7 @@ models:
 
       - name: provider
         description: |
-          {{ doc("treasury_int_treasury_transactions__provider") }}
+          {{ doc("int_treasury_transactions__provider") }}
 
       - name: status
         description: |

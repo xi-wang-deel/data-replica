@@ -6,6 +6,8 @@ models:
       group: finance
     description: |
 
+      Table holding data for external financial accounts. Each external entity might have multiple accounts.
+
     columns:
       - name: external_financial_account_id
         description: |

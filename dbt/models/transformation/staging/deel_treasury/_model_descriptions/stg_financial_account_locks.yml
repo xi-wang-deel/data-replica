@@ -6,6 +6,8 @@ models:
       group: finance
     description: |
 
+      Table holding account locks data, for each financial account. Granularity at an account and monthly level.
+
     columns:
       - name: id
         description: |

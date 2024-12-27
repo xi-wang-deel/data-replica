@@ -1,4 +1,4 @@
--- fact_treasury_reconciliations
+-- int_treasury_reconciliations.sql
 
 {{ config(
     materialized = 'table',

@@ -28,16 +28,40 @@ Status of the withdrawal
 Payment methods: Bank_transfer, transferwise, coinbase, revolut, binance, pay_pal,  payoneer, and instant_card_transfer
 {% enddocs %}
 
+{% docs contractor_withdrawals_fintech_margin__custom_payment_method %}
+TBD
+{% enddocs %}
+
+{% docs contractor_withdrawals_fintech_margin__withdrawal_country %}
+Country where the withdrawal transaction occured.
+{% enddocs %}
+
 {% docs contractor_withdrawals_fintech_margin__type %}
 Transaction type: aba, swift_code, philippines, iban, etc.
 {% enddocs %}
 
-{% docs contractor_withdrawals_fintech_margin__payment_status %}
+{% docs contractor_withdrawals_fintech_margin__status %}
 Status of the transaction
 {% enddocs %}
 
 {% docs contractor_withdrawals_fintech_margin__tms_provider_name %}
 Provider used to process the withdrawal
+{% enddocs %}
+
+{% docs contractor_withdrawals_fintech_margin__payment_provider_name %}
+Provider used to process the payment
+{% enddocs %}
+
+{% docs contractor_withdrawals_fintech_margin__provider_applied_rate %}
+FX rate applied by the provider
+{% enddocs %}
+
+{% docs contractor_withdrawals_fintech_margin__provider_live_rate %}
+TBD
+{% enddocs %}
+
+{% docs contractor_withdrawals_fintech_margin__db_fintech_revenue_reconciliation_usd %}
+Initial value of the withdrawal, minus the final value of it and fintech's revenue.
 {% enddocs %}
 
 {% docs contractor_withdrawals_fintech_margin__initial_withdrawal_currency %}

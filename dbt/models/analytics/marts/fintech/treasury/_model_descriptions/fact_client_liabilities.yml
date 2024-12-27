@@ -11,11 +11,11 @@ models:
     columns:
       - name: currency
         description: |
-          {{ doc("treasury_fact_client_liabilities__currency") }}
+          {{ doc("fact_client_liabilities__currency") }}
         data_tests:
           - unique
           - not_null
 
       - name: amount
         description: |
-          {{ doc("treasury_fact_client_liabilities__amount") }}
+          {{ doc("fact_client_liabilities__amount") }}

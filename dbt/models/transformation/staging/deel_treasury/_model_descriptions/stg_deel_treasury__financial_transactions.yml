@@ -6,6 +6,8 @@ models:
       group: finance
     description: |
 
+      Table holding all financial transactions, at a transaction id granularity.
+
     columns:
       - name: financial_transaction_id
         description: |

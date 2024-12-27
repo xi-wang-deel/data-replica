@@ -6,6 +6,8 @@ models:
       group: finance
     description: |
 
+      Table holding data for all treasury app users.
+
     columns:
       - name: user_id
         description: |

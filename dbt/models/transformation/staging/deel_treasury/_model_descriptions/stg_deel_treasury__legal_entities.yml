@@ -6,6 +6,8 @@ models:
       group: finance
     description: |
 
+      Table holdling all the treasury legal entities, at a legal entity id.
+
     columns:
       - name: treasury_legal_entity_id
         description: |

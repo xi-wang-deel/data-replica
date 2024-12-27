@@ -2,6 +2,10 @@ version: 2
 
 models:
   - name: base_team_card_mapping
+    config:
+      group: payments
+    description: |
+
     columns:
       - name: unique_key
         data_tests:

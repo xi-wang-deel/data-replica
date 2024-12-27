@@ -11,31 +11,31 @@ models:
     columns:
       - name: forecast_fact_id
         description: |
-          {{ doc("treasury_treasury_forecast_facts__forecast_fact_id") }}
+          {{ doc("treasury_forecast_facts__forecast_fact_id") }}
         data_tests:
           - unique
           - not_null
 
       - name: financial_account_id
         description: |
-          {{ doc("treasury_treasury_forecast_facts__financial_account_id") }}
+          {{ doc("treasury_forecast_facts__financial_account_id") }}
 
       - name: forecast_category_id
         description: |
-          {{ doc("treasury_treasury_forecast_facts__forecast_category_id") }}
+          {{ doc("treasury_forecast_facts__forecast_category_id") }}
 
       - name: forecast_type
         description: |
-          {{ doc("treasury_treasury_forecast_facts__forecast_type") }}
+          {{ doc("treasury_forecast_facts__forecast_type") }}
 
       - name: amount
         description: |
-          {{ doc("treasury_treasury_forecast_facts__amount") }}
+          {{ doc("treasury_forecast_facts__amount") }}
 
       - name: forecast_date
         description: |
-          {{ doc("treasury_treasury_forecast_facts__forecast_date") }}
+          {{ doc("treasury_forecast_facts__forecast_date") }}
 
       - name: created_at
         description: |
-          {{ doc("treasury_treasury_forecast_facts__created_at") }}
+          {{ doc("treasury_forecast_facts__created_at") }}

@@ -19,19 +19,19 @@ models:
 
       - name: financial_account_id
         description: |
-          {{ doc("treasury_fact_treasury_missing_balances__financial_account_id") }}
+          {{ doc("fact_treasury_missing_balances__financial_account_id") }}
 
       - name: balance_id
         description: |
-          {{ doc("treasury_fact_treasury_missing_balances__balance_id") }}
+          {{ doc("fact_treasury_missing_balances__balance_id") }}
 
       - name: balance_creation_status
         description: |
-          {{ doc("treasury_fact_treasury_missing_balances__balance_creation_status") }}
+          {{ doc("fact_treasury_missing_balances__balance_creation_status") }}
 
       - name: balance_creation_status_agg
         description: |
-          {{ doc("treasury_fact_treasury_missing_balances__balance_creation_status_agg") }}   
+          {{ doc("fact_treasury_missing_balances__balance_creation_status_agg") }}   
 
       - name: is_eom
         description: |
@@ -43,8 +43,8 @@ models:
 
       - name: balance_at
         description: |
-          {{ doc("treasury_fact_treasury_missing_balances__balance_at") }}     
+          {{ doc("fact_treasury_missing_balances__balance_at") }}     
 
       - name: balance_created_at
         description: |
-          {{ doc("treasury_fact_treasury_missing_balances__balance_created_at") }}            
+          {{ doc("fact_treasury_missing_balances__balance_created_at") }}            

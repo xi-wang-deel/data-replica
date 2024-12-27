@@ -11,47 +11,47 @@ models:
     columns:
       - name: balance_id
         description: |
-          {{ doc("treasury_fact_treasury_balances__balance_id") }}
+          {{ doc("fact_treasury_balances__balance_id") }}
         data_tests:
           - unique
           - not_null
 
       - name: created_at
         description: |
-          {{ doc("treasury_fact_treasury_balances__created_at") }}
+          {{ doc("fact_treasury_balances__created_at") }}
 
       - name: creator_email
         description: |
-          {{ doc("treasury_fact_treasury_balances__creator_email") }}
+          {{ doc("fact_treasury_balances__creator_email") }}
 
       - name: creator_type
         description: |
-          {{ doc("treasury_fact_treasury_balances__creator_type") }}
+          {{ doc("fact_treasury_balances__creator_type") }}
 
       - name: financial_account_key
         description: |
-          {{ doc("treasury_fact_treasury_balances__financial_account_key") }}
+          {{ doc("fact_treasury_balances__financial_account_key") }}
 
       - name: financial_account_id
         description: |
-          {{ doc("treasury_fact_treasury_balances__financial_account_id") }}
+          {{ doc("fact_treasury_balances__financial_account_id") }}
 
       - name: balance
         description: |
-          {{ doc("treasury_fact_treasury_balances__balance") }}
+          {{ doc("fact_treasury_balances__balance") }}
 
       - name: provider
         description: |
-          {{ doc("treasury_fact_treasury_balances__provider") }}
+          {{ doc("fact_treasury_balances__provider") }}
 
       - name: name
         description: |
-          {{ doc("treasury_fact_treasury_balances__name") }}
+          {{ doc("fact_treasury_balances__name") }}
 
       - name: currency
         description: |
-          {{ doc("treasury_fact_treasury_balances__currency") }}
+          {{ doc("fact_treasury_balances__currency") }}
 
       - name: usd_balance
         description: |
-          {{ doc("treasury_fact_treasury_balances__usd_balance") }}
+          {{ doc("fact_treasury_balances__usd_balance") }}

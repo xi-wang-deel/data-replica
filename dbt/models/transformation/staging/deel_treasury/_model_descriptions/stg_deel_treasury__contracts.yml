@@ -6,6 +6,8 @@ models:
       group: finance
     description: |
 
+      Table holding data for all contracts handled by Deel.
+
     columns:
       - name: contract_id
         description: |

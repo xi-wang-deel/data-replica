@@ -6,6 +6,8 @@ models:
       group: finance
     description: |
 
+      Table holding all the bank accounts - has various types and usages.
+
     columns:
       - name: financial_account_id
         description: |

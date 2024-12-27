@@ -1,3 +1,5 @@
+-- treasury_forecast_facts.sql
+
 {{ config(
     materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),

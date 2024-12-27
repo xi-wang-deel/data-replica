@@ -34,23 +34,23 @@ models:
 
       - name: financial_account_id
         description: |
-          {{ doc("treasury_int_treasury_account__financial_account_id") }}
+          {{ doc("int_treasury_account__financial_account_id") }}
 
       - name: financial_transaction_id
         description: |
-          {{ doc("treasury_int_treasury_transactions__financial_transaction_id") }}
+          {{ doc("int_treasury_transactions__financial_transaction_id") }}
 
       - name: netsuite_journal_entry_id
         description: |
-          {{ doc("treasury_int_treasury_reconciliations__netsuite_journal_entry_id") }}
+          {{ doc("int_treasury_reconciliations__netsuite_journal_entry_id") }}
 
       - name: reconciliation_id
         description: |
-          {{ doc("treasury_int_treasury_reconciliations__reconciliation_id") }}
+          {{ doc("int_treasury_reconciliations__reconciliation_id") }}
 
       - name: transaction_id
         description: |
-          {{ doc("treasury_int_treasury_transactions__financial_transaction_id") }}
+          {{ doc("int_treasury_transactions__financial_transaction_id") }}
 
       - name: withdrawal_id
         description: |
@@ -58,7 +58,7 @@ models:
 
       - name: deel_platform_type
         description: |
-          {{ doc("treasury_int_treasury_reconciliations__deel_platform_type") }}
+          {{ doc("int_treasury_reconciliations__deel_platform_type") }}
 
       - name: payment_method
         description: |
@@ -82,15 +82,15 @@ models:
 
       - name: name
         description: |
-          {{ doc("treasury_int_treasury_account__name") }}
+          {{ doc("int_treasury_account__name") }}
 
       - name: provider
         description: |
-          {{ doc("treasury_int_treasury_transactions__provider") }}
+          {{ doc("int_treasury_transactions__provider") }}
 
       - name: account_currency
         description: |
-          {{ doc("treasury_int_treasury_account__currency_code") }}
+          {{ doc("int_treasury_account__currency_code") }}
 
       - name: transaction_type
         description: |

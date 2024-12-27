@@ -11,19 +11,19 @@ models:
     columns:
       - name: currency
         description: |
-          {{ doc("treasury_fact_fx_exposure__currency") }}
+          {{ doc("fact_fx_exposure__currency") }}
         data_tests:
           - unique
           - not_null
 
       - name: total_exposure_in_local_currency
         description: |
-          {{ doc("treasury_fact_fx_exposure__total_exposure_in_local_currency") }}
+          {{ doc("fact_fx_exposure__total_exposure_in_local_currency") }}
 
       - name: fx_rate
         description: |
-          {{ doc("treasury_fact_fx_exposure__fx_rate") }}
+          {{ doc("fact_fx_exposure__fx_rate") }}
 
       - name: total_exposure_in_usd
         description: |
-          {{ doc("treasury_fact_fx_exposure__total_exposure_in_usd") }}
+          {{ doc("fact_fx_exposure__total_exposure_in_usd") }}

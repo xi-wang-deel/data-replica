@@ -1,3 +1,5 @@
+-- fact_reconciliation_transaction_tags.sql
+
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),

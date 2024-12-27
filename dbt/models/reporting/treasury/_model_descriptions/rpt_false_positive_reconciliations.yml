@@ -23,11 +23,11 @@ models:
 
       - name: financial_transaction_id
         description: |
-          {{ doc("treasury_int_treasury_transactions__financial_transaction_id") }}
+          {{ doc("int_treasury_transactions__financial_transaction_id") }}
 
       - name: financial_account_id
         description: |
-          {{ doc("treasury_int_treasury_account__financial_account_id") }}
+          {{ doc("int_treasury_account__financial_account_id") }}
 
       - name: id_type
         description: |
@@ -39,7 +39,7 @@ models:
 
       - name: provider
         description: |
-          {{ doc("treasury_int_treasury_transactions__provider") }}
+          {{ doc("int_treasury_transactions__provider") }}
 
       - name: usd_amount
         description: |

@@ -6,6 +6,8 @@ models:
       group: finance
     description: |
 
+      Table holding data of financial institutions.
+
     columns:
       - name: financial_institution_id
         description: |

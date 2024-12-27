@@ -16,52 +16,52 @@ models:
 
       - name: financial_account_id
         description: |
-          {{ doc("treasury_fact_treasury_missing_balances__financial_account_id") }}
+          {{ doc("fact_treasury_missing_balances__financial_account_id") }}
         data_tests:
           - not_null
 
       - name: balance_id
         description: |
-          {{ doc("treasury_fact_treasury_missing_balances__balance_id") }}
+          {{ doc("fact_treasury_missing_balances__balance_id") }}
         data_tests:
           - unique
 
       - name: balance_creation_status
         description: |
-          {{ doc("treasury_fact_treasury_missing_balances__balance_creation_status") }}
+          {{ doc("fact_treasury_missing_balances__balance_creation_status") }}
 
       - name: balance_creation_status_agg
         description: |
-          {{ doc("treasury_fact_treasury_missing_balances__balance_creation_status_agg") }}
+          {{ doc("fact_treasury_missing_balances__balance_creation_status_agg") }}
 
       - name: currency
         description: |
-          {{ doc("treasury_fact_treasury_missing_balances__currency") }}
+          {{ doc("fact_treasury_missing_balances__currency") }}
 
       - name: usd_balance
         description: |
-          {{ doc("treasury_fact_treasury_missing_balances__usd_balance") }}
+          {{ doc("fact_treasury_missing_balances__usd_balance") }}
 
       - name: has_missing_balance
         description: |
-          {{ doc("treasury_fact_treasury_missing_balances__has_missing_balance") }}
+          {{ doc("fact_treasury_missing_balances__has_missing_balance") }}
 
       - name: has_system_creator_type
         description: |
-          {{ doc("treasury_fact_treasury_missing_balances__has_system_creator_type") }}
+          {{ doc("fact_treasury_missing_balances__has_system_creator_type") }}
 
       - name: balance_at
         description: |
-          {{ doc("treasury_fact_treasury_missing_balances__balance_at") }}
+          {{ doc("fact_treasury_missing_balances__balance_at") }}
 
       - name: balance_created_at
         description: |
-          {{ doc("treasury_fact_treasury_missing_balances__balance_created_at") }}          
+          {{ doc("fact_treasury_missing_balances__balance_created_at") }}          
 
       - name: first_system_creator_type_at
         description: |
-          {{ doc("treasury_fact_treasury_missing_balances__first_system_creator_type_at") }}
+          {{ doc("fact_treasury_missing_balances__first_system_creator_type_at") }}
 
       - name: creator_type
         description: |
-          {{ doc("treasury_fact_treasury_missing_balances__creator_type") }}
+          {{ doc("fact_treasury_missing_balances__creator_type") }}

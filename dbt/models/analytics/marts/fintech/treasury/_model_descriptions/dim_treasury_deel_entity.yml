@@ -11,51 +11,51 @@ models:
     columns:
       - name: treasury_legal_entity_id
         description: |
-          {{ doc("treasury_dim_treasury_deel_entity__treasury_legal_entity_id") }}
+          {{ doc("dim_treasury_deel_entity__treasury_legal_entity_id") }}
         data_tests:
           - unique
           - not_null
 
       - name: created_at
         description: |
-          {{ doc("treasury_dim_treasury_deel_entity__created_at") }}
+          {{ doc("dim_treasury_deel_entity__created_at") }}
 
       - name: owner_email
         description: |
-          {{ doc("treasury_dim_treasury_deel_entity__owner_email") }}
+          {{ doc("dim_treasury_deel_entity__owner_email") }}
 
       - name: country
         description: |
-          {{ doc("treasury_dim_treasury_deel_entity__country") }}
+          {{ doc("dim_treasury_deel_entity__country") }}
 
       - name: zip_code
         description: |
-          {{ doc("treasury_dim_treasury_deel_entity__zip_code") }}
+          {{ doc("dim_treasury_deel_entity__zip_code") }}
 
       - name: address
         description: |
-          {{ doc("treasury_dim_treasury_deel_entity__address") }}
+          {{ doc("dim_treasury_deel_entity__address") }}
 
       - name: city
         description: |
-          {{ doc("treasury_dim_treasury_deel_entity__city") }}
+          {{ doc("dim_treasury_deel_entity__city") }}
 
       - name: display_name
         description: |
-          {{ doc("treasury_dim_treasury_deel_entity__display_name") }}
+          {{ doc("dim_treasury_deel_entity__display_name") }}
 
       - name: legal_name
         description: |
-          {{ doc("treasury_dim_treasury_deel_entity__legal_name") }}
+          {{ doc("dim_treasury_deel_entity__legal_name") }}
 
       - name: vat_id
         description: |
-          {{ doc("treasury_dim_treasury_deel_entity__vat_id") }}
+          {{ doc("dim_treasury_deel_entity__vat_id") }}
 
       - name: tax_code
         description: |
-          {{ doc("treasury_dim_treasury_deel_entity__tax_code") }}
+          {{ doc("dim_treasury_deel_entity__tax_code") }}
 
       - name: state
         description: |
-          {{ doc("treasury_dim_treasury_deel_entity__state") }}
+          {{ doc("dim_treasury_deel_entity__state") }}

@@ -1,3 +1,5 @@
+-- dim_treasury_financial_institution.sql
+
 {{ config(
     materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),

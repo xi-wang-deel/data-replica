@@ -1,3 +1,5 @@
+-- dim_treasury_deel_entity.sql
+
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),

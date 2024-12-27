@@ -30,7 +30,7 @@ models:
 
       - name: destination_currency_code
         description: |
-          {{ doc("treasury_fact_fx_orders__destination_currency_code") }}
+          {{ doc("fact_fx_orders__destination_currency_code") }}
 
       - name: destination_financial_account_id
         description: |
@@ -54,7 +54,7 @@ models:
 
       - name: source_currency_code
         description: |
-          {{ doc("treasury_fact_fx_orders__source_currency_code") }}
+          {{ doc("fact_fx_orders__source_currency_code") }}
 
       - name: source_financial_account_id
         description: |
@@ -126,7 +126,7 @@ models:
 
       - name: is_fx_tms_executed
         description: |
-          {{ doc("treasury_fact_fx_orders__is_fx_tms_executed") }}          
+          {{ doc("fact_fx_orders__is_fx_tms_executed") }}          
 
       - name: created_at
         description: |

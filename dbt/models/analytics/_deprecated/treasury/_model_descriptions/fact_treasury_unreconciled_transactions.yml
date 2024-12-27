@@ -11,31 +11,31 @@ models:
     columns:
       - name: surrogate_key
         description: |
-          {{ doc("treasury_fact_treasury_unreconciled_transactions__surrogate_key") }}
+          {{ doc("fact_treasury_unreconciled_transactions__surrogate_key") }}
         data_tests:
           - unique
           - not_null
 
       - name: financial_account_id
         description: |
-          {{ doc("treasury_fact_treasury_unreconciled_transactions__financial_account_id") }}
+          {{ doc("fact_treasury_unreconciled_transactions__financial_account_id") }}
 
       - name: is_reconciled
         description: |
-          {{ doc("treasury_fact_treasury_unreconciled_transactions__is_reconciled") }}
+          {{ doc("fact_treasury_unreconciled_transactions__is_reconciled") }}
 
       - name: tms_loaded_at
         description: |
-          {{ doc("treasury_fact_treasury_unreconciled_transactions__tms_loaded_at") }}
+          {{ doc("fact_treasury_unreconciled_transactions__tms_loaded_at") }}
 
       - name: date_time
         description: |
-          {{ doc("treasury_fact_treasury_unreconciled_transactions__date_time") }}
+          {{ doc("fact_treasury_unreconciled_transactions__date_time") }}
 
       - name: treasury_account_name
         description: |
-          {{ doc("treasury_fact_treasury_unreconciled_transactions__treasury_account_name") }}
+          {{ doc("fact_treasury_unreconciled_transactions__treasury_account_name") }}
 
       - name: creator_type
         description: |
-          {{ doc("treasury_fact_treasury_unreconciled_transactions__creator_type") }}
+          {{ doc("fact_treasury_unreconciled_transactions__creator_type") }}

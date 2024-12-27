@@ -6,6 +6,8 @@ models:
       group: finance
     description: |
 
+      Table holding forecast data, at forecast id granularity.
+
     columns:
       - name: forecast_id
         description: |

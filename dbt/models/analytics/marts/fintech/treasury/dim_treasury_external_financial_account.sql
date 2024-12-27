@@ -1,3 +1,5 @@
+-- dim_treasury_external_financial_account.sql
+
 {{ config(
     materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),

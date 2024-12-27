@@ -11,15 +11,15 @@ models:
     columns:
       - name: reconciliation_transaction_tag_id
         description: |
-          {{ doc("treasury_fact_reconciliation_transaction_tags__reconciliation_transaction_tag_id") }}
+          {{ doc("fact_reconciliation_transaction_tags__reconciliation_transaction_tag_id") }}
         data_tests:
           - unique
           - not_null
 
       - name: tag_id
         description: |
-          {{ doc("treasury_fact_reconciliation_transaction_tags__tag_id") }}
+          {{ doc("fact_reconciliation_transaction_tags__tag_id") }}
 
       - name: reconciliation_id
         description: |
-          {{ doc("treasury_fact_reconciliation_transaction_tags__reconciliation_id") }}
+          {{ doc("fact_reconciliation_transaction_tags__reconciliation_id") }}

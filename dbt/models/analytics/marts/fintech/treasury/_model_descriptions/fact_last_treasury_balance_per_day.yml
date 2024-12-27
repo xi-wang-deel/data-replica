@@ -11,54 +11,54 @@ models:
     columns:
       - name: date
         description: |
-          {{ doc("treasury_fact_last_treasury_balance_per_day__date") }}
+          {{ doc("fact_last_treasury_balance_per_day__date") }}
         data_tests:
           - not_null
 
       - name: created_at
         description: |
-          {{ doc("treasury_fact_last_treasury_balance_per_day__created_at") }}
+          {{ doc("fact_last_treasury_balance_per_day__created_at") }}
         data_tests:
           - not_null
 
       - name: balance_id
         description: |
-          {{ doc("treasury_fact_last_treasury_balance_per_day__balance_id") }}
+          {{ doc("fact_last_treasury_balance_per_day__balance_id") }}
         data_tests:
           - not_null
 
       - name: creator_type
         description: |
-          {{ doc("treasury_fact_last_treasury_balance_per_day__creator_type") }}
+          {{ doc("fact_last_treasury_balance_per_day__creator_type") }}
         data_tests:
           - accepted_values:
               values: ["Admin", "System"]
 
       - name: financial_account_key
         description: |
-          {{ doc("treasury_fact_last_treasury_balance_per_day__financial_account_key") }}
+          {{ doc("fact_last_treasury_balance_per_day__financial_account_key") }}
 
       - name: financial_account_id
         description: |
-          {{ doc("treasury_fact_last_treasury_balance_per_day__financial_account_id") }}
+          {{ doc("fact_last_treasury_balance_per_day__financial_account_id") }}
 
       - name: balance
         description: |
-          {{ doc("treasury_fact_last_treasury_balance_per_day__balance") }}
+          {{ doc("fact_last_treasury_balance_per_day__balance") }}
         data_tests:
           - not_null
 
       - name: provider
         description: |
-          {{ doc("treasury_fact_last_treasury_balance_per_day__provider") }}
+          {{ doc("fact_last_treasury_balance_per_day__provider") }}
 
       - name: name
         description: |
-          {{ doc("treasury_fact_last_treasury_balance_per_day__name") }}
+          {{ doc("fact_last_treasury_balance_per_day__name") }}
 
       - name: currency
         description: |
-          {{ doc("treasury_fact_last_treasury_balance_per_day__currency") }}
+          {{ doc("fact_last_treasury_balance_per_day__currency") }}
         data_tests:
           - not_null:
               config:
@@ -66,15 +66,15 @@ models:
 
       - name: usd_balance
         description: |
-          {{ doc("treasury_fact_last_treasury_balance_per_day__usd_balance") }}
+          {{ doc("fact_last_treasury_balance_per_day__usd_balance") }}
 
       - name: fx_rate
         description: |
-          {{ doc("treasury_fact_last_treasury_balance_per_day__fx_rate") }}
+          {{ doc("fact_last_treasury_balance_per_day__fx_rate") }}
 
       - name: balance_monthly_phase
         description: |
-          {{ doc("treasury_fact_last_treasury_balance_per_day__balance_monthly_phase") }}
+          {{ doc("fact_last_treasury_balance_per_day__balance_monthly_phase") }}
         data_tests:
           - accepted_values:
               values: ["First", "Last", "null"]

@@ -42,17 +42,29 @@ models:
         description: |
           {{ doc("contractor_withdrawals_fintech_margin__payment_method") }}
 
+      - name: withdrawal_custom_payment_method
+        description: |
+          {{ doc("fact_withdrawals__custom_payment_method") }}")
+
+      - name: withdrawal_country
+        description: |
+          {{ doc("contractor_withdrawals_fintech_margin__withdrawal_country") }}
+
       - name: type
         description: |
           {{ doc("contractor_withdrawals_fintech_margin__type") }}
 
-      - name: payment_status
+      - name: status
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__payment_status") }}
+          {{ doc("contractor_withdrawals_fintech_margin__status") }}
 
       - name: tms_provider_name
         description: |
           {{ doc("contractor_withdrawals_fintech_margin__tms_provider_name") }}
+
+      - name: payment_provider_name
+        description: |
+          {{ doc("contractor_withdrawals_fintech_margin__payment_provider_name") }}
 
       - name: initial_withdrawal_currency
         description: |
@@ -174,6 +186,10 @@ models:
         description: |
           {{ doc("contractor_withdrawals_fintech_margin__final_withdrawal_amount_usd") }}
 
+      - name: provider_applied_rate
+        description: |
+          {{ doc("contractor_withdrawals_fintech_margin__provider_applied_rate") }}
+
       - name: tms_provider_fx_rate
         description: |
           {{ doc("contractor_withdrawals_fintech_margin__tms_provider_fx_rate") }}
@@ -189,6 +205,10 @@ models:
       - name: tms_conversion_live_rate
         description: |
           {{ doc("contractor_withdrawals_fintech_margin__tms_conversion_live_rate") }}
+
+      - name: provider_live_rate
+        description: |
+          {{ doc("contractor_withdrawals_fintech_margin__provider_live_rate") }}
 
       - name: tms_provider_fixed_fee
         description: |
@@ -237,6 +257,10 @@ models:
       - name: fintech_cost_usd
         description: |
           {{ doc("contractor_withdrawals_fintech_margin__fintech_cost_usd") }}
+
+      - name: db_fintech_revenue_reconciliation_usd
+        description: |
+          {{ doc("contractor_withdrawals_fintech_margin__db_fintech_revenue_reconciliation_usd") }}
 
       - name: fintech_margin_usd
         description: |
@@ -287,7 +311,7 @@ models:
 
       - name: reconciled_at
         description: |
-          {{ doc("treasury_int_treasury_reconciliations__reconciled_at") }}
+          {{ doc("int_treasury_reconciliations__reconciled_at") }}
 
       - name: _fivetran_synced
         description: |

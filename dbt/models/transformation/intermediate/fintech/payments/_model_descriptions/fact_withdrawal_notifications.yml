@@ -4,7 +4,7 @@ models:
   - name: fact_withdrawal_notifications
     config:
       group: payments
-      description: |
+    description: |
 
         This model is for storing transformed withdrawal notifications data.
 

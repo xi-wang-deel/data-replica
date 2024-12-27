@@ -166,6 +166,10 @@ Total Fintech (TMS) cost charged by Provider for processing the payment
 Total Fintech cost (TMS) charged by Provider for processing the payment, in USD
 {% enddocs %}
 
+{% docs int_fintech_parent_invoices__has_outgoing_tms_transaction %}
+Flags if the invoice has any outgoing TMS transaction.
+{% enddocs %}
+
 {% docs int_fintech_parent_invoices__net_tms_cashin %}
 sum of money received (net) in Deel bank accounts following client payment of the invoice in question
 {% enddocs %}
@@ -281,6 +285,10 @@ Date of payment, as per platform
 
 {% docs int_fintech_parent_invoices__payment_method %}
 Payment methods include client_balance, stripe_card, go_cardless, transferwise, mercury_wire, internal, pay_pal, coinbase, brex, bt_pay_pal, bank_transfer, bt_card, stripe_ach, stripe_bacs_debitgo_cardless_becs and stripe_sepa_debit
+{% enddocs %}
+
+{% docs int_fintech_parent_invoices___parent_child_amount_diff %}
+Amount difference between parent and child invoice.
 {% enddocs %}
 
 {% docs int_fintech_parent_invoices___fivetran_synced %}
