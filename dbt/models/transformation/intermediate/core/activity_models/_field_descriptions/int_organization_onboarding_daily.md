@@ -155,3 +155,27 @@ Total number of created Termination Letters by organization up until the specifi
 {% docs int_organization_onboarding_daily__total_termination_reasons %}
 Total number of created Termination Reasons by organization up until the specified date
 {% enddocs %}
+
+{% docs int_organization_onboarding_daily__count_ndas %}
+The number of NDAs created by the organization on the specified date.
+{% enddocs %}
+
+{% docs int_organization_onboarding_daily__count_dpas %}
+The number of DPAs created by the organization on the specified date.
+{% enddocs %}
+
+{% docs int_organization_onboarding_daily__total_ndas %}
+Total number of created NDAs by organization up until the specified date
+{% enddocs %}
+
+{% docs int_organization_onboarding_daily__total_dpas %}
+Total number of created DPAs by organization up until the specified date
+{% enddocs %}
+
+{% docs int_organization_onboarding_daily__is_nda_adopted %}
+Boolean for the organization adoption of NDAs
+{% enddocs %}
+
+{% docs int_organization_onboarding_daily__is_dpa_adopted %}
+Boolean for the organization adoption of DPAs
+{% enddocs %}

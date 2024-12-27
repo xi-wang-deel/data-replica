@@ -10,7 +10,15 @@
 }}
 
 
-with final as (
+with signatures as (
+    select
+        worker_document_requirement_id,
+        count(distinct worker_document_signature_id) as number_worker_signatures
+    from {{ ref('stg_deel_public__worker_document_signatures') }}
+    group by 1
+),
+
+final as (
     select
         --IDs
         require.worker_document_requirement_id,
@@ -32,11 +40,13 @@ with final as (
 
         -- Numerics
         require.expected_quantity_of_files,
+        signatures.number_worker_signatures,
 
         -- Booeleans
         require.is_required,
         require.is_client_signature_required,
-        iff(require.client_signature is null, false, true) as has_client_signature,
+        require.client_signature is not null as has_client_signature,
+        signatures.worker_document_requirement_id is not null as has_worker_signature,
 
         -- Dates
 
@@ -50,6 +60,8 @@ with final as (
         {{ ref('stg_deel_public__worker_document_requirements') }} as require
         inner join {{ ref('stg_deel_public__document_templates') }} as templ
             on require.worker_document_requirement_id = templ.worker_document_requirement_id
+        left join signatures
+            on require.worker_document_requirement_id = signatures.worker_document_requirement_id
 )
 
 select *

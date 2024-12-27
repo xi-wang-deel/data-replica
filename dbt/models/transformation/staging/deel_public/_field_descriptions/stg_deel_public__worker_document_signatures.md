@@ -1,6 +1,6 @@
 # stg_deel_public__worker_document_signatures
 
-{% docs deel_public_worker_document_signatures__worker_document_submission_id %}
+{% docs deel_public_worker_document_signatures__worker_document_signature_id %}
 PK of the table
 {% enddocs %}
 

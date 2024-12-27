@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: stg_deel_public__hris_profile_secure_vault_folders
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+      Table containing data on the folders used by profiles to store their files
+
+    columns:
+      - name: hris_profile_secure_vault_folder_id
+        description: |
+          {{ doc("stg_deel_public__hris_profile_secure_vault_folders__hris_profile_secure_vault_folder_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: created_by_id
+        description: |
+          {{ doc("stg_deel_public__hris_profile_secure_vault_folders__created_by_id") }}
+
+      - name: deleted_by_id
+        description: |
+          {{ doc("stg_deel_public__hris_profile_secure_vault_folders__deleted_by_id") }}
+
+      - name: hris_profile_id
+        description: |
+          {{ doc("stg_deel_public__hris_profile_secure_vault_folders__hris_profile_id") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_deel_public__hris_profile_secure_vault_folders__description") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_deel_public__hris_profile_secure_vault_folders__name") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__hris_profile_secure_vault_folders__created_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_public__hris_profile_secure_vault_folders__deleted_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__hris_profile_secure_vault_folders__updated_at") }}

@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: worker_document_requirements
+    config:
+      group: deelhr_engage_onboarding
     description: |
       Owner: Javier Diez, Platform Team
       Slack Channel ID: C053J8H89K2

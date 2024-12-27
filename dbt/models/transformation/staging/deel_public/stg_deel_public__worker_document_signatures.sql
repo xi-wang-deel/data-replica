@@ -9,14 +9,16 @@
 
 select
     --IDs
-    id as worker_document_submission_id,
+    id as worker_document_signature_id,
     worker_document_requirement_id,
     profile_id,
     hris_profile_id,
+    creator_id,
 
     --Strings
     employee_signature,
     ip,
+    signature_event_type,
 
 
     -- Timestamps

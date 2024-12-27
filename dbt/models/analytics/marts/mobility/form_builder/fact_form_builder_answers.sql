@@ -10,14 +10,37 @@
   )
 }}
 
-with final as (
+with id_answers as (
+    select
+        t.form_answer_id,
+        f.value::string as array_value
+    from
+        {{ ref('stg_deel_form_builder__form_answers') }} as t,
+        lateral flatten(input => t.selected_option_ids) as f
+    where t.selected_option_ids is not null
+),
+
+answers as (
+    select
+        idsa.form_answer_id,
+        listagg(el.title) as answer_values
+    from
+        id_answers as idsa
+        inner join {{ ref('stg_deel_form_builder__form_elements') }} as el
+            on idsa.array_value = el.form_element_id
+    group by 1
+),
+
+final as (
 -- the answer is contained in one of all the answer fields, there is not a common field for all of them, that is why we need to coalesce all fields
     select
         answe.form_answer_id,
         answe.form_submission_id,
         answe.form_element_id,
         answe.answer_type,
+        answers.form_answer_id is not null as is_dropdown_answer,
         coalesce(
+            answers.answer_values,
             answe.answer::varchar,
             answe.selected_option_ids::varchar,
             answe.selected_option_strings::varchar,
@@ -45,6 +68,8 @@ with final as (
     from {{ ref('stg_deel_form_builder__form_answers') }} as answe
         inner join {{ ref('stg_deel_form_builder__form_elements') }} as elements
             on answe.form_element_id = elements.form_element_id
+        left join answers
+            on answe.form_answer_id = answers.form_answer_id
 )
 
 select *

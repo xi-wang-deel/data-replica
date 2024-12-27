@@ -362,3 +362,5 @@ sources:
       - name: skills
       - name: skill_groups
       - name: skill_options
+      - name: hris_profile_secure_vault_files
+      - name: hris_profile_secure_vault_folders

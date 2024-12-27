@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: stg_deel_public__hris_profile_secure_vault_files
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+      Table that contains all files uploaded by profiles to the secure vault
+
+    columns:
+      - name: hris_profile_secure_vault_file_id
+        description: |
+          {{ doc("stg_deel_public__hris_profile_secure_vault_files__hris_profile_secure_vault_file_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: created_by_id
+        description: |
+          {{ doc("stg_deel_public__hris_profile_secure_vault_files__created_by_id") }}
+
+      - name: deleted_by_id
+        description: |
+          {{ doc("stg_deel_public__hris_profile_secure_vault_files__deleted_by_id") }}
+
+      - name: file_id
+        description: |
+          {{ doc("stg_deel_public__hris_profile_secure_vault_files__file_id") }}
+
+      - name: hris_profile_id
+        description: |
+          {{ doc("stg_deel_public__hris_profile_secure_vault_files__hris_profile_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__hris_profile_secure_vault_files__created_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_public__hris_profile_secure_vault_files__deleted_at") }}
+
+      - name: last_downloaded_at
+        description: |
+          {{ doc("stg_deel_public__hris_profile_secure_vault_files__last_downloaded_at") }}

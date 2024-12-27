@@ -183,6 +183,18 @@ mobility_cases_created_agg as (-- number of created cases on mobility product by
         1, 2
 ),
 
+nda_dpa_organizations as (
+    select
+        organization_id,
+        created_at::date as date,
+        count(distinct case when template_type = 'NDA' then worker_document_requirement_id end) as number_ndas,
+        count(distinct case when template_type = 'DPA' then worker_document_requirement_id end) as number_dpas
+    from {{ ref('int_worker_document_requirements_templates') }}
+    where template_type in ('NDA', 'DPA')
+    group by
+        1, 2
+),
+
 active_org_date_spine as ( -- cross join date_spine with organization ids
     select
         date_base.date as date,
@@ -284,6 +296,26 @@ final as (
             as total_termination_letters,
         total_termination_letters > 0 as is_termination_letters_adopted,
 
+        -- ndas
+        coalesce(nda_dpa.number_ndas, 0) as count_ndas,
+        coalesce(
+            sum(nda_dpa.number_ndas)
+                over (partition by active_org_date_spine.organization_id order by active_org_date_spine.organization_id asc),
+            0
+        )
+            as total_ndas,
+        total_ndas > 0 as is_nda_adopted,
+
+        -- dpas
+        coalesce(nda_dpa.number_dpas, 0) as count_dpas,
+        coalesce(
+            sum(nda_dpa.number_dpas)
+                over (partition by active_org_date_spine.organization_id order by active_org_date_spine.organization_id asc),
+            0
+        )
+            as total_dpas,
+        total_dpas > 0 as is_dpa_adopted,
+
         -- mobility revenue
         coalesce(plat_rev.mobility_revenue_usd, 0) as mobility_revenue_usd,
         coalesce(
@@ -359,6 +391,10 @@ final as (
             on
                 active_org_date_spine.date = bgc_contracts.date
                 and active_org_date_spine.organization_id = bgc_contracts.organization_id
+        left join nda_dpa_organizations as nda_dpa
+            on
+                active_org_date_spine.date = nda_dpa.date
+                and active_org_date_spine.organization_id = nda_dpa.organization_id
 
 )
 

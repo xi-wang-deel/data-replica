@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: dim_public_files
+    config:
+      group: deelhr_engage_onboarding
     description: |
       Owner: Orest Tokovenko, Platform Team
       Slack Channel ID: C05B5SLE8CX

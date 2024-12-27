@@ -35,6 +35,8 @@ with final as (
         platform.count_mobility_cases,
         platform.count_mobility_sponsored_cases,
         platform.count_mobility_non_sponsored_cases,
+        platform.count_ndas,
+        platform.count_dpas,
 
         -- rolling metrics
         -- revenues
@@ -52,6 +54,8 @@ with final as (
         platform.total_mobility_cases,
         platform.total_mobility_sponsored_cases,
         platform.total_mobility_non_sponsored_cases,
+        platform.total_ndas,
+        platform.total_dpas,
 
         platform.is_background_checks_adopted,
         platform.is_background_checks_client,
@@ -60,7 +64,9 @@ with final as (
         platform.is_custom_documents_adopted,
         platform.is_termination_reasons_adopted,
         platform.is_termination_letters_adopted,
-        platform.is_mobility_adopted
+        platform.is_mobility_adopted,
+        platform.is_nda_adopted,
+        platform.is_dpa_adopted
 
     from
         {{ ref('int_organization_onboarding_daily') }} as platform
