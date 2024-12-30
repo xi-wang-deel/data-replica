@@ -100,7 +100,7 @@ MODELS_CONFIG = {
         "salesforce_object": "Account",
         "ingestion_type": "upsert",
         "column_mappings": {
-            "ACCOUNT_ID": "ID",
+            "OLD_ACCOUNT_ID": "ID",
             "''": "Deel_Company_ID__c",
         },
     },
