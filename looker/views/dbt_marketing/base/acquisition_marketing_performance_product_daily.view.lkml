@@ -249,8 +249,17 @@ view: acquisition_marketing_performance_product_daily {
     type: sum
     group_label: "Platform Metrics"
     label: "# Video Views"
-    sql: ${TABLE}."PLATFORM_VIDEO_VIEWS" ;;
+    sql: ${TABLE}."PLATFORM_VIDEO_VIEWS";;
     description: "The total number of video views on ad platform."
+    value_format_name: decimal_0
+  }
+
+  measure: platform_video_views_75 {
+    type: sum
+    group_label: "Platform Metrics"
+    label: "# Video Views (75%)"
+    sql: ${TABLE}."PLATFORM_VIDEO_VIEWS_75";;
+    description: "The total number of video views - reaching 75% of video duration - on ad platform."
     value_format_name: decimal_0
   }
 
@@ -349,9 +358,18 @@ view: acquisition_marketing_performance_product_daily {
   measure: pipeline_mrr_marketing_influenced {
     type: sum
     group_label: "MRR / ARR"
-    label: "$ MRR - Marketing Inluenced "
+    label: "$ MRR - Marketing Influenced"
     sql: ${TABLE}.pipeline_mrr_marketing_influenced ;;
     description: "MRR [$] of new logo SQOs qualified through marketing influence."
+    value_format_name: usd_0
+  }
+
+  measure: pipeline_mrr_marketing_total {
+    type: sum
+    group_label: "MRR / ARR"
+    label: "$ MRR - Marketing Total"
+    sql: ${TABLE}.pipeline_mrr_marketing_influenced + ${TABLE}.pipeline_mrr_marketing_direct ;;
+    description: "MRR [$] of both Marketing Direct and Marketing Influenced SQOs."
     value_format_name: usd_0
   }
 
@@ -372,6 +390,16 @@ view: acquisition_marketing_performance_product_daily {
     description: "Estimated ARR [$] forecast of new logo SQOs qualified through marketing influence, based on the win rate from the last 30 days."
     value_format_name: usd_0
   }
+
+  measure: estimated_arr_forecast_marketing_total {
+    type: sum
+    group_label: "MRR / ARR"
+    label: "$ Est. ARR: Marketing Total"
+    sql: ${TABLE}.estimated_arr_forecast_marketing_influenced + ${TABLE}.estimated_arr_forecast_marketing_direct ;;
+    description: "Total Estimated ARR [$] from Marketing Influenced and Marketing Direct SQOs"
+    value_format_name: usd_0
+  }
+
 
   measure: prospects {
     type: sum

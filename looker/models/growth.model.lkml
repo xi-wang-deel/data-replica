@@ -118,7 +118,7 @@ explore: new_business_attribution {
 
 explore: acquisition_marketing_performance_product_daily {
   label: "Acquisition Marketing Performance"
-  view_label: "Acquisition Marketing Performance - by Date / Sub-Region / Segment / Product"
+  view_label: "Acquisition Marketing Performance"
   join: dim_country {
     view_label: "Campaign Geo"
     type: left_outer

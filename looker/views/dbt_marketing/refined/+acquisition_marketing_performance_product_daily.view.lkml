@@ -71,6 +71,16 @@ view: +acquisition_marketing_performance_product_daily {
     value_format_name: decimal_1
   }
 
+  measure: opportunities_closed_won_marketing_total {
+    type: number
+    group_label: "Conversions"
+    label: "# Opportunities Closed Won - Marketing Total"
+    sql: case when ${has_product} then (${acquisition_marketing_performance_product_daily.opportunities_closed_won_marketing_influenced_non_additive} + ${acquisition_marketing_performance_product_daily.opportunities_closed_won_marketing_direct_non_additive})
+      else (${acquisition_marketing_performance_daily.opportunities_closed_won_marketing_influenced} + ${acquisition_marketing_performance_daily.opportunities_closed_won_marketing_direct})  end ;;
+    description: "The total number opportunities, that have closed as won."
+    value_format_name: decimal_1
+  }
+
   measure: website_sessions {
     type: number
     group_label: "Sessions"
@@ -120,7 +130,7 @@ view: +acquisition_marketing_performance_product_daily {
 
   measure: sqo_to_closed_won_marketing_direct {
     group_label: "Pipeline Ratios"
-    label: "% SQO to Closed Won  - Marketing Direct"
+    label: "% SQO to Closed Won - Marketing Direct"
     type: number
     sql: ${opportunities_closed_won_marketing_direct} / nullif(${opportunities_sales_qualified_marketing_direct}, 0)  ;;
     description: "% of new logo SQOs qualified through direct marketing that where Won."
@@ -129,9 +139,18 @@ view: +acquisition_marketing_performance_product_daily {
 
   measure: sqo_to_closed_won_marketing_influenced {
     group_label: "Pipeline Ratios"
-    label: "% SQO to Closed Won  - Marketing Influenced"
+    label: "% SQO to Closed Won - Marketing Influenced"
     type: number
     sql: ${opportunities_closed_won_marketing_influenced} / nullif(${opportunities_sales_qualified_marketing_influenced}, 0)  ;;
+    description: "% of new logo SQOs qualified through marketing influence that where Won."
+    value_format_name: percent_1
+  }
+
+  measure: sqo_to_closed_won_marketing_total {
+    group_label: "Pipeline Ratios"
+    label: "% SQO to Closed Won - Marketing Total"
+    type: number
+    sql: ${opportunities_closed_won_marketing_total} / nullif(${opportunities_sales_qualified_marketing_total}, 0)  ;;
     description: "% of new logo SQOs qualified through marketing influence that where Won."
     value_format_name: percent_1
   }
@@ -140,7 +159,7 @@ view: +acquisition_marketing_performance_product_daily {
     group_label: "Ratios"
     label: "% ROI"
     type: number
-    sql: ${acquisition_marketing_performance_product_daily.estimated_arr_forecast_marketing_direct} / nullif(${acquisition_marketing_performance_product_daily.cost}, 0)  ;;
+    sql: ${acquisition_marketing_performance_product_daily.estimated_arr_forecast_marketing_total} / nullif(${acquisition_marketing_performance_product_daily.cost}, 0)  ;;
     description: "% expected ARR over Cost."
     value_format_name: percent_1
   }
@@ -149,7 +168,7 @@ view: +acquisition_marketing_performance_product_daily {
     group_label: "Ratios"
     label: "% ROI: Acq"
     type: number
-    sql: ${acquisition_marketing_performance_product_daily.estimated_arr_forecast_marketing_direct} / nullif(${acquisition_marketing_performance_product_daily.cost_acq}, 0)  ;;
+    sql: ${acquisition_marketing_performance_product_daily.estimated_arr_forecast_marketing_total} / nullif(${acquisition_marketing_performance_product_daily.cost_acq}, 0)  ;;
     description: "% expected ARR over $ Acq. Cost."
     value_format_name: percent_1
   }
@@ -160,6 +179,15 @@ view: +acquisition_marketing_performance_product_daily {
     type: number
     sql:  ${acquisition_marketing_performance_product_daily.estimated_arr_forecast_marketing_direct} / nullif(${opportunities_sales_qualified_marketing_direct}, 0)  ;;
     description: "% Est. ARR per SQO: Marketing Direct"
+    value_format_name: usd_0
+  }
+
+  measure: est_arr_per_sqo_marketing_total {
+    group_label: "MRR / ARR"
+    label: "$ Est. ARR per SQO [$]: Marketing Total"
+    type: number
+    sql:  ${acquisition_marketing_performance_product_daily.estimated_arr_forecast_marketing_total} / nullif(${opportunities_sales_qualified_marketing_total}, 0)  ;;
+    description: "% Est. ARR per SQO: Marketing Total"
     value_format_name: usd_0
   }
 
@@ -194,7 +222,7 @@ view: +acquisition_marketing_performance_product_daily {
     group_label: "Ratios"
     label: "% Download to SQO"
     type: number
-    sql: nullif(${opportunities_sales_qualified_marketing_direct}, 0) / nullif(${acquisition_marketing_performance_product_daily.downloads}, 0)  ;;
+    sql: nullif(${opportunities_sales_qualified_marketing_total}, 0) / nullif(${acquisition_marketing_performance_product_daily.downloads}, 0)  ;;
     description: "Avg. percentage of Downloads which turn to SQO"
     value_format_name: percent_2
   }
@@ -203,7 +231,7 @@ view: +acquisition_marketing_performance_product_daily {
     group_label: "Ratios"
     label: "% Demo to SQO"
     type: number
-    sql: nullif(${opportunities_sales_qualified_marketing_direct}, 0) / nullif(${acquisition_marketing_performance_product_daily.prospects_demo_occurred}, 0)  ;;
+    sql: nullif(${opportunities_sales_qualified_marketing_total}, 0) / nullif(${acquisition_marketing_performance_product_daily.prospects_demo_occurred}, 0)  ;;
     description: "Avg. percentage of Demos which turn to SQO"
     value_format_name: percent_2
   }
@@ -215,6 +243,15 @@ view: +acquisition_marketing_performance_product_daily {
     label: "$ Cost per Closed Won - Marketing Direct"
     type: number
     sql: nullif(${acquisition_marketing_performance_product_daily.cost}, 0) / nullif(${opportunities_closed_won_marketing_direct}, 0)  ;;
+    description: "The average amount a Closed Won Opportunity costs."
+    value_format_name: usd_0
+  }
+
+  measure: cost_per_closed_won_total {
+    group_label: "Cost per Metric"
+    label: "$ Cost per Closed Won - Marketing Total"
+    type: number
+    sql: nullif(${acquisition_marketing_performance_product_daily.cost}, 0) / nullif(${opportunities_closed_won_marketing_total}, 0)  ;;
     description: "The average amount a Closed Won Opportunity costs."
     value_format_name: usd_0
   }
@@ -248,9 +285,9 @@ view: +acquisition_marketing_performance_product_daily {
 
   measure: cost_per_sqo {
     group_label: "Cost per Metric"
-    label: "$ Cost per SQO - Marketing Direct"
+    label: "$ Cost per SQO - Marketing Total"
     type: number
-    sql: nullif(${acquisition_marketing_performance_product_daily.cost}, 0) / nullif(${opportunities_sales_qualified_marketing_direct}, 0)  ;;
+    sql: nullif(${acquisition_marketing_performance_product_daily.cost}, 0) / nullif(${opportunities_sales_qualified_marketing_total}, 0)  ;;
     description: "The average amount a SQO costs."
     value_format_name: usd_0
   }
@@ -286,8 +323,16 @@ view: +acquisition_marketing_performance_product_daily {
     group_label: "Cost per Metric"
     label: "$ Cost per Download"
     type: number
-    sql: nullif(${acquisition_marketing_performance_product_daily.cost}, 0) / nullif((${acquisition_marketing_performance_product_daily.downloads}/1000), 0)  ;;
+    sql: nullif(${acquisition_marketing_performance_product_daily.cost}, 0) / nullif(${acquisition_marketing_performance_product_daily.downloads}, 0)  ;;
     description: "The average amount charged per individual click on campaign."
+    value_format_name: usd
+  }
+
+  measure: cost_per_video_view_75 {
+    label: "Cost per 75% Video View"
+    type:  number
+    group_label: "Cost per Metric"
+    sql: nullif(${acquisition_marketing_performance_product_daily.cost}, 0) / nullif(${acquisition_marketing_performance_product_daily.platform_video_views_75}, 0)  ;;
     value_format_name: usd
   }
 
@@ -313,6 +358,21 @@ view: +acquisition_marketing_performance_product_daily {
     sql: ${resource_download_sessions} / nullif(${website_sessions}, 0) ;;
     value_format_name: percent_1
     description: "% of website sessions where the user downloaded a resource"
+  }
+
+  measure: video_view_rate {
+    type:  number
+    group_label: "Ratios"
+    value_format_name: percent_2
+    sql: ${acquisition_marketing_performance_product_daily.platform_video_views} / nulllif(${acquisition_marketing_performance_product_daily.impressions},0) ;;
+  }
+
+  measure: 75_video_view_rate {
+    label: "75% Video View Rate"
+    type: number
+    group_label: "Ratios"
+    sql: ${acquisition_marketing_performance_product_daily.platform_video_views_75} / nullif(${acquisition_marketing_performance_product_daily.impressions},0) ;;
+    value_format_name: percent_2
   }
 
 }
