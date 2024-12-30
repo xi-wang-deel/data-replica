@@ -23,9 +23,7 @@ default_args = {
     "on_failure_callback": slack.send_dag_failure_alert,
     "retries": 0,
     "params": {
-        "salesforce_objects": [
-            obj for obj in MODELS_CONFIG.keys() if obj != "accounts_organizations_adhoc"
-        ],
+        "salesforce_objects": [obj for obj in MODELS_CONFIG.keys()],
         "full_refresh": False,
     },
     "retry_delay": timedelta(minutes=1),
@@ -78,7 +76,17 @@ def main():
 
     start_task_obj = start_task()
     end_task_obj = end_task()
+    accounts_organizations_nulls_task = SnowflakeToSalesforceOperator(
+        task_id="load_salesforce_accounts_organizations_nulls",
+        model_config=MODELS_CONFIG["accounts_organizations_nulls"],
+        model_name="accounts_organizations_nulls",
+        operation="upsert",
+        salesforce_object="Account",
+        pre_execute=partial(skip_task, "accounts_organizations_nulls"),
+    )
     for model, config in MODELS_CONFIG.items():
+        if model == "accounts_organizations_nulls":
+            continue
         load_salesforce = SnowflakeToSalesforceOperator(
             task_id=f"load_salesforce_{model}",
             model_config=config,
@@ -88,7 +96,13 @@ def main():
             pre_execute=partial(skip_task, model),
         )
 
-        (start_task_obj >> create_schema >> load_salesforce >> end_task_obj)
+        (
+            start_task_obj
+            >> create_schema
+            >> accounts_organizations_nulls_task
+            >> load_salesforce
+            >> end_task_obj
+        )
 
 
 main()

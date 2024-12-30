@@ -141,13 +141,18 @@ class SnowflakeToSalesforceOperator(BaseOperator):
         """Fetch data from Snowflake"""
         table_name = self.model_config["table_name"]
         query = self.model_config["query"] if "query" in self.model_config else None
+        where_clause = (
+            "and " + self.model_config["where_clause"]
+            if "where_clause" in self.model_config
+            else ""
+        )
 
         columns = [
             x + " as " + y for x, y in self.model_config["column_mappings"].items()
         ]
 
         snowflake_query = f"""select {','.join(columns)} from {table_name}
-            where updated_at > '{last_updated_at}' order by updated_at asc;"""
+            where updated_at > '{last_updated_at}' {where_clause} order by updated_at asc;"""
         if query:
             snowflake_query = query
         last_update_query = f"select max(updated_at::timestamp_ntz) from {table_name}"
