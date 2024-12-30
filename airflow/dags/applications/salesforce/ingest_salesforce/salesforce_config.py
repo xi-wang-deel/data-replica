@@ -83,19 +83,19 @@ MODELS_CONFIG = {
             "saas_revenue": "SaasRevenue__c",
         },
     },
-    # "accounts_organizations": {
-    #     "table_name": "OUTBOUND_INTEGRATIONS.DBT_OUTBOUND_SALESFORCE.OUTBOUND_SALESFORCE_ACCOUNT_ORGANIZATIONS",
-    #     "pk": "ID",
-    #     "salesforce_object": "Account",
-    #     "ingestion_type": "upsert",
-    #     "column_mappings": {
-    #         "ACCOUNT_ID": "ID",
-    #         "ORGANIZATION_ID": "Deel_Company_ID__c",
-    #     },
-    # },
+    "accounts_organizations": {
+        "table_name": "OUTBOUND_INTEGRATIONS.DBT_OUTBOUND_SALESFORCE.OUTBOUND_SALESFORCE_ACCOUNT_ORGANIZATIONS",
+        "pk": "ID",
+        "salesforce_object": "Account",
+        "ingestion_type": "upsert",
+        "column_mappings": {
+            "ACCOUNT_ID": "ID",
+            "ORGANIZATION_ID": "Deel_Company_ID__c",
+        },
+    },
     # "accounts_organizations_adhoc": {
     #     "table_name": "OUTBOUND_INTEGRATIONS.DBT_OUTBOUND_SALESFORCE.OUTBOUND_SALESFORCE_ACCOUNT_ORGANIZATIONS",
-    #     "query": """select OLD_ACCOUNT_ID as ID, NULL as Deel_Company_ID__c from
+    #     "query": """select OLD_ACCOUNT_ID as ID, '' as Deel_Company_ID__c from
     # OUTBOUND_INTEGRATIONS.DBT_OUTBOUND_SALESFORCE.OUTBOUND_SALESFORCE_ACCOUNT_ORGANIZATIONS
     #  where OLD_ACCOUNT_ID is not null""",
     #     "pk": "ID",
