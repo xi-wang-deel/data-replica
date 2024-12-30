@@ -449,9 +449,17 @@ explore: rpt_fx_forecast_daily {
     sql_on: ${rpt_fx_forecast_daily.currency} = ${fx_forecast_consolidated.currency}
       and ${rpt_fx_forecast_daily.forecast_date} = ${fx_forecast_consolidated.forecast_date} ;;
   }
+  join: rpt_fx_forecast_consolidated_history {
+    from: rpt_fx_forecast_consolidated_history
+    view_label: "02. FX Forecast Breakdown History"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${rpt_fx_forecast_daily.currency} = ${rpt_fx_forecast_consolidated_history.currency}
+      and ${rpt_fx_forecast_daily.forecast_date} = ${rpt_fx_forecast_consolidated_history.forecast_date} ;;
+  }
   join: all_transactions {
     from: fact_treasury_transactions
-    view_label: "02. Treasury Transactions"
+    view_label: "03. Treasury Transactions"
     relationship: one_to_many
     type: left_outer
     sql_on: ${rpt_fx_forecast_daily.currency} = ${all_transactions.currency}
@@ -459,21 +467,21 @@ explore: rpt_fx_forecast_daily {
   }
   join: dim_treasury_account {
     from:  dim_treasury_account
-    view_label: "03. Treasury Account"
+    view_label: "04. Treasury Account"
     relationship: many_to_one
     type: left_outer
     sql_on:  ${all_transactions.financial_account_id} = ${dim_treasury_account.financial_account_id} ;;
   }
   join: reconciliations {
     from: fact_treasury_reconciliations
-    view_label: "04. Treasury Reconciliations"
+    view_label: "05. Treasury Reconciliations"
     type: left_outer
     relationship: many_to_one
     sql_on:  ${all_transactions.reconciliation_id} = ${reconciliations.reconciliation_id} ;;
   }
   join: src_fact_fx_orders {
     from: fact_fx_orders
-    view_label: "05. Source Currency FX orders"
+    view_label: "06. Source Currency FX orders"
     type:  left_outer
     relationship: one_to_many
     sql_on: ${src_fact_fx_orders.source_currency_code} = ${rpt_fx_forecast_daily.currency}
@@ -481,7 +489,7 @@ explore: rpt_fx_forecast_daily {
   }
   join: dest_fact_fx_orders {
     from: fact_fx_orders
-    view_label: "06. Destination Currency FX orders"
+    view_label: "07. Destination Currency FX orders"
     type:  left_outer
     relationship: one_to_many
     sql_on: ${dest_fact_fx_orders.destination_currency_code} = ${rpt_fx_forecast_daily.currency}
@@ -489,7 +497,7 @@ explore: rpt_fx_forecast_daily {
   }
   join: treasury_cash_classified {
     from: treasury_cash_classified
-    view_label: "07. TMS Cash Classified (New)"
+    view_label: "08. TMS Cash Classified (New)"
     type:  left_outer
     relationship: one_to_many
     sql_on: ${treasury_cash_classified.financial_transaction_id} = ${all_transactions.financial_transaction_id};;
