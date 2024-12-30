@@ -30,6 +30,7 @@ view: deel_hr_custom_field_usage {
 
   dimension: custom_field_id {
     type: number
+    primary_key: yes
     sql: ${TABLE}."CUSTOM_FIELD_ID" ;;
   }
 
@@ -78,7 +79,7 @@ view: deel_hr_custom_field_usage {
     sql: ${TABLE}."TEAM_ID" ;;
   }
 
-  dimension: type {
+  dimension: view_location {
     type: string
     sql: ${TABLE}."TYPE" ;;
   }
@@ -102,8 +103,32 @@ view: deel_hr_custom_field_usage {
     sql: ${TABLE}."WORKER_TYPE" ;;
   }
 
+  dimension: default_value {
+    type: string
+    sql: ${TABLE}."DEFAULT_VALUE" ;;
+  }
+  dimension: provided_by_client_or_worker {
+    type: string
+    sql: ${TABLE}."PROVIDED_BY_CLIENT_OR_WORKER" ;;
+  }
+  dimension: is_required {
+    type: yesno
+    sql: ${TABLE}."IS_REQUIRED" ;;
+  }
+
+  dimension: is_enabled {
+    type: yesno
+    sql: ${TABLE}."IS_ENABLED" ;;
+  }
+
+  dimension: is_sensitive {
+    type: yesno
+    sql: ${TABLE}."IS_SENSITIVE" ;;
+  }
+
   measure: count {
     type: count
     drill_fields: [field_name]
   }
+
 }
