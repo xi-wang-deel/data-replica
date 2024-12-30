@@ -32,6 +32,8 @@ final as (
         df.action_required,
         df.document_type,
         df.template_type,
+        df.deel_template_type,
+        df.who_should_sign_document,
         df.expected_quantity_of_files,
         df.number_worker_signatures,
         uf.total_uploaded_files,

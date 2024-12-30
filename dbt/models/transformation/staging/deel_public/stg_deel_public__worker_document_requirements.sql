@@ -36,6 +36,8 @@ with final as (
         submission_type,
         ip,
         client_signature,
+        who_should_sign_document,
+        deel_template_type,
 
         -- Numerics
         expected_quantity_of_files,

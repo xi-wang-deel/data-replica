@@ -14,13 +14,17 @@ with final as (
     select
         action_id,
         process_id,
+        submitted_by,
 
         --strings
         user_type,
         action_type,
+        name,
+        type,
 
         --boolean
         is_optional,
+        has_ai_decision,
 
         --timestamps
         created_at,

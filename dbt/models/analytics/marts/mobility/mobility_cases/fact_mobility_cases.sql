@@ -25,13 +25,11 @@ mobility_actions_base as ( --flattening data and getting required granularity
         actions.process_id,
         actions.user_type,
         actions.action_type,
-        flattened_meta.value::string as form_name
+        actions.name as form_name
     from
-        {{ ref('stg_deel_mobility__actions') }} as actions,
-        lateral flatten(input => actions.meta_data) as flattened_meta
+        {{ ref('stg_deel_mobility__actions') }} as actions
     where
-        flattened_meta.key = 'name'
-        and actions.user_type in ('CLIENT', 'APPLICANT')
+        actions.user_type in ('CLIENT', 'APPLICANT')
 ),
 
 mobility_actions_final as ( --aggregating strings per case_id

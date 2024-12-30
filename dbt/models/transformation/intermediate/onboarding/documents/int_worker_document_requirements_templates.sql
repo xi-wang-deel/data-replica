@@ -36,6 +36,8 @@ final as (
         templ.type as template_type,
         require.submission_type,
         require.ip,
+        require.deel_template_type,
+        require.who_should_sign_document,
 
 
         -- Numerics

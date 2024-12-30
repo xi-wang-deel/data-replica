@@ -187,10 +187,10 @@ nda_dpa_organizations as (
     select
         organization_id,
         created_at::date as date,
-        count(distinct case when template_type = 'NDA' then worker_document_requirement_id end) as number_ndas,
-        count(distinct case when template_type = 'DPA' then worker_document_requirement_id end) as number_dpas
+        count(distinct case when deel_template_type = 'NDA' then worker_document_requirement_id end) as number_ndas,
+        count(distinct case when deel_template_type = 'DPA' then worker_document_requirement_id end) as number_dpas
     from {{ ref('int_worker_document_requirements_templates') }}
-    where template_type in ('NDA', 'DPA')
+    where deel_template_type in ('NDA', 'DPA')
     group by
         1, 2
 ),
@@ -218,7 +218,7 @@ final as (
         coalesce(plat_rev.onboarding_revenue_usd, 0) as onboarding_services_revenue_usd,
         coalesce(
             sum(plat_rev.onboarding_revenue_usd)
-                over (partition by active_org_date_spine.organization_id order by active_org_date_spine.organization_id asc),
+                over (partition by active_org_date_spine.organization_id order by active_org_date_spine.date asc),
             0
         )
             as total_onboarding_services_revenue_usd,
@@ -227,7 +227,7 @@ final as (
         coalesce(bgc_ad.num_background_checks, 0) as count_background_checks,
         coalesce(
             sum(bgc_ad.num_background_checks)
-                over (partition by active_org_date_spine.organization_id order by active_org_date_spine.organization_id asc),
+                over (partition by active_org_date_spine.organization_id order by active_org_date_spine.date asc),
             0
         )
             as total_background_checks,
@@ -239,7 +239,7 @@ final as (
         coalesce(plat_rev.bgc_revenue_usd, 0) as background_checks_revenue_usd,
         coalesce(
             sum(plat_rev.bgc_revenue_usd)
-                over (partition by active_org_date_spine.organization_id order by active_org_date_spine.organization_id asc),
+                over (partition by active_org_date_spine.organization_id order by active_org_date_spine.date asc),
             0
         )
             as total_background_checks_revenue_usd,
@@ -252,7 +252,7 @@ final as (
         coalesce(reg_ad.num_registration_submissions, 0) as count_registration_submissions,
         coalesce(
             sum(reg_ad.num_registration_submissions)
-                over (partition by active_org_date_spine.organization_id order by active_org_date_spine.organization_id asc),
+                over (partition by active_org_date_spine.organization_id order by active_org_date_spine.date asc),
             0
         )
             as total_registration_submissions,
@@ -261,7 +261,7 @@ final as (
         -- secure vault files
         coalesce(svf_ad.num_sv_files, 0) as count_sv_files,
         coalesce(
-            sum(svf_ad.num_sv_files) over (partition by active_org_date_spine.organization_id order by active_org_date_spine.organization_id asc), 0
+            sum(svf_ad.num_sv_files) over (partition by active_org_date_spine.organization_id order by active_org_date_spine.date asc), 0
         )
             as total_sv_files,
         total_sv_files > 0 as is_sv_files_adopted,
@@ -270,7 +270,7 @@ final as (
         coalesce(cud_ad.num_custom_documents, 0) as count_custom_documents,
         coalesce(
             sum(cud_ad.num_custom_documents)
-                over (partition by active_org_date_spine.organization_id order by active_org_date_spine.organization_id asc),
+                over (partition by active_org_date_spine.organization_id order by active_org_date_spine.date asc),
             0
         )
             as total_custom_documents,
@@ -280,7 +280,7 @@ final as (
         coalesce(ter_ad.num_termination_reasons, 0) as count_termination_reasons,
         coalesce(
             sum(ter_ad.num_termination_reasons)
-                over (partition by active_org_date_spine.organization_id order by active_org_date_spine.organization_id asc),
+                over (partition by active_org_date_spine.organization_id order by active_org_date_spine.date asc),
             0
         )
             as total_termination_reasons,
@@ -290,7 +290,7 @@ final as (
         coalesce(terl_ad.num_termination_letters, 0) as count_termination_letters,
         coalesce(
             sum(terl_ad.num_termination_letters)
-                over (partition by active_org_date_spine.organization_id order by active_org_date_spine.organization_id asc),
+                over (partition by active_org_date_spine.organization_id order by active_org_date_spine.date asc),
             0
         )
             as total_termination_letters,
@@ -300,7 +300,7 @@ final as (
         coalesce(nda_dpa.number_ndas, 0) as count_ndas,
         coalesce(
             sum(nda_dpa.number_ndas)
-                over (partition by active_org_date_spine.organization_id order by active_org_date_spine.organization_id asc),
+                over (partition by active_org_date_spine.organization_id order by active_org_date_spine.date asc),
             0
         )
             as total_ndas,
@@ -310,7 +310,7 @@ final as (
         coalesce(nda_dpa.number_dpas, 0) as count_dpas,
         coalesce(
             sum(nda_dpa.number_dpas)
-                over (partition by active_org_date_spine.organization_id order by active_org_date_spine.organization_id asc),
+                over (partition by active_org_date_spine.organization_id order by active_org_date_spine.date asc),
             0
         )
             as total_dpas,
@@ -320,7 +320,7 @@ final as (
         coalesce(plat_rev.mobility_revenue_usd, 0) as mobility_revenue_usd,
         coalesce(
             sum(plat_rev.mobility_revenue_usd)
-                over (partition by active_org_date_spine.organization_id order by active_org_date_spine.organization_id asc),
+                over (partition by active_org_date_spine.organization_id order by active_org_date_spine.date asc),
             0
         )
             as total_mobility_revenue_usd,
@@ -328,20 +328,20 @@ final as (
         -- mobility cases
         coalesce(mob_case.number_cases, 0) as count_mobility_cases,
         coalesce(
-            sum(mob_case.number_cases) over (partition by active_org_date_spine.organization_id order by active_org_date_spine.organization_id asc), 0
+            sum(mob_case.number_cases) over (partition by active_org_date_spine.organization_id order by active_org_date_spine.date asc), 0
         )
             as total_mobility_cases,
         coalesce(mob_case.sponsored_cases, 0) as count_mobility_sponsored_cases,
         coalesce(
             sum(mob_case.sponsored_cases)
-                over (partition by active_org_date_spine.organization_id order by active_org_date_spine.organization_id asc),
+                over (partition by active_org_date_spine.organization_id order by active_org_date_spine.date asc),
             0
         )
             as total_mobility_sponsored_cases,
         coalesce(mob_case.non_sponsored_cases, 0) as count_mobility_non_sponsored_cases,
         coalesce(
             sum(mob_case.non_sponsored_cases)
-                over (partition by active_org_date_spine.organization_id order by active_org_date_spine.organization_id asc),
+                over (partition by active_org_date_spine.organization_id order by active_org_date_spine.date asc),
             0
         )
             as total_mobility_non_sponsored_cases,

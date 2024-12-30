@@ -15,6 +15,10 @@ with final as (
         --strings
         user_type,
         action_type,
+        meta_data['name']::string as name,
+        meta_data['hasAiDecision']::boolean as has_ai_decision,
+        meta_data['submittedBy']::string as submitted_by,
+        meta_data['type']::string as type,
 
         --boolean
         is_optional,
