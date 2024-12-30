@@ -42,6 +42,35 @@ median_pricing as (
     group by all
 ),
 
+stage_analysis_by_region as (
+    select
+        opportunity_type,
+        coalesce(opportunity_owner_region, 'GLOBAL') as opportunity_owner_region,
+        product_code_list,
+        stage_name_ordered,
+        stage_name,
+        count(reached_stage_date) as num_total_opportunities,
+        avg(days_to_next_stage) as avg_days_to_next_stage,
+        avg(days_to_onboarding) as avg_days_to_onboarding,
+        count(
+            case
+                when
+                    opportunity_close_date > reached_stage_date
+                    and opportunity_close_date <= dateadd('month', 6, reached_stage_date)
+                    then days_to_closed_won
+            end
+        ) as num_closed_opportunities_6_month,
+        num_closed_opportunities_6_month / nullif(num_total_opportunities, 0) as winrate_6_month
+    from
+        {{ ref('rpt_product_pipeline_stage_analysis') }}
+    where
+        opportunity_owner_region in ('AMS', 'APAC', 'EMEA', 'BRAZIL')
+    group by grouping sets (
+        (opportunity_type, opportunity_owner_region, product_code_list, stage_name_ordered, stage_name), -- by region
+        (opportunity_type, product_code_list, stage_name_ordered, stage_name) -- global
+    )
+),
+
 salesforce_opportunity_line_items as (
     -- Salesforce line items for estimating future onboardings
     select
@@ -49,15 +78,15 @@ salesforce_opportunity_line_items as (
         sa.organization_id,
         soli.line_item_country_name as country_name,
         dc.alpha_2 as country_code,
-        -- TODO: remove this once new logic is in
         do.company_segment as segment,
         soli.opportunity_id,
         so.opportunity_name,
-        soli.product_name,
-        so.product_code_list,
-        dc.deel_region as line_item_region,
         so.opportunity_type,
         so.stage_name,
+        soli.line_item_id,
+        so.product_code_list,
+        soli.product_name,
+        dc.deel_region as line_item_region,
         sa.account_owner_id_current as opportunity_owner_id,
         su1.name as opportunity_owner_name,
         so.num_days_since_last_stage_change,
@@ -95,6 +124,47 @@ salesforce_opportunity_line_items as (
     group by all
 ),
 
+-- TODO: Add logic for local region product code list aggregation
+soli_with_sa as (
+    select
+        soli.*,
+        sum(sabr.avg_days_to_next_stage * sabr.num_total_opportunities) / sum(sabr.num_total_opportunities) as avg_days_to_next_stage,
+        sum(sabr.avg_days_to_onboarding * sabr.num_total_opportunities) / sum(sabr.num_total_opportunities) as avg_days_to_onboarding,
+        case
+            when soli.stage_name in ('Onboarding', 'Closed Won') then 1
+            else sum(sabr.winrate_6_month * sabr.num_total_opportunities) / sum(sabr.num_total_opportunities)
+        end as avg_winrate_6_month
+    from salesforce_opportunity_line_items as soli
+        left join stage_analysis_by_region as sabr
+            on (
+                soli.opportunity_type = sabr.opportunity_type
+                and soli.stage_name = sabr.stage_name
+                and (
+                    (
+                        soli.line_item_region = sabr.opportunity_owner_region
+                        and soli.product_code_list = sabr.product_code_list
+                        and sabr.num_total_opportunities >= 30
+                    )
+                    or (
+                        sabr.opportunity_owner_region = 'GLOBAL'
+                        and (
+                            (
+                                -- enough product code data
+                                soli.product_code_list = sabr.product_code_list
+                                and sabr.num_total_opportunities >= 30
+                            )
+                            or (
+                                -- not enough product code data
+                                sabr.product_code_list like concat('%', soli.product_code_list, '%')
+                                or soli.product_code_list like concat('%', sabr.product_code_list, '%')
+                            )
+                        )
+                    )
+                )
+            )
+    group by all
+),
+
 final as (
     -- Estimating onboarding start dates from Salesforce line items
     select
@@ -108,13 +178,14 @@ final as (
         -- Salesforce line items
         soli.opportunity_id,
         soli.opportunity_name,
-        soli.opportunity_owner_id,
-        soli.opportunity_owner_name,
-        soli.product_name,
-        soli.product_code_list,
-        soli.line_item_region,
         soli.opportunity_type,
         soli.stage_name,
+        soli.line_item_id,
+        soli.product_code_list,
+        soli.product_name,
+        soli.opportunity_owner_id,
+        soli.opportunity_owner_name,
+        soli.line_item_region,
         soli.num_days_since_last_stage_change,
         soli.line_item_created_at,
         soli.opportunity_close_date,
@@ -123,8 +194,6 @@ final as (
         soli.order_form_year,
         soli.coalesced_line_item_quantity,
         soli.median_net_price,
-
-        -- Onboarding timing estimation
         case
             when soli.stage_name in (
                 'Pre-Qualification',
@@ -134,6 +203,8 @@ final as (
             when soli.stage_name in ('Proposal \\ Negotiation', 'Mutual Agreement') then 'Late Sales Pipeline'
             when soli.stage_name in ('Onboarding', 'Closed Won') then 'Signed'
         end as pipeline_class,
+
+        -- Onboarding estimation business logic
         case
             when soli.segment = 'ENT'
                 then (
@@ -191,18 +262,9 @@ final as (
         end as is_stale_opportunity,
         coalesce(soli.order_form_start_date, soli.opportunity_close_date) as naive_start_date,
         case
-            when soli.opportunity_type = 'New Business'
-                then dateadd(
-                    'day',
-                    60 + num_days_estimated_to_onboarding - soli.num_days_since_last_stage_change,
-                    current_date()
-                )
-            else dateadd(
-                'day',
-                30 + num_days_estimated_to_onboarding - soli.num_days_since_last_stage_change,
-                current_date()
-            )
-        end as estimated_start_date,
+            when soli.opportunity_type = 'New Business' then dateadd('day', 60, current_date())
+            else dateadd('day', 30, current_date())
+        end + num_days_estimated_to_onboarding - soli.num_days_since_last_stage_change as estimated_start_date,
         case
             when
                 estimated_start_date is not null
@@ -226,34 +288,76 @@ final as (
                 and datediff('month', current_date(), later_naive_or_estimated_start_date) <= 2 then dateadd('day', 60, current_date())
             else later_naive_or_estimated_start_date
         end as adjusted_estimated_start_date,
-
-        -- Onboarding count and mrr estimation
         case
-            when soli.stage_name = 'Sales Qualified' then soli.coalesced_line_item_quantity * 0.0371
-            when soli.stage_name = 'Evaluation' then soli.coalesced_line_item_quantity * 0.0811
-            when soli.stage_name = 'Proposal \\ Negotiation' then soli.coalesced_line_item_quantity * 0.2116
-            when soli.stage_name = 'Mutual Agreement' then soli.coalesced_line_item_quantity * 0.61
-            when soli.stage_name in ('Onboarding', 'Closed Won') then soli.coalesced_line_item_quantity * 1
-        end as adjusted_quantity,
-        case
-            when soli.opportunity_type = 'New Business'
+            when soli.stage_name in ('Onboarding', 'Closed Won') then 1
+            when soli.product_code_list like '%gp%'
                 then
-                    case
-                        when soli.stage_name = 'Sales Qualified' then 0.0371
-                        when soli.stage_name = 'Evaluation' then 0.0811
-                        when soli.stage_name = 'Proposal \\ Negotiation' then 0.2116
-                        when soli.stage_name = 'Mutual Agreement' then 0.61
-                        when soli.stage_name in ('Onboarding', 'Closed Won') then 1
+                    case soli.stage_name
+                        when 'Sales Qualified' then 0.0371
+                        when 'Evaluation' then 0.0811
+                        when 'Proposal \\ Negotiation' then 0.2116
+                        when 'Mutual Agreement' then 0.61
                     end
+            when soli.product_code_list like '%eor%'
+                then
+                    case soli.stage_name
+                        when 'Sales Qualified' then 0.1642
+                        when 'Evaluation' then 0.2070
+                        when 'Proposal \\ Negotiation' then 0.3727
+                        when 'Mutual Agreement' then 0.7667
+                    end
+        end as winrate,
+        soli.coalesced_line_item_quantity * winrate as adjusted_quantity,
+        case
+            when soli.opportunity_type = 'New Business' then winrate
             else 0
         end as adjusted_entity_quantity,
-        adjusted_quantity * soli.median_net_price as mrr
+        adjusted_quantity * soli.median_net_price as mrr,
+
+        -- Onboarding estimation dynamic logic
+        soli.avg_days_to_next_stage as dynamic_avg_days_to_next_stage,
+        soli.avg_days_to_onboarding as dynamic_avg_days_to_onboarding,
+        soli.avg_winrate_6_month as dynamic_avg_winrate_6_month,
+        case
+            when soli.stage_name in ('Closed Won', 'Onboarding') then false
+            when soli.num_days_since_last_stage_change > dynamic_avg_days_to_next_stage * 2 then true
+            else false
+        end as dynamic_is_stale_opportunity,
+        case
+            when soli.opportunity_type = 'New Business' then dateadd('day', 60, current_date())
+            else dateadd('day', 30, current_date())
+        end + dynamic_avg_days_to_onboarding - soli.num_days_since_last_stage_change as dynamic_estimated_start_date,
+        case
+            when
+                dynamic_estimated_start_date is not null
+                and naive_start_date < dynamic_estimated_start_date then dynamic_estimated_start_date
+            else naive_start_date
+        end as dynamic_later_naive_or_estimated_start_date,
+        coalesce(
+            datediff('day', current_date(), dynamic_later_naive_or_estimated_start_date) > 0
+            and datediff('day', current_date(), dynamic_later_naive_or_estimated_start_date) <= 60
+            and soli.stage_name not in ('Closed Won', 'Onboarding'), false
+        ) as dynamic_is_unrealistic_later_start_date,
+        case
+            when
+                pipeline_class = 'Early Sales Pipeline'
+                and datediff('month', current_date(), dynamic_later_naive_or_estimated_start_date) <= 4 then dateadd('day', 120, current_date())
+            when
+                pipeline_class = 'Late Sales Pipeline'
+                and datediff('month', current_date(), dynamic_later_naive_or_estimated_start_date) <= 3 then dateadd('day', 90, current_date())
+            when
+                pipeline_class = 'Signed'
+                and datediff('month', current_date(), dynamic_later_naive_or_estimated_start_date) <= 2 then dateadd('day', 60, current_date())
+            else dynamic_later_naive_or_estimated_start_date
+        end as dynamic_adjusted_estimated_start_date,
+        soli.coalesced_line_item_quantity * dynamic_avg_winrate_6_month as dynamic_adjusted_quantity,
+        case
+            when soli.opportunity_type = 'New Business' then dynamic_avg_winrate_6_month
+            else 0
+        end as dynamic_adjusted_entity_quantity,
+        dynamic_adjusted_quantity * soli.median_net_price as dynamic_mrr
     from
-        salesforce_opportunity_line_items as soli
-        -- left join {{ ref('rpt_product_pipeline_stage_analysis') }} as psa
-        --     on
-        --         '%' + soli.product_code_list + '%' like psa.product_code
-        --         and soli.opportunity_type = psa.opportunity_type
+        soli_with_sa as soli
 )
 
 select *

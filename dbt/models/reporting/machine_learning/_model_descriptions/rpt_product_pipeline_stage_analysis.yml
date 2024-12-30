@@ -7,37 +7,58 @@ models:
     description: |
       Owner: Daniel Ko
 
-      Table that takes 2 months of Salesforce opportunities for average analysis.
+      Table that takes 3 months of Salesforce opportunities to analyse stage flow.
+      Analysis is at opportunity_type/opportunity_owner_region/product_code/stage_name grain.
     columns:
-      - name: pre_qualification_closed_won_ratio
-      - name: sales_qualified_closed_won_ratio
+      - name: primary_key
         description: |
-          {{ doc("rpt_product_pipeline_stage_analysis__sales_qualified_closed_won_ratio") }}
-      - name: evaluation_closed_won_ratio
-      - name: proposal_negotiation_closed_won_ratio
-      - name: mutual_agreement_closed_won_ratio
-      - name: onboarding_closed_won_ratio
-      - name: days_pre_qualification_to_sales_qualified
-      - name: days_sales_qualified_to_evaluation
-      - name: days_evaluation_to_proposal_negotiation
-      - name: days_proposal_negotiation_to_mutual_agreement
-      - name: days_mutual_agreement_to_onboarding
-      - name: days_onboarding_to_closed_won
-      - name: days_pre_qualification_to_onboarding
-      - name: days_sales_qualified_to_onboarding
-      - name: days_evaluation_to_onboarding
-      - name: days_proposal_negotiation_to_onboarding
-      - name: days_pre_qualification_to_closed_won
-      - name: days_sales_qualified_to_closed_won
-      - name: days_evaluation_to_closed_won
-      - name: days_proposal_negotiation_to_closed_won
-      - name: days_mutual_agreement_to_closed_won
-      - name: product_code
+          {{ doc("rpt_product_pipeline_stage_analysis_primary_key") }}
+        data_tests:
+          - unique
+          - not_null
+      - name: opportunity_id
         description: |
-          {{ doc("stg_salesforce_deel_opportunity_line_items__product_code") }}
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_id") }}
+      - name: account_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_id") }}
+      - name: opportunity_name
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_name") }}
+      - name: opportunity_owner_region
+        description: |
+          {{ doc("stg_salesforce_deel_users__region") }}
+      - name: opportunity_owner_sub_region
+        description: |
+          {{ doc("stg_salesforce_deel_users__sub_region") }}
+      - name: opportunity_owner_segment
+        description: |
+          {{ doc("stg_salesforce_deel_users__segment") }}
+      - name: num_products
+        description: |
+          {{ doc("int_salesforce_opportunities__num_products") }}     
+      - name: product_code_list
       - name: opportunity_type
         description: |
           {{ doc("stg_salesforce_deel_opportunities__opportunity_type") }}
-      - name: total_opportunities
+      - name: opportunity_close_date
         description: |
-          {{ doc("rpt_product_pipeline_stage_analysis__total_opportunities") }}
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_close_date") }}
+      - name: stage_name_ordered
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__stage_name_ordered") }}
+      - name: stage_name
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__stage_name") }}
+      - name: reached_stage_date
+        description: |
+          {{ doc("rpt_product_pipeline_stage_analysis__reached_stage_date") }}
+      - name: days_to_next_stage
+        description: |
+          {{ doc("rpt_product_pipeline_stage_analysis__days_to_next_stage") }}
+      - name: days_to_onboarding
+        description: |
+          {{ doc("rpt_product_pipeline_stage_analysis__days_to_onboarding") }}
+      - name: days_to_closed_won
+        description: |
+          {{ doc("rpt_product_pipeline_stage_analysis__days_to_closed_won") }}

@@ -1,9 +1,21 @@
 # rpt_product_pipeline_stage_analysis
 
-{% docs rpt_product_pipeline_stage_analysis__sales_qualified_closed_won_ratio %}
-Winrate for Salesforce opportunities 6 months after sales_qualified_date
+{% docs rpt_product_pipeline_stage_analysis_primary_key %}
+Surrogate key of Salesforce opportunity ID and Salesforce stage name
 {% enddocs %}
 
-{% docs rpt_product_pipeline_stage_analysis__total_opportunities %}
-Total number of opportunities in 2 months at product_code/opportunity_type grain
+{% docs rpt_product_pipeline_stage_analysis__reached_stage_date %}
+Date of the first time a Salesforce opportunity was in a stage. Derived from daily snapshots
+{% enddocs %}
+
+{% docs rpt_product_pipeline_stage_analysis__days_to_next_stage %}
+Days it took for opportunity to reach the next stage. NULL if reached_stage_date is NULL or no daily snapshots of opportunity in the next stage exists
+{% enddocs %}
+
+{% docs rpt_product_pipeline_stage_analysis__days_to_onboarding %}
+Days it took for opportunity to reach onboarding. NULL if reached_stage_date is NULL or no daily snapshots of opportunity in onboarding exists
+{% enddocs %}
+
+{% docs rpt_product_pipeline_stage_analysis__days_to_closed_won %}
+Days it took for opportunity to reach closed won. NULL if reached_stage_date is NULL or no daily snapshots of opportunity in closed won exists
 {% enddocs %}

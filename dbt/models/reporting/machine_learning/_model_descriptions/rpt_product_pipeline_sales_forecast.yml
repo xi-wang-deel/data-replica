@@ -7,7 +7,7 @@ models:
     description: |
       Owner: Daniel Ko
 
-      Table uses data from Salesforce to forecast number of onboarding contracts.
+      Table uses data from Salesforce to forecast number of onboarding contracts. Dynamic columns are calculated using weekly updated statistics.
     columns:
       - name: account_id
         description: |
@@ -30,25 +30,28 @@ models:
       - name: opportunity_name
         description: |
           {{ doc("stg_salesforce_deel_opportunities__opportunity_name") }}
-      - name: opportunity_owner_id
-        description: |
-          {{ doc("stg_salesforce_deel_opportunities__opportunity_owner_id") }}
-      - name: opportunity_owner_name
-        description: |
-          {{ doc("stg_salesforce_deel_users__name") }}
-      - name: product_name
-        description: |
-          {{ doc("stg_salesforce_deel_product_info__product_name") }}
-      - name: product_code_list
-      - name: line_item_region
-        description: |
-          {{ doc("int_country__deel_region") }}
       - name: opportunity_type
         description: |
           {{ doc("stg_salesforce_deel_opportunities__opportunity_type") }}
       - name: stage_name
         description: |
           {{ doc("stg_salesforce_deel_opportunities__stage_name") }}
+      - name: line_item_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_id") }}
+      - name: product_code_list
+      - name: product_name
+        description: |
+          {{ doc("stg_salesforce_deel_product_info__product_name") }}
+      - name: opportunity_owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_owner_id") }}
+      - name: opportunity_owner_name
+        description: |
+          {{ doc("stg_salesforce_deel_users__name") }}
+      - name: line_item_region
+        description: |
+          {{ doc("int_country__deel_region") }}
       - name: num_days_since_last_stage_change
       - name: line_item_created_at
         description: |
@@ -70,10 +73,16 @@ models:
           {{ doc("rpt_product_pipeline_sales_forecast__coalesced_line_item_quantity") }}
       - name: median_net_price
         description: |
-          {{ doc("rpt_product_pipeline_median_pricing__median_net_price") }}
+          {{ doc("rpt_product_pipeline_sales_forecast__median_net_price") }}
       - name: pipeline_class
         description: |
           {{ doc("rpt_product_pipeline_sales_forecast__pipeline_class") }}
+      - name: num_days_estimated_to_onboarding
+        description: |
+          {{ doc("rpt_product_pipeline_sales_forecast__num_days_estimated_to_onboarding") }}
+      - name: num_days_estimated_in_stage
+        description: |
+          {{ doc("rpt_product_pipeline_sales_forecast__num_days_estimated_in_stage") }}
       - name: is_stale_opportunity
         description: |
           {{ doc("rpt_product_pipeline_sales_forecast__is_stale_opportunity") }}
@@ -92,21 +101,32 @@ models:
       - name: adjusted_estimated_start_date
         description: |
           {{ doc("rpt_product_pipeline_sales_forecast__adjusted_estimated_start_date") }}
-      - name: num_days_estimated_to_onboarding
+      - name: winrate
         description: |
-          {{ doc("rpt_product_pipeline_sales_forecast__num_days_estimated_to_onboarding") }}
-      - name: num_days_estimated_in_stage
-        description: |
-          {{ doc("rpt_product_pipeline_sales_forecast__num_days_estimated_in_stage") }}
+          {{ doc("rpt_product_pipeline_sales_forecast__winrate") }}
       - name: adjusted_quantity
         description: |
           {{ doc("rpt_product_pipeline_sales_forecast__adjusted_quantity") }}
       - name: adjusted_entity_quantity
         description: |
           {{ doc("rpt_product_pipeline_sales_forecast__adjusted_entity_quantity") }}
-      - name: mrr_sales
+      - name: mrr
         description: |
           {{ doc("rpt_product_pipeline_sales_forecast__mrr") }}
-      - name: median_net_price
+      - name: dynamic_avg_days_to_next_stage
         description: |
-          {{ doc("rpt_product_pipeline_sales_forecast__median_net_price") }}
+          {{ doc("rpt_product_pipeline_sales_forecast__dynamic_avg_days_to_next_stage") }}
+      - name: dynamic_avg_days_to_onboarding
+        description: |
+          {{ doc("rpt_product_pipeline_sales_forecast__dynamic_avg_days_to_onboarding") }}
+      - name: dynamic_avg_winrate_6_month
+        description: |
+          {{ doc("rpt_product_pipeline_sales_forecast__dynamic_avg_winrate_6_month") }}
+      - name: dynamic_is_stale_opportunity
+      - name: dynamic_estimated_start_date
+      - name: dynamic_later_naive_or_estimated_start_date
+      - name: dynamic_is_unrealistic_later_start_date
+      - name: dynamic_adjusted_estimated_start_date
+      - name: dynamic_adjusted_quantity
+      - name: dynamic_adjusted_entity_quantity
+      - name: dynamic_mrr
