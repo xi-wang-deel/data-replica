@@ -175,7 +175,18 @@ eor_invoices as (
             iff(
                 sr.type = 'meal_voucher_fee', sr.amount, 0
             )
-        ) as eor_meal_voucher_fee
+        ) as eor_meal_voucher_fee,
+        sum(
+            iff(
+                sr.type = 'mental_health_fee', sr.amount, 0
+            )
+        ) as mental_health_fee,
+        sum(
+            iff(
+                sr.type = 'fertility_fee', sr.amount, 0
+            )
+        ) as fertility_fee
+
 
     from
         {{ ref('stg_deel_public__invoice') }} as inv
@@ -264,6 +275,8 @@ eor_comission as (
         coalesce(e.foreign_currency_contract_fee, 0) as foreign_currency_contract_fee_usd,
         coalesce(e.eor_mass_termination_fee, 0) as eor_mass_termination_fee_usd,
         coalesce(e.eor_meal_voucher_fee, 0) as eor_meal_voucher_fee_usd,
+        coalesce(e.mental_health_fee, 0) as mental_health_fee_usd,
+        coalesce(e.fertility_fee, 0) as fertility_fee_usd,
         e.original_eor_management_commission,
         e.has_work_visa,
         e.mgmt_fee_from_eor_sow,
@@ -363,6 +376,12 @@ select
 
     --revenue stream id 132
     eor_meal_voucher_fee_usd,
+
+    --revenue stream 140
+    mental_health_fee_usd,
+
+    --revenue_stream 141
+    fertility_fee_usd,
 
     -- revenue stream id 9
     management_fee_usd * eor_management_commission + adjustments_usd

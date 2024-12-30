@@ -24,7 +24,7 @@
     %}
 
 {% set gp_others = (
-    'gp_payroll_entity_setup_fee', 'gp_payroll_funding_fee', 'gp_payroll_funding_fee')
+    'gp_payroll_entity_setup_fee', 'gp_payroll_funding_fee', 'gp_payroll_funding_fee', 'gp_payroll_employee_service_fee', 'gp_payroll_software_fee')
     %}
 
 {% set all_gp_types = (
@@ -35,7 +35,8 @@
     'gp_bank_accounts_opened', 'gp_china_declarations',
     'gp_non_automated_lodgements', 'gp_employee_agreements',
     'gp_new_branch_creation_assistances', 'gp_exceptional_matters_hours',
-    'gp_legal_control_assistance_hours', 'gp_medical_visits', 'gp_payroll_employee_fee', 'gp_payroll_employee_fee', 'gp_payroll_funding_fee', 'gp_payroll_entity_setup_fee', 'gp_yearly_closing_fee', 'gp_parallel_run_fee')
+    'gp_legal_control_assistance_hours', 'gp_medical_visits', 'gp_payroll_employee_fee', 'gp_payroll_funding_fee', 'gp_payroll_entity_setup_fee', 'gp_yearly_closing_fee',
+    'gp_parallel_run_fee', 'gp_payroll_employee_service_fee', 'gp_payroll_software_fee')
     %}
 
 
@@ -140,6 +141,18 @@ final as (
         si.invoice_id,
         si.invoice_oid,
         si.contract_id,
+        case
+            when si.gp_fee_type = 'gp_payroll_employee_fee' then 36
+            when si.gp_fee_type = 'gp_onboarding_offboarding_fee' then 45
+            when si.gp_fee_type = 'gp_payroll_funding_fee' then 46
+            when si.gp_fee_type = 'gp_payroll_entity_setup_fee' then 51
+            when si.gp_fee_type = 'gp_new_reports_fee' then 54
+            when si.gp_fee_type = 'gp_add_ons' then 78
+            when si.gp_fee_type = 'gp_yearly_closing_fee' then 79
+            when si.gp_fee_type = 'gp_parallel_run_fee' then 80
+            when si.gp_fee_type = 'gp_payroll_employee_service_fee' then 137
+            when si.gp_fee_type = 'gp_payroll_software_fee' then 138
+        end as revenue_stream_id,
         si.paid_at,
         si.issued_at,
         si.inv_cycle_start_date,

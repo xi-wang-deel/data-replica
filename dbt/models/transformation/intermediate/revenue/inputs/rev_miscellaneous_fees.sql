@@ -7,7 +7,7 @@
 ) }}
 
 {% set miscellaneous_fees = ('netx_fee', 'deel_entity_setup_fee', 'office_solution_fee', 'cor_start_delay',
-    'ic_start_delay', 'eor_start_delay', 'gp_start_delay', 'system_integrator_fee')
+    'ic_start_delay', 'eor_start_delay', 'gp_start_delay', 'system_integrator_fee', 'health_insurance_monthly_subscription_fee')
     %}
 
 with conversion as (
@@ -49,8 +49,8 @@ invoices as (
         currency
     from {{ ref('stg_deel_public__invoice') }}
     where
-        contract_id in (-246, -233, -245, -261)
-        and type in ('NETX_FEE', 'ENTITY_SETUP_SERVICE', 'OFFICE_SOLUTION_SERVICE', 'PARTNER', 'IMPLEMENTATION_DELAY')
+        contract_id in (-246, -233, -245, -261, -258)
+        and type in ('NETX_FEE', 'ENTITY_SETUP_SERVICE', 'OFFICE_SOLUTION_SERVICE', 'PARTNER', 'IMPLEMENTATION_DELAY', 'PAYMENT')
         and status in ('pending', 'processing', 'paid', 'open')
 ),
 
@@ -105,6 +105,7 @@ final as (
             when mf.type = 'eor_start_delay' then 135
             when mf.type = 'gp_start_delay' then 136
             when mf.type = 'system_integrator_fee' then 131
+            when mf.type = 'health_insurance_monthly_subscription_fee' then 139
         end as revenue_stream_id,
         case
             when mf.type in ('cor_start_delay', 'ic_start_delay', 'eor_start_delay', 'gp_start_delay') then mf.period_date
