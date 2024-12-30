@@ -59,6 +59,10 @@ models:
         description: |
           {{ doc("stg_deel_integrations__events__error_type") }}
 
+      - name: error_category
+        description: |
+          {{ doc("stg_deel_integrations__events__error_category") }}
+
       - name: accounting_plugin
         description: |
           {{ doc("stg_deel_integrations__events__accounting_plugin") }}

@@ -97,6 +97,33 @@ final as (
         stitched.sync_item,
         stitched.error_message,
         stitched.error_type,
+        case
+            when stitched.is_error = true then
+                case
+                    when stitched.error_message like any (
+                        '%has been archived, or has been deleted%', '%code: 400, data:%', '%invalid currency type%',
+                        '%invalid uploaded file%', '%no folder selected%', '%something you\'re trying to use has been made inactive%',
+                        '%organisation is not subscribed to currency%', '%tax liability account or tax rate error%',
+                        '%specified contact details has been archived%', '%the document date cannot be before the end of year lock date%',
+                        '%the invoice, payment and organisation base currencies are all different%', 'vendor%not linked%',
+                        '%your company is configured to prohibit%'
+                    ) then 'client preventable error'
+                    when stitched.error_message like any (
+                        '%you do not have permissions to set a value for element%', '%permission violation%you need a higher level of%',
+                        '%no payment account selected for payment method%', '%requires a department support id%',
+                        '%there was no department selected in the first detail line of the transaction%'
+                    ) then 'product preventable error'
+                    when stitched.error_message like any (
+                        '%type:null,title:forbidden,status:403%', '%account provider id must not be empty%',
+                        '%account type not found%', '%an application error has occurred%', '%cannot read properties of undefined%',
+                        '%cannot use \'in\' operator%', '%duplicate journal entry found%',
+                        '%estado de la empresa no válido%', '%état de l’entreprise non valide%',
+                        '%file not found in s3%', '%invalid company status%',
+                        '%permission denied error%', '%ns concurrent request limit exceeded%', '%the external service failed to respond%'
+                    ) then 'undefined error'
+                    else 'uncategorized'
+                end
+        end as error_category,
         stitched.accounting_plugin,
         stitched.is_synced,
         stitched.is_error,

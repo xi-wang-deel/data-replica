@@ -1,4 +1,3 @@
-
 # stg_deel_integrations__events
 
 {% docs stg_deel_integrations__events__event_id %}
@@ -90,4 +89,12 @@ Type of error, categorizing error messages based on their content.
 - **user input error:** errors resulting from incorrect or incomplete user inputs.
 - **vendor creation error:** errors occurring during the creation or setup of vendors.
 - **other:** errors that do not fit into any specific predefined category.
+{% enddocs %}
+
+{% docs stg_deel_integrations__events__error_category %}
+Categorizes errors for GP and accounting errors as follows:
+- `client preventable error`: errors caused by incomplete or incorrect client-provided data or configurations.
+- `product preventable error`: system-related errors, fixable through product enhancements.
+- `undefined error`: ambiguous errors.
+- `uncategorized`: unclassified errors.
 {% enddocs %}

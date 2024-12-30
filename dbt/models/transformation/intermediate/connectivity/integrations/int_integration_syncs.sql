@@ -69,6 +69,29 @@ final as (
         syncs.sync_item,
         syncs.error_message,
         syncs.error_type,
+        case
+            when syncs.is_error = true and syncs.is_gp_resource = true  -- for GP errors only
+                then
+                    case
+                        when syncs.error_message like any (
+                            '%cost center id of cost centers%', '%contract: missing columns%',
+                            '%legal entity country does not permit%', '%not able to process one time payment%',
+                            '%address line 1: missing value%', '%email: missing value%',
+                            '%email already exists in this organization%'
+                        ) then 'client preventable error'
+                        when syncs.error_message like any (
+                            '%eligible for rehire%', '%terminationtypeid of employment information history%',
+                            '%employmentstatus of employment information history%', '%termination type:%',
+                            '%employment type:%', '%state:%'
+                        ) then 'product preventable error'
+                        when syncs.error_message like any (
+                            '%no employment payroll events found for employment%', '%something went wrong, please try again later%',
+                            '%invalid method data%', '%request failed with status code 500%',
+                            '%current transaction is aborted%', '%input validation failed%'
+                        ) then 'undefined error'
+                        else 'uncategorized'
+                    end
+        end as error_category,
         syncs.is_synced,
         syncs.is_error,
         syncs.is_gp_resource,
