@@ -263,6 +263,69 @@ view: acquisition_marketing_performance_product_daily {
     value_format_name: decimal_0
   }
 
+  measure: organic_keyword_clicks {
+    type: sum
+    group_label: "GSC Metrics"
+    label: "# Organic Keyword Clicks"
+    sql: ${TABLE}."ORGANIC_CLICKS" ;;
+    description: "The total number of organic clicks on google organic search results."
+    value_format_name: decimal_0
+  }
+
+  measure: organic_keyword_impressions {
+    type: sum
+    group_label: "GSC Metrics"
+    label: "# Organic Keyword Impressions"
+    sql: ${TABLE}."ORGANIC_IMPRESSIONS" ;;
+    description: "The total number of organic impressions on google organic search results."
+    value_format_name: decimal_0
+  }
+
+  measure: emails_sent {
+    type: sum
+    group_label: "Email Metrics"
+    label: "# Emails Sent"
+    sql: ${TABLE}."EMAILS_SENT" ;;
+    description: "The total number of marketing emails sent in the campaign."
+    value_format_name: decimal_0
+  }
+
+  measure: emails_opened {
+    type: sum
+    group_label: "Email Metrics"
+    label: "# Emails Opened"
+    sql: ${TABLE}."EMAILS_OPENED" ;;
+    description: "The number of marketing emails opened by recipients."
+    value_format_name: decimal_0
+  }
+
+  measure: emails_clicked {
+    type: sum
+    group_label: "Email Metrics"
+    label: "# Emails Clicked"
+    sql: ${TABLE}."EMAILS_CLICKED" ;;
+    description: "The number of recipients who clicked on links within the marketing email."
+    value_format_name: decimal_0
+  }
+
+  measure: emails_delivered {
+    type: sum
+    group_label: "Email Metrics"
+    label: "# Emails Delivered"
+    sql: ${TABLE}."EMAILS_DELIVERED" ;;
+    description: "The total number of marketing emails successfully delivered to recipients."
+    value_format_name: decimal_0
+  }
+
+  measure: emails_unsubscribed {
+    type: sum
+    group_label: "Email Metrics"
+    label: "# Emails Unsubscribed"
+    sql: ${TABLE}."EMAILS_UNSUBSCRIBED" ;;
+    description: "The number of recipients who unsubscribed after receiving the marketing email."
+    value_format_name: decimal_0
+  }
+
   measure: downloads {
     type: sum
     group_label: "Platform Metrics"

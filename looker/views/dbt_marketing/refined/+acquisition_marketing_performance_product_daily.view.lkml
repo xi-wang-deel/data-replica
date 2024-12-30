@@ -375,4 +375,28 @@ view: +acquisition_marketing_performance_product_daily {
     value_format_name: percent_2
   }
 
+  measure: email_click_rate {
+    group_label: "Ratios"
+    label: "% Email Click Rate"
+    sql: nullif(${acquisition_marketing_performance_product_daily.emails_clicked}, 0) / nullif(${acquisition_marketing_performance_product_daily.emails_sent}, 0) ;;
+    value_format_name: percent_1
+    description: "% of marketing emails sent that are clicked on by recipients."
+  }
+
+  measure: email_unsubscribe_rate {
+    group_label: "Ratios"
+    label: "% Email Unsubscribe Rate"
+    sql: nullif(${acquisition_marketing_performance_product_daily.emails_unsubscribed}, 0) / nullif(${acquisition_marketing_performance_product_daily.emails_sent}, 0) ;;
+    value_format_name: percent_1
+    description: "% of marketing emails sent that result in recipients unsubscribing."
+  }
+
+  measure: organic_keywords_impression_to_click_rate {
+    group_label: "Ratios"
+    label: "% Organic Keywords CTR"
+    sql: nullif(${acquisition_marketing_performance_product_daily.organic_keyword_clicks}, 0) / nullif(${acquisition_marketing_performance_product_daily.organic_keyword_impressions}, 0) ;;
+    value_format_name: percent_1
+    description: "% organic keyword impressions to click conversion rate."
+  }
+
 }
