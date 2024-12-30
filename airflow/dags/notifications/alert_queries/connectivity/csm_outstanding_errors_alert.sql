@@ -4,7 +4,9 @@ with error_summary as (  -- Aggregate outstanding errors for the 4-day window
 
     select
         organization_id,
-        initcap(integration_name) as integration_name,
+        iff(
+            integration_name = 'xero_v2', 'Xero 2.0', initcap(integration_name)
+        ) as integration_name,
         min(sync_created_at::date) as first_day,
         count_if(is_outstanding = true) as count_outstanding_errors
     from analytics.connectivity.fact_integration_syncs_daily
@@ -12,6 +14,7 @@ with error_summary as (  -- Aggregate outstanding errors for the 4-day window
         sync_created_at::date >= current_date - 5
         and sync_created_at::date <= current_date - 2  -- exclude yesterday
         and is_outstanding = true
+        and is_resolved = false
     group by 1, 2
 
 ),
