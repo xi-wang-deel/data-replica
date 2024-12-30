@@ -221,3 +221,7 @@ models:
       - name: has_opted_in_spain_medical_check
         description: |
           {{ doc("dim_employee_contract_additional_info__has_opted_in_spain_medical_check") }}
+
+      - name: ca_sin_expiry_date
+        description: |
+          {{ doc("dim_employee_contract_additional_info__ca_sin_expiry_date") }}

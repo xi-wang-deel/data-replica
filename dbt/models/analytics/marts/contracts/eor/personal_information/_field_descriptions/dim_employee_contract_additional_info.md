@@ -15,3 +15,7 @@ Type of the contract
 Flag indicating if employee opted-in medical check in the Spain Medical Check fillable template.
 If null, contract never had to fill this form.
 {% enddocs %}
+
+{% docs dim_employee_contract_additional_info__ca_sin_expiry_date %}
+Expiry Date of Social Insurance Number (SIN) for Canadian EOR Employees
+{% enddocs %}

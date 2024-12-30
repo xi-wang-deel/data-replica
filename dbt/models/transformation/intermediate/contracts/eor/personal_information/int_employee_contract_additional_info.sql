@@ -123,6 +123,7 @@ final as (
         c.data['additionalInfo']['ahvNumber']::varchar as ahv_number,
         c.data['additionalInfo']['yearsInSamePosition']::varchar as years_in_same_position,
         c.data['additionalInfo']['BSN']::varchar as bsn,
+        nullif(c.data['additionalInfo']['caSINexpiryDate']::varchar, '') as ca_sin_expiry_date,
         smc.has_opted_in_spain_medical_check
 
 
