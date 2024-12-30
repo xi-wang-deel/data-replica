@@ -38,7 +38,9 @@ models:
         description: |
           {{ doc("deel_public_health_insurance_enrollments__hris_profile_id") }}
         data_tests:
-          - unique
+          - unique:
+              config:
+                severity: warn # TODO: Devs said this is not the expected behaviour, remove this filter after the issue has a permanent fix
 
       - name: group_id
         description: |

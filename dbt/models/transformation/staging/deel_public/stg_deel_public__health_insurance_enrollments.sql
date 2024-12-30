@@ -42,7 +42,6 @@ with final as (
     from {{ source('deel_public', 'health_insurance_enrollments') }}
     where
         _fivetran_deleted = false
-        and id not in (578, 612) -- TODO: Devs said this is not the expected behaviour, remove this filter after the issue has a permanent fix
 )
 
 select *
