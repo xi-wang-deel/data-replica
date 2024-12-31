@@ -197,7 +197,7 @@
   message: |
     :red-siren: Alert! These parallel payroll cycles have not been approved for the last 15 days :red-siren:
 
-  query_path: alert_queries/parallel_payroll_not_approved_last_15_days.sql
+  query_path: alert_queries/payroll/parallel_payroll_not_approved_last_15_days.sql
 
 - name: on_call_weekly_summary
   owner: data_platform
@@ -234,8 +234,7 @@
   channel: C0724SRDAMS
   message: |
     :red-siren: Alert! These EOR contracts were added to the old Sweden entity and need to be moved. :red-siren:
-  
-  query_path: alert_queries/eor_contracts_sweden_in_old_entity.sql
+  query_path: alert_queries/payroll/eor_contracts_sweden_in_old_entity.sql
 
 - name: cs_peo_active_contracts_without_csm
   owner: customer_success
@@ -651,7 +650,7 @@
   channel: C080KGT9SLB
   message: |
     :bell: Here are today’s NL payroll cycle rejections:
-  query_path: alert_queries/payroll_nl_cycles_rejected.sql
+  query_path: alert_queries/payroll/payroll_nl_cycles_rejected.sql
 
 - name: pdh_and_gd_long_dbt_runtimes
   owner: data_platform
@@ -671,7 +670,7 @@
   channel: C084XLNSMCG
   message: |
     :bell: Here are last 2 days' task justifications:
-  query_path: alert_queries/payroll_task_justification_alert.sql
+  query_path: alert_queries/payroll/payroll_task_justification_alert.sql
 
 - name: zendesk_cx_core_reachout
   owner: ops
@@ -713,3 +712,30 @@
   channel: C0858LUFPDK
   message: None
   query_path: alert_queries/ops/zendesk_abusive_worker_alert.sql
+
+- name: payroll_it_cycles_rejected
+  owner: payroll
+  type: send_query_results
+  schedule_interval: '@daily'
+  channel: C086UJXMSD8
+  message: |
+    :bell: Here are today’s IT payroll cycle rejections:
+  query_path: alert_queries/payroll/payroll_it_cycles_rejected.sql
+
+- name: payroll_es_cycles_rejected.sql
+  owner: payroll
+  type: send_query_results
+  schedule_interval: '@daily'
+  channel: C086UGF7V9R
+  message: |
+    :bell: Here are today’s ES payroll cycle rejections:
+  query_path: alert_queries/payroll/payroll_es_cycles_rejected.sql.sql
+
+- name: payroll_fr_cycles_rejected
+  owner: payroll
+  type: send_query_results
+  schedule_interval: '@daily'
+  channel: C086E3JJ807
+  message: |
+    :bell: Here are today’s FR payroll cycle rejections:
+  query_path: alert_queries/payroll/payroll_fr_cycles_rejected.sql

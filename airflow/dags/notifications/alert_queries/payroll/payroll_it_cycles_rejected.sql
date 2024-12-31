@@ -1,0 +1,33 @@
+with payroll_rejected_events as (
+    select
+        en.legal_entity_name,
+        e.payroll_event_id,
+        concat('https://admin.deel.network/payroll/',lower(pc.experience_type),'/cycles/',pc.payroll_event_id) as cycle_link,
+        pc.payroll_legal_entity_country_code,
+        pc.payroll_legal_entity_id,
+        pc.cycle_start_date,
+        pc.cycle_end_date,
+        e.version,
+        e.status,
+        e.rejected_by as rejected_by_user_id,
+        e.rejected_at,
+        e.rejection_reason,
+        ide.name as rejected_by_name,
+        ide.deel_work_email,
+        ide.job_title,
+        ide.deel_work_email is not null as was_rejected_by_deel
+    from transformation.stg_deel_employment.stg_deel_employment__payroll_event_versions as e
+        left join transformation.core.int_deel_employees as ide
+            on e.rejected_by = ide.deel_user_id
+        left join analytics.payroll.fact_payroll_cycles pc
+            on e.payroll_event_id = pc.payroll_event_id
+        left join analytics.core.dim_legal_entity en
+            on en.legal_entity_id = pc.payroll_legal_entity_id
+    where e.status = 'REJECTED'
+)
+
+select  *
+    from payroll_rejected_events
+    where 1 = 1
+    and payroll_legal_entity_country_code = 'IT'
+    and date_trunc(day, rejected_at) between current_date() - INTERVAL '2 DAY' and  current_date()
