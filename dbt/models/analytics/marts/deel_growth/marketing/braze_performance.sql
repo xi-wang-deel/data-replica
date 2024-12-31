@@ -14,8 +14,14 @@ with braze_stats as (
 ),
 
 conversions as (
-    select * from {{ ref('int_lifecycle_marketing_conversions') }}
+    select
+        {{ dbt_utils.generate_surrogate_key(['reporting_date', 'campaign_join_key']) }} as unique_key,
+        reporting_date,
+        campaign_join_key,
+        sum(opportunities_sales_qualified_for_total) as opportunities_sales_qualified
+    from {{ ref('int_lifecycle_marketing_conversions') }}
     where marketing_program = 'customer_braze_communications'
+    group by all
 ),
 
 final as (

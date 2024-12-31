@@ -5,10 +5,16 @@ models:
     config:
       group: marketing
     description: |
-      This model stores conversions from lifecycle marketing efforts.
-      It is designed to be joined with the lifecycle marketing performance data later to calculate ROI.
+      
+      This model stores conversions from lifecycle marketing efforts at the product level. 
+      It is designed to be used in;
+        lifecycle_marketing_performance_product_daily dataset to calculate ROI by product dimension
+        lifecycle_marketing_performance_daily dataset to calculate ROI total
+
     columns:
       - name: unique_key
+        description: |
+          {{ doc('int_lifecycle_marketing_conversions__unique_key') }}
         data_tests:
           - unique
           - not_null

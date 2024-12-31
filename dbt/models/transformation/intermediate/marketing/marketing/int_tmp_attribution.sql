@@ -126,11 +126,11 @@ touchpoints_conversions as (
         topp.opportunity_id,
 
         -- Strings
-        ac.account_country_iso_code,
+        coalesce(ac.account_country_iso_code, 'no_country_attributed') as country_code,
         topp.utm_medium,
-        topp.utm_source,
-        topp.utm_campaign,
-        topp.utm_content,
+        coalesce(topp.utm_source, 'no_traffic_source_attributed') as utm_source,
+        coalesce(topp.utm_campaign, 'no_campaign_attributed') as utm_campaign,
+        coalesce(topp.utm_content, 'no_ad_attributed') as utm_content,
         topp.utm_term,
         topp.utm_place,
         topp.salesforce_campaign_name,
@@ -154,7 +154,7 @@ touchpoints_conversions as (
         oli.expected_mrr as pipeline_mrr_generated,
         topp.sqo_closed_won_ratio_last_month * oli.expected_arr as estimated_arr_forecast,
         iff(topp.stage_name = 'Closed Won', oli.expected_arr, 0) as closed_won_arr,
-        1 / iff(oli.opportunity_num_items = 0, 1, oli.opportunity_num_items) as product_opportunity_multiplier,
+        1 / iff(oli.opportunity_num_items = 0, 1, coalesce(oli.opportunity_num_items, 1)) as product_opportunity_multiplier,
         1 / iff(topp.opportunity_num_touches = 0, 1, topp.opportunity_num_touches) as opportunity_multiplier,
 
         -- Booleans

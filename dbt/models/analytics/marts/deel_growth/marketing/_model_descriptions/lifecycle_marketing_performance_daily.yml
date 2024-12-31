@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: lifecycle_marketing_performance_daily
+    config:
+      group: marketing
+    description: |
+
+      Aggregated model that integrates data from lifecycle marketing platform with conversions attributed to lifecycle marketing efforts.
+      The data is structured with the grain of;
+      traffic date, marketing program, team, UTM campaign, ad, country (with null for platforms that don’t provide country-level data).
+
+    columns:
+      - name: unique_key
+        data_tests:
+          - unique
+          - not_null

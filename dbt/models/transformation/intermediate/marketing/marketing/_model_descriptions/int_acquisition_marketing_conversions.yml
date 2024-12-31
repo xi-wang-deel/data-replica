@@ -8,14 +8,13 @@ models:
 
       This model stores conversions from acquisition marketing efforts at the product level. 
       It is designed to be used in;
-        acquisition_marketing_performance_by_product dataset to calculate ROI by product dimension
-        acquisition_marketing_performance dataset to calculate ROI total
+        acquisition_marketing_performance_product_daily dataset to calculate ROI by product dimension
+        acquisition_marketing_performance_daily dataset to calculate ROI total
 
     columns:
       - name: unique_key
+        description: |
+          {{ doc('int_acquisition_marketing_conversions__unique_key') }}
         data_tests:
           - unique
           - not_null
-
-
-

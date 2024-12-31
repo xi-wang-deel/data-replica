@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: int_acquisition_platforms
+  - name: int_acquisition_marketing_platforms
     config:
       group: marketing
     description: |
@@ -10,6 +10,8 @@ models:
 
     columns:
       - name: unique_key
+        description: |
+          {{ doc('int_acquisition_marketing_platforms__unique_key') }}
         data_tests:
           - unique
           - not_null

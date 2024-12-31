@@ -8,7 +8,7 @@
 ) }}
 
 with platform_stats as (
-    select * from {{ ref('int_acquisition_platforms') }}
+    select * from {{ ref('int_acquisition_marketing_platforms') }}
 ),
 
 conversions as (

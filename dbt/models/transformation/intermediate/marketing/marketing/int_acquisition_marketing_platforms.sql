@@ -1,4 +1,4 @@
--- int_acquisition_platforms
+-- int_acquisition_marketing_platforms
 
 {{ config(
     schema = 'marketing',

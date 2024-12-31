@@ -45,7 +45,7 @@ with platform_stats_aggregated as (
         sum(emails_clicked) as emails_clicked,
         sum(emails_delivered) as emails_delivered,
         sum(emails_unsubscribed) as emails_unsubscribed
-    from {{ ref('int_acquisition_platforms') }}
+    from {{ ref('int_acquisition_marketing_platforms') }}
     group by all
 ),
 
