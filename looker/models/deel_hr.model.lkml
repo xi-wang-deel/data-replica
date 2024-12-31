@@ -424,6 +424,13 @@ explore: deel_hr {
     relationship: one_to_many
     sql_on: ${dim_hris_data_change_policies.data_change_policy_field_id} = ${dim_hris_data_change_policy_countries.data_change_policy_field_id} ;;
   }
+
+  join: modification_reasons {
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${modification_reasons.organization_id} = ${deel_hr.id} ;;
+  }
+
   # JOINING TO DIM_PROFILES
   join: dim_hris_profile_demographics {
     view_label: "HRIS Profile Demographic Fields Filling"
