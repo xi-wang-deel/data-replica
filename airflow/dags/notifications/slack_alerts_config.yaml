@@ -722,14 +722,14 @@
     :bell: Here are today’s IT payroll cycle rejections:
   query_path: alert_queries/payroll/payroll_it_cycles_rejected.sql
 
-- name: payroll_es_cycles_rejected.sql
+- name: payroll_es_cycles_rejected
   owner: payroll
   type: send_query_results
   schedule_interval: '@daily'
   channel: C086UGF7V9R
   message: |
     :bell: Here are today’s ES payroll cycle rejections:
-  query_path: alert_queries/payroll/payroll_es_cycles_rejected.sql.sql
+  query_path: alert_queries/payroll/payroll_es_cycles_rejected.sql
 
 - name: payroll_fr_cycles_rejected
   owner: payroll
