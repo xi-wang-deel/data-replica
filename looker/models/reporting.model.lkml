@@ -124,7 +124,7 @@ explore: rpt_product_pipeline_onboardings_forecast {
     view_label: "Salesforce Accounts"
     type:  left_outer
     relationship: many_to_one
-    sql_on: ${salesforce_accounts.account_id} = ${rpt_product_pipeline_onboardings_forecast.sf_account_id} ;;
+    sql_on: ${salesforce_accounts.account_id} = ${dim_organization.account_id} ;;
   }
 }
 

@@ -12,8 +12,23 @@ view: rpt_product_pipeline_sales_forecast {
 
 ## Owner:'DANIEL_KO' ;;
 ## Created date:11/11/24;;
-## Updated date:11/11/24;;
+## Updated date:12/30/24;;
 ## Description:'';;
+
+#}
+
+##################
+#---PARAMETERS---#
+##################
+
+#{
+
+  parameter: sales_forecast_type {
+    label: "Sales Forecast Business Logic"
+    type: string
+    allowed_value: { value: "Hardcoded" }
+    allowed_value: { value: "Dynamic" }
+  }
 
 #}
 
@@ -37,6 +52,13 @@ view: rpt_product_pipeline_sales_forecast {
     value_format_name: id
     sql: ${TABLE}.organization_id ;;
     description: "The id of each organization in the Deel platform"
+  }
+
+  dimension: country_name {
+    group_label: "Salesforce Opportunity Dimensions"
+    type: string
+    sql: ${TABLE}.country_name ;;
+    description: "Name of the country, to be used for reporting"
   }
 
   dimension: country_code {
@@ -72,42 +94,6 @@ view: rpt_product_pipeline_sales_forecast {
     }
   }
 
-  dimension: opportunity_owner_id {
-    group_label: "Salesforce Opportunity Dimensions"
-    type: number
-    value_format_name: id
-    sql: ${TABLE}.opportunity_owner_id ;;
-    description: "The owner of the opportunity"
-  }
-
-  dimension: opportunity_owner_name {
-    group_label: "Salesforce Opportunity Dimensions"
-    type: string
-    sql: ${TABLE}.opportunity_owner_name ;;
-    description: "Name of the user"
-  }
-
-  dimension: product_name {
-    group_label: "Salesforce Opportunity Dimensions"
-    type: string
-    sql: ${TABLE}.product_name ;;
-    description: "Product name in salesforce"
-  }
-
-  dimension: product_code_list {
-    group_label: "Salesforce Opportunity Dimensions"
-    type: string
-    sql: ${TABLE}.product_code_list ;;
-    description: ""
-  }
-
-  dimension: line_item_region {
-    group_label: "Salesforce Opportunity Dimensions"
-    type: string
-    sql: ${TABLE}.line_item_region ;;
-    description: "Region the country is in, as defined by the RevOps team"
-  }
-
   dimension: opportunity_type {
     group_label: "Salesforce Opportunity Dimensions"
     type: string
@@ -127,6 +113,49 @@ view: rpt_product_pipeline_sales_forecast {
     type: string
     sql: ${TABLE}.stage_name ;;
     description: "Status of opportunity on salesforce."
+  }
+
+  dimension: line_item_id {
+    group_label: "Salesforce Opportunity Dimensions"
+    type: string
+    sql: ${TABLE}.line_item_id ;;
+    description: "Identifier for a line item (i.e. a product) under an opportunity in Salesforce"
+  }
+
+  dimension: product_code_list {
+    group_label: "Salesforce Opportunity Dimensions"
+    type: string
+    sql: ${TABLE}.product_code_list ;;
+    description: ""
+  }
+
+  dimension: product_name {
+    group_label: "Salesforce Opportunity Dimensions"
+    type: string
+    sql: ${TABLE}.product_name ;;
+    description: "Product name in salesforce"
+  }
+
+  dimension: opportunity_owner_id {
+    group_label: "Salesforce Opportunity Dimensions"
+    type: number
+    value_format_name: id
+    sql: ${TABLE}.opportunity_owner_id ;;
+    description: "The owner of the opportunity"
+  }
+
+  dimension: opportunity_owner_name {
+    group_label: "Salesforce Opportunity Dimensions"
+    type: string
+    sql: ${TABLE}.opportunity_owner_name ;;
+    description: "Name of the user"
+  }
+
+  dimension: line_item_region {
+    group_label: "Salesforce Opportunity Dimensions"
+    type: string
+    sql: ${TABLE}.line_item_region ;;
+    description: "Region the country is in, as defined by the RevOps team"
   }
 
   dimension: num_days_since_last_stage_change {
@@ -200,6 +229,22 @@ view: rpt_product_pipeline_sales_forecast {
     description: "Classification of how far along a contract is on the sales->onboarding pipeline"
   }
 
+  dimension: num_days_estimated_to_onboarding {
+    group_label: "Forecast Timings"
+    type: number
+    value_format_name: decimal_0
+    sql: ${TABLE}.num_days_estimated_to_onboarding ;;
+    description: "Typical number of days to onboarding from stage"
+  }
+
+  dimension: num_days_estimated_in_stage {
+    group_label: "Forecast Timings"
+    type: number
+    value_format_name: decimal_0
+    sql: ${TABLE}.num_days_estimated_in_stage ;;
+    description: "Typical number of days on current stage"
+  }
+
   dimension: is_stale_opportunity {
     group_label: "Forecast Timings"
     type: yesno
@@ -246,20 +291,11 @@ view: rpt_product_pipeline_sales_forecast {
     description: "Final estimate of onboarding's start date"
   }
 
-  dimension: num_days_estimated_to_onboarding {
-    group_label: "Forecast Timings"
+  dimension: winrate {
+    group_label: "Forecast Quantities"
     type: number
-    value_format_name: decimal_0
-    sql: ${TABLE}.num_days_estimated_to_onboarding ;;
-    description: "Typical number of days to onboarding from stage"
-  }
-
-  dimension: num_days_estimated_in_stage {
-    group_label: "Forecast Timings"
-    type: number
-    value_format_name: decimal_0
-    sql: ${TABLE}.num_days_estimated_in_stage ;;
-    description: "Typical number of days on current stage"
+    sql: ${TABLE}.winrate ;;
+    description: "Hardcoded winrates based on historical analysis. Only populated for gp and eor products"
   }
 
   dimension: adjusted_quantity {
@@ -284,6 +320,133 @@ view: rpt_product_pipeline_sales_forecast {
     value_format_name: usd
     sql: ${TABLE}.mrr ;;
     description: "adjusted_quantity * median_net_price"
+  }
+
+  dimension: dynamic_avg_days_to_next_stage {
+    group_label: "Dynamic Forecast Timings"
+    type: number
+    sql: ${TABLE}.dynamic_avg_days_to_next_stage ;;
+    description: "Average number of days spent in current Salesforce stage. Calculated at opportunity_type/opportunity_owner_region/product_code/stage_name grain"
+  }
+
+  dimension: dynamic_avg_days_to_onboarding {
+    group_label: "Dynamic Forecast Timings"
+    type: number
+    sql: ${TABLE}.dynamic_avg_days_to_onboarding ;;
+    description: "Average number of days taken from current Salesforce stage to onboarding. Calculated at opportunity_type/opportunity_owner_region/product_code/stage_name grain"
+  }
+
+  dimension: dynamic_avg_winrate_6_month {
+    group_label: "Dynamic Forecast Timings"
+    type: number
+    sql: ${TABLE}.dynamic_avg_winrate_6_month ;;
+    description: "Average winrate at current Salesforce stage. Calculated at opportunity_type/opportunity_owner_region/product_code/stage_name grain"
+  }
+
+  dimension: dynamic_is_stale_opportunity {
+    group_label: "Dynamic Forecast Timings"
+    type: yesno
+    sql: ${TABLE}.dynamic_is_stale_opportunity ;;
+    description: ""
+  }
+
+  dimension_group: dynamic_estimated_start {
+    group_label: "Dynamic Forecast Timings"
+    type: time
+    timeframes: [raw, date, week, month, quarter, year]
+    sql: ${TABLE}.dynamic_estimated_start_date ;;
+    description: ""
+  }
+
+  dimension_group: dynamic_later_naive_or_estimated_start {
+    group_label: "Dynamic Forecast Timings"
+    type: time
+    timeframes: [raw, date, week, month, quarter, year]
+    sql: ${TABLE}.dynamic_later_naive_or_estimated_start_date ;;
+    description: ""
+  }
+
+  dimension: dynamic_is_unrealistic_later_start_date {
+    group_label: "Dynamic Forecast Timings"
+    type: yesno
+    sql: ${TABLE}.dynamic_is_unrealistic_later_start_date ;;
+    description: ""
+  }
+
+  dimension_group: dynamic_adjusted_estimated_start {
+    group_label: "Dynamic Forecast Timings"
+    type: time
+    timeframes: [raw, date, week, month, quarter, year]
+    sql: ${TABLE}.dynamic_adjusted_estimated_start_date ;;
+    description: ""
+  }
+
+  dimension: dynamic_adjusted_quantity {
+    group_label: "Dynamic Forecast Quantities"
+    type: number
+    value_format_name: decimal_2
+    sql: ${TABLE}.dynamic_adjusted_quantity ;;
+    description: ""
+  }
+
+  dimension: dynamic_adjusted_entity_quantity {
+    group_label: "Dynamic Forecast Quantities"
+    type: number
+    value_format_name: decimal_2
+    sql: ${TABLE}.dynamic_adjusted_entity_quantity ;;
+    description: ""
+  }
+
+  dimension: dynamic_mrr {
+    group_label: "Dynamic Forecast Quantities"
+    type: number
+    value_format_name: usd
+    sql: ${TABLE}.dynamic_mrr ;;
+    description: ""
+  }
+
+  dimension_group: parameterised_adjusted_estimated_start {
+    group_label: "Parameterised Forecast"
+    type: time
+    timeframes: [raw, date, week, month, quarter, year]
+    sql: case
+        when {% parameter sales_forecast_type %} = 'Hardcoded' then ${adjusted_estimated_start_raw}
+        when {% parameter sales_forecast_type %} = 'Dynamic' then ${dynamic_adjusted_estimated_start_raw}
+      end ;;
+    description: ""
+  }
+
+  dimension: parameterised_adjusted_quantity {
+    group_label: "Parameterised Forecast"
+    type: number
+    value_format_name: decimal_2
+    sql: case
+        when {% parameter sales_forecast_type %} = 'Hardcoded' then ${adjusted_quantity}
+        when {% parameter sales_forecast_type %} = 'Dynamic' then ${dynamic_adjusted_quantity}
+      end ;;
+    description: ""
+  }
+
+  dimension: parameterised_mrr {
+    group_label: "Parameterised Forecast"
+    type: number
+    value_format_name: usd
+    sql: case
+        when {% parameter sales_forecast_type %} = 'Hardcoded' then ${mrr}
+        when {% parameter sales_forecast_type %} = 'Dynamic' then ${dynamic_mrr}
+      end ;;
+    description: ""
+  }
+
+  dimension: parameterised_adjusted_entity_quantity {
+    group_label: "Parameterised Forecast"
+    type: number
+    value_format_name: decimal_2
+    sql: case
+          when {% parameter sales_forecast_type %} = 'Hardcoded' then ${adjusted_entity_quantity}
+          when {% parameter sales_forecast_type %} = 'Dynamic' then ${dynamic_adjusted_entity_quantity}
+        end ;;
+    description: ""
   }
 
 #}
@@ -316,6 +479,42 @@ view: rpt_product_pipeline_sales_forecast {
     group_label: "Forecast Quantities"
     type: sum
     sql: ${adjusted_entity_quantity} ;;
+  }
+
+  measure: sum_dynamic_adjusted_quantity {
+    group_label: "Forecast Quantities"
+    type: sum
+    sql: ${dynamic_adjusted_quantity} ;;
+  }
+
+  measure: sum_dynamic_mrr {
+    group_label: "Forecast Quantities"
+    type: sum
+    sql: ${dynamic_mrr} ;;
+  }
+
+  measure: sum_dynamic_adjusted_entity_quantity {
+    group_label: "Forecast Quantities"
+    type: sum
+    sql: ${dynamic_adjusted_entity_quantity} ;;
+  }
+
+  measure: sum_parameterised_adjusted_quantity {
+    group_label: "Forecast Quantities"
+    type: sum
+    sql: ${parameterised_adjusted_quantity} ;;
+  }
+
+  measure: sum_parameterised_mrr {
+    group_label: "Forecast Quantities"
+    type: sum
+    sql: ${parameterised_mrr} ;;
+  }
+
+  measure: sum_parameterised_adjusted_entity_quantity {
+    group_label: "Forecast Quantities"
+    type: sum
+    sql: ${parameterised_adjusted_entity_quantity} ;;
   }
 
 #}
