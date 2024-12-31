@@ -101,7 +101,7 @@ MODELS_CONFIG = {
         "ingestion_type": "upsert",
         "column_mappings": {
             "OLD_ACCOUNT_ID": "ID",
-            "''": "Deel_Company_ID__c",
+            "'#N/A'": "Deel_Company_ID__c",
         },
     },
 }
