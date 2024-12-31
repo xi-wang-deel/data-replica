@@ -1,0 +1,44 @@
+version: 2
+models:
+  - name: admin_panel_sales_deel_quotas
+    config:
+      group: sales
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_deel_sales_employee_quotas__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: captivateiq_employee_id
+        description: |
+          {{ doc("stg_api__captivateiq_assumptions__captivateiq_employee_id") }}
+
+      - name: quota_category
+        description: |
+          {{ doc("int_deel_sales_employee_quotas__quota_category") }}
+            
+      - name: quota_sub_category
+        description: |
+          {{ doc("int_deel_sales_employee_quotas__quota_sub_category") }}
+                    
+      - name: employee_start_date
+        description: |
+          {{ doc("int_deel_sales_employee_quotas__employee_start_date") }}
+                    
+      - name: quota_month_start_date
+        description: |
+          {{ doc("int_deel_sales_employee_quotas__quota_month_start_date") }}
+
+      - name: monthly_quota_value
+        description: |
+          {{ doc("int_deel_sales_employee_quotas__monthly_quota_value") }}
+
+      - name: monthly_quota_weighting
+        description: |
+          {{ doc("int_deel_sales_employee_quotas__monthly_quota_weighting") }}
+
+      - name: monthly_quota_ramping
+        description: |
+          {{ doc("int_deel_sales_employee_quotas__monthly_quota_ramping") }}
