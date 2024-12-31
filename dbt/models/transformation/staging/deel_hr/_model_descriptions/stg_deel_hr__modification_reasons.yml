@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: stg_deel_hr__modification_reasons
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_public.modification_reasons source for downstream data modeling.
+    columns:
+      - name: modification_reason_id
+        description: |
+          {{ doc("stg_deel_hr__modification_reasons__modification_reason_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: modification_reason_oid
+        description: |
+          {{ doc("stg_deel_hr__modification_reasons__modification_reason_oid") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_hr__modification_reasons__organization_id") }}
+      
+      - name: modification_reason_description
+        description: |
+          {{ doc("stg_deel_hr__modification_reasons__modification_reason_description") }}
+      
+      - name: modification_reason
+        description: |
+          {{ doc("stg_deel_hr__modification_reasons__modification_reason") }}
+      
+      - name: modified_by
+        description: |
+          {{ doc("stg_deel_hr__modification_reasons__modified_by") }}
+      
+      - name: modified_at
+        description: |
+          {{ doc("stg_deel_hr__modification_reasons__modified_at") }}
+      
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_hr__modification_reasons__deleted_at") }}
