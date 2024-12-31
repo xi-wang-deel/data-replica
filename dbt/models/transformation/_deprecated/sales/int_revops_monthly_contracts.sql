@@ -2,7 +2,8 @@
 {{ config(
     materialized = 'view',
     schema = 'sales',
-    tags = ['hourly']
+    tags = ['hourly'],
+    enabled = false
   )
 }}
 

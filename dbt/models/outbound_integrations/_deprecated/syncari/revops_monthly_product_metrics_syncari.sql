@@ -2,7 +2,8 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     schema = 'syncari',
-    tags = ['hourly']
+    tags = ['hourly'],
+    enabled = false
 ) }}
 
 select

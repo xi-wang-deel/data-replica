@@ -6,7 +6,8 @@
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     schema = 'syncari',
     tags = ['daily'],
-    on_schema_change = 'append_new_columns'
+    on_schema_change = 'append_new_columns',
+    enabled = false
 ) }}
 
 with amplitude_events as (

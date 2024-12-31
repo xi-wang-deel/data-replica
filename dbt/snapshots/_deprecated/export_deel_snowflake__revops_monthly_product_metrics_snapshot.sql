@@ -9,7 +9,8 @@
     strategy = 'check',
     check_cols = 'all',
     invalidate_hard_deletes = true,
-    post_hook = "delete from {{this}} where dbt_valid_to < date_trunc(hour, current_timestamp) - interval '24 hour'"
+    post_hook = "delete from {{this}} where dbt_valid_to < date_trunc(hour, current_timestamp) - interval '24 hour'",
+    enabled = false
   )
 }}
 

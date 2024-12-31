@@ -3,7 +3,8 @@
     materialized = 'table',
     schema = 'revops',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    tags = ['hourly']
+    tags = ['hourly'],
+    enabled = false
   )
 }}
 

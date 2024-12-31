@@ -3,7 +3,8 @@
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'sales'
+    schema = 'sales',
+    enabled = false
 ) }}
 
 with signals as ( -- pull in all signals

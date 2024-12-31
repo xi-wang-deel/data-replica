@@ -4,7 +4,8 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     schema = 'syncari',
-    tags = ['daily']
+    tags = ['daily'],
+    enabled = false
 ) }}
 
 with final as (

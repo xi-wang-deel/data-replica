@@ -156,19 +156,3 @@ models:
           - unique
           - not_null
 
-exposures:
-  - name: syncari
-    type: application
-    url: TBD
-    description: "TBD"
-    depends_on:
-      - ref('dim_integration_survey_answer_items_syncari')
-      - ref('fact_integration_survey_answers_syncari')
-      - ref('revops_monthly_product_metrics_syncari')
-      - ref('dim_organization_syncari')
-      - ref('sales_product_signals_syncari')
-      - ref('eor_product_signals_syncari')
-      - ref('upsell_referrals_syncari')
-    owner:
-      name: Marketing & Revenue Analytics
-      email: N/A
