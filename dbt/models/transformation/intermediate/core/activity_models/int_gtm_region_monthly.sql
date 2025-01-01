@@ -13,7 +13,7 @@
 with date_base as ( -- import month values for date spine
     select distinct date_trunc(month, date) as date
     from {{ ref('int_date') }}
-    where date <= current_date()
+    where date <= current_date() + interval '12 months'
 ),
 
 -- Import CTEs
@@ -211,7 +211,10 @@ final as (
                 oc.opportunities_{{ opportunity_type }}_{{ horseman }}_closed_won,
             {% endfor %}
         {% endfor %}
-        t.opportunities_new_business_sales_qualified_target,
+        t.opportunities_new_logo_sales_qualified_target,
+        t.opportunities_cross_sell_sales_qualified_target,
+        t.organizations_new_logo_target,
+        t.organizations_cross_sell_target,
         s.website_sessions,
         s.user_sessions,
         s.mobile_app_sessions,

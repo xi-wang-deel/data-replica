@@ -53,6 +53,8 @@ final as (
         gtm.accounts_marketing_qualified,
         gtm.accounts_sales_ready,
         gtm.accounts_sales_working,
+
+        -- Organizations
         o.active_organizations,
         o.rev_contributing_organizations,
         o.payable_organizations,
@@ -108,6 +110,8 @@ final as (
         gtm.opportunities_new_business_partner_closed_won,
         gtm.opportunities_expansion_partner_closed_won + gtm.opportunities_cross_sell_partner_closed_won
             as opportunities_existing_business_partner_closed_won,
+
+        -- Retention
         gtm.saas_revenue_usd_12m,
         gtm.saas_revenue_usd_0m,
         gtm.least_saas_revenue_usd_0m_12m,
@@ -126,7 +130,14 @@ final as (
         gtm.orgs_active_12m_orgs_above_500_usd,
         gtm.orgs_churned_in_next_12m_orgs_above_500_usd,
         gtm.orgs_won_back_in_next_12m_orgs_above_500_usd,
-        gtm.opportunities_new_business_sales_qualified_target,
+
+        -- Targets
+        gtm.opportunities_new_logo_sales_qualified_target,
+        gtm.opportunities_cross_sell_sales_qualified_target,
+        gtm.organizations_new_logo_target,
+        gtm.organizations_cross_sell_target,
+
+        -- Sessions
         gtm.website_sessions,
         gtm.user_sessions,
         gtm.mobile_app_sessions,

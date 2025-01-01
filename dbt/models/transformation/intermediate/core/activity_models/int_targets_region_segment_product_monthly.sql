@@ -9,13 +9,16 @@
 with date_base as ( -- import month values for date spine
     select distinct date_trunc(month, date) as date
     from {{ ref('int_date') }}
-    where date <= current_date()
+),
+
+primary_products_mapping as (
+    select * from {{ ref('business_units_product_code_mapping') }}
 ),
 
 sqo_targets as (
     select *
-    from {{ ref('stg_google_sheets_deel__horseman_subregion_sqo_targets') }}
-    where product != 'GENERAL'
+    from {{ ref('int_targets_horseman_region_segment_daily') }}
+    where primary_product_code != 'general'
 ),
 
 revenue_targets as (
@@ -26,40 +29,74 @@ new_logo_targets as (
     select * from {{ ref('stg_google_sheets_deel__region_segment_new_logo_targets') }}
 ),
 
+logo_targets_2025 as (
+    select *
+    from {{ ref('stg_google_sheets_deel__subregion_revenue_targets_2025') }}
+    where primary_product_code != 'general'
+),
+
 business_units as (
     select * from {{ ref('business_units') }}
 ),
 
-sqo_default_values as (
+sqo_aggregated as (
     select
-        st.target_month as reporting_month,
+        {{ dbt_utils.generate_surrogate_key(['date_trunc(month, st.reporting_date)', 'st.region', 'st.sub_region', 'st.segment',
+            'bu.business_unit', 'bu.primary_product_code']) }} as unique_key,
+        date_trunc(month, st.reporting_date) as reporting_month,
         st.region,
-        st.subregion as sub_region,
+        st.sub_region,
         st.segment,
-        coalesce(bu.business_unit, 'no_business_unit_attributed') as business_unit,
-        coalesce(bu.primary_product_code, 'no_primary_product_attributed') as primary_product_code,
-        sum(st.sqo_target) as opportunities_new_business_sales_qualified_target,
-        sum(st.mrr_target) as expected_mrr_new_business_sales_qualified_target
+        bu.business_unit,
+        bu.primary_product_code,
+        sum(st.opportunities_new_logo_sales_qualified_target) as opportunities_new_logo_sales_qualified_target,
+        sum(st.expected_mrr_new_logo_target) as expected_mrr_new_logo_target,
+        sum(st.opportunities_cross_sell_sales_qualified_target) as opportunities_cross_sell_sales_qualified_target,
+        sum(st.expected_mrr_cross_sell_target) as expected_mrr_cross_sell_target
     from
         sqo_targets as st
         left join business_units as bu
-            on lower(st.product) = bu.primary_product_code
+            on st.primary_product_code = bu.primary_product_code
     group by all
 ),
 
-revenue_default_values as (
+revenue_aggregated as (
     select
+        {{ dbt_utils.generate_surrogate_key(['rt.target_month', 'rt.region', 'rt.sub_region', 'rt.segment', 'bu.business_unit',
+            'bu.primary_product_code']) }} as unique_key,
         rt.target_month as reporting_month,
         rt.region,
         rt.sub_region,
         rt.segment,
-        coalesce(bu.business_unit, 'no_business_unit_attributed') as business_unit,
-        coalesce(bu.primary_product_code, 'no_primary_product_attributed') as primary_product_code,
+        bu.business_unit,
+        bu.primary_product_code,
         sum(rt.saas_revenue_target) as saas_revenue_target
     from
         revenue_targets as rt
         left join business_units as bu
             on lower(rt.product) = bu.primary_product_code
+    group by all
+),
+
+logos_aggregated as (
+    select
+        {{ dbt_utils.generate_surrogate_key(['lt.target_month', 'lt.region', 'lt.sub_region', 'lt.segment', 'ppm.business_unit',
+            'ppm.primary_product_code']) }} as unique_key,
+        lt.target_month as reporting_month,
+        lt.region,
+        lt.sub_region,
+        lt.segment,
+        ppm.business_unit,
+        ppm.primary_product_code,
+        sum(lt.revenue_new_logo_target) as revenue_new_logo_target,
+        sum(lt.organizations_new_logo_target) as organizations_new_logo_target,
+        sum(lt.revenue_cross_sell_target) as revenue_cross_sell_target,
+        sum(lt.organizations_cross_sell_target) as organizations_cross_sell_target,
+        sum(lt.revenue_expansion_target) as revenue_expansion_target
+    from
+        logo_targets_2025 as lt
+        left join primary_products_mapping as ppm
+            on lt.primary_product_code = ppm.domain_product_name
     group by all
 ),
 
@@ -69,8 +106,10 @@ ae_closed_won_mrr_targets as (
         region,
         sub_region,
         segment,
-        'no_business_unit_attributed' as business_unit,
-        'no_primary_product_attributed' as primary_product_code,
+        null as business_unit,
+        null as primary_product_code,
+        {{ dbt_utils.generate_surrogate_key(['target_month', 'region', 'sub_region', 'segment', 'business_unit',
+            'primary_product_code']) }} as unique_key,
         sum(case when metric = 'NEW BUSINESS CLOSED WON' then target end) as opportunities_new_business_closed_won_target,
         sum(case when metric = 'RAMPED AE' then target end) as ae_ramped_target
     from new_logo_targets
@@ -79,6 +118,7 @@ ae_closed_won_mrr_targets as (
 
 target_ranges_unioned as ( -- union all sources with min and max date -- get start and end date per combination - used in date spine
     select
+        unique_key,
         region,
         sub_region,
         segment,
@@ -86,10 +126,11 @@ target_ranges_unioned as ( -- union all sources with min and max date -- get sta
         primary_product_code,
         min(reporting_month) as start_date,
         max(reporting_month) as end_date
-    from sqo_default_values
+    from sqo_aggregated
     group by all
     union all
     select
+        unique_key,
         region,
         sub_region,
         segment,
@@ -97,10 +138,23 @@ target_ranges_unioned as ( -- union all sources with min and max date -- get sta
         primary_product_code,
         min(reporting_month) as start_date,
         max(reporting_month) as end_date
-    from revenue_default_values
+    from revenue_aggregated
     group by all
     union all
     select
+        unique_key,
+        region,
+        sub_region,
+        segment,
+        business_unit,
+        primary_product_code,
+        min(reporting_month) as start_date,
+        max(reporting_month) as end_date
+    from logos_aggregated
+    group by all
+    union all
+    select
+        unique_key,
         region,
         sub_region,
         segment,
@@ -115,6 +169,7 @@ target_ranges_unioned as ( -- union all sources with min and max date -- get sta
 target_ranges as ( -- get start and end date per combination - used in date spine. Note: we have to add an extra union
     -- to include rollup rows in the final query
     select
+        unique_key,
         region,
         sub_region,
         segment,
@@ -129,6 +184,7 @@ target_ranges as ( -- get start and end date per combination - used in date spin
 target_date_spine as ( -- create spine using start and end dates for each combination
     select
         d.date,
+        tr.unique_key,
         tr.region,
         tr.sub_region,
         tr.segment,
@@ -142,45 +198,41 @@ target_date_spine as ( -- create spine using start and end dates for each combin
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['tds.date', 'tds.region', 'tds.sub_region', 'tds.segment', 'tds.business_unit',
-            'tds.primary_product_code']) }} as unique_key,
+        tds.unique_key,
         tds.date as reporting_month,
         tds.region,
         tds.sub_region,
         tds.segment,
         tds.business_unit,
         tds.primary_product_code,
-        sdv.opportunities_new_business_sales_qualified_target,
-        sdv.expected_mrr_new_business_sales_qualified_target,
-        rdv.saas_revenue_target,
+
+        -- Opportunity Targets
+        sa.opportunities_new_logo_sales_qualified_target,
+        sa.expected_mrr_new_logo_target,
+        sa.opportunities_cross_sell_sales_qualified_target,
+        sa.expected_mrr_cross_sell_target,
+
+        -- Logo/Revenue Targets
+        la.revenue_new_logo_target,
+        la.organizations_new_logo_target,
+        la.revenue_cross_sell_target,
+        la.organizations_cross_sell_target,
+        la.revenue_expansion_target,
+
+        -- Legacy 2024 Targets
+        ra.saas_revenue_target,
         act.opportunities_new_business_closed_won_target,
         act.ae_ramped_target
     from
         target_date_spine as tds
-        left join sqo_default_values as sdv
-            on
-                tds.region = sdv.region
-                and tds.sub_region = sdv.sub_region
-                and tds.segment = sdv.segment
-                and tds.business_unit = sdv.business_unit
-                and tds.primary_product_code = sdv.primary_product_code
-                and tds.date = sdv.reporting_month
-        left join revenue_default_values as rdv
-            on
-                tds.region = rdv.region
-                and tds.sub_region = rdv.sub_region
-                and tds.segment = rdv.segment
-                and tds.business_unit = rdv.business_unit
-                and tds.primary_product_code = rdv.primary_product_code
-                and tds.date = rdv.reporting_month
+        left join sqo_aggregated as sa
+            on tds.unique_key = sa.unique_key
+        left join revenue_aggregated as ra
+            on tds.unique_key = ra.unique_key
         left join ae_closed_won_mrr_targets as act
-            on
-                tds.region = act.region
-                and tds.sub_region = act.sub_region
-                and tds.segment = act.segment
-                and tds.business_unit = act.business_unit
-                and tds.primary_product_code = act.primary_product_code
-                and tds.date = act.reporting_month
+            on tds.unique_key = act.unique_key
+        left join logos_aggregated as la
+            on tds.unique_key = la.unique_key
 )
 
 select * from final

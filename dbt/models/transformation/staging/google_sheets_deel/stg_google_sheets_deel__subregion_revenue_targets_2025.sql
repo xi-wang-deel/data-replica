@@ -1,0 +1,34 @@
+-- stg_google_sheets_deel__subregion_revenue_targets_2025
+
+{{ config(
+    materialized = 'view',
+    schema = 'google_sheets_deel',
+    tags = ['daily']
+) }}
+
+with final as (
+    select
+        {{ dbt_utils.generate_surrogate_key(['to_date(month)', 'region', 'sub_region', 'segment', 'sub_segment', 'product']) }} as unique_key,
+
+        -- Timestamps
+        to_date(month) as target_month,
+
+        -- Strings
+        region,
+        sub_region,
+        segment,
+        sub_segment,
+        lower(product) as primary_product_code,
+
+        -- Numerics
+        coalesce(new_logo_revenue, 0) as revenue_new_logo_target,
+        coalesce(new_logos, 0) as organizations_new_logo_target,
+        coalesce(cross_sell_revenue, 0) as revenue_cross_sell_target,
+        coalesce(cross_sell_logos, 0) as organizations_cross_sell_target,
+        coalesce(expansion_revenue, 0) as revenue_expansion_target
+    from {{ source('google_sheets', 'subregion_revenue_targets_2025') }}
+    where plan_version = '2025-01-01'
+)
+
+select *
+from final

@@ -385,3 +385,40 @@ models:
       - name: existing_business_saas_revenue_usd_mom
         description: |
           {{ doc("fact_organization_product_monthly__existing_business_saas_revenue_usd_mom") }}
+
+
+      - name: opportunities_new_logo_sales_qualified_target
+        description: |
+          {{ doc("stg_google_sheets_deel__horseman_subregion_sqo_targets__opportunities_new_logo_sales_qualified_target") }}
+
+      - name: expected_mrr_new_logo_target
+        description: |
+          {{ doc("stg_google_sheets_deel__horseman_subregion_sqo_targets__expected_mrr_new_logo_target") }}
+
+      - name: opportunities_cross_sell_sales_qualified_target
+        description: |
+          {{ doc("stg_google_sheets_deel__horseman_subregion_sqo_targets__opportunities_cross_sell_sales_qualified_target") }}
+
+      - name: expected_mrr_cross_sell_target
+        description: |
+          {{ doc("stg_google_sheets_deel__horseman_subregion_sqo_targets__expected_mrr_cross_sell_target") }}
+
+      - name: revenue_new_logo_target
+        description: |
+          {{ doc("stg_google_sheets_deel__subregion_revenue_targets_2025__revenue_new_logo_target") }}
+
+      - name: organizations_new_logo_target
+        description: |
+          {{ doc("stg_google_sheets_deel__subregion_revenue_targets_2025__organizations_new_logo_target") }}
+
+      - name: revenue_cross_sell_target
+        description: |
+          {{ doc("stg_google_sheets_deel__subregion_revenue_targets_2025__revenue_cross_sell_target") }}
+
+      - name: organizations_cross_sell_target
+        description: |
+          {{ doc("stg_google_sheets_deel__subregion_revenue_targets_2025__organizations_cross_sell_target") }}
+
+      - name: revenue_expansion_target
+        description: |
+          {{ doc("stg_google_sheets_deel__subregion_revenue_targets_2025__revenue_expansion_target") }}

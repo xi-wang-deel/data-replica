@@ -9,9 +9,10 @@
   )
 }}
 
-with organization_spine_monthly as (
-    select distinct reporting_month
-    from {{ ref('int_organization_spine_monthly') }}
+with date_base as ( -- import month values for date spine
+    select distinct date_trunc(month, date) as reporting_month
+    from {{ ref('int_date') }}
+    where date <= current_date() + interval '12 months'
 ),
 
 regions as (
@@ -86,7 +87,7 @@ final as (
         dc.segment,
         dc.business_unit,
         dc.primary_product_code
-    from organization_spine_monthly as oas
+    from date_base as oas
         cross join distinct_combinations as dc
 )
 

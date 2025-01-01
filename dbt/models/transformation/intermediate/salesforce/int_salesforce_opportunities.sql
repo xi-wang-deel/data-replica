@@ -34,7 +34,8 @@ opportunity_owner as (
         user_id,
         region,
         sub_region,
-        segment
+        segment,
+        sub_segment
     from {{ ref('stg_salesforce_deel__users') }}
 ),
 
@@ -186,6 +187,7 @@ final as (
         opportunity_owner.region as opportunity_owner_region,
         opportunity_owner.sub_region as opportunity_owner_sub_region,
         opportunity_owner.segment as opportunity_owner_segment,
+        opportunity_owner.sub_segment as opportunity_owner_sub_segment,
         opportunities.lost_reason,
         opportunities.lost_sub_reason,
         opportunities.loss_detail,

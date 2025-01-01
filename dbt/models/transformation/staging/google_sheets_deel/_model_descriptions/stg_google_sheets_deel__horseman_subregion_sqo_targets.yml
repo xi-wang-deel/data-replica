@@ -10,16 +10,6 @@ models:
       Ingestion of this sheet, owned by mario.benitez@deel.com : 
       https://docs.google.com/spreadsheets/d/1EZdxRz_X_RICbB1ZTvNx9maj9mfzQaLCiQeWNYHdGbw/edit#gid=0
 
-    data_tests:
-      - dbt_utils.unique_combination_of_columns:
-          combination_of_columns:
-            - target_month
-            - region
-            - subregion
-            - segment
-            - qualifying_source_category
-            - product
-
     columns:
       - name: unique_key
         description: |
@@ -59,3 +49,20 @@ models:
       - name: mrr_target
         description: |
           {{ doc("stg_google_sheets_deel__horseman_subregion_sqo_targets__mrr_target") }}
+
+      - name: opportunities_new_logo_sales_qualified_target
+        description: |
+          {{ doc("stg_google_sheets_deel__horseman_subregion_sqo_targets__opportunities_new_logo_sales_qualified_target") }}
+
+      - name: expected_mrr_new_logo_target
+        description: |
+          {{ doc("stg_google_sheets_deel__horseman_subregion_sqo_targets__expected_mrr_new_logo_target") }}
+
+      - name: opportunities_cross_sell_sales_qualified_target
+        description: |
+          {{ doc("stg_google_sheets_deel__horseman_subregion_sqo_targets__opportunities_cross_sell_sales_qualified_target") }}
+
+      - name: expected_mrr_cross_sell_target
+        description: |
+          {{ doc("stg_google_sheets_deel__horseman_subregion_sqo_targets__expected_mrr_cross_sell_target") }}
+      

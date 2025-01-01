@@ -31,3 +31,5 @@ Sales Qualified Opportunity(SQO) target value
 {% docs stg_google_sheets_deel__horseman_subregion_sqo_targets__mrr_target %}
 Expected MRR target value
 {% enddocs %}
+
+

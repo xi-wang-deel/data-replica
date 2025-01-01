@@ -180,16 +180,22 @@ final as (
         gtm.paid_marketing_acquisition_cost,
         gtm.paid_marketing_awareness_cost,
         gtm.paid_marketing_consideration_cost,
+
+        -- Headcount
         gtm.ae_active,
         gtm.gwc_active,
         gtm.sdr_active,
         gtm.ae_ramped,
         gtm.gwc_ramped,
         gtm.sdr_ramped,
+
+        -- Contracts
         cmm.contracts_active_monthly,
         cmm.contracts_new,
         cmm.contracts_ended,
         cmm.contracts_generating_revenue,
+
+        -- Revenue
         cmm.revenue_usd,
         cmm.saas_revenue_usd,
         cmm.saas_revenue_deel_governed_usd,
@@ -201,11 +207,15 @@ final as (
         cmm.cross_sell_saas_revenue_usd,
         cmm.existing_business_saas_revenue_usd,
         cmm.existing_business_saas_revenue_usd_mom,
+
+        -- Organizations
         cmm.active_organizations,
         cmm.rev_contributing_organizations,
         cmm.payable_organizations,
         cmm.new_organizations,
         cmm.cross_sell_organizations,
+
+        -- Retention
         gtm.saas_revenue_usd_12m,
         gtm.saas_revenue_usd_0m,
         gtm.least_saas_revenue_usd_0m_12m,
@@ -224,11 +234,21 @@ final as (
         gtm.products_active_12m_orgs_above_500_usd,
         gtm.products_churned_in_next_12m_orgs_above_500_usd,
         gtm.products_won_back_in_next_12m_orgs_above_500_usd,
-        gtm.opportunities_new_business_sales_qualified_target,
-        gtm.expected_mrr_new_business_sales_qualified_target,
+
+        -- Targets
+        gtm.opportunities_new_logo_sales_qualified_target,
+        gtm.expected_mrr_new_logo_target,
+        gtm.opportunities_cross_sell_sales_qualified_target,
+        gtm.expected_mrr_cross_sell_target,
+        gtm.revenue_new_logo_target,
+        gtm.organizations_new_logo_target,
+        gtm.revenue_cross_sell_target,
+        gtm.organizations_cross_sell_target,
+        gtm.revenue_expansion_target,
         gtm.saas_revenue_target,
-        gtm.opportunities_new_business_closed_won_target,
         gtm.ae_ramped_target,
+
+        -- Sessions
         gtm.website_sessions,
         gtm.user_sessions,
         gtm.mobile_app_sessions,

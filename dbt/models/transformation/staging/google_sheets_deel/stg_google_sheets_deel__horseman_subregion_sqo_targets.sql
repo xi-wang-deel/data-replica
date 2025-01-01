@@ -6,37 +6,33 @@
     tags = ['daily']
 ) }}
 
-with final as (
+with targets as (
     select
-        {{ dbt_utils.generate_surrogate_key(['to_date(month)', 'sub_region', 'segment', 'horseman', 'product']) }} as unique_key,
         -- Timestamps
         to_date(month) as target_month,
         -- Strings
         region,
-        sub_region as subregion,
+        sub_region,
         segment,
+        iff(segment = 'SMB', 'SMB2', segment) as sub_segment,
         horseman as qualifying_source_category,
-        case
-            when horseman in ('Inbound Marketing Direct', 'Inbound Product')
-                then 'Marketing'
-            when horseman = 'Outbound AE'
-                then 'AE'
-            when
-                horseman in (
-                    'Outbound SDR', 'Inbound Marketing Influenced', 'Inbound Marketing Influenced Demo',
-                    'Inbound Partner Influenced'
-                )
-                then 'SDR'
-            when horseman = 'Inbound Partner'
-                then 'Partner'
-            else 'Other'
-        end as qualifying_horseman,
-        product,
+        lower(product) as primary_product_code,
         -- Numerics
-        sqo_target,
-        mrr_target
+        coalesce(sqo_target, 0) as opportunities_new_logo_sales_qualified_target,
+        coalesce(mrr_target, 0) as expected_mrr_new_logo_target,
+        null as opportunities_cross_sell_sales_qualified_target,
+        null as expected_mrr_cross_sell_target
+
     from {{ source('google_sheets', 'horseman_subregion_sqo_targets') }}
     where plan_version = '2024-10-01'
+),
+
+final as (
+    select
+        {{ dbt_utils.generate_surrogate_key(['target_month', 'region', 'sub_region', 'segment', 'sub_segment', 'qualifying_source_category',
+            'primary_product_code']) }} as unique_key,
+        *
+    from targets
 )
 
 select *

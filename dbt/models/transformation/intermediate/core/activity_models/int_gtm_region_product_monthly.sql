@@ -13,7 +13,7 @@
 with date_base as ( -- import month values for date spine
     select distinct date_trunc(month, date) as date
     from {{ ref('int_date') }}
-    where date <= current_date()
+    where date <= current_date() + interval '12 months'
 ),
 
 -- Import CTEs
@@ -228,9 +228,13 @@ final as (
         ds.segment,
         ds.business_unit,
         ds.primary_product_code,
+
+        -- Prospects
         am.accounts_marketing_qualified,
         am.accounts_sales_ready,
         am.accounts_sales_working,
+
+        -- Opportunities
         osq.opportunities_sales_qualified,
         oc.opportunities_closed,
         oc.opportunities_closed_won,
@@ -259,16 +263,22 @@ final as (
                 oc.expected_mrr_{{ opportunity_type }}_{{ horseman }}_closed_won,
             {% endfor %}
         {% endfor %}
+
+        -- Paid Marketing Cost
         mc.paid_marketing_cost,
         mc.paid_marketing_acquisition_cost,
         mc.paid_marketing_awareness_cost,
         mc.paid_marketing_consideration_cost,
+
+        -- Headcount
         sh.ae_active,
         sh.gwc_active,
         sh.sdr_active,
         sh.ae_ramped,
         sh.gwc_ramped,
         sh.sdr_ramped,
+
+        -- Retention
         rc.saas_revenue_usd_12m,
         rc.saas_revenue_usd_0m,
         rc.least_saas_revenue_usd_0m_12m,
@@ -287,10 +297,19 @@ final as (
         rc.products_active_12m_orgs_above_500_usd,
         rc.products_churned_in_next_12m_orgs_above_500_usd,
         rc.products_won_back_in_next_12m_orgs_above_500_usd,
-        t.opportunities_new_business_sales_qualified_target,
-        t.expected_mrr_new_business_sales_qualified_target,
+
+        -- Targets
+        t.opportunities_new_logo_sales_qualified_target,
+        t.expected_mrr_new_logo_target,
+        t.opportunities_cross_sell_sales_qualified_target,
+        t.expected_mrr_cross_sell_target,
+        t.revenue_new_logo_target,
+        t.organizations_new_logo_target,
+        t.revenue_cross_sell_target,
+        t.organizations_cross_sell_target,
+        t.revenue_expansion_target,
         t.saas_revenue_target,
-        t.opportunities_new_business_closed_won_target,
+
         t.ae_ramped_target,
         s.website_sessions,
         s.user_sessions,
