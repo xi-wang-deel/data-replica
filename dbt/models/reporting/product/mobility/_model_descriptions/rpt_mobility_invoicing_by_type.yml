@@ -9,8 +9,7 @@ models:
       Description: This report combines invoices, invoice line item data, and Mobility operational data from VIA / WAV tables.
 
     columns:
-      - name: invoice_id
-        description: "Unique Key for each row"
+      - name: unique_key
         data_tests:
           - unique
           - not_null

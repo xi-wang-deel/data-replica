@@ -60,6 +60,7 @@ line_items as (
 
 invoices as (
     select
+        {{ dbt_utils.generate_surrogate_key(['r.invoice_id', 'r.invoice_issued_at']) }} as unique_key,
         r.invoice_id,
         r.invoice_issued_at,
         q.quote_id,
