@@ -260,6 +260,14 @@ view: +dim_contracts {
       drill_fields: [detail*]
     }
 
+  measure: count_active_contracts {
+    type: count
+    filters: [is_active_now: "yes"]
+    group_label: "Contract Info measures"
+    description: "Count of contracts where is_active_now is true"
+    drill_fields: [detail*]
+  }
+
     measure: count_contracts_w_visa {
       type: count
       group_label: "Contract Info measures"

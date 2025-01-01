@@ -451,6 +451,13 @@ explore: fact_managed_hr_activations {
     relationship: many_to_one
     sql_on: ${fact_managed_hr_activations.organization_id} = ${dim_organization.organization_id} ;;
   }
+
+  join: dim_contracts {
+    view_label: "Contracts"
+    relationship: one_to_many
+    sql_on: ${fact_managed_hr_activations.country_code} = ${dim_contracts.country} and ${fact_managed_hr_activations.organization_id} = ${dim_contracts.organization_id} ;;
+    fields: [dim_contracts.admin_dash_link, dim_contracts.country, dim_contracts.contract_type_main, dim_contracts.count, dim_contracts.is_active_now, dim_contracts.contract_type, dim_contracts.count_active_contracts]
+  }
 }
 
 
