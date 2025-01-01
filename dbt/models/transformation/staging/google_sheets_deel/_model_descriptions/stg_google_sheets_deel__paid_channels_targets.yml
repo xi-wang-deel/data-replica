@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_google_sheets_deel__paid_channels_targets
+    config:
+      group: marketing
     description: |
       Data Owner: Ramazan Basaran, Revenue & Growth
 
@@ -10,14 +12,12 @@ models:
       Ingestion of this sheet, owned by ramazan.basaran@deel.com : 
       https://docs.google.com/spreadsheets/d/1z9Ul7Ehnz_QvR0-BuJwAEC5PuSHr3evPG7E3TxjMAOM/edit?pli=1#gid=0
 
-    data_tests:
-      - dbt_utils.unique_combination_of_columns:
-          combination_of_columns:
-            - target_month
-            - region_tier
-            - channel
-
     columns:
+      - name: unique_key
+        data_tests:
+          - unique
+          - not_null
+
       - name: target_month
         description: |
           {{ doc("google_sheets_deel_paid_channels_targets__target_month") }}
