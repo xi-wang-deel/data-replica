@@ -629,13 +629,40 @@ view: +fact_region_segment_product_monthly {
     description: "Distinct count of organizations with their first issued invoice where revenue_type = 'SaaS Subscription' in the observed time-frame"
   }
 
-  measure: opportunities_new_business_sales_qualified_target {
+  measure: opportunities_new_logo_sales_qualified_target {
     group_label: "Targets"
-    label: "# Opps NewBiz Sales Qualified Target"
+    label: "# Opps New Logo Sales Qualified Target"
     type: number
-    sql: case when ${has_product} then ${opportunities_new_business_sales_qualified_target_non_additive}
-      else ${fact_region_segment_monthly.opportunities_new_business_sales_qualified_target} end ;;
-    description: "Distinct count of organizations with their first issued invoice where revenue_type = 'SaaS Subscription' in the observed time-frame"
+    sql: case when ${has_product} then ${opportunities_new_logo_sales_qualified_target_non_additive}
+      else ${fact_region_segment_monthly.opportunities_new_logo_sales_qualified_target} end ;;
+    description: "Target for new logo opps sales qualified in the observed timeframe"
+  }
+
+  measure: opportunities_cross_sell_sales_qualified_target {
+    group_label: "Targets"
+    label: "# Opps Sales Qualified Target - xSell"
+    type: number
+    sql: case when ${has_product} then ${opportunities_cross_sell_sales_qualified_target_non_additive}
+      else ${fact_region_segment_monthly.opportunities_cross_sell_sales_qualified_target} end ;;
+    description: "Target for cross-sell opps sales qualified in the observed timeframe"
+  }
+
+  measure: organizations_new_logo_target {
+    group_label: "Targets"
+    label: "# Organizations Target - New Logo"
+    type: number
+    sql: case when ${has_product} then ${organizations_new_logo_target_non_additive}
+      else ${fact_region_segment_monthly.organizations_new_logo_target} end ;;
+    description: "Target for new logo orgs in the observed timeframe"
+  }
+
+  measure: organizations_cross_sell_target {
+    group_label: "Targets"
+    label: "# Organizations Target - Cross-Sell"
+    type: number
+    sql: case when ${has_product} then ${organizations_cross_sell_target_non_additive}
+      else ${fact_region_segment_monthly.organizations_cross_sell_target} end ;;
+    description: "Target for cross-sell orgs in the observed timeframe"
   }
 
   measure: website_sessions {

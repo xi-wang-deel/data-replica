@@ -530,14 +530,28 @@ Details here: https://docs.google.com/document/d/1nqUmA7dPXSB-UMU5s0KlD7lZ2RupV-
     sql: ${TABLE}.resource_download_sessions ;;
   }
 
-
-  measure: expected_mrr_new_business_sales_qualified_target {
-    group_label: "Targets"
-    label: "$ eMRR NewBiz Sales Qualified Target"
+  measure: opportunities_new_logo_sales_qualified_target_non_additive {
+    hidden: yes
     type: sum
-    sql: ${TABLE}.expected_mrr_new_business_sales_qualified_target ;;
-    description: "Target $ Expected MRR for New Business sales qualified opportunities"
-    value_format_name: usd_0
+    sql: ${TABLE}.opportunities_new_logo_sales_qualified_target ;;
+  }
+
+  measure: opportunities_cross_sell_sales_qualified_target_non_additive {
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.opportunities_cross_sell_sales_qualified_target ;;
+  }
+
+  measure: organizations_new_logo_target_non_additive {
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.organizations_new_logo_target ;;
+  }
+
+  measure: organizations_cross_sell_target_non_additive {
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.organizations_cross_sell_target ;;
   }
 
   measure: saas_revenue_target {
@@ -549,12 +563,49 @@ Details here: https://docs.google.com/document/d/1nqUmA7dPXSB-UMU5s0KlD7lZ2RupV-
     value_format_name: usd_0
   }
 
-  measure: opportunities_new_business_closed_won_target {
+  measure: expected_mrr_new_logo_target {
     group_label: "Targets"
-    label: "# Opps NewBiz Closed Won Target"
+    label: "$ eMRR Target - New Logo"
     type: sum
-    sql: ${TABLE}.opportunities_new_business_closed_won_target ;;
-    description: "Target for closed won New Business Opportunities"
+    sql: ${TABLE}.expected_mrr_new_logo_target ;;
+    description: "Target for total $ expected MRR for all sales qualified new logo opportunities"
+    value_format_name: usd_0
+  }
+
+  measure: expected_mrr_cross_sell_target {
+    group_label: "Targets"
+    label: "$ eMRR Target - Cross-Sell"
+    type: sum
+    sql: ${TABLE}.expected_mrr_cross_sell_target ;;
+    description: "Target for total $ expected MRR for all sales qualified cross-sell opportunities"
+    value_format_name: usd_0
+  }
+
+  measure: revenue_new_logo_target {
+    group_label: "Targets"
+    label: "$ Revenue Target - New Logo"
+    type: sum
+    sql: ${TABLE}.revenue_new_logo_target ;;
+    description: "$ target for new logo revenue"
+    value_format_name: usd_0
+  }
+
+  measure: revenue_cross_sell_target {
+    group_label: "Targets"
+    label: "$ Revenue Target - Cross-Sell"
+    type: sum
+    sql: ${TABLE}.revenue_cross_sell_target ;;
+    description: "$ target for cross-sell revenue"
+    value_format_name: usd_0
+  }
+
+  measure: revenue_expansion_target {
+    group_label: "Targets"
+    label: "$ Revenue Target - Expansion"
+    type: sum
+    sql: ${TABLE}.revenue_expansion_target ;;
+    description: "$ target for expansion revenue"
+    value_format_name: usd_0
   }
 
   measure: ae_ramped_target {

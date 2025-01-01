@@ -353,32 +353,9 @@ explore: salesforce_opportunities {
 
 explore: horseman_subregion_sqo_targets {
   view_label: "SQO vs Target Performance"
-  join: salesforce_opportunities {
-    relationship: one_to_many
-    fields: [salesforce_opportunities.num_sales_qualified_opportunities,
-      salesforce_opportunities.expected_mrr,
-      salesforce_opportunities.sales_qualified_date,
-      salesforce_opportunities.sales_qualified_day_of_month]
-    sql_on: ${horseman_subregion_sqo_targets.region} = ${salesforce_opportunities.opportunity_owner_region}
-      and ${horseman_subregion_sqo_targets.subregion} = ${salesforce_opportunities.opportunity_owner_sub_region}
-      and ${horseman_subregion_sqo_targets.qualifying_source_category} = ${salesforce_opportunities.qualifying_source_category}
-      and ${horseman_subregion_sqo_targets.target_month} = ${salesforce_opportunities.sales_qualified_month}
-      and ${horseman_subregion_sqo_targets.segment} = ${salesforce_opportunities.opportunity_owner_segment}
-      and ${salesforce_opportunities.opportunity_type} = 'New Business'
-      and ${salesforce_opportunities.sales_qualified_date} < current_date ;;
-  }
-  join: salesforce_opportunity_line_items {
-    relationship: one_to_many
-    fields: [salesforce_opportunity_line_items.num_sqo,
-      salesforce_opportunity_line_items.expected_mrr]
-    sql_on: ${horseman_subregion_sqo_targets.region} = ${salesforce_opportunity_line_items.opportunity_owner_region}
-          and ${horseman_subregion_sqo_targets.subregion} = ${salesforce_opportunity_line_items.opportunity_owner_sub_region}
-          and ${horseman_subregion_sqo_targets.qualifying_source_category} = ${salesforce_opportunity_line_items.qualifying_source_category}
-          and ${horseman_subregion_sqo_targets.target_month} = ${salesforce_opportunity_line_items.sales_qualified_month}
-          and ${horseman_subregion_sqo_targets.segment} = ${salesforce_opportunity_line_items.opportunity_owner_segment}
-          and ${horseman_subregion_sqo_targets.product} = ${salesforce_opportunity_line_items.product_code_grouped}
-          and ${salesforce_opportunity_line_items.lifecycle_opportunity_line_item_type} = 'New Business'
-          and ${salesforce_opportunity_line_items.sales_qualified_date} < current_date ;;
+  join: actuals_horseman_region_segment_daily {
+    relationship: one_to_one
+    sql_on: ${horseman_subregion_sqo_targets.unique_key} = ${actuals_horseman_region_segment_daily.unique_key} ;;
   }
 }
 

@@ -268,9 +268,27 @@ view: fact_region_segment_monthly {
     description: ""
   }
 
-  measure: opportunities_new_business_sales_qualified_target {
+  measure: opportunities_new_logo_sales_qualified_target {
     type: sum
-    sql: ${TABLE}.opportunities_new_business_sales_qualified_target ;;
+    sql: ${TABLE}.opportunities_new_logo_sales_qualified_target ;;
+    description: ""
+  }
+
+  measure: opportunities_cross_sell_sales_qualified_target {
+    type: sum
+    sql: ${TABLE}.opportunities_cross_sell_sales_qualified_target ;;
+    description: ""
+  }
+
+  measure: organizations_new_logo_target {
+    type: sum
+    sql: ${TABLE}.organizations_new_logo_target ;;
+    description: ""
+  }
+
+  measure: organizations_cross_sell_target {
+    type: sum
+    sql: ${TABLE}.organizations_cross_sell_target ;;
     description: ""
   }
 

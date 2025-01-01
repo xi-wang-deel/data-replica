@@ -1288,6 +1288,46 @@ view: salesforce_opportunities {
     value_format_name: usd_0
   }
 
+  measure: expected_mrr_new_logo {
+    type: sum
+    label: "$ Expected MRR - New Logo"
+    sql: ${TABLE}."EXPECTED_MRR" ;;
+    filters: [
+      opportunity_type_gtm: "new_logo"
+    ]
+    value_format_name: usd_0
+  }
+
+  measure: expected_mrr_cross_sell {
+    type: sum
+    label: "$ Expected MRR - Cross-Sell"
+    sql: ${TABLE}."EXPECTED_MRR" ;;
+    filters: [
+      opportunity_type_gtm: "cross_sell"
+    ]
+    value_format_name: usd_0
+  }
+
+  measure: num_sqo_new_logo {
+    label: "# SQO - New Logo"
+    type: count_distinct
+    sql: ${opportunity_id} ;;
+    filters: [salesforce_opportunities.sales_qualified_date: "-NULL",
+      opportunity_type_gtm: "new_logo"
+    ]
+    description: "Count of sales qualified new logo opportunities"
+  }
+
+  measure: num_sqo_cross_sell {
+    label: "# SQO - Cross-Sell"
+    type: count_distinct
+    sql: ${opportunity_id} ;;
+    filters: [salesforce_opportunities.sales_qualified_date: "-NULL",
+      opportunity_type_gtm: "cross_sell"
+    ]
+    description: "Count of sales qualified cross-sell opportunities"
+  }
+
   measure: tcv_usd {
     label: "$ TCV"
     group_label: "MRR / ARR / Forecasts"
