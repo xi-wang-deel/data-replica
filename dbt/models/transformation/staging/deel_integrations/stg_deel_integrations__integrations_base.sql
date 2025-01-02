@@ -12,7 +12,8 @@
 {% set irrelevant_apps = 
     'ipad hris', 'abc app', 'apideckapp2', 'rainy october', 'personal type app',
     'local - easop', 'rocket hr', 'ted//khizar', 'tresio (next)',
-    'july 26 | org', 'july 4 org | full scope', 'jan 10'
+    'july 26 | org', 'july 4 org | full scope', 'jan 10', '_june 7', 'jul 30 d',
+    'jullyyy 14', 'june 18', 'june 24'
 %}
 
 with integrations as (
@@ -23,7 +24,7 @@ with integrations as (
 
     -- excluding irrelevant apps
     and (
-        not (lower(trim(name)) like any ('%demo%', '%dev%', '%test%', '%debug%', '%staging%', '%qa%'))
+        not (lower(trim(name)) like any ('%demo%', '%dev%', '%test%', '%debug%', '%staging%', '%qa%', '%sandbox%', '%local%'))
         and lower(trim(name)) not in {{ irrelevant_apps }}
     )
 
