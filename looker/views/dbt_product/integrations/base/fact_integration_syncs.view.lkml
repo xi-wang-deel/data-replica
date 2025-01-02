@@ -121,6 +121,16 @@ view: fact_integration_syncs {
     description: "Type of error based on error message content."
   }
 
+  dimension: error_category {
+    type: string
+    sql: ${TABLE}.error_category ;;
+    description: "Categorizes errors for GP and accounting errors as follows:
+    - 'client preventable error': errors caused by incomplete or incorrect client-provided data or configurations.
+    - 'product preventable error': system-related errors, fixable through product enhancements.
+    - 'undefined error': ambiguous errors.
+    - 'uncategorized': unclassified errors."
+  }
+
   dimension: is_synced {
     type: yesno
     sql: ${TABLE}.is_synced ;;
