@@ -7,7 +7,9 @@
 
 
 with credits as (
-    select *
+    select
+        * exclude (crediting_date),
+        crediting_date::timestamp_tz as t_crediting_date --this is needed as the daily snapshot cannot have a data type change
     from {{ ref('int_sales_crediting_arr_union') }}
 ),
 
@@ -29,8 +31,8 @@ final as (
         c.contract_category,
         c.crediting_value_rule,
         c.revenue_stream_id,
-        c.crediting_date,
-        date_trunc(month, c.crediting_date) as crediting_month,
+        c.t_crediting_date as crediting_date,
+        date_trunc(month, c.t_crediting_date) as crediting_month,
         c.crediting_mrr,
         c.crediting_mrr * 12 as crediting_arr,
 
@@ -41,8 +43,8 @@ final as (
         (bo.account_id is not null) as is_admin_synced,
         coalesce(bo.account_name, bo.name) as company_name,
         case
-            when c.crediting_date = current_date then dateadd(day, -1, c.crediting_date)
-            else c.crediting_date
+            when c.t_crediting_date = current_date then dateadd(day, -1, c.t_crediting_date)
+            else c.t_crediting_date
         end as current_date_crediting_date, -- this is needed to make sure we have data for the current day. We need the data at the end of each day but for the current day we take the latest snapshot in daily
         c.contract_id_str
 
