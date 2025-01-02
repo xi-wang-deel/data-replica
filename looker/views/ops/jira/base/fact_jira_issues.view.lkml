@@ -2477,10 +2477,17 @@ dimension_group: sla_starting_timer{
     Business Owner: nadia.alaee@deel.com"
   }
 
-  dimension: customfield_17710_requested_date_gsc_to_fill_in {
-    type: date
-    label: "GSC Requested Date"
+  dimension_group: customfield_17710_requested_date_gsc_to_fill_in {
+    type: time
+    label: "GSC Requested at"
     group_label: "GSC"
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
     sql: ${TABLE}.customfield_17710_requested_date_gsc_to_fill_in ;;
     description: "GSC Project: GSC Requested date GSC to fill in -
     Source: JIRA customfield_17710 -
