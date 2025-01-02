@@ -174,8 +174,8 @@ website_touchpoints as (
 campaign_touchpoints as (
     select
         coalesce(prospects_contacts.prospect_id, prospects_leads.prospect_id) as prospect_id,
-        max(prospects_contacts.contact_id) as contact_id,
-        max(prospects_contacts.account_id) as account_id,
+        coalesce(prospects_contacts.contact_id, prospects_leads.contact_id) as contact_id,
+        coalesce(prospects_contacts.account_id, prospects_leads.account_id) as account_id,
         sf_touches.salesforce_campaign_id,
         'salesforce' as touchpoint_source,
         sf_touches.utm_source,
