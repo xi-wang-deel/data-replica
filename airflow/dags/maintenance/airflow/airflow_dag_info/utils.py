@@ -99,7 +99,7 @@ class AirflowDagInfoUtils():
 
         for dag_task in dag.tasks:
 
-            if dag_task.operator_name not in ("CustomBashOperator", "BashOperator"):
+            if dag_task.operator_name not in ("CustomBashOperator", "BashOperator", "DbtCoreOperator"):
                 continue
 
             try:
@@ -113,7 +113,10 @@ class AirflowDagInfoUtils():
 
                 dag_task.render_template_fields(task_context)
 
-                task_command = getattr(dag_task, "bash_command", None)
+                if dag_task.operator_name == 'DbtCoreOperator':
+                    task_command = getattr(dag_task, "dbt_command", None)
+                else:
+                    task_command = getattr(dag_task, "bash_command", None)
 
                 dbt_command = AirflowDagInfoUtils.extract_dbt_commands(task_command)
                 dbt_tag = AirflowDagInfoUtils.extract_dbt_tags(task_command)

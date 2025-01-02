@@ -9,9 +9,10 @@ from airflow.decorators import dag, task
 from dag_owners.owners import get_owner
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.utils.snowflake_utils import snowflake_connection
+from deel_custom_packages.utils.dbt_utils import dbt_post_execution_callback
 from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
-from deel_custom_packages.operators.bash import CustomBashOperator
+from deel_custom_packages.operators.dbt import DbtCoreOperator
 
 from maintenance.airflow.airflow_logs.utils import (
     get_task_instances_from_airflow,
@@ -136,12 +137,16 @@ def airflow_logs():
 
         return "Loaded {} records into {}".format(len(records), target_table)
 
+    dbt_objs = DbtCoreOperator(
+        task_id="dbt_objs",
+        dbt_command=f"dbt --use-experimental-parser build -s tag:airflow {DBT_CONFIG}",
+        on_failure_callback=dbt_post_execution_callback,
+        on_success_callback=dbt_post_execution_callback
+    )
+
     max_date = get_min_date()
     logs = get_logs(max_date)
-    load_snowflake(logs) >> CustomBashOperator(
-        task_id="dbt_objs",
-        bash_command=f"dbt --use-experimental-parser --no-write-json build -s tag:airflow {DBT_CONFIG}",
-    )
+    load_snowflake(logs) >> dbt_objs
 
 
 dag = airflow_logs()

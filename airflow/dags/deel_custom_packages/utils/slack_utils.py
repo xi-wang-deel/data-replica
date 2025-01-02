@@ -272,12 +272,36 @@ class SlackMessages:
                     channel=slack_channel,
                 )
 
-    def send_dbt_failure_alert(self, context):
+    def send_dbt_failure_alert(
+        self,
+        context,
+        use_custom_dbt_target_path: bool = False,
+        custom_dbt_target_path: str = None
+    ):
         """
-        function to be used with the param on_call_failure on the dbt build tasks
+            Check the dbt target outputs looking for execution failures and warnings
+
+            Args:
+                context: Airflow task execution context.
+                use_custom_dbt_target_path (bool): A boolean flag, when true, uses the custom dbt target path,
+                                                   depending on the value provided at custom_dbt_target_path.
+                custom_dbt_target_path (str): A string containing the custom dbt target path, when None if
+                                              use_custom_dbt_target_path is true will be replaced by
+                                              {os.getenv("DBT_TARGET_PATH")}/{dag_id}.
+
+            Returns:
+                None
         """
-        dbt_target = os.getenv("DBT_TARGET_PATH")
-        ti = context["task_instance"]
+
+        ti: TaskInstance = context["task_instance"]
+
+        if use_custom_dbt_target_path and custom_dbt_target_path:
+            dbt_target = custom_dbt_target_path
+        elif use_custom_dbt_target_path and not custom_dbt_target_path:
+            dbt_target = f'{os.getenv("DBT_TARGET_PATH")}/{ti.dag_id}'
+        else:
+            dbt_target = os.getenv("DBT_TARGET_PATH")
+
         log_url = context.get("dag_run").get_task_instance(ti.task_id).log_url
         channel = "C06BXR86VJ7" if self.is_prod else TEST_SLACK_CHANNEL  # data-pipeline-error-alerts
         msg = (

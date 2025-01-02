@@ -1,4 +1,5 @@
 import os
+import shutil
 import inspect
 import logging
 import glob
@@ -20,6 +21,19 @@ class OSUtils:
         """
         log.info(f"Removing {path} from Airflow local storage.")
         os.remove(path=path)
+
+    @staticmethod
+    def remove_directory(path: str) -> None:
+        """
+        Removes temporary directories after processing.
+        Args:
+            path: The path to the directory to be purged.
+
+        Returns:
+            None
+        """
+        log.info(f"Removing {path} from Airflow local storage.")
+        shutil.rmtree(path, ignore_errors=False)
 
     @staticmethod
     def list_files(path: str, pattern: str = "*") -> list:

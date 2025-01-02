@@ -1,11 +1,12 @@
 import json
 import os
+
 from collections import namedtuple
 from collections.abc import Iterable
 from typing import Optional, List, Tuple, Union
 
 from airflow import DAG
-from airflow.models import Variable
+from airflow.models import Variable, TaskInstance
 from airflow.models.dag import DagContext
 from airflow.utils.task_group import TaskGroup
 from airflow.models.taskmixin import TaskMixin
@@ -14,7 +15,7 @@ from deel_custom_packages.utils.airflow_utils import log
 from deel_custom_packages.utils.dbt_log_parser import DBTLogParser
 from deel_custom_packages.utils.aws_utils import S3Interface, download_file_from_s3
 from deel_custom_packages.operators.bash import CustomBashOperator
-
+from deel_custom_packages.utils.os_utils import OSUtils
 
 DBT_HOME = Variable.get("dbt_home", None)
 DBT_CONFIG = f"--profiles-dir {DBT_HOME} --project-dir {DBT_HOME}"
@@ -52,6 +53,51 @@ def get_snapshot_tables_from_manifest():
             "unique_key": unique_key,
         }
     return dbt_snapshot_keys
+
+
+def dbt_post_execution_callback(
+    context,
+    send_failure_alerts: bool = True,
+    wipe_target_path: bool = True,
+    dbt_target_path: str = None
+):
+    """
+        A callback function which is invoked after DbtCore Operator executions
+        this method will call the send_dbt_failures method from Slack utils package
+        as well as remove the dbt target path assets.
+
+        Args:
+            send_failure_alerts (bool): When true invoke the send_dbt_failures method.
+            wipe_target_path (bool): When true clean the assets generated in the dbt target folder.
+            dbt_target_path (str): The custom dbt target path, when not set it will be replaced by
+                                   {os.getenv("DBT_TARGET_PATH")}/{ti.dag_id}.
+
+        Returns:
+            None
+    """
+    # Imported inner method due to circular references, these classes must be reviewed
+    from deel_custom_packages.utils.slack_utils import slack
+
+    log.info("Executing dbt post execution callback.")
+
+    ti: TaskInstance = context["task_instance"]
+    dbt_target_path = dbt_target_path if dbt_target_path else f'{os.getenv("DBT_TARGET_PATH")}/{ti.dag_id}'
+
+    if send_failure_alerts:
+        log.info("Calling dbt post execution send_dbt_failure_alert function form slack utils.")
+
+        slack.send_dbt_failure_alert(
+            context=context,
+            use_custom_dbt_target_path=True,
+            custom_dbt_target_path=dbt_target_path
+        )
+
+    if wipe_target_path:
+        log.info(f"Cleaning dbt outputs adter execution from {dbt_target_path}.")
+
+        OSUtils.remove_directory(
+            path=dbt_target_path
+        )
 
 
 class DbtTaskGenerator(TaskMixin):
@@ -242,6 +288,7 @@ def get_manifest_generated_timestamp(manifest_path):
 def download_latest_manifest():
     """
     Downloads the latest manifest from S3 to DBT_TARGET_PATH, replacing the current version if exists.
+
     """
     dbt_path = os.getenv("DBT_TARGET_PATH")
     s3_path = "airflow/dags/dbt/target/"
