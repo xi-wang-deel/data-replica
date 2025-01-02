@@ -115,7 +115,7 @@ aggregated as (
         platform_source,
         platform_medium,
         {{ dbt_utils.generate_surrogate_key(
-            ['platform_medium', 'platform_source', 'is_searchbrand_type', 'is_abm_campaign']
+            ['platform_medium', 'is_searchbrand_type', 'is_abm_campaign']
         ) }} as marketing_program_unique_key,
         budget_team,
         max(campaign_id) as campaign_id,

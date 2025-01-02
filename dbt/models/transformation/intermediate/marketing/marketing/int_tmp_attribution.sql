@@ -106,7 +106,7 @@ touchpoints_opportunities as (
         o.opportunity_owner_sub_region,
         o.opportunity_owner_segment,
         twoi.* exclude (opportunity_id),
-        {{ dbt_utils.generate_surrogate_key(['twoi.utm_medium', 'twoi.utm_source', 'twoi.is_searchbrand_type', 'twoi.is_abm_campaign']) }} as marketing_program_unique_key,
+        {{ dbt_utils.generate_surrogate_key(['twoi.utm_medium', 'twoi.is_searchbrand_type', 'twoi.is_abm_campaign']) }} as marketing_program_unique_key,
         coalesce(count(twoi.touchpoint_id) over (partition by twoi.opportunity_id), 1) as opportunity_num_touches
     from
         opportunities as o

@@ -56,7 +56,7 @@ base as (
         coalesce(lower(split_part(split_part(utm_campaign, '_', 6), '-', 2)) = 'abm', false) as is_abm_campaign,
         -- campaign name part 3 is 'campaign type'
         coalesce(lower(split_part(utm_campaign, '_', 3)) = 'searchbrand', false) as is_searchbrand_type,
-        {{ dbt_utils.generate_surrogate_key(['utm_medium', 'utm_source', 'is_searchbrand_type', 'is_abm_campaign']) }}
+        {{ dbt_utils.generate_surrogate_key(['utm_medium', 'is_searchbrand_type', 'is_abm_campaign']) }}
             as marketing_program_unique_key,
         created_at,
         last_seen_at

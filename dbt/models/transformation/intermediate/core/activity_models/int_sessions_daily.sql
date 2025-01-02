@@ -21,11 +21,10 @@ with events as (
 marketing_programs as (
     select
         utm_medium,
-        utm_source,
         marketing_program,
         marketing_team
     from {{ ref('int_marketing_programs') }}
-    qualify row_number() over (partition by utm_medium, utm_source order by marketing_program asc) = 1
+    qualify row_number() over (partition by utm_medium order by marketing_program asc) = 1
 ),
 
 -- Get marketing program/team based on the first session event
@@ -37,9 +36,7 @@ sessions_programs as (
     from
         events as e
         inner join marketing_programs as mp
-            on
-                e.utm_source = mp.utm_source
-                and e.utm_medium = mp.utm_medium
+            on e.utm_medium = mp.utm_medium
     qualify row_number() over (partition by e.session_id order by e.event_at asc) = 1
 ),
 

@@ -178,7 +178,7 @@ lead_contact as (
 
 with_marketing_programs as (
     select
-        {{ dbt_utils.generate_surrogate_key(['lc.utm_medium', 'lc.utm_source', 'lc.is_searchbrand_type', 'lc.is_abm_campaign']) }}
+        {{ dbt_utils.generate_surrogate_key(['lc.utm_medium', 'lc.is_searchbrand_type', 'lc.is_abm_campaign']) }}
             as marketing_program_unique_key,
         lc.*,
         coalesce(u.region, 'no_region_attributed') as prospect_owner_region,

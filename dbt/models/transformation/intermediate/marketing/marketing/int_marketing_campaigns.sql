@@ -11,14 +11,7 @@ with business_units as (
 ),
 
 marketing_programs as (
-    select
-        {{ dbt_utils.generate_surrogate_key(['utm_medium',
-                                'utm_source',
-                                'is_searchbrand_type',
-                                'is_abm_campaign']
-                              ) }} as marketing_program_unique_key,
-        *
-    from {{ ref('marketing_program_mapping') }}
+    select * from {{ ref('int_marketing_programs') }}
 ),
 
 manual_inputs as (
@@ -58,7 +51,7 @@ braze_email_banner as (
     -- Braze emails for existing customers
     select
         email_sends.campaign_id,
-        'email' as utm_medium,
+        'email-lifecycle' as utm_medium,
         min(email_sends.send_time) as created_at,
         max(email_sends.send_time) as last_seen_at
     from {{ ref('stg_braze__email_send') }} as email_sends
@@ -68,7 +61,7 @@ braze_email_banner as (
 
     select
         banner_sends.campaign_id,
-        'banner' as utm_medium,
+        'banner-lifecycle' as utm_medium,
         min(banner_sends.send_time) as created_at,
         max(banner_sends.send_time) as last_seen_at
     from {{ ref('stg_braze__contentcard_send') }} as banner_sends
@@ -188,7 +181,6 @@ with_campaign_params as (
             when lower(campaign_group) in ('cycle', 'operat') then 'lifecycle'
         end as funnel_stage,
         {{ dbt_utils.generate_surrogate_key(['utm_medium',
-                                'utm_source',
                                 'is_searchbrand_type',
                                 'is_abm_campaign']
                               ) }} as marketing_program_unique_key
@@ -208,14 +200,14 @@ final as (
         coalesce(mp.marketing_program, 'no_marketing_program_attributed') as marketing_program,
         coalesce(mp.marketing_team, 'no_marketing_team_attributed') as marketing_team,
         iff(
-            mp.has_utm_content = true
+            wcp.utm_source in ('facebook', 'linkedin', 'tiktok', 'quora', 'peoplemanagingpeople', 'mvf-global', 'capterra')
             or mi.platform_source is not null, 1, 0
         ) as has_utm_content
     from with_campaign_params as wcp
         left join business_units as bu
             on wcp.campaign_category = bu.domain_product_name
         left join marketing_programs as mp
-            on wcp.marketing_program_unique_key = mp.marketing_program_unique_key
+            on wcp.marketing_program_unique_key = mp.unique_key
         left join manual_inputs as mi
             on wcp.utm_source = mi.platform_source
 )
