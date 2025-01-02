@@ -36,7 +36,11 @@ country_requirements as (
         'country' as assignment_type,
         c.employment_country as country_code,
         a.assignment_id,
-        coalesce(array_contains(c.employment_country::variant, a.non_mandatory_countries), true) as is_available_in_country,
+        case
+            when array_size(a.non_mandatory_countries) = 0
+                then true -- available for all countries
+            else array_contains(c.employment_country::variant, a.non_mandatory_countries) -- if only available in some countries then check which
+        end as is_available_in_country,
         coalesce(array_contains(c.employment_country::variant, a.mandatory_countries), true) as is_required_in_country,
         (
             a.is_required_for_country_assignments and is_required_in_country
