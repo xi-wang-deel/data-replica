@@ -791,7 +791,7 @@ sql_table_name:
     type: count_distinct
     sql: ${conversation_id} ;;
     group_label: "Chat Support Metrics"
-    filters: [user_category: "chat_support_client, chat_support_worker"]
+    filters: [user_category: "chat_support_client, chat_support_worker, deel_everywhere"]
     description: " Count of chat support conversations"
     drill_fields: [detail*]
   }
