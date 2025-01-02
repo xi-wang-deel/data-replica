@@ -1,7 +1,7 @@
 view: fincrime_duplicate_profiles {
   sql_table_name:
-  -- if dev -- dev_analytics.dbt_machine_learning.fincrime_duplicate_profiles
-  -- if prod -- analytics.dbt_machine_learning.fincrime_duplicate_profiles
+  -- if dev -- dev_analytics.data_science.fincrime_duplicate_profiles
+  -- if prod -- analytics.data_science.fincrime_duplicate_profiles
   ;;
 
 ##################

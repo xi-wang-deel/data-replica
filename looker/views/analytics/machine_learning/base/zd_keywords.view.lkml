@@ -1,7 +1,7 @@
 view: zd_keywords {
   sql_table_name:
-  -- if dev -- dev_analytics.dbt_machine_learning.zd_keywords
-  -- if prod -- analytics.dbt_machine_learning.zd_keywords
+  -- if dev -- dev_analytics.data_science.zd_keywords
+  -- if prod -- analytics.data_science.zd_keywords
   ;;
 
 ##################

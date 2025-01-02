@@ -1,7 +1,7 @@
 view: organization_product_recommendations {
   sql_table_name:
-  -- if dev -- dev_analytics.dbt_machine_learning.product_recs
-  -- if prod -- analytics.dbt_machine_learning.product_recs
+  -- if dev -- dev_analytics.data_science.product_recs
+  -- if prod -- analytics.data_science.product_recs
   ;;
 
 ##################

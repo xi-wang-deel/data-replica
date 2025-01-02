@@ -1,7 +1,7 @@
 view: zd_rca_groups {
   sql_table_name:
-  -- if dev -- dev_analytics.dbt_machine_learning.zd_rca_groups
-  -- if prod -- analytics.dbt_machine_learning.zd_rca_groups
+  -- if dev -- dev_analytics.data_science.zd_rca_groups
+  -- if prod -- analytics.data_science.zd_rca_groups
   ;;
 
 ##################
