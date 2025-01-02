@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: int_tmp_paid_search_keywords
+    config:
+      group: marketing
+
+    description: |
+      Intermediate model for paid keyword search data from Google and Bing, showing paid marketing kpis on a keyword, campaign, date level.
+
+    columns:
+      - name: unique_key
+        data_tests:
+          - unique
+          - not_null

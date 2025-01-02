@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: int_tmp_paid_search_keywords_conversions
+    config:
+      group: marketing
+    description: |
+
+      This model stores conversions from paid search marketing efforts. 
+
+    columns:
+      - name: unique_key
+        data_tests:
+          - unique
+          - not_null
+
+
+
