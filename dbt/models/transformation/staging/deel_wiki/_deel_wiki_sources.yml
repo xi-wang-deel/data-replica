@@ -27,9 +27,3 @@ sources:
       - name: pagehistory
       - name: pagehistorytags
       - name: settings
-
-  - name: dbt_machine_learning
-    database: transformation
-    tables:
-      - name: deel_ai_conversation_tag
-      - name: deel_ai_conversation_chat_support_tag

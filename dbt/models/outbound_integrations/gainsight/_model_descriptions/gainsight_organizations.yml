@@ -66,7 +66,7 @@ models:
 
       - name: churn_predicted_probability
         description: |
-          {{ doc("machine_learning_deel__org_churn_prediction_churn_predicted_probability") }}
+          {{ doc("stg_data_science_deel__org_churn_prediction__churn_predicted_probability") }}
 
       - name: average_ticket_sentiment
         description: |
@@ -338,7 +338,7 @@ models:
 
       - name: churn_predicted_at
         description: |
-          {{ doc("machine_learning_deel__org_churn_prediction_predicted_at") }}
+          {{ doc("stg_data_science_deel__org_churn_prediction__predicted_at") }}
 
       - name: deel_hr_first_adoption_date
         description: |

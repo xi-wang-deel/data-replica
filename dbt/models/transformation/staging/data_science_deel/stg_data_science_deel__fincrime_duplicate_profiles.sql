@@ -34,7 +34,7 @@ with final as (
         profile_id_has_active_contract,
 
         -- Timestamps
-        saved_at,
+        saved_at::date as saved_at,
 
         -- Semi-structured
         criteria

@@ -574,7 +574,7 @@ final as (
             on employment_terms.contract_id = avg_invoices.contract_id
         left join {{ ref('stg_deel_public__legal_entities') }} as le
             on employment_terms.client_legal_entity_id = le.legal_entity_id
-        left join {{ ref('stg_dbt_machine_learning__contract_jobtitle_cleaned') }} as cjc
+        left join {{ ref('stg_data_science_deel__contract_jobtitle_cleaned') }} as cjc
             on employment_terms.unique_key = cjc.unique_key
 )
 

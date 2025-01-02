@@ -36,7 +36,7 @@ with final as (
         -- Timestamps
         start_date,
         end_date,
-        saved_at
+        saved_at::date as saved_at
         -- Semi-structured
     from {{ source('data_science', 'salary_insights_contracts') }}
 )

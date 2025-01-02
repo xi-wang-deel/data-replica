@@ -7,7 +7,7 @@
 ) }}
 
 with final as (
-    select
+    select distinct
         -- IDs
         {{ dbt_utils.generate_surrogate_key(['country', 'country_code', 'company_size', 'product']) }} as unique_key,
 
@@ -24,7 +24,7 @@ with final as (
         -- Booleans
 
         -- Timestamps
-        saved_at
+        saved_at::date as saved_at
 
         -- Semi-structured
     from {{ source('data_science', 'prospects_product_recs') }}

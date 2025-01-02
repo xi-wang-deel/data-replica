@@ -313,27 +313,27 @@ models:
 
       - name: job_title_clean
         description: |
-          {{ doc("stg_dbt_machine_learning__contract_jobtitle_cleaned__job_title_clean") }}
+          {{ doc("stg_data_science_deel__contract_jobtitle_cleaned__job_title_clean") }}
 
       - name: job_title_clean_grouped
         description: |
-          {{ doc("stg_dbt_machine_learning__contract_jobtitle_cleaned__job_title_clean_grouped") }}          
+          {{ doc("stg_data_science_deel__contract_jobtitle_cleaned__job_title_clean_grouped") }}          
 
       - name: seniority_level_clean
         description: |
-          {{ doc("stg_dbt_machine_learning__contract_jobtitle_cleaned__seniority_level_clean") }}
+          {{ doc("stg_data_science_deel__contract_jobtitle_cleaned__seniority_level_clean") }}
 
       - name: is_seniority_level_reliable
         description: |
-          {{ doc("stg_dbt_machine_learning__contract_jobtitle_cleaned__is_seniority_level_reliable") }}          
+          {{ doc("stg_data_science_deel__contract_jobtitle_cleaned__is_seniority_level_reliable") }}          
 
       - name: is_seniority_level_extracted
         description: |
-          {{ doc("stg_dbt_machine_learning__contract_jobtitle_cleaned__is_seniority_level_extracted") }}
+          {{ doc("stg_data_science_deel__contract_jobtitle_cleaned__is_seniority_level_extracted") }}
 
       - name: is_job_title_extracted
         description: |
-          {{ doc("stg_dbt_machine_learning__contract_jobtitle_cleaned__is_job_title_extracted") }}
+          {{ doc("stg_data_science_deel__contract_jobtitle_cleaned__is_job_title_extracted") }}
 
       - name: compensation_currency
         description: |

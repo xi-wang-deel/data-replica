@@ -1,4 +1,4 @@
---fincrime_duplicate_profiles_delta.sql
+-- fincrime_duplicate_profiles_delta.sql
 
 {{
     config(
@@ -29,6 +29,6 @@
             profile_id_count,
             duplicate_id_count,
             saved_at
-    from {{ source( 'machine_learning_analytics_deel', 'fincrime_duplicate_profiles') }}
+    from {{ ref('stg_data_science_deel__fincrime_duplicate_profiles') }}
     where saved_at >= '{{ var("start_date") }}'
         and saved_at < '{{ var("end_date") }}'

@@ -12,4 +12,4 @@
 
 
 select *
-from {{ source('dbt_machine_learning', 'product_recs_v1') }}
+from {{ ref('stg_data_science_deel__product_recs_v1') }}

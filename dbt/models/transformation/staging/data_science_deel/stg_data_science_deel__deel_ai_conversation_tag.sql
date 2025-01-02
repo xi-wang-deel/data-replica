@@ -19,7 +19,7 @@ with final as (
         -- Booleans
 
         -- Timestamps
-        saved_at,
+        saved_at::date as saved_at,
         -- Semi-structured
         tag
     from {{ source('data_science', 'deel_ai_conversation_tag') }}

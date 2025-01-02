@@ -15,7 +15,7 @@ with final as (
         -- Strings
 
         -- Numbers
-        churn_prediction,
+        round(churn_prediction, 2) as churn_predicted_probability,
 
         -- Booleans
 
@@ -23,7 +23,7 @@ with final as (
         analysed_month,
 
         -- Timestamps
-        saved_at
+        saved_at::date as churn_predicted_at
 
         -- Semi-structured
     from {{ source('data_science', 'org_churn_prediction') }}

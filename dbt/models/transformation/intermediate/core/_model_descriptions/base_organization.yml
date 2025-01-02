@@ -473,7 +473,7 @@ models:
 
       - name: churn_predicted_at
         description: |
-          {{ doc("machine_learning_deel__org_churn_prediction_predicted_at") }}
+          {{ doc("stg_data_science_deel__org_churn_prediction__predicted_at") }}
 
       - name: created_at
         description: |
@@ -762,6 +762,3 @@ models:
       - name: first_credit_score_created_at
         description: |
           {{ doc("base_organization__first_credit_score_created_at") }}            
-          
-        
-          

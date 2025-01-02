@@ -30,7 +30,7 @@ with final as (
 
         -- Timestamps
         calculated_at,
-        saved_at,
+        saved_at::date as saved_at,
 
         -- Semi-structured
         histogram,

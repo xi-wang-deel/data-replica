@@ -293,7 +293,7 @@ org_churn_prediction as (
         organization_id,
         churn_predicted_probability,
         churn_predicted_at
-    from {{ ref('stg_machine_learning_deel__org_churn_prediction') }}
+    from {{ ref('stg_data_science_deel__org_churn_prediction') }}
     where
         analysed_month = date_trunc(month, current_date()) - interval '1 month'
 ),

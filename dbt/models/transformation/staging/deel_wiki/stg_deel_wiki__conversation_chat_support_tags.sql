@@ -22,7 +22,7 @@ with parsed_json as (
         tag_json['perform_action'][0]::boolean as has_wanted_perform_action,
         saved_at as tag_created_at
 
-    from {{ source('dbt_machine_learning', 'deel_ai_conversation_chat_support_tag') }}
+    from {{ ref('stg_data_science_deel__deel_ai_conversation_chat_support_tag') }}
     qualify row_number() over (partition by conversation_id order by saved_at desc) = 1
 
 ),

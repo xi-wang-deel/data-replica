@@ -1,16 +1,8 @@
 version: 2
 
 sources:
-  - name: machine_learning_analytics_deel
-    database: analytics
-    schema: dbt_machine_learning
-    tables:
-      - name: fincrime_duplicate_profiles
-
   - name: machine_learning_transformation_deel
     database: transformation
     schema: dbt_machine_learning
     tables:
       - name: contract_gibberish_scores
-
-

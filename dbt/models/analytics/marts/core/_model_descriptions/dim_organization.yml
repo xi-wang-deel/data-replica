@@ -342,7 +342,7 @@ models:
 
       - name: churn_predicted_probability
         description: |
-          {{ doc("machine_learning_deel__org_churn_prediction_churn_predicted_probability") }}
+          {{ doc("stg_data_science_deel__org_churn_prediction__churn_predicted_probability") }}
 
       - name: payment_settings_late_payment_fee
         description: |
@@ -742,7 +742,7 @@ models:
 
       - name: churn_predicted_at
         description: |
-          {{ doc("machine_learning_deel__org_churn_prediction_predicted_at") }}
+          {{ doc("stg_data_science_deel__org_churn_prediction__predicted_at") }}
 
       - name: created_date
         description: "Timestamp of the creation of the organization in Deel"

@@ -16,7 +16,7 @@ with parsed_json as (
         saved_at as created_at,
         tag,
         try_parse_json(tag) as tag_json
-    from {{ source('dbt_machine_learning', 'deel_ai_conversation_tag') }}
+    from {{ ref('stg_data_science_deel__deel_ai_conversation_tag') }}
     qualify row_number() over (partition by id order by saved_at desc) = 1 /* taking last row as some rows have multiple id's */
 
 ),

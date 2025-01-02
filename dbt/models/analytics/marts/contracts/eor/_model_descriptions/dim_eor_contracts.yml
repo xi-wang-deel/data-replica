@@ -1152,15 +1152,15 @@ models:
 
       - name: job_title_clean
         description: |
-          {{ doc("stg_dbt_machine_learning__contract_jobtitle_cleaned__job_title_clean") }}
+          {{ doc("stg_data_science_deel__contract_jobtitle_cleaned__job_title_clean") }}
 
       - name: job_title_clean_grouped
         description: |
-          {{ doc("stg_dbt_machine_learning__contract_jobtitle_cleaned__job_title_clean_grouped") }}          
+          {{ doc("stg_data_science_deel__contract_jobtitle_cleaned__job_title_clean_grouped") }}          
 
       - name: seniority_level_clean
         description: |
-          {{ doc("stg_dbt_machine_learning__contract_jobtitle_cleaned__seniority_level_clean") }}
+          {{ doc("stg_data_science_deel__contract_jobtitle_cleaned__seniority_level_clean") }}
 
       - name: invitation_date
         description: |

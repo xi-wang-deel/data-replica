@@ -21,7 +21,7 @@ with final as (
         -- Booleans
 
         -- Timestamps
-        saved_at
+        saved_at::date as saved_at
 
         -- Semi-structured
     from {{ source('data_science', 'product_recs_v1') }}

@@ -8,5 +8,5 @@
 ) }}
 
 
-select {{ dbt_utils.star(from=source('dbt_machine_learning', 'salary_insights')) }}
-from {{ source('dbt_machine_learning', 'salary_insights') }}
+select {{ dbt_utils.star(from=ref('stg_data_science_deel__salary_insights')) }}
+from {{ ref('stg_data_science_deel__salary_insights') }}

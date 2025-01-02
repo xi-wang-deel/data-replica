@@ -101,8 +101,7 @@ duplicate_profiles as (
             as num_of_duplicate_ic,
         sum(case when p.is_eor = true then 1 else 0 end) as num_of_duplicate_eor
     from
-        {{ source('machine_learning_analytics_deel',
-                    'fincrime_duplicate_profiles') }}
+        {{ ref('stg_data_science_deel__fincrime_duplicate_profiles') }}
             as d
         inner join
             {{ ref('stg_deel_public__profile') }} as p

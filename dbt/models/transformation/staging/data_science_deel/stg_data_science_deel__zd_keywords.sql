@@ -22,7 +22,7 @@ with final as (
         -- Booleans
 
         -- Timestamps
-        saved_at
+        saved_at::date as saved_at
 
         -- Semi-structured
 

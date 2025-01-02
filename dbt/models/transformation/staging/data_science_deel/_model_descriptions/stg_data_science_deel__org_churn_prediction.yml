@@ -13,3 +13,21 @@ models:
         data_tests:
           - not_null
           - unique
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_data_science_deel__org_churn_prediction__organization_id") }}
+        data_tests:
+          - not_null
+
+      - name: churn_predicted_probability
+        description: |
+          {{ doc("stg_data_science_deel__org_churn_prediction__churn_predicted_probability") }}
+
+      - name: analysed_month
+        description: |
+          {{ doc("stg_data_science_deel__org_churn_prediction__analysed_month") }}
+
+      - name: churn_predicted_at
+        description: |
+          {{ doc("stg_data_science_deel__org_churn_prediction__predicted_at") }}
