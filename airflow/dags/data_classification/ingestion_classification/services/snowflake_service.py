@@ -60,12 +60,14 @@ class SnowflakeService:
                 'FIVETRAN_LOG_STG_FIVETRAN_PLATFORM'
             )
             AND table_type = 'BASE TABLE'
-            AND lower(table_name) NOT LIKE '%tmp%'
-            AND lower(table_name) NOT LIKE 'STAGING_MERGE%' -- Filter to amplitude ingestion
-            AND lower(table_name) NOT LIKE 'STAGING_EVENT%' -- Filter to amplitude ingestion
-            AND lower(table_name) NOT LIKE 'TEST_INFRA_TABLE%' -- Filter to API test ingestion
-            AND lower(table_name) NOT LIKE '%_DELTA%%' -- Filter out delta tables
-            AND lower(table_name) NOT LIKE 'MERGE_IDS%' -- Filter to amplitude ingestion
+            AND (
+                table_name NOT ILIKE '%TMP%'
+                AND table_name NOT ILIKE 'STAGING_MERGE%' -- Filter to amplitude ingestion
+                AND table_name NOT ILIKE 'STAGING_EVENT%' -- Filter to amplitude ingestion
+                AND table_name NOT ILIKE 'TEST_INFRA_TABLE%' -- Filter to API test ingestion
+                AND table_name NOT ILIKE '%_DELTA%' -- Filter out delta tables
+                AND table_name NOT ILIKE 'MERGE_IDS%' -- Filter to amplitude ingestion
+            )
         )
         SELECT
             CONCAT(c.table_catalog, '.', c.table_schema, '.', c.table_name) as table_reference,
