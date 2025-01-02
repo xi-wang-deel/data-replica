@@ -966,13 +966,6 @@ view: golden_deel_history {
     description: "1 point per Org if Equity integration is active (no matter how many unique integrations)."
   }
 
-  dimension: points_integration_time_tracking {
-    type: number
-    group_label: "Points - integrations"
-    sql:  ${TABLE}.points_integration_time_tracking ;;
-    description: "1 point per Org if Time tracking integration is active (no matter how many unique integrations)."
-  }
-
   dimension: points_integration_deel_engage {
     type: number
     group_label: "Points - integrations"

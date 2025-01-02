@@ -1,3 +1,5 @@
+# int_golden_deel
+
 {% docs int_golden_deel__golden_deel_history_id %}
 ID indicating a record for a specific organization at a specific timestamp.
 {% enddocs %}
@@ -523,10 +525,6 @@ Points granted for CSMs due to integration adoption.
 {% enddocs %}
 
 {% docs int_golden_deel__points_integration_equity %}
-Points granted for CSMs due to integration adoption.
-{% enddocs %}
-
-{% docs int_golden_deel__points_integration_time_tracking %}
 Points granted for CSMs due to integration adoption.
 {% enddocs %}
 

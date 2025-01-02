@@ -233,7 +233,6 @@ view: +golden_deel_history {
           when {% parameter golden_deel_item_parameter %} = 'Integration: Deel Engage' then ${points_integration_deel_engage}
           when {% parameter golden_deel_item_parameter %} = 'Integration: API' then ${points_integration_api}
           when {% parameter golden_deel_item_parameter %} = 'Integration: Equity' then ${points_integration_equity}
-          when {% parameter golden_deel_item_parameter %} = 'Integration: Time Tracking' then ${points_integration_time_tracking}
         end ;;
     description: "Dimension controlled by parameter golden_deel_item_parameter. After selecting Golden Deel item (product/feature/integration) this dimension will result with points grated for a given item over time."
   }

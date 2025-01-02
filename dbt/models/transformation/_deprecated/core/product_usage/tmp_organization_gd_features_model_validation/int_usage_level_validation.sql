@@ -3,7 +3,8 @@
 {{
   config(
     materialized = 'table',
-    schema = 'core'
+    schema = 'core',
+    enabled = false
   )
 }}
 

@@ -52,7 +52,6 @@ with final as (
         max(coalesce(gdh.points_integration_deel_engage, 0)) as max_points_integration_deel_engage,
         max(coalesce(gdh.points_integration_sso, 0)) as max_points_integration_sso,
         max(coalesce(gdh.points_integration_equity, 0)) as max_points_integration_equity,
-        max(coalesce(gdh.points_integration_time_tracking, 0)) as max_points_integration_time_tracking,
         max(coalesce(gdh.points_integration_api, 0)) as max_points_integration_api,
 
         max(coalesce(gdh.feature_points, 0)) as max_feature_points,

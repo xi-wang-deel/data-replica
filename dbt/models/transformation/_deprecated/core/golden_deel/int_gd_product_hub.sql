@@ -5,6 +5,7 @@
     schema = 'core',
     unique_key = 'organization_id',
     tags = ['hourly', 'product', 'golden_deel'],
+    enabled = false
 ) }}
 
 with active_contracts as (
@@ -292,12 +293,12 @@ peo_auto_payroll_per_org as (
     from {{ ref('deel_hr_workflows') }} as deel_hr_workflows
         inner join {{ ref('dim_organization') }} as organization
             on deel_hr_workflows.organization_id = organization.organization_id
-        left join {{ ref('deel_hr_hris_workflow_actions') }} as deel_hr_hris_workflow_actions
-            on deel_hr_workflows.hris_workflow_id = deel_hr_hris_workflow_actions.hris_workflow_id
+        left join {{ ref('deel_hr_hris_workflow_actions') }} as dhhwa
+            on deel_hr_workflows.hris_workflow_id = dhhwa.hris_workflow_id
     where
         deel_hr_workflows.is_active
         and organization.is_deel_peo_enabled
-        and deel_hr_hris_workflow_actions.action_display_name = 'Automate payroll'
+        and dhhwa.action_display_name = 'Automate payroll'
 ),
 
 -- BACKGROUND CHECK

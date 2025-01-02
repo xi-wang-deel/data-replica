@@ -66,7 +66,6 @@ view: golden_deel_max_adoption_per_org {
           when {% parameter golden_deel_history.golden_deel_item_parameter %} = 'Integration: Deel Engage' then ${max_points_integration_deel_engage}
           when {% parameter golden_deel_history.golden_deel_item_parameter %} = 'Integration: API' then ${max_points_integration_api}
           when {% parameter golden_deel_history.golden_deel_item_parameter %} = 'Integration: Equity' then ${max_points_integration_equity}
-          when {% parameter golden_deel_history.golden_deel_item_parameter %} = 'Integration: Time Tracking' then ${max_points_integration_time_tracking}
         end ;;
   }
 
@@ -305,12 +304,6 @@ view: golden_deel_max_adoption_per_org {
     type: number
     sql: ${TABLE}.max_points_integration_equity ;;
     description: "Maximum number of equity integration points an organization collected throughout golden deel model existence."
-  }
-
-  dimension: max_points_integration_time_tracking {
-    type: number
-    sql: ${TABLE}.max_points_integration_time_tracking ;;
-    description: "Maximum number of time tracking integration points an organization collected throughout golden deel model existence."
   }
 
   dimension: max_points_integration_api {

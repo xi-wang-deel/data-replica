@@ -290,7 +290,7 @@ organizations_peo_autopayroll as (
 organizations_deel_hr_workflows as (
     select
         ob.organization_id,
-        coalesce(opud.output_metric, false) as total_active_workflows_per_org,
+        coalesce(opud.output_metric, 0) as total_active_workflows_per_org,
         pf.adoption_threshold_definition as workflows_threshold_definition,
         coalesce(opud.adoption_status, 'no_adoption') as workflows_usage_level,
         coalesce(opud.is_adopted, false) as has_feature_workflows_adopted
@@ -700,14 +700,14 @@ select
     hris_contracts.* exclude (organization_id),
     eor_contracts.* exclude (organization_id),
     peo_contracts.* exclude (organization_id),
-    ic_shielded_contracts.* exclude (organization_id),
-    eor_mobility_contracts.* exclude (organization_id),
+    icsc.* exclude (organization_id),
+    eormc.* exclude (organization_id),
     eor_hourly_contracts.* exclude (organization_id),
     integrations_ats.* exclude (organization_id),
-    integrations_accounting.* exclude (organization_id),
-    integrations_calendar.* exclude (organization_id),
-    integrations_company_communications.* exclude (organization_id),
-    integrations_expense_management.* exclude (organization_id),
+    int_accounting.* exclude (organization_id),
+    int_calendar.* exclude (organization_id),
+    int_company_comm.* exclude (organization_id),
+    int_expense_mgt.* exclude (organization_id),
     integrations_hris.* exclude (organization_id),
     integrations_sso.* exclude (organization_id),
     integrations_equity.* exclude (organization_id),
@@ -755,22 +755,22 @@ from organizations_base as ob
         on ob.organization_id = eor_contracts.organization_id
     left join organizations_peo_contracts as peo_contracts
         on ob.organization_id = peo_contracts.organization_id
-    left join organizations_ic_shielded_contracts as ic_shielded_contracts
-        on ob.organization_id = ic_shielded_contracts.organization_id
-    left join organizations_eor_mobility_contracts as eor_mobility_contracts
-        on ob.organization_id = eor_mobility_contracts.organization_id
+    left join organizations_ic_shielded_contracts as icsc
+        on ob.organization_id = icsc.organization_id
+    left join organizations_eor_mobility_contracts as eormc
+        on ob.organization_id = eormc.organization_id
     left join organizations_eor_hourly_contracts as eor_hourly_contracts
         on ob.organization_id = eor_hourly_contracts.organization_id
     left join organizations_integrations_ats as integrations_ats
         on ob.organization_id = integrations_ats.organization_id
-    left join organizations_integrations_accounting as integrations_accounting
-        on ob.organization_id = integrations_accounting.organization_id
-    left join organizations_integrations_calendar as integrations_calendar
-        on ob.organization_id = integrations_calendar.organization_id
-    left join organizations_integrations_company_communications as integrations_company_communications
-        on ob.organization_id = integrations_company_communications.organization_id
-    left join organizations_integrations_expense_management as integrations_expense_management
-        on ob.organization_id = integrations_expense_management.organization_id
+    left join organizations_integrations_accounting as int_accounting
+        on ob.organization_id = int_accounting.organization_id
+    left join organizations_integrations_calendar as int_calendar
+        on ob.organization_id = int_calendar.organization_id
+    left join organizations_integrations_company_communications as int_company_comm
+        on ob.organization_id = int_company_comm.organization_id
+    left join organizations_integrations_expense_management as int_expense_mgt
+        on ob.organization_id = int_expense_mgt.organization_id
     left join organizations_integrations_hris as integrations_hris
         on ob.organization_id = integrations_hris.organization_id
     left join organizations_integrations_sso as integrations_sso

@@ -5,6 +5,7 @@
     schema = 'core',
     unique_key = 'organization_id',
     tags = ['hourly', 'product'],
+    enabled = false
 ) }}
 
 with product_hub as (
