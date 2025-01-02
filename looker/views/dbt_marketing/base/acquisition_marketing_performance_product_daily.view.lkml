@@ -39,7 +39,7 @@ view: acquisition_marketing_performance_product_daily {
   dimension: marketing_program {
     type: string
     sql: ${TABLE}."MARKETING_PROGRAM" ;;
-    description: "Marketing team the campaign belongs to"
+    description: "Marketing program the campaign belongs to"
   }
 
   dimension: unique_key {

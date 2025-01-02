@@ -146,6 +146,22 @@ explore: acquisition_marketing_performance_product_daily {
   }
 }
 
+explore: lifecycle_marketing_performance_product_daily {
+  label: "Lifecycle Marketing Performance"
+  view_label: "Lifecycle Marketing Performance"
+
+  join: lifecycle_marketing_performance_daily {
+    relationship: many_to_one
+    sql_on: ${lifecycle_marketing_performance_product_daily.unique_key_wo_product} = ${lifecycle_marketing_performance_daily.unique_key};;
+  }
+
+  join: tmp_marketing_campaigns {
+    relationship: many_to_one
+    sql_on: ${lifecycle_marketing_performance_product_daily.marketing_program} = ${tmp_marketing_campaigns.marketing_program}
+          AND ${lifecycle_marketing_performance_product_daily.traffic_source} = ${tmp_marketing_campaigns.utm_source}
+          AND ${lifecycle_marketing_performance_product_daily.campaign_join_key} = ${tmp_marketing_campaigns.campaign_join_key};;
+  }
+}
 
 explore: inbound_leads {
   join: lead_country {
