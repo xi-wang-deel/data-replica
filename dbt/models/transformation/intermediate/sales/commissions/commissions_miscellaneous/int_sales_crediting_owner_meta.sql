@@ -10,7 +10,7 @@ with final as (
     select
         user_date_id,
         user_id as crediting_owner_id,
-        manager_id as crediting_owner_manager,
+        manager as crediting_owner_manager,
         name as crediting_owner_name,
         email as crediting_owner_email,
         role as crediting_owner_job_title,

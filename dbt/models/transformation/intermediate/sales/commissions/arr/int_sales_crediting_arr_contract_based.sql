@@ -102,7 +102,7 @@ final_core as (
         contract_category,
         revenue_stream_id,
         crediting_value_rule,
-        crediting_date,
+        crediting_date::date as crediting_date,
         crediting_mrr
     from contract_credits_working
     where

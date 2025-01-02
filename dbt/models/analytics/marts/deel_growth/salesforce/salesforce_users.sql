@@ -15,7 +15,8 @@ with users as (
 final as (
     select
         u.*,
-        m.name as manager_name
+        m.name as manager_name,
+        m.email as manager_email
     from
         users as u
         left join users as m

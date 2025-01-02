@@ -31,6 +31,7 @@ with daily_users as (
         u.segment,
         u.sales_role,
         m.name as manager,
+        m.email as manager_email,
         u.role,
         u.is_manager
     from {{ ref('int_salesforce_users_daily') }} as u
@@ -72,6 +73,7 @@ combined_users as (
         c.segment,
         c.sales_role,
         c.manager_name as manager,
+        c.manager_email,
         c.role,
         c.is_manager
     from dim_date as d
@@ -365,6 +367,7 @@ final as (
         role,
         sales_role,
         manager,
+        manager_email,
         is_manager,
 
         --quota data
