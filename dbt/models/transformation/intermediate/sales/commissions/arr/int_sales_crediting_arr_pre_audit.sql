@@ -56,7 +56,7 @@ final as (
         c.crediting_owner_user_id as crediting_owner_id,
 
         -- credit info 
-        coalesce(c.contract_id::string, c.contract_id_str) as contract_id, -- needed to pull in the contract_id for deel it which is a string
+        coalesce(round(c.contract_id, 0)::string, c.contract_id_str) as contract_id, -- needed to pull in the contract_id for deel it which is a string
         c.crediting_date::date as crediting_date,
         c.crediting_month::date as crediting_month,
         c.contract_category,

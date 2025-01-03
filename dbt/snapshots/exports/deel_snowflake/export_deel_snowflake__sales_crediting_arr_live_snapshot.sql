@@ -17,7 +17,7 @@ select
     uid,
     crediting_owner_id,
     organization_id,
-    contract_id,
+    try_cast(contract_id as integer) as contract_id, --needed to keep the datatype the same
 
     -- STRINGs
     company_name,
