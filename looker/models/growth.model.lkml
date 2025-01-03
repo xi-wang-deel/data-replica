@@ -645,7 +645,7 @@ explore: braze_performance {
     fields: [marketing_campaigns.campaign_name, marketing_campaigns.utm_medium]
     sql_on: (${braze_performance.campaign_id}) = (${marketing_campaigns.campaign_join_key})
             and (${marketing_campaigns.utm_source}) = 'braze'
-            and (${marketing_campaigns.utm_medium}) in ('email','banner');;
+            and (${marketing_campaigns.utm_medium}) in ('email-lifecycle','banner-lifecycle');;
   }
 
   join: braze_canvas_step_lookup {
