@@ -9,7 +9,16 @@
     )
 }}
 
-with payslips_source as (
+with conversion as (
+    select
+        conversion_date,
+        from_currency,
+        to_currency,
+        fx_rate
+    from {{ ref('ddd_daily_forex_rates') }}
+),
+
+payslips_source as (
     select
         payslips.* exclude (global_payroll_contract_id, peo_contract_id, hris_contract_id, from_date, to_date),
         contracts.contract_id,
@@ -40,17 +49,15 @@ g2n as (
 
 g2n_amount as (
     select
-        items.contract_id,
-        g2n.payroll_event_external_id,
-        sum(items.net_pay) as net_pay,
-        sum(items.gross_pay) as gross_pay,
-        sum(items.base_salary) as base_salary,
-        sum(items.employer_cost) as employer_cost,
-        sum(items.employer_contribution) as employer_contribution,
-        sum(items.employer_other_liabilities) as employer_other_liabilities
-    from {{ ref('ddd_int_g2n_report_items_flattened') }} as items
-        left join g2n
-            on items.g2n_report_id = g2n.g2n_report_id
+        contract_id,
+        payroll_event_external_id,
+        sum(net_pay) as net_pay,
+        sum(gross_pay) as gross_pay,
+        sum(base_salary) as base_salary,
+        sum(employer_cost) as employer_cost,
+        sum(employer_contribution) as employer_contribution,
+        sum(employer_other_liabilities) as employer_other_liabilities
+    from {{ ref('ddd_int_g2n_report_items_flattened') }}
     group by 1, 2
 ),
 
@@ -62,6 +69,15 @@ payroll_events as (
         cycle_end_date,
         payroll_event_type
     from {{ ref('stg_deel_employment__payroll_events') }}
+),
+
+compensation_currency as (
+    select
+        contract_oid,
+        compensation_currency,
+        effective_from,
+        effective_to
+    from {{ ref('ddd_int_employment_terms_scd') }}
 ),
 
 organizations as (
@@ -83,14 +99,15 @@ final as (
         payslips.contract_type,
         payslips.contract_category,
         payslips.payslip_status,
+        cc.compensation_currency,
 
         -- Numerics
-        g2n_amount.net_pay,
-        g2n_amount.gross_pay,
-        g2n_amount.base_salary,
-        g2n_amount.employer_cost,
-        g2n_amount.employer_contribution,
-        g2n_amount.employer_other_liabilities,
+        round(g2n_amount.net_pay / fx.fx_rate, 2) as net_pay_usd,
+        round(g2n_amount.gross_pay / fx.fx_rate, 2) as gross_pay_usd,
+        round(g2n_amount.base_salary / fx.fx_rate, 2) as base_salary_usd,
+        round(g2n_amount.employer_cost / fx.fx_rate, 2) as employer_cost_usd,
+        round(g2n_amount.employer_contribution / fx.fx_rate, 2) as employer_contribution_usd,
+        round(g2n_amount.employer_other_liabilities / fx.fx_rate, 2) as employer_other_liabilities_usd,
 
         -- Dates
         payroll_events.cycle_start_date,
@@ -114,10 +131,18 @@ final as (
             on payslips.payroll_event_external_id = payroll_events.payroll_event_id
         left join organizations as orgs
             on payslips.organization_id = orgs.organization_id
+        left join compensation_currency as cc
+            on
+                payslips.contract_oid = cc.contract_oid
+                and payroll_events.cycle_end_date >= cc.effective_from::date
+                and payroll_events.cycle_end_date <= cc.effective_to::date
+        left join conversion as fx
+            on
+                cc.compensation_currency = fx.to_currency
+                and payroll_events.cycle_start_date::date = fx.conversion_date
     where
         payslips.contract_category is not null
-        and payslips.contract_category != 'eor'
-
+        and payslips.contract_category != 'eor' -- We filter out all EOR payroll data as it's internal information
 )
 
 select *

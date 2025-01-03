@@ -35,27 +35,27 @@ models:
         description: |
           {{ doc("fact_worker_payslips_source__payslip_status") }}
 
-      - name: net_pay
+      - name: net_pay_usd
         description: |
           {{ doc("fact_worker_payslips_source__net_pay") }}
 
-      - name: base_salary
+      - name: base_salary_usd
         description: |
           {{ doc("ddd_int_g2n_report_items_flattened__base_salary") }}
 
-      - name: gross_pay
+      - name: gross_pay_usd
         description: |
           {{ doc("ddd_int_g2n_report_items_flattened__gross_pay") }}
 
-      - name: employer_contribution
+      - name: employer_contribution_usd
         description: |
           {{ doc("ddd_int_g2n_report_items_flattened__employer_contribution") }}
 
-      - name: employer_cost
+      - name: employer_cost_usd
         description: |
           {{ doc("ddd_int_g2n_report_items_flattened__employer_cost") }}
 
-      - name: employer_other_liabilities
+      - name: employer_other_liabilities_usd
         description: |
           {{ doc("ddd_int_g2n_report_items_flattened__employer_other_liabilities") }}
 
