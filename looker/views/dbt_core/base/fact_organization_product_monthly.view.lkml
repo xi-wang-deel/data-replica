@@ -892,12 +892,124 @@ view: fact_organization_product_monthly {
     description: "Number of Zendesk tickets created for an organization in a given time range. This does not include tickets with a 'deleted' status."
   }
 
+  measure: zd_tickets_reopened_by_end_user {
+    label: "Zd Tickets Reopened"
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.zd_tickets_reopened_by_end_user ;;
+    description: "Number of Zendesk tickets reopened by an enduser for an organization in a given time range."
+  }
+
   measure: zd_tickets_first_escalated {
     label: "Zd Tickets Escalated"
     hidden: yes
     type: sum
     sql: ${TABLE}.zd_tickets_first_escalated ;;
     description: "Number of Zendesk tickets escalated to the first assigned escalation agent in a given time range"
+  }
+
+  measure: zd_tickets_solved {
+    label: "Zd Tickets Solved"
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.zd_tickets_solved ;;
+    description: "Number of Zendesk tickets solved in a given time frame. This only includes the times they were solved for the final time (ie. not reopened)."
+  }
+
+  measure: zd_tickets_first_solved {
+    label: "Zd Tickets First Solved"
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.zd_tickets_first_solved ;;
+    description: "Number of Zendesk tickets first solved in a given time frame. These tickets may have since been reopened."
+  }
+
+  measure: zd_csat_total_score {
+    label: "Zd CSAT Total Score"
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.zd_csat_total_score ;;
+    description: "Total CSAT score of all tickets for this organization/product in a given time frame."
+  }
+
+  measure: zd_csats {
+    label: "Zd CSATs Submitted"
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.zd_csats ;;
+    description: "Number of ZD CSAT reviews submitted in a given time frame."
+  }
+
+  measure: zd_positive_csats {
+    label: "Zd Positive CSATs Submitted"
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.zd_positive_csats ;;
+    description: "Number of positive (score of 4 or 5) ZD CSAT reviews submitted in a given time frame."
+  }
+
+  measure: zd_neutral_csats {
+    label: "Zd Neutral CSATs Submitted"
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.zd_neutral_csats ;;
+    description: "Number of neutral (score of 3) ZD CSAT reviews submitted in a given time frame."
+  }
+
+  measure: zd_negative_csats {
+    label: "Zd Negative CSATs Submitted"
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.zd_negative_csats ;;
+    description: "Number of negative (score of 1 or 2) ZD CSAT reviews submitted in a given time frame."
+  }
+
+  measure: zd_frt_breaches {
+    label: "Zd FRT Breaches"
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.zd_frt_breaches ;;
+    description: "Number of FRT breaches on ZD tickets in a given time frame."
+  }
+
+  measure: zd_frt_instances {
+    label: "Zd FRT Instances"
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.zd_frt_instances ;;
+    description: "Number of FRT instances applied to ZD tickets in a given time frame."
+  }
+
+  measure: zd_nrt_breaches {
+    label: "Zd NRT Breaches"
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.zd_nrt_breaches ;;
+    description: "Number of NRT breaches on ZD tickets in a given time frame."
+  }
+
+  measure: zd_nrt_instances {
+    label: "Zd NRT Instances"
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.zd_nrt_instances ;;
+    description: "Number of NRT instances applied to ZD tickets in a given time frame."
+  }
+
+  measure: zd_total_business_seconds_used_to_fulfill_frt {
+    label: "Zd FRT Business Seconds"
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.zd_total_business_seconds_used_to_fulfill_frt ;;
+    description: "Number of seconds used to fulfill FRT SLAs on Zendesk tickets in a given time frame, excluding weekends."
+  }
+
+  measure: zd_total_business_seconds_used_to_fulfill_nrt {
+    label: "Zd NRT Business Seconds"
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.zd_total_business_seconds_used_to_fulfill_nrt ;;
+    description: "Number of seconds used to fulfill NRT SLAs on Zendesk tickets in a given time frame, excluding weekends."
   }
 
   measure: csat_reviews_submitted {

@@ -5306,7 +5306,7 @@ view: +tickets {
 
   measure: count_l1_to_l2_escalated_tickets {
     label: "Count L1 Escalated to L2"
-    group_label: "Escalations V2"
+    group_label: "[NEW] Escalation Counts"
     type: count_distinct
     filters: {
       field: is_escalated_l1_to_l2
@@ -5332,7 +5332,7 @@ view: +tickets {
 
   measure: count_tickets_with_escalations {
     label: "Count Tickets with Any Escalations"
-    group_label: "Escalations V2"
+    group_label: "[NEW] Escalation Counts"
     type: count_distinct
     filters: {
       field: has_escalations
@@ -5345,7 +5345,7 @@ view: +tickets {
 
   measure: count_tickets_with_zd_escalations {
     label: "Count Tickets with ZD Escalations"
-    group_label: "Escalations V2"
+    group_label: "[NEW] Escalation Counts"
     type: count_distinct
     filters: {
       field: has_zd_escalations
@@ -5358,7 +5358,7 @@ view: +tickets {
 
   measure: count_tickets_with_jira_escalations {
     label: "Count Tickets with Jira Escalations"
-    group_label: "Escalations V2"
+    group_label: "[NEW] Escalation Counts"
     type: count_distinct
     filters: {
       field: has_jira_escalations
@@ -5371,7 +5371,7 @@ view: +tickets {
 
   measure: escalation_rate_cx_to_l2_v2 {
     label: "Escalation Rate (CX to L2)"
-    group_label: "Escalations V2"
+    group_label: "[NEW] Escalation Rates"
     type: number
     value_format: "0.00%"
     sql: ${count_l1_to_l2_escalated_tickets} / nullif(${count_l1_customer_support_tickets},0);;
@@ -5381,7 +5381,7 @@ view: +tickets {
 
   measure: count_escalations {
     label: "Count All Escalations"
-    group_label: "Escalations V2"
+    group_label: "[NEW] Escalation Counts"
     type: sum
     sql: ${direct_escalations};;
     drill_fields: [escalation_detail*]
@@ -5390,7 +5390,7 @@ view: +tickets {
 
   measure: count_escalations_to_zd {
     label: "Count Escalations to ZD"
-    group_label: "Escalations V2"
+    group_label: "[NEW] Escalation Counts"
     type: sum
     sql: ${direct_zd_escalations};;
     drill_fields: [escalation_detail*]
@@ -5399,16 +5399,44 @@ view: +tickets {
 
   measure: count_escalations_to_jira {
     label: "Count Escalations to Jira"
-    group_label: "Escalations V2"
+    group_label: "[NEW] Escalation Counts"
     type: sum
     sql: ${direct_jira_escalations};;
     drill_fields: [escalation_detail*]
     description: "Total number of escalations to Jira"
   }
 
+  measure: count_incorrect_escalations {
+    label: "Count Incorrect Escalations"
+    group_label: "[NEW] Escalation Counts"
+    type: sum
+    sql: ${incorrect_escalations_from_this_ticket};;
+    drill_fields: [escalation_detail*]
+    description: "Total number of incorrect escalations from these tickets, including ZD and Jira"
+  }
+
+  measure: count_incorrect_escalations_to_zd {
+    label: "Count Incorrect Escalations to ZD"
+    group_label: "[NEW] Incorrect Escalation Counts"
+    type: sum
+    sql: ${incorrect_zd_escalations_from_this_ticket};;
+    drill_fields: [escalation_detail*]
+    description: "Total number of incorrect escalations to Zfrom these tickets"
+  }
+
+  measure: count_incorrect_escalations_to_jira {
+    label: "Count Incorrect Escalations to Jira"
+    group_label: "[NEW] Incorrect Escalation Counts"
+    type: sum
+    sql: ${incorrect_jira_escalations_from_this_ticket};;
+    drill_fields: [escalation_detail*]
+    description: "Total number of incorrect escalations to Jira from these tickets"
+  }
+
   measure: count_incorrectly_escalated_tickets {
+    hidden: yes
     label: "Count Incorrectly Escalated Tickets"
-    group_label: "Escalations V2"
+    group_label: "[NEW] Incorrect Escalation Counts"
     type: count_distinct
     sql: ${id};;
     filters: {
@@ -5421,7 +5449,7 @@ view: +tickets {
 
   measure: count_escalated_tickets {
     label: "Count Escalated ZD Tickets"
-    group_label: "Escalations V2"
+    group_label: "[NEW] Escalation Counts"
     type: count_distinct
     sql: ${id};;
     filters: {
@@ -5432,19 +5460,39 @@ view: +tickets {
     description: "Total number of tickets that were escalated"
   }
 
-  measure: pct_incorrectly_escalated {
+  measure: pct_incorrect_escalations {
     label: "Incorrect Escalation Rate"
-    group_label: "Escalations V2"
+    group_label: "[NEW] Incorrect Escalation Rates"
     type: number
     value_format: "0.00%"
-    sql: ${count_incorrectly_escalated_tickets} / nullif(${count_escalated_tickets},0);;
+    sql: ${count_incorrect_escalations} / nullif(${count_escalations},0);;
     drill_fields: [ticket_escalated_detail*]
-    description: "Number of escalated tickets that were declined and de-escalated"
+    description: "Number of escalations that that were declined and de-escalated"
+  }
+
+  measure: pct_incorrect_zd_escalations {
+    label: "Incorrect Zendesk Escalation Rate"
+    group_label: "[NEW] Incorrect Escalation Rates"
+    type: number
+    value_format: "0.00%"
+    sql: ${count_incorrect_escalations_to_zd} / nullif(${count_escalations_to_zd},0);;
+    drill_fields: [ticket_escalated_detail*]
+    description: "Number of ZD escalations that that were declined and de-escalated"
+  }
+
+  measure: pct_incorrect_jira_escalations {
+    label: "Incorrect Jira Escalation Rate"
+    group_label: "[NEW] Incorrect Escalation Rates"
+    type: number
+    value_format: "0.00%"
+    sql: ${count_incorrect_escalations_to_jira} / nullif(${count_escalations_to_jira},0);;
+    drill_fields: [ticket_escalated_detail*]
+    description: "Number of Jira escalations that that were declined and de-escalated"
   }
 
   measure: pct_tickets_with_escalations {
     label: "Escalation Rate (any team)"
-    group_label: "Escalations V2"
+    group_label: "[NEW] Escalation Rates"
     type: number
     value_format: "0.00%"
     sql: ${count_tickets_with_escalations} / nullif(${count},0);;
@@ -5454,7 +5502,7 @@ view: +tickets {
 
   measure: pct_tickets_with_zd_escalations {
     label: "Escalation Rate to ZD"
-    group_label: "Escalations V2"
+    group_label: "[NEW] Escalation Rates"
     type: number
     value_format: "0.00%"
     sql: ${count_tickets_with_zd_escalations} / nullif(${count},0);;
@@ -5464,7 +5512,7 @@ view: +tickets {
 
   measure: pct_tickets_with_jira_escalations {
     label: "Escalation Rate to Jira"
-    group_label: "Escalations V2"
+    group_label: "[NEW] Escalation Rates"
     type: number
     value_format: "0.00%"
     sql: ${count_tickets_with_jira_escalations} / nullif(${count},0);;

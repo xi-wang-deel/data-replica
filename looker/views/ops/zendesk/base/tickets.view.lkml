@@ -534,7 +534,7 @@ view: tickets{
       group_item_label: "Incorrect Escalations"
       group_label: "[NEW] Escalations from this ticket"
       type: number
-      sql: ${TABLE}.has_incorrect_escalation_from_this_ticket ;;
+      sql: ${TABLE}.incorrect_escalations_from_this_ticket ;;
       description: "Number of incorrect escalations from this ticket"
     }
 

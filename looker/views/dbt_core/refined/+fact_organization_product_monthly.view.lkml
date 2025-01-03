@@ -6,7 +6,7 @@ view: +fact_organization_product_monthly {
 #----CUSTOM DIMENSIONS----#
 ##################
 
-dimension: has_product {
+  dimension: has_product {
     hidden: yes
     type: yesno
     sql: {% if primary_product_code._is_selected or primary_product_code._is_filtered or business_unit._is_selected or business_unit._is_filtered %}
@@ -87,6 +87,8 @@ dimension: has_product {
     drill_fields: [detail*, count_engage_plugins_active_monthly]
   }
 
+  ## Zendesk
+
   measure: count_zd_tickets_created {
     group_label: "Zendesk Tickets"
     label: "# ZD Tickets Created"
@@ -95,6 +97,16 @@ dimension: has_product {
     sql: ${zd_tickets_created} ;;
     drill_fields: [detail*, count_zd_tickets_created]
   }
+
+  measure: count_zd_tickets_reopened_by_end_user {
+    group_label: "Zendesk Tickets"
+    label: "# ZD Tickets Reopened by End-user"
+    description: "Count of Zendesk tickets reopened from solved by an end user for an organization in a given time range."
+    type: number
+    sql: ${zd_tickets_reopened_by_end_user} ;;
+    drill_fields: [detail*, count_zd_tickets_reopened_by_end_user]
+  }
+
 
   measure: count_zd_tickets_first_escalated {
     group_label: "Zendesk Tickets"
@@ -105,6 +117,25 @@ dimension: has_product {
     drill_fields: [detail*, count_zd_tickets_first_escalated]
   }
 
+  measure: count_zd_tickets_solved {
+    group_label: "Zendesk Tickets"
+    label: "# ZD Tickets Solved"
+    description: "Count of Zendesk tickets solved in a given time frame. This only includes the times they were solved for the final time (ie. not reopened)."
+    type: number
+    sql: ${zd_tickets_solved} ;;
+    drill_fields: [detail*, count_zd_tickets_solved]
+  }
+
+  measure: count_zd_tickets_first_solved {
+    hidden: yes
+    group_label: "Zendesk Tickets"
+    label: "# ZD Tickets First Solved"
+    description: "Count of Zendesk tickets first solved in a given time frame. This only includes tickets that may have since been reopened."
+    type: number
+    sql: ${zd_tickets_first_solved} ;;
+    drill_fields: [detail*, count_zd_tickets_first_solved]
+  }
+
   measure: pct_zd_tickets_first_escalated {
     group_label: "Zendesk Tickets"
     label: "% ZD Tickets Escalated"
@@ -113,6 +144,179 @@ dimension: has_product {
     value_format_name: percent_0
     sql: ${count_zd_tickets_first_escalated} / nullif(${count_zd_tickets_created}, 0) ;;
     drill_fields: [detail*, count_zd_tickets_first_escalated]
+  }
+
+  measure: pct_zd_tickets_reopened {
+    group_label: "Zendesk Tickets"
+    label: "% ZD Tickets Reopened"
+    description: "The percent of Zendesk tickets escalated to the first assigned escalation agent in a given time range. The denominator for this metric is tickets that were first solved in this month."
+    type: number
+    value_format_name: percent_0
+    sql: ${count_zd_tickets_reopened_by_end_user} / nullif(${count_zd_tickets_first_solved}, 0) ;;
+    drill_fields: [detail*, count_zd_tickets_reopened_by_end_user, count_zd_tickets_first_solved]
+  }
+
+  measure: sum_zd_csat_total_score {
+    hidden: yes
+    group_label: "Zendesk Tickets"
+    description: "Sum of all CSAT scores of all tickets for this organization/product in a given time frame."
+    type: number
+    sql: ${zd_csat_total_score} ;;
+    drill_fields: [detail*, count_zd_tickets_solved]
+  }
+
+  measure: count_zd_csats {
+    group_label: "Zendesk Tickets"
+    label: "# ZD CSAT Reviews"
+    description: "Count of ZD CSAT reviews submitted in a given time frame."
+    type: number
+    sql: ${zd_csats} ;;
+    drill_fields: [detail*, count_zd_csats]
+  }
+
+  measure: count_zd_positive_csats {
+    group_label: "Zendesk Tickets"
+    label: "# ZD Positive CSAT Reviews"
+    description: "Count of positive (score of 4 or 5) ZD CSAT reviews submitted in a given time frame."
+    type: number
+    sql: ${zd_positive_csats} ;;
+    drill_fields: [detail*, count_zd_positive_csats]
+  }
+
+  measure: count_zd_neutral_csats {
+    group_label: "Zendesk Tickets"
+    label: "# ZD Neutral CSAT Reviews"
+    description: "Count of neutral (score of 3) ZD CSAT reviews submitted in a given time frame."
+    type: number
+    sql: ${zd_neutral_csats} ;;
+    drill_fields: [detail*, count_zd_neutral_csats]
+  }
+
+  measure: count_zd_negative_csats {
+    group_label: "Zendesk Tickets"
+    label: "# ZD Negative CSAT Reviews"
+    description: "Count of negative (score of 1 or 2) ZD CSAT reviews submitted in a given time frame."
+    type: number
+    sql: ${zd_negative_csats} ;;
+    drill_fields: [detail*, count_zd_negative_csats]
+  }
+
+  measure: pct_zd_positive_csats {
+    group_label: "Zendesk Tickets"
+    label: "% ZD Positive CSAT Reviews"
+    description: "Percentage of ZD CSAT reviews submitted that were positive."
+    type: number
+    value_format_name: percent_2
+    sql: ${count_zd_positive_csats}/nullif(${count_zd_csats}, 0);;
+    drill_fields: [detail*, count_zd_negative_csats]
+  }
+
+  measure: avg_csat_score {
+    group_label: "Zendesk Tickets"
+    label: "Avg ZD CSAT Score"
+    description: "Average of ZD CSAT scores submitted in a given time frame."
+    type: number
+    value_format_name: decimal_2
+    sql: ${sum_zd_csat_total_score}/nullif(${count_zd_csats},0) ;;
+    drill_fields: [detail*, sum_zd_csat_total_score, count_zd_csats, avg_csat_score]
+  }
+
+  measure: count_zd_frt_breaches {
+    group_label: "Zendesk Tickets"
+    label: "# ZD FRT Breaches"
+    description: "Count of FRT breaches on Zendesk tickets"
+    type: number
+    sql: ${zd_frt_breaches} ;;
+    drill_fields: [detail*, count_zd_frt_breaches]
+  }
+
+  measure: count_zd_nrt_breaches {
+    group_label: "Zendesk Tickets"
+    label: "# ZD NRT Breaches"
+    description: "Count of NRT breaches on Zendesk tickets"
+    type: number
+    sql: ${zd_nrt_breaches} ;;
+    drill_fields: [detail*, count_zd_nrt_breaches]
+  }
+
+  measure: count_zd_frt_instances {
+    hidden: yes
+    group_label: "Zendesk Tickets"
+    label: "# ZD FRT Instances"
+    description: "Count of FRT instances on Zendesk tickets"
+    type: number
+    sql: ${zd_frt_instances} ;;
+    drill_fields: [detail*, count_zd_frt_instances]
+  }
+
+  measure: count_zd_nrt_instances {
+    hidden: yes
+    group_label: "Zendesk Tickets"
+    label: "# ZD NRT Instances"
+    description: "Count of NRT instances on Zendesk tickets"
+    type: number
+    sql: ${zd_nrt_instances} ;;
+    drill_fields: [detail*, count_zd_nrt_instances]
+  }
+
+  measure: sum_zd_total_business_hours_used_to_fulfill_frt {
+    hidden: yes
+    group_label: "Zendesk Tickets"
+    label: "# ZD FRT Business Hours"
+    description: "Total number of business hours used to fulfill FRT on ZD tickets"
+    type: number
+    sql: ${zd_total_business_seconds_used_to_fulfill_frt}/3600 ;;
+    drill_fields: [detail*, sum_zd_total_business_hours_used_to_fulfill_frt]
+  }
+
+  measure: sum_zd_total_business_hours_used_to_fulfill_nrt {
+    hidden: yes
+    group_label: "Zendesk Tickets"
+    label: "# ZD NRT Business Hours"
+    description: "Total number of business hours used to fulfill NRT on ZD tickets"
+    type: number
+    sql: ${zd_total_business_seconds_used_to_fulfill_nrt}/3600 ;;
+    drill_fields: [detail*, sum_zd_total_business_hours_used_to_fulfill_nrt]
+  }
+
+  measure: avg_zd_frt_business_hours {
+    group_label: "Zendesk Tickets"
+    label: "Avg ZD FRT Business Hours"
+    description: "Average hours to fulfill ZD FRT excluding weekends"
+    type: number
+    value_format_name: decimal_2
+    sql: ${sum_zd_total_business_hours_used_to_fulfill_frt}/nullif(${count_zd_frt_instances}, 0) ;;
+    drill_fields: [detail*, sum_zd_total_business_hours_used_to_fulfill_frt, count_zd_frt_instances]
+  }
+
+  measure: avg_zd_nrt_business_hours {
+    group_label: "Zendesk Tickets"
+    label: "Avg ZD NRT Business Hours"
+    description: "Average hours to fulfill ZD NRT excluding weekends"
+    type: number
+    value_format_name: decimal_2
+    sql: ${sum_zd_total_business_hours_used_to_fulfill_nrt}/nullif(${count_zd_nrt_instances}, 0) ;;
+    drill_fields: [detail*, sum_zd_total_business_hours_used_to_fulfill_nrt, count_zd_frt_instances]
+  }
+
+  measure: pct_frt_breaches {
+    group_label: "Zendesk Tickets"
+    label: "% FRT Breaches"
+    description: "Percentage of FRT instances that breached"
+    type: number
+    value_format_name: percent_2
+    sql: ${count_zd_frt_breaches}/nullif(${count_zd_frt_instances}, 0) ;;
+    drill_fields: [detail*, count_zd_frt_breaches, count_zd_frt_instances]
+  }
+
+  measure: pct_nrt_breaches {
+    group_label: "Zendesk Tickets"
+    label: "% NRT Breaches"
+    description: "Percentage of NRT instances that breached"
+    type: number
+    value_format_name: percent_2
+    sql: ${count_zd_nrt_breaches}/nullif(${count_zd_nrt_instances}, 0) ;;
+    drill_fields: [detail*, count_zd_nrt_instances, count_zd_nrt_instances]
   }
 
   measure: count_csat_reviews_submitted {
@@ -499,7 +703,7 @@ dimension: has_product {
     value_format_name: percent_1
   }
 
- # Equity Product Metrics
+  # Equity Product Metrics
 
   measure: count_distinct_organizations_w_equity_integration_active {
     type: count_distinct
@@ -733,7 +937,7 @@ dimension: has_product {
     type: number
     hidden: yes
     sql: case when ${has_product} then ${products_churned_in_next_12m_orgs_above_500_usd}
-    else ${fact_organization_monthly.orgs_churned_in_next_12m_orgs_above_500_usd} end ;;
+      else ${fact_organization_monthly.orgs_churned_in_next_12m_orgs_above_500_usd} end ;;
     description: "The number of products which are churning at the end of the reporting month and remain churned in the next 12 months. Only for organizations which have spent $500 at least once (thus excluding self-service and small IC customers)."
   }
 
