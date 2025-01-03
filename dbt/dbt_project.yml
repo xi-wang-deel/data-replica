@@ -104,5 +104,5 @@ on-run-start:
   - "{{create_udfs()}}"
   - "{{log_invocation_id(is_starting=True)}}"
 on-run-end:
-  - "{% if target.database in ('TRANSFORMATION', 'ANALYTICS') %}{{ dbt_artifacts.upload_results(results) }}{% endif %}"
+  - "{% if target.database.upper() in ('TRANSFORMATION', 'ANALYTICS', 'PEOPLE_ANALYTICS', 'CUSTOMER_ANALYTICS_REPORTING') %}{{ dbt_artifacts.upload_results(results) }}{% endif %}"
   - "{{log_invocation_id(is_starting=False)}}"
