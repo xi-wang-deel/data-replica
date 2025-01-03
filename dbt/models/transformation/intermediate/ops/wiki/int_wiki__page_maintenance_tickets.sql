@@ -40,6 +40,7 @@ pages as (
 base_jira_issues as (
     select
         issue_key,
+        due_date as ticket_due_date,
         assignee_name,
         assignee_email,
         status_name as ticket_status
@@ -146,13 +147,13 @@ maintenance_tickets_calculations as (
 
         -- Booleans
         coalesce(rank_newest = 1, false) as is_latest_maintenance_ticket,
-        coalesce(mt.ticket_due_date < current_date() and mtsr.was_resolved = false, false) as is_overdue,
-        coalesce(tsc.resolved_at::date > mt.ticket_due_date, false) as was_overdue,
+        coalesce(bji.ticket_due_date < current_date() and mtsr.was_resolved = false, false) as is_overdue,
+        coalesce(tsc.resolved_at::date > bji.ticket_due_date, false) as was_overdue,
         coalesce(mtsr.was_resolved = false, false) as is_open,
         mtsr.was_resolved,
 
         -- Dates
-        mt.ticket_due_date,
+        bji.ticket_due_date,
         mt.ticket_created_date,
 
         -- Timestamps
