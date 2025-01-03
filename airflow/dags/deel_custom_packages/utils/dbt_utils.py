@@ -93,7 +93,7 @@ def dbt_post_execution_callback(
         )
 
     if wipe_target_path:
-        log.info(f"Cleaning dbt outputs adter execution from {dbt_target_path}.")
+        log.info(f"Cleaning dbt outputs after execution from {dbt_target_path}.")
 
         OSUtils.remove_directory(
             path=dbt_target_path
