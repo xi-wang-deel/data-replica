@@ -368,6 +368,7 @@ explore: salesforce_opportunities {
 }
 
 explore: horseman_subregion_sqo_targets {
+  sql_always_where: ${is_selected_product_row} ;;
   view_label: "SQO vs Target Performance"
   join: actuals_horseman_region_segment_daily {
     relationship: one_to_one
