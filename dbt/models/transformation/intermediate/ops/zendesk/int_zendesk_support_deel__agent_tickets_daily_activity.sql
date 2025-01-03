@@ -23,11 +23,6 @@ tickets_base as (
     from {{ ref('int_zendesk_support_deel__tickets') }}
 ),
 
-slas as (
-    select *
-    from {{ ref('int_zendesk_support_deel__slas') }}
-),
-
 events_history as (
     select
         *,
@@ -50,6 +45,11 @@ intryc_qa_evaluations as (
     qualify row_number() over (partition by zendesk_ticket_id order by score asc, created_at desc) = 1
 ),
 
+sla_daily_activity as (
+    select *
+    from {{ ref('int_zendesk_support_deel__agent_tickets_sla_daily_activity') }}
+),
+
 date_spine as (
     select *
     from {{ ref('int_date') }}
@@ -68,38 +68,27 @@ tickets_status_history as ( -- calculates some window functions on a subset of t
     where event_category = 'status'
 ),
 
-sla_breaches as (
+ticket_movement_history as (
     select
         *,
-        lead(sla_breached_at) over (partition by ticket_id, metric order by sla_breached_at) as next_instance_breached_at,
-        date_trunc('day', sla_breached_at) as sla_breached_date,
-        -- next_instance_breached_at needs to be included in this coalesce for the edge cases where two SLAs overlap in a day
-        coalesce(
-            dateadd(day, -1, metric_fulfilled_at), -- when metric is fulfilled, stop the flag the previous day
-            next_instance_breached_at,
-            current_timestamp
-        ) as sla_end_at,
-        dateadd(hour, 24, sla_breached_at) as sla_breached_at_plus_24_hours, -- this is the time that the first RT Falcon flag would be raised if the SLA is not fulfilled
-        iff(sla_breached_at_plus_24_hours < sla_end_at, sla_breached_at_plus_24_hours, null) as falcon_first_flagged_at,
-        date_trunc('day', falcon_first_flagged_at) as falcon_first_flagged_date,
-        case
-            when date(sla_end_at) = date(next_instance_breached_at)
-                then date(sla_end_at) - interval '1 day'
-            else date(sla_end_at)
-        end as sla_end_date
-    from slas
-    where is_sla_breached = true
-),
-
-ticket_escalations as ( --TODO: configure metrics for ticket movements
-    select
-        ticket_id,
-        min_by(author_user_id, event_started_at)::string as first_escalation_user_id,
-        min(event_started_at) as first_escalated_at
+        row_number()
+            over (partition by event_starting_value_raw order by event_started_at asc)
+            as original_ticket_escalation_order_asc
     from
         events_history
-    where event_category = 'escalation'
-    group by all
+
+    where
+        event_category = 'escalation'
+        and movement_event_moved_from_tool = 'zendesk'
+),
+
+first_escalated as (
+    select
+        event_starting_value_raw::string as ticket_id,
+        min(event_started_at) as first_escalated_at
+    from
+        ticket_movement_history
+    group by 1
 ),
 
 end_date as ( -- assigns an "end date" to a ticket.
@@ -120,11 +109,10 @@ tickets as ( -- gets some basic information about the ticket, including the star
     select
         tickets_base.ticket_id,
         -- adding no_user_attributed means when there's no agent assigned means that we still capture these actions
-        coalesce(nullif(escalations.first_escalation_user_id::string, '-1'), 'no_user_attributed') as first_escalation_assignee_id,
         coalesce(nullif(tickets_base.csat_owner_agent_id, '-1'), 'no_user_attributed') as csat_user_id,
         tickets_base.ticket_linked_organization_id,
-        date_trunc('day', escalations.first_escalated_at) as first_escalated_date,
         date_trunc('day', tickets_base.created_at) as created_date,
+        date_trunc('day', first_escalated.first_escalated_at) as first_escalated_date,
         date_trunc('day', tickets_base.csat_inserted_at) as csat_inserted_date,
         created_date as custom_start_date,
         coalesce(end_date.ticket_closed_date, current_date) as custom_end_date,
@@ -133,137 +121,33 @@ tickets as ( -- gets some basic information about the ticket, including the star
         tickets_base.primary_product_code,
         tickets_base.custom_product_team,
         tickets_base.agent_csat_score,
+        tickets_base.exclude_from_analytics,
         contains(tickets_base.all_tags_aggregated, 'long_process') as is_long_process
     from
         tickets_base
         left join end_date
             on tickets_base.ticket_id = end_date.ticket_id
-        left join ticket_escalations as escalations
-            on tickets_base.ticket_id = escalations.ticket_id
+        left join first_escalated
+            on tickets_base.ticket_id = first_escalated.ticket_id
 ),
 
-ticket_sla_breach_count as ( -- aggregates SLA breach count on a ticket x assignee x day level
+ticket_escalations as (
     select
-        ticket_id,
-        -- adding no_user_attributed means when there's no agent assigned means that we still capture these actions
-        coalesce(nullif(sla_breach_assignee_id, '-1'), 'no_user_attributed') as sla_breach_assignee_id,
-        sla_breached_date,
-        count_if(metric = 'first_reply_time') as first_reply_breach_count,
-        count_if(metric = 'next_reply_time') as next_reply_breach_count,
-        count_if(metric = 'requester_wait_time') as requester_wait_time_breach_count,
-        count_if(metric = 'resolution_time') as resolution_time_breach_count,
-        count_if(
-            metric = 'first_reply_time' -- second clause checks if the metric is still unfulfilled, or was not fulfilled on the day of the breach
-            and (is_metric_fulfilled = false or sla_breached_at::date < metric_fulfilled_at::date)
-        ) as first_reply_breach_unfulfilled_eod_count,
-        count_if(
-            metric = 'next_reply_time'
-            and (is_metric_fulfilled = false or sla_breached_at::date < metric_fulfilled_at::date)
-        ) as next_reply_breach_unfulfilled_eod_count,
-        count_if(
-            metric = 'requester_wait_time'
-            and (is_metric_fulfilled = false or sla_breached_at::date < metric_fulfilled_at::date)
-        ) as requester_wait_time_breach_unfulfilled_eod_count,
-        count_if(
-            metric = 'resolution_time'
-            and (is_metric_fulfilled = false or sla_breached_at::date < metric_fulfilled_at::date)
-        ) as resolution_time_breach_unfulfilled_eod_count
+        event_starting_value_raw::string as ticket_id,
+        coalesce(nullif(author_user_id::string, '-1'), 'no_user_attributed') as escalation_user_id,
+        date_trunc('day', event_started_at) as escalation_date,
+        count_if(movement_event_moved_to_tool = 'zendesk') as zendesk_escalations,
+        count_if(movement_event_moved_to_tool = 'jira') as jira_escalations,
+        boolor_agg(original_ticket_escalation_order_asc = 1) as was_first_escalated_by_agent
     from
-        sla_breaches
-    group by 1, 2, 3
-),
-
-ticket_sla_fulfillments as (
-    select
-        ticket_id,
-        -- adding no_user_attributed means when there's no agent assigned means that we still capture these actions
-        coalesce(nullif(metric_fulfilled_assignee_id, '-1'), 'no_user_attributed') as metric_fulfilled_assignee_id,
-        date_trunc('day', metric_fulfilled_at) as metric_fulfilled_date,
-        count_if(metric = 'first_reply_time') as first_reply_time_sla_fulfilled_count,
-        count_if(metric = 'next_reply_time') as next_reply_time_sla_fulfilled_count,
-        count_if(metric = 'requester_wait_time') as requester_wait_time_sla_fulfilled_count,
-        count_if(metric = 'resolution_time') as resolution_time_sla_fulfilled_count,
-        count_if(metric = 'first_reply_time' and sla_breach_assignee_id = metric_fulfilled_assignee_id)
-            as first_reply_time_sla_breached_fulfillment_count,
-        count_if(metric = 'next_reply_time' and sla_breach_assignee_id = metric_fulfilled_assignee_id)
-            as next_reply_time_sla_breached_fulfillment_count,
-        count_if(metric = 'requester_wait_time' and sla_breach_assignee_id = metric_fulfilled_assignee_id)
-            as requester_wait_time_sla_breached_fulfillment_count,
-        count_if(metric = 'resolution_time' and sla_breach_assignee_id = metric_fulfilled_assignee_id)
-            as resolution_time_sla_breached_fulfillment_count,
-        sum(case when metric = 'first_reply_time' then business_seconds_used_to_fulfill_sla else 0 end) as total_business_seconds_used_to_fulfill_frt,
-        sum(case when metric = 'next_reply_time' then business_seconds_used_to_fulfill_sla else 0 end) as total_business_seconds_used_to_fulfill_nrt,
-        sum(case when metric = 'requester_wait_time' then business_seconds_used_to_fulfill_sla else 0 end)
-            as total_business_seconds_used_to_fulfill_tpt,
-        sum(case when metric = 'resolution_time' then business_seconds_used_to_fulfill_sla else 0 end) as total_business_seconds_used_to_fulfill_trt
-
-    from slas
-    where has_sla_target = true
-    group by 1, 2, 3
-),
-
-overdues_reflags as (
-/*
-    This CTE creates rolling counts of overdue breaches. We use these counts for the Falcon project to monitor controls on agent responses.
-    This controls are:
-    FRT breach and still unreplied after 24 hours
-    NRT breach and still unreplied after 24 hours
-    TPT breach and still not solved after 24 hours
-
-    This overdues CTE handles the first 3 of these controls.
-    */
-    select
-        date_spine.date,
-        overdues.ticket_id,
-        case
-            when overdues.metric = 'first_reply_time'
-                then row_number() over (partition by overdues.ticket_id, overdues.metric, overdues.instance_id order by date_spine.date)
-        end as days_since_frt_first_breached,
-        case
-            when overdues.metric = 'next_reply_time'
-                then row_number() over (partition by overdues.ticket_id, overdues.metric, overdues.instance_id order by date_spine.date)
-        end as days_since_nrt_first_breached,
-        case
-            when overdues.metric = 'requester_wait_time'
-                then row_number() over (partition by overdues.ticket_id, overdues.metric, overdues.instance_id order by date_spine.date)
-        end as days_since_tpt_first_breached,
-        case
-            when overdues.metric = 'first_reply_time'
-                then
-                    conditional_true_event(date_spine.day_of_week between 1 and 5)
-                        over (partition by overdues.ticket_id, overdues.metric, overdues.instance_id order by date_spine.date)
-        end as business_days_since_frt_first_breached,
-        case
-            when overdues.metric = 'next_reply_time'
-                then
-                    conditional_true_event(date_spine.day_of_week between 1 and 5)
-                        over (partition by overdues.ticket_id, overdues.metric, overdues.instance_id order by date_spine.date)
-        end as business_days_since_nrt_first_breached,
-        case
-            when overdues.metric = 'requester_wait_time'
-                then
-                    conditional_true_event(date_spine.day_of_week between 1 and 5)
-                        over (partition by overdues.ticket_id, overdues.metric, overdues.instance_id order by date_spine.date)
-        end as business_days_since_tpt_first_breached
-
-    from date_spine
-
-        left join sla_breaches as overdues
-            on
-                date_spine.date between date(overdues.falcon_first_flagged_date) and date(overdues.sla_end_date)
-                and overdues.metric in ('first_reply_time', 'next_reply_time', 'requester_wait_time')
-
-        left join tickets as tickets
-            on overdues.ticket_id = tickets.ticket_id
-
-    where
-        tickets.is_long_process = false -- filter out long process tickets
+        ticket_movement_history
+    group by all
 ),
 
 assigned_users as (-- aggregates  ticket assignments x assignee x date
     select
         ticket_id,
-        event_assigned_agent_id as assigned_user_id,
+        coalesce(event_assigned_agent_id, 'no_user_attributed') as assigned_user_id,
         date_trunc('day', event_started_at) as assigned_date,
         count(case when event_category = 'assign' then 1 end) as times_assigned_to_agent,
         count(case when event_category = 'handling' then 1 end) as times_handled_by_agent
@@ -298,7 +182,8 @@ reopened_tickets as ( -- aggregates reopened ticket counts and flags on a ticket
     select
         ticket_id,
         date_trunc('day', event_started_at) as reopened_date,
-        count(event_starting_value_activity_rank_asc is not null) as times_reopened
+        count(*) as times_reopened,
+        count_if(cx_volume_type = 'reopened_by_end_user') as times_reopened_by_end_user
     from
         tickets_status_history
 
@@ -356,42 +241,24 @@ ticket_activity_joined as ( -- creates a ticket x user x date spine for the days
     select
         ticket_id,
         assigned_user_id::string as user_id,
-        assigned_date as date
+        assigned_date as date,
+        'assigned' as type
     from
         assigned_users
     union
     select
         ticket_id,
         assigned_user_id::string as user_id,
-        solved_date as date
+        solved_date as date,
+        'solved' as type
     from
         solved_tickets
     union
     select
         ticket_id,
-        sla_breach_assignee_id::string as user_id,
-        sla_breached_date as date
-    from
-        ticket_sla_breach_count
-    union
-    select
-        ticket_id,
-        metric_fulfilled_assignee_id::string as user_id,
-        metric_fulfilled_date as date
-    from
-        ticket_sla_fulfillments
-    union
-    select
-        ticket_id,
-        first_escalation_assignee_id::string as user_id,
-        first_escalated_date as date
-    from
-        tickets
-    union
-    select
-        ticket_id,
         csat_user_id::string as user_id,
-        csat_inserted_date as date
+        csat_inserted_date as date,
+        'csat' as type
     from
         tickets -- to be migrated to int_tickets_daily
     where agent_csat_score is not null
@@ -399,32 +266,50 @@ ticket_activity_joined as ( -- creates a ticket x user x date spine for the days
     select
         ticket_id,
         commenter_user_id::string as user_id,
-        comment_created_date as date
+        comment_created_date as date,
+        'comment' as type
     from
         ticket_comment_count
     union
     select
         ticket_id,
         reviewee_zendesk_user_id::string as user_id,
-        qa_completed_date as date
+        qa_completed_date as date,
+        'qa' as type
     from
         ticket_qa_scores
+    union
+    select
+        ticket_id,
+        escalation_user_id::string as user_id,
+        escalation_date as date,
+        'escalation' as type
+    from
+        ticket_escalations
+    union
+    select
+        ticket_id,
+        sla_agent_user_id::string as user_id,
+        d_date as date,
+        sla_activity_types as type
+    from
+        sla_daily_activity
 ),
 
 final as (
     select
 
-        -- Primary ID
-        {{ dbt_utils.generate_surrogate_key(['date_spine.date', 't.ticket_id', 'ta.user_id']) }} as ticket_agent_day_key,
-
         -- IDs
-        {{ dbt_utils.generate_surrogate_key(['date_spine.date', 't.ticket_id']) }} as ticket_day_key,
-        {{ dbt_utils.generate_surrogate_key(['date_spine.date', 'ta.user_id']) }} as agent_day_key,
         t.ticket_id,
         coalesce(ta.user_id, 'no_user_attributed') as agent_user_id, --
         daily_update.assigned_user_id as eod_assigned_agent_id,
         daily_update.assigned_group_id as eod_group_id,
         t.ticket_linked_organization_id,
+        {{ dbt_utils.generate_surrogate_key(['date_spine.date', 't.ticket_id']) }} as ticket_day_key,
+        {{ dbt_utils.generate_surrogate_key(['date_spine.date', 'agent_user_id']) }} as agent_day_key,
+
+        -- Primary ID
+        {{ dbt_utils.generate_surrogate_key(['date_spine.date', 't.ticket_id', 'agent_user_id']) }} as ticket_agent_day_key,
 
         -- Strings
         daily_update.ticket_status as eod_status,
@@ -434,6 +319,7 @@ final as (
         t.business_unit,
         t.primary_product_code,
         t.custom_product_team,
+        listagg(ta.type, ', ') as agent_activity_types, -- added for ease in debugging
 
         -- Dates
         date_spine.date as d_date,
@@ -441,40 +327,44 @@ final as (
         -- Numerics
         date_spine.day as d_day_number,
         datediff('days', t.created_date, date_spine.date) as days_since_created, -- to be migrated to int_tickets_daily
-        iff(date_spine.date >= t.first_escalated_date, datediff('days', t.first_escalated_date, date_spine.date), null) as days_since_first_escalated, -- to be migrated to int_tickets_daily
+        iff(date_spine.date >= t.first_escalated_date, datediff('days', t.first_escalated_date, date_spine.date), null) as days_since_first_escalated,
         coalesce(r.times_reopened, 0) as ticket_times_reopened,
+        coalesce(r.times_reopened_by_end_user, 0) as ticket_times_reopened_by_end_user,
 
         -- a.Metric timings
-        iff(sla_fulfillments.first_reply_time_sla_fulfilled_count = 0, null, sla_fulfillments.total_business_seconds_used_to_fulfill_frt)
-            as total_business_seconds_used_to_fulfill_frt,
-        iff(sla_fulfillments.next_reply_time_sla_fulfilled_count = 0, null, sla_fulfillments.total_business_seconds_used_to_fulfill_nrt)
-            as total_business_seconds_used_to_fulfill_nrt,
-        iff(sla_fulfillments.requester_wait_time_sla_fulfilled_count = 0, null, sla_fulfillments.total_business_seconds_used_to_fulfill_tpt)
-            as total_business_seconds_used_to_fulfill_tpt,
-        iff(sla_fulfillments.resolution_time_sla_fulfilled_count = 0, null, sla_fulfillments.total_business_seconds_used_to_fulfill_trt)
-            as total_business_seconds_used_to_fulfill_trt,
+        sla_activity.total_business_seconds_used_to_fulfill_frt as total_business_seconds_used_to_fulfill_frt_by_agent,
+        sla_activity.total_business_seconds_used_to_fulfill_nrt as total_business_seconds_used_to_fulfill_nrt_by_agent,
+        sla_activity.total_business_seconds_used_to_fulfill_tpt as total_business_seconds_used_to_fulfill_tpt_by_agent,
+        sla_activity.total_business_seconds_used_to_fulfill_trt as total_business_seconds_used_to_fulfill_trt_by_agent,
 
         -- b. SLA breaches and fulfillments
-        coalesce(sla_fulfillments.first_reply_time_sla_fulfilled_count, 0) as first_reply_time_sla_fulfilled_count_by_agent,
-        coalesce(sla_fulfillments.next_reply_time_sla_fulfilled_count, 0) as next_reply_time_sla_fulfilled_count_by_agent,
-        coalesce(sla_fulfillments.requester_wait_time_sla_fulfilled_count, 0) as requester_wait_time_sla_fulfilled_count_by_agent,
-        coalesce(sla_fulfillments.resolution_time_sla_fulfilled_count, 0) as resolution_time_sla_fulfilled_count_by_agent,
+        coalesce(sla_activity.first_reply_time_sla_fulfilled_count_by_agent, 0) as first_reply_time_sla_fulfilled_count_by_agent,
+        coalesce(sla_activity.next_reply_time_sla_fulfilled_count_by_agent, 0) as next_reply_time_sla_fulfilled_count_by_agent,
+        coalesce(sla_activity.requester_wait_time_sla_fulfilled_count_by_agent, 0) as requester_wait_time_sla_fulfilled_count_by_agent,
+        coalesce(sla_activity.resolution_time_sla_fulfilled_count_by_agent, 0) as resolution_time_sla_fulfilled_count_by_agent,
 
-        coalesce(sla_breaches.first_reply_breach_count, 0) as first_reply_breach_count_by_agent,
-        coalesce(sla_breaches.next_reply_breach_count, 0) as next_reply_breach_count_by_agent,
-        coalesce(sla_breaches.requester_wait_time_breach_count, 0) as requester_wait_time_breach_count_by_agent,
-        coalesce(sla_breaches.resolution_time_breach_count, 0) as resolution_time_breach_count_by_agent,
+        coalesce(sla_activity.first_reply_breach_count_by_agent, 0) as first_reply_breach_count_by_agent,
+        coalesce(sla_activity.next_reply_breach_count_by_agent, 0) as next_reply_breach_count_by_agent,
+        coalesce(sla_activity.requester_wait_time_breach_count_by_agent, 0) as requester_wait_time_breach_count_by_agent,
+        coalesce(sla_activity.resolution_time_breach_count_by_agent, 0) as resolution_time_breach_count_by_agent,
 
-        coalesce(sla_fulfillments.first_reply_time_sla_breached_fulfillment_count, 0) as first_reply_time_sla_breached_fulfillment_count_by_agent,
-        coalesce(sla_fulfillments.next_reply_time_sla_breached_fulfillment_count, 0) as next_reply_time_sla_breached_fulfillment_count_by_agent,
-        coalesce(sla_fulfillments.requester_wait_time_sla_breached_fulfillment_count, 0)
+        coalesce(sla_activity.first_reply_time_sla_breached_fulfillment_count_by_agent, 0)
+            as first_reply_time_sla_breached_fulfillment_count_by_agent,
+        coalesce(sla_activity.next_reply_time_sla_breached_fulfillment_count_by_agent, 0) as next_reply_time_sla_breached_fulfillment_count_by_agent,
+        coalesce(sla_activity.requester_wait_time_sla_breached_fulfillment_count_by_agent, 0)
             as requester_wait_time_sla_breached_fulfillment_count_by_agent,
-        coalesce(sla_fulfillments.resolution_time_sla_breached_fulfillment_count, 0) as resolution_time_sla_breached_fulfillment_count_by_agent,
+        coalesce(sla_activity.resolution_time_sla_breached_fulfillment_count_by_agent, 0) as resolution_time_sla_breached_fulfillment_count_by_agent,
 
-        coalesce(sla_breaches.first_reply_breach_unfulfilled_eod_count, 0) as first_reply_breach_unfulfilled_eod_count_by_agent,
-        coalesce(sla_breaches.next_reply_breach_unfulfilled_eod_count, 0) as next_reply_breach_unfulfilled_eod_count_by_agent,
-        coalesce(sla_breaches.requester_wait_time_breach_unfulfilled_eod_count, 0) as requester_wait_time_breach_unfulfilled_eod_count_by_agent,
-        coalesce(sla_breaches.resolution_time_breach_unfulfilled_eod_count, 0) as resolution_time_breach_unfulfilled_eod_count_by_agent,
+        coalesce(sla_activity.first_reply_breach_unfulfilled_eod_count_by_agent, 0) as first_reply_breach_unfulfilled_eod_count_by_agent,
+        coalesce(sla_activity.next_reply_breach_unfulfilled_eod_count_by_agent, 0) as next_reply_breach_unfulfilled_eod_count_by_agent,
+        coalesce(sla_activity.requester_wait_time_breach_unfulfilled_eod_count_by_agent, 0)
+            as requester_wait_time_breach_unfulfilled_eod_count_by_agent,
+        coalesce(sla_activity.resolution_time_breach_unfulfilled_eod_count_by_agent, 0) as resolution_time_breach_unfulfilled_eod_count_by_agent,
+
+        coalesce(sla_activity.first_reply_time_activations, 0) as first_reply_time_activations,
+        coalesce(sla_activity.next_reply_time_activations, 0) as next_reply_time_activations,
+        coalesce(sla_activity.requester_wait_time_activations, 0) as requester_wait_time_activations,
+        coalesce(sla_activity.resolution_time_activations, 0) as resolution_time_activations,
 
         -- c.changes on ticket
         coalesce(solved.times_solved_by_agent, 0) as times_solved_by_agent,
@@ -492,40 +382,44 @@ final as (
         ) as ticket_csat_score_for_agent,
         qa.qa_score as agent_qa_score,
 
+        -- f. escalations
+        coalesce(escalations.zendesk_escalations, 0) as escalations_to_zd_by_agent,
+        coalesce(escalations.jira_escalations, 0) as escalations_to_jira_by_agent,
+
         -- Falcon flags
-        max(overdues.days_since_frt_first_breached) as days_since_frt_first_breached_and_still_unreplied, -- max has be taken here as NRT and FRT can breach on the same day so this avoids duplicate rows
-        max(overdues.days_since_nrt_first_breached) as days_since_nrt_first_breached_and_still_unreplied, -- max has be taken here as NRT and FRT can breach on the same day so this avoids duplicate rows
+        sla_activity.days_since_frt_first_breached_and_still_unreplied,
+        sla_activity.days_since_nrt_first_breached_and_still_unreplied,
         case
-            when daily_update.ticket_status not in ('solved', 'closed', 'deleted')
+            when daily_update.ticket_status not in ('solved', 'closed', 'deleted') and t.is_long_process = false
             -- if the ticket is solved at the end of the day, mark this field as null (even if its reopened the next day)
             -- this is so that the agents assigned on these days are not penalised for tickets reopening the next day
-                then max(overdues.days_since_tpt_first_breached)
+                then sla_activity.days_since_tpt_first_breached_and_still_unsolved
         end as days_since_tpt_first_breached_and_still_unsolved,
-        max(overdues.business_days_since_frt_first_breached) as business_days_since_frt_first_breached_and_still_unreplied, -- max has be taken here as NRT and FRT can breach on the same day so this avoids duplicate rows
-        max(overdues.business_days_since_nrt_first_breached) as business_days_since_nrt_first_breached_and_still_unreplied, -- max has be taken here as NRT and FRT can breach on the same day so this avoids duplicate rows
+        sla_activity.business_days_since_frt_first_breached_and_still_unreplied,
+        sla_activity.business_days_since_nrt_first_breached_and_still_unreplied,
         case
-            when daily_update.ticket_status not in ('solved', 'closed', 'deleted')
+            when daily_update.ticket_status not in ('solved', 'closed', 'deleted') and t.is_long_process = false
             -- if the ticket is solved at the end of the day, mark this field as null (even if its reopened the next day)
             -- this is so that the agents assigned on these days are not penalised for tickets reopening the next day
-                then max(overdues.business_days_since_tpt_first_breached)
+                then sla_activity.business_days_since_tpt_first_breached_and_still_unsolved
         end as business_days_since_tpt_first_breached_and_still_unsolved,
 
         -- Booleans
         (t.created_date = date_spine.date) as is_ticket_created,
         coalesce(solved.was_first_solved_by_agent, false) as was_first_solved_by_agent,
         coalesce(solved.was_finally_solved_by_agent, false) as was_finally_solved_by_agent,
-        iff(
-            t.first_escalated_date = date_spine.date and t.first_escalation_assignee_id = ta.user_id,
-            true, false
-        ) as is_first_escalated_by_agent,
+        coalesce(escalations.was_first_escalated_by_agent, false) as was_first_escalated_by_agent,
         (qa.ticket_id is not null) as has_qa,
         qa.is_qa_passed,
-        coalesce(agent_user_id = daily_update.assigned_user_id, false) as is_agent_assigned
+        coalesce(
+            agent_user_id = daily_update.assigned_user_id and daily_update.assigned_user_id != 'no_user_attributed',
+            false
+        ) as is_agent_assigned
 
     from
         date_spine
         -- ensures that ticket ids are only joined on the days between the start and end date
-        left join tickets as t
+        inner join tickets as t
             on date_spine.date between date(t.custom_start_date) and date(t.custom_end_date)
         -- joins the ticket reopenings on the days when it happened
         left join reopened_tickets as r
@@ -537,18 +431,12 @@ final as (
             on
                 t.ticket_id = ta.ticket_id
                 and date_spine.date = ta.date
-        -- joins SLA breach count for each ticket x user on the day that it happened
-        left join ticket_sla_breach_count as sla_breaches
+
+        left join sla_daily_activity as sla_activity
             on
-                t.ticket_id = sla_breaches.ticket_id
-                and date_spine.date = sla_breaches.sla_breached_date
-                and ta.user_id = sla_breaches.sla_breach_assignee_id
-        -- joins SLA fulfilled count for each ticket x user on the day that it happened
-        left join ticket_sla_fulfillments as sla_fulfillments
-            on
-                t.ticket_id = sla_fulfillments.ticket_id
-                and date_spine.date = sla_fulfillments.metric_fulfilled_date
-                and ta.user_id = sla_fulfillments.metric_fulfilled_assignee_id
+                t.ticket_id = sla_activity.ticket_id
+                and date_spine.date = sla_activity.d_date
+                and ta.user_id = sla_activity.sla_agent_user_id
         -- joins solved tickets count for each ticket x user on the day that it happened
         left join solved_tickets as solved
             on
@@ -573,18 +461,20 @@ final as (
                 t.ticket_id = qa.ticket_id
                 and date_spine.date = qa.qa_completed_date
                 and ta.user_id = qa.reviewee_zendesk_user_id
+        -- joins escalations for each ticket x user on the day that it happened
+        left join ticket_escalations as escalations
+            on
+                t.ticket_id = escalations.ticket_id
+                and date_spine.date = escalations.escalation_date
+                and ta.user_id = escalations.escalation_user_id
         -- joins the ticket state EOD for each day that its active (between the valid from and valid to dates)
         left join last_daily_updates as daily_update
             on
                 t.ticket_id = daily_update.ticket_id
                 and date_spine.date between date(daily_update.valid_from_date) and date(daily_update.valid_to_date)
-        -- joins the overdue flags for each ticket x day
-        left join overdues_reflags as overdues
-            on
-                t.ticket_id = overdues.ticket_id
-                and date_spine.date = overdues.date
 
-    where t.ticket_id is not null
+
+    where not t.exclude_from_analytics = true -- filter out spam tickets and those closed in less than 1 second
 
     group by all
 )

@@ -83,6 +83,8 @@ ticket_field_events as (
         ticket_status as event_status,
         previous_field_value,
         null as event_movement_subcategory,
+        null as movement_event_moved_from_tool,
+        null as movement_event_moved_to_tool,
 
         -- Numerics
         field_sequence_order_asc as event_category_activity_rank_asc_base,
@@ -133,6 +135,8 @@ custom_events as (
         event_status,
         previous_field_value,
         event_movement_subcategory,
+        movement_event_moved_from_tool,
+        movement_event_moved_to_tool,
 
         -- Numerics
         null as event_category_activity_rank_asc_base, -- setting these to null to be calculated later. Don't want to recalculate all category types order as its performance expensive
@@ -173,6 +177,8 @@ movement_events as (
         field_history.ticket_status as event_status,
         null as previous_field_value,
         movement.movement_reason as event_movement_subcategory,
+        movement.moved_from_tool as movement_event_moved_from_tool,
+        movement.moved_to_tool as movement_event_moved_to_tool,
 
         -- Numerics
         movement.movement_order_asc as event_category_activity_rank_asc_base,
@@ -258,6 +264,8 @@ final as (
         ranked_activity.event_status,
         ranked_activity.previous_field_value,
         ranked_activity.event_movement_subcategory,
+        ranked_activity.movement_event_moved_from_tool,
+        ranked_activity.movement_event_moved_to_tool,
 
         ranked_activity.event_category_activity_rank_asc,
         ranked_activity.event_category_activity_rank_desc,

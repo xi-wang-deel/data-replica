@@ -1,4 +1,4 @@
---base_zendesk_support_deel__slas.sql
+--int_zendesk_support_deel__embedded_slas.sql
 
 {{ config(
     materialized = 'table',
@@ -26,7 +26,10 @@ base_events as (
         ticket_id,
         metric_base as metric,
         instance_id_base as instance_id,
-        min(iff(event_type = 'activate', event_at, null)) as event_instance_activated_at,
+        coalesce(
+            min(iff(event_type = 'activate', event_at, null)), -- using coalesce here because sometimes the activate event doesn't exist so its replaced with the apply sla event
+            min(iff(event_type = 'apply_sla', event_at, null))
+        ) as event_instance_activated_at,
         min(iff(event_type = 'fulfill', event_at, null)) as event_instance_first_fulfilled_at,
         max(iff(event_type = 'fulfill', event_at, null)) as event_instance_last_fulfilled_at,
         min(iff(event_type = 'breach', event_at, null)) as event_instance_first_breached_at,

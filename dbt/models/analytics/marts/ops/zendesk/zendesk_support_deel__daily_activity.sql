@@ -42,15 +42,15 @@ ticket_daily_metrics as ( -- retrieves all ticket day level metrics
         d_day_number,
         days_since_created,
         days_since_first_escalated,
-        business_days_since_frt_first_breached_and_still_unreplied,
-        business_days_since_nrt_first_breached_and_still_unreplied,
-        business_days_since_tpt_first_breached_and_still_unsolved,
         is_ticket_created,
         eod_status,
         eod_group_name,
         eod_group_id,
         eod_group_category,
         eod_assigned_agent_name,
+        max(business_days_since_frt_first_breached_and_still_unreplied) as business_days_since_frt_first_breached_and_still_unreplied,
+        max(business_days_since_nrt_first_breached_and_still_unreplied) as business_days_since_nrt_first_breached_and_still_unreplied,
+        max(business_days_since_tpt_first_breached_and_still_unsolved) as business_days_since_tpt_first_breached_and_still_unsolved,
         max(rolling_requester_wait_time_breach_count) as rolling_requester_wait_time_breach_count,
         sum(case when agent_rank = 1 then 1 end) as new_agent_flag,
         max(total_assignee_changes_to_date) as total_assignee_changes_to_date,
@@ -63,6 +63,7 @@ ticket_daily_metrics as ( -- retrieves all ticket day level metrics
         boolor_agg(next_reply_breach_unfulfilled_eod_count_by_agent > 0) as is_nrt_breached_eod,
         boolor_agg(requester_wait_time_breach_unfulfilled_eod_count_by_agent > 0) as is_tpt_breached_eod,
         boolor_agg(resolution_time_breach_unfulfilled_eod_count_by_agent > 0) as is_trt_breached_eod,
+        boolor_agg(was_first_escalated_by_agent = true) as is_first_escalated,
         max(ticket_times_reopened) as times_reopened
 
     from

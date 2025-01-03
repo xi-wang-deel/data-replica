@@ -34,10 +34,86 @@ models:
         description: |
           {{ doc("int_organization_zd_tickets_daily__zd_tickets_created") }}
 
+      - name: zd_tickets_reopened_by_end_user
+        description: |
+          {{ doc("int_organization_zd_tickets_daily__zd_tickets_reopened_by_end_user") }}
+
       - name: zd_tickets_solved
         description: |
           {{ doc("int_organization_zd_tickets_daily__zd_tickets_solved") }}
 
+      - name: zd_tickets_first_solved
+        description: |
+          {{ doc("int_organization_zd_tickets_daily__zd_tickets_first_solved") }}
+
       - name: zd_tickets_first_escalated
         description: |
           {{ doc("int_organization_zd_tickets_daily__zd_tickets_first_escalated") }}
+
+      - name: zd_csat_total_score
+        description: |
+          {{ doc("int_organization_zd_tickets_daily__zd_csat_total_score") }}
+
+      - name: zd_csats
+        description: |
+          {{ doc("int_organization_zd_tickets_daily__zd_tickets_with_csat") }}
+
+      - name: zd_positive_csats
+        description: |
+          {{ doc("int_organization_zd_tickets_daily__zd_tickets_with_positive_csat") }}
+
+      - name: zd_neutral_csats
+        description: |
+          {{ doc("int_organization_zd_tickets_daily__zd_tickets_with_neutral_csat") }}
+
+      - name: zd_negative_csats
+        description: |
+          {{ doc("int_organization_zd_tickets_daily__zd_tickets_with_negative_csat") }}
+
+      - name: zd_frt_breaches
+        description: |
+          {{ doc("int_organization_zd_tickets_daily__zd_frt_breaches") }}
+
+      - name: zd_frt_instances
+        description: |
+          {{ doc("int_organization_zd_tickets_daily__zd_frt_instances") }}
+
+      - name: zd_nrt_breaches
+        description: |
+          {{ doc("int_organization_zd_tickets_daily__zd_nrt_breaches") }}
+
+      - name: zd_nrt_instances
+        description: |
+          {{ doc("int_organization_zd_tickets_daily__zd_nrt_instances") }}
+
+      - name: zd_trt_breaches
+        description: |
+          {{ doc("int_organization_zd_tickets_daily__zd_trt_breaches") }}
+
+      - name: zd_trt_instances
+        description: |
+          {{ doc("int_organization_zd_tickets_daily__zd_trt_instances") }}
+
+      - name: zd_tpt_breaches
+        description: |
+          {{ doc("int_organization_zd_tickets_daily__zd_tpt_breaches") }}
+
+      - name: zd_tpt_instances
+        description: |
+          {{ doc("int_organization_zd_tickets_daily__zd_nrt_instances") }}
+
+      - name: zd_total_business_seconds_used_to_fulfill_frt
+        description: |
+          {{ doc("int_organization_zd_tickets_daily__zd_total_business_seconds_used_to_fulfill_frt") }}
+
+      - name: zd_total_business_seconds_used_to_fulfill_nrt
+        description: |
+          {{ doc("int_organization_zd_tickets_daily__zd_total_business_seconds_used_to_fulfill_nrt") }}
+
+      - name: zd_total_business_seconds_used_to_fulfill_tpt
+        description: |
+          {{ doc("int_organization_zd_tickets_daily__zd_total_business_seconds_used_to_fulfill_tpt") }}
+
+      - name: zd_total_business_seconds_used_to_fulfill_trt
+        description: |
+          {{ doc("int_organization_zd_tickets_daily__zd_total_business_seconds_used_to_fulfill_trt") }}

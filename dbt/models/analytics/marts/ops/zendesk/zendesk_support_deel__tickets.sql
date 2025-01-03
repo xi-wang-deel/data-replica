@@ -52,8 +52,8 @@ ticket_movements as ( -- CTE to get the movement events and rename them for read
         event_ending_value_name as moved_to_group,
         event_starting_name as moved_from_level,
         event_ending_name as moved_to_level,
-        iff(contains(linked_ticket_id::string, '-'), 'jira', 'zendesk') as moved_to_tool, -- this should be moved back upstream
-        iff(contains(original_ticket_id::string, '-'), 'jira', 'zendesk') as moved_from_tool -- this should be moved back upstream
+        movement_event_moved_to_tool as moved_to_tool, -- this should be moved back upstream
+        movement_event_moved_from_tool as moved_from_tool -- this should be moved back upstream
     from
         events_history
     where
@@ -401,7 +401,7 @@ select
     coalesce(movements_to_linked.incorrect_jira_escalations_from_this_ticket, 0) as incorrect_jira_escalations_from_this_ticket,
     (
         contains(t.all_tags_aggregated, 'support_ticket') -- will replace this with a boolean once currently active tag is fixed
-        and t.is_spam_root_cause = false
+        and t.exclude_from_analytics = false
         and coalesce(req.agent_department, '') != 'COGS - Customer Support'
         and t.has_autoclosed_tag = false
         and t.form_name != 'Support Internal requests'

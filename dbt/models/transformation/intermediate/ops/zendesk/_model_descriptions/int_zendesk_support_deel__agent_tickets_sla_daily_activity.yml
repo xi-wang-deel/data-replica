@@ -1,0 +1,155 @@
+version: 2
+
+models:
+  - name: int_zendesk_support_deel__agent_tickets_sla_daily_activity
+    config:
+      group: ops
+    description:  |
+
+      Table containing daily ticket data about SLAs and overdue falcons.
+      Only contains rows for days that have data.
+
+    columns:
+      - name: ticket_agent_day_key
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_sla_daily_activity__ticket_agent_day_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: sla_agent_user_id
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_sla_daily_activity__sla_agent_user_id") }}
+
+      - name: ticket_id
+        description: |
+          {{ doc("zendesk_support_deel_tickets__ticket_id") }}
+
+      - name: business_days_since_frt_first_breached_and_still_unreplied
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_sla_daily_activity__business_days_since_frt_first_breached_and_still_unreplied") }}
+
+      - name: business_days_since_nrt_first_breached_and_still_unreplied
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_sla_daily_activity__business_days_since_nrt_first_breached_and_still_unreplied") }}
+
+      - name: business_days_since_tpt_first_breached_and_still_unsolved
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_sla_daily_activity__business_days_since_tpt_first_breached_and_still_unsolved") }}
+
+      - name: days_since_frt_first_breached_and_still_unreplied
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_sla_daily_activity__days_since_frt_first_breached_and_still_unreplied") }}
+
+      - name: days_since_nrt_first_breached_and_still_unreplied
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_sla_daily_activity__days_since_nrt_first_breached_and_still_unreplied") }}
+
+      - name: days_since_tpt_first_breached_and_still_unsolved
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_sla_daily_activity__days_since_tpt_first_breached_and_still_unsolved") }}
+
+      - name: first_reply_breach_count_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_sla_daily_activity__first_reply_breach_count_by_agent") }}
+
+      - name: first_reply_breach_unfulfilled_eod_count_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_sla_daily_activity__first_reply_breach_unfulfilled_eod_count_by_agent") }}
+
+      - name: first_reply_time_activations
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_sla_daily_activity__first_reply_time_activations") }}
+
+      - name: first_reply_time_sla_breached_fulfillment_count_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_sla_daily_activity__first_reply_time_sla_breached_fulfillment_count_by_agent") }}
+
+      - name: first_reply_time_sla_fulfilled_count_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_sla_daily_activity__first_reply_time_sla_fulfilled_count_by_agent") }}
+
+      - name: next_reply_breach_count_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_sla_daily_activity__next_reply_breach_count_by_agent") }}
+
+      - name: next_reply_breach_unfulfilled_eod_count_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_sla_daily_activity__next_reply_breach_unfulfilled_eod_count_by_agent") }}
+
+      - name: next_reply_time_activations
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_sla_daily_activity__next_reply_time_activations") }}
+
+      - name: next_reply_time_sla_breached_fulfillment_count_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_sla_daily_activity__next_reply_time_sla_breached_fulfillment_count_by_agent") }}
+
+      - name: next_reply_time_sla_fulfilled_count_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_sla_daily_activity__next_reply_time_sla_fulfilled_count_by_agent") }}
+
+      - name: requester_wait_time_activations
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_sla_daily_activity__requester_wait_time_activations") }}
+
+      - name: requester_wait_time_breach_count_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_sla_daily_activity__requester_wait_time_breach_count_by_agent") }}
+
+      - name: requester_wait_time_breach_unfulfilled_eod_count_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_sla_daily_activity__requester_wait_time_breach_unfulfilled_eod_count_by_agent") }}
+
+      - name: requester_wait_time_sla_breached_fulfillment_count_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_sla_daily_activity__requester_wait_time_sla_breached_fulfillment_count_by_agent") }}
+
+      - name: requester_wait_time_sla_fulfilled_count_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_sla_daily_activity__requester_wait_time_sla_fulfilled_count_by_agent") }}
+
+      - name: resolution_time_activations
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_sla_daily_activity__resolution_time_activations") }}
+
+      - name: resolution_time_breach_count_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_sla_daily_activity__resolution_time_breach_count_by_agent") }}
+
+      - name: resolution_time_breach_unfulfilled_eod_count_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_sla_daily_activity__resolution_time_breach_unfulfilled_eod_count_by_agent") }}
+
+      - name: resolution_time_sla_breached_fulfillment_count_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_sla_daily_activity__resolution_time_sla_breached_fulfillment_count_by_agent") }}
+
+      - name: resolution_time_sla_fulfilled_count_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_sla_daily_activity__resolution_time_sla_fulfilled_count_by_agent") }}
+
+      - name: sla_activity_types
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_sla_daily_activity__sla_activity_types") }}
+
+      - name: total_business_seconds_used_to_fulfill_frt
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_sla_daily_activity__total_business_seconds_used_to_fulfill_frt") }}
+
+      - name: total_business_seconds_used_to_fulfill_nrt
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_sla_daily_activity__total_business_seconds_used_to_fulfill_nrt") }}
+
+      - name: total_business_seconds_used_to_fulfill_tpt
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_sla_daily_activity__total_business_seconds_used_to_fulfill_tpt") }}
+
+      - name: total_business_seconds_used_to_fulfill_trt
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_sla_daily_activity__total_business_seconds_used_to_fulfill_trt") }}
+
+      - name: d_date
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_sla_daily_activity__d_date") }}
+

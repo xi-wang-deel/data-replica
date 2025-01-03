@@ -1202,3 +1202,11 @@ models:
       - name: escalation_declined_user_id
         description: |
           {{ doc("base_int_zendesk_support_deel__tags_events__is_tagged_escalation_declined_user_id") }}
+
+      - name: was_closed_in_under_1_sec
+        description: |
+          {{ doc("int_zendesk_support_deel_tickets__was_closed_in_under_1_sec") }}
+
+      - name: exclude_from_analytics
+        description: |
+          {{ doc("int_zendesk_support_deel_tickets__exclude_from_analytics") }}

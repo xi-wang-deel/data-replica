@@ -522,6 +522,8 @@ final as (
         tg.is_tagged_escalation_declined_min_at as tag_escalation_declined_at,
         iff(admin_tags.organization_id is not null, true, false) as is_paygroup_tag_in_admin,
         t.is_spam_root_cause,
+        coalesce(datediff('second', t.created_at, field_history.first_closed_at) < 1, false) as was_closed_in_under_1_sec,
+        (t.is_spam_root_cause or was_closed_in_under_1_sec) as exclude_from_analytics,
 
         field_history.first_group_ever,
         field_history.first_group_id_ever,
@@ -534,7 +536,8 @@ final as (
         iff(tg.is_tagged_cx_escalated_to_external_teams = true, tg.is_tagged_cx_escalated_to_external_teams_min_at, null) as first_escalated_at,
         iff(tg.is_tagged_no_activity_for_3_days = true, tg.is_tagged_no_activity_for_3_days_min_at, null) as tagged_no_activity_for_3_days_at,
         field_history.first_solver_name,
-        field_history.first_assigned_at
+        field_history.first_assigned_at,
+        field_history.first_closed_at
 
 
     from

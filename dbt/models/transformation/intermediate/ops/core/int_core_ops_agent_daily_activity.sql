@@ -86,10 +86,10 @@ daily_agent_zendesk_events as (
         count(distinct case when next_reply_breach_count_by_agent > 0 then ticket_id end) as tickets_with_nrt_breach,
         count(distinct case when requester_wait_time_breach_count_by_agent > 0 then ticket_id end) as tickets_with_tpt_breach,
         count(distinct case when resolution_time_breach_count_by_agent > 0 then ticket_id end) as tickets_with_trt_breach,
-        sum(total_business_seconds_used_to_fulfill_frt) as total_business_seconds_used_to_fulfill_frt,
-        sum(total_business_seconds_used_to_fulfill_nrt) as total_business_seconds_used_to_fulfill_nrt,
-        sum(total_business_seconds_used_to_fulfill_tpt) as total_business_seconds_used_to_fulfill_tpt,
-        sum(total_business_seconds_used_to_fulfill_trt) as total_business_seconds_used_to_fulfill_trt,
+        sum(total_business_seconds_used_to_fulfill_frt_by_agent) as total_business_seconds_used_to_fulfill_frt,
+        sum(total_business_seconds_used_to_fulfill_nrt_by_agent) as total_business_seconds_used_to_fulfill_nrt,
+        sum(total_business_seconds_used_to_fulfill_tpt_by_agent) as total_business_seconds_used_to_fulfill_tpt,
+        sum(total_business_seconds_used_to_fulfill_trt_by_agent) as total_business_seconds_used_to_fulfill_trt,
         sum(public_comment_count_by_agent) as public_comments,
         sum(internal_comment_count_by_agent) as internal_comments
 

@@ -191,9 +191,27 @@ final as ( -- join all aggregations together and use date spine to represent all
         -- engage plugins active
         oem.engage_plugins_active_monthly,
 
-        -- count zd tickets
+        -- zd tickets volume
         oztm.zd_tickets_created,
+        oztm.zd_tickets_reopened_by_end_user,
         oztm.zd_tickets_first_escalated,
+        oztm.zd_tickets_solved,
+        oztm.zd_tickets_first_solved,
+
+        -- zd CSAT scores
+        oztm.zd_csat_total_score,
+        oztm.zd_csats,
+        oztm.zd_positive_csats,
+        oztm.zd_neutral_csats,
+        oztm.zd_negative_csats,
+
+        -- zd SLA breaches, counts and timings
+        oztm.zd_frt_breaches,
+        oztm.zd_frt_instances,
+        oztm.zd_nrt_breaches,
+        oztm.zd_nrt_instances,
+        oztm.zd_total_business_seconds_used_to_fulfill_frt,
+        oztm.zd_total_business_seconds_used_to_fulfill_nrt,
 
         -- nps scores
         onm.nps_rating_total,

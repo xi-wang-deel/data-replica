@@ -56,38 +56,6 @@ Status of the ticket at the end of the day.
 Boolean to indicate the date that the ticket was created.
 {% enddocs %}
 
-{% docs int_zendesk_support_deel__agent_tickets_daily_activity__first_reply_breach_count_by_agent %}
-Number of FRT breached by the agent on the ticket on each day.
-{% enddocs %}
-
-{% docs int_zendesk_support_deel__agent_tickets_daily_activity__next_reply_breach_count_by_agent %}
-Number of NRT breached by the agent on the ticket on each day.
-{% enddocs %}
-
-{% docs int_zendesk_support_deel__agent_tickets_daily_activity__requester_wait_time_breach_count_by_agent %}
-Number of Requester Wait Time breached by the agent on the ticket on each day (should never be more than 1)
-{% enddocs %}
-
-{% docs int_zendesk_support_deel__agent_tickets_daily_activity__resolution_time_breach_count_by_agent %}
-Number of Resolution Time breached by the agent on the ticket on each day (should never be more than 1)
-{% enddocs %}
-
-{% docs int_zendesk_support_deel__agent_tickets_daily_activity__first_reply_breach_unfulfilled_eod_count_by_agent %}
-Number of FRT breaches by the agent on the ticket on each day, that are still unfulfilled at the end of the day.
-{% enddocs %}
-
-{% docs int_zendesk_support_deel__agent_tickets_daily_activity__next_reply_breach_unfulfilled_eod_count_by_agent %}
-Number of NRT breaches by the agent on the ticket on each day, that are still unfulfilled at the end of the day.
-{% enddocs %}
-
-{% docs int_zendesk_support_deel__agent_tickets_daily_activity__requester_wait_time_breach_unfulfilled_eod_count_by_agent %}
-Number of Requester Wait Time breaches by the agent on the ticket on each day, that are still unfulfilled at the end of the day (should never be more than 1)
-{% enddocs %}
-
-{% docs int_zendesk_support_deel__agent_tickets_daily_activity__resolution_time_breach_unfulfilled_eod_count_by_agent %}
-Number of Resolution Time breaches by the agent on the ticket on each day, that are still unfulfilled at the end of the day. (should never be more than 1)
-{% enddocs %}
-
 {% docs int_zendesk_support_deel__agent_tickets_daily_activity__ticket_agent_day_key %}
 Unique key on a ticket x agent x day granularity. Formed using 'date', 'agent_user_id' and 'ticket_id'.
 {% enddocs %}
@@ -128,76 +96,22 @@ Number of internal comments made by the agent on this ticket on each day.
 Boolean to indicate the date that the ticket was first escalated and by which agent (the assignee at the time of escalation)
 {% enddocs %}
 
-{% docs int_zendesk_support_deel__agent_tickets_daily_activity__days_since_frt_first_breached_and_still_unreplied %}
-Number of days since FRT breach has been flagged on this ticket. This is 0 on the day that the FRT is breached, then increases by 1 each day until the breach is fulfilled (ie. an agent replies to the customer).
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__escalations_to_zd_by_agent %}
+Number of escalations from this ticket to another ZD ticket by this agent
 {% enddocs %}
 
-{% docs int_zendesk_support_deel__agent_tickets_daily_activity__days_since_nrt_first_breached_and_still_unreplied %}
-Number of days since NRT breach has been flagged on this ticket. This is 0 on the day that the NRT is breached, then increases by 1 each day until the breach is fulfilled (ie. an agent replies to the customer).
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__escalations_to_jira_by_agent %}
+Number of escalations from this ticket to Jira by this agent
 {% enddocs %}
 
-{% docs int_zendesk_support_deel__agent_tickets_daily_activity__days_since_tpt_first_breached_and_still_unsolved %}
-Number of days since TPT breach has been flagged on this ticket. This is 0 on the day that the TPT is breached, then increases by 1 each day until the breach is fulfilled (ie. the ticket is solved and not reopened).
-On the days that the ticket is solved at the end of the day, this field is null.
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__was_first_escalated_by_agent %}
+Boolean if this is the first time that this ticket was escalated, indicates the agent doing the escalating
 {% enddocs %}
 
-{% docs int_zendesk_support_deel__agent_tickets_daily_activity__business_days_since_frt_first_breached_and_still_unreplied %}
-Number of business days since FRT breach has been flagged on this ticket. This is 0 on the day that the FRT is breached, then increases by 1 each business day until the breach is fulfilled (ie. an agent replies to the customer). At the weekend, the count is paused and does not increase, although is still populated.
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__ticket_times_reopened %}
+Number of times this ticket was reopened on this day
 {% enddocs %}
 
-{% docs int_zendesk_support_deel__agent_tickets_daily_activity__business_days_since_nrt_first_breached_and_still_unreplied %}
-Number of business days since NRT breach has been flagged on this ticket. This is 0 on the day that the NRT is breached, then increases by 1 each business day until the breach is fulfilled (ie. an agent replies to the customer). At the weekend, the count is paused and does not increase, although is still populated.
-{% enddocs %}
-
-{% docs int_zendesk_support_deel__agent_tickets_daily_activity__business_days_since_tpt_first_breached_and_still_unsolved %}
-Number of business days since TPT breach has been flagged on this ticket. This is 0 on the day that the TPT is breached, then increases by 1 each business day until the breach is fulfilled (ie. the ticket is solved and not reopened). At the weekend, the count is paused and does not increase, although is still populated.
-On the days that the ticket is solved at the end of the day, this field is null.
-{% enddocs %}
-
-{% docs int_zendesk_support_deel__agent_tickets_daily_activity__first_reply_time_sla_fulfilled_count_by_agent %}
-Number of FRT SLAs fulfilled by the agent on the ticket on each day. These are basically FRT replies sent by the agent, regardless of whether the SLA is adhered to or not.
-{% enddocs %}
-
-{% docs int_zendesk_support_deel__agent_tickets_daily_activity__next_reply_time_sla_fulfilled_count_by_agent %}
-Number of NRT SLAs fulfilled by the agent on the ticket on each day. These are basically NRT replies sent by the agent, regardless of whether the SLA is adhered to or not.
-{% enddocs %}
-
-{% docs int_zendesk_support_deel__agent_tickets_daily_activity__requester_wait_time_sla_fulfilled_count_by_agent %}
-Number of Requester Wait Time SLAs fulfilled by the agent on the ticket on each day. These are the number of tickets solved that are assigned to the agent at the time the ticket is solved, regardless of whether the SLA is adhered to or not.
-{% enddocs %}
-
-{% docs int_zendesk_support_deel__agent_tickets_daily_activity__resolution_time_sla_fulfilled_count_by_agent %}
-Number of Resolution Time SLAs fulfilled by the agent on the ticket on each day. These are the number of tickets solved that are assigned to the agent at the time the ticket is solved, regardless of whether the SLA is adhered to or not.
-{% enddocs %}
-
-{% docs int_zendesk_support_deel__agent_tickets_daily_activity__first_reply_time_sla_breached_fulfilled_count_by_agent %}
-Number of FRT SLAs fulfilled by the agent on the ticket on each day, that were also breached by the agent. These are basically FRT replies sent by the agent that do not meet the SLA.
-{% enddocs %}
-
-{% docs int_zendesk_support_deel__agent_tickets_daily_activity__next_reply_time_sla_breached_fulfilled_count_by_agent %}
-Number of NRT SLAs fulfilled by the agent on the ticket on each day, that were also breached by the agent. These are basically NRT replies sent by the agent that do not meet the SLA.
-{% enddocs %}
-
-{% docs int_zendesk_support_deel__agent_tickets_daily_activity__requester_wait_time_sla_breached_fulfilled_count_by_agent %}
-Number of Requester Wait Time SLAs fulfilled by the agent on the ticket on each day, that were also breached by the agent. These are the number of tickets solved outside the SLA that are assigned to the agent at the time the ticket is solved.
-{% enddocs %}
-
-{% docs int_zendesk_support_deel__agent_tickets_daily_activity__resolution_time_sla_breached_fulfilled_count_by_agent %}
-Number of Resolution Time SLAs fulfilled by the agent on the ticket on each day, that were also breached by the agent. These are the number of tickets solved outside the SLA that are assigned to the agent at the time the ticket is solved.
-{% enddocs %}
-
-{% docs int_zendesk_support_deel__agent_tickets_daily_activity__total_business_seconds_used_to_fulfill_frt %}
-Total number of business seconds taken by the agent to fulfill FRT across all tickets on this day.
-{% enddocs %}
-
-{% docs int_zendesk_support_deel__agent_tickets_daily_activity__total_business_seconds_used_to_fulfill_nrt %}
-Total number of business seconds taken by the agent to fulfill NRT across all tickets on this day.
-{% enddocs %}
-
-{% docs int_zendesk_support_deel__agent_tickets_daily_activity__total_business_seconds_used_to_fulfill_tpt %}
-Total number of business seconds taken by the agent to fulfill TPT across all tickets on this day.
-{% enddocs %}
-
-{% docs int_zendesk_support_deel__agent_tickets_daily_activity__total_business_seconds_used_to_fulfill_trt %}
-Total number of business seconds taken by the agent to fulfill TRT across all tickets on this day.
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__ticket_times_reopened_by_end_user %}
+Number of times this ticket was reopened by an end user on this day
 {% enddocs %}

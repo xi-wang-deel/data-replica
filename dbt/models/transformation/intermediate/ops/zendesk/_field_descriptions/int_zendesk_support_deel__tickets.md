@@ -275,3 +275,11 @@ Name of the group assigned at the time the CSAT was submitted
 {% docs int_zendesk_support_deel_tickets__tag_escalation_declined_at %}
 First time the 'escalation_declined' tag was added to the ticket
 {% enddocs %}
+
+{% docs int_zendesk_support_deel_tickets__was_closed_in_under_1_sec %}
+True if the time between ticket created and ticket first closed is less than 1 second
+{% enddocs %}
+
+{% docs int_zendesk_support_deel_tickets__exclude_from_analytics %}
+True if the ticket either has a spam root cause or was closed in less than 1 second
+{% enddocs %}
