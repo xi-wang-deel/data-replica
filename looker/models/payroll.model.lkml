@@ -1710,7 +1710,26 @@ explore: dim_payroll_settings {
     relationship: one_to_one
     sql_on: ${dim_payroll_settings.payroll_settings_id} = ${fact_payroll_cycles.payroll_settings_id} ;;
   }
+}
 
+explore: fact_payroll_settings_monthly {
+  label: "Payroll Settings Monthly"
+  view_label: "» Payroll Settings Monthly"
+  description: "Explore with payroll settings activity per month"
+
+  join: dim_payroll_settings {
+    view_label: "Payroll Setting Dimensions"
+    type: inner
+    relationship: many_to_one
+    sql_on: ${fact_payroll_settings_monthly.payroll_settings_id} = ${dim_payroll_settings.payroll_settings_id} ;;
+  }
+
+  join: dim_organization  {
+    view_label: "Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_payroll_settings.organization_id} = ${dim_organization.organization_id} ;;
+  }
 }
 
 explore: fact_deel_liability_report_items {
