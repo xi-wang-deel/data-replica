@@ -45,7 +45,7 @@ email_campaigns as (
 
 paid_platform_campaigns as (
     select
-        lower(platform_source) as utm_source,
+        platform_source as utm_source,
         marketing_program,
         marketing_team,
         campaign_id::varchar as campaign_id,
@@ -83,8 +83,8 @@ braze_campaigns as (
         'customer_braze_communications' as marketing_program,
         'lifecycle' as marketing_team,
         beb.campaign_id,
-        lower(cn.campaign_name) as campaign_name,
-        lower(beb.campaign_id) as campaign_join_key,
+        cn.campaign_name,
+        beb.campaign_id as campaign_join_key,
         beb.created_at,
         beb.last_seen_at,
         1 as priority
@@ -135,7 +135,7 @@ deduped as (
     select *
     from campaigns_adjusted
     qualify row_number() over (
-        partition by adjusted_utm_source, adjusted_marketing_program, lower(campaign_join_key)
+        partition by adjusted_utm_source, adjusted_marketing_program, campaign_join_key
         order by priority asc, campaign_id asc, last_seen_at desc
     ) = 1
 ),
@@ -150,8 +150,9 @@ with_extracted_fields as (
         campaign_join_key,
         created_at,
         last_seen_at,
+        -- extract campaign properties from campaign_name. replace empty strings from broken names with NULL.
         {% for key, value in campaign_name_structure.items() %}
-            iff(contains(campaign_name, '_'), split_part(campaign_name, '_', {{ key }}), null) as {{ value }}
+            nullif(split_part(campaign_name, '_', {{ key }}), '') as {{ value }}
             {% if not loop.last %}
                 ,
             {% endif %}
@@ -162,15 +163,16 @@ with_extracted_fields as (
 with_campaign_params as (
     select
         *,
+        -- replace empty strings from broken properties with NULL
         upper(regexp_substr(geo_info, '^[^-]+-[^-]+')) as region_tier,
-        split_part(geo_info, '-', 1) as region,
-        split_part(geo_info, '-', 2) as tier,
-        split_part(geo_info, '-', 3) as country_code,
-        split_part(campaign_details, '-', 1) as audience,
-        split_part(campaign_details, '-', 2) as targeting,
-        split_part(campaign_details, '-', 3) as other_details,
+        nullif(upper(split_part(geo_info, '-', 1)), '') as region,
+        nullif(split_part(geo_info, '-', 2), '') as tier,
+        nullif(upper(split_part(geo_info, '-', 3)), '') as country_code,
+        nullif(split_part(campaign_details, '-', 1), '') as audience,
+        nullif(split_part(campaign_details, '-', 2), '') as targeting,
+        nullif(split_part(campaign_details, '-', 3), '') as other_details,
         case
-            when region = 'ww' then upper(region)
+            when region = 'WW' then region
             when region_tier = 'NAM-T1' then 'AMS-T1'
             when region_tier = 'NAM-T2' then 'AMS-T3'
             when region_tier in ('EMEA-T1A', 'EMEA-T1B')  then 'EMEA-T1'
@@ -179,9 +181,9 @@ with_campaign_params as (
             else region_tier
         end as campaign_region_tier,
         case
-            when region in ('nam', 'latam') then 'AMS'
-            when region = 'africa' then 'EMEA'
-            when region in ('emea', 'ams', 'apac', 'brazil') then upper(region)
+            when region in ('NAM', 'LATAM') then 'AMS'
+            when region = 'AFRICA' then 'EMEA'
+            when region in ('EMEA', 'AMS', 'APAC', 'BRAZIL') then region
             else 'no_region_attributed'
         end as deel_region,
         case

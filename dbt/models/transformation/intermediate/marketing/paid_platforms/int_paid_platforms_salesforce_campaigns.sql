@@ -13,7 +13,7 @@ with campaign_stats as (
         iff(contains(utm_campaign, ':'), split_part(utm_campaign, ':', 1), null) as platform_medium,
         iff(contains(utm_campaign, ':'), split_part(utm_campaign, ':', 2), null) as platform_source,
         iff(contains(utm_campaign, ':'), split_part(utm_campaign, ':', 3), null) as campaign,
-        split_part(split_part(campaign, '-', 3), '_', 1) as iso_country_code_2
+        upper(split_part(split_part(campaign, '-', 3), '_', 1)) as iso_country_code_2
     from {{ ref('stg_salesforce_deel__campaigns') }}
 ),
 
@@ -26,10 +26,10 @@ campaign_members as (
 conversions_base as (
     select
         coalesce(cm.event_date, cm.created_at::date) as traffic_date,
-        lower(cm.utm_campaign) as campaign_name,
-        lower(cm.utm_campaign) as campaign_join_key,
-        lower(cm.utm_source) as platform_source,
-        lower(cm.utm_medium) as platform_medium,
+        cm.utm_campaign as campaign_name,
+        cm.utm_campaign as campaign_join_key,
+        cm.utm_source as platform_source,
+        cm.utm_medium as platform_medium,
         cs.iso_country_code_2,
         count(distinct iff(cs.is_download_campaign = true, cm.campaign_member_id, null)) as num_downloads,
         count(distinct iff(cs.is_event = true, cm.campaign_member_id, null)) as num_attendees,
@@ -46,10 +46,10 @@ conversions_base as (
 costs_base as (
     select
         traffic_date,
-        lower(coalesce(campaign, campaign_name)) as campaign_name,
-        lower(coalesce(campaign, campaign_name)) as campaign_join_key,
-        lower(platform_source) as platform_source,
-        lower(platform_medium) as platform_medium,
+        coalesce(campaign, campaign_name) as campaign_name,
+        coalesce(campaign, campaign_name) as campaign_join_key,
+        platform_source,
+        platform_medium,
         iso_country_code_2,
         null as num_downloads,
         null as num_attendees,

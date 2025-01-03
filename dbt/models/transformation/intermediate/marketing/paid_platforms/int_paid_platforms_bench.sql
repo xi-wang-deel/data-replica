@@ -13,12 +13,12 @@ with campaign_stats as (
 final as (
     select
         traffic_date,
-        iso_country_code_2,
+        upper(iso_country_code_2) as iso_country_code_2,
         null as ad_id,
         null as ad_name,
         null as campaign_id,
-        campaign_name,
-        campaign_name as campaign_join_key,
+        lower(campaign_name) as campaign_name,
+        lower(campaign_name) as campaign_join_key,
         false as is_free_spend,
         case
             when platform = 'Yahoo DSP' then 'yahoo-ads'

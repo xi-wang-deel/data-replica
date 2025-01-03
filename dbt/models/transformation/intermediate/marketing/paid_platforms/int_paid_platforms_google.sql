@@ -81,12 +81,12 @@ unioned as (
 final as (
     select
         traffic_date,
-        iso_country_code_2,
+        upper(iso_country_code_2) as iso_country_code_2,
         ad_id,
-        ad_name,
+        lower(ad_name) as ad_name,
         campaign_id,
-        campaign_name,
-        campaign_join_key,
+        lower(campaign_name) as campaign_name,
+        lower(campaign_join_key) as campaign_join_key,
         false as is_free_spend,
         case
             when split_part(campaign_name, '_', 4) = 'ytube' then 'youtube' else 'google'

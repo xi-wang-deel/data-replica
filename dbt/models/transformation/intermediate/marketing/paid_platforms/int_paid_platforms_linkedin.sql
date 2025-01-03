@@ -15,10 +15,10 @@ final as (
         traffic_date,
         null as iso_country_code_2,
         ad_id,
-        ad_name,
+        lower(ad_name) as ad_name,
         campaign_id,
-        campaign_name,
-        campaign_name as campaign_join_key,
+        lower(campaign_name) as campaign_name,
+        lower(campaign_name) as campaign_join_key,
         is_free_spend,
         'linkedin' as platform_source,
         case

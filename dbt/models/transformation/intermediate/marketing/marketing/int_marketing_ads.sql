@@ -21,13 +21,13 @@ with business_units as (
 
 paid_platform_ads as (
     select
-        lower(platform_source) as utm_source,
+        platform_source as utm_source,
         marketing_program,
         marketing_team,
         campaign_id::varchar as campaign_id,
         campaign_name,
         campaign_join_key,
-        lower(ad_name) as ad_name,
+        ad_name,
         min(traffic_date) as created_at,
         max(traffic_date) as last_seen_at,
     from {{ ref('int_paid_platforms') }}
@@ -65,8 +65,9 @@ with_extracted_fields as (
         ad_name,
         created_at,
         last_seen_at,
+        -- extract ad properties from ad_name. replace empty strings from broken names with NULL.
         {% for key, value in ad_name_structure.items() %}
-            split_part(ad_name, '_', {{ key }}) as {{ value }}
+            nullif(split_part(ad_name, '_', {{ key }}), '') as {{ value }}
             {% if not loop.last %}
                 ,
             {% endif %}
@@ -77,9 +78,10 @@ with_extracted_fields as (
 with_ad_params as (
     select
         *,
-        split_part(ad_details, '-', 1) as ad_creative_name,
-        split_part(ad_details, '-', 2) as ad_other_details,
-        split_part(ad_details, '-', 3) as ad_other_details2,
+        -- replace empty strings from broken properties with NULL
+        nullif(split_part(ad_details, '-', 1), '') as ad_creative_name,
+        nullif(split_part(ad_details, '-', 2), '') as ad_other_details,
+        nullif(split_part(ad_details, '-', 3), '') as ad_other_details2,
     from with_extracted_fields
 
 ),

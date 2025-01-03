@@ -102,16 +102,16 @@ unioned as (
 aggregated as (
     select
         traffic_date,
-        upper(iso_country_code_2) as iso_country_code_2,
-        lower(ad_name) as ad_name,
-        lower(iff(contains(ad_name, '_'), split_part(ad_name, '_', 2), null)) as ad_category,
-        lower(campaign_name) as campaign_name,
-        lower(campaign_join_key) as campaign_join_key,
+        iso_country_code_2,
+        ad_name,
+        nullif(split_part(ad_name, '_', 2), '') as ad_category,
+        campaign_name,
+        campaign_join_key,
         is_free_spend,
         -- campaign name part 6 is 'campaign details' of which part 2 is 'target'
-        coalesce(lower(split_part(split_part(campaign_name, '_', 6), '-', 2)) = 'abm', false) as is_abm_campaign,
+        coalesce(split_part(split_part(campaign_name, '_', 6), '-', 2) = 'abm', false) as is_abm_campaign,
         -- campaign name part 3 is 'campaign type'
-        coalesce(lower(split_part(campaign_name, '_', 3)) = 'searchbrand', false) as is_searchbrand_type,
+        coalesce(split_part(campaign_name, '_', 3) = 'searchbrand', false) as is_searchbrand_type,
         platform_source,
         platform_medium,
         {{ dbt_utils.generate_surrogate_key(

@@ -43,7 +43,7 @@ paid_platforms_programs as (
         coalesce(mc.funnel_stage, 'no_funnel_stage_attributed') as funnel_stage,
         pp.marketing_program,
         pp.marketing_team,
-        coalesce(lower(pp.platform_source), 'no_traffic_source_attributed') as traffic_source,
+        coalesce(pp.platform_source, 'no_traffic_source_attributed') as traffic_source,
         -- get the ad-level BU if available. if not, fall back to the campaign-level BU.
         coalesce(
             nullif(pp.business_unit, 'no_business_unit_attributed'),
@@ -56,7 +56,7 @@ paid_platforms_programs as (
             mc.primary_product_code,
             'no_primary_product_attributed'
         ) as primary_product_code,
-        coalesce(mc.company_size, 'no_segment_attributed') as segment,
+        coalesce(mc.segment, 'no_segment_attributed') as segment,
         pp.region,
         pp.sub_region,
         coalesce(pp.iso_country_code_2, 'no_country_attributed') as country_code,

@@ -36,9 +36,9 @@ enriched as (
         coalesce(mc.funnel_stage, 'no_funnel_stage_attributed') as funnel_stage,
         coalesce(mc.business_unit, 'no_business_unit_attributed') as business_unit,
         coalesce(mc.primary_product_code, 'no_primary_product_attributed') as primary_product_code,
-        coalesce(mc.company_size, 'no_segment_attributed') as segment,
+        coalesce(mc.segment, 'no_segment_attributed') as segment,
         coalesce(mc.deel_region, 'no_region_attributed') as region,
-        coalesce(upper(mc.country_code), 'no_country_attributed') as country_code
+        coalesce(mc.country_code, 'no_country_attributed') as country_code
     from prospect_email_stats as pes
         left join marketing_campaigns as mc
             on pes.marketing_program = mc.marketing_program

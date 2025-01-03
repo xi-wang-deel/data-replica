@@ -21,8 +21,8 @@ final as (
         null as ad_id,
         null as ad_name,
         sd.campaign_id,
-        c.campaign_name,
-        c.campaign_name as campaign_join_key,
+        lower(c.campaign_name) as campaign_name,
+        lower(c.campaign_name) as campaign_join_key,
         false as is_free_spend,
         'stackadapt' as platform_source,
         case

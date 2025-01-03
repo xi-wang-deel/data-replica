@@ -195,12 +195,12 @@ unioned as (
 final as (
     select
         traffic_date,
-        iso_country_code_2,
+        upper(iso_country_code_2) as iso_country_code_2,
         ad_id,
-        ad_name,
+        lower(ad_name) as ad_name,
         campaign_id,
-        campaign_name,
-        campaign_name as campaign_join_key,
+        lower(campaign_name) as campaign_name,
+        lower(campaign_name) as campaign_join_key,
         false as is_free_spend,
         'facebook' as platform_source,
         'paid-social' as platform_medium,

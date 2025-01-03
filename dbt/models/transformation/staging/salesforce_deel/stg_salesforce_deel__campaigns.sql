@@ -10,14 +10,14 @@
 with final as (
     select
         id as campaign_id,
-        name as campaign_name,
+        lower(name) as campaign_name,
         type as campaign_type,
         type in ('Marketing Content', 'Content Download') as is_download_campaign,
         type in ('Demo Signup / Trial', 'Demo Request') as is_demo_signup_campaign,
         type in ('Tradeshow', 'Hosted Event', 'Webinar', 'Webinar - Deel Hosted', 'Deel Hosted Event: In-Person') as is_event,
         created_date as campaign_created_at,
         start_date,
-        utm_campaign_c as utm_campaign,
+        lower(utm_campaign_c) as utm_campaign,
         actual_cost as cost
     from {{ source('salesforce', 'campaign') }}
     where not is_deleted and not _fivetran_deleted
