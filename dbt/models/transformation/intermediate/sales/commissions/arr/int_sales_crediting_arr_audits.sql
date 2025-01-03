@@ -42,7 +42,7 @@ audit_overwrites as (
         u.crediting_owner_id,
 
         -- credit info
-        f.contract_id,
+        f.contract_id::string as contract_id,
         f.crediting_date,
         f.crediting_month,
         f.contract_category,
@@ -157,7 +157,7 @@ googlesheet_overrides as (
         la.credited_owner_id as crediting_owner_id,
 
         -- credit info
-        la.contract_id,
+        la.contract_id::string as contract_id,
         la.credit_at::date as crediting_date,
         date_trunc(month, crediting_date) as crediting_month,
         la.contract_category,
@@ -207,7 +207,7 @@ split_credit_overwrite as ( -- needing to explicitly call this out due to ambigu
         a.crediting_owner_id,
 
         -- credit info
-        a.contract_id,
+        a.contract_id::string as contract_id,
         a.crediting_date,
         a.crediting_month,
         a.contract_category,
