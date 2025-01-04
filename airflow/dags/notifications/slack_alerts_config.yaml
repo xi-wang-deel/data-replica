@@ -675,7 +675,7 @@
 - name: zendesk_cx_core_reachout
   owner: ops
   type: query_output_to_message
-  schedule_interval: '0 */2 * * *'
+  schedule_interval: '30 */2 * * *'
   channel: C082FCE9NMB
   message: None
   query_path: alert_queries/ops/zendesk_cx_core_reachout.sql
@@ -708,7 +708,7 @@
 - name: zendesk_abusive_worker_alert
   owner: ops
   type: query_output_to_message
-  schedule_interval: '0 */2 * * *'
+  schedule_interval: '30 */2 * * *'
   channel: C0858LUFPDK
   message: None
   query_path: alert_queries/ops/zendesk_abusive_worker_alert.sql
@@ -739,3 +739,19 @@
   message: |
     :bell: Here are today’s FR payroll cycle rejections:
   query_path: alert_queries/payroll/payroll_fr_cycles_rejected.sql
+
+- name: zendesk_client_dsat
+  owner: ops
+  type: query_output_to_message
+  schedule_interval: '30 */2 * * *'
+  channel: C08747KP6CU
+  message: None
+  query_path: alert_queries/ops/zendesk_client_dsat.sql
+
+- name: deel_hr_time_off_approval_issue
+  owner: ops
+  type: query_output_to_message
+  schedule_interval: '0 10 * * *'
+  channel: C085JLY2468
+  message: None
+  query_path: alert_queries/ops/deel_hr_time_off_approval_issue.sql

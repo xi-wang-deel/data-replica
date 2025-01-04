@@ -35,6 +35,7 @@ base_filtered_tickets as (
             t.all_tags_aggregated like '%peo^_domain%' escape '^'
             or t.all_tags_aggregated like '%assigned^_to^_credit^_control%' escape '^'
             or t.all_tags_aggregated like '%country^_pod%' escape '^'
+            or t.all_tags_aggregated like '%instant^_calcom^_call%' escape '^'
         )
         and t.status != 'deleted'
         and (
