@@ -79,6 +79,7 @@ dispatch:
 
 seeds:
   +schema: seeds
+  +quote_columns: false
 
 query-comment:
   comment: "{{ dbt_snowflake_monitoring.get_query_comment(node) }}"

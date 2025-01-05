@@ -43,7 +43,7 @@ jobs:
       - name: Get Changed Files
         id: get-changed-files
         uses: ./.github/actions/get-changed-files
-      
+
       - name: Check for Spaces in File Paths
         run: |
           changed_files=$(git diff --name-only $(git merge-base HEAD origin/master)...HEAD)
@@ -103,9 +103,9 @@ jobs:
         uses: ./.github/actions/dbt-profile-vars
         with:
           environment: 'dev'
-      
+
       - name: Generate dbt manifest and target folder
-        if: ${{ needs.get_changed_files.outputs.run_dbt_checks == 'true' }} 
+        if: ${{ needs.get_changed_files.outputs.run_dbt_checks == 'true' }}
         run: |            
             echo "Running dbt clean, deps and parse..."
             mkdir $DBT_PROFILES_DIR/prod_manifest
@@ -220,7 +220,7 @@ jobs:
           environment: ${{ env.ENVIRONMENT }}
       - uses: ./.github/actions/dbt-profile-vars
         with:
-          environment: ${{ env.ENVIRONMENT }}     
+          environment: ${{ env.ENVIRONMENT }}
       - name: run sql
         shell: bash
         run: |
@@ -278,7 +278,7 @@ jobs:
         working-directory: ${{ github.workspace }}
     env:
       CHANGED_MODELS: ${{ needs.get_changed_files.outputs.changed_dbt_models }}
-      CHANGED_FILES: ${{ needs.get_changed_files.outputs.changed_files }}   
+      CHANGED_FILES: ${{ needs.get_changed_files.outputs.changed_files }}
     steps:
       - uses: actions/checkout@v3
       - uses: actions/setup-python@v4
@@ -400,7 +400,7 @@ jobs:
           python-version: ${{ env.PYTHON_VERSION }}
       - uses: ./.github/actions/aws-credentials-setup
       - uses: ./.github/actions/install-uv
-      - uses: ./.github/actions/get-secrets     
+      - uses: ./.github/actions/get-secrets
       - name: send airflow infra changes alert
         run: |
           uv pip install --no-build-isolation -r orchestration/airflow/requirements.txt
@@ -414,7 +414,7 @@ jobs:
       run:
         working-directory: ${{ github.workspace }}
     env:
-      CHANGED_FILES: ${{ needs.get_changed_files.outputs.changed_files }}      
+      CHANGED_FILES: ${{ needs.get_changed_files.outputs.changed_files }}
     steps:
       - uses: actions/checkout@v3
       - uses: actions/setup-python@v4
@@ -422,7 +422,7 @@ jobs:
           python-version: ${{ env.PYTHON_VERSION }}
       - uses: ./.github/actions/aws-credentials-setup
       - uses: ./.github/actions/install-uv
-      - uses: ./.github/actions/get-secrets        
+      - uses: ./.github/actions/get-secrets
       - uses: ./.github/actions/dbt-profile-vars
         with:
           environment: ${{ env.ENVIRONMENT }}
@@ -450,7 +450,7 @@ jobs:
       run:
         working-directory: ${{ github.workspace }}
     env:
-      CHANGED_FILES: ${{ needs.get_changed_files.outputs.changed_files }}      
+      CHANGED_FILES: ${{ needs.get_changed_files.outputs.changed_files }}
       CI: 'true'  # Setting CI variable to true for DBT standard CI checks
     steps:
       - uses: actions/checkout@v3

@@ -590,6 +590,22 @@ A snapshot strategy defines the process to tracking record changes.
 ## [Seeds](https://docs.getdbt.com/docs/build/seeds)
 Seeds are CSV files in the dbt project. They are best suited to static data which doesn't change often.
 
+* Seeds are stored in the `dbt/data` folder. A good practice is to classify seeds in subfolders by business domain. 
+* Inside every `dbt/data` subfolder there should be: 
+    * A `_seed_descriptions` folder that contains the `.yml` files for every seed within the subfolder.
+    * A `_field_descriptions` folder that contains the `.md` files for every seed within the subfolder.
+* `.yml` files: 
+  * Every seed needs to be declared in a corresponding .yml file, with the same name as the csv filename
+  * A description should be added
+  * Columns need to be explicitly defined here, and the description should link to the corresponding `.md` file
+* `.md` file: just as for the dbt models, the `.md` files contain the descriptions for every column of the seeds
+* Tests can be added in `.yml` seed file  :
+  * Either to test the whole seed (by calling a test defined in the dbt/tests folder)
+  * Or at the column level. **Every time a column is used in a join condition in downstream models, a unique test needs to be declared.**
+* By default, column names are not quoted ([quote_columns config](https://docs.getdbt.com/reference/resource-configs/quote_columns#recommended-configuration)). If needed this can be overwritten for a single seed in the `.yml` file
+* Explicitly casting column types with the [column_types config](https://docs.getdbt.com/reference/resource-configs/column_types#recommendation) is not mandatory, and is to be used only when the auto-casting made by snowflake is incorrect.
+  
+
 ### Recommendations
 
 <details>
