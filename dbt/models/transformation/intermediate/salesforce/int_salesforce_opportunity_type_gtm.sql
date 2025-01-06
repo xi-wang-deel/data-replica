@@ -84,6 +84,7 @@ with_types as ( -- Set gtm_revenue_type based on the last revenue date for each 
             opportunity_created_date
         ) as last_account_revenue_date_diff,
         case
+            when primary_product_code is null then 'no_products'
             when last_account_revenue_date_diff is null then 'new_logo'
             when last_account_revenue_date_diff > 180 then 'returning_logo'
             when
