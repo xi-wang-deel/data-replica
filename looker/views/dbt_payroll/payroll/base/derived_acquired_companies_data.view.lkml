@@ -128,11 +128,14 @@ view: derived_acquired_companies_data {
             on e.payroll_legal_entity_id = ea.payroll_legal_entity_id
         left join analytics.platform.fact_admin_tags t
             on t.organization_id = e.organization_id
+        left join analytics.payroll.fact_payroll_cycles pc
+            on ea.payroll_event_id = pc.payroll_event_id
     where 1=1
         and (e.is_soft_gp_enabled = false or e.is_soft_gp_enabled is null)
-        and (has_embedded_payroll_enabled = false or has_embedded_payroll_enabled is null)
+        and (e.has_embedded_payroll_enabled = false or e.has_embedded_payroll_enabled is null)
         and month >= '2024-01-01'
         and (t.is_pay_group = false or t.is_pay_group is null)
+        and pc.experience_type = 'GP'
     group by all)
 
     , usp_deel_data as (
