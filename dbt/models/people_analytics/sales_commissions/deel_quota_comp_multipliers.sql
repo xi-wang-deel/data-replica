@@ -99,6 +99,7 @@ year_multipliers as (
         credited_owner_id,
         segment,
         credited_owner_email,
+        organization_id,
         opportunity_id,
         sum(total_commitment_usd) as sum_total_commitment,
         {% for year in years %}
@@ -240,22 +241,118 @@ bookings_unpivot as (
 /*================================================
                  Crediting ARR
 ================================================*/
-crediting_attainment as (
+crediting_arr_main as ( --detailed view for Logo Points
     select
         crediting_date,
-        crediting_month,
+        to_char(crediting_month, 'YYYY-MM') as crediting_month,
         crediting_owner_id,
         crediting_owner_name,
+        crediting_window_start,
+        coalesce(
+            (date_trunc(month, crediting_date) = date_trunc(month, crediting_window_start)) or (year(crediting_window_start) <= 2023),
+            false
+        ) as is_esmb_logo_point_eligible, --only eligible in the first month of the crediting window (or if it started in 2023)
         'ARR' as credit_type,
+        organization_id,
+        case when crediting_value_rule in ('GP', 'Engage', 'PEO', 'us_payroll') then 1 else 0 end as sor_prod,
+        case when crediting_value_rule = 'HRIS' or sor_prod = 1 then 0 else 1 end as core_prod,
         case
             when crediting_status = 'New' then 'new_logo'
             when crediting_status = 'Expansion' then 'expansion'
             else crediting_status
         end as crediting_status,
-        sum(crediting_arr) as attainment
+        crediting_arr
     from {{ ref('int_sales_crediting_arr') }}
     where is_credited = true
+
+),
+
+crediting_attainment as ( --aggregated view for ARR Attainment
+    select
+        crediting_date,
+        crediting_month,
+        crediting_owner_id,
+        crediting_owner_name,
+        credit_type,
+        crediting_status,
+        sum(crediting_arr) as attainment
+    from crediting_arr_main
     group by all
+),
+
+/*================================================
+                 Logo Points
+================================================*/
+logo_points_combine as (
+
+    select
+        crediting_date,
+        crediting_month,
+        credited_owner_id,
+        organization_id,
+        sum(sor_prod) as sor_prod_per_org,
+        sum(core_prod) as core_prod_per_org,
+        'bookings' as source
+    from year_multipliers
+    group by all
+
+    union all
+
+    select
+        crediting_date,
+        crediting_month,
+        crediting_owner_id,
+        organization_id,
+        sum(sor_prod) as sor_prod_per_org,
+        sum(core_prod) as core_prod_per_org,
+        'arr' as source
+    from crediting_arr_main
+    where is_esmb_logo_point_eligible
+    group by all
+
+),
+
+logo_points_per_org as (
+
+    select
+        min(crediting_date) as crediting_date,
+        crediting_month,
+        credited_owner_id,
+        organization_id,
+        -- Each org can only get points based on the first time it appears in the Bookings or ARR table, 2 points if it contained SOR products, 1 point if its only CORE products
+        max(case
+            when sor_prod_per_org > 0 then 2
+            when core_prod_per_org > 0 then 1
+        end) as logo_points,
+        max(case
+            when source = 'arr' and sor_prod_per_org > 0 then 2
+            when source = 'arr' and core_prod_per_org > 0 then 1
+        end) as arr_logo_points,
+        max(case
+            when source = 'bookings' and sor_prod_per_org > 0 then 2
+            when source = 'bookings' and core_prod_per_org > 0 then 1
+        end) as bookings_logo_points
+
+    from logo_points_combine
+    group by all
+    qualify min(crediting_month) over (partition by organization_id order by crediting_month asc) = crediting_month and logo_points > 0 -- only the first month the org appears for Bookings or ARR is eligible
+    order by organization_id, crediting_month
+
+),
+
+logo_points as (
+
+    select
+        crediting_date,
+        crediting_month,
+        credited_owner_id,
+        sum(logo_points) as logo_points,
+        'Logo Points' as quota_category,
+        'new_logo' as quota_sub_category
+    from logo_points_per_org
+    group by all
+
+
 ),
 
 /*================================================
@@ -309,7 +406,7 @@ combine_quota_attainment as (
         u.*,
         q.*,
         case when q.unique_key = 'na' then 'historical_data' else 'ciq' end as quota_source,
-        sum(coalesce(b.attainment, c.attainment)) as daily_attainment,
+        sum(coalesce(b.attainment, c.attainment, l.logo_points)) as daily_attainment,
         sum(daily_attainment)
             over (partition by u.user_id, q.quota_category, q.quota_sub_category, q.quota_month_start_date) as month_attainment,
         sum(daily_attainment)
@@ -334,9 +431,15 @@ combine_quota_attainment as (
                 and u.partition_date = c.crediting_date
                 and q.quota_category = c.credit_type
                 and q.quota_sub_category = c.crediting_status
+
+        left join logo_points as l
+            on
+                u.user_id = l.credited_owner_id
+                and u.partition_date = l.crediting_date
+                and q.quota_category = l.quota_category
+                and q.quota_sub_category = l.quota_sub_category
     where u.month_date >= '2024-06'
     group by all
-    order by 2, 1 desc
 ),
 
 final as (
@@ -385,8 +488,6 @@ final as (
         quarter_attainment,
         month_attainment,
         daily_attainment,
-        --todo => add number of deals
-        --pipeline coverage
 
         -- quota attainment
         div0(half_year_attainment, half_year_quota) as half_year_quota_attainment,

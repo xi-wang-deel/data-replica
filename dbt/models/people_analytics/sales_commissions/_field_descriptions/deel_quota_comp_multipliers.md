@@ -1,5 +1,3 @@
-
-
 # deel_quota_comp_multipliers
 
 
@@ -32,6 +30,6 @@ Sum of the Monthly quota to get the full half year Quota
 {% enddocs %}
 
 {% docs deel_quota_comp_multipliers__month_attainment %}
-Attainment represents the crediting values (ARR and Bookings) with the multipliers applied to it. Mutlipliers are applied based on the number of years of the deal and the number of products per deal.
+Attainment represents the crediting values (ARR, Bookings and Logo Points) with the multipliers applied to it. Multipliers are applied based on the number of years of the deal and the number of products per deal.
 {% enddocs %}
 
