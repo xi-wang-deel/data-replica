@@ -81,7 +81,7 @@ base as (
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['month','contract_id', 'invoice_id', 'organization_id']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['month','contract_id', 'team_id', 'invoice_id', 'organization_id']) }} as unique_key,
         month,
         team_id,
         contract_id,
