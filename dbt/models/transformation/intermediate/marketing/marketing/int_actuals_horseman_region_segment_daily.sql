@@ -203,7 +203,7 @@ ranges as (
 date_spine as (
     select
         {{ dbt_utils.generate_surrogate_key(['d.date', 'r.region', 'r.sub_region', 'r.segment', 'r.sub_segment',
-            'r.qualifying_source_category', 'r.primary_product_code']) }} as unique_key,
+            'r.qualifying_source_category', 'r.qualifying_horseman','r.primary_product_code']) }} as unique_key,
         d.date,
         r.region,
         r.sub_region,
