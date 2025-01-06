@@ -91,6 +91,17 @@ explore: dim_entity_assignments {
   }
 }
 
+explore: dim_admin_profiles {
+  label: "Skills Assignments"
+  view_label: "» Admin Profiles"
+
+  join: fact_admin_skill_assignments {
+    view_label: "Skills Assignments"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_admin_profiles.admin_profile_id} = ${fact_admin_skill_assignments.admin_profile_id} ;;
+  }
+}
 
 # VALUE FORMATS
 
