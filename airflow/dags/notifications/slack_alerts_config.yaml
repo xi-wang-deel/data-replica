@@ -689,6 +689,15 @@
     Here is the bi-weekly SkySystems report on PAYG IC_WORK invoices and Time Tracked per Contract.
   query_path: alert_queries/customer_analytics/skysystems_ic_work_time_tracked.sql
 
+- name: ddd_insights_global_monthly_worker_spend_report
+  owner: data_platform
+  type: send_query_results
+  schedule_interval: '30 8 1,15 * *'
+  channel: U063ARWL4P7 # User ID for Barbara MacDonald, CSM for Insight Global
+  message: |
+    Here is the Insight Global Worker Spend monthly report for the last completed month.
+  query_path: alert_queries/customer_analytics/insights_global_monthly_worker_spend_report.sql
+
 - name: outstanding_errors_daily_alert
   owner: connectivity
   type: query_output_to_message
