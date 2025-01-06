@@ -30,7 +30,7 @@ with final as (
         end as segment,
         user_sales_segment_c as segment_detailed,
         -- TODO: Pipe in correct field for sub_segment, not yet implemented on Salesforce
-        case when user_sales_segment_c = 'SMB' then 'SMB2' end as sub_segment,
+        case when user_sales_segment_c in ('SMB', 'ALL') then 'SMB2' end as sub_segment,
         -- this case statement comes from Mario's mapping. We will have to re-do this after the salesforce-user-overhaul is finished ~ end Q2 '24.
         case
             when role_c in ('Account Executive (New Business)', 'Account Executive', 'Account Executive (Hybrid)') then 'AE'

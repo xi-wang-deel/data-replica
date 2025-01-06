@@ -17,7 +17,7 @@ with final as (
         sub_region,
         segment,
         sub_segment,
-        qualifying_source as qualifying_source_category,
+        iff(qualifying_source = 'Other', 'no_qualifying_source_category_attributed', qualifying_source) as qualifying_source_category,
         lower(product) as primary_product_code,
         -- Numerics
         coalesce(new_logo_sqo, 0) as opportunities_new_logo_sales_qualified_target,

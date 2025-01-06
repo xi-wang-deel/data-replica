@@ -49,7 +49,7 @@ revenue_targets as (
     from {{ ref('stg_google_sheets_deel__subregion_revenue_targets_2025') }}
 ),
 
-ranges as (
+ranges_unioned as (
     select
         region,
         sub_region,
@@ -72,6 +72,20 @@ ranges as (
         min(target_month) as start_date,
         max(target_month) as end_date
     from revenue_targets
+    group by all
+),
+
+ranges as (
+    select
+        region,
+        sub_region,
+        segment,
+        sub_segment,
+        qualifying_source_category,
+        primary_product_code,
+        min(start_date) as start_date,
+        max(end_date) as end_date
+    from ranges_unioned
     group by all
 ),
 

@@ -15,7 +15,7 @@ with targets as (
         sub_region,
         segment,
         case when segment = 'SMB' then 'SMB2' end as sub_segment,
-        horseman as qualifying_source_category,
+        iff(horseman = 'Other', 'no_qualifying_source_category_attributed', horseman) as qualifying_source_category,
         lower(product) as primary_product_code,
         -- Numerics
         coalesce(sqo_target, 0) as opportunities_new_logo_sales_qualified_target,

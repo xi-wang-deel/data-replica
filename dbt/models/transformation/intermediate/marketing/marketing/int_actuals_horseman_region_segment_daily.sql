@@ -36,7 +36,12 @@ opportunities as (
 ),
 
 opportunity_line_items as (
-    select * from {{ ref('int_salesforce_opportunity_line_items') }}
+    select
+        isoli.*,
+        o.opportunity_type
+    from {{ ref('int_salesforce_opportunity_line_items') }} as isoli
+        left join opportunities as o
+            on isoli.opportunity_id = o.opportunity_id
 ),
 
 contract_revenue_daily as (
@@ -59,7 +64,11 @@ opportunities_aggregated as ( -- Aggregate opp metrics on final output grain of 
         count(distinct case when opportunity_type_gtm = 'new_logo' then opportunity_id end) as opportunities_new_logo_sales_qualified,
         count(distinct case when opportunity_type_gtm = 'cross_sell' then opportunity_id end) as opportunities_cross_sell_sales_qualified,
         sum(case when opportunity_type_gtm = 'new_logo' then expected_mrr end) as expected_mrr_new_logo,
-        sum(case when opportunity_type_gtm = 'cross_sell' then expected_mrr end) as expected_mrr_cross_sell
+        sum(case when opportunity_type_gtm = 'cross_sell' then expected_mrr end) as expected_mrr_cross_sell,
+
+        -- 2024 targets, to be deleted once pipeline analysis of Dec 2024 has been finalised
+        count(distinct case when opportunity_type = 'New Business' then opportunity_id end) as opportunities_new_logo_sales_qualified_2024,
+        sum(case when opportunity_type = 'New Business' then expected_mrr end) as expected_mrr_new_logo_2024
     from opportunities
     group by all
 ),
@@ -80,7 +89,11 @@ opportunity_line_items_aggregated as ( -- Aggregate line items on final grain of
         count(distinct case when opportunity_type_gtm = 'new_logo' then opportunity_id end) as opportunities_new_logo_sales_qualified,
         count(distinct case when opportunity_type_gtm = 'cross_sell' then opportunity_id end) as opportunities_cross_sell_sales_qualified,
         sum(case when opportunity_type_gtm = 'new_logo' then expected_mrr end) as expected_mrr_new_logo,
-        sum(case when opportunity_type_gtm = 'cross_sell' then expected_mrr end) as expected_mrr_cross_sell
+        sum(case when opportunity_type_gtm = 'cross_sell' then expected_mrr end) as expected_mrr_cross_sell,
+
+        -- 2024 targets, to be deleted once pipeline analysis of Dec 2024 has been finalised
+        count(distinct case when opportunity_type = 'New Business' then opportunity_id end) as opportunities_new_logo_sales_qualified_2024,
+        sum(case when opportunity_type = 'New Business' then expected_mrr end) as expected_mrr_new_logo_2024
     from opportunity_line_items
     group by all
 ),
@@ -144,7 +157,7 @@ revenue_metrics_unioned as (
     select * from revenue_general_aggregated
 ),
 
-ranges as (
+ranges_unioned as (
     select
         region,
         sub_region,
@@ -172,10 +185,25 @@ ranges as (
     group by all
 ),
 
+ranges as (
+    select
+        region,
+        sub_region,
+        segment,
+        sub_segment,
+        qualifying_source_category,
+        qualifying_horseman,
+        primary_product_code,
+        min(start_date) as start_date,
+        max(end_date) as end_date
+    from ranges_unioned
+    group by all
+),
+
 date_spine as (
     select
         {{ dbt_utils.generate_surrogate_key(['d.date', 'r.region', 'r.sub_region', 'r.segment', 'r.sub_segment',
-            'r.qualifying_source_category', 'r.qualifying_horseman', 'r.primary_product_code']) }} as unique_key,
+            'r.qualifying_source_category', 'r.primary_product_code']) }} as unique_key,
         d.date,
         r.region,
         r.sub_region,
@@ -208,7 +236,9 @@ final as (
         coalesce(rmu.revenue_new_logo, 0) as revenue_new_logo,
         coalesce(rmu.revenue_cross_sell, 0) as revenue_cross_sell,
         coalesce(rmu.organizations_new_logo, 0) as organizations_new_logo,
-        coalesce(rmu.organizations_cross_sell, 0) as organizations_cross_sell
+        coalesce(rmu.organizations_cross_sell, 0) as organizations_cross_sell,
+        coalesce(omu.opportunities_new_logo_sales_qualified_2024, 0) as opportunities_new_logo_sales_qualified_2024,
+        coalesce(omu.expected_mrr_new_logo_2024, 0) as expected_mrr_new_logo_2024
     from date_spine as ds
         left join opportunity_metrics_unioned as omu
             on ds.unique_key = omu.unique_key
