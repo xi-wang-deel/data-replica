@@ -318,3 +318,11 @@ models:
       - name: method_of_booking
         description: |
           {{ doc("stg_salesforce_deel_opportunities__method_of_booking") }}
+
+      - name: quote_start_date
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_start_date") }}    
+
+      - name: quote_end_date
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_end_date") }}    

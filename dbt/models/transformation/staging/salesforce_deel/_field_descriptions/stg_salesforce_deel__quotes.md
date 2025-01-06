@@ -1,5 +1,4 @@
-
-# salesforce_deel__quotes
+# stg_salesforce_deel__quotes
 
 {% docs stg_salesforce_deel_quotes__quote_id %}
 Identifier for a quote, coming from Dealhub
@@ -82,4 +81,13 @@ True if the quote has custom T&Cs
 
 {% docs stg_salesforce_deel_quotes__tcv_usd %}
 Total Contract Value for the quote - grand_total on the Quote object in Salesforce
+{% enddocs %}
+
+{% docs stg_salesforce_deel_quotes__quote_start_date %}
+The quote agreement's start date. In case of a committed deal, it defines the start of the Order Form commitment.
+{% enddocs %}
+
+
+{% docs stg_salesforce_deel_quotes__quote_end_date %}
+The quote agreement's end date. In case of a committed deal, it defines the end of the Order Form commitment.
 {% enddocs %}

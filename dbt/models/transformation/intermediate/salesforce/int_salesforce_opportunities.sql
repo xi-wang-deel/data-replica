@@ -319,6 +319,8 @@ final as (
         opportunities.proposal_negotiation_date,
         opportunities.mutual_agreement_date,
         opportunities.onboarding_date,
+        quotes.quote_start_date,
+        quotes.quote_end_date,
 
         -- Time in Stage
         datediff(
