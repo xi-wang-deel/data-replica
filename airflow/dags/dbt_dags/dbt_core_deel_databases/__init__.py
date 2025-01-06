@@ -169,6 +169,7 @@ def dbt_deel_core_databases():
         python_callable=insert_contract_data_changes
     )
 
+    # Adding this to avoid data accumulation on the Publication Slot. See DP-1646 for more details.
     deel_trigger_2 = CustomFivetranOperator(
         task_id="deel_trigger_2",
         fivetran_conn_id="fivetran_conn",
