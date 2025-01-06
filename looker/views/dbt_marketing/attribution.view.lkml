@@ -429,10 +429,10 @@ view: attribution {
       sql: ${TABLE}."OPPORTUNITY_TYPE" ;;
     }
 
-  dimension: gtm_opportunity_type {
+  dimension: opportunity_type_gtm {
     group_label: "Opportunity Details"
     type: string
-    sql: ${TABLE}.gtm_opportunity_type ;;
+    sql: ${TABLE}.opportunity_type_gtm ;;
     description: "new_logo/cross-sell/expansion based on revenue in the last 6 months"
   }
 

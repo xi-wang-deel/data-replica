@@ -86,6 +86,13 @@ view: actuals_horseman_region_segment_daily {
     type in Salesforce  "
   }
 
+  measure: opportunities_new_logo_sales_qualified_2024 {
+    type: sum
+    sql: ${TABLE}.opportunities_new_logo_sales_qualified_2024 ;;
+    description: "Number of New Business opportunities that have been Sales Qualified by our sales team. New Business is based on the opportunity
+    type in Salesforce  "
+  }
+
   measure: opportunities_cross_sell_sales_qualified {
     type: sum
     sql: ${TABLE}.opportunities_cross_sell_sales_qualified ;;
@@ -95,6 +102,13 @@ view: actuals_horseman_region_segment_daily {
   measure: expected_mrr_new_logo {
     type: sum
     sql: ${TABLE}.expected_mrr_new_logo ;;
+    description: ""
+    value_format_name: usd
+  }
+
+  measure: expected_mrr_new_logo_2024 {
+    type: sum
+    sql: ${TABLE}.expected_mrr_new_logo_2024 ;;
     description: ""
     value_format_name: usd
   }

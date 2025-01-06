@@ -64,8 +64,16 @@ view: horseman_subregion_sqo_targets {
       value: "sqo_new_logo"
     }
     allowed_value: {
+      label: "New Logo SQO (2024)"
+      value: "sqo_new_logo_2024"
+    }
+    allowed_value: {
       label: "New Logo eMRR"
       value: "mrr_new_logo"
+    }
+    allowed_value: {
+      label: "New Logo eMRR (2024)"
+      value: "mrr_new_logo_2024"
     }
     allowed_value: {
       label: "Cross-Sell SQO"
@@ -176,8 +184,8 @@ view: horseman_subregion_sqo_targets {
     type: sum
     sql:
       case
-        when {% parameter target_metric_selection %} = 'sqo_new_logo' then ${TABLE}.opportunities_new_logo_sales_qualified_target
-        when {% parameter target_metric_selection %} = 'mrr_new_logo' then ${TABLE}.expected_mrr_new_logo_target
+        when {% parameter target_metric_selection %} in ('sqo_new_logo', 'sqo_new_logo_2024')  then ${TABLE}.opportunities_new_logo_sales_qualified_target
+        when {% parameter target_metric_selection %} in ('mrr_new_logo', 'mrr_new_logo_2024') then ${TABLE}.expected_mrr_new_logo_target
         when {% parameter target_metric_selection %} = 'sqo_cross_sell' then ${TABLE}.opportunities_cross_sell_sales_qualified_target
         when {% parameter target_metric_selection %} = 'mrr_cross_sell' then ${TABLE}.expected_mrr_cross_sell_target
         when {% parameter target_metric_selection %} = 'revenue_new_logo' then ${TABLE}.revenue_new_logo_target
@@ -193,8 +201,8 @@ view: horseman_subregion_sqo_targets {
     type: sum
     sql:
       case
-        when {% parameter target_metric_selection %} = 'sqo_new_logo' then ${TABLE}.opportunities_new_logo_sales_qualified_target
-        when {% parameter target_metric_selection %} = 'mrr_new_logo' then ${TABLE}.expected_mrr_new_logo_target
+        when {% parameter target_metric_selection %} in ('sqo_new_logo', 'sqo_new_logo_2024')  then ${TABLE}.opportunities_new_logo_sales_qualified_target
+        when {% parameter target_metric_selection %} in ('mrr_new_logo', 'mrr_new_logo_2024') then ${TABLE}.expected_mrr_new_logo_target
         when {% parameter target_metric_selection %} = 'sqo_cross_sell' then ${TABLE}.opportunities_cross_sell_sales_qualified_target
         when {% parameter target_metric_selection %} = 'mrr_cross_sell' then ${TABLE}.expected_mrr_cross_sell_target
         when {% parameter target_metric_selection %} = 'revenue_new_logo' then ${TABLE}.revenue_new_logo_target
@@ -211,7 +219,9 @@ view: horseman_subregion_sqo_targets {
     sql:
       case
         when {% parameter target_metric_selection %} = 'sqo_new_logo' then ${actuals_horseman_region_segment_daily.opportunities_new_logo_sales_qualified}
+        when {% parameter target_metric_selection %} = 'sqo_new_logo_2024' then ${actuals_horseman_region_segment_daily.opportunities_new_logo_sales_qualified_2024}
         when {% parameter target_metric_selection %} = 'mrr_new_logo' then ${actuals_horseman_region_segment_daily.expected_mrr_new_logo}
+        when {% parameter target_metric_selection %} = 'mrr_new_logo_2024' then ${actuals_horseman_region_segment_daily.expected_mrr_new_logo_2024}
         when {% parameter target_metric_selection %} = 'sqo_cross_sell' then ${actuals_horseman_region_segment_daily.opportunities_cross_sell_sales_qualified}
         when {% parameter target_metric_selection %} = 'mrr_cross_sell' then ${actuals_horseman_region_segment_daily.expected_mrr_cross_sell}
         when {% parameter target_metric_selection %} = 'revenue_new_logo' then ${actuals_horseman_region_segment_daily.revenue_new_logo}
