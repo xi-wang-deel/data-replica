@@ -2120,19 +2120,36 @@ explore: document_templates {
 }
 
 explore: auto_billing_configurations {
+  label: "Auto Billing Configurations"
+  view_label: "» Auto Billing Configurations"
   description: "Organization can have several configurations per include_contract_types and include_legal_entities. Measures from dim_organization will be duplicated for organizations with multiple configurations."
   join: organization {
+    view_label: "Organization"
     from: dim_organization
     type: left_outer
     relationship: many_to_one
     sql_on: ${auto_billing_configurations.organization_id} = ${organization.id} ;;
   }
   join: fact_admin_tags {
-    view_label: "Admin Tags"
+    view_label: "Organization Admin Tags"
     from: fact_admin_tags
     type: left_outer
     relationship: one_to_many
     sql_on: ${auto_billing_configurations.organization_id} = ${fact_admin_tags.organization_id} ;;
+  }
+  join: recipient_legal_entity {
+    view_label: "Recipient Legal Entity"
+    from: dim_legal_entity
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${auto_billing_configurations.recipient_legal_entity_id} = ${recipient_legal_entity.legal_entity_id} ;;
+  }
+  join: sender_legal_entity {
+    view_label: "Sender Legal Entity"
+    from: dim_legal_entity
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${auto_billing_configurations.sender_legal_entity_id} = ${sender_legal_entity.legal_entity_id} ;;
   }
 }
 

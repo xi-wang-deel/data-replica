@@ -118,9 +118,15 @@ view: auto_billing_configurations {
   }
 
   dimension: sender_legal_entity_id {
-    type: string
+    type: number
     sql: ${TABLE}."SENDER_LEGAL_ENTITY_ID" ;;
     description: "Custom sender legal entity, used if bill needs to send the statements from a different legal entity, by default NULL sender legal entity will pick the Deel US entity"
+  }
+
+  dimension: recipient_legal_entity_id {
+    type: number
+    sql: ${TABLE}."RECIPIENT_LEGAL_ENTITY_ID" ;;
+    description: "Custom recipient legal entity, filled only if include_legal_entities field has one value"
   }
 
   dimension_group: updated {
