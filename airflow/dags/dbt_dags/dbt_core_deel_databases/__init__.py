@@ -169,8 +169,17 @@ def dbt_deel_core_databases():
         python_callable=insert_contract_data_changes
     )
 
+    deel_trigger_2 = CustomFivetranOperator(
+        task_id="deel_trigger_2",
+        fivetran_conn_id="fivetran_conn",
+        connector_id=CONNECTOR_ID,
+        execution_timeout=datetime.timedelta(minutes=61),
+        on_failure_callback=slack.send_task_failure_alert,
+        deferrable=False,
+        trigger_rule="all_done",
+    )
     start_task() >> download_manifest() >> deel_trigger >> \
-        dbt_build >> branch_workflow >> [delete_dups, contract_changes, skip_all()] >> end_task()
+        dbt_build >> branch_workflow >> [delete_dups, contract_changes, skip_all()] >> deel_trigger_2 >> end_task()
 
 
 dbt_deel_core_databases()
