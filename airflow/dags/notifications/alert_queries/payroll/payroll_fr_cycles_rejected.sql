@@ -30,4 +30,4 @@ select  *
     from payroll_rejected_events
     where 1 = 1
     and payroll_legal_entity_country_code = 'FR'
-    and date_trunc(day, rejected_at) between current_date() - INTERVAL '2 DAY' and  current_date()
+    and date_trunc(day, rejected_at) between current_date() - INTERVAL '1 DAY' and  current_date()
