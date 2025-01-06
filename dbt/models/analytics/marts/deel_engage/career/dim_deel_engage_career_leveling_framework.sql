@@ -12,6 +12,7 @@
 with final as (
     select
         role_card_level_id,
+        company_id,
         career_level_name,
         career_level_created_at,
         career_leveling_structure_name,

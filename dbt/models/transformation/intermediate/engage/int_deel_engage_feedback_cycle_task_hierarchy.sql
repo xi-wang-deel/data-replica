@@ -10,7 +10,7 @@
 
 with feedback_cycles_with_tasks as (
     select
-        feedback_cycles.feedback_cycle_id,
+        feedback_cycles.feedback_cycle_id::varchar as feedback_cycle_id,
         feedback_cycles.company_id,
         feedback_cycles.feedback_cycle_title,
         feedback_cycles.created_at as feedback_cycle_created_at,

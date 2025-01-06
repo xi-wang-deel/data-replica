@@ -11,7 +11,7 @@
 with final as (
     select
         {{ dbt_utils.generate_surrogate_key(['fctf.feedback_cycle_task_id', 'fctf.feedback_id']) }} as unique_key,
-        fctf.feedback_cycle_task_id,
+        fctf.feedback_cycle_task_id::varchar as feedback_cycle_task_id,
         fctf.feedback_id,
         feedbacks.feedback_type,
         fctf.created_at,

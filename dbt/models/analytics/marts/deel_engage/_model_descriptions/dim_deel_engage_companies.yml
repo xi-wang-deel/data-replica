@@ -54,3 +54,31 @@ models:
       - name: updated_at
         description: |
           {{ doc("stg_deel_engage__companies__updated_at") }}
+
+      - name: first_assignment_created_at
+        description: |
+          {{ doc("dim_deel_engage_companies__first_assignment_created_at") }}
+
+      - name: first_goal_assignment_at
+        description: |
+          {{ doc("dim_deel_engage_companies__first_goal_assignment_at") }}
+
+      - name: first_journey_assignment_at
+        description: |
+          {{ doc("dim_deel_engage_companies__first_journey_assignment_at") }}
+
+      - name: first_survey_assignment_at
+        description: |
+          {{ doc("dim_deel_engage_companies__first_survey_assignment_at") }}
+
+      - name: first_career_assignment_at
+        description: |
+          {{ doc("dim_deel_engage_companies__first_career_assignment_at") }}
+
+      - name: tenth_assignment_at
+        description: |
+          {{ doc("dim_deel_engage_companies__tenth_assignment_at") }}
+
+      - name: fiftieth_assignment_at
+        description: |
+          {{ doc("dim_deel_engage_companies__fiftieth_assignment_at") }}

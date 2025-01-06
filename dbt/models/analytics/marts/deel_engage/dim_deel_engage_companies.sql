@@ -1,4 +1,4 @@
--- dim_zavvy_companies.sql
+-- dim_deel_engage_companies.sql
 
 {{
   config(
@@ -12,9 +12,36 @@
 with first_assignment as (
     select
         company_id,
-        min(created_at) as first_assignment_created_at
+        min(created_at) as first_assignment_created_at,
+        min(case when assignment_type = 'career' then created_at end) as first_career_assignment_at,
+        min(case when assignment_type = 'goal' then created_at end) as first_goal_assignment_at,
+        min(case when assignment_type = 'journey' then created_at end) as first_journey_assignment_at,
+        min(case when assignment_type = 'survey' then created_at end) as first_survey_assignment_at
     from {{ ref('int_deel_engage_assignments') }}
     group by 1
+),
+
+rank_assignments as (
+    select
+        company_id,
+        created_at,
+        row_number() over (partition by company_id order by created_at asc) as order_rank_asc
+    from {{ ref('int_deel_engage_assignments') }}
+),
+
+assignments_fifty as (
+    select distinct
+        company_id,
+        case when order_rank_asc = 50 then created_at end as fiftieth_assignment_at
+    from rank_assignments
+
+),
+
+assignments_tenth as (
+    select distinct
+        company_id,
+        case when order_rank_asc = 10 then created_at end as tenth_assignment_at
+    from rank_assignments
 ),
 
 final as (
@@ -31,12 +58,26 @@ final as (
         companies.switch_to_company_users_by_company_index_at,
         companies._fivetran_synced,
         first_assignment.first_assignment_created_at,
-        coalesce(company_administrative_infos.is_paying, false) as is_paying
+        first_assignment.first_career_assignment_at,
+        first_assignment.first_goal_assignment_at,
+        first_assignment.first_journey_assignment_at,
+        first_assignment.first_survey_assignment_at,
+        assignments_fifty.fiftieth_assignment_at,
+        assignments_tenth.tenth_assignment_at,
+        coalesce(company_admin_infos.is_paying, false) as is_paying
     from {{ ref('stg_deel_engage__companies') }} as companies
-        left join {{ ref('stg_deel_engage__misc_company_administrative_infos') }} as company_administrative_infos
-            on companies.company_id = company_administrative_infos.company_id
+        left join {{ ref('stg_deel_engage__misc_company_administrative_infos') }} as company_admin_infos
+            on companies.company_id = company_admin_infos.company_id
         left join first_assignment
             on companies.company_id = first_assignment.company_id
+        left join assignments_fifty
+            on
+                companies.company_id = assignments_fifty.company_id
+                and assignments_fifty.fiftieth_assignment_at is not null --this is to avoid duplicate orgs
+        left join assignments_tenth
+            on
+                companies.company_id = assignments_tenth.company_id
+                and assignments_tenth.tenth_assignment_at is not null -- this is to avoid duplicate orgs
 )
 
 select * from final

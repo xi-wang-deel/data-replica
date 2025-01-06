@@ -10,7 +10,7 @@ with final as (
     select
         {{ dbt_utils.generate_surrogate_key(['comp.competency_id','rcc.role_card_id']) }} as unique_key,
         comp.competency_id,
-        rcc.role_card_id,
+        rcc.role_card_id::varchar as role_card_id,
         comp.company_id,
         comp.competency_title,
         comp.created_at,
