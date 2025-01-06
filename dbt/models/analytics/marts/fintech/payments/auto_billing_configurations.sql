@@ -16,6 +16,7 @@ with final as (
         auto_billing_configuration_id,
         public_id,
         organization_id,
+        recipient_legal_entity_id,
         payment_method_id,
         include_group_id,
         sender_legal_entity_id,

@@ -92,3 +92,7 @@ models:
       - name: deleted_at
         description: |
           {{ doc("stg_deel_public__auto_billing_configurations__deleted_at") }}
+
+      - name: recipient_legal_entity_id
+        description: |
+          {{ doc("int_auto_billing_configurations__recipient_legal_entity_id") }}  

@@ -24,6 +24,10 @@ ID of the group to filter by
 Custom sender legal entity, used if bill needs to send the statements from a different legal entity, by default `NULL` sender legal entity will pick the Deel US entity
 {% enddocs %}
 
+{% docs int_auto_billing_configurations__recipient_legal_entity_id %}
+Custom recipient legal entity, filled only if include_legal_entities field has one value
+{% enddocs %}
+
 {% docs int_auto_billing_configurations__notification_type %}
 Used to define which way to notify the client or csm with
 {% enddocs %}

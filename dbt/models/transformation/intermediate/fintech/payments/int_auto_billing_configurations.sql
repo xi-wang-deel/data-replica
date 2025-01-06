@@ -15,6 +15,7 @@ with final as (
         ab.auto_billing_configuration_id,
         ab.public_id,
         ab.organization_id,
+        iff(array_size(ab.include_legal_entities) = 1, array_to_string(ab.include_legal_entities, ''), null)::number as recipient_legal_entity_id,
         ab.payment_method_id,
         ab.include_group_id,
         ab.sender_legal_entity_id,
