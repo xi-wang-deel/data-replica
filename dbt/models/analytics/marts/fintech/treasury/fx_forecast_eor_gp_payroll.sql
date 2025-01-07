@@ -32,13 +32,16 @@ eor_gp_base_forecast_with_usd as (
         f.gross_pay_fact as gross_pay_fact_lc,
         f.net_pay_predict as net_pay_predict_lc,
         f.net_pay_fact as net_pay_fact_lc,
-        f.gross_pay_predict / fx.fx_rate as gross_pay_predict_usd,
-        f.gross_pay_fact / fx.fx_rate as gross_pay_fact_usd,
-        f.net_pay_predict / fx.fx_rate as net_pay_predict_usd,
-        f.net_pay_fact / fx.fx_rate as net_pay_fact_usd
+        f.gross_pay_predict / coalesce(fx_salary_date.fx_rate, fx_today_date.fx_rate) as gross_pay_predict_usd,
+        f.gross_pay_fact / coalesce(fx_salary_date.fx_rate, fx_today_date.fx_rate) as gross_pay_fact_usd,
+        f.net_pay_predict / coalesce(fx_salary_date.fx_rate, fx_today_date.fx_rate) as net_pay_predict_usd,
+        f.net_pay_fact / coalesce(fx_salary_date.fx_rate, fx_today_date.fx_rate) as net_pay_fact_usd
 
     from eor_gp_base_forecast as f
-        left join load_fx as fx on f.salary_currency = fx.to_currency and f.salary_expected_pay_date = fx.conversion_date
+        left join
+            load_fx as fx_salary_date
+            on f.salary_currency = fx_salary_date.to_currency and f.salary_expected_pay_date = fx_salary_date.conversion_date
+        left join load_fx as fx_today_date on f.salary_currency = fx_today_date.to_currency and current_date = fx_today_date.conversion_date
 ),
 
 child_invoice as (
