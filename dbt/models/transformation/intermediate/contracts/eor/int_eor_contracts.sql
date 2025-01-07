@@ -218,10 +218,7 @@ active_payslips as (
 ),
 
 child_invoices_and_credit_notes as (
-    {{ dbt_utils.union_relations([
-        ref('int_child_invoices'),
-        ref('int_credit_notes')
-    ]) }}
+    {{ dbt_utils.union_relations([ ref('int_child_invoices'), ref('int_credit_notes') ]) }} --noqa
 ),
 
 invoices_updated as (
@@ -753,7 +750,7 @@ final as (
         ma.allowance_descriptions,
 
         -- Boolean: Is the EOR Contract probably a fake/test quote?
-        coalesce(not is_fully_countersigned and (fake.is_probable_fake_contract or fake.is_manually_reviewed_fake_contract), false)
+        coalesce(not is_fully_countersigned and (c.is_probable_fake_contract or c.is_manually_reviewed_fake_contract), false)
             as is_probable_fake_quote,
 
         -- Boolean: Is EOR Contract from a Draft Quote?
@@ -859,8 +856,6 @@ final as (
             on es.eor_sow_id = ma.eor_sow_id
         left join cost_calculator_usage as ccu
             on c.contract_oid = ccu.contract_oid
-        left join {{ ref('int_fake_contract_flags') }} as fake
-            on ec.contract_id = fake.contract_id
         left join {{ ref('stg_deel_public__draft_quotes') }} as dq
             on ec.contract_id = dq.contract_id
         left join {{ ref('int_contract_milestone_dates') }} as mile

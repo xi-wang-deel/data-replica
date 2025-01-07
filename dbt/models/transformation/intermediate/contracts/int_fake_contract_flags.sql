@@ -25,9 +25,9 @@ contracts as (
     select
         c.contract_id,
         c.created_at,
-        c.worker_signature as contractor_signature,
+        c.contractor_signature,
         c.client_signature,
-        c.worker_signature is not null and c.client_signature is not null as is_fully_countersigned,
+        c.contractor_signature is not null and c.client_signature is not null as is_fully_countersigned,
         c.status,
         coalesce(es.employee_legal_name, worker_profiles.name, terms.name) as worker_name,
         coalesce(es.employee_email, worker_profiles.email) as worker_email,
@@ -37,8 +37,8 @@ contracts as (
         eor.quote,
         eor.quote_rejection_reason,
         es.employee_address,
-        c.company_name
-    from {{ ref('int_contracts') }} as c
+        org.name as company_name
+    from {{ ref('stg_deel_public__contract') }} as c
         left join {{ ref('int_worker_profile_to_contract_mapping') }} as worker_profiles
             on c.contract_id = worker_profiles.contract_id
         left join {{ ref('stg_deel_public__eor_contracts') }} as eor
@@ -49,6 +49,12 @@ contracts as (
                 and es.status = 'active'
         left join unique_employment_terms as terms
             on c.contract_oid = terms.contract_oid
+        left join {{ ref('base_team') }} as base_team
+            on c.team_id = base_team.team_id
+        left join {{ ref('int_eor_contract_org_referential') }} as employee_org
+            on c.contract_id = employee_org.employee_contract_id
+        left join {{ ref('base_organization') }} as org
+            on coalesce(base_team.organization_id, employee_org.organization_id) = org.organization_id
 
 ),
 
@@ -110,9 +116,9 @@ individual_rules as (
         lower(worker_email) like '%@deel%'
         or lower(worker_email) like '%@letsdeel%' as contains_deel_in_email
 
---         Putting this rule on-reserve by commenting it out
---         (worker_personal_email ilike '%' || company_name || '%' or worker_personal_email ilike '%' || replace(company_name, ' ') || '%')
---         and length(worker_personal_email) >= 3 as contains_company_in_email
+    --         Putting this rule on-reserve by commenting it out
+    --         (worker_personal_email ilike '%' || company_name || '%' or worker_personal_email ilike '%' || replace(company_name, ' ') || '%')
+    --         and length(worker_personal_email) >= 3 as contains_company_in_email
 
     from contracts
 
@@ -132,7 +138,7 @@ final as (
             or r.contains_fake
             or r.contains_placeholder
             or r.contains_deel_in_email,
---             or r.contains_company_in_email,
+            --             or r.contains_company_in_email,
             false
         ) as is_probable_fake_contract
     from individual_rules as r

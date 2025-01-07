@@ -51,6 +51,9 @@ with final as (
         contracts.msa_document_id,
         contracts.case_type_id,
         contracts.document_type_id,
+        contracts.is_probable_fake_contract,
+        contracts.is_manually_reviewed_fake_contract,
+
 
         -- Contract Core Info
         -- This group collects info mainly from the source contract table and for mainly fields that are common to all contract types.
