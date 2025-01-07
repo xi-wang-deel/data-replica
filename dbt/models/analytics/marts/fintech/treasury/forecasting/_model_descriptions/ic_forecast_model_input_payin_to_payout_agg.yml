@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: ic_forecast_model_input_payin_to_payout_agg
+    config:
+      group: finance
+    description: |
+      
+      Supports ic forecast model. Density function mapping for each day of the week, the percentage of payin transformed to payout in the following days.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("ic_forecast_model_input_payin_to_payout_agg__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: agg_column
+        description: |
+          {{ doc("ic_forecast_model_input_payin_to_payout_agg__agg_column") }}
+
+      - name: agg_type
+        description: |
+          {{ doc("ic_forecast_model_input_payin_to_payout_agg__agg_type") }}
+
+      - name: diff_day_payin_to_payout
+        description: |
+          {{ doc("ic_forecast_model_input_payin_to_payout_agg__diff_day_payin_to_payout") }}
+
+      - name: pct_payout_per_day
+        description: |
+          {{ doc("ic_forecast_model_input_payin_to_payout_agg__pct_payout_per_day") }}
+
+      - name: pay_in_week_day
+        description: |
+          {{ doc("ic_forecast_model_input_payin_to_payout_agg__pay_in_week_day") }}
