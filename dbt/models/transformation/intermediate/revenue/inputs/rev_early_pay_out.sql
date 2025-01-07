@@ -45,6 +45,7 @@ transactions as (
         used_psp as payment_method,
         contract_id,
         currency,
+        item_id,
         abs(amount) as amount
 
     from {{ ref('int_transactions') }}
@@ -93,7 +94,7 @@ final as (
     from
         transactions as tr
         inner join invoices as inv
-            on tr.invoice_id = inv.invoice_id
+            on tr.item_id = inv.invoice_id
         left join conversion as c
             on
                 tr.currency = c.to_currency
