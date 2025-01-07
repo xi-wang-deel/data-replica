@@ -127,3 +127,7 @@ models:
       - name: old_completion_plain_date
         description: |
             {{ doc("int_ic_contract_terminations__old_completion_plain_date") }}
+
+      - name: is_shielded
+        description: |
+          {{ doc("int_contracts__is_shielded") }}

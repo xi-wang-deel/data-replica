@@ -34,10 +34,8 @@ with final as (
         cancel_signature_reason,
         signature_requirement_type,
 
-
-        -- Numerics
-
         -- Booleans
+        is_shielded,
         is_addressable,
         is_termination_letter_signed,
         is_eligible_for_rehire,
