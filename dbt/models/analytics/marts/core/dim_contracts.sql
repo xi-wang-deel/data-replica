@@ -132,6 +132,7 @@ with final as (
         contracts.is_contract_payable_current_month,
         contracts.ic_is_multirate_active,
         contracts.ic_is_used_in_line_item_approval_framework,
+        contracts.shield_has_early_termination_mta,
         contracts.shield_sow_client_signed_at,
         contracts.ic_has_health_insurance,
 

@@ -522,3 +522,8 @@ Worker's Email Address
 Raw job title
 {% enddocs %}
 
+{% docs int_contracts__shield_has_early_termination_mta %}
+Shows true if the shielded (COR) contract has mutual agreement for early termination.
+{% enddocs %}
+
+

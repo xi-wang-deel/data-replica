@@ -1303,3 +1303,7 @@ models:
       - name: first_payment_date
         description: |
           {{ doc("base_organization__first_payment_date") }}
+
+      - name: shield_has_early_termination_mta
+        description: |
+          {{ doc("int_contracts__shield_has_early_termination_mta") }}

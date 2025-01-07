@@ -25,6 +25,8 @@ models:
       - name: contract_id
         description: |
           {{ doc("stg_deel_public__cor_mutual_termination_agreements__contract_id") }}
+        data_tests:
+          - unique
 
       - name: proposed_termination_id
         description: |
