@@ -86,11 +86,20 @@ view: +fact_calcom_user_event_slots {
 
   dimension: booking_link {
     label: "Booking Link"
-    group_label: "1 - Event Identifiers"
+    group_label: "3 - Event Details"
     type: string
     sql: ${booking_id}  ;;
     html:<a href="https://app.cal.com/booking/{{ value }}" target="_blank">📅 {{ value }}</a>;;
-    description: "Hyperlink to Cal.com UI"
+    description: "Hyperlink to the booking details. Only avialable when the slot was booked."
+  }
+
+  dimension: event_link {
+    label: "Event URL"
+    group_label: "3 - Event Details"
+    type: string
+    sql: ${event_url}  ;;
+    html:<a href = {{ value }} target="_blank">📅 {{ value }}</a>;;
+    description: "Hyperlink to the landing page of the event"
   }
 
   dimension: booking_status {

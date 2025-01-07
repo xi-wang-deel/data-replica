@@ -60,7 +60,7 @@ view: fact_calcom_user_event_slots {
     group_label: "1 - Event Identifiers"
     type: string
     sql: ${TABLE}.parent_event_id ;;
-    description: "The identifier for the parent event, if applicable."
+    description: "The ID of the parent event -- Applicable only for Group Events."
   }
 
   dimension: team_id {
@@ -68,7 +68,7 @@ view: fact_calcom_user_event_slots {
     group_label: "2 - Organizational Details"
     type: string
     sql: ${TABLE}.team_id ;;
-    description: "The team identifier associated with the event."
+    description: "The ID of the team -- Applicable only for Group Events."
   }
 
   dimension: event_title {
@@ -85,6 +85,31 @@ view: fact_calcom_user_event_slots {
     type: string
     sql: ${TABLE}.event_description ;;
     description: "A detailed description of the event."
+  }
+
+  dimension: event_slug {
+    label: "Event Slug"
+    group_label: "3 - Event Details"
+    type: string
+    sql: ${TABLE}.event_slug ;;
+    description: "Slug of the event as shown in the frontend."
+  }
+
+  dimension: event_url {
+    label: "Event URL"
+    group_label: "3 - Event Details"
+    type: string
+    sql: ${TABLE}.event_url ;;
+    hidden: yes
+    description: "Hyperlink to the actual event."
+  }
+
+  dimension: event_owner {
+    label: "Event Owner"
+    group_label: "3 - Event Details"
+    type: string
+    sql: ${TABLE}.event_owner ;;
+    description: "The user name for the owner of the event."
   }
 
   dimension: event_length_minutes {
