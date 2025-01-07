@@ -24,6 +24,14 @@ issues as (
     from {{ ref('base_jira_deel__issues') }}
 ),
 
+country as (
+    select
+        alpha_2,
+        common_name,
+        webflow_name
+    from {{ ref('int_country') }}
+),
+
 final as (
     select
 
@@ -40,7 +48,8 @@ final as (
             ims.field_id = 'customfield_10919', 'All Countries - Multiselect - 1',
             'All Countries - Multiselect - 2'
         ) as all_countries_category,
-        fo.field_option_name as country
+        iff(fo.field_option_name::string = 'United States', 'The United States of America', fo.field_option_name::string) as country,
+        c.alpha_2 as country_code_alpha_2
 
 
         -- Numerics
@@ -63,6 +72,8 @@ final as (
             on ims.value::string = fo.id::string
         left join issues as i
             on ims.issue_id = i.issue_id
+        left join country as c
+            on country = c.webflow_name
     where
         ims.field_id in ('customfield_10919', 'customfield_10920')
         and ims.is_active = true

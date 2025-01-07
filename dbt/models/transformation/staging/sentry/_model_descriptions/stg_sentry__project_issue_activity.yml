@@ -1,0 +1,100 @@
+version: 2
+
+models:
+  - name: stg_sentry__project_issue_activity
+    config:
+      group: ops
+    description: |
+      This staging file is for preparing the raw.sentry.project_issue_activity source for downstream data modeling.
+    columns:
+      - name: pk
+        description: |
+          {{ doc("stg_sentry__project_issue_activity__pk") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: project_issue_id
+        description: |
+          {{ doc("stg_sentry__project_issue_activity__project_issue_id") }}
+      
+      - name: project_issue_activity_id
+        description: |
+          {{ doc("stg_sentry__project_issue_activity__project_issue_activity_id") }}
+      
+      - name: project_issue_activity_type
+        description: |
+          {{ doc("stg_sentry__project_issue_activity__project_issue_activity_type") }}
+      
+      - name: project_issue_activity_user_username
+        description: |
+          {{ doc("stg_sentry__project_issue_activity__project_issue_activity_user_username") }}
+      
+      - name: project_issue_activity_user_avatar_url
+        description: |
+          {{ doc("stg_sentry__project_issue_activity__project_issue_activity_user_avatar_url") }}
+      
+      - name: project_issue_activity_user_name
+        description: |
+          {{ doc("stg_sentry__project_issue_activity__project_issue_activity_user_name") }}
+      
+      - name: project_issue_activity_user_email
+        description: |
+          {{ doc("stg_sentry__project_issue_activity__project_issue_activity_user_email") }}
+      
+      - name: user_is_active
+        description: |
+          {{ doc("stg_sentry__project_issue_activity__user_is_active") }}
+      
+      - name: user_is_superuser
+        description: |
+          {{ doc("stg_sentry__project_issue_activity__user_is_superuser") }}
+      
+      - name: user_is_managed
+        description: |
+          {{ doc("stg_sentry__project_issue_activity__user_is_managed") }}
+      
+      - name: user_has_2_factor_authentication
+        description: |
+          {{ doc("stg_sentry__project_issue_activity__user_has_2_factor_authentication") }}
+      
+      - name: user_is_staff
+        description: |
+          {{ doc("stg_sentry__project_issue_activity__user_is_staff") }}
+      
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("stg_sentry__project_issue_activity___fivetran_deleted") }}
+      
+      - name: user_has_password_auth
+        description: |
+          {{ doc("stg_sentry__project_issue_activity__user_has_password_auth") }}
+      
+      - name: user_last_active_at
+        description: |
+          {{ doc("stg_sentry__project_issue_activity__user_last_active_at") }}
+      
+      - name: user_last_login_at
+        description: |
+          {{ doc("stg_sentry__project_issue_activity__user_last_login_at") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_sentry__project_issue_activity___fivetran_synced") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_sentry__project_issue_activity__created_at") }}
+      
+      - name: user_joined_at
+        description: |
+          {{ doc("stg_sentry__project_issue_activity__user_joined_at") }}
+      
+      - name: project_issue_activity_data
+        description: |
+          {{ doc("stg_sentry__project_issue_activity__project_issue_activity_data") }}
+      
+      - name: project_issue_activity_user_experiments
+        description: |
+          {{ doc("stg_sentry__project_issue_activity__project_issue_activity_user_experiments") }}
+      

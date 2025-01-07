@@ -63,6 +63,11 @@ issue_link as (
     from {{ ref('stg_jira_deel__issue_link') }}
 ),
 
+sentry_issues as (
+    select *
+    from {{ ref('stg_sentry__project_issue') }}
+),
+
 active_issue_field_history_fields as ( --retrieve all active_issue_field_history fields
     select
         {{ dbt_utils.star(from=ref('base_jira_deel__customfields'),
@@ -1061,6 +1066,9 @@ final as ( -- final to combine all CTEs
         aifhf.customfield_14925_sentry_issue_link,
         aifhf.customfield_14970_sentry_datadog_link,
         aifhf.customfield_17014_sentry_issue_type,
+        si.project_issue_title,
+        si.project_issue_user_count,
+        si.project_issue_count,
 
         ---Other projects
         aifhf.all_countries_multiselect,
@@ -1281,6 +1289,8 @@ final as ( -- final to combine all CTEs
             on aifhf.opsf_account_owner_manager = account_owner_manager.id
         left join resolved_date as resolved
             on ilspr.issue_id = resolved.issue_id
+        left join sentry_issues as si
+            on aifhf.customfield_14925_sentry_issue_link = si.project_issue_sentry_link
 )
 
 select *

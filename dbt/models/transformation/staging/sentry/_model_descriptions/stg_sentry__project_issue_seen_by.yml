@@ -1,0 +1,100 @@
+version: 2
+
+models:
+  - name: stg_sentry__project_issue_seen_by
+    config:
+      group: ops
+    description: |
+      This staging file is for preparing the raw.sentry.project_issue_seen_by source for downstream data modeling.
+    columns:
+      - name: pk
+        description: |
+          {{ doc("stg_sentry__project_issue_seen_by__pk") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: project_issue_seen_by_id
+        description: |
+          {{ doc("stg_sentry__project_issue_seen_by__project_issue_seen_by_id") }}
+      
+      - name: project_issue_id
+        description: |
+          {{ doc("stg_sentry__project_issue_seen_by__project_issue_id") }}
+      
+      - name: author_avatar_uuid
+        description: |
+          {{ doc("stg_sentry__project_issue_seen_by__author_avatar_uuid") }}
+      
+      - name: project_issue_seen_by_author_avatar_type
+        description: |
+          {{ doc("stg_sentry__project_issue_seen_by__project_issue_seen_by_author_avatar_type") }}
+      
+      - name: project_issue_seen_by_name
+        description: |
+          {{ doc("stg_sentry__project_issue_seen_by__project_issue_seen_by_name") }}
+      
+      - name: project_issue_seen_by_email
+        description: |
+          {{ doc("stg_sentry__project_issue_seen_by__project_issue_seen_by_email") }}
+      
+      - name: project_issue_seen_by_avatar_url
+        description: |
+          {{ doc("stg_sentry__project_issue_seen_by__project_issue_seen_by_avatar_url") }}
+      
+      - name: project_issue_seen_by_username
+        description: |
+          {{ doc("stg_sentry__project_issue_seen_by__project_issue_seen_by_username") }}
+      
+      - name: has_password_auth
+        description: |
+          {{ doc("stg_sentry__project_issue_seen_by__has_password_auth") }}
+      
+      - name: is_managed
+        description: |
+          {{ doc("stg_sentry__project_issue_seen_by__is_managed") }}
+      
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("stg_sentry__project_issue_seen_by___fivetran_deleted") }}
+      
+      - name: is_active
+        description: |
+          {{ doc("stg_sentry__project_issue_seen_by__is_active") }}
+      
+      - name: is_staff
+        description: |
+          {{ doc("stg_sentry__project_issue_seen_by__is_staff") }}
+      
+      - name: is_superuser
+        description: |
+          {{ doc("stg_sentry__project_issue_seen_by__is_superuser") }}
+      
+      - name: has_2_factor_authentication
+        description: |
+          {{ doc("stg_sentry__project_issue_seen_by__has_2_factor_authentication") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_sentry__project_issue_seen_by___fivetran_synced") }}
+      
+      - name: user_last_login_at
+        description: |
+          {{ doc("stg_sentry__project_issue_seen_by__user_last_login_at") }}
+      
+      - name: user_last_seen_at
+        description: |
+          {{ doc("stg_sentry__project_issue_seen_by__user_last_seen_at") }}
+      
+      - name: user_joined_at
+        description: |
+          {{ doc("stg_sentry__project_issue_seen_by__user_joined_at") }}
+      
+      - name: user_last_active_at
+        description: |
+          {{ doc("stg_sentry__project_issue_seen_by__user_last_active_at") }}
+      
+      - name: project_issue_seen_by_experiments
+        description: |
+          {{ doc("stg_sentry__project_issue_seen_by__project_issue_seen_by_experiments") }}
+      

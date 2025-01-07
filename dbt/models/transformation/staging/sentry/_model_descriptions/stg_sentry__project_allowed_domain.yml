@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: stg_sentry__project_allowed_domain
+    config:
+      group: ops
+    description: |
+      This staging file is for preparing the raw.sentry.project_allowed_domain source for downstream data modeling.
+    columns:
+      - name: project_id
+        description: |
+          {{ doc("stg_sentry__project_allowed_domain__project_id") }}
+        data_tests:
+          - not_null
+          - unique
+      
+      - name: allowed_domain
+        description: |
+          {{ doc("stg_sentry__project_allowed_domain__allowed_domain") }}
+      
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("stg_sentry__project_allowed_domain___fivetran_deleted") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_sentry__project_allowed_domain___fivetran_synced") }}
+      

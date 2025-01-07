@@ -30,3 +30,7 @@ models:
       - name: country
         description: |
           {{ doc("dim_jira_issue_countries__country") }}
+
+      - name: country_code_alpha_2
+        description: |
+          {{ doc("int_country__alpha_2") }}

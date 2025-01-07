@@ -1,0 +1,28 @@
+version: 2
+
+sources:
+  - name: sentry
+    database: raw
+    tables:
+      - name: project
+      - name: project_feature
+      - name: project_user
+      - name: project_dynamic_sampling_bias
+      - name: project_team
+      - name: project_error_event_tag
+      - name: project_access
+      - name: project_allowed_domain
+      - name: project_error_event
+      - name: project_built_in_symbol_source
+      - name: project_platform
+      - name: issue_event
+      - name: issue_event_tag
+      - name: project_issue
+      - name: project_issue_activity
+      - name: project_issue_seen_by
+      - name: project_issue_seen_by_email
+      - name: project_issue_stat_daily
+      - name: project_issue_stat_monthly
+      - name: project_issue_tag
+      - name: tag_detail
+      - name: tag_detail_top_value

@@ -1,0 +1,64 @@
+version: 2
+
+models:
+  - name: stg_sentry__project_error_event
+    config:
+      group: ops
+    description: |
+      This staging file is for preparing the raw.sentry.project_error_event source for downstream data modeling.
+    columns:
+      - name: project_id
+        description: |
+          {{ doc("stg_sentry__project_error_event__project_id") }}
+      
+      - name: group_id
+        description: |
+          {{ doc("stg_sentry__project_error_event__group_id") }}
+      
+      - name: project_error_event_id
+        description: |
+          {{ doc("stg_sentry__project_error_event__project_error_event_id") }}
+        data_tests:
+          - not_null
+          - unique
+      
+      - name: project_error_event_title
+        description: |
+          {{ doc("stg_sentry__project_error_event__project_error_event_title") }}
+      
+      - name: project_error_event_location
+        description: |
+          {{ doc("stg_sentry__project_error_event__project_error_event_location") }}
+      
+      - name: project_error_event_platform
+        description: |
+          {{ doc("stg_sentry__project_error_event__project_error_event_platform") }}
+      
+      - name: project_error_event_message
+        description: |
+          {{ doc("stg_sentry__project_error_event__project_error_event_message") }}
+      
+      - name: project_error_event_ip_address
+        description: |
+          {{ doc("stg_sentry__project_error_event__project_error_event_ip_address") }}
+      
+      - name: project_error_event_culprit
+        description: |
+          {{ doc("stg_sentry__project_error_event__project_error_event_culprit") }}
+      
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("stg_sentry__project_error_event___fivetran_deleted") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_sentry__project_error_event__created_at") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_sentry__project_error_event___fivetran_synced") }}
+      
+      - name: project_error_event_user_data
+        description: |
+          {{ doc("stg_sentry__project_error_event__project_error_event_user_data") }}
+      

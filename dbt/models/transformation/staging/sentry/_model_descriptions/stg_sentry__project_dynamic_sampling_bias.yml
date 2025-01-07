@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: stg_sentry__project_dynamic_sampling_bias
+    config:
+      group: ops
+    description: |
+      This staging file is for preparing the raw.sentry.project_dynamic_sampling_bias source for downstream data modeling.
+    columns:
+      - name: project_id
+        description: |
+          {{ doc("stg_sentry__project_dynamic_sampling_bias__project_id") }}
+      
+      - name: project_dynamic_sampling_bias_id
+        description: |
+          {{ doc("stg_sentry__project_dynamic_sampling_bias__project_dynamic_sampling_bias_id") }}
+        data_tests:
+          - not_null
+          - unique
+      
+      - name: is_active
+        description: |
+          {{ doc("stg_sentry__project_dynamic_sampling_bias__is_active") }}
+      
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("stg_sentry__project_dynamic_sampling_bias___fivetran_deleted") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_sentry__project_dynamic_sampling_bias___fivetran_synced") }}
+      

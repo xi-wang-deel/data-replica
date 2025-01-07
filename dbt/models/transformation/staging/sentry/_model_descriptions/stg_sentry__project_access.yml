@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: stg_sentry__project_access
+    config:
+      group: ops
+    description: |
+      This staging file is for preparing the raw.sentry.project_access source for downstream data modeling.
+    columns:
+      - name: pk
+        description: |
+          {{ doc("stg_sentry__project_access__pk") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: project_id
+        description: |
+          {{ doc("stg_sentry__project_access__project_id") }}
+      
+      - name: access
+        description: |
+          {{ doc("stg_sentry__project_access__access") }}
+      
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("stg_sentry__project_access___fivetran_deleted") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_sentry__project_access___fivetran_synced") }}
+      

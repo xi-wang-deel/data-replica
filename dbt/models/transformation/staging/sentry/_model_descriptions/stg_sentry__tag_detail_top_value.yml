@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: stg_sentry__tag_detail_top_value
+    config:
+      group: ops
+    description: |
+      This staging file is for preparing the raw.sentry.tag_detail_top_value source for downstream data modeling.
+    columns:
+      - name: pk
+        description: |
+          {{ doc("stg_sentry__tag_detail_top_value__pk") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: project_issue_id
+        description: |
+          {{ doc("stg_sentry__tag_detail_top_value__project_issue_id") }}
+      
+      - name: tag_detail_top_value_name
+        description: |
+          {{ doc("stg_sentry__tag_detail_top_value__tag_detail_top_value_name") }}
+      
+      - name: tag_detail_top_value_key
+        description: |
+          {{ doc("stg_sentry__tag_detail_top_value__tag_detail_top_value_key") }}
+      
+      - name: tag_detail_top_value_tag_detail_key
+        description: |
+          {{ doc("stg_sentry__tag_detail_top_value__tag_detail_top_value_tag_detail_key") }}
+      
+      - name: tag_detail_top_value
+        description: |
+          {{ doc("stg_sentry__tag_detail_top_value__tag_detail_top_value") }}
+      
+      - name: tag_detail_top_value_index
+        description: |
+          {{ doc("stg_sentry__tag_detail_top_value__tag_detail_top_value_index") }}
+      
+      - name: tag_detail_top_value_count
+        description: |
+          {{ doc("stg_sentry__tag_detail_top_value__tag_detail_top_value_count") }}
+      
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("stg_sentry__tag_detail_top_value___fivetran_deleted") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_sentry__tag_detail_top_value___fivetran_synced") }}
+      
+      - name: first_seen_at
+        description: |
+          {{ doc("stg_sentry__tag_detail_top_value__first_seen_at") }}
+      
+      - name: last_seen_at
+        description: |
+          {{ doc("stg_sentry__tag_detail_top_value__last_seen_at") }}
+      

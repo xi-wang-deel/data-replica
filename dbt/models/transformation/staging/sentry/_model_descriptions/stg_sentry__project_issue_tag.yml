@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: stg_sentry__project_issue_tag
+    config:
+      group: ops
+    description: |
+      This staging file is for preparing the raw.sentry.project_issue_tag source for downstream data modeling.
+    columns:
+      - name: pk
+        description: |
+          {{ doc("stg_sentry__project_issue_tag__pk") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: project_issue_id
+        description: |
+          {{ doc("stg_sentry__project_issue_tag__project_issue_id") }}
+      
+      - name: project_issue_organization_slug
+        description: |
+          {{ doc("stg_sentry__project_issue_tag__project_issue_organization_slug") }}
+      
+      - name: project_issue_tag_name
+        description: |
+          {{ doc("stg_sentry__project_issue_tag__project_issue_tag_name") }}
+      
+      - name: project_issue_tag_key
+        description: |
+          {{ doc("stg_sentry__project_issue_tag__project_issue_tag_key") }}
+      
+      - name: project_issue_tag_total_value
+        description: |
+          {{ doc("stg_sentry__project_issue_tag__project_issue_tag_total_value") }}
+      
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("stg_sentry__project_issue_tag___fivetran_deleted") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_sentry__project_issue_tag___fivetran_synced") }}
+      
