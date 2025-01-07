@@ -26,7 +26,10 @@ final as (
         -- Strings
         po.agg_type,
         po.agg_column as agg_column,
-        coalesce(ta.name, agg_column) as agg_column_display_name,
+        case
+            when try_to_number(agg_column) = -1 then 'Alviere'
+            else coalesce(ta.name, agg_column)
+        end as agg_column_display_name,
 
         -- Numerics
         po.one_day_forecast_usd,
