@@ -56,6 +56,14 @@ view: dim_jira_issue_countries {
     description: "Records each Country added to the 'All Countries - Multiselect - 1 & All Countries - Multiselect - 2' field in each JIRA Issue."
   }
 
+  dimension: country_code_alpha_2 {
+    label: "Country Code (alpha2)"
+    type: string
+    sql: ${TABLE}.country_code_alpha_2 ;;
+    description: "Two digit country code."
+    map_layer_name: countries
+  }
+
 #}
 
 }

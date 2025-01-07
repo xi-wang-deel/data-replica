@@ -1515,6 +1515,7 @@ dimension_group: sla_starting_timer{
     group_label: "Sentry"
     type: string
     sql: ${TABLE}.customfield_14925_sentry_issue_link;;
+    html: <a href="{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.sentry.io" height=16 width=16> {{ value }}</a> ;;
     description: "Sentry Service Desk: SEN  -
     label: Sentry Issue Link
     Source: JIRA  -customfield_14925-
@@ -1540,6 +1541,39 @@ dimension_group: sla_starting_timer{
     description: "Sentry Service Desk: SEN  -
     label: Issue Type
     Source: JIRA  -customfield_17014-
+    Business Owner: nick@deel.com."
+  }
+
+  dimension: project_issue_title {
+    label: "Sentry Issue Title"
+    group_label: "Sentry"
+    type: string
+    sql: ${TABLE}.project_issue_title;;
+    description: "Sentry  -
+    label: Sentry Issue Title
+    Source: SENTRY
+    Business Owner: nick@deel.com."
+  }
+
+  dimension: project_issue_user_count {
+    label: "Sentry Issue User Total Count"
+    group_label: "Sentry"
+    type: number
+    sql: ${TABLE}.project_issue_user_count;;
+    description: "Sentry  -
+    label: Sentry Issue User Total Count
+    Source: SENTRY
+    Business Owner: nick@deel.com."
+  }
+
+  dimension: project_issue_count {
+    label: "Sentry Issue Events Total Count"
+    group_label: "Sentry"
+    type: number
+    sql: ${TABLE}.project_issue_count;;
+    description: "Sentry  -
+    label: Sentry Issue Events Total Count
+    Source: SENTRY
     Business Owner: nick@deel.com."
   }
 
