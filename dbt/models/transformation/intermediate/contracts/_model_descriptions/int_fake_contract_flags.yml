@@ -61,6 +61,18 @@ models:
         description: |
           {{ doc("int_fake_contract_flags__contains_test") }}
 
+      - name: contains_placeholder
+        description: |
+          {{ doc("int_fake_contract_flags__contains_placeholder") }}
+
+      - name: contains_deel_in_email
+        description: |
+          {{ doc("int_fake_contract_flags__contains_deel_in_email") }}
+
+      - name: contains_company_in_email
+        description: |
+          {{ doc("int_fake_contract_flags__contains_company_in_email") }}
+
       - name: employee_address
         description: |
           {{ doc("int_fake_contract_flags__employee_address") }}

@@ -1,4 +1,3 @@
-
 # int_fake_contract_flags
 
 {% docs int_fake_contract_flags__contains_example %}
@@ -23,6 +22,18 @@ Flag indicating if any important contract fields contain the substring "TBD"
 
 {% docs int_fake_contract_flags__contains_test %}
 Flag indicating if any important contract fields contain the substring "test"
+{% enddocs %}
+
+{% docs int_fake_contract_flags__contains_placeholder %}
+Flag indicating if any important contract fields contain the substring "placeholder
+{% enddocs %}
+
+{% docs int_fake_contract_flags__contains_deel_in_email %}
+Flag indicating if the worker email domain is "deel" or "letsdeel"
+{% enddocs %}
+
+{% docs int_fake_contract_flags__contains_company_in_email %}
+Flag indicating if the worker email contains the domain of the company that the worker is being hired for
 {% enddocs %}
 
 {% docs int_fake_contract_flags__employee_address %}
