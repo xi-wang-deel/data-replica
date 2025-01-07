@@ -236,3 +236,19 @@ Number of public comments left by the agent across all tickets on this day
 {% docs int_core_ops_agent_daily_activity__zd_internal_comments %}
 Number of internal comments left by the agent across all tickets on this day
 {% enddocs %}
+
+{% docs int_core_ops_agent_daily_activity__zd_escalations_to_zd %}
+Number of escalations to ZD tickets made by this agent on this day
+{% enddocs %}
+
+{% docs int_core_ops_agent_daily_activity__zd_escalations_to_jira %}
+Number of escalations to Jira issues made by this agent on this day
+{% enddocs %}
+
+{% docs int_core_ops_agent_daily_activity__zd_incorrect_escalations_to_zd %}
+Number of escalations to ZD tickets that are declined (incorrect) made by this agent on this day
+{% enddocs %}
+
+{% docs int_core_ops_agent_daily_activity__zd_incorrect_escalations_to_jira %}
+Number of escalations to Jira issues that are declined (incorrect) made by this agent on this day
+{% enddocs %}

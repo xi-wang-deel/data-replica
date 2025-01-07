@@ -146,3 +146,15 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__agent_tickets_sla_daily_activity__business_days_since_tpt_first_breached_and_still_unsolved") }}
 
+      - name: distinct_assignees_on_ticket_this_day
+        description: |
+          {{ doc("zendesk_support_deel__daily_activity__distinct_assignees_on_ticket_this_day") }}
+
+      - name: handlings
+        description: |
+          {{ doc("zendesk_support_deel__daily_activity__handlings") }}
+
+      - name: assignee_changes
+        description: |
+          {{ doc("zendesk_support_deel__daily_activity__assignee_changes") }}
+

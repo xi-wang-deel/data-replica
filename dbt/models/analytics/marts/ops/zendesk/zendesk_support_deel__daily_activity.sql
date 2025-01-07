@@ -54,7 +54,14 @@ ticket_daily_metrics as ( -- retrieves all ticket day level metrics
         max(rolling_requester_wait_time_breach_count) as rolling_requester_wait_time_breach_count,
         sum(case when agent_rank = 1 then 1 end) as new_agent_flag,
         max(total_assignee_changes_to_date) as total_assignee_changes_to_date,
+        sum(times_assigned_to_agent) as assignee_changes,
+        sum(times_handled_by_agent) as handlings,
+        count(distinct iff(times_assigned_to_agent > 0, agent_user_id, null)) as distinct_assignees,
         max(total_handlings_to_date) as total_handlings_to_date,
+        sum(escalations_to_zd_by_agent) as escalations_to_zd,
+        sum(escalations_to_jira_by_agent) as escalations_to_jira,
+        sum(incorrect_escalations_to_zd_by_agent) as incorrect_escalations_to_zd,
+        sum(incorrect_escalations_to_jira_by_agent) as incorrect_escalations_to_jira,
         boolor_agg(first_reply_breach_count_by_agent > 0) as is_frt_breached,
         boolor_agg(next_reply_breach_count_by_agent > 0) as is_nrt_breached,
         boolor_agg(requester_wait_time_breach_count_by_agent > 0) as is_tpt_breached,
@@ -106,6 +113,13 @@ final as (
                 partition by ticket_id order by d_date rows between unbounded preceding and current row
             ) as total_distinct_assignees_to_date,
         times_reopened as times_reopened_today,
+        assignee_changes,
+        handlings,
+        distinct_assignees as distinct_assignees_on_ticket_this_day,
+        escalations_to_zd,
+        escalations_to_jira,
+        incorrect_escalations_to_zd,
+        incorrect_escalations_to_jira,
 
 
         -- Booleans

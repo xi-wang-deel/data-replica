@@ -211,3 +211,19 @@ models:
       - name: zd_internal_comments
         description: |
           {{ doc("int_core_ops_agent_daily_activity__zd_internal_comments") }}
+
+      - name: zd_escalations_to_zd
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_escalations_to_zd") }}
+
+      - name: zd_escalations_to_jira
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_escalations_to_jira") }}
+
+      - name: zd_incorrect_escalations_to_zd
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_incorrect_escalations_to_zd") }}
+
+      - name: zd_incorrect_escalations_to_zd
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_incorrect_escalations_to_jira") }}

@@ -138,6 +138,8 @@ ticket_escalations as (
         date_trunc('day', event_started_at) as escalation_date,
         count_if(movement_event_moved_to_tool = 'zendesk') as zendesk_escalations,
         count_if(movement_event_moved_to_tool = 'jira') as jira_escalations,
+        count_if(movement_event_moved_to_tool = 'zendesk' and is_escalation_declined) as zendesk_incorrect_escalations,
+        count_if(movement_event_moved_to_tool = 'jira' and is_escalation_declined) as jira_incorrect_escalations,
         boolor_agg(original_ticket_escalation_order_asc = 1) as was_first_escalated_by_agent
     from
         ticket_movement_history
@@ -385,6 +387,8 @@ final as (
         -- f. escalations
         coalesce(escalations.zendesk_escalations, 0) as escalations_to_zd_by_agent,
         coalesce(escalations.jira_escalations, 0) as escalations_to_jira_by_agent,
+        coalesce(escalations.zendesk_incorrect_escalations, 0) as incorrect_escalations_to_zd_by_agent,
+        coalesce(escalations.jira_incorrect_escalations, 0) as incorrect_escalations_to_jira_by_agent,
 
         -- Falcon flags
         sla_activity.days_since_frt_first_breached_and_still_unreplied,

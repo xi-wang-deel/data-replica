@@ -581,3 +581,15 @@ Group that this ticket was escalated from
 {% docs zendesk_support_deel__tickets__escalated_from_level %}
 Level that this ticket was escalated from
 {% enddocs %}
+
+{% docs zendesk_support_deel__tickets__assignments %}
+Number of assignments on the ticket, including the first one. Agents can be assigned multiple times so this can be higher than the number of assigned agents.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__distinct_assignees %}
+Number of distinct assignees who have been assigned to the ticket.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__handlings %}
+Number of handlings that have taken place on the ticket. A handling takes into account status and assignee changes
+{% enddocs %}

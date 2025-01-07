@@ -91,7 +91,11 @@ daily_agent_zendesk_events as (
         sum(total_business_seconds_used_to_fulfill_tpt_by_agent) as total_business_seconds_used_to_fulfill_tpt,
         sum(total_business_seconds_used_to_fulfill_trt_by_agent) as total_business_seconds_used_to_fulfill_trt,
         sum(public_comment_count_by_agent) as public_comments,
-        sum(internal_comment_count_by_agent) as internal_comments
+        sum(internal_comment_count_by_agent) as internal_comments,
+        sum(escalations_to_zd_by_agent) as escalations_to_zd,
+        sum(escalations_to_jira_by_agent) as escalations_to_jira,
+        sum(incorrect_escalations_to_zd_by_agent) as incorrect_escalations_to_zd,
+        sum(incorrect_escalations_to_jira_by_agent) as incorrect_escalations_to_jira
 
     from zendesk_agent_tickets_daily
     where agent_user_id != 'no_user_attributed'
@@ -278,6 +282,10 @@ final as (
             as zd_tickets_with_tpt_still_unsolved,
         z.public_comments as zd_public_comments,
         z.internal_comments as zd_internal_comments,
+        coalesce(z.escalations_to_zd, 0) as zd_escalations_to_zd,
+        coalesce(z.escalations_to_jira, 0) as zd_escalations_to_jira,
+        coalesce(z.incorrect_escalations_to_zd, 0) as zd_incorrect_escalations_to_zd,
+        coalesce(z.incorrect_escalations_to_jira, 0) as zd_incorrect_escalations_to_jira,
 
         coalesce(j.issues_touched, 0) as jira_issues_touched,
         coalesce(j.issues_assigned, 0) as jira_issues_assigned,

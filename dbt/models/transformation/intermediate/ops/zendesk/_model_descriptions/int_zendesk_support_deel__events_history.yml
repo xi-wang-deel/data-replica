@@ -150,3 +150,7 @@ models:
       - name: cx_volume_type
         description: |
           {{ doc("int_zendesk_support_deel_events_history__cx_volume_type") }}
+
+      - name: is_escalation_declined
+        description: |
+          {{ doc("int_zendesk_support_deel_events_history__is_escalation_declined") }}

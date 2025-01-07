@@ -1,6 +1,5 @@
-
-
 # int_zendesk_support_deel__events_history
+
 {% docs int_zendesk_support_deel_events_history__event_assigned_agent_id %} 
 Unique Identifier of the ZD agent assigned to the ticket at the event starting time.
 {% enddocs %}
@@ -124,4 +123,9 @@ The volume events are then categorised into the following
 - reopened_ai_thank_you: when the ai-thank-you tag is added as the ticket is moved to open
 
 Only volume types that start with 'reopened' are considered as actual reopenings, as these were by end users.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel_events_history__is_escalation_declined %} 
+Only relevant for escalation events. 
+Indicates if this escalation has been declined and therefore there should be a corresponding deescalation.
 {% enddocs %}

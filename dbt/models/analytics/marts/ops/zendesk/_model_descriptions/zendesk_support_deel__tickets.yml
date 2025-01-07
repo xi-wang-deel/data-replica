@@ -1645,3 +1645,23 @@ models:
     - name: absorbed_by_group
       description: |
         {{ doc("zendesk_support_deel__tickets__absorbed_by_group") }}
+
+    - name: assignments
+      description: |
+        {{ doc("zendesk_support_deel__tickets__assignments") }}
+
+    - name: distinct_assignees
+      description: |
+        {{ doc("zendesk_support_deel__tickets__distinct_assignees") }}
+
+    - name: handlings
+      description: |
+        {{ doc("zendesk_support_deel__tickets__handlings") }}
+
+    - name: exclude_from_analytics
+      description: |
+        {{ doc("int_zendesk_support_deel_tickets__exclude_from_analytics") }}
+
+    - name: was_closed_in_under_1_sec
+      description: |
+        {{ doc("int_zendesk_support_deel_tickets__was_closed_in_under_1_sec") }}

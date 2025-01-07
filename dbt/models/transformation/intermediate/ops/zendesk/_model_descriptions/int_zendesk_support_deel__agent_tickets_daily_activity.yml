@@ -245,6 +245,14 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__escalations_to_jira_by_agent") }}
 
+      - name: incorrect_escalations_to_zd_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__incorrect_escalations_to_zd_by_agent") }}
+
+      - name: incorrect_escalations_to_jira_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__incorrect_escalations_to_jira_by_agent") }}
+
       - name: was_first_escalated_by_agent
         description: |
           {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__was_first_escalated_by_agent") }}

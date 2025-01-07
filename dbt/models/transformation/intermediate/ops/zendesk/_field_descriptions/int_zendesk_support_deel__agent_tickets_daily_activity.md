@@ -104,6 +104,14 @@ Number of escalations from this ticket to another ZD ticket by this agent
 Number of escalations from this ticket to Jira by this agent
 {% enddocs %}
 
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__incorrect_escalations_to_zd_by_agent %}
+Number of escalations from this ticket to another ZD ticket by this agent that are declined and considered an incorrect escalation.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__incorrect_escalations_to_jira_by_agent %}
+Number of escalations from this ticket to Jira by this agent that are declined and considered an incorrect escalation.
+{% enddocs %}
+
 {% docs int_zendesk_support_deel__agent_tickets_daily_activity__was_first_escalated_by_agent %}
 Boolean if this is the first time that this ticket was escalated, indicates the agent doing the escalating
 {% enddocs %}

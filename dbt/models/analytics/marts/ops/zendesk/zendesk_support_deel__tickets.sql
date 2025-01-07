@@ -131,6 +131,17 @@ count_reopens as (
     having times_reopened > 0
 ),
 
+ticket_assignments as (
+    select
+        ticket_id,
+        count_if(event_category = 'assign') as assignments,
+        count(distinct case when event_category = 'assign' then event_starting_value_raw end) as distinct_assignees,
+        count_if(event_category = 'handling') as handlings
+    from
+        events_history
+    group by 1
+),
+
 internal_help_tickets as ( -- CTE to aggregate information about the type of internal help requested on the original ticket
     select distinct
         internal_request_original_ticket_id,
@@ -471,6 +482,9 @@ select
     {{ datediff_seconds_excluding_weekends('t.first_assigned_at', 'comments.first_agent_public_comment_created_at') }}
         as speed_of_answer_business_seconds,
     datediff('second', t.first_assigned_at, comments.first_agent_public_comment_created_at) as speed_of_answer_calendar_seconds,
+    coalesce(assignments.assignments, 0) as assignments,
+    coalesce(assignments.distinct_assignees, 0) as distinct_assignees,
+    coalesce(assignments.handlings, 0) as handlings,
 
     -- Booleans
     t.brand_is_active,
@@ -599,6 +613,8 @@ select
     internal_help.latest_support_internal_help_request_type as type_of_internal_help_requested_on_this_ticket,
     iff(t.form_name = 'Support Internal requests', true, false) as is_internal_help_ticket,
     t.is_spam_root_cause,
+    t.was_closed_in_under_1_sec,
+    t.exclude_from_analytics,
 
     -- Dates
     submitter.agent_cohort as internal_help_requester_cohort,
@@ -708,6 +724,8 @@ from
         on coalesce(original_ticket.ticket_id, t.ticket_id) = jira.ticket_id
     left join count_reopens as reopens
         on t.ticket_id = reopens.ticket_id
+    left join ticket_assignments as assignments
+        on t.ticket_id = assignments.ticket_id
     left join requester_previous_ticket as rpt
         on t.ticket_id = rpt.ticket_id
     left join successful_calls as sc

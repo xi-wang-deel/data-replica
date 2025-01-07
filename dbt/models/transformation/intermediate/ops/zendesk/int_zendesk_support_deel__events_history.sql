@@ -95,7 +95,8 @@ ticket_field_events as (
         lead(event_started_at) over (partition by ticket_id, event_category order by event_started_at) as event_ended_at,
 
         -- Booleans
-        is_updated_by_automation_user as is_automation_author
+        is_updated_by_automation_user as is_automation_author,
+        null as is_escalation_declined
 
     from tickets_field_history_window_functions
 
@@ -147,7 +148,8 @@ custom_events as (
         lead(event_started_at) over (partition by ticket_id order by event_started_at) as event_ended_at,
 
         -- Booleans
-        is_automation_author
+        is_automation_author,
+        null as is_escalation_declined
 
     from ticket_field_events
 ),
@@ -189,7 +191,8 @@ movement_events as (
         movement.movement_ended_at as event_ended_at,
 
         -- Booleans
-        null as is_automation_author
+        null as is_automation_author,
+        movement.is_escalation_declined
 
     from
         ticket_movements as movement
@@ -277,6 +280,7 @@ final as (
         iff(agent_ooo.tag is not null, true, false) as is_agent_ooo,
         ai_thank_you.tag is not null as is_ai_thank_you,
         ranked_activity.is_automation_author,
+        ranked_activity.is_escalation_declined,
 
         ranked_activity.event_started_at,
         ranked_activity.event_ended_at,

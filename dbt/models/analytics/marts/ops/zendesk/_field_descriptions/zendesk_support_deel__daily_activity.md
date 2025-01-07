@@ -76,3 +76,15 @@ Rolling count of the number of distinct assignees that the ticket has had up to 
 Rolling count of the number of handlings (defined in events history) has had up to and including this day
 {% enddocs %}
 
+{% docs zendesk_support_deel__daily_activity__assignee_changes %}
+Number of assignee changes this ticket has seen on this day
+{% enddocs %}
+
+{% docs zendesk_support_deel__daily_activity__distinct_assignees_on_ticket_this_day %}
+Number of distinct assignees that the ticket has had on this day
+{% enddocs %}
+
+{% docs zendesk_support_deel__daily_activity__handlings %}
+Number of handlings (defined in events history) has had on this day
+{% enddocs %}
+
