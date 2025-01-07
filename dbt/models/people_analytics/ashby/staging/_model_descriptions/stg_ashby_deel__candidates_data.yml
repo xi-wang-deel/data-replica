@@ -1,0 +1,129 @@
+version: 2
+
+models:
+  - name: stg_ashby_deel__candidates_data
+    config:
+      group: people
+    description: |
+      Each row in this table represents the set of stored candidate information, such as name, email, and other details.
+    
+    columns:
+      - name: candidate_id
+        description: |
+          {{ doc("stg_ashby_deel__candidates_data__candidate_id") }}
+        data_tests:
+          - unique
+          - not_null
+          
+      - name: source_id
+        description: |
+          {{ doc("stg_ashby_deel__candidates_data__source_id") }}
+      
+      - name: candidate_data_updated_at
+        description: |
+          {{ doc("stg_ashby_deel__candidates_data__candidate_data_updated_at") }}
+      
+      - name: candidate_data_created_at
+        description: |
+          {{ doc("stg_ashby_deel__candidates_data__candidate_data_created_at") }}
+      
+      - name: candidate_data_name
+        description: |
+          {{ doc("stg_ashby_deel__candidates_data__candidate_data_name") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_ashby_deel__candidates_data__organization_id") }}
+      
+      - name: last_company_employer_id
+        description: |
+          {{ doc("stg_ashby_deel__candidates_data__last_company_employer_id") }}
+      
+      - name: resume_id
+        description: |
+          {{ doc("stg_ashby_deel__candidates_data__resume_id") }}
+      
+      - name: imported_id
+        description: |
+          {{ doc("stg_ashby_deel__candidates_data__imported_id") }}
+      
+      - name: author_id
+        description: |
+          {{ doc("stg_ashby_deel__candidates_data__author_id") }}
+      
+      - name: follow_up_assignee_id
+        description: |
+          {{ doc("stg_ashby_deel__candidates_data__follow_up_assignee_id") }}
+      
+      - name: origin
+        description: |
+          {{ doc("stg_ashby_deel__candidates_data__origin") }}
+      
+      - name: photo
+        description: |
+          {{ doc("stg_ashby_deel__candidates_data__photo") }}
+      
+      - name: last_company_name
+        description: |
+          {{ doc("stg_ashby_deel__candidates_data__last_company_name") }}
+      
+      - name: timezone
+        description: |
+          {{ doc("stg_ashby_deel__candidates_data__timezone") }}
+      
+      - name: sourced_from
+        description: |
+          {{ doc("stg_ashby_deel__candidates_data__sourced_from") }}
+      
+      - name: credited_to
+        description: |
+          {{ doc("stg_ashby_deel__candidates_data__credited_to") }}
+      
+      - name: lifecycle_stage
+        description: |
+          {{ doc("stg_ashby_deel__candidates_data__lifecycle_stage") }}
+      
+      - name: last_position_name
+        description: |
+          {{ doc("stg_ashby_deel__candidates_data__last_position_name") }}
+      
+      - name: do_not_contact
+        description: |
+          {{ doc("stg_ashby_deel__candidates_data__do_not_contact") }}
+      
+      - name: is_anonymized
+        description: |
+          {{ doc("stg_ashby_deel__candidates_data__is_anonymized") }}
+      
+      - name: may_have_open_applications
+        description: |
+          {{ doc("stg_ashby_deel__candidates_data__may_have_open_applications") }}
+      
+      - name: follow_up_date
+        description: |
+          {{ doc("stg_ashby_deel__candidates_data__follow_up_date") }}
+      
+      - name: added_at
+        description: |
+          {{ doc("stg_ashby_deel__candidates_data__added_at") }}
+      
+      - name: last_enriched_at
+        description: |
+          {{ doc("stg_ashby_deel__candidates_data__last_enriched_at") }}
+      
+      - name: last_activity_at
+        description: |
+          {{ doc("stg_ashby_deel__candidates_data__last_activity_at") }}
+      
+      - name: phone_numbers
+        description: |
+          {{ doc("stg_ashby_deel__candidates_data__phone_numbers") }}
+      
+      - name: custom_fields
+        description: |
+          {{ doc("stg_ashby_deel__candidates_data__custom_fields") }}
+      
+      - name: social_links
+        description: |
+          {{ doc("stg_ashby_deel__candidates_data__social_links") }}
+      

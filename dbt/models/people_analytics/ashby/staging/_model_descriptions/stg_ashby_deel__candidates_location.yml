@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: stg_ashby_deel__candidates_location
+    config:
+      group: people
+    description: |
+      Each row in this table represents candidate location information, including whether it was extracted from a resume or provided on an application form.
+    
+    columns:
+      - name: candidate_location_id
+        description: |
+          {{ doc("stg_ashby_deel__candidates_location__candidate_location_id") }}
+        data_tests:
+          - unique
+          - not_null
+          
+      - name: candidate_location_updated_at
+        description: |
+          {{ doc("stg_ashby_deel__candidates_location__candidate_location_updated_at") }}
+      
+      - name: candidate_location_created_at
+        description: |
+          {{ doc("stg_ashby_deel__candidates_location__candidate_location_created_at") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_ashby_deel__candidates_location__organization_id") }}
+      
+      - name: candidate_id
+        description: |
+          {{ doc("stg_ashby_deel__candidates_location__candidate_id") }}
+      
+      - name: geo_location_id
+        description: |
+          {{ doc("stg_ashby_deel__candidates_location__geo_location_id") }}
+      
+      - name: location_text
+        description: |
+          {{ doc("stg_ashby_deel__candidates_location__location_text") }}
+      
+      - name: source
+        description: |
+          {{ doc("stg_ashby_deel__candidates_location__source") }}
+      
+      - name: is_primary
+        description: |
+          {{ doc("stg_ashby_deel__candidates_location__is_primary") }}
+      

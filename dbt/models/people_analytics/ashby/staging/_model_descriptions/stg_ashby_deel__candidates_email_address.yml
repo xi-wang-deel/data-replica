@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: stg_ashby_deel__candidates_email_address
+    config:
+      group: people
+    description: |
+      Each row brings a candidate email address. A candidate can have more than 1 email address
+    columns:
+      - name: unique_key
+        description: |
+          .
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_ashby_deel__candidates_email_address__organization_id") }}
+      
+      - name: candidate_email_address_updated_at
+        description: |
+          {{ doc("stg_ashby_deel__candidates_email_address__candidate_email_address_updated_at") }}
+      
+      - name: candidate_email_address_created_at
+        description: |
+          {{ doc("stg_ashby_deel__candidates_email_address__candidate_email_address_created_at") }}
+      
+      - name: candidate_id
+        description: |
+          {{ doc("stg_ashby_deel__candidates_email_address__candidate_id") }}
+      
+      - name: candidate_email_address_type
+        description: |
+          {{ doc("stg_ashby_deel__candidates_email_address__candidate_email_address_type") }}
+      
+      - name: email_address
+        description: |
+          {{ doc("stg_ashby_deel__candidates_email_address__email_address") }}
+      
+      - name: normalized_address
+        description: |
+          {{ doc("stg_ashby_deel__candidates_email_address__normalized_address") }}
+      
+      - name: normalizer_version
+        description: |
+          {{ doc("stg_ashby_deel__candidates_email_address__normalizer_version") }}
+      
+      - name: is_primary
+        description: |
+          {{ doc("stg_ashby_deel__candidates_email_address__is_primary") }}
+      

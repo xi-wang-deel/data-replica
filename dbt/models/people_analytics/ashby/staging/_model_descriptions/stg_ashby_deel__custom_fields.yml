@@ -1,0 +1,113 @@
+version: 2
+
+models:
+  - name: stg_ashby_deel__custom_fields
+    config:
+      group: people
+    description: |
+      Each row in this table represents a custom field created in Ashby on any of the objects that support custom fields (e.g. Offers or Openings)
+    
+    columns:
+      - name: custom_field_id
+        description: |
+          {{ doc('stg_ashby_deel__custom_fields__custom_field_id') }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: object_type
+        description: |
+          {{ doc('stg_ashby_deel__custom_fields__object_type') }}
+
+      - name: organization_id
+        description: |
+          {{ doc('stg_ashby_deel__custom_fields__organization_id') }}
+
+      - name: field_type
+        description: |
+          {{ doc('stg_ashby_deel__custom_fields__field_type') }}
+
+      - name: custom_field_title
+        description: |
+          {{ doc('stg_ashby_deel__custom_fields__custom_field_title') }}
+
+      - name: custom_field_description
+        description: |
+          {{ doc('stg_ashby_deel__custom_fields__custom_field_description') }}
+
+      - name: imported_key
+        description: |
+          {{ doc('stg_ashby_deel__custom_fields__imported_key') }}
+
+      - name: imported_id
+        description: |
+          {{ doc('stg_ashby_deel__custom_fields__imported_id') }}
+
+      - name: referenced_entity_type
+        description: |
+          {{ doc('stg_ashby_deel__custom_fields__referenced_entity_type') }}
+
+      - name: previous_field_path
+        description: |
+          {{ doc('stg_ashby_deel__custom_fields__previous_field_path') }}
+
+      - name: system_field_identifier
+        description: |
+          {{ doc('stg_ashby_deel__custom_fields__system_field_identifier') }}
+
+      - name: import_source
+        description: |
+          {{ doc('stg_ashby_deel__custom_fields__import_source') }}
+
+      - name: substitution_token
+        description: |
+          {{ doc('stg_ashby_deel__custom_fields__substitution_token') }}
+
+      - name: is_required
+        description: |
+          {{ doc('stg_ashby_deel__custom_fields__is_required') }}
+
+      - name: is_private
+        description: |
+          {{ doc('stg_ashby_deel__custom_fields__is_private') }}
+
+      - name: is_date_only_field
+        description: |
+          {{ doc('stg_ashby_deel__custom_fields__is_date_only_field') }}
+
+      - name: is_dimension_filter_enabled
+        description: |
+          {{ doc('stg_ashby_deel__custom_fields__is_dimension_filter_enabled') }}
+
+      - name: is_exposable_to_candidate
+        description: |
+          {{ doc('stg_ashby_deel__custom_fields__is_exposable_to_candidate') }}
+
+      - name: priority
+        description: |
+          {{ doc('stg_ashby_deel__custom_fields__priority') }}
+
+      - name: custom_field_created_at
+        description: |
+          {{ doc('stg_ashby_deel__custom_fields__custom_field_created_at') }}
+
+      - name: custom_field_updated_at
+        description: |
+          {{ doc('stg_ashby_deel__custom_fields__custom_field_updated_at') }}
+
+      - name: deactivated_at
+        description: |
+          {{ doc('stg_ashby_deel__custom_fields__deactivated_at') }}
+
+      - name: deleted_at
+        description: |
+          {{ doc('stg_ashby_deel__custom_fields__deleted_at') }}
+
+      - name: configuration
+        description: |
+          {{ doc('stg_ashby_deel__custom_fields__configuration') }}
+
+      - name: dimension_filter
+        description: |
+          {{ doc('stg_ashby_deel__custom_fields__dimension_filter') }}
+

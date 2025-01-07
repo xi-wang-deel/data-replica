@@ -1,0 +1,32 @@
+version: 2
+
+sources:
+  - name: shares
+    database: ashby_data_share
+    tables:
+      - name: application
+      - name: app_user
+      - name: candidate_data
+      - name: candidate_location
+      - name: candidate_candidate_tags
+      - name: candidate_email_address
+      - name: candidate_tag
+      - name: job
+      - name: geo_location
+      - name: source
+      - name: source_type
+      - name: application_history
+      - name: archive_reason
+      - name: custom_field
+      - name: team
+      - name: interview_stage
+      - name: interview_stage_group_type
+      - name: opening
+      - name: opening_applications
+      - name: opening_history
+      - name: opening_version
+      - name: referral
+      - name: referral_form_definition
+      - name: job_posting
+      - name: scorecard_submission
+      - name: scorecard_form_definition

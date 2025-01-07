@@ -1,0 +1,70 @@
+version: 2
+
+models:
+  - name: stg_ashby_deel__geo_locations
+    config:
+      group: people
+    description: |
+      This staging file is for preparing the ashby_data_share.shares.geo_location source for downstream data modeling.
+    
+    columns:
+      - name: geo_location_id
+        description: |
+          {{ doc("stg_ashby_deel__geo_locations__geo_location_id") }}
+      
+      - name: provider_location_id
+        description: |
+          {{ doc("stg_ashby_deel__geo_locations__provider_location_id") }}
+      
+      - name: parent_location_id
+        description: |
+          {{ doc("stg_ashby_deel__geo_locations__parent_location_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_ashby_deel__geo_locations__organization_id") }}
+      
+      - name: provider
+        description: |
+          {{ doc("stg_ashby_deel__geo_locations__provider") }}
+      
+      - name: path
+        description: |
+          {{ doc("stg_ashby_deel__geo_locations__path") }}
+      
+      - name: label
+        description: |
+          {{ doc("stg_ashby_deel__geo_locations__label") }}
+      
+      - name: timezone
+        description: |
+          {{ doc("stg_ashby_deel__geo_locations__timezone") }}
+      
+      - name: geo_location_name
+        description: |
+          {{ doc("stg_ashby_deel__geo_locations__geo_location_name") }}
+      
+      - name: geo_location_type
+        description: |
+          {{ doc("stg_ashby_deel__geo_locations__geo_location_type") }}
+      
+      - name: code
+        description: |
+          {{ doc("stg_ashby_deel__geo_locations__code") }}
+      
+      - name: latitude
+        description: |
+          {{ doc("stg_ashby_deel__geo_locations__latitude") }}
+      
+      - name: longitude
+        description: |
+          {{ doc("stg_ashby_deel__geo_locations__longitude") }}
+      
+      - name: geo_location_updated_at
+        description: |
+          {{ doc("stg_ashby_deel__geo_locations__geo_location_updated_at") }}
+      
+      - name: geo_location_created_at
+        description: |
+          {{ doc("stg_ashby_deel__geo_locations__geo_location_created_at") }}
+      

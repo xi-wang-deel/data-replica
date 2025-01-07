@@ -1,0 +1,73 @@
+version: 2
+
+models:
+  - name: stg_ashby_deel__applications_history
+    config:
+      group: people
+    description: |
+      Every time a candidate's Job Consideration changes a stage in Ashby, a row is logged in this table. One row represents a stage transition with the relevant metadata on from which stage, to which stage, and whether the transition corresponds to a job transfer.
+    
+    columns:
+      - name: application_history_id
+        description: |
+          {{ doc('stg_ashby_deel__applications_history__application_history_id') }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: application_id
+        description: |
+          {{ doc('stg_ashby_deel__applications_history__application_id') }}
+
+      - name: organization_id
+        description: |
+          {{ doc('stg_ashby_deel__applications_history__organization_id') }}
+
+      - name: new_interview_stage_id
+        description: |
+          {{ doc('stg_ashby_deel__applications_history__new_interview_stage_id') }}
+
+      - name: archive_reason_id
+        description: |
+          {{ doc('stg_ashby_deel__applications_history__archive_reason_id') }}
+
+      - name: previous_interview_stage_id
+        description: |
+          {{ doc('stg_ashby_deel__applications_history__previous_interview_stage_id') }}
+
+      - name: new_job_id
+        description: |
+          {{ doc('stg_ashby_deel__applications_history__new_job_id') }}
+
+      - name: previous_job_id
+        description: |
+          {{ doc('stg_ashby_deel__applications_history__previous_job_id') }}
+
+      - name: is_transfer
+        description: |
+          {{ doc('stg_ashby_deel__applications_history__is_transfer') }}
+
+      - name: sequence_number
+        description: |
+          {{ doc('stg_ashby_deel__applications_history__sequence_number') }}
+
+      - name: application_history_created_at
+        description: |
+          {{ doc('stg_ashby_deel__applications_history__application_history_created_at') }}
+
+      - name: application_history_updated_at
+        description: |
+          {{ doc('stg_ashby_deel__applications_history__application_history_updated_at') }}
+
+      - name: imported_id
+        description: |
+          {{ doc('stg_ashby_deel__applications_history__imported_id') }}
+
+      - name: entered_stage_at
+        description: |
+          {{ doc('stg_ashby_deel__applications_history__entered_stage_at') }}
+
+      - name: left_stage_at
+        description: |
+          {{ doc('stg_ashby_deel__applications_history__left_stage_at') }}
+

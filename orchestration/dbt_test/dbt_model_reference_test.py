@@ -36,7 +36,7 @@ def get_db_and_dir():
         file_parts = source["original_file_path"].split(os.sep)
         file_dir = os.sep.join(file_parts[1:2])
         node_details[source["unique_id"]] = {
-            "db": source["database"].lower().split("_")[-1],
+            "db": source["database"].lower(),
             "file_dir": file_dir,
             "is_source": True,
         }
@@ -59,7 +59,7 @@ def dbt_model_reference_test(changed_files: list):
         "analytics": ["transformation", "analytics"],
         "outbound_integrations": ["outbound_integrations", "analytics", "transformation"],
         "data_science": ["data_science", "analytics", "transformation"],
-        "people_analytics": ["people_analytics", "analytics", "transformation", "raw"],
+        "people_analytics": ["people_analytics", "analytics", "transformation", "raw", "ashby_data_share"],
     }
     invalid_model_db_referencing_map = {
         # the key is the dbt folder and the value is a list of all DBs model in the folder cannot ref
@@ -101,6 +101,7 @@ def dbt_model_reference_test(changed_files: list):
                             continue
 
                         ref_db = node_dtl[ref]["db"]
+                        log.info(ref_db)
                         if (
                             file_path_db in valid_model_db_referencing_map and ref_db not in allowed_db_refs
                         ) or (

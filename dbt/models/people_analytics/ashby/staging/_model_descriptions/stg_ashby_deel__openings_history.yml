@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: stg_ashby_deel__openings_history
+    config:
+      group: people
+    description: |
+      Each row in this table represents a state change of an opening (e.g. from Open to Closed).
+    
+    columns:
+      - name: opening_history_id
+        description: |
+          {{ doc('stg_ashby_deel__openings_history__opening_history_id') }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc('stg_ashby_deel__openings_history__organization_id') }}
+
+      - name: opening_id
+        description: |
+          {{ doc('stg_ashby_deel__openings_history__opening_id') }}
+
+      - name: state_changed_by_user_id
+        description: |
+          {{ doc('stg_ashby_deel__openings_history__state_changed_by_user_id') }}
+
+      - name: close_reason_id
+        description: |
+          {{ doc('stg_ashby_deel__openings_history__close_reason_id') }}
+
+      - name: new_state
+        description: |
+          {{ doc('stg_ashby_deel__openings_history__new_state') }}
+
+      - name: opening_history_created_at
+        description: |
+          {{ doc('stg_ashby_deel__openings_history__opening_history_created_at') }}
+
+      - name: opening_history_updated_at
+        description: |
+          {{ doc('stg_ashby_deel__openings_history__opening_history_updated_at') }}
+
+      - name: state_changed_at
+        description: |
+          {{ doc('stg_ashby_deel__openings_history__state_changed_at') }}

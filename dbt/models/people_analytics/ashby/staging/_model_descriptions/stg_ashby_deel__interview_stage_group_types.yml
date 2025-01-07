@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: stg_ashby_deel__interview_stage_group_types
+    config:
+      group: people
+    description: |
+      When stage grouping is enabled in your Ashby instance, every interview stage is mapped to a stage group. Stage groups have a type and order and are useful for aggregate analysis across many distinct interview plans.
+    
+    columns:
+      - name: interview_stage_group_type_id
+        description: |
+          {{ doc('stg_ashby_deel__interview_stage_group_types__interview_stage_group_type_id') }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc('stg_ashby_deel__interview_stage_group_types__organization_id') }}
+
+      - name: stage_type
+        description: |
+          {{ doc('stg_ashby_deel__interview_stage_group_types__stage_type') }}
+
+      - name: interview_stage_group_type_title
+        description: |
+          {{ doc('stg_ashby_deel__interview_stage_group_types__interview_stage_group_type_title') }}
+
+      - name: interview_stage_group_type__order
+        description: |
+          {{ doc('stg_ashby_deel__interview_stage_group_types__interview_stage_group_type__order') }}
+
+      - name: is_relevant_for_funnel
+        description: |
+          {{ doc('stg_ashby_deel__interview_stage_group_types__is_relevant_for_funnel') }}
+
+      - name: is_default_stage
+        description: |
+          {{ doc('stg_ashby_deel__interview_stage_group_types__is_default_stage') }}
+
+      - name: interview_stage_group_type_created_at
+        description: |
+          {{ doc('stg_ashby_deel__interview_stage_group_types__interview_stage_group_type_created_at') }}
+
+      - name: interview_stage_group_type_updated_at
+        description: |
+          {{ doc('stg_ashby_deel__interview_stage_group_types__interview_stage_group_type_updated_at') }}

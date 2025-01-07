@@ -1,0 +1,73 @@
+version: 2
+
+models:
+  - name: stg_ashby_deel__scorecards_submission
+    config:
+      group: people
+    description: |
+      Each row in this table represents a scorecard submission, with fields and values as derived from the scorecard form used.
+    
+    columns:
+      - name: scorecard_submission_id
+        description: |
+          {{ doc("stg_ashby_deel__scorecards_submission__scorecard_submission_id") }}
+        data_tests:
+          - unique
+          - not_null
+          
+      - name: application_id
+        description: |
+          {{ doc("stg_ashby_deel__scorecards_submission__application_id") }}
+       
+      - name: imported_id
+        description: |
+          {{ doc("stg_ashby_deel__scorecards_submission__imported_id") }}
+      
+      - name: submitted_by_user_id
+        description: |
+          {{ doc("stg_ashby_deel__scorecards_submission__submitted_by_user_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_ashby_deel__scorecards_submission__organization_id") }}
+      
+      - name: application_history_id
+        description: |
+          {{ doc("stg_ashby_deel__scorecards_submission__application_history_id") }}
+      
+      - name: source_id
+        description: |
+          {{ doc("stg_ashby_deel__scorecards_submission__source_id") }}
+      
+      - name: source_form_definition_id
+        description: |
+          {{ doc("stg_ashby_deel__scorecards_submission__source_form_definition_id") }}
+      
+      - name: source
+        description: |
+          {{ doc("stg_ashby_deel__scorecards_submission__source") }}
+      
+      - name: imported_overall_rating
+        description: |
+          {{ doc("stg_ashby_deel__scorecards_submission__imported_overall_rating") }}
+      
+      - name: overall_recommendation
+        description: |
+          {{ doc("stg_ashby_deel__scorecards_submission__overall_recommendation") }}
+      
+      - name: scorecard_submission_updated_at
+        description: |
+          {{ doc("stg_ashby_deel__scorecards_submission__scorecard_submission_updated_at") }}
+      
+      - name: scorecard_submission_created_at
+        description: |
+          {{ doc("stg_ashby_deel__scorecards_submission__scorecard_submission_created_at") }}
+      
+      - name: submitted_at
+        description: |
+          {{ doc("stg_ashby_deel__scorecards_submission__submitted_at") }}
+      
+      - name: form_submission
+        description: |
+          {{ doc("stg_ashby_deel__scorecards_submission__form_submission") }}
+      

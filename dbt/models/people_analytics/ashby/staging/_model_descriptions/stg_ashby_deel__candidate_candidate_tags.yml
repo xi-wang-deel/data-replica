@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: stg_ashby_deel__candidate_candidate_tags
+    config:
+      group: people
+    description: |
+      Each row brings a combination of a candidate and a related tag
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_ashby_deel__candidate_candidate_tags__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: tag_id
+        description: |
+          {{ doc("stg_ashby_deel__candidate_candidate_tags__tag_id") }}
+      
+      - name: candidate_id
+        description: |
+          {{ doc("stg_ashby_deel__candidate_candidate_tags__candidate_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_ashby_deel__candidate_candidate_tags__organization_id") }}
+      
