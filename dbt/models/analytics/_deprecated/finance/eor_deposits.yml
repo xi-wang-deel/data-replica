@@ -11,6 +11,6 @@ models:
     columns:
       - name: contract_id
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__contractor_profile_id") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__contractor_profile_id") }}
         data_tests:
           - not_null

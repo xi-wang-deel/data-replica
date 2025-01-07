@@ -6,7 +6,7 @@ models:
       group: finance
     description: |
 
-      This model calculates the Finance/Business Control margin checks for contractors paid withdrawals. More info in ("https://www.notion.so/deel/Fintech-Margin-Finance-Analytics-3ba798bce7cb484098040ea3b6ed83b6#b3a51c9e4d7d445c923b72a070ce5678")
+      This model calculates the Finance/Business Control margin checks for contractors paid withdrawals
 
     columns:
       - name: unique_key
@@ -16,31 +16,31 @@ models:
 
       - name: contractor_profile_id
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__contractor_profile_id") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__contractor_profile_id") }}
 
       - name: withdrawal_id
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__withdrawal_id") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__withdrawal_id") }}
 
       - name: transaction_id
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__transaction_id") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__transaction_id") }}
 
       - name: tms_financial_transaction_id
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__tms_financial_transaction_id") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__tms_financial_transaction_id") }}
 
       - name: tms_financial_account_id
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__tms_financial_account_id") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__tms_financial_account_id") }}
 
       - name: withdrawal_status
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__withdrawal_status") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__withdrawal_status") }}
 
       - name: payment_method
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__payment_method") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__payment_method") }}
 
       - name: withdrawal_custom_payment_method
         description: |
@@ -48,266 +48,266 @@ models:
 
       - name: withdrawal_country
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__withdrawal_country") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__withdrawal_country") }}
 
       - name: type
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__type") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__type") }}
 
       - name: status
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__status") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__status") }}
 
       - name: tms_provider_name
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__tms_provider_name") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__tms_provider_name") }}
 
       - name: payment_provider_name
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__payment_provider_name") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__payment_provider_name") }}
 
       - name: initial_withdrawal_currency
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__initial_withdrawal_currency") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__initial_withdrawal_currency") }}
 
       - name: tms_reconciliation_type
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__tms_reconciliation_type") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__tms_reconciliation_type") }}
 
       - name: final_withdrawal_currency
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__final_withdrawal_currency") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__final_withdrawal_currency") }}
 
       - name: cashout_currency
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__cashout_currency") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__cashout_currency") }}
 
       - name: initial_withdrawal_amount
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__initial_withdrawal_amount") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__initial_withdrawal_amount") }}
 
       - name: db_initial_withdrawal_amount_usd
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__db_initial_withdrawal_amount_usd") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__db_initial_withdrawal_amount_usd") }}
 
       - name: initial_withdrawal_amount_usd
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__initial_withdrawal_amount_usd") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__initial_withdrawal_amount_usd") }}
 
       - name: fx_payout_spread_revenue
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__fx_payout_spread_revenue") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__fx_payout_spread_revenue") }}
 
       - name: fx_payout_spread_revenue_usd
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__fx_payout_spread_revenue_usd") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__fx_payout_spread_revenue_usd") }}
 
       - name: payout_exchange_fixed_revenue
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__payout_exchange_fixed_revenue") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__payout_exchange_fixed_revenue") }}
 
       - name: payout_exchange_fixed_revenue_usd
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__payout_exchange_fixed_revenue_usd") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__payout_exchange_fixed_revenue_usd") }}
 
       - name: payout_exchange_variable_revenue
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__payout_exchange_variable_revenue") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__payout_exchange_variable_revenue") }}
 
       - name: payout_exchange_variable_revenue_usd
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__payout_exchange_variable_revenue_usd") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__payout_exchange_variable_revenue_usd") }}
 
       - name: provider_fixed_revenue
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__provider_fixed_revenue") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__provider_fixed_revenue") }}
 
       - name: provider_fixed_revenue_usd
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__provider_fixed_revenue_usd") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__provider_fixed_revenue_usd") }}
 
       - name: provider_variable_revenue
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__provider_variable_revenue") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__provider_variable_revenue") }}
 
       - name: provider_variable_revenue_usd
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__provider_variable_revenue_usd") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__provider_variable_revenue_usd") }}
 
       - name: transfer_wise_fee_revenue
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__transfer_wise_fee_revenue") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__transfer_wise_fee_revenue") }}
 
       - name: transfer_wise_fee_revenue_usd
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__transfer_wise_fee_revenue_usd") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__transfer_wise_fee_revenue_usd") }}
 
       - name: provider_cross_border_revenue
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__provider_cross_border_revenue") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__provider_cross_border_revenue") }}
 
       - name: provider_cross_border_revenue_usd
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__provider_cross_border_revenue_usd") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__provider_cross_border_revenue_usd") }}
 
       - name: calculated_exchanged_variable_pct
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__calculated_exchanged_variable_pct") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__calculated_exchanged_variable_pct") }}
 
       - name: deel_cards_new_revenue_usd
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__deel_cards_new_revenue_usd") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__deel_cards_new_revenue_usd") }}
 
       - name: deel_card_delivery_revenue_usd
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__deel_card_delivery_revenue_usd") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__deel_card_delivery_revenue_usd") }}
 
       - name: fx_deel_cards_revenue_usd
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__fx_deel_cards_revenue_usd") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__fx_deel_cards_revenue_usd") }}
 
       - name: payment_platform_conversion_applied_rate
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__payment_platform_conversion_applied_rate") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__payment_platform_conversion_applied_rate") }}
 
       - name: payment_platform_conversion_live_rate
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__payment_platform_conversion_live_rate") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__payment_platform_conversion_live_rate") }}
 
       - name: calculated_deel_variable_fx_spread_pct
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__calculated_deel_variable_fx_spread_pct") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__calculated_deel_variable_fx_spread_pct") }}
 
       - name: final_withdrawal_amount
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__final_withdrawal_amount") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__final_withdrawal_amount") }}
 
       - name: final_withdrawal_amount_usd
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__final_withdrawal_amount_usd") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__final_withdrawal_amount_usd") }}
 
       - name: provider_applied_rate
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__provider_applied_rate") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__provider_applied_rate") }}
 
       - name: tms_provider_fx_rate
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__tms_provider_fx_rate") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__tms_provider_fx_rate") }}
 
       - name: total_cashout_lc
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__total_cashout_lc") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__total_cashout_lc") }}
 
       - name: total_cashout_usd
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__total_cashout_usd") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__total_cashout_usd") }}
 
       - name: tms_conversion_live_rate
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__tms_conversion_live_rate") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__tms_conversion_live_rate") }}
 
       - name: provider_live_rate
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__provider_live_rate") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__provider_live_rate") }}
 
       - name: tms_provider_fixed_fee
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__tms_provider_fixed_fee") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__tms_provider_fixed_fee") }}
 
       - name: tms_provider_fixed_fee_usd
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__tms_provider_fixed_fee_usd") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__tms_provider_fixed_fee_usd") }}
 
       - name: tms_provider_tax_fee
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__tms_provider_tax_fee") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__tms_provider_tax_fee") }}
 
       - name: tms_provider_tax_fee_usd
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__tms_provider_tax_fee_usd") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__tms_provider_tax_fee_usd") }}
 
       - name: is_provider_running_fx_conversion
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__is_provider_running_fx_conversion") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__is_provider_running_fx_conversion") }}
 
       - name: provider_fx_spread_fee
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__provider_fx_spread_fee") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__provider_fx_spread_fee") }}
 
       - name: calculated_provider_variable_fx_spread_pct
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__calculated_provider_variable_fx_spread_pct") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__calculated_provider_variable_fx_spread_pct") }}
 
       - name: provider_fx_fee_diff_live_rate
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__provider_fx_fee_diff_live_rate") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__provider_fx_fee_diff_live_rate") }}
 
       - name: impact_diff_rate_platform_vs_tms
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__impact_diff_rate_platform_vs_tms") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__impact_diff_rate_platform_vs_tms") }}
 
       - name: fintech_revenue_usd
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__fintech_revenue_usd") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__fintech_revenue_usd") }}
 
       - name: impact_revaluation_fintech_revenue_usd
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__impact_revaluation_fintech_revenue_usd") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__impact_revaluation_fintech_revenue_usd") }}
 
       - name: fintech_cost_usd
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__fintech_cost_usd") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__fintech_cost_usd") }}
 
       - name: db_fintech_revenue_reconciliation_usd
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__db_fintech_revenue_reconciliation_usd") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__db_fintech_revenue_reconciliation_usd") }}
 
       - name: fintech_margin_usd
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__fintech_margin_usd") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__fintech_margin_usd") }}
 
       - name: fintech_revenue_reconciliation_usd
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__fintech_revenue_reconciliation_usd") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__fintech_revenue_reconciliation_usd") }}
       - name: fintech_cost_reconciliation_usd
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__fintech_cost_reconciliation_usd") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__fintech_cost_reconciliation_usd") }}
 
       - name: final_cash_gap_reconciliation_usd
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__final_cash_gap_reconciliation_usd") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__final_cash_gap_reconciliation_usd") }}
 
       - name: tms_is_reconciled
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__tms_is_reconciled") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__tms_is_reconciled") }}
 
       - name: is_internal_deel_contractor
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__is_internal_deel_contractor") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__is_internal_deel_contractor") }}
 
       - name: is_deel_card
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__is_deel_card") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__is_deel_card") }}
 
       - name: payment_created_at
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__payment_created_at") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__payment_created_at") }}
 
       - name: withdrawal_created_at
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__withdrawal_created_at") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__withdrawal_created_at") }}
 
       - name: withdrawal_paid_at
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__withdrawal_paid_at") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__withdrawal_paid_at") }}
 
       - name: cards_transaction_created_at
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__cards_transaction_created_at") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__cards_transaction_created_at") }}
 
       - name: tms_transaction_date
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__tms_transaction_date") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__tms_transaction_date") }}
 
       - name: reconciled_at
         description: |
@@ -315,5 +315,5 @@ models:
 
       - name: _fivetran_synced
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin___fivetran_synced") }}          
+          {{ doc("int_contractor_withdrawals_fintech_margin___fivetran_synced") }}          
           

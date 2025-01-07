@@ -10,7 +10,51 @@
   )
 }}
 
-with contractor_profiles as (
+with int_transactions as (-- fact_transaction
+    select
+        transaction_id,
+        profile_id,
+        contract_id,
+        iff(contract_id = -218, try_cast(item_id as int), invoice_id) as invoice_id, /* for this contract, the invoice_id is null in int_transactions */
+        advance_id,
+        item_id,
+        repayment_id,
+        transaction_type,
+        currency,
+        amount,
+        amount_usd,
+        created_at,
+        _fivetran_synced
+
+    from {{ ref('int_transactions') }}
+),
+
+fact_withdrawals as (
+    select *
+    from {{ ref('fact_withdrawals') }}
+),
+
+int_fintech_child_invoices as (
+    select *
+    from {{ ref('int_fintech_child_invoices') }}
+),
+
+int_deel_advances as (
+    select *
+    from {{ ref('int_deel_advances') }}
+),
+
+int_profile as (
+    select *
+    from {{ ref('int_profile') }}
+),
+
+dim_organization as (
+    select *
+    from {{ ref('dim_organization') }} --to be referenced to transformation
+),
+
+contractor_profiles as (
     select
         contracts.worker_profile_id as contractor_profile_id,
         max(contractors_client.client_profile_id) is not null as is_contractor_client
@@ -32,9 +76,8 @@ active_contracts as (
         listagg(distinct contract_oid, ', ') within group (order by contract_oid) as currently_active_contract_oids
     from {{ ref('int_contracts') }}
     where
-        true
-        and is_active_now
-    group by 1
+        is_active_now
+    group by all
 ),
 
 contractor_withdrawals_fintech_margin as ( -- fintech withdrawal data.
@@ -45,28 +88,67 @@ contractor_withdrawals_fintech_margin as ( -- fintech withdrawal data.
         provider_cross_border_revenue,
         provider_cross_border_revenue_usd,
         withdrawal_paid_at
-    from {{ ref('contractor_withdrawals_fintech_margin') }}
+    from {{ ref('int_contractor_withdrawals_fintech_margin') }}
     -- qualify to remove duplicates. duplicates are due to issues in operations (e.g. 1 withdrawals reconciled with 2 financial transactions
     qualify row_number() over (partition by transaction_id order by withdrawal_created_at asc) = 1
 ),
 
-int_transactions as (-- fact_transaction
+treasury_reconciliations_agg as ( -- reconciled treasury financial transactions
     select
-        transaction_id,
-        profile_id,
-        contract_id,
-        invoice_id,
-        advance_id,
-        item_id,
-        repayment_id,
-        transaction_type,
-        currency,
-        amount,
-        amount_usd,
-        created_at,
-        _fivetran_synced
+        r.deel_platform_id,
+        r.deel_platform_type,
+        sum(iff(t.direction = 'INCOMING', t.usd_amount, t.usd_amount * -1)) as usd_amount,
+        sum(iff(t.direction = 'INCOMING', t.fee * t.usd_amount / t.amount, t.fee * t.usd_amount / t.amount * -1)) as usd_fee,
+        sum(iff(t.direction = 'INCOMING', t.amount, t.amount * -1)) as amount,
+        sum(iff(t.direction = 'INCOMING', t.fee, t.fee * -1)) as fee
+    from {{ ref('int_treasury_transactions') }} as t
+        left join {{ ref('int_treasury_reconciliations') }} as r
+            on t.reconciliation_id = r.reconciliation_id
+    where
+        r.is_reconciled = true
+    group by all
+),
 
-    from {{ ref('int_transactions') }}
+base_revenue as ( -- transaction early payout revenue
+    select
+        revenue_in_local_currency as revenue_local_currency,
+        revenue_in_usd as revenue_usd,
+        currency,
+        transaction_id,
+        revenue_date,
+        profile_id
+    from {{ ref('fact_revenues_base') }}
+    where
+        revenue_stream_id = 8 --earlyPayout
+),
+
+repayment_rates as (
+    select
+        ft.repayment_id,
+        ft.currency as transaction_currency,
+        ft.transaction_type,
+        pr.currency_rates
+    from int_transactions as ft
+        inner join {{ ref('stg_deel_public__repayments') }} as pr
+            on ft.repayment_id = pr.repayment_id
+    where
+        -- repayment rates are only applicable for the contract -206, that has the FX transactions
+        ft.contract_id = -206
+        and ft.transaction_type = 'pay_out'
+),
+
+base_refunds as (
+    select
+        fi.amount,
+        fi.amount_usd,
+        fi.payment_amount,
+        fi.payment_amount_usd,
+        ft.transaction_id
+    from {{ ref('fintech_margin_refund_payin') }} as rp
+        left join {{ ref('int_credit_notes') }} as fi
+            on rp.invoice_id = fi.parent_invoice_id
+        left join int_transactions as ft
+            on fi.invoice_id = ft.invoice_id
 ),
 
 transaction_history as ( --base fact_transaction table excluding amount = 0 and negative profiles
@@ -92,11 +174,10 @@ transaction_history as ( --base fact_transaction table excluding amount = 0 and 
     from int_transactions as t
         left join contractor_withdrawals_fintech_margin as c
             on t.transaction_id = c.transaction_id
-        left join {{ ref('withdrawals') }} as w
+        left join fact_withdrawals as w
             on t.transaction_id = w.transaction_id
     where
-        true
-        and t.profile_id > 0
+        t.profile_id > 0
         and abs(t.amount) != 0
         and (not (t.contract_id = -201 and w.status in ('cancelled')) or w.status is null) --excluding cancelled transactions for contract_id -201
 ),
@@ -259,22 +340,6 @@ contractor_balances_with_consecutive_negative_balance_counter as (
     from contractor_balances_with_grouped_transactions
 ),
 
-treasury_reconciliations_agg as ( -- reconciled treasury financial transactions
-    select
-        r.deel_platform_id,
-        r.deel_platform_type,
-        sum(iff(t.direction = 'INCOMING', t.usd_amount, t.usd_amount * -1)) as usd_amount,
-        sum(iff(t.direction = 'INCOMING', t.fee * t.usd_amount / t.amount, t.fee * t.usd_amount / t.amount * -1)) as usd_fee,
-        sum(iff(t.direction = 'INCOMING', t.amount, t.amount * -1)) as amount,
-        sum(iff(t.direction = 'INCOMING', t.fee, t.fee * -1)) as fee
-    from {{ ref('int_treasury_transactions') }} as t
-        left join {{ ref('int_treasury_reconciliations') }} as r
-            on t.reconciliation_id = r.reconciliation_id
-    where
-        r.is_reconciled = true
-    group by all
-),
-
 treasury_reconciliations as (-- fix deel_platform_id in TMS to join with transaction_id
     /*
     the deel_platform_id in TMS sometimes is not using the right transaction_id, instead it's joining a pay-in with a pay-out with a similar amount
@@ -315,34 +380,6 @@ treasury_reconciliations as (-- fix deel_platform_id in TMS to join with transac
         rn = 1
 ),
 
-base_revenue as ( -- transaction early payout revenue
-    select
-        revenue_local_currency,
-        revenue_usd,
-        currency,
-        transaction_id,
-        revenue_date,
-        profile_id
-    from {{ ref('transactional_revenue') }}
-    where
-        revenue_stream_id = 8 --earlyPayout
-),
-
-repayment_rates as (
-    select
-        ft.repayment_id,
-        ft.currency as transaction_currency,
-        ft.transaction_type,
-        pr.currency_rates
-    from int_transactions as ft
-        inner join {{ ref('stg_deel_public__repayments') }} as pr
-            on ft.repayment_id = pr.repayment_id
-    where
-        -- repayment rates are only applicable for the contract -206, that has the FX transactions
-        ft.contract_id = -206
-        and ft.transaction_type = 'pay_out'
-),
-
 base_repayment_rates as (
     select
         r.repayment_id,
@@ -367,20 +404,6 @@ coalesce_repayments as (
     qualify
     /* only 1 case where a repayment_id has 2 advance_id, this needs to be fixed */
         count(*) over (partition by repayment_id) = 1
-),
-
-base_refunds as (
-    select
-        fi.amount,
-        fi.amount_usd,
-        fi.payment_amount,
-        fi.payment_amount_usd,
-        ft.transaction_id
-    from {{ ref('fintech_margin_refund_payin') }} as rp
-        left join {{ ref('int_child_invoices') }} as fi
-            on rp.invoice_id = fi.parent_invoice_id
-        left join int_transactions as ft
-            on fi.invoice_id = ft.invoice_id
 ),
 
 base_contractors_balance as (
@@ -445,9 +468,9 @@ base_contractors_balance as (
     from contractor_balances_with_consecutive_negative_balance_counter as cb
         inner join contractor_profiles as cpl
             on cb.profile_id = cpl.contractor_profile_id
-        left join {{ ref('int_profile') }} as dp
+        left join int_profile as dp
             on cb.profile_id = dp.profile_id
-        left join {{ ref('dim_organization') }} as do --to be referenced to transformation
+        left join dim_organization as do
             on dp.last_organization_id = do.organization_id
         left join active_contracts as ac
             on cb.profile_id = ac.contractor_profile_id
@@ -455,11 +478,11 @@ base_contractors_balance as (
             on cb.transaction_id = ft.transaction_id
         left join coalesce_repayments as cr
             on ft.repayment_id = cr.repayment_id
-        left join {{ ref('int_fintech_child_invoices') }} as fi
+        left join int_fintech_child_invoices as fi
             on
                 cb.transaction_id = fi.contractor_tx_id
                 and cb.transaction_type = 'pay_in'
-        left join {{ ref('withdrawals') }} as w
+        left join fact_withdrawals as w
             on cb.transaction_id = w.transaction_id
 ),
 
@@ -505,7 +528,7 @@ base_deel_advance as (
         abs(advance_amount_diff) < 1 as is_amount_consistent
 
     from base_contractors_balance as cb
-        left join {{ ref('int_deel_advances') }} as da
+        left join int_deel_advances as da
             on cb.advance_id = da.advance_id
         left join int_transactions as ft --only used to join repayment rates
             on cb.transaction_id = ft.transaction_id

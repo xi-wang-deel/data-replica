@@ -54,7 +54,7 @@ models:
 
       - name: payment_exchange_fixed_revenue_usd
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__payment_exchange_fixed_revenue_usd") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__payment_exchange_fixed_revenue_usd") }}
 
       - name: count_transactions
         description: |

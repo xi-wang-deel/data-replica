@@ -34,7 +34,7 @@ models:
 
       - name: financial_account_id
         description: |
-          {{ doc("contractor_withdrawals_fintech_margin__tms_financial_account_id") }}
+          {{ doc("int_contractor_withdrawals_fintech_margin__tms_financial_account_id") }}
 
       - name: financial_transaction_id
         description: |
