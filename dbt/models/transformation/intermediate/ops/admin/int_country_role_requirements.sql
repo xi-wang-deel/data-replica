@@ -41,7 +41,11 @@ country_requirements as (
                 then true -- available for all countries
             else array_contains(c.employment_country::variant, a.non_mandatory_countries) -- if only available in some countries then check which
         end as is_available_in_country,
-        coalesce(array_contains(c.employment_country::variant, a.mandatory_countries), true) as is_required_in_country,
+        case
+            when array_size(a.mandatory_countries) = 0
+                then true
+            else array_contains(c.employment_country::variant, a.mandatory_countries)
+        end as is_required_in_country,
         (
             a.is_required_for_country_assignments and is_required_in_country
         ) as is_required, -- checks whether the role is required for countries AND if its only required for specific countries. For specific countries, only return relevant countries, else return all.
