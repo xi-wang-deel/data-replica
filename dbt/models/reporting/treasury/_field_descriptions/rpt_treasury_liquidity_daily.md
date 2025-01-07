@@ -156,3 +156,7 @@ Difference between balance and transaction from fact_treasury_account_balance_di
 {% docs rpt_treasury_liquidity_daily__bal_diff_local_bank_accounts %}
 Difference between balance and transaction from fact_treasury_account_balance_diffs. Similar accounts as local_bank_accounts.
 {% enddocs %}
+
+{% docs rpt_treasury_liquidity_daily__manual_adjustment_amount_usd %}
+Amount of the manual adjustment coming from spreadsheet.
+{% enddocs %}

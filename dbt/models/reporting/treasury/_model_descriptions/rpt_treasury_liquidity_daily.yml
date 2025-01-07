@@ -156,3 +156,7 @@ models:
       - name: bal_diff_local_bank_accounts
         description: |
           {{ doc("rpt_treasury_liquidity_daily__bal_diff_local_bank_accounts") }}
+
+      - name: manual_adjustment_amount_usd
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily__manual_adjustment_amount_usd") }}

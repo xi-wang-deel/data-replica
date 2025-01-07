@@ -45,7 +45,8 @@ with treasury_liquidity as (
         deposit_in,
         deposit_out,
         deposit_usd_running_bal,
-        ic_balance_usd::float as ic_balance_usd
+        ic_balance_usd::float as ic_balance_usd,
+        manual_adjustment_amount_usd::float as manual_adjustment_amount_usd
 
     from {{ ref('rpt_treasury_liquidity_daily') }}
 ),
@@ -57,7 +58,7 @@ treasury_liquidity_unpivot as (
         entity_name,
         amount_usd,
         case
-            when entity_name like 'BAL_DIFF%' then amount_usd
+            when (entity_name like 'BAL_DIFF%' or entity_name = 'MANUAL_ADJUSTMENT_AMOUNT_USD') then amount_usd
             when
                 entity_name in (
                     'NOTIONAL_POOL_ACCOUNTS',
@@ -124,7 +125,8 @@ treasury_liquidity_unpivot as (
             deposit_in,
             deposit_out,
             deposit_usd_running_bal,
-            ic_balance_usd
+            ic_balance_usd,
+            manual_adjustment_amount_usd
         ))
 ),
 

@@ -234,6 +234,16 @@ pending_payments as (
     group by all
 ),
 
+manual_adjustments as (
+    select
+        adjustment_date as date,
+        sum(amount_usd) as manual_adjustment_amount_usd
+
+    from {{ ref('liquidity_manual_adjustments') }}
+    where is_entry_valid = true
+    group by all
+),
+
 final as (
     select
         -- date
@@ -291,8 +301,10 @@ final as (
 
         -- ic payouts
         b.contractor_usd_amount_out,
-        ic.ic_balance_usd
+        ic.ic_balance_usd,
 
+        -- manual adjustments
+        ma.manual_adjustment_amount_usd
 
     from load_dim_date as ldd
         left join cash_base as cb
@@ -317,6 +329,8 @@ final as (
             on ldd.month = gpm.month
         left join pending_payments as pp
             on ldd.date = pp.date
+        left join manual_adjustments as ma
+            on b.date = ma.date
 )
 
 select * from final
