@@ -129,6 +129,12 @@ view: auto_billing_configurations {
     description: "Custom recipient legal entity, filled only if include_legal_entities field has one value"
   }
 
+  dimension: is_paygroup {
+    type: yesno
+    sql: ${TABLE}."IS_PAY_GROUP" ;;
+    description: "True if entity is Paygroup entity"
+  }
+
   dimension_group: updated {
     type: time
     timeframes: [raw, time, date, week, month, quarter, year]

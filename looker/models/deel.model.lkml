@@ -33,6 +33,7 @@ include: "../views/dbt_contracts/fact_ba_change_report.view.lkml"
 include: "../views/dbt_contracts/deel_service_reports.view.lkml"
 include: "../views/dbt_contracts/base/ic_contract_terminations.view.lkml"
 
+include: "../views/dbt_core/base/dim_invoice_child_invoices.view.lkml"
 
 include: "../views/dbt_deel_extra/*/*provided_equipments.view.lkml"
 include: "../views/dbt_deel_extra/base/dim_equities.view.lkml"
@@ -2144,12 +2145,19 @@ explore: auto_billing_configurations {
     relationship: many_to_one
     sql_on: ${auto_billing_configurations.recipient_legal_entity_id} = ${recipient_legal_entity.legal_entity_id} ;;
   }
+  join: dim_invoice_child_invoices {
+    view_label: "Paygroup Child Invoices"
+    from: dim_invoice_child_invoices
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${auto_billing_configurations.recipient_legal_entity_id} = ${dim_invoice_child_invoices.recipient_legal_entity_id} and  ${dim_invoice_child_invoices.type} = 'PAYGROUP' ;;
+  }
   join: sender_legal_entity {
     view_label: "Sender Legal Entity"
     from: dim_legal_entity
     type: left_outer
     relationship: many_to_one
-    sql_on: ${auto_billing_configurations.sender_legal_entity_id} = ${sender_legal_entity.legal_entity_id} ;;
+    sql_on: ${dim_invoice_child_invoices.sender_legal_entity_id} = ${sender_legal_entity.legal_entity_id} ;;
   }
 }
 
