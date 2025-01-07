@@ -29,6 +29,9 @@ users_groups_unique_events as (
         --Strings
         event_title,
         event_description,
+        event_slug,
+        event_url,
+        event_owner,
 
         --Integers
         event_length_minutes,
@@ -54,6 +57,9 @@ user_group_event_bookings as (
         -- Strings
         uge.event_title,
         uge.event_description,
+        uge.event_slug,
+        uge.event_url,
+        uge.event_owner,
 
         --Integers
         uge.event_length_minutes,
@@ -91,6 +97,9 @@ booking_user_slot_events as (
         -- Strings
         coalesce(ugeb.event_title, ues.event_title) as event_title,
         coalesce(ugeb.event_description, ues.event_description) as event_description,
+        coalesce(ugeb.event_slug, ues.event_slug) as event_slug,
+        coalesce(ugeb.event_url, ues.event_url) as event_url,
+        coalesce(ugeb.event_owner, ues.event_owner) as event_owner,
 
         --Integers
         coalesce(ugeb.event_length_minutes, ues.event_length_minutes) as event_length_minutes,
@@ -125,6 +134,9 @@ calculations as (
         -- Strings
         event_title,
         event_description,
+        event_slug,
+        event_url,
+        event_owner,
 
         -- Integers
         event_length_minutes,
@@ -188,6 +200,9 @@ final as (
         -- Strings
         event_title,
         event_description,
+        event_slug,
+        event_url,
+        event_owner,
 
         -- Integers
         event_length_minutes,

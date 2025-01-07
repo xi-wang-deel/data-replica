@@ -38,6 +38,8 @@ group_events_users as (
         ge.event_title,
         ge.event_description,
         ge.event_slug,
+        'https://deel.cal.com/' || trim(ge.profile['slug'], '"') || '/' || ge.event_slug as event_url,
+        trim(ge.profile['name'], '"') as event_owner,
 
         -- Integers
         et_json.value['length']::int as event_length_minutes,
@@ -68,6 +70,9 @@ slots_group_user_events as (
         -- Strings
         ue.event_title,
         ue.event_description,
+        ue.event_slug,
+        'https://deel.cal.com/' || split_part(u.email, '@', 1) || '/' || ue.event_slug as event_url,
+        u.full_name as event_owner,
 
         --Integers
         ue.event_length_minutes,
@@ -86,6 +91,8 @@ slots_group_user_events as (
     from slots as s
         inner join user_events as ue
             on s.event_id = ue.event_id
+        left join {{ ref('stg_api_calcom_deel__users') }} as u
+            on ue.calcom_user_id = u.calcom_user_id
 
     union all
 
@@ -99,6 +106,9 @@ slots_group_user_events as (
         -- Strings
         geu.event_title,
         geu.event_description,
+        geu.event_slug,
+        geu.event_url,
+        geu.event_owner,
 
         --Integers
         geu.event_length_minutes,
@@ -133,6 +143,9 @@ final as (
         -- Strings
         event_title,
         event_description,
+        event_slug,
+        event_url,
+        event_owner,
 
         --Integers
         event_length_minutes,

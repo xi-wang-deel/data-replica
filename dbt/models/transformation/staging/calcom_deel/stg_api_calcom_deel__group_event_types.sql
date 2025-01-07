@@ -38,6 +38,7 @@ with final as (
 
         -- semi-structured data
         parse_json(replace(event_types, 'None', 'null')) as event_types,
+        parse_json(replace(profile, 'None', 'null')) as profile,
         metadata as event_metadata
 
     from {{ source('api', 'cal_group_event_types') }}
