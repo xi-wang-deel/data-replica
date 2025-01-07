@@ -238,13 +238,24 @@ class ContractorsForecastModel(ConfigConstruct):
         # If the requested forecast is later than today, we are taking data from the previous current month.
         if date_forecast_upper_bound >= today_date.strftime('%Y-%m-%d'):
             month_lower_bound = today_date.month - (nb_months)
-            filter_lower_bound = today_date.replace(day=1, month=month_lower_bound)
+            year_lower_bound = today_date.year
+            if month_lower_bound < 1:
+                month_lower_bound = month_lower_bound + 12
+                year_lower_bound = year_lower_bound - 1
+            self.logger.info(f"{month_lower_bound} {year_lower_bound}")
+            filter_lower_bound = today_date.replace(day=1, month=month_lower_bound, year=year_lower_bound)
             filter_upper_bound = (today_date.replace(day=1))
             self.logger.info("Upper bound later than today's date.")
         else:
             month_lower_bound = datetime.strptime(date_forecast_lower_bound, '%Y-%m-%d').month - nb_months
+            year_lower_bound = datetime.strptime(date_forecast_lower_bound, '%Y-%m-%d').year
+            if month_lower_bound < 1:
+                month_lower_bound = month_lower_bound + 12
+                year_lower_bound = year_lower_bound - 1
+            self.logger.info(f"{month_lower_bound} {year_lower_bound}")
             filter_lower_bound = (
-                datetime.strptime(date_forecast_lower_bound, '%Y-%m-%d').replace(day=1, month=month_lower_bound)
+                datetime.strptime(date_forecast_lower_bound, '%Y-%m-%d').replace(day=1, month=month_lower_bound,
+                                                                                 year=year_lower_bound)
             )
             filter_upper_bound = date_forecast_lower_bound
             self.logger.info("Upper bound not later than today's date.")
