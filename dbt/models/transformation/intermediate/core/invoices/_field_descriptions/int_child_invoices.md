@@ -386,3 +386,8 @@ Whether or not the record is deleted via Fivetran
 {% docs int_child_invoices___fivetran_synced %}
 Timestamp of when the record was synced via Fivetran
 {% enddocs %}
+
+{% docs int_child_invoices__is_overdue %}
+Boolean for child invoices being overdue. This logic comes from credit control engineers and can be found here:
+https://wiki.deel.network/i/18900#inner-dashboard-query-for-overdue-invoices
+{% enddocs %}

@@ -87,6 +87,7 @@ final as (
         invoice_fx_risk,
         -- Booleans
         is_parent_invoice,
+        is_overdue,
         preserve,
         is_auto,
         skip_releasing_balance,

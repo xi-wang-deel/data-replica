@@ -48,6 +48,24 @@ base_team as (
     where team_id is not null
 ),
 
+overdue_invoices_history as (
+    select
+        invoice_id,
+        created_at
+    from {{ ref('stg_deel_credit_control__cached_overdue_invoices') }}
+    -- Qualify is required to select the last record for the date because in source table we have snapshot for each 10 minutes
+    qualify row_number() over (partition by invoice_id order by created_at desc) = 1
+),
+
+overdue_invoices as (
+    select distinct
+        overdue.invoice_id,
+        iff(overdue.created_at::date = current_date and child_invoices.status != 'paid', true, false) as is_overdue
+    from overdue_invoices_history as overdue
+        inner join child_invoices
+            on overdue.invoice_id = child_invoices.invoice_id
+),
+
 final as (
     select
         -- IDs
@@ -124,6 +142,7 @@ final as (
         i.invoice_fx_risk,
         -- Booleans
         i.is_parent_invoice,
+        coalesce(od.is_overdue, false) as is_overdue,
         i.preserve,
         i.is_auto,
         i.skip_releasing_balance,
@@ -180,6 +199,8 @@ final as (
                 parent_invoice_id = ps.invoice_id
         left join base_team as t1
             on i.team_id = t1.team_id
+        left join overdue_invoices as od
+            on i.invoice_id = od.invoice_id
 )
 
 select *

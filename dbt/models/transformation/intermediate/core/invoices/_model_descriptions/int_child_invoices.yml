@@ -435,3 +435,7 @@ models:
       - name: invoice_fx_risk
         description: |
           {{ doc("stg_deel_public__invoice__invoice_fx_risk") }}
+
+      - name: is_overdue
+        description: |
+          {{ doc("int_child_invoices__is_overdue") }}
