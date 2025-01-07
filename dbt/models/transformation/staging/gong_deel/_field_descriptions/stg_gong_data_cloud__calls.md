@@ -23,3 +23,15 @@ The start date of the call as provided by Gong
 {% docs stg_gong_data_cloud__calls__updated_at %}
 Renamed from etl_modified_datetime as provided by Gong
 {% enddocs %}
+
+{% docs stg_gong_data_cloud__calls__call_spotlight_brief %}
+Summary of the call created by the Gong AI
+{% enddocs %}
+
+{% docs stg_gong_data_cloud__calls__call_spotlight_key_points %}
+Key points from the call created by Gong AI
+{% enddocs %}
+
+{% docs stg_gong_data_cloud__calls__call_spotlight_next_steps %}
+Next Steps from the call created by Gong AI
+{% enddocs %}

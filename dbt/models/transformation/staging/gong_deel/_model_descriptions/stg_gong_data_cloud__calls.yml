@@ -35,3 +35,12 @@ models:
       - name: updated_at
         description: |
           {{ doc("stg_gong_data_cloud__calls__updated_at") }}
+      - name: call_spotlight_brief
+        description: |
+          {{ doc("stg_gong_data_cloud__calls__call_spotlight_brief") }}
+      - name: call_spotlight_key_points
+        description: |
+          {{ doc("stg_gong_data_cloud__calls__call_spotlight_key_points") }}
+      - name: call_spotlight_next_steps
+        description: |
+          {{ doc("stg_gong_data_cloud__calls__call_spotlight_next_steps") }}

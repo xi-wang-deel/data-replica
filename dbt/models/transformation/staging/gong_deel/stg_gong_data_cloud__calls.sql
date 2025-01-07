@@ -17,6 +17,11 @@ with final as (
         -- String
         status,
 
+        --Call Summary
+        call_spotlight_brief,
+        call_spotlight_key_points,
+        call_spotlight_next_steps,
+
         -- Dates
         effective_start_datetime::date as call_start_date,
 
