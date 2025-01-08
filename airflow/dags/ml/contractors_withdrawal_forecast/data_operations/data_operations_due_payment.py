@@ -53,5 +53,5 @@ class DataOperationsDuePayment(ConfigConstruct):
         return df_due_payment[
             (df_due_payment['payment_cycle_scale'] == payment_cycle_scale)
             & (df_due_payment['contract_type_group'] == contract_type)
-            & (df_due_payment[self.agg_column] == agg_iter)
+            & (df_due_payment[self.agg_column] == str(agg_iter))
         ]

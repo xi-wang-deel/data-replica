@@ -11,25 +11,25 @@ IS_SAVE_TO_SNOWFLAKE = True
 LIST_EXEC_PARAMS = [
     {
         'required_agg': 'payment_method_and_currency',
-        'agg_column': 'previous_payout_custom_payment_method_and_currency',
+        'agg_column': 'agg_column',
         'agg_column_force_run': [],
         'n_top_records': 25,
     },
     {
         'required_agg': 'financial_account',
-        'agg_column': 'previous_payout_financial_account_id',
+        'agg_column': 'agg_column',
         'agg_column_force_run': [],
         'n_top_records': 25,
     },
     {
         'required_agg': 'payin_currency',
-        'agg_column': 'payin_currency',
+        'agg_column': 'agg_column',
         'agg_column_force_run': [],
         'n_top_records': 25,
     },
     {
         'required_agg': 'payout_currency',
-        'agg_column': 'previous_payout_currency',
+        'agg_column': 'agg_column',
         'agg_column_force_run': [],
         'n_top_records': 25,
     }

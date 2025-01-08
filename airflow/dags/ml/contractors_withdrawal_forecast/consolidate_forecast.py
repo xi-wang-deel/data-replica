@@ -189,6 +189,8 @@ class ConsolidateForecast(ConfigConstruct):
             consolidated_path = self.consolidated_path_with_actuals
         df_valley = self.__read_all_files_from_directory_to_df(path_valley)
         df_peak = self.__read_all_files_from_directory_to_df(path_peak)
+        df_peak[self.agg_column] = df_peak[self.agg_column].astype(str)
+        df_valley[self.agg_column] = df_valley[self.agg_column].astype(str)
         df = pd.concat([df_valley, df_peak])
 
         self.__prepare_and_save_daily_payin(df, consolidated_path)
