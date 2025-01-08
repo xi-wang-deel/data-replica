@@ -84,6 +84,7 @@ view: attribution {
               when ${utm_medium} in ('organic','pdf') then 'organic'
               when ${utm_medium} is null and ${utm_source} in ('webinar') then 'organic'
               --mktg
+              --mktg
               when ${utm_medium} in ('webinar','Webinar') and ${utm_source} in ('partnership','pave','Partner') then 'mktg'
               when ${utm_medium} in ('organic-community','direct-referral','email','in-app','referral','self-signup','intercom','global-hiring-toolkit','lead-buy','banner') then 'mktg'
               when ${utm_medium} is null and ${utm_source} in ('direct','global-hiring-toolkit','intercom') then 'mktg'
@@ -169,7 +170,7 @@ view: attribution {
         when ${dim_country.region_tier} in ('EMEA-T1','EMEA-T1A','EMEA-T1B') then 'EMEA-T1'
         when ${dim_country.region_tier} = 'EMEA-T2' then 'EMEA-T2'
         when ${dim_country.region_tier} = 'EMEA-T3' then 'EMEA-T3'
-        when ${dim_country.region_tier} in ('EMEA-T4','Africa') OR ${dim_country.region_tier} like '%AFRICA%' then 'EMEA-T4'
+        when ${dim_country.region_tier} in ('EMEA-T4','Africa','AFRICA') OR ${dim_country.region_tier} like '%AFRICA%' then 'EMEA-T4'
         when ${dim_country.region_tier} = 'EMEA-T5' then 'EMEA-T5'
         when ${dim_country.region_tier} = 'WW' then 'WW'
         else 'other' end;;

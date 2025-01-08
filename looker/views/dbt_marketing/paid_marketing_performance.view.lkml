@@ -203,8 +203,7 @@ view: paid_marketing_performance {
           when ${marketing_campaigns.campaign_region} = 'ww' then upper(${marketing_campaigns.campaign_region})
           when ${marketing_campaigns.campaign_region} = 'nam' and ${marketing_campaigns.campaign_tier} = 't1' then 'AMS-T1'
           when ${marketing_campaigns.campaign_region} = 'nam' and ${marketing_campaigns.campaign_tier} = 't2' then 'AMS-T3'
-          when ${marketing_campaigns.campaign_region} = 'emea' and ${marketing_campaigns.campaign_tier} = 't1a' then 'EMEA-T1'
-          when ${marketing_campaigns.campaign_region} = 'emea' and ${marketing_campaigns.campaign_tier} = 't1b' then 'EMEA-T1'
+          when ${marketing_campaigns.campaign_region} = 'emea' and ${marketing_campaigns.campaign_tier} in ('t1a','t1b') then 'EMEA-T1'
           when ${marketing_campaigns.campaign_region} = 'latam' and ${marketing_campaigns.campaign_tier} = 't1' then 'BRAZIL-T1'
           when ${marketing_campaigns.campaign_region} = 'latam' and ${marketing_campaigns.campaign_tier} = 't2' then 'AMS-T2'
           else upper(concat(${marketing_campaigns.campaign_region}, '-', ${marketing_campaigns.campaign_tier}))
@@ -218,8 +217,7 @@ view: paid_marketing_performance {
           when ${marketing_campaigns.campaign_region} = 'ww' then upper(${marketing_campaigns.campaign_region})
           when ${marketing_campaigns.campaign_region} = 'nam' and ${marketing_campaigns.campaign_tier} = 't1' then 'AMS-T1'
           when ${marketing_campaigns.campaign_region} = 'nam' and ${marketing_campaigns.campaign_tier} = 't2' then 'AMS-T3'
-          when ${marketing_campaigns.campaign_region} = 'emea' and ${marketing_campaigns.campaign_tier} = 't1a' then 'EMEA-T1'
-          when ${marketing_campaigns.campaign_region} = 'emea' and ${marketing_campaigns.campaign_tier} = 't1b' then 'EMEA-T1'
+          when ${marketing_campaigns.campaign_region} = 'emea' and ${marketing_campaigns.campaign_tier} in ('t1a','t1b') then 'EMEA-T1'
           when ${marketing_campaigns.campaign_region} = 'latam' and ${marketing_campaigns.campaign_tier} = 't1' then 'BRAZIL-T1'
           when ${marketing_campaigns.campaign_region} = 'latam' and ${marketing_campaigns.campaign_tier} = 't2' then 'AMS-T2'
           else upper(concat(${marketing_campaigns.campaign_region}, '-', ${marketing_campaigns.campaign_tier}))
@@ -295,7 +293,7 @@ view: paid_marketing_performance {
         when ${paid_marketing_performance.combo_region_tier} in ('EMEA-T1','EMEA-T1A','EMEA-T1B') then 'EMEA-T1'
         when ${paid_marketing_performance.combo_region_tier} = 'EMEA-T2' then 'EMEA-T2'
         when ${paid_marketing_performance.combo_region_tier} = 'EMEA-T3' then 'EMEA-T3'
-        when ${paid_marketing_performance.combo_region_tier} in ('EMEA-T4','Africa') OR ${paid_marketing_performance.combo_region_tier} like '%AFRICA%' then 'EMEA-T4'
+        when ${paid_marketing_performance.combo_region_tier} in ('EMEA-T4','Africa','AFRICA') OR ${paid_marketing_performance.combo_region_tier} like '%AFRICA%' then 'EMEA-T4'
         when ${paid_marketing_performance.combo_region_tier} = 'EMEA-T5' then 'EMEA-T5'
         when ${paid_marketing_performance.combo_region_tier} = 'WW' then 'WW'
         else 'other' end;;
@@ -322,7 +320,7 @@ view: paid_marketing_performance {
       when ${region_tier_campaign} in ('EMEA-T1','EMEA-T1A','EMEA-T1B') then 'EMEA-T1'
       when ${region_tier_campaign} = 'EMEA-T2' then 'EMEA-T2'
       when ${region_tier_campaign} = 'EMEA-T3' then 'EMEA-T3'
-      when ${region_tier_campaign} in ('EMEA-T4','Africa') OR ${region_tier_campaign} like '%AFRICA%' then 'EMEA-T4'
+      when ${region_tier_campaign} in ('EMEA-T4','Africa','AFRICA') OR ${region_tier_campaign} like '%AFRICA%' then 'EMEA-T4'
       when ${region_tier_campaign} = 'EMEA-T5' then 'EMEA-T5'
       when ${region_tier_campaign} = 'WW' then 'WW'
       else 'other' end;;

@@ -82,16 +82,17 @@ view: dim_country {
     sql: ${TABLE}."WEBFLOW_NAME" ;;
   }
 
-  dimension: tier {
-    description: "Tier grouping of countries by Paid Marketing team"
-    type: string
-    sql: ${TABLE}."REGION_TIER" ;;
-  }
+  #dimension: tier {
+  #  description: "Tier grouping of countries by Paid Marketing team"
+  #  type: string
+  #  sql: ${TABLE}."REGION_TIER" ;;
+  #}
 
   dimension: region_tier {
     description: "Region and Tier grouping of countries by Paid Marketing team"
     type: string
-    sql: ${deel_region} || '-' || ${tier} ;;
+    sql: ${TABLE}."REGION_TIER" ;;
+    #sql: ${deel_region} || '-' || ${tier} ;;
   }
 
   dimension: zendesk_employee_country {
