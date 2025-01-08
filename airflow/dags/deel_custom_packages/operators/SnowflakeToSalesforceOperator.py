@@ -62,10 +62,11 @@ with cte_latest_run_id as (
     where run_timestamp = (select max(run_timestamp) from
     {RAW_DB}.api.salesforce_failures where SF__OBJECT = '{sf_object}')
 )
-select data
+select distinct data
 from {RAW_DB}.api.salesforce_failures
 where run_id = (select max(run_id) from cte_latest_run_id)
 and SF__OBJECT = '{sf_object}'
+and SF__ERROR not in ('ENTITY_IS_DELETED:entity is deleted:--')
 """
 
 
