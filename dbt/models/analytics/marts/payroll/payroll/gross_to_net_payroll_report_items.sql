@@ -62,6 +62,12 @@ with final as (
         allianz_life_ins,
         allowance_txb,
         er_rrsp,
+        car_allowances,
+        fixed_allowance,
+        childcare_allowance,
+        meal_allowances,
+        bik_deduction,
+        worker_and_contribution,
 
         -- Booleans
         -- Dates

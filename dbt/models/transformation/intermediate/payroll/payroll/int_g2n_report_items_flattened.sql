@@ -31,7 +31,7 @@
         'Total Severance Pay', 'EOR-Ops Current Pay Cycle Base Salary',
         'EOR-Ops Severance Payout', 'EOR-Ops Net Salary',
         'EOR-Ops Vacation Accrual Payout', 'EOR-Ops Employer Contributions',
-        'EE - Income Tax', 'Total Taxes', 'Total Wage Additions',
+        'Total Taxes', 'Total Wage Additions',
         'Net Addition','Remote Working Expenses', 'Bonus - country specific',
         'Expense Reimbursement (not taxable)', 'Wage additions - country specific',
         'Private Medical Insurance', 'Health and Safety Training', '13th/14th Month',
@@ -40,7 +40,13 @@
         'Health & Wellness Allowance', 'Remote Work Allowance', 'Life insurance benefit',
         'Expenses', 'Healthcare Benefit in Kind', 'Life Insurance', 'Other Allowances',
         'Expenses (Net)', 'Notice Pay', 'Sales Commission/Transaction Bonus',
-        'Allianz Health Ins', 'Allianz Life Ins', 'ALLOWANCE_TXB', 'ER_RRSP'
+        'Allianz Health Ins', 'Allianz Life Ins', 'ALLOWANCE_TXB', 'ER_RRSP',
+        'Car Allowances', 'Fixed Allowance', 'Childcare allowance',
+        'Meal Allowances', 'BIK Deduction (Only for BIKs included in Gross Pay)',
+        'EE - Income Tax', 'EE - Pension/Retirement', 'EE - Cash Advance',
+        'EE - Private Health Insurance', 'EE - Garnishment', 'EE - Taxes other',
+        'EE - Social Security', 'EE - Dental Insurance', 'EE - State/Province/Region Tax',
+        'EE - Supplemental Health Insurance'
     ]
 -%}
 
@@ -241,8 +247,31 @@ coalescing_transformed_fields as (
         allianz_health_ins,
         allianz_life_ins,
         allowance_txb,
-        er_rrsp
+        er_rrsp,
+        car_allowances,
+        fixed_allowance,
+        childcare_allowance,
+        meal_allowances,
+        bik_deduction_only_for_biks_included_in_gross_pay as bik_deduction
 
+    from all_transformed_fields
+),
+
+worker_and_contributions as (
+    select
+        g2n_report_item_id,
+        -- worker and contribution field
+        coalesce(ee___income_tax, 0)
+        + coalesce(ee___pension_retirement, 0)
+        + coalesce(ee___cash_advance, 0)
+        + coalesce(ee___private_health_insurance, 0)
+        + coalesce(ee___garnishment, 0)
+        + coalesce(ee___taxes_other, 0)
+        + coalesce(ee___social_security, 0)
+        + coalesce(ee___dental_insurance, 0)
+        + coalesce(ee___state_province_region_tax, 0)
+        + coalesce(ee___supplemental_health_insurance, 0)
+            as worker_and_contribution
     from all_transformed_fields
 ),
 
@@ -299,6 +328,12 @@ final as (
         coalesce(ctf.allianz_life_ins, 0) as allianz_life_ins,
         coalesce(ctf.allowance_txb, 0) as allowance_txb,
         coalesce(ctf.er_rrsp, 0) as er_rrsp,
+        coalesce(ctf.car_allowances, 0) as car_allowances,
+        coalesce(ctf.fixed_allowance, 0) as fixed_allowance,
+        coalesce(ctf.childcare_allowance, 0) as childcare_allowance,
+        coalesce(ctf.meal_allowances, 0) as meal_allowances,
+        coalesce(ctf.bik_deduction, 0) as bik_deduction,
+        coalesce(wtc.worker_and_contribution, 0) as worker_and_contribution,
 
         -- Booleans
 
@@ -316,6 +351,8 @@ final as (
             on g2ni.g2n_report_id = g2n_report.g2n_report_id
         left join {{ ref('int_payroll_events') }} as pe
             on g2n_report.payroll_event_external_id = pe.payroll_event_id
+        left join worker_and_contributions as wtc
+            on g2ni.g2n_report_item_id = wtc.g2n_report_item_id
     where g2n_report.g2n_deleted_at is null
 )
 

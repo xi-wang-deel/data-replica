@@ -60,6 +60,7 @@ fact_invoices as (
     where
         is_paid
         and issued_at >= '2023-06-01'
+        and type not in ('EOR_DEPOSIT', 'CREDIT_NOTE') -- EOR DEPOSIT and CREDIT NOTE invoices are not related with payroll components
 ),
 
 invoice_components as (
@@ -206,7 +207,14 @@ g2n_regular_cycles as (
         sum(allianz_health_ins) as allianz_health_ins,
         sum(allianz_life_ins) as allianz_life_ins,
         sum(allowance_txb) as allowance_txb,
-        sum(er_rrsp) as er_rrsp
+        sum(er_rrsp) as er_rrsp,
+        sum(car_allowances) as car_allowances,
+        sum(fixed_allowance) as fixed_allowance,
+        sum(childcare_allowance) as childcare_allowance,
+        sum(meal_allowances) as meal_allowances,
+        sum(bik_deduction) as bik_deduction,
+        sum(net_pay) as net_pay,
+        sum(worker_and_contribution) as worker_and_contribution
 
     from prep_g2n_regular_cycles
     group by all
@@ -262,7 +270,14 @@ g2n_off_cycles as (
         sum(ri.allianz_health_ins) as allianz_health_ins,
         sum(ri.allianz_life_ins) as allianz_life_ins,
         sum(ri.allowance_txb) as allowance_txb,
-        sum(ri.er_rrsp) as er_rrsp
+        sum(ri.er_rrsp) as er_rrsp,
+        sum(ri.car_allowances) as car_allowances,
+        sum(ri.fixed_allowance) as fixed_allowance,
+        sum(ri.childcare_allowance) as childcare_allowance,
+        sum(ri.meal_allowances) as meal_allowances,
+        sum(ri.bik_deduction) as bik_deduction,
+        sum(ri.net_pay) as net_pay,
+        sum(ri.worker_and_contribution) as worker_and_contribution
 
     from {{ ref('gross_to_net_payroll_report_items') }} as ri
         inner join {{ ref('gross_to_net_payroll_reports') }} as r
@@ -281,7 +296,7 @@ invoice_joined_regular_g2n as (
         i.*,
         g2nrc.* exclude (contract_id)
     from invoice_regular_cycle as i
-        inner join g2n_regular_cycles as g2nrc
+        left join g2n_regular_cycles as g2nrc
             on
                 i.contract_id = g2nrc.contract_id
                 and i.payment_cycle_end_date = g2nrc.cycle_end_date
@@ -320,19 +335,19 @@ reconciliation as ( -- TODO: separate offcycle from regular cycle logic
 
         --- Contract fields
         ig2n.contract_id,
-        ig2n.contract_oid,
+        c.contract_oid,
 
         --- Payroll fields
-        ig2n.payroll_legal_entity_id,
+        eorc.contract_owning_legal_entity_id as payroll_legal_entity_id,
         le.legal_entity_name,
-        ig2n.payroll_legal_entity_country_code,
+        coalesce(ig2n.payroll_legal_entity_country_code, le.country_code) as payroll_legal_entity_country_code,
         ig2n.g2n_report_id,
         ig2n.g2n_report_item_id,
         ig2n.payroll_event_external_id,
         ig2n.payroll_event_type,
         ig2n.cycle_start_date,
         ig2n.cycle_end_date,
-        ig2n.payroll_legal_entity_id in ('{{ validated_eor_entity_id | join("', '") }}') as is_entity_validated, --noqa
+        eorc.contract_owning_legal_entity_id in ('{{ validated_eor_entity_id | join("', '") }}') as is_entity_validated, --noqa
 
         --- Invoice fields
         ig2n.invoice_id,
@@ -350,22 +365,40 @@ reconciliation as ( -- TODO: separate offcycle from regular cycle logic
             when
                 ig2n.invoice_component_type = 'total'
                 then
-                    iff(ig2n.eor_ops_employer_contributions > 0, ig2n.eor_ops_employer_contributions, ig2n.er___social_security + ig2n.other_taxes_er)
-                    + ig2n.gross_pay -- gross pay = base salary + other additions; for offcycles gross pay should be calculated using other components
-                    + ig2n.net_addition
-                    + ig2n.remote_working_expenses
-                    + ig2n.expenses_net
-                    + ig2n.expense_reimbursement_not_taxable
-                    + ig2n.health_and_safety_training
-                    + ig2n.healthcare_benefit_in_kind
-                    + ig2n.life_insurance
-                    - ig2n.remote_work_allowance -- it is counted inside gross pay
-
+                    case
+                        when ig2n.payroll_legal_entity_id = '27673'
+                            then
+                                ig2n.eor_ops_employer_contributions
+                                + ig2n.gross_pay -- gross pay = base salary + other additions; for offcycles gross pay should be calculated using other components
+                                + ig2n.expenses_net
+                                + ig2n.health_and_safety_training
+                                + ig2n.allianz_health_ins
+                                - ig2n.bik_deduction
+                        when ig2n.payroll_legal_entity_id = '27644' and ig2n.payroll_event_type = 'OFFCYCLE' then ig2n.base_salary
+                        else
+                            iff(
+                                ig2n.eor_ops_employer_contributions > 0,
+                                ig2n.eor_ops_employer_contributions,
+                                ig2n.er___social_security + ig2n.other_taxes_er
+                            )
+                            + ig2n.gross_pay -- gross pay = base salary + other additions; for offcycles gross pay should be calculated using other components
+                            + ig2n.net_addition
+                            + ig2n.remote_working_expenses
+                            + ig2n.expenses_net
+                            + ig2n.expense_reimbursement_not_taxable
+                            + ig2n.health_and_safety_training
+                            + ig2n.healthcare_benefit_in_kind
+                            + ig2n.life_insurance
+                            - ig2n.remote_work_allowance -- it is counted inside gross pay
+                    end
             when ig2n.invoice_component_type = 'allowance'
                 then
                     case
                         when ig2n.payroll_legal_entity_id = '27672' then ig2n.allowance_txb
                         when ig2n.payroll_legal_entity_id = '27644' then ig2n.allowance___other
+                        when
+                            ig2n.payroll_legal_entity_id = '27673'
+                            then ig2n.car_allowances + ig2n.allowance___other + ig2n.fixed_allowance + ig2n.childcare_allowance + ig2n.meal_allowances
                         else ig2n.remote_working_expenses + ig2n.net_addition + ig2n.taxable_allowance___other + ig2n.allowance___other
                     end
             when
@@ -392,7 +425,11 @@ reconciliation as ( -- TODO: separate offcycle from regular cycle logic
                             )
                     end
             when ig2n.invoice_component_type = 'expense'
-                then ig2n.expense_reimbursement_not_taxable + ig2n.expenses + ig2n.expenses_net
+                then
+                    case
+                        when ig2n.payroll_legal_entity_id = '27644' and ig2n.payroll_event_type = 'OFFCYCLE' then ig2n.base_salary
+                        else ig2n.expense_reimbursement_not_taxable + ig2n.expenses + ig2n.expenses_net
+                    end
             when ig2n.invoice_component_type = 'work' then ig2n.base_salary
             when ig2n.invoice_component_type = 'bonus'
                 then
@@ -400,6 +437,8 @@ reconciliation as ( -- TODO: separate offcycle from regular cycle logic
                         when
                             ig2n.payroll_legal_entity_id = '27670' and date_spine.first_day_of_month >= '2024-04-01'
                             then ig2n.bonus___country_specific + ig2n.bonus___other + ig2n.bonus_payment
+                        when ig2n.payroll_legal_entity_id = '27672' and ig2n.payroll_event_type = 'OFFCYCLE' then ig2n.gross_pay
+                        when ig2n.payroll_legal_entity_id = '27644' and ig2n.payroll_event_type = 'OFFCYCLE' then ig2n.base_salary
                         else ig2n.bonus___country_specific + ig2n.bonus___other + ig2n.bonus_payment + ig2n.sales_commission_transaction_bonus
                     end
             when ig2n.invoice_component_type = 'health_allowance'
@@ -434,7 +473,9 @@ reconciliation as ( -- TODO: separate offcycle from regular cycle logic
                         /* few records have signing_bonus in invoice with G2N bonus_payment matching the value */
                         when ig2n.payroll_legal_entity_id in ('27689', '27673') then ig2n.bonus_payment
                     end
-
+            when ig2n.invoice_component_type = 'g2n_net_pay' then ig2n.net_pay
+            when ig2n.invoice_component_type = 'g2n_employer_contributions' then ig2n.eor_ops_employer_contributions
+            when ig2n.invoice_component_type = 'g2n_worker_tax_and_contributions' then ig2n.worker_and_contribution
             else 0
 
         end as g2n_amount,
@@ -462,8 +503,12 @@ reconciliation as ( -- TODO: separate offcycle from regular cycle logic
     from date_spine
         inner join all_invoices_joined_g2n as ig2n
             on date_spine.first_day_of_month = date_trunc(month, ig2n.invoice_issued_at::date)
+        left join {{ ref('dim_contracts') }} as c
+            on ig2n.contract_id = c.contract_id
+        left join {{ ref('dim_eor_contracts') }} as eorc
+            on c.contract_oid = eorc.contract_oid
         inner join {{ ref('dim_legal_entity') }} as le
-            on ig2n.payroll_legal_entity_id = le.legal_entity_id
+            on eorc.contract_owning_legal_entity_id = le.legal_entity_id
 ),
 
 final as (

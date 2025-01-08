@@ -202,3 +202,27 @@ Allowance G2N component
 {% docs int_g2n_report_items_flattened___er_rrsp %}
 Pension G2N component 
 {% enddocs %}
+
+{% docs int_g2n_report_items_flattened___car_allowances %}
+One type of allowance for multiples entities
+{% enddocs %}
+
+{% docs int_g2n_report_items_flattened___fixed_allowance %}
+One type of allowance for multiples entities 
+{% enddocs %}
+
+{% docs int_g2n_report_items_flattened___childcare_allowance %}
+One type of allowance for multiples entities
+{% enddocs %}
+
+{% docs int_g2n_report_items_flattened___meal_allowances %}
+One type of allowance for multiples entities
+{% enddocs %}
+
+{% docs int_g2n_report_items_flattened___bik_deduction %}
+Benefit in kind deducted in gross pay
+{% enddocs %}
+
+{% docs int_g2n_report_items_flattened___worker_and_contribution %}
+Aggregate field resulting from a compilation of multiple worker and contribution fields beginning with the name 'EE -' 
+{% enddocs %}

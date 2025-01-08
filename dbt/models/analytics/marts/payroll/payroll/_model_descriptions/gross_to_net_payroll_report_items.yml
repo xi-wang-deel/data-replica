@@ -196,6 +196,30 @@ models:
         description: |
           {{ doc("int_g2n_report_items_flattened___allowance_txb") }}            
 
-      - name: allianz_life_ins
+      - name: er_rrsp
         description: |
           {{ doc("int_g2n_report_items_flattened___er_rrsp") }}
+
+      - name: car_allowances
+        description: |
+          {{ doc("int_g2n_report_items_flattened___car_allowances") }}     
+
+      - name: fixed_allowance
+        description: |
+          {{ doc("int_g2n_report_items_flattened___fixed_allowance") }}               
+
+      - name: childcare_allowance
+        description: |
+          {{ doc("int_g2n_report_items_flattened___childcare_allowance") }}     
+
+      - name: meal_allowances
+        description: |
+          {{ doc("int_g2n_report_items_flattened___meal_allowances") }}     
+
+      - name: bik_deduction
+        description: |
+          {{ doc("int_g2n_report_items_flattened___bik_deduction") }}               
+
+      - name: worker_and_contribution
+        description: |
+          {{ doc("int_g2n_report_items_flattened___worker_and_contribution") }}               
