@@ -16,6 +16,7 @@ models:
           expression: "sunshine_conversation_id is null or user_type = 'DEEL_EVERYWHERE'"
           config:
             severity: warn
+            warn_if: ">100"
 
     columns:
       - name: conversation_id
