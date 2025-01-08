@@ -182,3 +182,6 @@ Deel Region of the legal entity country that the contract is legally tied to.
 Shows the Deel Hiring LE for Shield (Deel INC) and EOR, shows the client hiring LE entity for other contract types.
 {% enddocs %}
 
+{% docs int_contract_activity_daily__has_ic_health_insurance_on_date %}
+Shows true if the ic health insurance is active for the contract on the analyzed date
+{% enddocs %}

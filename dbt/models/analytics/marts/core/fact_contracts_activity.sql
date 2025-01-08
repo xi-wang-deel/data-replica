@@ -116,6 +116,7 @@ with final as (
         has_travel_insurance_active_on_date,
         has_coworking_accesses_active_on_date,
         has_provided_equipment_active_on_date,
+        has_ic_health_insurance_on_date,
 
 
         -- Employment Terms

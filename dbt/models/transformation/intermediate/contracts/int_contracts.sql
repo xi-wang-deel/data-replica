@@ -595,7 +595,6 @@ final as (
             as ic_is_used_in_line_item_approval_framework,
         shield_contracts.client_signed_at as shield_sow_client_signed_at,
         iff(contracts.contract_type_main = 'ic', cormta.contract_id is not null, null) as shield_has_early_termination_mta,
-        iff(contracts.contract_type_main = 'ic', hie.start_date <= current_date, null) as ic_has_health_insurance, ----enrollment can be at a future date
 
 
         -- Contract EOR specific info
@@ -628,6 +627,7 @@ final as (
             as has_travel_insurance_active,
         iff(addons.contract_id is null, null, iff(addons.is_active and addons.product_type = 'coworking_accesses', true, false))
             as has_coworking_accesses_active,
+        iff(contracts.contract_type_main = 'ic', hie.start_date <= current_date, null) as ic_has_health_insurance, ----enrollment can be at a future date
 
         -- Employment Terms
         -- Fields related to compensation data of the contract.

@@ -73,11 +73,7 @@ employment_terms as (
 ),
 
 invoices as (
-    {{ dbt_utils.union_relations([
-        ref('int_child_invoices'),
-        ref('int_payment_statements'),
-        ref('int_credit_notes')
-    ]) }}
+    {{ dbt_utils.union_relations([ref('int_child_invoices'), ref('int_payment_statements'), ref('int_credit_notes') ]) }} --noqa
 ),
 
 -- Invoices belonging to ic contractors
@@ -153,7 +149,8 @@ addons_aggregated as (
         max(coalesce(product_type = 'hofy', false)) as has_hofy_active_on_date,
         max(coalesce(product_type = 'travel_insurance', false)) as has_travel_insurance_active_on_date,
         max(coalesce(product_type = 'coworking_accesses', false)) as has_coworking_accesses_active_on_date,
-        max(coalesce(product_type = 'provided_equipment', false)) as has_provided_equipment_active_on_date
+        max(coalesce(product_type = 'provided_equipment', false)) as has_provided_equipment_active_on_date,
+        max(coalesce(product_type = 'ic_health_insurance', false)) as has_ic_health_insurance_on_date
     from
         {{ ref('int_contract_addon_daily') }}
     group by 1, 2
@@ -276,6 +273,7 @@ final as (
         coalesce(addons.has_travel_insurance_active_on_date, false) as has_travel_insurance_active_on_date,
         coalesce(addons.has_coworking_accesses_active_on_date, false) as has_coworking_accesses_active_on_date,
         coalesce(addons.has_provided_equipment_active_on_date, false) as has_provided_equipment_active_on_date,
+        coalesce(addons.has_ic_health_insurance_on_date, false) as has_ic_health_insurance_on_date,
 
         -- Employment Terms
         emp_terms.job_title,

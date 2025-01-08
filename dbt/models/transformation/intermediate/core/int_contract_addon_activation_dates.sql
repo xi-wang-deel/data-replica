@@ -93,22 +93,22 @@ hofy as (
 
 provided_equipment as (
     select
-        fact_provided_equipment.organization_id::string as organization_id,
+        equipment.organization_id::string as organization_id,
         contract.contractor_profile_id::string as profile_id,
-        fact_provided_equipment.contract_id,
-        fact_provided_equipment.equipment_id::string as product_id,
+        equipment.contract_id,
+        equipment.equipment_id::string as product_id,
         'provided_equipment' as product_type,
         'ongoing' as service_type,
         coalesce(
-            current_date > fact_provided_equipment.equipment_usage_created_at and fact_provided_equipment.equipment_usage_ended_at is null, false
+            current_date > equipment.equipment_usage_created_at and equipment.equipment_usage_ended_at is null, false
         ) as is_active,
-        fact_provided_equipment.equipment_usage_created_at::timestamp_ntz as activated_at,
-        fact_provided_equipment.equipment_usage_ended_at::timestamp_ntz as deactivated_at
+        equipment.equipment_usage_created_at::timestamp_ntz as activated_at,
+        equipment.equipment_usage_ended_at::timestamp_ntz as deactivated_at
     from
-        {{ ref('int_provided_equipments') }} as fact_provided_equipment
+        {{ ref('int_provided_equipments') }} as equipment
         left join {{ ref('stg_deel_public__contract') }} as contract
-            on fact_provided_equipment.contract_id = contract.contract_id
-    where fact_provided_equipment.contract_id is not null
+            on equipment.contract_id = contract.contract_id
+    where equipment.contract_id is not null
 ),
 
 travel_insurance as (
@@ -211,6 +211,27 @@ premium as (
     group by all
 ),
 
+ic_has_health_insurance as (
+    select
+        legal_ent.organization_id::string as organization_id,
+        contract.contractor_profile_id::string as profile_id,
+        health_ins.contract_id,
+        health_ins.health_insurance_enrollment_id::string as product_id,
+        'ic_health_insurance' as product_type,
+        'ongoing' as service_type,
+        coalesce(max(health_ins.cancelled_at is null) and current_date > max(health_ins.start_date), false) as is_active,
+        max(health_ins.start_date::timestamp_ntz) as activated_at,
+        max(coalesce(health_ins.cancelled_at::timestamp_ntz, '9999-01-01')) as deactivated_at
+    from
+        {{ ref('stg_deel_public__health_insurance_enrollments') }} as health_ins
+        left join {{ ref('stg_deel_public__contract') }} as contract
+            on health_ins.contract_id = contract.contract_id
+        left join {{ ref('stg_deel_public__legal_entities') }} as legal_ent
+            on contract.client_legal_entity_id = legal_ent.legal_entity_id
+    where health_ins.contract_id is not null
+    group by all
+),
+
 unioned_addons as (
 
     select *
@@ -261,6 +282,11 @@ unioned_addons as (
 
     select *
     from premium
+
+    union all
+
+    select *
+    from ic_has_health_insurance
 
 ),
 

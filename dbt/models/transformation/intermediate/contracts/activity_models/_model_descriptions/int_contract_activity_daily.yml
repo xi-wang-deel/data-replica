@@ -549,3 +549,7 @@ models:
       - name: contract_owning_legal_entity_deel_region
         description: |
           {{ doc("int_contract_activity_daily__contract_owning_legal_entity_deel_region") }}
+
+      - name: has_ic_health_insurance_on_date
+        description: |
+          {{ doc("int_contract_activity_daily__has_ic_health_insurance_on_date") }}
