@@ -32,15 +32,15 @@ Deel platform id
 "Direction of transaction"
 {% enddocs %}
 
-{% docs classified_tms_transactions__is_cash_pooling %}
+{% docs classified_tms_transactions__is_account_cash_pooling %}
 "boolean to classify is cash pooling account"
 {% enddocs %}
 
-{% docs classified_tms_transactions__is_deel_emp_internal %}
+{% docs classified_tms_transactions__is_account_deel_emp_internal %}
 "boolean to classify is internal employee"
 {% enddocs %}
 
-{% docs classified_tms_transactions__is_investments %}
+{% docs classified_tms_transactions__is_account_investments %}
 "boolean for investment account"
 {% enddocs %}
 
@@ -48,11 +48,11 @@ Deel platform id
 "boolean null amount usd"
 {% enddocs %}
 
-{% docs classified_tms_transactions__is_paygroup %}
+{% docs classified_tms_transactions__is_account_paygroup %}
 "boolean for is it paygroup transaction"
 {% enddocs %}
 
-{% docs classified_tms_transactions__is_payroll_software_serv %}
+{% docs classified_tms_transactions__is_account_payroll_software_serv %}
 "boolean is payroll software service"
 {% enddocs %}
 
@@ -60,7 +60,7 @@ Deel platform id
 "boolean is it reconciled"
 {% enddocs %}
 
-{% docs classified_tms_transactions__is_taxes_exp %}
+{% docs classified_tms_transactions__is_account_taxes_exp %}
 "boolean is tax expenses"
 {% enddocs %}
 
@@ -70,6 +70,10 @@ Deel platform id
 
 {% docs classified_tms_transactions__is_tms_tags_ap_payout %}
 "boolean is it a ap payout"
+{% enddocs %}
+
+{% docs classified_tms_transactions__is_account_deposit_refund %}
+"boolean to define financial accounts responsible for deposit refunds"
 {% enddocs %}
 
 {% docs classified_tms_transactions__is_tms_tags_bank_fee_payin %}

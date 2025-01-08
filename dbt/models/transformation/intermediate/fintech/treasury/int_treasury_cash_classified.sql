@@ -59,9 +59,9 @@ classified_tms_transactions as (
     select
         *,
         case
-            when is_cash_pooling and lower(account_name) like '%jpm%' then 'jpm'
-            when is_cash_pooling and lower(account_name) like '%citibank%' then 'citi'
-            when is_cash_pooling and lower(account_name) like '%wise%' then 'wise'
+            when is_account_cash_pooling and lower(account_name) like '%jpm%' then 'jpm'
+            when is_account_cash_pooling and lower(account_name) like '%citibank%' then 'citi'
+            when is_account_cash_pooling and lower(account_name) like '%wise%' then 'wise'
             else 'others'
         end as cash_pooling_bank
     from {{ ref('classified_tms_transactions') }}
@@ -209,29 +209,35 @@ classified_tms_transactions_joined as ( /* create new fields to classify all fin
         bi.invoice_type,
         /*FORMAT: cash_category_ method | L1 | L2 | L3 | contract_type*/
         case
-            when
-                coalesce(t.is_reconciled, false) = false or t.reconciliation_id is null
-                then 'deel_platform_type | not_reconciled | not_reconciled | not_reconciled | not_aplicable'
             when t.type in ('Inter-Account', 'Inter-Company') then 'deel_platform_type | intercompany | intercompany | intercompany | not_aplicable'
             when
                 (t.is_tms_tags_intercompany_payin or t.is_tms_tags_intercompany_payout)
                 then 'reconciliation_tags | intercompany | intercompany | intercompany | not_aplicable'
-            when t.is_investments then 'financial_account | financial | investment | intercompany | not_aplicable'
+            when t.is_account_investments then 'financial_account | financial | investment | intercompany | not_aplicable'
             when
-                t.is_cash_pooling and t.type in ('Interest')
+                t.is_account_cash_pooling and t.type in ('Interest')
                 then concat('financial_account | financial | cash_pooling | cash_pooling_', t.cash_pooling_bank, ' | not_aplicable')
-            when t.is_paygroup then 'financial_account | paygroup | paygroup | paygroup | not_aplicable'
+            when t.is_account_paygroup then 'financial_account | paygroup | paygroup | paygroup | not_aplicable'
+
+            when t.is_subledger_account then 'financial_account | subledger | subledger | subledger | not_aplicable'
+            when
+                t.is_account_payroll_software_serv
+                then 'financial_account | others | payroll_software_service | payroll_software_service | not_aplicable'
+            when t.is_account_taxes_exp then 'financial_account | financial | taxes_and_exp | taxes_and_exp | not_aplicable'
+            when t.is_account_deel_emp_internal then 'financial_account | others | internal_employees | internal_employees | not_aplicable'
+            when t.financial_account_id = 4902 then 'financial_account | others | mobility | mobility | not_aplicable'
+            when t.is_account_deposit_refund and t.direction = 'OUTGOING' then 'financial_account | refund | deposit_refund | deposit_refund | others'
+
+            when
+                coalesce(t.is_reconciled, false) = false or t.reconciliation_id is null
+                then 'deel_platform_type | not_reconciled | not_reconciled | not_reconciled | not_aplicable'
             when
                 t.deel_platform_type in ('Invoice', 'InvoicePaymentTransaction') and bi.invoice_type like '%deposit%'
                 then concat('deel_platform_type | funding | deposit | deposit_', bi.invoice_contract_type, ' | ', bi.invoice_contract_type)
             when
                 t.deel_platform_type in ('Invoice', 'InvoicePaymentTransaction')
                 then concat('deel_platform_type | funding | invoice | invoice_', bi.invoice_contract_type, ' | ', bi.invoice_contract_type)
-            when t.is_subledger_account then 'financial_account | subledger | subledger | subledger | not_aplicable'
-            when t.is_payroll_software_serv then 'financial_account | others | payroll_software_service | payroll_software_service | not_aplicable'
-            when t.is_taxes_exp then 'financial_account | financial | taxes_and_exp | taxes_and_exp | not_aplicable'
-            when t.is_deel_emp_internal then 'financial_account | others | internal_employees | internal_employees | not_aplicable'
-            when t.financial_account_id = 4902 then 'financial_account | others | mobility | mobility | not_aplicable'
+
             when t.deel_platform_type in ('Withdrawal') then 'deel_platform_type | withdrawal | withdrawal | withdrawal | ic'
             when
                 t.deel_platform_type in ('Payslip') and fp.contract_type_main = 'eor'
@@ -251,7 +257,7 @@ classified_tms_transactions_joined as ( /* create new fields to classify all fin
             when t.is_tms_tags_pyg_payin or t.is_tms_tags_pyg_payout then 'reconciliation_tags | paygroup | paygroup | paygroup | not_aplicable'
             when t.is_tms_tags_eor_gp_ap_others_payin then 'reconciliation_tags | others | others | eor_gp_ap_others | others'
             when t.is_tms_tags_eor_gp_ap_others_payout then 'reconciliation_tags | others | others | eor_gp_ap_others | others'
-            when t.is_tms_reversal_refund_payin then 'reconciliation_tags | refund | refund | reversal | others'
+            when t.is_tms_reversal_refund_payin then 'reconciliation_tags | refund | deposit_refund | deposit_refund | others'
             when
                 t.is_tms_tags_investments_payin or t.is_tms_tags_investments_payout
                 then 'reconciliation_tags | financial | investments | investments | not_aplicable'

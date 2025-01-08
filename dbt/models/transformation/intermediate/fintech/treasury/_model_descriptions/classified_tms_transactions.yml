@@ -44,37 +44,41 @@ models:
         description: |
           {{ doc("classified_tms_transactions__direction") }}
 
-      - name: is_cash_pooling
+      - name: is_account_cash_pooling
         description: |
-          {{ doc("classified_tms_transactions__is_cash_pooling") }}
+          {{ doc("classified_tms_transactions__is_account_cash_pooling") }}
 
-      - name: is_deel_emp_internal
+      - name: is_account_deel_emp_internal
         description: |
-          {{ doc("classified_tms_transactions__is_deel_emp_internal") }}
+          {{ doc("classified_tms_transactions__is_account_deel_emp_internal") }}
 
-      - name: is_investments
+      - name: is_account_investments
         description: |
-          {{ doc("classified_tms_transactions__is_investments") }}
+          {{ doc("classified_tms_transactions__is_account_investments") }}
+
+      - name: is_account_deposit_refund
+        description: |
+          {{ doc("classified_tms_transactions__is_account_deposit_refund") }}          
 
       - name: is_null_amount_usd
         description: |
           {{ doc("classified_tms_transactions__is_null_amount_usd") }}
 
-      - name: is_paygroup
+      - name: is_account_paygroup
         description: |
-          {{ doc("classified_tms_transactions__is_paygroup") }}
+          {{ doc("classified_tms_transactions__is_account_paygroup") }}
 
-      - name: is_payroll_software_serv
+      - name: is_account_payroll_software_serv
         description: |
-          {{ doc("classified_tms_transactions__is_payroll_software_serv") }}
+          {{ doc("classified_tms_transactions__is_account_payroll_software_serv") }}
 
       - name: is_reconciled
         description: |
           {{ doc("classified_tms_transactions__is_reconciled") }}
 
-      - name: is_taxes_exp
+      - name: is_account_taxes_exp
         description: |
-          {{ doc("classified_tms_transactions__is_taxes_exp") }}
+          {{ doc("classified_tms_transactions__is_account_taxes_exp") }}
 
       - name: is_tms_tags_ap_payin
         description: |
