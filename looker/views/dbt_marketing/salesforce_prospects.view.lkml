@@ -68,6 +68,12 @@ view: salesforce_prospects {
     sql: ${TABLE}."PROSPECT_EMAIL_ID" ;;
   }
 
+  dimension: hashed_email_id {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}.hashed_email_id ;;
+  }
+
   dimension: prospect_qualifying_sdr_id {
     group_label: "IDs"
     type: string

@@ -16,6 +16,12 @@ view: salesforce_accounts {
     sql: ${TABLE}."SDR_OWNER_ID" ;;
   }
 
+  dimension: mobility_solutions_consultant_id {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}.mobility_solutions_consultant_id ;;
+  }
+
   dimension: csm_id {
     group_label: "IDs"
     type: string
