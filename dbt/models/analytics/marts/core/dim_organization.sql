@@ -158,9 +158,9 @@ organization_onboarding as (
     select
         organization_id,
         onboarding_completed_at::timestamp_ntz as onboarding_completed_at,
-        deel_hr_completed_at::timestamp_ntz as deel_hr_onboarding_completed_at,
+        product_hris_completed_at::timestamp_ntz as deel_hr_onboarding_completed_at,
         is_onboarding_completed,
-        is_deel_hr_completed as is_deel_hr_onboarding_completed
+        is_product_hris_completed as is_deel_hr_onboarding_completed
     from {{ ref('dim_signup_and_onboarding_organizations') }}
 ),
 
