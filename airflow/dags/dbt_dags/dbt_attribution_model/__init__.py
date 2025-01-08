@@ -9,8 +9,8 @@ from airflow.utils.trigger_rule import TriggerRule
 from airflow.decorators import task
 from dag_owners.owners import get_owner
 from deel_custom_packages.operators.fivetran import CustomFivetranOperator
-from deel_custom_packages.operators.bash import CustomBashOperator
-from deel_custom_packages.utils.dbt_utils import DBT_CONFIG, download_latest_manifest
+from deel_custom_packages.operators.dbt import DbtCoreOperator
+from deel_custom_packages.utils.dbt_utils import DBT_CONFIG, download_latest_manifest, dbt_post_execution_callback
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.utils.slack_utils import slack
 
@@ -62,18 +62,20 @@ download_manifest = PythonOperator(
     python_callable=download_latest_manifest,
 )
 
-dbt_build_attribution = CustomBashOperator(
+dbt_build_attribution = DbtCoreOperator(
     dag=dag,
     task_id="dbt_build_attribution",
-    bash_command=f"dbt --use-experimental-parser build -s tag:attribution_model {DBT_CONFIG}",
-    on_failure_callback=slack.send_dbt_failure_alert
+    dbt_command=f"dbt --use-experimental-parser build -s tag:attribution_model {DBT_CONFIG}",
+    on_failure_callback=dbt_post_execution_callback,
+    on_success_callback=dbt_post_execution_callback
 )
 
-dbt_build_linkedin = CustomBashOperator(
+dbt_build_linkedin = DbtCoreOperator(
     dag=dag,
     task_id="dbt_build_linkedin",
-    bash_command=f"dbt --use-experimental-parser build -s tag:linkedin {DBT_CONFIG}",
-    on_failure_callback=slack.send_dbt_failure_alert
+    dbt_command=f"dbt --use-experimental-parser build -s tag:linkedin {DBT_CONFIG}",
+    on_failure_callback=dbt_post_execution_callback,
+    on_success_callback=dbt_post_execution_callback
 )
 
 for source, conn_id in fivetran_ids.items():
@@ -103,12 +105,13 @@ for source, conn_id in fivetran_ids.items():
         deferrable=False
     )
 
-    dbt_build = CustomBashOperator(
+    dbt_build = DbtCoreOperator(
         dag=dag,
         task_id=f"{source}_dbt_build",
         execution_timeout=timedelta(minutes=90),
-        bash_command=f"dbt --use-experimental-parser build -s tag:{source} {DBT_CONFIG}",
-        on_failure_callback=slack.send_dbt_failure_alert,
+        dbt_command=f"dbt --use-experimental-parser build -s tag:{source} {DBT_CONFIG}",
+        on_failure_callback=dbt_post_execution_callback,
+        on_success_callback=dbt_post_execution_callback,
         trigger_rule=TriggerRule.NONE_FAILED
     )
 

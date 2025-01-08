@@ -81,7 +81,7 @@ def dbt_post_execution_callback(
     log.info("Executing dbt post execution callback.")
 
     ti: TaskInstance = context["task_instance"]
-    dbt_target_path = dbt_target_path if dbt_target_path else f'{os.getenv("DBT_TARGET_PATH")}/{ti.dag_id}'
+    dbt_target_path = dbt_target_path if dbt_target_path else f'{os.getenv("DBT_TARGET_PATH")}/{ti.dag_id}/{ti.task_id}'
 
     if send_failure_alerts:
         log.info("Calling dbt post execution send_dbt_failure_alert function form slack utils.")

@@ -12,7 +12,7 @@ from airflow import AirflowException
 from dag_owners.owners import get_owner
 from deel_custom_packages.operators.infra_test_operator import InfraTestOperator
 from deel_custom_packages.operators.fivetran import CustomFivetranOperator
-from deel_custom_packages.operators.bash import CustomBashOperator
+from deel_custom_packages.operators.dbt import DbtCoreOperator
 from deel_custom_packages.utils.airflow_utils import is_prod
 from deel_custom_packages.utils.aws_utils import Secrets
 from deel_custom_packages.utils.dbt_utils import download_latest_manifest
@@ -143,14 +143,14 @@ def main():
             execution_timeout=timedelta(minutes=60),
         )
 
-        t_dbt_debug = CustomBashOperator(
+        t_dbt_debug = DbtCoreOperator(
             task_id="dbt_debug",
-            bash_command="dbt debug",
+            dbt_command="dbt debug",
         )
 
-        t_dbt_parse = CustomBashOperator(
+        t_dbt_parse = DbtCoreOperator(
             task_id="dbt_parse",
-            bash_command="dbt parse",
+            dbt_command="dbt parse",
         )
 
         download_manifest() >> t_fivetran_refresh >> t_dbt_debug >> t_dbt_parse

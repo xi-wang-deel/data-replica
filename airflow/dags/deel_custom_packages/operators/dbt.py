@@ -1,8 +1,5 @@
-import os
-import re
-import subprocess
-
 from airflow.models.baseoperator import BaseOperator
+from deel_custom_packages.hooks.dbt import DbtCoreHook
 
 
 class DbtCoreOperator(BaseOperator):
@@ -23,60 +20,8 @@ class DbtCoreOperator(BaseOperator):
 
         self.dbt_command = dbt_command
         self.dbt_target_path = dbt_target_path
+        self.dbt_core_hook = DbtCoreHook()
         self.return_values = {}
-
-    def __get_dbt_invocation_id(self, log: str) -> list[str]:
-        """
-            A private function that returns the DBT invocation ID
-            expecting the following pattern: {"invocation_id": ""}
-
-            Args:
-                log (str): A log record to search for dbt invocation id.
-
-            Returns:
-                (list[str]): A list of strings containing the found dbt invocation_ids
-        """
-
-        dbt_invocation_id_expression = r'{"invocation_id":\s*"([a-f0-9\-]+)"}'
-
-        invocation_ids = re.findall(dbt_invocation_id_expression, log)
-
-        if len(invocation_ids) > 0:
-            return invocation_ids[0]
-
-        return []
-
-    def __get_dbt_commands(self, command_line: str):
-        """
-            Get dbt commands from Airflow DAGs source code.
-
-            Args:
-            command_line (str): The command line to extract the dbt command.
-
-            return:
-                list: A list of strings containing dbt commands within DAG's source code
-        """
-        dbt_commands = re.findall(
-            pattern=r'(dbt(?:\s*[-a-zA-Z0-9:_]+\n*)+)',
-            string=command_line
-        )
-
-        return [dbt_command for dbt_command in dbt_commands if "-s" in dbt_command]
-
-    def __get_dbt_tags(self, command_line: str):
-        """
-            Get dbt tags from a given dbt command
-
-            Args:
-            command_line (str):  The command line to extract the dbt tags..
-
-            return:
-                list: A list of strings containing dbt commands within DAG's source code
-        """
-        if not command_line:
-            return None
-
-        return re.findall(pattern=r'tag:([a-zA-Z0-9_]+)', string=command_line)
 
     def __set_xcoms(self, context):
         """
@@ -94,51 +39,26 @@ class DbtCoreOperator(BaseOperator):
 
     def execute(self, context):
         """
-             Operator trigger method, responsible for executing the dbt calls.
+            Operator trigger method, responsible for executing the dbt calls.
         """
 
-        if not self.dbt_command.lower().startswith("dbt"):
-            raise RuntimeError(
-                "The command provided to the parameter dbt_command is not a dbt command,"
-                " please review it and try again."
-            )
-
-        if not self.dbt_target_path:
-            self.dbt_target_path = f'{os.getenv("DBT_TARGET_PATH")}/{context["dag"].dag_id}'
-
-        self.dbt_command = f"{self.dbt_command} --target-path {self.dbt_target_path}"
-
-        self.log.info(f"Running dbt command {self.dbt_command}")
-
-        process = subprocess.Popen(
-            args=self.dbt_command,
-            shell=True,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE
+        dbt_run_result = self.dbt_core_hook.run_dbt_command(
+            dbt_command=self.dbt_command,
+            dbt_target_path=self.dbt_target_path,
+            context=context
         )
 
-        for stdout_line in iter(process.stdout.readline, b''):
-            decoded_line = stdout_line.decode('utf-8').strip()
-
-            dbt_invocation_id = self.__get_dbt_invocation_id(decoded_line)
-
-            if dbt_invocation_id:
-                self.return_values["dbt_invocation_id"] = dbt_invocation_id
-
-            self.log.info(decoded_line)
-
-        self.return_values["dbt_tags"] = self.__get_dbt_tags(command_line=self.dbt_command)
-        self.return_values["dbt_commands"] = self.__get_dbt_commands(command_line=self.dbt_command)
-
-        stderr = process.stderr.read().decode('utf-8').strip()
-        return_code = process.wait()
+        self.return_values = {
+            "dbt_invocation_id": dbt_run_result.get("dbt_invocation_id", ""),
+            "dbt_tags": dbt_run_result.get("dbt_tags", ""),
+            "dbt_commands": dbt_run_result.get("dbt_commands", "")
+        }
 
         self.__set_xcoms(context=context)
 
-        if return_code != 0:
-            raise Exception(
-                "The dbt command can't be executed successfully."
-                f" Error: {stderr or 'Check details above.'}"
+        if dbt_run_result.get('return_code', None):
+            raise RuntimeError(
+                "Error on executing dbt command. Check above logs for more details."
             )
 
         return self.return_values

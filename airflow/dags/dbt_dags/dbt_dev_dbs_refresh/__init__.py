@@ -4,7 +4,7 @@ from airflow.models import Variable
 from airflow.decorators import dag, task
 from dag_owners.owners import get_owner
 from deel_custom_packages.utils.slack_utils import slack
-from deel_custom_packages.operators.bash import CustomBashOperator
+from deel_custom_packages.operators.dbt import DbtCoreOperator
 from airflow.utils.trigger_rule import TriggerRule
 from deel_custom_packages.utils.os_utils import (
     get_current_folder_name,
@@ -85,9 +85,9 @@ def main():
 
             dbt_flags = " ".join(comparison_results[action])
 
-            CustomBashOperator(
+            DbtCoreOperator(
                 task_id=f"internal_dbt_{action}",
-                bash_command=f"dbt {action} --select {dbt_flags} --target dev_refresh",
+                dbt_command=f"dbt {action} --select {dbt_flags} --target dev_refresh",
             ).execute(context)
 
         (

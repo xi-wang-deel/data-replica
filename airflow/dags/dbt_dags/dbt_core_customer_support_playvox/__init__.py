@@ -8,10 +8,10 @@ from airflow.operators.python import PythonOperator
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 from dag_owners.owners import get_owner
 from deel_custom_packages.operators.playvox import PlayvoxOperator
-from deel_custom_packages.operators.bash import CustomBashOperator
+from deel_custom_packages.operators.dbt import DbtCoreOperator
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.utils.slack_utils import slack
-from deel_custom_packages.utils.dbt_utils import DBT_CONFIG, download_latest_manifest
+from deel_custom_packages.utils.dbt_utils import DBT_CONFIG, download_latest_manifest, dbt_post_execution_callback
 from deel_custom_packages.utils.snowflake_utils import (
     check_table_duplicates,
     remove_table_duplicates,
@@ -89,12 +89,13 @@ stage_playvox = SnowflakeOperator(
 
 tags = " tag:".join(["playvox"])
 
-dbt_build = CustomBashOperator(
+dbt_build = DbtCoreOperator(
     dag=dag,
     execution_timeout=timedelta(minutes=60),
     task_id="dbt_build",
-    bash_command=f"dbt --use-experimental-parser build -s tag:{tags} {DBT_CONFIG} --target {TARGET_WAREHOUSE}",
-    on_failure_callback=slack.send_dbt_failure_alert
+    dbt_command=f"dbt --use-experimental-parser build -s tag:{tags} {DBT_CONFIG} --target {TARGET_WAREHOUSE}",
+    on_failure_callback=dbt_post_execution_callback,
+    on_success_callback=dbt_post_execution_callback
 )
 
 remove_duplicates = PythonOperator(

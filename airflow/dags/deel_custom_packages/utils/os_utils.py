@@ -33,7 +33,7 @@ class OSUtils:
             None
         """
         log.info(f"Removing {path} from Airflow local storage.")
-        shutil.rmtree(path, ignore_errors=False)
+        shutil.rmtree(path, ignore_errors=True)
 
     @staticmethod
     def list_files(path: str, pattern: str = "*") -> list:

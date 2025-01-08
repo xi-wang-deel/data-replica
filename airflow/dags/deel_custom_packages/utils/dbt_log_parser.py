@@ -1,5 +1,6 @@
 import json
 import logging
+import os
 
 import pandas as pd
 from deel_custom_packages.utils.dbt_manifest_data_model import Manifest
@@ -175,6 +176,13 @@ class DBTLogParser:
 
     def dbt_log_parser(self):
         logging.info("Parsing Manifest and run_results!")
+
+        if not os.path.exists(self.manifest_file_path):
+            raise RuntimeError(
+                f"The manifest file was not found at {self.manifest_file_path}, "
+                "it usually happens when the dbt model was not executed, "
+                "please check the execution logs."
+            )
 
         with open(self.manifest_file_path) as fh:
             data = json.load(fh)
