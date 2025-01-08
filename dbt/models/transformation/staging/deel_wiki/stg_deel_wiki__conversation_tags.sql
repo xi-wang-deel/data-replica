@@ -4,7 +4,7 @@
   config(
     materialized = 'view',
     schema = 'deel_wiki',
-    tags = ['bi_daily']
+    tags = ['hourly']
   )
 }}
 

@@ -4,7 +4,7 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'deel_ai',
-    tags = ['bi_daily']
+    tags = ['hourly']
 ) }}
 
 -- conversation per user, org, user_category, worker_type and date

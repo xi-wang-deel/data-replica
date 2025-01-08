@@ -3,7 +3,7 @@
 {{ config(
     materialized = 'view',
     schema = 'data_science_deel',
-    tags = ['ds_daily']
+    tags = ['hourly']
 ) }}
 
 with final as (

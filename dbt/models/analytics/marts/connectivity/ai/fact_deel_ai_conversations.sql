@@ -5,7 +5,7 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     materialized = 'table',
     schema = 'deel_ai',
-    tags = ['bi_daily']
+    tags = ['hourly']
   )
 }}
 
