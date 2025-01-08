@@ -31,6 +31,10 @@ models:
         description: |
           {{ doc("stg_deel_wiki__conversation_tags__items_in_interest") }}
 
+      - name: is_product_interest
+        description: |
+          {{ doc("stg_deel_wiki__conversation_tags__is_product_interest") }}
+
       - name: business_lines
         description: |
           {{ doc("stg_deel_wiki__conversation_tags__business_lines") }}

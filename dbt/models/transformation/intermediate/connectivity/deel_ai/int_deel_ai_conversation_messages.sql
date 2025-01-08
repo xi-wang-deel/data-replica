@@ -31,6 +31,7 @@ conversation_tags as (
     select
         conversation_content_id,
         items_in_interest,
+        is_product_interest,
         business_lines,
         country_codes,
         is_tagged
@@ -49,6 +50,18 @@ conversation_chat_support_tags as (
         reason_for_chat,
         is_chat_support_tagged
     from {{ ref('stg_deel_wiki__conversation_chat_support_tags') }}
+
+),
+
+conversation_internal_tags as (
+
+    select
+        conversation_id,
+        is_personal_question,
+        is_sop_related,
+        sop_required,
+        is_internal_tagged
+    from {{ ref('stg_deel_wiki__conversation_internal_tags') }}
 
 ),
 
@@ -90,6 +103,7 @@ final as (
         tags.business_lines,
         tags.country_codes,
         chat_support_tags.reason_for_chat,
+        internal_tags.sop_required,
 
         -- Numerics
         messages.feedback_score,
@@ -108,12 +122,16 @@ final as (
         messages.is_question_answered,
         messages.is_gpt_type_advanced,
         messages.is_answer_cached,
+        tags.is_product_interest,
         tags.is_tagged,
         chat_support_tags.has_asked_for_documents,
         chat_support_tags.has_asked_for_knowledge,
         chat_support_tags.has_flagged_problem,
         chat_support_tags.has_wanted_perform_action,
         chat_support_tags.is_chat_support_tagged,
+        internal_tags.is_personal_question,
+        internal_tags.is_sop_related,
+        internal_tags.is_internal_tagged,
         conversation_content_rank = 1 as is_first_question_in_conversation,
         conversation_content_rank_desc = 1 as is_last_question_in_conversation,
 
@@ -136,6 +154,8 @@ final as (
             on messages.conversation_content_id = tags.conversation_content_id
         left join conversation_chat_support_tags as chat_support_tags
             on conversations.conversation_id = chat_support_tags.conversation_id
+        left join conversation_internal_tags as internal_tags
+            on conversations.conversation_id = internal_tags.conversation_id
 
 )
 

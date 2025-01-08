@@ -32,6 +32,17 @@ item_in_interest as (
 
 ),
 
+is_product_interest as (
+
+    select
+        parsed_json.conversation_content_id,
+        boolor_agg(f.value::string) as is_product_interest_raw  -- true if at least one is true
+    from parsed_json,
+        lateral flatten(input => tag_json:is_product_interest) as f
+    group by 1
+
+),
+
 line_of_business as (
 
     select
@@ -64,6 +75,7 @@ final as (
         parsed_json.tag_json,
         nullif(region.regions_raw, '') as country_codes,
         nullif(item_in_interest.item_in_interest_raw, '') as items_in_interest,
+        is_product_interest.is_product_interest_raw as is_product_interest,
         nullif(line_of_business.line_of_business_raw, '') as business_lines_raw,
         case
             when business_lines_raw in ('employer of record, eor', 'eor, employer of record') then 'eor'
@@ -84,9 +96,9 @@ final as (
         parsed_json.created_at
     from parsed_json
         left join item_in_interest on parsed_json.conversation_content_id = item_in_interest.conversation_content_id
+        left join is_product_interest on parsed_json.conversation_content_id = is_product_interest.conversation_content_id
         left join line_of_business on parsed_json.conversation_content_id = line_of_business.conversation_content_id
         left join region on parsed_json.conversation_content_id = region.conversation_content_id
-
 
 )
 

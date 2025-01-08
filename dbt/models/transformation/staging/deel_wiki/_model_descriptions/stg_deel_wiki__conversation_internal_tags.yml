@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: stg_deel_wiki__conversation_internal_tags
+    config:
+      group: data_science
+    description: |
+      This table stores tags of the conversation contents for internal Deel AI conversations.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__pk") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: conversation_id
+        description: |
+          {{ doc("deel_wiki_conversation_content__conversation_id") }}
+
+      - name: question
+        description: |
+          {{ doc("deel_wiki_conversation_content__question") }}
+
+      - name: is_personal_question
+        description: |
+          {{ doc("stg_deel_wiki__conversation_internal_tags__is_personal_question") }}
+
+      - name: is_sop_related
+        description: |
+          {{ doc("stg_deel_wiki__conversation_internal_tags__is_sop_related") }}
+
+      - name: sop_required
+        description: |
+          {{ doc("stg_deel_wiki__conversation_internal_tags__sop_required") }}
+
+      - name: is_internal_tagged
+        description: |
+          {{ doc("stg_deel_wiki__conversation_internal_tags__is_internal_tagged") }}
+
+      - name: tag_created_at
+        description: |
+          {{ doc("common_fields__created_at") }}

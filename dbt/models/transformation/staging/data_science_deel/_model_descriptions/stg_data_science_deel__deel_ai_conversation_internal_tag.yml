@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: stg_data_science_deel__deel_ai_conversation_internal_tag
+    config:
+      group: data_science
+    description: |
+      Available tags for Deel AI internal conversations
+    columns:
+      - name: conversation_id
+        description: |
+          {{ doc("stg_data_science_deel__deel_ai_conversation_internal_tag__conversation_id") }}
+        data_tests:
+          - not_null
+          - unique

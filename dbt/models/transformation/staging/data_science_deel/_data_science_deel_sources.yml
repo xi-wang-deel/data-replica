@@ -6,6 +6,7 @@ sources:
     tables:
       - name: data_science_test_enriched
       - name: deel_ai_conversation_chat_support_tag
+      - name: deel_ai_conversation_internal_tag
       - name: deel_ai_conversation_tag
       - name: org_churn_prediction
       - name: product_recs_v1

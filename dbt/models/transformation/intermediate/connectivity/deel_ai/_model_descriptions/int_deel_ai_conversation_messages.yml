@@ -165,6 +165,10 @@ models:
         description: |
           {{ doc("deel_wiki_conversation_content__is_cached") }}
 
+      - name: is_product_interest
+        description: |
+          {{ doc("stg_deel_wiki__conversation_tags__is_product_interest") }}
+
       - name: is_tagged
         description: |
           {{ doc("stg_deel_wiki__conversation_tags__is_tagged") }}
@@ -192,6 +196,22 @@ models:
       - name: is_chat_support_tagged
         description: |
           {{ doc("stg_deel_wiki__conversation_chat_support_tags__is_chat_support_tagged") }}
+
+      - name: is_personal_question
+        description: |
+          {{ doc("stg_deel_wiki__conversation_internal_tags__is_personal_question") }}
+
+      - name: is_sop_related
+        description: |
+          {{ doc("stg_deel_wiki__conversation_internal_tags__is_sop_related") }}
+
+      - name: sop_required
+        description: |
+          {{ doc("stg_deel_wiki__conversation_internal_tags__sop_required") }}
+
+      - name: is_internal_tagged
+        description: |
+          {{ doc("stg_deel_wiki__conversation_internal_tags__is_internal_tagged") }}
 
       - name: is_first_question_in_conversation
         description: |

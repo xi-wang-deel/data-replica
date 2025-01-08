@@ -8,6 +8,10 @@ Business lines associated with the conversation content.
 A list of interests associated with the conversation content.
 {% enddocs %}
 
+{% docs stg_deel_wiki__conversation_tags__is_product_interest %}
+A boolean indication whether the user seems interested in acquiring new products.
+{% enddocs %}
+
 {% docs stg_deel_wiki__conversation_tags__country_codes %}
 Country codes associated with the conversation content.
 {% enddocs %}
