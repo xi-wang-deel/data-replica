@@ -4996,3 +4996,91 @@ models:
       - name: eor_country_meal_voucher_fee_usd
         description: |
             {{ doc("stg_deel_public__eor_country_data__meal_voucher_fee_usd") }}
+
+      - name: incentive_plan_id
+        description: |
+          {{ doc("stg_deel_eor_experience__incentive_plans__incentive_plan_id") }}
+
+      - name: incentive_plan_agreement_template_instance_id
+        description: |
+          {{ doc("stg_deel_eor_experience__incentive_plans__agreement_template_instance_id") }}
+
+      - name: incentive_plan_deposit_invoice_id
+        description: |
+          {{ doc("stg_deel_eor_experience__incentive_plans__deposit_invoice_id") }}
+
+      - name: incentive_plan_jira_issue_id
+        description: |
+          {{ doc("stg_deel_eor_experience__incentive_plans__jira_issue_id") }}
+
+      - name: incentive_plan_rejected_by_user_id
+        description: |
+          {{ doc("stg_deel_eor_experience__incentive_plans__rejected_by_user_id") }}
+
+      - name: incentive_plan_conditions
+        description: |
+          {{ doc("stg_deel_eor_experience__incentive_plans__conditions") }}
+
+      - name: incentive_plan_deel_signature
+        description: |
+          {{ doc("stg_deel_eor_experience__incentive_plans__deel_signature") }}
+
+      - name: incentive_plan_deposit_amount
+        description: |
+          {{ doc("stg_deel_eor_experience__incentive_plans__deposit_amount") }}
+
+      - name: incentive_plan_employee_signature
+        description: |
+          {{ doc("stg_deel_eor_experience__incentive_plans__employee_signature") }}
+
+      - name: max_amount
+        description: |
+          {{ doc("stg_deel_eor_experience__incentive_plans__max_amount") }}
+
+      - name: rejection_reason
+        description: |
+          {{ doc("stg_deel_eor_experience__incentive_plans__rejection_reason") }}
+
+      - name: sales_quota_details
+        description: |
+          {{ doc("stg_deel_eor_experience__incentive_plans__sales_quota_details") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_eor_experience__incentive_plans__status") }}
+
+      - name: timeframe
+        description: |
+          {{ doc("stg_deel_eor_experience__incentive_plans__timeframe") }}
+
+      - name: title
+        description: |
+          {{ doc("stg_deel_eor_experience__incentive_plans__title") }}
+
+      - name: agreement_sent_at
+        description: |
+          {{ doc("stg_deel_eor_experience__incentive_plans__agreement_sent_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_eor_experience__incentive_plans__created_at") }}
+
+      - name: deel_signed_at
+        description: |
+          {{ doc("stg_deel_eor_experience__incentive_plans__deel_signed_at") }}
+
+      - name: effective_date
+        description: |
+          {{ doc("stg_deel_eor_experience__incentive_plans__effective_date") }}
+
+      - name: employee_signed_at
+        description: |
+          {{ doc("stg_deel_eor_experience__incentive_plans__employee_signed_at") }}
+
+      - name: rejected_at
+        description: |
+          {{ doc("stg_deel_eor_experience__incentive_plans__rejected_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_eor_experience__incentive_plans__updated_at") }}

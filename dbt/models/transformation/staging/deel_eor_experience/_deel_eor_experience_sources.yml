@@ -27,6 +27,7 @@ sources:
       - name: eor_employee_agreement_template_details
       - name: employment_verification_letter_requests
       - name: fixed_adjustments
+      - name: incentive_plans
       - name: organization_settings
       - name: payroll_verification_details
       - name: taxreduction

@@ -198,6 +198,12 @@ final as (
         qvl.is_ai_validation_task_5_passed,
         qvl.is_ai_validation_task_38_passed,
 
+        -- Incentive Plan Fields
+        ip.incentive_plan_id,
+        ip.incentive_plan_type,
+        {{ dbt_utils.star(from=ref('stg_deel_eor_experience__incentive_plans'), except=['incentive_plan_id', 'eor_sow_id', 'incentive_plan_type'],
+                          relation_alias = 'ip', prefix = 'INCENTIVE_PLAN_') }},
+
         -- To consider: Should we add organization-level fields?
 
         {{ dbt_greatest(['ec.updated_at', 'ec.sow_updated_at', 'ec.employee_profile_updated_at']
@@ -230,6 +236,8 @@ final as (
             on ec.eor_contract_id = tax.eor_contract_id
         left join {{ ref('int_eor_quote_validation_logs') }} as qvl
             on ec.eor_contract_id = qvl.eor_contract_id
+        left join {{ ref('stg_deel_eor_experience__incentive_plans') }} as ip
+            on ec.active_eor_sow_id = ip.eor_sow_id -- Should be unique
         left join benefits_flags as bf
             on ec.contract_id = bf.contract_id
         left join org_first_eor_contract_activity as org_act
