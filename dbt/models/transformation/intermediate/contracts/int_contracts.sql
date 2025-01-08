@@ -944,6 +944,7 @@ final as (
             on
                 contracts.contract_id = ws_pending.contract_id
                 and ws_pending.status = 'pending'
+                and work_statments.work_statement_id not in ('1641701', '1295272', '1533442', '1613750')
         left join {{ ref('stg_deel_public__i9_sections_2') }} as i9_sections_2
             on contracts.employee_contract_id = i9_sections_2.contract_id
         left join {{ ref('stg_deel_public__i9_sections_1') }} as i9_sections_1
