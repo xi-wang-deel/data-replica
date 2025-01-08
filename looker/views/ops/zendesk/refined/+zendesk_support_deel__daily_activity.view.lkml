@@ -29,6 +29,10 @@ view: +zendesk_support_deel__daily_activity {
     fields: [calendar_date_date, ticket_link, assigned_agent, frt_falcon_flags, nrt_falcon_flags, tpt_falcon_flags]
   }
 
+  set: escalation_detail {
+    fields: [calendar_date_date, ticket_link, assigned_agent, group_assigned_category, escalations_to_zd, escalations_to_jira, incorrect_escalations_to_zd, incorrect_escalations_to_jira]
+  }
+
 
 #}
 
@@ -1164,13 +1168,40 @@ view: +zendesk_support_deel__daily_activity {
     drill_fields: [falcon_flag_detail*]
   }
 
-  measure: count_falcon_reflags {
-    label: "Count All Falcon Reflags"
-    description: "Count of all Falcon reflags. The same ticket can flag multiple days in a row, for either FRT, NRT or TPT. Each of the these are counted separately here."
-    group_label: "Falcon Overdue Counts"
-    type: number
-    sql: ${count_frt_falcon_reflag} + ${count_nrt_falcon_reflag} + ${count_tpt_falcon_reflag} ;;
-    drill_fields: [falcon_flag_detail*]
+  measure: sum_escalations_to_zd {
+    label: "Count Escalations to Zendesk"
+    description: "Count of all escalations that have been made to Zendesk."
+    group_label: "Escalations"
+    type: sum
+    sql: ${escalations_to_zd} ;;
+    drill_fields: [escalation_detail*]
+  }
+
+  measure: sum_escalations_to_jira {
+    label: "Count Escalations to Jira"
+    description: "Count of all escalations that have been made to Jira."
+    group_label: "Escalations"
+    type: sum
+    sql: ${escalations_to_jira} ;;
+    drill_fields: [escalation_detail*]
+  }
+
+  measure: sum_incorrect_escalations_to_zd {
+    label: "Count Incorrect Escalations to Zendesk"
+    description: "Count of all incorrect escalations that have been made to Zendesk."
+    group_label: "Escalations"
+    type: sum
+    sql: ${incorrect_escalations_to_zd} ;;
+    drill_fields: [escalation_detail*]
+  }
+
+  measure: sum_incorrect_escalations_to_jira {
+    label: "Count Incorrect Escalations to Jira"
+    description: "Count of all incorrect escalations that have been made to Jira."
+    group_label: "Escalations"
+    type: sum
+    sql: ${incorrect_escalations_to_jira} ;;
+    drill_fields: [escalation_detail*]
   }
 
   #}

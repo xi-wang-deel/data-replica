@@ -31,6 +31,7 @@ view: +fact_ops_agent_activity_daily {
 
 #{
   dimension: zd_tickets_with_frt_falcon_flag {
+    hidden: yes
     label: "# FRT Falcon Flag Tickets"
     group_label: "ZD Falcon Overdue Flags"
     type: number
@@ -42,6 +43,7 @@ view: +fact_ops_agent_activity_daily {
   }
 
   dimension: zd_tickets_with_nrt_falcon_flag {
+    hidden: yes
     label: "# NRT Falcon Flag Tickets"
     group_label: "ZD Falcon Overdue Flags"
     type: number
@@ -53,6 +55,7 @@ view: +fact_ops_agent_activity_daily {
   }
 
   dimension: zd_tickets_with_tpt_falcon_flag {
+    hidden: yes
     label: "# TPT Falcon Flag Tickets"
     group_label: "ZD Falcon Overdue Flags"
     type: number
@@ -64,6 +67,7 @@ view: +fact_ops_agent_activity_daily {
   }
 
   dimension: zd_tickets_with_frt_falcon_reflag {
+    hidden: yes
     label: "# FRT Falcon Reflag Tickets"
     group_label: "ZD Falcon Overdue Reflags"
     type: number
@@ -74,6 +78,7 @@ view: +fact_ops_agent_activity_daily {
   }
 
   dimension: zd_tickets_with_nrt_falcon_reflag {
+    hidden: yes
     label: "# NRT Falcon Reflag Tickets"
     group_label: "ZD Falcon Overdue Reflags"
     type: number
@@ -84,6 +89,7 @@ view: +fact_ops_agent_activity_daily {
   }
 
   dimension: zd_tickets_with_tpt_falcon_reflag {
+    hidden: yes
     label: "# TPT Falcon Reflag Tickets"
     group_label: "ZD Falcon Overdue Reflags"
     type: number
@@ -91,6 +97,20 @@ view: +fact_ops_agent_activity_daily {
     description: "Number of tickets the agent has had a TPT REFLAG on this day.
     This means that the ticket breached TPT at least 24 hours ago and is still unsolved. Every day that the ticket remains unsolved will count as a flag towards the agent.
     The associated agent is the person who was assigned to the ticket at the end of the day that the flag happened."
+  }
+
+  dimension: zd_escalations {
+    hidden: yes
+    type: number
+    sql: ${zd_escalations_to_zd} + ${zd_escalations_to_jira} ;;
+    description: "Number of escalations made by this agent on this day"
+  }
+
+  dimension: zd_incorrect_escalations {
+    hidden: yes
+    type: number
+    sql: ${zd_incorrect_escalations_to_zd} + ${zd_incorrect_escalations_to_jira} ;;
+    description: "Number of escalations that are declined (incorrect) made by this agent on this day"
   }
 #}
 
@@ -122,6 +142,15 @@ view: +fact_ops_agent_activity_daily {
     type: sum
     sql: ${zd_tickets_solved} ;;
     description: "Number of tickets solved by the agent (and not reopened again)"
+  }
+
+  measure: pct_assigned_tickets_solved {
+    label: "% Solved"
+    group_label: "ZD Actions"
+    type: number
+    sql: ${sum_zd_tickets_solved} / nullif(${sum_zd_tickets_assigned}, 0) ;;
+    description: "Percentage of tickets assigned to this agent that were solved by this agent"
+    value_format_name: percent_2
   }
 
   measure: sum_zd_tickets_with_csat {
@@ -194,6 +223,7 @@ view: +fact_ops_agent_activity_daily {
     type: number
     sql: ${sum_zd_csat_total}/nullif(${sum_zd_tickets_with_csat}, 0) ;;
     description: "Average Zendesk CSAT score"
+    value_format_name: decimal_2
   }
 
   measure: avg_zd_qa_score {
@@ -202,6 +232,7 @@ view: +fact_ops_agent_activity_daily {
     type: number
     sql: ${sum_zd_qa_score_total}/nullif(${sum_zd_tickets_with_qa}, 0) ;;
     description: "Average Zendesk QA score"
+    value_format_name: decimal_2
   }
 
   measure: sum_zd_frt_breaches {
@@ -583,6 +614,24 @@ view: +fact_ops_agent_activity_daily {
     group_label: "ZD SLA Breaches"
   }
 
+  measure: pct_zd_frt_adhered_responses {
+    label: "% ZD FRT Response Adherence"
+    type: number
+    value_format_name: percent_2
+    sql: 1- ${pct_zd_frt_breached_responses} ;;
+    description: "Percentage of ZD replies with FRT SLA adhered to"
+    group_label: "ZD SLA Fulfillments"
+  }
+
+  measure: pct_zd_nrt_adhered_responses {
+    label: "% ZD NRT Response Adherence"
+    type: number
+    value_format_name: percent_2
+    sql: 1- ${pct_zd_nrt_breached_responses} ;;
+    description: "Percentage of ZD replies with NRT SLA adhered to"
+    group_label: "ZD SLA Fulfillments"
+  }
+
   measure: avg_business_seconds_used_to_fulfill_zd_frt {
     label: "Avg FRT (Business Seconds)"
     type: number
@@ -635,6 +684,72 @@ view: +fact_ops_agent_activity_daily {
     sql: ${avg_business_seconds_used_to_fulfill_zd_nrt}/3600.0 ;;
     description: "Average next reply time in business hours on replies sent by the agent"
     group_label: "ZD Metric Times"
+  }
+
+  measure: sum_zd_escalations_to_zd {
+    label: "Total # Escalations to ZD"
+    group_label: "ZD Escalations"
+    type: sum
+    sql: ${zd_escalations_to_zd} ;;
+    description: "Number of escalations made from Zendesk tickets to other Zendesk tickets"
+  }
+
+  measure: sum_zd_incorrect_escalations_to_zd {
+    label: "Total # Incorrect Escalations to ZD"
+    group_label: "ZD Escalations"
+    type: sum
+    sql: ${zd_incorrect_escalations_to_zd} ;;
+    description: "Number of incorrect escalations made from Zendesk tickets to other Zendesk tickets"
+  }
+
+  measure: sum_zd_escalations_to_jira {
+    label: "Total # Escalations to Jira"
+    group_label: "ZD Escalations"
+    type: sum
+    sql: ${zd_escalations_to_jira} ;;
+    description: "Number of escalations made from Zendesk tickets to Jira"
+  }
+
+  measure: sum_zd_incorrect_escalations_to_jira {
+    label: "Total # Incorrect Escalations to Jira"
+    group_label: "ZD Escalations"
+    type: sum
+    sql: ${zd_incorrect_escalations_to_jira} ;;
+    description: "Number of escalations made from Zendesk tickets to Jira"
+  }
+
+  measure: sum_zd_escalations {
+    label: "Total # Escalations"
+    group_label: "ZD Escalations"
+    type: sum
+    sql: ${zd_escalations} ;;
+    description: "Number of escalations made from Zendesk tickets to Jira or Zendesk"
+  }
+
+  measure: sum_zd_incorrect_escalations {
+    label: "Total # Incorrect Escalations"
+    group_label: "ZD Escalations"
+    type: sum
+    sql: ${zd_incorrect_escalations} ;;
+    description: "Number of incorrect escalations made from Zendesk tickets to Jira or Zendesk"
+  }
+
+  measure: pct_assigned_tickets_escalated {
+    label: "Escalation Rate"
+    group_label: "ZD Escalations"
+    type: number
+    sql: ${sum_zd_escalations} / nullif(${sum_zd_tickets_assigned}, 0);;
+    description: "Proportion of tickets assigned to the agent that were escalated by the agent."
+    value_format_name: percent_2
+  }
+
+  measure: pct_incorrect_escalations {
+    label: "Incorrect Escalation Rate"
+    group_label: "ZD Escalations"
+    type: number
+    sql: ${sum_zd_incorrect_escalations} / nullif(${sum_zd_escalations}, 0);;
+    description: "Proportion of escalations by the agent that were incorrect"
+    value_format_name: percent_2
   }
 
 #}

@@ -241,6 +241,34 @@ view: zendesk_support_deel__daily_activity {
       description: "True if Ticket is transferring from this group category to another tomorrow"
     }
 
+    dimension: escalations_to_zd {
+      type: number
+      hidden: yes
+      sql: ${TABLE}.escalations_to_zd ;;
+      description: "Number of escalations made to other Zendesk tickets on this day"
+    }
+
+    dimension: escalations_to_jira {
+      type: number
+      hidden: yes
+      sql: ${TABLE}.escalations_to_jira ;;
+      description: "Number of escalations made to Jira on this day"
+    }
+
+    dimension: incorrect_escalations_to_zd {
+      type: number
+      hidden: yes
+      sql: ${TABLE}.incorrect_escalations_to_zd ;;
+      description: "Number of incorrect escalations made to other Zendesk tickets on this day"
+    }
+
+    dimension: incorrect_escalations_to_jira {
+      type: number
+      hidden: yes
+      sql: ${TABLE}.incorrect_escalations_to_jira ;;
+      description: "Number of incorrect escalations made to Jira on this day"
+    }
+
 
 #}
   }

@@ -108,6 +108,7 @@ view: fact_ops_agent_activity_daily {
   }
 
   dimension: zd_tickets_assigned {
+    hidden: yes
     label: "# Tickets Assigned"
     group_label: "ZD Actions"
     type: number
@@ -116,6 +117,7 @@ view: fact_ops_agent_activity_daily {
   }
 
   dimension: zd_tickets_solved {
+    hidden: yes
     label: "# Tickets Solved"
     group_label: "ZD Actions"
     type: number
@@ -124,6 +126,7 @@ view: fact_ops_agent_activity_daily {
   }
 
   dimension: zd_tickets_with_csat {
+    hidden: yes
     label: "# Tickets with CSAT"
     group_label: "ZD CSAT"
     type: number
@@ -132,6 +135,7 @@ view: fact_ops_agent_activity_daily {
   }
 
   dimension: zd_tickets_with_positive_csat {
+    hidden: yes
     label: "# Positive CSAT Tickets"
     group_label: "ZD CSAT"
     type: number
@@ -140,6 +144,7 @@ view: fact_ops_agent_activity_daily {
   }
 
   dimension: zd_tickets_with_neutral_csat {
+    hidden: yes
     label: "# Neutral CSAT Tickets"
     group_label: "ZD CSAT"
     type: number
@@ -148,6 +153,7 @@ view: fact_ops_agent_activity_daily {
   }
 
   dimension: zd_tickets_with_negative_csat {
+    hidden: yes
     label: "# Negative CSAT Tickets"
     group_label: "ZD CSAT"
     type: number
@@ -156,6 +162,7 @@ view: fact_ops_agent_activity_daily {
   }
 
   dimension: zd_tickets_with_qa {
+    hidden: yes
     label: "# Tickets with QA"
     group_label: "ZD QA"
     type: number
@@ -164,6 +171,7 @@ view: fact_ops_agent_activity_daily {
   }
 
   dimension: zd_tickets_with_passed_qa {
+    hidden: yes
     label: "# Passed QA Tickets"
     group_label: "ZD QA"
     type: number
@@ -172,6 +180,7 @@ view: fact_ops_agent_activity_daily {
   }
 
   dimension: zd_handlings {
+    hidden: yes
     label: "# Ticket Handlings"
     group_label: "ZD Actions"
     type: number
@@ -188,6 +197,7 @@ view: fact_ops_agent_activity_daily {
   }
 
   dimension: zd_avg_csat_score {
+    hidden: yes
     label: "Avg Daily CSAT Score"
     group_label: "ZD CSAT"
     type: number
@@ -204,6 +214,7 @@ view: fact_ops_agent_activity_daily {
   }
 
   dimension: zd_avg_qa_score {
+    hidden: yes
     label: "Avg Daily QA Score"
     group_label: "ZD QA"
     type: number
@@ -212,6 +223,7 @@ view: fact_ops_agent_activity_daily {
   }
 
   dimension: zd_frt_breaches {
+    hidden: yes
     label: "# ZD FRT Breaches"
     group_label: "ZD SLA Breaches"
     type: number
@@ -220,6 +232,7 @@ view: fact_ops_agent_activity_daily {
   }
 
   dimension: zd_nrt_breaches {
+    hidden: yes
     label: "# ZD NRT Breaches"
     group_label: "ZD SLA Breaches"
     type: number
@@ -228,6 +241,7 @@ view: fact_ops_agent_activity_daily {
   }
 
   dimension: zd_tpt_breaches {
+    hidden: yes
     label: "# ZD TPT Breaches"
     group_label: "ZD SLA Breaches"
     type: number
@@ -236,6 +250,7 @@ view: fact_ops_agent_activity_daily {
   }
 
   dimension: zd_trt_breaches {
+    hidden: yes
     label: "# ZD TRT Breaches"
     group_label: "ZD SLA Breaches"
     type: number
@@ -280,6 +295,7 @@ view: fact_ops_agent_activity_daily {
   }
 
   dimension: zd_frt_fulfillments {
+    hidden: yes
     label: "# ZD FRT Fulfillments"
     group_label: "ZD SLA Fulfillments"
     type: number
@@ -288,6 +304,7 @@ view: fact_ops_agent_activity_daily {
   }
 
   dimension: zd_nrt_fulfillments {
+    hidden: yes
     label: "# ZD NRT Fulfillments"
     group_label: "ZD SLA Fulfillments"
     type: number
@@ -296,6 +313,7 @@ view: fact_ops_agent_activity_daily {
   }
 
   dimension: zd_tpt_fulfillments {
+    hidden: yes
     label: "# ZD TPT Fulfillments"
     group_label: "ZD SLA Fulfillments"
     type: number
@@ -304,6 +322,7 @@ view: fact_ops_agent_activity_daily {
   }
 
   dimension: zd_trt_fulfillments {
+    hidden: yes
     label: "# ZD TRT Fulfillments"
     group_label: "ZD SLA Fulfillments"
     type: number
@@ -312,6 +331,7 @@ view: fact_ops_agent_activity_daily {
   }
 
   dimension: zd_total_business_seconds_used_to_fulfill_frt {
+    hidden: yes
     label: "ZD FRT Business Seconds"
     group_label: "ZD Metric Times"
     type: number
@@ -320,6 +340,7 @@ view: fact_ops_agent_activity_daily {
   }
 
   dimension: zd_total_business_seconds_used_to_fulfill_nrt {
+    hidden: yes
     label: "ZD NRT Business Seconds"
     group_label: "ZD Metric Times"
     type: number
@@ -328,6 +349,7 @@ view: fact_ops_agent_activity_daily {
   }
 
   dimension: zd_total_business_seconds_used_to_fulfill_tpt {
+    hidden: yes
     label: "ZD TPT Business Seconds"
     group_label: "ZD Metric Times"
     type: number
@@ -336,6 +358,7 @@ view: fact_ops_agent_activity_daily {
   }
 
   dimension: zd_total_business_seconds_used_to_fulfill_trt {
+    hidden: yes
     label: "ZD TRT Business Seconds"
     group_label: "ZD Metric Times"
     type: number
@@ -344,6 +367,7 @@ view: fact_ops_agent_activity_daily {
   }
 
   dimension: zd_public_comments {
+    hidden: yes
     label: "# ZD Public Comments"
     group_label: "ZD Comments"
     type: number
@@ -352,6 +376,7 @@ view: fact_ops_agent_activity_daily {
   }
 
   dimension: zd_internal_comments {
+    hidden: yes
     label: "# ZD Internal Comments"
     group_label: "ZD Comments"
     type: number
@@ -445,7 +470,36 @@ view: fact_ops_agent_activity_daily {
     description: "Number of tickets the agent is assigned to this day that have breached the TPT SLA on a previous day and still not been solved."
   }
 
+  dimension: zd_escalations_to_zd {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.zd_escalations_to_zd ;;
+    description: "Number of escalations to ZD tickets made by this agent on this day"
+  }
+
+  dimension: zd_escalations_to_jira {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.zd_escalations_to_jira ;;
+    description: "Number of escalations to Jira issues made by this agent on this day"
+  }
+
+  dimension: zd_incorrect_escalations_to_zd {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.zd_incorrect_escalations_to_zd ;;
+    description: "Number of escalations to ZD tickets that are declined (incorrect) made by this agent on this day"
+  }
+
+  dimension: zd_incorrect_escalations_to_jira {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.zd_incorrect_escalations_to_jira ;;
+    description: "Number of escalations to Jira issues that are declined (incorrect) made by this agent on this day"
+  }
+
   dimension: jira_issues_assigned {
+    hidden: yes
     label: "# Issues Assigned"
     group_label: "Jira Actions"
     type: number
@@ -454,6 +508,7 @@ view: fact_ops_agent_activity_daily {
   }
 
   dimension: jira_issues_finally_resolved {
+    hidden: yes
     label: "# Issues Resolved"
     group_label: "Jira Actions"
     type: number
@@ -462,6 +517,7 @@ view: fact_ops_agent_activity_daily {
   }
 
   dimension: jira_handlings {
+    hidden: yes
     label: "# Issue Handlings"
     group_label: "Jira Actions"
     type: number

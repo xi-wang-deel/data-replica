@@ -3413,20 +3413,44 @@ view: tickets{
       description: "Number of days that the ticket has been flagged by Falcon. This means that the ticket has been unactioned for this many days, despite being raised in Falcon."
     }
 
-  dimension_group: first_assigned_at {
-    label: "First Assigned"
-    type: time
-    datatype: timestamp
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-    ]
-    sql: ${TABLE}.first_assigned_at ;;
-    description: "Timestamp when the ticket was first assigned to an agent"
-  }
+    dimension_group: first_assigned_at {
+      label: "First Assigned"
+      type: time
+      datatype: timestamp
+      timeframes: [
+        raw,
+        time,
+        date,
+        week,
+        month,
+      ]
+      sql: ${TABLE}.first_assigned_at ;;
+      description: "Timestamp when the ticket was first assigned to an agent"
+    }
+
+    dimension: handlings {
+      label: "Number of Handlings"
+      group_label: "Assignments and Handlings"
+      type: number
+      sql: ${TABLE}.handlings ;;
+      description: "Number of handlings that have taken place on the ticket. A handling takes into account status and assignee changes."
+    }
+
+    dimension: assignments {
+      label: "Number of Assignments"
+      group_label: "Assignments and Handlings"
+      type: number
+      sql: ${TABLE}.assignments ;;
+      description: "Number of assignments on the ticket, including the first one. Agents can be assigned multiple times so this can be higher than the number of assigned agents."
+    }
+
+    dimension: distinct_assignees {
+      label: "Number of Distinct Assignees"
+      group_label: "Assignments and Handlings"
+      type: number
+      sql: ${TABLE}.distinct_assignees ;;
+      description: "Number of distinct assignees who have been assigned to the ticket."
+    }
 
 #}
 

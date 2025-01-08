@@ -552,8 +552,6 @@ view: +tickets {
     description: "True if First Reply Time or Resolution Time was breached at least once."
   }
 
-
-
   dimension: hours_between_ticket_breached_and_following_status_update {
     label: "TPT First Status Update after Breach Hs"
     group_label: "SLAs - Actions after Breach"
@@ -1190,31 +1188,6 @@ view: +tickets {
   }
 
 
-  ######## Calculation for CSM Inboxes
-
-  #dimension: csm_minutes_to_first_response {
-  #  group_label: "CS Ops dimensions"
-  #  type: number
-  #  #value_format: "0.00"
-  #  sql: 1.00 * TIMESTAMPDIFF(minute,${created_raw}, ${tickets_history_fact.first_response_raw}) ;;
-  #  description: "Minutes between ticket received & CSM FRT"
-  #}
-
-  #dimension: csm_minutes_seconds_to_first_response {
-  #  group_label: "CS Ops dimensions"
-  #  type: number
-  #  value_format: "[hh]:mm:ss"
-  #  sql: 1.00 * TIMESTAMPDIFF(seconds,${created_raw},${tickets_history_fact.first_response_raw})/ 86400.0 ;;
-  #  description: "Time between ticket received & CSM FRT"
-  #}
-
-  #dimension: csm_hours_to_first_response {
-  #  group_label: "CS Ops dimensions"
-  #  type: number
-  #  sql: 1.00 * TIMESTAMPDIFF(hour,${created_raw},${tickets_history_fact.first_response_raw}) ;;
-  #  description: "Hs between ticket received & CSM FRT"
-  #}
-
   ##############################
 
   dimension: is_hold {
@@ -1271,16 +1244,6 @@ view: +tickets {
     description: "True if ticket is currently in 'deleted' status"
   }
 
-# dimension: hours_between_escalated_to_l2_support_and_first_solved {
-#   hidden: yes
-#   label: "Minutes between Ticket escalated to L2 Support and First Solved"
-#   type: number
-#   sql:  datediff(hours, ${l1_escalated_to_l2_support_at_raw},  ${first_solved_after_escalated_to_l2_support_at_raw})  ;;
-#   value_format_name: duration_hours
-#   drill_fields: [autoclosed_detail*]
-#   description: "Total hs between escalated to L2 support and 1st solved."
-# }
-#
   dimension: has_ai_sentiment_and_negative_sentiment_tag{
     group_label: "Tags"
     label: "Has AI-Sentiment & Negative Sentiment Tags?"
@@ -1538,6 +1501,14 @@ view: +tickets {
 
 
   ################################################################################################
+
+  dimension: assignee_changes {
+    label: "Number of Assignee Changes"
+    group_label: "Assignments and Handlings"
+    type: number
+    sql: ${assignments} - 1 ;;
+    description: "Number of times the assignee has changed on the ticket. This should be one less than the number of assignments"
+  }
 
 
   #}
@@ -5434,7 +5405,6 @@ view: +tickets {
   }
 
   measure: count_incorrectly_escalated_tickets {
-    hidden: yes
     label: "Count Incorrectly Escalated Tickets"
     group_label: "[NEW] Incorrect Escalation Counts"
     type: count_distinct
@@ -5460,6 +5430,16 @@ view: +tickets {
     description: "Total number of tickets that were escalated"
   }
 
+  measure: pct_incorrectly_escalated_tickets {
+    label: "% Incorrectly Escalated ZD Tickets"
+    group_label: "[NEW] Incorrect Escalation Rates"
+    type: number
+    value_format: "0.00%"
+    sql: ${count_incorrectly_escalated_tickets} / nullif(${count_escalated_tickets},0);;
+    drill_fields: [ticket_escalated_detail*]
+    description: "Number of escalated tickets that are marked as an incorrect escalations. This differs from the other Incorrect Escalation Rate as this is based on the ESCALATED tickets rather than the number of escalations from original tickets. Please see here for more detail https://docs.google.com/presentation/d/1l-1wyteW_-Q3oONgKxpjg1GaCQ43Ty5mhEtzX12S5rg/edit#slide=id.g2a4e629d021_0_129."
+  }
+
   measure: pct_incorrect_escalations {
     label: "Incorrect Escalation Rate"
     group_label: "[NEW] Incorrect Escalation Rates"
@@ -5467,7 +5447,7 @@ view: +tickets {
     value_format: "0.00%"
     sql: ${count_incorrect_escalations} / nullif(${count_escalations},0);;
     drill_fields: [ticket_escalated_detail*]
-    description: "Number of escalations that that were declined and de-escalated"
+    description: "Number of escalations from the original ticket that that were declined and de-escalated. This differs for the other % Incorrectly Escalated Tickets as this is based on escalations from the ORIGINAL tickets, rather than looking at the escalated tickets. Please see here for more detail https://docs.google.com/presentation/d/1l-1wyteW_-Q3oONgKxpjg1GaCQ43Ty5mhEtzX12S5rg/edit#slide=id.g2a4e629d021_0_129."
   }
 
   measure: pct_incorrect_zd_escalations {
@@ -5598,40 +5578,6 @@ view: +tickets {
     drill_fields: [ticket_detail*]
     description: "Count tickets with tag 'l2_misescalated'"
   }
-
-  # measure: count_tickets_with_tag_frt_is_breached{
-  #   label: "FRT Breached Count"
-  #   group_label: "DEPRECATED SLAS"
-  #   type: count_distinct
-  #   filters: {
-  #     field: has_tags_frt_is_breached
-  #     value: "Yes"
-  #   }
-  #   sql: ${id};;
-  #   drill_fields: [ticket_detail*]
-  #   description: "Count tickets with tag 'frt_is_breached' & 'notify_control_1' - SoP v2"
-  # }
-
-  # measure: pct_with_tag_frt_is_breached {
-  #   label: "FRT Breached %"
-  #   group_label: "DEPRECATED SLAS"
-  #   type: number
-  #   sql: ${count_tickets_with_tag_frt_is_breached} / nullif(${count}, 0) ;;
-  #   value_format_name: percent_1
-  #   drill_fields: [ticket_detail*]
-  #   description: "Percentage of tickets with tag 'frt_is_breached' & 'notify_control_1' - SoP v2"
-  # }
-
-  # measure: pct_without_tag_frt_is_breached {
-  #   label: "FRT Adherence %"
-  #   group_label: "DEPRECATED SLAS"
-  #   type: number
-  #   value_format: "0.00\%"
-  #   sql: 100 - (${count_tickets_with_tag_frt_is_breached} / nullif(${count}, 0)) ;;
-  #   drill_fields: [ticket_detail*]
-  #   description: "Percentage of tickets without tag 'frt_is_breached' & 'notify_control_1' - SoP v2"
-  # }
-
 
 
   ######## Escalations #################
@@ -5772,98 +5718,6 @@ view: +tickets {
     drill_fields: [ticket_detail*]
     description: "Count  tickets with 'upset_client' tag "
   }
-
-#  measure: count_norah_tickets {
-#    group_label: "CX measures"
-#    label: "Count Norah tickets"
-#    type: count_distinct
-#    filters: {
-#      field: is_norah
-#      value: "Yes"
-#    }
-#    sql: ${id};;
-#    drill_fields: [ticket_detail*]
-#    description: "Count  tickets with 'Norah' tag "
-#  }
-#
-#  measure: count_norah_escalated_tickets {
-#    group_label: "CX measures"
-#    label: "Count Norah tickets"
-#    type: count_distinct
-#    filters: {
-#      field: is_norah_escalated_by_cx
-#      value: "Yes"
-#    }
-#    sql: ${id};;
-#    drill_fields: [ticket_detail*]
-#    description: "Count  tickets with 'Norah' tag  & any Escalated by CX tag ('escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalated_to_mobility')"
-#  }
-#
-#
-#  measure: count_csm_emails {
-#    group_label: "CX measures"
-#    label: "Count CSM Emails"
-#    type: count_distinct
-#    filters: {
-#      field: is_csm_email
-#      value: "Yes"
-#    }
-#    sql: ${id};;
-#    drill_fields: [ticket_detail*]
-#    description: "Count  tickets with 'csm_email' tag"
-#  }
-#
-#  measure: count_csm_emails_to_norah {
-#    group_label: "CX measures"
-#    label: "Count CSM Emails Sent to Norah"
-#    type: count_distinct
-#    filters: {
-#      field: is_csm_email_to_norah
-#      value: "Yes"
-#    }
-#    sql: ${id};;
-#    drill_fields: [ticket_detail*]
-#    description: "Count  tickets with 'Norah' & 'csm_email' tag"
-#  }
-#
-#  measure: count_csm_emails_to_norah_ex {
-#    group_label: "CX measures"
-#    label: "Count CSM Norah Emails Sent to EX1 "
-#    type: count_distinct
-#    filters: {
-#      field: is_csm_email_to_norah_ex1
-#      value: "Yes"
-#    }
-#    sql: ${id};;
-#    drill_fields: [ticket_detail*]
-#    description: "Count  tickets with 'Norah' & 'csm_email' tag sent to group 'Employee Experience'"
-#  }
-#
-#  measure: count_slack_norah_tickets {
-#    group_label: "CX measures"
-#    label: "Count Slack Norah Tickets"
-#    type: count_distinct
-#    filters: {
-#      field: is_slack_norah
-#      value: "Yes"
-#    }
-#    sql: ${id};;
-#    drill_fields: [ticket_detail*]
-#    description: "Count Tickets with 'halp' tag"
-#  }
-#
-#  measure: count_csm_owned_tickets {
-#    group_label: "CX measures"
-#    label: "Count CSM Owned tickets"
-#    type: count_distinct
-#    filters: {
-#      field: is_csm_owned
-#      value: "Yes"
-#    }
-#    sql: ${id};;
-#    drill_fields: [ticket_detail*]
-#    description: "Count  tickets with 'Norah' & 'csm_email' tag not sent to other Zendesk Groups"
-#  }
 
   measure: cx_first_resolution_rate {
     group_label: "CX measures"
@@ -6077,6 +5931,24 @@ view: +tickets {
     sql: ${id};;
     drill_fields: [ticket_detail*, can_be_handled_by_the_support_team]
     description: "Total tickets where field 'Do you think this ticket can be handled by the support team?*' = Yes"
+  }
+
+  ######## Comments ########
+
+  measure: count_agent_public_comments {
+    group_label: "Comments"
+    label: "Count Agent Public Comments"
+    type: sum
+    sql: ${number_of_agent_public_comments} ;;
+    description: "Total number of public comments left by an agent"
+  }
+
+  measure: count_requester_public_comments {
+    group_label: "Comments"
+    label: "Count Requester Public Comments"
+    type: sum
+    sql: ${number_of_requester_public_comments} ;;
+    description: "Total number of public comments left by the requester"
   }
 
 
