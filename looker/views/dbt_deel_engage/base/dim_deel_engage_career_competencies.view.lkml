@@ -94,13 +94,17 @@ view: dim_deel_engage_career_competencies {
 
 #{
 
-  measure: count {
+  measure: count_competencies {
     type: count_distinct
     sql: ${TABLE}.competency_id ;;
     description: "Count of unique competencies"
   }
 
-
+  measure: count_career_paths {
+    type: count_distinct
+    sql: ${TABLE}.role_card_id ;;
+    description: "Count of unique career paths with competencies"
+  }
 #}
 
 }

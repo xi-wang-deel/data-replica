@@ -47,6 +47,14 @@ explore: dim_deel_engage_companies {
     from: dim_deel_engage_career_framework
     type: left_outer
     relationship: one_to_many
+    sql_on: ${dim_deel_engage_companies.company_id} =  ${career_frameworks.company_id};;
+  }
+
+  join: career_frameworks_assignments {
+    view_label: "Career Frameworks Assignments"
+    from: dim_deel_engage_career_framework
+    type: left_outer
+    relationship: many_to_many
     sql_on: ${assignments.assignment_id} =  ${career_frameworks.role_card_id};;
   }
 
@@ -59,11 +67,19 @@ explore: dim_deel_engage_companies {
   }
 
   join: competencies {
-    view_label: "Career Competencies"
+    view_label: "Career Competency"
+    from: dim_deel_engage_career_competencies
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_deel_engage_companies.company_id} = ${competencies.company_id};;
+  }
+
+  join: competency_assignments{
+    view_label: "Career Competency Assignments"
     from: dim_deel_engage_career_competencies
     type: left_outer
     relationship: many_to_many
-    sql_on: ${assignments.assignment_id} = ${competencies.role_card_id};;
+    sql_on: ${assignments.assignment_id} = ${competency_assignments.role_card_id};;
   }
 
   join: journeys {
@@ -115,7 +131,7 @@ explore: dim_deel_engage_companies {
   }
 
   join: learning_automations {
-    view_label: "Learnng Automations"
+    view_label: "Learning Automations"
     from: dim_deel_engage_assignment_automations
     type: left_outer
     relationship: many_to_many
@@ -220,6 +236,30 @@ explore: dim_deel_engage_companies {
             AND ${attachments.attachable_type} = 'survey' ;;
   }
 
+  join: feedback_cycles {
+    view_label: "Review Cyles"
+    from: dim_deel_engage_feedback_cycle_task_hierarchy
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_deel_engage_companies.company_id} = ${feedback_cycles.company_id} ;;
+  }
+
+  join: feedback_cyles_assignments {
+    view_label: "Review Cyles"
+    from: dim_deel_engage_feedback_cycle_task_hierarchy
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${assignments.assignment_id} = ${feedback_cyles_assignments.feedback_cycle_id} ;;
+  }
+
+  join: feedbacks {
+    view_label: "Reviews"
+    from: dim_deel_engage_feedback_cycle_task_feedbacks
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${feedback_cycles.feedback_cycle_task_id} = ${feedbacks.feedback_cycle_task_id} ;;
+  }
+
   join: onboarding_funnel {
     view_label: "Onboarding Funnel"
     from: dim_deel_engage_cs_onboarding_organizations
@@ -227,6 +267,56 @@ explore: dim_deel_engage_companies {
     relationship: one_to_many
     sql_on: ${dim_deel_engage_companies.deel_organization_id} = ${onboarding_funnel.organization_id};;
   }
+
+  join: goals {
+    view_label: "Goals"
+    from: dim_deel_engage_goals
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_deel_engage_companies.company_id} = ${goals.company_id} ;;
+  }
+
+  join: goal_assignments {
+    view_label: "Goals Assignments"
+    from: dim_deel_engage_goal_reports
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${assignments.assignment_id} = ${goal_assignments.goal_report_id} ;;
+  }
+
+  join: goal_reports {
+    view_label: "Goals Reports"
+    from: dim_deel_engage_goal_reports
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_deel_engage_companies.company_id} = ${goal_reports.company_id} ;;
+  }
+
+  join: goal_report_assignments {
+    view_label: "Goals Reports"
+    from: dim_deel_engage_goal_reports
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${assignments.company_id} = ${goal_report_assignments.company_id} ;;
+  }
+
+  join: goal_status {
+    view_label: "Goals Status"
+    from: dim_deel_engage_goal_statuses
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${goals.goal_id} = ${goal_status.goal_id} ;;
+  }
+
+  join: goal_status_assignments {
+    view_label: "Goals Status"
+    from: dim_deel_engage_goal_statuses
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${assignments.assignment_id} = ${goal_status_assignments.goal_id} AND ${assignments.assignment_type} = 'goal';;
+  }
+
+
 
   join: dim_organization {
     view_label: ">>> Organization Dimensions"

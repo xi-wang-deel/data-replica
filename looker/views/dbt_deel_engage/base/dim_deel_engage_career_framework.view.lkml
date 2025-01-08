@@ -11,8 +11,8 @@ view: dim_deel_engage_career_framework {
 #{
 
 ## Owner:'NANA_ABRAMPAH' ;;
-## Created date:11/26/24;;
-## Updated date:11/26/24;;
+## Created date:12/26/24;;
+## Updated date:12/26/24;;
 ## Description:'';;
 
 #}
@@ -24,7 +24,6 @@ view: dim_deel_engage_career_framework {
 #{
 
   dimension: role_card_id {
-    primary_key: yes
     type: number
     sql: ${TABLE}.role_card_id ;;
     description: "A unique identifier for each role card"
@@ -63,6 +62,12 @@ view: dim_deel_engage_career_framework {
     description: "The name of the role card group"
   }
 
+  dimension: role_card_group_id {
+    type: number
+    sql: ${TABLE}.role_card_group_id ;;
+    description: "A unique identifier for the role card group"
+  }
+
   dimension_group: career_framework_created_at {
     type: time
     timeframes: [
@@ -75,7 +80,7 @@ view: dim_deel_engage_career_framework {
       year
     ]
     sql: ${TABLE}.career_framework_created_at ;;
-    description: "Date the career framework was"
+    description: ""
   }
 
   dimension: career_leveling_structure_name {
@@ -99,15 +104,20 @@ view: dim_deel_engage_career_framework {
     description: "Timestamp when the framework was created"
   }
 
-
 ##################
-#---DIMENSIONS---#
+#---MEASURES---#
 ##################
 
   measure: count_career_paths {
     type: count_distinct
     sql: ${TABLE}.role_card_id ;;
     description: "Count of Career Paths"
+  }
+
+  measure: count_career_frameworks {
+    type: count_distinct
+    sql: ${TABLE}.role_card_group_id ;;
+    description: "A count of unique identifier for career frameworks (role card groups)"
   }
 
 #}

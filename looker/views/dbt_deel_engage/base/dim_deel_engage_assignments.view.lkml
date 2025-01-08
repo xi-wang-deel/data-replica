@@ -176,6 +176,16 @@ view: dim_deel_engage_assignments {
     description: "The timestamp when the assignment expires"
   }
 
+##################
+#---MEASURES---#
+##################
+
+  measure: count_assignment_id {
+    type: count_distinct
+    sql: ${TABLE}.assignment_id ;;
+    description: "The unique key"
+  }
+
 #}
 
 }

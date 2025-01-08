@@ -92,6 +92,118 @@ view: metrics_engage__bu_product_org_daily {
     description: "Indicates whether the Deel Engage product is enabled for the organization"
   }
 
+  dimension: count_career_assignments {
+    group_label: "Careers"
+    type: number
+    sql: ${TABLE}.count_career_assignments ;;
+    description: "The number of career assignments associated with the organization"
+  }
+
+  dimension: count_career_paths {
+    group_label: "Careers"
+    type: number
+    sql: ${TABLE}.count_career_paths ;;
+    description: "The number of career paths defined for the organization"
+  }
+
+  dimension: count_ai_created_career_paths {
+    group_label: "Careers"
+    type: number
+    sql: ${TABLE}.count_ai_created_career_paths ;;
+    description: "The number of AI-created career paths for the organization"
+  }
+
+  dimension: count_career_frameworks {
+    group_label: "Careers"
+    type: number
+    sql: ${TABLE}.count_career_frameworks ;;
+    description: "The number of career frameworks available for the organization"
+  }
+
+  dimension: count_career_competencies {
+    group_label: "Careers"
+    type: number
+    sql: ${TABLE}.count_career_competencies ;;
+    description: "The number of competencies defined (including competency levels, role cards, tags, journeys, events, certificates, and other related entities)"
+  }
+
+  dimension: count_career_career_level_resources {
+    group_label: "Careers"
+    type: number
+    sql: ${TABLE}.count_career_career_level_resources ;;
+    description: "The number of career level resource created"
+  }
+
+  dimension: count_learning_journeys {
+    group_label: "Learning"
+    type: number
+    sql: ${TABLE}.count_learning_journeys ;;
+    description: "The number of learning journeys created"
+  }
+
+  dimension: count_learning_journeys_ai_generated {
+    group_label: "Learning"
+    type: number
+    sql: ${TABLE}.count_learning_journeys_ai_generated ;;
+    description: "The number of learning journeys created with AI"
+  }
+
+  dimension: count_performance_feedback_cycle_reports {
+    group_label: "Performance"
+    type: number
+    sql: ${TABLE}.count_performance_feedback_cycle_reports ;;
+    description: "The number of Performance review cycle reports"
+  }
+
+  dimension: count_performance_feedback_cycles {
+    group_label: "Performance"
+    type: number
+    sql: ${TABLE}.count_performance_feedback_cycles ;;
+    description: "The number of performance review cycles"
+  }
+
+  dimension: count_performance_goals {
+    group_label: "Performance"
+    type: number
+    sql: ${TABLE}.count_performance_goals ;;
+    description: "The number pf performance goals"
+  }
+
+  dimension: count_performance_goal_reports {
+    group_label: "Performance"
+    type: number
+    sql: ${TABLE}.count_performance_goal_reports ;;
+    description: "The number of performance goal reports"
+  }
+
+  dimension: count_surveys {
+    group_label: "Surveys"
+    type: number
+    sql: ${TABLE}.count_surveys ;;
+    description: "The number of surveys created by the organization"
+  }
+
+  dimension: count_surveys_with_descriptions {
+    group_label: "Surveys"
+    type: number
+    sql: ${TABLE}.count_surveys_with_descriptions ;;
+    description: "The number of surveys with a description created by the organization"
+  }
+
+  dimension: count_surveys_with_attachments {
+    group_label: "Surveys"
+    type: number
+    sql: ${TABLE}.count_surveys_with_attachments ;;
+    description: "The number of surveys with a file or url attachment created by the organization"
+  }
+
+  dimension: count_survey_submissions {
+    group_label: "Surveys"
+    type: number
+    sql: ${TABLE}.count_survey_submissions ;;
+    description: "The number of survey submissions created"
+  }
+
   dimension: total_active_worker_users_count {
     group_label: "Core"
     type: number
@@ -111,7 +223,8 @@ view: metrics_engage__bu_product_org_daily {
 ###### MEASURES ######
  ###### ###### ###### ######
 
-  measure: count {
+  measure: count_organization_id {
+    group_item_label: "Count of distinct organization id"
     type: count_distinct
     sql: ${TABLE}.organization_id ;;
     description: "Deel organization identifier"

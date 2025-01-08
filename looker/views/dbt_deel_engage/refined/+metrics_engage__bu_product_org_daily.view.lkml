@@ -93,6 +93,34 @@ view: +metrics_engage__bu_product_org_daily {
     description: "The number of competencies defined for the career framework in the organization"
   }
 
+  measure: sum_learning_journeys {
+    group_label: "Learning"
+    type: sum
+    sql: ${TABLE}.count_learning_journeys ;;
+    description: "The sum of learning journeys associated with the organization"
+  }
+
+  measure: sum_learning_journeys_ai_generated {
+    group_label: "Learning"
+    type: sum
+    sql: ${TABLE}.count_learning_journeys_ai_generated ;;
+    description: "The sum of learning journeys associated with the organization"
+  }
+
+  measure: sum_performance_feedback_cycle_reports {
+    group_label: "Performance"
+    type: sum
+    sql: ${TABLE}.count_performance_feedback_cycle_reports ;;
+    description: "The sum of feedback cycle reports associated with the organization"
+  }
+
+  measure: sum_performance_feedback_cycles {
+    group_label: "Performance"
+    type: sum
+    sql: ${TABLE}.count_performance_feedback_cycles ;;
+    description: "The sum of performance feedback cycles associated with the organization"
+  }
+
   measure: sum_performance_goals{
     group_label: "Performance"
     type: sum
