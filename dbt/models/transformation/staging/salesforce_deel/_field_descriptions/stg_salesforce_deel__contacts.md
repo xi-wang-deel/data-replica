@@ -1,3 +1,5 @@
+# stg_salesforce_deel__contacts
+
 {% docs stg_salesforce_deel_contacts__contact_id %}
 Identifier for a contact in Salesforce
 {% enddocs %}
@@ -240,4 +242,8 @@ True if email of lead/contact is valid email address
 
 {% docs base_salesforce_deel_contacts__email_validation_detail %}
 Details of email validation: Valid, Invalid Personal, Invalid, Catchall
+{% enddocs %}
+
+{% docs base_salesforce_deel_contacts__hashed_email_id %}
+Hashed email address, for use with outbound providers
 {% enddocs %}

@@ -196,3 +196,7 @@ models:
       - name: is_demandbase_lifecycle_abm_account
         description: |
           {{ doc("salesforce_accounts__is_demandbase_lifecycle_abm_account") }}
+
+      - name: hashed_email_id
+        description: |
+          {{ doc("base_salesforce_deel_contacts__hashed_email_id") }}

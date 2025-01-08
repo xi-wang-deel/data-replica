@@ -7,18 +7,7 @@
   )
 }}
 
-with leads_base as (
-    select
-        *,
-        coalesce(utm_medium_c, utm_source_c, utm_campaign_c, utm_content_c, utm_term_c, utm_place_c) is null as has_null_utm_params
-    from {{ source('salesforce', 'lead') }}
-    where
-        name not ilike '%test%'
-        and not email ilike any ('%test%', '%deel%')
-        and is_deleted = false
-)
-
-, final as (
+with final as (
     select
         -- IDs
         id as lead_id,
@@ -38,6 +27,7 @@ with leads_base as (
             when amp_sessions_id_c like '% | %' then split_part(amp_sessions_id_c, ' | ', 2)
             else split_part(amp_sessions_id_c, '%20%7C%20', 2)
         end as amplitude_device_id,
+        hash_email_id_c as hashed_email_id,
 
         -- Strings
         name,
@@ -75,15 +65,20 @@ with leads_base as (
         mql_reason_c as mql_reason,
         mql_reason_details_c as mql_reason_details,
         utm_campaign_c as utm_campaign,
+        coalesce(utm_medium_c, utm_source_c, utm_campaign_c, utm_content_c, utm_term_c, utm_place_c) is null as has_null_utm_params,
         case
-            when lead_source_category_v_2_c = 'Inbound-Product' and lead_source_v_2_c = 'Self-Sign-Up' and has_null_utm_params = true then 'self-signup'
+            when
+                lead_source_category_v_2_c = 'Inbound-Product' and lead_source_v_2_c = 'Self-Sign-Up' and has_null_utm_params = true
+                then 'self-signup'
             when lead_source_category_v_2_c = 'Inbound-Product' and lead_source_v_2_c = 'In-App' and has_null_utm_params = true then 'in-app'
             when lead_source_category_v_2_c = 'Inbound-Marketing' and lead_source_v_2_c = 'Organic' and has_null_utm_params = true then 'organic'
             when lead_source_category_v_2_c = 'Inbound-Marketing' and lead_source_v_2_c is null then 'direct'
             else utm_medium_c
         end as utm_medium,
         case
-            when lead_source_category_v_2_c = 'Inbound-Product' and lead_source_v_2_c = 'Self-Sign-Up' and has_null_utm_params = true then 'self-signup'
+            when
+                lead_source_category_v_2_c = 'Inbound-Product' and lead_source_v_2_c = 'Self-Sign-Up' and has_null_utm_params = true
+                then 'self-signup'
             when lead_source_category_v_2_c = 'Inbound-Product' and lead_source_v_2_c = 'In-App' and has_null_utm_params = true then 'in-app'
             when lead_source_category_v_2_c = 'Inbound-Marketing' and lead_source_v_2_c = 'Organic' and has_null_utm_params = true then 'organic'
             when lead_source_category_v_2_c = 'Inbound-Marketing' and has_null_utm_params = true then 'direct'
@@ -115,7 +110,11 @@ with leads_base as (
         last_activity_date,
         nurture_date_c as nurtured_at
 
-    from leads_base
+    from {{ source('salesforce', 'lead') }}
+    where
+        name not ilike '%test%'
+        and not email ilike any ('%test%', '%deel%')
+        and is_deleted = false
 )
 
 select * from final

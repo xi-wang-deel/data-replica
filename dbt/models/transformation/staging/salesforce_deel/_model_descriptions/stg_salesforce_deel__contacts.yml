@@ -210,3 +210,7 @@ models:
       - name: meeting_type_booked
         description: |
           {{ doc("stg_salesforce_deel_leads__meeting_type_booked") }}
+
+      - name: hashed_email_id
+        description: |
+          {{ doc("base_salesforce_deel_contacts__hashed_email_id") }}

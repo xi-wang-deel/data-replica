@@ -1,10 +1,10 @@
 -- salesforce_prospects.sql
 
 {{ config(
-    schema = "salesforce",
+    schema = 'salesforce',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    materialized = "table",
-    tags = ["salesforce"]
+    materialized = 'view',
+    tags = ['salesforce']
 ) }}
 
 with final as (

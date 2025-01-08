@@ -83,6 +83,7 @@ lead_contact as (
         coalesce(contacts.heap_id, leads.heap_id) as heap_id,
         coalesce(contacts.amplitude_device_id, leads.amplitude_device_id) as amplitude_device_id,
         coalesce(contacts.amplitude_session_id, leads.amplitude_session_id) as amplitude_session_id,
+        coalesce(contacts.hashed_email_id, leads.hashed_email_id) as hashed_email_id,
 
         -- Strings
         coalesce(contacts.email, leads.email) as prospect_email,
