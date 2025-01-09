@@ -4006,6 +4006,17 @@ dimension_group: sla_starting_timer{
                   Business Owner: Jaafar Al Tell"
   }
 
+  dimension: customfield_14922_risk_mitigation_summary {
+    type: string
+    label: "Risk Mitigation Summary"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.customfield_14922_risk_mitigation_summary ;;
+    description: "RR Project: Risk Mitigation Summary -
+                label: Risk Mitigation Summary -
+                Source: JIRA  -customfield_14922 -
+                Business Owner: Jaafar Al Tell."
+  }
+
   dimension: trend_analysis_category {
     type: string
     label: "Trend analysis category"

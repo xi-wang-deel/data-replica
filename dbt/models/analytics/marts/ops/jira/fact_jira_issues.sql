@@ -685,6 +685,7 @@ final as (
         issues.rr_number_of_due_date_extensions,
         issues.rr_score_accuracy,
         issues.rr_quality_of_context,
+        issues.customfield_14922_risk_mitigation_summary,
         issues.trend_analysis_category,
         issues.customfield_15964_trend_analysis_category_tech,
         issues.customfield_16614_trend_analysis_category_checkboxes,

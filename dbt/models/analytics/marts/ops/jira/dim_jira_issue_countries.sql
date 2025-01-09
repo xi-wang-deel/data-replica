@@ -7,6 +7,24 @@
     tags = ['jira']
 ) }}
 
+{% set country_standarized = [
+    ["'Macau'", "'Macao'"],
+    ["'U.S. Virgin Islands'", "'Virgin Islands, U.S.'"],
+    ["'Palestinian Territories'", "'Palestine'"],
+    ["'Gaza Strip'", "'Palestine'"],
+    ["'Czech Republic'", "'Czechia'"],
+    ["'United States'", "'The United States of America'"],
+    ["'British Virgin Islands'", "'Virgin Islands, British'"],
+    ["'Syria'", "'Syrian Arab Republic'"],
+    ["'North Korea'", "'Korea, Democratic People''s Republic of'"],
+    ["'Myanmar [Burma]'", "'Myanmar'"],
+    ["'Viet Nam'", "'Vietnam'"],
+    ["'Netherlands Antilles'", "'Sint Maarten (Dutch part)'"],
+    ["'Macedonia [FYROM]'", "'North Macedonia'"],
+    ["'Brunei'", "'Brunei Darussalam'"],
+    ["'Cape Verde'", "'Cabo Verde'"],
+] %} --list of countries name to replace to be able to join to int_country
+
 with multiselect_history as (
     select *
     from {{ ref('stg_jira_deel__issue_multiselect_history') }}
@@ -48,7 +66,14 @@ final as (
             ims.field_id = 'customfield_10919', 'All Countries - Multiselect - 1',
             'All Countries - Multiselect - 2'
         ) as all_countries_category,
-        iff(fo.field_option_name::string = 'United States', 'The United States of America', fo.field_option_name::string) as country,
+        --Replaces a Country Name with the standarized Country Name from the set
+        case
+            {% for row in country_standarized %}
+                when fo.field_option_name::string = {{ row[0] }} then {{ row[1] }}
+            {% endfor %}
+            else fo.field_option_name::string
+        end as country,
+        --iff(fo.field_option_name::string = 'United States', 'The United States of America', fo.field_option_name::string) as country,
         c.alpha_2 as country_code_alpha_2
 
 

@@ -727,6 +727,13 @@ Source: JIRA  -customfield_13922 -
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__customfield_14922_risk_mitigation_summary %}
+RR Project: Risk Mitigation Summary -
+label: Risk Mitigation Summary - 
+Source: JIRA  -customfield_14922 - 
+Business Owner: Jaafar Al Tell.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__trend_analysis_category %}
 RR Project: Trend analysis category -
 label: Trend analysis category - 

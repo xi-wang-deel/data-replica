@@ -610,6 +610,7 @@ final as ( -- final to combine all CTEs
         aifhf.rr_number_of_due_date_extensions,
         aifhf.rr_score_accuracy,
         aifhf.rr_quality_of_context,
+        aifhf.customfield_14922_risk_mitigation_summary,
         aifhf.trend_analysis_category,
         aifhf.customfield_15964_trend_analysis_category_tech,
         aifhf.customfield_16614_trend_analysis_category_checkboxes,

@@ -617,6 +617,10 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__rr_quality_of_context") }}
 
+      - name: customfield_14922_risk_mitigation_summary
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_14922_risk_mitigation_summary") }}
+
       - name: trend_analysis_category
         description: |
           {{ doc("int_jira_deel_issues__trend_analysis_category") }}
