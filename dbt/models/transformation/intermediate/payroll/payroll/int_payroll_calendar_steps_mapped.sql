@@ -44,7 +44,11 @@ payroll_calendar as (
     from {{ ref('stg_deel_employment__payroll_calendar') }}
 ),
 
--- CTE to define the first and last date of payslip package
+/*
+    CTE to define the first and last date of payslip package.
+    GP Embedded payrolls (USP) don't have published_at value in public.payroll_package table and
+     it is retrieved from public.payslips table in next cte
+ */
 payslip_published as (
     select
         payroll_event_external_id,
@@ -52,6 +56,19 @@ payslip_published as (
         iff(max(published_at) = min(published_at), first_payslip_published_at, max(published_at)) as last_payslip_published_at
     from {{ ref('int_payroll_package_enriched') }}
     where package_type in ('GPPayslips', 'payslips')
+    group by payroll_event_external_id
+),
+
+/*
+    Getting first and last payslip publish timestamp for GP embedded payroll
+ */
+embedded_payslip_published as (
+    select
+        payroll_event_external_id,
+        min(payslip_published_at) as first_payslip_published_at,
+        max(payslip_published_at) as last_payslip_published_at
+    from {{ ref('int_payslip_enriched') }}
+    where has_embedded_payroll_enabled
     group by payroll_event_external_id
 ),
 
@@ -167,8 +184,9 @@ final as (
         cycle_steps.last_payroll_rejected_at,
         payout_packages.payment_receipt_date,
         payroll_calendar.updated_at as calendar_updated_at,
-        payslip_published.first_payslip_published_at,
-        payslip_published.last_payslip_published_at
+        /* GP embedded payroll should get payslip publishing date from public.payslip table */
+        coalesce(epp.first_payslip_published_at, payslip_published.first_payslip_published_at) as first_payslip_published_at,
+        coalesce(epp.last_payslip_published_at, payslip_published.last_payslip_published_at) as last_payslip_published_at
 
     from payroll_events
         left join payroll_calendar
@@ -177,6 +195,8 @@ final as (
             on payroll_events.payroll_event_id = cycle_steps.payroll_event_id
         left join payslip_published
             on payroll_events.payroll_event_id = payslip_published.payroll_event_external_id
+        left join embedded_payslip_published as epp
+            on payroll_events.payroll_event_id = epp.payroll_event_external_id
         left join gp_packages
             on payroll_events.payroll_event_id = gp_packages.payroll_event_external_id
         left join payout_packages

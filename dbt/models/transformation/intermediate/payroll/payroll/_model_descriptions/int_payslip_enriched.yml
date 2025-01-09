@@ -163,3 +163,7 @@ models:
       - name: payslip_uploaded_at
         description: |
           {{ doc("int_payslip_enriched__payslip_uploaded_at") }}
+
+      - name: has_embedded_payroll_enabled
+        description: |
+          {{ doc("stg_deel_employment__payroll_settings__has_embedded_payroll_enabled") }}          

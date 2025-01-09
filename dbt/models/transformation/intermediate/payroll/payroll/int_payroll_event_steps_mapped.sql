@@ -49,13 +49,17 @@ payroll_published as (
     group by 1
 ),
 
+/*
+    PUBLISH_SKIP_APPROVAL_DEEL_PAYMENT and PUBLISH_SKIP_APPROVAL_SELF_PAYMENT actions are duplicated since
+        the payroll approval and payroll publishing date is the same for this cycles
+ */
 payroll_approval as (
     select
         payroll_event_id,
         min(created_at) as first_payroll_approved_at,
         max(created_at) as last_payroll_approved_at
     from payroll_event_steps
-    where action in ('SELF_PAYMENT', 'DEEL_PAYMENT', 'CLIENT_APPROVE')
+    where action in ('SELF_PAYMENT', 'DEEL_PAYMENT', 'CLIENT_APPROVE', 'PUBLISH_SKIP_APPROVAL_DEEL_PAYMENT', 'PUBLISH_SKIP_APPROVAL_SELF_PAYMENT')
     group by 1
 ),
 

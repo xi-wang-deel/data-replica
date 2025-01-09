@@ -38,7 +38,8 @@ payroll_events as (
         payroll_calendar_id,
         cycle_start_date,
         cycle_end_date,
-        payroll_event_type
+        payroll_event_type,
+        has_embedded_payroll_enabled
     from {{ ref('int_payroll_events') }}
 ),
 
@@ -173,6 +174,7 @@ final as (
 
         -- Booleans
         api_integration.is_api_integration,
+        payroll_events.has_embedded_payroll_enabled,
 
         -- Dates
         publishing_date.expected_payslips_published_date,

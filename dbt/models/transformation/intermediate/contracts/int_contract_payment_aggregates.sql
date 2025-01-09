@@ -121,12 +121,14 @@ payroll_cycle as (
         pej.cycle_start_date as payroll_cycle_start_date,
         pej.cycle_end_date as payroll_cycle_end_date,
         pej.payroll_event_type = 'OFFCYCLE' as is_offcycle,
-        lead(csm.expected_pay_date, 1)
+        lead(pc.pay_date, 1)
             over (partition by pej.contract_oid order by pej.cycle_start_date, pej.cycle_end_date, pej.employment_payroll_event_id)
             as next_payment_due_at
     from {{ ref('int_deel_employment_payroll_events_joined') }} as pej
-        left join {{ ref('int_payroll_calendar_steps_mapped') }} as csm
-            on pej.payroll_event_id = csm.payroll_event_id
+        left join {{ ref('int_payroll_events') }} as pe
+            on pej.payroll_event_id = pe.payroll_event_id
+        left join {{ ref('stg_deel_employment__payroll_calendar') }} as pc
+            on pe.payroll_calendar_id = pc.payroll_calendar_id
         left join contracts
             on pej.contract_oid = contracts.contract_oid
     where contracts.contract_type_main != 'eor'
