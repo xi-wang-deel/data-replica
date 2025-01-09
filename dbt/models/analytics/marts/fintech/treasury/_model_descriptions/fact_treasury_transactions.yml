@@ -151,3 +151,7 @@ models:
       - name: is_reconciled_within_window
         description: |
           {{ doc("int_treasury_transactions__is_reconciled_within_window") }}
+
+      - name: is_grouped_reconciliation
+        description: |
+          {{ doc("int_treasury_transactions__is_grouped_reconciliation") }}          

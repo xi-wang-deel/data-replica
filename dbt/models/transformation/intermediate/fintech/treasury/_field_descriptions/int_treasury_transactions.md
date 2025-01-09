@@ -126,6 +126,10 @@ Tax fee of the transaction
 Flags if the transaction is reconciled within the window
 {% enddocs %}
 
+{% docs int_treasury_transactions__is_grouped_reconciliation %}
+Flags if one reconciliation has more than one financial_transaction_id 
+{% enddocs %}
+
 {% docs int_treasury_transactions__provider_tax_fee_currency %}
 Currency of the tax fee of the provider
 {% enddocs %}

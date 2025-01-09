@@ -35,6 +35,7 @@ with transactions as (
         tft.provider_rate,
         iff(row_number() over (partition by tft.financial_account_id order by tft.created_at desc) = 1, true, false)
             as is_last_transaction_per_financial_account,
+        count(iff(tft.reconciliation_id is not null, 1, null)) over (partition by tft.reconciliation_id) > 1 as is_grouped_reconciliation,
         tft.created_at,
         tft.deleted_at,
         tft._fivetran_synced as uploaded_at
@@ -86,6 +87,7 @@ select
     -- Booleans
     t.is_last_transaction_per_financial_account,
     r.is_reconciled_within_window,
+    t.is_grouped_reconciliation,
     -- Dates
 
     -- Timestamps

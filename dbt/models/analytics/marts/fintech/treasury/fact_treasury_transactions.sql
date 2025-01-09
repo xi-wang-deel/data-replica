@@ -39,6 +39,7 @@ with final as (
         -- Booleans
         is_last_transaction_per_financial_account,
         is_reconciled_within_window,
+        is_grouped_reconciliation,
         -- Dates
 
         -- Timestamps

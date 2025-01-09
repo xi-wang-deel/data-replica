@@ -123,3 +123,7 @@ models:
       - name: is_last_transaction_per_financial_account
         description: |
           {{ doc("int_treasury_transactions__is_last_transaction_per_financial_account") }}
+          
+      - name: is_grouped_reconciliation
+        description: |
+          {{ doc("int_treasury_transactions__is_grouped_reconciliation") }}          
