@@ -39,6 +39,10 @@ view: rpt_order_form_line_items {
     type: number
     sql: ${TABLE}.organization_id ;;
     description: ""
+    link: {
+      label: "See it in Admin"
+      url: "https://admin.deel.network/organizations/{{ value }}/overview"
+    }
   }
 
   dimension: organization_name {

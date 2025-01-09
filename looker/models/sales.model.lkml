@@ -19,7 +19,11 @@ include: "../views/dbt_marketing/salesforce_opportunity_line_items.view.lkml"
 include: "../views/dbt_marketing/*/*salesforce_users.view.lkml"
 include: "../views/dbt_marketing/*/*salesforce_users_daily.view.lkml"
 
+include: "../views/dbt_payments/*/*prepaid_billing_client_contracts.view.lkml"
+include: "../views/dbt_payments/base/prepaid_billing_periods.view.lkml"
+
 include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
+include: "../views/dbt_postgres_rds/fact_invoices.view.lkml"
 include: "../views/dbt_postgres_rds/fact_saas_fees.view.lkml"
 
 include: "../views/dbt_product/fact_admin_tags.view.lkml"
@@ -357,27 +361,55 @@ explore: RevOps_DP_rev {
 ###################
 
 explore: order_form_line_items {
+  fields: [ALL_FIELDS*,
+    -fact_invoices.days_paid_after_issue_and_review_cutoff
+  ]
+
   from: rpt_order_form_line_items
-  view_label: "» Order Form Line Items"
+  view_label: "» 1.0 Order Form Line Items"
 
   join: dim_organization {
-    view_label: "Organization"
+    view_label: "» 2.0 Organization"
     type: left_outer
     relationship: many_to_one
     sql_on: ${order_form_line_items.organization_id} = ${dim_organization.organization_id} ;;
   }
 
   join: salesforce_opportunities {
+    view_label: "» 3.0 Salesforce Opportunities"
     type: left_outer
     relationship: many_to_one
     sql_on: ${order_form_line_items.opportunity_id} = ${salesforce_opportunities.opportunity_id} ;;
   }
 
   join: salesforce_opportunity_line_items {
+    view_label: "» 4.0 Salesforce Opportunity Line Items"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${order_form_line_items.line_item_id} = ${salesforce_opportunity_line_items.line_item_id};;
+    sql_on: ${order_form_line_items.line_item_id} = ${salesforce_opportunity_line_items.line_item_id} ;;
   }
+
+  join: prepaid_billing_client_contracts {
+    view_label: "» 5.0 Prepaid Billing Client Contracts"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${order_form_line_items.prepaid_contract_id} = ${prepaid_billing_client_contracts.prepaid_billing_client_contract_id} ;;
+  }
+
+  join: prepaid_billing_periods {
+    view_label: "» 6.0 Prepaid Billing Periods"
+    relationship: one_to_many
+    type: left_outer
+    sql_on: ${prepaid_billing_client_contracts.prepaid_billing_client_contract_id} = ${prepaid_billing_periods.prepaid_billing_client_contract_id} ;;
+  }
+
+  join: fact_invoices {
+    view_label: "» 7.0 Invoices"
+    relationship: one_to_one
+    type: left_outer
+    sql_on: ${prepaid_billing_periods.invoice_id} = ${fact_invoices.invoice_id} ;;
+  }
+
 }
 
 explore: order_form_line_items_monthly {

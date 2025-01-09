@@ -395,9 +395,9 @@ view: salesforce_opportunities {
   }
 
   dimension: opportunity_type {
-    hidden: yes
     type: string
     sql: ${TABLE}."OPPORTUNITY_TYPE" ;;
+    description: "Opportunity Type in Salesforce."
   }
 
   dimension: opportunity_type_gtm {
