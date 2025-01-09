@@ -1,4 +1,4 @@
--- product_recs_v1_full.sql
+-- s3_product_recs_v1.sql
 
 {{
     config(
@@ -11,5 +11,20 @@
 }}
 
 
-select *
+select
+    -- IDs
+    organization_id,
+
+    -- Strings
+    product,
+
+    -- Numbers
+    recstrength,
+
+    -- Booleans
+
+    -- Timestamps
+    saved_at
+
+    -- Semi-structured
 from {{ ref('stg_data_science_deel__product_recs_v1') }}
