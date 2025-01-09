@@ -6,7 +6,11 @@
 ) }}
 
 
-with audits as (
+with base_orgs as (
+    select * from {{ ref('base_organization') }}
+),
+
+audits as (
     select
         *,
         case
@@ -138,7 +142,7 @@ additions as (
                 a.credited_owner_email = u.crediting_owner_email
                 and a.current_date_crediting_date = u.partition_date
 
-        left join {{ ref('base_organization') }} as bo
+        left join base_orgs as bo
             on a.organization_id = bo.organization_id
 
         left join distinct_cred_value_rules as cv
@@ -152,7 +156,7 @@ googlesheet_overrides as (
         la.uid,
         null as id,
         la.account_id,
-        null as company_name, --add in from accounts here? 
+        coalesce(bo.account_name, bo.name) as company_name,
         la.organization_id,
         la.credited_owner_id as crediting_owner_id,
 
@@ -194,6 +198,10 @@ googlesheet_overrides as (
             on
                 la.credited_owner_id = u.crediting_owner_id
                 and crediting_date = u.partition_date
+
+        left join base_orgs as bo
+            on la.organization_id = bo.organization_id
+
     where la.sheet_row >= '8093' --the spreadsheet was used for manual audit entry for some late november audits
 ),
 
