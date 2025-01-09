@@ -1,10 +1,11 @@
--- ic_forecast_model_input_due_payment_agg_payout_currency
+-- ic_forecast_model_input_due_payment_agg_financial_account
 
 {{
   config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     unique_key = 'unique_key',
+    enabled = false,
     schema = 'treasury',
     tags = ['hourly']
   )
@@ -20,9 +21,9 @@ load_due_payments as (
     select
         contract_id,
         payment_cycle_scale,
-        previous_payout_currency,
+        previous_payout_financial_account_id,
         contract_type_group,
-        estimated_paid_work_last_month_payout_currency_amount_usd,
+        estimated_paid_work_last_month_financial_account_amount_usd,
         payment_due_at,
         payment_due_date
 
@@ -33,7 +34,7 @@ due_payments_per_day as (
     select
         dr.generated_date as due_payment_reference_date,
         dp.payment_cycle_scale,
-        dp.previous_payout_currency,
+        dp.previous_payout_financial_account_id,
         dp.contract_type_group,
         count(
             distinct case
@@ -44,14 +45,14 @@ due_payments_per_day as (
             case
                 when
                     dp.payment_due_at between dateadd(day, 1, dr.generated_date) and dateadd(day, 2, dr.generated_date)
-                    then dp.estimated_paid_work_last_month_payout_currency_amount_usd
+                    then dp.estimated_paid_work_last_month_financial_account_amount_usd
             end
         )::number(10, 2) as avg_payment_due_next_day
 
     from date_range as dr
         left join load_due_payments as dp on dp.payment_due_date between dr.generated_date and dateadd(day, 14, dr.generated_date)
     where
-        dp.previous_payout_currency is not null
+        dp.previous_payout_financial_account_id is not null
         and dp.contract_type_group is not null
     group by all
 ),
@@ -62,12 +63,12 @@ final as (
 
         -- Strings
         {{ dbt_utils.generate_surrogate_key(['payment_cycle_scale', 'contract_type_group',
-            'previous_payout_currency', 'due_payment_reference_date']) }} as unique_key,
+            'previous_payout_financial_account_id', 'due_payment_reference_date']) }} as unique_key,
         payment_cycle_scale,
         contract_type_group,
-        previous_payout_currency,
 
         -- Numerics
+        previous_payout_financial_account_id,
         count_contract_due_next_day,
         avg_payment_due_next_day,
 

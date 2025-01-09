@@ -1,10 +1,11 @@
--- ic_forecast_model_input_payout_actual_agg_financial_account
+-- ic_forecast_model_input_payout_actual_agg_payin_currency
 
 {{
   config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     unique_key = 'unique_key',
+    enabled = false,
     schema = 'treasury',
     tags = ['hourly']
   )
@@ -13,6 +14,7 @@
 with load_payout as (
     select
         transaction_id,
+        transaction_currency as payin_currency,
         created_at
 
     from {{ ref('contractor_balances') }}
@@ -24,14 +26,13 @@ with load_payout as (
 load_withdrawals as (
     select
         transaction_id,
-        case
-            when payment_method = 'alviere' and payment_provider_name = 'alviere' then -1 -- We set to financial_account_id -1 to the alviere accounts.
-            else tms_financial_account_id
-        end as tms_financial_account_id,
+        final_withdrawal_currency,
         initial_withdrawal_amount_usd
 
     from {{ ref('contractor_withdrawals_fintech_margin') }}
-    where is_deel_card = false
+    where
+        is_deel_card = false
+        and tms_transaction_date >= dateadd(month, -18, current_date())
 ),
 
 load_payout_enriched as (
@@ -45,7 +46,7 @@ load_payout_enriched as (
 
 payout_per_day as (
     select
-        tms_financial_account_id as agg_column,
+        payin_currency as agg_column,
         date_trunc('day', created_at)::date as payout_date,
         sum(initial_withdrawal_amount_usd)::number(10, 2) as sum_one_day_actual_usd
 

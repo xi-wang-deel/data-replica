@@ -10,36 +10,16 @@
   )
 }}
 
-with agg_financial_account as (
+with load_payin_agg as (
     select
         created_date,
-        'financial_account' as agg_type,
-        previous_payout_financial_account_id::text as agg_column,
+        agg_type,
+        agg_column,
         sum(sum_amount_usd) as sum_payin_usd,
         sum(count_contract_id) as count_payin_contract
 
-    from {{ ref('ic_forecast_model_input_payin_agg_financial_account') }}
+    from {{ ref('ic_forecast_model_input_payin_agg') }}
     group by all
-),
-
-agg_payment_method_and_currency as (
-    select
-        created_date,
-        'payment_method_and_currency' as agg_type,
-        previous_payout_custom_payment_method_and_currency as agg_column,
-        sum(sum_amount_usd) as sum_payin_usd,
-        sum(count_contract_id) as count_payin_contract
-
-    from {{ ref('ic_forecast_model_input_payin_agg_payment_method_and_currency') }}
-    group by all
-),
-
-payin_union as (
-    select *
-    from agg_payment_method_and_currency
-    union all
-    select *
-    from agg_financial_account
 ),
 
 final as (
@@ -63,7 +43,7 @@ final as (
         -- Timestamps
 
         -- Semi-structured data
-    from payin_union
+    from load_payin_agg
 )
 
 select * from final

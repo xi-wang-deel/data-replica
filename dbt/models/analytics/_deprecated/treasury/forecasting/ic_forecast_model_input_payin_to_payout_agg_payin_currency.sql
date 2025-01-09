@@ -1,10 +1,11 @@
--- ic_forecast_model_input_payin_to_payout_agg_financial_account
+-- ic_forecast_model_input_payin_to_payout_agg_payin_currency
 
 {{
   config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     unique_key = 'unique_key',
+    enabled = false,
     schema = 'treasury',
     tags = ['hourly']
   )
@@ -48,7 +49,7 @@ load_payout_enriched as (
 
 load_payin_enriched as (
     select
-        previous_payout_financial_account_id,
+        payin_currency,
         profile_id,
         min(created_at) as created_at,
         sum(amount_usd) as amount_usd
@@ -60,7 +61,7 @@ load_payin_enriched as (
 
 payin_and_payout_with_row_number as (
     select
-        pi.previous_payout_financial_account_id,
+        pi.payin_currency,
         pi.created_at as pay_in_date,
         dayofweek(pi.created_at) as pay_in_week_day,
         date_trunc('day', po.tms_transaction_date) as created_date_payout,
@@ -80,28 +81,28 @@ payin_and_payout_with_row_number as (
 payin_to_payout_density_function as (
     select distinct
         pay_in_week_day,
-        previous_payout_financial_account_id,
+        payin_currency,
         diff_day_payin_to_payout,
         sum(payout_amount_usd)
-            over (partition by diff_day_payin_to_payout, previous_payout_financial_account_id, pay_in_week_day)
+            over (partition by diff_day_payin_to_payout, payin_currency, pay_in_week_day)
             as sum_payout_per_day,
-        sum(payout_amount_usd) over (partition by previous_payout_financial_account_id, pay_in_week_day) as sum_total_payout,
+        sum(payout_amount_usd) over (partition by payin_currency, pay_in_week_day) as sum_total_payout,
         sum_payout_per_day / sum_total_payout as pct_payout_per_day
 
     from payin_and_payout_with_row_number
     where
-        previous_payout_financial_account_id is not null
+        payin_currency is not null
 ),
 
 final as (
     select
         -- IDs
-        {{ dbt_utils.generate_surrogate_key(['previous_payout_financial_account_id', 'pay_in_week_day', 'diff_day_payin_to_payout']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['payin_currency', 'pay_in_week_day', 'diff_day_payin_to_payout']) }} as unique_key,
 
         -- Strings
 
         -- Numerics
-        previous_payout_financial_account_id,
+        payin_currency,
         diff_day_payin_to_payout,
         pct_payout_per_day,
 

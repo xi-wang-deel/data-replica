@@ -104,10 +104,11 @@ ic_payin_forecast as (
 ic_payin_actual as (
     select
         created_date,
-        payin_currency as currency,
+        agg_column as currency,
         sum(sum_amount_usd) as total_actual_usd
 
-    from {{ ref('ic_forecast_model_input_payin_agg_payin_currency') }} -- TODO: Add to the payin exposed table both payin currency and payout currency.
+    from {{ ref('ic_forecast_model_input_payin_agg') }} -- TODO: Add to the payin exposed table both payin currency and payout currency.
+    where agg_type = 'payin_currency'
     group by all
 ),
 
