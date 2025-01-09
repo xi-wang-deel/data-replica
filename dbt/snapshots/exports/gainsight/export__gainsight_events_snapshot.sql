@@ -111,6 +111,7 @@
             fc.contract_id as tech_id,
             fc.contract_oid,
             eor.worker_profile_id as profile_id,
+            eor.creator_profile_id,
             cli.name,
             eor.job_title,
             cli.country,
@@ -123,6 +124,7 @@
             eor.start_date,
             eor.quote_requested_at,
             eor.quote_responded_at,
+            eor.client_signed_at,
             fc.worker_signed_at as contractor_signed_at,
             eor.first_deposit_paid_at
         from
@@ -793,6 +795,33 @@
         where
             eq.first_deposit_paid_at is not null
             and eq.client_profile_id is not null
+
+        union all
+
+        select
+            'EOR Quote Requested but not accepted after 5 days' as event,
+            dateadd(day, 5, eq.quote_requested_at)::timestamp_tz as timestamp,
+            eq.organization_id,
+            eq.creator_profile_id as profile_id,
+            eq.tech_id,
+            null as events_count,
+            'https://admin.deel.network/contracts/' || eq.contract_oid || '/profile' as admin_link,
+            object_construct(
+                'EOR Quote Requested', eq.quote_requested_at,
+                'Client Profile ID', eq.client_profile_id,
+                'Job Title', eq.job_title,
+                'Client Country', eq.country,
+                'Employee Nationality', eq.employee_nationality,
+                'Employee Profile ID', eq.profile_id,
+                'Contract OID', eq.contract_oid,
+                'Start Date', eq.start_date::date,
+                'Visa (yes/no)', eq.has_work_visa
+            ) as meta_data
+        from eor_quotes as eq
+        where
+            eq.quote_requested_at is not null
+            and datediff(day, eq.quote_requested_at, current_timestamp) > 5
+            and eq.client_signed_at is null
 
         union all
 
