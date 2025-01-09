@@ -5812,6 +5812,176 @@ view: dim_eor_contracts {
     sql: ${TABLE}.ORIGIN ;;
   }
 
+  dimension: incentive_plan_id {
+    type: string
+    group_label: "Incentives"
+    description: "Unique identifier of the incentive plan"
+    sql: ${TABLE}.INCENTIVE_PLAN_ID ;;
+  }
+
+  dimension: incentive_plan_type {
+    type: string
+    group_label: "Incentives"
+    description: "Type of the incentive plan"
+    sql: ${TABLE}.INCENTIVE_PLAN_TYPE ;;
+  }
+
+  dimension: incentive_plan_deposit_invoice_id {
+    type: string
+    group_label: "Incentives"
+    description: "Join key to the Invoices table"
+    sql: ${TABLE}.INCENTIVE_PLAN_DEPOSIT_INVOICE_ID ;;
+  }
+
+  dimension: incentive_plan_jira_issue_id {
+    type: string
+    group_label: "Incentives"
+    description: "Unique identifier of the JIRA Issue"
+    sql: ${TABLE}.INCENTIVE_PLAN_JIRA_ISSUE_ID ;;
+  }
+
+  dimension: incentive_plan_rejected_by_user_id {
+    type: string
+    group_label: "Incentives"
+    description: "Reference to the user who rejected the incentive plan"
+    sql: ${TABLE}.INCENTIVE_PLAN_REJECTED_BY_USER_ID ;;
+  }
+
+  dimension: incentive_plan_agreement_template_instance_id {
+    type: string
+    hidden: yes
+    group_label: "Incentives"
+    description: "Template instance ID of the incentive plan agreement"
+    sql: ${TABLE}.INCENTIVE_PLAN_AGREEMENT_TEMPLATE_INSTANCE_ID ;;
+  }
+
+  dimension: incentive_plan_title {
+    type: string
+    group_label: "Incentives"
+    description: "Title of the incentive plan"
+    sql: ${TABLE}.INCENTIVE_PLAN_TITLE ;;
+  }
+
+  dimension: incentive_plan_timeframe {
+    type: string
+    group_label: "Incentives"
+    description: "Timeframe for the incentive plan"
+    sql: ${TABLE}.INCENTIVE_PLAN_TIMEFRAME ;;
+  }
+
+  dimension: incentive_plan_status {
+    type: string
+    group_label: "Incentives"
+    description: "Status of the incentive plan"
+    sql: ${TABLE}.INCENTIVE_PLAN_STATUS ;;
+  }
+
+  dimension: incentive_plan_conditions {
+    type: string
+    group_label: "Incentives"
+    description: "Conditions of the incentive plan (only for 'Other' type)"
+    sql: ${TABLE}.INCENTIVE_PLAN_CONDITIONS ;;
+  }
+
+  dimension: incentive_plan_deel_signature {
+    type: string
+    group_label: "Incentives"
+    description: "Deel signature for the incentive plan agreement"
+    sql: ${TABLE}.INCENTIVE_PLAN_DEEL_SIGNATURE ;;
+  }
+
+  dimension: incentive_plan_employee_signature {
+    type: string
+    group_label: "Incentives"
+    description: "Employee signature for the incentive plan agreement"
+    sql: ${TABLE}.INCENTIVE_PLAN_EMPLOYEE_SIGNATURE ;;
+  }
+
+  dimension: incentive_plan_rejection_reason {
+    type: string
+    group_label: "Incentives"
+    description: "Rejection reason of the incentive plan"
+    sql: ${TABLE}.INCENTIVE_PLAN_REJECTION_REASON ;;
+  }
+
+  dimension: incentive_plan_max_amount {
+    type: number
+    group_label: "Incentives"
+    description: "Max amount of the incentive plan"
+    sql: ${TABLE}.INCENTIVE_PLAN_MAX_AMOUNT ;;
+  }
+
+  dimension: incentive_plan_deposit_amount {
+    type: number
+    group_label: "Incentives"
+    description: "Deposit amount of the incentive plan"
+    sql: ${TABLE}.INCENTIVE_PLAN_DEPOSIT_AMOUNT ;;
+  }
+
+  dimension: incentive_plan_effective_date {
+    type: string
+    group_label: "Incentives"
+    description: "Effective date of the incentive plan"
+    sql: ${TABLE}.INCENTIVE_PLAN_EFFECTIVE_DATE ;;
+  }
+
+  dimension_group: incentive_plan_agreement_sent_at {
+    type: time
+    timeframes: [date, week, month, year]
+    group_label: "Incentives"
+    description: "Date when the incentive plan agreement was sent to the employee"
+    sql: ${TABLE}.INCENTIVE_PLAN_AGREEMENT_SENT_AT ;;
+  }
+
+  dimension_group: incentive_plan_deel_signed_at {
+    type: time
+    timeframes: [date, week, month, year]
+    group_label: "Incentives"
+    description: "Deel sign date of the incentive plan agreement"
+    sql: ${TABLE}.INCENTIVE_PLAN_DEEL_SIGNED_AT ;;
+  }
+
+  dimension_group: incentive_plan_employee_signed_at {
+    type: time
+    timeframes: [date, week, month, year]
+    group_label: "Incentives"
+    description: "Employee sign date of the incentive plan agreement"
+    sql: ${TABLE}.INCENTIVE_PLAN_EMPLOYEE_SIGNED_AT ;;
+  }
+
+  dimension_group: incentive_plan_rejected_at {
+    type: time
+    timeframes: [date, week, month, year]
+    group_label: "Incentives"
+    description: "Rejection date of the incentive plan"
+    sql: ${TABLE}.INCENTIVE_PLAN_REJECTED_AT ;;
+  }
+
+  dimension_group: incentive_plan_created_at {
+    type: time
+    timeframes: [date, week, month, year]
+    group_label: "Incentives"
+    description: "Timestamp when the incentive plan was created"
+    sql: ${TABLE}.INCENTIVE_PLAN_CREATED_AT ;;
+  }
+
+  dimension_group: incentive_plan_updated_at {
+    type: time
+    timeframes: [date, week, month, year]
+    group_label: "Incentives"
+    description: "Timestamp when the incentive plan was last updated"
+    sql: ${TABLE}.INCENTIVE_PLAN_UPDATED_AT ;;
+  }
+
+  dimension: incentive_plan_sales_quota_details {
+    type: string
+    group_label: "Incentives"
+    description: "Details of the sales quota incentive plan (only for 'Sales Quota' type)"
+    sql: ${TABLE}.INCENTIVE_PLAN_SALES_QUOTA_DETAILS ;;
+  }
+
+
+
 #}
 
 ##################
