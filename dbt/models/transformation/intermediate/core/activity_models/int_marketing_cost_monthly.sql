@@ -13,11 +13,11 @@ with paid_platforms as (
 ),
 
 paid_search_keywords as (
-    select * from {{ ref('int_paid_search_keywords') }}
+    select * from {{ ref('int_tmp_paid_search_keywords') }}
 ),
 
 marketing_campaigns as (
-    select * from {{ ref('int_marketing_campaigns') }}
+    select * from {{ ref('int_tmp_marketing_campaigns') }}
 ),
 
 countries as (
@@ -40,13 +40,14 @@ non_search_costs as (
         paid_platforms as pp
         left join marketing_campaigns as mc
             on
-                pp.platform_medium = mc.utm_medium
+                pp.marketing_program = mc.marketing_program
                 and pp.platform_source = mc.utm_source
-                and pp.campaign_join_key::varchar = mc.campaign_join_key::varchar
+                and pp.campaign_join_key::varchar = mc.campaign_join_key
         left join
             countries as c
             on pp.iso_country_code_2 = c.alpha_2
-    where pp.platform_medium != 'paid-search'
+    where
+        pp.marketing_program not in ('paid_search', 'paid_brand_search')
     group by all
 ),
 
@@ -66,8 +67,9 @@ paid_search_costs as (
         paid_search_keywords as psk
         left join marketing_campaigns as mc
             on
-                psk.campaign_id::varchar = mc.campaign_id::varchar
-                and mc.utm_medium = 'paid-search'
+                psk.traffic_source = mc.utm_source
+                and psk.campaign_id::varchar = mc.campaign_join_key
+                and mc.marketing_program in ('paid_search', 'paid_brand_search')
     group by all
 ),
 

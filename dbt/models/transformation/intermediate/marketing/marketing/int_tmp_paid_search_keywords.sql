@@ -26,7 +26,7 @@ google_keyword_data as (
 bing_paid_keyword_data as (
     select
         bdp.traffic_date,
-        'paid_search' as utm_medium,
+        'paid_search' as marketing_program,
         'bing' as utm_source,
         bdp.campaign_id,
         lower(bkh.keyword) as keyword,
@@ -44,7 +44,7 @@ bing_paid_keyword_data as (
 google_paid_keyword_data as (
     select
         traffic_date,
-        'paid_search' as utm_medium,
+        'paid_search' as marketing_program,
         'google' as utm_source,
         campaign_id,
         lower(keyword) as keyword,
@@ -76,9 +76,9 @@ keyword_data_enriched as (
         kd.traffic_date,
         mc.marketing_program as marketing_program,
         kd.utm_source as traffic_source,
-        kd.campaign_id as campaign_id,
-        cast(mc.campaign_join_key as varchar) as campaign_join_key,
-        cast(kd.keyword as varchar) as keyword,
+        kd.campaign_id,
+        campaign_join_key,
+        kd.keyword::varchar as keyword,
         sum(kd.cost) as cost,
         sum(kd.num_impressions) as num_impressions,
         sum(kd.num_clicks) as num_clicks
@@ -87,8 +87,8 @@ keyword_data_enriched as (
             marketing_campaigns as mc
             on
                 kd.utm_source = mc.utm_source
-                and cast(kd.campaign_id as varchar) = cast(mc.campaign_join_key as varchar)
-                and kd.utm_medium = mc.marketing_program_adjusted
+                and kd.campaign_id::varchar = mc.campaign_join_key
+                and kd.marketing_program = mc.marketing_program_adjusted
     group by all
 ),
 
