@@ -1,33 +1,33 @@
 # stg_data_science_deel__product_recs
 
 {% docs stg_data_science_deel__product_recs__unique_key %}
-Unique identifier created from organization and product code
+Unique identifier created from organization_id, product code and saved_at
 {% enddocs %}
 
 {% docs stg_data_science_deel__product_recs__organization_id %}
-TBD
+Organization unique identifier
 {% enddocs %}
 
 {% docs stg_data_science_deel__product_recs__product %}
-TBD
+Feature name as per analytics.core.dim_product_features
 {% enddocs %}
 
 {% docs stg_data_science_deel__product_recs__adoption_status %}
-TBD
+Adopted, early_adoption or no_adoption
 {% enddocs %}
 
 {% docs stg_data_science_deel__product_recs__ownership %}
-TBD
+Csm or sales
 {% enddocs %}
 
 {% docs stg_data_science_deel__product_recs__explanation %}
-TBD
+String explaining the recommendation score
 {% enddocs %}
 
 {% docs stg_data_science_deel__product_recs__recommendation_score %}
-TBD
+Score between 0 and 1
 {% enddocs %}
 
 {% docs stg_data_science_deel__product_recs__saved_at %}
-TBD
+Date recommendations generated
 {% enddocs %}
