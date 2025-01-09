@@ -1,7 +1,6 @@
 from ml.contractors_withdrawal_forecast.config import (
     TARGET_COLUMN,
     FLUSH_OUTPUT,
-    TOP_AGG_COLUMN_DATE_FILTER,
     VERSION_NAME,
     IS_SAVE_TO_SNOWFLAKE,
     OUTPUT_DB,
@@ -25,7 +24,6 @@ class ConfigConstruct():
 
         self.target_column = TARGET_COLUMN
         self.flush_output = FLUSH_OUTPUT
-        self.top_agg_column_date_filter = TOP_AGG_COLUMN_DATE_FILTER
         self.version_name = VERSION_NAME
 
         # Snowflake parameters

@@ -11,7 +11,8 @@ from ml.contractors_withdrawal_forecast.data_operations.data_operations_utils im
     extract_payday,
     split_train_and_test,
     group_payin_per_month,
-    group_due_current
+    group_due_current,
+    define_list_date_forecast_dynamic
 )
 
 from ml.contractors_withdrawal_forecast.contractors_forecast_model import (
@@ -24,6 +25,7 @@ from ml.contractors_withdrawal_forecast.config import (
     IS_RUN_MODE_FORECAST,
     DATE_START_TRAINING,
     LIST_DATE_FORECAST_INTERVAL,
+    IS_DYNAMIC_DATE_DEFINITION,
     TARGET_COLUMN,
     LIST_EXEC_PARAMS
 )
@@ -72,6 +74,10 @@ class Infer():
         self.logger.info('==> Starting Contractors Withdraw Forecast Model Infer run()')
 
         list_errors = []
+
+        list_date_forecast_interval_dynamic = define_list_date_forecast_dynamic(IS_DYNAMIC_DATE_DEFINITION,
+                                                                                LIST_DATE_FORECAST_INTERVAL)
+
         for exec_params in LIST_EXEC_PARAMS:
             self.logger.info(f'====== EXEC PARAMS {exec_params} ======')
             self.__set_exec_params(exec_params)
@@ -100,7 +106,7 @@ class Infer():
                 df_payin_filter_grouped = self.data_operations_payin.filter_inactive_agg(df_payin_grouped, agg_iter)
 
                 # Iterate over the different months to forecast
-                for date_forecast_interval_tuple in LIST_DATE_FORECAST_INTERVAL:
+                for date_forecast_interval_tuple in list_date_forecast_interval_dynamic:
                     date_forecast_lower_bound, date_forecast_upper_bound = date_forecast_interval_tuple
 
                     # Iterate over the different payment cycle scale (weekly, biweekly, semimonthly, monthly)

@@ -2,6 +2,8 @@ import pandas as pd
 import calendar
 from datetime import datetime
 
+from dateutil.relativedelta import relativedelta
+
 
 def is_payday(date, payment_cycle_scale):
     # We are using the logic of payday only for monthly cycle scale and payg.
@@ -56,12 +58,12 @@ def is_payday(date, payment_cycle_scale):
 
 
 def extract_payday(
-    df,
-    col_name_day,
-    col_name_to_correct,
-    payment_cycle_scale,
-    date_start_training,
-    date_forecast_tuple_end
+        df,
+        col_name_day,
+        col_name_to_correct,
+        payment_cycle_scale,
+        date_start_training,
+        date_forecast_tuple_end
 ):
     # Create a list with the 1st day of the month between date_start_training and date_forecast_tuple_end
     date_range = pd.date_range(start=date_start_training, end=date_forecast_tuple_end, freq='MS')
@@ -82,12 +84,12 @@ def extract_payday(
 
 
 def filter_and_replace_payday(
-    df,
-    col_name_day,
-    col_name_to_correct,
-    payment_cycle_scale,
-    date_start_training,
-    date_forecast_tuple_end
+        df,
+        col_name_day,
+        col_name_to_correct,
+        payment_cycle_scale,
+        date_start_training,
+        date_forecast_tuple_end
 ):
     date_range = pd.date_range(start=date_start_training, end=date_forecast_tuple_end, freq='MS')
     df['is_payday'] = df[col_name_day].apply(lambda x: is_payday(x, payment_cycle_scale=payment_cycle_scale))
@@ -110,7 +112,7 @@ def filter_and_replace_payday(
 
 def group_payin_per_month(df_payin_current):
     df_payin_current['created_month'] = (
-        df_payin_current['created_day'].dt.floor('d') + pd.offsets.MonthEnd(0) - pd.offsets.MonthBegin(1)
+            df_payin_current['created_day'].dt.floor('d') + pd.offsets.MonthEnd(0) - pd.offsets.MonthBegin(1)
     )
     df_payin_current = (
         df_payin_current[['created_month', 'sum_amount_usd', 'count_contract_id']]
@@ -124,12 +126,12 @@ def group_payin_per_month(df_payin_current):
 
 def group_due_current(df_due_current):
     df_due_current['created_month'] = (
-        df_due_current['created_day'].dt.floor('d') + pd.offsets.MonthEnd(0) - pd.offsets.MonthBegin(1)
+            df_due_current['created_day'].dt.floor('d') + pd.offsets.MonthEnd(0) - pd.offsets.MonthBegin(1)
     )
     df_current_due_payments = (
-            df_due_current[['created_month', 'count_contract_due_next_day', 'avg_payment_due_next_day']]
-            .groupby('created_month', as_index=False)
-            .agg({'count_contract_due_next_day': 'sum', 'avg_payment_due_next_day': 'mean'})
+        df_due_current[['created_month', 'count_contract_due_next_day', 'avg_payment_due_next_day']]
+        .groupby('created_month', as_index=False)
+        .agg({'count_contract_due_next_day': 'sum', 'avg_payment_due_next_day': 'mean'})
     )
     df_current_due_payments.rename(columns={'created_month': 'created_day'}, inplace=True)
     df_current_due_payments['created_day'] = pd.to_datetime(df_current_due_payments['created_day'])
@@ -145,7 +147,8 @@ def set_payday_to_0(df, payment_cycle_scale):
 
 def split_train_and_test(df_payin_current, date_forecast_lower_bound, date_forecast_upper_bound):
     df_train = df_payin_current[df_payin_current['created_day'] < date_forecast_lower_bound]
-    df_test = df_payin_current[(df_payin_current['created_day'] >= date_forecast_lower_bound) & (df_payin_current['created_day'] <= date_forecast_upper_bound)]  # noqa E501
+    df_test = df_payin_current[(df_payin_current['created_day'] >= date_forecast_lower_bound) & (
+                df_payin_current['created_day'] <= date_forecast_upper_bound)]  # noqa E501
     return df_train, df_test
 
 
@@ -161,3 +164,19 @@ def p05(x):
 
 def p10(x):
     return x.quantile(0.10)
+
+
+def define_list_date_forecast_dynamic(is_dynamic_date_defintion, list_date_forecast_interval):
+    if is_dynamic_date_defintion:
+        today = datetime.today().replace(day=1)
+        generated_tuples = [
+            (today - relativedelta(months=1), today),
+            (today, today + relativedelta(months=1)),
+            (today + relativedelta(months=1), today + relativedelta(months=2)),
+        ]
+        generated_tuples_formated = [(start.strftime('%Y-%m-%d'),
+                                      end.strftime('%Y-%m-%d'))
+                                     for start, end in generated_tuples]
+        return generated_tuples_formated
+    else:
+        return list_date_forecast_interval

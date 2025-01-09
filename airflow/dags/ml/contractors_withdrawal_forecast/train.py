@@ -2,14 +2,17 @@ from resource import getrusage, RUSAGE_SELF
 
 from ml.contractors_withdrawal_forecast.data_operations.data_operations_payin import DataOperationsPayin
 from ml.contractors_withdrawal_forecast.data_operations.data_operations_utils import (
-    extract_payday, split_train_and_test,
-    group_payin_per_month
+    extract_payday,
+    split_train_and_test,
+    group_payin_per_month,
+    define_list_date_forecast_dynamic
 )
 from ml.contractors_withdrawal_forecast.contractors_forecast_model import ContractorsForecastModel
 from ml.contractors_withdrawal_forecast.utils.log.log_utils import get_logger
 from ml.contractors_withdrawal_forecast.config import (
     DISPLAY_PLOT,
     DATE_START_TRAINING,
+    IS_DYNAMIC_DATE_DEFINITION,
     LIST_DATE_FORECAST_INTERVAL,
     TARGET_COLUMN,
     LIST_EXEC_PARAMS
@@ -45,6 +48,10 @@ class Train():
         self.logger.info('==> Starting Model Training run()')
 
         list_errors = []
+
+        list_date_forecast_interval_dynamic = define_list_date_forecast_dynamic(IS_DYNAMIC_DATE_DEFINITION,
+                                                                                LIST_DATE_FORECAST_INTERVAL)
+
         for exec_params in LIST_EXEC_PARAMS:
 
             self.logger.info(f'====== EXEC PARAMS {exec_params} ======')
@@ -69,7 +76,7 @@ class Train():
             for agg_iter in list_agg:
                 df_payin_filter_grouped = self.data_operations_payin.filter_inactive_agg(df_payin_grouped, agg_iter)
 
-                for date_forecast_interval_tuple in LIST_DATE_FORECAST_INTERVAL:
+                for date_forecast_interval_tuple in list_date_forecast_interval_dynamic:
                     date_forecast_lower_bound, date_forecast_upper_bound = date_forecast_interval_tuple
 
                     for payment_cycle_scale in list_payment_cycle_scale:

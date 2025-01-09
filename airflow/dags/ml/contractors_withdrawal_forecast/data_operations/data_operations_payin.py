@@ -1,5 +1,8 @@
+from datetime import datetime
+
 import pandas as pd
 import numpy as np
+from dateutil.relativedelta import relativedelta
 
 from ml.contractors_withdrawal_forecast.config_construct import (
     ConfigConstruct
@@ -54,9 +57,16 @@ class DataOperationsPayin(ConfigConstruct):
             df_payin[self.agg_column] = df_payin[self.agg_column].astype(int, errors='ignore')
         return df_payin
 
+    def __generate_previous_month_tuple(self):
+        first_day_of_month = datetime.today().replace(day=1)
+        start = first_day_of_month - relativedelta(months=1)
+        end = first_day_of_month
+        return start.strftime('%Y-%m-%d'), end.strftime('%Y-%m-%d')
+
     def __get_top_current_agg_column(self, df, n_top):
-        df_last_month = df[(df['created_day'] >= self.top_agg_column_date_filter[0]) & (
-                    df['created_day'] <= self.top_agg_column_date_filter[1])]
+        previous_month_tuple = self.__generate_previous_month_tuple()
+        df_last_month = df[(df['created_day'] >= previous_month_tuple[0]) & (
+                    df['created_day'] <= previous_month_tuple[1])]
         return df_last_month[[self.agg_column, self.target_column]] \
             .groupby(self.agg_column, as_index=False) \
             .sum() \
