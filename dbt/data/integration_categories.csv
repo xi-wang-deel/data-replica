@@ -14,15 +14,19 @@ company communications,slack
 company communications,microsoft_teams
 equity,carta
 expense management,expensify
+expense management,expensify 2
 hris,bamboohr
 hris,hibob
 hris,personio
 hris,workday
+hris,workday gpc
 hris,ukg
 hris,payspace
+hris,lucca
 sso,googleworkspace
 sso,jira
 sso,jumpcloud
+sso,microsoft entra
 sso,open_id
 sso,saml2
 sftp,sftp

@@ -98,6 +98,7 @@ final as (
         lower(type) as event_type,
         lower(status) as event_status_cleaned,
 
+
         regexp_replace(trim(lower(error_description)), '[\\[\\]"]', '') as error_trimmed,
         /* below are not actual errors, hence mapping them to null */
         iff(

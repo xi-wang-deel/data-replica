@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: stg_deel_integrations__integration_categories
+    config:
+      group: connectivity
+    description: |
+      This table returns integration categories for each integration based on a seed file.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: integration_category
+        description: |
+          {{ doc("stg_deel_integrations__integrations__integration_category") }}
+    
+      - name: integration_name
+        description: |
+          {{ doc("stg_deel_integrations__integration_schemas__integration_name") }}

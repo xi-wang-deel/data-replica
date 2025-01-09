@@ -51,6 +51,7 @@ final as (
             when integration_name in ('deel community', 'deel engage') then 'deel'
             else lower(integrations.built_by)
         end as integration_built_by,
+
         case
             when
                 integration_name in ('calendar', 'carta', 'jira', 'jumpcloud', 'googleworkspace', 'open_id', 'saml2', 'microsoft_teams')

@@ -26,7 +26,7 @@ models:
         description: '{{ doc("stg_deel_integrations__integration_schemas__integration_name") }}'
         data_tests:
           - relationships:
-              to: ref('integration_categories')
+              to: ref('stg_deel_integrations__integration_categories')
               field: integration_name
               config:
                 where: "integration_built_by = 'deel'"
