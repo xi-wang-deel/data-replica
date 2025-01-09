@@ -1795,19 +1795,19 @@ explore: organization {
     sql_on: ${organization.id} = ${dim_legal_entity.organization_id} ;;
   }
 
-    join: dim_signup_and_onboarding_entities {
-      from: dim_signup_and_onboarding_entities
-      type: left_outer
-      relationship: one_to_one
-      sql_on: ${dim_legal_entity.legal_entity_id} = ${dim_signup_and_onboarding_entities.entity_id} ;;
-    }
+  join: dim_signup_and_onboarding_entities {
+    from: dim_signup_and_onboarding_entities
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${dim_legal_entity.legal_entity_id} = ${dim_signup_and_onboarding_entities.entity_id} ;;
+  }
 
-    join: dim_signup_and_onboarding_entity_steps {
-      from: dim_signup_and_onboarding_entity_steps
-      type: left_outer
-      relationship: one_to_many
-      sql_on: ${dim_legal_entity.legal_entity_id} = ${dim_signup_and_onboarding_entity_steps.entity_id} ;;
-    }
+  join: dim_signup_and_onboarding_entity_steps {
+    from: dim_signup_and_onboarding_entity_steps
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_legal_entity.legal_entity_id} = ${dim_signup_and_onboarding_entity_steps.entity_id} ;;
+  }
 
   join: dim_organization_profiles {
     from: dim_organization_profiles
@@ -1992,6 +1992,13 @@ explore: organization {
     type: left_outer
     relationship: one_to_many
     sql_on: ${organization.organization_id} = ${credit_control_organization_documents.organization_id} ;;
+  }
+
+  join: client_wallets {
+    view_label: "Client Wallets"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${contracts.client_legal_entity_id} = ${client_wallets.legal_entity_id} ;;
   }
 
 }
@@ -2314,9 +2321,9 @@ explore: client_wallets {
   }
 
   join: dim_contracts {
-    view_label: "Active IC Contracts"
+    view_label: "Active Contracts"
     sql_on: ${client_wallets.legal_entity_id} = ${dim_contracts.client_legal_entity_id}
-      and ${dim_contracts.contract_type_main} = 'ic' and ${dim_contracts.is_active_now};;
+      and ${dim_contracts.is_active_now};;
     fields: [
       dim_contracts.worker_profile_id,
       dim_contracts.count,
@@ -2326,7 +2333,9 @@ explore: client_wallets {
       dim_contracts.organization_id,
       dim_contracts.contract_id,
       dim_contracts.is_active_now,
-      dim_contracts.last_payment_at_date]
+      dim_contracts.last_payment_at_date,
+      dim_contracts.contract_type_main,
+      dim_contracts.is_usp_embedded_contract]
     relationship: one_to_many
   }
 
@@ -2428,8 +2437,8 @@ explore: contractor_wallets {
     sql_on: ${contractor_balances.profile_id} = ${contractor_wallets.profile_id}
         and ${contractor_balances.is_current_balance};;
     fields: [
-      contractor_balances.cumulative_sum_amount_usd,
-      contractor_balances.admin_link_to_profile
+      contractor_balances.admin_link_to_profile,
+      contractor_balances.current_balance_usd
     ]
     relationship: one_to_one
   }
@@ -2452,6 +2461,7 @@ explore: contractor_wallets {
 named_value_format: currency_value_format {
   value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
 }
+
 
 named_value_format: negative_currency_value_format {
   value_format: "[<=1000000]$0.00,,\"M\";[<=1000]$0,\"K\";$0"

@@ -8,7 +8,7 @@ view: +contractor_balances {
 
 ## Owner: Henrique Akio
 ## Created date: 2023-11-28
-## Updated date: 2023-12-26
+## Updated date: 2025-01-07
 
 
 ##################
@@ -53,6 +53,7 @@ view: +contractor_balances {
     description: "cumulative_sum_amount_local_currency < 0"
     sql: ${cumulative_sum_amount_local_currency} < 0;;
   }
+
   dimension: is_balance_positive {
     type: yesno
     group_label: " Custom dimensions"
@@ -73,37 +74,51 @@ view: +contractor_balances {
     description: "Count distinct transaction_id"
     drill_fields: [details*]
   }
+
   measure: count_distinct_profiles {
     type: count_distinct
     sql: ${profile_id} ;;
     drill_fields: [details*]
   }
+
   measure: sum_amount_usd {
     type: sum
-    value_format_name: decimal_2
+    value_format_name: currency_value_format
     sql: ${amount_usd} ;;
     description: "Sum amount (pay-in and pay-out)"
     drill_fields: [details*]
   }
+
   measure: avg_amount_usd {
     type: average
-    value_format_name: decimal_2
+    value_format_name: currency_value_format
     sql: ${amount_usd} ;;
     description: "Average amount (pay-in and pay-out"
     drill_fields: [details*]
   }
+
   measure: avg_pay_in_amount_usd {
     type: average
-    value_format_name: decimal_2
+    value_format_name: currency_value_format
     sql: iff(${transaction_type} = 'pay_in', ${amount_usd},0) ;;
     description: "Average pay-in amount"
     drill_fields: [details*]
   }
+
   measure: avg_pay_out_amount_usd {
     type: average
-    value_format_name: decimal_2
+    value_format_name: currency_value_format
     sql: iff(${transaction_type} = 'pay_out', ${amount_usd},0) ;;
     description: "Average pay-out amount"
+    drill_fields: [details*]
+  }
+
+  measure: current_balance_usd {
+    type: sum
+    value_format_name: currency_value_format
+    sql: ${cumulative_sum_amount_usd} ;;
+    filters: [is_current_balance: "yes"]
+    description: "Current contractor balances"
     drill_fields: [details*]
   }
 
@@ -117,6 +132,7 @@ view: +contractor_balances {
     description: "Count distinct transaction_id, where is_paired_transaction = true"
     drill_fields: [details*]
   }
+
   measure: perc_paired_transactions {
     type: number
     sql: ${count_paired_transactions} / ${count_transactions} ;;
@@ -124,6 +140,7 @@ view: +contractor_balances {
     group_label: " Data Quality"
     description: "count_paired_transactions / count_transactions"
   }
+
   measure: count_amount_consistent_transactions {
     type: count_distinct
     filters: [is_amount_consistent: "Yes"]
@@ -132,6 +149,7 @@ view: +contractor_balances {
     description: "Count distinct transaction_id, where is_amount_consistent = true"
     drill_fields: [details*]
   }
+
   measure: perc_amount_consistent_transactions {
     type: number
     sql: ${count_amount_consistent_transactions} / ${count_transactions} ;;

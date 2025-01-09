@@ -257,6 +257,7 @@ view: contractor_balances {
   }
 
   dimension: transaction_id {
+    primary_key: yes
     type: number
     group_label: " IDs"
     description: "tms id for in account"
