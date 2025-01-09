@@ -439,3 +439,23 @@ models:
       - name: is_overdue
         description: |
           {{ doc("int_child_invoices__is_overdue") }}
+
+      - name: num_refunds_issued
+        description: |
+          {{ doc("int_child_invoices__num_refunds_issued") }}
+
+      - name: total_refunded_amount_usd
+        description: |
+          {{ doc("int_child_invoices__total_refunded_amount_usd") }}
+
+      - name: refund_amount_lc
+        description: |
+          {{ doc("int_child_invoices__refund_amount_lc") }}
+
+      - name: first_refund_issued_date
+        description: |
+          {{ doc("int_child_invoices__first_refund_issued_date") }}
+
+      - name: last_refund_issued_date
+        description: |
+          {{ doc("int_child_invoices__last_refund_issued_date") }}

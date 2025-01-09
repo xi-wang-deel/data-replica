@@ -391,3 +391,23 @@ Timestamp of when the record was synced via Fivetran
 Boolean for child invoices being overdue. This logic comes from credit control engineers and can be found here:
 https://wiki.deel.network/i/18900#inner-dashboard-query-for-overdue-invoices
 {% enddocs %}
+
+{% docs int_child_invoices__num_refunds_issued %}
+Count of refunds issued for a particular invoice.
+{% enddocs %}
+
+{% docs int_child_invoices__total_refunded_amount_usd %}
+Total amount refunded against an invoice, converted to USD based on internal Deel FX rates
+{% enddocs %}
+
+{% docs int_child_invoices__refund_amount_lc %}
+Total amount refunded against an invoice, in local currency
+{% enddocs %}
+
+{% docs int_child_invoices__first_refund_issued_date %}
+Date of the first refund issued against an invoice
+{% enddocs %}
+
+{% docs int_child_invoices__last_refund_issued_date %}
+Date of the most recent refund issued against an invoice
+{% enddocs %}

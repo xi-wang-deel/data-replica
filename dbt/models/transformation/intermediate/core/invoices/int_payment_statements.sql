@@ -35,6 +35,61 @@ base_team as (
     where team_id is not null
 ),
 
+credit_notes as (
+    select *
+    from {{ ref('stg_deel_public__invoice') }}
+    where type in ('CREDIT_NOTE', 'CREDIT_STATEMENT')
+),
+
+child_invoices as (
+    select *
+    from {{ ref('stg_deel_public__invoice') }}
+    where
+        type not in ('CREDIT_NOTE', 'CREDIT_STATEMENT')
+        and contract_id not in (-223, -200, -218)
+),
+
+refund_statements as (
+    select *
+    from {{ ref('stg_deel_public__invoice') }}
+    where contract_id in (-218)
+),
+
+refunds as (
+    select
+        payment_statements.invoice_id as ps_invoice_id,
+        refund_statements.invoice_id as rs_invoice_id,
+        refund_statements.amount,
+        refund_statements.issued_at,
+        iff(refund_statements.currency in ('USD', 'USDC'), 1, coalesce(refund_statements.invoice_local_currency_rate, fx.fx_rate)) as conversion_rate,
+        round(refund_statements.amount / conversion_rate, 2) as refund_amount_usd
+    from refund_statements
+        inner join credit_notes
+            on refund_statements.invoice_id = credit_notes.root_invoice_id
+        left join child_invoices
+            on credit_notes.refund_for = child_invoices.invoice_id
+        left join payment_statements
+            on child_invoices.root_invoice_id = payment_statements.invoice_id
+        left join conversion as fx
+            on
+                refund_statements.currency = fx.to_currency
+                and coalesce(refund_statements.paid_at, refund_statements.updated_at)::date = fx.conversion_date
+),
+
+refund_aggregations as (
+    select
+        refunds.ps_invoice_id as invoice_id,
+        count(distinct refunds.rs_invoice_id) as num_refunds_issued,
+        sum(refunds.amount) as refund_amount_lc,
+        sum(refunds.refund_amount_usd) as total_refunded_amount_usd,
+        min(refunds.issued_at) as first_refund_issued_date,
+        max(refunds.issued_at) as last_refund_issued_date
+
+    from refunds
+    group by all
+
+),
+
 final as (
     select
         -- IDs
@@ -109,6 +164,9 @@ final as (
         i.provider_variable,
         i.invoice_fx_risks,
         i.invoice_fx_risk,
+        ra.num_refunds_issued,
+        ra.total_refunded_amount_usd,
+        ra.refund_amount_lc,
         -- Booleans
         i.is_parent_invoice,
         i.preserve,
@@ -131,6 +189,8 @@ final as (
         i.period_end,
         i.period_start,
         -- Timestamps
+        ra.first_refund_issued_date,
+        ra.last_refund_issued_date,
         i.due_date,
         i.issued_at,
         i.paid_at,
@@ -164,6 +224,8 @@ final as (
                 and coalesce(i.paid_at, i.updated_at)::date = fx2.conversion_date
         left join base_team as t1
             on i.team_id = t1.team_id
+        left join refund_aggregations as ra
+            on i.invoice_id = ra.invoice_id
 )
 
 select *

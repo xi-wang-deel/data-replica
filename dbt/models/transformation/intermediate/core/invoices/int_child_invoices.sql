@@ -66,6 +66,40 @@ overdue_invoices as (
             on overdue.invoice_id = child_invoices.invoice_id
 ),
 
+refunds as (
+    select
+        i.root_invoice_id,
+        i.refund_for,
+        i.invoice_id,
+        i.amount,
+        i.payment_amount,
+        i.issued_at::date as issued_date,
+        iff(i.currency in ('USD', 'USDC'), 1, coalesce(i.invoice_local_currency_rate, fx.fx_rate)) as conversion_rate,
+        round(i.amount / conversion_rate, 2) as refund_amount_usd
+    from {{ ref('stg_deel_public__invoice') }} as i
+        left join conversion as fx
+            on
+                i.currency = fx.to_currency
+                and coalesce(i.paid_at, i.updated_at)::date = fx.conversion_date
+    where i.type in ('CREDIT_NOTE', 'CREDIT_STATEMENT')
+),
+
+refund_aggregations as (
+    select
+        child_invoices.invoice_id,
+        count(distinct refunds.invoice_id) as num_refunds_issued,
+        sum(refunds.amount) as refund_amount_lc,
+        sum(refunds.refund_amount_usd) as total_refunded_amount_usd,
+        min(refunds.issued_date) as first_refund_issued_date,
+        max(refunds.issued_date) as last_refund_issued_date
+
+    from refunds
+        left join child_invoices
+            on refunds.refund_for = child_invoices.invoice_id
+    where child_invoices.invoice_id is not null
+    group by all
+),
+
 final as (
     select
         -- IDs
@@ -140,6 +174,9 @@ final as (
         i.provider_variable,
         i.invoice_fx_risks,
         i.invoice_fx_risk,
+        refunds.num_refunds_issued,
+        refunds.total_refunded_amount_usd,
+        refunds.refund_amount_lc,
         -- Booleans
         i.is_parent_invoice,
         coalesce(od.is_overdue, false) as is_overdue,
@@ -163,6 +200,8 @@ final as (
         i.period_end,
         i.period_start,
         -- Timestamps
+        refunds.first_refund_issued_date,
+        refunds.last_refund_issued_date,
         i.due_date,
         i.issued_at,
         i.paid_at,
@@ -201,6 +240,8 @@ final as (
             on i.team_id = t1.team_id
         left join overdue_invoices as od
             on i.invoice_id = od.invoice_id
+        left join refund_aggregations as refunds
+            on i.invoice_id = refunds.invoice_id
 )
 
 select *

@@ -85,6 +85,9 @@ final as (
         provider_variable,
         invoice_fx_risks,
         invoice_fx_risk,
+        num_refunds_issued,
+        total_refunded_amount_usd,
+        refund_amount_lc,
         -- Booleans
         is_parent_invoice,
         is_overdue,
@@ -108,6 +111,8 @@ final as (
         period_end,
         period_start,
         -- Timestamps
+        first_refund_issued_date,
+        last_refund_issued_date,
         due_date,
         issued_at,
         paid_at,
