@@ -7,6 +7,10 @@
 client_balance, direct_refund or direct_refund_no_withdrawal
 {% enddocs %}
 
+{% docs int_fintech_refund_payin__tms_fx_rate %}
+TBD
+{% enddocs %}
+
 {% docs int_fintech_refund_payin__settlement_amount_usd %}
 settlemente amount in usd
 {% enddocs %}
@@ -45,6 +49,38 @@ check if the amount of the invoice can be bridged with its payment amount
 
 {% docs int_fintech_refund_payin__fintech_revenue_reconciliation_usd %}
 fintech revenue reconciliation, in USD
+{% enddocs %}
+
+{% docs int_fintech_refund_payin__deposit_refund_from_client_balance_usd %}
+TBD
+{% enddocs %}
+
+{% docs int_fintech_refund_payin__deposit_refund_from_client_balance %}
+TBD
+{% enddocs %}
+
+{% docs int_fintech_refund_payin__refund_from_client_balance_usd %}
+TBD
+{% enddocs %}
+
+{% docs int_fintech_refund_payin__refund_from_client_balance %}
+TBD
+{% enddocs %}
+
+{% docs int_fintech_refund_payin__adjustment_from_client_balance_usd %}
+TBD
+{% enddocs %}
+
+{% docs int_fintech_refund_payin__adjustment_from_client_balance %}
+TBD
+{% enddocs %}
+
+{% docs int_fintech_refund_payin__net_payment_amount %}
+TBD
+{% enddocs %}
+
+{% docs int_fintech_refund_payin__net_payment_amount_usd %}
+TBD
 {% enddocs %}
 
 {% docs int_fintech_refund_payin__total_fees %}

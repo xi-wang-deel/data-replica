@@ -60,6 +60,10 @@ models:
         description: |
           {{ doc("int_fintech_child_invoices__contract_aggregation") }}
 
+      - name: shield_type
+        description: |
+          {{ doc("stg_deel_public__invoice__type") }}
+
       - name: exchange_fees
         description: |
           {{ doc("stg_deel_public__invoice__exchange_fee") }}
@@ -143,6 +147,14 @@ models:
       - name: to_contractor_balance_usd
         description: |
           {{ doc("int_fintech_child_invoices__to_contractor_balance_usd") }}
+
+      - name: revenue_lc
+        description: |
+          {{ doc("int_hourly_report__total") }}
+
+      - name: revenue_usd
+        description: |
+          {{ doc("int_hourly_report__total_usd") }}
 
       - name: peo_amount_lc
         description: |

@@ -4,6 +4,10 @@
 The UTC timestamp when Fivetran last successfully synced the row.
 {% enddocs %}
 
+{% docs common_fields__fivetran_synced %}
+The UTC timestamp when Fivetran last successfully synced the row.
+{% enddocs %}
+
 {% docs common_fields__is_fivetran_deleted %}
 The boolean flagging rows that were deleted or the past versions of the rows changed in the source system.
 {% enddocs %}

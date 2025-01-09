@@ -1,4 +1,3 @@
-
 # int_hourly_report
 
 {% docs int_hourly_report__fx_rate %}
@@ -7,6 +6,10 @@ FX rate used to calculate total USD
 
 {% docs int_hourly_report__total_usd %}
 Total amount in USD
+{% enddocs %}
+
+{% docs int_hourly_report__total %}
+Total amount in LC
 {% enddocs %}
 
 {% docs int_hourly_report__is_custom_category %}

@@ -226,6 +226,18 @@ Credit amount applied to the invoice
 fee_credit_applied in usd
 {% enddocs %}
 
+{% docs int_fintech_parent_invoices__deel_fee_usd %}
+Deel fee in usd
+{% enddocs %}
+
+{% docs int_fintech_parent_invoices__adjustment_usd %}
+extra amount adjustment in usd
+{% enddocs %}
+
+{% docs int_fintech_parent_invoices__invoice_fx_rate %}
+FX rate, calculated as the ratio between the payment amount in usd and in lc
+{% enddocs %}
+
 {% docs int_fintech_parent_invoices__net_payment_amount %}
 Net amount the client paid: payment_amount + payment_from_client_balance + overpayment_from_client_balance_usd - fee_credit_applied_usd  
 {% enddocs %}
@@ -287,10 +299,10 @@ Date of payment, as per platform
 Payment methods include client_balance, stripe_card, go_cardless, transferwise, mercury_wire, internal, pay_pal, coinbase, brex, bt_pay_pal, bank_transfer, bt_card, stripe_ach, stripe_bacs_debitgo_cardless_becs and stripe_sepa_debit
 {% enddocs %}
 
-{% docs int_fintech_parent_invoices___parent_child_amount_diff %}
+{% docs int_fintech_parent_invoices__parent_child_amount_diff %}
 Amount difference between parent and child invoice.
 {% enddocs %}
 
-{% docs int_fintech_parent_invoices___fivetran_synced %}
+{% docs int_fintech_parent_invoices__fivetran_synced %}
 Timestamp of when the record was synced via Fivetran, from base_invoices
 {% enddocs %}

@@ -80,6 +80,10 @@ Timestamp of when the record was created.
 Timestamp of when the record was updated.
 {% enddocs %}
 
+{% docs int_adjustments__adjustment_at %}
+Timestamp of when the adjustment was done.
+{% enddocs %}
+
 {% docs int_adjustments__is_last_verification_done_by_ai %}
 boolean field - was the verification done by AI
 {% enddocs %}
@@ -102,6 +106,10 @@ latest record within verification table for verification reason
 
 {% docs int_adjustments__last_verification_status %}
 latest record within verification table for status 
+{% enddocs %}
+
+{% docs int_adjustments__decline_reason %}
+Reason for the declinement of the adjustment. Only applicable when status = DENIED
 {% enddocs %}
 
 {% docs int_adjustments__last_verifier_email %}

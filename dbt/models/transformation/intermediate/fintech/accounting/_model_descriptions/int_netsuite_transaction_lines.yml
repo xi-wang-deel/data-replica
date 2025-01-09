@@ -5,29 +5,115 @@ models:
     config:
       group: finance
     description: |
-      
+
       Data Owner: Finance
-      
+
       NetSuite transaction lines enriched with transaction and account data.
 
     columns:
       - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
         data_tests:
           - unique
           - not_null
 
+      - name: account_number
+        description: |
+          {{ doc("stg_netsuite_deel__accounts__account_number") }}
+        data_type: varchar
+
+      - name: reconciliation_id
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__reconciliation_id") }}
+        data_type: number
+
+      - name: invoice_id
+        description: |
+          {{ doc("int_child_invoices__invoice_id") }}
+        data_type: number
+
+      - name: journal_entry_id
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__journal_entry_id") }}
+        data_type: varchar
+
       - name: transaction_id
         description: |
-          {{ doc("stg_netsuite_deel__transaction_lines__transaction_id") }}
+          {{ doc("stg_netsuite_deel__transactions__transaction_id") }}
+        data_type: number
+
+      - name: transaction_line_invoice_id
+        description: |
+          {{ doc("stg_netsuite_deel__transaction_lines__invoice_id") }}
+        data_type: varchar
+
+      - name: account_description
+        description: |
+          {{ doc("stg_netsuite_deel__accounts__account_description") }}
+        data_type: varchar
+
+      - name: account_name
+        description: |
+          {{ doc("stg_netsuite_deel__accounts__account_name") }}
+        data_type: varchar
+
+      - name: account_type
+        description: |
+          {{ doc("stg_netsuite_deel__accounts__account_type") }}
+        data_type: varchar
+
+      - name: currency
+        description: |
+          {{ doc("stg_netsuite_deel__currencies__symbol") }}
+        data_type: varchar
 
       - name: memo
         description: |
           {{ doc("stg_netsuite_deel__transaction_lines__memo") }}
-
-      - name: net_amount
-        description: |
-          {{ doc("stg_netsuite_deel__transaction_lines__net_amount") }}
+        data_type: varchar
 
       - name: created_by_email
         description: |
-          {{ doc("int_netsuite_transaction_lines__created_by_email") }}          
+          {{ doc("stg_netsuite_deel__employee__email") }}
+        data_type: varchar
+
+      - name: lc_amount
+        description: |
+          {{ doc("int_netsuite_transaction_lines__lc_amount") }}
+        data_type: float
+
+      - name: usd_amount
+        description: |
+          {{ doc("int_netsuite_transaction_lines__usd_amount") }}
+        data_type: float
+
+      - name: fx_rate
+        description: |
+          {{ doc("int_netsuite_transaction_lines__fx_rate") }}
+        data_type: float
+
+      - name: lc_fx_rate
+        description: |
+          {{ doc("int_netsuite_transaction_lines__lc_fx_rate") }}
+        data_type: float
+
+      - name: external_id
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__external_id") }}
+        data_type: varchar
+
+      - name: link_to_inv
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__link_to_inv") }}
+        data_type: varchar
+
+      - name: transaction_date
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__transaction_date") }}
+        data_type: date
+
+      - name: reversal_date
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__reversal_date") }}
+        data_type: date

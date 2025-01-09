@@ -6,7 +6,7 @@ models:
       group: payments
     description: |
 
-        This model is for storing transformed withdrawal notifications data.
+      This model is for storing transformed withdrawal notifications data.
 
     columns:
       - name: withdrawal_notification_id

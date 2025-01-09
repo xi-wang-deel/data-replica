@@ -94,4 +94,4 @@ models:
 
       - name: _fivetran_synced
         description: |
-          {{ doc("int_fintech_parent_invoices___fivetran_synced") }}
+          {{ doc("common_fields__fivetran_synced") }}

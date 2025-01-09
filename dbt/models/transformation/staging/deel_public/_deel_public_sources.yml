@@ -2,7 +2,7 @@ version: 2
 
 sources:
   - name: deel_public
-    database: RAW
+    database: raw
     tables:
       - name: advances
       - name: auto_billing_configurations

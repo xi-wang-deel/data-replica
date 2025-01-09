@@ -116,6 +116,22 @@ models:
         description: |
           {{ doc("int_fintech_parent_invoices__payment_amount_usd") }}
 
+      - name: deel_fee
+        description: |
+          {{ doc("int_payment_statements__deel_fee") }}
+
+      - name: deel_fee_usd
+        description: |
+          {{ doc("int_fintech_parent_invoices__deel_fee_usd") }}
+
+      - name: adjustment_vat
+        description: |
+          {{ doc("int_fintech_parent_invoices__adjustment_vat") }}
+
+      - name: adjustment_vat_usd
+        description: |
+          {{ doc("int_fintech_parent_invoices__adjustment_vat_usd") }}
+
       - name: sum_child_invoice_amount
         description: |
           {{ doc("int_fintech_parent_invoices__sum_child_invoice_amount") }}
@@ -280,6 +296,10 @@ models:
         description: |
           {{ doc("int_fintech_parent_invoices__fintech_margin_usd") }}
 
+      - name: parent_child_amount_diff
+        description: |
+          {{ doc("int_fintech_parent_invoices__parent_child_amount_diff") }}
+
       - name: fintech_cost_reconciliation
         description: |
           {{ doc("int_fintech_parent_invoices__fintech_cost_reconciliation") }}
@@ -288,9 +308,29 @@ models:
         description: |
           {{ doc("int_fintech_parent_invoices__fintech_cost_reconciliation_usd") }}
 
+      - name: is_parent_invoice
+        description: |
+          {{ doc("int_child_invoices__is_parent_invoice") }}
+
+      - name: shield_msa_invoice_id
+        description: |
+          {{ doc("int_child_invoices__shield_msa_invoice_id") }}
+
+      - name: adjustment_vat
+        description: |
+          {{ doc("int_child_invoices__adjustment") }}
+
+      - name: adjustment_vat_usd
+        description: |
+          {{ doc("int_child_invoices__adjustment") }}
+      
       - name: has_invoice_more_than_1_reconciliation
         description: |
           {{ doc("int_fintech_parent_invoices__has_invoice_more_than_1_reconciliation") }}
+
+      - name: has_outgoing_tms_transaction
+        description: |
+          {{ doc("int_fintech_parent_invoices__has_outgoing_tms_transaction") }}
 
       - name: is_paired_tms_transaction
         description: |
@@ -328,6 +368,10 @@ models:
         description: |
           {{ doc("int_fintech_parent_invoices__paid_at") }}
 
+      - name: money_received_at
+        description: |
+          {{ doc("int_child_invoices__money_received_at") }}
+
       - name: _fivetran_synced
         description: |
-          {{ doc("int_fintech_parent_invoices___fivetran_synced") }}
+          {{ doc("common_fields__fivetran_synced") }}

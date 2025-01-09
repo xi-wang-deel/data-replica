@@ -1,4 +1,4 @@
--- stg_netsuite_deel__currencies
+-- stg_netsuite_deel__currencies.sql
 
 {{
   config(

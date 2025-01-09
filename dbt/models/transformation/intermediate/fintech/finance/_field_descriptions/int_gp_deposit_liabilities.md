@@ -1,5 +1,3 @@
-
-
 ## int_gp_deposit_liabilities
 
 {% docs int_gp_deposit_liabilities__unique_key %}
@@ -58,4 +56,12 @@ root invoice id
 
 {% docs int_gp_deposit_liabilities__parent_invoice_status %}
 status of parent invoice
+{% enddocs %}
+
+{% docs int_gp_deposit_liabilities__transaction_type %}
+type of the transaction. Can be `refund` or `deposit`
+{% enddocs %}
+
+{% docs int_gp_deposit_liabilities__invoice_conversion_date %}
+Date the invoice was paid at. If not available, date the invoice was updated.
 {% enddocs %}

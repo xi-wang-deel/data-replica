@@ -92,6 +92,10 @@ models:
         description: |
           {{ doc("int_adjustments__updated_at") }}
 
+      - name: adjustment_at
+        description: |
+          {{ doc("int_adjustments__adjustment_at") }}
+
       - name: integration_id
         description: |
           {{ doc("stg_deel_adjustments__adjustments__integration_id") }}
@@ -143,6 +147,10 @@ models:
       - name: last_verification_status
         description: |
           {{ doc("int_adjustments__last_verification_status") }}
+
+      - name: decline_reason
+        description: |
+          {{ doc("int_adjustments__decline_reason") }}
 
       - name: last_verifier_email
         description: |

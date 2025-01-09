@@ -20,6 +20,10 @@ verification attempts on ach
 type of payment method
 {% enddocs %}
 
+{% docs stg_deel_public__payment_methods__payment_method_type %}
+type of payment method, encapsulated between push and pull
+{% enddocs %}
+
 {% docs stg_deel_public__payment_methods__verification_status %}
 Verification status
 {% enddocs %}

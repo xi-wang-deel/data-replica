@@ -24,59 +24,111 @@ models:
       - name: organization_id
         description: |
           {{ doc("stg_deel_public__auto_billing_configurations__organization_id") }}
-
+      
       - name: payment_method_id
         description: |
           {{ doc("stg_deel_public__auto_billing_configurations__payment_method_id") }}
-
+      
       - name: include_group_id
         description: |
           {{ doc("stg_deel_public__auto_billing_configurations__include_group_id") }}
-
+      
       - name: sender_legal_entity_id
         description: |
           {{ doc("stg_deel_public__auto_billing_configurations__sender_legal_entity_id") }}
-
+      
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_public__auto_billing_configurations__profile_id") }}
+      
+      - name: attach_payment_statement_to_email_consented_by_profile_id
+        description: |
+          {{ doc("stg_deel_public__auto_billing_configurations__attach_payment_statement_to_email_consented_by_profile_id") }}
+      
       - name: notification_type
         description: |
           {{ doc("stg_deel_public__auto_billing_configurations__notification_type") }}
-
+      
       - name: local_collection_country
         description: |
           {{ doc("stg_deel_public__auto_billing_configurations__local_collection_country") }}
-
+      
       - name: include_group_type
         description: |
           {{ doc("stg_deel_public__auto_billing_configurations__include_group_type") }}
-
-      - name: payment_method
-        description: |
-          {{ doc("int_auto_billing_configurations__payment_method") }}
-
-      - name: payment_method_type
-        description: |
-          {{ doc("int_auto_billing_configurations__payment_method_type") }}
-
-      - name: emails
-        description: |
-          {{ doc("stg_deel_public__auto_billing_configurations__emails") }}
-
+      
       - name: include_contract_types
         description: |
           {{ doc("stg_deel_public__auto_billing_configurations__include_contract_types") }}
-
+      
       - name: include_currencies
         description: |
           {{ doc("stg_deel_public__auto_billing_configurations__include_currencies") }}
-
-      - name: billing_schedule_frequency
+      
+      - name: include_invoice_types
         description: |
-          {{ doc("stg_deel_public__auto_billing_configurations__billing_schedule_frequency") }}
-
+          {{ doc("stg_deel_public__auto_billing_configurations__include_invoice_types") }}
+      
+      - name: attachment_payment_statement_type
+        description: |
+          {{ doc("stg_deel_public__auto_billing_configurations__attachment_payment_statement_type") }}
+      
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("stg_deel_public__auto_billing_configurations___fivetran_deleted") }}
+      
+      - name: use_client_balance
+        description: |
+          {{ doc("stg_deel_public__auto_billing_configurations__use_client_balance") }}
+      
+      - name: is_pay_group
+        description: |
+          {{ doc("stg_deel_public__auto_billing_configurations__is_pay_group") }}
+      
+      - name: should_initiate_payment
+        description: |
+          {{ doc("stg_deel_public__auto_billing_configurations__should_initiate_payment") }}
+      
+      - name: attach_invoice_to_email
+        description: |
+          {{ doc("stg_deel_public__auto_billing_configurations__attach_invoice_to_email") }}
+      
+      - name: include_fees
+        description: |
+          {{ doc("stg_deel_public__auto_billing_configurations__include_fees") }}
+      
+      - name: attach_payment_statement_to_email_consented_at
+        description: |
+          {{ doc("stg_deel_public__auto_billing_configurations__attach_payment_statement_to_email_consented_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__auto_billing_configurations__updated_at") }}
+      
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_public__auto_billing_configurations__deleted_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__auto_billing_configurations__created_at") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("common_fields__fivetran_synced") }}
+      
+      - name: billing_schedule
+        description: |
+          {{ doc("stg_deel_public__auto_billing_configurations__billing_schedule") }}
+      
       - name: billing_schedule_type
         description: |
           {{ doc("stg_deel_public__auto_billing_configurations__billing_schedule_type") }}
-
+      
+      - name: billing_schedule_frequency
+        description: |
+          {{ doc("stg_deel_public__auto_billing_configurations__billing_schedule_frequency") }}
+      
       - name: billing_schedule_day_of_month
         description: |
           {{ doc("stg_deel_public__auto_billing_configurations__billing_schedule_day_of_month") }}
@@ -84,26 +136,30 @@ models:
       - name: billing_schedule_day_of_week
         description: |
           {{ doc("stg_deel_public__auto_billing_configurations__billing_schedule_day_of_week") }}
-
+      
+      - name: emails
+        description: |
+          {{ doc("stg_deel_public__auto_billing_configurations__emails") }}
+      
       - name: include_legal_entities
         description: |
           {{ doc("stg_deel_public__auto_billing_configurations__include_legal_entities") }}
-
-      - name: created_at
+      
+      - name: custom_payment_instructions
         description: |
-          {{ doc("stg_deel_public__auto_billing_configurations__created_at") }}
-
-      - name: updated_at
+          {{ doc("stg_deel_public__auto_billing_configurations__custom_payment_instructions") }}
+      
+      - name: product_types
         description: |
-          {{ doc("stg_deel_public__auto_billing_configurations__updated_at") }}
+          {{ doc("stg_deel_public__auto_billing_configurations__product_types") }}
 
-      - name: deleted_at
+      - name: payment_method
         description: |
-          {{ doc("stg_deel_public__auto_billing_configurations__deleted_at") }}
+          {{ doc("stg_deel_public__payment_methods__payment_method") }}
 
-      - name: _fivetran_synced
+      - name: payment_method_type
         description: |
-          {{ doc("stg_deel_public__auto_billing_configurations___fivetran_synced") }}
+          {{ doc("stg_deel_public__payment_methods__payment_method_type") }}
 
       - name: _fivetran_deleted
         description: |

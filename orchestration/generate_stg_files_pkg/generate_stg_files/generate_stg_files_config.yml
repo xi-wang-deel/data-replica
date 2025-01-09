@@ -1,14 +1,14 @@
 # The dbt group associated with the models (ie. payments).
-dbt_group: ''
+dbt_group:
 
 # The target schema where the models will be created (ie. deel_payments).
-target_schema: ''
+target_schema:
 
 # Tags to associate with the generated models (ie. daily, hourly).
-model_tag: ''
+model_tag:
 
 # A list of fully qualified table names to be staged (ie. 'raw.deel_payments.payment_listings').
-sources: []
+sources:
 
 # Boolean option, if TRUE we will include a WHERE clause to remove Fivetran Deletes.
-filter_fivetran_deleted:
+filter_fivetran_deleted: true

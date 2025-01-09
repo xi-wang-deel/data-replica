@@ -1,4 +1,3 @@
-
 # int_fintech_child_invoices_shield
 
 {% docs int_fintech_child_invoices_shield__adjusted_parent_invoice_id %}
@@ -45,11 +44,19 @@ Link between the invoice and shield_msa_invoice_id OR shield_source_contract_id
 {% enddocs %}
 
 {% docs int_fintech_child_invoices_shield__total_shield_deposit_lc %}
-For shield invoices, amount in LC from hourly_report where type = 'deposit' or 'refund'
+For shield invoices, amount in LC from hourly_report where type = 'deposit'
 {% enddocs %}
 
 {% docs int_fintech_child_invoices_shield__total_shield_deposit_usd %}
-For shield invoices, amount in USD from hourly_report where type = 'deposit' or 'refund'
+For shield invoices, amount in USD from hourly_report where type = 'deposit'
+{% enddocs %}
+
+{% docs int_fintech_child_invoices_shield__total_shield_refund_lc %}
+For shield invoices, amount in LC from hourly_report where type = 'refund'
+{% enddocs %}
+
+{% docs int_fintech_child_invoices_shield__total_shield_refund_usd %}
+For shield invoices, amount in USD from hourly_report where type = 'refund'
 {% enddocs %}
 
 {% docs int_fintech_child_invoices_shield__total_shield_management_fee_lc %}

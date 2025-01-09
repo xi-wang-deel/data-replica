@@ -68,6 +68,10 @@ models:
         description: |
           {{ doc("int_shield_deposit_liabilities__payment_currency") }}
 
+      - name: deposit_currency
+        description: |
+          {{ doc("int_shield_deposit_liabilities__deposit_currency") }}
+
       - name: is_money_received_at_missing
         description: |
           {{ doc("int_gp_deposit_liabilities__is_money_received_at_missing") }}
@@ -84,6 +88,30 @@ models:
         description: |
           {{ doc("int_gp_deposit_liabilities__parent_invoice_id") }}
 
+      - name: hourly_report_id
+        description: |
+          {{ doc("stg_deel_public__hourly_report__hourly_report_id") }}
+
       - name: parent_invoice_status
         description: |
           {{ doc("int_gp_deposit_liabilities__parent_invoice_status") }}
+
+      - name: payment_amount
+        description: |
+          {{ doc("int_child_invoices__payment_amount") }}
+
+      - name: amount
+        description: |
+          {{ doc("int_child_invoices__amount") }}
+
+      - name: invoice_amount_usd
+        description: |
+          {{ doc("int_deposit_liabilities__invoice_amount_usd") }}
+
+      - name: transaction_type
+        description: |
+          {{ doc("int_gp_deposit_liabilities__transaction_type") }}
+
+      - name: invoice_conversion_date
+        description: |
+          {{ doc("int_gp_deposit_liabilities__invoice_conversion_date") }}

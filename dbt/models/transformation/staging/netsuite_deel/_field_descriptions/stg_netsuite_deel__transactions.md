@@ -1,1 +1,45 @@
 # stg_netsuite_deel__transactions
+
+{% docs stg_netsuite_deel__transactions__transaction_id %}
+NetSuite transaction id
+{% enddocs %}
+
+{% docs stg_netsuite_deel__transactions__reconciliation_id %}
+NetSuite reconciliation id
+{% enddocs %}
+
+{% docs stg_netsuite_deel__transactions__invoice_id %}
+NetSuite invoice id
+{% enddocs %}
+
+{% docs stg_netsuite_deel__transactions__journal_entry_id %}
+NetSuite journal entry id
+{% enddocs %}
+
+{% docs stg_netsuite_deel__transactions__currency_id %}
+NetSuite currency id
+{% enddocs %}
+
+{% docs stg_netsuite_deel__transactions__external_id %}
+NetSuite external id
+{% enddocs %}
+
+{% docs stg_netsuite_deel__transactions__created_by_employee_id %}
+NetSuite created by employee id
+{% enddocs %}
+
+{% docs stg_netsuite_deel__transactions__link_to_inv %}
+NetSuite link to invoice
+{% enddocs %}
+
+{% docs stg_netsuite_deel__transactions__exchange_rate %}
+Transaction exchange rate
+{% enddocs %}
+
+{% docs stg_netsuite_deel__transactions__transaction_date %}
+Transaction date
+{% enddocs %}
+
+{% docs stg_netsuite_deel__transactions__reversal_date %}
+TBD
+{% enddocs %}

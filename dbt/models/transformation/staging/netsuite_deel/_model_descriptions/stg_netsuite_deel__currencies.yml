@@ -12,3 +12,7 @@ models:
         data_tests:
           - unique
           - not_null
+
+      - name: symbol
+        description: |
+          {{ doc("stg_netsuite_deel__currencies__symbol") }}

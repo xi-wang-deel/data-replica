@@ -20,10 +20,6 @@ models:
         description: |
           {{ doc("int_treasury_transactions__financial_account_id") }}
 
-      - name: external_financial_account_id
-        description: |
-          {{ doc("int_treasury_transactions__external_financial_account_id") }}
-
       - name: reconciliation_id
         description: |
           {{ doc("int_treasury_transactions__reconciliation_id") }}
@@ -31,6 +27,10 @@ models:
       - name: created_at
         description: |
           {{ doc("int_treasury_transactions__created_at") }}
+
+      - name: uploaded_at
+        description: |
+          {{ doc("common_fields__fivetran_synced") }}
 
       - name: deleted_at
         description: |
@@ -80,17 +80,17 @@ models:
         description: |
           {{ doc("int_treasury_transactions__usd_amount") }}
 
-      - name: attachments
-        description: |
-          {{ doc("int_treasury_transactions__attachments") }}
-
-      - name: explanation
-        description: |
-          {{ doc("int_treasury_transactions__explanation") }}
-
       - name: counter_party_currency
         description: |
           {{ doc("int_treasury_transactions__counter_party_currency") }}
+
+      - name: provider_tax_fee_currency
+        description: |
+          {{ doc("int_treasury_transactions__provider_tax_fee_currency") }}
+
+      - name: provider_tax_fee
+        description: |
+          {{ doc("int_treasury_transactions__provider_tax_fee") }}
 
       - name: counter_party_amount
         description: |
@@ -100,6 +100,26 @@ models:
         description: |
           {{ doc("int_treasury_transactions__fee") }}
 
+      - name: tax_fee
+        description: |
+          {{ doc("int_treasury_transactions__tax_fee") }}
+
       - name: provider_fx_rate
         description: |
           {{ doc("int_treasury_transactions__provider_fx_rate") }}
+
+      - name: provider_rate
+        description: |
+          {{ doc("int_treasury_transactions__provider_rate") }}
+
+      - name: provider_official_fx_rate
+        description: |
+          {{ doc("int_treasury_transactions__provider_official_fx_rate") }}
+
+      - name: market_fx_rate
+        description: |
+          {{ doc("int_treasury_transactions__market_fx_rate") }}
+
+      - name: is_last_transaction_per_financial_account
+        description: |
+          {{ doc("int_treasury_transactions__is_last_transaction_per_financial_account") }}

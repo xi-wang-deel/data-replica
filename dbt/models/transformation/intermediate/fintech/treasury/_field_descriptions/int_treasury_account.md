@@ -86,3 +86,15 @@ Timestamp with the account opening date
 {% docs int_treasury_account__closing_date %}
 Timestamp with the account closing date
 {% enddocs %}
+
+{% docs int_treasury_account__total_transactions %}
+Number of transactions in each financial account
+{% enddocs %}
+
+{% docs int_treasury_account__total_transactions_before_opening_date %}
+Number of transactions in each financial account before the opening date
+{% enddocs %}
+
+{% docs int_treasury_account__total_transactions_after_closing_date %}
+Number of transactions in each financial account after the opening date
+{% enddocs %}

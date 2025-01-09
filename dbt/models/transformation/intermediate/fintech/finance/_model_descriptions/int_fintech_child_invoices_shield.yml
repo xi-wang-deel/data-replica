@@ -60,6 +60,14 @@ models:
         description: |
           {{ doc("int_fintech_child_invoices_shield__shield_payment_method") }}
 
+      - name: shield_amount
+        description: |
+          {{ doc("int_fintech_child_invoices__shield_amount") }}
+
+      - name: shield_amount_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__shield_amount_usd") }}
+
       - name: status
         description: |
           {{ doc("stg_deel_public__invoice__status") }}
@@ -71,6 +79,14 @@ models:
       - name: total_shield_deposit_usd
         description: |
           {{ doc("int_fintech_child_invoices_shield__total_shield_deposit_usd") }}
+
+      - name: total_shield_refund_lc
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__total_shield_refund_lc") }}
+
+      - name: total_shield_refund_usd
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__total_shield_refund_usd") }}
 
       - name: total_shield_management_fee_lc
         description: |

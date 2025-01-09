@@ -6,8 +6,28 @@ models:
       group: payments
     description: |
 
+      This table maps each deel card to a contractor and a team.
+
     columns:
       - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key")}}
         data_tests:
           - unique
           - not_null
+      
+      - name: date
+        description: |
+          {{ doc("int_date__date")}}
+
+      - name: date
+        description: |
+          {{ doc("stg_deel_cards__cards__card_id")}}
+
+      - name: contractor_profile_id
+        description: |
+          {{ doc("stg_deel_public__contract__contractor_profile_id")}}
+
+      - name: team_id
+        description: |
+          {{ doc("stg_deel_public__invoice__team_id")}}

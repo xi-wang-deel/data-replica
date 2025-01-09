@@ -63,6 +63,10 @@ models:
         description: |
           {{ doc("int_treasury_account__account_type") }}
 
+      - name: account_status
+        description: |
+          {{ doc("deel_treasury__accounts__account_status") }}
+
       - name: swift
         description: |
           {{ doc("int_treasury_account__swift") }}
@@ -87,7 +91,7 @@ models:
         description: |
           {{ doc("int_treasury_account__name") }}
 
-      - name: name
+      - name: account_deel_group
         description: |
           {{ doc("int_treasury_account__account_deel_group") }}                    
 
@@ -98,3 +102,15 @@ models:
       - name: closing_date
         description: |
           {{ doc("int_treasury_account__closing_date") }}
+
+      - name: total_transactions
+        description: |
+          {{ doc("int_treasury_account__total_transactions") }}
+
+      - name: total_transactions_before_opening_date
+        description: |
+          {{ doc("int_treasury_account__total_transactions_before_opening_date") }}
+
+      - name: total_transactions_after_closing_date
+        description: |
+          {{ doc("int_treasury_account__total_transactions_after_closing_date") }}

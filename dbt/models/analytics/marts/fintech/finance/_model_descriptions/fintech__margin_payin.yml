@@ -298,7 +298,7 @@ models:
 
       - name: parent_child_amount_diff
         description: |
-          {{ doc("int_fintech_parent_invoices___parent_child_amount_diff") }}
+          {{ doc("int_fintech_parent_invoices__parent_child_amount_diff") }}
 
       - name: fintech_cost_reconciliation
         description: |
@@ -358,4 +358,4 @@ models:
 
       - name: _fivetran_synced
         description: |
-          {{ doc("int_fintech_parent_invoices___fivetran_synced") }}
+          {{ doc("common_fields__fivetran_synced") }}
