@@ -36,11 +36,14 @@ final as (
         quotes.quote_id,
         quotes.process_id,
         quotes.invoice_id,
+        quotes.created_by,
+        ae.name as quote_creation_agent,
         current_status.status,
         quotes.processed_at is not null as is_processed,
         invoices.is_paid as is_invoice_paid,
         invoices.amount as invoice_amount,
         invoices.amount_usd as invoice_amount_usd,
+        quotes.monthly_fee,
         invoices.paid_at,
         quotes.processed_at,
         quotes.created_at,
@@ -57,6 +60,8 @@ final as (
             on quotes.quote_id = status_duration.quote_id
         left join current_status
             on quotes.quote_id = current_status.quote_id
+        left join {{ ref('int_profile') }} as ae
+            on quotes.created_by = ae.profile_uuid
 )
 
 select * from final

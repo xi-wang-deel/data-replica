@@ -164,6 +164,28 @@ onboarding_revenue_agg as (-- total revenue from mobility services and backgroun
         1, 2
 ),
 
+application_case_types as (
+    select distinct cases.case_type_id
+    from
+        {{ ref('stg_deel_mobility__cases') }} as cases
+        left join {{ ref('stg_deel_mobility__case_types') }} as types
+            on cases.case_type_id = types.case_type_id
+        left join {{ ref('stg_deel_mobility__processes') }} as processes
+            on cases.case_id = processes.case_id
+        left join {{ ref('stg_deel_mobility__process_types') }} as p_types
+            on processes.process_type_id = p_types.process_type_id
+    where contains(lower(p_types.process_type_name), 'application')
+),
+
+completed_cases as (
+    select distinct case_id
+    from {{ ref('stg_deel_mobility__cases') }}
+    where
+        closure_reason_type is null
+        and new_case_id is null
+        and closed_at is not null
+),
+
 mobility_cases_created_agg as (-- number of created cases on mobility product by org and date, making a distinction between sponsored and non sponsored cases
     select
         orgs.organization_id,
@@ -172,13 +194,46 @@ mobility_cases_created_agg as (-- number of created cases on mobility product by
         count(
             distinct case when types.case_type_name in ('SPONSORED_VISA_APPLICATION', 'PRE_HIRE_SPONSORSHIP_VISA_APPLICATION') then cases.case_id end
         ) as sponsored_cases,
-        number_cases - sponsored_cases as non_sponsored_cases
+        number_cases - sponsored_cases as non_sponsored_cases,
+        count(
+            distinct case when act.case_type_id is not null then cases.case_id end
+        ) as visa_cases,
+        number_cases - visa_cases as non_visa_cases,
+        count(
+            distinct case
+                when
+                    com.case_id is not null
+                    then cases.case_id
+            end
+        ) as completed_cases,
+        count(
+            distinct case
+                when
+                    com.case_id is not null
+                    and types.case_type_name in ('SPONSORED_VISA_APPLICATION', 'PRE_HIRE_SPONSORSHIP_VISA_APPLICATION')
+                    then cases.case_id
+            end
+        ) as completed_sponsored_cases,
+        completed_cases - completed_sponsored_cases as completed_non_sponsored_cases,
+        count(
+            distinct case
+                when
+                    com.case_id is not null
+                    and act.case_type_id is not null
+                    then cases.case_id
+            end
+        ) as completed_visa_cases,
+        completed_cases - completed_visa_cases as completed_non_visa_cases
     from
         {{ ref('stg_deel_mobility__cases') }} as cases
         left join {{ ref('stg_deel_mobility__case_types') }} as types
             on cases.case_type_id = types.case_type_id
         left join {{ ref('stg_deel_public__organizations') }} as orgs
             on cases.organization_id = orgs.organization_uuid
+        left join application_case_types as act
+            on types.case_type_id = act.case_type_id
+        left join completed_cases as com
+            on cases.case_id = com.case_id
     group by
         1, 2
 ),
@@ -345,6 +400,55 @@ final as (
             0
         )
             as total_mobility_non_sponsored_cases,
+        coalesce(mob_case.visa_cases, 0) as count_mobility_visa_cases,
+        coalesce(
+            sum(mob_case.visa_cases)
+                over (partition by active_org_date_spine.organization_id order by active_org_date_spine.date asc),
+            0
+        )
+            as total_mobility_visa_cases,
+        coalesce(mob_case.non_visa_cases, 0) as count_mobility_non_visa_cases,
+        coalesce(
+            sum(mob_case.non_visa_cases)
+                over (partition by active_org_date_spine.organization_id order by active_org_date_spine.date asc),
+            0
+        )
+            as total_mobility_non_visa_cases,
+        coalesce(mob_case.completed_cases, 0) as count_mobility_completed_cases,
+        coalesce(
+            sum(mob_case.completed_cases)
+                over (partition by active_org_date_spine.organization_id order by active_org_date_spine.date asc),
+            0
+        )
+            as total_mobility_completed_cases,
+        coalesce(mob_case.completed_visa_cases, 0) as count_mobility_completed_visa_cases,
+        coalesce(
+            sum(mob_case.completed_visa_cases)
+                over (partition by active_org_date_spine.organization_id order by active_org_date_spine.date asc),
+            0
+        )
+            as total_mobility_completed_visa_cases,
+        coalesce(mob_case.completed_non_visa_cases, 0) as count_mobility_completed_non_visa_cases,
+        coalesce(
+            sum(mob_case.completed_non_visa_cases)
+                over (partition by active_org_date_spine.organization_id order by active_org_date_spine.date asc),
+            0
+        )
+            as total_mobility_completed_non_visa_cases,
+        coalesce(mob_case.completed_sponsored_cases, 0) as count_mobility_completed_sponsored_cases,
+        coalesce(
+            sum(mob_case.completed_sponsored_cases)
+                over (partition by active_org_date_spine.organization_id order by active_org_date_spine.date asc),
+            0
+        )
+            as total_mobility_completed_sponsored_cases,
+        coalesce(mob_case.completed_non_sponsored_cases, 0) as count_mobility_completed_non_sponsored_cases,
+        coalesce(
+            sum(mob_case.completed_non_sponsored_cases)
+                over (partition by active_org_date_spine.organization_id order by active_org_date_spine.date asc),
+            0
+        )
+            as total_mobility_completed_non_sponsored_cases,
 
         -- mobility adoption
         total_mobility_revenue_usd > 0 or total_mobility_cases > 0 as is_mobility_adopted

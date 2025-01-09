@@ -179,3 +179,59 @@ Boolean for the organization adoption of NDAs
 {% docs int_organization_onboarding_daily__is_dpa_adopted %}
 Boolean for the organization adoption of DPAs
 {% enddocs %}
+
+{% docs int_organization_onboarding_daily__total_mobility_completed_cases %}
+Total number of completed Mobility Cases by organization up until the specified date
+{% enddocs %}
+
+{% docs int_organization_onboarding_daily__count_mobility_completed_cases %}
+The number of sponsored mobility cases completed by the organization on the specified date.
+{% enddocs %}
+
+{% docs int_organization_onboarding_daily__total_mobility_visa_cases %}
+Total number of created Mobility Visa Cases by organization up until the specified date
+{% enddocs %}
+
+{% docs int_organization_onboarding_daily__count_mobility_visa_cases %}
+The number of visa mobility cases created by the organization on the specified date.
+{% enddocs %}
+
+{% docs int_organization_onboarding_daily__total_mobility_non_visa_cases %}
+Total number of created Mobility Non Visa Cases (Documentation Cases) by organization up until the specified date
+{% enddocs %}
+
+{% docs int_organization_onboarding_daily__count_mobility_non_visa_cases %}
+The number of non visa (documentation) mobility cases created by the organization on the specified date.
+{% enddocs %}
+
+{% docs int_organization_onboarding_daily__total_mobility_completed_non_visa_cases %}
+Total number of completed Mobility Non Visa Cases (Documentation Cases) by organization up until the specified date
+{% enddocs %}
+
+{% docs int_organization_onboarding_daily__count_mobility_completed_non_visa_cases %}
+The number of non visa (documentation) mobility cases completed by the organization on the specified date.
+{% enddocs %}
+
+{% docs int_organization_onboarding_daily__total_mobility_completed_visa_cases %}
+Total number of completed Mobility Visa Cases by organization up until the specified date
+{% enddocs %}
+
+{% docs int_organization_onboarding_daily__count_mobility_completed_visa_cases %}
+The number of visa mobility cases completed by the organization on the specified date.
+{% enddocs %}
+
+{% docs int_organization_onboarding_daily__total_mobility_completed_sponsored_cases %}
+Total number of completed Mobility Sponsored Cases by organization up until the specified date
+{% enddocs %}
+
+{% docs int_organization_onboarding_daily__count_mobility_completed_sponsored_cases %}
+The number of sponsored mobility cases completed by the organization on the specified date.
+{% enddocs %}
+
+{% docs int_organization_onboarding_daily__total_mobility_completed_non_sponsored_cases %}
+Total number of completed Mobility Non Sponsored Cases by organization up until the specified date
+{% enddocs %}
+
+{% docs int_organization_onboarding_daily__count_mobility_completed_non_sponsored_cases %}
+The number of non sponsored mobility cases completed by the organization on the specified date.
+{% enddocs %}

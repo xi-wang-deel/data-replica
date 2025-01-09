@@ -16,12 +16,14 @@ with final as (
         invoice_id,
         invoice_public_id,
         process_id,
+        created_by,
 
 
         -- Strings
         description,
 
         -- Numerics
+        monthly_fee,
 
         -- Booleans
 
@@ -31,6 +33,7 @@ with final as (
         processed_at,
         created_at,
         updated_at,
+        deleted_at,
         _fivetran_synced
 
         -- Semi-structured data

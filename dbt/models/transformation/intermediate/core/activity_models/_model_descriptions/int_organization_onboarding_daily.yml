@@ -51,6 +51,62 @@ models:
           description: |
             {{ doc("int_organization_onboarding_daily__count_mobility_sponsored_cases") }}
 
+        - name: count_mobility_visa_cases
+          description: |
+            {{ doc("int_organization_onboarding_daily__count_mobility_visa_cases") }}
+
+        - name: count_mobility_non_visa_cases
+          description: |
+            {{ doc("int_organization_onboarding_daily__count_mobility_non_visa_cases") }}
+
+        - name: count_mobility_completed_cases
+          description: |
+            {{ doc("int_organization_onboarding_daily__count_mobility_completed_cases") }}
+
+        - name: count_mobility_completed_visa_cases
+          description: |
+            {{ doc("int_organization_onboarding_daily__count_mobility_completed_visa_cases") }}
+
+        - name: count_mobility_completed_non_visa_cases
+          description: |
+            {{ doc("int_organization_onboarding_daily__count_mobility_completed_non_visa_cases") }}
+
+        - name: count_mobility_completed_sponsored_cases
+          description: |
+            {{ doc("int_organization_onboarding_daily__count_mobility_completed_sponsored_cases") }}
+
+        - name: count_mobility_completed_non_sponsored_cases
+          description: |
+            {{ doc("int_organization_onboarding_daily__count_mobility_completed_non_sponsored_cases") }}
+
+        - name: total_mobility_visa_cases
+          description: |
+            {{ doc("int_organization_onboarding_daily__total_mobility_visa_cases") }}
+
+        - name: count_mobility_non_visa_cases
+          description: |
+            {{ doc("int_organization_onboarding_daily__total_mobility_non_visa_cases") }}
+
+        - name: total_mobility_completed_cases
+          description: |
+            {{ doc("int_organization_onboarding_daily__total_mobility_completed_cases") }}
+
+        - name: total_mobility_completed_visa_cases
+          description: |
+            {{ doc("int_organization_onboarding_daily__total_mobility_completed_visa_cases") }}
+
+        - name: total_mobility_completed_non_visa_cases
+          description: |
+            {{ doc("int_organization_onboarding_daily__total_mobility_completed_non_visa_cases") }}
+
+        - name: total_mobility_completed_sponsored_cases
+          description: |
+            {{ doc("int_organization_onboarding_daily__total_mobility_completed_sponsored_cases") }}
+
+        - name: total_mobility_completed_non_sponsored_cases
+          description: |
+            {{ doc("int_organization_onboarding_daily__total_mobility_completed_non_sponsored_cases") }}
+
         - name: count_registration_submissions
           description: |
             {{ doc("int_organization_onboarding_daily__count_registration_submissions") }}

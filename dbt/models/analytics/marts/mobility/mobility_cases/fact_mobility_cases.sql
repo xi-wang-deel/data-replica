@@ -19,33 +19,6 @@ with last_document as (
     qualify row_number() over (partition by case_id order by created_at desc) = 1
 ),
 
-mobility_actions_base as ( --flattening data and getting required granularity
-    select
-        actions.action_id,
-        actions.process_id,
-        actions.user_type,
-        actions.action_type,
-        actions.name as form_name
-    from
-        {{ ref('stg_deel_mobility__actions') }} as actions
-    where
-        actions.user_type in ('CLIENT', 'APPLICANT')
-),
-
-mobility_actions_final as ( --aggregating strings per case_id
-    select
-        cases.case_id,
-        listagg(distinct actions.action_type, ', ') within group (order by actions.action_type) as action_types,
-        listagg(distinct actions.user_type, ', ') within group (order by actions.user_type) as action_user_types,
-        listagg(distinct actions.form_name, ', ') within group (order by actions.form_name) as action_form_names
-    from {{ ref('stg_deel_mobility__cases') }} as cases
-        left join {{ ref('stg_deel_mobility__processes') }} as process
-            on cases.current_process_id = process.process_id
-        left join mobility_actions_base as actions
-            on process.process_id = actions.process_id
-    group by 1
-),
-
 case_agents as ( --getting all the names of the Case team in the UI
     select
         cases.case_id,
@@ -77,8 +50,61 @@ shipped_processes as ( --getting every case that passed the application_shipped 
         left join {{ ref('stg_deel_mobility__process_statuses') }} as process_statuses
             on status_updates.process_status_id = process_statuses.process_status_id
     where
-        process_statuses.process_status_name in ('APPLICATION_SHIPPING', 'APPLICATION_SHIPPED')
+        process_statuses.process_status_name = 'APPLICATION_SHIPPED'
     qualify row_number() over (partition by processes.case_id order by status_updates.updated_at desc) = 1 -- deduping and getting the latest status change
+),
+
+application_case_types as (
+    select distinct cases.case_type_id
+    from
+        {{ ref('stg_deel_mobility__cases') }} as cases
+        left join {{ ref('stg_deel_mobility__case_types') }} as types
+            on cases.case_type_id = types.case_type_id
+        left join {{ ref('stg_deel_mobility__processes') }} as processes
+            on cases.case_id = processes.case_id
+        left join {{ ref('stg_deel_mobility__process_types') }} as p_types
+            on processes.process_type_id = p_types.process_type_id
+    where contains(lower(p_types.process_type_name), 'application')
+),
+
+completed_cases as (
+    select
+        cases.case_id,
+        cases.applicant_id,
+        cases.created_at,
+        cases.closed_at,
+        types.case_type_name,
+        a_types.case_type_id is not null as is_application_case
+    from
+        {{ ref('stg_deel_mobility__cases') }} as cases
+        left join {{ ref('stg_deel_mobility__case_types') }} as types
+            on cases.case_type_id = types.case_type_id
+        left join application_case_types as a_types
+            on types.case_type_id = a_types.case_type_id
+    where
+        cases.new_case_id is null
+        and
+        cases.closure_reason_type is null
+        and
+        cases.closed_at is not null
+),
+
+previous_case as (
+-- we want to get the last completed case by the case applicant
+    select
+        cases.case_id,
+        completed_cases.case_id as previous_completed_case_id,
+        completed_cases.closed_at,
+        completed_cases.case_type_name,
+        completed_cases.is_application_case
+    from
+        {{ ref('stg_deel_mobility__cases') }} as cases
+        inner join completed_cases
+            on
+                cases.applicant_id = completed_cases.applicant_id
+                and
+                cases.created_at < completed_cases.created_at
+    qualify row_number() over (partition by cases.case_id order by completed_cases.created_at desc) = 1
 ),
 
 final as (
@@ -108,6 +134,7 @@ final as (
         p_types.process_type_name as current_process_type_name,
         cases.status,
         types.case_type_name,
+        ap_types.case_type_id is not null as is_application_case,
         cases.is_onboarding,
         cases.closure_reason_type,
         cases.closure_note,
@@ -122,11 +149,8 @@ final as (
         cases.applicant_type,
         cases.salesforce_url,
         gm_prof.signature as current_process_assignee,
-        case
-            when cases.closed_at is null and cases.expected_completion_date < current_date then false
-            when cases.closed_at > cases.expected_completion_date then false
-            else true
-        end as is_completed_before_eta,
+        completed.case_id is not null as is_completed,
+        completed.closed_at < cases.expected_completion_date as is_completed_before_eta,
         cases.applicant_id is not null as has_worker_signup,
         case
             when
@@ -136,20 +160,25 @@ final as (
             when cases.is_for_client then false
             else true
         end as is_worker_signup_expected,
-        actions.action_types,
-        actions.action_user_types,
-        actions.action_form_names,
+
+        -- agents data
         agents.ae_agent_name,
         agents.gsc_agent_name,
         agents.paralegal_agent_name,
         agents.attorney_agent_name,
         agents.print_ship_agent_name,
-        shipped.shipped_at,
 
         -- new case data
-        coalesce(cases.new_case_id is not null, false) as has_new_case,
+        cases.new_case_id is not null as has_new_case,
         cases.new_case_id,
         new_case_types.case_type_name as new_case_type_name,
+
+        -- previous completed case data
+        previous.previous_completed_case_id is not null as has_previous_case,
+        previous.previous_completed_case_id,
+        previous.closed_at as previous_case_completed_at,
+        previous.case_type_name as previous_completed_case_type_name,
+        previous.is_application_case as is_previous_completed_case_application,
 
         -- region data
         cases.country,
@@ -158,11 +187,13 @@ final as (
 
         -- dates & times data
         cases.expected_completion_date,
+        shipped.shipped_at,
         cases.created_at,
         cases.updated_at,
         cases.closed_at,
         cases.hidden_at,
         cases.deleted_at,
+        completed.closed_at as completed_at,
         datediff('days', cases.created_at, cases.closed_at) as days_to_close,
         datediff('days', cases.expected_completion_date, cases.closed_at) as days_difference_to_expected_completion_date
 
@@ -190,12 +221,16 @@ final as (
             on cases.applicant_id = pr.profile_uuid
         left join {{ ref('stg_deel_public__hris_profiles') }} as hris
             on cases.applicant_id = hris.hris_profile_oid
-        left join mobility_actions_final as actions
-            on cases.case_id = actions.case_id
         left join case_agents as agents
             on cases.case_id = agents.case_id
         left join shipped_processes as shipped
             on cases.case_id = shipped.case_id
+        left join application_case_types as ap_types
+            on cases.case_type_id = ap_types.case_type_id
+        left join completed_cases as completed
+            on cases.case_id = completed.case_id
+        left join previous_case as previous
+            on cases.case_id = previous.case_id
 
 )
 
