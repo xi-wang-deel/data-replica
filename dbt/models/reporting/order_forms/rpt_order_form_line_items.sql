@@ -134,6 +134,7 @@ admin_contracts_unpivot as ( -- Unpivot admin products
         'admin' as source,
         lower(primary_product_code) as primary_product_code,
         case
+            when opportunity_id in (select opportunity_id from salesforce_opportunity where quote_id is null) then 'Synced'
             when primary_product_code = 'missing_product' then 'Admin only - no products'
             else 'Admin only'
         end as sync_status,
@@ -223,6 +224,7 @@ admin_of_line_items as (
         acy.client_billing_entity_id,
         acy.opportunity_id,
         acy.line_item_id,
+        null as quote_id,
         null as product_code,
         null as product_name,
         null as country_name,
@@ -311,6 +313,7 @@ sfdc_of_line_items as (
         cc.client_billing_entity_id,
         oli.opportunity_id,
         oli.line_item_id,
+        o.quote_id,
         oli.product_code,
         p2.product_name,
         oli.line_item_country_name as country_name,
@@ -322,10 +325,10 @@ sfdc_of_line_items as (
         case
             when oli.product_code = 'GP End of the Year Report' then 1
             else
-                greatest_ignore_nulls(
-                    datediff(month, product_start_date, product_end_date + interval '1 day'),
-                    1
-                ) -- Assumes minimum 1 month
+                coalesce(
+                    oli.order_form_duration,
+                    greatest_ignore_nulls(datediff(month, product_start_date, product_end_date + interval '1 day'), 1) -- Assumes minimum 1 month
+                )
         end as product_duration_months,
 
         rp.product_code is not null as is_recurring,
@@ -415,10 +418,15 @@ sfdc_of_line_items as (
         )
         -- exclude superseded
         and not exists (select 1 from superseded_opp_ids as s where s.opportunity_id = oli.opportunity_id)
+        -- if the opp is synced, exclude if the opp does not have a quote
+        and iff(
+            sync_status = 'Synced',
+            o.quote_id is not null,
+            true
+        )
         -- exclude if salesforce only (unsynced) and it would have matched a terminated admin contract
         -- TODO: revisit this exclusion
-        and
-        iff(
+        and iff(
             cc.opportunity_id is not null, -- synced
             true,
             not exists (select 1 from terminated_prepaid_billing_client_contracts as t where t.sync_reference = oli.opportunity_id)
@@ -428,19 +436,17 @@ sfdc_of_line_items as (
 union_sources as (
     select * exclude (count_opportunity_id_used_min_1, primary_product_percentage) from sfdc_of_line_items
     union
+    -- avoid double counting: exclude admin contracts if it's already synced,
+    -- and exclude if the org has a Salesforce-only OFs
     select * from admin_of_line_items as a
-    -- avoid double counting: exclude admin contracts if it's already synced, and exclude if the org has a Salesforce-only OFs
-    where not exists (
-        select 1 from sfdc_of_line_items as s
-        where
-            s.prepaid_contract_id = a.prepaid_contract_id
-    )
-    and not exists (
-        select 1 from sfdc_of_line_items as s
-        where
-            s.sync_status = 'Salesforce only'
-            and s.organization_id = a.organization_id
-    )
+    where
+        not exists (select 1 from sfdc_of_line_items as s where s.prepaid_contract_id = a.prepaid_contract_id)
+        and not exists (select 1 from sfdc_of_line_items as s where s.sync_status = 'Salesforce only' and s.organization_id = a.organization_id)
+        and a.sync_status != 'Synced'
+    union
+    -- but include if the opp is synced and using admin line items (because no quote in Salesforce)
+    select * from admin_of_line_items as a
+    where a.sync_status = 'Synced'
 ),
 
 /*=============================================CALCULATE METRICS============================================*/
