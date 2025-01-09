@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: int_zendesk_support_deel__tickets_base_conversation
+    config:
+      group: ops
     description:  |
         
         Data Owner: Javier Gamboa [Central Ops]
@@ -60,3 +62,15 @@ models:
       - name: type
         description: |
           {{ doc("int_zendesk_support_deel__tickets_base_conversation__type") }}
+
+      - name: consecutive_comments_by_user_after_2hs
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets_base_conversation__consecutive_comments_by_user_after_2hs") }}
+
+      - name: is_user_followup_after_2hs
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets_base_conversation__is_user_followup_after_2hs") }}
+
+      - name: is_last_comment_on_ticket
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets_base_conversation__is_last_comment_on_ticket") }}

@@ -43,3 +43,16 @@ The type of message/comment; 'comment' or 'chat'
 {% docs int_zendesk_support_deel__tickets_base_conversation__unique_key %}
 Primary key of model
 {% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets_base_conversation__consecutive_comments_by_user_after_2hs %}
+Rolling count of the number of consecutive comments left by the same user_id after 2 hours. 
+This can be used to identify followup messages sent by the agent or the requester due to lack of response.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets_base_conversation__is_user_followup_after_2hs %}
+Boolean to indicate if this message is a followup by the same user, more than 2 hours since their previous message with no reply in between.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets_base_conversation__is_last_comment_on_ticket %}
+Boolean to indicate if this message is the last one on the ticket
+{% enddocs %}

@@ -19,7 +19,7 @@ base_conversation as (
         case
             when tc.user_id = t.requester_id or u.role = 'end-user' then 'end-user'
             else 'agent'
-        end as role,
+        end as role_base,
         tc.user_id,
         'comment' as type,
         tc.is_public,
@@ -35,53 +35,95 @@ base_conversation as (
         tchat.ticket_id,
         tchat.timestamp as created,
         tchat.message as body,
-        tchat.actor_type as role,
+        tchat.actor_type as role_base,
         tchat.actor_id as user_id,
         'chat' as type,
         true as is_public,
         row_number() over (partition by tchat.ticket_id order by tchat.timestamp asc) as comment_sequence
     from
         {{ ref('stg_api_zendesk_support_deel__ticket_audit_event_history') }} as tchat
-        --TRANSFORMATION.DBT_ZENDESK.ZD_TICKET_AUDIT_EVENT_HISTORY as tchat
-        --{{ ref('zd_ticket_audit_event_history') }} as tchat
     where tchat.actor_type in ('agent', 'end-user') and tchat.type in ('ChatMessage', 'ChatFileAttachment')
+),
+
+comments_with_lags as (
+    select
+        *,
+        lag(user_id) over (partition by ticket_id order by created) as previous_user_id,
+        lag(created) over (partition by ticket_id order by created) as previous_comment_created_at,
+        -- this creates a flag to indicate when a comment is NOT a consecutive comment by the same user.
+        -- we use this in the next two CTEs to create a rolling count of consecutive comments
+        case
+            when
+                previous_user_id = user_id
+                and datediff(hour, previous_comment_created_at, created) > 2
+                then 0
+            else 1
+        end as is_not_user_consecutive_message_after_2hs
+    from
+        base_conversation
+),
+
+assign_consecutive_comment_group as (
+    select
+        *,
+        sum(is_not_user_consecutive_message_after_2hs)
+            over (partition by ticket_id order by created rows unbounded preceding)
+            as consecutive_comment_group
+    from
+        comments_with_lags
+),
+
+final as (
+
+    select
+
+        -- IDs
+        {{ dbt_utils.generate_surrogate_key(
+            ['conversation.ticket_id', 'conversation.created', 'conversation.comment_sequence', 'conversation.type']
+        ) }} as unique_key,
+        conversation.ticket_id,
+        conversation.user_id,
+
+
+        -- Strings
+        conversation.role_base as role,
+        users.email as user_email,
+        conversation.type,
+        conversation.body,
+
+
+        -- Numerics
+        conversation.comment_sequence,
+        -- Count rows within each consecutive_comment_group for consecutive comments by the same user_id after 2 hours
+        row_number()
+            over (partition by conversation.ticket_id, conversation.consecutive_comment_group order by conversation.created)
+            as consecutive_comments_by_user_after_2hs,
+
+
+        -- Booleans
+        coalesce(contains(users.group_categories, 'HR Experience'), false) as is_employee_experience,
+        coalesce(contains(users.group_categories, 'L1 Support') or contains(users.group_categories, 'L2 Support'), false) as is_customer_support,
+        coalesce(contains(users.group_categories, 'Payroll'), false) as is_payroll,
+        conversation.is_public,
+        (consecutive_comments_by_user_after_2hs > 1) as is_user_followup_after_2hs,
+        row_number()
+            over (partition by conversation.ticket_id order by conversation.created desc) = 1
+            as is_last_comment_on_ticket,
+
+        -- Dates
+
+
+        -- Timestamps
+        conversation.created
+
+        -- Semi-structured data
+
+
+    from
+        assign_consecutive_comment_group as conversation
+        left join zd_users as users
+            on conversation.user_id = users.user_id
 )
 
-select
-
-    -- IDs
-    {{ dbt_utils.generate_surrogate_key(['conversation.ticket_id', 'conversation.created', 'conversation.comment_sequence', 'conversation.type']) }}
-        as unique_key,
-    conversation.ticket_id,
-    conversation.user_id,
-
-
-    -- Strings
-    conversation.role,
-    conversation.type,
-    conversation.body,
-
-
-    -- Numerics
-    conversation.comment_sequence,
-
-    -- Booleans
-    contains(users.group_categories, 'HR Experience') as is_employee_experience,
-    (contains(users.group_categories, 'Support L1') or contains(users.group_categories, 'Support L2')) as is_customer_support,
-    contains(users.group_categories, 'Payroll') as is_payroll,
-    conversation.is_public,
-
-
-    -- Dates
-
-
-    -- Timestamps
-    conversation.created
-
-    -- Semi-structured data
-
-
-from
-    base_conversation as conversation
-    left join zd_users as users
-        on conversation.user_id = users.user_id
+select *
+from final
