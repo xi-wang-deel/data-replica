@@ -2,14 +2,19 @@ connection: "snowflake_analytics"
 
 # Source schema includes
 
-include: "../views/dbt_deel_shield/*/*.view.lkml"
+#include: "../views/dbt_deel_shield/*/*.view.lkml"
 
 # Specific other schemas includes, order alphabetically
 
+include: "../views/dbt_deel_shield/base/cor_mutual_termination_agreements.view.lkml"
+include: "../views/dbt_deel_shield/base/fact_contract_compliance_statuses.view.lkml"
+include: "../views/dbt_deel_shield/base/misclassification_assessments.view.lkml"
+include: "../views/dbt_deel_shield/base/misclassification_signals.view.lkml"
+include: "../views/dbt_deel_shield/base/shield_approvals.view.lkml"
+include: "../views/dbt_deel_shield/refined/+fact_contract_compliance_statuses.view.lkml"
+include: "../views/dbt_deel_shield/refined/+misclassification_assessments.view.lkml"
+include: "../views/dbt_deel_shield/refined/+misclassification_signals.view.lkml"
 include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
-
-
-
 
 ################
 #---EXPLORES---#
@@ -45,4 +50,8 @@ explore: misclassification_signals {
 
 explore: shield_approvals {
   view_label: "» Shield Approvals"
+}
+
+explore: cor_mutual_termination_agreements {
+  view_label: "» COR Mutual Termination Agreements"
 }
