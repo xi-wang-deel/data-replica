@@ -177,6 +177,24 @@ view: fact_calcom_bookings {
     description: "End time of the booking."
   }
 
+  dimension_group: created_at {
+    label: "Created"
+    group_label: "2 - Created At Timeframes"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.created_at ;;
+    description: "The date and time when the event booking is submitted."
+  }
+
+
 ########################
 #---   DEEL ORg Chart--#
 ########################
