@@ -2,8 +2,9 @@ version: 2
 
 models:
   - name: base_jira_deel__issues
+    config:
+      group: ops
     description: |
-      Data Owner: Javier Gamboa
 
       Model Description: Base Issues table with basic joins to use key datapoints in intermediate tables & downstream models.
 

@@ -70,12 +70,12 @@ request_type as (
 multiselect_events as (
     select
         multi2.issue_id,
-        array_agg(iff(multi2.field_id in ('labels', 'customfield_14706') and multi2.is_active = true, multi2.value, null)) as labels_array,
+        array_agg(iff(multi2.field_id in ('labels', 'customfield_14706', 'customfield_14507') and multi2.is_active = true, multi2.value, null)) as labels_array,
         min(iff(multi2.field_id = 'customfield_10020' and multi2.value is not null, multi2.time, null)) as first_sprint_added_time
 
     from
         {{ ref('stg_jira_deel__issue_multiselect_history') }} as multi2
-    where multi2.field_id in ('labels', 'customfield_10020', 'customfield_14706')
+    where multi2.field_id in ('labels', 'customfield_10020', 'customfield_14706', 'customfield_14507')
     group by 1
 ),
 
