@@ -379,9 +379,9 @@ explore: contracts_activity {
 
   join: dim_payroll_entities {
     from: dim_payroll_entities
-    view_label: "Payroll Entities"
+    view_label: "Payroll Settings"
     type: left_outer
-    relationship: many_to_one
+    relationship: many_to_many
     sql_on: ${dim_payroll_employments.payroll_legal_entity_id} = ${dim_payroll_entities.payroll_legal_entity_id}  ;;
     fields: [payroll_region, payroll_subregion, payroll_region_tier]
   }

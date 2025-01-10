@@ -24,7 +24,7 @@ explore: dim_country_assignments {
   join: dim_payroll_entities {
     view_label: "Payroll Countries"
     type: left_outer
-    relationship: many_to_one
+    relationship: many_to_many
     sql_on: ${dim_country_assignments.country_code} = ${dim_payroll_entities.country_code} ;;
     fields: [dim_payroll_entities.payroll_region, dim_payroll_entities.payroll_subregion, dim_payroll_entities.payroll_region_tier]
   }
@@ -56,9 +56,9 @@ explore: dim_entity_role_requirements {
   }
 
   join: dim_payroll_entities {
-    view_label: "Payroll Entity details"
+    view_label: "Payroll Settings details"
     type: left_outer
-    relationship: many_to_one
+    relationship: many_to_many
     sql_on: ${dim_entity_role_requirements.payroll_legal_entity_id} = ${dim_payroll_entities.payroll_legal_entity_id} ;;
   }
 }
@@ -76,9 +76,9 @@ explore: dim_entity_assignments {
   }
 
   join: dim_payroll_entities {
-    view_label: "Payroll Entity details"
+    view_label: "Payroll Settings details"
     type: full_outer
-    relationship: many_to_one
+    relationship: many_to_many
     sql_on: ${dim_entity_assignments.legal_entity_id} = ${dim_payroll_entities.payroll_legal_entity_id} ;;
   }
 

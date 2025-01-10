@@ -278,6 +278,13 @@ explore: fact_payslips {
   view_label: "» Payslips"
   description: "This explore is designed to display payslips for EOR, GP, PEO, and HRIS contracts."
 
+  join: fact_payroll_cycles {
+    view_label: "Payroll Cycles"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_payslips.payroll_event_external_id} = ${fact_payroll_cycles.payroll_event_id} ;;
+  }
+
   join: fact_eor_payslip_approvals {
     view_label: "Payslip Approvals"
     type: left_outer
@@ -300,7 +307,7 @@ explore: fact_payslips {
   }
 
   join: dim_legal_entity {
-    view_label: "Entities"
+    view_label: "All Entities"
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_payroll_cycles.payroll_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
@@ -311,12 +318,6 @@ explore: fact_payslips {
     type: left_outer
     relationship: many_to_one
     sql_on: ${dim_contracts.client_legal_entity_id} = ${dim_gp_entities.payroll_legal_entity_id} ;;
-    fields: [
-      dim_gp_entities.has_embedded_payroll_enabled,
-      dim_gp_entities.has_pricing_set,
-      dim_gp_entities.has_customer_deliverable_document,
-      dim_gp_entities.is_soft_gp_enabled,
-      dim_gp_entities.is_gp_customer_deliverables_enabled]
   }
 
   join: fact_admin_tags {
@@ -324,13 +325,6 @@ explore: fact_payslips {
     type: left_outer
     relationship: many_to_many
     sql_on: ${dim_legal_entity.organization_id} = ${fact_admin_tags.organization_id}  ;;
-  }
-
-  join: fact_payroll_cycles {
-    view_label: "Payroll Cycles"
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${fact_payslips.payroll_event_external_id} = ${fact_payroll_cycles.payroll_event_id} ;;
   }
 
   join: dim_entity_assignments {
@@ -349,10 +343,10 @@ explore: fact_payslips {
   }
 
   join: dim_payroll_entities {
-    view_label: "Payroll Entities"
+    view_label: "Payroll Settings"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_payroll_cycles.payroll_legal_entity_id} = ${dim_payroll_entities.payroll_legal_entity_id}  ;;
+    sql_on: ${fact_payroll_cycles.payroll_settings_id} = ${dim_payroll_entities.payroll_settings_id}  ;;
     fields: [payroll_region, payroll_subregion, payroll_region_tier]
   }
 
@@ -576,10 +570,10 @@ explore: fact_g2n_generation {
   }
 
   join: dim_payroll_entities {
-    view_label: "Payroll Entities"
+    view_label: "Payroll Settings"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_payroll_cycles.payroll_legal_entity_id} = ${dim_payroll_entities.payroll_legal_entity_id} ;;
+    sql_on: ${fact_payroll_cycles.payroll_settings_id} = ${dim_payroll_entities.payroll_settings_id} ;;
   }
 
 }
@@ -1773,9 +1767,9 @@ explore: derived_third_parties_missing_by_entity {
   }
 
   join: dim_payroll_entities {
-    view_label: "Payroll Entities"
+    view_label: "Payroll Settings"
     type: left_outer
-    relationship: one_to_one
+    relationship: one_to_many
     sql_on: ${derived_third_parties_missing_by_entity.legal_entity_id} = ${dim_payroll_entities.payroll_legal_entity_id} ;;
   }
 

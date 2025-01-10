@@ -14,7 +14,7 @@ view: dim_payroll_entities {
 ## Owner:Joao Ducatti ;;
 ## Created date: 05/02/24;;
 ## Updated date: 05/02/24;;
-## Description: Explore with all entities with payroll settings and therefore a payroll cycle ;;
+## Description: View model with payroll settings data. One payroll entity could have two or more active payroll settings ;;
 
 #}
 
@@ -41,12 +41,19 @@ view: dim_payroll_entities {
 
 #{
 
-  dimension: payroll_legal_entity_id {
+  dimension: payroll_settings_id {
     type: string
     primary_key: yes
     group_label: "IDs"
+    sql: ${TABLE}.payroll_settings_id ;;
+    description: "the payroll settings for a payroll cycle. Same as pay group"
+  }
+
+  dimension: payroll_legal_entity_id {
+    type: string
+    group_label: "IDs"
     sql: ${TABLE}.payroll_legal_entity_id ;;
-    description: "FK for entity model"
+    description: "Reference to payroll entities"
   }
 
   dimension: icp_id {
