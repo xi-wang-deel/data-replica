@@ -16,7 +16,12 @@ processed_tickets as (
 ),
 
 zendesk_users as (
-    select *
+    select
+        user_id,
+        profile_organization_id,
+        name,
+        email,
+        assignee_direct_manager_email
     from analytics.zendesk.zendesk_support_deel__users
 ),
 
@@ -32,18 +37,78 @@ ticket_groups as (
     from analytics.zendesk.zendesk_support_deel__groups
 ),
 
-ticket_satisfaction as (
-    select *
-    from analytics.zendesk.zendesk_support_deel__satisfaction_rating
-    where
-        csat_score in ('1', '2', '3')
-        and csat_inserted_at >= dateadd(hour, -2, date_trunc('hour', current_timestamp()))
-),
-
 profile_data as (
     select *
     from analytics.core.dim_profile
     where profile_type = 'client'
+),
+
+task_execution_data as (
+    -- extract task execution details and calculate the previous start time
+    select
+        dag_start_at,
+        lead(dag_start_at) over (
+            partition by dag_id, task_id
+            order by dag_executed_at desc
+        ) as previous_dag_start_at,
+        dag_end_at
+    from transformation.stg_airflow_deel.stg_airflow_deel__tasks
+
+    where
+        dag_id = 'dbt_core_customer_support'
+        and task_id = 'dbt_build'
+        and (is_run_success or dag_end_at is null)
+
+    order by 1 desc
+    limit 2
+),
+
+zendesk_table_metadata as (
+    -- retrieve metadata for the zendesk tickets table
+    select created as zendesk_table_created_at
+    from analytics.information_schema.tables
+
+    where
+        table_schema = 'ZENDESK'
+        and table_name = 'ZENDESK_SUPPORT_DEEL__SATISFACTION_RATING'
+),
+
+adjusted_task_data as (
+    -- adjust the dag end timestamp and calculate time differences
+    select
+        ted.*,
+        coalesce(
+            ted.dag_end_at,
+            iff(ted.dag_start_at > ztm.zendesk_table_created_at, null, ztm.zendesk_table_created_at)
+        ) as adjusted_dag_end_at,
+        datediff(
+            minute,
+            coalesce(
+                ted.dag_end_at,
+                iff(ted.dag_start_at > ztm.zendesk_table_created_at, null, ztm.zendesk_table_created_at)
+            ),
+            current_timestamp()
+        ) as end_time_difference
+    from task_execution_data as ted
+        cross join zendesk_table_metadata as ztm
+
+    where end_time_difference <= 60
+),
+
+date_filter as (
+    select
+        min(previous_dag_start_at) as filter_from_timestamp,
+        max(dag_start_at) as filter_to_timestamp
+    from adjusted_task_data
+),
+
+ticket_satisfaction as (
+    select zsr.*
+    from analytics.zendesk.zendesk_support_deel__satisfaction_rating as zsr
+        inner join date_filter
+            on zsr.csat_inserted_at between date_filter.filter_from_timestamp and date_filter.filter_to_timestamp
+    where
+        zsr.csat_score in ('1', '2', '3')
 ),
 
 filtered_data as (
@@ -64,7 +129,16 @@ filtered_data as (
             when regexp_count(satisfaction_rating.csat_additional_feedback, '\n') > 0
                 then
                     -- Multiple paragraphs: format with `>` for each subsequent paragraph
-                    regexp_replace(regexp_replace('"' || satisfaction_rating.csat_additional_feedback || '"', '[ ]+\n', '\n'), '\n\n', '_\n> _')
+                    regexp_replace(
+                        regexp_replace(
+                            regexp_replace(
+                                '"' || satisfaction_rating.csat_additional_feedback || '"',
+                                '[ ]+\n', '\n'
+                            ),
+                            '\n\n', '_\n> _'
+                        ),
+                        '\n', '_\n> _'
+                    )
             else
                 -- Single paragraph: leave the text as is
                 '"' || satisfaction_rating.csat_additional_feedback || '"'

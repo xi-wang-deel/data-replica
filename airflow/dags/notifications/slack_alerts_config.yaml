@@ -752,7 +752,7 @@
 - name: zendesk_client_dsat
   owner: ops
   type: query_output_to_message
-  schedule_interval: '30 */2 * * *'
+  schedule_interval: '0 * * * *'
   channel: C08747KP6CU
   message: None
   query_path: alert_queries/ops/zendesk_client_dsat.sql
@@ -764,3 +764,11 @@
   channel: C085JLY2468
   message: None
   query_path: alert_queries/ops/deel_hr_time_off_approval_issue.sql
+
+- name: zendesk_customer_follow_up_message
+  owner: ops
+  type: query_output_to_message
+  schedule_interval: '0 * * * *'
+  channel: C0883SSVCNR
+  message: None
+  query_path: alert_queries/ops/zendesk_customer_follow_up_message.sql
