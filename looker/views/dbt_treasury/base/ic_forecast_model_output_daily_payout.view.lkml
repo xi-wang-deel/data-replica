@@ -58,28 +58,75 @@ view: ic_forecast_model_output_daily_payout {
     type: number
     sql: ${TABLE}.one_day_forecast_usd ;;
     value_format_name: currency_value_format
-    description: "Forecasted payout value for this date, agg_type and agg_column."
+    description: "Forecasted payout value for this date, agg_type and agg_column in USD."
   }
 
   dimension: three_day_forecast_usd {
     type: number
     sql: ${TABLE}.three_day_forecast_usd ;;
     value_format_name: currency_value_format
-    description: "Forecasted payout value for this date and the 2 next days, agg_type and agg_column."
+    description: "Forecasted payout value for this date and the 2 next days, agg_type and agg_column in USD."
   }
 
   dimension: one_day_actual_usd {
     type: number
     sql: ${TABLE}.one_day_actual_usd ;;
     value_format_name: currency_value_format
-    description: "Actual payout value for this date, agg_type and agg_column."
+    description: "Actual payout value for this date, agg_type and agg_column in USD."
   }
 
   dimension: three_day_actual_usd {
     type: number
     sql: ${TABLE}.three_day_actual_usd ;;
     value_format_name: currency_value_format
-    description: "Actual payout value for this date and the 2 next days, agg_type and agg_column."
+    description: "Actual payout value for this date and the 2 next days, agg_type and agg_column in USD."
+  }
+
+  dimension: fx_rate_to_lc {
+    type: number
+    sql: ${TABLE}.fx_rate_to_lc ;;
+    value_format_name: decimal_2
+    description: "Fx rate used to convert from USD to LC."
+  }
+
+  dimension: fx_rate_used {
+    type: string
+    sql: ${TABLE}.fx_rate_used ;;
+    description: "Rationale behind the fx rate used to convert to LC. One of forecast_date or today."
+  }
+
+  dimension: forecast_local_currency_code {
+    type: string
+    sql: ${TABLE}.forecast_local_currency_code ;;
+    description: "Currency code of forecast, if financial_account takes it from the account currency."
+  }
+
+  dimension: one_day_forecast_lc {
+    type: number
+    sql: ${TABLE}.one_day_forecast_lc ;;
+    value_format_name: million_thousand_value_format
+    description: "Forecasted payout value for this date, agg_type and agg_column in LC."
+  }
+
+  dimension: three_day_forecast_lc {
+    type: number
+    sql: ${TABLE}.three_day_forecast_lc ;;
+    value_format_name: million_thousand_value_format
+    description: "Forecasted payout value for this date and the 2 next days, agg_type and agg_column in LC."
+  }
+
+  dimension: one_day_actual_lc {
+    type: number
+    sql: ${TABLE}.one_day_actual_lc ;;
+    value_format_name: million_thousand_value_format
+    description: "Actual payout value for this date, agg_type and agg_column in LC."
+  }
+
+  dimension: three_day_actual_lc {
+    type: number
+    sql: ${TABLE}.three_day_actual_lc ;;
+    value_format_name: million_thousand_value_format
+    description: "Actual payout value for this date and the 2 next days, agg_type and agg_column in LC."
   }
 
   dimension_group: forecast {
