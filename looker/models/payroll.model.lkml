@@ -355,6 +355,14 @@ explore: fact_payslips {
     sql_on: ${fact_payroll_cycles.payroll_legal_entity_id} = ${dim_payroll_entities.payroll_legal_entity_id}  ;;
     fields: [payroll_region, payroll_subregion, payroll_region_tier]
   }
+
+  join: derived_payslips_per_prm_by_entity {
+    view_label: "Payslips per PRM per entity by month"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${dim_entity_assignments.legal_entity_id} = ${derived_payslips_per_prm_by_entity.payroll_legal_entity_id}  ;;
+
+  }
 }
 
 explore: payroll_packages {
