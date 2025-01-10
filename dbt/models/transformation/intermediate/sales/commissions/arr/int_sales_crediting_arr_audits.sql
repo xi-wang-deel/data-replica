@@ -115,7 +115,7 @@ additions as (
         a.crediting_value_rule,
         cv.revenue_stream_id,
         a.credited_arr / 12 as crediting_mrr,
-        a.credited_arr as crediting_arr,
+        a.credited_arr,
 
         -- account info
         bo.crediting_window_start, -- needed or can be null for additions? 
@@ -138,7 +138,7 @@ additions as (
         null as audit_file_row,
         true as is_credit_status_due,
         true as is_credited, -- all additional credits approved are is_credited
-        a.split_proportion as comp_split_proportion,
+        coalesce(a.split_proportion, 1) as comp_split_proportion,
         a.split_credit_rank
     from audits as a
 

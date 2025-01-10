@@ -6,7 +6,36 @@
 ) }}
 
 with audits as (
-    select * exclude (id, comp_split_proportion, split_credit_rank)
+    select
+        uid,
+        account_id,
+        company_name,
+        organization_id,
+        crediting_owner_id,
+        contract_id,
+        crediting_date,
+        crediting_month,
+        contract_category,
+        crediting_value_rule,
+        revenue_stream_id,
+        crediting_mrr * comp_split_proportion as crediting_mrr,
+        crediting_arr * comp_split_proportion as crediting_arr,
+        crediting_window_start,
+        crediting_window_end,
+        credit_owner_email as crediting_owner_email,
+        crediting_owner_name,
+        crediting_role,
+        crediting_owner_job_title,
+        crediting_owner_manager,
+        crediting_status,
+        is_primary_territory,
+        snapshot_date,
+        is_live,
+        is_admin_synced,
+        is_audit_override,
+        audit_file_row,
+        is_credit_status_due,
+        is_credited
     from {{ ref('int_sales_crediting_arr_audits') }}
     -- where crediting_date >= '2024-12-07' -- November conmp was finalised on 6/12 so we will take the new infra from 07/12 
 
