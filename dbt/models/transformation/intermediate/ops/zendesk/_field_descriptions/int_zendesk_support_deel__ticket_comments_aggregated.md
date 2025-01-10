@@ -95,3 +95,15 @@ Timestamp of the last public comment created by an HRX agent on the ticket. A HR
 {% docs int_zendesk_support_deel__ticket_comments_aggregated__last_payroll_public_comment_created_at %}
 Timestamp of the last public comment created by a Payroll agent on the ticket. A Payroll agent is defined as one belonging to a group mapped under either 'Payroll' group categories in Zendesk.
 {% enddocs %}
+
+{% docs int_zendesk_support_deel__ticket_comments_aggregated__number_of_internal_comments %}
+The total number of internal comments left on the ticket by agents or requesters.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__ticket_comments_aggregated__number_of_agent_internal_comments %}
+The total number of internal comments left on the ticket by an agent.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__ticket_comments_aggregated__number_of_requester_internal_comments %}
+The total number of internal comments left on the ticket by the requester.
+{% enddocs %}

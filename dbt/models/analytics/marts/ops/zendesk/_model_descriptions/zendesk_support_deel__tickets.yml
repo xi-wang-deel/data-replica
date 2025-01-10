@@ -27,6 +27,10 @@ models:
       description: |
         {{ doc("zendesk_support_deel_tickets__escalated_from_ticket_id") }}
 
+    - name: root_ticket_id
+      description: |
+        {{ doc("int_zendesk_support_deel__ticket_movements__root_ticket_id") }}
+
     - name: escalated_side_ticket_id
       description: |
         {{ doc("zendesk_support_deel_tickets__escalated_side_ticket_id") }}
@@ -801,6 +805,18 @@ models:
     - name: number_of_requester_public_comments
       description: |
         {{ doc("zendesk_support_deel__tickets__number_of_requester_public_comments") }}
+
+    - name: number_of_internal_comments
+      description: |
+        {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__number_of_internal_comments") }}
+
+    - name: number_of_requester_internal_comments
+      description: |
+        {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__number_of_requester_internal_comments") }}
+
+    - name: number_of_agent_internal_comments
+      description: |
+        {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__number_of_agent_internal_comments") }}
 
     - name: number_of_hrx_public_comments
       description: |
@@ -1629,6 +1645,10 @@ models:
     - name: last_escalated_to_level
       description: |
         {{ doc("zendesk_support_deel__tickets__last_escalated_to_level") }}
+
+    - name: escalated_to_group_list
+      description: |
+        {{ doc("zendesk_support_deel__tickets__escalated_to_group_list") }}
 
     - name: is_incorrectly_escalated_ticket
       description: |

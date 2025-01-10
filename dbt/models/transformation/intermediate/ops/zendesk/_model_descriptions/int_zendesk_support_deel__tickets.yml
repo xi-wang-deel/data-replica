@@ -1210,3 +1210,7 @@ models:
       - name: exclude_from_analytics
         description: |
           {{ doc("int_zendesk_support_deel_tickets__exclude_from_analytics") }}
+
+      - name: solved_at
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__solved_at") }}

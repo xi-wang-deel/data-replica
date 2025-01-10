@@ -14,26 +14,32 @@ Type of event being tracked; one of "status", "assign", "handling"
 
 {% docs int_zendesk_support_deel_events_history__event_starting_name %} 
 Name of the event that is being tracked; one of "status", "assign". In most cases this is the same as "event category", however for handling events, this field indicates the type of event update (status or assignee)
+For movement events (escalation, transfer, deescalation etc) this is the level that the ticket started in combined with the tool (zendesk or jira).
 {% enddocs %}
 
 {% docs int_zendesk_support_deel_events_history__event_ending_name %} 
-Name of the following event; one of "status", "assign". In most cases this is the same as the "event category", however for handling events, this field indicates the type of update on the following event (status or assignee)
+Name of the following event; one of "status", "assign". In most cases this is the same as the "event category", however for handling events, this field indicates the type of update on the following event (status or assignee).
+For movement events (escalation, transfer, deescalation etc) this is the level that the ticket ended in combined with the tool (zendesk or jira).
 {% enddocs %}
 
 {% docs int_zendesk_support_deel_events_history__event_starting_value_name %} 
 Readable value of the event update; this is either the name of the new assignee or the new status of the ticket, depending on the category of the event.
+For movement events (escalation, transfer, deescalation etc) this is the group that the ticket started in.
 {% enddocs %}
 
 {% docs int_zendesk_support_deel_events_history__event_ending_value_name %} 
 Readable value of the following event's update; this is either the name of the following assignee or the following status of the ticket, depending on the category of the event.
+For movement events (escalation, transfer, deescalation etc) this is the group that the ticket ended in.
 {% enddocs %}
 
 {% docs int_zendesk_support_deel_events_history__event_starting_value_raw %} 
 Raw value of the event update; this is either the ID of the new assignee or the new status of the ticket, depending on the category of the event.
+For movement events (escalation, transfer, deescalation etc) this is the ticket that the ticket started in.
 {% enddocs %}
 
 {% docs int_zendesk_support_deel_events_history__event_ending_value_raw %} 
 Raw value of the following event's update; this is either the ID of the following assignee or the following status of the ticket, depending on the category of the event.
+For movement events (escalation, transfer, deescalation etc) this is the ticket or jira issue that the ticket started in.
 {% enddocs %}
 
 {% docs int_zendesk_support_deel_events_history__event_assigned_group %} 

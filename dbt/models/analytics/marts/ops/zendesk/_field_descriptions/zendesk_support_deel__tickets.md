@@ -593,3 +593,7 @@ Number of distinct assignees who have been assigned to the ticket.
 {% docs zendesk_support_deel__tickets__handlings %}
 Number of handlings that have taken place on the ticket. A handling takes into account status and assignee changes
 {% enddocs %}
+
+{% docs zendesk_support_deel__tickets__escalated_to_group_list %}
+List of distinct groups that this ticket is escalated to.
+{% enddocs %}

@@ -20,7 +20,9 @@ with recursive
 tickets as (
     select
         t.ticket_id,
-        t.escalated_from_ticket_id,
+        -- if we have a transferred from ticket and an escalated ticket, we take only the transferred from ticket because the escalated from ticket is incorrect
+        -- (ie. it refer to the escalation BEFORE the transfer)
+        iff(t.transferred_from_ticket_id is not null, null, t.escalated_from_ticket_id) as escalated_from_ticket_id,
         t.follow_up_from_ticket_id,
         t.transferred_from_ticket_id,
         t.escalator_user_id,
@@ -34,10 +36,16 @@ tickets as (
         coalesce(t.tags_escalated_from_support, false) as is_escalated_from_support,
         t.tag_escalation_declined_at as escalation_declined_at,
         t.tag_l1_incorrect_level_raise_at as incorrect_escalation_at,
+        t.solved_at,
         t.escalation_declined_user_id,
         t.escalation_decline_reason,
         t.is_tagged_customer_escalation as is_operational_escalation,
-        t.is_tagged_operational_escalation as is_customer_escalation
+        t.is_tagged_operational_escalation as is_customer_escalation,
+        t.has_tag_dsat_remediation as is_reviews_dsat_ticket,
+        contains(t.all_tags_aggregated, 'transferred_to_') as is_handoff_to_another_team,
+        contains(t.all_tags_aggregated, 'involvement_from_') as is_rfi_from_another_team,
+        contains(t.all_tags_aggregated, 'escalation_accepted_and_transfered_to_') as is_escalation_accepted_and_transferred,
+        contains(t.all_tags_aggregated, 'transferred_to_correct_country') as is_transferred_to_correct_country
     from {{ ref('int_zendesk_support_deel__tickets') }} as t
         left join {{ ref('stg_zendesk_support_deel__groups') }} as g
             on t.first_group_id_ever = g.group_id
@@ -64,106 +72,133 @@ users as (
     from {{ ref('int_zendesk_support_deel__users') }}
 ),
 
-escalated_tickets as (
-    select
-        ticket_id as escalated_ticket_id,
-        null as escalated_issue_key,
-        escalated_from_ticket_id as original_ticket_id
+original_tickets as (
+    select ticket_id as original_ticket_id
     from tickets
+    where
+        escalated_from_ticket_id is null
+        and transferred_from_ticket_id is null
+),
+/*
+    This CTE combines escalated ZD tickets, transferred ZD tickets and escalated Jira issues.
+    This allows us to create a continuous chain of movement, that can happen in any order.
+    The Jira issue is always the escalated part of the movement, as the Zendesk ticket is the original part of the movement.
+ */
 
-    union all
+moved_tickets as (
+    select
+        ticket_id as linked_ticket_id,
+        null as escalated_issue_key,
+        escalated_from_ticket_id as original_ticket_id,
+        'escalation' as movement_type
+    from tickets
+    where escalated_from_ticket_id is not null
+
+    union
 
     select distinct
-        null as escalated_ticket_id,
+        null as linked_ticket_id,
         jira_issue_key as escalated_issue_key,
-        ticket_id as original_ticket_id
+        ticket_id as original_ticket_id,
+        'escalation' as movement_type
     from jira_escalations
+
+    union
+
+    select distinct
+        ticket_id as linked_ticket_id,
+        null as escalated_issue_key,
+        transferred_from_ticket_id as original_ticket_id,
+        'transfer' as movement_type
+    from tickets
+    where transferred_from_ticket_id is not null
 ),
 
-escalation_chain as ( -- This CTE creates a chain of escalations, based on the escalated_from_ticket_id
-    -- Base case - get tickets that are the starting point (no escalated_from_ticket_id)
+chain as (
     select
-        t.escalated_ticket_id as current_ticket_id,
-        t.escalated_ticket_id as root_ticket_id,  -- Original ticket starts as itself
-        t.original_ticket_id,
-        t.escalated_issue_key,
-        0 as escalation_depth  -- Initial depth is 0 for the original ticket
-    from escalated_tickets as t
-    where
-        t.original_ticket_id is null  -- Only original tickets, no escalation
+        o.original_ticket_id as linked_ticket_id,
+        o.original_ticket_id as root_ticket_id,  -- Original ticket starts as itself
+        o.original_ticket_id,
+        null as escalated_issue_key,
+        'original' as chain_type,
+        0 as chain_depth  -- Initial depth is 0 for the original ticket
+    from original_tickets as o -- Only original tickets, no escalation
 
     union all
 
-    -- Recursive case - get escalated tickets from the previous step
+    -- Recursive case - get moved tickets from the previous step
     select
-        t.escalated_ticket_id as current_ticket_id,
+        t.linked_ticket_id,
         ec.root_ticket_id, -- Keep the original ticket ID from the previous step
         t.original_ticket_id,
         t.escalated_issue_key,
-        ec.escalation_depth + 1 as escalation_depth -- Increase the depth for each escalation
-    from escalated_tickets as t
-        inner join escalation_chain as ec
-            on t.original_ticket_id = ec.current_ticket_id  -- Follow the escalation chain
+        t.movement_type as chain_type,
+        ec.chain_depth + 1 as chain_depth -- Increase the depth for each escalation
+    from moved_tickets as t
+        inner join chain as ec
+            on t.original_ticket_id = ec.linked_ticket_id  -- Follow the escalation chain
 ),
 
 movements as (
     select
         c.root_ticket_id,  -- The ticket with no escalation (root ticket)
-        'escalation' as movement_type,
+        c.chain_type as movement_type,
         c.original_ticket_id,
-        e.escalator_user_id as movement_author_id,
-        iff(e.is_escalated_from_support, 'L1', o.first_group_level) as moved_from_level,
+        iff(movement_type = 'transfer', null, l.escalator_user_id) as movement_author_id, -- we don't yet have a reliable way to get the user doing the transfer
+        iff(l.is_escalated_from_support, 'L1', o.first_group_level) as moved_from_level,
         coalesce(o.first_group_subcategory, o.first_group_category) as moved_from_group,
-        coalesce(e.created_at, j.jira_link_created_at) as moved_at,
-        c.current_ticket_id as linked_ticket_id,
+        coalesce(l.created_at, j.jira_link_created_at) as moved_at,
+        c.linked_ticket_id,
         c.escalated_issue_key as linked_issue_key,
-        coalesce(e.first_group_level, 'L3') as moved_to_level,
-        coalesce(e.first_group_category, j.group_category) as moved_to_group,
+        coalesce(l.first_group_level, 'L3') as moved_to_level,
+        coalesce(l.first_group_subcategory, l.first_group_category, j.group_category) as moved_to_group,
         'zendesk' as moved_from_tool,
         iff(c.escalated_issue_key is not null, 'jira', 'zendesk') as moved_to_tool,
-        c.escalation_depth as chain_depth,
+        c.chain_depth,
         coalesce(
-            e.is_escalation_declined, -- new de-escalation macro tags
-            e.is_incorrect_escalation, -- old de-escalation macro tags
+            l.is_escalation_declined, -- new de-escalation macro tags
+            l.is_incorrect_escalation, -- old de-escalation macro tags
             j.was_incorrectly_escalated, -- jira de-escalation indicator
             false
         ) as is_escalation_declined,
         coalesce(
-            e.escalation_declined_at, -- new de-escalation macro tags
-            e.incorrect_escalation_at, -- old de-escalation macro tags
+            l.escalation_declined_at, -- new de-escalation macro tags
+            l.incorrect_escalation_at, -- old de-escalation macro tags
             j.first_incorrectly_escalated_at -- jira de-escalation indicator
         ) as escalation_declined_at,
-        e.status,
-        j.jira_resolved_at as jira_issue_resolved_at,
+        l.status,
+        coalesce(j.jira_resolved_at, l.solved_at) as linked_movement_solved_at,
         coalesce(
-            e.escalation_declined_user_id, -- user ID of the agent who added the declined escalation tag
+            l.escalation_declined_user_id, -- user ID of the agent who added the declined escalation tag
             j.first_incorrectly_escalated_zendesk_user_id -- ZD user ID that aligns with the Jira user declining the escalation
         ) as escalation_declined_user_id,
         coalesce(
-            e.escalation_decline_reason, -- new escalation macro reason
+            l.escalation_decline_reason, -- new escalation macro reason
             j.incorrect_escalation_reason -- jira decline reason from "FOR INCORRECTLY REQUESTED - Where this ticket should have been created?" field
         ) as escalation_decline_reason,
         case
-            when e.is_operational_escalation = true
+            when l.is_transferred_to_correct_country = true
+                then 'change_country'
+            when l.is_operational_escalation = true or l.is_rfi_from_another_team
                 then 'rfi'
-            when e.is_customer_escalation = true
+            when l.is_customer_escalation = true or l.is_handoff_to_another_team
                 then 'handoff'
             else 'unknown'
-        end as escalation_reason
-    from escalation_chain as c
+        end as movement_reason
+    from chain as c
         left join tickets as o
             on c.original_ticket_id = o.ticket_id
-        left join tickets as e
-            on c.current_ticket_id = e.ticket_id
+        left join tickets as l
+            on c.linked_ticket_id = l.ticket_id
         left join jira_escalations as j
             on
                 c.escalated_issue_key::string = j.jira_issue_key::string
                 and c.original_ticket_id = j.ticket_id
     where
-        c.escalation_depth > 0 -- remove original ticket creation
-        and e.transferred_from_ticket_id is null -- remove transfers between L2
-        and e.follow_up_from_ticket_id is null -- remove follow ups
-        and moved_from_level != moved_to_level -- remove transfers between CX and CX
+        c.chain_depth > 0 -- remove original ticket creation
+        and l.follow_up_from_ticket_id is null -- remove follow ups
+        and not (moved_to_group = 'reviews' and l.is_reviews_dsat_ticket) -- remove tickets created for the review team due to DSATs
+        and not (moved_from_level = 'L1' and moved_to_level = 'L1')-- remove transfers between CX and CX
 ),
 
 deescalations as ( -- This CTE creates records for each of the declined escalations. This means when the `escalation_declined` tag is added, the ticket returns to the escalating group/level
@@ -184,7 +219,7 @@ deescalations as ( -- This CTE creates records for each of the declined escalati
         m.chain_depth - 1 as chain_depth,
         false as is_escalation_declined,
         m.escalation_declined_at as moved_at,
-        null as jira_issue_resolved_at,
+        null as linked_movement_solved_at,
         m.escalation_decline_reason as movement_reason
 
     from movements as m
@@ -209,8 +244,8 @@ joined_movements as (
         chain_depth,
         is_escalation_declined,
         moved_at,
-        jira_issue_resolved_at,
-        escalation_reason as movement_reason
+        linked_movement_solved_at,
+        movement_reason
 
     from movements
 
@@ -228,8 +263,8 @@ movement_end as (
         movement.root_ticket_id,
         movement.original_ticket_id,
         movement.linked_ticket_id,
-        movement.jira_issue_resolved_at,
-        coalesce(min(next_movement.moved_at), movement.jira_issue_resolved_at) as movement_ended_at
+        movement.linked_movement_solved_at,
+        coalesce(min(next_movement.moved_at), movement.linked_movement_solved_at) as movement_ended_at
     from
         joined_movements as movement
 

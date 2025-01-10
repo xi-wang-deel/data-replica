@@ -34,6 +34,18 @@ public_comments_aggregated as (
     group by 1
 ),
 
+internal_comments_aggregated as (
+    select
+        ticket_id,
+        count(*) as number_of_internal_comments,
+        count(case when role = 'agent' then ticket_id end) as number_of_agent_internal_comments,
+        count(case when role = 'end-user' then ticket_id end) as number_of_requester_internal_comments
+
+    from base_conversation
+    where is_public = false
+    group by 1
+),
+
 all_comments_aggregated as (
     select
         ticket_id,
@@ -46,7 +58,7 @@ all_comments_aggregated as (
         max(case when role = 'end-user' then created end) as last_requester_comment_created_at,
         listagg(iff(role = 'agent', body, null), ' | ') within group (order by created) as agent_comments_list,
         listagg(iff(role = 'end-user', body, null), ' | ') within group (order by created) as requester_comments_list,
-        listagg(body, ' | ') within group (order by created) as all_comments_list
+        listagg(body, ' | ') within group (order by created) as all_comments_list,
     from base_conversation
     group by 1
 ),
@@ -66,6 +78,9 @@ final as (
         coalesce(p.number_of_agent_public_comments, 0) as number_of_agent_public_comments,
         coalesce(p.number_of_requester_public_comments, 0) as number_of_requester_public_comments,
         coalesce(p.number_of_hrx_public_comments, 0) as number_of_hrx_public_comments,
+        coalesce(i.number_of_internal_comments, 0) as number_of_internal_comments,
+        coalesce(i.number_of_agent_internal_comments, 0) as number_of_agent_internal_comments,
+        coalesce(i.number_of_requester_internal_comments, 0) as number_of_requester_internal_comments,
 
         -- Timestamps
         p.first_public_comment_created_at,
@@ -95,6 +110,9 @@ final as (
 
         left join public_comments_aggregated as p
             on a.ticket_id = p.ticket_id
+
+        left join internal_comments_aggregated as i
+            on a.ticket_id = i.ticket_id
 )
 
 select *

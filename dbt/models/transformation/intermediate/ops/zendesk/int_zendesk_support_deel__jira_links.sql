@@ -37,42 +37,49 @@ jira_datapoints as (
         {{ ref('int_jira_deel__issues') }} as ji
         left join incorrectly_requested as i
             on ji.issue_id = i.issue_id
+),
+
+final as (
+    select
+
+        -- IDs
+        jl.link_id,
+        jl.ticket_id,
+        jl.issue_id as jira_issue_id,
+        ji.first_incorrectly_escalated_user_id as first_incorrectly_escalated_jira_user_id,
+
+        -- Strings
+        jl.issue_key as jira_issue_key,
+        ji.status_category,
+        ji.team_owning_the_request,
+        ji.issue_type,
+        ji.correct_team,
+
+        -- Numerics
+
+
+        -- Booleans
+        ji.was_incorrectly_escalated,
+
+        -- Dates
+
+
+        -- Timestamps
+        jl.created_at as jira_link_created_at,
+        jl.updated_at as jira_link_updated_at,
+        ji.resolved_at as jira_resolved_at,
+        ji.first_incorrectly_escalated_at
+
+        -- Semi-structured data
+
+
+    from
+        {{ ref('stg_api_zendesk_support_deel__jira_links') }} as jl
+        left join jira_datapoints as ji
+            on jl.issue_id = ji.issue_id
+
+    where ji.issue_id is not null -- remove deleted issues
 )
 
-select
-
-    -- IDs
-    jl.link_id,
-    jl.ticket_id,
-    jl.issue_id as jira_issue_id,
-    ji.first_incorrectly_escalated_user_id as first_incorrectly_escalated_jira_user_id,
-
-    -- Strings
-    jl.issue_key as jira_issue_key,
-    ji.status_category,
-    ji.team_owning_the_request,
-    ji.issue_type,
-    ji.correct_team,
-
-    -- Numerics
-
-
-    -- Booleans
-    ji.was_incorrectly_escalated,
-
-    -- Dates
-
-
-    -- Timestamps
-    jl.created_at as jira_link_created_at,
-    jl.updated_at as jira_link_updated_at,
-    ji.resolved_at as jira_resolved_at,
-    ji.first_incorrectly_escalated_at
-
-    -- Semi-structured data
-
-
-from
-    {{ ref('stg_api_zendesk_support_deel__jira_links') }} as jl
-    left join jira_datapoints as ji
-        on jl.issue_id = ji.issue_id
+select *
+from final

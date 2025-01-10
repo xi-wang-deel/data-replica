@@ -537,7 +537,8 @@ final as (
         iff(tg.is_tagged_no_activity_for_3_days = true, tg.is_tagged_no_activity_for_3_days_min_at, null) as tagged_no_activity_for_3_days_at,
         field_history.first_solver_name,
         field_history.first_assigned_at,
-        field_history.first_closed_at
+        field_history.first_closed_at,
+        field_history.solved_at
 
 
     from

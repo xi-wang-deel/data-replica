@@ -19,10 +19,20 @@ with final as (
 
         -- Strings
         event_category,
-        event_starting_name,
+        --         (movement.moved_from_level || ' - ' || movement.moved_from_tool) as event_starting_name,
+        --         (movement.moved_to_level || ' - ' || movement.moved_to_tool) as event_ending_name,
+        iff(
+            event_category in ('escalation', 'deescalation', 'transfer'),
+            (event_starting_value_name || ' - ' || movement_event_moved_from_tool),
+            event_starting_name
+        ) as event_starting_name,
         event_starting_value_name,
         event_starting_value_raw,
-        event_ending_name,
+        iff(
+            event_category in ('escalation', 'deescalation', 'transfer'),
+            (event_ending_value_name || ' - ' || movement_event_moved_to_tool),
+            event_ending_name
+        ) as event_ending_name,
         event_ending_value_name,
         event_ending_value_raw,
         author_name,

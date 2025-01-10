@@ -41,10 +41,9 @@ events_history as (
 
 ticket_movements as ( -- CTE to get the movement events and rename them for readability in this model
     select
-        ticket_id,
+        ticket_id as root_ticket_id,
         event_starting_value_raw::string as original_ticket_id,
         event_ending_value_raw::string as linked_ticket_id,
-        author_user_id as movement_author_id,
         ticket_id::string = event_starting_value_raw::string as is_movement_from_root,
         event_started_at as moved_at,
         event_category as movement_type,
@@ -52,8 +51,8 @@ ticket_movements as ( -- CTE to get the movement events and rename them for read
         event_ending_value_name as moved_to_group,
         event_starting_name as moved_from_level,
         event_ending_name as moved_to_level,
-        movement_event_moved_to_tool as moved_to_tool, -- this should be moved back upstream
-        movement_event_moved_from_tool as moved_from_tool -- this should be moved back upstream
+        movement_event_moved_to_tool as moved_to_tool,
+        movement_event_moved_from_tool as moved_from_tool
     from
         events_history
     where
@@ -79,14 +78,15 @@ calcom_bookings as (
 movements_from_original as ( -- this captures all tickets that started a movement (eg. the original ticket of an escalation) and aggregates
     select
         original_ticket_id::string as original_ticket_id,
-        is_movement_from_root as is_root_ticket,
+        root_ticket_id as orig_root_ticket_id,
         min(moved_at) as first_escalated_at,
         count_if(movement_type = 'escalation') as direct_escalations_from_ticket,
         count_if(movement_type = 'deescalation') as direct_deescalations_from_ticket,
         count_if(movement_type = 'escalation' and moved_to_tool = 'jira') as direct_jira_escalations_from_ticket,
         count_if(movement_type = 'escalation' and moved_to_tool = 'zendesk') as direct_zendesk_escalations_from_ticket,
         max_by(moved_to_group, moved_at) as last_escalated_to_group,
-        max_by(moved_to_level, moved_at) as last_escalated_to_level
+        max_by(moved_to_level, moved_at) as last_escalated_to_level,
+        listagg(distinct moved_to_group, ', ') as escalated_to_group_list
     from ticket_movements
     where
         moved_from_tool = 'zendesk' --filter out jira tickets as these cannot be joined
@@ -96,6 +96,7 @@ movements_from_original as ( -- this captures all tickets that started a movemen
 movements_to_linked as ( -- this captures all the tickets at the end of a movement (ie. the destination ticket of an escalation)
     select
         linked_ticket_id,
+        root_ticket_id as linked_root_ticket_id,
         min_by(moved_from_level, case when movement_type = 'escalation' then moved_at end) as escalated_from_level,
         min_by(moved_from_group, case when movement_type = 'escalation' then moved_at end) as escalated_from_group,
         boolor_agg(movement_type = 'escalation') as is_this_an_escalated_ticket,
@@ -105,7 +106,7 @@ movements_to_linked as ( -- this captures all the tickets at the end of a moveme
     from ticket_movements
     where
         moved_to_tool = 'zendesk' --filter out jira tickets as these cannot be joined
-    group by 1
+    group by 1,2
 ),
 
 zd_jira_datapoints as (
@@ -228,6 +229,7 @@ select
     t.csat_owner_agent_id,
     t.first_proactive_call_assignee_id,
     rpt.requester_previous_ticket_id,
+    coalesce(movements_from_orig.orig_root_ticket_id, movements_to_linked.linked_root_ticket_id, t.ticket_id) as root_ticket_id,
 
     -- Strings
     t.created_date_category,
@@ -398,13 +400,14 @@ select
     coalesce(movements_from_orig.direct_jira_escalations_from_ticket, 0) as direct_jira_escalations,
     coalesce(movements_from_orig.direct_zendesk_escalations_from_ticket, 0) as direct_zd_escalations,
     coalesce(movements_from_orig.direct_deescalations_from_ticket, 0) as direct_deescalations,
-    coalesce(movements_from_orig.is_root_ticket, false) as is_root_ticket,
+    (t.ticket_id = root_ticket_id) as is_root_ticket,
     coalesce((movements_to_linked.escalated_from_level = 'L1'), 0) as is_this_an_escalated_ticket_from_l1,
     coalesce(movements_to_linked.is_this_an_escalated_ticket, false) as is_this_an_escalated_ticket,
     (direct_deescalations > 0) as is_incorrectly_escalated_ticket,
 
     movements_from_orig.last_escalated_to_group,
     movements_from_orig.last_escalated_to_level,
+    movements_from_orig.escalated_to_group_list,
     movements_to_linked.escalated_from_group,
     movements_to_linked.escalated_from_level,
     coalesce(movements_to_linked.incorrect_escalations_from_this_ticket, 0) as incorrect_escalations_from_this_ticket,
@@ -442,6 +445,9 @@ select
     comments.number_of_public_comments,
     comments.number_of_agent_public_comments,
     comments.number_of_requester_public_comments,
+    comments.number_of_internal_comments,
+    comments.number_of_agent_internal_comments,
+    comments.number_of_requester_internal_comments,
     comments.number_of_hrx_public_comments,
     metric.agent_work_time_sla_instances,
     metric.requester_wait_time_sla_instances,
