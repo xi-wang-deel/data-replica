@@ -1692,6 +1692,14 @@ explore: fact_payout_request_changelogs {
     relationship: many_to_one
     sql_on: ${fact_payout_requests.payout_package_id} = ${fact_payout_packages.payout_package_id} ;;
   }
+
+  join: dim_third_parties {
+    view_label: "Third Party Information"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_payout_requests.third_party_id} = ${dim_third_parties.third_party_id} ;;
+  }
+
 }
 
 explore: dim_payroll_settings {
