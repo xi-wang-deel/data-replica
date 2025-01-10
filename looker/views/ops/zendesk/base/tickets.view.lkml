@@ -432,12 +432,39 @@ view: tickets{
       description: "Team Owner for the Jira escalation"
     }
 
+    ######## Spam filters ########
+
+    dimension: is_spam_root_cause {
+      label: "Is Spam Root Cause?"
+      type: yesno
+      group_label: "Spam Flags"
+      sql: ${TABLE}.is_spam_root_cause ;;
+      description: "Boolean to indicate if the root cause on the ticket is considered spam"
+    }
+
+    dimension: was_closed_in_under_1_sec {
+      label: "Was Closed in Under 1 Second?"
+      type: yesno
+      group_label: "Spam Flags"
+      sql: ${TABLE}.was_closed_in_under_1_sec ;;
+      description: "True if the time between ticket created and ticket first closed is less than 1 second"
+    }
+
+    dimension: exclude_from_analytics {
+      label: "Exclude from Analytics?"
+      type: yesno
+      group_label: "Spam Flags"
+      sql: ${TABLE}.exclude_from_analytics ;;
+      description: "True if the ticket either has a spam root cause or was closed in less than 1 second"
+    }
+
+
     ######## ESCALATIONS ########
 
     dimension: escalation_decline_reason {
       label: "Escalation Decline Reason"
       type: string
-      group_label: "Escalations to this ticket"
+      group_label: "[NEW] Escalations to this ticket"
       sql: ${TABLE}.escalation_decline_reason ;;
       description: "Reason why the escalation to this ticket was declined (only filled for escalated tickets)"
     }
@@ -480,6 +507,14 @@ view: tickets{
       type: yesno
       sql: ${TABLE}.is_incorrectly_escalated_ticket ;;
       description: "True if this ticket was incorrectly escalated"
+    }
+
+    dimension: escalated_to_group_list {
+      group_item_label: "Escalated to Group List"
+      group_label: "[NEW] Escalations from this ticket"
+      type: string
+      sql: ${TABLE}.escalated_to_group_list ;;
+      description: "List of distinct groups that this ticket is escalated to. If there was a deescalation, this could be an L1 group."
     }
 
     dimension: last_escalated_to_group {
@@ -1710,6 +1745,30 @@ view: tickets{
       type: number
       sql: ${TABLE}.number_of_requester_public_comments;;
       description: "The total number of public comments left on the ticket by the requester. This metric counts only the publicly visible comments made by the individual who is indicated as requester of the ticket."
+    }
+
+    dimension: number_of_internal_comments {
+      group_label: "Comments - Internal"
+      label: "All UserTypes - # Internal Comments"
+      type: number
+      sql: ${TABLE}.number_of_public_comments;;
+      description: "The total number of internal comments in the ticket, including those made by agents, requesters, and submitters."
+    }
+
+    dimension: number_of_agent_internal_comments {
+      group_label: "Comments - Internal"
+      label: "Agent - # Internal Comments"
+      type: number
+      sql: ${TABLE}.number_of_agent_public_comments;;
+      description: "The total number of internal comments left on the ticket by an agent."
+    }
+
+    dimension: number_of_requester_internal_comments {
+      group_label: "Comments - Internal"
+      label: "Requester - # Internal Comments"
+      type: number
+      sql: ${TABLE}.number_of_requester_internal_comments;;
+      description: "The total number of internal comments left on the ticket by the requester."
     }
 
     dimension: number_of_hrx_public_comments {

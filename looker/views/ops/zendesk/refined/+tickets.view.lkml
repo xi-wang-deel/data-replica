@@ -5951,6 +5951,22 @@ view: +tickets {
     description: "Total number of public comments left by the requester"
   }
 
+  measure: count_agent_internal_comments {
+    group_label: "Comments"
+    label: "Count Agent Internal Comments"
+    type: sum
+    sql: ${number_of_agent_internal_comments} ;;
+    description: "Total number of internal comments left by an agent"
+  }
+
+  measure: count_requester_internal_comments {
+    group_label: "Comments"
+    label: "Count Requester Internal Comments"
+    type: sum
+    sql: ${number_of_requester_internal_comments} ;;
+    description: "Total number of internal comments left by the requester"
+  }
+
 
   #}
 

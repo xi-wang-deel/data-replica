@@ -177,9 +177,13 @@ view: zendesk_support_deel__events_history {
     sql: ${TABLE}.event_starting_value_raw ;;
     description: "Raw value of the event update; for ticket movements this is the original ticket. For other events, it is the ID of the assignee/group or the uncleaned status."
     link: {
-      url: "{% if event_category._value == 'escalation' %}
-      https://letsdeel.zendesk.com/agent/tickets/{{ event_starting_value_raw._value }}
-      {% endif %}"
+      url: "{% if event_category._value == 'escalation' or event_category._value == 'deescalation' or event_category._value == 'transfer' %}
+              {% if event_starting_value_raw._value contains '-' %}
+                https://letsdeel.atlassian.net/browse/{{ event_starting_value_raw._value }}
+              {% else %}
+                https://letsdeel.zendesk.com/agent/tickets/{{ event_starting_value_raw._value }}
+              {% endif %}
+            {% endif %}"
       label: "View Ticket"
     }
   }
@@ -208,7 +212,7 @@ view: zendesk_support_deel__events_history {
     description: "Raw value of the event update; for ticket movements this is the moved to ticket. For other events, it is the ID of the assignee/group or the uncleaned status."
     link: {
       url:
-        "{% if event_category._value == 'escalation' %}
+        "{% if event_category._value == 'escalation' or event_category._value == 'deescalation' or event_category._value == 'transfer' %}
           {% if event_ending_value_raw._value contains '-' %}
             https://letsdeel.atlassian.net/browse/{{ event_ending_value_raw._value }}
           {% else %}
