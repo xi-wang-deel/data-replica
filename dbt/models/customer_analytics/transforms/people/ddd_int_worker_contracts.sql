@@ -21,7 +21,7 @@ with contracts as (
         he.user_id,
         he.worker_id,
         shield_contracts.shield_msa_contract_id,
-        coalesce(he.contract_name, c.name) as contract_name,
+        coalesce(c.name, he.contract_name) as contract_name,
         coalesce(he.job_title, c.job_title_name) as job_title,
         he.seniority_level,
         he.contract_scope,
