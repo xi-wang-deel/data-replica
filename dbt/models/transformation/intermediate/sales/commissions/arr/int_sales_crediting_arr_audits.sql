@@ -10,6 +10,11 @@ with base_orgs as (
     select * from {{ ref('base_organization') }}
 ),
 
+pre_audit as (
+    select *
+    from {{ ref('int_sales_crediting_arr_pre_audit') }}
+),
+
 audits as (
     select
         *,
@@ -60,7 +65,7 @@ audit_overwrites as (
         f.crediting_window_end,
 
         -- owner info
-        coalesce(a.credited_owner_email, f.crediting_owner_email) as crediting_owner_email,
+        coalesce(a.credited_owner_email, f.crediting_owner_email) as credit_owner_email,
         u.crediting_owner_name,
         u.crediting_role,
         u.crediting_owner_job_title,
@@ -78,7 +83,7 @@ audit_overwrites as (
         coalesce(a.is_credited, true) as is_credited,
         coalesce(a.split_proportion, 1) as comp_split_proportion,
         coalesce(a.split_credit_rank, 1) as split_credit_rank
-    from {{ ref('int_sales_crediting_arr_pre_audit') }} as f
+    from pre_audit as f
 
         inner join audits as a
             on
@@ -87,7 +92,7 @@ audit_overwrites as (
 
         left join owner_meta as u
             on
-                a.credited_owner_email = u.crediting_owner_email
+                credit_owner_email = u.crediting_owner_email
                 and f.current_date_crediting_date = u.partition_date
 
     where f.crediting_date >= '2024-12-07' -- the migration to the new infra happened on 7th Decmeber after the november comp audit had finished
@@ -229,7 +234,7 @@ split_credit_overwrite as ( -- needing to explicitly call this out due to ambigu
         a.crediting_window_end,
 
         -- owner info
-        a.crediting_owner_email,
+        a.credit_owner_email,
         a.crediting_owner_name,
         a.crediting_role,
         a.crediting_owner_job_title,

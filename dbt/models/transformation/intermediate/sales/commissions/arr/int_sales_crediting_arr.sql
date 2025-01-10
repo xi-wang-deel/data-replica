@@ -60,11 +60,11 @@ historical_data as (
 ),
 
 unioned as (
-    select * from audits
+    select * from credit_logic
 
     union all
 
-    select * from credit_logic
+    select * from audits
 
     union all
 
