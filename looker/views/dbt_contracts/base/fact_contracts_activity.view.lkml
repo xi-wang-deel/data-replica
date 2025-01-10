@@ -731,6 +731,13 @@ Always shows the client LE entity that the contract is associated with for all c
     description: "Shows whether there is any provided equipment active related to this contract "
   }
 
+  dimension: has_ic_health_insurance_on_date {
+    type: yesno
+    group_label: "Contract Addons/Features"
+    sql: ${TABLE}.has_ic_health_insurance_on_date ;;
+    description: "Shows true if the ic health insurance is active for the contract on the analyzed date"
+  }
+
   dimension: job_title {
     type: string
     group_label: "Employment Terms"

@@ -849,7 +849,7 @@ view: dim_contracts {
     }
 
     dimension: ic_has_health_insurance {
-      group_label: "Contract IC specific info"
+      group_label: "Contract Addons/Features"
       type: yesno
       sql: ${TABLE}.ic_has_health_insurance ;;
       description: "Shows true if the contract has ic health insurance attached to it."
