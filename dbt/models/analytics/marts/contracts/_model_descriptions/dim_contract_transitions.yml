@@ -93,3 +93,11 @@ models:
       - name: is_new_contract_shielded
         description: |
           {{ doc("int_contract_transitions__is_new_contract_shielded") }}
+
+      - name: old_avg_monthly_revenue_usd
+        description: |
+          {{ doc("dim_contract_transitions__old_avg_monthly_revenue_usd") }}
+
+      - name: new_avg_monthly_revenue_usd
+        description: |
+          {{ doc("dim_contract_transitions__new_avg_monthly_revenue_usd") }}

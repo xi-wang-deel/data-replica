@@ -273,6 +273,22 @@ view: dim_contract_transitions {
     sql: datediff('day', ${TABLE}.old_deactivated_at, ${TABLE}.new_activated_at) ;;
   }
 
+  dimension: old_avg_monthly_revenue_usd {
+    group_label: "Old Contract"
+    type: number
+    sql: ${TABLE}.old_avg_monthly_revenue_usd ;;
+    value_format: "0.00"
+    description: "Average monthly of revenue we receive for the old contract, measured in USD. This includes revenue from ALL (SaaS, Service) revenue streams. The average is calculated by looking at the whole lifetime of the contract and averaged out per month."
+  }
+
+  dimension: new_avg_monthly_revenue_usd {
+    group_label: "New Contract"
+    type: number
+    sql: ${TABLE}.new_avg_monthly_revenue_usd ;;
+    value_format: "0.00"
+    description: "Average monthly of revenue we receive for the new contract, measured in USD. This includes revenue from ALL (SaaS, Service) revenue streams. The average is calculated by looking at the whole lifetime of the contract and averaged out per month."
+  }
+
 #}
 
 #################
@@ -335,6 +351,34 @@ view: dim_contract_transitions {
     sql: ${days_to_reactivate} ;;
     value_format_name: duration_days
     description: "AVG number of days between the deactivation date of the old contract and activation date of the new contract"
+    drill_fields: [detail*]
+  }
+
+  measure: avg_monthly_revenue_usd_old {
+    type: average
+    sql: ${old_avg_monthly_revenue_usd} ;;
+    description: "AVG monthly contract revenue (All streams) for old contract"
+    drill_fields: [detail*]
+  }
+
+  measure: avg_monthly_revenue_usd_new {
+    type: average
+    sql: ${new_avg_monthly_revenue_usd} ;;
+    description: "AVG monthly contract revenue (All streams) for new contract"
+    drill_fields: [detail*]
+  }
+
+  measure: sum_monthly_revenue_usd_old {
+    type: sum
+    sql: ${old_avg_monthly_revenue_usd} ;;
+    description: "Sum of monthly contract revenue (All streams) for old contracts"
+    drill_fields: [detail*]
+  }
+
+  measure: sum_monthly_revenue_usd_new {
+    type: sum
+    sql: ${new_avg_monthly_revenue_usd} ;;
+    description: "Sum of monthly contract revenue (All streams) for new contracts"
     drill_fields: [detail*]
   }
 
