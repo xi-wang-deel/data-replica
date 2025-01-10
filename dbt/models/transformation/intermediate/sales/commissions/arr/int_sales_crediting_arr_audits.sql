@@ -256,16 +256,81 @@ split_credit_overwrite as ( -- needing to explicitly call this out due to ambigu
     where a.split_credit_rank > 1
 ),
 
-final as (
-    select * exclude (unique_key) from audit_overwrites where split_credit_rank = 1
-
-    union all
-
+unioned_addition_overwrite as (
     select * from split_credit_overwrite
 
     union all
 
     select * from additions
+),
+
+split_addition_then_overwrite as ( -- we need this as an audit can be split then edited 
+    select
+        p.uid,
+        p.id,
+        p.account_id,
+        p.company_name,
+        p.organization_id,
+        u.crediting_owner_id,
+
+        -- credit info
+        p.contract_id::string as contract_id,
+        p.crediting_date,
+        p.crediting_month,
+        p.contract_category,
+        p.crediting_value_rule,
+        p.revenue_stream_id,
+        coalesce(a.credited_arr / 12, p.crediting_mrr) as crediting_mrr,
+        coalesce(a.credited_arr, p.crediting_arr) as crediting_arr,
+
+        -- account_info
+        p.crediting_window_start,
+        p.crediting_window_end,
+
+        -- owner info
+        coalesce(a.credited_owner_email, p.credit_owner_email) as credit_owner_email,
+        u.crediting_owner_name,
+        u.crediting_role,
+        u.crediting_owner_job_title,
+        u.crediting_owner_manager,
+        -- a.crediting_status,
+        coalesce(a.crediting_status, p.crediting_status) as crediting_status,
+        true as is_primary_territory,
+
+        -- miscellaneous info
+        current_date as snapshot_date,
+        true as is_live,
+        true as is_admin_synced,
+        true as is_audit_override,
+        null as audit_file_row,
+        true as is_credit_status_due,
+        coalesce(p.is_credited, true) as is_credited,
+        coalesce(p.comp_split_proportion, 1) as comp_split_proportion,
+        coalesce(p.split_credit_rank, 1) as split_credit_rank
+
+    from unioned_addition_overwrite as p
+
+        inner join audits as a
+            on
+                p.uid = a.uid
+                and a.adjustment_type = 'overwrite'
+
+        left join owner_meta as u
+            on
+                credit_owner_email = u.crediting_owner_email
+                and p.crediting_date = u.partition_date
+),
+
+final as (
+    select * exclude (unique_key) from audit_overwrites where split_credit_rank = 1 and uid not in (select uid from split_addition_then_overwrite)
+
+    union all
+
+    select * from unioned_addition_overwrite where uid not in (select uid from split_addition_then_overwrite)
+
+    union all
+
+    select * from split_addition_then_overwrite
 
     union all
 
