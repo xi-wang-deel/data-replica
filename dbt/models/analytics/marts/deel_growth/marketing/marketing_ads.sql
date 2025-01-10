@@ -29,9 +29,7 @@ with final as (
         ad_other_details,
         ad_other_details2,
         ad_primary_product_code,
-
-        -- Booleans
-
+        ad_business_unit,
 
         -- Timestamps
         created_at,

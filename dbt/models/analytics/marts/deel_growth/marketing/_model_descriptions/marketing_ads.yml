@@ -46,6 +46,10 @@ models:
         description: |
           {{ doc("int_marketing_ads__ad_primary_product_code") }}
 
+      - name: ad_business_unit
+        description: |
+          {{ doc("int_marketing_ads__ad_business_unit") }}
+
       - name: ad_name
         description: |
           {{ doc("int_marketing_ads__ad_name") }}

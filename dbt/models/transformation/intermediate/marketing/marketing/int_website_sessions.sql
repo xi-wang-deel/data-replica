@@ -57,7 +57,7 @@ enriched as (
         session_source,
         case
             when utm_source is not null
-                then utm_source
+                then lower(utm_source)
             when referrer is null
                 then 'direct'
             when referrer like '%google%'
@@ -67,15 +67,15 @@ enriched as (
         end as utm_source,
         case
             when utm_medium is not null
-                then utm_medium
+                then lower(utm_medium)
             when
                 referrer like '%google%'
                 or referrer like '%bing%'
                 then 'organic'
         end as utm_medium,
-        utm_campaign,
-        utm_content,
-        utm_term,
+        lower(utm_campaign) as utm_campaign,
+        lower(utm_content) as utm_content,
+        lower(utm_term) as utm_term,
         case
             when utm_term ilike any ('%eor%', '%employer of record%') then 'eor'
             when utm_term ilike any ('%contractor%', '%freelancer%') then 'ic'
@@ -90,7 +90,7 @@ enriched as (
             when utm_term ilike '%visa%' then 'mobility'
             when utm_term ilike '%peo%' then 'incubation'
         end as utm_term_business_unit,
-        utm_place,
+        lower(utm_place) as utm_place,
         referrer,
         session_date,
         session_started_at

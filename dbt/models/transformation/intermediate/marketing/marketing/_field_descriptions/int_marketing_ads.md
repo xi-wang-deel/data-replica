@@ -44,3 +44,7 @@ Supplementary metadata or secondary details related to the ad.
 {% docs int_marketing_ads__ad_primary_product_code %}
 Mapping of ad category to deel primary product codes.
 {% enddocs %}
+
+{% docs int_marketing_ads__ad_business_unit %}
+Mapping of ad category to deel business unit.
+{% enddocs %}

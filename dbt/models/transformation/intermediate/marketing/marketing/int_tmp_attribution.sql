@@ -51,19 +51,7 @@ touchpoints as (
 
 touchpoints_with_opportunity_id as (
     select
-        t.touchpoint_id,
-        t.touched_at,
-        t.salesforce_campaign_id,
-        lower(t.utm_medium) as utm_medium,
-        lower(t.utm_source) as utm_source,
-        lower(t.utm_campaign) as utm_campaign,
-        lower(t.utm_content) as utm_content,
-        lower(t.utm_term) as utm_term,
-        lower(t.utm_place) as utm_place,
-        t.is_searchbrand_type,
-        t.is_abm_campaign,
-        t.salesforce_campaign_name,
-        t.touchpoint_source,
+        t.*,
         ocr.opportunity_id
     from
         touchpoints as t
@@ -73,16 +61,6 @@ touchpoints_with_opportunity_id as (
 
 marketing_programs as (
     select * from {{ ref('int_marketing_programs') }}
-),
-
-marketing_campaigns as (
-    select
-        *,
-        /* The logic to determine if a campaign is a searchbrand campaign is unreliable due to ID-like utm_campaign from touchpoints.
-           Creating marketing_program_adjusted just to enable join with touchpoints data, with corrections to be applied later.
-        */
-        iff(marketing_program = 'paid_brand_search', 'paid_search', marketing_program) as marketing_program_adjusted
-    from {{ ref('int_tmp_marketing_campaigns') }}
 ),
 
 -- Join touchpoints to opportunities
@@ -105,8 +83,7 @@ touchpoints_opportunities as (
         o.opportunity_owner_region,
         o.opportunity_owner_sub_region,
         o.opportunity_owner_segment,
-        twoi.* exclude (opportunity_id),
-        {{ dbt_utils.generate_surrogate_key(['twoi.utm_medium', 'twoi.is_searchbrand_type', 'twoi.is_abm_campaign']) }} as marketing_program_unique_key,
+        twoi.* exclude (opportunity_id, account_id),
         coalesce(count(twoi.touchpoint_id) over (partition by twoi.opportunity_id), 1) as opportunity_num_touches
     from
         opportunities as o
@@ -142,8 +119,9 @@ touchpoints_conversions as (
         coalesce(topp.opportunity_owner_sub_region, 'no_sub_region_attributed') as opportunity_owner_sub_region,
         coalesce(topp.opportunity_owner_segment, 'no_segment_attributed') as opportunity_owner_segment,
         coalesce(topp.opportunity_owner_region, 'no_sub_region_attributed') as opportunity_owner_region,
-        coalesce(mp.marketing_program, 'no_marketing_program_attributed') as marketing_program,
-        coalesce(mp.marketing_team, 'no_marketing_team_attributed') as marketing_team,
+        coalesce(topp.marketing_program, 'no_marketing_program_attributed') as marketing_program,
+        coalesce(topp.marketing_team, 'no_marketing_team_attributed') as marketing_team,
+        coalesce(topp.funnel_stage, 'no_funnel_stage_attributed') as funnel_stage,
 
         -- Numerics
         topp.marketing_direct,
@@ -175,21 +153,6 @@ touchpoints_conversions as (
             on topp.opportunity_id = oli.opportunity_id
         left join accounts as ac
             on topp.account_id = ac.account_id
-        left join marketing_programs as mp
-            on topp.marketing_program_unique_key = mp.unique_key
-),
-
-marketing_programs_fixed as (
-    select
-        tc.* exclude (marketing_program),
-        /* Get the correct marketing programs based on reliable searchbrand flag in marketing_campaigns which were all set to 'paid_search' previously*/
-        iff(mc.is_searchbrand_type = true and mc.marketing_program_adjusted = 'paid_search', mc.marketing_program, tc.marketing_program) as marketing_program,
-        coalesce(mc.funnel_stage, 'no_funnel_stage_attributed') as funnel_stage
-    from touchpoints_conversions as tc
-        left join marketing_campaigns as mc
-            on tc.utm_source = mc.utm_source
-            and tc.utm_campaign = mc.campaign_join_key
-            and tc.marketing_program = mc.marketing_program_adjusted
 ),
 
 final as (
@@ -203,8 +166,7 @@ final as (
            ]
        ) }} as unique_key,
         *
-    from marketing_programs_fixed
+    from touchpoints_conversions
 )
-
 
 select * from final

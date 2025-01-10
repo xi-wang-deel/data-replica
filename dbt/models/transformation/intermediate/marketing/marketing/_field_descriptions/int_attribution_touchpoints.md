@@ -1,3 +1,4 @@
+# int_attribution_touchpoints
 
 {% docs deel_marketing_int_attribution_touchpoints__touched_at %}
 The time the user was influenced by the campaign in question
@@ -22,4 +23,16 @@ The flag to identify whether the campaign is a search brand one
 
 {% docs deel_marketing_int_attribution_touchpoints__is_abm_campaign %}
 The flag to identify whether the campaign is an ABM one
+{% enddocs %}
+
+{% docs deel_marketing_int_attribution_touchpoints__marketing_team %}
+The team owning the budget for the campaign, e.g. "Paid"
+{% enddocs %}
+
+{% docs deel_marketing_int_attribution_touchpoints__marketing_program %}
+The program the marketing campaign belongs to, see https://docs.google.com/spreadsheets/d/1h0k6xhrMPNZnaJ1224e5o0F6zC1OnvtUlVo7Efidl3w/edit?gid=1488863523#gid=1488863523
+{% enddocs %}
+
+{% docs deel_marketing_int_attribution_touchpoints__funnel_stage %}
+Lifecycle stage the campaign is targeting, e.g. "awareness", "conversion"
 {% enddocs %}

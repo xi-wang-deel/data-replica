@@ -112,6 +112,7 @@ final as (
         wap.ad_other_details,
         wap.ad_other_details2,
         coalesce(bu.primary_product_code, 'no_primary_product_attributed') as ad_primary_product_code,
+        coalesce(bu.business_unit, 'no_business_unit_attributed') as ad_business_unit,
 
         -- Timestamps
         wap.created_at,

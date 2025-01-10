@@ -46,3 +46,15 @@ models:
       - name: is_searchbrand_type
         description: |
           {{ doc("deel_marketing_int_attribution_touchpoints__is_searchbrand_type") }}
+
+      - name: marketing_team
+        description: |
+          {{ doc("deel_marketing_int_attribution_touchpoints__marketing_team") }}
+
+      - name: marketing_program
+        description: |
+          {{ doc("deel_marketing_int_attribution_touchpoints__marketing_program") }}
+
+      - name: funnel_stage
+        description: |
+          {{ doc("deel_marketing_int_attribution_touchpoints__funnel_stage") }}

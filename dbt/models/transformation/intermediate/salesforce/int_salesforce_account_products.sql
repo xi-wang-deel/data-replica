@@ -13,20 +13,20 @@ with contacts as (
 attribution_touchpoints as (
     select
         *,
-        lower(split_part(utm_content, '_', 2)) as utm_content_product
+        split_part(utm_content, '_', 2) as utm_content_product
     from {{ ref('int_attribution_touchpoints') }}
 ),
 
 marketing_campaigns as (
-    select * from {{ ref('int_marketing_campaigns') }}
+    select * from {{ ref('int_tmp_marketing_campaigns') }}
 ),
 
-campaign_product_mapping as (
-    select * from {{ ref('stg_google_sheets_deel__map_marketing_campaign_category_primary_product') }}
+marketing_ads as (
+    select * from {{ ref('int_marketing_ads') }}
 ),
 
-product_code_mapping as (
-    select * from {{ ref('business_units_product_code_mapping') }}
+ad_product_mapping as (
+    select * from {{ ref('business_unit_campaign_category_mapping') }}
 ),
 
 opportunities as (
@@ -34,7 +34,7 @@ opportunities as (
 ),
 
 opportunity_line_items as (
-    select * from {{ ref('stg_salesforce_deel__opportunity_line_items') }}
+    select * from {{ ref('int_salesforce_opportunity_line_items') }}
 ),
 
 -- For the prospecting phase, gather first milestone dates by account
@@ -54,12 +54,16 @@ account_campaigns as (
     select distinct
         contacts.account_id,
         coalesce(
-            content_product.primary_product_code, attribution_touchpoints.utm_term_product,
-            campaign_product.primary_product_code
+            nullif(marketing_ads.ad_primary_product_code, 'no_primary_product_attributed'),
+            content_product.primary_product_code,
+            attribution_touchpoints.utm_term_product,
+            marketing_campaigns.primary_product_code
         ) as primary_product_code,
         coalesce(
-            content_product.business_unit, attribution_touchpoints.utm_term_business_unit,
-            campaign_product.business_unit
+            nullif(marketing_ads.ad_business_unit, 'no_business_unit_attributed'),
+            content_product.business_unit,
+            attribution_touchpoints.utm_term_business_unit,
+            marketing_campaigns.business_unit
         ) as business_unit
     from
         attribution_touchpoints
@@ -69,13 +73,21 @@ account_campaigns as (
             on
                 attribution_touchpoints.utm_campaign = marketing_campaigns.campaign_join_key
                 and attribution_touchpoints.utm_source = marketing_campaigns.utm_source
-                and attribution_touchpoints.utm_medium = marketing_campaigns.utm_medium
-        left join campaign_product_mapping as campaign_product
-            on marketing_campaigns.campaign_category = campaign_product.domain_product_name
-        left join campaign_product_mapping as content_product
-            on attribution_touchpoints.utm_content_product = content_product.domain_product_name
+                and attribution_touchpoints.marketing_program = marketing_campaigns.marketing_program
+        left join marketing_ads
+            on
+                attribution_touchpoints.utm_campaign = marketing_ads.campaign_join_key
+                and attribution_touchpoints.utm_source = marketing_ads.utm_source
+                and attribution_touchpoints.marketing_program = marketing_ads.marketing_program
+                and attribution_touchpoints.utm_content = marketing_ads.ad_name
+        -- marketing_ads covers only paid ad networks, use seed for extra coverage
+        left join ad_product_mapping as content_product
+            on
+                attribution_touchpoints.utm_content_product = content_product.domain_product_name
     where
-        campaign_product.domain_product_name is not null or content_product.domain_product_name is not null
+        marketing_campaigns.primary_product_code is not null
+        or content_product.domain_product_name is not null
+        or marketing_ads.ad_primary_product_code is not null
         or attribution_touchpoints.utm_term_product is not null
 ),
 
@@ -104,8 +116,8 @@ account_products as (
 account_opportunities as (
     select
         opportunities.account_id,
-        coalesce(product_code_mapping.primary_product_code, 'no_primary_product_attributed') as primary_product_code,
-        coalesce(product_code_mapping.business_unit, 'no_business_unit_attributed') as business_unit,
+        coalesce(opportunity_line_items.primary_product_code, 'no_primary_product_attributed') as primary_product_code,
+        coalesce(opportunity_line_items.business_unit, 'no_business_unit_attributed') as business_unit,
         opportunities.stage_name,
         opportunities.opportunity_type,
         opportunities.sales_qualified_date,
@@ -114,8 +126,6 @@ account_opportunities as (
         opportunities
         left join opportunity_line_items
             on opportunities.opportunity_id = opportunity_line_items.opportunity_id
-        left join product_code_mapping
-            on opportunity_line_items.product_code = product_code_mapping.domain_product_name
 ),
 
 -- Get the first date for each milestone in the sales phase, separated by product
