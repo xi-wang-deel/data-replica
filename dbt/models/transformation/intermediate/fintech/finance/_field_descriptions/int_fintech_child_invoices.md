@@ -16,6 +16,14 @@ Revenue stream id ('17') realized by deel, in LC
 Revenue stream id ('17') realized by deel, in USD 
 {% enddocs %}
 
+{% docs int_fintech_child_invoices__netx_service_fee_lc %}
+Revenue stream id ('112') realized by deel, in USD 
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__netx_service_fee_usd %}
+Revenue stream id ('112') realized by deel, in USD 
+{% enddocs %}
+
 {% docs int_fintech_child_invoices__contractor_saas_fees_revenue_lc %}
 Revenue stream id ('28') realized by deel, in LC 
 {% enddocs %}
@@ -30,6 +38,14 @@ Revenue stream id ('29') realized by deel, in LC
 
 {% docs int_fintech_child_invoices__contractor_service_fees_revenue_usd %}
 Revenue stream id ('29') realized by deel, in USD 
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__other_contractor_revenue_lc %}
+Revenue stream id (134, 139) realized by deel, in LC 
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__other_contractor_revenue_usd %}
+Revenue stream id (134, 139) realized by deel, in USD 
 {% enddocs %}
 
 {% docs int_fintech_child_invoices__eor_management_fee_lc %}

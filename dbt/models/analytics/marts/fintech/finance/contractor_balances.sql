@@ -111,15 +111,13 @@ treasury_reconciliations_agg as ( -- reconciled treasury financial transactions
 
 base_revenue as ( -- transaction early payout revenue
     select
-        revenue_in_local_currency as revenue_local_currency,
-        revenue_in_usd as revenue_usd,
-        currency,
         transaction_id,
-        revenue_date,
-        profile_id
+        sum(revenue_in_local_currency) as revenue_local_currency,
+        sum(revenue_in_usd) as revenue_usd,
     from {{ ref('fact_revenues_base') }}
     where
         revenue_stream_id = 8 --earlyPayout
+    group by all
 ),
 
 repayment_rates as (
@@ -646,7 +644,6 @@ final as (
         left join base_revenue as br
             on
                 cb.transaction_id = br.transaction_id
-                and cb.profile_id = br.profile_id
                 and cb.transaction_type = 'pay_out'
         left join base_refunds as re
             on

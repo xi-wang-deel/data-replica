@@ -71,12 +71,15 @@ base_revenue as (/* child invoice IC and EOR revenue */
         invoice_id,
         sum(iff(revenue_stream_id = 76, revenue_in_local_currency, 0)) as late_payment_fee_lc,
         sum(iff(revenue_stream_id = 76, revenue_in_usd, 0)) as late_payment_fee_usd,
+        sum(iff(revenue_stream_id = 112, revenue_in_local_currency, 0)) as netx_service_fee_lc,
+        sum(iff(revenue_stream_id = 112, revenue_in_usd, 0)) as netx_service_fee_usd,
+
         sum(iff(revenue_stream_id = 28, revenue_in_local_currency, 0)) as contractor_saas_fees_revenue_lc,
         sum(iff(revenue_stream_id = 28, revenue_in_usd, 0)) as contractor_saas_fees_revenue_usd,
         sum(iff(revenue_stream_id = 29, revenue_in_local_currency, 0)) as contractor_service_fees_revenue_lc,
         sum(iff(revenue_stream_id = 29, revenue_in_usd, 0)) as contractor_service_fees_revenue_usd,
-        sum(iff(revenue_category = 'Contractor fees', revenue_in_local_currency, 0)) as total_contractor_fees_revenue_lc,
-        sum(iff(revenue_category = 'Contractor fees', revenue_in_usd, 0)) as total_contractor_fees_revenue_usd,
+        sum(iff(revenue_stream_id in (134, 139), revenue_in_local_currency, 0)) as other_contractor_revenue_lc,
+        sum(iff(revenue_stream_id in (134, 139), revenue_in_usd, 0)) as other_contractor_revenue_usd,
 
         sum(iff(revenue_stream_id = 9, revenue_in_local_currency, 0)) as eor_management_fee_lc,
         sum(iff(revenue_stream_id = 9, revenue_in_usd, 0)) as eor_management_fee_usd,
@@ -496,10 +499,15 @@ final as (
         coalesce(i.deel_shield_extra_fee_usd, 0) as deel_shield_extra_fee_usd,
         coalesce(r.late_payment_fee_lc, 0) as late_payment_fee_lc,
         coalesce(r.late_payment_fee_usd, 0) as late_payment_fee_usd,
+        coalesce(r.netx_service_fee_lc, 0) as netx_service_fee_lc,
+        coalesce(r.netx_service_fee_usd, 0) as netx_service_fee_usd,
         coalesce(r.contractor_saas_fees_revenue_lc, 0) as contractor_saas_fees_revenue_lc,
         coalesce(r.contractor_saas_fees_revenue_usd, 0) as contractor_saas_fees_revenue_usd,
         coalesce(r.contractor_service_fees_revenue_lc, 0) as contractor_service_fees_revenue_lc,
         coalesce(r.contractor_service_fees_revenue_usd, 0) as contractor_service_fees_revenue_usd,
+        coalesce(r.other_contractor_revenue_lc, 0) as other_contractor_revenue_lc,
+        coalesce(r.other_contractor_revenue_usd, 0) as other_contractor_revenue_usd,
+
         coalesce(r.eor_management_fee_lc, 0) as eor_management_fee_lc,
         coalesce(r.eor_management_fee_usd, 0) as eor_management_fee_usd,
         coalesce(r.eor_benefits_admin_lc, 0) as eor_benefits_admin_lc,
@@ -565,7 +573,10 @@ final as (
 
             + coalesce(r.late_payment_fee_lc, 0)
             + coalesce(r.contractor_saas_fees_revenue_lc, 0)
+            + coalesce(r.netx_service_fee_lc, 0)
             + coalesce(r.contractor_service_fees_revenue_lc, 0)
+            + coalesce(r.other_contractor_revenue_lc, 0)
+
             + coalesce(r.eor_management_fee_lc, 0)
             + coalesce(r.eor_benefits_admin_lc, 0)
             + coalesce(r.eor_benefits_share_lc, 0)
@@ -605,8 +616,11 @@ final as (
             + coalesce(i.eor_exclusivity_fee_usd, 0)
             -- revenue
             + coalesce(r.late_payment_fee_usd, 0)
+            + coalesce(r.netx_service_fee_usd, 0)
             + coalesce(r.contractor_saas_fees_revenue_usd, 0)
             + coalesce(r.contractor_service_fees_revenue_usd, 0)
+            + coalesce(r.other_contractor_revenue_usd, 0)
+
             + coalesce(r.eor_management_fee_usd, 0)
             + coalesce(r.eor_benefits_admin_usd, 0)
             + coalesce(r.eor_benefits_share_usd, 0)
