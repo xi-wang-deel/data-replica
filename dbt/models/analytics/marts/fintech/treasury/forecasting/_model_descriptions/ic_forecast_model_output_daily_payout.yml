@@ -54,6 +54,34 @@ models:
         description: |
           {{ doc("ic_forecast_model_output_daily_payout__three_day_actual_usd") }}
 
+      - name: forecast_local_currency_code
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__forecast_local_currency_code") }}
+
+      - name: fx_rate_to_lc
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__fx_rate_to_lc") }}
+
+      - name: fx_rate_used
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__fx_rate_used") }}
+
+      - name: one_day_forecast_lc
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__one_day_forecast_lc") }}
+
+      - name: three_day_forecast_lc
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__three_day_forecast_lc") }}
+
+      - name: one_day_actual_lc
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__one_day_actual_lc") }}
+
+      - name: three_day_actual_lc
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__three_day_actual_lc") }}
+
       - name: forecast_date
         description: |
           {{ doc("ic_forecast_model_output_daily_payout__forecast_date") }}

@@ -1,4 +1,3 @@
-
 ## ic_forecast_model_output_daily_payout
 
 {% docs ic_forecast_model_output_daily_payout__ic_payout_forecast_id %}
@@ -21,20 +20,48 @@ Identifier of the targeted entity forecasted.
 Display name for the agg column.
 {% enddocs %}
 
+{% docs ic_forecast_model_output_daily_payout__forecast_local_currency_code %}
+Local currency code for the forecast. If financial_account forecast, use the currency from the financial account.
+{% enddocs %}
+
+{% docs ic_forecast_model_output_daily_payout__fx_rate_to_lc %}
+Fx rate to convert from USD to LC.
+{% enddocs %}
+
+{% docs ic_forecast_model_output_daily_payout__fx_rate_used %}
+Rationale behind the fx rate used. If date before today: use forecast date otherwise use today's date.
+{% enddocs %}
+
 {% docs ic_forecast_model_output_daily_payout__one_day_forecast_usd %}
-Forecasted payout value for this date, agg_type and agg_column. 
+Forecasted payout value for this date, agg_type and agg_column in USD. 
 {% enddocs %}
 
 {% docs ic_forecast_model_output_daily_payout__three_day_forecast_usd %}
-Forecasted payout value for this date and the 2 next days, agg_type and agg_column.
+Forecasted payout value for this date and the 2 next days, agg_type and agg_column in USD.
 {% enddocs %}
 
 {% docs ic_forecast_model_output_daily_payout__one_day_actual_usd %}
-Actual payout value for this date, agg_type and agg_column. 
+Actual payout value for this date, agg_type and agg_column in USD. 
 {% enddocs %}
 
 {% docs ic_forecast_model_output_daily_payout__three_day_actual_usd %}
-Actual payout value for this date and the 2 next days, agg_type and agg_column.
+Actual payout value for this date and the 2 next days, agg_type and agg_column in USD.
+{% enddocs %}
+
+{% docs ic_forecast_model_output_daily_payout__one_day_forecast_lc %}
+Forecasted payout value for this date, agg_type and agg_column in LC. 
+{% enddocs %}
+
+{% docs ic_forecast_model_output_daily_payout__three_day_forecast_lc %}
+Forecasted payout value for this date and the 2 next days, agg_type and agg_column in LC.
+{% enddocs %}
+
+{% docs ic_forecast_model_output_daily_payout__one_day_actual_lc %}
+Actual payout value for this date, agg_type and agg_column in LC. 
+{% enddocs %}
+
+{% docs ic_forecast_model_output_daily_payout__three_day_actual_lc %}
+Actual payout value for this date and the 2 next days, agg_type and agg_column in LC.
 {% enddocs %}
 
 {% docs ic_forecast_model_output_daily_payout__forecast_date %}

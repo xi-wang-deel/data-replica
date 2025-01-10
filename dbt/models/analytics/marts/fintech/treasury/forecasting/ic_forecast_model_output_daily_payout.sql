@@ -13,9 +13,20 @@
 with load_treasury_account as (
     select
         financial_account_id,
+        currency_code,
         name
 
     from {{ ref('dim_treasury_account') }}
+),
+
+load_forex as (
+    select
+        conversion_date,
+        to_currency,
+        fx_rate
+
+    from {{ ref('int_forex') }}
+    where from_currency = 'USD'
 ),
 
 final as (
@@ -30,12 +41,19 @@ final as (
             when try_to_number(agg_column) = -1 then 'Alviere'
             else coalesce(ta.name, agg_column)
         end as agg_column_display_name,
+        iff(po.agg_type = 'financial_account', ta.currency_code, reverse(split_part(reverse(agg_column), '_', 1))) as forecast_local_currency_code,
+        coalesce(fx_forecast_date.fx_rate, fx_today_date.fx_rate) as fx_rate_to_lc,
+        iff(fx_forecast_date.fx_rate is not null, 'forecast_date', 'today') as fx_rate_used,
 
         -- Numerics
         po.one_day_forecast_usd,
         po.three_day_forecast_usd,
         po.one_day_actual_usd,
         po.three_day_actual_usd,
+        (po.one_day_forecast_usd * fx_rate_to_lc)::int as one_day_forecast_lc,
+        (po.three_day_forecast_usd * fx_rate_to_lc)::int as three_day_forecast_lc,
+        (po.one_day_actual_usd * fx_rate_to_lc)::int as one_day_actual_lc,
+        (po.three_day_actual_usd * fx_rate_to_lc)::int as three_day_actual_lc,
 
         -- Booleans
 
@@ -52,6 +70,16 @@ final as (
         left join load_treasury_account as ta
             on
                 iff(po.agg_type = 'financial_account', po.agg_column, null) = ta.financial_account_id
+        left join
+            load_forex as fx_forecast_date
+            on
+                forecast_local_currency_code = fx_forecast_date.to_currency
+                and po.forecast_date = fx_forecast_date.conversion_date
+        left join
+            load_forex as fx_today_date
+            on
+                forecast_local_currency_code = fx_today_date.to_currency
+                and current_date = fx_today_date.conversion_date
 )
 
 select *
