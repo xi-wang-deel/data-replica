@@ -16,7 +16,53 @@ view: +fact_organization_product_monthly {
         {% endif %} ;;
   }
 
+  dimension: is_current_quarter {
+    hidden: yes
+    type: yesno
+    sql: date_trunc(quarter, ${TABLE}.reporting_month) = date_trunc(quarter, current_date()) ;;
+  }
 
+  dimension: is_latest_complete_month_in_quarter {
+    hidden: yes
+    type: yesno
+    sql: case
+          when date_trunc(quarter, ${TABLE}.reporting_month) < date_trunc(quarter, current_date()) then month(${TABLE}.reporting_month) in (3,6,9,12)
+          -- month 1 in current quarter, then aggregate month 1
+          when ${is_current_quarter} and month(current_date()) in (1,4,7,10) then month(${TABLE}.reporting_month) in (1,4,7,10)
+          -- month 2 or 3 in current quarter, then aggregate previous month
+          when ${is_current_quarter} then month(${TABLE}.reporting_month) = month(current_date()) - 1
+          else false
+      end ;;
+    description: "Boolean field to select the reporting_months used for aggregating quarterly metrics by choosing the latest complete reporting_month in the quarter.
+      For past quarters, it is always Mar/Jun/Sep/Dec.
+      If we are in month 1 in the current quarter, aggregate month 1.
+      If we are in month 2 or 3 in the current quarter, aggregate the previous month (i.e. the latest complete month).
+      All other months are false/not used."
+  }
+
+  dimension: is_current_year {
+    hidden: yes
+    type: yesno
+    sql: year(${TABLE}.reporting_month) = year(current_date()) ;;
+  }
+
+  dimension: is_latest_complete_month_in_year {
+    hidden: yes
+    type: yesno
+    sql: case
+        when year(${TABLE}.reporting_month) < year(current_date()) then month(${TABLE}.reporting_month) = 12
+        -- month 1 in current year, then aggregate month 1
+        when ${is_current_year} and month(current_date()) = 1 then month(${TABLE}.reporting_month) = 1
+        -- all other months in current year, then aggregate previous month
+        when ${is_current_year} then month(${TABLE}.reporting_month) = month(current_date()) - 1
+        else false
+    end ;;
+    description: "Boolean field to select the reporting_months used for aggregating yearly metrics by choosing the latest complete reporting_month in the year.
+    For past years, it is always Dec.
+    If we are in month 1 in the current year, aggregate month 1.
+    For all other months in the current year, aggregate the latest complete month.
+    All other months are false/not used."
+  }
 
 ##################
 #----CORE MEASURES----#
@@ -524,12 +570,31 @@ view: +fact_organization_product_monthly {
   measure: sum_arr_usd {
     group_label: "Revenue"
     label: "$ ARR"
-    description: "Sum of total ARR recognized for an organization, revenue where is_arr = true and multiplied by 12.
+    description: "Sum of total ARR recognized for an organization, revenue where is_recurring = true and multiplied by 12. If a reporting_month/quarter/year or the dynamic date granularity is selected, then the ARR is from latest complete month in the granularity selected. If no reporting/date granularity is selected, then defaults to last month.
 
     Annual Recurring Revenue (ARR) is the total money we expect to make from our subscription services in a year. It helps us understand our steady income from ongoing subscriptions, excluding one-time fees and variable charges."
-    type: number
+    type: sum
     value_format_name: currency_value_format
-    sql: ${arr_usd_m};;
+    sql:
+      {% if reporting_year._is_selected %}
+        case when ${is_latest_complete_month_in_year} then ${arr_usd_dim} end
+      {% elsif date_granularity_param._parameter_value == 'Yearly' and date_granularity_dynamic._is_selected %}
+        case when ${is_latest_complete_month_in_year} then ${arr_usd_dim} end
+      {% elsif reporting_quarter._is_selected %}
+        case when ${is_latest_complete_month_in_quarter} then ${arr_usd_dim} end
+      {% elsif date_granularity_param._parameter_value == 'Quarterly' and date_granularity_dynamic._is_selected %}
+        case when ${is_latest_complete_month_in_quarter} then ${arr_usd_dim} end
+      {% elsif reporting_month._is_selected %}
+        ${arr_usd_dim}
+      {% elsif date_granularity_param._parameter_value == 'Monthly' and date_granularity_dynamic._is_selected %}
+        ${arr_usd_dim}
+      {% elsif date_granularity_param._is_filtered == false and date_granularity_dynamic._is_selected %}
+        ${arr_usd_dim}
+      {% else %}
+        -- default to last month
+        case when ${TABLE}.reporting_month = date_trunc(month, current_date()) - interval '1 month' then ${arr_usd_dim} end
+      {% endif %}
+      ;;
     drill_fields: [detail*, sum_arr_usd]
   }
 

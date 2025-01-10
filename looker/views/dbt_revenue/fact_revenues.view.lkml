@@ -283,23 +283,29 @@ view: revenues {
 
   parameter: timeframe_picker {
     label: "Date Aggregation"
-    type: string
-    allowed_value: { value: "Date" }
-    allowed_value: { value: "Week" }
-    allowed_value: { value: "Month" }
-    allowed_value: { value: "Quarter" }
-    default_value: "Date"
+    type: unquoted
+    allowed_value: { value: "Daily" }
+    allowed_value: { value: "Weekly" }
+    allowed_value: { value: "Monthly" }
+    allowed_value: { value: "Quarterly" }
+    allowed_value: { value: "Yearly" }
   }
 
   dimension: dynamic_timeframe_revenue {
-    type: string
     sql:
-      case
-        when {% parameter timeframe_picker %} = 'Date' then ${dynamic_recognition_date}
-        when {% parameter timeframe_picker %} = 'Week' then ${dynamic_recognition_week}
-        when {% parameter timeframe_picker %} = 'Month' then ${dynamic_recognition_month}
-        when {% parameter timeframe_picker %} = 'Quarter' then ${dynamic_recognition_quarter}
-      end ;;
+      {% if timeframe_picker._parameter_value == 'Daily' %}
+        ${dynamic_recognition_date}
+      {% elsif timeframe_picker._parameter_value == 'Weekly' %}
+        ${dynamic_recognition_week}
+      {% elsif timeframe_picker._parameter_value == 'Monthly' %}
+        ${dynamic_recognition_month}
+      {% elsif timeframe_picker._parameter_value == 'Quarterly' %}
+        ${dynamic_recognition_quarter}
+      {% elsif timeframe_picker._parameter_value == 'Yearly' %}
+        ${dynamic_recognition_year}
+      {% else %}
+        ${dynamic_recognition_date}
+      {% endif %} ;;
   }
 
   parameter: core_dimensions_parameter {
