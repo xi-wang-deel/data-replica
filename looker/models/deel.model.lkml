@@ -1461,7 +1461,7 @@ explore: wework_activity {
 }
 
 explore: travel_insurance_activity {
-  label: "» Travel Insurance Activity"
+  view_label: "» Travel Insurance Activity"
   join: dim_contracts {
     view_label: "Contracts"
     type:  left_outer
