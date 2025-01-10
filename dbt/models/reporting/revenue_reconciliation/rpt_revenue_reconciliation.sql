@@ -167,7 +167,7 @@ match_base as (
     select
         ns_account_number,
         invoice_id,
-        iff(count(invoice_id) = 2, 'both', min(source)) as source
+        iff(count(distinct source) = 2, 'both', min(source)) as source
     from rev_union
     group by all
 
