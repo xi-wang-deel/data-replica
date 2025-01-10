@@ -36,11 +36,6 @@ view: fact_ba_change_report {
 
 #{
 
-  dimension: union_table {
-    type: string
-    sql: ${TABLE}.union_table ;;
-    description: ""
-  }
 
   dimension: ba_contract_benefit_id {
     type: string
@@ -128,13 +123,7 @@ view: fact_ba_change_report {
   dimension_group: birth_date {
     type: time
     timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
+      date
     ]
     sql: ${TABLE}.birth_date ;;
     description: "DOB name of employee/dependent"
@@ -162,13 +151,6 @@ view: fact_ba_change_report {
     hidden:  yes
   }
 
-  dimension: address_line_2 {
-    type: string
-    sql: ${TABLE}.address_line_2 ;;
-    description: "Address line 2 of employee/dependent"
-    hidden:  yes
-  }
-
   dimension: city {
     type: string
     sql: ${TABLE}.city ;;
@@ -193,25 +175,6 @@ view: fact_ba_change_report {
     sql: ${TABLE}.home_phone ;;
     description: "Home phone of employee/dependent"
     hidden:  yes
-  }
-
-  dimension: work_phone {
-    type: string
-    sql: ${TABLE}.work_phone ;;
-    description: "Work phone of dependent - only populated for the dependent"
-    hidden:  yes
-  }
-
-  dimension: is_full_time_student {
-    type: yesno
-    sql: ${TABLE}.is_full_time_student ;;
-    description: "Whether dependent is a full time student"
-  }
-
-  dimension: is_tobacco_user {
-    type: yesno
-    sql: ${TABLE}.is_tobacco_user ;;
-    description: "Whether dependent/employee is a smoker"
   }
 
   dimension: has_disability {
@@ -254,18 +217,6 @@ view: fact_ba_change_report {
     type: string
     sql: ${TABLE}.job_title ;;
     description: "Job title of employee/dependent"
-  }
-
-  dimension: salary {
-    type: string
-    sql: ${TABLE}.salary ;;
-    description: "Salary of employee/dependent "
-  }
-
-  dimension: salary_currency {
-    type: string
-    sql: ${TABLE}.salary_currency ;;
-    description: "Salary currency of employee/dependent "
   }
 
   dimension: enrollment_status {
@@ -319,12 +270,6 @@ view: fact_ba_change_report {
     description: "Value contribution of employee"
   }
 
-  dimension: employee_contribution_type {
-    type: string
-    sql: ${TABLE}.employee_contribution_type ;;
-    description: "Contribution type of employee"
-  }
-
   dimension: contribution_period {
     type: string
     sql: ${TABLE}.contribution_period ;;
@@ -343,58 +288,10 @@ view: fact_ba_change_report {
     description: "Client period contribution + employee period contribution"
   }
 
-  dimension: beneficiary_type {
-    type: string
-    sql: ${TABLE}.beneficiary_type ;;
-    description: "Whether the person is a Primary or Contingent beneficiary. This affects the priority order when receiving insurance."
-  }
-
-  dimension: beneficiary_amount {
-    type: number
-    sql: ${TABLE}.beneficiary_amount ;;
-    description: "The percentage of the benefit that the dependent will receive."
-  }
-
-  dimension: qle_event {
-    type: string
-    sql: ${TABLE}.qle_event ;;
-    description: "QLE event type"
-  }
-
-  dimension: qle_date {
-    type: date
-    sql: ${TABLE}.qle_date ;;
-    description: "QLE date"
-  }
-
-  dimension: qle_status {
-    type: string
-    sql: ${TABLE}.qle_status ;;
-    description: "QLE status"
-  }
-
-    dimension: client_employee_contribution_type {
-    type: string
-    sql: ${TABLE}.client_employee_contribution_type ;;
-    description: "The value type of the contribution the client pays for the employee benefit cost. Can be fixed or percentage."
-  }
-
-  dimension: client_dependent_contribution_type {
-    type: string
-    sql: ${TABLE}.client_dependent_contribution_type ;;
-    description: "The value type of the contribution the client pays for the dependents cost. Can be fixed or percentage."
-  }
-
   dimension: client_employee_contribution_value {
     type: number
     sql: ${TABLE}.client_employee_contribution_value ;;
     description: "The value of the contribution the client pays for the employee."
-  }
-
-  dimension: client_dependent_contribution_value {
-    type: number
-    sql: ${TABLE}.client_dependent_contribution_value ;;
-    description: "The value of the contribution the client pays for the dependents."
   }
 
   dimension_group: enrolled {
@@ -470,18 +367,6 @@ view: fact_ba_change_report {
     type: yesno
     sql: ${TABLE}.is_employee_selected_provider_administered_by_deel ;;
     description: "Flag indicates if provider is administered by Deel in BanAdmin."
-  }
-
-  dimension: employee_selected_provider_currency {
-    type:  string
-    sql: ${TABLE}.employee_selected_provider_currency ;;
-    description: "Plan cost currency configured for a provider selected by employee."
-  }
-
-  dimension: total_annual_contribution {
-    type:  number
-    sql: ${TABLE}.total_annual_contribution ;;
-    description: "Total annual contribution calculated as employee total contribution + client total contribution."
   }
 
   dimension: dependent_benefit_amount {
