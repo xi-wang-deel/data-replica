@@ -1,4 +1,4 @@
--- dim_invoice_refund_statements.sql
+-- dim_refund_statements.sql
 
 {{ config(
     materialized = 'view',

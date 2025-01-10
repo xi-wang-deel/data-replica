@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: dim_invoice_payment_statements
+  - name: dim_payment_statements
     config:
       group: payments
     description: |

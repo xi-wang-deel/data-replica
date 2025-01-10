@@ -1,4 +1,4 @@
--- dim_invoice_payment_statements.sql
+-- dim_payment_statements.sql
 
 {{ config(
     materialized = 'view',

@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: dim_invoice_refund_statements
+  - name: dim_refund_statements
     config:
       group: payments
     description: |

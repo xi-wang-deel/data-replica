@@ -1,4 +1,4 @@
--- dim_invoice_child_invoices.sql
+-- dim_credit_notes.sql
 
 {{ config(
     materialized = 'view',
@@ -7,9 +7,9 @@
     tags = ['hourly']
 ) }}
 
-with child_invoices as (
+with credit_notes as (
     select *
-    from {{ ref('int_child_invoices') }}
+    from {{ ref('int_credit_notes') }}
 ),
 
 final as (
@@ -67,13 +67,13 @@ final as (
         total_tax,
         amount,
         payment_amount,
-        invoice_local_currency_rate,
-        invoice_payment_local_currency_rate,
         fx_exchange_fee_local_currency,
         conversion_rate,
         payment_conversion_rate,
         amount_usd,
         payment_amount_usd,
+        invoice_local_currency_rate,
+        invoice_payment_local_currency_rate,
         fx_exchange_fee_usd,
         reconciled_amount,
         actual_amount_paid,
@@ -85,12 +85,8 @@ final as (
         provider_variable,
         invoice_fx_risks,
         invoice_fx_risk,
-        num_refunds_issued,
-        total_refunded_amount_usd,
-        refund_amount_lc,
         -- Booleans
         is_parent_invoice,
-        is_overdue,
         preserve,
         is_auto,
         skip_releasing_balance,
@@ -111,8 +107,6 @@ final as (
         period_end,
         period_start,
         -- Timestamps
-        first_refund_issued_date,
-        last_refund_issued_date,
         due_date,
         issued_at,
         paid_at,
@@ -133,7 +127,7 @@ final as (
         payment_fees,
         exchange_fees,
         fx_fees_params
-    from child_invoices
+    from credit_notes
 )
 
 select *
