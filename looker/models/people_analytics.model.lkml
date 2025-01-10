@@ -97,10 +97,21 @@ explore: fact_workers_daily_activity {
     type: left_outer
     sql_on:
     ${fact_workers_daily_activity.deel_workers_hris_id} = ${dim_deel_employees_ssot.deel_workers_hris_id} ;;
-}
+  }
 }
 
 explore: fact_workers_monthly_activity {
   label: "Deelers Monthly Activity"
 
 }
+
+explore: attribute_test {
+  label: "Security Attribute Testing"
+  sql_always_where: {% if attribute_test.enable_manager_filter_str._parameter_value == "'Yes'" %}
+
+      (contains(manager_route, '{{ _user_attributes["name"] }}') or ${preferred_name} = '{{ _user_attributes["name"] }}')
+    {% else %}
+      1=1
+    {% endif %} ;;
+}
+

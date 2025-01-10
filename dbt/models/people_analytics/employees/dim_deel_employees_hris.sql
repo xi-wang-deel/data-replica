@@ -413,9 +413,16 @@ managers_multilayers as ( -- CTE to get information about the 1st manager all th
         m1.worker_id,
         m1.preferred_name,
         m1.manager_preferred_name,
-    {%- for i in range(2,11) %}
-        m{{ i }}.manager_preferred_name as manager_level_{{ i }} {% if not loop.last %}, {% endif %}
-    {%- endfor %}
+        {%- for i in range(2,11) %}
+            m{{ i }}.manager_preferred_name as manager_level_{{ i }},
+        {%- endfor %}
+
+        concat(
+            m1.manager_preferred_name
+            {%- for i in range(2,11) %}
+                , case when manager_level_{{ i }} is not null then concat(' / ', manager_level_{{ i }}) else '' end --noqa
+            {%- endfor %}
+        ) as manager_route
 
     from
         managers_base as m1
@@ -767,6 +774,8 @@ final as (
         ddl.hr_business_partner,
         ddl.hrbp_email,
         ddl.dept_head,
+        ddl.finance_department_mapping as sot_finance_department,
+        lower(ddl.finance_department_mapping) = lower(org.finance_department) as is_correct_finance_department,
         cf.team_name,
         he.people_list_group,
         sf.sfdc_team,
@@ -783,6 +792,7 @@ final as (
         {%- for i in range(2,11) %}
             mm.manager_level_{{ i }},
         {% endfor %}
+        mm.manager_route,
         cf.sales_region,
         cf.sales_subregion,
         cf.sales_segment,

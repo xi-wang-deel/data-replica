@@ -746,3 +746,15 @@ models:
       - name: monthly_benefits_plan_cost_usd
         description: |
           {{ doc("dim_deel_employees_hris__monthly_benefits_plan_cost_usd") }}
+
+      - name: manager_route
+        description: |
+          {{ doc("dim_deel_employees_hris__manager_route") }}
+
+      - name: is_correct_finance_department
+        description: |
+          {{ doc("dim_deel_employees_hris__is_correct_finance_department") }}
+
+      - name: sot_finance_department
+        description: |
+          {{ doc("dim_deel_employees_hris__sot_finance_department") }}

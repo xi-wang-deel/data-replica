@@ -547,3 +547,15 @@ Flag to indicate if the amendment is the last one for a given contract
 {% docs dim_deel_employees_hris__monthly_benefits_plan_cost_usd %}
 The monthly benefits plan, in USD, that each worker on a given country costs to Deel. This value is a fixed value, not related to the workers salary or OTE.
 {% enddocs %}
+
+{% docs dim_deel_employees_hris__manager_route %}
+The hierarchy structure of the managers. It brings the name of every manager beginning from the direct manager all the way up to the CEO.
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__is_correct_finance_department %}
+Boolean for PEOPLE Ops control. It will indicate if the finance_deparment and sot_finance_department columns are aligned
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__sot_finance_department %}
+Source of truth finance department. This column comes from Deel Org Hierarchy Structure - HRIS Implementation and will be used for checking if the finance departments in Deel are correct
+{% enddocs %}
