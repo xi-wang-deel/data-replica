@@ -201,7 +201,12 @@ filtered_ssot_data AS ( --filter out entries with both worker number and email i
   worker_number,
   {%- for ssot_column, hris_column, condition in columns_to_check %}
     {%- if ssot_column not in added_columns %}
-    {{ssot_column}}{%- if not loop.last %}, {% set added_columns = added_columns.append(ssot_column) %}
+      {%- if ssot_column == "eligible_for_rehire" %}
+        case when lower(eligible_for_rehire) not in ('yes','no') then null else eligible_for_rehire end as eligible_for_rehire,
+        {% set added_columns = added_columns.append(ssot_column) %}
+      {%- else %}
+        {{ssot_column}}{%- if not loop.last %}, {% set added_columns = added_columns.append(ssot_column) %}
+      {%- endif %}
     {%- endif %}
   {%- endif %}
   {%- endfor %} 
