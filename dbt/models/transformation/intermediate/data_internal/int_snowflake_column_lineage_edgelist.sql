@@ -51,7 +51,7 @@ access_history_flattened as (
         columns_modified.value:"columnName"::string as target_column_name
     from
         access_history,
-        lateral flatten(input => objects_modified) as om,
+        lateral flatten(input => access_history.objects_modified) as om,
         lateral flatten(input => om.value:"columns", outer => true) as columns_modified,
         lateral flatten(
             input => columns_modified.value:"baseSources",
@@ -69,7 +69,7 @@ access_history_flattened as (
         columns_modified.value:"columnName"::string as target_column_name
     from
         access_history,
-        lateral flatten(input => objects_modified) as om,
+        lateral flatten(input => access_history.objects_modified) as om,
         lateral flatten(input => om.value:"columns", outer => true) as columns_modified,
         lateral flatten(
             input => columns_modified.value:"directSources",
@@ -130,5 +130,5 @@ final as (
 
 select
     *,
-    {{ dbt_utils.generate_surrogate_key(['source', 'target']) }} as unique_key
+    {{ dbt_utils.generate_surrogate_key(['source_table_reference', 'source', 'target_table_reference', 'target']) }} as unique_key
 from final
