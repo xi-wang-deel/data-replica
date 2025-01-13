@@ -11,22 +11,9 @@ view: dim_signup_and_onboarding_entities {
 #{
 
 ## Owner:'JAVIER_DIEZ' ;;
-## Created date:06/25/24;;
-## Updated date:06/25/24;;
+## Created date:01/13/25;;
+## Updated date:01/13/25;;
 ## Description:'';;
-
-#}
-
-##################
-#------SETS------#
-##################
-
-#{
-
-  set: detail {
-    fields: [
-    ]
-  }
 
 #}
 
@@ -38,30 +25,18 @@ view: dim_signup_and_onboarding_entities {
 
   dimension: entity_id {
     type: number
-    primary_key: yes
     sql: ${TABLE}.legal_entity_id ;;
+    primary_key: yes
     description: "Entity id"
-  }
-
-  dimension: organization_id {
-    type: number
-    sql: ${TABLE}.organization_id ;;
-    description: "Unique key"
   }
 
   dimension: profile_type {
     type: string
     sql: ${TABLE}.profile_type ;;
-    description: "what type of profile is the granularity of the row"
+    description: "What type of profile is the granularity of the row"
   }
 
-  dimension: checklist_type {
-    type: string
-    sql: ${TABLE}.checklist_type ;;
-    description: "Type of the checklist associated with the onboarding step"
-  }
-
-  dimension_group: entity_created_at {
+  dimension_group: legal_entity_created_at {
     type: time
     timeframes: [
       raw,
@@ -72,11 +47,11 @@ view: dim_signup_and_onboarding_entities {
       quarter,
       year
     ]
-    sql: ${TABLE}.entity_created_at ;;
-    description: "Timestamp of when the entity was created"
+    sql: ${TABLE}.legal_entity_created_at ;;
+    description: ""
   }
 
-  dimension_group: organization_created_at {
+  dimension_group: product_payroll_activation_completed_at {
     type: time
     timeframes: [
       raw,
@@ -87,17 +62,11 @@ view: dim_signup_and_onboarding_entities {
       quarter,
       year
     ]
-    sql: ${TABLE}.organization_created_at ;;
-    description: "Timestamp of when the organization was created"
+    sql: ${TABLE}.product_payroll_activation_completed_at ;;
+    description: ""
   }
 
-  dimension: is_global_payroll_onboarding_completed {
-    type: yesno
-    sql: ${TABLE}.is_global_payroll_onboarding_completed ;;
-    description: "Indicates if the whole global payroll onboarding process was completed"
-  }
-
-  dimension_group: global_payroll_onboarding_completed_at {
+  dimension_group: step_gp_add_people_title_step_at {
     type: time
     timeframes: [
       raw,
@@ -108,11 +77,11 @@ view: dim_signup_and_onboarding_entities {
       quarter,
       year
     ]
-    sql: ${TABLE}.global_payroll_completed_at ;;
-    description: "timestamp for the entity completing all steps of the onboarding process"
+    sql: ${TABLE}.step_gp_add_people_title_step_at ;;
+    description: ""
   }
 
-  dimension_group: global_payroll_onboarding_started_at {
+  dimension_group: earliest_product_global_payroll_step_completed_at {
     type: time
     timeframes: [
       raw,
@@ -123,11 +92,11 @@ view: dim_signup_and_onboarding_entities {
       quarter,
       year
     ]
-    sql: ${TABLE}.earliest_global_payroll_step_completed_at ;;
-    description: "timestamp for the enitity completing the first step of the process"
+    sql: ${TABLE}.earliest_product_global_payroll_step_completed_at ;;
+    description: ""
   }
 
-  dimension_group: activate_global_payroll_step_at {
+  dimension_group: step_gp_first_payroll_cycle_title_step_at {
     type: time
     timeframes: [
       raw,
@@ -138,11 +107,11 @@ view: dim_signup_and_onboarding_entities {
       quarter,
       year
     ]
-    sql: ${TABLE}.activate_global_payroll_step_at ;;
-    description: "Step completed at"
+    sql: ${TABLE}.step_gp_first_payroll_cycle_title_step_at ;;
+    description: ""
   }
 
-  dimension_group: add_your_people_step_at {
+  dimension_group: product_global_payroll_completed_at {
     type: time
     timeframes: [
       raw,
@@ -153,11 +122,11 @@ view: dim_signup_and_onboarding_entities {
       quarter,
       year
     ]
-    sql: ${TABLE}.add_your_people_step_at ;;
-    description: "Step completed at"
+    sql: ${TABLE}.product_global_payroll_completed_at ;;
+    description: ""
   }
 
-  dimension_group: first_payroll_cycle_step_at {
+  dimension_group: step_gp_parallel_run_title_step_at {
     type: time
     timeframes: [
       raw,
@@ -168,11 +137,11 @@ view: dim_signup_and_onboarding_entities {
       quarter,
       year
     ]
-    sql: ${TABLE}.first_payroll_cycle_step_at ;;
-    description: "Step completed at"
+    sql: ${TABLE}.step_gp_parallel_run_title_step_at ;;
+    description: ""
   }
 
-  dimension_group: pay_deposit_step_at {
+  dimension_group: step_gp_pay_deposit_title_step_at {
     type: time
     timeframes: [
       raw,
@@ -183,11 +152,11 @@ view: dim_signup_and_onboarding_entities {
       quarter,
       year
     ]
-    sql: ${TABLE}.pay_deposit_step_at ;;
-    description: "Step completed at"
+    sql: ${TABLE}.step_gp_pay_deposit_title_step_at ;;
+    description: ""
   }
 
-  dimension_group: upload_registration_documents_step_at {
+  dimension_group: step_peo_upload_documents_title_step_at {
     type: time
     timeframes: [
       raw,
@@ -198,115 +167,98 @@ view: dim_signup_and_onboarding_entities {
       quarter,
       year
     ]
-    sql: ${TABLE}.upload_registration_documents_step_at ;;
-    description: "Step completed at"
-  }
-
-  dimension_group: parallel_run_step_at {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.parallel_run_step_at ;;
-    description: "Step completed at"
-  }
-
-  dimension: is_activate_global_payroll_step_completed {
-    type: yesno
-    sql: ${TABLE}.is_activate_global_payroll_step_completed ;;
-    description: "Indicates if activate payroll step was completed"
-  }
-
-  dimension: is_add_your_people_step_completed {
-    type: yesno
-    sql: ${TABLE}.is_add_your_people_step_completed ;;
-    description: "Indicates if add your people step was completed"
-  }
-
-  dimension: is_first_payroll_cycle_step_completed {
-    type: yesno
-    sql: ${TABLE}.is_first_payroll_cycle_step_completed ;;
-    description: "Indicates if first payroll cycle step was completed"
-  }
-
-  dimension: is_pay_deposit_step_completed {
-    type: yesno
-    sql: ${TABLE}.is_pay_deposit_step_completed ;;
-    description: "Indicates if pay deposit step was completed"
-  }
-
-  dimension: is_upload_registration_documents_step_completed {
-    type: yesno
-    sql: ${TABLE}.is_upload_registration_documents_step_completed ;;
-    description: "Indicates if upload registration documents step was completed"
-  }
-
-  dimension: is_parallel_run_step_completed {
-    type: yesno
-    sql: ${TABLE}.is_parallel_run_step_completed ;;
-    description: "Indicates if parallel run step was completed"
+    sql: ${TABLE}.step_peo_upload_documents_title_step_at ;;
+    description: ""
   }
 
   dimension: is_new_gp_onboarding {
     type: yesno
     sql: ${TABLE}.is_new_gp_onboarding ;;
-    description: "Boolean for user going through GP activation using the new framework"
+    description: "Is the gp product onboarded using the new client onboarding framework"
   }
 
-  dimension: is_activate_global_payroll_step_visible {
+  dimension: is_product_payroll_activation_completed {
     type: yesno
-    sql: ${TABLE}.is_activate_global_payroll_step_visible ;;
-    description: "Indicates if activate payroll step is visible"
+    sql: ${TABLE}.is_product_payroll_activation_completed ;;
+    description: ""
   }
 
-  dimension: is_add_your_people_step_visible {
+  dimension: is_step_gp_add_people_title_step_completed {
     type: yesno
-    sql: ${TABLE}.is_add_your_people_step_visible ;;
-    description: "Indicates if add your people step is visible"
+    sql: ${TABLE}.is_step_gp_add_people_title_step_completed ;;
+    description: ""
   }
 
-  dimension: is_first_payroll_cycle_step_visible {
+  dimension: is_step_gp_first_payroll_cycle_title_step_completed {
     type: yesno
-    sql: ${TABLE}.is_first_payroll_cycle_step_visible ;;
-    description: "Indicates if first payroll cycle step is visible"
+    sql: ${TABLE}.is_step_gp_first_payroll_cycle_title_step_completed ;;
+    description: ""
   }
 
-  dimension: is_pay_deposit_step_visible {
+  dimension: is_product_global_payroll_completed {
     type: yesno
-    sql: ${TABLE}.is_pay_deposit_step_visible ;;
-    description: "Indicates if pay deposit step is visible"
+    sql: ${TABLE}.is_product_global_payroll_completed ;;
+    description: ""
   }
 
-  dimension: is_upload_registration_documents_step_visible {
+  dimension: is_step_gp_parallel_run_title_step_completed {
     type: yesno
-    sql: ${TABLE}.is_upload_registration_documents_step_visible ;;
-    description: "Indicates if upload registration documents step is visible"
+    sql: ${TABLE}.is_step_gp_parallel_run_title_step_completed ;;
+    description: ""
   }
 
-  dimension: is_parallel_run_step_visible {
+  dimension: is_step_gp_pay_deposit_title_step_completed {
     type: yesno
-    sql: ${TABLE}.is_parallel_run_step_visible ;;
-    description: "Indicates if parallel run step is visible"
+    sql: ${TABLE}.is_step_gp_pay_deposit_title_step_completed ;;
+    description: ""
   }
 
-#}
+  dimension: is_step_peo_upload_documents_title_step_completed {
+    type: yesno
+    sql: ${TABLE}.is_step_peo_upload_documents_title_step_completed ;;
+    description: ""
+  }
 
-##################
-#----MEASURES----#
-##################
+  dimension: is_step_activate_payroll_title_step_visible {
+    type: yesno
+    sql: ${TABLE}.is_step_activate_payroll_title_step_visible ;;
+    description: ""
+  }
 
-#{
+  dimension: is_step_gp_add_people_title_step_visible {
+    type: yesno
+    sql: ${TABLE}.is_step_gp_add_people_title_step_visible ;;
+    description: ""
+  }
 
-  measure: count {
-    hidden: no
-    type: count
-    drill_fields: [detail*]
+  dimension: is_step_gp_first_payroll_cycle_title_step_visible {
+    type: yesno
+    sql: ${TABLE}.is_step_gp_first_payroll_cycle_title_step_visible ;;
+    description: ""
+  }
+
+  dimension: is_step_gp_parallel_run_title_step_visible {
+    type: yesno
+    sql: ${TABLE}.is_step_gp_parallel_run_title_step_visible ;;
+    description: ""
+  }
+
+  dimension: is_step_gp_pay_deposit_title_step_visible {
+    type: yesno
+    sql: ${TABLE}.is_step_gp_pay_deposit_title_step_visible ;;
+    description: ""
+  }
+
+  dimension: is_step_gp_upload_documents_title_step_visible {
+    type: yesno
+    sql: ${TABLE}.is_step_gp_upload_documents_title_step_visible ;;
+    description: ""
+  }
+
+  dimension: minutes_in_global_payroll {
+    type: number
+    sql: ${TABLE}.minutes_in_global_payroll ;;
+    description: ""
   }
 
 #}
