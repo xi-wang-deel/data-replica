@@ -4,9 +4,9 @@ from airflow.utils.dag_parsing_context import get_parsing_context
 from dag_owners.owners import get_owner
 from datetime import timedelta, datetime
 from deel_custom_packages.utils.airflow_utils import log, is_prod
-from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
+from deel_custom_packages.utils.dbt_utils import DBT_CONFIG, dbt_post_execution_callback
 from deel_custom_packages.utils.slack_utils import slack, SlackFormatter, TEST_SLACK_CHANNEL
-from deel_custom_packages.operators.bash import CustomBashOperator
+from deel_custom_packages.operators.dbt import DbtCoreOperator
 from deel_custom_packages.utils.snowflake_utils import execute_query
 import ast
 import os
@@ -72,9 +72,11 @@ for alert in alert_configs:
             op_args=[alert.get("dbt_command")],
         )
 
-        run_dbt = CustomBashOperator(
+        run_dbt = DbtCoreOperator(
             task_id="run_dbt",
-            bash_command=f"{alert.get('dbt_command')} {DBT_CONFIG}"
+            dbt_command=f"{alert.get('dbt_command')} {DBT_CONFIG}",
+            on_success_callback=dbt_post_execution_callback,
+            on_failure_callback=dbt_post_execution_callback
         )
 
         @task

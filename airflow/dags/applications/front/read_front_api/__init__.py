@@ -5,9 +5,10 @@ from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 from dag_owners.owners import get_owner
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.operators.front import FrontApiOperator
-from deel_custom_packages.operators.bash import CustomBashOperator
+
+from deel_custom_packages.operators.dbt import DbtCoreOperator
 from deel_custom_packages.utils.slack_utils import slack
-from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
+from deel_custom_packages.utils.dbt_utils import DBT_CONFIG, dbt_post_execution_callback
 from airflow.utils.task_group import TaskGroup
 from deel_custom_packages.utils.airflow_utils import is_prod
 
@@ -160,11 +161,12 @@ create_schema = SnowflakeOperator(
     snowflake_conn_id="snowflake_load_conn",
 )
 
-transform = CustomBashOperator(
+transform = DbtCoreOperator(
     dag=dag,
     task_id="dbt_build",
-    bash_command=f"dbt --use-experimental-parser build -s tag:api_front {DBT_CONFIG}",
-    on_failure_callback=slack.send_dbt_failure_alert
+    dbt_command=f"dbt --use-experimental-parser build -s tag:api_front {DBT_CONFIG}",
+    on_failure_callback=dbt_post_execution_callback,
+    on_success_callback=dbt_post_execution_callback
 )
 
 for endpoint in ["messages", "events"]:

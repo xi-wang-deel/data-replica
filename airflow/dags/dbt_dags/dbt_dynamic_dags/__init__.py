@@ -1,10 +1,10 @@
 from airflow.decorators import dag, task
 from airflow.utils.dag_parsing_context import get_parsing_context
 from datetime import timedelta, datetime
-from deel_custom_packages.utils.dbt_utils import DBT_CONFIG, download_latest_manifest
+from deel_custom_packages.utils.dbt_utils import DBT_CONFIG, download_latest_manifest, dbt_post_execution_callback
 from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.operators.fivetran import CustomFivetranOperator
-from deel_custom_packages.operators.bash import CustomBashOperator
+from deel_custom_packages.operators.dbt import DbtCoreOperator
 import logging
 import os
 import yaml
@@ -103,10 +103,11 @@ for dbt_run in dbt_configs:
             execution_timeout=timedelta(minutes=fivetran_timeout),
         )
 
-        t_run_dbt_models = CustomBashOperator(
+        t_run_dbt_models = DbtCoreOperator(
             task_id="run_dbt_models",
-            bash_command=dbt_command,
-            on_failure_callback=slack.send_dbt_failure_alert,
+            dbt_command=dbt_command,
+            on_failure_callback=dbt_post_execution_callback,
+            on_success_callback=dbt_post_execution_callback,
             trigger_rule="one_success",
         )
 

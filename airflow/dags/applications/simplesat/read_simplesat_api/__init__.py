@@ -3,9 +3,9 @@ from airflow import DAG
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 from dag_owners.owners import get_owner
 from deel_custom_packages.operators.simplesat import SimplesatApiOperator
-from deel_custom_packages.operators.bash import CustomBashOperator
+from deel_custom_packages.operators.dbt import DbtCoreOperator
 from deel_custom_packages.utils.slack_utils import slack
-from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
+from deel_custom_packages.utils.dbt_utils import DBT_CONFIG, dbt_post_execution_callback
 from deel_custom_packages.utils.airflow_utils import is_prod
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 import os
@@ -66,11 +66,12 @@ dag = DAG(
     catchup=False,
 )
 
-dbt_build = CustomBashOperator(
+dbt_build = DbtCoreOperator(
     dag=dag,
     task_id="dbt_build",
-    bash_command=f"dbt --use-experimental-parser build -s tag:simplesat {DBT_CONFIG}",
-    on_failure_callback=slack.send_dbt_failure_alert
+    dbt_command=f"dbt --use-experimental-parser build -s tag:simplesat {DBT_CONFIG}",
+    on_failure_callback=dbt_post_execution_callback,
+    on_success_callback=dbt_post_execution_callback
 )
 
 api_task = SimplesatApiOperator(

@@ -3,7 +3,7 @@ from airflow.decorators import dag, task, task_group
 from applications.typeform.read_typeform_api.utils import configs
 from dag_owners.owners import get_owner
 from deel_custom_packages.operators.typeform import TypeformOperator
-from deel_custom_packages.operators.bash import CustomBashOperator
+from deel_custom_packages.operators.dbt import DbtCoreOperator
 from deel_custom_packages.utils.airflow_utils import is_prod
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.utils.snowflake_utils import (
@@ -13,7 +13,7 @@ from deel_custom_packages.utils.snowflake_utils import (
     insert_delta_data,
 )
 from deel_custom_packages.utils.slack_utils import slack
-from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
+from deel_custom_packages.utils.dbt_utils import DBT_CONFIG, dbt_post_execution_callback
 import logging
 import os
 
@@ -66,10 +66,11 @@ role = "LOADER" if is_prod() else "PLATFORM_DEVELOPER"
 )
 def main():
 
-    dbt_build = CustomBashOperator(
+    dbt_build = DbtCoreOperator(
         task_id="dbt_build",
-        bash_command=f"dbt --use-experimental-parser build -s tag:typeform {DBT_CONFIG}",
-        on_failure_callback=slack.send_dbt_failure_alert,
+        dbt_command=f"dbt --use-experimental-parser build -s tag:typeform {DBT_CONFIG}",
+        on_failure_callback=dbt_post_execution_callback,
+        on_success_callback=dbt_post_execution_callback
     )
 
     @task

@@ -1,7 +1,7 @@
 import datetime
 from airflow import DAG
 from dag_owners.owners import get_owner
-from deel_custom_packages.operators.bash import CustomBashOperator
+from deel_custom_packages.operators.dbt import DbtCoreOperator
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
@@ -25,11 +25,11 @@ dag = DAG(
 
 tags = "adhoc"
 
-dbt_build = CustomBashOperator(
+dbt_build = DbtCoreOperator(
     dag=dag,
     task_id="dbt_build",
-    bash_command=f"dbt --use-experimental-parser "
-    f"--no-write-json build -s tag:{tags} {DBT_CONFIG}",
+    dbt_command=f"dbt --use-experimental-parser "
+    f"--no-write-json build -s tag:{tags} {DBT_CONFIG}"
 )
 
 dbt_build

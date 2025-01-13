@@ -298,7 +298,7 @@ class SlackMessages:
         if use_custom_dbt_target_path and custom_dbt_target_path:
             dbt_target = custom_dbt_target_path
         elif use_custom_dbt_target_path and not custom_dbt_target_path:
-            dbt_target = f'{os.getenv("DBT_TARGET_PATH")}/{ti.dag_id}'
+            dbt_target = f'{os.getenv("DBT_TARGET_PATH")}/{ti.dag_id}/{ti.task_id}'
         else:
             dbt_target = os.getenv("DBT_TARGET_PATH")
 

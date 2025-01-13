@@ -8,9 +8,9 @@ from airflow.decorators import dag, task, task_group
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.utils.slack_utils import slack
 
-from deel_custom_packages.operators.bash import CustomBashOperator
+from deel_custom_packages.operators.dbt import DbtCoreOperator
 
-from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
+from deel_custom_packages.utils.dbt_utils import DBT_CONFIG, dbt_post_execution_callback
 from applications.wiki_parser.wiki_parsing_utils import (
     convert_html_to_json_with_relationship,
 )
@@ -75,9 +75,11 @@ def main():
             convert_html_to_json_with_relationship()
             log.info("load_json run successfully.")
 
-        dbt_build = CustomBashOperator(
+        dbt_build = DbtCoreOperator(
             task_id="dbt_build",
-            bash_command=f"dbt --use-experimental-parser build -s tag:dbt_wiki {DBT_CONFIG}",
+            dbt_command=f"dbt --use-experimental-parser build -s tag:dbt_wiki {DBT_CONFIG}",
+            on_failure_callback=dbt_post_execution_callback,
+            on_success_callback=dbt_post_execution_callback
         )
 
         load_json() >> load_wiki_sop >> dbt_build

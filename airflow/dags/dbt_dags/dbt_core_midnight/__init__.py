@@ -4,9 +4,9 @@ from airflow.operators.dummy import DummyOperator
 from airflow.operators.python import PythonOperator
 from dag_owners.owners import get_owner
 from deel_custom_packages.utils.slack_utils import slack
-from deel_custom_packages.utils.dbt_utils import DBT_CONFIG, download_latest_manifest
+from deel_custom_packages.utils.dbt_utils import DBT_CONFIG, download_latest_manifest, dbt_post_execution_callback
 from deel_custom_packages.utils.os_utils import get_current_folder_name
-from deel_custom_packages.operators.bash import CustomBashOperator
+from deel_custom_packages.operators.dbt import DbtCoreOperator
 
 
 default_args = {
@@ -36,12 +36,12 @@ download_manifest = PythonOperator(
     python_callable=download_latest_manifest,
 )
 
-dbt_build = CustomBashOperator(
+dbt_build = DbtCoreOperator(
     dag=dag,
     task_id="dbt_build",
-    bash_command=f"dbt --use-experimental-parser build -s tag:daily {DBT_CONFIG}",
-    on_failure_callback=slack.send_dbt_failure_alert,
-    on_success_callback=slack.send_dbt_failure_alert
+    dbt_command=f"dbt --use-experimental-parser build -s tag:daily {DBT_CONFIG}",
+    on_failure_callback=dbt_post_execution_callback,
+    on_success_callback=dbt_post_execution_callback
 )
 
 start_task >> download_manifest >> dbt_build >> end_task

@@ -14,11 +14,11 @@ from airflow.operators.python import BranchPythonOperator, PythonOperator
 from airflow.utils.email import send_email
 from dag_owners.owners import get_owner
 from deel_custom_packages.utils.slack_utils import slack
-from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
+from deel_custom_packages.utils.dbt_utils import DBT_CONFIG, dbt_post_execution_callback
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.utils.aws_utils import S3Interface, Secrets
 from deel_custom_packages.utils.snowflake_utils import snowflake_connection
-from deel_custom_packages.operators.bash import CustomBashOperator
+from deel_custom_packages.operators.dbt import DbtCoreOperator
 
 # Note: Frequency can be 'daily', 'weekly' (on monday), one integer,
 # or a list of not more than 2 integers (last day of the month == -1)
@@ -346,11 +346,12 @@ with DAG(
             ssh.close()
         return
 
-    dbt_build = CustomBashOperator(
+    dbt_build = DbtCoreOperator(
         dag=dag,
         task_id="dbt_build",
-        bash_command=f"dbt --use-experimental-parser build -s tag:health_care {DBT_CONFIG}",
-        on_failure_callback=slack.send_dbt_failure_alert
+        dbt_command=f"dbt --use-experimental-parser build -s tag:health_care {DBT_CONFIG}",
+        on_failure_callback=dbt_post_execution_callback,
+        on_success_callback=dbt_post_execution_callback
     )
 
     master = BranchPythonOperator(task_id="date_lookup", python_callable=date_lookup)

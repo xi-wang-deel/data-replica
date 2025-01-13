@@ -14,12 +14,13 @@ from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 from dag_owners.owners import get_owner
 
 from deel_custom_packages.operators.fivetran import CustomFivetranOperator
-from deel_custom_packages.operators.bash import CustomBashOperator
+from deel_custom_packages.operators.dbt import DbtCoreOperator
 
 from deel_custom_packages.utils.dbt_utils import (
     DBT_CONFIG,
     upload_dbt_log_to_s3,
-    download_latest_manifest
+    download_latest_manifest,
+    dbt_post_execution_callback
 )
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.utils.snowflake_utils import (
@@ -47,7 +48,7 @@ logger = logging.getLogger("airflow.task")
 def on_dbt_success_callback(context):
     logger.info("The dbt models were successfully executed, cleaning delete_dups_query variable.")
     context["task_instance"].xcom_push(key="dbt_executed_successfully", value=True)
-    slack.send_dbt_failure_alert(context)
+    dbt_post_execution_callback(context=context)
     Variable.set("delete_dups_query", "")
 
 
@@ -78,7 +79,7 @@ def on_dbt_failure_callback(context):
         Variable.set("delete_dups_query", "")
         raise e
     finally:
-        slack.send_dbt_failure_alert(context)
+        dbt_post_execution_callback(context=context)
 
 
 def branch_execution(**context):
@@ -139,9 +140,9 @@ def dbt_deel_core_databases():
         deferrable=False,
     )
 
-    dbt_build = CustomBashOperator(
+    dbt_build = DbtCoreOperator(
         task_id="dbt_build",
-        bash_command=f"dbt --use-experimental-parser build -s tag:hourly {DBT_CONFIG} ",
+        dbt_command=f"dbt --use-experimental-parser build -s tag:hourly {DBT_CONFIG} ",
         execution_timeout=datetime.timedelta(minutes=150),
         on_failure_callback=on_dbt_failure_callback,
         on_success_callback=on_dbt_success_callback
