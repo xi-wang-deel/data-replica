@@ -374,6 +374,10 @@ TRUE if the cycle was submitted after the expected submission date
 Date difference from last client submission date to expected submission date
 {% enddocs %}
 
+{% docs rpt_payroll_quality_by_contract__payslip_publishing_datediff %}
+Date difference from last payslip published date to expected payslip published date
+{% enddocs %}
+
 {% docs rpt_payroll_quality_by_contract__ticket_last_solved_or_closed_at %}
 The last timestamp of when the support ticket was solved or closed
 {% enddocs %}

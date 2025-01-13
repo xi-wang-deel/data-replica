@@ -284,6 +284,7 @@ quality_join as (
         coalesce(date_trunc(day, pc.last_payroll_submitted_at) > pc.expected_payroll_submission_date, false)
             as was_payroll_submission_late,
         datediff(day, pc.expected_payroll_submission_date, pc.last_payroll_submitted_at) as payroll_submission_datediff,
+        datediff(day, pp.expected_payslips_published_date, pp.last_payslip_published_at) as payslip_publishing_datediff,
         iff(pp.experience_type = 'EOR', true, coalesce(date_trunc(day, pc.last_payroll_published_at) <= pc.expected_payroll_publishing_date, false))
             as was_payroll_published_ontime,
         coalesce(pc.last_payroll_published_at is null and fs.entity_first_submitted_at < pc.cycle_start_date, false)
@@ -314,7 +315,7 @@ quality_join as (
             when date_trunc(day, pp.last_request_created_at) > pc.expected_pay_date then 'late'
             when pp.last_request_created_at is null then 'missing_payment'
         end as payment_request_status,
-        coalesce(payslip_publishing_status = 'on_time', false) as has_payslip_published_ontime,
+        coalesce(date_trunc(day, pp.last_payslip_published_at) <= pp.expected_payslips_published_date, false) as has_payslip_published_ontime,
         coalesce(gc.count_g2n_after_payroll_published > 0, false) as has_g2n_generated_after_payroll_published,
         coalesce(
             coalesce(i.count_items_adjusted_on_payroll_report, 0) = 0
@@ -561,6 +562,7 @@ final as (
         payout_request_amount,
         /* payroll quality fields */
         payroll_submission_datediff,
+        payslip_publishing_datediff,
         count_g2n,
         count_g2n_content_changed,
         count_liability,

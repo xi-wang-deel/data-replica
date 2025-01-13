@@ -359,6 +359,10 @@ models:
       - name: payroll_submission_datediff
         description: |
           {{ doc("rpt_payroll_quality_by_contract__payroll_submission_datediff") }}
+      
+      - name: payslip_publishing_datediff
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__payslip_publishing_datediff") }}
 
       - name: ticket_last_solved_or_closed_at
         description: |
