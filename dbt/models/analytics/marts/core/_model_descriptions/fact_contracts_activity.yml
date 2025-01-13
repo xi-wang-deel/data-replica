@@ -550,3 +550,19 @@ models:
       - name: has_ic_health_insurance_on_date
         description: |
           {{ doc("int_contract_activity_daily__has_ic_health_insurance_on_date") }}
+  
+      - name: business_unit
+        description: |
+          {{ doc("business_unit_contract_mapping__business_unit") }}
+
+      - name: primary_product_code
+        description: |
+          {{ doc("stg_google_sheets_deel__map_primary_product__primary_product_code") }}  
+
+      - name: is_manually_reviewed_fake_contract
+        description: |
+          {{ doc("int_fake_contract_flags__is_manually_reviewed_fake_contract") }}
+
+      - name: is_probable_fake_contract
+        description: |
+          {{ doc("int_fake_contract_flags__is_probable_fake_contract") }}  

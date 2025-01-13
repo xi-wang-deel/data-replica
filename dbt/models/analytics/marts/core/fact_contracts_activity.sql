@@ -42,6 +42,8 @@ with final as (
         status as contract_status,
         admin_dash_link,
         job_title_name,
+        business_unit,
+        primary_product_code,
         contract_country,
         contract_state,
         client_legal_entity_country,
@@ -51,6 +53,8 @@ with final as (
         employment_state_final,
         is_usp_embedded_contract,
         is_contract_created_via_api,
+        is_probable_fake_contract,
+        is_manually_reviewed_fake_contract,
 
         -- Contract Main Milestones
         -- This group is for main milestone points of a contract within its whole lifecycle.

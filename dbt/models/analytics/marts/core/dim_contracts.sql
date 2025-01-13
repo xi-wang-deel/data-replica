@@ -72,6 +72,8 @@ with final as (
         contracts.job_title_name,
         contracts.seniority_name,
         contracts.seniority_level,
+        contracts.business_unit,
+        contracts.primary_product_code,
         contracts.contract_state,
         contracts.contract_country,
         contracts.employment_country,
