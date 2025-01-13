@@ -1,0 +1,61 @@
+version: 2
+
+models:
+  - name: stg_netsuite_deel__invoice_events
+    config:
+      group: finance
+    description:  |
+
+      This model captures details around the migration of invoice events. This will be used to track progress of the project 
+
+    columns:
+      - name: event_id
+        description: |
+          {{ doc("stg_netsuite_deel__invoice_events__event_id") }}
+
+      - name: invoice_event_id
+        description: |
+          {{ doc("stg_netsuite_deel__invoice_events__invoice_event_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: invoice_id
+        description: |
+          {{ doc("stg_netsuite_deel__invoice_events__invoice_id") }}
+
+      - name: error
+        description: |
+          {{ doc("stg_netsuite_deel__invoice_events__error") }}
+
+      - name: event
+        description: |
+          {{ doc("stg_netsuite_deel__invoice_events__event") }}
+
+      - name: invoice_domain
+        description: |
+          {{ doc("stg_netsuite_deel__invoice_events__invoice_domain") }}
+
+      - name: invoice_status
+        description: |
+          {{ doc("stg_netsuite_deel__invoice_events__invoice_status") }}
+
+      - name: reason
+        description: |
+          {{ doc("stg_netsuite_deel__invoice_events__reason") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_netsuite_deel__invoice_events__status") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_netsuite_deel__invoice_events__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_netsuite_deel__invoice_events__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_netsuite_deel__invoice_events___fivetran_synced") }}

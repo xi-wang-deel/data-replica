@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: rpt_accounting_invoice_events
+    config:
+      group: finance
+    description:  |
+
+      This will be used to track progress of the netsuite project in looker. This reporting model captures details around the migration of invoice events. 
+
+    columns:
+      - name: invoice_event_id
+        description: |
+          {{ doc("stg_netsuite_deel__invoice_events__invoice_event_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: is_processed
+        description: |
+          {{ doc("rpt_accounting_invoice_events__is_processed") }}
+
+      - name: issued_at
+        description: |
+          {{ doc("stg_deel_public__invoice__issued_at") }}
+
+      - name: paid_at
+        description: |
+          {{ doc("stg_deel_public__invoice__created_at") }}
