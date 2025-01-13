@@ -6,6 +6,8 @@ from airflow.decorators import dag, task
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.utils.snowflake_utils import execute_query
 from deel_custom_packages.utils.airflow_utils import is_prod
+from deel_custom_packages.operators.dbt import DbtCoreOperator
+from deel_custom_packages.utils.dbt_utils import dbt_post_execution_callback
 
 log = logging.getLogger("airflow.task")
 
@@ -246,7 +248,13 @@ def main():
             warehouse=WAREHOUSE,
         )
 
-    load_data.expand(table=CONFIG)
+    dbt_build = DbtCoreOperator(
+        task_id="dbt_build",
+        dbt_command="dbt --use-experimental-parser build -s tag:hofy",
+        on_failure_callback=dbt_post_execution_callback,
+        on_success_callback=dbt_post_execution_callback,
+    )
+    load_data.expand(table=CONFIG) >> dbt_build
 
 
 main()
