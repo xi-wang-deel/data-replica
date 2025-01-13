@@ -12,6 +12,10 @@ explore: fact_deel_it_acquisition_monthly {
   view_label: "» Deel IT Monthly Acquisition Performance"
 }
 
+explore: fact_deel_it_assignments {
+  view_label: "» Deel IT Assignments"
+}
+
 explore: fact_deel_it_arr_contributions {
   view_label: "» Deel IT ARR Contributions"
 }
