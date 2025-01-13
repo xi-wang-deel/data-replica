@@ -12,7 +12,7 @@
 with account_product_insights as (
     select * from {{ ref('fact_organization_product_monthly') }}
     {% if is_incremental() %} --noqa
-        where reporting_month >= (select max(reporting_month) from {{ this }})
+        where reporting_month >= (select max(reporting_month) from {{ this }}) - interval '1 months'
     {% endif %}
 ),
 
