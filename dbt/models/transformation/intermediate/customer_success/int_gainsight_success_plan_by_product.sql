@@ -62,6 +62,8 @@ final as (
         success_plan.success_plan_name,
         success_plan.success_plan_country,
         success_plan.country_code,
+        success_plan.success_plan_location,
+        success_plan.location_code,
         success_plan.success_plan_type,
         success_plan.success_plan_status,
         success_plan.current_status,

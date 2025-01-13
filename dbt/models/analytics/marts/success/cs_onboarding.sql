@@ -75,6 +75,7 @@ success_plan_enriched_by_contract as (
                     (
                         success_plan.product = 'gp'
                         and success_plan.product = contracts.contract_type_main
+                        -- As per Daniel Ko's feedback, location_gc (success_plan_location,location_code) is more accurate than country_gc (success_plan_country,country_code). However, I am not sure if this is necessarily the case for GP specifically - do we need to adjust anything here?
                         and (success_plan.entity_id = contracts.client_legal_entity_id or success_plan.country_code = contracts.country) -- match country if the entity_id is not available in the success plan
                     )
                     or
@@ -171,6 +172,8 @@ final as (
         success_plan_name,
         success_plan_country,
         country_code,
+        success_plan_location,
+        location_code,
         success_plan_type,
         success_plan_status,
         current_status,

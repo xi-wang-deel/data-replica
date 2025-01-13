@@ -28,6 +28,7 @@ with final as (
         -- Strings
         name as success_plan_name,
         country_gc as success_plan_country, -- only applicable for GP products
+        location_gc as success_plan_location,
         nullif(entity_name_gc, '') as entity_name,
         'https://deel.eu.gainsightcloud.com/v1/ui/successplan#/single/details/' || success_plan_id as success_plan_url,
         prmpim_email_gc as prmpim_email,

@@ -263,6 +263,10 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__success_plan_country") }}
 
+      - name: success_plan_location
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__success_plan_location") }}
+
       - name: entity_name
         description: |
           {{ doc("stg_gainsight_deel__success_plan__entity_name") }}

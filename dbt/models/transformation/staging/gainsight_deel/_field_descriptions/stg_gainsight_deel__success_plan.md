@@ -253,6 +253,10 @@ Name of the success plan in Gainsight
 Country of onboarding project for the success plan
 {% enddocs %}
 
+{% docs stg_gainsight_deel__success_plan__success_plan_location %}
+Location of onboarding project for the success plan
+{% enddocs %}
+
 {% docs stg_gainsight_deel__success_plan__entity_name %}
 Entity name
 {% enddocs %}

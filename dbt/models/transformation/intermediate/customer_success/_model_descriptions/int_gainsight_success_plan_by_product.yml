@@ -81,6 +81,14 @@ models:
         description: |
           {{ doc("int_country__alpha_2") }}
 
+      - name: success_plan_location
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__success_plan_location") }}
+
+      - name: location_code
+        description: |
+          {{ doc("int_gainsight_success_plan__location_code") }}
+
       - name: success_plan_type
         description: |
           {{ doc("stg_gainsight_deel__da_picklist__picklist_name") }}

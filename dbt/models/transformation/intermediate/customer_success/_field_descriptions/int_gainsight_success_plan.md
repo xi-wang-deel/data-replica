@@ -43,3 +43,7 @@ Email of the Payroll Implementation Manager manager.
 {% docs int_gainsight_success_plan__pim_manager_name %}
 Name of the Payroll Implementation Manager manager.
 {% enddocs %}
+
+{% docs int_gainsight_success_plan__location_code %}
+Country code associated with the country in the success_plan_location field.
+{% enddocs %}

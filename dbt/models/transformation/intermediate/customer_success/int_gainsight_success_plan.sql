@@ -108,6 +108,8 @@ final as (
         success_plan.success_plan_name,
         success_plan.success_plan_country,
         countries.country_code,
+        success_plan.success_plan_location,
+        countries_2.country_code as location_code,
         success_plan_type.picklist_name as success_plan_type,
         success_plan_status.picklist_name as success_plan_status,
         call_to_action.cta_name as current_status,
@@ -230,6 +232,8 @@ final as (
             on gs_user.gs_manager_id = gs_manager.gs_user_id
         left join countries as countries
             on success_plan.success_plan_country = countries.name
+        left join countries as countries_2
+            on success_plan.success_plan_location = countries_2.name
         left join sp_history as sph
             on success_plan.success_plan_id = sph.success_plan_id
         left join sf_account as sf_account
