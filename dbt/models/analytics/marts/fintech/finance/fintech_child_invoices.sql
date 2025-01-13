@@ -54,6 +54,8 @@ with final as (
         peo_amount_usd,
         prepaid_funding_amount_lc,
         prepaid_funding_amount_usd,
+        pass_through_expense_amount_lc,
+        pass_through_expense_amount_usd,
         refunded_revenue_lc,
         refunded_revenue_usd,
         outstanding_balance_lc,

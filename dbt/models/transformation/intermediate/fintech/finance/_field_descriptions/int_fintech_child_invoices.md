@@ -310,6 +310,16 @@ Invoice amount (LC) when invoice.type = 'PREPAID_BILLING_FUNDING_STATEMENT'
 Invoice amount (USD) when invoice.type = 'PREPAID_BILLING_FUNDING_STATEMENT'
 {% enddocs %}
 
+{% docs int_fintech_child_invoices__pass_through_expense_amount_lc %}
+Invoice Amount (LC) for invoice_line_item.type = ‘OFFICE_SOLUTION_COST’
+These are invoices where Deel pays a client cost without generating any additional revenue.
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__pass_through_expense_amount_usd %}
+Invoice Amount (USD) for invoice_line_item.type = ‘OFFICE_SOLUTION_COST’
+These are invoices where Deel pays a client cost without generating any additional revenue.
+{% enddocs %}
+        
 {% docs int_fintech_child_invoices__outstanding_balance_lc %}
 Invoice amount (LC) when invoice.contract_id = -217
 {% enddocs %}

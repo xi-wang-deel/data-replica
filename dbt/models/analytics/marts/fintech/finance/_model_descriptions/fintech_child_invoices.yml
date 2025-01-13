@@ -172,6 +172,14 @@ models:
         description: |
           {{ doc("int_fintech_child_invoices__prepaid_funding_amount_usd") }}                    
 
+      - name: pass_through_expense_amount_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__pass_through_expense_amount_lc") }}
+
+      - name: pass_through_expense_amount_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__pass_through_expense_amount_usd") }}
+
       - name: refunded_revenue_lc
         description: |
           {{ doc("int_fintech_child_invoices__refunded_revenue_lc") }}

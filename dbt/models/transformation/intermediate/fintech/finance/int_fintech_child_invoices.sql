@@ -46,7 +46,6 @@ base_tms as ( /* select tms provider per invoice */
         row_number() over (partition by invoice_id order by direction asc, transaction_created_at desc) = 1
 ),
 
-
 base_contracts as ( /* product per contract */
     select
         ic.contract_id,
@@ -63,6 +62,14 @@ base_contracts as ( /* product per contract */
     from {{ ref('int_contracts') }} as ic
         left join {{ ref('int_eor_contracts') }} as ec
             on ic.contract_id = ec.contract_id
+    group by all
+),
+
+fact_invoice_line_item as (/* child invoice line item amount explanation */
+    select
+        invoice_id,
+        sum(iff(type = 'OFFICE_SOLUTION_COST', total, 0)) as pass_through_expense_amount_lc
+    from {{ ref('stg_deel_public__invoice_line_item') }}
     group by all
 ),
 
@@ -395,7 +402,10 @@ child_invoices as ( /* select child invoices */
         sd.type as shield_type,
         sd.deel_shield_extra_fee_lc,
         sd.deel_shield_extra_fee_usd,
-        coalesce(bc.eor_type = 'partner', false) as is_eor_contract_partner
+        coalesce(bc.eor_type = 'partner', false) as is_eor_contract_partner,
+
+        li.pass_through_expense_amount_lc,
+        li.pass_through_expense_amount_lc / i.conversion_rate as pass_through_expense_amount_usd
 
     from int_child_invoices as i
         left join payment_statements as ibis
@@ -419,6 +429,8 @@ child_invoices as ( /* select child invoices */
             on i.contract_id = bc.contract_id
         left join contractor_balances as cb
             on i.contractor_tx_id = cb.transaction_id
+        left join fact_invoice_line_item as li
+            on i.invoice_id = li.invoice_id
 
     where
         i.is_parent_invoice = false
@@ -485,6 +497,8 @@ final as (
         coalesce(i.peo_amount_usd, 0) as peo_amount_usd,
         coalesce(i.prepaid_funding_amount_lc, 0) as prepaid_funding_amount_lc,
         coalesce(i.prepaid_funding_amount_lc, 0) as prepaid_funding_amount_usd,
+        coalesce(i.pass_through_expense_amount_lc, 0) as pass_through_expense_amount_lc,
+        coalesce(i.pass_through_expense_amount_usd, 0) as pass_through_expense_amount_usd,
 
         -- revenue
         coalesce(i.refunded_revenue_lc, 0) as refunded_revenue_lc,
@@ -567,6 +581,7 @@ final as (
             - coalesce(refunded_revenue_lc, 0) /* is negative */
             + coalesce(outstanding_balance_lc, 0)
             + coalesce(prepaid_funding_statement_lc, 0)
+            + coalesce(i.pass_through_expense_amount_lc, 0)
             + coalesce(eor_partner_fee_lc, 0)
             + coalesce(i.eor_exclusivity_fee_lc, 0)
             -- revenue
@@ -612,6 +627,7 @@ final as (
             - coalesce(refunded_revenue_usd, 0) /* is negative */
             + coalesce(outstanding_balance_usd, 0)
             + coalesce(prepaid_funding_statement_usd, 0)
+            + coalesce(i.pass_through_expense_amount_usd, 0)
             + coalesce(eor_partner_fee_usd, 0)
             + coalesce(i.eor_exclusivity_fee_usd, 0)
             -- revenue
