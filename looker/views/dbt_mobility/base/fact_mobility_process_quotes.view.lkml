@@ -49,6 +49,18 @@ view: fact_mobility_process_quotes {
     description: "Unique ID for the records invoice"
   }
 
+  dimension: created_by {
+    type: number
+    sql: ${TABLE}.created_by ;;
+    description: "Unique ID for the records creator"
+  }
+
+  dimension: quote_creation_agent {
+    type: string
+    sql: ${TABLE}.quote_creation_agent ;;
+    description: "Name of the agent that created the quote"
+  }
+
   dimension: status {
     type: string
     sql: ${TABLE}.status ;;

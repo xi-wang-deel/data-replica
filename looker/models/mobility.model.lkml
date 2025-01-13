@@ -40,12 +40,14 @@ include: "../views/dbt_revenue/dim_revenue_stream.view.lkml"
 include: "../views/dbt_revenue/fact_eor_revenues.view.lkml"
 
 
-include: "../views/dbt_sales/salesforce_model.view.lkml"
+include: "../views/dbt_marketing/salesforce_accounts.view.lkml"
+include: "../views/dbt_marketing/*/*salesforce_users.view.lkml"
 
 
 include: "../views/dbt_sales_legalpad/legalpad_salesforce_pricebook.view.lkml"
 include: "../views/dbt_sales_legalpad/legalpad_salesforce_model.view.lkml"
 
+include: "../views/dbt_core/*/*metrics_onboarding__product_org_daily.view.lkml"
 
 
 
@@ -147,15 +149,24 @@ explore:  deel_mobility_visa_applicants {
     sql_on: ${dim_organization_settings.organization_id} = ${dim_organization.id};;
   }
 
-  join: salesforce_model {
-    view_label: "SP Salesforce Model"
+  join: salesforce_accounts {
+    view_label: "SP Salesforce Accounts"
+    type:  left_outer
+    relationship: one_to_one
+    sql_on:  ${dim_organization.account_id} = ${salesforce_accounts.account_id};;
+  }
+
+  join: mobility_consultant {
+    from:  salesforce_users
+    view_label: "SP Salesforce Mobility Consultant"
     type:  left_outer
     relationship: one_to_many
-    sql_on:  ${dim_organization.account_id} = ${salesforce_model.account_id};;
+    sql_on: ${salesforce_accounts.mobility_solutions_consultant_id} = ${mobility_consultant.user_id};;
   }
 
   join: zendesk_requester {
     view_label: "SP Applicant Zendesk Requester"
+    type: left_outer
     from: users
     relationship: many_to_many
     sql_on: ${cases.applicant_email} = ${zendesk_requester.email} ;;
@@ -167,6 +178,13 @@ explore:  deel_mobility_visa_applicants {
     relationship: one_to_many
     sql_on:  ${zendesk_requester.id} = ${tickets.requester_id} and ${tickets.status} not in ('closed', 'solved') and ${tickets.form_name} = 'Immigration Experience';;
     fields: [id, subject, description, via_channel, created_date, status]
+  }
+
+  join: metrics_onboarding__product_org_daily {
+    view_label: "SP Product Adoption"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_organization.organization_id} = ${metrics_onboarding__product_org_daily.organization_id} ;;
   }
 
 
@@ -244,12 +262,28 @@ explore:  deel_mobility_visa_applicants {
     sql_on: ${cases.country} = ${cases_country.alpha_2};;
   }
 
+  join: cases_tags {
+    from: fact_mobility_case_tags
+    view_label: "MBP Case Tags"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${cases.case_id} = ${cases_tags.case_id};;
+  }
+
   join: processes {
     from: fact_mobility_processes
     view_label: "MBP Processes"
     type: left_outer
     relationship: one_to_many
     sql_on: ${cases.case_id} = ${processes.case_id};;
+  }
+
+  join: process_petitions {
+    from: fact_mobility_process_petitions
+    view_label: "MBP Process Petitions"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${processes.process_id} = ${process_petitions.process_id};;
   }
 
   join: process_stage_duration {
@@ -377,6 +411,41 @@ explore:  deel_mobility_visa_applicants {
     sql_on: ${dim_organization.organization_id} = ${h1b_visa_activity.organization_id};;
   }
 
+    ######## Form Builder Connection #########
+
+  join: process_forms {
+    from: fact_mobility_process_form_requirements_submissions
+    type: left_outer
+    view_label: "MBP Process Form Requirements & Submissions"
+    relationship: one_to_many
+    sql_on: ${processes.process_id} = ${process_forms.process_id} ;;
+  }
+
+  join: form_builder_forms {
+    from:  fact_form_builder_forms
+    view_label: "FB Forms"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${form_builder_forms.form_id} = ${process_forms.form_id};;
+  }
+
+  join: form_builder_submissions {
+    from: fact_form_builder_submissions
+    view_label: "FB Form Submissions"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${process_forms.form_submission_id} = ${form_builder_submissions.form_submission_id} ;;
+  }
+
+  join: form_builder_answers {
+    from:  fact_form_builder_answers
+    view_label: "FB Form Answers"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${form_builder_answers .form_submission_id} = ${form_builder_submissions.form_submission_id} ;;
+  }
+
+
 }
 
 explore: fact_form_builder_forms {
@@ -392,6 +461,13 @@ explore: fact_form_builder_forms {
     type: left_outer
     relationship: one_to_many
     sql_on: ${fact_form_builder_answers.form_submission_id} = ${fact_form_builder_submissions.form_submission_id} ;;
+  }
+
+  join: fact_mobility_process_form_requirements_submissions {
+    type: full_outer
+    relationship: one_to_many
+    sql_on: ${fact_form_builder_submissions.form_submission_id} = ${fact_mobility_process_form_requirements_submissions.form_submission_id}
+    and ${fact_form_builder_forms.form_id} = ${fact_mobility_process_form_requirements_submissions.form_id} ;;
   }
 }
 

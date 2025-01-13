@@ -11,8 +11,8 @@ view: metrics_onboarding__product_org_daily {
 #{
 
 ## Owner:'JAVIER_DIEZ' ;;
-## Created date:08/08/24;;
-## Updated date:08/08/24;;
+## Created date:01/09/25;;
+## Updated date:01/09/25;;
 ## Description:'';;
 
 #}
@@ -25,20 +25,22 @@ view: metrics_onboarding__product_org_daily {
 
   dimension: unique_key {
     type: string
-    primary_key: yes
     sql: ${TABLE}.unique_key ;;
-    description: "Unique id for a record. A surrogate key created from date, organization, and business unit, and primary product code.m"
+    primary_key: yes
+    description: "Primary key"
   }
 
   dimension: organization_id {
     type: string
     sql: ${TABLE}.organization_id ;;
-    description: "The id of each organization in the Deel platform"
+    description: "Unique key of the organization"
   }
 
   dimension_group: reporting {
     type: time
     timeframes: [
+      raw,
+      time,
       date,
       week,
       month,
@@ -46,13 +48,13 @@ view: metrics_onboarding__product_org_daily {
       year
     ]
     sql: ${TABLE}.reporting_date ;;
-    description: "Date used for reporting"
+    description: "timestamp for record"
   }
 
   dimension: primary_product_code {
     type: string
     sql: ${TABLE}.primary_product_code ;;
-    description: "This field is under TESTING - Field to categorize data by different product types within different Business Unit categories within Deel"
+    description: "PLT for these products"
   }
 
   dimension: onboarding_services_revenue_usd {
@@ -139,16 +141,58 @@ view: metrics_onboarding__product_org_daily {
     description: "The number of non sponsored mobility cases created by the organization on the specified date."
   }
 
+  dimension: count_mobility_visa_cases {
+    type: number
+    sql: ${TABLE}.count_mobility_visa_cases ;;
+    description: "The number of visa mobility cases created by the organization on the specified date."
+  }
+
+  dimension: count_mobility_non_visa_cases {
+    type: number
+    sql: ${TABLE}.count_mobility_non_visa_cases ;;
+    description: "Total number of created Mobility Non Visa Cases (Documentation Cases) by organization up until the specified date"
+  }
+
+  dimension: count_mobility_completed_cases {
+    type: number
+    sql: ${TABLE}.count_mobility_completed_cases ;;
+    description: "The number of sponsored mobility cases completed by the organization on the specified date."
+  }
+
+  dimension: count_mobility_completed_sponsored_cases {
+    type: number
+    sql: ${TABLE}.count_mobility_completed_sponsored_cases ;;
+    description: "The number of sponsored mobility cases completed by the organization on the specified date."
+  }
+
+  dimension: count_mobility_completed_non_sponsored_cases {
+    type: number
+    sql: ${TABLE}.count_mobility_completed_non_sponsored_cases ;;
+    description: "The number of non sponsored mobility cases completed by the organization on the specified date."
+  }
+
+  dimension: count_mobility_completed_visa_cases {
+    type: number
+    sql: ${TABLE}.count_mobility_completed_visa_cases ;;
+    description: "The number of visa mobility cases completed by the organization on the specified date."
+  }
+
+  dimension: count_mobility_completed_non_visa_cases {
+    type: number
+    sql: ${TABLE}.count_mobility_completed_non_visa_cases ;;
+    description: "The number of non visa (documentation) mobility cases completed by the organization on the specified date."
+  }
+
   dimension: count_ndas {
     type: number
     sql: ${TABLE}.count_ndas ;;
-    description: "The number of ndas created by the organization on the specified date."
+    description: "The number of NDAs created by the organization on the specified date."
   }
 
   dimension: count_dpas {
     type: number
     sql: ${TABLE}.count_dpas ;;
-    description: "The number of dpas created by the organization on the specified date."
+    description: "The number of DPAs created by the organization on the specified date."
   }
 
   dimension: total_onboarding_services_revenue_usd {
@@ -223,6 +267,48 @@ view: metrics_onboarding__product_org_daily {
     description: "Total number of created Non Sponsored Mobility Cases by organization up until the specified date"
   }
 
+  dimension: total_mobility_visa_cases {
+    type: number
+    sql: ${TABLE}.total_mobility_visa_cases ;;
+    description: "Total number of created Mobility Visa Cases by organization up until the specified date"
+  }
+
+  dimension: total_mobility_non_visa_cases {
+    type: number
+    sql: ${TABLE}.total_mobility_non_visa_cases ;;
+    description: "Total number of created Mobility Non Visa Cases by organization up until the specified date"
+  }
+
+  dimension: total_mobility_completed_cases {
+    type: number
+    sql: ${TABLE}.total_mobility_completed_cases ;;
+    description: "Total number of completed Mobility Cases by organization up until the specified date"
+  }
+
+  dimension: total_mobility_completed_sponsored_cases {
+    type: number
+    sql: ${TABLE}.total_mobility_completed_sponsored_cases ;;
+    description: "Total number of completed Mobility Sponsored Cases by organization up until the specified date"
+  }
+
+  dimension: total_mobility_completed_non_sponsored_cases {
+    type: number
+    sql: ${TABLE}.total_mobility_completed_non_sponsored_cases ;;
+    description: "Total number of completed Mobility Non Sponsored Cases by organization up until the specified date"
+  }
+
+  dimension: total_mobility_completed_visa_cases {
+    type: number
+    sql: ${TABLE}.total_mobility_completed_visa_cases ;;
+    description: "Total number of completed Mobility Visa Cases by organization up until the specified date"
+  }
+
+  dimension: total_mobility_completed_non_visa_cases {
+    type: number
+    sql: ${TABLE}.total_mobility_completed_non_visa_cases ;;
+    description: "Total number of completed Mobility Non Visa Cases (Documentation Cases) by organization up until the specified date"
+  }
+
   dimension: total_ndas {
     type: number
     sql: ${TABLE}.total_ndas ;;
@@ -238,7 +324,13 @@ view: metrics_onboarding__product_org_daily {
   dimension: is_background_checks_adopted {
     type: yesno
     sql: ${TABLE}.is_background_checks_adopted ;;
-    description: "Boolean for the organization adoption of BGC"
+    description: "Boolean for the organization adoption of BGC, if at least one of the last 3 created contracts has a BGC"
+  }
+
+  dimension: is_background_checks_client {
+    type: yesno
+    sql: ${TABLE}.is_background_checks_client ;;
+    description: "Boolean for the organization use of BGC at any point"
   }
 
   dimension: is_registration_adopted {

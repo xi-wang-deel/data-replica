@@ -66,6 +66,12 @@ view: +fact_mobility_cases {
     description: "Boolean for if the case is expected to have a worker signup but does not"
   }
 
+  dimension: days_since_previous_case {
+    type: number
+    sql: datediff('day', ${previous_case_completed_at_raw}, ${created_at_raw}) ;;
+    description: "How many days it took the applicant to create a new case after the previous one was completed"
+  }
+
 #}
 
 #######################
@@ -100,6 +106,30 @@ view: +fact_mobility_cases {
     sql: case when ${has_new_case} then ${case_id} end ;;
     drill_fields: [detail*]
     description: "Measure for the number of cases that had a new case created as replacement at closure"
+  }
+
+  measure: number_completed_cases {
+    type: count_distinct
+    sql: ${case_id} ;;
+    filters: [is_completed: "yes"]
+    drill_fields: [detail*]
+    description: "Measure for the number of cases that are closed favourably"
+  }
+
+  measure: number_repeated_cases {
+    type: count_distinct
+    sql: ${case_id} ;;
+    filters: [has_previous_completed_case: "yes"]
+    drill_fields: [detail*]
+    description: "Measure for the number of cases for which the applicant has a previous completed case"
+  }
+
+  measure: number_application_cases {
+    type: count_distinct
+    sql: ${case_id} ;;
+    filters: [is_application_case: "yes"]
+    drill_fields: [detail*]
+    description: "Measure for the number of cases that are created to process a visa"
   }
 
   measure: number_cases_completed_before_eta {
@@ -151,6 +181,14 @@ view: +fact_mobility_cases {
     value_format_name: decimal_1
     drill_fields: [detail*]
     description: "Average number of days between processed date and expected completion date"
+  }
+
+  measure: avg_days_from_previous_case {
+    type: average
+    sql: ${days_since_previous_case} ;;
+    value_format_name: decimal_1
+    drill_fields: [detail*]
+    description: "Average number of days between the applicants last completed case date and the current case created date"
   }
 
 

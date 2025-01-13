@@ -246,6 +246,57 @@ view: fact_mobility_cases {
     description: "what type of case was created in replacement of this one"
   }
 
+  dimension: has_previous_completed_case {
+    type: yesno
+    sql: ${TABLE}.has_previous_case ;;
+    description: "Did the applicant have a completed case before the current one"
+  }
+
+  dimension: previous_completed_case_id {
+    type: string
+    sql: ${TABLE}.previous_completed_case_id ;;
+    description: "Id of the previously case completed by the applicant"
+  }
+
+  dimension: previous_completed_case_type_name {
+    type: string
+    sql: ${TABLE}.previous_completed_case_type_name ;;
+    description: "what type of case was completed by the applicant before the current one"
+  }
+
+  dimension: is_previous_completed_case_application {
+    type: yesno
+    sql: ${TABLE}.is_previous_completed_case_application ;;
+    description: "Was the last completed case by the applicant a visa processing case"
+  }
+
+  dimension_group: previous_case_completed_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.previous_case_completed_at ;;
+    description: "Timestamp for previous case completed by the applicant completion date"
+  }
+
+  dimension: is_application_case {
+    type: yesno
+    sql: ${TABLE}.is_application_case ;;
+    description: "Is the case created to process a visa"
+  }
+
+  dimension: is_completed {
+    type: yesno
+    sql: ${TABLE}.is_completed ;;
+    description: "Is the case processed favourably"
+  }
+
   dimension: country {
     type: string
     sql: ${TABLE}.country ;;
@@ -345,6 +396,21 @@ view: fact_mobility_cases {
     description: ""
   }
 
+  dimension_group: completed_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.completed_at ;;
+    description: "Timestamp for record favourable processing"
+  }
+
   dimension: days_to_close {
     type: number
     sql: ${TABLE}.days_to_close ;;
@@ -355,24 +421,6 @@ view: fact_mobility_cases {
     type: number
     sql: ${TABLE}.days_difference_to_expected_completion_date ;;
     description: "Amount of days between processed date and expected completion date"
-  }
-
-  dimension: action_user_types {
-    type: string
-    sql: ${TABLE}.action_user_types ;;
-    description: "Aggregated list of the user types for the case actions"
-  }
-
-  dimension: action_form_names {
-    type: string
-    sql: ${TABLE}.action_form_names ;;
-    description: "Aggregated list of the form names for the case actions"
-  }
-
-  dimension: action_types {
-    type: string
-    sql: ${TABLE}.action_types ;;
-    description: "An aggregated list of the action types pending in the case"
   }
 
   dimension: ae_agent_name {

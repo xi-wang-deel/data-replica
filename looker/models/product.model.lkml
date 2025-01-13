@@ -58,6 +58,7 @@ include: "../views/dbt_revenue/dim_revenue_stream.view.lkml"
 include: "../views/dbt_revenue/*revenues.view.lkml"
 
 include: "../views/dbt_sales/salesforce_model.view.lkml"
+include: "../views/dbt_marketing/salesforce_accounts.view.lkml"
 
 
 include: "../views/dbt_success/*/*churn_and_retention.view.lkml"
@@ -1044,6 +1045,7 @@ explore: contract {
   }
 
     join: salesforce_model {
+      from:  salesforce_accounts
       view_label: "SP Salesforce Model"
       type:  left_outer
       relationship: one_to_many
