@@ -18,6 +18,7 @@ with chat_support_conversations as (
         user_category,
         question,
         answer,
+        message_type,
         answer_type,
         conversation_content_rank,
         message_created_at,

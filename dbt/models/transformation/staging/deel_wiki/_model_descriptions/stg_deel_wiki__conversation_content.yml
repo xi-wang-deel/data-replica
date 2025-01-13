@@ -52,6 +52,22 @@ models:
         description: |
           {{ doc("deel_wiki_conversation_content__ai_type") }}
 
+      - name: message_type
+        description: |
+          {{ doc("stg_deel_wiki_conversation_content__message_type") }}
+
+      - name: is_agent
+        description: |
+          {{ doc("deel_wiki_conversation_content__is_agent") }}
+
+      - name: agent_email
+        description: |
+          {{ doc("deel_wiki_conversation_content__agent_email") }}
+
+      - name: agent_name
+        description: |
+          {{ doc("deel_wiki_conversation_content__agent_name") }}
+
       - name: escalation_score_status
         description: |
           {{ doc("deel_wiki_conversation_content__escalation_score_status") }}

@@ -87,6 +87,7 @@ final as (
         -- Strings
         messages.question,
         messages.answer,
+        messages.message_type,
         messages.answer_type,
         messages.feedback_status,
         messages.feedback,

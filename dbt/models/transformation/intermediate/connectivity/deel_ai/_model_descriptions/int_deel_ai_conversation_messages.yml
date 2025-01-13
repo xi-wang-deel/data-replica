@@ -53,6 +53,10 @@ models:
         description: |
           {{ doc("deel_wiki_conversation_content__answer_type") }}
 
+      - name: message_type
+        description: |
+          {{ doc("stg_deel_wiki_conversation_content__message_type") }}
+
       - name: profile_type
         description: |
           {{ doc("deel_wiki_conversations__profile_type") }}

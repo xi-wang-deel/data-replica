@@ -17,7 +17,7 @@ with final as (
 
         -- Strings
         {{ nullify('question') }} as question,
-        {{ nullify('answer') }} as answer,
+        {{ nullify('answer') }} as answer_nullified,
         trim(feedback) as feedback,
         lower(feedback_group) as feedback_group,
         lower(status) as feedback_status,
@@ -25,6 +25,20 @@ with final as (
         lower(answer_type) as answer_type,
         {{ nullify('gpt_type') }} as gpt_type,
         {{ nullify('ai_type') }} as ai_type,
+        agent_email,
+        agent_name,
+        case
+        -- 'ai' if answer exists; 'agent' if flagged by agent interaction, null answer, or agent details
+            when answer_nullified is not null then 'ai'
+            when sum(case
+                when
+                    is_agent = true
+                    or (answer_nullified is null and (agent_email is not null or agent_name is not null))
+                    then 1
+                else 0
+            end) over (partition by conversation_id order by created_at) > 0 then 'agent'
+            else 'ai'
+        end as message_type,
 
         case
             when metadata['escalation_score'] is null then null
@@ -48,6 +62,7 @@ with final as (
         answered_question as is_question_answered,
         is_advanced as is_gpt_type_advanced,
         is_cached_question as is_answer_cached,
+        is_agent,
 
         -- Dates
 
@@ -68,5 +83,5 @@ with final as (
 
 )
 
-select *
+select * rename (answer_nullified as answer)
 from final

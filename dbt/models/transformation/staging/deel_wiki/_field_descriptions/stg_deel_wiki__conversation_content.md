@@ -131,3 +131,19 @@ Metadata of the conversation message.
 {% docs deel_wiki_conversation_content__deel_kb_pages %}
 Deel Knowledge Base pages used when providing the answer.
 {% enddocs %}
+
+{% docs stg_deel_wiki_conversation_content__message_type %}
+Indicates if the message is driven by AI or an agent.
+{% enddocs %}
+
+{% docs deel_wiki_conversation_content__is_agent %}
+Flags if the message is associated with an agent.
+{% enddocs %}
+
+{% docs deel_wiki_conversation_content__agent_email %}
+Email of the agent.
+{% enddocs %}
+
+{% docs deel_wiki_conversation_content__agent_name %}
+Name of the agent.
+{% enddocs %}

@@ -13,6 +13,7 @@ with conversation_messages as (
 
     select *
     from {{ ref('int_deel_ai_conversation_messages') }}
+    where message_type = 'ai'
 
 ),
 
