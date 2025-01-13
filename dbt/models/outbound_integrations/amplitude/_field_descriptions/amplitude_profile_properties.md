@@ -1,20 +1,20 @@
-# new_amplitude_group_properties
+# amplitude_profile_properties
 
-{% docs new_amplitude_group_properties__profile_uuid %}
+{% docs amplitude_profile_properties__profile_uuid %}
 Front-end id used in the app for user profiles, that uniquely corresponds to a profile_id 
 which is used in the back-end, in models like the dim_profile.
 The change from profile_id to profile_uuid happened on December 6, 2023.
 {% enddocs %}
 
-{% docs new_amplitude_group_properties__profile_type %}
+{% docs amplitude_profile_properties__profile_type %}
 The worker type (employee, contractor, client, etc) of a specific profile under an user account
 {% enddocs %}
 
-{% docs new_amplitude_group_properties__is_employee %}
+{% docs amplitude_profile_properties__is_employee %}
 If a specific worker profile is of the employee type or not.
 {% enddocs %}
 
-{% docs new_amplitude_group_properties__group_properties %}
+{% docs amplitude_profile_properties__group_properties %}
 A dictionary to map status to value, based on dim_profile, dim_organization and fact_contracts data:
 {
     team_status: team_status,

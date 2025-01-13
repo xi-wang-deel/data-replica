@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: amplitude_organization_properties
+    description: |
+      Data Owner: Pedro Lameiras, Digital Analytics
+      Slack Channel ID: C04SEHYPA85
+
+      Outbound integration model for exporting organization properties so that they can be used in Amplitude. Amplitude 
+      requires a special format for fields to be processed: 
+
+      https://www.docs.developers.amplitude.com/data/sources/snowflake/#group-properties
+
+      Each row will have one column with a dictionary mapping profile type to organization_uuid, and one with mappings of the 
+      organization's current statuses based on dim_organization. This model utilizes the the organization_uuid instead of the user_id 
+      because the data is going to be matched with Amplitude data at an organization level.
+
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("amplitude_organization_properties__organization_uuid") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: group_properties
+        description: |
+          {{ doc("amplitude_organization_properties__group_properties") }}

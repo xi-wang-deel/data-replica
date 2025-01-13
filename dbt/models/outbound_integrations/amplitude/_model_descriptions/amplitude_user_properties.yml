@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: new_amplitude_user_properties
+  - name: amplitude_user_properties
     description: |
       Data Owner: Pedro Lameiras, Digital Analytics
       Slack Channel ID: C04SEHYPA85
@@ -19,11 +19,11 @@ models:
     columns:
       - name: user_id
         description: |
-          {{ doc("new_amplitude_user_properties__user_uuid") }}
+          {{ doc("amplitude_user_properties__user_uuid") }}
         data_tests:
           - not_null
           - unique
 
       - name: user_properties
         description: |
-          {{ doc("new_amplitude_user_properties__user_properties") }}
+          {{ doc("amplitude_user_properties__user_properties") }}

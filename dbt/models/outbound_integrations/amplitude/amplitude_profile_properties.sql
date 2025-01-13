@@ -1,4 +1,4 @@
--- new_amplitude_group_properties.sql
+-- amplitude_profile_properties.sql
 
 {{ config(
     materialized = 'incremental',
@@ -12,12 +12,6 @@
 with profiles as (
     select *
     from {{ ref('dim_profile') }}
-),
-
-organizations as (
-    select *
-    from {{ ref('dim_organization') }}
-    where first_payment_date is not null
 ),
 
 contracts as (
@@ -143,13 +137,9 @@ final as (
             'created_at', profiles.created_at,
             'organization_id', profiles.last_organization_id,
             'deel_profile_id', profiles.profile_id,
-            'is_organization_churned', organizations.is_churn,
             'global_payroll_enabled', profiles.is_global_payroll_enabled,
             'is_deel_card_user', profiles.is_deel_card_user,
-            'cs_customer_tier', organizations.cs_customer_tier,
-            'is_deel_employee', profiles.is_deel_employee,
-            'is_onboarding_completed', organizations.is_onboarding_completed,
-            'is_deel_hr_onboarding_completed', organizations.is_deel_hr_onboarding_completed
+            'is_deel_employee', profiles.is_deel_employee
         ) as group_properties,
         current_timestamp as updated_at
     from
@@ -204,10 +194,6 @@ final as (
             on
                 profiles.profile_uuid = amplitude_events_peo_employee_profile_uuid.peo_employee_profile_uuid
                 and profiles.profile_type = 'peo_employee'
-        left join organizations
-            on
-                profiles.last_organization_id = organizations.organization_id
-                and profiles.profile_type = 'client'
     where
         amplitude_events_contractor_profile_uuid.contractor_profile_uuid is not null
         or amplitude_events_client_profile_uuid.client_profile_uuid is not null
