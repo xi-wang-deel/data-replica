@@ -1,0 +1,81 @@
+version: 2
+
+models:
+  - name: fact_mobility_process_petitions
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+      Analytics table containing all data related to mobility process petitions and exhibits
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("fact_mobility_process_petitions__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: petition_id
+        description: |
+          {{ doc("stg_deel_mobility__petitions__petition_id") }}
+
+      - name: process_id
+        description: |
+          {{ doc("stg_deel_mobility__processes__process_id") }}
+
+      - name: s3_file_id
+        description: |
+          {{ doc("stg_deel_mobility__petitions__s3_file_id") }}
+
+      - name: address
+        description: |
+          {{ doc("stg_deel_mobility__petitions__address") }}
+
+      - name: classification_description
+        description: |
+          {{ doc("stg_deel_mobility__petitions__classification_description") }}
+
+      - name: finished_ai_check
+        description: |
+          {{ doc("stg_deel_mobility__petitions__finished_ai_check") }}
+
+      - name: is_manually_uploaded
+        description: |
+          {{ doc("stg_deel_mobility__petitions__is_manually_uploaded") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_deel_mobility__petitions__name") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_mobility__petitions__created_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_mobility__petitions__deleted_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_mobility__petitions__updated_at") }}
+
+      - name: petition_exhibit_id
+        description: |
+          {{ doc("stg_deel_mobility__petition_exhibits__petition_exhibit_id") }}
+
+      - name: exhibit_position
+        description: |
+          {{ doc("stg_deel_mobility__petition_exhibits__position") }}
+
+      - name: exhibit_summary
+        description: |
+          {{ doc("stg_deel_mobility__petition_exhibits__summary") }}
+
+      - name: petition_has_exhibit
+        description: |
+          {{ doc("fact_mobility_process_petitions__petition_has_exhibit") }}
+
+      - name: petition_has_file
+        description: |
+          {{ doc("fact_mobility_process_petitions__petition_has_file") }}

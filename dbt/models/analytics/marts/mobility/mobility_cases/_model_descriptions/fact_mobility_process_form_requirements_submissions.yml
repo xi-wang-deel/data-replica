@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: fact_mobility_process_form_requirements_submissions
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+      Analytics model that maps the process requirements to the process submissions
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("fact_mobility_process_form_requirements_submissions__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: form_id
+        description: |
+          {{ doc("stg_deel_form_builder__forms__form_id") }}
+
+      - name: form_submission_id
+        description: |
+          {{ doc("stg_deel_mobility__process_form_submissions__form_submission_id") }}
+
+      - name: process_id
+        description: |
+          {{ doc("stg_deel_mobility__processes__process_id") }}
+
+      - name: has_form_submission
+        description: |
+          {{ doc("fact_mobility_process_form_requirements_submissions__has_form_submission") }}
+
+      - name: submission_status
+        description: |
+          {{ doc("fact_mobility_process_form_requirements_submissions__submission_status") }}
+
+      - name: is_required
+        description: |
+          {{ doc("fact_mobility_process_form_requirements_submissions__is_required") }}
+
+      - name: required_at
+        description: |
+          {{ doc("fact_mobility_process_form_requirements_submissions__required_at") }}
+
+      - name: submitted_at
+        description: |
+          {{ doc("fact_mobility_process_form_requirements_submissions__submitted_at") }}
+

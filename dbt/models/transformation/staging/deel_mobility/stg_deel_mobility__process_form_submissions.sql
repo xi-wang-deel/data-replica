@@ -1,3 +1,5 @@
+-- stg_deel_mobility__process_form_submissions
+
 {{
   config(
     materialized = 'view',
@@ -13,6 +15,8 @@ with final as (
         id as process_form_submission_id,
         form_requirement_id,
         form_submission_id,
+        form_id,
+        process_id,
 
         -- Strings
         status,

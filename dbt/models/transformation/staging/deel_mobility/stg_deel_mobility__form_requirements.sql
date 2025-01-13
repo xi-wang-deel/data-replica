@@ -4,7 +4,7 @@
   config(
     materialized = 'view',
     schema = 'deel_mobility',
-    unique_key = '',
+    unique_key = 'form_requirement_id',
     tags = ['hourly']
   )
 }}
@@ -29,13 +29,16 @@ with final as (
         -- Timestamps
         created_at,
         updated_at,
-        _fivetran_synced
+        deleted_at,
+        archived_at,
+        _fivetran_synced,
 
         -- Semi-structured data
+        visa_types,
+        case_type_ids
 
     from {{ source('deel_mobility', 'form_requirements') }}
-    where
-        _fivetran_deleted = false
+    where _fivetran_deleted = false
 )
 
 select *

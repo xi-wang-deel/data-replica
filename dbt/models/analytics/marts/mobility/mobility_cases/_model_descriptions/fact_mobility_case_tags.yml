@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: fact_mobility_case_tags
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+      Analytics table to track case tags feature
+
+    columns:
+      - name: case_tag_id
+        description: |
+          {{ doc("stg_deel_mobility__case_tags__case_tag_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: case_id
+        description: |
+          {{ doc("stg_deel_mobility__cases__case_id") }}
+
+      - name: tag_id
+        description: |
+          {{ doc("stg_deel_mobility__tags__tag_id") }}
+
+      - name: tag_name
+        description: |
+          {{ doc("stg_deel_mobility__tags__name") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_mobility__case_tags__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_mobility__case_tags__updated_at") }}

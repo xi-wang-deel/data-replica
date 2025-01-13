@@ -97,3 +97,8 @@ sources:
       - name: file_exports
       - name: payment_plans
       - name: actions
+      - name: tags
+      - name: case_tags
+      - name: petitions
+      - name: petition_exhibits
+      - name: additional_form_requirements
