@@ -24,12 +24,12 @@ models:
 
       - name: is_payable
         description: |
-          {{ doc("fact_activation_payable_contracts__is_payable") }}
+          {{ doc("int_contract_payable_monthly__is_payable") }}
 
       - name: is_payable_activated
         description: |
-          {{ doc("fact_activation_payable_contracts__is_payable_activated") }}
+          {{ doc("int_contract_payable_monthly__is_payable_activated") }}
 
       - name: is_payable_deactivated
         description: |
-          {{ doc("fact_activation_payable_contracts__is_payable_deactivated") }}
+          {{ doc("int_contract_payable_monthly__is_payable_deactivated") }}

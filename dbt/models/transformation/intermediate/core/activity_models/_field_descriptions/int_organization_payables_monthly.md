@@ -13,7 +13,8 @@ Unique ID for the organization, related to dim_organization
 {% enddocs %}
 
 {% docs int_organization_payables_monthly__contracts_payable %}
-Total number of contracts with paid/issued invoices in a given month paid by the organization
+Total number of contracts with paid/issued invoices in a given month paid by the organization.
+GP payables are based on gp_client_agreement contracts, which means entities are payable and not individual employees.
 {% enddocs %}
 
 {% docs int_organization_payables_monthly__contracts_payable_activated %}

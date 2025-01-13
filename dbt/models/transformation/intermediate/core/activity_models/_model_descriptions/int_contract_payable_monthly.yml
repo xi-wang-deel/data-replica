@@ -5,7 +5,8 @@ models:
     config:
       group: data_platform
     description: |
-      This model is intended to aggegate Payable Contracts at the month, contract, business unit, and product code granularity.
+      This model is intended to aggregate Payable Contracts at the month, contract, business unit, and product code granularity.
+      GP payables are based on gp_client_agreement contracts, which means entities are payable and not individual employees.
     columns:
       - name: unique_key
         description: |
@@ -41,6 +42,22 @@ models:
       - name: contract_type
         description: |
           {{ doc("stg_deel_public__contract__contract_type") }}
+
+      - name: is_payable
+        description: |
+          {{ doc("int_contract_payable_monthly__is_payable") }}
+
+      - name: is_payable_activated
+        description: |
+          {{ doc("int_contract_payable_monthly__is_payable_activated") }}
+
+      - name: is_payable_deactivated
+        description: |
+          {{ doc("int_contract_payable_monthly__is_payable_deactivated") }}
+
+      - name: previous_payable_cont
+        description: |
+          {{ doc("int_contract_payable_monthly__previous_payable_cont") }}
 
       - name: is_new_contract
         description: |

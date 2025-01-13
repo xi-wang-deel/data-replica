@@ -103,16 +103,21 @@ payable_invoice_base as (
             false
         )
             as is_new_contract,
-        c.contract_type_main as contract_type,
+        case
+            when c.contract_type = 'gp_client_agreement' then 'gp'
+            else c.contract_type_main
+        end as contract_type,
         c.is_shielded,
         c.ic_is_premium_active,
         round(i.amount_usd, 2) as amount_usd,
         date_trunc(month, i.issued_at) as issued_month,
         case
             --request made by business controls to keep the payable status aligned with how we recognize revenue from those streams
+            --gp payables are only populated by gp_client_agreement contracts, which means only legal entities are payable and not individual employees
             when c.contract_type_main = 'ic' and i.status in ('processing', 'paid') then true
+            when c.contract_type_main = 'eor' and i.status in ('pending', 'preprocessing', 'processing', 'paid', 'open') then true
             when c.contract_type_main = 'gp' and i.status in ('pending', 'preprocessing', 'processing', 'paid') then true
-            when c.contract_type_main not in ('gp', 'ic') and i.status in ('pending', 'preprocessing', 'processing', 'paid', 'open') then true
+            when c.contract_type = 'gp_client_agreement' and i.status in ('pending', 'preprocessing', 'processing', 'paid') then true
             else false
         end as is_rev_recognition_aligned
     from invoice_atts as i
@@ -126,7 +131,7 @@ payable_invoice_base as (
                 and c.contract_oid = sf.transformed_contract_oid
     where
         true
-        and i.type not in ('EOR_DEPOSIT', 'SHIELD_DEPOSIT', 'REFUND_STATEMENT', 'CREDIT_NOTE')
+        and i.type not in ('EOR_DEPOSIT', 'SHIELD_DEPOSIT', 'REFUND_STATEMENT', 'CREDIT_NOTE', 'CREDIT_STATEMENT')
         and i.issued_at is not null
         and c.contract_id > 0
         and date_trunc(month, i.issued_at) <= date_trunc(month, current_date)
