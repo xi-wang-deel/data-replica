@@ -16,6 +16,6 @@ Name of the company the prospect is from
 Name of the prospect
 {% enddocs %}
 
-{% docs stg_outreach_prospects__propsect_job_title %}
+{% docs stg_outreach_prospects__prospect_job_title %}
 Job of the prospect
 {% enddocs %}

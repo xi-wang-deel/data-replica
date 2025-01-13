@@ -43,7 +43,7 @@ final as (
         p.outreach_prospect_id,
         p.prospect_company,
         p.prospect_name,
-        p.propsect_job_title,
+        p.prospect_job_title,
         pu.call_purpose,
         d.call_disposition,
         ct.tag_array,

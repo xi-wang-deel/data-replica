@@ -4,3 +4,7 @@
 Email ID
 {% enddocs %}
 
+{% docs stg_outreach_emails__relationship_prospect_id %}
+ID of the prospect that received the email
+{% enddocs %}
+

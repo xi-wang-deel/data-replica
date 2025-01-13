@@ -10,6 +10,6 @@ select
     relationship_account_id,
     company as prospect_company,
     name as prospect_name,
-    title as propsect_job_title
+    title as prospect_job_title
 from {{ source('outreach', 'prospect') }}
 where _fivetran_deleted = false

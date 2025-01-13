@@ -32,6 +32,7 @@ final as (
         ml.clicked_at,
         ml.click_count,
         ml.replied_at,
+        ml.relationship_prospect_id,
 
         tl.name as template_name
 

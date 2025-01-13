@@ -24,6 +24,6 @@ models:
         description: |
           {{ doc("stg_outreach_prospects__prospect_name") }}
                 
-      - name: propsect_job_title
+      - name: prospect_job_title
         description: |
-          {{ doc("stg_outreach_prospects__propsect_job_title") }}
+          {{ doc("stg_outreach_prospects__prospect_job_title") }}
