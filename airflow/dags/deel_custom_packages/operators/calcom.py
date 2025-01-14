@@ -124,7 +124,7 @@ class CalComV2(BaseOperator):
 
     def _get_slots(self, context: dict):
         start_date = context["logical_date"].strftime("%Y-%m-%d")
-        end_date = (context["logical_date"] + timedelta(days=7)).strftime("%Y-%m-%d")
+        end_date = (context["logical_date"] + timedelta(days=30)).strftime("%Y-%m-%d")
         events_query = f"""
             -- get only current events. if an event is deleted, we get a 404 if we try to get it's slots
             select
