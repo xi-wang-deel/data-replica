@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: stg_deel_finwatch__sardine_transaction_logs
+    config:
+      group: finance
+    description: |
+      This staging file is for preparing the raw.deel_finwatch.sardine_transaction_logs source for downstream data modeling.
+    columns:
+      - name: sardine_transaction_id
+        description: |
+          {{ doc("stg_deel_finwatch__sardine_transaction_logs__sardine_transaction_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: transaction_id
+        description: |
+          {{ doc("stg_deel_finwatch__sardine_transaction_logs__transaction_id") }}
+      
+      - name: session_key
+        description: |
+          {{ doc("stg_deel_finwatch__sardine_transaction_logs__session_key") }}
+      
+      - name: task_name
+        description: |
+          {{ doc("stg_deel_finwatch__sardine_transaction_logs__task_name") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("common_fields__updated_at") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("common_fields___fivetran_synced") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("common_fields__created_at") }}
+      
+      - name: payload
+        description: |
+          {{ doc("stg_deel_finwatch__sardine_transaction_logs__payload") }}
+      

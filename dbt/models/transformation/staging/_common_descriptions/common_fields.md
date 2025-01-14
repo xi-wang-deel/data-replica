@@ -4,6 +4,10 @@
 The UTC timestamp when Fivetran last successfully synced the row.
 {% enddocs %}
 
+{% docs common_fields___fivetran_synced %}
+The UTC timestamp when Fivetran last successfully synced the row.
+{% enddocs %}
+
 {% docs common_fields__fivetran_synced %}
 The UTC timestamp when Fivetran last successfully synced the row.
 {% enddocs %}
