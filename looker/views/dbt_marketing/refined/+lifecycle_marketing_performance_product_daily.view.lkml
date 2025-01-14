@@ -45,7 +45,7 @@ view: +lifecycle_marketing_performance_product_daily {
     type: number
     group_label: "Conversions"
     label: "# SQOs - Marketing Total"
-    sql: nullif(${opportunities_sales_qualified_marketing_direct}, 0) + nullif(${opportunities_sales_qualified_marketing_influenced}, 0) ;;
+    sql: coalesce(${opportunities_sales_qualified_marketing_direct}, 0) + coalesce(${opportunities_sales_qualified_marketing_influenced}, 0) ;;
     description: "The number of non-new logo opportunities qualified through both marketing direct and influenced that stamped with sales qualified date."
     value_format_name: decimal_1
   }
@@ -74,7 +74,7 @@ view: +lifecycle_marketing_performance_product_daily {
     type: number
     group_label: "Conversions"
     label: "# Opportunities Closed Won - Marketing Total"
-    sql: nullif(${opportunities_closed_won_marketing_direct}, 0) + nullif(${opportunities_closed_won_marketing_influenced}, 0) ;;
+    sql: coalesce(${opportunities_closed_won_marketing_direct}, 0) + coalesce(${opportunities_closed_won_marketing_influenced}, 0) ;;
     description: "The number of non-new logo opportunities qualified through both marketing direct and influenced and that have closed as won."
     value_format_name: decimal_1
   }
@@ -83,7 +83,7 @@ view: +lifecycle_marketing_performance_product_daily {
     type: number
     group_label: "MRR / ARR"
     label: "$ MRR - Marketing Total"
-    sql: nullif(${lifecycle_marketing_performance_product_daily.pipeline_mrr_marketing_influenced}, 0) + nullif(${lifecycle_marketing_performance_product_daily.pipeline_mrr_marketing_direct}, 0) ;;
+    sql: coalesce(${lifecycle_marketing_performance_product_daily.pipeline_mrr_marketing_influenced}, 0) + coalesce(${lifecycle_marketing_performance_product_daily.pipeline_mrr_marketing_direct}, 0) ;;
     description: "MRR [$] of both marketing direct and marketing influenced non-new logo SQOs."
     value_format_name: usd_0
   }
@@ -92,7 +92,7 @@ view: +lifecycle_marketing_performance_product_daily {
     type: number
     group_label: "MRR / ARR"
     label: "$ Est. ARR - Marketing Total"
-    sql: nullif(${lifecycle_marketing_performance_product_daily.estimated_arr_forecast_marketing_influenced}, 0) + nullif(${lifecycle_marketing_performance_product_daily.estimated_arr_forecast_marketing_direct}, 0) ;;
+    sql: coalesce(${lifecycle_marketing_performance_product_daily.estimated_arr_forecast_marketing_influenced}, 0) + coalesce(${lifecycle_marketing_performance_product_daily.estimated_arr_forecast_marketing_direct}, 0) ;;
     description: "Estimated ARR [$] forecast of both marketing direct and marketing influenced non-new logo SQOs, based on the win rate from the last 30 days."
     value_format_name: usd_0
   }
