@@ -82,6 +82,7 @@ jobs:
       CHANGED_DBT_FILES: ${{ needs.get_changed_files.outputs.changed_dbt_files }}
       CHANGED_FILES: ${{ needs.get_changed_files.outputs.changed_files }}
       DELETED_FILES: ${{ needs.get_changed_files.outputs.deleted_files }}
+      run_dbt_checks: ${{ needs.get_changed_files.outputs.run_dbt_checks }}
       S3_PATH: s3://deel-data/airflow_dev
       DBT_PROFILES_DIR: ${{ github.workspace }}/dbt
       DBT_PROJECT_DIR: ${{ github.workspace }}/dbt
@@ -151,8 +152,6 @@ jobs:
             done
             echo "syncing dbt target folder"
             aws s3 sync "dbt/target" "${S3_PATH}/dags/dbt/target" --delete
-            echo "syncing dbt profiles"
-            aws s3 sync "dbt/dbt_profiles.yml" "${S3_PATH}/dags/dbt/dbt_profiles.yml"
           fi  
 
           if [ "${DELETED_FILES[*]}" != "${EMPTY_ARRAY[*]}" ]; then
@@ -187,6 +186,7 @@ jobs:
             aws s3 cp "aws-mwaa-local-runner/docker/config/constraints.txt" "${S3_PATH}/dags/constraints.txt"
           fi
           # Always sync the dbt profile
+          echo "Syncing dbt profile..."
           aws s3 cp "dbt/profiles.yml" "${S3_PATH}/dags/dbt/profiles.yml"      
           echo "Sync Airflow Files Complete!"
           echo "Airflow restart needed? ${restart_airflow}"
