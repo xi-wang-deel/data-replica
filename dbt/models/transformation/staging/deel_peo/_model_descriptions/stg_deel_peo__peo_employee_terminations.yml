@@ -132,3 +132,7 @@ models:
       - name: updated_at
         description: |
           {{ doc("stg_deel_peo__peo_employee_terminations__updated_at") }}
+
+      - name: severance_type
+        description: |
+          {{ doc("stg_deel_peo__peo_employee_terminations__severance_type") }}

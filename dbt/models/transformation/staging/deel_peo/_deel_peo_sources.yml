@@ -5,6 +5,7 @@ sources:
     schema: deel_peo
     database: RAW
     tables:
+      - name: payslip_generation_requests
       - name: peo_benefit_groups
       - name: peo_benefit_windows
       - name: peo_contracts

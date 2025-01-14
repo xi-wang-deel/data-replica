@@ -1,0 +1,58 @@
+version: 2
+
+models:
+  - name: fact_peo_payslip_generation_requests
+    config:
+      group: eor
+    description:  |
+
+      Table to store requests to generate payslips for employees
+
+    columns:
+
+      - name: payslip_generation_request_id
+        description: |
+          {{ doc("stg_deel_peo__payslip_generation_requests__payslip_generation_request_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("stg_deel_peo__payslip_generation_requests__payroll_event_id") }}
+
+      - name: payroll_package_id
+        description: |
+          {{ doc("stg_deel_peo__payslip_generation_requests__payroll_package_id") }}
+
+      - name: peo_contract_id
+        description: |
+          {{ doc("stg_deel_peo__payslip_generation_requests__peo_contract_id") }}
+
+      - name: voucher_id
+        description: |
+          {{ doc("stg_deel_peo__payslip_generation_requests__voucher_id") }}
+
+      - name: deel_file
+        description: |
+          {{ doc("stg_deel_peo__payslip_generation_requests__deel_file") }}
+
+      - name: reason
+        description: |
+          {{ doc("stg_deel_peo__payslip_generation_requests__reason") }}
+
+      - name: retry_count
+        description: |
+          {{ doc("stg_deel_peo__payslip_generation_requests__retry_count") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_peo__payslip_generation_requests__status") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_peo__payslip_generation_requests__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_peo__payslip_generation_requests__updated_at") }}

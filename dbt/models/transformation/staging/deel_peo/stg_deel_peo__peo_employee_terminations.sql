@@ -28,6 +28,7 @@ with final as (
         employee_email,
         termination_impact,
         considerations,
+        severance_type,
 
         -- Numerics
         severance_amount,

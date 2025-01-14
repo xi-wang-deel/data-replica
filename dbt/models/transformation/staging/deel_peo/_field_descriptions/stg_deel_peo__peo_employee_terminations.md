@@ -115,3 +115,7 @@ The date in which the employee will be paid the final sum.
 {% docs stg_deel_peo__peo_employee_terminations__termination_reason %}
 The employee termination reason
 {% enddocs %}
+
+{% docs stg_deel_peo__peo_employee_terminations__severance_type %}
+Type of calculation for severance amount.
+{% enddocs %}
