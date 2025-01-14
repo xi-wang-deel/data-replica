@@ -1,6 +1,51 @@
 -- csm_outstanding_errors_alert.sql
 
-with error_summary as (  -- Aggregate outstanding errors for the 4-day window
+with daily_errors as ( -- Outstanding errors in last 5 day
+
+    select *
+    from analytics.connectivity.fact_integration_syncs_daily
+    where
+        sync_created_at::date >= current_date - 5
+        and is_outstanding = true
+        and is_resolved = false
+        and error_category = 'client preventable error'
+
+),
+
+gp_errors as (  -- Exclude resolved errors for 'gp' segment
+
+    select daily_errors.*
+    from daily_errors
+    inner join transformation.stg_deel_hr.stg_deel_hr__resources as hr
+        on daily_errors.resource_id = hr.resource_id
+    where
+        daily_errors.integration_segment = 'gp'
+        and hr.is_error = true
+
+),
+
+accounting_errors as (  -- Exclude resolved errors for 'accounting' segment
+
+    select daily_errors.*
+    from daily_errors
+    left join
+        transformation.stg_deel_accounting.stg_deel_accounting__resources as ac
+        on daily_errors.resource_id = ac.sync_attempt_id
+    where
+        daily_errors.integration_segment = 'accounting'
+        and ac.is_error = true
+
+),
+
+all_errors as (  -- Combine all errors
+
+    select * from gp_errors
+    union all
+    select * from accounting_errors
+
+),
+
+error_summary as (  -- Aggregate outstanding errors by org
 
     select
         organization_id,
@@ -9,18 +54,12 @@ with error_summary as (  -- Aggregate outstanding errors for the 4-day window
         ) as integration_name,
         min(sync_created_at::date) as first_day,
         count(*) as count_outstanding_errors
-    from analytics.connectivity.fact_integration_syncs_daily
-    where
-        sync_created_at::date >= current_date - 5
-        and sync_created_at::date <= current_date - 2  -- exclude yesterday
-        and is_outstanding = true
-        and is_resolved = false
-        and error_category = 'client preventable error'
+    from all_errors
     group by 1, 2
 
 ),
 
-organization_details as ( -- Get organization details
+organization_details as (  -- Get organization details
 
     select
         organization_id,
@@ -32,7 +71,7 @@ organization_details as ( -- Get organization details
 
 ),
 
-slack_users as ( -- Get Slack user details
+slack_users as (  -- Get Slack user details
 
     select
         work_email,
@@ -41,7 +80,7 @@ slack_users as ( -- Get Slack user details
 
 ),
 
-combined_messages as ( -- Combine messages for each Slack user
+combined_messages as (  -- Combine messages for each Slack user
 
     select
         slack_users.slack_user_id,
@@ -51,7 +90,7 @@ combined_messages as ( -- Combine messages for each Slack user
             || ' has ' || error_summary.count_outstanding_errors
             || ' unactioned error(s) for their '
             || error_summary.integration_name
-            || ' integration from '
+            || ' integration since '
             || to_char(error_summary.first_day, 'Mon DD')
             || '.',
             '\n'
