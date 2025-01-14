@@ -3,10 +3,11 @@
 {{
     config(
         target_database = env_var('SNOWFLAKE_PEOPLE_ANALYTICS_DB'),
-        target_schema = 'snapshot_employees',
+        target_schema = 'employees',
         unique_key = 'hris_profile_id',
         strategy = 'check',
-        check_cols = ['manager_route']
+        check_cols = ['manager_route'],
+        tags = ['people']
 
     )
 }}
