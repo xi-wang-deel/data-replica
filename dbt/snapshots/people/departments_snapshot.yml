@@ -1,0 +1,57 @@
+version: 2
+
+snapshots:
+  - name: departments_snapshot
+    config:
+      group: people  
+    description: |
+      Snapshot to store changes of the department and related fields of a worker profile
+    
+    columns:
+      - name: department
+        description: |
+          {{ doc('dim_deel_employees_hris__department') }}
+
+      - name: department_route
+        description: |
+          {{ doc('dim_deel_employees_hris__department_route') }}
+
+      - name: department_tier_2
+        description: |
+          {{ doc('dim_deel_employees_hris__department_tier_2') }}
+
+      - name: department_tier_3
+        description: |
+          {{ doc('dim_deel_employees_hris__department_tier_3') }}
+
+      - name: department_tier_4
+        description: |
+          {{ doc('dim_deel_employees_hris__department_tier_4') }}
+
+      - name: department_tier_5
+        description: |
+          {{ doc('dim_deel_employees_hris__department_tier_5') }}
+
+      - name: department_tier_6
+        description: |
+          {{ doc('dim_deel_employees_hris__department_tier_6') }}
+
+      - name: department_tier_7
+        description: |
+          {{ doc('dim_deel_employees_hris__department_tier_7') }}
+
+      - name: department_tier_8
+        description: |
+          {{ doc('dim_deel_employees_hris__department_tier_8') }}
+
+      - name: department_tier_9
+        description: |
+          {{ doc('dim_deel_employees_hris__department_tier_9') }}
+
+      - name: finance_department
+        description: |
+          {{ doc('dim_deel_employees_hris__finance_department') }}
+
+      - name: hris_profile_id
+        description: |
+          {{ doc('dim_deel_employees_hris__hris_profile_id') }}

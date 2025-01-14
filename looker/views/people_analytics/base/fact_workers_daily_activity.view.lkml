@@ -12,7 +12,7 @@ view: fact_workers_daily_activity {
 
 ## Owner:'MARLON_MORO' ;;
 ## Created date:12/18/24;;
-## Updated date:12/18/24;;
+## Updated date:01/13/25;;
 ## Description:'';;
 
 #}
@@ -53,16 +53,22 @@ view: fact_workers_daily_activity {
     description: ""
   }
 
-  dimension: is_month_last_day_or_now {
+  dimension: hris_profile_id {
     type: number
-    sql: ${TABLE}.is_month_last_day_or_now ;;
-    description: ""
+    sql: ${TABLE}.hris_profile_id ;;
+    description: "The profile id of a worker on Deel HRIS."
   }
 
   dimension: deel_workers_hris_id {
     type: string
     sql: ${TABLE}.deel_workers_hris_id ;;
     description: ""
+  }
+
+  dimension: preferred_name {
+    type: string
+    sql: ${TABLE}.preferred_name ;;
+    description: "Employee preferred name"
   }
 
   dimension: legal_entity_name {
@@ -211,16 +217,59 @@ view: fact_workers_daily_activity {
     description: "Date when the employment finishes"
   }
 
+  dimension: is_manager {
+    type: yesno
+    sql: ${TABLE}.is_manager ;;
+    description: "Boolean showing if the worker is a manager"
+  }
+
+  dimension: job_title {
+    type: string
+    sql: ${TABLE}.job_title ;;
+    description: "Employment job title"
+  }
+
+  dimension: termination_end_date {
+    type: date
+    sql: ${TABLE}.termination_end_date ;;
+    description: "Actual end date associated with the termination object for the contract"
+  }
+
+  dimension: et_effective_from {
+    type: date
+    sql: ${TABLE}.et_effective_from ;;
+    description: "The first date on which the employment contract takes effect. It is null for HRIS contract type and missing contracts"
+  }
+
+  dimension: et_effective_to {
+    type: date
+    sql: ${TABLE}.et_effective_to ;;
+    description: "The date in where the employment term/work statement/amendment stops being valid"
+  }
+
+  dimension: is_future_contract {
+    type: yesno
+    sql: ${TABLE}.is_future_contract ;;
+    description: "Boolean to indicate if the contract start date is in a future date"
+  }
+
+  dimension: acquired_org {
+    type: string
+    sql: ${TABLE}.acquired_org ;;
+    description: "It identifies the company that Deel bought and the contract originally refers to
+      "
+  }
+
+  dimension: is_first_amendment {
+    type: yesno
+    sql: ${TABLE}.is_first_amendment ;;
+    description: ""
+  }
+
   dimension: department_top_level {
     type: string
     sql: ${TABLE}.department_top_level ;;
     description: ""
-  }
-
-  dimension: business_control {
-    type: string
-    sql: ${TABLE}.business_control ;;
-    description: "Auxiliary temporary field to transitioning from one department to two departments"
   }
 
   dimension: parent_department {
@@ -272,53 +321,22 @@ view: fact_workers_daily_activity {
     description: "The sixth department in the department route hierarchy"
   }
 
-  dimension: is_manager {
-    type: yesno
-    sql: ${TABLE}.is_manager ;;
-    description: "Boolean showing if the worker is a manager"
-  }
-
-  dimension: job_title {
+  dimension: department_route {
     type: string
-    sql: ${TABLE}.job_title ;;
-    description: "Employment job title"
+    sql: ${TABLE}.department_route ;;
+    description: "The hierarchy structure of the departments. Each entry in the department route is called tier, that can go to 1 to 6 tiers."
   }
 
-  dimension: termination_end_date {
-    type: date
-    sql: ${TABLE}.termination_end_date ;;
-    description: "Actual end date associated with the termination object for the contract"
-  }
-
-  dimension: et_effective_from {
-    type: date
-    sql: ${TABLE}.et_effective_from ;;
-    description: "The first date on which the employment contract takes effect. It is null for HRIS contract type and missing contracts"
-  }
-
-  dimension: et_effective_to {
-    type: date
-    sql: ${TABLE}.et_effective_to ;;
-    description: "The date in where the employment term/work statement/amendment stops being valid"
-  }
-
-  dimension: is_future_contract {
-    type: yesno
-    sql: ${TABLE}.is_future_contract ;;
-    description: "Boolean to indicate if the contract start date is in a future date"
-  }
-
-  dimension: acquired_org {
+  dimension: business_control {
     type: string
-    sql: ${TABLE}.acquired_org ;;
-    description: "It identifies the company that Deel bought and the contract originally refers to
-      "
+    sql: ${TABLE}.business_control ;;
+    description: "Auxiliary temporary field to transitioning from one department to two departments"
   }
 
-  dimension: is_first_amendment {
-    type: yesno
-    sql: ${TABLE}.is_first_amendment ;;
-    description: ""
+  dimension: manager_route {
+    type: string
+    sql: ${TABLE}.manager_route ;;
+    description: "The hierarchy structure of the managers. It brings the name of every manager beginning from the direct manager all the way up to the CEO."
   }
 
   dimension: was_terminated_this_month {
@@ -454,13 +472,13 @@ view: fact_workers_daily_activity {
   }
 
   dimension: ote_usd {
-    type: string
+    type: number
     sql: ${TABLE}.ote_usd ;;
     description: ""
   }
 
   dimension: flc_multiplier {
-    type: string
+    type: number
     sql: ${TABLE}.flc_multiplier ;;
     description: ""
   }
@@ -472,7 +490,7 @@ view: fact_workers_daily_activity {
   }
 
   dimension: worker_cost_usd_estimated {
-    type: string
+    type: number
     sql: ${TABLE}.worker_cost_usd_estimated ;;
     description: ""
   }

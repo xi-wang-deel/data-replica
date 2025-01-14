@@ -726,3 +726,11 @@ models:
       - name: custom_termination_reason
         description: |
           {{ doc("dim_deel_employees_hris__custom_termination_reason") }}
+
+      - name: preferred_name
+        description: |
+          {{ doc('deel_employment_employees__preferred_name') }}
+
+      - name: manager_route
+        description: |
+          {{ doc("dim_deel_employees_hris__manager_route") }}

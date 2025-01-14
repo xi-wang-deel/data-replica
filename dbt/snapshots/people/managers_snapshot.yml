@@ -1,0 +1,70 @@
+version: 2
+
+snapshots:
+  - name: managers_snapshot
+    config:
+      group: people  
+    description: |
+      Snapshot to store changes of a worker's manager 
+    
+    columns:
+      - name: manager_first_name
+        description: |
+          {{ doc('dim_deel_employees_hris__manager_first_name') }}
+          
+      - name: manager_last_name
+        description: |
+          {{ doc('dim_deel_employees_hris__manager_last_name') }}
+
+      - name: manager_preferred_name
+        description: |
+          {{ doc('dim_deel_employees_hris__manager_preferred_name') }}
+
+      - name: manager_hris_profile_id
+        description: |
+          {{ doc('dim_deel_employees_hris__manager_hris_profile_id') }}
+
+      - name: hris_profile_id
+        description: |
+          {{ doc('dim_deel_employees_hris__hris_profile_id') }}
+
+      - name: manager_level_2
+        description: |
+          {{ doc('dim_deel_employees_hris__manager_level_2') }}
+
+      - name: manager_level_3
+        description: |
+          {{ doc('dim_deel_employees_hris__manager_level_3') }}
+
+      - name: manager_level_4
+        description: |
+          {{ doc('dim_deel_employees_hris__manager_level_4') }}
+
+      - name: manager_level_5
+        description: |
+          {{ doc('dim_deel_employees_hris__manager_level_5') }}
+
+      - name: manager_level_6
+        description: |
+          {{ doc('dim_deel_employees_hris__manager_level_6') }}
+
+      - name: manager_level_7
+        description: |
+          {{ doc('dim_deel_employees_hris__manager_level_7') }}
+
+      - name: manager_level_8
+        description: |
+          {{ doc('dim_deel_employees_hris__manager_level_8') }}
+
+      - name: manager_level_9
+        description: |
+          {{ doc('dim_deel_employees_hris__manager_level_9') }}
+
+      - name: manager_level_10
+        description: |
+          {{ doc('dim_deel_employees_hris__manager_level_10') }}
+
+
+      - name: manager_route
+        description: |
+          {{ doc("dim_deel_employees_hris__manager_route") }}

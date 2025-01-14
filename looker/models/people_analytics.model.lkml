@@ -47,6 +47,13 @@ explore: dim_deel_employees_ssot {
     type: left_outer
     sql_on: ${dim_deel_employees_ssot.contract_id} = ${dim_terminations.contract_id} ;;
   }
+  
+  sql_always_where: {% if dim_deel_employees_ssot.enable_manager_filter_str._parameter_value == "'Yes'" %}
+  
+  (contains(manager_route, '{{ _user_attributes["name"] }}') or ${preferred_name} = '{{ _user_attributes["name"] }}')
+  {% else %}
+  1=1
+  {% endif %} ;;
 
 }
 
@@ -97,7 +104,15 @@ explore: fact_workers_daily_activity {
     type: left_outer
     sql_on:
     ${fact_workers_daily_activity.deel_workers_hris_id} = ${dim_deel_employees_ssot.deel_workers_hris_id} ;;
+    
   }
+  sql_always_where: {% if fact_workers_daily_activity.enable_manager_filter_str._parameter_value == "'Yes'" %}
+  
+  (contains(manager_route, '{{ _user_attributes["name"] }}') or ${preferred_name} = '{{ _user_attributes["name"] }}')
+  {% else %}
+  1=1
+  {% endif %} ;;
+  
 }
 
 explore: fact_workers_monthly_activity {
@@ -114,4 +129,3 @@ explore: attribute_test {
       1=1
     {% endif %} ;;
 }
-

@@ -1329,6 +1329,27 @@ for the last three months from the last paid invoice. The field is pulled from i
     description: ""
   }
 
+  dimension: sot_finance_department {
+    type: string
+    sql: ${TABLE}.sot_finance_department ;;
+    description: "Source of truth finance department. 
+    This column comes from Deel Org Hierarchy Structure - HRIS Implementation and will be used for checking if the finance departments in Deel are correct"
+  }
+
+  dimension: is_correct_finance_department {
+    type: yesno
+    sql: ${TABLE}.is_correct_finance_department ;;
+    description: "Boolean for PEOPLE Ops control. 
+      It will indicate if the finance_deparment and sot_finance_department columns are aligned"
+  }
+
+  dimension: manager_route {
+    type: string
+    sql: ${TABLE}.manager_route ;;
+    description: "The hierarchy structure of the managers. 
+      It brings the name of every manager beginning from the direct manager all the way up to the CEO."
+  }
+
 #}
 
 }

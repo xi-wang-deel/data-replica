@@ -22,9 +22,27 @@ with date_base as (
         date between '2018-01-01' and add_months(current_date, 6)
 ),
 
+org_structure as (
+    select
+        *,
+        min(dbt_valid_from) over (partition by hris_profile_id) as first_record_at,
+        dbt_valid_from = first_record_at as is_first_record
+    from {{ ref('departments_snapshot') }}
+),
+
+managers_info as (
+    select
+        *,
+        min(dbt_valid_from) over (partition by hris_profile_id) as first_record_at,
+        dbt_valid_from = first_record_at as is_first_record
+    from {{ ref('managers_snapshot') }}
+),
+
 deelers_data as (
     select
+        hris_profile_id,
         deel_workers_hris_id,
+        preferred_name,
         legal_entity_name,
         contract_oid,
         contract_id,
@@ -49,16 +67,6 @@ deelers_data as (
         start_date,
         contract_start_date,
         completion_date,
-        department_top_level,
-        business_control,
-        parent_department,
-        department,
-        finance_department,
-        department_tier_2,
-        department_tier_3,
-        department_tier_4,
-        department_tier_5,
-        department_tier_6,
         is_manager,
         job_title,
         termination_end_date,
@@ -88,6 +96,18 @@ final as (
         d.base_quarter,
         d.base_year,
         dd.*,
+        org.department_top_level,
+        ddl.parent_department,
+        org.department,
+        org.finance_department,
+        org.department_tier_2,
+        org.department_tier_3,
+        org.department_tier_4,
+        org.department_tier_5,
+        org.department_tier_6,
+        org.department_route,
+        ddl.control_mapping as business_control,
+        mi.manager_route,
         coalesce(
             date_trunc(month, coalesce(dd.completion_date, dd.termination_end_date)) = d.base_month,
             false
@@ -140,6 +160,26 @@ final as (
             as was_job_title_changed_this_quarter,
         coalesce(lead(dd.job_title) over (partition by dd.contract_oid, d.base_year order by d.base_year desc) != dd.job_title, false)
             as was_job_title_changed_this_year,
+        coalesce(lead(mi.manager_route) over (partition by dd.contract_oid order by d.base_date desc) != mi.manager_route, false)
+            as was_manager_changed_this_day,
+        coalesce(lead(mi.manager_route) over (partition by dd.contract_oid, d.base_month order by d.base_month desc) != mi.manager_route, false)
+            as was_manager_changed_this_month,
+        coalesce(lead(mi.manager_route) over (partition by dd.contract_oid, d.base_quarter order by d.base_quarter desc) != mi.manager_route, false)
+            as was_manager_changed_this_quarter,
+        coalesce(lead(mi.manager_route) over (partition by dd.contract_oid, d.base_year order by d.base_year desc) != mi.manager_route, false)
+            as was_manager_changed_this_year,
+        coalesce(lead(org.department_route) over (partition by dd.contract_oid order by d.base_date desc) != org.department_route, false)
+            as was_department_changed_this_day,
+        coalesce(
+            lead(org.department_route) over (partition by dd.contract_oid, d.base_month order by d.base_month desc) != org.department_route, false
+        )
+            as was_department_changed_this_month,
+        coalesce(
+            lead(org.department_route) over (partition by dd.contract_oid, d.base_quarter order by d.base_quarter desc) != org.department_route, false
+        )
+            as was_department_changed_this_quarter,
+        coalesce(lead(org.department_route) over (partition by dd.contract_oid, d.base_year order by d.base_year desc) != org.department_route, false)
+            as was_department_changed_this_year,
         (lower(dd.job_title) like any ('%president%', '%director%', '%head%')) as is_key_hire,
         dd.monthly_compensation_estimated_usd + dd.on_target_bonus_monthly_usd + dd.on_target_commission_monthly_usd as ote_usd,
         case when dd.contract_type_main != 'ic' then cr.worker_flc_multiplier else 1 end as flc_multiplier,
@@ -176,6 +216,30 @@ final as (
                 or (d.base_date = date(dd.contract_start_date) and dd.is_future_contract = true and dd.et_effective_to is null)
         left join costs_rates as cr
             on dd.contract_country_code = cr.country_code
+        left join org_structure as org
+            on
+                dd.hris_profile_id = org.hris_profile_id
+                and (
+                    (org.is_first_record = true and (coalesce(date_trunc(day, org.dbt_valid_to), current_date) >= d.base_date) or is_future_contract)
+                    or
+                    (
+                        org.is_first_record = false and date_trunc(day, org.dbt_valid_from) <= d.base_date
+                        and (date_trunc(day, org.dbt_valid_to) is null or date_trunc(day, org.dbt_valid_to) < d.base_date)
+                    )
+                )
+        left join managers_info as mi
+            on
+                dd.hris_profile_id = mi.hris_profile_id
+                and (
+                    (mi.is_first_record = true and (coalesce(date_trunc(day, mi.dbt_valid_to), current_date) >= d.base_date) or is_future_contract)
+                    or
+                    (
+                        mi.is_first_record = false and date_trunc(day, mi.dbt_valid_from) <= d.base_date
+                        and (date_trunc(day, mi.dbt_valid_to) is null or date_trunc(day, mi.dbt_valid_to) < d.base_date)
+                    )
+                )
+        left join {{ ref('dim_department_lookup') }} as ddl
+            on lower(org.department) = lower(ddl.department_hr)
 )
 
 select *
