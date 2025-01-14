@@ -78,6 +78,13 @@ view: organization_product_recommendations {
     description: "Score between 0% and 100% representing recommendation strength."
   }
 
+  dimension: recommendation_rank {
+    type: number
+    sql: ${TABLE}.recommendation_rank ;;
+    value_format_name: decimal_0
+    description: "Rank between 1 and X where X is number of recommendations."
+  }
+
   dimension_group: saved {
     type: time
     timeframes: [time, date]

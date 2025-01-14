@@ -90,6 +90,12 @@ include: "/looker/views/analytics/machine_learning/base/organization_product_rec
     description: "Average Recommendation Score calculated out of orgs with early_adoption or no_adoption."
   }
 
+    measure: rank_list {
+      type: list
+      list_field: product
+      description: "Measure that displays a product name in a pivot view. Allows to easily identify TOP X recommended features."
+    }
+
 #}
 
 
