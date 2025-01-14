@@ -1390,6 +1390,14 @@ explore: fact_deel_ai_conversations {
   }
 }
 
+explore: fact_deel_ai_agent_conversations {
+  from: fact_deel_ai_agent_conversations
+  label: "Deel AI Agent conversations"
+  group_label: "Connectivity - Deel AI"
+  view_label: "Deel AI Agent conversations"
+  description: "This provides details of agent conversations on Deel AI, with one row per message."
+}
+
 explore: fact_profile_events {
   label: "Profile Events"
   view_label: "» Profile Events"
