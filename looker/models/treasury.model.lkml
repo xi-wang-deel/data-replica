@@ -18,6 +18,8 @@ include: "../views/dbt_postgres_rds/dim_team.view.lkml"
 include: "../views/dbt_postgres_rds/fact_invoices.view.lkml"
 include: "../views/dbt_postgres_rds/withdrawals.view.lkml"
 
+include: "../views/dbt_treasury/*/*sardine_transaction_logs.view.lkml"
+
 
 
 
@@ -502,6 +504,12 @@ explore: rpt_fx_forecast_daily {
     relationship: one_to_many
     sql_on: ${treasury_cash_classified.financial_transaction_id} = ${all_transactions.financial_transaction_id};;
   }
+}
+
+explore: sardine_transaction_logs {
+  description: "List of transactions recorded in Sardine"
+  label: "Sardine Transaction logs"
+  view_label: "» Sardine Transaction Logs"
 }
 
 #
