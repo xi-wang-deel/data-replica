@@ -69,6 +69,7 @@ base_hris_employments as ( --one row per contract / hris_employment_id
 ),
 
 /* ALL EMPLOYMENT TERMS FOR EOR, GP AND PEO */
+
 base_employment_terms as ( --could have multiples rows per contract
     select
         s_et.employment_terms_id,
@@ -79,16 +80,15 @@ base_employment_terms as ( --could have multiples rows per contract
         s_et.scale as compensation_scale,
         s_et.pay_currency as compensation_currency,
         s_et.rate as compensation_rate,
-        s_et.effective_date as employment_term_effective_date,
-        -- some contracts have the same created_at, fivetran_synced_at and status. Need to order by multiples fields
-        -- in case all of the fields are still equal (it can happen) we take the first id of the employment terms
-        row_number() over (
-            partition by s_e.employment_id
-            order by s_et.created_at desc, employment_term_status asc, s_et.rate desc, s_et.employment_terms_id asc
-        ) as rn
+        s_et.effective_date as employment_term_effective_date
     from {{ ref('stg_deel_employment__employments') }} as s_e
         left join {{ ref('stg_deel_employment__employment_terms') }} as s_et
             on s_e.employment_id = s_et.employment_id
+    /*
+        There are contracts with same employment terms status and duplicated information.
+         Qualify guarantees that you will only have one active term per contract
+    */
+    qualify row_number() over (partition by s_e.contract_oid, s_et.status order by s_et.created_at desc, s_et.employment_terms_id desc) = 1
 ),
 
 /* ALL WORK STATEMENT TERMS FOR ALL CONTRACT TYPES, EXCEPT HRIS */
@@ -171,7 +171,6 @@ missing_contracts as (
         base_hris_employments.hris_profile_id is null
         and base_employment_terms.employment_term_status = 'active'
         and contracts.contract_type not in ('gp_client_agreement', 'hris_service_agreement', 'commission')
-        and base_employment_terms.rn = 1
 ),
 
 /*
@@ -218,7 +217,7 @@ hris_employments as ( --CTE with only one row per contract
         left join base_employment_terms as b_et
             on
                 b_he.contract_oid = b_et.contract_oid
-                and b_et.rn = 1
+                and b_et.employment_term_status = 'active'
         left join base_hourly_eor as b_heor
             on b_he.contract_oid = b_heor.contract_oid
         left join eor_sow as es
