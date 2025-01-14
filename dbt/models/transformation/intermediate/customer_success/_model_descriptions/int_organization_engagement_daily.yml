@@ -38,10 +38,6 @@ models:
         description: |
           {{ doc("int_date__date") }}
 
-      - name: onboarding_completion_date
-        description: |
-          {{ doc("int_organization_engagement_daily__onboarding_completion_date") }}
-
       - name: last_activity_date
         description: |
           {{ doc("int_organization_engagement_daily__last_activity_date") }}
@@ -101,10 +97,6 @@ models:
       - name: is_golden_organization
         description: |
           {{ doc("int_organization_engagement_daily__is_golden_organization") }}
-
-      - name: is_onboarding_complete
-        description: |
-          {{ doc("int_organization_engagement_daily__is_onboarding_complete") }}
 
       - name: has_new_saas_primary_product_added
         description: |

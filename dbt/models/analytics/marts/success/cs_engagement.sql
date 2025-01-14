@@ -16,9 +16,50 @@ daily_engagement as (
     from {{ ref('int_organization_engagement_daily') }}
 ),
 
+cs_onboarding as (
+    select distinct
+        organization_id,
+        actual_go_live_date_corrected as onboarding_completion_date
+
+    from {{ ref('cs_onboarding') }}
+
+    group by all
+),
+
+onboarding_dates as ( -- First onboarding_completion_date record per org
+    select
+        organization_id_2_gc,
+        min(onboarding_completed_at_gc) as onboarding_completed_at_gc
+    from {{ ref('stg_gainsight_deel__company_history') }}
+    where onboarding_completed_at_gc is not null
+    group by organization_id_2_gc
+),
+
+daily_engagement_with_onboarding as (
+    select
+        de.*,
+        min(coalesce(cso.onboarding_completion_date, od.onboarding_completed_at_gc)) as onboarding_completion_date
+
+    from
+        daily_engagement as de
+        left join cs_onboarding as cso
+            on
+                de.organization_id = cso.organization_id
+                and de.reporting_date >= cso.onboarding_completion_date
+        left join onboarding_dates as od
+            on
+                de.organization_id = od.organization_id_2_gc
+                and cso.organization_id is null -- this join should only happen for self-onboarding companies (that don't exist in cs_onboarding)
+                and de.reporting_date >= od.onboarding_completed_at_gc
+
+    group by all
+),
+
 daily_engagement_with_framework as (
     select
         *,
+        coalesce(onboarding_completion_date is not null, false) as is_onboarding_complete,
+
         case -- This field will be used by Luke to track CSM engament performance
             when not is_active_in_month
                 then '0. Inactive'
@@ -42,7 +83,7 @@ daily_engagement_with_framework as (
             when client_engagement_status in ('high_engagement', 'low_engagement') then 1
             when client_engagement_status = 'disengaged' then 0
         end as csm_engagement_framework_score
-    from daily_engagement
+    from daily_engagement_with_onboarding
 ),
 
 quarterly_target_baseline as (

@@ -20,10 +20,6 @@ The engagement status of the organization in the reporting date.
 List of all the primary product codes that are generating revenue for the organization in the month of the reporting date.
 {% enddocs %}
 
-{% docs int_organization_engagement_daily__onboarding_completion_date %}
-Date when the organization completed the onboarding process.
-{% enddocs %}
-
 {% docs int_organization_engagement_daily__last_activity_date %}
 Date of the last engagement qualifying activity recorded in Gainsight, before the reporting date. Engagement qualifying activity type names: 'Meeting', 'Email', 'Call', 'Client Business Review', 'Success Plan & Meeting', 'Client Visit', 'Slack/Whatsapp'.
 {% enddocs %}
@@ -66,10 +62,6 @@ Defines if the organization is classified as Low Engagement. Is active and had a
 
 {% docs int_organization_engagement_daily__is_golden_organization %}
 Defines if organization is golden in the reporting date.
-{% enddocs %}
-
-{% docs int_organization_engagement_daily__is_onboarding_complete %}
-Defines if organization has completed the onboarding process by the reporting date.
 {% enddocs %}
 
 {% docs int_organization_engagement_daily__has_slack_channel %}
