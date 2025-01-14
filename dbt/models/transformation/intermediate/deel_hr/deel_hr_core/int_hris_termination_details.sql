@@ -52,6 +52,18 @@ prm as (
     qualify row_number() over (partition by termination_details_id order by updated_at desc) = 1
 ),
 
+severance as (
+    select
+        termination_details_id,
+        state as severance_state,
+        type as severance_type,
+        time_unit as severance_time_unit,
+        amount as severance_amount,
+        currency as severance_currency
+    from {{ ref('stg_deel_public__hris_termination_severance_requests') }}
+    qualify row_number() over (partition by termination_details_id order by updated_at desc) = 1
+),
+
 final as (
     select
         -- IDs
@@ -73,11 +85,11 @@ final as (
         t.state,
         t.payroll_type,
         htr.termination_reason,
-        tsr.state as severance_state,
-        tsr.type as severance_type,
-        tsr.time_unit as severance_time_unit,
-        tsr.amount as severance_amount,
-        tsr.currency as severance_currency,
+        tsr.severance_state,
+        tsr.severance_type,
+        tsr.severance_time_unit,
+        tsr.severance_amount,
+        tsr.severance_currency,
         t.eligible_for_rehire_reason,
 
         -- Numerics
@@ -117,7 +129,7 @@ final as (
             on t.termination_id = prm.termination_details_id
         left join total_processing_time as tpt
             on t.termination_id = tpt.termination_details_id
-        left join {{ ref('stg_deel_public__hris_termination_severance_requests') }} as tsr
+        left join severance as tsr
             on t.termination_id = tsr.termination_details_id
         left join {{ ref('stg_deel_public__hris_termination_reasons') }} as htr
             on t.termination_reason_id = htr.termination_reason_id
