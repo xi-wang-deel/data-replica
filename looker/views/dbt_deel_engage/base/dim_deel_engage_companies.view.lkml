@@ -79,6 +79,7 @@ view: dim_deel_engage_companies {
   }
 
   dimension_group: created_at {
+    group_label: "Timestamps"
     type: time
     timeframes: [
       raw,
@@ -124,6 +125,7 @@ view: dim_deel_engage_companies {
   }
 
   dimension_group: first_assignment_created {
+    group_label: "Timestamps"
     type: time
     timeframes: [
       raw,
@@ -142,6 +144,102 @@ view: dim_deel_engage_companies {
     type: yesno
     sql: ${TABLE}.is_paying ;;
     description: "A boolean flag indicating whether the company is currently paying for services"
+  }
+
+  dimension_group: first_career_assignment_at {
+    group_label: "Timestamps"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_career_assignment_at ;;
+    description: "First career assignment created by the organization"
+  }
+
+  dimension_group: first_goal_assignment_at {
+    group_label: "Timestamps"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_goal_assignment_at ;;
+    description: "First goal assignment timestamp created by the organization"
+  }
+
+  dimension_group: first_journey_assignment_at {
+    group_label: "Timestamps"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_journey_assignment_at ;;
+    description: "First learning assignment timestamp created by the organization"
+  }
+
+  dimension_group: first_survey_assignment_at {
+    group_label: "Timestamps"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_survey_assignment_at ;;
+    description: "First survey assignment timestamp created by the organization"
+  }
+
+  dimension_group: fiftieth_assignment_at {
+    group_label: "Timestamps"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.fiftieth_assignment_at ;;
+    description: "The fiftieth (50th) assignment timestamp created by the organization"
+  }
+
+  dimension_group: tenth_assignment_at {
+    group_label: "Timestamps"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.tenth_assignment_at ;;
+    description: "The tenth (10th) assignment timestamp created by the organization"
   }
 
 #}

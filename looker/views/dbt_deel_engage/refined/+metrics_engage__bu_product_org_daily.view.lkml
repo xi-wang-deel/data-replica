@@ -135,6 +135,35 @@ view: +metrics_engage__bu_product_org_daily {
     description: "The number of performance goal reports defined in the organization"
   }
 
+  measure: sum_surveys {
+    group_label: "Surveys"
+    type: sum
+    sql: ${TABLE}.count_surveys ;;
+    description: "Sum of number of surveys created by the organization"
+  }
+
+  measure: sum_surveys_with_descriptions {
+    group_label: "Surveys"
+    type: sum
+    sql: ${TABLE}.count_surveys_with_descriptions ;;
+    description: "Sum of number of surveys with a description created by the organization"
+  }
+
+  measure: sum_surveys_with_attachments {
+    group_label: "Surveys"
+    type: sum
+    sql: ${TABLE}.count_surveys_with_attachments ;;
+    description: "Sum of number of surveys with a file or url attachment created by the organization"
+  }
+
+  measure: sum_survey_submissions {
+    group_label: "Surveys"
+    type: sum
+    sql: ${TABLE}.count_survey_submissions ;;
+    description: "Sum of number of survey submissions created by an organization"
+  }
+
+
   measure: count_active_worker_users_count {
     group_label: "Overall"
     label: "Workers"

@@ -144,7 +144,7 @@ explore: dim_deel_engage_companies {
     type: left_outer
     relationship: many_to_many
     sql_on: ${assignments.organization_id} = ${surveys.organization_id}
-            AND ${assignments.assignment_type} = 'survey';;
+    AND ${assignments.assignment_type} = 'survey';;
   }
 
   join: survey_submissions {
