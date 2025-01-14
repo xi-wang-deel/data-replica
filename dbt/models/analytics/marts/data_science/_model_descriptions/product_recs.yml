@@ -38,3 +38,11 @@ models:
       - name: saved_at
         description: |
           {{ doc("stg_data_science_deel__product_recs__saved_at") }}
+
+      - name: is_adopted
+        description: |
+          {{ doc("int_data_science_deel__product_recs__is_adopted") }}
+
+      - name: recommendation_rank
+        description: |
+          {{ doc("int_data_science_deel__product_recs__recommendation_rank") }}

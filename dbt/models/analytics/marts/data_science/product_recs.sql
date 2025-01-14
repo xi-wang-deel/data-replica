@@ -21,14 +21,16 @@ with final as (
 
         -- Numbers
         recommendation_score,
+        recommendation_rank,
 
         -- Booleans
+        is_adopted,
 
         -- Timestamps
         saved_at
 
         -- Semi-structured
-    from {{ ref('stg_data_science_deel__product_recs') }}
+    from {{ ref('int_data_science_deel__product_recs') }}
 )
 
 select *
