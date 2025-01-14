@@ -167,4 +167,11 @@ explore: peo_contracts {
     relationship: one_to_many
     sql_on: ${peo_contracts.deel_contract_id} = ${fact_peo_compliance_document_submissions.contract_id} ;;
   }
+
+  join: fact_peo_payslip_generation_requests {
+    from: fact_peo_payslip_generation_requests
+    relationship: one_to_many
+    sql_on: ${peo_contracts.peo_contract_id} = ${fact_peo_payslip_generation_requests.peo_contract_id} ;;
+  }
+
 }

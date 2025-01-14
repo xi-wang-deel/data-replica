@@ -31,6 +31,14 @@ view: peo_contracts {
     description: "Deel contract id to have the relation between the backend Deel contract"
   }
 
+  dimension: peo_contract_id {
+    type: number
+    hidden: yes
+    group_label: "IDs"
+    sql: ${TABLE}.peo_contract_id ;;
+    description: "PEO Contract ID to have the relation between the backend Deel Addresses"
+  }
+
   dimension: deel_address_id {
     type: number
     group_label: "IDs"
@@ -1399,6 +1407,13 @@ view: peo_contracts {
     label: ""
     description: "Time of QLE Compliance Doc Submission"
     sql: ${TABLE}.qle_compliance_doc_submitted_at ;;
+  }
+
+  dimension: severance_type {
+    type: string
+    group_label: "Termination details"
+    description: "Type of calculation for severance amount"
+    sql: ${TABLE}.termination_severance_type ;;
   }
 
 }
