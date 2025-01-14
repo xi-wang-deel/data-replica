@@ -6,33 +6,12 @@
 ) }}
 
 
-with sales_crediting_arr_frozen as ( -- Get the snapshot of each month on the 3 business day of the following month
-    select
-        * exclude (partition_date, unique_key),
-        partition_date as snapshot_date,
-        false as is_live
-    from {{ ref('int_sales_crediting_arr_daily') }}
-    where
-        dayofweekiso(partition_date) not in (6, 7) -- Remove weekend snapshots
-        and date_trunc(month, crediting_date) = date_trunc(month, partition_date) - interval '1 month' -- Take only prior month to the snapshot date
-    qualify dense_rank() over (partition by date_trunc(month, partition_date) order by partition_date) = 3 -- Takes 3rd business day
-),
-
-sales_crediting_arr as (
-    select * from sales_crediting_arr_frozen
-    qualify row_number() over (partition by uid order by snapshot_date) = 1 -- Takes the earliest date if there are 2 in the frozen
-
-
-    union all
-
+with sales_crediting_arr as (
     select
         *,
         current_date as snapshot_date,
         true as is_live
     from {{ ref('int_sales_crediting_arr_live') }}
-    where
-        crediting_month not in (select distinct crediting_month from sales_crediting_arr_frozen)
-        and uid not in (select distinct uid from sales_crediting_arr_frozen)
 ),
 
 owner_meta as (
@@ -46,7 +25,7 @@ account_attribution as (
 ),
 
 
-final as (
+new_infra_pre_audit as (
     select
         c.uid,
         row_number() over (order by c.crediting_date, c.organization_id, c.contract_id, c.crediting_value_rule, c.uid) as id,
@@ -100,7 +79,8 @@ final as (
             else false
         end as is_credit_status_due,
         is_credit_status_due and c.is_primary_territory as is_credited,
-        c.current_date_crediting_date -- needed in this model as it's used in audits.
+        c.current_date_crediting_date, -- needed in this model as it's used in audits.
+        'live_data' as data_source
 
     from sales_crediting_arr as c
 
@@ -113,6 +93,51 @@ final as (
             on
                 c.crediting_owner_user_id = u.crediting_owner_id
                 and c.current_date_crediting_date = u.partition_date
+),
+
+historical_data as ( -- adding historical data in here to give full history in our records
+    select
+        uid,
+        id,
+        account_id,
+        company_name,
+        organization_id,
+        crediting_owner_id,
+        contract_id,
+        crediting_date,
+        crediting_month,
+        contract_category,
+        crediting_value_rule,
+        revenue_stream_id,
+        crediting_mrr,
+        crediting_arr,
+        crediting_window_start,
+        crediting_window_end,
+        crediting_owner_email,
+        crediting_owner_name,
+        crediting_role,
+        crediting_owner_job_title,
+        crediting_owner_manager,
+        crediting_status,
+        is_primary_territory,
+        snapshot_date,
+        is_live,
+        is_admin_synced,
+        is_audit_override,
+        audit_file_row,
+        is_credit_status_due,
+        is_credited,
+        null as current_date_crediting_date,
+        'historical_snapshot' as data_source
+    from {{ ref('stg_deel_historical_data__rpt_sales_crediting_arr') }}
+),
+
+final as (
+    select * from new_infra_pre_audit where uid not in (select uid from historical_data) -- making sure we're not double counting credits
+
+    union all
+
+    select * from historical_data
 )
 
 select * from final

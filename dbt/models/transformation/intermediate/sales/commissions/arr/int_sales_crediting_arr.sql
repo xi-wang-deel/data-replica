@@ -47,7 +47,7 @@ pre_audit as (
 ),
 
 credit_logic as (
-    select * exclude (id, current_date_crediting_date)
+    select * exclude (id, current_date_crediting_date, data_source)
     from pre_audit
     where
         uid not in (select uid from audits)

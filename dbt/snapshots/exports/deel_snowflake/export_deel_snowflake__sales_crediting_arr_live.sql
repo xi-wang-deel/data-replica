@@ -1,8 +1,8 @@
-{% snapshot export_deel_snowflake__sales_crediting_arr_live_snapshot %}
+{% snapshot export_deel_snowflake__sales_crediting_arr_live %}
 
 {{
   config(
-    tags = [],
+    tags = ['daily'],
     target_schema = 'export_deel_snowflake',
     unique_key = 'uid',
     strategy = 'check',
@@ -16,7 +16,7 @@
         uid,
         crediting_owner_id,
         organization_id,
-        try_cast(contract_id as integer) as contract_id, --needed to keep the datatype the same
+        contract_id,
 
         -- STRINGs
         company_name,
@@ -45,5 +45,5 @@
         crediting_window_start,
         crediting_window_end
     from {{ ref('int_sales_crediting_arr_pre_audit') }}
-
+    where crediting_date >= '2024-12-01' -- making sure we're not capturing all historical data that's not needed
 {% endsnapshot %}

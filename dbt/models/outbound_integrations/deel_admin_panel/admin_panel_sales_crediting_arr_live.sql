@@ -34,5 +34,5 @@ select
     is_admin_synced,
     is_credited,
     dbt_valid_from as updated_at
-from {{ ref('export_deel_snowflake__sales_crediting_arr_live_snapshot') }}
+from {{ ref('export_deel_snowflake__sales_crediting_arr_live') }}
 where dbt_valid_to is null

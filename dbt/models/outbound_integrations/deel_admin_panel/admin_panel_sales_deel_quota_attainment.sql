@@ -17,19 +17,24 @@ with working as (
         manager as user_manager,
         manager_email as user_manager_email,
         title as user_job_title,
+        role as user_role,
         quota_category,
         quota_sub_category,
         month_quota,
         month_attainment,
         month_quota_attainment,
-        iff(role = 'Global Workforce Consultant' and quota_sub_category in ('cross_sell', 'expansion'), true, false) as is_excluded_from_table,
+        case
+            when role = 'Global Workforce Consultant' and quota_sub_category = 'new_logo' then true
+            when role = 'Account Executive' and quota_category = 'Bookings' and quota_sub_category = 'cross_sell' then true
+            else false
+        end as is_excluded_from_table,
         row_number() over (partition by user_id, month_date, quota_category, quota_sub_category order by date desc) as row_number_for_single_select-- the data is at the daily level but the devs needc monthly so we need the last day of the month
     from {{ ref('deel_quota_comp_multipliers') }}
 ),
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['month_date', 'user_id', 'quota_category', 'quota_sub_category']) }} as unique_id,
+        {{ dbt_utils.generate_surrogate_key(['month_date', 'user_id', 'quota_category']) }} as unique_id,
         month_date,
         user_id,
         user_name,
