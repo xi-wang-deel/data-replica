@@ -1411,6 +1411,43 @@ view: fact_payroll_cycles {
     description: "The funding status of the cycle"
   }
 
+  dimension: is_missing_payroll_calendar {
+    type: yesno
+    group_label: "Payroll Calendar Quality"
+    sql: ${TABLE}.is_missing_payroll_calendar ;;
+    description: "TRUE if the cycle does not have a payroll calendar attached to it"
+  }
+
+  dimension: is_payroll_calendar_order_right {
+    type: yesno
+    group_label: "Payroll Calendar Quality"
+    sql: ${TABLE}.is_payroll_calendar_order_right ;;
+    description: "TRUE if the calendar dates in payroll calendar is following the right order.
+For DEEL payment cycles the order is: cycle start date > publishing/processing date > approval date > funding date > payment receipt date > payslip publishing date > pay date
+For SELF payment cycles the order is: cycle start date > publishing/processing date > approval date > payslip publishing date > pay date"
+  }
+
+  dimension: has_calendar_date_above_threshold {
+    type: yesno
+    group_label: "Payroll Calendar Quality"
+    sql: ${TABLE}.has_calendar_date_above_threshold ;;
+    description: "TRUE if at least one of the payroll calendar dates is 61 days or more forward of the cycle start date. The limit is 60 days."
+  }
+
+  dimension: has_calendar_date_before_start_date {
+    type: yesno
+    group_label: "Payroll Calendar Quality"
+    sql: ${TABLE}.has_calendar_date_before_start_date ;;
+    description: "TRUE if at least one of the payroll calendar dates is before the cycle start date"
+  }
+
+  dimension: has_payroll_calendar_issue {
+    type: yesno
+    group_label: "Payroll Calendar Quality"
+    sql: ${TABLE}.has_payroll_calendar_issue ;;
+    description: "TRUE if at least one of the payroll calendar checks fails meaning the payroll calendar should fix their dates"
+  }
+
 
 #}
 
