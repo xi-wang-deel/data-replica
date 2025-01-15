@@ -188,7 +188,7 @@ include: "../views/dbt_deel_peo/*/*peo_pricing.view.lkml"
 
 include: "../views/dbt_credit_control/*/*credit_control_organization_documents.view.lkml"
 
-
+include: "../views/dbt_treasury/*/*sardine_transaction_logs.view.lkml"
 
 
 
@@ -975,6 +975,14 @@ explore: withdrawals {
     sql_on: ${event_actor_admin_user.email} = ${dim_deel_org_chart_relationships.child_profile_work_email} ;;
     relationship: many_to_one
     fields: [dim_deel_org_chart_relationships.view_pure_set*]
+  }
+
+  join: sardine_transaction_logs {
+    from: sardine_transaction_logs
+    view_label: "Sardine Transaction Logs"
+    type:  left_outer
+    relationship: one_to_one
+    sql_on: ${withdrawals.transaction_id} = ${sardine_transaction_logs.transaction_id};;
   }
 }
 
