@@ -6,3 +6,12 @@
   sftp_folder_name: "volledige verzuim historie/"
   file_prefix: deel_eor_timeoff_requests
   description: send Verzuimmakelaar report via sftp
+
+- name: verzuimmakelaar_employees
+  owner: eor
+  schedule_interval: '@daily'
+  secret: VERZUIMMAKELAAR_SFTP_AUTH
+  query_path: queries/employee_file.sql
+  sftp_folder_name: "Werknemers/"
+  file_prefix: employee_file
+  description: send Verzuimmakelaar employees report via sftp
