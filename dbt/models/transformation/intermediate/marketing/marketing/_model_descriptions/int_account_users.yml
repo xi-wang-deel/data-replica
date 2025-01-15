@@ -1,0 +1,77 @@
+version: 2
+
+models:
+  - name: int_account_users
+    config:
+      group: marketing
+    description: |
+
+      This model maps user identifiers from different systems (Hubspot, Amplitude, Deel Admin) to account_user_id,
+      a surrogate key of contact_id and lead_id on Salesforce, joined together based on converted_contact_id on the Lead
+      object matching ID on the Contact. If a user has both lead and contact populated, information will be based on its
+      Contact.
+      
+      Note that in some cases multiple leads can be converted to a single contact. This model will contain all leads in 
+      such cases, so that we can tie different activities and touchpoints to the converted contact downstream.
+
+    columns:
+      - name: account_user_id
+        description: |
+          {{ doc("int_account_users__account_user_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: lead_id
+        description: |
+          {{ doc("stg_salesforce_deel_leads__lead_id") }}
+
+      - name: contact_id
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__contact_id") }}
+
+      - name: account_id
+        description: |
+          {{ doc("int_account_users__account_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_account_users__organization_id") }}
+
+      - name: hubspot_id
+        description: |
+          {{ doc("int_account_users__hubspot_id") }}
+
+      - name: amplitude_device_id
+        description: |
+          {{ doc("int_account_users__amplitude_device_id") }}
+
+      - name: amplitude_session_id
+        description: |
+          {{ doc("int_account_users__amplitude_session_id") }}
+
+      - name: deel_user_id
+        description: |
+          {{ doc("int_account_users__deel_user_id") }}
+
+      - name: deel_client_profile_id
+        description: |
+          {{ doc("int_account_users__deel_client_profile_id") }}
+
+      - name: account_user_email
+        description: |
+          {{ doc("int_account_users__account_user_email") }}
+
+      - name: contact_created_at
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__contact_created_at") }}
+
+      - name: lead_created_at
+        description: |
+          {{ doc("stg_salesforce_deel_leads__lead_created_at") }}
+
+      - name: account_user_created_at
+        description: |
+          {{ doc("int_account_users__account_user_created_at") }}
+        data_tests:
+          - not_null

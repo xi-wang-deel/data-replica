@@ -1,0 +1,43 @@
+# int_account_users
+
+{% docs int_account_users__account_user_id %}
+Surrogate key of based on contact_id | lead_id
+{% enddocs %}
+
+{% docs int_account_users__account_id %}
+account_id tied to the user's Contact on Salesforce
+{% enddocs %}
+
+{% docs int_account_users__organization_id %}
+organization tied to the Contact's account on Salesforce
+{% enddocs %}
+
+{% docs int_account_users__hubspot_id %}
+Hubspot ID of the user's Contact if he/she has one, otherwise from their Lead
+{% enddocs %}
+
+{% docs int_account_users__amplitude_device_id %}
+Amplitude Device ID of the user's Contact if he/she has one, otherwise from their Lead. Used for connecting users to their 
+touch-points from Amplitude
+{% enddocs %}
+
+{% docs int_account_users__amplitude_session_id %}
+Amplitude Session ID of the user's Contact if he/she has one, otherwise from their Lead. Used for connecting users to their 
+touch-points from Amplitude
+{% enddocs %}
+
+{% docs int_account_users__deel_user_id %}
+Deel User ID tied to the user's Contact on Deel admin, matched on email and last organization ID
+{% enddocs %}
+
+{% docs int_account_users__deel_client_profile_id %}
+Client Profile ID tied to the user's Contact on Deel admin, matched on email and last organization ID
+{% enddocs %}
+
+{% docs int_account_users__account_user_email %}
+Email of the user's Contact if he/she has one, otherwise from their Lead
+{% enddocs %}
+
+{% docs int_account_users__account_user_created_at %}
+The creation timestamp of the user's Contact or Lead, whichever is first
+{% enddocs %}
