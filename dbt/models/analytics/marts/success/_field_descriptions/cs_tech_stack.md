@@ -1,0 +1,246 @@
+# cs_tech_stack
+
+{% docs cs_tech_stack__unique_key %}
+Unique key of the model, granular to reporting date & organization ID.
+{% enddocs %}
+
+{% docs cs_tech_stack__account_id %}
+Organization identifier in Salesforce.
+{% enddocs %}
+
+{% docs cs_tech_stack__organization_id %}
+Organization identifier (internal).
+{% enddocs %}
+
+{% docs cs_tech_stack__csm_id_current %}
+Identifier for the organization's current CSM.
+{% enddocs %}
+
+{% docs cs_tech_stack__csm_id %}
+Identifier for the organization's current CSM.
+{% enddocs %}
+
+{% docs cs_tech_stack__reporting_date %}
+Date to which the information on the table refers.
+{% enddocs %}
+
+{% docs cs_tech_stack__last_hris_provider_update %}
+Date of the last change to the HRIS tech stack fields.
+{% enddocs %}
+
+{% docs cs_tech_stack__last_contractor_eor_provider_update %}
+Date of the last change to the Contractor / EOR tech stack field.
+{% enddocs %}
+
+{% docs cs_tech_stack__last_global_payroll_provider_update %}
+Date of the last change to the GP tech stack fields.
+{% enddocs %}
+
+{% docs cs_tech_stack__last_domestic_payroll_provider_update %}
+Date of the last change to the DP tech stack fields.
+{% enddocs %}
+
+{% docs cs_tech_stack__is_hris_provider_known %}
+Flag stating whether or not the organization's HRIS provider is known.
+{% enddocs %}
+
+{% docs cs_tech_stack__is_contractor_eor_provider_known %}
+Flag stating whether or not the organization's Contractor / EOR provider is known.
+{% enddocs %}
+
+{% docs cs_tech_stack__is_global_payroll_provider_known %}
+Flag stating whether or not the organization's GP provider is known.
+{% enddocs %}
+
+{% docs cs_tech_stack__is_domestic_payroll_provider_known %}
+Flag stating whether or not the organization's DP provider is known.
+{% enddocs %}
+
+{% docs cs_tech_stack__is_last_hris_provider_update_more_than_6_months_old %}
+Flag stating whether or not the date of the last change to the HRIS tech stack fields is more than 6 months in the past.
+{% enddocs %}
+
+{% docs cs_tech_stack__is_last_contractor_eor_provider_update_more_than_6_months_old %}
+Flag stating whether or not the date of the last change to the Contractor / EOR tech stack fields is more than 6 months in the past.
+{% enddocs %}
+
+{% docs cs_tech_stack__is_last_global_payroll_provider_update_more_than_6_months_old %}
+Flag stating whether or not the date of the last change to the GP tech stack fields is more than 6 months in the past.
+{% enddocs %}
+
+{% docs cs_tech_stack__is_last_domestic_payroll_provider_update_more_than_6_months_old %}
+Flag stating whether or not the date of the last change to the DP tech stack fields is more than 6 months in the past.
+{% enddocs %}
+
+{% docs cs_tech_stack__is_hris_provider_major_competitor %}
+Flag to determine whether or not the organization's HRIS provider is one of our main competitors (ADP, Bamboo, BUK, HiBob, Namely, Oracle, Personio, Rippling, Sage, SAP SuccessFactors, Sapling, UKG, Workday).
+{% enddocs %}
+
+{% docs cs_tech_stack__is_hris_provider_deel %}
+Flag to determine whether or not the organization's HRIS provider is Deel.
+{% enddocs %}
+
+{% docs cs_tech_stack__is_contractor_eor_provider_major_competitor %}
+Flag to determine whether or not the organization's Contractor / EOR provider is one of our main competitors (Atlas, Globalization Partners, Gusto, Lano, Multiplier, OnTop, Papaya, People 2.0, Remote, Rippling, Safeguard, Velocity Global, Workmotion).
+{% enddocs %}
+
+{% docs cs_tech_stack__is_contractor_eor_provider_deel %}
+Flag to determine whether or not the organization's Contractor / EOR provider is Deel.
+{% enddocs %}
+
+{% docs cs_tech_stack__is_global_payroll_provider_major_competitor %}
+Flag to determine whether or not the organization's GP provider is one of our main competitors (ADP Celergo, Bluemarble, BUK, Cloudpay, KPMG, Mazars, Oyster, Papaya, Paygroup, PWC, Rippling, Workday).
+{% enddocs %}
+
+{% docs cs_tech_stack__is_global_payroll_provider_deel %}
+Flag to determine whether or not the organization's GP provider is Deel.
+{% enddocs %}
+
+{% docs cs_tech_stack__is_domestic_payroll_provider_major_competitor %}
+Flag to determine whether or not the organization's DP provider is one of our main competitors (ADP, BUK, Gusto, JustWorks, Paychex, Paycor, Paylocity, Quickbooks Payroll, Rippling, Trinet, Workday, Zenefits).
+{% enddocs %}
+
+{% docs cs_tech_stack__is_domestic_payroll_provider_deel %}
+Flag to determine whether or not the organization's DP provider is Deel.
+{% enddocs %}
+
+{% docs cs_tech_stack__has_major_competitor %}
+Flag to determine whether or not the organization uses any major competitor across their tech stack.
+{% enddocs %}
+
+{% docs cs_tech_stack__has_deel %}
+Flag to determine whether or not the organization uses Deel across their tech stack.
+{% enddocs %}
+
+{% docs cs_tech_stack__csm_name_current %}
+Name of the organization's current CSM.
+{% enddocs %}
+
+{% docs cs_tech_stack__csm_manager_name_current %}
+Name of the manager of the organization's current CSM.
+{% enddocs %}
+
+{% docs cs_tech_stack__csm_segment_current %}
+Organization's current segment.
+{% enddocs %}
+
+{% docs cs_tech_stack__csm_name %}
+Name of the organization's CSM at the reporting date.
+{% enddocs %}
+
+{% docs cs_tech_stack__csm_manager_name %}
+Name of the manager of the organization's CSM at the reporting date.
+{% enddocs %}
+
+{% docs cs_tech_stack__csm_segment %}
+Organization's segment at the reporting date.
+{% enddocs %}
+
+{% docs cs_tech_stack__hris_provider_main %}
+Main CSM input for HRIS provider.
+{% enddocs %}
+
+{% docs cs_tech_stack__hris_provider_other %}
+Secondary CSM input for HRIS provider (used to provide more detail when the provider is not deel / one of our main competitors).
+{% enddocs %}
+
+{% docs cs_tech_stack__hris_provider_final %}
+Concatenation of hris_provider_main and hris_provider_other, defaulting either of them to null if there is no information.
+{% enddocs %}
+
+{% docs cs_tech_stack__hris_provider_final_clean %}
+Normalisation of HRIS provider input, as well as allocation to a group; in case there are multiple providers, it is either grouped under a separate group (‘3. competitor - (multiple)’) or allocated to a major competitor (if it exists).
+{% enddocs %}
+
+{% docs cs_tech_stack__hris_provider_final_clean_aggregated %}
+Aggregation of HRIS provider input: all competitors are grouped under ‘3. competitor’ and major competitors under ‘4. major competitor.
+{% enddocs %}
+
+{% docs cs_tech_stack__contractor_eor_provider %}
+Main CSM input for Contractor / EOR provider.
+{% enddocs %}
+
+{% docs cs_tech_stack__contractor_eor_provider_final %}
+Defaulting contractor_eor_provider to null if there is no information.
+{% enddocs %}
+
+{% docs cs_tech_stack__contractor_eor_provider_final_clean %}
+Normalisation of Contractor / EOR provider input, as well as allocation to a group; in case there are multiple providers, it is either grouped under a separate group (‘3. competitor - (multiple)’) or allocated to a major competitor (if it exists).
+{% enddocs %}
+
+{% docs cs_tech_stack__contractor_eor_provider_final_clean_aggregated %}
+Aggregation of Contractor / EOR provider input: all competitors are grouped under ‘3. competitor’ and major competitors under ‘4. major competitor.
+{% enddocs %}
+
+{% docs cs_tech_stack__global_payroll_provider_main %}
+Main CSM input for GP provider.
+{% enddocs %}
+
+{% docs cs_tech_stack__global_payroll_provider_other %}
+Secondary CSM input for GP provider (used to provide more detail when the provider is not deel / one of our main competitors).
+{% enddocs %}
+
+{% docs cs_tech_stack__global_payroll_provider_final %}
+Concatenation of global_provider_main and global_provider_other, defaulting either of them to null if there is no information.
+{% enddocs %}
+
+{% docs cs_tech_stack__global_payroll_provider_final_clean %}
+Normalisation of GP provider input, as well as allocation to a group; in case there are multiple providers, it is either grouped under a separate group (‘3. competitor - (multiple)’) or allocated to a major competitor (if it exists).
+{% enddocs %}
+
+{% docs cs_tech_stack__global_payroll_provider_final_clean_aggregated %}
+Aggregation of GP provider input: all competitors are grouped under ‘3. competitor’ and major competitors under ‘4. major competitor.
+{% enddocs %}
+
+{% docs cs_tech_stack__domestic_payroll_provider_main %}
+Main CSM input for DP provider.
+{% enddocs %}
+
+{% docs cs_tech_stack__domestic_payroll_provider_other %}
+Secondary CSM input for DP provider (used to provide more detail when the provider is not deel / one of our main competitors).
+{% enddocs %}
+
+{% docs cs_tech_stack__domestic_payroll_provider_final %}
+Concatenation of domestic_provider_main and domestic_provider_other, defaulting either of them to null if there is no information.
+{% enddocs %}
+
+{% docs cs_tech_stack__domestic_payroll_provider_final_clean %}
+Normalisation of DP provider input, as well as allocation to a group; in case there are multiple providers, it is either grouped under a separate group (‘3. competitor - (multiple)’) or allocated to a major competitor (if it exists).
+{% enddocs %}
+
+{% docs cs_tech_stack__domestic_payroll_provider_final_clean_aggregated %}
+Aggregation of DP provider input: all competitors are grouped under ‘3. competitor’ and major competitors under ‘4. major competitor.
+{% enddocs %}
+
+{% docs cs_tech_stack__days_since_last_hris_provider_update %}
+Number of days between the date of the last change to the HRIS tech stack fields and the reporting date.
+{% enddocs %}
+
+{% docs cs_tech_stack__days_since_last_contractor_eor_provider_update %}
+Number of days between the date of the last change to the Contractor / EOR tech stack field and the reporting date.
+{% enddocs %}
+
+{% docs cs_tech_stack__days_since_last_global_payroll_provider_update %}
+Number of days between the date of the last change to the GP tech stack fields and the reporting date.
+{% enddocs %}
+
+{% docs cs_tech_stack__days_since_last_domestic_payroll_provider_update %}
+Number of days between the date of the last change to the DP tech stack fields and the reporting date.
+{% enddocs %}
+
+{% docs cs_tech_stack__tech_stack_completion %}
+Percentage of known tech stack.
+{% enddocs %}
+
+{% docs cs_tech_stack__data_score %}
+Score for tech stack data availability and accuracy (1 point for each of the 4 tech stack fields, if correctly filled in).
+{% enddocs %}
+
+{% docs cs_tech_stack__risk_score %}
+Score for (lack of) churn risk (1 point for each of the 4 tech stack fields, if they are not one of the main competitors).
+{% enddocs %}
+
+{% docs cs_tech_stack__tech_stack_score %}
+Final tech stack score, consisting of the sum of the data_score and risk_score.
+{% enddocs %}
+

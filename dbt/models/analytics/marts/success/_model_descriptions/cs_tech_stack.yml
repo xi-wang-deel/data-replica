@@ -1,0 +1,256 @@
+version: 1
+
+models:
+  - name: cs_tech_stack
+    config:
+      group: customer_success
+    description: |
+      This table represents a daily view on our clients' Tech Stack (HRIS provider, Contractor / EOR provider, GP provider, DP provider).
+      The main goal behind this table is to shed light on our clients’ tech stack in order to assess churn risk (especially high when clients are using major competitors) and identify consolidation opportunities.
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("cs_tech_stack__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: account_id
+        description: |
+          {{ doc("cs_tech_stack__account_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("cs_tech_stack__organization_id") }}
+
+      - name: csm_id_current
+        description: |
+          {{ doc("cs_tech_stack__csm_id_current") }}
+
+      - name: csm_id
+        description: |
+          {{ doc("cs_tech_stack__csm_id") }}
+
+      - name: reporting_date
+        description: |
+          {{ doc("cs_tech_stack__reporting_date") }}
+
+      - name: last_hris_provider_update
+        description: |
+          {{ doc("cs_tech_stack__last_hris_provider_update") }}
+
+      - name: last_contractor_eor_provider_update
+        description: |
+          {{ doc("cs_tech_stack__last_contractor_eor_provider_update") }}
+
+      - name: last_global_payroll_provider_update
+        description: |
+          {{ doc("cs_tech_stack__last_global_payroll_provider_update") }}
+
+      - name: last_domestic_payroll_provider_update
+        description: |
+          {{ doc("cs_tech_stack__last_domestic_payroll_provider_update") }}
+
+      - name: is_hris_provider_known
+        description: |
+          {{ doc("cs_tech_stack__is_hris_provider_known") }}
+
+      - name: is_contractor_eor_provider_known
+        description: |
+          {{ doc("cs_tech_stack__is_contractor_eor_provider_known") }}
+
+      - name: is_global_payroll_provider_known
+        description: |
+          {{ doc("cs_tech_stack__is_global_payroll_provider_known") }}
+
+      - name: is_domestic_payroll_provider_known
+        description: |
+          {{ doc("cs_tech_stack__is_domestic_payroll_provider_known") }}
+
+      - name: is_last_hris_provider_update_more_than_6_months_old
+        description: |
+          {{ doc("cs_tech_stack__is_last_hris_provider_update_more_than_6_months_old") }}
+
+      - name: is_last_contractor_eor_provider_update_more_than_6_months_old
+        description: |
+          {{ doc("cs_tech_stack__is_last_contractor_eor_provider_update_more_than_6_months_old") }}
+
+      - name: is_last_global_payroll_provider_update_more_than_6_months_old
+        description: |
+          {{ doc("cs_tech_stack__is_last_global_payroll_provider_update_more_than_6_months_old") }}
+
+      - name: is_last_domestic_payroll_provider_update_more_than_6_months_old
+        description: |
+          {{ doc("cs_tech_stack__is_last_domestic_payroll_provider_update_more_than_6_months_old") }}
+
+      - name: is_hris_provider_major_competitor
+        description: |
+          {{ doc("cs_tech_stack__is_hris_provider_major_competitor") }}
+
+      - name: is_hris_provider_deel
+        description: |
+          {{ doc("cs_tech_stack__is_hris_provider_deel") }}
+
+      - name: is_contractor_eor_provider_major_competitor
+        description: |
+          {{ doc("cs_tech_stack__is_contractor_eor_provider_major_competitor") }}
+
+      - name: is_contractor_eor_provider_deel
+        description: |
+          {{ doc("cs_tech_stack__is_contractor_eor_provider_deel") }}
+
+      - name: is_global_payroll_provider_major_competitor
+        description: |
+          {{ doc("cs_tech_stack__is_global_payroll_provider_major_competitor") }}
+
+      - name: is_global_payroll_provider_deel
+        description: |
+          {{ doc("cs_tech_stack__is_global_payroll_provider_deel") }}
+
+      - name: is_domestic_payroll_provider_major_competitor
+        description: |
+          {{ doc("cs_tech_stack__is_domestic_payroll_provider_major_competitor") }}
+
+      - name: is_domestic_payroll_provider_deel
+        description: |
+          {{ doc("cs_tech_stack__is_domestic_payroll_provider_deel") }}
+
+      - name: has_major_competitor
+        description: |
+          {{ doc("cs_tech_stack__has_major_competitor") }}
+
+      - name: has_deel
+        description: |
+          {{ doc("cs_tech_stack__has_deel") }}
+
+      - name: csm_name_current
+        description: |
+          {{ doc("cs_tech_stack__csm_name_current") }}
+
+      - name: csm_manager_name_current
+        description: |
+          {{ doc("cs_tech_stack__csm_manager_name_current") }}
+
+      - name: csm_segment_current
+        description: |
+          {{ doc("cs_tech_stack__csm_segment_current") }}
+
+      - name: csm_name
+        description: |
+          {{ doc("cs_tech_stack__csm_name") }}
+
+      - name: csm_manager_name
+        description: |
+          {{ doc("cs_tech_stack__csm_manager_name") }}
+
+      - name: csm_segment
+        description: |
+          {{ doc("cs_tech_stack__csm_segment") }}
+
+      - name: hris_provider_main
+        description: |
+          {{ doc("cs_tech_stack__hris_provider_main") }}
+
+      - name: hris_provider_other
+        description: |
+          {{ doc("cs_tech_stack__hris_provider_other") }}
+
+      - name: hris_provider_final
+        description: |
+          {{ doc("cs_tech_stack__hris_provider_final") }}
+
+      - name: hris_provider_final_clean
+        description: |
+          {{ doc("cs_tech_stack__hris_provider_final_clean") }}
+      
+      - name: hris_provider_final_clean_aggregated
+        description: |
+          {{ doc("cs_tech_stack__hris_provider_final_clean_aggregated") }}
+      
+      - name: contractor_eor_provider
+        description: |
+          {{ doc("cs_tech_stack__contractor_eor_provider") }}
+
+      - name: contractor_eor_provider_final
+        description: |
+          {{ doc("cs_tech_stack__contractor_eor_provider_final") }}
+
+      - name: contractor_eor_provider_final_clean
+        description: |
+          {{ doc("cs_tech_stack__contractor_eor_provider_final_clean") }}
+      
+      - name: contractor_eor_provider_final_clean_aggregated
+        description: |
+          {{ doc("cs_tech_stack__contractor_eor_provider_final_clean_aggregated") }}
+
+      - name: global_payroll_provider_main
+        description: |
+          {{ doc("cs_tech_stack__global_payroll_provider_main") }}
+
+      - name: global_payroll_provider_other
+        description: |
+          {{ doc("cs_tech_stack__global_payroll_provider_other") }}
+
+      - name: global_payroll_provider_final
+        description: |
+          {{ doc("cs_tech_stack__global_payroll_provider_final") }}
+
+      - name: global_payroll_provider_final_clean
+        description: |
+          {{ doc("cs_tech_stack__global_payroll_provider_final_clean") }}
+      
+      - name: global_payroll_provider_final_clean_aggregated
+        description: |
+          {{ doc("cs_tech_stack__global_payroll_provider_final_clean_aggregated") }}
+
+      - name: domestic_payroll_provider_main
+        description: |
+          {{ doc("cs_tech_stack__domestic_payroll_provider_main") }}
+
+      - name: domestic_payroll_provider_other
+        description: |
+          {{ doc("cs_tech_stack__domestic_payroll_provider_other") }}
+
+      - name: domestic_payroll_provider_final
+        description: |
+          {{ doc("cs_tech_stack__domestic_payroll_provider_final") }}
+
+      - name: domestic_payroll_provider_final_clean
+        description: |
+          {{ doc("cs_tech_stack__domestic_payroll_provider_final_clean") }}
+      
+      - name: domestic_payroll_provider_final_clean_aggregated
+        description: |
+          {{ doc("cs_tech_stack__domestic_payroll_provider_final_clean_aggregated") }}
+
+      - name: days_since_last_hris_provider_update
+        description: |
+          {{ doc("cs_tech_stack__days_since_last_hris_provider_update") }}
+      
+      - name: days_since_last_contractor_eor_provider_update
+        description: |
+          {{ doc("cs_tech_stack__days_since_last_contractor_eor_provider_update") }}
+
+      - name: days_since_last_global_payroll_provider_update
+        description: |
+          {{ doc("cs_tech_stack__days_since_last_global_payroll_provider_update") }}
+
+      - name: days_since_last_domestic_payroll_provider_update
+        description: |
+          {{ doc("cs_tech_stack__days_since_last_domestic_payroll_provider_update") }}
+
+      - name: tech_stack_completion
+        description: |
+          {{ doc("cs_tech_stack__tech_stack_completion") }}
+
+      - name: data_score
+        description: |
+          {{ doc("cs_tech_stack__data_score") }}
+
+      - name: risk_score
+        description: |
+          {{ doc("cs_tech_stack__risk_score") }}
+      
+      - name: tech_stack_score
+        description: |
+          {{ doc("cs_tech_stack__tech_stack_score") }}
