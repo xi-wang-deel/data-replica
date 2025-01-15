@@ -33,6 +33,7 @@ include: "../views/dbt_postgres_rds/dim_team.view.lkml"
 include: "../views/dbt_postgres_rds/fact_invoices.view.lkml"
 include: "../views/dbt_postgres_rds/fact_screenings.view.lkml"
 include: "../views/dbt_postgres_rds/fact_cdd2_screenings.view.lkml"
+include: "../views/dbt_postgres_rds/dim_user.view.lkml"
 
 include: "../views/dbt_product/base/dim_organization_all_document_status.view.lkml"
 include: "../views/dbt_product/base/dim_signup_and_onboarding_entities.view.lkml"
@@ -163,7 +164,6 @@ explore: eor_offcycle_payroll_requests {
     type: left_outer
     relationship: one_to_many
     sql_on: ${eor_offcycle_payroll_requests.one_off_payment_id} = ${eor_adjustment_requests.one_off_payment_id} ;;
-    fields: [adjustment_request_id, payroll_report_column_system_name, created_date, last_verified_date, last_verifier_email, adjustment_category_group_name, last_verification_escalation_description, last_verification_escalation_reason]
   }
 
   join: dim_contracts {
@@ -171,7 +171,6 @@ explore: eor_offcycle_payroll_requests {
     type: left_outer
     relationship: many_to_one
     sql_on: ${eor_offcycle_payroll_requests.contract_oid} = ${dim_contracts.contract_oid} ;;
-    fields: [dim_contracts.client_legal_entity_id]
   }
 
   join: dim_legal_entity {
@@ -179,7 +178,6 @@ explore: eor_offcycle_payroll_requests {
     type: left_outer
     relationship: many_to_one
     sql_on: ${dim_contracts.client_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
-    fields: [dim_legal_entity.legal_entity_name]
   }
 
   join: fact_payroll_cycles {
@@ -189,7 +187,30 @@ explore: eor_offcycle_payroll_requests {
     sql_on: ${eor_offcycle_payroll_requests.payroll_event_id} = ${fact_payroll_cycles.payroll_event_id} ;;
   }
 
+  join: gross_to_net_payroll_reports {
+    view_label: "G2N Report Information"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${eor_offcycle_payroll_requests.payroll_event_id} = ${gross_to_net_payroll_reports.payroll_event_external_id} ;;
+  }
+
+  join: dim_user {
+    view_label: "G2N Updater User"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${gross_to_net_payroll_reports.updater_id} = ${dim_user.user_id} ;;
+    fields: [dim_user.email]
+  }
+
+  join: fact_payout_packages {
+    view_label: "Payout Package Information"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${eor_offcycle_payroll_requests.payroll_event_id} = ${fact_payout_packages.payroll_event_id} ;;
+  }
+
 }
+
 
 explore: employee_tax_documents {
   label: "Employee Tax Documents"

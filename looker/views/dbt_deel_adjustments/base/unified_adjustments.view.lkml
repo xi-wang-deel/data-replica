@@ -134,8 +134,15 @@ view: unified_adjustments {
   dimension: adjustment_amount {
     group_label: "Adjustment Details"
     type: number
-    sql: ${TABLE}.adjustment_amount ;;
-    description: "Adjustment amount"
+    sql: ${TABLE}.original_currency_amount ;;
+    description: "Amount in original currency of adjustment for when it was not the contract currency"
+  }
+
+  dimension: contract_currency_amount {
+    group_label: "Adjustment Details"
+    type: number
+    sql: ${TABLE}.contract_currency_amount ;;
+    description: "Amount of adjustment on contract currency"
   }
 
   dimension: integration_id {

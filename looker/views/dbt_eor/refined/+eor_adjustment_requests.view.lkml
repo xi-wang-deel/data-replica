@@ -15,7 +15,6 @@ view: +eor_adjustment_requests {
     description: "Parameter utilized to switch between various adjustment dimensions."
     type: unquoted
     allowed_value: {label: "Aggregate" value: "none"}
-    allowed_value: {label: "Employment Country" value: "country"}
     allowed_value: {label: "Adjustment Category Group" value: "category_group"}
     allowed_value: {label: "Adjustment Category" value: "category"}
     allowed_value: {label: "Escalation Reason" value: "escalation_reason"}
@@ -36,8 +35,6 @@ view: +eor_adjustment_requests {
             ${adjustment_category_group_name}
           {% elsif grouping._parameter_value == 'category' %}
             ${adjustment_category_name}
-          {% elsif grouping._parameter_value == 'country' %}
-            ${eor_contracts_base.employment_country}
           {% elsif grouping._parameter_value == 'escalation_reason' %}
             ${last_verification_escalation_reason}
           {% elsif grouping._parameter_value == 'none' %}

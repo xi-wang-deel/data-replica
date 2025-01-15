@@ -33,6 +33,11 @@ view: eor_adjustment_requests {
     sql: ${TABLE}."ADJUSTER_TYPE" ;;
   }
 
+  dimension: adjustment_type {
+    type: string
+    sql: ${TABLE}.adjustment_type ;;
+  }
+
   dimension: adjustment_category_id {
     type: string
     sql: ${TABLE}."ADJUSTMENT_CATEGORY_ID" ;;
@@ -49,10 +54,19 @@ view: eor_adjustment_requests {
     sql: ${TABLE}."ONE_OFF_PAYMENT_ID" ;;
   }
 
-  dimension: amount {
+  dimension: contract_currency_amount {
     type: number
-    sql: ${TABLE}."AMOUNT" ;;
+    sql: ${TABLE}.contract_currency_amount ;;
+    value_format: "$#.00;($#.00)"
   }
+
+  dimension: original_currency_amount {
+    type: number
+    sql: ${TABLE}.original_currency_amount ;;
+    value_format: "$#.00;($#.00)"
+  }
+
+
 
   dimension: amount_usd {
     type: number
@@ -132,11 +146,6 @@ view: eor_adjustment_requests {
   dimension: contract_currency {
     type: string
     sql: ${TABLE}."CONTRACT_CURRENCY" ;;
-  }
-
-  dimension: original_value {
-    type: number
-    sql: ${TABLE}."ORIGINAL_VALUE" ;;
   }
 
   dimension: payroll_event_id {
@@ -417,7 +426,7 @@ view: eor_adjustment_requests {
     label: "PRM/Admin Expense Link"
     type: string
     sql: case when legacy_eor_adjustment_id is not null then concat('https://admin.deel.network/payroll/eor/expenses/', ${legacy_eor_adjustment_id})
-        else concat('https://prm.deel.com/verify-expenses/', ${adjustment_request_oid}) end ;;
+      else concat('https://prm.deel.com/verify-expenses/', ${adjustment_request_oid}) end ;;
   }
 
   dimension: is_verified_by_bop {
@@ -530,7 +539,7 @@ view: eor_adjustment_requests {
   measure: requires_clarification_new_supporting_docs {
     label: "Count Adjustments with Clarification Requested"
     description: "This measure counts the expenses that have required clarification during the approval proccess.
-      It only applies after 2023-09-12, when new supporting docs flow is live."
+    It only applies after 2023-09-12, when new supporting docs flow is live."
     type: count
     filters: [count_requires_clarification_new_supporting_docs : ">0"]
     drill_fields: [request_details*, expense_request_details*]
