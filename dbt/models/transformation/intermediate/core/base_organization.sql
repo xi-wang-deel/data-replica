@@ -253,38 +253,34 @@ poc_aggregated as ( -- combine the assigned and default POCs, preferring the ass
             on poc_default.organization_id = poc_assigned.organization_id
 ),
 
-first_revenue_per_org as (
+revenue_dates_per_org as ( -- Defines the first ever revenue and the latest SaaS revenue dates per Org
     select
-        organization_id,
-        min(revenue_date) as min_revenue_date
-    from {{ ref('fact_revenues_base') }}
+        rb.organization_id,
+        min(rb.revenue_date) as min_revenue_date,
+        max(iff(rs.is_saas, rb.revenue_date, null)) as last_saas_revenue_date
+    from {{ ref('fact_revenues_base') }} as rb
+        left join {{ ref('stg_deel_revenue__revenue_streams') }} as rs
+            on rb.revenue_stream_id = rs.revenue_stream_id
     group by 1
 ),
 
-churn_input as (
-    select
-        revenues.organization_id,
-        max(revenues.revenue_date) as last_saas_revenue_date
-    from
-        {{ ref('fact_revenues_base') }} as revenues
-        inner join {{ ref('stg_deel_revenue__revenue_streams') }} as r_stream
-            on
-                revenues.revenue_stream_id = r_stream.revenue_stream_id
-    where
-        r_stream.is_saas = true
-        and (revenues.contract_id is not null or r_stream.revenue_category in ('Deel Plugins', 'PEO Revenues'))
-        -- Deel Plugins and PEO Revenues are saas revenue sources, which don't have contract_id associated to them. todo: to be rework once we refactor the churn models based on the new SSOT for churn -- Deel Engage (soon to be renamed Deel Plugins) don't have contract_id associated to it
-    group by 1
-),
-
-last_churn_month as (
+churn_input as ( -- Defines if org is churned in the current month
     select
         organization_id,
-        max(analysed_month) as max_churn_month
-    from {{ ref('int_churn_and_retention') }}
+        saas_revenue_activity_type in ('churn', 'churned') as is_churn
+    from {{ ref('int_retention_organization_monthly') }}
     where
-        analysed_month < date_trunc(month, current_date())
-        and organization_activity_type = 'churn'
+        reporting_month = date_trunc('month', current_date)
+),
+
+last_churn_month as ( -- Gets the the month which each org churned for the latest time
+    select
+        organization_id,
+        max(reporting_month) as max_churn_month
+    from {{ ref('int_retention_organization_monthly') }}
+    where
+        reporting_month < date_trunc(month, current_date())
+        and saas_revenue_activity_type = 'churn'
     group by 1
 ),
 
@@ -695,16 +691,7 @@ final as (
         org.has_insights_enabled,
         abe.organization_id is not null as is_auto_billing_enabled,
         coalesce(abe.is_autopay_enabled, false) as is_autopay_enabled,
-        case
-            when ci.last_saas_revenue_date is null then null
-            when
-                date_trunc(
-                    'month', ci.last_saas_revenue_date
-                ) < date_trunc(
-                    'month', current_timestamp() - interval '2 months'
-                ) then true
-            else false
-        end as is_churn,
+        ci.is_churn,
         apiu.organization_id is not null as is_using_api,
         iff(tfrt.organization_id is not null, true, false) as is_tfour_release,
         coalesce(tc.organization_id is not null, false) as is_trading_company,
@@ -731,9 +718,11 @@ final as (
         pa.is_deel_engage_career_enabled,
         pa.is_deel_engage_surveys_enabled,
         coalesce(
-            pa.is_deel_engage_career_enabled, pa.is_deel_engage_learning_enabled, pa.is_deel_engage_performance_enabled, is_deel_engage_surveys_enabled
-        )
-            as is_deel_engage_enabled,
+            pa.is_deel_engage_career_enabled,
+            pa.is_deel_engage_learning_enabled,
+            pa.is_deel_engage_performance_enabled,
+            pa.is_deel_engage_surveys_enabled
+        ) as is_deel_engage_enabled,
         usp.usp_enabled_at is not null as is_usp_enabled,
         org.is_deel_it_enabled,
         equity.has_equity,
@@ -786,9 +775,9 @@ final as (
         falpipo.last_payment_date,
         falpipo.first_prepaid_invoice_payment_date,
         falpipo.last_prepaid_invoice_payment_date,
-        ci.last_saas_revenue_date,
+        rdpo.last_saas_revenue_date,
         lcm.max_churn_month,
-        frpo.min_revenue_date,
+        rdpo.min_revenue_date,
 
         -- Timestamps
         ocp.churn_predicted_at,
@@ -912,8 +901,8 @@ final as (
             on org.organization_id = dd_settings.organization_id
         left join engage_active_apps as eaa
             on org.organization_id = eaa.organization_id
-        left join first_revenue_per_org as frpo
-            on org.organization_id = frpo.organization_id
+        left join revenue_dates_per_org as rdpo
+            on org.organization_id = rdpo.organization_id
         left join org_credit_window as ow
             on org.organization_id = ow.organization_id
         left join vitally
