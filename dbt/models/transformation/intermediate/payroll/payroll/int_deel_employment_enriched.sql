@@ -43,6 +43,7 @@ active_employment_payroll_setting as (
     where
         eps.deactivated_at is null
         and ps.is_payroll_entity_setting_active
+    qualify row_number() over (partition by eps.employment_id order by eps.effective_date desc) = 1
 ),
 
 /*
