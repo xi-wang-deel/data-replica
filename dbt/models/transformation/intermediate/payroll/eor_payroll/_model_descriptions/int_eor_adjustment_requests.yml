@@ -3,21 +3,287 @@ version: 2
 models:
   - name: int_eor_adjustment_requests
     config:
-      group: eor
+      group: payroll
     description:  |
 
       Intermediate model consolidating EOR adjustment requests
 
     columns:
       - name: adjustment_request_id
+        description: |
+          {{ doc("int_eor_adjustment_requests__adjustment_request_id") }}
         data_tests:
           - unique
           - not_null
 
-      - name: legacy_eor_adjustment_id
+      - name: adjuster_profile_id
         description: |
-          {{ doc("stg_deel_adjustments__adjustments__legacy_eor_adjustment_id") }}
+          {{ doc("int_eor_adjustment_requests__adjuster_profile_id") }}
+
+      - name: adjustment_category_id
+        description: |
+          {{ doc("int_eor_adjustment_requests__adjustment_category_id") }}
 
       - name: adjustment_request_oid
         description: |
-          {{ doc("stg_deel_adjustments__adjustments__adjustment_request_oid") }}
+          {{ doc("int_eor_adjustment_requests__adjustment_request_oid") }}
+
+      - name: bop_first_verified_by_user_id
+        description: |
+          {{ doc("int_eor_adjustment_requests__bop_first_verified_by_user_id") }}
+
+      - name: eor_contract_id
+        description: |
+          {{ doc("int_eor_adjustment_requests__eor_contract_id") }}
+
+      - name: expensify_id
+        description: |
+          {{ doc("int_eor_adjustment_requests__expensify_id") }}
+
+      - name: fixed_adjustment_id
+        description: |
+          {{ doc("int_eor_adjustment_requests__fixed_adjustment_id") }}
+
+      - name: hourly_report_id
+        description: |
+          {{ doc("int_eor_adjustment_requests__hourly_report_id") }}
+
+      - name: last_verified_by_user_id
+        description: |
+          {{ doc("int_eor_adjustment_requests__last_verified_by_user_id") }}
+
+      - name: legacy_eor_adjustment_id
+        description: |
+          {{ doc("int_eor_adjustment_requests__legacy_eor_adjustment_id") }}
+
+      - name: one_off_payment_id
+        description: |
+          {{ doc("int_eor_adjustment_requests__one_off_payment_id") }}
+
+      - name: payroll_event_adjustment_id
+        description: |
+          {{ doc("int_eor_adjustment_requests__payroll_event_adjustment_id") }}
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("int_eor_adjustment_requests__payroll_event_id") }}
+
+      - name: payroll_report_column_id
+        description: |
+          {{ doc("int_eor_adjustment_requests__payroll_report_column_id") }}
+
+      - name: recurring_adjustment_request_id
+        description: |
+          {{ doc("int_eor_adjustment_requests__recurring_adjustment_request_id") }}
+
+      - name: reviewer_profile_id
+        description: |
+          {{ doc("int_eor_adjustment_requests__reviewer_profile_id") }}
+
+      - name: s3_file_id
+        description: |
+          {{ doc("int_eor_adjustment_requests__s3_file_id") }}
+
+      - name: adjuster_type
+        description: |
+          {{ doc("int_eor_adjustment_requests__adjuster_type") }}
+
+      - name: adjustment_category_group_name
+        description: |
+          {{ doc("int_eor_adjustment_requests__adjustment_category_group_name") }}
+
+      - name: adjustment_category_name
+        description: |
+          {{ doc("int_eor_adjustment_requests__adjustment_category_name") }}
+
+      - name: adjustment_title
+        description: |
+          {{ doc("int_eor_adjustment_requests__adjustment_title") }}
+
+      - name: amount_usd
+        description: |
+          {{ doc("int_eor_adjustment_requests__amount_usd") }}
+
+      - name: bop_first_verification_description
+        description: |
+          {{ doc("int_eor_adjustment_requests__bop_first_verification_description") }}
+
+      - name: bop_first_verification_reason
+        description: |
+          {{ doc("int_eor_adjustment_requests__bop_first_verification_reason") }}
+
+      - name: bop_first_verifier_email
+        description: |
+          {{ doc("int_eor_adjustment_requests__bop_first_verifier_email") }}
+
+      - name: contract_currency
+        description: |
+          {{ doc("int_eor_adjustment_requests__contract_currency") }}
+
+      - name: contract_currency_amount
+        description: |
+          {{ doc("int_eor_adjustment_requests__contract_currency_amount") }}
+
+      - name: count_awaiting_review
+        description: |
+          {{ doc("int_eor_adjustment_requests__count_awaiting_review") }}
+
+      - name: count_new_supporting_docs_uploaded
+        description: |
+          {{ doc("int_eor_adjustment_requests__count_new_supporting_docs_uploaded") }}
+
+      - name: count_requires_clarification
+        description: |
+          {{ doc("int_eor_adjustment_requests__count_requires_clarification") }}
+
+      - name: count_requires_clarification_new_supporting_docs
+        description: |
+          {{ doc("int_eor_adjustment_requests__count_requires_clarification_new_supporting_docs") }}
+
+      - name: decline_reason
+        description: |
+          {{ doc("int_eor_adjustment_requests__decline_reason") }}
+
+      - name: description
+        description: |
+          {{ doc("int_eor_adjustment_requests__description") }}
+
+      - name: first_bop_status
+        description: |
+          {{ doc("int_eor_adjustment_requests__first_bop_status") }}
+
+      - name: has_fixed_adjustment_from_quote_flow
+        description: |
+          {{ doc("int_eor_adjustment_requests__has_fixed_adjustment_from_quote_flow") }}
+
+      - name: hours_from_client_review_to_approval_or_now
+        description: |
+          {{ doc("int_eor_adjustment_requests__hours_from_client_review_to_approval_or_now") }}
+
+      - name: hours_from_client_review_to_bop_verification_or_now
+        description: |
+          {{ doc("int_eor_adjustment_requests__hours_from_client_review_to_bop_verification_or_now") }}
+
+      - name: hours_from_client_review_to_first_bop_verification
+        description: |
+          {{ doc("int_eor_adjustment_requests__hours_from_client_review_to_first_bop_verification") }}
+
+      - name: hours_from_client_review_to_last_bop_verification
+        description: |
+          {{ doc("int_eor_adjustment_requests__hours_from_client_review_to_last_bop_verification") }}
+
+      - name: hours_from_ready_to_followup_review_to_approval_or_now
+        description: |
+          {{ doc("int_eor_adjustment_requests__hours_from_ready_to_followup_review_to_approval_or_now") }}
+
+      - name: is_awaiting_1st_review
+        description: |
+          {{ doc("int_eor_adjustment_requests__is_awaiting_1st_review") }}
+
+      - name: is_awaiting_2nd_review
+        description: |
+          {{ doc("int_eor_adjustment_requests__is_awaiting_2nd_review") }}
+
+      - name: is_bop_sla_breached
+        description: |
+          {{ doc("int_eor_adjustment_requests__is_bop_sla_breached") }}
+
+      - name: is_followup_review_sla_breached
+        description: |
+          {{ doc("int_eor_adjustment_requests__is_followup_review_sla_breached") }}
+
+      - name: is_last_verification_done_by_ai
+        description: |
+          {{ doc("int_eor_adjustment_requests__is_last_verification_done_by_ai") }}
+
+      - name: is_on_expenses_board
+        description: |
+          {{ doc("int_eor_adjustment_requests__is_on_expenses_board") }}
+
+      - name: is_payout_package_completed
+        description: |
+          {{ doc("int_eor_adjustment_requests__is_payout_package_completed") }}
+
+      - name: is_recurring
+        description: |
+          {{ doc("int_eor_adjustment_requests__is_recurring") }}
+
+      - name: is_total_processing_time_sla_breached
+        description: |
+          {{ doc("int_eor_adjustment_requests__is_total_processing_time_sla_breached") }}
+
+      - name: last_verification_description
+        description: |
+          {{ doc("int_eor_adjustment_requests__last_verification_description") }}
+
+      - name: last_verification_escalation_description
+        description: |
+          {{ doc("int_eor_adjustment_requests__last_verification_escalation_description") }}
+
+      - name: last_verification_escalation_reason
+        description: |
+          {{ doc("int_eor_adjustment_requests__last_verification_escalation_reason") }}
+
+      - name: last_verification_reason
+        description: |
+          {{ doc("int_eor_adjustment_requests__last_verification_reason") }}
+
+      - name: last_verification_status
+        description: |
+          {{ doc("int_eor_adjustment_requests__last_verification_status") }}
+
+      - name: last_verifier_email
+        description: |
+          {{ doc("int_eor_adjustment_requests__last_verifier_email") }}
+
+      - name: original_currency
+        description: |
+          {{ doc("int_eor_adjustment_requests__original_currency") }}
+
+      - name: original_currency_amount
+        description: |
+          {{ doc("int_eor_adjustment_requests__original_currency_amount") }}
+
+      - name: payroll_event_reference
+        description: |
+          {{ doc("int_eor_adjustment_requests__payroll_event_reference") }}
+
+      - name: payroll_report_column_system_name
+        description: |
+          {{ doc("int_eor_adjustment_requests__payroll_report_column_system_name") }}
+
+      - name: payroll_verification_status
+        description: |
+          {{ doc("int_eor_adjustment_requests__payroll_verification_status") }}
+
+      - name: status
+        description: |
+          {{ doc("int_eor_adjustment_requests__status") }}
+
+      - name: bop_first_verified_at
+        description: |
+          {{ doc("int_eor_adjustment_requests__bop_first_verified_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("int_eor_adjustment_requests__created_at") }}
+
+      - name: last_awaiting_review_verified_at
+        description: |
+          {{ doc("int_eor_adjustment_requests__last_awaiting_review_verified_at") }}
+
+      - name: last_verified_at
+        description: |
+          {{ doc("int_eor_adjustment_requests__last_verified_at") }}
+
+      - name: reviewed_at
+        description: |
+          {{ doc("int_eor_adjustment_requests__reviewed_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("int_eor_adjustment_requests__updated_at") }}
+
+      - name: adjustment_type
+        description: |
+          {{ doc("int_eor_adjustment_requests__adjustment_type") }}

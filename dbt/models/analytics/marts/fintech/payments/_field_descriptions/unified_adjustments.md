@@ -24,10 +24,6 @@
 "Title of adjustment, provided by user"
 {% enddocs %}
 
-{% docs unified_adjustments__amount %}
-""Adjustment amount""
-{% enddocs %}
-
 {% docs unified_adjustments__category_group_label %}
 "Name of the category group."
 {% enddocs %}

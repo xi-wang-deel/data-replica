@@ -75,7 +75,7 @@ forex as (
 final as (
     select
         -- IDs
-        {{ dbt_utils.generate_surrogate_key(['a.adjustments_id', 'a.adjustment_amount', 'a.adjustment_at']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['a.adjustments_id', 'a.original_currency_amount', 'a.adjustment_at']) }} as unique_key,
         a.adjustments_id,
         a.contract_oid,
         a.adjuster_profile_id,
@@ -113,8 +113,9 @@ final as (
         ai.result as ai_review_result,
         ai.category_regulation['boptAction']::text as ai_category_regulation_bopt_action,
         -- Numerics
-        a.adjustment_amount,
-        a.adjustment_amount / forex.fx_rate as adjustment_amount_usd,
+        a.original_currency_amount,
+        a.contract_currency_amount,
+        a.original_currency_amount / forex.fx_rate as adjustment_amount_usd,
         -- Booleans
         lv.is_last_verification_done_by_ai,
         ai.ai_server_response['document_validation']['is_validated']::boolean as is_document_validated_by_ai,

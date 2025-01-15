@@ -32,10 +32,6 @@ Reference to adjustment integration
 ""
 {% enddocs %}
 
-{% docs stg_deel_adjustments__adjustments__amount %}
-Adjustment amount
-{% enddocs %}
-
 {% docs stg_deel_adjustments__adjustments__contract_type %}
 Adjustment contract_type
 {% enddocs %}
@@ -106,4 +102,12 @@ Country for which the adjustment was created.
 
 {% docs stg_deel_adjustments__adjustments__on_demand_payroll_id %}
 Id of ODP the adjustment belongs. Reference to one_demand_payroll.id
+{% enddocs %}
+
+{% docs stg_deel_adjustments__adjustments__original_currency_amount %}
+Amount in original currency of adjustment for when it was not the contract currency
+{% enddocs %}
+
+{% docs stg_deel_adjustments__adjustments__contract_currency_amount %}
+Amount of adjustment on contract currency
 {% enddocs %}

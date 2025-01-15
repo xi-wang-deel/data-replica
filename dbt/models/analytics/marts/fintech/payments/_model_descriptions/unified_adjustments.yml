@@ -36,10 +36,6 @@ models:
         description: |
           {{ doc("unified_adjustments__adjustment_title") }}
 
-      - name: adjustment_amount
-        description: |
-          {{ doc("unified_adjustments__amount") }}
-
       - name: category_group_label
         description: |
           {{ doc("unified_adjustments__category_group_label") }}
@@ -175,3 +171,11 @@ models:
       - name: is_document_validated_by_ai
         description: |
           {{ doc("int_adjustments__is_document_validated_by_ai") }}
+
+      - name: original_currency_amount
+        description: |
+          {{ doc("int_adjustments__original_currency_amount") }}     
+
+      - name: contract_currency_amount
+        description: |
+          {{ doc("int_adjustments__contract_currency_amount") }}          

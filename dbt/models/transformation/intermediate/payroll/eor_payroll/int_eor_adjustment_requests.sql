@@ -164,13 +164,12 @@ final as (
         ar.hourly_report_id,
         -- Strings
         ar.decline_reason,
-        ar.original_currency,
-        ar.adjustment_amount as original_value,
         ar.description,
         ar.adjuster_type,
         ar.adjustment_status as status,
         ar.payroll_verification_status,
         ar.adjustment_title,
+        ar.adjustment_type,
         ac.adjustment_category_label as adjustment_category_name,
         acg.category_group_label as adjustment_category_group_name,
         prc.payroll_report_column_system_name,
@@ -184,12 +183,14 @@ final as (
         fba.bop_first_verification_reason,
         fba.bop_first_verification_description,
         fba.bop_first_verifier_email,
+        ar.original_currency,
         eorc.currency as contract_currency,
         ar.payroll_event_reference,
 
         -- Numerics
-        ar.adjustment_amount as amount,
-        amount / forex.fx_rate as amount_usd,
+        ar.contract_currency_amount,
+        ar.original_currency_amount,
+        round(ar.original_currency_amount / forex.fx_rate, 2) as amount_usd,
         hv.count_requires_clarification,
         hv.count_awaiting_review,
         hv.count_requires_clarification_new_supporting_docs,
@@ -322,7 +323,7 @@ final as (
             on ar.adjustments_id = nsdu.adjustment_request_id
         left join forex
             on
-                eorc.currency = forex.to_currency
+                ar.original_currency = forex.to_currency
                 and forex.conversion_date = date(ar.created_at)
 )
 

@@ -34,10 +34,9 @@ with final as (
         ieor.bop_first_verified_by_user_id,
 
         -- Strings
-        ieor.original_currency,
-        ieor.original_value,
         ieor.description,
         ieor.adjuster_type,
+        ieor.adjustment_type,
         ieor.status,
         ieor.payroll_event_reference,
         ieor.adjustment_title as title,
@@ -57,9 +56,11 @@ with final as (
         ieor.bop_first_verification_description,
         ieor.bop_first_verifier_email,
         ieor.contract_currency,
+        ieor.original_currency,
 
         -- Numerics
-        ieor.amount,
+        ieor.contract_currency_amount,
+        ieor.original_currency_amount,
         ieor.amount_usd,
         ieor.count_requires_clarification,
         ieor.count_awaiting_review,

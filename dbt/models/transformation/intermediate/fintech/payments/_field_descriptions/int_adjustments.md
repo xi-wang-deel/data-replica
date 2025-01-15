@@ -48,10 +48,6 @@ Sequential primary key for the table.
 
 {% enddocs %}
 
-{% docs int_adjustments__amount %}
-Adjustment amount
-{% enddocs %}
-
 {% docs int_adjustments__category_group_label %}
 
 {% enddocs %}
@@ -138,4 +134,12 @@ Category regulation BOPT action
 
 {% docs int_adjustments__is_document_validated_by_ai %}
 True when document was validated by AI
+{% enddocs %}
+
+{% docs int_adjustments__original_currency_amount %}
+Amount in original currency of adjustment for when it was not the contract currency
+{% enddocs %}
+
+{% docs int_adjustments__contract_currency_amount %}
+Amount of adjustment on contract currency
 {% enddocs %}

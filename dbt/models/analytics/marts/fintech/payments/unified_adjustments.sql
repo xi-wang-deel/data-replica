@@ -25,7 +25,7 @@ orgs as (
 final as (
     select
         -- IDs
-        {{ dbt_utils.generate_surrogate_key(['a.adjustments_id', 'a.adjustment_amount', 'a.adjustment_at']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['a.adjustments_id', 'a.original_currency_amount', 'a.adjustment_at']) }} as unique_key,
         a.adjustments_id,
         a.contract_oid,
         a.organization_id,
@@ -61,7 +61,8 @@ final as (
         a.ai_review_result,
         a.ai_category_regulation_bopt_action,
         -- Numerics
-        a.adjustment_amount,
+        a.original_currency_amount,
+        a.contract_currency_amount,
         a.adjustment_amount_usd,
         -- Booleans
         a.is_last_verification_done_by_ai,

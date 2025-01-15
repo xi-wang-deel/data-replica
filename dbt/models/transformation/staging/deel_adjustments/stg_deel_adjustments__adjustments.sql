@@ -36,8 +36,8 @@ with final as (
         payroll_verification_status,
         country,
         -- Numerics
-        original_currency_amount
-            as adjustment_amount,
+        amount as contract_currency_amount,
+        original_currency_amount,
         -- Booleans
         recurring_adjustment_id is not null as is_recurring,
         -- Dates
