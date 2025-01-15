@@ -209,6 +209,13 @@ explore: eor_offcycle_payroll_requests {
     sql_on: ${eor_offcycle_payroll_requests.payroll_event_id} = ${fact_payout_packages.payroll_event_id} ;;
   }
 
+  join: fact_payout_requests {
+    view_label: "Payout Request"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${eor_offcycle_payroll_requests.contract_oid} = ${fact_payout_requests.contract_oid} and ${eor_offcycle_payroll_requests.payroll_event_id} = ${fact_payout_requests.payroll_event_id} ;;
+  }
+
 }
 
 

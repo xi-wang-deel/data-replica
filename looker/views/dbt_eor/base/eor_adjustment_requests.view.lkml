@@ -57,13 +57,13 @@ view: eor_adjustment_requests {
   dimension: contract_currency_amount {
     type: number
     sql: ${TABLE}.contract_currency_amount ;;
-    value_format: "$#.00;($#.00)"
+    value_format: "#.00;($#.00)"
   }
 
   dimension: original_currency_amount {
     type: number
     sql: ${TABLE}.original_currency_amount ;;
-    value_format: "$#.00;($#.00)"
+    value_format: "#.00;($#.00)"
   }
 
 
