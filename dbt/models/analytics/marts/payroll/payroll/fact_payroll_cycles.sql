@@ -357,6 +357,85 @@ payroll_packages as (
     group by all
 ),
 
+/*
+    Checking the quality of payroll calendar data to guide the operations team in correcting it. Flag for:
+     1. payroll cycle without calendar ID
+     2. payroll calendar with incorrect date order
+     3. payroll cycle with calendar date 61 or more days after cycle start date
+     4. payroll cycle with calendar date before cycle start date
+    In future the CTE logic should be moved to a calendar DBT model
+*/
+{% set calendar_dates =
+    [
+        'expected_payroll_submission_date',
+        'expected_payroll_publishing_date',
+        'expected_payroll_approval_date',
+        'expected_payroll_funding_date',
+        'expected_payment_receipt_date',
+        'expected_payslips_published_date',
+        'expected_pay_date'
+    ] %}
+
+check_calendar_quality as (
+    select
+        pe.payroll_event_id,
+        calendar.payroll_calendar_id is null as is_missing_payroll_calendar,
+
+        -- checking payroll cycle with calendar date 61 or more days after cycle start date
+        case
+            {% for dates in calendar_dates %}
+                when (datediff(day, calendar.cycle_start_date, calendar.{{ dates }}) >= 61) then true
+            {% endfor %}
+            else false
+        end as has_calendar_date_above_threshold,
+
+        -- checking payroll cycle with calendar date before cycle start date
+        case
+            {% for dates in calendar_dates %}
+                when (datediff(day, calendar.cycle_start_date, calendar.{{ dates }}) <= -1) then true
+            {% endfor %}
+            else false
+        end as has_calendar_date_before_start_date,
+
+        /*
+            Calendar dates should follow a order which depends on who is responsible for paying the employees (DEEL or SELF)
+            Flag below identify if the calendar associated to a cycle is following the right order.
+        */
+
+        case
+            when pe.payroll_payment_method = 'DEEL'
+                then
+                    -- need to coalesce because one or more calendar dates can be null, although they should have a value of
+                    coalesce(
+                        calendar.expected_payroll_submission_date >= pe.cycle_start_date
+                        and calendar.expected_payroll_publishing_date >= calendar.expected_payroll_submission_date
+                        and calendar.expected_payroll_approval_date >= calendar.expected_payroll_publishing_date
+                        and calendar.expected_payroll_funding_date >= calendar.expected_payroll_approval_date
+                        and calendar.expected_payment_receipt_date >= calendar.expected_payroll_funding_date
+                        and calendar.expected_payslips_published_date >= calendar.expected_payment_receipt_date
+                        and calendar.expected_pay_date >= calendar.expected_payslips_published_date, false
+                    )
+            else
+                -- need to coalesce because one or more calendar dates can be null, although they should have a value of
+                coalesce(
+                    calendar.expected_payroll_submission_date >= pe.cycle_start_date
+                    and calendar.expected_payroll_publishing_date >= calendar.expected_payroll_submission_date
+                    and calendar.expected_payroll_approval_date >= calendar.expected_payroll_publishing_date
+                    and calendar.expected_payslips_published_date >= calendar.expected_payroll_approval_date
+                    and calendar.expected_pay_date >= calendar.expected_payslips_published_date, false
+                )
+        end as is_payroll_calendar_order_right,
+
+        is_missing_payroll_calendar
+        or has_calendar_date_above_threshold
+        or has_calendar_date_before_start_date
+        or is_payroll_calendar_order_right = false as has_payroll_calendar_issue
+
+    from int_payroll_events as pe
+        left join calendar
+            on pe.payroll_event_id = calendar.payroll_event_id
+),
+
 final as (
     select
         -- IDs
@@ -484,6 +563,11 @@ final as (
         iff(payroll_packages.has_time_off_report = 1, true, false) as has_time_off_report,
         iff(payroll_packages.has_pension_report = 1, true, false) as has_pension_report,
         iff(payroll_packages.has_timesheet_report = 1, true, false) as has_timesheet_report,
+        ccq.is_missing_payroll_calendar,
+        ccq.is_payroll_calendar_order_right,
+        ccq.has_calendar_date_above_threshold,
+        ccq.has_calendar_date_before_start_date,
+        ccq.has_payroll_calendar_issue,
 
         -- Dates
         pe.cycle_start_date,
@@ -580,6 +664,8 @@ final as (
             on pe.payroll_event_id = expenses.payroll_event_id
         left join payroll_packages
             on pe.payroll_event_id = payroll_packages.payroll_event_external_id
+        left join check_calendar_quality as ccq
+            on pe.payroll_event_id = ccq.payroll_event_id
 )
 
 select *

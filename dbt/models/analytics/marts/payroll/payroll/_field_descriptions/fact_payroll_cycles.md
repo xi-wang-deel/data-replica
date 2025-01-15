@@ -496,3 +496,25 @@ Flag if cycle has pension report uploaded
 {% docs fact_payroll_cycles__has_timesheet_report %}
 Flag if cycle has timesheet report uploaded
 {% enddocs %}
+
+{% docs fact_payroll_cycles__is_missing_payroll_calendar %}
+TRUE if the cycle does not have a payroll calendar attached to it
+{% enddocs %}
+
+{% docs fact_payroll_cycles__is_payroll_calendar_order_right %}
+TRUE if the calendar dates in payroll calendar is following the right order.
+For DEEL payment cycles the order is: cycle start date > publishing/processing date > approval date > funding date > payment receipt date > payslip publishing date > pay date
+For SELF payment cycles the order is: cycle start date > publishing/processing date > approval date > payslip publishing date > pay date
+{% enddocs %}
+
+{% docs fact_payroll_cycles__has_calendar_date_above_threshold %}
+TRUE if at least one of the payroll calendar dates is 61 days or more forward of the cycle start date. The limit is 60 days.
+{% enddocs %}
+
+{% docs fact_payroll_cycles__has_calendar_date_before_start_date %}
+TRUE if at least one of the payroll calendar dates is before the cycle start date
+{% enddocs %}
+
+{% docs fact_payroll_cycles__has_payroll_calendar_issue %}
+TRUE if at least one of the payroll calendar checks fails meaning the payroll calendar should fix their dates
+{% enddocs %}
