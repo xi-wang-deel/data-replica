@@ -54,6 +54,7 @@ process_form_requirements as (
                 pr.process_type_id = fr.process_type_id
     group by
         1, 2, 3, 4
+    qualify row_number() over (partition by pr.process_id, fr.form_id order by fr.created_at desc) = 1
 ),
 
 process_form_additional_requirements as (

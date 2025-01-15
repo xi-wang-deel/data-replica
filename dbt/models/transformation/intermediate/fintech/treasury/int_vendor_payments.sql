@@ -43,9 +43,9 @@ with final as (
         c.amount_unapplied as credit_amount_unapplied_total_lc,
         c.amount_unapplied * c.exchange_rate as credit_amount_unapplied_total_usd, --needs reviewing, there's zero datapoints to review if conversion is correct
         p.amount_total_from_bills as amount_total_from_bills_lc,
-        p.amount_total_from_bills / p.exchange_rate as amount_total_from_bills_usd,
+        div0(p.amount_total_from_bills, p.exchange_rate) as amount_total_from_bills_usd,
         p.amount_total_from_credits as amount_total_from_credits_lc,
-        p.amount_total_from_credits / p.exchange_rate as amount_total_from_credits_usd, --needs reviewing, there's zero datapoints to review if conversion is correct
+        div0(p.amount_total_from_credits, p.exchange_rate) as amount_total_from_credits_usd, --needs reviewing, there's zero datapoints to review if conversion is correct
         -- Booleans
         -- Dates
         p.authorized_at,
