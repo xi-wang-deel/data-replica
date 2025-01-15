@@ -296,21 +296,17 @@
         select
             cc.organization_id,
             cc.invoice_id,
-            cc.amount_usd,
-            i.money_received_at,
+            cc.amount_usd::number(38, 8) as amount_usd,
             cc.invoice_category,
             cc.product_category,
-            cc.current_overdue_days_cnt,
-            cc.modified_due_date,
+            cc.days_overdue,
+            cc.due_date,
             cc.is_written_off
-        from {{ ref('int_credit_control') }} as cc
-            left join invoices as i
-                on cc.invoice_id = i.invoice_id
+        from {{ ref('int_cached_overdue_invoices') }} as cc
         where
-            cc.is_current_state = true -- select current values from the history table
-            and i.money_received_at is null -- in 'push' payment method the money can be received after the invoice status is updated to paid, thus we want to ensure that the invoice has actually been paid under these conditions
+            cc.is_overdue_now = true -- select current values from the history table
             and lower(cc.invoice_category) != 'deposit' -- deposits are excluded
-            and lower(cc.product_category) in ('peo', 'global payroll', 'us payroll')
+            and lower(cc.product_category) in ('peo', 'gp', 'us_payroll', 'eor', 'contractor_payout')
             and cc.is_written_off = false
     ),
 
@@ -319,8 +315,8 @@
             organization_id,
             count(invoice_id) as count_invoices_peo_outstanding,
             sum(amount_usd) as total_amount_usd_invoices_peo_outstanding,
-            max(current_overdue_days_cnt) as count_days_peo_outstanding,
-            min(modified_due_date) as min_invoice_peo_outstanding_date
+            max(days_overdue) as count_days_peo_outstanding,
+            min(due_date) as min_invoice_peo_outstanding_date
         from credit_control
         where lower(product_category) = 'peo'
         group by 1
@@ -331,10 +327,10 @@
             organization_id,
             count(invoice_id) as count_invoices_usp_outstanding,
             sum(amount_usd) as total_amount_usd_invoices_usp_outstanding,
-            max(current_overdue_days_cnt) as count_days_usp_outstanding,
-            min(modified_due_date) as min_invoice_usp_outstanding_date
+            max(days_overdue) as count_days_usp_outstanding,
+            min(due_date) as min_invoice_usp_outstanding_date
         from credit_control
-        where lower(product_category) = 'us payroll'
+        where lower(product_category) = 'us_payroll'
         group by 1
     ),
 
@@ -343,10 +339,36 @@
             organization_id,
             count(invoice_id) as count_invoices_gp_outstanding,
             sum(amount_usd) as total_amount_usd_invoices_gp_outstanding,
-            max(current_overdue_days_cnt) as count_days_gp_outstanding,
-            min(modified_due_date) as min_invoice_gp_outstanding_date
+            max(days_overdue) as count_days_gp_outstanding,
+            min(due_date) as min_invoice_gp_outstanding_date
         from credit_control
-        where lower(product_category) = 'global payroll'
+        where lower(product_category) = 'gp'
+        group by 1
+    ),
+
+    ic_overdue as (
+        select
+            organization_id,
+            count(invoice_id) as count_invoices_ic_outstanding,
+            sum(amount_usd) as total_amount_usd_invoices_ic_outstanding,
+            max(days_overdue) as count_days_ic_outstanding,
+            min(due_date) as min_invoice_ic_outstanding_date
+        from credit_control
+        where lower(product_category) = 'contractor_payout'
+        group by 1
+    ),
+
+    eor_overdue as (
+        select
+            organization_id,
+            count(invoice_id) as count_invoices_eor_outstanding,
+            sum(amount_usd) as total_amount_usd_invoices_eor_outstanding,
+            max(days_overdue) as count_days_eor_outstanding,
+            min(due_date) as min_invoice_eor_outstanding_at
+        from credit_control
+        where
+            lower(product_category) = 'eor'
+            and lower(invoice_category) = 'work'
         group by 1
     ),
 
@@ -361,20 +383,6 @@
             lower(product_category) = 'global payroll'
             and status = 'pending'
             and (modified_due_date > current_date or modified_due_date is null) -- exclude overdue invoices with status = pending
-        group by 1
-    ),
-
-    ic_overdue as (
-        select
-            organization_id,
-            count(invoice_id) as count_invoices_ic_outstanding,
-            sum(amount_usd) as total_amount_usd_invoices_ic_outstanding,
-            min(modified_due_date) as min_invoice_ic_outstanding_date
-        from invoices
-        where
-            money_received_at is null
-            and contract_type_main = 'ic'
-            and modified_due_date < current_date
         group by 1
     ),
 
@@ -652,10 +660,9 @@
             round(ma.max_arr_in_usd_in_1m_over_lifetime, 2) as max_arr_in_usd_in_1m_over_lifetime,
             round(ma.max_saas_arr_in_usd_in_1m_over_lifetime, 2) as max_saas_arr_in_usd_in_1m_over_lifetime,
             -- Invoices
-
-            datediff(day, o.min_eor_overdue_invoice_due_at::date, current_date) as count_days_eor_outstanding,
-            o.count_eor_overdue_invoices as count_invoices_eor_outstanding,
-            o.total_eor_overdue_invoices_amount as total_amount_usd_invoices_eor_outstanding,
+            eor_overdue.count_days_eor_outstanding,
+            eor_overdue.count_invoices_eor_outstanding,
+            eor_overdue.total_amount_usd_invoices_eor_outstanding,
             peo_overdue.count_days_peo_outstanding,
             peo_overdue.count_invoices_peo_outstanding,
             peo_overdue.total_amount_usd_invoices_peo_outstanding,
@@ -671,7 +678,7 @@
             ic_pending.count_invoices_ic_pending,
             ic_pending.total_amount_usd_invoices_ic_pending,
             datediff(day, ic_pending.min_invoice_ic_pending_date::date, current_date) as count_days_ic_pending,
-            datediff(day, ic_overdue.min_invoice_ic_outstanding_date::date, current_date) as count_days_ic_outstanding,
+            ic_overdue.count_days_ic_outstanding,
             ic_overdue.count_invoices_ic_outstanding,
             ic_overdue.total_amount_usd_invoices_ic_outstanding,
 
@@ -704,7 +711,7 @@
             ic_pending.min_invoice_ic_pending_date,
 
             -- Timestamps
-            o.min_eor_overdue_invoice_due_at as min_invoice_eor_outstanding_at,
+            eor_overdue.min_invoice_eor_outstanding_at,
             o.onboarding_completed_at,
             o.churn_predicted_at,
             deel_engage.performance_enabled_at,
@@ -747,6 +754,8 @@
                 on o.organization_id = gp_pending.organization_id
             left join ic_overdue
                 on o.organization_id = ic_overdue.organization_id
+            left join eor_overdue
+                on o.organization_id = eor_overdue.organization_id
             left join ic_pending
                 on o.organization_id = ic_pending.organization_id
             left join gp_soft_hard_churn as gp_churn
