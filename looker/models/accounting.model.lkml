@@ -17,6 +17,12 @@ explore: deposit_reconciliations {
   view_label: "» Deposit Reconciliations"
 }
 
+explore: rpt_accounting_invoice_events {
+  description: "This will be used to track progress of the netsuite project in looker. This reporting model captures details around the migration of invoice events"
+  label: "NetSuite | Accounting Invoice Events"
+  view_label: "» Accounting Invoice Events"
+}
+
 # VALUE FORMATS
 
 named_value_format: currency_value_format {
