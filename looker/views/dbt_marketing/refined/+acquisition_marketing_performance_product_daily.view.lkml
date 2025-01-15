@@ -30,24 +30,13 @@ view: +acquisition_marketing_performance_product_daily {
     value_format_name: decimal_1
   }
 
-  measure: opportunities_sales_qualified_marketing_influenced {
+  measure: opportunities_sales_qualified {
     type: number
     group_label: "Conversions"
-    label: "# SQO - Marketing Influenced"
-    sql: case when ${has_product} then ${acquisition_marketing_performance_product_daily.opportunities_sales_qualified_marketing_influenced_non_additive}
-      else ${acquisition_marketing_performance_daily.opportunities_sales_qualified_marketing_influenced} end ;;
+    label: "# SQO"
+    sql: case when ${has_product} then ${acquisition_marketing_performance_product_daily.opportunities_sales_qualified_non_additive}
+      else ${acquisition_marketing_performance_daily.opportunities_sales_qualified} end ;;
     description: "The number of new logo opportunities qualified through marketing influence and stamped with sales qualified date."
-    value_format_name: decimal_1
-  }
-
-  measure: opportunities_sales_qualified_marketing_total {
-    type: number
-    group_label: "Conversions"
-    label: "# SQOs"
-    sql: case
-          when ${has_product} then (${acquisition_marketing_performance_product_daily.opportunities_sales_qualified_marketing_influenced_non_additive} + ${acquisition_marketing_performance_product_daily.opportunities_sales_qualified_marketing_direct_non_additive})
-          else (${acquisition_marketing_performance_daily.opportunities_sales_qualified_marketing_influenced} + ${acquisition_marketing_performance_daily.opportunities_sales_qualified_marketing_direct})
-        end ;;
     value_format_name: decimal_1
   }
 
@@ -61,23 +50,13 @@ view: +acquisition_marketing_performance_product_daily {
     value_format_name: decimal_1
   }
 
-  measure: opportunities_closed_won_marketing_influenced {
+  measure: opportunities_closed_won {
     type: number
     group_label: "Conversions"
-    label: "# Opportunities Closed Won - Marketing Influenced"
-    sql: case when ${has_product} then ${acquisition_marketing_performance_product_daily.opportunities_closed_won_marketing_influenced_non_additive}
-    else ${acquisition_marketing_performance_daily.opportunities_closed_won_marketing_influenced} end ;;
+    label: "# Opportunities Closed Won"
+    sql: case when ${has_product} then ${acquisition_marketing_performance_product_daily.opportunities_closed_won_non_additive}
+    else ${acquisition_marketing_performance_daily.opportunities_closed_won} end ;;
     description: "The number of new logo opportunities qualified through marketing influence, that have closed as won."
-    value_format_name: decimal_1
-  }
-
-  measure: opportunities_closed_won_marketing_total {
-    type: number
-    group_label: "Conversions"
-    label: "# Opportunities Closed Won - Marketing Total"
-    sql: case when ${has_product} then (${acquisition_marketing_performance_product_daily.opportunities_closed_won_marketing_influenced_non_additive} + ${acquisition_marketing_performance_product_daily.opportunities_closed_won_marketing_direct_non_additive})
-      else (${acquisition_marketing_performance_daily.opportunities_closed_won_marketing_influenced} + ${acquisition_marketing_performance_daily.opportunities_closed_won_marketing_direct})  end ;;
-    description: "The total number opportunities, that have closed as won."
     value_format_name: decimal_1
   }
 
@@ -137,20 +116,11 @@ view: +acquisition_marketing_performance_product_daily {
     value_format_name: percent_1
   }
 
-  measure: sqo_to_closed_won_marketing_influenced {
+  measure: sqo_to_closed_won {
     group_label: "Pipeline Ratios"
-    label: "% SQO to Closed Won - Marketing Influenced"
+    label: "% SQO to Closed Won"
     type: number
-    sql: ${opportunities_closed_won_marketing_influenced} / nullif(${opportunities_sales_qualified_marketing_influenced}, 0)  ;;
-    description: "% of new logo SQOs qualified through marketing influence that where Won."
-    value_format_name: percent_1
-  }
-
-  measure: sqo_to_closed_won_marketing_total {
-    group_label: "Pipeline Ratios"
-    label: "% SQO to Closed Won - Marketing Total"
-    type: number
-    sql: ${opportunities_closed_won_marketing_total} / nullif(${opportunities_sales_qualified_marketing_total}, 0)  ;;
+    sql: ${opportunities_closed_won} / nullif(${opportunities_sales_qualified}, 0)  ;;
     description: "% of new logo SQOs qualified through marketing influence that where Won."
     value_format_name: percent_1
   }
@@ -159,17 +129,8 @@ view: +acquisition_marketing_performance_product_daily {
     group_label: "Ratios"
     label: "% ROI"
     type: number
-    sql: ${acquisition_marketing_performance_product_daily.estimated_arr_forecast_marketing_total} / nullif(${acquisition_marketing_performance_product_daily.cost}, 0)  ;;
+    sql: ${acquisition_marketing_performance_product_daily.estimated_arr_forecast} / nullif(${acquisition_marketing_performance_product_daily.cost}, 0)  ;;
     description: "% expected ARR over Cost."
-    value_format_name: percent_1
-  }
-
-  measure: roi_acq {
-    group_label: "Ratios"
-    label: "% ROI: Acq"
-    type: number
-    sql: ${acquisition_marketing_performance_product_daily.estimated_arr_forecast_marketing_total} / nullif(${acquisition_marketing_performance_product_daily.cost_acq}, 0)  ;;
-    description: "% expected ARR over $ Acq. Cost."
     value_format_name: percent_1
   }
 
@@ -182,12 +143,12 @@ view: +acquisition_marketing_performance_product_daily {
     value_format_name: usd_0
   }
 
-  measure: est_arr_per_sqo_marketing_total {
+  measure: est_arr_per_sqo {
     group_label: "MRR / ARR"
-    label: "$ Est. ARR per SQO [$]: Marketing Total"
+    label: "$ Est. ARR per SQO [$]"
     type: number
-    sql:  ${acquisition_marketing_performance_product_daily.estimated_arr_forecast_marketing_total} / nullif(${opportunities_sales_qualified_marketing_total}, 0)  ;;
-    description: "% Est. ARR per SQO: Marketing Total"
+    sql:  ${acquisition_marketing_performance_product_daily.estimated_arr_forecast} / nullif(${opportunities_sales_qualified}, 0)  ;;
+    description: "% Est. ARR per SQO"
     value_format_name: usd_0
   }
 
@@ -222,7 +183,7 @@ view: +acquisition_marketing_performance_product_daily {
     group_label: "Ratios"
     label: "% Download to SQO"
     type: number
-    sql: nullif(${opportunities_sales_qualified_marketing_total}, 0) / nullif(${acquisition_marketing_performance_product_daily.downloads}, 0)  ;;
+    sql: nullif(${opportunities_sales_qualified}, 0) / nullif(${acquisition_marketing_performance_product_daily.downloads}, 0)  ;;
     description: "Avg. percentage of Downloads which turn to SQO"
     value_format_name: percent_2
   }
@@ -231,7 +192,7 @@ view: +acquisition_marketing_performance_product_daily {
     group_label: "Ratios"
     label: "% Demo to SQO"
     type: number
-    sql: nullif(${opportunities_sales_qualified_marketing_total}, 0) / nullif(${acquisition_marketing_performance_product_daily.prospects_demo_occurred}, 0)  ;;
+    sql: nullif(${opportunities_sales_qualified}, 0) / nullif(${acquisition_marketing_performance_product_daily.prospects_demo_occurred}, 0)  ;;
     description: "Avg. percentage of Demos which turn to SQO"
     value_format_name: percent_2
   }
@@ -247,11 +208,11 @@ view: +acquisition_marketing_performance_product_daily {
     value_format_name: usd_0
   }
 
-  measure: cost_per_closed_won_total {
+  measure: cost_per_closed_won {
     group_label: "Cost per Metric"
-    label: "$ Cost per Closed Won - Marketing Total"
+    label: "$ Cost per Closed Won"
     type: number
-    sql: nullif(${acquisition_marketing_performance_product_daily.cost}, 0) / nullif(${opportunities_closed_won_marketing_total}, 0)  ;;
+    sql: nullif(${acquisition_marketing_performance_product_daily.cost}, 0) / nullif(${opportunities_closed_won}, 0)  ;;
     description: "The average amount a Closed Won Opportunity costs."
     value_format_name: usd_0
   }
@@ -285,9 +246,9 @@ view: +acquisition_marketing_performance_product_daily {
 
   measure: cost_per_sqo {
     group_label: "Cost per Metric"
-    label: "$ Cost per SQO - Marketing Total"
+    label: "$ Cost per SQO"
     type: number
-    sql: nullif(${acquisition_marketing_performance_product_daily.cost}, 0) / nullif(${opportunities_sales_qualified_marketing_total}, 0)  ;;
+    sql: nullif(${acquisition_marketing_performance_product_daily.cost}, 0) / nullif(${opportunities_sales_qualified}, 0)  ;;
     description: "The average amount a SQO costs."
     value_format_name: usd_0
   }

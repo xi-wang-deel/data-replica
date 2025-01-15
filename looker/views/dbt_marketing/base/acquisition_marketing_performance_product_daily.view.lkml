@@ -156,16 +156,6 @@ view: acquisition_marketing_performance_product_daily {
         when {% parameter period_component %} = 'Quarter' then date_trunc(quarter, ${TABLE}."REPORTING_DATE")
       end ;;
   }
-
-  dimension: d_utm_medium_source {
-    group_label: "Dynamic Dimension"
-    description: "Dynamic UTM grouping. It will be updated with UTM Component parameter."
-    sql:
-      case
-        when {% parameter utm_component %} = 'marketing_program' then  ${marketing_program}
-        when {% parameter utm_component %} = 'traffic_source' then ${traffic_source}
-      end ;;
-  }
 #}
 
 ##################
@@ -179,16 +169,6 @@ view: acquisition_marketing_performance_product_daily {
     sql: ${TABLE}."COST" ;;
     description: "The total amount spent"
     value_format_name: usd_0
-  }
-
-  measure: cost_acq {
-    type: sum
-    group_label: "Platform Metrics"
-    sql: ${TABLE}."COST" ;;
-    label: "$ Acq. Cost"
-    description: "The total amount spent on acquisition (conversion) campaigns."
-    value_format_name: usd_0
-    filters: [funnel_stage: "conversion"]
   }
 
   measure: attendees {
@@ -379,12 +359,12 @@ view: acquisition_marketing_performance_product_daily {
     value_format_name: decimal_1
   }
 
-  measure: opportunities_closed_won_marketing_influenced_non_additive {
+  measure: opportunities_closed_won_non_additive {
     hidden: yes
     type: sum
     group_label: "Conversions"
-    label: "# Opportunities Closed Won - Marketing Influenced"
-    sql: ${TABLE}.opportunities_closed_won_marketing_influenced ;;
+    label: "# Opportunities Closed Won"
+    sql: ${TABLE}.opportunities_closed_won ;;
     description: "The number of new logo opportunities qualified through marketing influence, that have closed as won."
     value_format_name: decimal_1
   }
@@ -399,12 +379,12 @@ view: acquisition_marketing_performance_product_daily {
     value_format_name: decimal_1
   }
 
-  measure: opportunities_sales_qualified_marketing_influenced_non_additive {
+  measure: opportunities_sales_qualified_non_additive {
     hidden: yes
     type: sum
     group_label: "Conversions"
-    label: "# SQO - Marketing Influenced"
-    sql: ${TABLE}.opportunities_sales_qualified_marketing_influenced ;;
+    label: "# SQO"
+    sql: ${TABLE}.opportunities_sales_qualified ;;
     description: "The number of new logo opportunities qualified through marketing influence and stamped with sales qualified date."
     value_format_name: decimal_1
   }
@@ -418,21 +398,12 @@ view: acquisition_marketing_performance_product_daily {
     value_format_name: usd_0
   }
 
-  measure: pipeline_mrr_marketing_influenced {
+  measure: pipeline_mrr {
     type: sum
     group_label: "MRR / ARR"
-    label: "$ MRR - Marketing Influenced"
-    sql: ${TABLE}.pipeline_mrr_marketing_influenced ;;
+    label: "$ MRR"
+    sql: ${TABLE}.pipeline_mrr ;;
     description: "MRR [$] of new logo SQOs qualified through marketing influence."
-    value_format_name: usd_0
-  }
-
-  measure: pipeline_mrr_marketing_total {
-    type: sum
-    group_label: "MRR / ARR"
-    label: "$ MRR - Marketing Total"
-    sql: ${TABLE}.pipeline_mrr_marketing_influenced + ${TABLE}.pipeline_mrr_marketing_direct ;;
-    description: "MRR [$] of both Marketing Direct and Marketing Influenced SQOs."
     value_format_name: usd_0
   }
 
@@ -445,21 +416,12 @@ view: acquisition_marketing_performance_product_daily {
     value_format_name: usd_0
   }
 
-  measure: estimated_arr_forecast_marketing_influenced {
+  measure: estimated_arr_forecast {
     type: sum
     group_label: "MRR / ARR"
-    label: "$ Est. ARR: Marketing Influenced"
-    sql: ${TABLE}.estimated_arr_forecast_marketing_influenced ;;
+    label: "$ Est. ARR"
+    sql: ${TABLE}.estimated_arr_forecast ;;
     description: "Estimated ARR [$] forecast of new logo SQOs qualified through marketing influence, based on the win rate from the last 30 days."
-    value_format_name: usd_0
-  }
-
-  measure: estimated_arr_forecast_marketing_total {
-    type: sum
-    group_label: "MRR / ARR"
-    label: "$ Est. ARR: Marketing Total"
-    sql: ${TABLE}.estimated_arr_forecast_marketing_influenced + ${TABLE}.estimated_arr_forecast_marketing_direct ;;
-    description: "Total Estimated ARR [$] from Marketing Influenced and Marketing Direct SQOs"
     value_format_name: usd_0
   }
 

@@ -42,11 +42,11 @@ view: acquisition_marketing_performance_daily {
     value_format_name: decimal_1
   }
 
-  measure: opportunities_closed_won_marketing_influenced {
+  measure: opportunities_closed_won {
     type: sum
     group_label: "Conversions"
-    label: "# Opportunities Closed Won - Marketing Influenced"
-    sql: ${TABLE}.opportunities_closed_won_marketing_influenced ;;
+    label: "# Opportunities Closed Won"
+    sql: ${TABLE}.opportunities_closed_won ;;
     description: "The number of new logo opportunities qualified through marketing influence, that have closed as won."
     value_format_name: decimal_1
   }
@@ -60,11 +60,11 @@ view: acquisition_marketing_performance_daily {
     value_format_name: decimal_1
   }
 
-  measure: opportunities_sales_qualified_marketing_influenced {
+  measure: opportunities_sales_qualified {
     type: sum
     group_label: "Conversions"
-    label: "# SQO - Marketing Influenced"
-    sql: ${TABLE}.opportunities_sales_qualified_marketing_influenced ;;
+    label: "# SQO"
+    sql: ${TABLE}.opportunities_sales_qualified ;;
     description: "The number of new logo opportunities qualified through marketing influence and stamped with sales qualified date."
     value_format_name: decimal_1
   }
