@@ -26,7 +26,9 @@ org_structure as (
     select
         *,
         min(dbt_valid_from) over (partition by hris_profile_id) as first_record_at,
-        dbt_valid_from = first_record_at as is_first_record
+        max(dbt_valid_from) over (partition by hris_profile_id) as last_record_at,
+        dbt_valid_from = first_record_at as is_first_record,
+        dbt_valid_from = last_record_at as is_last_record
     from {{ ref('departments_snapshot') }}
 ),
 
@@ -34,7 +36,10 @@ managers_info as (
     select
         *,
         min(dbt_valid_from) over (partition by hris_profile_id) as first_record_at,
-        dbt_valid_from = first_record_at as is_first_record
+        max(dbt_valid_from) over (partition by hris_profile_id) as last_record_at,
+        dbt_valid_from = first_record_at as is_first_record,
+        dbt_valid_from = last_record_at as is_last_record
+
     from {{ ref('managers_snapshot') }}
 ),
 
@@ -74,6 +79,7 @@ deelers_data as (
         et_effective_to,
         is_future_contract,
         acquired_org,
+        region,
         equal_null(min(et_effective_from) over (partition by contract_oid), et_effective_from) as is_first_amendment
     from {{ ref('dim_deel_employees_hris') }}
 
@@ -160,13 +166,23 @@ final as (
             as was_job_title_changed_this_quarter,
         coalesce(lead(dd.job_title) over (partition by dd.contract_oid, d.base_year order by d.base_year desc) != dd.job_title, false)
             as was_job_title_changed_this_year,
-        coalesce(lead(mi.manager_route) over (partition by dd.contract_oid order by d.base_date desc) != mi.manager_route, false)
+        coalesce(lead(mi.manager_preferred_name) over (partition by dd.contract_oid order by d.base_date desc) != mi.manager_preferred_name, false)
             as was_manager_changed_this_day,
-        coalesce(lead(mi.manager_route) over (partition by dd.contract_oid, d.base_month order by d.base_month desc) != mi.manager_route, false)
+        coalesce(
+            lead(mi.manager_preferred_name) over (partition by dd.contract_oid, d.base_month order by d.base_month desc) != mi.manager_preferred_name,
+            false
+        )
             as was_manager_changed_this_month,
-        coalesce(lead(mi.manager_route) over (partition by dd.contract_oid, d.base_quarter order by d.base_quarter desc) != mi.manager_route, false)
+        coalesce(
+            lead(mi.manager_preferred_name) over (partition by dd.contract_oid, d.base_quarter order by d.base_quarter desc)
+            != mi.manager_preferred_name,
+            false
+        )
             as was_manager_changed_this_quarter,
-        coalesce(lead(mi.manager_route) over (partition by dd.contract_oid, d.base_year order by d.base_year desc) != mi.manager_route, false)
+        coalesce(
+            lead(mi.manager_preferred_name) over (partition by dd.contract_oid, d.base_year order by d.base_year desc) != mi.manager_preferred_name,
+            false
+        )
             as was_manager_changed_this_year,
         coalesce(lead(org.department_route) over (partition by dd.contract_oid order by d.base_date desc) != org.department_route, false)
             as was_department_changed_this_day,
@@ -220,23 +236,41 @@ final as (
             on
                 dd.hris_profile_id = org.hris_profile_id
                 and (
-                    (org.is_first_record = true and (coalesce(date_trunc(day, org.dbt_valid_to), current_date) >= d.base_date) or is_future_contract)
+                    (
+                        org.is_first_record = true
+                        and coalesce(date_trunc(day, org.dbt_valid_to), dateadd(day, 1, current_date)) > d.base_date
+                        and not dd.is_future_contract
+                    )
                     or
                     (
                         org.is_first_record = false and date_trunc(day, org.dbt_valid_from) <= d.base_date
                         and (date_trunc(day, org.dbt_valid_to) is null or date_trunc(day, org.dbt_valid_to) < d.base_date)
+                        and not dd.is_future_contract
+                    )
+                    or
+                    (
+                        dd.is_future_contract and org.is_last_record
                     )
                 )
         left join managers_info as mi
             on
                 dd.hris_profile_id = mi.hris_profile_id
                 and (
-                    (mi.is_first_record = true and (coalesce(date_trunc(day, mi.dbt_valid_to), current_date) >= d.base_date) or is_future_contract)
+                    (
+                        mi.is_first_record = true
+                        and coalesce(date_trunc(day, mi.dbt_valid_to), dateadd(day, 1, current_date)) > d.base_date
+                        and not dd.is_future_contract
+                    )
                     or
                     (
                         mi.is_first_record = false and date_trunc(day, mi.dbt_valid_from) <= d.base_date
-                        and (date_trunc(day, mi.dbt_valid_to) is null or date_trunc(day, mi.dbt_valid_to) < d.base_date)
+                        and (date_trunc(day, mi.dbt_valid_to) is null or date_trunc(day, mi.dbt_valid_to) < d.base_date) and not dd.is_future_contract
                     )
+                    or
+                    (
+                        dd.is_future_contract and mi.is_last_record
+                    )
+
                 )
         left join {{ ref('dim_department_lookup') }} as ddl
             on lower(org.department) = lower(ddl.department_hr)

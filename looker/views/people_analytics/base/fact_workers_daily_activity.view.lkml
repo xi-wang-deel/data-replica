@@ -1,5 +1,5 @@
 view: fact_workers_daily_activity {
-  sql_table_name: 
+  sql_table_name:
    -- if dev -- dev_people_analytics.dbt_employees.fact_workers_daily_activity
    -- if prod -- people_analytics.dbt_employees.fact_workers_daily_activity
    ;;
@@ -7,12 +7,12 @@ view: fact_workers_daily_activity {
 ##################
 #---VIEW ADMIN---#
 ##################
-    
+
 #{
 
 ## Owner:'MARLON_MORO' ;;
 ## Created date:12/18/24;;
-## Updated date:01/13/25;;
+## Updated date:01/15/25;;
 ## Description:'';;
 
 #}
@@ -20,7 +20,7 @@ view: fact_workers_daily_activity {
 ##################
 #---DIMENSIONS---#
 ##################
-    
+
 #{
 
   dimension: unique_key {
@@ -93,12 +93,12 @@ view: fact_workers_daily_activity {
     type: string
     sql: ${TABLE}.contract_type_main ;;
     description: "Main contract type:
-1. IC: Pay as you go or Fixed-term or Milestone (shielded contracts are also included)
-2. EOR
-3. GP
-4. HRIS
-5. PEO
-6. CMOD"
+    1. IC: Pay as you go or Fixed-term or Milestone (shielded contracts are also included)
+    2. EOR
+    3. GP
+    4. HRIS
+    5. PEO
+    6. CMOD"
   }
 
   dimension: worker_id {
@@ -152,8 +152,7 @@ view: fact_workers_daily_activity {
   dimension: contract_country {
     type: string
     sql: ${TABLE}.contract_country ;;
-    description: "The contract country
-          "
+    description: "The contract country"
   }
 
   dimension: nationality {
@@ -189,8 +188,7 @@ view: fact_workers_daily_activity {
   dimension: target_annual_bonus {
     type: number
     sql: ${TABLE}.target_annual_bonus ;;
-    description: "The normalized annual amount for a variable compensation
- "
+    description: "The normalized annual amount for a variable compensation"
   }
 
   dimension: on_target_commission {
@@ -256,8 +254,7 @@ view: fact_workers_daily_activity {
   dimension: acquired_org {
     type: string
     sql: ${TABLE}.acquired_org ;;
-    description: "It identifies the company that Deel bought and the contract originally refers to
-      "
+    description: "It identifies the company that Deel bought and the contract originally refers to"
   }
 
   dimension: is_first_amendment {
@@ -281,8 +278,7 @@ view: fact_workers_daily_activity {
   dimension: department {
     type: string
     sql: ${TABLE}.department ;;
-    description: "The worker department
-       "
+    description: "The worker department"
   }
 
   dimension: finance_department {
