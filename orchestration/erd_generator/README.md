@@ -64,6 +64,16 @@ They are not required in our dbt project.
 
 ## Troubleshooting 
 
+### `user not found` error 
+Make sure you have a `.env` file in the `data/` folder with the following content: 
+```
+EMAIL=your-deel-email
+SNOWFLAKE_ACCOUNT=dd28057.eu-west-1
+ROLE=DEVELOPER
+WAREHOUSE=DEV
+```
+
+
 ### `generate_erd` command not found 
 ```
 zsh: command not found: generate_erd
