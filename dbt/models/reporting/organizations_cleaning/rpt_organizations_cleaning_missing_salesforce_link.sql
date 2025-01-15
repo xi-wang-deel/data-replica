@@ -41,31 +41,8 @@ organizations_w_most_frequent_admin_email_domain as (
         count(distinct admin_email_domain) as nb_distinct_admin_email_domain
     from organizations_w_admin_email_domain
     group by 1
-),
-
-profiles_email_domain_infos as (
-    select
-        split(trim(email), '@')[1]::varchar as profile_email_domain,
-        count(*) as nb_profiles,
-        count(distinct last_organization_id) as nb_distinct_organizations,
-        mode(last_organization_id) as most_frequent_organization_id
-    from analytics.core.dim_profile
-    where profile_type = 'client'
-    group by 1
-),
-
-joined as (
-    select
-        o.organization_id,
-        o.nb_distinct_admin_email_domain,
-        o.most_frequent_admin_email_domain,
-        p.nb_profiles as total_nb_profiles_w_email_domain,
-        p.nb_distinct_organizations as nb_distinct_organizations_from_profiles,
-        p.most_frequent_organization_id as most_frequent_organization_id_from_profiles
-    from organizations_w_most_frequent_admin_email_domain as o
-        left join profiles_email_domain_infos as p
-            on o.most_frequent_admin_email_domain = p.profile_email_domain
 )
 
+
 select *
-from joined
+from organizations_w_most_frequent_admin_email_domain

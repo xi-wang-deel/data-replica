@@ -40,34 +40,33 @@ accounts_joined as (
     select
         aed.most_frequent_email_domain,
         aed.account_id,
-        count(*) over (partition by aed.most_frequent_email_domain) = 1 as is_unique_email_domain,
-        iff(
-            awo.nb_opportunities_closed_won > 0,
-            aed.account_id = max_by(aed.account_id, awo.nb_opportunities_closed_won) over (partition by aed.most_frequent_email_domain),
-            false
-        ) as is_account_with_most_opportunities,
-        iff(
-            awr.total_revenue_usd > 0,
-            aed.account_id = max_by(aed.account_id, awr.total_revenue_usd) over (partition by aed.most_frequent_email_domain),
-            false
-        ) as is_account_with_most_revenue
-
+        count(*) over (partition by aed.most_frequent_email_domain) = 1 as _is_unique_email_domain,
+        awo.nb_opportunities_closed_won,
+        awr.total_revenue_usd
     from accounts_email_domain as aed
         left join accounts_w_opportunities as awo on aed.account_id = awo.account_id
         left join accounts_w_revenue as awr on aed.account_id = awr.account_id
 ),
 
-accounts_email_unique as (
+email_domains_accounts_infos as (
     select
         most_frequent_email_domain,
-        account_id
+        booland_agg(_is_unique_email_domain) as is_unique_email_domain,
+        array_agg(distinct account_id) as account_ids_list,
+        iff(
+            is_unique_email_domain, max_by(account_id, _is_unique_email_domain),
+            null
+        ) as unique_account_id_on_email_domain,
+        max_by(account_id, total_revenue_usd) as most_likely_account_id_revenue,
+        max_by(account_id, nb_opportunities_closed_won) as most_likely_account_id_opports,
+        coalesce(
+            unique_account_id_on_email_domain, most_likely_account_id_revenue,
+            most_likely_account_id_opports
+        ) as most_likely_account_id
     from accounts_joined
-    where
-        is_unique_email_domain
-        or (is_account_with_most_opportunities and is_account_with_most_revenue)
-    qualify row_number() over (partition by most_frequent_email_domain order by account_id) = 1
+    group by 1
 )
 
 
 select *
-from accounts_email_unique
+from email_domains_accounts_infos
