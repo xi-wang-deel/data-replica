@@ -83,6 +83,10 @@ models:
         description: |
           {{ doc("common_fields__is_fivetran_deleted") }}
 
+      - name: has_solution
+        description: |
+          {{ doc("stg_deel_integrations__events__has_solution") }}
+
       - name: sync_created_at
         description: |
           {{ doc("common_fields__created_at") }}

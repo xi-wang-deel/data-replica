@@ -137,6 +137,7 @@ final as (
         iff(event_type in ('bill', 'shield_invoice'), true, false) as is_invoice,
         iff(event_type in ('gp_employee', 'gp_expense', 'gp_time_off'), true, false) as is_gp_resource,
         iff(event_type = 'journal_entry', true, false) as is_gl,
+        has_solution,
         _fivetran_deleted as is_deleted,
 
         -- Timestamps

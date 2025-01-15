@@ -111,6 +111,10 @@ models:
         description: |
           {{ doc("fact_integration_syncs_daily__is_last_in_error_group") }}
 
+      - name: has_solution
+        description: |
+          {{ doc("stg_deel_integrations__events__has_solution") }}
+
       - name: sync_created_at
         description: |
           {{ doc("common_fields__created_at") }}

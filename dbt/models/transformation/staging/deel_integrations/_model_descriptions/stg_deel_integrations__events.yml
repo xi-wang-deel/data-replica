@@ -89,6 +89,10 @@ models:
         description: |
           {{ doc("stg_deel_integrations__events__is_gl") }}
 
+      - name: has_solution
+        description: |
+          {{ doc("stg_deel_integrations__events__has_solution") }}
+
       - name: is_deleted
         description: |
           {{ doc("common_fields__is_fivetran_deleted") }}

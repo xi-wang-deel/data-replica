@@ -46,6 +46,7 @@ syncs as (
         is_error,
         is_gp_resource,
         is_deleted,
+        has_solution,
         event_created_at as sync_created_at
 
     from {{ ref('stg_deel_integrations__events') }}
@@ -96,6 +97,7 @@ final as (
         syncs.is_error,
         syncs.is_gp_resource,
         syncs.is_deleted,
+        syncs.has_solution,
         syncs.sync_created_at,
         integrations.integration_created_at,
         integrations.integration_connected_at,

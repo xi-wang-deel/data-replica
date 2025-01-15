@@ -145,6 +145,7 @@ final as (
         is_resolved_next_3d,
         is_deleted,
         is_last_in_error_group,
+        has_solution,
 
         -- Timestamps
         sync_created_at,

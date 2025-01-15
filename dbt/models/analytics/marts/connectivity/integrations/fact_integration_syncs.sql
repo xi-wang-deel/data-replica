@@ -30,6 +30,7 @@ with final as (
         is_invoice,
         is_gl,
         is_deleted,
+        has_solution,
         sync_created_at
 
     from {{ ref('int_integration_syncs_unioned') }}

@@ -31,6 +31,7 @@ with syncs as (
         false as is_invoice,
         false as is_gl,
         is_deleted,
+        has_solution,
         sync_created_at
 
     from {{ ref('int_integration_syncs') }}
@@ -60,6 +61,7 @@ accounting_syncs as (
         is_invoice,
         is_gl,
         is_deleted,
+        has_solution,
         sync_created_at
 
     from {{ ref('int_accounting_integration_syncs') }}

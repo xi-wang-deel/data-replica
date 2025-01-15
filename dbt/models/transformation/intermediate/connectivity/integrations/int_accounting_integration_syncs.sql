@@ -40,6 +40,7 @@ all_syncs as (
         is_error,
         is_invoice,
         is_gl,
+        has_solution,
         is_deleted,
         event_created_at as sync_created_at
 
@@ -64,6 +65,7 @@ xero_syncs as (
         is_error,
         true as is_invoice,
         false as is_gl,
+        false as has_solution,
         false as is_deleted,                -- deleted rows excluded in this table, hence it is false
         sync_updated_at as sync_created_at  -- data gets updated in this table, hence taking sync_updated_at
 
@@ -100,6 +102,8 @@ final as (
         case
             when stitched.is_error = true then
                 case
+                    -- Client preventable errors (with has_solution = true or specific error messages)
+                    when stitched.has_solution = true then 'client preventable error'
                     when stitched.error_message like any (
                         '%has been archived, or has been deleted%', '%code: 400, data:%', '%invalid currency type%',
                         '%invalid uploaded file%', '%no folder selected%', '%something you\'re trying to use has been made inactive%',
@@ -108,11 +112,15 @@ final as (
                         '%the invoice, payment and organisation base currencies are all different%', 'vendor%not linked%',
                         '%your company is configured to prohibit%'
                     ) then 'client preventable error'
+
+                    -- Product preventable errors
                     when stitched.error_message like any (
                         '%you do not have permissions to set a value for element%', '%permission violation%you need a higher level of%',
                         '%no payment account selected for payment method%', '%requires a department support id%',
                         '%there was no department selected in the first detail line of the transaction%'
                     ) then 'product preventable error'
+
+                    -- Undefined errors
                     when stitched.error_message like any (
                         '%type:null,title:forbidden,status:403%', '%account provider id must not be empty%',
                         '%account type not found%', '%an application error has occurred%', '%cannot read properties of undefined%',
@@ -121,6 +129,8 @@ final as (
                         '%file not found in s3%', '%invalid company status%',
                         '%permission denied error%', '%ns concurrent request limit exceeded%', '%the external service failed to respond%'
                     ) then 'undefined error'
+
+                    -- Uncategorized errors
                     else 'uncategorized'
                 end
         end as error_category,
@@ -130,6 +140,7 @@ final as (
         stitched.is_invoice,
         stitched.is_gl,
         stitched.is_deleted,
+        stitched.has_solution,
         iff(stitched.is_invoice = true and stitched.is_synced = true, stitched.sync_created_at, null) as invoice_synced_at,
         stitched.sync_created_at
 

@@ -98,3 +98,7 @@ Categorizes errors for GP and accounting errors as follows:
 - `undefined error`: ambiguous errors.
 - `uncategorized`: unclassified errors.
 {% enddocs %}
+
+{% docs stg_deel_integrations__events__has_solution %}
+Flags if the sync error has a suggested solution.
+{% enddocs %}
