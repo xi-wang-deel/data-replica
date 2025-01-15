@@ -61,16 +61,12 @@ final as (
         c.prospects_sales_ready,
         c.opportunities_sales_qualified,
         c.opportunities_sales_qualified_marketing_direct,
-        c.opportunities_sales_qualified_marketing_influenced,
         c.opportunities_closed_won,
         c.opportunities_closed_won_marketing_direct,
-        c.opportunities_closed_won_marketing_influenced,
         c.pipeline_mrr,
         c.pipeline_mrr_marketing_direct,
-        c.pipeline_mrr_marketing_influenced,
         c.estimated_arr_forecast,
-        c.estimated_arr_forecast_marketing_direct,
-        c.estimated_arr_forecast_marketing_influenced
+        c.estimated_arr_forecast_marketing_direct
     from
         platform_stats as ps
         full outer join conversions as c

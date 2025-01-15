@@ -69,16 +69,12 @@ conversions_aggregated as (
         sum(prospects_sales_ready) as prospects_sales_ready,
         sum(opportunities_sales_qualified_for_total) as opportunities_sales_qualified,
         sum(opportunities_sales_qualified_marketing_direct_for_total) as opportunities_sales_qualified_marketing_direct,
-        sum(opportunities_sales_qualified_marketing_influenced_for_total) as opportunities_sales_qualified_marketing_influenced,
         sum(opportunities_closed_won_for_total) as opportunities_closed_won,
         sum(opportunities_closed_won_marketing_direct_for_total) as opportunities_closed_won_marketing_direct,
-        sum(opportunities_closed_won_marketing_influenced_for_total) as opportunities_closed_won_marketing_influenced,
         sum(pipeline_mrr) as pipeline_mrr,
         sum(pipeline_mrr_marketing_direct) as pipeline_mrr_marketing_direct,
-        sum(pipeline_mrr_marketing_influenced) as pipeline_mrr_marketing_influenced,
         sum(estimated_arr_forecast) as estimated_arr_forecast,
-        sum(estimated_arr_forecast_marketing_direct) as estimated_arr_forecast_marketing_direct,
-        sum(estimated_arr_forecast_marketing_influenced) as estimated_arr_forecast_marketing_influenced
+        sum(estimated_arr_forecast_marketing_direct) as estimated_arr_forecast_marketing_direct
     from {{ ref('int_acquisition_marketing_conversions') }}
     group by all
 ),
@@ -126,16 +122,12 @@ final as (
         ca.prospects_sales_ready,
         ca.opportunities_sales_qualified,
         ca.opportunities_sales_qualified_marketing_direct,
-        ca.opportunities_sales_qualified_marketing_influenced,
         ca.opportunities_closed_won,
         ca.opportunities_closed_won_marketing_direct,
-        ca.opportunities_closed_won_marketing_influenced,
         ca.pipeline_mrr,
         ca.pipeline_mrr_marketing_direct,
-        ca.pipeline_mrr_marketing_influenced,
         ca.estimated_arr_forecast,
-        ca.estimated_arr_forecast_marketing_direct,
-        ca.estimated_arr_forecast_marketing_influenced
+        ca.estimated_arr_forecast_marketing_direct
     from
         platform_stats_aggregated as pas
         full outer join conversions_aggregated as ca
