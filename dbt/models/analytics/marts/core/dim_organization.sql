@@ -506,7 +506,7 @@ final as (
         base_organization.is_deel_engage_learning_enabled,
         base_organization.is_deel_engage_career_enabled,
         base_organization.is_deel_engage_enabled,
-        base_organization.is_deel_engage_survey_enabled,
+        base_organization.is_deel_engage_surveys_enabled,
         base_organization.is_usp_enabled,
         base_organization.is_deel_it_enabled,
         base_organization.has_equity,
@@ -601,7 +601,7 @@ final as (
         base_organization.deel_engage_career_last_enabled_at,
         base_organization.deel_engage_learning_last_enabled_at,
         base_organization.deel_engage_last_enabled_at,
-        base_organization.deel_engage_survey_last_enabled_at,
+        base_organization.deel_engage_surveys_last_enabled_at,
         base_organization.usp_enabled_at,
         base_organization.first_equity_at,
         eeo.created_at as org_equity_enabled_at, -- enabling is only necessary for eor employees

@@ -98,6 +98,51 @@ eor_onboarding__count_quotes_pass_validation_90d as (
 
 ),
 
+-- CTE for the deel engage adoption metric
+-- Counts if the organization had assignments
+engage___count_engage_assignments_created as (
+    select
+        org.reporting_date::date as start_date,
+        org.reporting_date::date as end_date,
+        org.organization_id,
+        'engage' as feature_category,
+        'deel_engage_adoption' as feature_name,
+        'count_engage_assignments' as metric_name,
+        count(distinct assignments.unique_key) as metric_result
+    from daily_organization_spine as org
+        inner join {{ ref('stg_deel_engage__companies') }} as companies
+            on org.organization_id = companies.deel_organization_id
+        left join {{ ref('int_deel_engage_assignments') }} as assignments
+            on
+                companies.deel_organization_id = assignments.organization_id
+                and assignments.created_at::date = org.reporting_date::date
+        left join {{ ref('int_organization_engage_daily') }} as engage_daily
+            on
+                org.organization_id = engage_daily.organization_id
+                and org.reporting_date = engage_daily.reporting_date
+    where engage_daily.organization_id is not null
+    group by all
+),
+
+-- CTE for the deel engage enabled metric
+engage___count_engage_organizations_enabled as (
+    select
+        org.reporting_date::date as start_date,
+        org.reporting_date::date as end_date,
+        org.organization_id,
+        'engage' as feature_category,
+        'deel_engage_enabled' as feature_name,
+        'is_org_deel_engage_enabled' as metric_name,
+        1::integer as metric_result
+    from daily_organization_spine as org
+        inner join {{ ref('int_organization_engage_daily') }} as engage_daily
+            on
+                org.organization_id = engage_daily.organization_id
+                and org.reporting_date = engage_daily.reporting_date
+    where engage_daily.is_deel_engage_enabled = true
+    group by all
+),
+
 -- CTE for the count_terminations_sign_off_in_platform_client_90d metric
 -- Only counts contracts with termination docs submitted between 90 days prior to the reporting_date and the reporting_date itself
 eor_terminations___count_terminations_sign_off_in_platform_client_90d as (
@@ -571,7 +616,7 @@ hr__count_dashboard_usage_30d as (
                 events.event_at::date as event_date
             from {{ ref('int_amplitude_events') }} as events
                 left join {{ ref('stg_deel_public__organizations') }} as org
-                    on org.organization_uuid = events.organization_uuid
+                    on events.organization_uuid = org.organization_uuid
             where
                 ((
                     contains(lower(events.page_url), 'analytics')
@@ -1115,6 +1160,16 @@ organization_feature_union as ( -- Union all organization feature CTE's into one
 
     select *
     from api__count_active_orgs
+
+    union all
+
+    select *
+    from engage___count_engage_organizations_enabled
+
+    union all
+
+    select *
+    from engage___count_engage_assignments_created
 
     union all
 

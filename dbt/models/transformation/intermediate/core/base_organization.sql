@@ -729,11 +729,9 @@ final as (
         pa.is_deel_engage_performance_enabled,
         pa.is_deel_engage_learning_enabled,
         pa.is_deel_engage_career_enabled,
-        null as is_deel_engage_survey_enabled, -- none is using them yet
-        -- QuestionBank and LearningAI can’t be used without some other Engage feature
-        -- e.g. if LearningAI is enabled there will always be an Learning activation record
+        pa.is_deel_engage_surveys_enabled,
         coalesce(
-            pa.is_deel_engage_career_enabled, pa.is_deel_engage_learning_enabled, pa.is_deel_engage_performance_enabled, is_deel_engage_survey_enabled
+            pa.is_deel_engage_career_enabled, pa.is_deel_engage_learning_enabled, pa.is_deel_engage_performance_enabled, is_deel_engage_surveys_enabled
         )
             as is_deel_engage_enabled,
         usp.usp_enabled_at is not null as is_usp_enabled,
@@ -822,12 +820,12 @@ final as (
         pa.deel_engage_performance_last_enabled_at,
         pa.deel_engage_career_last_enabled_at,
         pa.deel_engage_learning_last_enabled_at,
-        null as deel_engage_survey_last_enabled_at, -- no org is using them yet
+        pa.deel_engage_surveys_last_enabled_at,
         greatest_ignore_nulls(
             pa.deel_engage_career_last_enabled_at,
             pa.deel_engage_learning_last_enabled_at,
             pa.deel_engage_performance_last_enabled_at,
-            deel_engage_survey_last_enabled_at
+            pa.deel_engage_surveys_last_enabled_at
         )
             as deel_engage_last_enabled_at,
         usp.usp_enabled_at,

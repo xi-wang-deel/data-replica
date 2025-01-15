@@ -1451,6 +1451,61 @@ hr__deel_hr_time_off__cte1 as ( -- final calculation for Deel HR Time Off metric
     group by all
 ),
 
+deel_engage__assignments__cte1 as (
+    select
+        acc.date,
+        acc.organization_id::string as organization_id,
+        'deel_engage' as feature_category,
+        'deel_engage_adoption' as feature_name,
+        'count_deel_engage_assignments_last_90_days' as input_metric_1_name,
+        null as input_metric_2_name,
+        input_metric_1_name as output_metric_name,
+        sum(iofd.metric_result) as input_metric_1,
+        null as input_metric_2,
+        input_metric_1 as output_metric,
+        case
+            when input_metric_1 between 0 and 2 then 'no adoption'
+            when input_metric_1 between 3 and 9 then 'early adopters'
+            when input_metric_1 >= 10 then 'adopted'
+        end as adoption_status,
+        coalesce(adoption_status = 'adopted', false) as is_adopted
+    from active_contract_counts as acc
+        left join {{ ref('int_organization_features_daily') }} as iofd
+            on
+                acc.date between iofd.reporting_date - interval '90 days' and iofd.reporting_date
+                and acc.organization_id = iofd.organization_id
+                and iofd.feature_name = 'deel_engage_adoption'
+    group by all
+),
+
+deel_engage__enabled__cte1 as (
+    select
+        acc.date,
+        acc.organization_id::string as organization_id,
+        'deel_engage' as feature_category,
+        'deel_engage_enabled' as feature_name,
+        'is_org_deel_engage_enabled' as input_metric_1_name,
+        'orgs_active' as input_metric_2_name,
+        'is_org_deel_engage_enabled' as output_metric_name,
+        coalesce(iofd.metric_result, 0) as input_metric_1,
+        1::integer as input_metric_2,
+        round(input_metric_1 / nullif(input_metric_2, 0), 2) as output_metric,
+        case
+            when output_metric = 1 then 'adopted'
+            else 'no_adoption'
+        end as adoption_status,
+        coalesce(adoption_status = 'adopted', false) as is_adopted
+    from active_contract_counts as acc
+        left join {{ ref('int_organization_features_daily') }} as iofd
+            on
+                acc.date = iofd.reporting_date
+                and acc.organization_id = iofd.organization_id
+                and iofd.feature_name = 'deel_engage_enabled'
+    where
+        acc.total_contracts_active > 0
+    group by all
+),
+
 hr__deel_hr_time_off_usage__cte1 as ( -- final calculation for Deel HR Time Off metrics
     select
         acc.date,
@@ -2542,7 +2597,12 @@ feature_metric_union as (
     union all
 
     select *
-    from fintech__client_payment_autobilling
+    from deel_engage__assignments__cte1
+
+    union all
+
+    select *
+    from deel_engage__enabled__cte1
 ),
 
 final as ( -- Join daily_contract_spine to the contract features union cte

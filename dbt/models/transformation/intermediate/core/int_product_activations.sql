@@ -12,6 +12,7 @@
 {% set products = [
     'deel_hr',
     'deel_engage_performance',
+    'deel_engage_surveys',
     'global_payroll',
     'deel_plugins',
     'deel_peo',

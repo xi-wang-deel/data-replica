@@ -86,8 +86,8 @@ deel_engage_learning_ai_generated_journeys as ( -- count of learning journies ge
             on
                 journeys.journey_id = ai_generations.generation_id
                 and ai_generations.generation_type = 'Journey'
-        inner join {{ ref('stg_deel_engage__ai_generation_requests') }} as ai_generation_requests
-            on ai_generations.ai_generation_request_id = ai_generation_requests.ai_generation_request_id
+        inner join {{ ref('stg_deel_engage__ai_generation_requests') }} as ai_generation_req
+            on ai_generations.ai_generation_request_id = ai_generation_req.ai_generation_request_id
         inner join {{ ref('stg_deel_engage__companies') }} as companies
             on journeys.company_id = companies.company_id
     group by companies.deel_organization_id, journeys.journey_published_at::date
@@ -116,8 +116,8 @@ deel_engage_career_ai_generated_career_paths as ( -- count of learning journies 
             on
                 role_cards.role_card_id = ai_generations.generation_id
                 and ai_generations.generation_type = 'RoleCard'
-        inner join {{ ref('stg_deel_engage__ai_generation_requests') }} as ai_generation_requests
-            on ai_generations.ai_generation_request_id = ai_generation_requests.ai_generation_request_id
+        inner join {{ ref('stg_deel_engage__ai_generation_requests') }} as ai_generation_req
+            on ai_generations.ai_generation_request_id = ai_generation_req.ai_generation_request_id
         inner join {{ ref('stg_deel_engage__companies') }} as companies
             on role_cards.company_id = companies.company_id
     group by companies.deel_organization_id, role_cards.created_at::date
@@ -194,14 +194,14 @@ deel_engage_performance_completed_feedback_cycles as ( -- count of completed per
 deel_engage_performance_feedback_cycle_reports as ( -- count of feedback cycle reports created
     select
         companies.deel_organization_id as organization_id,
-        feedback_cycle_reports.created_at::date as created_date,
-        count(feedback_cycle_reports.feedback_cycle_report_id) as count_performance_feedback_cycle_reports
-    from {{ ref('stg_deel_engage__feedback_cycle_reports') }} as feedback_cycle_reports
+        feedback_cycle_report.created_at::date as created_date,
+        count(feedback_cycle_report.feedback_cycle_report_id) as count_performance_feedback_cycle_reports
+    from {{ ref('stg_deel_engage__feedback_cycle_reports') }} as feedback_cycle_report
         inner join {{ ref('stg_deel_engage__feedback_cycles') }} as feedback_cycles
-            on feedback_cycle_reports.feedback_cycle_id = feedback_cycles.feedback_cycle_id
+            on feedback_cycle_report.feedback_cycle_id = feedback_cycles.feedback_cycle_id
         inner join {{ ref('stg_deel_engage__companies') }} as companies
             on feedback_cycles.company_id = companies.company_id
-    group by companies.deel_organization_id, feedback_cycle_reports.created_at::date
+    group by companies.deel_organization_id, feedback_cycle_report.created_at::date
 ),
 
 deel_engage_career_career_level_resources as ( -- count of total resources on career level
@@ -220,8 +220,7 @@ deel_engage_career_career_level_resources as ( -- count of total resources on ca
 ),
 
 surveys_with_attachments as ( -- identify surveys with attachments
-    select
-        survey_id
+    select survey_id
     from {{ ref('stg_deel_hr_suite__surveys') }} as surveys
     where
         exists (
@@ -241,32 +240,32 @@ surveys as ( -- count of surveys, count of surveys with description and identify
         count_if(s.survey_description is not null) as count_surveys_with_description,
         count(a.survey_id) as count_surveys_with_attachments
     from {{ ref('stg_deel_hr_suite__surveys') }} as s
-    left join surveys_with_attachments as a
-        on s.survey_id = a.survey_id
-    group by organization_id, created_date
+        left join surveys_with_attachments as a
+            on s.survey_id = a.survey_id
+    group by s.organization_id, s.created_date
 ),
 
 survey_submissions as ( -- count of surveys submissions
-    select 
+    select
         b.organization_id,
         b.created_date,
         count(a.submission_id) as count_survey_submissions
     from {{ ref('stg_deel_hr_suite__survey_submissions') }} as a
-    inner join {{ ref('stg_deel_hr_suite__surveys') }} as b
-        on a.survey_id = b.survey_id
+        inner join {{ ref('stg_deel_hr_suite__surveys') }} as b
+            on a.survey_id = b.survey_id
     group by b.organization_id, b.created_date
 ),
 
 hr_suite_active_user_snapshots as (
     select
         companies.deel_organization_id as organization_id,
-        active_user_snapshots.created_at::date as created_date,
-        active_user_snapshots.total_active_worker_users_count
-    from {{ ref('stg_deel_public__hr_suite_active_user_snapshots') }} as active_user_snapshots
+        active_user_snapshot.created_at::date as created_date,
+        active_user_snapshot.total_active_worker_users_count
+    from {{ ref('stg_deel_public__hr_suite_active_user_snapshots') }} as active_user_snapshot
         inner join deel_engage_companies as companies
             on
-                active_user_snapshots.organization_id = companies.deel_organization_id
-                and active_user_snapshots.total_active_worker_users_count >= 0
+                active_user_snapshot.organization_id = companies.deel_organization_id
+                and active_user_snapshot.total_active_worker_users_count >= 0
 ),
 
 engage_pricing as ( -- fetching the pricing plan fee for each organization
@@ -468,7 +467,7 @@ engage_learning_locf as ( -- last observation carried forward for learning produ
             on joined_data_spine.organization_id = engage_learning_data.organization_id
 ),
 
-engage_survey_locf as ( -- last observation carried forward for learning product
+engage_survey_locf as ( -- last observation carried forward for surveys product
     select
         joined_data_spine.organization_id,
         joined_data_spine.reporting_date,
@@ -535,8 +534,8 @@ final as (
         coalesce(agj.count_learning_journeys, 0) as count_learning_journeys_ai_generated,
 
         -- performance
-        coalesce(feedback_cycle_reports.count_performance_feedback_cycle_reports, 0) as count_performance_feedback_cycle_reports,
-        coalesce(completed_feedback_cycles.count_performance_feedback_cycles, 0) as count_performance_feedback_cycles,
+        coalesce(feedback_cycle_report.count_performance_feedback_cycle_reports, 0) as count_performance_feedback_cycle_reports,
+        coalesce(completed_fdback_cycles.count_performance_feedback_cycles, 0) as count_performance_feedback_cycles,
         coalesce(deel_engage_performance_goals.count_performance_goals, 0) as count_performance_goals,
         coalesce(deel_engage_performance_goal_reports.count_performance_goal_reports, 0) as count_performance_goal_reports,
 
@@ -607,14 +606,14 @@ final as (
             on
                 joined_data_spine.reporting_date = deel_engage_automations.created_date
                 and joined_data_spine.organization_id = deel_engage_automations.organization_id
-        left join deel_engage_performance_feedback_cycle_reports as feedback_cycle_reports
+        left join deel_engage_performance_feedback_cycle_reports as feedback_cycle_report
             on
-                joined_data_spine.reporting_date = feedback_cycle_reports.created_date
-                and joined_data_spine.organization_id = feedback_cycle_reports.organization_id
-        left join deel_engage_performance_completed_feedback_cycles as completed_feedback_cycles
+                joined_data_spine.reporting_date = feedback_cycle_report.created_date
+                and joined_data_spine.organization_id = feedback_cycle_report.organization_id
+        left join deel_engage_performance_completed_feedback_cycles as completed_fdback_cycles
             on
-                joined_data_spine.reporting_date = completed_feedback_cycles.completed_date
-                and joined_data_spine.organization_id = completed_feedback_cycles.organization_id
+                joined_data_spine.reporting_date = completed_fdback_cycles.completed_date
+                and joined_data_spine.organization_id = completed_fdback_cycles.organization_id
         left join deel_engage_performance_goal_reports
             on
                 joined_data_spine.reporting_date = deel_engage_performance_goal_reports.created_date
