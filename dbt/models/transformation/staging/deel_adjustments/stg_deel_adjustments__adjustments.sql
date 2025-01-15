@@ -22,6 +22,7 @@ with final as (
         integration_id,
         fixed_adjustment_id,
         on_demand_payroll_id,
+        adjustment_group_id,
         -- Strings
         contract_type,
         status as adjustment_status,
@@ -40,6 +41,7 @@ with final as (
         original_currency_amount,
         -- Booleans
         recurring_adjustment_id is not null as is_recurring,
+        compliance_check_executed as is_compliance_check_executed,
         -- Dates
 
         -- Timestamps

@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: stg_deel_adjustments__adjustment_groups
+    config:
+      group: payments
+    description: |
+        Table which stores all groups of adjustments used to categorize
+    columns:
+      - name: adjustment_group_id
+        description: |
+          {{ doc("stg_deel_adjustments__adjustment_groups__adjustment_group_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_oid
+        description: |
+          {{ doc("stg_deel_adjustments__adjustment_groups__contract_oid") }}
+      - name: signature_attachment_id
+        description: |
+          {{ doc("stg_deel_adjustments__adjustment_groups__signature_attachment_id") }}
+      - name: offline_form_attachment_id
+        description: |
+          {{ doc("stg_deel_adjustments__adjustment_groups__offline_form_attachment_id") }}
+      - name: departing_country
+        description: |
+          {{ doc("stg_deel_adjustments__adjustment_groups__departing_country") }}
+      - name: adjustment_group_name
+        description: |
+          {{ doc("stg_deel_adjustments__adjustment_groups__adjustment_group_name") }}
+      - name: adjustment_group_reason
+        description: |
+          {{ doc("stg_deel_adjustments__adjustment_groups__adjustment_group_reason") }}
+      - name: adjustment_group_type
+        description: |
+          {{ doc("stg_deel_adjustments__adjustment_groups__adjustment_group_type") }}
+      - name: report_path
+        description: |
+          {{ doc("stg_deel_adjustments__adjustment_groups__report_path") }}
+      - name: start_date
+        description: |
+          {{ doc("stg_deel_adjustments__adjustment_groups__start_date") }}
+      - name: end_date
+        description: |
+          {{ doc("stg_deel_adjustments__adjustment_groups__end_date") }}
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_adjustments__adjustment_groups__created_at") }}
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_adjustments__adjustment_groups__updated_at") }}

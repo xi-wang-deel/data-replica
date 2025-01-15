@@ -122,3 +122,10 @@ models:
       - name: contract_currency_amount
         description: |
           {{ doc("stg_deel_adjustments__adjustments__contract_currency_amount") }}          
+
+      - name: is_compliance_check_executed
+        description: |
+          {{ doc("stg_deel_adjustments__adjustments__is_compliance_check_executed") }}
+      - name: adjustment_group_id
+        description: |
+          {{ doc("stg_deel_adjustments__adjustments__adjustment_group_id") }}

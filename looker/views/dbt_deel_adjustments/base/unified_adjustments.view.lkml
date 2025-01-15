@@ -11,7 +11,7 @@ view: unified_adjustments {
 #{
 
 ## Owner: Bohdan Karasov
-## Created date: 05/21/24
+## Created date: 01/15/25
 ## Updated date: 12/10/24
 ## Description: Table surfacing expense adjustments made on an invoice along with organization and team information
 
@@ -312,6 +312,41 @@ view: unified_adjustments {
     type: string
     sql: ${TABLE}.ai_review_result ;;
     description: "Status of adjustment after validation by AI"
+  }
+
+  dimension: is_compliance_check_executed {
+    group_label: "Adjustment Details"
+    type: yesno
+    sql: ${TABLE}.is_compliance_check_executed ;;
+    description: "Indicates whether the compliance check has already been executed for the adjustment"
+  }
+
+  dimension: adjustment_group_id {
+    group_label: "Adjustment Details"
+    type: string
+    sql: ${TABLE}.adjustment_group_id ;;
+    description: "Id of group the adjustment belongs"
+  }
+
+  dimension: adjustment_group_name {
+    group_label: "Adjustment Details"
+    type: string
+    sql: ${TABLE}.adjustment_group_name ;;
+    description: "Name of the expense group"
+  }
+
+  dimension: adjustment_group_reason {
+    group_label: "Adjustment Details"
+    type: string
+    sql: ${TABLE}.adjustment_group_reason ;;
+    description: "Reason of the expense group"
+  }
+
+  dimension: adjustment_group_type {
+    group_label: "Adjustment Details"
+    type: string
+    sql: ${TABLE}.adjustment_group_type ;;
+    description: "Type of the expense group"
   }
 
   dimension_group: created {

@@ -36,6 +36,7 @@ final as (
         a.last_verified_by_user_id,
         a.review_id,
         a.deel_adjustment_category_id,
+        a.adjustment_group_id,
         -- Strings
         a.integration_name,
         a.contract_type,
@@ -60,6 +61,9 @@ final as (
         a.review_reason,
         a.ai_review_result,
         a.ai_category_regulation_bopt_action,
+        a.adjustment_group_name,
+        a.adjustment_group_reason,
+        a.adjustment_group_type,
         -- Numerics
         a.original_currency_amount,
         a.contract_currency_amount,
@@ -67,6 +71,7 @@ final as (
         -- Booleans
         a.is_last_verification_done_by_ai,
         a.is_document_validated_by_ai,
+        a.is_compliance_check_executed,
         -- Dates
 
         -- Timestamps

@@ -111,3 +111,11 @@ Amount in original currency of adjustment for when it was not the contract curre
 {% docs stg_deel_adjustments__adjustments__contract_currency_amount %}
 Amount of adjustment on contract currency
 {% enddocs %}
+
+{% docs stg_deel_adjustments__adjustments__adjustment_group_id %}
+Id of group the adjustment belongs. Reference to adjustment_groups.id.
+{% enddocs %}
+
+{% docs stg_deel_adjustments__adjustments__is_compliance_check_executed %}
+Indicates whether the compliance check has already been executed for the adjustment.
+{% enddocs %}

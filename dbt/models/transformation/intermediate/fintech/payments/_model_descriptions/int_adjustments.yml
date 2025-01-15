@@ -207,3 +207,23 @@ models:
       - name: contract_currency_amount
         description: |
           {{ doc("int_adjustments__contract_currency_amount") }}
+
+      - name: is_compliance_check_executed
+        description: |
+          {{ doc("stg_deel_adjustments__adjustments__is_compliance_check_executed") }}
+
+      - name: adjustment_group_id
+        description: |
+          {{ doc("stg_deel_adjustments__adjustments__adjustment_group_id") }}
+
+      - name: adjustment_group_name
+        description: |
+          {{ doc("stg_deel_adjustments__adjustment_groups__adjustment_group_name") }}
+
+      - name: adjustment_group_reason
+        description: |
+          {{ doc("stg_deel_adjustments__adjustment_groups__adjustment_group_reason") }}
+
+      - name: adjustment_group_type
+        description: |
+          {{ doc("stg_deel_adjustments__adjustment_groups__adjustment_group_type") }}

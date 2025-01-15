@@ -43,6 +43,10 @@ ai_verify_adjustment_histories as (
     select * from {{ ref('stg_deel_adjustments__ai_verify_adjustment_histories') }}
 ),
 
+adjustment_groups as (
+    select * from {{ ref('stg_deel_adjustments__adjustment_groups') }}
+),
+
 last_verification as (
     select
         b.adjustment_id,
@@ -89,6 +93,7 @@ final as (
         a.on_demand_payroll_id,
         lv.last_verified_by_user_id,
         reviews.review_id,
+        a.adjustment_group_id,
         -- Strings
         a.integration_name,
         a.contract_type,
@@ -112,6 +117,9 @@ final as (
         reviews.reason as review_reason,
         ai.result as ai_review_result,
         ai.category_regulation['boptAction']::text as ai_category_regulation_bopt_action,
+        ag.adjustment_group_name,
+        ag.adjustment_group_reason,
+        ag.adjustment_group_type,
         -- Numerics
         a.original_currency_amount,
         a.contract_currency_amount,
@@ -119,6 +127,7 @@ final as (
         -- Booleans
         lv.is_last_verification_done_by_ai,
         ai.ai_server_response['document_validation']['is_validated']::boolean as is_document_validated_by_ai,
+        a.is_compliance_check_executed,
         -- Dates
 
         -- Timestamps
@@ -151,6 +160,8 @@ final as (
                 and forex.conversion_date = a.created_at::date
         left join ai_verify_adjustment_histories as ai
             on a.adjustments_id = ai.adjustment_id
+        left join adjustment_groups as ag
+            on a.adjustment_group_id = ag.adjustment_group_id
     -- filter out test profiles
     where t.test_profile_id is null
     qualify row_number() over (partition by a.adjustments_id order by reviews.created_at desc) = 1 -- choose latest reviewer when more than 1
