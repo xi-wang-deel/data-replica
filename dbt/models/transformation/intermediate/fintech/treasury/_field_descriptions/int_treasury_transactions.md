@@ -16,6 +16,10 @@ Unique identifier of each TMS external financial account
 Unique identifier of each TMS Reconciliation
 {% enddocs %}
 
+{% docs int_treasury_transactions__payment_transaction_id %}
+Unique identifier of each Payment Transaction
+{% enddocs %}
+
 {% docs int_treasury_transactions__created_at %}
 Timestamp for financial account creation
 {% enddocs %}
@@ -128,6 +132,10 @@ Flags if the transaction is reconciled within the window
 
 {% docs int_treasury_transactions__is_grouped_reconciliation %}
 Flags if one reconciliation has more than one financial_transaction_id 
+{% enddocs %}
+
+{% docs int_treasury_transactions__has_duplicate_payment_transaction_id %}
+Flags if the financial_transaction_id has more than one payment_transaction_id
 {% enddocs %}
 
 {% docs int_treasury_transactions__provider_tax_fee_currency %}

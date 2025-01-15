@@ -15,6 +15,7 @@ with final as (
         reconciliation_id,
         provider_ref,
         account_no,
+        payment_transaction_id,
         -- Strings
         currency,
         creator_type,
@@ -40,6 +41,7 @@ with final as (
         is_last_transaction_per_financial_account,
         is_reconciled_within_window,
         is_grouped_reconciliation,
+        has_duplicate_payment_transaction_id,
         -- Dates
 
         -- Timestamps

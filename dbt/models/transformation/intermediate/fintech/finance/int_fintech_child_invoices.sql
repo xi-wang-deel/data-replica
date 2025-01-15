@@ -440,9 +440,9 @@ child_invoices as ( /* select child invoices */
         and i.status in ('paid', 'cancelled', 'refunded', 'skipped', 'processing', 'pending')
         /* exceptions, without parent invoice_id */
         and (
-            ibis.invoice_id is not null  /* child invoice with paid parent */
-            or (ibis.invoice_id is null and sd.type = 'shield_without_parent_invoice_id') /* internal (shield) child invoice without parent */
-            or (i.status in ('pending') and i.type in ('EOR_MANAGEMENT_FEE', 'LATE_PAYMENT_FEE') and ibis.invoice_id is null) /* pending child invoices with revenue, and without parent invoice. Only Applicable for eor_management_fee */
+            ibis.invoice_id is not null  /* 1. Child invoice with paid parent (normal case) */
+            or (ibis.invoice_id is null and sd.type = 'shield_without_parent_invoice_id') /* 2.1 invoice without parent: internal (shield) child  */
+            or (i.status in ('pending') and i.type in ('EOR_MANAGEMENT_FEE', 'LATE_PAYMENT_FEE') and ibis.invoice_id is null) /* 2.2 invoice without parent: pending child invoices with revenue, and without parent invoice. Only Applicable for eor_management_fee */
         )
 ),
 

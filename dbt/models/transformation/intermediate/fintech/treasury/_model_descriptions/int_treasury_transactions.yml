@@ -24,6 +24,10 @@ models:
         description: |
           {{ doc("int_treasury_transactions__reconciliation_id") }}
 
+      - name: payment_transaction_id
+        description: |
+          {{ doc("int_treasury_transactions__payment_transaction_id") }}          
+
       - name: created_at
         description: |
           {{ doc("int_treasury_transactions__created_at") }}
@@ -126,4 +130,8 @@ models:
           
       - name: is_grouped_reconciliation
         description: |
-          {{ doc("int_treasury_transactions__is_grouped_reconciliation") }}          
+          {{ doc("int_treasury_transactions__is_grouped_reconciliation") }}
+
+      - name: has_duplicate_payment_transaction_id
+        description: |
+          {{ doc("int_treasury_transactions__has_duplicate_payment_transaction_id") }}          
