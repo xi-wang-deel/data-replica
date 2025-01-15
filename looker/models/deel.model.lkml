@@ -984,6 +984,14 @@ explore: withdrawals {
     relationship: one_to_one
     sql_on: ${withdrawals.transaction_id} = ${sardine_transaction_logs.transaction_id};;
   }
+
+  join: fact_transactions {
+    from: fact_transactions
+    view_label: "Fact Transactions"
+    type:  left_outer
+    relationship: one_to_one
+    sql_on: ${withdrawals.transaction_id} = ${fact_transactions.transaction_id};;
+  }
 }
 
 explore: withdrawal_notifications {
