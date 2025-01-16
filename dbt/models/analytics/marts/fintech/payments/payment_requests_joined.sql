@@ -20,7 +20,9 @@ fact_payments_requests as (
         amount,
         employment_country,
         product,
-        status
+        status,
+        payout_type,
+        payer
     from {{ ref('fact_payment_requests') }}
 ),
 
@@ -52,6 +54,8 @@ payment_requests_joined as (
         fbpr.bts_currency,
         fbpr.bts_purpose,
         fbpr.bts_status,
+        fpr.payout_type,
+        fpr.payer,
 
         -- Numerics
         fpr.amount,

@@ -52,6 +52,14 @@ models:
         description: |
           {{ doc("stg_deel_bts__payment_requests__bts_status") }}
 
+      - name: payout_type
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__payout_type") }}
+
+      - name: payer
+        description: |
+          {{ doc("stg_deel_payments_admin__payment_requests__payer") }}
+
       - name: amount
         description: |
           {{ doc("stg_deel_payments_admin__payment_requests__amount") }}
