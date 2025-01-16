@@ -54,6 +54,7 @@ final as (
         -- Strings
         admin_link,
         organization_name,
+        sf_account_name,
         domain,
         financial_poc_full_name,
         financial_poc_email,

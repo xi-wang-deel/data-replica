@@ -17,6 +17,7 @@
             account_id as sf_account_id,
             'https://admin.deel.network/organizations/' || organization_id || '/overview' as admin_link,
             iff(lower(name) = 'null', 'Customer did not name organization', name) as organization_name,
+            account_name as sf_account_name,
             domain,
             financial_poc_full_name,
             financial_poc_email,
@@ -550,6 +551,7 @@
             -- Strings
             o.admin_link,
             o.organization_name,
+            o.sf_account_name,
             o.domain,
             o.financial_poc_full_name,
             o.financial_poc_email,
