@@ -144,7 +144,7 @@ view: fact_ops_workbench_tasks {
 
   dimension: country_name {
     type: string
-    sql: ${TABLE}."COUNTRY" ;;
+    sql: ${TABLE}."COUNTRY_NAME" ;;
     description: "Country name"
   }
 
