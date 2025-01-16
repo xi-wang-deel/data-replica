@@ -1,7 +1,7 @@
 -- admin_panel_sales_deel_quota_attainment.sql
 
 {{ config(
-    materialized = 'view',
+    materialized = 'table',
     transient = true,
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     schema = 'deel_admin_panel',
@@ -52,7 +52,8 @@ final as (
         and not is_excluded_from_table
         and month_quota > 0
     group by all
-    order by month_date, quota_category
+
 )
 
 select * from final
+order by month_date, quota_category

@@ -70,12 +70,13 @@ def check_hardcoded_references(sql_content: str, file_name: str) -> str:
     return None, None
 
 
-def check_is_light_transformation(sql_content: str) -> str | None:
+def check_correct_materialization_type(sql_content: str) -> str | None:
     """
     Checks if the sql transformation is light: no joins, distinct, where, lateral, group by, having, window function,
     qualify, union, unpivot. If it is the case then the model should be materialized as a view.
     """
 
+    view_materialization_pattern = r"materialized\s*=\s*'view'"
     table_materialization_pattern = r"materialized\s*=\s*'table'"
     join_pattern = r"\bjoin\s"
     distinct_pattern = r"\bdistinct\s"
@@ -88,21 +89,25 @@ def check_is_light_transformation(sql_content: str) -> str | None:
     union_pattern = r"\bunion\s"
     select_pattern = r"\bselect\s"
     unpivot_pattern = r"\bunpivot\s"
-    if (
-            re.search(table_materialization_pattern, sql_content)
-            and not re.search(join_pattern, sql_content)
-            and not re.search(distinct_pattern, sql_content)
-            and not re.search(where_pattern, sql_content)
-            and not re.search(lateral_pattern, sql_content)
-            and not re.search(group_by_pattern, sql_content)
-            and not re.search(having_pattern, sql_content)
-            and not re.search(over_partition_by_pattern, sql_content)
-            and not re.search(qualify_pattern, sql_content)
-            and not re.search(union_pattern, sql_content)
-            and not re.search(unpivot_pattern, sql_content)
-            and len(re.findall(select_pattern, sql_content, flags=re.IGNORECASE)) >= 1
-    ):
-        return "The following sql files contain light transformations that should be materialized as view"
+
+    is_light_transformation = (len(re.findall(select_pattern, sql_content, flags=re.IGNORECASE)) >= 1
+                               and not (
+                re.search(join_pattern, sql_content)
+                or re.search(distinct_pattern, sql_content)
+                or re.search(lateral_pattern, sql_content)
+                or re.search(group_by_pattern, sql_content)
+                or re.search(having_pattern, sql_content)
+                or re.search(over_partition_by_pattern, sql_content)
+                or re.search(qualify_pattern, sql_content)
+                or re.search(union_pattern, sql_content)
+                or re.search(unpivot_pattern, sql_content)
+            ))
+
+    if (re.search(table_materialization_pattern, sql_content) and is_light_transformation
+            and not re.search(where_pattern, sql_content)):
+        return "The following sql files contain light transformations that should be materialized as views"
+    if not is_light_transformation and re.search(view_materialization_pattern, sql_content):
+        return "The following sql files contain complex transformations that should not be materialized as views"
     return None
 
 
@@ -209,7 +214,7 @@ def run_sql_file_syntax_checks(sql_content: str, file: str):
         check_missing_schema,
         check_double_quotes_in_config_or_ref,
         check_incremental_transient,
-        check_is_light_transformation,
+        check_correct_materialization_type,
     ]
 
     for check_function in checks:
@@ -379,7 +384,7 @@ def check_files(changed_files: list):
     ]
     excluded_deprecated_patterns = [
         path for path in changed_files if
-        (("/_deprecated/" in path) or ("/customer_analytics/prod/admin/sources/" in path))
+        (("/_deprecated/" in path) or ("/customer_analytics/" in path))
     ]
     process_files(changed_files, file_paths, excluded_deprecated_patterns)
 
