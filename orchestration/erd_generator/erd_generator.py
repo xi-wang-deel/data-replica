@@ -307,7 +307,7 @@ def get_table_name_for_node(ref_model, node_list) -> str | None:
             str: The corresponding node_alias for given node_name if found, otherwise returns None
     """
     for node in node_list:
-        if node['node_name'] == ref_model:
+        if node['node_name'] == ref_model and node['node_alias']:
             return node['node_alias']
     return ref_model
 

@@ -99,6 +99,10 @@ models:
       - name: parent_invoice_id
         description: |
           {{ doc("dim_invoice_child_invoices__root_invoice_id") }}
+        meta:
+          foreign_key:
+            - ref_model: ref('dim_payment_statements')
+              ref_column: invoice_id
 
       - name: sender_legal_entity_id
         description: |
