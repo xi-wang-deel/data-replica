@@ -28,7 +28,8 @@ org_structure as (
         min(dbt_valid_from) over (partition by hris_profile_id) as first_record_at,
         max(dbt_valid_from) over (partition by hris_profile_id) as last_record_at,
         dbt_valid_from = first_record_at as is_first_record,
-        dbt_valid_from = last_record_at as is_last_record
+        dbt_valid_from = last_record_at as is_last_record,
+        row_number() over (partition by hris_profile_id, date_trunc(day, dbt_valid_from) order by dbt_valid_from desc) = 1 as is_last_record_of_day -- to remove changes done twice at the same day, probably caused by human error
     from {{ ref('departments_snapshot') }}
 ),
 
@@ -38,7 +39,8 @@ managers_info as (
         min(dbt_valid_from) over (partition by hris_profile_id) as first_record_at,
         max(dbt_valid_from) over (partition by hris_profile_id) as last_record_at,
         dbt_valid_from = first_record_at as is_first_record,
-        dbt_valid_from = last_record_at as is_last_record
+        dbt_valid_from = last_record_at as is_last_record,
+        row_number() over (partition by hris_profile_id, date_trunc(day, dbt_valid_from) order by dbt_valid_from desc) = 1 as is_last_record_of_day -- to remove changes done twice at the same day, probably caused by human error
 
     from {{ ref('managers_snapshot') }}
 ),
@@ -246,6 +248,7 @@ final as (
                         org.is_first_record = false and date_trunc(day, org.dbt_valid_from) <= d.base_date
                         and (date_trunc(day, org.dbt_valid_to) is null or date_trunc(day, org.dbt_valid_to) < d.base_date)
                         and not dd.is_future_contract
+                        and org.is_last_record_of_day
                     )
                     or
                     (
@@ -264,7 +267,9 @@ final as (
                     or
                     (
                         mi.is_first_record = false and date_trunc(day, mi.dbt_valid_from) <= d.base_date
-                        and (date_trunc(day, mi.dbt_valid_to) is null or date_trunc(day, mi.dbt_valid_to) < d.base_date) and not dd.is_future_contract
+                        and (date_trunc(day, mi.dbt_valid_to) is null or date_trunc(day, mi.dbt_valid_to) < d.base_date)
+                        and not dd.is_future_contract
+                        and mi.is_last_record_of_day
                     )
                     or
                     (
