@@ -160,13 +160,6 @@ view: tickets{
       description: "For tickets that start in L1 support, this is the group that absorbs the enquiry. For escalated cases this is either often an L2 or L3 group. For non-escalated cases, it is a L1"
     }
 
-    dimension: core_ops_program {
-      group_label: "Root Cause"
-      type: string
-      sql: ${TABLE}.core_ops_program ;;
-      description: "Core Ops Program linked to the ticket Root Cause"
-    }
-
     dimension: timezone {
       group_label: "» Tickets"
       type: string

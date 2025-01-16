@@ -284,6 +284,24 @@ view: +dim_jira_status_duration {
     value_format_name: duration_hours
   }
 
+  measure: avg_total_hours_as_legal_review {
+    group_label: "Hs on a Status - Avg"
+    type: average
+    sql: ${total_hours_as_legal_review} ;;
+    description: "Average hours on status Legal Review"
+    drill_fields: [details*]
+    value_format_name: duration_hours
+  }
+
+  measure: avg_total_hours_as_pending_future_pricing_update {
+    group_label: "Hs on a Status - Avg"
+    type: average
+    sql: ${total_business_hours_as_pending_future_pricing_update} ;;
+    description: "Average hours on status Pending Future Pricing Update"
+    drill_fields: [details*]
+    value_format_name: duration_hours
+  }
+
   measure: avg_total_hours_as_reopened {
     group_label: "Hs on a Status - Avg"
     type: average
@@ -645,6 +663,61 @@ view: +dim_jira_status_duration {
     drill_fields: [details*]
     value_format_name: duration_hours
   }
+
+  measure: median_total_hours_as_pending_requestor {
+    group_label: "Hs on a Status - Median"
+    type: number
+    sql: median(${total_hours_as_pending_requestor}) ;;
+    description: "Median hours on status Pending Requestor"
+    drill_fields: [details*]
+    value_format_name: duration_hours
+  }
+
+  measure: median_total_hours_as_pending_customer {
+    group_label: "Hs on a Status - Median"
+    type: number
+    sql: median(${total_hours_as_pending_customer}) ;;
+    description: "Median hours on status Pending Customer"
+    drill_fields: [details*]
+    value_format_name: duration_hours
+  }
+
+  measure: median_total_hours_as_pending_another_team {
+    group_label: "Hs on a Status - Median"
+    type: number
+    sql: median(${total_hours_as_pending_another_team}) ;;
+    description: "Median hours on status Pending Another Team"
+    drill_fields: [details*]
+    value_format_name: duration_hours
+  }
+
+  measure: median_total_hours_as_legal_review {
+    group_label: "Hs on a Status - Median"
+    type: number
+    sql: median(${total_hours_as_legal_review}) ;;
+    description: "Median hours on status Legal Review"
+    drill_fields: [details*]
+    value_format_name: duration_hours
+  }
+
+  measure: median_total_hours_as_pending_entity_setup {
+    group_label: "Hs on a Status - Median"
+    type: number
+    sql: median(${total_hours_as_pending_entity_setup}) ;;
+    description: "Median hours on status Pending Entity Setup"
+    drill_fields: [details*]
+    value_format_name: duration_hours
+  }
+
+  measure: median_total_hours_as_pending_future_pricing_update {
+    group_label: "Hs on a Status - Median"
+    type: number
+    sql: median(${total_hours_as_pending_future_pricing_update}) ;;
+    description: "Median hours on status Pending Future Pricing Update"
+    drill_fields: [details*]
+    value_format_name: duration_hours
+  }
+
 
   measure: median_total_hours_as_clarification_needed {
     group_label: "Hs on a Status - Median"

@@ -431,13 +431,13 @@ view: fact_jira_issues {
   }
 
   dimension: all_countries_multiselect {
-    label: "All Countries Multiselect 1 & 2 Combined"
+    label: "All Countries Multiselect 1, 2 & 3 Combined"
     group_label: "All Countries Multiselect"
     type: string
     sql: ${TABLE}.all_countries_multiselect ;;
     description: "Service Desk: OSHD: All Countries Multiselect -
     label: All Countries Multiselect
-    Source: JIRA  - 'customfield_10919', 'customfield_10920' -
+    Source: JIRA  - 'customfield_10919', 'customfield_10920', 'customfield_15060' -
     Business Owner: jaafar.altell@deel.com."
   }
 
@@ -460,6 +460,17 @@ view: fact_jira_issues {
     description: "Service Desk: OSHD: All Countries Multiselect - 2 -
     label: All Countries Multiselect - 2
     Source: JIRA  - 'customfield_10920'' -
+    Business Owner: jaafar.altell@deel.com."
+  }
+
+  dimension: all_countries_multiselect_3 {
+    label: "All Countries Multiselect 3"
+    group_label: "All Countries Multiselect"
+    type: string
+    sql: ${TABLE}.all_countries_multiselect_3 ;;
+    description: "Service Desk: OSHD: All Countries Multiselect - 3 -
+    label: All Countries Multiselect - 3
+    Source: JIRA  - 'customfield_15060'' -
     Business Owner: jaafar.altell@deel.com."
   }
 
@@ -4503,6 +4514,16 @@ dimension_group: sla_starting_timer{
     label: Onboarding - New Go-live date.
     Source: JIRA - customfield_16750 -
     Business Owner: marina.lima@deel.com"
+  }
+
+  dimension: customfield_18154_sla_due_date {
+    type: date
+    label: " SLA Due date"
+    sql: ${TABLE}.customfield_18154_sla_due_date ;;
+    description: "ODF Project:  -
+    label: SLA DUE Date.
+    Source: JIRA customfield_18154 -
+    Business Owner: federica.vincenzi@deel.com"
   }
 
   dimension: customfield_16779_onboarding_delay_summary {

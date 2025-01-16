@@ -378,6 +378,14 @@ view: dim_jira_status_duration {
     description: "Hours a ticket was in Pending Entity Setup"
   }
 
+  dimension: total_hours_as_pending_future_pricing_update {
+    type: number
+    sql: ${TABLE}.total_hours_as_pending_future_pricing_update ;;
+    group_label: "Time on status - hours"
+    value_format_name: duration_hours
+    description: "Hours a ticket was in Pending Future Pricing Update"
+  }
+
   dimension: total_hours_as_rfp_team_to_execute {
     type: number
     sql: ${TABLE}.total_hours_as_rfp_team_to_execute ;;
@@ -734,6 +742,14 @@ view: dim_jira_status_duration {
     group_label: "Time on status - business hours"
     value_format_name: duration_hours
     description: "Business Hours a ticket was in Pending Entity Setup"
+  }
+
+  dimension: total_business_hours_as_pending_future_pricing_update {
+    type: number
+    sql: ${TABLE}.total_business_hours_as_pending_future_pricing_update ;;
+    group_label: "Time on status - business hours"
+    value_format_name: duration_hours
+    description: "Business Hours a ticket was in Pending Future Pricing Update"
   }
 
   dimension: total_business_hours_as_rfp_team_to_execute {
