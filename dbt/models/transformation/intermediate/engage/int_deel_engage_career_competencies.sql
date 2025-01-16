@@ -6,7 +6,14 @@
     tags = ['daily', 'engage']
 ) }}
 
-with final as (
+with role_card as (
+    select distinct
+        role_card_id,
+        competency_id
+    from {{ ref('stg_deel_engage__role_card_competencies') }}
+),
+
+final as (
     select
         {{ dbt_utils.generate_surrogate_key(['comp.competency_id','rcc.role_card_id']) }} as unique_key,
         comp.competency_id,
@@ -16,7 +23,7 @@ with final as (
         comp.created_at,
         comp.updated_at
     from {{ ref('stg_deel_engage__competencies') }} as comp
-        inner join {{ ref('stg_deel_engage__role_card_competencies') }} as rcc
+        inner join role_card as rcc
             on comp.competency_id = rcc.competency_id
 )
 
