@@ -3,13 +3,31 @@
 {{ config(
     schema = 'salesforce',
     tags = ['salesforce'],
-    materialized = 'table',
+    materialized = 'incremental',
+    transient = false,
+    unique_key = 'activity_id'
 ) }}
 
-with activities as (
-    select * from {{ ref('stg_salesforce_deel__tasks') }}
+with tasks as (
+    select *
+    from {{ ref('stg_salesforce_deel__tasks') }}
+    {% if is_incremental() %}
+        where last_modified_at >= (select max(last_modified_at) from {{ this }}) -- noqa
+    {% endif %}
+),
+
+events as (
+    select *
+    from {{ ref('stg_salesforce_deel__events') }}
+    {% if is_incremental() %}
+        where last_modified_at >= (select max(last_modified_at) from {{ this }}) -- noqa
+    {% endif %}
+),
+
+activities as (
+    select * from tasks
     union
-    select * from {{ ref('stg_salesforce_deel__events') }}
+    select * from events
 ),
 
 contacts as (
@@ -31,19 +49,6 @@ final as (
         leads.lead_id,
         opportunities.opportunity_id,
         contacts.contact_id is not null as has_contact,
-
-        lag(activities.completed_at)
-            over (
-                partition by activities.activity_owner_id, activities.account_id
-                order by activities.created_at
-            ) as last_activity_completed_at,
-        datediff(minute, last_activity_completed_at, activities.created_at) as minutes_since_last_activity_completed,
-        lag(activities.activity_date)
-            over (
-                partition by activities.account_id
-                order by activities.activity_date
-            ) as last_activity_date,
-        datediff(days, last_activity_completed_at, activities.created_at) as days_since_last_activity_date,
         activities.completed_at < current_timestamp as is_past
     from
         activities

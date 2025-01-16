@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: int_salesforce_first_account_owners
+    config:
+      group: marketing
+    description: |
+
+      History of each account's first ever owner, used for revenue attribution where no owner was assigned at the time of 
+      a revenue event
+
+    columns:
+      - name: account_id
+        data_tests:
+          - unique
+          - not_null
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_id") }}
+
+      - name: account_owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_owner_id") }}
