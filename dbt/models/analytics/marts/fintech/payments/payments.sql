@@ -13,6 +13,7 @@
 select
     -- IDs
     payment_id,
+    payment_request_id,
     transaction_id,
     provider_ref,
     beneficiary_swift,

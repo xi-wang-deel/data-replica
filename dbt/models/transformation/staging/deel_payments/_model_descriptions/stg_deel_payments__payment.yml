@@ -16,6 +16,10 @@ models:
           - unique
           - not_null
 
+      - name: payment_request_id
+        description: |
+          {{ doc("stg_deel_payments__payment__payment_request_id") }}
+
       - name: client_ref
         description: |
           {{ doc("stg_deel_payments__payment__client_ref") }}

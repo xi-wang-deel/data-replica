@@ -10,6 +10,7 @@ with final as (
     select
         -- IDs
         p.payment_id,
+        p.payment_request_id,
         p.client_ref,
         p.provider_ref,
         p.beneficiary_swift,

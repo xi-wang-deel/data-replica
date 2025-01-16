@@ -4,6 +4,10 @@
 Primary key
 {% enddocs %}
 
+{% docs stg_deel_payments__payment__payment_request_id %}
+ID of the related payment request
+{% enddocs %}
+
 {% docs stg_deel_payments__payment__client_ref %}
 References:
 * `public.transaction.id` and `public.withdrawal.internal_tx_id` (i.e. a transaction id)

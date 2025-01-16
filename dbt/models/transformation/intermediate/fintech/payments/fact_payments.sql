@@ -68,6 +68,7 @@ etas as (
 select
     -- IDs
     p.payment_id,
+    p.payment_request_id,
     p.transaction_id,
     p.provider_ref,
     p.beneficiary_swift,

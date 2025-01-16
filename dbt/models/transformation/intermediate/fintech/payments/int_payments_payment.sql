@@ -13,6 +13,7 @@ with final as (
     select
         -- IDs
         payment_id,
+        payment_request_id,
         client_ref::int as transaction_id,
         provider_ref,
         beneficiary_swift,

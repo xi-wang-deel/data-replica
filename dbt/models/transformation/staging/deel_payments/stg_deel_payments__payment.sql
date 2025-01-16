@@ -12,6 +12,7 @@ with final as (
     select
         -- IDs
         id as payment_id,
+        payment_request_id,
         client_ref,
         provider_ref,
         coalesce(data['method']['data']['bic'], data['bic'])::varchar as beneficiary_swift,
