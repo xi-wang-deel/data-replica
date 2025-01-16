@@ -199,3 +199,7 @@ models:
       - name: adjustment_group_type
         description: |
           {{ doc("stg_deel_adjustments__adjustment_groups__adjustment_group_type") }}
+
+      - name: count_adjustment_attachments
+        description: |
+          {{ doc("int_adjustments__count_adjustment_attachments") }}

@@ -68,6 +68,7 @@ final as (
         a.original_currency_amount,
         a.contract_currency_amount,
         a.adjustment_amount_usd,
+        a.count_adjustment_attachments,
         -- Booleans
         a.is_last_verification_done_by_ai,
         a.is_document_validated_by_ai,

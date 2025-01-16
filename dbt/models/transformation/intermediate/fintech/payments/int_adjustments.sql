@@ -47,6 +47,14 @@ adjustment_groups as (
     select * from {{ ref('stg_deel_adjustments__adjustment_groups') }}
 ),
 
+adjustment_attachments as (
+    select
+        adjustment_id,
+        count(distinct attachment_id) as count_adjustment_attachments
+    from {{ ref('stg_deel_adjustments__adjustment_attachments') }}
+    group by all
+),
+
 last_verification as (
     select
         b.adjustment_id,
@@ -124,6 +132,7 @@ final as (
         a.original_currency_amount,
         a.contract_currency_amount,
         a.original_currency_amount / forex.fx_rate as adjustment_amount_usd,
+        attachments.count_adjustment_attachments,
         -- Booleans
         lv.is_last_verification_done_by_ai,
         ai.ai_server_response['document_validation']['is_validated']::boolean as is_document_validated_by_ai,
@@ -162,6 +171,8 @@ final as (
             on a.adjustments_id = ai.adjustment_id
         left join adjustment_groups as ag
             on a.adjustment_group_id = ag.adjustment_group_id
+        left join adjustment_attachments as attachments
+            on a.adjustments_id = attachments.adjustment_id
     -- filter out test profiles
     where t.test_profile_id is null
     qualify row_number() over (partition by a.adjustments_id order by reviews.created_at desc) = 1 -- choose latest reviewer when more than 1

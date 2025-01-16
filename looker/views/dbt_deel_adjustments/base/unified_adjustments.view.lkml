@@ -349,6 +349,13 @@ view: unified_adjustments {
     description: "Type of the expense group"
   }
 
+  dimension: count_adjustment_attachments {
+    group_label: "Adjustment Details"
+    type: number
+    sql: ${TABLE}.count_adjustment_attachments ;;
+    description: "The number of adjustment attachments (documents)"
+  }
+
   dimension_group: created {
     group_label: "Timestamps"
     type: time

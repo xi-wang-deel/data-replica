@@ -143,3 +143,7 @@ Amount in original currency of adjustment for when it was not the contract curre
 {% docs int_adjustments__contract_currency_amount %}
 Amount of adjustment on contract currency
 {% enddocs %}
+
+{% docs int_adjustments__count_adjustment_attachments %}
+The number of adjustment attachments (documents). 
+{% enddocs %}
