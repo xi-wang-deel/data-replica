@@ -22,7 +22,7 @@ with final as (
         preferred_last_name,
         preferred_name,
         work_email,
-        status,
+        case when status = 'terminated' then 'inactive' else status end as status,
         department_top_level,
         parent_department,
         department,
@@ -41,9 +41,18 @@ with final as (
         acquired_org,
         region,
         residence_country,
+        case
+            when tenure_months < 3 then 'New (<3 months)'
+            when tenure_months between 3 and 11 then 'Early tenure (3-11 months)'
+            when tenure_months between 12 and 36 then 'Established (12-36 months)'
+            else 'Veteran (>36 months)'
+        end as tenure_category,
+        coalesce(count_direct_reports,0) as count_direct_reports,
         start_date,
+        COALESCE(termination_end_date, completion_date) as end_date,
         is_on_pto_now,
-        is_worker_active
+        is_worker_active,
+        is_manager
     from {{ ref('dim_deel_employees_hris') }}
     where is_last_record
     qualify row_number() over (partition by worker_id order by is_last_record) = 1 --exclude hybrids
