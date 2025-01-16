@@ -17,6 +17,18 @@ explore: deposit_reconciliations {
   view_label: "» Deposit Reconciliations"
 }
 
+explore: open_invoice_reconciliation {
+  description: "This table reconciles open invoices data with NetSuite transaction lines, providing transaction details, currency, and amount comparisons to identify discrepancies and ensure data consistency."
+  label: "NetSuite | Open Invoice Reconciliation"
+  view_label: "» Open Invoice Reconciliation"
+}
+
+explore: netsuite_transaction_lines {
+  description: "Netsuite transaction lines"
+  label: "NetSuite | Transaction lines"
+  view_label: "» Netsuite Transaction Lines"
+}
+
 explore: rpt_accounting_invoice_events {
   description: "This will be used to track progress of the netsuite project in looker. This reporting model captures details around the migration of invoice events"
   label: "NetSuite | Accounting Invoice Events"

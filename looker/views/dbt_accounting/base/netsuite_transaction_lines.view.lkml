@@ -1,0 +1,199 @@
+view: netsuite_transaction_lines {
+  sql_table_name:
+   -- if dev -- dev_analytics.accounting.netsuite_transaction_lines
+   -- if prod -- analytics.accounting.netsuite_transaction_lines
+   ;;
+
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner: Antonin Janmot ;;
+## Created date: 2025-01-03 ;;
+## Updated date: 2025-01-03 ;;
+## Description: All NetSuite transaction lines. ;;
+
+#}
+
+############
+#---SETS---#
+############
+
+#{
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
+
+  dimension: unique_key {
+    type: string
+    sql: ${TABLE}.unique_key ;;
+    primary_key: yes
+    description: "Unique identifier "
+  }
+
+  dimension: account_number {
+    type: string
+    sql: ${TABLE}.account_number ;;
+    description: "Netsuite account number"
+  }
+
+  dimension: account_description {
+    type: string
+    sql: ${TABLE}.account_description ;;
+    description: "Netsuite account description"
+  }
+
+  dimension: account_name {
+    type: string
+    sql: ${TABLE}.account_name ;;
+    description: "Netsuite account name"
+  }
+
+  dimension: account_type {
+    type: string
+    sql: ${TABLE}.account_type ;;
+    description: "Netsuite account type"
+  }
+
+  dimension: amount_lc {
+    type: string
+    sql: ${TABLE}.lc_amount ;;
+    hidden: yes
+    label: "LC Amount"
+    value_format_name: usd
+    description: "Amount in LC"
+  }
+
+  dimension: amount_usd {
+    type: string
+    sql: ${TABLE}.usd_amount ;;
+    hidden: yes
+    label: "USD Amount"
+    value_format_name: usd
+    description: "Amount in USD"
+  }
+
+  dimension: fx_rate {
+    type: number
+    sql: ${TABLE}.fx_rate ;;
+    label: "FX Rate"
+    value_format: "0.00000"
+    description: "FX Rate where USD is the base. E.g. USD Amount * fx_rate = LC Amount."
+  }
+
+  dimension: lc_fx_rate {
+    type: number
+    sql: ${TABLE}.lc_fx_rate ;;
+    label: "LC FX Rate"
+    value_format: "0.00000"
+    description: "Exchange Rate where LC is the base. E.g. LC Amount * fx_rate = USD Amount. This is the original Exchange Rate field in the NetSuite transaction."
+  }
+
+  dimension: currency {
+    type: string
+    sql: ${TABLE}.currency ;;
+    description: "Symbol of the local currency."
+  }
+
+  dimension: reconciliation_id {
+    type: string
+    sql: ${TABLE}.reconciliation_id ;;
+    description: "TMS reconciliation ID"
+  }
+
+  dimension: invoice_id {
+    type: string
+    sql: ${TABLE}.invoice_id ;;
+    description: "Invoice id"
+  }
+
+  dimension: transaction_line_invoice_id {
+    type: string
+    sql: ${TABLE}.transaction_line_invoice_id ;;
+    description: "Transaction line invoice id"
+  }
+
+  dimension: profile_id {
+    type: string
+    sql: ${TABLE}.profile_id ;;
+    description: "Profile id"
+  }
+
+  dimension: organization_id {
+    type: string
+    sql: ${TABLE}.organization_id ;;
+    description: "Organization id"
+  }
+
+  dimension: memo {
+    type: string
+    sql: ${TABLE}.memo ;;
+    description: "Memo"
+  }
+
+  dimension: created_by_email {
+    type: string
+    sql: ${TABLE}.created_by_email ;;
+    description: "Email that created the entry"
+  }
+
+  dimension: external_id {
+    type: string
+    sql: ${TABLE}.external_id ;;
+    description: "External id"
+  }
+
+  dimension: link_to_inv {
+    type: string
+    sql: ${TABLE}.link_to_inv ;;
+    description: "Link to invoice on platform"
+  }
+
+  dimension: transaction_id {
+    type: string
+    sql: ${TABLE}.transaction_id ;;
+    description: "NetSuite transaction ID."
+  }
+
+  dimension_group: transaction {
+    type: time
+    timeframes: [
+      date,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.transaction_date ;;
+    description: "NetSuite transaction date."
+  }
+
+  dimension_group: reversal {
+    type: time
+    timeframes: [
+      date,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.reversal_date ;;
+    description: ""
+  }
+
+#}
+
+##################
+#--- MEASURES ---#
+##################
+
+#{
+
+#}
+
+}
