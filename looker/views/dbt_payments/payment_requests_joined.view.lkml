@@ -24,6 +24,18 @@ view: payment_requests_joined {
     sql: ${TABLE}."BTS_PURPOSE" ;;
   }
 
+  dimension: payout_type {
+    type: string
+    description: "specifies either payout type is net salary or off-cycle or liabilities"
+    sql: ${TABLE}."PAYOUT_TYPE" ;;
+  }
+
+  dimension: payer {
+    type: string
+    description: "source of debtor details"
+    sql: ${TABLE}."PAYER" ;;
+  }
+
   dimension_group: bts_request_created {
     type: time
     timeframes: [

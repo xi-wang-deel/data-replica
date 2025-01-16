@@ -240,6 +240,26 @@ view: withdrawals {
     sql: ${TABLE}."IS_DELAYED" ;;
   }
 
+  dimension: payout_method {
+    type: string
+    sql:  CASE
+      WHEN ${payment_method} in ('bvnk', 'coinbase') THEN 'payout_crypto'
+      WHEN ${payment_method} in ('pay_pal',
+              'revolut',
+              'transferwise',
+              'payoneer',
+              'deel_card',
+              'instant_card_transfer',
+              'pix',
+              'astropay',
+              'dolarapp',
+              'alviere')
+            THEN 'payouts_wallet'
+      ELSE 'payouts_bank_transfer'
+      END ;;
+    description: "Type of payout method"
+  }
+
   dimension_group: first_ever_failed_cancelled_at {
     type: time
     timeframes: [

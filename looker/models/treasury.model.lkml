@@ -20,7 +20,7 @@ include: "../views/dbt_postgres_rds/withdrawals.view.lkml"
 
 include: "../views/dbt_treasury/*/*sardine_transaction_logs.view.lkml"
 
-
+include: "../views/dbt_payments/payment_requests_joined.view.lkml"
 
 
 ################
@@ -170,6 +170,22 @@ explore: financial_account {
     relationship: many_to_one
     type: left_outer
     sql_on:  ${financial_account.financial_institution_id} = ${financial_institution.financial_institution_id} ;;
+  }
+}
+
+explore: sardine_payments {
+  label: "Sardine payment data"
+  from: payments
+  description: "Sardine joined to payments and payment requests"
+  join: payment_requests_joined {
+    relationship: one_to_one
+    type:  left_outer
+    sql_on:  ${sardine_payments.payment_request_id} = ${payment_requests_joined.request_id} ;;
+  }
+  join: sardine_transaction_logs {
+    relationship: one_to_one
+    type:  left_outer
+    sql_on:  ${sardine_payments.payment_id} = ${sardine_transaction_logs.sardine_transaction_id} ;;
   }
 }
 
@@ -505,13 +521,6 @@ explore: rpt_fx_forecast_daily {
     sql_on: ${treasury_cash_classified.financial_transaction_id} = ${all_transactions.financial_transaction_id};;
   }
 }
-
-explore: sardine_transaction_logs {
-  description: "List of transactions recorded in Sardine"
-  label: "Sardine Transaction logs"
-  view_label: "» Sardine Transaction Logs"
-}
-
 #
 
 #######################

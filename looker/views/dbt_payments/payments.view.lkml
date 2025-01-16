@@ -55,6 +55,12 @@ view: payments {
     primary_key: yes
   }
 
+  dimension: payment_request_id {
+    type: number
+    description: "ID of the related payment request"
+    sql: ${TABLE}."PAYMENT_REQUEST_ID" ;;
+  }
+
   dimension: provider {
     type: string
     sql: ${TABLE}."PROVIDER" ;;
