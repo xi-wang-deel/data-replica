@@ -142,6 +142,12 @@ view: fact_ops_workbench_tasks {
     description: "Country code"
   }
 
+  dimension: country_name {
+    type: string
+    sql: ${TABLE}."COUNTRY" ;;
+    description: "Country name"
+  }
+
   dimension: redirect_to_url {
     type: string
     sql: ${TABLE}."REDIRECT_TO_URL" ;;
