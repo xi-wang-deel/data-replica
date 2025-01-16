@@ -322,6 +322,11 @@ explore: cs_onboarding {
   }
 }
 
+explore: cs_tech_stack {
+  label: "[IN DEVELOPMENT] CS Tech Stack"
+  view_label: ">> 1.0. CS Tech Stack"
+}
+
 explore: cs_engagement {
   label: "[IN DEVELOPMENT] CS Engagement"
   view_label: "CS Engagement"

@@ -1,0 +1,485 @@
+view: cs_tech_stack {
+  sql_table_name:
+   -- if dev -- dev_analytics.customer_success.cs_tech_stack
+   -- if prod -- analytics.customer_success.cs_tech_stack
+   ;;
+
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:'GONCALO_REBELO' ;;
+## Created date:01/16/25;;
+## Updated date:01/16/25;;
+## Description:'This table represents a daily view on our clients' Tech Stack (HRIS provider, Contractor / EOR provider, GP provider, DP provider).The main goal behind this table is to shed light on our clients’ tech stack in order to assess churn risk (especially high when clients are using major competitors) and identify consolidation opportunities.';;
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
+
+  dimension: unique_key {
+    primary_key: yes
+    type: string
+    sql: ${TABLE}.unique_key ;;
+    description: "Unique key of the model, granular to reporting date & organization ID."
+  }
+
+  dimension: account_id {
+    group_label: "Organization Dimensions"
+    type: string
+    sql: ${TABLE}.account_id ;;
+    description: "Organization identifier in Salesforce."
+  }
+
+  dimension: organization_id {
+    group_label: "Organization Dimensions"
+    type: number
+    sql: ${TABLE}.organization_id ;;
+    description: "Organization identifier (internal)."
+  }
+
+  dimension: csm_id_current {
+    group_label: "Organization Dimensions"
+    type: string
+    sql: ${TABLE}.csm_id_current ;;
+    description: "Identifier for the organization's current CSM."
+  }
+
+  dimension: csm_id {
+    group_label: "Organization Dimensions"
+    type: string
+    sql: ${TABLE}.csm_id ;;
+    description: "Identifier for the organization's current CSM."
+  }
+
+  dimension_group: reporting {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.reporting_date ;;
+    description: "Date to which the information on the table refers."
+  }
+
+  dimension_group: last_hris_provider_update {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.last_hris_provider_update ;;
+    description: "Date to which the information on the table refers."
+  }
+
+  dimension_group: last_contractor_eor_provider_update {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.last_contractor_eor_provider_update ;;
+    description: "Date to which the information on the table refers."
+  }
+
+  dimension_group: last_global_payroll_provider_update {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.last_global_payroll_provider_update ;;
+    description: "Date to which the information on the table refers."
+  }
+
+  dimension_group: last_domestic_payroll_provider_update {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.last_domestic_payroll_provider_update ;;
+    description: "Date to which the information on the table refers."
+  }
+
+  dimension: is_hris_provider_known {
+    group_label: "Tech Stack Flags"
+    type: yesno
+    sql: ${TABLE}.is_hris_provider_known ;;
+    description: "Flag stating whether or not the organization's HRIS provider is known."
+  }
+
+  dimension: is_contractor_eor_provider_known {
+    group_label: "Tech Stack Flags"
+    type: yesno
+    sql: ${TABLE}.is_contractor_eor_provider_known ;;
+    description: "Flag stating whether or not the organization's Contractor / EOR provider is known."
+  }
+
+  dimension: is_global_payroll_provider_known {
+    group_label: "Tech Stack Flags"
+    type: yesno
+    sql: ${TABLE}.is_global_payroll_provider_known ;;
+    description: "Flag stating whether or not the organization's GP provider is known."
+  }
+
+  dimension: is_domestic_payroll_provider_known {
+    group_label: "Tech Stack Flags"
+    type: yesno
+    sql: ${TABLE}.is_domestic_payroll_provider_known ;;
+    description: "Flag stating whether or not the organization's DP provider is known."
+  }
+
+  dimension: is_last_hris_provider_update_more_than_6_months_old {
+    group_label: "Tech Stack Flags"
+    type: yesno
+    sql: ${TABLE}.is_last_hris_provider_update_more_than_6_months_old ;;
+    description: "Flag stating whether or not the date of the last change to the HRIS tech stack fields is more than 6 months in the past."
+  }
+
+  dimension: is_last_contractor_eor_provider_update_more_than_6_months_old {
+    group_label: "Tech Stack Flags"
+    type: yesno
+    sql: ${TABLE}.is_last_contractor_eor_provider_update_more_than_6_months_old ;;
+    description: "Flag stating whether or not the date of the last change to the Contractor / EOR tech stack fields is more than 6 months in the past."
+  }
+
+  dimension: is_last_global_payroll_provider_update_more_than_6_months_old {
+    group_label: "Tech Stack Flags"
+    type: yesno
+    sql: ${TABLE}.is_last_global_payroll_provider_update_more_than_6_months_old ;;
+    description: "Flag stating whether or not the date of the last change to the GP tech stack fields is more than 6 months in the past."
+  }
+
+  dimension: is_last_domestic_payroll_provider_update_more_than_6_months_old {
+    group_label: "Tech Stack Flags"
+    type: yesno
+    sql: ${TABLE}.is_last_domestic_payroll_provider_update_more_than_6_months_old ;;
+    description: "Flag stating whether or not the date of the last change to the DP tech stack fields is more than 6 months in the past."
+  }
+
+  dimension: is_hris_provider_major_competitor {
+    group_label: "Tech Stack Flags"
+    type: yesno
+    sql: ${TABLE}.is_hris_provider_major_competitor ;;
+    description: "Flag to determine whether or not the organization's HRIS provider is one of our main competitors (ADP, Bamboo, BUK, HiBob, Namely, Oracle, Personio, Rippling, Sage, SAP SuccessFactors, Sapling, UKG, Workday)."
+  }
+
+  dimension: is_hris_provider_deel {
+    group_label: "Tech Stack Flags"
+    type: yesno
+    sql: ${TABLE}.is_hris_provider_deel ;;
+    description: "Flag to determine whether or not the organization's HRIS provider is Deel."
+  }
+
+  dimension: is_contractor_eor_provider_major_competitor {
+    group_label: "Tech Stack Flags"
+    type: yesno
+    sql: ${TABLE}.is_contractor_eor_provider_major_competitor ;;
+    description: "Flag to determine whether or not the organization's Contractor / EOR provider is one of our main competitors (Atlas, Globalization Partners, Gusto, Lano, Multiplier, OnTop, Papaya, People 2.0, Remote, Rippling, Safeguard, Velocity Global, Workmotion)."
+  }
+
+  dimension: is_contractor_eor_provider_deel {
+    group_label: "Tech Stack Flags"
+    type: yesno
+    sql: ${TABLE}.is_contractor_eor_provider_deel ;;
+    description: "Flag to determine whether or not the organization's Contractor / EOR provider is Deel."
+  }
+
+  dimension: is_global_payroll_provider_major_competitor {
+    group_label: "Tech Stack Flags"
+    type: yesno
+    sql: ${TABLE}.is_global_payroll_provider_major_competitor ;;
+    description: "Flag to determine whether or not the organization's GP provider is one of our main competitors (ADP Celergo, Bluemarble, BUK, Cloudpay, KPMG, Mazars, Oyster, Papaya, Paygroup, PWC, Rippling, Workday)."
+  }
+
+  dimension: is_global_payroll_provider_deel {
+    group_label: "Tech Stack Flags"
+    type: yesno
+    sql: ${TABLE}.is_global_payroll_provider_deel ;;
+    description: "Flag to determine whether or not the organization's GP provider is Deel."
+  }
+
+  dimension: is_domestic_payroll_provider_major_competitor {
+    group_label: "Tech Stack Flags"
+    type: yesno
+    sql: ${TABLE}.is_domestic_payroll_provider_major_competitor ;;
+    description: "Flag to determine whether or not the organization's DP provider is one of our main competitors (ADP, BUK, Gusto, JustWorks, Paychex, Paycor, Paylocity, Quickbooks Payroll, Rippling, Trinet, Workday, Zenefits)."
+  }
+
+  dimension: is_domestic_payroll_provider_deel {
+    group_label: "Tech Stack Flags"
+    type: yesno
+    sql: ${TABLE}.is_domestic_payroll_provider_deel ;;
+    description: "Flag to determine whether or not the organization's DP provider is Deel."
+  }
+
+  dimension: has_major_competitor {
+    group_label: "Tech Stack Flags"
+    type: yesno
+    sql: ${TABLE}.has_major_competitor ;;
+    description: "Flag to determine whether or not the organization uses any major competitor across their tech stack."
+  }
+
+  dimension: has_deel {
+    group_label: "Tech Stack Flags"
+    type: yesno
+    sql: ${TABLE}.has_deel ;;
+    description: "Flag to determine whether or not the organization uses Deel across their tech stack."
+  }
+
+  dimension: csm_name_current {
+    group_label: "Organization Dimensions"
+    type: string
+    sql: ${TABLE}.csm_name_current ;;
+    description: "Name of the organization's current CSM."
+  }
+
+  dimension: csm_manager_name_current {
+    group_label: "Organization Dimensions"
+    type: string
+    sql: ${TABLE}.csm_manager_name_current ;;
+    description: "Name of the manager of the organization's current CSM."
+  }
+
+  dimension: csm_segment_current {
+    group_label: "Organization Dimensions"
+    type: string
+    sql: ${TABLE}.csm_segment_current ;;
+    description: "Organization's current segment."
+  }
+
+  dimension: csm_name {
+    group_label: "Organization Dimensions"
+    type: string
+    sql: ${TABLE}.csm_name ;;
+    description: "Name of the organization's CSM at the reporting date."
+  }
+
+  dimension: csm_manager_name {
+    group_label: "Organization Dimensions"
+    type: string
+    sql: ${TABLE}.csm_manager_name ;;
+    description: "Name of the manager of the organization's CSM at the reporting date."
+  }
+
+  dimension: csm_segment {
+    group_label: "Organization Dimensions"
+    type: string
+    sql: ${TABLE}.csm_segment ;;
+    description: "Organization's segment at the reporting date."
+  }
+
+  dimension: hris_provider_main {
+    group_label: "Tech Stack Dimensions"
+    type: string
+    sql: ${TABLE}.hris_provider_main ;;
+    description: "Main CSM input for HRIS provider."
+  }
+
+  dimension: hris_provider_other {
+    group_label: "Tech Stack Dimensions"
+    type: string
+    sql: ${TABLE}.hris_provider_other ;;
+    description: "Secondary CSM input for HRIS provider (used to provide more detail when the provider is not deel / one of our main competitors)."
+  }
+
+  dimension: hris_provider_final {
+    group_label: "Tech Stack Dimensions"
+    type: string
+    sql: ${TABLE}.hris_provider_final ;;
+    description: "Concatenation of hris_provider_main and hris_provider_other, defaulting either of them to null if there is no information."
+  }
+
+  dimension: hris_provider_final_clean {
+    group_label: "Tech Stack Dimensions"
+    type: string
+    sql: ${TABLE}.hris_provider_final_clean ;;
+    description: "Normalisation of HRIS provider input, as well as allocation to a group; in case there are multiple providers, it is either grouped under a separate group (‘3. competitor - (multiple)’) or allocated to a major competitor (if it exists)."
+  }
+
+  dimension: hris_provider_final_clean_aggregated {
+    group_label: "Tech Stack Dimensions"
+    type: string
+    sql: ${TABLE}.hris_provider_final_clean_aggregated ;;
+    description: "Aggregation of HRIS provider input: all competitors are grouped under ‘3. competitor’ and major competitors under ‘4. major competitor."
+  }
+
+  dimension: contractor_eor_provider {
+    group_label: "Tech Stack Dimensions"
+    type: string
+    sql: ${TABLE}.contractor_eor_provider ;;
+    description: "Main CSM input for Contractor / EOR provider."
+  }
+
+  dimension: contractor_eor_provider_final {
+    group_label: "Tech Stack Dimensions"
+    type: string
+    sql: ${TABLE}.contractor_eor_provider_final ;;
+    description: "Defaulting contractor_eor_provider to null if there is no information."
+  }
+
+  dimension: contractor_eor_provider_final_clean {
+    group_label: "Tech Stack Dimensions"
+    type: string
+    sql: ${TABLE}.contractor_eor_provider_final_clean ;;
+    description: "Normalisation of Contractor / EOR provider input, as well as allocation to a group; in case there are multiple providers, it is either grouped under a separate group (‘3. competitor - (multiple)’) or allocated to a major competitor (if it exists)."
+  }
+
+  dimension: contractor_eor_provider_final_clean_aggregated {
+    group_label: "Tech Stack Dimensions"
+    type: string
+    sql: ${TABLE}.contractor_eor_provider_final_clean_aggregated ;;
+    description: "Aggregation of Contractor / EOR provider input: all competitors are grouped under ‘3. competitor’ and major competitors under ‘4. major competitor."
+  }
+
+  dimension: global_payroll_provider_main {
+    group_label: "Tech Stack Dimensions"
+    type: string
+    sql: ${TABLE}.global_payroll_provider_main ;;
+    description: "Main CSM input for GP provider."
+  }
+
+  dimension: global_payroll_provider_other {
+    group_label: "Tech Stack Dimensions"
+    type: string
+    sql: ${TABLE}.global_payroll_provider_other ;;
+    description: "Secondary CSM input for GP provider (used to provide more detail when the provider is not deel / one of our main competitors)."
+  }
+
+  dimension: global_payroll_provider_final {
+    group_label: "Tech Stack Dimensions"
+    type: string
+    sql: ${TABLE}.global_payroll_provider_final ;;
+    description: "Concatenation of global_provider_main and global_provider_other, defaulting either of them to null if there is no information."
+  }
+
+  dimension: global_payroll_provider_final_clean {
+    group_label: "Tech Stack Dimensions"
+    type: string
+    sql: ${TABLE}.global_payroll_provider_final_clean ;;
+    description: "Normalisation of GP provider input, as well as allocation to a group; in case there are multiple providers, it is either grouped under a separate group (‘3. competitor - (multiple)’) or allocated to a major competitor (if it exists)."
+  }
+
+  dimension: global_payroll_provider_final_clean_aggregated {
+    group_label: "Tech Stack Dimensions"
+    type: string
+    sql: ${TABLE}.global_payroll_provider_final_clean_aggregated ;;
+    description: "Aggregation of GP provider input: all competitors are grouped under ‘3. competitor’ and major competitors under ‘4. major competitor."
+  }
+
+  dimension: domestic_payroll_provider_main {
+    group_label: "Tech Stack Dimensions"
+    type: string
+    sql: ${TABLE}.domestic_payroll_provider_main ;;
+    description: "Main CSM input for DP provider."
+  }
+
+  dimension: domestic_payroll_provider_other {
+    group_label: "Tech Stack Dimensions"
+    type: string
+    sql: ${TABLE}.domestic_payroll_provider_other ;;
+    description: "Secondary CSM input for DP provider (used to provide more detail when the provider is not deel / one of our main competitors)."
+  }
+
+  dimension: domestic_payroll_provider_final {
+    group_label: "Tech Stack Dimensions"
+    type: string
+    sql: ${TABLE}.domestic_payroll_provider_final ;;
+    description: "Concatenation of domestic_provider_main and domestic_provider_other, defaulting either of them to null if there is no information."
+  }
+
+  dimension: domestic_payroll_provider_final_clean {
+    group_label: "Tech Stack Dimensions"
+    type: string
+    sql: ${TABLE}.domestic_payroll_provider_final_clean ;;
+    description: "Normalisation of DP provider input, as well as allocation to a group; in case there are multiple providers, it is either grouped under a separate group (‘3. competitor - (multiple)’) or allocated to a major competitor (if it exists)."
+  }
+
+  dimension: domestic_payroll_provider_final_clean_aggregated {
+    group_label: "Tech Stack Dimensions"
+    type: string
+    sql: ${TABLE}.domestic_payroll_provider_final_clean_aggregated ;;
+    description: "Aggregation of DP provider input: all competitors are grouped under ‘3. competitor’ and major competitors under ‘4. major competitor."
+  }
+
+  dimension: days_since_last_hris_provider_update {
+    group_label: "Tech Stack Dimensions"
+    type: number
+    sql: ${TABLE}.days_since_last_hris_provider_update ;;
+    description: "Number of days between the date of the last change to the HRIS tech stack fields and the reporting date."
+  }
+
+  dimension: days_since_last_contractor_eor_provider_update {
+    group_label: "Tech Stack Dimensions"
+    type: number
+    sql: ${TABLE}.days_since_last_contractor_eor_provider_update ;;
+    description: "Number of days between the date of the last change to the Contractor / EOR tech stack field and the reporting date."
+  }
+
+  dimension: days_since_last_global_payroll_provider_update {
+    group_label: "Tech Stack Dimensions"
+    type: number
+    sql: ${TABLE}.days_since_last_global_payroll_provider_update ;;
+    description: "Number of days between the date of the last change to the GP tech stack fields and the reporting date."
+  }
+
+  dimension: days_since_last_domestic_payroll_provider_update {
+    group_label: "Tech Stack Dimensions"
+    type: number
+    sql: ${TABLE}.days_since_last_domestic_payroll_provider_update ;;
+    description: "Number of days between the date of the last change to the DP tech stack fields and the reporting date."
+  }
+
+  dimension: tech_stack_completion {
+    group_label: "Tech Stack Dimensions"
+    type: number
+    sql: ${TABLE}.tech_stack_completion ;;
+    description: "Percentage of known tech stack."
+  }
+
+  dimension: data_score {
+    group_label: "Tech Stack Dimensions"
+    type: number
+    sql: ${TABLE}.data_score ;;
+    description: "Score for tech stack data availability and accuracy (1 point for each of the 4 tech stack fields, if correctly filled in)."
+  }
+
+  dimension: risk_score {
+    group_label: "Tech Stack Dimensions"
+    type: number
+    sql: ${TABLE}.risk_score ;;
+    description: "Score for (lack of) churn risk (1 point for each of the 4 tech stack fields, if they are not one of the main competitors)."
+  }
+
+  dimension: tech_stack_score {
+    group_label: "Tech Stack Dimensions"
+    type: number
+    sql: ${TABLE}.tech_stack_score ;;
+    description: "Final tech stack score, consisting of the sum of the data_score and risk_score."
+  }
+
+#}
+
+}
