@@ -30,9 +30,9 @@ payment_transactions_swift_matches as (
         inner join payments_transactions as pt
             on
                 ft.provider = pt.provider
-                and ft.data:bankreferencesearchable.standardvalue = pt.provider_ref
-                and ft.data:bankreference is not null
-                and ft.data:bankreference != 'nonref'
+                and ft.standard_value_id = pt.provider_ref
+                and ft.bank_reference_id is not null
+                and ft.bank_reference_id != 'nonref'
     where
         ft.provider = 'swift'
 ),
@@ -75,7 +75,7 @@ payment_transactions_jpmorgan_matches_2 as (
         inner join payments_transactions as pt
             on
                 ft.provider = pt.provider
-                and ft.data:transactionid = pt.provider_ref
+                and ft.provider_ref_transaction_id = pt.provider_ref
     where
         ft.provider = 'jpmorgan'
 ),

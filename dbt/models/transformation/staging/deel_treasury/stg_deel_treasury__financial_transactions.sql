@@ -15,6 +15,9 @@ with final as (
         financialaccountid as financial_account_id,
         reconciliationid as reconciliation_id,
         creatorid as creator_id,
+        data:bankReference::string as bank_reference_id,
+        data:transactionId::string as provider_ref_transaction_id,
+        data:bankReferenceSearchable.standardValue::string as standard_value_id,
         -- Strings
         currency,
         creatortype as creator_type,

@@ -28,6 +28,18 @@ models:
         description: |
           {{ doc("deel_treasury__financial_transactions__creator_id") }}
 
+      - name: bank_reference_id
+        description: |
+          {{ doc("deel_treasury__financial_transactions__bank_reference_id") }}
+
+      - name: provider_ref_transaction_id
+        description: |
+          {{ doc("deel_treasury__financial_transactions__provider_ref_transaction_id") }}
+
+      - name: standard_value_id
+        description: |
+          {{ doc("deel_treasury__financial_transactions__standard_value_id") }}          
+
       - name: currency
         description: |
           {{ doc("deel_treasury__financial_transactions__currency") }}

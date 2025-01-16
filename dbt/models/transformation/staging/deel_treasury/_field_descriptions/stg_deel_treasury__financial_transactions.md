@@ -16,6 +16,18 @@ Reconciliation
 Added by
 {% enddocs %}
 
+{% docs deel_treasury__financial_transactions__bank_reference_id %}
+Unique identifier of each payment bank reference (format: IN1BT24100410155, 9278035278)
+{% enddocs %}
+
+{% docs deel_treasury__financial_transactions__provider_ref_transaction_id %}
+Unique identifier of each provider ref transaction (format: TXN-C-4390553-1960982274, TXN-C-4390871-89319)
+{% enddocs %}
+
+{% docs deel_treasury__financial_transactions__standard_value_id %}
+Unique identifier of each standard value (format: 7P3LDPXRCVMH, 0824200253JO)
+{% enddocs %}
+
 {% docs deel_treasury__financial_transactions__currency %}
 
 {% enddocs %}
