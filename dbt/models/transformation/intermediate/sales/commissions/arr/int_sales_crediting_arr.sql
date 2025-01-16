@@ -42,12 +42,12 @@ with audits as (
 ),
 
 pre_audit as (
-    select * from {{ ref('int_sales_crediting_arr_pre_audit') }}
+    select * from {{ ref('int_sales_crediting_arr_pa_frozen') }}
     where crediting_date >= '2024-12-07' -- November conmp was finalised on 6/12 so we will take the new infra from 07/12 
 ),
 
 credit_logic as (
-    select * exclude (id, current_date_crediting_date, data_source)
+    select * exclude (id, current_date_crediting_date)
     from pre_audit
     where
         uid not in (select uid from audits)
