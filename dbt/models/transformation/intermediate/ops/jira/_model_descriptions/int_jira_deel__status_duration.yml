@@ -2,8 +2,9 @@ version: 2
 
 models:
   - name: int_jira_deel__status_duration
+    config:
+      group: ops
     description: |
-      Data Owner: Javier Gamboa
 
       Model Description: The "Int Jira Status Duration " table calculates the hours & number of times a ticket spent in each status. Its primary function is to facilitate the easy display of durations for a JIRA issue in a specific status. This includes providing insights into the average or median time an issue remained in a particular status.
 

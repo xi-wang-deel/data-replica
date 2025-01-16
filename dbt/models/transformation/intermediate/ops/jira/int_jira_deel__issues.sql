@@ -76,7 +76,7 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
         'legal_request_type', 'legal_request_type2', 'gsc_weekly_score_week', 'gsc_weekly_score_week2', 'zd_escalator',
         'oshd_is_bug', 'legal_amount_to_be_refunded', 'legal_issue_category', 'contractor_email1', 'contractor_email2', 'withdrawal_provider',
         'epic_value', 'epic_value2', 'fincrime_type_of_review_requested', 'fincrime_type_of_review_requested2', 'decline_reason', 'decline_reason2',
-        'employment_country', 'all_countries_multiselect_1', 'all_countries_multiselect_2', 'withdrawal_currency', 'gtm_item', 'gtm_item2',
+        'employment_country', 'all_countries_multiselect_1', 'all_countries_multiselect_2', 'all_countries_multiselect_3', 'withdrawal_currency', 'gtm_item', 'gtm_item2',
         'gtm_product_ops_manager', 'gtm_product_ops_manager2', 'gtm_product_vertical', 'gtm_product_vertical2', 'pf_product_vertical', 'gtm_product_team',
         'gtm_product_team2', 'issue_domain', 'issue_domain2', 'opsf_issue_manager', 'customfield_10355_manager', 'customfield_14965_sentry_code_owner', 'customfield_15044_sentry_code_owner']) }},
         --l2_and_l3_main_or_sub_category logic
@@ -193,11 +193,23 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
         coalesce(acf.customfield_15044_sentry_code_owner, acf.customfield_14965_sentry_code_owner) as customfield_14965_15044__sentry_code_owner,
         iff(
             acf.all_countries_multiselect_2 is not null,
-            concat(acf.all_countries_multiselect_2, ', ', acf.all_countries_multiselect_1),
-            acf.all_countries_multiselect_1
+            concat(
+                acf.all_countries_multiselect_2,
+                iff(acf.all_countries_multiselect_1 is not null, concat(', ', acf.all_countries_multiselect_1), ''),
+                iff(acf.all_countries_multiselect_3 is not null, concat(', ', acf.all_countries_multiselect_3), '')
+            ),
+            iff(
+                acf.all_countries_multiselect_1 is not null,
+                concat(
+                    acf.all_countries_multiselect_1,
+                    iff(acf.all_countries_multiselect_3 is not null, concat(', ', acf.all_countries_multiselect_3), '')
+                ),
+                acf.all_countries_multiselect_3
+            )
         ) as all_countries_multiselect,
         acf.all_countries_multiselect_1,
-        acf.all_countries_multiselect_2
+        acf.all_countries_multiselect_2,
+        acf.all_countries_multiselect_3
 
     from
         active_customfields as acf
@@ -1023,6 +1035,7 @@ final as ( -- final to combine all CTEs
         -- deel_ops_issue_log_project risk
         aifhf.is_question_raised_in_accordance_to_gtm_fast_lane_criteria,
         aifhf.is_answer_to_the_request_available_in_open_deel,
+        aifhf.customfield_18154_sla_due_date,
         aifhf.customfield_15068_status,
         aifhf.customfield_15069_poc,
         aifhf.customfield_15070_metric,
@@ -1075,6 +1088,7 @@ final as ( -- final to combine all CTEs
         aifhf.all_countries_multiselect,
         aifhf.all_countries_multiselect_1,
         aifhf.all_countries_multiselect_2,
+        aifhf.all_countries_multiselect_3,
         aifhf.all_states_multiselect_1,
         aifhf.all_states_multiselect_2,
         aifhf.embedded_payroll_root_cause,

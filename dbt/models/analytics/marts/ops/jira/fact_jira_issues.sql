@@ -727,6 +727,7 @@ final as (
         issues.all_countries_multiselect,
         issues.all_countries_multiselect_1,
         issues.all_countries_multiselect_2,
+        issues.all_countries_multiselect_3,
         issues.all_states_multiselect_1,
         issues.all_states_multiselect_2,
         issues.embedded_payroll_root_cause,
@@ -794,6 +795,7 @@ final as (
         issues.customfield_14552_compsd_team,
         issues.customfield_16749_onboarding_old_go_live_date,
         issues.customfield_16750_onboarding_new_go_live_date,
+        issues.customfield_18154_sla_due_date,
 
         -- Timestamps
         issues.created_at,

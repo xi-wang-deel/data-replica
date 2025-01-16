@@ -23,6 +23,7 @@
     ["'Macedonia [FYROM]'", "'North Macedonia'"],
     ["'Brunei'", "'Brunei Darussalam'"],
     ["'Cape Verde'", "'Cabo Verde'"],
+    ["'Congo [Republic]'", "'Congo'"],
 ] %} --list of countries name to replace to be able to join to int_country
 
 with multiselect_history as (
@@ -62,10 +63,11 @@ final as (
 
         -- Strings
         i.issue_key,
-        iff(
-            ims.field_id = 'customfield_10919', 'All Countries - Multiselect - 1',
-            'All Countries - Multiselect - 2'
-        ) as all_countries_category,
+        case
+            when ims.field_id = 'customfield_10919' then 'All Countries - Multiselect - 1'
+            when ims.field_id = 'customfield_10920' then 'All Countries - Multiselect - 2'
+            when ims.field_id = 'customfield_15060' then 'All Countries - Multiselect - 3'
+        end as all_countries_category,
         --Replaces a Country Name with the standarized Country Name from the set
         case
             {% for row in country_standarized %}
@@ -73,7 +75,6 @@ final as (
             {% endfor %}
             else fo.field_option_name::string
         end as country,
-        --iff(fo.field_option_name::string = 'United States', 'The United States of America', fo.field_option_name::string) as country,
         c.alpha_2 as country_code_alpha_2
 
 
@@ -100,7 +101,7 @@ final as (
         left join country as c
             on country = c.webflow_name
     where
-        ims.field_id in ('customfield_10919', 'customfield_10920')
+        ims.field_id in ('customfield_10919', 'customfield_10920', 'customfield_15060')
         and ims.is_active = true
         and ims.value is not null
 )

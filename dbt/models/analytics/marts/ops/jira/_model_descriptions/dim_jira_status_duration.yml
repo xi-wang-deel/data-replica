@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: dim_jira_status_duration
+    config:
+      group: ops
     description: |
-      Data Owner: Javier Gamboa
-
-      Slack Channel ID: 
 
       DEV Owner: N/A
 

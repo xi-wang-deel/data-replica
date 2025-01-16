@@ -3214,7 +3214,7 @@ Business Owner: nick@deel.com.
 {% docs int_jira_deel_issues__all_countries_multiselect %}
 Service Desk: OSHD: All Countries Multiselect - 
 label: All Countries Multiselect
-Source: JIRA  - 'customfield_10919', 'customfield_10920' - 
+Source: JIRA  - 'customfield_10919', 'customfield_10920', 'customfield_15060' - 
 Business Owner: jaafar.altell@deel.com.
 {% enddocs %}
 
@@ -3229,6 +3229,13 @@ Business Owner: jaafar.altell@deel.com.
 Service Desk: OSHD: All Countries Multiselect 2 - 
 label: All Countries Multiselect 2
 Source: JIRA  - 'customfield_10920' - 
+Business Owner: jaafar.altell@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__all_countries_multiselect_3 %}
+Service Desk: OSHD: All Countries Multiselect 3 - 
+label: All Countries Multiselect 3
+Source: JIRA  - 'customfield_15060' - 
 Business Owner: jaafar.altell@deel.com.
 {% enddocs %}
 
@@ -3349,6 +3356,13 @@ POST Project:  -
 label: Could the answer to the request be found within Open Deel? If yes, please add the link.
 Source: JIRA customfield_14947 -
 Business Owner: marina.lima@deel.com
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_18154_sla_due_date %}
+ODF Project:  -
+label: SLA DUE Date.
+Source: JIRA customfield_18154 -
+Business Owner: federica.vincenzi@deel.com
 {% enddocs %}
 
 {% docs int_jira_deel_issues__customfield_15068_status %}

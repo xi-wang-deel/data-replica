@@ -1,3 +1,5 @@
+-- int_jira_deel__status_duration.sql
+
 {{ config(
     materialized = 'table',
     schema = 'ops',
@@ -28,10 +30,11 @@
     'Pending Another Team',
     'Pending Call',
     'Pending Customer',
-    'pending entity setup',
+    'Pending Entity Setup',
     'Pending External',
     'Pending External Party',
     'Pending Internal',
+    'Pending Future Pricing Update',
     'Pending Merge',
     'Pending Requestor',
     'Pending Requester',

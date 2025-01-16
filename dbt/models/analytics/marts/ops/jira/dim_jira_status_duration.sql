@@ -1,3 +1,5 @@
+-- dim_jira_status_duration.sql
+
 {{ config(
     materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
@@ -53,6 +55,7 @@ with status_duration as (
         total_hours_as_pending_another_team,
         total_hours_as_legal_review,
         total_hours_as_pending_entity_setup,
+        total_hours_as_pending_future_pricing_update,
         total_hours_as_rfp_team_to_execute,
         total_hours_as_any_pending_status,
         -- Duration in business hours (excluding weekends)
@@ -99,6 +102,7 @@ with status_duration as (
         total_business_hours_as_pending_another_team,
         total_business_hours_as_legal_review,
         total_business_hours_as_pending_entity_setup,
+        total_business_hours_as_pending_future_pricing_update,
         total_business_hours_as_rfp_team_to_execute,
         total_business_hours_as_any_pending_status,
         -- Duration in hours (after added to sprint)

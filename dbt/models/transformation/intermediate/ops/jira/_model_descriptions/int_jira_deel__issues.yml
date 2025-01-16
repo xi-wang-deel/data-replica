@@ -1737,6 +1737,10 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__is_answer_to_the_request_available_in_open_deel") }}
 
+      - name: customfield_18154_sla_due_date
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_18154_sla_due_date") }}
+
       - name: customfield_15068_status
         description: |
           {{ doc("int_jira_deel_issues__customfield_15068_status") }}
@@ -2408,6 +2412,10 @@ models:
       - name: all_countries_multiselect_2
         description: |
           {{ doc("int_jira_deel_issues__all_countries_multiselect_2") }}
+
+      - name: all_countries_multiselect_3
+        description: |
+          {{ doc("int_jira_deel_issues__all_countries_multiselect_3") }}
 
       - name: all_states_multiselect_1
         description: |
