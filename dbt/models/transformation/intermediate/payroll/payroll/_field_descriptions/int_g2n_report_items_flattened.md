@@ -226,3 +226,19 @@ Benefit in kind deducted in gross pay
 {% docs int_g2n_report_items_flattened___worker_and_contribution %}
 Aggregate field resulting from a compilation of multiple worker and contribution fields beginning with the name 'EE -' 
 {% enddocs %}
+
+{% docs int_g2n_report_items_flattened___wfh_allowance %}
+Work from home allowance G2N component
+{% enddocs %}
+
+{% docs int_g2n_report_items_flattened___allowance %}
+Allowance G2N component
+{% enddocs %}
+
+{% docs int_g2n_report_items_flattened___child_care_and_education_allowance %}
+Child care and education allowance G2N component
+{% enddocs %}
+
+{% docs int_g2n_report_items_flattened___discretionary_bonus %}
+Allowance component type for EOR Brazil
+{% enddocs %}

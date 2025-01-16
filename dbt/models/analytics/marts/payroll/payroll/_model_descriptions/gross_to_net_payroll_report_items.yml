@@ -223,3 +223,19 @@ models:
       - name: worker_and_contribution
         description: |
           {{ doc("int_g2n_report_items_flattened___worker_and_contribution") }}               
+
+      - name: wfh_allowance
+        description: |
+          {{ doc("int_g2n_report_items_flattened___wfh_allowance") }}     
+
+      - name: allowance
+        description: |
+          {{ doc("int_g2n_report_items_flattened___allowance") }}     
+
+      - name: child_care_and_education_allowance
+        description: |
+          {{ doc("int_g2n_report_items_flattened___child_care_and_education_allowance") }}     
+
+      - name: discretionary_bonus
+        description: |
+          {{ doc("int_g2n_report_items_flattened___discretionary_bonus") }}               

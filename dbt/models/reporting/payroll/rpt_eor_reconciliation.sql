@@ -12,8 +12,11 @@
 {% set hourly_report_types = ['anytime_payroll_fee', 'deposit', 'local_collection_fee', 'management_fee'] %}
 
 /* creating a list of EOR entity ID to be added in report */
-/* ID 27644 = EOR SPAIN, 27670 = EOR CHILE, 27689 = EOR Deel South Africa, 27673 = Deel Korea Ltd, 27672 = EOR Canada */
-{% set validated_eor_entity_id = ['27670', '27644', '27689', '27673', '27672'] %} -- Todo: add a mapping of EOR ID and Country
+/*
+     EOR SPAIN = 27644 | EOR CHILE = 27670 | EOR Deel South Africa = 27689
+     Deel Korea Ltd = 27673 | EOR Canada = 27672 | EOR BRAZIL = 27639
+*/
+{% set validated_eor_entity_id = ['27670', '27644', '27689', '27673', '27672', '27639'] %} -- Todo: add a mapping of EOR ID and Country
 
 with date_spine as (
     select distinct first_day_of_month from {{ ref('dim_date') }}
@@ -214,7 +217,11 @@ g2n_regular_cycles as (
         sum(meal_allowances) as meal_allowances,
         sum(bik_deduction) as bik_deduction,
         sum(net_pay) as net_pay,
-        sum(worker_and_contribution) as worker_and_contribution
+        sum(worker_and_contribution) as worker_and_contribution,
+        sum(wfh_allowance) as wfh_allowance,
+        sum(child_care_and_education_allowance) as child_care_and_education_allowance,
+        sum(discretionary_bonus) as discretionary_bonus,
+        sum(allowance) as allowance
 
     from prep_g2n_regular_cycles
     group by all
@@ -277,7 +284,11 @@ g2n_off_cycles as (
         sum(ri.meal_allowances) as meal_allowances,
         sum(ri.bik_deduction) as bik_deduction,
         sum(ri.net_pay) as net_pay,
-        sum(ri.worker_and_contribution) as worker_and_contribution
+        sum(ri.worker_and_contribution) as worker_and_contribution,
+        sum(ri.wfh_allowance) as wfh_allowance,
+        sum(ri.child_care_and_education_allowance) as child_care_and_education_allowance,
+        sum(ri.discretionary_bonus) as discretionary_bonus,
+        sum(ri.allowance) as allowance
 
     from {{ ref('gross_to_net_payroll_report_items') }} as ri
         inner join {{ ref('gross_to_net_payroll_reports') }} as r
@@ -397,6 +408,14 @@ reconciliation as ( -- TODO: separate offcycle from regular cycle logic
                         when ig2n.payroll_legal_entity_id = '27672' then ig2n.allowance_txb
                         when ig2n.payroll_legal_entity_id = '27644' then ig2n.allowance___other
                         when
+                            ig2n.payroll_legal_entity_id = '27639'
+                            then
+                                ig2n.wfh_allowance
+                                + ig2n.allowance
+                                + ig2n.child_care_and_education_allowance
+                                + ig2n.discretionary_bonus
+                                + ig2n.allowance___other
+                        when
                             ig2n.payroll_legal_entity_id = '27673'
                             then ig2n.car_allowances + ig2n.allowance___other + ig2n.fixed_allowance + ig2n.childcare_allowance + ig2n.meal_allowances
                         else ig2n.remote_working_expenses + ig2n.net_addition + ig2n.taxable_allowance___other + ig2n.allowance___other
@@ -468,6 +487,7 @@ reconciliation as ( -- TODO: separate offcycle from regular cycle logic
                 then
                     case
                         when ig2n.payroll_legal_entity_id = '27644' then ig2n.sign_on_bonus
+                        when ig2n.payroll_legal_entity_id = '27639' then ig2n.sign_on_bonus
                         /* few records with invoice signing_bonus and G2N considering bonus country specific as bonus value */
                         when ig2n.payroll_legal_entity_id = '27670' then ig2n.sign_on_bonus + ig2n.bonus___country_specific
                         /* few records have signing_bonus in invoice with G2N bonus_payment matching the value */

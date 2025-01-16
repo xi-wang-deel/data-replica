@@ -66,6 +66,10 @@ with final as (
         fixed_allowance,
         childcare_allowance,
         meal_allowances,
+        wfh_allowance,
+        allowance,
+        child_care_and_education_allowance,
+        discretionary_bonus,
         bik_deduction,
         worker_and_contribution,
 

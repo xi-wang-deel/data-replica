@@ -46,7 +46,8 @@
         'EE - Income Tax', 'EE - Pension/Retirement', 'EE - Cash Advance',
         'EE - Private Health Insurance', 'EE - Garnishment', 'EE - Taxes other',
         'EE - Social Security', 'EE - Dental Insurance', 'EE - State/Province/Region Tax',
-        'EE - Supplemental Health Insurance'
+        'EE - Supplemental Health Insurance', 'WFH Allowance', 'Allowance', 'Child Care and Education Allowance',
+        'Discretionary Bonus', '13th Salary Advance', 'Severance - 13th/14th Month Prorated'
     ]
 -%}
 
@@ -227,7 +228,6 @@ coalescing_transformed_fields as (
         bonus___country_specific,
         private_medical_insurance,
         health_and_safety_training,
-        _13th_14th_month,
         bonus___other,
         sign_on_bonus,
         bonus_payment,
@@ -252,6 +252,10 @@ coalescing_transformed_fields as (
         fixed_allowance,
         childcare_allowance,
         meal_allowances,
+        wfh_allowance,
+        allowance,
+        child_care_and_education_allowance,
+        discretionary_bonus,
         bik_deduction_only_for_biks_included_in_gross_pay as bik_deduction
 
     from all_transformed_fields
@@ -272,6 +276,16 @@ worker_and_contributions as (
         + coalesce(ee___state_province_region_tax, 0)
         + coalesce(ee___supplemental_health_insurance, 0)
             as worker_and_contribution
+    from all_transformed_fields
+),
+
+thirteenth as (
+    select
+        g2n_report_item_id,
+        coalesce(_13th_14th_month, 0)
+        + coalesce(_13th_salary_advance, 0)
+        + coalesce(severance___13th_14th_month_prorated, 0)
+            as _13th_14th_month
     from all_transformed_fields
 ),
 
@@ -307,7 +321,7 @@ final as (
         coalesce(ctf.bonus___country_specific, 0) as bonus___country_specific,
         coalesce(ctf.private_medical_insurance, 0) as private_medical_insurance,
         coalesce(ctf.health_and_safety_training, 0) as health_and_safety_training,
-        coalesce(ctf._13th_14th_month, 0) as _13th_14th_month,
+        coalesce(thirteenth._13th_14th_month, 0) as _13th_14th_month,
         coalesce(ctf.bonus___other, 0) as bonus___other,
         coalesce(ctf.sign_on_bonus, 0) as sign_on_bonus,
         coalesce(ctf.bonus_payment, 0) as bonus_payment,
@@ -332,6 +346,10 @@ final as (
         coalesce(ctf.fixed_allowance, 0) as fixed_allowance,
         coalesce(ctf.childcare_allowance, 0) as childcare_allowance,
         coalesce(ctf.meal_allowances, 0) as meal_allowances,
+        coalesce(ctf.wfh_allowance, 0) as wfh_allowance,
+        coalesce(ctf.allowance, 0) as allowance,
+        coalesce(ctf.child_care_and_education_allowance, 0) as child_care_and_education_allowance,
+        coalesce(ctf.discretionary_bonus, 0) as discretionary_bonus,
         coalesce(ctf.bik_deduction, 0) as bik_deduction,
         coalesce(wtc.worker_and_contribution, 0) as worker_and_contribution,
 
@@ -353,6 +371,8 @@ final as (
             on g2n_report.payroll_event_external_id = pe.payroll_event_id
         left join worker_and_contributions as wtc
             on g2ni.g2n_report_item_id = wtc.g2n_report_item_id
+        left join thirteenth
+            on g2ni.g2n_report_item_id = thirteenth.g2n_report_item_id
     where g2n_report.g2n_deleted_at is null
 )
 
