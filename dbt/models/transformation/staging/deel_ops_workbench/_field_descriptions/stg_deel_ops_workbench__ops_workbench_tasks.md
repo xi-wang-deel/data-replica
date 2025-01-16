@@ -36,6 +36,10 @@ Task status
 Country code
 {% enddocs %}
 
+{% docs stg_deel_ops_workbench__ops_workbench_tasks__country_name %}
+Country full name
+{% enddocs %}
+
 {% docs stg_deel_ops_workbench__ops_workbench_tasks__redirect_to_url %}
 Redirect URL to redirect the user to
 {% enddocs %}

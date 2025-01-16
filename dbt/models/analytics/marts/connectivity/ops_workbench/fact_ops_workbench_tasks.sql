@@ -29,6 +29,7 @@ with final as (
         assignee_email,
         created_by_user_email,
         country,
+        country_name,
         redirect_to_url,
         team_name,
 
