@@ -1,0 +1,141 @@
+version: 2
+
+models:
+  - name: reconciliation_open_invoices
+    config:
+      group: finance
+    description:  |
+
+      Table used to reconcile Account Receivable journals in netsuite. Joining Platform & Netsuite data by invoice id.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("reconciliation_open_invoices__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: platform_invoice_id
+        description: |
+          {{ doc("reconciliation_open_invoices__platform_invoice_id") }}
+
+      - name: netsuite_external_id
+        description: |
+          {{ doc("reconciliation_open_invoices__netsuite_external_id") }}
+
+      - name: netsuite_invoice_id
+        description: |
+          {{ doc("reconciliation_open_invoices__netsuite_invoice_id") }}
+
+      - name: netsuite_list_journal_entry_id
+        description: |
+          {{ doc("reconciliation_open_invoices__netsuite_list_journal_entry_id") }}
+
+      - name: platform_contract_id
+        description: |
+          {{ doc("reconciliation_open_invoices__platform_contract_id") }}
+
+      - name: platform_credit_note_invoice_id
+        description: |
+          {{ doc("reconciliation_open_invoices__platform_credit_note_invoice_id") }}
+
+      - name: platform_organization_id
+        description: |
+          {{ doc("reconciliation_open_invoices__platform_organization_id") }}
+
+      - name: platform_parent_invoice_id
+        description: |
+          {{ doc("reconciliation_open_invoices__platform_parent_invoice_id") }}
+
+      - name: diff_platform_minus_netsuite
+        description: |
+          {{ doc("reconciliation_open_invoices__diff_platform_minus_netsuite") }}
+
+      - name: diff_platform_minus_netsuite_usd
+        description: |
+          {{ doc("reconciliation_open_invoices__diff_platform_minus_netsuite_usd") }}
+
+      - name: netsuite_amount
+        description: |
+          {{ doc("reconciliation_open_invoices__netsuite_amount") }}
+
+      - name: netsuite_amount_usd
+        description: |
+          {{ doc("reconciliation_open_invoices__netsuite_amount_usd") }}
+
+      - name: netsuite_list_currency
+        description: |
+          {{ doc("reconciliation_open_invoices__netsuite_list_currency") }}
+
+      - name: platform_amount
+        description: |
+          {{ doc("reconciliation_open_invoices__platform_amount") }}
+
+      - name: platform_amount_usd
+        description: |
+          {{ doc("reconciliation_open_invoices__platform_amount_usd") }}
+
+      - name: platform_contract_type_main
+        description: |
+          {{ doc("reconciliation_open_invoices__platform_contract_type_main") }}
+
+      - name: platform_currency
+        description: |
+          {{ doc("reconciliation_open_invoices__platform_currency") }}
+
+      - name: platform_invoice_status
+        description: |
+          {{ doc("reconciliation_open_invoices__platform_invoice_status") }}
+
+      - name: platform_invoice_type
+        description: |
+          {{ doc("reconciliation_open_invoices__platform_invoice_type") }}
+
+      - name: platform_parent_invoice_deel_organization_type
+        description: |
+          {{ doc("reconciliation_open_invoices__platform_parent_invoice_deel_organization_type") }}
+
+      - name: platform_parent_invoice_fintech_invoice_payment_status
+        description: |
+          {{ doc("reconciliation_open_invoices__platform_parent_invoice_fintech_invoice_payment_status") }}
+
+      - name: platform_parent_invoice_status
+        description: |
+          {{ doc("reconciliation_open_invoices__platform_parent_invoice_status") }}
+
+      - name: platform_payment_method
+        description: |
+          {{ doc("reconciliation_open_invoices__platform_payment_method") }}
+
+      - name: platform_refund_for
+        description: |
+          {{ doc("reconciliation_open_invoices__platform_refund_for") }}
+
+      - name: netsuite_first_transaction_date
+        description: |
+          {{ doc("reconciliation_open_invoices__netsuite_first_transaction_date") }}
+
+      - name: netsuite_last_transaction_date
+        description: |
+          {{ doc("reconciliation_open_invoices__netsuite_last_transaction_date") }}
+
+      - name: platform_credit_note_issued_at
+        description: |
+          {{ doc("reconciliation_open_invoices__platform_credit_note_issued_at") }}
+
+      - name: platform_invoice_issued_at
+        description: |
+          {{ doc("reconciliation_open_invoices__platform_invoice_issued_at") }}
+
+      - name: platform_invoice_paid_at
+        description: |
+          {{ doc("reconciliation_open_invoices__platform_invoice_paid_at") }}
+
+      - name: platform_invoice_updated_at
+        description: |
+          {{ doc("reconciliation_open_invoices__platform_invoice_updated_at") }}
+
+      - name: platform_parent_invoice_paid_at
+        description: |
+          {{ doc("reconciliation_open_invoices__platform_parent_invoice_paid_at") }}

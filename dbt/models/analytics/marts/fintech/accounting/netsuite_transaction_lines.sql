@@ -1,0 +1,53 @@
+-- netsuite_transaction_lines
+
+{{ config(
+    materialized = 'view',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = 'accounting',
+    tags = ['daily']
+) }}
+
+with final as (
+    select
+        -- IDs
+        unique_key,
+        account_number,
+        reconciliation_id,
+        invoice_id,
+        journal_entry_id,
+        transaction_id,
+        transaction_line_invoice_id,
+        profile_id,
+        organization_id,
+
+        -- Strings
+        account_description,
+        account_name,
+        account_type,
+        currency,
+        memo,
+        created_by_email,
+
+        -- Numerics
+        lc_amount,
+        usd_amount,
+        fx_rate,
+        lc_fx_rate,
+
+        external_id,
+        link_to_inv,
+        -- Booleans
+
+        -- Dates
+
+        -- Timestamps
+        transaction_date,
+        reversal_date
+
+        -- Semi-structured data
+
+    from {{ ref('int_netsuite_transaction_lines') }}
+)
+
+select *
+from final
