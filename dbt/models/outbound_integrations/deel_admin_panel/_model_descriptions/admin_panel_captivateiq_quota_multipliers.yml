@@ -4,6 +4,8 @@ models:
   - name: admin_panel_captivateiq_quota_multipliers
     config:
       group: sales
+      contract:
+        enforced: true
     description: |
       This model is the outbound_integration version of admin_panel_captivateiq_quota_multipliers. 
       This table is a mapping of the quota modifier that shouldbe applied based on the number of products sold by the rep in each opportunity. The idea is to encourage
@@ -19,27 +21,48 @@ models:
             {{ doc("admin_panel_captivateiq_quota_multipliers__unique_id") }}
         data_tests:
           - unique
+        data_type: varchar
+        constraints:
+          - type: not_null
   
       - name: core
         description: |
             {{ doc("admin_panel_captivateiq_quota_multipliers__core") }}
+        data_type: int
+        constraints:
+          - type: not_null
 
       - name: sor
         description: |
             {{ doc("admin_panel_captivateiq_quota_multipliers__sor") }}
+        data_type: int
+        constraints:
+          - type: not_null
 
       - name: total
         description: |
             {{ doc("admin_panel_captivateiq_quota_multipliers__total") }}
+        data_type: int
+        constraints:
+          - type: not_null
 
       - name: cross_sell_multiplier
         description: |
             {{ doc("admin_panel_captivateiq_quota_multipliers__cross_sell_multiplier") }}
+        data_type: float
+        constraints:
+          - type: not_null
 
       - name: valid_from
         description: |
             {{ doc("admin_panel_captivateiq_quota_multipliers__valid_from") }}
-      
+        data_type: date
+        constraints:
+          - type: not_null
+
       - name: valid_until
         description: |
             {{ doc("admin_panel_captivateiq_quota_multipliers__valid_until") }}
+        data_type: date
+        constraints:
+          - type: not_null

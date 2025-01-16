@@ -3,6 +3,8 @@ models:
   - name: admin_panel_sales_deel_quotas
     config:
       group: sales
+      contract:
+        enforced: true
     columns:
       - name: unique_key
         description: |
@@ -10,35 +12,33 @@ models:
         data_tests:
           - unique
           - not_null
+        data_type: varchar
 
-      - name: captivateiq_employee_id
-        description: |
-          {{ doc("stg_api__captivateiq_assumptions__captivateiq_employee_id") }}
+      - name: sf_user_id
+        data_type: varchar
+
 
       - name: quota_category
         description: |
           {{ doc("int_deel_sales_employee_quotas__quota_category") }}
+        data_type: varchar
             
       - name: quota_sub_category
         description: |
           {{ doc("int_deel_sales_employee_quotas__quota_sub_category") }}
+        data_type: varchar
                     
-      - name: employee_start_date
-        description: |
-          {{ doc("int_deel_sales_employee_quotas__employee_start_date") }}
-                    
-      - name: quota_month_start_date
-        description: |
-          {{ doc("int_deel_sales_employee_quotas__quota_month_start_date") }}
-
       - name: monthly_quota_value
         description: |
           {{ doc("int_deel_sales_employee_quotas__monthly_quota_value") }}
+        data_type: float
 
       - name: monthly_quota_weighting
         description: |
           {{ doc("int_deel_sales_employee_quotas__monthly_quota_weighting") }}
+        data_type: numeric
 
       - name: monthly_quota_ramping
         description: |
           {{ doc("int_deel_sales_employee_quotas__monthly_quota_ramping") }}
+        data_type: numeric

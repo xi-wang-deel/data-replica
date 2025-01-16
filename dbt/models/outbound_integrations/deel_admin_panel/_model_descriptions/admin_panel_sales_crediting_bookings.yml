@@ -4,6 +4,8 @@ models:
   - name: admin_panel_sales_crediting_bookings
     config:
       group: sales
+      contract:
+        enforced: true
     description: |
       This model is the outbound_integration version of sales_crediting_bookings. It keeps the exact same structure as the referenced table.
       Description: Query for  Sales Crediting Bookings values used in commissions calculation & Deel Admin MySales.
@@ -13,157 +15,232 @@ models:
 
     columns:
       - name: id
+        data_type: number
+        data_tests:
+          - unique
         description: |
             {{ doc("rpt_sales_crediting_bookings__id") }}
-        data_tests:
-          - unique
 
       - name: uid
-        description: |
-            {{ doc("rpt_sales_crediting_bookings__uid") }}
+        data_type: varchar
         data_tests:
           - unique
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__uid") }}
+
+      - name: is_credited
+        data_type: boolean
+
+      - name: is_superseding
+        data_type: boolean
+
+      - name: is_product_credit_eligible
+        data_type: boolean
+
+      - name: is_signed
+        data_type: text
+
+      - name: is_closed_won
+        data_type: boolean
+
+      - name: is_synced
+        data_type: text
+
+      - name: is_payment_initiated
+        data_type: text
+
+      - name: has_valid_contract
+        data_type: text
 
       - name: crediting_month
+        data_type: text
         description: |
-            {{ doc("rpt_sales_crediting_bookings__crediting_month") }}
+          {{ doc("rpt_sales_crediting_bookings__crediting_month") }}
 
       - name: account_id
+        data_type: text
         description: |
-            {{ doc("rpt_sales_crediting_bookings__account_id") }}
-
-      - name: company_name
-        description: |
-            {{ doc("rpt_sales_crediting_bookings__company_name") }}
-
-      - name: credited_owner_type
-        description: |
-            {{ doc("rpt_sales_crediting_bookings__credited_owner_type") }}
-
-      - name: credited_owner_id
-        description: |
-            {{ doc("rpt_sales_crediting_bookings__credited_owner_id") }}
+          {{ doc("rpt_sales_crediting_bookings__account_id") }}
 
       - name: organization_id
+        data_type: number
         description: |
-            {{ doc("rpt_sales_crediting_bookings__organization_id") }}
+          {{ doc("rpt_sales_crediting_bookings__organization_id") }}
 
-      - name: prepaid_contract
+      - name: company_name
+        data_type: text
         description: |
-            {{ doc("rpt_sales_crediting_bookings__prepaid_contract") }}
+          {{ doc("rpt_sales_crediting_bookings__company_name") }}
 
       - name: opportunity_id
+        data_type: text
         description: |
-            {{ doc("rpt_sales_crediting_bookings__opportunity_id") }}
+          {{ doc("rpt_sales_crediting_bookings__opportunity_id") }}
 
-      - name: contract_status
-        description: |
-            {{ doc("rpt_sales_crediting_bookings__contract_status") }}
+      - name: opportunity_stage
+        data_type: text
 
-      - name: billing_frequency
-        description: |
-            {{ doc("rpt_sales_crediting_bookings__billing_frequency") }}
+      - name: quote_number
+        data_type: text
 
-      - name: product
-        description: |
-            {{ doc("rpt_sales_crediting_bookings__product") }}
+      - name: quote_status
+        data_type: text
 
-      - name: amount_source
+      - name: prepaid_contract_ids
+        data_type: text
         description: |
-            {{ doc("rpt_sales_crediting_bookings__amount_source") }}
+          {{ doc("rpt_sales_crediting_bookings__prepaid_contract") }}
 
-      - name: crediting_window_start
+      - name: crediting_owner_type
+        data_type: text
         description: |
-            {{ doc("rpt_sales_crediting_bookings__crediting_window_start") }}
+          {{ doc("rpt_sales_crediting_bookings__credited_owner_type") }}
 
-      - name: crediting_window_end
+      - name: credited_owner_id
+        data_type: text
         description: |
-            {{ doc("rpt_sales_crediting_bookings__crediting_window_end") }}
+          {{ doc("rpt_sales_crediting_bookings__credited_owner_id") }}
 
-      - name: contract_start_date
-        description: |
-            {{ doc("rpt_sales_crediting_bookings__contract_start_date") }}
+      - name: quote_payment_frequency
+        data_type: text
 
-      - name: contract_end_date
+      - name: quote_agreement_term
+        data_type: text
+
+      - name: product_name_sfdc
+        data_type: text
         description: |
-            {{ doc("rpt_sales_crediting_bookings__contract_end_date") }}
+          {{ doc("rpt_sales_crediting_bookings__product") }}
+
+      - name: product_code
+        data_type: text
+
+      - name: primary_product_code
+        data_type: text
+
+      - name: product_category_comp
+        data_type: text
+
+      - name: product_credit_type
+        data_type: text
+
+      - name: is_product_sor
+        data_type: boolean
+
+      - name: closed_won_date
+        data_type: date
 
       - name: signed_date
+        data_type: date
         description: |
-            {{ doc("rpt_sales_crediting_bookings__signed_date") }}
+          {{ doc("rpt_sales_crediting_bookings__signed_date") }}
 
-      - name: contract_created_at
+      - name: first_contract_created_date
+        data_type: date
         description: |
-            {{ doc("rpt_sales_crediting_bookings__contract_created_at") }}
+          {{ doc("rpt_sales_crediting_bookings__contract_created_at") }}
 
-      - name: first_payment_at
+      - name: first_payment_date
+        data_type: date
         description: |
-            {{ doc("rpt_sales_crediting_bookings__first_payment_at") }}
+          {{ doc("rpt_sales_crediting_bookings__first_payment_at") }}
 
-      - name: credit_at
+      - name: credit_date
+        data_type: date
         description: |
-            {{ doc("rpt_sales_crediting_bookings__credit_at") }}
+          {{ doc("rpt_sales_crediting_bookings__credit_at") }}
+
+      - name: split_proportion
+        data_type: number
 
       - name: year_1
+        data_type: number
         description: |
-            {{ doc("rpt_sales_crediting_bookings__year_1") }}
+          {{ doc("rpt_sales_crediting_bookings__year_1") }}
 
       - name: year_2
+        data_type: number
         description: |
-            {{ doc("rpt_sales_crediting_bookings__year_2") }}
+          {{ doc("rpt_sales_crediting_bookings__year_2") }}
 
       - name: year_3
+        data_type: number
         description: |
-            {{ doc("rpt_sales_crediting_bookings__year_3") }}
+          {{ doc("rpt_sales_crediting_bookings__year_3") }}
 
       - name: year_4
+        data_type: number
         description: |
-            {{ doc("rpt_sales_crediting_bookings__year_4") }}
+          {{ doc("rpt_sales_crediting_bookings__year_4") }}
 
       - name: year_5
+        data_type: number
         description: |
-            {{ doc("rpt_sales_crediting_bookings__year_5") }}
+          {{ doc("rpt_sales_crediting_bookings__year_5") }}
+
+      - name: total_commitment_usd
+        data_type: number
+
+      - name: prior_commitment_usd
+        data_type: number
+
+      - name: incremental_commitment_usd
+        data_type: number
 
       - name: segment
         description: |
-            {{ doc("rpt_sales_crediting_bookings__segment") }}
+          {{ doc("rpt_sales_crediting_bookings__segment") }}
+        data_type: text
 
       - name: region
+        data_type: text
         description: |
-            {{ doc("rpt_sales_crediting_bookings__region") }}
+          {{ doc("rpt_sales_crediting_bookings__region") }}
 
       - name: sub_region
+        data_type: text
         description: |
-            {{ doc("rpt_sales_crediting_bookings__sub_region") }}
+          {{ doc("rpt_sales_crediting_bookings__sub_region") }}
+
+      - name: credited_owner_team
+        data_type: text
 
       - name: credited_owner_name
+        data_type: text
         description: |
-            {{ doc("rpt_sales_crediting_bookings__credited_owner_name") }}
+          {{ doc("rpt_sales_crediting_bookings__credited_owner_name") }}
 
       - name: credited_owner_email
+        data_type: text
         description: |
-            {{ doc("rpt_sales_crediting_bookings__credited_owner_email") }}
+          {{ doc("rpt_sales_crediting_bookings__credited_owner_email") }}
 
-      - name: credited_owner_manager_sfdc
+      - name: credited_owner_manager
+        data_type: text
         description: |
-            {{ doc("rpt_sales_crediting_bookings__credited_owner_manager_sfdc") }}
+          {{ doc("rpt_sales_crediting_bookings__credited_owner_manager_sfdc") }}
 
       - name: credited_owner_manager_email_deelhr
+        data_type: text
         description: |
-            {{ doc("rpt_sales_crediting_bookings__credited_owner_manager_email_deelhr") }}
+          {{ doc("rpt_sales_crediting_bookings__credited_owner_manager_email_deelhr") }}
 
       - name: credited_owner_job_title
+        data_type: text
         description: |
-            {{ doc("rpt_sales_crediting_bookings__credited_owner_job_title") }}
+          {{ doc("rpt_sales_crediting_bookings__credited_owner_job_title") }}
 
-      - name: credit_status
-        description: |
-            {{ doc("rpt_sales_crediting_bookings__credit_status") }}
+      - name: snapshot_date
+        data_type: date
 
-      - name: is_window_exception
-        description: |
-            {{ doc("rpt_sales_crediting_bookings__is_window_exception") }}
+      - name: is_live
+        data_type: boolean
 
-      - name: requested_exception_days
-        description: |
-            {{ doc("rpt_sales_crediting_bookings__requested_exception_days") }}
+      - name: is_audit_override
+        data_type: boolean
+
+      - name: audit_file_row
+        data_type: number
+
+      - name: credit_at
+        data_type: date

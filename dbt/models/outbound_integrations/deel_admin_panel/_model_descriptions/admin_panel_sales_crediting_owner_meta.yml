@@ -3,6 +3,8 @@ models:
   - name: admin_panel_sales_crediting_owner_meta
     config:
       group: sales
+      contract:
+        enforced: true
     columns:
       - name: user_date_id
         description: |
@@ -10,27 +12,37 @@ models:
         data_tests:
           - unique
           - not_null
+        data_type: varchar
 
       - name: crediting_owner_id
         description: |
           {{ doc("stg_salesforce_deel_users_daily__user_id") }}
+        data_type: varchar
 
       - name: crediting_owner_manager
         description: |
           {{ doc("stg_salesforce_deel_users_daily__manager_id") }}
+        data_type: varchar
 
       - name: crediting_owner_name
         description: |
           {{ doc("stg_salesforce_deel_users_daily__name") }}
+        data_type: varchar
 
       - name: crediting_owner_email
         description: |
           {{ doc("stg_salesforce_deel_users_daily__email") }}
+        data_type: varchar
 
       - name: crediting_owner_job_title
         description: |
           {{ doc("stg_salesforce_deel_users_daily__role") }}
+        data_type: varchar
 
       - name: crediting_role
         description: |
           {{ doc("stg_salesforce_deel_users_daily__crediting_role") }}
+        data_type: varchar
+
+      - name: partition_date
+        data_type: date

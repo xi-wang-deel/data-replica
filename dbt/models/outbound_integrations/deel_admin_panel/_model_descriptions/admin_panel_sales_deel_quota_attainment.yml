@@ -3,6 +3,8 @@ models:
  - name: admin_panel_sales_deel_quota_attainment
    config:
      group: sales
+     contract:
+       enforced: true
    description: |
      Model that combines Sales Rep Quota on a monthly basis with Attainment from ARR and Bookings. This includes multipliers at year and product level.
      It also includes pipeline coverage for each particular quota and month.
@@ -15,30 +17,48 @@ models:
        data_tests:
          - unique
          - not_null
+       data_type: varchar
 
-     - name: month
+     - name: month_date
        description: |
          {{ doc("deel_quota_comp_multipliers__month") }}
-
+       data_type: varchar
 
      - name: user_id
        description: |
           {{ doc("stg_salesforce_deel_users_daily__user_id") }}
+       data_type: varchar
+
+     - name: user_name
+       data_type: varchar
+
+     - name: user_email
+       data_type: varchar
+
+     - name: user_manager
+       data_type: varchar
+
+     - name: user_manager_email
+       data_type: varchar
+
+     - name: user_job_title
+       data_type: varchar
+
+     - name: attainment_perc
+       data_type: float
 
      - name: quota_category
        description: |
          {{ doc("int_deel_sales_employee_quotas__quota_category") }}
+       data_type: varchar
 
-
-     - name: quota_sub_category
-       description: |
-         {{ doc("int_deel_sales_employee_quotas__quota_sub_category") }}
-
-     - name: month_quota
+     - name: total_month_quota
        description: |
          {{ doc("deel_quota_comp_multipliers__month_quota") }}
+       data_type: float
 
-     - name: month_attainment
+     - name: total_month_attainment
        description: |
          {{ doc("deel_quota_comp_multipliers__month_attainment") }}
+       data_type: float
 

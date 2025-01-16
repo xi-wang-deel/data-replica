@@ -4,6 +4,8 @@ models:
   - name: admin_panel_sales_crediting_arr
     config:
       group: sales
+      contract:
+        enforced: true
     description: |
       This model is the outbound_integration version of sales_crediting_arr. It keeps the exact same structure as the referenced table.
       Description: Query for  Sales Crediting ARR values used in commisisons calculation & Deel Admin MySales.
@@ -18,107 +20,139 @@ models:
         data_tests:
           - unique
           - not_null
+        data_type: varchar
+        constraints:
+          - type: not_null
+
+      - name: id
+        data_type: int
+        constraints:
+          - type: not_null
+
+      - name: credit_at
+        data_type: date
+        constraints:
+          - type: not_null
 
       - name: crediting_month
         description: |
             {{ doc("rpt_sales_crediting_arr__crediting_month") }}
+        data_type: date
+        constraints:
+          - type: not_null
 
       - name: account_id
         description: |
             {{ doc("rpt_sales_crediting_arr__account_id") }}
+        data_type: varchar
 
       - name: company_name
         description: |
             {{ doc("rpt_sales_crediting_arr__company_name") }}
+        data_type: varchar
 
       - name: credited_owner_id
         description: |
             {{ doc("rpt_sales_crediting_arr__credited_owner_id") }}
+        data_type: varchar
 
       - name: organization_id
         description: |
             {{ doc("rpt_sales_crediting_arr__organization_id") }}
+        data_type: numeric
+        constraints:
+          - type: not_null
 
       - name: contract_id
         description: |
             {{ doc("rpt_sales_crediting_arr__contract_id") }}
+        data_type: varchar
 
       - name: contract_category
         description: |
             {{ doc("rpt_sales_crediting_arr__contract_category") }}
+        data_type: varchar
 
       - name: crediting_value_rule
         description: |
             {{ doc("rpt_sales_crediting_arr__crediting_value_rule") }}
+        data_type: varchar
 
       - name: revenue_stream_id
         description: |
             {{ doc("rpt_sales_crediting_arr__revenue_stream_id") }}
+        data_type: numeric
 
       - name: crediting_window_start
         description: |
             {{ doc("rpt_sales_crediting_arr__crediting_window_start") }}
+        data_type: date
 
       - name: crediting_window_end
         description: |
             {{ doc("rpt_sales_crediting_arr__crediting_window_end") }}
-
-      - name: credit_at
-        description: |
-            {{ doc("rpt_sales_crediting_arr__credit_at") }}
+        data_type: date
 
       - name: credited_mrr
         description: |
             {{ doc("rpt_sales_crediting_arr__credited_mrr") }}
+        data_type: float
 
       - name: credited_arr
         description: |
             {{ doc("rpt_sales_crediting_arr__credited_arr") }}
+        data_type: float
 
-      - name: segment
-        description: |
-            {{ doc("rpt_sales_crediting_arr__segment") }}
-
-      - name: region
-        description: |
-            {{ doc("rpt_sales_crediting_arr__region") }}
-
-      - name: sub_region
-        description: |
-            {{ doc("rpt_sales_crediting_arr__sub_region") }}
-
-      - name: credited_owner_team
-        description: |
-            {{ doc("rpt_sales_crediting_arr__credited_owner_team") }}
 
       - name: credited_owner_name
         description: |
             {{ doc("rpt_sales_crediting_arr__credited_owner_name") }}
+        data_type: varchar
 
       - name: credited_owner_email
         description: |
             {{ doc("rpt_sales_crediting_arr__credited_owner_email") }}
+        data_type: varchar
 
-      - name: credited_owner_manager_sfdc
+      - name: credited_owner_manager
         description: |
             {{ doc("rpt_sales_crediting_arr__credited_owner_manager_sfdc") }}
+        data_type: varchar
 
-      - name: credited_owner_manager_email_deelhr
-        description: |
-            {{ doc("rpt_sales_crediting_arr__credited_owner_manager_email_deelhr") }}
+      - name: crediting_role
+        data_type: varchar
 
       - name: credited_owner_job_title
         description: |
             {{ doc("rpt_sales_crediting_arr__credited_owner_job_title") }}
+        data_type: varchar
 
       - name: credit_status
         description: |
             {{ doc("rpt_sales_crediting_arr__credit_status") }}
+        data_type: varchar
 
-      - name: is_window_exception
-        description: |
-            {{ doc("rpt_sales_crediting_arr__is_window_exception") }}
+      - name: is_primary_territory
+        data_type: boolean
 
-      - name: requested_exception_days
-        description: |
-            {{ doc("rpt_sales_crediting_arr__requested_exception_days") }}
+      - name: snapshot_date
+        data_type: date
+
+      - name: is_live
+        data_type: boolean
+
+      - name: is_admin_synced
+        data_type: boolean
+
+      - name: is_audit_override
+        data_type: boolean
+
+      - name: audit_file_row
+        data_type: numeric
+
+      - name: is_credit_status_due
+        data_type: boolean
+
+      - name: is_credited
+        data_type: boolean
+
