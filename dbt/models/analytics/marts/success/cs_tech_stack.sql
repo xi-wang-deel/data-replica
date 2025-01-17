@@ -16,18 +16,60 @@ with salesforce_users as (
         {{ ref('salesforce_users') }}
 ),
 
-organization_base as (
+int_retention_organization_monthly as (
+    select
+        dd.date as reporting_date,
+        irom.organization_id,
+        irom.saas_revenue_activity_type not in ('pre_saas', 'churned', 'churn') as is_active_in_month
+
+    from 
+        {{ ref('int_retention_organization_monthly') }} as irom
+        left join {{ ref('int_date') }} as dd
+            on irom.reporting_month = date_trunc('month', dd.date)
+
+    where 
+        dd.date < current_date
+),
+
+cs_onboarding as (
+    select
+        organization_id,
+        min(actual_go_live_date_corrected) as actual_go_live_date_corrected
+
+    from {{ ref('cs_onboarding') }}
+
+    group by all
+),
+
+onboarding_dates as ( -- First onboarding_completion_date record per org
+    select
+        organization_id_2_gc as organization_id,
+        min(onboarding_completed_at_gc) as onboarding_completed_at_gc
+
+    from {{ ref('stg_gainsight_deel__company_history') }}
+
+    where 
+        onboarding_completed_at_gc is not null
+
+    group by all
+),
+
+organization_enriched as (
     select distinct
         isad.partition_date as reporting_date,
         isad.account_id,
         bo.organization_id,
+        lower(bo.name) as organization_name,
         bo.csm_id as csm_id_current,
-        su2.name as csm_name_current,
-        su2.manager as csm_manager_name_current,
-        bo.account_csm_segment as csm_segment_current,
+        lower(su1.name) as csm_name_current,
+        lower(su1.manager) as csm_manager_name_current,
+        lower(bo.account_csm_segment) as csm_segment_current,
         isad.account_csm_id as csm_id,
-        su1.name as csm_name,
-        su1.manager as csm_manager_name
+        lower(su2.name) as csm_name,
+        lower(su2.manager) as csm_manager_name,
+        irom.is_active_in_month,
+        coalesce(cso.actual_go_live_date_corrected, od.onboarding_completed_at_gc) as onboarding_completion_date,
+        onboarding_completion_date is not null as is_onboarding_complete,
 
     from
         {{ ref('int_salesforce_accounts_daily') }} as isad
@@ -37,9 +79,24 @@ organization_base as (
         inner join {{ ref('fact_revenues_base') }} as frb
             on bo.organization_id = frb.organization_id
         left join salesforce_users as su1
-            on isad.account_csm_id = su1.user_id
+            on bo.csm_id = su1.user_id
         left join salesforce_users as su2
-            on bo.csm_id = su2.user_id
+            on isad.account_csm_id = su2.user_id
+        left join int_retention_organization_monthly as irom
+            on 
+                bo.organization_id = irom.organization_id
+                and isad.partition_date = irom.reporting_date
+        left join cs_onboarding as cso
+            on
+                bo.organization_id = cso.organization_id
+                -- need to ensure that cso.organization_id is not null (if the organization actually exists in cso) even if cso.actual_go_live_date_corrected is null
+                and isad.partition_date >= ifnull(cso.actual_go_live_date_corrected,'1900-01-01')
+        left join onboarding_dates as od
+            on
+                bo.organization_id = od.organization_id
+                -- this join should only happen for self-onboarding companies (that don't exist in cs_onboarding)
+                and cso.organization_id is null
+                and isad.partition_date >= od.onboarding_completed_at_gc
 ),
 
 {% set invalid_inputs = [
@@ -121,41 +178,46 @@ organization_base as (
 
 tech_stack_base as (
     select distinct
-        ob.*,
+        oe.*,
         lower(ch.csm_client_segment_gc) as csm_segment,
         left(csm_segment, 3) as temp_csm_segment_aux,
+        (
+            is_active_in_month
+            and coalesce(csm_segment, '') not like '%scale%'
+            and is_onboarding_complete
+        ) as is_included_in_portfolio,
 
         lower(ch.hris_gc) as hris_provider_main,
         lower(ch.hris_other_gc) as hris_provider_other,
         -- Need to apply an initial case when statement in this cte to prevent irrelevant info from prevailing over valuable info (e.g. hris_gc = 'other' and hris_other_gc = 'rippling' - if hris_gc isn't defaulted to null, the coalesce statement will pick 'other' instead of 'rippling')
         coalesce(
-            iff(hris_provider_main in ({{ quoted_inputs }}), null, hris_provider_main),
-            iff(hris_provider_other in ({{ quoted_inputs }}), null, hris_provider_other)
+            iff(hris_provider_main in ({{ quoted_inputs }}) or hris_provider_main in ('other'), null, hris_provider_main),
+            iff(hris_provider_other in ({{ quoted_inputs }}) or hris_provider_other in ('other'), null, hris_provider_other)
         ) as hris_provider_final,
 
         lower(ch.contractor_eor_provider_gc) as contractor_eor_provider,
-        iff(contractor_eor_provider in ({{ quoted_inputs }}), null, contractor_eor_provider) as contractor_eor_provider_final,
+        iff(contractor_eor_provider in ({{ quoted_inputs }}), null, iff(contractor_eor_provider in ('other'),'(other)',contractor_eor_provider)) as contractor_eor_provider_final,
 
         lower(ch.global_payroll_gc) as global_payroll_provider_main,
         lower(ch.global_payroll_other_gc) as global_payroll_provider_other,
         coalesce(
-            iff(global_payroll_provider_main in ({{ quoted_inputs }}), null, global_payroll_provider_main),
-            iff(global_payroll_provider_other in ({{ quoted_inputs }}), null, global_payroll_provider_other)
+            iff(global_payroll_provider_main in ({{ quoted_inputs }}) or global_payroll_provider_main in ('other'), null, global_payroll_provider_main),
+            iff(global_payroll_provider_other in ({{ quoted_inputs }}) or global_payroll_provider_other in ('other'), null, global_payroll_provider_other)
         ) as global_payroll_provider_final,
         
         lower(ch.domestic_payroll_gc) as domestic_payroll_provider_main,
         lower(ch.domestic_payroll_other_gc) as domestic_payroll_provider_other,
         coalesce(
-            iff(domestic_payroll_provider_main in ({{ quoted_inputs }}), null, domestic_payroll_provider_main),
-            iff(domestic_payroll_provider_other in ({{ quoted_inputs }}), null, domestic_payroll_provider_other)
+            iff(domestic_payroll_provider_main in ({{ quoted_inputs }}) or domestic_payroll_provider_main in ('other'), null, domestic_payroll_provider_main),
+            iff(domestic_payroll_provider_other in ({{ quoted_inputs }}) or domestic_payroll_provider_other in ('other'), null, domestic_payroll_provider_other)
         ) as domestic_payroll_provider_final
 
     from
-        organization_base as ob
+        organization_enriched as oe
         left join {{ ref('stg_gainsight_deel__company_history') }} as ch
             on
-                ob.organization_id = ch.organization_id_2_gc
-                and ob.reporting_date = ch.partition_date
+                oe.organization_id = ch.organization_id_2_gc
+                and oe.reporting_date = ch.partition_date
 ),
 
 tech_stack_updates as (
@@ -214,6 +276,7 @@ tech_stack_enriched as (
         -- the same aggregations needs to happen in looker as well (as a duplicate) so that if any adjustments are necessary, we can immediately apply them (e.g. new values are created by the csms)
         iff(
             tsb.hris_provider_final is null 
+            or tsb.hris_provider_final in ('other')
             or (
                 tsb.temp_csm_segment_aux in ('ent','mm ') 
                 and tsb.hris_provider_final in (
@@ -251,7 +314,7 @@ tech_stack_enriched as (
         iff(tsb.global_payroll_provider_final like '%deel%', true, false) as is_global_payroll_provider_deel,
         max(case when tsu.is_global_payroll_provider_update then tsu.reporting_date end) as last_global_payroll_provider_update,
 
-        iff(tsb.domestic_payroll_provider_final is null or tsb.domestic_payroll_provider_final in ('other'), '0. missing', coalesce(im4.mapping, tsb.domestic_payroll_provider_final))
+        iff(tsb.domestic_payroll_provider_final is null or tsb.domestic_payroll_provider_final in ('other'), '(missing)', coalesce(im4.mapping, tsb.domestic_payroll_provider_final))
             as domestic_payroll_provider_final_clean,
         iff(domestic_payroll_provider_final_clean in ('(missing)'), '0. (missing)', coalesce(im4.mapping_aggregated, '6. (unassigned)'))
             as domestic_payroll_provider_final_clean_aggregated,
@@ -350,12 +413,16 @@ final as (
 
         -- Dates / Timestamps --
         reporting_date,
+        onboarding_completion_date,
         last_hris_provider_update,
         last_contractor_eor_provider_update,
         last_global_payroll_provider_update,
         last_domestic_payroll_provider_update,
 
         -- Booleans --
+        is_active_in_month,
+        is_onboarding_complete,
+        is_included_in_portfolio,
         is_hris_provider_known,
         is_contractor_eor_provider_known,
         is_global_payroll_provider_known,
@@ -376,6 +443,7 @@ final as (
         has_deel,
 
         -- Strings --
+        organization_name,
         csm_name_current,
         csm_manager_name_current,
         csm_segment_current,

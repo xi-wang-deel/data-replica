@@ -24,6 +24,10 @@ Identifier for the organization's current CSM.
 Date to which the information on the table refers.
 {% enddocs %}
 
+{% docs cs_tech_stack__onboarding_completion_date %}
+Date when the organization completed the onboarding process.
+{% enddocs %}
+
 {% docs cs_tech_stack__last_hris_provider_update %}
 Date of the last change to the HRIS tech stack fields.
 {% enddocs %}
@@ -38,6 +42,18 @@ Date of the last change to the GP tech stack fields.
 
 {% docs cs_tech_stack__last_domestic_payroll_provider_update %}
 Date of the last change to the DP tech stack fields.
+{% enddocs %}
+
+{% docs cs_tech_stack__is_active_in_month %}
+Defines if organization is classified as Active by CS standpoint. Has already generated SaaS revenue and is not churned or churning in the month of the reporting date.
+{% enddocs %}
+
+{% docs cs_tech_stack__is_onboarding_complete %}
+Defines if organization has completed the onboarding process by the reporting date.
+{% enddocs %}
+
+{% docs cs_tech_stack__is_included_in_portfolio %}
+Boolean that flags whether or not the organization should be included in portfolio reports (organization must be active in the reporting month and not belong to the 'Pooled Scale' segment).
 {% enddocs %}
 
 {% docs cs_tech_stack__is_hris_provider_known %}
@@ -110,6 +126,10 @@ Flag to determine whether or not the organization uses any major competitor acro
 
 {% docs cs_tech_stack__has_deel %}
 Flag to determine whether or not the organization uses Deel across their tech stack.
+{% enddocs %}
+
+{% docs cs_tech_stack__organization_name %}
+Name of the organization.
 {% enddocs %}
 
 {% docs cs_tech_stack__csm_name_current %}

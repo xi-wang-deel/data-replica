@@ -1,5 +1,5 @@
 field,input,mapping,mapping_aggregated
-contractor / eor,we don’t use a contractor/eor provider,in-house / no contractor/eor provider,2. in-house / no contractor/eor provider
+contractor / eor,we don’t use a contractor/eor provider,(in-house / no contractor/eor provider),2. (in-house / no contractor/eor provider)
 contractor / eor,deel;local vendor,(local),3. competitor
 contractor / eor,local vendor,(local),3. competitor
 contractor / eor,local vendor;we don’t use a contractor/eor provider,(local),3. competitor
@@ -63,19 +63,19 @@ contractor / eor,velocity global;workmotion,velocity global,4. major competitor
 contractor / eor,deel;workmotion,workmotion,4. major competitor
 contractor / eor,workmotion,workmotion,4. major competitor
 contractor / eor,deel,deel,5. deel
-dp,do not have a payroll provider,in-house / no dp provider,2. in-house / no dp provider
-dp,domestic payroll,in-house / no dp provider,2. in-house / no dp provider
-dp,done internally,in-house / no dp provider,2. in-house / no dp provider
-dp,in house,in-house / no dp provider,2. in-house / no dp provider
-dp,in huse,in-house / no dp provider,2. in-house / no dp provider
-dp,inhouse,in-house / no dp provider,2. in-house / no dp provider
-dp,internal,in-house / no dp provider,2. in-house / no dp provider
-dp,internal accounting team,in-house / no dp provider,2. in-house / no dp provider
-dp,internal team,in-house / no dp provider,2. in-house / no dp provider
-dp,internally built solution,in-house / no dp provider,2. in-house / no dp provider
-dp,none,in-house / no dp provider,2. in-house / no dp provider
-dp,proprietary payment system,in-house / no dp provider,2. in-house / no dp provider
-dp,we don’t use a payroll provider,in-house / no dp provider,2. in-house / no dp provider
+dp,do not have a payroll provider,(in-house / no dp provider),2. (in-house / no dp provider)
+dp,domestic payroll,(in-house / no dp provider),2. (in-house / no dp provider)
+dp,done internally,(in-house / no dp provider),2. (in-house / no dp provider)
+dp,in house,(in-house / no dp provider),2. (in-house / no dp provider)
+dp,in huse,(in-house / no dp provider),2. (in-house / no dp provider)
+dp,inhouse,(in-house / no dp provider),2. (in-house / no dp provider)
+dp,internal,(in-house / no dp provider),2. (in-house / no dp provider)
+dp,internal accounting team,(in-house / no dp provider),2. (in-house / no dp provider)
+dp,internal team,(in-house / no dp provider),2. (in-house / no dp provider)
+dp,internally built solution,(in-house / no dp provider),2. (in-house / no dp provider)
+dp,none,(in-house / no dp provider),2. (in-house / no dp provider)
+dp,proprietary payment system,(in-house / no dp provider),2. (in-house / no dp provider)
+dp,we don’t use a payroll provider,(in-house / no dp provider),2. (in-house / no dp provider)
 dp,accoutning company - $20 per month for entire team,(local),3. competitor
 dp,local accountant,(local),3. competitor
 dp,local german provider,(local),3. competitor
@@ -226,9 +226,9 @@ dp,workday,workday,4. major competitor
 dp,zenefits,zenefits,4. major competitor
 dp,deel payroll,deel,5. deel
 dp,deel peo,deel,5. deel
-gp,internal,in-house / no gp provider,2. in-house / no gp provider
-gp,not using gp,in-house / no gp provider,2. in-house / no gp provider
-gp,we don’t use a payroll provider,in-house / no gp provider,2. in-house / no gp provider
+gp,internal,(in-house / no gp provider),2. (in-house / no gp provider)
+gp,not using gp,(in-house / no gp provider),2. (in-house / no gp provider)
+gp,we don’t use a payroll provider,(in-house / no gp provider),2. (in-house / no gp provider)
 gp,local payroll providers,(local),3. competitor
 gp,local provider,(local),3. competitor
 gp,local providers,(local),3. competitor
@@ -258,50 +258,50 @@ gp,pwc,pwc,4. major competitor
 gp,rippling,rippling,4. major competitor
 gp,workday,workday,4. major competitor
 gp,deel,deel,5. deel
-hris,client won't disclose,missing - client won't disclose,1. missing - client won't disclose
-hris,contact didn't know,missing - client won't disclose,1. missing - client won't disclose
-hris,custom built by poc,in-house / no hris,2. in-house / no hris
-hris,custom built solution,in-house / no hris,2. in-house / no hris
-hris,developed their own hris,in-house / no hris,2. in-house / no hris
-hris,didn't renew bamboohr in march 2024 - no central hris,in-house / no hris,2. in-house / no hris
-hris,"don't use a specific tool, will work with deel hr",in-house / no hris,2. in-house / no hris
-hris,google sheets,in-house / no hris,2. in-house / no hris
-hris,google sheets + dropbox,in-house / no hris,2. in-house / no hris
-hris,homegrown system,in-house / no hris,2. in-house / no hris
-hris,in house,in-house / no hris,2. in-house / no hris
-hris,in house system called connect,in-house / no hris,2. in-house / no hris
-hris,in-house,in-house / no hris,2. in-house / no hris
-hris,in-house development,in-house / no hris,2. in-house / no hris
-hris,internal,in-house / no hris,2. in-house / no hris
-hris,"internal (huge company, they have an internal hris developed for themselves)",in-house / no hris,2. in-house / no hris
-hris,internal built,in-house / no hris,2. in-house / no hris
-hris,internal group hr,in-house / no hris,2. in-house / no hris
-hris,internal software,in-house / no hris,2. in-house / no hris
-hris,internal system,in-house / no hris,2. in-house / no hris
-hris,internal tool,in-house / no hris,2. in-house / no hris
-hris,internal tool created by them,in-house / no hris,2. in-house / no hris
-hris,"internal, self developed",in-house / no hris,2. in-house / no hris
-hris,jira,in-house / no hris,2. in-house / no hris
-hris,jira confluence,in-house / no hris,2. in-house / no hris
-hris,looking to change soon,in-house / no hris,2. in-house / no hris
-hris,manual,in-house / no hris,2. in-house / no hris
-hris,manual in excel,in-house / no hris,2. in-house / no hris
-hris,monday,in-house / no hris,2. in-house / no hris
-hris,monday.com & spreadsheets.,in-house / no hris,2. in-house / no hris
-hris,"monday.com, workable",in-house / no hris,2. in-house / no hris
-hris,na - open to deelhr,in-house / no hris,2. in-house / no hris
-hris,none,in-house / no hris,2. in-house / no hris
-hris,own,in-house / no hris,2. in-house / no hris
-hris,own solution,in-house / no hris,2. in-house / no hris
-hris,own system developed,in-house / no hris,2. in-house / no hris
-hris,proprietary tool,in-house / no hris,2. in-house / no hris
-hris,self developed,in-house / no hris,2. in-house / no hris
-hris,self-built,in-house / no hris,2. in-house / no hris
-hris,the manage with excel and jira. pitch deel hr,in-house / no hris,2. in-house / no hris
-hris,their own,in-house / no hris,2. in-house / no hris
-hris,they need shift management and are looking at factorial,in-house / no hris,2. in-house / no hris
-hris,using their own internally developed software,in-house / no hris,2. in-house / no hris
-hris,we don’t use a hris,in-house / no hris,2. in-house / no hris
+hris,client won't disclose,(missing - client won't disclose),1. (missing - client won't disclose)
+hris,contact didn't know,(missing - client won't disclose),1. (missing - client won't disclose)
+hris,custom built by poc,(in-house / no hris),2. (in-house / no hris)
+hris,custom built solution,(in-house / no hris),2. (in-house / no hris)
+hris,developed their own hris,(in-house / no hris),2. (in-house / no hris)
+hris,didn't renew bamboohr in march 2024 - no central hris,(in-house / no hris),2. (in-house / no hris)
+hris,"don't use a specific tool, will work with deel hr",(in-house / no hris),2. (in-house / no hris)
+hris,google sheets,(in-house / no hris),2. (in-house / no hris)
+hris,google sheets + dropbox,(in-house / no hris),2. (in-house / no hris)
+hris,homegrown system,(in-house / no hris),2. (in-house / no hris)
+hris,in house,(in-house / no hris),2. (in-house / no hris)
+hris,in house system called connect,(in-house / no hris),2. (in-house / no hris)
+hris,in-house,(in-house / no hris),2. (in-house / no hris)
+hris,in-house development,(in-house / no hris),2. (in-house / no hris)
+hris,internal,(in-house / no hris),2. (in-house / no hris)
+hris,"internal (huge company, they have an internal hris developed for themselves)",(in-house / no hris),2. (in-house / no hris)
+hris,internal built,(in-house / no hris),2. (in-house / no hris)
+hris,internal group hr,(in-house / no hris),2. (in-house / no hris)
+hris,internal software,(in-house / no hris),2. (in-house / no hris)
+hris,internal system,(in-house / no hris),2. (in-house / no hris)
+hris,internal tool,(in-house / no hris),2. (in-house / no hris)
+hris,internal tool created by them,(in-house / no hris),2. (in-house / no hris)
+hris,"internal, self developed",(in-house / no hris),2. (in-house / no hris)
+hris,jira,(in-house / no hris),2. (in-house / no hris)
+hris,jira confluence,(in-house / no hris),2. (in-house / no hris)
+hris,looking to change soon,(in-house / no hris),2. (in-house / no hris)
+hris,manual,(in-house / no hris),2. (in-house / no hris)
+hris,manual in excel,(in-house / no hris),2. (in-house / no hris)
+hris,monday,(in-house / no hris),2. (in-house / no hris)
+hris,monday.com & spreadsheets.,(in-house / no hris),2. (in-house / no hris)
+hris,"monday.com, workable",(in-house / no hris),2. (in-house / no hris)
+hris,na - open to deelhr,(in-house / no hris),2. (in-house / no hris)
+hris,none,(in-house / no hris),2. (in-house / no hris)
+hris,own,(in-house / no hris),2. (in-house / no hris)
+hris,own solution,(in-house / no hris),2. (in-house / no hris)
+hris,own system developed,(in-house / no hris),2. (in-house / no hris)
+hris,proprietary tool,(in-house / no hris),2. (in-house / no hris)
+hris,self developed,(in-house / no hris),2. (in-house / no hris)
+hris,self-built,(in-house / no hris),2. (in-house / no hris)
+hris,the manage with excel and jira. pitch deel hr,(in-house / no hris),2. (in-house / no hris)
+hris,their own,(in-house / no hris),2. (in-house / no hris)
+hris,they need shift management and are looking at factorial,(in-house / no hris),2. (in-house / no hris)
+hris,using their own internally developed software,(in-house / no hris),2. (in-house / no hris)
+hris,we don’t use a hris,(in-house / no hris),2. (in-house / no hris)
 hris,finnish hris,(local),3. competitor
 hris,japanese local,(local),3. competitor
 hris,local,(local),3. competitor
