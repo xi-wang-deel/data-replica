@@ -23,9 +23,9 @@ view: horseman_subregion_sqo_targets {
 
 #{
 
-  # set: detail {
-  #   fields: [sqo_new_logo_metric, mrr_new_logo_metric]
-  # }
+   set: detail {
+     fields: [actual_metric, target_metric]
+   }
 
 #}
 
@@ -236,6 +236,7 @@ view: horseman_subregion_sqo_targets {
     type: number
     sql: ${actual_metric} / nullif(${target_metric_current_month_adjusted}, 0) ;;
     value_format_name: percent_1
+    drill_fields: [detail*]
   }
 
   dimension: region {
