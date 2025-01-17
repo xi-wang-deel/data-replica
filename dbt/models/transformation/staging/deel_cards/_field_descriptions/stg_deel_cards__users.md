@@ -83,3 +83,7 @@ When the record was deleted
 {% docs stg_deel_cards__users___fivetran_synced %}
 When the record was synced in Fivetran
 {% enddocs %}
+
+{% docs stg_deel_cards__users___tnc_accepted_at %}
+Time the user accepted Terms and Conditions
+{% enddocs %}

@@ -37,7 +37,8 @@ with final as (
         -- Timestamps
         date_of_birth,
         created_at,
-        updated_at
+        updated_at,
+        tnc_accepted_at
 
         -- Semi-structured data
 

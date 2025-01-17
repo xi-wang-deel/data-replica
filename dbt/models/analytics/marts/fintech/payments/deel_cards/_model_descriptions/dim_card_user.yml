@@ -83,3 +83,7 @@ models:
       - name: updated_at
         description: |
           {{ doc("stg_deel_cards__users__updated_at") }}
+
+      - name: tnc_accepted_at
+        description: |
+          {{ doc("stg_deel_cards__users___tnc_accepted_at") }}

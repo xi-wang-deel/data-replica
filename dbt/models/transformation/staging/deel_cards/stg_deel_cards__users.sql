@@ -41,6 +41,7 @@ with final as (
         createdat as created_at,
         updatedat as updated_at,
         deletedat as deleted_at,
+        accepted_tac_at as tnc_accepted_at,
         _fivetran_synced
 
         -- Semi-structured data

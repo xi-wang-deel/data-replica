@@ -95,3 +95,7 @@ models:
       - name: _fivetran_synced
         description: |
           {{ doc("stg_deel_cards__users___fivetran_synced") }}
+
+      - name: tnc_accepted_at
+        description: |
+          {{ doc("stg_deel_cards__users___tnc_accepted_at") }}
