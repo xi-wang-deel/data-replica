@@ -123,11 +123,25 @@ view: cs_tech_stack {
     description: "Date to which the information on the table refers."
   }
 
-  dimension: is_hris_provider_known {
+  dimension: is_active_in_month {
+    group_label: "Organization Flags"
+    type: yesno
+    sql: ${TABLE}.is_active_in_month ;;
+    description: "Defines if organization is classified as Active by CS standpoint. Has already generated SaaS revenue and is not churned or churning in the month of the reporting date."
+  }
+
+  dimension: is_onboarding_complete {
+    group_label: "Organization Flags"
+    type: yesno
+    sql: ${TABLE}.is_onboarding_complete ;;
+    description: "Defines if organization has completed the onboarding process by the reporting date."
+  }
+
+  dimension: is_included_in_portfolio {
     group_label: "Tech Stack Flags"
     type: yesno
-    sql: ${TABLE}.is_hris_provider_known ;;
-    description: "Flag stating whether or not the organization's HRIS provider is known."
+    sql: ${TABLE}.is_included_in_portfolio ;;
+    description: "Boolean that flags whether or not the organization should be included in portfolio reports (organization must be active in the reporting month and not belong to the 'Pooled Scale' segment)."
   }
 
   dimension: is_contractor_eor_provider_known {
@@ -183,6 +197,13 @@ view: cs_tech_stack {
     group_label: "Tech Stack Flags"
     type: yesno
     sql: ${TABLE}.is_hris_provider_major_competitor ;;
+    html:
+    {% if value == 'Yes' %}
+    <p style="color: white; background-color: #e82b2e;">{{ value }}</p>
+    {% elsif value == 'No' %}
+    <p style="color: black;">{{ value }}</p>
+    {% endif %}
+    ;;
     description: "Flag to determine whether or not the organization's HRIS provider is one of our main competitors (ADP, Bamboo, BUK, HiBob, Namely, Oracle, Personio, Rippling, Sage, SAP SuccessFactors, Sapling, UKG, Workday)."
   }
 
@@ -197,6 +218,13 @@ view: cs_tech_stack {
     group_label: "Tech Stack Flags"
     type: yesno
     sql: ${TABLE}.is_contractor_eor_provider_major_competitor ;;
+    html:
+    {% if value == 'Yes' %}
+    <p style="color: white; background-color: #e82b2e;">{{ value }}</p>
+    {% elsif value == 'No' %}
+    <p style="color: black;">{{ value }}</p>
+    {% endif %}
+    ;;
     description: "Flag to determine whether or not the organization's Contractor / EOR provider is one of our main competitors (Atlas, Globalization Partners, Gusto, Lano, Multiplier, OnTop, Papaya, People 2.0, Remote, Rippling, Safeguard, Velocity Global, Workmotion)."
   }
 
@@ -211,6 +239,13 @@ view: cs_tech_stack {
     group_label: "Tech Stack Flags"
     type: yesno
     sql: ${TABLE}.is_global_payroll_provider_major_competitor ;;
+    html:
+    {% if value == 'Yes' %}
+    <p style="color: white; background-color: #e82b2e;">{{ value }}</p>
+    {% elsif value == 'No' %}
+    <p style="color: black;">{{ value }}</p>
+    {% endif %}
+    ;;
     description: "Flag to determine whether or not the organization's GP provider is one of our main competitors (ADP Celergo, Bluemarble, BUK, Cloudpay, KPMG, Mazars, Oyster, Papaya, Paygroup, PWC, Rippling, Workday)."
   }
 
@@ -225,6 +260,13 @@ view: cs_tech_stack {
     group_label: "Tech Stack Flags"
     type: yesno
     sql: ${TABLE}.is_domestic_payroll_provider_major_competitor ;;
+    html:
+    {% if value == 'Yes' %}
+    <p style="color: white; background-color: #e82b2e;">{{ value }}</p>
+    {% elsif value == 'No' %}
+    <p style="color: black;">{{ value }}</p>
+    {% endif %}
+    ;;
     description: "Flag to determine whether or not the organization's DP provider is one of our main competitors (ADP, BUK, Gusto, JustWorks, Paychex, Paycor, Paylocity, Quickbooks Payroll, Rippling, Trinet, Workday, Zenefits)."
   }
 
@@ -239,6 +281,13 @@ view: cs_tech_stack {
     group_label: "Tech Stack Flags"
     type: yesno
     sql: ${TABLE}.has_major_competitor ;;
+    html:
+    {% if value == 'Yes' %}
+    <p style="color: white; background-color: #e82b2e;">{{ value }}</p>
+    {% elsif value == 'No' %}
+    <p style="color: black;">{{ value }}</p>
+    {% endif %}
+    ;;
     description: "Flag to determine whether or not the organization uses any major competitor across their tech stack."
   }
 
@@ -247,6 +296,13 @@ view: cs_tech_stack {
     type: yesno
     sql: ${TABLE}.has_deel ;;
     description: "Flag to determine whether or not the organization uses Deel across their tech stack."
+  }
+
+  dimension: organization_name {
+    group_label: "Organization Dimensions"
+    type: string
+    sql: ${TABLE}.organization_name ;;
+    description: "Name of the organization."
   }
 
   dimension: csm_name_current {
