@@ -190,3 +190,7 @@ models:
       - name: points_feature_peo_autopayroll
         description: |
           {{ doc("int_golden_deel__points_feature_peo_autopayroll") }}
+
+      - name: points_eor_equity_service
+        description: |
+          {{ doc("int_golden_deel__points_eor_equity_service") }}

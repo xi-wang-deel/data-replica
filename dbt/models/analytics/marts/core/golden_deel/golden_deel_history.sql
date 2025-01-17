@@ -224,6 +224,12 @@ final as (
         peo_autopayroll_threshold_definition,
         is_peo_autopayroll_adopted,
         points_feature_peo_autopayroll,
+        points_eor_equity_service,
+        has_eor_equity_service_adopted,
+        eor_equity_service_usage_level,
+        eor_equity_service_threshold_definition,
+        pct_active_hris_profiles_eor_equity_enabled,
+        count_hris_profiles_eor_equity_enabled,
         is_org_ongoing_adopter_of_golden_status_day,
         is_org_new_adopter_of_golden_status_day,
         is_org_churned_adopter_of_golden_status_day,
@@ -565,7 +571,15 @@ final as (
         is_org_churned_adopter_of_integration_api_week,
         is_org_ongoing_adopter_of_integration_api_month,
         is_org_new_adopter_of_integration_api_month,
-        is_org_churned_adopter_of_integration_api_month
+        is_org_churned_adopter_of_integration_api_month,
+        is_org_new_adopter_of_eor_equity_service_day,
+        is_org_churned_adopter_of_eor_equity_service_day,
+        is_org_ongoing_adopter_of_eor_equity_service_week,
+        is_org_new_adopter_of_eor_equity_service_week,
+        is_org_churned_adopter_of_eor_equity_service_week,
+        is_org_ongoing_adopter_of_eor_equity_service_month,
+        is_org_new_adopter_of_eor_equity_service_month,
+        is_org_churned_adopter_of_eor_equity_service_month
     from history_w_generated_columns
 
 )

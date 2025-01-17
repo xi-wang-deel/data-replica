@@ -675,6 +675,24 @@ organizations_integrations_equity as (
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'integrations_equity'
         left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
+),
+
+-- eor_equity_service
+organizations_eor_equity_service as (
+    select
+        ob.organization_id,
+        coalesce(opud.input_metric_1, 0) as count_hris_profiles_eor_equity_enabled,
+        coalesce(opud.output_metric, 0) as pct_active_hris_profiles_eor_equity_enabled,
+        pf.adoption_threshold_definition as eor_equity_service_threshold_definition,
+        coalesce(opud.adoption_status, 'no_adoption') as eor_equity_service_usage_level,
+        coalesce(opud.is_adopted, false) as has_eor_equity_service_adopted
+    from organizations_base as ob
+        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
+            on
+                ob.organization_id = opud.organization_id
+                and opud.reporting_date = (select max_date from max_reporting_date)
+                and opud.feature_name = 'eor_equity_service'
+        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
 )
 
 select
@@ -712,7 +730,8 @@ select
     integrations_sso.* exclude (organization_id),
     integrations_equity.* exclude (organization_id),
     cpe.* exclude (organization_id),
-    org_roles.* exclude (organization_id)
+    org_roles.* exclude (organization_id),
+    eor_equity_service.* exclude (organization_id)
 
 from organizations_base as ob
     left join stakeholder_seniority as sen
@@ -783,3 +802,5 @@ from organizations_base as ob
         on ob.organization_id = cpe.organization_id
     left join organizations_roles as org_roles
         on ob.organization_id = org_roles.organization_id
+    left join organizations_eor_equity_service as eor_equity_service
+        on ob.organization_id = eor_equity_service.organization_id

@@ -579,3 +579,27 @@ Has Deel Engage feature enabled?
 {% docs int_golden_deel__is_api_integration_adopted %}
 Has API integration adopted?
 {% enddocs %}
+
+{% docs int_golden_deel__count_hris_profiles_eor_equity_enabled %}
+Count HRIS profiles that have EOR equity service enabled.
+{% enddocs %}
+
+{% docs int_golden_deel__pct_active_hris_profiles_eor_equity_enabled %}
+% of active HRIS profiles with EOR equity service enabled.
+{% enddocs %}
+
+{% docs int_golden_deel__eor_equity_service_threshold_definition %}
+Definition of EOR equity service threshold. Useful for reading historical data and checking if it changed over time.
+{% enddocs %}
+
+{% docs int_golden_deel__eor_equity_service_usage_level %}
+Usage level of EOR equity service - adopted = Equity servcie is enabled for 5% or more hris profiles, early_adoption =  less than 5% of contracts with equity, no_adoption = 0%
+{% enddocs %}
+
+{% docs int_golden_deel__has_eor_equity_service_adopted %}
+Flag (T/F) indicating if EOR equity service is adopted by organization.
+{% enddocs %}
+
+{% docs int_golden_deel__points_eor_equity_service %}
+Points granted for CSMs due to feature adoption.
+{% enddocs %}

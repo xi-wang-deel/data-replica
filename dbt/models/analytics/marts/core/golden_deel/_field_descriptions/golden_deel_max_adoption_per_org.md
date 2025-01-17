@@ -1,4 +1,3 @@
-
 # golden_deel_max_adoption_per_org
 
 {% docs golden_deel_max_adoption_per_org__max_engagement_points %}
@@ -14,7 +13,6 @@ Maximum number of integration points an organization collected throughout golden
 {% enddocs %}
 
 {% docs golden_deel_max_adoption_per_org__max_points_feature_autopay %}
-Maximum number of autopay feature points an organization collected throughout golden deel model existence.
 Maximum number of autopay feature points an organization collected throughout golden deel model existence.
 {% enddocs %}
 
@@ -36,6 +34,10 @@ Maximum number of deel AI feature points an organization collected throughout go
 
 {% docs golden_deel_max_adoption_per_org__max_points_feature_peo_autopayroll %}
 Maximum number of peo autopayroll feature points an organization collected throughout golden deel model existence.
+{% enddocs %}
+
+{% docs golden_deel_max_adoption_per_org__max_points_eor_equity_service %}
+Maximum number of EOR equity service feature points an organization collected throughout golden deel model existence.
 {% enddocs %}
 
 {% docs golden_deel_max_adoption_per_org__max_points_feature_deel_hr %}

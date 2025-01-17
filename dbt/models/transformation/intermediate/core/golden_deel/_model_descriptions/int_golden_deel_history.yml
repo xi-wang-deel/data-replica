@@ -605,3 +605,27 @@ models:
       - name: peo_autopayroll_usage_level
         description: |
           {{ doc("int_golden_deel__peo_autopayroll_usage_level") }}
+
+      - name: count_hris_profiles_eor_equity_enabled
+        description: |
+          {{ doc("int_golden_deel__count_hris_profiles_eor_equity_enabled") }}
+
+      - name: pct_active_hris_profiles_eor_equity_enabled
+        description: |
+          {{ doc("int_golden_deel__pct_active_hris_profiles_eor_equity_enabled") }}
+
+      - name: eor_equity_service_threshold_definition
+        description: |
+          {{ doc("int_golden_deel__eor_equity_service_threshold_definition") }}
+
+      - name: eor_equity_service_usage_level
+        description: |
+          {{ doc("int_golden_deel__eor_equity_service_usage_level") }}
+
+      - name: has_eor_equity_service_adopted
+        description: |
+          {{ doc("int_golden_deel__has_eor_equity_service_adopted") }}
+
+      - name: points_eor_equity_service
+        description: |
+          {{ doc("int_golden_deel__points_eor_equity_service") }}
