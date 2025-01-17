@@ -24,7 +24,7 @@ view: horseman_subregion_sqo_targets {
 #{
 
    set: detail {
-     fields: [actual_metric, target_metric]
+     fields: [actual_metric, target_metric_current_month_adjusted]
    }
 
 #}
