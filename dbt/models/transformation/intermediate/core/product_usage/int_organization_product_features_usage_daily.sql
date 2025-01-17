@@ -1470,7 +1470,7 @@ deel_engage__assignments__cte1 as (
         end as adoption_status,
         coalesce(adoption_status = 'adopted', false) as is_adopted
     from active_contract_counts as acc
-        left join {{ ref('int_organization_features_daily') }} as iofd
+        inner join {{ ref('int_organization_features_daily') }} as iofd
             on
                 acc.date between iofd.reporting_date - interval '90 days' and iofd.reporting_date
                 and acc.organization_id = iofd.organization_id
@@ -2593,6 +2593,11 @@ feature_metric_union as (
 
     select *
     from contracts__contracts_ic_health_insurance_cte2
+
+    union all
+
+    select *
+    from fintech__client_payment_autobilling
 
     union all
 
