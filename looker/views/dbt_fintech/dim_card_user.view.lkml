@@ -3,7 +3,7 @@ view: dim_card_user {
     -- if dev -- dev_analytics.deel_cards.dim_card_user
     -- if prod -- analytics.deel_cards.dim_card_user
     ;;
-    
+
   dimension: billing_address_id {
     type: number
     sql: ${TABLE}."BILLING_ADDRESS_ID" ;;
@@ -59,6 +59,30 @@ view: dim_card_user {
       year
     ]
     sql: CAST(${TABLE}."DATE_OF_BIRTH" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: tnc_accepted_at {
+    type: time
+    description: "Time when the Card Terms and Contitions were accepted"
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."TNC_ACCEPTED_AT" ;;
+  }
+
+
+
+  dimension: has_accepted_tnc {
+    label: "Has Accepted T&C"
+    type: yesno
+    description: "True if user has accepted Deel Card Terms and Conditions"
+    sql: ${tnc_accepted_at_date} is not null ;;
   }
 
   dimension: delivery_address_id {

@@ -92,6 +92,7 @@ explore: dim_profile {
 }
 
 explore: fact_cards {
+  view_label: "» Fact Cards"
   join: contractor {
     from: dim_profile
     type:  full_outer
