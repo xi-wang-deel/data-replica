@@ -1,4 +1,4 @@
--- metrics_deel_engage__bu_product_org_daily
+-- metrics_engage__bu_product_org_daily.sql
 
 {{
   config(
@@ -21,6 +21,7 @@ with final as (
         engage_performance_status,
         engage_career_status,
         engage_learning_status,
+        engage_survey_status,
         is_deel_engage_enabled,
 
         -- career
