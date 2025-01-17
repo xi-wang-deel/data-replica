@@ -20,13 +20,37 @@ models:
         description: |
           {{ doc("reconciliation_open_invoices__platform_invoice_id") }}
 
-      - name: netsuite_external_id
+      - name: netsuite_list_external_id
         description: |
-          {{ doc("reconciliation_open_invoices__netsuite_external_id") }}
+          {{ doc("reconciliation_open_invoices__netsuite_list_external_id") }}
 
       - name: netsuite_invoice_id
         description: |
           {{ doc("reconciliation_open_invoices__netsuite_invoice_id") }}
+
+      - name: netsuite_journal_entry_id
+        description: |
+          {{ doc("reconciliation_open_invoices__netsuite_journal_entry_id") }}
+
+      - name: netsuite_transaction_line_id
+        description: |
+          {{ doc("reconciliation_open_invoices__netsuite_transaction_line_id") }}
+
+      - name: netsuite_external_id
+        description: |
+          {{ doc("reconciliation_open_invoices__netsuite_external_id") }}
+
+      - name: netsuite_currency
+        description: |
+          {{ doc("reconciliation_open_invoices__netsuite_currency") }}
+
+      - name: netsuite_transaction_date
+        description: |
+          {{ doc("reconciliation_open_invoices__netsuite_transaction_date") }}
+
+      - name: source
+        description: |
+          {{ doc("reconciliation_open_invoices__source") }}          
 
       - name: netsuite_list_journal_entry_id
         description: |

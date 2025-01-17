@@ -1,6 +1,6 @@
 # reconciliation_open_invoices
 
-{% docs reconciliation_open_invoices__netsuite_external_id %}
+{% docs reconciliation_open_invoices__netsuite_list_external_id %}
 Netsuite - External id
 {% enddocs %}
 
@@ -126,4 +126,28 @@ Platform - Invoice updated timestamp
 
 {% docs reconciliation_open_invoices__platform_parent_invoice_paid_at %}
 Platform - Parent invoice paid timestamp
+{% enddocs %}
+
+{% docs reconciliation_open_invoices__netsuite_journal_entry_id %}
+Netsuite - Journal entry id. Only applicable when netsuite only.
+{% enddocs %}
+
+{% docs reconciliation_open_invoices__netsuite_transaction_line_id %}
+Netsuite - Transaction line id. Only applicable when netsuite only.
+{% enddocs %}
+
+{% docs reconciliation_open_invoices__netsuite_external_id %}
+Netsuite - External id. Only applicable when netsuite only.
+{% enddocs %}
+
+{% docs reconciliation_open_invoices__netsuite_currency %}
+Netsuite - Currency. Only applicable when netsuite only.
+{% enddocs %}
+
+{% docs reconciliation_open_invoices__netsuite_transaction_date %}
+Netsuite - Transaction date. Only applicable when netsuite only.
+{% enddocs %}
+
+{% docs reconciliation_open_invoices__source %}
+Source of the data, one of: platform_and_netsuite, platform_only, netsuite_only.
 {% enddocs %}
