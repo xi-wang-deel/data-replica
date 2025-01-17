@@ -1,0 +1,66 @@
+version: 2
+
+models:
+  - name: int_revenue_reports
+    config:
+      group: revenue
+    description: |
+      Model unifying the service and hourly report structures for revenue modeling
+    columns:
+      - name: unique_key
+        description: ""
+        data_tests:
+          - unique
+          - not_null
+
+      - name: report_id
+        description: |
+          {{ doc("stg_deel_public_service_reports__servicereports_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public_service_reports__contract_id") }}
+
+      - name: invoice_id
+        description: |
+          {{ doc("stg_deel_public_service_reports__invoice_id") }}
+
+      - name: description
+        description: |
+          {{ doc("deel_public_service_reports__description") }}
+
+      - name: type
+        description: |
+          {{ doc("deel_public_service_reports__type") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_public_service_reports__status") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_public__hourly_report__currency") }}
+
+      - name: fx_rate
+        description: |
+          {{ doc("rev_advance_fee__fx_rate") }}
+
+      - name: source
+        description: |
+          {{ doc("int_revenue_reports__source") }}
+
+      - name: report_total
+        description: |
+          {{ doc("deel_public_service_reports__amount") }}
+
+      - name: report_total_usd
+        description: |
+          {{ doc("deel_public_service_reports__amount") }}
+
+      - name: mobility_fee
+        description: |
+          {{ doc("int_revenue_reports__mobility_fee") }}
+
+      - name: mobility_fee_usd
+        description: |
+          {{ doc("int_revenue_reports__mobility_fee") }}

@@ -38,7 +38,6 @@ with final as (
         -- Dates
         valid_from,
         valid_to
-
     from {{ ref('revenue_streams') }}
 )
 

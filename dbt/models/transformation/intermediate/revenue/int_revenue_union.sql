@@ -251,32 +251,6 @@ with revenue_union as (
         (amount_usd > 0 or (amount_usd = 0 and mobility_revenue_usd = 0))
         and has_management_line_item = true
 
-    union all
-
-    select
-        unique_key,
-        report_id,
-        transaction_id,
-        invoice_id,
-        invoice_oid,
-        contract_id,
-        38 as revenue_stream_id,
-        null as payment_method,
-        profile_id,
-        team_id,
-        organization_id,
-        false as is_card_transaction,
-        invoice_issued_at::date as revenue_date,
-        invoice_paid_at::date as sales_revenue_date,
-        'eor_mobility' as type,
-        contract_currency,
-        mobility_revenue_usd,
-        mobility_revenue as amount_in_local_currency,
-        fx_rate as fx_rate,
-        invoice_status as status,
-        'Regular revenue' as modification_category
-    from {{ ref('rev_eor_revenues') }}
-    where mobility_revenue_usd > 0
 
 
     union all
@@ -582,30 +556,32 @@ with revenue_union as (
         and has_management_line_item = true
 
     union all
+
     select
-        null as unique_key,
+        unique_key,
         report_id,
         transaction_id,
         invoice_id,
-        invoice_oid,
+        null as invoice_oid,
         contract_id,
-        38 as revenue_stream_id,
+        revenue_stream_id,
         null as payment_method,
         profile_id,
-        team_id,
+        null as team_id,
         organization_id,
         false as is_card_transaction,
-        invoice_issued_at::date as revenue_date,
-        invoice_paid_at::date as sales_revenue_date,
+        revenue_date,
+        sales_revenue_date,
         'eor_mobility' as type,
-        contract_currency,
-        mobility_revenue_usd,
-        mobility_revenue_usd as amount_in_local_currency,
+        currency,
+        revenue_in_usd,
+        revenue_in_local_currency as amount_in_local_currency,
         1 as fx_rate,
         invoice_status as status,
         'Regular revenue' as modification_category
-    from {{ ref('rev_eor_revenues_service_report') }}
-    where mobility_revenue_usd > 0
+    from {{ ref('rev_mobility') }}
+    where
+        revenue_in_usd > 0
 
     union all
 

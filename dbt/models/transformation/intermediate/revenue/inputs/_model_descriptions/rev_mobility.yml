@@ -1,0 +1,107 @@
+version: 2
+
+models:
+  - name: rev_mobility
+    config:
+      group: revenue
+    description: |
+      Input model responsible for bringing all the revenues for mobilities
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("rev_common_fields__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: line_item_id
+        description: |
+          {{ doc("rev_common_fields__line_item_id") }}
+
+      - name: transaction_id
+        description: |
+          {{ doc("rev_background_checks__transaction_id") }}
+
+      - name: invoice_id
+        description: |
+          {{ doc("rev_background_checks__invoice_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("rev_background_checks__contract_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("rev_background_checks__organization_id") }}
+
+      - name: revenue_stream_id
+        description: |
+          {{ doc("rev_common_fields__revenue_stream_id") }}
+
+      - name: currency
+        description: |
+          {{ doc("rev_background_checks__currency") }}
+
+      - name: line_item_type
+        description: |
+          {{ doc("rev_common_fields__line_item_type") }}
+
+      - name: invoice_status
+        description: |
+          {{ doc("rev_background_checks__invoice_status") }}
+
+      - name: payment_method
+        description: |
+          {{ doc("rev_background_checks__payment_method") }}
+
+      - name: report_type
+        description: |
+          {{ doc("rev_mobility__report_type") }}
+
+      - name: fx_rate
+        description: |
+          {{ doc("rev_background_checks__fx_rate") }}
+
+      - name: revenue_in_local_currency
+        description: |
+          {{ doc("rev_background_checks__amount_in_local_currency") }}
+        data_tests:
+          - not_null
+
+      - name: revenue_in_usd
+        description: |
+          {{ doc("rev_background_checks__revenue_in_usd") }}
+        data_tests:
+          - not_null
+
+      - name: revenue_date
+        description: |
+          {{ doc("rev_background_checks__revenue_date") }}
+
+      - name: sales_revenue_date
+        description: |
+          {{ doc("rev_background_checks__sales_revenue_date") }}
+
+      - name: case_id
+        description: |
+          {{ doc("rev_mobility__case_id") }}
+
+      - name: case_status
+        description: |
+          {{ doc("rev_mobility__case_status") }}
+
+      - name: process_status
+        description: |
+          {{ doc("rev_mobility__process_status") }}
+
+      - name: visa_type
+        description: |
+          {{ doc("rev_mobility__visa_type") }}
+
+      - name: amount_charged_lc
+        description: |
+          {{ doc("rev_mobility__amount_charged_lc") }}
+
+      - name: amount_charged_usd
+        description: |
+          {{ doc("rev_mobility__amount_charged_usd") }}

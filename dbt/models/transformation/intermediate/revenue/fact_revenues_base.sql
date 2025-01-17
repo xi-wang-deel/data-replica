@@ -234,6 +234,7 @@ final as (
                 and date_trunc('month', b.revenue_date) = src.reporting_month
                 and b.primary_product_code = src.primary_product_code
                 and rs.business_unit = src.business_unit
+
 )
 
 select *
