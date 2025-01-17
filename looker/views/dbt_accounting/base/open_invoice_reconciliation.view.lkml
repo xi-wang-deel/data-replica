@@ -53,6 +53,24 @@ view: open_invoice_reconciliation {
     description: "Invoice id of credit note joined"
   }
 
+  dimension: netsuite_transaction_line_id {
+    type: string
+    sql: ${TABLE}.netsuite_transaction_line_id ;;
+    description: "Only with source: netsuite_only. Transaction line id"
+  }
+
+  dimension: netsuite_journal_entry_id {
+    type: string
+    sql: ${TABLE}.netsuite_journal_entry_id ;;
+    description: "Only with source: netsuite_only. Journal entry id"
+  }
+
+  dimension: netsuite_external_id {
+    type: string
+    sql: ${TABLE}.netsuite_external_id ;;
+    description: "Only with source: netsuite_only. External id"
+  }
+
   dimension: platform_refund_for {
     type: string
     sql: ${TABLE}.platform_refund_for ;;
@@ -105,6 +123,18 @@ view: open_invoice_reconciliation {
     type: string
     sql: ${TABLE}.platform_parent_invoice_status ;;
     description: "Parent invoice status"
+  }
+
+  dimension: netsuite_currency {
+    type: string
+    sql: ${TABLE}.netsuite_currency ;;
+    description: "Only with source: netsuite_only. Netsuite currency."
+  }
+
+  dimension: source {
+    type: string
+    sql: ${TABLE}.source ;;
+    description: "Source of the reconciliation, one of: platform_and_netsuite, platform_only, netsuite_only."
   }
 
   dimension: platform_amount {
@@ -223,6 +253,19 @@ view: open_invoice_reconciliation {
     ]
     sql: ${TABLE}.platform_parent_invoice_paid_at ;;
     description: "Parent invoice issued date"
+  }
+
+  dimension_group: netsuite_transaction {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.netsuite_transaction_date ;;
+    description: "Netsuite transaction date"
   }
 
 #}
