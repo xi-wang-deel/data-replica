@@ -41,6 +41,7 @@
     'bt_card',
     'adyen_card',
     'alviere_ach',
+    'ach',
     'eor_funding_balance'
 ) %}
 
