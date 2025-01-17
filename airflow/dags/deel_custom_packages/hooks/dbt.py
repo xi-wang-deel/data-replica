@@ -131,4 +131,6 @@ class DbtCoreHook(BaseHook):
             dbt_run_output["stderr"] = stderr
             dbt_run_output["return_code"] = return_code
 
+            self.log.error(stderr)
+
         return dbt_run_output
