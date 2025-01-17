@@ -8,3 +8,4 @@ sources:
       - name: client_payment_settings
       - name: client_wallet_terms_and_conditions
       - name: payments_transaction_allocations
+      - name: payment_statement_transactions

@@ -1,0 +1,65 @@
+version: 2
+
+models:
+  - name: stg_deel_client_payments__payment_statement_transactions
+    config:
+      group: payments
+    description: |
+      
+      Tracks the payment amount covered by different payment methods, example 1000 payment amount covered by 200 client balance, 100 fee credits and 700 bank transfer.
+
+    columns:
+      - name: payment_statement_transaction_id
+        description: |
+          {{ doc("stg_deel_client_payments__payment_statement_transactions__payment_statement_transaction_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: payment_statement_id
+        description: |
+          {{ doc("stg_deel_client_payments__payment_statement_transactions__payment_statement_id") }}
+
+      - name: payment_method_id
+        description: |
+          {{ doc("stg_deel_client_payments__payment_statement_transactions__payment_method_id") }}
+
+      - name: payment_method_vendor_id
+        description: |
+          {{ doc("stg_deel_client_payments__payment_statement_transactions__payment_method_vendor_id") }}
+
+      - name: exchanged_currency
+        description: |
+          {{ doc("stg_deel_client_payments__payment_statement_transactions__exchanged_currency") }}
+
+      - name: payment_method_type
+        description: |
+          {{ doc("stg_deel_client_payments__payment_statement_transactions__payment_method_type") }}
+
+      - name: payment_method_vendor_type
+        description: |
+          {{ doc("stg_deel_client_payments__payment_statement_transactions__payment_method_vendor_type") }}
+
+      - name: payment_amount
+        description: |
+          {{ doc("stg_deel_client_payments__payment_statement_transactions__payment_amount") }}
+
+      - name: exchanged_amount
+        description: |
+          {{ doc("stg_deel_client_payments__payment_statement_transactions__exchanged_amount") }}
+
+      - name: payment_processing_fee
+        description: |
+          {{ doc("stg_deel_client_payments__payment_statement_transactions__payment_processing_fee") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_client_payments__payment_statement_transactions__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_client_payments__payment_statement_transactions__updated_at") }}
+
+      - name: metadata
+        description: |
+          {{ doc("stg_deel_client_payments__payment_statement_transactions__metadata") }}

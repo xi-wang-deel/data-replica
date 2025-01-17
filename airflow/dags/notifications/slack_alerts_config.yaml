@@ -772,3 +772,16 @@
   channel: C0883SSVCNR
   message: None
   query_path: alert_queries/ops/zendesk_customer_follow_up_message.sql
+
+- name: payments_alviere_payment_statements_limit
+  owner: payments
+  type: send_if_true
+  schedule_interval: '0 * * * *'
+  channel: C08944A3P7V
+  message: |
+    In the last 3 hours we observed a new high-volume Alviere transacation(s):
+    
+    https://deel.cloud.looker.com/dashboards/5856
+    
+    Please investigate!
+  query_path: alert_queries/ops/payments_alviere_payment_statements_limit.sql
