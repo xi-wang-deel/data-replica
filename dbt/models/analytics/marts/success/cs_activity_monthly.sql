@@ -517,6 +517,22 @@ golden_deel_agg as (
     group by 1, 2, 3
 ),
 
+high_growth_orgs as (
+    select
+        activity_month,
+        organization_id,
+        growth_rate_3m,
+        growth_rate_6m,
+        growth_rate_12m,
+        is_high_growth_client_3m_based_on_initial_segment,
+        is_high_growth_client_3m_based_on_final_segment,
+        is_high_growth_client_6m_based_on_initial_segment,
+        is_high_growth_client_6m_based_on_final_segment,
+        is_high_growth_client_12m_based_on_initial_segment,
+        is_high_growth_client_12m_based_on_final_segment
+    from {{ ref('int_high_growth_monthly_activity') }}
+),
+
 final as ( -- join all aggregations together and use date spine to represent all months for organization
     select
         acods.unique_key,
@@ -537,6 +553,17 @@ final as ( -- join all aggregations together and use date spine to represent all
         sp.sp_due,
         sp.sp_overdue,
         sp.sp_closed,
+
+        -- success growth rates
+        hgo.growth_rate_3m,
+        hgo.growth_rate_6m,
+        hgo.growth_rate_12m,
+        hgo.is_high_growth_client_3m_based_on_initial_segment,
+        hgo.is_high_growth_client_3m_based_on_final_segment,
+        hgo.is_high_growth_client_6m_based_on_initial_segment,
+        hgo.is_high_growth_client_6m_based_on_final_segment,
+        hgo.is_high_growth_client_12m_based_on_initial_segment,
+        hgo.is_high_growth_client_12m_based_on_final_segment,
 
         -- ctas
         cta.cta_expected,
@@ -611,6 +638,7 @@ final as ( -- join all aggregations together and use date spine to represent all
         gd.is_golden_organization,
         gd.total_points
 
+
     from
         active_org_date_spine as acods
         left join success_plan_daily_agg as sp
@@ -673,6 +701,10 @@ final as ( -- join all aggregations together and use date spine to represent all
                 acods.date::date = gd.date::date
                 and acods.organization_id = gd.organization_id
                 and acods.sf_owner_id = gd.sf_owner_id
+        left join high_growth_orgs as hgo
+            on
+                acods.date::date = hgo.activity_month
+                and acods.organization_id = hgo.organization_id
 )
 
 select *

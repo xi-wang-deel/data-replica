@@ -1,0 +1,103 @@
+version: 2
+
+models:
+  - name: int_high_growth_monthly_activity
+    config:
+      group: customer_success
+    description: |
+      Determine whether Deel clients are considered “high growth” (fast-growing) according to multiple parameters and criteria.
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_organization_engagement_daily__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: activity_month
+        description: |
+          {{ doc("int_organization_revenue_monthly__reporting_month") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("base_organization__name") }}
+
+      - name: csm_client_segment_3m
+        description: |
+          {{ doc("int_high_growth_monthly_activity__csm_client_segment_3m") }}
+
+      - name: csm_client_segment_6m
+        description: |
+          {{ doc("int_high_growth_monthly_activity__csm_client_segment_6m") }}
+
+      - name: csm_client_segment_12m
+        description: |
+          {{ doc("int_high_growth_monthly_activity__csm_client_segment_12m") }}
+
+      - name: csm_client_segment_end_last_month
+        description: |
+          {{ doc("int_high_growth_monthly_activity__csm_client_segment_end_last_month") }}
+
+      - name: revenue_last_3m
+        description: |
+          {{ doc("int_high_growth_monthly_activity__revenue_last_3m") }}
+
+      - name: revenue_previous_3m
+        description: |
+          {{ doc("int_high_growth_monthly_activity__revenue_previous_3m") }}
+
+      - name: revenue_last_6m
+        description: |
+          {{ doc("int_high_growth_monthly_activity__revenue_last_6m") }}
+
+      - name: revenue_previous_6m
+        description: |
+          {{ doc("int_high_growth_monthly_activity__revenue_previous_6m") }}
+
+      - name: revenue_last_12m
+        description: |
+          {{ doc("int_high_growth_monthly_activity__revenue_last_12m") }}
+
+      - name: revenue_previous_12m
+        description: |
+          {{ doc("int_high_growth_monthly_activity__revenue_previous_12m") }}
+
+      - name: growth_rate_3m
+        description: |
+          {{ doc("int_high_growth_monthly_activity__growth_rate_3m") }}
+
+      - name: growth_rate_6m
+        description: |
+          {{ doc("int_high_growth_monthly_activity__growth_rate_6m") }}
+
+      - name: growth_rate_12m
+        description: |
+          {{ doc("int_high_growth_monthly_activity__growth_rate_12m") }}
+
+      - name: is_high_growth_client_3m_based_on_initial_segment
+        description: |
+          {{ doc("int_high_growth_monthly_activity__is_high_growth_client_3m_based_on_initial_segment") }}
+
+      - name: is_high_growth_client_3m_based_on_final_segment
+        description: |
+          {{ doc("int_high_growth_monthly_activity__is_high_growth_client_3m_based_on_final_segment") }}
+
+      - name: is_high_growth_client_6m_based_on_initial_segment
+        description: |
+          {{ doc("int_high_growth_monthly_activity__is_high_growth_client_6m_based_on_initial_segment") }}
+
+      - name: is_high_growth_client_6m_based_on_final_segment
+        description: |
+          {{ doc("int_high_growth_monthly_activity__is_high_growth_client_6m_based_on_final_segment") }}
+
+      - name: is_high_growth_client_12m_based_on_initial_segment
+        description: |
+          {{ doc("int_high_growth_monthly_activity__is_high_growth_client_12m_based_on_initial_segment") }}
+
+      - name: is_high_growth_client_12m_based_on_final_segment
+        description: |
+          {{ doc("int_high_growth_monthly_activity__is_high_growth_client_12m_based_on_final_segment") }}
