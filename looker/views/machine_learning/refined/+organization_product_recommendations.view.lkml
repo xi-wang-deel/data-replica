@@ -1,4 +1,4 @@
-include: "/looker/views/analytics/machine_learning/base/organization_product_recommendations.view.lkml"
+include: "/looker/views/machine_learning/base/organization_product_recommendations.view.lkml"
 
   view: +organization_product_recommendations {
 

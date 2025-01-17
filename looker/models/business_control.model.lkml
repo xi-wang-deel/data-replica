@@ -2,7 +2,7 @@ connection: "snowflake_analytics"
 
 # Source schema includes
 
-include: "/looker/views/analytics/marts/business_control/*/*.view.lkml"
+include: "/looker/views/business_control/*/*.view.lkml"
 
 # Specific other schemas includes, order alphabetically
 

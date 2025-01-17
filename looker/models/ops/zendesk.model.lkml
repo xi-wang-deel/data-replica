@@ -15,8 +15,8 @@ include: "/looker/views/dbt_eor/dim_core_ops_country_owner.view.lkml"
 include: "/looker/views/ops/jira/*/*fact_jira_issues.view.lkml"
 include: "/looker/views/ops/jira/*/*fact_jira_slas.view.lkml"
 
-include: "/looker/views/analytics/machine_learning/*/*zd_keywords.view.lkml"
-include: "/looker/views/analytics/machine_learning/*/*zd_rca_groups.view.lkml"
+include: "/looker/views/machine_learning/*/*zd_keywords.view.lkml"
+include: "/looker/views/machine_learning/*/*zd_rca_groups.view.lkml"
 
 
 include: "/looker/views/dbt_postgres_rds/dim_organization.view.lkml"
