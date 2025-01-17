@@ -19,3 +19,11 @@ If null, contract never had to fill this form.
 {% docs dim_employee_contract_additional_info__ca_sin_expiry_date %}
 Expiry Date of Social Insurance Number (SIN) for Canadian EOR Employees
 {% enddocs %}
+
+{% docs dim_employee_contract_additional_info__has_health_insurance_provider %}
+Flag (T/F) linked to the additional details question "Do you have a health insurance provider?"
+{% enddocs %}
+
+{% docs dim_employee_contract_additional_info__codem_number %}
+CODEM number refers to a specific identification number associated with the Obra Social CODEM in Argentina
+{% enddocs %}

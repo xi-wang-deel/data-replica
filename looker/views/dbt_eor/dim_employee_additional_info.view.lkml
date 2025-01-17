@@ -431,6 +431,20 @@ view: dim_employee_contract_additional_info {
     sql: ${TABLE}."CA_SIN_EXPIRY_DATE" ;;
   }
 
+  dimension: has_health_insurance_provider {
+    type: string
+    group_label: "Argentina Specific fields"
+    description: "Flag (T/F) linked to the additional details question - Do you have a health insurance provider?"
+    sql: ${TABLE}.has_health_insurance_provider ;;
+  }
+
+  dimension: codem_number {
+    type: string
+    group_label: "Argentina Specific fields"
+    description: "CODEM number refers to a specific identification number associated with the Obra Social CODEM in Argentina"
+    sql: ${TABLE}.codem_number ;;
+  }
+
   ####### MEASURES ##########
 
   measure: count {

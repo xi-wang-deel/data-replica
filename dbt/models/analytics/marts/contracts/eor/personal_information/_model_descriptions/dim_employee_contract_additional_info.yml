@@ -225,3 +225,11 @@ models:
       - name: ca_sin_expiry_date
         description: |
           {{ doc("dim_employee_contract_additional_info__ca_sin_expiry_date") }}
+
+      - name: has_health_insurance_provider
+        description: |
+          {{ doc("dim_employee_contract_additional_info__has_health_insurance_provider") }}
+
+      - name: codem_number
+        description: |
+          {{ doc("dim_employee_contract_additional_info__codem_number") }}
