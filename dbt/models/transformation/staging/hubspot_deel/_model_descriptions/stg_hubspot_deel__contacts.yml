@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: stg_hubspot_deel__contacts
+    config:
+      group: marketing
+    description: |
+      Table stores individual contact records from Hubspot and the information about each contact.
+    columns:
+      - name: hubspot_id
+        description: |
+          {{ doc("stg_hubspot_deel__contacts_hubspot_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: salesforce_contact_id
+        description: |
+          {{ doc("stg_hubspot_deel__contacts_salesforce_contact_id") }}
+
+      - name: salesforce_lead_id
+        description: |
+          {{ doc("stg_hubspot_deel__contacts_salesforce_lead_id") }}
+
+      - name: products_of_interest
+        description: |
+          {{ doc("stg_hubspot_deel__contacts_products_of_interest") }}
+
+      - name: property_funnel_type
+        description: |
+          {{ doc("stg_hubspot_deel__contacts_property_funnel_type") }}
+
+      - name: lead_source
+        description: |
+          {{ doc("stg_hubspot_deel__contacts_lead_source") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_hubspot_deel__contacts_created_at") }}
+
+      - name: last_modified_at
+        description: |
+          {{ doc("stg_hubspot_deel__contacts_last_modified_at") }}

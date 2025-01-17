@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: stg_hubspot_deel__zoom_event_sessions
+    config:
+      group: marketing
+    description: |
+      Table contains Zoom events session details such as creation date, duration, and other session metadata.
+    columns:
+      - name: zoom_session_id
+        description: |
+          {{ doc("stg_hubspot_deel__zoom_event_sessions_zoom_session_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: session_name
+        description: |
+          {{ doc("stg_hubspot_deel__zoom_event_sessions_zoom_session_name") }}
+
+      - name: session_type
+        description: |
+          {{ doc("stg_hubspot_deel__zoom_event_sessions_zoom_session_type") }}
+
+      - name: session_duration
+        description: |
+          {{ doc("stg_hubspot_deel__zoom_event_sessions_zoom_session_duration") }}
+
+      - name: contact_attendance_duration
+        description: |
+          {{ doc("stg_hubspot_deel__zoom_event_sessions_contact_attendance_duration") }}
+
+      - name: session_created_at
+        description: |
+          {{ doc("stg_hubspot_deel__zoom_event_sessions_zoom_session_created_at") }}
+
+      - name: contact_joined_session_at
+        description: |
+          {{ doc("stg_hubspot_deel__zoom_event_sessions_contact_joined_zoom_session_at") }}
+
+      - name: contact_left_session_at
+        description: |
+          {{ doc("stg_hubspot_deel__zoom_event_sessions_contact_left_zoom_session_at") }}

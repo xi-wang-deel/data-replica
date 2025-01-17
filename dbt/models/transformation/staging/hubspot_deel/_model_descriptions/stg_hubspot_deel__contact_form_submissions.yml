@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: stg_hubspot_deel__contact_form_submissions
+    config:
+      group: marketing
+    description: |
+      Table storing form submission data of contacts.
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_hubspot_deel__contact_form_submissions_unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: hubspot_id
+        description: |
+          {{ doc("stg_hubspot_deel__contacts_hubspot_id") }}
+
+      - name: form_title
+        description: |
+          {{ doc("stg_hubspot_deel__contact_form_submissions_form_title") }}
+
+      - name: unique_key
+        description: |
+          {{ doc("stg_hubspot_deel__contact_form_submissions_form_submitted_at") }}

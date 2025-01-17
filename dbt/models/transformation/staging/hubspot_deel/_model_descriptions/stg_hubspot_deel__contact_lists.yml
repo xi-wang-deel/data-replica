@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: stg_hubspot_deel__contact_lists
+    config:
+      group: marketing
+    description: |
+      Table stores data of contact lists.
+    columns:
+      - name: contact_list_id
+        description: |
+          {{ doc("stg_hubspot_deel__contact_lists_contact_list_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contact_list_name
+        description: |
+          {{ doc("stg_hubspot_deel__contact_lists_contact_list_name") }}
+
+      - name: contact_list_created_at
+        description: |
+          {{ doc("stg_hubspot_deel__contact_lists_contact_list_created_at") }}

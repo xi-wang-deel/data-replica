@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: hubspot_deel
+    schema: hubspot
+    database: RAW
+    tables:
+      - name: contact
+      - name: contact_list
+      - name: contact_list_member
+      - name: contact_form_submission
+      - name: event
+      - name: ze_session
+      - name: ze_session_to_contact
+      - name: custom_event
