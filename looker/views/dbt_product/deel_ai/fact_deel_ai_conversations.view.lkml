@@ -614,13 +614,13 @@ sql_table_name:
   }
 
   measure: avg_feedback_score {
-    label: "Avg Feedback Score"
+    label: "Avg Feedback Score (Legacy)"
     group_label: "Performance metrics"
     type: average
     value_format: "0.0"
     filters: [has_feedback_score: "yes"]
     sql: ${feedback_score} ;;
-    description: "Average / Mean feedback score"
+    description: "Average / Mean feedback score - legacy metrics, do not use for external users"
     drill_fields: [detail*]
   }
 
@@ -643,12 +643,31 @@ sql_table_name:
     drill_fields: [detail*]
   }
 
+  measure: count_negative_answer {
+    group_label: "Performance metrics"
+    type: count_distinct
+    filters: [feedback_group: "no_answer,incorrect,not_enough_details,wrong_topic,other,thumbs_down"]
+    sql: ${conversation_content_id} ;;
+    description: "Count of external negative answers"
+    drill_fields: [detail*]
+  }
+
   measure: perc_answers_with_amazing_feedback {
     label: "Percentage of answers given amazing feedback"
     group_label: "Performance metrics"
     type: number
-    sql: ${count_amazing_answer}/NULLIF(${count_answers_given_feedback_groups},0) ;;
+    sql: div0(${count_amazing_answer},${count_answers_given_feedback_groups}) ;;
     description: "Percentage of answers given amazing feedback (out of all with feedbacks given)"
+    value_format_name: "percent_1"
+    drill_fields: [detail*]
+  }
+
+  measure: perc_conversations_with_negative_feedback {
+    label: "Percentage of answers given negative feedback"
+    group_label: "Performance metrics"
+    type: number
+    sql: div0(${count_negative_answer},${count_conversation}) ;;
+    description: "Percentage of answers given negative feedback"
     value_format_name: "percent_1"
     drill_fields: [detail*]
   }
