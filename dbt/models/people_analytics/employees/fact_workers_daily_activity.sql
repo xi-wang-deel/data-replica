@@ -246,7 +246,7 @@ final as (
                     or
                     (
                         org.is_first_record = false and date_trunc(day, org.dbt_valid_from) <= d.base_date
-                        and (date_trunc(day, org.dbt_valid_to) is null or date_trunc(day, org.dbt_valid_to) < d.base_date)
+                        and (date_trunc(day, org.dbt_valid_to) is null or date_trunc(day, org.dbt_valid_to) > d.base_date)
                         and not dd.is_future_contract
                         and org.is_last_record_of_day
                     )
@@ -267,7 +267,7 @@ final as (
                     or
                     (
                         mi.is_first_record = false and date_trunc(day, mi.dbt_valid_from) <= d.base_date
-                        and (date_trunc(day, mi.dbt_valid_to) is null or date_trunc(day, mi.dbt_valid_to) < d.base_date)
+                        and (date_trunc(day, mi.dbt_valid_to) is null or date_trunc(day, mi.dbt_valid_to) > d.base_date)
                         and not dd.is_future_contract
                         and mi.is_last_record_of_day
                     )
