@@ -7,7 +7,7 @@ view: +revenue_summary {
 
   ## Owner: Thomas Chan
   ## Created date: 2024-02-22
-  ## Updated date: 2024-02-22
+  ## Updated date: 2025-01-16
   ## Description: View to compare actual revenues and revenue targets, by month and revenue stream.
 
 
@@ -16,6 +16,12 @@ view: +revenue_summary {
   ##################
 
   #{ -- this enables to expand/collapse the code inside
+  parameter: date_granularity_param {
+    type: unquoted
+    allowed_value: {value: "Monthly"}
+    allowed_value: {value: "Quarterly"}
+    allowed_value: {value: "Yearly"}
+  }
   #}
 
   ############
@@ -45,6 +51,27 @@ view: +revenue_summary {
     sql: concat(${month}, '-01')::date;;
     description: "Period of the revenue or target. Minimum period is month."
   }
+
+  dimension: date_granularity_dynamic {
+    description: "Date field that can be set to a specified aggregate level via parameter selection."
+    label: "{%
+    if date_granularity_param._is_filtered and date_granularity_param._parameter_value == 'Quarterly' %}Quarters{%
+    elsif date_granularity_param._is_filtered and date_granularity_param._parameter_value == 'Yearly' %}Years{%
+    elsif date_granularity_param._is_filtered and date_granularity_param._parameter_value == 'Monthly' %}Months{%
+    else %}Date Granularity Dynamic{%
+    endif %}"
+    sql:
+    {% if date_granularity_param._parameter_value == 'Monthly' %}
+      ${period_month}
+    {% elsif date_granularity_param._parameter_value == 'Quarterly' %}
+      ${period_quarter}
+    {% elsif date_granularity_param._parameter_value == 'Yearly' %}
+      ${period_year}
+    {% else %}
+      ${period_month}
+    {% endif %} ;;
+  }
+
 
   dimension: has_internal_target {
     type: yesno

@@ -109,14 +109,12 @@ view: revenues {
 
   dimension: is_fake_account {
     type: yesno
-    sql: ${TABLE}."IS_FAKE_ACCOUNT" = 1 ;;
+    sql: ${TABLE}."IS_FAKE_ACCOUNT" = 1;;
   }
 
   dimension_group: revenue {
     type: time
     timeframes: [
-      raw,
-      time,
       date,
       week,
       month,
@@ -129,8 +127,6 @@ view: revenues {
   dimension_group: sales_revenue {
     type: time
     timeframes: [
-      raw,
-      time,
       date,
       week,
       month,
@@ -278,6 +274,18 @@ view: revenues {
     description: "Classifying revenues by new_logo, cross_sell, or existing_business, depending on whether the primary product had SaaS Revenue in the last 6 months."
   }
 
+  dimension: arr_in_usd_dim {
+    hidden: yes
+    type: number
+    sql: ${TABLE}."ARR_IN_USD" ;;
+  }
+
+  dimension: mrr_in_usd_dim {
+    hidden: yes
+    type: number
+    sql: ${TABLE}."MRR_IN_USD" ;;
+  }
+
 
   ####### CUSTOM DIMENSIONS #######
 
@@ -304,7 +312,7 @@ view: revenues {
       {% elsif timeframe_picker._parameter_value == 'Yearly' %}
         ${dynamic_recognition_year}
       {% else %}
-        ${dynamic_recognition_date}
+        ${dynamic_recognition_month}
       {% endif %} ;;
   }
 
@@ -348,6 +356,56 @@ view: revenues {
     }
   }
 
+  # Dimensions for ARR calculation
+  dimension: is_current_quarter {
+    hidden: yes
+    type: yesno
+    sql: date_trunc(quarter, ${TABLE}.revenue_date) = date_trunc(quarter, current_date()) ;;
+  }
+
+  dimension: is_latest_complete_month_in_quarter {
+    hidden: yes
+    type: yesno
+    sql: case
+          when date_trunc(quarter, ${TABLE}.revenue_date) < date_trunc(quarter, current_date()) then month(${TABLE}.revenue_date) in (3,6,9,12)
+          -- month 1 in current quarter, then aggregate month 1
+          when ${is_current_quarter} and month(current_date()) in (1,4,7,10) then month(${TABLE}.revenue_date) in (1,4,7,10)
+          -- month 2 or 3 in current quarter, then aggregate previous month
+          when ${is_current_quarter} then month(${TABLE}.revenue_date) = month(current_date()) - 1
+          else false
+      end ;;
+    description: "Boolean field to select the revenue_dates used for aggregating quarterly metrics by choosing the latest complete revenue_date in the quarter.
+    For past quarters, it is always Mar/Jun/Sep/Dec.
+    If we are in month 1 in the current quarter, aggregate month 1.
+    If we are in month 2 or 3 in the current quarter, aggregate the previous month (i.e. the latest complete month).
+    All other months are false/not used."
+  }
+
+  dimension: is_current_year {
+    hidden: yes
+    type: yesno
+    sql: year(${TABLE}.revenue_date) = year(current_date()) ;;
+  }
+
+  dimension: is_latest_complete_month_in_year {
+    hidden: yes
+    type: yesno
+    sql: case
+        when year(${TABLE}.revenue_date) < year(current_date()) then month(${TABLE}.revenue_date) = 12
+        -- month 1 in current year, then aggregate month 1
+        when ${is_current_year} and month(current_date()) = 1 then month(${TABLE}.revenue_date) = 1
+        -- all other months in current year, then aggregate previous month
+        when ${is_current_year} then month(${TABLE}.revenue_date) = month(current_date()) - 1
+        else false
+    end ;;
+    description: "Boolean field to select the revenue_dates used for aggregating yearly metrics by choosing the latest complete revenue_date in the year.
+    For past years, it is always Dec.
+    If we are in month 1 in the current year, aggregate month 1.
+    For all other months in the current year, aggregate the latest complete month.
+    All other months are false/not used."
+  }
+
+
   ####### MEASURES  #######
 
   measure: revenue_in_usd {
@@ -390,7 +448,25 @@ view: revenues {
     precision: 2
     label: "ARR in USD"
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
-    sql: ${TABLE}."ARR_IN_USD" ;;
+    sql:
+      {% if revenue_year._is_selected %}
+        case when ${is_latest_complete_month_in_year} then ${arr_in_usd_dim} end
+      {% elsif timeframe_picker._parameter_value == 'Yearly' and dynamic_timeframe_revenue._is_selected %}
+        case when ${is_latest_complete_month_in_year} then ${arr_in_usd_dim} end
+      {% elsif revenue_quarter._is_selected %}
+        case when ${is_latest_complete_month_in_quarter} then ${arr_in_usd_dim} end
+      {% elsif timeframe_picker._parameter_value == 'Quarterly' and dynamic_timeframe_revenue._is_selected %}
+        case when ${is_latest_complete_month_in_quarter} then ${arr_in_usd_dim} end
+      {% elsif revenue_month._is_selected %}
+        ${arr_in_usd_dim}
+      {% elsif revenue_date._is_selected or revenue_week._is_selected or dynamic_timeframe_revenue._is_selected %}
+        -- remaining timeframe_picker values are Monthly, Weekly, or Daily, all of which can be aggregated
+        ${arr_in_usd_dim}
+      {% else %}
+        -- when no timeframe is selected, default to last month
+        case when date_trunc(month, ${TABLE}.revenue_date) = date_trunc(month, current_date()) - interval '1 month' then ${arr_in_usd_dim} end
+      {% endif %} ;;
+    description: "Sum of ARR in USD, which is revenue where is_recurring = true and multiplied by 12. If reporting_quarter/year is selected or the dynamic timeframe is selected to Quarterly/Yearly, then the ARR is from latest complete month in the granularity selected. If reporting_date/week/month is selected or the dynamic timeframe is selected to Daily/Weekly/Quarterly, then sum the ARR in the period. If no reporting/dynamic timeframe is selected, then defaults to the ARR from last month."
   }
 
   measure: mrr_in_usd {
@@ -398,7 +474,25 @@ view: revenues {
     precision: 2
     label: "MRR in USD"
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
-    sql: ${TABLE}."MRR_IN_USD" ;;
+    sql:
+      {% if revenue_year._is_selected %}
+      case when ${is_latest_complete_month_in_year} then ${mrr_in_usd_dim} end
+      {% elsif timeframe_picker._parameter_value == 'Yearly' and dynamic_timeframe_revenue._is_selected %}
+      case when ${is_latest_complete_month_in_year} then ${mrr_in_usd_dim} end
+      {% elsif revenue_quarter._is_selected %}
+      case when ${is_latest_complete_month_in_quarter} then ${mrr_in_usd_dim} end
+      {% elsif timeframe_picker._parameter_value == 'Quarterly' and dynamic_timeframe_revenue._is_selected %}
+      case when ${is_latest_complete_month_in_quarter} then ${mrr_in_usd_dim} end
+      {% elsif revenue_month._is_selected %}
+      ${mrr_in_usd_dim}
+      {% elsif revenue_date._is_selected or revenue_week._is_selected or dynamic_timeframe_revenue._is_selected %}
+      -- remaining timeframe_picker values are Monthly, Weekly, or Daily, all of which can be aggregated
+      ${mrr_in_usd_dim}
+      {% else %}
+      -- when no timeframe is selected, default to last month
+      case when date_trunc(month, ${TABLE}.revenue_date) = date_trunc(month, current_date()) - interval '1 month' then ${mrr_in_usd_dim} end
+      {% endif %} ;;
+    description: "Sum of MRR in USD, which is revenue where is_recurring = true. If reporting_quarter/year is selected or the dynamic timeframe is selected to Quarterly/Yearly, then the MRR is from latest complete month in the granularity selected. If reporting_date/week/month is selected or the dynamic timeframe is selected to Daily/Weekly/Quarterly, then sum the MRR in the period. If no reporting/dynamic timeframe is selected, then defaults to the MRR from last month."
   }
 
   measure: mrr_mtd_in_usd {
