@@ -675,7 +675,7 @@
 - name: zendesk_cx_core_reachout
   owner: ops
   type: query_output_to_message
-  schedule_interval: '30 */2 * * *'
+  schedule_interval: '0 * * * *'
   channel: C082FCE9NMB
   message: None
   query_path: alert_queries/ops/zendesk_cx_core_reachout.sql
@@ -772,6 +772,14 @@
   channel: C0883SSVCNR
   message: None
   query_path: alert_queries/ops/zendesk_customer_follow_up_message.sql
+
+- name: zendesk_customer_follow_up_message_payroll
+  owner: ops
+  type: query_output_to_message
+  schedule_interval: '0 * * * *'
+  channel: C0883SSVCNR
+  message: None
+  query_path: alert_queries/ops/zendesk_customer_follow_up_message_payroll.sql
 
 - name: payments_alviere_payment_statements_limit
   owner: payments

@@ -51,16 +51,12 @@ task_execution_data as (
             partition by dag_id, task_id
             order by dag_executed_at desc
         ) as previous_dag_start_at,
-        dag_end_at
+        dag_end_at,
+        max(dag_start_at) over (partition by task_id) as max_started_at
     from transformation.stg_airflow_deel.stg_airflow_deel__tasks
 
-    where
-        dag_id = 'dbt_core_customer_support'
+    where dag_id = 'dbt_core_customer_support'
         and task_id = 'dbt_build'
-        and (is_run_success or dag_end_at is null)
-
-    order by 1 desc
-    limit 2
 ),
 
 zendesk_table_metadata as (
@@ -76,23 +72,16 @@ zendesk_table_metadata as (
 adjusted_task_data as (
     -- adjust the dag end timestamp and calculate time differences
     select
-        ted.*,
-        coalesce(
-            ted.dag_end_at,
-            iff(ted.dag_start_at > ztm.zendesk_table_created_at, null, ztm.zendesk_table_created_at)
-        ) as adjusted_dag_end_at,
-        datediff(
-            minute,
-            coalesce(
-                ted.dag_end_at,
-                iff(ted.dag_start_at > ztm.zendesk_table_created_at, null, ztm.zendesk_table_created_at)
-            ),
-            current_timestamp()
-        ) as end_time_difference
-    from task_execution_data as ted
-        cross join zendesk_table_metadata as ztm
-
-    where end_time_difference <= 60
+        task_execution_data.*,
+        least_ignore_nulls(
+                dag_end_at,
+                iff(dag_start_at > zendesk_table_metadata.zendesk_table_created_at, null, zendesk_table_metadata.zendesk_table_created_at)
+            ) as adjusted_end_time,
+        datediff(minute, adjusted_end_time, current_timestamp()) as end_time_difference
+    from task_execution_data
+        cross join zendesk_table_metadata
+    where (dag_end_at is not null  or (dag_start_at = max_started_at and dag_end_at is null))
+    and end_time_difference <= 60
 ),
 
 date_filter as (
@@ -135,9 +124,9 @@ filtered_data as (
                                 '"' || satisfaction_rating.csat_additional_feedback || '"',
                                 '[ ]+\n', '\n'
                             ),
-                            '\n\n', '_\n> _'
+                            '(\\n)(\\s*\\n)+', '\\1'
                         ),
-                        '\n', '_\n> _'
+                        '\\n', '_\n>\n> _'
                     )
             else
                 -- Single paragraph: leave the text as is
@@ -147,15 +136,15 @@ filtered_data as (
         coalesce('<@' || slack_assignee.slack_user_id || '>', 'Missing Assignee') as slack_assignee_user_id,
         coalesce('<@' || slack_assignee_manager.slack_user_id || '>', 'Missing Assignee Manager') as slack_assignee_manager_user_id
 
-    from processed_tickets as tickets
+    from ticket_satisfaction as satisfaction_rating
+        left join processed_tickets as tickets
+            on satisfaction_rating.ticket_id = tickets.ticket_id
         left join zendesk_users as assignee
             on tickets.assignee_id = assignee.user_id
         left join zendesk_users as requester
             on tickets.requester_id = requester.user_id
         left join ticket_groups as groups
             on tickets.group_id = groups.group_id
-        inner join ticket_satisfaction as satisfaction_rating
-            on tickets.ticket_id = satisfaction_rating.ticket_id
         inner join dim_organization as organization
             on coalesce(requester.profile_organization_id, tickets.ticket_linked_organization_id) = organization.organization_id
         inner join profile_data as enduser_profile
@@ -171,7 +160,7 @@ filtered_data as (
 
 )
 
---select distinct groups_name, groups_name like ('%Client Pod%') from filtered_data order by 1;
+--select * from filtered_data ;
 select
     '🚨 <mailto:' || requester_email || '|' || requester_name || '> from '
     || '<' || org_admin_link || '|' || organization_company_name || '> gave a '
