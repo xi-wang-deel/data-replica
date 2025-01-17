@@ -37,15 +37,15 @@ models:
       - name: contract_id
         description: |
           {{ doc("int_sales_crediting_arr_contract_based__contract_id") }}
-        data_type: number
+        data_type: varchar
 
       - name: crediting_date
         description: |
           {{ doc("int_sales_crediting_arr_contract_based__crediting_date") }}
-        data_type: timestamp_tz
+        data_type: date
 
       - name: crediting_month
-        data_type: timestamp_tz
+        data_type: date
       - name: company_name
         data_type: varchar
 
