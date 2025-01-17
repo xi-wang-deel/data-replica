@@ -285,9 +285,17 @@ models:
         description: |
           {{ doc("stg_deel_public__legal_entity_credit_scores__updated_at") }}
       
-      - name: industry_name
+      - name: industry
         description: |
-          {{ doc("stg_deel_public__legal_entities__industry_name") }}
+          {{ doc("stg_deel_public__legal_entities__industry") }}
+
+      - name: industry_category
+        description: |
+          {{ doc("stg_deel_public__legal_entities__industry_category") }}
+
+      - name: division
+        description: |
+          {{ doc("stg_deel_public__legal_entities__division") }}
       
       - name: sic_number
         description: |

@@ -199,3 +199,15 @@ models:
       - name: sic_number
         description: |
           {{ doc("stg_deel_public__legal_entities__sic_number") }}
+
+      - name: industry
+        description: |
+          {{ doc("stg_deel_public__legal_entities__industry") }}
+
+      - name: industry_category
+        description: |
+          {{ doc("stg_deel_public__legal_entities__industry_category") }}
+
+      - name: division
+        description: |
+          {{ doc("stg_deel_public__legal_entities__division") }}

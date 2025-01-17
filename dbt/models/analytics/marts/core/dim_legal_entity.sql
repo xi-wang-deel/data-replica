@@ -43,7 +43,9 @@ with final as (
         alviere_status_reason,
         registration_status,
         payroll_type,
-        industry_name,
+        industry,
+        industry_category,
+        division,
 
         -- Numerics
         sequence_number_of_entity_per_org,

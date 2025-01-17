@@ -2,7 +2,7 @@
 
 {{
   config(
-    materialized = 'view',
+    materialized = 'table',
     schema = 'deel_public',
     tags = ['hourly']
   )
@@ -17,6 +17,7 @@ with final as (
         le.creatorid as creator_profile_id,
         le.individualprofileid as individual_profile_id,
         le.public_id,
+
         -- Strings
         le.vatcountry as legal_entity_country,
         le.name,
@@ -39,9 +40,6 @@ with final as (
         replace(le.address['street'], '"', '') as street,
         replace(le.address['zip'], '"', '') as zip,
         le.email,
-        le.registrationaddress as registration_address,
-        le.address,
-        le.postaladdress as postal_address,
         le.payment_method,
         le.postaladdress['city']::string as postal_address_city,
         le.postaladdress['country']::string as postal_address_country,
@@ -52,12 +50,24 @@ with final as (
         coalesce(le.handover_status, 'NOT_STARTED') as handover_status,
         le.handover_outcome,
         le.registration_status,
-        le.industry_name,
+        initcap(le.industry_name) as industry_name,
+        initcap(sic_codes.industry) as industry,
+        -- 'industry not listed': if SIC is '0000', 'not elsewhere classified', or has a user inputted industry_name
+        case
+            when
+                le.sic_number = '0000' or lower(sic_codes.industry) like '%not elsewhere classified%'
+                or le.industry_name is not null then 'industry not listed'
+            when le.sic_number is null then null
+            else 'auto-filled'
+        end as industry_category,
+        sic_codes.division,
+
         -- Numerics
         le.registrationnumber as registration_number,
         le.sic_number,
         le.phone,
         le.debughash,
+
         -- Booleans
         le.isdeelshield as is_deel_shield,
         le.is_peo,
@@ -65,6 +75,7 @@ with final as (
         le.is_gp_expenses_enabled,
         le.onboarded_with_existing_payroll_provider as was_onboarded_with_existing_payroll_provider,
         le.registration_status = 'DRAFT' as is_registration_action_required,
+
         -- Dates
         -- Timestamps
         le.onboarding_completed_at,
@@ -73,11 +84,18 @@ with final as (
         le.deletedat as deleted_at,
         le.archived_at,
         le._fivetran_deleted,
-        le._fivetran_synced
+        le._fivetran_synced,
+
         -- Semi-structured data
+        le.registrationaddress as registration_address,
+        le.address,
+        le.postaladdress as postal_address
+
     from {{ source('deel_public', 'legalentities') }} as le
         left join {{ ref('bad_entities_data') }} as be
             on le.id = be.entity_id
+        left join {{ ref('sic_codes') }} as sic_codes
+            on le.sic_number = sic_codes.sic_code
     where
         le._fivetran_deleted = false
         and le.deletedat is null

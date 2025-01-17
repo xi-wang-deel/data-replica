@@ -89,3 +89,23 @@ seeds:
     columns:
       - name: source_type
         description: '{{ doc("stg_deel_ops_workbench__task_configurations__source_type") }}'
+
+  - name: sic_codes
+    config:
+      group: connectivity
+      column_types:
+        division: varchar
+        sic_code: varchar(4)
+        industry: varchar
+    description: |
+      This seed maps SIC codes to industries. [Source](https://github.com/letsdeel/backend/blob/b6cec3ce73a15893068ffc7ff17bf3129bf30481/data/lookup/sic-numbers.json)
+
+    columns:
+      - name: division
+        description: '{{ doc("stg_deel_public__legal_entities__division") }}'
+
+      - name: sic_code
+        description: '{{ doc("stg_deel_public__legal_entities__sic_code") }}'
+
+      - name: industry
+        description: '{{ doc("stg_deel_public__legal_entities__industry") }}'

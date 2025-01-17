@@ -187,3 +187,19 @@ User-provided industry name if not in the default list.
 {% docs stg_deel_public__legal_entities__sic_number %}
 Standard Industrial Classification code identifying the industry of the legal entity.
 {% enddocs %}
+
+{% docs stg_deel_public__legal_entities__division %}
+High-level classification of industries by economic sector e.g. "Agriculture, Forestry, and Fishing".
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entities__sic_code %}
+4-digit code representing a specific industry or activity.
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entities__industry %}
+Description of the industry or economic activity.
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entities__industry_category %}
+Category of the industry selection. 'industry not listed' means the industry was not found in the predefined list.
+{% enddocs %}
