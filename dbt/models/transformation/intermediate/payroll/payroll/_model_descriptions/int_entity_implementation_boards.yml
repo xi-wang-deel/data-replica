@@ -1,0 +1,93 @@
+version: 2
+
+models:
+  - name: int_entity_implementation_boards
+    config:
+      group: payroll
+    description: |
+
+      This model is for storing transformed data for the boards and tasks from api integration with monday.com
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_entity_implementation_boards__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: board_id
+        description: |
+          {{ doc("int_entity_implementation_boards__board_id") }}
+
+      - name: task_id
+        description: |
+          {{ doc("int_entity_implementation_boards__task_id") }}
+
+      - name: board_name
+        description: |
+          {{ doc("int_entity_implementation_boards__board_name") }}
+
+      - name: board_status
+        description: |
+          {{ doc("int_entity_implementation_boards__board_status") }}
+
+      - name: board_permissions
+        description: |
+          {{ doc("int_entity_implementation_boards__board_permissions") }}
+
+      - name: task_name
+        description: |
+          {{ doc("int_entity_implementation_boards__task_name") }}
+
+      - name: task_status
+        description: |
+          {{ doc("int_entity_implementation_boards__task_status") }}
+
+      - name: task_description
+        description: |
+          {{ doc("int_entity_implementation_boards__task_description") }}
+
+      - name: task_owner
+        description: |
+          {{ doc("int_entity_implementation_boards__task_owner") }}
+
+      - name: board_items_count
+        description: |
+          {{ doc("int_entity_implementation_boards__board_items_count") }}
+
+      - name: board_synced_by
+        description: |
+          {{ doc("int_entity_implementation_boards__board_synced_by") }}
+
+      - name: is_task_visible_to_client
+        description: |
+          {{ doc("int_entity_implementation_boards__is_task_visible_to_client") }}
+
+      - name: board_last_sync_at
+        description: |
+          {{ doc("int_entity_implementation_boards__board_last_sync_at") }}
+
+      - name: board_created_at
+        description: |
+          {{ doc("int_entity_implementation_boards__board_created_at") }}
+
+      - name: board_updated_at
+        description: |
+          {{ doc("int_entity_implementation_boards__board_updated_at") }}
+
+      - name: task_due_at
+        description: |
+          {{ doc("int_entity_implementation_boards__task_due_at") }}
+
+      - name: task_last_sync_at
+        description: |
+          {{ doc("int_entity_implementation_boards__task_last_sync_at") }}
+
+      - name: task_created_at
+        description: |
+          {{ doc("int_entity_implementation_boards__task_created_at") }}
+
+      - name: task_updated_at
+        description: |
+          {{ doc("int_entity_implementation_boards__task_updated_at") }}

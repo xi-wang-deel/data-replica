@@ -36,6 +36,10 @@ models:
         description: |
           {{ doc("stg_deel_public__legal_entities__vat_id") }}
 
+      - name: payroll_implementation_tracker_board_id
+        description: |
+          {{ doc("stg_deel_public__legal_entities__payroll_implementation_tracker_board_id") }}
+
       - name: address
         description: |
           {{ doc("stg_deel_public__legal_entities__address") }}

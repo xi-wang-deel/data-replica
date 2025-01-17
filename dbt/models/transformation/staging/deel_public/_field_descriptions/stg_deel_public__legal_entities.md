@@ -24,6 +24,10 @@ public generated id
 vat id
 {% enddocs %}
 
+{% docs stg_deel_public__legal_entities__payroll_implementation_tracker_board_id %}
+Implementation board id from monday.com
+{% enddocs %}
+
 {% docs stg_deel_public__legal_entities__address %}
 legal entity address
 {% enddocs %}

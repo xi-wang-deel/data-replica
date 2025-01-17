@@ -23,3 +23,7 @@ Subreason why entity has been deactivated
 {% docs dim_gp_entities_historical__deactivation_reason_additional_details %}
 Custom additional details of entity deactivation
 {% enddocs %}
+
+{% docs dim_gp_entities_historical__payroll_implementation_tracker_board_id %}
+Board Id at monday.com used for implementation tracker
+{% enddocs %}

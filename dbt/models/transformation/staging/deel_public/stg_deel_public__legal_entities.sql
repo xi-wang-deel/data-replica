@@ -17,6 +17,7 @@ with final as (
         le.creatorid as creator_profile_id,
         le.individualprofileid as individual_profile_id,
         le.public_id,
+        le.payroll_implementation_tracker_board_id,
 
         -- Strings
         le.vatcountry as legal_entity_country,

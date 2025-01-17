@@ -1,0 +1,67 @@
+version: 2
+
+models:
+  - name: stg_deel_public__implementation_monday_tasks
+    config:
+      group: payroll
+    description:  |
+
+      Stg model surfacing the data from table public.implementation_monday_tasks that have data for the tasks on the integrated with monday.com boards
+
+    columns:
+      - name: monday_task_id
+        description: |
+          {{ doc("stg_deel_public__implementation_monday_tasks__monday_task_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: implementation_board_monday_id
+        description: |
+          {{ doc("stg_deel_public__implementation_monday_tasks__implementation_board_monday_id") }}
+
+      - name: board_id
+        description: |
+          {{ doc("stg_deel_public__implementation_monday_tasks__board_id") }}
+
+      - name: subitems_id
+        description: |
+          {{ doc("stg_deel_public__implementation_monday_tasks__subitems_id") }}
+
+      - name: subitems_label
+        description: |
+          {{ doc("stg_deel_public__implementation_monday_tasks__subitems_label") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_public__implementation_monday_tasks__status") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_deel_public__implementation_monday_tasks__description") }}
+
+      - name: owner
+        description: |
+          {{ doc("stg_deel_public__implementation_monday_tasks__owner") }}
+
+      - name: is_visible
+        description: |
+          {{ doc("stg_deel_public__implementation_monday_tasks__is_visible") }}
+
+      - name: due_at
+        description: |
+          {{ doc("stg_deel_public__implementation_monday_tasks__due_at") }}
+
+      - name: last_sync_at
+        description: |
+          {{ doc("stg_deel_public__implementation_monday_tasks__last_sync_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__implementation_monday_tasks__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__implementation_monday_tasks__updated_at") }}
+      
+

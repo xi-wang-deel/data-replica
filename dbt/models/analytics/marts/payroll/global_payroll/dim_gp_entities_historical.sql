@@ -262,6 +262,7 @@ final as (
         settings.payroll_legal_entity_id,
         settings.icp_id,
         entities.organization_id,
+        stg_entities.payroll_implementation_tracker_board_id,
 
         -- Strings
         settings.cycle_type,
@@ -460,6 +461,9 @@ final as (
         /* adding list as string of CFMs assigned to GP entity's country */
         left join country_cfms
             on entities.country_code = country_cfms.country_code
+
+        left join  {{ ref('stg_deel_public__legal_entities') }} stg_entities
+            on settings.payroll_legal_entity_id = stg_entities.legal_entity_id
 )
 
 select * exclude row_num
