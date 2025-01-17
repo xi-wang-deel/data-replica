@@ -733,8 +733,8 @@ final as ( -- final to combine all CTEs
             )
         ) as opsf_org_id,
         aifhf.opsf_admin_org_link,
-        account_owner_manager.user_name as opsf_account_owner_manager,
-        account_owner_manager.email as opsf_account_owner_email,
+        aom.user_name as opsf_account_owner_manager,
+        aom.email as opsf_account_owner_email,
         aifhf.opsf_vitally_note_link,
         aifhf.opsf_escalation_outcome,
         aifhf.opsf_employee_full_name,
@@ -1035,7 +1035,7 @@ final as ( -- final to combine all CTEs
         -- deel_ops_issue_log_project risk
         aifhf.is_question_raised_in_accordance_to_gtm_fast_lane_criteria,
         aifhf.is_answer_to_the_request_available_in_open_deel,
-        aifhf.customfield_18154_sla_due_date,
+        try_to_timestamp_tz(aifhf.customfield_18154_sla_due_date || ' +00:00', 'DD/MM/YYYY HH24:MI TZH:TZM') as customfield_18154_sla_due_date,
         aifhf.customfield_15068_status,
         aifhf.customfield_15069_poc,
         aifhf.customfield_15070_metric,
@@ -1300,8 +1300,8 @@ final as ( -- final to combine all CTEs
             on ilspr.issue_id = last_comment.issue_id
         left join sla_starting_timer as slast
             on ilspr.issue_id = slast.issue_id
-        left join jira_user as account_owner_manager
-            on aifhf.opsf_account_owner_manager = account_owner_manager.id
+        left join jira_user as aom
+            on aifhf.opsf_account_owner_manager = aom.id
         left join resolved_date as resolved
             on ilspr.issue_id = resolved.issue_id
         left join sentry_issues as si

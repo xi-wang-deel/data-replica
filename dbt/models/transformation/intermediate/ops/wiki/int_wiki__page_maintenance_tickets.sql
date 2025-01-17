@@ -37,15 +37,15 @@ pages as (
     from {{ ref('int_wiki__pages') }}
 ),
 
-base_jira_issues as (
+int_jira_issues as (
     select
         issue_key,
-        due_date as ticket_due_date,
+        coalesce(customfield_18154_sla_due_date, due_date) as ticket_due_date,
         assignee_name,
         assignee_email,
         status_name as ticket_status
 
-    from {{ ref('base_jira_deel__issues') }}
+    from {{ ref('int_jira_deel__issues') }}
     where project_key = 'ODF'
 ),
 
@@ -130,9 +130,9 @@ maintenance_tickets_calculations as (
 
         -- Strings
         --assignees on the wiki db are not updated when changed in jira
-        bji.assignee_name,
-        bji.assignee_email,
-        bji.ticket_status,
+        iji.assignee_name,
+        iji.assignee_email,
+        iji.ticket_status,
         mtsr.adjusted_ticket_status,
         mt.jira_issue_key,
         mt.jira_issue_url,
@@ -147,13 +147,13 @@ maintenance_tickets_calculations as (
 
         -- Booleans
         coalesce(rank_newest = 1, false) as is_latest_maintenance_ticket,
-        coalesce(bji.ticket_due_date < current_date() and mtsr.was_resolved = false, false) as is_overdue,
-        coalesce(tsc.resolved_at::date > bji.ticket_due_date, false) as was_overdue,
+        coalesce(iji.ticket_due_date < current_date() and mtsr.was_resolved = false, false) as is_overdue,
+        coalesce(tsc.resolved_at::date > iji.ticket_due_date, false) as was_overdue,
         coalesce(mtsr.was_resolved = false, false) as is_open,
         mtsr.was_resolved,
 
         -- Dates
-        bji.ticket_due_date,
+        iji.ticket_due_date,
         mt.ticket_created_date,
 
         -- Timestamps
@@ -169,10 +169,10 @@ maintenance_tickets_calculations as (
     from maintenance_tickets as mt
         left join tickets_status_changes as tsc
             on mt.maintenance_ticket_id = tsc.maintenance_ticket_id
-        left join base_jira_issues as bji
-            on mt.jira_issue_key = bji.issue_key
+        left join int_jira_issues as iji
+            on mt.jira_issue_key = iji.issue_key
         left join maintenance_tickets_status_ranks as mtsr
-            on bji.ticket_status = mtsr.ticket_status
+            on iji.ticket_status = mtsr.ticket_status
 
 ),
 
