@@ -41,7 +41,15 @@ with active_payrolls_month as (
 )
 
 select
-    co.*,
+    co.unique_key as cs_onboarding_key,
+    co.success_plan_id,
+    coalesce(co.success_plan_location, co.success_plan_country) as coalesced_success_plan_country,
+    coalesce(co.location_code, co.country_code) as coalesced_country_code,
+    coalesce(
+        co.employees_onboarded,
+        co.sales_expected_first_pay_cycle_quantity,
+        co.sales_expected_total_quantity
+    ) as coalesced_onboarding_quantity,
     apm.num_active_contracts as num_gp_active_contracts,
     apm.num_active_contracts_parallel as num_gp_active_contracts_parallel,
     case
@@ -49,20 +57,21 @@ select
             then
                 case
                     when apm.num_active_contracts > 0 then 0
-                    else co.employees_onboarded
+                    else coalesced_onboarding_quantity
                 end
-        when (co.employees_onboarded - co.activated_contracts) < 0 then 0
-        else co.employees_onboarded - co.activated_contracts
+        when (coalesced_onboarding_quantity - co.activated_contracts) < 0 then 0
+        else coalesced_onboarding_quantity - co.activated_contracts
     end as adjusted_quantity,
     case
         when co.success_plan_type = 'GP' or co.success_plan_type = 'EOR'
             then coalesce(adjusted_quantity > 0, false)
-        else (co.employees_onboarded > 0 and co.activated_contracts = 0)
+        else (coalesced_onboarding_quantity > 0 and co.activated_contracts = 0)
     end as is_new_entity,
-    coalesce(co.actual_go_live_date, co.planned_go_live_date) as coalesced_go_live_date
+    coalesce(co.actual_go_live_date, co.planned_go_live_date, co.sales_expected_go_live_date)
+        as coalesced_go_live_date
 from {{ ref('cs_onboarding') }} as co
     left join active_payrolls_month as apm
         on
-            co.country_code = apm.country_code
+            co.location_code = apm.country_code
             and co.organization_id = apm.organization_id
 group by all

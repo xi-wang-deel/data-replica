@@ -1,5 +1,17 @@
 # rpt_product_pipeline_onboardings_forecast
 
+{% docs rpt_product_pipeline_onboardings_forecast__coalesced_success_plan_country %}
+Coalesce of salesforce location and gainsight country
+{% enddocs %}
+
+{% docs rpt_product_pipeline_onboardings_forecast__coalesced_country_code %}
+Coalesce of salesforce location code and gainsight country code
+{% enddocs %}
+
+{% docs rpt_product_pipeline_onboardings_forecast__coalesced_onboarding_quantity %}
+Coalesce of gainsight employees onboarded, salesforce first paycycle quantity and salesforce total paycycle quantity
+{% enddocs %}
+
 {% docs rpt_product_pipeline_onboardings_forecast__num_gp_active_contracts %}
 GP and EOR onboarding pipeline defined active payroll contracts at an organization/country grain
 {% enddocs %}
@@ -17,5 +29,5 @@ Boolean of whether or not onboarding project is for a new entity
 {% enddocs %}
 
 {% docs rpt_product_pipeline_onboardings_forecast__coalesced_go_live_date %}
-Estimated go live date
+Coalesce of gainsight actual go live date, gainsight planned go live date and salesforce go live date
 {% enddocs %}
