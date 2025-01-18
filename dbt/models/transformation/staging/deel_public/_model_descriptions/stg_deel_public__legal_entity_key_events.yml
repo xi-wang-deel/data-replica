@@ -24,7 +24,7 @@ models:
           {{ doc("stg_deel_public__legal_entity_key_events__event_type") }}
         data_tests:
           - accepted_values:
-              values: ['compliance']
+              values: ['compliance', 'payroll compliance']
               config:
                 severity: warn
 
