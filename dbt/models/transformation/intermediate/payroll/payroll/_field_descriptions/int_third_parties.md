@@ -103,3 +103,7 @@ Postal code of entity the method belongs to
 {% docs int_third_parties__province_state %}
 Province state of entity the method belongs to
 {% enddocs %}
+
+{% docs int_third_parties__payment_method_id %}
+The ID of the payment method
+{% enddocs %}

@@ -115,3 +115,7 @@ models:
       - name: province_state
         description: |
           {{ doc("int_third_parties__province_state") }}
+
+      - name: payment_method_id
+        description: |
+          {{ doc("int_third_parties__payment_method_id") }}

@@ -24,6 +24,7 @@ third_parties_settings as (
 liabilities_bank_dimensions as (
     select
         payment_method_id,
+        client_ref,
         original_name,
         full_name,
         address_line_1,
@@ -38,16 +39,21 @@ liabilities_bank_dimensions as (
         iban,
         swift_bic
     from {{ ref('stg_deel_payments__method') }}
-    where client_type = 'THIRD_PARTY_V1'
+    where
+        client_type = 'THIRD_PARTY_V1'
+        and is_active_version = true
+        and archived_at is null
+        and deleted_at is null
 ),
 
 final as (
     select
         -- IDs
-        {{ dbt_utils.generate_surrogate_key(['tp.third_party_id', 'tps.legal_entity_id']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['tp.third_party_id', 'tps.legal_entity_id', 'bank.payment_method_id']) }} as unique_key,
         tp.third_party_id,
         tp.external_method_id,
         tps.legal_entity_id,
+        bank.payment_method_id,
 
         -- Strings
         tp.third_party_name,
@@ -92,7 +98,7 @@ final as (
         inner join third_parties_settings as tps
             on tp.third_party_id = tps.third_party_id
         left join liabilities_bank_dimensions as bank
-            on tp.external_method_id = bank.payment_method_id
+            on tp.third_party_id = bank.client_ref
 )
 
 select *
