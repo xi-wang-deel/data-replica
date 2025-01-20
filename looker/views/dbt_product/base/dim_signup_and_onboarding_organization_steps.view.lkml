@@ -11,22 +11,9 @@ view: dim_signup_and_onboarding_organization_steps {
 #{
 
 ## Owner:'JAVIER_DIEZ' ;;
-## Created date:06/18/24;;
-## Updated date:06/18/24;;
+## Created date:01/16/25;;
+## Updated date:01/16/25;;
 ## Description:'';;
-
-#}
-
-##################
-#------SETS------#
-##################
-
-#{
-
-  set: detail {
-    fields: [
-    ]
-  }
 
 #}
 
@@ -54,28 +41,10 @@ view: dim_signup_and_onboarding_organization_steps {
     description: "Indicates the current step in the onboarding process"
   }
 
-  dimension: cs_customer_tier {
-    type: string
-    sql: ${TABLE}.cs_customer_tier ;;
-    description: "Tier value captured in the sfdc.CS_Customer_Tier__c field"
-  }
-
   dimension: checklist_type {
     type: string
     sql: ${TABLE}.checklist_type ;;
     description: "Type of the checklist associated with the onboarding step"
-  }
-
-  dimension: is_new_deel_hr_onboarding {
-    type: yesno
-    sql: ${TABLE}.is_new_deel_hr_onboarding ;;
-    description: "Boolean for user completed Deel HR activation step using the new framework"
-  }
-
-  dimension: is_new_setup_basics_onboarding {
-    type: yesno
-    sql: ${TABLE}.is_new_setup_basics_onboarding ;;
-    description: "Boolean for user completed onboarding step using the new framework"
   }
 
   dimension_group: current_step_completed_at {
@@ -163,20 +132,6 @@ view: dim_signup_and_onboarding_organization_steps {
     type: number
     sql: ${TABLE}.groups_minutes_spent_on_each_step_number ;;
     description: "Numeric representation of the time spent at each step grouped by duration categories"
-  }
-
-#}
-
-##################
-#----MEASURES----#
-##################
-
-#{
-
-  measure: count {
-    hidden: no
-    type: count
-    drill_fields: [detail*]
   }
 
 #}

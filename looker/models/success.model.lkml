@@ -311,7 +311,7 @@ explore: cs_onboarding {
     view_label: "1.6. Entity Onboarding Steps"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${cs_onboarding.entity_id} = ${dim_signup_and_onboarding_entities.entity_id} ;;
+    sql_on: ${cs_onboarding.entity_id} = ${dim_signup_and_onboarding_entities.legal_entity_id} ;;
   }
 
   join: dim_organization_all_document_status {

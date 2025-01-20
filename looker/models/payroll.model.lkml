@@ -849,7 +849,7 @@ explore: dim_gp_entities {
     view_label: "Entity Onboarding Steps"
     type: left_outer
     relationship: one_to_one
-    sql_on: ${dim_gp_entities.payroll_legal_entity_id} = ${dim_signup_and_onboarding_entities.entity_id} ;;
+    sql_on: ${dim_gp_entities.payroll_legal_entity_id} = ${dim_signup_and_onboarding_entities.legal_entity_id} ;;
   }
 
   join: dim_third_parties {

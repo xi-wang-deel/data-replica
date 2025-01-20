@@ -11,8 +11,8 @@ view: dim_signup_and_onboarding_entities {
 #{
 
 ## Owner:'JAVIER_DIEZ' ;;
-## Created date:01/13/25;;
-## Updated date:01/13/25;;
+## Created date:01/16/25;;
+## Updated date:01/16/25;;
 ## Description:'';;
 
 #}
@@ -23,10 +23,9 @@ view: dim_signup_and_onboarding_entities {
 
 #{
 
-  dimension: entity_id {
+  dimension: legal_entity_id {
     type: number
     sql: ${TABLE}.legal_entity_id ;;
-    primary_key: yes
     description: "Entity id"
   }
 
@@ -51,7 +50,7 @@ view: dim_signup_and_onboarding_entities {
     description: ""
   }
 
-  dimension_group: product_payroll_activation_completed_at {
+  dimension_group: global_payroll_completed_at {
     type: time
     timeframes: [
       raw,
@@ -62,11 +61,11 @@ view: dim_signup_and_onboarding_entities {
       quarter,
       year
     ]
-    sql: ${TABLE}.product_payroll_activation_completed_at ;;
+    sql: ${TABLE}.global_payroll_completed_at ;;
     description: ""
   }
 
-  dimension_group: step_gp_add_people_title_step_at {
+  dimension_group: payroll_activation_completed_at {
     type: time
     timeframes: [
       raw,
@@ -77,11 +76,11 @@ view: dim_signup_and_onboarding_entities {
       quarter,
       year
     ]
-    sql: ${TABLE}.step_gp_add_people_title_step_at ;;
+    sql: ${TABLE}.payroll_activation_completed_at ;;
     description: ""
   }
 
-  dimension_group: earliest_product_global_payroll_step_completed_at {
+  dimension_group: peo_post_activation_completed_at {
     type: time
     timeframes: [
       raw,
@@ -92,56 +91,29 @@ view: dim_signup_and_onboarding_entities {
       quarter,
       year
     ]
-    sql: ${TABLE}.earliest_product_global_payroll_step_completed_at ;;
+    sql: ${TABLE}.peo_post_activation_completed_at ;;
     description: ""
   }
 
-  dimension_group: step_gp_first_payroll_cycle_title_step_at {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.step_gp_first_payroll_cycle_title_step_at ;;
+  dimension: is_global_payroll_completed {
+    type: yesno
+    sql: ${TABLE}.is_global_payroll_completed ;;
     description: ""
   }
 
-  dimension_group: product_global_payroll_completed_at {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.product_global_payroll_completed_at ;;
+  dimension: is_payroll_activation_completed {
+    type: yesno
+    sql: ${TABLE}.is_payroll_activation_completed ;;
     description: ""
   }
 
-  dimension_group: step_gp_parallel_run_title_step_at {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.step_gp_parallel_run_title_step_at ;;
+  dimension: is_peo_post_activation_completed {
+    type: yesno
+    sql: ${TABLE}.is_peo_post_activation_completed ;;
     description: ""
   }
 
-  dimension_group: step_gp_pay_deposit_title_step_at {
+  dimension_group: gp_activate_gp_step_at {
     type: time
     timeframes: [
       raw,
@@ -152,11 +124,11 @@ view: dim_signup_and_onboarding_entities {
       quarter,
       year
     ]
-    sql: ${TABLE}.step_gp_pay_deposit_title_step_at ;;
+    sql: ${TABLE}.gp_activate_gp_step_at ;;
     description: ""
   }
 
-  dimension_group: step_peo_upload_documents_title_step_at {
+  dimension_group: activate_payroll_step_at {
     type: time
     timeframes: [
       raw,
@@ -167,11 +139,11 @@ view: dim_signup_and_onboarding_entities {
       quarter,
       year
     ]
-    sql: ${TABLE}.step_peo_upload_documents_title_step_at ;;
+    sql: ${TABLE}.activate_payroll_step_at ;;
     description: ""
   }
 
-  dimension_group: step_gp_upload_documents_title_step_at {
+  dimension_group: gp_add_people_step_at {
     type: time
     timeframes: [
       raw,
@@ -182,8 +154,52 @@ view: dim_signup_and_onboarding_entities {
       quarter,
       year
     ]
-    sql: ${TABLE}.step_gp_upload_documents_title_step_at ;;
-    description: "Datetime when the uploading of the onboarding documents has been finalized"
+    sql: ${TABLE}.gp_add_people_step_at ;;
+    description: ""
+  }
+
+  dimension_group: gp_upload_documents_step_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.gp_upload_documents_step_at ;;
+    description: ""
+  }
+
+  dimension_group: gp_first_payroll_cycle_step_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.gp_first_payroll_cycle_step_at ;;
+    description: ""
+  }
+
+  dimension_group: gp_pay_deposit_step_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.gp_pay_deposit_step_at ;;
   }
 
   dimension: is_new_gp_onboarding {
@@ -198,87 +214,120 @@ view: dim_signup_and_onboarding_entities {
     description: ""
   }
 
-  dimension: is_step_gp_add_people_title_step_completed {
-    type: yesno
-    sql: ${TABLE}.is_step_gp_add_people_title_step_completed ;;
+  dimension_group: gp_parallel_run_step_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.gp_parallel_run_step_at ;;
     description: ""
   }
 
-  dimension: is_step_gp_first_payroll_cycle_title_step_completed {
-    type: yesno
-    sql: ${TABLE}.is_step_gp_first_payroll_cycle_title_step_completed ;;
+  dimension_group: peo_add_people_step_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.peo_add_people_step_at ;;
     description: ""
   }
 
-  dimension: is_product_global_payroll_completed {
-    type: yesno
-    sql: ${TABLE}.is_product_global_payroll_completed ;;
+  dimension_group: peo_upload_documents_step_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.peo_upload_documents_step_at ;;
     description: ""
   }
 
-  dimension: is_step_gp_parallel_run_title_step_completed {
+  dimension: is_gp_activate_gp_step_completed {
     type: yesno
-    sql: ${TABLE}.is_step_gp_parallel_run_title_step_completed ;;
+    sql: ${TABLE}.is_gp_activate_gp_step_completed ;;
     description: ""
   }
 
-  dimension: is_step_gp_pay_deposit_title_step_completed {
+  dimension: is_activate_payroll_step_completed {
     type: yesno
-    sql: ${TABLE}.is_step_gp_pay_deposit_title_step_completed ;;
+    sql: ${TABLE}.is_activate_payroll_step_completed ;;
     description: ""
   }
 
-  dimension: is_step_peo_upload_documents_title_step_completed {
+  dimension: is_gp_add_people_step_completed {
     type: yesno
-    sql: ${TABLE}.is_step_peo_upload_documents_title_step_completed ;;
+    sql: ${TABLE}.is_gp_add_people_step_completed ;;
     description: ""
   }
 
-  dimension: is_step_gp_upload_documents_title_step_completed {
+  dimension: is_gp_upload_documents_step_completed {
     type: yesno
-    sql: ${TABLE}.is_step_gp_upload_documents_title_step_completed ;;
-    description: "Boolean flag is the uploading of the onboarding documents has been finalized"
-  }
-
-  dimension: is_step_activate_payroll_title_step_visible {
-    type: yesno
-    sql: ${TABLE}.is_step_activate_payroll_title_step_visible ;;
+    sql: ${TABLE}.is_gp_upload_documents_step_completed ;;
     description: ""
   }
 
-  dimension: is_step_gp_add_people_title_step_visible {
+  dimension: is_gp_first_payroll_cycle_step_completed {
     type: yesno
-    sql: ${TABLE}.is_step_gp_add_people_title_step_visible ;;
+    sql: ${TABLE}.is_gp_first_payroll_cycle_step_completed ;;
     description: ""
   }
 
-  dimension: is_step_gp_first_payroll_cycle_title_step_visible {
+  dimension: is_gp_pay_deposit_step_completed {
     type: yesno
-    sql: ${TABLE}.is_step_gp_first_payroll_cycle_title_step_visible ;;
+    sql: ${TABLE}.is_gp_pay_deposit_step_completed ;;
     description: ""
   }
 
-  dimension: is_step_gp_parallel_run_title_step_visible {
+  dimension: is_gp_parallel_run_step_completed {
     type: yesno
-    sql: ${TABLE}.is_step_gp_parallel_run_title_step_visible ;;
+    sql: ${TABLE}.is_gp_parallel_run_step_completed ;;
     description: ""
   }
 
-  dimension: is_step_gp_pay_deposit_title_step_visible {
+  dimension: is_peo_add_people_step_completed {
     type: yesno
-    sql: ${TABLE}.is_step_gp_pay_deposit_title_step_visible ;;
+    sql: ${TABLE}.is_peo_add_people_step_completed ;;
     description: ""
   }
 
-  dimension: is_step_gp_upload_documents_title_step_visible {
+  dimension: is_peo_upload_documents_step_completed {
     type: yesno
-    sql: ${TABLE}.is_step_gp_upload_documents_title_step_visible ;;
+    sql: ${TABLE}.is_peo_upload_documents_step_completed ;;
     description: ""
   }
 
   dimension: minutes_in_global_payroll {
     type: number
     sql: ${TABLE}.minutes_in_global_payroll ;;
+    description: ""
+  }
+
+  dimension: minutes_in_payroll_activation {
+    type: number
+    sql: ${TABLE}.minutes_in_payroll_activation ;;
+    description: ""
+  }
+
+  dimension: minutes_in_peo_post_activation {
+    type: number
+    sql: ${TABLE}.minutes_in_peo_post_activation ;;
     description: ""
   }
 

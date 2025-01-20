@@ -11,9 +11,9 @@ view: dim_signup_and_onboarding_organizations {
 #{
 
 ## Owner:'JAVIER_DIEZ' ;;
-## Created date:01/13/25;;
-## Updated date:01/13/25;;
-## Description:'';;
+## Created date:01/16/25;;
+## Updated date:01/16/25;;
+## Description:None;;
 
 #}
 
@@ -26,14 +26,8 @@ view: dim_signup_and_onboarding_organizations {
   dimension: organization_id {
     type: number
     sql: ${TABLE}.organization_id ;;
-    description: "References public.organization.id.
-    When invoice's org is null, uses the root invoice org or the invoice team org or the root invoice team org."
-  }
-
-  dimension: profile_type {
-    type: string
-    sql: ${TABLE}.profile_type ;;
-    description: "The profile type - organization"
+    primary_key: yes
+    description: "unique key"
   }
 
   dimension_group: organization_created_at {
@@ -51,22 +45,13 @@ view: dim_signup_and_onboarding_organizations {
     description: "Timestamp of when the organization was created"
   }
 
-  dimension_group: add_your_people_step_at {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.add_your_people_step_at ;;
-    description: "Step completed at"
+  dimension: profile_type {
+    type: string
+    sql: ${TABLE}.profile_type ;;
+    description: "profile type of the record"
   }
 
-  dimension_group: step_deel_hr_setup_time_off_title_step_at {
+  dimension_group: signup_completed_at {
     type: time
     timeframes: [
       raw,
@@ -77,203 +62,8 @@ view: dim_signup_and_onboarding_organizations {
       quarter,
       year
     ]
-    sql: ${TABLE}.step_deel_hr_setup_time_off_title_step_at ;;
-    description: ""
-  }
-
-  dimension_group: step_basic_create_client_account_title_step_at {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.step_basic_create_client_account_title_step_at ;;
-    description: ""
-  }
-
-  dimension_group: product_hris_completed_at {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.product_hris_completed_at ;;
-    description: ""
-  }
-
-  dimension_group: earliest_product_hris_step_completed_at {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.earliest_product_hris_step_completed_at ;;
-    description: ""
-  }
-
-  dimension_group: earliest_product_setup_basic_step_completed_at {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.earliest_product_setup_basic_step_completed_at ;;
-    description: ""
-  }
-
-  dimension_group: first_personal_details_completed_step_at {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.first_personal_details_completed_step_at ;;
-    description: "Step completed at"
-  }
-
-  dimension_group: first_profile_completed_step_at {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.first_profile_completed_step_at ;;
-    description: "Step completed at"
-  }
-
-  dimension_group: first_team_created_step_at {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.first_team_created_step_at ;;
-    description: "Step completed at"
-  }
-
-  dimension_group: first_user_verified_step_at {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.first_user_verified_step_at ;;
-    description: "Step completed at"
-  }
-
-  dimension_group: connect_integrations_step_at {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.connect_integrations_step_at ;;
-    description: "Step completed at"
-  }
-
-  dimension_group: step_basic_company_details_title_step_at {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.step_basic_company_details_title_step_at ;;
-    description: ""
-  }
-
-  dimension_group: step_basic_setup_payment_title_step_at {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.step_basic_setup_payment_title_step_at ;;
-    description: ""
-  }
-
-  dimension_group: onboarding_completed_at {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.onboarding_completed_at ;;
-    description: "Timestamp of when the onboarding process was completed"
-  }
-
-  dimension_group: set_your_org_structure_step_at {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.set_your_org_structure_step_at ;;
-    description: ""
+    sql: ${TABLE}.signup_completed_at ;;
+    description: "Signup completion Timestamp"
   }
 
   dimension_group: first_paid_invoice_at {
@@ -288,133 +78,424 @@ view: dim_signup_and_onboarding_organizations {
       year
     ]
     sql: ${TABLE}.first_paid_invoice_at ;;
-    description: "Step completed at"
+    description: "Timestamp for Activation"
   }
 
-  dimension: activation_email_test_group {
-    type: string
-    sql: ${TABLE}.activation_email_test_group ;;
-    description: ""
+  dimension_group: onboarding_completed_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.setup_basic_completed_at ;;
+    description: "Checklist completion Timestamp"
   }
 
-  dimension: is_activation_email_ab_test {
+  dimension_group: hris_completed_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.hris_completed_at ;;
+    description: "Checklist completion Timestamp"
+  }
+
+  dimension_group: hris_activation_list_completed_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.hris_activation_list_completed_at ;;
+    description: "Checklist completion Timestamp"
+  }
+
+  dimension: is_onboarding_completed {
     type: yesno
-    sql: ${TABLE}.is_activation_email_ab_test ;;
-    description: ""
+    sql: ${TABLE}.is_setup_basic_completed ;;
+    description: "Checklist completion Boolean"
   }
 
-  dimension: is_onboarded_using_new_framework {
+  dimension: is_hris_completed {
     type: yesno
-    sql: ${TABLE}.is_onboarded_using_new_framework ;;
-    description: "Did the organization onboard using the new onboarding framework"
+    sql: ${TABLE}.is_hris_completed ;;
+    description: "Checklist completion Boolean"
   }
 
-  dimension: is_deel_hr_onboarded_using_new_framework {
+  dimension: is_hris_activation_list_completed {
     type: yesno
-    sql: ${TABLE}.is_deel_hr_onboarded_using_new_framework ;;
-    description: "Did the organization onboard to the Deel HR product using the new onboarding framework"
+    sql: ${TABLE}.is_hris_activation_list_completed ;;
+    description: "Checklist completion Boolean"
   }
 
-  dimension: is_step_basic_add_people_title_step_completed {
-    type: yesno
-    sql: ${TABLE}.is_step_basic_add_people_title_step_completed ;;
-    description: ""
+  dimension_group: basic_create_client_account_step_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.basic_create_client_account_step_at ;;
+    description: "Step completion Timestamp"
   }
 
-  dimension: is_step_deel_hr_setup_time_off_title_step_completed {
-    type: yesno
-    sql: ${TABLE}.is_step_deel_hr_setup_time_off_title_step_completed ;;
-    description: ""
+  dimension_group: first_user_verified_step_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_user_verified_step_at ;;
+    description: "Step completion Timestamp"
   }
 
-  dimension: is_step_basic_create_client_account_title_step_completed {
-    type: yesno
-    sql: ${TABLE}.is_step_basic_create_client_account_title_step_completed ;;
-    description: ""
+  dimension_group: first_team_created_step_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_team_created_step_at ;;
+    description: "Step completion Timestamp"
   }
 
-  dimension: is_product_hris_completed {
-    type: yesno
-    sql: ${TABLE}.is_product_hris_completed ;;
-    description: ""
+  dimension_group: basic_company_details_step_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.basic_company_details_step_at ;;
+    description: "Step completion Timestamp"
   }
 
-  dimension: is_first_personal_details_completed_step_completed {
-    type: yesno
-    sql: ${TABLE}.is_first_personal_details_completed_step_completed ;;
-    description: "Indicates if first personal details completed step was completed"
+  dimension_group: first_profile_completed_step_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_profile_completed_step_at ;;
+    description: "Step completion Timestamp"
   }
 
-  dimension: is_first_profile_completed_step_completed {
-    type: yesno
-    sql: ${TABLE}.is_first_profile_completed_step_completed ;;
-    description: "Indicates if first profile completed step was completed"
+  dimension_group: basic_add_people_step_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.basic_add_people_step_at ;;
+    description: "Step completion Timestamp"
   }
 
-  dimension: is_first_team_created_step_completed {
+  dimension_group: deel_hr_setup_time_off_step_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.deel_hr_setup_time_off_step_at ;;
+    description: "Step completion Timestamp"
+  }
+
+  dimension_group: basic_setup_payment_step_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.basic_setup_payment_step_at ;;
+    description: "Step completion Timestamp"
+  }
+
+  dimension_group: deel_hr_add_people_step_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.deel_hr_add_people_step_at ;;
+    description: "Step completion Timestamp"
+  }
+
+  dimension_group: first_personal_details_completed_step_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_personal_details_completed_step_at ;;
+    description: "Step completion Timestamp"
+  }
+
+  dimension_group: hris_activation_setup_time_off_step_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.hris_activation_setup_time_off_step_at ;;
+    description: "Step completion Timestamp"
+  }
+
+  dimension_group: hris_activation_add_more_people_step_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.hris_activation_add_more_people_step_at ;;
+    description: "Step completion Timestamp"
+  }
+
+  dimension_group: hris_activation_create_workflow_step_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.hris_activation_create_workflow_step_at ;;
+    description: "Step completion Timestamp"
+  }
+
+  dimension_group: hris_activation_customize_worker_data_step_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.hris_activation_customize_worker_data_step_at ;;
+    description: "Step completion Timestamp"
+  }
+
+  dimension: is_basic_create_client_account_step_completed {
     type: yesno
-    sql: ${TABLE}.is_first_team_created_step_completed ;;
-    description: "Indicates if first team created step was completed"
+    sql: ${TABLE}.is_basic_create_client_account_step_completed ;;
+    description: "Step completion Boolean"
   }
 
   dimension: is_first_user_verified_step_completed {
     type: yesno
     sql: ${TABLE}.is_first_user_verified_step_completed ;;
-    description: "Indicates if first user verified step was completed"
+    description: "Step completion Boolean"
   }
 
-  dimension: is_connect_integrations_step_completed {
+  dimension: is_first_team_created_step_completed {
     type: yesno
-    sql: ${TABLE}.is_connect_integrations_step_completed ;;
-    description: "Indicates if link your services step was completed"
+    sql: ${TABLE}.is_first_team_created_step_completed ;;
+    description: "Step completion Boolean"
   }
 
-  dimension: is_step_basic_company_details_title_step_completed {
+  dimension: is_basic_company_details_step_completed {
     type: yesno
-    sql: ${TABLE}.is_step_basic_company_details_title_step_completed ;;
-    description: ""
+    sql: ${TABLE}.is_basic_company_details_step_completed ;;
+    description: "Step completion Boolean"
   }
 
-  dimension: is_step_basic_setup_payment_title_step_completed {
+  dimension: is_first_profile_completed_step_completed {
     type: yesno
-    sql: ${TABLE}.is_step_basic_setup_payment_title_step_completed ;;
-    description: ""
+    sql: ${TABLE}.is_first_profile_completed_step_completed ;;
+    description: "Step completion Boolean"
   }
 
-  dimension: is_onboarding_completed {
+  dimension: is_basic_add_people_step_completed {
     type: yesno
-    sql: ${TABLE}.is_onboarding_completed ;;
-    description: "Boolean which indiciates if the organization has completed all the onboarding steps"
+    sql: ${TABLE}.is_basic_add_people_step_completed ;;
+    description: "Step completion Boolean"
   }
 
-  dimension: is_set_your_org_structure_step_completed {
+  dimension: is_deel_hr_setup_time_off_step_completed {
     type: yesno
-    sql: ${TABLE}.is_set_your_org_structure_step_completed ;;
-    description: ""
+    sql: ${TABLE}.is_deel_hr_setup_time_off_step_completed ;;
+    description: "Step completion Boolean"
+  }
+
+  dimension: is_basic_setup_payment_step_completed {
+    type: yesno
+    sql: ${TABLE}.is_basic_setup_payment_step_completed ;;
+    description: "Step completion Boolean"
+  }
+
+  dimension: is_deel_hr_add_people_step_completed {
+    type: yesno
+    sql: ${TABLE}.is_deel_hr_add_people_step_completed ;;
+    description: "Step completion Boolean"
+  }
+
+  dimension: is_first_personal_details_completed_step_completed {
+    type: yesno
+    sql: ${TABLE}.is_first_personal_details_completed_step_completed ;;
+    description: "Step completion Boolean"
+  }
+
+  dimension: is_hris_activation_setup_time_off_step_completed {
+    type: yesno
+    sql: ${TABLE}.is_hris_activation_setup_time_off_step_completed ;;
+    description: "Step completion Boolean"
+  }
+
+  dimension: is_hris_activation_add_more_people_step_completed {
+    type: yesno
+    sql: ${TABLE}.is_hris_activation_add_more_people_step_completed ;;
+    description: "Step completion Boolean"
+  }
+
+  dimension: is_hris_activation_create_workflow_step_completed {
+    type: yesno
+    sql: ${TABLE}.is_hris_activation_create_workflow_step_completed ;;
+    description: "Step completion Boolean"
+  }
+
+  dimension: is_hris_activation_customize_worker_data_step_completed {
+    type: yesno
+    sql: ${TABLE}.is_hris_activation_customize_worker_data_step_completed ;;
+    description: "Step completion Boolean"
   }
 
   dimension: minutes_in_onboarding {
     type: number
     sql: ${TABLE}.minutes_in_onboarding ;;
-    description: "Total minutes spent in the onboarding process"
+    description: "Time spent in checklist onboarding"
   }
 
   dimension: minutes_in_deel_hr {
     type: number
     sql: ${TABLE}.minutes_in_deel_hr ;;
-    description: ""
+    description: "Time spent in checklist onboarding"
   }
 
   dimension: is_activated_30days_after_onboarding {
     type: yesno
     sql: ${TABLE}.is_activated_30days_after_onboarding ;;
-    description: ""
+    description: "Has the organization paid their invoice 30 days after onboarding"
   }
 
   dimension: is_activated_60days_after_onboarding {
     type: yesno
     sql: ${TABLE}.is_activated_60days_after_onboarding ;;
-    description: ""
+    description: "Has the organization paid their invoice 60 days after onboarding"
+  }
+
+  dimension: has_perfect_onboarding {
+    type: yesno
+    sql: ${TABLE}.has_perfect_onboarding ;;
+    description: "Boolean for the organization having no issues during onboarding"
+  }
+
+  dimension: has_support_ticket {
+    type: yesno
+    sql: ${TABLE}.has_support_ticket ;;
+    description: "Issue boolean"
+  }
+
+  dimension: has_bad_csat_review {
+    type: yesno
+    sql: ${TABLE}.has_bad_csat_review ;;
+    description: "Issue boolean"
+  }
+
+  dimension: has_risk {
+    type: yesno
+    sql: ${TABLE}.has_risk ;;
+    description: "Issue boolean"
+  }
+
+  dimension: has_escalation {
+    type: yesno
+    sql: ${TABLE}.has_escalation ;;
+    description: "Issue boolean"
+  }
+
+  dimension: has_contact_support {
+    type: yesno
+    sql: ${TABLE}.has_contact_support ;;
+    description: "Issue boolean"
   }
 
 #}

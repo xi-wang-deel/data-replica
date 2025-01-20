@@ -164,6 +164,8 @@ include: "../views/dbt_product/*/*dim_signup_and_onboarding_entities.view.lkml"
 include: "../views/dbt_product/*/*dim_signup_and_onboarding_entity_steps.view.lkml"
 include: "../views/dbt_product/*/*dim_signup_and_onboarding_organizations.view.lkml"
 include: "../views/dbt_product/*/*dim_signup_and_onboarding_organization_steps.view.lkml"
+include: "../views/dbt_product/*/*dim_signup_and_onboarding_contracts.view.lkml"
+include: "../views/dbt_product/*/*dim_signup_and_onboarding_contract_steps.view.lkml"
 include: "../views/dbt_product/*/*rpt_product_recommendation_ab_test.view.lkml"
 include: "../views/dbt_product/*/*rpt_organization_document_summary.view.lkml"
 include: "../views/dbt_product/dim_feedbacks.view.lkml"
@@ -1792,9 +1794,21 @@ explore: organization {
 
   join: contracts {
     from: dim_contracts
-    type: left_outer
+    type: full_outer
     relationship: one_to_many
     sql_on: ${organization.id} = ${contracts.organization_id} ;;
+  }
+
+  join: dim_signup_and_onboarding_contracts {
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${contracts.contract_oid} = ${dim_signup_and_onboarding_contracts.contract_oid} ;;
+  }
+
+  join: dim_signup_and_onboarding_contract_steps {
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${contracts.contract_oid} = ${dim_signup_and_onboarding_contract_steps.contract_oid} ;;
   }
 
   join: contract_terminations {
@@ -1815,7 +1829,7 @@ explore: organization {
     from: dim_signup_and_onboarding_entities
     type: left_outer
     relationship: one_to_one
-    sql_on: ${dim_legal_entity.legal_entity_id} = ${dim_signup_and_onboarding_entities.entity_id} ;;
+    sql_on: ${dim_legal_entity.legal_entity_id} = ${dim_signup_and_onboarding_entities.legal_entity_id} ;;
   }
 
   join: dim_signup_and_onboarding_entity_steps {
