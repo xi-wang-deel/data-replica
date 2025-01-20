@@ -2,28 +2,24 @@
 
 This repository provides a command line interface (CLI) utility that replicates an Amazon Managed Workflows for Apache Airflow (MWAA) environment locally.
 
-This image was customised for our use case at Deel and cloned originally from: https://github.com/aws/aws-mwaa-local-runner/tree/v2.6.3
+This image was customised for our use case at Deel and cloned originally from: https://github.com/aws/aws-mwaa-local-runner/tree/v2.10.3
 
 ## About the CLI
 
 The CLI builds a Docker container image locally that’s similar to a MWAA production image. This allows you to run a local Apache Airflow environment to develop and test DAGs, custom plugins, and dependencies before deploying to MWAA.
 
-## Preliquisites
+## Pre-requisites
 
 We use colima in place for docker desktop. To install colima
 
 - if installed, move docker desktop to bin to unistall both docker desktop and docker CLI.
-- install colima
+- if you have brew installed, run `brew list`  in the terminal and run `brew uninstall <formula_name>`
+- install Rancher
 
 ```bash
-brew install colima 
+brew install --cask rancher
 ```
 
-- install docker
-
-```bash
-brew install docker 
-```
 
 - install docker-compose
 

@@ -9,3 +9,4 @@ nltk==3.8.1
 slack_bolt==1.20.1
 beautifulsoup4==4.12.2
 sentry-sdk==1.39.2
+virtualenv==20.28.1
