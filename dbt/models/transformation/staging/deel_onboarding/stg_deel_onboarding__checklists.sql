@@ -24,7 +24,7 @@ with final as (
         "ORDER" as order_num,
 
         -- Booleans
-
+        is_migrated,
         -- Dates
 
         -- Timestamps
@@ -40,6 +40,7 @@ with final as (
     from {{ source('deel_onboarding', 'checklists') }}
     where
         _fivetran_deleted = false
+        and deleted_at is null
 )
 
 select *

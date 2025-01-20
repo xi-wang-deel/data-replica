@@ -4,206 +4,226 @@ models:
   - name: dim_signup_and_onboarding_organizations
     config:
       group: deelhr_engage_onboarding
-    description: |
-      Dev Owner: Rafael Sobrinho
-      dimensional model which tracks onboarding steps for each organization
 
     columns:
       - name: organization_id
-        description: |
-          {{ doc("dim_signup_and_onboarding_organizations__organization_id") }}
+        description: 'unique key'
         data_tests:
           - unique
           - not_null
 
-      - name: activated_30days_after_onboarding
+      - name: is_activated_30days_after_onboarding
         description: |
-          {{ doc("dim_signup_and_onboarding_organizations__activated_30days_after_onboarding") }}
+          {{ doc("int_organization_onboarding_pivoted__is_activated_30days_after_onboarding") }}
 
-      - name: activated_60days_after_onboarding
+      - name: is_activated_60days_after_onboarding
         description: |
-          {{ doc("dim_signup_and_onboarding_organizations__activated_60days_after_onboarding") }}
+          {{ doc("int_organization_onboarding_pivoted__is_activated_60days_after_onboarding") }}
 
-      - name: checklist_type
+      - name: is_basic_add_people_step_completed
         description: |
-          {{ doc("dim_signup_and_onboarding_organizations__checklist_type") }}
+          {{ doc("int_organization_onboarding_pivoted__is_basic_add_people_step_completed") }}
 
-      - name: completed_signup_no_onboarding_started
+      - name: is_basic_company_details_step_completed
         description: |
-          {{ doc("dim_signup_and_onboarding_organizations__completed_signup_no_onboarding_started") }}
+          {{ doc("int_organization_onboarding_pivoted__is_basic_company_details_step_completed") }}
 
-      - name: is_activate_global_payroll_step_completed
+      - name: is_basic_create_client_account_step_completed
         description: |
-          {{ doc("dim_signup_and_onboarding_organizations__is_activate_global_payroll_step_completed") }}
+          {{ doc("int_organization_onboarding_pivoted__is_basic_create_client_account_step_completed") }}
 
-      - name: is_add_your_people_step_completed
+      - name: is_basic_link_service_step_completed
         description: |
-          {{ doc("dim_signup_and_onboarding_organizations__is_add_your_people_step_completed") }}
+          {{ doc("int_organization_onboarding_pivoted__is_basic_link_service_step_completed") }}
 
-      - name: is_select_a_time_off_policy_step_completed
+      - name: is_basic_setup_payment_step_completed
         description: |
-          {{ doc("dim_signup_and_onboarding_organizations__is_select_a_time_off_policy_step_completed") }}
+          {{ doc("int_organization_onboarding_pivoted__is_basic_setup_payment_step_completed") }}
 
-      - name: is_create_client_account_step_completed
+      - name: is_deel_hr_add_people_step_completed
         description: |
-          {{ doc("dim_signup_and_onboarding_organizations__is_create_client_account_step_completed") }}
+          {{ doc("int_organization_onboarding_pivoted__is_deel_hr_add_people_step_completed") }}
 
-      - name: is_first_payroll_cycle_step_completed
+      - name: is_deel_hr_setup_organization_step_completed
         description: |
-          {{ doc("dim_signup_and_onboarding_organizations__is_first_payroll_cycle_step_completed") }}
+          {{ doc("int_organization_onboarding_pivoted__is_deel_hr_setup_organization_step_completed") }}
+
+      - name: is_deel_hr_setup_time_off_step_completed
+        description: |
+          {{ doc("int_organization_onboarding_pivoted__is_deel_hr_setup_time_off_step_completed") }}
 
       - name: is_first_personal_details_completed_step_completed
         description: |
-          {{ doc("dim_signup_and_onboarding_organizations__is_first_personal_details_completed_step_completed") }}
+          {{ doc("int_organization_onboarding_pivoted__is_first_personal_details_completed_step_completed") }}
 
       - name: is_first_profile_completed_step_completed
         description: |
-          {{ doc("dim_signup_and_onboarding_organizations__is_first_profile_completed_step_completed") }}
+          {{ doc("int_organization_onboarding_pivoted__is_first_profile_completed_step_completed") }}
 
       - name: is_first_team_created_step_completed
         description: |
-          {{ doc("dim_signup_and_onboarding_organizations__is_first_team_created_step_completed") }}
+          {{ doc("int_organization_onboarding_pivoted__is_first_team_created_step_completed") }}
 
       - name: is_first_user_verified_step_completed
         description: |
-          {{ doc("dim_signup_and_onboarding_organizations__is_first_user_verified_step_completed") }}
+          {{ doc("int_organization_onboarding_pivoted__is_first_user_verified_step_completed") }}
 
-      - name: is_connect_integrations_step_completed
+      - name: is_hris_activation_add_more_people_step_completed
         description: |
-          {{ doc("dim_signup_and_onboarding_organizations__is_connect_integrations_step_completed") }}
+          {{ doc("int_organization_onboarding_pivoted__is_hris_activation_add_more_people_step_completed") }}
 
-      - name: is_parallel_run_step_completed
+      - name: is_hris_activation_create_workflow_step_completed
         description: |
-          {{ doc("dim_signup_and_onboarding_organizations__is_parallel_run_step_completed") }}
+          {{ doc("int_organization_onboarding_pivoted__is_hris_activation_create_workflow_step_completed") }}
 
-      - name: is_pay_deposit_step_completed
+      - name: is_hris_activation_customize_worker_data_step_completed
         description: |
-          {{ doc("dim_signup_and_onboarding_organizations__is_pay_deposit_step_completed") }}
+          {{ doc("int_organization_onboarding_pivoted__is_hris_activation_customize_worker_data_step_completed") }}
 
-      - name: is_provide_your_company_details_step_completed
+      - name: is_hris_activation_list_completed
         description: |
-          {{ doc("dim_signup_and_onboarding_organizations__is_provide_your_company_details_step_completed") }}
+          {{ doc("int_organization_onboarding_pivoted__is_hris_activation_list_completed") }}
 
-      - name: is_set_up_a_payment_method_step_completed
+      - name: is_hris_activation_setup_time_off_step_completed
         description: |
-          {{ doc("dim_signup_and_onboarding_organizations__is_set_up_a_payment_method_step_completed") }}
+          {{ doc("int_organization_onboarding_pivoted__is_hris_activation_setup_time_off_step_completed") }}
 
-      - name: is_set_up_your_organization_step_completed
+      - name: is_hris_activation_setup_worker_relations_step_completed
         description: |
-          {{ doc("dim_signup_and_onboarding_organizations__is_set_up_your_organization_step_completed") }}
+          {{ doc("int_organization_onboarding_pivoted__is_hris_activation_setup_worker_relations_step_completed") }}
 
-      - name: is_upload_registration_documents_step_completed
+      - name: is_hris_completed
         description: |
-          {{ doc("dim_signup_and_onboarding_organizations__is_upload_registration_documents_step_completed") }}
+          {{ doc("int_organization_onboarding_pivoted__is_hris_completed") }}
+
+      - name: is_setup_basic_completed
+        description: |
+          {{ doc("int_organization_onboarding_pivoted__is_setup_basic_completed") }}
+
+      - name: minutes_in_deel_hr
+        description: |
+          {{ doc("int_organization_onboarding_pivoted__minutes_in_deel_hr") }}
 
       - name: minutes_in_onboarding
         description: |
-          {{ doc("dim_signup_and_onboarding_organizations__minutes_in_onboarding") }}
+          {{ doc("int_organization_onboarding_pivoted__minutes_in_onboarding") }}
 
       - name: profile_type
         description: |
-          {{ doc("dim_signup_and_onboarding_organizations__profile_type") }}
+          {{ doc("int_organization_onboarding_pivoted__profile_type") }}
 
-      - name: activate_global_payroll_step_at
+      - name: basic_add_people_step_at
         description: |
-          {{ doc("dim_signup_and_onboarding_organizations__activate_global_payroll_step_at") }}
+          {{ doc("int_organization_onboarding_pivoted__basic_add_people_step_at") }}
 
-      - name: add_your_people_step_at
+      - name: basic_company_details_step_at
         description: |
-          {{ doc("dim_signup_and_onboarding_organizations__add_your_people_step_at") }}
+          {{ doc("int_organization_onboarding_pivoted__basic_company_details_step_at") }}
 
-      - name: select_a_time_off_policy_step_at
+      - name: basic_create_client_account_step_at
         description: |
-          {{ doc("dim_signup_and_onboarding_organizations__select_a_time_off_policy_step_at") }}
+          {{ doc("int_organization_onboarding_pivoted__basic_create_client_account_step_at") }}
 
-      - name: create_client_account_step_at
+      - name: basic_link_service_step_at
         description: |
-          {{ doc("dim_signup_and_onboarding_organizations__create_client_account_step_at") }}
+          {{ doc("int_organization_onboarding_pivoted__basic_link_service_step_at") }}
+
+      - name: basic_setup_payment_step_at
+        description: |
+          {{ doc("int_organization_onboarding_pivoted__basic_setup_payment_step_at") }}
+
+      - name: deel_hr_add_people_step_at
+        description: |
+          {{ doc("int_organization_onboarding_pivoted__deel_hr_add_people_step_at") }}
+
+      - name: deel_hr_setup_organization_step_at
+        description: |
+          {{ doc("int_organization_onboarding_pivoted__deel_hr_setup_organization_step_at") }}
+
+      - name: deel_hr_setup_time_off_step_at
+        description: |
+          {{ doc("int_organization_onboarding_pivoted__deel_hr_setup_time_off_step_at") }}
 
       - name: first_paid_invoice_at
         description: |
-          {{ doc("dim_signup_and_onboarding_organizations__first_paid_invoice_at") }}
-
-      - name: first_payroll_cycle_step_at
-        description: |
-          {{ doc("dim_signup_and_onboarding_organizations__first_payroll_cycle_step_at") }}
+          {{ doc("int_organization_onboarding_pivoted__first_paid_invoice_at") }}
 
       - name: first_personal_details_completed_step_at
         description: |
-          {{ doc("dim_signup_and_onboarding_organizations__first_personal_details_completed_step_at") }}
+          {{ doc("int_organization_onboarding_pivoted__first_personal_details_completed_step_at") }}
 
       - name: first_profile_completed_step_at
         description: |
-          {{ doc("dim_signup_and_onboarding_organizations__first_profile_completed_step_at") }}
+          {{ doc("int_organization_onboarding_pivoted__first_profile_completed_step_at") }}
 
       - name: first_team_created_step_at
         description: |
-          {{ doc("dim_signup_and_onboarding_organizations__first_team_created_step_at") }}
+          {{ doc("int_organization_onboarding_pivoted__first_team_created_step_at") }}
 
       - name: first_user_verified_step_at
         description: |
-          {{ doc("dim_signup_and_onboarding_organizations__first_user_verified_step_at") }}
+          {{ doc("int_organization_onboarding_pivoted__first_user_verified_step_at") }}
 
-      - name: connect_integrations_step_at
+      - name: hris_activation_add_more_people_step_at
         description: |
-          {{ doc("dim_signup_and_onboarding_organizations__connect_integrations_step_at") }}
+          {{ doc("int_organization_onboarding_pivoted__hris_activation_add_more_people_step_at") }}
 
-      - name: onboarding_completed_at
+      - name: hris_activation_create_workflow_step_at
         description: |
-          {{ doc("dim_signup_and_onboarding_organizations__onboarding_completed_at") }}
+          {{ doc("int_organization_onboarding_pivoted__hris_activation_create_workflow_step_at") }}
 
-      - name: deel_hr_completed_at
+      - name: hris_activation_customize_worker_data_step_at
         description: |
-          {{ doc("dim_signup_and_onboarding_organizations__deel_hr_completed_at") }}
+          {{ doc("int_organization_onboarding_pivoted__hris_activation_customize_worker_data_step_at") }}
+
+      - name: hris_activation_list_completed_at
+        description: |
+          {{ doc("int_organization_onboarding_pivoted__hris_activation_list_completed_at") }}
+
+      - name: hris_activation_setup_time_off_step_at
+        description: |
+          {{ doc("int_organization_onboarding_pivoted__hris_activation_setup_time_off_step_at") }}
+
+      - name: hris_activation_setup_worker_relations_step_at
+        description: |
+          {{ doc("int_organization_onboarding_pivoted__hris_activation_setup_worker_relations_step_at") }}
+
+      - name: hris_completed_at
+        description: |
+          {{ doc("int_organization_onboarding_pivoted__hris_completed_at") }}
 
       - name: organization_created_at
         description: |
-          {{ doc("dim_signup_and_onboarding_organizations__organization_created_at") }}
+          {{ doc("int_organization_onboarding_pivoted__organization_created_at") }}
 
-      - name: parallel_run_step_at
+      - name: setup_basic_completed_at
         description: |
-          {{ doc("dim_signup_and_onboarding_organizations__parallel_run_step_at") }}
-
-      - name: pay_deposit_step_at
-        description: |
-          {{ doc("dim_signup_and_onboarding_organizations__pay_deposit_step_at") }}
-
-      - name: provide_your_company_details_step_at
-        description: |
-          {{ doc("dim_signup_and_onboarding_organizations__provide_your_company_details_step_at") }}
-
-      - name: set_up_a_payment_method_step_at
-        description: |
-          {{ doc("dim_signup_and_onboarding_organizations__set_up_a_payment_method_step_at") }}
-
-      - name: set_up_your_organization_step_at
-        description: |
-          {{ doc("dim_signup_and_onboarding_organizations__set_up_your_organization_step_at") }}
+          {{ doc("int_organization_onboarding_pivoted__setup_basic_completed_at") }}
 
       - name: signup_completed_at
         description: |
-          {{ doc("dim_signup_and_onboarding_organizations__signup_completed_at") }}
+          {{ doc("int_organization_onboarding_pivoted__signup_completed_at") }}
 
-      - name: upload_registration_documents_step_at
+      - name: has_bad_csat_review
         description: |
-          {{ doc("dim_signup_and_onboarding_organizations__upload_registration_documents_step_at") }}
+          {{ doc("int_organization_perfect_onboarding__has_bad_csat_review") }}
 
-      - name: is_onboarding_completed
+      - name: has_contact_support
         description: |
-          {{ doc("dim_signup_and_onboarding_organizations__is_onboarding_completed") }}
+          {{ doc("int_organization_perfect_onboarding__has_contact_support") }}
 
-      - name: is_deel_hr_completed
+      - name: has_escalation
         description: |
-          {{ doc("dim_signup_and_onboarding_organizations__is_deel_hr_completed") }}
+          {{ doc("int_organization_perfect_onboarding__has_escalation") }}
 
-      - name: is_signup_completed
+      - name: has_perfect_onboarding
         description: |
-          {{ doc("dim_signup_and_onboarding_organizations__is_signup_completed") }}
+          {{ doc("int_organization_perfect_onboarding__has_perfect_onboarding") }}
 
-      - name: is_deel_hr_onboarded_using_new_framework
+      - name: has_risk
         description: |
-          {{ doc("int_organization_onboarding_steps__is_new_deel_hr_onboarding") }}
+          {{ doc("int_organization_perfect_onboarding__has_risk") }}
 
-      - name: is_onboarded_using_new_framework
+      - name: has_support_ticket
         description: |
-          {{ doc("int_organization_onboarding_steps__is_new_set_up_basics_onboarding") }}
+          {{ doc("int_organization_perfect_onboarding__has_support_ticket") }}

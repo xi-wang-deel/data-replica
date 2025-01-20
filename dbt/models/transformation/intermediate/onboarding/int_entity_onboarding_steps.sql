@@ -12,9 +12,10 @@
 with new_onboarding_framework_events as ( -- obtaining the onboarding steps from the new onboarding framework as well as the checklist type (e.g. Set up basics, Global Payroll, Deel HR)
     select
         entity.external_id as legal_entity_id,
-        lower(replace(default_step.title, ' ', '_')) as current_step,
+        default_step.slug as current_step,
         step.completed_at::timestamp as current_step_completed_at,
-        lower(replace(product.product_name, ' ', '_')) as checklist_type
+        product.product_slug as checklist_type,
+        checklist.created_at
     from {{ ref('stg_deel_onboarding__checklists') }} as checklist
         inner join {{ ref('stg_deel_onboarding__steps') }} as step
             on checklist.checklist_id = step.checklist_id
@@ -30,28 +31,15 @@ with new_onboarding_framework_events as ( -- obtaining the onboarding steps from
         lower(step.status) = 'done'
         and step.completed_at::timestamp is not null
         and lower(entity.type) = 'legal_entity'
-    -- fetching the most recent step
+        and step.visible
+    -- fetching the most recent checklist (temporary until product finds solution)
     qualify
-        row_number()
+        rank()
             over (
-                partition by entity.external_id, default_step.title
-                order by step.created_at::timestamp desc
+                partition by product.product_slug, entity.external_id
+                order by checklist.created_at desc
             )
         = 1
-),
-
-onboarding_type as (
-    select
-        organization_id,
-        min(event_at) as first_new_onboarding
-    from
-        {{ ref('int_amplitude_events') }}
-    where
-        event_action = 'View Product Recommendation'
-        and
-        product = 'gp'
-    group by
-        1
 ),
 
 final as (
@@ -64,15 +52,11 @@ final as (
         new_onboarding_framework_events.current_step,
         new_onboarding_framework_events.current_step_completed_at,
         new_onboarding_framework_events.checklist_type,
-        entities.created_at as legal_entity_created_at,
-        onboarding_type.organization_id is not null as is_new_gp_onboarding
+        entities.created_at as legal_entity_created_at
     from new_onboarding_framework_events
         left join {{ ref('stg_deel_public__legal_entities') }} as entities
             on new_onboarding_framework_events.legal_entity_id = entities.legal_entity_id
-        left join onboarding_type
-            on
-                entities.organization_id = onboarding_type.organization_id
-                and new_onboarding_framework_events.current_step_completed_at >= onboarding_type.first_new_onboarding
 )
 
-select * from final
+select *
+from final

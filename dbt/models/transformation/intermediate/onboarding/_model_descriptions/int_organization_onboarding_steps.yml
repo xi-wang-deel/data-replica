@@ -27,10 +27,6 @@ models:
         data_tests:
           - not_null
 
-      - name: cs_customer_tier
-        description: |
-          {{ doc("int_organization_onboarding_steps__cs_customer_tier") }}
-
       - name: current_step
         description: |
           {{ doc("int_organization_onboarding_steps__current_step") }}
@@ -42,11 +38,3 @@ models:
       - name: organization_created_at
         description: |
           {{ doc("int_organization_onboarding_steps__organization_created_at") }}
-
-      - name: is_new_deel_hr_onboarding
-        description: |
-          {{ doc("int_organization_onboarding_steps__is_new_deel_hr_onboarding") }}
-
-      - name: is_new_set_up_basics_onboarding
-        description: |
-          {{ doc("int_organization_onboarding_steps__is_new_set_up_basics_onboarding") }}

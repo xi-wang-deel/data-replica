@@ -12,99 +12,120 @@ models:
     columns:
       - name: legal_entity_id
         description: |
-          {{ doc("dim_signup_and_onboarding_entities__legal_entity_id") }}
-        data_tests:
-          - unique
-          - not_null
+          {{ doc("int_entity_onboarding_pivoted__legal_entity_id") }}
 
-      - name: organization_id
+      - name: is_activate_payroll_step_completed
         description: |
-          {{ doc("dim_signup_and_onboarding_entities__organization_id") }}
+          {{ doc("int_entity_onboarding_pivoted__is_activate_payroll_step_completed") }}
 
-      - name: checklist_type
+      - name: is_global_payroll_completed
         description: |
-          {{ doc("dim_signup_and_onboarding_entities__checklist_type") }}
+          {{ doc("int_entity_onboarding_pivoted__is_global_payroll_completed") }}
 
-      - name: is_activate_global_payroll_step_completed
+      - name: is_gp_activate_gp_step_completed
         description: |
-          {{ doc("dim_signup_and_onboarding_entities__is_activate_global_payroll_step_completed") }}
+          {{ doc("int_entity_onboarding_pivoted__is_gp_activate_gp_step_completed") }}
 
-      - name: is_add_your_people_step_completed
+      - name: is_gp_add_people_step_completed
         description: |
-          {{ doc("dim_signup_and_onboarding_entities__is_add_your_people_step_completed") }}
+          {{ doc("int_entity_onboarding_pivoted__is_gp_add_people_step_completed") }}
 
-      - name: is_first_payroll_cycle_step_completed
+      - name: is_gp_first_payroll_cycle_step_completed
         description: |
-          {{ doc("dim_signup_and_onboarding_entities__is_first_payroll_cycle_step_completed") }}
+          {{ doc("int_entity_onboarding_pivoted__is_gp_first_payroll_cycle_step_completed") }}
 
-      - name: is_global_payroll_onboarding_completed
+      - name: is_gp_parallel_run_step_completed
         description: |
-          {{ doc("dim_signup_and_onboarding_entities__is_global_payroll_onboarding_completed") }}
+          {{ doc("int_entity_onboarding_pivoted__is_gp_parallel_run_step_completed") }}
 
-      - name: is_parallel_run_step_completed
+      - name: is_gp_pay_deposit_step_completed
         description: |
-          {{ doc("dim_signup_and_onboarding_entities__is_parallel_run_step_completed") }}
+          {{ doc("int_entity_onboarding_pivoted__is_gp_pay_deposit_step_completed") }}
 
-      - name: is_pay_deposit_step_completed
+      - name: is_gp_upload_documents_step_completed
         description: |
-          {{ doc("dim_signup_and_onboarding_entities__is_pay_deposit_step_completed") }}
+          {{ doc("int_entity_onboarding_pivoted__is_gp_upload_documents_step_completed") }}
 
-      - name: is_upload_registration_documents_step_completed
+      - name: is_payroll_activation_completed
         description: |
-          {{ doc("dim_signup_and_onboarding_entities__is_upload_registration_documents_step_completed") }}
+          {{ doc("int_entity_onboarding_pivoted__is_payroll_activation_completed") }}
+
+      - name: is_peo_add_people_step_completed
+        description: |
+          {{ doc("int_entity_onboarding_pivoted__is_peo_add_people_step_completed") }}
+
+      - name: is_peo_post_activation_completed
+        description: |
+          {{ doc("int_entity_onboarding_pivoted__is_peo_post_activation_completed") }}
+
+      - name: is_peo_upload_documents_step_completed
+        description: |
+          {{ doc("int_entity_onboarding_pivoted__is_peo_upload_documents_step_completed") }}
+
+      - name: minutes_in_global_payroll
+        description: |
+          {{ doc("int_entity_onboarding_pivoted__minutes_in_global_payroll") }}
+
+      - name: minutes_in_payroll_activation
+        description: |
+          {{ doc("int_entity_onboarding_pivoted__minutes_in_payroll_activation") }}
+
+      - name: minutes_in_peo_post_activation
+        description: |
+          {{ doc("int_entity_onboarding_pivoted__minutes_in_peo_post_activation") }}
 
       - name: profile_type
         description: |
-          {{ doc("dim_signup_and_onboarding_entities__profile_type") }}
+          {{ doc("int_entity_onboarding_pivoted__profile_type") }}
 
-      - name: activate_global_payroll_step_at
+      - name: activate_payroll_step_at
         description: |
-          {{ doc("dim_signup_and_onboarding_entities__activate_global_payroll_step_at") }}
+          {{ doc("int_entity_onboarding_pivoted__activate_payroll_step_at") }}
 
-      - name: add_your_people_step_at
+      - name: global_payroll_completed_at
         description: |
-          {{ doc("dim_signup_and_onboarding_entities__add_your_people_step_at") }}
+          {{ doc("int_entity_onboarding_pivoted__global_payroll_completed_at") }}
 
-      - name: entity_created_at
+      - name: gp_activate_gp_step_at
         description: |
-          {{ doc("dim_signup_and_onboarding_entities__entity_created_at") }}
+          {{ doc("int_entity_onboarding_pivoted__gp_activate_gp_step_at") }}
 
-      - name: first_payroll_cycle_step_at
+      - name: gp_add_people_step_at
         description: |
-          {{ doc("dim_signup_and_onboarding_entities__first_payroll_cycle_step_at") }}
+          {{ doc("int_entity_onboarding_pivoted__gp_add_people_step_at") }}
 
-      - name: global_payroll_onboarding_completed_at
+      - name: gp_first_payroll_cycle_step_at
         description: |
-          {{ doc("dim_signup_and_onboarding_entities__global_payroll_onboarding_completed_at") }}
+          {{ doc("int_entity_onboarding_pivoted__gp_first_payroll_cycle_step_at") }}
 
-      - name: global_payroll_onboarding_started_at
+      - name: gp_parallel_run_step_at
         description: |
-          {{ doc("dim_signup_and_onboarding_entities__global_payroll_onboarding_started_at") }}
+          {{ doc("int_entity_onboarding_pivoted__gp_parallel_run_step_at") }}
 
-      - name: organization_created_at
+      - name: gp_pay_deposit_step_at
         description: |
-          {{ doc("dim_signup_and_onboarding_entities__organization_created_at") }}
+          {{ doc("int_entity_onboarding_pivoted__gp_pay_deposit_step_at") }}
 
-      - name: parallel_run_step_at
+      - name: gp_upload_documents_step_at
         description: |
-          {{ doc("dim_signup_and_onboarding_entities__parallel_run_step_at") }}
+          {{ doc("int_entity_onboarding_pivoted__gp_upload_documents_step_at") }}
 
-      - name: pay_deposit_step_at
+      - name: legal_entity_created_at
         description: |
-          {{ doc("dim_signup_and_onboarding_entities__pay_deposit_step_at") }}
+          {{ doc("int_entity_onboarding_pivoted__legal_entity_created_at") }}
 
-      - name: upload_registration_documents_step_at
+      - name: payroll_activation_completed_at
         description: |
-          {{ doc("dim_signup_and_onboarding_entities__upload_registration_documents_step_at") }}
+          {{ doc("int_entity_onboarding_pivoted__payroll_activation_completed_at") }}
 
-      - name: is_new_gp_onboarding
+      - name: peo_add_people_step_at
         description: |
-          {{ doc("int_entity_onboarding_steps__is_new_gp_onboarding") }}
+          {{ doc("int_entity_onboarding_pivoted__peo_add_people_step_at") }}
 
-      - name: step_gp_upload_documents_title_step_at
+      - name: peo_post_activation_completed_at
         description: |
-          {{ doc("dim_signup_and_onboarding_entities__step_gp_upload_documents_title_step_at") }}
+          {{ doc("int_entity_onboarding_pivoted__peo_post_activation_completed_at") }}
 
-      - name: is_step_gp_upload_documents_title_step_completed
+      - name: peo_upload_documents_step_at
         description: |
-          {{ doc("dim_signup_and_onboarding_entities__is_step_gp_upload_documents_title_step_completed") }}
+          {{ doc("int_entity_onboarding_pivoted__peo_upload_documents_step_at") }}

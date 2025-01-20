@@ -1000,19 +1000,19 @@ models:
 
       - name: is_onboarding_completed
         description: |
-          {{ doc("dim_signup_and_onboarding_organizations__is_onboarding_completed") }}
+          {{ doc("int_organization_onboarding_pivoted__is_setup_basic_completed") }}
 
       - name: is_deel_hr_onboarding_completed
         description: |
-          {{ doc("dim_signup_and_onboarding_organizations__is_deel_hr_completed") }}
+          {{ doc("int_organization_onboarding_pivoted__is_hris_completed") }}
 
       - name: onboarding_completed_at
         description: |
-          {{ doc("dim_signup_and_onboarding_organizations__onboarding_completed_at") }}
+          {{ doc("int_organization_onboarding_pivoted__setup_basic_completed_at") }}
 
       - name: deel_hr_onboarding_completed_at
         description: |
-          {{ doc("dim_signup_and_onboarding_organizations__deel_hr_completed_at") }}
+          {{ doc("int_organization_onboarding_pivoted__hris_completed_at") }}
 
       - name: deel_it_sdr_owner
         description: |

@@ -1,4 +1,4 @@
--- stg_deel_onboarding__product.sql
+-- stg_deel_onboarding__products.sql
 
 {{
   config(
@@ -52,6 +52,7 @@ with final as (
     from {{ source('deel_onboarding', 'products') }}
     where
         _fivetran_deleted = false
+        and deleted_at is null
 )
 
 select *

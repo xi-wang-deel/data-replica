@@ -7,6 +7,8 @@
     tags = ['daily']
 ) }}
 
+-- ci
+
 with of_line_items as (
     select * from {{ ref('rpt_order_form_line_items') }}
 ),

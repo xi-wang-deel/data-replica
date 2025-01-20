@@ -9,27 +9,17 @@
   )
 }}
 
-{% set steps_raw = dbt_utils.get_column_values(
+{% set steps = dbt_utils.get_column_values(
         table=ref('int_entity_onboarding_steps'),
-        column='lower(current_step)',
+        column='current_step',
         default=['None']
 ) %}
 
-{% set steps_with_cleaned = [] %} -- This is very fragile logic due to upstream Eng changes in product, like a '-' column value. Adding this step as a fix for recurring pipeline errors
-{% for step in steps_raw %}
-    {% set _ = steps_with_cleaned.append({'raw': step, 'cleaned': step.replace('-', '_').replace('.', '_')}) %}
-{% endfor %}
-
-{% set checklist_types_raw = dbt_utils.get_column_values(
+{% set checklist_types = dbt_utils.get_column_values(
         table=ref('int_entity_onboarding_steps'),
         column='checklist_type',
         default=['None']
 ) %}
-
-{% set checklist_types_with_cleaned = [] %} -- This is very fragile logic due to upstream Eng changes in product, like a '-' column value. Adding this step as a fix for recurring pipeline errors
-{% for checklist_type in checklist_types_raw %}
-    {% set _ = checklist_types_with_cleaned.append({'raw': checklist_type, 'cleaned': checklist_type.replace('-', '_').replace('.', '_')}) %}
-{% endfor %}
 
 with entity_data as (
     select
@@ -42,12 +32,11 @@ with entity_data as (
 
 base_steps as (
     select
-        lower(replace(product.product_name, ' ', '_')) as checklist_type,
-        entity_data.legal_entity_id as legal_entity_id,
-        lower(replace(default_step.title, ' ', '_')) as step_name,
+        product.product_slug as checklist_type,
+        entity_data.legal_entity_id,
         step.completed_at as step_completed_at,
-        step.visible as is_step_visible,
-        checklist.completed_at as onboarding_completed_at
+        de_step.is_dismissible,
+        checklist.created_at
     from {{ ref('stg_deel_onboarding__checklists') }} as checklist
         inner join {{ ref('stg_deel_onboarding__active_products') }} as active_product
             on checklist.active_product_id = active_product.active_product_id
@@ -57,121 +46,128 @@ base_steps as (
             on checklist.entity_id = entity_data.entity_id
         inner join {{ ref('stg_deel_onboarding__steps') }} as step
             on checklist.checklist_id = step.checklist_id
-        inner join {{ ref('stg_deel_onboarding__default_steps') }} as default_step
-            on step.default_step_id = default_step.default_step_id
+        inner join {{ ref('stg_deel_onboarding__default_steps') }} as de_step
+            on step.default_step_id = de_step.default_step_id
+    where step.visible
+    -- fetching the most recent checklist (temporary until product finds solution)
+    qualify rank() over (
+        partition by entity_data.legal_entity_id, product.product_slug
+        order by checklist.created_at desc
+    ) = 1
 ),
 
-completed_checklists as (
+steps_completed as ( -- getting the count of mandatory total steps and completed steps for each organization
+    select
+        checklist_type,
+        legal_entity_id,
+        count(case
+            when not is_dismissible then 1
+        end) as total_steps,
+        count(case
+            when step_completed_at is not null and not is_dismissible then 1
+        end) as completed_steps,
+        max(case
+            when not is_dismissible then step_completed_at
+        end) as onboarding_completed_at
+    from base_steps
+    group by checklist_type, legal_entity_id
+),
+
+completed_checklists as ( -- getting the completed mandatory checklists for each organization
     select
         checklist_type,
         legal_entity_id,
         onboarding_completed_at
-    from base_steps
-    where onboarding_completed_at is not null
-),
-
-earliest_step_per_org as (
-    select
-        checklist_type,
-        legal_entity_id,
-        min(step_completed_at::timestamp) as earliest_step_completed_at
-    from base_steps
-    group by checklist_type, legal_entity_id
+    from steps_completed
+    where completed_steps >= total_steps
 ),
 
 pivot_checklist_completions as (
     select
         legal_entity_id,
-        max(case when checklist_type = 'product.global_payroll' then onboarding_completed_at end) as product_global_payroll_completed_at,
-        max(case when checklist_type = 'product.payroll_activation' then onboarding_completed_at end) as product_payroll_activation_completed_at,
-        max(case when checklist_type = 'product.peo_post_activation' then onboarding_completed_at end) as product_peo_post_activation_completed_at
+        {% for checklist_type in checklist_types %}
+            max(case when checklist_type = '{{ checklist_type }}' then onboarding_completed_at end) as {{ checklist_type }}_completed_at
+        {% if not loop.last %}, {% endif %}
+        {% endfor %}
     from completed_checklists
-    group by legal_entity_id
-),
-
-pivot_earliest_step as (
-    select
-        legal_entity_id,
-        max(case
-            when checklist_type = 'product.global_payroll'
-                then earliest_step_completed_at
-        end)
-            as earliest_product_global_payroll_step_completed_at,
-        max(case
-            when checklist_type = 'product.payroll_activation'
-                then earliest_step_completed_at
-        end)
-            as earliest_product_payroll_activation_step_completed_at,
-        max(case
-            when checklist_type = 'product.peo_post_activation'
-                then earliest_step_completed_at
-        end)
-            as earliest_product_peo_post_activation_step_completed_at
-    from earliest_step_per_org
     group by legal_entity_id
 ),
 
 pivot_steps as (
     select
         legal_entity_id,
-        profile_type,
         legal_entity_created_at,
-        {% for step in steps_with_cleaned %}
-            max(case when current_step = '{{ step.raw }}' then current_step_completed_at end) as {{ step.cleaned }}_step_at,
+        profile_type,
+        {% for step in steps %}
+            max(case when current_step = '{{ step }}' then current_step_completed_at end) as {{ step }}_step_at,
         {% endfor %}
-        {% for step in steps_with_cleaned %}
-            {{ step.cleaned }}_step_at is not null as is_{{ step.cleaned }}_step_completed,
+        {% for step in steps %}
+            {{ step }}_step_at is not null as is_{{ step }}_step_completed
+        {% if not loop.last %}, {% endif %}
         {% endfor %}
-        max(is_new_gp_onboarding) as is_new_gp_onboarding
     from
         {{ ref('int_entity_onboarding_steps') }}
-    group by legal_entity_id, legal_entity_created_at, profile_type
+    group by
+        legal_entity_id, legal_entity_created_at, profile_type
 ),
 
-pivot_visible_steps as (
-    select
-        legal_entity_id,
-        {% for step in steps_with_cleaned %}
-            boolor_agg(case when step_name = '{{ step.raw }}' then is_step_visible end) as is_{{ step.cleaned }}_step_visible
-            {% if not loop.last %}, {% endif %}
-        {% endfor %}
-    from
-        base_steps
-    group by legal_entity_id
-),
-
-final as (
+pre_final as (
     select
         pivot_steps.legal_entity_id,
         pivot_steps.profile_type,
         pivot_steps.legal_entity_created_at,
-        pivot_steps.is_new_gp_onboarding,
-        {% for checklist_type in checklist_types_with_cleaned %}
-            pivot_checklist_completions.{{ checklist_type.cleaned }}_completed_at,
+        {% for checklist_type in checklist_types %}
+            pivot_checklist_completions.{{ checklist_type }}_completed_at,
         {% endfor %}
-        {% for checklist_type in checklist_types_with_cleaned %}
-            pivot_checklist_completions.{{ checklist_type.cleaned }}_completed_at is not null as is_{{ checklist_type.cleaned }}_completed,
+        {% for checklist_type in checklist_types %}
+            pivot_checklist_completions.{{ checklist_type }}_completed_at is not null as is_{{ checklist_type }}_completed,
         {% endfor %}
-        {% for checklist_type in checklist_types_with_cleaned %}
-            pivot_earliest_step.earliest_{{ checklist_type.cleaned }}_step_completed_at,
+        {% for step in steps %}
+            pivot_steps.{{ step }}_step_at,
         {% endfor %}
-        {% for step in steps_with_cleaned %}
-            pivot_steps.{{ step.cleaned }}_step_at,
-        {% endfor %}
-        {% for step in steps_with_cleaned %}
-            pivot_steps.is_{{ step.cleaned }}_step_completed,
-        {% endfor %}
-        {% for step in steps_with_cleaned %}
-            pivot_visible_steps.is_{{ step.cleaned }}_step_visible
-            {% if not loop.last %}, {% endif %}
+        {% for step in steps %}
+            pivot_steps.is_{{ step }}_step_completed
+        {% if not loop.last %}, {% endif %}
         {% endfor %}
     from pivot_steps
         left join pivot_checklist_completions
             on pivot_steps.legal_entity_id = pivot_checklist_completions.legal_entity_id
-        left join pivot_earliest_step
-            on pivot_steps.legal_entity_id = pivot_earliest_step.legal_entity_id
-        left join pivot_visible_steps
-            on pivot_steps.legal_entity_id = pivot_visible_steps.legal_entity_id
+),
+
+final as (
+    select
+        legal_entity_id,
+        profile_type,
+        legal_entity_created_at,
+        global_payroll_completed_at,
+        payroll_activation_completed_at,
+        peo_post_activation_completed_at,
+        is_global_payroll_completed,
+        is_payroll_activation_completed,
+        is_peo_post_activation_completed,
+        gp_activate_gp_step_at,
+        activate_payroll_step_at,
+        gp_add_people_step_at,
+        gp_upload_documents_step_at,
+        gp_first_payroll_cycle_step_at,
+        gp_pay_deposit_step_at,
+        gp_parallel_run_step_at,
+        peo_add_people_step_at,
+        peo_upload_documents_step_at,
+        is_gp_activate_gp_step_completed,
+        is_activate_payroll_step_completed,
+        is_gp_add_people_step_completed,
+        is_gp_upload_documents_step_completed,
+        is_gp_first_payroll_cycle_step_completed,
+        is_gp_pay_deposit_step_completed,
+        is_gp_parallel_run_step_completed,
+        is_peo_add_people_step_completed,
+        is_peo_upload_documents_step_completed,
+        datediff(minute, legal_entity_created_at, global_payroll_completed_at) as minutes_in_global_payroll,
+        datediff(minute, legal_entity_created_at, payroll_activation_completed_at) as minutes_in_payroll_activation,
+        datediff(minute, legal_entity_created_at, peo_post_activation_completed_at) as minutes_in_peo_post_activation
+    from pre_final
 )
 
-select * from final
+select *
+from final

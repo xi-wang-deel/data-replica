@@ -7,28 +7,18 @@
   )
 }}
 
-{% set steps_raw = dbt_utils.get_column_values(
+{% set steps = dbt_utils.get_column_values(
         table=ref('int_organization_onboarding_steps'),
-        column='lower(current_step)',
+        column='current_step',
         default=['None']
 ) %}
 
-{% set steps_with_cleaned = [] %} -- This is very fragile logic due to upstream Eng changes in product, like a '-' column value. Adding this step as a fix for recurring pipeline errors
-{% for step in steps_raw %}
-    {% set _ = steps_with_cleaned.append({'raw': step, 'cleaned': step.replace('-', '_').replace('.', '_')}) %}
-{% endfor %}
-
-{% set checklist_types_raw = dbt_utils.get_column_values(
+{% set checklist_types = dbt_utils.get_column_values(
         table=ref('int_organization_onboarding_steps'),
         column='checklist_type',
         where="checklist_type != 'signup_step'",
         default=['None']
 ) %}
-
-{% set checklist_types_with_cleaned = [] %} -- This is very fragile logic due to upstream Eng changes in product, like a '-' column value. Adding this step as a fix for recurring pipeline errors
-{% for checklist_type in checklist_types_raw %}
-    {% set _ = checklist_types_with_cleaned.append({'raw': checklist_type, 'cleaned': checklist_type.replace('-', '_').replace('.', '_')}) %}
-{% endfor %}
 
 with entity_data as (
     select
@@ -41,10 +31,11 @@ with entity_data as (
 
 base_steps as (
     select
-        lower(replace(product.product_name, ' ', '_')) as checklist_type,
+        product.product_slug as checklist_type,
         entity_data.organization_id,
         step.completed_at as step_completed_at,
-        de_step.is_dismissible
+        de_step.is_dismissible,
+        checklist.created_at
     from {{ ref('stg_deel_onboarding__checklists') }} as checklist
         inner join {{ ref('stg_deel_onboarding__active_products') }} as active_product
             on checklist.active_product_id = active_product.active_product_id
@@ -56,22 +47,20 @@ base_steps as (
             on checklist.checklist_id = step.checklist_id
         inner join {{ ref('stg_deel_onboarding__default_steps') }} as de_step
             on step.default_step_id = de_step.default_step_id
-    -- filtering out instances of steps with no completion date when there is a duplicate with a completion date
-    qualify row_number() over (
-        partition by entity_data.organization_id, checklist_type, de_step.title
-        order by decode(step_completed_at, null, 1, 0)
+    where step.visible
+    -- fetching the most recent checklist (temporary until product finds solution)
+    qualify rank() over (
+        partition by entity_data.organization_id, product.product_slug
+        order by checklist.created_at desc
     ) = 1
 ),
 
-mandatory_steps_completed as ( -- getting the count of mandatory total steps and completed steps for each organization
+steps_completed as ( -- getting the count of mandatory total steps and completed steps for each organization
     select
         checklist_type,
         organization_id,
-        -- count only mandatory steps for 'set_up_basics' but all steps for other checklist types
-        -- since 'set_up_basics' has optional steps but most orgs don't complete them
         count(case
-            when checklist_type = 'set_up_basics' and not is_dismissible then 1
-            when checklist_type != 'set_up_basics' then 1
+            when not is_dismissible then 1
         end) as total_steps,
         count(case
             when step_completed_at is not null and not is_dismissible then 1
@@ -83,12 +72,12 @@ mandatory_steps_completed as ( -- getting the count of mandatory total steps and
     group by checklist_type, organization_id
 ),
 
-completed_checklists as ( -- getting the completed checklists for each organization
+completed_checklists as ( -- getting the completed mandatory checklists for each organization
     select
         checklist_type,
         organization_id,
         onboarding_completed_at
-    from mandatory_steps_completed
+    from steps_completed
     where completed_steps >= total_steps
 ),
 
@@ -118,35 +107,14 @@ invoice_data_orgs as ( -- getting the first paid invoice date for each organizat
     group by organization_id
 ),
 
-earliest_step_per_org as ( -- getting the earliest step completed date for each organization
-    select
-        checklist_type,
-        organization_id,
-        min(step_completed_at::timestamp) as earliest_step_completed_at
-    from base_steps
-    group by checklist_type, organization_id
-),
-
 pivot_checklist_completions as (
     select
         organization_id,
-        {% for checklist_type in checklist_types_with_cleaned %}
-            max(case when checklist_type = '{{ checklist_type.raw }}' then onboarding_completed_at end) as {{ checklist_type.cleaned }}_completed_at
+        {% for checklist_type in checklist_types %}
+            max(case when checklist_type = '{{ checklist_type }}' then onboarding_completed_at end) as {{ checklist_type }}_completed_at
         {% if not loop.last %}, {% endif %}
         {% endfor %}
     from completed_checklists
-    group by organization_id
-),
-
-pivot_earliest_step as (
-    select
-        organization_id,
-        {% for checklist_type in checklist_types_with_cleaned %}
-            max(case when checklist_type = '{{ checklist_type.raw }}' then earliest_step_completed_at end)
-                as earliest_{{ checklist_type.cleaned }}_step_completed_at
-        {% if not loop.last %}, {% endif %}
-        {% endfor %}
-    from earliest_step_per_org
     group by organization_id
 ),
 
@@ -155,16 +123,13 @@ pivot_steps as (
         organization_id,
         organization_created_at,
         profile_type,
-        {% for step in steps_with_cleaned %}
-            max(case when current_step = '{{ step.raw }}' then current_step_completed_at end) as {{ step.cleaned }}_step_at,
+        {% for step in steps %}
+            max(case when current_step = '{{ step }}' then current_step_completed_at end) as {{ step }}_step_at,
         {% endfor %}
-        {% for step in steps_with_cleaned %}
-            {{ step.cleaned }}_step_at is not null as is_{{ step.cleaned }}_step_completed,
+        {% for step in steps %}
+            {{ step }}_step_at is not null as is_{{ step }}_step_completed,
         {% endfor %}
-        max(case when current_step = 'first_profile_completed' then current_step_completed_at end) as first_profile_completed_at,
-        max(current_step != 'connect_integrations' and checklist_type = 'set_up_basics' and is_new_setup_basics_onboarding)
-            as is_onboarded_using_new_framework,
-        max(checklist_type = 'deel_hr' and is_new_deel_hr_onboarding) as is_deel_hr_onboarded_using_new_framework
+        max(case when current_step = 'first_profile_completed' then current_step_completed_at end) as first_profile_completed_at
     from
         {{ ref('int_organization_onboarding_steps') }}
     group by
@@ -191,36 +156,24 @@ pre_final as (
         -- 2. if first_profile_completed_at from pivot_steps is not available, use the at_least_one_client_completed_at date
         --    if at least one client belonging to the organization has completed their profile
         --    or onboarding step in their profile onboarding funnel
-        case
-            when pivot_steps.first_profile_completed_at is not null then pivot_steps.first_profile_completed_at
-            when
-                pivot_steps.first_profile_completed_at is null and at_least_one_client.at_least_one_client_completed_at is not null
-                then at_least_one_client.at_least_one_client_completed_at
-        end as signup_completed_at,
-        pivot_steps.is_onboarded_using_new_framework,
-        pivot_steps.is_deel_hr_onboarded_using_new_framework,
+        coalesce(pivot_steps.first_profile_completed_at, at_least_one_client.at_least_one_client_completed_at) as signup_completed_at,
         invoice_data_orgs.first_paid_invoice_at,
-        {% for checklist_type in checklist_types_with_cleaned %}
-            pivot_checklist_completions.{{ checklist_type.cleaned }}_completed_at,
+        {% for checklist_type in checklist_types %}
+            pivot_checklist_completions.{{ checklist_type }}_completed_at,
         {% endfor %}
-        {% for checklist_type in checklist_types_with_cleaned %}
-            pivot_checklist_completions.{{ checklist_type.cleaned }}_completed_at is not null as is_{{ checklist_type.cleaned }}_completed,
+        {% for checklist_type in checklist_types %}
+            pivot_checklist_completions.{{ checklist_type }}_completed_at is not null as is_{{ checklist_type }}_completed,
         {% endfor %}
-        {% for checklist_type in checklist_types_with_cleaned %}
-            pivot_earliest_step.earliest_{{ checklist_type.cleaned }}_step_completed_at,
+        {% for step in steps %}
+            pivot_steps.{{ step }}_step_at,
         {% endfor %}
-        {% for step in steps_with_cleaned %}
-            pivot_steps.{{ step.cleaned }}_step_at,
-        {% endfor %}
-        {% for step in steps_with_cleaned %}
-            pivot_steps.is_{{ step.cleaned }}_step_completed
+        {% for step in steps %}
+            pivot_steps.is_{{ step }}_step_completed
         {% if not loop.last %}, {% endif %}
         {% endfor %}
     from pivot_steps
         left join pivot_checklist_completions
             on pivot_steps.organization_id = pivot_checklist_completions.organization_id
-        left join pivot_earliest_step
-            on pivot_steps.organization_id = pivot_earliest_step.organization_id
         left join invoice_data_orgs
             on pivot_steps.organization_id = invoice_data_orgs.organization_id
         left join at_least_one_client
@@ -233,53 +186,46 @@ final as (
         organization_created_at,
         profile_type,
         signup_completed_at,
-        is_onboarded_using_new_framework,
-        is_deel_hr_onboarded_using_new_framework,
         first_paid_invoice_at,
-        product_setup_basic_completed_at,
-        product_hris_completed_at,
-        product_hris_activation_list_completed_at,
-        is_product_setup_basic_completed,
-        is_product_hris_completed,
-        is_product_hris_activation_list_completed,
-        earliest_product_setup_basic_step_completed_at,
-        earliest_product_hris_step_completed_at,
-        earliest_product_hris_activation_list_step_completed_at,
-        step_basic_create_client_account_title_step_at,
+        setup_basic_completed_at,
+        hris_completed_at,
+        hris_activation_list_completed_at,
+        is_setup_basic_completed,
+        is_hris_completed,
+        is_hris_activation_list_completed,
+        basic_create_client_account_step_at,
         first_user_verified_step_at,
         first_team_created_step_at,
-        step_basic_company_details_title_step_at,
+        basic_company_details_step_at,
         first_profile_completed_step_at,
-        step_basic_add_people_title_step_at,
-        step_deel_hr_setup_time_off_title_step_at,
-        step_basic_setup_payment_title_step_at,
-        step_deel_hr_add_people_title_step_at,
+        basic_add_people_step_at,
+        deel_hr_setup_time_off_step_at,
+        basic_setup_payment_step_at,
+        deel_hr_add_people_step_at,
         first_personal_details_completed_step_at,
-        connect_integrations_step_at,
-        set_your_org_structure_step_at,
-        step_hris_activation_setup_time_off_title_step_at,
-        step_hris_activation_add_more_people_title_step_at,
-        step_hris_activation_create_workflow_title_step_at,
-        step_hris_activation_customize_worker_data_title_step_at,
-        step_hris_activation_setup_worker_relations_title_step_at,
-        is_step_basic_create_client_account_title_step_completed,
+        hris_activation_setup_time_off_step_at,
+        hris_activation_add_more_people_step_at,
+        hris_activation_create_workflow_step_at,
+        hris_activation_customize_worker_data_step_at,
+        is_basic_create_client_account_step_completed,
         is_first_user_verified_step_completed,
         is_first_team_created_step_completed,
-        is_step_basic_company_details_title_step_completed,
+        is_basic_company_details_step_completed,
         is_first_profile_completed_step_completed,
-        is_step_basic_add_people_title_step_completed,
-        is_step_deel_hr_setup_time_off_title_step_completed,
-        is_step_basic_setup_payment_title_step_completed,
-        is_step_deel_hr_add_people_title_step_completed,
+        is_basic_add_people_step_completed,
+        is_deel_hr_setup_time_off_step_completed,
+        is_basic_setup_payment_step_completed,
+        is_deel_hr_add_people_step_completed,
         is_first_personal_details_completed_step_completed,
-        is_connect_integrations_step_completed,
-        is_set_your_org_structure_step_completed,
-        is_step_hris_activation_setup_time_off_title_step_completed,
-        is_step_hris_activation_add_more_people_title_step_completed,
-        is_step_hris_activation_create_workflow_title_step_completed,
-        is_step_hris_activation_customize_worker_data_title_step_completed,
-        is_step_hris_activation_setup_worker_relations_title_step_completed
-   from pre_final
+        is_hris_activation_setup_time_off_step_completed,
+        is_hris_activation_add_more_people_step_completed,
+        is_hris_activation_create_workflow_step_completed,
+        is_hris_activation_customize_worker_data_step_completed,
+        datediff(minute, signup_completed_at, setup_basic_completed_at) as minutes_in_onboarding,
+        datediff(minute, signup_completed_at, hris_completed_at) as minutes_in_deel_hr,
+        datediff(day, first_paid_invoice_at, setup_basic_completed_at) <= 30 as is_activated_30days_after_onboarding,
+        datediff(day, first_paid_invoice_at, setup_basic_completed_at) <= 60 as is_activated_60days_after_onboarding
+    from pre_final
 )
 
 select *

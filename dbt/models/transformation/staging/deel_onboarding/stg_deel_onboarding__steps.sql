@@ -45,6 +45,8 @@ with final as (
     from {{ source('deel_onboarding', 'steps') }}
     where
         _fivetran_deleted = false
+        and
+        deleted_at is null
 )
 
 select *

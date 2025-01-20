@@ -16,8 +16,6 @@ with step_durations as (
         checklist_type,
         current_step_completed_at,
         organization_created_at,
-        is_new_setup_basics_onboarding,
-        is_new_deel_hr_onboarding,
         'organization' as profile_type,
         lag(current_step) over (partition by organization_id, checklist_type order by current_step_completed_at asc) as previous_step,
         lag(current_step_completed_at)
@@ -39,8 +37,6 @@ final as (
         checklist_type,
         current_step_completed_at,
         organization_created_at,
-        is_new_setup_basics_onboarding,
-        is_new_deel_hr_onboarding,
         profile_type,
         previous_step,
         previous_step_completed_at,

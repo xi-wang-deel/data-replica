@@ -50,10 +50,10 @@ signup_completed as (
     union all
 
     select
-        date_trunc(week, fo.first_profile_completed_step_at) as date,
+        date_trunc(week, fo.signup_completed_at) as date,
         fo.profile_type,
         coalesce(bo.cs_customer_tier, 'no tier') as tier,
-        count(distinct case when fo.first_profile_completed_step_at is not null then fo.organization_id end) as count_signup_completed
+        count(distinct case when fo.signup_completed_at is not null then fo.organization_id end) as count_signup_completed
     from {{ ref('int_organization_onboarding_pivoted') }} as fo
         left join {{ ref('base_organization') }} as bo
             on fo.organization_id = bo.organization_id
@@ -72,10 +72,10 @@ onboarded as (
     union all
 
     select
-        date_trunc(week, fo.product_setup_basic_completed_at) as date,
+        date_trunc(week, fo.setup_basic_completed_at) as date,
         fo.profile_type,
         coalesce(bo.cs_customer_tier, 'no tier') as tier,
-        count(distinct case when fo.product_setup_basic_completed_at is not null then fo.organization_id end) as count_onboarded_orgs
+        count(distinct case when fo.setup_basic_completed_at is not null then fo.organization_id end) as count_onboarded_orgs
     from {{ ref('int_organization_onboarding_pivoted') }} as fo
         left join {{ ref('base_organization') }} as bo
             on fo.organization_id = bo.organization_id

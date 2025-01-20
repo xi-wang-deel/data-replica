@@ -1,0 +1,109 @@
+# int_contract_onboarding_pivoted
+
+{% docs int_contract_onboarding_pivoted__contract_oid %}
+Hashed ID for the contract, used on Deel Platform.Unique identifier of the contract and FK to other tables.
+{% enddocs %}
+
+{% docs int_contract_onboarding_pivoted__is_contractor_complete_custom_fields_step_completed %}
+Boolean for step completion
+{% enddocs %}
+
+{% docs int_contract_onboarding_pivoted__is_contractor_complete_your_background_check_step_completed %}
+Boolean for step completion
+{% enddocs %}
+
+{% docs int_contract_onboarding_pivoted__is_contractor_create_a_contract_step_completed %}
+Boolean for step completion
+{% enddocs %}
+
+{% docs int_contract_onboarding_pivoted__is_contractor_onboarding_completed %}
+Boolean for checklist completion
+{% enddocs %}
+
+{% docs int_contract_onboarding_pivoted__is_contractor_sign_contractor_wallet_agreement_step_completed %}
+Boolean for step completion
+{% enddocs %}
+
+{% docs int_contract_onboarding_pivoted__is_contractor_sign_up_to_deel_step_completed %}
+Boolean for step completion
+{% enddocs %}
+
+{% docs int_contract_onboarding_pivoted__is_contractor_sign_your_contract_step_completed %}
+Boolean for step completion
+{% enddocs %}
+
+{% docs int_contract_onboarding_pivoted__is_contractor_submit_additional_details_step_completed %}
+Boolean for step completion
+{% enddocs %}
+
+{% docs int_contract_onboarding_pivoted__is_contractor_upload_compliance_documents_step_completed %}
+Boolean for step completion
+{% enddocs %}
+
+{% docs int_contract_onboarding_pivoted__is_contractor_verify_your_identity_step_completed %}
+Boolean for step completion
+{% enddocs %}
+
+{% docs int_contract_onboarding_pivoted__is_contractor_verify_your_shareholders_step_completed %}
+Boolean for step completion
+{% enddocs %}
+
+{% docs int_contract_onboarding_pivoted__is_migrated %}
+Boolean for the record being migrated from the previous onboarding db
+{% enddocs %}
+
+{% docs int_contract_onboarding_pivoted__minutes_in_contractor_onboarding %}
+minutes to complete checklist
+{% enddocs %}
+
+{% docs int_contract_onboarding_pivoted__profile_type %}
+Profile type of the record
+{% enddocs %}
+
+{% docs int_contract_onboarding_pivoted__contract_created_at %}
+Timestamp of contract creation
+{% enddocs %}
+
+{% docs int_contract_onboarding_pivoted__contractor_complete_custom_fields_step_at %}
+timestamp of step completion
+{% enddocs %}
+
+{% docs int_contract_onboarding_pivoted__contractor_complete_your_background_check_step_at %}
+timestamp of step completion
+{% enddocs %}
+
+{% docs int_contract_onboarding_pivoted__contractor_create_a_contract_step_at %}
+timestamp of step completion
+{% enddocs %}
+
+{% docs int_contract_onboarding_pivoted__contractor_onboarding_completed_at %}
+timestamp of checklist completion
+{% enddocs %}
+
+{% docs int_contract_onboarding_pivoted__contractor_sign_contractor_wallet_agreement_step_at %}
+timestamp of step completion
+{% enddocs %}
+
+{% docs int_contract_onboarding_pivoted__contractor_sign_up_to_deel_step_at %}
+timestamp of step completion
+{% enddocs %}
+
+{% docs int_contract_onboarding_pivoted__contractor_sign_your_contract_step_at %}
+timestamp of step completion
+{% enddocs %}
+
+{% docs int_contract_onboarding_pivoted__contractor_submit_additional_details_step_at %}
+timestamp of step completion
+{% enddocs %}
+
+{% docs int_contract_onboarding_pivoted__contractor_upload_compliance_documents_step_at %}
+timestamp of step completion
+{% enddocs %}
+
+{% docs int_contract_onboarding_pivoted__contractor_verify_your_identity_step_at %}
+timestamp of step completion
+{% enddocs %}
+
+{% docs int_contract_onboarding_pivoted__contractor_verify_your_shareholders_step_at %}
+timestamp of step completion
+{% enddocs %}

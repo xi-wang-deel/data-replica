@@ -1,0 +1,73 @@
+version: 2
+
+models:
+
+  - name: dim_signup_and_onboarding_contract_steps
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+        Data Owner: Orest Tokovenko, Deel HR, Engage & Onboarding
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: Rafael Henrique Onboarding Team
+        
+        dimensional model which tracks current and previous historical onboarding steps for each contract
+
+    columns:
+      - name: onboarding_step_id
+        description: |
+          {{ doc("int_contract_checklist_onboarding_steps__onboarding_step_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_oid
+        description: |
+          {{ doc("int_contract_checklist_onboarding_steps__contract_oid") }}
+
+      - name: checklist_type
+        description: |
+          {{ doc("int_contract_checklist_onboarding_steps__checklist_type") }}
+
+      - name: current_step
+        description: |
+          {{ doc("int_contract_checklist_onboarding_steps__current_step") }}
+
+      - name: profile_type
+        description: |
+          {{ doc("int_contract_checklist_onboarding_steps__profile_type") }}
+
+      - name: current_step_completed_at
+        description: |
+          {{ doc("int_contract_checklist_onboarding_steps__current_step_completed_at") }}
+
+      - name: contract_created_at
+        description: |
+          {{ doc("int_contract_checklist_onboarding_steps__contract_created_at") }}
+
+      - name: groups_minutes_spent_on_each_step
+        description: |
+          {{ doc("dim_signup_and_onboarding_contract_steps__groups_minutes_spent_on_each_step") }}
+
+      - name: groups_minutes_spent_on_each_step_number
+        description: |
+          {{ doc("dim_signup_and_onboarding_contract_steps__groups_minutes_spent_on_each_step_number") }}
+
+      - name: minutes_spent_at_each_step
+        description: |
+          {{ doc("dim_signup_and_onboarding_contract_steps__minutes_spent_at_each_step") }}
+
+      - name: previous_step
+        description: |
+          {{ doc("dim_signup_and_onboarding_contract_steps__previous_step") }}
+
+      - name: seconds_spent_at_each_step
+        description: |
+          {{ doc("dim_signup_and_onboarding_contract_steps__seconds_spent_at_each_step") }}
+
+      - name: total_time_spent_on_all_steps
+        description: |
+          {{ doc("dim_signup_and_onboarding_contract_steps__total_time_spent_on_all_steps") }}
+
+      - name: previous_step_completed_at
+        description: |
+          {{ doc("dim_signup_and_onboarding_contract_steps__previous_step_completed_at") }}

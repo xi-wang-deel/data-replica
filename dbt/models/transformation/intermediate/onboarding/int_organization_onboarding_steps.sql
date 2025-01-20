@@ -34,9 +34,9 @@ with base_org_events as ( -- obtaining the setup onboarding steps (these must be
 new_onboarding_framework_org_events as ( -- obtaining the onboarding steps from the new onboarding framework as well as the checklist type (e.g. Set up basics, Global Payroll, Deel HR)
     select
         entity.external_id as organization_id,
-        lower(replace(default_step.title, ' ', '_')) as current_step,
+        default_step.slug as current_step,
         step.completed_at::timestamp as current_step_completed_at,
-        lower(replace(product.product_name, ' ', '_')) as checklist_type
+        product.product_slug as checklist_type
     from {{ ref('stg_deel_onboarding__checklists') }} as checklist
         inner join {{ ref('stg_deel_onboarding__steps') }} as step
             on checklist.checklist_id = step.checklist_id
@@ -52,12 +52,13 @@ new_onboarding_framework_org_events as ( -- obtaining the onboarding steps from 
         lower(step.status) = 'done'
         and step.completed_at::timestamp is not null
         and lower(entity.type) = 'organization'
-    -- fetching the most recent step
+        and step.visible
+    -- fetching the most recent checklist (temporary until product finds solution)
     qualify
-        row_number()
+        rank()
             over (
-                partition by entity.external_id, default_step.title
-                order by coalesce(step.created_at::timestamp, checklist.completed_at::timestamp) asc
+                partition by product.product_slug, entity.external_id
+                order by checklist.created_at desc
             )
         = 1
 ),
@@ -68,20 +69,6 @@ all_events as ( -- combining the setup steps with the new onboarding framework s
     select * from new_onboarding_framework_org_events
 ),
 
-onboarding_type as (
-    select
-        organization_id,
-        max(iff(product = 'deel hr', 1, 0)) = 1 as deel_hr_new,
-        max(iff(product = 'setup basics', 1, 0)) = 1 as sub_new,
-        min(event_at) as first_new_onboarding
-    from
-        {{ ref('int_amplitude_events') }}
-    where
-        event_action = 'View Product Recommendation'
-    group by
-        1
-),
-
 final as (
     select
         {{ dbt_utils.generate_surrogate_key(['all_events.organization_id','all_events.current_step']) }} as onboarding_step_id,
@@ -90,19 +77,10 @@ final as (
         all_events.current_step,
         all_events.current_step_completed_at,
         all_events.checklist_type,
-        dor.platform_created_at::timestamp_ntz as organization_created_at,
-
-        coalesce(ot.sub_new, false) as is_new_setup_basics_onboarding,
-        coalesce(ot.deel_hr_new, false) as is_new_deel_hr_onboarding
-
-
+        dor.platform_created_at::timestamp_ntz as organization_created_at
     from all_events
         left join {{ ref('base_organization') }} as dor
             on all_events.organization_id = dor.organization_id
-        left join onboarding_type as ot
-            on
-                all_events.organization_id = ot.organization_id
-                and all_events.current_step_completed_at >= ot.first_new_onboarding
 )
 
 select * from final

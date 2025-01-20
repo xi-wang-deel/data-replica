@@ -4,9 +4,127 @@ models:
   - name: int_entity_onboarding_pivoted
     config:
       group: deelhr_engage_onboarding
+
     columns:
       - name: legal_entity_id
-        description: 'unique key'
+        description: |
+          {{ doc("int_entity_onboarding_pivoted__legal_entity_id") }}
         data_tests:
           - unique
           - not_null
+
+      - name: is_activate_payroll_step_completed
+        description: |
+          {{ doc("int_entity_onboarding_pivoted__is_activate_payroll_step_completed") }}
+
+      - name: is_global_payroll_completed
+        description: |
+          {{ doc("int_entity_onboarding_pivoted__is_global_payroll_completed") }}
+
+      - name: is_gp_activate_gp_step_completed
+        description: |
+          {{ doc("int_entity_onboarding_pivoted__is_gp_activate_gp_step_completed") }}
+
+      - name: is_gp_add_people_step_completed
+        description: |
+          {{ doc("int_entity_onboarding_pivoted__is_gp_add_people_step_completed") }}
+
+      - name: is_gp_first_payroll_cycle_step_completed
+        description: |
+          {{ doc("int_entity_onboarding_pivoted__is_gp_first_payroll_cycle_step_completed") }}
+
+      - name: is_gp_parallel_run_step_completed
+        description: |
+          {{ doc("int_entity_onboarding_pivoted__is_gp_parallel_run_step_completed") }}
+
+      - name: is_gp_pay_deposit_step_completed
+        description: |
+          {{ doc("int_entity_onboarding_pivoted__is_gp_pay_deposit_step_completed") }}
+
+      - name: is_gp_upload_documents_step_completed
+        description: |
+          {{ doc("int_entity_onboarding_pivoted__is_gp_upload_documents_step_completed") }}
+
+      - name: is_payroll_activation_completed
+        description: |
+          {{ doc("int_entity_onboarding_pivoted__is_payroll_activation_completed") }}
+
+      - name: is_peo_add_people_step_completed
+        description: |
+          {{ doc("int_entity_onboarding_pivoted__is_peo_add_people_step_completed") }}
+
+      - name: is_peo_post_activation_completed
+        description: |
+          {{ doc("int_entity_onboarding_pivoted__is_peo_post_activation_completed") }}
+
+      - name: is_peo_upload_documents_step_completed
+        description: |
+          {{ doc("int_entity_onboarding_pivoted__is_peo_upload_documents_step_completed") }}
+
+      - name: minutes_in_global_payroll
+        description: |
+          {{ doc("int_entity_onboarding_pivoted__minutes_in_global_payroll") }}
+
+      - name: minutes_in_payroll_activation
+        description: |
+          {{ doc("int_entity_onboarding_pivoted__minutes_in_payroll_activation") }}
+
+      - name: minutes_in_peo_post_activation
+        description: |
+          {{ doc("int_entity_onboarding_pivoted__minutes_in_peo_post_activation") }}
+
+      - name: profile_type
+        description: |
+          {{ doc("int_entity_onboarding_pivoted__profile_type") }}
+
+      - name: activate_payroll_step_at
+        description: |
+          {{ doc("int_entity_onboarding_pivoted__activate_payroll_step_at") }}
+
+      - name: global_payroll_completed_at
+        description: |
+          {{ doc("int_entity_onboarding_pivoted__global_payroll_completed_at") }}
+
+      - name: gp_activate_gp_step_at
+        description: |
+          {{ doc("int_entity_onboarding_pivoted__gp_activate_gp_step_at") }}
+
+      - name: gp_add_people_step_at
+        description: |
+          {{ doc("int_entity_onboarding_pivoted__gp_add_people_step_at") }}
+
+      - name: gp_first_payroll_cycle_step_at
+        description: |
+          {{ doc("int_entity_onboarding_pivoted__gp_first_payroll_cycle_step_at") }}
+
+      - name: gp_parallel_run_step_at
+        description: |
+          {{ doc("int_entity_onboarding_pivoted__gp_parallel_run_step_at") }}
+
+      - name: gp_pay_deposit_step_at
+        description: |
+          {{ doc("int_entity_onboarding_pivoted__gp_pay_deposit_step_at") }}
+
+      - name: gp_upload_documents_step_at
+        description: |
+          {{ doc("int_entity_onboarding_pivoted__gp_upload_documents_step_at") }}
+
+      - name: legal_entity_created_at
+        description: |
+          {{ doc("int_entity_onboarding_pivoted__legal_entity_created_at") }}
+
+      - name: payroll_activation_completed_at
+        description: |
+          {{ doc("int_entity_onboarding_pivoted__payroll_activation_completed_at") }}
+
+      - name: peo_add_people_step_at
+        description: |
+          {{ doc("int_entity_onboarding_pivoted__peo_add_people_step_at") }}
+
+      - name: peo_post_activation_completed_at
+        description: |
+          {{ doc("int_entity_onboarding_pivoted__peo_post_activation_completed_at") }}
+
+      - name: peo_upload_documents_step_at
+        description: |
+          {{ doc("int_entity_onboarding_pivoted__peo_upload_documents_step_at") }}

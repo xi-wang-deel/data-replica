@@ -157,10 +157,10 @@ count_country_eor_by_org as (
 organization_onboarding as (
     select
         organization_id,
-        onboarding_completed_at::timestamp_ntz as onboarding_completed_at,
-        product_hris_completed_at::timestamp_ntz as deel_hr_onboarding_completed_at,
-        is_onboarding_completed,
-        is_product_hris_completed as is_deel_hr_onboarding_completed
+        setup_basic_completed_at::timestamp_ntz as onboarding_completed_at,
+        hris_completed_at::timestamp_ntz as deel_hr_onboarding_completed_at,
+        is_setup_basic_completed as is_onboarding_completed,
+        is_hris_completed as is_deel_hr_onboarding_completed
     from {{ ref('dim_signup_and_onboarding_organizations') }}
 ),
 

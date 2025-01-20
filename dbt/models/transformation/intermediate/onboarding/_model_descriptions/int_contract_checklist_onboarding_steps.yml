@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: int_contract_checklist_onboarding_steps
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+      Intermediate table for the contract onboarding steps
+
+    columns:
+      - name: onboarding_step_id
+        description: |
+          {{ doc("int_contract_checklist_onboarding_steps__onboarding_step_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_oid
+        description: |
+          {{ doc("int_contract_checklist_onboarding_steps__contract_oid") }}
+
+      - name: checklist_type
+        description: |
+          {{ doc("int_contract_checklist_onboarding_steps__checklist_type") }}
+
+      - name: current_step
+        description: |
+          {{ doc("int_contract_checklist_onboarding_steps__current_step") }}
+
+      - name: is_migrated
+        description: |
+          {{ doc("int_contract_checklist_onboarding_steps__is_migrated") }}
+
+      - name: profile_type
+        description: |
+          {{ doc("int_contract_checklist_onboarding_steps__profile_type") }}
+
+      - name: contract_created_at
+        description: |
+          {{ doc("int_contract_checklist_onboarding_steps__contract_created_at") }}
+
+      - name: current_step_completed_at
+        description: |
+          {{ doc("int_contract_checklist_onboarding_steps__current_step_completed_at") }}

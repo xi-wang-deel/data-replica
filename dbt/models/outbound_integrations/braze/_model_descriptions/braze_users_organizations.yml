@@ -300,11 +300,11 @@ models:
 
       - name: onboarding_completed_at
         description: |
-          {{ doc("dim_signup_and_onboarding_organizations__onboarding_completed_at") }}
+          {{ doc("int_organization_onboarding_pivoted__setup_basic_completed_at") }}
 
       - name: deel_hr_onboarding_completed_at
         description: |
-          {{ doc("dim_signup_and_onboarding_organizations__deel_hr_completed_at") }}
+          {{ doc("int_organization_onboarding_pivoted__hris_completed_at") }}
 
       - name: legal_entity_country_list
         description: |

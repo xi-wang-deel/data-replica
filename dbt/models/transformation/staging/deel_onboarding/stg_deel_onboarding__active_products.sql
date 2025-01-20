@@ -36,6 +36,8 @@ with final as (
     from {{ source('deel_onboarding', 'active_products') }}
     where
         _fivetran_deleted = false
+        and
+        deleted_at is null
 )
 
 select *
