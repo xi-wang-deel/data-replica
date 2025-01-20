@@ -6,17 +6,15 @@
     tags = ['daily']
 ) }}
 
-with final as (
+with targets as (
     select
-        {{ dbt_utils.generate_surrogate_key(['to_date(month)', 'region', 'sub_region', 'segment', 'sub_segment',
-            'qualifying_source', 'lower(product)']) }} as unique_key,
         -- Timestamps
         to_date(month) as target_month,
         -- Strings
         region,
         sub_region,
         segment,
-        sub_segment,
+        coalesce(sub_segment, segment) as sub_segment,
         iff(qualifying_source = 'Other', 'no_qualifying_source_category_attributed', qualifying_source) as qualifying_source_category,
         lower(product) as primary_product_code,
         -- Numerics
@@ -26,6 +24,14 @@ with final as (
         coalesce(cross_sell_mrr, 0) as expected_mrr_cross_sell_target
     from {{ source('google_sheets', 'horseman_subregion_sqo_targets_2025') }}
     where plan_version = '2025-01-01'
+),
+
+final as (
+    select
+        {{ dbt_utils.generate_surrogate_key(['target_month', 'region', 'sub_region', 'segment', 'sub_segment',
+            'qualifying_source_category', 'primary_product_code']) }} as unique_key,
+        *
+    from targets
 )
 
 select *

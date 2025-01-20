@@ -6,10 +6,8 @@
     tags = ['daily']
 ) }}
 
-with final as (
+with targets as (
     select
-        {{ dbt_utils.generate_surrogate_key(['to_date(month)', 'region', 'sub_region', 'segment', 'sub_segment', 'product']) }} as unique_key,
-
         -- Timestamps
         to_date(month) as target_month,
 
@@ -17,7 +15,7 @@ with final as (
         region,
         sub_region,
         segment,
-        sub_segment,
+        coalesce(sub_segment, segment) as sub_segment,
         lower(product) as primary_product_code,
 
         -- Numerics
@@ -28,6 +26,14 @@ with final as (
         coalesce(expansion_revenue, 0) as revenue_expansion_target
     from {{ source('google_sheets', 'subregion_revenue_targets_2025') }}
     where plan_version = '2025-01-01'
+),
+
+final as (
+    select
+        {{ dbt_utils.generate_surrogate_key(['target_month', 'region', 'sub_region', 'segment', 'sub_segment',
+            'primary_product_code']) }} as unique_key,
+        *
+    from targets
 )
 
 select *
