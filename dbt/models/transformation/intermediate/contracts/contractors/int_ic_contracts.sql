@@ -5,14 +5,11 @@
     unique_key = 'contract_id',
     schema = 'contracts',
     tags = ['daily']
-  )
+  ) 
 }}
+-- daily tag for now 
 
--- daily tag for now
-
-with
-
-active_work_statements as (
+with active_work_statements as (
     select
         contract_id,
         rate,
@@ -27,8 +24,8 @@ contract_tags as (
     select
         etc.contract_id,
         array_agg(distinct tc.name) as contract_level_tags
-    from transformation.stg_deel_public.stg_deel_public__entity_tags as etc
-        inner join transformation.stg_deel_public.stg_deel_public__tags as tc
+    from {{ ref('stg_deel_public__entity_tags') }} as etc
+        inner join {{ ref('stg_deel_public__tags') }} as tc
             on etc.tag_id = tc.id
     group by etc.contract_id
 ),
@@ -37,8 +34,8 @@ organization_tags as (
     select
         eto.organization_id,
         array_agg(distinct tagso.name) as organization_level_tags
-    from transformation.stg_deel_public.stg_deel_public__entity_tags as eto
-        inner join transformation.stg_deel_public.stg_deel_public__tags as tagso
+    from {{ ref('stg_deel_public__entity_tags') }} as eto
+        inner join {{ ref('stg_deel_public__tags') }} as tagso
             on eto.tag_id = tagso.id
     group by eto.organization_id
 ),
@@ -47,88 +44,45 @@ profile_tags as (
     select
         etp.profile_id as worker_profile_id,
         array_agg(distinct tp.name) as profile_level_tags
-    from transformation.stg_deel_public.stg_deel_public__entity_tags as etp
-        inner join transformation.stg_deel_public.stg_deel_public__tags as tp
+    from {{ ref('stg_deel_public__entity_tags') }} as etp
+        inner join {{ ref('stg_deel_public__tags') }} as tp
             on etp.tag_id = tp.id
     group by etp.profile_id
 ),
 
 base_contracts as (
     select
+        -- Fields taken directly from int_contracts
+        {{ dbt_utils.star(from=ref('int_contracts'), 
+            except=['eor_employee_contract_id', 'eor_employee_contract_oid', 'eor_contract_id', 'eor_id', 'worker_country_id',
+                'client_country_id', 'org_country_id', 'eor_team_id', 'payroll_legal_entity_id', 'current_tags,' 'national_register_number', 'is_usp_embedded_contract',
+                'eor_employee_contract_admin_dash_link', 'eor_signature_on_sow', 'eor_has_work_visa', 'eor_start_date_buffer'
+                'time_to_countersign_eor_ea', 'eor_signed_sow_at', 'eor_signed_ea_at', 'eor_expected_pay_date', 'eor_employee_additional_information_reviewed_at',
+                'eor_probation_period', 'eor_country_specific_check_items_done', 'job_title', 'worker_name', 'worker_country', 'worker_country_full_name', 'worker_country_common_name',
+                'worker_country_official_name', 'worker_country_official_name', 'worker_country_deel_region', 'worker_country_sub_region',
+                'worker_legal_company_name', 'worker_company_country', 'worker_job_title', 'client_country', 'client_country_full_name',
+                'client_deel_region', 'client_sub_region', 'client_legal_company_name', 'client_company_country', 'is_salary_insight_match', 'confidence', 'eor_signature_on_ea',  'employment_state_final',
+                'employment_country', 'employment_country_full_name', 'employment_country_common_name', 'employment_country_official_name', 'employment_country_deel_region'
+                'employment_country_sub_region', 'company_name', 'legal_company_name_clean', 'legal_entity_country_code', 'organization_country_code', 'org_country_full_name',
+                'org_country_common_name','org_country_official_name', 'org_country_deel_region', 'org_country_sub_region', 'eor_has_mobility_management_fee_revenue', 'is_abandoned_contract'], 
+            relation_alias = 'c') 
+        }},
 
-        -- IDs
-        contract.contract_id,
-        contract.contract_oid,
-        contract.client_legal_entity_id,
-        contract.contract_owning_legal_entity_id,
-        contract.creator_profile_id,
-        contract.team_id,
-        contract.organization_id,
-        contract.account_id,
-        contract.account_owner_id,
-        contract.custom_template_id,
-        contract.hris_profile_id,
-        contract.worker_profile_id,
-        contract.worker_user_id,
-        contract.client_profile_id,
-        contract.client_user_id,
-        contract.msa_unique_key,
-        contract.msa_contract_id,
-        contract.msa_document_id,
-        contract.template_id,
-        contract.job_title_id,
-        contract.seniority_id,
-        contract.termination_id,
-        contract.termination_reason_id,
-        contract.termination_impact_id,
-
-
-        -- Contract Core Info
-        contract.contract_type,
-        contract.contract_type_group,
-        contract.contract_type_main,
-        contract.admin_dash_link,
-        contract.status,
-        contract.is_active_now,
-        contract.name as contract_name,
-        contract.contract_state,
-        contract.contract_country,
-        contract.client_legal_entity_country,
-        contract.contract_owning_legal_entity_country,
-        coalesce(worker_profile.name, concat(worker_profile.first_name, worker_profile.middle_name, worker_profile.last_name)) as worker_name,
-        contract.invited_worker_email,
-        worker_profile.profile_type as worker_profile_type,
-        contract.worker_signature,
-        contract.worker_signed_at,
-        client_profile.email as client_email,
-        le.name as client_entity,
-        o.name as client_organization,
-        t.name as client_group,
-        contract.client_signature,
-        contract.client_signed_at,
+        -- Contract details
         creator_profile.email as contract_creator_email,
-        contract.pdf,
-        contract.job_title_name,
-        seniority.seniority_name,
-        contract.description as scope,
-        contract.last_status_updated_at,
-        contract.created_at,
-        contract.created_date_category,
-        contract.start_date,
-        contract.activated_at,
-        contract.deactivated_at,
-        contract.expected_end_date as scheduled_termination_date,
-        contract.actual_end_date as actual_termination_date,
-        contract.end_date, --?
         saasfee.amount as contract_price,
         saasfee.type as contract_price_type,
         saasfee.trial_end_at as trial_end_at,
+
+        -- Client fields
+        le.name as client_entity,
+        o.name as client_organization,
+        t.name as client_group,
 
         -- Payment details
         ws.rate,
         ws.currency,
         ws.scale,
-        ws.cycle_scale,
 
         -- Tags in Admin Platform
         ct.contract_level_tags,
@@ -136,60 +90,52 @@ base_contracts as (
         pt.profile_level_tags,
 
         -- Worker Profile Details
-        contract.worker_first_name,
-        contract.worker_last_name,
-        contract.worker_citizen_country,
-        contract.worker_residential_country,
-        contract.worker_tax_residence_country,
-        contract.is_working_remotely,
-        contract.worker_created_at,
-        contract.worker_email_onboarded_at,
-        contract.worker_last_login_at,
+        coalesce(worker_profile.name, concat(worker_profile.first_name, worker_profile.middle_name, worker_profile.last_name)) as worker_name,
         screening_sanctions.status as sanctions_screening_status,
         screening_personal.status as personal_kyc_screening_status
 
 
     from
-        {{ ref('int_contracts') }} as contract
+        {{ ref('int_contracts') }} as c
         -- Join to staging layer
         left join {{ ref('stg_deel_public__profile') }} as client_profile
-            on contract.client_profile_id = client_profile.profile_id
+            on c.client_profile_id = client_profile.profile_id
         left join {{ ref('stg_deel_public__profile') }} as creator_profile
-            on contract.creator_profile_id = creator_profile.profile_id
+            on c.creator_profile_id = creator_profile.profile_id
         left join {{ ref('stg_deel_public__profile') }} as worker_profile
-            on contract.worker_profile_id = worker_profile.profile_id
+            on c.worker_profile_id = worker_profile.profile_id
         left join {{ ref('stg_deel_public__legal_entities') }} as le
-            on contract.client_legal_entity_id = le.legal_entity_id
+            on c.client_legal_entity_id = le.legal_entity_id
         left join {{ ref('stg_deel_public__organizations') }} as o
             on le.organization_id = o.organization_id
         left join {{ ref('stg_deel_public__teams') }} as t
-            on contract.team_id = t.team_id
+            on c.team_id = t.team_id
         left join {{ ref('stg_deel_public__saas_fees') }} as saasfee
             on
-                contract.team_id = saasfee.team_id
+                c.team_id = saasfee.team_id
                 and saasfee.type != 'per_equipment'
-        left join {{ ref('stg_deel_public__seniority') }} as seniority
-            on contract.seniority_id = seniority.seniority_id
         left join {{ ref('stg_deel_public__screenings') }} as screening_sanctions
             on
-                contract.worker_profile_id = screening_sanctions.entity_id
+                c.worker_profile_id = screening_sanctions.entity_id
                 and screening_sanctions.type = 'sanctionsIO'
                 and screening_sanctions.entity_type = 'Profile'
         left join {{ ref('stg_deel_public__screenings') }} as screening_personal
             on
-                contract.worker_profile_id = screening_personal.entity_id
+                c.worker_profile_id = screening_personal.entity_id
                 and screening_personal.type = 'veriff'
                 and screening_personal.entity_type = 'Profile'
 
         -- Join to CTEs
         left join active_work_statements as ws
-            on contract.contract_id = ws.contract_id
+            on c.contract_id = ws.contract_id
         left join contract_tags as ct
-            on contract.contract_id = ct.contract_id
+            on c.contract_id = ct.contract_id
         left join organization_tags as ot
-            on contract.organization_id = ot.organization_id
+            on c.organization_id = ot.organization_id
         left join profile_tags as pt
-            on contract.worker_profile_id = pt.worker_profile_id
+            on c.worker_profile_id = pt.worker_profile_id
+
+    where c.contract_type_main = 'ic'
 ),
 
 

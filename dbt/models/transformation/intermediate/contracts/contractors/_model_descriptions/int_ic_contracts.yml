@@ -6,7 +6,7 @@ models:
       group: contractors
     description: |
 
-      This model is for storing transformed contract termination data.
+      This model is for storing transformed ic contract data.
 
     columns:
       - name: contract_id

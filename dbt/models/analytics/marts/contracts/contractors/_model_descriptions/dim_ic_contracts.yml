@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: dim_ic_contracts
+    config:
+      group: contractors
+    description: |
+
+      This model is SSTO for ic contracts
+
+    columns:
+      - name: contract_id
+        description: |
+          {{ doc("int_ic_contract_terminations__contract_termination_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+  
