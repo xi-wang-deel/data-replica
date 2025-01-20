@@ -11,138 +11,138 @@ models:
     columns:
       - name: transaction_id
         description: |
-          {{ doc("contractor_balances__transaction_id") }}
+          {{ doc("int_contractor_balances__transaction_id") }}
         data_tests:
           - unique
           - not_null
 
       - name: profile_id
         description: |
-          {{ doc("contractor_balances__profile_id") }}
+          {{ doc("int_contractor_balances__profile_id") }}
 
       - name: email
         description: |
-          {{ doc("contractor_balances__email") }}
+          {{ doc("int_contractor_balances__email") }}
 
       - name: admin_link_to_profile
         description: |
-          {{ doc("contractor_balances__admin_link_to_profile") }}
+          {{ doc("int_contractor_balances__admin_link_to_profile") }}
 
       - name: transaction_type
         description: |
-          {{ doc("contractor_balances__transaction_type") }}
+          {{ doc("int_contractor_balances__transaction_type") }}
         data_tests:
           - accepted_values:
               values: ["pay_in", "pay_out"]
 
       - name: transaction_subtype
         description: |
-          {{ doc("contractor_balances__transaction_subtype") }}                            
+          {{ doc("int_contractor_balances__transaction_subtype") }}                            
 
       - name: transaction_currency
         description: |
-          {{ doc("contractor_balances__transaction_currency") }}
+          {{ doc("int_contractor_balances__transaction_currency") }}
 
       - name: amount_local_currency
         description: |
-          {{ doc("contractor_balances__amount_local_currency") }}
+          {{ doc("int_contractor_balances__amount_local_currency") }}
 
       - name: amount_usd
         description: |
-          {{ doc("contractor_balances__amount_usd") }}
+          {{ doc("int_contractor_balances__amount_usd") }}
 
       - name: cumulative_sum_amount_local_currency
         description: |
-          {{ doc("contractor_balances__cumulative_sum_amount_local_currency") }}
+          {{ doc("int_contractor_balances__cumulative_sum_amount_local_currency") }}
 
       - name: cumulative_sum_amount_usd
         description: |
-          {{ doc("contractor_balances__cumulative_sum_amount_usd") }}
+          {{ doc("int_contractor_balances__cumulative_sum_amount_usd") }}
 
       - name: negative_local_currency_balance_occurrence_counter
         description: |
-          {{ doc("contractor_balances__negative_local_currency_balance_occurrence_counter") }}
+          {{ doc("int_contractor_balances__negative_local_currency_balance_occurrence_counter") }}
 
       - name: consecutively_negative_balance_in_days
         description: |
-          {{ doc("contractor_balances__consecutively_negative_balance_in_days") }}
+          {{ doc("int_contractor_balances__consecutively_negative_balance_in_days") }}
 
       - name: blocked_for_days
         description: |
-          {{ doc("contractor_balances__blocked_for_days") }}
+          {{ doc("int_contractor_balances__blocked_for_days") }}
 
       - name: is_current_balance
         description: |
-          {{ doc("contractor_balances__is_current_balance") }}
+          {{ doc("int_contractor_balances__is_current_balance") }}
 
       - name: is_eod_balance
         description: |
-          {{ doc("contractor_balances__is_eod_balance") }}
+          {{ doc("int_contractor_balances__is_eod_balance") }}
 
       - name: is_contractor_blocked
         description: |
-          {{ doc("contractor_balances__is_contractor_blocked") }}
+          {{ doc("int_contractor_balances__is_contractor_blocked") }}
 
       - name: is_deel_internal
         description: |
-          {{ doc("contractor_balances__is_deel_internal") }}
+          {{ doc("int_contractor_balances__is_deel_internal") }}
 
       - name: has_currently_active_contract
         description: |
-          {{ doc("contractor_balances__has_currently_active_contract") }}
+          {{ doc("int_contractor_balances__has_currently_active_contract") }}
 
       - name: is_deel_shield
         description: |
-          {{ doc("contractor_balances__is_deel_shield") }}
+          {{ doc("int_contractor_balances__is_deel_shield") }}
 
       - name: is_early_payout_revenue
         description: |
-          {{ doc("contractor_balances__is_early_payout_revenue") }}          
+          {{ doc("int_contractor_balances__is_early_payout_revenue") }}          
 
       - name: is_funding_transaction
         description: |
-          {{ doc("contractor_balances__is_funding_transaction") }}
+          {{ doc("int_contractor_balances__is_funding_transaction") }}
 
       - name: is_deel_advance
         description: |
-          {{ doc("contractor_balances__is_deel_advance") }}
+          {{ doc("int_contractor_balances__is_deel_advance") }}
 
       - name: is_payout_client_refund
         description: |
-          {{ doc("contractor_balances__is_payout_client_refund") }}
+          {{ doc("int_contractor_balances__is_payout_client_refund") }}
 
       - name: is_payin_contractor_refund
         description: |
-          {{ doc("contractor_balances__is_payin_contractor_refund") }}          
+          {{ doc("int_contractor_balances__is_payin_contractor_refund") }}          
 
       - name: is_paired_margin_model
         description: |
-          {{ doc("contractor_balances__is_paired_margin_model") }}          
+          {{ doc("int_contractor_balances__is_paired_margin_model") }}          
 
       - name: is_paired_transaction
         description: |
-          {{ doc("contractor_balances__is_paired_transaction") }}
+          {{ doc("int_contractor_balances__is_paired_transaction") }}
 
       - name: is_amount_consistent
         description: |
-          {{ doc("contractor_balances__is_amount_consistent") }}
+          {{ doc("int_contractor_balances__is_amount_consistent") }}
 
       - name: currently_active_contract_oids
         description: |
-          {{ doc("contractor_balances__currently_active_contract_oids") }}
+          {{ doc("int_contractor_balances__currently_active_contract_oids") }}
 
       - name: created_at
         description: |
-          {{ doc("contractor_balances__created_at") }}
+          {{ doc("int_contractor_balances__created_at") }}
 
       - name: paid_at
         description: |
-          {{ doc("contractor_balances__paid_at") }}
+          {{ doc("int_contractor_balances__paid_at") }}
 
       - name: fivetran_synced
         description: |
-          {{ doc("contractor_balances___fivetran_synced") }}          
+          {{ doc("int_contractor_balances___fivetran_synced") }}          
 
       - name: profile_blocked_at
         description: |
-          {{ doc("contractor_balances__profile_blocked_at") }}
+          {{ doc("int_contractor_balances__profile_blocked_at") }}

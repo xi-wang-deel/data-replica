@@ -12,7 +12,7 @@ Contractor profile ID
 Transaction currency
 {% enddocs %}
 
-{% docs contractor_balances__count_balance_days_type %}
+{% docs contractor_balances_daily__count_balance_days_type %}
 Classify the daily balance in negative 30+ days, negative 0-29 days, positive 30+ days, positive 0-29 day, and zero
 {% enddocs %}
 
