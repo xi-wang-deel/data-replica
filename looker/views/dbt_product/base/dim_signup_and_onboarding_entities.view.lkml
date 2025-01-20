@@ -171,6 +171,21 @@ view: dim_signup_and_onboarding_entities {
     description: ""
   }
 
+  dimension_group: step_gp_upload_documents_title_step_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.step_gp_upload_documents_title_step_at ;;
+    description: "Datetime when the uploading of the onboarding documents has been finalized"
+  }
+
   dimension: is_new_gp_onboarding {
     type: yesno
     sql: ${TABLE}.is_new_gp_onboarding ;;
@@ -217,6 +232,12 @@ view: dim_signup_and_onboarding_entities {
     type: yesno
     sql: ${TABLE}.is_step_peo_upload_documents_title_step_completed ;;
     description: ""
+  }
+
+  dimension: is_step_gp_upload_documents_title_step_completed {
+    type: yesno
+    sql: ${TABLE}.is_step_gp_upload_documents_title_step_completed ;;
+    description: "Boolean flag is the uploading of the onboarding documents has been finalized"
   }
 
   dimension: is_step_activate_payroll_title_step_visible {
