@@ -199,25 +199,25 @@ view: dim_legal_entity {
   dimension: sic_number {
     description: "4-digit number representing a specific industry or activity."
     type: string
-    sql: ${TABLE}."sic_number" ;;
+    sql: ${TABLE}.sic_number ;;
   }
 
   dimension: industry {
     description: "Description of the industry or economic activity."
     type: string
-    sql: ${TABLE}."industry" ;;
+    sql: ${TABLE}.industry ;;
   }
 
   dimension: industry_category {
     description: "Category of the industry selection. 'industry not listed' means the industry was not found in the predefined list."
     type: string
-    sql: ${TABLE}."industry_category" ;;
+    sql: ${TABLE}.industry_category ;;
   }
 
   dimension: division {
     description: "High-level classification of industries by economic sector."
     type: string
-    sql: ${TABLE}."division" ;;
+    sql: ${TABLE}.division ;;
   }
 
   dimension: handover_status {
