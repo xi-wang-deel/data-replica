@@ -326,3 +326,28 @@ models:
       - name: method_of_booking
         description: |
           {{ doc("stg_salesforce_deel_opportunities__method_of_booking") }}
+
+      - name: benefit_referrals_contract_type
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__benefit_referrals") }}
+
+      - name: benefit_referrals_benefit_category_type
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__benefit_referrals") }}
+
+      - name: benefit_referrals_referral_country
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__benefit_referrals") }}
+
+      - name: benefit_referrals_benefit_list
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__benefit_referrals") }}
+
+      - name: benefit_referrals_vendor_name
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__benefit_referrals") }}
+
+      - name: benefit_referrals_opportunity_progress
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__benefit_referrals") }}
+    

@@ -101,6 +101,12 @@ with final as (
         closed_won_reason_c as closed_won_reason,
         other_reason_why_we_won_a_deal_c as closed_won_details,
         method_of_booking_c as method_of_booking,
+        contract_type_c as benefit_referrals_contract_type,
+        benefit_category_type_c as benefit_referrals_benefit_category_type,
+        referral_country_c as benefit_referrals_referral_country,
+        benefit_list_c as benefit_referrals_benefit_list,
+        vendor_name_c as benefit_referrals_vendor_name,
+        opportunity_progress_c as benefit_referrals_opportunity_progress,
 
         -- Booleans
         is_won,
@@ -109,6 +115,9 @@ with final as (
         lp_opportunity_id_c is not null as is_from_legal_pad_migration,
         iff(type = 'Sales Led Renewal', true, false) as is_sales_led_renewal_quote,
         credit_roll_over_enabled_c as is_credit_rollover_enabled,
+        client_want_open_market_or_ichra_c as benefit_referrals_client_want_open_market_or_ichra,
+        client_want_to_transfer_existing_benefit_c as benefit_referrals_client_want_to_transfer_existing_benefit,
+        did_client_request_benefit_referral_c as benefit_referrals_did_client_request_benefit_referral,
 
         -- Numeric
         expected_contractors_c as num_expected_ic,
@@ -119,6 +128,8 @@ with final as (
         loyalty_credits_c as loyalty_credits,
         partner_credits_c as partner_credits,
         credit_rollover_allowed_c / 100 as credit_rollover_percent_allowed,
+        eligible_ee_for_benefits_number_c as benefit_referrals_eligible_ee_for_benefits_number,
+        eligible_employees_c as benefit_referrals_eligible_employees,
 
         -- Timestamps
         created_date as opportunity_created_at,

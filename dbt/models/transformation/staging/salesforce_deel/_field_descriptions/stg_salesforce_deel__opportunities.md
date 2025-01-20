@@ -368,3 +368,9 @@ The field allows tracking which method was used to book the demo that generated 
 Mandatory since October 2024.
 Possible values are Phone Call, Email, Inbound, Linkedin, Whatsapp, Event, Discord, Telegram
 {% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__benefit_referrals %}
+These fields are used for analysis of benefit referrals, which are tracked in the Opportunity object on Salesforce despite 
+not being actual opportunities (i.e. they don't have products, no sales cycle etc), just revenue we get from referring customers 
+to other companies
+{% enddocs %}
