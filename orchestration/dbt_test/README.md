@@ -123,6 +123,18 @@ See code [here.](dbt_model_reference_test.py)
 
 </details>
 
+<details>
+<summary> dbt_materialization_check.py </summary><p></p>
+
+The dbt materialization check is utilized to ensure that the correct materialization is being used for each model.
+* Light sql transformations should be materialized as views.
+* Heavier transformations should be materialized as table (or incremental model).
+A transformation is considered heavy if it has a join, a window function, an array flattening, or any kind of aggregation (group by, distinct...)
+
+See code [here.](dbt_materialization_check.py)
+
+</details>
+
 
 ### Secondary Checks
 Secondary dbt Checks are scripts that we run outside the `run_dbt_checks` package. These are added to systems like the PR workflow and the local test suite to enhance developers capabilities.

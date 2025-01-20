@@ -2,6 +2,7 @@ import os
 import sys
 import re
 from orchestration.utils.logging_utils import log
+from orchestration.dbt_test.utils import check_files
 
 # Define directories and their expected database variables
 expected_db_for_dirs = {
@@ -68,47 +69,6 @@ def check_hardcoded_references(sql_content: str, file_name: str) -> str:
         issue_message = "The following files contain `hardcoded SQL references`:"
         return issue_message, formatted_references
     return None, None
-
-
-def check_correct_materialization_type(sql_content: str) -> str | None:
-    """
-    Checks if the sql transformation is light: no joins, distinct, where, lateral, group by, having, window function,
-    qualify, union, unpivot. If it is the case then the model should be materialized as a view.
-    """
-
-    view_materialization_pattern = r"materialized\s*=\s*'view'"
-    table_materialization_pattern = r"materialized\s*=\s*'table'"
-    join_pattern = r"\bjoin\s"
-    distinct_pattern = r"\bdistinct\s"
-    where_pattern = r"\bwhere\s"
-    lateral_pattern = r"\blateral\s"
-    group_by_pattern = r"\bgroup by\s|\b\.group_by\("
-    having_pattern = r"\bhaving\s"
-    over_partition_by_pattern = r"over\s*\(partition\s+by"
-    qualify_pattern = r"\bqualify\s"
-    union_pattern = r"\bunion\s"
-    select_pattern = r"\bselect\s"
-    unpivot_pattern = r"\bunpivot\s"
-
-    is_light_transformation = (len(re.findall(select_pattern, sql_content, flags=re.IGNORECASE)) >= 1
-                               and not (
-                re.search(join_pattern, sql_content)
-                or re.search(distinct_pattern, sql_content)
-                or re.search(lateral_pattern, sql_content)
-                or re.search(group_by_pattern, sql_content)
-                or re.search(having_pattern, sql_content)
-                or re.search(over_partition_by_pattern, sql_content)
-                or re.search(qualify_pattern, sql_content)
-                or re.search(union_pattern, sql_content)
-                or re.search(unpivot_pattern, sql_content)
-            ))
-
-    if (re.search(table_materialization_pattern, sql_content) and is_light_transformation
-            and not re.search(where_pattern, sql_content)):
-        return "The following sql files contain light transformations that should be materialized as views"
-    if not is_light_transformation and re.search(view_materialization_pattern, sql_content):
-        return "The following sql files contain complex transformations that should not be materialized as views"
-    return None
 
 
 def check_missing_materialized(sql_content: str) -> str:
@@ -214,7 +174,6 @@ def run_sql_file_syntax_checks(sql_content: str, file: str):
         check_missing_schema,
         check_double_quotes_in_config_or_ref,
         check_incremental_transient,
-        check_correct_materialization_type,
     ]
 
     for check_function in checks:
@@ -363,32 +322,6 @@ def process_files(
         log.info("No dbt configuration issues found.")
 
 
-def check_files(changed_files: list):
-    """
-    Check modified SQL files in specified dbt model directories for configuration issues.
-    This function filters the changed files to include only relevant dbt model files
-    and excludes deprecated directories. It then processes these files to identify
-    any configuration issues.
-
-    Args:
-        changed_files (list): Modified files to check.
-    """
-    file_paths = [
-        "dbt/models/transformation/",
-        "dbt/models/analytics/",
-        "dbt/models/reporting/",
-        "dbt/models/data_science/",
-        "dbt/models/outbound_integrations/",
-        "dbt/models/people_analytics/",
-        "dbt/models/customer_analytics/",
-    ]
-    excluded_deprecated_patterns = [
-        path for path in changed_files if
-        (("/_deprecated/" in path) or ("/customer_analytics/" in path))
-    ]
-    process_files(changed_files, file_paths, excluded_deprecated_patterns)
-
-
 if __name__ == "__main__":
     changed_files_str = os.environ.get("CHANGED_FILES")
     if changed_files_str is None and len(sys.argv) > 1:
@@ -396,7 +329,7 @@ if __name__ == "__main__":
 
     if changed_files_str:
         changed_files = changed_files_str.split()
-        check_files(changed_files=changed_files)
+        check_files(changed_files=changed_files, process_files_fn=process_files)
     else:
         log.error(
             "No changed files provided. Please set CHANGED_FILES env var or pass as command-line argument."

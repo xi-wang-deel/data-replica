@@ -129,6 +129,7 @@ test_categories = {
     "dbt_test/dbt_structure_check.py": {"status": "active", "type": "error"},
     "dbt_test/dbt_syntax_check.py": {"status": "active", "type": "error"},
     "dbt_test/dbt_yml_check.py": {"status": "active", "type": "error"},
+    "dbt_test/dbt_materialization_check.py": {"status": "active", "type": "warning"},
     "dbt_test/dbt_model_reference_test.py": {"status": "active", "type": "warning"},
 }
 
