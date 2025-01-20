@@ -24,12 +24,32 @@ Defines the Organization's CSM Framework Status in the last day of the previous 
 The CSM Segment on the last day of the previous quarter.
 {% enddocs %}
 
+{% docs cs_engagement__account_csm_job_title_end_last_quarter %}
+The job title (at the end of the previous quarter) of the CSM assigned to that Account in the reporting date; If the CSM joined during the quarter, this field retrieves their job title at reporting date.
+{% enddocs %}
+
+{% docs cs_engagement__account_csm_job_title_adjusted_end_last_quarter %}
+The simplified job title (at the end of the previous quarter) of the CSM assigned to that Account in the reporting date; If the CSM joined during the quarter, this field retrieves their simplified job title at reporting date.
+{% enddocs %}
+
+{% docs cs_engagement__engagement_score_target_level %}
+The level of the target Engagement score, based on the seniority (at the end of the previous quarter) of the CSM assigned to that Account in the reporting date (team members above Senior CSM are assigned the same level as Senior CSMs); If the CSM joined during the quarter, this field retrieves the level of the target based on the CSM's seniority at reporting date.
+{% enddocs %}
+
 {% docs cs_engagement__was_active_end_last_quarter %}
 Boolean that flags if Organization was considered Active in the last day of the previous quarter from the reporting date. Organizations flagged as True are also included in reporting for target comparison purposes.
 {% enddocs %}
 
 {% docs cs_engagement__was_onboarding_complete_end_last_quarter %}
 Defines if organization had completed the onboarding process by the end of the previous quarter.
+{% enddocs %}
+
+{% docs cs_engagement__is_csm_scaled_pooled %}
+Defines if the CSM assigned to the organization at reporting date is 'Scaled Pooled' or 'CSM team'.
+{% enddocs %}
+
+{% docs cs_engagement__is_csm_new_joiner_in_quarter %}
+Defines if the CSM assigned to the organization at reporting date has joined Deel during the reporting quarter (i.e. did not exist at the end of the previous quarter).
 {% enddocs %}
 
 {% docs cs_engagement__is_included_in_portfolio %}

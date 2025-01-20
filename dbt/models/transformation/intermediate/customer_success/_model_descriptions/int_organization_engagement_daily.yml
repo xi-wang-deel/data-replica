@@ -30,6 +30,10 @@ models:
         description: |
           {{ doc("int_organization_engagement_daily__client_engagement_status") }}
 
+      - name: account_csm_email
+        description: |
+          {{ doc("int_organization_engagement_daily__account_csm_email") }}
+
       - name: saas_primary_product_codes_m0
         description: |
           {{ doc("int_organization_engagement_daily__saas_primary_product_codes_m0") }}
@@ -97,6 +101,10 @@ models:
       - name: is_golden_organization
         description: |
           {{ doc("int_organization_engagement_daily__is_golden_organization") }}
+
+      - name: has_slack_channel
+        description: |
+          {{ doc("int_organization_engagement_daily__has_slack_channel") }}
 
       - name: has_new_saas_primary_product_added
         description: |

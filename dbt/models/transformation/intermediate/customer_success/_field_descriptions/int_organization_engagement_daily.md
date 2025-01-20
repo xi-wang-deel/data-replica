@@ -16,6 +16,10 @@ The CSM Segment at the reporting date. Assumes the first GS snapshot - Jan 23rd,
 The engagement status of the organization in the reporting date.
 {% enddocs %}
 
+{% docs int_organization_engagement_daily__account_csm_email %}
+The work email of the CSM assigned to that Account in the reporting date.
+{% enddocs %}
+
 {% docs int_organization_engagement_daily__saas_primary_product_codes_m0 %}
 List of all the primary product codes that are generating revenue for the organization in the month of the reporting date.
 {% enddocs %}

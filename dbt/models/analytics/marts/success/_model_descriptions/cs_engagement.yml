@@ -33,6 +33,10 @@ models:
         description: |
           {{ doc("int_organization_engagement_daily__client_engagement_status") }}
 
+      - name: account_csm_email
+        description: |
+          {{ doc("int_organization_engagement_daily__account_csm_email") }}
+
       - name: saas_primary_product_codes_m0
         description: |
           {{ doc("int_organization_engagement_daily__saas_primary_product_codes_m0") }}
@@ -48,6 +52,18 @@ models:
       - name: csm_client_segment_end_last_quarter
         description: |
           {{ doc("cs_engagement__csm_client_segment_end_last_quarter") }}
+
+      - name: account_csm_job_title_end_last_quarter
+        description: |
+          {{ doc("cs_engagement__account_csm_job_title_end_last_quarter") }}
+
+      - name: account_csm_job_title_adjusted_end_last_quarter
+        description: |
+          {{ doc("cs_engagement__account_csm_job_title_adjusted_end_last_quarter") }}
+
+      - name: engagement_score_target_level
+        description: |
+          {{ doc("cs_engagement__engagement_score_target_level") }}
 
       - name: reporting_date
         description: |
@@ -156,6 +172,14 @@ models:
       - name: was_included_in_portfolio_end_last_quarter
         description: |
           {{ doc("cs_engagement__was_included_in_portfolio_end_last_quarter") }}
+
+      - name: is_csm_scaled_pooled
+        description: |
+          {{ doc("cs_engagement__is_csm_scaled_pooled") }}
+      
+      - name: is_csm_new_joiner_in_quarter
+        description: |
+          {{ doc("cs_engagement__is_csm_new_joiner_in_quarter") }}
 
       - name: engagement_strength
         description: |

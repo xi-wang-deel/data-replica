@@ -105,10 +105,17 @@ golden_deel as ( -- Checks if org is golden each day
 
 daily_csm_owner as (
     select
-        account_id,
-        partition_date,
-        account_csm_id
-    from {{ ref('int_salesforce_accounts_daily') }}
+        isad.account_id,
+        isad.partition_date,
+        isad.account_csm_id,
+        isud.email as account_csm_email,
+
+    from 
+        {{ ref('int_salesforce_accounts_daily') }} as isad
+        left join {{ ref('int_salesforce_users_daily') }} as isud
+            on
+                isad.account_csm_id = isud.user_id
+                and isad.partition_date = isud.partition_date
 ),
 
 revenue_monthly as ( -- Monthly revenue and number of rev generating primary products
@@ -191,6 +198,7 @@ daily_clients_with_activities_and_owners as ( -- Joins daily clients with GS act
     select
         dc.*,
         iff(co.partition_date is null, co_fallback.account_csm_id, co.account_csm_id) as account_csm_id,
+        iff(co.partition_date is null, co_fallback.account_csm_email, co.account_csm_email) as account_csm_email,
         max(ac.activity_date) as last_activity_date,
         max(iff(ac.type_name != 'Email', ac.activity_date, null)) as last_non_email_activity_date
     from daily_clients_segment_lagged as dc
@@ -358,6 +366,7 @@ final as ( -- Classify the engagement status on daily level
             when is_disengaged
                 then 'disengaged'
         end as client_engagement_status,
+        account_csm_email,
         saas_primary_product_codes_m0,
         -- Dates
         reporting_date,
