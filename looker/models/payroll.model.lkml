@@ -866,6 +866,14 @@ explore: dim_gp_entities {
     sql_on: ${dim_gp_entities.payroll_legal_entity_id} = ${dim_payroll_settings.payroll_legal_entity_id} ;;
   }
 
+  join:  fact_entity_implementation_boards {
+    view_label: "Payroll Implementation Tracker Board"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_gp_entities.payroll_implementation_tracker_board_id} = ${fact_entity_implementation_boards.board_id} ;;
+
+  }
+
 }
 
 explore: fact_gp_employments_activity {

@@ -600,6 +600,14 @@ view: dim_gp_entities {
     sql: ${TABLE}.alivere_screening_status ;;
   }
 
+  dimension: payroll_implementation_tracker_board_id {
+    group_label: "ID"
+    description: "Board Id at monday.com used for implementation tracker"
+    type: string
+    sql: ${TABLE}.payroll_implementation_tracker_board_id ;;
+  }
+
+
 #########################
 #---CUSTOM DIMENSIONS---#
 #########################

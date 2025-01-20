@@ -190,5 +190,15 @@ view: +dim_gp_entities {
     sql: ${gp_employees_in_last_approved_regular_cycle} ;;
   }
 
+  measure: count_gp_entities_with_implementation_board {
+    group_label: "Count metrics"
+    label: "GP Entities with Implementation Board"
+    description: "Number of gp employees in the last approved regular cycle per entity"
+    type: count_distinct
+    value_format_name: decimal_0
+    sql: ${payroll_legal_entity_id} ;;
+    filters: [payroll_implementation_tracker_board_id: "-NULL"]
+  }
+
 
 }
