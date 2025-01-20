@@ -201,8 +201,9 @@ final as (
         contracts.primary_product_code,
         contracts.is_usp_embedded_contract,
         contracts.is_contract_created_via_api,
-        contracts.is_probable_fake_contract,
-        contracts.is_manually_reviewed_fake_contract,
+        contracts.is_initiating_contract_of_transition_flow,
+        contracts.is_created_through_contract_transition_flow,
+        contracts.is_likely_fake_contract,
 
         -- Contract Main Milestones
         c.created_at,

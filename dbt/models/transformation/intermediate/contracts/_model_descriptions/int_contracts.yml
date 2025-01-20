@@ -1308,10 +1308,6 @@ models:
         description: |
           {{ doc("int_contracts__shield_has_early_termination_mta") }}
 
-      - name: is_manually_reviewed_fake_contract
+      - name: is_likely_fake_contract
         description: |
-          {{ doc("int_fake_contract_flags__is_manually_reviewed_fake_contract") }}
-
-      - name: is_probable_fake_contract
-        description: |
-          {{ doc("int_fake_contract_flags__is_probable_fake_contract") }}
+          {{ doc("int_contracts__is_likely_fake_contract") }}

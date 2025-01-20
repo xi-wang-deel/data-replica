@@ -558,11 +558,7 @@ models:
       - name: primary_product_code
         description: |
           {{ doc("stg_google_sheets_deel__map_primary_product__primary_product_code") }}  
-
-      - name: is_manually_reviewed_fake_contract
+      
+      - name: is_likely_fake_contract
         description: |
-          {{ doc("int_fake_contract_flags__is_manually_reviewed_fake_contract") }}
-
-      - name: is_probable_fake_contract
-        description: |
-          {{ doc("int_fake_contract_flags__is_probable_fake_contract") }}  
+          {{ doc("int_contracts__is_likely_fake_contract") }}

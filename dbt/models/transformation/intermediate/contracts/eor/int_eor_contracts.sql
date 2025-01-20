@@ -750,8 +750,7 @@ final as (
         ma.allowance_descriptions,
 
         -- Boolean: Is the EOR Contract probably a fake/test quote?
-        coalesce(not is_fully_countersigned and (c.is_probable_fake_contract or c.is_manually_reviewed_fake_contract), false)
-            as is_probable_fake_quote,
+        coalesce(not is_fully_countersigned and c.is_likely_fake_contract, false) as is_probable_fake_quote,
 
         -- Boolean: Is EOR Contract from a Draft Quote?
         dq.contract_id is not null as is_quote_from_draft,

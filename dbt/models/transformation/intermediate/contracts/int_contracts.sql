@@ -532,8 +532,7 @@ final as (
         api.is_contract_created_via_api,
         iff(ctr_old.old_contract_oid is not null, true, false) as is_initiating_contract_of_transition_flow,
         iff(ctr_new.new_contract_oid is not null, true, false) as is_created_through_contract_transition_flow,
-        fake.is_probable_fake_contract,
-        fake.is_manually_reviewed_fake_contract,
+        coalesce(fake.is_manually_reviewed_fake_contract, fake.is_probable_fake_contract) as is_likely_fake_contract,
 
         -- Contract Main Milestones
         -- This group is for main milestone points of a contract within its whole lifecycle.

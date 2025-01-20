@@ -53,8 +53,7 @@ with final as (
         employment_state_final,
         is_usp_embedded_contract,
         is_contract_created_via_api,
-        is_probable_fake_contract,
-        is_manually_reviewed_fake_contract,
+        is_likely_fake_contract,
 
         -- Contract Main Milestones
         -- This group is for main milestone points of a contract within its whole lifecycle.

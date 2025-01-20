@@ -526,4 +526,11 @@ Raw job title
 Shows true if the shielded (COR) contract has mutual agreement for early termination.
 {% enddocs %}
 
+{% docs int_contracts__is_likely_fake_contract %}
+Flag indicating if contract is probably fake based on having hit one of the hard-coded rules
+(i.e. containing at least one of the substrings "test", "TBD", "TBC", "sample", "example", "fake")
+or 
+based on whether the contract has been flagged as fake upon manual review.
+{% enddocs %}
+
 
