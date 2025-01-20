@@ -1,0 +1,214 @@
+import os
+from airflow.exceptions import AirflowException
+from airflow.providers.amazon.aws.operators.s3 import (
+    S3DeleteObjectsOperator,
+    S3ListOperator,
+)
+from deel_custom_packages.utils.snowflake_utils import execute_query
+from deel_custom_packages.utils.airflow_utils import exe_cmd
+
+
+TABLES_TO_EXPORT = {
+    "fincrime_duplicate_profiles_delta": {
+        "s3_path": "external_data/fincrime/fincrime_duplicate_profiles",
+        "is_delta": True,
+    },
+    "fincrime_risk_scoring_client_full": {
+        "s3_path": "external_data/fincrime/fincrime_risk_scores/profiles",
+        "is_delta": False,
+    },
+    "fincrime_risk_scoring_contractor_full": {
+        "s3_path": "external_data/fincrime/fincrime_risk_scores/profiles",
+        "is_delta": False,
+    },
+    "fincrime_risk_scoring_eor_full": {
+        "s3_path": "external_data/fincrime/fincrime_risk_scores/profiles",
+        "is_delta": False,
+    },
+    "fincrime_monitoring_risk_scoring_signals_full": {
+        "s3_path": "external_data/fincrime/fincrime_risk_scores/profiles",
+        "is_delta": False,
+    },
+    "fincrime_risk_scoring_organization_full": {
+        "s3_path": "external_data/fincrime/fincrime_risk_scores/organizations",
+        "is_delta": False,
+    },
+    "fincrime_account_takeover_scoring_full": {
+        "s3_path": "external_data/fincrime/fincrime_risk_scores/profiles/fincrime_account_takeover_scoring_full",
+        "is_delta": False,
+    },
+    "fincrime_aml_scoring_full": {
+        "s3_path": "external_data/fincrime/fincrime_risk_scores/profiles/fincrime_aml_scoring_full",
+        "is_delta": False,
+    },
+    "fincrime_chargeback_scoring_full": {
+        "s3_path": "external_data/fincrime/fincrime_risk_scores/profiles/fincrime_chargeback_scoring_full",
+        "is_delta": False,
+    },
+    "s3_product_recs_v1": {
+        "s3_path": "external_data/product_recommendations",
+        "is_delta": False,
+        "file_size": 5242880,
+    },
+    "rpt_payroll_forecast_full": {
+        "s3_path": "external_data/payroll_forecast",
+        "is_delta": False,
+        "add_date_folder": True,  # adds a date folder to the s3 path (YYYYMMDD)
+        "file_format": "json_format",
+        "compression": "None",
+    },
+    "ic_forecast_model_output_daily_payout_full": {
+        "s3_path": "external_data/ic_payout_forecast",
+        "is_delta": False,
+        "add_date_folder": True,  # adds a date folder to the s3 path (YYYYMMDD)
+        "file_format": "json_format",
+        "compression": "None",
+    },
+    "deel_rewards_popular_perks": {
+        "s3_path": "external_data/deel_rewards",
+        "is_delta": False,
+        "add_date_folder": False,  # adds a date folder to the s3 path (YYYYMMDD)
+        "file_format": "json_format",
+        "compression": "None",
+        "single_file": True,
+    },
+    # These are using a different schema than dbt_s3_unload
+    "admin_panel_sales_crediting_arr": {
+        "s3_path": "external_data/admin_panel/admin_panel_sales_crediting_arr",
+        "file_format": "csv_format",
+        "schema": "dbt_deel_admin_panel",
+    },
+    "admin_panel_sales_crediting_bookings": {
+        "s3_path": "external_data/admin_panel/admin_panel_sales_crediting_bookings",
+        "file_format": "csv_format",
+        "schema": "dbt_deel_admin_panel",
+    },
+    "admin_panel_sales_crediting_new_logos": {
+        "s3_path": "external_data/admin_panel/admin_panel_sales_crediting_new_logos",
+        "file_format": "csv_format",
+        "schema": "dbt_deel_admin_panel",
+    },
+    "admin_panel_sales_crediting_bookings_live": {
+        "s3_path": "external_data/admin_panel/admin_panel_sales_crediting_bookings_live",
+        "file_format": "csv_format",
+        "schema": "dbt_deel_admin_panel",
+    },
+    "admin_panel_sales_crediting_arr_live": {
+        "s3_path": "external_data/admin_panel/admin_panel_sales_crediting_arr_live",
+        "file_format": "csv_format",
+        "schema": "dbt_deel_admin_panel",
+    },
+}
+
+# TODO: Check possibility of sending file compressed. if so, create a new SF Stage.
+# TODO: Group Delta models and non-delta models into 2 different tasks rather than executing on dbt run for each model.
+#       or separate into different dags??
+
+
+def clean_s3_location(s3_path, table_name, dag=None, **context):
+    """
+    Function to clean up an S3 location by deleting all objects under a given prefix.
+
+    Args:
+        s3_path (str): The S3 path where the files are located.
+        table_name (str): The name of the table whose files need to be cleaned.
+        dag (DAG): The DAG object to which this task belongs. Default is None.
+    """
+    from urllib.parse import urlparse
+
+    # Run the below queries to take the URL for the Stage in Snowflake.
+    # This will allow us to find the bucket and set the prefix
+    raw_db = os.getenv("SNOWFLAKE_RAW_DB", "DEV_RAW")
+    query_list = [
+        f"desc stage {raw_db}.api.S3_STAGE_LOOKER_EXPORTS",
+        """SELECT "property", parse_json("property_value")[0]::varchar url
+                     FROM TABLE(RESULT_SCAN(LAST_QUERY_ID()))
+                     where "property" = 'URL'
+                  """,
+    ]
+    res = execute_query(query_list, returns_results=True)
+    parsed_stage_url = urlparse(res[1][0]["URL"])
+    bucket_name = parsed_stage_url.netloc
+    path = parsed_stage_url.path.lstrip("/")
+    prefix = path + s3_path + "/" + table_name
+
+    files_to_delete = S3ListOperator(
+        task_id=f"list_s3_files_{table_name}",
+        bucket=bucket_name,
+        prefix=f"{prefix}*",
+        dag=dag,
+        aws_conn_id="s3_conn",
+        apply_wildcard=True,
+    ).execute(context=context)
+
+    print(files_to_delete)
+    print(f"Deleting objects under prefix: {prefix}")
+    S3DeleteObjectsOperator(
+        task_id=f"delete_s3_objects_{table_name}",
+        bucket=bucket_name,
+        keys=files_to_delete,
+        dag=dag,
+        aws_conn_id="s3_conn",
+    ).execute(context=context)
+
+
+def extract_delta(
+    start_date, end_date, table_name, file_size=10485760, single_file=False, **context
+):
+    """Runs the dbt model to build the daily extraction table and outputs unload to s3 query"""
+    # imports inside the function according to AF's best practices
+    import os
+    import logging
+
+    s3_path = TABLES_TO_EXPORT[table_name].get("s3_path")
+    is_delta = TABLES_TO_EXPORT[table_name].get("is_delta")
+    file_format = TABLES_TO_EXPORT[table_name].get("file_format", "csv_pipe_separated")
+    schema = TABLES_TO_EXPORT[table_name].get("schema", "dbt_s3_unload")
+    raw_db = os.getenv("SNOWFLAKE_RAW_DB", "DEV_RAW")
+    outbound_integrations_db = os.getenv("SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB")
+    add_date_folder = TABLES_TO_EXPORT[table_name].get("add_date_folder", False)
+    compression = TABLES_TO_EXPORT[table_name].get("compression", "NONE")
+    logging.info(f"Extracting: {table_name}")
+    logging.info(f"S3 PATH: {s3_path}")
+
+    if is_delta:
+        dbt_vars = (
+            '{{ "start_date": "{start_date}", "end_date": "{end_date}" }}'.format(
+                start_date=start_date, end_date=end_date
+            )
+        )
+        dbt_cmd = f"dbt run --vars '{dbt_vars}' -m {table_name}"
+        # TODO: When revamping this, remove that '.csv' at the end of the string.
+        csv_file_name = f"{table_name}_{start_date.replace('-', '')}.csv"
+    else:
+        dbt_cmd = f"dbt run -s {table_name}"
+
+        # Added this if because the command removes the file extension for Single file copies
+        if single_file:
+            csv_file_name = (
+                f"{table_name}" + ".json" if file_format == "json_format" else ".csv"
+            )
+        else:
+            csv_file_name = f"{table_name}"
+
+    # max file size = 100 MB
+    if add_date_folder:
+        s3_path = f"{s3_path}/{start_date.replace('-', '')}"
+
+    unload_sql = f"""
+        USE SCHEMA {raw_db}.API;
+        COPY INTO @S3_STAGE_LOOKER_EXPORTS/{s3_path}/{csv_file_name}
+        from {outbound_integrations_db}.{schema}.{table_name}
+        FILE_FORMAT = (FORMAT_NAME = '{file_format}'
+                      {f'COMPRESSION = {compression}' if compression else ''} )
+        OVERWRITE = TRUE
+        SINGLE = {str(single_file).upper()}
+        HEADER = {'TRUE' if 'csv' in file_format.lower() else 'FALSE'}
+        max_file_size={file_size};
+    """
+    logging.info(f"DBT Command:  {dbt_cmd}")
+    return_code, output = exe_cmd(dbt_cmd)
+    logging.info(output)
+    if return_code != 0:
+        raise AirflowException(output)
+    return unload_sql
