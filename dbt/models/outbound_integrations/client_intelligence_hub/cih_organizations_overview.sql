@@ -1,0 +1,215 @@
+-- cih_organizations_overview.sql
+
+{{ config(
+    materialized = 'table',
+    database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
+    schema = 'client_intelligence_hub',
+    tags = ['client_intelligence_hub']
+) }}
+
+with organizations as (
+    select
+        organization_id,
+        name as organization_name,
+        concat('https://logclearbit.com/', replace(website, 'https://', '')) as organization_logo,
+        account_owner,
+        csm,
+        concat('https://deel.lightning.force.com/', account_id) as salesforce_link,
+        concat('https://admin.deel.network/organizations/', organization_id, '/overview') as admin_link
+    from {{ ref('dim_organization') }}
+),
+
+organizations_last_month_revenue as (
+    select
+        organization_id,
+        round(sum(committed_recurring_revenue)) as committed_recurring_revenue,
+        round(sum(net_activated_recurring_revenue_estimate)) as net_activated_recurring_revenue,
+        round(sum(gross_activated_recurring_revenue_estimate)) as gross_activated_recurring_revenue
+    from {{ ref('rpt_order_form_revenue_comparison_monthly') }}
+    where reporting_month = date_trunc(month, current_date) - interval '1 month'
+    group by organization_id
+),
+
+organizations_balance_transactions as (
+    select
+        organization_id,
+        sum(amount) as pbc_balance
+    from {{ ref('fact_fee_balance_transactions') }}
+    where canceled_at is null
+    group by organization_id
+),
+
+organizations_pb_invoices as (
+    select
+        cc.organization_id,
+        sum(iff(fi.status = 'pending' and fi.due_date < current_date, fi.amount_usd, 0)) as overdue_amount_usd,
+        sum(iff(fi.status = 'pending' and fi.due_date >= current_date, fi.amount_usd, 0)) as pending_not_overdue_usd
+    from {{ ref('prepaid_billing_client_contracts') }} as cc
+        left join {{ ref('prepaid_billing_periods') }} as bp
+            on cc.prepaid_billing_client_contract_id = bp.prepaid_billing_client_contract_id
+        left join {{ ref('fact_invoices') }} as fi
+            on bp.invoice_id = fi.invoice_id
+    where cc.status in ('ACTIVE', 'COMPLETED', 'NOT_STARTED')
+    group by cc.organization_id
+),
+
+of_end_month as (
+    -- last committed revenue month per order form, i.e. the ending month of the order form
+    -- TODO: move logic upstream to order form models
+    select
+        organization_id,
+        coalesce(opportunity_id, prepaid_contract_id) as identifier, -- not all order forms have an opp id, and we can use contract_id as fallback
+        max(committed_revenue_end_month) as order_form_revenue_end_month
+    from {{ ref('rpt_order_form_line_items') }}
+    where
+        is_recurring
+        and committed_revenue_end_month >= date_trunc(month, current_date)
+    group by organization_id, identifier
+),
+
+organizations_next_of_end_month as (
+    -- month of each org's next expiring order form
+    select
+        organization_id,
+        min(order_form_revenue_end_month) as next_committed_revenue_end_month
+    from of_end_month
+    group by organization_id
+),
+
+organizations_won_renewals as (
+    select
+        sa.organization_id,
+        count_if(so.deal_room_status = 'WON') as count_won_renewals
+    from {{ ref('salesforce_opportunities') }} as so
+        inner join {{ ref('salesforce_accounts') }} as sa on so.account_id = sa.account_id
+    where so.opportunity_type in ('Sales Led Renewal', 'Auto-Renewal')
+    group by sa.organization_id
+),
+
+organizations_current_order_form_infos as (
+    select
+        o.organization_id,
+        listagg(distinct upper(li.primary_product_code), ' + ') as list_products,
+        round(sum(li.committed_monthly_recurring_revenue)) as ending_mrr,
+        booland_agg(coalesce(cc.has_auto_renewal, true)) as has_auto_renewal,
+        min(dateadd(day, -1 * cc.auto_renewal_opt_out_days, cc.end_date)::date) as opt_out_date,
+        case
+            when booland_agg(cc.prepaid_billing_client_contract_id is null) then 'unsynced'
+            when booland_agg(coalesce(cc.has_auto_renewal, true)) = false then 'no auto renewal'
+            when opt_out_date < current_date
+                then 'no opt out'
+            when opt_out_date >= current_date
+                then datediff(day, current_date, opt_out_date) || ' days remaining'
+        end as opt_out_status
+    from organizations as o
+        inner join organizations_next_of_end_month as em on o.organization_id = em.organization_id
+        inner join {{ ref('rpt_order_form_line_items') }} as li
+            on
+                em.organization_id = li.organization_id
+                and em.next_committed_revenue_end_month = li.committed_revenue_end_month
+        left join {{ ref('stg_deel_public__prepaid_billing_client_contracts') }} as cc
+            on
+                li.prepaid_contract_id = cc.prepaid_billing_client_contract_id
+                and cc.status in ('ACTIVE', 'NOT_STARTED', 'COMPLETED')
+    where li.committed_recurring_revenue > 0
+    group by o.organization_id
+),
+
+organizations_prepaid_contracts_in_scope as (
+    select
+        li.organization_id,
+        li.prepaid_contract_id
+    from organizations_next_of_end_month as em
+        inner join {{ ref('rpt_order_form_line_items') }} as li
+            on
+                em.organization_id = li.organization_id
+                and em.next_committed_revenue_end_month = li.committed_revenue_end_month
+    group by li.organization_id, li.prepaid_contract_id
+),
+
+organizations_invoices_amount as (
+    select
+        p.organization_id,
+        sum(iff(fi.due_date < current_date, fi.amount_usd, 0)) as total_due_amount_usd
+    from organizations_prepaid_contracts_in_scope as p
+        left join {{ ref('stg_deel_public__prepaid_billing_client_contracts') }} as cc
+            on p.prepaid_contract_id = cc.prepaid_billing_client_contract_id
+        left join {{ ref('prepaid_billing_periods') }} as bp
+            on cc.prepaid_billing_client_contract_id = bp.prepaid_billing_client_contract_id
+        left join {{ ref('fact_invoices') }} as fi on bp.invoice_id = fi.invoice_id
+    group by p.organization_id
+),
+
+conversation_participants as (
+    select
+        conversation_key,
+        listagg(participant_name, ', ') as participants
+    from {{ ref('stg_gong_data_cloud__conversation_participants') }}
+    where participant_type = 'attendee'
+    group by conversation_key
+),
+
+organizations_last_call_infos as (
+    select
+        o.organization_id,
+        concat('https://us-16794.app.gong.io/call?id=', call.conversation_id) as call_link,
+        call.call_start_date,
+        cp.participants as call_participants,
+        call.call_spotlight_brief,
+        call.call_spotlight_next_steps
+    from {{ ref('stg_gong_data_cloud__conversation_contexts') }} as cc
+        left join {{ ref('stg_gong_data_cloud__calls') }} as call
+            on cc.conversation_key = call.conversation_key
+        left join {{ ref('dim_organization') }} as o
+            on cc.object_id = o.account_id
+        left join conversation_participants as cp on call.conversation_key = cp.conversation_key
+    where
+        cc.object_type = 'account'
+        and call.status = 'COMPLETED'
+    qualify row_number() over (partition by o.organization_id order by call.call_start_date desc) = 1
+),
+
+final as (
+    select
+        o.organization_id,
+        o.organization_name,
+        o.organization_logo,
+        o.account_owner,
+        o.csm,
+        o.salesforce_link,
+        o.admin_link,
+        olmr.net_activated_recurring_revenue,
+        olmr.gross_activated_recurring_revenue,
+        olmr.committed_recurring_revenue,
+        opbi.overdue_amount_usd,
+        obt.pbc_balance,
+        opbi.pending_not_overdue_usd,
+        obt.pbc_balance + opbi.overdue_amount_usd + opbi.pending_not_overdue_usd as rpo,
+        date_trunc(month, onoem.next_committed_revenue_end_month + interval '1 month')::date as renewal_month,
+        owr.count_won_renewals >= 1 as acccount_has_won_renewal,
+        ocofi.ending_mrr,
+        ocofi.has_auto_renewal,
+        ocofi.list_products,
+        ocofi.opt_out_date,
+        ocofi.opt_out_status,
+        oia.total_due_amount_usd,
+        olci.call_link,
+        olci.call_start_date,
+        olci.call_participants,
+        olci.call_spotlight_brief,
+        olci.call_spotlight_next_steps
+
+    from organizations as o
+        left join organizations_balance_transactions as obt on o.organization_id = obt.organization_id
+        left join organizations_pb_invoices as opbi on o.organization_id = opbi.organization_id
+        left join organizations_last_month_revenue as olmr on o.organization_id = olmr.organization_id
+        left join organizations_next_of_end_month as onoem on o.organization_id = onoem.organization_id
+        left join organizations_won_renewals as owr on o.organization_id = owr.organization_id
+        left join organizations_current_order_form_infos as ocofi on o.organization_id = ocofi.organization_id
+        left join organizations_invoices_amount as oia on o.organization_id = oia.organization_id
+        left join organizations_last_call_infos as olci on o.organization_id = olci.organization_id
+)
+
+select *
+from final
+order by organization_id

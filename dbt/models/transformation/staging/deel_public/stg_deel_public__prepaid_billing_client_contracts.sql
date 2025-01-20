@@ -30,9 +30,11 @@ with final as (
         amount_granted::number(10, 2) as amount_granted,
         loyalty_credits::number(10, 2) as loyalty_credits,
         partner_credits::number(10, 2) as partner_credits,
+        auto_renewal_opt_out_days::int as auto_renewal_opt_out_days,
 
         -- Booleans
         is_superseding,
+        has_auto_renewal,
 
         -- Dates
         start_date::timestamp_tz as start_date,

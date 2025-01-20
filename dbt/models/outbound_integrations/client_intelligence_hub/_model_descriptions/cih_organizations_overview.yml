@@ -1,0 +1,134 @@
+version: 2
+
+models:
+  - name: cih_organizations_overview
+    config:
+      group: sales
+      contract:
+        enforced: true
+
+    columns:
+      - name: organization_id
+        data_tests:
+          - unique
+          - not_null
+        data_type: int
+
+      - name: organization_name
+        data_type: string
+
+      - name: organization_logo
+        data_type: string
+
+      - name: account_owner
+        data_type: string
+
+      - name: csm
+        data_type: string
+
+      - name: salesforce_link
+        data_type: string
+
+      - name: admin_link
+        data_type: string
+
+      - name: net_activated_recurring_revenue
+        data_type: double
+        description: |
+          {{ doc("cih_organizations_overview__net_activated_recurring_revenue") }}
+
+      - name: gross_activated_recurring_revenue
+        data_type: double
+        description: |
+          {{ doc("cih_organizations_overview__gross_activated_recurring_revenue") }}
+
+      - name: committed_recurring_revenue
+        data_type: double
+        description: |
+          {{ doc("cih_organizations_overview__committed_recurring_revenue") }}
+
+      - name: overdue_amount_usd
+        data_type: int
+        description: |
+          {{ doc("cih_organizations_overview__overdue_amount_usd") }}
+
+      - name: pbc_balance
+        data_type: int
+        description: |
+          {{ doc("cih_organizations_overview__pbc_balance") }}
+
+      - name: pending_not_overdue_usd
+        data_type: int
+        description: |
+          {{ doc("cih_organizations_overview__pending_not_overdue_usd") }}
+
+      - name: rpo
+        data_type: int
+        description: |
+          {{ doc("cih_organizations_overview__rpo") }}
+
+      - name: renewal_month
+        data_type: date
+        description: |
+          {{ doc("cih_organizations_overview__renewal_month") }}
+
+      - name: acccount_has_won_renewal
+        data_type: boolean
+        description: |
+          {{ doc("cih_organizations_overview__acccount_has_won_renewal") }}
+
+      - name: ending_mrr
+        data_type: double
+        description: |
+          {{ doc("cih_organizations_overview__ending_mrr") }}
+
+      - name: has_auto_renewal
+        data_type: boolean
+        description: |
+          {{ doc("cih_organizations_overview__has_auto_renewal") }}
+
+      - name: list_products
+        data_type: string
+        description: |
+          {{ doc("cih_organizations_overview__list_products") }}
+
+      - name: opt_out_date
+        data_type: date
+        description: |
+          {{ doc("cih_organizations_overview__opt_out_date") }}
+
+      - name: opt_out_status
+        data_type: string
+        description: |
+          {{ doc("cih_organizations_overview__opt_out_status") }}
+
+      - name: total_due_amount_usd
+        data_type: int
+        description: |
+          {{ doc("cih_organizations_overview__rpo") }}
+
+      - name: call_link
+        data_type: string
+        description: |
+          {{ doc("cih_organizations_overview__rpo") }}
+
+      - name: call_start_date
+        data_type: date
+        description: |
+          {{ doc("cih_organizations_overview__rpo") }}
+
+      - name: call_participants
+        data_type: string
+        description: |
+          {{ doc("cih_organizations_overview__call_participants") }}
+
+      - name: call_spotlight_brief
+        data_type: string
+        description: |
+          {{ doc("cih_organizations_overview__call_spotlight_brief") }}
+
+      - name: call_spotlight_next_steps
+        data_type: string
+        description: |
+          {{ doc("cih_organizations_overview__call_spotlight_next_steps") }}
+
