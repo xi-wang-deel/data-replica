@@ -49,14 +49,14 @@ view: rpt_product_pipeline_onboardings_forecast {
   dimension: coalesced_success_plan_country {
     group_label: "Product Pipeline"
     description: "Coalesce of salesforce location and gainsight country"
-    type: number
+    type: string
     sql: ${TABLE}.coalesced_success_plan_country ;;
   }
 
   dimension: coalesced_country_code {
     group_label: "Product Pipeline"
     description: "Coalesce of salesforce location code and gainsight country code"
-    type: number
+    type: string
     sql: ${TABLE}.coalesced_country_code ;;
   }
 
