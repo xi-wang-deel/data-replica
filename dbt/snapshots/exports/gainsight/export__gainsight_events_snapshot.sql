@@ -76,6 +76,7 @@
         where
             contract_type_main = 'ic'
             and termination_id is not null
+            and coalesce(expected_end_date, end_date) is not null -- A termination_id can be assigned even when there's no termination request
 
     ),
 
