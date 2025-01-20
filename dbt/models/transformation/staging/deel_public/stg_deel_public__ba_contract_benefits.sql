@@ -66,7 +66,12 @@ with final as (
         billing_ended_at
     -- Semi-structured data
     from {{ source('deel_benefits', 'contract_benefits') }}
-    where _fivetran_deleted = false
+    where
+        _fivetran_deleted = false
+        and effective_from <= current_timestamp
+        and (effective_to > current_timestamp or effective_to is null)
+        and asserted_from <= current_timestamp
+        and (asserted_to > current_timestamp or asserted_to is null)
 )
 
 select *
