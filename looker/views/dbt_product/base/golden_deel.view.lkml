@@ -381,6 +381,21 @@ view: golden_deel {
           ;;
   }
 
+  dimension: eor_equity_service_usage_level {
+    type: string
+    group_label: "Feature: EOR Equity Service"
+    sql: ${TABLE}.eor_equity_service_usage_level ;;
+    description: "Usage level of EOR equity service - adopted = EOR Equity service is enabled for 5% or more hris profiles, early_adoption =  less than 5% of contracts with equity, no_adoption = 0%."
+    html: {% if value == 'no_adoption' %}
+          <p style="color: #a3a3a3; font-size:100%; text-align:center">{{ rendered_value }}</p>
+          {% elsif value == 'early_adoption' %}
+          <p style="color: #a25503; font-size:100%; text-align:center">{{ rendered_value }}</p>
+          {% elsif value == 'adopted' %}
+          <p style="color: green; font-size:100%; text-align:center">{{ rendered_value }}</p>
+          {% endif %}
+          ;;
+  }
+
   dimension: workflows_threshold_definition {
     type: string
     group_label: "Feature: Workflows"
@@ -512,6 +527,13 @@ view: golden_deel {
     group_label: "Feature: PEO Autopayroll"
     sql: ${TABLE}.peo_autopayroll_threshold_definition ;;
     description: "Definition of PEO Autopayroll adoption threshold. Useful for reading historical data and checking if it changed over time."
+  }
+
+  dimension: eor_equity_service_threshold_definition {
+    type: string
+    group_label: "Feature: EOR Equity Service"
+    sql: ${TABLE}.eor_equity_service_threshold_definition ;;
+    description: "Definition of EOR Equity Service adoption threshold. Useful for reading historical data and checking if it changed over time."
   }
 
   dimension: active_ic_contracts {
@@ -904,6 +926,24 @@ view: golden_deel {
     description: "Ratio of active IC workers with misclassification assessment of all active IC workers."
   }
 
+  dimension: count_hris_profiles_eor_equity_enabled {
+    type: number
+    label: "Count Active HRIS profiles with EOR equity enabled"
+    group_label: "Feature: EOR Equity Service"
+    sql: ${TABLE}.count_hris_profiles_eor_equity_enabled ;;
+    value_format_name: decimal_0
+    description: "Count Active HRIS profiles with EOR equity enabled"
+  }
+
+  dimension: pct_active_hris_profiles_eor_equity_enabled {
+    type: number
+    label: "% Active HRIS profiles with EOR equity enabled"
+    group_label: "Feature: EOR Equity Service"
+    sql: ${TABLE}.pct_active_hris_profiles_eor_equity_enabled ;;
+    value_format_name: percent_2
+    description: "Ratio of active HRIS profiles with EOR Equity Service enabled of all HRIS profiles with active contract."
+  }
+
 #INTEGRATION POINTS
   dimension: points_integration_ats {
     type: number
@@ -1095,6 +1135,13 @@ view: golden_deel {
     group_label: "Points - features"
     sql:  ${TABLE}.points_feature_deel_ai ;;
     description: "1 point per Org if PEO Autopayroll feature is adopted."
+  }
+
+  dimension: points_feature_eor_equity_service {
+    type: number
+    group_label: "Points - features"
+    sql:  ${TABLE}.points_eor_equity_service ;;
+    description: "1 point per Org if EOR Equity Service feature is adopted."
   }
 
   #ENGAGEMENT POINTS
