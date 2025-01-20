@@ -68,7 +68,9 @@ base_contracts as ( /* product per contract */
 fact_invoice_line_item as (/* child invoice line item amount explanation */
     select
         invoice_id,
-        sum(iff(type = 'OFFICE_SOLUTION_COST', total, 0)) as pass_through_expense_amount_lc
+        sum(iff(type = 'OFFICE_SOLUTION_COST', total, 0)) as office_solution_amount_lc, --pass_through_expense
+        sum(iff(type = 'MOBILITY_EXPENSE_GOVERNMENT_FEES', total, 0)) as mobility_expense_amount_lc, --pass_through_expense
+        sum(iff(type = 'EOR_TAX_VAT', total, 0)) as eor_vat_amount_lc
     from {{ ref('stg_deel_public__invoice_line_item') }}
     group by all
 ),
@@ -105,6 +107,11 @@ base_revenue as (/* child invoice IC and EOR revenue */
         sum(iff(revenue_stream_id = 38, revenue_in_usd, 0)) as eor_immigration_services_usd,
         sum(iff(revenue_category = 'Global payroll', revenue_in_local_currency, 0)) as total_gp_revenue_lc,
         sum(iff(revenue_category = 'Global payroll', revenue_in_usd, 0)) as total_gp_revenue_usd,
+        sum(iff(revenue_category = 'US Payroll', revenue_in_local_currency, 0)) as us_payroll_fee_lc,
+        sum(iff(revenue_category = 'US Payroll', revenue_in_usd, 0)) as us_payroll_fee_usd,
+        sum(iff(revenue_category = 'Mobility', revenue_in_local_currency, 0)) as mobility_fee_lc,
+        sum(iff(revenue_category = 'Mobility', revenue_in_usd, 0)) as mobility_fee_usd,
+
         sum(iff(revenue_category = 'TravelInsurance', revenue_in_local_currency, 0)) as travel_insurance_revenue_lc,
         sum(iff(revenue_category = 'TravelInsurance', revenue_in_usd, 0)) as travel_insurance_revenue_usd,
         sum(iff(revenue_category = 'WeWork Access Fee', revenue_in_local_currency, 0)) as wework_access_fee_revenue_lc,
@@ -136,7 +143,8 @@ base_revenue as (/* child invoice IC and EOR revenue */
         revenue_category in (
             'EOR', 'Contractor fees', 'Global payroll', 'EOR immigration fees', 'TravelInsurance',
             'WeWork Access Fee', 'hofyEquipment', 'Premium', 'Background Checks Fee', 'Fintech invoice',
-            'Not SaaS EOR', 'Global HR Consulting', 'Equity', 'Deel Engage', 'Deel shield', 'Consulting Services'
+            'Not SaaS EOR', 'Global HR Consulting', 'Equity', 'Deel Engage', 'Deel shield', 'Consulting Services',
+            'US Payroll', 'Mobility'
         )
         and invoice_id is not null
     group by all
@@ -311,7 +319,7 @@ child_invoices as ( /* select child invoices */
         i.exchange_fees,
         i.conversion_rate as fx_rate,
         i.payment_conversion_rate as fx_rate_payment,
-        i.adjustment as adjustment_vat,
+        i.adjustment + iff(i.type = 'EOR_MANAGEMENT_FEE', li.eor_vat_amount_lc, 0) as adjustment_vat,
         i.issued_at,
         i.paid_at,
         i.type,
@@ -404,8 +412,8 @@ child_invoices as ( /* select child invoices */
         sd.deel_shield_extra_fee_usd,
         coalesce(bc.eor_type = 'partner', false) as is_eor_contract_partner,
 
-        li.pass_through_expense_amount_lc,
-        li.pass_through_expense_amount_lc / i.conversion_rate as pass_through_expense_amount_usd
+        li.office_solution_amount_lc + iff(i.type = 'MOBILITY_OFFCYCLE', li.mobility_expense_amount_lc, 0) as pass_through_expense_amount_lc,
+        pass_through_expense_amount_lc / i.conversion_rate as pass_through_expense_amount_usd
 
     from int_child_invoices as i
         left join payment_statements as ibis
@@ -546,6 +554,10 @@ final as (
         coalesce(r.eor_immigration_services_usd, 0) as eor_immigration_services_usd,
         coalesce(r.total_gp_revenue_lc, 0) as total_gp_revenue_lc,
         coalesce(r.total_gp_revenue_usd, 0) as total_gp_revenue_usd,
+        coalesce(r.us_payroll_fee_lc, 0) as us_payroll_fee_lc,
+        coalesce(r.us_payroll_fee_usd, 0) as us_payroll_fee_usd,
+        coalesce(r.mobility_fee_lc, 0) as mobility_fee_lc,
+        coalesce(r.mobility_fee_usd, 0) as mobility_fee_usd,
         coalesce(r.travel_insurance_revenue_lc, 0) as travel_insurance_revenue_lc,
         coalesce(r.travel_insurance_revenue_usd, 0) as travel_insurance_revenue_usd,
         coalesce(r.wework_access_fee_revenue_lc, 0) as wework_access_fee_revenue_lc,
@@ -600,6 +612,8 @@ final as (
             + coalesce(r.other_eor_revenue_lc, 0)
             + coalesce(r.eor_immigration_services_lc, 0)
             + coalesce(r.total_gp_revenue_lc, 0)
+            + coalesce(r.us_payroll_fee_lc, 0)
+            + coalesce(r.mobility_fee_lc, 0)
             + coalesce(r.travel_insurance_revenue_lc, 0)
             + coalesce(r.wework_access_fee_revenue_lc, 0)
             + coalesce(r.hofy_equipment_revenue_lc, 0)
@@ -644,6 +658,8 @@ final as (
             + coalesce(r.other_eor_revenue_usd, 0)
             + coalesce(r.eor_immigration_services_usd, 0)
             + coalesce(r.total_gp_revenue_usd, 0)
+            + coalesce(r.us_payroll_fee_usd, 0)
+            + coalesce(r.mobility_fee_usd, 0)
             + coalesce(r.travel_insurance_revenue_usd, 0)
             + coalesce(r.wework_access_fee_revenue_usd, 0)
             + coalesce(r.hofy_equipment_revenue_usd, 0)

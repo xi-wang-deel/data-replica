@@ -16,6 +16,17 @@ with int_client_balance_transactions as (
     group by all
 ),
 
+base_ipt_refunded as (/* amount from manual refunds */
+    select
+        payments_transaction_id,
+        sum(amount * -1) as refunded_amount
+
+    from {{ ref('stg_deel_client_payments__payments_transaction_allocations') }}
+    where
+        resource_type = 'MANUAL_REFUND'
+    group by all
+),
+
 base_ipt as (/* payment_transaction and invoice allocated amount */
     select
         i.payments_transaction_allocations_id,
@@ -24,6 +35,7 @@ base_ipt as (/* payment_transaction and invoice allocated amount */
         i.amount as allocated_amount,
         i.amount * div0(bi.amount_usd, bi.amount) as allocated_amount_usd,
         coalesce(cb.allocated_to_balance, 0) as allocated_to_balance,
+        coalesce(ir.refunded_amount, 0) as refunded_amount,
         sum(i.amount) over (partition by i.payments_transaction_id) as total_allocated_to_invoices_amount,
         tr.created_at,
         pt.allocation_status
@@ -34,6 +46,8 @@ base_ipt as (/* payment_transaction and invoice allocated amount */
             on i.payments_transaction_id = tr.payment_transaction_id
         left join int_client_balance_transactions as cb
             on i.payments_transaction_id = cb.payments_transaction_id
+        left join base_ipt_refunded as ir
+            on i.payments_transaction_id = ir.payments_transaction_id
         left join {{ ref('stg_deel_admin__payments_transaction_info') }} as pt
             on i.payments_transaction_id = pt.payments_transaction_id
 
@@ -82,6 +96,8 @@ base_tms as (/* join TMS transaction & reconciliation */
             on r.reconciliation_id = t.reconciliation_id
         left join {{ ref('int_treasury_account') }} as ta
             on t.financial_account_id = ta.financial_account_id
+    where
+        t.direction = 'INCOMING'
 ),
 
 base_ipt_tms as (/* join IPT (InvoicePaymentTransaction) with TMS */
@@ -110,6 +126,7 @@ base_ipt_tms as (/* join IPT (InvoicePaymentTransaction) with TMS */
         bi.allocation_status,
         -- Numerics
         bi.allocated_to_balance,
+        bi.refunded_amount,
         bi.allocated_amount,
         bi.allocated_amount_usd,
         bi.total_allocated_to_invoices_amount,
@@ -184,6 +201,7 @@ with_status as ( /* calculated fields */
         bt.allocation_status,
         -- Numerics
         bt.allocated_to_balance,
+        bt.refunded_amount,
         bt.allocated_amount,
         bt.allocated_amount_usd,
         bt.total_allocated_to_invoices_amount,
@@ -191,8 +209,9 @@ with_status as ( /* calculated fields */
         bt.tms_fee,
         bt.tms_usd_amount,
         bt.tms_usd_fee,
+
         bt.total_allocated_to_invoices_amount + bt.allocated_to_balance as total_allocated_amount,
-        bt.tms_amount - total_allocated_amount as to_be_allocated_amount,
+        round(bt.tms_amount - total_allocated_amount + bt.refunded_amount, 2) as to_be_allocated_amount,
         case
             when bt.tms_amount is null then 'missing_treasury_amount'
             when to_be_allocated_amount >= -1 then 'no_issues_allocation_amount'
@@ -236,6 +255,7 @@ final as (
         allocation_status,
         -- Numerics
         allocated_to_balance,
+        refunded_amount,
         allocated_amount,
         allocated_amount_usd,
         total_allocated_to_invoices_amount,

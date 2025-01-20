@@ -364,6 +364,22 @@ models:
         description: |
           {{ doc("int_fintech_child_invoices__total_gp_revenue_usd") }}
 
+      - name: us_payroll_fee_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__us_payroll_fee_lc") }}
+
+      - name: us_payroll_fee_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__us_payroll_fee_usd") }}
+
+      - name: mobility_fee_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__mobility_fee_lc") }}
+
+      - name: mobility_fee_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__mobility_fee_usd") }}          
+
       - name: contractor_saas_fees_revenue_lc
         description: |
           {{ doc("int_fintech_child_invoices__contractor_saas_fees_revenue_lc") }}

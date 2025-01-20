@@ -100,6 +100,22 @@ Revenue revenue_category = 'Global payroll' realized by deel, in LC
 Revenue revenue_category = 'Global payroll' realized by deel, in USD
 {% enddocs %}
 
+{% docs int_fintech_child_invoices__us_payroll_fee_lc %}
+Revenue revenue_category = 'US Payroll' realized by deel, in LC
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__us_payroll_fee_usd %}
+Revenue revenue_category = 'US Payroll' realized by deel, in USD
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__mobility_fee_lc %}
+Revenue revenue_category = 'Mobility' realized by deel, in LC
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__mobility_fee_usd %}
+Revenue revenue_category = 'Mobility' realized by deel, in USD
+{% enddocs %}
+
 {% docs int_fintech_child_invoices__other_eor_revenue_lc %}
 Revenue revenue_category = 'EOR' -  eor_management_fee (9) realized by deel, in LC 
 {% enddocs %}
