@@ -83,3 +83,11 @@ Step completed at
 {% docs dim_signup_and_onboarding_entities__upload_registration_documents_step_at %}
 Step completed at
 {% enddocs %}
+
+{% docs dim_signup_and_onboarding_entities__step_gp_upload_documents_title_step_at %}
+Step of the documents uploaded has been completed at
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_entities__is_step_gp_upload_documents_title_step_completed %}
+Boolean flag if the documents uploading step has been completed
+{% enddocs %}

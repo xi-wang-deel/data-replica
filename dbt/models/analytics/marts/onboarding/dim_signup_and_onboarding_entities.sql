@@ -40,6 +40,7 @@ with final as ( --keeping old columns to assist with troubleshooting with devs, 
 
         --dso.upload_registration_documents_step_at,
         dso.step_peo_upload_documents_title_step_at,
+        dso.step_gp_upload_documents_title_step_at,
 
         -- booleans
         dso.is_new_gp_onboarding,
@@ -64,6 +65,7 @@ with final as ( --keeping old columns to assist with troubleshooting with devs, 
 
         --dso.is_upload_registration_documents_step_completed,
         dso.is_step_peo_upload_documents_title_step_completed,
+        dso.is_step_gp_upload_documents_title_step_completed,
 
         --dso.is_activate_global_payroll_step_visible,
         dso.is_step_activate_payroll_title_step_visible,

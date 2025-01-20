@@ -100,3 +100,11 @@ models:
       - name: is_new_gp_onboarding
         description: |
           {{ doc("int_entity_onboarding_steps__is_new_gp_onboarding") }}
+
+      - name: step_gp_upload_documents_title_step_at
+        description: |
+          {{ doc("dim_signup_and_onboarding_entities__step_gp_upload_documents_title_step_at") }}
+
+      - name: is_step_gp_upload_documents_title_step_completed
+        description: |
+          {{ doc("dim_signup_and_onboarding_entities__is_step_gp_upload_documents_title_step_completed") }}
