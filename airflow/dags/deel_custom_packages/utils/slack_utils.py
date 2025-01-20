@@ -359,6 +359,28 @@ class SlackMessages:
                     channel=channel
                 )
 
+    def send_ds_dag_failure_alert(self, context: Dict[str, Any]):
+        """
+        Sends a failure alert message for a dag. To be used as a DAG `on_failure_callback` method
+        """
+        dag_id = context.get("task_instance").dag_id
+        owner_slack_id = self.dag_owner_slack_id(context)
+
+        slack_msg = """
+            Hi {owner_slack_id}, the *{dag}* dag failed!
+            *Task*: {task}
+            *Execution Time*: {exec_date}
+            :scroll: {log_url}
+            """.format(
+                task=context.get("task_instance").task_id.split(".")[-1],
+                dag=dag_id,
+                exec_date="{0:%Y-%m-%d %H:%M:%S}".format(context.get("data_interval_start")),
+                log_url=f'<{context.get("task_instance").log_url}|*Task logs*>',
+                owner_slack_id=owner_slack_id,
+            )
+
+        self.send_message(message=slack_msg, context=context, channel="C06E8Q1SF1R")
+
 
 class SlackFormatter:
     """
