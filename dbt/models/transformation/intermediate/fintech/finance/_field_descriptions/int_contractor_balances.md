@@ -46,6 +46,14 @@ Cumulative sum of the balance of a contractor profile for a specific currency
 Cumulative sum of USD converted transactions of a contractor profile for a specific currency
 {% enddocs %}
 
+{% docs int_contractor_balances__deel_cumulative_sum_amount_local_currency %}
+For deel's liability (when is_subledger = false), cumulative sum of the balance of a contractor profile for a specific currency
+{% enddocs %}
+
+{% docs int_contractor_balances__deel_cumulative_sum_amount_usd %}
+For deel's liability (when is_subledger = false), Cumulative sum of USD converted transactions of a contractor profile for a specific currency
+{% enddocs %}
+
 {% docs int_contractor_balances__negative_local_currency_balance_occurrence_counter %}
 Counter of the occurrences of a negative balance within a local currency so far
 {% enddocs %}
@@ -64,6 +72,10 @@ Boolean flag that is true if it's the latest cumulative sum of the balance of th
 
 {% docs int_contractor_balances__is_eod_balance %}
 Boolean flag if the balance is the end of day balance, in case the contractor had multiple transactions on the same day.  
+{% enddocs %}
+
+{% docs int_contractor_balances__is_subledger_transaction %}
+True if the transaction created_at was after the wallet migration for the profile  
 {% enddocs %}
 
 {% docs int_contractor_balances__is_contractor_blocked %}

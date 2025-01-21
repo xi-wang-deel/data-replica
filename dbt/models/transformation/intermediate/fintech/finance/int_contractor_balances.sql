@@ -3,7 +3,7 @@
 {{
   config(
     materialized = 'table',
-    schema = 'finance',
+    schema = 'fintech',
     unique_key = 'transaction_id',
     tags = ['hourly']
   )
@@ -26,6 +26,15 @@ with int_transactions as (-- fact_transaction
         _fivetran_synced
 
     from {{ ref('int_transactions') }}
+),
+
+base_wallet as ( /*migrated profiles to subledger*/
+    select
+        profile_id,
+        updated_at as profile_subledger_migrated_at
+    from {{ ref('stg_deel_public__wallets') }}
+    where
+        status = 'ACTIVE'
 ),
 
 fact_withdrawals as (
@@ -162,18 +171,27 @@ transaction_history as ( --base fact_transaction table excluding amount = 0 and 
         case when t.transaction_type = 'pay_out' then -1 * abs(t.amount) else abs(t.amount) end as amount_local_currency,
         case when t.transaction_type = 'pay_out' then -1 * t.amount_usd else t.amount_usd end as amount_usd,
 
+        case
+            when t.contract_id = -205 then false
+            when t.created_at > bw.profile_subledger_migrated_at then true
+            else false
+        end as is_subledger_transaction,
+
         t.created_at,
         case
         -- in pay-out withdrawals transactions the moment the money leaves the account is not the fact_transaction created_at date.
         -- the date that we should consider to subtract from the balance is the withdrawal_paid_at date
             when c.transaction_id is not null then coalesce(c.withdrawal_paid_at, t.created_at)
             else t.created_at
-        end as paid_at
+        end as paid_at,
+        bw.profile_subledger_migrated_at
     from int_transactions as t
         left join contractor_withdrawals_fintech_margin as c
             on t.transaction_id = c.transaction_id
         left join fact_withdrawals as w
             on t.transaction_id = w.transaction_id
+        left join base_wallet as bw
+            on t.profile_id = bw.profile_id
     where
         t.profile_id > 0
         and abs(t.amount) != 0
@@ -195,10 +213,17 @@ transaction_history_with_cumulative_sums as (
         (partition by profile_id, transaction_currency order by paid_at) as cumulative_sum_amount_local_currency,
         cumulative_sum_amount_local_currency * amount_usd / amount_local_currency as cumulative_sum_amount_usd,
 
+        sum(iff(is_subledger_transaction, 0, amount_local_currency))
+            over (partition by profile_id, transaction_currency order by paid_at)
+            as deel_cumulative_sum_amount_local_currency,
+        deel_cumulative_sum_amount_local_currency * amount_usd / amount_local_currency as deel_cumulative_sum_amount_usd,
+        is_subledger_transaction,
+
         created_at,
         paid_at
+
     from transaction_history
-    group by 1, 2, 3, 4, 5, 6, 9, 10
+
 ),
 
 cumulative_balances as (
@@ -217,14 +242,15 @@ cumulative_balances as (
 
         cumulative_sum_amount_local_currency,
         cumulative_sum_amount_usd,
-
+        deel_cumulative_sum_amount_local_currency,
+        deel_cumulative_sum_amount_usd,
         case
             when cumulative_sum_amount_local_currency < 0
                 then rank() over (partition by profile_id, transaction_currency, cumulative_sum_amount_local_currency < 0 order by paid_at)
         end as negative_local_currency_balance_occurrence_counter,
 
         -- Booleans
-
+        is_subledger_transaction,
         -- Dates
 
         -- Timestamps
@@ -248,9 +274,11 @@ contractor_balances_ranking as (
 
         cumulative_sum_amount_local_currency,
         cumulative_sum_amount_usd,
+        deel_cumulative_sum_amount_local_currency,
+        deel_cumulative_sum_amount_usd,
 
         negative_local_currency_balance_occurrence_counter,
-
+        is_subledger_transaction,
 
         created_at,
         paid_at,
@@ -277,9 +305,11 @@ contractor_balances_with_grouped_transactions as (
 
         cumulative_sum_amount_local_currency,
         cumulative_sum_amount_usd,
+        deel_cumulative_sum_amount_local_currency,
+        deel_cumulative_sum_amount_usd,
 
         negative_local_currency_balance_occurrence_counter,
-
+        is_subledger_transaction,
 
         created_at,
         paid_at,
@@ -322,8 +352,11 @@ contractor_balances_with_consecutive_negative_balance_counter as (
 
         cumulative_sum_amount_local_currency,
         cumulative_sum_amount_usd,
+        deel_cumulative_sum_amount_local_currency,
+        deel_cumulative_sum_amount_usd,
 
         negative_local_currency_balance_occurrence_counter,
+        is_subledger_transaction,
 
         created_at,
         paid_at,
@@ -435,6 +468,8 @@ base_contractors_balance as (
         cb.amount_usd::number(30, 2) as amount_usd,
         cb.cumulative_sum_amount_local_currency::number(30, 2) as cumulative_sum_amount_local_currency,
         cb.cumulative_sum_amount_usd::number(30, 2) as cumulative_sum_amount_usd,
+        cb.deel_cumulative_sum_amount_local_currency::number(30, 2) as deel_cumulative_sum_amount_local_currency,
+        cb.deel_cumulative_sum_amount_usd::number(30, 2) as deel_cumulative_sum_amount_usd,
         case
             when cumulative_sum_amount_local_currency < 0 then rank()
                 over (partition by cb.profile_id, cb.transaction_currency, cb.cumulative_sum_amount_local_currency < 0 order by cb.created_at)
@@ -455,6 +490,7 @@ base_contractors_balance as (
                     cb.transaction_id desc
             )
         = 1 as is_eod_balance,
+        cb.is_subledger_transaction,
         dp.is_contractor_blocked,
         do.is_trading_company,
         do.name = 'Deel HQ' as is_deel_internal,
@@ -574,6 +610,8 @@ final as (
         cb.amount_usd,
         cb.cumulative_sum_amount_local_currency,
         cb.cumulative_sum_amount_usd,
+        cb.deel_cumulative_sum_amount_local_currency,
+        cb.deel_cumulative_sum_amount_usd,
         cb.negative_local_currency_balance_occurrence_counter,
         cb.consecutively_negative_balance_in_days,
         cb.blocked_for_days,
@@ -592,6 +630,7 @@ final as (
         -- Booleans
         cb.is_current_balance,
         cb.is_eod_balance,
+        cb.is_subledger_transaction,
         cb.is_contractor_blocked,
         cb.is_trading_company,
         cb.is_deel_internal,

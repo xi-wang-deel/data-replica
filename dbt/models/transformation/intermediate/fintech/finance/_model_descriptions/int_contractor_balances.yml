@@ -59,6 +59,14 @@ models:
         description: |
           {{ doc("int_contractor_balances__cumulative_sum_amount_usd") }}
 
+      - name: deel_cumulative_sum_amount_local_currency
+        description: |
+          {{ doc("int_contractor_balances__deel_cumulative_sum_amount_local_currency") }}
+
+      - name: deel_cumulative_sum_amount_usd
+        description: |
+          {{ doc("int_contractor_balances__deel_cumulative_sum_amount_usd") }}          
+
       - name: negative_local_currency_balance_occurrence_counter
         description: |
           {{ doc("int_contractor_balances__negative_local_currency_balance_occurrence_counter") }}
@@ -78,6 +86,10 @@ models:
       - name: is_eod_balance
         description: |
           {{ doc("int_contractor_balances__is_eod_balance") }}
+
+      - name: is_subledger_transaction
+        description: |
+          {{ doc("int_contractor_balances__is_subledger_transaction") }}          
 
       - name: is_contractor_blocked
         description: |

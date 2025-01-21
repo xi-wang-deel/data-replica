@@ -30,6 +30,8 @@ with final as (
         amount_usd,
         cumulative_sum_amount_local_currency,
         cumulative_sum_amount_usd,
+        deel_cumulative_sum_amount_local_currency,
+        deel_cumulative_sum_amount_usd,
         negative_local_currency_balance_occurrence_counter,
         consecutively_negative_balance_in_days,
         blocked_for_days,
@@ -38,6 +40,7 @@ with final as (
         -- Booleans
         is_current_balance,
         is_eod_balance,
+        is_subledger_transaction,
         is_contractor_blocked,
         is_trading_company,
         is_deel_internal,
@@ -63,7 +66,7 @@ with final as (
         _fivetran_synced
 
         -- Semi-structured data
-        
+
     from {{ ref('int_contractor_balances') }}
 )
 
