@@ -11,8 +11,7 @@ with account_owners as (
         partition_date,
         account_id,
         account_owner_id,
-        organization_id,
-        first_account_owner_id
+        organization_id
     from {{ ref('int_salesforce_accounts_daily') }}
 ),
 
@@ -20,11 +19,12 @@ first_account_owners as (
     -- We need a separate CTE that can be joined on organization_id only, for when revenue date comes before the org's
     -- first partition_date
     select
-        organization_id,
-        max(first_account_owner_id) as first_account_owner_id,
-        max(account_id) as account_id
-    from account_owners
-    group by 1
+        sa.organization_id,
+        fao.account_id,
+        fao.first_account_owner_id
+    from {{ ref('int_salesforce_first_account_owners') }} as fao
+        left join {{ ref('stg_deel_public__salesforce_accounts') }} as sa
+            on fao.account_id = sa.sf_account_id
 ),
 
 base_invoices as (
@@ -33,7 +33,7 @@ base_invoices as (
         ref('int_payment_statements'),
         ref('int_credit_notes'),
         ref('int_refund_statements'),
-    ])}}
+    ]) }}
 ),
 
 invoices as (

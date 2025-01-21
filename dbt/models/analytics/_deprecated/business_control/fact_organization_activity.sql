@@ -4,7 +4,8 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'business_control',
-    tags = ['weekly']
+    tags = ['weekly'],
+    enabled = false
 ) }}
 
 -- DO NOT EDIT THIS MODEL. THIS IS A STATIC MODEL WE ARE MAINTAINING FOR BIZ CONTROL PURPOSES

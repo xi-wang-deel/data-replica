@@ -33,8 +33,7 @@ final as (
         a.created_date as account_created_date,
         a.type as account_type,
         a.ae_territory_designation_c as ae_territory_designation,
-        a.sdr_territory_designation_c as sdr_territory_designation,
-        first_value(a.owner_id) over (partition by a.id order by a.partition_date) as first_account_owner_id
+        a.sdr_territory_designation_c as sdr_territory_designation
     from
         accounts as a
         left join deel_public_mapping as dpm
