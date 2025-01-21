@@ -41,7 +41,8 @@ final as (
         "status" as status,
         "status_updated_at" as status_updated_at,
         "user_account_removal_status" as user_account_removal_status,
-        "user_account_removal_status_updated_at" as user_account_removal_status_updated_at
+        "user_account_removal_status_updated_at" as user_account_removal_status_updated_at,
+        "pin_lock_removal_status" as pin_lock_removal_status
 
     from source
 

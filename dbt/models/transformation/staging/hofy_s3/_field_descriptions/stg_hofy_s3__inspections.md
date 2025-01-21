@@ -1,3 +1,5 @@
+# stg_hofy_s3__inspections
+
 {% docs stg_hofy_s3__inspections__assignment_id %}
 UUID for the assignment that was being inspected
 {% enddocs %}
@@ -98,4 +100,6 @@ Last time any status on the inspection was updated
 Last time we updated the user account removal status
 {% enddocs %}
 
-
+{% docs stg_hofy_s3__inspections__pin_lock_removal_status %}
+Status of PIN lock removal
+{% enddocs %}

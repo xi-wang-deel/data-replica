@@ -1,3 +1,5 @@
+# stg_hofy_s3__items
+
 {% docs stg_hofy_s3__items__assigned_organization_id %}
 The ID of the organization of the user to whom this item is currently assigned.
 {% enddocs %}
@@ -352,4 +354,8 @@ The date the customer purchased the item. For items procured from hofy its the d
 
 {% docs stg_hofy_s3__items__updated_at %}
 When the system record for this item was last updated. Not to be trusted, can be touched by non-data-changing system processes.
+{% enddocs %}
+
+{% docs stg_hofy_s3__items__is_device_locked %}
+Boolean indicating if the device is locked.
 {% enddocs %}

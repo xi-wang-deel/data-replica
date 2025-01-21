@@ -96,6 +96,7 @@ with final as (
         is_dropship,
         is_latest_rental_contract_ended,
         is_on_active_contract,
+        is_device_locked,
         latest_inspection_is_missing_original_packaging,
         usable_in_store_and_reuse,
 

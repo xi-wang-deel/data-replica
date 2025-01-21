@@ -112,3 +112,7 @@ models:
         description: |
           {{ doc("stg_hofy_s3__inspections__user_account_removal_status_updated_at") }}
 
+      - name: pin_lock_removal_status
+        description: |
+          {{ doc("stg_hofy_s3__inspections__pin_lock_removal_status") }}
+

@@ -18,7 +18,6 @@ with final as (
         public_id,
 
         -- strings
-        activation_lock_removal_status,
         damage_note,
         damaged_parts,
         damaged_parts_note,
@@ -28,7 +27,9 @@ with final as (
         missing_parts_note,
         org_mdm_removal_status,
         status,
+        activation_lock_removal_status,
         user_account_removal_status,
+        pin_lock_removal_status,
 
         -- numerics
 

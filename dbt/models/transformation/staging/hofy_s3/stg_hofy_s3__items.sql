@@ -105,7 +105,8 @@ final as (
         "valuation_initial_cost_amount_gbp" as valuation_initial_cost_amount_gbp,
         "valuation_initial_cost_currency" as valuation_initial_cost_currency,
         "valuation_initial_cost_source" as valuation_initial_cost_source,
-        "variant_id" as variant_id
+        "variant_id" as variant_id,
+        "is_device_locked" as is_device_locked
 
     from source
 
