@@ -55,6 +55,7 @@ include: "../views/reporting/rpt_payroll_quality_by_contract.view.lkml"
 include: "../views/reporting/rpt_pcc_by_payroll_cycle.view.lkml"
 include: "../views/reporting/rpt_pcc_by_payroll_cycle.view.lkml"
 include: "../views/reporting/derived_payroll_quality_by_cycle_v2.view.lkml"
+include: "../views/reporting/rpt_payroll_settings_aggregation_daily.view.lkml"
 
 include: "/looker/views/ops/simplesat/*/*simplesat_hrx_nps_surveys.view.lkml"
 
@@ -1758,16 +1759,16 @@ explore: dim_payroll_settings {
   }
 }
 
-explore: fact_payroll_settings_monthly {
-  label: "Payroll Settings Monthly"
-  view_label: "» Payroll Settings Monthly"
-  description: "Explore with payroll settings activity per month"
+explore: fact_payroll_settings_activity_daily {
+  label: "Payroll Settings Activity Daily"
+  view_label: "» Payroll Settings Activity Daily"
+  description: "Explore with payroll settings activity per day"
 
   join: dim_payroll_settings {
     view_label: "Payroll Setting Dimensions"
     type: inner
     relationship: many_to_one
-    sql_on: ${fact_payroll_settings_monthly.payroll_settings_id} = ${dim_payroll_settings.payroll_settings_id} ;;
+    sql_on: ${fact_payroll_settings_activity_daily.payroll_settings_id} = ${dim_payroll_settings.payroll_settings_id} ;;
   }
 
   join: dim_organization  {
@@ -1775,6 +1776,13 @@ explore: fact_payroll_settings_monthly {
     type: left_outer
     relationship: many_to_one
     sql_on: ${dim_payroll_settings.organization_id} = ${dim_organization.organization_id} ;;
+  }
+
+  join: rpt_payroll_settings_aggregation_daily {
+    view_label: "Payroll Settings Metrics"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_payroll_settings_activity_daily.calendar_date} = ${rpt_payroll_settings_aggregation_daily.calendar_date} ;;
   }
 }
 
