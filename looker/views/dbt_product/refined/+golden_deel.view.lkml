@@ -80,7 +80,9 @@ view: +golden_deel {
       pct_active_contracts_with_misclassification_assessment,
       deel_ai_usage_level,
       stakeholder_seniority_level_finance_usage_level,
-      stakeholder_seniority_level_hr_usage_level
+      stakeholder_seniority_level_hr_usage_level,
+      peo_autopayroll_usage_level,
+      eor_equity_service_usage_level
     ]
   }
 

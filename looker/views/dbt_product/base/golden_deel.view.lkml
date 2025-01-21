@@ -1133,7 +1133,7 @@ view: golden_deel {
   dimension: points_feature_peo_autopayroll {
     type: number
     group_label: "Points - features"
-    sql:  ${TABLE}.points_feature_deel_ai ;;
+    sql:  ${TABLE}.points_feature_peo_autopayroll ;;
     description: "1 point per Org if PEO Autopayroll feature is adopted."
   }
 
