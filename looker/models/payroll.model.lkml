@@ -1890,6 +1890,14 @@ explore: fact_payroll_processing {
     sql_on: ${fact_payroll_processing.contract_oid} = ${employee_tax_documents.contract_oid}  ;;
   }
 
+  join:  dim_contracts {
+    view_label: "Dim Contracts"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_payroll_processing.contract_oid} = ${dim_contracts.contract_oid}  ;;
+    fields: [dim_contracts.contract_oid, dim_contracts.is_active_now, dim_contracts.activated_at_date, dim_contracts.deactivated_at_date]
+  }
+
 }
 
 explore: fact_payspace_entity_metrics {
