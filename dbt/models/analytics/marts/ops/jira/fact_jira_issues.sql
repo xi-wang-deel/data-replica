@@ -871,7 +871,7 @@ final as (
         left join dim_gp_entities as gpe
             on ic.client_legal_entity_id = gpe.payroll_legal_entity_id
         left join country_assignments as ca
-            on issues.employment_country = ca.country_name
+            on issues.all_countries_multiselect_3 = ca.country_name
 )
 
 select *
