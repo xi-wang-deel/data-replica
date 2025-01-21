@@ -7,7 +7,7 @@
     unique_key=['golden_deel_history_id'],
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'core',
-    tags = ['daily', 'product', 'golden_deel']
+    tags = ['golden_deel']
 ) }}
 
 with history as (

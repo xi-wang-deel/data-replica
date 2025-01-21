@@ -2,10 +2,10 @@
 
 {{
   config(
-    materialized = 'view',
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'core',
-    tags = ['daily', 'core', 'product_data_hub'],
+    tags = ['core', 'product_data_hub'],
   )
 }}
 
