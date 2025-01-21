@@ -690,3 +690,5 @@ explore: rpt_paid_marketing_abm_performance {
 
 explore: paid_channels_subregion_sqo_targets {
 }
+
+explore: rpt_benefit_referrals {}

@@ -191,12 +191,6 @@ view: salesforce_activities {
     description: "The time when the activity was last modified on Salesforce"
   }
 
-  dimension: minutes_since_last_activity_completed {
-    type: number
-    sql: ${TABLE}.minutes_since_last_activity_completed ;;
-    description: "The number of minutes since the previous activity on the same account"
-  }
-
   dimension: has_contact {
     type: yesno
     sql: ${TABLE}.has_contact ;;
@@ -205,12 +199,6 @@ view: salesforce_activities {
   dimension: is_no_show {
     type: yesno
     sql: ${TABLE}.is_no_show ;;
-  }
-
-  dimension: days_since_last_activity_date {
-    type: number
-    sql: ${TABLE}.days_since_last_activity_date ;;
-    description: "The number of minutes since the previous activity on the same account"
   }
 
   dimension: is_past {
