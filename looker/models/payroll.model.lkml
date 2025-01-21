@@ -1883,6 +1883,13 @@ explore: fact_payroll_processing {
     sql_on: ${fact_payroll_processing.organization_id} = ${fact_admin_tags.organization_id}  ;;
   }
 
+  join:  employee_tax_documents {
+    view_label: "Employee Tax Documents"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${fact_payroll_processing.contract_oid} = ${employee_tax_documents.contract_oid}  ;;
+  }
+
 }
 
 explore: fact_payspace_entity_metrics {
