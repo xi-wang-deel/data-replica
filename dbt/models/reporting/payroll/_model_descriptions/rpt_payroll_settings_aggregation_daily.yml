@@ -1,0 +1,57 @@
+version: 2
+
+models:
+  - name: rpt_payroll_settings_aggregation_daily
+    config:
+      group: payroll
+    description:  |
+
+      Model with payroll settings aggregated numbers, allowing to track daily or monthly the evolution of payroll settings  
+
+    columns:
+      - name: calendar_date
+        description: |
+          {{ doc("rpt_payroll_settings_aggregation_daily__calendar_date") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: active_payroll_settings
+        description: |
+          {{ doc("rpt_payroll_settings_aggregation_daily__active_payroll_settings") }}
+
+      - name: deactivated_payroll_settings
+        description: |
+          {{ doc("rpt_payroll_settings_aggregation_daily__deactivated_payroll_settings") }}
+
+      - name: new_payroll_settings
+        description: |
+          {{ doc("rpt_payroll_settings_aggregation_daily__new_payroll_settings") }}
+
+      - name: temporary_payroll_settings
+        description: |
+          {{ doc("rpt_payroll_settings_aggregation_daily__temporary_payroll_settings") }}
+
+      - name: retention
+        description: |
+          {{ doc("rpt_payroll_settings_aggregation_daily__retention") }}          
+
+      - name: active_payroll_settings_monthly
+        description: |
+          {{ doc("rpt_payroll_settings_aggregation_daily__active_payroll_settings_monthly") }}
+
+      - name: temporary_payroll_settings_monthly
+        description: |
+          {{ doc("rpt_payroll_settings_aggregation_daily__temporary_payroll_settings_monthly") }}          
+
+      - name: retention_monthly
+        description: |
+          {{ doc("rpt_payroll_settings_aggregation_daily__retention_monthly") }}          
+
+      - name: new_payroll_settings_monthly
+        description: |
+          {{ doc("rpt_payroll_settings_aggregation_daily__new_payroll_settings_monthly") }}          
+
+      - name: deactivated_payroll_settings_monthly
+        description: |
+          {{ doc("rpt_payroll_settings_aggregation_daily__deactivated_payroll_settings_monthly") }}          

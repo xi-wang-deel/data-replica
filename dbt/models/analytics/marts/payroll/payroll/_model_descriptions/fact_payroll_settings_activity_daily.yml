@@ -1,0 +1,63 @@
+version: 2
+
+models:
+  - name: fact_payroll_settings_activity_daily
+    config:
+      group: payroll
+    description:  |
+
+      Activity model to track active payroll settings daily 
+
+    columns:
+      - name: unique_key
+        data_tests:
+          - unique
+          - not_null
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("fact_payroll_settings_activity_daily__payroll_legal_entity_id") }}
+
+      - name: payroll_settings_id
+        description: |
+          {{ doc("fact_payroll_settings_activity_daily__payroll_settings_id") }}
+
+      - name: is_first_active_day
+        description: |
+          {{ doc("fact_payroll_settings_activity_daily__is_first_active_day") }}
+
+      - name: is_first_active_month
+        description: |
+          {{ doc("fact_payroll_settings_activity_daily__is_first_active_month") }}          
+
+      - name: is_last_active_day
+        description: |
+          {{ doc("fact_payroll_settings_activity_daily__is_last_active_day") }}
+
+      - name: is_last_active_month
+        description: |
+          {{ doc("fact_payroll_settings_activity_daily__is_last_active_month") }}          
+
+      - name: calendar_date
+        description: |
+          {{ doc("fact_payroll_settings_activity_daily__calendar_date") }}
+
+      - name: has_entity_several_active_settings
+        description: |
+          {{ doc("fact_payroll_settings_activity_daily__has_entity_several_active_settings") }}
+
+      - name: is_month_last_day_or_now
+        description: |
+          {{ doc("int_date__is_month_last_day_or_now") }}
+
+      - name: is_week_last_day_or_now
+        description: |
+          {{ doc("int_date__is_week_last_day_or_now") }}
+
+      - name: is_quarter_last_day_or_now
+        description: |
+          {{ doc("int_date__is_quarter_last_day_or_now") }}
+
+      - name: is_year_last_day_or_now
+        description: |
+          {{ doc("int_date__is_year_last_day_or_now") }}          
