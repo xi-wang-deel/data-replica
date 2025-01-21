@@ -8,7 +8,7 @@
 ) }}
 
 with active_payrolls_month as (
-    -- Deel admin for getting onboardings that already happened
+    -- Deel admin for getting current month gp activity on org/country grain
     select
         fgea.organization_id,
         dge.country_code,
@@ -43,12 +43,14 @@ with active_payrolls_month as (
 select
     co.unique_key as cs_onboarding_key,
     co.success_plan_id,
+    co.entity_id,
     coalesce(co.success_plan_location, co.success_plan_country) as coalesced_success_plan_country,
     coalesce(co.location_code, co.country_code) as coalesced_country_code,
+    -- estimated 95% winrate on quantities for onboarding projects
     coalesce(
         co.employees_onboarded,
-        co.sales_expected_first_pay_cycle_quantity,
-        co.sales_expected_total_quantity
+        co.sales_expected_first_pay_cycle_quantity * 0.95,
+        co.sales_expected_total_quantity * 0.95
     ) as coalesced_onboarding_quantity,
     apm.num_active_contracts as num_gp_active_contracts,
     apm.num_active_contracts_parallel as num_gp_active_contracts_parallel,

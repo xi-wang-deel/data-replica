@@ -16,10 +16,13 @@ models:
           - not_null
       - name: success_plan_id
         description: |
-          { doc("stg_gainsight_deel__success_plan__success_plan_id") }}
+          {{ doc("stg_gainsight_deel__success_plan__success_plan_id") }}
+      - name: entity_id
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__entity_id") }}
       - name: coalesced_success_plan_country
         description: |
-          { doc("rpt_product_pipeline_onboardings_forecast__coalesced_success_plan_country") }}
+          {{ doc("rpt_product_pipeline_onboardings_forecast__coalesced_success_plan_country") }}
       - name: coalesced_country_code
         description: |
           {{ doc("rpt_product_pipeline_onboardings_forecast__coalesced_country_code") }}
