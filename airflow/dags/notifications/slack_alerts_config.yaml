@@ -793,3 +793,39 @@
     
     Please investigate!
   query_path: alert_queries/ops/payments_alviere_payment_statements_limit.sql
+
+- name: payroll_de_cycles_rejected
+  owner: payroll
+  type: send_query_results
+  schedule_interval: '@daily'
+  channel: C088ZAV89PX
+  message: |
+    :bell: Here are today’s DE payroll cycle rejections:
+  query_path: alert_queries/payroll/payroll_de_cycles_rejected.sql
+
+- name: payroll_mx_cycles_rejected
+  owner: payroll
+  type: send_query_results
+  schedule_interval: '@daily'
+  channel: C08925XPFM0
+  message: |
+    :bell: Here are today’s MX payroll cycle rejections:
+  query_path: alert_queries/payroll/payroll_mx_cycles_rejected.sql
+
+- name: payroll_ph_cycles_rejected
+  owner: payroll
+  type: send_query_results
+  schedule_interval: '@daily'
+  channel: C089ESELD2M
+  message: |
+    :bell: Here are today’s PH payroll cycle rejections:
+  query_path: alert_queries/payroll/payroll_ph_cycles_rejected.sql
+
+- name: payroll_pl_cycles_rejected
+  owner: payroll
+  type: send_query_results
+  schedule_interval: '@daily'
+  channel: C088ZAVSTV3
+  message: |
+    :bell: Here are today’s PL payroll cycle rejections:
+  query_path: alert_queries/payroll/payroll_pl_cycles_rejected.sql
