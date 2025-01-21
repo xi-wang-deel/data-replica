@@ -257,7 +257,9 @@ classified_tms_transactions_joined as ( /* create new fields to classify all fin
             when t.is_tms_tags_pyg_payin or t.is_tms_tags_pyg_payout then 'reconciliation_tags | paygroup | paygroup | paygroup | not_aplicable'
             when t.is_tms_tags_eor_gp_ap_others_payin then 'reconciliation_tags | others | others | eor_gp_ap_others | others'
             when t.is_tms_tags_eor_gp_ap_others_payout then 'reconciliation_tags | others | others | eor_gp_ap_others | others'
-            when t.is_tms_reversal_refund_payin then 'reconciliation_tags | refund | deposit_refund | deposit_refund | others'
+            when
+                t.is_tms_reversal_refund_payin or t.is_tms_reversal_refund_payout
+                then 'reconciliation_tags | refund | deposit_refund | deposit_refund | others'
             when
                 t.is_tms_tags_investments_payin or t.is_tms_tags_investments_payout
                 then 'reconciliation_tags | financial | investments | investments | not_aplicable'
@@ -288,7 +290,7 @@ classified_tms_transactions_joined as ( /* create new fields to classify all fin
         trim(split_part(full_cash_category, '|', 2)) as cash_category_l1,
         trim(split_part(full_cash_category, '|', 3)) as cash_category_l2,
         trim(split_part(full_cash_category, '|', 4)) as cash_category_l3,
-        split_part(full_cash_category, '|', 1) as cash_category_method,
+        trim(split_part(full_cash_category, '|', 1)) as cash_category_method,
         trim(split_part(full_cash_category, '|', 5)) as contract_type,
         coalesce(bi.value, 1) * t.usd_amount as amount_usd,
         t.created_at

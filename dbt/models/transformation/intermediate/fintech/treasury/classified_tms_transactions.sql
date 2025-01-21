@@ -88,7 +88,7 @@ tags_classified as (
                 'Client Payment - overpayment', 'Client Payment - With Fee',
                 'VAT Refund', 'Overpayment', 'Reimbursement', 'Rejection', 'Payment Failed',
                 'Failed payment - with Fees', 'Client Payment - Underpayment',
-                'Double payment',
+                'Double payment', 'Returned payment ',
                 'Client refund', 'Client Refund', 'Client Advance Repayment',
                 'Reimbursement', 'Client Payment - Underpayment'
             ), true, false
@@ -307,6 +307,7 @@ base_tms as (
         coalesce(t.direction = 'OUTGOING' and tags.is_tms_tags_gp_payout = 1, false) as is_tms_tags_gp_payout,
         coalesce(t.direction = 'OUTGOING' and tags.is_tms_tags_eor_gp_ap_others_payout = 1, false)
             as is_tms_tags_eor_gp_ap_others_payout,
+        coalesce(t.direction = 'OUTGOING' and tags.is_tms_reversal_refund_payin = 1, false) as is_tms_reversal_refund_payout,
         coalesce(t.direction = 'OUTGOING' and tags.is_tms_tags_ic_payout = 1, false) as is_tms_tags_ic_payout,
         coalesce(t.direction = 'OUTGOING' and tags.is_tms_tags_intercompany_payout = 1, false) as is_tms_tags_intercompany_payout,
         coalesce(t.direction = 'OUTGOING' and tags.is_tms_tags_investments_payout = 1, false) as is_tms_tags_investments_payout,
@@ -373,6 +374,7 @@ final as (
         is_tms_tags_eor_payout,
         is_tms_tags_gp_payout,
         is_tms_tags_eor_gp_ap_others_payout,
+        is_tms_reversal_refund_payout,
         is_tms_tags_ic_payout,
         is_tms_tags_intercompany_payout,
         is_tms_tags_investments_payout,

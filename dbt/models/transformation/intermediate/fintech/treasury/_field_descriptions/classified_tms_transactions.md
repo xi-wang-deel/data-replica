@@ -92,6 +92,10 @@ Deel platform id
 "boolean is refunds and reversal tags for payin"
 {% enddocs %}
 
+{% docs classified_tms_transactions__is_tms_reversal_refund_payout %}
+"boolean is refunds and reversal tags for payouts"
+{% enddocs %}
+
 {% docs classified_tms_transactions__is_tms_tags_eor_gp_ap_others_payout %}
 "boolean is eor + gp AP tags for payout"
 {% enddocs %}

@@ -162,8 +162,8 @@ paygroup_organization as (/* PYG organizations */
 child_invoice_total_amount as (/* Calculate the sum of child invoice amount */
     select
         adjusted_parent_invoice_id as invoice_id,
-        sum(amount) + coalesce(sum(deel_shield_fee_lc), 0) as sum_child_invoice_amount,
-        sum(amount_usd) + coalesce(sum(deel_shield_fee_usd), 0) as sum_child_invoice_amount_usd
+        sum(amount) + coalesce(sum(iff(type in ('SHIELD_PERCENTAGE_MANAGEMENT_FEE'), 0, deel_shield_fee_lc)), 0) as sum_child_invoice_amount,
+        sum(amount_usd) + coalesce(sum(iff(type in ('SHIELD_PERCENTAGE_MANAGEMENT_FEE'), 0, deel_shield_fee_usd)), 0) as sum_child_invoice_amount_usd
     from
         {{ ref('int_fintech_child_invoices') }}
     group by 1
