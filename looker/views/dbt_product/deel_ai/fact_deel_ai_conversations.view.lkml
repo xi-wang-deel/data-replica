@@ -20,18 +20,21 @@ sql_table_name:
 
   set: detail {
     fields: [conversation_content_id,
-      conversation_id,
+      opendeel_link,
       user_id,
       user_category,
+      zendesk_ticket_link,
       channel,
       worker_type,
       question,
       answer,
-      feedback,
       feedback_group,
-      feedback_score,
-      gpt_type,
-      cost_per_query
+      has_flagged_problem,
+      has_asked_for_knowledge,
+      has_wanted_perform_action,
+      has_asked_for_documents,
+      chat_support_conversation_status
+
     ]
   }
 
@@ -110,6 +113,30 @@ sql_table_name:
     group_label: "Ids"
     sql: ${TABLE}.ticket_ids ;;
     description: "Lists the IDs of Zendesk tickets associated with the chat support conversation."
+  }
+
+  dimension: zendesk_ticket_id {
+    type: string
+    group_label: "Ids"
+    sql: ${TABLE}.ticket_ids[0] ;;
+    html: <a href="https://letsdeel.zendesk.com/agent/tickets/{{ value }}" target="_blank"><img src="https://d1eipm3vz40hy0.cloudfront.net/images/logos/zendesk-favicon.ico" height=16 width=16> {{ value }}</a> ;;
+    description: "first Zendesk ticket id associated with the chat support conversation."
+  }
+
+  dimension: zendesk_ticket_link {
+    type: string
+    group_label: "HyperLinks"
+    sql: ${TABLE}.ticket_ids[0] ;;
+    html: <a href="https://letsdeel.zendesk.com/agent/tickets/{{ value }}" target="_blank"><img src="https://d1eipm3vz40hy0.cloudfront.net/images/logos/zendesk-favicon.ico" height=16 width=16> {{ value }}</a> ;;
+    description: "first Zendesk ticket id associated with the chat support conversation."
+  }
+
+  dimension: opendeel_link {
+    type: string
+    group_label: "HyperLinks"
+    sql: ${TABLE}.conversation_id ;;
+    html: <a href="https://wiki.deel.network/a/ai-conversations/{{ value }}" target="_blank"><img src="https://d2dw2jrcgspv9t.cloudfront.net/c629f23c-5bc2-40fa-8a1b-a8dc9ca590cc.svg" height=16 width=16> {{ value }}</a> ;;
+    description: "Open Deel link to the Deel AI conversations"
   }
 
   dimension: question {
@@ -575,6 +602,43 @@ sql_table_name:
     value_format_name: decimal_2
     group_label: "Chat Support Dimensions"
     description: "Numeric score indicating the likelihood of escalation to an agent for a conversation message."
+  }
+
+################# knowledge hub metrics #################
+
+  dimension: sop_required {
+    type: string
+    sql: ${TABLE}.sop_required ;;
+    group_label: "Knowledge Hub Tag Dimensions"
+    description: "String. Suggested name of the SOP the user is requiring."
+  }
+
+  dimension: is_product_interest {
+    type: yesno
+    sql: ${TABLE}.is_product_interest ;;
+    group_label: "Knowledge Hub Tag Dimensions"
+    description: "A boolean indication whether the user seems interested in acquiring new products."
+  }
+
+  dimension: is_personal_question {
+    type: yesno
+    sql: ${TABLE}.is_personal_question ;;
+    group_label: "Knowledge Hub Tag Dimensions"
+    description: "Boolean. True if the internal user is asking question about themselves."
+  }
+
+  dimension: is_sop_related {
+    type: yesno
+    sql: ${TABLE}.is_sop_related ;;
+    group_label: "Knowledge Hub Tag Dimensions"
+    description: "Boolean. True if the internal user is asking about an SOP to perform a task."
+  }
+
+  dimension: is_internal_tagged {
+    type: yesno
+    sql: ${TABLE}.is_internal_tagged ;;
+    group_label: "Knowledge Hub Tag Dimensions"
+    description: "Boolean. True if the conversations are tagged."
   }
 
 #################
