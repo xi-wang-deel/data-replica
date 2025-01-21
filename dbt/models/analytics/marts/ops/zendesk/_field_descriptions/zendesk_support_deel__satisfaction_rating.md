@@ -67,3 +67,11 @@ Creation Timestamp
 {% docs zendesk_support_deel__satisfaction_rating__csat_inserted_at %}
 Csat Insertion Timestamp
 {% enddocs %}
+
+{% docs zendesk_support_deel__satisfaction_rating__dsat_remediation_ticket_id %}
+Unique ID of the latest linked ticket created to remediate the DSAT
+{% enddocs %}
+
+{% docs zendesk_support_deel__satisfaction_rating__dsat_remediation_created_at %}
+Timestamp of when the latest linked ticket to remediate the DSAT was created
+{% enddocs %}

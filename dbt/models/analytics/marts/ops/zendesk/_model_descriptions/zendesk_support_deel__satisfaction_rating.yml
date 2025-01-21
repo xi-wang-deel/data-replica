@@ -102,3 +102,11 @@ models:
       - name: csat_agent_direct_manager_name
         description: |
           {{ doc("int_deel_hr_deel_org_chart__name") }}
+
+      - name: dsat_remediation_ticket_id
+        description: |
+          {{ doc("zendesk_support_deel__satisfaction_rating__dsat_remediation_ticket_id") }}
+
+      - name: dsat_remediation_created_at
+        description: |
+          {{ doc("zendesk_support_deel__satisfaction_rating__dsat_remediation_created_at") }}

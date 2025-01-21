@@ -128,9 +128,11 @@ final as (
 select distinct
     f.* exclude csat_scores,
     f.csat_scores as csat_score,
-    remediation_ticket.csat_scores as dsat_followup_new_csat_score,
+    remediation_ticket.ticket_id as dsat_remediation_ticket_id,
+    remediation_ticket.created_at as dsat_remediation_created_at,
+    remediation_ticket.agent_csat_score as dsat_followup_new_csat_score,
     iff(
-        remediation_ticket.csat_scores in ('4', '5')
+        remediation_ticket.agent_csat_score in ('4', '5')
         and f.is_tagged_cx_dsat_followup_created = true and remediation_ticket.is_tagged_dsat = true,
         true, false
     ) as is_dsat_remediated_in_followup,
@@ -138,7 +140,11 @@ select distinct
 
 from
     final as f
-    left join final as remediation_ticket
+    left join zd_tickets as remediation_ticket
         on
             f.ticket_id = remediation_ticket.escalated_from_ticket_id
             and remediation_ticket.is_tagged_dsat = true
+
+-- qualify used to only select the latest dsat ticket escalation. Sometimes there are more than more and this would cause duplicates without the qualify clause
+qualify
+    row_number() over (partition by f.ticket_id order by remediation_ticket.created_at desc) = 1
