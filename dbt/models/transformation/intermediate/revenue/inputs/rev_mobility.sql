@@ -12,11 +12,14 @@
     'mobility_document_issuance','mobility_document_management','mobility_document_review', 'mobility_immigration_dependant',
     'mobility_immigration_dependant_renewal','mobility_immigration_employer_transfer','mobility_immigration_fast_track',
     'mobility_immigration_processing_fee', 'mobility_immigration_renewal_extension',
-    'mobility_immigration_visa_cancellation','mobility_immigration_work_permit')
+    'mobility_immigration_visa_cancellation','mobility_immigration_work_permit', 'mobility_notification_change_of_employer',
+    'mobility_business_visa_document_preparation', 'mobility_business_visa_issuance', 'mobility_business_visa_travel_letter',
+    'mobility_document_preparation', 'mobility_h1_b_lottery', 'mobility_document_collection', 'mobility_immigration_consultation',
+    'mobility_notification_prefecture')
     %}
 
 {% set government_fees = ('mobility_expense_government_fees', 'mobility_expense_mail_transportation',
-    'mobility_expense_printing', 'mobility_expense_translation', 'mobility_expense_other', 'mobility_government_statutory_legal_fee')
+    'mobility_expense_printing', 'mobility_expense_translation', 'mobility_expense_other', 'mobility_government_statutory_legal_fee', 'mobility_uscis_premium_processing')
     %}
 
 --Forex to make the conversion to USD on pricing

@@ -20,8 +20,8 @@ with final as (
         total as report_total,
         total_usd as report_total_usd,
         --We don't have a way to connect directly the mobility subscription fee in hourly report. We'll do in a more advanced step in this model
-        0 as mobility_fee,
-        0 as mobility_fee_usd
+        null as mobility_fee,
+        null as mobility_fee_usd
     from {{ ref('int_hourly_report') }}
     where
         status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
@@ -44,7 +44,7 @@ with final as (
         --The source of mobility subscription fee changed over time, so we need to use platform fees and billing invoices. This is because mobility fee
         --is merged with EOR Management Fee, so this structure help us to separate both
         coalesce(pf.amount, ib.mobility_monthly_fee) as mobility_fee,
-        coalesce(pf.amount, ib.mobility_monthly_fee * i.conversion_rate) as mobility_fee_usd
+        coalesce(pf.amount, ib.mobility_monthly_fee / i.conversion_rate) as mobility_fee_usd
     from {{ ref('stg_deel_public__service_reports') }} as sr
         left join {{ ref('stg_deel_public__platform_fees') }} as pf
             on
