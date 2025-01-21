@@ -770,6 +770,20 @@ view: dim_organization {
     sql: ${TABLE}."COUNT_EOR_CONTRACTS_ACTIVE" ;;
   }
 
+  dimension: eor_contracts_active_with_mobility {
+    description: "Total number of active contracts, only for EOR contracts with Mobility service"
+    type: number
+    group_label: "3) Contract Dimensions"
+    sql: ${TABLE}."COUNT_EOR_CONTRACTS_ACTIVE_WITH_MOBILITY" ;;
+  }
+
+  dimension: peo_contracts_active {
+    description: "Total number of active contracts, only for PEO contracts"
+    type: number
+    group_label: "3) Contract Dimensions"
+    sql: ${TABLE}."COUNT_PEO_CONTRACTS_ACTIVE" ;;
+  }
+
   dimension: milestone_contracts_active {
     description: "Total number of active contracts, only for milestone contracts"
     type: number
@@ -2474,6 +2488,20 @@ view: dim_organization {
     type: sum
     group_label: "Contract Measures"
     sql: ${eor_contracts_active} ;;
+  }
+
+  measure: count_eor_contracts_active_with_mobility {
+    description: "Sum of active contracts, only for EOR contracts with Mobility Service"
+    type: sum
+    group_label: "Contract Measures"
+    sql: ${eor_contracts_active_with_mobility} ;;
+  }
+
+  measure: count_peo_contracts_active {
+    description: "Sum of active contracts, only for PEO contracts"
+    type: sum
+    group_label: "Contract Measures"
+    sql: ${peo_contracts_active} ;;
   }
 
   measure: count_milestone_contracts_active {
