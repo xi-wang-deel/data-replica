@@ -63,6 +63,7 @@ final as (
     select
         ml.*,
         um.*,
+        split_part(um.mailbox_email,'@',2) as mailbox_domain,
         account.outreach_data_connection_id as salesforce_account_id,
         p.outreach_prospect_id,
         p.prospect_company,

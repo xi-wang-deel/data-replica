@@ -22,7 +22,7 @@ final as (
         lep.email,
         ml.state,
         ml.subject,
-
+        ml.message_id,
         ml.created_at,
         ml.scheduled_at,
         ml.delivered_at,

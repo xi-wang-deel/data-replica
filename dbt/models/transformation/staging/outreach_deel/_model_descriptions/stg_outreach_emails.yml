@@ -9,3 +9,6 @@ models:
         data_tests:
           - unique
           - not_null
+      - name: message_id
+        description: |
+          {{ doc("stg_outreach_emails__message_id") }}

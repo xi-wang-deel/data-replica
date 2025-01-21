@@ -29,3 +29,11 @@ models:
       - name: outreach_prospect_id
         description: |
           {{ doc("stg_outreach_prospects__outreach_prospect_id") }}
+
+      - name: message_id
+        description: |
+          {{ doc("stg_outreach_emails__message_id") }}
+
+      - name: mailbox_domain
+        description: |
+          {{ doc("int_outreach_emails__mailbox_domain") }}
