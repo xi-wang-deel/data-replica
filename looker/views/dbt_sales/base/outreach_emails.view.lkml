@@ -325,6 +325,20 @@ view: outreach_emails {
     group_label: "2. Prospect"
   }
 
+  dimension: mailbox_domain {
+    type: string
+    sql: ${TABLE}.MAILBOX_DOMAIN ;;
+    description: "Domain of the email address that was used to send the email"
+    group_label: "4. Mailbox Details"
+  }
+
+  dimension: message_id {
+    type: string
+    sql: ${TABLE}.MESSAGE_ID ;;
+    description: "ID of the email to get the URL in Outreach"
+    group_label: "0. IDs"
+  }
+
 
 #}
 

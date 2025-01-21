@@ -933,11 +933,17 @@ view: salesforce_opportunities {
   }
 
   dimension: champion_details {
-    hidden: yes
     group_label: "MEDDICC"
     description: "Details about the opportunitiy champion"
     type: string
     sql: ${TABLE}."CHAMPION_DETAILS" ;;
+  }
+
+  dimension: competitor_details {
+    group_label: "MEDDICC"
+    description: "Details about the opportunitiy competitor"
+    type: string
+    sql: ${TABLE}."COMPETITOR_DETAILS" ;;
   }
 
   dimension: loyalty_credits {

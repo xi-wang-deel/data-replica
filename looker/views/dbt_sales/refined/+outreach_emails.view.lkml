@@ -35,6 +35,18 @@ view: +outreach_emails {
     type: yesno
   }
 
+
+  dimension: outreach_email_url {
+    type: string
+    group_label: "1. Email Details"
+    sql: concat('https://web.outreach.io/prospects/',${TABLE}.outreach_prospect_id,'/messages/',${TABLE}.message_id)  ;;
+    description: "Outreach URL for the email"
+    link: {
+      label: "Outreach Email link"
+      url: "{{ value }}"
+    }
+  }
+
   ########################
   #---   PARAMETERS   ---#
   ########################
