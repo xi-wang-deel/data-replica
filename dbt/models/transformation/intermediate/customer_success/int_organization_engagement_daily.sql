@@ -198,6 +198,7 @@ daily_clients_with_activities_and_owners as ( -- Joins daily clients with GS act
     select
         dc.*,
         iff(co.partition_date is null, co_fallback.account_csm_id, co.account_csm_id) as account_csm_id,
+        ifnull(iff(co.partition_date is null, co_fallback.account_csm_id, co.account_csm_id),'NULL') in ('005Vw000001Lg5JIAS','0054P00000CmFDtQAN') as is_csm_scaled_pooled,
         iff(co.partition_date is null, co_fallback.account_csm_email, co.account_csm_email) as account_csm_email,
         max(ac.activity_date) as last_activity_date,
         max(iff(ac.type_name != 'Email', ac.activity_date, null)) as last_non_email_activity_date
@@ -393,6 +394,7 @@ final as ( -- Classify the engagement status on daily level
         is_high_engagement,
         is_golden_organization,
         has_slack_channel,
+        is_csm_scaled_pooled,
         has_new_saas_primary_product_added,
         has_saas_expansion,
         has_order_form

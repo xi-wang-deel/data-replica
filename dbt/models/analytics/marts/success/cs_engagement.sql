@@ -93,9 +93,11 @@ daily_engagement_with_framework as (
 quarterly_target_baseline as (
     select
         organization_id,
+        account_csm_id as account_csm_id_end_last_quarter,
         reporting_date,
         date_trunc('quarter', reporting_date + interval '1 day') as reporting_quarter, -- Adds a day to report on the following quarter
-        is_onboarding_complete,
+        is_onboarding_complete as was_onboarding_complete_end_last_quarter,
+        is_csm_scaled_pooled as was_csm_scaled_pooled_end_last_quarter,
         csm_engagement_framework_status as csm_engagement_framework_status_end_last_quarter,
         csm_engagement_framework_score as target_baseline_csm_engagement_framework_score,
         csm_client_segment_at_date as csm_client_segment_end_last_quarter,
@@ -147,6 +149,7 @@ final as (
         de.unique_key,
         de.organization_id,
         de.account_csm_id,
+        tb.account_csm_id_end_last_quarter,
 
         -- Strings
         de.csm_client_segment_at_date,
@@ -156,11 +159,10 @@ final as (
         de.csm_engagement_framework_status,
         tb.csm_engagement_framework_status_end_last_quarter,
         tb.csm_client_segment_end_last_quarter,
-        -- If the CSM ID corresponds to 'Scaled Pooled' or 'CSM Team', we cannot assign a job title and the score target level must be specific to such groups
-        iff(de.account_csm_id in ('005Vw000001Lg5JIAS','0054P00000CmFDtQAN'),'',coalesce(jt.job_title,jt_fallback.job_title)) as account_csm_job_title_end_last_quarter,
-        iff(de.account_csm_id in ('005Vw000001Lg5JIAS','0054P00000CmFDtQAN'),'',coalesce(jt.job_title_adjusted,jt_fallback.job_title_adjusted)) as account_csm_job_title_adjusted_end_last_quarter,
-        -- If the CSM at reporting date has joined during the reporting quarter (there is no record of their job title at the end of the previous quarter), then the account should probably be excluded from target calculations (use is_csm_new_joiner_in_quarter) 
-        iff(de.account_csm_id in ('005Vw000001Lg5JIAS','0054P00000CmFDtQAN'),'scaled_pooled',coalesce(jt.engagement_score_target_level,jt_fallback.engagement_score_target_level)) as engagement_score_target_level,
+        -- If the CSM ID is null or corresponds to 'Scaled Pooled' or 'CSM Team', we cannot assign a job title and the score target level must be specific to such groups
+        iff(ifnull(account_csm_id,'NULL') in ('005Vw000001Lg5JIAS','0054P00000CmFDtQAN','NULL'),'',coalesce(jt.job_title,jt_fallback.job_title)) as account_csm_job_title_end_last_quarter,
+        iff(ifnull(account_csm_id,'NULL') in ('005Vw000001Lg5JIAS','0054P00000CmFDtQAN','NULL'),'',coalesce(jt.job_title_adjusted,jt_fallback.job_title_adjusted)) as account_csm_job_title_adjusted_end_last_quarter,
+        iff(account_csm_id is null,'no_target',iff(account_csm_id in ('005Vw000001Lg5JIAS','0054P00000CmFDtQAN'),'scaled_pooled',coalesce(jt.engagement_score_target_level,jt_fallback.engagement_score_target_level))) as engagement_score_target_level,
 
         case
             when de.has_slack_channel then 'Slack Engagement'
@@ -192,8 +194,10 @@ final as (
         de.is_high_engagement,
         de.is_golden_organization,
         de.is_onboarding_complete,
-        tb.organization_id is not null and tb.is_onboarding_complete as was_onboarding_complete_end_last_quarter,
+        tb.organization_id is not null and tb.was_onboarding_complete_end_last_quarter as was_onboarding_complete_end_last_quarter,
         de.has_slack_channel,
+        de.is_csm_scaled_pooled,
+        tb.organization_id is not null and tb.was_csm_scaled_pooled_end_last_quarter as was_csm_scaled_pooled_end_last_quarter,
         de.has_new_saas_primary_product_added,
         de.has_saas_expansion,
         de.has_order_form,
@@ -202,23 +206,35 @@ final as (
         (
             de.is_active_in_month
             and (
-                -- Prior to this date, clients assigned to the Scaled Pooled had to be excluded from the portfolio
-                de.reporting_date < '2025-01-01' 
-                or coalesce(lower(de.csm_client_segment_at_date), '') not like '%scale%'
+                    -- Prior to this date, clients assigned to the Scaled Pooled had to be excluded from the portfolio
+                    de.reporting_date < '2025-01-01' 
+                    or coalesce(lower(de.csm_client_segment_at_date), '') not like '%scale%'
                 )
             and de.is_onboarding_complete
         ) as is_included_in_portfolio,
         (
             tb.organization_id is not null
             and (
-                -- Prior to this date, clients assigned to the Scaled Pooled had to be excluded from the portfolio
-                tb.reporting_date < '2025-01-01' 
-                and coalesce(lower(tb.csm_client_segment_end_last_quarter), '') not like '%scale%'
+                    -- Prior to this date, clients assigned to the Scaled Pooled had to be excluded from the portfolio
+                    tb.reporting_date < '2025-01-01' 
+                    and coalesce(lower(tb.csm_client_segment_end_last_quarter), '') not like '%scale%'
                 )
-            and tb.is_onboarding_complete
+            and tb.was_onboarding_complete_end_last_quarter
         ) as was_included_in_portfolio_end_last_quarter,
-        de.account_csm_id in ('005Vw000001Lg5JIAS','0054P00000CmFDtQAN') as is_csm_scaled_pooled,
-        jt.work_email is null as is_csm_new_joiner_in_quarter,
+        (
+            ifnull(de.account_csm_id,'NULL') <> ifnull(tb.account_csm_id_end_last_quarter,'NULL')
+            and de.account_csm_id is not null
+            and tb.account_csm_id_end_last_quarter is null 
+        ) as is_csm_first_assigned_in_quarter,
+        (
+            ifnull(de.account_csm_id,'NULL') <> ifnull(tb.account_csm_id_end_last_quarter,'NULL')
+            and de.account_csm_id is not null
+            and tb.account_csm_id_end_last_quarter is not null 
+        ) as is_csm_reassigned_in_quarter,
+        (
+            ifnull(de.account_csm_id,'NULL') not in ('005Vw000001Lg5JIAS','0054P00000CmFDtQAN','NULL')
+            and jt.work_email is null
+        ) as is_csm_new_joiner_in_quarter,
 
         -- Dates
         de.reporting_date,

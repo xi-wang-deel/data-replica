@@ -25,6 +25,10 @@ models:
         description: |
           {{ doc("int_organization_engagement_daily__account_csm_id") }}
 
+      - name: account_csm_id_end_last_quarter
+        description: |
+          {{ doc("cs_engagement__account_csm_id_end_last_quarter") }}
+
       - name: csm_client_segment_at_date
         description: |
           {{ doc("int_organization_engagement_daily__csm_client_segment_at_date") }}
@@ -175,8 +179,20 @@ models:
 
       - name: is_csm_scaled_pooled
         description: |
-          {{ doc("cs_engagement__is_csm_scaled_pooled") }}
+          {{ doc("int_organization_engagement_daily__is_csm_scaled_pooled") }}
+
+      - name: was_csm_scaled_pooled_end_last_quarter
+        description: |
+          {{ doc("cs_engagement__was_csm_scaled_pooled_end_last_quarter") }}
       
+      - name: is_csm_first_assigned_in_quarter
+        description: |
+          {{ doc("cs_engagement__is_csm_first_assigned_in_quarter") }}
+
+      - name: is_csm_reassigned_in_quarter
+        description: |
+          {{ doc("cs_engagement__is_csm_reassigned_in_quarter") }}
+
       - name: is_csm_new_joiner_in_quarter
         description: |
           {{ doc("cs_engagement__is_csm_new_joiner_in_quarter") }}

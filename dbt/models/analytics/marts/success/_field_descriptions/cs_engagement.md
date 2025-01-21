@@ -1,5 +1,9 @@
 # cs_engagement
 
+{% docs cs_engagement__account_csm_id_end_last_quarter %}
+The Salesforce User ID of the assigned CSM to that Account at the end of the previous quarter.
+{% enddocs %}
+
 {% docs cs_engagement__csm_engagement_framework_status %}
 Classifies the Client's engagement level into a the CSM Engagement Framework categories to be used as an evaluation of CSM's portifolio concentration.
 {% enddocs %}
@@ -44,8 +48,16 @@ Boolean that flags if Organization was considered Active in the last day of the 
 Defines if organization had completed the onboarding process by the end of the previous quarter.
 {% enddocs %}
 
-{% docs cs_engagement__is_csm_scaled_pooled %}
-Defines if the CSM assigned to the organization at reporting date is 'Scaled Pooled' or 'CSM team'.
+{% docs cs_engagement__was_csm_scaled_pooled_end_last_quarter %}
+Defines if the CSM assigned to the organization at the end of the previous quarter was 'Scaled Pooled' or 'CSM team'.
+{% enddocs %}
+
+{% docs cs_engagement__is_csm_first_assigned_in_quarter %}
+Defines if the CSM assigned to the organization at reporting date has been first assigned to the client during the reporting quarter (i.e. the client didn't exist and/or didn't have a CSM assigned at the end of the previous quarter).
+{% enddocs %}
+
+{% docs cs_engagement__is_csm_reassigned_in_quarter %}
+Defines if the CSM assigned to the organization at reporting date is not the same CSM that was assigned at the end of the previous quarter.
 {% enddocs %}
 
 {% docs cs_engagement__is_csm_new_joiner_in_quarter %}
