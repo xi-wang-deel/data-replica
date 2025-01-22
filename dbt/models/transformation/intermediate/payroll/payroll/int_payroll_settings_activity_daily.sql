@@ -20,9 +20,9 @@ with date_spine as (
     from {{ ref('int_date') }}
     where
         date <= current_date
-        {% if is_incremental() %}
-            and date >= (select max(date) - interval '1 day' from {{ this }})
-        {% endif %}
+    {% if is_incremental() %}
+            and date >= (select max(calendar_date) - interval '1 day' from {{ this }})
+    {% endif %}
 ),
 
 payroll_settings as (
