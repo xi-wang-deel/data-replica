@@ -40,6 +40,10 @@ The simplified job title (at the end of the previous quarter) of the CSM assigne
 The level of the target Engagement score, based on the seniority (at the end of the previous quarter) of the CSM assigned to that Account in the reporting date (team members above Senior CSM are assigned the same level as Senior CSMs); If the CSM joined during the quarter, this field retrieves the level of the target based on the CSM's seniority at reporting date.
 {% enddocs %}
 
+{% docs cs_engagement__is_first_date_reporting_quarter %}
+Boolean that flags if the reporting date corresponds to the first date of the reporting quarter.
+{% enddocs %}
+
 {% docs cs_engagement__was_active_end_last_quarter %}
 Boolean that flags if Organization was considered Active in the last day of the previous quarter from the reporting date. Organizations flagged as True are also included in reporting for target comparison purposes.
 {% enddocs %}
@@ -78,4 +82,12 @@ Date when the organization completed the onboarding process.
 
 {% docs cs_engagement__is_onboarding_complete %}
 Defines if organization has completed the onboarding process by the reporting date.
+{% enddocs %}
+
+{% docs cs_engagement__first_date_reporting_quarter %}
+First date of the current reporting quarter.
+{% enddocs %}
+
+{% docs cs_engagement__date_end_last_quarter %}
+Last date of the previous quarter.
 {% enddocs %}

@@ -33,7 +33,7 @@ onboarding_dates as ( -- First onboarding_completion_date record per org
 
     from {{ ref('stg_gainsight_deel__company_history') }}
 
-    where 
+    where
         onboarding_completed_at_gc is not null
 
     group by all
@@ -50,7 +50,7 @@ daily_engagement_with_onboarding as (
             on
                 de.organization_id = cso.organization_id
                 -- need to ensure that cso.organization_id is not null (if the organization actually exists in cso) even if cso.actual_go_live_date_corrected is null
-                and de.reporting_date >= ifnull(cso.actual_go_live_date_corrected,'1900-01-01')
+                and de.reporting_date >= coalesce(cso.actual_go_live_date_corrected, '1900-01-01')
         left join onboarding_dates as od
             on
                 de.organization_id = od.organization_id
@@ -94,15 +94,15 @@ quarterly_target_baseline as (
     select
         organization_id,
         account_csm_id as account_csm_id_end_last_quarter,
-        reporting_date,
+        reporting_date as date_end_last_quarter,
         date_trunc('quarter', reporting_date + interval '1 day') as reporting_quarter, -- Adds a day to report on the following quarter
         is_onboarding_complete as was_onboarding_complete_end_last_quarter,
         is_csm_scaled_pooled as was_csm_scaled_pooled_end_last_quarter,
         csm_engagement_framework_status as csm_engagement_framework_status_end_last_quarter,
         csm_engagement_framework_score as target_baseline_csm_engagement_framework_score,
-        csm_client_segment_at_date as csm_client_segment_end_last_quarter,
+        csm_client_segment_at_date as csm_client_segment_end_last_quarter
 
-    from 
+    from
         daily_engagement_with_framework
 
     where
@@ -111,10 +111,11 @@ quarterly_target_baseline as (
 ),
 
 job_titles as (
-    select 
+    select
         hp.work_email,
         iet.employment_term_effective_date::date as title_valid_from,
-        coalesce(dateadd(day,-1,lead(title_valid_from) over (partition by work_email order by title_valid_from asc)),current_date) as title_valid_until_or_today,
+        coalesce(dateadd(day, -1, lead(title_valid_from) over (partition by work_email order by title_valid_from asc)), current_date)
+            as title_valid_until_or_today,
         iet.job_title,
         case
             when lower(iet.job_title) like '%head%' then 'head_of_cs'
@@ -126,18 +127,20 @@ job_titles as (
             when lower(iet.job_title) like 'senior manager,%' then 'senior_cs_manager'
             when lower(iet.job_title) like 'manager,%' then 'cs_manager'
             when lower(iet.job_title) like '%senior%customer%success%manager%' then 'senior_csm'
-            when (lower(iet.job_title) like '%associate%customer%success%manager%' or lower(iet.job_title) like '%customer%success%associate%') then 'associate_csm'
+            when
+                (lower(iet.job_title) like '%associate%customer%success%manager%' or lower(iet.job_title) like '%customer%success%associate%')
+                then 'associate_csm'
             when lower(iet.job_title) like '%customer%success%manager%' then 'csm'
             else 'other'
         end as job_title_adjusted,
         iff(job_title_adjusted in ('senior_csm', 'csm', 'associate_csm'), job_title_adjusted, 'senior_csm') as engagement_score_target_level
 
-    from 
+    from
         {{ ref('int_employment_terms') }} as iet
-        inner join {{ ref('stg_deel_public__hris_profiles') }} as hp 
+        inner join {{ ref('stg_deel_public__hris_profiles') }} as hp
             on iet.hris_profile_id = hp.hris_profile_id
 
-    where 
+    where
         iet.organization_id = '3536'
         and lower(iet.job_title) like '%customer%success%'
         and hp.work_email is not null
@@ -160,9 +163,25 @@ final as (
         tb.csm_engagement_framework_status_end_last_quarter,
         tb.csm_client_segment_end_last_quarter,
         -- If the CSM ID is null or corresponds to 'Scaled Pooled' or 'CSM Team', we cannot assign a job title and the score target level must be specific to such groups
-        iff(ifnull(account_csm_id,'NULL') in ('005Vw000001Lg5JIAS','0054P00000CmFDtQAN','NULL'),'',coalesce(jt.job_title,jt_fallback.job_title)) as account_csm_job_title_end_last_quarter,
-        iff(ifnull(account_csm_id,'NULL') in ('005Vw000001Lg5JIAS','0054P00000CmFDtQAN','NULL'),'',coalesce(jt.job_title_adjusted,jt_fallback.job_title_adjusted)) as account_csm_job_title_adjusted_end_last_quarter,
-        iff(account_csm_id is null,'no_target',iff(account_csm_id in ('005Vw000001Lg5JIAS','0054P00000CmFDtQAN'),'scaled_pooled',coalesce(jt.engagement_score_target_level,jt_fallback.engagement_score_target_level))) as engagement_score_target_level,
+        iff(
+            coalesce(account_csm_id, 'NULL') in ('005Vw000001Lg5JIAS', '0054P00000CmFDtQAN', 'NULL'),
+            '',
+            coalesce(jt.job_title, jt_fallback.job_title)
+        ) as account_csm_job_title_end_last_quarter,
+        iff(
+            coalesce(account_csm_id, 'NULL') in ('005Vw000001Lg5JIAS', '0054P00000CmFDtQAN', 'NULL'),
+            '',
+            coalesce(jt.job_title_adjusted, jt_fallback.job_title_adjusted)
+        ) as account_csm_job_title_adjusted_end_last_quarter,
+        iff(
+            account_csm_id is null,
+            'no_target',
+            iff(
+                account_csm_id in ('005Vw000001Lg5JIAS', '0054P00000CmFDtQAN'),
+                'scaled_pooled',
+                coalesce(jt.engagement_score_target_level, jt_fallback.engagement_score_target_level)
+            )
+        ) as engagement_score_target_level,
 
         case
             when de.has_slack_channel then 'Slack Engagement'
@@ -188,6 +207,7 @@ final as (
         (de.is_month_last_day_or_now or de.reporting_date = current_date - interval '1 day') as is_month_last_day_or_now,
         (de.is_quarter_last_day_or_now or de.reporting_date = current_date - interval '1 day') as is_quarter_last_day_or_now,
         (de.is_year_last_day_or_now or de.reporting_date = current_date - interval '1 day') as is_year_last_day_or_now,
+        de.reporting_date = date_trunc('quarter', de.reporting_date) as is_first_date_reporting_quarter,
         de.is_almost_disengaged,
         de.is_disengaged,
         de.is_low_engagement,
@@ -206,38 +226,40 @@ final as (
         (
             de.is_active_in_month
             and (
-                    -- Prior to this date, clients assigned to the Scaled Pooled had to be excluded from the portfolio
-                    de.reporting_date < '2025-01-01' 
-                    or coalesce(lower(de.csm_client_segment_at_date), '') not like '%scale%'
-                )
+                -- Prior to this date, clients assigned to the Scaled Pooled had to be excluded from the portfolio
+                de.reporting_date >= '2025-01-01'
+                or coalesce(lower(de.csm_client_segment_at_date), '') not like '%scale%'
+            )
             and de.is_onboarding_complete
         ) as is_included_in_portfolio,
         (
             tb.organization_id is not null
             and (
-                    -- Prior to this date, clients assigned to the Scaled Pooled had to be excluded from the portfolio
-                    tb.reporting_date < '2025-01-01' 
-                    and coalesce(lower(tb.csm_client_segment_end_last_quarter), '') not like '%scale%'
-                )
+                -- Prior to this date, clients assigned to the Scaled Pooled had to be excluded from the portfolio
+                de.reporting_date >= '2025-01-01'
+                or coalesce(lower(tb.csm_client_segment_end_last_quarter), '') not like '%scale%'
+            )
             and tb.was_onboarding_complete_end_last_quarter
         ) as was_included_in_portfolio_end_last_quarter,
         (
-            ifnull(de.account_csm_id,'NULL') <> ifnull(tb.account_csm_id_end_last_quarter,'NULL')
+            coalesce(de.account_csm_id, 'NULL') <> coalesce(tb.account_csm_id_end_last_quarter, 'NULL')
             and de.account_csm_id is not null
-            and tb.account_csm_id_end_last_quarter is null 
+            and tb.account_csm_id_end_last_quarter is null
         ) as is_csm_first_assigned_in_quarter,
         (
-            ifnull(de.account_csm_id,'NULL') <> ifnull(tb.account_csm_id_end_last_quarter,'NULL')
+            coalesce(de.account_csm_id, 'NULL') <> coalesce(tb.account_csm_id_end_last_quarter, 'NULL')
             and de.account_csm_id is not null
-            and tb.account_csm_id_end_last_quarter is not null 
+            and tb.account_csm_id_end_last_quarter is not null
         ) as is_csm_reassigned_in_quarter,
         (
-            ifnull(de.account_csm_id,'NULL') not in ('005Vw000001Lg5JIAS','0054P00000CmFDtQAN','NULL')
+            coalesce(de.account_csm_id, 'NULL') not in ('005Vw000001Lg5JIAS', '0054P00000CmFDtQAN', 'NULL')
             and jt.work_email is null
         ) as is_csm_new_joiner_in_quarter,
 
         -- Dates
         de.reporting_date,
+        date_trunc('quarter', de.reporting_date) as first_date_reporting_quarter,
+        tb.date_end_last_quarter,
         de.onboarding_completion_date,
         de.last_activity_date,
         de.last_non_email_activity_date,
@@ -245,7 +267,7 @@ final as (
 
         -- Timestamps
         -- Semi-structured data
-    from 
+    from
         daily_engagement_with_framework as de
         left join quarterly_target_baseline as tb
             on
@@ -253,7 +275,7 @@ final as (
                 and date_trunc('quarter', de.reporting_date) = tb.reporting_quarter
         left join job_titles as jt
             on
-                dateadd(day,-1,date_trunc('quarter', de.reporting_date)) between jt.title_valid_from and jt.title_valid_until_or_today
+                dateadd(day, -1, date_trunc('quarter', de.reporting_date)) between jt.title_valid_from and jt.title_valid_until_or_today
                 and de.account_csm_email = jt.work_email
         left join job_titles as jt_fallback
             on
@@ -261,8 +283,12 @@ final as (
                 and de.account_csm_email = jt_fallback.work_email
 
     where
-        de.is_active_in_month
-        or was_active_end_last_quarter -- we need to include clients active EOQ to properly calculate target
+        is_included_in_portfolio
+        or (
+            -- we need to include active / fully onboarded clients EOLQ to properly calculate target for 'Scaled Pooled'
+            was_included_in_portfolio_end_last_quarter
+            and was_csm_scaled_pooled_end_last_quarter
+        )
 )
 
 select * from final

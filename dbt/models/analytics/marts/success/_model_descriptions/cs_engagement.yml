@@ -73,6 +73,14 @@ models:
         description: |
           {{ doc("int_date__date") }}
 
+      - name: first_date_reporting_quarter
+        description: |
+          {{ doc("cs_engagement__first_date_reporting_quarter") }}
+
+      - name: date_end_last_quarter
+        description: |
+          {{ doc("cs_engagement__date_end_last_quarter") }}
+
       - name: onboarding_completion_date
         description: |
           {{ doc("cs_engagement__onboarding_completion_date") }}
@@ -116,6 +124,10 @@ models:
       - name: is_year_last_day_or_now
         description: |
           {{ doc("int_date__is_year_last_day_or_now") }}
+
+      - name: is_first_date_reporting_quarter
+        description: |
+          {{ doc("cs_engagement__is_first_date_reporting_quarter") }}
 
       - name: is_almost_disengaged
         description: |
