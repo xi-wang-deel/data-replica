@@ -60,7 +60,7 @@ dag = DAG(
     default_args=default_args,
     description="Fetch zendesk and CS data and create data models",
     max_active_runs=1,
-    dagrun_timeout=timedelta(minutes=180),
+    dagrun_timeout=timedelta(minutes=210),
     catchup=False,
 )
 
@@ -148,7 +148,7 @@ tags = " tag:".join(["zendesk_support", "zendesk_api_audits", "zendesk_api_links
 
 dbt_build = DbtCoreOperator(
     dag=dag,
-    execution_timeout=timedelta(minutes=60),
+    execution_timeout=timedelta(minutes=90),
     task_id="dbt_build",
     dbt_command=f"dbt --use-experimental-parser build -s tag:{tags} {DBT_CONFIG} --target {TARGET_WAREHOUSE}",
     on_failure_callback=dbt_post_execution_callback,
