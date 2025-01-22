@@ -597,3 +597,7 @@ Number of handlings that have taken place on the ticket. A handling takes into a
 {% docs zendesk_support_deel__tickets__escalated_to_group_list %}
 List of distinct groups that this ticket is escalated to.
 {% enddocs %}
+
+{% docs zendesk_support_deel__tickets__deel_organization_id %}
+Unique Deel ID of the org linked to the ticket. formed using the organization of the requester, or linked to the ticket.
+{% enddocs %}

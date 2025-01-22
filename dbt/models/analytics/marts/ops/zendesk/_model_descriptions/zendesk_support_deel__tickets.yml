@@ -15,6 +15,10 @@ models:
       description: |
         {{ doc("int_zendesk_support_deel__tickets__assignee_id") }}
 
+    - name: deel_organization_id
+      description: |
+        {{ doc("zendesk_support_deel__tickets__deel_organization_id") }}
+
     - name: brand_id
       description: |
         {{ doc("zendesk_support_deel_tickets__brand_id") }}

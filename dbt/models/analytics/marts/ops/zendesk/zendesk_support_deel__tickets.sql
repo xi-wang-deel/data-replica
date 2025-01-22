@@ -230,6 +230,7 @@ select
     t.first_proactive_call_assignee_id,
     rpt.requester_previous_ticket_id,
     coalesce(movements_from_orig.orig_root_ticket_id, movements_to_linked.linked_root_ticket_id, t.ticket_id) as root_ticket_id,
+    coalesce(req.profile_organization_id, t.ticket_linked_organization_id) as deel_organization_id,
 
     -- Strings
     t.created_date_category,
