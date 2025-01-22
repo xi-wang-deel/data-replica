@@ -41,7 +41,7 @@ view: +fact_deel_it_deliveries {
       label: "Average On Time Delivery"
       group_label: "OTD Metrics"
       type: average
-      sql: case when {was_on_time_delivery} = 'yes' then 1 else 0 end ;;
+      sql: case when ${was_on_time_delivery} = 'yes' then 1 else 0 end ;;
       filters: [was_valid_otd_assignment: "yes"]
       drill_fields: [detail*]
     }
