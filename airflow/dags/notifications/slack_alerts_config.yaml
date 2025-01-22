@@ -714,6 +714,14 @@
   message: ''
   query_path: alert_queries/connectivity/csm_outstanding_errors_alert.sql
 
+- name: negative_deel_ai_conversations
+  owner: connectivity
+  type: query_output_to_message
+  schedule_interval: '0 */3 * * *'
+  channel: C089LE11U4T
+  message: ''
+  query_path: alert_queries/connectivity/negative_deel_ai_conversations.sql
+
 - name: zendesk_abusive_worker_alert
   owner: ops
   type: query_output_to_message
