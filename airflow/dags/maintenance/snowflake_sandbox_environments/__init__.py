@@ -58,7 +58,7 @@ def main():
         configs = Variable.get("sandbox_env_config", var_default, deserialize_json=True)
         return configs
 
-    @task
+    @task(retries=2, retry_delay=datetime.timedelta(minutes=5))
     def create_dev_dbs(prefix, db, manual_config):
         generate_dev_environment(prefix, db, manual_config)
 
