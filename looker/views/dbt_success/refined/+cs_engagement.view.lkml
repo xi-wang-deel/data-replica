@@ -171,8 +171,8 @@ view: +cs_engagement {
   }
 
   measure: total_active_clients_in_portfolio {
-    label: "# Active Clients, excluding 'pooled scale' and non-onboarded"
-    description: "Number of CS Active clients. A CS Active Client is a client that has started generating SaaS Revenue and is not churned or churning in the reporting month."
+    label: "# Clients in Portfolio"
+    description: "Number of CS Active clients that have completed their onboarding (and are not assigned to the 'Scaled Pooled' segment, if the reporting date is before '2025-01-01'). A CS Active Client is a client that has started generating SaaS Revenue and is not churned or churning in the reporting month."
     label_from_parameter: reporting_timeframe
     sql: ${organization_id};;
     filters: [is_included_in_portfolio : "yes"]
@@ -192,7 +192,7 @@ view: +cs_engagement {
   }
 
   measure: total_active_clients_in_portfolio_end_last_quarter {
-    label: "# Active Clients End of Last Quarter, excluding 'pooled scale' and non-onboarded"
+    label: "# Clients in Portfolio End of Last Quarter"
     description: ""
     label_from_parameter: reporting_timeframe
     sql: ${organization_id};;
@@ -204,10 +204,10 @@ view: +cs_engagement {
 
   measure: total_disengaged_clients {
     label: "# Disengaged Clients"
-    description: "Number of Disengaged Clients. A disengaged client is a client that is active in the month, doesn't have a slack channel and hadn't any activity during it's segment's assigned engagement widow."
+    description: "Number of Disengaged Clients. A disengaged client is a client that is active in the month, doesn't have a slack channel and hadn't any activity during its' segment's assigned engagement widow."
     label_from_parameter: reporting_timeframe
     sql: ${organization_id};;
-    filters: [is_disengaged : "yes", is_active_in_month : "yes"]
+    filters: [is_disengaged : "yes", is_included_in_portfolio : "yes"]
     type: count_distinct
     value_format_name: decimal_0
   }
@@ -217,7 +217,7 @@ view: +cs_engagement {
     description: "Number of Clients under an active Order Form in admin."
     label_from_parameter: reporting_timeframe
     sql: ${organization_id};;
-    filters: [has_order_form : "yes", is_active_in_month : "yes"]
+    filters: [has_order_form : "yes", is_included_in_portfolio : "yes"]
     type: count_distinct
     value_format_name: decimal_0
   }
@@ -258,6 +258,70 @@ view: +cs_engagement {
     value_format_name: decimal_0
   }
 
+  measure: target_baseline_csm_engagement_framework_score_sum_scaled_pooled {
+    label: "Sum of Target CSM Engagement Portfolio Scores"
+    description: "Sum of target engagement framework scores. Used for target score calculation"
+    sql: ${target_baseline_csm_engagement_framework_score};;
+    filters: [was_included_in_portfolio_end_last_quarter: "yes", was_csm_scaled_pooled_end_last_quarter: "yes"]
+    type: sum
+    hidden: yes
+    value_format_name: decimal_0
+  }
+
+  measure: total_active_clients_in_portfolio_scaled_pooled_end_last_quarter {
+    label: "# Active Clients with 'Scaled Pooled' target"
+    description: "Number of CS Active clients assigned to 'Scaled Pooled' or 'CSM Team' CSM at reporting date. A CS Active Client is a client that has started generating SaaS Revenue and is not churned or churning in the reporting month. Clients that haven't completed their onboarding are excluded."
+    label_from_parameter: reporting_timeframe
+    sql: ${organization_id};;
+    filters: [was_included_in_portfolio_end_last_quarter: "yes", was_csm_scaled_pooled_end_last_quarter: "yes"]
+    type: count_distinct
+    hidden: yes
+    value_format_name: decimal_0
+  }
+
+  measure: target_baseline_csm_engagement_framework_score_avg_scaled_pool {
+    label: "Avg of Target Baseline CSM Engagement Portfolio Scores (Scaled Pooled)"
+    description: "Avg of target baseline engagement framework scores, calculated only for clients assigned to 'Scaled Pooled' or 'CSM Team' csm. Used for target score calculation"
+    sql: ${target_baseline_csm_engagement_framework_score_sum_scaled_pooled} / nullif(${total_active_clients_in_portfolio_scaled_pooled_end_last_quarter}, 0);;
+    type: number
+    hidden: yes
+    value_format_name: decimal_0
+  }
+
+  measure: total_active_clients_in_portfolio_senior_csm {
+    label: "# Active Clients with 'Senior CSM' target (3.5)"
+    description: "Number of CS Active clients assigned to a CSM that was Senior-level (or higher) at the end of the previous quarter. A CS Active Client is a client that has started generating SaaS Revenue and is not churned or churning in the reporting month. Clients that haven't completed their onboarding are excluded."
+    label_from_parameter: reporting_timeframe
+    sql: ${organization_id};;
+    filters: [is_included_in_portfolio : "yes", engagement_score_target_level: "senior_csm"]
+    type: count_distinct
+    hidden: yes
+    value_format_name: decimal_0
+  }
+
+  measure: total_active_clients_in_portfolio_csm {
+    label: "# Active Clients with 'CSM' target (2.75)"
+    description: "Number of CS Active clients assigned to a CSM that was not Associate-level or Senior-level (or higher) at the end of the previous quarter. A CS Active Client is a client that has started generating SaaS Revenue and is not churned or churning in the reporting month. Clients that haven't completed their onboarding are excluded."
+    label_from_parameter: reporting_timeframe
+    sql: ${organization_id};;
+    filters: [is_included_in_portfolio : "yes", engagement_score_target_level: "csm"]
+    type: count_distinct
+    hidden: yes
+    value_format_name: decimal_0
+  }
+
+  measure: total_active_clients_in_portfolio_associate_csm {
+    label: "# Active Clients with 'Associate CSM' target (2.25)"
+    description: "Number of CS Active clients assigned to a CSM that was Associate-level at the end of the previous quarter. A CS Active Client is a client that has started generating SaaS Revenue and is not churned or churning in the reporting month. Clients that haven't completed their onboarding are excluded."
+    label_from_parameter: reporting_timeframe
+    sql: ${organization_id};;
+    filters: [is_included_in_portfolio : "yes", engagement_score_target_level: "associate_csm"]
+    type: count_distinct
+    hidden: yes
+    value_format_name: decimal_0
+  }
+  ###
+
   measure: csm_engagement_framework_score_final {
     label: "CSM Engagement Portfolio Score"
     description: "Final score for the CSM Engagement Framework on the client portfolio. Calculated by the weigthed average of client scores. 4 points if client has an Order Form, 3 points if its Golden and expanding, 2 if Goldenn but not expanding, 1 if it's engaged and 0 for disengaged clients."
@@ -269,12 +333,21 @@ view: +cs_engagement {
 
   measure: csm_engagement_framework_score_target {
     label: "Target CSM Engagement Portfolio Score"
-    description: "Target score for the CSM Engagement Framework on the client portfolio. Defined as 20% increase over Score on the last day of previous quarter."
+    description: "Target score for the CSM Engagement Framework on the client portfolio. BEFORE Q1'2025: Defined as 20% increase over Score on the last day of previous quarter; ON/AFTER Q1'2025: Fixed targets depending on CSM Seniority (and 30% increase over Score on the last day of the previous quarter for Scaled Pooled)."
     sql:
     case
-      when ${target_baseline_csm_engagement_framework_score_sum}*1.2 / nullif(${total_active_clients_in_portfolio_end_last_quarter}, 0) > 4 then 4
-      else ${target_baseline_csm_engagement_framework_score_sum}*1.2 / nullif(${total_active_clients_in_portfolio_end_last_quarter}, 0)
-    end;;
+      when ${reporting_date} < '2025-01-01' then
+        case
+          when ${target_baseline_csm_engagement_framework_score_sum}*1.2 / nullif(${total_active_clients_in_portfolio_end_last_quarter}, 0) > 4 then 4
+          else ${target_baseline_csm_engagement_framework_score_sum}*1.2 / nullif(${total_active_clients_in_portfolio_end_last_quarter}, 0)
+        end
+      when ${reporting_date} >= '2025-01-01' then
+        case
+          when (ifnull(${total_active_clients_in_portfolio_scaled_pooled_end_last_quarter}, 0) * 1.3 * ifnull(${target_baseline_csm_engagement_framework_score_avg_scaled_pool}, 0) + ifnull(${total_active_clients_in_portfolio_senior_csm}, 0) * 3.5 + ifnull(${total_active_clients_in_portfolio_csm}, 0) * 2.75 + ifnull(${total_active_clients_in_portfolio_associate_csm}, 0) * 2.25) / nullif(ifnull(${total_active_clients_in_portfolio_scaled_pooled_end_last_quarter}, 0) + ifnull(${total_active_clients_in_portfolio_senior_csm}, 0) + ifnull(${total_active_clients_in_portfolio_csm}, 0) + ifnull(${total_active_clients_in_portfolio_associate_csm}, 0), 0) > 4 then 4
+          else (ifnull(${total_active_clients_in_portfolio_scaled_pooled_end_last_quarter}, 0) * 1.3 * ifnull(${target_baseline_csm_engagement_framework_score_avg_scaled_pool}, 0) + ifnull(${total_active_clients_in_portfolio_senior_csm}, 0) * 3.5 + ifnull(${total_active_clients_in_portfolio_csm}, 0) * 2.75 + ifnull(${total_active_clients_in_portfolio_associate_csm}, 0) * 2.25) / nullif(ifnull(${total_active_clients_in_portfolio_scaled_pooled_end_last_quarter}, 0) + ifnull(${total_active_clients_in_portfolio_senior_csm}, 0) + ifnull(${total_active_clients_in_portfolio_csm}, 0) + ifnull(${total_active_clients_in_portfolio_associate_csm}, 0), 0)
+        end
+    end
+    ;;
     type: number
     value_format_name: decimal_3
     drill_fields: [detail*]

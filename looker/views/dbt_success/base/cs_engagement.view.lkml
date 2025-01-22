@@ -55,6 +55,12 @@ view: cs_engagement {
     description: "The engagement status of the organization in the reporting date."
   }
 
+  dimension: account_csm_email {
+    type: string
+    sql: ${TABLE}.account_csm_email ;;
+    description: "The work email of the CSM assigned to that Account in the reporting date."
+  }
+
   dimension: saas_primary_product_codes_m0 {
     type: string
     sql: ${TABLE}.saas_primary_product_codes_m0 ;;
@@ -77,6 +83,26 @@ view: cs_engagement {
     type: string
     sql: ${TABLE}.csm_client_segment_end_last_quarter ;;
     description: "The CSM Segment on the last day of the previous quarter."
+  }
+
+  dimension: account_csm_job_title_end_last_quarter {
+    type: string
+    hidden: yes
+    sql: ${TABLE}.account_csm_job_title_end_last_quarter ;;
+    description: "The job title (at the end of the previous quarter) of the CSM assigned to that Account in the reporting date; If the CSM joined during the quarter, this field retrieves their job title at reporting date."
+  }
+
+  dimension: account_csm_job_title_adjusted_end_last_quarter {
+    type: string
+    hidden: yes
+    sql: ${TABLE}.account_csm_job_title_adjusted_end_last_quarter ;;
+    description: "The simplified job title (at the end of the previous quarter) of the CSM assigned to that Account in the reporting date; If the CSM joined during the quarter, this field retrieves their simplified job title at reporting date."
+  }
+
+  dimension: engagement_score_target_level {
+    type: string
+    sql: ${TABLE}.engagement_score_target_level ;;
+    description: "The level of the target Engagement score, based on the seniority (at the end of the previous quarter) of the CSM assigned to that Account in the reporting date (team members above Senior CSM are assigned the same level as Senior CSMs); If the CSM joined during the quarter, this field retrieves the level of the target based on the CSM's seniority at reporting date."
   }
 
   dimension: engagement_strength {
@@ -179,6 +205,13 @@ view: cs_engagement {
     description: "Indicates if it's the last day of the year or the current date."
   }
 
+  dimension: is_first_date_reporting_quarter {
+    type: yesno
+    hidden: no
+    sql: ${TABLE}.is_first_date_reporting_quarter ;;
+    description: "Boolean that flags if the reporting date corresponds to the first date of the reporting quarter."
+  }
+
   dimension: is_almost_disengaged {
     type: yesno
     sql: ${TABLE}.is_almost_disengaged ;;
@@ -217,14 +250,48 @@ view: cs_engagement {
 
   dimension: was_onboarding_complete_end_last_quarter {
     type: yesno
-    sql: ${TABLE}.is_onboarding_complete ;;
+    sql: ${TABLE}.was_onboarding_complete_end_last_quarter ;;
     description: "Defines if organization had completed the onboarding process by the end of the previous quarter."
+  }
+
+  dimension: is_csm_first_assigned_in_quarter {
+    type: yesno
+    hidden: yes
+    sql: ${TABLE}.is_csm_first_assigned_in_quarter ;;
+    description: "Defines if the CSM assigned to the organization at reporting date has been first assigned to the client during the reporting quarter (i.e. the client didn't exist and/or didn't have a CSM assigned at the end of the previous quarter)."
+  }
+
+  dimension: is_csm_reassigned_in_quarter {
+    type: yesno
+    hidden: yes
+    sql: ${TABLE}.is_csm_reassigned_in_quarter ;;
+    description: "Defines if the CSM assigned to the organization at reporting date is not the same CSM that was assigned at the end of the previous quarter."
+  }
+
+  dimension: is_csm_new_joiner_in_quarter {
+    type: yesno
+    hidden: yes
+    sql: ${TABLE}.is_csm_new_joiner_in_quarter ;;
+    description: "Defines if the CSM assigned to the organization at reporting date has joined Deel during the reporting quarter (i.e. did not exist at the end of the previous quarter)."
   }
 
   dimension: has_slack_channel {
     type: yesno
     sql: ${TABLE}.has_slack_channel ;;
     description: "Defines if organization has a Slack channel in the reporting date."
+  }
+
+  dimension: is_csm_scaled_pooled {
+    type: yesno
+    sql: ${TABLE}.is_csm_scaled_pooled ;;
+    description: "Defines if the CSM assigned to the organization at reporting date is 'Scaled Pooled' or 'CSM team'."
+  }
+
+  dimension: was_csm_scaled_pooled_end_last_quarter {
+    type: yesno
+    hidden: yes
+    sql: ${TABLE}.was_csm_scaled_pooled_end_last_quarter ;;
+    description: "Defines if the CSM assigned to the organization at the end of the previous quarter was 'Scaled Pooled' or 'CSM team'"
   }
 
   dimension: has_new_saas_primary_product_added {
@@ -278,6 +345,22 @@ view: cs_engagement {
     hidden: no
     sql: ${TABLE}.reporting_date ;;
     description: "The date value."
+  }
+
+  dimension: first_date_reporting_quarter {
+    type: date
+    allow_fill: no
+    hidden: no
+    sql: ${TABLE}.first_date_reporting_quarter ;;
+    description: "First date of the current reporting quarter."
+  }
+
+  dimension: date_end_last_quarter {
+    type: date
+    allow_fill: no
+    hidden: no
+    sql: ${TABLE}.date_end_last_quarter ;;
+    description: "Last date of the previous quarter."
   }
 
   dimension: onboarding_completion_date {
