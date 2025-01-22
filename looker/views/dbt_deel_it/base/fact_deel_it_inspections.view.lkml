@@ -1,5 +1,5 @@
 view: fact_deel_it_inspections {
-  sql_table_name: 
+  sql_table_name:
    -- if dev -- dev_analytics.deel_it.fact_deel_it_inspections
    -- if prod -- analytics.deel_it.fact_deel_it_inspections
    ;;
@@ -7,7 +7,7 @@ view: fact_deel_it_inspections {
 ##################
 #---VIEW ADMIN---#
 ##################
-    
+
 #{
 
 ## Owner:'PETE_OWLETT' ;;
@@ -20,7 +20,7 @@ view: fact_deel_it_inspections {
 ##################
 #---DIMENSIONS---#
 ##################
-    
+
 #{
 
   dimension: assignment_id {
@@ -89,6 +89,13 @@ view: fact_deel_it_inspections {
     group_label: "Check Statuses"
     sql: ${TABLE}.device_check_status ;;
     description: "Overall status on device checks, says whether they have all been completed yet"
+  }
+
+  dimension: pin_lock_removal_status {
+    type: string
+    group_label: "Check Statuses"
+    sql: ${TABLE}.pin_lock_removal_status ;;
+    description: "Checks if pin lock removal was completed as part of this inspection"
   }
 
   dimension: grade {
@@ -286,4 +293,3 @@ view: fact_deel_it_inspections {
 #}
 
 }
-

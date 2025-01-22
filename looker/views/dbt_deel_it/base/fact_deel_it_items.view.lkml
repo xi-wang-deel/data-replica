@@ -275,6 +275,13 @@ view: fact_deel_it_items {
     description: "Type of contract this item was most recently on - purchase, rental or management."
   }
 
+  dimension: is_device_locked {
+    type: yesno
+    group_label: "Inspection"
+    sql: ${TABLE}.is_device_locked ;;
+    description: "Boolean field that checks if device is locked"
+  }
+
   dimension: latest_inspection_activation_lock_removal_status {
     type: string
     group_label: "Inspection"
