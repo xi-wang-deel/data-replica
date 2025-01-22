@@ -44,6 +44,7 @@ view: +fact_organization_product_features_usage_monthly {
     allowed_value: {label: "Feature: Deel AI" value: "deel_ai"}
     allowed_value: {label: "Feature: Deel API" value: "api_requests"}
     allowed_value: {label: "Feature: Client payment autopay" value: "client_payment_autopay"}
+    allowed_value: {label: "Feature: Client payment autobilling" value: "client_payment_autobilling"}
     allowed_value: {label: "Feature: Client payment billing credits" value: "client_payment_billing_credits"}
     allowed_value: {label: "Feature: Client payment prefunding" value: "client_payment_prefunding"}
     allowed_value: {label: "Feature: Client payment NetX fee" value: "client_payment_netx_fee"}
@@ -165,6 +166,7 @@ view: +fact_organization_product_features_usage_monthly {
           when ${feature_name} = 'deel_ai' then 'Feature: Deel AI'
           when ${feature_name} = 'api_requests' then 'Feature: Deel API'
           when ${feature_name} = 'client_payment_autopay' then 'Feature: Client payment autopay'
+          when ${feature_name} = 'client_payment_autobilling' then 'Feature: Client payment autobilling'
           when ${feature_name} = 'client_payment_billing_credits' then 'Feature: Client payment billing credits'
           when ${feature_name} = 'client_payment_prefunding' then 'Feature: Client payment prefunding'
           when ${feature_name} = 'client_payment_netx_fee' then 'Feature: Client payment NetX fee'
@@ -259,7 +261,8 @@ view: +fact_organization_product_features_usage_monthly {
           when ${output_metric_name} = 'pct_orgs_paid_via_billing_credits' then '% orgs paid via billing credits'
           when ${output_metric_name} = 'pct_orgs_w_prefunded_balance' then '% orgs with prefunded balance'
           when ${output_metric_name} = 'pct_orgs_w_paid_netx_fee' then '% orgs with paid NetX fee'
-          when ${output_metric_name} = 'pct_contracts_active_w_autopay_enabled' then '% active contracts with autopay enabled'
+          when ${output_metric_name} = 'pct_orgs_paid_via_autopay' then '% active orgs with autopay enabled'
+          when ${output_metric_name} = 'pct_orgs_w_autobilling' then '% active orgs with autobilling enabled'
           when ${output_metric_name} = 'pct_orgs_has_deel_ai_conversation_last_30_days' then '% orgs has Deel AI conversation - last 30 days'
           when ${output_metric_name} = 'pct_orgs_adopted_api' then '% orgs using Deel API'
           when ${output_metric_name} = 'pct_orgs_using_integrations_accounting' then '% orgs using Accounting Integrations'
