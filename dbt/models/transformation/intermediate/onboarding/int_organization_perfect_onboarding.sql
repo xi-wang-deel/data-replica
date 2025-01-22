@@ -93,7 +93,7 @@ final as (
         coalesce(e.organization_id is not null, false) as has_escalation,
         coalesce(cs.organization_id is not null, false) as has_contact_support,
         coalesce(
-            st.organization_id is not null
+            st.organization_id is null
             and
             csat.organization_id is null
             and
