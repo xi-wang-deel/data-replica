@@ -68,7 +68,7 @@ first_proactive_call_assignee as ( --CTE to retrieve the assignee name and ID at
 ),
 
 paygroup_admin_tags as ( --CTE to get organizations tagged as paygroup in Admin
-    select cast(organization_id as varchar) as organization_id
+    select distinct cast(organization_id as varchar) as organization_id
     from {{ ref('product_admin_tags') }}
     where
         tag_name in ('paygroup', 'pay group customer')
