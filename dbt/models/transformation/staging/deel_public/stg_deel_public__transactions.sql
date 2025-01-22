@@ -19,6 +19,7 @@ with final as (
         t.item_id,
         t.deel_card_tx_id,
         t.repayment_id,
+        t.public_id,
 
         -- Strings
         t.transaction_type,
@@ -32,17 +33,17 @@ with final as (
         -- Booleans
 
         -- Timestamps
-        completed_at,
+        t.completed_at,
         t.created_at,
         t.updated_at,
         t.deleted_at,
-        _fivetran_synced
+        t._fivetran_synced
 
         -- Semi-structured data
 
     from {{ source('deel_public', 'transaction') }} as t
     where
-        _fivetran_deleted = false
+        t._fivetran_deleted = false
         and {{ filter_out_test_profile_id('t.user_id') }}
         and {{ filter_out_test_contract_id('t.contract_id') }}
         -- The below filter is intentionally commented out as a reminder that its absence is not a mistake

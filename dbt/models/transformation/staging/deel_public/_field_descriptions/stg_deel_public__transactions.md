@@ -63,3 +63,7 @@ Timestamp when the transaction record was soft-deleted
 {% docs stg_deel_public__transactions___fivetran_synced %}
 Timestamp when the record was synced via Fivetran
 {% enddocs %}
+
+{% docs stg_deel_public__transactions___public_id %}
+Public ID
+{% enddocs %}

@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_deel_public__transactions
+    config:
+      group: payments
     description: |
       Data Owner: Elijah Evans, Platform Team
 
@@ -83,3 +85,7 @@ models:
       - name: _fivetran_synced
         description: |
           {{ doc("stg_deel_public__transactions___fivetran_synced") }}
+
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_public__transactions___public_id") }}

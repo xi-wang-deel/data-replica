@@ -1,0 +1,130 @@
+version: 2
+
+models:
+  - name: int_payment_issues
+    config:
+      group: payments
+    description:  |
+
+      This table joins payment issues raised to the original payment and to the corresponding recalls 
+      and provisional credit transactions (if there are any)
+
+    columns:
+      - name: payment_issue_id
+        description: |
+          {{ doc("stg_deel_payments__payment_issues__payment_issue_id") }}
+        data_tests:
+          - unique
+          - not_null
+    
+      - name: payment_id
+        description: |
+          {{ doc("stg_deel_payments__payment_issues__payment_id") }}
+    
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_public__contract__contractor_profile_id") }}
+
+      - name: payment_currency
+        description: |
+          {{ doc("int_payment_issues__payment_currency") }}
+
+      - name: is_eligible_for_provisional_credit
+        description: |
+          {{ doc("stg_deel_payments__payment_issues__is_eligible_for_provisional_credit") }}
+
+      - name: payment_amount
+        description: |
+          {{ doc("int_payment_issues__payment_amount") }}
+
+      - name: payment_amount_usd
+        description: |
+          {{ doc("int_payment_issues__payment_amount_usd") }}
+
+      - name: payment_status
+        description: |
+          {{ doc("int_payment_issues__payment_status") }}
+
+      - name: provisional_credit_in_amount
+        description: |
+          {{ doc("int_payment_issues__provisional_credit_in_amount") }}
+
+      - name: provisional_credit_in_amount_usd
+        description: |
+          {{ doc("int_payment_issues__provisional_credit_in_amount_usd") }}
+
+      - name: provisional_credit_in_currency
+        description: |
+          {{ doc("int_payment_issues__provisional_credit_in_currency") }}
+
+      - name: provisional_credit_out_amount
+        description: |
+          {{ doc("int_payment_issues__provisional_credit_out_amount") }}
+
+      - name: provisional_credit_out_amount_usd
+        description: |
+          {{ doc("int_payment_issues__provisional_credit_out_amount_usd") }}
+
+      - name: provisional_credit_out_currency
+        description: |
+          {{ doc("int_payment_issues__provisional_credit_out_currency") }}
+
+      - name: recall_status
+        description: |
+          {{ doc("stg_deel_payments__payment_issues__recall_status") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_payments__payment_issues__status") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_payments__payment_issues__created_at") }}
+
+      - name: payment_created_at
+        description: |
+          {{ doc("int_payment_issues__payment_created_at") }}
+
+      - name: provisional_credit_in_created_at
+        description: |
+          {{ doc("int_payment_issues__provisional_credit_in_created_at") }}
+
+      - name: provisional_credit_out_created_at
+        description: |
+          {{ doc("int_payment_issues__provisional_credit_out_created_at") }}
+
+      - name: balance_usd_after_provisional_credit_out
+        description: |
+          {{ doc("int_payment_issues__balance_usd_after_provisional_credit_out") }}
+
+      - name: next_client_payment_due_at
+        description: |
+          {{ doc("int_payment_issues__next_client_payment_due_at") }}
+
+      - name: recall_created_at
+        description: |
+          {{ doc("int_payment_issues__recall_created_at") }}
+
+      - name: recall_amount
+        description: |
+          {{ doc("int_payment_issues__recall_amount") }}
+
+      - name: recall_amount_usd
+        description: |
+          {{ doc("int_payment_issues__recall_amount_usd") }}
+
+      - name: recall_currency
+        description: |
+          {{ doc("int_payment_issues__recall_currency") }}
+
+      - name: recall_transaction_id
+        description: |
+          {{ doc("int_payment_issues__recall_transaction_id") }}
+
+      - name: provisional_credit_in_transaction_id
+        description: |
+          {{ doc("int_payment_issues__provisional_credit_in_transaction_id") }}
+
+      - name: provisional_credit_out_transaction_id
+        description: |
+          {{ doc("int_payment_issues__provisional_credit_out_transaction_id") }}
