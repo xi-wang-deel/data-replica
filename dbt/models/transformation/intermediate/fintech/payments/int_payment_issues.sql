@@ -29,7 +29,7 @@ payments as (
         p.amount / c.fx_rate as payment_amount_usd
     from {{ ref('base_deel_payments__payment') }} as p
         left join {{ ref('stg_deel_public__transactions') }} as t
-            on t.transaction_id = p.client_ref
+            on t.transaction_id::varchar = p.client_ref::varchar
         left join conversion as c
             on
                 p.created_at::date = c.conversion_date
