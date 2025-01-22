@@ -67,6 +67,18 @@ view: groups {
     description: "The Custom Category assigned to the group"
   }
 
+  dimension: group_subcategory {
+    type: string
+    sql: ${TABLE}.group_subcategory ;;
+    description: "The Custom Subcategory assigned to the group"
+  }
+
+  dimension: group_level {
+    type: string
+    sql: ${TABLE}.group_level ;;
+    description: "The Custom Level assigned to the group"
+  }
+
   dimension_group: updated {
     type: time
     timeframes: [

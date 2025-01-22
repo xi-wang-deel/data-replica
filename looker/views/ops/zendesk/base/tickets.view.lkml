@@ -67,6 +67,13 @@ view: tickets{
       description: "Organization ID tag inserted in ticket"
     }
 
+    dimension: deel_organization_id {
+      group_label: "IDs"
+      type: number
+      sql: ${TABLE}.deel_organization_id ;;
+      description: "Unique Deel ID of the org linked to the ticket. formed using the organization of the requester, or linked to the ticket."
+    }
+
     dimension: external_id {
       hidden: yes
       type: string
