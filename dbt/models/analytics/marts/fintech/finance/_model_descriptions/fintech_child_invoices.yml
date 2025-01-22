@@ -132,13 +132,13 @@ models:
         description: |
           {{ doc("stg_deel_public__invoice__type") }}               
 
-      - name: other_diff_lc
+      - name: unallocated_diff_lc
         description: |
-          {{ doc("int_fintech_child_invoices__other_diff_lc") }}
+          {{ doc("int_fintech_child_invoices__unallocated_diff_lc") }}
 
-      - name: other_diff_usd
+      - name: unallocated_diff_usd
         description: |
-          {{ doc("int_fintech_child_invoices__other_diff_usd") }}          
+          {{ doc("int_fintech_child_invoices__unallocated_diff_usd") }}          
 
       - name: to_contractor_balance_lc
         description: |
@@ -243,6 +243,14 @@ models:
       - name: deposit_usd
         description: |
           {{ doc("int_fintech_child_invoices__deposit_usd") }}
+
+      - name: adjustment_vat_parent_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__adjustment_vat_parent_lc") }}
+
+      - name: adjustment_vat_child_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__adjustment_vat_child_lc") }}
 
       - name: employee_funding_lc
         description: |

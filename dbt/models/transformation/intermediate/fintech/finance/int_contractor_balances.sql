@@ -463,7 +463,7 @@ base_contractors_balance as (
         -- Numerics
         fi.amount as invoice_amount,
         fi.amount_usd as invoice_amount_usd,
-        fi.adjustment_vat as invoice_adjustment_vat,
+        fi.adjustment_vat_parent_lc as invoice_adjustment_vat,
         cb.amount_local_currency::number(30, 2) as amount_local_currency,
         cb.amount_usd::number(30, 2) as amount_usd,
         cb.cumulative_sum_amount_local_currency::number(30, 2) as cumulative_sum_amount_local_currency,

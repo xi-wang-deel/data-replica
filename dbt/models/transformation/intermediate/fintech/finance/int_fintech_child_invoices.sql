@@ -199,6 +199,7 @@ base_hourly_report as ( /* invoice amount detail using invoice hourly report. Th
             as is_employee_funding,
 
         ihr.type in ('work') as is_hr_work,
+        ihr.type in ('mobility_document_management') as is_mobility_document_management,
         ihr.type in ('employer_cost', 'signing_bonus_employer_cost')
         or (ihr.type in ('pension') and ihr.total_usd > 16) as is_hr_employer_cost_pension,
         case
@@ -242,7 +243,8 @@ base_hourly_report_type_breakdown as ( /* aggregating per child invoice id the h
                 and is_salary = false
                 and is_employer_cost = false
                 and is_deposit = false
-                and is_to_contractor_balance = false,
+                and is_to_contractor_balance = false
+                and is_mobility_document_management = false, /* is a separate revenue, it's only exclude from this diff*/
                 total,
                 0
             )
@@ -254,7 +256,8 @@ base_hourly_report_type_breakdown as ( /* aggregating per child invoice id the h
                 and is_salary = false
                 and is_employer_cost = false
                 and is_deposit = false
-                and is_to_contractor_balance = false,
+                and is_to_contractor_balance = false
+                and is_mobility_document_management = false,
                 total_usd,
                 0
             )
@@ -319,7 +322,9 @@ child_invoices as ( /* select child invoices */
         i.exchange_fees,
         i.conversion_rate as fx_rate,
         i.payment_conversion_rate as fx_rate_payment,
-        i.adjustment + iff(i.type = 'EOR_MANAGEMENT_FEE', li.eor_vat_amount_lc, 0) as adjustment_vat,
+        i.adjustment as adjustment_vat_parent_lc,
+        iff(i.type = 'EOR_MANAGEMENT_FEE', li.eor_vat_amount_lc, 0) as adjustment_vat_child_lc,
+        adjustment_vat_child_lc / i.conversion_rate as adjustment_vat_child_usd,
         i.issued_at,
         i.paid_at,
         i.type,
@@ -329,7 +334,7 @@ child_invoices as ( /* select child invoices */
             (i.contract_id < 0 and i.contract_id != -229) /*usually negative contracts are for revenue, the -229 is an exception*/
             or i.type in ('SHIELD_PERCENTAGE_MANAGEMENT_FEE', 'GLOBAL_PAYROLL_FEES', 'MOBILITY_OFFCYCLE', 'US_PAYROLL_FEE')
         )
-            as is_refunded_revenue,
+            as is_refunded_revenue, /*there are also cases for passthrough expense, where is not a revenue. The majority is revenue*/
         case
             when is_refunded_revenue then i.amount * -1
             else 0
@@ -412,7 +417,10 @@ child_invoices as ( /* select child invoices */
         sd.deel_shield_extra_fee_usd,
         coalesce(bc.eor_type = 'partner', false) as is_eor_contract_partner,
 
-        li.office_solution_amount_lc + iff(i.type = 'MOBILITY_OFFCYCLE', li.mobility_expense_amount_lc, 0) as pass_through_expense_amount_lc,
+        case
+            when i.status = 'refunded' then 0
+            else li.office_solution_amount_lc + iff(i.type = 'MOBILITY_OFFCYCLE', li.mobility_expense_amount_lc, 0)
+        end as pass_through_expense_amount_lc,
         pass_through_expense_amount_lc / i.conversion_rate as pass_through_expense_amount_usd
 
     from int_child_invoices as i
@@ -485,7 +493,8 @@ final as (
         i.exchange_fees,
         i.fx_rate,
         i.fx_rate_payment,
-        i.adjustment_vat,
+        i.adjustment_vat_parent_lc,
+        i.adjustment_vat_child_lc,
         i.revenue_lc,
         i.revenue_usd,
         -- hourly report
@@ -590,6 +599,7 @@ final as (
             -- invoice
             + coalesce(i.peo_amount_lc, 0)
             + coalesce(i.prepaid_funding_amount_lc, 0)
+            + coalesce(i.adjustment_vat_child_lc, 0)
             - coalesce(refunded_revenue_lc, 0) /* is negative */
             + coalesce(outstanding_balance_lc, 0)
             + coalesce(prepaid_funding_statement_lc, 0)
@@ -625,7 +635,7 @@ final as (
             + coalesce(r.deel_engage_fee_lc, 0)
             + coalesce(r.deel_shield_fee_lc, 0)
             + coalesce(r.consulting_services_fee_lc, 0)
-        ) as other_diff_lc,
+        ) as unallocated_diff_lc,
         i.amount_usd - (
             -- hourly report
             coalesce(i.employee_funding_usd, 0)
@@ -638,6 +648,7 @@ final as (
             -- invoice
             + coalesce(i.peo_amount_usd, 0)
             + coalesce(i.prepaid_funding_amount_usd, 0)
+            + coalesce(i.adjustment_vat_child_usd, 0)
             - coalesce(refunded_revenue_usd, 0) /* is negative */
             + coalesce(outstanding_balance_usd, 0)
             + coalesce(prepaid_funding_statement_usd, 0)
@@ -671,10 +682,10 @@ final as (
             + coalesce(r.deel_engage_fee_usd, 0)
             + coalesce(r.deel_shield_fee_usd, 0)
             + coalesce(r.consulting_services_fee_usd, 0)
-        ) as other_diff_usd,
+        ) as unallocated_diff_usd,
         -- Booleans
-        coalesce(abs(other_diff_lc) < 1, false) as is_amount_lc_consistent,
-        coalesce(abs(other_diff_usd) < 1, false) as is_amount_usd_consistent,
+        coalesce(abs(unallocated_diff_lc) < 1, false) as is_amount_lc_consistent,
+        coalesce(abs(unallocated_diff_usd) < 1, false) as is_amount_usd_consistent,
         i.is_contractor_balances_invoice,
         i.is_eor_contract_partner,
         -- Dates

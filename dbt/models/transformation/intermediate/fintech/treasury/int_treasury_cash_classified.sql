@@ -170,6 +170,8 @@ base_rec_per_product_unpivoted as ( /* unpivot the numeric columns to keep just 
             when lower(invoice_type) like '%eor_%' then 'eor'
             when lower(invoice_type) like '%peo_%' then 'peo'
             when lower(invoice_type) like '%prepaid_%' then 'prepaid'
+            when lower(invoice_type) like '%others_%' then 'others'
+            when lower(invoice_type) like '%mobility_%' then 'mobility'
         end as invoice_contract_type,
         value
     from base_rec_per_product
@@ -213,7 +215,7 @@ classified_tms_transactions_joined as ( /* create new fields to classify all fin
             when
                 (t.is_tms_tags_intercompany_payin or t.is_tms_tags_intercompany_payout)
                 then 'reconciliation_tags | intercompany | intercompany | intercompany | not_aplicable'
-            when t.is_account_investments then 'financial_account | financial | investment | intercompany | not_aplicable'
+            when t.is_account_investments then 'financial_account | financial | investment | investment | not_aplicable'
             when
                 t.is_account_cash_pooling and t.type in ('Interest')
                 then concat('financial_account | financial | cash_pooling | cash_pooling_', t.cash_pooling_bank, ' | not_aplicable')

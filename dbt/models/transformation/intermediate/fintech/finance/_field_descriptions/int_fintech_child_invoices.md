@@ -132,11 +132,11 @@ Revenue revenue_category = 'TravelInsurance' (stream_id 67 and 71) realized by d
 Revenue revenue_category = 'TravelInsurance' (stream_id 67 and 71) realized by deel, in USD
 {% enddocs %}
 
-{% docs int_fintech_child_invoices__other_diff_lc %}
+{% docs int_fintech_child_invoices__unallocated_diff_lc %}
 Difference between revenue amount (lc) and invoice amount. If invoice has hourly report fees, the difference will be calculated using the hourly report amount
 {% enddocs %}
 
-{% docs int_fintech_child_invoices__other_diff_usd %}
+{% docs int_fintech_child_invoices__unallocated_diff_usd %}
 Difference between revenue amount (USD) and invoice amount. If invoice has hourly report fees, the difference will be calculated using the hourly report amount
 {% enddocs %}
 
@@ -162,6 +162,15 @@ Total (LC) from invoice hourly report, types in ('gp_deposit', 'deposit')
 
 {% docs int_fintech_child_invoices__deposit_usd %}
 Total (USD) from invoice hourly report, types in ('gp_deposit', 'deposit')
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__adjustment_vat_parent_lc %}
+VAT amount, not in the invoice amount, from the invoice.adjustment
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__adjustment_vat_child_lc %}
+VAT amount, already considered in the invoice amount
+For invoices.type = 'EOR_MANAGEMENT_FEE' line item
 {% enddocs %}
 
 {% docs int_fintech_child_invoices__employee_funding_lc %}
