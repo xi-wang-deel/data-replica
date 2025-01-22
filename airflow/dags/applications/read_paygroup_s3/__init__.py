@@ -54,6 +54,8 @@ default_args = {
     "depends_on_past": False,
     "start_date": datetime(2024, 7, 1),
     "on_failure_callback": slack.send_dag_failure_alert,
+    "retries": 2,
+    "retry_delay": timedelta(minutes=5),
     "params": {
         "start_date": pendulum.today(tz="UTC").strftime("%Y-%m-%d"),
         "end_date": pendulum.today(tz="UTC").strftime("%Y-%m-%d"),
