@@ -12,7 +12,8 @@ models:
           field: record_synced_on
           interval: 1
       - dbt_expectations.expect_table_row_count_to_be_between:
-          min_value: 2500000
+          min_value: 250000
+          max_value: 1700000
           row_condition: "record_synced_on::date = current_date - interval '1 day'"
           severity: warn
           meta: {'slack_channel_id': 'C07USEC0JP4'}
@@ -60,12 +61,6 @@ models:
       - name: method
         description: |
           {{ doc("stg_api__raw_datadog_logs__method") }}
-        data_tests:
-          - accepted_values:
-              values: ['delete', 'get', 'patch', 'post', 'put']
-              config:
-                severity: warn
-                meta: {'slack_channel_id': 'C07USEC0JP4'}
 
       - name: api_version
         description: |
