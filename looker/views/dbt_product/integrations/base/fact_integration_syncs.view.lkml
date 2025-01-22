@@ -167,6 +167,12 @@ view: fact_integration_syncs {
     description: "The boolean flagging rows that were deleted or the past versions of the rows changed in the source system."
   }
 
+  dimension: has_solution {
+    type: yesno
+    sql: ${TABLE}.has_solution ;;
+    description: "Flags if the sync error has a suggested solution."
+  }
+
   dimension_group: sync_created_at {
     type: time
     timeframes: [

@@ -192,6 +192,12 @@ view: fact_integration_syncs_daily {
     description: "Flag whether the sync error is the last in its error group."
   }
 
+  dimension: has_solution {
+    type: yesno
+    sql: ${TABLE}.has_solution ;;
+    description: "Flags if the sync error has a suggested solution."
+  }
+
   dimension_group: sync_created_at {
     type: time
     timeframes: [
