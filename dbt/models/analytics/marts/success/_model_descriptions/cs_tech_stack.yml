@@ -71,34 +71,6 @@ models:
         description: |
           {{ doc("cs_tech_stack__is_hris_provider_known") }}
 
-      - name: is_contractor_eor_provider_known
-        description: |
-          {{ doc("cs_tech_stack__is_contractor_eor_provider_known") }}
-
-      - name: is_global_payroll_provider_known
-        description: |
-          {{ doc("cs_tech_stack__is_global_payroll_provider_known") }}
-
-      - name: is_domestic_payroll_provider_known
-        description: |
-          {{ doc("cs_tech_stack__is_domestic_payroll_provider_known") }}
-
-      - name: is_last_hris_provider_update_more_than_6_months_old
-        description: |
-          {{ doc("cs_tech_stack__is_last_hris_provider_update_more_than_6_months_old") }}
-
-      - name: is_last_contractor_eor_provider_update_more_than_6_months_old
-        description: |
-          {{ doc("cs_tech_stack__is_last_contractor_eor_provider_update_more_than_6_months_old") }}
-
-      - name: is_last_global_payroll_provider_update_more_than_6_months_old
-        description: |
-          {{ doc("cs_tech_stack__is_last_global_payroll_provider_update_more_than_6_months_old") }}
-
-      - name: is_last_domestic_payroll_provider_update_more_than_6_months_old
-        description: |
-          {{ doc("cs_tech_stack__is_last_domestic_payroll_provider_update_more_than_6_months_old") }}
-
       - name: is_hris_provider_major_competitor
         description: |
           {{ doc("cs_tech_stack__is_hris_provider_major_competitor") }}
@@ -106,6 +78,10 @@ models:
       - name: is_hris_provider_deel
         description: |
           {{ doc("cs_tech_stack__is_hris_provider_deel") }}
+
+      - name: is_contractor_eor_provider_known
+        description: |
+          {{ doc("cs_tech_stack__is_contractor_eor_provider_known") }}
 
       - name: is_contractor_eor_provider_major_competitor
         description: |
@@ -115,6 +91,10 @@ models:
         description: |
           {{ doc("cs_tech_stack__is_contractor_eor_provider_deel") }}
 
+      - name: is_global_payroll_provider_known
+        description: |
+          {{ doc("cs_tech_stack__is_global_payroll_provider_known") }}
+
       - name: is_global_payroll_provider_major_competitor
         description: |
           {{ doc("cs_tech_stack__is_global_payroll_provider_major_competitor") }}
@@ -122,6 +102,10 @@ models:
       - name: is_global_payroll_provider_deel
         description: |
           {{ doc("cs_tech_stack__is_global_payroll_provider_deel") }}
+
+      - name: is_domestic_payroll_provider_known
+        description: |
+          {{ doc("cs_tech_stack__is_domestic_payroll_provider_known") }}
 
       - name: is_domestic_payroll_provider_major_competitor
         description: |
@@ -138,6 +122,30 @@ models:
       - name: has_deel
         description: |
           {{ doc("cs_tech_stack__has_deel") }}
+
+      - name: is_last_hris_provider_update_more_than_6_months_old_or_missing
+        description: |
+          {{ doc("cs_tech_stack__is_last_hris_provider_update_more_than_6_months_old_or_missing") }}
+
+      - name: is_last_contractor_eor_provider_update_more_than_6_months_old_or_missing
+        description: |
+          {{ doc("cs_tech_stack__is_last_contractor_eor_provider_update_more_than_6_months_old_or_missing") }}
+
+      - name: is_last_global_payroll_provider_update_more_than_6_months_old_or_missing
+        description: |
+          {{ doc("cs_tech_stack__is_last_global_payroll_provider_update_more_than_6_months_old_or_missing") }}
+
+      - name: is_last_domestic_payroll_provider_update_more_than_6_months_old_or_missing
+        description: |
+          {{ doc("cs_tech_stack__is_last_domestic_payroll_provider_update_more_than_6_months_old_or_missing") }}
+
+      - name: has_any_field_more_than_6_months_old_or_missing
+        description: |
+          {{ doc("cs_tech_stack__has_any_field_more_than_6_months_old_or_missing") }}
+
+      - name: has_all_fields_less_than_6_months_old
+        description: |
+          {{ doc("cs_tech_stack__has_all_fields_less_than_6_months_old") }}
 
       - name: organization_name
         description: |
@@ -182,6 +190,10 @@ models:
       - name: hris_provider_final_clean
         description: |
           {{ doc("cs_tech_stack__hris_provider_final_clean") }}
+
+      - name: hris_provider_final_clean_simplified
+        description: |
+          {{ doc("cs_tech_stack__hris_provider_final_clean_simplified") }}
       
       - name: hris_provider_final_clean_aggregated
         description: |
@@ -198,6 +210,10 @@ models:
       - name: contractor_eor_provider_final_clean
         description: |
           {{ doc("cs_tech_stack__contractor_eor_provider_final_clean") }}
+
+      - name: contractor_eor_provider_final_clean_simplified
+        description: |
+          {{ doc("cs_tech_stack__contractor_eor_provider_final_clean_simplified") }}
       
       - name: contractor_eor_provider_final_clean_aggregated
         description: |
@@ -218,6 +234,10 @@ models:
       - name: global_payroll_provider_final_clean
         description: |
           {{ doc("cs_tech_stack__global_payroll_provider_final_clean") }}
+
+      - name: global_payroll_provider_final_clean_simplified
+        description: |
+          {{ doc("cs_tech_stack__global_payroll_provider_final_clean_simplified") }}
       
       - name: global_payroll_provider_final_clean_aggregated
         description: |
@@ -238,6 +258,10 @@ models:
       - name: domestic_payroll_provider_final_clean
         description: |
           {{ doc("cs_tech_stack__domestic_payroll_provider_final_clean") }}
+
+      - name: domestic_payroll_provider_final_clean_simplified
+        description: |
+          {{ doc("cs_tech_stack__domestic_payroll_provider_final_clean_simplified") }}
       
       - name: domestic_payroll_provider_final_clean_aggregated
         description: |
@@ -266,6 +290,10 @@ models:
       - name: data_score
         description: |
           {{ doc("cs_tech_stack__data_score") }}
+
+      - name: fields_with_major_competitor
+        description: |
+          {{ doc("cs_tech_stack__fields_with_major_competitor") }}
 
       - name: risk_score
         description: |

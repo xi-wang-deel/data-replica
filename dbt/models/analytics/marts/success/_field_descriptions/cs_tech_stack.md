@@ -60,60 +60,44 @@ Boolean that flags whether or not the organization should be included in portfol
 Flag stating whether or not the organization's HRIS provider is known.
 {% enddocs %}
 
-{% docs cs_tech_stack__is_contractor_eor_provider_known %}
-Flag stating whether or not the organization's Contractor / EOR provider is known.
-{% enddocs %}
-
-{% docs cs_tech_stack__is_global_payroll_provider_known %}
-Flag stating whether or not the organization's GP provider is known.
-{% enddocs %}
-
-{% docs cs_tech_stack__is_domestic_payroll_provider_known %}
-Flag stating whether or not the organization's DP provider is known.
-{% enddocs %}
-
-{% docs cs_tech_stack__is_last_hris_provider_update_more_than_6_months_old %}
-Flag stating whether or not the date of the last change to the HRIS tech stack fields is more than 6 months in the past.
-{% enddocs %}
-
-{% docs cs_tech_stack__is_last_contractor_eor_provider_update_more_than_6_months_old %}
-Flag stating whether or not the date of the last change to the Contractor / EOR tech stack fields is more than 6 months in the past.
-{% enddocs %}
-
-{% docs cs_tech_stack__is_last_global_payroll_provider_update_more_than_6_months_old %}
-Flag stating whether or not the date of the last change to the GP tech stack fields is more than 6 months in the past.
-{% enddocs %}
-
-{% docs cs_tech_stack__is_last_domestic_payroll_provider_update_more_than_6_months_old %}
-Flag stating whether or not the date of the last change to the DP tech stack fields is more than 6 months in the past.
-{% enddocs %}
-
 {% docs cs_tech_stack__is_hris_provider_major_competitor %}
-Flag to determine whether or not the organization's HRIS provider is one of our main competitors (ADP, Bamboo, BUK, HiBob, Namely, Oracle, Personio, Rippling, Sage, SAP SuccessFactors, Sapling, UKG, Workday).
+Flag to determine whether or not the organization's HRIS provider is one of our main competitors (ADP, Rippling, Workday).
 {% enddocs %}
 
 {% docs cs_tech_stack__is_hris_provider_deel %}
 Flag to determine whether or not the organization's HRIS provider is Deel.
 {% enddocs %}
 
+{% docs cs_tech_stack__is_contractor_eor_provider_known %}
+Flag stating whether or not the organization's Contractor / EOR provider is known.
+{% enddocs %}
+
 {% docs cs_tech_stack__is_contractor_eor_provider_major_competitor %}
-Flag to determine whether or not the organization's Contractor / EOR provider is one of our main competitors (Atlas, Globalization Partners, Gusto, Lano, Multiplier, OnTop, Papaya, People 2.0, Remote, Rippling, Safeguard, Velocity Global, Workmotion).
+Flag to determine whether or not the organization's Contractor / EOR provider is one of our main competitors (Gusto, Multiplier, Oyster, Papaya, Remote, Rippling).
 {% enddocs %}
 
 {% docs cs_tech_stack__is_contractor_eor_provider_deel %}
 Flag to determine whether or not the organization's Contractor / EOR provider is Deel.
 {% enddocs %}
 
+{% docs cs_tech_stack__is_global_payroll_provider_known %}
+Flag stating whether or not the organization's GP provider is known.
+{% enddocs %}
+
 {% docs cs_tech_stack__is_global_payroll_provider_major_competitor %}
-Flag to determine whether or not the organization's GP provider is one of our main competitors (ADP Celergo, Bluemarble, BUK, Cloudpay, KPMG, Mazars, Oyster, Papaya, Paygroup, PWC, Rippling, Workday).
+Flag to determine whether or not the organization's GP provider is one of our main competitors (ADP, Oyster, Papaya, Rippling, Workday).
 {% enddocs %}
 
 {% docs cs_tech_stack__is_global_payroll_provider_deel %}
 Flag to determine whether or not the organization's GP provider is Deel.
 {% enddocs %}
 
+{% docs cs_tech_stack__is_domestic_payroll_provider_known %}
+Flag stating whether or not the organization's DP provider is known.
+{% enddocs %}
+
 {% docs cs_tech_stack__is_domestic_payroll_provider_major_competitor %}
-Flag to determine whether or not the organization's DP provider is one of our main competitors (ADP, BUK, Gusto, JustWorks, Paychex, Paycor, Paylocity, Quickbooks Payroll, Rippling, Trinet, Workday, Zenefits).
+Flag to determine whether or not the organization's DP provider is one of our main competitors (ADP, BUK, Gusto, Rippling, Workday, Zenefits).
 {% enddocs %}
 
 {% docs cs_tech_stack__is_domestic_payroll_provider_deel %}
@@ -126,6 +110,30 @@ Flag to determine whether or not the organization uses any major competitor acro
 
 {% docs cs_tech_stack__has_deel %}
 Flag to determine whether or not the organization uses Deel across their tech stack.
+{% enddocs %}
+
+{% docs cs_tech_stack__is_last_hris_provider_update_more_than_6_months_old_or_missing %}
+Flag stating whether or not the date of the last change to the HRIS tech stack fields is more than 6 months in the past.
+{% enddocs %}
+
+{% docs cs_tech_stack__is_last_contractor_eor_provider_update_more_than_6_months_old_or_missing %}
+Flag stating whether or not the date of the last change to the Contractor / EOR tech stack fields is more than 6 months in the past.
+{% enddocs %}
+
+{% docs cs_tech_stack__is_last_global_payroll_provider_update_more_than_6_months_old_or_missing %}
+Flag stating whether or not the date of the last change to the GP tech stack fields is more than 6 months in the past.
+{% enddocs %}
+
+{% docs cs_tech_stack__is_last_domestic_payroll_provider_update_more_than_6_months_old_or_missing %}
+Flag stating whether or not the date of the last change to the DP tech stack fields is more than 6 months in the past or whether the field is missing.
+{% enddocs %}
+
+{% docs cs_tech_stack__has_any_field_more_than_6_months_old_or_missing %}
+Flag to determine whether or not the organization has any tech stack field whose last update was more than 6 months before the reporting date or is missing.
+{% enddocs %}
+
+{% docs cs_tech_stack__has_all_fields_less_than_6_months_old %}
+Flag to determine whether or not the organization has had all tech stack fields updated within the 6 months prior to the reporting date.
 {% enddocs %}
 
 {% docs cs_tech_stack__organization_name %}
@@ -172,6 +180,10 @@ Concatenation of hris_provider_main and hris_provider_other, defaulting either o
 Normalisation of HRIS provider input, as well as allocation to a group; in case there are multiple providers, it is either grouped under a separate group (‘3. competitor - (multiple)’) or allocated to a major competitor (if it exists).
 {% enddocs %}
 
+{% docs cs_tech_stack__hris_provider_final_clean_simplified %}
+Aggregation of HRIS provider input: all competitors are grouped under ‘(other)’ and major competitors are not grouped.
+{% enddocs %}
+
 {% docs cs_tech_stack__hris_provider_final_clean_aggregated %}
 Aggregation of HRIS provider input: all competitors are grouped under ‘3. competitor’ and major competitors under ‘4. major competitor.
 {% enddocs %}
@@ -186,6 +198,10 @@ Defaulting contractor_eor_provider to null if there is no information.
 
 {% docs cs_tech_stack__contractor_eor_provider_final_clean %}
 Normalisation of Contractor / EOR provider input, as well as allocation to a group; in case there are multiple providers, it is either grouped under a separate group (‘3. competitor - (multiple)’) or allocated to a major competitor (if it exists).
+{% enddocs %}
+
+{% docs cs_tech_stack__contractor_eor_provider_final_clean_simplified %}
+Aggregation of Contractor / EOR provider input: all competitors are grouped under ‘(other)’ and major competitors are not grouped.
 {% enddocs %}
 
 {% docs cs_tech_stack__contractor_eor_provider_final_clean_aggregated %}
@@ -208,6 +224,10 @@ Concatenation of global_provider_main and global_provider_other, defaulting eith
 Normalisation of GP provider input, as well as allocation to a group; in case there are multiple providers, it is either grouped under a separate group (‘3. competitor - (multiple)’) or allocated to a major competitor (if it exists).
 {% enddocs %}
 
+{% docs cs_tech_stack__global_payroll_provider_final_clean_simplified %}
+Aggregation of GP provider input: all competitors are grouped under ‘(other)’ and major competitors are not grouped.
+{% enddocs %}
+
 {% docs cs_tech_stack__global_payroll_provider_final_clean_aggregated %}
 Aggregation of GP provider input: all competitors are grouped under ‘3. competitor’ and major competitors under ‘4. major competitor.
 {% enddocs %}
@@ -226,6 +246,10 @@ Concatenation of domestic_provider_main and domestic_provider_other, defaulting 
 
 {% docs cs_tech_stack__domestic_payroll_provider_final_clean %}
 Normalisation of DP provider input, as well as allocation to a group; in case there are multiple providers, it is either grouped under a separate group (‘3. competitor - (multiple)’) or allocated to a major competitor (if it exists).
+{% enddocs %}
+
+{% docs cs_tech_stack__domestic_payroll_provider_final_clean_simplified %}
+Aggregation of DP provider input: all competitors are grouped under ‘(other)’ and major competitors are not grouped.
 {% enddocs %}
 
 {% docs cs_tech_stack__domestic_payroll_provider_final_clean_aggregated %}
@@ -254,6 +278,10 @@ Percentage of known tech stack.
 
 {% docs cs_tech_stack__data_score %}
 Score for tech stack data availability and accuracy (1 point for each of the 4 tech stack fields, if correctly filled in).
+{% enddocs %}
+
+{% docs cs_tech_stack__fields_with_major_competitor %}
+Count of tech stack fields where a major competitor is identified.
 {% enddocs %}
 
 {% docs cs_tech_stack__risk_score %}

@@ -22,12 +22,12 @@ int_retention_organization_monthly as (
         irom.organization_id,
         irom.saas_revenue_activity_type not in ('pre_saas', 'churned', 'churn') as is_active_in_month
 
-    from 
+    from
         {{ ref('int_retention_organization_monthly') }} as irom
         left join {{ ref('int_date') }} as dd
             on irom.reporting_month = date_trunc('month', dd.date)
 
-    where 
+    where
         dd.date < current_date
 ),
 
@@ -48,7 +48,7 @@ onboarding_dates as ( -- First onboarding_completion_date record per org
 
     from {{ ref('stg_gainsight_deel__company_history') }}
 
-    where 
+    where
         onboarding_completed_at_gc is not null
 
     group by all
@@ -61,15 +61,15 @@ organization_enriched as (
         bo.organization_id,
         lower(bo.name) as organization_name,
         bo.csm_id as csm_id_current,
-        lower(su1.name) as csm_name_current,
-        lower(su1.manager) as csm_manager_name_current,
+        su1.name as csm_name_current,
+        su1.manager as csm_manager_name_current,
         lower(bo.account_csm_segment) as csm_segment_current,
         isad.account_csm_id as csm_id,
-        lower(su2.name) as csm_name,
-        lower(su2.manager) as csm_manager_name,
+        su2.name as csm_name,
+        su2.manager as csm_manager_name,
         irom.is_active_in_month,
         coalesce(cso.actual_go_live_date_corrected, od.onboarding_completed_at_gc) as onboarding_completion_date,
-        onboarding_completion_date is not null as is_onboarding_complete,
+        onboarding_completion_date is not null as is_onboarding_complete
 
     from
         {{ ref('int_salesforce_accounts_daily') }} as isad
@@ -83,14 +83,14 @@ organization_enriched as (
         left join salesforce_users as su2
             on isad.account_csm_id = su2.user_id
         left join int_retention_organization_monthly as irom
-            on 
+            on
                 bo.organization_id = irom.organization_id
                 and isad.partition_date = irom.reporting_date
         left join cs_onboarding as cso
             on
                 bo.organization_id = cso.organization_id
                 -- need to ensure that cso.organization_id is not null (if the organization actually exists in cso) even if cso.actual_go_live_date_corrected is null
-                and isad.partition_date >= ifnull(cso.actual_go_live_date_corrected,'1900-01-01')
+                and isad.partition_date >= coalesce(cso.actual_go_live_date_corrected, '1900-01-01')
         left join onboarding_dates as od
             on
                 bo.organization_id = od.organization_id
@@ -196,20 +196,36 @@ tech_stack_base as (
         ) as hris_provider_final,
 
         lower(ch.contractor_eor_provider_gc) as contractor_eor_provider,
-        iff(contractor_eor_provider in ({{ quoted_inputs }}), null, iff(contractor_eor_provider in ('other'),'(other)',contractor_eor_provider)) as contractor_eor_provider_final,
+        iff(
+            contractor_eor_provider in ({{ quoted_inputs }}), null, iff(contractor_eor_provider in ('other'), '(other)', contractor_eor_provider)
+        ) as contractor_eor_provider_final,
 
         lower(ch.global_payroll_gc) as global_payroll_provider_main,
         lower(ch.global_payroll_other_gc) as global_payroll_provider_other,
         coalesce(
-            iff(global_payroll_provider_main in ({{ quoted_inputs }}) or global_payroll_provider_main in ('other'), null, global_payroll_provider_main),
-            iff(global_payroll_provider_other in ({{ quoted_inputs }}) or global_payroll_provider_other in ('other'), null, global_payroll_provider_other)
+            iff(
+                global_payroll_provider_main in ({{ quoted_inputs }}) or global_payroll_provider_main in ('other'), null, global_payroll_provider_main
+            ),
+            iff(
+                global_payroll_provider_other in ({{ quoted_inputs }}) or global_payroll_provider_other in ('other'),
+                null,
+                global_payroll_provider_other
+            )
         ) as global_payroll_provider_final,
-        
+
         lower(ch.domestic_payroll_gc) as domestic_payroll_provider_main,
         lower(ch.domestic_payroll_other_gc) as domestic_payroll_provider_other,
         coalesce(
-            iff(domestic_payroll_provider_main in ({{ quoted_inputs }}) or domestic_payroll_provider_main in ('other'), null, domestic_payroll_provider_main),
-            iff(domestic_payroll_provider_other in ({{ quoted_inputs }}) or domestic_payroll_provider_other in ('other'), null, domestic_payroll_provider_other)
+            iff(
+                domestic_payroll_provider_main in ({{ quoted_inputs }}) or domestic_payroll_provider_main in ('other'),
+                null,
+                domestic_payroll_provider_main
+            ),
+            iff(
+                domestic_payroll_provider_other in ({{ quoted_inputs }}) or domestic_payroll_provider_other in ('other'),
+                null,
+                domestic_payroll_provider_other
+            )
         ) as domestic_payroll_provider_final
 
     from
@@ -259,7 +275,8 @@ tech_stack_updates as (
         tech_stack_base
 
     qualify
-        (is_hris_provider_update or is_contractor_eor_provider_update or is_global_payroll_provider_update or is_domestic_payroll_provider_update) = true
+        (is_hris_provider_update or is_contractor_eor_provider_update or is_global_payroll_provider_update or is_domestic_payroll_provider_update)
+        = true
 
 ),
 
@@ -267,7 +284,7 @@ input_mapping as (
     select *
 
     from
-        {{ ref('cs_tech_stack__input_mapping') }}
+        {{ ref('cs_tech_stack__input_mapping_v3') }}
 ),
 
 tech_stack_enriched as (
@@ -275,20 +292,22 @@ tech_stack_enriched as (
         tsb.*,
         -- the same aggregations needs to happen in looker as well (as a duplicate) so that if any adjustments are necessary, we can immediately apply them (e.g. new values are created by the csms)
         iff(
-            tsb.hris_provider_final is null 
+            tsb.hris_provider_final is null
             or tsb.hris_provider_final in ('other')
             or (
-                tsb.temp_csm_segment_aux in ('ent','mm ') 
+                tsb.temp_csm_segment_aux in ('ent', 'mm ')
                 and tsb.hris_provider_final in (
                     'does not use an hris',
                     'na - open to deelhr',
                     'none',
                     'we don’t use a hris'
-                    )
-            )
-            , '(missing)'
-            , coalesce(im1.mapping, tsb.hris_provider_final)
+                )
+            ),
+            '(missing)',
+            coalesce(im1.mapping, tsb.hris_provider_final)
         ) as hris_provider_final_clean,
+        iff(hris_provider_final_clean in ('(missing)'), '(missing)', coalesce(im1.mapping_simplified, '(unassigned)'))
+            as hris_provider_final_clean_simplified,
         iff(hris_provider_final_clean in ('(missing)'), '0. (missing)', coalesce(im1.mapping_aggregated, '6. (unassigned)')
         ) as hris_provider_final_clean_aggregated,
         iff(hris_provider_final_clean_aggregated in ('0. (missing)', '1. (missing - client won''t disclose)'), false, true) as is_hris_provider_known,
@@ -298,6 +317,8 @@ tech_stack_enriched as (
 
         iff(tsb.contractor_eor_provider_final is null, '(missing)', coalesce(im2.mapping, tsb.contractor_eor_provider_final))
             as contractor_eor_provider_final_clean,
+        iff(contractor_eor_provider_final_clean in ('(missing)'), '(missing)', coalesce(im2.mapping_simplified, '(unassigned)'))
+            as contractor_eor_provider_final_clean_simplified,
         iff(contractor_eor_provider_final_clean in ('(missing)'), '0. (missing)', coalesce(im2.mapping_aggregated, '6. (unassigned)'))
             as contractor_eor_provider_final_clean_aggregated,
         iff(contractor_eor_provider_final_clean_aggregated = '0. (missing)', false, true) as is_contractor_eor_provider_known,
@@ -305,8 +326,14 @@ tech_stack_enriched as (
         iff(tsb.contractor_eor_provider_final like '%deel%', true, false) as is_contractor_eor_provider_deel,
         max(case when tsu.is_contractor_eor_provider_update then tsu.reporting_date end) as last_contractor_eor_provider_update,
 
-        iff(tsb.global_payroll_provider_final is null or tsb.global_payroll_provider_final in ('other'), '(missing)', coalesce(im3.mapping, tsb.global_payroll_provider_final))
+        iff(
+            tsb.global_payroll_provider_final is null or tsb.global_payroll_provider_final in ('other'),
+            '(missing)',
+            coalesce(im3.mapping, tsb.global_payroll_provider_final)
+        )
             as global_payroll_provider_final_clean,
+        iff(global_payroll_provider_final_clean in ('(missing)'), '(missing)', coalesce(im3.mapping_simplified, '(unassigned)'))
+            as global_payroll_provider_final_clean_simplified,
         iff(global_payroll_provider_final_clean in ('(missing)'), '0. (missing)', coalesce(im3.mapping_aggregated, '6. (unassigned)'))
             as global_payroll_provider_final_clean_aggregated,
         iff(global_payroll_provider_final_clean_aggregated = '0. (missing)', false, true) as is_global_payroll_provider_known,
@@ -314,8 +341,14 @@ tech_stack_enriched as (
         iff(tsb.global_payroll_provider_final like '%deel%', true, false) as is_global_payroll_provider_deel,
         max(case when tsu.is_global_payroll_provider_update then tsu.reporting_date end) as last_global_payroll_provider_update,
 
-        iff(tsb.domestic_payroll_provider_final is null or tsb.domestic_payroll_provider_final in ('other'), '(missing)', coalesce(im4.mapping, tsb.domestic_payroll_provider_final))
+        iff(
+            tsb.domestic_payroll_provider_final is null or tsb.domestic_payroll_provider_final in ('other'),
+            '(missing)',
+            coalesce(im4.mapping, tsb.domestic_payroll_provider_final)
+        )
             as domestic_payroll_provider_final_clean,
+        iff(domestic_payroll_provider_final_clean in ('(missing)'), '(missing)', coalesce(im4.mapping_simplified, '(unassigned)'))
+            as domestic_payroll_provider_final_clean_simplified,
         iff(domestic_payroll_provider_final_clean in ('(missing)'), '0. (missing)', coalesce(im4.mapping_aggregated, '6. (unassigned)'))
             as domestic_payroll_provider_final_clean_aggregated,
         iff(domestic_payroll_provider_final_clean_aggregated = '0. (missing)', false, true) as is_domestic_payroll_provider_known,
@@ -374,10 +407,22 @@ calculation as (
         datediff(day, last_contractor_eor_provider_update, reporting_date) as days_since_last_contractor_eor_provider_update,
         datediff(day, last_global_payroll_provider_update, reporting_date) as days_since_last_global_payroll_provider_update,
         datediff(day, last_domestic_payroll_provider_update, reporting_date) as days_since_last_domestic_payroll_provider_update,
-        iff(days_since_last_hris_provider_update >= 180, true, false) as is_last_hris_provider_update_more_than_6_months_old,
-        iff(days_since_last_contractor_eor_provider_update >= 180, true, false) as is_last_contractor_eor_provider_update_more_than_6_months_old,
-        iff(days_since_last_global_payroll_provider_update >= 180, true, false) as is_last_global_payroll_provider_update_more_than_6_months_old,
-        iff(days_since_last_domestic_payroll_provider_update >= 180, true, false) as is_last_domestic_payroll_provider_update_more_than_6_months_old,
+        coalesce(iff(days_since_last_hris_provider_update >= 180 and last_hris_provider_update is not null, true, false), false) as is_last_hris_provider_update_more_than_6_months_old_or_missing,
+        coalesce(iff(days_since_last_contractor_eor_provider_update >= 180 and last_contractor_eor_provider_update is not null, true, false), false) as is_last_contractor_eor_provider_update_more_than_6_months_old_or_missing,
+        coalesce(iff(days_since_last_global_payroll_provider_update >= 180 and last_global_payroll_provider_update is not null, true, false), false) as is_last_global_payroll_provider_update_more_than_6_months_old_or_missing,
+        coalesce(iff(days_since_last_domestic_payroll_provider_update >= 180 and last_domestic_payroll_provider_update is not null, true, false), false) as is_last_domestic_payroll_provider_update_more_than_6_months_old_or_missing,
+        (
+            is_last_hris_provider_update_more_than_6_months_old_or_missing
+            or is_last_contractor_eor_provider_update_more_than_6_months_old_or_missing
+            or is_last_global_payroll_provider_update_more_than_6_months_old_or_missing
+            or is_last_domestic_payroll_provider_update_more_than_6_months_old_or_missing
+        ) as has_any_field_more_than_6_months_old_or_missing,
+        (
+            not is_last_hris_provider_update_more_than_6_months_old_or_missing
+            and not is_last_contractor_eor_provider_update_more_than_6_months_old_or_missing
+            and not is_last_global_payroll_provider_update_more_than_6_months_old_or_missing
+            and not is_last_domestic_payroll_provider_update_more_than_6_months_old_or_missing
+        ) as has_all_fields_less_than_6_months_old,
         -- We don't want to penalise CSMs when they tried to retrieve the information but were blocked by the client
         (
             iff(
@@ -393,10 +438,11 @@ calculation as (
         / 4 as tech_stack_completion,
         tech_stack_completion * 4 as data_score,
         -- No major competitor = low risk = higher score (to be reviewed and adjusted)
-        iff(not is_hris_provider_major_competitor and is_hris_provider_known, 1, 0)
-        + iff(not is_contractor_eor_provider_major_competitor and is_contractor_eor_provider_known, 1, 0)
-        + iff(not is_global_payroll_provider_major_competitor and is_global_payroll_provider_known, 1, 0)
-        + iff(not is_domestic_payroll_provider_major_competitor and is_domestic_payroll_provider_known, 1, 0) as risk_score,
+        iff(is_hris_provider_major_competitor, 1, 0)
+        + iff(is_contractor_eor_provider_major_competitor, 1, 0)
+        + iff(is_global_payroll_provider_major_competitor, 1, 0)
+        + iff(is_domestic_payroll_provider_major_competitor, 1, 0) as fields_with_major_competitor,
+        4 - fields_with_major_competitor as risk_score,
         data_score + risk_score as tech_stack_score
     from
         tech_stack_enriched
@@ -424,23 +470,25 @@ final as (
         is_onboarding_complete,
         is_included_in_portfolio,
         is_hris_provider_known,
-        is_contractor_eor_provider_known,
-        is_global_payroll_provider_known,
-        is_domestic_payroll_provider_known,
-        is_last_hris_provider_update_more_than_6_months_old,
-        is_last_contractor_eor_provider_update_more_than_6_months_old,
-        is_last_global_payroll_provider_update_more_than_6_months_old,
-        is_last_domestic_payroll_provider_update_more_than_6_months_old,
         is_hris_provider_major_competitor,
         is_hris_provider_deel,
+        is_contractor_eor_provider_known,
         is_contractor_eor_provider_major_competitor,
         is_contractor_eor_provider_deel,
+        is_global_payroll_provider_known,
         is_global_payroll_provider_major_competitor,
         is_global_payroll_provider_deel,
+        is_domestic_payroll_provider_known,
         is_domestic_payroll_provider_major_competitor,
         is_domestic_payroll_provider_deel,
         has_major_competitor,
         has_deel,
+        is_last_hris_provider_update_more_than_6_months_old_or_missing,
+        is_last_contractor_eor_provider_update_more_than_6_months_old_or_missing,
+        is_last_global_payroll_provider_update_more_than_6_months_old_or_missing,
+        is_last_domestic_payroll_provider_update_more_than_6_months_old_or_missing,
+        has_any_field_more_than_6_months_old_or_missing,
+        has_all_fields_less_than_6_months_old,
 
         -- Strings --
         organization_name,
@@ -454,20 +502,24 @@ final as (
         hris_provider_other,
         hris_provider_final,
         hris_provider_final_clean,
+        hris_provider_final_clean_simplified,
         hris_provider_final_clean_aggregated,
         contractor_eor_provider,
         contractor_eor_provider_final,
         contractor_eor_provider_final_clean,
+        contractor_eor_provider_final_clean_simplified,
         contractor_eor_provider_final_clean_aggregated,
         global_payroll_provider_main,
         global_payroll_provider_other,
         global_payroll_provider_final,
         global_payroll_provider_final_clean,
+        global_payroll_provider_final_clean_simplified,
         global_payroll_provider_final_clean_aggregated,
         domestic_payroll_provider_main,
         domestic_payroll_provider_other,
         domestic_payroll_provider_final,
         domestic_payroll_provider_final_clean,
+        domestic_payroll_provider_final_clean_simplified,
         domestic_payroll_provider_final_clean_aggregated,
 
         -- Numeric --
@@ -477,6 +529,7 @@ final as (
         days_since_last_domestic_payroll_provider_update,
         tech_stack_completion,
         data_score,
+        fields_with_major_competitor,
         risk_score,
         tech_stack_score
 
