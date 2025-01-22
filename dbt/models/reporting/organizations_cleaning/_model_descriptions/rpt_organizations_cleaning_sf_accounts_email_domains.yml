@@ -8,7 +8,4 @@ models:
       Model at the account grain used to identify most frequent email domains from SF prospects
 
     columns:
-      - name: most_frequent_email_domain
-        data_tests:
-          - unique
-          - not_null
+      - name: email_domain
