@@ -144,53 +144,11 @@ view: cs_tech_stack {
     description: "Boolean that flags whether or not the organization should be included in portfolio reports (organization must be active in the reporting month and not belong to the 'Pooled Scale' segment)."
   }
 
-  dimension: is_contractor_eor_provider_known {
+  dimension: is_hris_provider_known {
     group_label: "Tech Stack Flags"
     type: yesno
-    sql: ${TABLE}.is_contractor_eor_provider_known ;;
-    description: "Flag stating whether or not the organization's Contractor / EOR provider is known."
-  }
-
-  dimension: is_global_payroll_provider_known {
-    group_label: "Tech Stack Flags"
-    type: yesno
-    sql: ${TABLE}.is_global_payroll_provider_known ;;
-    description: "Flag stating whether or not the organization's GP provider is known."
-  }
-
-  dimension: is_domestic_payroll_provider_known {
-    group_label: "Tech Stack Flags"
-    type: yesno
-    sql: ${TABLE}.is_domestic_payroll_provider_known ;;
-    description: "Flag stating whether or not the organization's DP provider is known."
-  }
-
-  dimension: is_last_hris_provider_update_more_than_6_months_old {
-    group_label: "Tech Stack Flags"
-    type: yesno
-    sql: ${TABLE}.is_last_hris_provider_update_more_than_6_months_old ;;
-    description: "Flag stating whether or not the date of the last change to the HRIS tech stack fields is more than 6 months in the past."
-  }
-
-  dimension: is_last_contractor_eor_provider_update_more_than_6_months_old {
-    group_label: "Tech Stack Flags"
-    type: yesno
-    sql: ${TABLE}.is_last_contractor_eor_provider_update_more_than_6_months_old ;;
-    description: "Flag stating whether or not the date of the last change to the Contractor / EOR tech stack fields is more than 6 months in the past."
-  }
-
-  dimension: is_last_global_payroll_provider_update_more_than_6_months_old {
-    group_label: "Tech Stack Flags"
-    type: yesno
-    sql: ${TABLE}.is_last_global_payroll_provider_update_more_than_6_months_old ;;
-    description: "Flag stating whether or not the date of the last change to the GP tech stack fields is more than 6 months in the past."
-  }
-
-  dimension: is_last_domestic_payroll_provider_update_more_than_6_months_old {
-    group_label: "Tech Stack Flags"
-    type: yesno
-    sql: ${TABLE}.is_last_domestic_payroll_provider_update_more_than_6_months_old ;;
-    description: "Flag stating whether or not the date of the last change to the DP tech stack fields is more than 6 months in the past."
+    sql: ${TABLE}.is_hris_provider_known ;;
+    description: "Flag stating whether or not the organization's HRIS provider is known."
   }
 
   dimension: is_hris_provider_major_competitor {
@@ -204,7 +162,7 @@ view: cs_tech_stack {
     <p style="color: black;">{{ value }}</p>
     {% endif %}
     ;;
-    description: "Flag to determine whether or not the organization's HRIS provider is one of our main competitors (ADP, Bamboo, BUK, HiBob, Namely, Oracle, Personio, Rippling, Sage, SAP SuccessFactors, Sapling, UKG, Workday)."
+    description: "Flag to determine whether or not the organization's HRIS provider is one of our main competitors (ADP, Rippling, Workday)"
   }
 
   dimension: is_hris_provider_deel {
@@ -212,6 +170,13 @@ view: cs_tech_stack {
     type: yesno
     sql: ${TABLE}.is_hris_provider_deel ;;
     description: "Flag to determine whether or not the organization's HRIS provider is Deel."
+  }
+
+  dimension: is_contractor_eor_provider_known {
+    group_label: "Tech Stack Flags"
+    type: yesno
+    sql: ${TABLE}.is_contractor_eor_provider_known ;;
+    description: "Flag stating whether or not the organization's Contractor / EOR provider is known."
   }
 
   dimension: is_contractor_eor_provider_major_competitor {
@@ -225,7 +190,7 @@ view: cs_tech_stack {
     <p style="color: black;">{{ value }}</p>
     {% endif %}
     ;;
-    description: "Flag to determine whether or not the organization's Contractor / EOR provider is one of our main competitors (Atlas, Globalization Partners, Gusto, Lano, Multiplier, OnTop, Papaya, People 2.0, Remote, Rippling, Safeguard, Velocity Global, Workmotion)."
+    description: "Flag to determine whether or not the organization's Contractor / EOR provider is one of our main competitors (Gusto, Multiplier, Oyster, Papaya, Remote, Rippling)."
   }
 
   dimension: is_contractor_eor_provider_deel {
@@ -233,6 +198,13 @@ view: cs_tech_stack {
     type: yesno
     sql: ${TABLE}.is_contractor_eor_provider_deel ;;
     description: "Flag to determine whether or not the organization's Contractor / EOR provider is Deel."
+  }
+
+  dimension: is_global_payroll_provider_known {
+    group_label: "Tech Stack Flags"
+    type: yesno
+    sql: ${TABLE}.is_global_payroll_provider_known ;;
+    description: "Flag stating whether or not the organization's GP provider is known."
   }
 
   dimension: is_global_payroll_provider_major_competitor {
@@ -246,7 +218,7 @@ view: cs_tech_stack {
     <p style="color: black;">{{ value }}</p>
     {% endif %}
     ;;
-    description: "Flag to determine whether or not the organization's GP provider is one of our main competitors (ADP Celergo, Bluemarble, BUK, Cloudpay, KPMG, Mazars, Oyster, Papaya, Paygroup, PWC, Rippling, Workday)."
+    description: "Flag to determine whether or not the organization's GP provider is one of our main competitors (ADP, Oyster, Papaya, Rippling, Workday)."
   }
 
   dimension: is_global_payroll_provider_deel {
@@ -254,6 +226,13 @@ view: cs_tech_stack {
     type: yesno
     sql: ${TABLE}.is_global_payroll_provider_deel ;;
     description: "Flag to determine whether or not the organization's GP provider is Deel."
+  }
+
+  dimension: is_domestic_payroll_provider_known {
+    group_label: "Tech Stack Flags"
+    type: yesno
+    sql: ${TABLE}.is_domestic_payroll_provider_known ;;
+    description: "Flag stating whether or not the organization's DP provider is known."
   }
 
   dimension: is_domestic_payroll_provider_major_competitor {
@@ -267,7 +246,7 @@ view: cs_tech_stack {
     <p style="color: black;">{{ value }}</p>
     {% endif %}
     ;;
-    description: "Flag to determine whether or not the organization's DP provider is one of our main competitors (ADP, BUK, Gusto, JustWorks, Paychex, Paycor, Paylocity, Quickbooks Payroll, Rippling, Trinet, Workday, Zenefits)."
+    description: "Flag to determine whether or not the organization's DP provider is one of our main competitors (ADP, BUK, Gusto, Rippling, Workday, Zenefits)."
   }
 
   dimension: is_domestic_payroll_provider_deel {
@@ -296,6 +275,76 @@ view: cs_tech_stack {
     type: yesno
     sql: ${TABLE}.has_deel ;;
     description: "Flag to determine whether or not the organization uses Deel across their tech stack."
+  }
+
+  dimension: is_last_hris_provider_update_more_than_6_months_old_or_missing {
+    group_label: "Tech Stack Flags"
+    type: yesno
+    sql: ${TABLE}.is_last_hris_provider_update_more_than_6_months_old_or_missing ;;
+    html:
+    {% if value == 'Yes' %}
+    <p style="color: black; background-color: #dfe83a;">{{ value }}</p>
+    {% elsif value == 'No' %}
+    <p style="color: black;">{{ value }}</p>
+    {% endif %}
+    ;;
+    description: "Flag stating whether or not the date of the last change to the HRIS tech stack fields is more than 6 months in the past or whether the field is missing."
+  }
+
+  dimension: is_last_contractor_eor_provider_update_more_than_6_months_old_or_missing {
+    group_label: "Tech Stack Flags"
+    type: yesno
+    sql: ${TABLE}.is_last_contractor_eor_provider_update_more_than_6_months_old_or_missing ;;
+    html:
+    {% if value == 'Yes' %}
+    <p style="color: black; background-color: #dfe83a;">{{ value }}</p>
+    {% elsif value == 'No' %}
+    <p style="color: black;">{{ value }}</p>
+    {% endif %}
+    ;;
+    description: "Flag stating whether or not the date of the last change to the Contractor / EOR tech stack fields is more than 6 months in the past or whether the field is missing."
+  }
+
+  dimension: is_last_global_payroll_provider_update_more_than_6_months_old_or_missing {
+    group_label: "Tech Stack Flags"
+    type: yesno
+    sql: ${TABLE}.is_last_global_payroll_provider_update_more_than_6_months_old_or_missing ;;
+    html:
+    {% if value == 'Yes' %}
+    <p style="color: black; background-color: #dfe83a;">{{ value }}</p>
+    {% elsif value == 'No' %}
+    <p style="color: black;">{{ value }}</p>
+    {% endif %}
+    ;;
+    description: "Flag stating whether or not the date of the last change to the GP tech stack fields is more than 6 months in the past or whether the field is missing."
+  }
+
+  dimension: is_last_domestic_payroll_provider_update_more_than_6_months_old_or_missing {
+    group_label: "Tech Stack Flags"
+    type: yesno
+    sql: ${TABLE}.is_last_domestic_payroll_provider_update_more_than_6_months_old_or_missing ;;
+    html:
+    {% if value == 'Yes' %}
+    <p style="color: black; background-color: #dfe83a;">{{ value }}</p>
+    {% elsif value == 'No' %}
+    <p style="color: black;">{{ value }}</p>
+    {% endif %}
+    ;;
+    description: "Flag stating whether or not the date of the last change to the DP tech stack fields is more than 6 months in the past or whether the field is missing."
+  }
+
+  dimension: has_any_field_more_than_6_months_old_or_missing {
+    group_label: "Tech Stack Flags"
+    type: yesno
+    sql: ${TABLE}.has_any_field_more_than_6_months_old_or_missing ;;
+    description: "Flag to determine whether or not the organization has any tech stack field whose last update was more than 6 months before the reporting date or is missing."
+  }
+
+  dimension: has_all_fields_less_than_6_months_old {
+    group_label: "Tech Stack Flags"
+    type: yesno
+    sql: ${TABLE}.has_all_fields_less_than_6_months_old ;;
+    description: "Flag to determine whether or not the organization has had all tech stack fields updated within the 6 months prior to the reporting date."
   }
 
   dimension: organization_name {
@@ -372,7 +421,21 @@ view: cs_tech_stack {
     group_label: "Tech Stack Dimensions"
     type: string
     sql: ${TABLE}.hris_provider_final_clean ;;
+    html:
+    {% if is_hris_provider_major_competitor._value == 'Yes' %}
+    <p style="color: white; background-color: #e82b2e;">{{ value }}</p>
+    {% elsif is_hris_provider_major_competitor._value == 'No' %}
+    <p style="color: black;">{{ value }}</p>
+    {% endif %}
+    ;;
     description: "Normalisation of HRIS provider input, as well as allocation to a group; in case there are multiple providers, it is either grouped under a separate group (‘3. competitor - (multiple)’) or allocated to a major competitor (if it exists)."
+  }
+
+  dimension: hris_provider_final_clean_simplified {
+    group_label: "Tech Stack Dimensions"
+    type: string
+    sql: ${TABLE}.hris_provider_final_clean_simplified ;;
+    description: "Aggregation of HRIS provider input: all competitors are grouped under ‘(other)’ and major competitors are not grouped."
   }
 
   dimension: hris_provider_final_clean_aggregated {
@@ -400,7 +463,21 @@ view: cs_tech_stack {
     group_label: "Tech Stack Dimensions"
     type: string
     sql: ${TABLE}.contractor_eor_provider_final_clean ;;
+    html:
+    {% if is_contractor_eor_provider_major_competitor._value == 'Yes' %}
+    <p style="color: white; background-color: #e82b2e;">{{ value }}</p>
+    {% elsif is_contractor_eor_provider_major_competitor._value == 'No' %}
+    <p style="color: black;">{{ value }}</p>
+    {% endif %}
+    ;;
     description: "Normalisation of Contractor / EOR provider input, as well as allocation to a group; in case there are multiple providers, it is either grouped under a separate group (‘3. competitor - (multiple)’) or allocated to a major competitor (if it exists)."
+  }
+
+  dimension: contractor_eor_provider_final_clean_simplified {
+    group_label: "Tech Stack Dimensions"
+    type: string
+    sql: ${TABLE}.contractor_eor_provider_final_clean_simplified ;;
+    description: "Aggregation of Contractor / EOR provider input: all competitors are grouped under ‘(other)’ and major competitors are not grouped."
   }
 
   dimension: contractor_eor_provider_final_clean_aggregated {
@@ -435,7 +512,21 @@ view: cs_tech_stack {
     group_label: "Tech Stack Dimensions"
     type: string
     sql: ${TABLE}.global_payroll_provider_final_clean ;;
+    html:
+    {% if is_global_payroll_provider_major_competitor._value == 'Yes' %}
+    <p style="color: white; background-color: #e82b2e;">{{ value }}</p>
+    {% elsif is_global_payroll_provider_major_competitor._value == 'No' %}
+    <p style="color: black;">{{ value }}</p>
+    {% endif %}
+    ;;
     description: "Normalisation of GP provider input, as well as allocation to a group; in case there are multiple providers, it is either grouped under a separate group (‘3. competitor - (multiple)’) or allocated to a major competitor (if it exists)."
+  }
+
+  dimension: global_payroll_provider_final_clean_simplified {
+    group_label: "Tech Stack Dimensions"
+    type: string
+    sql: ${TABLE}.global_payroll_provider_final_clean_simplified ;;
+    description: "Aggregation of GP provider input: all competitors are grouped under ‘(other)’ and major competitors are not grouped."
   }
 
   dimension: global_payroll_provider_final_clean_aggregated {
@@ -463,6 +554,13 @@ view: cs_tech_stack {
     group_label: "Tech Stack Dimensions"
     type: string
     sql: ${TABLE}.domestic_payroll_provider_final ;;
+    html:
+    {% if is_domestic_payroll_provider_major_competitor._value == 'Yes' %}
+    <p style="color: white; background-color: #e82b2e;">{{ value }}</p>
+    {% elsif is_domestic_payroll_provider_major_competitor._value == 'No' %}
+    <p style="color: black;">{{ value }}</p>
+    {% endif %}
+    ;;
     description: "Concatenation of domestic_provider_main and domestic_provider_other, defaulting either of them to null if there is no information."
   }
 
@@ -471,6 +569,13 @@ view: cs_tech_stack {
     type: string
     sql: ${TABLE}.domestic_payroll_provider_final_clean ;;
     description: "Normalisation of DP provider input, as well as allocation to a group; in case there are multiple providers, it is either grouped under a separate group (‘3. competitor - (multiple)’) or allocated to a major competitor (if it exists)."
+  }
+
+  dimension: domestic_payroll_provider_final_clean_simplified {
+    group_label: "Tech Stack Dimensions"
+    type: string
+    sql: ${TABLE}.domestic_payroll_provider_final_clean_simplified ;;
+    description: "Aggregation of DP provider input: all competitors are grouped under ‘(other)’ and major competitors are not grouped."
   }
 
   dimension: domestic_payroll_provider_final_clean_aggregated {
@@ -520,6 +625,13 @@ view: cs_tech_stack {
     type: number
     sql: ${TABLE}.data_score ;;
     description: "Score for tech stack data availability and accuracy (1 point for each of the 4 tech stack fields, if correctly filled in)."
+  }
+
+  dimension: fields_with_major_competitor {
+    group_label: "Tech Stack Dimensions"
+    type: number
+    sql: ${TABLE}.fields_with_major_competitor ;;
+    description: "Count of tech stack fields where a major competitor is identified."
   }
 
   dimension: risk_score {
