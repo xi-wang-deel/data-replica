@@ -12,12 +12,12 @@ with final as (
     select
         -- IDs
         id as hubspot_id,
-        property_salesforcecontactid as salesforce_contact_id,
-        property_salesforceleadid as salesforce_lead_id,
+        nullif(property_salesforcecontactid, '') as salesforce_contact_id,
+        nullif(property_salesforceleadid, '') as salesforce_lead_id,
+        {{ dbt_utils.generate_surrogate_key(['salesforce_contact_id', 'salesforce_lead_id']) }} as account_user_id,
 
         -- Strings
         property_inbound_product_s_interest as products_of_interest,
-        property_funnel_type,
         lower(property_lead_source_v_2) as lead_source,
 
         -- Timestamps
@@ -27,5 +27,4 @@ with final as (
     where _fivetran_deleted = false
     )
 
-select *
-from final
+select * from final

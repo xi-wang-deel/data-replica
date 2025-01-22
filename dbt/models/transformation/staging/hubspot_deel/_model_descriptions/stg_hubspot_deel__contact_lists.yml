@@ -18,6 +18,14 @@ models:
         description: |
           {{ doc("stg_hubspot_deel__contact_lists_contact_list_name") }}
 
+      - name: contact_list_event_action
+        description: |
+          {{ doc("stg_hubspot_deel__contact_lists_contact_list_event_action") }}
+
+      - name: contact_list_event_category
+        description: |
+          {{ doc("stg_hubspot_deel__contact_lists_contact_list_event_category") }}
+
       - name: contact_list_created_at
         description: |
           {{ doc("stg_hubspot_deel__contact_lists_contact_list_created_at") }}

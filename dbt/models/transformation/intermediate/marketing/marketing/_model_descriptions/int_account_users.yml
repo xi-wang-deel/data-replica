@@ -70,6 +70,10 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_leads__lead_created_at") }}
 
+      - name: account_user_session_join_key
+        description: |
+          {{ doc("int_account_users__account_user_session_join_key") }}
+
       - name: account_user_created_at
         description: |
           {{ doc("int_account_users__account_user_created_at") }}

@@ -2,6 +2,9 @@ version: 2
 
 models:
   - name: int_amplitude_sessions
+    config:
+      group: marketing
+
     description: |
       Data Owner: Petter Premberg
 

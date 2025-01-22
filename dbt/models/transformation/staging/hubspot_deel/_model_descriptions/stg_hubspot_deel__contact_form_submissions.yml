@@ -22,6 +22,14 @@ models:
         description: |
           {{ doc("stg_hubspot_deel__contact_form_submissions_form_title") }}
 
+      - name: form_event_action
+        description: |
+          {{ doc("stg_hubspot_deel__contact_form_submissions_form_event_action") }}
+
+      - name: form_event_category
+        description: |
+          {{ doc("stg_hubspot_deel__contact_form_submissions_form_event_category") }}
+
       - name: unique_key
         description: |
           {{ doc("stg_hubspot_deel__contact_form_submissions_form_submitted_at") }}

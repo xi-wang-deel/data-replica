@@ -65,14 +65,14 @@ with_first_utms as (
             partition by events.session_id, events.device_id, events.event_at::date
             order by events.event_at
         ) as account_type,
-        utm_events.utm_source,
-        utm_events.utm_medium,
-        utm_events.utm_campaign,
-        utm_events.utm_content,
-        utm_events.utm_term,
-        utm_events.utm_place,
+        lower(utm_events.utm_source) as utm_source,
+        lower(utm_events.utm_medium) as utm_medium,
+        lower(utm_events.utm_campaign) as utm_campaign,
+        lower(utm_events.utm_content) as utm_content,
+        lower(utm_events.utm_term) as utm_term,
+        lower(utm_events.utm_place) as utm_place,
         events.referrer,
-
+        events.page_url,
         events.event_at::date as session_date,
         events.event_at
     from
@@ -90,6 +90,11 @@ sessions as (
         client_profile_uuid,
         user_uuid,
         account_type,
+        min(iff(
+            page_url like '%/pricing%',
+            page_url,
+            null
+        )) as pricing_page_url,
         max(utm_source) as utm_source,
         max(utm_medium) as utm_medium,
         max(utm_campaign) as utm_campaign,

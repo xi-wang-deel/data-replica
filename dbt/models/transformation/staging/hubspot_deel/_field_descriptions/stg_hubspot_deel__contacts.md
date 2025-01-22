@@ -12,12 +12,12 @@ The unique identifier for the corresponding contact in Salesforce.
 The unique identifier for the corresponding lead in Salesforce.
 {% enddocs %}
 
-{% docs stg_hubspot_deel__contacts_products_of_interest %}
-The products that the contact has expressed interest in, as recorded in Hubspot.
+{% docs stg_hubspot_deel__contacts_account_user_id %}
+The surrogate key based on salesforce contact id | salesforce lead id
 {% enddocs %}
 
-{% docs stg_hubspot_deel__contacts_property_funnel_type %}
-The funnel type associated with the contact, indicating their progression through the marketing funnel.
+{% docs stg_hubspot_deel__contacts_products_of_interest %}
+The products that the contact has expressed interest in, as recorded in Hubspot.
 {% enddocs %}
 
 {% docs stg_hubspot_deel__contacts_lead_source %}

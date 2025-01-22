@@ -44,8 +44,8 @@ contact_users as (  -- One row for each lead + contact combination. Note that th
         contacts.account_id,
         accounts.organization_id,
         contacts.hubspot_id,
-        contacts.amplitude_device_id,
-        contacts.amplitude_session_id,
+        nullif(contacts.amplitude_device_id, '') as amplitude_device_id,
+        nullif(contacts.amplitude_session_id, '') as amplitude_session_id,
         profile_users.deel_user_id,
         profile_users.deel_client_profile_id,
 
@@ -76,8 +76,8 @@ lead_users as ( -- Extract only leads with no converted contact - these will not
         null as account_id,
         null as organization_id,
         leads.hubspot_id,
-        leads.amplitude_device_id,
-        leads.amplitude_session_id,
+        nullif(leads.amplitude_device_id, '') as amplitude_device_id,
+        nullif(leads.amplitude_session_id, '') as amplitude_session_id,
         null as deel_user_id,
         null as deel_client_profile_id,
 
@@ -105,6 +105,10 @@ final as (
     select
         {{ dbt_utils.generate_surrogate_key(['contact_id', 'lead_id']) }} as account_user_id,
         *,
+        iff(amplitude_device_id is not null and amplitude_session_id is not null,
+            amplitude_session_id || ' | ' || amplitude_device_id,
+            null
+        ) as account_user_session_join_key,
         least_ignore_nulls(contact_created_at, lead_created_at) as account_user_created_at
     from unioned
 )

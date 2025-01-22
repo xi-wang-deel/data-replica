@@ -17,6 +17,19 @@ with final as (
 
         -- Strings
         lower(title) as form_title,
+        case
+            when form_title like '%download%' then 'download'
+            when form_title like '%demo%' then 'demo'
+            when form_title like 'partner: direct-referral%' then 'partner direct referral'
+            when form_title like '%partner%form%' then 'partner'
+            when form_title like '%immigration%' then 'immigration'
+            when form_title like 'universal webinar form%' then 'webinar'
+        end as form_event_category,
+        case
+            when form_event_category = 'download' then 'content_downloaded'
+            when form_event_category in ('demo', 'partner direct referral', 'partner', 'immigration') then 'form_submitted'
+            when form_event_category = 'webinar' then 'event_registered'
+        end as form_event_action,
 
         -- Timestamps
         timestamp as form_submitted_at

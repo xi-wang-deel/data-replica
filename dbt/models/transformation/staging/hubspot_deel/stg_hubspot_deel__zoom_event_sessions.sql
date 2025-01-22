@@ -14,8 +14,8 @@ with final as (
         id as zoom_session_id,
 
         -- Strings
-        property_session_name as zoom_session_name,
-        property_session_type as zoom_session_type,
+        lower(property_session_name) as zoom_session_name,
+        lower(property_session_type) as zoom_session_type,
 
         -- Numerics
         property_session_duration as zoom_session_duration,
