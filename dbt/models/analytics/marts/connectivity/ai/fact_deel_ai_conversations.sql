@@ -84,6 +84,7 @@ final as (
         cs.is_escalated_immediately,
         cs.is_support_suggested_by_ai,
         cs.is_support_suggestion_accepted,
+        messages.is_negative_feedback,
         messages.is_feedback_reviewed,
         messages.is_question_answered,
         messages.is_gpt_type_advanced,

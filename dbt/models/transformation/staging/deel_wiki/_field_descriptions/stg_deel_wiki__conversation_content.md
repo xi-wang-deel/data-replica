@@ -147,3 +147,7 @@ Email of the agent.
 {% docs deel_wiki_conversation_content__agent_name %}
 Name of the agent.
 {% enddocs %}
+
+{% docs deel_wiki_conversation_content__is_negative_feedback %}
+Flags if the feedback is negative.
+{% enddocs %}

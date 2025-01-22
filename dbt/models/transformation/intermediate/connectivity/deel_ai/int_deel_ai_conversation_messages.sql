@@ -119,6 +119,7 @@ final as (
         row_number() over (partition by conversations.conversation_id order by messages.created_at desc) as conversation_content_rank_desc,
 
         -- Booleans
+        messages.is_negative_feedback,
         messages.is_feedback_reviewed,
         messages.is_question_answered,
         messages.is_gpt_type_advanced,

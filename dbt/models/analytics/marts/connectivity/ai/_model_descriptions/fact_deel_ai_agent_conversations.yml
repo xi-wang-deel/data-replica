@@ -164,6 +164,10 @@ models:
       - name: conversation_content_rank_desc
         description: |
           {{ doc("fact_deel_ai_conversations__conversation_content_rank_desc") }}
+
+      - name: is_negative_feedback
+        description: |
+          {{ doc("deel_wiki_conversation_content__is_negative_feedback") }}
       
       - name: is_feedback_reviewed
         description: |

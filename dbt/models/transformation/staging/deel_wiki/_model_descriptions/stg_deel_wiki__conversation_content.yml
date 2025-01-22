@@ -35,6 +35,12 @@ models:
       - name: feedback_group
         description: |
           {{ doc("deel_wiki_conversation_content__feedback_group") }}
+        data_tests:
+          - accepted_values:
+              values: ['amazing', 'inaccurate', 'incorrect', 'irrelevant',
+                'no_answer', 'not_enough_details', 'other', 'thumbs_down', 'wrong_topic']
+              config:
+                severity: warn
 
       - name: feedback_status
         description: |
@@ -108,6 +114,10 @@ models:
       - name: escalation_score
         description: |
           {{ doc("deel_wiki_conversation_content__escalation_score") }}
+      
+      - name: is_negative_feedback
+        description: |
+          {{ doc("deel_wiki_conversation_content__is_negative_feedback") }}
 
       - name: is_feedback_reviewed
         description: |

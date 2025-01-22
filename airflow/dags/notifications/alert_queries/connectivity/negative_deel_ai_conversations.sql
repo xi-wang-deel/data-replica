@@ -1,3 +1,5 @@
+-- negative_deel_ai_conversations.sql
+
 with all_data as (
     select
         a.user_category,
@@ -39,25 +41,18 @@ with all_data as (
                 char(10)
             ),
             ','
-        ) within group (order by conversation_id) as full_convo
+        ) within group (order by a.conversation_id) as full_convo
 
     from analytics.deel_ai.fact_deel_ai_conversations as a
     left join analytics.zendesk.zendesk_support_deel__tickets as tickets
         on a.ticket_ids[0] = tickets.ticket_id
 
     where
-        feedback_group in (
-            'no_answer',
-            'incorrect',
-            'not_enough_details',
-            'wrong_topic',
-            'other',
-            'thumbs_down'
-        )
+        a.is_negative_feedback = true
         and a.created_at between timestampadd(
             'hour', -6, current_timestamp
         ) and timestampadd('hour', -3, current_timestamp)
-        and user_category = 'deel_everywhere'
+        and a.user_category = 'deel_everywhere'
     group by all
 
 )

@@ -63,6 +63,8 @@ with final as (
         is_advanced as is_gpt_type_advanced,
         is_cached_question as is_answer_cached,
         is_agent,
+        lower(feedback_group) in ('inaccurate', 'incorrect', 'irrelevant', 'no_answer', 'not_enough_details', 'other', 'thumbs_down', 'wrong_topic')
+            as is_negative_feedback,
 
         -- Dates
 
