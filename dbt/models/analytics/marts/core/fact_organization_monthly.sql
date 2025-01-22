@@ -138,6 +138,7 @@ final as ( -- join all aggregations together and use date spine to represent all
         {% endfor %}
 
         orm.is_churning_end_of_month,
+        orm.is_churned_end_of_month,
         orm.is_active_start_of_month,
         orm.is_churned_end_of_month_after_active_12m,
         orm.was_active_12m,

@@ -1,3 +1,5 @@
+# int_retention_organization_monthly
+
 {% docs int_retention_organization_monthly__unique_key %}
 This is a unique md5 hash on month and organization id.
 {% enddocs %}
@@ -168,4 +170,12 @@ MRR regained from won-back organizations/products, compared to the previous mont
 
 {% docs int_organization_retention_monthly__mrr_churned_mom %}
 MRR lost due to organizations/products churned, compared to the previous month.
+{% enddocs %}
+
+{% docs int_organization_retention_monthly__is_churning_end_of_month %}
+A flag for organizations which are churning in the reporting month (completes their second month without SaaS revenue).
+{% enddocs %}
+
+{% docs int_organization_retention_monthly__is_churned_end_of_month %}
+A flag for organizations which are already churned in the reporting month (have spent more than 2 months without SaaS revenue).
 {% enddocs %}
