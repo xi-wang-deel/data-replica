@@ -1,4 +1,4 @@
--- int_hris_profile_monthly.sql
+-- int_hris_profile_monthly
 
 {{
   config(
@@ -29,8 +29,19 @@ hris_profiles as (
     from {{ ref('int_hris_profiles') }}
 ),
 
--- Getting active hris profiles where the hris profile has at least one contract is active
-active_hris_profiles as (
+base_hris_profiles_monthly as (
+    select
+        hp.hris_profile_id,
+        d.month
+    from date_base as d
+        left join hris_profiles as hp
+            on
+                d.month between date_trunc('month', date(hp.activated_at))
+                and coalesce(date_trunc('month', date(hp.deactivated_at)), current_date)
+),
+
+-- getting active hris profiles where the hris profile has at least one contract is active
+active_hris_profiles_monthly as (
     select
         date_trunc('month', i.date) as month,
         i.hris_profile_id,
@@ -42,19 +53,18 @@ active_hris_profiles as (
         count(distinct case when i.contract_type_main = 'peo' then i.contract_id end) as total_active_peo_contracts,
         count(distinct case when i.contract_type_main = 'hris' then i.contract_id end) as total_active_hris_contracts,
         count(distinct case when i.contract_type_main = 'cmod' then i.contract_id end) as total_active_cmod_contracts
-    from hris_profiles as hp
-        inner join {{ ref('int_contract_activity_daily') }} as i
-            on hp.hris_profile_id = i.hris_profile_id
+    from {{ ref('int_contract_activity_daily') }} as i
     where i.is_active_on_date = true
     group by 1, 2
 ),
 
-hris_profiles_w_activity_information as (
+active_hris_profiles_monthly_w_activity_information as (
     select
-        c.month,
-        hp.hris_profile_id,
+        base.month,
+        base.hris_profile_id,
+
         case
-            -- Clauses rely on execution order in terms of priority
+            -- clauses rely on execution order in terms of priority
             -- profiles with only shield contracts are never equity eligible
             when c.total_active_shield_contracts > 0 and c.total_active_contracts = 0 then false
             -- profiles without any eor contracts are eligible
@@ -75,7 +85,6 @@ hris_profiles_w_activity_information as (
             c.month between date_trunc('month', egp.created_at)
             and coalesce(date_trunc('month', egp.archived_at), current_date), true, false
         ) as has_approved_master_equity_grant_on_date,
-        hp.eor_equity_enabled_as_type,
         iff(coalesce(c.total_active_contracts, 0) >= 1, true, false) as has_active_contract_on_date,
         iff(coalesce(c.total_active_eor_contracts, 0) >= 1, true, false) as has_active_eor_contract_on_date,
         iff(coalesce(c.total_active_gp_contracts, 0) >= 1, true, false) as has_active_gp_contract_on_date,
@@ -86,71 +95,69 @@ hris_profiles_w_activity_information as (
         iff(coalesce(c.total_active_eor_contracts, 0) > 1, true, false) as has_multiple_active_eor_contracts_on_date,
         iff(coalesce(c.total_active_contracts, 0) > 0 and coalesce(c.total_active_eor_contracts, 0) = 0, true, false)
             as has_active_non_eor_contracts_on_date
-    from hris_profiles as hp
-        left join active_hris_profiles as c
-            on hp.hris_profile_id = c.hris_profile_id
+
+    from base_hris_profiles_monthly as base
+        left join active_hris_profiles_monthly as c on base.month = c.month and base.hris_profile_id = c.hris_profile_id
         left join {{ ref('stg_deel_public__equity_enabled_profiles') }} as e
-            on hp.hris_profile_id = e.hris_profile_id
+            on c.hris_profile_id = e.hris_profile_id
         left join {{ ref('stg_deel_public__equity_grant_profiles') }} as egp
-            on hp.hris_profile_id = egp.hris_profile_id
-        left join {{ ref('stg_deel_public__equity_grants') }} as eg
-            on eg.equity_grant_profile_id = egp.equity_grant_profile_id
+            on c.hris_profile_id = egp.hris_profile_id
+),
+
+equity_grants_hris_monthly as (
+    select
+        hpm.hris_profile_id,
+        hpm.month,
+        count(distinct eq.equity_id) as total_number_of_equity_grants,
+        sum(case when eq.source = 'MANUAL' then 1 else 0 end) as number_of_equity_grants_added_on_platform,
+        sum(case when eq.source != 'MANUAL' then 1 else 0 end) as number_of_equity_grants_from_third_party,
+        min(eq.created_at) as first_equity_grant_at
+
+    from base_hris_profiles_monthly as hpm
+        left join {{ ref('stg_deel_public__equities') }} as eq
+            on
+                hpm.hris_profile_id = eq.hris_profile_id
+                and hpm.month between date_trunc('month', date(eq.created_at)) and current_date
+    group by 1, 2
 ),
 
 final as (
     select
-        -- Dates
-        {{ dbt_utils.generate_surrogate_key(['hp.hris_profile_id', 'd.month']) }} as unique_key,
-        d.month,
-
-        -- IDs
-        hp.hris_profile_id,
+        {{ dbt_utils.generate_surrogate_key(['hpm.hris_profile_id', 'hpm.month']) }} as unique_key,
+        hpm.month,
+        hpm.hris_profile_id,
         hp.organization_id,
         hp.hris_profile_oid,
         hp.user_id,
         hp.address_id,
         hp.slack_user_id,
-
-        -- Strings
-        hpai.eor_equity_enabled_as_type,
-
-        -- Numbers
-        count(distinct equity.equity_id) as total_number_of_equity_grants,
-        sum(case when equity.source = 'MANUAL' then 1 else 0 end) as number_of_equity_grants_added_on_platform,
-        sum(case when equity.source != 'MANUAL' then 1 else 0 end) as number_of_equity_grants_from_third_party,
-
-        -- Booleans
-        max(coalesce(hpai.is_hris_profile_equity_eligible_on_date, 0)) as is_hris_profile_equity_eligible_on_date,
-        max(coalesce(hpai.is_hris_profile_eor_equity_enabled_on_date, 0)) as is_hris_profile_eor_equity_enabled_on_date,
-        max(coalesce(hpai.has_approved_master_equity_grant_on_date, 0)) as has_approved_master_equity_grant_on_date,
-        max(coalesce(hpai.has_active_contract_on_date, 0)) as has_active_contract_on_date,
-        max(coalesce(hpai.has_active_eor_contract_on_date, 0)) as has_active_eor_contract_on_date,
-        max(coalesce(hpai.has_multiple_active_eor_contracts_on_date, 0)) as has_multiple_active_eor_contracts_on_date,
-        max(coalesce(hpai.has_active_non_eor_contracts_on_date, 0)) as has_active_non_eor_contracts_on_date,
-        max(coalesce(hpai.has_active_gp_contract_on_date, 0)) as has_active_gp_contract_on_date,
-        max(coalesce(hpai.has_active_ic_contract_on_date, 0)) as has_active_ic_contract_on_date,
-        max(coalesce(hpai.has_active_shield_contract_on_date, 0)) as has_active_shield_contract_on_date,
-        max(coalesce(hpai.has_active_peo_contract_on_date, 0)) as has_active_peo_contract_on_date,
-        max(coalesce(hpai.has_active_hris_contract_on_date, 0)) as has_active_hris_contract_on_date,
-
-        -- Timestamps
+        hp.eor_equity_enabled_as_type,
+        eq.total_number_of_equity_grants,
+        eq.number_of_equity_grants_added_on_platform,
+        eq.number_of_equity_grants_from_third_party,
+        ahpm.is_hris_profile_equity_eligible_on_date,
+        ahpm.is_hris_profile_eor_equity_enabled_on_date,
+        ahpm.has_approved_master_equity_grant_on_date,
+        ahpm.has_active_contract_on_date,
+        ahpm.has_active_eor_contract_on_date,
+        ahpm.has_multiple_active_eor_contracts_on_date,
+        ahpm.has_active_non_eor_contracts_on_date,
+        ahpm.has_active_gp_contract_on_date,
+        ahpm.has_active_ic_contract_on_date,
+        ahpm.has_active_shield_contract_on_date,
+        ahpm.has_active_peo_contract_on_date,
+        ahpm.has_active_hris_contract_on_date,
         hp.activated_at,
         hp.deactivated_at,
         hp.latest_contract_deactivated_at,
-        min(equity.created_at) as first_equity_grant_at
+        eq.first_equity_grant_at
 
-    from date_base as d
-        inner join hris_profiles as hp
-            on d.month between date_trunc('month', date(hp.activated_at)) and coalesce(date_trunc('month', date(hp.deactivated_at)), current_date)
-        left join hris_profiles_w_activity_information as hpai
-            on
-                d.month = hpai.month
-                and hp.hris_profile_id = hpai.hris_profile_id
-        left join {{ ref('stg_deel_public__equities') }} as equity
-            on
-                d.month between date_trunc('month', date(equity.created_at)) and current_date
-                and hp.hris_profile_id = equity.hris_profile_id
-    group by all
+    from base_hris_profiles_monthly as hpm
+        left join active_hris_profiles_monthly_w_activity_information as ahpm
+            on hpm.hris_profile_id = ahpm.hris_profile_id and hpm.month = ahpm.month
+        left join equity_grants_hris_monthly as eq
+            on hpm.hris_profile_id = eq.hris_profile_id and hpm.month = eq.month
+        left join hris_profiles as hp on hpm.hris_profile_id = hp.hris_profile_id
 )
 
 select *
