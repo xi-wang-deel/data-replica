@@ -45,6 +45,8 @@ include: "../views/dbt_credit_control/*/*credit_control_organization_documents.v
 
 include: "../views/dbt_finance/*/*contractor_balances.view.lkml"
 
+include: "../views/dbt_core/*/*dim_invoice_child_invoices.view.lkml"
+
 
 ################
 #---EXPLORES---#
@@ -373,19 +375,19 @@ explore: overdue_invoices {
     relationship: many_to_one
     sql_on: ${overdue_invoices.organization_id} = ${dim_organization.id} ;;
   }
-  join: fact_invoices {
-    from: fact_invoices
-    view_label: "All Invoices"
+  join: dim_invoice_child_invoices {
+    from: dim_invoice_child_invoices
+    view_label: "Child Invoices"
     type: full_outer
     relationship: many_to_one
-    sql_on: ${overdue_invoices.invoice_id} = ${fact_invoices.invoice_id} ;;
+    sql_on: ${overdue_invoices.invoice_id} = ${dim_invoice_child_invoices.invoice_id} ;;
   }
   join: team {
     from: dim_team
     view_label: "Team"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_invoices.team_id} = ${team.team_id} ;;
+    sql_on: ${dim_invoice_child_invoices.team_id} = ${team.team_id} ;;
   }
   join: customer_success_manager {
     from: customer_success_manager

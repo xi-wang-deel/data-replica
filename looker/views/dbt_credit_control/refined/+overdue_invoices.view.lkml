@@ -46,10 +46,10 @@ view: +overdue_invoices {
     group_label: "6) Process Details"
     type: string
     sql: case
-            when ${days_overdue} < 5 then '0 Stage [0-4] (No Action)'
-            when ${days_overdue} <= 11 then '1 Stage [5-11] (CS Team)'
-            when ${days_overdue} <= 24 then '2 Stage [12-24] (CC Team)'
-            when ${days_overdue} > 24 then '3 Stage [25+] (Legal Team)'
+            when ${days_overdue} <= 7 then '0. [0-7] CS Email'
+            when ${days_overdue} <= 10 then '1. [8-10] CS Calls'
+            when ${days_overdue} <= 19 then '2. [11-19] CS Manager'
+            when ${days_overdue} > 19 then '3. [20+] Credit Control'
         end;;
     description: "Collection process is divided into steps and the onboarding step, in each step we escalate the collection step until the point we can stop giving service to the customer."
   }
@@ -189,6 +189,15 @@ view: +overdue_invoices {
     type: max
     sql: ${days_overdue} ;;
     description: "The maximum number of days invoice is overdue."
+    drill_fields: [detail*]
+  }
+
+  measure: avg_overdue_days_cnt {
+    group_label: "4) Avg Measures"
+    type: average
+    value_format_name: decimal_1
+    sql: ${days_overdue} ;;
+    description: "The average number of days invoice is overdue."
     drill_fields: [detail*]
   }
 

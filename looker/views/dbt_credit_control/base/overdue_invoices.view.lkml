@@ -174,6 +174,7 @@ view: overdue_invoices {
     group_label: "1) Invoice Details"
     type: string
     sql: ${TABLE}.admin_dash_link ;;
+    html: <a href={{ value }} target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.deel.com" height=16 width=16> {{invoice_id}}</a> ;;
     description: "Link to invoice in Admin."
   }
 
@@ -283,8 +284,8 @@ view: overdue_invoices {
       quarter,
       year
     ]
-    sql: ${TABLE}.due_date ;;
-    description: "Timestamp when invoice is due"
+    sql: dateadd(day, -${TABLE}.days_overdue, current_date);;
+    description: "Timestamp when invoice is due. Days overdue include NetX terms, while raw due date from table not. TODO: update due_date logic in dbt."
   }
 
   dimension_group: money_received {
