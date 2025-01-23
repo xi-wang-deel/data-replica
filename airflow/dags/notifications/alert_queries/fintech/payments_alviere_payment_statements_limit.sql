@@ -2,7 +2,7 @@
 
 with final as (
     select distinct
-      iff(ps.payment_method_type = 'push', money_received_at, paid_at) as payment_statement_paid_at,
+      ps.paid_at as payment_statement_paid_at,
       ps.invoice_id as payment_statement_id,
       ps.admin_dash_link as payment_statement_admin_link,
       ps.recipient_legal_entity_id,
