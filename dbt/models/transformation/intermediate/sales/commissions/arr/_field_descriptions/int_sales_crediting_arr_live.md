@@ -15,3 +15,7 @@ True if the account_id is completed in base organization
 {% docs int_sales_crediting_arr_live__current_date_crediting_date %}
 Field used for joining onto salesforce_users_daily to give owner information for the current day
 {% enddocs %}
+
+{% docs int_sales_crediting_arr_live__crediting_month %}
+Date trunc month of the crediting date
+{% enddocs %}

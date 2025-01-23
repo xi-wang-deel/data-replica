@@ -46,4 +46,6 @@
         crediting_window_end
     from {{ ref('int_sales_crediting_arr_pre_audit') }}
     where crediting_date >= '2024-12-01' -- making sure we're not capturing all historical data that's not needed
+    and crediting_date >= current_date() - interval '30 day' -- truncating the table to make sure we don't keep snapshotting data thats not needed
+
 {% endsnapshot %}

@@ -3,6 +3,15 @@ models:
   - name: int_sales_crediting_arr_pre_audit
     config:
       group: sales
+    meta:
+      impact_analysis_arguments: {
+        dimension: "crediting_month",
+        date_field: "crediting_date",
+        metrics: {
+          crediting_mrr: "sum",
+          uid: "count_distinct",
+        }
+      }
     columns:
       - name: uid
         description: |
@@ -130,3 +139,11 @@ models:
       - name: is_credit_status_due
         description: |
           {{ doc("int_sales_crediting_arr_pre_audit__is_credit_status_due") }}
+
+      - name: is_credited
+        description: |
+          {{ doc("int_sales_crediting_arr_pre_audit__is_credited") }}
+
+      - name: crediting_month
+        description: |
+          {{ doc("int_sales_crediting_arr_live__crediting_month") }}
