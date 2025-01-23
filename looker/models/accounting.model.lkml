@@ -35,6 +35,19 @@ explore: rpt_accounting_invoice_events {
   view_label: "» Accounting Invoice Events"
 }
 
+explore: reconciliation_contractor_withdrawals {
+  description: "This table reconciles contractor withdrawals data with NetSuite transaction lines, providing transaction details, currency, and amount comparisons to identify discrepancies and ensure data consistency."
+  label: "NetSuite | Contractor Withdrawals Reconciliation"
+  view_label: "» Contractor Withdrawals Reconciliation"
+}
+
+explore: reconciliation_revenue_contractor_withdrawals {
+  description: "This table reconciles contractor withdrawals revenue data with NetSuite transaction lines, providing transaction details, currency, and amount comparisons to identify discrepancies and ensure data consistency."
+  label: "NetSuite | Revenue Contractor Withdrawals Reconciliation"
+  view_label: "» Revenue Contractor Withdrawals Reconciliation"
+}
+
+
 # VALUE FORMATS
 
 named_value_format: currency_value_format {
