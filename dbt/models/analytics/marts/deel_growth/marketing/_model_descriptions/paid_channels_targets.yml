@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: paid_channels_targets
+    config:
+      group: marketing
     description: |
       Data Owner: Ramazan Basaran, Revenue & Growth
 
@@ -11,9 +13,9 @@ models:
       https://docs.google.com/spreadsheets/d/1z9Ul7Ehnz_QvR0-BuJwAEC5PuSHr3evPG7E3TxjMAOM/edit?pli=1#gid=0
 
     columns:
-      - name: channel_month_id
+      - name: unique_key
         description: |
-          {{ doc("marketing_deel_paid_channels_targets__channel_month_id") }}
+          {{ doc("marketing_deel_paid_channels_targets__channel_unique_key") }}
         data_tests:
           - unique
           - not_null
@@ -45,3 +47,7 @@ models:
       - name: sqo_target
         description: |
           {{ doc("google_sheets_deel_paid_channels_targets__sqo_target") }}
+
+      - name: primary_product_code
+        description: |
+          {{ doc("google_sheets_deel_paid_channels_targets__primary_product_code") }}

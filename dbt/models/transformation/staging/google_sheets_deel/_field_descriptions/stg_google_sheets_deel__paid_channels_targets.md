@@ -27,3 +27,7 @@ The target for Download metric
 {% docs google_sheets_deel_paid_channels_targets__sqo_target %}
 The target for sales qualified opportunity metric
 {% enddocs %}
+
+{% docs google_sheets_deel_paid_channels_targets__primary_product_code %}
+The primary product for which the target is set for. 'all' in case not product specific.
+{% enddocs %}

@@ -1,4 +1,4 @@
--- stg_google_sheets_deel__paid_channels_targets.sql
+-- stg_google_sheets_deel__paid_channels_targets
 
 {{ config(
     materialized = 'view',
@@ -6,26 +6,34 @@
     tags = ['daily']
 ) }}
 
-with final as (
+with raw as (
     select
         -- Timestamps
-        {{ dbt_utils.generate_surrogate_key(['to_date(month)','region_tier','channel'] ) }} as unique_key,
         to_date(month) as target_month,
+
         -- Strings
         region_tier,
         channel,
+        primary_product as primary_product_code,
+
         -- Numerics
         spend_budget,
         demo_occurred_target,
         download_target,
         sqo_target
-    from -- raw.google_sheets.paid_channels_budget_target
-        {{ source('google_sheets', 'paid_channels_budget_target') }}
+
+    from {{ source('google_sheets', 'paid_channels_budget_target') }}
     where
         month is not null
         and region_tier is not null
         and channel is not null
+),
+
+final as (
+    select
+     {{ dbt_utils.generate_surrogate_key(['target_month','region_tier','channel', 'primary_product_code'] ) }} as unique_key,
+     *
+    from raw
 )
 
-select *
-from final
+select * from final

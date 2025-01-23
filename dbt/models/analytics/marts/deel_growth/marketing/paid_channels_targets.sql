@@ -8,10 +8,5 @@
 ) }}
 
 select
-    {{ dbt_utils.generate_surrogate_key(['target_month',
-                                'region_tier',
-                                'channel'
-                                ]
-                                ) }} as channel_month_id,
     *
 from {{ ref('stg_google_sheets_deel__paid_channels_targets') }}
