@@ -302,6 +302,21 @@ view: fact_pcc_tasks {
     description: "Task overdue justificiation description"
   }
 
+  dimension: is_overdue_justfification_pending {
+    type: yesno
+    sql: case when ${task_template_id} in (19, 27, 317, 323, 325, 334) and ${task_state} not in ('done','not_applicable','overruled') and ${task_completed_at_raw} is null and ${overdue_justification} is null and
+    ${task_due_date} < current_date()
+    then true else false end;;
+    description: "Boolean indicates whether the task is overdue and pending for justification"
+  }
+
+  dimension: has_overdue_justfification_submitted {
+    type: yesno
+    sql: case when ${task_template_id} in (19, 27, 317, 323, 325, 334) and ${task_completed_at_raw} is null and ${overdue_justification} is not null
+      then true else false end;;
+    description: "Boolean indicates whether the task has overdue justification submitted"
+  }
+
 #}
 
 ##################
