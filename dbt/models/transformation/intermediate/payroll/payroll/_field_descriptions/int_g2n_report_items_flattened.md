@@ -242,3 +242,15 @@ Child care and education allowance G2N component
 {% docs int_g2n_report_items_flattened___discretionary_bonus %}
 Allowance component type for EOR Brazil
 {% enddocs %}
+
+{% docs int_g2n_report_items_flattened___gross_deduction %}
+Deduction applied to gross pay
+{% enddocs %}
+
+{% docs int_g2n_report_items_flattened___phone_allowance_allowance %}
+Phone allowance
+{% enddocs %}
+
+{% docs int_g2n_report_items_flattened___internet_allowance_allowance %}
+Internet allowance
+{% enddocs %}

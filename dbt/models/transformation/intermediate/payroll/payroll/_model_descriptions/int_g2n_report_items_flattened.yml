@@ -243,3 +243,15 @@ models:
       - name: discretionary_bonus
         description: |
           {{ doc("int_g2n_report_items_flattened___discretionary_bonus") }}
+
+      - name: gross_deduction
+        description: |
+          {{ doc("int_g2n_report_items_flattened___gross_deduction") }}
+
+      - name: phone_allowance_allowance
+        description: |
+          {{ doc("int_g2n_report_items_flattened___phone_allowance_allowance") }}
+
+      - name: internet_allowance_allowance
+        description: |
+          {{ doc("int_g2n_report_items_flattened___internet_allowance_allowance") }}

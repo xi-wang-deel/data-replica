@@ -15,8 +15,13 @@
 /*
      EOR SPAIN = 27644 | EOR CHILE = 27670 | EOR Deel South Africa = 27689
      Deel Korea Ltd = 27673 | EOR Canada = 27672 | EOR BRAZIL = 27639
+     EOR RUSSIA = 27638 and 43769 | EOR INDIA = 27692 | EOR Kazakhstan = 45436
+     EOR Australia = 27661
 */
-{% set validated_eor_entity_id = ['27670', '27644', '27689', '27673', '27672', '27639'] %} -- Todo: add a mapping of EOR ID and Country
+{% set validated_eor_entity_id = [
+    '27670', '27644', '27689', '27673', '27672', '27639', '27638',
+    '43769', '27692', '45436', '27661'
+    ] %} -- Todo: add a mapping of EOR ID and Country
 
 with date_spine as (
     select distinct first_day_of_month from {{ ref('dim_date') }}
@@ -221,7 +226,15 @@ g2n_regular_cycles as (
         sum(wfh_allowance) as wfh_allowance,
         sum(child_care_and_education_allowance) as child_care_and_education_allowance,
         sum(discretionary_bonus) as discretionary_bonus,
-        sum(allowance) as allowance
+        sum(allowance) as allowance,
+        sum(northern_allowance) as northern_allowance,
+        sum(bonus) as bonus,
+        sum(health__wellness_allowance_allowance) as health__wellness_allowance_allowance,
+        sum(other_wage_additions) as other_wage_additions,
+        sum(statutory_bonus) as statutory_bonus,
+        sum(gross_deduction) as gross_deduction,
+        sum(phone_allowance_allowance) as phone_allowance_allowance,
+        sum(internet_allowance_allowance) as internet_allowance_allowance
 
     from prep_g2n_regular_cycles
     group by all
@@ -288,7 +301,15 @@ g2n_off_cycles as (
         sum(ri.wfh_allowance) as wfh_allowance,
         sum(ri.child_care_and_education_allowance) as child_care_and_education_allowance,
         sum(ri.discretionary_bonus) as discretionary_bonus,
-        sum(ri.allowance) as allowance
+        sum(ri.allowance) as allowance,
+        sum(ri.northern_allowance) as northern_allowance,
+        sum(ri.bonus) as bonus,
+        sum(ri.health__wellness_allowance_allowance) as health__wellness_allowance_allowance,
+        sum(ri.other_wage_additions) as other_wage_additions,
+        sum(ri.statutory_bonus) as statutory_bonus,
+        sum(ri.gross_deduction) as gross_deduction,
+        sum(ri.phone_allowance_allowance) as phone_allowance_allowance,
+        sum(ri.internet_allowance_allowance) as internet_allowance_allowance
 
     from {{ ref('gross_to_net_payroll_report_items') }} as ri
         inner join {{ ref('gross_to_net_payroll_reports') }} as r
@@ -400,6 +421,7 @@ reconciliation as ( -- TODO: separate offcycle from regular cycle logic
                             + ig2n.health_and_safety_training
                             + ig2n.healthcare_benefit_in_kind
                             + ig2n.life_insurance
+                            - ig2n.gross_deduction
                             - ig2n.remote_work_allowance -- it is counted inside gross pay
                     end
             when ig2n.invoice_component_type = 'allowance'
@@ -418,7 +440,24 @@ reconciliation as ( -- TODO: separate offcycle from regular cycle logic
                         when
                             ig2n.payroll_legal_entity_id = '27673'
                             then ig2n.car_allowances + ig2n.allowance___other + ig2n.fixed_allowance + ig2n.childcare_allowance + ig2n.meal_allowances
-                        else ig2n.remote_working_expenses + ig2n.net_addition + ig2n.taxable_allowance___other + ig2n.allowance___other
+                        when
+                            ig2n.payroll_legal_entity_id in ('27638', '43769')
+                            then ig2n.northern_allowance + ig2n.allowance___other + ig2n.health__wellness_allowance_allowance
+                        when
+                            ig2n.payroll_legal_entity_id = '27661'
+                            then
+                                ig2n.taxable_allowance___other
+                                + ig2n.allowance___other
+                                + ig2n.car_allowances
+                                + ig2n.health__wellness_allowance_allowance
+                                + ig2n.phone_allowance_allowance
+                                + ig2n.internet_allowance_allowance
+                        else
+                            ig2n.remote_working_expenses
+                            + ig2n.net_addition
+                            + ig2n.taxable_allowance___other
+                            + ig2n.allowance___other
+                            + ig2n.car_allowances
                     end
             when
                 ig2n.invoice_component_type = 'employer_cost'
@@ -447,6 +486,9 @@ reconciliation as ( -- TODO: separate offcycle from regular cycle logic
                 then
                     case
                         when ig2n.payroll_legal_entity_id = '27644' and ig2n.payroll_event_type = 'OFFCYCLE' then ig2n.base_salary
+                        when
+                            ig2n.payroll_legal_entity_id = '27661' and ig2n.allowance___other < 0
+                            then ig2n.expense_reimbursement_not_taxable + ig2n.expenses + ig2n.expenses_net + ig2n.allowance___other
                         else ig2n.expense_reimbursement_not_taxable + ig2n.expenses + ig2n.expenses_net
                     end
             when ig2n.invoice_component_type = 'work' then ig2n.base_salary
@@ -458,6 +500,11 @@ reconciliation as ( -- TODO: separate offcycle from regular cycle logic
                             then ig2n.bonus___country_specific + ig2n.bonus___other + ig2n.bonus_payment
                         when ig2n.payroll_legal_entity_id = '27672' and ig2n.payroll_event_type = 'OFFCYCLE' then ig2n.gross_pay
                         when ig2n.payroll_legal_entity_id = '27644' and ig2n.payroll_event_type = 'OFFCYCLE' then ig2n.base_salary
+                        -- sign_on_bonus is showing as bonus in invoice for RUSSIA EOR
+                        when
+                            ig2n.payroll_legal_entity_id in ('27638', '43769')
+                            then ig2n.bonus + ig2n.sign_on_bonus + ig2n.bonus___other + ig2n.bonus_payment
+                        when ig2n.payroll_legal_entity_id = '27692' then ig2n.other_wage_additions + ig2n.statutory_bonus
                         else ig2n.bonus___country_specific + ig2n.bonus___other + ig2n.bonus_payment + ig2n.sales_commission_transaction_bonus
                     end
             when ig2n.invoice_component_type = 'health_allowance'
@@ -486,12 +533,11 @@ reconciliation as ( -- TODO: separate offcycle from regular cycle logic
             when ig2n.invoice_component_type = 'signing_bonus'
                 then
                     case
-                        when ig2n.payroll_legal_entity_id = '27644' then ig2n.sign_on_bonus
-                        when ig2n.payroll_legal_entity_id = '27639' then ig2n.sign_on_bonus
                         /* few records with invoice signing_bonus and G2N considering bonus country specific as bonus value */
                         when ig2n.payroll_legal_entity_id = '27670' then ig2n.sign_on_bonus + ig2n.bonus___country_specific
                         /* few records have signing_bonus in invoice with G2N bonus_payment matching the value */
                         when ig2n.payroll_legal_entity_id in ('27689', '27673') then ig2n.bonus_payment
+                        else ig2n.sign_on_bonus
                     end
             when ig2n.invoice_component_type = 'g2n_net_pay' then ig2n.net_pay
             when ig2n.invoice_component_type = 'g2n_employer_contributions' then ig2n.eor_ops_employer_contributions

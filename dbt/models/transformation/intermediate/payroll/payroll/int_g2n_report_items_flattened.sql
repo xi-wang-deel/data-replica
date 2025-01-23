@@ -47,7 +47,11 @@
         'EE - Private Health Insurance', 'EE - Garnishment', 'EE - Taxes other',
         'EE - Social Security', 'EE - Dental Insurance', 'EE - State/Province/Region Tax',
         'EE - Supplemental Health Insurance', 'WFH Allowance', 'Allowance', 'Child Care and Education Allowance',
-        'Discretionary Bonus', '13th Salary Advance', 'Severance - 13th/14th Month Prorated'
+        'Discretionary Bonus', '13th Salary Advance', 'Severance - 13th/14th Month Prorated',
+        'Northern allowance', 'Annual Bonus', 'Bonus monthly', 'Bonus quarterly',
+        'Incentive Payment Plan', 'Health & Wellness Allowance (Allowance)',
+        'Other wage additions', 'STATUTORY BONUS', 'Gross Deduction',
+        'Car Allowance (Allowance)', 'Phone Allowance (Allowance)', 'Internet Allowance (Allowance)'
     ]
 -%}
 
@@ -249,14 +253,26 @@ coalescing_transformed_fields as (
         allowance_txb,
         er_rrsp,
         car_allowances,
+        car_allowance_allowance,
         fixed_allowance,
         childcare_allowance,
         meal_allowances,
         wfh_allowance,
         allowance,
         child_care_and_education_allowance,
+        health__wellness_allowance_allowance,
         discretionary_bonus,
-        bik_deduction_only_for_biks_included_in_gross_pay as bik_deduction
+        northern_allowance,
+        bik_deduction_only_for_biks_included_in_gross_pay as bik_deduction,
+        annual_bonus,
+        bonus_monthly,
+        bonus_quarterly,
+        incentive_payment_plan,
+        other_wage_additions,
+        statutory_bonus,
+        gross_deduction,
+        phone_allowance_allowance,
+        internet_allowance_allowance
 
     from all_transformed_fields
 ),
@@ -286,6 +302,18 @@ thirteenth as (
         + coalesce(_13th_salary_advance, 0)
         + coalesce(severance___13th_14th_month_prorated, 0)
             as _13th_14th_month
+    from all_transformed_fields
+),
+
+bonuses as (
+    -- for  now only adding the russia bonus to avoid creating more fields for it. Adding old bonuses to cte soon after investigating impacting in data change
+    select
+        g2n_report_item_id,
+        coalesce(annual_bonus, 0)
+        + coalesce(bonus_monthly, 0)
+        + coalesce(bonus_quarterly, 0)
+        + coalesce(incentive_payment_plan, 0)
+            as bonus
     from all_transformed_fields
 ),
 
@@ -342,7 +370,7 @@ final as (
         coalesce(ctf.allianz_life_ins, 0) as allianz_life_ins,
         coalesce(ctf.allowance_txb, 0) as allowance_txb,
         coalesce(ctf.er_rrsp, 0) as er_rrsp,
-        coalesce(ctf.car_allowances, 0) as car_allowances,
+        coalesce(ctf.car_allowances, 0) + coalesce(ctf.car_allowance_allowance, 0) as car_allowances,
         coalesce(ctf.fixed_allowance, 0) as fixed_allowance,
         coalesce(ctf.childcare_allowance, 0) as childcare_allowance,
         coalesce(ctf.meal_allowances, 0) as meal_allowances,
@@ -350,8 +378,16 @@ final as (
         coalesce(ctf.allowance, 0) as allowance,
         coalesce(ctf.child_care_and_education_allowance, 0) as child_care_and_education_allowance,
         coalesce(ctf.discretionary_bonus, 0) as discretionary_bonus,
+        coalesce(ctf.northern_allowance, 0) as northern_allowance,
         coalesce(ctf.bik_deduction, 0) as bik_deduction,
         coalesce(wtc.worker_and_contribution, 0) as worker_and_contribution,
+        coalesce(bonuses.bonus, 0) as bonus,
+        coalesce(ctf.health__wellness_allowance_allowance, 0) as health__wellness_allowance_allowance,
+        coalesce(ctf.other_wage_additions, 0) as other_wage_additions,
+        coalesce(ctf.statutory_bonus, 0) as statutory_bonus,
+        coalesce(ctf.gross_deduction, 0) as gross_deduction,
+        coalesce(ctf.phone_allowance_allowance, 0) as phone_allowance_allowance,
+        coalesce(ctf.internet_allowance_allowance, 0) as internet_allowance_allowance,
 
         -- Booleans
 
@@ -373,6 +409,8 @@ final as (
             on g2ni.g2n_report_item_id = wtc.g2n_report_item_id
         left join thirteenth
             on g2ni.g2n_report_item_id = thirteenth.g2n_report_item_id
+        left join bonuses
+            on g2ni.g2n_report_item_id = bonuses.g2n_report_item_id
     where g2n_report.g2n_deleted_at is null
 )
 

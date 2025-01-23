@@ -70,8 +70,16 @@ with final as (
         allowance,
         child_care_and_education_allowance,
         discretionary_bonus,
+        northern_allowance,
+        health__wellness_allowance_allowance,
         bik_deduction,
         worker_and_contribution,
+        bonus,
+        other_wage_additions,
+        statutory_bonus,
+        gross_deduction,
+        phone_allowance_allowance,
+        internet_allowance_allowance,
 
         -- Booleans
         -- Dates
