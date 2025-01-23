@@ -17,6 +17,12 @@ models:
           config:
             severity: warn
             warn_if: ">100"
+      - dbt_expectations.expect_table_row_count_to_be_between:
+          min_value: 550
+          max_value: 16000
+          row_condition: "created_at::date = current_date - interval '1 day'"
+          severity: warn
+          meta: {'slack_channel_id': 'C089V7M657X'}
 
     columns:
       - name: conversation_id

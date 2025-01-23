@@ -16,7 +16,7 @@ models:
           max_value: 1700000
           row_condition: "record_synced_on::date = current_date - interval '1 day'"
           severity: warn
-          meta: {'slack_channel_id': 'C07USEC0JP4'}
+          meta: {'slack_channel_id': 'C089V7M657X'}
 
     columns:
       - name: request_id

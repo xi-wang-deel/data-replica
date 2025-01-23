@@ -6,6 +6,13 @@ models:
       group: connectivity
     description: |
       This table returns one row for each integration created by organization_id.
+    data_tests:
+      - dbt_expectations.expect_table_row_count_to_be_between:
+          min_value: 1
+          max_value: 105
+          row_condition: "integration_created_at::date = current_date - interval '1 day'"
+          severity: warn
+          meta: {'slack_channel_id': 'C089V7M657X'}
 
     columns:
       - name: integration_base_id
