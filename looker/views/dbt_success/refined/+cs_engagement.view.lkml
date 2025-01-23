@@ -148,6 +148,13 @@ view: +cs_engagement {
 ##################
 
 #{
+  measure: max_reporting_date {
+    label: "Max Reporting Date"
+    description: "Max (latest) reporting date (used for calculations)"
+    sql: ${reporting_date};;
+    type: max
+    hidden:  yes
+  }
 
   measure: total_clients {
     label: "# Clients"
@@ -344,23 +351,23 @@ view: +cs_engagement {
     description: "Target score for the CSM Engagement Framework on the client portfolio. BEFORE Q1'2025: Defined as 20% increase over Score on the last day of previous quarter; ON/AFTER Q1'2025: Fixed targets depending on CSM Seniority (and 30% increase over Score on the last day of the previous quarter for Scaled Pooled)."
     sql:
     case
-      when ${reporting_date} < '2025-01-01' then
+      when ${max_reporting_date} < '2025-01-01' then
         case
           when
             ${target_baseline_csm_engagement_framework_score_sum} * 1.2
             /
             nullif(
-            ${total_active_clients_in_portfolio_end_last_quarter}
+              ${total_active_clients_in_portfolio_end_last_quarter}
             , 0)
             > 4 then 4
           else
             ${target_baseline_csm_engagement_framework_score_sum} * 1.2
             /
             nullif(
-            ${total_active_clients_in_portfolio_end_last_quarter}
+              ${total_active_clients_in_portfolio_end_last_quarter}
             , 0)
         end
-      when ${reporting_date} >= '2025-01-01' then
+      when ${max_reporting_date} >= '2025-01-01' then
         case
           when
             (
