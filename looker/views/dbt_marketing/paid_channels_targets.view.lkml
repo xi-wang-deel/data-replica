@@ -23,11 +23,11 @@ view: paid_channels_targets {
 
 #{
 
-    dimension: channel_month_id {
+    dimension: unique_key {
       type: string
       primary_key: yes
       hidden: yes
-      sql: ${TABLE}."CHANNEL_MONTH_ID" ;;
+      sql: ${TABLE}."UNIQUE_KEY" ;;
     }
 
     dimension_group: target {
@@ -47,6 +47,11 @@ view: paid_channels_targets {
       type: string
       sql: ${TABLE}."CHANNEL" ;;
     }
+
+  dimension: primary_product_code {
+    type: string
+    sql: ${TABLE}."PRIMARY_PRODUCT_CODE" ;;
+  }
 
 #}
 
