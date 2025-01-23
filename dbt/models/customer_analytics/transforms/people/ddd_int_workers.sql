@@ -81,6 +81,7 @@ final as ( -- Get all HRIS employments for Deel HRIS Profiles + add additional a
         c.contract_id,
         hp.manager_hris_profile_oid as manager_deel_people_id,
         hp.manager_worker_id,
+        p.profile_id,
 
         c.job_title,
         c.contract_name,

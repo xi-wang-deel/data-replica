@@ -31,6 +31,7 @@ with final as (
         -- Numerics
         deelfeepercent as deel_fee_percent,
         invoicereviewdays,
+        approvesrequired as approvers_required,
 
         -- Booleans
         isautopayenabled as is_auto_pay_enabled,

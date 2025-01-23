@@ -47,7 +47,8 @@ with final as (
         -- Timestamps
         created_at,
         updated_at,
-        date_of_adjustment as adjustment_at
+        date_of_adjustment as adjustment_at,
+        deleted_at
         -- Semi-structured data
     from
         {{ source('deel_adjustments', 'adjustments') }}

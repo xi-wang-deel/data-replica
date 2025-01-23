@@ -15,6 +15,7 @@ with final as (
         adjustment_category_id,
         -- Strings
         contract_type,
+        payroll_report_column_system_name,
         -- Numerics
         -- Booleans
         attachment_required as is_attachment_required

@@ -69,3 +69,6 @@ models:
 
       - name: company
         data_type: variant
+
+      - name: approvers_required
+        data_type: int

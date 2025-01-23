@@ -14,10 +14,11 @@ with contracts as (
     select
         c.contract_id,
         c.contract_oid,
+        bec.eor_contract_id,
         he.hris_employment_id,
         c.hris_profile_id,
         hp.hris_profile_oid,
-        c.contractor_profile_id,
+        iff(c.contract_type_main = 'eor', bec.employee_profile_id, c.contractor_profile_id) as contractor_profile_id,
         he.user_id,
         he.worker_id,
         shield_contracts.shield_msa_contract_id,
@@ -54,6 +55,7 @@ with contracts as (
         he.annualized_compensation_estimated,
         he.start_date,
         coalesce(he.start_date, c.effective_date) as first_work_date,
+        bec.start_date as eor_start_date,
         ct.termination_end_date,
         coalesce(he.expected_end_date, c.completion_date) as expected_end_date,
         -- Nullify actual_end_dates in the future.
@@ -91,6 +93,9 @@ with contracts as (
             on c.contract_id = ct.contract_id
         left join {{ ref('ddd_int_shield_msas') }} as shield_contracts
             on c.contract_id = shield_contracts.worker_contract_id
+        left join {{ ref('stg_deel_public__eor_contracts') }} as bec
+            on c.contract_id = bec.contract_id
+
     where c.contract_type_main is not null -- Also removes Employee contracts so as not to double EOR contracts
 
 ),
@@ -123,7 +128,7 @@ eor_milestones as (
             ),
             convert_timezone(
                 c.timezone,
-                coalesce(es.start_date, bec.start_date)
+                coalesce(es.start_date, c.eor_start_date)
             ),
             c.first_work_date
         )::date as actual_start_date,
@@ -134,16 +139,10 @@ eor_milestones as (
         c.end_date,
         c.created_at
     from contracts as c
-        inner join {{ ref('stg_deel_public__eor_contracts') }} as bec
-            on c.contract_id = bec.contract_id
-        left join {{ ref('stg_deel_public__contract') }} as empc
-            on bec.employee_contract_id = empc.contract_id
         left join {{ ref('stg_deel_public_eor__eor_sow') }} as es
             on
-                bec.eor_contract_id = es.eor_contract_id
+                c.eor_contract_id = es.eor_contract_id
                 and es.status = 'active'
-        left join {{ ref('stg_deel_public_eor__eors') }} as eors
-            on bec.eor_id = eors.eor_id
     where c.contract_type_main = 'eor'
 
 ),
@@ -292,6 +291,7 @@ final as (
         c.contract_state,
         c.team_id,
         teams.name as group_name,
+        teams.approvers_required,
         c.organization_id,
         c.organization_uuid,
         c.client_legal_entity_id,
