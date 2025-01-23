@@ -161,6 +161,13 @@ view: +dim_gp_entities {
     sql:  ${deactivated_date} is not null and ${first_regular_payroll_submitted_at_date} is null ;;
   }
 
+  dimension: has_payroll_implementation_tracker {
+    group_label: "Entity Information"
+    description: "Boolean flag identify entities that has payroll implementation tracker board"
+    type: yesno
+    sql:${TABLE}.payroll_implementation_tracker_board_id IS NOT NULL;;
+  }
+
   measure: count_entities_churned_during_onboarding {
     group_label: "USP metrics"
     label: "Count Entities Churned During Onboarding"
