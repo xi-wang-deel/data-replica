@@ -278,7 +278,7 @@ view: dim_contract_transitions {
     type: number
     sql: ${TABLE}.old_avg_monthly_revenue_usd ;;
     value_format: "0.00"
-    description: "Average monthly of revenue we receive for the old contract, measured in USD. This includes revenue from ALL (SaaS, Service) revenue streams. The average is calculated by looking at the whole lifetime of the contract and averaged out per month."
+    description: "Average monthly of revenue we receive for the old contract, measured in USD. This includes revenue from ALL revenue streams. The average is calculated by looking at the whole lifetime of the contract and averaged out per month."
   }
 
   dimension: new_avg_monthly_revenue_usd {
@@ -286,7 +286,7 @@ view: dim_contract_transitions {
     type: number
     sql: ${TABLE}.new_avg_monthly_revenue_usd ;;
     value_format: "0.00"
-    description: "Average monthly of revenue we receive for the new contract, measured in USD. This includes revenue from ALL (SaaS, Service) revenue streams. The average is calculated by looking at the whole lifetime of the contract and averaged out per month."
+    description: "Average monthly of revenue we receive for the new contract, measured in USD. This includes revenue from ALL revenue streams. The average is calculated by looking at the whole lifetime of the contract and averaged out per month."
   }
 
 #}
@@ -342,7 +342,7 @@ view: dim_contract_transitions {
   measure: count_new_hris_profiles {
     type: count_distinct
     sql: ${new_hris_profile_id} ;;
-    description: "Count distincthris profiles of contracts that are being/have been transitioned into"
+    description: "Count distinct hris profiles of contracts that are being/have been transitioned into"
     drill_fields: [detail*]
   }
 
