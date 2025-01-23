@@ -37,10 +37,14 @@ include: "../views/dbt_payments/invoice_event_log.view.lkml"
 include: "../views/dbt_payments/fact_payment_transactions.view.lkml"
 include: "../views/dbt_payments/payment_classifier_automation_rate.view.lkml"
 include: "../views/dbt_payments/withdrawal_notifications.view.lkml"
+include: "../views/dbt_payments/*/*payment_issues.view.lkml"
 
 include: "../views/dbt_sales/customer_success_manager.view.lkml"
 
 include: "../views/dbt_credit_control/*/*credit_control_organization_documents.view.lkml"
+
+include: "../views/dbt_finance/*/*contractor_balances.view.lkml"
+
 
 ################
 #---EXPLORES---#
@@ -403,4 +407,28 @@ explore: overdue_invoices {
     sql_on: ${overdue_invoices.organization_id} = ${credit_control_organization_documents.organization_id} ;;
   }
 
+}
+
+explore: payment_issues {
+  view_label: "» Payment Issues"
+
+  join: contractor_balances {
+    view_label: "Current Contractor Balance"
+    relationship: many_to_one
+    sql_on: ${payment_issues.profile_id} = ${contractor_balances.profile_id}
+        and ${payment_issues.provisional_credit_out_currency} = ${contractor_balances.transaction_currency}
+        and ${contractor_balances.is_current_balance} ;;
+    fields: [
+      contractor_balances.cumulative_sum_amount_usd,
+      contractor_balances.current_balance_usd,
+      contractor_balances.email,
+      contractor_balances.admin_link_to_profile
+      ]
+  }
+}
+
+# VALUE FORMATS
+
+named_value_format: currency_value_format {
+  value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
 }

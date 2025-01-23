@@ -264,6 +264,13 @@ view: contractor_balances {
     sql: ${TABLE}."TRANSACTION_ID" ;;
   }
 
+  dimension: contract_id {
+    type: number
+    group_label: " IDs"
+    description: "Contract ID associated to the Transaction"
+    sql: ${TABLE}."CONTRACT_ID" ;;
+  }
+
   dimension: transaction_type {
     type: string
     description: "Type of the transaction, either pay-in or pay-out"
