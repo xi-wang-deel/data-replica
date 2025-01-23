@@ -16,8 +16,68 @@ with date_base as ( -- Bring in info of number of days in each month + % of curr
     group by 1
 ),
 
+targets_smb1_adjusted as (
+    select
+        -- Timestamps
+        target_month,
+        -- Strings
+        region,
+        sub_region,
+        segment,
+        'SMB1' as sub_segment,
+        qualifying_source_category,
+        primary_product_code,
+        -- Numerics
+        0 as opportunities_new_logo_sales_qualified_target,
+        0 as expected_mrr_new_logo_target,
+        0 as opportunities_cross_sell_sales_qualified_target,
+        0 as expected_mrr_cross_sell_target
+
+    from {{ ref('stg_google_sheets_deel__horseman_subregion_sqo_targets') }}
+    where segment = 'SMB'
+),
+
+-- The following few CTEs are for hotfixing issues due to dirty target input from a Google sheet. will be reverted once
+-- input is fixed
+targets_smb_adjusted as (
+    select
+        -- Timestamps
+        target_month,
+        -- Strings
+        region,
+        sub_region,
+        segment,
+        'SMB' as sub_segment,
+        qualifying_source_category,
+        primary_product_code,
+        -- Numerics
+        0 as opportunities_new_logo_sales_qualified_target,
+        0 as expected_mrr_new_logo_target,
+        0 as opportunities_cross_sell_sales_qualified_target,
+        0 as expected_mrr_cross_sell_target
+
+    from {{ ref('stg_google_sheets_deel__horseman_subregion_sqo_targets') }}
+    where segment = 'SMB'
+),
+
+targets_smb_unioned as (
+    select * from targets_smb_adjusted
+    union
+    select * from targets_smb1_adjusted
+),
+
+targets_smb_w_key as (
+    select
+        {{ dbt_utils.generate_surrogate_key(['target_month', 'region', 'sub_region', 'segment', 'sub_segment', 'qualifying_source_category',
+            'primary_product_code']) }} as unique_key,
+        *
+    from targets_smb_unioned
+),
+
 opportunity_targets_2024 as (
     select * from {{ ref('stg_google_sheets_deel__horseman_subregion_sqo_targets') }}
+    union all
+    select * from targets_smb_w_key
 ),
 
 opportunity_targets_2025 as (

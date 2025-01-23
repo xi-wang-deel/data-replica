@@ -14,7 +14,7 @@ with targets as (
         region,
         sub_region,
         segment,
-        case when segment = 'SMB' then 'SMB2' end as sub_segment,
+        case when segment = 'SMB' then 'SMB2' else segment end as sub_segment,
         iff(horseman = 'Other', 'no_qualifying_source_category_attributed', horseman) as qualifying_source_category,
         lower(product) as primary_product_code,
         -- Numerics
