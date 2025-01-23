@@ -110,6 +110,11 @@ view: +fact_organization_product_features_usage_monthly {
     allowed_value: {label: "Feature: EOR Benefit - Meal Voucher" value: "eor_benefits_meal_voucher"}
     allowed_value: {label: "Feature: EOR Benefit - Life Insurance" value: "eor_benefits_life_insurance"}
     allowed_value: {label: "Feature: EOR Benefit - Healthcare" value: "eor_benefits_healthcare"}
+    allowed_value: {label: "Feature: Roles" value: "roles"}
+    allowed_value: {label: "Feature: EOR Bulk Cost Calculator" value: "eor_bulk_cost_calculator"}
+    allowed_value: {label: "Feature: Deel Engage Enablement" value: "deel_engage_enabled"}
+    allowed_value: {label: "Feature: Deel Engage Adoption" value: "deel_engage_adoption"}
+    allowed_value: {label: "Feature: IC Health Insurance" value: "contracts_ic_health_insurance"}
     allowed_value: {label: "All features" value: "all"}
     description: "Use this parameter to select a product item to track."
   }
@@ -232,6 +237,11 @@ view: +fact_organization_product_features_usage_monthly {
           when ${feature_name} = 'eor_benefits_meal_voucher' then 'Feature: EOR Benefit - Meal Voucher'
           when ${feature_name} = 'eor_benefits_life_insurance' then 'Feature: EOR Benefit - Life Insurance'
           when ${feature_name} = 'eor_benefits_healthcare' then 'Feature: EOR Benefit - Healthcare'
+          when ${feature_name} = 'roles' then 'Feature: Roles'
+          when ${feature_name} = 'eor_bulk_cost_calculator' then 'Feature: EOR Bulk Cost Calculator'
+          when ${feature_name} = 'deel_engage_enabled' then 'Feature: Deel Engage Enablement'
+          when ${feature_name} = 'deel_engage_adoption' then 'Feature: Deel Engage Adoption'
+          when ${feature_name} = 'contracts_ic_health_insurance' then 'Feature: IC Health Insurance'
           else ${feature_name}
         end ;;
     description: "Clean version of an feature name with indication whether it is feature, product or integration."
@@ -327,6 +337,11 @@ view: +fact_organization_product_features_usage_monthly {
           when ${output_metric_name} = 'pct_active_eor_contracts_w_meal_voucher_benefit' then '% EOR contracts enrolled to meal voucher benefit'
           when ${output_metric_name} = 'pct_active_eor_contracts_w_life_insurance_benefit' then '% EOR contracts enrolled to life insurance benefit'
           when ${output_metric_name} = 'pct_active_eor_contracts_w_healthcare_benefit' then '% EOR contracts enrolled to healthcare benefit'
+          when ${output_metric_name} = 'pct_profiles_w_non_admin_roles_assigned' then '% Profiles with non admin roles assigned'
+          when ${output_metric_name} = 'is_org_a_bulk_cost_calculator_user' then 'Is Org a bulk cost calculator user'
+          when ${output_metric_name} = 'is_org_deel_engage_enabled' then 'Is Org deel engage enabled'
+          when ${output_metric_name} = 'count_deel_engage_assignments_last_90_days' then 'Count deel engage assignments last 90 days'
+          when ${output_metric_name} = 'pct_active_ic_contracts_with_health_insurance' then '% Active IC contracts with health insurance'
           else ${output_metric_name}
         end ;;
     description: "Clean version of an output metric name."
