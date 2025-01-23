@@ -277,7 +277,7 @@ view: paid_marketing_performance {
     label: "Paid Ads OKR: Region Grouping"
     type: string
     sql: case
-        when ${marketing_campaigns.campaign_name} like '%^_ind-%' ESCAPE '^' then 'IND'
+        when ${marketing_campaigns.campaign_name} like any ('%^_ind-%','%-ind-%') ESCAPE '^' then 'IND'
         when ${marketing_campaigns.campaign_name} like '%abm%' then 'IND'
         when ${marketing_campaigns.campaign_name} like '%abtest%' then 'WW'
         when ${marketing_campaigns.utm_source} like '%nytimes%' then 'WW'
