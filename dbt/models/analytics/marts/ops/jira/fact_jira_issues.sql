@@ -153,16 +153,24 @@ zd_escalated_domain as (
     qualify row_number() over (partition by jira_links.jira_issue_id order by jira_links.jira_link_created_at asc) = 1
 ),
 
-voters_list_dept AS (
+voters_list as (
     select
-        iji.issue_id,
-        listagg(distinct department, ', ') as customfield_14117_voters_departments
-    from int_jira_issues as iji
-    left join jira_user as ju
-        on trim(iji.customfield_14117_voters) = ju.user_name
-    left join deel_org_chart as org
+        i.issue_id,
+        trim(f.value) as voter
+    from int_jira_issues as i,
+        lateral flatten(input => split(i.customfield_14117_voters, ',')) as f
+),
+
+voters_list_dept as (
+    select
+        vl.issue_id,
+        listagg(distinct org.department, ', ') as customfield_14117_voters_departments
+    from voters_list as vl
+        left join jira_user as ju
+            on vl.voter = ju.user_name
+        left join deel_org_chart as org
             on ju.email = org.deel_work_email
-    group by iji.issue_id
+    group by vl.issue_id --noqa
 ),
 
 final as (
@@ -620,6 +628,7 @@ final as (
         issues.customfield_16783_link_to_onboarding_escalation,
         issues.customfield_16812_onboarding_timeline_update_type,
         issues.customfield_16944_onboarding_escalations_category,
+        issues.customfield_11252_domain,
         assig_org.department as assignee_department,
         assig_org.manager_deel_work_email as assignee_direct_manager_email,
         assig_org.manager_name as assignee_direct_manager_name,

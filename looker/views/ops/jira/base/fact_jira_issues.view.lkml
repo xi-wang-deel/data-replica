@@ -6215,26 +6215,6 @@ dimension_group: sla_starting_timer{
     Business Owner: sebastian.johnson@deel.com."
   }
 
-  dimension: customfield_13770_main_category_deel_peo {
-    type: string
-    label: "Main-category - Deel PEO"
-    group_label: "PEO"
-    sql: ${TABLE}.customfield_13770_main_category_deel_peo ;;
-    description: "Service Desk:  Main-category - Deel PEO  -
-    Source: JIRA  - customfield_13770 -
-    Business Owner: sebastian.johnson@deel.com."
-  }
-
-  dimension: customfield_13771_sub_category_deel_peo_entity {
-    type: string
-    label: "Sub-category - PEO Entity"
-    group_label: "PEO"
-    sql: ${TABLE}.customfield_13771_sub_category_deel_peo_entity ;;
-    description: "Service Desk:  Sub-category - Deel PEO - PEO Entity  -
-    Source: JIRA  - customfield_13771 -
-    Business Owner: sebastian.johnson@deel.com."
-  }
-
 #}
 
 }
