@@ -44,6 +44,15 @@ view: +fact_deel_it_deliveries {
       sql: case when ${was_on_time_delivery} = 'yes' then 1 else 0 end ;;
       filters: [was_valid_otd_assignment: "yes"]
       drill_fields: [detail*]
+      value_format: "0.0%"
     }
+
+  measure: count_deliveries {
+    label: "Count Deliveries"
+    type: count_distinct
+    sql: ${assignment_id};;
+    filters: [was_valid_otd_assignment: "yes"]
+    drill_fields: [detail*]
+  }
   #}
 }
