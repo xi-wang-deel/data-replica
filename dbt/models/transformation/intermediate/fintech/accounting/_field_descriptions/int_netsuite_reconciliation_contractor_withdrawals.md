@@ -1,0 +1,82 @@
+# int_netsuite_reconciliation_contractor_withdrawals
+
+{% docs int_netsuite_reconciliation_contractor_withdrawals__has_same_profile_id %}
+Flag if NS and platform profile_id are the same
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_contractor_withdrawals__internal_org_id %}
+Profile_id from netsuite
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_contractor_withdrawals__journal_entry_id %}
+NetSuite journal entry id
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_contractor_withdrawals__profile_id %}
+Contractor profile ID
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_contractor_withdrawals__tms_reconciliation_id %}
+Treasury financial transaction reconciliation -id
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_contractor_withdrawals__transaction_id %}
+Platform Transaction ID
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_contractor_withdrawals__amount_lc %}
+Transaction amount in LKC
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_contractor_withdrawals__amount_usd %}
+Transaction amount in USD
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_contractor_withdrawals__diff_lc %}
+Difference between NS and platform amount, in local currency
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_contractor_withdrawals__diff_usd %}
+Difference between NS and platform amount, in USD
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_contractor_withdrawals__is_amount_consistent %}
+boolean to check if amount is consistent. 
+It can compare amounts for: margin models, deel cards (TMS amount), and deel advance.
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_contractor_withdrawals__is_tms_reconciled %}
+Flags if withdrawal is reconciled with tms transaction
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_contractor_withdrawals__match_case_description %}
+Describes the matching case between platform data and NetSuite data based on date and amount comparisons
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_contractor_withdrawals__ns_amount_lc %}
+NS journal entry amount in LC
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_contractor_withdrawals__ns_amount_usd %}
+NS journal entry amount in USD
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_contractor_withdrawals__transaction_currency %}
+Currency of the transaction
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_contractor_withdrawals__unique_key %}
+Unique key generated from transaction_id, tms_reconciliation_id, journal_entry_id, tms_transaction_date
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_contractor_withdrawals__ns_transaction_date %}
+netsuite transaction data
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_contractor_withdrawals__paid_date %}
+withdrawal paid at date
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_contractor_withdrawals__tms_transaction_date %}
+Date of withdrawal, as per TMS
+{% enddocs %}

@@ -31,6 +31,11 @@ final as (
         tl.transaction_line_invoice_id,
         iff(cu.external_id_type in ('contractor'), cu.external_id, null) as profile_id,
         iff(cu.external_id_type in ('organization'), cu.external_id, null) as organization_id,
+        case
+            when cu.external_id is null and e.external_id is null then cu.custentity_deel_legacy_id
+            when cu.external_id is null then regexp_substr(e.external_id, '[0-9]+')
+            else regexp_substr(cu.external_id, '[0-9]+')
+        end as internal_org_id,
 
         -- Strings
         nsacc.account_description,

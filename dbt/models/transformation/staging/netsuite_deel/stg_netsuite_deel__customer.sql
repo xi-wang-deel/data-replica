@@ -14,6 +14,7 @@ with final as (
         -- IDs
         id as customer_id,
         split_part(externalid, ':', 2) as external_id,
+        custentity_deel_legacy_id,
 
         -- Strings
         externalid as details_external_id,

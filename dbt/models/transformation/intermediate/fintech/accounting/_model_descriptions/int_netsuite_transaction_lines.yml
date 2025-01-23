@@ -33,6 +33,11 @@ models:
           {{ doc("int_child_invoices__invoice_id") }}
         data_type: number
 
+      - name: internal_org_id
+        description: |
+          {{ doc("int_netsuite_transaction_lines__internal_org_id") }}
+        data_type: number
+
       - name: journal_entry_id
         description: |
           {{ doc("stg_netsuite_deel__transactions__journal_entry_id") }}

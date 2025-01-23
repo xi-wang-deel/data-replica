@@ -14,7 +14,7 @@ with final as (
     select
         -- IDs
         id as employee_id,
-
+        externalid as external_id,
         -- Strings
         email,
         firstname as first_name,

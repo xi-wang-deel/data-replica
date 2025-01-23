@@ -23,3 +23,7 @@ FX rate applied in the transaction
 {% docs int_netsuite_transaction_lines__lc_fx_rate %}
 FX rate applied in the transaction in local currency
 {% enddocs %}
+
+{% docs int_netsuite_transaction_lines__internal_org_id %}
+Profile_id from netsuite
+{% enddocs %}

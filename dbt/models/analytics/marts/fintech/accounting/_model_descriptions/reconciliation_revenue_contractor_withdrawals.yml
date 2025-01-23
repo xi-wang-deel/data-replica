@@ -1,0 +1,90 @@
+version: 2
+
+models:
+  - name: reconciliation_revenue_contractor_withdrawals
+    config:
+      group: finance
+    description:  |
+
+      This table reconciles contractor withdrawals revenue data with NetSuite transaction lines, providing transaction details, currency, 
+      and amount comparisons to identify discrepancies and ensure data consistency.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: journal_entry_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__journal_entry_id") }}
+
+      - name: ns_reconciliation_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__ns_reconciliation_id") }}
+
+      - name: tms_reconciliation_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__tms_reconciliation_id") }}
+
+      - name: withdrawal_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__withdrawal_id") }}
+
+      - name: deel_platform_type
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__deel_platform_type") }}
+
+      - name: diff_lc
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__diff_lc") }}
+
+      - name: diff_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__diff_usd") }}
+
+      - name: fintech_revenue_lc
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__fintech_revenue_lc") }}
+
+      - name: fintech_revenue_reconciliation_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__fintech_revenue_reconciliation_usd") }}
+
+      - name: fintech_revenue_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__fintech_revenue_usd") }}
+
+      - name: is_amount_consistent
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__is_amount_consistent") }}
+
+      - name: match_case_description
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__match_case_description") }}
+
+      - name: ns_amount_lc
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__ns_amount_lc") }}
+
+      - name: ns_amount_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__ns_amount_usd") }}
+
+      - name: source
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__source") }}
+
+      - name: ns_transaction_date
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__ns_transaction_date") }}
+
+      - name: tms_transaction_created_at
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__tms_transaction_created_at") }}
+
+      - name: withdrawal_created_at
+        description: |
+          {{ doc("int_netsuite_reconciliation_revenue_contractor_withdrawals__withdrawal_created_at") }}
