@@ -260,8 +260,6 @@ explore: tickets {
     fields: [agent_dim_status.name, agent_dim_status.support_team, agent_dim_status.pod_affiliation, agent_dim_status.user_age, agent_dim_status.agent_cohort_week_date]
   }
 
-
-
   join: zd_jira_links {
     view_label: "Ι Linked Jira Tickets"
     type: left_outer

@@ -176,7 +176,7 @@ dimension: dynamic_timeframe_evaluation_completed {
     group_label: "Evaluation Duration"
     type: average
     sql: ${evaluation_duration_in_seconds} ;;
-    value_format_name: duration_seconds
+    #value_format_name: duration_seconds
   }
 
   measure: avg_evaluation_duration_in_minutes {

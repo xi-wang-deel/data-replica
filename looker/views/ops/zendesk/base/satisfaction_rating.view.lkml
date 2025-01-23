@@ -210,6 +210,78 @@
     description: "Flag to indicate tickets that are a  remediation for a previous DSAT and now the enduser gave a new score of 4 or 5"
   }
 
+  dimension: dsat_remediation_ticket_id {
+    group_label: "DSAT"
+    type: number
+    sql: ${TABLE}.dsat_remediation_ticket_id ;;
+    html: <img src="http://www.google.com/s2/favicons?domain=www.zendesk.com" height=16 width=16> {{ value }} ;;
+    link: {
+      label: "DSAT Remediation Ticket ID"
+      url: "https://letsdeel.zendesk.com/agent/tickets/{{ value }}"
+      icon_url: "https://d1eipm3vz40hy0.cloudfront.net/images/logos/zendesk-favicon.ico"
+    }
+    description: "Unique ID of the latest linked ticket created to remediate the DSAT"
+  }
+
+  dimension: intryc_evaluator_name {
+    group_label: "Intryc Evaluations"
+    label: "Evaluator Name"
+    type: string
+    sql: ${TABLE}.intryc_evaluator_name ;;
+    description: "Name of the evaluator who conducted the review. This field is used to personalize and identify the evaluator."
+  }
+
+  dimension: intryc_evaluator_email {
+    group_label: "Intryc Evaluations"
+    label: "Evaluator Email"
+    type: string
+    sql: ${TABLE}.intryc_evaluator_email ;;
+    description: "Email address of the evaluator who conducted the review. This field is used to identify who performed the evaluation."
+  }
+
+  dimension: intryc_reviewee_name {
+    group_label: "Intryc Evaluations"
+    label: "Reviewee Name"
+    type: string
+    sql: ${TABLE}.intryc_reviewee_name ;;
+    description: "Name of the agent who was reviewed. This field personalizes the evaluation and helps in identifying the individual evaluated."
+  }
+
+  dimension: intryc_reviewee_email {
+    group_label: "Intryc Evaluations"
+    label: "Reviewee Email"
+    type: string
+    sql: ${TABLE}.intryc_reviewee_email ;;
+    description: "Email address of the agent who was reviewed. This field is used to identify which agent's performance was evaluated."
+  }
+
+  dimension: intryc_evaluation_score {
+    group_label: "Intryc Evaluations"
+    label: "Score"
+    type: number
+    sql: ${TABLE}.intryc_evaluation_score ;;
+    value_format: "0.0%"
+    description: "Numerical score given by the evaluator based on the agent's performance. This score is typically based on predefined criteria and categories."
+  }
+
+  dimension: intryc_list_qa_flywheel_question_comments {
+    group_label: "Intryc Evaluations"
+    label: "List of QA and Flywheel Question Comments"
+    type: string
+    sql: ${TABLE}.intryc_list_qa_flywheel_question_comments ;;
+    html: "<div style='white-space: pre-wrap; word-wrap: break-word; text-align: left;'>{{ value }}</div>" ;;
+    description: "List of QA Data Capture and Flywheel (question groups) question comments formated and groupped togather."
+  }
+
+  dimension: intryc__list_of_all_question_comments {
+    group_label: "Intryc Evaluations"
+    label: "List of All Question Comments"
+    type: string
+    sql: ${TABLE}.intryc__list_of_all_question_comments ;;
+    html: "<div style='white-space: pre-wrap; word-wrap: break-word; text-align: left;'>{{ value }}</div>" ;;
+    description: "List of all question comments formated and groupped togather, regarless of the question group."
+  }
+
   dimension_group: csat_agent_cohort {
     group_label: "CSAT Agent"
     type: time
@@ -257,6 +329,38 @@
     description: "Csat Insertion Timestamp"
   }
 
+  dimension_group: dsat_remediation_created_at {
+    type: time
+    group_label: "DSAT"
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.dsat_remediation_created_at ;;
+    description: "Timestamp of when the latest linked ticket to remediate the DSAT was created"
+  }
+
+  dimension_group: intryc_completed_at {
+    type: time
+    group_label: "Intryc Evaluations"
+    label: "Evaluation Completed At"
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.intryc_evaluation_date ;;
+    description: "Timestamp indicating when the evaluation was completed. This field helps in tracking the completion time of the evaluation process."
+  }
 #}
 
 ##################
@@ -267,5 +371,4 @@
 
 
 #}
-
 }

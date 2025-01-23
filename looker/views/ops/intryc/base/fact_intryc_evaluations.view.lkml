@@ -175,7 +175,7 @@ view: fact_intryc_evaluations {
     type: number
     sql: ${TABLE}.evaluation_duration_in_seconds ;;
     description: "Number of seconds spent on the evaluation by the QA. This means the time they spend on the main evaluations page."
-    value_format_name: duration_seconds
+    #value_format_name: duration_seconds
   }
 
   dimension_group: agent_cohort {
