@@ -122,6 +122,20 @@
     description: "Country code of onboarding project for the success plan"
   }
 
+  dimension: success_plan_location {
+    group_label: "Success Plan Dimensions"
+    type: string
+    sql: ${TABLE}.success_plan_location ;;
+    description: "Location of onboarding project for the success plan"
+  }
+
+  dimension: location_code {
+    group_label: "Success Plan Dimensions"
+    type: string
+    sql: ${TABLE}.location_code ;;
+    description: "Location code of onboarding project for the success plan"
+  }
+
   dimension: success_plan_type {
     group_label: "Success Plan Dimensions"
     type: string
