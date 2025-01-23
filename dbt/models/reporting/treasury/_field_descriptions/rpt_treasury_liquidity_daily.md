@@ -117,6 +117,10 @@ sum of USD balance for account_type: Global Bank and account_use: Payout
 sum of USD balance for account_type: PSP and account_use: FBO
 {% enddocs %}
 
+{% docs rpt_treasury_liquidity_daily__corporate_accounts %}
+sum of USD balance for account_type: Local Bank and account_use: Corporate Accounts
+{% enddocs %}
+
 {% docs rpt_treasury_liquidity_daily__bal_diff_psp_accounts %}
 Difference between balance and transaction from fact_treasury_account_balance_diffs. Similar accounts as psp_accounts.
 {% enddocs %}

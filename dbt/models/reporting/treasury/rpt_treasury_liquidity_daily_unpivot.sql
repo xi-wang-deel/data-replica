@@ -1,7 +1,7 @@
 -- rpt_treasury_liquidity_daily_unpivot
 
 {{ config(
-    materialized = 'view',
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'treasury',
     tags = ['hourly']
@@ -21,6 +21,7 @@ with treasury_liquidity as (
         local_bank_accounts::float as local_bank_accounts,
         psp_accounts::float as psp_accounts,
         fbo_accounts::float as fbo_accounts,
+        corporate_accounts::float as corporate_accounts,
         bal_diff_total_cash,
         bal_diff_notional_pool_accounts,
         bal_diff_short_term_investments,
@@ -30,6 +31,7 @@ with treasury_liquidity as (
         bal_diff_local_bank_accounts,
         bal_diff_psp_accounts,
         bal_diff_fbo_accounts,
+        bal_diff_corporate_accounts,
         bal_diff_total_cash_base,
         pending_invoice_payments_usd::float as pending_invoice_payments_usd,
         eor_expected_payouts_usd,
@@ -66,6 +68,7 @@ treasury_liquidity_unpivot as (
                     'MEDIUM_LONG_TERM_INVESTMENTS',
                     'PSP_ACCOUNTS',
                     'FBO_ACCOUNTS',
+                    'CORPORATE_ACCOUNTS',
                     'PENDING_INVOICE_PAYMENTS_USD'
                 )
                 then abs(amount_usd)
@@ -101,6 +104,7 @@ treasury_liquidity_unpivot as (
             local_bank_accounts,
             psp_accounts,
             fbo_accounts,
+            corporate_accounts,
             bal_diff_total_cash,
             bal_diff_notional_pool_accounts,
             bal_diff_short_term_investments,
@@ -110,6 +114,7 @@ treasury_liquidity_unpivot as (
             bal_diff_global_bank_payout_accounts,
             bal_diff_psp_accounts,
             bal_diff_fbo_accounts,
+            bal_diff_corporate_accounts,
             bal_diff_total_cash_base,
             pending_invoice_payments_usd,
             eor_expected_payouts_usd,

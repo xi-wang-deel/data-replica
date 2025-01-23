@@ -44,7 +44,8 @@ cash_base as (
             as global_bank_payin_accounts,
         sum(case when acc.account_type = 'Global Bank' and acc.account_use like 'Pay Out%' then bal.usd_balance end) as global_bank_payout_accounts,
         sum(case when acc.account_type = 'PSP' and acc.account_use != 'FBO' then bal.usd_balance end) as psp_accounts,
-        sum(case when acc.account_type = 'PSP' and acc.account_use = 'FBO' then bal.usd_balance end) as fbo_accounts
+        sum(case when acc.account_type = 'PSP' and acc.account_use = 'FBO' then bal.usd_balance end) as fbo_accounts,
+        sum(case when acc.account_type = 'Local Bank' and acc.account_use = 'Corporate Account' then bal.usd_balance end) as corporate_accounts
 
     from {{ ref('fact_last_treasury_balance_per_day') }} as bal
         left join {{ ref('dim_treasury_account') }} as acc
@@ -71,7 +72,9 @@ balance_diff_cash_base as (
         sum(case when acc.account_type = 'Global Bank' and acc.account_use like 'Pay Out%' then -bal_diff.balance_diff_usd end)
             as bal_diff_global_bank_payout_accounts,
         sum(case when acc.account_type = 'PSP' and acc.account_use != 'FBO' then -bal_diff.balance_diff_usd end) as bal_diff_psp_accounts,
-        sum(case when acc.account_type = 'PSP' and acc.account_use = 'FBO' then -bal_diff.balance_diff_usd end) as bal_diff_fbo_accounts
+        sum(case when acc.account_type = 'PSP' and acc.account_use = 'FBO' then -bal_diff.balance_diff_usd end) as bal_diff_fbo_accounts,
+        sum(case when acc.account_type = 'Local Bank' and acc.account_use = 'Corporate Account' then -bal_diff.balance_diff_usd end)
+            as bal_diff_corporate_accounts
 
     from {{ ref('fact_treasury_account_balance_diffs') }} as bal_diff
         left join {{ ref('dim_treasury_account') }} as acc
@@ -89,7 +92,8 @@ total_balance_diff_cash_base as (
         + bal_diff_global_bank_payin_accounts
         + bal_diff_global_bank_payout_accounts
         + bal_diff_psp_accounts
-        + bal_diff_fbo_accounts as bal_diff_total_cash_base
+        + bal_diff_fbo_accounts
+        + bal_diff_corporate_accounts as bal_diff_total_cash_base
 
     from balance_diff_cash_base
 ),
@@ -263,6 +267,7 @@ final as (
         cb.local_bank_accounts,
         cb.psp_accounts,
         cb.fbo_accounts,
+        cb.corporate_accounts,
 
         -- Balance diff
         bd.bal_diff_total_cash,
@@ -274,6 +279,7 @@ final as (
         bd.bal_diff_local_bank_accounts,
         bd.bal_diff_psp_accounts,
         bd.bal_diff_fbo_accounts,
+        bd.bal_diff_corporate_accounts,
         bd.bal_diff_total_cash_base,
 
         -- pending payments

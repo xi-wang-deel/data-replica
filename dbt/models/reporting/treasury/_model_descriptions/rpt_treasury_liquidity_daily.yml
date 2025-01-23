@@ -117,6 +117,10 @@ models:
         description: |
           {{ doc("rpt_treasury_liquidity_daily__fbo_accounts") }}
 
+      - name: corporate_accounts
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily__corporate_accounts") }}
+
       - name: bal_diff_psp_accounts
         description: |
           {{ doc("rpt_treasury_liquidity_daily__bal_diff_psp_accounts") }}
