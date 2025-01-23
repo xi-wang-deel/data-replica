@@ -12,6 +12,37 @@ with zd_users as (
     from {{ ref('int_zendesk_support_deel__users') }}
 ),
 
+intryc_evaluations_questions as (--CTE to get intryc evalations details
+    select
+        ie.zendesk_ticket_id,
+        ie.score,
+        ie.completed_at,
+        ie.evaluator_name,
+        ie.evaluator_email,
+        ie.reviewee_name,
+        ie.reviewee_email,
+        coalesce('<b>Product Comment</b>\n' || ie.evaluation_product_question_comment || '\n\n', '')
+        || coalesce('<b>Process Comment</b>\n' || ie.evaluation_process_question_comment || '\n\n', '')
+        || coalesce('<b>Infrastructure Comment</b>\n' || ie.evaluation_infra_question_comment || '\n\n', '')
+        || coalesce('<b>Knowledge Comment</b>\n' || ie.evaluation_knowledge_question_comment || '\n\n', '')
+        || coalesce('<b>QA Comment</b>\n' || ie.evaluation_qa_question_comment, '') as list_qa_flywheel_question_comments,
+        listagg(
+            '<b>'
+            || regexp_replace(ieq.criterion_group, '^[^-]*- ', '')
+            || ' - '
+            || regexp_replace(ieq.criterion_name, '^[^-]*- ', '')
+            || ':</b>\n'
+            || ieq.question_comment,
+            '\n\n'
+        ) within group (order by ieq.evaluation_score_id) as list_of_all_question_comments
+
+    from {{ ref('int_intryc_evaluations') }} as ie
+        left join {{ ref('stg_intryc_deel__evaluations_questions_scores') }} as ieq
+            on ie.evaluation_id = ieq.evaluation_id
+    where ieq.question_comment is not null
+    group by all
+),
+
 org_chart_relationships as (--CTE to get users TLs details
     select *
     from
@@ -82,11 +113,18 @@ final as (
         org.department as csat_agent_department,
         org.manager_deel_work_email as csat_agent_direct_manager_email,
         org.manager_name as csat_agent_direct_manager_name,
+        ieq.evaluator_name as intryc_evaluator_name,
+        ieq.evaluator_email as intryc_evaluator_email,
+        ieq.reviewee_name as intryc_reviewee_name,
+        ieq.reviewee_email as intryc_reviewee_email,
+        ieq.list_qa_flywheel_question_comments as intryc_list_qa_flywheel_question_comments,
+        ieq.list_of_all_question_comments as intryc__list_of_all_question_comments,
+
 
         -- Numerics
         users.user_age as csat_agent_age,
         t.agent_csat_score as csat_scores,
-
+        ieq.score as intryc_evaluation_score,
 
         -- Booleans
         t.is_tagged_cx_dsat_followup_created,
@@ -107,6 +145,7 @@ final as (
         users.agent_cohort as csat_agent_cohort,
         users.agent_cohort_starting_flag
             as csat_agent_cohort_starting_flag,
+        ieq.completed_at as intryc_evaluation_date,
 
 
         -- Timestamps
@@ -121,6 +160,8 @@ final as (
             on t.csat_owner_agent_id = users.user_id
         left join org_chart_relationships as org
             on users.email = org.deel_work_email
+        left join intryc_evaluations_questions as ieq
+            on t.ticket_id = ieq.zendesk_ticket_id
 
     where t.csat_source is not null and t.agent_csat_score is not null
 )

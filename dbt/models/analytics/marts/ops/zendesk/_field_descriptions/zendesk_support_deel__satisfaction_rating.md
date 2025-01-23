@@ -75,3 +75,11 @@ Unique ID of the latest linked ticket created to remediate the DSAT
 {% docs zendesk_support_deel__satisfaction_rating__dsat_remediation_created_at %}
 Timestamp of when the latest linked ticket to remediate the DSAT was created
 {% enddocs %}
+
+{% docs zendesk_support_deel__satisfaction_rating__intryc_list_qa_flywheel_question_comments %}
+List of QA Data Capture and Flywheel (question groups) question comments formated and groupped togather.
+{% enddocs %}
+
+{% docs zendesk_support_deel__satisfaction_rating__intryc__list_of_all_question_comments %}
+List of all question comments formated and groupped togather, regarless of the question group.
+{% enddocs %}

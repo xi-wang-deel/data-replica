@@ -110,3 +110,35 @@ models:
       - name: dsat_remediation_created_at
         description: |
           {{ doc("zendesk_support_deel__satisfaction_rating__dsat_remediation_created_at") }}
+
+      - name: intryc_evaluator_name
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__evaluator_name") }}
+      
+      - name: intryc_evaluator_email
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__evaluator_email") }}
+
+      - name: intryc_reviewee_name
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__reviewee_name") }}
+
+      - name: intryc_reviewee_email
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__reviewee_email") }}
+
+      - name: intryc_list_qa_flywheel_question_comments
+        description: |
+          {{ doc("zendesk_support_deel__satisfaction_rating__dsat_remediation_created_at") }}
+
+      - name: intryc__list_of_all_question_comments
+        description: |
+          {{ doc("zendesk_support_deel__satisfaction_rating__dsat_remediation_created_at") }}
+
+      - name: intryc_evaluation_score
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__score") }}
+
+      - name: intryc_evaluation_date
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__completed_at") }}
