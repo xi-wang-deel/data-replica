@@ -550,12 +550,13 @@ view: salesforce_prospects {
 
   dimension: d_propect_created_date {
     group_label: "Dynamic Dimension"
+    type: date
     sql:
-      case
-        when {% parameter salesforce_prospects.period_component %} = 'Date' then  to_char(${prospect_created_date})
-        when {% parameter salesforce_prospects.period_component %} = 'Week' then  to_char(${prospect_created_week})
-        when {% parameter salesforce_prospects.period_component %} = 'Month' then to_char(${prospect_created_month})
-        when {% parameter salesforce_prospects.period_component %} = 'Quarter' then to_char(${prospect_created_quarter})
+       case
+        when {% parameter period_component %} = 'Date' then  date_trunc(day, ${TABLE}.prospect_created_at)
+        when {% parameter period_component %} = 'Week' then  date_trunc(week, ${TABLE}.prospect_created_at)
+        when {% parameter period_component %} = 'Month' then date_trunc(month, ${TABLE}.prospect_created_at)
+        when {% parameter period_component %} = 'Quarter' then date_trunc(quarter, ${TABLE}.prospect_created_at)
       end ;;
   }
 
@@ -589,6 +590,18 @@ view: salesforce_prospects {
         when {% parameter salesforce_prospects.period_component %} = 'Week' then  to_char(${sales_ready_week})
         when {% parameter salesforce_prospects.period_component %} = 'Month' then to_char(${sales_ready_month})
         when {% parameter salesforce_prospects.period_component %} = 'Quarter' then to_char(${sales_ready_quarter})
+      end ;;
+  }
+
+  dimension: d_first_demo_occurred_date {
+    group_label: "Dynamic Dimension"
+    type: date
+    sql:
+        case
+        when {% parameter period_component %} = 'Date' then  date_trunc(day, ${TABLE}.first_demo_occurred_date)
+        when {% parameter period_component %} = 'Week' then  date_trunc(week, ${TABLE}.first_demo_occurred_date)
+        when {% parameter period_component %} = 'Month' then date_trunc(month, ${TABLE}.first_demo_occurred_date)
+        when {% parameter period_component %} = 'Quarter' then date_trunc(quarter, ${TABLE}.first_demo_occurred_date)
       end ;;
   }
 

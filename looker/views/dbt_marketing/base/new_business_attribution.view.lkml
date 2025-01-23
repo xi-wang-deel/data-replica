@@ -278,6 +278,32 @@ dimension: d_touched_date {
       end ;;
   }
 
+  dimension: d_sales_qualified_date {
+    type: date
+    group_label: "Dynamic Dimension"
+    description: "Dynamic touched date. It will be updated with Period Component parameter."
+    sql:
+      case
+        when {% parameter period_component %} = 'Date' then  date_trunc(day, ${TABLE}.sales_qualified_date)
+        when {% parameter period_component %} = 'Week' then  date_trunc(week, ${TABLE}.sales_qualified_date)
+        when {% parameter period_component %} = 'Month' then date_trunc(month, ${TABLE}.sales_qualified_date)
+        when {% parameter period_component %} = 'Quarter' then date_trunc(quarter, ${TABLE}.sales_qualified_date)
+      end ;;
+  }
+
+  dimension: d_opportunity_won_date {
+    type: date
+    group_label: "Dynamic Dimension"
+    description: "Dynamic touched date. It will be updated with Period Component parameter."
+    sql:
+      case
+        when {% parameter period_component %} = 'Date' then  date_trunc(day, ${TABLE}.opportunity_won_date)
+        when {% parameter period_component %} = 'Week' then  date_trunc(week, ${TABLE}.opportunity_won_date)
+        when {% parameter period_component %} = 'Month' then date_trunc(month, ${TABLE}.opportunity_won_date)
+        when {% parameter period_component %} = 'Quarter' then date_trunc(quarter, ${TABLE}.opportunity_won_date)
+      end ;;
+  }
+
 #parameters{
   parameter: period_component {
     group_label: "Parameters"
