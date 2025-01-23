@@ -800,7 +800,7 @@
     https://deel.cloud.looker.com/dashboards/5856
     
     Please investigate!
-  query_path: alert_queries/ops/payments_alviere_payment_statements_limit.sql
+  query_path: alert_queries/fintech/payments_alviere_payment_statements_limit.sql
 
 - name: payroll_de_cycles_rejected
   owner: payroll
