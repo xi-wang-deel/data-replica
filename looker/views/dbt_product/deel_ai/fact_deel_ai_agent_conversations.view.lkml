@@ -299,6 +299,12 @@ view: fact_deel_ai_agent_conversations {
     description: "Flags if user accepts the suggestion to escalate to a support agent."
   }
 
+  dimension: is_negative_feedback {
+    type: yesno
+    sql: ${TABLE}.is_feedback_reviewed ;;
+    description: "Whether the feedback is negative"
+  }
+
   dimension: is_feedback_reviewed {
     type: yesno
     sql: ${TABLE}.is_feedback_reviewed ;;

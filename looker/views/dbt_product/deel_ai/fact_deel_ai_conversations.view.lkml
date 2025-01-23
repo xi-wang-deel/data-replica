@@ -202,6 +202,12 @@ sql_table_name:
     description: "GPT type used to generate the answer. NULL if OpenAI was not used to generate the answer"
   }
 
+  dimension: is_negative_feedback {
+    type: yesno
+    sql: ${TABLE}.is_feedback_reviewed ;;
+    description: "Whether the feedback is negative"
+  }
+
   dimension: is_feedback_reviewed {
     type: yesno
     sql: ${TABLE}.is_feedback_reviewed ;;
