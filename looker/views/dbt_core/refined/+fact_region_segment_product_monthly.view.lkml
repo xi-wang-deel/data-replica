@@ -42,6 +42,13 @@ view: +fact_region_segment_product_monthly {
     allowed_value: {value: "Active AE"}
   }
 
+  parameter: date_granularity_param {
+    type: unquoted
+    allowed_value: {value: "Monthly"}
+    allowed_value: {value: "Quarterly"}
+    allowed_value: {value: "Yearly"}
+  }
+
 
   dimension: selected_dimension {
     group_label: "Self Service"
@@ -132,6 +139,29 @@ view: +fact_region_segment_product_monthly {
     and ${primary_product_code} != ${default_value} ;;
     description: "Set to Yes to exclude default values, e.g. 'no_region_attributed'"
   }
+
+  dimension: date_granularity_dynamic {
+    group_label: "Dynamic Dimensions"
+    description: "Date field that can be set to a specified aggregate level via parameter selection."
+    label: "{%
+    if date_granularity_param._is_filtered and date_granularity_param._parameter_value == 'Quarterly' %}Quarters{%
+    elsif date_granularity_param._is_filtered and date_granularity_param._parameter_value == 'Yearly' %}Years{%
+    elsif date_granularity_param._is_filtered and date_granularity_param._parameter_value == 'Monthly' %}Months{%
+    else %}Date Granularity Dynamic{%
+    endif %}"
+    sql:
+    {% if date_granularity_param._parameter_value == 'Monthly' %}
+      ${reporting_month}
+    {% elsif date_granularity_param._parameter_value == 'Quarterly' %}
+      ${reporting_quarter}
+    {% elsif date_granularity_param._parameter_value == 'Yearly' %}
+      ${reporting_year}
+    {% else %}
+      ${reporting_month}
+    {% endif %} ;;
+  }
+
+
 
 # Non additive measures   ((product_selection._parameter_value == "'Business Unit'" or product_selection._parameter_value == "'Primary Product'")
 

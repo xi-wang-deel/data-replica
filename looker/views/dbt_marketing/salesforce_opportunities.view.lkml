@@ -395,9 +395,16 @@ view: salesforce_opportunities {
   }
 
   dimension: opportunity_type {
+    hidden: yes
     type: string
     sql: ${TABLE}."OPPORTUNITY_TYPE" ;;
     description: "Opportunity Type in Salesforce."
+  }
+
+  dimension: renewal_type {
+    type: string
+    sql:  case when ${opportunity_type} in ('Sales Led Renewal', 'Auto-Renewal') then ${opportunity_type} end ;;
+    description: "Populated when the opportunity type in Salesforce is Sales Led Renewal or Auto-Renewal."
   }
 
   dimension: opportunity_type_gtm {
