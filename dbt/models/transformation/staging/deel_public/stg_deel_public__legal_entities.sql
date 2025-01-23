@@ -44,7 +44,7 @@ with final as (
         le.payment_method,
         le.postaladdress['city']::string as postal_address_city,
         le.postaladdress['country']::string as postal_address_country,
-        le.postaladdress['province']::string as postal_address_province,
+        coalesce(le.postaladdress['province']::text, le.postaladdress['state']::text) as postal_address_province,
         le.postaladdress['street']::string as postal_address_street,
         le.postaladdress['zip']::string as postal_address_zip,
         le.handover_file_link,
