@@ -8,24 +8,24 @@ contractor / eor,other;we don’t use a contractor/eor provider,(other),(other),
 contractor / eor,deel;we don’t use a contractor/eor provider,deel,(other),3. competitor
 contractor / eor,atlas,atlas,(other),3. competitor
 contractor / eor,atlas;deel,atlas,(other),3. competitor
-contractor / eor,atlas;deel;globalization partners,(multiple),(other),3. competitor
-contractor / eor,atlas;deel;globalization partners;gusto;we don’t use a contractor/eor provider,gusto,gusto,4. major competitor
-contractor / eor,atlas;deel;globalization partners;we don’t use a contractor/eor provider,(multiple),(other),3. competitor
+contractor / eor,atlas;deel;globalization partners,globalization partners,globalization partners,4. major competitor
+contractor / eor,atlas;deel;globalization partners;gusto;we don’t use a contractor/eor provider,globalization partners,globalization partners,4. major competitor
+contractor / eor,atlas;deel;globalization partners;we don’t use a contractor/eor provider,globalization partners,globalization partners,4. major competitor
 contractor / eor,atlas;deel;we don’t use a contractor/eor provider,atlas,(other),3. competitor
 contractor / eor,atlas;globalization partners;gusto;we don’t use a contractor/eor provider,gusto,gusto,4. major competitor
 contractor / eor,atlas;globalization partners;we don’t use a contractor/eor provider,atlas,atlas,4. major competitor
 contractor / eor,atlas;remote,atlas,atlas,4. major competitor
 contractor / eor,atlas;we don’t use a contractor/eor provider,atlas,atlas,4. major competitor
-contractor / eor,deel;globalization partners,globalization partners,(other),3. competitor
+contractor / eor,deel;globalization partners,globalization partners,globalization partners,4. major competitor
 contractor / eor,deel;globalization partners;other;oyster;remote,oyster,oyster,4. major competitor
-contractor / eor,globalization partners,globalization partners,(other),3. competitor
+contractor / eor,globalization partners,globalization partners,globalization partners,4. major competitor
 contractor / eor,globalization partners;local vendor;remote,remote,remote,4. major competitor
-contractor / eor,globalization partners;other,globalization partners,(other),3. competitor
+contractor / eor,globalization partners;other,globalization partners,globalization partners,4. major competitor
 contractor / eor,globalization partners;oyster;papaya;remote;velocity global,oyster,oyster,4. major competitor
 contractor / eor,globalization partners;papaya;velocity global,papaya,papaya,4. major competitor
 contractor / eor,globalization partners;remote,remote,remote,4. major competitor
-contractor / eor,globalization partners;velocity global,(multiple),(other),3. competitor
-contractor / eor,globalization partners;workmotion,(multiple),(other),3. competitor
+contractor / eor,globalization partners;velocity global,globalization partners,globalization partners,4. major competitor
+contractor / eor,globalization partners;workmotion,globalization partners,globalization partners,4. major competitor
 contractor / eor,deel;gusto,gusto,gusto,4. major competitor
 contractor / eor,deel;gusto;other,gusto,gusto,4. major competitor
 contractor / eor,gusto,gusto,gusto,4. major competitor
@@ -57,9 +57,9 @@ contractor / eor,rippling;safeguard,rippling,rippling,4. major competitor
 contractor / eor,deel;safeguard,safeguard,(other),3. competitor
 contractor / eor,local vendor;safeguard,(multiple),(other),3. competitor
 contractor / eor,safeguard,safeguard,(other),3. competitor
-contractor / eor,deel;velocity global,velocity global,(other),3. competitor
-contractor / eor,velocity global,velocity global,(other),3. competitor
-contractor / eor,velocity global;workmotion,(multiple),(other),3. competitor
+contractor / eor,deel;velocity global,velocity global,velocity global,4. major competitor
+contractor / eor,velocity global,velocity global,velocity global,4. major competitor
+contractor / eor,velocity global;workmotion,velocity global,velocity global,4. major competitor
 contractor / eor,deel;workmotion,workmotion,(other),3. competitor
 contractor / eor,workmotion,workmotion,(other),3. competitor
 contractor / eor,deel,deel,deel,5. deel
@@ -209,8 +209,8 @@ dp,adp,adp,adp,4. major competitor
 dp,buk,buk,buk,4. major competitor
 dp,"buk, talana, local vendor",buk,buk,4. major competitor
 dp,gusto,gusto,gusto,4. major competitor
-dp,justworks,justworks,(other),3. competitor
-dp,paychex,paychex,(other),3. competitor
+dp,justworks,justworks,justworks,4. major competitor
+dp,paychex,paychex,paychex,4. major competitor
 dp,paycor,paycor,(other),3. competitor
 dp,paylocity,paylocity,(other),3. competitor
 dp,quickbooks + outsourced accountant + zelle,quickbooks,(other),3. competitor
@@ -221,7 +221,7 @@ dp,rippling,rippling,rippling,4. major competitor
 dp,rippling aso,rippling,rippling,4. major competitor
 dp,rippling payroll,rippling,rippling,4. major competitor
 dp,rippling peo,rippling,rippling,4. major competitor
-dp,trinet,trinet,(other),3. competitor
+dp,trinet,trinet,trinet,4. major competitor
 dp,workday,workday,workday,4. major competitor
 dp,zenefits,zenefits,zenefits,4. major competitor
 dp,deel payroll,deel,deel,5. deel
@@ -607,8 +607,8 @@ hris,zucchetti,zucchetti,(other),3. competitor
 hris,adp,adp,adp,4. major competitor
 hris,adp workforce now,adp,adp,4. major competitor
 hris,adpworkforcenow,adp,adp,4. major competitor
-hris,bamboo,bamboo,(other),3. competitor
-hris,bamboohr,bamboo,(other),3. competitor
+hris,bamboo,bamboo,bamboo,4. major competitor
+hris,bamboohr,bamboo,bamboo,4. major competitor
 hris,buk,buk,(other),3. competitor
 hris,hibob,hibob,(other),3. competitor
 hris,namely,namely,(other),3. competitor
