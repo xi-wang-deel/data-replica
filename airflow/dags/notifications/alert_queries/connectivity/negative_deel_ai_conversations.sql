@@ -17,11 +17,11 @@ with all_data as (
         a.chat_support_conversation_status,
         tickets.status,
         concat(
-            'https://wiki.deel.network/a/ai-conversations?conversation=',
+            'https://wiki.deel.network/a/ai-conversations/',
             cast(a.conversation_id as string)
         ) as open_deel_link,
         concat(
-            'letsdeel.zendesk.com/agent/tickets/',
+            'https://letsdeel.zendesk.com/agent/tickets/',
             cast(a.ticket_ids[0] as string)
         ) as zendesk_link,
         case
@@ -78,11 +78,9 @@ select
         '>\n\n',
         '👤 *Profile ID*: ',
         coalesce(cast(profile_id as text), 'N/A'),
+        '👤 *User Type*: ',
+        coalesce(cast(user_type as text), 'N/A'),
         '\n\n',
-
-        '**Links:**\n',
-        '- Deel: <', coalesce(cast(open_deel_link as text), 'N/A'), '>\n',
-        '- Zendesk: <', coalesce(cast(zendesk_link as text), 'N/A'), '>\n',
 
         '**Chat Context:**\n',
         '- Reason for Chat: ',
@@ -107,7 +105,12 @@ select
         '\n',
         '- *Current Zendesk Ticket Status*: ',
         coalesce(cast(status as text), 'N/A'),
-        '\n'
+        '\n\n',
+
+        '**Links:**\n',
+        '- Deel: <', coalesce(cast(open_deel_link as text), 'N/A'), '>\n',
+        '- Zendesk: <', coalesce(cast(zendesk_link as text), 'N/A'), '>\n'
+
     ) as slack_message
 
 from all_data
