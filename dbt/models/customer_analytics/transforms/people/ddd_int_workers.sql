@@ -67,6 +67,7 @@ hris_profiles as ( -- Get spine of all HRIS profiles
 final as ( -- Get all HRIS employments for Deel HRIS Profiles + add additional attributes
     select
         hp.hris_profile_oid as deel_people_id,
+        hp.hris_profile_id,
         hp.user_id,
         hp.organization_id,
         hp.organization_uuid,

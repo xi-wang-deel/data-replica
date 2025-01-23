@@ -155,3 +155,7 @@ Requst if of the line item approval flow
 {% docs stg_deel_public__hourly_report__hourly_report_uuid %}
 UUID of hourly report
 {% enddocs %}
+
+{% docs stg_deel_public__hourly_report__hourly_report_preset_id %}
+Unique Identifier of Hourly Report Preset
+{% enddocs %}

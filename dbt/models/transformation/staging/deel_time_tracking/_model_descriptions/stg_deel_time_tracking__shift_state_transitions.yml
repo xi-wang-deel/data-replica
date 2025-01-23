@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: stg_deel_time_tracking__shift_state_transitions
+    config:
+      group: eor
+    description:  |
+
+      Table storing all state transitions that occurred on a given shift
+
+    columns:
+
+      - name: shift_state_transition_id
+        description: |
+          {{ doc("stg_deel_time_tracking__shift_state_transitions__shift_state_transition_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: created_by_profile_id
+        description: |
+          {{ doc("stg_deel_time_tracking__shift_state_transitions__created_by_profile_id") }}
+
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_time_tracking__shift_state_transitions__public_id") }}
+
+      - name: shift_id
+        description: |
+          {{ doc("stg_deel_time_tracking__shift_state_transitions__shift_id") }}
+
+      - name: from_state
+        description: |
+          {{ doc("stg_deel_time_tracking__shift_state_transitions__from_state") }}
+
+      - name: profile_type
+        description: |
+          {{ doc("stg_deel_time_tracking__shift_state_transitions__profile_type") }}
+
+      - name: to_state
+        description: |
+          {{ doc("stg_deel_time_tracking__shift_state_transitions__to_state") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_time_tracking__shift_state_transitions__created_at") }}

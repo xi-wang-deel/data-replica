@@ -27,6 +27,7 @@ with final as (
         approval_request_id,
         shield_source_contract_id,
         shield_source_invoice_id,
+        hourly_report_preset_id,
 
         -- Strings
         description,

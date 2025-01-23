@@ -5,6 +5,7 @@ sources:
     database: RAW
     tables:
       - name: contracts
+      - name: shift_state_transitions
       - name: shifts
       - name: time_sheets
       - name: schedules
