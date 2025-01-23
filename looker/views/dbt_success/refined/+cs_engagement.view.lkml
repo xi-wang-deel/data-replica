@@ -281,8 +281,16 @@ view: +cs_engagement {
 
   measure: target_baseline_csm_engagement_framework_score_avg_scaled_pool {
     label: "Avg of Target Baseline CSM Engagement Portfolio Scores (Scaled Pooled)"
-    description: "Avg of target baseline engagement framework scores, calculated only for clients assigned to 'Scaled Pooled' or 'CSM Team' csm. Used for target score calculation"
-    sql: ${target_baseline_csm_engagement_framework_score_sum_scaled_pooled} / nullif(${total_active_clients_in_portfolio_scaled_pooled_end_last_quarter}, 0);;
+    description: "Avg of target baseline engagement framework scores (baseline is calculated at the end of the previous quarter), calculated only for clients assigned to 'Scaled Pooled' or 'CSM Team' csm. Used for target score calculation"
+    sql:
+    coalesce(
+      ${target_baseline_csm_engagement_framework_score_sum_scaled_pooled}
+      /
+      nullif(
+        ${total_active_clients_in_portfolio_scaled_pooled_end_last_quarter}
+      , 0)
+    ,0)
+    ;;
     type: number
     hidden: yes
     value_format_name: decimal_0
@@ -338,13 +346,51 @@ view: +cs_engagement {
     case
       when ${reporting_date} < '2025-01-01' then
         case
-          when ${target_baseline_csm_engagement_framework_score_sum}*1.2 / nullif(${total_active_clients_in_portfolio_end_last_quarter}, 0) > 4 then 4
-          else ${target_baseline_csm_engagement_framework_score_sum}*1.2 / nullif(${total_active_clients_in_portfolio_end_last_quarter}, 0)
+          when
+            ${target_baseline_csm_engagement_framework_score_sum} * 1.2
+            /
+            nullif(
+            ${total_active_clients_in_portfolio_end_last_quarter}
+            , 0)
+            > 4 then 4
+          else
+            ${target_baseline_csm_engagement_framework_score_sum} * 1.2
+            /
+            nullif(
+            ${total_active_clients_in_portfolio_end_last_quarter}
+            , 0)
         end
       when ${reporting_date} >= '2025-01-01' then
         case
-          when (ifnull(${total_active_clients_in_portfolio_scaled_pooled_end_last_quarter}, 0) * 1.3 * ifnull(${target_baseline_csm_engagement_framework_score_avg_scaled_pool}, 0) + ifnull(${total_active_clients_in_portfolio_senior_csm}, 0) * 3.5 + ifnull(${total_active_clients_in_portfolio_csm}, 0) * 2.75 + ifnull(${total_active_clients_in_portfolio_associate_csm}, 0) * 2.25) / nullif(ifnull(${total_active_clients_in_portfolio_scaled_pooled_end_last_quarter}, 0) + ifnull(${total_active_clients_in_portfolio_senior_csm}, 0) + ifnull(${total_active_clients_in_portfolio_csm}, 0) + ifnull(${total_active_clients_in_portfolio_associate_csm}, 0), 0) > 4 then 4
-          else (ifnull(${total_active_clients_in_portfolio_scaled_pooled_end_last_quarter}, 0) * 1.3 * ifnull(${target_baseline_csm_engagement_framework_score_avg_scaled_pool}, 0) + ifnull(${total_active_clients_in_portfolio_senior_csm}, 0) * 3.5 + ifnull(${total_active_clients_in_portfolio_csm}, 0) * 2.75 + ifnull(${total_active_clients_in_portfolio_associate_csm}, 0) * 2.25) / nullif(ifnull(${total_active_clients_in_portfolio_scaled_pooled_end_last_quarter}, 0) + ifnull(${total_active_clients_in_portfolio_senior_csm}, 0) + ifnull(${total_active_clients_in_portfolio_csm}, 0) + ifnull(${total_active_clients_in_portfolio_associate_csm}, 0), 0)
+          when
+            (
+              ${total_active_clients_in_portfolio_scaled_pooled_end_last_quarter} * 1.3 *            ${target_baseline_csm_engagement_framework_score_avg_scaled_pool}
+              + ${total_active_clients_in_portfolio_senior_csm} * 3.5
+              + ${total_active_clients_in_portfolio_csm} * 2.75
+              + ${total_active_clients_in_portfolio_associate_csm} * 2.25
+            )
+            /
+            nullif(
+              ${total_active_clients_in_portfolio_scaled_pooled_end_last_quarter}
+              + ${total_active_clients_in_portfolio_senior_csm}
+              + ${total_active_clients_in_portfolio_csm}
+              + ${total_active_clients_in_portfolio_associate_csm}
+            , 0)
+            > 4 then 4
+            else
+            (
+              ${total_active_clients_in_portfolio_scaled_pooled_end_last_quarter} * 1.3 *           ${target_baseline_csm_engagement_framework_score_avg_scaled_pool}
+              + ${total_active_clients_in_portfolio_senior_csm} * 3.5
+              + ${total_active_clients_in_portfolio_csm} * 2.75
+              + ${total_active_clients_in_portfolio_associate_csm} * 2.25
+            )
+            /
+            nullif(
+              ${total_active_clients_in_portfolio_scaled_pooled_end_last_quarter}
+              + ${total_active_clients_in_portfolio_senior_csm}
+              + ${total_active_clients_in_portfolio_csm}
+              + ${total_active_clients_in_portfolio_associate_csm}
+            , 0)
         end
     end
     ;;
