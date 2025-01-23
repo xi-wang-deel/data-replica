@@ -9,7 +9,15 @@
     )
 }}
 
-with contracts as (
+with contract_custom_fields as (
+    select
+        contract_id,
+        custom_fields
+    from {{ ref('ddd_int_custom_fields') }}
+    where type = 'contract_id'
+),
+
+contracts as (
 
     select
         c.contract_id,
@@ -315,14 +323,15 @@ final as (
         m.expected_end_date,
         m.actual_end_date,
         m.end_date,
-        m.created_at
+        m.created_at,
+        ccf.custom_fields
     from contracts as c
         left join all_milestones as m
             on c.contract_id = m.contract_id
         left join {{ ref('stg_deel_public__teams') }} as teams
             on c.team_id = teams.team_id
-
-
+        left join contract_custom_fields as ccf
+            on c.contract_id = ccf.contract_id
 )
 
 select *

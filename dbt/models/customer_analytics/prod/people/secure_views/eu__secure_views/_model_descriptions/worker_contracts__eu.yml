@@ -162,3 +162,7 @@ models:
       - name: contract_type
         description: |
           {{ doc("ddd_int_worker_contracts__contract_type") }}
+
+      - name: custom_fields
+        description: |
+          {{ doc("ddd_int_custom_fields__custom_fields") }}  

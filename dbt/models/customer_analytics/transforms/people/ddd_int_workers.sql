@@ -20,6 +20,14 @@ with direct_managers as (
     qualify row_number() over (partition by hr.child_hris_profile_id order by hr.created_at desc) = 1
 ),
 
+hris_custom_fields as (
+    select
+        hris_profile_id,
+        custom_fields
+    from {{ ref('ddd_int_custom_fields') }}
+    where type = 'hris_profile'
+),
+
 hris_profiles as ( -- Get spine of all HRIS profiles
     select
         hp.hris_profile_id,
@@ -30,6 +38,7 @@ hris_profiles as ( -- Get spine of all HRIS profiles
         hp.address_id,
         hp.worker_id,
         hp.zavvy_company_user_id,
+        hp.external_id,
 
         hp.first_name as legal_first_name,
         hp.middle_name as legal_middle_name,
@@ -74,6 +83,7 @@ final as ( -- Get all HRIS employments for Deel HRIS Profiles + add additional a
         hp.address_id,
         hp.worker_id,
         hp.zavvy_company_user_id,
+        hp.external_id,
         c.hris_employment_id,
         c.contract_oid,
         c.team_id,
@@ -157,7 +167,10 @@ final as ( -- Get all HRIS employments for Deel HRIS Profiles + add additional a
             when hp.start_date > current_date or hp.start_date is null then 0
             when c.termination_end_date is null or c.termination_end_date > current_date then datediff(day, hp.start_date, current_date)
             when c.termination_end_date <= current_date then datediff(day, hp.start_date, c.termination_end_date)
-        end) / 365) as tenure_years
+        end) / 365) as tenure_years,
+
+        -- Custom Fields
+        hcp.custom_fields
 
     from hris_profiles as hp
         left join {{ ref('ddd_int_worker_contracts') }} as c
@@ -166,6 +179,8 @@ final as ( -- Get all HRIS employments for Deel HRIS Profiles + add additional a
             on c.contractor_profile_id = p.profile_id
         left join {{ ref('stg_deel_public__addresses') }} as a
             on hp.address_id = a.address_id
+        left join hris_custom_fields as hcp
+            on hp.hris_profile_id = hcp.hris_profile_id
     qualify row_number() over (partition by hp.hris_profile_id order by c.is_primary_employment desc nulls last, c.created_at desc) = 1
 )
 

@@ -16,6 +16,10 @@ Related id to the organization table. Unique identifier of an organization.
 User id to profile table
 {% enddocs %}
 
+{% docs deel_public_hris_profiles__external_id %}
+External ID provided by customer to point to 3rd party system of record
+{% enddocs %}
+
 {% docs deel_public_hris_profiles__first_name %}
 First name of user
 {% enddocs %}

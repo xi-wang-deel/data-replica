@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: stg_deel_public__hris_profiles_custom_fields
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the raw.deel_public.hris_profiles_custom_fields source for downstream data modeling.
+    columns:
+      - name: hris_profiles_custom_field_id
+        description: |
+          {{ doc("stg_deel_public__hris_profiles_custom_fields__hris_profiles_custom_field_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: hris_profile_id
+        description: |
+          {{ doc("stg_deel_public__hris_profiles_custom_fields__hris_profile_id") }}
+      
+      - name: custom_field_id
+        description: |
+          {{ doc("stg_deel_public__hris_profiles_custom_fields__custom_field_id") }}
+      
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_public__hris_profiles_custom_fields__public_id") }}
+      
+      - name: hris_profiles_custom_field_id
+        description: |
+          {{ doc("stg_deel_public__hris_profiles_custom_fields__id") }}
+      
+      - name: value
+        description: |
+          {{ doc("stg_deel_public__hris_profiles_custom_fields__value") }}
+      
+      - name: raw_value
+        description: |
+          {{ doc("stg_deel_public__hris_profiles_custom_fields__raw_value") }}
+      
+      - name: numeric_value
+        description: |
+          {{ doc("stg_deel_public__hris_profiles_custom_fields__numeric_value") }}
+      
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("stg_deel_public__hris_profiles_custom_fields___fivetran_deleted") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_public__hris_profiles_custom_fields___fivetran_synced") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__hris_profiles_custom_fields__created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__hris_profiles_custom_fields__updated_at") }}
+      

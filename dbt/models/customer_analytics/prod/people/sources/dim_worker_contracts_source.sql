@@ -44,7 +44,8 @@ with final as (
         expected_end_date,
         actual_end_date,
         end_date,
-        created_at
+        created_at,
+        custom_fields
     from {{ ref('ddd_int_worker_contracts') }}
     where organization_id is not null
 

@@ -22,6 +22,10 @@ models:
         description: |
           {{ doc('ddd_int_employment_terms__worker_id') }}
 
+      - name: external_id
+        description: |
+          {{ doc('deel_public_hris_profiles__external_id') }}
+
       - name: hris_employment_id
         description: |
           {{ doc('ddd_int_employment_terms__hris_employment_id') }}
@@ -299,4 +303,7 @@ models:
       - name: annualized_compensation_estimated
         description: |
           {{ doc("ddd_int_employment_terms__annualized_compensation_estimated") }}
-          
+
+      - name: custom_fields
+        description: |
+          {{ doc("ddd_int_custom_fields__custom_fields") }}          

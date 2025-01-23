@@ -17,6 +17,7 @@ with final as (
         slack_user_id,
         worker_id,
         zavvy_company_user_id,
+        external_id,
         address_id,
         first_name,
         middle_name,

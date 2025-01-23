@@ -28,6 +28,10 @@ models:
         description: |
           {{ doc("deel_public_hris_profiles__user_id") }}
 
+      - name: external_id
+        description: |
+          {{ doc("deel_public_hris_profiles__external_id") }}
+
       - name: first_name
         description: |
           {{ doc("deel_public_hris_profiles__first_name") }}

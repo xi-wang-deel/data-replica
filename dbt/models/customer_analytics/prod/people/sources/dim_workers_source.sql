@@ -38,6 +38,7 @@ final as (
         he.client_legal_entity_id,
         he.organization_uuid as organization_id,
         he.team_id,
+        he.external_id,
         he.contract_oid as contract_id,
 
         -- Identity Fields
@@ -110,7 +111,10 @@ final as (
         -- Putting termination information in a dim_terminations table instead
 
         -- Work Location
-        he.timezone
+        he.timezone,
+
+        -- Custom Fields
+        he.custom_fields
 
     from hris_employees as he
         left join direct_report_count as drc
