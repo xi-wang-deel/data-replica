@@ -51,6 +51,7 @@ final as (
         coalesce(hp.value, ccf.value, cf.filed_values) as field_value,
         coalesce(hp.created_at, ccf.created_at, cf.created_at) as value_created_at,
         coalesce(cfc.custom_field_id is not null, false) as is_country_specific_field,
+        coalesce(hp.hris_profile_id, c.hris_profile_id) as custom_field_worker_hris_profile_id,
         cf.created_at,
         cf.updated_at
     from
@@ -63,6 +64,8 @@ final as (
             on cf.custom_field_id = cfc.custom_field_id
         left join hris_worker_types as hwt
             on hp.hris_profile_id = hwt.hris_profile_id
+        left join {{ ref('int_contracts') }} as c
+            on ccf.contract_id = c.contract_id
 )
 
 select *

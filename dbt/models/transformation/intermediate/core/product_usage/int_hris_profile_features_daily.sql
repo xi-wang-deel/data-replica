@@ -18,8 +18,8 @@ with daily_hris_profile_spine as ( -- import date / hris_profile_id values for d
         iac.organization_id,
 
         -- Example Flags that might be helpful
-        ihp.is_hris_profile_active
-
+        ihp.is_hris_profile_active,
+        count(case when iac.is_active_on_date then iac.contract_id end) as count_active_contracts_on_date
     from {{ ref('int_contract_activity_daily') }} as iac
         left join {{ ref('int_hris_profiles') }} as ihp
             on iac.hris_profile_id = ihp.hris_profile_id
@@ -69,6 +69,26 @@ equity__eor_equity_enabled_profiles as (
     group by all
 ),
 
+hr__workers_using_custom_fields_w_value as ( -- CTE for hris_profiles with filled custom fields
+    select
+        spine.reporting_date::date as start_date,
+        spine.reporting_date::date as end_date,
+        spine.hris_profile_id,
+        'hr' as feature_category,
+        'deel_hr_custom_fields' as feature_name,
+        'workers_using_custom_fields_w_value' as metric_name,
+        1 as metric_result
+    from {{ ref('int_deel_hr_custom_field_usage') }} as cf
+        inner join daily_hris_profile_spine as spine
+            on
+                spine.hris_profile_id = cf.custom_field_worker_hris_profile_id
+                and cf.value_created_at <= spine.reporting_date
+    where
+        cf.field_value is not null
+        and spine.count_active_contracts_on_date > 0
+    group by all
+),
+
 hris_profile_feature_union as ( -- Union all profile feature CTE's into one table
     select *
     from ai_misclassification_assessment__count_misclassification_assessments
@@ -82,6 +102,11 @@ hris_profile_feature_union as ( -- Union all profile feature CTE's into one tabl
 
     select *
     from equity__eor_equity_enabled_profiles
+
+    union all
+
+    select *
+    from hr__workers_using_custom_fields_w_value
 ),
 
 final as ( -- Join daily_profile_spine to the profile features union cte

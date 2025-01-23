@@ -51,3 +51,7 @@ models:
       - name: value_created_at
         description: |
           {{ doc("int_deel_hr_custom_field_usage__value_created_at") }}
+
+      - name: custom_field_worker_hris_profile_id
+        description: |
+          {{ doc("int_deel_hr_custom_field_usage__custom_field_worker_hris_profile_id") }}          

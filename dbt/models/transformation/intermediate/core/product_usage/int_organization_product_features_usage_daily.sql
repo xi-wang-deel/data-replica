@@ -2158,11 +2158,11 @@ hr__deel_hr_custom_fields__cte1 as (
         acc.organization_id::string as organization_id,
         'hr' as feature_category,
         'deel_hr_custom_fields' as feature_name,
-        'count_contracts_using_custom_fields_w_value' as input_metric_1_name,
-        'total_contracts_active' as input_metric_2_name,
-        'pct_contracts_using_custom_fields_w_value' as output_metric_name_1,
-        coalesce(iofd.metric_result, 0) as input_metric_1,
-        acc.total_contracts_active as input_metric_2,
+        'count_workers_using_custom_fields_w_value' as input_metric_1_name,
+        'total_hris_profiles_with_contract_active' as input_metric_2_name,
+        'pct_workers_using_custom_fields_w_value' as output_metric_name_1,
+        coalesce(count(distinct ihpfd.hris_profile_id), 0) as input_metric_1,
+        max(acc.hris_profiles_with_contract_active) as input_metric_2,
         input_metric_1 / input_metric_2 as output_metric,
         case
             when output_metric != 0 and output_metric < .10 then 'early_adoption'
@@ -2171,12 +2171,13 @@ hr__deel_hr_custom_fields__cte1 as (
         end as adoption_status,
         coalesce(adoption_status = 'adopted', false) as is_adopted
     from active_contract_counts as acc
-        left join {{ ref('int_organization_features_daily') }} as iofd
+        left join {{ ref('int_hris_profile_features_daily') }} as ihpfd
             on
-                acc.organization_id = iofd.organization_id
-                and acc.date = iofd.reporting_date
-                and iofd.feature_name = 'deel_hr_custom_fields'
-    where acc.total_contracts_active > 0
+                acc.organization_id = ihpfd.organization_id
+                and acc.date = ihpfd.reporting_date
+                and ihpfd.feature_name = 'deel_hr_custom_fields'
+                and ihpfd.metric_result = 1
+    where acc.hris_profiles_with_contract_active > 0
     group by all
 ),
 

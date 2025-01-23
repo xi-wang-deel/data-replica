@@ -616,7 +616,7 @@ hr__count_dashboard_usage_30d as (
                 events.event_at::date as event_date
             from {{ ref('int_amplitude_events') }} as events
                 left join {{ ref('stg_deel_public__organizations') }} as org
-                    on events.organization_uuid = org.organization_uuid
+                    on org.organization_uuid = events.organization_uuid
             where
                 ((
                     contains(lower(events.page_url), 'analytics')
@@ -942,20 +942,6 @@ hr__count_orgs_w_deel_hr_setup_date as (
     group by all
 ),
 
-hr__count_contracts_using_custom_fields_w_value as (
-    select
-        min(value_created_at) as start_date,
-        current_date as end_date,
-        organization_id,
-        'hr' as feature_category,
-        'deel_hr_custom_fields' as feature_name,
-        'count_contracts_using_custom_fields_w_value' as metric_name,
-        count(distinct contract_id) as metric_result
-    from {{ ref('int_deel_hr_custom_field_usage') }}
-    where field_value is not null
-    group by all
-),
-
 peo__is_peo_autopayroll_activated as (
     select
         min(flows.created_at)::date as start_date,
@@ -1200,11 +1186,6 @@ organization_feature_union as ( -- Union all organization feature CTE's into one
 
     select *
     from hr__count_orgs_w_deel_hr_setup_date
-
-    union all
-
-    select *
-    from hr__count_contracts_using_custom_fields_w_value
 
     union all
 

@@ -310,7 +310,7 @@ view: +fact_organization_product_features_usage_monthly {
           when ${output_metric_name} = 'count_contracts_w_bgc_request_softcheck_last_3_contracts' then 'Count contracts with BGC request for soft check - out of last 3 contracts'
           when ${output_metric_name} = 'count_contracts_w_bgc_request_us_criminal_record_check_tier_1_last_3_contracts' then 'Count contracts with BGC request for US criminal record check (Tier 1) - out of last 3 contracts'
           when ${output_metric_name} = 'count_contracts_w_bgc_request_us_criminal_record_check_tier_3_last_3_contracts' then 'Count contracts with BGC request for US criminal record check (Tier 3) - out of last 3 contracts'
-          when ${output_metric_name} = 'pct_contracts_using_custom_fields_w_value' then '% of contracts using custom fields with a value'
+          when ${output_metric_name} = 'pct_workers_using_custom_fields_w_value' then '% of workers using custom fields with a value'
           when ${output_metric_name} = 'pct_orgs_w_deel_hr_setup_date' then '% of organizations with Deel HR setup date'
           when ${output_metric_name} = 'pct_profiles_w_documents_engagements_last_180d' then '% of profiles with documents in engagements in the last 180 days'
           when ${output_metric_name} = 'pct_count_ic_profiles_used_early_withdrawal' then '% of IC profiles used for early withdrawal'
