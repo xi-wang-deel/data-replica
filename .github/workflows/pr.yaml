@@ -247,6 +247,14 @@ jobs:
           eval "$DBT_CLONE_CMD"
           echo "$DBT_RUN_CMD"
           eval "$DBT_RUN_CMD"
+      
+      - name: Grant Privileges on PRDBs
+        run: |
+          # The Deel Admin Panel Integration role needs to access the DBT_CLIENT_INTELLIGENCE_HUB schema to run QA tests
+          # in the UI.
+          schema=$SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB.DBT_CLIENT_INTELLIGENCE_HUB
+          role=DEEL_ADMIN_PANEL_INTEGRATION
+          python3 orchestration/dbt_test/grant_permissions_prdb.py $schema $role
 
       - name: dbt runtime check
         run: |
