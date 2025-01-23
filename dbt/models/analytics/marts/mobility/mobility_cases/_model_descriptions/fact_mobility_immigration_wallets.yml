@@ -18,7 +18,7 @@ models:
 
       - name: case_id
         description: |
-          {{ doc("fact_mobility_cases__case_id") }}
+          {{ doc("int_mobility_cases__case_id") }}
 
       - name: document_id
         description: |

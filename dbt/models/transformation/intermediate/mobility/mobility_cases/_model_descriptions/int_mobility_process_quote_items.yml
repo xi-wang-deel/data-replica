@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: int_mobility_process_quote_items
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+        Dev Owner: Vladimir Kosmala - Mobility Team
+        Table that contains data on mobility process quotes and invoices
+
+    columns:
+      - name: quote_item_id
+        description: |
+          {{ doc("stg_deel_mobility__process_quote_items__quote_item_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: quote_id
+        description: |
+          {{ doc("deel_mobility_quote_item__quote_id") }}
+
+      - name: quote_item_amount
+        description: |
+          {{ doc("int_mobility_process_quote_items__quote_item_amount") }}
+
+      - name: quote_item_usd_amount
+        description: |
+          {{ doc("int_mobility_process_quote_items__quote_item_amount") }}
+
+      - name: quote_item_created_at
+        description: |
+          {{ doc("deel_mobility_quote_item__created_at") }}
+
+      - name: quote_item_type_name
+        description: |
+          {{ doc("deel_mobility_quote_item_type__name") }}
+
+      - name: quote_item_type_description
+        description: |
+          {{ doc("deel_mobility_quote_item_type__description") }}
+
+      - name: quote_item_type_report_type
+        description: |
+          {{ doc("deel_mobility_quote_item_type__report_type") }}

@@ -30,7 +30,7 @@ models:
 
       - name: process_id
         description: |
-          {{ doc("fact_mobility_processes__process_id") }}
+          {{ doc("int_mobility_processes__process_id") }}
 
       - name: created_at
         description: |

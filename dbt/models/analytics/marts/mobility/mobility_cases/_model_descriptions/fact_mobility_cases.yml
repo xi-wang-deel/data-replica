@@ -11,139 +11,139 @@ models:
     columns:
       - name: case_id
         description: |
-          {{ doc("fact_mobility_cases__case_id") }}
+          {{ doc("int_mobility_cases__case_id") }}
         data_tests:
           - unique
           - not_null
 
       - name: contract_oid
         description: |
-          {{ doc("fact_mobility_cases__contract_oid") }}
+          {{ doc("int_mobility_cases__contract_oid") }}
 
       - name: paralegal_agent_id
         description: |
-          {{ doc("fact_mobility_cases__paralegal_agent_id") }}
+          {{ doc("int_mobility_cases__paralegal_agent_id") }}
 
       - name: applicant_id
         description: |
-          {{ doc("fact_mobility_cases__applicant_id") }}
+          {{ doc("int_mobility_cases__applicant_id") }}
 
       - name: new_case_id
         description: |
-          {{ doc("fact_mobility_cases__new_case_id") }}
+          {{ doc("int_mobility_cases__new_case_id") }}
 
       - name: organization_id
         description: |
-          {{ doc("fact_mobility_cases__organization_id") }}
+          {{ doc("int_mobility_cases__organization_id") }}
 
       - name: paralegal_agent
         description: |
-          {{ doc("fact_mobility_cases__paralegal_agent") }}
+          {{ doc("int_mobility_cases__paralegal_agent") }}
 
       - name: updated_by_id
         description: |
-          {{ doc("fact_mobility_cases__updated_by_id") }}
+          {{ doc("int_mobility_cases__updated_by_id") }}
 
       - name: case_type_name
         description: |
-          {{ doc("fact_mobility_cases__case_type_name") }}
+          {{ doc("int_mobility_cases__case_type_name") }}
 
       - name: closure_note
         description: |
-          {{ doc("fact_mobility_cases__closure_note") }}
+          {{ doc("int_mobility_cases__closure_note") }}
 
       - name: closure_reason_type
         description: |
-          {{ doc("fact_mobility_cases__closure_reason_type") }}
+          {{ doc("int_mobility_cases__closure_reason_type") }}
 
       - name: country
         description: |
-          {{ doc("fact_mobility_cases__country") }}
+          {{ doc("int_mobility_cases__country") }}
 
       - name: days_to_close
         description: |
-          {{ doc("fact_mobility_cases__days_to_close") }}
+          {{ doc("int_mobility_cases__days_to_close") }}
 
-      - name: fact_region
+      - name: int_region
         description: |
-          {{ doc("fact_mobility_cases__fact_region") }}
+          {{ doc("int_mobility_cases__int_region") }}
 
       - name: has_new_case
         description: |
-          {{ doc("fact_mobility_cases__has_new_case") }}
+          {{ doc("int_mobility_cases__has_new_case") }}
 
       - name: is_onboarding
         description: |
-          {{ doc("fact_mobility_cases__is_onboarding") }}
+          {{ doc("int_mobility_cases__is_onboarding") }}
 
       - name: new_case_type_name
         description: |
-          {{ doc("fact_mobility_cases__new_case_type_name") }}
+          {{ doc("int_mobility_cases__new_case_type_name") }}
 
       - name: status
         description: |
-          {{ doc("fact_mobility_cases__status") }}
+          {{ doc("int_mobility_cases__status") }}
 
       - name: sub_region
         description: |
-          {{ doc("fact_mobility_cases__sub_region") }}
+          {{ doc("int_mobility_cases__sub_region") }}
 
       - name: closed_at
         description: |
-          {{ doc("fact_mobility_cases__closed_at") }}
+          {{ doc("int_mobility_cases__closed_at") }}
 
       - name: created_at
         description: |
-          {{ doc("fact_mobility_cases__created_at") }}
+          {{ doc("int_mobility_cases__created_at") }}
 
       - name: days_difference_to_expected_completion_date
         description: |
-          {{ doc("fact_mobility_cases__days_difference_to_expected_completion_date") }}
+          {{ doc("int_mobility_cases__days_difference_to_expected_completion_date") }}
 
       - name: expected_completion_date
         description: |
-          {{ doc("fact_mobility_cases__expected_completion_date") }}
+          {{ doc("int_mobility_cases__expected_completion_date") }}
 
       - name: updated_at
         description: |
-          {{ doc("fact_mobility_cases__updated_at") }}
+          {{ doc("int_mobility_cases__updated_at") }}
 
       - name: action_user_types
         description: |
-          {{ doc("fact_mobility_cases__action_user_types") }}
+          {{ doc("int_mobility_cases__action_user_types") }}
 
       - name: action_form_names
         description: |
-          {{ doc("fact_mobility_cases__action_form_names") }}
+          {{ doc("int_mobility_cases__action_form_names") }}
 
       - name: action_types
         description: |
-          {{ doc("fact_mobility_cases__action_types") }}
+          {{ doc("int_mobility_cases__action_types") }}
 
       - name: ae_agent_name
         description: |
-          {{ doc("fact_mobility_cases__ae_agent_name") }}
+          {{ doc("int_mobility_cases__ae_agent_name") }}
 
       - name: gsc_agent_name
         description: |
-          {{ doc("fact_mobility_cases__gsc_agent_name") }}
+          {{ doc("int_mobility_cases__gsc_agent_name") }}
 
       - name: paralegal_agent_name
         description: |
-          {{ doc("fact_mobility_cases__paralegal_agent_name") }}
+          {{ doc("int_mobility_cases__paralegal_agent_name") }}
 
       - name: attorney_agent_name
         description: |
-          {{ doc("fact_mobility_cases__attorney_agent_name") }}
+          {{ doc("int_mobility_cases__attorney_agent_name") }}
 
       - name: print_ship_agent_name
         description: |
-          {{ doc("fact_mobility_cases__print_ship_agent_name") }}
+          {{ doc("int_mobility_cases__print_ship_agent_name") }}
 
       - name: shipped_at
         description: |
-          {{ doc("fact_mobility_cases__shipped_at") }}
+          {{ doc("int_mobility_cases__shipped_at") }}
 
       - name: applicant_name
         description: |
-          {{ doc("fact_mobility_cases__applicant_name") }}
+          {{ doc("int_mobility_cases__applicant_name") }}

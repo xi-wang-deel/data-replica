@@ -1,113 +1,113 @@
-# fact_mobility_processes
+# int_mobility_processes
 
-{% docs fact_mobility_processes__agent_id %}
+{% docs int_mobility_processes__agent_id %}
 ID of the agent assigned to the case
 {% enddocs %}
 
-{% docs fact_mobility_processes__csm_agent_id %}
+{% docs int_mobility_processes__csm_agent_id %}
 Id of the CSM Agent supporting the process"
 {% enddocs %}
 
-{% docs fact_mobility_processes__gm_agent_id %}
+{% docs int_mobility_processes__gm_agent_id %}
 Id of the GM Agent supporting the process"
 {% enddocs %}
 
-{% docs fact_mobility_processes__hrx_agent_id %}
+{% docs int_mobility_processes__hrx_agent_id %}
 Id of the HRX Agent supporting the process"
 {% enddocs %}
 
-{% docs fact_mobility_processes__last_status_changed_by_id %}
+{% docs int_mobility_processes__last_status_changed_by_id %}
 id of the agent in charge of changing the last status of the process
 {% enddocs %}
 
-{% docs fact_mobility_processes__process_id %}
+{% docs int_mobility_processes__process_id %}
 Unique ID for the record
 {% enddocs %}
 
-{% docs fact_mobility_processes__is_closed %}
+{% docs int_mobility_processes__is_closed %}
 Boolean for the process being closed
 {% enddocs %}
 
-{% docs fact_mobility_processes__minutes_in_application_preparation %}
+{% docs int_mobility_processes__minutes_in_application_preparation %}
 minutes the process spent in application preparation stage
 {% enddocs %}
 
-{% docs fact_mobility_processes__minutes_in_awaiting_applicant %}
+{% docs int_mobility_processes__minutes_in_awaiting_applicant %}
 minutes the process spent in awaiting applicant stage
 {% enddocs %}
 
-{% docs fact_mobility_processes__minutes_in_awaiting_documents %}
+{% docs int_mobility_processes__minutes_in_awaiting_documents %}
 minutes the process spent in awaiting documents stage
 {% enddocs %}
 
-{% docs fact_mobility_processes__minutes_in_awaiting_information %}
+{% docs int_mobility_processes__minutes_in_awaiting_information %}
 minutes the process spent in awaiting information stage
 {% enddocs %}
 
-{% docs fact_mobility_processes__minutes_in_document_review %}
+{% docs int_mobility_processes__minutes_in_document_review %}
 minutes the process spent in document review stage
 {% enddocs %}
 
-{% docs fact_mobility_processes__minutes_in_eligible %}
+{% docs int_mobility_processes__minutes_in_eligible %}
 minutes the process spent in eligible stage
 {% enddocs %}
 
-{% docs fact_mobility_processes__minutes_in_in_review %}
+{% docs int_mobility_processes__minutes_in_in_review %}
 minutes the process spent in in review stage
 {% enddocs %}
 
-{% docs fact_mobility_processes__minutes_in_local_procedures %}
+{% docs int_mobility_processes__minutes_in_local_procedures %}
 minutes the process spent in local procedures stage
 {% enddocs %}
 
-{% docs fact_mobility_processes__minutes_in_new %}
+{% docs int_mobility_processes__minutes_in_new %}
 minutes the process spent in new stage
 {% enddocs %}
 
-{% docs fact_mobility_processes__minutes_in_progress %}
+{% docs int_mobility_processes__minutes_in_progress %}
 minutes that passed between the process open date and the current date or the closed date whichever is sooner
 {% enddocs %}
 
-{% docs fact_mobility_processes__minutes_in_with_authorities %}
+{% docs int_mobility_processes__minutes_in_with_authorities %}
 minutes the process spent in with authorities stage
 {% enddocs %}
 
-{% docs fact_mobility_processes__process_status_kind %}
+{% docs int_mobility_processes__process_status_kind %}
 Process Status kind
 {% enddocs %}
 
-{% docs fact_mobility_processes__process_status_name %}
+{% docs int_mobility_processes__process_status_name %}
 Name of the process status
 {% enddocs %}
 
-{% docs fact_mobility_processes__process_type_name %}
+{% docs int_mobility_processes__process_type_name %}
 Name of the process type
 {% enddocs %}
 
-{% docs fact_mobility_processes__rejection_additional_details %}
+{% docs int_mobility_processes__rejection_additional_details %}
 Additional explanation as to why the process was rejected
 {% enddocs %}
 
-{% docs fact_mobility_processes__rejection_reason %}
+{% docs int_mobility_processes__rejection_reason %}
 Reason for process rejection
 {% enddocs %}
 
-{% docs fact_mobility_processes__closed_at %}
+{% docs int_mobility_processes__closed_at %}
 timestamp for record closure
 {% enddocs %}
 
-{% docs fact_mobility_processes__created_at %}
+{% docs int_mobility_processes__created_at %}
 Timestamp for record creation
 {% enddocs %}
 
-{% docs fact_mobility_processes__expected_completion_date %}
+{% docs int_mobility_processes__expected_completion_date %}
 Expected date for the completion of the process
 {% enddocs %}
 
-{% docs fact_mobility_processes__last_status_change_at %}
+{% docs int_mobility_processes__last_status_change_at %}
 Timestamp for the record last updated status
 {% enddocs %}
 
-{% docs fact_mobility_processes__updated_at %}
+{% docs int_mobility_processes__updated_at %}
 Timestamp for record last updated time
 {% enddocs %}

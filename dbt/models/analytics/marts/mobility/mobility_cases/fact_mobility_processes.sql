@@ -2,7 +2,7 @@
 
 {{
   config(
-    materialized = 'table',
+    materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'mobility',
     unique_key = 'process_id',
@@ -10,85 +10,66 @@
   )
 }}
 
-{% set statuses = dbt_utils.get_column_values(
-        table=ref('int_mobility_process_stage_duration'),
-        column='process_status_name',
-        where="is_last_stage = false",
-        default=['None']
-) %}
-
-with status_duration as (
+with final as (
     select
         process_id,
-        {% for status in statuses %}
-            sum(case when process_status_name = '{{ status }}' then minutes_in_status end) as minutes_in_{{ status }},
-        {% endfor %}
-        sum(minutes_in_status) as minutes_in_progress
-    from {{ ref('int_mobility_process_stage_duration') }}
-    where is_last_stage = false
-    group by 1
-),
+        case_id,
+        agent_id,
+        hrx_agent_id,
+        gm_agent_id,
+        csm_agent_id,
+        document_type_id,
+        legal_entity_id,
+        last_status_changed_by_id,
 
-final as (
-    select
-        -- ids
-        process.process_id,
-        process.case_id,
-        process.agent_id,
-        process.hrx_agent_id,
-        process.gm_agent_id,
-        process.csm_agent_id,
-        hrx_prof.signature as hrx_agent,
-        gm_prof.signature as gm_agent,
-        csm_prof.signature as csm_agent,
-        process.document_type_id,
-        process.legal_entity_id,
+        hrx_agent,
+        gm_agent,
+        csm_agent,
+        process_status_name,
+        process_status_kind,
+        process_type_name,
+        rejection_reason,
+        rejection_additional_details,
 
-        -- process status data
-        updates.updated_at as last_status_change_at,
-        updates.created_by_id as last_status_changed_by_id,
-        status.process_status_name,
-        status.process_status_kind,
-        contains(lower(status.process_status_kind), 'final') as is_closed,
-        lower(status.process_status_name) = 'approved' as is_approved,
-        lower(status.process_status_name) = 'rejected' as is_rejected,
+        minutes_in_in_review,
+        minutes_in_awaiting_documents,
+        minutes_in_awaiting_information,
+        minutes_in_eligible,
+        minutes_in_new,
+        minutes_in_application_preparation,
+        minutes_in_document_review,
+        minutes_in_with_authorities,
+        minutes_in_local_procedures,
+        minutes_in_information_intake,
+        minutes_in_processing_request,
+        minutes_in_application_shipped,
+        minutes_in_intake_review,
+        minutes_in_case_strategy_drafting,
+        minutes_in_in_progress,
+        minutes_in_application_shipping,
+        minutes_in_application_client_review,
+        minutes_in_application_attorney_review,
+        minutes_in_case_strategy_attorney_review,
+        minutes_in_final_attorney_review,
+        minutes_in_case_strategy_client_review,
+        minutes_in_application_review,
 
-        -- other data
-        types.process_type_name,
-        process.rejection_reason,
-        process.rejection_additional_details,
-        process.rfe_deadline_date is not null as has_rfe,
-        is_closed and process.updated_at < process.expected_completion_date as is_completed_before_eta,
+        is_closed,
+        is_approved,
+        is_rejected,
+        is_completed_before_eta,
+        has_rfe,
 
-        -- process status duration data
-        {% for status in statuses %}
-            status_duration.minutes_in_{{ status }},
-        {% endfor %}
+        expected_completion_date,
+        rfe_deadline_date,
 
-        -- dates & times
-        process.expected_completion_date,
-        process.rfe_deadline_date,
-        process.deleted_at,
-        process.created_at,
-        process.updated_at,
-        case when is_closed then process.updated_at end as closed_at,
-        status_duration.minutes_in_progress
+        last_status_change_at,
+        deleted_at,
+        created_at,
+        updated_at,
+        closed_at
 
-    from {{ ref('stg_deel_mobility__processes') }} as process
-        left join {{ ref('stg_deel_mobility__process_types') }} as types
-            on process.process_type_id = types.process_type_id
-        left join {{ ref('stg_deel_mobility__process_status_updates') }} as updates
-            on process.last_process_status_update_id = updates.process_status_update_id
-        left join {{ ref('stg_deel_mobility__process_statuses') }} as status
-            on updates.process_status_id = status.process_status_id
-        left join status_duration
-            on process.process_id = status_duration.process_id
-        left join {{ ref('stg_deel_public__profile') }} as hrx_prof
-            on process.hrx_agent_id = hrx_prof.profile_uuid
-        left join {{ ref('stg_deel_public__profile') }} as gm_prof
-            on process.gm_agent_id = gm_prof.profile_uuid
-        left join {{ ref('stg_deel_public__profile') }} as csm_prof
-            on process.csm_agent_id = csm_prof.profile_uuid
+    from {{ ref('int_mobility_processes') }}
 )
 
 select * from final

@@ -1,0 +1,52 @@
+version: 2
+models:
+  - name: standalone_mobility_sales_crediting_arr
+    config:
+      group: sales
+    columns:
+      - name: uid
+        description: |
+          {{ doc("int_sales_standalone_mobility_crediting_arr__uid") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__contract__contract_id") }}
+
+      - name: process_id
+        description: |
+          {{ doc("int_mobility_processes__process_id") }}
+
+      - name: crediting_owner_id
+        description: |
+          {{ doc("int_sales_standalone_mobility_crediting_arr__crediting_owner_id") }}
+
+      - name: crediting_owner_name
+        description: |
+          {{ doc("int_sales_standalone_mobility_crediting_arr__crediting_owner_name") }}
+
+      - name: crediting_owner_email
+        description: |
+          {{ doc("int_sales_standalone_mobility_crediting_arr__crediting_owner_email") }}
+
+      - name: crediting_date
+        description: |
+          {{ doc("int_sales_standalone_mobility_crediting_arr__crediting_date") }}
+
+      - name: crediting_month
+        description: |
+          {{ doc("int_sales_standalone_mobility_crediting_arr__crediting_month") }}
+        
+      - name: crediting_value_rule
+        description: |
+          {{ doc("int_sales_standalone_mobility_crediting_arr__crediting_value_rule") }}
+
+      - name: crediting_arr
+        description: |
+          {{ doc("int_sales_standalone_mobility_crediting_arr__crediting_arr") }}
+
+      - name: crediting_mrr
+        description: |
+          {{ doc("int_sales_standalone_mobility_crediting_arr__crediting_mrr") }}
