@@ -112,6 +112,12 @@ view: salesforce_users {
 
   }
 
+  dimension: subsegment {
+    group_label: "{% assign words = _view._name | split: '_' %} {% for word in words %}{{ word | capitalize }} {% endfor %}"
+    type: string
+    sql: ${TABLE}."SUB_SEGMENT" ;;
+  }
+
   dimension: seniority_level {
     hidden: yes
     type: string
