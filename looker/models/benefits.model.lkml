@@ -1,10 +1,10 @@
 connection: "snowflake_analytics"
 
 # Standard includes
-include: "../views/dbt/*.view.lkml"
+include: "/looker/views/core/utilities/*/*.view.lkml"
 
 # Specific includes, order alphabetically
-include: "../views/dbt_benefits/base/dim_ba_benefit_providers_per_country.view.lkml"
+include: "/looker/views/contracts/benefits/*/*dim_ba_benefit_providers_per_country.view.lkml"
 
 access_grant: can_access_pii_data {
   user_attribute: can_access_pii_data

@@ -2,12 +2,13 @@ connection: "snowflake_analytics"
 
 # Source schema includes
 
-include: "../views/dbt_core/*/*.view.lkml"
+include: "/looker/views/core/*/*.view.lkml"
+include: "/looker/views/core/*/*/*.view.lkml"
 
 # Specific other schemas includes, order alphabetically
 
 include: "../views/dbt_marketing/*/*salesforce_users.view.lkml"
-include: "/looker/views/dbt_postgres_rds/dim_organization.view.lkml"
+include: "/looker/views/core/*/*dim_organization.view.lkml"
 
 
 

@@ -7,7 +7,7 @@ include: "@{slack_PATH}/*/*.view.lkml"
 
 # Specific other schemas includes, order alphabetically
 
-include: "/looker/views/dbt_postgres_rds/dim_organization.view.lkml"
+include: "/looker/views/core/*/*dim_organization.view.lkml"
 
 
 ################

@@ -47,7 +47,7 @@ constant: simplesat_SCHEMA {
 ################################
 
 constant: documentation_PATH {
-  value:"/looker/views/dbt_admin/base/fact_looker_model_explores.view.lkml"
+  value:"/looker/views/data/base/fact_looker_model_explores.view.lkml"
 }
 
 

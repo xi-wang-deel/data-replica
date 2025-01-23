@@ -10,7 +10,7 @@ include: "../views/dbt_marketing/*/*salesforce_users.view.lkml"
 
 include: "../views/dbt_payments/*/*fact_fee_balance_transactions.view.lkml"
 
-include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
+include: "/looker/views/core/*/*dim_organization.view.lkml"
 
 
 ################

@@ -2,25 +2,44 @@ connection: "snowflake_analytics"
 
 # Source schema includes
 
+include: "/looker/views/_deprecated_views/product/design_system_health_status_change.view.lkml"
+
 include: "../views/dbt_product/*.view.lkml"
 include: "../views/dbt_product/*/*.view.lkml"
-include: "../views/dbt_product/*/*/*.view.lkml"
+
+include: "/looker/views/connectivity/*/*.view.lkml"
+include: "/looker/views/connectivity/*/*/*.view.lkml"
+
 
 # Specific other schemas includes, order alphabetically
 
-include: "../views/dbt/dim_country.view.lkml"
-include: "../views/dbt/dim_date.view.lkml"
+include: "/looker/views/core/utilities/*/*dim_country.view.lkml"
+include: "/looker/views/core/utilities/*/*dim_date.view.lkml"
 
-include: "../views/dbt_contracts/base/dim_contracts.view.lkml"
-include: "../views/dbt_contracts/base/fact_contracts_activity.view.lkml"
+include: "/looker/views/core/*/*dim_contracts.view.lkml"
+include: "/looker/views/core/*/*fact_contracts_activity.view.lkml"
+include: "/looker/views/core/*/*fact_salary_insights.view.lkml"
+include: "/looker/views/core/*/*fact_admin_csat_ratings.view.lkml"
+include: "/looker/views/core/*/*fact_csat_ratings.view.lkml"
+include: "/looker/views/core/*/*fact_user_activity.view.lkml"
+include: "/looker/views/core/*/*fact_user_daily.view.lkml"
 
-include: "../views/dbt_core/*/*metrics_onboarding__product_org_daily.view.lkml"
+include: "/looker/views/core/*/*deel_pto_employee_status.view.lkml"
+include: "/looker/views/core/*/*tax_form_summaries.view.lkml"
+include: "/looker/views/core/*/*tax_forms.view.lkml"
+include: "/looker/views/core/*/*tax_form_1099.view.lkml"
+include: "/looker/views/core/*/*dim_csat_sub_flows.view.lkml"
+include: "/looker/views/core/golden_deel/*/*golden_deel.view.lkml"
+include: "/looker/views/core/golden_deel/*/*golden_deel_history.view.lkml"
+include: "/looker/views/core/golden_deel/*/*golden_deel_max_adoption_per_org.view.lkml"
 
-include: "../views/dbt_eor/*/*i9_sections_1.view.lkml"
-include: "../views/dbt_eor/*/*i9_sections_2.view.lkml"
+include: "/looker/views/core/*/*metrics_onboarding__product_org_daily.view.lkml"
 
-include: "../views/dbt_emails/fact_emails.view.lkml"
-include: "../views/dbt_emails/fact_daily_digest_content.view.lkml"
+include: "/looker/views/contracts/eor/documents/*/*i9_sections_1.view.lkml"
+include: "/looker/views/contracts/eor/documents/*/*i9_sections_2.view.lkml"
+
+include: "/looker/views/core/emails/*/*fact_emails.view.lkml"
+include: "/looker/views/core/emails/*/*fact_daily_digest_content.view.lkml"
 
 
 include: "/looker/views/ops/jira/*/*fact_jira_issues.view.lkml"
@@ -36,23 +55,23 @@ include: "../views/dbt_payroll/*/*/*fact_gp_employments_activity.view.lkml"
 
 
 include: "../views/dbt_postgres_rds/dim_custom_data_reports.view.lkml"
-include: "../views/dbt_postgres_rds/dim_legal_entity.view.lkml"
-include: "../views/dbt_postgres_rds/dim_profile.view.lkml"
-include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
-include: "../views/dbt_postgres_rds/dim_organization_profiles.view.lkml"
-include: "../views/dbt_postgres_rds/dim_shareholders.view.lkml"
-include: "../views/dbt_postgres_rds/dim_team_profiles.view.lkml"
-include: "../views/dbt_postgres_rds/dim_user.view.lkml"
+include: "/looker/views/core/*/*dim_legal_entity.view.lkml"
+include: "/looker/views/core/*/*dim_profile.view.lkml"
+include: "/looker/views/core/*/*dim_organization.view.lkml"
+include: "/looker/views/core/*/*dim_organization_profiles.view.lkml"
+include: "/looker/views/core/*/*dim_shareholders.view.lkml"
+include: "/looker/views/core/*/*dim_team_profiles.view.lkml"
+include: "/looker/views/core/*/*dim_user.view.lkml"
 include: "../views/dbt_postgres_rds/fact_screenings.view.lkml"
 include: "../views/dbt_postgres_rds/fact_cdd1_screenings.view.lkml"
 include: "../views/dbt_postgres_rds/fact_cdd1_checks.view.lkml"
 include: "../views/dbt_postgres_rds/fact_cdd2_screenings.view.lkml"
 include: "../views/dbt_postgres_rds/fact_cdd2_checks.view.lkml"
-include: "../views/dbt_postgres_rds/base/fact_profile_events.view.lkml"
+include: "/looker/views/core/*/*fact_profile_events.view.lkml"
 
 
-include: "../views/dbt_postgres_rds/shield_msas.view.lkml"
-include: "../views/dbt_postgres_rds/shield_msas.view.lkml"
+include: "/looker/views/contracts/shield/*/*shield_msas.view.lkml"
+include: "/looker/views/contracts/shield/*/*shield_msas.view.lkml"
 
 include: "../views/dbt_revenue/dim_revenue_stream.view.lkml"
 include: "../views/dbt_revenue/*revenues.view.lkml"
@@ -72,6 +91,10 @@ include: "../views/dbt_product/platform_core/*/fact_legal_entity_calendar_events
 include: "../views/dbt_product/notifications/*/fact_push_notification_tokens.view.lkml"
 
 include: "../views/dbt_product/platform_core/*/fact_custom_role_events.view.lkml"
+
+include: "/looker/views/reporting/product/deel_public/*/*rpt_organization_document_summary.view.lkml"
+
+include: "/looker/views/growth/analyses/base/upselling_deel_premium.view.lkml"
 
 ################
 #---EXPLORES---#

@@ -6,26 +6,32 @@ include: "../views/dbt_success/*.view.lkml"
 include: "../views/dbt_success/*/*.view.lkml"
 
 # Specific other schemas includes, order alphabetically
-include: "../views/dbt/dim_country.view.lkml"
+include: "/looker/views/core/utilities/*/*dim_country.view.lkml"
 
 include: "../views/dbt_marketing/*/*salesforce_users.view.lkml"
 
 include: "../views/dbt_payroll/*/*/*dim_gp_entities.view.lkml"
 
-include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
-include: "../views/dbt_postgres_rds/dim_legal_entity.view.lkml"
+include: "/looker/views/core/*/*dim_organization.view.lkml"
+include: "/looker/views/core/*/*dim_legal_entity.view.lkml"
 
 include: "../views/dbt_product/base/dim_organization_all_document_status.view.lkml"
 include: "../views/dbt_product/base/dim_signup_and_onboarding_entities.view.lkml"
 
 include: "../views/dbt_sales/customer_success_manager.view.lkml"
 
-include: "../views/dbt_workbench/*/*fact_ops_workbench_tasks.view.lkml"
-include: "../views/dbt_workbench/*/*fact_ops_workbench_custom_fields.view.lkml"
-include: "../views/dbt_workbench/*/*fact_ops_workbench_daily_user_status.view.lkml"
-include: "../views/dbt_workbench/*/*fact_ops_workbench__team_roles.view.lkml"
-include: "../views/dbt_workbench/*/*fact_ops_workbench_process_templates.view.lkml"
-include: "../views/dbt_workbench/*/*fact_ops_workbench_process_steps.view.lkml"
+include: "/looker/views/connectivity/ops_workbench/*/*fact_ops_workbench_tasks.view.lkml"
+include: "/looker/views/connectivity/ops_workbench/*/*fact_ops_workbench_custom_fields.view.lkml"
+include: "/looker/views/connectivity/ops_workbench/*/*fact_ops_workbench_daily_user_status.view.lkml"
+include: "/looker/views/connectivity/ops_workbench/*/*fact_ops_workbench__team_roles.view.lkml"
+include: "/looker/views/connectivity/ops_workbench/*/*fact_ops_workbench_process_templates.view.lkml"
+include: "/looker/views/connectivity/ops_workbench/*/*fact_ops_workbench_process_steps.view.lkml"
+
+include: "/looker/views/reporting/success/*/*rpt_big_dot_gtm_pipeline.view.lkml"
+include: "/looker/views/reporting/success/*/*rpt_eor_termination_fact_jira.view.lkml"
+include: "/looker/views/reporting/success/*/*rpt_ic_eor_offboardings.view.lkml"
+include: "/looker/views/reporting/success/*/*rpt_gainsight_disengaged_clients.view.lkml"
+
 
 ################
 #---EXPLORES---#

@@ -3,19 +3,19 @@ connection: "snowflake_analytics"
 
 # Source schema includes
 
-include: "../views/dbt_eor/*.view.lkml"
-include: "../views/dbt_eor/*/*.view.lkml"
+include: "../views/contracts/eor/*/*.view.lkml"
+include: "../views/contracts/eor/*/*/*.view.lkml"
 
 # Specific other schemas includes, order alphabetically
 
-include: "../views/dbt/dim_country.view.lkml"
+include: "/looker/views/core/utilities/*/*dim_country.view.lkml"
 
-include: "../views/dbt_admin/master_country_teams.view.lkml"
-include: "../views/dbt_admin/fact_profile_notes.view.lkml"
+include: "/looker/views/data/*/*master_country_teams.view.lkml"
+include: "/looker/views/core/*/*fact_profile_notes.view.lkml"
 
 
-include: "../views/dbt_contracts/base/contract_personal_information.view.lkml"
-include: "../views/dbt_contracts/*/*dim_contracts.view.lkml"
+include: "/looker/views/core/*/*contract_personal_information.view.lkml"
+include: "/looker/views/core/*/*dim_contracts.view.lkml"
 
 include: "../views/dbt_deel_employment/payroll_settings_and_schedules.view.lkml"
 include: "../views/dbt_deel_employment/fact_payroll_cycles.view.lkml"
@@ -32,15 +32,15 @@ include: "../views/dbt_marketing/*/*salesforce_users.view.lkml"
 include: "../views/dbt_mobility/fact_mobility_contract_documents.view.lkml"
 include: "../views/dbt_mobility/*/*dim_mobility_document_types.view.lkml"
 
-include: "../views/dbt_postgres_rds/dim_employee_bank_info.view.lkml"
-include: "../views/dbt_postgres_rds/dim_legal_entity.view.lkml"
-include: "../views/dbt_postgres_rds/dim_profile.view.lkml"
-include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
-include: "../views/dbt_postgres_rds/dim_team.view.lkml"
-include: "../views/dbt_postgres_rds/dim_user.view.lkml"
-include: "../views/dbt_postgres_rds/fact_contract_statuses_history.view.lkml"
-include: "../views/dbt_postgres_rds/fact_hourly_report.view.lkml"
-include: "../views/dbt_postgres_rds/fact_invoices.view.lkml"
+include: "/looker/views/contracts/eor/personal_information/*/*dim_employee_bank_info.view.lkml"
+include: "/looker/views/core/*/*dim_legal_entity.view.lkml"
+include: "/looker/views/core/*/*dim_profile.view.lkml"
+include: "/looker/views/core/*/*dim_organization.view.lkml"
+include: "/looker/views/core/*/*dim_team.view.lkml"
+include: "/looker/views/core/*/*dim_user.view.lkml"
+include: "/looker/views/core/*/*fact_contract_statuses_history.view.lkml"
+include: "/looker/views/core/*/*fact_hourly_report.view.lkml"
+include: "/looker/views/core/*/*fact_invoices.view.lkml"
 include: "../views/dbt_postgres_rds/fact_invoices_payment_cycles.view.lkml"
 include: "../views/dbt_postgres_rds/fact_invoice_payments_transactions.view.lkml"
 include: "../views/dbt_postgres_rds/fact_payment_cycle.view.lkml"
@@ -63,6 +63,8 @@ include: "../views/dbt_product/fact_admin_tags.view.lkml"
 include: "../views/dbt_product/base/fact_background_check_settings.view.lkml"
 
 include: "../views/dbt_sales/customer_success_manager.view.lkml"
+
+include: "/looker/views/contracts/benefits/*/*.view.lkml"
 
 
 

@@ -7,29 +7,29 @@ include: "../views/dbt_fintech/*/*.view.lkml"
 
 # Specific other schemas includes, order alphabetically
 
-include: "../views/dbt/dim_country.view.lkml"
+include: "/looker/views/core/utilities/*/*dim_country.view.lkml"
 
 include: "../views/dbt_admin/fact_admin_payment_transaction_info.view.lkml"
 
-include: "../views/dbt_contracts/*/*dim_contracts.view.lkml"
+include: "/looker/views/core/*/*dim_contracts.view.lkml"
 
 include: "../views/dbt_credit_control/*/*overdue_invoices.view.lkml"
 
 include: "../views/dbt_deel_adjustments/*/*unified_adjustments.view.lkml"
 
-include: "../views/dbt_deel_pricing/*/*fact_pricing_applied.view.lkml"
+include: "/looker/views/core/*/*fact_pricing_applied.view.lkml"
 
 include: "../views/dbt_invoices/*/*fact_invoice_summary_reports.view.lkml"
 
-include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
-include: "../views/dbt_postgres_rds/dim_profile.view.lkml"
-include: "../views/dbt_postgres_rds/dim_team.view.lkml"
-include: "../views/dbt_postgres_rds/dim_user.view.lkml"
-include: "../views/dbt_postgres_rds/fact_invoices.view.lkml"
+include: "/looker/views/core/*/*dim_organization.view.lkml"
+include: "/looker/views/core/*/*dim_profile.view.lkml"
+include: "/looker/views/core/*/*dim_team.view.lkml"
+include: "/looker/views/core/*/*dim_user.view.lkml"
+include: "/looker/views/core/*/*fact_invoices.view.lkml"
 include: "../views/dbt_postgres_rds/fact_invoice_sanity_checks.view.lkml"
 include: "../views/dbt_postgres_rds/fact_invoice_payments_transactions.view.lkml"
-include: "../views/dbt_postgres_rds/fact_work_statements.view.lkml"
-include: "../views/dbt_postgres_rds/dim_legal_entity.view.lkml"
+include: "/looker/views/core/*/*fact_work_statements.view.lkml"
+include: "/looker/views/core/*/*dim_legal_entity.view.lkml"
 
 
 include: "../views/dbt_payments/*/*automation_approval_results.view.lkml"
@@ -45,7 +45,7 @@ include: "../views/dbt_credit_control/*/*credit_control_organization_documents.v
 
 include: "../views/dbt_finance/*/*contractor_balances.view.lkml"
 
-include: "../views/dbt_core/*/*dim_invoice_child_invoices.view.lkml"
+include: "/looker/views/core/*/*dim_invoice_child_invoices.view.lkml"
 
 
 ################

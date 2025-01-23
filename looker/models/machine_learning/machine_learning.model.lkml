@@ -6,13 +6,13 @@ include: "/looker/views/machine_learning/*/*.view.lkml"
 
 # Specific other schemas includes, order alphabetically
 
-include: "/looker/views/dbt/dim_country.view.lkml"
+include: "/looker/views/core/utilities/*/*dim_country.view.lkml"
 
 include: "/looker/views/dbt_marketing/*/*salesforce_users.view.lkml"
 
-include: "/looker/views/dbt_postgres_rds/dim_organization.view.lkml"
+include: "/looker/views/core/*/*dim_organization.view.lkml"
 
-include: "/looker/views/dbt_core/base/dim_product_features.view.lkml"
+include: "/looker/views/core/product_usage/base/dim_product_features.view.lkml"
 
 
 

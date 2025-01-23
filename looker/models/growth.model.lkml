@@ -7,12 +7,14 @@ include: "../views/dbt_marketing/*/*.view.lkml"
 
 # Specific includes, order alphabetically
 
-include: "../views/dbt/dim_country.view.lkml"
+include: "/looker/views/core/utilities/*/*dim_country.view.lkml"
 
-include: "../views/dbt_postgres_rds/dim_user.view.lkml"
+include: "/looker/views/core/*/*dim_user.view.lkml"
 
 include: "../views/dbt_sales/dim_partnerships_manager.view.lkml"
 
+include: "/looker/views/reporting/paid_marketing/paid_abm_reporting/base/rpt_paid_marketing_abm_performance.view.lkml"
+include: "/looker/views/reporting/paid_marketing/paid_abm_reporting/base/rpt_d_abm_target_accounts.view.lkml"
 
 
 ################

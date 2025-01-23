@@ -2,29 +2,32 @@ connection: "snowflake_analytics"
 
 # Source schema includes
 
+include: "/looker/views/_deprecated_views/data_internal/*/*dim_internal_employees.view.lkml"
+
 include: "../views/dbt_deel_employment/*.view.lkml"
 
 # Specific other schemas includes, order alphabetically
 
-include: "../views/dbt_contracts/*/*dim_contracts.view.lkml"
+include: "/looker/views/core/*/*dim_contracts.view.lkml"
+
 
 include: "../views/dbt_deel_hr/time_off_requests.view.lkml"
 
-include: "../views/dbt_eor/*/*dim_eor_contracts.view.lkml"
-include: "../views/dbt_eor/fact_eor_sow.view.lkml"
+include: "/looker/views/contracts/eor/*/*dim_eor_contracts.view.lkml"
+include: "/looker/views/contracts/eor/sow_and_amendments/*/*fact_eor_sow.view.lkml"
 
 include: "../views/dbt_payroll/payroll/*/*payroll_packages.view.lkml"
 include: "../views/dbt_payroll/*/*/*dim_integration_steps_logs.view.lkml"
 
-include: "../views/dbt_postgres_rds/dim_legal_entity.view.lkml"
-include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
-include: "../views/dbt_postgres_rds/dim_profile.view.lkml"
+include: "/looker/views/core/*/*dim_legal_entity.view.lkml"
+include: "/looker/views/core/*/*dim_organization.view.lkml"
+include: "/looker/views/core/*/*dim_profile.view.lkml"
 
 include: "../views/dbt_product/fact_admin_tags.view.lkml"
 
 include: "../views/dbt_sales/customer_success_manager.view.lkml"
 
-include: "../views/reporting/rpt_payroll_cycle_quality_framework.view.lkml"
+include: "/looker/views/reporting/payroll/*/*rpt_payroll_cycle_quality_framework.view.lkml"
 
 
 

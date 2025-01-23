@@ -7,14 +7,12 @@ connection: "snowflake_analytics"
 # Specific other schemas includes, order alphabetically
 
 include: "../views/dbt_deel_shield/base/cor_mutual_termination_agreements.view.lkml"
-include: "../views/dbt_deel_shield/base/fact_contract_compliance_statuses.view.lkml"
-include: "../views/dbt_deel_shield/base/misclassification_assessments.view.lkml"
-include: "../views/dbt_deel_shield/base/misclassification_signals.view.lkml"
-include: "../views/dbt_deel_shield/base/shield_approvals.view.lkml"
-include: "../views/dbt_deel_shield/refined/+fact_contract_compliance_statuses.view.lkml"
-include: "../views/dbt_deel_shield/refined/+misclassification_assessments.view.lkml"
-include: "../views/dbt_deel_shield/refined/+misclassification_signals.view.lkml"
-include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
+include: "/looker/views/connectivity/growth/*/*fact_contract_compliance_statuses.view.lkml"
+include: "/looker/views/contracts/shield/*/*misclassification_assessments.view.lkml"
+include: "/looker/views/contracts/shield/*/*misclassification_signals.view.lkml"
+include: "/looker/views/contracts/shield/*/*shield_approvals.view.lkml"
+include: "/looker/views/connectivity/growth/*/*fact_contract_compliance_statuses.view.lkml"
+include: "/looker/views/core/*/*dim_organization.view.lkml"
 
 ################
 #---EXPLORES---#

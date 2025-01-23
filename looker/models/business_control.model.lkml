@@ -6,14 +6,14 @@ include: "/looker/views/business_control/*/*.view.lkml"
 
 # Specific other schemas includes, order alphabetically
 
-include: "../views/dbt_contracts/*/*dim_contracts.view.lkml"
+include: "/looker/views/core/*/*dim_contracts.view.lkml"
 
-include: "../views/dbt_postgres_rds/dim_team.view.lkml"
-include: "../views/dbt_postgres_rds/dim_profile.view.lkml"
-include: "../views/dbt_postgres_rds/dim_user.view.lkml"
+include: "/looker/views/core/*/*dim_team.view.lkml"
+include: "/looker/views/core/*/*dim_profile.view.lkml"
+include: "/looker/views/core/*/*dim_user.view.lkml"
 
-include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
-include: "../views/dbt_postgres_rds/fact_invoices.view.lkml"
+include: "/looker/views/core/*/*dim_organization.view.lkml"
+include: "/looker/views/core/*/*fact_invoices.view.lkml"
 
 include: "../views/dbt_revenue/dim_revenue_stream.view.lkml"
 

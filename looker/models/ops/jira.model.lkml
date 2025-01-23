@@ -6,18 +6,18 @@ include: "/looker/views/ops/jira/*/*.view.lkml"
 
 # Specific includes, order alphabetically
 # Specific includes, order alphabetically
-include: "/looker/views/dbt/dim_country.view.lkml"
+include: "/looker/views/core/utilities/*/*dim_country.view.lkml"
 
-include: "/looker/views/dbt_admin/dim_deel_org_chart_relationships.view.lkml"
-include: "/looker/views/dbt_admin/master_country_teams.view.lkml"
+include: "/looker/views/data/*/*dim_deel_org_chart_relationships.view.lkml"
+include: "/looker/views/data/*/*master_country_teams.view.lkml"
 
-include: "/looker/views/dbt_contracts/*/*dim_contracts.view.lkml"
+include: "/looker/views/core/*/*dim_contracts.view.lkml"
 
-include: "/looker/views/dbt_eor/dim_core_ops_country_owner.view.lkml"
-include: "/looker/views/dbt_eor/eor_redline_requests.view.lkml"
+include: "/looker/views/contracts/eor/countries/*/*dim_core_ops_country_owner.view.lkml"
+include: "/looker/views/contracts/eor/sow_and_amendments/*/*eor_redline_requests.view.lkml"
 
-include: "/looker/views/dbt_postgres_rds/dim_organization.view.lkml"
-include: "/looker/views/dbt_postgres_rds/dim_profile.view.lkml"
+include: "/looker/views/core/*/*dim_organization.view.lkml"
+include: "/looker/views/core/*/*dim_profile.view.lkml"
 
 include: "/looker/views/dbt_product/fact_admin_tags.view.lkml"
 

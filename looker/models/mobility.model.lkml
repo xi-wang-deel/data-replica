@@ -2,6 +2,7 @@ connection: "snowflake_analytics"
 
 # Source schema includes
 
+include: "/looker/views/_deprecated_views/mobility/legalpad/*/*legalpad_visa_beneficiaries.view.lkml"
 
 include: "../views/dbt_mobility/*.view.lkml"
 include: "../views/dbt_mobility/*/*.view.lkml"
@@ -9,16 +10,16 @@ include: "../views/dbt_mobility/*/*.view.lkml"
 
 # Specific other schemas includes, order alphabetically
 
-include: "../views/dbt/dim_country.view.lkml"
+include: "/looker/views/core/utilities/*/*dim_country.view.lkml"
 
 
-include: "../views/dbt_contracts/*/*dim_contracts.view.lkml"
+include: "/looker/views/core/*/*dim_contracts.view.lkml"
 
 
-include: "../views/dbt_eor/*/*dim_eor_contracts.view.lkml"
+include: "/looker/views/contracts/eor/*/*dim_eor_contracts.view.lkml"
 
 
-include: "../views/dbt_deel_hr/dim_organization_settings.view.lkml"
+include: "/looker/views/core/*/*dim_organization_settings.view.lkml"
 
 
 include: "../views/dbt_form_builder/*/*fact_form_builder_answers.view.lkml"
@@ -30,9 +31,9 @@ include: "../views/ops/jira/*/*fact_jira_issues.view.lkml"
 include: "/looker/views/ops/zendesk/*/*.view.lkml"
 
 
-include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
-include: "../views/dbt_postgres_rds/dim_profile.view.lkml"
-include: "../views/dbt_postgres_rds/fact_invoices.view.lkml"
+include: "/looker/views/core/*/*dim_organization.view.lkml"
+include: "/looker/views/core/*/*dim_profile.view.lkml"
+include: "/looker/views/core/*/*fact_invoices.view.lkml"
 
 
 include: "../views/dbt_revenue/*revenues.view.lkml"
@@ -47,9 +48,13 @@ include: "../views/dbt_marketing/*/*salesforce_users.view.lkml"
 include: "../views/dbt_sales_legalpad/legalpad_salesforce_pricebook.view.lkml"
 include: "../views/dbt_sales_legalpad/legalpad_salesforce_model.view.lkml"
 
-include: "../views/dbt_core/*/*metrics_onboarding__product_org_daily.view.lkml"
+include: "../views/core/*/*metrics_onboarding__product_org_daily.view.lkml"
 
-
+include: "/looker/views/reporting/product/mobility/*/*rpt_mobility_deel_vs_legalpad_revenue.view.lkml"
+include: "/looker/views/reporting/product/mobility/*/*rpt_mobility_invoicing_by_type.view.lkml"
+include: "/looker/views/reporting/product/mobility/*/*rpt_tickets_over_time_by_type.view.lkml"
+include: "/looker/views/reporting/product/mobility/*/*rpt_tickets_over_time_by_type.view.lkml"
+include: "/looker/views/reporting/product/mobility/*/*rpt_mobility_customer_h1b_activity.view.lkml"
 
 ################
 #---EXPLORES---#

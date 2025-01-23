@@ -7,7 +7,7 @@ include: "@{wiki_PATH}/*/*.view.lkml"
 # Specific other schemas includes, order alphabetically
 include: "/looker/views/ops/jira/*/*fact_jira_issues.view.lkml"
 include: "/looker/views/ops/jira/*/*fact_jira__daily_activity.view.lkml"
-include: "/looker/views/dbt_postgres_rds/*dim_user.view.lkml"
+include: "/looker/views/core/*/*dim_user.view.lkml"
 
 ################
 #---EXPLORES---#

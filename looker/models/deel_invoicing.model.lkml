@@ -8,12 +8,12 @@ include: "../views/dbt_deel_invoicing/*.view.lkml"
 
 include: "../views/dbt_marketing/salesforce_prospects.view.lkml"
 
-include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
+include: "/looker/views/core/*/*dim_organization.view.lkml"
 
 include: "../views/dbt_sales/salesforce_model.view.lkml"
 
-include: "../views/dbt_payments_sorted/sorted_auth_user.view.lkml"
-include: "../views/dbt_payments_sorted/sorted_business.view.lkml"
+include: "/looker/views/contracts/sorted/*/*sorted_auth_user.view.lkml"
+include: "/looker/views/contracts/sorted/*/*sorted_business.view.lkml"
 
 
 #case sensistivity

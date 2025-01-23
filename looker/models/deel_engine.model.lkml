@@ -4,7 +4,7 @@ connection: "snowflake_analytics"
 include: "../views/dbt_deel_engine/*.view.lkml"
 
 # Specific other schemas includes, order alphabetically
-include: "../views/dbt/dim_country.view.lkml"
+include: "/looker/views/core/utilities/*/*dim_country.view.lkml"
 
 
 ################

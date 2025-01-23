@@ -2,7 +2,8 @@ connection: "snowflake_analytics"
 
 # Source schema includes
 
-include: "../views/dbt_admin/*/*.view.lkml"
+include: "/looker/views/data/*/*.view.lkml"
+include: "/looker/views/data/*/*/*.view.lkml"
 
 # Specific other schemas includes, order alphabetically
 

@@ -5,14 +5,14 @@ connection: "snowflake_analytics"
 include: "/looker/views/ops/simplesat/*/*.view.lkml"
 
 # Specific other schemas includes, order alphabetically
-include: "/looker/views/dbt_admin/dim_deel_org_chart_relationships.view.lkml"
+include: "/looker/views/data/*/*dim_deel_org_chart_relationships.view.lkml"
 
-include: "/looker/views/dbt_contracts/*/*dim_contracts.view.lkml"
+include: "/looker/views/core/*/*dim_contracts.view.lkml"
 
 include: "/looker/views/ops/jira/*/*fact_jira_issues.view.lkml"
 
-include: "/looker/views/dbt_postgres_rds/dim_profile.view.lkml"
-include: "/looker/views/dbt_postgres_rds/dim_organization.view.lkml"
+include: "/looker/views/core/*/*dim_profile.view.lkml"
+include: "/looker/views/core/*/*dim_organization.view.lkml"
 
 include: "/looker/views/dbt_sales/customer_success_manager.view.lkml"
 

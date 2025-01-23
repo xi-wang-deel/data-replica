@@ -7,11 +7,10 @@ include: "../views/dbt_sales/*/*.view.lkml"
 
 # Specific other schemas includes, order alphabetically
 
-include: "../views/dbt/dim_country.view.lkml"
+include: "/looker/views/core/utilities/*/*dim_country.view.lkml"
+include: "/looker/views/core/*/*dim_contracts.view.lkml"
 
-include: "../views/dbt_contracts/*/*dim_contracts.view.lkml"
-
-include: "../views/dbt_eor/*/*dim_eor_contracts.view.lkml"
+include: "/looker/views/contracts/eor/*/*dim_eor_contracts.view.lkml"
 
 include: "../views/dbt_marketing/salesforce_accounts.view.lkml"
 include: "../views/dbt_marketing/salesforce_opportunities.view.lkml"
@@ -22,9 +21,9 @@ include: "../views/dbt_marketing/*/*salesforce_users_daily.view.lkml"
 include: "../views/dbt_payments/*/*prepaid_billing_client_contracts.view.lkml"
 include: "../views/dbt_payments/base/prepaid_billing_periods.view.lkml"
 
-include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
-include: "../views/dbt_postgres_rds/fact_invoices.view.lkml"
-include: "../views/dbt_postgres_rds/fact_saas_fees.view.lkml"
+include: "/looker/views/core/*/*dim_organization.view.lkml"
+include: "/looker/views/core/*/*fact_invoices.view.lkml"
+include: "/looker/views/core/*/*fact_saas_fees.view.lkml"
 
 include: "../views/dbt_product/fact_admin_tags.view.lkml"
 
@@ -36,6 +35,26 @@ include: "../views/dbt_revenue/*revenues.view.lkml"
 include: "../views/dbt_revops/dim_sales_quotas.view.lkml"
 include: "../views/dbt_revops/fact_quotas_attainment.view.lkml"
 include: "../views/dbt_revops/revops_comission_calculation.view.lkml"
+
+include: "/looker/views/reporting/commissions/*/*sales_crediting_bookings.view.lkml"
+include: "/looker/views/reporting/commissions/*/*sales_crediting_arr.view.lkml"
+include: "/looker/views/reporting/commissions/*/*rpt_sales_users_comp_by_day.view.lkml"
+include: "/looker/views/reporting/order_forms/*/*rpt_order_form_line_items.view.lkml"
+include: "/looker/views/reporting/order_forms/*/*order_form_line_items_monthly.view.lkml"
+include: "/looker/views/reporting/order_forms/*/*order_form_revenue_comparison_monthly.view.lkml"
+include: "/looker/views/reporting/order_forms/*/*order_form_opportunity_product_country_monthly.view.lkml"
+include: "/looker/views/reporting/success/*/*rpt_big_dot_gtm_pipeline.view.lkml"
+include: "/looker/views/reporting/success/*/*rpt_eor_termination_fact_jira.view.lkml"
+include: "/looker/views/reporting/success/*/*rpt_ic_eor_offboardings.view.lkml"
+include: "/looker/views/reporting/success/*/*rpt_gainsight_disengaged_clients.view.lkml"
+include: "/looker/views/reporting/treasury/*/*rpt_treasury_financial_accounts.view.lkml"
+include: "/looker/views/reporting/treasury/*/*rpt_false_positive_reconciliations.view.lkml"
+include: "/looker/views/reporting/treasury/*/*rpt_false_positive_reconciliations.view.lkml"
+include: "/looker/views/reporting/treasury/*/*rpt_reconciliation_metric.view.lkml"
+include: "/looker/views/reporting/treasury/*/*rpt_financial_account_missing_balances_backlog.view.lkml"
+include: "/looker/views/reporting/treasury/*/*rpt_fx_monthly_activity.view.lkml"
+include: "/looker/views/reporting/treasury/*/*rpt_client_balance_prefunding_daily_balance.view.lkml"
+
 ##############
 #---ACCESS---#
 ##############

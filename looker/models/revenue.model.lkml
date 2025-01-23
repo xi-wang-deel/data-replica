@@ -10,33 +10,36 @@ include: "../views/dbt_revenue/*/*.view.lkml"
 
 
 
-include: "../views/dbt/dim_country.view.lkml"
-include: "../views/dbt_admin/dim_deel_org_chart_relationships.view.lkml"
-include: "../views/dbt_admin/master_country_teams.view.lkml"
+include: "/looker/views/core/utilities/*/*dim_country.view.lkml"
+include: "/looker/views/data/*/*dim_deel_org_chart_relationships.view.lkml"
+include: "/looker/views/data/*/*master_country_teams.view.lkml"
 
 include: "../views/dbt_deel_client_payments/refined/+fact_payment_statement_fx_fees_comparisons.view.lkml"
 
-include: "../views/dbt_eor/*/*dim_eor_contracts.view.lkml"
+include: "/looker/views/contracts/eor/*/*dim_eor_contracts.view.lkml"
 
-include: "../views/dbt_contracts/*/*dim_contracts.view.lkml"
-include: "../views/dbt_contracts/*/*fact_contracts_activity.view.lkml"
+include: "/looker/views/core/*/*dim_contracts.view.lkml"
+include: "/looker/views/core/*/*fact_contracts_activity.view.lkml"
 
 
 include: "../views/dbt_marketing/salesforce_accounts.view.lkml"
 include: "../views/dbt_marketing/*/*salesforce_users.view.lkml"
 
-include: "../views/dbt_postgres_rds/fact_invoices.view.lkml"
-include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
-include: "../views/dbt_postgres_rds/dim_legal_entity.view.lkml"
-include: "../views/dbt_postgres_rds/fact_saas_fees.view.lkml"
-include: "../views/dbt_postgres_rds/dim_profile.view.lkml"
-include: "../views/dbt_postgres_rds/fact_hourly_report.view.lkml"
+include: "/looker/views/core/*/*fact_invoices.view.lkml"
+include: "/looker/views/core/*/*dim_organization.view.lkml"
+include: "/looker/views/core/*/*dim_legal_entity.view.lkml"
+include: "/looker/views/core/*/*fact_saas_fees.view.lkml"
+include: "/looker/views/core/*/*dim_profile.view.lkml"
+include: "/looker/views/core/*/*fact_hourly_report.view.lkml"
 
 include: "../views/dbt_product/*/*dim_public_files.view.lkml"
 
 include: "../views/dbt_sales/customer_success_manager.view.lkml"
 include: "../views/dbt_sales/dim_partnerships_manager.view.lkml"
 include: "../views/dbt_sales/salesforce_model.view.lkml"
+
+include: "/looker/views/reporting/revenue_reconciliation/*/*netsuite_transaction_lines.view.lkml"
+include: "/looker/views/reporting/revenue_reconciliation/*/*revenue_reconciliation.view.lkml"
 
 
 

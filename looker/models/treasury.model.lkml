@@ -5,23 +5,30 @@ include: "../views/dbt_treasury/*/*.view.lkml"
 
 
 # Specific other schemas includes, order alphabetically
-include: "../views/dbt/dim_country.view.lkml"
+include: "/looker/views/core/utilities/*/*dim_country.view.lkml"
 
-include: "../views/dbt_contracts/*/*dim_contracts.view.lkml"
+include: "/looker/views/core/*/*dim_contracts.view.lkml"
 
 include: "../views/dbt_payments/payments.view.lkml"
 include: "../views/dbt_payments/withdrawal_notifications.view.lkml"
 
 include: "../views/dbt_payroll/payroll/*/*fact_payslips.view.lkml"
 
-include: "../views/dbt_postgres_rds/dim_team.view.lkml"
-include: "../views/dbt_postgres_rds/fact_invoices.view.lkml"
+include: "/looker/views/core/*/*dim_team.view.lkml"
+include: "/looker/views/core/*/*fact_invoices.view.lkml"
 include: "../views/dbt_postgres_rds/withdrawals.view.lkml"
 
 include: "../views/dbt_treasury/*/*sardine_transaction_logs.view.lkml"
 
 include: "../views/dbt_payments/payment_requests_joined.view.lkml"
 
+
+include: "/looker/views/reporting/treasury/*/*rpt_treasury_financial_accounts.view.lkml"
+include: "/looker/views/reporting/treasury/*/*rpt_false_positive_reconciliations.view.lkml"
+include: "/looker/views/reporting/treasury/*/*rpt_reconciliation_metric.view.lkml"
+include: "/looker/views/reporting/treasury/*/*rpt_fx_monthly_activity.view.lkml"
+include: "/looker/views/reporting/treasury/*/*rpt_client_balance_prefunding_daily_balance.view.lkml"
+include: "/looker/views/reporting/treasury/*/*rpt_financial_account_missing_balances_backlog.view.lkml"
 
 ################
 #---EXPLORES---#

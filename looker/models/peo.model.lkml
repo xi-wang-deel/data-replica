@@ -2,22 +2,22 @@ connection: "snowflake_analytics"
 
 # Source schema includes
 
-include: "../views/dbt_deel_peo/*/*.view.lkml"
+include: "/looker/views/contracts/peo/*/*.view.lkml"
 
 
 # Specific other schemas includes, order alphabetically
 
-include: "../views/dbt_contracts/*/*dim_contracts.view.lkml"
+include: "/looker/views/core/*/*dim_contracts.view.lkml"
 
-include: "../views/dbt_emails/fact_emails.view.lkml"
+include: "/looker/views/core/emails/*/*fact_emails.view.lkml"
 
 include: "../views/dbt_marketing/base/salesforce_users.view.lkml"
 include: "../views/dbt_marketing/salesforce_accounts.view.lkml"
 include: "../views/dbt_marketing/salesforce_opportunities.view.lkml"
 
 
-include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
-include: "../views/dbt_postgres_rds/dim_profile.view.lkml"
+include: "/looker/views/core/*/*dim_organization.view.lkml"
+include: "/looker/views/core/*/*dim_profile.view.lkml"
 
 
 

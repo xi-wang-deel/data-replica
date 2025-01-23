@@ -6,7 +6,7 @@ connection: "snowflake_analytics"
 
 include: "../views/dbt_marketing/*/*salesforce_users.view.lkml"
 
-include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
+include: "/looker/views/core/*/*dim_organization.view.lkml"
 
 include: "../views/dbt_sales/dim_partnerships_manager.view.lkml"
 include: "../views/dbt_sales/salesforce_model.view.lkml"
