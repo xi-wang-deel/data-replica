@@ -397,6 +397,10 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__gtm_release_friendly_name") }}
 
+      - name: customfield_10890_documentation_gtm
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_10890_documentation_gtm") }}
+
       - name: gtm_comms_date_1
         description: |
           {{ doc("int_jira_deel_issues__gtm_comms_date_1") }}
@@ -792,6 +796,14 @@ models:
       - name: customfield_15690_cumulative_count_of_votes
         description: |
           {{ doc("int_jira_deel_issues__customfield_15690_cumulative_count_of_votes") }}
+
+      - name: customfield_14117_voters
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_14117_voters") }}
+
+      - name: customfield_14117_voters_departments
+        description: |
+          {{ doc("fact_jira_issues__customfield_14117_voters_departments") }}
 
       - name: customfield_15921_is_revenue_at_risk
         description: |
@@ -2597,3 +2609,7 @@ models:
       - name: assigned_team_leads_list
         description: |
           {{ doc("stg_deel_public__admin_profile__admin_profile_email") }}
+
+      - name: customfield_11252_domain
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_11252_domain") }}

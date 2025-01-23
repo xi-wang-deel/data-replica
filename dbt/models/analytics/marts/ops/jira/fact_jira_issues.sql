@@ -12,6 +12,16 @@ with int_jira_issues as (
     from {{ ref('int_jira_deel__issues') }}
 ),
 
+jira_user as (
+    select *
+    from {{ ref('stg_jira_deel__user') }}
+),
+
+deel_org_chart as (
+    select *
+    from {{ ref('int_deel_hr_deel_org_chart') }}
+),
+
 int_jira_slas as (
     select
         issue_id,
@@ -141,6 +151,18 @@ zd_escalated_domain as (
             on jira_links.ticket_id = rc_mapping.ticket_id
     where rc_mapping.root_cause_domain_mapping is not null
     qualify row_number() over (partition by jira_links.jira_issue_id order by jira_links.jira_link_created_at asc) = 1
+),
+
+voters_list_dept AS (
+    select
+        iji.issue_id,
+        listagg(distinct department, ', ') as customfield_14117_voters_departments
+    from int_jira_issues as iji
+    left join jira_user as ju
+        on trim(iji.customfield_14117_voters) = ju.user_name
+    left join deel_org_chart as org
+            on ju.email = org.deel_work_email
+    group by iji.issue_id
 ),
 
 final as (
@@ -289,6 +311,7 @@ final as (
         issues.gtm_rollout_plan_details,
         issues.gtm_confirm_if_any_implications_associated,
         issues.gtm_release_friendly_name,
+        issues.customfield_10890_documentation_gtm,
         issues.gtm_comms_notes,
         issues.gtm_compliance_related_details,
         issues.gtm_release_impact_scale,
@@ -382,6 +405,8 @@ final as (
         issues.customfield_12995_current_workaround,
         issues.customfield_15127_count_votes,
         issues.customfield_15690_cumulative_count_of_votes,
+        issues.customfield_14117_voters,
+        vld.customfield_14117_voters_departments,
         issues.customfield_15921_is_revenue_at_risk,
         issues.customfield_15922_is_the_order_form_signed,
         issues.customfield_15923_of_revenue_at_risk_amount,
@@ -850,11 +875,11 @@ final as (
     from int_jira_issues as issues
         left join {{ ref('int_jira_deel__oshd_tier_mapping') }} as tier_mapping
             on issues.issue_id = tier_mapping.issue_id
-        left join {{ ref('int_deel_hr_deel_org_chart') }} as assig_org
+        left join deel_org_chart as assig_org
             on issues.assignee_email = assig_org.deel_work_email
-        left join {{ ref('int_deel_hr_deel_org_chart') }} as report_org
+        left join deel_org_chart as report_org
             on issues.reporter_email = report_org.deel_work_email
-        left join {{ ref('int_deel_hr_deel_org_chart') }} as account_owner_org
+        left join deel_org_chart as account_owner_org
             on issues.opsf_account_owner_email = account_owner_org.deel_work_email
         left join zd_escalated_domain as zd_domain
             on issues.issue_id = zd_domain.jira_issue_id
@@ -871,7 +896,9 @@ final as (
         left join dim_gp_entities as gpe
             on ic.client_legal_entity_id = gpe.payroll_legal_entity_id
         left join country_assignments as ca
-            on issues.all_countries_multiselect_3 = ca.country_name
+            on issues.employment_country = ca.country_name
+        left join voters_list_dept as vld
+            on issues.issue_id = vld.issue_id
 )
 
 select *

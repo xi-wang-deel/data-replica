@@ -77,3 +77,10 @@ Custom logic to flag if an OPS SLA was breached
 {% docs fact_jira_issues__total_prms_per_country %}
 Indicates the total number of PRMs assigned to the employment country field inserted in the jira ticket
 {% enddocs %}
+
+{% docs fact_jira_issues__customfield_14117_voters_departments %}
+Product Feedback Project: List of Voters Departments -
+label: List of Voters Departments - 
+Source: JIRA  -customfield_14117 users Departments - 
+Business Owner: mihir.vibhu@deel.com.
+{% enddocs %}

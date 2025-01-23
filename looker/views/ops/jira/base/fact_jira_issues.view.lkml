@@ -3268,6 +3268,17 @@ dimension_group: sla_starting_timer{
                   Business Owner: Ivan Ivanko."
   }
 
+  dimension: customfield_10890_documentation_gtm {
+    label: "Documentation GTM"
+    group_label: "GTM"
+    type: string
+    sql: ${TABLE}.customfield_10890_documentation_gtm;;
+    description: "GTM Project: Documentation GTM -
+                  label: Documentation GTM
+                  Source: JIRA customfield_10890 -
+                  Business Owner: Ivan Ivanko."
+  }
+
   dimension: gtm_comms_date_1 {
     label: "Comms Date 1"
     group_label: "GTM"
@@ -4437,6 +4448,28 @@ dimension_group: sla_starting_timer{
     label: Cumulative Count of Votes -
     Source: JIRA  -customfield_15690 -
     Business Owner: mihir.vibhu@deel.com."
+  }
+
+  dimension: customfield_14117_voters {
+    type: string
+    label: "List of Voters"
+    group_label: "Product Feedback"
+    sql: ${TABLE}.customfield_14117_voters ;;
+    description: "Product Feedback Project: List of Voters -
+        label: List of Voters -
+        Source: JIRA  -customfield_14117 -
+        Business Owner: mihir.vibhu@deel.com."
+  }
+
+  dimension: customfield_14117_voters_departments {
+    type: string
+    label: "List of Voters Departments"
+    group_label: "Product Feedback"
+    sql: ${TABLE}.customfield_14117_voters_departments ;;
+    description: "Product Feedback Project: List of Voters Departments -
+        label: List of Voters Departments -
+        Source: JIRA  -customfield_14117 users Departments -
+        Business Owner: mihir.vibhu@deel.com."
   }
 
   dimension: customfield_15921_is_revenue_at_risk {
@@ -6171,6 +6204,35 @@ dimension_group: sla_starting_timer{
     label: PCI - Marketing question 3 -
     Source: JIRA  -customfield_14671 -
     Business Owner: ivan.ivanko@deel.com."
+  }
+
+  dimension: customfield_11252_domain {
+    type: string
+    label: "Domain"
+    sql: ${TABLE}.customfield_11252_domain ;;
+    description: "Service Desk:  Domain  -
+    Source: JIRA  - customfield_11252 -
+    Business Owner: sebastian.johnson@deel.com."
+  }
+
+  dimension: customfield_13770_main_category_deel_peo {
+    type: string
+    label: "Main-category - Deel PEO"
+    group_label: "PEO"
+    sql: ${TABLE}.customfield_13770_main_category_deel_peo ;;
+    description: "Service Desk:  Main-category - Deel PEO  -
+    Source: JIRA  - customfield_13770 -
+    Business Owner: sebastian.johnson@deel.com."
+  }
+
+  dimension: customfield_13771_sub_category_deel_peo_entity {
+    type: string
+    label: "Sub-category - PEO Entity"
+    group_label: "PEO"
+    sql: ${TABLE}.customfield_13771_sub_category_deel_peo_entity ;;
+    description: "Service Desk:  Sub-category - Deel PEO - PEO Entity  -
+    Source: JIRA  - customfield_13771 -
+    Business Owner: sebastian.johnson@deel.com."
   }
 
 #}

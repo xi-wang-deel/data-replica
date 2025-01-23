@@ -378,6 +378,13 @@ Source: JIRA customfield_14594 -
 Business Owner: Ivan Ivanko.
 {% enddocs %} 
 
+{% docs int_jira_deel_issues__customfield_10890_documentation_gtm %}
+GTM Project: Documentation GTM -
+label: Documentation GTM
+Source: JIRA customfield_10890 -
+Business Owner: Ivan Ivanko.
+{% enddocs %} 
+
 {% docs int_jira_deel_issues__gtm_comms_date_1 %}
 GTM Project: Comms Date 1 -
 label: Comms Date 1
@@ -864,7 +871,7 @@ Business Owner: Jaafar Al Tell.
 {% docs int_jira_deel_issues__pf_desired_solution %}
 Product Feedback Project: Desired Solution -
 label: Desired Solution - 
-Source: JIRA  -customfield_12726 - 
+Source: JIRA  -customfield_12726, 12775, 12841 - 
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
@@ -1039,6 +1046,13 @@ Business Owner: mihir.vibhu@deel.com.
 Product Feedback Project: Cumulative Count of Votes -
 label: Cumulative Count of Votes - 
 Source: JIRA  -customfield_15690 - 
+Business Owner: mihir.vibhu@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_14117_voters %}
+Product Feedback Project: List of Voters -
+label: List of Voters - 
+Source: JIRA  -customfield_14117 - 
 Business Owner: mihir.vibhu@deel.com.
 {% enddocs %}
 
@@ -3785,4 +3799,10 @@ Business Owner: mateus.meneghini@deel.com.
 Service Desk:  Select the type of Operational Feedback  -
 Source: JIRA  - customfield_15156 - 
 Business Owner: marina.lima@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_11252_domain %}
+Service Desk:  Domain  -
+Source: JIRA  - customfield_11252 - 
+Business Owner: sebastian.johnson@deel.com.
 {% enddocs %}

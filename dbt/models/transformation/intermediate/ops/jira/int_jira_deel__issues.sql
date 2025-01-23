@@ -78,7 +78,8 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
         'epic_value', 'epic_value2', 'fincrime_type_of_review_requested', 'fincrime_type_of_review_requested2', 'decline_reason', 'decline_reason2',
         'employment_country', 'all_countries_multiselect_1', 'all_countries_multiselect_2', 'all_countries_multiselect_3', 'withdrawal_currency', 'gtm_item', 'gtm_item2',
         'gtm_product_ops_manager', 'gtm_product_ops_manager2', 'gtm_product_vertical', 'gtm_product_vertical2', 'pf_product_vertical', 'gtm_product_team',
-        'gtm_product_team2', 'issue_domain', 'issue_domain2', 'opsf_issue_manager', 'customfield_10355_manager', 'customfield_14965_sentry_code_owner', 'customfield_15044_sentry_code_owner']) }},
+        'gtm_product_team2', 'issue_domain', 'issue_domain2', 'opsf_issue_manager', 'customfield_10355_manager', 'customfield_14965_sentry_code_owner', 'customfield_15044_sentry_code_owner',
+        'pf_desired_solution', 'customfield_12775_desired_solution', 'customfield_12841_desired_solution']) }},
         --l2_and_l3_main_or_sub_category logic
         coalesce(
             acf.oshd_subcategory_deleted1,
@@ -127,7 +128,8 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
             acf.oshd_subcategory__deposits_exceptions,
             acf.oshd_subcategory__internal_tools,
             acf.oshd_subcategory__msa_addendums,
-            acf.oshd_subcategory__embedded_payroll_bugs
+            acf.oshd_subcategory__embedded_payroll_bugs,
+            acf.customfield_13771_sub_category_deel_peo_entity
         ) as oshd_subcategory,
         coalesce(
             acf.main_category_deleted1,
@@ -139,7 +141,8 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
             acf.main_category__hris,
             acf.main_category__payroll,
             acf.main_category__msa_addendums,
-            acf.main_category__embedded_payroll_bugs
+            acf.main_category__embedded_payroll_bugs,
+            acf.customfield_13770_main_category_deel_peo
         ) as l2_and_l3_main_or_sub_category,
         acf.organization_id as organization_id,
         acf.current_release_date::date as current_release_date,
@@ -191,6 +194,7 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
         acf.psd_quality_label_reason as gm_visa_type_array,
         coalesce(acf.opsf_issue_manager, acf.customfield_10355_manager) as opsf_issue_manager,
         coalesce(acf.customfield_15044_sentry_code_owner, acf.customfield_14965_sentry_code_owner) as customfield_14965_15044__sentry_code_owner,
+        coalesce(acf.pf_desired_solution, acf.customfield_12775_desired_solution, acf.customfield_12841_desired_solution) as pf_desired_solution,
         iff(
             acf.all_countries_multiselect_2 is not null,
             concat(
@@ -557,6 +561,7 @@ final as ( -- final to combine all CTEs
         aifhf.gtm_rollout_plan_details,
         aifhf.gtm_confirm_if_any_implications_associated,
         aifhf.gtm_release_friendly_name,
+        aifhf.customfield_10890_documentation_gtm,
         try_to_date(aifhf.gtm_comms_date_1) as gtm_comms_date_1,
         try_to_date(aifhf.gtm_comms_date_2) as gtm_comms_date_2,
         try_to_date(aifhf.gtm_comms_date_3) as gtm_comms_date_3,
@@ -677,6 +682,7 @@ final as ( -- final to combine all CTEs
         aifhf.customfield_12995_current_workaround,
         aifhf.customfield_15127_count_votes,
         aifhf.customfield_15690_cumulative_count_of_votes,
+        aifhf.customfield_14117_voters,
         iff(aifhf.customfield_15921_is_revenue_at_risk = 'Yes', true, null) as customfield_15921_is_revenue_at_risk,
         iff(aifhf.customfield_15922_is_the_order_form_signed = 'Yes', true, null) as customfield_15922_is_the_order_form_signed,
         try_to_number(aifhf.customfield_15923_of_revenue_at_risk_amount) as customfield_15923_of_revenue_at_risk_amount,
@@ -1093,6 +1099,9 @@ final as ( -- final to combine all CTEs
         aifhf.all_states_multiselect_2,
         aifhf.embedded_payroll_root_cause,
         aifhf.customfield_14730_employer_registration_of_a_client_entity,
+
+        --PEO fields
+        aifhf.customfield_11252_domain,
 
         -----issue_field_history_fields
         ijc_fields.first_assigned_at,
