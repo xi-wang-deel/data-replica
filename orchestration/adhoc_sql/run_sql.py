@@ -101,12 +101,6 @@ def process_file(file: file_atts, s3):
 
         full_file_path = os.path.join(os.getenv("PYTHONPATH"), file.file_path)
         run_sql(conn, full_file_path)
-
-        if file.sql_dir == "adhoc" and GIT_BUILD_EVENT == "push":
-            s3.Bucket(AWS_BUCKET).upload_file(
-                Filename=full_file_path, Key=f"{AWS_BUCKET_KEY_PATH}/{file.filename}"
-            )
-            logging.info(f"Saved file {file.filename} in s3")
     finally:
         if conn is not None:
             conn.close()
