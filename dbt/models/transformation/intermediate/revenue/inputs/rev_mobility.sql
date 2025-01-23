@@ -101,12 +101,12 @@ reports_with_invoices as (
         --If the amount charged is higher than the EOR price, we can assume mobility was charged together
         coalesce(
             ras.mobility_type = 'mobility_monthly_fee'
-            and ras.report_total > coalesce(
-                mgmt_fee_from_eor_sow,
-                mgmt_fee_from_eor_sow_usd * (nullif(mobility_management_fee, 0) / nullif(mobility_management_fee_usd, 0)),
-                mgmt_fee_from_eor_sow_usd * inv.conversion_rate
-            )
-            and mobility_management_fee is not null, false
+            and (
+                ras.report_total_usd > coalesce(
+                    mgmt_fee_from_eor_sow_usd, 599 --standard eor price
+                )
+                and mobility_management_fee is not null
+            ), false
         ) as is_mobility_fee_charged
     from reports_as_streams as ras
         left join {{ ref('int_child_invoices') }} as inv
