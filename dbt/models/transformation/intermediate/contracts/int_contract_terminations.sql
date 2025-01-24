@@ -150,12 +150,12 @@ hris_generic as (
             when t.status = 'EXECUTED' then 0
             when t.status = 'PENDING' then 1
             when t.status = 'REQUESTED' then 2
-            else 3
+            when t.status = 'CANCELED' then 3
+            else 4
         end as status_custom_order
     from {{ ref('int_hris_termination_details') }} as t
         inner join contracts as c
             on t.contract_id = c.contract_id
-    where t.status != 'CANCELED'
     qualify row_number() over (partition by t.contract_id order by status_custom_order) = 1
 
 ),
