@@ -138,15 +138,7 @@ result_ic as (
         reviewer_hp.deel_people_id as reviewed_by_deel_people_id,
         hr.created_at,
         le.name as payroll_entity_name,
-        case
-            when c.contract_type in ('pay_as_you_go_time_based', 'payg_tasks') then 'payg'
-            when c.contract_type in ('ongoing_time_based') then 'fixed'
-            when c.contract_type in ('milestones', 'payg_milestones') then 'milestone'
-            when c.contract_type in ('eor') then 'eor'
-            when c.contract_type in ('commission') then 'commission'
-            when c.contract_type is not null then c.contract_type::varchar
-            else c_raw.contract_type
-        end as contract_type,
+        coalesce({{ generate_contract_type_group('c.contract_type') }}, c.contract_type, c_raw.contract_type) as contract_type,
         contractor.name as worker_name,
         hr.title as adjustment_title,
         hr.description,
