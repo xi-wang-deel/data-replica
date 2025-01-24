@@ -1,0 +1,114 @@
+version: 2
+
+models:
+  - name: worker_adjustments__eu
+    config:
+      group: data_platform
+    description: |
+      This model represents all historical adjustments (Expenses) made per worker.
+
+    columns:
+      - name: adjustment_id
+        description: |
+          {{ doc("fact_worker_adjustments_source__adjustment_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("ddd_int_employment_terms__contract_oid") }}
+
+      - name: invoice_paid
+        description: |
+          {{ doc("fact_worker_adjustments_source__invoice_paid") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("ddd_int_employment_terms__organization_uuid") }}
+
+      - name: adjustment_cycle
+        description: |
+          {{ doc("fact_worker_adjustments_source__adjustment_cycle") }}
+
+      - name: adjustment_title
+        description: |
+          {{ doc("fact_worker_adjustments_source__adjustment_title") }}
+
+      - name: adjustment_type
+        description: |
+          {{ doc("fact_worker_adjustments_source__adjustment_type") }}
+
+      - name: amount
+        description: |
+          {{ doc("fact_worker_adjustments_source__amount") }}
+
+      - name: approvers_required
+        description: |
+          {{ doc("fact_worker_adjustments_source__approvers_required") }}
+
+      - name: category
+        description: |
+          {{ doc("fact_worker_adjustments_source__category") }}
+
+      - name: category_group
+        description: |
+          {{ doc("fact_worker_adjustments_source__category_group") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("ddd_int_worker_contracts__contract_type") }}
+
+      - name: currency
+        description: |
+          {{ doc("ddd_int_employment_terms__compensation_currency") }}
+
+      - name: description
+        description: |
+          {{ doc("fact_worker_adjustments_source__description") }}
+
+      - name: is_recurring
+        description: |
+          {{ doc("fact_worker_adjustments_source__is_recurring") }}
+
+      - name: payroll_entity_name
+        description: |
+          {{ doc("fact_worker_adjustments_source__payroll_entity_name") }}
+
+      - name: reviewed_by
+        description: |
+          {{ doc("fact_worker_adjustments_source__reviewed_by") }}
+
+      - name: status
+        description: |
+          {{ doc("fact_worker_adjustments_source__status") }}
+
+      - name: submitted_by
+        description: |
+          {{ doc("fact_worker_adjustments_source__submitted_by") }}
+
+      - name: team
+        description: |
+          {{ doc("ddd_int_worker_contracts__group_name") }}
+
+      - name: vendor
+        description: |
+          {{ doc("fact_worker_adjustments_source__vendor") }}
+
+      - name: worker_name
+        description: |
+          {{ doc("ddd_int_workers__full_name") }}
+
+      - name: created_at
+        description: |
+          {{ doc("fact_worker_adjustments_source__created_at") }}
+
+      - name: country
+        description: |
+          {{ doc("ddd_int_employment_terms__contract_country") }}
+
+      - name: submitted_by_deel_people_id
+        description: |
+          {{ doc("fact_worker_adjustments_source__submitted_by_deel_people_id") }}
+
+      - name: reviewed_by_deel_people_id
+        description: |
+          {{ doc("fact_worker_adjustments_source__reviewed_by_deel_people_id") }}
+

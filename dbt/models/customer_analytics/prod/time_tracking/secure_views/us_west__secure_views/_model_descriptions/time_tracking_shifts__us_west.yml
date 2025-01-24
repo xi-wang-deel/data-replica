@@ -1,0 +1,128 @@
+version: 2
+
+models:
+  - name: time_tracking_shifts__us_west
+    config:
+      group: data_platform
+    description:  |
+
+      Table containing data on shifts workers have taken, recorded via the Time Tracking feature.
+
+    columns:
+
+      - name: shift_id
+        description: |
+          {{ doc("dim_time_tracking_shifts_source__shift_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("ddd_int_workers__contract_id") }}
+
+      - name: deel_people_id
+        description: |
+          {{ doc("ddd_int_employment_terms__deel_people_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("ddd_int_employment_terms__organization_uuid") }}
+        data_tests:
+          - not_null
+
+      - name: worker_id
+        description: |
+          {{ doc("ddd_int_employment_terms__worker_id") }}
+
+      - name: approved_by
+        description: |
+          {{ doc("dim_time_tracking_shifts_source__approved_by") }}
+
+      - name: contract_country
+        description: |
+          {{ doc("ddd_int_workers__contract_country_code") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("ddd_int_worker_contracts__contract_type") }}
+
+      - name: description
+        description: |
+          {{ doc("dim_time_tracking_shifts_source__description") }}
+
+      - name: email
+        description: |
+          {{ doc("ddd_int_workers__email") }}
+
+      - name: employee_type
+        description: |
+          {{ doc("dim_time_tracking_shifts_source__employee_type") }}
+
+      - name: group_name
+        description: |
+          {{ doc("ddd_int_worker_contracts__group_name") }}
+
+      - name: legal_entity_name
+        description: |
+          {{ doc("dim_time_tracking_shifts_source__legal_entity_name") }}
+
+      - name: project_name
+        description: |
+          {{ doc("dim_time_tracking_shifts_source__project_name") }}
+
+      - name: shift_total_break
+        description: |
+          {{ doc("dim_time_tracking_shifts_source__shift_total_break") }}
+
+      - name: shift_total_hours
+        description: |
+          {{ doc("dim_time_tracking_shifts_source__shift_total_hours") }}
+
+      - name: shift_type
+        description: |
+          {{ doc("dim_time_tracking_shifts_source__shift_type") }}
+
+      - name: shift_worked_hours
+        description: |
+          {{ doc("dim_time_tracking_shifts_source__shift_worked_hours") }}
+
+      - name: status
+        description: |
+          {{ doc("dim_time_tracking_shifts_source__status") }}
+
+      - name: submit_type
+        description: |
+          {{ doc("dim_time_tracking_shifts_source__submit_type") }}
+
+      - name: weekday
+        description: |
+          {{ doc("dim_time_tracking_shifts_source__weekday") }}
+
+      - name: worker_name
+        description: |
+          {{ doc("ddd_int_workers__full_name") }}
+
+      - name: approved_at
+        description: |
+          {{ doc("dim_time_tracking_shifts_source__approved_at") }}
+
+      - name: shift_created_at
+        description: |
+          {{ doc("dim_time_tracking_shifts_source__shift_created_at") }}
+
+      - name: shift_end_at
+        description: |
+          {{ doc("dim_time_tracking_shifts_source__shift_end_at") }}
+
+      - name: shift_start_at
+        description: |
+          {{ doc("dim_time_tracking_shifts_source__shift_start_at") }}
+
+      - name: shift_start_date
+        description: |
+          {{ doc("dim_time_tracking_shifts_source__shift_start_date") }}
+
+      - name: hourly_report_id
+        description: |
+          {{ doc("dim_time_tracking_shifts_source__hourly_report_id") }}
