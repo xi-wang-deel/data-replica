@@ -54,6 +54,38 @@ onboarding_dates as ( -- First onboarding_completion_date record per org
     group by all
 ),
 
+engagement_daily as (
+    select
+        *,
+        -- This field will be used by Luke to track CSM engament performance
+        case
+            when not is_active_in_month
+                then '0. Inactive'
+            when has_order_form
+                then '5. Has Order Form'
+            when client_engagement_status = 'golden_expanding'
+                then '4. Golden / Expanding'
+            when client_engagement_status in ('golden_growing', 'golden_flat')
+                then '3. Golden / Not Expanding'
+            when client_engagement_status in ('high_engagement', 'low_engagement')
+                then '2. Engaged / Not Golden'
+            when client_engagement_status = 'disengaged'
+                then '1. Disengaged'
+        end as csm_engagement_framework_status,
+        -- This field will be used by Luke to track CSM engament performance
+        case
+            when not is_active_in_month then 0
+            when has_order_form then 4
+            when client_engagement_status = 'golden_expanding' then 3
+            when client_engagement_status in ('golden_growing', 'golden_flat') then 2
+            when client_engagement_status in ('high_engagement', 'low_engagement') then 1
+            when client_engagement_status = 'disengaged' then 0
+        end as csm_engagement_framework_score
+
+    from 
+        {{ ref('int_organization_engagement_daily') }}
+),
+
 organization_enriched as (
     select distinct
         isad.partition_date as reporting_date,
@@ -69,7 +101,9 @@ organization_enriched as (
         su2.manager as csm_manager_name,
         irom.is_active_in_month,
         coalesce(cso.actual_go_live_date_corrected, od.onboarding_completed_at_gc) as onboarding_completion_date,
-        onboarding_completion_date is not null as is_onboarding_complete
+        onboarding_completion_date is not null as is_onboarding_complete,
+        ed.csm_engagement_framework_status as engagement_framework_status,
+        ed.csm_engagement_framework_score as engagement_framework_score
 
     from
         {{ ref('int_salesforce_accounts_daily') }} as isad
@@ -97,6 +131,10 @@ organization_enriched as (
                 -- this join should only happen for self-onboarding companies (that don't exist in cs_onboarding)
                 and cso.organization_id is null
                 and isad.partition_date >= od.onboarding_completed_at_gc
+        left join engagement_daily as ed
+            on
+                isad.partition_date = ed.reporting_date
+                and bo.organization_id = ed.organization_id
 ),
 
 {% set invalid_inputs = [
@@ -167,6 +205,8 @@ organization_enriched as (
     'using something',
     'will confirm on upcoming call',
     'will update once i check the recording',
+    'not discussed for this opp',
+    "client couldn't remember, but has 1 ee on it and no benefits."
     ]
 %}
 
@@ -182,9 +222,9 @@ tech_stack_base as (
         lower(ch.csm_client_segment_gc) as csm_segment,
         left(csm_segment, 3) as temp_csm_segment_aux,
         (
-            is_active_in_month
+            oe.is_active_in_month
             and coalesce(csm_segment, '') not like '%scale%'
-            and is_onboarding_complete
+            and oe.is_onboarding_complete
         ) as is_included_in_portfolio,
 
         lower(ch.hris_gc) as hris_provider_main,
@@ -317,9 +357,9 @@ tech_stack_enriched as (
 
         iff(tsb.contractor_eor_provider_final is null, '(missing)', coalesce(im2.mapping, tsb.contractor_eor_provider_final))
             as contractor_eor_provider_final_clean,
-        iff(contractor_eor_provider_final_clean in ('(missing)'), '(missing)', coalesce(im2.mapping_simplified, '(unassigned)'))
+        iff(contractor_eor_provider_final_clean in ('(missing)'), '(missing)', iff(contractor_eor_provider_final_clean = '(other)', '(other)', coalesce(im2.mapping_simplified, '(unassigned)')))
             as contractor_eor_provider_final_clean_simplified,
-        iff(contractor_eor_provider_final_clean in ('(missing)'), '0. (missing)', coalesce(im2.mapping_aggregated, '6. (unassigned)'))
+        iff(contractor_eor_provider_final_clean in ('(missing)'), '0. (missing)', iff(contractor_eor_provider_final_clean = '(other)', '3. competitor', coalesce(im2.mapping_aggregated, '6. (unassigned)')))
             as contractor_eor_provider_final_clean_aggregated,
         iff(contractor_eor_provider_final_clean_aggregated = '0. (missing)', false, true) as is_contractor_eor_provider_known,
         iff(contractor_eor_provider_final_clean_aggregated = '4. major competitor', true, false) as is_contractor_eor_provider_major_competitor,
@@ -407,10 +447,34 @@ calculation as (
         datediff(day, last_contractor_eor_provider_update, reporting_date) as days_since_last_contractor_eor_provider_update,
         datediff(day, last_global_payroll_provider_update, reporting_date) as days_since_last_global_payroll_provider_update,
         datediff(day, last_domestic_payroll_provider_update, reporting_date) as days_since_last_domestic_payroll_provider_update,
-        coalesce(iff(days_since_last_hris_provider_update >= 180 and last_hris_provider_update is not null, true, false), false) as is_last_hris_provider_update_more_than_6_months_old_or_missing,
-        coalesce(iff(days_since_last_contractor_eor_provider_update >= 180 and last_contractor_eor_provider_update is not null, true, false), false) as is_last_contractor_eor_provider_update_more_than_6_months_old_or_missing,
-        coalesce(iff(days_since_last_global_payroll_provider_update >= 180 and last_global_payroll_provider_update is not null, true, false), false) as is_last_global_payroll_provider_update_more_than_6_months_old_or_missing,
-        coalesce(iff(days_since_last_domestic_payroll_provider_update >= 180 and last_domestic_payroll_provider_update is not null, true, false), false) as is_last_domestic_payroll_provider_update_more_than_6_months_old_or_missing,
+        iff(
+            days_since_last_hris_provider_update >= 180
+            or last_hris_provider_update is null
+            or hris_provider_final_clean = '(missing)',
+            true,
+            false
+        ) as is_last_hris_provider_update_more_than_6_months_old_or_missing,
+        iff(
+            days_since_last_contractor_eor_provider_update >= 180
+            or last_contractor_eor_provider_update is null
+            or contractor_eor_provider_final_clean = '(missing)',
+            true,
+            false
+        ) as is_last_contractor_eor_provider_update_more_than_6_months_old_or_missing,
+        iff(
+            days_since_last_global_payroll_provider_update >= 180
+            or last_global_payroll_provider_update is null
+            or global_payroll_provider_final_clean = '(missing)',
+            true,
+            false
+        ) as is_last_global_payroll_provider_update_more_than_6_months_old_or_missing,
+        iff(
+            days_since_last_domestic_payroll_provider_update >= 180
+            or last_domestic_payroll_provider_update is null
+            or domestic_payroll_provider_final_clean = '(missing)',
+            true,
+            false
+        ) as is_last_domestic_payroll_provider_update_more_than_6_months_old_or_missing,
         (
             is_last_hris_provider_update_more_than_6_months_old_or_missing
             or is_last_contractor_eor_provider_update_more_than_6_months_old_or_missing
@@ -498,6 +562,7 @@ final as (
         csm_name,
         csm_manager_name,
         csm_segment,
+        engagement_framework_status,
         hris_provider_main,
         hris_provider_other,
         hris_provider_final,
@@ -523,6 +588,7 @@ final as (
         domestic_payroll_provider_final_clean_aggregated,
 
         -- Numeric --
+        engagement_framework_score,
         days_since_last_hris_provider_update,
         days_since_last_contractor_eor_provider_update,
         days_since_last_global_payroll_provider_update,

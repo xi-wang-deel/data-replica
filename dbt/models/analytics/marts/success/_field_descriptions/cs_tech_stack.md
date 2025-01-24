@@ -164,6 +164,10 @@ Name of the manager of the organization's CSM at the reporting date.
 Organization's segment at the reporting date.
 {% enddocs %}
 
+{% docs cs_tech_stack__engagement_framework_status %}
+Classifies the organization's engagement level into the CSM Engagement Framework categories to be used as an evaluation of CSM's portfolio concentration.
+{% enddocs %}
+
 {% docs cs_tech_stack__hris_provider_main %}
 Main CSM input for HRIS provider.
 {% enddocs %}
@@ -254,6 +258,10 @@ Aggregation of DP provider input: all competitors are grouped under ‘(other)�
 
 {% docs cs_tech_stack__domestic_payroll_provider_final_clean_aggregated %}
 Aggregation of DP provider input: all competitors are grouped under ‘3. competitor’ and major competitors under ‘4. major competitor.
+{% enddocs %}
+
+{% docs cs_tech_stack__engagement_framework_score %}
+Classifies the organization's engagement level into the CSM Engagement Framework scores to be used as an evaluation of CSM's portfolio concentration.
 {% enddocs %}
 
 {% docs cs_tech_stack__days_since_last_hris_provider_update %}

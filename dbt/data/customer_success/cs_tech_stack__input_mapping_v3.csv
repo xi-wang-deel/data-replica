@@ -3,65 +3,66 @@ contractor / eor,we don’t use a contractor/eor provider,(in-house / no provide
 contractor / eor,deel;local vendor,(local),(other),3. competitor
 contractor / eor,local vendor,(local),(other),3. competitor
 contractor / eor,local vendor;we don’t use a contractor/eor provider,(local),(other),3. competitor
+contractor / eor,local vendor;safeguard,(multiple),(other),3. competitor
 contractor / eor,deel;other,(other),(other),3. competitor
 contractor / eor,other;we don’t use a contractor/eor provider,(other),(other),3. competitor
-contractor / eor,deel;we don’t use a contractor/eor provider,deel,(other),3. competitor
 contractor / eor,atlas,atlas,(other),3. competitor
 contractor / eor,atlas;deel,atlas,(other),3. competitor
-contractor / eor,atlas;deel;globalization partners,globalization partners,globalization partners,4. major competitor
-contractor / eor,atlas;deel;globalization partners;gusto;we don’t use a contractor/eor provider,globalization partners,globalization partners,4. major competitor
-contractor / eor,atlas;deel;globalization partners;we don’t use a contractor/eor provider,globalization partners,globalization partners,4. major competitor
 contractor / eor,atlas;deel;we don’t use a contractor/eor provider,atlas,(other),3. competitor
-contractor / eor,atlas;globalization partners;gusto;we don’t use a contractor/eor provider,gusto,gusto,4. major competitor
+contractor / eor,deel;we don’t use a contractor/eor provider,deel,(other),3. competitor
+contractor / eor,deel;lano,lano,(other),3. competitor
+contractor / eor,lano,lano,(other),3. competitor
+contractor / eor,ontop,ontop,(other),3. competitor
+contractor / eor,people 2.0,people 2.0,(other),3. competitor
+contractor / eor,deel;safeguard,safeguard,(other),3. competitor
+contractor / eor,safeguard,safeguard,(other),3. competitor
+contractor / eor,deel;workmotion,workmotion,(other),3. competitor
+contractor / eor,workmotion,workmotion,(other),3. competitor
 contractor / eor,atlas;globalization partners;we don’t use a contractor/eor provider,atlas,atlas,4. major competitor
 contractor / eor,atlas;remote,atlas,atlas,4. major competitor
 contractor / eor,atlas;we don’t use a contractor/eor provider,atlas,atlas,4. major competitor
+contractor / eor,atlas;deel;globalization partners,globalization partners,globalization partners,4. major competitor
+contractor / eor,atlas;deel;globalization partners;gusto;we don’t use a contractor/eor provider,globalization partners,globalization partners,4. major competitor
+contractor / eor,atlas;deel;globalization partners;we don’t use a contractor/eor provider,globalization partners,globalization partners,4. major competitor
 contractor / eor,deel;globalization partners,globalization partners,globalization partners,4. major competitor
-contractor / eor,deel;globalization partners;other;oyster;remote,oyster,oyster,4. major competitor
 contractor / eor,globalization partners,globalization partners,globalization partners,4. major competitor
-contractor / eor,globalization partners;local vendor;remote,remote,remote,4. major competitor
 contractor / eor,globalization partners;other,globalization partners,globalization partners,4. major competitor
-contractor / eor,globalization partners;oyster;papaya;remote;velocity global,oyster,oyster,4. major competitor
-contractor / eor,globalization partners;papaya;velocity global,papaya,papaya,4. major competitor
-contractor / eor,globalization partners;remote,remote,remote,4. major competitor
 contractor / eor,globalization partners;velocity global,globalization partners,globalization partners,4. major competitor
 contractor / eor,globalization partners;workmotion,globalization partners,globalization partners,4. major competitor
+contractor / eor,atlas;globalization partners;gusto;we don’t use a contractor/eor provider,gusto,gusto,4. major competitor
 contractor / eor,deel;gusto,gusto,gusto,4. major competitor
 contractor / eor,deel;gusto;other,gusto,gusto,4. major competitor
 contractor / eor,gusto,gusto,gusto,4. major competitor
-contractor / eor,deel;lano,lano,(other),3. competitor
-contractor / eor,lano,lano,(other),3. competitor
 contractor / eor,deel;multiplier,multiplier,multiplier,4. major competitor
 contractor / eor,deel;multiplier;remote,multiplier,multiplier,4. major competitor
 contractor / eor,multiplier,multiplier,multiplier,4. major competitor
 contractor / eor,multiplier;remote,multiplier,multiplier,4. major competitor
+contractor / eor,atlas;multiplier;we don’t use a contractor/eor provider,multiplier,multiplier,4. major competitor
 contractor / eor,deel;ontop,ontop,ontop,4. major competitor
-contractor / eor,ontop,ontop,(other),3. competitor
+contractor / eor,deel;globalization partners;other;oyster;remote,oyster,oyster,4. major competitor
+contractor / eor,globalization partners;oyster;papaya;remote;velocity global,oyster,oyster,4. major competitor
 contractor / eor,deel;local vendor;oyster,oyster,oyster,4. major competitor
 contractor / eor,deel;oyster,oyster,oyster,4. major competitor
 contractor / eor,oyster,oyster,oyster,4. major competitor
 contractor / eor,oyster;papaya;remote,oyster,oyster,4. major competitor
 contractor / eor,oyster;remote,oyster,oyster,4. major competitor
 contractor / eor,oyster;rippling,oyster,oyster,4. major competitor
+contractor / eor,globalization partners;papaya;velocity global,papaya,papaya,4. major competitor
 contractor / eor,deel;papaya,papaya,papaya,4. major competitor
 contractor / eor,papaya,papaya,papaya,4. major competitor
 contractor / eor,papaya;remote,papaya,papaya,4. major competitor
 contractor / eor,papaya;velocity global,papaya,papaya,4. major competitor
-contractor / eor,people 2.0,people 2.0,(other),3. competitor
+contractor / eor,globalization partners;local vendor;remote,remote,remote,4. major competitor
+contractor / eor,globalization partners;remote,remote,remote,4. major competitor
 contractor / eor,deel;remote,remote,remote,4. major competitor
 contractor / eor,remote,remote,remote,4. major competitor
 contractor / eor,remote;rippling,remote,remote,4. major competitor
 contractor / eor,deel;rippling,rippling,rippling,4. major competitor
 contractor / eor,rippling,rippling,rippling,4. major competitor
 contractor / eor,rippling;safeguard,rippling,rippling,4. major competitor
-contractor / eor,deel;safeguard,safeguard,(other),3. competitor
-contractor / eor,local vendor;safeguard,(multiple),(other),3. competitor
-contractor / eor,safeguard,safeguard,(other),3. competitor
 contractor / eor,deel;velocity global,velocity global,velocity global,4. major competitor
 contractor / eor,velocity global,velocity global,velocity global,4. major competitor
 contractor / eor,velocity global;workmotion,velocity global,velocity global,4. major competitor
-contractor / eor,deel;workmotion,workmotion,(other),3. competitor
-contractor / eor,workmotion,workmotion,(other),3. competitor
 contractor / eor,deel,deel,deel,5. deel
 dp,do not have a payroll provider,(in-house / no provider),(in-house / no provider),2. (in-house / no provider)
 dp,domestic payroll,(in-house / no provider),(in-house / no provider),2. (in-house / no provider)
@@ -76,6 +77,7 @@ dp,internally built solution,(in-house / no provider),(in-house / no provider),2
 dp,none,(in-house / no provider),(in-house / no provider),2. (in-house / no provider)
 dp,proprietary payment system,(in-house / no provider),(in-house / no provider),2. (in-house / no provider)
 dp,we don’t use a payroll provider,(in-house / no provider),(in-house / no provider),2. (in-house / no provider)
+dp,de: inhouse,(in-house / no provider),(in-house / no provider),2. (in-house / no provider)
 dp,accoutning company - $20 per month for entire team,(local),(other),3. competitor
 dp,local accountant,(local),(other),3. competitor
 dp,local german provider,(local),(other),3. competitor
@@ -108,6 +110,7 @@ dp,ceridian (canada),ceridian,(other),3. competitor
 dp,ciesa,ciesa,(other),3. competitor
 dp,coadvantage,coadvantage,(other),3. competitor
 dp,contadigital,contadigital,(other),3. competitor
+dp,contardor,contardor,(other),3. competitor
 dp,cross payroll,cross payroll,(other),3. competitor
 dp,danløn (denmark),danløn,(other),3. competitor
 dp,darwinbox,darwinbox,(other),3. competitor
@@ -155,10 +158,12 @@ dp,ontop,ontop,(other),3. competitor
 dp,patriot,patriot,(other),3. competitor
 dp,paycircle,paycircle,(other),3. competitor
 dp,paycom,paycom,(other),3. competitor
+dp,paycor,paycor,(other),3. competitor
 dp,payfit,payfit,(other),3. competitor
 dp,payfit + local provider in poland,payfit,(other),3. competitor
 dp,payfit in france,payfit,(other),3. competitor
 dp,paygroup,paygroup,(other),3. competitor
+dp,paylocity,paylocity,(other),3. competitor
 dp,paymaster,paymaster,(other),3. competitor
 dp,payment evolution,payment evolution,(other),3. competitor
 dp,paypal,paypal,(other),3. competitor
@@ -172,6 +177,9 @@ dp,personio,personio,(other),3. competitor
 dp,proservice peo: 85 ftes,proservice,(other),3. competitor
 dp,qbo - canada,qbo,(other),3. competitor
 dp,qtac,qtac,(other),3. competitor
+dp,quickbooks + outsourced accountant + zelle,quickbooks,(other),3. competitor
+dp,quickbooks for 3 w2 ftes,quickbooks,(other),3. competitor
+dp,quickbooks payroll,quickbooks,(other),3. competitor
 dp,remote peo,remote,(other),3. competitor
 dp,resourcingedge,resourcingedge,(other),3. competitor
 dp,accountant + sage,sage,(other),3. competitor
@@ -204,18 +212,15 @@ dp,xenium,xenium,(other),3. competitor
 dp,xero,xero,(other),3. competitor
 dp,xero - in house finance team for norway,xero,(other),3. competitor
 dp,xero or potentially payspace,xero,(other),3. competitor
+dp,zelle,zelle,(other),3. competitor
 dp,zucchetti,zucchetti,(other),3. competitor
 dp,adp,adp,adp,4. major competitor
+dp,"us: adp, ch: inhouse, marocco:pwc",adp,adp,4. major competitor
 dp,buk,buk,buk,4. major competitor
 dp,"buk, talana, local vendor",buk,buk,4. major competitor
 dp,gusto,gusto,gusto,4. major competitor
 dp,justworks,justworks,justworks,4. major competitor
 dp,paychex,paychex,paychex,4. major competitor
-dp,paycor,paycor,(other),3. competitor
-dp,paylocity,paylocity,(other),3. competitor
-dp,quickbooks + outsourced accountant + zelle,quickbooks,(other),3. competitor
-dp,quickbooks for 3 w2 ftes,quickbooks,(other),3. competitor
-dp,quickbooks payroll,quickbooks,(other),3. competitor
 dp,likely rippling as they use them for their ats,rippling,rippling,4. major competitor
 dp,rippling,rippling,rippling,4. major competitor
 dp,rippling aso,rippling,rippling,4. major competitor
@@ -234,27 +239,30 @@ gp,local provider,(local),(other),3. competitor
 gp,local providers,(local),(other),3. competitor
 gp,local vendor,(local),(other),3. competitor
 gp,no international entities,(local),(other),3. competitor
+gp,"trynet and canada, peo canada",(multiple),(other),3. competitor
+gp,bluemarble,bluemarble,(other),3. competitor
+gp,buk,buk,(other),3. competitor
 gp,cintra,cintra,(other),3. competitor
+gp,cloudpay,cloudpay,(other),3. competitor
+gp,ef education first,ef,(other),3. competitor
+gp,over ef education first,ef,(other),3. competitor
 gp,grant thornton,grant thornton,(other),3. competitor
 gp,gusto,gusto,(other),3. competitor
 gp,insperity (peo),insperity,(other),3. competitor
+gp,kpmg,kpmg,(other),3. competitor
+gp,mazars,mazars,(other),3. competitor
 gp,merit for estonia entity,merit,(other),3. competitor
 gp,namely,namely,(other),3. competitor
+gp,paygroup,paygroup,(other),3. competitor
+gp,pwc,pwc,(other),3. competitor
 gp,sap,sap,(other),3. competitor
 gp,setly,setly,(other),3. competitor
 gp,toku,toku,(other),3. competitor
 gp,ukg,ukg,(other),3. competitor
 gp,xero,xero,(other),3. competitor
 gp,adp celergo,adp,adp,4. major competitor
-gp,bluemarble,bluemarble,(other),3. competitor
-gp,buk,buk,(other),3. competitor
-gp,cloudpay,cloudpay,(other),3. competitor
-gp,kpmg,kpmg,(other),3. competitor
-gp,mazars,mazars,(other),3. competitor
 gp,oyster,oyster,oyster,4. major competitor
 gp,papaya,papaya,papaya,4. major competitor
-gp,paygroup,paygroup,(other),3. competitor
-gp,pwc,pwc,(other),3. competitor
 gp,rippling,rippling,rippling,4. major competitor
 gp,workday,workday,workday,4. major competitor
 gp,deel,deel,deel,5. deel
@@ -302,6 +310,9 @@ hris,their own,(in-house / no provider),(in-house / no provider),2. (in-house / 
 hris,they need shift management and are looking at factorial,(in-house / no provider),(in-house / no provider),2. (in-house / no provider)
 hris,using their own internally developed software,(in-house / no provider),(in-house / no provider),2. (in-house / no provider)
 hris,we don’t use a hris,(in-house / no provider),(in-house / no provider),2. (in-house / no provider)
+hris,self made,(in-house / no provider),(in-house / no provider),2. (in-house / no provider)
+hris,their own software.,(in-house / no provider),(in-house / no provider),2. (in-house / no provider)
+hris,self written,(in-house / no provider),(in-house / no provider),2. (in-house / no provider)
 hris,finnish hris,(local),(other),3. competitor
 hris,japanese local,(local),(other),3. competitor
 hris,local,(local),(other),3. competitor
@@ -318,9 +329,15 @@ hris,local vendor,(local),(other),3. competitor
 hris,romanian tailor made software solution,(local),(other),3. competitor
 hris,uk hris,(local),(other),3. competitor
 hris,use some local polish hr software in poland. finland no hris at all so deel hris is interesting to them.,(local),(other),3. competitor
+hris,every country local hris,(local),(other),3. competitor
+hris,some local uk vendor,(local),(other),3. competitor
+hris,swiss hris system (local),(local),(other),3. competitor
+hris,local system today but looking into hailey / hibob,(local),(other),3. competitor
 hris,use paylocity & bluemarble as hris for associated entities,(multiple),(other),3. competitor
 hris,zenefits & charthop,(multiple),(other),3. competitor
+hris,g&a / prism hr,(multiple),(other),3. competitor
 hris,15five,15five,(other),3. competitor
+hris,abacus/excel,abacus,(other),3. competitor
 hris,afas,afas,(other),3. competitor
 hris,airtable,airtable,(other),3. competitor
 hris,alexis,alexis,(other),3. competitor
@@ -348,10 +365,12 @@ hris,brighthr,bright hr,(other),3. competitor
 hris,"brighthr, basap (?) in dubai, and one other",bright hr,(other),3. competitor
 hris,brite hr,brite hr,(other),3. competitor
 hris,buddee,buddee,(other),3. competitor
+hris,buk,buk,(other),3. competitor
 hris,buzzacott,buzzacott,(other),3. competitor
 hris,cadence,cadence,(other),3. competitor
 hris,calamari,calamari,(other),3. competitor
 hris,local firm called calamari,calamari,(other),3. competitor
+hris,cascade,cascade,(other),3. competitor
 hris,ceipal,ceipal,(other),3. competitor
 hris,ceridian,ceridian,(other),3. competitor
 hris,ceridian dayforce,ceridian,(other),3. competitor
@@ -386,6 +405,7 @@ hris,deel,deel,(other),3. competitor
 hris,deltek vantage point,deltek vantage point,(other),3. competitor
 hris,desjardins,desjardins,(other),3. competitor
 hris,dingding,dingding,(other),3. competitor
+hris,dingtalk,dingtalk,(other),3. competitor
 hris,dsp,dsp,(other),3. competitor
 hris,dynamics 365,dynamics 365,(other),3. competitor
 hris,"eddy (us hr & payroll), ampian us peo",eddy,(other),3. competitor
@@ -395,6 +415,7 @@ hris,employment hero,employment hero,(other),3. competitor
 hris,engage,engage,(other),3. competitor
 hris,eerp - enigma key industries,enigma key industries,(other),3. competitor
 hris,enova365,enova365,(other),3. competitor
+hris,exact,exact,(other),3. competitor
 hris,extensis,extensis,(other),3. competitor
 hris,extensishr,extensis,(other),3. competitor
 hris,factorial,factorial,(other),3. competitor
@@ -413,12 +434,14 @@ hris,g&a partners peo,g&a,(other),3. competitor
 hris,goco,goco,(other),3. competitor
 hris,greenhouse,greenhouse,(other),3. competitor
 hris,grove hr,grove hr,(other),3. competitor
+hris,guideline,guideline,(other),3. competitor
 hris,gusto,gusto,(other),3. competitor
 hris,gusto and excel,gusto,(other),3. competitor
 hris,gusto in the us. europe not yet,gusto,(other),3. competitor
 hris,hailey hr,hailey hr,(other),3. competitor
 hris,hansalog (2025/2026 hr works),hansalog,(other),3. competitor
 hris,harvest,harvest,(other),3. competitor
+hris,hibob,hibob,(other),3. competitor
 hris,holded,holded,(other),3. competitor
 hris,hoorayhr,hoorayhr,(other),3. competitor
 hris,hr cloud,hr cloud,(other),3. competitor
@@ -470,6 +493,7 @@ hris,kenshi,kenshi,(other),3. competitor
 hris,kiwi hr,kiwi hr,(other),3. competitor
 hris,kjjo,kjjo,(other),3. competitor
 hris,knit,knit,(other),3. competitor
+hris,the one that kpmg provides,kpmg,(other),3. competitor
 hris,kronos,kronos,(other),3. competitor
 hris,lark,lark,(other),3. competitor
 hris,latis,latis,(other),3. competitor
@@ -486,6 +510,7 @@ hris,mineral hr,mineral hr,(other),3. competitor
 hris,moorepay,moorepay,(other),3. competitor
 hris,mycfo.com,my cfo to go,(other),3. competitor
 hris,nala (nalarocks.com),nala,(other),3. competitor
+hris,namely,namely,(other),3. competitor
 hris,natural hr,natural hr,(other),3. competitor
 hris,navision,navision,(other),3. competitor
 hris,naw - dutch system,naw,(other),3. competitor
@@ -497,13 +522,16 @@ hris,nmbrs / excel sheet,nmbrs,(other),3. competitor
 hris,development in notion,notion,(other),3. competitor
 hris,notion,notion,(other),3. competitor
 hris,"the use notion, pitched ours - they hadn't seen it.",notion,(other),3. competitor
+hris,manual (notion),notion,(other),3. competitor
 hris,nsp,nsp,(other),3. competitor
 hris,oddo,odoo,(other),3. competitor
 hris,odoo,odoo,(other),3. competitor
 hris,officient,officient,(other),3. competitor
 hris,omni hr,omni hr,(other),3. competitor
+hris,oracle,oracle,(other),3. competitor
 hris,orange hrm,orangehrm,(other),3. competitor
 hris,orangehrm,orangehrm,(other),3. competitor
+hris,orange hr,orangehrm,(other),3. competitor
 hris,own internal system,own internal system,(other),3. competitor
 hris,partena,partena,(other),3. competitor
 hris,paychex,paychex,(other),3. competitor
@@ -529,6 +557,8 @@ hris,people hr,peoplehr,(other),3. competitor
 hris,people hr and transitioning to humans,peoplehr,(other),3. competitor
 hris,peoplehr,peoplehr,(other),3. competitor
 hris,peoplehub,peoplehub,(other),3. competitor
+hris,personio,personio,(other),3. competitor
+hris,personio and gusto,personio,(other),3. competitor
 hris,plain,plain,(other),3. competitor
 hris,planday,planday,(other),3. competitor
 hris,plat4mations servicenow,plat4mations,(other),3. competitor
@@ -538,12 +568,23 @@ hris,proservice peo,proservice,(other),3. competitor
 hris,qbo / orwin,quickbooks,(other),3. competitor
 hris,quickbooks,quickbooks,(other),3. competitor
 hris,quickbooks hr,quickbooks,(other),3. competitor
+hris,remote,remote,(other),3. competitor
 hris,resourcing edge,resourcing edge,(other),3. competitor
 hris,resourcingedge,resourcing edge,(other),3. competitor
 hris,runa,runa,(other),3. competitor
+hris,sage,sage,(other),3. competitor
 hris,sales force,salesforce,(other),3. competitor
 hris,salesforce,salesforce,(other),3. competitor
 hris,use salesforce as a light hris,salesforce,(other),3. competitor
+hris,sap b1,sap,(other),3. competitor
+hris,sap successfactors,sap,(other),3. competitor
+hris,"sap, somewhere xls",sap,(other),3. competitor
+hris,success factor,sap,(other),3. competitor
+hris,they are in a hris rfp right now  but probably sap,sap,(other),3. competitor
+hris,sap,sap,(other),3. competitor
+hris,sap,sap,(other),3. competitor
+hris,sapsuccessfactors,sap,(other),3. competitor
+hris,sapling,sapling,(other),3. competitor
 hris,sd workz,sdworx,(other),3. competitor
 hris,sd worx,sdworx,(other),3. competitor
 hris,sdworx,sdworx,(other),3. competitor
@@ -561,11 +602,14 @@ hris,soho,soho,(other),3. competitor
 hris,source hr,source hr,(other),3. competitor
 hris,sprout,sprout solutions,(other),3. competitor
 hris,sprout solutions,sprout solutions,(other),3. competitor
+hris,sprouthr,sprout solutions,(other),3. competitor
+hris,staffhub,staffhub,(other),3. competitor
 hris,success matters,success matters,(other),3. competitor
 hris,swiss one,swiss one,(other),3. competitor
 hris,sympa,sympa,(other),3. competitor
 hris,sympa hr,sympa,(other),3. competitor
 hris,synpa,sympa,(other),3. competitor
+hris,sympahr,sympa,(other),3. competitor
 hris,talana,talana,(other),3. competitor
 hris,talana (solo para chile),talana,(other),3. competitor
 hris,talent clue,talent clue,(other),3. competitor
@@ -575,14 +619,18 @@ hris,talentsoft cegid,talentsoft,(other),3. competitor
 hris,teambox,teambox,(other),3. competitor
 hris,teamtailor,teamtailor,(other),3. competitor
 hris,telanox,telanox,(other),3. competitor
+hris,access,the access group,(other),3. competitor
 hris,timebuttler,timebuttler,(other),3. competitor
 hris,timetastic,timetastic,(other),3. competitor
+hris,toku,toku,(other),3. competitor
 hris,totus,totus,(other),3. competitor
 hris,trient for us,trinet,(other),3. competitor
 hris,trinet,trinet,(other),3. competitor
 hris,trinet for peo/hris,trinet,(other),3. competitor
+hris,ukg,ukg,(other),3. competitor
 hris,ultipro,ultipro,(other),3. competitor
 hris,umantis,umantis,(other),3. competitor
+hris,unk,unk,(other),3. competitor
 hris,upwork,upwork,(other),3. competitor
 hris,vensure,vensure,(other),3. competitor
 hris,vensure peo,vensure,(other),3. competitor
@@ -609,22 +657,8 @@ hris,adp workforce now,adp,adp,4. major competitor
 hris,adpworkforcenow,adp,adp,4. major competitor
 hris,bamboo,bamboo,bamboo,4. major competitor
 hris,bamboohr,bamboo,bamboo,4. major competitor
-hris,buk,buk,(other),3. competitor
-hris,hibob,hibob,(other),3. competitor
-hris,namely,namely,(other),3. competitor
-hris,oracle,oracle,(other),3. competitor
-hris,personio,personio,(other),3. competitor
-hris,personio and gusto,personio,(other),3. competitor
 hris,likely rippling as they use them for their ats,rippling,rippling,4. major competitor
 hris,rippling,rippling,rippling,4. major competitor
-hris,sage,sage,(other),3. competitor
-hris,sap b1,sap,(other),3. competitor
-hris,sap successfactors,sap,(other),3. competitor
-hris,"sap, somewhere xls",sap,(other),3. competitor
-hris,success factor,sap,(other),3. competitor
-hris,they are in a hris rfp right now  but probably sap,sap,(other),3. competitor
-hris,sapling,sapling,(other),3. competitor
-hris,ukg,ukg,(other),3. competitor
 hris,workday,workday,workday,4. major competitor
 hris,deel hr,deel,deel,5. deel
 hris,deelhr,deel,deel,5. deel

@@ -175,6 +175,10 @@ models:
         description: |
           {{ doc("cs_tech_stack__csm_segment") }}
 
+      - name: engagement_framework_status
+        description: |
+          {{ doc("cs_tech_stack__engagement_framework_status") }}
+
       - name: hris_provider_main
         description: |
           {{ doc("cs_tech_stack__hris_provider_main") }}
@@ -266,6 +270,10 @@ models:
       - name: domestic_payroll_provider_final_clean_aggregated
         description: |
           {{ doc("cs_tech_stack__domestic_payroll_provider_final_clean_aggregated") }}
+
+      - name: engagement_framework_score
+        description: |
+          {{ doc("cs_tech_stack__engagement_framework_score") }}
 
       - name: days_since_last_hris_provider_update
         description: |

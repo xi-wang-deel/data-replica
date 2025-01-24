@@ -5,11 +5,11 @@ The Salesforce User ID of the assigned CSM to that Account at the end of the pre
 {% enddocs %}
 
 {% docs cs_engagement__csm_engagement_framework_status %}
-Classifies the Client's engagement level into a the CSM Engagement Framework categories to be used as an evaluation of CSM's portifolio concentration.
+Classifies the Client's engagement level into the CSM Engagement Framework categories to be used as an evaluation of CSM's portfolio concentration.
 {% enddocs %}
 
 {% docs cs_engagement__csm_engagement_framework_score %}
-Classifies the Client's engagement level into a the CSM Engagement Framework scores to be used as an evaluation of CSM's portifolio concentration.
+Classifies the Client's engagement level into the CSM Engagement Framework scores to be used as an evaluation of CSM's portfolio concentration.
 {% enddocs %}
 
 {% docs cs_engagement__engagement_strength %}
