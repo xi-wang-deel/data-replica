@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: stg_deel_adjustments__adjustment_compliance_issues
+    config:
+      group: payments
+    description:  |
+
+      Table containing the compliance issues of adjustments
+
+    columns:
+      - name: adjustment_id
+        description: |
+          {{ doc("stg_deel_adjustments__adjustment_compliance_issues__adjustment_id") }}
+
+      - name: adjustment_compliance_issue_id
+        description: |
+          {{ doc("stg_deel_adjustments__adjustment_compliance_issues__adjustment_compliance_issue_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: issue
+        description: |
+          {{ doc("stg_deel_adjustments__adjustment_compliance_issues__issue") }}
+
+      - name: permitted_document_types
+        description: |
+          {{ doc("stg_deel_adjustments__adjustment_compliance_issues__permitted_document_types") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_adjustments__adjustment_compliance_issues__created_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_adjustments__adjustment_compliance_issues___fivetran_synced") }}
