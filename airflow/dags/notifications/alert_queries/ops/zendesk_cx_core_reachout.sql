@@ -54,7 +54,7 @@ task_execution_data as (
 
 zendesk_table_metadata as (
     -- retrieve metadata for the zendesk tickets table
-    select created as zendesk_table_created_at
+    select last_altered as zendesk_table_last_altered_at
     from analytics.information_schema.tables
     where
         table_schema = 'ZENDESK'
@@ -67,7 +67,7 @@ adjusted_task_data as (
         task_execution_data.*,
         least_ignore_nulls(
                 dag_end_at,
-                iff(dag_start_at > zendesk_table_metadata.zendesk_table_created_at, null, zendesk_table_metadata.zendesk_table_created_at)
+                iff(dag_start_at > zendesk_table_metadata.zendesk_table_last_altered_at, null, zendesk_table_metadata.zendesk_table_last_altered_at)
             ) as adjusted_end_time,
         datediff(minute, adjusted_end_time, current_timestamp()) as end_time_difference
     from task_execution_data
