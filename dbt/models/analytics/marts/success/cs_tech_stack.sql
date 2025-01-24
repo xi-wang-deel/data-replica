@@ -82,7 +82,7 @@ engagement_daily as (
             when client_engagement_status = 'disengaged' then 0
         end as csm_engagement_framework_score
 
-    from 
+    from
         {{ ref('int_organization_engagement_daily') }}
 ),
 
@@ -94,11 +94,11 @@ organization_enriched as (
         lower(bo.name) as organization_name,
         bo.csm_id as csm_id_current,
         su1.name as csm_name_current,
-        su1.manager as csm_manager_name_current,
+        su1.manager_name as csm_manager_name_current,
         lower(bo.account_csm_segment) as csm_segment_current,
         isad.account_csm_id as csm_id,
         su2.name as csm_name,
-        su2.manager as csm_manager_name,
+        su2.manager_name as csm_manager_name,
         irom.is_active_in_month,
         coalesce(cso.actual_go_live_date_corrected, od.onboarding_completed_at_gc) as onboarding_completion_date,
         onboarding_completion_date is not null as is_onboarding_complete,
@@ -357,9 +357,17 @@ tech_stack_enriched as (
 
         iff(tsb.contractor_eor_provider_final is null, '(missing)', coalesce(im2.mapping, tsb.contractor_eor_provider_final))
             as contractor_eor_provider_final_clean,
-        iff(contractor_eor_provider_final_clean in ('(missing)'), '(missing)', iff(contractor_eor_provider_final_clean = '(other)', '(other)', coalesce(im2.mapping_simplified, '(unassigned)')))
+        iff(
+            contractor_eor_provider_final_clean in ('(missing)'),
+            '(missing)',
+            iff(contractor_eor_provider_final_clean = '(other)', '(other)', coalesce(im2.mapping_simplified, '(unassigned)'))
+        )
             as contractor_eor_provider_final_clean_simplified,
-        iff(contractor_eor_provider_final_clean in ('(missing)'), '0. (missing)', iff(contractor_eor_provider_final_clean = '(other)', '3. competitor', coalesce(im2.mapping_aggregated, '6. (unassigned)')))
+        iff(
+            contractor_eor_provider_final_clean in ('(missing)'),
+            '0. (missing)',
+            iff(contractor_eor_provider_final_clean = '(other)', '3. competitor', coalesce(im2.mapping_aggregated, '6. (unassigned)'))
+        )
             as contractor_eor_provider_final_clean_aggregated,
         iff(contractor_eor_provider_final_clean_aggregated = '0. (missing)', false, true) as is_contractor_eor_provider_known,
         iff(contractor_eor_provider_final_clean_aggregated = '4. major competitor', true, false) as is_contractor_eor_provider_major_competitor,
