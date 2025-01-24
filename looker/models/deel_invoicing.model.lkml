@@ -2,15 +2,15 @@ connection: "snowflake_analytics"
 
 # Source schema includes
 
-include: "../views/dbt_deel_invoicing/*.view.lkml"
+include: "/looker/views/fintech/payments/invoices/*/*.view.lkml"
 
 # Specific other schemas includes, order alphabetically
 
-include: "../views/dbt_marketing/salesforce_prospects.view.lkml"
+include: "/looker/views/deel_growth/salesforce/*/*salesforce_prospects.view.lkml"
 
 include: "/looker/views/core/*/*dim_organization.view.lkml"
 
-include: "../views/dbt_sales/salesforce_model.view.lkml"
+include: "/looker/views/_deprecated_views/salesforce/*/*salesforce_model.view.lkml"
 
 include: "/looker/views/contracts/sorted/*/*sorted_auth_user.view.lkml"
 include: "/looker/views/contracts/sorted/*/*sorted_business.view.lkml"

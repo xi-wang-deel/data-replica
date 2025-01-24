@@ -2,13 +2,13 @@ connection: "snowflake_analytics"
 
 # Source schema includes
 
-include: "../views/dbt_deel_billing_credit/*/*.view.lkml"
+include: "/looker/views/fintech/payments/*/*.view.lkml"
 
 # Specific other schemas includes, order alphabetically
 
-include: "../views/dbt_marketing/*/*salesforce_users.view.lkml"
+include: "/looker/views/deel_growth/salesforce/*/*salesforce_users.view.lkml"
 
-include: "../views/dbt_payments/*/*fact_fee_balance_transactions.view.lkml"
+include: "/looker/views/fintech/payments/*/*fact_fee_balance_transactions.view.lkml"
 
 include: "/looker/views/core/*/*dim_organization.view.lkml"
 

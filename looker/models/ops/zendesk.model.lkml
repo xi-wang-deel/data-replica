@@ -22,7 +22,7 @@ include: "/looker/views/machine_learning/*/*zd_rca_groups.view.lkml"
 include: "/looker/views/core/*/*dim_organization.view.lkml"
 include: "/looker/views/core/*/*dim_profile.view.lkml"
 
-include: "/looker/views/dbt_sales/customer_success_manager.view.lkml"
+include: "/looker/views/deel_growth/salesforce/*/*customer_success_manager.view.lkml"
 
 ################
 #---EXPLORES---#

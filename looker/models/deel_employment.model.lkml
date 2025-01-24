@@ -11,7 +11,7 @@ include: "../views/dbt_deel_employment/*.view.lkml"
 include: "/looker/views/core/*/*dim_contracts.view.lkml"
 
 
-include: "../views/dbt_deel_hr/time_off_requests.view.lkml"
+include: "/looker/views/deel_hr/time_off/*/*time_off_requests.view.lkml"
 
 include: "/looker/views/contracts/eor/*/*dim_eor_contracts.view.lkml"
 include: "/looker/views/contracts/eor/sow_and_amendments/*/*fact_eor_sow.view.lkml"
@@ -25,7 +25,7 @@ include: "/looker/views/core/*/*dim_profile.view.lkml"
 
 include: "../views/dbt_product/fact_admin_tags.view.lkml"
 
-include: "../views/dbt_sales/customer_success_manager.view.lkml"
+include: "/looker/views/deel_growth/salesforce/*/*customer_success_manager.view.lkml"
 
 include: "/looker/views/reporting/payroll/*/*rpt_payroll_cycle_quality_framework.view.lkml"
 

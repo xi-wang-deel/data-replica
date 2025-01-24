@@ -41,8 +41,9 @@ include: "../views/dbt_revenue/dim_revenue_stream.view.lkml"
 include: "../views/dbt_revenue/fact_eor_revenues.view.lkml"
 
 
-include: "../views/dbt_marketing/salesforce_accounts.view.lkml"
-include: "../views/dbt_marketing/*/*salesforce_users.view.lkml"
+include: "/looker/views/deel_growth/salesforce/*/*salesforce_accounts.view.lkml"
+include: "/looker/views/_deprecated_views/salesforce/*/*salesforce_model.view.lkml"
+include: "/looker/views/deel_growth/salesforce/*/*salesforce_users.view.lkml"
 
 
 include: "../views/dbt_sales_legalpad/legalpad_salesforce_pricebook.view.lkml"

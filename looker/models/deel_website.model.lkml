@@ -1,7 +1,8 @@
 connection: "snowflake_analytics"
 
 # Source schema includes
-include: "../views/dbt_deel_website/*.view.lkml"
+include: "/looker/views/deel_growth/marketing/*/fact_speedcurve.view.lkml"
+include: "/looker/views/heap/analyses/*/fact_wiki_pageviews.view.lkml"
 
 # Specific other schemas includes, order alphabetically
 

@@ -1,0 +1,154 @@
+include: "../base/reconciliation_contractor_withdrawals.view.lkml"
+view: +reconciliation_contractor_withdrawals {
+
+
+##################
+#---VIEW ADMIN---#
+##################
+
+## Owner: Henrique Akio
+## Created date:10/25/24;;
+## Updated date:10/25/24;;
+
+
+##################
+#---PARAMETERS---#
+##################
+
+#{
+  parameter: timeframe_picker {
+    label: "Date Aggregation"
+    type: string
+    allowed_value: { value: "Date" }
+    allowed_value: { value: "Week" }
+    allowed_value: { value: "Month" }
+    allowed_value: { value: "Quarter" }
+    default_value: "Date"
+  }
+
+  parameter: min_date_parameter {
+    type: date
+    group_label: "Date Filter Parameters"
+    description: "Use this field to select the minimum date to include."
+  }
+
+  parameter: max_date_parameter {
+    type: date
+    group_label: "Date Filter Parameters"
+    description: "Use this field to select the minimum date to include."
+  }
+#}
+
+############
+#---SETS---#
+############
+
+#{
+  set: detail {
+    fields: [
+        unique_key,
+        transaction_id,
+        profile_id,
+        tms_reconciliation_id,
+        journal_entry_id,
+        internal_org_id,
+        transaction_currency,
+        match_case_description,
+        amount_lc,
+        amount_usd,
+        ns_amount_lc,
+        ns_amount_usd,
+        diff_lc,
+        diff_usd,
+        has_same_profile_id,
+        is_amount_consistent,
+        is_tms_reconciled,
+        is_date_match,
+        paid_at_date,
+        ns_transaction_at_date,
+        tms_transaction_at_date
+    ]
+  }
+#}
+
+#########################
+#---CUSTOM DIMENSIONS---#
+#########################
+
+#{
+  dimension: is_date_within_parameters {
+    type: yesno
+    sql: (${tms_transaction_at_date} is not null and
+          coalesce({% parameter min_date_parameter %} <= ${tms_transaction_at_date}, true) and
+          coalesce({% parameter max_date_parameter %} >= ${tms_transaction_at_date}, true)) ;;
+    hidden: yes
+    description: "Is the deposit Date within the Min/Max Date Parameters."
+  }
+
+  dimension: is_ns_date_within_parameters {
+    type: yesno
+    sql: (${ns_transaction_at_date} is not null and
+          coalesce({% parameter min_date_parameter %} <= ${ns_transaction_at_date}, true) and
+          coalesce({% parameter max_date_parameter %} >= ${ns_transaction_at_date}, true)) ;;
+    hidden: yes
+    description: "Is the NS Date within the Min/Max Date Parameters."
+  }
+
+  dimension: date_filter {
+    type: yesno
+    group_label: "Date Filter Field"
+    sql:
+      ${is_date_within_parameters} or ${is_ns_date_within_parameters} ;;
+    description: "If either deposit date or NS Date are within the Min/Max Date Parameters."
+  }
+#}
+
+#################
+#--- MEASURES ---#
+#################
+
+#{
+  measure: total_amount_lc {
+    type: sum
+    sql: ${amount_lc} ;;
+    value_format_name: decimal_0
+    description: "Total local currency amount from the deposit"
+    drill_fields: [detail*]
+  }
+
+  measure: total_amount_usd {
+    type: sum
+    sql: ${amount_usd} ;;
+    value_format_name: decimal_0
+    description: "Total local currency amount from the deposit"
+    drill_fields: [detail*]
+  }
+
+
+  measure: total_diff_usd {
+    type: sum
+    group_label: " Diff"
+    sql: ${diff_usd} ;;
+    value_format_name: usd_0
+    description: "Total difference between deposit usd_amount and ns_usd_amount"
+    drill_fields: [detail*]
+  }
+
+  measure: total_abs_diff_usd {
+    type: sum
+    group_label: " Diff"
+    sql: abs(${diff_usd}) ;;
+    value_format_name: usd_0
+    description: "Total difference between deposit usd_amount and ns_usd_amount"
+    drill_fields: [detail*]
+  }
+#}
+
+#########################################
+#---DUMMY MEASURES - FOR DRILL DOWN SETS---#
+#########################################
+
+#{
+#}
+
+}

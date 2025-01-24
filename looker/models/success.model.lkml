@@ -2,23 +2,23 @@ connection: "snowflake_analytics"
 
 # Source schema includes
 
-include: "../views/dbt_success/*.view.lkml"
-include: "../views/dbt_success/*/*.view.lkml"
+include: "/looker/views/success/*/*.view.lkml"
 
 # Specific other schemas includes, order alphabetically
 include: "/looker/views/core/utilities/*/*dim_country.view.lkml"
+include: "/looker/views/core/*/*dim_organization.view.lkml"
+include: "/looker/views/core/*/*dim_legal_entity.view.lkml"
+include: "/looker/views/core/*/*churn_and_retention.view.lkml"
 
-include: "../views/dbt_marketing/*/*salesforce_users.view.lkml"
+include: "/looker/views/deel_growth/salesforce/*/*salesforce_users.view.lkml"
 
 include: "../views/dbt_payroll/*/*/*dim_gp_entities.view.lkml"
 
-include: "/looker/views/core/*/*dim_organization.view.lkml"
-include: "/looker/views/core/*/*dim_legal_entity.view.lkml"
 
 include: "../views/dbt_product/base/dim_organization_all_document_status.view.lkml"
 include: "../views/dbt_product/base/dim_signup_and_onboarding_entities.view.lkml"
 
-include: "../views/dbt_sales/customer_success_manager.view.lkml"
+include: "/looker/views/deel_growth/salesforce/*/*customer_success_manager.view.lkml"
 
 include: "/looker/views/connectivity/ops_workbench/*/*fact_ops_workbench_tasks.view.lkml"
 include: "/looker/views/connectivity/ops_workbench/*/*fact_ops_workbench_custom_fields.view.lkml"

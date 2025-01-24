@@ -2,7 +2,7 @@ connection: "snowflake_analytics"
 
 # Source schema includes
 
-include: "../views/dbt_deel_time_tracking/*.view.lkml"
+include: "/looker/views/deel_hr/time_tracking/*/*.view.lkml"
 
 # Specific other schemas includes, order alphabetically
 

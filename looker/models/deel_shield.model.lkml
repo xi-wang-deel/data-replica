@@ -4,13 +4,14 @@ connection: "snowflake_analytics"
 
 #include: "../views/dbt_deel_shield/*/*.view.lkml"
 
-# Specific other schemas includes, order alphabetically
-
-include: "../views/dbt_deel_shield/base/cor_mutual_termination_agreements.view.lkml"
 include: "/looker/views/connectivity/growth/*/*fact_contract_compliance_statuses.view.lkml"
 include: "/looker/views/contracts/shield/*/*misclassification_assessments.view.lkml"
 include: "/looker/views/contracts/shield/*/*misclassification_signals.view.lkml"
 include: "/looker/views/contracts/shield/*/*shield_approvals.view.lkml"
+include: "/looker/views/contracts/shield/base/cor_mutual_termination_agreements.view.lkml"
+
+# Specific other schemas includes, order alphabetically
+
 include: "/looker/views/connectivity/growth/*/*fact_contract_compliance_statuses.view.lkml"
 include: "/looker/views/core/*/*dim_organization.view.lkml"
 

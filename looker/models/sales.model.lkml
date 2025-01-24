@@ -2,8 +2,10 @@ connection: "snowflake_analytics"
 
 # Source schema includes
 
-include: "../views/dbt_sales/*.view.lkml"
-include: "../views/dbt_sales/*/*.view.lkml"
+include: "/looker/views/_deprecated_views/salesforce/*/dim_partnerships_manager.view.lkml"
+include: "/looker/views/deel_growth/sales/*/*.view.lkml"
+include: "/looker/views/deel_growth/sales/*/*/*.view.lkml"
+
 
 # Specific other schemas includes, order alphabetically
 
@@ -12,14 +14,14 @@ include: "/looker/views/core/*/*dim_contracts.view.lkml"
 
 include: "/looker/views/contracts/eor/*/*dim_eor_contracts.view.lkml"
 
-include: "../views/dbt_marketing/salesforce_accounts.view.lkml"
-include: "../views/dbt_marketing/salesforce_opportunities.view.lkml"
-include: "../views/dbt_marketing/salesforce_opportunity_line_items.view.lkml"
-include: "../views/dbt_marketing/*/*salesforce_users.view.lkml"
-include: "../views/dbt_marketing/*/*salesforce_users_daily.view.lkml"
+include: "/looker/views/deel_growth/salesforce/*/*salesforce_accounts.view.lkml"
+include: "/looker/views/deel_growth/salesforce/*/*salesforce_opportunities.view.lkml"
+include: "/looker/views/deel_growth/salesforce/*/*salesforce_opportunity_line_items.view.lkml"
+include: "/looker/views/deel_growth/salesforce/*/*salesforce_users.view.lkml"
+include: "/looker/views/deel_growth/salesforce/*/*salesforce_users_daily.view.lkml"
 
-include: "../views/dbt_payments/*/*prepaid_billing_client_contracts.view.lkml"
-include: "../views/dbt_payments/base/prepaid_billing_periods.view.lkml"
+include: "/looker/views/fintech/payments/*/*prepaid_billing_client_contracts.view.lkml"
+include: "/looker/views/fintech/payments/*/*prepaid_billing_periods.view.lkml"
 
 include: "/looker/views/core/*/*dim_organization.view.lkml"
 include: "/looker/views/core/*/*fact_invoices.view.lkml"
@@ -32,9 +34,9 @@ include: "../views/dbt_revenue/fact_eor_revenues.view.lkml"
 include: "../views/dbt_revenue/fact_eor_benefit_revenues_extend.view.lkml"
 include: "../views/dbt_revenue/*revenues.view.lkml"
 
-include: "../views/dbt_revops/dim_sales_quotas.view.lkml"
-include: "../views/dbt_revops/fact_quotas_attainment.view.lkml"
-include: "../views/dbt_revops/revops_comission_calculation.view.lkml"
+include: "/looker/views/deel_growth/revops/*/*dim_sales_quotas.view.lkml"
+include: "/looker/views/deel_growth/revops/*/*fact_quotas_attainment.view.lkml"
+include: "/looker/views/deel_growth/revops/*/*revops_comission_calculation.view.lkml"
 
 include: "/looker/views/reporting/commissions/*/*sales_crediting_bookings.view.lkml"
 include: "/looker/views/reporting/commissions/*/*sales_crediting_arr.view.lkml"

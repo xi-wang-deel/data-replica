@@ -2,50 +2,46 @@ connection: "snowflake_analytics"
 
 # Source schema includes
 
-include: "../views/dbt_fintech/*.view.lkml"
-include: "../views/dbt_fintech/*/*.view.lkml"
+include: "/looker/views/fintech/payments/*/*.view.lkml"
+include: "/looker/views/fintech/payments/deel_cards/*/*.view.lkml"
 
 # Specific other schemas includes, order alphabetically
 
-include: "/looker/views/core/utilities/*/*dim_country.view.lkml"
+include: "/looker/views/fintech/finance/*/*contractor_balances.view.lkml"
 
-include: "../views/dbt_admin/fact_admin_payment_transaction_info.view.lkml"
+include: "/looker/views/fintech/payments/*/*fact_admin_payment_transaction_info.view.lkml"
+include: "/looker/views/fintech/payments/invoices/*/*fact_invoice_sanity_checks.view.lkml"
+include: "/looker/views/fintech/payments/invoices/*/*fact_invoice_payments_transactions.view.lkml"
+include: "/looker/views/fintech/payments/*/*overdue_invoices.view.lkml"
+include: "/looker/views/fintech/payments/*/*unified_adjustments.view.lkml"
+include: "/looker/views/fintech/payments/*/*credit_control_organization_documents.view.lkml"
+include: "/looker/views/fintech/payments/invoices/*/*fact_invoice_summary_reports.view.lkml"
+include: "/looker/views/fintech/payments/*/*automation_approval_results.view.lkml"
+include: "/looker/views/fintech/payments/invoices/*/*invoice_event_log.view.lkml"
+include: "/looker/views/fintech/payments/*/*fact_payment_transactions.view.lkml"
+include: "/looker/views/fintech/payments/*/*payment_classifier_automation_rate.view.lkml"
+include: "/looker/views/fintech/payments/*/*withdrawal_notifications.view.lkml"
+include: "/looker/views/fintech/payments/*/*payment_issues.view.lkml"
 
-include: "/looker/views/core/*/*dim_contracts.view.lkml"
-
-include: "../views/dbt_credit_control/*/*overdue_invoices.view.lkml"
-
-include: "../views/dbt_deel_adjustments/*/*unified_adjustments.view.lkml"
 
 include: "/looker/views/core/*/*fact_pricing_applied.view.lkml"
-
-include: "../views/dbt_invoices/*/*fact_invoice_summary_reports.view.lkml"
-
 include: "/looker/views/core/*/*dim_organization.view.lkml"
 include: "/looker/views/core/*/*dim_profile.view.lkml"
 include: "/looker/views/core/*/*dim_team.view.lkml"
 include: "/looker/views/core/*/*dim_user.view.lkml"
 include: "/looker/views/core/*/*fact_invoices.view.lkml"
-include: "../views/dbt_postgres_rds/fact_invoice_sanity_checks.view.lkml"
-include: "../views/dbt_postgres_rds/fact_invoice_payments_transactions.view.lkml"
 include: "/looker/views/core/*/*fact_work_statements.view.lkml"
 include: "/looker/views/core/*/*dim_legal_entity.view.lkml"
-
-
-include: "../views/dbt_payments/*/*automation_approval_results.view.lkml"
-include: "../views/dbt_payments/invoice_event_log.view.lkml"
-include: "../views/dbt_payments/fact_payment_transactions.view.lkml"
-include: "../views/dbt_payments/payment_classifier_automation_rate.view.lkml"
-include: "../views/dbt_payments/withdrawal_notifications.view.lkml"
-include: "../views/dbt_payments/*/*payment_issues.view.lkml"
-
-include: "../views/dbt_sales/customer_success_manager.view.lkml"
-
-include: "../views/dbt_credit_control/*/*credit_control_organization_documents.view.lkml"
-
-include: "../views/dbt_finance/*/*contractor_balances.view.lkml"
-
 include: "/looker/views/core/*/*dim_invoice_child_invoices.view.lkml"
+include: "/looker/views/core/utilities/*/*dim_country.view.lkml"
+include: "/looker/views/core/*/*dim_contracts.view.lkml"
+
+
+
+
+include: "/looker/views/deel_growth/salesforce/*/*customer_success_manager.view.lkml"
+
+
 
 
 ################

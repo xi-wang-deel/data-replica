@@ -4,12 +4,12 @@ connection: "snowflake_analytics"
 
 # Specific other schemas includes, order alphabetically
 
-include: "../views/dbt_marketing/*/*salesforce_users.view.lkml"
+include: "/looker/views/deel_growth/salesforce/*/*salesforce_users.view.lkml"
 
 include: "/looker/views/core/*/*dim_organization.view.lkml"
 
-include: "../views/dbt_sales/dim_partnerships_manager.view.lkml"
-include: "../views/dbt_sales/salesforce_model.view.lkml"
+include: "/looker/views/_deprecated_views/salesforce/*/*dim_partnerships_manager.view.lkml"
+include: "/looker/views/_deprecated_views/salesforce/*/*salesforce_model.view.lkml"
 
 
 ################

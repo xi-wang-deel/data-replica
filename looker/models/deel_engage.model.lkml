@@ -2,11 +2,14 @@ connection: "snowflake_analytics"
 
 # Source schema includes
 
-include: "../views/dbt_deel_engage/*/*.view.lkml"
-include: "../views/core/*/*dim_organization.view.lkml"
+include: "/looker/views/deel_engage/*/*.view.lkml"
+include: "/looker/views/deel_engage/*/*/*.view.lkml"
+
 
 # Specific other schemas includes, order alphabetically
 
+include: "../views/core/*/*dim_organization.view.lkml"
+include: "../views/core/*/*metrics_engage__bu_product_org_daily.view.lkml"
 
 
 ################

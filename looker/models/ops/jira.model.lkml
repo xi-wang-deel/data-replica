@@ -21,7 +21,7 @@ include: "/looker/views/core/*/*dim_profile.view.lkml"
 
 include: "/looker/views/dbt_product/fact_admin_tags.view.lkml"
 
-include: "/looker/views/dbt_sales/customer_success_manager.view.lkml"
+include: "/looker/views/deel_growth/salesforce/*/*customer_success_manager.view.lkml"
 
 include: "/looker/views/ops/zendesk/*/groups.view.lkml"
 include: "/looker/views/ops/zendesk/*/*satisfaction_rating.view.lkml"

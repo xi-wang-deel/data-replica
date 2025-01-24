@@ -3,6 +3,7 @@ connection: "snowflake_analytics"
 # Source schema includes
 
 include: "../views/_deprecated_views/*/*/*rpt_large_adhoc_payments.view.lkml"
+
 include: "../views/reporting/*/*/*rpt_high_salary_contracts.view.lkml"
 include: "../views/reporting/*/*/*rpt_pending_revenue_forecast.view.lkml"
 include: "../views/reporting/*/*/*rpt_avg_us_salaries_by_state.view.lkml"
@@ -14,16 +15,16 @@ include: "../views/reporting/*/*/*rpt_product_pipeline_stage_analysis.view.lkml"
 
 # Specific other schemas includes, order alphabetically
 
-include: "../views/dbt_marketing/salesforce_accounts.view.lkml"
-include: "../views/dbt_marketing/salesforce_opportunities.view.lkml"
-include: "../views/dbt_marketing/*/salesforce_users.view.lkml"
+include: "/looker/views/deel_growth/salesforce/*/*salesforce_accounts.view.lkml"
+include: "/looker/views/deel_growth/salesforce/*/*salesforce_opportunities.view.lkml"
+include: "/looker/views/deel_growth/salesforce/*/*salesforce_users.view.lkml"
 
 include: "../views/dbt_payroll/global_payroll/*/*dim_gp_entities.view.lkml"
 
 include: "/looker/views/core/*/*dim_legal_entity.view.lkml"
 include: "/looker/views/core/*/*dim_organization.view.lkml"
 
-include: "../views/dbt_success/*/cs_onboarding.view.lkml"
+include: "../views/success/*/cs_onboarding.view.lkml"
 
 ################
 #---EXPLORES---#

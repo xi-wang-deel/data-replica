@@ -20,14 +20,14 @@ include: "/looker/views/core/*/*dim_contracts.view.lkml"
 include: "../views/dbt_deel_employment/payroll_settings_and_schedules.view.lkml"
 include: "../views/dbt_deel_employment/fact_payroll_cycles.view.lkml"
 
-include: "../views/dbt_deel_hr/time_off_requests.view.lkml"
-include: "../views/dbt_deel_hr/time_off_policies.view.lkml"
+include: "/looker/views/deel_hr/time_off/*/*time_off_requests.view.lkml"
+include: "/looker/views/deel_hr/time_off/*/*time_off_policies.view.lkml"
 
-include: "../views/dbt_finance/*/*contract_deposits.view.lkml"
+include: "/looker/views/fintech/finance/*/*contract_deposits.view.lkml"
 
-include: "../views/dbt_marketing/salesforce_accounts.view.lkml"
-include: "../views/dbt_marketing/salesforce_opportunities.view.lkml"
-include: "../views/dbt_marketing/*/*salesforce_users.view.lkml"
+include: "/looker/views/deel_growth/salesforce/*/*salesforce_accounts.view.lkml"
+include: "/looker/views/deel_growth/salesforce/*/*salesforce_opportunities.view.lkml"
+include: "/looker/views/deel_growth/salesforce/*/*salesforce_users.view.lkml"
 
 include: "../views/dbt_mobility/fact_mobility_contract_documents.view.lkml"
 include: "../views/dbt_mobility/*/*dim_mobility_document_types.view.lkml"
@@ -41,17 +41,17 @@ include: "/looker/views/core/*/*dim_user.view.lkml"
 include: "/looker/views/core/*/*fact_contract_statuses_history.view.lkml"
 include: "/looker/views/core/*/*fact_hourly_report.view.lkml"
 include: "/looker/views/core/*/*fact_invoices.view.lkml"
-include: "../views/dbt_postgres_rds/fact_invoices_payment_cycles.view.lkml"
-include: "../views/dbt_postgres_rds/fact_invoice_payments_transactions.view.lkml"
-include: "../views/dbt_postgres_rds/fact_payment_cycle.view.lkml"
+include: "/looker/views/fintech/payments/invoices/*/*fact_invoices_payment_cycles.view.lkml"
+include: "/looker/views/fintech/payments/invoices/*/*fact_invoice_payments_transactions.view.lkml"
+include: "/looker/views/fintech/payments/*/*fact_payment_cycle.view.lkml"
 
 include: "../views/dbt_revenue/fact_eor_benefit_revenues.view.lkml"
 
 include: "/looker/views/ops/simplesat/*/*simplesat_hrx_nps_surveys.view.lkml"
 
-include: "../views/dbt_treasury/*/*fact_treasury_reconciliations.view.lkml"
+include: "/looker/views/fintech/treasury/*/*fact_treasury_reconciliations.view.lkml"
 
-include: "../views/dbt_payments/fact_payment_transactions.view.lkml"
+include: "/looker/views/fintech/payments/*/*fact_payment_transactions.view.lkml"
 
 include: "../views/dbt_payroll/global_payroll/*/*dim_gp_employments.view.lkml"
 
@@ -62,7 +62,7 @@ include: "../views/dbt_product/fact_admin_tags.view.lkml"
 
 include: "../views/dbt_product/base/fact_background_check_settings.view.lkml"
 
-include: "../views/dbt_sales/customer_success_manager.view.lkml"
+include: "/looker/views/deel_growth/salesforce/*/*customer_success_manager.view.lkml"
 
 include: "/looker/views/contracts/benefits/*/*.view.lkml"
 

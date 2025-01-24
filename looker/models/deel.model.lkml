@@ -55,8 +55,8 @@ include: "/looker/views/contracts/framework/*/*scope_of_work.view.lkml"
 include: "/looker/views/contracts/framework/*/*document_templates.view.lkml"
 
 
-include: "../views/dbt_deel_hr/*/*dim_hris_profiles.view.lkml"
-include: "../views/dbt_deel_hr/*/*dim_hris_profile_demographics.view.lkml"
+include: "/looker/views/core/*/*dim_hris_profiles.view.lkml"
+include: "/looker/views/deel_hr/deel_hr_core/*/*dim_hris_profile_demographics.view.lkml"
 
 
 include: "/looker/views/contracts/eor/*/*dim_eor_contracts.view.lkml"
@@ -65,45 +65,56 @@ include: "/looker/views/contracts/eor/documents/*/*i9_sections_1.view.lkml"
 include: "/looker/views/contracts/eor/payroll/*/*fact_eor_off_cycles.view.lkml"
 
 
-include: "../views/dbt_finance/*/*contract_deposits.view.lkml"
-include: "../views/dbt_finance/*/*contractor_balances.view.lkml"
-include: "../views/dbt_finance/*/*fintech__margin_payin.view.lkml"
-
-
-include: "../views/dbt_fintech/dim_card_user.view.lkml"
-include: "../views/dbt_fintech/fact_cards.view.lkml"
-
-
 include: "/looker/views/machine_learning/base/fincrime_risk_scoring_contractor.view.lkml"
 
 
-include: "../views/dbt_marketing/salesforce_accounts.view.lkml"
-include: "../views/dbt_marketing/salesforce_opportunities.view.lkml"
-include: "../views/dbt_marketing/base/salesforce_users.view.lkml"
+include: "/looker/views/deel_growth/salesforce/*/*salesforce_accounts.view.lkml"
+include: "/looker/views/deel_growth/salesforce/*/*salesforce_opportunities.view.lkml"
+include: "/looker/views/deel_growth/salesforce/*/*salesforce_users.view.lkml"
 
 
 include: "../views/ops/admin/*/*dim_country_assignments.view.lkml"
 include: "../views/ops/admin/*/*dim_entity_assignments.view.lkml"
 
+include: "/looker/views/fintech/finance/*/*contract_deposits.view.lkml"
+include: "/looker/views/fintech/finance/*/*contractor_balances.view.lkml"
+include: "/looker/views/fintech/finance/*/*fintech__margin_payin.view.lkml"
 
-include: "../views/dbt_payments/*/*client_balance_transactions.view.lkml"
-include: "../views/dbt_payments/*/*payments_method_validations.view.lkml"
-include: "../views/dbt_payments/*/*prepaid_billing_client_contracts.view.lkml"
-include: "../views/dbt_payments/base/fact_payment_requests.view.lkml"
-include: "../views/dbt_payments/base/prepaid_billing_periods.view.lkml"
-include: "../views/dbt_payments/auto_billing_configurations.view.lkml"
-include: "../views/dbt_payments/client_wallets.view.lkml"
-include: "../views/dbt_payments/fact_bts_payment_requests.view.lkml"
-include: "../views/dbt_payments/fact_payment_transactions.view.lkml"
-include: "../views/dbt_payments/fact_pro_rata_payments.view.lkml"
-include: "../views/dbt_payments/payments.view.lkml"
-include: "../views/dbt_payments/payments_method.view.lkml"
-include: "../views/dbt_payments/payment_requests_joined.view.lkml"
-include: "../views/dbt_payments/payout_packages.view.lkml"
-include: "../views/dbt_payments/share_authorizations.view.lkml"
-include: "../views/dbt_payments/wallets.view.lkml"
-include: "../views/dbt_payments/wallet_transactions.view.lkml"
-include: "../views/dbt_payments/withdrawal_notifications.view.lkml"
+include: "/looker/views/fintech/payments/*/*client_balance_transactions.view.lkml"
+include: "/looker/views/fintech/payments/*/*payments_method_validations.view.lkml"
+include: "/looker/views/fintech/payments/*/*prepaid_billing_client_contracts.view.lkml"
+include: "/looker/views/fintech/payments/*/*fact_payment_requests.view.lkml"
+include: "/looker/views/fintech/payments/*/*prepaid_billing_periods.view.lkml"
+include: "/looker/views/fintech/payments/*/*auto_billing_configurations.view.lkml"
+include: "/looker/views/fintech/payments/wallets/*/*client_wallets.view.lkml"
+include: "/looker/views/fintech/payments/*/*fact_bts_payment_requests.view.lkml"
+include: "/looker/views/fintech/payments/*/*fact_payment_transactions.view.lkml"
+include: "/looker/views/fintech/payments/*/*fact_pro_rata_payments.view.lkml"
+include: "/looker/views/fintech/payments/*/*payments.view.lkml"
+include: "/looker/views/fintech/payments/*/*payments_method.view.lkml"
+include: "/looker/views/fintech/payments/*/*payment_requests_joined.view.lkml"
+include: "/looker/views/fintech/payments/*/*payout_packages.view.lkml"
+include: "/looker/views/fintech/payments/*/*share_authorizations.view.lkml"
+include: "/looker/views/fintech/payments/wallets/*/*wallets.view.lkml"
+include: "/looker/views/fintech/payments/wallets/*/*wallet_transactions.view.lkml"
+include: "/looker/views/fintech/payments/*/*withdrawal_notifications.view.lkml"
+include: "/looker/views/fintech/payments/invoices/*/*dim_invoicing_service_invoices.view.lkml"
+include: "/looker/views/fintech/payments/*/*dim_client_method.view.lkml"
+include: "/looker/views/fintech/payments/invoices/*/*fact_invoices_payment_cycles.view.lkml"
+include: "/looker/views/fintech/payments/invoices/*/*fact_invoice_payments_transactions.view.lkml"
+include: "/looker/views/fintech/payments/invoices/*/*fact_paygroup_invoices.view.lkml"
+include: "/looker/views/fintech/payments/*/*fact_payment_cycle.view.lkml"
+include: "/looker/views/fintech/payments/*/*fact_payment_methods.view.lkml"
+include: "/looker/views/fintech/payments/*/*fact_transactions.view.lkml"
+include: "/looker/views/fintech/payments/*/*credit_control_organization_documents.view.lkml"
+include: "/looker/views/fintech/payments/*/*running_30_d_active_contractors.view.lkml"
+include: "/looker/views/fintech/payments/*/*withdrawals.view.lkml"
+include: "/looker/views/fintech/payments/deel_cards/*/*dim_card_user.view.lkml"
+include: "/looker/views/fintech/payments/deel_cards/*/*fact_cards.view.lkml"
+
+include: "/looker/views/fintech/treasury/*/*fact_treasury_reconciliations.view.lkml"
+include: "/looker/views/fintech/treasury/*/*fact_treasury_transactions.view.lkml"
+include: "/looker/views/fintech/treasury/*/*sardine_transaction_logs.view.lkml"
 
 
 include: "../views/dbt_payroll/*/*/*derived_prms_capacity.view.lkml"
@@ -115,12 +126,10 @@ include: "../views/dbt_payroll/*/*/*dim_payroll_entities.view.lkml"
 
 
 include: "../views/dbt_postgres_rds/*/*fact_poa_verifications.view.lkml"
-include: "../views/dbt_postgres_rds/*/*dim_invoicing_service_invoices.view.lkml"
 include: "../views/dbt_postgres_rds/*/*fact_admin_role_requests.view.lkml"
 include: "../views/dbt_postgres_rds/*/*fact_admin_role_approvals.view.lkml"
 include: "/looker/views/core/*/*fact_profile_events.view.lkml"
 include: "/looker/views/core/*/*dim_automation_rule.view.lkml"
-include: "../views/dbt_postgres_rds/dim_client_method.view.lkml"
 include: "/looker/views/core/*/*dim_legal_entity.view.lkml"
 include: "/looker/views/core/*/*dim_organization.view.lkml"
 include: "../views/dbt_postgres_rds/dim_organization_onboarding_info.view.lkml"
@@ -136,23 +145,18 @@ include: "../views/dbt_postgres_rds/fact_cdd1_checks.view.lkml"
 include: "../views/dbt_postgres_rds/fact_cdd2_checks.view.lkml"
 include: "/looker/views/core/*/*fact_hourly_report.view.lkml"
 include: "/looker/views/core/*/*fact_invoices.view.lkml"
-include: "../views/dbt_postgres_rds/fact_invoices_payment_cycles.view.lkml"
-include: "../views/dbt_postgres_rds/fact_invoice_payments_transactions.view.lkml"
-include: "../views/dbt_postgres_rds/fact_paygroup_invoices.view.lkml"
-include: "../views/dbt_postgres_rds/fact_payment_cycle.view.lkml"
-include: "../views/dbt_postgres_rds/fact_payment_methods.view.lkml"
+
 include: "../views/dbt_postgres_rds/fact_poa_documents.view.lkml"
 include: "../views/dbt_postgres_rds/fact_ndas.view.lkml"
-include: "../views/dbt_postgres_rds/fact_transactions.view.lkml"
 include: "../views/dbt_postgres_rds/fact_trusted_devices.view.lkml"
 include: "/looker/views/core/*/*fact_saas_fees.view.lkml"
 include: "../views/dbt_postgres_rds/fact_screenings.view.lkml"
 include: "/looker/views/core/*/*fact_work_statements.view.lkml"
-include: "../views/dbt_postgres_rds/running_30_d_active_contractors.view.lkml"
+
 include: "/looker/views/core/*/*running_active_clients.view.lkml"
 include: "/looker/views/contracts/shield/*/*shielded_contract_refund_methods.view.lkml"
 include: "/looker/views/contracts/shield/*/*shield_deposit_refunds.view.lkml"
-include: "../views/dbt_postgres_rds/withdrawals.view.lkml"
+
 
 
 include: "../views/dbt_product/*/*dim_custom_termination_reasons.view.lkml"
@@ -178,20 +182,12 @@ include: "/looker/views/reporting/product/onboarding/*/*rpt_product_adoption_dat
 include: "../views/dbt_product/*/*worker_document_requirements.view.lkml"
 
 
-include: "../views/dbt_sales/customer_success_manager.view.lkml"
-
-
-include: "../views/dbt_treasury/*/*fact_treasury_reconciliations.view.lkml"
-include: "../views/dbt_treasury/*/*fact_treasury_transactions.view.lkml"
+include: "/looker/views/deel_growth/salesforce/*/*customer_success_manager.view.lkml"
 
 include: "/looker/views/connectivity/ops_workbench/*/*fact_ops_workbench_tasks.view.lkml"
 
 
 include: "/looker/views/contracts/peo/*/*peo_pricing.view.lkml"
-
-include: "../views/dbt_credit_control/*/*credit_control_organization_documents.view.lkml"
-
-include: "../views/dbt_treasury/*/*sardine_transaction_logs.view.lkml"
 
 
 

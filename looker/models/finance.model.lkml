@@ -2,7 +2,7 @@ connection: "snowflake_analytics"
 
 # Source schema includes
 
-include: "../views/dbt_finance/*/*.view.lkml"
+include: "/looker/views/fintech/finance/*/*.view.lkml"
 
 # Specific other schemas includes, order alphabetically
 
@@ -13,8 +13,8 @@ include: "/looker/views/core/*/*dim_profile.view.lkml"
 include: "/looker/views/core/*/*dim_organization.view.lkml"
 include: "/looker/views/core/*/*dim_team.view.lkml"
 include: "/looker/views/core/*/*fact_invoices.view.lkml"
-include: "../views/dbt_postgres_rds/fact_transactions.view.lkml"
-include: "../views/dbt_postgres_rds/withdrawals.view.lkml"
+include: "/looker/views/fintech/payments/*/*fact_transactions.view.lkml"
+include: "/looker/views/fintech/payments/*/*withdrawals.view.lkml"
 
 include: "/looker/views/reporting/finance/*/*rpt_fintech_revenue_monthly_rev_stream_diff.view.lkml"
 include: "/looker/views/reporting/finance/*/*rpt_fintech_revenue_monthly_org_contract.view.lkml"

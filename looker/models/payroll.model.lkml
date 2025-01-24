@@ -11,7 +11,7 @@ include: "/looker/views/core/utilities/*/*dim_country.view.lkml"
 
 include: "/looker/views/data/*/*dim_deel_org_chart_relationships.view.lkml"
 
-include: "../views/dbt_contracts/fact_hris_termination_details.view.lkml"
+include: "/looker/views/deel_hr/*/*fact_hris_termination_details.view.lkml"
 include: "/looker/views/core/*/*dim_contracts.view.lkml"
 
 include: "/looker/views/contracts/eor/personal_information/*/*dim_employee_contract_additional_info.view.lkml"
@@ -24,7 +24,7 @@ include: "/looker/views/ops/jira/base/fact_jira_issues.view.lkml"
 include: "/looker/views/ops/admin/*/*dim_country_assignments.view.lkml"
 include: "/looker/views/ops/admin/*/*dim_entity_assignments.view.lkml"
 
-include: "../views/dbt_payments/*/*fact_payment_requests.view.lkml"
+include: "/looker/views/fintech/payments/*/*fact_payment_requests.view.lkml"
 
 include: "/looker/views/core/*/*dim_legal_entity.view.lkml"
 include: "/looker/views/core/*/*dim_profile.view.lkml"
@@ -59,14 +59,14 @@ include: "/looker/views/reporting/payroll/*/*rpt_payroll_settings_aggregation_da
 
 include: "/looker/views/ops/simplesat/*/*simplesat_hrx_nps_surveys.view.lkml"
 
-include: "../views/dbt_sales/customer_success_manager.view.lkml"
+include: "/looker/views/deel_growth/salesforce/*/*customer_success_manager.view.lkml"
 
-include: "../views/dbt_success/base/gainsight_success_plan.view.lkml"
+include: "/looker/views/success/*/*gainsight_success_plan.view.lkml"
 
 include: "/looker/views/ops/zendesk/base/tickets.view.lkml"
 include: "/looker/views/ops/zendesk/*/*zendesk_support_deel__events_history.view.lkml"
 
-include: "/looker/views/dbt_deel_hr/time_off_requests.view.lkml"
+include: "/looker/views/deel_hr/time_off/*/*.view.lkml"
 
 
 

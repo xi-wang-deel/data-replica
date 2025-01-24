@@ -2,7 +2,7 @@ connection: "snowflake_analytics"
 
 
 # Specific other schemas includes, order alphabetically
-include: "../views/dbt_deel_it/*/*.view.lkml"
+include: "/looker/views/deel_it/*/*.view.lkml"
 
 ################
 #---EXPLORES---#

@@ -2,21 +2,22 @@ connection: "snowflake_analytics"
 
 # Source schema includes
 
-include: "../views/dbt_deel_hr/*.view.lkml"
-include: "../views/dbt_deel_hr/*/*.view.lkml"
+include: "/looker/views/_deprecated_views/*/*/*fact_worker_org_structure_monthly.view.lkml"
+
+include: "/looker/views/deel_hr/*/*.view.lkml"
+include: "/looker/views/deel_hr/*/*/*.view.lkml"
 
 # Specific other schemas includes, order alphabetically
-include: "/looker/views/core/*/*dim_contracts.view.lkml"
-include: "/looker/views/core/*/*contract_personal_information.view.lkml"
-include: "../views/dbt_contracts/fact_hris_termination_details.view.lkml"
-include: "../views/dbt_contracts/fact_hris_termination_steps.view.lkml"
-
-include: "/looker/views/core/*/*fact_organization_monthly.view.lkml"
-
-include: "../views/dbt_deel_time_tracking/*/*deel_time_tracking.view.lkml"
 
 include: "/looker/views/contracts/eor/*/*dim_eor_contracts.view.lkml"
 
+include: "/looker/views/core/*/*dim_contracts.view.lkml"
+include: "/looker/views/core/*/*contract_personal_information.view.lkml"
+include: "/looker/views/core/*/*fact_organization_monthly.view.lkml"
+include: "/looker/views/core/*/*metrics_deelhr__bu_product_org_daily.view.lkml"
+include: "/looker/views/core/*/*metrics_deelhr__bu_product_org_monthly.view.lkml"
+include: "/looker/views/core/*/*fact_hris_profile_monthly.view.lkml"
+include: "/looker/views/core/*/*dim_hris_profiles.view.lkml"
 include: "/looker/views/core/*/*dim_legal_entity.view.lkml"
 include: "/looker/views/core/*/*dim_organization.view.lkml"
 include: "/looker/views/core/*/*dim_organization_settings.view.lkml"
@@ -24,7 +25,7 @@ include: "/looker/views/core/*/*dim_user.view.lkml"
 include: "/looker/views/core/utilities/base/dim_date.view.lkml"
 include: "/looker/views/core/utilities/base/dim_country.view.lkml"
 
-include: "../views/reporting/product/deel_hr/*/*deel_hr_activation.view.lkml"
+include: "/looker/views/reporting/product/deel_hr/*/*deel_hr_activation.view.lkml"
 
 
 

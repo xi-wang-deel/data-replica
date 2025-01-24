@@ -1,7 +1,5 @@
 include: "../base/rpt_false_positive_reconciliations.view.lkml"
-include: "/looker/views/dbt_treasury/base/fact_treasury_transactions.view.lkml"
-
-#include: "/looker/views/fintech/treasury/base/fact_treasury_transactions.view.lkml"
+include: "/looker/views/fintech/treasury/base/fact_treasury_transactions.view.lkml"
 
 view: +rpt_false_positive_reconciliations {
 
