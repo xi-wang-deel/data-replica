@@ -649,6 +649,17 @@ explore: paid_search_keywords {
   sql_always_where: ${paid_search_keywords.utm_source} in ('bing','google') ;;
 }
 
+explore: tmp_paid_search_keywords {
+  join: tmp_marketing_campaigns {
+    relationship: many_to_one
+    fields: [campaign_name, campaign_group, campaign_audience, campaign_country_code, campaign_details, campaign_region, campaign_tier, campaign_type, geo_info, funnel_stage, marketing_program]
+    sql_on: lower(${tmp_paid_search_keywords.marketing_program}) = lower(${tmp_marketing_campaigns.marketing_program})
+          and lower(${tmp_paid_search_keywords.traffic_source}) = lower(${tmp_marketing_campaigns.utm_source})
+          and lower(${tmp_paid_search_keywords.utm_campaign}) = lower(${tmp_marketing_campaigns.campaign_join_key});;
+  }
+  sql_always_where: ${tmp_paid_search_keywords.traffic_source} in ('bing','google') ;;
+}
+
 explore: braze_performance {
   join: marketing_campaigns {
     relationship: many_to_one
