@@ -366,7 +366,11 @@ This can also be set-up within the model YML as follows:
         meta: {'slack_channel_id': 'C07K2U9SP2N'}
 ```
 
+After setting this configuration, **make sure that Airflow Integration is enabled** for your specified Slack channel. 
+You can find this under the "Integrations" tab in the channel's settings.
+
 These alerts will then be sent to the specified Slack channel **only if they are warnings**, not errors. All error messages will be sent to the [#data-pipeline-error-alerts](https://letsdeel.slack.com/archives/C06BXR86VJ7) channel.
+Note that tests without a slack channel specified will be sent to the [#data-pipeline-error-alerts](https://letsdeel.slack.com/archives/C06BXR86VJ7) whether they are errors or warnings.
 
 In the last example given, the `error_if` configuration ensures that if there are less than 100 violating results, the test will only return a warning, in which case the message will be sent to the specified Slack channel.
 If there are 100 or more violating results, the test will return an error, and the message will be sent to _#data-pipeline-error-alerts_. 
