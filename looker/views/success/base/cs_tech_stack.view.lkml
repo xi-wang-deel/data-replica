@@ -396,6 +396,13 @@ view: cs_tech_stack {
     description: "Organization's segment at the reporting date."
   }
 
+  dimension: engagement_framework_status {
+    group_label: "Organization Dimensions"
+    type: string
+    sql: ${TABLE}.engagement_framework_status ;;
+    description: "Classifies the organization's engagement level into the CSM Engagement Framework categories to be used as an evaluation of CSM's portfolio concentration."
+  }
+
   dimension: hris_provider_main {
     group_label: "Tech Stack Dimensions"
     type: string
@@ -583,6 +590,13 @@ view: cs_tech_stack {
     type: string
     sql: ${TABLE}.domestic_payroll_provider_final_clean_aggregated ;;
     description: "Aggregation of DP provider input: all competitors are grouped under ‘3. competitor’ and major competitors under ‘4. major competitor."
+  }
+
+  dimension: engagement_framework_score {
+    group_label: "Organization Dimensions"
+    type: number
+    sql: ${TABLE}.engagement_framework_score ;;
+    description: "Classifies the organization's engagement level into the CSM Engagement Framework scores to be used as an evaluation of CSM's portfolio concentration."
   }
 
   dimension: days_since_last_hris_provider_update {
