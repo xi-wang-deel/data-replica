@@ -11,6 +11,7 @@ select
     -- IDs
     request_id,
     external_id,
+    organization_id,
     legal_entity_id,
     payroll_id,
     payroll_event_id,

@@ -97,6 +97,7 @@ select
     prs.request_id,
     -- This data has been migrated to a different table and this logic handles that transition
     coalesce(prs.external_id, prp.external_id) as external_id,
+    le.organization_id,
     prs.legal_entity_id,
     prs.payroll_id,
     prs.beneficiary_id,
@@ -190,3 +191,5 @@ from {{ ref('base_deel_payments_admin__payment_requests') }} as prs
         on prs.employment_country = apc.country
     left join earned_wage_access_withdrawals as ewa
         on prs.payment_request_id = ewa.payment_request_id
+    left join {{ ref('stg_deel_public__legal_entities') }} as le
+        on prs.legal_entity_id = le.legal_entity_id

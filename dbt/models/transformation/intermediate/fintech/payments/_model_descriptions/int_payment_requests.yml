@@ -24,6 +24,10 @@ models:
         description: |
           {{ doc("stg_deel_payments_admin__payment_requests__legal_entity_id") }}
 
+      - name: organization_id
+        description: |
+          {{ doc("int_payment_requests__organization_id") }}
+
       - name: payroll_id
         description: |
           {{ doc("stg_deel_payments_admin__payment_requests__payroll_id") }}
