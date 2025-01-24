@@ -5,7 +5,7 @@ models:
     config:
       group: deelhr_engage_onboarding
     description:  |
-        Int table that contains data for how long a process stay in each status
+        Analytics table that contains data for how long a process stay in each status
 
     columns:
       - name: process_state_duration_id

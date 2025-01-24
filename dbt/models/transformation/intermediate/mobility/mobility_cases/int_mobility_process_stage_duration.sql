@@ -1,4 +1,4 @@
--- int_deel_mobility__process_stage_duration
+-- int_mobility_process_stage_duration
 
 {{
   config(
@@ -34,6 +34,8 @@ final as (
         next_status_updated_at,
         minutes_in_status
     from status
+    -- qualify to fix the pipeline while the product team fixes issues
+    qualify row_number() over (partition by process_id, process_status_name, updated_at, next_status order by updated_at desc) = 1
 )
 
 select * from final
