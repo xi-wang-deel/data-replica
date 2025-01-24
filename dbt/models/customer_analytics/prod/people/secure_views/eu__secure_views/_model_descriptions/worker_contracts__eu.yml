@@ -163,6 +163,26 @@ models:
         description: |
           {{ doc("ddd_int_worker_contracts__contract_type") }}
 
+      - name: background_check_status
+        description: |
+          {{ doc("ddd_int_contract_onboarding_tracker__background_check_status") }}
+
+      - name: first_onboarding_deadline
+        description: |
+          {{ doc("ddd_int_contract_onboarding_tracker__first_onboarding_deadline") }}
+
+      - name: has_performed_withdrawal
+        description: |
+          {{ doc("ddd_int_contract_onboarding_tracker__has_performed_withdrawal") }}
+
+      - name: number_of_onboarding_reminders_sent
+        description: |
+          {{ doc("ddd_int_contract_onboarding_tracker__number_of_onboarding_reminders_sent") }}
+
+      - name: invite_sent_at
+        description: |
+          {{ doc("ddd_int_contract_onboarding_tracker__invite_sent_at") }}
+
       - name: custom_fields
         description: |
           {{ doc("ddd_int_custom_fields__custom_fields") }}  

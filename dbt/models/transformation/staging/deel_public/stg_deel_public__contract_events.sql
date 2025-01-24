@@ -24,10 +24,10 @@ with final as (
 
         -- Timestamps
         createdat as created_at,
-        updatedat as updated_at
+        updatedat as updated_at,
 
         -- Semi-structured data
-        -- payload
+        payload
 
     from {{ source('deel_public', 'contractevents') }}
     where _fivetran_deleted = false

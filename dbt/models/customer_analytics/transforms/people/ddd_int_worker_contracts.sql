@@ -52,17 +52,22 @@ contracts as (
         end as contract_category,
         c.status,
         he.worker_status,
+        onbt.background_check_status,
         c.pdf,
         c.description,
         he.is_primary as is_primary_employment,
         he.is_hourly_compensation,
         shield_contracts.worker_contract_id is not null as is_shielded,
+        onbt.has_performed_withdrawal,
         he.compensation_currency,
         he.compensation_scale,
         he.compensation_rate,
         he.annualized_compensation_estimated,
+        onbt.number_of_onboarding_reminders_sent,
         he.start_date,
         coalesce(he.start_date, c.effective_date) as first_work_date,
+        c.effective_date,
+        c.initial_effective_date,
         bec.start_date as eor_start_date,
         ct.termination_end_date,
         coalesce(he.expected_end_date, c.completion_date) as expected_end_date,
@@ -84,7 +89,10 @@ contracts as (
                 he.expected_end_date, c.completion_date
             )                     -- expected_end_date)
         end as end_date,
+        onbt.invite_sent_at,
+        onbt.first_onboarding_deadline,
         c.created_at,
+        p.last_login as last_login_at,
         c.timezone
     from {{ ref('stg_deel_public__contract') }} as c
         left join {{ ref('stg_deel_public__teams') }} as teams
@@ -101,9 +109,12 @@ contracts as (
             on c.contract_id = ct.contract_id
         left join {{ ref('ddd_int_shield_msas') }} as shield_contracts
             on c.contract_id = shield_contracts.worker_contract_id
+        left join {{ ref('ddd_int_contract_onboarding_tracker') }} as onbt
+            on c.contract_id = onbt.contract_id
+        left join {{ ref('stg_deel_public__profile') }} as p
+            on c.contractor_profile_id = p.profile_id
         left join {{ ref('stg_deel_public__eor_contracts') }} as bec
             on c.contract_id = bec.contract_id
-
     where c.contract_type_main is not null -- Also removes Employee contracts so as not to double EOR contracts
 
 ),
@@ -111,16 +122,17 @@ contracts as (
 ic_milestones as (
 
     select
-        contract_id,
-        first_work_date,
-        first_work_date as on_deel_at,
-        termination_end_date,
-        expected_end_date,
-        actual_end_date,
-        end_date,
-        created_at
-    from contracts
-    where contract_type_main = 'ic'
+        c.contract_id,
+        c.first_work_date,
+        c.first_work_date as on_deel_at,
+        c.termination_end_date,
+        c.expected_end_date,
+        c.actual_end_date,
+        c.end_date,
+        c.created_at,
+        c.effective_date as onboarding_due_date
+    from contracts as c
+    where c.contract_type_main = 'ic'
 
 ),
 
@@ -145,7 +157,8 @@ eor_milestones as (
         c.expected_end_date,
         c.actual_end_date,
         c.end_date,
-        c.created_at
+        c.created_at,
+        c.first_onboarding_deadline as onboarding_due_date
     from contracts as c
         left join {{ ref('stg_deel_public_eor__eor_sow') }} as es
             on
@@ -166,7 +179,8 @@ gp_milestones as (
         c.expected_end_date,
         c.actual_end_date,
         c.end_date,
-        c.created_at
+        c.created_at,
+        e.onboarding_due_date
     from contracts as c
         left join {{ ref('stg_deel_employment__employments') }} as e
             on c.contract_oid = e.contract_oid
@@ -189,7 +203,8 @@ hris_and_cmod_milestones as (
         expected_end_date,
         actual_end_date,
         end_date,
-        created_at
+        created_at,
+        coalesce(initial_effective_date, effective_date) as onboarding_due_date
     from contracts
     where contract_type_main in ('hris', 'cmod')
 
@@ -205,7 +220,8 @@ peo_milestones as (
         c.expected_end_date,
         coalesce(c.actual_end_date, to_timestamp_ntz(peo.deactivated_at)) as actual_end_date,
         coalesce(c.actual_end_date, to_timestamp_ntz(peo.deactivated_at), c.expected_end_date) as end_date,
-        c.created_at
+        c.created_at,
+        c.first_onboarding_deadline as onboarding_due_date
     from contracts as c
         inner join {{ ref('stg_deel_peo__peo_contracts') }} as peo
             on c.contract_id = peo.deel_contract_id
@@ -223,7 +239,8 @@ all_milestones as (
         expected_end_date,
         actual_end_date,
         end_date,
-        created_at
+        created_at,
+        onboarding_due_date
     from ic_milestones
 
     union all
@@ -236,7 +253,8 @@ all_milestones as (
         expected_end_date,
         actual_end_date,
         end_date,
-        created_at
+        created_at,
+        onboarding_due_date
     from eor_milestones
 
     union all
@@ -249,7 +267,8 @@ all_milestones as (
         expected_end_date,
         actual_end_date,
         end_date,
-        created_at
+        created_at,
+        onboarding_due_date
     from gp_milestones
 
     union all
@@ -262,7 +281,8 @@ all_milestones as (
         expected_end_date,
         actual_end_date,
         end_date,
-        created_at
+        created_at,
+        onboarding_due_date
     from hris_and_cmod_milestones
 
     union all
@@ -275,7 +295,8 @@ all_milestones as (
         expected_end_date,
         actual_end_date,
         end_date,
-        created_at
+        created_at,
+        onboarding_due_date
     from peo_milestones
 
 ),
@@ -308,6 +329,7 @@ final as (
         c.contract_category,
         c.status,
         c.worker_status,
+        c.background_check_status,
         c.pdf,
         c.description,
         c.is_primary_employment,
@@ -316,7 +338,9 @@ final as (
         c.compensation_scale,
         c.compensation_rate,
         c.annualized_compensation_estimated,
+        c.number_of_onboarding_reminders_sent,
         c.status = 'in_progress' and current_date between m.first_work_date and coalesce(m.end_date, current_date) as is_contract_active,
+        c.has_performed_withdrawal,
         m.first_work_date,
         m.on_deel_at,
         m.termination_end_date,
@@ -324,6 +348,9 @@ final as (
         m.actual_end_date,
         m.end_date,
         m.created_at,
+        c.invite_sent_at,
+        m.onboarding_due_date,
+        c.last_login_at,
         ccf.custom_fields
     from contracts as c
         left join all_milestones as m

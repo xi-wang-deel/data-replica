@@ -29,15 +29,18 @@ with final as (
         contract_category,
         status,
         worker_status,
+        background_check_status,
         pdf,
         description,
         compensation_currency,
         compensation_scale,
         compensation_rate,
         annualized_compensation_estimated,
+        number_of_onboarding_reminders_sent,
         is_primary_employment,
         is_hourly_compensation,
         is_contract_active,
+        has_performed_withdrawal,
         first_work_date,
         on_deel_at,
         termination_end_date,
@@ -45,6 +48,9 @@ with final as (
         actual_end_date,
         end_date,
         created_at,
+        invite_sent_at,
+        onboarding_due_date,
+        last_login_at,
         custom_fields
     from {{ ref('ddd_int_worker_contracts') }}
     where organization_id is not null
