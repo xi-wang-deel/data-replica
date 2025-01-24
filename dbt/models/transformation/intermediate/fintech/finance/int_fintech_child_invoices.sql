@@ -70,7 +70,9 @@ fact_invoice_line_item as (/* child invoice line item amount explanation */
         invoice_id,
         sum(iff(type = 'OFFICE_SOLUTION_COST', total, 0)) as office_solution_amount_lc, --pass_through_expense
         sum(iff(type = 'MOBILITY_EXPENSE_GOVERNMENT_FEES', total, 0)) as mobility_expense_amount_lc, --pass_through_expense
-        sum(iff(type = 'EOR_TAX_VAT', total, 0)) as eor_vat_amount_lc
+        sum(iff(type = 'EOR_TAX_VAT', total, 0)) as eor_vat_amount_lc,
+        sum(iff(type in ('US_PAYROLL_MAILING_FEE', 'US_PAYROLL_FRANCHISE_REGISTRATION_STATE_FILING_FEE', 'US_PAYROLL_REGISTERED_AGENT_ANNUAL_SUBSCRIPTION_FEE', 'US_PAYROLL_CERTIFICATE_OF_GOOD_STANDING_FEE'), total, 0)) as us_payroll_lc --pass_through_expense
+
     from {{ ref('stg_deel_public__invoice_line_item') }}
     group by all
 ),
@@ -182,12 +184,13 @@ base_hourly_report as ( /* invoice amount detail using invoice hourly report. Th
                 /* hofy */
                 'hofy_equipment_termination_fee', 'hofy_equipment_semiannual_subscription_fee', 'hofy_equipment_monthly_subscription_fee',
                 /* mobility */
-                'mobility_immigration_processing_fee', 'mobility_expense_government_fees', 'mobility_documentation_fee',
+                'mobility_immigration_processing_fee', 'mobility_documentation_fee',
                 'mobility_government_statutory_legal_fee', 'mobility_business_visa_travel_letter',
                 'mobility_document_collection', 'mobility_document_preparation', 'mobility_expense_translation',
                 'mobility_immigration_dependant', 'mobility_immigration_employer_transfer', 'mobility_immigration_renewal_extension',
                 'mobility_immigration_work_permit', 'mobility_notification_change_of_employer', 'mobility_notification_general',
-                'mobility_document_issuance', 'mobility_immigration_dependant_renewal', 'mobility_immigration_fast_track'
+                'mobility_document_issuance', 'mobility_immigration_dependant_renewal', 'mobility_immigration_fast_track',
+                'mobility_immigration_visa_cancellation', 'mobility_notification_prefecture', 'mobility_business_visa_document_preparation'
             )
             or ihr.description in ('Extra management fee for local payment')
             /*  pension fee is ~15 USD, it can change slightly. If above 16 USD it will be employer cost, but they have the same type */
@@ -214,7 +217,9 @@ base_hourly_report as ( /* invoice amount detail using invoice hourly report. Th
         end as is_employer_cost,
         coalesce(is_hr_work and is_hr_employer_cost_pension and bc.is_contract_ic, false) as is_to_contractor_balance,
 
-        coalesce(ihr.type in ('gp_deposit', 'deposit'), false) as is_deposit
+        coalesce(ihr.type in ('gp_deposit', 'deposit'), false) as is_deposit,
+        coalesce(ihr.type in ('mobility_expense_government_fees'), false) as is_pass_through_expense
+
     from int_hourly_report as ihr
         left join base_contracts as bc
             on ihr.contract_id = bc.contract_id
@@ -235,6 +240,8 @@ base_hourly_report_type_breakdown as ( /* aggregating per child invoice id the h
         sum(iff(is_deposit, total_usd, 0)) as deposit_usd,
         sum(iff(is_to_contractor_balance, total, 0)) as to_contractor_balance_lc,
         sum(iff(is_to_contractor_balance, total_usd, 0)) as to_contractor_balance_usd,
+        sum(iff(is_pass_through_expense, total, 0)) as pass_through_expense_lc,
+        sum(iff(is_pass_through_expense, total_usd, 0)) as pass_through_expense_usd,
 
         sum(
             iff(
@@ -244,7 +251,8 @@ base_hourly_report_type_breakdown as ( /* aggregating per child invoice id the h
                 and is_employer_cost = false
                 and is_deposit = false
                 and is_to_contractor_balance = false
-                and is_mobility_document_management = false, /* is a separate revenue, it's only exclude from this diff*/
+                and is_mobility_document_management = false /* is a separate revenue, it's only exclude from this diff*/
+                and is_pass_through_expense = false,
                 total,
                 0
             )
@@ -257,7 +265,8 @@ base_hourly_report_type_breakdown as ( /* aggregating per child invoice id the h
                 and is_employer_cost = false
                 and is_deposit = false
                 and is_to_contractor_balance = false
-                and is_mobility_document_management = false,
+                and is_mobility_document_management = false
+                and is_pass_through_expense = false,
                 total_usd,
                 0
             )
@@ -416,10 +425,13 @@ child_invoices as ( /* select child invoices */
         sd.deel_shield_extra_fee_lc,
         sd.deel_shield_extra_fee_usd,
         coalesce(bc.eor_type = 'partner', false) as is_eor_contract_partner,
-
         case
             when i.status = 'refunded' then 0
-            else li.office_solution_amount_lc + iff(i.type = 'MOBILITY_OFFCYCLE', li.mobility_expense_amount_lc, 0)
+            when i.type = 'US_PAYROLL' then coalesce(li.us_payroll_lc, 0)
+            when coalesce(h.pass_through_expense_lc, 0) != 0 then coalesce(h.pass_through_expense_lc, 0)
+            else
+                coalesce(li.office_solution_amount_lc, 0)
+                + iff(i.type = 'MOBILITY_OFFCYCLE', coalesce(li.mobility_expense_amount_lc, 0), 0)
         end as pass_through_expense_amount_lc,
         pass_through_expense_amount_lc / i.conversion_rate as pass_through_expense_amount_usd
 

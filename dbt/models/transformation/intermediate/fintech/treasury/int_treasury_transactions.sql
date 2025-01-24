@@ -49,7 +49,7 @@ payment_transactions_wise_matches as (
                 and substr(ft.provider_ref, 10) = pt.provider_ref
     where
         ft.provider = 'wise'
-        and ft.provider_ref like 'outgoing-%'
+        and (lower(ft.provider_ref) like 'outgoing-%' or lower(ft.provider_ref) like 'incoming-%')
 ),
 
 payment_transactions_jpmorgan_matches_1 as (
