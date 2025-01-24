@@ -73,6 +73,66 @@ hris_profiles as ( -- Get spine of all HRIS profiles
             on hp.organization_id = org.organization_id
 ),
 
+hris_address as ( -- CTE to bring information about Deelers' addresses
+    select
+        hpa.hris_profile_id,
+        a.street,
+        coalesce(a.state, a.province) as state_province,
+        a.city,
+        a.zip,
+        a.country,
+        concat(
+            iff(a.street is not null, concat(a.street, ', '), ''),
+            iff(a.city is not null, concat(a.city, ', '), ''),
+            iff(state_province is not null, concat(state_province, ', '), ''),
+            iff(a.zip is not null, concat(a.zip, ', '), ''),
+            iff(a.country is not null, a.country, '')
+        ) as full_address
+
+    from {{ ref('stg_deel_public__hris_profile_addresses') }} as hpa
+        left join {{ ref('stg_deel_public__addresses') }} as a
+            on hpa.address_id = a.address_id
+
+    qualify row_number() over (partition by hpa.hris_profile_id order by hpa.created_at desc) = 1 -- gets the most recent address entry
+),
+
+eeo_base as ( -- CTE to be used as a base for EEO data
+    select
+        pd.hris_profile_demographics_id,
+        pd.hris_profile_id,
+        pdo.demographic_option_type,
+        pdo.name
+    from {{ ref('stg_deel_public__new_hris_profile_demographics') }} as pd
+        left join {{ ref('stg_deel_public__hris_profile_demographic_options') }} as pdo
+            on pd.hris_profile_demographic_option_id = pdo.hris_profile_demographic_option_id
+),
+
+eeo as ( -- CTE to bring all information about EEO
+    select
+        hris_profile_id,
+        max(case when demographic_option_type = 'GENDER' then name end) as gender,
+        max(case when demographic_option_type = 'ETHNICITY' then name end) as ethnicity,
+        max(case when demographic_option_type = 'PRONOUNS' then name end) as pronouns,
+        max(case when demographic_option_type = 'DISABILITY_STATUS' then name end) as disability_status,
+        max(case when demographic_option_type = 'NEURODIVERSITY' then name end) as neurodiversity,
+        max(case when demographic_option_type = 'RELIGIOUS_BELIEFS' then name end) as religious_beliefs,
+        max(case when demographic_option_type = 'VETERAN_STATUS' then name end) as veteran_status,
+        max(case when demographic_option_type = 'SEXUAL_ORIENTATION' then name end) as sexual_orientation
+
+    from eeo_base
+    group by all
+),
+
+nationalities as ( -- CTE to bring information about Deelers' nationalities
+    select
+        hris_profile_id,
+        code,
+        created_at
+    from {{ ref('stg_deel_public__hris_profile_nationalities') }}
+
+    qualify row_number() over (partition by hris_profile_id order by created_at desc) = 1 -- gets the most recent nationality entry
+),
+
 final as ( -- Get all HRIS employments for Deel HRIS Profiles + add additional attributes
     select
         hp.hris_profile_oid as deel_people_id,
@@ -123,7 +183,7 @@ final as ( -- Get all HRIS employments for Deel HRIS Profiles + add additional a
         hp.manager_work_email,
         hp.date_of_birth,
         hp.hp_country,
-        hp.nationality,
+        n.code as nationality,
         hp.state,
         hp.email,
         hp.work_email,
@@ -133,17 +193,21 @@ final as ( -- Get all HRIS employments for Deel HRIS Profiles + add additional a
         p.phone_number,
         p.timezone,
 
-        a.street,
-        coalesce(a.state, a.province) as state_province,
-        a.city,
-        a.zip,
-        a.country,
-        concat(
-            a.street, ', ', a.city, ', ', state_province, ', ', a.zip, ', ', a.country
-        ) as full_address,
+        ha.full_address,
+        ha.zip as zip_code,
+        ha.street,
+        ha.state_province,
+        ha.city,
+        ha.country,
 
-        null as ethnicity, -- need to refactor, prod has changed
-        null as gender, -- need to refactor, prod has changed
+        eeo.gender,
+        eeo.ethnicity,
+        eeo.pronouns,
+        eeo.disability_status,
+        eeo.neurodiversity,
+        eeo.religious_beliefs,
+        eeo.veteran_status,
+        eeo.sexual_orientation,
 
         -- Compensation
         c.compensation_currency,
@@ -179,6 +243,12 @@ final as ( -- Get all HRIS employments for Deel HRIS Profiles + add additional a
             on c.contractor_profile_id = p.profile_id
         left join {{ ref('stg_deel_public__addresses') }} as a
             on hp.address_id = a.address_id
+        left join hris_address as ha
+            on hp.hris_profile_id = ha.hris_profile_id
+        left join eeo
+            on hp.hris_profile_id = eeo.hris_profile_id
+        left join nationalities as n
+            on hp.hris_profile_id = n.hris_profile_id
         left join hris_custom_fields as hcp
             on hp.hris_profile_id = hcp.hris_profile_id
     qualify row_number() over (partition by hp.hris_profile_id order by c.is_primary_employment desc nulls last, c.created_at desc) = 1

@@ -500,6 +500,7 @@ employment_term_base as (
     select
         contract_id,
         contract_oid,
+        work_statement_id,
         hris_employment_id,
         hris_profile_id,
         client_legal_entity_id,

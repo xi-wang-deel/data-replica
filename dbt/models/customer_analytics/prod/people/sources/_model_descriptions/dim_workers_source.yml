@@ -296,14 +296,39 @@ models:
         description: |
           {{ doc("ddd_int_workers__country") }}
 
-      - name: zip
+      - name: zip_code
         description: |
           {{ doc("ddd_int_workers__zip") }}
 
       - name: annualized_compensation_estimated
         description: |
           {{ doc("ddd_int_employment_terms__annualized_compensation_estimated") }}
+          
+      - name: pronouns
+        description: |
+          {{ doc('ddd_int_workers__pronouns') }}
+          
+      - name: disability_status
+        description: |
+          {{ doc('ddd_int_workers__disability_status') }}
+          
+      - name: neurodiversity
+        description: |
+          {{ doc('ddd_int_workers__neurodiversity') }}
+          
+      - name: religious_beliefs
+        description: |
+          {{ doc('ddd_int_workers__religious_beliefs') }}
+          
+      - name: veteran_status
+        description: |
+          {{ doc('ddd_int_workers__veteran_status') }}
+          
+      - name: sexual_orientation
+        description: |
+          {{ doc('ddd_int_workers__sexual_orientation') }}
 
       - name: custom_fields
         description: |
           {{ doc("ddd_int_custom_fields__custom_fields") }}          
+

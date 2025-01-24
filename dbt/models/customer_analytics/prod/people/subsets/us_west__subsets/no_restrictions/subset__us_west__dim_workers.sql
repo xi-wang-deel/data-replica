@@ -10,4 +10,11 @@
 }}
 
 
-{{ dynamic_table_secure_filter('dim_workers_source', 'us-west') }}
+{{ dynamic_table_secure_filter('dim_workers_source', 'us-west', ['ethnicity',
+        'pronouns',
+        'disability_status',
+        'neurodiversity',
+        'religious_beliefs',
+        'veteran_status',
+        'sexual_orientation']
+    ) }}

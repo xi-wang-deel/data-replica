@@ -11,6 +11,12 @@
 
 
 {{ dynamic_table_secure_filter('dim_workers_source', 'us-west',
-    ['annualized_compensation_estimated', 'compensation_rate']
+    ['annualized_compensation_estimated', 'compensation_rate', 'ethnicity',
+        'pronouns',
+        'disability_status',
+        'neurodiversity',
+        'religious_beliefs',
+        'veteran_status',
+        'sexual_orientation']
     )
 }}

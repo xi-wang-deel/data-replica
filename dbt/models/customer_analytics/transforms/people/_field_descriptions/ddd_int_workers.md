@@ -172,3 +172,27 @@ The country part of the worker's address.
 Unique Identifier of the Worker Contract.
 The contract corresponds to the worker's "primary" employment.
 {% enddocs %}
+
+{% docs ddd_int_workers__pronouns %}
+Worker's declared pronouns
+{% enddocs %}
+
+{% docs ddd_int_workers__disability_status %}
+Worker's declared disability status
+{% enddocs %}
+
+{% docs ddd_int_workers__neurodiversity %}
+Worker's declared neurodiversity 
+{% enddocs %}
+
+{% docs ddd_int_workers__religious_beliefs %}
+Worker's declared religious beliefs 
+{% enddocs %}
+
+{% docs ddd_int_workers__veteran_status %}
+Worker's declared veteran status 
+{% enddocs %}
+
+{% docs ddd_int_workers__sexual_orientation %}
+Worker's declared sexual orientation 
+{% enddocs %}

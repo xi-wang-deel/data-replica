@@ -46,6 +46,7 @@ final as (
         he.preferred_last_name,
         he.full_name,
         he.legal_first_name,
+        he.legal_middle_name,
         he.legal_last_name,
         he.work_email,
         he.date_of_birth,
@@ -64,8 +65,14 @@ final as (
         he.contract_country as contract_country_code,
 
         -- Demographics
-        he.ethnicity,
         he.gender,
+        he.ethnicity,
+        he.pronouns,
+        he.disability_status,
+        he.neurodiversity,
+        he.religious_beliefs,
+        he.veteran_status,
+        he.sexual_orientation,
 
         -- Contract
         he.contract_type,
