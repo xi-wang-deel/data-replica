@@ -9,8 +9,8 @@ include: "/looker/views/deel_growth/*/*/*/*.view.lkml"
 
 # Specific includes, order alphabetically
 
-include: "/looker/views/core/utilities/*/*dim_country.view.lkml"
 include: "/looker/views/core/*/*dim_user.view.lkml"
+include: "/looker/views/core/utilities/*/*dim_country.view.lkml"
 
 include: "/looker/views/reporting/paid_marketing/paid_abm_reporting/base/rpt_paid_marketing_abm_performance.view.lkml"
 include: "/looker/views/reporting/paid_marketing/paid_abm_reporting/base/rpt_d_abm_target_accounts.view.lkml"
@@ -570,7 +570,7 @@ explore: search_keywords {}
 explore: unsubscribe_list {}
 
 explore: salesforce_activities {
-  description: "https://deel.cloud.looker.com/projects/deel/files/looker/views/dbt_marketing/base/explore_salesforce_activities.md"
+  description: "https://deel.cloud.looker.com/projects/deel/files/looker/views/deel_growth/_MD_docs/explore_salesforce_activities.md"
   join: salesforce_accounts {
     type: full_outer
     relationship: many_to_one

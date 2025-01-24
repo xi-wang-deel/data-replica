@@ -14,7 +14,6 @@ include: "@{front_PATH}/*/*.view.lkml"
 ################
 
 explore: front_deel__messages {
-  description: "https://deel.cloud.looker.com/projects/deel/files/looker/views/dbt_front/explore_messages.md"
   label: "Messages"
   view_label: "» Front Messages"
   join: front_deel__conversations {

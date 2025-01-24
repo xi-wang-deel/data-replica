@@ -13,6 +13,7 @@ include: "/looker/views/contracts/shield/base/cor_mutual_termination_agreements.
 # Specific other schemas includes, order alphabetically
 
 include: "/looker/views/connectivity/growth/*/*fact_contract_compliance_statuses.view.lkml"
+
 include: "/looker/views/core/*/*dim_organization.view.lkml"
 
 ################

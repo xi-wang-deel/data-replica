@@ -15,7 +15,7 @@ include: "/looker/views/core/*/*dim_user.view.lkml"
 include: "/looker/views/core/*/*dim_organization.view.lkml"
 include: "/looker/views/core/*/*fact_invoices.view.lkml"
 
-include: "../views/dbt_revenue/dim_revenue_stream.view.lkml"
+include: "/looker/views/revenue/*/*dim_revenue_stream.view.lkml"
 
 # -- utilize named_value_format to declare a custom format
 named_value_format: currency_value_format {
@@ -99,7 +99,7 @@ explore: fact_activation_revenue_contributors {
   view_name: fact_activation_revenue_contributors
   label: "Revenue Contributor Activations"
   view_label: "» Revenue Contributor Activations"
-  description: "https://deel.cloud.looker.com/projects/deel/files/looker/views/dbt_business_control/explore_activation_revenue_contributors.md"
+  description: "https://deel.cloud.looker.com/projects/deel/files/looker/views/business_control/_MD_docs/explore_activation_revenue_contributors.md"
 
   join: dim_contracts {
     view_label: "Contracts"
@@ -126,7 +126,7 @@ explore: fact_activation_payable_contracts {
   view_name: fact_activation_payable_contracts
   label: "Payable Contracts Activations"
   view_label: "» Payable Contracts Activations"
-  description: "https://deel.cloud.looker.com/projects/deel/files/looker/views/dbt_business_control/explore_activation_revenue_contributors.md"
+  description: "https://deel.cloud.looker.com/projects/deel/files/looker/views/business_control/_MD_docs/explore_activation_revenue_contributors.md"
 
   join: dim_contracts {
     view_label: "Contracts"

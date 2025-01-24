@@ -7,12 +7,13 @@ include: "/looker/views/fintech/finance/*/*.view.lkml"
 # Specific other schemas includes, order alphabetically
 
 include: "/looker/views/core/*/*dim_contracts.view.lkml"
-include: "/looker/views/core/utilities/*/*dim_country.view.lkml"
 include: "/looker/views/core/*/*dim_legal_entity.view.lkml"
 include: "/looker/views/core/*/*dim_profile.view.lkml"
 include: "/looker/views/core/*/*dim_organization.view.lkml"
 include: "/looker/views/core/*/*dim_team.view.lkml"
 include: "/looker/views/core/*/*fact_invoices.view.lkml"
+include: "/looker/views/core/utilities/*/*dim_country.view.lkml"
+
 include: "/looker/views/fintech/payments/*/*fact_transactions.view.lkml"
 include: "/looker/views/fintech/payments/*/*withdrawals.view.lkml"
 
@@ -28,7 +29,7 @@ include: "/looker/views/reporting/revenue_reconciliation/*/*rpt_open_invoice_rec
 explore: fintech__margin_payin {
   from: fintech__margin_payin
   view_label: "» Fintech Margin Payin"
-  description: "https://deel.cloud.looker.com/projects/deel/documents/looker/views/dbt_finance/fintech__margin_payin.md"
+  description: "https://deel.cloud.looker.com/projects/deel/documents/looker/views/fintech/_MD_docs/fintech__margin_payin.md"
   join: organization {
     from: dim_organization
     type: left_outer
@@ -111,7 +112,7 @@ explore: deposit_liabilities {
 
 explore: contractor_withdrawals_fintech_margin {
   view_label: "» Contractor Withdrawals Fintech Margin"
-  description: "https://deel.cloud.looker.com/projects/deel/documents/looker/views/dbt_finance/contractor_withdrawals_fintech_margin.md"
+  description: "https://deel.cloud.looker.com/projects/deel/documents/looker/views/fintech/_MD_docs/contractor_withdrawals_fintech_margin.md"
   join: contractor_profile {
     from: dim_profile
     type: left_outer
@@ -137,7 +138,7 @@ explore: contractor_withdrawals_fintech_margin {
 
 explore: contractor_balances_daily {
   view_label: "» Contractor Balances Daily"
-  description: "https://deel.cloud.looker.com/projects/deel/documents/looker/views/dbt_finance/contractor_balances_daily.md"
+  description: "https://deel.cloud.looker.com/projects/deel/documents/looker/views/fintech/_MD_docs/contractor_balances_daily.md"
   join: contractor_profile {
     from: dim_profile
     type: left_outer
@@ -185,13 +186,13 @@ explore: fintech_margin_all_payin {
 }
 
 explore: monthly_fintech_margin {
-  description: "https://deel.cloud.looker.com/projects/deel/documents/looker/views/dbt_finance/monthly_fintech_margin.md"
+  description: "https://deel.cloud.looker.com/projects/deel/documents/looker/views/fintech/_MD_docs/monthly_fintech_margin.md"
   label: "Monthly fintech margins"
   view_label: "monthly fintech margin"
 }
 
 explore: fintech_child_invoices {
-  description: "https://deel.cloud.looker.com/projects/deel/documents/looker/views/dbt_finance/monthly_fintech_margin.md"
+  description: "https://deel.cloud.looker.com/projects/deel/documents/looker/views/fintech/_MD_docs/monthly_fintech_margin.md"
   label: "Fintech Child Invoices"
   view_label: "» Fintech Child Invoices"
 }

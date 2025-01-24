@@ -1,8 +1,8 @@
 connection: "people_analytics"
 
 # Source schema includes
-
 include: "../views/people_analytics/*/*.view.lkml"
+include: "../views/people_analytics/*/*/*.view.lkml"
 
 # Specific other schemas includes, order alphabetically
 

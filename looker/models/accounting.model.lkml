@@ -2,12 +2,12 @@ connection: "snowflake_analytics"
 
 # Source schema includes
 
-include: "../views/fintech/accounting/*/*.view.lkml"
+include: "/looker/views/fintech/accounting/*/*.view.lkml"
 
 # Specific other schemas includes, order alphabetically
 
-include: "../views/reporting/accounting/*/*rpt_accounting_invoice_events.view.lkml"
-include: "../views/reporting/accounting/*/*rpt_accounting_invoice_events.view.lkml"
+include: "/looker/views/reporting/accounting/*/*rpt_accounting_invoice_events.view.lkml"
+include: "/looker/views/reporting/accounting/*/*rpt_accounting_invoice_events.view.lkml"
 
 
 ################

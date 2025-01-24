@@ -1,0 +1,359 @@
+include: "../base/fact_workers_daily_activity.view.lkml"
+
+view: +fact_workers_daily_activity {
+
+  set: detail {
+    fields: [
+      worker_id,
+      preferred_name,
+      contract_oid
+    ]
+  }
+  
+  parameter: enable_manager_filter_str {
+    label: "Only Managers or Own Access"
+    type: string
+    allowed_value: { value: "Yes" }
+    allowed_value: { value: "No" }
+    default_value: "No"
+  }
+  
+  dimension: base_date {
+    group_label: "Dates"
+    allow_fill: no
+  }
+  
+  dimension: base_quarter {
+    group_label: "Dates"
+    allow_fill: no
+    type: date_quarter
+    drill_fields: [detail*]
+  }
+  
+  dimension: base_month {
+    group_label: "Dates"
+    allow_fill: no
+    type: date_month
+    drill_fields: [detail*]
+  }  
+  
+  dimension: base_year {
+    group_label: "Dates"
+    allow_fill: no
+    type: date_year
+    drill_fields: [detail*]
+  }
+  
+  dimension: completion_date {
+    group_label: "Dates"
+    allow_fill: no
+  }
+  
+  dimension: contract_start_date {
+    group_label: "Dates"
+    allow_fill: no
+  }
+  
+  dimension: start_date {
+    group_label: "Dates"
+    allow_fill: no
+  }
+  
+  dimension: termination_end_date {
+    group_label: "Dates"
+    allow_fill: no
+  }  
+  
+  dimension: et_effective_from {
+    group_label: "Dates"
+    allow_fill: no
+  }
+  
+  dimension: et_effective_to {
+    group_label: "Dates"
+    allow_fill: no
+  }
+  
+  dimension: department {
+    group_label: "Department Group"
+  }
+  
+  dimension: department_tier_2 {
+    group_label: "Department Group"
+  }  
+  
+  dimension: department_tier_3 {
+    group_label: "Department Group"
+  }
+  
+  dimension: department_tier_4 {
+    group_label: "Department Group"
+  }
+  
+  dimension: department_tier_5 {
+    group_label: "Department Group"
+  }
+  
+  dimension: department_tier_6 {
+    group_label: "Department Group"
+  }
+  
+  dimension: department_route {
+    group_label: "Department Group"
+  }
+  
+  dimension: dept_head {
+    group_label: "Department Group"
+    label: "Department Head"
+  }
+  
+  dimension: finance_department {
+    group_label: "Department Group"
+  }
+  
+  dimension: business_control {
+    group_label: "Department Group"
+  }
+  
+  dimension: department_top_level {
+    group_label: "Department Group"
+  }
+  
+  dimension: parent_department {
+    group_label: "Department Group"
+  }
+  
+  dimension: contract_id {
+    group_label: "IDs"
+  }  
+  
+  dimension: contract_oid {
+    group_label: "IDs"
+  }
+  
+  dimension: hris_profile_id {
+    group_label: "IDs"
+  }
+  
+  dimension: worker_id {
+    group_label: "IDs"
+  }
+  
+  dimension: deel_workers_hris_id {
+    group_label: "IDs"
+  }
+  
+  dimension: was_hired_this_day {
+    group_label: "Day Flags"
+  }
+  
+  dimension: was_job_title_changed_this_day {
+    group_label: "Day Flags"
+  }
+  
+  dimension: was_terminated_this_day {
+    group_label: "Day Flags"
+  }
+  
+  dimension: was_active_first_day_of_month {
+    group_label: "Month Flags"
+  }
+  
+  dimension: was_active_last_day_of_month {
+    group_label: "Month Flags"
+  }
+  
+  dimension: was_hired_this_month {
+    group_label: "Month Flags"
+  }
+  
+  dimension: was_job_title_changed_this_month {
+    group_label: "Month Flags"
+  }
+  
+  dimension: was_terminated_this_month {
+    group_label: "Month Flags"
+  }
+  
+  dimension: was_active_whole_month {
+    group_label: "Month Flags"
+  }
+  
+  dimension: was_active_first_day_of_quarter {
+    group_label: "Quarter Flags"
+  }
+  
+  dimension: was_active_last_day_of_quarter {
+    group_label: "Quarter Flags"
+  }
+  
+  dimension: was_hired_this_quarter {
+    group_label: "Quarter Flags"
+  }
+  
+  dimension: was_job_title_changed_this_quarter {
+    group_label: "Quarter Flags"
+  }
+  
+  dimension: was_terminated_this_quarter {
+    group_label: "Quarter Flags"
+  }
+  
+  dimension: was_active_whole_quarter {
+    group_label: "Quarter Flags"
+  }
+  
+  dimension: was_active_first_day_of_year {
+    group_label: "Year Flags"
+  }
+  
+  dimension: was_active_last_day_of_year {
+    group_label: "Year Flags"
+  }
+  
+  dimension: was_hired_this_year {
+    group_label: "Year Flags"
+  }
+  
+  dimension: was_job_title_changed_this_year {
+    group_label: "Year Flags"
+  }
+  
+  dimension: was_terminated_this_year {
+    group_label: "Year Flags"
+  }
+  
+  dimension: was_active_whole_year {
+    group_label: "Year Flags"
+  }
+  
+  dimension: is_amendment_extrapolated {
+    group_label: "General Flags"
+  }
+  
+  dimension: is_first_amendment {
+    group_label: "General Flags"
+  }
+  
+  dimension: is_key_hire {
+    group_label: "General Flags"
+  }
+  
+  dimension: is_last_row {
+    group_label: "General Flags"
+  }
+  
+  dimension: is_manager {
+    group_label: "General Flags"
+  }
+  
+  dimension: is_future_contract {
+    group_label: "General Flags"
+  }
+  
+  dimension: base_annual_compensation {
+    group_label: "Monetary Information"
+  }
+  
+  dimension: et_annualized_compensation_estimated {
+    group_label: "Monetary Information"
+  }  
+  
+  dimension: et_annualized_compensation_estimated_usd {
+    group_label: "Monetary Information"
+  }
+  
+  dimension: et_compensation_rate {
+    group_label: "Monetary Information"
+  }
+  
+  dimension: et_compensation_rate_usd {
+    group_label: "Monetary Information"
+  }
+  
+  dimension: monthly_benefits_plan_cost_usd {
+    group_label: "Monetary Information"
+  }
+  
+  dimension: monthly_compensation_estimated_usd {
+    group_label: "Monetary Information"
+  }
+  
+  dimension: on_target_bonus_monthly_usd {
+    group_label: "Monetary Information"
+  }
+  
+  dimension: on_target_commission_monthly_usd {
+    group_label: "Monetary Information"
+  }
+  
+  dimension: on_target_commission {
+    group_label: "Monetary Information"
+  }
+   
+  dimension: ote_usd {
+    group_label: "Monetary Information"
+  }
+  
+  dimension: target_annual_bonus {
+    group_label: "Monetary Information"
+  }
+  
+  dimension: worker_cost_usd_estimated {
+    group_label: "Monetary Information"
+  }
+  
+  dimension: acquired_org {
+    group_label: "General Information"
+  }
+  
+  dimension: contract_country {
+    group_label: "General Information"
+  }
+  
+  dimension: contract_country_code {
+    group_label: "General Information"
+  }
+  
+  dimension: contract_type_main {
+    group_label: "General Information"
+  }
+  
+  dimension: flc_multiplier {
+    group_label: "General Information"
+  }
+  
+  dimension: hr_business_partner {
+    group_label: "General Information"
+  }
+  
+  dimension: nationality {
+    group_label: "General Information"
+  }
+  
+  dimension: preferred_name {
+    group_label: "General Information"
+  }
+  
+  dimension: job_title {
+    group_label: "General Information"
+  }
+  
+  dimension: legal_entity_name {
+    group_label: "General Information"
+  }
+  
+  dimension: manager_route {
+    group_label: "General Information"
+  }
+  
+  dimension: unique_key {
+    hidden: yes
+  }
+  
+  measure: count_total_workers {
+    label: "Total Workers"
+    type: count_distinct
+    sql: ${worker_id} ;;
+  }
+ }

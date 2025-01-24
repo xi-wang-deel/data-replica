@@ -2,44 +2,53 @@ connection: "snowflake_analytics"
 
 
 # Source schema includes
-include: "../views/dbt_payroll/*/*/*.view.lkml"
-
+include: "/looker/views/payroll/*/*/*.view.lkml"
 
 # Specific other schemas includes, order alphabetically
 
-include: "/looker/views/core/utilities/*/*dim_country.view.lkml"
 
 include: "/looker/views/data/*/*dim_deel_org_chart_relationships.view.lkml"
 
-include: "/looker/views/deel_hr/*/*fact_hris_termination_details.view.lkml"
-include: "/looker/views/core/*/*dim_contracts.view.lkml"
 
 include: "/looker/views/contracts/eor/personal_information/*/*dim_employee_contract_additional_info.view.lkml"
 include: "/looker/views/contracts/eor/payroll/*/*fact_eor_payslip_approvals.view.lkml"
 include: "/looker/views/contracts/eor/payroll/*/*eor_offcycle_payroll_requests.view.lkml"
 include: "/looker/views/contracts/eor/payroll/*/*eor_adjustment_requests.view.lkml"
 
-include: "/looker/views/ops/jira/base/fact_jira_issues.view.lkml"
-
-include: "/looker/views/ops/admin/*/*dim_country_assignments.view.lkml"
-include: "/looker/views/ops/admin/*/*dim_entity_assignments.view.lkml"
-
-include: "/looker/views/fintech/payments/*/*fact_payment_requests.view.lkml"
-
+include: "/looker/views/core/*/*dim_contracts.view.lkml"
 include: "/looker/views/core/*/*dim_legal_entity.view.lkml"
 include: "/looker/views/core/*/*dim_profile.view.lkml"
 include: "/looker/views/core/*/*dim_organization.view.lkml"
 include: "/looker/views/core/*/*dim_team.view.lkml"
 include: "/looker/views/core/*/*fact_invoices.view.lkml"
-include: "../views/dbt_postgres_rds/fact_screenings.view.lkml"
-include: "../views/dbt_postgres_rds/fact_cdd2_screenings.view.lkml"
 include: "/looker/views/core/base/dim_user.view.lkml"
+include: "/looker/views/core/utilities/*/*dim_country.view.lkml"
 
-include: "../views/dbt_product/base/dim_organization_all_document_status.view.lkml"
-include: "../views/dbt_product/base/dim_signup_and_onboarding_entities.view.lkml"
-include: "../views/dbt_product/*/*dim_public_files.view.lkml"
-include: "../views/dbt_product/fact_admin_tags.view.lkml"
-include: "../views/dbt_product/fact_compliance_documents.view.lkml"
+
+include: "/looker/views/deel_growth/salesforce/*/*customer_success_manager.view.lkml"
+
+include: "/looker/views/deel_hr/time_off/*/*.view.lkml"
+include: "/looker/views/deel_hr/*/*fact_hris_termination_details.view.lkml"
+
+include: "/looker/views/fintech/payments/*/*fact_payment_requests.view.lkml"
+
+
+include: "/looker/views/onboarding/*/*dim_organization_all_document_status.view.lkml"
+include: "/looker/views/onboarding/*/*dim_signup_and_onboarding_entities.view.lkml"
+include: "/looker/views/onboarding/documents/*/*fact_compliance_documents.view.lkml"
+include: "/looker/views/onboarding/*/*dim_public_files.view.lkml"
+include: "/looker/views/onboarding/verifications/*/*fact_screenings.view.lkml"
+include: "/looker/views/onboarding/verifications/*/*fact_cdd2_screenings.view.lkml"
+
+include: "/looker/views/ops/admin/*/*dim_country_assignments.view.lkml"
+include: "/looker/views/ops/admin/*/*dim_entity_assignments.view.lkml"
+include: "/looker/views/ops/jira/base/fact_jira_issues.view.lkml"
+include: "/looker/views/ops/simplesat/*/*simplesat_hrx_nps_surveys.view.lkml"
+include: "/looker/views/ops/zendesk/base/tickets.view.lkml"
+include: "/looker/views/ops/zendesk/*/*zendesk_support_deel__events_history.view.lkml"
+
+include: "/looker/views/platform/*/*fact_admin_tags.view.lkml"
+
 
 include: "/looker/views/reporting/payroll/*/*rpt_eor_payroll_cycle_quality.view.lkml"
 include: "/looker/views/reporting/payroll/*/*rpt_general_ledger_churn.view.lkml"
@@ -57,16 +66,11 @@ include: "/looker/views/reporting/payroll/*/*rpt_pcc_by_payroll_cycle.view.lkml"
 include: "/looker/views/reporting/payroll/derived/derived_payroll_quality_by_cycle_v2.view.lkml"
 include: "/looker/views/reporting/payroll/*/*rpt_payroll_settings_aggregation_daily.view.lkml"
 
-include: "/looker/views/ops/simplesat/*/*simplesat_hrx_nps_surveys.view.lkml"
-
-include: "/looker/views/deel_growth/salesforce/*/*customer_success_manager.view.lkml"
 
 include: "/looker/views/success/*/*gainsight_success_plan.view.lkml"
 
-include: "/looker/views/ops/zendesk/base/tickets.view.lkml"
-include: "/looker/views/ops/zendesk/*/*zendesk_support_deel__events_history.view.lkml"
 
-include: "/looker/views/deel_hr/time_off/*/*.view.lkml"
+
 
 
 

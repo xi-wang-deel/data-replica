@@ -1,28 +1,25 @@
 connection: "snowflake_analytics"
 
 # Source schema includes
+
 include: "/looker/views/fintech/treasury/*/*.view.lkml"
 include: "/looker/views/fintech/treasury/*/*/*.view.lkml"
 
 
-
 # Specific other schemas includes, order alphabetically
-include: "/looker/views/core/utilities/*/*dim_country.view.lkml"
 
 include: "/looker/views/core/*/*dim_contracts.view.lkml"
+include: "/looker/views/core/*/*dim_team.view.lkml"
+include: "/looker/views/core/*/*fact_invoices.view.lkml"
+include: "/looker/views/core/utilities/*/*dim_country.view.lkml"
 
 include: "/looker/views/fintech/payments/*/*payments.view.lkml"
 include: "/looker/views/fintech/payments/*/*withdrawal_notifications.view.lkml"
-
-include: "../views/dbt_payroll/payroll/*/*fact_payslips.view.lkml"
-
-include: "/looker/views/core/*/*dim_team.view.lkml"
-include: "/looker/views/core/*/*fact_invoices.view.lkml"
 include: "/looker/views/fintech/payments/*/*withdrawals.view.lkml"
-
-include: "../views/fintech/treasury/*/*sardine_transaction_logs.view.lkml"
 include: "/looker/views/fintech/payments/*/payment_requests_joined.view.lkml"
+include: "/looker/views/fintech/treasury/*/*sardine_transaction_logs.view.lkml"
 
+include: "/looker/views/payroll/payroll/*/*fact_payslips.view.lkml"
 
 include: "/looker/views/reporting/treasury/*/*rpt_treasury_financial_accounts.view.lkml"
 include: "/looker/views/reporting/treasury/*/*rpt_false_positive_reconciliations.view.lkml"
@@ -42,7 +39,7 @@ include: "/looker/views/reporting/treasury/*/*rpt_fx_forecast_consolidated_histo
 explore: financial_account {
   from: dim_treasury_account
   view_label: "01. Financial Account"
-  description: "https://deel.cloud.looker.com/projects/deel/documents/looker/views/dbt_treasury/financial_account.md"
+  description: "https://deel.cloud.looker.com/projects/deel/documents/looker/views/fintech/_MD_docs/financial_account.md"
   # core (facts)
   join: rpt_treasury_financial_accounts {
     from: rpt_treasury_financial_accounts
@@ -269,7 +266,7 @@ explore: rpt_false_positive_reconciliations {
   label: "False Positive Reconciliations"
   from: rpt_false_positive_reconciliations
   view_label: "» False Positive Reconciliations"
-  description: "https://deel.cloud.looker.com/projects/deel/documents/looker/views/dbt_treasury/rpt_false_positive_reconciliations.md"
+  description: "https://deel.cloud.looker.com/projects/deel/documents/looker/views/fintech/_MD_docs/rpt_false_positive_reconciliations.md"
   join: all_transactions {
     from: fact_treasury_transactions
     view_label: "Treasury Transactions"
@@ -421,7 +418,7 @@ explore: dim_treasury_transfers {
 explore: ic_forecast_model_output_daily_payout {
   label: "Treasury | IC Forecast"
   view_label: "» Treasury | IC Forecast"
-  description: "https://deel.cloud.looker.com/projects/deel/documents/looker/views/dbt_treasury/ic_forecast_model.md"
+  description: "https://deel.cloud.looker.com/projects/deel/documents/looker/views/fintech/_MD_docs/ic_forecast_model.md"
   join: ic_forecast_model_output_daily_payin {
     from: ic_forecast_model_output_daily_payin
     view_label: "01. IC Forecast Payin"

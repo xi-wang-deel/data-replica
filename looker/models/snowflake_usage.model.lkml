@@ -1,10 +1,12 @@
 connection: "snowflake_analytics"
 
 # Source schema includes
+
 include: "/looker/views/data/*/*/snowflake_sensitive_column_usage.view.lkml"
 include: "/looker/views/data/*/*/snowflake_sensitive_table_usage.view.lkml"
 include: "/looker/views/data/*/*/snowflake_column_lineage_paths.view.lkml"
 include: "/looker/views/data/*/looker_query_history.view.lkml"
+
 # Specific other schemas includes, order alphabetically
 
 

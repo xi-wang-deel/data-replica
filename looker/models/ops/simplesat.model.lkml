@@ -27,7 +27,6 @@ include: "/looker/views/ops/zendesk/*/*tickets.view.lkml"
 explore: simplesat_hrx_nps_surveys {
   label: "NPS Surveys"
   view_label: "» NPS Surveys"
-  description: "https://deel.cloud.looker.com/projects/deel/documents/looker/views/dbt_simplesat/explore_hrx_nps_surveys.md"
   from: simplesat_hrx_nps_surveys
   join:  dim_profile {
     view_label: "Profile"

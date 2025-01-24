@@ -15,16 +15,16 @@ include: "../views/reporting/*/*/*rpt_product_pipeline_stage_analysis.view.lkml"
 
 # Specific other schemas includes, order alphabetically
 
+include: "/looker/views/core/*/*dim_legal_entity.view.lkml"
+include: "/looker/views/core/*/*dim_organization.view.lkml"
+
 include: "/looker/views/deel_growth/salesforce/*/*salesforce_accounts.view.lkml"
 include: "/looker/views/deel_growth/salesforce/*/*salesforce_opportunities.view.lkml"
 include: "/looker/views/deel_growth/salesforce/*/*salesforce_users.view.lkml"
 
-include: "../views/dbt_payroll/global_payroll/*/*dim_gp_entities.view.lkml"
+include: "/looker/views/payroll/global_payroll/*/*dim_gp_entities.view.lkml"
 
-include: "/looker/views/core/*/*dim_legal_entity.view.lkml"
-include: "/looker/views/core/*/*dim_organization.view.lkml"
-
-include: "../views/success/*/cs_onboarding.view.lkml"
+include: "/looker/views/success/*/cs_onboarding.view.lkml"
 
 ################
 #---EXPLORES---#

@@ -4,28 +4,28 @@ connection: "snowflake_analytics"
 
 include: "/looker/views/_deprecated_views/data_internal/*/*dim_internal_employees.view.lkml"
 
-include: "../views/dbt_deel_employment/*.view.lkml"
+include: "/looker/views/payroll/payroll/*/*payroll_packages.view.lkml"
+include: "/looker/views/payroll/payroll/*/*dim_integration_steps_logs.view.lkml"
+include: "/looker/views/payroll/payroll/*/*dim_deel_employment_employments.view.lkml"
+include: "/looker/views/payroll/payroll/*/*dim_deel_employment_entities.view.lkml"
+include: "/looker/views/payroll/payroll/*/*fact_payroll_cycles.view.lkml"
 
 # Specific other schemas includes, order alphabetically
-
-include: "/looker/views/core/*/*dim_contracts.view.lkml"
-
-
-include: "/looker/views/deel_hr/time_off/*/*time_off_requests.view.lkml"
 
 include: "/looker/views/contracts/eor/*/*dim_eor_contracts.view.lkml"
 include: "/looker/views/contracts/eor/sow_and_amendments/*/*fact_eor_sow.view.lkml"
 
-include: "../views/dbt_payroll/payroll/*/*payroll_packages.view.lkml"
-include: "../views/dbt_payroll/*/*/*dim_integration_steps_logs.view.lkml"
-
+include: "/looker/views/core/*/*dim_contracts.view.lkml"
 include: "/looker/views/core/*/*dim_legal_entity.view.lkml"
 include: "/looker/views/core/*/*dim_organization.view.lkml"
 include: "/looker/views/core/*/*dim_profile.view.lkml"
 
-include: "../views/dbt_product/fact_admin_tags.view.lkml"
-
 include: "/looker/views/deel_growth/salesforce/*/*customer_success_manager.view.lkml"
+
+include: "/looker/views/deel_hr/time_off/*/*time_off_requests.view.lkml"
+
+
+include: "/looker/views/platform/*/*fact_admin_tags.view.lkml"
 
 include: "/looker/views/reporting/payroll/*/*rpt_payroll_cycle_quality_framework.view.lkml"
 

@@ -19,7 +19,7 @@ include: "/looker/views/contracts/eor/sow_and_amendments/*/*eor_redline_requests
 include: "/looker/views/core/*/*dim_organization.view.lkml"
 include: "/looker/views/core/*/*dim_profile.view.lkml"
 
-include: "/looker/views/dbt_product/fact_admin_tags.view.lkml"
+include: "/looker/views/platform/*/*fact_admin_tags.view.lkml"
 
 include: "/looker/views/deel_growth/salesforce/*/*customer_success_manager.view.lkml"
 

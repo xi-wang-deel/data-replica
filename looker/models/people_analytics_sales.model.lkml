@@ -1,6 +1,16 @@
 connection: "people_analytics"
 
-include: "../views/people_analytics_sales/*/*.view.lkml"
+# Source schema includes
+
+include: "/looker/views/people_analytics/*/*/*deel_quota_comp_multipliers.view.lkml"
+
+# Specific other schemas includes, order alphabetically
+
+
+################
+#---EXPLORES---#
+################
+
 
 explore: deel_quota_comp_multipliers {
   label: "[IN DEVELOPMENT] People Analytics Quota Attainment"

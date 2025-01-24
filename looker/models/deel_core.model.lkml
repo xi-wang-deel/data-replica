@@ -8,7 +8,6 @@ include: "/looker/views/core/*/*/*.view.lkml"
 # Specific other schemas includes, order alphabetically
 
 include: "/looker/views/deel_growth/salesforce/*/*salesforce_users.view.lkml"
-include: "/looker/views/core/*/*dim_organization.view.lkml"
 
 
 

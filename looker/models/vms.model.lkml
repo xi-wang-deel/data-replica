@@ -4,10 +4,10 @@ connection: "snowflake_analytics"
 
 # Specific other schemas includes, order alphabetically
 
-
 include: "/looker/views/contracts/extra/*/*dim_candidates.view.lkml"
 include: "/looker/views/contracts/extra/*/*dim_requisitions.view.lkml"
 include: "/looker/views/contracts/extra/*/*dim_vendors.view.lkml"
+
 
 access_grant: can_access_pii_data {
   user_attribute: can_access_pii_data

@@ -6,21 +6,19 @@ include: "/looker/views/_deprecated_views/product/design_system_health_status_ch
 include: "/looker/views/_deprecated_views/salesforce/*/*salesforce_model.view.lkml"
 
 
-include: "../views/dbt_product/*.view.lkml"
-include: "../views/dbt_product/*/*.view.lkml"
-
-include: "/looker/views/connectivity/*/*.view.lkml"
-include: "/looker/views/connectivity/*/*/*.view.lkml"
-
 
 # Specific other schemas includes, order alphabetically
 
-
+include: "/looker/views/connectivity/*/*.view.lkml"
+include: "/looker/views/connectivity/*/*/*.view.lkml"
 include: "/looker/views/connectivity/platform_core/*/fact_custom_role_events.view.lkml"
 include: "/looker/views/connectivity/platform_core/*/fact_legal_entity_calendar_events.view.lkml"
 
-include: "/looker/views/core/utilities/*/*dim_country.view.lkml"
-include: "/looker/views/core/utilities/*/*dim_date.view.lkml"
+include: "/looker/views/contracts/eor/documents/*/*i9_sections_1.view.lkml"
+include: "/looker/views/contracts/eor/documents/*/*i9_sections_2.view.lkml"
+include: "/looker/views/contracts/shield/*/*shield_msas.view.lkml"
+include: "/looker/views/contracts/shield/*/*shield_msas.view.lkml"
+
 
 include: "/looker/views/core/*/*dim_contracts.view.lkml"
 include: "/looker/views/core/*/*fact_contracts_activity.view.lkml"
@@ -43,58 +41,86 @@ include: "/looker/views/core/*/*dim_team_profiles.view.lkml"
 include: "/looker/views/core/*/*dim_user.view.lkml"
 include: "/looker/views/core/*/*metrics_onboarding__product_org_daily.view.lkml"
 include: "/looker/views/core/*/*churn_and_retention.view.lkml"
+include: "/looker/views/core/*/*fact_profile_events.view.lkml"
 
 include: "/looker/views/core/emails/*/*fact_emails.view.lkml"
 include: "/looker/views/core/emails/*/*fact_daily_digest_content.view.lkml"
 include: "/looker/views/core/golden_deel/*/*golden_deel.view.lkml"
 include: "/looker/views/core/golden_deel/*/*golden_deel_history.view.lkml"
 include: "/looker/views/core/golden_deel/*/*golden_deel_max_adoption_per_org.view.lkml"
+include: "/looker/views/core/utilities/*/*dim_country.view.lkml"
+include: "/looker/views/core/utilities/*/*dim_date.view.lkml"
 
 
-include: "/looker/views/contracts/eor/documents/*/*i9_sections_1.view.lkml"
-include: "/looker/views/contracts/eor/documents/*/*i9_sections_2.view.lkml"
 
-
-include: "/looker/views/ops/jira/*/*fact_jira_issues.view.lkml"
-include: "/looker/views/ops/jira/*/*fact_jira_slas.view.lkml"
-
+include: "/looker/views/deel_growth/analyses/base/*.view.lkml"
 include: "/looker/views/deel_growth/salesforce/*/*salesforce_users.view.lkml"
-
-include: "../views/dbt_mobile_app/*/*mobile_app_metrics_daily.view.lkml"
-include: "../views/dbt_mobile_app/*/*mobile_app_ratings.view.lkml"
-
-include: "../views/dbt_payroll/*/*/*dim_gp_entities.view.lkml"
-include: "../views/dbt_payroll/*/*/*fact_gp_employments_activity.view.lkml"
-
+include: "/looker/views/deel_growth/salesforce/*/*salesforce_accounts.view.lkml"
 
 include: "/looker/views/deel_hr/*/*dim_custom_data_reports.view.lkml"
 
-include: "../views/dbt_postgres_rds/fact_screenings.view.lkml"
-include: "../views/dbt_postgres_rds/fact_cdd1_screenings.view.lkml"
-include: "../views/dbt_postgres_rds/fact_cdd1_checks.view.lkml"
-include: "../views/dbt_postgres_rds/fact_cdd2_screenings.view.lkml"
-include: "../views/dbt_postgres_rds/fact_cdd2_checks.view.lkml"
-include: "/looker/views/core/*/*fact_profile_events.view.lkml"
+include: "/looker/views/mobile_app/*/*mobile_app_metrics_daily.view.lkml"
+include: "/looker/views/mobile_app/*/*mobile_app_ratings.view.lkml"
 
-
-include: "/looker/views/contracts/shield/*/*shield_msas.view.lkml"
-include: "/looker/views/contracts/shield/*/*shield_msas.view.lkml"
-
-include: "../views/dbt_revenue/dim_revenue_stream.view.lkml"
-include: "../views/dbt_revenue/*revenues.view.lkml"
-
-include: "/looker/views/deel_growth/salesforce/*/*salesforce_accounts.view.lkml"
-include: "/looker/views/deel_growth/analyses/base/*.view.lkml"
-
-
+include: "/looker/views/ops/jira/*/*fact_jira_issues.view.lkml"
+include: "/looker/views/ops/jira/*/*fact_jira_slas.view.lkml"
 include: "/looker/views/ops/zendesk/*/*groups.view.lkml"
 include: "/looker/views/ops/zendesk/*/*tickets.view.lkml"
 include: "/looker/views/ops/zendesk/*/*users.view.lkml"
 
+include: "/looker/views/payroll/global_payroll/*/*dim_gp_entities.view.lkml"
+include: "/looker/views/payroll/global_payroll/*/*fact_gp_employments_activity.view.lkml"
 
-include: "../views/dbt_product/notifications/*/fact_push_notification_tokens.view.lkml"
+include: "/looker/views/platform/*/*fact_admin_tags.view.lkml"
+include: "/looker/views/platform/*/*fact_role_tier_summary.view.lkml"
+include: "/looker/views/platform/*/*total_org_and_team_roles.view.lkml"
+include: "/looker/views/platform/*/*/*fact_push_notification_tokens.view.lkml"
+
+
+include: "/looker/views/onboarding/*/*signup_and_onboarding.view.lkml"
+include: "/looker/views/onboarding/*/*dim_signup_and_onboarding_steps.view.lkml"
+include: "/looker/views/onboarding/*/*dim_signup_and_onboarding_organization_steps.view.lkml"
+include: "/looker/views/onboarding/*/*fact_integration_survey_answers.view.lkml"
+include: "/looker/views/onboarding/*/*weekly_onboarding_and_activation_metrics.view.lkml"
+include: "/looker/views/onboarding/*/*total_products_per_organization.view.lkml"
+include: "/looker/views/onboarding/*/*total_products_per_organization.view.lkml"
+include: "/looker/views/onboarding/*/*dim_signup_and_onboarding_organizations.view.lkml"
+include: "/looker/views/onboarding/*/*dim_integration_survey_answer_items.view.lkml"
+include: "/looker/views/onboarding/*/*dim_public_files.view.lkml"
+
+
+include: "/looker/views/onboarding/documents/*/*deel_signed_ndas.view.lkml"
+include: "/looker/views/onboarding/documents/*/*contractor_document_compliance.view.lkml"
+include: "/looker/views/onboarding/documents/*/*fact_compliance_documents.view.lkml"
+include: "/looker/views/onboarding/documents/*/*fact_compliance_documents.view.lkml"
+include: "/looker/views/onboarding/documents/*/*contractor_document_requirements_and_uploads.view.lkml"
+include: "/looker/views/onboarding/documents/*/*dim_profile_document_submissions.view.lkml"
+include: "/looker/views/onboarding/documents/*/*dim_organization_document_status.view.lkml"
+include: "/looker/views/onboarding/documents/*/*worker_document_requirements.view.lkml"
+
+
+include: "/looker/views/onboarding/verifications/*/*fact_screenings.view.lkml"
+include: "/looker/views/onboarding/verifications/*/*fact_cdd1_screenings.view.lkml"
+include: "/looker/views/onboarding/verifications/*/*fact_cdd1_checks.view.lkml"
+include: "/looker/views/onboarding/verifications/*/*fact_cdd2_screenings.view.lkml"
+include: "/looker/views/onboarding/verifications/*/*fact_cdd2_checks.view.lkml"
+include: "/looker/views/onboarding/verifications/*/*onboarding_kyc_status.view.lkml"
+include: "/looker/views/onboarding/verifications/*/*manual_screenings_per_active_contractor.view.lkml"
+include: "/looker/views/onboarding/verifications/*/*fact_background_checks.view.lkml"
+include: "/looker/views/onboarding/verifications/*/*dim_background_check_retention.view.lkml"
+include: "/looker/views/onboarding/verifications/*/*dim_background_check_retention.view.lkml"
+include: "/looker/views/onboarding/verifications/*/*dim_background_check_accounts.view.lkml"
+include: "/looker/views/onboarding/verifications/*/*fact_combined_background_checks.view.lkml"
+include: "/looker/views/onboarding/verifications/*/*fact_background_check_settings.view.lkml"
+
 
 include: "/looker/views/reporting/product/deel_public/*/*rpt_organization_document_summary.view.lkml"
+
+
+include: "/looker/views/revenue/*/*dim_revenue_stream.view.lkml"
+include: "/looker/views/revenue/*/*revenues.view.lkml"
+
+
 
 ################
 #---EXPLORES---#

@@ -1,6 +1,7 @@
 connection: "snowflake_analytics"
 
 # Source schema includes
+
 include: "/looker/views/fintech/stripe/*/*.view.lkml"
 
 # Specific other schemas includes, order alphabetically

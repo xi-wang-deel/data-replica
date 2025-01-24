@@ -1,9 +1,10 @@
 connection: "snowflake_analytics"
 
 # Source schema includes
-include: "../views/dbt_deel_engine/*.view.lkml"
+include: "/looker/views/mobility/deel_engine/*/*.view.lkml"
 
 # Specific other schemas includes, order alphabetically
+
 include: "/looker/views/core/utilities/*/*dim_country.view.lkml"
 
 

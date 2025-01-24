@@ -8,16 +8,14 @@ include: "/looker/views/contracts/peo/*/*.view.lkml"
 # Specific other schemas includes, order alphabetically
 
 include: "/looker/views/core/*/*dim_contracts.view.lkml"
-
+include: "/looker/views/core/*/*dim_organization.view.lkml"
+include: "/looker/views/core/*/*dim_profile.view.lkml"
 include: "/looker/views/core/emails/*/*fact_emails.view.lkml"
+
 
 include: "/looker/views/deel_growth/salesforce/*/*salesforce_users.view.lkml"
 include: "/looker/views/deel_growth/salesforce/*/*salesforce_accounts.view.lkml"
 include: "/looker/views/deel_growth/salesforce/*/*salesforce_opportunities.view.lkml"
-
-
-include: "/looker/views/core/*/*dim_organization.view.lkml"
-include: "/looker/views/core/*/*dim_profile.view.lkml"
 
 
 

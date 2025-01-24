@@ -5,34 +5,15 @@ connection: "snowflake_analytics"
 
 include: "../views/contracts/eor/*/*.view.lkml"
 include: "../views/contracts/eor/*/*/*.view.lkml"
+include: "/looker/views/contracts/benefits/*/*.view.lkml"
 
 # Specific other schemas includes, order alphabetically
 
-include: "/looker/views/core/utilities/*/*dim_country.view.lkml"
-
 include: "/looker/views/data/*/*master_country_teams.view.lkml"
+
 include: "/looker/views/core/*/*fact_profile_notes.view.lkml"
-
-
 include: "/looker/views/core/*/*contract_personal_information.view.lkml"
 include: "/looker/views/core/*/*dim_contracts.view.lkml"
-
-include: "../views/dbt_deel_employment/payroll_settings_and_schedules.view.lkml"
-include: "../views/dbt_deel_employment/fact_payroll_cycles.view.lkml"
-
-include: "/looker/views/deel_hr/time_off/*/*time_off_requests.view.lkml"
-include: "/looker/views/deel_hr/time_off/*/*time_off_policies.view.lkml"
-
-include: "/looker/views/fintech/finance/*/*contract_deposits.view.lkml"
-
-include: "/looker/views/deel_growth/salesforce/*/*salesforce_accounts.view.lkml"
-include: "/looker/views/deel_growth/salesforce/*/*salesforce_opportunities.view.lkml"
-include: "/looker/views/deel_growth/salesforce/*/*salesforce_users.view.lkml"
-
-include: "../views/dbt_mobility/fact_mobility_contract_documents.view.lkml"
-include: "../views/dbt_mobility/*/*dim_mobility_document_types.view.lkml"
-
-include: "/looker/views/contracts/eor/personal_information/*/*dim_employee_bank_info.view.lkml"
 include: "/looker/views/core/*/*dim_legal_entity.view.lkml"
 include: "/looker/views/core/*/*dim_profile.view.lkml"
 include: "/looker/views/core/*/*dim_organization.view.lkml"
@@ -41,30 +22,39 @@ include: "/looker/views/core/*/*dim_user.view.lkml"
 include: "/looker/views/core/*/*fact_contract_statuses_history.view.lkml"
 include: "/looker/views/core/*/*fact_hourly_report.view.lkml"
 include: "/looker/views/core/*/*fact_invoices.view.lkml"
+include: "/looker/views/core/utilities/*/*dim_country.view.lkml"
+
+include: "/looker/views/deel_hr/time_off/*/*time_off_requests.view.lkml"
+include: "/looker/views/deel_hr/time_off/*/*time_off_policies.view.lkml"
+
+include: "/looker/views/deel_growth/salesforce/*/*salesforce_accounts.view.lkml"
+include: "/looker/views/deel_growth/salesforce/*/*salesforce_opportunities.view.lkml"
+include: "/looker/views/deel_growth/salesforce/*/*salesforce_users.view.lkml"
+include: "/looker/views/deel_growth/salesforce/*/*customer_success_manager.view.lkml"
+
+include: "/looker/views/fintech/finance/*/*contract_deposits.view.lkml"
 include: "/looker/views/fintech/payments/invoices/*/*fact_invoices_payment_cycles.view.lkml"
 include: "/looker/views/fintech/payments/invoices/*/*fact_invoice_payments_transactions.view.lkml"
 include: "/looker/views/fintech/payments/*/*fact_payment_cycle.view.lkml"
+include: "/looker/views/fintech/payments/*/*fact_payment_transactions.view.lkml"
+include: "/looker/views/fintech/treasury/*/*fact_treasury_reconciliations.view.lkml"
 
-include: "../views/dbt_revenue/fact_eor_benefit_revenues.view.lkml"
+include: "/looker/views/mobility/mobility_cases/*/*fact_mobility_contract_documents.view.lkml"
+include: "/looker/views/mobility/mobility_cases/*/*dim_mobility_document_types.view.lkml"
 
 include: "/looker/views/ops/simplesat/*/*simplesat_hrx_nps_surveys.view.lkml"
 
-include: "/looker/views/fintech/treasury/*/*fact_treasury_reconciliations.view.lkml"
+include: "/looker/views/payroll/core_payroll/*/*employee_tax_documents.view.lkml"
+include: "/looker/views/payroll/global_payroll/*/*dim_gp_employments.view.lkml"
+include: "/looker/views/payroll/payroll/*/*payroll_settings_and_schedules.view.lkml"
+include: "/looker/views/payroll/payroll/*/*fact_payroll_cycles.view.lkml"
+include: "/looker/views/payroll/payroll/*/*fact_payslips.view.lkml"
 
-include: "/looker/views/fintech/payments/*/*fact_payment_transactions.view.lkml"
+include: "/looker/views/platform/*/*fact_admin_tags.view.lkml"
 
-include: "../views/dbt_payroll/global_payroll/*/*dim_gp_employments.view.lkml"
+include: "/looker/views/onboarding/verifications/*/*fact_background_check_settings.view.lkml"
 
-include: "../views/dbt_payroll/payroll/*/*employee_tax_documents.view.lkml"
-include: "../views/dbt_payroll/payroll/*/*fact_payslips.view.lkml"
-
-include: "../views/dbt_product/fact_admin_tags.view.lkml"
-
-include: "../views/dbt_product/base/fact_background_check_settings.view.lkml"
-
-include: "/looker/views/deel_growth/salesforce/*/*customer_success_manager.view.lkml"
-
-include: "/looker/views/contracts/benefits/*/*.view.lkml"
+include: "/looker/views/revenue/*/*fact_eor_benefit_revenues.view.lkml"
 
 
 

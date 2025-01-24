@@ -7,11 +7,11 @@ include: "/looker/views/ops/admin/*/*.view.lkml"
 
 # Specific other schemas includes, order alphabetically
 
-include: "/looker/views/dbt_payroll/payroll/*/*derived_contracts_per_prm_by_entity.view.lkml"
-include: "/looker/views/dbt_payroll/payroll/*/*dim_payroll_entities.view.lkml"
+include: "/looker/views/payroll/payroll/*/*derived_contracts_per_prm_by_entity.view.lkml"
+include: "/looker/views/payroll/payroll/*/*dim_payroll_entities.view.lkml"
 
 
-include: "/looker/views/dbt_product/fact_admin_tags.view.lkml"
+include: "/looker/views/platform/*/*fact_admin_tags.view.lkml"
 
 ################
 #---EXPLORES---#

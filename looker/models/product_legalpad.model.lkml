@@ -2,9 +2,9 @@ connection: "snowflake_analytics"
 
 # Source schema includes
 
-include: "../views/dbt_product_legalpad/legalpad_product_full_user_questionnaires.view.lkml"
-include: "../views/dbt_product_legalpad/legalpad_product_questionnaire_comments.view.lkml"
-include: "../views/dbt_product_legalpad/legalpad_product_cases.view.lkml"
+include: "/looker/views/_deprecated_views/mobility/legalpad/*/*legalpad_product_full_user_questionnaires.view.lkml"
+include: "/looker/views/_deprecated_views/mobility/legalpad/*/*legalpad_product_questionnaire_comments.view.lkml"
+include: "/looker/views/_deprecated_views/mobility/legalpad/*/*legalpad_product_cases.view.lkml"
 
 # Specific other schemas includes, order alphabetically
 

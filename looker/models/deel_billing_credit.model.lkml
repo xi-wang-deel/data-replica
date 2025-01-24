@@ -4,13 +4,14 @@ connection: "snowflake_analytics"
 
 include: "/looker/views/fintech/payments/*/*.view.lkml"
 
+
 # Specific other schemas includes, order alphabetically
+
+include: "/looker/views/core/*/*dim_organization.view.lkml"
 
 include: "/looker/views/deel_growth/salesforce/*/*salesforce_users.view.lkml"
 
-include: "/looker/views/fintech/payments/*/*fact_fee_balance_transactions.view.lkml"
 
-include: "/looker/views/core/*/*dim_organization.view.lkml"
 
 
 ################

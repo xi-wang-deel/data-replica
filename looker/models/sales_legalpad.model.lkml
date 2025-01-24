@@ -1,7 +1,10 @@
 connection: "snowflake_analytics"
 
 # Source schema includes
-include: "../views/dbt_sales_legalpad/*.view.lkml"
+
+include: "/looker/views/_deprecated_views/mobility/legalpad/*/*.view.lkml"
+
+include: "/looker/views/mobility/legalpad/*/*.view.lkml"
 
 
 # Specific other schemas includes, order alphabetically

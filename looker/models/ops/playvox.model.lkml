@@ -28,7 +28,6 @@ include: "@{playvox_PATH}/*/*.view.lkml"
 explore: playvox_evaluations {
     from:  playvox_deel__evaluations
     view_label: "Playvox"
-    description: "https://deel.cloud.looker.com/projects/deel/documents/looker/views/dbt_playvox/playvox_evaluations.md"
 
 
 

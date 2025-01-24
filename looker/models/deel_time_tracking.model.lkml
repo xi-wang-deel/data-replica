@@ -7,7 +7,6 @@ include: "/looker/views/deel_hr/time_tracking/*/*.view.lkml"
 # Specific other schemas includes, order alphabetically
 
 include: "/looker/views/core/*/*dim_contracts.view.lkml"
-
 include: "/looker/views/core/*/*dim_organization.view.lkml"
 include: "/looker/views/core/*/*dim_user.view.lkml"
 
