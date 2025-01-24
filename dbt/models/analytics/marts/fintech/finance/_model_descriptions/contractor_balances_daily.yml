@@ -11,14 +11,14 @@ models:
     columns:
       - name: contractor_balances_daily_id
         description: |
-          {{ doc("contractor_balances_daily__contractor_balances_daily_id") }}
+          {{ doc("int_contractor_balances_daily__contractor_balances_daily_id") }}
         data_tests:
           - unique
           - not_null
 
       - name: profile_id
         description: |
-          {{ doc("contractor_balances_daily__profile_id") }}
+          {{ doc("int_contractor_balances_daily__profile_id") }}
 
       - name: admin_link_to_profile
         description: |
@@ -26,23 +26,23 @@ models:
 
       - name: count_balance_days_type
         description: |
-          {{ doc("contractor_balances_daily__count_balance_days_type") }}
+          {{ doc("int_contractor_balances_daily__count_balance_days_type") }}
 
       - name: currency
         description: |
-          {{ doc("contractor_balances_daily__currency") }}
+          {{ doc("int_contractor_balances_daily__currency") }}
 
       - name: balance_eod_usd
         description: |
-          {{ doc("contractor_balances_daily__balance_eod_usd") }}
+          {{ doc("int_contractor_balances_daily__balance_eod_usd") }}
 
       - name: balance_eod_lc
         description: |
-          {{ doc("contractor_balances_daily__balance_eod_lc") }}          
+          {{ doc("int_contractor_balances_daily__balance_eod_lc") }}          
 
       - name: is_last_day_month
         description: |
-          {{ doc("contractor_balances_daily__is_last_day_month") }}
+          {{ doc("int_contractor_balances_daily__is_last_day_month") }}
 
       - name: is_deel_internal
         description: |
@@ -50,16 +50,16 @@ models:
 
       - name: count_positives_balance_days
         description: |
-          {{ doc("contractor_balances_daily__count_positives_balance_days") }}
+          {{ doc("int_contractor_balances_daily__count_positives_balance_days") }}
 
       - name: count_negative_balance_days
         description: |
-          {{ doc("contractor_balances_daily__count_negative_balance_days") }}
+          {{ doc("int_contractor_balances_daily__count_negative_balance_days") }}
 
       - name: balance_date
         description: |
-          {{ doc("contractor_balances_daily__balance_date") }}
+          {{ doc("int_contractor_balances_daily__balance_date") }}
 
       - name: _fivetran_synced
         description: |
-          {{ doc("int_contractor_balances___fivetran_synced") }}          
+          {{ doc("int_contractor_balances___fivetran_synced") }}   
