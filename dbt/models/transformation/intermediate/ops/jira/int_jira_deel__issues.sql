@@ -79,7 +79,9 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
         'employment_country', 'all_countries_multiselect_1', 'all_countries_multiselect_2', 'all_countries_multiselect_3', 'withdrawal_currency', 'gtm_item', 'gtm_item2',
         'gtm_product_ops_manager', 'gtm_product_ops_manager2', 'gtm_product_vertical', 'gtm_product_vertical2', 'pf_product_vertical', 'gtm_product_team',
         'gtm_product_team2', 'issue_domain', 'issue_domain2', 'opsf_issue_manager', 'customfield_10355_manager', 'customfield_14965_sentry_code_owner', 'customfield_15044_sentry_code_owner',
-        'pf_desired_solution', 'customfield_12775_desired_solution', 'customfield_12841_desired_solution']) }},
+        'pf_desired_solution', 'customfield_12775_desired_solution', 'customfield_12841_desired_solution', 'customfield_15091_oshd_subcategory_deel_engage_performance',
+        'customfield_15092_oshd_subcategory_deel_engage_learning', 'customfield_15093_oshd_subcategory_deel_engage_career', 'customfield_15094_oshd_subcategory_deel_engage_surveys',
+        'customfield_15095_oshd_subcategory_deel_engage_ats', 'customfield_15090_main_category_deel_engage']) }},
         --l2_and_l3_main_or_sub_category logic
         coalesce(
             acf.oshd_subcategory_deleted1,
@@ -129,7 +131,12 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
             acf.oshd_subcategory__internal_tools,
             acf.oshd_subcategory__msa_addendums,
             acf.oshd_subcategory__embedded_payroll_bugs,
-            acf.customfield_13771_sub_category_deel_peo_entity
+            acf.customfield_13771_sub_category_deel_peo_entity,
+            acf.customfield_15091_oshd_subcategory_deel_engage_performance,
+            acf.customfield_15092_oshd_subcategory_deel_engage_learning,
+            acf.customfield_15093_oshd_subcategory_deel_engage_career,
+            acf.customfield_15094_oshd_subcategory_deel_engage_surveys,
+            acf.customfield_15095_oshd_subcategory_deel_engage_ats
         ) as oshd_subcategory,
         coalesce(
             acf.main_category_deleted1,
@@ -142,7 +149,8 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
             acf.main_category__payroll,
             acf.main_category__msa_addendums,
             acf.main_category__embedded_payroll_bugs,
-            acf.customfield_13770_main_category_deel_peo
+            acf.customfield_13770_main_category_deel_peo,
+            acf.customfield_15090_main_category_deel_engage
         ) as l2_and_l3_main_or_sub_category,
         acf.organization_id as organization_id,
         acf.current_release_date::date as current_release_date,
