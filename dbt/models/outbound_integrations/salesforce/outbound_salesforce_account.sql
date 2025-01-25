@@ -49,14 +49,13 @@ crediting_windows_admin as ( -- crediting windows per account in admin
     from {{ ref('base_organization') }}
 ),
 
-crediting_windows_salesforce as ( -- crediting windows per account in Salesforce
+current_field_values_salesforce as ( -- current values for fields to be pushed, per account in Salesforce
     select
         account_id,
         {{ dbt_utils.generate_surrogate_key(['account_id', 'crediting_window_start_date', 'crediting_window_end_date',
             'adjusted_crediting_window_end_date']) }} as crediting_dates_id,
-        crediting_window_start_date,
-        crediting_window_end_date,
-        adjusted_crediting_window_end_date
+        {{ dbt_utils.generate_surrogate_key(['account_id', 'total_overdue_eor_work_invoices_usd',
+            'overdue_eor_invoice_expected_payment_date']) }} as overdue_invoices_id
     from {{ ref('stg_salesforce_deel__accounts') }}
 ),
 
@@ -69,11 +68,45 @@ crediting_windows as ( -- crediting windows that differ in admin vs Salesforce
         cwa.crediting_window_end as deel_adjusted_crediting_window_end_date
     from
         crediting_windows_admin as cwa
-        left join crediting_windows_salesforce as cws
+        left join current_field_values_salesforce as cws
             on cwa.account_id = cws.account_id
     where
         cws.account_id is null
         or cwa.crediting_dates_id != cws.crediting_dates_id
+),
+
+overdue_invoices_admin as (
+    select
+        sa.sf_account_id as account_id,
+        coi.organization_id,
+        sum(coi.amount_usd) as total_overdue_eor_work_invoices_usd,
+        dateadd(days, 0 - max(coi.days_overdue), current_date) as overdue_eor_invoice_expected_payment_date,
+        {{ dbt_utils.generate_surrogate_key(['sa.sf_account_id', 'total_overdue_eor_work_invoices_usd',
+            'overdue_eor_invoice_expected_payment_date']) }} as overdue_invoices_id
+    from
+        {{ ref('int_cached_overdue_invoices') }} as coi
+        left join {{ ref('stg_deel_public__salesforce_accounts') }} as sa
+            on coi.organization_id = sa.organization_id
+    where
+        coi.product_category = 'EOR'
+        and coi.invoice_category = 'WORK'
+        and coi.is_overdue_now
+    group by 1, 2
+),
+
+overdue_invoices as ( -- Only select accounts where admin info differs from what's already on Salesforce
+    select
+        oia.account_id,
+        oia.organization_id,
+        oia.total_overdue_eor_work_invoices_usd,
+        oia.overdue_eor_invoice_expected_payment_date
+    from
+        overdue_invoices_admin as oia
+        left join current_field_values_salesforce as cfv
+            on oia.account_id = cfv.account_id
+    where
+        cfv.account_id is null
+        or oia.overdue_invoices_id != cfv.overdue_invoices_id
 ),
 
 org_spine as ( -- Spine for all orgs that should be sent as part of the current push
@@ -82,6 +115,8 @@ org_spine as ( -- Spine for all orgs that should be sent as part of the current 
     select organization_id from fact_survey_answers
     union
     select organization_id from crediting_windows
+    union
+    select organization_id from overdue_invoices
 ),
 
 survey_answers as ( -- Pivot survey answers to two columns per answer (option + free text)
@@ -107,7 +142,7 @@ final as ( -- Final dataset to sync to Salesforce. Only include accounts which h
     select
         -- IDs
         os.organization_id,
-        coalesce(o.account_id, sa.account_id, cw.account_id) as account_id,
+        coalesce(o.account_id, sa.account_id, cw.account_id, oi.account_id) as account_id,
 
         -- Strings
         sa.deel_survey_answer_accounting,
@@ -119,12 +154,16 @@ final as ( -- Final dataset to sync to Salesforce. Only include accounts which h
         sa.deel_survey_answer_hris,
         sa.deel_survey_free_text_hris,
 
+        -- Numerics
+        oi.total_overdue_eor_work_invoices_usd,
+
         -- Dates
         o.first_prepaid_invoice_payment_date as deel_first_prepaid_invoice_payment_date,
         o.last_prepaid_invoice_payment_date as deel_last_prepaid_invoice_payment_date,
         cw.deel_crediting_window_start_date,
         cw.deel_crediting_window_end_date,
         cw.deel_adjusted_crediting_window_end_date,
+        oi.overdue_eor_invoice_expected_payment_date,
 
         -- Timestamps
         current_timestamp as updated_at
@@ -135,7 +174,9 @@ final as ( -- Final dataset to sync to Salesforce. Only include accounts which h
             on os.organization_id = sa.organization_id
         left join crediting_windows as cw
             on os.organization_id = cw.organization_id
-    where coalesce(o.account_id, sa.account_id, cw.account_id) is not null
+        left join overdue_invoices as oi
+            on os.organization_id = oi.organization_id
+    where coalesce(o.account_id, sa.account_id, cw.account_id, oi.account_id) is not null
 )
 
 select * from final

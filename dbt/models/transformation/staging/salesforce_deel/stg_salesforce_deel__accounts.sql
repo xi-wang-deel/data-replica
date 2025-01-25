@@ -89,6 +89,7 @@ with final as (
         enr_apac_employee_count_c as total_workforce_apac,
         crediting_window_exception_integer_c as crediting_window_exception_days,
         potential_ics_c as potential_ics,
+        total_overdue_eor_work_invoices_usd_c as total_overdue_eor_work_invoices_usd,
 
         -- Booleans
         is_reseller_c as is_reseller,
@@ -101,6 +102,7 @@ with final as (
         adjusted_crediting_window_end_date_c as adjusted_crediting_window_end_date,
         bda_account_status_date_c as bda_account_status_date,
         crunchbase_latest_round_date_c as crunchbase_latest_round_date,
+        overdue_eor_invoice_expected_payment_c as overdue_eor_invoice_expected_payment_date,
 
         -- Timestamps
         created_date as account_created_at,

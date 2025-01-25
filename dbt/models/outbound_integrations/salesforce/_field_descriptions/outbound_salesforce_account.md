@@ -31,3 +31,11 @@ Based on a survey done on Deel's platform, the answer given by the user to which
 {% docs outbound_salesforce_account_deel_survey_free_text_hris %}
 Based on a survey done on Deel's platform, free text written by the user about the HRIS they are currently using
 {% enddocs %}
+
+{% docs outbound_salesforce_account__overdue_eor_invoice_expected_payment_date %}
+For accounts with overdue EOR payments, the date when their first overdue payment was due
+{% enddocs %}
+
+{% docs outbound_salesforce_account__total_overdue_eor_work_invoices_usd %}
+The total amount of overdue EOR payments in USD for the account 
+{% enddocs %}
