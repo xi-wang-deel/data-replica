@@ -204,7 +204,7 @@ sql_table_name:
 
   dimension: is_negative_feedback {
     type: yesno
-    sql: ${TABLE}.is_feedback_reviewed ;;
+    sql: ${TABLE}.is_negative_feedback ;;
     description: "Whether the feedback is negative"
   }
 
