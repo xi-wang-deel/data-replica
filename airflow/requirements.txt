@@ -1,4 +1,4 @@
---constraint "https://raw.githubusercontent.com/apache/airflow/constraints-2.10.3/constraints-3.11.txt"
+--constraint "https://raw.githubusercontent.com/apache/airflow/constraints-2.8.1/constraints-3.11.txt"
 
 apache-airflow-providers-slack
 apache-airflow-providers-snowflake
@@ -15,4 +15,4 @@ PyGithub
 sentry-sdk
 snowflake-connector-python
 snowflake-connector-python[pandas]
-virtualenv
+
