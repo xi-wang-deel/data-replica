@@ -34,6 +34,7 @@ equity_integration as ( -- import equity integration stats
     where
         integration_built_by = 'deel'
         and integration_category = 'equity'
+        and deleted_month is null
 ),
 
 
