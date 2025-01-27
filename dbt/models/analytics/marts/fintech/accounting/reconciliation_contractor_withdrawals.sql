@@ -34,10 +34,10 @@ with final as (
         is_tms_reconciled,
         is_date_match,
         -- Dates
-        paid_date,
         ns_transaction_date,
-        tms_transaction_date
+        tms_transaction_date,
         -- Timestamps
+        paid_at
         -- Semi-structured data
 
     from {{ ref('int_netsuite_reconciliation_contractor_withdrawals') }}

@@ -73,7 +73,7 @@ Unique key generated from transaction_id, tms_reconciliation_id, journal_entry_i
 netsuite transaction data
 {% enddocs %}
 
-{% docs int_netsuite_reconciliation_contractor_withdrawals__paid_date %}
+{% docs int_netsuite_reconciliation_contractor_withdrawals__paid_at %}
 withdrawal paid at date
 {% enddocs %}
 

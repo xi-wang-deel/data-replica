@@ -85,9 +85,9 @@ models:
         description: |
           {{ doc("int_netsuite_reconciliation_contractor_withdrawals__ns_transaction_date") }}
 
-      - name: paid_date
+      - name: paid_at
         description: |
-          {{ doc("int_netsuite_reconciliation_contractor_withdrawals__paid_date") }}
+          {{ doc("int_netsuite_reconciliation_contractor_withdrawals__paid_at") }}
 
       - name: tms_transaction_date
         description: |

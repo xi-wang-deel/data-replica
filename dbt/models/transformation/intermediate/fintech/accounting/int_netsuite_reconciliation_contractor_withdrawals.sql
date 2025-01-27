@@ -45,10 +45,10 @@ joined_data as ( /* contractor withdrawals joined joined with tms */
         coalesce(m.tms_reconciliation_id is not null, false) as is_tms_reconciled,
         coalesce(ns.ns_transaction_date::date = m.tms_transaction_date::date, false) as is_date_match,
         -- Dates
-        substr(b.paid_at, 0, 10) as paid_date,
         ns.ns_transaction_date,
-        m.tms_transaction_date
+        m.tms_transaction_date,
         -- Timestamps
+        b.paid_at
         -- Semi-structured data
 
     from {{ ref('int_contractor_balances') }} as b
@@ -95,12 +95,11 @@ final as (
         is_tms_reconciled,
         is_date_match,
         -- Dates
-        paid_date,
         ns_transaction_date,
-        tms_transaction_date
+        tms_transaction_date,
         -- Timestamps
+        paid_at
         -- Semi-structured data
-
     from joined_data
 )
 
