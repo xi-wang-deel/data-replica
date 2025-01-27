@@ -1,0 +1,50 @@
+-- paid_marketing_performance_daily.sql
+
+{{ config(
+    schema = 'marketing',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    materialized = 'table',
+    tags = ['salesforce']
+) }}
+
+with platforms as (
+    select * from {{ ref('int_tmp_paid_marketing_platforms') }}
+),
+
+conversions as (
+    select * from {{ ref('int_tmp_paid_marketing_conversions') }}
+),
+
+final as (
+    select
+        coalesce(platforms.unique_key, conversions.unique_key) as unique_key,
+        coalesce(platforms.reporting_date, conversions.reporting_date) as reporting_date,
+        coalesce(platforms.funnel_stage, conversions.funnel_stage) as funnel_stage,
+        coalesce(platforms.marketing_program, conversions.marketing_program) as marketing_program,
+        coalesce(platforms.traffic_source, conversions.traffic_source) as traffic_source,
+        coalesce(platforms.country_code, conversions.marketing_program) as country_code,
+        coalesce(platforms.campaign_join_key, conversions.campaign_join_key) as campaign_join_key,
+        coalesce(platforms.ad_name, conversions.ad_name) as ad_name,
+        platforms.impressions,
+        platforms.clicks,
+        platforms.cost,
+        platforms.platform_engagements,
+        platforms.platform_form_submissions,
+        platforms.platform_calculate_conversions,
+        platforms.platform_video_views,
+        platforms.platform_video_views_75,
+        conversions.prospects,
+        conversions.prospects_sales_ready,
+        conversions.prospects_sales_working,
+        conversions.prospects_demo_occurred,
+        conversions.opportunities_sales_qualified,
+        conversions.opportunities_closed_won,
+        conversions.pipeline_mrr,
+        conversions.estimated_arr_forecast
+    from
+        platforms
+        full outer join conversions
+            on platforms.unique_key = conversions.unique_key
+)
+
+select * from final

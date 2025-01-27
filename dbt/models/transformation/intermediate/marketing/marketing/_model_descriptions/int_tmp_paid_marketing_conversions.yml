@@ -1,0 +1,66 @@
+version: 2
+
+models:
+  - name: int_tmp_paid_marketing_conversions
+    config:
+      group: marketing
+    description: |
+
+      Aggregated model for conversions on opportunity and prospect level for paid ad networks. All conversions are reported
+      on "touched_date", the date the user in question interacted with Deel's ad programs
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc('int_tmp_paid_marketing_conversions__unique_key') }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: reporting_date
+        description: |
+          {{ doc("deel_marketing_int_attribution_touchpoints__touched_at") }}
+
+      - name: funnel_stage
+        description: |
+          {{ doc("int_marketing_campaigns__funnel_stage") }}
+
+      - name: marketing_program
+        description: |
+          {{ doc("int_marketing_campaigns__marketing_program") }}
+
+      - name: traffic_source
+        description: |
+          {{ doc("int_marketing_campaigns__utm_source") }}
+
+      - name: country_code
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_country_iso_code") }}
+
+      - name: campaign_join_key
+        description: |
+          {{ doc('int_marketing_campaigns__campaign_join_key') }}
+
+      - name: ad_name
+        description: |
+          {{ doc('int_marketing_ads__ad_name') }}
+
+      - name: prospects
+        description: |
+          {{ doc("marketing_deel_paid_marketing_performance__num_prospects") }}
+
+      - name: sales_working
+        description: |
+          {{ doc("deel_marketing_int_attribution_prospects__sales_working") }}
+
+      - name: sales_qualified
+        description: |
+          {{ doc("deel_marketing_int_attribution_opportunities__sales_qualified") }}
+
+      - name: closed_won
+        description: |
+          {{ doc("deel_marketing_int_attribution_opportunities__closed_won") }}
+          
+
+
+

@@ -1,0 +1,200 @@
+-- int_tmp_paid_marketing_conversions
+
+{{ config(
+    schema = 'marketing',
+    materialized = 'table',
+    tags = ['salesforce']
+) }}
+
+-- Import CTEs
+with date_base as (
+    select date
+    from {{ ref('int_date') }}
+    where date <= current_date()
+),
+
+manual_inputs as (
+    select distinct platform_source
+    from {{ ref('stg_paid_platforms__paid_platforms_manual_inputs') }}
+),
+
+opportunity_attribution as (
+    select
+        *,
+        utm_source in (select * from manual_inputs) as is_manual_input
+    from {{ ref('int_tmp_attribution') }}
+    where
+        sales_qualified_date is not null
+        and marketing_team = 'paid'
+        and opportunity_type_gtm = 'new_logo'
+        and (marketing_direct > 0 or marketing_influenced > 0)
+),
+
+-- pre-opportunity attribution
+prospect_attribution as (
+    select
+        *,
+        utm_source in (select * from manual_inputs) as is_manual_input
+    from {{ ref('int_salesforce_prospects') }}
+    where marketing_team = 'paid'
+),
+
+-- Aggregate opportunity metrics on the model's grain
+opportunity_conversions as (
+    select
+        touched_at::date as reporting_date,
+        funnel_stage,
+        marketing_program,
+        utm_source as traffic_source,
+        case
+            when
+                utm_source in (
+                    'linkedin', 'quora', 'twitter', 'peoplemanagingpeople', 'tiktok', 'mvf-global'
+                )
+                or is_manual_input
+                then 'no_country_attributed'
+            else country_code
+        end as opportunity_country_code,
+        utm_campaign as campaign_join_key,
+        case
+            when
+                utm_source in (
+                    'facebook', 'linkedin', 'tiktok', 'quora', 'peoplemanagingpeople', 'mvf-global', 'capterra'
+                )
+                or is_manual_input
+                then lower(utm_content)
+            else 'no_ad_attributed'
+        end as ad_name,
+        {{ dbt_utils.generate_surrogate_key(['touched_at::date', 'funnel_stage', 'marketing_program', 'utm_source',
+            'opportunity_country_code', 'utm_campaign', 'ad_name']) }} as unique_key,
+
+        -- ensure per-Opportunity-per-Product sums to 1; used in acquisition_marketing_performance_product_daily.
+        sum(opportunity_multiplier) as opportunities_sales_qualified,
+        sum(closed_won * opportunity_multiplier) as opportunities_closed_won,
+        sum(pipeline_mrr_generated * opportunity_multiplier) as pipeline_mrr,
+        sum(estimated_arr_forecast * opportunity_multiplier) as estimated_arr_forecast
+    from opportunity_attribution
+    group by all
+),
+
+-- Aggregate lead metrics on the model's grain
+prospect_conversions as (
+    select
+        prospect_created_at::date as reporting_date,
+        funnel_stage,
+        marketing_program,
+        coalesce(utm_source, 'no_traffic_source_attributed') as traffic_source,
+        case
+            when
+                utm_source in (
+                    'linkedin', 'quora', 'twitter', 'peoplemanagingpeople', 'tiktok', 'mvf-global'
+                )
+                or is_manual_input
+                then 'no_country_attributed'
+            else prospect_country_code
+        end as prospect_country_code_adjusted,
+        coalesce(utm_campaign, 'no_campaign_attributed') as campaign_join_key,
+        case
+            when
+                utm_source in ('facebook', 'linkedin', 'tiktok', 'quora', 'peoplemanagingpeople', 'mvf-global', 'capterra')
+                or is_manual_input
+                then lower(utm_content)
+            else 'no_ad_attributed'
+        end as ad_name,
+        {{ dbt_utils.generate_surrogate_key(['reporting_date', 'funnel_stage', 'marketing_program', 'traffic_source',
+            'prospect_country_code', 'campaign_join_key', 'ad_name']) }} as unique_key,
+        count(distinct prospect_id) as prospects,
+        count(distinct iff(sales_ready_date is not null, prospect_id, null)) as prospects_sales_ready,
+        count(distinct iff(sales_working_at is not null, prospect_id, null)) as prospects_sales_working,
+        count(distinct iff(first_demo_occurred_date is not null, prospect_id, null)) as prospects_demo_occurred
+    from prospect_attribution
+    group by all
+),
+
+-- Unify date ranges for each source
+ranges_unioned as (
+    select
+        funnel_stage,
+        marketing_program,
+        traffic_source,
+        opportunity_country_code as country_code,
+        campaign_join_key,
+        ad_name,
+        min(reporting_date) as start_date,
+        max(reporting_date) as end_date
+    from opportunity_conversions
+    group by all
+    union all
+    select
+        funnel_stage,
+        marketing_program,
+        traffic_source,
+        prospect_country_code_adjusted as country_code,
+        campaign_join_key,
+        ad_name,
+        min(reporting_date) as start_date,
+        max(reporting_date) as end_date
+    from prospect_conversions
+    group by all
+),
+
+-- Extract start/end date for each combination
+ranges as (
+    select
+        funnel_stage,
+        marketing_program,
+        traffic_source,
+        country_code,
+        campaign_join_key,
+        ad_name,
+        min(start_date) as start_date,
+        max(end_date) as end_date
+    from ranges_unioned
+    group by all
+),
+
+date_spine as (
+    select
+        {{ dbt_utils.generate_surrogate_key(['d.date', 'r.funnel_stage', 'r.marketing_program', 'r.traffic_source',
+            'r.country_code', 'r.campaign_join_key', 'r.ad_name']) }} as unique_key,
+        d.date as reporting_date,
+        r.funnel_stage,
+        r.marketing_program,
+        r.traffic_source,
+        r.country_code,
+        r.campaign_join_key,
+        r.ad_name
+    from
+        date_base as d
+        inner join ranges as r
+            on d.date::date between r.start_date::date and r.end_date::date
+),
+
+final as (
+    select
+        ds.unique_key,
+        ds.reporting_date,
+        ds.funnel_stage,
+        ds.marketing_program,
+        ds.traffic_source,
+        ds.country_code,
+        ds.campaign_join_key,
+        ds.ad_name,
+        pm.prospects,
+        pm.prospects_sales_ready,
+        pm.prospects_sales_working,
+        pm.prospects_demo_occurred,
+        oca.opportunities_sales_qualified,
+        oca.opportunities_closed_won,
+        oca.pipeline_mrr,
+        oca.estimated_arr_forecast
+    from
+        date_spine as ds
+        left join opportunity_conversions as oca
+            on ds.unique_key = oca.unique_key
+        left join prospect_conversions as pm
+            on ds.unique_key = pm.unique_key
+    group by all
+)
+
+select * from final
