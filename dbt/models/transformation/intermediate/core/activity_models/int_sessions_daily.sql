@@ -11,33 +11,66 @@
 with events as (
     select *
     from {{ ref('stg_amplitude__events') }}
-    where
-        event_at::date <= current_date
-        {% if is_incremental() %}
-            and event_at >= (select max(event_date) from {{ this }})
-        {% endif %}
+    where event_at::date <= current_date
+    {% if is_incremental() %}
+        and event_at >= (select max(event_date) from {{ this }})
+    {% endif %}
 ),
 
 marketing_programs as (
+    select * from {{ ref('int_marketing_programs') }}
+),
+
+marketing_campaigns as (
     select
-        utm_medium,
-        marketing_program,
-        marketing_team
-    from {{ ref('int_marketing_programs') }}
-    qualify row_number() over (partition by utm_medium order by marketing_program asc) = 1
+        *,
+        -- The logic to determine if a campaign is a searchbrand campaign is unreliable due to ID-like utm_campaign.
+        iff(marketing_program = 'paid_brand_search', 'paid_search', marketing_program) as marketing_program_adjusted,
+        {{ dbt_utils.generate_surrogate_key(['campaign_join_key', 'utm_source', 'marketing_program_adjusted']) }} as marketing_program_adjusted_key
+    from {{ ref('int_tmp_marketing_campaigns') }}
+),
+
+-- Get the first session event
+first_sessions as (
+    select
+        session_id,
+        lower(utm_campaign) as utm_campaign,
+        lower(utm_source) as utm_source,
+        -- campaign name part 6 is 'campaign details' of which part 2 is 'target'
+        coalesce(split_part(split_part(lower(utm_campaign), '_', 6), '-', 2) = 'abm', false) as is_abm_campaign,
+        -- The logic to determine if a campaign is a searchbrand campaign is unreliable due to ID-like utm_campaign from Google
+        false as is_searchbrand_type,
+        {{ dbt_utils.generate_surrogate_key(['utm_medium', 'is_searchbrand_type', 'is_abm_campaign']) }} as marketing_program_unique_key
+    from
+        events
+    qualify row_number() over (partition by session_id order by event_at asc) = 1
 ),
 
 -- Get marketing program/team based on the first session event
 sessions_programs as (
     select
-        e.session_id,
+        fs.session_id,
         mp.marketing_program,
-        mp.marketing_team
+        mp.marketing_team,
+        {{ dbt_utils.generate_surrogate_key(['fs.utm_campaign', 'fs.utm_source', 'mp.marketing_program']) }} as marketing_program_adjusted_key
     from
-        events as e
+        first_sessions as fs
         inner join marketing_programs as mp
-            on e.utm_medium = mp.utm_medium
-    qualify row_number() over (partition by e.session_id order by e.event_at asc) = 1
+            on fs.marketing_program_unique_key = mp.unique_key
+),
+
+/* Get the correct marketing programs from marketing_campaigns;
+   particularly for 'paid_brand_search' which were all set to 'paid_search' previously
+*/
+sessions_programs_fixed as (
+    select
+        sp.session_id,
+        coalesce(mc.marketing_team, sp.marketing_team) as marketing_team,
+        coalesce(mc.marketing_program, sp.marketing_program) as marketing_program
+    from
+        sessions_programs as sp
+        left join marketing_campaigns as mc
+            on sp.marketing_program_adjusted_key = mc.marketing_program_adjusted_key
 ),
 
 countries as (
@@ -109,7 +142,7 @@ aggregated as (
             on ep.organization_join_key = o1.organization_uuid
         left join organizations as o2
             on ep.organization_join_key = o2.organization_uuid
-        left join sessions_programs as sp
+        left join sessions_programs_fixed as sp
             on ep.session_id = sp.session_id
     group by all
 ),
