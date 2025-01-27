@@ -72,7 +72,6 @@ load_withdrawals as (
 
 
     from {{ ref('contractor_withdrawals_fintech_margin') }}
-    where is_deel_card = false
 ),
 
 load_contractor_balances_with_withdrawals_financial_account as (

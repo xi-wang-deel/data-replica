@@ -72,7 +72,6 @@ load_withdrawals as (
         initial_withdrawal_amount_usd
 
     from {{ ref('contractor_withdrawals_fintech_margin') }}
-    where is_deel_card = false
 ),
 
 load_payout_enriched as (

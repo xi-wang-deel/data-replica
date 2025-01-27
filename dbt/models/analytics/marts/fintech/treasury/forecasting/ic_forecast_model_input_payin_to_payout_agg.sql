@@ -80,9 +80,7 @@ load_withdrawals as (
         initial_withdrawal_amount_usd
 
     from {{ ref('contractor_withdrawals_fintech_margin') }}
-    where
-        is_deel_card = false
-        and tms_transaction_date >= dateadd(month, -18, current_date())
+    where tms_transaction_date >= dateadd(month, -18, current_date())
 ),
 
 load_payout_enriched as (
