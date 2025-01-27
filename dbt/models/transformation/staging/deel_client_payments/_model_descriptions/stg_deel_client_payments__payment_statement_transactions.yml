@@ -34,11 +34,11 @@ models:
 
       - name: payment_method_type
         description: |
-          {{ doc("stg_deel_client_payments__payment_statement_transactions__payment_method_type") }}
+          {{ doc("stg_deel_client_payments__payment_statement_transactions__payment_method") }}
 
       - name: payment_method_vendor_type
         description: |
-          {{ doc("stg_deel_client_payments__payment_statement_transactions__payment_method_vendor_type") }}
+          {{ doc("stg_deel_client_payments__payment_statement_transactions__payment_method_vendor") }}
 
       - name: payment_amount
         description: |

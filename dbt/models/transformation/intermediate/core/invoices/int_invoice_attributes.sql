@@ -13,14 +13,18 @@
 with invoices as (
     select
         invoice_id,
-        root_invoice_id,
+        root_invoice_id as parent_invoice_id,
         contract_id,
         description,
         type,
         is_parent_invoice,
         contractor_profile_id,
         profile_id,
-        amount
+        amount,
+        beneficiary_provider,
+        payment_method,
+        payment_method_type,
+        status
     from {{ ref('stg_deel_public__invoice') }}
 ),
 
@@ -56,7 +60,7 @@ one_off_invoice as (
 invoice_root_ids as (
     -- child invoices
     select
-        root_invoice_id as parent_invoice_id,
+        parent_invoice_id,
         invoice_id
     from invoices
     where
@@ -183,6 +187,55 @@ eor_invoices as (
         or i.type in ('EOR_DEPOSIT', 'EOR_FIRST_PAYMENT', 'EOR_TAX_RULING', 'EOR_TERMINATION_OFFCYCLE', 'EOR_MANAGEMENT_FEE')
 ),
 
+early_payout_transaction as (
+    select
+        i.invoice_id,
+        sum(t.amount) as early_payout_fee
+    from
+        {{ ref('stg_deel_public__transactions') }} as t
+        left join invoices as i
+            on try_to_number(t.item_id) = i.invoice_id
+    where
+        t.contract_id = -204 -- early payout
+        and t.transaction_type = 'pay_out'
+        and t.deleted_at is null
+    group by 1
+),
+
+-- in this cte we want to understand if a ps has alviere transactions related to it
+-- since it might be possible that one ps has multiple alviere and non alviere transactions (latter excluded here),
+-- we just take the method with the highest payment
+alviere_transactions as (
+    select
+        ps.invoice_id,
+        max_by(
+            iff(
+                ps.payment_method ilike '%alviere%',
+                lower(ps.payment_method),
+                coalesce(ps.beneficiary_provider, '')
+                || coalesce(lower(pst.payment_method_vendor), '')
+                || '_'
+                || coalesce(lower(ps.payment_method), '')
+            ),
+            pst.payment_amount)
+            as payment_method_custom,
+        iff(payment_method_custom ilike '%alviere%', true, false) as is_alviere_transaction
+    from invoices as ps
+        left join {{ ref('stg_deel_client_payments__payment_statement_transactions') }} as pst
+            on ps.invoice_id = pst.payment_statement_id
+    where
+        ps.is_parent_invoice
+        and ps.status in ('paid', 'processing')
+        and pst.payment_amount > 0
+        -- bringing in only alviere transactions, we can identify them in any of the three fields used below
+        and (
+            ps.payment_method ilike '%alviere%'
+            or pst.payment_method_vendor ilike '%alviere%'
+            or ps.beneficiary_provider ilike '%alviere%'
+        )
+    group by all
+),
+
 invoice_contract_type_attributes as (
     select
         i.invoice_id,
@@ -264,12 +317,10 @@ invoice_contract_type_attributes as (
         prc.pro_rata,
         (i.amount / nullif((i.amount + abs(prc.pro_rata)), 0)) as pro_rata_percentage,
         coalesce(eori.invoice_id is not null, false) as is_eor_invoice,
-        case
-            when ooi.type = 'NORMAL' then 'one_off'
-            when ooi.type = 'NO_INVOICE' then 'internal_data'
-            else 'cycle'
-        end as admin_invoice_cycle_type,
-        lic.is_management_fee
+        lic.is_management_fee,
+        early_payout.early_payout_fee,
+        coalesce(alv.is_alviere_transaction, false) as is_alviere_transaction,
+        alv.payment_method_custom
 
     from invoices as i
         left join deel_fees_related_contract_id as dfrci
@@ -297,10 +348,12 @@ invoice_contract_type_attributes as (
             on i.invoice_id = prc.invoice_id
         left join eor_invoices as eori
             on i.invoice_id = eori.invoice_id
-        left join one_off_invoice as ooi
-            on i.invoice_id = ooi.invoice_id
         left join eor_invoice_line_item_check as lic
             on i.invoice_id = lic.invoice_id
+        left join early_payout_transaction as early_payout
+            on i.invoice_id = early_payout.invoice_id
+        left join alviere_transactions as alv
+            on i.invoice_id = alv.invoice_id
 ),
 
 final as (
@@ -312,6 +365,7 @@ final as (
         transformed_contractor_profile_id,
         transformed_client_profile_id,
         saas_fees_contract_id,
+
         -- Strings
         invoice_contract_type,
         internal_invoice_contract_type,
@@ -319,15 +373,17 @@ final as (
         primary_product_code,
         product_category,
         invoice_category,
-        admin_invoice_cycle_type,
+        payment_method_custom,
 
         -- Numerics
         pro_rata,
         pro_rata_percentage,
+        early_payout_fee,
 
         -- Booleans
         is_eor_invoice,
         is_management_fee,
+        is_alviere_transaction,
 
         -- Dates
         first_due_date

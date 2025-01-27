@@ -28,6 +28,14 @@ models:
         description: |
           {{ doc("stg_deel_public__payment_methods__payment_method") }}
 
+      - name: payment_method_type
+        description: |
+          {{ doc("stg_deel_public__payment_methods__payment_method_type") }}
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+
       - name: verification_status
         description: |
           {{ doc("stg_deel_public__payment_methods__verification_status") }}

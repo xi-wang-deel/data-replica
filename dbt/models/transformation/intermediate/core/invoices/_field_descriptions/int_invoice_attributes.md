@@ -51,3 +51,39 @@ Contract internal contractor profile id or invoice contractor profile id.
 {% docs int_invoice_attributes__transformed_client_profile_id %}
 Contract internal client profile id or invoice (client) profile id
 {% enddocs %}
+
+{% docs int_invoice_attributes__saas_fees_contract_id %}
+The correct contract ID for SaaS fees, as they still set to be -207 and -208 originally.
+{% enddocs %}
+
+{% docs int_invoice_attributes__admin_invoice_cycle_type %}
+Type of Invoice Cycle as shows up on Contract Details - Payment Cycles modal in admin: one_off, internal_data, cycle
+{% enddocs %}
+
+{% docs int_invoice_attributes__payment_method_custom %}
+Payment method concatenating the type and vendor of payment methods whenever it's ach, to identify if vendor is alviere or stripe.
+{% enddocs %}
+
+{% docs int_invoice_attributes__pro_rata %}
+Sum of pro rata type invoice line items
+{% enddocs %}
+
+{% docs int_invoice_attributes__pro_rata_percentage %}
+Invoice amount divided by the sum of invoice amount plus abs(pro_rata)
+{% enddocs %}
+
+{% docs int_invoice_attributes__early_payout_fee %}
+Early payout fee from transaction associated with invoice
+{% enddocs %}
+
+{% docs int_invoice_attributes__is_eor_invoice %}
+Whether or not the invoice is an EOR-related invoice
+{% enddocs %}
+
+{% docs int_invoice_attributes__is_management_fee %}
+Whether or not the invoice contains a (EOR) management fee line item
+{% enddocs %}
+
+{% docs int_invoice_attributes__is_alviere_transaction %}
+Flags if the payment statement is paid through a transaction using alviere
+{% enddocs %}

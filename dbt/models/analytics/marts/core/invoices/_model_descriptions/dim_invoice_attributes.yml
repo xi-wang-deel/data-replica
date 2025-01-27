@@ -1,0 +1,105 @@
+version: 2
+
+models:
+  - name: dim_invoice_attributes
+    config:
+      group: payments
+    description: |
+      
+      This model exposes the invoice attributes model.
+
+    columns:
+      - name: invoice_id
+        description: |
+          {{ doc("int_child_invoices__invoice_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("int_child_invoices__invoice_id") }}
+
+      - name: transformed_contract_oid
+        description: |
+          {{ doc("int_child_invoices__invoice_id") }}
+
+      - name: saas_fees_contract_id
+        description: |
+          {{ doc("int_invoice_attributes__saas_fees_contract_id") }}
+
+      - name: invoice_contract_type
+        description: |
+          {{ doc("int_child_invoices__invoice_id") }}
+
+      - name: internal_invoice_contract_type
+        description: |
+          {{ doc("int_child_invoices__invoice_id") }}
+
+      - name: final_invoice_contract_type
+        description: |
+          {{ doc("int_child_invoices__invoice_id") }}
+
+      - name: primary_product_code
+        description: |
+          {{ doc("int_child_invoices__invoice_id") }}
+
+      - name: product_category
+        description: |
+          {{ doc("stg_deel_payments__product_category") }}
+
+      - name: invoice_category
+        description: |
+          {{ doc("stg_deel_payments__invoice_category") }}
+
+      - name: admin_invoice_cycle_type
+        description: |
+          {{ doc("int_invoice_attributes__admin_invoice_cycle_type") }}
+
+      - name: pro_rata
+        description: |
+          {{ doc("int_invoice_attributes__pro_rata") }}
+
+      - name: pro_rata_percentage
+        description: |
+          {{ doc("int_invoice_attributes__pro_rata_percentage") }}
+
+      - name: early_payout_fee
+        description: |
+          {{ doc("int_invoice_attributes__early_payout_fee") }}
+
+      - name: is_eor_invoice
+        description: |
+          {{ doc("int_invoice_attributes__is_eor_invoice") }}
+
+      - name: is_alviere_transaction
+        description: |
+          {{ doc("int_invoice_attributes__is_alviere_transaction") }}
+
+      - name: is_management_fee
+        description: |
+          {{ doc("int_invoice_attributes__is_management_fee") }}
+
+      - name: first_due_date
+        description: |
+          {{ doc("int_child_invoices__invoice_id") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("int_child_invoices__invoice_id") }}
+
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("int_child_invoices__invoice_id") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("int_child_invoices__invoice_id") }}
+
+      - name: transformed_contractor_profile_id
+        description: |
+          {{ doc("int_invoice_attributes__transformed_contractor_profile_id") }}
+
+      - name: transformed_client_profile_id
+        description: |
+          {{ doc("int_invoice_attributes__transformed_client_profile_id") }}

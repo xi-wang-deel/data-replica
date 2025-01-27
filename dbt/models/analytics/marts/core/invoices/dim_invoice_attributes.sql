@@ -1,0 +1,49 @@
+-- dim_invoice_attributes.sql
+
+{{ config(
+    materialized = 'view',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = 'core',
+    tags = ['hourly']
+) }}
+
+with final as (
+    select
+        -- IDs
+        invoice_id,
+        contract_id,
+        transformed_contract_oid,
+        transformed_contractor_profile_id,
+        transformed_client_profile_id,
+        saas_fees_contract_id,
+
+        -- Strings
+        invoice_contract_type,
+        internal_invoice_contract_type,
+        final_invoice_contract_type,
+        primary_product_code,
+        product_category,
+        invoice_category,
+        payment_method_custom,
+
+        -- Numerics
+        pro_rata,
+        pro_rata_percentage,
+        early_payout_fee,
+
+        -- Booleans
+        is_eor_invoice,
+        is_management_fee,
+        is_alviere_transaction,
+
+        -- Dates
+        first_due_date
+
+        -- Timestamps
+
+        -- Semi-structured data
+    from {{ ref('int_invoice_attributes') }}
+)
+
+select *
+from final

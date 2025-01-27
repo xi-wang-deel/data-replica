@@ -100,6 +100,14 @@ refund_aggregations as (
     group by all
 ),
 
+one_off_invoice as (
+    select
+        invoice_id,
+        due,
+        type
+    from {{ ref('stg_deel_public__off_cycles') }}
+),
+
 final as (
     select
         -- IDs
@@ -149,6 +157,7 @@ final as (
         i.cancellation_reason,
         i.payment_method_type,
         i.domain,
+        i.beneficiary_provider,
         -- Numerics
         i.shield_exchange_fee,
         i.sub_total,
@@ -177,6 +186,11 @@ final as (
         refunds.num_refunds_issued,
         refunds.total_refunded_amount_usd,
         refunds.refund_amount_lc,
+        case
+            when ooi.type = 'NORMAL' then 'one_off'
+            when ooi.type = 'NO_INVOICE' then 'internal_data'
+            else 'cycle'
+        end as admin_invoice_cycle_type,
         -- Booleans
         i.is_parent_invoice,
         coalesce(od.is_overdue, false) as is_overdue,
@@ -242,6 +256,8 @@ final as (
             on i.invoice_id = od.invoice_id
         left join refund_aggregations as refunds
             on i.invoice_id = refunds.invoice_id
+        left join one_off_invoice as ooi
+            on i.invoice_id = ooi.invoice_id
 )
 
 select *

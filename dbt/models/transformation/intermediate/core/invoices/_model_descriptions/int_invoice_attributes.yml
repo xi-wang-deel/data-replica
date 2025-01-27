@@ -24,6 +24,10 @@ models:
         description: |
           {{ doc("int_child_invoices__invoice_id") }}
 
+      - name: saas_fees_contract_id
+        description: |
+          {{ doc("int_invoice_attributes__saas_fees_contract_id") }}
+
       - name: invoice_contract_type
         description: |
           {{ doc("int_child_invoices__invoice_id") }}
@@ -39,6 +43,42 @@ models:
       - name: primary_product_code
         description: |
           {{ doc("int_child_invoices__invoice_id") }}
+
+      - name: product_category
+        description: |
+          {{ doc("stg_deel_payments__product_category") }}
+
+      - name: invoice_category
+        description: |
+          {{ doc("stg_deel_payments__invoice_category") }}
+
+      - name: admin_invoice_cycle_type
+        description: |
+          {{ doc("int_invoice_attributes__admin_invoice_cycle_type") }}
+
+      - name: pro_rata
+        description: |
+          {{ doc("int_invoice_attributes__pro_rata") }}
+
+      - name: pro_rata_percentage
+        description: |
+          {{ doc("int_invoice_attributes__pro_rata_percentage") }}
+
+      - name: early_payout_fee
+        description: |
+          {{ doc("int_invoice_attributes__early_payout_fee") }}
+
+      - name: is_eor_invoice
+        description: |
+          {{ doc("int_invoice_attributes__is_eor_invoice") }}
+
+      - name: is_alviere_transaction
+        description: |
+          {{ doc("int_invoice_attributes__is_alviere_transaction") }}
+
+      - name: is_management_fee
+        description: |
+          {{ doc("int_invoice_attributes__is_management_fee") }}
 
       - name: first_due_date
         description: |

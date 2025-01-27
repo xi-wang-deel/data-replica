@@ -20,11 +20,11 @@ Payment method vendor id used for the payment
 Currency of the exchanged amount, can be different from the payment statement payment currency
 {% enddocs %}
 
-{% docs stg_deel_client_payments__payment_statement_transactions__payment_method_type %}
+{% docs stg_deel_client_payments__payment_statement_transactions__payment_method %}
 Stores the type of payment method
 {% enddocs %}
 
-{% docs stg_deel_client_payments__payment_statement_transactions__payment_method_vendor_type %}
+{% docs stg_deel_client_payments__payment_statement_transactions__payment_method_vendor %}
 Stores the vendor used to execute the payment
 {% enddocs %}
 

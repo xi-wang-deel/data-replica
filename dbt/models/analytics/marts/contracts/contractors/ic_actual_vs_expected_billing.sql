@@ -47,7 +47,7 @@ base_invoices as (
         i.team_id,
         i.type,
         i.status,
-        atts.admin_invoice_cycle_type,
+        i.admin_invoice_cycle_type,
         atts.product_category,
         atts.is_management_fee,
         i.issued_at,

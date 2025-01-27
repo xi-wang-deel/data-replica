@@ -139,6 +139,7 @@ final as (
         i.cancellation_reason,
         i.payment_method_type,
         i.domain,
+        i.beneficiary_provider,
         -- Numerics
         i.shield_exchange_fee,
         i.sub_total,

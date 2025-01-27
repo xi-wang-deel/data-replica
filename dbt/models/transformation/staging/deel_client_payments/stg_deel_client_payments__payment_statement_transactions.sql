@@ -17,8 +17,8 @@ with final as (
         payment_method_vendor_id,
         -- Strings
         exchanged_currency,
-        payment_method_type,
-        payment_method_vendor_type,
+        payment_method_type as payment_method,
+        payment_method_vendor_type as payment_method_vendor,
         -- Numerics
         payment_amount,
         exchanged_amount,
