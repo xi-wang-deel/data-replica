@@ -291,13 +291,13 @@ view: dim_invoice_child_invoices {
   dimension: filename {
     type: string
     sql: ${TABLE}.filename ;;
-    description: "custom filename to use"
+    description: "Custom filename to use"
   }
 
   dimension: ref {
     type: string
     sql: ${TABLE}.ref ;;
-    description: "external invoice reference"
+    description: "External invoice reference"
   }
 
   dimension: description {
@@ -309,7 +309,13 @@ view: dim_invoice_child_invoices {
   dimension: admin_dash_link {
     type: string
     sql: ${TABLE}.admin_dash_link ;;
-    description: ""
+    description: "Link to the invoice in admin"
+  }
+
+  dimension: admin_invoice_cycle_type {
+    type: string
+    sql: ${TABLE}.admin_invoice_cycle_type ;;
+    description: "Type of Invoice Cycle as shows up on Contract Details - Payment Cycles modal in admin: one_off, internal_data, cycle"
   }
 
   dimension: cancellation_reason {

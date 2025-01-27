@@ -19,9 +19,7 @@ include: "/looker/views/core/*/*dim_legal_entity.view.lkml"
 include: "/looker/views/core/*/*dim_invoice_child_invoices.view.lkml"
 include: "/looker/views/core/*/*dim_contracts.view.lkml"
 include: "/looker/views/core/utilities/*/*dim_country.view.lkml"
-
 include: "/looker/views/deel_growth/salesforce/*/*customer_success_manager.view.lkml"
-
 
 
 ################
@@ -324,6 +322,13 @@ explore: unified_adjustments {
     type: left_outer
     relationship: many_to_one
     sql_on: ${unified_adjustments.adjuster_profile_id} = ${dim_profile_adjuster.profile_id} ;;
+  }
+  join: adjustments_compliance_issues {
+    from: adjustments_compliance_issues
+    view_label: "Compliance Issues"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${unified_adjustments.adjustments_id} = ${adjustments_compliance_issues.adjustment_id} ;;
   }
 }
 

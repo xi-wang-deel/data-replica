@@ -12,8 +12,8 @@ view: overdue_invoices {
 
 ## Owner: Bohdan Karasov
 ## Created date: 12/13/24
-## Updated date: 12/13/24
-## Description: This invoicing model is focused on overdue invoices history. Each line in the table represents information relevant to 1 child invoice on a specific date.
+## Updated date: 01/27/25
+## Description: This invoicing model is focused on overdue invoices history. Each line in the table represents information relevant to 1 child invoice on a specific date. To select currently overdue invoices —> apply is_overdue_now filter.
 
 #}
 
@@ -37,7 +37,9 @@ view: overdue_invoices {
       is_overdue_now,
       reporting_date,
       due_date,
-      issued_date
+      issued_date,
+      paid_date,
+      organization_id
     ]
   }
 
@@ -284,7 +286,7 @@ view: overdue_invoices {
       quarter,
       year
     ]
-    sql: dateadd(day, -${TABLE}.days_overdue, current_date);;
+    sql: dateadd(day, -${TABLE}.days_overdue, ${reporting_date});;
     description: "Timestamp when invoice is due. Days overdue include NetX terms, while raw due date from table not. TODO: update due_date logic in dbt."
   }
 
