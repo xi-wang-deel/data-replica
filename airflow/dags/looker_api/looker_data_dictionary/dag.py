@@ -52,7 +52,7 @@ extraction_config = {
     tags=["looker", "api", "data dictionary"],
     default_args=default_args,
     description="Gets All Looker Models and explores to build Looker's data dictionary.",
-    dagrun_timeout=timedelta(minutes=120),
+    dagrun_timeout=timedelta(minutes=120)
 )
 def looker_data_dictionary():
 
@@ -100,6 +100,7 @@ def looker_data_dictionary():
         ingest_looker_dashboards_elements = LookerIngestionOperator(
             task_id="ingest_looker_dashboards_elements",
             target_dataset=LookerDatasets.DASHBOARD_ELEMENTS,
+            retries=0,
             looker_requests_parameters={
                 "dashboards": """
                     {{

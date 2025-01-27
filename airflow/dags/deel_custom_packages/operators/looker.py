@@ -514,6 +514,7 @@ class LookerIngestionOperator(BaseOperator):
         """
 
         boards_data: dict = self.__looker_hook.get_all_boards(timeout=timeout)
+
         return self.__store_looker_data(data=boards_data)
 
     def __extract_looker_board_items_data(self, timeout: int = 900):
