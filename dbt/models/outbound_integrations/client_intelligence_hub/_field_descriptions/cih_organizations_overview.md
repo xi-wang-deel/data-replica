@@ -32,8 +32,8 @@ Remaining Performance Obligation. Calculated as PBC Balance + Overdue Amount + N
 Start Month of the next Renewal Opportunity.
 {% enddocs %}
 
-{% docs cih_organizations_overview__acccount_has_won_renewal %}
-If the Account has a Closed Won Renewal opportunity.
+{% docs cih_organizations_overview__renewal_status %}
+If the Account has a Closed Won Renewal opportunity or Open Renewal.
 {% enddocs %}
 
 {% docs cih_organizations_overview__ending_mrr %}

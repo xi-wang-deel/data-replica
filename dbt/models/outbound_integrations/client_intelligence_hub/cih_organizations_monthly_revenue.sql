@@ -1,4 +1,4 @@
--- cih_organizations_monthly_revenue.sql
+-- cih_organizations_monthly_revenue
 
 {{ config(
     materialized = 'table',

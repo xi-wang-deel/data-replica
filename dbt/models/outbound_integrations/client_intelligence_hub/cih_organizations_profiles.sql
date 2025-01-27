@@ -1,4 +1,4 @@
--- cih_organizations_profiles.sql
+-- cih_organizations_profiles
 
 {{ config(
     materialized = 'table',

@@ -1,4 +1,4 @@
--- cih_organizations_overview.sql
+-- cih_organizations_overview
 
 {{ config(
     materialized = 'table',
@@ -79,7 +79,13 @@ organizations_next_of_end_month as (
 organizations_won_renewals as (
     select
         sa.organization_id,
-        count_if(so.deal_room_status = 'WON') as count_won_renewals
+        sum(case when so.stage_name = 'Closed Won' then 1 else 0 end) as won_renewals,
+        sum(case when so.stage_name not in ('Closed Won', 'Closed Lost', 'Unqualified', 'Pre-Qualification') then 1 else 0 end) as open_renewals,
+        case
+            when open_renewals > 0 then 'Open Renewal'
+            when won_renewals > 0 then 'Won Renewal'
+            else 'No Renewal'
+        end as renewal_status
     from {{ ref('salesforce_opportunities') }} as so
         inner join {{ ref('salesforce_accounts') }} as sa on so.account_id = sa.account_id
     where so.opportunity_type in ('Sales Led Renewal', 'Auto-Renewal')
@@ -89,7 +95,7 @@ organizations_won_renewals as (
 organizations_current_order_form_infos as (
     select
         o.organization_id,
-        listagg(distinct upper(li.primary_product_code), ' + ') as list_products,
+        listagg(distinct upper(li.primary_product_code), ', ') as list_products,
         round(sum(li.committed_monthly_recurring_revenue)) as ending_mrr,
         booland_agg(coalesce(cc.has_auto_renewal, true)) as has_auto_renewal,
         min(dateadd(day, -1 * cc.auto_renewal_opt_out_days, cc.end_date)::date) as opt_out_date,
@@ -186,7 +192,7 @@ final as (
         opbi.pending_not_overdue_usd,
         obt.pbc_balance + opbi.overdue_amount_usd + opbi.pending_not_overdue_usd as rpo,
         date_trunc(month, onoem.next_committed_revenue_end_month + interval '1 month')::date as renewal_month,
-        owr.count_won_renewals >= 1 as acccount_has_won_renewal,
+        owr.renewal_status,
         ocofi.ending_mrr,
         ocofi.has_auto_renewal,
         ocofi.list_products,

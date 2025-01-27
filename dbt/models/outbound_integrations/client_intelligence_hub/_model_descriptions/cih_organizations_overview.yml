@@ -72,10 +72,10 @@ models:
         description: |
           {{ doc("cih_organizations_overview__renewal_month") }}
 
-      - name: acccount_has_won_renewal
-        data_type: boolean
+      - name: renewal_status
+        data_type: string
         description: |
-          {{ doc("cih_organizations_overview__acccount_has_won_renewal") }}
+          {{ doc("cih_organizations_overview__renewal_status") }}
 
       - name: ending_mrr
         data_type: double

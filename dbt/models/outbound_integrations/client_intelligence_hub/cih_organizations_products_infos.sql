@@ -1,4 +1,4 @@
--- cih_organizations_products_infos.sql
+-- cih_organizations_products_infos
 
 {{ config(
     materialized = 'table',
@@ -92,4 +92,7 @@ select
         else 'No Action'
     end as product_action
 from joined
+-- backend engineers want to make sure that we don't have more than 50 products per organization because of
+-- pagination considerations
+qualify row_number() over (partition by organization_id, value_type order by primary_product_code) < 50
 order by organization_id
