@@ -10,18 +10,27 @@ import logging
 from orchestration.utils.snowflake_utils import execute_query
 
 FORMAT = "[ %(levelname)s  ] %(asctime)s [%(filename)s] - %(message)s"
-logging.basicConfig(format=FORMAT, datefmt='%H:%M:%S')
+logging.basicConfig(format=FORMAT, datefmt="%H:%M:%S")
 log = logging.getLogger(__file__)
 
 
-def check_schema_exists(schema_name):
-
-    split_schema = schema_name.split(".")
-    db = split_schema[0]
-    schema = split_schema[1]
-    query = f"SHOW SCHEMAS LIKE '{schema}' IN DATABASE {db}"
+def check_database_exists(database_name):
+    query = f"SHOW DATABASES LIKE '{database_name}'"
     result = execute_query(query, returns_results=True)
     return len(result) > 0
+
+
+def check_schema_exists(schema_name):
+    split_schema = schema_name.split(".")
+    db = split_schema[0]
+    if check_database_exists(db):
+        schema = split_schema[1]
+        query = f"SHOW SCHEMAS LIKE '{schema}' IN DATABASE {db}"
+        result = execute_query(query, returns_results=True)
+        return len(result) > 0
+    else:
+        log.info(f"Database {db} does not exist.")
+        return False
 
 
 def grant_privileges(schema_name, role_name):
@@ -46,6 +55,7 @@ def main():
     log.setLevel(logging.INFO)
     schema_name = sys.argv[1]
     role_name = sys.argv[2]
+
     if check_schema_exists(schema_name):
         grant_privileges(schema_name, role_name)
         log.info(
