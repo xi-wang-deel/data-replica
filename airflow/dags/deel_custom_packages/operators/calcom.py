@@ -2,7 +2,7 @@ import os
 import logging
 from airflow.exceptions import AirflowException
 from airflow.models.baseoperator import BaseOperator
-from datetime import timedelta
+from datetime import datetime, timedelta
 from deel_custom_packages.utils.airflow_utils import make_request, write_dict_csv, is_prod
 from deel_custom_packages.utils.aws_utils import S3Interface, Secrets, prep_copy_file
 from deel_custom_packages.utils.snowflake_utils import execute_query
@@ -59,7 +59,11 @@ class CalComV2(BaseOperator):
             context["ti"].xcom_push(key="sql_copy", value=sql_copy)
             context["ti"].xcom_push(key="csv_headers", value=csv_headers)
 
-    from time import sleep
+    def _str_to_sf_timestamp_tz(self, date_str: str) -> str:
+        ts_obj = datetime.strptime(date_str, "%Y%m%dT%H%M%S.%f%z")
+        timestamp_tz = ts_obj.strftime("%Y-%m-%d %H:%M:%S.%f %z")
+
+        return timestamp_tz
 
     def _get_endpoint_data(self, endpoint: str, params: dict = {}, headers: dict = {}) -> str:
         """
@@ -99,7 +103,8 @@ class CalComV2(BaseOperator):
     def _get_group_event_types(self, context: dict):
         response = self._get_endpoint_data("event-types")
         results = response["data"]["eventTypeGroups"]
-        execution_date = context["logical_date"]
+        execution_ts = context["ts_nodash_with_tz"]
+
         data = []
         for result in results:
             for event_type in result["eventTypes"]:
@@ -116,7 +121,7 @@ class CalComV2(BaseOperator):
                     "team_id": result["teamId"],
                     "parent_id": result.get("parentId"),
                     "metadata": result["metadata"],
-                    "extracted_date": execution_date
+                    "extracted_date": self._str_to_sf_timestamp_tz(execution_ts),
                 }
                 data.append(required_data)
 
@@ -158,7 +163,7 @@ class CalComV2(BaseOperator):
                         "date": date_,
                         "time": time_entry["time"],
                         "event_id": event,
-                        "extracted_date": context["logical_date"]
+                        "extracted_date": context["ts_nodash_with_tz"]
                     })
 
         return data
@@ -191,7 +196,7 @@ class CalComV2(BaseOperator):
             headers = {"cal-api-version": "2024-06-14"}
             response = self._get_endpoint_data("event-types", params=params, headers=headers)
             for result in response["data"]:
-                execution_date = context["logical_date"]
+                execution_ts = context["ts_nodash_with_tz"]
                 required_data = {
                     "event_id": result["id"],
                     "event_title": result["title"],
@@ -201,7 +206,7 @@ class CalComV2(BaseOperator):
                     "event_length": result["lengthInMinutes"],
                     "minimum_booking_notice": result["minimumBookingNotice"],
                     "is_instant_event": result["isInstantEvent"],
-                    "extracted_date": execution_date
+                    "extracted_date": self._str_to_sf_timestamp_tz(execution_ts)
                 }
                 data.append(required_data)
 

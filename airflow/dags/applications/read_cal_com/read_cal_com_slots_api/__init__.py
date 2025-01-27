@@ -29,7 +29,7 @@ log = logging.getLogger("airflow.task")
 
 raw_db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
 role = "LOADER" if is_prod() else "PLATFORM_DEVELOPER"
-warehouse = os.getenv("SNOWFLAKE_LOADING_WAREHOUSE", "LOADING")
+warehouse = "LOADING" if is_prod() else "DEV"
 schema = "api"
 default_args = {
     "owner": get_owner("data_platform"),
@@ -45,7 +45,7 @@ airflow_audit_cols = {
 
 @dag(
     dag_id=get_current_folder_name(),  # read_cal_com_slots_api
-    schedule="55 0 * * *" if is_prod() else None,
+    schedule="55 0,12 * * *" if is_prod() else None,
     start_date=datetime(2024, 9, 2),
     on_failure_callback=slack.send_dag_failure_alert,
     max_active_runs=1,

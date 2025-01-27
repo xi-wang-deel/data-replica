@@ -13,14 +13,14 @@ def configs():
             "team_id": "varchar",
             "parent_id": "varchar",
             "metadata": "varchar",
-            "extracted_date": "date",
+            "extracted_date": "timestamp_tz",
         }
 
     cal_slots_delta_cols = {
             "date": "date",
             "time": "varchar",
             "event_id": "integer",
-            "extracted_date": "date",
+            "extracted_date": "timestamp_tz",
         }
 
     cal_user_event_types_delta_cols = {
@@ -32,7 +32,7 @@ def configs():
         "event_length": "varchar",
         "minimum_booking_notice": "varchar",
         "is_instant_event": "varchar",
-        "extracted_date": "date",
+        "extracted_date": "timestamp_tz",
     }
     users_delta_cols = {
         "id": "integer",
