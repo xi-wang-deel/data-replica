@@ -12,7 +12,7 @@ with final as (
         -- IDs
         id::varchar as integration_id,
         public_id as integration_uuid,
-        organizationreference::varchar as organization_id,
+        organization_id::varchar as organization_id,
         legalentityreference::varchar as legal_entity_id,
         coalesce(creatorreference, reference)::varchar as creator_profile_id,
 
