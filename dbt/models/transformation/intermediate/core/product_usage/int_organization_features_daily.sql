@@ -552,7 +552,7 @@ hr__count_workflows_30d as (
         org.reporting_date::date as end_date,
         org.organization_id,
         'hr' as feature_category,
-        'deel_hr_workflows' as feature_name,
+        'deel_hr_workflows_engagement' as feature_name,
         'count_workflows_30d' as metric_name,
         count(distinct hw.workflow_id) as metric_result
     from daily_organization_spine as org
@@ -578,6 +578,24 @@ hr__count_workflows_30d as (
             on
                 org.organization_id = hw.organization_id
                 and date_trunc(day, hw.event_date) between org.reporting_date::date - 30 and org.reporting_date::date
+    group by all
+),
+
+hr__count_active_workflows as (
+    select
+        org.reporting_date::date as start_date,
+        org.reporting_date::date as end_date,
+        org.organization_id,
+        'hr' as feature_category,
+        'deel_hr_workflows_adoption' as feature_name,
+        'count_active_workflows' as metric_name,
+        count(distinct hws.id) as metric_result
+    from daily_organization_spine as org
+        inner join {{ ref('deel_public__hris_workflows_snapshot') }} as hws
+            on
+                hws.organization_id::varchar = org.organization_id
+                and org.reporting_date between date(hws.dbt_valid_from) and coalesce(date(hws.dbt_valid_to), current_date)
+    where hws.is_active
     group by all
 ),
 
@@ -616,7 +634,7 @@ hr__count_dashboard_usage_30d as (
                 events.event_at::date as event_date
             from {{ ref('int_amplitude_events') }} as events
                 left join {{ ref('stg_deel_public__organizations') }} as org
-                    on org.organization_uuid = events.organization_uuid
+                    on events.organization_uuid = org.organization_uuid
             where
                 ((
                     contains(lower(events.page_url), 'analytics')
@@ -1121,6 +1139,11 @@ organization_feature_union as ( -- Union all organization feature CTE's into one
 
     select *
     from hr__count_workflows_30d
+
+    union all
+
+    select *
+    from hr__count_active_workflows
 
     union all
 

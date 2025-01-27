@@ -1560,12 +1560,12 @@ hr__deel_hr_mass_editing__cte1 as ( -- final calculation for Deel HR Mass Editin
     group by all
 ),
 
-hr__deel_hr_workflows__cte1 as ( -- final calculation for Deel HR Workflow metrics
+hr__deel_hr_workflows_engagement__cte1 as ( -- final calculation for Deel HR Workflow metrics
     select
         acc.date,
         acc.organization_id,
         'hr' as feature_category,
-        'deel_hr_workflows' as feature_name,
+        'deel_hr_workflows_engagement' as feature_name,
         'count_workflows_30d' as input_metric_1_name,
         'orgs_active' as input_metric_2_name,
         'count_workflows_30d' as output_metric_name,
@@ -1582,7 +1582,35 @@ hr__deel_hr_workflows__cte1 as ( -- final calculation for Deel HR Workflow metri
             on
                 acc.date = iofd.reporting_date
                 and acc.organization_id = iofd.organization_id
-                and iofd.feature_name = 'deel_hr_workflows'
+                and iofd.feature_name = 'deel_hr_workflows_engagement'
+    where acc.total_contracts_active > 0
+    group by all
+),
+
+hr__deel_hr_workflows_adoption__cte1 as ( -- Deel HR Workflow adoption
+    select
+        acc.date,
+        acc.organization_id,
+        'hr' as feature_category,
+        'deel_hr_workflows_adoption' as feature_name,
+        'count_active_workflows' as input_metric_1_name,
+        'orgs_active' as input_metric_2_name,
+        'count_active_workflows' as output_metric_name,
+        coalesce(iofd.metric_result, 0) as input_metric_1,
+        1::integer as input_metric_2,
+        input_metric_1 / input_metric_2 as output_metric,
+        case
+            when output_metric != 0 and output_metric < 2 then 'early_adoption'
+            when output_metric >= 2 then 'adopted'
+            else 'no_adoption'
+        end as adoption_status,
+        coalesce(adoption_status = 'adopted', false) as is_adopted
+    from active_contract_counts as acc
+        left join {{ ref('int_organization_features_daily') }} as iofd
+            on
+                acc.date = iofd.reporting_date
+                and acc.organization_id = iofd.organization_id
+                and iofd.feature_name = 'deel_hr_workflows_adoption'
     where acc.total_contracts_active > 0
     group by all
 ),
@@ -2478,7 +2506,12 @@ feature_metric_union as (
     union all
 
     select *
-    from hr__deel_hr_workflows__cte1
+    from hr__deel_hr_workflows_engagement__cte1
+
+    union all
+
+    select *
+    from hr__deel_hr_workflows_adoption__cte1
 
     union all
 

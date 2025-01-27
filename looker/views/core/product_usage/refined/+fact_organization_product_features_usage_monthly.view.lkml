@@ -77,7 +77,8 @@ view: +fact_organization_product_features_usage_monthly {
     allowed_value: {label: "Feature: Deel HR Org Chart Relationships" value: "deel_hr_org_chart_relationships"}
     allowed_value: {label: "Feature: Deel HR Time Off" value: "deel_hr_time_off"}
     allowed_value: {label: "Feature: Deel HR Time Off usage" value: "deel_hr_time_off_usage"}
-    allowed_value: {label: "Feature: Deel HR Workflows" value: "deel_hr_workflows"}
+    allowed_value: {label: "Feature: Deel HR Workflows Engagement" value: "deel_hr_workflows_engagement"}
+    allowed_value: {label: "Feature: Deel HR Workflows Adoption" value: "deel_hr_workflows_adoption"}
     allowed_value: {label: "Feature: Mass Line Item Uploads" value: "mass_line_item_uploads"}
     allowed_value: {label: "Feature: Client with pull payment method" value: "client_w_pull_payment_method"}
     allowed_value: {label: "Feature: Client with push payment method" value: "client_w_push_payment_method"}
@@ -204,7 +205,8 @@ view: +fact_organization_product_features_usage_monthly {
           when ${feature_name} = 'deel_hr_org_chart_relationships' then 'Feature: Deel HR Org Chart Relationships'
           when ${feature_name} = 'deel_hr_time_off' then 'Feature: Deel HR Time Off'
           when ${feature_name} = 'deel_hr_time_off_usage' then 'Feature: Deel HR Time Off usage'
-          when ${feature_name} = 'deel_hr_workflows' then 'Feature: Deel HR Workflows'
+          when ${feature_name} = 'deel_hr_workflows_engagement' then 'Feature: Deel HR Workflows Engagement'
+          when ${feature_name} = 'deel_hr_workflows_adoption' then 'Feature: Deel HR Workflows Adoption'
           when ${feature_name} = 'mass_line_item_uploads' then 'Feature: Mass Line Item Uploads'
           when ${feature_name} = 'client_w_pull_payment_method' then 'Feature: Client with pull payment method'
           when ${feature_name} = 'client_w_push_payment_method' then 'Feature: Client with push payment method'
@@ -304,6 +306,7 @@ view: +fact_organization_product_features_usage_monthly {
           when ${output_metric_name} = 'ratio_relationships_to_workers_30d' then '% Ratio relationships to workers - last 30 days'
           when ${output_metric_name} = 'pct_active_workers_requested_time_off_30d' then '% Active workers requested time off - last 30 days'
           when ${output_metric_name} = 'count_workflows_30d' then 'Count workflows - last 30 days'
+          when ${output_metric_name} = 'count_active_workflows' then 'Count active workflows'
           when ${output_metric_name} = 'pct_ic_orgs_with_mass_line_item_uploads_30_days' then '% IC Orgs with mass line item uploads - last 30 days'
           when ${output_metric_name} = 'pct_orgs_w_pull_payment_method' then '% Orgs with pull payment method'
           when ${output_metric_name} = 'pct_orgs_w_push_payment_method' then '% Orgs with push payment method'

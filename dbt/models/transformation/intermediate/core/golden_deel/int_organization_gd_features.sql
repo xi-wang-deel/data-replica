@@ -286,7 +286,7 @@ organizations_peo_autopayroll as (
         left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
--- deel_hr_workflows
+-- deel_hr_workflows_adoption
 organizations_deel_hr_workflows as (
     select
         ob.organization_id,
@@ -299,7 +299,7 @@ organizations_deel_hr_workflows as (
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
-                and opud.feature_name = 'deel_hr_workflows'
+                and opud.feature_name = 'deel_hr_workflows_adoption'
         left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
