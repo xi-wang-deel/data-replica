@@ -14,6 +14,7 @@ with final as (
         -- IDs
         template_id,
         organization_id,
+        origin_template_id,
         deel_entity_id,
 
         -- Strings

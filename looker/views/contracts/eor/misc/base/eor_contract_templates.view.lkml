@@ -43,6 +43,12 @@ view: eor_contract_templates {
     description: "Template ID"
   }
 
+  dimension: origin_template_id {
+    type: string
+    sql: ${TABLE}.origin_template_id ;;
+    description: "Template ID of the origin."
+  }
+
   dimension: organization_id {
     type: number
     sql: ${TABLE}.organization_id ;;

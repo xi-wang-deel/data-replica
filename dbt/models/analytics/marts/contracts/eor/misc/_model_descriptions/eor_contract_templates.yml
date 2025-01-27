@@ -21,6 +21,10 @@ models:
         description: |
           {{ doc("stg_deel_eor_experience__eor_employee_agreement_template_details__deel_entity_id") }}
 
+      - name: origin_template_id
+        description: |
+          {{ doc("stg_deel_eor_experience__templates__origin_template_id") }}
+
       - name: organization_id
         description: |
           {{ doc("stg_deel_eor_experience__templates__organization_id") }}

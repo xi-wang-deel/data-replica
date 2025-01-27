@@ -1,7 +1,7 @@
 -- int_eor_contract_templates.sql
 
 {{ config(
-    materialized = 'view',
+    materialized = 'table',
     schema = 'contracts',
     tags = ['hourly', 'eor']
 ) }}
@@ -33,6 +33,7 @@ final as (
         -- IDs
         t.template_id,
         t.organization_id,
+        t.origin_template_id,
         eatd.deel_entity_id,
 
         -- Strings
