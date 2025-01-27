@@ -19,38 +19,32 @@ dbt/data/customer_analytics/seed__organization_access_entitlements.csv @elijah-e
 /looker/views/people_analytics/ @elijah-evans-deel @marlon-moro-deel
 /looker/models/people_analytics.model.lkml @elijah-evans-deel @marlon-moro-deel
 
-# All jira dbt model and looker changes require Javier approval
-/dbt/models/analytics/marts/ops/jira/ @javier-gamboa-deel @hannah-webb-deel @ignacio-chaia-deel
-/dbt/models/transformation/intermediate/ops/jira/ @javier-gamboa-deel @hannah-webb-deel @ignacio-chaia-deel
-/looker/views/dbt_jira/ @javier-gamboa-deel @hannah-webb-deel @ignacio-chaia-deel
-/looker/models/jira.model.lkml @javier-gamboa-deel @hannah-webb-deel @ignacio-chaia-deel
 
+# All OPS dbt model and looker changes require @data-team-central-ops approval
+/dbt/models/analytics/marts/ops/ @javier-gamboa-deel @hannah-webb-deel @ignacio-chaia-deel
+/dbt/models/transformation/intermediate/ops/ @javier-gamboa-deel @hannah-webb-deel @ignacio-chaia-deel
+/looker/views/ops/ @javier-gamboa-deel @hannah-webb-deel @ignacio-chaia-deel
+/looker/models/ops/ @javier-gamboa-deel @hannah-webb-deel @ignacio-chaia-deel
 
-# All zendesk dbt model and looker changes require Javier approval
-/dbt/models/analytics/marts/ops/zendesk/ @javier-gamboa-deel @hannah-webb-deel @ignacio-chaia-deel
-/dbt/models/transformation/intermediate/ops/zendesk/ @javier-gamboa-deel @hannah-webb-deel @ignacio-chaia-deel
-/looker/views/dbt_zendesk/ @javier-gamboa-deel @hannah-webb-deel @ignacio-chaia-deel
-/looker/models/zendesk.model.lkml @javier-gamboa-deel @hannah-webb-deel @ignacio-chaia-deel
-
-# All dbt and looker model changes to Core require Trevor, Elijah, or Petter's approval
+# All dbt and looker model changes to Core require Elijah, or Petter's approval
 /dbt/models/transformation/intermediate/core/ @thomas-couzineau-deel @elijah-evans-deel @petter-premberg-deel
 /dbt/models/analytics/marts/core/ @thomas-couzineau-deel @elijah-evans-deel @petter-premberg-deel
-/looker/views/dbt_core/ @thomas-couzineau-deel @elijah-evans-deel @petter-premberg-deel
+/looker/views/core/ @thomas-couzineau-deel @elijah-evans-deel @petter-premberg-deel
 /looker/models/deel_core.model.lkml @thomas-couzineau-deel @elijah-evans-deel @petter-premberg-deel
 /dbt/models/transformation/staging/deel_revenue/stg_deel_revenue__revenue_streams.sql @thomas-couzineau-deel @elijah-evans-deel @petter-premberg-deel
 /dbt/models/transformation/staging/deel_revenue/stg_deel_revenue__revenue_streams.yml @thomas-couzineau-deel @elijah-evans-deel @petter-premberg-deel
 
-# All dbt and looker model changes to Product usage require Trevor, Elijah, or Maciej's approval
+# All dbt and looker model changes to Product usage require Elijah, or Maciej's approval
 dbt/models/transformation/intermediate/core/product_usage @thomas-couzineau-deel @elijah-evans-deel @maciej-szturo-deel
 dbt/models/analytics/marts/core/product_usage @thomas-couzineau-deel @elijah-evans-deel @maciej-szturo-deel
-looker/views/dbt_core/base/fact_organization_product_usage_daily.view.lkml @thomas-couzineau-deel @elijah-evans-deel @maciej-szturo-deel
-looker/views/dbt_core/refined/+fact_organization_product_usage_daily.view.lkml @thomas-couzineau-deel @elijah-evans-deel @maciej-szturo-deel
+looker/views/core/product_usage/base/fact_organization_product_usage_daily.view.lkml @thomas-couzineau-deel @elijah-evans-deel @maciej-szturo-deel
+looker/views/core/product_usage/refined/+fact_organization_product_usage_daily.view.lkml @thomas-couzineau-deel @elijah-evans-deel @maciej-szturo-deel
 
-# All dbt model changes to Amplitude intermediate tables require Trevor, Elijah or Petter's approval
+# All dbt model changes to Amplitude intermediate tables require  Elijah or Petter's approval
 /dbt/models/transformation/intermediate/deel_growth/amplitude/ @thomas-couzineau-deel @elijah-evans-deel @petter-premberg-deel
 
 
-# All invoice model changes require Trevor, Elijah, or Aaron's approval
+# All invoice model changes require Elijah, or Aaron's approval
 dbt/models/transformation/staging/deel_public/stg_deel_public__invoice.sql @thomas-couzineau-deel @elijah-evans-deel @aaron-hockey-deel
 dbt/models/transformation/intermediate/fintech/finance/int_fintech_child_invoices.sql @thomas-couzineau-deel @elijah-evans-deel @aaron-hockey-deel
 dbt/models/analytics/marts/core/fact_invoices.sql @thomas-couzineau-deel @elijah-evans-deel @aaron-hockey-deel
@@ -62,8 +56,8 @@ dbt/models/analytics/marts/core/invoices @thomas-couzineau-deel @elijah-evans-de
 /dbt/models/transformation/intermediate/contracts/int_contracts.sql @thomas-couzineau-deel @elijah-evans-deel @isin-pesch-deel @mikael-alafriz-deel
 
 
-# All DBT Model changes to int_organization_deelhr_daily require Orest's approval
-/dbt/models/transformation/intermediate/core/activity_models/int_organization_deelhr_daily.sql @orest-tokovenko-deel @thomas-couzineau-deel @elijah-evans-deel
+# All DBT Model changes to int_organization_deelhr_daily require Platform's approval
+/dbt/models/transformation/intermediate/core/activity_models/int_organization_deelhr_daily.sql  @thomas-couzineau-deel @elijah-evans-deel
 
 # All Sales Commission DBT models require Juliano or Floss's approval because this affects Commission reporting in Admin
 dbt/models/reporting/commissions @juliano-garcia-deel @floss-pearson-deel @elijah-evans-deel @thomas-couzineau-deel
@@ -73,9 +67,11 @@ dbt/models/reporting/commissions @juliano-garcia-deel @floss-pearson-deel @elija
 /looker/views/contracts/eor/ @letsdeel/eor-data-analytics
 
 # All Looker changes to dim_contracts and contract_activity views require Contracts Data Analytics team approval
-/looker/views/dbt_contracts/base/dim_contracts.view.lkml @letsdeel/contracts-data-analytics
-/looker/views/dbt_contracts/base/fact_contracts_activity.view.lkml @letsdeel/contracts-data-analytics
-/looker/views/dbt_contracts/refined/+dim_contracts.view.lkml @letsdeel/contracts-data-analytics
+/looker/views/core/base/dim_contracts.view.lkml @letsdeel/contracts-data-analytics
+/looker/views/core/refined/+dim_contracts.view.lkml @letsdeel/contracts-data-analytics
+/looker/views/core/base/fact_contracts_activity.view.lkml @letsdeel/contracts-data-analytics
+/looker/views/core/refined/+fact_contracts_activity.view.lkml @letsdeel/contracts-data-analytics
+
 
 # Github and Analytics Engineering Standards
 /standards/analytics_engineering/ @thomas-couzineau-deel @elijah-evans-deel
