@@ -11,8 +11,8 @@ view: metrics_onboarding__product_org_daily {
 #{
 
 ## Owner:'JAVIER_DIEZ' ;;
-## Created date:01/09/25;;
-## Updated date:01/09/25;;
+## Created date:01/22/25;;
+## Updated date:01/22/25;;
 ## Description:'';;
 
 #}
@@ -40,7 +40,6 @@ view: metrics_onboarding__product_org_daily {
     type: time
     timeframes: [
       raw,
-      time,
       date,
       week,
       month,
@@ -48,7 +47,7 @@ view: metrics_onboarding__product_org_daily {
       year
     ]
     sql: ${TABLE}.reporting_date ;;
-    description: "timestamp for record"
+    description: "Date for the record"
   }
 
   dimension: primary_product_code {
@@ -64,7 +63,7 @@ view: metrics_onboarding__product_org_daily {
   }
 
   dimension: mobility_revenue_usd {
-    type: number
+    type: string
     sql: ${TABLE}.mobility_revenue_usd ;;
     description: "Revenue from mobility services accrued by the organization on the specified date"
   }
@@ -103,6 +102,18 @@ view: metrics_onboarding__product_org_daily {
     type: number
     sql: ${TABLE}.count_sv_files ;;
     description: "The number of Secure Vault Files created by the organization on the specified date."
+  }
+
+  dimension: count_client_sv_files {
+    type: number
+    sql: ${TABLE}.count_client_sv_files ;;
+    description: "The number of Secure Vault Files created by the organization on the specified date."
+  }
+
+  dimension: count_worker_sv_files {
+    type: number
+    sql: ${TABLE}.count_worker_sv_files ;;
+    description: "The number of Secure Vault Files created by the organization workers on the specified date."
   }
 
   dimension: count_custom_documents {
@@ -231,6 +242,18 @@ view: metrics_onboarding__product_org_daily {
     description: "Total number of created SV Files by organization up until the specified date"
   }
 
+  dimension: total_client_sv_files {
+    type: number
+    sql: ${TABLE}.total_client_sv_files ;;
+    description: "Total number of created SV Files by organization up until the specified date"
+  }
+
+  dimension: total_worker_sv_files {
+    type: number
+    sql: ${TABLE}.total_worker_sv_files ;;
+    description: "Total number of created SV Files by organization workers up until the specified date"
+  }
+
   dimension: total_custom_documents {
     type: number
     sql: ${TABLE}.total_custom_documents ;;
@@ -276,7 +299,7 @@ view: metrics_onboarding__product_org_daily {
   dimension: total_mobility_non_visa_cases {
     type: number
     sql: ${TABLE}.total_mobility_non_visa_cases ;;
-    description: "Total number of created Mobility Non Visa Cases by organization up until the specified date"
+    description: ""
   }
 
   dimension: total_mobility_completed_cases {
@@ -343,6 +366,18 @@ view: metrics_onboarding__product_org_daily {
     type: yesno
     sql: ${TABLE}.is_sv_files_adopted ;;
     description: "Boolean for the organization adoption of SV Files"
+  }
+
+  dimension: is_client_sv_files_adopted {
+    type: yesno
+    sql: ${TABLE}.is_client_sv_files_adopted ;;
+    description: "Boolean for the organization adoption of SV Files"
+  }
+
+  dimension: is_worker_sv_files_adopted {
+    type: yesno
+    sql: ${TABLE}.is_worker_sv_files_adopted ;;
+    description: "Boolean for the organization workers adoption of SV Files"
   }
 
   dimension: is_custom_documents_adopted {

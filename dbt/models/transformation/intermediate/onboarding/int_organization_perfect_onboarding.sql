@@ -70,7 +70,7 @@ escalations as (
 
 contact_support as (
     select
-        ji.organization_id,
+        p.last_organization_id as organization_id,
         min(ji.event_at) as first_date
     from
         {{ ref('int_amplitude_events') }} as ji

@@ -30,6 +30,30 @@ view: dim_signup_and_onboarding_organizations {
     description: "unique key"
   }
 
+  dimension: is_no_prospect_no_owner_onboarding {
+    type: yesno
+    sql: ${TABLE}.is_no_prospect_no_owner_onboarding ;;
+    description: "Boolean for the organization self-serving during onboarding, the current definition is the account either did not have a prospect or an account attached before the organization completed onboarding
+
+Take into account that there is an issue with account duplications, where some prospects are attached to a different account (same company) while onboarding and this might skew results"
+  }
+
+  dimension: is_no_prospect_onboarding {
+    type: yesno
+    sql: ${TABLE}.is_no_prospect_onboarding ;;
+    description: "If the organization (account) did not have any prospects (leads, contacts or opportunities) attached to it before completing the onboarding process.
+
+Take into account that there is an issue with account duplications, where some prospects are attached to a different account (same company) while onboarding and this might skew results"
+  }
+
+  dimension: is_no_account_owner_onboarding {
+    type: yesno
+    sql: ${TABLE}.is_no_account_owner_onboarding ;;
+    description: "If the organization (account) did not have an account owner attached to it before completing the onboarding process.
+
+Take into account that there is an issue with account duplications, where some prospects are attached to a different account (same company) while onboarding and this might skew results"
+  }
+
   dimension_group: organization_created_at {
     type: time
     timeframes: [

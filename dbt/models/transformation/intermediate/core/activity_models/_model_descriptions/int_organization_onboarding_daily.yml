@@ -115,6 +115,14 @@ models:
           description: |
             {{ doc("int_organization_onboarding_daily__count_sv_files") }}
 
+        - name: count_client_sv_files
+          description: |
+            {{ doc("int_organization_onboarding_daily__count_client_sv_files") }}
+
+        - name: count_worker_sv_files
+          description: |
+            {{ doc("int_organization_onboarding_daily__count_worker_sv_files") }}
+
         - name: count_termination_letters
           description: |
             {{ doc("int_organization_onboarding_daily__count_termination_letters") }}
@@ -150,6 +158,14 @@ models:
         - name: is_sv_files_adopted
           description: |
             {{ doc("int_organization_onboarding_daily__is_sv_files_adopted") }}
+
+        - name: is_client_sv_files_adopted
+          description: |
+            {{ doc("int_organization_onboarding_daily__is_client_sv_files_adopted") }}
+
+        - name: is_worker_sv_files_adopted
+          description: |
+            {{ doc("int_organization_onboarding_daily__is_worker_sv_files_adopted") }}
 
         - name: is_termination_letters_adopted
           description: |
@@ -214,6 +230,14 @@ models:
         - name: total_sv_files
           description: |
             {{ doc("int_organization_onboarding_daily__total_sv_files") }}
+
+        - name: total_client_sv_files
+          description: |
+            {{ doc("int_organization_onboarding_daily__total_client_sv_files") }}
+
+        - name: total_worker_sv_files
+          description: |
+            {{ doc("int_organization_onboarding_daily__total_worker_sv_files") }}
 
         - name: total_termination_letters
           description: |

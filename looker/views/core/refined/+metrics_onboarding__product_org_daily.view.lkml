@@ -71,6 +71,24 @@ view: +metrics_onboarding__product_org_daily {
     description: "Organizations that have submitted at least 1 file to secure vault in its live at Deel"
   }
 
+  measure: organizations_worker_sv_files_active {
+    type: count_distinct
+    sql: ${organization_id};;
+    filters: [is_worker_sv_files_adopted: "yes"]
+    drill_fields: [detail*]
+    group_label: "Organizations Activity"
+    description: "Organizations that have submitted at least 1 file to worker secure vault in its live at Deel"
+  }
+
+  measure: organizations_client_sv_files_active {
+    type: count_distinct
+    sql: ${organization_id};;
+    filters: [is_client_sv_files_adopted: "yes"]
+    drill_fields: [detail*]
+    group_label: "Organizations Activity"
+    description: "Organizations that have submitted at least 1 file to client secure vault in its live at Deel"
+  }
+
   measure: organizations_custom_documents_active {
     type: count_distinct
     sql: ${organization_id};;
@@ -186,6 +204,20 @@ view: +metrics_onboarding__product_org_daily {
   measure: activated_sv_files {
     type: sum
     sql: ${count_sv_files} ;;
+    group_label: "Onboarding Feature Measures"
+    drill_fields: [detail*]
+  }
+
+  measure: activated_worker_sv_files {
+    type: sum
+    sql: ${count_worker_sv_files} ;;
+    group_label: "Onboarding Feature Measures"
+    drill_fields: [detail*]
+  }
+
+  measure: activated_client_sv_files {
+    type: sum
+    sql: ${count_client_sv_files} ;;
     group_label: "Onboarding Feature Measures"
     drill_fields: [detail*]
   }
@@ -338,6 +370,22 @@ view: +metrics_onboarding__product_org_daily {
   measure: sv_files_adoption_rate {
     type: number
     sql: ${organizations_sv_files_active} / ${number_organizations} ;;
+    group_label: "Adoption Measures"
+    drill_fields: [detail*]
+    value_format_name: percent_2
+  }
+
+  measure: worker_sv_files_adoption_rate {
+    type: number
+    sql: ${organizations_worker_sv_files_active} / ${number_organizations} ;;
+    group_label: "Adoption Measures"
+    drill_fields: [detail*]
+    value_format_name: percent_2
+  }
+
+  measure: client_sv_files_adoption_rate {
+    type: number
+    sql: ${organizations_client_sv_files_active} / ${number_organizations} ;;
     group_label: "Adoption Measures"
     drill_fields: [detail*]
     value_format_name: percent_2

@@ -101,14 +101,20 @@ custom_documents_created_agg as (-- aggregating the number of created custom doc
 svf_files_created_agg as (-- aggregating the number of created secure vault files for each organization by date
     select
         p_files.created_at::date as date,
-        sv_files.organization_id,
-        count(distinct p_files.file_id) as num_sv_files
+        coalesce(c_files.organization_id, prof.organization_id) as organization_id,
+        count(distinct p_files.file_id) as num_sv_files,
+        count(distinct case when c_files.file_id is not null then p_files.file_id end) as num_client_sv_files,
+        count(distinct case when w_files.file_id is not null then p_files.file_id end) as num_worker_sv_files
     from
         {{ ref('stg_deel_public__files') }} as p_files
-        inner join {{ ref('stg_deel_public__organization_secure_vault_files') }} as sv_files
-            on p_files.file_id = sv_files.file_id
-    group by
-        1, 2
+        left join {{ ref('stg_deel_public__organization_secure_vault_files') }} as c_files
+            on p_files.file_id = c_files.file_id
+        left join {{ ref('stg_deel_public__hris_profile_secure_vault_files') }} as w_files
+            on p_files.file_id = w_files.file_id
+        left join {{ ref('stg_deel_public__hris_profiles') }} as prof
+            on w_files.hris_profile_id = prof.hris_profile_id
+    where coalesce(c_files.organization_id, prof.organization_id) is not null
+    group by 1, 2
 ),
 
 registration_submission_agg as (-- aggregating the number of submitted registration documents for each organization by date
@@ -320,6 +326,22 @@ final as (
         )
             as total_sv_files,
         total_sv_files > 0 as is_sv_files_adopted,
+
+        -- client secure vault files
+        coalesce(svf_ad.num_client_sv_files, 0) as count_client_sv_files,
+        coalesce(
+            sum(svf_ad.num_client_sv_files) over (partition by active_org_date_spine.organization_id order by active_org_date_spine.date asc), 0
+        )
+            as total_client_sv_files,
+        total_client_sv_files > 0 as is_client_sv_files_adopted,
+
+        -- worker secure vault files
+        coalesce(svf_ad.num_worker_sv_files, 0) as count_worker_sv_files,
+        coalesce(
+            sum(svf_ad.num_worker_sv_files) over (partition by active_org_date_spine.organization_id order by active_org_date_spine.date asc), 0
+        )
+            as total_worker_sv_files,
+        total_worker_sv_files > 0 as is_worker_sv_files_adopted,
 
         -- custom_documents
         coalesce(cud_ad.num_custom_documents, 0) as count_custom_documents,

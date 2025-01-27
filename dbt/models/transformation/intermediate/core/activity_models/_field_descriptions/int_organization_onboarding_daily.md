@@ -48,6 +48,14 @@ The number of registration submissions by the organization on the specified date
 The number of Secure Vault Files created by the organization on the specified date.
 {% enddocs %}
 
+{% docs int_organization_onboarding_daily__count_client_sv_files %}
+The number of Secure Vault Files created by the organization on the specified date.
+{% enddocs %}
+
+{% docs int_organization_onboarding_daily__count_worker_sv_files %}
+The number of Secure Vault Files created by the organization workers on the specified date.
+{% enddocs %}
+
 {% docs int_organization_onboarding_daily__count_termination_letters %}
 The number of termination letters created by the organization on the specified date.
 {% enddocs %}
@@ -82,6 +90,14 @@ Boolean for the organization adoption of Registration
 
 {% docs int_organization_onboarding_daily__is_sv_files_adopted %}
 Boolean for the organization adoption of SV Files
+{% enddocs %}
+
+{% docs int_organization_onboarding_daily__is_client_sv_files_adopted %}
+Boolean for the organization adoption of SV Files
+{% enddocs %}
+
+{% docs int_organization_onboarding_daily__is_worker_sv_files_adopted %}
+Boolean for the organization workers adoption of SV Files
 {% enddocs %}
 
 {% docs int_organization_onboarding_daily__is_termination_letters_adopted %}
@@ -146,6 +162,14 @@ Total number of Registration Submissions by organization up until the specified 
 
 {% docs int_organization_onboarding_daily__total_sv_files %}
 Total number of created SV Files by organization up until the specified date
+{% enddocs %}
+
+{% docs int_organization_onboarding_daily__total_client_sv_files %}
+Total number of created SV Files by organization up until the specified date
+{% enddocs %}
+
+{% docs int_organization_onboarding_daily__total_worker_sv_files %}
+Total number of created SV Files by organization workers up until the specified date
 {% enddocs %}
 
 {% docs int_organization_onboarding_daily__total_termination_letters %}

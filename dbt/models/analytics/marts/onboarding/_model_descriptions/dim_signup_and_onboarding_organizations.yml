@@ -227,3 +227,15 @@ models:
       - name: has_support_ticket
         description: |
           {{ doc("int_organization_perfect_onboarding__has_support_ticket") }}
+
+      - name: is_no_prospect_onboarding
+        description: |
+          {{ doc("dim_signup_and_onboarding_organizations__is_no_prospect_onboarding") }}
+
+      - name: is_no_account_owner_onboarding
+        description: |
+          {{ doc("dim_signup_and_onboarding_organizations__is_no_account_owner_onboarding") }}
+
+      - name: is_no_prospect_no_owner_onboarding
+        description: |
+          {{ doc("dim_signup_and_onboarding_organizations__is_no_prospect_no_owner_onboarding") }}
