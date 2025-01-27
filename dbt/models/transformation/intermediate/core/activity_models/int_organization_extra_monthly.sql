@@ -27,14 +27,13 @@ eor_equity as ( -- import eor equity service org stats
 ),
 
 equity_integration as ( -- import equity integration stats
-    select
+    select distinct
         activity_month,
         organization_id::string as organization_id
     from {{ ref('int_integration_activities_stitched') }}
     where
         integration_built_by = 'deel'
         and integration_category = 'equity'
-        and deleted_month is null
 ),
 
 
