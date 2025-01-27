@@ -28,7 +28,7 @@ with final as (
         b.workflow_creation_completed
     from {{ ref('stg_deel_public__hris_workflows') }} as a
         left join {{ ref('int_automation_analytics_workflows') }} as b
-            on a.hris_workflow_id = b.hris_workflow_id
+            on try_to_numeric(a.hris_workflow_id) = try_to_numeric(b.hris_workflow_id)
 )
 
 select * from final
