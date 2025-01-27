@@ -15,8 +15,8 @@ with final as (
         profileid as profile_id,
         organizationid as organization_id,
         job_seniority_id,
-        role,
         role_id,
+        role,
         department,
         job_title,
         createdat as created_at,
@@ -27,6 +27,8 @@ with final as (
     from {{ source('deel_public', 'organizationprofiles') }}
     where
         _fivetran_deleted = false
+        and {{ filter_out_test_profile_id('profileid') }}
+        and {{ filter_out_test_org_id('organizationid') }}
 )
 
 select *

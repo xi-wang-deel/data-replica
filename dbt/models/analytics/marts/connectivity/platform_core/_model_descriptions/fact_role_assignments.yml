@@ -1,0 +1,80 @@
+version: 2
+
+models:
+  - name: fact_role_assignments
+    config:
+      group: connectivity
+    description: |
+      This model provides roles assigned to profiles across different scopes such as teams, organizations, and entities.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+    
+      - name: role_id
+        description: |
+          {{ doc("stg_deel_public__organization_role_settings__role_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("int_role_assignments__profile_id") }}
+
+      - name: team_id
+        description: |
+          {{ doc("int_role_assignments__team_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_role_assignments__organization_id") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("int_role_assignments__legal_entity_id") }}
+
+      - name: profile_type
+        description: |
+          {{ doc("stg_deel_public__profile__profile_type") }}
+
+      - name: role_name
+        description: |
+          {{ doc("stg_deel_public__roles__role_name") }}
+    
+      - name: role_type
+        description: |
+          {{ doc("stg_deel_public__roles__role_type") }}
+
+      - name: role_scope
+        description: |
+          {{ doc("stg_deel_public__roles__role_scope") }}
+
+      - name: role_description
+        description: |
+          {{ doc("stg_deel_public__roles__role_description") }}
+    
+      - name: is_custom_role
+        description: |
+          {{ doc("fact_role_assignments__is_custom_role") }}
+
+      - name: count_unique_team_roles
+        description: |
+          {{ doc("fact_role_assignments__count_unique_team_roles") }}
+
+      - name: team_roles
+        description: |
+          {{ doc("fact_role_assignments__team_roles") }}
+    
+      - name: permission_sets
+        description: |
+          {{ doc("stg_deel_public__roles__permission_sets") }}
+
+      - name: role_created_at
+        description: |
+          {{ doc("stg_deel_public__roles__role_created_at") }}
+
+      - name: role_assigned_at
+        description: |
+          {{ doc("int_role_assignments__role_assigned_at") }}

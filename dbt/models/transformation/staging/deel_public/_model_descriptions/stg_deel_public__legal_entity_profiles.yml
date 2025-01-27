@@ -2,15 +2,13 @@ version: 2
 
 models:
   - name: stg_deel_public__legal_entity_profiles
-    description:  |
-        Data Owner: Lam Dinh, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: André Freitas
-        
+    config:
+      group: connectivity
+    description: |
         This model stores data on entity-level role permissions, with each record representing a profile
 
     columns:
-      - name: legal_entity_profiles_id
+      - name: legal_entity_profile_id
         description: |
           {{ doc("stg_deel_public__legal_entity_profiles__legal_entity_profiles_id") }}
         data_tests:

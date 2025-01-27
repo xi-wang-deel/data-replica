@@ -12,17 +12,14 @@
 with final as (
     select
         -- IDs
-        id as legal_entity_profiles_id,
-        role_id,
-        profile_id,
+        id as legal_entity_profile_id,
         legal_entity_id,
+        profile_id,
+        role_id,
 
         -- Strings
-
         -- Numerics
-
         -- Booleans
-
         -- Dates
 
         -- Timestamps
@@ -33,6 +30,8 @@ with final as (
     from {{ source('deel_public', 'legal_entity_profiles') }}
     where
         _fivetran_deleted = false
+        and {{ filter_out_test_profile_id('profile_id') }}
+        and {{ filter_out_test_entity_id('legal_entity_id') }}
 )
 
 select *

@@ -48,10 +48,21 @@ models:
       - name: role_scope
         description: |
           {{ doc("stg_deel_public__roles__role_scope") }}
+        data_tests:
+          - accepted_values:
+              values: ['CUSTOM_SELF', 'ENTITY', 'ORGANIZATION', 'ORG_STRUCTURE',
+                'PRM', 'RELATIONSHIP_TYPE', 'TEAM']
+              config:
+                severity: warn
 
       - name: role_type
         description: |
           {{ doc("stg_deel_public__roles__role_type") }}
+        data_tests:
+          - accepted_values:
+              values: ['CLIENT', 'WORKER', 'PRM']
+              config:
+                severity: warn
 
       - name: role_created_at
         description: |
@@ -60,3 +71,6 @@ models:
       - name: role_updated_at
         description: |
           {{ doc("stg_deel_public__roles__role_updated_at") }}
+      
+      - name: fivetran_synced_at
+        description: '{{ doc("common_fields__fivetran_synced_at") }}'
