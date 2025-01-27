@@ -17,19 +17,36 @@
               Users by Day
 ================================================*/
 
-with daily_users as (
+-- CTE to improve the roll up of the quotas and attainment. This will fix job title, manager, segment and role updates in the middle of the month.
+with monthly_user_dimension as (
+    select
+        to_char(date_trunc(month, ud.partition_date), 'YYYY-MM') as month_date,
+        ud.user_id,
+        ud.manager_id,
+        ud.title,
+        ud.region,
+        ud.sub_region,
+        ud.segment,
+        ud.sales_role
+    from {{ ref('int_salesforce_users_daily') }} as ud
+        left join {{ ref('int_date') }} as d
+            on ud.partition_date = d.date
+    where d.is_month_last_day_or_now = 1
+),
+
+daily_users as (
     select
         u.partition_date,
         to_char(date_trunc(month, u.partition_date), 'YYYY-MM') as month_date,
         u.user_id,
-        u.manager_id,
+        mu.manager_id,
         ud.name,
         u.email,
-        u.title,
-        u.region,
-        u.sub_region,
-        u.segment,
-        u.sales_role,
+        mu.title,
+        mu.region,
+        mu.sub_region,
+        mu.segment,
+        mu.sales_role,
         m.name as manager,
         m.email as manager_email,
         u.role,
@@ -37,8 +54,12 @@ with daily_users as (
     from {{ ref('int_salesforce_users_daily') }} as u
         left join {{ ref('stg_salesforce_deel__users') }} as ud --join to get the latest name of the user to avoid duplicate rows when the user changes name
             on u.user_id = ud.user_id
+        left join monthly_user_dimension as mu
+            on
+                mu.month_date = to_char(date_trunc(month, u.partition_date), 'YYYY-MM')
+                and u.user_id = mu.user_id
         left join {{ ref('stg_salesforce_deel__users') }} as m --join to get the manager as the manager in users_daily comes with ID instead of name sometimes
-            on u.manager_id = m.user_id
+            on mu.manager_id = m.user_id
 
 ),
 
