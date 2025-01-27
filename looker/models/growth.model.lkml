@@ -705,3 +705,14 @@ explore: paid_channels_subregion_sqo_targets {
 }
 
 explore: rpt_benefit_referrals {}
+
+explore: paid_marketing_performance_daily {
+  join: marketing_campaigns {
+    relationship: many_to_one
+    sql_on: ${paid_marketing_performance_daily.campaign_join_key} = ${marketing_campaigns.campaign_join_key} ;;
+  }
+  join: marketing_ads {
+    relationship: many_to_one
+    sql_on: ${paid_marketing_performance_daily.ad_name} = ${marketing_ads.ad_name} ;;
+  }
+}

@@ -112,7 +112,7 @@ view: salesforce_users {
 
   }
 
-  dimension: subsegment {
+  dimension: sub_segment {
     group_label: "{% assign words = _view._name | split: '_' %} {% for word in words %}{{ word | capitalize }} {% endfor %}"
     type: string
     sql: ${TABLE}."SUB_SEGMENT" ;;
