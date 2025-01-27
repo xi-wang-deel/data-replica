@@ -485,28 +485,6 @@ explore: rpt_fx_forecast_daily {
     sql_on: ${rpt_fx_forecast_daily.currency} = ${rpt_fx_forecast_consolidated_history.currency}
       and ${rpt_fx_forecast_daily.forecast_date} = ${rpt_fx_forecast_consolidated_history.forecast_date} ;;
   }
-  join: all_transactions {
-    from: fact_treasury_transactions
-    view_label: "03. Treasury Transactions"
-    relationship: one_to_many
-    type: left_outer
-    sql_on: ${rpt_fx_forecast_daily.currency} = ${all_transactions.currency}
-      and ${rpt_fx_forecast_daily.forecast_date} = ${all_transactions.created_date};;
-  }
-  join: dim_treasury_account {
-    from:  dim_treasury_account
-    view_label: "04. Treasury Account"
-    relationship: many_to_one
-    type: left_outer
-    sql_on:  ${all_transactions.financial_account_id} = ${dim_treasury_account.financial_account_id} ;;
-  }
-  join: reconciliations {
-    from: fact_treasury_reconciliations
-    view_label: "05. Treasury Reconciliations"
-    type: left_outer
-    relationship: many_to_one
-    sql_on:  ${all_transactions.reconciliation_id} = ${reconciliations.reconciliation_id} ;;
-  }
   join: src_fact_fx_orders {
     from: fact_fx_orders
     view_label: "06. Source Currency FX orders"
@@ -528,7 +506,15 @@ explore: rpt_fx_forecast_daily {
     view_label: "08. TMS Cash Classified (New)"
     type:  left_outer
     relationship: one_to_many
-    sql_on: ${treasury_cash_classified.financial_transaction_id} = ${all_transactions.financial_transaction_id};;
+    sql_on:  ${rpt_fx_forecast_daily.currency} = ${treasury_cash_classified.currency}
+      and ${rpt_fx_forecast_daily.forecast_date} = ${treasury_cash_classified.created_at_date};;
+  }
+  join: dim_treasury_account {
+    from:  dim_treasury_account
+    view_label: "04. Treasury Account"
+    relationship: many_to_one
+    type: left_outer
+    sql_on:  ${treasury_cash_classified.financial_account_id} = ${dim_treasury_account.financial_account_id} ;;
   }
 }
 #
