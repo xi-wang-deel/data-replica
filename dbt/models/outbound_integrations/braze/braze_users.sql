@@ -47,19 +47,28 @@ new_users as (
         user_id,
         email,
         profile_id,
-        organization_id,
+        case
+            when is_poc
+                then organization_id
+        end as organization_id,
         {% for property in profile_properties %}
             {{ property }},
         {% endfor %}
         {% for property in organization_properties %}
-            {{ property }},
+            case
+                when is_poc
+                    then {{ property }}
+            end as {{ property }},
         {% endfor %}
         {% for property in organization_time_properties %}
-            object_construct(
-                '$time',
-                {{ property }}
-            )
-                as {{ property }}
+            case
+                when is_poc
+                    then
+                        object_construct(
+                            '$time',
+                            {{ property }}
+                        )
+            end as {{ property }}
             {% if not loop.last %}
                 ,
             {% endif %}
@@ -77,7 +86,10 @@ changed_users as (
         email,
         profile_id,
         change_type,
-        organization_id,
+        case
+            when is_poc
+                then organization_id
+        end as organization_id,
         {% for property in profile_properties %}
             case
                 when {{ property }}_changed
@@ -87,16 +99,19 @@ changed_users as (
         {% for property in organization_properties %}
             case
                 when
-                    {{ property }}_changed
+                    {{ property }}_changed and is_poc
                     then {{ property }}
             end as {{ property }},
         {% endfor %}
         {% for property in organization_time_properties %}
-            object_construct(
-                '$time',
-                {{ property }}
-            )
-                as {{ property }}
+            case
+                when is_poc
+                    then
+                        object_construct(
+                            '$time',
+                            {{ property }}
+                        )
+            end as {{ property }}
             {% if not loop.last %}
                 ,
             {% endif %}

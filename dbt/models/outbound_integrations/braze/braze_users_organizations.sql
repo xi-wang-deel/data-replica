@@ -254,7 +254,9 @@ users_all_orgs as (
         organization_properties.dhr_habit_date as dhr_habit_date,
         organization_properties.onboarding_completed_at,
         organization_properties.deel_hr_onboarding_completed_at,
-        coalesce(profiles.profile_id = organization_properties.poc_profile_id, false) as is_main_poc
+        coalesce(profiles.profile_id = organization_properties.poc_profile_id, false) as is_main_poc,
+        roles.profile_id is not null
+        or is_main_poc as is_poc
     from
         profiles
         left join roles
