@@ -221,6 +221,17 @@ poc_assigned as ( -- officially set POCs
     qualify row_number() over (partition by organization_id order by pocs.profile_id asc) = 1 -- noqa
 ),
 
+poc_list as ( -- officially set POCs, list of all company POCs
+    select
+        pocs.organization_id,
+        listagg(distinct profile.email, ', ') within group (order by profile.email) as poc_emails_list,
+        listagg(distinct profile.first_name||' '||profile.last_name, ', ') within group (order by profile.first_name||' '||profile.last_name) as poc_full_names_list
+    from {{ ref('stg_deel_public__organization_main_pocs') }} as pocs
+        inner join {{ ref('stg_deel_public__profile') }} as profile
+            on pocs.profile_id = profile.profile_id
+    group by 1
+),
+
 poc_default as ( -- if no POC is assigned, use the organization admin
     select
         org_profiles.organization_id,
@@ -247,10 +258,14 @@ poc_aggregated as ( -- combine the assigned and default POCs, preferring the ass
         coalesce(poc_assigned.poc_last_name, poc_default.poc_last_name) as poc_first_name,
         coalesce(poc_assigned.poc_first_name, poc_default.poc_first_name) as poc_last_name,
         coalesce(poc_assigned.poc_phone_number, poc_default.poc_phone_number) as poc_phone_number,
-        coalesce(poc_assigned.poc_profile_id, poc_default.poc_profile_id) as poc_profile_id
+        coalesce(poc_assigned.poc_profile_id, poc_default.poc_profile_id) as poc_profile_id,
+        poc_list.poc_emails_list,
+        poc_list.poc_full_names_list
     from poc_default
         left join poc_assigned
             on poc_default.organization_id = poc_assigned.organization_id
+        left join poc_list
+            on poc_list.organization_id = poc_assigned.organization_id
 ),
 
 revenue_dates_per_org as ( -- Defines the first ever revenue and the latest SaaS revenue dates per Org
@@ -609,6 +624,8 @@ final as (
         poc.poc_email,
         poc.poc_phone_number,
         poc.poc_profile_id,
+        poc.poc_emails_list,
+        poc.poc_full_names_list,
         aopt.netx_description,
         aopt.netx_type,
         aopt.netx_status,

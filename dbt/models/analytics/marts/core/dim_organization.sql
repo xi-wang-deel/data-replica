@@ -337,6 +337,8 @@ final as (
         base_organization.poc_email,
         base_organization.poc_phone_number,
         base_organization.poc_profile_id,
+        base_organization.poc_emails_list,
+        base_organization.poc_full_names_list,
         base_organization.credit_control_email,
         base_organization.cs_customer_tier,
         base_organization.main_poc_territory,

@@ -54,6 +54,14 @@ models:
         description: |
           {{ doc("stg_vitally_deel_accounts__poc_profile_id") }}
 
+      - name: poc_emails_list
+        description: |
+          {{ doc("base_organization__poc_emails_list") }}
+
+      - name: poc_full_names_list
+        description: |
+          {{ doc("base_organization__poc_full_names_list") }}
+
       - name: organization_payment_terms_id
         description: ""
 

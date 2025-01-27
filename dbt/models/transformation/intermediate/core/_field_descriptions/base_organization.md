@@ -265,6 +265,14 @@ Last name of an organization POC
 Phone number of an organization POC
 {% enddocs %}
 
+{% docs base_organization__poc_emails_list %}
+List of emails of the official organization POCs.
+{% enddocs %}
+
+{% docs base_organization__poc_full_names_list %}
+List of full names of the official organization POCs.
+{% enddocs %}
+
 {% docs base_organization__sf_onboarding_manager_name %}
 Name of the on-boarding manager of the organization
 {% enddocs %}

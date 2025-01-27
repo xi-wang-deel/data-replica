@@ -50,6 +50,14 @@ models:
         description: |
           {{ doc("base_organization__poc_profile_id") }}
 
+      - name: poc_emails_list
+        description: |
+          {{ doc("base_organization__poc_emails_list") }}
+
+      - name: poc_full_names_list
+        description: |
+          {{ doc("base_organization__poc_full_names_list") }}
+
       - name: sf_main_poc_id
         description: |
           {{ doc("stg_salesforce_deel_accounts__account_main_poc_contact_id") }}
