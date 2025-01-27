@@ -78,6 +78,12 @@ salesforce_opportunity_line_items as (
         sa.organization_id,
         soli.line_item_country_name as country_name,
         dc.alpha_2 as country_code,
+
+        -- GP specific
+        dc.payroll_region,
+        dc.payroll_subregion,
+        dc.payroll_region_tier,
+
         do.company_segment as segment,
         soli.opportunity_id,
         so.opportunity_name,
@@ -174,6 +180,9 @@ final as (
         soli.country_name,
         soli.country_code,
         soli.segment,
+        soli.payroll_region,
+        soli.payroll_subregion,
+        soli.payroll_region_tier,
 
         -- Salesforce line items
         soli.opportunity_id,
