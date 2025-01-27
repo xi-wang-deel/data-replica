@@ -1,11 +1,13 @@
-{% from 'vars.jinja' import warehouse_,
+{% from 'vars.jinja' import warehouse_, role_,
 snowflake_snapshot_schemas_tbl with context %}
 {% set warehouse_ = warehouse_ | default("placeholder") %}
 {% set snowflake_snapshot_schemas_tbl = snowflake_snapshot_schemas_tbl | default("placeholder") %}
 {% set name_list = ti.xcom_pull(
     task_ids = "load_snapshots.load_databases"
 ) | default("placeholder") %}
-use role monitoring;
+{% set role_ = role_ | default("placeholder") %}
+
+use role {{ role_ }};
 use warehouse {{ warehouse_ }};
 {% for item in name_list %}
 insert into

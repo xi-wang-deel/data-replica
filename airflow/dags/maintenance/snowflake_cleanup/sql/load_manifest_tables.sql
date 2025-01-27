@@ -1,4 +1,4 @@
-{% from 'vars.jinja' import warehouse_, manifest_metadata_tbl, manifest_nodes_tbl, manifest_sources_tbl, manifest_docs_tbl, manifest_groups_tbl, manifest_disabled_tbl, manifest_parent_map_tbl, manifest_child_map_tbl, manifest_group_map_tbl with context %}
+{% from 'vars.jinja' import warehouse_, api_schema, role_, manifest_metadata_tbl, manifest_nodes_tbl, manifest_sources_tbl, manifest_docs_tbl, manifest_groups_tbl, manifest_disabled_tbl, manifest_parent_map_tbl, manifest_child_map_tbl, manifest_group_map_tbl with context %}
 
 {% set warehouse_ = warehouse_ | default("placeholder") %}
 {% set manifest_metadata_tbl = manifest_metadata_tbl | default("placeholder") %}
@@ -10,11 +10,12 @@
 {% set manifest_parent_map_tbl = manifest_parent_map_tbl | default("placeholder") %}
 {% set manifest_child_map_tbl = manifest_child_map_tbl | default("placeholder") %}
 {% set manifest_group_map_tbl = manifest_group_map_tbl | default("placeholder") %}
+{% set role_ = role_ | default("placeholder") %}
+{% set api_schema = api_schema | default("placeholder") %}
 
-
-use role monitoring;
+use role {{ role_ }};
 use warehouse {{ warehouse_ }};
-use schema raw.api;
+use schema {{ api_schema }};
 
 -------------------------------metadata-----------------------------------
 

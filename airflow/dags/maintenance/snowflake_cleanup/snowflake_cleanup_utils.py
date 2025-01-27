@@ -9,6 +9,7 @@ from snowflake.connector.errors import ProgrammingError
 from deel_custom_packages.utils.aws_utils import S3Interface
 from airflow.providers.amazon.aws.hooks.s3 import S3Hook
 from deel_custom_packages.utils.snowflake_utils import snowflake_connection
+from deel_custom_packages.utils.airflow_utils import is_prod
 
 from airflow.models import Variable
 
@@ -27,82 +28,41 @@ TABLES_CONFIG = {
     "group_map": True,
 }
 
+RAW_DB = "raw" if is_prod() else "dev_raw"
+
 OBSOLETE_TABLES = """
-with cte_latest_invocation as (
-  select
-    distinct invocation_id
-  from
-    raw.dbt_manifest.metadata
-  where
-    run_timestamp = (
-      select
-        max(run_timestamp)
-      from
-        raw.dbt_manifest.metadata
-    )
-),
-cte_disabled as (
-  select
-    distinct unique_id
-  from
-    raw.dbt_manifest.disabled
-  where
-    invocation_id = (
-      select
-        invocation_id
-      from        cte_latest_invocation
-    )
-),
-cte_dbt_nodes as (
-  select
-    *
-  from
-    raw.dbt_manifest.nodes a
-  where
-    a.DATABASE in (
-      {databases}
-    )
-    and a.RESOURCE_TYPE in ('model', 'snapshot', 'seed')
-    and a.unique_id not in (
-      select
-        unique_id
-      from
-        cte_disabled
-    )
-    and invocation_id = (
-      select
-        invocation_id
-      from
-        cte_latest_invocation
-    )
-),
-cte_db_snapshot as (
-  select
-    *
-  from
-    raw.snowflake_monitoring.snowflake_tables st
-  where
-    TABLE_CATALOG in (
-      {databases}
-    )
-    and TABLE_OWNER = 'TRANSFORMER'
-    and run_timestamp = (
-      select
-        max(run_timestamp)
-      from
-        raw.snowflake_monitoring.snowflake_tables st2
-       where st2.table_catalog = st.table_catalog
-    )
-)
-select
-  a.*
-from
-  cte_db_snapshot a
-  left join cte_dbt_nodes b on a.TABLE_CATALOG ilike b.DATABASE
-  and a.TABLE_SCHEMA ilike b.SCHEMA
-  and a.TABLE_NAME ilike b.NAME
-where
-  b.NAME is null
+with cte_latest_invocation as (select distinct invocation_id
+                               from {raw_db}.dbt_manifest.metadata
+                               where run_timestamp = (select max(run_timestamp)
+                                                      from {raw_db}.dbt_manifest.metadata)),
+     cte_disabled as (select distinct *
+                      from {raw_db}.dbt_manifest.disabled
+                      where invocation_id = (select invocation_id
+                                             from cte_latest_invocation)),
+     cte_dbt_nodes as (select *
+                       from {raw_db}.dbt_manifest.nodes a
+                       where lower(a.DATABASE) in (
+                                            {databases}
+                           )
+                         and a.RESOURCE_TYPE in ('model', 'snapshot', 'seed')
+                         and invocation_id = (select invocation_id
+                                              from cte_latest_invocation)),
+     cte_db_snapshot as (select *
+                         from {raw_db}.snowflake_monitoring.snowflake_tables
+                         where lower(TABLE_CATALOG) in (
+                                                 {databases}
+                             )
+                           and TABLE_OWNER = 'TRANSFORMER')
+select a.*, b.NAME as dbt_model_name
+from cte_db_snapshot a
+         left join cte_dbt_nodes b on a.TABLE_CATALOG ilike b.DATABASE
+    and a.TABLE_SCHEMA ilike b.SCHEMA
+    and (a.TABLE_NAME ilike concat(b.NAME, '_SNAPSHOT') or a.TABLE_NAME ilike b.NAME)
+
+         left join cte_disabled c on a.TABLE_NAME ilike c.NAME
+where b.NAME is null
+  and c.NAME is null
+  ;
 """
 
 create_schema = """
@@ -110,8 +70,8 @@ create schema if not exists {archive_db}.{target_schema};
 """
 
 backup_table = """
-create table if not exists {archive_db}.{target_schema}.{table_name}_{current_date}_{expirydate} as
-select * from {database}.{schema}.{table_name};
+create {transient} table if not exists {archive_db}.{target_schema}.{table_name}_{current_date}_{expirydate}
+clone {database}.{schema}.{table_name};
 """
 
 role_selection = """
@@ -203,7 +163,11 @@ def obsolete_objects_cleanup(
     ttl=30,
     make_permanent_backup=False,
 ):
-    sql_query = OBSOLETE_TABLES.format(databases=databases)
+    model_exceptions = set(Variable.get("OBSOLETE_MODELS_EXCEPTIONS", "").split(","))
+    # remove potential spaces from the obsolete models
+    model_exceptions = set(map(lambda f: f.strip().lower(), model_exceptions))
+
+    sql_query = OBSOLETE_TABLES.format(databases=databases.lower(), raw_db=RAW_DB)
     archive_db = "snowflake_archive"
     results = []
     objects_to_drop = []
@@ -216,7 +180,15 @@ def obsolete_objects_cleanup(
 
         for row in results:
             drop_table_sql = ""
-            database, schema, table, table_type = row[0], row[1], row[2], row[4]
+            database, schema, table, table_type, transient = (
+                row[0],
+                row[1],
+                row[2],
+                row[4],
+                row[5],
+            )
+            if table.lower() in model_exceptions:
+                continue
             sql_query = create_schema.format(
                 archive_db=archive_db, target_schema=database + "_" + schema
             )
@@ -228,19 +200,6 @@ def obsolete_objects_cleanup(
             formatted_expiry_date = (
                 "BACKUP" if make_permanent_backup else expiry_date.strftime("%Y%m%d")
             )
-            backup_sql = backup_table.format(
-                archive_db=archive_db,
-                target_schema=database + "_" + schema,
-                table_name=table,
-                database=database,
-                schema=schema,
-                current_date=formatted_date,
-                expirydate=formatted_expiry_date,
-            )
-
-            logging.info(backup_sql)
-            cursor.execute(backup_sql)
-            objects_to_drop.append(database + "." + schema + "." + table)
 
             if table_type == "VIEW":
                 drop_table_sql = drop_view.format(
@@ -249,14 +208,34 @@ def obsolete_objects_cleanup(
                     view_name=table,
                 )
             else:
+                backup_sql = backup_table.format(
+                    archive_db=archive_db,
+                    target_schema=database + "_" + schema,
+                    table_name=table,
+                    database=database,
+                    schema=schema,
+                    current_date=formatted_date,
+                    expirydate=formatted_expiry_date,
+                    transient="transient" if transient == "YES" else "",
+                )
+
+                logging.info(backup_sql)
+                # cursor.execute(backup_sql)
                 drop_table_sql = drop_table.format(
                     database=database,
                     schema=schema,
                     table_name=table,
                 )
+
+            objects_to_drop.append(
+                {"object": database + "." + schema + "." + table, "type": table_type}
+            )
             logging.info(drop_table_sql)
             # cursor.execute(drop_table_sql)
-            return objects_to_drop
+        logging.info(objects_to_drop)
+        tables_obj = [obj for obj in objects_to_drop if obj["type"] == "BASE TABLE"]
+        logging.info(tables_obj)
+        return objects_to_drop
 
 
 def find_broken_views_across_databases(role, warehouse, databases):

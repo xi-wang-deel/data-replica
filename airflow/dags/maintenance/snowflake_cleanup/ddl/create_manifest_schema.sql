@@ -1,6 +1,8 @@
 {% from 'vars.jinja' import warehouse_, manifest_metadata_tbl, manifest_nodes_tbl, manifest_sources_tbl, manifest_docs_tbl, manifest_groups_tbl, manifest_disabled_tbl, manifest_parent_map_tbl, manifest_child_map_tbl, manifest_group_map_tbl with context %}
+{% from 'vars.jinja' import file_format, stage_, api_schema, url_, s3_int, role_ with context %}
 
 {% set warehouse_ = warehouse_ | default("placeholder") %}
+{% set role_ = role_ | default("placeholder") %}
 {% set manifest_metadata_tbl = manifest_metadata_tbl | default("placeholder") %}
 {% set manifest_nodes_tbl = manifest_nodes_tbl | default("placeholder") %}
 {% set manifest_sources_tbl = manifest_sources_tbl | default("placeholder") %}
@@ -10,22 +12,27 @@
 {% set manifest_parent_map_tbl = manifest_parent_map_tbl | default("placeholder") %}
 {% set manifest_child_map_tbl = manifest_child_map_tbl | default("placeholder") %}
 {% set manifest_group_map_tbl = manifest_group_map_tbl | default("placeholder") %}
+{% set file_format = file_format | default("placeholder") %}
+{% set stage_ = stage_ | default("placeholder") %}
+{% set api_schema = api_schema | default("placeholder") %}
+{% set url_ = url_ | default("placeholder") %}
+{% set s3_int = s3_int | default("placeholder") %}
 
 
-use role monitoring;
+use role {{ role_ }};
 use warehouse {{ warehouse_ }};
 
-use schema raw.api;
+use schema {{ api_schema }};
 
-CREATE FILE FORMAT if not exists manifest_json_format
+CREATE FILE FORMAT if not exists {{ file_format }}
   TYPE = json
   date_format = 'YYYY-MM-DD'
   COMPRESSION = none;
 
-create stage if not exists raw.api.s3_stage_manifest
-    url = 's3://deel-data/staging/manifest'
-    file_format = manifest_json_format
-    storage_integration = S3_DEEL_DATA_INTEG
+create stage if not exists {{ stage_ }}
+    url = {{ url_ }}
+    file_format = {{ file_format }}
+    storage_integration = {{ s3_int }}
     ;
 
 create table if not exists {{ manifest_metadata_tbl }}

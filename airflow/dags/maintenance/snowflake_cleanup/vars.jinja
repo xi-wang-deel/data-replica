@@ -1,30 +1,40 @@
-{% set warehouse_ = "MONITORING" | default("placeholder") %}
+{% set warehouse_ = "MONITORING" if is_prod() else "dev" | default("placeholder") %}
+{% set role_ = "monitoring" if is_prod() else "platform_developer" | default("placeholder") %}
 {% set run_id = run_id | default("placeholder") %}
 
 {% set archive_db = "snowflake_archive" | default("placeholder") %}
-{% set monitoring_schema = "raw.snowflake_monitoring" | default("placeholder") %}
-{% set snowflake_snapshot_tables_tbl = "raw.snowflake_monitoring.t_snowflake_tables" | default("placeholder") %}
-{% set snowflake_snapshot_schemas_tbl = "raw.snowflake_monitoring.t_snowflake_schemas" | default("placeholder") %}
-{% set snowflake_snapshot_databases_tbl = "raw.snowflake_monitoring.t_snowflake_databases" | default("placeholder") %}
+{% set raw_db = "raw" if is_prod() else "dev_raw" | default("placeholder") %}
+{% set salesforce_failures_table = raw_db ~ ".api.salesforce_failures" | default("placeholder") %}
+{% set monitoring_schema = raw_db ~ ".snowflake_monitoring" | default("placeholder") %}
+{% set snowflake_snapshot_tables_tbl = raw_db ~ ".snowflake_monitoring.t_snowflake_tables" | default("placeholder") %}
+{% set snowflake_snapshot_schemas_tbl = raw_db ~ ".snowflake_monitoring.t_snowflake_schemas" | default("placeholder") %}
+{% set snowflake_snapshot_databases_tbl = raw_db ~ ".snowflake_monitoring.t_snowflake_databases" | default("placeholder") %}
 
-{% set snowflake_snapshot_tables_view = "raw.snowflake_monitoring.snowflake_tables" | default("placeholder") %}
-{% set snowflake_snapshot_schemas_view = "raw.snowflake_monitoring.snowflake_schemas" | default("placeholder") %}
-{% set snowflake_snapshot_databases_view = "raw.snowflake_monitoring.snowflake_databases" | default("placeholder") %}
+{% set snowflake_snapshot_tables_view = raw_db ~ ".snowflake_monitoring.snowflake_tables" | default("placeholder") %}
+{% set snowflake_snapshot_schemas_view = raw_db ~ ".snowflake_monitoring.snowflake_schemas" | default("placeholder") %}
+{% set snowflake_snapshot_databases_view = raw_db ~ ".snowflake_monitoring.snowflake_databases" | default("placeholder") %}
+
+{% set bucket_name = "deel-data" if is_prod() else "deel-data-dev" | default("placeholder") %}
+{% set file_format = "manifest_json_format" if is_prod() else "manifest_json_format_dev" | default("placeholder") %}
+{% set stage_ = raw_db ~ ".api.s3_stage_manifest" | default("placeholder") %}
+{% set api_schema = raw_db ~ ".api" | default("placeholder") %}
+{% set url_ = "s3://" ~ bucket_name ~ "/staging/manifest/" | default("placeholder") %}
+{% set s3_int = "S3_DEEL_DATA_INTEG" if is_prod() else "S3_DEEL_DATA_INTEG_DEV" | default("placeholder") %}
 
 
-{% set manifest_schema = "raw.dbt_manifest" | default("placeholder") %}
-{% set manifest_metadata_tbl = "raw.dbt_manifest.metadata" | default("placeholder") %}
-{% set manifest_nodes_tbl = "raw.dbt_manifest.nodes" | default("placeholder") %}
-{% set manifest_sources_tbl = "raw.dbt_manifest.sources" | default("placeholder") %}
-{% set manifest_macros_tbl = "raw.dbt_manifest.macros" | default("placeholder") %}
-{% set manifest_docs_tbl = "raw.dbt_manifest.docs" | default("placeholder") %}
-{% set manifest_exposures_tbl = "raw.dbt_manifest.exposures" | default("placeholder") %}
-{% set manifest_metrics_tbl = "raw.dbt_manifest.metrics" | default("placeholder") %}
-{% set manifest_selectors_tbl = "raw.dbt_manifest.selectors" | default("placeholder") %}
-{% set manifest_disabled_tbl = "raw.dbt_manifest.disabled" | default("placeholder") %}
-{% set manifest_parent_map_tbl = "raw.dbt_manifest.parent_map" | default("placeholder") %}
-{% set manifest_child_map_tbl = "raw.dbt_manifest.child_map" | default("placeholder") %}
-{% set manifest_semantic_models_tbl = "raw.dbt_manifest.semantic_models" | default("placeholder") %}
-{% set manifest_saved_queries_tbl = "raw.dbt_manifest.saved_queries" | default("placeholder") %}
-{% set manifest_groups_tbl = "raw.dbt_manifest.groups" | default("placeholder") %}
-{% set manifest_group_map_tbl = "raw.dbt_manifest.group_map" | default("placeholder") %}
+{% set manifest_schema = raw_db ~ ".dbt_manifest" | default("placeholder") %}
+{% set manifest_metadata_tbl = raw_db ~ ".dbt_manifest.metadata" | default("placeholder") %}
+{% set manifest_nodes_tbl = raw_db ~ ".dbt_manifest.nodes" | default("placeholder") %}
+{% set manifest_sources_tbl = raw_db ~ ".dbt_manifest.sources" | default("placeholder") %}
+{% set manifest_macros_tbl = raw_db ~ ".dbt_manifest.macros" | default("placeholder") %}
+{% set manifest_docs_tbl = raw_db ~ ".dbt_manifest.docs" | default("placeholder") %}
+{% set manifest_exposures_tbl = raw_db ~ ".dbt_manifest.exposures" | default("placeholder") %}
+{% set manifest_metrics_tbl = raw_db ~ ".dbt_manifest.metrics" | default("placeholder") %}
+{% set manifest_selectors_tbl = raw_db ~ ".dbt_manifest.selectors" | default("placeholder") %}
+{% set manifest_disabled_tbl = raw_db ~ ".dbt_manifest.disabled" | default("placeholder") %}
+{% set manifest_parent_map_tbl = raw_db ~ ".dbt_manifest.parent_map" | default("placeholder") %}
+{% set manifest_child_map_tbl = raw_db ~ ".dbt_manifest.child_map" | default("placeholder") %}
+{% set manifest_semantic_models_tbl = raw_db ~ ".dbt_manifest.semantic_models" | default("placeholder") %}
+{% set manifest_saved_queries_tbl = raw_db ~ ".dbt_manifest.saved_queries" | default("placeholder") %}
+{% set manifest_groups_tbl = raw_db ~ ".dbt_manifest.groups" | default("placeholder") %}
+{% set manifest_group_map_tbl = raw_db ~ ".dbt_manifest.group_map" | default("placeholder") %}

@@ -25,6 +25,8 @@ import logging
 
 log = logging.getLogger("airflow.task")
 
+DB_LIST = ["ANALYTICS", "TRANSFORMATION", "OUTBOUND_INTEGRATIONS"]
+DEV_PREFIX = "DEV_" if not is_prod() else ""
 
 default_args = {
     "owner": get_owner("data_platform"),
@@ -37,7 +39,7 @@ default_args = {
     "on_failure_callback": slack.send_dag_failure_alert,
     "doc_md": "README.md",
     "params": {
-        "cleanup_dbs": ["'ANALYTICS'", "'TRANSFORMATION'", "'OUTBOUND_INTEGRATIONS'"],
+        "cleanup_dbs": [f"'{DEV_PREFIX}{db}'" for db in DB_LIST],
         "backup_tables_ttl": 30,
         "make_permanent_backup": False,
     },
@@ -47,6 +49,9 @@ default_args = {
 @dag(
     dag_id=get_current_folder_name(),  # snowflake_cleanup
     schedule_interval="@daily" if is_prod() else None,
+    user_defined_macros={
+        "is_prod": is_prod,
+    },
     description="Job for Snowflake Obsolete Objects Cleanup/Backup",
     catchup=False,
     max_active_runs=1,
@@ -122,7 +127,7 @@ def main():
 
         dbt_build = DbtCoreOperator(
             task_id="dbt_build",
-            dbt_command=f"dbt --use-experimental-parser build -s tag:dbt_manifest {DBT_CONFIG}"
+            dbt_command=f"dbt --use-experimental-parser build -s tag:dbt_manifest {DBT_CONFIG}",
         )
 
         create_manifest_schema >> load_manifest() >> load_manifest_tables >> dbt_build
@@ -190,10 +195,11 @@ def main():
         """
         log.info("DAG run successfully.")
 
+    start_task() >> create_schema
     (
-        start_task()
-        >> create_schema
-        >> [load_snapshots(), manifest_processing()]
+        create_schema
+        >> load_snapshots()
+        >> manifest_processing()
         >> objects_cleanup()
         >> end_task()
     )
