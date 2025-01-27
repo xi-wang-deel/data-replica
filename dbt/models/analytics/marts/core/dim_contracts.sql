@@ -358,8 +358,6 @@ with final as (
         contracts.contract_id_next,
         contracts.contract_type_group_next,
         contracts.contract_type_main_next,
-        contracts.avg_monthly_revenue_next,
-        contracts.total_revenue_diff,
         contracts.days_to_reactivate,
         contracts.reactivation_is_within_abs90_days,
         contracts.is_activated_before_reactivation,

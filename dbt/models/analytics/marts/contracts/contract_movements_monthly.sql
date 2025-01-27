@@ -9,13 +9,40 @@
   )
 }}
 
-
 with date_base as (
     select date
     from {{ ref('dim_date') }}
     where date between '2019-12-31' and current_date()
 ),
 
+-- Get revenue per each contract
+contract_revenue as (
+    select
+        contract_id::string as contract_id,
+        count(distinct reporting_month) as unique_months_generating_revenue,
+        sum(revenue_usd) as total_revenue,
+        total_revenue / unique_months_generating_revenue as avg_monthly_revenue
+    from {{ ref('int_contract_revenue_monthly') }}
+    group by all
+),
+
+-- Integrate revenue to contract movements model
+integrate_revenue as (
+    select
+        cm.*,
+        cr1.avg_monthly_revenue as avg_monthly_revenue,
+        cr2.avg_monthly_revenue as avg_monthly_revenue_next,
+        cr1.total_revenue,
+        cr2.total_revenue as total_revenue_next,
+        cr2.total_revenue - cr1.total_revenue as total_revenue_diff
+    from {{ ref('int_contract_movements') }} as cm
+        left join contract_revenue as cr1
+            on cm.contract_id::string = cr1.contract_id
+        left join contract_revenue as cr2
+            on cm.contract_id_next::string = cr2.contract_id
+),
+
+-- Aggreagte contract movement metrics
 int_contract_movements_temp as (
     select
         date_trunc('month', activated_at_next) as activated_at_next,
@@ -34,10 +61,11 @@ int_contract_movements_temp as (
         round(sum(coalesce(total_revenue_next, 0)) - sum(coalesce(total_revenue, 0)), 1) as total_revenue_change_usd,
         round(avg(days_to_reactivate), 0) as avg_days_to_reactivate,
         round(avg(active_duration)) as avg_active_duration
-    from {{ ref('int_contract_movements') }}
+    from integrate_revenue
     group by all
 ),
 
+-- Get active contract count per month
 fact_contracts_activity as (
     select
         date_trunc('month', date) as date,

@@ -1095,10 +1095,6 @@ models:
         description: |
           {{ doc("int_contract_movements__is_activated_before_reactivation") }}
 
-      - name: avg_monthly_revenue_next
-        description: |
-          {{ doc("int_contract_movements__avg_monthly_revenue_next") }}
-
       - name: contract_id_next
         description: |
           {{ doc("int_contract_movements__contract_id_next") }}
@@ -1126,10 +1122,6 @@ models:
       - name: reactivation_is_within_abs90_days
         description: |
           {{ doc("int_contract_movements__reactivation_is_within_abs90_days") }}
-
-      - name: total_revenue_diff
-        description: |
-          {{ doc("int_contract_movements__total_revenue_diff") }}
 
       - name: is_termination_executed
         description: |

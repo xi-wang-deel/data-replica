@@ -2,7 +2,7 @@
 
 {{
   config(
-    materialized = 'view',
+    materialized = 'table',
     unique_key = 'contract_transition_id',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'contracts',
@@ -13,7 +13,9 @@
 with contract_revenue as (
     select
         contract_id::string as contract_id,
-        avg(revenue_usd) as avg_monthly_revenue_usd
+        count(distinct reporting_month) as unique_months_generating_revenue,
+        sum(revenue_usd) as total_revenue,
+        total_revenue / unique_months_generating_revenue as avg_monthly_revenue_usd
     from {{ ref('int_contract_revenue_monthly') }}
     group by all
 ),

@@ -874,8 +874,6 @@ final as (
         movements.contract_id_next,
         movements.contract_type_group_next,
         movements.contract_type_main_next,
-        movements.avg_monthly_revenue_next,
-        movements.total_revenue_diff,
         movements.days_to_reactivate,
         movements.reactivation_is_within_abs90_days,
         movements.is_activated_before_reactivation,

@@ -16,27 +16,42 @@ with assessments as (
 
 ),
 
+-- Get revenue per each contract
+contract_revenue as (
+    select
+        contract_id::string as contract_id,
+        count(distinct reporting_month) as unique_months_generating_revenue,
+        sum(revenue_usd) as total_revenue,
+        total_revenue / unique_months_generating_revenue as avg_monthly_revenue
+    from {{ ref('int_contract_revenue_monthly') }}
+    group by all
+),
+
 contract_upgrades as (  -- upgrades from IC with previous and new contract details
 
     select
-        hris_profile_id,
-        contract_type_group as previous_contract_group,
-        contract_type_main as previous_contract_type,
-        contract_type_group_next as new_contract_group,
-        contract_type_main_next as new_contract_type,
-        contract_type_main || ' -> ' || contract_type_main_next as contract_change_path,
-        activated_at as previous_contract_start_date,
-        deactivated_at as previous_contract_end_date,
-        activated_at_next as new_contract_start_date,
-        deactivated_at_next as new_contract_end_date,
-        active_duration as previous_contract_active_days,
-        active_duration_next as new_contract_active_days,
-        avg_monthly_revenue as previous_contract_mrr,
-        avg_monthly_revenue_next as new_contract_mrr
-    from {{ ref('int_contract_movements') }}
+        cm.hris_profile_id,
+        cm.contract_type_group as previous_contract_group,
+        cm.contract_type_main as previous_contract_type,
+        cm.contract_type_group_next as new_contract_group,
+        cm.contract_type_main_next as new_contract_type,
+        cm.contract_type_main || ' -> ' || cm.contract_type_main_next as contract_change_path,
+        cm.activated_at as previous_contract_start_date,
+        cm.deactivated_at as previous_contract_end_date,
+        cm.activated_at_next as new_contract_start_date,
+        cm.deactivated_at_next as new_contract_end_date,
+        cm.active_duration as previous_contract_active_days,
+        cm.active_duration_next as new_contract_active_days,
+        cr1.avg_monthly_revenue as previous_contract_mrr,
+        cr2.avg_monthly_revenue as new_contract_mrr
+    from {{ ref('int_contract_movements') }} as cm
+        left join contract_revenue as cr1
+            on cm.contract_id::string = cr1.contract_id
+        left join contract_revenue as cr2
+            on cm.contract_id_next::string = cr2.contract_id
     where
-        contract_type_main_next != 'ic'
-        and contract_type_main_next in ('eor', 'gp', 'peo', 'shielded ic')
+        cm.contract_type_main_next != 'ic'
+        and cm.contract_type_main_next in ('eor', 'gp', 'peo', 'shielded ic')
 
 ),
 
