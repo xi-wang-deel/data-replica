@@ -214,7 +214,7 @@ view: +cs_engagement {
     description: "Number of Disengaged Clients. A disengaged client is a client that is active in the month, doesn't have a slack channel and hadn't any activity during its' segment's assigned engagement widow."
     label_from_parameter: reporting_timeframe
     sql: ${organization_id};;
-    filters: [is_disengaged : "yes", is_included_in_portfolio : "yes"]
+    filters: [is_disengaged : "yes", is_active_in_month : "yes"]
     type: count_distinct
     value_format_name: decimal_0
   }
@@ -224,7 +224,7 @@ view: +cs_engagement {
     description: "Number of Clients under an active Order Form in admin."
     label_from_parameter: reporting_timeframe
     sql: ${organization_id};;
-    filters: [has_order_form : "yes", is_included_in_portfolio : "yes"]
+    filters: [has_order_form : "yes", is_active_in_month : "yes"]
     type: count_distinct
     value_format_name: decimal_0
   }
