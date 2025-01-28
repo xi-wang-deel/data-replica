@@ -367,3 +367,5 @@ sources:
       - name: implementation_monday_boards
       - name: implementation_monday_tasks
       - name: hris_custom_field_values
+      - name: implementation_tasks
+      - name: implementation_steps

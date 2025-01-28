@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: stg_deel_public__implementation_tasks
+    config:
+      group: payroll
+    description:  |
+
+      Staging model of the deel_public.implementation_tasks that have data for the implementation tasks
+
+    columns:
+      - name: implementation_step_id
+        description: |
+          {{ doc("stg_deel_public__implementation_tasks__implementation_step_id") }}
+
+      - name: implementation_task_id
+        description: |
+          {{ doc("stg_deel_public__implementation_tasks__implementation_task_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_public__implementation_tasks__legal_entity_id") }}
+
+      - name: completed_by_user_id
+        description: |
+          {{ doc("stg_deel_public__implementation_tasks__completed_by_user_id") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_public__implementation_tasks__status") }}
+
+      - name: completed_at
+        description: |
+          {{ doc("stg_deel_public__implementation_tasks__completed_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__implementation_tasks__created_at") }}
+
+      - name: due_at
+        description: |
+          {{ doc("stg_deel_public__implementation_tasks__due_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__implementation_tasks__updated_at") }}
