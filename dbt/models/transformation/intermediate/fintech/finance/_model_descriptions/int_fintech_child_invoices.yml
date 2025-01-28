@@ -180,6 +180,14 @@ models:
         description: |
           {{ doc("int_fintech_child_invoices__pass_through_expense_amount_usd") }}          
 
+      - name: deferred_revenue_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__deferred_revenue_lc") }}
+
+      - name: deferred_revenue_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__deferred_revenue_usd") }}
+
       - name: refunded_revenue_lc
         description: |
           {{ doc("int_fintech_child_invoices__refunded_revenue_lc") }}

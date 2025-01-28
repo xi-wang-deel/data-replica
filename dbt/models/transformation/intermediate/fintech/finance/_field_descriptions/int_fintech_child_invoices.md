@@ -344,7 +344,17 @@ These are invoices where Deel pays a client cost without generating any addition
 Invoice Amount (USD) for invoice_line_item.type = ‘OFFICE_SOLUTION_COST’
 These are invoices where Deel pays a client cost without generating any additional revenue.
 {% enddocs %}
-        
+
+{% docs int_fintech_child_invoices__deferred_revenue_lc %}
+Deferred revenue refers to invoice hourly report amounts that has not yet been recognized in the revenue tables but will be recorded in the upcoming months.
+It is already included in the invoice and its recognition is spread over time. All deferred revenue follows a 12-month recognition window, where each month 1/12 of the revenue is recognized
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__deferred_revenue_usd %}
+Deferred revenue refers to invoice hourly report amounts that has not yet been recognized in the revenue tables but will be recorded in the upcoming months.
+It is already included in the invoice and its recognition is spread over time. All deferred revenue follows a 12-month recognition window, where each month 1/12 of the revenue is recognized
+{% enddocs %}
+
 {% docs int_fintech_child_invoices__outstanding_balance_lc %}
 Invoice amount (LC) when invoice.contract_id = -217
 {% enddocs %}

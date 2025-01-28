@@ -26,7 +26,17 @@ base_invoices as (
     ]) }}
 ),
 
-final as (
+int_invoice_payments_allocation as ( /*get unique relationship between financial_transaction_id and invoice_id*/
+    select distinct
+        financial_transaction_id,
+        invoice_id
+    from {{ ref('int_invoice_payments_allocation') }}
+    where
+        is_duplicated_ipt = false
+        and is_financial_transaction_duplicated = false
+),
+
+financial_transactions as (
     select
         reconciliations.deel_platform_id,
         transactions.financial_account_id,
@@ -35,43 +45,77 @@ final as (
         reconciliations.netsuite_journal_entry_id,
         transactions.direction,
         transactions.created_at as transaction_created_at,
-        iff(transactions.direction = 'OUTGOING', -1, 1) as direction_multiplier,
-        iff(reconciliations.deel_platform_type = 'Invoice', reconciliations.deel_platform_id, payment_transaction.invoice_id) as invoice_id,
+        transactions.direction = 'OUTGOING' as is_outgoing,
+        iff(is_outgoing, -1, 1) as direction_multiplier,
+        case
+            when payments_allocation.financial_transaction_id is not null then payments_allocation.invoice_id
+            when reconciliations.deel_platform_type in ('InvoicePaymentTransaction') then payment_transaction.invoice_id
+            else reconciliations.deel_platform_id
+        end as invoice_id,
         reconciliations.deel_platform_type,
+        transactions.usd_amount as usd_amount,
         transactions.fee as transactions_fees,
         transactions.fee * transactions.usd_amount / transactions.amount as transactions_fees_usd,
-        /*
-        pay-in outgoing transactions are refunds done in USD.
-        we're using the counter party amount to get the LC refunded amount, so we're able to compute the net amount in LC
-         */
-        iff(transactions.direction = 'OUTGOING', transactions.counter_party_currency, transactions.currency) as transaction_currency,
-        iff(transactions.direction = 'OUTGOING', transactions.counter_party_amount, transactions.amount) * direction_multiplier as transaction_amount,
-        case
-            when transactions.direction = 'OUTGOING' and transaction_currency = 'USD' then transaction_amount
-            when transactions.direction = 'OUTGOING' then transaction_amount * base_invoices.payment_amount_usd / base_invoices.payment_amount
-            else transactions.usd_amount
-        end as transaction_usd_amount,
-        base_invoices.payment_amount as invoice_payment_amount,
-        base_invoices.payment_amount_usd as invoice_payment_amount_usd,
+        iff(is_outgoing, transactions.counter_party_currency, transactions.currency) as transaction_currency,
+        iff(is_outgoing, transactions.counter_party_amount, transactions.amount) * direction_multiplier as transaction_amount,
         transactions.provider,
         reconciliations.reconciled_at,
-        base_invoices.currency as invoice_currency,
-        coalesce(transaction_currency = base_invoices.currency, false) as is_currency_consistent
+
+        iff(payments_allocation.financial_transaction_id is not null, 'platform_allocation', 'tms_only') as reconciliation_approach
 
     from {{ ref('int_treasury_transactions') }} as transactions
         left join {{ ref('int_treasury_reconciliations') }} as reconciliations
             on transactions.reconciliation_id = reconciliations.reconciliation_id
+        left join int_invoice_payments_allocation as payments_allocation
+            on transactions.financial_transaction_id = payments_allocation.financial_transaction_id
         left join payment_transaction
             on
                 reconciliations.deel_platform_id = payment_transaction.payment_transaction_id
                 and reconciliations.deel_platform_type in ('InvoicePaymentTransaction')
-        left join base_invoices
-            on
-                iff(reconciliations.deel_platform_type = 'Invoice', reconciliations.deel_platform_id, payment_transaction.invoice_id)
-                = base_invoices.invoice_id
+                and payments_allocation.financial_transaction_id is null
+                /* If the invoice exists in the payment_allocation table,
+               the IPA (Invoice Payment Allocation) is the source of truth
+               for the relationship between the invoice and financial_transaction_id. */
     where
         transactions.direction in ('INCOMING', 'OUTGOING')
         and reconciliations.deel_platform_type in ('Invoice', 'InvoicePaymentTransaction')
+),
+
+final as (
+    select
+        ft.deel_platform_id,
+        ft.financial_account_id,
+        ft.financial_transaction_id,
+        ft.reconciliation_id,
+        ft.netsuite_journal_entry_id,
+        ft.direction,
+        ft.transaction_created_at,
+        ft.direction_multiplier,
+        ft.invoice_id,
+        ft.deel_platform_type,
+        ft.transactions_fees,
+        ft.transactions_fees_usd,
+        /*
+        pay-in outgoing transactions are refunds done in USD.
+        we're using the counter party amount to get the LC refunded amount, so we're able to compute the net amount in LC
+         */
+        ft.transaction_currency,
+        ft.transaction_amount,
+        case
+            when ft.is_outgoing and ft.transaction_currency = 'USD' then ft.transaction_amount
+            when ft.is_outgoing then ft.transaction_amount * bi.payment_amount_usd / bi.payment_amount
+            else ft.usd_amount
+        end as transaction_usd_amount,
+        bi.payment_amount as invoice_payment_amount,
+        bi.payment_amount_usd as invoice_payment_amount_usd,
+        ft.provider,
+        ft.reconciled_at,
+        bi.currency as invoice_currency,
+        coalesce(ft.transaction_currency = bi.currency, false) as is_currency_consistent,
+        ft.reconciliation_approach
+    from financial_transactions as ft
+        left join base_invoices as bi
+            on ft.invoice_id = bi.invoice_id
 )
 
 select
@@ -86,6 +130,7 @@ select
     reconciliation_id,
     -- Strings
     deel_platform_type,
+    reconciliation_approach,
     direction,
     provider,
     transaction_currency,

@@ -38,7 +38,7 @@ joined_data as ( /* contractor withdrawals joined joined with tms */
         b.amount_usd,
         ns.ns_amount_lc,
         ns.ns_amount_usd,
-        abs(round(b.amount_local_currency - ns.ns_amount_lc, 2)) as diff_lc,
+        abs(round(b.amount_local_currency - coalesce(ns.ns_amount_lc, 0), 2)) as diff_lc,
         diff_lc * b.amount_usd / b.amount_local_currency as diff_usd,
         -- Booleans
         coalesce(b.profile_id = ns.internal_org_id, false) as has_same_profile_id,

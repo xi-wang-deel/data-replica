@@ -38,6 +38,10 @@ models:
         description: |
           {{ doc("int_treasury_reconciliations__deel_platform_type") }}
 
+      - name: reconciliation_approach
+        description: |
+          {{ doc("int_reconciliation_invoices__reconciliation_approach") }}          
+
       - name: direction
         description: |
           {{ doc("int_treasury_transactions__direction") }}

@@ -67,13 +67,23 @@ base_contracts as ( /* product per contract */
 
 fact_invoice_line_item as (/* child invoice line item amount explanation */
     select
-        invoice_id,
-        sum(iff(type = 'OFFICE_SOLUTION_COST', total, 0)) as office_solution_amount_lc, --pass_through_expense
-        sum(iff(type = 'MOBILITY_EXPENSE_GOVERNMENT_FEES', total, 0)) as mobility_expense_amount_lc, --pass_through_expense
-        sum(iff(type = 'EOR_TAX_VAT', total, 0)) as eor_vat_amount_lc,
-        sum(iff(type in ('US_PAYROLL_MAILING_FEE', 'US_PAYROLL_FRANCHISE_REGISTRATION_STATE_FILING_FEE', 'US_PAYROLL_REGISTERED_AGENT_ANNUAL_SUBSCRIPTION_FEE', 'US_PAYROLL_CERTIFICATE_OF_GOOD_STANDING_FEE'), total, 0)) as us_payroll_lc --pass_through_expense
-
-    from {{ ref('stg_deel_public__invoice_line_item') }}
+        li.invoice_id,
+        sum(iff(li.type = 'OFFICE_SOLUTION_COST', li.total, 0)) as office_solution_amount_lc, --pass_through_expense
+        sum(iff(li.type = 'MOBILITY_EXPENSE_GOVERNMENT_FEES', li.total, 0)) as mobility_expense_amount_lc, --pass_through_expense
+        sum(iff(li.type = 'EOR_TAX_VAT', li.total, 0)) as eor_vat_amount_lc,
+        sum(iff(li.type in ('US_PAYROLL_MAILING_FEE', 'US_PAYROLL_FRANCHISE_REGISTRATION_STATE_FILING_FEE', 'US_PAYROLL_REGISTERED_AGENT_ANNUAL_SUBSCRIPTION_FEE', 'US_PAYROLL_CERTIFICATE_OF_GOOD_STANDING_FEE'), total, 0)) as us_payroll_lc, --pass_through_expense
+        sum(
+            iff(
+                (ci.type = 'LEGAL_EQUITY' and li.type = 'EQUITY_ANNUAL_SUBSCRIPTION_FEE')
+                or (ci.type = 'LEGAL_CONSULTING' and li.type = 'GLOBAL_HR_CONSULTING_ANNUAL_SUBSCRIPTION_FEE')
+                or (ci.type = 'EOR_MANAGEMENT_FEE' and li.type = 'EOR_TRAVEL_INSURANCE_ANNUAL_SUBSCRIPTION_FEE'),
+                li.total,
+                0
+            )
+        ) as total_differed_revenue_lc
+    from {{ ref('stg_deel_public__invoice_line_item') }} as li
+        left join int_child_invoices as ci
+            on li.invoice_id = ci.invoice_id
     group by all
 ),
 
@@ -190,7 +200,8 @@ base_hourly_report as ( /* invoice amount detail using invoice hourly report. Th
                 'mobility_immigration_dependant', 'mobility_immigration_employer_transfer', 'mobility_immigration_renewal_extension',
                 'mobility_immigration_work_permit', 'mobility_notification_change_of_employer', 'mobility_notification_general',
                 'mobility_document_issuance', 'mobility_immigration_dependant_renewal', 'mobility_immigration_fast_track',
-                'mobility_immigration_visa_cancellation', 'mobility_notification_prefecture', 'mobility_business_visa_document_preparation'
+                'mobility_immigration_visa_cancellation', 'mobility_notification_prefecture', 'mobility_business_visa_document_preparation',
+                'gp_non_automated_lodgements', 'gp_exceptional_matters_hours', 'gp_new_reports_and_modifications', 'gp_payroll_connect_fee'
             )
             or ihr.description in ('Extra management fee for local payment')
             /*  pension fee is ~15 USD, it can change slightly. If above 16 USD it will be employer cost, but they have the same type */
@@ -433,8 +444,18 @@ child_invoices as ( /* select child invoices */
                 coalesce(li.office_solution_amount_lc, 0)
                 + iff(i.type = 'MOBILITY_OFFCYCLE', coalesce(li.mobility_expense_amount_lc, 0), 0)
         end as pass_through_expense_amount_lc,
-        pass_through_expense_amount_lc / i.conversion_rate as pass_through_expense_amount_usd
+        pass_through_expense_amount_lc / i.conversion_rate as pass_through_expense_amount_usd,
 
+        /*
+        Deferred revenue refers to amounts that has not yet been recognized in the revenue tables but will be recorded in the upcoming months.
+        It is already included in the invoice and its recognition is spread over time. All deferred revenue follows a 12-month recognition window, where each month 1/12 of the revenue is recognized
+        */
+        iff(
+            i.status = 'refunded',
+            0,
+            li.total_differed_revenue_lc * greatest((12 - (datediff(month, i.issued_at, current_date) + 1)) / 12, 0)
+        ) as deferred_revenue_lc,
+        deferred_revenue_lc / i.conversion_rate as deferred_revenue_usd
     from int_child_invoices as i
         left join payment_statements as ibis
             on i.parent_invoice_id = ibis.invoice_id
@@ -528,6 +549,8 @@ final as (
         coalesce(i.prepaid_funding_amount_lc, 0) as prepaid_funding_amount_usd,
         coalesce(i.pass_through_expense_amount_lc, 0) as pass_through_expense_amount_lc,
         coalesce(i.pass_through_expense_amount_usd, 0) as pass_through_expense_amount_usd,
+        coalesce(i.deferred_revenue_lc, 0) as deferred_revenue_lc,
+        coalesce(i.deferred_revenue_lc, 0) as deferred_revenue_usd,
 
         -- revenue
         coalesce(i.refunded_revenue_lc, 0) as refunded_revenue_lc,
@@ -616,6 +639,7 @@ final as (
             + coalesce(outstanding_balance_lc, 0)
             + coalesce(prepaid_funding_statement_lc, 0)
             + coalesce(i.pass_through_expense_amount_lc, 0)
+            + coalesce(i.deferred_revenue_lc, 0)
             + coalesce(eor_partner_fee_lc, 0)
             + coalesce(i.eor_exclusivity_fee_lc, 0)
             -- revenue
@@ -665,6 +689,7 @@ final as (
             + coalesce(outstanding_balance_usd, 0)
             + coalesce(prepaid_funding_statement_usd, 0)
             + coalesce(i.pass_through_expense_amount_usd, 0)
+            + coalesce(i.deferred_revenue_lc, 0)
             + coalesce(eor_partner_fee_usd, 0)
             + coalesce(i.eor_exclusivity_fee_usd, 0)
             -- revenue
