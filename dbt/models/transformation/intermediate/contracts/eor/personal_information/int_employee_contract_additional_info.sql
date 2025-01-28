@@ -126,7 +126,8 @@ final as (
         nullif(c.data['additionalInfo']['caSINexpiryDate']::varchar, '') as ca_sin_expiry_date,
         smc.has_opted_in_spain_medical_check,
         c.data['additionalInfo']['haveInsurance']::varchar as has_health_insurance_provider,
-        c.data['additionalInfo']['codemNumber']::varchar as codem_number
+        c.data['additionalInfo']['codemNumber']::varchar as codem_number,
+        c.data['additionalInfo']['bankAccountApplication']::varchar as salary_account_in_uruguay_status
 
 
     from

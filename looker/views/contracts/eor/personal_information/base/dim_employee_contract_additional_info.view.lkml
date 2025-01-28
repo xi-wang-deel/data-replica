@@ -445,6 +445,13 @@ view: dim_employee_contract_additional_info {
     sql: ${TABLE}.codem_number ;;
   }
 
+  dimension: salary_account_in_uruguay_status {
+    type: string
+    group_label: "Argentina Specific fields"
+    description: "Field linked to the additional details question: Will you require a salary account in Uruguay or do you have a personal one?"
+    sql: ${TABLE}.salary_account_in_uruguay_status ;;
+  }
+
   ####### MEASURES ##########
 
   measure: count {

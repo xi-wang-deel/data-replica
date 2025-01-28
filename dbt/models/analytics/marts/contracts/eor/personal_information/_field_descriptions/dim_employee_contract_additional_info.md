@@ -27,3 +27,8 @@ Flag (T/F) linked to the additional details question "Do you have a health insur
 {% docs dim_employee_contract_additional_info__codem_number %}
 CODEM number refers to a specific identification number associated with the Obra Social CODEM in Argentina
 {% enddocs %}
+
+{% docs dim_employee_contract_additional_info__salary_account_in_uruguay_status %}
+Field linked to the additional details question "Will you require a salary account in Uruguay or do you have a personal one?"
+{% enddocs %}
+

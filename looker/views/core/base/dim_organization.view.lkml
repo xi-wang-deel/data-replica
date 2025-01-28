@@ -396,6 +396,20 @@ view: dim_organization {
     sql: ${TABLE}."POC_PHONE_NUMBER" ;;
   }
 
+  dimension: poc_full_names_list {
+    type: string
+    group_label: "1) Organization Dimensions"
+    sql: ${TABLE}.poc_full_names_list ;;
+    description: "List of full names of the official organization POCs."
+  }
+
+  dimension: poc_emails_list {
+    type: string
+    group_label: "1) Organization Dimensions"
+    sql: ${TABLE}.poc_emails_list ;;
+    description: "List of emails of the official organization POCs."
+  }
+
   dimension: financial_poc_email {
     type: string
     group_label: "1) Organization Dimensions"
