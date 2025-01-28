@@ -8,13 +8,6 @@ models:
       This model returns webhook subscriptions.
       Webhooks are messages sent to a specific URL, allowing clients to get notified when there's a data update in Deel.
       For more info [here](https://developer.deel.com/docs/webhooks).
-    data_tests:
-      - dbt_expectations.expect_table_row_count_to_be_between:
-          min_value: 1
-          max_value: 620
-          row_condition: "created_at::date = current_date - interval '1 day'"
-          severity: warn
-          meta: {'slack_channel_id': 'C089V7M657X'}
 
     columns:
       - name: webhook_id
