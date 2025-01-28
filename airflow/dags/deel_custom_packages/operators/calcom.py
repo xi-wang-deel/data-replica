@@ -59,11 +59,13 @@ class CalComV2(BaseOperator):
             context["ti"].xcom_push(key="sql_copy", value=sql_copy)
             context["ti"].xcom_push(key="csv_headers", value=csv_headers)
 
-    def _str_to_sf_timestamp_tz(self, date_str: str) -> str:
-        ts_obj = datetime.strptime(date_str, "%Y%m%dT%H%M%S.%f%z")
-        timestamp_tz = ts_obj.strftime("%Y-%m-%d %H:%M:%S.%f %z")
+    def _str_to_sf_timestamp_tz(self, timestamp_str: str) -> str:
+        try:
+            timestamp_dt = datetime.strptime(timestamp_str, "%Y%m%dT%H%M%S.%f%z")
+        except ValueError:
+            timestamp_dt = datetime.strptime(timestamp_str, "%Y%m%dT%H%M%S%z")
 
-        return timestamp_tz
+        return timestamp_dt.isoformat()
 
     def _get_endpoint_data(self, endpoint: str, params: dict = {}, headers: dict = {}) -> str:
         """
