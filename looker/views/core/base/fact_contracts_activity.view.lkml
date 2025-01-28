@@ -157,6 +157,20 @@ Shows the Deel Hiring LE for Shield (Deel INC) and EOR, shows the client hiring 
     4. PEO: peo"
   }
 
+  dimension: business_unit {
+    group_label: "Contract Core Info"
+    type: string
+    sql: ${TABLE}.business_unit ;;
+    description: "This field is under TESTING - Field to categorize data by different business categories within Deel. This field is utilizing the contract type to map to business categories."
+  }
+
+  dimension: primary_product_code {
+    group_label: "Contract Core Info"
+    type: string
+    sql: ${TABLE}.primary_product_code ;;
+    description: "The product code of the primary product, as written in Salesforce's Product 2 object (e.g. EOR)"
+  }
+
   dimension: contract_status {
     type: string
     group_label: "Contract Core Info"
@@ -223,6 +237,13 @@ Always shows the client LE entity that the contract is associated with for all c
     group_label: "Contract Core Info"
     sql: ${TABLE}.is_usp_embedded_contract ;;
     description: "TRUE for US Payroll (USP) contracts, also called Embedded Payroll. USP is not a type of contract in itself, it is a global payroll contract, but with specificities of the payroll process "
+  }
+
+  dimension: is_likely_fake_contract {
+    type: yesno
+    group_label: "Contract Core Info"
+    sql: ${TABLE}.is_likely_fake_contract ;;
+    description: "Flag indicating if contract is probably fake based on having hit one of the hard-coded rules (i.e. containing at least one of the substrings 'test', 'TBD', 'TBC', 'sample', 'example', 'fake') or based on whether the contract has been flagged as fake upon manual review."
   }
 
   dimension_group: created_at {

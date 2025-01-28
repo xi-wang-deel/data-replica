@@ -239,7 +239,10 @@ explore: contracts_activity {
 # default to having internal deel eors excluded.
   sql_always_where: ${contracts_activity.eor_is_internal} is null or ${contracts_activity.eor_is_internal} = false;;
   always_filter: {
-    filters: [contracts_activity.is_active_on_date: "yes"]
+    filters: [
+      contracts_activity.is_active_on_date: "yes",
+      is_likely_fake_contract: "No"
+      ]
   }
   from: fact_contracts_activity
   view_label: "» Contracts Activity"
@@ -392,6 +395,11 @@ explore: contractor_balances {
 
 explore: dim_contracts {
   view_label: "» Dim Contracts"
+  always_filter: {
+    filters: [
+      is_likely_fake_contract: "No"
+            ]
+    }
   fields: [
     ALL_FIELDS*,
     -client.job_title,

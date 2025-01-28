@@ -393,6 +393,20 @@ view: dim_contracts {
       description: "Job seniority level"
     }
 
+    dimension: business_unit {
+      group_label: "Contract Core Info"
+      type: string
+      sql: ${TABLE}.business_unit ;;
+      description: "This field is under TESTING - Field to categorize data by different business categories within Deel. This field is utilizing the contract type to map to business categories."
+    }
+
+    dimension: primary_product_code {
+      group_label: "Contract Core Info"
+      type: string
+      sql: ${TABLE}.primary_product_code ;;
+      description: "The product code of the primary product, as written in Salesforce's Product 2 object (e.g. EOR)"
+    }
+
     dimension: state {
       group_label: "Contract Core Info"
       type: string
@@ -565,6 +579,13 @@ view: dim_contracts {
       type: yesno
       sql: ${TABLE}.is_initiating_contract_of_transition_flow ;;
       description: "Shows true if the given contract was the old contract initiating a transition to different contract type using the contract transition feature."
+    }
+
+    dimension: is_likely_fake_contract {
+      group_label: "Contract Core Info"
+      type: yesno
+      sql: ${TABLE}.is_likely_fake_contract ;;
+      description: "Flag indicating if contract is probably fake based on having hit one of the hard-coded rules (i.e. containing at least one of the substrings 'test', 'TBD', 'TBC', 'sample', 'example', 'fake') or based on whether the contract has been flagged as fake upon manual review."
     }
 
     dimension_group: created_at {
@@ -1060,14 +1081,14 @@ view: dim_contracts {
 
     dimension: annualized_compensation_estimated {
       group_label: "Employment Terms"
-      type: string
+      type: number
       sql: ${TABLE}.annualized_compensation_estimated ;;
       description: "Estimated annual gross compensation, based on compensation and salary scale. For conversion, a year has approximately 52,143 weeks, 12 months and 260 working days. Value in contract payment currency. It is null for HOURLY scale (except for ongoing_time_based IC contract type and hourly EOR) and CUSTOM compensation scale"
     }
 
     dimension: annualized_compensation_estimated_usd {
       group_label: "Employment Terms"
-      type: string
+      type: number
       sql: ${TABLE}.annualized_compensation_estimated_usd ;;
       description: "The estimated annual gross compensation in USD. The FX rate used for conversion is the most recent value (current_date). Value in contract payment currency. It is null for HOURLY scale (except for ongoing_time_based IC contract type and hourly EOR) and CUSTOM compensation scale          "
     }
@@ -2032,6 +2053,13 @@ view: dim_contracts {
       ]
       sql: ${TABLE}.hris_termination_client_confirmed_at ;;
       description: "Datetime when client confirmed contract termination. Action = 'CLIENT_CONFIRMED'"
+    }
+
+    dimension: shield_has_early_termination_mta {
+      group_label: "Contract IC specific info"
+      type: yesno
+      sql: ${TABLE}.shield_has_early_termination_mta ;;
+      description: "Shows true if the shielded (COR) contract has mutual agreement for early termination."
     }
 
     dimension: msa_type {
