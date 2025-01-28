@@ -465,6 +465,17 @@ explore: fact_managed_hr_activations {
   }
 }
 
+explore: fact_hiring_salary_insight_reports {
+  label: "Hiring Salary Insight Reports"
+  view_label: "» Hiring Salary Insight Reports"
+
+  join: dim_organization {
+    view_label: "Organization"
+    relationship: many_to_one
+    sql_on: ${fact_hiring_salary_insight_reports.organization_id} = ${dim_organization.organization_id} ;;
+  }
+}
+
 
 
 
