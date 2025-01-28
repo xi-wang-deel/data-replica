@@ -269,7 +269,7 @@ view: +cs_engagement {
     label: "Sum of Target CSM Engagement Portfolio Scores"
     description: "Sum of target engagement framework scores. Used for target score calculation"
     sql: ${target_baseline_csm_engagement_framework_score};;
-    filters: [was_included_in_portfolio_end_last_quarter: "yes", was_csm_scaled_pooled_end_last_quarter: "yes"]
+    filters: [was_included_in_portfolio_end_last_quarter: "yes", was_csm_scaled_pooled_end_last_quarter: "yes", engagement_score_target_level: "scaled_pooled"]
     type: sum
     hidden: yes
     value_format_name: decimal_0
@@ -280,7 +280,7 @@ view: +cs_engagement {
     description: "Number of CS Active clients assigned to 'Scaled Pooled' or 'CSM Team' CSM at reporting date. A CS Active Client is a client that has started generating SaaS Revenue and is not churned or churning in the reporting month. Clients that haven't completed their onboarding are excluded."
     label_from_parameter: reporting_timeframe
     sql: ${organization_id};;
-    filters: [was_included_in_portfolio_end_last_quarter: "yes", was_csm_scaled_pooled_end_last_quarter: "yes"]
+    filters: [was_included_in_portfolio_end_last_quarter: "yes", was_csm_scaled_pooled_end_last_quarter: "yes", engagement_score_target_level: "scaled_pooled"]
     type: count_distinct
     hidden: yes
     value_format_name: decimal_0
@@ -354,14 +354,14 @@ view: +cs_engagement {
       when ${max_reporting_date} < '2025-01-01' then
         case
           when
-            ${target_baseline_csm_engagement_framework_score_sum} * 1.2
+            ${target_baseline_csm_engagement_framework_score_sum} * 1.20
             /
             nullif(
               ${total_active_clients_in_portfolio_end_last_quarter}
             , 0)
             > 4 then 4
           else
-            ${target_baseline_csm_engagement_framework_score_sum} * 1.2
+            ${target_baseline_csm_engagement_framework_score_sum} * 1.20
             /
             nullif(
               ${total_active_clients_in_portfolio_end_last_quarter}
@@ -371,8 +371,8 @@ view: +cs_engagement {
         case
           when
             (
-              ${total_active_clients_in_portfolio_scaled_pooled_end_last_quarter} * 1.3 *            ${target_baseline_csm_engagement_framework_score_avg_scaled_pool}
-              + ${total_active_clients_in_portfolio_senior_csm} * 3.5
+              ${total_active_clients_in_portfolio_scaled_pooled_end_last_quarter} * 1.30 *            ${target_baseline_csm_engagement_framework_score_avg_scaled_pool}
+              + ${total_active_clients_in_portfolio_senior_csm} * 3.00
               + ${total_active_clients_in_portfolio_csm} * 2.75
               + ${total_active_clients_in_portfolio_associate_csm} * 2.25
             )
@@ -386,8 +386,8 @@ view: +cs_engagement {
             > 4 then 4
             else
             (
-              ${total_active_clients_in_portfolio_scaled_pooled_end_last_quarter} * 1.3 *           ${target_baseline_csm_engagement_framework_score_avg_scaled_pool}
-              + ${total_active_clients_in_portfolio_senior_csm} * 3.5
+              ${total_active_clients_in_portfolio_scaled_pooled_end_last_quarter} * 1.30 *           ${target_baseline_csm_engagement_framework_score_avg_scaled_pool}
+              + ${total_active_clients_in_portfolio_senior_csm} * 3.00
               + ${total_active_clients_in_portfolio_csm} * 2.75
               + ${total_active_clients_in_portfolio_associate_csm} * 2.25
             )
@@ -400,6 +400,14 @@ view: +cs_engagement {
             , 0)
         end
     end
+    ;;
+    ## Prevent target from being displayed if 'Scaled Pooled' or 'CSM Team' are included in the target (doesn't affect the Scaled Pooled Target Score tile)
+    html:
+    {% if total_active_clients_in_portfolio_scaled_pooled_end_last_quarter._value > 0 %}
+    <p style="color: white; background-color: white;">{{ value }}</p>
+    {% else %}
+    <p style="color: black;">{{ value }}</p>
+    {% endif %}
     ;;
     type: number
     value_format_name: decimal_3
