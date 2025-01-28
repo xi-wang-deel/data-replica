@@ -7,6 +7,7 @@
     unique_key = 'id',
     strategy = 'check',
     check_cols = 'all',
+    enabled = false
   )
 }}
 
