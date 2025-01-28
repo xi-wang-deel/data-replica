@@ -367,9 +367,25 @@ explore: treasury_vendor_payments {
   view_label: "» Treasury Vendor Payments"
   join: treasury_vendors {
     from: treasury_vendors
+    view_label: "01. Treasury vendors"
     type: left_outer
     relationship: many_to_one
     sql_on: ${treasury_vendor_payments.vendor_id} = ${treasury_vendors.vendor_id} ;;
+  }
+  join: all_transactions {
+    from: fact_treasury_transactions
+    view_label: "02. Treasury Financial Transaction"
+    relationship: one_to_one
+    type: left_outer
+    sql_on: ${treasury_vendor_payments.financial_transaction_id} = ${all_transactions.financial_transaction_id} ;;
+  }
+  join: reconciliations {
+    from: fact_treasury_reconciliations
+    view_label: "03. Treasury Reconciliations"
+    type: left_outer
+    relationship: many_to_one
+    sql_on:  ${all_transactions.reconciliation_id} = ${reconciliations.reconciliation_id} ;;
+    fields: []
   }
 }
 
