@@ -3,7 +3,7 @@ from airflow.decorators import dag, task
 from dag_owners.owners import get_owner
 from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.airflow_utils import is_prod, log
-from deel_custom_packages.utils.os_utils import get_current_folder_name
+from deel_custom_packages.utils.os_utils import get_current_folder_name, delete_files
 from deel_custom_packages.utils.snowflake_utils import SnowflakeLoader
 from applications.read_cal_com.utils.cal_com_api import CalComAPI
 
@@ -42,6 +42,7 @@ def main():
         full_table_name = DB_PREFIX + CONFIG["bookings"]
         loader = SnowflakeLoader(filepath, full_table_name, "JSON", add_audit_cols=True)
         stage_filepath = loader.load_stage()
+        delete_files(file_patterns=["cal_bookings*"])
         return stage_filepath
 
     @task

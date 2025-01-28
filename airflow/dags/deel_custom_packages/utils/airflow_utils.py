@@ -1,14 +1,14 @@
-import os
-import csv
-from typing import Tuple
-import requests
-import logging
-import select
-import subprocess
-import random
 from requests.adapters import HTTPAdapter
 from urllib3.util import Retry
-# from airflow.models import Variable
+from typing import Tuple
+import csv
+import logging
+import os
+import random
+import requests
+import select
+import subprocess
+
 
 logging.basicConfig(
     level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s: %(message)s"

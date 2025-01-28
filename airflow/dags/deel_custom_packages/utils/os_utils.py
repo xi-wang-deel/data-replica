@@ -1,3 +1,4 @@
+from typing import List
 import os
 import shutil
 import inspect
@@ -83,3 +84,25 @@ def create_directory(directory_path):
         log.info(f"Directory '{directory_path}' created successfully.")
     else:
         log.info(f"Directory '{directory_path}' already exists.")
+
+
+def delete_files(file_patterns: List[str], directory: str = "/tmp"):
+    """
+    Deletes files with the given pattern from the given directory, defaults to /tmp.
+    """
+    files = []
+    for pattern in file_patterns:
+        pattern = os.path.join(directory, pattern)
+        files += glob.glob(pattern)
+
+    if files:
+        for file_path in files:
+            try:
+                os.remove(file_path)
+                log.info(f"Deleted: {file_path}")
+            except FileNotFoundError:
+                log.info(f"File {file_path} not found. Skipping...")
+            except Exception as e:
+                raise OSError(f"Failed to delete file {file_path}. Error: {e}")
+    else:
+        log.info(f"No files found with patterns {file_patterns} in the {directory} directory.")
