@@ -59,6 +59,21 @@ treasury_liquidity_unpivot as (
         is_month_last_day_or_now,
         entity_name,
         amount_usd,
+        iff(entity_name in ('DEPOSIT_USD_RUNNING_BAL',
+            'PENDING_INVOICE_PAYMENTS_USD',
+            'NOTIONAL_POOL_ACCOUNTS',
+            'PSP_ACCOUNTS',
+            'SHORT_TERM_INVESTMENTS',
+            'MEDIUM_LONG_TERM_INVESTMENTS',
+            'IC_BALANCE_USD',
+            'GP_MONTHLY_EXPECTED_PAYOUTS_USD',
+            'EOR_MONTHLY_EXPECTED_PAYOUTS_USD',
+            'TMS_AP_USD_MONTHLY_AMOUNT_OUT',
+            'FBO_ACCOUNTS',
+            'GLOBAL_BANK_PAYIN_ACCOUNTS',
+            'GLOBAL_BANK_PAYOUT_ACCOUNTS',
+            'MANUAL_ADJUSTMENT_AMOUNT_USD',
+            'CORPORATE_ACCOUNTS'), true, false) as is_entity_in_liquidity_equation,
         case
             when (entity_name like 'BAL_DIFF%' or entity_name = 'MANUAL_ADJUSTMENT_AMOUNT_USD') then amount_usd
             when
@@ -147,6 +162,7 @@ final as (
 
         -- Booleans
         is_month_last_day_or_now,
+        is_entity_in_liquidity_equation,
 
         -- Dates
         date

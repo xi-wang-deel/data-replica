@@ -16,6 +16,10 @@ Amount for this given entity name. Is positive if representing holdings, negativ
 Boolean indicating if the date is the last day of month or the last date we have for this month.
 {% enddocs %}
 
+{% docs rpt_treasury_liquidity_daily_unpivot__is_entity_in_liquidity_equation %}
+True if the entity is considered as part of the liquidity equation
+{% enddocs %}
+
 {% docs rpt_treasury_liquidity_daily_unpivot__date %}
 Date of the reporting
 {% enddocs %}

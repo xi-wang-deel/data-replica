@@ -30,22 +30,31 @@ cash_base as (
             end
         ) as exotic_currency_accounts,
 
-        sum(case
-            when bal.financial_account_id in (
-                8455, 8456, 5541, 5546, 5543, 4969, 5544, 5542, 5545, 4970, 5547, 4019,
-                4020, 4016, 4018, 4015, 4014, 4021, 4012, 4013, 4022, 4011, 4024, 4017, 4023, 4025
-            ) then bal.usd_balance
-        end) as notional_pool_accounts,
+        sum(case when acc.account_type = 'Global Bank' and acc.account_use = 'Cash Pooling - Deel Inc' then bal.usd_balance end)
+            as notional_pool_accounts,
         sum(case when acc.financial_account_id in (482, 480, 1001) then bal.usd_balance end) as short_term_investments,
         sum(case when acc.account_type = 'Investments' and acc.financial_account_id not in (482, 480, 1001) then bal.usd_balance end)
             as medium_long_term_investments,
         sum(case when acc.account_type = 'Local Bank' then bal.usd_balance end) as local_bank_accounts,
-        sum(case when acc.account_type = 'Global Bank' and acc.account_use = 'Pay In - Deel Inc' then bal.usd_balance end)
-            as global_bank_payin_accounts,
-        sum(case when acc.account_type = 'Global Bank' and acc.account_use like 'Pay Out%' then bal.usd_balance end) as global_bank_payout_accounts,
+        sum(case when acc.account_type = 'Global Bank' and acc.account_use like 'Pay In%' then bal.usd_balance end) as global_bank_payin_accounts,
+        sum(
+            case
+                when
+                    acc.account_type = 'Global Bank'
+                    and (acc.account_use like 'Pay Out%' or acc.account_use like 'Client Money%' or acc.account_use like 'EOR Refunds%')
+                    then bal.usd_balance
+            end
+        ) as global_bank_payout_accounts,
         sum(case when acc.account_type = 'PSP' and acc.account_use != 'FBO' then bal.usd_balance end) as psp_accounts,
         sum(case when acc.account_type = 'PSP' and acc.account_use = 'FBO' then bal.usd_balance end) as fbo_accounts,
-        sum(case when acc.account_type = 'Local Bank' and acc.account_use = 'Corporate Account' then bal.usd_balance end) as corporate_accounts
+        sum(
+            case
+                when
+                    acc.account_type in ('Local Bank', 'Global Bank')
+                    and (acc.account_use like 'Corporate Account%' or acc.account_use like 'Equity Account%')
+                    then bal.usd_balance
+            end
+        ) as corporate_accounts
 
     from {{ ref('fact_last_treasury_balance_per_day') }} as bal
         left join {{ ref('dim_treasury_account') }} as acc
@@ -57,24 +66,32 @@ balance_diff_cash_base as (
     select
         bal_diff.balance_at::date as date,
         sum(-bal_diff.balance_diff_usd) as bal_diff_total_cash,
-        sum(case
-            when bal_diff.financial_account_id in (
-                8455, 8456, 5541, 5546, 5543, 4969, 5544, 5542, 5545, 4970, 5547, 4019,
-                4020, 4016, 4018, 4015, 4014, 4021, 4012, 4013, 4022, 4011, 4024, 4017, 4023, 4025
-            ) then bal_diff.balance_diff_usd
-        end) as bal_diff_notional_pool_accounts,
+        sum(case when acc.account_type = 'Global Bank' and acc.account_use = 'Cash Pooling - Deel Inc' then bal_diff.balance_diff_usd end)
+            as bal_diff_notional_pool_accounts,
         sum(case when acc.financial_account_id in (482, 480, 1001) then -bal_diff.balance_diff_usd end) as bal_diff_short_term_investments,
         sum(case when acc.account_type = 'Investments' and acc.financial_account_id not in (482, 480, 1001) then -bal_diff.balance_diff_usd end)
             as bal_diff_medium_long_term_investments,
         sum(case when acc.account_type = 'Local Bank' then -bal_diff.balance_diff_usd end) as bal_diff_local_bank_accounts,
-        sum(case when acc.account_type = 'Global Bank' and acc.account_use = 'Pay In - Deel Inc' then -bal_diff.balance_diff_usd end)
+        sum(case when acc.account_type = 'Global Bank' and acc.account_use = 'Pay In%' then -bal_diff.balance_diff_usd end)
             as bal_diff_global_bank_payin_accounts,
-        sum(case when acc.account_type = 'Global Bank' and acc.account_use like 'Pay Out%' then -bal_diff.balance_diff_usd end)
-            as bal_diff_global_bank_payout_accounts,
+        sum(
+            case
+                when
+                    acc.account_type = 'Global Bank'
+                    and (acc.account_use like 'Pay Out%' or acc.account_use like 'Client Money%' or acc.account_use like 'EOR Refunds%')
+                    then -bal_diff.balance_diff_usd
+            end
+        ) as bal_diff_global_bank_payout_accounts,
         sum(case when acc.account_type = 'PSP' and acc.account_use != 'FBO' then -bal_diff.balance_diff_usd end) as bal_diff_psp_accounts,
         sum(case when acc.account_type = 'PSP' and acc.account_use = 'FBO' then -bal_diff.balance_diff_usd end) as bal_diff_fbo_accounts,
-        sum(case when acc.account_type = 'Local Bank' and acc.account_use = 'Corporate Account' then -bal_diff.balance_diff_usd end)
-            as bal_diff_corporate_accounts
+        sum(
+            case
+                when
+                    acc.account_type in ('Local Bank', 'Global Bank')
+                    and (acc.account_use like 'Corporate Account%' or acc.account_use like 'Equity Account%')
+                    then -bal_diff.balance_diff_usd
+            end
+        ) as bal_diff_corporate_accounts
 
     from {{ ref('fact_treasury_account_balance_diffs') }} as bal_diff
         left join {{ ref('dim_treasury_account') }} as acc
