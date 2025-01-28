@@ -13,10 +13,13 @@ with final as (
         -- IDS
         id as attachment_id,
         adjustment_id,
+        organization_id,
         -- Strings
         result,
         ai_server_response,
         category_regulation,
+        review_method,
+        review_failure_reason,
         -- Numerics
         -- Booleans
         -- Dates

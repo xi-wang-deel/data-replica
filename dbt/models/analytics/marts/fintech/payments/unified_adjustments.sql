@@ -81,9 +81,12 @@ final as (
         a.adjustment_at,
         a.last_verified_at,
         a.reviewed_at,
-        a.ai_reviewed_at
+        a.ai_reviewed_at,
 
         -- Semi structured data
+        a.adjustments_compliance_issues,
+        a.adjustments_ocr_issues
+
     from adjustments as a
         left join contracts as c
             on a.contract_oid = c.contract_oid

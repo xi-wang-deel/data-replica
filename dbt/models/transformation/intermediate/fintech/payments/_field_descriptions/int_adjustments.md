@@ -147,3 +147,11 @@ Amount of adjustment on contract currency
 {% docs int_adjustments__count_adjustment_attachments %}
 The number of adjustment attachments (documents). 
 {% enddocs %}
+
+{% docs int_adjustments__adjustments_compliance_issues %}
+List aggregating the different types of compliance issues for the adjustment
+{% enddocs %}
+
+{% docs int_adjustments__adjustments_ocr_issues %}
+List aggregating the different types of OCR issues for the adjustment
+{% enddocs %}

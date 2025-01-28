@@ -203,3 +203,11 @@ models:
       - name: count_adjustment_attachments
         description: |
           {{ doc("int_adjustments__count_adjustment_attachments") }}
+
+      - name: adjustments_compliance_issues
+        description: |
+          {{ doc("int_adjustments__adjustments_compliance_issues") }}
+
+      - name: adjustments_ocr_issues
+        description: |
+          {{ doc("int_adjustments__adjustments_ocr_issues") }}

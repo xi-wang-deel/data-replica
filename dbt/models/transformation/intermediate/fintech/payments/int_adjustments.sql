@@ -55,6 +55,22 @@ adjustment_attachments as (
     group by all
 ),
 
+adjustment_compliance_issues as (
+    select
+        adjustment_id,
+        listagg(distinct issue, ', ') as adjustments_compliance_issues
+    from {{ ref('stg_deel_adjustments__adjustment_compliance_issues') }}
+    group by 1
+),
+
+adjustment_ocr_issues as (
+    select
+        adjustment_id,
+        listagg(distinct issue, ', ') as adjustments_ocr_issues
+    from {{ ref('stg_deel_adjustments__adjustment_ocr_issues') }}
+    group by 1
+),
+
 last_verification as (
     select
         b.adjustment_id,
@@ -145,9 +161,12 @@ final as (
         a.adjustment_at,
         lv.last_verified_at,
         reviews.created_at as reviewed_at,
-        ai.reviewed_at as ai_reviewed_at
+        ai.reviewed_at as ai_reviewed_at,
 
         -- Semi structured data
+        ci.adjustments_compliance_issues,
+        ocr.adjustments_ocr_issues
+
     from adjustments as a
         left join adjustment_categories as ac
             on a.adjustment_category_id = ac.category_id
@@ -173,6 +192,10 @@ final as (
             on a.adjustment_group_id = ag.adjustment_group_id
         left join adjustment_attachments as attachments
             on a.adjustments_id = attachments.adjustment_id
+        left join adjustment_compliance_issues as ci
+            on a.adjustments_id = ci.adjustment_id
+        left join adjustment_ocr_issues as ocr
+            on a.adjustments_id = ocr.adjustment_id
     -- filter out test profiles
     where t.test_profile_id is null
     qualify row_number() over (partition by a.adjustments_id order by reviews.created_at desc) = 1 -- choose latest reviewer when more than 1

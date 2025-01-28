@@ -35,3 +35,11 @@ models:
       - name: reviewed_at
         description: |
           {{ doc("stg_deel_adjustments__ai_verify_adjustment_histories__reviewed_at") }}
+
+      - name: review_method
+        description: |
+          {{ doc("stg_deel_adjustments__ai_verify_adjustment_histories__review_method") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_adjustments__ai_verify_adjustment_histories__organization_id") }}

@@ -23,3 +23,15 @@ Category regulation containing the rules for reviewing an adjustment
 {% docs stg_deel_adjustments__ai_verify_adjustment_histories__reviewed_at %}
 Date when the verification happened.
 {% enddocs %}
+
+{% docs stg_deel_adjustments__ai_verify_adjustment_histories__review_method %}
+Method applied in the adjustment review
+{% enddocs %}
+
+{% docs stg_deel_adjustments__ai_verify_adjustment_histories__review_failure_reason %}
+Reason why the adjustment cannot be reviewed automatically
+{% enddocs %}
+
+{% docs stg_deel_adjustments__ai_verify_adjustment_histories__organization_id %}
+Organization that the adjustment is related to
+{% enddocs %}
