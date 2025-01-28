@@ -47,7 +47,3 @@ Timestamp when the debit was confirmed from debit_confirmation_data JSON
 {% docs int_payment_requests__is_earned_wage_access %}
 True if the payment request comes from an Earned Wage Access withdrawal
 {% enddocs %}
-
-{% docs int_payment_requests__organization_id %}
-ID of the Organization
-{% enddocs %}
