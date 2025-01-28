@@ -11,21 +11,19 @@ use warehouse {{ warehouse_ }};
 use schema raw.api;
 
 create or replace file format sentify_csv_format
-    type = 'CSV'
-    field_optionally_enclosed_by = '"'
-    escape_unenclosed_field = NONE
-    escape = '\\'
-    record_delimiter = '\n'
-    field_delimiter = ','
-    skip_header = 1
-    trim_space = true
-;
+type = 'CSV'
+field_optionally_enclosed_by = '"'
+escape_unenclosed_field = none
+escape = '\\'
+record_delimiter = '\n'
+field_delimiter = ','
+skip_header = 1
+trim_space = true;
 
-create stage if not exists {{ stage_ }}
+create stage if not exists {{ stage_ }}  --noqa
     URL = '{{ url_ }}'
     STORAGE_INTEGRATION = S3_DEEL_DATA_INTEG
-    file_format = (format_name = sentify_csv_format)
-;
+    file_format = (format_name = sentify_csv_format);
 
 create table if not exists {{ evaluation_scores_table }}
 (
@@ -41,7 +39,7 @@ create table if not exists {{ evaluation_scores_table }}
     selected_rating_score varchar,
     comment varchar,
     run_id varchar,
-    run_timestamp timestamp_ltz default current_timestamp(),
+    run_timestamp timestamp_ltz default current_timestamp,
     metadata_file_last_modified timestamp_ltz,
     metadata_filename varchar,
     metadata_file_row_number varchar
@@ -71,10 +69,10 @@ create table if not exists {{ evaluations_table }}
     reviewee_email varchar,
     duration_seconds varchar,
     sampling_rule_name varchar,
+    completed_evaluation_status varchar,
     run_id varchar,
-    run_timestamp timestamp_ltz default current_timestamp(),
+    run_timestamp timestamp_ltz default current_timestamp,
     metadata_file_last_modified timestamp_ltz,
     metadata_filename varchar,
     metadata_file_row_number varchar
 );
-

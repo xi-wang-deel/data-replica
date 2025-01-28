@@ -382,7 +382,7 @@ ignore_words_regex = None
 unquoted_identifiers_policy = all
 quoted_identifiers_policy = all
 allow_space_in_identifier = False
-additional_allowed_characters = None
+additional_allowed_characters = ['$']
 ignore_words = None
 ignore_words_regex = None
 

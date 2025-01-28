@@ -38,6 +38,7 @@ begin transaction;
         reviewee_email,
         duration_seconds,
         sampling_rule_name,
+        completed_evaluation_status,
         run_id,
         run_timestamp,
         metadata_file_last_modified,
@@ -69,6 +70,7 @@ begin transaction;
             $20 as reviewee_email,
             $21 as duration_seconds,
             $22 as sampling_rule_name,
+            $23 as completed_evaluation_status,
             '{{ run_id }}' as run_id,
             current_timestamp as run_timestamp,
             metadata$file_last_modified as metadata_file_last_modified,
@@ -78,9 +80,10 @@ begin transaction;
             @{{ stage_ }} (pattern => '.*evaluations.*{{ day }}.*.csv')
     )
     {% if force_load %}
-        force = true
+        force = true;
+    {% else %}
+        ;
     {% endif %}
-    ;
     insert into {{ temp_table }}
     select object_construct_keep_null(*)
     from table(result_scan(last_query_id()));
@@ -88,4 +91,4 @@ begin transaction;
 commit;
 -- The sensor can only inspect the first cell of the first row of this last query
 select * from {{ temp_table }}
-where data <> object_construct('status', 'Copy executed with 0 files processed.');
+where data != object_construct('status', 'Copy executed with 0 files processed.');
