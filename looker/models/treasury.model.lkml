@@ -312,7 +312,7 @@ explore: fact_fx_orders {
 }
 
 explore: treasury_cash_classified {
-  label: "Treasury | Cash Classified (New)"
+  label: "Treasury | Cash Classified"
   view_label: "» Cash Classified"
   description: "Treasury Financial transactions classified"
   join: treasury_account {
@@ -519,7 +519,7 @@ explore: rpt_fx_forecast_daily {
   }
   join: treasury_cash_classified {
     from: treasury_cash_classified
-    view_label: "08. TMS Cash Classified (New)"
+    view_label: "08. TMS Cash Classified"
     type:  left_outer
     relationship: one_to_many
     sql_on:  ${rpt_fx_forecast_daily.currency} = ${treasury_cash_classified.currency}

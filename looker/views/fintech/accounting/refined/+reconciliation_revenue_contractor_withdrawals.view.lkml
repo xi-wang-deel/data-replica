@@ -111,7 +111,7 @@ view: +reconciliation_revenue_contractor_withdrawals {
     type: sum
     sql: ${fintech_revenue_lc} ;;
     value_format_name: decimal_0
-    description: "Total local currency amount from the deposit"
+    description: "Total local currency amount"
     drill_fields: [detail*]
   }
 
@@ -119,10 +119,25 @@ view: +reconciliation_revenue_contractor_withdrawals {
     type: sum
     sql: ${fintech_revenue_usd} ;;
     value_format_name: decimal_0
-    description: "Total local currency amount from the deposit"
+    description: "Total local currency amount"
     drill_fields: [detail*]
   }
 
+  measure: total_ns_amount_lc {
+    type: sum
+    sql: ${ns_amount_lc} ;;
+    value_format_name: decimal_0
+    description: "Total local currency amount from NS"
+    drill_fields: [detail*]
+  }
+
+  measure: total_ns_amount_usd {
+    type: sum
+    sql: ${ns_amount_usd} ;;
+    value_format_name: decimal_0
+    description: "Total USD amount from NS"
+    drill_fields: [detail*]
+  }
 
   measure: total_diff_usd {
     type: sum

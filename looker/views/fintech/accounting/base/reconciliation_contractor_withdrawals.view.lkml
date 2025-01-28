@@ -160,7 +160,7 @@ It can compare amounts for: margin models, deel cards (TMS amount), and deel adv
       quarter,
       year
     ]
-    sql: ${TABLE}.paid_date ;;
+    sql: ${TABLE}.paid_at ;;
     description: "withdrawal paid at date"
   }
 
