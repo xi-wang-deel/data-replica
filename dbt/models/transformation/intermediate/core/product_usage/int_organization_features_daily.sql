@@ -617,6 +617,48 @@ hr__count_direct_employees_onboarded_30d as (
     group by all
 ),
 
+hr__count_direct_employees_offboarded_30d as (
+    select
+        org.reporting_date::date as start_date,
+        org.reporting_date::date as end_date,
+        org.organization_id,
+        'hr' as feature_category,
+        'deel_hr_direct_employee_offboarding' as feature_name,
+        'count_direct_employees_offboarded_30d' as metric_name,
+        count(distinct c.contract_id) as metric_result
+    from daily_organization_spine as org
+        inner join {{ ref('int_contracts') }} as c
+            on
+                org.organization_id = c.organization_id
+                and c.contract_type_main = 'hris'
+                and date_trunc(day, c.deactivated_at) between org.reporting_date::date - 30 and org.reporting_date::date
+    group by all
+),
+
+hr__count_direct_employees_logins_30d as (
+    select
+        org.reporting_date::date as start_date,
+        org.reporting_date::date as end_date,
+        org.organization_id,
+        'hr' as feature_category,
+        'deel_hr_direct_employee_logins' as feature_name,
+        'count_direct_employee_logins_30d' as metric_name,
+        count(events.profile_event_id) as metric_result
+    from {{ ref('stg_deel_public__profile_events') }} as events
+        inner join {{ ref('stg_deel_public__profile') }} as profile
+            on events.profile_id = profile.profile_id
+        inner join {{ ref('base_profile_organization_mapping') }} as mapping
+            on profile.profile_id = mapping.profile_id
+        inner join daily_organization_spine as org
+            on
+                org.organization_id = mapping.organization_id
+                and events.created_at::date between org.reporting_date::date - 30 and org.reporting_date::date
+    where
+        events.type = 'login'
+        and profile.profile_type = 'hris_direct_employee'
+    group by all
+),
+
 hr__count_dashboard_usage_30d as (
     select
         org.reporting_date::date as start_date,
@@ -1149,6 +1191,16 @@ organization_feature_union as ( -- Union all organization feature CTE's into one
 
     select *
     from hr__count_direct_employees_onboarded_30d
+
+    union all
+
+    select *
+    from hr__count_direct_employees_offboarded_30d
+
+    union all
+
+    select *
+    from hr__count_direct_employees_logins_30d
 
     union all
 

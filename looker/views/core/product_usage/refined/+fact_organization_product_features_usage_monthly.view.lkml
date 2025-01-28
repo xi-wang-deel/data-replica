@@ -73,6 +73,8 @@ view: +fact_organization_product_features_usage_monthly {
     allowed_value: {label: "Feature: Deel HR Custom Reports" value: "deel_hr_custom_reports"}
     allowed_value: {label: "Feature: Deel HR Dashboards" value: "deel_hr_dashboards"}
     allowed_value: {label: "Feature: Deel HR Direct Employee Onboarding" value: "deel_hr_direct_employee_onboarding"}
+    allowed_value: {label: "Feature: Deel HR Direct Employee Offboarding" value: "deel_hr_direct_employee_offboarding"}
+    allowed_value: {label: "Feature: Deel HR Direct Employee Logins" value: "deel_hr_direct_employee_logins"}
     allowed_value: {label: "Feature: Deel HR Mass Editing" value: "deel_hr_mass_editing"}
     allowed_value: {label: "Feature: Deel HR Org Chart Relationships" value: "deel_hr_org_chart_relationships"}
     allowed_value: {label: "Feature: Deel HR Time Off" value: "deel_hr_time_off"}
@@ -201,6 +203,8 @@ view: +fact_organization_product_features_usage_monthly {
           when ${feature_name} = 'deel_hr_custom_reports' then 'Feature: Deel HR Custom Reports'
           when ${feature_name} = 'deel_hr_dashboards' then 'Feature: Deel HR Dashboards'
           when ${feature_name} = 'deel_hr_direct_employee_onboarding' then 'Feature: Deel HR Direct Employee Onboarding'
+          when ${feature_name} = 'deel_hr_direct_employee_offboarding' then 'Feature: Deel HR Direct Employee Offboarding'
+          when ${feature_name} = 'deel_hr_direct_employee_logins' then 'Feature: Deel HR Direct Employee Logins'
           when ${feature_name} = 'deel_hr_mass_editing' then 'Feature: Deel HR Mass Editing'
           when ${feature_name} = 'deel_hr_org_chart_relationships' then 'Feature: Deel HR Org Chart Relationships'
           when ${feature_name} = 'deel_hr_time_off' then 'Feature: Deel HR Time Off'
@@ -302,6 +306,8 @@ view: +fact_organization_product_features_usage_monthly {
           when ${output_metric_name} = 'count_custom_reports_30d' then 'Count custom reports - last 30 days'
           when ${output_metric_name} = 'count_dashboard_usage_30d' then 'Count dashboard usage - last 30 days'
           when ${output_metric_name} = 'count_direct_employees_onboarded_30d' then 'Count direct employees onboarded - last 30 days'
+          when ${output_metric_name} = 'count_direct_employees_offboarded_30d' then 'Count direct employees offboarded - last 30 days'
+          when ${output_metric_name} = 'count_direct_employee_logins_30d' then 'Count direct employees logins - last 30 days'
           when ${output_metric_name} = 'count_mass_edits_30d' then 'Count mass edits - last 30 days'
           when ${output_metric_name} = 'ratio_relationships_to_workers_30d' then '% Ratio relationships to workers - last 30 days'
           when ${output_metric_name} = 'pct_active_workers_requested_time_off_30d' then '% Active workers requested time off - last 30 days'
