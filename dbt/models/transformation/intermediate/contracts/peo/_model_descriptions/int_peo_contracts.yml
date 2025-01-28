@@ -1710,6 +1710,10 @@ models:
         description: |
           {{ doc("int_contract_terminations__termination_impact") }}
 
+      - name: is_sensitive
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_flows__is_sensitive") }}
+
       - name: citizen_status_text
         description: |
           {{ doc("int_peo_contracts__citizen_status_text") }}

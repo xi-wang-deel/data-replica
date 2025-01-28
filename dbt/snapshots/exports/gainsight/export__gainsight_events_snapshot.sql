@@ -27,6 +27,7 @@
             ft.type,
             ft.hrx_actionable_step,
             ft.request_step__reason,
+            ft.is_sensitive,
             fec.employment_country,
             fec.worker_profile_id as employee_profile_id,
             ft.desired_end_date,
@@ -61,22 +62,25 @@
 
     ic_terminations as (
         select
-            organization_id,
-            client_profile_id as profile_id,
-            termination_id as tech_id,
-            contract_oid,
-            contract_country as country,
-            worker_profile_id as contractor_profile_id,
-            termination_reason,
-            expected_end_date,
-            is_termination_addressable as is_addressable,
-            is_shielded,
-            termination_created_at as created_at
-        from {{ ref('int_contracts') }}
+            int_contracts.organization_id,
+            int_contracts.client_profile_id as profile_id,
+            int_contracts.termination_id as tech_id,
+            int_contracts.contract_oid,
+            int_contracts.contract_country as country,
+            int_contracts.worker_profile_id as contractor_profile_id,
+            int_contracts.termination_reason,
+            int_contracts.expected_end_date,
+            int_contracts.is_termination_addressable as is_addressable,
+            int_contracts.is_shielded,
+            int_contracts.termination_created_at as created_at,
+            peo_contracts.is_sensitive
+        from {{ ref('int_contracts') }} as int_contracts
+        left join {{ ref('int_peo_contracts') }} as peo_contracts
+            on int_contracts.contract_id = peo_contracts.contract_id
         where
-            contract_type_main = 'ic'
-            and termination_id is not null
-            and coalesce(expected_end_date, end_date) is not null -- A termination_id can be assigned even when there's no termination request
+            int_contracts.contract_type_main = 'ic'
+            and int_contracts.termination_id is not null
+            and coalesce(int_contracts.expected_end_date, int_contracts.end_date) is not null -- A termination_id can be assigned even when there's no termination request
 
     ),
 
@@ -456,7 +460,8 @@
                 'Contractor Profile ID', it.contractor_profile_id,
                 'Contract OID', it.contract_oid,
                 'Termination Reason', it.termination_reason,
-                'Completion Date', it.expected_end_date
+                'Completion Date', it.expected_end_date,
+                'Sensitive Termination', it.is_sensitive
             ) as meta_data
         from ic_terminations as it
         where
@@ -479,7 +484,8 @@
                 'Contractor Profile ID', it.contractor_profile_id,
                 'Contract OID', it.contract_oid,
                 'Termination Reason', it.termination_reason,
-                'Completion Date', it.expected_end_date
+                'Completion Date', it.expected_end_date,
+                'Sensitive Termination', it.is_sensitive
             ) as meta_data
         from ic_terminations as it
         where
@@ -502,7 +508,8 @@
                 'Contractor Profile ID', it.contractor_profile_id,
                 'Contract OID', it.contract_oid,
                 'Termination Reason', it.termination_reason,
-                'Completion Date', it.expected_end_date
+                'Completion Date', it.expected_end_date,
+                'Sensitive Termination', it.is_sensitive
             ) as meta_data
         from ic_terminations as it
         where
@@ -525,7 +532,8 @@
                 'Contractor Profile ID', it.contractor_profile_id,
                 'Contract OID', it.contract_oid,
                 'Termination Reason', it.termination_reason,
-                'Completion Date', it.expected_end_date
+                'Completion Date', it.expected_end_date,
+                'Sensitive Termination', it.is_sensitive
             ) as meta_data
         from ic_terminations as it
         where
@@ -549,7 +557,8 @@
                 'Employee Profile ID', et.employee_profile_id,
                 'Contract OID', et.contract_oid,
                 'Ending Type', et.type,
-                'Termination Reason', et.request_step__reason
+                'Termination Reason', et.request_step__reason,
+                'Sensitive Termination', et.is_sensitive
             ) as meta_data
         from eor_terminations as et
         where et.is_addressable = true
@@ -571,7 +580,8 @@
                 'Employee Profile ID', et.employee_profile_id,
                 'Contract OID', et.contract_oid,
                 'Ending Type', et.type,
-                'Termination Reason', et.request_step__reason
+                'Termination Reason', et.request_step__reason,
+                'Sensitive Termination', et.is_sensitive
             ) as meta_data
         from eor_terminations as et
         where et.is_addressable = false
@@ -592,7 +602,8 @@
                 'Ending Type', et.type,
                 'Country', et.employment_country,
                 'Employee Profile ID', et.employee_profile_id,
-                'Contract OID', et.contract_oid
+                'Contract OID', et.contract_oid,
+                'Sensitive Termination', et.is_sensitive
             ) as meta_data
         from eor_terminations as et
         where et.hrx_actionable_step = 'AWAITING_EX_REVIEW'
@@ -613,7 +624,8 @@
                 'Country', et.employment_country,
                 'Actual End Date', et.end_date::date,
                 'Employee Profile ID', et.employee_profile_id,
-                'Contract OID', et.contract_oid
+                'Contract OID', et.contract_oid,
+                'Sensitive Termination', et.is_sensitive
             ) as meta_data
         from eor_terminations as et
         where et.status = 'COMPLETED'
@@ -633,7 +645,8 @@
                 'Ending Type', et.type,
                 'Country', et.employment_country,
                 'Employee Profile ID', et.employee_profile_id,
-                'Contract OID', et.contract_oid
+                'Contract OID', et.contract_oid,
+                'Sensitive Termination', et.is_sensitive
             ) as meta_data
         from eor_terminations as et
         where et.status = 'CANCELLED'

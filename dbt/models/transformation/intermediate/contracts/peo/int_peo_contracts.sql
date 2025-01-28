@@ -414,7 +414,9 @@ final as (
         coalesce(base_contracts.created_at = first_act.org_first_peo_contract_created_at, false) as is_org_first_peo_contract_created,
 
         qle_docs.deel_contract_id is not null as is_qle_compliance_doc_submitted,
+        peo_terminations.is_sensitive,
 
+        -- Timestamp
         i9sec1.i9_section_1_approved_at,
         i9sec1.i9_section_1_rejected_at,
         pfua.address_updated_at,
@@ -488,6 +490,8 @@ final as (
             on base_contracts.peo_contract_id = sow.peo_contract_id
         left join {{ ref('stg_deel_public__scopes') }} as scopes
             on sow.scope_id = scopes.scope_of_work_id
+        left join {{ ref('stg_deel_peo__peo_employee_terminations') }} as peo_terminations
+            on base_contracts.peo_contract_id = peo_terminations.peo_contract_id
 
 )
 
