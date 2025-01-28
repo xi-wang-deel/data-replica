@@ -34,6 +34,12 @@ view: paid_channels_subregion_sqo_targets {
     type: string
     sql: ${TABLE}."DEEL_REGION" ;;
   }
+
+  dimension: primary_product_code {
+    type: string
+    sql: ${TABLE}."PRIMARY_PRODUCT_CODE" ;;
+  }
+
 #}
 
 ##################
