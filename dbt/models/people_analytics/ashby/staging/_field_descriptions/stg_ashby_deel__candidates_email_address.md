@@ -1,5 +1,9 @@
 # stg_ashby_deel__candidates_email_address
 
+{% docs stg_ashby_deel__candidates_email_address__unique_key %}
+The surrogate of email address and candidate id
+{% enddocs %}
+
 {% docs stg_ashby_deel__candidates_email_address__organization_id %}
 The ID of the organization
 {% enddocs %}

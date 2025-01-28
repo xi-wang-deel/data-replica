@@ -9,7 +9,7 @@ models:
     columns:
       - name: unique_key
         description: |
-          .
+          {{ doc("stg_ashby_deel__candidates_email_address__unique_key") }}
         data_tests:
           - unique
           - not_null

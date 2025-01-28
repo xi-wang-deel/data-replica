@@ -1,0 +1,76 @@
+version: 2
+
+models:
+  - name: stg_ashby_deel__offers_version
+    config:
+      group: people
+    description: |
+      This staging file is for preparing the ashby_data_share.shares.offer_version source for downstream data modeling.
+    columns:
+      - name: offer_version_id
+        description: |
+          {{ doc("stg_ashby_deel__offers_version__offer_version_id") }}
+        data_tests:
+          - unique
+          - not_null
+          
+      - name: organization_id
+        description: |
+          {{ doc("stg_ashby_deel__offers_version__organization_id") }}
+      
+      - name: offer_id
+        description: |
+          {{ doc("stg_ashby_deel__offers_version__offer_id") }}
+      
+      - name: author_id
+        description: |
+          {{ doc("stg_ashby_deel__offers_version__author_id") }}
+      
+      - name: imported_id
+        description: |
+          {{ doc("stg_ashby_deel__offers_version__imported_id") }}
+      
+      - name: skip_approval_set_by_user_id
+        description: |
+          {{ doc("stg_ashby_deel__offers_version__skip_approval_set_by_user_id") }}
+      
+      - name: opening_id
+        description: |
+          {{ doc("stg_ashby_deel__offers_version__opening_id") }}
+      
+      - name: decided_at
+        description: |
+          {{ doc("stg_ashby_deel__offers_version__decided_at") }}
+      
+      - name: acceptance_status
+        description: |
+          {{ doc("stg_ashby_deel__offers_version__acceptance_status") }}
+      
+      - name: currency_display
+        description: |
+          {{ doc("stg_ashby_deel__offers_version__currency_display") }}
+      
+      - name: approval_status
+        description: |
+          {{ doc("stg_ashby_deel__offers_version__approval_status") }}
+      
+      - name: number_format_locale
+        description: |
+          {{ doc("stg_ashby_deel__offers_version__number_format_locale") }}
+      
+      - name: imported_version_number
+        description: |
+          {{ doc("stg_ashby_deel__offers_version__imported_version_number") }}
+      
+      - name: offer_version_updated_at
+        description: |
+          {{ doc("stg_ashby_deel__offers_version__offer_version_updated_at") }}
+      
+      - name: offer_version_created_at
+        description: |
+          {{ doc("stg_ashby_deel__offers_version__offer_version_created_at") }}
+      
+      - name: custom_fields
+        description: |
+          {{ doc("stg_ashby_deel__offers_version__custom_fields") }}
+      

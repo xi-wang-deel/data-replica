@@ -27,9 +27,9 @@ models:
         description: |
           {{ doc("stg_ashby_deel__candidates_data__candidate_data_created_at") }}
       
-      - name: candidate_data_name
+      - name: candidate_name
         description: |
-          {{ doc("stg_ashby_deel__candidates_data__candidate_data_name") }}
+          {{ doc("stg_ashby_deel__candidates_data__candidate_name") }}
       
       - name: organization_id
         description: |

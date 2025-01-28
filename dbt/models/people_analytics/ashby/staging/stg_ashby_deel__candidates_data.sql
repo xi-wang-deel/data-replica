@@ -18,7 +18,7 @@ with final as (
         source_id,
         candidate_data_updated_at,
         candidate_data_created_at,
-        candidate_data_name,
+        candidate_data_name as candidate_name,
         organization_id,
         last_company_employer_id,
         resume_id,

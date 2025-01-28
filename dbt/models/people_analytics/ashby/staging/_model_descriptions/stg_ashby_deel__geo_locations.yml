@@ -11,6 +11,9 @@ models:
       - name: geo_location_id
         description: |
           {{ doc("stg_ashby_deel__geo_locations__geo_location_id") }}
+        data_tests:
+          - unique
+          - not_null
       
       - name: provider_location_id
         description: |

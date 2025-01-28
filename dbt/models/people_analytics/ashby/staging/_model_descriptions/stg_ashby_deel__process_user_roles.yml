@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: stg_ashby_deel__process_user_roles
+    config:
+      group: people
+    description: |
+      This staging file is for preparing the ashby_data_share.shares.process_user_roles source for downstream data modeling.
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_ashby_deel__process_user_roles__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+          
+      - name: user_id
+        description: |
+          {{ doc("stg_ashby_deel__process_user_roles__user_id") }}
+      
+      - name: process_id
+        description: |
+          {{ doc("stg_ashby_deel__process_user_roles__process_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_ashby_deel__process_user_roles__organization_id") }}
+      
+      - name: process_role_type_id
+        description: |
+          {{ doc("stg_ashby_deel__process_user_roles__process_role_type_id") }}
+      

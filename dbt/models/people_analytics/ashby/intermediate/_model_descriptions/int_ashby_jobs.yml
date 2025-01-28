@@ -1,0 +1,138 @@
+version: 2
+
+models:
+  - name: int_ashby_jobs
+    config:
+      group: people
+    description: |
+      Intermediate model of the Jobs. Each row is a combination of the stored Job record in Ashby with a 
+      hiring role. So a job id can have multiple rows, as a job can have multiple people responsible
+      for hiring, e.g., Sourcer, Hiring Manager, Recruiter.
+    
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc('int_ashby_jobs__unique_key') }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: job_id
+        description: |
+          {{ doc('stg_ashby_deel__jobs__job_id') }}
+      
+      - name: author_id
+        description: |
+          {{ doc('stg_ashby_deel__jobs__author_id') }}
+
+      - name: job_title
+        description: |
+          {{ doc('stg_ashby_deel__jobs__job_title') }}
+
+      - name: team_name
+        description: |
+          {{ doc('stg_ashby_deel__teams__team_name') }}
+
+      - name: author_global_role
+        description: |
+          {{ doc('stg_ashby_deel__app_users__global_role') }}
+
+      - name: job_location
+        description: |
+          {{ doc("stg_ashby_deel__org_locations__org_location_name") }}
+
+      - name: close_reason_text
+        description: |
+          {{ doc("stg_ashby_deel__close_job_reasons__reason_text") }}
+
+      - name: employment_type
+        description: |
+          {{ doc('stg_ashby_deel__jobs__employment_type') }}
+
+      - name: job_status
+        description: |
+          {{ doc('stg_ashby_deel__jobs__job_status') }}
+
+      - name: is_job_confidential
+        description: |
+          {{ doc('stg_ashby_deel__jobs__is_confidential') }}
+
+      - name: job_created_at
+        description: |
+          {{ doc('stg_ashby_deel__jobs__job_created_at') }}
+
+      - name: job_updated_at
+        description: |
+          {{ doc('stg_ashby_deel__jobs__job_updated_at') }}
+
+      - name: opened_at
+        description: |
+          {{ doc('stg_ashby_deel__jobs__opened_at') }}
+
+      - name: closed_at
+        description: |
+          {{ doc('stg_ashby_deel__jobs__closed_at') }}
+
+      - name: days_until_closed
+        description: |
+          {{ doc('int_ashby_jobs__days_until_closed') }}
+
+      - name: days_until_archived
+        description: |
+          {{ doc('int_ashby_jobs__days_until_archived') }}
+
+      - name: days_job_is_open
+        description: |
+          {{ doc('int_ashby_jobs__days_job_is_open') }}
+
+      - name: was_job_opened
+        description: |
+          {{ doc('int_ashby_jobs__was_job_opened') }}
+
+      - name: was_job_filled
+        description: |
+          {{ doc('int_ashby_jobs__was_job_filled') }}
+
+      - name: last_application_created_at
+        description: |
+          {{ doc('int_ashby_jobs__last_application_created_at') }}
+
+      - name: total_number_of_candidates
+        description: |
+          {{ doc('int_ashby_jobs__total_number_of_candidates') }}
+
+      - name: number_of_active_candidates
+        description: |
+          {{ doc('int_ashby_jobs__number_of_active_candidates') }}
+
+      - name: author_global_role
+        description: |
+          {{ doc('stg_ashby_deel__app_users__global_role') }}
+
+      - name: is_confidential
+        description: |
+          {{ doc('stg_ashby_deel__jobs__is_confidential') }}
+
+      - name: parent_team_name
+        description: |
+          {{ doc('int_ashby_jobs__parent_team_name') }}
+
+      - name: author_name
+        description: |
+          {{ doc('int_ashby_jobs__author_name') }}
+
+      - name: job_user_id
+        description: |
+          {{ doc('int_ashby_jobs__job_user_id') }}
+
+      - name: deeler_hiring_role
+        description: |
+          {{ doc('int_ashby_jobs__deeler_hiring_role') }}
+
+      - name: deeler_email
+        description: |
+          {{ doc('int_ashby_jobs__deeler_email') }}
+
+      - name: deeler_name
+        description: |
+          {{ doc('int_ashby_jobs__deeler_name') }}

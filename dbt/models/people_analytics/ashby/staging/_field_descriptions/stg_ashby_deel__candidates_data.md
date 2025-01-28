@@ -16,7 +16,7 @@ When the candidate data was last updated
 When the candidate data was created
 {% enddocs %}
 
-{% docs stg_ashby_deel__candidates_data__candidate_data_name %}
+{% docs stg_ashby_deel__candidates_data__candidate_name %}
 The name of the candidate
 {% enddocs %}
 

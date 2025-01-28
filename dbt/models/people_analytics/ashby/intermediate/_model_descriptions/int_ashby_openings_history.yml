@@ -1,0 +1,89 @@
+version: 2
+
+models:
+  - name: int_ashby_openings_history
+    config:
+      group: people
+    description: |
+      Intermediate model of the Openings, enriched with internal roles in the hiring information.
+      Each row is a opening id, i.e., a stage of an opening
+    
+    columns:
+      - name: opening_history_id
+        description: |
+          {{ doc('stg_ashby_deel__openings_history__opening_history_id') }}
+        data_tests:
+          - unique
+          - not_null
+          
+      - name: opening_id
+        description: |
+          {{ doc('stg_ashby_deel__openings_history__opening_id') }}
+
+      - name: state_changed_by_user_id
+        description: |
+          {{ doc('stg_ashby_deel__openings_history__state_changed_by_user_id') }}
+
+      - name: author_id
+        description: |
+          {{ doc("int_ashby_openings_history__author_id") }}
+
+      - name: author_name
+        description: |
+          {{ doc("int_ashby_openings_history__author_name") }}
+
+      - name: author_global_role
+        description: |
+          {{ doc("int_ashby_openings_history__author_global_role") }}
+
+      - name: state_changed_by
+        description: |
+          {{ doc("int_ashby_openings_history__state_changed_by") }}
+
+      - name: state_changed_by_global_role
+        description: |
+          {{ doc("int_ashby_openings_history__state_changed_by_global_role") }}
+
+      - name: opening_last_state
+        description: |
+          {{ doc("int_ashby_openings_history__opening_last_state") }}
+
+      - name: opening_state
+        description: |
+          {{ doc("int_ashby_openings_history__opening_state") }}
+
+      - name: close_reason_text
+        description: |
+          {{ doc("stg_ashby_deel__close_job_reasons__reason_text") }}
+
+      - name: sequence_number
+        description: |
+          {{ doc("int_ashby_openings_history__sequence_number") }}
+
+      - name: opening_history_created_at
+        description: |
+          {{ doc('stg_ashby_deel__openings_history__opening_history_created_at') }}
+
+      - name: opening_history_updated_at
+        description: |
+          {{ doc('stg_ashby_deel__openings_history__opening_history_updated_at') }}
+
+      - name: state_changed_at
+        description: |
+          {{ doc('stg_ashby_deel__openings_history__state_changed_at') }}
+
+      - name: opening_created_at
+        description: |
+          {{ doc('stg_ashby_deel__openings__opening_created_at') }}
+
+      - name: opening_updated_at
+        description: |
+          {{ doc('stg_ashby_deel__openings__opening_updated_at') }}
+
+      - name: opened_at
+        description: |
+          {{ doc('stg_ashby_deel__openings__opened_at') }}
+
+      - name: closed_at
+        description: |
+          {{ doc('stg_ashby_deel__openings__closed_at') }}

@@ -1,0 +1,168 @@
+version: 2
+
+models:
+  - name: int_ashby_applications_history
+    config:
+      group: people
+    description: |
+      Intermediate model of the Applications History, enriched with candidate's and job's fields. Each row is an application history, that is, a stage of an application
+    
+    columns:
+      - name: application_history_id
+        description: |
+          {{ doc('stg_ashby_deel__applications_history__application_history_id') }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: application_id
+        description: |
+          {{ doc('stg_ashby_deel__applications_history__application_id') }}
+
+      - name: candidate_id
+        description: |
+          {{ doc('stg_ashby_deel__applications__candidate_id') }}
+
+      - name: job_id
+        description: |
+          {{ doc('stg_ashby_deel__applications__job_id') }}
+
+      - name: candidate_name
+        description: |
+          {{ doc("stg_ashby_deel__candidates_data__candidate_name") }}
+
+      - name: candidate_city_name
+        description: |
+          {{ doc("int_ashby_candidates__candidate_city_name") }}
+
+      - name: candidate_region_name
+        description: |
+          {{ doc("int_ashby_candidates__candidate_region_name") }}
+
+      - name: candidate_country_name
+        description: |
+          {{ doc("int_ashby_candidates__candidate_country_name") }}
+
+      - name: candidate_last_company
+        description: |
+          {{ doc("stg_ashby_deel__candidates_data__last_company_name") }}
+      
+      - name: candidate_last_position
+        description: |
+          {{ doc("stg_ashby_deel__candidates_data__last_position_name") }}
+
+      - name: source_title
+        description: |
+          {{ doc('stg_ashby_deel__sources__source_title') }}
+
+      - name: source_type_title
+        description: |
+          {{ doc('stg_ashby_deel__source_types__source_type_title') }}
+
+      - name: job_title
+        description: |
+          {{ doc('stg_ashby_deel__jobs__job_title') }}
+
+      - name: previous_job_title
+        description: |
+          {{ doc('int_ashby_applications_history__previous_job_title') }}
+
+      - name: job_team_name
+        description: |
+          {{ doc('stg_ashby_deel__teams__team_name') }}
+
+      - name: employment_type
+        description: |
+          {{ doc('stg_ashby_deel__jobs__employment_type') }}
+
+      - name: process_status
+        description: |
+          {{ doc('stg_ashby_deel__applications__process_status') }}
+
+      - name: job_status
+        description: |
+          {{ doc('stg_ashby_deel__jobs__job_status') }}
+
+      - name: application_status
+        description: |
+          {{ doc('stg_ashby_deel__applications__application_status') }}
+
+      - name: interview_stage_title
+        description: |
+          {{ doc('stg_ashby_deel__interview_stages__interview_stage_title') }}
+
+      - name: interview_stage_type
+        description: |
+          {{ doc('stg_ashby_deel__interview_stages__stage_type') }}
+
+      - name: previous_interview_stage_title
+        description: |
+          {{ doc('int_ashby_applications_history__previous_interview_stage_title') }}
+
+      - name: previous_interview_stage_type
+        description: |
+          {{ doc('int_ashby_applications_history__previous_interview_stage_type') }}
+
+      - name: archive_reason_type
+        description: |
+          {{ doc('stg_ashby_deel__archive_reasons__reason_type') }}
+
+      - name: archive_reason_text
+        description: |
+          {{ doc('stg_ashby_deel__archive_reasons__archive_reason_text') }}
+
+      - name: sequence_number
+        description: |
+          {{ doc('stg_ashby_deel__applications_history__sequence_number') }}
+
+      - name: days_in_stage
+        description: |
+          {{ doc('int_ashby_applications_history__days_in_stage') }}
+
+      - name: total_days_application
+        description: |
+          {{ doc('int_ashby_applications_history__total_days_application') }}
+
+      - name: avg_recommendation
+        description: |
+          {{ doc('int_ashby_applications_history__avg_recommendation') }}
+
+      - name: has_job_changed
+        description: |
+          {{ doc('int_ashby_applications_history__has_job_changed') }}
+
+      - name: is_transfer
+        description: |
+          {{ doc('stg_ashby_deel__applications_history__is_transfer') }}
+
+      - name: is_job_confidential
+        description: |
+          {{ doc('stg_ashby_deel__jobs__is_confidential') }}
+
+      - name: has_job_title_changed
+        description: |
+          {{ doc('int_ashby_applications_history__has_job_title_changed') }}
+
+      - name: is_application_current_stage
+        description: |
+          {{ doc('int_ashby_applications_history__is_application_current_stage') }}
+
+      - name: application_history_created_at
+        description: |
+          {{ doc('stg_ashby_deel__applications_history__application_history_created_at') }}
+
+      - name: application_history_updated_at
+        description: |
+          {{ doc('stg_ashby_deel__applications_history__application_history_updated_at') }}
+
+      - name: entered_stage_at
+        description: |
+          {{ doc('stg_ashby_deel__applications_history__entered_stage_at') }}
+
+      - name: left_stage_at
+        description: |
+          {{ doc('stg_ashby_deel__applications_history__left_stage_at') }}
+
+      - name: application_created_at
+        description: |
+          {{ doc('stg_ashby_deel__applications__application_created_at') }}

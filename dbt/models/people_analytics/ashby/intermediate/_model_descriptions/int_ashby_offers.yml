@@ -1,0 +1,133 @@
+version: 2
+
+models:
+  - name: int_ashby_offers
+    config:
+      group: people
+    description: |
+      Intermediate model of Offers. Each row is a version of an offer made to the candidate
+    
+    columns:
+      - name: offer_version_id
+        description: |
+          {{ doc("int_ashby_offers__offer_version_id") }}
+        data_tests:
+          - unique
+          - not_null
+          
+      - name: offer_id
+        description: |
+          {{ doc("stg_ashby_deel__offers__offer_id") }}
+          
+      - name: offer_version_created_at
+        description: |
+          {{ doc("int_ashby_offers__offer_version_created_at") }}
+          
+      - name: candidate_email
+        description: |
+          {{ doc("int_ashby_offers__candidate_email") }}
+          
+      - name: candidate_name
+        description: |
+          {{ doc("int_ashby_offers__candidate_name") }}
+           
+      - name: country
+        description: |
+          {{ doc("int_ashby_offers__country") }}
+          
+      - name: job_title
+        description: |
+          {{ doc("stg_ashby_deel__jobs__job_title") }}
+
+      - name: manager
+        description: |
+          {{ doc("int_ashby_offers__manager") }}
+
+      - name: offer_decided_at
+        description: |
+          {{ doc("stg_ashby_deel__offers__offer_decided_at") }}
+  
+      - name: offer_expiration_date
+        description: |
+          {{ doc("int_ashby_offers__offer_expiration_date") }}
+      
+      - name: is_people_manager
+        description: |
+          {{ doc("int_ashby_offers__is_people_manager") }}
+      
+      - name: offer_acceptance_status
+        description: |
+          {{ doc("stg_ashby_deel__offers__offer_acceptance_status") }}
+      
+      - name: offer_created_at
+        description: |
+          {{ doc("stg_ashby_deel__offers__offer_created_at") }}
+      
+      - name: offer_updated_at
+        description: |
+          {{ doc("stg_ashby_deel__offers__offer_updated_at") }}
+      
+      - name: worker_id
+        description: |
+          {{ doc("int_ashby_offers__worker_id") }}
+      
+      - name: split
+        description: |
+          {{ doc("int_ashby_offers__split") }}
+      
+      - name: ote_value
+        description: |
+          {{ doc("int_ashby_offers__ote_value") }}
+      
+      - name: salary_value
+        description: |
+          {{ doc("int_ashby_offers__salary_value") }}
+      
+      - name: salary_currency
+        description: |
+          {{ doc("int_ashby_offers__salary_currency") }}
+      
+      - name: ote_currency
+        description: |
+          {{ doc("int_ashby_offers__ote_currency") }}
+      
+      - name: was_start_date_modified
+        description: |
+          {{ doc("int_ashby_offers__was_start_date_modified") }}
+      
+      - name: was_salary_value_modified
+        description: |
+          {{ doc("int_ashby_offers__was_salary_value_modified") }}
+      
+      - name: was_employment_type_modified
+        description: |
+          {{ doc("int_ashby_offers__was_employment_type_modified") }}
+      
+      - name: was_job_title_modified
+        description: |
+          {{ doc("int_ashby_offers__was_job_title_modified") }}
+      
+      - name: is_current_offer
+        description: |
+          {{ doc("int_ashby_offers__is_current_offer") }}
+      
+      - name: employment_type
+        description: |
+          {{ doc("int_ashby_offers__employment_type") }}
+      
+      - name: department
+        description: |
+          {{ doc("int_ashby_offers__department") }}
+      
+      - name: start_date
+        description: |
+          {{ doc("int_ashby_offers__start_date") }}
+      
+      - name: offer_version
+        description: |
+          {{ doc("int_ashby_offers__offer_version") }}
+      
+      - name: application_id
+        description: |
+          {{ doc("stg_ashby_deel__offers__application_id") }}
+      

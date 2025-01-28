@@ -30,3 +30,10 @@ sources:
       - name: job_posting
       - name: scorecard_submission
       - name: scorecard_form_definition
+      - name: offer_version
+      - name: offer
+      - name: org_location
+      - name: close_job_reason
+      - name: process_role_type
+      - name: process_user_roles
+      - name: job_user_roles
