@@ -75,6 +75,17 @@ view: +outreach_emails {
       drill_fields: [drill_down_set*]
   }
 
+  measure: total_emails_delivered {
+    group_label: "Count"
+    label: "# Emails Delivered"
+    description: "Count distinct of Email ID that were delivered (delivered, opened and replied)"
+    type: count_distinct
+    sql: ${email_id}  ;;
+    filters: [state: "delivered, opened, replied"]
+    value_format_name: decimal_0
+    drill_fields: [drill_down_set*]
+  }
+
   measure: total_emails_opened {
     group_label: "Count"
     description: "Count distinct of Email ID when Email has Opened_at is not null"
@@ -89,18 +100,40 @@ view: +outreach_emails {
     group_label: "Count"
     description: "Count distinct of Email ID when Email has Bounce_at is not null"
     label: "# Emails Bounced"
+    type: count_distinct
+    sql: ${email_id};;
+    filters: [is_bounced: "yes"]
+    value_format_name: decimal_0
+    drill_fields: [drill_down_set*]
+  }
+
+  measure: sum_clicks_per_email {
+    group_label: "Count"
+    description: "Sum of click per Email ID"
+    label: "# Sum Clicks per Email"
     type: sum
-    sql: case when ${is_bounced} then 1 else 0 end;;
+    sql: ${click_count};;
+    value_format_name: decimal_0
+    drill_fields: [drill_down_set*]
+  }
+
+  measure: avg_clicks_per_email {
+    group_label: "Count"
+    description: "Avg of click per Email ID"
+    label: "# Avg Clicks per Email"
+    type: average
+    sql: ${click_count};;
     value_format_name: decimal_0
     drill_fields: [drill_down_set*]
   }
 
   measure: total_emails_clicks {
     group_label: "Count"
-    description: "Sum of click per Email ID"
-    label: "# Email Clicks"
-    type: sum
-    sql: ${click_count};;
+    description: "Count distinct of Email ID at least one click count"
+    label: "# Clicked Emails"
+    type: count_distinct
+    sql: ${email_id};;
+    filters: [click_count: ">0"]
     value_format_name: decimal_0
     drill_fields: [drill_down_set*]
   }
@@ -109,12 +142,52 @@ view: +outreach_emails {
     group_label: "Count"
     description: "Count distinct of Email ID when Email has Replied_at is not null"
     label: "# Emails Replied"
-    type: sum
-    sql: case when ${is_replied} then 1 else 0 end;;
+    type: count_distinct
+    sql: ${email_id};;
+    filters: [is_replied: "yes"]
     value_format_name: decimal_0
     drill_fields: [drill_down_set*]
   }
 
+  measure: bounce_rate {
+    group_label: "Ratios"
+    description: "% of emails that were Bounced"
+    label: "% Bounce Rate"
+    type: number
+    sql: ${total_emails_bounced}/nullif((${total_emails_bounced}+${total_emails_delivered}),0) ;;
+    value_format_name: percent_2
+    drill_fields: [drill_down_set*]
+  }
+
+  measure: open_rate {
+    group_label: "Ratios"
+    description: "% of emails that were Opened"
+    label: "% Open Rate"
+    type: number
+    sql: ${total_emails_opened}/nullif(${total_emails_delivered},0) ;;
+    value_format_name: percent_2
+    drill_fields: [drill_down_set*]
+  }
+
+  measure: reply_rate {
+    group_label: "Ratios"
+    description: "% of emails that were Replied"
+    label: "% Reply Rate"
+    type: number
+    sql: ${total_emails_replied}/nullif(${total_emails_delivered},0) ;;
+    value_format_name: percent_2
+    drill_fields: [drill_down_set*]
+  }
+
+  measure: click_rate {
+    group_label: "Ratios"
+    description: "% of emails that were Bounced"
+    label: "% Click Rate"
+    type: number
+    sql: ${total_emails_clicks}/nullif(${total_emails_delivered},0) ;;
+    value_format_name: percent_2
+    drill_fields: [drill_down_set*]
+  }
 
   set: drill_down_set {
     fields: [
@@ -123,7 +196,7 @@ view: +outreach_emails {
       salesforce_user_id.segment,
       salesforce_user_id.manager_name,
       salesforce_user_id.name,
-
+      outreach_email_url,
       emailed_to,
       subject,
       is_bounced,
