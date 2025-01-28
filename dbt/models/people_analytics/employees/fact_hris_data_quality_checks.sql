@@ -133,7 +133,7 @@ For the columns that can have null values, be aware to use equal_null function i
 ("state_code", "state_province",""),
 ("termination_details", "hris_termination_additional_details",""),
 ("termination_impact", "termination_impact","not(equal_null(lower(trim(ssot_value)),lower(trim(hris_value))))"),
-("termination_reason_code", "termination_reason",""),
+("termination_reason_code", "termination_reason","not(equal_null(lower(trim(ssot_value)),lower(trim(hris_value))))"),
 ("termination_type", "termination_type","not(equal_null(lower(trim(ssot_value)),lower(trim(hris_value))))"),
 ("work_email", "work_email","lower(trim(ssot_value)) != lower(trim(hris_value))"),
 ("worker_number", "worker_id",""),
