@@ -367,5 +367,6 @@ sources:
       - name: implementation_monday_boards
       - name: implementation_monday_tasks
       - name: hris_custom_field_values
+      - name: hiring_salary_insight_reports
       - name: implementation_tasks
       - name: implementation_steps
