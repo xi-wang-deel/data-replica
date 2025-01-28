@@ -21,6 +21,8 @@ include: "/looker/views/core/utilities/*/*dim_country.view.lkml"
 include: "/looker/views/deel_growth/salesforce/*/*salesforce_users.view.lkml"
 include: "/looker/views/deel_growth/salesforce/*/*customer_success_manager.view.lkml"
 
+include: "/looker/views/fintech/payments/*/*payment_issues.view.lkml"
+
 include: "/looker/views/onboarding/*/dim_organization_all_document_status.view.lkml"
 include: "/looker/views/onboarding/*/dim_signup_and_onboarding_entities.view.lkml"
 
@@ -417,6 +419,14 @@ explore: fact_ops_workbench_tasks {
              fact_ops_workbench_process_steps.process_name,
              fact_ops_workbench_process_steps.team_name]
     sql_on: ${fact_ops_workbench_tasks.task_id} = ${fact_ops_workbench_process_steps.task_id};;
+  }
+  join: payment_issues {
+    view_label: "Payment Issues"
+    relationship: many_to_one
+    sql_on: ${fact_ops_workbench_tasks.source_id} = ${payment_issues.payment_issue_id} ;;
+    fields: [
+      is_eligible_for_provisional_credit
+    ]
   }
 }
 

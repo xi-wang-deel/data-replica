@@ -183,9 +183,13 @@ view: payment_issues {
   }
 
   dimension: is_eligible_for_provisional_credit {
-    type: yesno
-    sql: ${TABLE}.is_eligible_for_provisional_credit ;;
-    description: "True if payment is eligible for provisional credit."
+    type: string
+    sql:  case
+            when ${TABLE}.is_eligible_for_provisional_credit = true then 'Yes'
+            when ${TABLE}.is_eligible_for_provisional_credit = false then 'No' end  ;;
+    description: "True if payment is eligible for provisional credit.
+                  False if payment is not eligible.
+                  Null when no decision has been taken regarding provisional credit"
   }
 
   dimension_group: issue_created {
