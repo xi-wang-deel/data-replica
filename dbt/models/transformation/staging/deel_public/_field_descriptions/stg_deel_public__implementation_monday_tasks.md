@@ -40,6 +40,10 @@ Task will be visible to client or not
 Task due date
 {% enddocs %}
 
+{% docs stg_deel_public__implementation_monday_tasks__completed_at %}
+Task completed at timestamp
+{% enddocs %}
+
 {% docs stg_deel_public__implementation_monday_tasks__last_sync_at %}
 Last time it was synced with Monday
 {% enddocs %}

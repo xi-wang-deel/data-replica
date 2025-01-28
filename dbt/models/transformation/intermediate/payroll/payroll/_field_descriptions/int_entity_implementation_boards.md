@@ -76,6 +76,10 @@ Last time task was synced with Monday
 Record creation timestamp for the task
 {% enddocs %}
 
+{% docs int_entity_implementation_boards__task_completed_at %}
+Record completed timestamp of the task
+{% enddocs %}
+
 {% docs int_entity_implementation_boards__task_updated_at %}
 Record last updated timestamp for the task
 {% enddocs %}

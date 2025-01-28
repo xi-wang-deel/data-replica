@@ -27,6 +27,7 @@ with final as (
 
         -- Timestamps
         due_at,
+        completed_at,
         last_sync_at,
         created_at,
         updated_at

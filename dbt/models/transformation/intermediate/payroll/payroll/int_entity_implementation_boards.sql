@@ -40,6 +40,7 @@ with final as (
         boards.created_at as board_created_at,
         boards.updated_at as board_updated_at,
         tasks.due_at as task_due_at,
+        tasks.completed_at as task_completed_at,
         tasks.last_sync_at as task_last_sync_at,
         tasks.created_at as task_created_at,
         tasks.updated_at as task_updated_at

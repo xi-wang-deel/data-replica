@@ -51,6 +51,10 @@ models:
       - name: due_at
         description: |
           {{ doc("stg_deel_public__implementation_monday_tasks__due_at") }}
+      
+      - name: completed_at
+        description: |
+          {{ doc("stg_deel_public__implementation_monday_tasks__completed_at") }}
 
       - name: last_sync_at
         description: |

@@ -88,6 +88,10 @@ models:
         description: |
           {{ doc("int_entity_implementation_boards__task_created_at") }}
 
+      - name: task_completed_at
+        description: |
+          {{ doc("int_entity_implementation_boards__task_completed_at") }}
+
       - name: task_updated_at
         description: |
           {{ doc("int_entity_implementation_boards__task_updated_at") }}
