@@ -56,6 +56,14 @@ base_contracts as (
         peo_contracts.i9_foreign_passport_number,
         peo_contracts.i9_passport_issuing_country,
         peo_contracts.citizen_status,
+        case -- Manually mapping text values for now; double-check if these are stored elsewhere
+            when peo_contracts.citizen_status = 'Z01' then 'A Citizen of the United States'
+            when peo_contracts.citizen_status = 'Z02' then 'A noncitizen national of the United States'
+            when peo_contracts.citizen_status = 'Z03' then 'A Lawful permanent resident'
+            when
+                peo_contracts.citizen_status = 'Z04'
+                then 'A noncitizen authorized to work until ' || coalesce(peo_contracts.i9_alien_registration_expiration_date::date::string, '')
+        end as citizen_status_text,
         peo_contracts.fed_file_status,
         peo_contracts.employee_status_code,
         peo_contracts.employee_type_code,

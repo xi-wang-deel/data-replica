@@ -116,6 +116,13 @@ view: peo_contracts {
     description: "The employee citizenStatus on PrismHR"
   }
 
+   dimension: citizen_status_text {
+    type: string
+    group_label: "Employee details"
+    sql: ${TABLE}.citizen_status_text ;;
+    description: "Human-readable text indicating citizen_status"
+  }
+
   dimension: fed_file_status {
     type: string
     group_label: "Employee details"

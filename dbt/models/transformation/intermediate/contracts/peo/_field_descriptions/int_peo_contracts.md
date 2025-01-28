@@ -1,3 +1,5 @@
+# int_peo_contracts
+
 {% docs int_peo_contracts__additional_details_status %}
 Status of an onboarding step - additional details submission
 {% enddocs %}
@@ -314,4 +316,8 @@ When the Employee Profile was creaeted
 
 {% docs int_peo_contracts__job_scope_type %}
 Indicates whether the job scope was made via a Custom Template, a Deel Template, or no template.
+{% enddocs %}
+
+{% docs int_peo_contracts__citizen_status_text %}
+Human-readable text indicating citizen_status
 {% enddocs %}
