@@ -285,7 +285,7 @@ explore: contracts_activity {
   }
   join: dim_eor_contracts {
     from: dim_eor_contracts
-    fields: [contract_id, actual_start_date, sum_revenue_usd, employment_country, employee_legal_name, employee_email, eor_contract_id]
+    fields: [contract_id, actual_start_date, sum_revenue_usd, employment_country, employee_legal_name, employee_email, eor_contract_id, employment_type]
     type: left_outer
     relationship: many_to_one
     sql_on: ${contracts_activity.contract_id} = ${dim_eor_contracts.contract_id} ;;
