@@ -21,14 +21,14 @@ with card_transactions as (
 awx as (
     select
         * exclude (transaction_amount, account_amount, transaction_id),
-        first_value(transaction_id) over (partition by external_root_tx_id, status order by transaction_at) as transaction_id,
+        first_value(transaction_id) over (partition by external_root_tx_id, status order by created_at) as transaction_id,
         sum(transaction_amount) over (partition by external_root_tx_id, status) as transaction_amount,
         sum(account_amount) over (partition by external_root_tx_id, status) as account_amount
     from card_transactions
     where
         card_issuer = 'AWX'
         and external_root_tx_id is not null
-    qualify row_number() over (partition by external_root_tx_id order by transaction_at desc) = 1
+    qualify row_number() over (partition by external_root_tx_id order by created_at desc) = 1
     -- qualify required as there are many transaction_ids per external_root_tx_id. Here we take the latest record which remove duplicates in approved or pending statuses
 
     union all
