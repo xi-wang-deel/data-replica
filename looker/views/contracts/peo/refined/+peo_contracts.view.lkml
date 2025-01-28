@@ -233,6 +233,125 @@ view: +peo_contracts {
     description: "Average days from PEO enabled to first PEO Contract created"
   }
 
+  measure: avg_days_invitation_sent_to_additional_docs {
+    type: average
+    group_label: "Onboarding metrics"
+    label: "Avg days from EE invitation to additional docs submitted"
+    sql: datediff('day',${invitation_email_sent_date},${step_additional_details_completed_date}) ;;
+    filters: [
+
+        invitation_email_sent_date: "NOT NULL",
+        step_additional_details_completed_date: "NOT NULL"
+    ] #product_code_list: "~PEO",
+    value_format_name: decimal_2
+    drill_fields: [detail*]
+    description: "Average days from EE invitation to additional docs submitted"
+  }
+
+  measure: avg_days_invitation_sent_to_compliance_docs {
+    type: average
+    group_label: "Onboarding metrics"
+    label: "Avg days from EE invitation to compliance docs submitted"
+    sql: datediff('day',${invitation_email_sent_date},${qle_compliance_doc_submitted_at_date}) ;;
+    filters: [
+
+      invitation_email_sent_date: "NOT NULL",
+      qle_compliance_doc_submitted_at_date: "NOT NULL"
+    ] #product_code_list: "~PEO",
+    value_format_name: decimal_2
+    drill_fields: [detail*]
+    description: "Average days from EE invitation to compliance docs submitted"
+  }
+
+  measure: avg_days_invitation_sent_to_bank_details {
+    type: average
+    group_label: "Onboarding metrics"
+    label: "Avg days from EE invitation to bank details completed"
+    sql: datediff('day',${invitation_email_sent_date},${step_bank_details_completed_date}) ;;
+    filters: [
+
+      invitation_email_sent_date: "NOT NULL",
+      step_bank_details_completed_date: "NOT NULL"
+    ] #product_code_list: "~PEO",
+    value_format_name: decimal_2
+    drill_fields: [detail*]
+    description: "Average days from EE invitation to bank details completed"
+  }
+
+  measure: avg_days_contract_created_to_contract_activated {
+    type: average
+    group_label: "Onboarding metrics"
+    label: "Avg days from contract creation to activation"
+    sql: datediff('day',${created_date},${activated_at_date}) ;;
+    filters: [
+
+      created_date: "NOT NULL",
+      activated_at_date: "NOT NULL"
+    ] #product_code_list: "~PEO",
+    value_format_name: decimal_2
+    drill_fields: [detail*]
+    description: "Average days from contract creation to activation"
+  }
+
+  measure: median_days_invitation_sent_to_additional_docs {
+    type: median
+    group_label: "Onboarding metrics"
+    label: "Median days from EE invitation to additional docs submitted"
+    sql: datediff('day',${invitation_email_sent_date},${step_additional_details_completed_date}) ;;
+    filters: [
+
+      invitation_email_sent_date: "NOT NULL",
+      step_additional_details_completed_date: "NOT NULL"
+    ] #product_code_list: "~PEO",
+    value_format_name: decimal_2
+    drill_fields: [detail*]
+    description: "Median days from EE invitation to additional docs submitted"
+  }
+
+  measure: median_days_invitation_sent_to_compliance_docs {
+    type: median
+    group_label: "Onboarding metrics"
+    label: "Median days from EE invitation to compliance docs submitted"
+    sql: datediff('day',${invitation_email_sent_date},${qle_compliance_doc_submitted_at_date}) ;;
+    filters: [
+
+      invitation_email_sent_date: "NOT NULL",
+      qle_compliance_doc_submitted_at_date: "NOT NULL"
+    ] #product_code_list: "~PEO",
+    value_format_name: decimal_2
+    drill_fields: [detail*]
+    description: "Median days from EE invitation to compliance docs submitted"
+  }
+
+  measure: median_days_invitation_sent_to_bank_details {
+    type: median
+    group_label: "Onboarding metrics"
+    label: "Median days from EE invitation to bank details completed"
+    sql: datediff('day',${invitation_email_sent_date},${step_bank_details_completed_date}) ;;
+    filters: [
+
+      invitation_email_sent_date: "NOT NULL",
+      step_bank_details_completed_date: "NOT NULL"
+    ] #product_code_list: "~PEO",
+    value_format_name: decimal_2
+    drill_fields: [detail*]
+    description: "Median days from EE invitation to bank details completed"
+  }
+
+  measure: median_days_contract_created_to_contract_activated {
+    type: median
+    group_label: "Onboarding metrics"
+    label: "Median days from contract creation to activation"
+    sql: datediff('day',${created_date},${activated_at_date}) ;;
+    filters: [
+
+      created_date: "NOT NULL",
+      activated_at_date: "NOT NULL"
+    ] #product_code_list: "~PEO",
+    value_format_name: decimal_2
+    drill_fields: [detail*]
+    description: "Median days from contract creation to activation"
+  }
 #}
 
 #########################################
