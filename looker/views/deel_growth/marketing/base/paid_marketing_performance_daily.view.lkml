@@ -30,8 +30,9 @@ view: paid_marketing_performance_daily {
     description: "Surrogate key of touched_date, funnel_stage, marketing_program, traffic_source, country, campaign_join_key, ad_name"
   }
 
-  dimension: reporting_date {
-    type: date
+  dimension_group: reporting_date {
+    type: time
+    timeframes: [date, week, month, quarter, day_of_week, day_of_month]
     sql: ${TABLE}.reporting_date ;;
     description: "The time the user was influenced by the campaign in question"
   }

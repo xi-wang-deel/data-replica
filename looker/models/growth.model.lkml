@@ -709,10 +709,18 @@ explore: rpt_benefit_referrals {}
 explore: paid_marketing_performance_daily {
   join: marketing_campaigns {
     relationship: many_to_one
-    sql_on: ${paid_marketing_performance_daily.campaign_join_key} = ${marketing_campaigns.campaign_join_key} ;;
+    sql_on: ${paid_marketing_performance_daily.campaign_join_key} = ${marketing_campaigns.campaign_join_key}
+      and ${paid_marketing_performance_daily.traffic_source} = ${marketing_campaigns.utm_source}
+      and ${paid_marketing_performance_daily.marketing_program} = ${marketing_campaigns.marketing_program};;
   }
   join: marketing_ads {
     relationship: many_to_one
-    sql_on: ${paid_marketing_performance_daily.ad_name} = ${marketing_ads.ad_name} ;;
+    sql_on: ${paid_marketing_performance_daily.ad_name} = ${marketing_ads.ad_name}
+      and ${paid_marketing_performance_daily.traffic_source} = ${marketing_ads.utm_source}
+      and ${paid_marketing_performance_daily.marketing_program} = ${marketing_ads.marketing_program} ;;
+  }
+  join: dim_country {
+    relationship: many_to_one
+    sql_on: ${paid_marketing_performance_daily.country_code} = ${dim_country.alpha_2} ;;
   }
 }
