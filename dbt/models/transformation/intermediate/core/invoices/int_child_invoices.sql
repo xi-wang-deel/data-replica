@@ -158,6 +158,11 @@ final as (
         i.payment_method_type,
         i.domain,
         i.beneficiary_provider,
+        case
+            when ooi.type = 'NORMAL' then 'one_off'
+            when ooi.type = 'NO_INVOICE' then 'internal_data'
+            else 'cycle'
+        end as admin_invoice_cycle_type,
         -- Numerics
         i.shield_exchange_fee,
         i.sub_total,
@@ -186,11 +191,6 @@ final as (
         refunds.num_refunds_issued,
         refunds.total_refunded_amount_usd,
         refunds.refund_amount_lc,
-        case
-            when ooi.type = 'NORMAL' then 'one_off'
-            when ooi.type = 'NO_INVOICE' then 'internal_data'
-            else 'cycle'
-        end as admin_invoice_cycle_type,
         -- Booleans
         i.is_parent_invoice,
         coalesce(od.is_overdue, false) as is_overdue,
