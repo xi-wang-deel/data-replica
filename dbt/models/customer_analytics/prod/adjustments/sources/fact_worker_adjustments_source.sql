@@ -191,7 +191,8 @@ result_ic as (
         left join {{ ref('stg_deel_public__organizations') }} as org on teams.organization_id = org.organization_id
 
     where
-        hr.status not in ('declined', 'new', 'not_payable')
+        hr.type = 'expense'
+        and hr.status not in ('declined', 'new', 'not_payable')
         and coalesce(c.contract_type, c_raw.contract_type) != 'eor'
 ),
 
