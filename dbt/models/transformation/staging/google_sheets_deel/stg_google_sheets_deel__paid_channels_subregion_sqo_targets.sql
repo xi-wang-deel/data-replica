@@ -1,4 +1,4 @@
--- stg_google_sheets_deel__paid_channels_subregion_sqo_targets.sql
+-- stg_google_sheets_deel__paid_channels_subregion_sqo_targets
 
 {{ config(
     materialized = 'view',
@@ -6,25 +6,25 @@
     tags = ['daily']
 ) }}
 
-with final as (
+with raw as (
     select
-        -- IDs
-        {{ dbt_utils.generate_surrogate_key(['month',
-                                'subregion'
-                                ]
-                                ) }} as unique_key,
-
-        -- Timestamps
+       -- Timestamps
         to_date(month) as target_month,
 
         -- Strings
         subregion,
+        primary_product as primary_product_code,
 
         -- Numerics
         sqos as sqo_target
-
     from {{ source('google_sheets', 'paid_channels_subregion_sqo_target') }}
+),
+
+final as (
+    select
+     {{ dbt_utils.generate_surrogate_key(['target_month','subregion', 'primary_product_code'] ) }} as unique_key,
+     *
+    from raw
 )
 
-select *
-from final
+select * from final

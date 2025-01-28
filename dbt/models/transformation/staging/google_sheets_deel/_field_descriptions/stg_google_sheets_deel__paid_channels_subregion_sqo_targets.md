@@ -15,3 +15,7 @@ Subregion for which the target is set. It is matching with Paid Mkt team's repor
 {% docs google_sheets_deel_paid_channels_subregion_sqo_targets__sqo_target %}
 The target for sales qualified opportunity metric
 {% enddocs %}
+
+{% docs google_sheets_deel_paid_channels_subregion_sqo_targets__primary_product_code %}
+The primary product for which the target is set for. 'all' in case not product specific.
+{% enddocs %}
