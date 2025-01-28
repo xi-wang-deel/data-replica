@@ -389,7 +389,27 @@ explore: overdue_invoices {
     relationship: many_to_many
     sql_on: ${overdue_invoices.organization_id} = ${credit_control_organization_documents.organization_id} ;;
   }
-
+  join: dim_contracts {
+    view_label: ""
+    relationship: many_to_many
+    sql_on: ${overdue_invoices.organization_id} = ${dim_contracts.organization_id} ;;
+    fields: []
+  }
+  join: fact_payment_requests {
+    view_label: "Blocked EOR Payments"
+    relationship: one_to_many
+    sql_on: ${dim_contracts.contract_oid} = ${fact_payment_requests.beneficiary_id}
+        and ${fact_payment_requests.automation_result_message} = 'Payment blocked by credit control'
+        and ${fact_payment_requests.product} = 'EOR'
+        and ${fact_payment_requests.payout_type} not like '%PENNY_TEST%';;
+    fields: [
+      fact_payment_requests.execution_date,
+      fact_payment_requests.execution_raw,
+      fact_payment_requests.execution_time,
+      fact_payment_requests.count_request_ids,
+      fact_payment_requests.count_packages
+    ]
+  }
 }
 
 explore: payment_issues {
