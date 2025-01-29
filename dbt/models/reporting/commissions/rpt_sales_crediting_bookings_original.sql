@@ -78,6 +78,11 @@ product_code_mapping as (
     from {{ ref('business_units_product_code_mapping') }}
 ),
 
+deel_it_credits as (
+    select *
+    from {{ ref('int_sales_crediting_bookings_deel_it') }}
+),
+
 sfdc_sign_date as ( -- Gets the signature date - Uses daily snapshots for fallback
     select
         od.id as opportunity_id,
@@ -522,6 +527,7 @@ core_credits as ( -- Define the Core AE crediting lines and related OF attribute
         sof.opportunity_hr_solutions_consultant_id,
         sof.global_payroll_solution_engineer_user_id,
         sof.peo_solutions_consultant_id,
+        sa.account_owner_id_current as account_owner_id,
         sof.quote_number,
         sof.quote_status,
         sof.prepaid_contract_ids,
@@ -613,6 +619,22 @@ core_specialist_double_credit as ( -- Duplicates the records for Speciliast AE c
         *
     from core_credits
     where product_category_comp in ('GP', 'US_PAYROLL', 'PEO')
+
+    union all
+
+    select
+        'CORE' as crediting_owner_type,
+        'CORE' as crediting_owner_subtype,
+        * exclude (uid)
+    from deel_it_credits
+
+    union all
+
+    select
+        'SPECIALIST' as crediting_owner_type,
+        'ACCOUNT_OWNER' as crediting_owner_subtype,
+        * exclude (uid)
+    from deel_it_credits
 ),
 
 original as ( -- Joins owner data and stipulates crediting rules
@@ -661,6 +683,7 @@ original as ( -- Joins owner data and stipulates crediting rules
         dc.opportunity_stage,
         dc.company_name,
         dc.opportunity_id,
+        dc.original_opportunity_id as renewed_opp_id,
         coalesce(dc.superseded_opportunity_id, dc.original_opportunity_id) as original_opportunity_id,
         dc.quote_number,
         dc.quote_status,
@@ -677,6 +700,8 @@ original as ( -- Joins owner data and stipulates crediting rules
                 then dc.peo_solutions_consultant_id
             when dc.crediting_owner_type = 'SPECIALIST' and dc.product_category_comp = 'ENGAGE'
                 then dc.opportunity_hr_solutions_consultant_id
+            when dc.crediting_owner_type = 'SPECIALIST' and dc.product_category_comp = 'DEEL_IT'
+                then dc.account_owner_id
         end as original_credited_owner_id,
         dc.quote_payment_frequency,
         dc.quote_agreement_term,
