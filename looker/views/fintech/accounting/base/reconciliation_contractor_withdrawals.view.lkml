@@ -28,7 +28,7 @@ view: reconciliation_contractor_withdrawals {
     group_label: " IDs"
     primary_key: yes
     sql: ${TABLE}.unique_key ;;
-    description: "Unique key generated from transaction_id, tms_reconciliation_id, journal_entry_id, tms_transaction_date"
+    description: "Unique key generated from transaction_id, tms_reconciliation_id, ns_repayment_id, journal_entry_id, tms_transaction_date"
   }
 
   dimension: transaction_id {
@@ -52,24 +52,37 @@ view: reconciliation_contractor_withdrawals {
     description: "Treasury financial transaction reconciliation -id"
   }
 
-  dimension: journal_entry_id {
+  dimension: ns_journal_entry_id {
     type: string
     group_label: " IDs"
-    sql: ${TABLE}.journal_entry_id ;;
+    sql: ${TABLE}.ns_journal_entry_id ;;
     description: "NetSuite journal entry id"
   }
 
-  dimension: internal_org_id {
+  dimension: ns_internal_org_id {
     type: string
     group_label: " IDs"
-    sql: ${TABLE}.internal_org_id ;;
+    sql: ${TABLE}.ns_internal_org_id ;;
     description: "Profile_id from netsuite"
+  }
+
+  dimension: ns_repayment_id {
+    type: string
+    group_label: " IDs"
+    sql: ${TABLE}.ns_repayment_id ;;
+    description: "Repaymenet id from netsuite"
   }
 
   dimension: transaction_currency {
     type: string
     sql: ${TABLE}.transaction_currency ;;
     description: "Currency of the transaction"
+  }
+
+  dimension: source {
+    type: string
+    sql: ${TABLE}.source ;;
+    description: "Describes from which logic the records comes from. One off: payout_client_refund or payout_withdrawals."
   }
 
   dimension: match_case_description {
@@ -176,7 +189,7 @@ It can compare amounts for: margin models, deel cards (TMS amount), and deel adv
       year
     ]
     sql: ${TABLE}.ns_transaction_date ;;
-    description: "netsuite transaction data"
+    description: "netsuite transaction date"
   }
 
   dimension_group: tms_transaction_at {

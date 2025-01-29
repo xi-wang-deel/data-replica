@@ -50,8 +50,9 @@ view: +reconciliation_contractor_withdrawals {
         transaction_id,
         profile_id,
         tms_reconciliation_id,
-        journal_entry_id,
-        internal_org_id,
+        ns_repayment_id,
+        ns_journal_entry_id,
+        ns_internal_org_id,
         transaction_currency,
         match_case_description,
         amount_lc,
@@ -78,10 +79,14 @@ view: +reconciliation_contractor_withdrawals {
 #{
   dimension: is_date_within_parameters {
     type: yesno
-    sql: (${tms_transaction_at_date} is not null and
-          coalesce({% parameter min_date_parameter %} <= ${tms_transaction_at_date}, true) and
-          coalesce({% parameter max_date_parameter %} >= ${tms_transaction_at_date}, true)) ;;
-    hidden: yes
+    sql: (
+          (${source} = 'payout_withdrawals' and ${tms_transaction_at_date} is not null and
+            coalesce({% parameter min_date_parameter %} <= ${tms_transaction_at_date}, true) and
+            coalesce({% parameter max_date_parameter %} >= ${tms_transaction_at_date}, true))
+          or
+          (${source} = 'payout_client_refund' and ${paid_at_date} is not null and
+            coalesce({% parameter min_date_parameter %} <= ${paid_at_date}, true) and
+            coalesce({% parameter max_date_parameter %} >= ${paid_at_date}, true))) ;;
     description: "Is the deposit Date within the Min/Max Date Parameters."
   }
 
@@ -90,7 +95,6 @@ view: +reconciliation_contractor_withdrawals {
     sql: (${ns_transaction_at_date} is not null and
           coalesce({% parameter min_date_parameter %} <= ${ns_transaction_at_date}, true) and
           coalesce({% parameter max_date_parameter %} >= ${ns_transaction_at_date}, true)) ;;
-    hidden: yes
     description: "Is the NS Date within the Min/Max Date Parameters."
   }
 
@@ -98,7 +102,7 @@ view: +reconciliation_contractor_withdrawals {
     type: yesno
     group_label: "Date Filter Field"
     sql:
-      ${is_date_within_parameters} or ${is_ns_date_within_parameters} ;;
+      iff(coalesce(${is_date_within_parameters}, false) or coalesce(${is_ns_date_within_parameters}, false), true, false) ;;
     description: "If either deposit date or NS Date are within the Min/Max Date Parameters."
   }
 #}
