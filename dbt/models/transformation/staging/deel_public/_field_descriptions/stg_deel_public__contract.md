@@ -301,3 +301,7 @@ contract type concerned.
 Activity rules:
 https://docs.google.com/document/d/1mpbK6u9DGTxqLHL5Np5Wyzbp0GZrdjKyjtzgfcCLrC8/edit?tab=t.0#heading=h.ynpcb2bo2bau
 {% enddocs %}
+
+{% docs stg_deel_public__contract__signature_request_id %}
+FK to the signatures table. This is not null when this contract has multiple client signatories requested to sign. Only valid for ic contracts.
+{% enddocs %}

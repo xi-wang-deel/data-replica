@@ -50,6 +50,21 @@ profile_tags as (
     group by etp.profile_id
 ),
 
+multiple_signatures as (
+    select
+        c.contract_id,
+        count(distinct case when s.is_pending = false then s.signature_id end) as number_of_client_signatures_completed,
+        count(distinct case when p.profile_type = 'client_temporary' and s.is_pending = false then s.signature_id end) as number_of_external_signers,
+        datediff('day', max(s.signed_at), min(s.signed_at)) as days_to_complete_client_signatures
+    from {{ ref('stg_deel_public__contract') }} as c
+        inner join {{ ref('stg_deel_amendments__signatures') }} as s
+            on c.signature_request_id = s.signature_request_id
+        left join {{ ref('stg_deel_public__profile') }} as p
+            on s.profile_id = p.profile_id
+    where s.profile_type = 'CLIENT'
+    group by all
+),
+
 base_contracts as (
     select
         -- Fields taken directly from int_contracts
@@ -92,8 +107,13 @@ base_contracts as (
         -- Worker Profile Details
         coalesce(worker_profile.name, concat(worker_profile.first_name, worker_profile.middle_name, worker_profile.last_name)) as worker_name,
         screening_sanctions.status as sanctions_screening_status,
-        screening_personal.status as personal_kyc_screening_status
+        screening_personal.status as personal_kyc_screening_status,
 
+        -- Multiple signatories feature
+        iff(ms.contract_id is not null, true, false) as has_multiple_signatories,
+        ms.number_of_client_signatures_completed,
+        ms.number_of_external_signers,
+        ms.days_to_complete_client_signatures
 
     from
         {{ ref('int_contracts') }} as c
@@ -134,6 +154,10 @@ base_contracts as (
             on c.organization_id = ot.organization_id
         left join profile_tags as pt
             on c.worker_profile_id = pt.worker_profile_id
+        left join multiple_signatures as ms
+            on
+                c.contract_id = ms.contract_id
+                and ms.number_of_client_signatures_completed > 1 -- this feature is counted as real "multiple" signatories if there is more than 1 client signatory
 
     where c.contract_type_main = 'ic'
 ),

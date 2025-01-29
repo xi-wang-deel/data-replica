@@ -28,6 +28,7 @@ with contracts as (
         c.job_title_id,
         c.seniority_id,
         c.custom_template_id,
+        c.signature_request_id,
 
         -- Strings
         c.admin_dash_link,
@@ -118,6 +119,7 @@ with contracts as (
         job_title_id,
         seniority_id,
         custom_template_id,
+        null as signature_request_id,
 
         -- Strings
         admin_dash_link,
@@ -476,6 +478,7 @@ final as (
             when contracts.contract_type_main = 'eor' then eors.legal_entity_id
             when contracts.contract_type_main = 'gp' then contracts.client_legal_entity_id
         end as payroll_legal_entity_id, -- TO DO: check payroll entity for other contract types
+        contracts.signature_request_id,
 
         -- Contract Core Info
         -- This group collects info mainly from the source contract table and for mainly fields that are common to all contract types.

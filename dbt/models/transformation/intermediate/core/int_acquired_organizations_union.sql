@@ -38,6 +38,7 @@ deel_orgs as (
         deel_org.deel_it_activated_by_id,
         deel_org.name,
         deel_org.deel_it_status,
+        deel_org.multiple_signatures,
         deel_org.extracted_legal_company_name as legal_company_name,
         replace(
             replace(
@@ -110,6 +111,7 @@ final as (
         null as deel_it_activated_by_id,
         name,
         null as deel_it_status,
+        null as multiple_signatures,
         name as legal_company_name,
         name as legal_company_name_clean,
         extracted_domain as domain,
@@ -170,6 +172,7 @@ final as (
         deel_it_activated_by_id,
         name,
         deel_it_status,
+        multiple_signatures,
         legal_company_name,
         legal_company_name_clean,
         domain,

@@ -1073,3 +1073,7 @@ models:
       - name: first_credit_score_created_at
         description: |
           {{ doc("base_organization__first_credit_score_created_at") }}
+
+      - name: multiple_signatures
+        description: |
+          {{ doc("deel_public_organization__multiple_signatures") }}

@@ -232,3 +232,7 @@ models:
       - name: is_skip_sensitive_severance_deposit_enabled
         description: |
           {{ doc("deel_public_organization__is_skip_sensitive_severance_deposit_enabled") }}
+
+      - name: multiple_signatures
+        description: |
+          {{ doc("deel_public_organization__multiple_signatures") }}

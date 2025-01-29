@@ -8,10 +8,7 @@
 
 --------- First Date CTEs --------------- todo: move this logic to transformation, blocked by lack contracts int_ file with organization
 with base_invoices as (
-    {{ dbt_utils.union_relations([
-        ref('int_child_invoices'),
-        ref('int_payment_statements')
-    ]) }}
+    {{ dbt_utils.union_relations([ ref('int_child_invoices'),ref('int_payment_statements') ]) }} --noqa
 ),
 
 invoice_atts as (
@@ -225,7 +222,7 @@ poc_list as ( -- officially set POCs, list of all company POCs
     select
         pocs.organization_id,
         listagg(distinct profile.email, ', ') within group (order by profile.email) as poc_emails_list,
-        listagg(distinct profile.first_name||' '||profile.last_name, ', ') within group (order by profile.first_name||' '||profile.last_name) as poc_full_names_list
+        listagg(distinct profile.first_name || ' ' || profile.last_name, ', ') within group (order by profile.first_name || ' ' || profile.last_name) as poc_full_names_list
     from {{ ref('stg_deel_public__organization_main_pocs') }} as pocs
         inner join {{ ref('stg_deel_public__profile') }} as profile
             on pocs.profile_id = profile.profile_id
@@ -265,7 +262,7 @@ poc_aggregated as ( -- combine the assigned and default POCs, preferring the ass
         left join poc_assigned
             on poc_default.organization_id = poc_assigned.organization_id
         left join poc_list
-            on poc_list.organization_id = poc_assigned.organization_id
+            on poc_assigned.organization_id = poc_list.organization_id 
 ),
 
 revenue_dates_per_org as ( -- Defines the first ever revenue and the latest SaaS revenue dates per Org
@@ -611,6 +608,7 @@ final as (
         org.domain,
         org.type,
         org.deel_it_status,
+        org.multiple_signatures,
         org_admins.organization_admin_emails,
         org_admins.organization_admin_user_ids,
         org_team_managers.team_manager_emails,

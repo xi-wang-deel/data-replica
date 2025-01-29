@@ -214,3 +214,10 @@ When true severance deposit accrual is not applied to contracts under the organi
 {% docs deel_public_organization__is_skip_sensitive_severance_deposit_enabled %}
 This is the same as skip_severance_deposit but applies to some high risk countries (DE, IT, MX, NL)
 {% enddocs %}
+
+{% docs deel_public_organization__multiple_signatures %}
+Shows the status of the multiple signatories (IC contracts requiring more than 1 client signature) feature from the org settings.
+Disabled: toggle is off in the org settings for this feature
+Required: toggle is on and multiple signatories are required for all contracts within this org.
+Optional: toggle is on but multiple signatories are optional to be added to the contract within this org.
+{% enddocs %}

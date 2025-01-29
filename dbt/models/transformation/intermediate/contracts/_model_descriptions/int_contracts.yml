@@ -1303,3 +1303,7 @@ models:
       - name: is_likely_fake_contract
         description: |
           {{ doc("int_contracts__is_likely_fake_contract") }}
+
+      - name: signature_request_id
+        description: |
+          {{ doc("stg_deel_public__contract__signature_request_id") }}

@@ -25,6 +25,7 @@ with final as (
         job_title_id,
         seniority_id,
         document_template_id as custom_template_id,
+        signature_request_id,
 
         -- Strings
         'https://admin.deel.network/contracts/' || contract_oid as admin_dash_link,

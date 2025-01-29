@@ -236,3 +236,7 @@ models:
         description: |
           {{ doc("base_organization__is_deel_it_enabled") }}
 
+      - name: multiple_signatures
+        description: |
+          {{ doc("deel_public_organization__multiple_signatures") }}
+

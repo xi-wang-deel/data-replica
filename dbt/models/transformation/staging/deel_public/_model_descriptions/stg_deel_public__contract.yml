@@ -273,3 +273,7 @@ models:
       - name: deactivated_at
         description: |
           {{ doc("stg_deel_public__contract__deactivated_at") }}
+
+      - name: signature_request_id
+        description: |
+          {{ doc("stg_deel_public__contract__signature_request_id") }}

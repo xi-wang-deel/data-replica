@@ -29,6 +29,7 @@ with final as (
         eor_early_invoice_currency,
         screening_status,
         deel_it_status,
+        multiple_signatures,
 
         -- Numbers
         eor_deposit_months,

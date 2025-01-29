@@ -192,6 +192,21 @@ contracts_travel_insurance__count_travel_insurances as ( -- CTE for the count_tr
     group by all
 ),
 
+contracts_multiple_signatories__count_multiple_signatories as ( -- CTE for the count_multiple_signatories metric.
+    select
+        activated_at::date as start_date, -- activation_date of the contract
+        coalesce(deactivated_at::date, current_date) as end_date,  -- deactivation_date of the contract
+        contract_id,
+        'contracts' as feature_category,
+        'contracts_multiple_signatories' as feature_name,
+        'count_contracts_with_multiple_signatories' as metric_name,
+        count(distinct contract_id) as metric_result
+    from {{ ref('int_ic_contracts') }}
+    where
+        has_multiple_signatories
+    group by all
+),
+
 contracts_ic_health_insurance__count_ic_health_insurances as ( -- CTE for the count_ic_health_insurances metric.
     select
         start_date::date as start_date,
@@ -368,6 +383,10 @@ contract_feature_union as ( -- Union all contract feature CTE's into one table
     union all
     select *
     from contracts_ic_health_insurance__count_ic_health_insurances
+
+    union all
+    select *
+    from contracts_multiple_signatories__count_multiple_signatories
 ),
 
 final as ( -- Join daily_contract_spine to the contract features union cte

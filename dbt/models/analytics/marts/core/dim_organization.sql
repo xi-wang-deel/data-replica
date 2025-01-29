@@ -522,6 +522,7 @@ final as (
         coalesce(eos.is_eor_ea_library_enabled, false) as is_eor_ea_library_enabled,
         coalesce(eos.is_eor_amendment_approval_invitation_enabled, false) as is_eor_amendment_approval_invitation_enabled,
         base_organization.deel_it_status,
+        base_organization.multiple_signatures,
 
         -- Booleans - Product Interest
         base_organization.has_product_interest,

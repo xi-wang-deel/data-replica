@@ -38,6 +38,7 @@ with final as (
         contract.termination_id,
         contract.termination_reason_id,
         contract.termination_impact_id,
+        contract.signature_request_id,
 
 
         -- Contract Core Info (Main information displayed in admin platform)
@@ -134,6 +135,12 @@ with final as (
         contract.has_coworking_accesses_active,
         contract.ic_has_health_insurance,
 
+        -- Multiple signatories feature
+        contract.has_multiple_signatories,
+        contract.number_of_client_signatures_completed,
+        contract.number_of_external_signers,
+        contract.days_to_complete_client_signatures,
+
         -- Contract Milestones
         contract.first_sign,
         contract.time_to_countersign,
@@ -185,7 +192,6 @@ with final as (
         contract.client_created_at,
         contract.client_email_onboarded_at,
         contract.client_last_login_at,
-
 
         -- Payments and Invoices
         -- Fields for payments and invoices that the contract have.
@@ -313,8 +319,6 @@ with final as (
         contract.contract_id_next,
         contract.contract_type_group_next,
         contract.contract_type_main_next,
-        contract.avg_monthly_revenue_next,
-        contract.total_revenue_diff,
         contract.days_to_reactivate,
         contract.reactivation_is_within_abs90_days,
         contract.is_activated_before_reactivation,
