@@ -26,6 +26,7 @@ view: fact_hris_termination_details {
             hris_termination_total_processing_minutes as total_processing_minutes,
             hris_termination_minutes_to_submit_termination_request as minutes_to_submit_termination_request,
             hris_termination_is_voluntary as is_voluntary,
+            hris_is_auto_approved as is_auto_approved,
             hris_termination_confirmed_client_notification as confirmed_client_notification,
             hris_termination_is_termination_marked_open as is_termination_marked_open,
             hris_termination_is_vacation_days_confirmed_with_client as is_vacation_days_confirmed_with_client,
@@ -238,6 +239,12 @@ view: fact_hris_termination_details {
   dimension: is_termination_marked_open {
     type: yesno
     sql: ${TABLE}."IS_TERMINATION_MARKED_OPEN" ;;
+  }
+
+  dimension: is_auto_approved {
+    description: "Represents the termination auto approved indicator"
+    type: yesno
+    sql: ${TABLE}.is_auto_approved ;;
   }
 
   dimension: is_end_date_confirmed_with_client {
