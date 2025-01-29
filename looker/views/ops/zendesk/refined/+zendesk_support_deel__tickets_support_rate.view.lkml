@@ -21,7 +21,7 @@ view: +zendesk_support_deel__tickets_support_rate {
 #{
 
   set: issue_details {
-    fields: [month_month, ticket_link, team_name, tickets.custom_root_cause_support, tickets.subject, tickets.description, ticket_counts]
+    fields: [month_month, ticket_link, product_vertical, tickets.custom_root_cause_support, tickets.subject, tickets.description, ticket_counts]
   }
 
 
@@ -384,89 +384,73 @@ view: +zendesk_support_deel__tickets_support_rate {
     drill_fields: [issue_details*]
   }
 
-  measure: chatload_pct_old {
-    type: sum
-    value_format: "0.0%"
-    sql: CASE
-         WHEN ${TABLE}.team_name = 'Payments' THEN ${ticket_counts}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
-         WHEN ${TABLE}.team_name = 'Integrations' THEN ${ticket_counts}/NULLIF(${count_total_contracts_active}, 0)
-         WHEN ${TABLE}.team_name = 'Contracts' THEN ${ticket_counts}/NULLIF(${count_contractor_contracts_active}, 0)
-         WHEN ${TABLE}.team_name = 'EOR' THEN ${ticket_counts}/NULLIF(${count_eor_contracts_active}, 0)
-         WHEN ${TABLE}.team_name = 'Onboarding' THEN ${ticket_counts}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
-         WHEN ${TABLE}.team_name = 'Platform' THEN ${ticket_counts}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
-         WHEN ${TABLE}.team_name = 'Other' THEN ${ticket_counts}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
-         WHEN ${TABLE}.team_name = 'Growth' THEN ${ticket_counts}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
-        END ;;
-    drill_fields: [issue_details*]
-  }
-
   measure: chatload_pct {
     type: sum
     value_format: "0.0%"
     sql: CASE
-         WHEN ${TABLE}.team_name in ('Pay-in','Pay-out','Deel Card','Payments') THEN ${ticket_counts}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
-         WHEN ${TABLE}.team_name = 'Integrations' THEN ${ticket_counts}/NULLIF(${count_total_contracts_active}, 0)
-         WHEN ${TABLE}.team_name = 'Contracts Core' THEN ${ticket_counts}/NULLIF(${count_contractor_contracts_active}, 0)
-         WHEN ${TABLE}.team_name = 'EOR' THEN ${ticket_counts}/NULLIF(${count_eor_contracts_active}, 0)
-         WHEN ${TABLE}.team_name = 'Onboarding' THEN ${ticket_counts}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
-         WHEN ${TABLE}.team_name = 'Platform' THEN ${ticket_counts}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
-         WHEN ${TABLE}.team_name = 'Other' THEN ${ticket_counts}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
-         WHEN ${TABLE}.team_name = 'Growth' THEN ${ticket_counts}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
-         WHEN ${TABLE}.team_name = 'HRIS' THEN ${ticket_counts}/NULLIF(${total_active_clients}, 0)
-         WHEN ${TABLE}.team_name = 'Extra' THEN ${ticket_counts}/NULLIF(${count_contractor_contracts_active}, 0)
-         WHEN ${TABLE}.team_name = 'Mobility' THEN ${ticket_counts}/NULLIF(${count_eor_contracts_active_w_work_visa}, 0)
-         WHEN ${TABLE}.team_name = 'Documents' THEN ${ticket_counts}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
-         WHEN ${TABLE}.team_name = 'Verification' THEN ${ticket_counts}/NULLIF(${total_active_contractors}, 0)
+         WHEN ${product_vertical} in ('Pay-in','Pay-out','Deel Card') THEN ${ticket_counts}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
+         WHEN ${product_vertical} = 'Integrations' or ${custom_domain} = 'Integrations' THEN ${ticket_counts}/NULLIF(${count_total_contracts_active}, 0)
+         WHEN ${product_vertical} in ('Contractors', 'Contracts Core') THEN ${ticket_counts}/NULLIF(${count_contractor_contracts_active}, 0) -- old team name and new team name
+        WHEN ${product_vertical} = 'Mobility' or contains(${custom_domain}, 'mobility') THEN ${ticket_counts}/NULLIF(${count_eor_contracts_active_w_work_visa}, 0)
+         WHEN contains(${custom_domain}, 'EOR') or ${product_vertical} = 'EOR' THEN ${ticket_counts}/NULLIF(${count_eor_contracts_active}, 0)
+         WHEN ${product_vertical} = 'Onboarding' THEN ${ticket_counts}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
+         WHEN ${product_vertical} = 'Platform' THEN ${ticket_counts}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
+         WHEN ${product_vertical} = 'Other' THEN ${ticket_counts}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
+         WHEN ${product_vertical} = 'Growth' THEN ${ticket_counts}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
+         WHEN ${product_vertical} = 'HRIS' THEN ${ticket_counts}/NULLIF(${total_active_clients}, 0)
+         WHEN ${product_vertical} = 'Extra' THEN ${ticket_counts}/NULLIF(${count_contractor_contracts_active}, 0)
+         WHEN ${product_vertical} = 'Documents' THEN ${ticket_counts}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
+         WHEN ${custom_domain} = 'Verification' THEN ${ticket_counts}/NULLIF(${total_active_contractors}, 0)
         END ;;
     drill_fields: [issue_details*]
   }
 
-  measure: oshd_pct {
-    type: average
-    value_format: "0.00%"
-    sql: CASE
-         WHEN ${TABLE}.team_name = 'Pay-in' THEN ${payin_oshd_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
-         WHEN ${TABLE}.team_name = 'Pay-out' THEN ${payout_oshd_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
-         WHEN ${TABLE}.team_name = 'Deel Card' THEN ${deel_card_oshd_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
-         WHEN ${TABLE}.team_name = 'Deel Advance' THEN ${deel_advance_oshd_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
-         WHEN ${TABLE}.team_name = 'Contracts Core' THEN ${contracts_core_oshd_tickets}/NULLIF(${count_contractor_contracts_active}, 0)
-         WHEN ${TABLE}.team_name = 'EOR' THEN ${eor_oshd_tickets}/NULLIF(${count_eor_contracts_active}, 0)
-         WHEN ${TABLE}.team_name = 'Platform' THEN ${platform_oshd_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
-         WHEN ${TABLE}.team_name = 'HRIS' THEN ${hris_oshd_tickets}/NULLIF(${total_active_clients}, 0)
-         WHEN ${TABLE}.team_name = 'Onboarding' THEN ${onboarding_oshd_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
-         WHEN ${TABLE}.team_name = 'Extra' THEN ${extra_oshd_tickets}/NULLIF(${count_contractor_contracts_active}, 0)
-         WHEN ${TABLE}.team_name = 'Integrations' THEN ${integrations_oshd_tickets}/NULLIF(${count_total_contracts_active}, 0)
-         WHEN ${TABLE}.team_name = 'Documents' THEN ${documents_oshd_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
-         WHEN ${TABLE}.team_name = 'Verification' THEN ${verification_oshd_tickets}/NULLIF(${total_active_contractors}, 0)
-        END ;;
-    drill_fields: [month_month, payments_oshd_tickets, contracts_core_oshd_tickets, eor_oshd_tickets, platform_oshd_tickets, hris_oshd_tickets, onboarding_oshd_tickets, extra_oshd_tickets, integrations_oshd_tickets, documents_oshd_tickets, verification_oshd_tickets]
-  }
+  # measure: oshd_pct {
+  #   type: average
+  #   value_format: "0.00%"
+  #   sql: CASE
+  #       WHEN ${product_vertical} = 'Pay-in' THEN ${payin_oshd_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
+  #       WHEN ${product_vertical} = 'Pay-out' THEN ${payout_oshd_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
+  #       WHEN ${product_vertical} = 'Deel Card' THEN ${deel_card_oshd_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
+  #       WHEN ${product_vertical} = 'Deel Advance' THEN ${deel_advance_oshd_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
+  #       WHEN ${product_vertical} = 'Contracts Core' THEN ${contracts_core_oshd_tickets}/NULLIF(${count_contractor_contracts_active}, 0)
+  #       WHEN ${product_vertical} = 'EOR' THEN ${eor_oshd_tickets}/NULLIF(${count_eor_contracts_active}, 0)
+  #       WHEN ${product_vertical} = 'Platform' THEN ${platform_oshd_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
+  #       --WHEN ${product_vertical} = 'HRIS' THEN ${hris_oshd_tickets}/NULLIF(${total_active_clients}, 0)
+  #       WHEN ${product_vertical} = 'Onboarding' THEN ${onboarding_oshd_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
+  #       --WHEN ${product_vertical} = 'Extra' THEN ${extra_oshd_tickets}/NULLIF(${count_contractor_contracts_active}, 0)
+  #       WHEN ${custom_domain} = 'Integrations' THEN ${integrations_oshd_tickets}/NULLIF(${count_total_contracts_active}, 0)
+  #       --WHEN ${product_vertical} = 'Documents' THEN ${documents_oshd_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
+  #       WHEN ${product_vertical} = 'Verification' THEN ${verification_oshd_tickets}/NULLIF(${total_active_contractors}, 0)
+  #       END ;;
+  #   drill_fields: [month_month, payments_oshd_tickets, contracts_core_oshd_tickets, eor_oshd_tickets, platform_oshd_tickets, hris_oshd_tickets, onboarding_oshd_tickets, extra_oshd_tickets, integrations_oshd_tickets, documents_oshd_tickets, verification_oshd_tickets]
+  # }
 
-  measure: oshd_tier2_pct {
-    type: average
-    value_format: "0.00%"
-    sql: CASE
-         WHEN ${TABLE}.team_name = 'Pay-in' THEN ${payin_oshd_tier2_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
-         WHEN ${TABLE}.team_name = 'Deel Card' THEN ${deel_card_oshd_tier2_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
-         WHEN ${TABLE}.team_name = 'Deel Advance' THEN ${deel_advance_oshd_tier2_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
-         WHEN ${TABLE}.team_name = 'Onboarding' THEN ${onboarding_oshd_tier2_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
-         WHEN ${TABLE}.team_name = 'Platform' THEN ${platform_oshd_tier2_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
-         WHEN ${TABLE}.team_name = 'Contracts Core' THEN ${contracts_core_oshd_tier2_tickets}/NULLIF(${count_contractor_contracts_active}, 0)
-         WHEN ${TABLE}.team_name = 'Extra' THEN ${extra_oshd_tier2_tickets}/NULLIF(${count_contractor_contracts_active}, 0)
-         WHEN ${TABLE}.team_name = 'Integrations' THEN ${integrations_oshd_tier2_tickets}/NULLIF(${count_total_contracts_active}, 0)
-         WHEN ${TABLE}.team_name = 'EOR' THEN ${eor_oshd_tier2_tickets}/NULLIF(${count_eor_contracts_active}, 0)
-         WHEN ${TABLE}.team_name = 'Documents' THEN ${documents_oshd_tier2_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
-         WHEN ${TABLE}.team_name = 'Verification' THEN ${verification_oshd_tier2_tickets}/NULLIF(${total_active_contractors}, 0)
-        END ;;
-    drill_fields: [month_month, payments_oshd_tickets, contracts_core_oshd_tickets, eor_oshd_tickets, platform_oshd_tickets, hris_oshd_tickets, onboarding_oshd_tickets, extra_oshd_tickets, integrations_oshd_tickets, documents_oshd_tickets, verification_oshd_tickets]
-  }
+  # measure: oshd_tier2_pct {
+  #   type: average
+  #   value_format: "0.00%"
+  #   sql: CASE
+  #       WHEN ${product_vertical} = 'Pay-in' THEN ${payin_oshd_tier2_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
+  #       WHEN ${product_vertical} = 'Deel Card' THEN ${deel_card_oshd_tier2_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
+  #       WHEN ${product_vertical} = 'Deel Advance' THEN ${deel_advance_oshd_tier2_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
+  #       WHEN ${product_vertical} = 'Onboarding' THEN ${onboarding_oshd_tier2_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
+  #       WHEN ${product_vertical} = 'Platform' THEN ${platform_oshd_tier2_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
+  #       WHEN ${product_vertical} = 'Contracts Core' THEN ${contracts_core_oshd_tier2_tickets}/NULLIF(${count_contractor_contracts_active}, 0)
+  #       WHEN ${product_vertical} = 'Extra' THEN ${extra_oshd_tier2_tickets}/NULLIF(${count_contractor_contracts_active}, 0)
+  #       WHEN ${product_vertical} = 'Integrations' THEN ${integrations_oshd_tier2_tickets}/NULLIF(${count_total_contracts_active}, 0)
+  #       WHEN ${product_vertical} = 'EOR' THEN ${eor_oshd_tier2_tickets}/NULLIF(${count_eor_contracts_active}, 0)
+  #       WHEN ${product_vertical} = 'Documents' THEN ${documents_oshd_tier2_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
+  #       WHEN ${product_vertical} = 'Verification' THEN ${verification_oshd_tier2_tickets}/NULLIF(${total_active_contractors}, 0)
+  #       END ;;
+  #   drill_fields: [month_month, payments_oshd_tickets, contracts_core_oshd_tickets, eor_oshd_tickets, platform_oshd_tickets, hris_oshd_tickets, onboarding_oshd_tickets, extra_oshd_tickets, integrations_oshd_tickets, documents_oshd_tickets, verification_oshd_tickets]
+  # }
 
-  measure: payouts_contractors_oshd_tier2_pct {
-    type: average
-    value_format: "0.00%"
-    sql: ${payouts_contractors_oshd_tier2_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0);;
-    drill_fields: [month_month, payments_oshd_tickets, contracts_core_oshd_tickets, eor_oshd_tickets, platform_oshd_tickets, hris_oshd_tickets, onboarding_oshd_tickets, extra_oshd_tickets, integrations_oshd_tickets, documents_oshd_tickets, verification_oshd_tickets]
-  }
+  # measure: payouts_contractors_oshd_tier2_pct {
+  #   type: average
+  #   value_format: "0.00%"
+  #   sql: ${payouts_contractors_oshd_tier2_tickets}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0);;
+  #   drill_fields: [month_month, payments_oshd_tickets, contracts_core_oshd_tickets, eor_oshd_tickets, platform_oshd_tickets, hris_oshd_tickets, onboarding_oshd_tickets, extra_oshd_tickets, integrations_oshd_tickets, documents_oshd_tickets, verification_oshd_tickets]
+  # }
 
   measure: payouts_eor_gp_payouts_oshd_tier2_pct {
     type: average

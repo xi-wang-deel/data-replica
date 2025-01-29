@@ -77,9 +77,21 @@ view: zendesk_support_deel__tickets_support_rate {
     sql: ${TABLE}.created_at ;;
   }
 
-  dimension: team_name {
+  dimension: custom_domain {
     type: string
-    sql: ${TABLE}.team_name ;;
+    hidden: yes
+    sql: ${TABLE}.custom_domain ;;
+  }
+
+  dimension: domain_product_team_mapping {
+    type: string
+    hidden: yes
+    sql: ${TABLE}.domain_product_team_mapping ;;
+  }
+
+  dimension: product_vertical {
+    type: string
+    sql: ${TABLE}.product_vertical ;;
   }
 
   dimension: count_total_contracts_active {
