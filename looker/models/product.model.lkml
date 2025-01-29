@@ -13,6 +13,7 @@ include: "/looker/views/connectivity/*/*.view.lkml"
 include: "/looker/views/connectivity/*/*/*.view.lkml"
 include: "/looker/views/connectivity/platform_core/*/fact_custom_role_events.view.lkml"
 include: "/looker/views/connectivity/platform_core/*/fact_legal_entity_calendar_events.view.lkml"
+include: "/looker/views/connectivity/platform_core/*/fact_role_assignments.view.lkml"
 
 include: "/looker/views/contracts/eor/documents/*/*i9_sections_1.view.lkml"
 include: "/looker/views/contracts/eor/documents/*/*i9_sections_2.view.lkml"
@@ -1505,6 +1506,15 @@ explore: fact_custom_role_events {
   description: "Data regarding custom role creation and assignment"
   from: fact_custom_role_events
 }
+
+
+explore: fact_role_assignments {
+  view_label: "Role Assignments"
+  description: "Data regarding roles assigned to profiles across different scopes such as teams, organizations, and entities"
+  from: fact_role_assignments
+}
+
+
 
 # VALUE FORMATS
 
