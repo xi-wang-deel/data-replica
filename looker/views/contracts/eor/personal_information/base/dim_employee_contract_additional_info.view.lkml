@@ -416,6 +416,14 @@ view: dim_employee_contract_additional_info {
     description: "BSN (Citizen Service Number)"
   }
 
+  dimension: has_medical_disability {
+    type: string
+    label: "Has Medical Disability"
+    group_label: "Spain Specific fields"
+    sql: ${TABLE}.has_medical_disability ;;
+    description: "Spain-specific field indicating the presence of Medical Disability"
+  }
+
   dimension: has_opted_in_spain_medical_check {
     type: yesno
     group_label: "Spain Specific fields"

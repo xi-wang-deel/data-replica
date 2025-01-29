@@ -237,3 +237,7 @@ models:
       - name: salary_account_in_uruguay_status
         description: |
           {{ doc("dim_employee_contract_additional_info__salary_account_in_uruguay_status") }}
+
+      - name: has_medical_disability
+        description: |
+          {{ doc("dim_employee_contract_additional_info__has_medical_disability") }}

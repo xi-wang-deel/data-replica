@@ -32,3 +32,6 @@ CODEM number refers to a specific identification number associated with the Obra
 Field linked to the additional details question "Will you require a salary account in Uruguay or do you have a personal one?"
 {% enddocs %}
 
+{% docs dim_employee_contract_additional_info__has_medical_disability %}
+Spain-specific field indicating the presence of Medical Disability
+{% enddocs %}
