@@ -44,11 +44,9 @@ class LookerSDKHook(BaseHook):
         self.__looker_credentials_client_secret = looker_credentials_client_secret
         self.__looker_client = None
 
-        self.__initialize()
-
-    def __initialize(self):
+    def looker_sdk_initialize(self):
         """
-            A private method that sets the needed configurations to the Looker SDK.
+            A method that sets the needed configurations to the Looker SDK.
 
             Returns:
                 None

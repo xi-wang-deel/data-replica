@@ -550,6 +550,8 @@ class LookerIngestionOperator(BaseOperator):
 
     def execute(self, context: dict):
 
+        self.__looker_hook.looker_sdk_initialize()
+
         if self.target_dataset == LookerDatasets.ALL_DASHBOARDS:
             return self.__extract_looker_dashboards_data(**self.looker_requests_parameters)
         elif self.target_dataset == LookerDatasets.DASHBOARD_ELEMENTS:
