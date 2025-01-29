@@ -48,7 +48,7 @@ view: adjustments_compliance_issues {
     description: "Permitted document types"
   }
 
-  dimension_group: created_at {
+  dimension_group: created {
     type: time
     timeframes: [
       raw,

@@ -37,8 +37,14 @@ view: +unified_adjustments {
   dimension: ai_review_result_group {
     group_label: "Review Details"
     type: string
-    sql: case when ${ai_reviewed_raw} is not null and ${ai_category_regulation_bopt_action} is null then 'Not attempted to review by AI because of lacking category rule'
-              when ${ai_reviewed_raw} is not null and ${ai_category_regulation_bopt_action} is not null then 'Attempted to be reviewed by AI' end;;
+    sql: case
+        when ${ai_reviewed_raw} < '2025-01-22 17:00:00' -- Deprecated logic before ai_category_regulation and ai_server_response were not deprecated
+            then case when ${ai_category_regulation_bopt_action} is null then 'Not attempted to review by AI because of lacking category rule'
+                 when ${ai_category_regulation_bopt_action} is not null then 'Attempted to be reviewed by AI' end
+        when ${ai_reviewed_raw} >= '2025-01-22 17:00:00'
+            then case when ${adjustments_ai_verify_adjustment_histories.review_failure_reason} != 'MISSING_ADJUSTMENT_COMPLIANCE_CHECK' then 'Attempted to be reviewed by AI'
+                      when ${adjustments_ai_verify_adjustment_histories.review_failure_reason} = 'MISSING_ADJUSTMENT_COMPLIANCE_CHECK' then 'Not attempted to review by AI because of lacking category rule' end
+        end;;
     description: "AI review results groupped"
   }
 
@@ -46,20 +52,37 @@ view: +unified_adjustments {
     group_label: "Review Details"
     type: string
     sql: case
+        when ${ai_reviewed_raw} < '2025-01-22 17:00:00' -- Deprecated logic before ai_category_regulation and ai_server_response were not deprecated
+          then case
             -- Not attempted to review by AI because of lacking category rule
-            when ${ai_reviewed_raw} is not null and ${ai_category_regulation_bopt_action} is null and ${deel_adjustment_category_id} is null and ${adjustment_category_label} != 'Other - Expense' then 'Reason: Simple Category Rule not updated or complex rule not in Deel Engine'
-            when ${ai_reviewed_raw} is not null and ${ai_category_regulation_bopt_action} is null and ${deel_adjustment_category_id} is not null and ${adjustment_category_label} != 'Other - Expense' then 'Reason: Custom category name not reviewed'
-            when ${ai_reviewed_raw} is not null and ${ai_category_regulation_bopt_action} is null and ${deel_adjustment_category_id} is null and ${adjustment_category_label} = 'Other - Expense' then 'Reason: Category Other - Expense selected'
+            when ${ai_category_regulation_bopt_action} is null and ${deel_adjustment_category_id} is null and ${adjustment_category_label} != 'Other - Expense' then 'Reason: Simple Category Rule not updated or complex rule not in Deel Engine'
+            when ${ai_category_regulation_bopt_action} is null and ${deel_adjustment_category_id} is not null and ${adjustment_category_label} != 'Other - Expense' then 'Reason: Custom category name not reviewed'
+            when ${ai_category_regulation_bopt_action} is null and ${deel_adjustment_category_id} is null and ${adjustment_category_label} = 'Other - Expense' then 'Reason: Category Other - Expense selected'
 
             -- Attempted to be reviewed by AI
             -- Not able to approve by AI
-            when ${ai_reviewed_raw} is not null and ${is_document_validated_by_ai} = false and ${ai_review_result} = 'AWAITING_REVIEW' and ${ai_category_regulation_bopt_action} is not null then 'Reason: Invalid attachment (Not clear invoice or receipt)'
-            when ${ai_reviewed_raw} is not null and ${is_document_validated_by_ai} = true and ${ai_review_result} = 'AWAITING_REVIEW' and ${ai_category_regulation_bopt_action} is not null then 'Reason: Over threshold or document does not meet requirments (missing information)'
+            when ${is_document_validated_by_ai} = false and ${ai_review_result} = 'AWAITING_REVIEW' and ${ai_category_regulation_bopt_action} is not null then 'Reason: Invalid attachment (Not clear invoice or receipt)'
+            when ${is_document_validated_by_ai} = true and ${ai_review_result} = 'AWAITING_REVIEW' and ${ai_category_regulation_bopt_action} is not null then 'Reason: Over threshold or document does not meet requirments (missing information)'
 
             -- Reviewed and correclty processed by AI
-            when ${ai_reviewed_raw} is not null and ${ai_review_result} = 'APPROVED' then 'Expense auto-approved by AI'
-            when ${ai_reviewed_raw} is not null and ${ai_review_result} = 'ESCALATED' then 'Expense escalated to PRM'
-            end;;
+            when ${ai_review_result} = 'APPROVED' then 'Expense auto-approved by AI'
+            when ${ai_review_result} = 'ESCALATED' then 'Expense escalated to PRM'
+            end
+
+        when ${ai_reviewed_raw} >= '2025-01-22 17:00:00'
+          then case
+          -- Not attempted to review by AI because of lacking category rule
+            when ${ai_review_result} != 'APPROVED' and ${adjustments_ai_verify_adjustment_histories.review_failure_reason} = 'MISSING_ADJUSTMENT_COMPLIANCE_CHECK' then 'Not attempted to review by AI'
+          -- Not able to approve by AI
+            when ${ai_review_result} != 'APPROVED' and ${adjustments_ai_verify_adjustment_histories.review_failure_reason} in ('ADJUSTMENT_NOT_COMPLIANT_SOFT_REVIEW', 'ADJUSTMENT_NOT_COMPLIANT_STRICT_REVIEW', 'ADJUSTMENT_AMOUNT_ABOVE_THRESHOLD') then 'Reason: Over threshold or document does not meet requirments (missing information)'
+            when ${ai_review_result} != 'APPROVED' and ${adjustments_ai_verify_adjustment_histories.review_failure_reason} is not null then initcap(replace(${adjustments_ai_verify_adjustment_histories.review_failure_reason}, '_', ' '))
+
+          -- Reviewed and correclty processed by AI
+            when ${ai_review_result} = 'APPROVED'  then 'Expense auto-approved by AI'
+            when ${ai_review_result} = 'ESCALATED' then 'Expense escalated to PRM'
+            end
+        else 'Not attempted to review by AI'
+        end;;
     description: "AI review results groupped with details"
   }
 
@@ -164,6 +187,22 @@ view: +unified_adjustments {
     value_format_name: percent_1
     description: "The share of verified adjustments by ODP."
     drill_fields: [detail*]
+  }
+
+  measure: avg_hours_from_client_review_to_approval_or_now {
+    group_label: "Average Measures"
+    type: average
+    sql: ${hours_from_client_review_to_approval_or_now} ;;
+    value_format_name: duration_hours
+    description: "AVG Duration in hours from client approved an adjustment to adjustment verified by backoffice team."
+  }
+
+  measure: avg_hours_from_client_review_to_bop_verification_or_now {
+    group_label: "Average Measures"
+    type: average
+    sql: ${hours_from_client_review_to_bop_verification_or_now} ;;
+    value_format_name: duration_hours
+    description: "AVG Duration in hours from client approved an adjustment to adjustment verified by backoffice team."
   }
 
 #}

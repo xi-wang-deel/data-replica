@@ -300,6 +300,52 @@ view: unified_adjustments {
     description: "True when document was validated by AI"
   }
 
+  dimension: adjustments_compliance_issues {
+    group_label: "Review Details"
+    type: string
+    sql: ${TABLE}.adjustments_compliance_issues ;;
+    description: "List aggregating the different types of compliance issues for the adjustment"
+  }
+
+  dimension: adjustments_ocr_issues {
+    group_label: "Review Details"
+    type: string
+    sql: ${TABLE}.adjustments_ocr_issues ;;
+    description: "List aggregating the different types of OCR issues for the adjustment"
+  }
+
+  dimension: hours_from_client_review_to_bop_verification_or_now {
+    group_label: "Review Details"
+    type: number
+    sql: ${TABLE}."hours_from_client_review_to_bop_verification_or_now ;;
+    value_format_name: duration_hours
+    description: "Hours between client review and BOP verification or now"
+  }
+
+  dimension: hours_from_client_review_to_approval_or_now {
+    group_label: "Review Details"
+    type: number
+    sql: ${TABLE}.hours_from_client_review_to_approval_or_now ;;
+    value_format_name: duration_hours
+    description: "Hours between client review and approval or now"
+  }
+
+  dimension: hours_from_client_review_to_first_bop_verification {
+    group_label: "Review Details"
+    type: number
+    sql: ${TABLE}.hours_from_client_review_to_first_bop_verification ;;
+    value_format_name: duration_hours
+    description: "Hours between client review and first BOP verification"
+  }
+
+  dimension: hours_from_client_review_to_last_bop_verification {
+    group_label: "Review Details"
+    type: number
+    sql: ${TABLE}.hours_from_client_review_to_last_bop_verification ;;
+    value_format_name: duration_hours
+    description: "Hours between client review and last BOP verification"
+  }
+
   dimension: deel_adjustment_category_id {
     group_label: "Adjustment Details"
     type: string

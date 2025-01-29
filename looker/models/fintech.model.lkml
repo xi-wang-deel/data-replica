@@ -330,6 +330,13 @@ explore: unified_adjustments {
     relationship: one_to_many
     sql_on: ${unified_adjustments.adjustments_id} = ${adjustments_compliance_issues.adjustment_id} ;;
   }
+  join: adjustments_ai_verify_adjustment_histories {
+    from: adjustments_ai_verify_adjustment_histories
+    view_label: "AI Verification Log"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${unified_adjustments.adjustments_id} = ${adjustments_ai_verify_adjustment_histories.adjustment_id} ;;
+  }
 }
 
 explore: fact_invoice_summary_reports {
@@ -434,4 +441,28 @@ explore: payment_issues {
 
 named_value_format: currency_value_format {
   value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+}
+
+named_value_format: negative_currency_value_format {
+  value_format: "[<=1000000]$0.00,,\"M\";[<=1000]$0,\"K\";$0"
+}
+
+named_value_format: million_thousand_value_format {
+  value_format: "[>=1000000]0.00,,\"M\";[>=1000]0,\"K\";0"
+}
+
+named_value_format: negative_million_thousand_value_format {
+  value_format: "[<=1000000]0.00,,\"M\";[<=1000]0,\"K\";0"
+}
+
+named_value_format: duration_minutes {
+  value_format: "0.0 \" min\""
+}
+
+named_value_format: duration_hours {
+  value_format: "0.0 \" h\""
+}
+
+named_value_format: duration_days {
+  value_format: "0.0 \" d\""
 }
