@@ -50,7 +50,7 @@ explore: dim_deel_employees_ssot {
 
   sql_always_where: {% if dim_deel_employees_ssot.enable_manager_filter_str._parameter_value == "'Yes'" %}
 
-  (contains(manager_route, '{{ _user_attributes["name"] }}') or ${preferred_name} = '{{ _user_attributes["name"] }}')
+  (contains(${manager_route}, '{{ _user_attributes["name"] }}') or ${preferred_name} = '{{ _user_attributes["name"] }}')
   {% else %}
   1=1
   {% endif %} ;;
@@ -108,7 +108,7 @@ explore: fact_workers_daily_activity {
   }
   sql_always_where: {% if fact_workers_daily_activity.enable_manager_filter_str._parameter_value == "'Yes'" %}
 
-  (contains(manager_route, '{{ _user_attributes["name"] }}') or ${preferred_name} = '{{ _user_attributes["name"] }}')
+  (contains(${manager_route}, '{{ _user_attributes["name"] }}') or ${preferred_name} = '{{ _user_attributes["name"] }}')
   {% else %}
   1=1
   {% endif %} ;;
@@ -124,7 +124,7 @@ explore: attribute_test {
   label: "Security Attribute Testing"
   sql_always_where: {% if attribute_test.enable_manager_filter_str._parameter_value == "'Yes'" %}
 
-      (contains(manager_route, '{{ _user_attributes["name"] }}') or ${preferred_name} = '{{ _user_attributes["name"] }}')
+      (contains(${manager_route}, '{{ _user_attributes["name"] }}') or ${preferred_name} = '{{ _user_attributes["name"] }}')
     {% else %}
       1=1
     {% endif %} ;;
