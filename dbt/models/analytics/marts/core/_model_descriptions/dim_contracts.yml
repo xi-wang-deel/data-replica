@@ -1274,3 +1274,7 @@ models:
       - name: primary_product_code
         description: |
           {{ doc("stg_google_sheets_deel__map_primary_product__primary_product_code") }}    
+
+      - name: worker_middle_name
+        description: |
+          {{ doc("stg_deel_public__profile__middle_name") }}

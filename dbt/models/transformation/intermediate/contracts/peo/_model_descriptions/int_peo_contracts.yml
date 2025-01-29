@@ -1717,3 +1717,7 @@ models:
       - name: citizen_status_text
         description: |
           {{ doc("int_peo_contracts__citizen_status_text") }}
+
+      - name: worker_middle_name
+        description: |
+          {{ doc("stg_deel_public__profile__middle_name") }}

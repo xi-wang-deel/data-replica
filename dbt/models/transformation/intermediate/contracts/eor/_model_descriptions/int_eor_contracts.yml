@@ -2018,3 +2018,7 @@ models:
       - name: termination_impact
         description: |
           {{ doc("int_contract_terminations__termination_impact") }}
+
+      - name: worker_middle_name
+        description: |
+          {{ doc("stg_deel_public__profile__middle_name") }}

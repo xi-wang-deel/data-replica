@@ -275,6 +275,13 @@ view: peo_contracts {
     description: "The employee firstName on PrismHR"
   }
 
+  dimension: middle_name {
+    type: string
+    group_label: "Employee details"
+    sql: ${TABLE}.worker_middle_name ;;
+    description: "The employee's middle name from his/her Deel profile"
+  }
+
   dimension: last_name {
     type: string
     group_label: "Employee details"

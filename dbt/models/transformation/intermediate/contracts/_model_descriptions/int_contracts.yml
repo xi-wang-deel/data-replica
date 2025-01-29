@@ -520,6 +520,10 @@ models:
         description: |
           {{ doc("stg_deel_public__profile__first_name") }}
 
+      - name: worker_middle_name
+        description: |
+          {{ doc("stg_deel_public__profile__middle_name") }}
+
       - name: worker_last_name
         description: |
           {{ doc("stg_deel_public__profile__last_name") }}

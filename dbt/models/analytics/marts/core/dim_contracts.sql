@@ -204,6 +204,7 @@ with final as (
         contracts.worker_profile_type,
         contracts.worker_name,
         contracts.worker_first_name,
+        contracts.worker_middle_name,
         contracts.worker_last_name,
         contracts.worker_email,
         contracts.worker_country,

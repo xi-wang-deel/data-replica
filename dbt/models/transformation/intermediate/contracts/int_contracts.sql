@@ -693,6 +693,7 @@ final as (
         worker_profiles.worker_profile_type,
         coalesce(worker_profiles.name, eor_sow.employee_legal_name) as worker_name,
         coalesce(worker_profiles.first_name, peo_contracts.first_name) as worker_first_name,
+        worker_profiles.middle_name as worker_middle_name,
         coalesce(worker_profiles.last_name, peo_contracts.last_name) as worker_last_name,
         coalesce(worker_profiles.email, eor_sow.employee_email) as worker_email,
         worker_country.alpha_2 as worker_country,
