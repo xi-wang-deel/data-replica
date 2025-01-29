@@ -6,6 +6,7 @@
     tags = ['hourly']
 ) }}
 
+
 with final as (
     select
         -- IDs
