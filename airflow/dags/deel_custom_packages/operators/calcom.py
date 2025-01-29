@@ -159,13 +159,14 @@ class CalComV2(BaseOperator):
             params = {"startTime": start_date, "endTime": end_date, "eventTypeId": event}
             response = self._get_endpoint_data("slots/available", params=params)
             slots = response.get("data", {}).get("slots", {})
+            execution_ts = context["ts_nodash_with_tz"]
             for date_, times_ in slots.items():
                 for time_entry in times_:
                     data.append({
                         "date": date_,
                         "time": time_entry["time"],
                         "event_id": event,
-                        "extracted_date": context["ts_nodash_with_tz"]
+                        "extracted_date": self._str_to_sf_timestamp_tz(execution_ts),
                     })
 
         return data
