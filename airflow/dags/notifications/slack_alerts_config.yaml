@@ -804,12 +804,12 @@
   schedule_interval: '0 * * * *'
   channel: C08944A3P7V
   message: |
-    :bell: In the last 12 hours we observed a new high-volume Alviere transaction(s):
+    :bell: In the last 3 hours we observed a new high-volume Alviere transaction(s):
     
     https://deel.cloud.looker.com/dashboards/5856
     
     :deel-speed: Action: Please investigate!
-    cc: <@U04CF0AB5ST>, <@U02K2QKCXRD>, <@U06DTSR6NGN>, <@U03RFATB2JH>
+    cc: <@U04CF0AB5ST>, <@U02K2QKCXRD>, <@U03RFATB2JH>
   query_path: alert_queries/fintech/payments_alviere_payment_statements_limit.sql
 
 - name: payroll_de_cycles_rejected
