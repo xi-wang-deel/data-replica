@@ -13,7 +13,7 @@ with final as (
         role_id,
         role_instance_id,
         name as role_name,
-        role_type as role_type,
+        coalesce(role_type, 'SNOWFLAKE_INTERNALS') as role_type,
         comment as role_comment,
         owner as role_owner,
         owner_role_type,
