@@ -21,8 +21,8 @@ with base_ns as ( /* ns transactions */
         transaction_date as ns_transaction_date
 
     from {{ ref('int_netsuite_transaction_lines') }}
-    where
-        account_number in (400018, 400009, 400017, 400011)
+    where account_number in (400018, 400009, 400017, 400011)
+        and reversal_date is null
     group by all
 ),
 
@@ -120,7 +120,7 @@ joined_data as (
     from base_cw as c
         left join base_ns_agg as n
             on c.tms_reconciliation_id = n.reconciliation_id
-        left join analytics.treasury.fact_treasury_reconciliations as r
+        left join {{ ref('int_treasury_reconciliations') }} as r
             on r.reconciliation_id = coalesce(c.tms_reconciliation_id, n.reconciliation_id)
 ),
 

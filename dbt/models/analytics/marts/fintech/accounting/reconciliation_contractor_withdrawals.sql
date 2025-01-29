@@ -14,10 +14,12 @@ with final as (
         transaction_id,
         profile_id,
         tms_reconciliation_id,
-        journal_entry_id,
-        internal_org_id,
+        ns_journal_entry_id,
+        ns_internal_org_id,
+        ns_repayment_id,
 
         -- Strings
+        source,
         transaction_currency,
         match_case_description,
 

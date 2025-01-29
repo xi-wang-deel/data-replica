@@ -4,12 +4,16 @@
 Flag if NS and platform profile_id are the same
 {% enddocs %}
 
-{% docs int_netsuite_reconciliation_contractor_withdrawals__internal_org_id %}
+{% docs int_netsuite_reconciliation_contractor_withdrawals__ns_internal_org_id %}
 Profile_id from netsuite
 {% enddocs %}
 
-{% docs int_netsuite_reconciliation_contractor_withdrawals__journal_entry_id %}
+{% docs int_netsuite_reconciliation_contractor_withdrawals__ns_journal_entry_id %}
 NetSuite journal entry id
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_contractor_withdrawals__ns_repayment_id %}
+NetSuite repayment id - used for payout client refund reconciliation.
 {% enddocs %}
 
 {% docs int_netsuite_reconciliation_contractor_withdrawals__profile_id %}
@@ -49,6 +53,10 @@ It can compare amounts for: margin models, deel cards (TMS amount), and deel adv
 Flags if withdrawal is reconciled with tms transaction
 {% enddocs %}
 
+{% docs int_netsuite_reconciliation_contractor_withdrawals__source %}
+Describes from which type of reconciliation this records is coming from.
+{% enddocs %}
+
 {% docs int_netsuite_reconciliation_contractor_withdrawals__match_case_description %}
 Describes the matching case between platform data and NetSuite data based on date and amount comparisons
 {% enddocs %}
@@ -66,7 +74,7 @@ Currency of the transaction
 {% enddocs %}
 
 {% docs int_netsuite_reconciliation_contractor_withdrawals__unique_key %}
-Unique key generated from transaction_id, tms_reconciliation_id, journal_entry_id, tms_transaction_date
+Unique key generated from transaction_id, tms_reconciliation_id, ns_journal_entry_id, tms_transaction_date, ns_repayment_id.
 {% enddocs %}
 
 {% docs int_netsuite_reconciliation_contractor_withdrawals__ns_transaction_date %}

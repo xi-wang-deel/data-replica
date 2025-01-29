@@ -8,31 +8,68 @@
   )
 }}
 
-with ns as ( /* ns transactions */
-    select
-        internal_org_id,
-        reconciliation_id,
-        transaction_date as ns_transaction_date,
-        sum(lc_amount) as ns_amount_lc,
-        round(sum(usd_amount), 2) as ns_amount_usd,
-        array_to_string(array_agg(journal_entry_id), ',') as journal_entry_id
+with load_netsuite as ( /* ns transactions */
+    select *
     from {{ ref('int_netsuite_transaction_lines') }}
     where
         account_number in ('132001', '132000')
+        and reversal_date is null
+),
+
+netsuite_by_reconciliation as ( /* ns group by reconcilation and transaction */
+    select
+        internal_org_id as ns_internal_org_id,
+        reconciliation_id as ns_reconciliation_id,
+        transaction_date as ns_transaction_date,
+        sum(lc_amount) as ns_amount_lc,
+        round(sum(usd_amount), 2) as ns_amount_usd,
+        array_to_string(array_agg(journal_entry_id), ',') as ns_journal_entry_id
+
+    from load_netsuite
     group by all
 ),
 
-joined_data as ( /* contractor withdrawals joined joined with tms */
+netsuite_by_repayment as ( /* ns group by repayment and transaction */
+    select
+        iff(external_id like 'CLIENT_BALANCE_REFUND%', regexp_substr(external_id, '[0-9]+')::int, null) as ns_repayment_id,
+        internal_org_id as ns_internal_org_id,
+        transaction_id as ns_transaction_id,
+        transaction_date as ns_transaction_date,
+        sum(lc_amount) as ns_amount_lc,
+        round(sum(usd_amount), 2) as ns_amount_usd,
+        array_to_string(array_agg(journal_entry_id), ',') as ns_journal_entry_id
+
+    from load_netsuite
+    group by all
+),
+
+load_contractor_balances as (  /* contractor balances joined with withdrawals and transaction */
+    select
+        b.*,
+        m.tms_reconciliation_id,
+        m.tms_transaction_date,
+        ft.item_id
+
+    from {{ ref('int_contractor_balances') }} as b
+        left join {{ ref('int_contractor_withdrawals_fintech_margin') }} as m
+            on b.transaction_id = m.transaction_id
+        left join {{ ref('int_transactions') }} as ft on b.transaction_id = ft.transaction_id
+),
+
+payout_withdrawals as (  /* source: payout_withdrawals -  contractor withdrawals joined with tms */
     select
         -- IDs
         b.transaction_id,
         b.profile_id,
-        m.tms_reconciliation_id,
-        ns.journal_entry_id,
-        ns.internal_org_id,
+        b.tms_reconciliation_id,
+        ns.ns_journal_entry_id,
+        ns.ns_internal_org_id,
+        null as ns_repayment_id,
 
         -- Strings
+        'payout_withdrawals' as source,
         b.transaction_currency,
+
         -- Numerics
         b.amount_local_currency as amount_lc,
         b.amount_usd,
@@ -40,41 +77,98 @@ joined_data as ( /* contractor withdrawals joined joined with tms */
         ns.ns_amount_usd,
         abs(round(b.amount_local_currency - coalesce(ns.ns_amount_lc, 0), 2)) as diff_lc,
         diff_lc * b.amount_usd / b.amount_local_currency as diff_usd,
+
         -- Booleans
-        coalesce(b.profile_id = ns.internal_org_id, false) as has_same_profile_id,
-        coalesce(m.tms_reconciliation_id is not null, false) as is_tms_reconciled,
-        coalesce(ns.ns_transaction_date::date = m.tms_transaction_date::date, false) as is_date_match,
+        coalesce(b.profile_id = ns.ns_internal_org_id, false) as has_same_profile_id,
+        coalesce(b.tms_reconciliation_id is not null, false) as is_tms_reconciled,
+        coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
+        coalesce(ns.ns_transaction_date::date = b.tms_transaction_date::date, false) as is_date_match,
+
         -- Dates
         ns.ns_transaction_date,
-        m.tms_transaction_date,
+        b.tms_transaction_date,
+
         -- Timestamps
         b.paid_at
+
         -- Semi-structured data
 
-    from {{ ref('int_contractor_balances') }} as b
-        left join {{ ref('int_contractor_withdrawals_fintech_margin') }} as m
-            on b.transaction_id = m.transaction_id
-        left join ns
-            on m.tms_reconciliation_id = ns.reconciliation_id
+    from load_contractor_balances as b
+        left join netsuite_by_reconciliation as ns
+            on b.tms_reconciliation_id = ns.ns_reconciliation_id
     where
         b.transaction_subtype = 'pay_out withdrawal'
 ),
 
-final as (
+payout_client_refund as ( /* source: payout_client_refund - refunds joined with netsuite by internal_org_id repayment */
     select
         -- IDs
-        {{ dbt_utils.generate_surrogate_key(['transaction_id', 'tms_reconciliation_id', 'journal_entry_id', 'tms_transaction_date']) }} as unique_key,
+        b.transaction_id,
+        b.profile_id,
+        b.tms_reconciliation_id,
+        ns.ns_journal_entry_id,
+        ns.ns_internal_org_id,
+        ns.ns_repayment_id,
+
+        -- Strings
+        'payout_client_refund' as source,
+        b.transaction_currency,
+
+        -- Numerics
+        b.amount_local_currency as amount_lc,
+        b.amount_usd,
+        ns.ns_amount_lc,
+        ns.ns_amount_usd,
+        abs(round(b.amount_local_currency - coalesce(ns.ns_amount_lc, 0), 2)) as diff_lc,
+        diff_lc * b.amount_usd / b.amount_local_currency as diff_usd,
+
+        -- Booleans
+        coalesce(b.profile_id = ns.ns_internal_org_id, false) as has_same_profile_id,
+        coalesce(b.tms_reconciliation_id is not null, false) as is_tms_reconciled,
+        coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
+        coalesce(ns.ns_transaction_date::date = b.tms_transaction_date::date, false) as is_date_match,
+
+        -- Dates
+        ns.ns_transaction_date,
+        b.tms_transaction_date,
+
+        -- Timestamps
+        b.paid_at
+  
+        -- Semi-structured data
+
+    from load_contractor_balances as b
+        left join netsuite_by_repayment as ns
+            on b.profile_id = ns.ns_internal_org_id and ns.ns_repayment_id = (try_to_number(b.item_id) + 1)
+    where b.contract_id = -218
+),
+
+unioned as ( /* union of all logic */
+    select *
+    from payout_withdrawals
+    union all
+    select *
+    from payout_client_refund
+),
+
+final as ( /* final table */
+    select
+        -- IDs
+        {{ dbt_utils.generate_surrogate_key(['transaction_id', 'tms_reconciliation_id', 'ns_repayment_id', 'ns_journal_entry_id', 'tms_transaction_date']) }}
+            as unique_key,
         transaction_id,
         profile_id,
         tms_reconciliation_id,
-        journal_entry_id,
-        internal_org_id,
+        ns_journal_entry_id,
+        ns_internal_org_id,
+        ns_repayment_id,
 
         -- Strings
+        source,
         transaction_currency,
         case
-            when is_tms_reconciled = false then 'Case 01: Not TMS Reconciled'
-            when journal_entry_id is null then 'Case 02: Missing in NS'
+            when source = 'payout_withdrawals' and is_tms_reconciled = false then 'Case 01: Not TMS Reconciled'
+            when ns_journal_entry_id is null then 'Case 02: Missing in NS'
             when abs(diff_usd) < 1 and has_same_profile_id = true then 'Case 03: USD amount Match | Same profile'
             when abs(diff_usd) < 1 and has_same_profile_id = false then 'Case 04: USD amount Match | Not matching profile'
             when abs(diff_usd) <= 15 then 'Case 04: Small diff (< 15)'
@@ -89,18 +183,23 @@ final as (
         ns_amount_usd,
         diff_lc,
         diff_usd,
+
         -- Booleans
         has_same_profile_id,
-        coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
+        is_amount_consistent,
         is_tms_reconciled,
         is_date_match,
+
         -- Dates
         ns_transaction_date,
         tms_transaction_date,
+
         -- Timestamps
         paid_at
+  
         -- Semi-structured data
-    from joined_data
+
+    from unioned
 )
 
 select *

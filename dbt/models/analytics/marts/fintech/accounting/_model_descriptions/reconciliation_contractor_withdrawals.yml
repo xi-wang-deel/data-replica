@@ -21,13 +21,21 @@ models:
         description: |
           {{ doc("int_netsuite_reconciliation_contractor_withdrawals__has_same_profile_id") }}
 
-      - name: internal_org_id
+      - name: ns_internal_org_id
         description: |
-          {{ doc("int_netsuite_reconciliation_contractor_withdrawals__internal_org_id") }}
+          {{ doc("int_netsuite_reconciliation_contractor_withdrawals__ns_internal_org_id") }}
 
-      - name: journal_entry_id
+      - name: ns_journal_entry_id
         description: |
-          {{ doc("int_netsuite_reconciliation_contractor_withdrawals__journal_entry_id") }}
+          {{ doc("int_netsuite_reconciliation_contractor_withdrawals__ns_journal_entry_id") }}
+
+      - name: ns_repayment_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_withdrawals__ns_repayment_id") }}
+
+      - name: source
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_withdrawals__source") }}
 
       - name: profile_id
         description: |
