@@ -1,7 +1,7 @@
 -- stg_zendesk_support_deel__root_causes_custom_object_mapping
 
 {{ config(
-    materialized = 'view',
+    materialized = 'table',
     schema = 'zendesk_support',
     tags = ['zendesk_support']
 ) }}
@@ -99,6 +99,33 @@ final as (
             ),
             '_', ' ' -- Replace single underscores with spaces
         ) as formatted_domain,
+        regexp_replace(
+            regexp_replace(
+                regexp_replace(
+                    regexp_replace(
+                        regexp_replace(
+                            rcm.product_vertical,
+                            '^product_vertical_', '' -- Remove 'domain_' at the start
+                        ),
+                        '__', ': '
+                    ),
+                    '_product_vertical', '' -- Remove '_domain' at the end
+                ),
+                '___', ' & ' -- Replace '___' with ' & '
+            ),
+            '_', ' ' -- Replace single underscores with spaces
+        ) as formatted_product_vertical,
+        case
+            when formatted_product_vertical = 'deel hr'
+                then 'Deel HR'
+            when formatted_product_vertical = 'deel it'
+                then 'Deel IT'
+            when formatted_product_vertical = 'eor'
+                then 'EOR'
+            when formatted_product_vertical = 'payroll: us'
+                then 'Payroll: US'
+            else initcap(formatted_product_vertical)
+        end as product_vertical_label, -- reformat the product vertical label to be more readable and align with standards. We don't have this field in the 'field options' table so have to do it manually
 
         -- Numerics
 

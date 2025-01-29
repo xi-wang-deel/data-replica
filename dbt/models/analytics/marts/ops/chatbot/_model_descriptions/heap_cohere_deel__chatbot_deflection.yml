@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: heap_cohere_deel__chatbot_deflection
+    config:
+      group: ops
     description:  |
         Data Owner: First Last, None
         Slack Channel ID: None

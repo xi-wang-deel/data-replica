@@ -230,10 +230,6 @@ models:
       description: |
         {{ doc("zendesk_support_deel_tickets__choose_the_stakeholder") }}
 
-    - name: core_ops_program
-      description: |
-        {{ doc("base_zendesk_support_deel__tickets__core_ops_program") }}
-
     - name: credit_control_reason
       description: |
         {{ doc("zendesk_support_deel_tickets__credit_control_reason") }}
@@ -766,10 +762,6 @@ models:
       description: |
         {{ doc("zendesk_support_deel__tickets__jira_escalated_team_owner") }}
 
-    - name: last_chat_load_root_cause
-      description: |
-        {{ doc("zendesk_support_deel__tickets__last_chat_load_root_cause") }}
-
     - name: last_group_category_ever
       description: |
         {{ doc("int_zendesk_support_deel__tickets__last_group_category_ever") }}
@@ -866,10 +858,6 @@ models:
       description: |
         {{ doc("zendesk_support_deel_tickets__product_area") }}
 
-    - name: program_mapping
-      description: |
-        {{ doc("zendesk_support_deel__tickets__program_mapping") }}
-
     - name: reason_for_fast_lane
       description: |
         {{ doc("zendesk_support_deel_tickets__reason_for_fast_lane") }}
@@ -905,10 +893,6 @@ models:
     - name: root_cause_employee_experience
       description: |
         {{ doc("zendesk_support_deel_tickets__root_cause_employee_experience") }}
-
-    - name: root_cause_team
-      description: |
-        {{ doc("zendesk_support_deel__tickets__root_cause_team") }}
 
     - name: second_group_ever
       description: |

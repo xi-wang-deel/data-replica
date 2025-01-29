@@ -191,7 +191,7 @@ final as (
         t.custom_product_team, --will update name later
         t.business_unit, -- used for core modeling
         t.primary_product_code, -- used for core modeling
-        t.core_ops_program,
+        t.product_vertical,
         t.internal_help_reason,
         t.why_sla_missed,
         t.how_easy_difficult_was_this_to_handle,

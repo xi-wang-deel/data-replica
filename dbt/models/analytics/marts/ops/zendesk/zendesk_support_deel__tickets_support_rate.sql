@@ -12,12 +12,11 @@ with chat_loads as (
         tic.ticket_id as ticket_id,
         cast(date_trunc('month', tic.created_at) as date) as month,
         tic.created_at,
-        tic.last_chat_load_root_cause,
-        tic.root_cause_team as team_name,
         tic.via_channel as channel,
+        tic.product_vertical,
         tic.custom_domain,
         tic.domain_product_team_mapping,
-        tic.program_mapping,
+        tic.custom_root_cause_support,
         zd_groups.name as group_name,
         zd_groups.group_category as group_category,
         zd_users.profile_organization_id as organization_id,
@@ -25,14 +24,12 @@ with chat_loads as (
     from {{ ref('zendesk_support_deel__tickets') }} as tic
         left join {{ ref('stg_zendesk_support_deel__groups') }} as zd_groups on tic.group_id = zd_groups.group_id
         left join {{ ref('int_zendesk_support_deel__users') }} as zd_users on tic.submitter_id = zd_users.user_id
-    where tic.last_chat_load_root_cause not in (
-        'other__internal_email', 'other__duplicate_conversation__duplicate_conversation',
-        'other__random/spam__random/spam'
-    )
-    and tic.form_name != 'Support Internal requests'
-    and tic.via_channel != 'side_conversation'
-    and zd_groups.group_category = 'L1 Support'
-    --and (zd_groups.name in ('Support L1', 'Norah') or tic.first_group_ever in ('Support L1', 'Norah'))
+    where
+        tic.is_spam_root_cause = false -- remove spam root causes
+        and tic.form_name != 'Support Internal requests'
+        and tic.via_channel != 'side_conversation'
+        and zd_groups.group_category = 'L1 Support'
+--and (zd_groups.name in ('Support L1', 'Norah') or tic.first_group_ever in ('Support L1', 'Norah'))
 ),
 
 oshd_tickets as (
@@ -248,14 +245,13 @@ final as (
         b.organization_id,
 
         -- Strings
-        b.team_name,
         b.group_name,
         b.group_category,
         b.channel,
         b.custom_domain,
         b.domain_product_team_mapping,
-        b.program_mapping,
-        b.last_chat_load_root_cause,
+        b.product_vertical,
+        b.custom_root_cause_support,
 
         -- Numerics
         b.ticket_counts,
@@ -275,8 +271,6 @@ final as (
         f.count_total_terminations,
         f.count_regular_terminations,
         f.count_resignations,
-        --e.payments_oshd_tickets,
-        --e.payments_oshd_tier2_tickets,
         e.payin_oshd_tickets,
         e.payin_oshd_tier2_tickets,
         e.payout_oshd_tickets,

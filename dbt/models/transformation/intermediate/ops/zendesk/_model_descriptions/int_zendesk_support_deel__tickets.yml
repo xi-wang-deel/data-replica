@@ -268,10 +268,6 @@ models:
         description: |
           {{ doc("zendesk_support_deel_tickets__choose_the_stakeholder") }}
 
-      - name: core_ops_program
-        description: |
-          {{ doc("base_zendesk_support_deel__tickets__core_ops_program") }}
-
       - name: credit_control_reason
         description: |
           {{ doc("zendesk_support_deel_tickets__credit_control_reason") }}

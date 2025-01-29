@@ -17,17 +17,17 @@
 
 with zendesk_tickets as (
     select
-        zendesk_support_tickets.ticket_id,
-        zendesk_support_tickets.created_at as ticket_created_at,
+        zd_support_tickets.ticket_id,
+        zd_support_tickets.created_at as ticket_created_at,
         profiles.profile_id
-    from {{ ref('zendesk_support_deel__tickets') }} as zendesk_support_tickets
-        inner join {{ ref('int_zendesk_support_deel__users') }} as zendesk_support_users
-            on zendesk_support_tickets.requester_id = zendesk_support_users.user_id
+    from {{ ref('zendesk_support_deel__tickets') }} as zd_support_tickets
+        inner join {{ ref('int_zendesk_support_deel__users') }} as zd_support_users
+            on zd_support_tickets.requester_id = zd_support_users.user_id
         inner join {{ ref('stg_deel_public__profile') }} as profiles
-            on zendesk_support_users.email = profiles.email
-    where lower(zendesk_support_tickets.root_cause_team) = 'onboarding'
+            on zd_support_users.email = profiles.email
+    where lower(zd_support_tickets.product_vertical) = 'onboarding'
     -- getting earliest ticket for each profile
-    qualify row_number() over (partition by profiles.profile_id order by zendesk_support_tickets.created_at asc) = 1
+    qualify row_number() over (partition by profiles.profile_id order by zd_support_tickets.created_at asc) = 1
 ),
 
 product_reviews as (

@@ -46,24 +46,24 @@ tickets as (
     select
         date_trunc(day, t.created_at) as day,
         t.employee_country as custom_employee_country,
-        zd.last_chat_load_root_cause,
+        zd.custom_root_cause_support as last_chat_load_root_cause,
         count(t.ticket_id) as tickets,
         count_if(
-            zd.last_chat_load_root_cause ilike ('%pension%')
+            zd.custom_root_cause_support ilike ('%pension%')
             and g.group_category = 'L1 Support')
             as count_l1_pension_tickets,
         count_if(
-            zd.last_chat_load_root_cause ilike ('%pension%')
+            zd.custom_root_cause_support ilike ('%pension%')
             and g.group_category = 'L2 Support')
             as count_l2_pension_tickets,
         count_if(
-            zd.last_chat_load_root_cause ilike ('%benefit%')
-            and zd.last_chat_load_root_cause not ilike ('%pension%')
+            zd.custom_root_cause_support ilike ('%benefit%')
+            and zd.custom_root_cause_support not ilike ('%pension%')
             and g.group_category = 'L1 Support')
             as count_l1_health_tickets,
         count_if(
-            zd.last_chat_load_root_cause ilike ('%benefit%')
-            and zd.last_chat_load_root_cause not ilike ('%pension%')
+            zd.custom_root_cause_support ilike ('%benefit%')
+            and zd.custom_root_cause_support not ilike ('%pension%')
             and g.group_category = 'L2 Support')
             as count_l2_health_tickets
     from {{ ref('zendesk_support_deel__tickets') }} as t
@@ -74,7 +74,7 @@ tickets as (
         left join {{ ref('zendesk_support_deel__tickets_support_rate') }} as zd
             on
                 t.ticket_id = zd.ticket_id
-                and zd.last_chat_load_root_cause ilike ('%benefits%') -- pension / health
+                and zd.custom_root_cause_support ilike ('%benefits%') -- pension / health
                 and t.employee_country is not null
                 and t.via_channel != 'side_conversation'
     group by 1, 2, 3

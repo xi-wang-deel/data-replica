@@ -261,7 +261,6 @@ select
     t.what_is_the_target_pod,
     t.why_did_the_user_reach_out,
     t.internal_help_reason,
-    t.core_ops_program,
     t.timezone,
     t.pod_priority_case,
     t.all_tags_aggregated,
@@ -350,14 +349,9 @@ select
     t.eor_quote_decision,
     t.product_area,
     t.request_type,
-    rci.last_chat_load_root_cause, --to be deleted
-    rci.root_cause_team, -- to be deleted
-    coalesce(
-        t.custom_domain,
-        iff(rci.root_cause_domain_mapping = 'Payroll Calulations', 'Payroll Calculations', rci.root_cause_domain_mapping)
-    ) as custom_domain,
-    coalesce(t.custom_product_team, rci.domain_product_team_mapping) as domain_product_team_mapping,
-    rci.program_mapping,--to be deleted
+    t.custom_domain,
+    t.custom_product_team as domain_product_team_mapping,
+    t.product_vertical,
     coalesce(t.custom_root_cause_support, original_ticket.custom_root_cause_support) as custom_root_cause_support,
     escalated_ticket.status as escalated_side_ticket_status,
     escalated_ticket.priority as escalated_side_ticket_priority,
@@ -672,7 +666,6 @@ select
     comments.last_agent_comment_created_at,
     comments.first_requester_comment_created_at,
     comments.last_requester_comment_created_at,
-    rci.last_root_cause_date,
     escalated_from.created_at as ticket_escalated_from_created_at,
     metric.agent_work_time_breached_at,
     metric.requester_wait_time_breached_at,
@@ -723,8 +716,6 @@ from
         on t.ticket_id = ab.ticket_id
     left join {{ ref('int_zendesk_support_deel__tickets_status_duration') }} as tsd
         on t.ticket_id = tsd.ticket_id
-    left join {{ ref('int_zendesk_support_deel__root_cause_mapping') }} as rci
-        on t.ticket_id = rci.ticket_id
     left join ticket_metrics as metric
         on t.ticket_id = metric.ticket_id
     left join zd_jira_datapoints as jira

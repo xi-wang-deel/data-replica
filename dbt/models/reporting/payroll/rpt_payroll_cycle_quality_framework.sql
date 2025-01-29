@@ -177,7 +177,7 @@ pcc_messages as (
         left join {{ ref('zendesk_support_deel__tickets') }} as z
             on psm.zendesk_ticket_id = z.ticket_id
         left join {{ ref('payroll_quality_root_causes') }} as rc
-            on z.last_chat_load_root_cause = rc.root_cause
+            on z.custom_root_cause_support = rc.root_cause
     where
         psm.payroll_step in ('PAYROLL_PACKAGE', 'PAYROLL_SUBMISSION')
         and psm.affected_employee_contract_id is not null
@@ -540,7 +540,7 @@ pcc_status as (
     select
         pcc.*,
         z.custom_domain,
-        z.last_chat_load_root_cause,
+        z.custom_root_cause_support as last_chat_load_root_cause,
         row_number() over (partition by pcc.payroll_event_id order by pcc.request_created_at desc) as rank_pcc
     from {{ ref('payroll_support_messages') }} as pcc
         left join {{ ref('zendesk_support_deel__tickets') }} as z
@@ -561,13 +561,13 @@ pcc_error as (
     select
         pcc.*,
         z.custom_domain,
-        z.last_chat_load_root_cause,
+        z.custom_root_cause_support as last_chat_load_root_cause,
         row_number() over (partition by pcc.payroll_event_id order by pcc.request_created_at desc) as rank_pcc
     from {{ ref('payroll_support_messages') }} as pcc
         left join {{ ref('zendesk_support_deel__tickets') }} as z
             on pcc.zendesk_ticket_id = z.ticket_id
         inner join {{ ref('payroll_quality_root_causes') }} as rc
-            on z.last_chat_load_root_cause = rc.root_cause
+            on z.custom_root_cause_support = rc.root_cause
 ),
 
 last_pcc_error as (

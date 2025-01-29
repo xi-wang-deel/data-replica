@@ -35,9 +35,9 @@ int_jira_zendesk_links as (
     from {{ ref('int_zendesk_support_deel__jira_links') }}
 ),
 
-int_zendesk_root_cause_mapping as (
+zendesk_tickets as (
     select *
-    from {{ ref('int_zendesk_support_deel__root_cause_mapping') }}
+    from {{ ref('base_zendesk_support_deel__tickets') }}
 ),
 
 int_contracts as (
@@ -144,12 +144,12 @@ core_ops_slas as (
 zd_escalated_domain as (
     select
         jira_links.jira_issue_id,
-        rc_mapping.root_cause_domain_mapping as zd_escalated_ticket_domain
+        rc_mapping.custom_domain as zd_escalated_ticket_domain
     from
         int_jira_zendesk_links as jira_links
-        left join int_zendesk_root_cause_mapping as rc_mapping
+        left join zendesk_tickets as rc_mapping
             on jira_links.ticket_id = rc_mapping.ticket_id
-    where rc_mapping.root_cause_domain_mapping is not null
+    where rc_mapping.custom_domain is not null
     qualify row_number() over (partition by jira_links.jira_issue_id order by jira_links.jira_link_created_at asc) = 1
 ),
 

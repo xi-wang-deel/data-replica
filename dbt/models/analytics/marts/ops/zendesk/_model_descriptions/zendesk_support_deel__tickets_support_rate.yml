@@ -182,10 +182,6 @@ models:
         description: |
           {{ doc("zendesk_support_deel__tickets_support_rate__integrations_oshd_tier2_tickets") }}
 
-      - name: last_chat_load_root_cause
-        description: |
-          {{ doc("zendesk_support_deel__tickets_support_rate__last_chat_load_root_cause") }}
-
       - name: month
         description: |
           {{ doc("zendesk_support_deel__tickets_support_rate__month") }}
@@ -225,10 +221,6 @@ models:
       - name: platform_oshd_tier2_tickets
         description: |
           {{ doc("zendesk_support_deel__tickets_support_rate__platform_oshd_tier2_tickets") }}
-
-      - name: program_mapping
-        description: |
-          {{ doc("zendesk_support_deel__tickets_support_rate__program_mapping") }}
 
       - name: shield_oshd_tickets
         description: |

@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: zendesk_support_deel__country_tickets
+    config:
+      group: ops
     description: |
       Data Owner: Javier Gamboa [Central Ops]
       

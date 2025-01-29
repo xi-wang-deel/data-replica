@@ -17,17 +17,6 @@
         {% set results_mapping_channels = [] %}
     {% endif %}
 
-{% set my_seed_ops_program_mapping_query %}
- select core_ops_program, sql_key from {{ ref('stg_google_sheets_deel__zendesk_manual_mappings_core_ops_programs') }}
-{% endset %}
-
-{% set results_ops_programs = run_query(my_seed_ops_program_mapping_query) %}
-{% if execute %}
-    {% set results_mapping_ops_programs = results_ops_programs.rows.values() %}
-{% else %}
-        {% set results_mapping_ops_programs = [] %}
-    {% endif %}
-
 {% set spam_rc_list =
     (
     'other__random/spam__random/spam',
@@ -41,6 +30,17 @@
 with tickets as (
     select *
     from {{ ref('stg_zendesk_support_deel__tickets') }}
+),
+
+legacy_root_cause_mapping as (
+    /*
+    This CTE brings in a the old mapping model for tickets created before 30th october 2024.
+    The model is filtered to only keep tickets BEFORE this date.
+    This is to avoid making historical changes to more recent tickets.
+    This legacy model should not be referenced anywhere else
+    */
+    select *
+    from {{ ref('int_zendesk_support_deel__root_cause_mapping') }}
 ),
 
 root_causes_custom_mappings as (
@@ -166,17 +166,20 @@ channel_mappings as (
 
 domain_product_team_matching as (
     select
-        cm.root_cause_raw_name,
-        cm.root_cause_display_name,
-        tfo1.name as domain_label,
-        tfo2.name as product_team_label
+        rc.root_cause_raw_name,
+        rc.root_cause_display_name,
+        domain.name as domain_label,
+        product_team.name as product_team_label,
+        rc.product_vertical_label
+    --         rc.business_unit, add these back once added to the root cause table
+    --         rc.primary_product_code
 
     from
-        root_causes_custom_mappings as cm
-        left join field_option as tfo1
-            on cm.formatted_domain = lower(tfo1.name)
-        left join field_option as tfo2
-            on cm.formatted_product_team = lower(tfo2.name)
+        root_causes_custom_mappings as rc
+        left join field_option as domain
+            on rc.formatted_domain = lower(domain.name)
+        left join field_option as product_team
+            on rc.formatted_product_team = lower(product_team.name)
     group by all
 ),
 
@@ -251,10 +254,13 @@ final as (
         tickets.csat_answer1,
         tickets.csat_answer2,
         tickets.csat_additional_feedback,
-        coalesce(tfo1.name, cm.domain_label) as custom_domain,
-        coalesce(tfo2.name, cm.product_team_label) as custom_product_team,
-        coalesce(buzm.business_unit, 'no_business_unit_attributed') as business_unit, -- used for core modeling
-        coalesce(buzm.primary_product_code, 'no_primary_product_attributed') as primary_product_code, -- used for core modeling
+        coalesce(legacy_rc.legacy_custom_domain, cm.domain_label) as custom_domain, -- coalesce takes legacy values from before 30th October 2024
+        coalesce(legacy_rc.legacy_custom_product_team, cm.product_team_label) as custom_product_team, -- coalesce takes legacy values from before 30th October 2024
+        coalesce(buzm.business_unit, 'no_business_unit_attributed') as business_unit, -- will update these to the lines below once columns are added to root cause table
+        coalesce(buzm.primary_product_code, 'no_primary_product_attributed') as primary_product_code,
+        --         coalesce(legacy_rc.business_unit, cm.business_unit, 'no_business_unit_attributed') as business_unit, -- used for core modeling
+        --         coalesce(legacy_rc.primary_product_code, cm.primary_product_code, 'no_primary_product_attributed') as primary_product_code, -- used for core modeling
+        coalesce(legacy_rc.root_cause_team, cm.product_vertical_label) as product_vertical,
         tickets.internal_help_reason,
         tickets.why_sla_missed,
         tickets.how_easy_difficult_was_this_to_handle,
@@ -266,13 +272,6 @@ final as (
         tickets.was_screen_sharing_used,
         tickets.created_half_interval,
         tickets.created_date_category,
-        case
-            {% for row in results_mapping_ops_programs %}
-                when {{ row[1] }} then {{ row[0] }}
-            {% else %}
-                null
-            {% endfor %}
-        end as core_ops_program,
         tickets.timezone,
         tickets.destination_country,
         tickets.incident_type,
@@ -364,10 +363,8 @@ final as (
             on tickets.ticket_form_id = ticket_form.form_id
         left join business_unit_zendesk_mapping as buzm
             on tickets.custom_product_team = buzm.custom_product_team
-        left join field_option as tfo1
-            on tickets.custom_domain = tfo1.value
-        left join field_option as tfo2
-            on tickets.custom_product_team = tfo2.value
+        left join legacy_root_cause_mapping as legacy_rc -- relevant only for ticket before 39th Oct 2024
+            on tickets.ticket_id = legacy_rc.ticket_id
     -- removes duplicates due to sunshine error --noqa
     where contains(all_tags.all_tags_aggregated, 'sunshine_error1201') = false --noqa
         and tickets.status != 'deleted'

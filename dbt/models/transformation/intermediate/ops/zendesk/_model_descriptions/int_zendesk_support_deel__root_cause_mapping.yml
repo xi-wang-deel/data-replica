@@ -2,12 +2,11 @@ version: 2
 
 models:
   - name: int_zendesk_support_deel__root_cause_mapping
+    config:
+      group: ops
     description:  |
-        Data Owner: First Last, None
-        Slack Channel ID: None
-        Dev Owner: None
-        
-        Table description 
+        This is a legacy model used to map root_cause to a product team and domain for tickets created BEFORE 30th October 2024.
+        It is no longer being refreshed and will serve purely as a reference model for old values.
 
     columns:
       - name: ticket_id

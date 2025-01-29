@@ -3,7 +3,8 @@
 {{ config(
     materialized = 'view',
     schema = 'google_sheets_deel',
-    tags = ['zendesk_support']
+    tags = ['zendesk_support'],
+    enabled = false
   )
 }}
 
