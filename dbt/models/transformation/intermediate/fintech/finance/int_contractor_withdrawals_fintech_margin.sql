@@ -422,7 +422,7 @@ final as (
             when p.currency = t.currency then 0
             when t.is_provider_dlocal then final_withdrawal_amount * (1 / nullif(t.provider_fx_rate, 0) - 1 / nullif(provider_live_rate, 0))
             when
-                t.provider in ('jpmorgan', 'paysend', 'payoneer')
+                t.provider in ('jpmorgan', 'paysend', 'payoneer', 'rapyd')
                 then final_withdrawal_amount * (1 / nullif(provider_applied_rate, 0) - 1 / nullif(tms_conversion_live_rate, 0))
             else 0
         end as provider_fx_spread_fee,
