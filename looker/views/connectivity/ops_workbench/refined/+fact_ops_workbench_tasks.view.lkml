@@ -181,6 +181,14 @@ view: +fact_ops_workbench_tasks {
     value_format_name: decimal_0
   }
 
+  measure: avg_time_to_moved_in_progress {
+    type: average
+    sql: datediff(minutes, ${created_raw}, ${moved_in_progress_raw});;
+    drill_fields: [drill_details_2*]
+    description: "Time from the creation to moved in progress in minutes"
+    value_format_name: decimal_0
+  }
+
   measure: pct_breached_sla {
     type: number
     sql: ${count_breached_sla_tasks}/${count_tasks};;

@@ -7,6 +7,7 @@ include: "/looker/views/ops/zendesk/*/*.view.lkml"
 
 # Specific other schemas includes, order alphabetically
 include: "/looker/views/core/utilities/*/*dim_country.view.lkml"
+include: "/looker/views/core/*/*dim_contracts.view.lkml"
 
 include: "/looker/views/data/base/dim_deel_org_chart_relationships.view.lkml"
 
@@ -326,6 +327,18 @@ explore: tickets {
     type: left_outer
     relationship: many_to_one
     sql_on: ${tickets.custom_destination_country} = ${destination_country.zendesk_destination_country} ;;
+  }
+
+  join: dim_contracts {
+    view_label: "Requester Profile Admin Details"
+    relationship: many_to_many
+    sql_on: ${dim_contracts.worker_profile_id} = ${enduser_profile.profile_id} ;;
+    fields: [
+      dim_contracts.contract_type_group,
+      dim_contracts.contract_type_main,
+      dim_contracts.contract_type,
+      dim_contracts.is_active_now
+    ]
   }
 }
 

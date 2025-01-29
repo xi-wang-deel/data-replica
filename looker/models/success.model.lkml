@@ -425,7 +425,9 @@ explore: fact_ops_workbench_tasks {
     relationship: many_to_one
     sql_on: ${fact_ops_workbench_tasks.source_id} = ${payment_issues.payment_issue_id} ;;
     fields: [
-      is_eligible_for_provisional_credit
+      is_eligible_for_provisional_credit,
+      status,
+      count_issues
     ]
   }
 }
