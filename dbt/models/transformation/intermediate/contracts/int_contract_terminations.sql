@@ -224,7 +224,8 @@ all_contracts as (
         hris.is_end_date_confirmed_with_client as hris_termination_is_end_date_confirmed_with_client,
         hris.prm_confirmed_at as hris_termination_prm_confirmed_at,
         hris.eligible_for_rehire_reason as hris_eligible_for_rehire_reason,
-        hris.is_eligible_for_rehire as hris_is_eligible_for_rehire
+        hris.is_eligible_for_rehire as hris_is_eligible_for_rehire,
+        hris.is_auto_approved as hris_is_auto_approved
 
     from ic_eor_and_peo as iep
         full outer join hris_generic as hris
@@ -292,6 +293,7 @@ final as (
         ac.hris_termination_is_end_date_confirmed_with_client,
         ac.hris_is_eligible_for_rehire,
         ac.is_eligible_for_rehire,
+        ac.hris_is_auto_approved,
 
         -- Dates
         -- If termination_end_date is in the past but termination has not yet been executed, nullify termination_end_date

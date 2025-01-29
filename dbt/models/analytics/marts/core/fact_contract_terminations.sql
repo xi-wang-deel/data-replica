@@ -63,6 +63,7 @@ with final as (
         hris_termination_is_vacation_days_confirmed_with_client,
         hris_termination_is_severance_confirmed_with_icp,
         hris_termination_is_end_date_confirmed_with_client,
+        hris_is_auto_approved,
 
         -- Dates
         termination_end_date,

@@ -184,3 +184,7 @@ models:
       - name: is_termination_executed
         description: |
           {{ doc("int_contract_terminations__is_termination_executed") }}
+
+      - name: is_auto_approved
+        description: |
+          {{ doc("deel_public_hris_termination_details__is_auto_approved") }}          

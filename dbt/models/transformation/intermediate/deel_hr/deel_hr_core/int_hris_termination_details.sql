@@ -106,6 +106,7 @@ final as (
         htc.is_severance_confirmed_with_icp,
         htc.is_end_date_confirmed_with_client,
         t.is_eligible_for_rehire,
+        t.is_auto_approved,
 
         -- Dates
 

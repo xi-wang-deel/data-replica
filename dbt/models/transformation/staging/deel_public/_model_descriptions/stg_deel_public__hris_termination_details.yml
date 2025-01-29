@@ -96,3 +96,7 @@ models:
       - name: confirmed_client_notification
         description: |
           {{ doc("deel_public_hris_termination_details__confirmed_client_notification") }}
+
+      - name: is_auto_approved
+        description: |
+          {{ doc("deel_public_hris_termination_details__is_auto_approved") }}          

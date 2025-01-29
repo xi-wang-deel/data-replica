@@ -98,3 +98,7 @@ OPS confirmation that client has been notified of a change in the contract end d
 {% docs deel_public_hris_termination_details__client_confirmed_at %}
 Datetime when client confirmed contract termination. Action = 'CLIENT_CONFIRMED'
 {% enddocs %}
+
+{% docs deel_public_hris_termination_details__is_auto_approved %}
+Represents the termination auto approved indicator
+{% enddocs %}

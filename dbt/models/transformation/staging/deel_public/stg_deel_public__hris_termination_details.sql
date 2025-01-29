@@ -40,6 +40,7 @@ with final as (
         is_voluntary,
         confirmed_client_notification,
         coalesce(eligible_for_rehire = 'YES', false) as is_eligible_for_rehire,
+        is_auto_approved,
 
         -- Dates
 

@@ -204,3 +204,7 @@ models:
       - name: is_eligible_for_rehire
         description: |
             {{ doc("stg_deel_eor_experience__termination_flows__is_eligible_for_rehire") }}
+
+      - name: is_auto_approved
+        description: |
+          {{ doc("deel_public_hris_termination_details__is_auto_approved") }}          

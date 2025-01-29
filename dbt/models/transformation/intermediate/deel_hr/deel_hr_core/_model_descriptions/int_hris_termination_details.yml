@@ -125,3 +125,7 @@ models:
       - name: custom_termination_reason_id
         description: |
             {{ doc("deel_public_custom_termination_reasons__custom_termination_reason_id") }}
+
+      - name: is_auto_approved
+        description: |
+          {{ doc("deel_public_hris_termination_details__is_auto_approved") }}      
