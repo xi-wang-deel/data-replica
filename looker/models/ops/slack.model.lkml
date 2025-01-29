@@ -145,4 +145,9 @@ explore: slack_deel__centralized_payroll_reporting {
     fields: [fact_looker_model_explores.documentation_detail*]
   }
 
+}
+
+  explore: slack_deel__support_to_success_requests {
+    label: "Support to Success Requests"
+    view_label: "» Support to Success Requests"
   }

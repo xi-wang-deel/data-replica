@@ -812,6 +812,137 @@ view: +dim_jira_status_duration {
   }
 
 
+  ### GSC Minutes #######
+
+  measure: avg_total_time_as_pending_requestor {
+    group_label: "Time on a Status - GSC"
+    type: average
+    sql: ${total_hours_as_pending_requestor}/86400.0 ;;
+    value_format: "[hh]:mm:ss"
+    description: "Average Hs, Minutes, Seconds on status Pending Requestor"
+    drill_fields: [details*]
+  }
+
+
+  measure: avg_total_time_as_legal_review {
+    group_label: "Time on a Status - GSC"
+    type: average
+    sql: ${total_hours_as_legal_review}/86400.0 ;;
+    value_format: "[hh]:mm:ss"
+    description: "Average Hs, Minutes, Seconds on status Legal Review"
+    drill_fields: [details*]
+  }
+
+  measure: avg_total_time_as_pending_customer {
+    group_label: "Time on a Status - GSC"
+    type: average
+    sql: ${total_hours_as_pending_customer} /86400.0 ;;
+    value_format: "[hh]:mm:ss"
+    description: "Average Hs, Minutes, Seconds on status Pending Customer"
+    drill_fields: [details*]
+  }
+
+  measure: avg_total_time_as_pending_another_team {
+    group_label: "Time on a Status - GSC"
+    type: average
+    sql: ${total_hours_as_pending_another_team}/86400.0 ;;
+    value_format: "[hh]:mm:ss"
+    description: "Average Hs, Minutes, Seconds on status Pending Another Team"
+    drill_fields: [details*]
+  }
+
+  measure: avg_total_time_as_pending_future_pricing_update {
+    group_label: "Time on a Status - GSC"
+    type: average
+    sql: ${total_business_hours_as_pending_future_pricing_update}/86400.0 ;;
+    value_format: "[hh]:mm:ss"
+    description: "Average Hs, Minutes, Seconds on status Pending Future Pricing Update"
+    drill_fields: [details*]
+  }
+
+  measure: avg_total_time_as_pending_entity_setup {
+    group_label: "Time on a Status - GSC"
+    type: average
+    sql: ${total_hours_as_pending_entity_setup}/86400.0 ;;
+    value_format: "[hh]:mm:ss"
+    description: "Average Hs, Minutes, Seconds on status Pending Entity Setup"
+    drill_fields: [details*]
+  }
+
+  parameter: percentile_picker {
+    label: "Percentile Aggregation"
+    type: number
+    allowed_value: { value: "0.50" }
+    allowed_value: { value: "0,75" }
+    allowed_value: { value: "0,80" }
+    allowed_value: { value: "0,85" }
+    allowed_value: { value: "0.90" }
+    allowed_value: { value: "0.95" }
+    allowed_value: { value: "0.99" }
+    default_value: "0.50"
+  }
+
+
+  measure: percentile_pending_requestor {
+    group_label: "Time on a Status - GSC"
+    label: "Percentiles for Pending Requestor"
+    type: number
+    value_format: "[hh]:mm:ss"
+    sql: approx_percentile(${total_seconds_as_pending_requestor}/86400.0, {% parameter percentile_picker %}) ;;
+    description: "Percentile time spent in status"
+    drill_fields: [details*]
+  }
+
+  measure: percentile_pending_customer {
+    group_label: "Time on a Status - GSC"
+    label: "Percentiles for Pending Customer"
+    type: number
+    value_format: "[hh]:mm:ss"
+    sql: approx_percentile(${total_seconds_as_pending_customer}/86400.0, {% parameter percentile_picker %}) ;;
+    description: "Percentile time spent in status"
+    drill_fields: [details*]
+  }
+
+  measure: percentile_pending_another_team {
+    group_label: "Time on a Status - GSC"
+    label: "Percentiles for Pending Another Team"
+    type: number
+    value_format: "[hh]:mm:ss"
+    sql: approx_percentile(${total_seconds_as_pending_another_team}/86400.0, {% parameter percentile_picker %}) ;;
+    description: "Percentile time spent in status"
+    drill_fields: [details*]
+  }
+
+  measure: percentile_pending_entity_setup {
+    group_label: "Time on a Status - GSC"
+    label: "Percentiles for Pending Entity Setup"
+    type: number
+    value_format: "[hh]:mm:ss"
+    sql: approx_percentile(${total_seconds_as_pending_entity_setup}/86400.0, {% parameter percentile_picker %}) ;;
+    description: "Percentile time spent in status"
+    drill_fields: [details*]
+  }
+
+  measure: percentile_pending_future_pricing_update {
+    group_label: "Time on a Status - GSC"
+    label: "Percentiles for Pending Future Pricing Update"
+    type: number
+    value_format: "[hh]:mm:ss"
+    sql: approx_percentile(${total_seconds_as_pending_future_pricing_update}/86400.0, {% parameter percentile_picker %}) ;;
+    description: "Percentile time spent in status"
+    drill_fields: [details*]
+  }
+
+  measure: percentile_legal_review {
+    group_label: "Time on a Status - GSC"
+    label: "Percentiles for Legal Review"
+    type: number
+    value_format: "[hh]:mm:ss"
+    sql: approx_percentile(${total_seconds_as_legal_review}/86400.0, {% parameter percentile_picker %}) ;;
+    description: "Percentile time spent in status"
+    drill_fields: [details*]
+  }
+
   ########  ########  TIMES on Statuses ########   ########
 
   measure: avg_total_times_as_new {

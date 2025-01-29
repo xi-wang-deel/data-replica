@@ -439,3 +439,27 @@ models:
       - name: total_times_as_rebranding_in_progress
         description: |
           {{ doc("int_jira_deel_status_duration__total_times_as_rebranding_in_progress") }}
+
+      - name: total_seconds_as_pending_requestor
+        description: |
+          {{ doc("int_jira_deel_status_duration__total_seconds_as_pending_requestor") }}
+
+      - name: total_seconds_as_pending_customer
+        description: |
+          {{ doc("int_jira_deel_status_duration__total_seconds_as_pending_customer") }}
+
+      - name: total_seconds_as_pending_another_team
+        description: |
+          {{ doc("int_jira_deel_status_duration__total_seconds_as_pending_another_team") }}
+
+      - name: total_seconds_as_legal_review
+        description: |
+          {{ doc("int_jira_deel_status_duration__total_seconds_as_legal_review") }}
+
+      - name: total_seconds_as_pending_entity_setup
+        description: |
+          {{ doc("int_jira_deel_status_duration__total_seconds_as_pending_entity_setup") }}
+
+      - name: total_seconds_as_pending_future_pricing_update
+        description: |
+          {{ doc("int_jira_deel_status_duration__total_seconds_as_pending_future_pricing_update") }}

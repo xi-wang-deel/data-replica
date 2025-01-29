@@ -55,7 +55,7 @@ scores as ( -- This CTE brings information about the overall candidate recommend
 ),
 
 jobs as ( -- Each application is tied to a job. This CTE brings the info for each job
-    select 
+    select
         job_id,
         author_id,
         author_name as job_author_name,

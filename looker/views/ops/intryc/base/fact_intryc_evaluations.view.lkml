@@ -152,7 +152,19 @@ view: fact_intryc_evaluations {
     group_label: "1 - Evaluation Details"
     type: string
     sql: ${TABLE}.category_name ;;
-    description: "Name of the CAtegory that picked this ticket in the sampling."
+    description: "Name of the Category that picked this ticket in the sampling."
+  }
+
+  dimension: completed_evaluation_status {
+    group_label: "1 - Evaluation Details"
+    type: string
+    sql: ${TABLE}.completed_evaluation_status ;;
+    description: "This dimension represents the final status of a completed evaluation in the Intryc evaluations process. It captures the state of the evaluation at its resolution or completion and can have the following values:
+
+      - **DELIVERED**: The evaluation has been completed and delivered to the relevant party.
+      - **DISPUTED**: The evaluation has been completed, but the results or process have been contested or flagged for review.
+      - **ACCEPTED**: The evaluation has been completed and formally approved or agreed upon.
+      - **null**: The evaluation status is unknown, incomplete, or not applicable."
   }
 
   dimension: pod_affiliation {

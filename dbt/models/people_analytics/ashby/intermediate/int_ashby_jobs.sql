@@ -27,14 +27,14 @@ locations as ( -- This CTE brings information about locations related to Deel
     select
         org_location_id,
         org_location_name as job_location
-    from {{ ref('stg_ashby_deel__org_locations')}}
+    from {{ ref('stg_ashby_deel__org_locations') }}
 ),
 
 process_role_types as (
     select
         process_role_type_id,
         process_role_type_title -- e.g. "Recruiter" or "Hiring Manager"
-    from {{ ref('stg_ashby_deel__process_role_types')}}
+    from {{ ref('stg_ashby_deel__process_role_types') }}
 ),
 
 -- ashby_users as ( -- This CTE brings information about the users of Ashby (Deelers)
@@ -48,7 +48,7 @@ process_role_types as (
 --     from {{ ref('stg_ashby_deel__job_user_roles') }} as jur
 --         inner join process_role_types as prt
 --             on jur.process_role_type_id = prt.process_role_type_id
---         left join {{ ref('stg_ashby_deel__app_users')}} as au
+--         left join {{ ref('stg_ashby_deel__app_users') }} as au
 --             on jur.user_id = au.app_user_id
 -- ),
 
@@ -57,7 +57,7 @@ authors as (
         app_user_id,
         concat(first_name, ' ', last_name) as author_name,
         global_role as author_global_role
-    from {{ ref('stg_ashby_deel__app_users')}}
+    from {{ ref('stg_ashby_deel__app_users') }}
 ),
 
 close_job_reasons as ( -- The reasons why a job was closed
@@ -80,8 +80,8 @@ applications as ( -- Each application has a job linked to it. People apply for j
 final as (
     select
         -- IDs
-        -- {{dbt_utils.generate_surrogate_key(['j.job_id', 'au.user_id', 'au.deeler_hiring_role']) }} as unique_key,
-        {{dbt_utils.generate_surrogate_key(['j.job_id']) }} as unique_key,
+        -- {{ dbt_utils.generate_surrogate_key(['j.job_id', 'au.user_id', 'au.deeler_hiring_role']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['j.job_id']) }} as unique_key,
         j.job_id,
         -- au.user_id as job_user_id,
         j.author_id,

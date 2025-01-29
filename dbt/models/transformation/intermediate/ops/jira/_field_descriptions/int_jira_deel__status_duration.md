@@ -1,5 +1,4 @@
-
-# dim_jira_status_duration
+# int_jira_deel__status_duration
 
 
 {% docs int_jira_deel_status_duration__total_hours_as_new %}
@@ -420,4 +419,28 @@ Total Times a ticket was in 'Sent to Vensure' status
 
 {% docs int_jira_deel_status_duration__total_times_as_rebranding_in_progress %}
 Total Times a ticket was in 'Rebranding In Progress' status 
+{% enddocs %}
+
+{% docs int_jira_deel_status_duration__total_seconds_as_pending_requestor %}
+Total seconds a ticket was in Pending Requestor status.
+{% enddocs %}
+
+{% docs int_jira_deel_status_duration__total_seconds_as_pending_customer %}
+Total seconds a ticket was in Pending Customer status.
+{% enddocs %}
+
+{% docs int_jira_deel_status_duration__total_seconds_as_pending_another_team %}
+Total seconds a ticket was in Pending Another Team status.
+{% enddocs %}
+
+{% docs int_jira_deel_status_duration__total_seconds_as_legal_review %}
+Total seconds a ticket was in Legal Review status.
+{% enddocs %}
+
+{% docs int_jira_deel_status_duration__total_seconds_as_pending_entity_setup %}
+Total seconds a ticket was in Pending Entity Setup status.
+{% enddocs %}
+
+{% docs int_jira_deel_status_duration__total_seconds_as_pending_future_pricing_update %}
+Total seconds a ticket was in Pending Future Pricing Update status.
 {% enddocs %}

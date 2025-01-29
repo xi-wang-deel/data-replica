@@ -15,7 +15,7 @@ with final as (
         tc.user_id,
 
         -- Strings
-        tc.body,
+        regexp_replace(tc.body, '(^|\n)>[^\n]*\n?', '\1') as body, -- removing quoted historical content from the messages
         tc.via_channel,
 
         -- Numerics

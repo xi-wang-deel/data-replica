@@ -36,7 +36,7 @@ with final as (
     from {{ source('shares', 'job_user_roles') }}
 )
 
-select 
-  {{dbt_utils.generate_surrogate_key(['process_role_type_id', 'user_id', 'job_id']) }} as unique_key,
-  *
+select
+    {{ dbt_utils.generate_surrogate_key(['process_role_type_id', 'user_id', 'job_id']) }} as unique_key,
+    *
 from final

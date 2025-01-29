@@ -110,6 +110,13 @@ with status_duration as (
         total_hours_as_backlog_in_sprint,
         total_hours_as_blocked_in_sprint,
         total_hours_as_in_progress_in_sprint,
+        -- Duration in seconds (for GSC)
+        total_seconds_as_pending_requestor,
+        total_seconds_as_pending_customer,
+        total_seconds_as_pending_another_team,
+        total_seconds_as_legal_review,
+        total_seconds_as_pending_entity_setup,
+        total_seconds_as_pending_future_pricing_update,
         -- Total Times in a specific status
         total_times_as_new,
         total_times_as_in_progress,

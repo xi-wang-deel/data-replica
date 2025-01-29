@@ -40,6 +40,7 @@ final as (
         ev.reviewee_email,
         ev.sampling_rule_name,
         ev.category_name,
+        ev.completed_evaluation_status,
         org.department as reviewee_department,
         org.manager_deel_work_email as reviewee_direct_manager_email,
         org.manager_name as reviewee_direct_manager_name,

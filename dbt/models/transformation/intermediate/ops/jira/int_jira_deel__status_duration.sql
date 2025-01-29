@@ -3,7 +3,7 @@
 {{ config(
     materialized = 'table',
     schema = 'ops',
-    tags = ['jira'],
+    tags = ['jira']
 ) }}
 --statuses to be used in alphabetical order
 {% set statuses = [
@@ -51,6 +51,15 @@
     'Sent to Vensure'
 ] %}
 
+{% set gsc_statuses = [
+'Pending Requestor',
+'Pending Customer',
+'Pending Another Team',
+'Legal Review',
+'Pending Entity Setup',
+'Pending Future Pricing Update'
+] %}
+
 with base as (
     select
         changelogs.issue_id,
@@ -80,6 +89,7 @@ date_diff_calculation as (
         lag(field_updated_at) over (partition by issue_id order by field_updated_at desc) as next_status_updated_at,
         lag(field_value_name) over (partition by issue_id order by field_updated_at desc) as next_status,
         coalesce(next_status_updated_at, current_timestamp()) as next_status_updated_at_or_now,
+        datediff(seconds, status_updated_at, next_status_updated_at_or_now) as date_diff_seconds,
         datediff(minutes, status_updated_at, next_status_updated_at_or_now) / 60 as date_diff_hours,
         iff(
             (datediff(minutes, status_updated_at_after_sprint_add, next_status_updated_at_or_now) / 60) < 0,
@@ -104,6 +114,13 @@ status_duration as (
                 as total_hours_as_{{ status|lower|replace(" ", "_")|replace("-", "_") }}_in_sprint,
             count(case when status = '{{ status }}' then date_diff_hours else 0 end)
                 as total_times_as_{{ status|lower|replace(" ", "_")|replace("-", "_") }},
+        {% endfor %}
+
+
+        -- Duration in seconds (including weekends)
+        {% for status in gsc_statuses %}
+            sum(case when status = '{{ status }}' then date_diff_seconds else 0 end)
+                as total_seconds_as_{{ status|lower|replace(" ", "_")|replace("-", "_") }},
         {% endfor %}
 
         -- Exceptions to be added here:

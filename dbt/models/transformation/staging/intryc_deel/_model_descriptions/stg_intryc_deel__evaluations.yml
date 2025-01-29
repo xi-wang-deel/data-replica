@@ -80,6 +80,10 @@ models:
         description: |
           {{ doc("stg_intryc_deel__evaluations__category_name") }}
 
+      - name: completed_evaluation_status
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__completed_evaluation_status") }}
+
       - name: run_at
         description: |
           {{ doc("stg_intryc_deel__evaluations__run_at") }}

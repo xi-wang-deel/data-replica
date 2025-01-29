@@ -96,6 +96,16 @@ Name of the rule that picked this ticket in the sampling
 Name of the Category that picked this ticket in the sampling
 {% enddocs %}
 
+{% docs stg_intryc_deel__evaluations__completed_evaluation_status %}
+This dimension represents the final status of a completed evaluation in the Intryc evaluations process. It captures the state of the evaluation at its resolution or completion and can have the following values:
+
+- **DELIVERED**: The evaluation has been completed and delivered to the relevant party.
+- **DISPUTED**: The evaluation has been completed, but the results or process have been contested or flagged for review.
+- **ACCEPTED**: The evaluation has been completed and formally approved or agreed upon.
+- **null**: The evaluation status is unknown, incomplete, or not applicable.
+
+{% enddocs %}
+
 {% docs stg_intryc_deel__evaluations__created_at %}
 Timestamp indicating when the evaluation record was created in the system. This is useful for tracking the origin of the evaluation.
 {% enddocs %}

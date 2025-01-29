@@ -2,9 +2,9 @@
 
 {{
   config(
-    materialized = 'view',
+    materialized = 'table',
     schema = 'slack_deel',
-    tags = ['hourly'],
+    tags = ['hourly']
   )
 }}
 --this staging layer is used to get and classify messages sent through different slack channels. Messages have different formats & purposes so we can parse them in here, this is done in the intermediate layer for each different project
@@ -47,6 +47,7 @@ final as (
             when c.channel_name = 'C032M8YMEM6' then 'support-zendesk-issue-reporting'
             when c.channel_name = 'C0780CQAE4W' then 'mobility-discount-request'
             when c.channel_name = 'C05PFD9KMPE' then 'sales-deal-desk'
+            when c.channel_name = 'C07S1CH0EE8' then 'support-to-success'
         end as slack_channel_name,
         e.emoji_reactions,
 

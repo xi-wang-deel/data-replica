@@ -402,6 +402,58 @@ view: dim_jira_status_duration {
     description: "Hours a ticket was in any 'Pending' status."
   }
 
+  dimension: total_seconds_as_pending_requestor {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.total_seconds_as_pending_requestor ;;
+    group_label: "Time on status - seconds"
+    description: "Seconds a ticket was in 'Pending Requestor' status."
+  }
+
+  dimension: total_seconds_as_pending_customer {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.total_seconds_as_pending_customer ;;
+    group_label: "Time on status - seconds"
+    description: "Seconds a ticket was in 'Pending Customer' status."
+  }
+
+  dimension: total_seconds_as_pending_another_team {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.total_seconds_as_pending_another_team ;;
+    group_label: "Time on status - seconds"
+    description: "Seconds a ticket was in 'Pending Another Team' status."
+  }
+
+  dimension: total_seconds_as_legal_review {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.total_seconds_as_legal_review ;;
+    group_label: "Time on status - seconds"
+    description: "Seconds a ticket was in 'Legal Review' status."
+  }
+
+  dimension: total_seconds_as_pending_entity_setup {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.total_seconds_as_pending_entity_setup ;;
+    group_label: "Time on status - seconds"
+    description: "Seconds a ticket was in 'Pending Entity Setup' status."
+  }
+
+  dimension: total_seconds_as_pending_future_pricing_update {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.total_seconds_as_pending_future_pricing_update ;;
+    group_label: "Time on status - seconds"
+    description: "Seconds a ticket was in 'Pending Future Pricing Update' status."
+  }
+
+
+
+  ####Business Hs ######
+
   dimension: total_business_hours_as_new {
     type: number
     sql: ${TABLE}.total_business_hours_as_new ;;

@@ -1,7 +1,7 @@
 --stg_intryc_deel__evaluations.sql
 
 {{ config(
-    materialized = 'view',
+    materialized = 'table',
     schema = 'intryc_deel',
     tags = ['daily'],
     unique_key = 'evaluation_id'
@@ -29,6 +29,7 @@ select
     metadata_filename,
     sampling_rule_name,
     category_name,
+    completed_evaluation_status,
 
     -- Numerics
     scorecard_pass_rate,

@@ -15,7 +15,7 @@ with geo_location_base as ( -- base for Geo Location CTE
         parent_location_id,
         geo_location_type,
         geo_location_name
-    from {{ ref('stg_ashby_deel__geo_locations')}}
+    from {{ ref('stg_ashby_deel__geo_locations') }}
 ),
 
 geo_location as ( -- The Geo location of the candidates. Country, region and city
@@ -44,14 +44,14 @@ candidate_location as ( -- Get the last location a candidate provided
 ),
 
 candidates_email as ( -- Gets the primary email address for each candidate
-  select 
-    candidate_id,
-    max_by(email_address,candidate_email_address_updated_at) as candidate_email_address -- even though using the is_primary flag 
-                                                                                        -- the same candidate can have more than 1 email
+    select
+        candidate_id,
+        max_by(email_address, candidate_email_address_updated_at) as candidate_email_address -- even though using the is_primary flag 
+    -- the same candidate can have more than 1 email
 
-  from {{ ref('stg_ashby_deel__candidates_email_address') }}
-  where is_primary
-  group by all
+    from {{ ref('stg_ashby_deel__candidates_email_address') }}
+    where is_primary
+    group by all
 ),
 
 
@@ -64,7 +64,7 @@ sources as ( -- Brings the sources of the candidates
 
     from
         {{ ref('stg_ashby_deel__sources') }} as s
-        left join {{ ref('stg_ashby_deel__source_types')}} as a
+        left join {{ ref('stg_ashby_deel__source_types') }} as a
             on s.source_type_id = a.source_type_id
 
 ),

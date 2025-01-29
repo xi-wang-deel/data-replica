@@ -54,6 +54,7 @@ final as (
         ev.reviewee_email,
         ev.sampling_rule_name,
         ev.category_name,
+        ev.completed_evaluation_status,
         zdu.support_team_lead,
         zdu.pod_affiliation,
         zdu.user_age as agent_age,

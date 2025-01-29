@@ -103,7 +103,7 @@ ashby_users as ( -- Information about the Ashby Users (Deelers)
         app_user_id,
         concat(first_name, ' ', last_name) as author_name,
         global_role as author_global_role
-    from {{ ref('stg_ashby_deel__app_users')}}
+    from {{ ref('stg_ashby_deel__app_users') }}
 )
 
 select
