@@ -21,17 +21,16 @@ intryc_evaluations_questions as (--CTE to get intryc evalations details
         ie.evaluator_email,
         ie.reviewee_name,
         ie.reviewee_email,
-        coalesce('<b>Product Comment</b>\n' || ie.evaluation_product_question_comment || '\n\n', '')
-        || coalesce('<b>Process Comment</b>\n' || ie.evaluation_process_question_comment || '\n\n', '')
-        || coalesce('<b>Infrastructure Comment</b>\n' || ie.evaluation_infra_question_comment || '\n\n', '')
-        || coalesce('<b>Knowledge Comment</b>\n' || ie.evaluation_knowledge_question_comment || '\n\n', '')
-        || coalesce('<b>QA Comment</b>\n' || ie.evaluation_qa_question_comment, '') as list_qa_flywheel_question_comments,
+        coalesce('Product Comment\n' || ie.evaluation_product_question_comment || '\n\n', '')
+        || coalesce('Process Comment\n' || ie.evaluation_process_question_comment || '\n\n', '')
+        || coalesce('Infrastructure Comment\n' || ie.evaluation_infra_question_comment || '\n\n', '')
+        || coalesce('Knowledge Comment\n' || ie.evaluation_knowledge_question_comment || '\n\n', '')
+        || coalesce('QA Comment\n' || ie.evaluation_qa_question_comment, '') as list_qa_flywheel_question_comments,
         listagg(
-            '<b>'
-            || regexp_replace(ieq.criterion_group, '^[^-]*- ', '')
+            regexp_replace(ieq.criterion_group, '^[^-]*- ', '')
             || ' - '
             || regexp_replace(ieq.criterion_name, '^[^-]*- ', '')
-            || ':</b>\n'
+            || ':\n'
             || ieq.question_comment,
             '\n\n'
         ) within group (order by ieq.evaluation_score_id) as list_of_all_question_comments
