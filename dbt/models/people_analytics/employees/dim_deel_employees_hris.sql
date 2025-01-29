@@ -193,8 +193,14 @@ hris_terminations as ( -- CTE for Terminations
         r.name as custom_termination_reason,
         case
             when t.hris_termination_is_voluntary then 'Voluntary'
-            when t.hris_termination_is_voluntary = 'False' then 'Involuntary' end as
-        termination_type,
+            when t.hris_termination_is_voluntary = 'False' then 'Involuntary'
+            when lower(t.ic_termination_initiated_by_side) = 'client' then 'Involuntary'
+            when lower(t.ic_termination_initiated_by_side) = 'contractor' then 'Voluntary'
+            when lower(t.termination_type) = 'resignation' then 'Voluntary'
+            when lower(t.termination_type) = 'termination' then 'Involuntary'
+        end
+            as
+            termination_type,
         t.hris_termination_additional_details,
         t.termination_impact,
         t.hris_termination_executed_by,
@@ -756,8 +762,8 @@ final as (
         case
             when tenure_months <= 5 then '0-5 Months'
             when tenure_months >= 6 and tenure_months <= 11 then '6-11 Months'
-            when tenure_years >= 1 and tenure_years <= 2 then '1-2 Years'
-            when tenure_years > 2 then '2+ Years'
+            when tenure_months >= 12 and tenure_months <= 24 then '1-2 Years'
+            when tenure_months >= 25 then '2+ Years'
         end as tenure_tier,
         he.contract_type_main,
         case when he.contract_type_main = 'ic' then 'contractor' else 'fte' end as type,
