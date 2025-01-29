@@ -49,7 +49,8 @@ benefits_snapshots as (
             else status
         end as status,
         ended_at,
-        deleted_at
+        deleted_at,
+        effective_to
     from {{ ref('deel_public__ba_contract_benefits_snapshot') }}
     where not _fivetran_deleted
 
@@ -120,6 +121,7 @@ monthly_snapshots as (
         ended_at,
         deleted_at,
         dbt_valid_to,
+        effective_to,
         status
     from benefits_snapshots
     where dbt_updated_at < date_trunc(month, current_date)
@@ -143,6 +145,7 @@ monthly_snapshots as (
         ended_at,
         deleted_at,
         '2100-01-01' as dbt_valid_to,
+        '2100-01-01' as effective_to,
         status
     from {{ ref('int_ba_benefits') }}
 
@@ -233,7 +236,7 @@ final as (
         ) as benefit_type_final,
         b.ba_benefit_provider_id,
         b.benefit_provider_name,
-        client_selection_mapping.provider_id is not null as is_offered,
+        csm.provider_id is not null as is_offered,
         act.contract_id is not null as is_active,
         m.employee_period_contribution,
         m.client_total_contribution,
@@ -256,10 +259,10 @@ final as (
             on
                 k.month = e.month
                 and k.ba_contract_benefit_id = e.ba_contract_benefit_id
-        left join {{ ref('stg_deel_public__ba_contract_benefit_offerings') }} as client_selection_mapping
-            on m.ba_contract_benefit_id = client_selection_mapping.ba_contract_benefit_id
+        left join {{ ref('stg_deel_public__ba_contract_benefit_offerings') }} as csm
+            on m.ba_contract_benefit_id = csm.ba_contract_benefit_id
         left join ba_benefit_providers as b
-            on coalesce(m.selected_benefit_provider_id, client_selection_mapping.provider_id) = b.ba_benefit_provider_id
+            on coalesce(m.selected_benefit_provider_id, csm.provider_id) = b.ba_benefit_provider_id
         left join {{ ref('stg_deel_public__contract') }} as c
             on m.contract_id = c.contract_id
         left join {{ ref('int_eor_contracts') }} as eor
@@ -282,13 +285,16 @@ final as (
                 -- Edge-case: Remove duplicates for UnitedHealthcare 2024 in October 2024
                 -- Future long-term fix: Remove all edge-cases wherein contracts have duplicate providers per month.
                 -- This requires investigating which edge-cases are legitimate vs. otherwise
+
                 case
                     when m.selected_benefit_provider_id = 'daf1a83b-97da-40f0-bbec-76790a9cc67f' and k.month = '2024-10-01'
                         then {{ dbt_utils.generate_surrogate_key(['m.selected_benefit_provider_id', 'm.contract_id']) }}
+                    when status_final = 'ENROLLED'
+                        then {{ dbt_utils.generate_surrogate_key(['m.selected_benefit_provider_id', 'm.contract_id', 'benefit_type_final']) }}
                     else k.ba_contract_benefit_id
                 end,
                 k.month
-            order by revenue_share_amount desc nulls last)
+            order by m.effective_to desc, revenue_share_amount desc nulls last)
         = 1
 
 )
