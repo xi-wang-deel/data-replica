@@ -804,7 +804,7 @@
   schedule_interval: '0 * * * *'
   channel: C08944A3P7V
   message: |
-    :bell: In the last 3 hours we observed a new high-volume Alviere transacation(s):
+    :bell: In the last 12 hours we observed a new high-volume Alviere transaction(s):
     
     https://deel.cloud.looker.com/dashboards/5856
     

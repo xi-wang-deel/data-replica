@@ -11,7 +11,7 @@ with final as (
       ps.status as payment_statement_status,
       ps.payment_method,
       ps.payment_amount_usd,
-      payment_statement_paid_at >= dateadd(hour, -3, current_timestamp) as is_new_record_appeared
+      payment_statement_paid_at >= dateadd(hour, -12, current_timestamp) as is_new_record_appeared
     from analytics.core.dim_payment_statements as ps
     left join transformation.stg_deel_client_payments.stg_deel_client_payments__payment_statement_transactions as pst
         on ps.invoice_id = pst.payment_statement_id
@@ -22,7 +22,7 @@ with final as (
     where
         (ps.beneficiary_details['provider']::text = 'alviere'
             or ps.payment_method = 'alviere_ach'
-            or (ps.payment_method = 'ach' and pst.payment_method_vendor_type = 'ALVIERE'))
+            or (ps.payment_method = 'ach' and pst.payment_method_vendor = 'ALVIERE'))
         and ps.type != 'REFUND_STATEMENT'
         and ps.status in ('paid', 'processing')
         and ps.payment_amount_usd >= iff(ps.payment_method_type = 'push', 250000, 2500000)
