@@ -317,9 +317,9 @@ view: unified_adjustments {
   dimension: hours_from_client_review_to_bop_verification_or_now {
     group_label: "Review Details"
     type: number
-    sql: ${TABLE}."hours_from_client_review_to_bop_verification_or_now ;;
+    sql: ${TABLE}.hours_from_client_review_to_bop_verification_or_now ;;
     value_format_name: duration_hours
-    description: "Hours between client review and BOP verification or now"
+    description: "Time from review creation to the first BOP verification. If first BOP verification hasn't happened yet but adjustment is in progress, time is calculated using the current timestamp instead of the review creation time"
   }
 
   dimension: hours_from_client_review_to_approval_or_now {
@@ -327,7 +327,7 @@ view: unified_adjustments {
     type: number
     sql: ${TABLE}.hours_from_client_review_to_approval_or_now ;;
     value_format_name: duration_hours
-    description: "Hours between client review and approval or now"
+    description: "Time from review creation to the first approval. If approval hasn't happened yet but adjustment is in progress, time is calculated using the current timestamp instead of the review creation time"
   }
 
   dimension: hours_from_client_review_to_first_bop_verification {
@@ -335,7 +335,7 @@ view: unified_adjustments {
     type: number
     sql: ${TABLE}.hours_from_client_review_to_first_bop_verification ;;
     value_format_name: duration_hours
-    description: "Hours between client review and first BOP verification"
+    description: "Time from review creation to the first BOP verification"
   }
 
   dimension: hours_from_client_review_to_last_bop_verification {
@@ -343,7 +343,7 @@ view: unified_adjustments {
     type: number
     sql: ${TABLE}.hours_from_client_review_to_last_bop_verification ;;
     value_format_name: duration_hours
-    description: "Hours between client review and last BOP verification"
+    description: "Time from review creation to the last BOP verification"
   }
 
   dimension: deel_adjustment_category_id {

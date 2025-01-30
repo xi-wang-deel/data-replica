@@ -1,7 +1,7 @@
-view: dim_invoice_child_invoices {
+view: dim_child_invoices {
   sql_table_name:
-   -- if dev -- dev_analytics.core.dim_invoice_child_invoices
-   -- if prod -- analytics.core.dim_invoice_child_invoices
+   -- if dev -- dev_analytics.core.dim_child_invoices
+   -- if prod -- analytics.core.dim_child_invoices
    ;;
 
 ##################

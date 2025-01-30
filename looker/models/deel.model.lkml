@@ -63,7 +63,7 @@ include: "/looker/views/core/*/*dim_team_profiles.view.lkml"
 include: "/looker/views/core/*/*dim_shareholders.view.lkml"
 include: "/looker/views/core/*/*dim_user.view.lkml"
 include: "/looker/views/core/*/*dim_feedbacks.view.lkml"
-include: "/looker/views/core/base/dim_invoice_child_invoices.view.lkml"
+include: "/looker/views/core/*/*dim_child_invoices.view.lkml"
 include: "/looker/views/core/utilities/*/*dim_country.view.lkml"
 include: "/looker/views/core/utilities/*/*dim_date.view.lkml"
 
@@ -2173,19 +2173,19 @@ explore: auto_billing_configurations {
     relationship: many_to_one
     sql_on: ${auto_billing_configurations.recipient_legal_entity_id} = ${recipient_legal_entity.legal_entity_id} ;;
   }
-  join: dim_invoice_child_invoices {
+  join: dim_child_invoices {
     view_label: "Paygroup Child Invoices"
-    from: dim_invoice_child_invoices
+    from: dim_child_invoices
     type: left_outer
     relationship: many_to_many
-    sql_on: ${auto_billing_configurations.recipient_legal_entity_id} = ${dim_invoice_child_invoices.recipient_legal_entity_id} and  ${dim_invoice_child_invoices.type} = 'PAYGROUP' ;;
+    sql_on: ${auto_billing_configurations.recipient_legal_entity_id} = ${dim_child_invoices.recipient_legal_entity_id} and  ${dim_child_invoices.type} = 'PAYGROUP' ;;
   }
   join: sender_legal_entity {
     view_label: "Sender Legal Entity"
     from: dim_legal_entity
     type: left_outer
     relationship: many_to_one
-    sql_on: ${dim_invoice_child_invoices.sender_legal_entity_id} = ${sender_legal_entity.legal_entity_id} ;;
+    sql_on: ${dim_child_invoices.sender_legal_entity_id} = ${sender_legal_entity.legal_entity_id} ;;
   }
 }
 
