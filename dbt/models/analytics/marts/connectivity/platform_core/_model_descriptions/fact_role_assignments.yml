@@ -54,6 +54,10 @@ models:
       - name: role_description
         description: |
           {{ doc("stg_deel_public__roles__role_description") }}
+
+      - name: is_profile_org_admin
+        description: |
+          {{ doc("int_role_assignments__is_profile_org_admin") }}
     
       - name: is_custom_role
         description: |

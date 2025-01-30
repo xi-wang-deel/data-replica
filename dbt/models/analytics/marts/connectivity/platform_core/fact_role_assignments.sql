@@ -51,6 +51,7 @@ final as (
         role_assignments.role_type,
         role_assignments.role_scope,
         role_assignments.role_description,
+        role_assignments.is_profile_org_admin,
         iff(custom_roles.role_id is not null, true, false) as is_custom_role,
         team_roles_aggregated.count_unique_team_roles,
         team_roles_aggregated.team_roles,

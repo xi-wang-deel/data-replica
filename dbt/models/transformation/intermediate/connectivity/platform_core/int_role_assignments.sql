@@ -96,6 +96,16 @@ profiles as (
 
 ),
 
+org_admin_profiles as (
+
+    select distinct
+        profile_id,
+        true as is_org_admin
+    from organization_roles
+    where role_name = 'Organization Admin'
+
+),
+
 unioned as (
 
     select * from organization_roles
@@ -109,8 +119,8 @@ unioned as (
 final as (
 
     select
-        {{ dbt_utils.generate_surrogate_key(['unioned.role_id', 'unioned.profile_id', 'unioned.team_id', 'unioned.organization_id', 'unioned.legal_entity_id']) }}
-            as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['unioned.role_id', 'unioned.profile_id', 'unioned.team_id',
+            'unioned.organization_id', 'unioned.legal_entity_id']) }} as unique_key,
         unioned.role_id,
         unioned.profile_id,
         unioned.team_id,
@@ -121,12 +131,15 @@ final as (
         unioned.role_type,
         unioned.role_scope,
         unioned.role_description,
+        coalesce(org_admin_profiles.is_org_admin, false) as is_profile_org_admin,
         unioned.permission_sets,
         unioned.role_created_at,
         unioned.role_assigned_at
     from unioned
         left join profiles
             on unioned.profile_id = profiles.profile_id
+        left join org_admin_profiles
+            on unioned.profile_id = org_admin_profiles.profile_id
 
 )
 

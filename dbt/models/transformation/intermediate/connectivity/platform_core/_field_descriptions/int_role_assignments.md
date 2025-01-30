@@ -19,3 +19,7 @@ ID of the legal entity associated with role.
 {% docs int_role_assignments__role_assigned_at %}
 Timemstamp for when the role is assigned.
 {% enddocs %}
+
+{% docs int_role_assignments__is_profile_org_admin %}
+Flags if a profile has the organization admin role.
+{% enddocs %}
