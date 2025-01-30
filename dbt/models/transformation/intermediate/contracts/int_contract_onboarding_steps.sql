@@ -21,8 +21,14 @@ final as (
         max(case when eos.name = 'additional_details' then eos.status end) as additional_details_status,
         max(case when eos.name = 'additional_details' and eos.status = 'done' then coalesce(st.created_at, eos.ended_at) end)
             as additional_details_completed_at,
-        max(case when eos.name in ('add_bank_details', 'bank_details') then eos.status end) as bank_details_status,
-        max(case when eos.name in ('add_bank_details', 'bank_details') and eos.status = 'done' then coalesce(st.created_at, eos.ended_at) end)
+        max(case when eos.name in ('add_bank_details', 'bank_details', 'payroll_and_compliance_info') then eos.status end) as bank_details_status,
+        max(
+            case
+                when
+                    eos.name in ('add_bank_details', 'bank_details', 'payroll_and_compliance_info') and eos.status = 'done'
+                    then coalesce(st.created_at, eos.ended_at)
+            end
+        )
             as bank_details_completed_at,
         max(case when eos.name in ('upload_compliance_documents', 'compliance_docs') then eos.status end) as compliance_docs_status,
         max(
