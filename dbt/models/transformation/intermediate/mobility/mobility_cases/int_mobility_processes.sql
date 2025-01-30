@@ -28,6 +28,18 @@ with status_duration as (
     group by 1
 ),
 
+first_strategy_status as (
+-- we want to get the first time a process gets to the case strategy status, which is basically after receiving all the needed information
+    select
+        process_id,
+        min(updated_at) as first_case_strategy_at
+    from {{ ref('int_mobility_process_stage_duration') }}
+    where
+        process_status_name not in ('INFORMATION_INTAKE', 'INTAKE_REVIEW', 'NEW')
+        and is_last_stage = false
+    group by 1
+),
+
 final as (
     select
         -- ids
@@ -67,6 +79,7 @@ final as (
         -- dates & times
         process.expected_completion_date,
         process.rfe_deadline_date,
+        fss.first_case_strategy_at,
         process.deleted_at,
         process.created_at,
         process.updated_at,
@@ -88,6 +101,8 @@ final as (
             on process.gm_agent_id = gm_prof.profile_uuid
         left join {{ ref('stg_deel_public__profile') }} as csm_prof
             on process.csm_agent_id = csm_prof.profile_uuid
+        left join first_strategy_status as fss
+            on process.process_id = fss.process_id
 )
 
 select * from final

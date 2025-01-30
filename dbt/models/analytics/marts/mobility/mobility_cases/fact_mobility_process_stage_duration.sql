@@ -16,6 +16,7 @@ with final as (
         process_id,
         process_status_name,
         is_last_stage,
+        process_status_order,
         updated_at,
         next_status,
         next_status_updated_at,
