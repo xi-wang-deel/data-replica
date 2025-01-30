@@ -22,6 +22,10 @@ with final as (
         document_requests.status,
         document_requirements.name as legal_entity_document_requirements_name,
 
+        -- Booleans
+        document_requirements.is_approval_required,
+        document_requirements.is_submission_required,
+
         -- Timestamps
         document_requests.reviewed_at,
         document_requests.submitted_at,

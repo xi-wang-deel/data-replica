@@ -51,3 +51,11 @@ Timestamp indicating when the entry was created. Default value is `now()`
 {% docs fact_legal_entity_document_requests__updated_at %}
 Timestamp indicating the last time the entry was updated. Default value is `now()`
 {% enddocs %}
+
+{% docs fact_legal_entity_document_requests__is_approval_required %}
+Indicates if the submitted documents of requirement requires approvement
+{% enddocs %}
+
+{% docs fact_legal_entity_document_requests__is_submission_required %}
+Indicates if the submission of documents is required
+{% enddocs %}

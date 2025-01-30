@@ -63,3 +63,11 @@ models:
       - name: legal_entity_document_requirements_name
         description: |
           {{ doc("stg_deel_public__legal_entity_document_requirements__name") }}
+
+      - name: is_approval_required
+        description: |
+          {{ doc("stg_deel_public__legal_entity_document_requirements__is_approval_required") }}
+
+      - name: is_submission_required
+        description: |
+          {{ doc("stg_deel_public__legal_entity_document_requirements__is_submission_required") }}
