@@ -55,6 +55,7 @@ select
     e.email_contract_oid,
     e.email_organization_name,
 
+    lower(e.email_address) like '%@deel.wtf%' as is_test_email,
     coalesce(eed.has_sent, true) as has_sent,
     eed.has_delivered,
     eed.has_opened,
