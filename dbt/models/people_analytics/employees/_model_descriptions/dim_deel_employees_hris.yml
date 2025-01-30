@@ -758,3 +758,11 @@ models:
       - name: sot_finance_department
         description: |
           {{ doc("dim_deel_employees_hris__sot_finance_department") }}
+
+      - name: slack_user_id
+        description: |
+          {{ doc("stg_slack_deel__analytics_members__slack_user_id") }}
+
+      - name: manager_slack_user_id
+        description: |
+          {{ doc("dim_deel_employees_hris__manager_slack_user_id") }}

@@ -559,3 +559,7 @@ Boolean for PEOPLE Ops control. It will indicate if the finance_deparment and so
 {% docs dim_deel_employees_hris__sot_finance_department %}
 Source of truth finance department. This column comes from Deel Org Hierarchy Structure - HRIS Implementation and will be used for checking if the finance departments in Deel are correct
 {% enddocs %}
+
+{% docs dim_deel_employees_hris__manager_slack_user_id %}
+The canonical, organization-wide user ID of the manager that this row concerns
+{% enddocs %}

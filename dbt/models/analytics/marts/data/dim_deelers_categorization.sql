@@ -36,6 +36,7 @@ with final as (
         team_name,
         manager_preferred_name,
         manager_work_email,
+        manager_slack_user_id,
         job_title,
         timezone,
         acquired_org,
@@ -47,9 +48,9 @@ with final as (
             when tenure_months between 12 and 36 then 'Established (12-36 months)'
             else 'Veteran (>36 months)'
         end as tenure_category,
-        coalesce(count_direct_reports,0) as count_direct_reports,
+        coalesce(count_direct_reports, 0) as count_direct_reports,
         start_date,
-        COALESCE(termination_end_date, completion_date) as end_date,
+        coalesce(termination_end_date, completion_date) as end_date,
         is_on_pto_now,
         is_worker_active,
         is_manager

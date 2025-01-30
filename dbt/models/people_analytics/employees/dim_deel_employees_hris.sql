@@ -382,7 +382,9 @@ countries as ( -- Get informations about country codes and their region and tier
     select
         alpha_2 as country_code,
         webflow_name as country_name,
-        region_tier
+        region_tier,
+        deel_region,
+        sub_region
     from {{ ref('dim_country') }}
 ),
 
@@ -658,6 +660,7 @@ final as (
         null as invite_email,
         he.email as personal_email,
         sd.slack_user_id,
+        manager_sd.slack_user_id as manager_slack_user_id,
         he.phone_number,
         he.date_of_birth,
         to_char(he.date_of_birth, 'MM-DD') as birthday,
@@ -681,6 +684,8 @@ final as (
         end
             as contract_country,
         coc.region_tier as region_tier,
+        coc.deel_region as region,
+        coc.sub_region,
         null as year_end_compensation_increase_pct,
         lhc.currency as base_pay_currency,
         lhc.scale as base_pay_scale,
@@ -826,7 +831,7 @@ final as (
         null as options_holder_type,
         he.timezone,
         cf.acquired_org,
-        cf.region,
+        -- cf.region,
         cf.tshirt_size,
         cf.ats_request_number,
         cf.source_ats,
@@ -956,6 +961,8 @@ final as (
             on he.contract_oid = iw.contract_oid
         left join slack_data as sd
             on he.work_email = sd.work_email
+        left join slack_data as manager_sd
+            on he.manager_work_email = manager_sd.work_email
         left join bonuses as bonus
             on
                 (concat(et.work_statement_id, bonus.work_statement_id) is not null and et.work_statement_id = bonus.work_statement_id)
