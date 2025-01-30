@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: dim_mobility_revenue_breakdown
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+      Dim Model used to track different breakdowns of mobility revenues by joining to revenue core models
+
+    columns:
+      - name: invoice_id
+        description: |
+          {{ doc("rev_background_checks__invoice_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: country
+        description: |
+          {{ doc("dim_mobility_revenue_breakdown__country") }}
+
+      - name: standalone_eor_revenue
+        description: |
+          {{ doc("dim_mobility_revenue_breakdown__standalone_eor_revenue") }}
+
+      - name: is_top_10_country
+        description: |
+          {{ doc("dim_mobility_revenue_breakdown__is_top_10_country") }}
+
+      - name: is_top_10_visa
+        description: |
+          {{ doc("dim_mobility_revenue_breakdown__is_top_10_visa_type") }}
+
+      - name: case_id
+        description: |
+          {{ doc("rev_mobility__case_id") }}
+
+      - name: visa_type
+        description: |
+          {{ doc("rev_mobility__visa_type") }}

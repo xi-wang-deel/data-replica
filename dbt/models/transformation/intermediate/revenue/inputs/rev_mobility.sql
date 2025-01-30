@@ -84,7 +84,7 @@ reports_with_invoices as (
         inv.profile_id,
         inv.issued_at::date as issued_date,
         inv.organization_id,
-        eor_c.employment_country,
+        coalesce(et.country, eor_c.employment_country) as employment_country,
         inv.status as invoice_status,
         inv.payment_method,
         --mobility price in the mobility subscription table
@@ -124,6 +124,10 @@ reports_with_invoices as (
             on c.currency = cfpa.to_currency
         left join {{ ref('stg_deel_mobility__subscriptions') }} as sub
             on c.contract_oid = sub.contract_oid
+        left join {{ ref('int_employment_terms') }} as et
+            on
+                c.contract_id = et.contract_id
+                and et.is_active_employment_term
     where
         inv.status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
         and inv.type not in ('EOR_DEPOSIT', 'CREDIT_NOTE')
@@ -138,16 +142,30 @@ last_document_visa as (
     qualify row_number() over (partition by case_id order by created_at desc) = 1
 ),
 
+all_mobility_invoices as (
+    select
+        pq.process_id,
+        coalesce(pq.invoice_id, pp.invoice_id) as invoice_id
+    from
+        {{ ref('stg_deel_mobility__process_quotes') }} as pq
+        left join {{ ref('stg_deel_mobility__payment_plans') }} as pp
+            on pq.quote_id = pp.process_quote_id
+    where coalesce(pq.invoice_id, pp.invoice_id) is not null
+    group by 1, 2
+),
+
 --Connecting the invoices with the visa information. This will be used the revenue recognition in the future once product finishes a few integrations
 invoices_with_visas as (
     select
         mi.*,
         c.case_id,
         c.status as case_status,
+        c_types.case_type_name,
+        c.country as case_country,
         status.process_status_name as process_status,
         dt.document_type_name as visa_type
     from reports_with_invoices as mi
-        left join {{ ref('stg_deel_mobility__process_quotes') }} as pq
+        left join all_mobility_invoices as pq
             on mi.invoice_id = pq.invoice_id
         left join {{ ref('stg_deel_mobility__processes') }} as p
             on pq.process_id = p.process_id
@@ -161,6 +179,8 @@ invoices_with_visas as (
             on c.case_id = ldv.case_id
         left join {{ ref('stg_deel_mobility__document_types') }} as dt
             on coalesce(ldv.document_type_id, c.visa_type_id) = dt.document_type_id
+        left join {{ ref('stg_deel_mobility__case_types') }} as c_types
+            on c.case_type_id = c_types.case_type_id
 ),
 
 final as (
@@ -185,9 +205,10 @@ final as (
         payment_method,
         mobility_type,
         report_type,
-        employment_country,
+        coalesce(case_country, employment_country) as employment_country,
         case_id,
         case_status,
+        case_type_name,
         process_status,
         visa_type,
 

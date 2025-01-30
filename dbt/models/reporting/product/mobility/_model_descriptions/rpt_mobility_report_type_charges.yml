@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: rpt_mobility_report_type_charges
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+      Reporting model to track additional charges made for mobility processes by process type
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("rpt_mobility_report_type_charges__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: invoice_id
+        description: |
+          {{ doc("rev_background_checks__invoice_id") }}
+
+      - name: report_type
+        description: |
+          {{ doc("rev_mobility__report_type") }}

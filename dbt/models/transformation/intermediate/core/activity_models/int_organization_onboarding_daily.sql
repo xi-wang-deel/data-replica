@@ -158,14 +158,14 @@ onboarding_revenue_agg as (-- total revenue from mobility services and backgroun
         organization_id,
         revenue_date as date,
         sum(revenue_in_usd) as onboarding_revenue_usd,
-        sum(case when revenue_stream_id in (38, 39) then revenue_in_usd end) as mobility_revenue_usd,
+        sum(case when revenue_stream_id in (38, 39, 144, 72) then revenue_in_usd end) as mobility_revenue_usd,
         sum(case when revenue_stream_id = 44 then revenue_in_usd end) as bgc_revenue_usd
     from
         {{ ref('fact_revenues_base') }}
     where
         organization_id is not null
         and
-        revenue_stream_id in (38, 39, 44)
+        revenue_stream_id in (38, 39, 44, 144, 72)
     group by
         1, 2
 ),
@@ -473,7 +473,7 @@ final as (
             as total_mobility_completed_non_sponsored_cases,
 
         -- mobility adoption
-        total_mobility_revenue_usd > 0 or total_mobility_cases > 0 as is_mobility_adopted
+        total_mobility_revenue_usd > 0 as is_mobility_adopted
 
     from
         active_org_date_spine
