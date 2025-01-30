@@ -80,85 +80,49 @@ models:
         description: |
           {{ doc("classified_tms_transactions__is_account_taxes_exp") }}
 
-      - name: is_tms_tags_ap_payin
+      - name: is_tms_tags_ap
         description: |
-          {{ doc("classified_tms_transactions__is_tms_tags_ap_payin") }}
+          {{ doc("classified_tms_transactions__is_tms_tags_ap") }}
 
-      - name: is_tms_tags_ap_payout
+      - name: is_tms_tags_bank_fee
         description: |
-          {{ doc("classified_tms_transactions__is_tms_tags_ap_payout") }}
-
-      - name: is_tms_tags_bank_fee_payin
-        description: |
-          {{ doc("classified_tms_transactions__is_tms_tags_bank_fee_payin") }}
-
-      - name: is_tms_tags_bank_fee_payout
-        description: |
-          {{ doc("classified_tms_transactions__is_tms_tags_bank_fee_payout") }}
+          {{ doc("classified_tms_transactions__is_tms_tags_bank_fee") }}
 
       - name: is_tms_tags_eor_gp_ap_others_payin
         description: |
           {{ doc("classified_tms_transactions__is_tms_tags_eor_gp_ap_others_payin") }}
 
-      - name: is_tms_reversal_refund_payin
+      - name: is_tms_reversal_refund
         description: |
-          {{ doc("classified_tms_transactions__is_tms_reversal_refund_payin") }}
-
-      - name: is_tms_reversal_refund_payout
-        description: |
-          {{ doc("classified_tms_transactions__is_tms_reversal_refund_payout") }}          
+          {{ doc("classified_tms_transactions__is_tms_reversal_refund") }}          
 
       - name: is_tms_tags_eor_gp_ap_others_payout
         description: |
           {{ doc("classified_tms_transactions__is_tms_tags_eor_gp_ap_others_payout") }}
 
-      - name: is_tms_tags_eor_payin
+      - name: is_tms_tags_eor
         description: |
-          {{ doc("classified_tms_transactions__is_tms_tags_eor_payin") }}
+          {{ doc("classified_tms_transactions__is_tms_tags_eor") }}
 
-      - name: is_tms_tags_eor_payout
+      - name: is_tms_tags_gp
         description: |
-          {{ doc("classified_tms_transactions__is_tms_tags_eor_payout") }}
+          {{ doc("classified_tms_transactions__is_tms_tags_gp") }}
 
-      - name: is_tms_tags_gp_payin
+      - name: is_tms_tags_ic
         description: |
-          {{ doc("classified_tms_transactions__is_tms_tags_gp_payin") }}
+          {{ doc("classified_tms_transactions__is_tms_tags_ic") }}
 
-      - name: is_tms_tags_gp_payout
+      - name: is_tms_tags_intercompany
         description: |
-          {{ doc("classified_tms_transactions__is_tms_tags_gp_payout") }}
+          {{ doc("classified_tms_transactions__is_tms_tags_intercompany") }}
 
-      - name: is_tms_tags_ic_payin
+      - name: is_tms_tags_investments
         description: |
-          {{ doc("classified_tms_transactions__is_tms_tags_ic_payin") }}
+          {{ doc("classified_tms_transactions__is_tms_tags_investments") }}
 
-      - name: is_tms_tags_ic_payout
+      - name: is_tms_tags_mobility
         description: |
-          {{ doc("classified_tms_transactions__is_tms_tags_ic_payout") }}
-
-      - name: is_tms_tags_intercompany_payin
-        description: |
-          {{ doc("classified_tms_transactions__is_tms_tags_intercompany_payin") }}
-
-      - name: is_tms_tags_intercompany_payout
-        description: |
-          {{ doc("classified_tms_transactions__is_tms_tags_intercompany_payout") }}
-
-      - name: is_tms_tags_investments_payin
-        description: |
-          {{ doc("classified_tms_transactions__is_tms_tags_investments_payin") }}
-
-      - name: is_tms_tags_investments_payout
-        description: |
-          {{ doc("classified_tms_transactions__is_tms_tags_investments_payout") }}
-
-      - name: is_tms_tags_mobility_payin
-        description: |
-          {{ doc("classified_tms_transactions__is_tms_tags_mobility_payin") }}
-
-      - name: is_tms_tags_mobility_payout
-        description: |
-          {{ doc("classified_tms_transactions__is_tms_tags_mobility_payout") }}
+          {{ doc("classified_tms_transactions__is_tms_tags_mobility") }}
 
       - name: is_tms_tags_others_payin
         description: |
@@ -168,37 +132,21 @@ models:
         description: |
           {{ doc("classified_tms_transactions__is_tms_tags_others_payout") }}
 
-      - name: is_tms_tags_payout_ma_payin
+      - name: is_tms_tags_payout_ma
         description: |
-          {{ doc("classified_tms_transactions__is_tms_tags_payout_ma_payin") }}
+          {{ doc("classified_tms_transactions__is_tms_tags_payout_ma") }}
 
-      - name: is_tms_tags_payout_ma_payout
+      - name: is_tms_tags_pyg
         description: |
-          {{ doc("classified_tms_transactions__is_tms_tags_payout_ma_payout") }}
+          {{ doc("classified_tms_transactions__is_tms_tags_pyg") }}
 
-      - name: is_tms_tags_pyg_payin
+      - name: is_tms_tags_refund
         description: |
-          {{ doc("classified_tms_transactions__is_tms_tags_pyg_payin") }}
+          {{ doc("classified_tms_transactions__is_tms_tags_refund") }}
 
-      - name: is_tms_tags_pyg_payout
+      - name: is_tms_tags_stock_options
         description: |
-          {{ doc("classified_tms_transactions__is_tms_tags_pyg_payout") }}
-
-      - name: is_tms_tags_refund_payin
-        description: |
-          {{ doc("classified_tms_transactions__is_tms_tags_refund_payin") }}
-
-      - name: is_tms_tags_refund_payout
-        description: |
-          {{ doc("classified_tms_transactions__is_tms_tags_refund_payout") }}
-
-      - name: is_tms_tags_stock_options_payin
-        description: |
-          {{ doc("classified_tms_transactions__is_tms_tags_stock_options_payin") }}
-
-      - name: is_tms_tags_stock_options_payout
-        description: |
-          {{ doc("classified_tms_transactions__is_tms_tags_stock_options_payout") }}
+          {{ doc("classified_tms_transactions__is_tms_tags_stock_options") }}
 
       - name: account_name
         description: |

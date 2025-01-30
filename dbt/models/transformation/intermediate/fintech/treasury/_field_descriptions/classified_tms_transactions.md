@@ -64,88 +64,52 @@ Deel platform id
 "boolean is tax expenses"
 {% enddocs %}
 
-{% docs classified_tms_transactions__is_tms_tags_ap_payin %}
-"boolean for tag in AP payin"
-{% enddocs %}
-
-{% docs classified_tms_transactions__is_tms_tags_ap_payout %}
-"boolean is it a ap payout"
+{% docs classified_tms_transactions__is_tms_tags_ap %}
+"boolean for tag in AP"
 {% enddocs %}
 
 {% docs classified_tms_transactions__is_account_deposit_refund %}
 "boolean to define financial accounts responsible for deposit refunds"
 {% enddocs %}
 
-{% docs classified_tms_transactions__is_tms_tags_bank_fee_payin %}
-"boolean is bank fee payin"
-{% enddocs %}
-
-{% docs classified_tms_transactions__is_tms_tags_bank_fee_payout %}
-"boolean for is bank fee payout"
+{% docs classified_tms_transactions__is_tms_tags_bank_fee %}
+"boolean is bank fee"
 {% enddocs %}
 
 {% docs classified_tms_transactions__is_tms_tags_eor_gp_ap_others_payin %}
 "boolean is eor + gp AP tags for payin"
 {% enddocs %}
 
-{% docs classified_tms_transactions__is_tms_reversal_refund_payin %}
-"boolean is refunds and reversal tags for payin"
-{% enddocs %}
-
-{% docs classified_tms_transactions__is_tms_reversal_refund_payout %}
-"boolean is refunds and reversal tags for payouts"
+{% docs classified_tms_transactions__is_tms_reversal_refund %}
+"boolean is refunds and reversal tags"
 {% enddocs %}
 
 {% docs classified_tms_transactions__is_tms_tags_eor_gp_ap_others_payout %}
 "boolean is eor + gp AP tags for payout"
 {% enddocs %}
 
-{% docs classified_tms_transactions__is_tms_tags_eor_payin %}
-"boolean tagged for eor tms payin"
+{% docs classified_tms_transactions__is_tms_tags_eor %}
+"boolean tagged for eor tms"
 {% enddocs %}
 
-{% docs classified_tms_transactions__is_tms_tags_eor_payout %}
-"boolean tagged for eor tms payout"
+{% docs classified_tms_transactions__is_tms_tags_gp %}
+"boolean tms tagged gp"
 {% enddocs %}
 
-{% docs classified_tms_transactions__is_tms_tags_gp_payin %}
-"boolean tms tagged gp payin"
+{% docs classified_tms_transactions__is_tms_tags_ic %}
+"boolean tms tagged ic"
 {% enddocs %}
 
-{% docs classified_tms_transactions__is_tms_tags_gp_payout %}
-"boolean tms tagged gp payout"
+{% docs classified_tms_transactions__is_tms_tags_intercompany %}
+"boolean for tms_tags_intercompany"
 {% enddocs %}
 
-{% docs classified_tms_transactions__is_tms_tags_ic_payin %}
-"boolean tms tagged ic payin"
+{% docs classified_tms_transactions__is_tms_tags_investments %}
+"boolean for tms_tags_investments"
 {% enddocs %}
 
-{% docs classified_tms_transactions__is_tms_tags_ic_payout %}
-"boolean tms tagged ic payout"
-{% enddocs %}
-
-{% docs classified_tms_transactions__is_tms_tags_intercompany_payin %}
-"boolean for tms_tags_intercompany_payin"
-{% enddocs %}
-
-{% docs classified_tms_transactions__is_tms_tags_intercompany_payout %}
-"boolean for tms_tags_intercompany_payout"
-{% enddocs %}
-
-{% docs classified_tms_transactions__is_tms_tags_investments_payin %}
-"boolean for tms_tags_investments_payin"
-{% enddocs %}
-
-{% docs classified_tms_transactions__is_tms_tags_investments_payout %}
-"boolean for tms_tags_investments_payout"
-{% enddocs %}
-
-{% docs classified_tms_transactions__is_tms_tags_mobility_payin %}
-"boolean for tms_tags_mobility_payin"
-{% enddocs %}
-
-{% docs classified_tms_transactions__is_tms_tags_mobility_payout %}
-"boolean for tms_tags_mobility_payout"
+{% docs classified_tms_transactions__is_tms_tags_mobility %}
+"boolean for tms_tags_mobility"
 {% enddocs %}
 
 {% docs classified_tms_transactions__is_tms_tags_others_payin %}
@@ -156,36 +120,20 @@ Deel platform id
 "boolean for tms_tags_others_payout"
 {% enddocs %}
 
-{% docs classified_tms_transactions__is_tms_tags_payout_ma_payin %}
-"boolean for tms_tags_payout_ma_payin"
+{% docs classified_tms_transactions__is_tms_tags_payout_ma %}
+"boolean for tms_tags_payout_ma"
 {% enddocs %}
 
-{% docs classified_tms_transactions__is_tms_tags_payout_ma_payout %}
-"boolean for tms_tags_payout_ma_payout"
+{% docs classified_tms_transactions__is_tms_tags_pyg %}
+"boolean for tms_tags_pyg"
 {% enddocs %}
 
-{% docs classified_tms_transactions__is_tms_tags_pyg_payin %}
-"boolean for tms_tags_pyg_payin"
+{% docs classified_tms_transactions__is_tms_tags_refund %}
+"boolean for tms_tags_refund"
 {% enddocs %}
 
-{% docs classified_tms_transactions__is_tms_tags_pyg_payout %}
-"boolean for tms_tags_pyg_payout"
-{% enddocs %}
-
-{% docs classified_tms_transactions__is_tms_tags_refund_payin %}
-"boolean for tms_tags_refund_payin"
-{% enddocs %}
-
-{% docs classified_tms_transactions__is_tms_tags_refund_payout %}
-"boolean for tms_tags_refund_payout"
-{% enddocs %}
-
-{% docs classified_tms_transactions__is_tms_tags_stock_options_payin %}
-"boolean for tms_tags_stock_options_payin"
-{% enddocs %}
-
-{% docs classified_tms_transactions__is_tms_tags_stock_options_payout %}
-"boolean for tms_tags_stock_options_payout"
+{% docs classified_tms_transactions__is_tms_tags_stock_options %}
+"boolean for tms_tags_stock_options"
 {% enddocs %}
 
 {% docs classified_tms_transactions__is_subledger_account %}

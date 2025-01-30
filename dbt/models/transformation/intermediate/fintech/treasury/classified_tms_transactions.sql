@@ -19,6 +19,7 @@ base_accounts as (
         lower(name) like '%paygroup%' as is_account_paygroup,
         financial_account_id = 10 as is_account_deposit_refund,
         financial_account_id = 12 as is_account_taxes_exp,
+        financial_account_id = 4902 as is_account_mobility,
         financial_account_id in (11, 1806, 1035, 1876, 3172, 7082) as is_account_deel_emp_internal,
         account_use = 'Pay Out - Payroll Software Serv' as is_account_payroll_software_serv,
         is_subledger_account
@@ -29,80 +30,9 @@ base_accounts as (
 tags_classified as (
     select
         ta.reconciliation_id,
-        -- incoming
-        max(iff(
-            tt.name in
-            (
-                'Accounts Payable - Payment', 'Accounts Payable', 'Vendor payment', 'Expenses',
-                'Corporate Income Tax payment', 'Payment - Supplier', 'Tax payment on portfolio Deposit account',
-                'VAT Payment', 'Fines & Penalty'
-            ), true, false
-        ))
-            as is_tms_tags_ap_payin,
-        max(iff(
-            tt.name in
-            (
-                'Bank Fee', 'Bank Fees', 'Bank fees', 'Stripe Fee', 'VISA Payment',
-                'Salary Bank Fees Refund'
-            ), true, false
-        ))
-            as is_tms_tags_bank_fee_payin,
-        max(iff(
-            tt.name in
-            (
-                'EOR Payroll with fees', 'EOR Payroll', 'Social security Payroll payment',
-                'Pension Payments', 'Payroll Tax', 'Social benefits payroll', 'EOR local Expenses',
-                'Refund  Social Security Reserve', 'EOR payment - Failed', 'Employee overpayment',
-                'Payroll Payout', 'FTE payroll', 'EOR payroll deductions', 'Off Cycle Payroll',
-                'Personal Income Tax', 'EOR Benefits or Perks', 'Gusto', 'EOR Advances to employees',
-                'Welfare refund', 'Payment - Payroll', 'Termination', 'ICP Payment',
-                'Employer contribution', 'TAX - Local', 'Tax Social Security', 'Gusto - Tax refund',
-                'Stamp duty tax', 'SAT - IVA WITHHOLDING TAX ON PROFESSIONAL FEES',
-                'SAT - VAT', 'Local Software', 'EOR Medical Exams',
-                'SAT - ISR WITHHOLDING TAX ON SALARIES',
-                'Extra amount on top of salary to cover charges'
-            ), true, false
-        )) as is_tms_tags_eor_payin,
-        max(iff(
-            tt.name in
-            (
-                'Client payment',
-                'Customer/Client Receipt', 'Client Payment',
-
-                'Stripe Collection', 'Unrecognised Client Payment',
-                'Partner payments',
-
-                'Client Payment - Open Account', 'Tax Payment',
-                'Tax Federal', 'TAX - Federal', 'Bank Withholding Tax', 'US Tax',
-
-                'CC Payment', 'income sublease', 'Deel fees', 'Client Payment - Open Account',
-
-                'Unknown', 'US Tax', 'Tax Federal', 'Need More Info'
-            ), true, false
-        ))
-            as is_tms_tags_eor_gp_ap_others_payin,
-        max(iff(
-            tt.name in
-            (
-                'Failed Payment', 'Failed Payment with difference', 'Returned payment',
-                'Client Payment - overpayment', 'Client Payment - With Fee',
-                'VAT Refund', 'Overpayment', 'Reimbursement', 'Rejection', 'Payment Failed',
-                'Failed payment - with Fees', 'Client Payment - Underpayment',
-                'Double payment', 'Returned payment ',
-                'Client refund', 'Client Refund', 'Client Advance Repayment',
-                'Reimbursement', 'Client Payment - Underpayment'
-            ), true, false
-        )) as is_tms_reversal_refund_payin,
-        max(iff(tt.name in ('Global Payroll Payment', 'Global Payroll Customer Receipt'), true, false)) as is_tms_tags_gp_payin,
-        max(iff(
-            tt.name in
-            (
-                'Contractor Advance Repayment', 'Contractor Withdrawal', 'Contractor payment',
-                'contractor advance repayment', 'Contractor Payment - Canceled Payment',
-                'Chargeback', 'Contractor payment - Overpayment', 'Withdrawal issue'
-            ), true, false
-        ))
-            as is_tms_tags_ic_payin,
+        -- incoming + outgoing
+        max(iff(tt.name in ('Returned Payment', 'Failed Payment', 'Failed Payment with difference'), true, false)) as is_tms_tag_failed_payment,
+        max(iff(tt.name in ('Refunded', 'Client Refund', 'Client refund'), true, false)) as is_tms_tags_refund,
         max(iff(
             tt.name in
             (
@@ -113,43 +43,7 @@ tags_classified as (
                 'Income funds in Bank', 'Topped up balance'
             ), true, false
         ))
-            as is_tms_tags_intercompany_payin,
-        max(iff(
-            tt.name in
-            (
-                'Interest Income', 'Interest of portfolio', 'Interest Credit', 'Investment Redemption',
-                'Investment', 'PROFIT FROM MATURED DEPOSIT', 'Income from investment', 'Interest Debit',
-                'Capital Round', 'Equity Administrative Service Agreement', 'Interest Expense'
-            ), true, false
-        ))
-            as is_tms_tags_investments_payin,
-        max(iff(tt.name in ('LegalPad Payments'), true, false)) as is_tms_tags_mobility_payin,
-        max(iff(
-            tt.name in
-            (
-                'No Document', 'Manually Entered into NS', 'Test', 'Roots Bills Payment',
-                'Roots Client Payment', 'Stock Option', 'Bank fees returned',
-                'Initial Capital (By-laws)', 'Income - Zeitgold old revenue', 'Ramp refund',
-                'Need More Info', 'Unknown', 'Suspected fraud', 'Bank/PSP Fee - Opex'
-            ), true, false
-        ))
-            as is_tms_tags_others_payin,
-        max(iff(tt.name in ('purchase of company'), true, false)) as is_tms_tags_payout_ma_payin,
-        max(iff(
-            tt.name in
-            (
-                'PYG-Payroll fee (GP fee)', 'PYG-Lodgement Fee', 'PYG-SAAS (TOZ sofware subcription)',
-                'PYG-COR Fee (Local Contractor of records)', 'PYG-Implementation fee', 'PYG-Recruitment Fee',
-                'PYG-Staffing fee (Local EOR fee)', 'PYG-Treasury Fee'
-            ), true, false
-        ))
-            as is_tms_tags_pyg_payin,
-        max(iff(tt.name in ('Refunded', 'Client Refund', 'Client refund'), true, false)) as is_tms_tags_refund_payin,
-        max(iff(tt.name in ('Stock Option Payment'), true, false)) as is_tms_tags_stock_options_payin,
-
-
-        -- outgoing
-
+            as is_tms_tags_intercompany,
         max(iff(
             tt.name in
             (
@@ -159,15 +53,16 @@ tags_classified as (
                 'Vendor - Withholding tax', 'SAT - ISR WITHHOLDING TAX ON SALARIES'
             ), true, false
         ))
-            as is_tms_tags_ap_payout,
+            as is_tms_tags_ap,
+        max(iff(tt.name in ('Stock Option Payment'), true, false)) as is_tms_tags_stock_options,
         max(iff(
             tt.name in
             (
                 'Bank Fee', 'Bank Fees', 'Bank fees', 'Stripe Fee', 'VISA Payment',
                 'Salary Bank Fees Refund'
             ), true, false
-        )) as
-        is_tms_tags_bank_fee_payout,
+        ))
+            as is_tms_tags_bank_fee,
         max(iff(
             tt.name in
             (
@@ -179,54 +74,107 @@ tags_classified as (
                 'Garnishment', 'EOR Advances to employees', 'EOR Medical Exams',
                 'SAT - IVA WITHHOLDING TAX ON PROFESSIONAL FEES',
                 'Stamp duty tax', 'Local Software', 'Extra amount on top of salary to cover charges',
-                'SAT - VAT', 'Gusto', 'EOR payment - Failed'
+                'SAT - VAT', 'Gusto', 'EOR payment - Failed', 'Refund  Social Security Reserve',
+                'Employee overpayment'
             ), true, false
         ))
-            as is_tms_tags_eor_payout,
+            as is_tms_tags_eor,
         max(iff(tt.name in ('Global Payroll Payment', 'Global Payroll Customer Receipt'), true, false)) as is_tms_tags_gp,
         max(iff(
             tt.name in
             (
-                'Failed Payment', 'Failed Payment with difference', 'Client payment', 'Returned payment',
+                'Contractor Advance Repayment', 'Contractor Withdrawal', 'Contractor payment',
+                'contractor advance repayment', 'Contractor Payment - Canceled Payment',
+                'Chargeback', 'Contractor payment - Overpayment', 'Withdrawal issue'
+            ), true, false
+        ))
+            as is_tms_tags_ic,
+        max(iff(
+            tt.name in
+            (
+                'Client Payment - overpayment', 'Client Payment - With Fee',
+                'VAT Refund', 'Overpayment', 'Reimbursement', 'Rejection', 'Payment Failed',
+                'Failed payment - with Fees', 'Client Payment - Underpayment',
+                'Double payment', 'Returned payment ',
+                'Client refund', 'Client Refund', 'Client Advance Repayment',
+                'Reimbursement', 'Client Payment - Underpayment'
+            ), true, false
+        )) as is_tms_reversal_refund,
+        max(iff(
+            tt.name in
+            (
+                'Interest Income', 'Interest of portfolio', 'Interest Credit', 'Investment Redemption',
+                'Investment', 'PROFIT FROM MATURED DEPOSIT', 'Income from investment', 'Interest Debit',
+                'Capital Round', 'Equity Administrative Service Agreement', 'Interest Expense'
+            ), true, false
+        ))
+            as is_tms_tags_investments,
+        max(iff(
+            tt.name in
+            (
+                'PYG-Payroll fee (GP fee)', 'PYG-Lodgement Fee', 'PYG-SAAS (TOZ sofware subcription)',
+                'PYG-COR Fee (Local Contractor of records)', 'PYG-Implementation fee', 'PYG-Recruitment Fee',
+                'PYG-Staffing fee (Local EOR fee)', 'PYG-Treasury Fee'
+            ), true, false
+        ))
+            as is_tms_tags_pyg,
+        max(iff(tt.name in ('LegalPad Payments'), true, false)) as is_tms_tags_mobility,
+        max(iff(tt.name in ('purchase of company'), true, false)) as is_tms_tags_payout_ma,
+        max(
+            iff(
+                tt.name in (
+                    'Client payment',
+                    'Client Payment - overpayment',
+                    'Client Payment - With Fee',
+                    'Client Payment - Underpayment',
+                    'Client Payment - Open Account'
+                ),
+                true,
+                false
+            )
+        ) as is_tms_tags_funding,
+        -- incoming
+        max(iff(
+            tt.name in
+            (
+                'Client payment',
+                'Customer/Client Receipt', 'Client Payment',
+                'Stripe Collection', 'Unrecognised Client Payment',
+                'Partner payments',
+                'Client Payment - Open Account', 'Tax Payment',
+                'Tax Federal', 'TAX - Federal', 'Bank Withholding Tax', 'US Tax',
+                'CC Payment', 'income sublease', 'Deel fees', 'Client Payment - Open Account',
+                'Unknown', 'US Tax', 'Tax Federal', 'Need More Info'
+            ), true, false
+        ))
+            as is_tms_tags_eor_gp_ap_others_payin,
+        max(iff(
+            tt.name in
+            (
+                'No Document', 'Manually Entered into NS', 'Test', 'Roots Bills Payment',
+                'Roots Client Payment', 'Stock Option', 'Bank fees returned',
+                'Initial Capital (By-laws)', 'Income - Zeitgold old revenue', 'Ramp refund',
+                'Need More Info', 'Unknown', 'Suspected fraud', 'Bank/PSP Fee - Opex'
+            ), true, false
+        ))
+            as is_tms_tags_others_payin,
+
+
+        -- outgoing
+        max(iff(
+            tt.name in
+            (
+                'Client payment',
                 'Client Payment', 'Client Payment - overpayment', 'Client Payment - With Fee',
                 'Client Payment - Underpayment', 'Tax Payment', 'Tax Federal', 'TAX - Federal',
                 'Bank Withholding Tax', 'US Tax', 'Client refund', 'Client Refund', 'Reimbursement',
-                'Returned Payment', 'CC Payment', 'Customer/Client Receipt', 'Overpayment',
+                'CC Payment', 'Customer/Client Receipt', 'Overpayment',
                 'Reimbursement', 'Underpayment', 'Double payment', 'Unknown', 'IRS Payroll payment',
                 'Us Tax', 'Client Payment - Open Account', 'Reimbursement', 'Payment Failed', 'Deel fees',
                 'income sublease', 'Need More Info', 'Stock Option Payment', 'Local collection'
             ), true, false
         ))
             as is_tms_tags_eor_gp_ap_others_payout,
-        max(iff(tt.name in ('Global Payroll Payment', 'Global Payroll Customer Receipt'), true, false)) as is_tms_tags_gp_payout,
-        max(iff(
-            tt.name in
-            (
-                'Contractor Withdrawal', 'Contractor payment', 'contractor advance repayment',
-                'Contractor Payment - Canceled Payment', 'Chargeback', 'Contractor payment - Overpayment',
-                'Withdrawal issue'
-            ), true, false
-        ))
-            as is_tms_tags_ic_payout,
-        max(iff(
-            tt.name in
-            (
-                'Intra-Company', 'Inter-Company', 'Inter-account transfer', 'Interaccount Transfer',
-                'Inter-company Bank Transfer', 'Exchange currencies bank account', 'Funding from INC', 'Withdraw amount from Portfolio',
-                'Deposit', 'Deel funds NIUM', 'Funds into Portfolio', 'Affiliate Payment', 'Income funds in bank',
-                'Income funds in Bank', 'Topped up balance'
-            ), true, false
-        ))
-            as is_tms_tags_intercompany_payout,
-        max(iff(
-            tt.name in
-            (
-                'Interest Income', 'Interest of portfolio', 'Interest Credit', 'Investment',
-                'Investment Redemption', 'Interest Debit', 'Capital Round', 'Interest Expense'
-            ), true, false
-        ))
-            as is_tms_tags_investments_payout,
-        max(iff(tt.name in ('LegalPad Payments'), true, false)) as is_tms_tags_mobility_payout,
         max(iff(
             tt.name in
             (
@@ -236,19 +184,7 @@ tags_classified as (
             ), true, false
         ))
             as is_tms_tags_others_payout,
-        max(iff(tt.name in ('purchase of company'), true, false)) as is_tms_tags_payout_ma_payout,
-        max(iff(
-            tt.name in
-            (
-                'PYG-COR Fee (Local Contractor of records)', 'PYG-Payroll fee (GP fee)',
-                'PYG-Staffing fee (Local EOR fee)', 'PYG-Lodgement Fee', 'PYG-Implementation fee',
-                'PYG-Recruitment Fee', 'PYG-Treasury Fee'
-            ), true, false
-        ))
-            as is_tms_tags_pyg_payout,
-        max(iff(tt.name in ('Refunded', 'Client Refund', 'Client refund'), true, false)) as is_tms_tags_refund_payout,
-        max(iff(tt.name in ('Stock Option Payment'), true, false)) as is_tms_tags_stock_options_payout,
-        max(iff(tt.name in ('Failed Payment', 'Failed Payment with difference'), true, false)) as is_tms_tag_failed_payment
+        max(iff(tt.name in ('purchase of company'), true, false)) as is_tms_tags_payout_ma_payout
 
     from {{ ref('stg_deel_treasury__reconciliation_transaction_tags') }} as ta
         inner join {{ ref('stg_deel_treasury__tags') }} as tt
@@ -276,47 +212,38 @@ base_tms as (
         ba.is_account_investments,
         ba.is_account_cash_pooling,
         ba.is_account_paygroup,
+        ba.is_account_mobility,
         ba.is_account_payroll_software_serv,
         ba.is_account_deel_emp_internal,
         ba.is_subledger_account,
         ba.is_account_deposit_refund,
         iff(ba.is_account_taxes_exp = true and tags.is_tms_tag_failed_payment = false, true, false) as is_account_taxes_exp,
+        -- incoming + outgoing
+        coalesce(tags.is_tms_tag_failed_payment, false) as is_tms_tag_failed_payment,
+        coalesce(tags.is_tms_tags_refund, false) as is_tms_tags_refund,
+        coalesce(tags.is_tms_tags_intercompany, false) as is_tms_tags_intercompany,
+        coalesce(tags.is_tms_tags_ap, false) as is_tms_tags_ap,
+        coalesce(tags.is_tms_tags_stock_options, false) as is_tms_tags_stock_options,
+        coalesce(tags.is_tms_tags_bank_fee, false) as is_tms_tags_bank_fee,
+        coalesce(tags.is_tms_tags_eor, false) as is_tms_tags_eor,
+        coalesce(tags.is_tms_tags_gp, false) as is_tms_tags_gp,
+        coalesce(tags.is_tms_tags_ic, false) as is_tms_tags_ic,
+        coalesce(tags.is_tms_tags_pyg, false) as is_tms_tags_pyg,
+        coalesce(tags.is_tms_reversal_refund, false) as is_tms_reversal_refund,
+        coalesce(tags.is_tms_tags_investments, false) as is_tms_tags_investments,
+        coalesce(tags.is_tms_tags_mobility, false) as is_tms_tags_mobility,
+        coalesce(tags.is_tms_tags_funding, false) as is_tms_tags_funding,
+        coalesce(tags.is_tms_tags_payout_ma, false) as is_tms_tags_payout_ma,
 
         --incoming
-        coalesce(t.direction = 'INCOMING' and tags.is_tms_tags_ap_payin = 1, false) as is_tms_tags_ap_payin,
-        coalesce(t.direction = 'INCOMING' and tags.is_tms_tags_bank_fee_payin = 1, false) as is_tms_tags_bank_fee_payin,
-        coalesce(t.direction = 'INCOMING' and tags.is_tms_tags_eor_payin = 1, false) as is_tms_tags_eor_payin,
         coalesce(t.direction = 'INCOMING' and tags.is_tms_tags_eor_gp_ap_others_payin = 1, false)
             as is_tms_tags_eor_gp_ap_others_payin,
-        coalesce(t.direction = 'INCOMING' and tags.is_tms_reversal_refund_payin = 1, false) as is_tms_reversal_refund_payin,
-        coalesce(t.direction = 'INCOMING' and tags.is_tms_tags_gp_payin = 1, false) as is_tms_tags_gp_payin,
-        coalesce(t.direction = 'INCOMING' and tags.is_tms_tags_ic_payin = 1, false) as is_tms_tags_ic_payin,
-        coalesce(t.direction = 'INCOMING' and tags.is_tms_tags_intercompany_payin = 1, false) as is_tms_tags_intercompany_payin,
-        coalesce(t.direction = 'INCOMING' and tags.is_tms_tags_investments_payin = 1, false) as is_tms_tags_investments_payin,
-        coalesce(t.direction = 'INCOMING' and tags.is_tms_tags_mobility_payin = 1, false) as is_tms_tags_mobility_payin,
         coalesce(t.direction = 'INCOMING' and tags.is_tms_tags_others_payin = 1, false) as is_tms_tags_others_payin,
-        coalesce(t.direction = 'INCOMING' and tags.is_tms_tags_payout_ma_payin = 1, false) as is_tms_tags_payout_ma_payin,
-        coalesce(t.direction = 'INCOMING' and tags.is_tms_tags_pyg_payin = 1, false) as is_tms_tags_pyg_payin,
-        coalesce(t.direction = 'INCOMING' and tags.is_tms_tags_refund_payin = 1, false) as is_tms_tags_refund_payin,
-        coalesce(t.direction = 'INCOMING' and tags.is_tms_tags_stock_options_payin = 1, false) as is_tms_tags_stock_options_payin,
 
         -- outgoing
-        coalesce(t.direction = 'OUTGOING' and tags.is_tms_tags_ap_payout = 1, false) as is_tms_tags_ap_payout,
-        coalesce(t.direction = 'OUTGOING' and tags.is_tms_tags_bank_fee_payout = 1, false) as is_tms_tags_bank_fee_payout,
-        coalesce(t.direction = 'OUTGOING' and tags.is_tms_tags_eor_payout = 1, false) as is_tms_tags_eor_payout,
-        coalesce(t.direction = 'OUTGOING' and tags.is_tms_tags_gp_payout = 1, false) as is_tms_tags_gp_payout,
         coalesce(t.direction = 'OUTGOING' and tags.is_tms_tags_eor_gp_ap_others_payout = 1, false)
             as is_tms_tags_eor_gp_ap_others_payout,
-        coalesce(t.direction = 'OUTGOING' and tags.is_tms_reversal_refund_payin = 1, false) as is_tms_reversal_refund_payout,
-        coalesce(t.direction = 'OUTGOING' and tags.is_tms_tags_ic_payout = 1, false) as is_tms_tags_ic_payout,
-        coalesce(t.direction = 'OUTGOING' and tags.is_tms_tags_intercompany_payout = 1, false) as is_tms_tags_intercompany_payout,
-        coalesce(t.direction = 'OUTGOING' and tags.is_tms_tags_investments_payout = 1, false) as is_tms_tags_investments_payout,
-        coalesce(t.direction = 'OUTGOING' and tags.is_tms_tags_mobility_payout = 1, false) as is_tms_tags_mobility_payout,
-        coalesce(t.direction = 'OUTGOING' and tags.is_tms_tags_others_payout = 1, false) as is_tms_tags_others_payout,
-        coalesce(t.direction = 'OUTGOING' and tags.is_tms_tags_payout_ma_payout = 1, false) as is_tms_tags_payout_ma_payout,
-        coalesce(t.direction = 'OUTGOING' and tags.is_tms_tags_pyg_payout = 1, false) as is_tms_tags_pyg_payout,
-        coalesce(t.direction = 'OUTGOING' and tags.is_tms_tags_refund_payout = 1, false) as is_tms_tags_refund_payout,
-        coalesce(t.direction = 'OUTGOING' and tags.is_tms_tags_stock_options_payout = 1, false) as is_tms_tags_stock_options_payout
+        coalesce(t.direction = 'OUTGOING' and tags.is_tms_tags_others_payout = 1, false) as is_tms_tags_others_payout
 
     from {{ ref('stg_deel_treasury__financial_transactions') }} as t
         left join {{ ref('stg_deel_treasury__reconciliations') }} as r
@@ -352,38 +279,28 @@ final as (
         usd_amount,
         is_null_amount_usd,
         -- Booleans
+        -- incoming + outgoing
+        is_tms_tag_failed_payment,
+        is_tms_tags_refund,
+        is_tms_tags_intercompany,
+        is_tms_tags_ap,
+        is_tms_tags_stock_options,
+        is_tms_tags_bank_fee,
+        is_tms_tags_eor,
+        is_tms_tags_gp,
+        is_tms_tags_ic,
+        is_tms_tags_pyg,
+        is_tms_reversal_refund,
+        is_tms_tags_investments,
+        is_tms_tags_mobility,
+        is_tms_tags_payout_ma,
+        is_tms_tags_funding,
         --incoming
-        is_tms_tags_ap_payin,
-        is_tms_tags_bank_fee_payin,
-        is_tms_tags_eor_payin,
         is_tms_tags_eor_gp_ap_others_payin,
-        is_tms_reversal_refund_payin,
-        is_tms_tags_gp_payin,
-        is_tms_tags_ic_payin,
-        is_tms_tags_intercompany_payin,
-        is_tms_tags_investments_payin,
-        is_tms_tags_mobility_payin,
         is_tms_tags_others_payin,
-        is_tms_tags_payout_ma_payin,
-        is_tms_tags_pyg_payin,
-        is_tms_tags_refund_payin,
-        is_tms_tags_stock_options_payin,
         --outgoing
-        is_tms_tags_ap_payout,
-        is_tms_tags_bank_fee_payout,
-        is_tms_tags_eor_payout,
-        is_tms_tags_gp_payout,
         is_tms_tags_eor_gp_ap_others_payout,
-        is_tms_reversal_refund_payout,
-        is_tms_tags_ic_payout,
-        is_tms_tags_intercompany_payout,
-        is_tms_tags_investments_payout,
-        is_tms_tags_mobility_payout,
         is_tms_tags_others_payout,
-        is_tms_tags_payout_ma_payout,
-        is_tms_tags_pyg_payout,
-        is_tms_tags_refund_payout,
-        is_tms_tags_stock_options_payout,
         is_reconciled,
         is_account_investments,
         is_account_cash_pooling,
@@ -391,6 +308,7 @@ final as (
         is_account_payroll_software_serv,
         is_account_deel_emp_internal,
         is_account_taxes_exp,
+        is_account_mobility,
         is_account_deposit_refund,
         is_subledger_account,
         -- Dates

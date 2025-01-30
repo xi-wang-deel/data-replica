@@ -210,11 +210,11 @@ classified_tms_transactions_joined as ( /* create new fields to classify all fin
         t.provider,
         bi.invoice_type,
         /*FORMAT: cash_category_ method | L1 | L2 | L3 | contract_type*/
+        /*The code has a prioritization rule: intercompany > financial_account_id > deel_platform_type > reconciliation tags
+        */
         case
             when t.type in ('Inter-Account', 'Inter-Company') then 'deel_platform_type | intercompany | intercompany | intercompany | not_aplicable'
-            when
-                (t.is_tms_tags_intercompany_payin or t.is_tms_tags_intercompany_payout)
-                then 'reconciliation_tags | intercompany | intercompany | intercompany | not_aplicable'
+            when t.is_tms_tags_intercompany then 'reconciliation_tags | intercompany | intercompany | intercompany | not_aplicable'
             when t.is_account_investments then 'financial_account | financial | investment | investment | not_aplicable'
             when
                 t.is_account_cash_pooling and t.type in ('Interest')
@@ -227,7 +227,7 @@ classified_tms_transactions_joined as ( /* create new fields to classify all fin
                 then 'financial_account | others | payroll_software_service | payroll_software_service | not_aplicable'
             when t.is_account_taxes_exp then 'financial_account | financial | taxes_and_exp | taxes_and_exp | not_aplicable'
             when t.is_account_deel_emp_internal then 'financial_account | others | internal_employees | internal_employees | not_aplicable'
-            when t.financial_account_id = 4902 then 'financial_account | others | mobility | mobility | not_aplicable'
+            when t.is_account_mobility then 'financial_account | others | mobility | mobility | not_aplicable'
             when t.is_account_deposit_refund and t.direction = 'OUTGOING' then 'financial_account | refund | deposit_refund | deposit_refund | others'
 
             when
@@ -247,36 +247,31 @@ classified_tms_transactions_joined as ( /* create new fields to classify all fin
             when
                 t.deel_platform_type in ('Payslip') and fp.contract_type_main = 'gp'
                 then 'deel_platform_type | withdrawal | payslip | payslip_gp | gp'
-            when t.deel_platform_type in ('Payslip') and t.is_tms_tags_eor_payout then 'deel_platform_type | withdrawal | payslip | payslip_eor | eor'
-            when t.deel_platform_type in ('Payslip') and t.is_tms_tags_gp_payout then 'deel_platform_type | withdrawal | payslip | payslip_gp | gp'
+            when t.deel_platform_type in ('Payslip') and t.is_tms_tags_eor then 'deel_platform_type | withdrawal | payslip | payslip_eor | eor'
+            when t.deel_platform_type in ('Payslip') and t.is_tms_tags_gp then 'deel_platform_type | withdrawal | payslip | payslip_gp | gp'
             when t.deel_platform_type in ('Payslip') then 'deel_platform_type | withdrawal | payslip | payslip | others'
 
 
             /*tags*/
-            when t.is_tms_tags_ic_payin or t.is_tms_tags_ic_payout then 'reconciliation_tags | others | others | others_ic | ic'
-            when t.is_tms_tags_eor_payin or t.is_tms_tags_eor_payout then 'reconciliation_tags | others | others | others_eor | eor'
-            when t.is_tms_tags_gp_payin or t.is_tms_tags_gp_payout then 'reconciliation_tags | others | others | others_gp | gp'
-            when t.is_tms_tags_pyg_payin or t.is_tms_tags_pyg_payout then 'reconciliation_tags | paygroup | paygroup | paygroup | not_aplicable'
+            when t.is_tms_tags_funding then 'reconciliation_tags | funding | client_payment | client_payment | others'
+            when t.direction = 'OUTGOING' and t.is_tms_tag_failed_payment then 'reconciliation_tags | refund | refund | refund | others'
+            when t.direction = 'INCOMING' and t.is_tms_tag_failed_payment then 'reconciliation_tags | refund | refund | refund | others'
+
+            when t.is_tms_tags_ic then 'reconciliation_tags | others | others | others_ic | ic'
+            when t.is_tms_tags_eor then 'reconciliation_tags | others | others | others_eor | eor'
+            when t.is_tms_tags_gp then 'reconciliation_tags | others | others | others_gp | gp'
+            when t.is_tms_tags_pyg then 'reconciliation_tags | paygroup | paygroup | paygroup | not_aplicable'
             when t.is_tms_tags_eor_gp_ap_others_payin then 'reconciliation_tags | others | others | eor_gp_ap_others | others'
             when t.is_tms_tags_eor_gp_ap_others_payout then 'reconciliation_tags | others | others | eor_gp_ap_others | others'
+            when t.is_tms_reversal_refund then 'reconciliation_tags | refund | refund | refund | others'
             when
-                t.is_tms_reversal_refund_payin or t.is_tms_reversal_refund_payout
-                then 'reconciliation_tags | refund | deposit_refund | deposit_refund | others'
-            when
-                t.is_tms_tags_investments_payin or t.is_tms_tags_investments_payout
-                then 'reconciliation_tags | financial | investments | investments | not_aplicable'
-            when
-                t.is_tms_tags_bank_fee_payin or t.is_tms_tags_bank_fee_payout
-                then 'reconciliation_tags | financial | bank_fee | bank_fee | not_aplicable'
-            when t.is_tms_tags_mobility_payin or t.is_tms_tags_mobility_payout then 'reconciliation_tags | others | others | mobility | others'
+                t.is_tms_tags_investments then 'reconciliation_tags | financial | investments | investments | not_aplicable'
+            when t.is_tms_tags_bank_fee then 'reconciliation_tags | financial | bank_fee | bank_fee | not_aplicable'
+            when t.is_tms_tags_mobility then 'reconciliation_tags | others | others | mobility | others'
 
-            when
-                t.is_tms_tags_stock_options_payin or t.is_tms_tags_stock_options_payout
-                then 'reconciliation_tags | financial | stock | stock | not_aplicable'
-            when t.is_tms_tags_refund_payin or t.is_tms_tags_refund_payout then 'reconciliation_tags | refund | refund | refund | others'
-            when
-                t.is_tms_tags_ap_payin or t.is_tms_tags_ap_payout
-                then 'reconciliation_tags | financial | account_payable | account_payable | not_aplicable'
+            when t.is_tms_tags_stock_options then 'reconciliation_tags | financial | stock | stock | not_aplicable'
+            when t.is_tms_tags_refund then 'reconciliation_tags | refund | refund | refund | others'
+            when t.is_tms_tags_ap then 'reconciliation_tags | financial | account_payable | account_payable | not_aplicable'
             when
                 t.deel_platform_type not in ('Invoice', 'InvoicePaymentTransaction')
                 then concat('deel_platform_type | others | others | others_', replace(lower(t.deel_platform_type), ' ', '_'), ' | others')
