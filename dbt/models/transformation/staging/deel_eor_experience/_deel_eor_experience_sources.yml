@@ -24,6 +24,7 @@ sources:
       - name: contracts_entity_movement_item
       - name: custom_amendment_items
       - name: custom_employment_verification_letter_types
+      - name: downloaded_employee_documents
       - name: eor_employee_agreement_template_details
       - name: employment_verification_letter_requests
       - name: fixed_adjustments

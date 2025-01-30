@@ -29,6 +29,7 @@ with final as (
         types.key as custom_letter_type_key,
 
         -- Booleans
+        false as is_downloaded,
         types.custom_employment_verification_letter_type_id is not null as is_custom,
         req.include_qr_code,
 
@@ -43,6 +44,43 @@ with final as (
         {{ ref('stg_deel_eor_experience__employment_verification_letter_requests') }} as req
         left join {{ ref('stg_deel_eor_experience__custom_employment_verification_letter_types') }} as types
             on req.letter_type_id = types.custom_employment_verification_letter_type_id
+
+    union all
+
+    select
+
+        -- IDs
+        downloaded_employee_document_id as employment_verification_letter_request_id,
+        eor_contract_id,
+        null as jira_ticket_id,
+        null as letter_type_id,
+        null as zendesk_ticket_id,
+        null as parent_evl_request_id,
+        null as employee_document_id,
+
+        -- String
+        null as jira_ticket_key,
+        null as description,
+        null as custom_letter_type_name,
+        null as custom_letter_type_country,
+        null as custom_letter_type_key,
+
+        -- Booleans
+        true as is_downloaded,
+        null as is_custom,
+        null as include_qr_code,
+
+        -- Timestamps
+        downloaded_at as created_at,
+
+        -- Semi-Structured Data
+        null as requested_fields,
+        null as supporting_files
+
+    from
+        {{ ref('stg_deel_eor_experience__downloaded_employee_documents') }}
+    where document_name ilike '%verification letter%'
+
 )
 
 select *
