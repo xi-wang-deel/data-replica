@@ -59,3 +59,7 @@ Names for employee, EOR, Organization, and Legal Entity that are used for valida
 {% docs stg_deel_public__eor_quote_validation_logs__expires_at %}
 When the data expires, i.e. is removed from Production data
 {% enddocs %}
+
+{% docs stg_deel_public__eor_quote_validation_logs__source %}
+Source where the validation is triggered
+{% enddocs %}

@@ -104,3 +104,7 @@ models:
       - name: expires_at
         description: |
           {{ doc("stg_deel_public__eor_quote_validation_logs__expires_at") }}
+
+      - name: source
+        description: |
+          {{ doc("stg_deel_public__eor_quote_validation_logs__source") }}

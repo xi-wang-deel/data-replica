@@ -1,7 +1,7 @@
 -- int_eor_quote_validation_logs.sql
 
 {{ config(
-    materialized = 'view',
+    materialized = 'table',
     schema = 'contracts',
     tags = ['hourly', 'eor']
 ) }}
@@ -36,6 +36,7 @@ final as (
         client_organization_name,
         employee_name,
         eor_name,
+        source,
         is_validation_passed,
         is_expired,
         expires_at,
@@ -82,6 +83,7 @@ select
     client_organization_name,
     employee_name,
     eor_name,
+    source,
 
     -- Booleans
     is_validation_passed,

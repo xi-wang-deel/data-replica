@@ -24,6 +24,7 @@ with final as (
         client_organization_name,
         employee_name,
         eor_name,
+        source,
 
         -- Booleans
         is_validation_passed,

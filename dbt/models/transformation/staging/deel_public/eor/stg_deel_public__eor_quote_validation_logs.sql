@@ -23,6 +23,7 @@ with final as (
         names:clientOrganizationName::string as client_organization_name,
         names:employeeName::string as employee_name,
         names:eorName::string as eor_name,
+        source,
 
         -- Booleans
         is_validation_passed,
