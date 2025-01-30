@@ -35,7 +35,13 @@ cash_base as (
         sum(case when acc.financial_account_id in (482, 480, 1001) then bal.usd_balance end) as short_term_investments,
         sum(case when acc.account_type = 'Investments' and acc.financial_account_id not in (482, 480, 1001) then bal.usd_balance end)
             as medium_long_term_investments,
-        sum(case when acc.account_type = 'Local Bank' then bal.usd_balance end) as local_bank_accounts,
+        sum(
+            case
+                when
+                    acc.account_type = 'Local Bank' and not (acc.account_use like 'Corporate Account%' or acc.account_use like 'Equity Account%')
+                    then bal.usd_balance
+            end
+        ) as local_bank_accounts,
         sum(case when acc.account_type = 'Global Bank' and acc.account_use like 'Pay In%' then bal.usd_balance end) as global_bank_payin_accounts,
         sum(
             case
@@ -71,7 +77,14 @@ balance_diff_cash_base as (
         sum(case when acc.financial_account_id in (482, 480, 1001) then -bal_diff.balance_diff_usd end) as bal_diff_short_term_investments,
         sum(case when acc.account_type = 'Investments' and acc.financial_account_id not in (482, 480, 1001) then -bal_diff.balance_diff_usd end)
             as bal_diff_medium_long_term_investments,
-        sum(case when acc.account_type = 'Local Bank' then -bal_diff.balance_diff_usd end) as bal_diff_local_bank_accounts,
+        sum(
+            case
+                when
+                    acc.account_type = 'Local Bank'
+                    and not (acc.account_use like 'Corporate Account%' or acc.account_use like 'Equity Account%')
+                    then -bal_diff.balance_diff_usd
+            end
+        ) as bal_diff_local_bank_accounts,
         sum(case when acc.account_type = 'Global Bank' and acc.account_use = 'Pay In%' then -bal_diff.balance_diff_usd end)
             as bal_diff_global_bank_payin_accounts,
         sum(
