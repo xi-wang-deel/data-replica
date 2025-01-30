@@ -34,6 +34,7 @@ int_invoice_payments_allocation as ( /*get unique relationship between financial
     where
         is_duplicated_ipt = false
         and is_financial_transaction_duplicated = false
+        and status = 'no_issues_allocation_amount'
 ),
 
 financial_transactions as (
