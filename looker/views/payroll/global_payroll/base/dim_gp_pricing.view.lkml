@@ -14,8 +14,8 @@ view: dim_gp_pricing {
 
 ## Owner: Joao Ducatti ;;
 ## Created date: 30-jan-24;;
-## Updated date: 21-May-24;;
-## Description: 'GP pricing per entity displayed in the admin';;
+## Updated date: 29-Jan-25;;
+## Description: 'GP pricing per entity displayed in the admin, except treasury fee added in a separate model';;
 
 #}
 
@@ -90,11 +90,18 @@ view: dim_gp_pricing {
     description: "A incremental number to maintain the order of the breakpoints"
   }
 
-  dimension: contracts_count {
+  dimension: lower_bound_contracts_count {
     type: string
     group_label: "Pricing Information"
-    sql: ${TABLE}.contracts_count ;;
-    description: "Number of contracts to apply the price once it hits this breakpoint"
+    sql: ${TABLE}.lower_bound_contracts_count ;;
+    description: "Minimum number of contracts to apply the fee, starter fee and leaver fee"
+  }
+
+  dimension: upper_bound_contracts_count {
+    type: string
+    group_label: "Pricing Information"
+    sql: ${TABLE}.upper_bound_contracts_count ;;
+    description: "Maximum number of contracts to apply the fee, starter fee and leaver fee"
   }
 
   dimension: currency {
@@ -102,27 +109,6 @@ view: dim_gp_pricing {
     group_label: "Pricing Information"
     sql: ${TABLE}.currency ;;
     description: "Currency of the pricing configuration"
-  }
-
-  dimension: treasury_fee_key {
-    type: string
-    group_label: "Pricing Information"
-    sql: ${TABLE}.treasury_fee_key ;;
-    description: "Identifier of the treasury fee"
-  }
-
-  dimension: treasury_fee_type {
-    type: string
-    group_label: "Pricing Information"
-    sql: ${TABLE}.treasury_fee_type ;;
-    description: "Type of the treasury fee"
-  }
-
-  dimension: treasury_fee_price {
-    type: number
-    group_label: "Pricing Values"
-    sql: ${TABLE}.treasury_fee_price ;;
-    description: "Price of the treasury fee"
   }
 
   dimension: minimum_monthly_fee {
@@ -328,18 +314,46 @@ view: dim_gp_pricing {
     description: "Fee for handling termination per employee for an entity"
   }
 
-  dimension: fee {
+  dimension: platform_fee {
     type: number
     group_label: "Pricing Values"
-    sql: ${TABLE}.fee ;;
-    description: "Fee of the breakpoint"
+    sql: ${TABLE}.platform_fee ;;
+    description: "Platform Fee of the breakpoint"
+  }
+
+  dimension: employee_service_fee {
+    type: number
+    group_label: "Platform new pricing"
+    sql: ${TABLE}.employee_service_fee ;;
+    description: "Employee service fee per active employee. It is part of the new gp pricing strategy"
+  }
+
+  dimension: software_fee {
+    type: number
+    group_label: "Platform new pricing"
+    sql: ${TABLE}.software_fee ;;
+    description: "Software fee per active employee. It is part of the new gp pricing strategy"
+  }
+
+  dimension: fee_per_country {
+    type: number
+    group_label: "Platform new pricing"
+    sql: ${TABLE}.fee_per_country ;;
+    description: "Flat fee charged per client per country. It is part of the new gp pricing strategy"
   }
 
   dimension: is_standard {
     type: yesno
-    group_label: "Pricing Information"
+    group_label: "Flags and toggles"
     sql: ${TABLE}.is_standard ;;
     description: ""
+  }
+
+  dimension: is_new_pricing {
+    type: yesno
+    group_label: "Flags and toggles"
+    sql: ${TABLE}.is_new_pricing ;;
+    description: "TRUE identifies records with new pricing strategy"
   }
 
   dimension_group: created_at {
@@ -354,13 +368,6 @@ view: dim_gp_pricing {
     ]
     sql: ${TABLE}.created_at ;;
     description: "Time when the pricing breakpoint record was created"
-  }
-
-  dimension: treasury_fee_breakpoints {
-    type: string
-    group_label: "Pricing Information"
-    sql: ${TABLE}.treasury_fee_breakpoints ;;
-    description: "Breakpoints of the treasury fee"
   }
 
   dimension: creator_email {

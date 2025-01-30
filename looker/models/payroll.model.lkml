@@ -1409,6 +1409,13 @@ explore: dim_gp_pricing {
   view_label: "» GP Pricing"
   description: "Explore with detailed GP pricing information for gp entities"
 
+  join: dim_gp_treasury_pricing {
+    view_label: "GP Treasury Pricing"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${dim_gp_pricing.pricing_id} = ${dim_gp_treasury_pricing.pricing_id} ;;
+  }
+
   join: dim_legal_entity {
     view_label: "Entity"
     type: left_outer
