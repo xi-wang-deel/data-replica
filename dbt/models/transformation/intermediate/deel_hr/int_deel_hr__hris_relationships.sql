@@ -22,6 +22,8 @@ final as (
         hp.work_email as parent_profile_work_email,
         pt.profile_id as child_profile_id,
         hpt.work_email as child_profile_work_email,
+        hrt.is_mandatory,
+        hrt.is_default,
         hrt.organization_id,
         hrt.name,
         hr.created_at,

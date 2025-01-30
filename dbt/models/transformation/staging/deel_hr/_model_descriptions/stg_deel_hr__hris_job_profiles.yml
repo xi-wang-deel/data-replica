@@ -1,0 +1,51 @@
+version: 2
+
+models:
+  - name: stg_deel_hr__hris_job_profiles
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_public.hris_job_profiles source for downstream data modeling.
+    columns:
+      - name: job_profile_id
+        description: |
+          {{ doc("stg_deel_hr__hris_job_profiles__job_profile_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_hr__hris_job_profiles__organization_id") }}
+      
+      - name: hris_job_family_id
+        description: |
+          {{ doc("stg_deel_hr__hris_job_profiles__hris_job_family_id") }}
+      
+      - name: role_code
+        description: |
+          {{ doc("stg_deel_hr__hris_job_profiles__role_code") }}
+      
+      - name: job_title
+        description: |
+          {{ doc("stg_deel_hr__hris_job_profiles__job_title") }}
+      
+      - name: job_description
+        description: |
+          {{ doc("stg_deel_hr__hris_job_profiles__job_description") }}
+      
+      - name: cost_range_currency
+        description: |
+          {{ doc("stg_deel_hr__hris_job_profiles__cost_range_currency") }}
+      
+      - name: cost_range_upper_bound
+        description: |
+          {{ doc("stg_deel_hr__hris_job_profiles__cost_range_upper_bound") }}
+      
+      - name: cost_range_lower_bound
+        description: |
+          {{ doc("stg_deel_hr__hris_job_profiles__cost_range_lower_bound") }}
+      
+      - name: seniority
+        description: |
+          {{ doc("stg_deel_hr__hris_job_profiles__seniority") }}

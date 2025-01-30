@@ -11,3 +11,10 @@ sources:
     database: raw
     tables:
       - name: modification_reasons
+      - name: dynamic_groups
+      - name: hris_job_profiles
+      - name: hris_job_positions
+  - name: deel_reports
+    database: raw
+    tables:
+      - name: dql_queries

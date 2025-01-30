@@ -21,6 +21,7 @@ with final as (
 
         -- Booleans
         is_default,
+        is_mandatory,
 
         -- Timestamps
         created_at,
