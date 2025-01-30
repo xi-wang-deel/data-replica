@@ -11,10 +11,6 @@ with date_base as ( -- import month values for date spine
     from {{ ref('int_date') }}
 ),
 
-primary_products_mapping as (
-    select * from {{ ref('business_units_product_code_mapping') }}
-),
-
 sqo_targets as (
     select *
     from {{ ref('int_targets_horseman_region_segment_daily') }}
@@ -80,14 +76,14 @@ revenue_aggregated as (
 
 logos_aggregated as (
     select
-        {{ dbt_utils.generate_surrogate_key(['lt.target_month', 'lt.region', 'lt.sub_region', 'lt.segment', 'ppm.business_unit',
-            'ppm.primary_product_code']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['lt.target_month', 'lt.region', 'lt.sub_region', 'lt.segment', 'bu.business_unit',
+            'lt.primary_product_code']) }} as unique_key,
         lt.target_month as reporting_month,
         lt.region,
         lt.sub_region,
         lt.segment,
-        ppm.business_unit,
-        ppm.primary_product_code,
+        bu.business_unit,
+        lt.primary_product_code,
         sum(lt.revenue_new_logo_target) as revenue_new_logo_target,
         sum(lt.organizations_new_logo_target) as organizations_new_logo_target,
         sum(lt.revenue_cross_sell_target) as revenue_cross_sell_target,
@@ -95,8 +91,8 @@ logos_aggregated as (
         sum(lt.revenue_expansion_target) as revenue_expansion_target
     from
         logo_targets_2025 as lt
-        left join primary_products_mapping as ppm
-            on lt.primary_product_code = ppm.domain_product_name
+        left join business_units as bu
+            on lt.primary_product_code = bu.primary_product_code
     group by all
 ),
 
