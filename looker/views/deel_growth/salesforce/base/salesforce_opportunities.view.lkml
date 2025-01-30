@@ -26,7 +26,7 @@ view: salesforce_opportunities {
     description: "The field allows tracking which method was used to book the demo that generated the opportunity, in order to be able to check and measure success across each channel, enabling sequence optimizations.
     Mandatory since October 2024.
     Possible values are Phone Call, Email, Inbound, Linkedin, Whatsapp, Event, Discord, Telegram"
-    view_label: "Source / Category"
+    group_label: "Source / Category"
     type: string
     sql: ${TABLE}.method_of_booking ;;
 
@@ -395,7 +395,7 @@ view: salesforce_opportunities {
   }
 
   dimension: opportunity_type {
-    hidden: yes
+    #hidden: yes
     type: string
     sql: ${TABLE}."OPPORTUNITY_TYPE" ;;
     description: "Opportunity Type in Salesforce."
@@ -545,23 +545,6 @@ view: salesforce_opportunities {
     description: "This value is set by Rev Ops team. It uses qualifying_source_category_c field on opportunity object of salesforce"
     type: string
     sql: ${TABLE}."QUALIFYING_SOURCE_CATEGORY" ;;
-  }
-
-  dimension: qualifying_source_category_cleaned {
-    group_label: "Source / Category"
-    description: "This value is set by Rev Ops team. It uses qualifying_source_category_c field on opportunity object of salesforce"
-    type: string
-    sql: case when ${qualifying_source_category} in ('Inbound Marketing', 'Inbound Marketing Direct', 'Inbound-Marketing Direct', 'Marketing Direct') then 'Inbound Marketing Direct'
-            when ${qualifying_source_category} in ('Inbound Product', 'Inbound-Product') then 'Inbound Product'
-            when ${qualifying_source_category} in ('Outbound AE', 'Outbound-AE') then 'Outbound AE'
-            when ${qualifying_source_category} in ('Inbound Marketing Influenced', 'Inbound Marketing Influenced Demo with Evidence', 'Inbound-Marketing Influenced', 'Inbound-Marketing Influenced Demo with Evidence') then 'Inbound Marketing Influenced'
-            when ${qualifying_source_category} in ('Inbound Marketing Influenced Demo') then 'Inbound Marketing Influenced Demo'
-            when ${qualifying_source_category} in ('Inbound Partner Influenced') then 'Inbound Partner Influenced'
-            when ${qualifying_source_category} in ('Outbound SDR', 'Outbound-SDR') then 'Outbound SDR'
-            when ${qualifying_source_category} in ('Inbound Partner', 'Inbound-Partner') then 'Inbound Partner'
-            when ${qualifying_source_category} in ('Outbound GWC') then 'Outbound GWC'
-            when ${qualifying_source_category} in ('Existing Business') then 'Existing Business'
-        else 'Other' end ;;
   }
 
   dimension: partner_lead_source {
@@ -1609,7 +1592,6 @@ view: salesforce_opportunities {
       qualifying_source_type,
       qualifying_horsemen,
       qualifying_source_category,
-      qualifying_source_category_cleaned,
       partner_lead_source,
       qualifying_horsemen,
       deal_room_status,
@@ -1695,7 +1677,6 @@ view: salesforce_opportunities {
       qualifying_source_type,
       qualifying_horsemen,
       qualifying_source_category,
-      qualifying_source_category_cleaned,
       partner_lead_source,
       qualifying_horsemen,
       deal_room_status,
