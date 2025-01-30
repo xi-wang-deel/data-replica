@@ -103,20 +103,22 @@ previous_account_owner_input as (
     select
         b.account_id,
         b.account_owner_id,
+        b.organization_id,
         to_char(b.revenue_date, 'YYYY-MM') as mth,
         to_char(b.revenue_date, 'DD') as dd,
         sum(b.reve_in_usd) as rev
     from base as b
-    group by 1, 2, 3, 4
-    qualify rank() over (partition by b.account_id, mth order by dd desc) = 1 -- Shuo's request: previous account owner, the one from the previous month or current active if there were not changes
+    group by 1, 2, 3, 4, 5
+    qualify rank() over (partition by b.account_id, mth, b.organization_id order by dd desc) = 1 -- Shuo's request: previous account owner, the one from the previous month or current active if there were not changes
     order by 1, 3, 4
 ),
 
 final_previous_account_owner as (
     select distinct
         account_id,
+        organization_id,
         mth,
-        coalesce(lag(account_owner_id) over (partition by account_id order by mth), account_owner_id) as previous_account_owner_id
+        coalesce(lag(account_owner_id) over (partition by account_id, organization_id order by mth), account_owner_id) as previous_account_owner_id
     from previous_account_owner_input
 ),
 
@@ -225,6 +227,7 @@ final as (
         left join final_previous_account_owner as fpao
             on
                 b.account_id = fpao.account_id
+                and b.organization_id = fpao.organization_id
                 and fpao.mth = to_char(b.revenue_date, 'YYYY-MM')
         left join {{ ref('stg_deel_revenue__revenue_streams') }} as rs
             on b.revenue_stream_id = rs.revenue_stream_id
