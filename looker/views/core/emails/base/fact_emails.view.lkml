@@ -9,6 +9,12 @@ view: fact_emails {
     sql: ${TABLE}."EMAIL_ADDRESS" ;;
   }
 
+  dimension: is_test_email {
+    type: yesno
+    sql: ${TABLE}."IS_TEST_EMAIL" ;;
+    description: "Checks if email address is a test email by checking if string contains @deel.wtf"
+  }
+
   dimension: email_source {
     type: string
     sql: ${TABLE}."EMAIL_SOURCE" ;;
