@@ -78,6 +78,18 @@ view: fact_legal_entity_document_requests {
     description: "the displayable name of document"
   }
 
+  dimension: is_approval_required {
+    type: yesno
+    sql: ${TABLE}.is_approval_required ;;
+    description: "Indicates if the submitted documents requires approvement"
+  }
+
+  dimension: is_submission_required {
+    type: yesno
+    sql: ${TABLE}.is_submission_required ;;
+    description: "Indicates if the submission of documents is required"
+  }
+
   dimension_group: reviewed_at {
     type: time
     timeframes: [
