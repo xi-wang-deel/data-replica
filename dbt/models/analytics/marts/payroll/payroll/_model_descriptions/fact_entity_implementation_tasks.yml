@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: fact_entity_implementation_tasks
+    config:
+      group: payroll
+    description:  |
+
+      This table stores all the implementation tasks linked to the entity
+
+    columns:
+      - name: implementation_task_id
+        description: |
+          {{ doc("fact_entity_implementation_tasks__implementation_task_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("fact_entity_implementation_tasks__legal_entity_id") }}
+
+      - name: task_status
+        description: |
+          {{ doc("fact_entity_implementation_tasks__task_status") }}
+
+      - name: task_type
+        description: |
+          {{ doc("fact_entity_implementation_tasks__task_type") }}
+
+      - name: task_completed_at
+        description: |
+          {{ doc("fact_entity_implementation_tasks__task_completed_at") }}
+
+      - name: task_due_at
+        description: |
+          {{ doc("fact_entity_implementation_tasks__task_due_at") }}
