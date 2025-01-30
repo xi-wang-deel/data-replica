@@ -28,9 +28,9 @@ models:
         description: |
           {{ doc("stg_deel_public__pricing_breakpoint__contracts_count") }}
 
-      - name: fee
+      - name: platform_fee
         description: |
-          {{ doc("stg_deel_public__pricing_breakpoint__fee") }}
+          {{ doc("stg_deel_public__pricing_breakpoint__platform_fee") }}
 
       - name: fee_leaver
         description: |

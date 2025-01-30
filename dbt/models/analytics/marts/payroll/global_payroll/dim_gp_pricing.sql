@@ -31,15 +31,13 @@ final as (
         p.type,
         p.pricing_plan_name,
         p.breakpoint_sequence,
-        p.contracts_count,
+        p.lower_bound_contracts_count,
+        p.upper_bound_contracts_count,
         p.currency,
-        p.treasury_fee_key,
-        p.treasury_fee_type,
         up.creator_name,
         up.creator_email,
 
         -- Numerics
-        p.treasury_fee_price,
         p.minimum_monthly_fee,
         p.platform_fee_discount,
         p.funding_fee,
@@ -69,17 +67,18 @@ final as (
         p.warranty_amount,
         p.fee_starter,
         p.fee_leaver,
-        p.fee,
+        p.platform_fee,
+        p.employee_service_fee,
+        p.software_fee,
+        p.fee_per_country,
 
         -- Booleans
+        p.is_new_pricing,
         p.is_standard,
 
         -- Dates
         -- Timestamps
-        p.created_at,
-
-        -- Semi structured data
-        p.treasury_fee_breakpoints
+        p.created_at
 
     from {{ ref('int_gp_pricing') }} as p
         left join user_last_profile as up

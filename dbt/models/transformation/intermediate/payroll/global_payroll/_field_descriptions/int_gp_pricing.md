@@ -1,4 +1,3 @@
-
 # int_gp_pricing
 
 {% docs int_gp_pricing__creator_id %}
@@ -37,8 +36,12 @@ A incremental number to maintain the order of the breakpoints
 China IIT declaration fee per declaration
 {% enddocs %}
 
-{% docs int_gp_pricing__contracts_count %}
-Number of contracts to apply the price once it hits this breakpoint
+{% docs int_gp_pricing__lower_bound_contracts_count %}
+Minimum number of contracts to apply the fee, starter fee and leaver fee
+{% enddocs %}
+
+{% docs int_gp_pricing__upper_bound_contracts_count %}
+Maximum number of contracts to apply the fee, starter fee and leaver fee
 {% enddocs %}
 
 {% docs int_gp_pricing__currency %}
@@ -61,10 +64,6 @@ End of the year report fee per employee
 Exceptional matters fee flat
 {% enddocs %}
 
-{% docs int_gp_pricing__fee %}
-Fee of the breakpoint
-{% enddocs %}
-
 {% docs int_gp_pricing__fee_leaver %}
 Fee for handling termination per employee for an entity
 {% enddocs %}
@@ -78,7 +77,7 @@ Type of the fee, FLAT, PER_CONTRACT, et
 {% enddocs %}
 
 {% docs int_gp_pricing__funding_fee %}
-Fee for handling entity cycle funding with Deel (percentage)
+Fee for handling entity cycle funding with Deel
 {% enddocs %}
 
 {% docs int_gp_pricing__global_rerun_fee_flat %}
@@ -126,7 +125,7 @@ Flat fee for payroll connect
 {% enddocs %}
 
 {% docs int_gp_pricing__platform_fee_discount %}
-Percentage of discount for entity global payroll fees
+Discount for entity global payroll fees
 {% enddocs %}
 
 {% docs int_gp_pricing__pricing_plan_fee %}
@@ -149,22 +148,6 @@ Reports fee per hour
 Flat fee charged for setting up legal entities
 {% enddocs %}
 
-{% docs int_gp_pricing__treasury_fee_breakpoints %}
-Breakpoints of the treasury fee
-{% enddocs %}
-
-{% docs int_gp_pricing__treasury_fee_key %}
-Identifier of the treasury fee
-{% enddocs %}
-
-{% docs int_gp_pricing__treasury_fee_price %}
-Price of the treasury fee
-{% enddocs %}
-
-{% docs int_gp_pricing__treasury_fee_type %}
-Type of the treasury fee
-{% enddocs %}
-
 {% docs int_gp_pricing__type %}
 Type of the pricing plan, can be either PRESET or CUSTOM
 {% enddocs %}
@@ -183,4 +166,10 @@ Work visa fee per visa
 
 {% docs int_gp_pricing__created_at %}
 Time when the pricing breakpoint record was created
+{% enddocs %}
+
+{% docs int_gp_pricing__is_new_pricing %}
+TRUE value identifies records following new pricing strategy.
+More information about new pricing strategy in the link: 
+https://docs.google.com/presentation/d/1uqwlZntcGiSWedRz-HLJbNTNeA_lRbiFh42jfdcLyL4/edit#slide=id.g2dea9590f1b_0_29
 {% enddocs %}

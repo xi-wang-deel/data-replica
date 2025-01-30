@@ -49,7 +49,7 @@ Exceptional matters fee flat
 {% enddocs %}
 
 {% docs stg_deel_public__pricing_gp__funding_fee %}
-Fee for handling entity cycle funding with Deel (percentage)
+Fee for handling entity cycle funding with Deel
 {% enddocs %}
 
 {% docs stg_deel_public__pricing_gp__global_rerun_fee_flat %}
@@ -93,7 +93,7 @@ Flat fee for payroll connect
 {% enddocs %}
 
 {% docs stg_deel_public__pricing_gp__platform_fee_discount %}
-Percentage of discount for entity global payroll fees
+Discount for entity global payroll fees
 {% enddocs %}
 
 {% docs stg_deel_public__pricing_gp__reports_fee_per_hour %}
@@ -102,22 +102,6 @@ Reports fee per hour
 
 {% docs stg_deel_public__pricing_gp__setup_entity_fee_flat %}
 Flat fee charged for setting up legal entities
-{% enddocs %}
-
-{% docs stg_deel_public__pricing_gp__treasury_fee_key %}
-Identifier of the treasury fee
-{% enddocs %}
-
-{% docs stg_deel_public__pricing_gp__treasury_fee_price %}
-Price of the treasury fee
-{% enddocs %}
-
-{% docs stg_deel_public__pricing_gp__treasury_fee_type %}
-Type of the treasury fee
-{% enddocs %}
-
-{% docs stg_deel_public__pricing_gp__treasury_fee_breakpoints %}
-Breakpoints of the treasury fee
 {% enddocs %}
 
 {% docs stg_deel_public__pricing_gp__work_visa_fee_per_visa %}
@@ -130,4 +114,20 @@ Time when the gp pricing record was created
 
 {% docs stg_deel_public__pricing_gp__updated_at %}
 Last updated date when the gp pricing record was updated
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__employee_service_fee %}
+Employee service fee per active employee. It is part of the new gp pricing strategy
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__software_fee %}
+Software fee per active employee. It is part of the new gp pricing strategy
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__fee_per_country %}
+Flat fee charged per client per country. It is part of the new gp pricing strategy
+{% enddocs %}
+
+{% docs stg_deel_public__pricing_gp__treasury_fee %}
+Semi structured data with all type of treasury fees to be treated downstream
 {% enddocs %}

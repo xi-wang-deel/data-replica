@@ -37,10 +37,19 @@ gp_pricing_breakpoint as (
     select
         pricing_id,
         breakpoint_sequence,
-        contracts_count,
+        lead(contracts_count) over (partition by pricing_id order by breakpoint_sequence) as lead_contracts_count,
+        (lag(contracts_count) over (partition by pricing_id order by breakpoint_sequence))::int as lag_contracts_count,
+        case
+            when lead_contracts_count is not null then contracts_count
+            else '999999'
+        end as upper_bound_contracts_count,
+        case
+            when breakpoint_sequence = 1 then '0'
+            else (lag_contracts_count + 1)::string
+        end as lower_bound_contracts_count,
         fee_starter,
         fee_leaver,
-        fee
+        platform_fee
     from {{ ref('stg_deel_public__pricing_breakpoint') }}
 ),
 
@@ -57,13 +66,11 @@ final as (
         p.type,
         p.pricing_plan_name,
         pb.breakpoint_sequence,
-        pb.contracts_count,
+        pb.lower_bound_contracts_count,
+        pb.upper_bound_contracts_count,
         pgp.currency,
-        pgp.treasury_fee_key,
-        pgp.treasury_fee_type,
 
         -- Numerics
-        pgp.treasury_fee_price,
         pgp.minimum_monthly_fee,
         pgp.platform_fee_discount,
         pgp.funding_fee,
@@ -93,17 +100,18 @@ final as (
         p.warranty_amount,
         pb.fee_starter,
         pb.fee_leaver,
-        pb.fee,
+        pb.platform_fee,
+        pgp.employee_service_fee,
+        pgp.software_fee,
+        pgp.fee_per_country,
 
         -- Booleans
+        pgp.employee_service_fee is not null or pgp.software_fee is not null or pgp.fee_per_country is not null as is_new_pricing,
         p.is_standard,
 
         -- Dates
         -- Timestamps
-        p.created_at,
-
-        -- Semi structured data
-        pgp.treasury_fee_breakpoints
+        p.created_at
 
     from gp_pricing as p
         inner join gp_pricing_details as pgp

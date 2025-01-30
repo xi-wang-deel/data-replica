@@ -16,8 +16,8 @@ A incremental number to maintain the order of the breakpoints
 Number of contracts to apply the price once it hits this breakpoint
 {% enddocs %}
 
-{% docs stg_deel_public__pricing_breakpoint__fee %}
-Fee of the breakpoint
+{% docs stg_deel_public__pricing_breakpoint__platform_fee %}
+Platform Fee of the breakpoint
 {% enddocs %}
 
 {% docs stg_deel_public__pricing_breakpoint__fee_leaver %}

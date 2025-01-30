@@ -6,7 +6,8 @@ models:
       group: payroll
     description: |
 
-      Dim model with gp pricing per entity
+      Dim model with gp pricing per entity, except treasury pricing that should be queried for another model. 
+      This model has the old pricing strategy and new pricing strategy.
 
     columns:
       - name: unique_key
@@ -76,9 +77,9 @@ models:
         description: |
           {{ doc("dim_gp_pricing__exceptional_matters_fee_per_hour") }}
 
-      - name: fee
+      - name: platform_fee
         description: |
-          {{ doc("dim_gp_pricing__fee") }}
+          {{ doc("stg_deel_public__pricing_breakpoint__platform_fee") }}
 
       - name: fee_leaver
         description: |
@@ -164,22 +165,6 @@ models:
         description: |
           {{ doc("dim_gp_pricing__setup_entity_fee_flat") }}
 
-      - name: treasury_fee_breakpoints
-        description: |
-          {{ doc("dim_gp_pricing__treasury_fee_breakpoints") }}
-
-      - name: treasury_fee_key
-        description: |
-          {{ doc("dim_gp_pricing__treasury_fee_key") }}
-
-      - name: treasury_fee_price
-        description: |
-          {{ doc("dim_gp_pricing__treasury_fee_price") }}
-
-      - name: treasury_fee_type
-        description: |
-          {{ doc("dim_gp_pricing__treasury_fee_type") }}
-
       - name: type
         description: |
           {{ doc("dim_gp_pricing__type") }}
@@ -203,3 +188,27 @@ models:
       - name: creator_email
         description: |
           {{ doc("dim_gp_pricing__creator_email") }}
+
+      - name: employee_service_fee
+        description: |
+          {{ doc("stg_deel_public__pricing_gp__employee_service_fee") }}
+
+      - name: software_fee
+        description: |
+          {{ doc("stg_deel_public__pricing_gp__software_fee") }}
+
+      - name: fee_per_country
+        description: |
+          {{ doc("stg_deel_public__pricing_gp__fee_per_country") }}
+
+      - name: is_new_pricing
+        description: |
+          {{ doc("int_gp_pricing__is_new_pricing") }}              
+
+      - name: lower_bound_contracts_count
+        description: |
+          {{ doc("int_gp_pricing__lower_bound_contracts_count") }}
+
+      - name: upper_bound_contracts_count
+        description: |
+          {{ doc("int_gp_pricing__upper_bound_contracts_count") }}

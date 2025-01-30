@@ -1,5 +1,3 @@
-
-
 # dim_gp_pricing
 
 {% docs dim_gp_pricing__creator_id %}
@@ -62,10 +60,6 @@
 "Exceptional matters fee flat"
 {% enddocs %}
 
-{% docs dim_gp_pricing__fee %}
-"Fee of the breakpoint"
-{% enddocs %}
-
 {% docs dim_gp_pricing__fee_leaver %}
 "Fee for handling termination per employee for an entity"
 {% enddocs %}
@@ -79,7 +73,7 @@
 {% enddocs %}
 
 {% docs dim_gp_pricing__funding_fee %}
-"Fee for handling entity cycle funding with Deel (percentage)"
+"Fee for handling entity cycle funding with Deel"
 {% enddocs %}
 
 {% docs dim_gp_pricing__global_rerun_fee_flat %}
@@ -127,7 +121,7 @@
 {% enddocs %}
 
 {% docs dim_gp_pricing__platform_fee_discount %}
-"Percentage of discount for entity global payroll fees"
+"Discount for entity global payroll fees"
 {% enddocs %}
 
 {% docs dim_gp_pricing__pricing_plan_fee %}
@@ -148,22 +142,6 @@
 
 {% docs dim_gp_pricing__setup_entity_fee_flat %}
 "Flat fee charged for setting up legal entities"
-{% enddocs %}
-
-{% docs dim_gp_pricing__treasury_fee_breakpoints %}
-"Breakpoints of the treasury fee"
-{% enddocs %}
-
-{% docs dim_gp_pricing__treasury_fee_key %}
-"Identifier of the treasury fee"
-{% enddocs %}
-
-{% docs dim_gp_pricing__treasury_fee_price %}
-"Price of the treasury fee"
-{% enddocs %}
-
-{% docs dim_gp_pricing__treasury_fee_type %}
-"Type of the treasury fee"
 {% enddocs %}
 
 {% docs dim_gp_pricing__type %}

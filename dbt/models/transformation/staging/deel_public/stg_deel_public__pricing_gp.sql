@@ -16,14 +16,11 @@ with final as (
 
         -- Strings
         currency,
-        replace(treasury_fee['key'], '"')::string as treasury_fee_key,
-        replace(treasury_fee['type'], '"')::string as treasury_fee_type,
 
         -- Numerics
-        replace(treasury_fee['price'], '"')::decimal(15, 2) as treasury_fee_price,
         minimum_monthly_fee,
-        platform_fee_discount,
-        funding_fee,
+        (platform_fee_discount / 100)::decimal(15, 4) as platform_fee_discount,
+        (funding_fee / 100)::decimal(15, 4) as funding_fee,
         off_cycle_fee_per_employee,
         payroll_connect_fee_per_employee,
         eoy_report_fee_per_employee,
@@ -45,6 +42,9 @@ with final as (
         non_automated_lodgement_fee_per_employee,
         china_iit_declaration_fee_per_declaration,
         work_visa_fee_per_visa,
+        employee_service_fee,
+        software_fee,
+        fee_per_country,
 
         -- Booleans
         -- Dates
@@ -54,7 +54,7 @@ with final as (
         updated_at,
 
         -- Semi structured data
-        replace(treasury_fee['breakpoints'], '"') as treasury_fee_breakpoints
+        treasury_fee
 
     from {{ source('deel_public', 'pricing_gp') }}
     where _fivetran_deleted = false

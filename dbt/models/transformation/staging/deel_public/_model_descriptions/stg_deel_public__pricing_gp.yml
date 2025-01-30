@@ -116,22 +116,6 @@ models:
         description: |
           {{ doc("stg_deel_public__pricing_gp__setup_entity_fee_flat") }}
 
-      - name: treasury_fee_key
-        description: |
-          {{ doc("stg_deel_public__pricing_gp__treasury_fee_key") }}
-
-      - name: treasury_fee_price
-        description: |
-          {{ doc("stg_deel_public__pricing_gp__treasury_fee_price") }}
-
-      - name: treasury_fee_type
-        description: |
-          {{ doc("stg_deel_public__pricing_gp__treasury_fee_type") }}
-
-      - name: treasury_fee_breakpoints
-        description: |
-          {{ doc("stg_deel_public__pricing_gp__treasury_fee_breakpoints") }}
-
       - name: work_visa_fee_per_visa
         description: |
           {{ doc("stg_deel_public__pricing_gp__work_visa_fee_per_visa") }}
@@ -143,3 +127,20 @@ models:
       - name: updated_at
         description: |
           {{ doc("stg_deel_public__pricing_gp__updated_at") }}
+
+      - name: employee_service_fee
+        description: |
+          {{ doc("stg_deel_public__pricing_gp__employee_service_fee") }}
+
+      - name: software_fee
+        description: |
+          {{ doc("stg_deel_public__pricing_gp__software_fee") }}
+
+      - name: fee_per_country
+        description: |
+          {{ doc("stg_deel_public__pricing_gp__fee_per_country") }}
+
+      - name: treasury_fee
+        description: |
+          {{ doc("stg_deel_public__pricing_gp__treasury_fee") }}          
+          

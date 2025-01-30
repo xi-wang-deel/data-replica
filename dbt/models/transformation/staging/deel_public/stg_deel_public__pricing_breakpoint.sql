@@ -21,7 +21,7 @@ with final as (
         -- Numerics
         coalesce(fee_starter, fee) as fee_starter,
         coalesce(fee_leaver, fee) as fee_leaver,
-        fee,
+        fee as platform_fee,
 
         -- Booleans
         -- Dates

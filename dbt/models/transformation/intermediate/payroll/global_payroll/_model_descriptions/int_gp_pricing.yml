@@ -6,7 +6,8 @@ models:
       group: payroll
     description: |
 
-      Intermediate model with gp pricing per entity
+      Intermediate model with all gp pricing per entity, except treasury pricing that should be queried for another model. 
+      This model has the old pricing strategy and new pricing strategy.
 
     columns:
       - name: unique_key
@@ -52,9 +53,13 @@ models:
         description: |
           {{ doc("int_gp_pricing__china_iit_declaration_fee_per_declaration") }}
 
-      - name: contracts_count
+      - name: lower_bound_contracts_count
         description: |
-          {{ doc("int_gp_pricing__contracts_count") }}
+          {{ doc("int_gp_pricing__lower_bound_contracts_count") }}
+
+      - name: upper_bound_contracts_count
+        description: |
+          {{ doc("int_gp_pricing__upper_bound_contracts_count") }}          
 
       - name: currency
         description: |
@@ -76,9 +81,9 @@ models:
         description: |
           {{ doc("int_gp_pricing__exceptional_matters_fee_per_hour") }}
 
-      - name: fee
+      - name: platform_fee
         description: |
-          {{ doc("int_gp_pricing__fee") }}
+          {{ doc("stg_deel_public__pricing_breakpoint__platform_fee") }}
 
       - name: fee_leaver
         description: |
@@ -164,22 +169,6 @@ models:
         description: |
           {{ doc("int_gp_pricing__setup_entity_fee_flat") }}
 
-      - name: treasury_fee_breakpoints
-        description: |
-          {{ doc("int_gp_pricing__treasury_fee_breakpoints") }}
-
-      - name: treasury_fee_key
-        description: |
-          {{ doc("int_gp_pricing__treasury_fee_key") }}
-
-      - name: treasury_fee_price
-        description: |
-          {{ doc("int_gp_pricing__treasury_fee_price") }}
-
-      - name: treasury_fee_type
-        description: |
-          {{ doc("int_gp_pricing__treasury_fee_type") }}
-
       - name: type
         description: |
           {{ doc("int_gp_pricing__type") }}
@@ -195,3 +184,19 @@ models:
       - name: created_at
         description: |
           {{ doc("int_gp_pricing__created_at") }}
+
+      - name: employee_service_fee
+        description: |
+          {{ doc("stg_deel_public__pricing_gp__employee_service_fee") }}
+
+      - name: software_fee
+        description: |
+          {{ doc("stg_deel_public__pricing_gp__software_fee") }}
+
+      - name: fee_per_country
+        description: |
+          {{ doc("stg_deel_public__pricing_gp__fee_per_country") }}
+
+      - name: is_new_pricing
+        description: |
+          {{ doc("int_gp_pricing__is_new_pricing") }}          
