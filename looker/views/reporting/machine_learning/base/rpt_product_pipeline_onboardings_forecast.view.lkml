@@ -39,8 +39,23 @@ view: rpt_product_pipeline_onboardings_forecast {
     sql: ${TABLE}.success_plan_id ;;
   }
 
-  dimension: entity_id {
+  dimension: success_plan_type {
     group_label: "Success Plan Dimensions"
+    description: "Value selected for the Success Plan type          "
+    type: string
+    sql: ${TABLE}.success_plan_type ;;
+  }
+
+  dimension: organization_id {
+    group_label: "Organizations"
+    type: number
+    value_format_name: id
+    sql: ${TABLE}.organization_id ;;
+    description: "The id of each organization in the Deel platform"
+  }
+
+  dimension: entity_id {
+    group_label: "Organizations"
     description: "Entity number - this is sourced from the gainsight field: vitaly_entity_id_gc"
     type: string
     sql: ${TABLE}.entity_id ;;
@@ -107,6 +122,27 @@ view: rpt_product_pipeline_onboardings_forecast {
       year
     ]
     sql: ${TABLE}.coalesced_go_live_date ;;
+  }
+
+  dimension: payroll_region {
+    group_label: "Success Plan Dimensions"
+    type: string
+    sql: ${TABLE}.payroll_region ;;
+    description: "Region the country is in, as defined by the Payroll Ops team"
+  }
+
+  dimension: payroll_subregion {
+    group_label: "Success Plan Dimensions"
+    type: string
+    sql: ${TABLE}.payroll_subregion ;;
+    description: "Subregion the country is in, as defined by the Payroll Ops team"
+  }
+
+  dimension: payroll_region_tier {
+    group_label: "Success Plan Dimensions"
+    type: string
+    sql: ${TABLE}.payroll_region_tier ;;
+    description: "Tier of the region, defined by Payroll Ops team"
   }
 
 #}

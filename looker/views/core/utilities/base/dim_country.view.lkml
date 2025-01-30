@@ -110,24 +110,6 @@ view: dim_country {
     sql: ${TABLE}.is_european_union ;;
   }
 
-  dimension: payroll_region {
-    type: string
-    hidden: yes
-    sql: ${TABLE}.payroll_regions ;;
-  }
-
-  dimension: payroll_subregion {
-    type: string
-    hidden: yes
-    sql: ${TABLE}.payroll_subregions ;;
-  }
-
-  dimension: payroll_region_tier {
-    type: string
-    hidden: yes
-    sql: ${TABLE}.payroll_regions ;;
-  }
-
   measure: count {
     type: count
   }

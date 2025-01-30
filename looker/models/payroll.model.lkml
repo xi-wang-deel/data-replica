@@ -959,6 +959,25 @@ explore: fact_gp_employments_activity {
     relationship: many_to_one
   }
 
+  join: dim_payroll_entities {
+    view_label: "Payroll Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_gp_employments_activity.payroll_legal_entity_id} = ${dim_payroll_entities.payroll_legal_entity_id} ;;
+    fields: [
+      dim_payroll_entities.payroll_region,
+      dim_payroll_entities.payroll_subregion,
+      dim_payroll_entities.payroll_region_tier
+    ]
+  }
+  
+  join: dim_country {
+    view_label: "Country"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_gp_entities.country_code} = ${dim_country.alpha_2} ;;
+    fields: [dim_country.country]
+  }
 }
 
 explore: fact_gp_offcycle_payroll_requests {

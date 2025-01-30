@@ -102,11 +102,11 @@ explore: rpt_product_pipeline_sales_forecast {
   }
   join: salesforce_accounts {
     view_label: "Salesforce Accounts"
-    type:  left_outer
+    type: left_outer
     relationship: many_to_one
     sql_on: ${salesforce_accounts.account_id} = ${rpt_product_pipeline_sales_forecast.account_id} ;;
   }
-  }
+}
 
   explore: rpt_product_pipeline_onboardings_forecast {
   label: "Product Pipeline Onboarding Forecast"

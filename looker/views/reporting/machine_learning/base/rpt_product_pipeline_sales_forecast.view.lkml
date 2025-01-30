@@ -68,6 +68,27 @@ view: rpt_product_pipeline_sales_forecast {
     description: "2 letter country code"
   }
 
+  dimension: payroll_region {
+    group_label: "Salesforce Opportunity Dimensions"
+    type: string
+    sql: ${TABLE}.payroll_region ;;
+    description: "Region the country is in, as defined by the Payroll Ops team"
+  }
+
+  dimension: payroll_subregion {
+    group_label: "Salesforce Opportunity Dimensions"
+    type: string
+    sql: ${TABLE}.payroll_subregion ;;
+    description: "Subregion the country is in, as defined by the Payroll Ops team"
+  }
+
+  dimension: payroll_region_tier {
+    group_label: "Salesforce Opportunity Dimensions"
+    type: string
+    sql: ${TABLE}.payroll_region_tier ;;
+    description: "Tier of the region, defined by Payroll Ops team"
+  }
+
   dimension: segment {
     group_label: "Organizations"
     type: string
