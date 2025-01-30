@@ -155,3 +155,19 @@ List aggregating the different types of compliance issues for the adjustment
 {% docs int_adjustments__adjustments_ocr_issues %}
 List aggregating the different types of OCR issues for the adjustment
 {% enddocs %}
+
+{% docs int_adjustments__hours_from_client_review_to_bop_verification_or_now %}
+Time from review creation to the first BOP verification. If first BOP verification hasn't happened yet but adjustment is in progress, time is calculated using the current timestamp instead of the review creation time.
+{% enddocs %}
+
+{% docs int_adjustments__hours_from_client_review_to_first_bop_verification %}
+Time from review creation to the first BOP verification.
+{% enddocs %}
+
+{% docs int_adjustments__hours_from_client_review_to_last_bop_verification %}
+Time from review creation to the last BOP verification.
+{% enddocs %}
+
+{% docs int_adjustments__hours_from_client_review_to_approval_or_now %}
+Time from review creation to the first approval. If approval hasn't happened yet but adjustment is in progress, time is calculated using the current timestamp instead of the review creation time.
+{% enddocs %}

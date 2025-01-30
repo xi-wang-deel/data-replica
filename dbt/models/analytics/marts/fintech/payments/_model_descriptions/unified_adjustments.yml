@@ -211,3 +211,19 @@ models:
       - name: adjustments_ocr_issues
         description: |
           {{ doc("int_adjustments__adjustments_ocr_issues") }}
+
+      - name: hours_from_client_review_to_bop_verification_or_now
+        description: |
+          {{ doc("int_adjustments__hours_from_client_review_to_bop_verification_or_now") }}
+
+      - name: hours_from_client_review_to_first_bop_verification
+        description: |
+          {{ doc("int_adjustments__hours_from_client_review_to_first_bop_verification") }}
+
+      - name: hours_from_client_review_to_last_bop_verification
+        description: |
+          {{ doc("int_adjustments__hours_from_client_review_to_last_bop_verification") }}
+
+      - name: hours_from_client_review_to_approval_or_now
+        description: |
+          {{ doc("int_adjustments__hours_from_client_review_to_approval_or_now") }}

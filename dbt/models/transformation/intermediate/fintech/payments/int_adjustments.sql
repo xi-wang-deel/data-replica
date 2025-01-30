@@ -90,6 +90,23 @@ last_verification as (
     qualify row_number() over (partition by b.adjustment_id order by b.reviewed_at desc) = 1
 ),
 
+fist_bop_action as (
+    select
+        b.adjustment_id,
+        b.status as first_bop_status,
+        b.reviewed_at as bop_first_verified_at,
+        b.reviewed_user_id as bop_first_verified_by_user_id,
+        b.reason as bop_first_verification_reason,
+        b.description as bop_first_verification_description,
+        u.email as bop_first_verifier_email
+    from
+        {{ ref('stg_deel_adjustments__payroll_verification_details') }} as b
+        left join {{ ref('stg_deel_public__profile') }} as u
+            on b.reviewed_user_id = u.profile_id
+    where b.status in ('APPROVED', 'ESCALATED', 'RECLASSIFIED_AS_ALLOWANCE', 'REQUIRES_CLARIFICATION')
+    qualify row_number() over (partition by b.adjustment_id order by b.reviewed_at asc) = 1
+),
+
 forex as (
     select
         conversion_date,
@@ -149,6 +166,50 @@ final as (
         a.contract_currency_amount,
         a.original_currency_amount / forex.fx_rate as adjustment_amount_usd,
         attachments.count_adjustment_attachments,
+        case
+            -- when first BOP verification happened
+            when
+                reviews.status = 'APPROVED'
+                and reviews.created_at is not null
+                and fba.bop_first_verified_at is not null
+                then datediff(minute, reviews.created_at, fba.bop_first_verified_at) / 60
+            -- when first BOP verification hasn't happened yet but adjustment is in progress
+            when
+                a.adjustment_status = 'APPROVED'
+                and reviews.created_at is not null
+                and fba.bop_first_verified_at is null
+                and a.payroll_verification_status in ('AWAITING_REVIEW', 'ESCALATED', 'RECLASSIFIED_AS_ALLOWANCE', 'REQUIRES_CLARIFICATION')
+                then datediff(minute, reviews.created_at, current_timestamp()) / 60
+        end as hours_from_client_review_to_bop_verification_or_now,
+
+        case
+            when
+                reviews.created_at is not null
+                and fba.bop_first_verified_at is not null
+                then datediff(minute, reviews.created_at, fba.bop_first_verified_at) / 60
+        end as hours_from_client_review_to_first_bop_verification,
+
+        case
+            when
+                reviews.created_at is not null
+                and lv.last_verified_at is not null
+                then datediff(minute, reviews.created_at, lv.last_verified_at) / 60
+        end as hours_from_client_review_to_last_bop_verification,
+        case
+            -- when verification happened
+            when
+                reviews.status = 'APPROVED'
+                and reviews.created_at is not null
+                and a.payroll_verification_status in ('APPROVED', 'PROCESSED_WITHOUT_REVIEW')
+                and lv.last_verified_at is not null
+                then datediff(minute, reviews.created_at, lv.last_verified_at) / 60
+            -- when verification hasn't happened yet but adjustment is in progress
+            when
+                reviews.status = 'APPROVED'
+                and reviews.created_at is not null
+                and a.payroll_verification_status in ('AWAITING_REVIEW', 'ESCALATED', 'RECLASSIFIED_AS_ALLOWANCE', 'REQUIRES_CLARIFICATION')
+                then datediff(minute, reviews.created_at, current_timestamp()) / 60
+        end as hours_from_client_review_to_approval_or_now,
         -- Booleans
         lv.is_last_verification_done_by_ai,
         ai.ai_server_response['document_validation']['is_validated']::boolean as is_document_validated_by_ai,
@@ -182,6 +243,8 @@ final as (
             on a.adjustments_id = reviews.adjustment_id
         left join last_verification as lv
             on a.adjustments_id = lv.adjustment_id
+        left join fist_bop_action as fba
+            on a.adjustments_id = fba.adjustment_id
         left join forex
             on
                 a.original_currency = forex.to_currency

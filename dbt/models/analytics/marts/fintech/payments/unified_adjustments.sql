@@ -69,6 +69,10 @@ final as (
         a.contract_currency_amount,
         a.adjustment_amount_usd,
         a.count_adjustment_attachments,
+        a.hours_from_client_review_to_bop_verification_or_now,
+        a.hours_from_client_review_to_first_bop_verification,
+        a.hours_from_client_review_to_last_bop_verification,
+        a.hours_from_client_review_to_approval_or_now,
         -- Booleans
         a.is_last_verification_done_by_ai,
         a.is_document_validated_by_ai,
