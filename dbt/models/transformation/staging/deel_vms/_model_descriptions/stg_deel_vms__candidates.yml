@@ -25,6 +25,8 @@ models:
       - name: contract_id
         description: |
           {{ doc("stg_deel_vms__candidates__contract_id") }}
+        data_tests:
+          - unique
 
       - name: created_by_id
         description: |

@@ -533,4 +533,7 @@ or
 based on whether the contract has been flagged as fake upon manual review.
 {% enddocs %}
 
+{% docs int_contracts__is_created_through_vms %}
+Flag indicating if the given contract is created through the vms flow (vendor management system).
+{% enddocs %}
 

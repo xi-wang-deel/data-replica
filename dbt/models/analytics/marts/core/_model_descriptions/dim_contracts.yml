@@ -1278,3 +1278,7 @@ models:
       - name: worker_middle_name
         description: |
           {{ doc("stg_deel_public__profile__middle_name") }}
+
+      - name: is_created_through_vms
+        description: |
+          {{ doc("int_contracts__is_created_through_vms") }}
