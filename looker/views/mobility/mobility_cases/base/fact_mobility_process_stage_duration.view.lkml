@@ -55,6 +55,12 @@ view: fact_mobility_process_stage_duration {
     description: "Name of the process status"
   }
 
+  dimension: process_status_order {
+    type: string
+    sql: ${TABLE}.process_status_order ;;
+    description: "Order of the process status"
+  }
+
   dimension: is_last_stage {
     type: yesno
     sql: ${TABLE}.is_last_stage ;;

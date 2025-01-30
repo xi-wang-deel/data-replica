@@ -151,7 +151,6 @@ include: "/looker/views/onboarding/*/*dim_signup_and_onboarding_organizations.vi
 include: "/looker/views/onboarding/*/*dim_signup_and_onboarding_organization_steps.view.lkml"
 include: "/looker/views/onboarding/*/*dim_organization_onboarding_info.view.lkml"
 include: "/looker/views/onboarding/*/*dim_custom_termination_reasons.view.lkml"
-include: "/looker/views/onboarding/*/*dim_organization_all_document_status.view.lkml"
 include: "/looker/views/onboarding/*/*dim_products_of_interests.view.lkml"
 include: "/looker/views/onboarding/*/*first_contract_type_per_country.view.lkml"
 include: "/looker/views/onboarding/*/*first_contract_type_per_organization.view.lkml"
@@ -162,6 +161,7 @@ include: "/looker/views/onboarding/documents/*/*worker_document_requirements.vie
 include: "/looker/views/onboarding/documents/*/*dim_organization_document_status.view.lkml"
 include: "/looker/views/onboarding/documents/*/*fact_poa_documents.view.lkml"
 include: "/looker/views/onboarding/documents/*/*fact_ndas.view.lkml"
+include: "/looker/views/onboarding/documents/*/*fact_legal_entity_document_requests.view.lkml"
 include: "/looker/views/onboarding/verifications/*/*fact_cdd1_screenings.view.lkml"
 include: "/looker/views/onboarding/verifications/*/*fact_cdd2_screenings.view.lkml"
 include: "/looker/views/onboarding/verifications/*/*fact_cdd1_checks.view.lkml"
@@ -1925,9 +1925,9 @@ explore: organization {
     relationship: one_to_many
   }
 
-  join: dim_organization_all_document_status {
+  join: fact_legal_entity_document_requests {
     type: left_outer
-    sql_on: ${organization.organization_id} = ${dim_organization_all_document_status.organization_id};;
+    sql_on: ${organization.organization_id} = ${fact_legal_entity_document_requests.organization_id};;
     relationship: one_to_many
   }
 

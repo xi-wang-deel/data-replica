@@ -97,6 +97,12 @@ view: fact_mobility_processes {
     description: "Name of the process type"
   }
 
+  dimension: process_status_order {
+    type: string
+    sql: ${TABLE}.process_status_order ;;
+    description: "Order of the process status"
+  }
+
   dimension: rejection_reason {
     type: string
     sql: ${TABLE}.rejection_reason ;;
@@ -137,6 +143,21 @@ view: fact_mobility_processes {
     ]
     sql: ${TABLE}.rfe_deadline_date ;;
     description: "Date for the record RFE deadline"
+  }
+
+  dimension_group: first_case_strategy_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_case_strategy_at ;;
+    description: "Timestamp for the first time the process entered a case strategy status"
   }
 
   dimension: last_status_changed_by_id {

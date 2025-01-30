@@ -35,14 +35,7 @@ include: "/looker/views/ops/jira/*/*fact_jira_issues.view.lkml"
 include: "/looker/views/ops/zendesk/*/*.view.lkml"
 
 
-include: "/looker/views/revenue/*/*revenues.view.lkml"
-include: "/looker/views/revenue/*/*dim_revenue_stream.view.lkml"
-include: "/looker/views/revenue/*/*fact_eor_revenues.view.lkml"
-
-
-include: "/looker/views/reporting/product/mobility/*/*rpt_mobility_deel_vs_legalpad_revenue.view.lkml"
 include: "/looker/views/reporting/product/mobility/*/*rpt_mobility_invoicing_by_type.view.lkml"
-include: "/looker/views/reporting/product/mobility/*/*rpt_tickets_over_time_by_type.view.lkml"
 include: "/looker/views/reporting/product/mobility/*/*rpt_tickets_over_time_by_type.view.lkml"
 include: "/looker/views/reporting/product/mobility/*/*rpt_mobility_customer_h1b_activity.view.lkml"
 
@@ -182,39 +175,6 @@ explore:  deel_mobility_visa_applicants {
     type: left_outer
     relationship: one_to_many
     sql_on: ${dim_organization.organization_id} = ${metrics_onboarding__product_org_daily.organization_id} ;;
-  }
-
-
-  ######## REVENUE #########
-
-  join: revenues {
-    view_label: "REV Contract Revenues"
-    type: left_outer
-    relationship: one_to_many
-    sql_on: ${revenues.contract_id} = ${deel_mobility_visa_applicants.contract_id} ;;
-  }
-
-  join: revenue_stream {
-    view_label: "REV Contract Revenue Streams"
-    from: dim_revenue_stream
-    type: full_outer
-    relationship: many_to_one
-    sql_on: ${revenues.revenue_stream_id} = ${revenue_stream.revenue_stream_id} ;;
-  }
-
-  join: fact_eor_revenues {
-    view_label: "REV EOR Contract Revenues"
-    type: full_outer
-    relationship: one_to_many
-    sql_on: ${fact_eor_revenues.contract_id} = ${deel_mobility_visa_applicants.contract_id} ;;
-  }
-
-  join: deel_vs_legalpad_revenue {
-    view_label: "REV Deel vs Legalpad Accounting"
-    from: rpt_mobility_deel_vs_legalpad_revenue
-    type: full_outer
-    relationship: many_to_many
-    sql_on: ${revenues.ref_id}::varchar = ${deel_vs_legalpad_revenue.transaction_id}::varchar ;;
   }
 
   ######## Mobility #########
@@ -417,7 +377,7 @@ explore:  deel_mobility_visa_applicants {
     sql_on: ${dim_organization.organization_id} = ${h1b_visa_activity.organization_id};;
   }
 
-    ######## Form Builder Connection #########
+  ######## Form Builder Connection #########
 
   join: process_forms {
     from: fact_mobility_process_form_requirements_submissions
@@ -473,45 +433,42 @@ explore: fact_form_builder_forms {
     type: full_outer
     relationship: one_to_many
     sql_on: ${fact_form_builder_submissions.form_submission_id} = ${fact_mobility_process_form_requirements_submissions.form_submission_id}
-    and ${fact_form_builder_forms.form_id} = ${fact_mobility_process_form_requirements_submissions.form_id} ;;
+      and ${fact_form_builder_forms.form_id} = ${fact_mobility_process_form_requirements_submissions.form_id} ;;
   }
 }
 
-explore: fact_eor_revenues {
-  label: "Mobility Revenues"
+# explore: fact_mobility_revenues {
+#   label: "MBP Revenues"
 
-  join: revenue_contracts {
-    from: dim_contracts
-    fields: [revenue_contracts.status, revenue_contracts.count, revenue_contracts.contract_type_group]
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${fact_eor_revenues.contract_id} = ${revenue_contracts.contract_id} ;;
-  }
+#   join: dim_contracts {
+#     view_label: "SP Contracts"
+#     type: left_outer
+#     relationship: many_to_one
+#     sql_on: ${fact_mobility_revenues.contract_id} = ${dim_contracts.contract_id} ;;
+#   }
 
-  join: revenue_eor_contracts {
-    from: dim_eor_contracts
-    fields: []
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${revenue_contracts.contract_id} = ${revenue_eor_contracts.contract_id} ;;
-  }
+#   join: dim_organization {
+#     view_label: "SP Organization"
+#     type: left_outer
+#     relationship: many_to_one
+#     sql_on: ${dim_contracts.organization_id} = ${dim_organization.organization_id} ;;
+#   }
 
-  join: employment_country {
-    from:  dim_country
-    type: full_outer
-    relationship: many_to_one
-    sql_on: ${revenue_eor_contracts.employment_country} = ${employment_country.alpha_2} ;;
-  }
+#   join: fact_mobility_cases {
+#     view_label: "MBP Cases"
+#     type: left_outer
+#     relationship: many_to_one
+#     sql_on: ${fact_mobility_revenues.case_id} = ${fact_mobility_cases.case_id};;
+#   }
 
-  join: contracts {
-    from: dim_contracts
-    fields: [contracts.status, contracts.contract_type, contracts.admin_dash_link]
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${revenue_contracts.contract_id} = ${contracts.contract_id} ;;
-  }
+#   join: dim_mobility_document_types {
+#     view_label: "MBP Visa Types"
+#     type: left_outer
+#     relationship: many_to_one
+#     sql_on: ${fact_mobility_cases.document_type_id} = ${dim_mobility_document_types.document_type_id};;
+#   }
 
-}
+# }
 
 
 

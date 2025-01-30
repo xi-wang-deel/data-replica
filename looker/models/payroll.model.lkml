@@ -33,7 +33,7 @@ include: "/looker/views/deel_hr/*/*fact_hris_termination_details.view.lkml"
 include: "/looker/views/fintech/payments/*/*fact_payment_requests.view.lkml"
 
 
-include: "/looker/views/onboarding/*/*dim_organization_all_document_status.view.lkml"
+include: "/looker/views/onboarding/documents/*/*fact_legal_entity_document_requests.view.lkml"
 include: "/looker/views/onboarding/*/*dim_signup_and_onboarding_entities.view.lkml"
 include: "/looker/views/onboarding/documents/*/*fact_compliance_documents.view.lkml"
 include: "/looker/views/onboarding/*/*dim_public_files.view.lkml"
@@ -843,11 +843,11 @@ explore: dim_gp_entities {
     sql_on: ${dim_gp_entities.organization_id} = ${fact_admin_tags.organization_id}  ;;
   }
 
-  join: dim_organization_all_document_status {
+  join: fact_legal_entity_document_requests {
     view_label: "Entity All Documents Status"
     type: left_outer
     relationship: one_to_many
-    sql_on: ${dim_gp_entities.payroll_legal_entity_id} = ${dim_organization_all_document_status.legal_entity_id} ;;
+    sql_on: ${dim_gp_entities.payroll_legal_entity_id} = ${fact_legal_entity_document_requests.legal_entity_id} ;;
   }
 
   join: dim_signup_and_onboarding_entities {

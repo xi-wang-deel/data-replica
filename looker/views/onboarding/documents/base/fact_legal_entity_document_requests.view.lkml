@@ -1,0 +1,143 @@
+view: fact_legal_entity_document_requests {
+  sql_table_name:
+   -- if dev -- dev_analytics.onboarding.fact_legal_entity_document_requests
+   -- if prod -- analytics.onboarding.fact_legal_entity_document_requests
+   ;;
+
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:'JAVIER_DIEZ' ;;
+## Created date:01/30/25;;
+## Updated date:01/30/25;;
+## Description:'';;
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
+
+  dimension: document_request_id {
+    type: string
+    primary_key: yes
+    sql: ${TABLE}.document_request_id ;;
+    description: "Unique ID for the document request entry"
+  }
+
+  dimension: legal_entity_document_requirement_id {
+    type: number
+    sql: ${TABLE}.legal_entity_document_requirement_id ;;
+    description: "Reference to the Legal Entity Document Requirement entity"
+  }
+
+  dimension: organization_id {
+    type: number
+    sql: ${TABLE}.organization_id ;;
+    description: "Reference to the Organization model"
+  }
+
+  dimension: legal_entity_document_submission_id {
+    type: number
+    sql: ${TABLE}.legal_entity_document_submission_id ;;
+    description: "Reference to the LegalEntityDocumentSubmission model"
+  }
+
+  dimension: legal_entity_id {
+    type: number
+    sql: ${TABLE}.legal_entity_id ;;
+    description: "Reference to the LegalEntity model"
+  }
+
+  dimension: matched_country {
+    type: string
+    sql: ${TABLE}.matched_country ;;
+    description: "Country code of the document’s country"
+  }
+
+  dimension: time_to_be_submitted {
+    type: string
+    sql: ${TABLE}.time_to_be_submitted ;;
+    description: "Indicates the time to be submitted"
+  }
+
+  dimension: status {
+    type: string
+    sql: ${TABLE}.status ;;
+    description: "Indicates the status of the current request"
+  }
+
+  dimension: legal_entity_document_requirements_name {
+    type: string
+    sql: ${TABLE}.legal_entity_document_requirements_name ;;
+    description: "the displayable name of document"
+  }
+
+  dimension_group: reviewed_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.reviewed_at ;;
+    description: "Indicates when the request was reviewed"
+  }
+
+  dimension_group: submitted_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.submitted_at ;;
+    description: "Indicates the time the documents were submitted"
+  }
+
+  dimension_group: created_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.created_at ;;
+    description: "Indicates when the entry was created"
+  }
+
+  dimension_group: updated_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.updated_at ;;
+    description: "Indicates when the entry was last updated"
+  }
+
+#}
+
+}
