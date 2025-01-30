@@ -347,6 +347,10 @@ Determines whether the support team can resolve the ticket without further escal
 Captures the specific value related to tracking long processes in workbench. It serves as a reference for monitoring and managing tickets that require extensive processing.
 {% enddocs %}
 
+{% docs zendesk_support_deel_tickets__long_process_sla_business_days %} 
+Indicates the SLA assigned to the long process ticket in Business Days.
+{% enddocs %}
+
 {% docs zendesk_support_deel_tickets__hofy_product_area %} 
 Hofy Groups use this field to identify the ticket Root Cause, similar to 'Root Cause - Support field' used accross L1/L2 tickets.
 {% enddocs %}

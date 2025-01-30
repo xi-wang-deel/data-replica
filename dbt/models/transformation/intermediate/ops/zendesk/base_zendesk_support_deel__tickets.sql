@@ -292,6 +292,7 @@ final as (
         tickets.credit_control_reason,
         tickets.long_process_tracker_status,
         tickets.long_process_workbench_tracker_value,
+        tickets.long_process_sla_business_days,
         tickets.hofy_product_area,
         tickets.g2n_was_the_variance_report_used,
         tickets.g2n_why_do_we_still_need_to_escalate,

@@ -329,6 +329,10 @@ models:
         description: |
           {{ doc("zendesk_support_deel_tickets__long_process_workbench_tracker_value") }}
 
+      - name: long_process_sla_business_days
+        description: |
+          {{ doc("zendesk_support_deel_tickets__long_process_sla_business_days") }}
+
       - name: hofy_product_area
         description: |
           {{ doc("zendesk_support_deel_tickets__hofy_product_area") }}

@@ -144,6 +144,7 @@ with final as (
         tic.custom_credit_control_reason as credit_control_reason,
         tic.custom_long_process_tracker_status as long_process_tracker_status,
         tic.custom_long_process_tracker_workbench_link_create_and_paste_ as long_process_workbench_tracker_value,
+        tic.custom_long_process_sla_business_days as long_process_sla_business_days,
         tic.custom_hofy_product_area as hofy_product_area,
         iff(
             tic.custom_was_the_variance_report_used_ = 'variance_used',

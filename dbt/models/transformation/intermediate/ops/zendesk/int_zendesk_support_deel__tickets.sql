@@ -228,6 +228,7 @@ final as (
         t.credit_control_reason,
         t.long_process_tracker_status,
         t.long_process_workbench_tracker_value,
+        t.long_process_sla_business_days,
         t.hofy_product_area,
         t.g2n_was_the_variance_report_used,
         t.g2n_why_do_we_still_need_to_escalate,

@@ -179,3 +179,7 @@ final as (
 
 select *
 from final
+where not (
+    project_key = 'POST'
+    and issue_type = 'Experience Audit '
+) -- removing these specific JIRA tickets for privacy reasons

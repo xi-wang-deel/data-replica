@@ -1711,6 +1711,14 @@ view: tickets{
       "
     }
 
+    dimension: long_process_sla_business_days {
+      label: "Long Process SLA in Business Days"
+      group_label: "Long Process"
+      type: string
+      sql: ${TABLE}.long_process_sla_business_days;;
+      description: "Indicates the SLA assigned to the long process ticket in Business Days."
+    }
+
     dimension: long_process_workbench_tracker_value {
       label: "Long Process Workbench Tracker Value"
       group_label: "Long Process"
