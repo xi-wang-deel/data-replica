@@ -25,7 +25,22 @@ view: +payment_issues {
 ############
 
 #{
-
+  set: drill_details {
+    fields: [
+      payment_issue_id,
+      payment_id,
+      profile_id,
+      payment_amount_usd,
+      payment_amount,
+      payment_currency,
+      is_eligible_for_provisional_credit,
+      fact_ops_workbench_tasks.task_id,
+      fact_ops_workbench_tasks.admin_link,
+      fact_ops_workbench_tasks.name,
+      fact_ops_workbench_tasks.assignee_email,
+      fact_ops_workbench_tasks.country
+    ]
+  }
 #}
 
 #########################
@@ -50,6 +65,7 @@ view: +payment_issues {
     sql:  ${payment_issue_id} ;;
     description: "Distinct count of payment_issue_id"
     value_format_name: decimal_0
+    drill_fields: [drill_details*]
   }
 
   measure: count_recalls {
