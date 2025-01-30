@@ -65,6 +65,12 @@ view: fact_role_assignments {
     description: "The type of profile, e.g. client, contractor, direct_employee etc."
   }
 
+  dimension: is_profile_org_admin {
+    type: yesno
+    sql: ${TABLE}.is_profile_org_admin ;;
+    description: "Checks if profile is associated to an organization admin role"
+  }
+
   dimension: role_name {
     type: string
     sql: ${TABLE}.role_name ;;
