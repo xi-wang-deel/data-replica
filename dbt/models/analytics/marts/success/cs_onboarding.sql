@@ -105,11 +105,11 @@ success_plan_enriched_by_entity as (
         spec.*,
         case
             when
-                lower(spec.success_plan_type) = 'core'
+                lower(spec.success_plan_type) in ('core', 'ic', 'eor', 'cor')
                 and spec.closed_date is not null
                 and spec.expected_first_payroll_start_date is not null
                 and spec.closed_date
-                <= dateadd(day, 7, spec.expected_first_payroll_start_date)
+                <= dateadd(day, 35, spec.expected_first_payroll_start_date)
                 then true
             when
                 lower(spec.success_plan_type) = 'peo'
@@ -131,13 +131,13 @@ success_plan_enriched_by_entity as (
         end as is_completed_on_time,
         -- Compares Initial Expected Go-live to Actual Go-live
         -- For Payroll: Both should be in the same month 
-        -- For Core: Actual should be max 7 days after Initial Expected
+        -- For Core: Actual should be max 35 days after Initial Expected
         case
             when lower(spec.success_plan_type) in ('gp', 'embedded payroll') then dge.first_regular_payroll_cycle_generated_at::date
             when lower(spec.success_plan_type) = 'peo' then dle.first_peo_regular_cycle_start_date::date
             else spec.closed_date
         end as actual_go_live_date_corrected,
-        datediff(day, active_date, actual_go_live_date_corrected) as days_implementation_completion
+        datediff(day, spec.active_date, actual_go_live_date_corrected) as days_implementation_completion
 
     from
         success_plan_enriched_by_contract as spec
