@@ -537,6 +537,21 @@
             count_gp_entity_hard_churn
         from {{ ref('fact_gp_organization') }}
     ),
+
+    high_growth_flag as (
+        select
+            organization_id,
+            activity_month,
+            is_high_growth_client_3m_based_on_initial_segment,
+            is_high_growth_client_6m_based_on_initial_segment,
+            is_high_growth_client_12m_based_on_initial_segment
+        from {{ ref('int_high_growth_monthly_activity') }}
+        -- retrieve the last high growth flags calculated for an organization on a given month
+        qualify row_number() over (
+            partition by organization_id 
+            order by activity_month desc
+        ) = 1
+    ),
     -----------------------
     -----------------------
 
@@ -695,6 +710,9 @@
             coalesce(deel_engage.learning_enabled_at, deel_engage.performance_enabled_at, deel_engage.career_enabled_at) is not null
                 as is_deel_engage_activated,
             o.is_support_enabled,
+            high_growth_flag.is_high_growth_client_3m_based_on_initial_segment,
+            high_growth_flag.is_high_growth_client_6m_based_on_initial_segment,
+            high_growth_flag.is_high_growth_client_12m_based_on_initial_segment,
 
             -- Dates
             o.min_payment_date,
@@ -766,6 +784,8 @@
                 on o.organization_id = deel_it.organization_id
             left join usp_overdue
                 on o.organization_id = usp_overdue.organization_id
+            left join high_growth_flag
+                on o.organization_id = high_growth_flag.organization_id
     )
 
     select *

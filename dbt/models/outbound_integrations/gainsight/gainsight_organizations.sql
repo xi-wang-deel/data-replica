@@ -180,6 +180,9 @@ final as (
         is_deel_hr_adopted,
         is_deel_engage_activated,
         is_support_enabled,
+        is_high_growth_client_3m_based_on_initial_segment,
+        is_high_growth_client_6m_based_on_initial_segment,
+        is_high_growth_client_12m_based_on_initial_segment,
 
         -- Dates
         min_payment_date,
