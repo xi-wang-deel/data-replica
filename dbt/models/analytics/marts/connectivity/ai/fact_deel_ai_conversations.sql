@@ -90,7 +90,7 @@ final as (
         messages.is_gpt_type_advanced,
         messages.is_answer_cached,
         messages.is_product_interest,
-        messages.is_tagged,
+        messages.is_message_tagged,
         messages.has_asked_for_documents,
         messages.has_asked_for_knowledge,
         messages.has_flagged_problem,

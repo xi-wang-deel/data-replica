@@ -26,7 +26,7 @@ with conversations as (
 
 ),
 
-conversation_tags as (
+conversation_message_tags as (
 
     select
         conversation_content_id,
@@ -34,7 +34,7 @@ conversation_tags as (
         is_product_interest,
         business_lines,
         country_codes,
-        is_tagged
+        is_tagged as is_message_tagged
     from {{ ref('stg_deel_wiki__conversation_tags') }}
 
 ),
@@ -43,13 +43,17 @@ conversation_chat_support_tags as (
 
     select
         conversation_id,
+        reason_for_chat,
+        business_lines,
+        country_codes,
+        items_in_interest,
+        is_product_interest,
         has_asked_for_documents,
         has_asked_for_knowledge,
         has_flagged_problem,
         has_wanted_perform_action,
-        reason_for_chat,
         is_chat_support_tagged
-    from {{ ref('stg_deel_wiki__conversation_chat_support_tags') }}
+    from {{ ref('int_deel_ai_chat_support_conversation_tags') }}
 
 ),
 
@@ -100,10 +104,10 @@ final as (
         conversations.user_category,
         conversations.channel,
         conversations.worker_type,
-        tags.items_in_interest,
-        tags.business_lines,
-        tags.country_codes,
         chat_support_tags.reason_for_chat,
+        iff(conversations.user_type = 'DEEL_EVERYWHERE', chat_support_tags.business_lines, message_tags.business_lines) as business_lines,
+        iff(conversations.user_type = 'DEEL_EVERYWHERE', chat_support_tags.items_in_interest, message_tags.items_in_interest) as items_in_interest,
+        iff(conversations.user_type = 'DEEL_EVERYWHERE', chat_support_tags.country_codes, message_tags.country_codes) as country_codes,
         internal_tags.sop_required,
 
         -- Numerics
@@ -124,8 +128,9 @@ final as (
         messages.is_question_answered,
         messages.is_gpt_type_advanced,
         messages.is_answer_cached,
-        tags.is_product_interest,
-        tags.is_tagged,
+        iff(conversations.user_type = 'DEEL_EVERYWHERE', chat_support_tags.is_product_interest, message_tags.is_product_interest)
+            as is_product_interest,
+        message_tags.is_message_tagged,
         chat_support_tags.has_asked_for_documents,
         chat_support_tags.has_asked_for_knowledge,
         chat_support_tags.has_flagged_problem,
@@ -152,8 +157,8 @@ final as (
     from conversations
         inner join conversation_messages as messages
             on conversations.conversation_id = messages.conversation_id
-        left join conversation_tags as tags
-            on messages.conversation_content_id = tags.conversation_content_id
+        left join conversation_message_tags as message_tags
+            on messages.conversation_content_id = message_tags.conversation_content_id
         left join conversation_chat_support_tags as chat_support_tags
             on conversations.conversation_id = chat_support_tags.conversation_id
         left join conversation_internal_tags as internal_tags

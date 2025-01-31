@@ -189,7 +189,7 @@ models:
         description: |
           {{ doc("stg_deel_wiki__conversation_tags__is_product_interest") }}
 
-      - name: is_tagged
+      - name: is_message_tagged
         description: |
           {{ doc("stg_deel_wiki__conversation_tags__is_tagged") }}
 
