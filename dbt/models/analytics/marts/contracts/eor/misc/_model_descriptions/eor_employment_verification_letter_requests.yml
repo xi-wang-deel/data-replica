@@ -79,3 +79,7 @@ models:
       - name: is_custom
         description: |
           {{ doc("int_eor_employment_verification_letter_requests__is_custom") }}
+
+      - name: is_downloaded
+        description: |
+          {{ doc("int_eor_employment_verification_letter_requests__is_downloaded") }}

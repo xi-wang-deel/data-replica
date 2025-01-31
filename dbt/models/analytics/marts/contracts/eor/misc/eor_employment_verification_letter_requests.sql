@@ -30,6 +30,7 @@ with final as (
         -- Booleans
         is_custom,
         include_qr_code,
+        is_downloaded,
 
         -- Timestamps
         created_at,
