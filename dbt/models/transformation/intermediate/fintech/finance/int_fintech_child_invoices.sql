@@ -69,9 +69,8 @@ fact_invoice_line_item as (/* child invoice line item amount explanation */
     select
         li.invoice_id,
         sum(iff(li.type = 'OFFICE_SOLUTION_COST', li.total, 0)) as office_solution_amount_lc, --pass_through_expense
-        sum(iff(li.type = 'MOBILITY_EXPENSE_GOVERNMENT_FEES', li.total, 0)) as mobility_expense_amount_lc, --pass_through_expense
-        sum(iff(li.type = 'EOR_TAX_VAT', li.total, 0)) as eor_vat_amount_lc,
-        sum(iff(li.type in ('US_PAYROLL_MAILING_FEE', 'US_PAYROLL_FRANCHISE_REGISTRATION_STATE_FILING_FEE', 'US_PAYROLL_REGISTERED_AGENT_ANNUAL_SUBSCRIPTION_FEE', 'US_PAYROLL_CERTIFICATE_OF_GOOD_STANDING_FEE'), total, 0)) as us_payroll_lc, --pass_through_expense
+        sum(iff(li.type in ('MOBILITY_EXPENSE_GOVERNMENT_FEES', 'MOBILITY_USCIS_PREMIUM_PROCESSING'), li.total, 0)) as mobility_expense_amount_lc, --pass_through_expense
+        sum(iff(li.type in ('US_PAYROLL_MAILING_FEE', 'US_PAYROLL_FRANCHISE_REGISTRATION_STATE_FILING_FEE', 'US_PAYROLL_REGISTERED_AGENT_ANNUAL_SUBSCRIPTION_FEE', 'US_PAYROLL_CERTIFICATE_OF_GOOD_STANDING_FEE'), li.total, 0)) as us_payroll_lc, --pass_through_expense
         sum(
             iff(
                 (ci.type = 'LEGAL_EQUITY' and li.type = 'EQUITY_ANNUAL_SUBSCRIPTION_FEE')
@@ -80,7 +79,17 @@ fact_invoice_line_item as (/* child invoice line item amount explanation */
                 li.total,
                 0
             )
-        ) as total_differed_revenue_lc
+        ) as total_12m_differed_revenue_lc,
+        sum(
+            iff(
+                (ci.type = 'PAYMENT' and li.type = 'HOFY_EQUIPMENT_SEMIANNUAL_SUBSCRIPTION_FEE'),
+                li.total,
+                0
+            )
+        ) as total_6m_differed_revenue_lc,
+        sum(iff(li.type = 'EOR_TAX_VAT', li.total, 0)) as eor_vat_amount_lc,
+        sum(iff(li.type in ('SHIELD_MANAGEMENT_FEE', 'EOR_ANYTIME_PAYROLL_FEE', 'EOR_MANAGEMENT_FEE', 'EOR_LOCAL_COLLECTION_FEE'), li.total, 0))
+            as line_refunded_revenue_lc
     from {{ ref('stg_deel_public__invoice_line_item') }} as li
         left join int_child_invoices as ci
             on li.invoice_id = ci.invoice_id
@@ -146,6 +155,9 @@ base_revenue as (/* child invoice IC and EOR revenue */
         sum(iff(revenue_category = 'Deel shield', revenue_in_usd, 0)) as deel_shield_fee_usd,
         sum(iff(revenue_category = 'Consulting Services', revenue_in_local_currency, 0)) as consulting_services_fee_lc,
         sum(iff(revenue_category = 'Consulting Services', revenue_in_usd, 0)) as consulting_services_fee_usd,
+        sum(iff(revenue_category in ('Equipment', 'CustomDomain', 'DPA Agreement'), revenue_in_local_currency, 0))
+            as custom_domain_dpa_equipment_fee_lc,
+        sum(iff(revenue_category in ('Equipment', 'CustomDomain', 'DPA Agreement'), revenue_in_usd, 0)) as custom_domain_dpa_equipment_fee_usd,
 
         sum(revenue_in_local_currency) as total_revenue_lc,
         sum(revenue_in_usd) as total_revenue_usd
@@ -156,7 +168,7 @@ base_revenue as (/* child invoice IC and EOR revenue */
             'EOR', 'Contractor fees', 'Global payroll', 'EOR immigration fees', 'TravelInsurance',
             'WeWork Access Fee', 'hofyEquipment', 'Premium', 'Background Checks Fee', 'Fintech invoice',
             'Not SaaS EOR', 'Global HR Consulting', 'Equity', 'Deel Engage', 'Deel shield', 'Consulting Services',
-            'US Payroll', 'Mobility'
+            'US Payroll', 'Mobility', 'Equipment', 'CustomDomain', 'DPA Agreement'
         )
         and invoice_id is not null
     group by all
@@ -356,11 +368,13 @@ child_invoices as ( /* select child invoices */
         )
             as is_refunded_revenue, /*there are also cases for passthrough expense, where is not a revenue. The majority is revenue*/
         case
-            when is_refunded_revenue then i.amount * -1
+            when is_refunded_revenue then i.amount * -1 /* when the full invoice amount is a refunded revenue */
+            when i.status = 'refunded' and i.type = 'PAYMENT' then coalesce(li.line_refunded_revenue_lc, 0) * -1 /*when only a portion of the invoice is a refunded revenue, from the invoice line item*/
             else 0
         end as refunded_revenue_lc,
         case
             when is_refunded_revenue then i.amount_usd * -1
+            when i.status = 'refunded' and i.type = 'PAYMENT' then coalesce(li.line_refunded_revenue_lc / i.conversion_rate, 0) * -1
             else 0
         end as refunded_revenue_usd,
         i.contract_id = -217 as is_outstanding_balance,
@@ -448,12 +462,13 @@ child_invoices as ( /* select child invoices */
 
         /*
         Deferred revenue refers to amounts that has not yet been recognized in the revenue tables but will be recorded in the upcoming months.
-        It is already included in the invoice and its recognition is spread over time. All deferred revenue follows a 12-month recognition window, where each month 1/12 of the revenue is recognized
+        It is already included in the invoice and its recognition is spread over time. Deferred revenue follows a 12-month or 6-month recognition window, where each month 1/12 of the revenue is recognized
         */
         iff(
             i.status = 'refunded',
             0,
-            li.total_differed_revenue_lc * greatest((12 - (datediff(month, i.issued_at, current_date) + 1)) / 12, 0)
+            coalesce(li.total_12m_differed_revenue_lc * greatest((12 - (datediff(month, i.issued_at, current_date) + 1)) / 12, 0), 0)
+            + coalesce(li.total_6m_differed_revenue_lc * greatest((6 - (datediff(month, i.issued_at, current_date) + 1)) / 6, 0), 0)
         ) as deferred_revenue_lc,
         deferred_revenue_lc / i.conversion_rate as deferred_revenue_usd
     from int_child_invoices as i
@@ -622,6 +637,9 @@ final as (
         coalesce(r.deel_engage_fee_usd, 0) as deel_engage_fee_usd,
         coalesce(r.consulting_services_fee_lc, 0) as consulting_services_fee_lc,
         coalesce(r.consulting_services_fee_usd, 0) as consulting_services_fee_usd,
+        coalesce(r.custom_domain_dpa_equipment_fee_lc, 0) as custom_domain_dpa_equipment_fee_lc,
+        coalesce(r.custom_domain_dpa_equipment_fee_usd, 0) as custom_domain_dpa_equipment_fee_usd,
+
         i.amount - (
             -- hourly report
             coalesce(i.employee_funding_lc, 0)
@@ -671,6 +689,7 @@ final as (
             + coalesce(r.deel_engage_fee_lc, 0)
             + coalesce(r.deel_shield_fee_lc, 0)
             + coalesce(r.consulting_services_fee_lc, 0)
+            + coalesce(r.custom_domain_dpa_equipment_fee_lc, 0)
         ) as unallocated_diff_lc,
         i.amount_usd - (
             -- hourly report
@@ -719,6 +738,7 @@ final as (
             + coalesce(r.deel_engage_fee_usd, 0)
             + coalesce(r.deel_shield_fee_usd, 0)
             + coalesce(r.consulting_services_fee_usd, 0)
+            + coalesce(r.custom_domain_dpa_equipment_fee_usd, 0)
         ) as unallocated_diff_usd,
         -- Booleans
         coalesce(abs(unallocated_diff_lc) < 1, false) as is_amount_lc_consistent,

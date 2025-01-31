@@ -67,20 +67,17 @@ client_balance_transactions_joined as ( /*join int_client_balance_transactions w
             when cb.type in ('WITHDRAWAL') then 'tms_withdrawls'
             when cb.type in ('REFUND', 'DEPOSIT_REFUND', 'MANUAL_ADJUSTMENT') then 'fintech_margin_refund_payin'
         end as join_type,
-
-        case
-        /* only calculate the amount_diff for TMS. the other models already have a formula to calculate the amount diff */
-            when join_type in ('payments_transaction_allocations', 'fintech__margin_payin', 'fintech_margin_refund_payin') then 0
-            when join_type = 'tms_withdrawls' then abs(cb.amount) - ftt.amount
-        end as amount_diff_lc,
-        abs(amount_diff_lc) < 1 as is_amount_consistent_lc,
-
         pa.payments_transaction_id is not null as is_payments_transaction_allocations,
         fi.invoice_id is not null as is_payin,
         ftr.deel_platform_id is not null as is_tms_withdrawal,
         fmr.invoice_id is not null as is_refund_invoice,
-
-        is_payments_transaction_allocations or is_payin or is_tms_withdrawal or is_refund_invoice as is_paired
+        is_payments_transaction_allocations or is_payin or is_tms_withdrawal or is_refund_invoice as is_paired,
+        case
+        /* only calculate the amount_diff for TMS. the other models already have a formula to calculate the amount diff */
+            when is_paired and join_type in ('payments_transaction_allocations', 'fintech__margin_payin', 'fintech_margin_refund_payin') then 0
+            when join_type = 'tms_withdrawls' then abs(cb.amount) - ftt.amount
+        end as amount_diff_lc,
+        coalesce(abs(amount_diff_lc) < 1, false) as is_amount_consistent_lc
 
     from int_client_balance_transactions as cb
         left join stg_deel_client_payments__payments_transaction_allocations as pa

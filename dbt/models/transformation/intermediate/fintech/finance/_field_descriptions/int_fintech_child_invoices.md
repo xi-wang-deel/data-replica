@@ -287,6 +287,14 @@ Total (USD) from invoice hourly report, types in ('Consulting Services')
 Total (USD) from invoice hourly report, types in ('Background Checks Fee')
 {% enddocs %}
 
+{% docs int_fintech_child_invoices__custom_domain_dpa_equipment_fee_lc %}
+Total (USD) from invoice hourly report, types in ('Equipment', 'CustomDomain', 'DPA Agreement')
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__custom_domain_dpa_equipment_fee_usd %}
+Total (USD) from invoice hourly report, types in ('Equipment', 'CustomDomain', 'DPA Agreement')
+{% enddocs %}
+
 {% docs int_fintech_child_invoices__eor_partner_fee_lc %}
 When eor_type = 'Partner', there's a revenue share between deel and the partner.
 This is not considered deel's revenue, but it's considered in the invoice amount.

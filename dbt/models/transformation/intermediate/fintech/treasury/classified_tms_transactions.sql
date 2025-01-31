@@ -20,7 +20,7 @@ base_accounts as (
         financial_account_id = 10 as is_account_deposit_refund,
         financial_account_id = 12 as is_account_taxes_exp,
         financial_account_id = 4902 as is_account_mobility,
-        financial_account_id in (11, 1806, 1035, 1876, 3172, 7082) as is_account_deel_emp_internal,
+        financial_account_id in (1806, 1035, 1876, 3172, 7082) as is_account_deel_emp_internal,
         account_use = 'Pay Out - Payroll Software Serv' as is_account_payroll_software_serv,
         is_subledger_account
     from {{ ref('int_treasury_account') }}

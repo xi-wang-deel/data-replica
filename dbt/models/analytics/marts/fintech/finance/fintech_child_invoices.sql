@@ -121,6 +121,8 @@ with final as (
         deel_engage_fee_usd,
         consulting_services_fee_lc,
         consulting_services_fee_usd,
+        custom_domain_dpa_equipment_fee_lc,
+        custom_domain_dpa_equipment_fee_usd,
         unallocated_diff_lc,
         unallocated_diff_usd,
         -- Booleans

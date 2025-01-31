@@ -499,3 +499,11 @@ models:
       - name: consulting_services_fee_usd
         description: |
           { doc("int_fintech_child_invoices__consulting_services_fee_lc") }          
+
+      - name: custom_domain_dpa_equipment_fee_lc
+        description: |
+          { doc("int_fintech_child_invoices__custom_domain_dpa_equipment_fee_lc") }
+
+      - name: custom_domain_dpa_equipment_fee_usd
+        description: |
+          { doc("int_fintech_child_invoices__custom_domain_dpa_equipment_fee_usd") }
