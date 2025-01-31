@@ -1,0 +1,92 @@
+version: 2
+
+models:
+  - name: stg_deel_time_off__employments
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      Stage layer for the time off employments
+
+    columns:
+      - name: time_off_employment_id
+        description: |
+          {{ doc("deel_time_off_employments__time_off_employment_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: uid
+        description: |
+          {{ doc("deel_time_off_employments__uid") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("deel_time_off_employments__profile_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("deel_time_off_employments__contract_id") }}
+
+      - name: eor_legal_entity_id
+        description: |
+          {{ doc("deel_time_off_employments__eor_legal_entity_id") }}
+
+      - name: client_legal_entity_id
+        description: |
+          {{ doc("deel_time_off_employments__client_legal_entity_id") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_time_off_employments__status") }}
+
+      - name: country
+        description: |
+          {{ doc("deel_time_off_employments__country") }}
+
+      - name: state
+        description: |
+          {{ doc("deel_time_off_employments__state") }}
+
+      - name: worker_type
+        description: |
+          {{ doc("deel_time_off_employments__worker_type") }}
+
+      - name: part_time_percentage
+        description: |
+          {{ doc("deel_time_off_employments__part_time_percentage") }}
+
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("deel_time_off_employments__fivetran_deleted") }}
+
+      - name: is_ended
+        description: |
+          {{ doc("deel_time_off_employments__is_ended") }}
+
+      - name: start_date
+        description: |
+          {{ doc("deel_time_off_employments__start_date") }}
+
+      - name: accrual_start_date
+        description: |
+          {{ doc("deel_time_off_employments__accrual_start_date") }}
+
+      - name: request_start_date
+        description: |
+          {{ doc("deel_time_off_employments__request_start_date") }}
+
+      - name: end_date
+        description: |
+          {{ doc("deel_time_off_employments__end_date") }}
+
+      - name: organization_start_date
+        description: |
+          {{ doc("deel_time_off_employments__organization_start_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_time_off_employments__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_time_off_employments__updated_at") }}
