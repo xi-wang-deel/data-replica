@@ -193,6 +193,13 @@ view: fact_jira_issues {
     description: "User Name assigned in JIRA."
   }
 
+  dimension: is_user_group_dev {
+    label: "Is DEV User Group"
+    type: yesno
+    sql: ${TABLE}.is_user_group_dev ;;
+    description: "Indicates if user is in DEV user group."
+  }
+
   dimension: priority {
     label: "Priority"
     type: string
