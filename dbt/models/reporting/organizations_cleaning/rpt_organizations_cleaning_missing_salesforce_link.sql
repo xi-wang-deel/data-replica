@@ -99,8 +99,9 @@ all_sf_email_domains as (
     select
         email_domain,
         count(*) as nb_accounts_on_email_domain,
-        array_agg(iff(is_account_already_mapped_to_orga, account_id, null)) as account_ids_already_mapped_to_orga,
-        array_agg(iff(not is_account_already_mapped_to_orga, account_id, null)) as account_ids_not_mapped_to_orga
+        mode(account_owner) as most_frequent_account_owner,
+        array_agg(iff(not is_account_already_mapped_to_orga, account_id, null)) as account_ids_not_mapped_to_orga,
+        array_agg(iff(not is_account_already_mapped_to_orga, account_infos, null)) as account_infos_not_mapped_to_orga
     from {{ ref('rpt_organizations_cleaning_sf_accounts_email_domains') }}
     group by 1
 ),
@@ -120,7 +121,6 @@ final as (
         o.organization_creation_date,
         o.nb_active_contracts,
         o.last_month_revenue_usd,
-        ued.account_id,
         case
             when aed.email_domain is null then 'no match'
             when aed.nb_accounts_on_email_domain > 10 then '10+ matches in salesforce'
@@ -136,12 +136,30 @@ final as (
             null
         ) as matched_unmapped_account_id,
         iff(status = 'one match, account already mapped', ued.account_id, null) as matched_already_mapped_account_id,
-        iff(status = 'multiple matches', aed.account_ids_not_mapped_to_orga, null) as potential_matches
+        ued.mapped_organization_id,
+        iff(ued.mapped_organization_id is not null, coalesce(rev_mapped_org.revenue_usd, 0), null) as mapped_org_revenue_last_month,
+        iff(status = 'multiple matches', aed.account_infos_not_mapped_to_orga, null) as potential_matches,
+        iff(status = 'multiple matches', aed.most_frequent_account_owner, null) as most_frequent_account_owner
 
     from organizations as o
         left join all_sf_email_domains as aed on o.most_frequent_admin_email_domain = aed.email_domain
         left join unique_sf_email_domains as ued on o.most_frequent_admin_email_domain = ued.email_domain
+        left join orgs_last_month_revenue as rev_mapped_org on ued.mapped_organization_id = rev_mapped_org.organization_id
 )
 
-select *
+select
+    organization_id,
+    admin_url,
+    organization_name,
+    most_frequent_admin_email_domain,
+    organization_creation_date,
+    nb_active_contracts,
+    last_month_revenue_usd,
+    status,
+    concat('https://deel.lightning.force.com/', matched_unmapped_account_id) as matched_unmapped_account_id,
+    concat('https://deel.lightning.force.com/', matched_already_mapped_account_id) as matched_already_mapped_account_id,
+    mapped_organization_id,
+    mapped_org_revenue_last_month,
+    most_frequent_account_owner,
+    potential_matches
 from final
