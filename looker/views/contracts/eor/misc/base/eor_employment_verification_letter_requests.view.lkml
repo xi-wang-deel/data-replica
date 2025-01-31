@@ -107,6 +107,12 @@ view: eor_employment_verification_letter_requests {
     description: "If the document should include a QR code"
   }
 
+  dimension: is_downloaded {
+    type: yesno
+    sql: ${TABLE}.is_downloaded ;;
+    description: "Boolean indicating if the EVL was downloaded from the template or requested as a custom document."
+  }
+
   dimension_group: created_at {
     type: time
     timeframes: [
