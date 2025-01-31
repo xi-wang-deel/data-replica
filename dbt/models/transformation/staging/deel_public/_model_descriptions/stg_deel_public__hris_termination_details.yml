@@ -97,6 +97,10 @@ models:
         description: |
           {{ doc("deel_public_hris_termination_details__confirmed_client_notification") }}
 
+      - name: eligible_for_rehire_raw
+        description: |
+          {{ doc("deel_public_hris_termination_details__eligible_for_rehire_raw") }}
+
       - name: is_auto_approved
         description: |
           {{ doc("deel_public_hris_termination_details__is_auto_approved") }}          

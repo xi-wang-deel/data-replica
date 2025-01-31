@@ -99,6 +99,10 @@ OPS confirmation that client has been notified of a change in the contract end d
 Datetime when client confirmed contract termination. Action = 'CLIENT_CONFIRMED'
 {% enddocs %}
 
+{% docs deel_public_hris_termination_details__eligible_for_rehire_raw %}
+Raw value of the eligible_for_rehire flag. Contains YES, NO, and DONT_KNOW instead of being a boolean.
+{% enddocs %}
+
 {% docs deel_public_hris_termination_details__is_auto_approved %}
 Represents the termination auto approved indicator
 {% enddocs %}

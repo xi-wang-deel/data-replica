@@ -17,6 +17,19 @@ with contract_custom_fields as (
     where type = 'contract_id'
 ),
 
+withdrawal_method_profiles as (
+
+    select distinct
+        case
+            when pm.client_type in ('CONTRACTOR_V1', 'CLIENT_V1', 'EOR_V1', 'PEO_V1', 'TREASURY_V1', 'HRIS_V1') then pm.client_ref
+            when pm.client_type = 'GP_V2' then c.contractor_profile_id
+        end as profile_id
+    from {{ ref('stg_deel_payments__method') }} as pm
+        left join {{ ref('stg_deel_public__contract') }} as c
+            on pm.client_ref = c.contract_oid
+
+),
+
 contracts as (
 
     select
@@ -36,6 +49,8 @@ contracts as (
         he.contract_scope,
         coalesce(he.contract_country, c.country) as contract_country,
         coalesce(he.contract_state, c.state) as contract_state,
+        he.payroll_department,
+        he.payroll_division,
         c.team_id,
         org.organization_id,
         org.organization_uuid,
@@ -58,6 +73,7 @@ contracts as (
         he.is_primary as is_primary_employment,
         he.is_hourly_compensation,
         shield_contracts.worker_contract_id is not null as is_shielded,
+        wmp.profile_id is not null or onbt.has_performed_withdrawal as has_withdrawal_or_payment_method,
         onbt.has_performed_withdrawal,
         he.compensation_currency,
         he.compensation_scale,
@@ -115,6 +131,8 @@ contracts as (
             on c.contractor_profile_id = p.profile_id
         left join {{ ref('stg_deel_public__eor_contracts') }} as bec
             on c.contract_id = bec.contract_id
+        left join withdrawal_method_profiles as wmp
+            on c.contractor_profile_id = wmp.profile_id
     where c.contract_type_main is not null -- Also removes Employee contracts so as not to double EOR contracts
 
 ),
@@ -332,6 +350,8 @@ final as (
         c.background_check_status,
         c.pdf,
         c.description,
+        c.payroll_department,
+        c.payroll_division,
         c.is_primary_employment,
         c.is_hourly_compensation,
         c.compensation_currency,
@@ -340,6 +360,7 @@ final as (
         c.annualized_compensation_estimated,
         c.number_of_onboarding_reminders_sent,
         c.status = 'in_progress' and current_date between m.first_work_date and coalesce(m.end_date, current_date) as is_contract_active,
+        c.has_withdrawal_or_payment_method,
         c.has_performed_withdrawal,
         m.first_work_date,
         m.on_deel_at,

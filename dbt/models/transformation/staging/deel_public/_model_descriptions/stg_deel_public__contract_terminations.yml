@@ -61,3 +61,7 @@ models:
       - name: completion_plain_date
         description: |
           {{ doc("deel_public_contract_terminations__completion_plain_date") }}
+
+      - name: eligible_for_rehire_raw
+        description: |
+          {{ doc("deel_public_contract_terminations__eligible_for_rehire_raw") }}

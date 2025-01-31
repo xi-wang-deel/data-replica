@@ -316,4 +316,12 @@ models:
 
       - name: custom_fields
         description: |
-          {{ doc("ddd_int_custom_fields__custom_fields") }}            
+          {{ doc("ddd_int_custom_fields__custom_fields") }}      
+
+      - name: payroll_department
+        description: |
+          {{ doc("ddd_int_employment_terms__payroll_department") }}
+
+      - name: payroll_division
+        description: |
+          {{ doc("ddd_int_employment_terms__payroll_division") }}

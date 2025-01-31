@@ -67,5 +67,52 @@ models:
       - name: termination_initiated_by
         description: |
           {{ doc("ddd_int_terminations__termination_initiated_by") }}
-          
+
+      - name: custom_termination_reason_id
+        description: |
+          {{ doc("ddd_int_terminations__custom_termination_reason_id") }}
+
+      - name: custom_termination_reason
+        description: |
+          {{ doc("ddd_int_terminations__custom_termination_reason") }}
+
+      - name: custom_termination_description
+        description: |
+          {{ doc("ddd_int_terminations__custom_termination_description") }}
+
+      - name: contractor_termination_letter_status
+        description: |
+          {{ doc("ddd_int_terminations__contractor_termination_letter_status") }}
+
+      - name: number_of_offboarding_reminders_sent
+        description: |
+          {{ doc("ddd_int_terminations__number_of_offboarding_reminders_sent") }}
+
+      - name: severance_amount
+        description: |
+          {{ doc("ddd_int_terminations__severance_amount") }}
+
+      - name: deposit_refund_amount
+        description: |
+          {{ doc("ddd_int_terminations__deposit_refund_amount") }}
+
+      - name: hris_confirmed_vacation_days_used
+        description: |
+          {{ doc("ddd_int_terminations__hris_confirmed_vacation_days_used") }}
+
+      - name: eor_time_off_used_last_year
+        description: |
+          {{ doc("ddd_int_terminations__eor_time_off_used_last_year") }}
+
+      - name: eor_time_off_used_current_year
+        description: |
+          {{ doc("ddd_int_terminations__eor_time_off_used_current_year") }}
+
+      - name: is_eligible_for_rehire
+        description: |
+          {{ doc("ddd_int_terminations__is_eligible_for_rehire") }}
+
+      - name: eor_desired_end_date
+        description: |
+          {{ doc("ddd_int_terminations__eor_desired_end_date") }}
 

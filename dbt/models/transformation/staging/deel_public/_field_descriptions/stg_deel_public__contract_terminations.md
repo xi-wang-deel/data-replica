@@ -44,4 +44,6 @@ Status of current version
 Completion date
 {% enddocs %}
 
-
+{% docs deel_public_contract_terminations__eligible_for_rehire_raw %}
+Raw value of the eligible_for_rehire_type flag. Contains YES, NO, and DONT_KNOW instead of being a boolean.
+{% enddocs %}

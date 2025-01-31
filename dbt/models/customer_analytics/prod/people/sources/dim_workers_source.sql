@@ -88,6 +88,8 @@ final as (
         he.seniority_level,
         he.job_title,
         c.group_name,
+        c.payroll_department,
+        c.payroll_division,
 
         -- Compensation
         he.compensation_currency,

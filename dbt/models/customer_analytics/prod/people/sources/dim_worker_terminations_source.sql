@@ -18,8 +18,6 @@ with final as (
 
         -- ID's
         c.contract_oid as contract_id,
-        t.termination_reason_id,
-        t.termination_impact_id,
         c.deel_people_id,
         c.organization_uuid as organization_id,
 
@@ -28,16 +26,29 @@ with final as (
         t.contract_type,
         c.contract_category,
         t.termination_reason,
+        t.custom_termination_reason,
+        t.custom_termination_description,
         t.termination_impact,
         t.termination_initiated_by,
         t.termination_description,
+        t.contractor_termination_letter_status,
+
+        -- Numerics
+        t.number_of_offboarding_reminders_sent,
+        t.severance_amount,
+        t.deposit_refund_amount,
+        t.hris_confirmed_vacation_days_used,
+        t.eor_time_off_used_last_year,
+        t.eor_time_off_used_current_year,
 
         -- Booleans
         t.is_termination_executed,
+        t.is_eligible_for_rehire,
 
         -- Dates
         -- If termination_end_date is in the past but termination has not yet been executed, nullify termination_end_date
         t.termination_end_date,
+        t.eor_desired_end_date,
 
         -- Timestamps
         t.termination_created_at,

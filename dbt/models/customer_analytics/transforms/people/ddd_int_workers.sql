@@ -168,6 +168,8 @@ final as ( -- Get all HRIS employments for Deel HRIS Profiles + add additional a
         c.status as contract_status,
         c.pdf as contract_url,
         c.description as contract_scope,
+        c.payroll_department,
+        c.payroll_division,
 
         -- HRIS Profile Details
         hp.legal_first_name,

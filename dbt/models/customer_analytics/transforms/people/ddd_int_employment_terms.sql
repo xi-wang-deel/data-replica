@@ -77,6 +77,8 @@ base_employment_terms as ( --could have multiples rows per contract
         lower(s_et.status) as employment_term_status,
         s_et.job_title,
         s_et.scope,
+        s_et.department,
+        s_et.division,
         s_et.scale as compensation_scale,
         s_et.pay_currency as compensation_currency,
         s_et.rate as compensation_rate,
@@ -159,7 +161,9 @@ missing_contracts as (
         base_employment_terms.compensation_currency,
         base_employment_terms.compensation_rate,
         base_employment_terms.employment_term_effective_date,
-        base_employment_terms.employment_term_status
+        base_employment_terms.employment_term_status,
+        base_employment_terms.department,
+        base_employment_terms.division
     from contracts
         left join base_hris_employments
             on contracts.contract_oid = base_hris_employments.contract_oid
@@ -208,7 +212,9 @@ hris_employments as ( --CTE with only one row per contract
             es.effective_date
         )
             as employment_term_effective_date,
-        'active' as employment_term_status
+        'active' as employment_term_status,
+        b_et.department,
+        b_et.division
     from base_hris_employments as b_he
         left join base_work_statements as b_ws
             on
@@ -235,7 +241,9 @@ missing_eor_contracts as (
         es.compensation_currency,
         es.effective_date,
         es.status,
-        es.scope
+        es.scope,
+        et.department,
+        et.division
     from eor_sow as es
         left join hris_employments as et
             on es.contract_oid = et.contract_oid
@@ -262,7 +270,9 @@ all_employment_terms as (
         compensation_currency,
         employment_term_effective_date,
         employment_term_status,
-        scope
+        scope,
+        department,
+        division
     from hris_employments
 
     union all
@@ -277,7 +287,9 @@ all_employment_terms as (
         compensation_currency,
         employment_term_effective_date,
         employment_term_status,
-        scope
+        scope,
+        department,
+        division
     from base_employment_terms
     where employment_term_status != 'active'
 
@@ -293,7 +305,9 @@ all_employment_terms as (
         compensation_currency,
         employment_term_effective_date,
         employment_term_status,
-        scope
+        scope,
+        null as department,
+        null as division
     from base_work_statements
     where
         contract_type_main = 'ic'
@@ -311,7 +325,9 @@ all_employment_terms as (
         compensation_currency,
         employment_term_effective_date,
         employment_term_status,
-        scope
+        scope,
+        department,
+        division
     from missing_contracts
 
     union all
@@ -326,7 +342,9 @@ all_employment_terms as (
         compensation_currency,
         effective_date as employment_term_effective_date,
         status as employment_term_status,
-        scope
+        scope,
+        department,
+        division
     from missing_eor_contracts
 ),
 
@@ -359,6 +377,8 @@ employment_terms as (
         he.expected_end_date,
         he.payment_cycle_scale,
         he.hris_employment_id is null as is_missing_contract,
+        he.department,
+        he.division,
 
         -- CONTRACTS DIMENSIONS
         c.contract_id,
@@ -473,6 +493,8 @@ employment_terms_consolidated as (
         employment_terms.compensation_scale,
         employment_terms.payment_cycle_scale,
         employment_terms.compensation_currency,
+        employment_terms.department,
+        employment_terms.division,
 
         -- Numerics
         compensation.compensation_rate,
@@ -514,6 +536,8 @@ employment_term_base as (
         scope,
         country,
         state,
+        department,
+        division,
         is_active_employment_term,
         is_hourly_compensation,
         is_primary,
@@ -568,6 +592,8 @@ final as (
         base.scope as contract_scope,
         base.country as contract_country,
         base.state as contract_state,
+        base.department as payroll_department,
+        base.division as payroll_division,
         base.is_active_employment_term,
         iff(base.contract_type_main = 'eor', null, base.is_hourly_compensation) as is_hourly_compensation,
         base.compensation_currency,

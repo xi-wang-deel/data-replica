@@ -31,6 +31,7 @@ with final as (
         state,
         payroll_type,
         eligible_for_rehire_reason,
+        eligible_for_rehire as eligible_for_rehire_raw,
 
         -- Numerics
         confirmed_vacation_days_used,

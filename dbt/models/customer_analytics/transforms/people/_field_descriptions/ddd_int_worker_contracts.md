@@ -78,3 +78,8 @@ This can be joined to worker_employment_terms, indicating where fields such as c
 {% docs ddd_int_worker_contracts__group_name %}
 Name of the group that the Worker's contract is in. Groups can be created by a client to organize workers by team, type, or other classification.
 {% enddocs %}
+
+{% docs ddd_int_worker_contracts__has_withdrawal_or_payment_method %}
+Flag indicating if worker has added a withdrawal method
+{% enddocs %}
+

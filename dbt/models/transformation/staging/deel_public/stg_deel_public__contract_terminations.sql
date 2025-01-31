@@ -24,6 +24,7 @@ with final as (
         initiated_by_side,
         description,
         eligible_for_rehire_reason,
+        eligible_for_rehire_type as eligible_for_rehire_raw,
         application_type,
         payment_strategy,
         version_status,
@@ -32,7 +33,7 @@ with final as (
         -- Numerics
 
         -- Booleans
-        coalesce(eligible_for_rehire = 'YES', false) as is_eligible_for_rehire,
+        coalesce(eligible_for_rehire_type = 'YES', false) as is_eligible_for_rehire,
 
         -- Dates
         completion_date,

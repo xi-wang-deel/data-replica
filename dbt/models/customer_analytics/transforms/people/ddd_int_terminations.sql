@@ -26,11 +26,25 @@ contracts as (
 
 ),
 
+offboarding_reminders as (
+
+    select
+        contract_id,
+        count(*) as number_of_offboarding_reminders_sent
+    from {{ ref('stg_deel_public__contract_events') }}
+    where
+        type = 'EMAIL_SENT'
+        and payload_type = 'BULK_REMINDER_OFFBOARDING'
+    group by 1
+
+),
+
 terminations as (
 
     select
         contract_terminations.contract_termination_id as termination_id,
         termination_reasons.termination_reason_id,
+        contract_terminations.custom_termination_reason_id,
         contract_terminations.termination_impact_id,
         contract_terminations.contract_id,
         contracts.contract_type,
@@ -41,16 +55,40 @@ terminations as (
             else contract_terminations.initiated_by_side
         end as termination_initiated_by,
         contract_terminations.description as termination_description,
+        case
+            when letters.signature_requirement_type = 'LETTER_ALREADY_SIGNED' then 'Added - File Contains Signatures'
+            when
+                letters.signature_requirement_type = 'CLIENT_AND_WORKER'
+                and letters.client_signed_at is not null
+                and letters.worker_signed_at is not null
+                then 'Added - Signed by both parties on Deel'
+            when letters.signature_requirement_type = 'CLIENT_AND_WORKER' and letters.client_signed_at is not null
+                then 'Added - Signed by client on Deel'
+            when letters.signature_requirement_type = 'NOT_REQUIRED' then 'Added - Signature not needed'
+            else 'Not Added'
+        end as contractor_termination_letter_status,
+        null as hris_confirmed_vacation_days_used,
+        null as severance_amount,
+        abs(sdf.total) as deposit_refund_amount,
+        null as eor_probation_period,
+        null as eor_time_off_used_last_year,
+        null as eor_time_off_used_current_year,
         contracts.status in ('completed', 'cancelled', 'user_cancelled') and contracts.completed_at < current_date as is_termination_executed,
+        contract_terminations.eligible_for_rehire_raw as is_eligible_for_rehire,
         contract_terminations.created_at as termination_created_at,
         contract_terminations.updated_at as termination_updated_at,
-        contracts.completed_at::date as termination_end_date
+        contracts.completed_at::date as termination_end_date,
+        null as eor_desired_end_date
 
     from {{ ref('stg_deel_public__contract_terminations') }} as contract_terminations
         left join {{ ref('stg_deel_public__termination_reasons') }} as termination_reasons
             on contract_terminations.termination_reason_id = termination_reasons.termination_reason_id
         left join contracts
             on contract_terminations.contract_id = contracts.contract_id
+        left join {{ ref('stg_deel_public__shield_deposit_refunds') }} as sdf
+            on contract_terminations.contract_id = sdf.contract_id
+        left join {{ ref('stg_deel_public__termination_letters') }} as letters
+            on contract_terminations.termination_letter_id = letters.termination_letter_id
     where coalesce(contract_terminations.version_status, 'ACTUAL') = 'ACTUAL'
 
     union all
@@ -59,6 +97,7 @@ terminations as (
     select
         t.termination_id,
         null as termination_reason_id,
+        t.custom_termination_reason_id,
         null as termination_impact_id, -- t.termination_impact_id,
         ec.contract_id,
         c.contract_type,
@@ -70,17 +109,40 @@ terminations as (
         --         end as termination_initiated_by,
         null as termination_initiated_by,
         null as termination_description, -- t.request_step__reason_detail as termination_description,
+        null as contractor_termination_letter_status,
+        null as hris_confirmed_vacation_days_used,
+        t.severance_amount,
+        null as deposit_refund_amount, -- t.deposit_refund_data['amount']::float as deposit_refund_amount,
+        eor_sow.probation_period as eor_probation_period,
+        t.request_data['timeOffUsedDaysByYear'][(year(current_date) - 1)::string]::int as eor_time_off_used_last_year,
+        t.request_data['timeOffUsedDaysByYear'][year(current_date)::string]::int as eor_time_off_used_current_year,
+
+        -- In-app report has pending_steps and completed_steps, but these are presumably not compliant.
+        -- The logic for these steps is also not saved to any DB, just backend code.
+
         c.status in ('completed', 'cancelled', 'user_cancelled')
         and (t.status = 'COMPLETED' or c.completed_at < current_date) as is_termination_executed,
-        null as termination_created_at, -- t.created_at as termination_created_at,
+        --         case
+        --             when lower(t.is_eligible_for_rehire) in ('true', 'yes') then 'YES'
+        --             when lower(t.is_eligible_for_rehire) in ('false', 'no') then 'NO'
+        --             else t.is_eligible_for_rehire
+        --         end as is_eligible_for_rehire,
+        null as is_eligible_for_rehire,
+        -- Before the termination is completed, employees cannot see the termination request date
+        iff(is_termination_executed = true, t.created_at, null) as termination_created_at,
         null as termination_updated_at, -- t.updated_at as termination_updated_at,
-        coalesce(t.end_date::date, iff(is_termination_executed = true, c.completed_at::date, null)) as termination_end_date
+        coalesce(t.end_date::date, iff(is_termination_executed = true, c.completed_at::date, null)) as termination_end_date,
+        t.desired_end_date as eor_desired_end_date
 
     from {{ ref('stg_deel_eor_experience__termination_flows') }} as t
         inner join {{ ref('stg_deel_public__eor_contracts') }} as ec
             on t.eor_contract_id = ec.eor_contract_id
         inner join contracts as c
             on ec.contract_id = c.contract_id
+        left join {{ ref('stg_deel_public_eor__eor_sow') }} as eor_sow
+            on
+                t.eor_contract_id = eor_sow.eor_contract_id
+                and eor_sow.status = 'active'
     where t.status != 'CANCELLED'
 
     union all
@@ -88,6 +150,7 @@ terminations as (
     select
         t.peo_employee_termination_id as termination_id,
         null as termination_reason_id,
+        t.custom_termination_reason_id,
         t.termination_impact_id,
         peo.deel_contract_id as contract_id,
         c.contract_type,
@@ -98,10 +161,19 @@ terminations as (
             when t.type = 'RESIGNATION' then 'WORKER'
         end as termination_initiated_by,
         t.reason as termination_description,
+        null as contractor_termination_letter_status,
+        null as hris_confirmed_vacation_days_used,
+        t.severance_amount,
+        null as deposit_refund_amount,
+        null as eor_probation_period,
+        null as eor_time_off_used_last_year,
+        null as eor_time_off_used_current_year,
         c.status in ('completed', 'cancelled', 'user_cancelled') and t.status = 'EXECUTED' as is_termination_executed,
+        null as is_eligible_for_rehire,
         t.created_at as termination_created_at,
         t.updated_at as termination_updated_at,
-        coalesce(peo.deactivated_at::date, c.completed_at::date) as termination_end_date
+        coalesce(peo.deactivated_at::date, c.completed_at::date) as termination_end_date,
+        null as eor_desired_end_date
 
     from {{ ref('stg_deel_peo__peo_employee_terminations') }} as t
         inner join {{ ref('stg_deel_peo__peo_contracts') }} as peo
@@ -118,6 +190,7 @@ terminations as (
     select
         t.termination_id,
         t.termination_reason_id,
+        t.custom_termination_reason_id,
         t.termination_impact_id,
         t.contract_id,
         c.contract_type,
@@ -128,13 +201,24 @@ terminations as (
             when t.is_voluntary = false then 'CLIENT'
         end as termination_initiated_by,
         null as termination_description,
+        null as contractor_termination_letter_status,
+        t.confirmed_vacation_days_used as hris_confirmed_vacation_days_used,
+        htsr.amount as severance_amount, -- Double-check this. Might need terminationStep amount for HRIS
+        null as deposit_refund_amount,
+        null as eor_probation_period,
+        null as eor_time_off_used_last_year,
+        null as eor_time_off_used_current_year,
         c.status in ('completed', 'cancelled', 'user_cancelled') and t.status = 'EXECUTED' as is_termination_executed,
+        t.eligible_for_rehire_raw as is_eligible_for_rehire,
         t.created_at as termination_created_at,
         t.updated_at as termination_updated_at,
-        coalesce(t.effective_from, t.end_date) as termination_end_date
+        coalesce(t.effective_from, t.end_date) as termination_end_date,
+        null as eor_desired_end_date
     from {{ ref('stg_deel_public__hris_termination_details') }} as t
         left join {{ ref('stg_deel_public__hris_termination_reasons') }} as htr
             on t.termination_reason_id = htr.termination_reason_id
+        left join {{ ref('stg_deel_public__hris_termination_severance_requests') }} as htsr
+            on t.termination_id = htsr.termination_details_id
         inner join contracts as c
             on t.contract_id = c.contract_id
     where t.status != 'CANCELED'
@@ -159,32 +243,47 @@ final as (
 
         -- ID's
         t.contract_id,
-        t.termination_reason_id,
-        t.termination_impact_id,
 
         -- Strings
         -- To-Do: Include Worker Name
         t.contract_type,
         t.contract_type_main,
         t.termination_reason,
+        ctr.name as custom_termination_reason,
+        ctr.description as custom_termination_description,
         term_impact.termination_impact,
         t.termination_initiated_by,
         t.termination_description,
+        t.contractor_termination_letter_status,
+
+        -- Numerics
+        coalesce(reminders.number_of_offboarding_reminders_sent, 0) as number_of_offboarding_reminders_sent,
+        t.severance_amount,
+        t.deposit_refund_amount,
+        t.hris_confirmed_vacation_days_used,
+        t.eor_time_off_used_last_year,
+        t.eor_time_off_used_current_year,
 
         -- Booleans
         t.is_termination_executed,
+        t.is_eligible_for_rehire,
 
         -- Dates
         -- If termination_end_date is in the past but termination has not yet been executed, nullify termination_end_date
         iff(t.is_termination_executed or t.termination_end_date::date > current_date, t.termination_end_date::date, null) as termination_end_date,
+        t.eor_desired_end_date,
 
         -- Timestamps
         t.termination_created_at,
         t.termination_updated_at
 
     from terminations as t
+        left join {{ ref('stg_deel_public__custom_termination_reasons') }} as ctr
+            on t.custom_termination_reason_id = ctr.custom_termination_reason_id
         left join {{ ref('stg_deel_public__termination_impacts') }} as term_impact
             on t.termination_impact_id = term_impact.termination_impact_id
+        left join offboarding_reminders as reminders
+            on t.contract_id = reminders.contract_id
 
 )
 

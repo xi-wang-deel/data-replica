@@ -30,6 +30,8 @@ with final as (
         et.contract_scope,
         et.contract_country,
         et.contract_state,
+        et.payroll_department,
+        et.payroll_division,
         et.is_active_employment_term,
         et.is_hourly_compensation,
         et.compensation_currency,

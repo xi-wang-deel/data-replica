@@ -148,3 +148,11 @@ Examples include a.) fixed-term contracts, or b.) contracts with an in-progress 
 Contract Start Date corresponding to what is set in the Employment Terms
 {% enddocs %}
 
+{% docs ddd_int_employment_terms__payroll_department %}
+Department within the organization. Applicable for Global Payroll contracts.
+{% enddocs %}
+
+{% docs ddd_int_employment_terms__payroll_division %}
+Division within the organization. Applicable for Global Payroll contracts.
+{% enddocs %}
+
