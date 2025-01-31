@@ -1,0 +1,65 @@
+version: 2
+
+models:
+  - name: fact_prm_capacity
+    config:
+      group: payroll
+    description:  |
+
+      This table is storing snapshot of daily contracts and entities assignments to PRMs
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("fact_prm_capacity__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: admin_profile_id
+        description: |
+          {{ doc("fact_prm_capacity__admin_profile_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("fact_prm_capacity__contract_oid") }}
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("fact_prm_capacity__payroll_legal_entity_id") }}
+
+      - name: assigned_email
+        description: |
+          {{ doc("fact_prm_capacity__assigned_email") }}
+
+      - name: assigned_full_name
+        description: |
+          {{ doc("fact_prm_capacity__assigned_full_name") }}
+
+      - name: assignment_type
+        description: |
+          {{ doc("fact_prm_capacity__assignment_type") }}
+
+      - name: contract_type_main
+        description: |
+          {{ doc("fact_prm_capacity__contract_type_main") }}
+
+      - name: country
+        description: |
+          {{ doc("fact_prm_capacity__country") }}
+
+      - name: payroll_region
+        description: |
+          {{ doc("fact_prm_capacity__payroll_region") }}
+
+      - name: payroll_region_tier
+        description: |
+          {{ doc("fact_prm_capacity__payroll_region_tier") }}
+
+      - name: payroll_subregion
+        description: |
+          {{ doc("fact_prm_capacity__payroll_subregion") }}
+
+      - name: date
+        description: |
+          {{ doc("fact_prm_capacity__date") }}
