@@ -707,11 +707,11 @@ explore: paid_channels_subregion_sqo_targets {
 explore: rpt_benefit_referrals {}
 
 explore: paid_marketing_performance_daily {
-  join: marketing_campaigns {
+  join: tmp_marketing_campaigns {
     relationship: many_to_one
-    sql_on: ${paid_marketing_performance_daily.campaign_join_key} = ${marketing_campaigns.campaign_join_key}
-      and ${paid_marketing_performance_daily.traffic_source} = ${marketing_campaigns.utm_source}
-      and ${paid_marketing_performance_daily.marketing_program} = ${marketing_campaigns.marketing_program};;
+    sql_on: lower(${paid_marketing_performance_daily.marketing_program}) = lower(${tmp_marketing_campaigns.marketing_program})
+          AND lower(${paid_marketing_performance_daily.traffic_source}) = lower(${tmp_marketing_campaigns.utm_source})
+          AND lower(${paid_marketing_performance_daily.campaign_join_key}) = lower(${tmp_marketing_campaigns.campaign_join_key});;
   }
   join: marketing_ads {
     relationship: many_to_one
