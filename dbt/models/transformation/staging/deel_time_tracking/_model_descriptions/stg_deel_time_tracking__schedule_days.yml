@@ -1,0 +1,53 @@
+version: 2
+
+models:
+  - name: stg_deel_time_tracking__schedule_days
+    config:
+      group: data_platform
+    description:  |
+
+      Table containing the representations of a day in a weekly schedule
+
+    columns:
+      - name: schedule_day_id
+        description: |
+          {{ doc("stg_deel_time_tracking__schedule_days__schedule_day_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: schedule_day_uuid
+        description: |
+          {{ doc("stg_deel_time_tracking__schedule_days__schedule_day_uuid") }}
+
+      - name: schedule_id
+        description: |
+          {{ doc("stg_deel_time_tracking__schedule_days__schedule_id") }}
+
+      - name: day_of_week
+        description: |
+          {{ doc("stg_deel_time_tracking__schedule_days__day_of_week") }}
+
+      - name: end_time
+        description: |
+          {{ doc("stg_deel_time_tracking__schedule_days__end_time") }}
+
+      - name: start_time
+        description: |
+          {{ doc("stg_deel_time_tracking__schedule_days__start_time") }}
+
+      - name: work_hours
+        description: |
+          {{ doc("stg_deel_time_tracking__schedule_days__work_hours") }}
+
+      - name: archived_at
+        description: |
+          {{ doc("stg_deel_time_tracking__schedule_days__archived_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_time_tracking__schedule_days__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_time_tracking__schedule_days__updated_at") }}

@@ -8,4 +8,5 @@ sources:
       - name: shift_state_transitions
       - name: shifts
       - name: time_sheets
+      - name: schedule_days
       - name: schedules
