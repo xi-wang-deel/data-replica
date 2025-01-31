@@ -22,10 +22,16 @@ view: wallet_transactions {
   ##################
 
   dimension: transaction_id {
-    primary_key: yes
     type: string
     description: "Reference to the transaction this transaction belongs to"
     sql: ${TABLE}.transaction_id ;;
+  }
+
+  dimension: wallet_transaction_id {
+    primary_key: yes
+    type: string
+    description: "ID of the wallet transaction"
+    sql: ${TABLE}.wallet_transaction_id ;;
   }
 
   dimension: wallet_id {

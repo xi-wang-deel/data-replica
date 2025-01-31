@@ -1187,6 +1187,7 @@ explore: fact_cdd2_screenings {
 }
 
 explore: fact_transactions {
+  view_label: "» Fact Transactions"
 
   join: reconciliations {
     from: fact_treasury_reconciliations
@@ -1235,6 +1236,16 @@ explore: fact_transactions {
     sql_on: ${event_actor_admin_user.email} = ${dim_deel_org_chart_relationships.child_profile_work_email} ;;
     relationship: many_to_one
     fields: [dim_deel_org_chart_relationships.view_pure_set*]
+  }
+
+  join: wallet_transactions {
+    view_label: "» Fact Transactions"
+    relationship: one_to_one
+    sql_on: ${fact_transactions.transaction_id} = ${wallet_transactions.transaction_id} ;;
+    fields: [
+      wallet_transaction_id,
+      wallet_id
+    ]
   }
 }
 
