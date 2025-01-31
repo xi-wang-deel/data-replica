@@ -181,6 +181,7 @@ final as ( -- join all aggregations together and use date spine to represent all
         orm.mrr_expanded_yoy,
         orm.mrr_contracted_yoy,
         orm.mrr_churned_yoy,
+        orm.mrr_cross_sell_yoy,
 
         -- retention metrics for calculating MoM, YoY and definitive churn + win-back rate
         orm.orgs_churning_end_of_month,

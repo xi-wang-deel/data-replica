@@ -148,6 +148,10 @@ models:
         description: |
           {{ doc("int_organization_retention_monthly__mrr_contracted_yoy") }}
 
+      - name: mrr_cross_sell_yoy
+        description: |
+          {{ doc("int_organization_retention_monthly__mrr_cross_sell_yoy") }}
+
       - name: mrr_new_mom
         description: |
           {{ doc("int_organization_retention_monthly__mrr_new_mom") }}

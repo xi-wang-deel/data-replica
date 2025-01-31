@@ -144,6 +144,10 @@ SaaS revenue lost from organizations/products that churned by the end of this mo
 Contracted MRR, indicating a decrease in SaaS revenue from active organizations/products over the past year.
 {% enddocs %}
 
+{% docs int_organization_retention_monthly__mrr_cross_sell_yoy %}
+Added / Cross-Sell MRR, indicating an increase in SaaS revenue due to the addition of a new primary product from active organizations over the past year.
+{% enddocs %}
+
 {% docs int_organization_retention_monthly__mrr_new_mom %}
 MRR gained from new business, reflecting revenue from new SaaS orgs/products compared to the previous month.
 {% enddocs %}
