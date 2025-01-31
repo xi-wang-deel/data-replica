@@ -32,9 +32,9 @@ final as (
         iff(cu.external_id_type in ('contractor'), cu.external_id, null) as profile_id,
         iff(cu.external_id_type in ('organization'), cu.external_id, null) as organization_id,
         case
-            when cu.external_id is null and e.external_id is null then cu.custentity_deel_legacy_id
-            when cu.external_id is null then regexp_substr(e.external_id, '[0-9]+')
-            else regexp_substr(cu.external_id, '[0-9]+')
+            when cu.details_external_id is null and et.external_id is null then cu.custentity_deel_legacy_id
+            when cu.details_external_id is null then regexp_substr(et.external_id, '[0-9]+')
+            else regexp_substr(cu.details_external_id, '[0-9]+')
         end as internal_org_id,
 
         -- Strings
@@ -73,6 +73,10 @@ final as (
             on t.currency_id = c.currency_id
         left join {{ ref('stg_netsuite_deel__employee') }} as e
             on t.created_by_employee_id = e.employee_id
+
+        /* join for the internal_org_id*/
+        left join {{ ref('stg_netsuite_deel__employee') }} as et
+            on tl.entity_id = et.employee_id
         left join {{ ref('stg_netsuite_deel__customer') }} as cu
             on tl.entity_id = cu.customer_id
 )

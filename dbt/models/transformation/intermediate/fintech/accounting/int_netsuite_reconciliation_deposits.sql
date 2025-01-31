@@ -29,14 +29,11 @@ deposit_liabilities as (
     from {{ ref('int_deposit_liabilities') }}
 ),
 
-refund_statements as (
-    select *
-    from {{ ref('int_refund_statements') }}
-),
-
-credit_notes as (
-    select *
-    from {{ ref('int_credit_notes') }}
+credit_notes_and_refunds_statements as (
+    {{ dbt_utils.union_relations([
+        ref('int_credit_notes'),
+        ref('int_refund_statements')
+    ]) }}
 ),
 
 int_payment_statements as (
@@ -66,7 +63,7 @@ base_ns as (
     from {{ ref('int_netsuite_transaction_lines') }} as tl
         left join account_mapping as am
             on tl.account_number::string = am.account_number::string
-        left join refund_statements as rs
+        left join credit_notes_and_refunds_statements as rs
             on tl.invoice_id = rs.invoice_id
     where
         ns_account_number in ('210442', '210221', '210440', '210222') /* eor, shield and gp accounts */
@@ -112,18 +109,21 @@ base_refunds as (
 
         l.type,
         l.transaction_type,
-        rs.currency as deposit_currency,
-        rs.payment_currency,
+        coalesce(cn.currency, rs.currency) as deposit_currency,
+        coalesce(cn.payment_currency, rs.payment_currency) as payment_currency,
 
         ci.issued_at,
 
-        sum(rs.payment_amount) as lc_amount,
-        sum(rs.payment_amount_usd) as usd_amount
+        sum(coalesce(cn.payment_amount, rs.payment_amount)) as lc_amount,
+        sum(coalesce(cn.payment_amount_usd, rs.payment_amount_usd)) as usd_amount
     from deposit_liabilities as l
         left join child_invoices as ci
             on l.invoice_id = ci.invoice_id
-        left join credit_notes as rs
-            on l.invoice_id = rs.invoice_id
+        /*the invoice_id in NS can be both a credit note OR a refund statement*/
+        left join credit_notes_and_refunds_statements as cn
+            on l.invoice_id = cn.invoice_id
+        left join credit_notes_and_refunds_statements as rs
+            on l.parent_invoice_id = rs.invoice_id
     where
         l.transaction_type = 'refund'
         and l.type = 'eor'
@@ -266,7 +266,8 @@ unioned_data_with_invoice_categorization as ( /* bring invoice field to categori
 final as ( /* add categorical fields and booleans descriptions */
     select
     -- IDs
-        {{ dbt_utils.generate_surrogate_key(['invoice_id','payment_currency', 'ns_invoice_id','ns_journal_entry_id', 'contract_id', 'ns_transaction_id', 'ns_account_number']) }}
+        {{ dbt_utils.generate_surrogate_key(['invoice_id','payment_currency', 'ns_invoice_id','ns_journal_entry_id',
+            'contract_id', 'ns_transaction_id', 'ns_account_number']) }}
             as unique_key,
         invoice_id,
         ns_invoice_id,
