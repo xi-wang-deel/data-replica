@@ -324,6 +324,7 @@ final as (
         issues.gtm_compliance_related_details,
         issues.gtm_release_impact_scale,
         issues.customfield_10820_gtm_release_figma_link,
+        issues.customfield_14454_operational_impact,
         issues.number_of_questions_processed,
         issues.number_of_questions_in_questionnaire,
         issues.customfield_15142_number_of_questions_escalated,

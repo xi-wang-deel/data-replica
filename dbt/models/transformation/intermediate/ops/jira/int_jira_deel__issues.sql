@@ -584,6 +584,7 @@ final as ( -- final to combine all CTEs
         try_to_number(aifhf.number_of_questions_processed) as number_of_questions_processed,
         try_to_number(aifhf.number_of_questions_in_questionnaire) as number_of_questions_in_questionnaire,
         try_to_number(aifhf.customfield_15142_number_of_questions_escalated) as customfield_15142_number_of_questions_escalated,
+        aifhf.customfield_14454_operational_impact,
 
         --global_mobility_project
         aifhf.gm_contract_id,

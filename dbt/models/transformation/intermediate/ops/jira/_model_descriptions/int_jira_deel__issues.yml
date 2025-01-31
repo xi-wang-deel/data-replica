@@ -465,6 +465,10 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__customfield_15142_number_of_questions_escalated") }}
 
+      - name: customfield_14454_operational_impact
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_14454_operational_impact") }}
+
       - name: gm_contract_id
         description: |
           {{ doc("int_jira_deel_issues__gm_contract_id") }}

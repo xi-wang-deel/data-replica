@@ -483,6 +483,13 @@ Source: JIRA customfield_15142 -
 Business Owner: abdur.siddiqui@deel.com.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__customfield_14454_operational_impact %}
+GTM Project:  Operation Impact
+label: GTM - Release Operation Impact
+Source: JIRA customfield_14454 -
+Business Owner: abdur.siddiqui@deel.com.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__gm_contract_id %}
 Contract ID for visa being serviced by Global Mobility.
 {% enddocs %}
