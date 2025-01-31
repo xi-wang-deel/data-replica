@@ -391,6 +391,13 @@ explore: contractor_balances {
     relationship: many_to_one
     sql_on: ${dim_profile.profile_id} = ${contractor_balances.profile_id} ;;
   }
+  join: organization {
+    view_label: "Profile Organization"
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_profile.last_organization_id} = ${organization.id} ;;
+  }
 }
 
 explore: dim_contracts {
