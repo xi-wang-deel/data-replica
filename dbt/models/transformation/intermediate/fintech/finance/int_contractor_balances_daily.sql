@@ -14,6 +14,8 @@ with base_balances as ( -- table of transactions & profile balances from 2022-01
         transaction_currency,
         cumulative_sum_amount_usd,
         cumulative_sum_amount_local_currency,
+        deel_cumulative_sum_amount_local_currency,
+        deel_cumulative_sum_amount_usd,
         paid_at,
         date_trunc('day', paid_at) as paid_date,
         is_eod_balance,
@@ -72,18 +74,30 @@ balances_eod_fix as ( -- filling contractor balances with previous balance for d
         dd.profile_id,
         dd.transaction_currency,
         base.cumulative_sum_amount_usd,
+        dd.min_date,
+        base._fivetran_synced,
+
+        /*Balance EOD */
         lag(base.cumulative_sum_amount_usd) ignore nulls
             over (partition by dd.profile_id, dd.transaction_currency order by dd.date asc)
             as lag_balance_eod_usd,
         coalesce(base.cumulative_sum_amount_usd, lag_balance_eod_usd) as balance_eod_usd,
-
         base.cumulative_sum_amount_local_currency,
         lag(base.cumulative_sum_amount_local_currency) ignore nulls
             over (partition by dd.profile_id, dd.transaction_currency order by dd.date asc)
             as lag_balance_eod_lc,
         coalesce(base.cumulative_sum_amount_local_currency, lag_balance_eod_lc) as balance_eod_lc,
-        dd.min_date,
-        base._fivetran_synced
+
+        /*Deel Balance EOD (exclude subledger transactions) */
+        lag(base.deel_cumulative_sum_amount_usd) ignore nulls
+            over (partition by dd.profile_id, dd.transaction_currency order by dd.date asc)
+            as lag_deel_balance_eod_usd,
+        coalesce(base.deel_cumulative_sum_amount_usd, lag_deel_balance_eod_usd) as deel_balance_eod_usd,
+        base.deel_cumulative_sum_amount_local_currency,
+        lag(base.deel_cumulative_sum_amount_local_currency) ignore nulls
+            over (partition by dd.profile_id, dd.transaction_currency order by dd.date asc)
+            as lag_deel_balance_eod_lc,
+        coalesce(base.deel_cumulative_sum_amount_local_currency, lag_deel_balance_eod_lc) as deel_balance_eod_lc
 
     from base_dates_profiles as dd
         left join base_balances as base
@@ -101,6 +115,8 @@ balances_eod_count_positive_days as ( --calculate the count of days contractor h
         transaction_currency,
         balance_eod_usd,
         balance_eod_lc,
+        deel_balance_eod_lc,
+        deel_balance_eod_usd,
         date as balance_date,
         min_date,
         _fivetran_synced,
@@ -131,6 +147,8 @@ base_final as (
         bc.profile_id,
         bc.balance_eod_usd,
         bc.balance_eod_lc,
+        bc.deel_balance_eod_lc,
+        bc.deel_balance_eod_usd,
         bc.transaction_currency,
         bc._fivetran_synced,
         bw.last_initial_withdrawal_currency,
@@ -187,6 +205,8 @@ final as (
         -- Numerics
         balance_eod_usd,
         balance_eod_lc,
+        deel_balance_eod_usd,
+        deel_balance_eod_lc,
         count_positives_balance_days,
         count_negative_balance_days,
 

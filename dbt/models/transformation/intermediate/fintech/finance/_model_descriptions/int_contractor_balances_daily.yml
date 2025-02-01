@@ -38,7 +38,15 @@ models:
 
       - name: balance_eod_lc
         description: |
-          {{ doc("int_contractor_balances_daily__balance_eod_lc") }}          
+          {{ doc("int_contractor_balances_daily__balance_eod_lc") }}
+
+      - name: deel_balance_eod_lc
+        description: |
+          {{ doc("int_contractor_balances_daily__deel_balance_eod_usd") }}
+
+      - name: deel_balance_eod_usd
+        description: |
+          {{ doc("int_contractor_balances_daily__deel_balance_eod_usd") }}          
 
       - name: is_last_day_month
         description: |

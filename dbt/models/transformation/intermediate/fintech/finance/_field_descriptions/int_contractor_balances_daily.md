@@ -24,6 +24,16 @@ Contractor balance usd at the end of day
 Contractor balance lc at the end of day
 {% enddocs %}
 
+{% docs int_contractor_balances_daily__deel_balance_eod_usd %}
+Considering only transactions that are deel's liability (is_subledger = false)
+Contractor balance usd at the end of day
+{% enddocs %}
+
+{% docs int_contractor_balances_daily__deel_balance_eod_lc %}
+Considering only transactions that are deel's liability (is_subledger = false)
+Contractor balance lc at the end of day
+{% enddocs %}
+
 {% docs int_contractor_balances_daily__count_positives_balance_days %}
 Number of days with positive balances from the first positive balance
 {% enddocs %}
