@@ -35,4 +35,6 @@ with final as (
     where data_source_id in ('8f820d1d-2592-4dbe-aa19-720d752514b9', '860481dc-38be-4bea-8355-28266f853110')
 )
 
-select * from final
+select *
+from final
+where unique_key != 'd3937a2df3d1e256ffe3968ef0753234'
