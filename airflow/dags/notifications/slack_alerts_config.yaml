@@ -800,7 +800,7 @@
 
 - name: payments_alviere_payment_statements_limit
   owner: payments
-  type: send_if_true
+  type: send_query_results_loop
   schedule_interval: '0 * * * *'
   channel: C08944A3P7V
   message: |
@@ -809,8 +809,8 @@
     https://deel.cloud.looker.com/dashboards/5856
     
     :deel-speed: Action: Please investigate!
-    cc: <@U04CF0AB5ST>, <@U02K2QKCXRD>, <@U03RFATB2JH>
   query_path: alert_queries/fintech/payments_alviere_payment_statements_limit.sql
+  slack_users_column: csm_slack_id
 
 - name: payroll_de_cycles_rejected
   owner: payroll
