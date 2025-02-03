@@ -39,6 +39,7 @@ with alviere_ps as (
 last_dag_run as (
     select
         dag_id,
+        sysdate()::timestamp as current_alert_time,
         end_date as last_alert_sent_at
     from raw.airflow.tasks 
     where true
@@ -66,9 +67,9 @@ full join last_dag_run
 full join last_model_run
 -- dag runs every hour, while model runs every 2 hours
 -- if the last alert was sent before the max record time:
--- we take records between the min record time and the last alert time
+-- we take records between the min record time and the current alert time
 -- if the last alert was sent after the max record time:
--- we take records between the last alert time and the max record time
--- where iff(last_alert_sent_at < max_new_record_time,
---       payment_statement_paid_at > min_new_record_time and payment_statement_paid_at < current_alert_time,
---       payment_statement_paid_at > last_alert_sent_at and payment_statement_paid_at < current_alert_time)
+-- we take records between the last alert time and the current alert time
+where iff(last_alert_sent_at < max_new_record_time,
+    payment_statement_paid_at > min_new_record_time and payment_statement_paid_at < current_alert_time,
+    payment_statement_paid_at > last_alert_sent_at and payment_statement_paid_at < current_alert_time)
