@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: stg_data_science_deel__product_complements
+    config:
+      group: data_science
+    description: |
+      Monthly computation of pairwise product co-adoption using the Apriori algorithm
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_data_science_deel__product_complements__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: product_1
+        description: |
+          {{ doc("stg_data_science_deel__product_complements__product_1") }}
+
+      - name: product_2
+        description: |
+          {{ doc("stg_data_science_deel__product_complements__product_2") }}
+
+      - name: popularity_percent
+        description: |
+          {{ doc("stg_data_science_deel__product_complements__popularity_percent") }}
+
+      - name: saved_at
+        description: |
+          {{ doc("stg_data_science_deel__product_complements__saved_at") }}

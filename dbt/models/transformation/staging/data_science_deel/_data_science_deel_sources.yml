@@ -9,6 +9,7 @@ sources:
       - name: deel_ai_conversation_internal_tag
       - name: deel_ai_conversation_tag
       - name: org_churn_prediction
+      - name: product_complements
       - name: product_recs_v1
       - name: product_recs
       - name: prospects_product_recs
