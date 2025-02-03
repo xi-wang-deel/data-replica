@@ -60,7 +60,7 @@ final as (
     select
         {{ dbt_utils.generate_surrogate_key(['base_month', 'legal_entity_name', 'contract_type_main', 'contract_country_code', 
         'nationality', 'is_manager', 'department_top_level', 'business_control', 'parent_department', 'department', 'department_tier_2', 'department_tier_3',
-         'department_tier_4', 'department_tier_5', 'department_tier_6','finance_department', 'acquired_org','job_title']) }}
+         'department_tier_4', 'department_tier_5', 'department_tier_6','finance_department', 'acquired_org','job_title','dept_head','hr_business_partner']) }}
             as unique_key,
         *
     from base
