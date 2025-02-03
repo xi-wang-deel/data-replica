@@ -48,7 +48,7 @@ view: fact_entity_implementation_tasks {
     description: "Status of the implementation task"
   }
 
-  dimension: task_due_at {
+  dimension_group: task_due_at {
     type: time
     timeframes: [
       raw,
@@ -63,7 +63,7 @@ view: fact_entity_implementation_tasks {
     description: "Records the timestamp when the implementation task is due"
   }
 
-  dimension: task_completed_at {
+  dimension_group: task_completed_at {
     type: time
     timeframes: [
       raw,
@@ -112,20 +112,4 @@ view: fact_entity_implementation_tasks {
     filters: [task_status: "COMPLETED"]
   }
 
-    measure: count_overdue_tasks {
-    type: count_distinct
-    sql: ${implementation_task_id} ;;
-    description: "Count of distinct overdue tasks"
-    filters: [task_due_at: "{% condition task_due_at %} < current_timestamp {% endcondition %}"]
-    
-  }
-
-    measure: count_almost_overdue_tasks {
-    type: count_distinct
-    sql: ${implementation_task_id} ;;
-    description: "Count of distinct almost overdue tasks (due in the next 3 days)"
-    filters: [task_due_at: "{% condition task_due_at %} between current_timestamp and date_add(current_timestamp, interval 3 day) {% endcondition %}"]
-    
-  }
-  
 }
