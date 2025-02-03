@@ -247,3 +247,8 @@ Details of email validation: Valid, Invalid Personal, Invalid, Catchall
 {% docs base_salesforce_deel_contacts__hashed_email_id %}
 Hashed email address, for use with outbound providers
 {% enddocs %}
+
+{% docs stg_salesforce_deel_contacts__demo_booking_status %}
+Booking status of demo
+{% enddocs %}
+

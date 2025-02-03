@@ -246,3 +246,8 @@ models:
       - name: meeting_type_booked
         description: |
           {{ doc("stg_salesforce_deel_leads__meeting_type_booked") }}
+
+      - name: demo_booking_status
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__demo_booking_status") }}
+          

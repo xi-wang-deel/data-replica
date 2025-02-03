@@ -117,6 +117,7 @@ lead_contact as (
         lower(coalesce(contacts.utm_term, leads.utm_term)) as utm_term,
         lower(coalesce(contacts.utm_place, leads.utm_place)) as utm_place,
         lower(coalesce(contacts.meeting_type_booked, leads.meeting_type_booked)) as meeting_type_booked,
+        lower(coalesce(contacts.demo_booking_status, leads.demo_booking_status)) as demo_booking_status,
 
         -- Numerics
         coalesce(contacts.num_scheduled_demos, leads.num_scheduled_demos) as num_scheduled_demos,
