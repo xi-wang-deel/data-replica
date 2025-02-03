@@ -879,6 +879,14 @@ explore: dim_gp_entities {
 
   }
 
+  join:  fact_entity_implementation_tasks {
+    view_label: "Payroll Implementation Tasks tracker"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_gp_entities.payroll_legal_entity_id} = ${fact_entity_implementation_tasks.legal_entity_id} ;;
+
+  }
+
 }
 
 explore: fact_gp_employments_activity {
