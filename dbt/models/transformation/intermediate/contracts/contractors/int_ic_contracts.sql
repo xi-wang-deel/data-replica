@@ -4,7 +4,7 @@
     materialized = 'table',
     unique_key = 'contract_id',
     schema = 'contracts',
-    tags = ['daily']
+    tags = ['hourly']
   ) 
 }}
 -- daily tag for now 
@@ -74,9 +74,9 @@ base_contracts as (
                 'eor_employee_contract_admin_dash_link', 'eor_signature_on_sow', 'eor_has_work_visa', 'eor_start_date_buffer'
                 'time_to_countersign_eor_ea', 'eor_signed_sow_at', 'eor_signed_ea_at', 'eor_expected_pay_date', 'eor_employee_additional_information_reviewed_at',
                 'eor_probation_period', 'eor_country_specific_check_items_done', 'job_title', 'worker_name', 'worker_country', 'worker_country_full_name', 'worker_country_common_name',
-                'worker_country_official_name', 'worker_country_official_name', 'worker_country_deel_region', 'worker_country_sub_region',
+                'worker_country_official_name', 'worker_country_deel_region', 'worker_country_sub_region',
                 'worker_legal_company_name', 'worker_company_country', 'worker_job_title', 'client_country', 'client_country_full_name',
-                'client_deel_region', 'client_sub_region', 'client_legal_company_name', 'client_company_country', 'is_salary_insight_match', 'confidence', 'eor_signature_on_ea',  'employment_state_final',
+                'client_deel_region', 'client_sub_region', 'client_legal_company_name', 'client_company_country', 'is_salary_insight_match', 'confidence', 'eor_signature_on_ea', 'employment_state_final',
                 'employment_country', 'employment_country_full_name', 'employment_country_common_name', 'employment_country_official_name', 'employment_country_deel_region'
                 'employment_country_sub_region', 'company_name', 'legal_company_name_clean', 'legal_entity_country_code', 'organization_country_code', 'org_country_full_name',
                 'org_country_common_name','org_country_official_name', 'org_country_deel_region', 'org_country_sub_region', 'eor_has_mobility_management_fee_revenue', 'is_abandoned_contract'], 
