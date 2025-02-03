@@ -4,7 +4,7 @@
   config(
     materialized = 'view',
     schema = 'deel_integrations',
-    tags = ['hourly']
+    tags = ['bi_daily']
   )
 }}
 

@@ -23,6 +23,7 @@ hris,workday gpc
 hris,ukg
 hris,payspace
 hris,lucca
+hris,globalhris
 sso,googleworkspace
 sso,jira
 sso,jumpcloud
