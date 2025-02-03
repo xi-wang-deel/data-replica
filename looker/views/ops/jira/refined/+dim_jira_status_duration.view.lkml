@@ -873,9 +873,9 @@ view: +dim_jira_status_duration {
     label: "Percentile Aggregation"
     type: number
     allowed_value: { value: "0.50" }
-    allowed_value: { value: "0,75" }
-    allowed_value: { value: "0,80" }
-    allowed_value: { value: "0,85" }
+    allowed_value: { value: "0.75" }
+    allowed_value: { value: "0.80" }
+    allowed_value: { value: "0.85" }
     allowed_value: { value: "0.90" }
     allowed_value: { value: "0.95" }
     allowed_value: { value: "0.99" }
