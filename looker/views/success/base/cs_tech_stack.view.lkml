@@ -347,6 +347,13 @@ view: cs_tech_stack {
     description: "Flag to determine whether or not the organization has had all tech stack fields updated within the 6 months prior to the reporting date."
   }
 
+  dimension: is_protected_client {
+    group_label: "Organization Flags"
+    type: yesno
+    sql: ${TABLE}.is_protected_client ;;
+    description: "Flag to determine whether or not the organization is protected (no / low risk of churning), based on the Risk score (existence of major competitors in the tech stack) and Engagement score."
+  }
+
   dimension: organization_name {
     group_label: "Organization Dimensions"
     type: string
