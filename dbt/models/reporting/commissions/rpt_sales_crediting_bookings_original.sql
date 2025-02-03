@@ -690,8 +690,12 @@ original as ( -- Joins owner data and stipulates crediting rules
         dc.prepaid_contract_ids,
         dc.crediting_owner_type,
         case
-            when dc.crediting_owner_type = 'CORE'
-                then dc.opportunity_owner_id
+            when dc.crediting_owner_type = 'CORE' and dc.product_category_comp != 'DEEL_IT'
+                then dc.opportunity_owner_id -- all non deel it opps have the owner as the core ae
+            when dc.crediting_owner_type = 'CORE' and dc.product_category_comp = 'DEEL_IT'
+                then dc.account_owner_id -- all deel it opps have the owner as the specialist ae
+            when dc.crediting_owner_type = 'SPECIALIST' and dc.product_category_comp = 'DEEL_IT'
+                then dc.opportunity_owner_id -- deel it specialist is the opp owner here
             when dc.crediting_owner_subtype = 'ACCOUNT_OWNER' and dc.product_category_comp in ('GP', 'US_PAYROLL')
                 then dc.global_payroll_account_owner_id
             when dc.crediting_owner_subtype = 'SOLUTIONS_CONSULTANT' and dc.product_category_comp in ('GP', 'US_PAYROLL')
@@ -700,8 +704,6 @@ original as ( -- Joins owner data and stipulates crediting rules
                 then dc.peo_solutions_consultant_id
             when dc.crediting_owner_type = 'SPECIALIST' and dc.product_category_comp = 'ENGAGE'
                 then dc.opportunity_hr_solutions_consultant_id
-            when dc.crediting_owner_type = 'SPECIALIST' and dc.product_category_comp = 'DEEL_IT'
-                then dc.account_owner_id
         end as original_credited_owner_id,
         dc.quote_payment_frequency,
         dc.quote_agreement_term,

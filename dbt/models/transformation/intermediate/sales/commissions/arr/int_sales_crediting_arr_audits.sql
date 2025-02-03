@@ -23,7 +23,9 @@ audits as (
             else credit_at
         end as current_date_crediting_date -- this is needed to make sure we have data for the current day. We need the data at the end of each day but for the current day we take the latest snapshot in daily
     from {{ ref('int_my_sales_audit_requests') }}
-    where request_created_at >= '2024-12-07'  -- the migration to the new infra happened on 7th Decmeber after the november comp audit had finished
+    where
+        request_created_at >= '2024-12-07'  -- the migration to the new infra happened on 7th Decmeber after the november comp audit had finished
+        and topic = 'ARR'
 ),
 
 owner_meta as (
