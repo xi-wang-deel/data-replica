@@ -81,3 +81,7 @@ models:
       - name: ad_other_details2
         description: |
           {{ doc("int_marketing_ads__ad_other_details2") }}
+
+      - name: consider_content_type
+        description: |
+          {{ doc("int_marketing_ads__consider_content_type") }}

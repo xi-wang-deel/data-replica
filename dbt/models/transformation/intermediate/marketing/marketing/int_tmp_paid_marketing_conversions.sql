@@ -62,13 +62,13 @@ opportunity_conversions as (
                     'facebook', 'linkedin', 'tiktok', 'quora', 'peoplemanagingpeople', 'mvf-global', 'capterra'
                 )
                 or is_manual_input
-                then lower(utm_content)
+                then utm_content
             else 'no_ad_attributed'
         end as ad_name,
         {{ dbt_utils.generate_surrogate_key(['touched_at::date', 'funnel_stage', 'marketing_program', 'utm_source',
             'opportunity_country_code', 'utm_campaign', 'ad_name']) }} as unique_key,
-
-        -- ensure per-Opportunity-per-Product sums to 1; used in acquisition_marketing_performance_product_daily.
+        count(distinct touchpoint_id) as touchpoints,
+        -- ensure per Opportunity sums to 1
         sum(opportunity_multiplier) as opportunities_sales_qualified,
         sum(closed_won * opportunity_multiplier) as opportunities_closed_won,
         sum(pipeline_mrr_generated * opportunity_multiplier) as pipeline_mrr,
@@ -98,7 +98,7 @@ prospect_conversions as (
             when
                 utm_source in ('facebook', 'linkedin', 'tiktok', 'quora', 'peoplemanagingpeople', 'mvf-global', 'capterra')
                 or is_manual_input
-                then lower(utm_content)
+                then utm_content
             else 'no_ad_attributed'
         end as ad_name,
         {{ dbt_utils.generate_surrogate_key(['reporting_date', 'funnel_stage', 'marketing_program', 'traffic_source',
@@ -106,7 +106,8 @@ prospect_conversions as (
         count(distinct prospect_id) as prospects,
         count(distinct iff(sales_ready_date is not null, prospect_id, null)) as prospects_sales_ready,
         count(distinct iff(sales_working_at is not null, prospect_id, null)) as prospects_sales_working,
-        count(distinct iff(first_demo_occurred_date is not null, prospect_id, null)) as prospects_demo_occurred
+        count(distinct iff(first_demo_occurred_date is not null, prospect_id, null)) as prospects_demo_occurred,
+        prospects as touchpoints, -- last click approach; 1 prospect = 1 touch
     from prospect_attribution
     group by all
 ),
@@ -180,6 +181,7 @@ final as (
         ds.country_code,
         ds.campaign_join_key,
         ds.ad_name,
+        coalesce(pm.touchpoints, oca.touchpoints) as touchpoints,
         pm.prospects,
         pm.prospects_sales_ready,
         pm.prospects_sales_working,
@@ -194,7 +196,6 @@ final as (
             on ds.unique_key = oca.unique_key
         left join prospect_conversions as pm
             on ds.unique_key = pm.unique_key
-    group by all
 )
 
 select * from final

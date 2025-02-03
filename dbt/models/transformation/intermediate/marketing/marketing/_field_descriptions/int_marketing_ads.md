@@ -48,3 +48,7 @@ Mapping of ad category to deel primary product codes.
 {% docs int_marketing_ads__ad_business_unit %}
 Mapping of ad category to deel business unit.
 {% enddocs %}
+
+{% docs int_marketing_ads__consider_content_type %}
+Custom mapping of ad consideration ad stage to types. 
+{% enddocs %}

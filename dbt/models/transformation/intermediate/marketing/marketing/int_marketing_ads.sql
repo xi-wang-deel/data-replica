@@ -113,6 +113,16 @@ final as (
         wap.ad_other_details2,
         coalesce(bu.primary_product_code, 'no_primary_product_attributed') as ad_primary_product_code,
         coalesce(bu.business_unit, 'no_business_unit_attributed') as ad_business_unit,
+        case
+            when ad_stage in ('consider', 'engage') then
+                case
+                    when ad_type in ('sponnewsletter', 'contentsynd', 'extleadform', 'docads', 'dis', 'carousel') then 'download'
+                    when ad_type in ('sponpost', 'answer') then 'traffic'
+                    when ad_type = 'image' and ad_other_details in ('gatedasset', 'course') then 'download'
+                    when ad_type = 'image' and ad_other_details = 'toolkit' then 'toolkit'
+                    when ad_type = 'image' and ad_other_details = 'webinar' then 'webinar'
+                    else 'traffic' end
+        else 'other' end as consider_content_type,
 
         -- Timestamps
         wap.created_at,

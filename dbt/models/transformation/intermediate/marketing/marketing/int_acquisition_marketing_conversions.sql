@@ -64,9 +64,9 @@ opportunity_conversions_aggregated as (
         sum(pipeline_mrr_generated * opportunity_multiplier) as pipeline_mrr,
         sum(pipeline_mrr_generated_marketing_direct * opportunity_multiplier) as pipeline_mrr_marketing_direct,
         sum(estimated_arr_forecast * opportunity_multiplier) as estimated_arr_forecast,
+        sum(estimated_arr_forecast_marketing_direct * opportunity_multiplier) as estimated_arr_forecast_marketing_direct,
 
         -- ensure each Opportunity totals to 1 when product dimension is excluded; used in acquisition_marketing_performance_daily.
-        sum(estimated_arr_forecast_marketing_direct * opportunity_multiplier) as estimated_arr_forecast_marketing_direct,
         sum(opportunity_multiplier * product_opportunity_multiplier) as opportunities_sales_qualified_for_total,
         sum(marketing_direct * opportunity_multiplier * product_opportunity_multiplier)
             as opportunities_sales_qualified_marketing_direct_for_total,
@@ -230,7 +230,6 @@ final as (
             on ds.unique_key = oca.unique_key
         left join prospect_metrics as pm
             on ds.unique_key = pm.unique_key
-    group by all
 )
 
 select * from final

@@ -30,6 +30,7 @@ with final as (
         ad_other_details2,
         ad_primary_product_code,
         ad_business_unit,
+        consider_content_type,
 
         -- Timestamps
         created_at,

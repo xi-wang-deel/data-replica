@@ -33,7 +33,8 @@ paid_platforms_programs as (
         sum(pp.num_platform_calculate_conversions) as platform_calculate_conversions,
         sum(pp.num_platform_video_views) as platform_video_views,
         sum(pp.num_platform_video_views_75) as platform_video_views_75,
-        sum(pp.num_downloads) as downloads
+        sum(pp.num_downloads) as downloads,
+        sum(pp.num_attendees) as attendees,
     from
         paid_platforms as pp
         inner join marketing_campaigns as mc
@@ -64,7 +65,8 @@ final as (
         platform_calculate_conversions,
         platform_video_views,
         platform_video_views_75,
-        downloads
+        downloads,
+        attendees
     from
         paid_platforms_programs
 )
