@@ -136,6 +136,10 @@ Flag to determine whether or not the organization has any tech stack field whose
 Flag to determine whether or not the organization has had all tech stack fields updated within the 6 months prior to the reporting date.
 {% enddocs %}
 
+{% docs cs_tech_stack__is_protected_client %}
+Flag to determine whether or not the organization is protected (no / low risk of churning), based on the Risk score (existence of major competitors in the tech stack) and Engagement score.
+{% enddocs %}
+
 {% docs cs_tech_stack__organization_name %}
 Name of the organization.
 {% enddocs %}

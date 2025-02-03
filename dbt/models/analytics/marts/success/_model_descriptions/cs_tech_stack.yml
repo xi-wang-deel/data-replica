@@ -147,6 +147,10 @@ models:
         description: |
           {{ doc("cs_tech_stack__has_all_fields_less_than_6_months_old") }}
 
+      - name: is_protected_client
+        description: |
+          {{ doc("cs_tech_stack__is_protected_client") }}
+
       - name: organization_name
         description: |
           {{ doc("cs_tech_stack__organization_name") }}

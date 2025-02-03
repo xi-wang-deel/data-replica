@@ -514,8 +514,14 @@ calculation as (
         + iff(is_contractor_eor_provider_major_competitor, 1, 0)
         + iff(is_global_payroll_provider_major_competitor, 1, 0)
         + iff(is_domestic_payroll_provider_major_competitor, 1, 0) as fields_with_major_competitor,
-        4 - fields_with_major_competitor as risk_score,
+        (
+            iff(not is_hris_provider_known or is_hris_provider_major_competitor, 0, 1)
+            + iff(not is_contractor_eor_provider_known or is_contractor_eor_provider_major_competitor, 0, 1)
+            + iff(not is_global_payroll_provider_known or is_global_payroll_provider_major_competitor, 0, 1)
+            + iff(not is_domestic_payroll_provider_known or is_domestic_payroll_provider_major_competitor, 0, 1)
+        ) as risk_score,
         data_score + risk_score as tech_stack_score
+
     from
         tech_stack_enriched
 ),
@@ -561,6 +567,24 @@ final as (
         is_last_domestic_payroll_provider_update_more_than_6_months_old_or_missing,
         has_any_field_more_than_6_months_old_or_missing,
         has_all_fields_less_than_6_months_old,
+        (
+            (
+                risk_score >= 3
+                and engagement_framework_score >= 1
+            )
+            or (
+                risk_score = 2
+                and engagement_framework_score >= 2
+            )
+            or (
+                risk_score = 1
+                and engagement_framework_score >= 3
+            )
+            or (
+                risk_score = 0
+                and engagement_framework_score = 4
+            )
+        ) as is_protected_client,
 
         -- Strings --
         organization_name,
