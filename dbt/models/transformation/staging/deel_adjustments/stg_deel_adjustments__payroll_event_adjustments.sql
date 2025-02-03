@@ -23,7 +23,9 @@ with final as (
     -- Semi-structured data
     from
         {{ source('deel_adjustments', 'payroll_event_adjustments') }}
-    where _fivetran_deleted = false
+    where
+        _fivetran_deleted = false
+        and deleted_at is null
 )
 
 select *
