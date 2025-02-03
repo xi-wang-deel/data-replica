@@ -41,7 +41,7 @@ User category who initiated the conversation. // client, worker, deel_internal, 
 {% enddocs %}
 
 {% docs deel_wiki_conversations__channel %}
-Channel where the conversation was conducted. // slack integration, slack , zapier, app
+Channel where the conversation was conducted. // slack integration, slack , zapier, app, chrome extension
 {% enddocs %}
 
 {% docs deel_wiki_conversations__worker_type %}
