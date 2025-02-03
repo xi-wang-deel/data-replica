@@ -8,7 +8,8 @@
     unique_key = 'unique_key',
     strategy = 'check',
     check_cols = 'all',
-    invalidate_hard_deletes = true
+    invalidate_hard_deletes = true,
+    enabled = false
   )
 }}
 

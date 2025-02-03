@@ -2,7 +2,8 @@
 {{ config(
     materialized = 'table',
     schema = 'sales',
-    tags = ['daily']
+    tags = ['daily'],
+    enabled = false
 ) }}
 
 with fact_invoices as (
