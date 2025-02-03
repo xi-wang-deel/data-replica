@@ -329,3 +329,7 @@ models:
       - name: method_of_booking
         description: |
           {{ doc("stg_salesforce_deel_opportunities__method_of_booking") }}
+
+      - name: partnership_sub_type
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__partnership_sub_type") }}

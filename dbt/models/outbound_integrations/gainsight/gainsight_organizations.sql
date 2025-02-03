@@ -28,6 +28,7 @@ hard_deletes as (
 ),
 
 unioned_organizations as (
+
     select
         *,
         null as deleted_at

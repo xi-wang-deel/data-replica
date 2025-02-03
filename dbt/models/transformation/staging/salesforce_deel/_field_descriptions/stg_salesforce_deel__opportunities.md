@@ -374,3 +374,7 @@ These fields are used for analysis of benefit referrals, which are tracked in th
 not being actual opportunities (i.e. they don't have products, no sales cycle etc), just revenue we get from referring customers 
 to other companies
 {% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__partnership_sub_type %}
+Sub-type of the partnership associated with opportunity.
+{% enddocs %}

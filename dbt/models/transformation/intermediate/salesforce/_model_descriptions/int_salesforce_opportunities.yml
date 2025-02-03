@@ -325,4 +325,8 @@ models:
 
       - name: quote_end_date
         description: |
-          {{ doc("stg_salesforce_deel_quotes__quote_end_date") }}    
+          {{ doc("stg_salesforce_deel_quotes__quote_end_date") }}
+
+      - name: partnership_sub_type
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__partnership_sub_type") }}
