@@ -30,7 +30,7 @@ with monthly_user_dimension as (
         ud.sales_role
     from {{ ref('int_salesforce_users_daily') }} as ud
         left join {{ ref('int_date') }} as d
-            on ud.partition_date = d.date
+            on ud.partition_date = dateadd('day', -1, d.date) -- int_date is one day ahead of in_salesforce_users_daily
     where d.is_month_last_day_or_now = 1
 ),
 
