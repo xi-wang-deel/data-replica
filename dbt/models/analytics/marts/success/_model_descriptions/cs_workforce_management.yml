@@ -1,0 +1,79 @@
+version: 1
+
+models:
+  - name: cs_workforce_management
+    config:
+      group: customer_success
+    description: |
+      This table represents a daily view on our CSMs' workload.
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("cs_workforce_management__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: csm_id
+        description: |
+          {{ doc("cs_workforce_management__csm_id") }}
+
+      - name: csm_name
+        description: |
+          {{ doc("cs_workforce_management__csm_name") }}
+
+      - name: csm_email
+        description: |
+          {{ doc("cs_workforce_management__csm_email") }}
+
+      - name: csm_region_final
+        description: |
+          {{ doc("cs_workforce_management__csm_region_final") }}
+
+      - name: csm_sub_region_final
+        description: |
+          {{ doc("cs_workforce_management__csm_sub_region_final") }}
+      
+      - name: csm_manager_name
+        description: |
+          {{ doc("cs_workforce_management__csm_manager_name") }}
+
+      - name: csm_main_segment
+        description: |
+          {{ doc("cs_workforce_management__csm_main_segment") }}
+
+      - name: csm_main_segment_adjusted
+        description: |
+          {{ doc("cs_workforce_management__csm_main_segment_adjusted") }}
+
+      - name: organization_count
+        description: |
+          {{ doc("cs_workforce_management__organization_count") }}
+
+      - name: csm_product_factor
+        description: |
+          {{ doc("cs_workforce_management__csm_product_factor") }}
+
+      - name: csm_book_size_usd
+        description: |
+          {{ doc("cs_workforce_management__csm_book_size_usd") }}
+
+      - name: segment_weight
+        description: |
+          {{ doc("cs_workforce_management__segment_weight") }}
+
+      - name: ideal_book_size_usd
+        description: |
+          {{ doc("cs_workforce_management__ideal_book_size_usd") }}
+
+      - name: pushing_book_size_usd
+        description: |
+          {{ doc("cs_workforce_management__pushing_book_size_usd") }}
+
+      - name: extreme_book_size_usd
+        description: |
+          {{ doc("cs_workforce_management__extreme_book_size_usd") }}
+
+      - name: reporting_month
+        description: |
+          {{ doc("cs_workforce_management__reporting_month") }}

@@ -1,0 +1,268 @@
+-- cs_workforce_management.sql
+
+{{
+  config(
+    materialized = 'table',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = 'customer_success',
+    tags = ['daily']
+  )
+}}
+
+with
+
+int_salesforce_accounts_monthly as (
+    select 
+        date_trunc(month,isad.partition_date) as reporting_month,
+        isad.partition_date as reporting_date,
+        isad.account_id,
+        isad.organization_id,
+        isad.account_csm_id
+
+    from
+        {{ ref('int_salesforce_accounts_daily') }} as isad
+        /*
+        inner join {{ ref('dim_date') }} as dd
+            -- we want the last day of the month
+            on 
+                isad.partition_date = dd.date
+                and dd.is_month_last_day_or_now
+        --*/
+        
+    where
+        isad.partition_date = date_trunc(month,isad.partition_date)
+),
+
+organization_monthly as (
+    select
+        iocm.reporting_month,
+        isam.account_id,
+        isam.organization_id,
+        lower(bo.name) as organization_name,
+        lower(ch.csm_client_segment_gc) as csm_segment,
+        isam.account_csm_id as csm_id,
+        isud.name as csm_name,
+        lower(isud.email) as csm_email,
+        lower(isud.region) as csm_region,
+        lower(isud.sub_region) as csm_sub_region,
+        lower(isud.manager) as csm_manager_name,
+        lower(bo.account_owner_region) as account_owner_region,
+        lower(bo.account_owner_sub_region) as account_owner_sub_region,
+        sum(iocm.active_peo_contracts) as count_peo_contracts_active,
+        sum(iocm.active_gp_contracts) as count_gp_contracts_active,
+        sum(iocm.active_eor_contracts) as count_eor_contracts_active,
+        sum(iocm.active_ic_contracts) as count_ic_contracts_active,
+        sum(iocm.active_shield_contracts) as count_shielded_contracts_active
+
+    from
+        {{ ref('int_organization_contracts_monthly') }} as iocm
+        inner join {{ ref('base_organization') }} as bo
+            on try_cast(iocm.organization_id as numeric) = bo.organization_id
+        inner join int_salesforce_accounts_monthly as isam
+            on
+                iocm.reporting_month = isam.reporting_month
+                and bo.account_id = isam.account_id
+        inner join {{ ref('stg_gainsight_deel__company_history') }} as ch
+            on
+                isam.reporting_date = ch.partition_date
+                and isam.organization_id = ch.organization_id_2_gc
+                and lower(ch.csm_client_segment_gc) in ('ent l1', 'ent l2', 'ent l3', 'mm l1', 'mm l2', 'mm l3', 'smb l1', 'smb l2', 'smb l3')
+        inner join {{ ref('int_salesforce_users_daily') }} as isud
+            on
+                isam.reporting_date = isud.partition_date
+                and isam.account_csm_id = isud.user_id
+                and isud.is_currently_active
+                and not isud.is_manager
+                and coalesce(lower(isud.name), 'null') not in ('scaled pooled', 'csm team', 'null')
+
+    where
+        isam.account_csm_id is not null
+        -- we can only report on complete months due to the revenue calculations
+        and iocm.reporting_month < date_trunc('month', current_date)
+
+    group by all
+),
+
+aux_csm_main_region as (
+    select
+        reporting_month,
+        csm_id,
+        account_owner_region as csm_main_region,
+        account_owner_sub_region as csm_main_sub_region,
+        count(distinct organization_id) as org_count_per_sub_region
+
+    from
+        organization_monthly
+
+    group by all
+
+    qualify
+        row_number() over (partition by csm_id, reporting_month order by org_count_per_sub_region desc) = 1
+),
+
+aux_csm_main_segment as (
+    select
+        reporting_month,
+        csm_id,
+        csm_segment as csm_main_segment,
+        count(distinct organization_id) as org_count_per_segment
+
+    from
+        organization_monthly
+
+    group by all
+
+    qualify
+        row_number() over (partition by csm_id, reporting_month order by org_count_per_segment desc) = 1
+),
+
+product_weight as (
+    select *
+
+    from
+        {{ ref('cs_workforce_management__product_weight') }}
+),
+
+aux_csm_product_factor as (
+    select
+        om.reporting_month,
+        om.csm_id,
+        sum(case when pw.product = 'peo' and om.count_peo_contracts_active > 0 then pw.workload_weight else 0 end) as peo_weight,
+        sum(case when pw.product = 'gp' and om.count_gp_contracts_active > 0 then pw.workload_weight else 0 end) as gp_weight,
+        sum(case when pw.product = 'eor' and om.count_eor_contracts_active > 0 then pw.workload_weight else 0 end) as eor_weight,
+        sum(case when pw.product = 'ic' and om.count_ic_contracts_active > 0 then pw.workload_weight else 0 end) as ic_weight,
+        sum(case when pw.product = 'shd' and om.count_shielded_contracts_active > 0 then pw.workload_weight else 0 end) as shield_weight,
+        peo_weight + gp_weight + eor_weight + ic_weight + shield_weight as csm_product_factor
+
+    from
+        organization_monthly as om
+        left join product_weight as pw
+            on pw.product in ('peo', 'gp', 'eor', 'ic', 'shd')
+
+    group by all
+),
+
+revenue as (
+    select
+        reporting_month,
+        try_cast(organization_id as numeric) as organization_id,
+        sum(arr_usd) as arr_usd
+
+    from
+        {{ ref('int_organization_revenue_monthly') }}
+
+    group by all
+),
+
+csm_daily_enriched as (
+    select
+        om.reporting_month,
+        om.csm_id,
+        om.csm_name,
+        om.csm_email,
+        coalesce(acmr.csm_main_region, om.csm_region) as csm_region_final,
+        coalesce(acmr.csm_main_sub_region, om.csm_sub_region) as csm_sub_region_final,
+        om.csm_manager_name,
+        acms.csm_main_segment,
+        case
+            when csm_sub_region_final = 'nam' then csm_main_segment
+            else right(csm_main_segment, 2)
+        end as csm_main_segment_adjusted,
+        acpf.csm_product_factor,
+        count(distinct om.organization_id) as organization_count,
+        sum(r.arr_usd) as csm_book_size_usd
+
+    from
+        organization_monthly as om
+        left join aux_csm_main_region as acmr
+            on
+                om.reporting_month = acmr.reporting_month
+                and om.csm_id = acmr.csm_id
+        left join aux_csm_main_segment as acms
+            on
+                om.reporting_month = acms.reporting_month
+                and om.csm_id = acms.csm_id
+        left join aux_csm_product_factor as acpf
+            on
+                om.reporting_month = acpf.reporting_month
+                and om.csm_id = acpf.csm_id
+        left join revenue as r
+            on
+                om.reporting_month = r.reporting_month
+                and om.organization_id = r.organization_id
+
+    group by all
+),
+
+thresholds as (
+    ----- Need distinct here due to the structure of the seed
+    select
+        region,
+        sub_region,
+        segment,
+        max_logos,
+        segment_weight,
+        ideal_book_size as ideal_book_size_usd,
+        pushing_book_size as pushing_book_size_usd,
+        extreme_book_size as extreme_book_size_usd
+
+    from
+        {{ ref('cs_workforce_management__thresholds') }}
+),
+
+calculation as (
+    select
+        cde.*,
+        t.segment_weight,
+        t.ideal_book_size_usd,
+        t.pushing_book_size_usd,
+        t.extreme_book_size_usd,
+        --cde.organization_count * t.segment_weight as workload_org_count,
+        --cde.csm_product_factor * t.segment_weight as workload_org_count_product_weight,
+        --cde.csm_book_size_usd / t.ideal_book_size_usd as workload_arr_ideal_book_size,
+        --cde.csm_book_size_usd / t.pushing_book_size_usd as workload_arr_pushing_book_size,
+        --cde.csm_book_size_usd / t.extreme_book_size_usd as workload_arr_extreme_book_size
+
+    from
+        csm_daily_enriched as cde
+        left join thresholds as t
+            on
+                cde.csm_region_final = t.region
+                and cde.csm_sub_region_final = t.sub_region
+                and cde.csm_main_segment = t.segment
+),
+
+final as (
+    select
+        -- IDs --
+        {{ dbt_utils.generate_surrogate_key(['reporting_month', 'csm_id']) }} as unique_key,
+        csm_id,
+
+        -- Strings --
+        csm_name,
+        csm_email,
+        iff(csm_region_final = 'brazil', 'ams', csm_region_final) as csm_region_final,
+        csm_sub_region_final,
+        csm_manager_name,
+        csm_main_segment,
+        csm_main_segment_adjusted,
+
+        -- Numeric --
+        organization_count,
+        csm_product_factor,
+        csm_book_size_usd,
+        segment_weight,
+        ideal_book_size_usd,
+        pushing_book_size_usd,
+        extreme_book_size_usd,
+
+        -- Dates / Timestamps --
+        reporting_month
+
+    from
+        calculation
+)
+
+select *
+
+from final
