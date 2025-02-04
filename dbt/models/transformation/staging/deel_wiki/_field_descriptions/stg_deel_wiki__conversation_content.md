@@ -151,3 +151,11 @@ Name of the agent.
 {% docs deel_wiki_conversation_content__is_negative_feedback %}
 Flags if the feedback is negative.
 {% enddocs %}
+
+{% docs deel_wiki_conversation_content__is_difm %}
+Flags if the conversation is associated with a "do it for me" workflow, allowing AI to take actions for the user.
+{% enddocs %}
+
+{% docs deel_wiki_conversation_content__difm_workflow %}
+Name of the "do it for me" workflow.
+{% enddocs %}

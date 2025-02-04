@@ -93,6 +93,7 @@ final as (
         messages.answer,
         messages.message_type,
         messages.answer_type,
+        messages.difm_workflow,
         messages.feedback_status,
         messages.feedback,
         messages.feedback_group,
@@ -119,8 +120,12 @@ final as (
         messages.answer_generation_cost,
         messages.cost_per_query,
         messages.escalation_score,
-        row_number() over (partition by conversations.conversation_id order by messages.created_at) as conversation_content_rank,
-        row_number() over (partition by conversations.conversation_id order by messages.created_at desc) as conversation_content_rank_desc,
+        row_number()
+            over (partition by conversations.conversation_id, messages.message_type order by messages.created_at)
+            as conversation_content_rank,
+        row_number()
+            over (partition by conversations.conversation_id, messages.message_type order by messages.created_at desc)
+            as conversation_content_rank_desc,
 
         -- Booleans
         messages.is_negative_feedback,
@@ -128,6 +133,7 @@ final as (
         messages.is_question_answered,
         messages.is_gpt_type_advanced,
         messages.is_answer_cached,
+        messages.is_difm,
         iff(conversations.user_type = 'DEEL_EVERYWHERE', chat_support_tags.is_product_interest, message_tags.is_product_interest)
             as is_product_interest,
         message_tags.is_message_tagged,
