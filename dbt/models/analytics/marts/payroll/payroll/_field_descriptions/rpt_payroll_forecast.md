@@ -1,4 +1,3 @@
-
 # rpt_payroll_forecast
 
 {% docs rpt_payroll_forecast__unique_key %}
@@ -103,4 +102,56 @@ Fact value for liabilities
 
 {% docs rpt_payroll_forecast__liabilities_predict_with_g2n %}
 Predicted value for liabilities. When data with g2n for the cycle available and approved, it's g2n value.
+{% enddocs %}
+
+{% docs rpt_payroll_forecast__base_salary_predict_usd %}
+Predict value for the base salary (contract salary) in USD
+{% enddocs %}
+
+{% docs rpt_payroll_forecast__base_salary_fact_usd %}
+Fact value for the base salary (contract salary) in USD. The amount that we calculate for the contract in G2N. 
+{% enddocs %}
+
+{% docs rpt_payroll_forecast__base_salary_predict_with_g2n_usd %}
+Predict value for the base salary (contract salary) in USD. When data with g2n for the cycle available and approved, it's g2n value.
+{% enddocs %}
+
+{% docs rpt_payroll_forecast__gross_pay_predict_usd %}
+Predict value for the gross pay (including gross base salary, gross bonuses and other payments) in USD
+{% enddocs %}
+
+{% docs rpt_payroll_forecast__gross_pay_fact_usd %}
+Fact value for the gross pay (including gross base salary, gross bonuses and other payments) in USD
+{% enddocs %}
+
+{% docs rpt_payroll_forecast__gross_pay_predict_with_g2n_usd %}
+Predict value for the gross pay (including gross base salary, gross bonuses and other payments) in USD. When data with g2n for the cycle available and approved, it's g2n value. 
+{% enddocs %}
+
+{% docs rpt_payroll_forecast__net_pay_predict_usd %}
+Predict value for the net pay (including net base salary, net bonuses and other payments) in USD
+{% enddocs %}
+
+{% docs rpt_payroll_forecast__net_pay_fact_usd %}
+Fact value for the net pay (including net base salary, net bonuses and other payments) in USD
+{% enddocs %}
+
+{% docs rpt_payroll_forecast__net_pay_predict_with_g2n_usd %}
+Predict value for the net pay (including net base salary, net bonuses and other payments) in USD. When data with g2n for the cycle available and approved, it's g2n value.
+{% enddocs %}
+
+{% docs rpt_payroll_forecast__liabilities_predict_usd %}
+Predicted value for liabilities in USD
+{% enddocs %}
+
+{% docs rpt_payroll_forecast__liabilities_fact_usd %}
+Fact value for liabilities in USD
+{% enddocs %}
+
+{% docs rpt_payroll_forecast__liabilities_predict_with_g2n_usd %}
+Predicted value for liabilities in USD. When data with g2n for the cycle available and approved, it's g2n value.
+{% enddocs %}
+
+{% docs rpt_payroll_forecast__median_fx_rate %}
+Currency exchange rate
 {% enddocs %}

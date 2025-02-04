@@ -11,7 +11,34 @@
 }}
 
 with eor_gp_base_forecast as (
-    select *
+    select
+        unique_key,
+        legal_entity_id,
+        organization_id,
+        salary_expected_pay_date,
+        active_month,
+        liability_expected_pay_date,
+        contract_id,
+        contract_oid,
+        start_date,
+        end_date,
+        country,
+        salary_currency,
+        admin_dash_link,
+        contract_type_main,
+        median_fx_rate,
+        base_salary_predict,
+        base_salary_fact,
+        base_salary_predict_with_g2n,
+        gross_pay_predict,
+        gross_pay_fact,
+        gross_pay_predict_with_g2n,
+        net_pay_predict,
+        net_pay_fact,
+        net_pay_predict_with_g2n,
+        liabilities_predict,
+        liabilities_fact,
+        liabilities_predict_with_g2n
     from {{ ref('rpt_payroll_forecast') }}
 ),
 

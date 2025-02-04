@@ -65,6 +65,15 @@ salary_change_log as (
     qualify employment_term_effective_date_end != employment_term_effective_date
 ),
 
+last_payment_currency as (
+    select beneficiary_id as contract_oid
+        , execution_date
+        , currency
+    from analytics.payments.fact_payment_requests
+    where status = 'COMPLETED'
+    qualify row_number() over (partition by contract_oid order by execution_date desc) = 1
+),
+
 contracts_joined as (
     select
         dd.date as active_date,
@@ -217,7 +226,7 @@ final_predict as (
         f.country,
         f.admin_dash_link,
         f.salary,
-        f.salary_currency,
+        coalesce(lpc.currency, f.salary_currency) as salary_currency,
         f.cl_annual_salary,
         f.contract_type_main,
         f.is_active_day,
@@ -254,6 +263,18 @@ final_predict as (
             on f.country = country_tax_rate.country
         left join bonuses_per_contract
             on f.contract_oid = bonuses_per_contract.contract_oid
+        left join last_payment_currency lpc
+            on lpc.contract_oid = f.contract_oid
+),
+
+forex as (
+    select
+        date_trunc('month', conversion_date) as conversion_month
+        , from_currency
+        , to_currency
+        , median(fx_rate) as median_fx_rate
+    from {{ ref('int_forex') }}
+    group by all
 )
 
 select
@@ -271,20 +292,36 @@ select
     fp.salary_currency,
     fp.admin_dash_link,
     fp.contract_type_main,
+    f.median_fx_rate,
     sum(fp.base_salary_predict) as base_salary_predict,
+    sum(fp.base_salary_predict) / f.median_fx_rate as base_salary_predict_usd,
     sum(fp.base_salary_fact) as base_salary_fact,
+    sum(fp.base_salary_fact) / f.median_fx_rate as base_salary_fact_usd,
     sum(fp.base_salary_predict_with_g2n) as base_salary_predict_with_g2n,
+    sum(fp.base_salary_predict_with_g2n) / f.median_fx_rate as base_salary_predict_with_g2n_usd,
     sum(fp.gross_pay_predict) as gross_pay_predict,
+    sum(fp.gross_pay_predict) / f.median_fx_rate as gross_pay_predict_usd,
     sum(fp.gross_pay_fact) as gross_pay_fact,
+    sum(fp.gross_pay_fact) / f.median_fx_rate as gross_pay_fact_usd,
     sum(fp.gross_pay_predict_with_g2n) as gross_pay_predict_with_g2n,
+    sum(fp.gross_pay_predict_with_g2n) / f.median_fx_rate as gross_pay_predict_with_g2n_usd,
     sum(fp.net_pay_predict) as net_pay_predict,
+    sum(fp.net_pay_predict) / f.median_fx_rate as net_pay_predict_usd,
     sum(fp.net_pay_fact) as net_pay_fact,
+    sum(fp.net_pay_fact) / f.median_fx_rate as net_pay_fact_usd,
     sum(fp.net_pay_predict_with_g2n) as net_pay_predict_with_g2n,
+    sum(fp.net_pay_predict_with_g2n) / f.median_fx_rate as net_pay_predict_with_g2n_usd,
     sum(fp.liabilities_predict) as liabilities_predict,
+    sum(fp.liabilities_predict) / f.median_fx_rate as liabilities_predict_usd,
     sum(fp.liabilities_fact) as liabilities_fact,
-    sum(fp.liabilities_predict_with_g2n) as liabilities_predict_with_g2n
+    sum(fp.liabilities_fact) / f.median_fx_rate as liabilities_fact_usd,
+    sum(fp.liabilities_predict_with_g2n) as liabilities_predict_with_g2n,
+    sum(fp.liabilities_predict_with_g2n) / f.median_fx_rate as liabilities_predict_with_g2n_usd
 from final_predict as fp
     left join {{ ref('int_contracts') }} as c
         on fp.contract_id = c.contract_id
+    left join forex as f
+        on f.conversion_month = fp.active_month
+            and f.to_currency = fp.salary_currency
 group by all
 order by 1, 2, 3

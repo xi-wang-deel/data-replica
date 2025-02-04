@@ -115,6 +115,58 @@ models:
       - name: liabilities_predict_with_g2n
         description: |
           {{ doc("rpt_payroll_forecast__liabilities_predict_with_g2n") }}
+
+      - name: base_salary_predict_usd
+        description: |
+          {{ doc("rpt_payroll_forecast__base_salary_predict_usd") }}
+
+      - name: base_salary_fact_usd
+        description: |
+          {{ doc("rpt_payroll_forecast__base_salary_fact_usd") }}
+
+      - name: base_salary_predict_with_g2n_usd
+        description: |
+          {{ doc("rpt_payroll_forecast__base_salary_predict_with_g2n_usd") }}
+
+      - name: gross_pay_predict_usd
+        description: |
+          {{ doc("rpt_payroll_forecast__gross_pay_predict_usd") }}
+
+      - name: gross_pay_fact_usd
+        description: |
+          {{ doc("rpt_payroll_forecast__gross_pay_fact_usd") }}
+
+      - name: gross_pay_predict_with_g2n_usd
+        description: |
+          {{ doc("rpt_payroll_forecast__gross_pay_predict_with_g2n_usd") }}
+
+      - name: net_pay_predict_usd
+        description: |
+          {{ doc("rpt_payroll_forecast__net_pay_predict_usd") }}
+
+      - name: net_pay_fact_usd
+        description: |
+          {{ doc("rpt_payroll_forecast__net_pay_fact_usd") }}
+
+      - name: net_pay_predict_with_g2n_usd
+        description: |
+          {{ doc("rpt_payroll_forecast__net_pay_predict_with_g2n_usd") }}
+
+      - name: liabilities_predict_usd
+        description: |
+          {{ doc("rpt_payroll_forecast__liabilities_predict_usd") }}
+
+      - name: liabilities_fact_usd
+        description: |
+          {{ doc("rpt_payroll_forecast__liabilities_fact_usd") }}
+
+      - name: liabilities_predict_with_g2n_usd
+        description: |
+          {{ doc("rpt_payroll_forecast__liabilities_predict_with_g2n_usd") }}
+
+      - name: median_fx_rate
+        description: |
+          {{ doc("rpt_payroll_forecast__median_fx_rate") }}
           
           
 
