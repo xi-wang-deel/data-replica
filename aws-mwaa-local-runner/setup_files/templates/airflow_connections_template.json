@@ -1,0 +1,58 @@
+{
+    "s3_conn": {
+      "conn_type": "s3",
+      "description": "",
+      "host": "",
+      "login": "",
+      "password": null,
+      "schema": "",
+      "port": null,
+      "extra": {
+            "aws_access_key_id": "", 
+            "aws_secret_access_key": ""
+          }
+    },
+    "slack_conn": {
+      "conn_type": "http",
+      "description": "https://hooks.slack.com/services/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",
+      "host": "https://hooks.slack.com/services",
+      "login": "",
+      "password": null,
+      "schema": "",
+      "port": null,
+      "extra": ""
+    },
+    
+    "snowflake_conn": {
+      "conn_type": "snowflake",
+      "description": "",
+      "login": "$EMAIL",
+      "password": "$PASSPHRASE",
+      "schema": "API",
+      "extra": {
+        "account": "dd28057",
+        "region": "eu-west-1",
+        "warehouse": "DEV",
+        "database": "DEV_RAW",
+        "role": "DEVELOPER",
+        "insecure_mode": false,
+        "private_key_file": "/usr/local/deel_user_files/rsa_snowflake_key.p8"
+      }
+    },
+    "snowflake_load_conn": {
+      "conn_type": "snowflake",
+      "description": "",
+      "login": "$EMAIL",
+      "password": "$PASSPHRASE",
+      "schema": "API",
+      "extra": {
+        "account": "dd28057",
+        "region": "eu-west-1",
+        "warehouse": "DEV",
+        "database": "DEV_RAW",
+        "role": "DEVELOPER",
+        "insecure_mode": false,
+        "private_key_file": "/usr/local/deel_user_files/rsa_snowflake_key.p8"
+    }
+  }
+}

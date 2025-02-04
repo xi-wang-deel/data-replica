@@ -10,53 +10,82 @@ The CLI builds a Docker container image locally that’s similar to a MWAA produ
 
 ## Pre-requisites
 
-We use colima in place for docker desktop. To install colima
+Before running the setup scripts, make sure:
 
-- if installed, move docker desktop to bin to unistall both docker desktop and docker CLI.
-- if you have brew installed, run `brew list`  in the terminal and run `brew uninstall <formula_name>`
-- install Rancher
+- if installed wihthout brew, move docker desktop to bin to unistall both docker desktop and docker CLI.
+- Generate a rsa key to connect to Snowflake. See [guide](https://docs.snowflake.com/en/user-guide/key-pair-auth) on how to generate one and add to your user. (Only users with the SECURITYADMIN role or higher can alter a user.)
 
-```bash
-brew install --cask rancher
-```
+## MWAA Local Setup Script
 
+The `mwaa-local-setup.py` script is designed to simplify the initial setup of your local MWAA environment. This script automates the configuration of necessary connections and variables required for running Apache Airflow locally.
 
-- install docker-compose
+#### How to Use
 
-```bash
-brew install docker-compose 
-```
+The script is executed in 2 stages: One to setup the docker environment and another to setup Airflow related configs.
 
-- start colima. Run the command below to start colima with the specified architecture, vm type, compute, and ram units.
+#### Setup Docker Environment
 
-```bash
-colima start --arch aarch64 --vm-type=vz --vz-rosetta --cpu 4 --memory 6
-```
+This script will setup the Docker environment and generate a `.env` file with all the required environment variables.
 
-- ensure dbt profile file existing in ``~/.dbt/profiles.yml``
-- ensure snowflake key in ``~/rsa_snowflake_key.p8``. See [guide](https://docs.snowflake.com/en/user-guide/key-pair-auth) on how to generate one and add to your user. (Only users with the SECURITYADMIN role or higher can alter a user.)
-- ensure you have a `.env` file in the root data project folder. in the file, add the following variables
+1. **Navigate to the Script Location**: Ensure you are in the `aws-mwaa-local-runner` directory.
+2. **Run the Script**: Execute the script using Python.
 
 ```bash
-EMAIL=replace_with_your_deel_email
-PARAPHRASE=replace_with_paraphrase_for_snowflake_key_generated_above
-SLACK_AIRFLOW_TOKEN=get_this_from_aws_secrets
-
-# env vars for dbt -> Snowflake connection
-SNOWFLAKE_ACCOUNT=dd28057.eu-west-1
-SNOWFLAKE_DBT_USER=<your email>
-SNOWFLAKE_DBT_USER_PRIVATE_KEY=$(cat <PATH TO YOUR SNOWFLAKE PRIVATE KEY>)
-SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE=<YOUR PRIVATE KEY PASSPHRASE>
+python mwaa-local-setup.py setup_docker
 ```
+
+3. **Enable VirtioFS, VZ, and VZ Option**: Once the script completes, open Rancher Desktop, go to the preferences, and enable VirtioFS, VZ, and VZ Option under the Virtual Machine section (Check both the Volumes and Emulation tabs).
+   Also, disable Kubernetes under the Kubernetes section. After you apply the changes, Rancher will restart its services.
+   Wait until they're up and running.
+4. **Setup the .env file**: Open the .env file located in the repo's root folder, and fill out the user inputs section (EMAIL, PASSPHRASE and QUERY_TAG).
+
+#### Steup Airflow
+
+Once the Docker environment setup is complete, it's time to setup Airflow.
+The script will build the airflow image, setup the airflow connections, variables and the dbt profile.
+
+1. **Navigate to the Script Location**: Ensure you are in the `aws-mwaa-local-runner` directory.
+2. **Run the Script**: Execute the script using Python.
+
+```bash
+python mwaa-local-setup.py setup_airflow
+```
+
+Let the script complete and hopefully you now have a local airflow instance ready to be used!
+
+You can check all generated files in `aws-mwaa-local-runner/deel-airflow`.
 
 ## Get started
 
+To run the airflow container we will use the `mwaa-local-env` CLI app.
+Make sure that you're on the `aws-mwaa-local-runner` folder, before running the below commands.
+
+**To start the container**:
+
 ```bash
-cd aws-mwaa-local-runner;
-./mwaa-local-env --help
+./mwaa-local-env start
 ```
 
-### Step zero: Setup AWS SSO
+**To stop the container**
+
+Press `control+c` in the terminal window where the container is running.
+
+**To Build the image**
+
+**Note**: You only need to re-build the image, if changes are made to it or you've made changed your Docker environment.
+It takes several minutes to build the Docker image locally. Ensure you are not connected to the VPN, otherwise you will encounter download issues.
+
+```bash
+./mwaa-local-env build-image
+```
+
+**See all available commands**
+
+```bash
+./mwaa-local-env help
+```
+
+**Setup AWS SSO**
 
 Go to AWS SSO on https://deel-sso.awsapps.com/start/ and click ``DEV`` account.
 Choose ``Data`` role from options and click on ``Access Keys``
@@ -70,54 +99,6 @@ AWS_SESSION_TOKEN=???
 
 It will recreate the container again and refresh the access keys.
 Usually token expires within 12-24 hours.
-
-### Step one: profile_docker file
-
-create ``~/.dbt/profiles_docker.yml`` with the following contents. Replace the placeholders "< >" with your info. If you're a member of the Data Platform Team, change the role to `PLATFORM_DEVELOPER`
-
-```
-snowflake:
-  target: transformation
-  outputs:
-    transformation:
-      &snowflake-common
-      type: snowflake
-      account: '{{ env_var(''SNOWFLAKE_ACCOUNT'') }}'
-      user: '{{ env_var(''SNOWFLAKE_DBT_USER'') }}'
-      role: DEVELOPER
-      private_key: '{{ env_var(''SNOWFLAKE_DBT_USER_PRIVATE_KEY'') }}'
-      private_key_passphrase: '{{ env_var(''SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE'') }}'
-      database: DEV_TRANSFORMATION
-      warehouse: DEV
-      schema: dbt
-      threads: 3
-      client_session_keep_alive: False
-      query_tag: dbt_<YOUR_NAME>
-
-    analytics:
-      <<: *snowflake-common
-      database: DEV_ANALYTICS
-```
-
-### Step two: Building the Docker image
-
-Build the Docker container image using the following command:
-
-```bash
-./mwaa-local-env build-image
-```
-
-**Note**: it takes several minutes to build the Docker image locally. Ensure you are not connected to the VPN, otherwise you will encounter download issues.
-
-### Step three: Running Apache Airflow
-
-#### Local runner
-
-Runs a local Apache Airflow environment that is a close representation of MWAA by configuration.
-
-```bash
-./mwaa-local-env start
-```
 
 ### Note
 

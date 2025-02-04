@@ -40,7 +40,7 @@ services:
               source: "../../airflow/startup.sh"
               target: "/usr/local/airflow/startup/startup.sh"
             - type: bind
-              source: "~/.dbt/profiles.yml"
+              source: "../deel-airflow/profiles_docker.yml"
               target: "/usr/local/airflow/dbt/profiles.yml"
             - type: bind
               source: "~/rsa_snowflake_key.p8"

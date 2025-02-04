@@ -1,0 +1,99 @@
+{
+    "airflow_env": "local",
+    "airflow_version": "2.10.3",
+    "is_prod": false,
+    "DATADOG_FILES_READ_LIMIT": 10,
+    "DATADOG_FILES_S3_PREFIX": "staging/datadog",
+    "DATADOG_V2_FILES_S3_PREFIX": "staging/datadog_v2",
+    "OBSOLETE_MODELS_EXCEPTIONS": "dim_date, fact_inbound_leads_attribution, fact_inbound_leads, fact_outbound_leads, gtm_funnel_action_date, heap_website_sessions, hubspot_email_campaigns, multi_channel_overview_country_dashboard, paid_performance, resource_downloads_attribution, salesforce_campaigns, deel_hr_demos_w_mkt_touchpoints, fact_heap_sessions,\r\nbase_sessions, events, fact_heap_events, growth_demos_booked, growth_tools_events, hris_upselling_heap_events, fact_api_tracking, salesforce_model, dim_partnerships_manager, organization_access_entitlements, fact_organization_activity",
+    "SALESFORCE_Account_Product_Insights__c_account_product_insights_LAST_UPDATE": "2025-01-28 04:13:58.387000",
+    "SALESFORCE_Account_accounts_LAST_UPDATE": "2025-01-28 03:52:00.039000",
+    "SALESFORCE_Account_accounts_organizations_LAST_UPDATE": "2025-01-28 03:07:44.766000",
+    "SALESFORCE_Account_accounts_organizations_nulls_LAST_UPDATE": "2025-01-28 03:07:44.766000",
+    "SALESFORCE_CrossSellEligibility__c_cross_sell_eligibility_LAST_UPDATE": "2025-01-28 03:50:49.510000",
+    "SALESFORCE_LAST_UPDATE": {
+        "legal_entities": "2024-11-29 22:20:48.588000+00:00"
+    },
+    "SALESFORCE_LegalEntity__c_legal_entities_LAST_UPDATE": "2025-01-28 02:01:32.196000",
+    "SALESFORCE_Referral__c_referral_LAST_UPDATE": "2025-01-28 04:02:31.470000",
+    "SIMPLESET_WORKERS": 2,
+    "VITALLY_API_NOTES_COUNT": 35,
+    "airflow_db_cleanup__max_db_entry_age_in_days": 8,    
+    "attribution_snapshot_key": {
+        "SF_ACCOUNTS_SNAPSHOT": "ACCOUNT_ID",
+        "SF_CONTACTS_SNAPSHOT": "CONTACT_ID",
+        "SF_LEADS_SNAPSHOT": "LEAD_ID",
+        "SF_OPPORTUNITIES_SNAPSHOT": "OPPORTUNITY_ID",
+        "SF_USERS_SNAPSHOT": "USER_ID"
+    },
+    "audit_db_credentials": {
+        "application_name": "airflow_audit_db_cdc",
+        "database": "audit",
+        "host": "audit.deel.technology",
+        "password": "",
+        "port": "5432",
+        "user": "data_automation_ro"
+    },
+    "dags_home": "/usr/local/airflow/dags/",
+    "dbt_core_deel_databases_escalate": {
+        "channel": "slack_data-team_conn",
+        "message": ":red_circle: <https://6927c014-c98b-4293-b4e8-90de349e0ea6-vpce.c4.eu-west-1.airflow.amazonaws.com/tree?dag_id=deel_databases|deel_databases> job have encountered an issue.\nPlease look into the issue on priority basis.",
+        "threshold": 2
+    },
+    "dbt_home": "/usr/local/airflow/dbt/",
+    "dbt_hourly_tags": "snapshot,transform,fintech,product,eor,business_control,revenue,vitally",
+    "dbt_snapshot_key": {
+       
+    },
+    "delete_dups_query": "",
+    "delete_dups_zendesk_metrics_events": "",
+    "disable_dag_policies": false,
+    "fixer_key": "",
+    "health_care_provider_config": [],
+    "is_old_airflow": false,
+    "jira_api_bf_audit_logs_start_dt": "",
+    "jira_api_user_cursor": "",
+    "long_queries_dict": {
+        "name": "TRANSFORMING",
+        "threshold": "30"
+    },
+    "playvox_reload_tables": "",
+    "s3-bucket-dbt-docs": "deel-dbt-docs-dev",
+    "s3_bucket": "deel-data-dev",
+    "s3_dbt_folder": "dbt_docs",
+    "s3_ftp_folder": "archives/ftp_files",
+    "s3_manifest_version_id": "",
+    "sandbox_env_config": {
+        "databases": [
+            "TRANSFORMATION",
+            "ANALYTICS",
+            "OUTBOUND_INTEGRATIONS",
+            "PEOPLE_ANALYTICS",
+            "DATA_SCIENCE"
+        ],
+        "manual_config": false,
+        "prefixes": [
+           
+        ]
+    },
+    "sentry_dsn": "",
+    "simplesat_api_bf_responses_start_dt": "",
+    "simplesat_api_refresh": false,
+    "snowflake_dev_dbs": "transformation,analytics,outbound_integrations,raw,people_analytics",
+    "snowflake_drop_db_exceptions": "PR3255_ANALYTICS",
+    "snowflake_grant_dbs": {
+        "analytics": "transformer,reporter,developer,REV_OPS,RESTRICTED,PUBLIC,ml,LOADER,CLONER",
+        "outbound_integrations": "transformer,reporter,developer,INTEGRATION_ROLE,PUBLIC,CLONER",
+        "raw": "loader,cloner,reporter,developer,public,ml,RESTRICTED,REV_OPS,TRANSFORMER",
+        "transformation": "transformer,reporter,developer,REV_OPS,RESTRICTED,PUBLIC,ml,LOADER,CLONER"
+    },
+    "speedcurve_urls": 3972352,
+    "sql_home": "/usr/local/airflow/dags/sql",
+    "typeform_api_refresh": false,
+    "vitally_api_refresh": false,
+    "vitally_api_refresh_notes": false,
+    "vitally_api_request_limit": 1000,
+    "zendesk_api_rerun_ticket_id": "",
+    "zendesk_jira_full_load": "",
+    "zendesk_metric_events_start_time": 1738146709
+}

@@ -22,8 +22,7 @@ services:
             - LOAD_EX=n
             - EXECUTOR=Local
             - AIRFLOW__CORE__SQL_ALCHEMY_CONN=postgresql+psycopg2://airflow:airflow@postgres:5432/airflow # this is to make the airflow cli to work (sqllite too old error
-            - PARAPHRASE=${PARAPHRASE}
-            - PASSPHRASE=${PASSPHRASE}
+            
         logging:
             options:
                 max-size: 10m
@@ -39,7 +38,7 @@ services:
               source: "../../airflow/dev_startup.sh"
               target: "/usr/local/airflow/startup/startup.sh"
             - type: bind
-              source: "~/.dbt/profiles_docker.yml"
+              source: "../deel-airflow/profiles_docker.yml"
               target: "/usr/local/airflow/dbt/profiles.yml"
             - type: bind
               source: "~/rsa_snowflake_key.p8"
@@ -56,4 +55,5 @@ services:
             timeout: 30s
             retries: 3
         env_file:
-            - ./config/.env.localrunner
+            #- ./config/.env.localrunner
+            - ../../.env

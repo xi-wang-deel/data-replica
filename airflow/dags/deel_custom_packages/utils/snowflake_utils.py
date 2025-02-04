@@ -49,15 +49,15 @@ def snowflake_connection(
     airflow_env = Variable.get("airflow_env", "local")
 
     if airflow_env == "local" and snowflake_config:
-        key_path = snowflake_extra["private_key"]
-        passphrase = snowflake_extra["passphrase"]
+        key_path = snowflake_extra["private_key_file"]
+        passphrase = snowflake_config.password
         pk = get_private_key(key_path=key_path, passphrase=passphrase)
         config = {
             "user": snowflake_config.login,
             "account": snowflake_extra["account"] + "." + snowflake_extra["region"],
             "private_key": pk,
-            "role": snowflake_extra["extra__snowflake__role"],
-            "warehouse": snowflake_extra["extra__snowflake__warehouse"],
+            "role": snowflake_extra["role"],
+            "warehouse": snowflake_extra["warehouse"],
         }
     # TODO: Take all parameters from the snowflake config once the connection Secrets back end is setup.
     elif airflow_env == "dev":
