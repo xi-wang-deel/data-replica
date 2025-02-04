@@ -141,7 +141,25 @@ view: dim_invoice_attributes {
     description: "Flags if the payment statement is paid through a transaction using alviere"
   }
 
-  dimension_group: first_due_date {
+  dimension: is_first_time_parent_invoice_per_client {
+    type: yesno
+    sql: ${TABLE}.is_first_time_parent_invoice_per_client ;;
+    description: "Whether or not the (parent) invoice is the first parent invoice for a given client"
+  }
+
+  dimension: client_balance_transactions_amount {
+    type: number
+    sql: ${TABLE}.client_balance_transactions_amount ;;
+    description: "The amount of invoice paid using client balance"
+  }
+
+  dimension: pdf_document_label {
+    description: "The document label id that is displayed on the invoice PDF, in the format 'INV-XXXX-XXXXXX'"
+    type: string
+    sql: ${TABLE}."INVOICE_PDF_DOCUMENT_LABEL" ;;
+  }
+
+  dimension_group: first_due {
     type: time
     timeframes: [
       raw,
@@ -154,6 +172,21 @@ view: dim_invoice_attributes {
     ]
     sql: ${TABLE}.first_due_date ;;
     description: "First date the invoice was due at"
+  }
+
+  dimension_group: first_child_due {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_child_due_date ;;
+    description: "Min child invoice due date for the parent invoice"
   }
 
 #}

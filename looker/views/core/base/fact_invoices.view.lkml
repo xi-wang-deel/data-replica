@@ -218,12 +218,6 @@ view: fact_invoices {
     sql: ${TABLE}."FILENAME" ;;
   }
 
-  dimension: pdf_document_label {
-    description: "The document label id that is displayed on the invoice PDF, in the format 'INV-XXXX-XXXXXX'"
-    type: string
-    sql: ${TABLE}."INVOICE_PDF_DOCUMENT_LABEL" ;;
-  }
-
   dimension: po_number {
     label: "Purchase Order (PO)"
     description: "Purchase Order attached to the invoice, or PO number attached to the contract of the invoice, if the invoice PO does not exist"
@@ -236,23 +230,6 @@ view: fact_invoices {
     description: "The reason for the invoice being a GP one-off invoice, if the invoice is a GP one-off invoice"
     type: string
     sql: ${TABLE}."GP_ONE_OFF_INVOICE_REASON" ;;
-  }
-
-  dimension_group: first_due {
-    description: "First due date of the invoice"
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      week_of_year,
-      month,
-      quarter,
-      year
-    ]
-    group_label: "Due dates"
-    sql: CAST(${TABLE}."FIRST_DUE_DATE" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: last_due {
@@ -288,23 +265,6 @@ view: fact_invoices {
     sql: CAST(${TABLE}."DUE_DATE" AS TIMESTAMP_NTZ) ;;
   }
 
-  dimension_group: first_child_due {
-    description: "timestamp when invoice is due"
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      week_of_year,
-      month,
-      quarter,
-      year
-    ]
-    group_label: "Due dates"
-    sql: CAST(${TABLE}."FIRST_CHILD_DUE_DATE" AS TIMESTAMP_NTZ) ;;
-  }
-
   dimension: fx_rate {
     description: "FX rate used for invoice amount"
     type: number
@@ -334,12 +294,6 @@ view: fact_invoices {
     description: "if invoice was early paid to contractor"
     type: yesno
     sql: ${TABLE}."IS_EARLY_PAID" ;;
-  }
-
-  dimension: is_eor_invoice {
-    description: "Whether or not the invoice is an EOR-related invoice"
-    type: yesno
-    sql: ${TABLE}."IS_EOR_INVOICE" ;;
   }
 
   dimension: is_paid_to_contractor {
@@ -713,12 +667,6 @@ view: fact_invoices {
     sql: ${TABLE}."SAAS_FEES_CONTRACT_ID" ;;
   }
 
-  dimension: saas_fees_contract_type {
-    description: "Contract type associated with SaaS fees, attached to the invoice"
-    type: string
-    sql: ${TABLE}."SAAS_FEES_CONTRACT_TYPE" ;;
-  }
-
   dimension_group: saas_fee_service_report_period {
     description: "Reporting period for SaaS fee service report associated with the invoice"
     type: time
@@ -875,16 +823,6 @@ view: fact_invoices {
     description: "Checks if due date is before overdue limit (current date - 15 days). For Non-NetX works on the child invoice level, for NetX on the parent invoice level"
   }
 
-  dimension: days_since_due_date {
-    group_label: "»Credit Control"
-    type: number
-    sql: case when ${payment_method_type} = 'pull' then datediff(day, coalesce(${first_child_due_time}, ${first_due_time}), coalesce(${paid_time}, current_timestamp()))
-              when ${payment_method_type} = 'push' and ${is_net_payment_terms} = false then datediff(day, coalesce(${first_child_due_time}, ${first_due_time}), coalesce(${money_received_time}, current_timestamp()))
-              when ${payment_method_type} = 'push' and ${is_net_payment_terms} = true then datediff(day, coalesce(${money_received_time}, current_timestamp()), ${due_date_time})
-              else datediff(day, ${due_date_time}, coalesce(${money_received_time}, current_timestamp())) end;; #separate logic for NetX requested in DR-14509
-    description: "Overdue limit for pending invoices"
-  }
-
   dimension: paid_or_current_date {
     group_label: "»Credit Control"
     type: date
@@ -912,20 +850,6 @@ view: fact_invoices {
              when ${child_days_since_due_date} <= 120 then '8. 91-120'
              when ${child_days_since_due_date} > 120 then '9. 121+' end;;
     description: "Buckets based on day diff between paid date/current date and due date."
-  }
-
-  dimension: product_category {
-    group_label: "»Credit Control"
-    type: string
-    sql: ${TABLE}.product_category;;
-    description: "Custom product category based on contract type or invoice type. This field mimics logic outlined in the admin credit control dashboard."
-  }
-
-  dimension: invoice_category {
-    group_label: "»Credit Control"
-    type: string
-    sql: ${TABLE}.invoice_category;;
-    description: "Custom invoice category based on invoice type. This field mimics logic outlined in the admin credit control dashboard."
   }
 
   dimension: is_issued_via_billing_service {
@@ -1267,46 +1191,6 @@ view: fact_invoices {
     sql: ${TABLE}."DOES_CREDIT_NOTE_AMOUNT_MATCH_MGMT_FEE";;
   }
 
-  dimension: was_remediated_before_payment {
-    type: yesno
-    description: "Flag for invoices that were remediated before payment"
-    sql:
-         case
-          when
-            ${type} = 'PAYMENT'
-            and ${status} = 'credited'
-            and ${skipped_reason} is not null
-            and ${is_parent_invoice} = FALSE
-            and ${admin_invoice_cycle_type} = 'cycle'
-          then true else false end ;;
-  }
-
-  dimension: was_remediated_after_payment {
-    type: yesno
-    description: "Flag for credit notes that were part of remediation after payment"
-    sql:
-         case
-          when ${type} = 'CREDIT_NOTE'
-            and ${refunded_invoice_type} = 'PAYMENT'
-            and ${is_parent_invoice} = FALSE
-            and ${admin_invoice_cycle_type} = 'cycle'
-            and ${credit_reason} is not null
-            and ${does_credit_note_amount_match_severance_accrual} = false
-            and ${does_credit_note_amount_match_mgmt_fee} = false
-          then true else false end ;;
-  }
-
-  dimension: was_remediated_before_or_after_payment {
-    type: yesno
-    description: "Flag for invoices/credit notes that were remediated before OR after payment"
-    sql:
-         case
-          when ${was_remediated_before_payment} = TRUE
-            or ${was_remediated_after_payment} = TRUE
-          then true else false
-        end ;;
-  }
-
   dimension: time_from_issued {
     description: "Days from when the invoice was issued to now"
     type: number
@@ -1365,16 +1249,6 @@ view: fact_invoices {
     sql: ${payment_method} not in ('stripe_card','transferwise','bank_transfer','mercury_wire');;
   }
 
-  dimension: days_paid_before_due {
-    description: "Days between the first_due_time and:
-                * for pull methods —> paid_time
-                * for push methods —> money_received_time"
-    type: number
-    sql: case when ${payment_method_type} = 'pull' then datediff(day, ${paid_time}, coalesce(${first_child_due_time}, ${first_due_time}))
-              when ${payment_method_type} = 'push' and ${is_net_payment_terms} = false then datediff(day, ${money_received_time}, coalesce(${first_child_due_time}, ${first_due_time}))
-              when ${payment_method_type} = 'push' and ${is_net_payment_terms} = true then datediff(day, ${money_received_time}, ${due_date_time}) end;; #separate logic for NetX requested in DR-14509
-  }
-
   dimension: days_money_received_after_issue {
     description: "Days between when the invoice was issued and money_received"
     type: number
@@ -1417,16 +1291,6 @@ view: fact_invoices {
           when datediff(day, ${issued_time}, ${paid_time}) < ${team.invoicereviewdays} then '2) early (during review period)'
           when datediff(day, ${issued_time}, ${paid_time}) = ${team.invoicereviewdays} then '3) on-time'
           else '4) late (review period ended)'
-        end ;;
-  }
-
-  dimension: days_paid_before_due_cutoff {
-    description: "Grouping category for days paid before due cutoff"
-    type: string
-    sql: case
-          when ${days_paid_before_due} > 0 then '1) before due date'
-          when ${days_paid_before_due} = 0 then '2) on due date'
-          else '3) after due date'
         end ;;
   }
 
@@ -1504,23 +1368,6 @@ view: fact_invoices {
     description: "The difference between processed_at and due_date in days (i.e., negative integer means invoice was processed before due date)."
   }
 
-  dimension: is_perfectly_paid_parent_invoice {
-    group_label: "»Parent invoice dimensions"
-    type: yesno
-    sql: case when (${automation_rule_id} > 0 or ${automation_rule_id} = -202) -- Automated
-            and ${days_paid_before_due} >= 0 -- On-time
-            and ${is_paid_with_correct_amount} = true -- With correct amount
-            then true else false end ;;
-    description: "Perfectly paid parent invoice = automated (automation_rule_id > 0 or -202), paid on time (money received at < due_date) and with correct amount (actual_amount_paid is null)"
-  }
-
-  dimension: is_paid_on_time {
-    group_label: "»Parent invoice dimensions"
-    type: yesno
-    sql: case when ${days_paid_before_due} >= 0 then true else false end ;;
-    description: "Payment initiated before < first_due_date (min due_date of child invoices)"
-  }
-
   dimension: is_automated {
     group_label: "»Parent invoice dimensions"
     type: yesno
@@ -1569,8 +1416,6 @@ view: fact_invoices {
       refunded_invoice_admin_dash_link,
       does_credit_note_amount_match_severance_accrual,
       does_credit_note_amount_match_mgmt_fee,
-      was_remediated_before_payment,
-      was_remediated_after_payment,
       amount,
       amount_usd,
       issued_date,
@@ -1660,14 +1505,6 @@ view: fact_invoices {
     drill_fields: [detail*]
   }
 
-  measure: count_not_late_paid {
-    description: "Count of invoices where days_paid_before_due >= 0"
-    type: count_distinct
-    sql: ${invoice_id};;
-    filters: [is_paid_on_time: "yes"]
-    drill_fields: [detail*]
-  }
-
   measure: count_with_corresponding_transactions {
     description: "Count of invoices that have correspongdin pay-in transaction(s)"
     type: count_distinct
@@ -1694,29 +1531,10 @@ view: fact_invoices {
     drill_fields: [detail*]
   }
 
-  measure: count_eor_invoices {
-    description: "Count of invoices where is_eor_invoice = Yes"
-    type: sum
-    sql: case
-          when ${is_eor_invoice} then 1
-          else 0
-        end;;
-    drill_fields: [detail*]
-  }
-
   measure: count_organizations {
     description: "Distinct count of organization_id"
     type: count_distinct
     sql: ${organization_id};;
-    drill_fields: [detail*]
-  }
-
-  measure: count_late_payer_organization {
-    description: "Distinct count of organization_id when days_paid_before_due < 0"
-    type: count_distinct
-    sql: case
-          when ${days_paid_before_due} < 0 then ${organization_id}
-        end;;
     drill_fields: [detail*]
   }
 
@@ -1727,28 +1545,10 @@ view: fact_invoices {
     drill_fields: [detail*]
   }
 
-  measure: count_late_payer_clients {
-    description: "Distinct count of clint_profile_id when days_paid_before_due < 0"
-    type: count_distinct
-    sql: case
-          when ${days_paid_before_due} < 0 then ${client_profile_id}
-        end;;
-    drill_fields: [detail*]
-  }
-
   measure: count_transactions {
     description: "Distinct count of transaction_id"
     type: count_distinct
     sql:  ${transaction_id};;
-    drill_fields: [detail*]
-  }
-
-  measure: count_late_paid_transactions {
-    description: "Distinct count of transaction_id when days_paid_before_due < 0"
-    type: count_distinct
-    sql: case
-          when ${days_paid_before_due} < 0 then ${transaction_id}
-        end;;
     drill_fields: [detail*]
   }
 
@@ -1766,29 +1566,6 @@ view: fact_invoices {
     filters: [is_full_credit_note: "Yes"]
     sql:case when ${is_full_credit_note} = 'Yes' then ${invoice_id} end;;
     drill_fields: [detail*]
-  }
-
-  measure: count_remediated_before_payment {
-    description: "Distinct count of invoices when was_remediated_before_payment = Yes"
-    type: count_distinct
-    filters: [was_remediated_before_payment: "Yes"]
-    sql:${invoice_id} ;;
-    drill_fields: [invoice_error_remediation_detail*]
-  }
-
-  measure: count_remediated_after_payment {
-    description: "Distinct count of refund_for invoice ids when was_remediated_after_payment = Yes"
-    type: count_distinct
-    filters: [was_remediated_after_payment: "Yes"]
-    sql:${refund_for} ;;
-    drill_fields: [invoice_error_remediation_detail*]
-  }
-
-  measure: sum_mediated_payment {
-    type: number
-    description: "This field is calculated as the sum of Remediated before payment + Remediated after payment fields."
-    sql:${count_remediated_before_payment} + ${count_remediated_after_payment};;
-    drill_fields: [invoice_error_remediation_detail*]
   }
 
   measure: count_on_time_netx_invoices {
@@ -1964,23 +1741,6 @@ view: fact_invoices {
     sql:  ${payment_amount_usd} ;;
   }
 
-  measure: count_perfectly_paid_invoices {
-    description: "Count of paid parent invoices that: automated, paid on-time and with actual amount = payment amount"
-    type: count_distinct
-    sql: ${invoice_id};;
-    filters: [is_perfectly_paid_parent_invoice: "yes"]
-    drill_fields: [detail*]
-  }
-
-  measure: pct_perfectly_paid_invoices {
-    group_label: "»Parent invoice measures"
-    type: number
-    sql: DIV0(${count_perfectly_paid_invoices}, ${count});;
-    drill_fields: [detail*]
-    value_format_name: percent_1
-    description: "% of paid parent invoices that: automated, paid on-time and with actual amount = payment amount"
-  }
-
   measure: pct_not_failed_invoices {
     group_label: "»Parent invoice measures"
     type: number
@@ -2006,15 +1766,6 @@ view: fact_invoices {
     drill_fields: [detail*]
     value_format_name: percent_1
     description: "% of paid parent invoices that paid with actual amount = payment amount"
-  }
-
-  measure: pct_on_time_paid_invoices {
-    group_label: "»Parent invoice measures"
-    type: number
-    sql: DIV0(${count_not_late_paid}, ${count});;
-    drill_fields: [detail*]
-    value_format_name: percent_1
-    description: "% of paid parent invoices that paid on-time"
   }
 
   measure: pct_with_corresponding_transactions_invoices {

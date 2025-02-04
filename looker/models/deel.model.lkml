@@ -541,12 +541,20 @@ explore: child_invoices {
     sql_where: ${parent_invoices.is_parent_invoice} = true ;;
   }
 
-  join: invoice_attributes {
+  join: invoice_attributes_child {
     from: dim_invoice_attributes
     type: left_outer
     relationship: one_to_one
-    sql_on: ${child_invoices.invoice_id} = ${invoice_attributes.invoice_id} ;;
+    sql_on: ${child_invoices.invoice_id} = ${invoice_attributes_child.invoice_id} ;;
   }
+
+  join: invoice_attributes_parent {
+    from: dim_invoice_attributes
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${parent_invoices.invoice_id} = ${invoice_attributes_child.invoice_id} ;;
+  }
+
 
   join: shield_msa_invoices {
     from: fact_invoices
