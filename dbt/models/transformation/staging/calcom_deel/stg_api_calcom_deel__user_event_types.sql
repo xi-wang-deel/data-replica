@@ -28,14 +28,14 @@ with final as (
         is_instant_event::boolean as is_instant_event,
 
         -- Dates
-        extracted_date,
+        extracted_date as data_extracted_at,
 
         -- Timestamps
         _audit_created_date as audit_created_at
 
     from {{ source('api', 'cal_user_event_types') }}
     --API Airflow ingest generates duplicates on each run
-    qualify row_number() over (partition by event_id order by audit_created_at desc) = 1
+    where data_extracted_at = (select max(extracted_date) from {{ source('api', 'cal_user_event_types') }})
 )
 
 select *

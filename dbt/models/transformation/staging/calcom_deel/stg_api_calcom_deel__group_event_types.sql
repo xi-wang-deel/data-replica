@@ -20,7 +20,7 @@ with final as (
         event_title,
         event_description,
         event_slug,
-        event_length,
+        event_length as event_length_minutes,
         membership_role,
         booker_url,
         profile as profile_identifier,
@@ -31,7 +31,7 @@ with final as (
         -- Booleans
 
         -- Dates
-        extracted_date,
+        extracted_date as data_extracted_at,
 
         -- Timestamps
         _audit_created_date as audit_created_at,
@@ -44,7 +44,7 @@ with final as (
     from {{ source('api', 'cal_group_event_types') }}
     where team_id is not null
     --API Airflow ingest generates duplicates on each run
-    qualify row_number() over (partition by event_id order by audit_created_at desc) = 1
+    and data_extracted_at = (select max(extracted_date) from {{ source('api', 'cal_group_event_types') }})
 )
 
 select *

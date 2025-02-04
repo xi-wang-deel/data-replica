@@ -53,6 +53,7 @@ user_group_event_bookings as (
         b.event_id,
         uge.parent_event_id,
         uge.team_id,
+        {{ dbt_utils.generate_surrogate_key(['b.event_id', 'b.started_at']) }} as slot_id,
 
         -- Strings
         uge.event_title,
@@ -70,6 +71,7 @@ user_group_event_bookings as (
         --Booleans uge.is_group_event,
         uge.is_group_event,
         uge.is_user_event,
+        true as is_slot_configured,
         true as is_booked,
 
         --Timestamps
@@ -93,6 +95,7 @@ booking_user_slot_events as (
         coalesce(ugeb.event_id, ues.event_id) as event_id,
         coalesce(ugeb.parent_event_id, ues.parent_event_id) as parent_event_id,
         coalesce(ugeb.team_id, ues.team_id) as team_id,
+        coalesce(ugeb.slot_id, ues.slot_id) as slot_id,
 
         -- Strings
         coalesce(ugeb.event_title, ues.event_title) as event_title,
@@ -110,6 +113,7 @@ booking_user_slot_events as (
         --Booleans
         coalesce(ugeb.is_group_event, ues.is_group_event) as is_group_event,
         coalesce(ugeb.is_user_event, ues.is_user_event) as is_user_event,
+        coalesce(ugeb.is_slot_configured, ues.is_slot_configured) as is_slot_configured,
         coalesce(ugeb.is_booked, false) as is_booked,
 
         --Timestamps
@@ -130,6 +134,7 @@ calculations as (
         event_id,
         parent_event_id,
         team_id,
+        slot_id,
 
         -- Strings
         event_title,
@@ -147,8 +152,9 @@ calculations as (
         --Booleans
         is_group_event,
         is_user_event,
+        is_slot_configured,
         is_booked,
-        coalesce(slot_start_at > current_timestamp() and is_booked = false, false) as is_slot_available,
+        coalesce(slot_start_at > current_timestamp() and is_booked = false and is_slot_configured = true, false) as is_slot_available,
         coalesce(
             is_slot_available
             and conditional_true_event(is_slot_available = true)
@@ -179,6 +185,36 @@ calculations as (
             = 1,
             false
         ) as is_event_first_available_slot,
+        coalesce(
+            is_slot_available
+            and conditional_true_event(is_slot_available = true)
+                over (
+                    partition by calcom_user_id
+                    order by slot_start_at desc
+                )
+            = 1,
+            false
+        ) as is_user_last_available_slot,
+        coalesce(
+            is_slot_available
+            and conditional_true_event(is_slot_available = true)
+                over (
+                    partition by calcom_user_id, event_id
+                    order by slot_start_at desc
+                )
+            = 1,
+            false
+        ) as is_user_event_last_available_slot,
+        coalesce(
+            is_slot_available
+            and conditional_true_event(is_slot_available = true)
+                over (
+                    partition by event_id
+                    order by slot_start_at desc
+                )
+            = 1,
+            false
+        ) as is_event_last_available_slot,
 
         --Timestamps
         slot_start_at,
@@ -213,6 +249,7 @@ final as (
         --Booleans
         is_group_event,
         is_user_event,
+        is_slot_configured,
         is_booked,
         is_slot_available,
         is_user_first_available_slot,

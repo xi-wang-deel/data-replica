@@ -16,18 +16,20 @@ with final as (
         event_id,
 
         -- Strings
-        to_char(to_timestamp(time, 'YYYY-MM-DD"T"HH24:MI:SS.FF3"Z"'), 'YYYY-MM-DD HH24:MI:SS.FF3') as slot_time,
         _audit_created_by as created_by_user,
+        to_char(date_trunc(minute, to_timestamp_tz(time)), 'HH24:MI:SS') as slot_hour_minute,
+
         -- Dates
         date as slot_date,
-        extracted_date as data_extracted_date,
+        extracted_date as data_extracted_at,
 
         -- Timestamps
+        date_trunc(minute, to_timestamp_tz(time)) as slot_start_at,
         _audit_created_date as audit_created_at
 
     from {{ source('api', 'cal_slots') }}
     --API Airflow ingest generates duplicates on each run
-    qualify row_number() over (partition by slot_unique_id order by audit_created_at desc) = 1
+    where data_extracted_at = (select max(extracted_date) from {{ source('api', 'cal_slots') }})
 )
 
 select *

@@ -9,23 +9,26 @@
   )
 }}
 
+-- CTE to select all slots from the staging table
 with slots as (
     select *
     from {{ ref('stg_api_calcom_deel__slots') }}
 ),
 
+-- CTE to select user events that are not instant events
 user_events as (
     select *
     from {{ ref('stg_api_calcom_deel__user_event_types') }}
     where is_instant_event = false
 ),
 
+-- CTE to select all group events from the staging table
 group_events as (
     select *
     from {{ ref('stg_api_calcom_deel__group_event_types') }}
-
 ),
 
+-- CTE to join group events with their associated users
 group_events_users as (
     select
         -- IDs
@@ -59,13 +62,34 @@ group_events_users as (
 
 ),
 
-slots_group_user_events as (
+min_max_slot_date as (
+    select
+        min(slot_date) as min_slot_date,
+        dateadd(month, 1, current_date()) as max_slot_date
+    from slots
+
+),
+
+-- CTE to generate a date dimension table within the slot date range
+dim_date as (
+    select 
+        dd.date,
+        to_timestamp_tz(date) as date_time
+    from {{ ref('int_date') }} as dd
+        cross join min_max_slot_date as msd
+
+    where dd.date between msd.min_slot_date and msd.max_slot_date
+
+),
+
+group_user_events as (
     select
         -- IDs
         ue.calcom_user_id,
-        s.event_id,
+        ue.event_id,
         null as parent_event_id,
         null as team_id,
+        s.slot_unique_id as slot_id,
 
         -- Strings
         ue.event_title,
@@ -78,30 +102,34 @@ slots_group_user_events as (
         ue.event_length_minutes,
 
         -- Dates
-        s.slot_date,
+        dd.date as slot_date,
 
         --Booleans
         false as is_group_event,
         true as is_user_event,
 
         --Timestamps
-        s.slot_time as slot_start_at,
-        dateadd(minutes, ue.event_length_minutes, s.slot_time) as slot_end_at
+        coalesce(s.slot_start_at, dd.date_time) as slot_start_at,
+        dateadd(minutes, ue.event_length_minutes, slot_start_at) as slot_end_at
 
-    from slots as s
-        inner join user_events as ue
-            on s.event_id = ue.event_id
+    from user_events as ue
         left join {{ ref('stg_api_calcom_deel__users') }} as u
             on ue.calcom_user_id = u.calcom_user_id
+        cross join dim_date as dd
+        left join slots as s
+            on
+                ue.event_id = s.event_id
+                and dd.date = s.slot_date
 
     union all
 
     select
         -- IDs
         geu.calcom_user_id,
-        s.event_id,
+        geu.event_id,
         geu.parent_event_id,
         geu.team_id,
+        s.slot_unique_id as slot_id,
 
         -- Strings
         geu.event_title,
@@ -114,24 +142,28 @@ slots_group_user_events as (
         geu.event_length_minutes,
 
         -- Dates
-        s.slot_date,
+        dd.date as slot_date,
 
         --Booleans
         true as is_group_event,
         false as is_user_event,
 
         --Timestamps
-        s.slot_time as slot_start_at,
-        dateadd(minutes, geu.event_length_minutes, s.slot_time) as slot_end_at
+        coalesce(s.slot_start_at, dd.date_time) as slot_start_at,
+        dateadd(minutes, geu.event_length_minutes, slot_start_at) as slot_end_at
 
-    from slots as s
-        inner join group_events_users as geu
-            on s.event_id = geu.event_id
+    from group_events_users as geu
+        cross join dim_date as dd
+        left join slots as s
+            on
+                geu.event_id = s.event_id
+                and dd.date = s.slot_date
+
     where geu.is_instant_event = false
 
 ),
 
-final as (
+slots_group_user_events as (
     select
         -- IDs
         {{ dbt_utils.generate_surrogate_key(['event_id', 'slot_start_at', 'calcom_user_id']) }} as user_slot_event_id,
@@ -139,6 +171,7 @@ final as (
         event_id,
         parent_event_id,
         team_id,
+        slot_id,
 
         -- Strings
         event_title,
@@ -156,8 +189,45 @@ final as (
         --Booleans
         is_group_event,
         is_user_event,
+        iff(slot_id is not null, true, false) as is_slot_configured,
 
         --Timestamps
+        slot_start_at,
+        slot_end_at
+
+    from group_user_events
+
+),
+
+final as (
+    select
+        -- IDs
+        user_slot_event_id,
+        calcom_user_id,
+        event_id,
+        parent_event_id,
+        team_id,
+        slot_id,
+
+        -- Strings
+        event_title,
+        event_description,
+        event_slug,
+        event_url,
+        event_owner,
+
+        -- Integers
+        event_length_minutes,
+
+        -- Dates
+        slot_date,
+
+        -- Booleans
+        is_group_event,
+        is_user_event,
+        is_slot_configured,
+
+        -- Timestamps
         slot_start_at,
         slot_end_at
 

@@ -5,7 +5,11 @@ models:
     config:
       group: ops
     description: |
-      This model combines slot availability data with event details, providing enriched information about slots and their corresponding events.
+      This model is designed to understand the calendar availability of our internal Calcom users. It enumerates every possible minute-based timeslot for both user events and group events within a 1-month range from the earliest known slot date. 
+
+      The primary use case is to track the schedule that our users have open for new bookings by clients, whether for sales, support, or other types of calls. 
+
+      This table is primarily used for Calcom calendar availability and feeds into the analytics `fact_calcom_user_event_slots` model. It enables quantitative analysis of user availability and booking patterns, which can be crucial for optimizing resource allocation and improving client interactions.
 
     columns:
       - name: user_slot_event_id

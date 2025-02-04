@@ -11,7 +11,13 @@ models:
 
       DEV Owner: 
 
-      This table is the intermediate layer for Cal.com Bookings.
+      This model is designed to provide a comprehensive view of the calendar availability and booking patterns of our internal Calcom users. It aggregates data related to user event slots, enabling detailed analysis and reporting.
+
+      The primary use case of this model is to understand the schedule that our users have open for new bookings by clients, whether for sales, support, or other types of calls. 
+
+      This model feeds into the analytics layer and supports quantitative analysis of user availability and booking patterns. This information is crucial for optimizing resource allocation and improving client interactions.
+
+      Additionally, this model helps in identifying trends and patterns in user availability, which can be used to make data-driven decisions for better scheduling and resource management.
 
     columns:
       - name: user_slot_event_id

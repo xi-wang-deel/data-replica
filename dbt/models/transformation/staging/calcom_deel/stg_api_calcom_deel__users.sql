@@ -47,8 +47,7 @@ with final as (
         _audit_created_date as audit_created_at
 
     from {{ source('api', 'cal_users') }}
-    --API Airflow ingest generates duplicates on each run
-    qualify row_number() over (partition by calcom_user_id order by audit_created_at desc) = 1
+
 )
 
 select *
