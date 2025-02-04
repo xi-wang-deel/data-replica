@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: int_deel_hr__hris_job_requests
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      Table storing workforce planning job requests.
+
+    columns:
+      - name: job_request_id
+        description: |
+          {{ doc("stg_deel_hr__hris_job_requests__job_request_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: requester_hris_profile_id
+        description: |
+          {{ doc("stg_deel_hr__hris_job_requests__requester_hris_profile_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_hr__hris_job_requests__organization_id") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_hr__hris_job_requests__status") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_deel_hr__hris_job_requests__name") }}
+
+      - name: submission_date
+        description: |
+          {{ doc("stg_deel_hr__hris_job_requests__submission_date") }}

@@ -14,6 +14,7 @@ sources:
       - name: dynamic_groups
       - name: hris_job_profiles
       - name: hris_job_positions
+      - name: hris_job_requests
   - name: deel_reports
     database: raw
     tables:

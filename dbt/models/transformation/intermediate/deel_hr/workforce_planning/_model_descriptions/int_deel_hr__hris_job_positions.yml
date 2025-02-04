@@ -1,0 +1,75 @@
+version: 2
+
+models:
+  - name: int_deel_hr__hris_job_positions
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      Table that store Workforce Planning job positions.
+    columns:
+      - name: job_position_id
+        description: |
+          {{ doc("stg_deel_hr__hris_job_positions__job_position_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: hris_job_request_id
+        description: |
+          {{ doc("stg_deel_hr__hris_job_positions__hris_job_request_id") }}
+
+      - name: hris_job_profile_id
+        description: |
+          {{ doc("stg_deel_hr__hris_job_positions__hris_job_profile_id") }}
+
+      - name: seniority_id
+        description: |
+          {{ doc("stg_deel_hr__hris_job_positions__seniority_id") }}
+
+      - name: job_title_id
+        description: |
+          {{ doc("stg_deel_hr__hris_job_positions__job_title_id") }}
+
+      - name: approval_request_id
+        description: |
+          {{ doc("stg_deel_hr__hris_job_positions__approval_request_id") }}
+
+      - name: cost_range_upper_bound
+        description: |
+          {{ doc("stg_deel_hr__hris_job_positions__cost_range_upper_bound") }}
+
+      - name: cost_range_currency
+        description: |
+          {{ doc("stg_deel_hr__hris_job_positions__cost_range_currency") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_hr__hris_job_positions__status") }}
+
+      - name: cost_range_lower_bound
+        description: |
+          {{ doc("stg_deel_hr__hris_job_positions__cost_range_lower_bound") }}
+
+      - name: priority
+        description: |
+          {{ doc("stg_deel_hr__hris_job_positions__priority") }}
+
+      - name: reason
+        description: |
+          {{ doc("stg_deel_hr__hris_job_positions__reason") }}
+
+      - name: role_code
+        description: |
+          {{ doc("stg_deel_hr__hris_job_positions__role_code") }}
+
+      - name: is_sensitive
+        description: |
+          {{ doc("stg_deel_hr__hris_job_positions__sensitive") }}
+
+      - name: start_date
+        description: |
+          {{ doc("stg_deel_hr__hris_job_positions__start_date") }}
+
+      - name: employment_type
+        description: |
+          {{ doc("stg_deel_hr__hris_job_positions__employment_type") }}
