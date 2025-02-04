@@ -130,6 +130,7 @@ view: +open_invoice_reconciliation {
     sql: iff(${platform_parent_invoice_fintech_invoice_payment_status} = 'unpaid'
             and ${platform_parent_invoice_status} = 'paid'
             and ${platform_parent_invoice_deel_organization_type} = 'deel_external'
+            and ${platform_organization_id} != '28167'
             and coalesce(${platform_parent_invoice_paid_date} < {% parameter max_date_parameter %}, true)
             and ${platform_parent_invoice_paid_date} >= '2021-01-01', true, false) ;;
     description: "Is the invoice marked as paid in platform but not in tms."

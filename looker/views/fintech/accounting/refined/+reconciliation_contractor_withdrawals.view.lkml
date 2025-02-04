@@ -84,9 +84,10 @@ view: +reconciliation_contractor_withdrawals {
             coalesce({% parameter min_date_parameter %} <= ${tms_transaction_at_date}, true) and
             coalesce({% parameter max_date_parameter %} >= ${tms_transaction_at_date}, true))
           or
-          (${source} = 'payout_client_refund' and ${paid_at_date} is not null and
-            coalesce({% parameter min_date_parameter %} <= ${paid_at_date}, true) and
-            coalesce({% parameter max_date_parameter %} >= ${paid_at_date}, true))) ;;
+          (${source} in ('payout_client_refund', 'early_payout_revenue', 'deel_advance_payout_and_fee')
+            and ${paid_at_date} is not null
+            and coalesce({% parameter min_date_parameter %} <= ${paid_at_date}, true)
+            and coalesce({% parameter max_date_parameter %} >= ${paid_at_date}, true))) ;;
     description: "Is the deposit Date within the Min/Max Date Parameters."
   }
 

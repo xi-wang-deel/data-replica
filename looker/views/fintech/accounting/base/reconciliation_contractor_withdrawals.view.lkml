@@ -73,6 +73,20 @@ view: reconciliation_contractor_withdrawals {
     description: "Repaymenet id from netsuite"
   }
 
+  dimension: ns_payout_fee_id {
+    type: string
+    group_label: " IDs"
+    sql: ${TABLE}.ns_payout_fee_id ;;
+    description: "Payout fee id from netsuite"
+  }
+
+  dimension: ns_advance_repayment_id {
+    type: string
+    group_label: " IDs"
+    sql: ${TABLE}.ns_advance_repayment_id ;;
+    description: "Advance repayment id from netsuite"
+  }
+
   dimension: transaction_currency {
     type: string
     sql: ${TABLE}.transaction_currency ;;
