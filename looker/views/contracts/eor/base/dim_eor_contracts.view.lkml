@@ -5980,6 +5980,15 @@ view: dim_eor_contracts {
     sql: ${TABLE}.INCENTIVE_PLAN_SALES_QUOTA_DETAILS ;;
   }
 
+  dimension_group: bank_details_completed_at {
+    type: time
+    timeframes: [date, week, month, year]
+    group_label: "Onboarding Info"
+    description: "Timestamp when bank details where completed"
+    sql: ${TABLE}.BANK_DETAILS_COMPLETED_DATE ;;
+  }
+
+
 
 
 #}
