@@ -647,6 +647,24 @@ sql_table_name:
     description: "Boolean. True if the conversations are tagged."
   }
 
+  ################# Product Features #################
+
+  dimension: is_difm {
+    type: yesno
+    sql: ${TABLE}.is_difm ;;
+    group_label: "Product Features"
+    description: "Flags if the conversation is associated with a 'do it for me' workflow, allowing AI to take actions for the user."
+  }
+
+  dimension: difm_workflow {
+    type: string
+    sql: ${TABLE}.difm_workflow ;;
+    group_label: "Product Features"
+    description: "Name of the 'do it for me' workflow."
+  }
+
+
+
 #################
 #--- MEASURES ---#
 #################
