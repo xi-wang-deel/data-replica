@@ -978,7 +978,7 @@ explore: fact_gp_employments_activity {
       dim_payroll_entities.payroll_region_tier
     ]
   }
-  
+
   join: dim_country {
     view_label: "Country"
     type: left_outer
@@ -2153,4 +2153,24 @@ explore: fact_gp_anomaly_detection_triggers {
 
   }
 
+}
+
+explore: rpt_payroll_forecast {
+  label: "GP&EOR Payroll Forecast"
+  view_label: "» GP&EOR payroll forecast"
+  description: "This explore stores predict for payroll values for the GP and EOR contracts for the 6 month ahead"
+
+  join: dim_legal_entity {
+    view_label: "Dim Legal Entity"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_legal_entity.legal_entity_id}  = ${rpt_payroll_forecast.legal_entity_id};;
+  }
+
+  join: dim_organization {
+    view_label: "Dim Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_organization.organization_id} = ${rpt_payroll_forecast.organization_id};;
+  }
 }
