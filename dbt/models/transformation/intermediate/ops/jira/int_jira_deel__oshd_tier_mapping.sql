@@ -245,7 +245,7 @@ updated_oshd_tiers as (
         i.issue_id,
 
         -- TIER 3 definitions (updated):
-        case when aifhf.sop_team = 'Pay-Ins' and aifhf.sop_escalate_to = 'Pay-Ins' then 'Tier 3' end as payin_oshd_tier_3,
+        case when aifhf.sop_team in ('Pay-Ins', 'Fintech Client Experience') and aifhf.sop_escalate_to in ('Pay-Ins', 'Fintech Client Experience') then 'Tier 3' end as payin_oshd_tier_3,
 
         -- We have to further split Pay-Outs to Contractors and EOR/GP Payouts
         case when aifhf.sop_team = 'Pay-Outs' and aifhf.sop_escalate_to = 'Pay-Outs' then 'Tier 3' end as payout_oshd_tier_3,

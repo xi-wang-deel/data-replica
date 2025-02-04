@@ -1,5 +1,6 @@
 -- int_jira_deel__issues.sql
 
+
 {{ config(
     materialized = 'table',
     schema = 'ops',

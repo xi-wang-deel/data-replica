@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: int_jira_deel__oshd_tier_mapping
+    config:
+      group: ops
     description: |
       Data Owner: Javier Gamboa
 
