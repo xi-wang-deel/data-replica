@@ -113,6 +113,21 @@ view: dim_whitelabel_resellers {
     description: "Timestamp when the whitelabel feature was enabled."
   }
 
+  dimension_group: reseller_tagged_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.reseller_tagged_at ;;
+    description: "Timestamp when the reseller was tagged in Deel Admin."
+  }
+
 #}
 
 }
