@@ -1,13 +1,15 @@
-{% set warehouse_ = "loading" | default("placeholder") %}
+{% set warehouse_ = params.warehouse | default("placeholder") %}
+{% set role_ = params.role | default("placeholder") %}
+{% set schema_ = params.schema | default("placeholder") %}
+{% set database_ = params.database | default("placeholder") %}
+
+{% set stage_ = params.stage %}
+{% set storage_integration_ = params.storage_integration | default("S3_DEEL_DATA_INTEG") %} 
+{% set url_ = params.stage_url %}
+
 {% set run_id = run_id | default("placeholder") %}
 {% set dt_format = "%Y-%m-%d" | default("placeholder") %}
-
-{% set force_load = params.force_load | default("placeholder") %}
-{% set stage_ = "raw.api.s3_datadog_stage" %}
-{% set url_ = "s3://deel-data/staging/datadog_v2/" %}
-
 {% set days = generate_dates(params.date_from, params.date_to) %}
-{% set datadog_table = "raw.api.t_datadog_v2_logs" | default("placeholder") %}
-{% set temp_datadog_table = "raw.api.t_datadog_v2_logs_temp" | default("placeholder") %}
+{% set force_load = params.force_load | default("placeholder") %}
 
-
+{% set datadog_table = params.table | default("placeholder") %}

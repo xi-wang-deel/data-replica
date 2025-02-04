@@ -1,16 +1,23 @@
-{% from 'vars.jinja' import run_id, stage_, datadog_table, warehouse_, days, force_load with context %}
+{% from 'vars.jinja' import run_id, stage_, datadog_table, warehouse_, role_, database_, schema_, days, force_load with context %}
+
+{% set warehouse_ = warehouse_ | default("placeholder") %}
+{% set role_ = role_ | default("placeholder") %}
+{% set table_ = datadog_table | default("placeholder") %}
+{% set database_ = database_ | default("placeholder") %}
+{% set schema_ = schema_ | default("placeholder") %}
 
 {% set stage_ = stage_ | default("placeholder") %}
-{% set run_id = run_id | default("placeholder") %}
-{% set table_ = datadog_table | default("placeholder") %}
-{% set force_load = force_load | default("placeholder") %}
-{% set days = days | default("placeholder") %}
-{% set warehouse_ = warehouse_ | default("placeholder") %}
 
-use role loader;
+{% set run_id = run_id | default("placeholder") %}
+{% set days = days | default("placeholder") %}
+{% set force_load = force_load | default("placeholder") %}
+
+use role {{ role_ }};
 use warehouse {{ warehouse_ }};
-use schema raw.api;
+use schema {{ database_ }}.{{ schema_ }};
+
 begin transaction;
+
 {% for day in days %}
     {% if force_load %}
         delete from {{ table_ }} where metadata_filename like '%{{ day }}%';
@@ -19,7 +26,7 @@ begin transaction;
         agent,
         request,
         response,
-        reqId,
+        reqid,
         run_id,
         run_timestamp,
         metadata_file_last_modified,
@@ -32,7 +39,7 @@ begin transaction;
             $1:agent::varchar as agent,
             $1:request::varchar as request,
             $1:response::varchar as response,
-            $1:reqId::varchar as reqId,
+            $1:reqId::varchar as reqid,
             '{{ run_id }}' as run_id,
             current_timestamp as run_timestamp,
             metadata$file_last_modified as metadata_file_last_modified,
@@ -42,8 +49,10 @@ begin transaction;
             @{{ stage_ }} (pattern => '.*prod.*{{ day }}.*.log')
     )
     {% if force_load %}
-        force = true
+        force = true;
+    {% else %}
+        ;
     {% endif %}
-    ;
 {% endfor %}
+
 commit;
