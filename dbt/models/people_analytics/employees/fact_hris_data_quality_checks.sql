@@ -266,8 +266,8 @@ and
     from 
         {{ ref('dim_deel_employees_hris') }} as hris
         inner join filtered_ssot_data as ssot on 
-        (ssot.work_email IS NOT NULL AND trim(hris.work_email) = trim(ssot.work_email)) 
-     OR (ssot.worker_number IS NOT NULL AND ssot.worker_number = hris.worker_id::varchar)
+        coalesce((ssot.work_email IS NOT NULL AND trim(hris.work_email) = trim(ssot.work_email)) 
+      ,(ssot.worker_number IS NOT NULL AND ssot.worker_number = hris.worker_id::varchar))
      where hris.is_last_record
 ) {%- if not loop.last -%}, {% endif %} 
 {% endfor %}
@@ -365,3 +365,4 @@ final as (
 )
 
 select * from final
+where worker_id != 555057
