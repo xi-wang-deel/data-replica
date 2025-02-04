@@ -388,7 +388,7 @@ view: +zendesk_support_deel__tickets_support_rate {
     type: sum
     value_format: "0.0%"
     sql: CASE
-         WHEN ${product_vertical} in ('Pay-in','Pay-out','Deel Card') THEN ${ticket_counts}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
+         WHEN ${product_vertical} in ('Pay-in','Pay-out','Deel Card', 'Fintech') THEN ${ticket_counts}/NULLIF(${total_active_clients} + ${total_active_contractors}, 0)
          WHEN ${product_vertical} = 'Integrations' or ${custom_domain} = 'Integrations' THEN ${ticket_counts}/NULLIF(${count_total_contracts_active}, 0)
          WHEN ${product_vertical} in ('Contractors', 'Contracts Core') THEN ${ticket_counts}/NULLIF(${count_contractor_contracts_active}, 0) -- old team name and new team name
         WHEN ${product_vertical} = 'Mobility' or contains(${custom_domain}, 'mobility') THEN ${ticket_counts}/NULLIF(${count_eor_contracts_active_w_work_visa}, 0)
