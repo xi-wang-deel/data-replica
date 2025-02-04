@@ -22,3 +22,4 @@ sources:
       - name: contract_jobtitle_cleaned
       - name: salary_insights_contracts
       - name: salary_insights
+      - name: organization_product_recommendations_top5_daily

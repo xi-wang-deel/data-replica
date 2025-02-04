@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: int_product_recommendation_cycles
+    config:
+      group: data_platform
+    description: |
+      This model is a long table of final metrics at the organization / feature / month granularity.
+      See int_organization_product_features_usage_monthly__reporting_month for more details on how the model is built.  
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_product_recommendation_cycles__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: cycle_number
+        description: |
+          {{ doc("int_product_recommendation_cycles__cycle_number") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_product_recommendation_cycles__organization_id") }}
+
+      - name: product
+        description: |
+          {{ doc("int_product_recommendation_cycles__product") }}
+
+      - name: recommendation_count
+        description: |
+          {{ doc("int_product_recommendation_cycles__recommendation_count") }}
+
+      - name: first_recommendation_date
+        description: |
+          {{ doc("int_product_recommendation_cycles__first_recommendation_date") }}
+
+      - name: last_recommendation_date
+        description: |
+          {{ doc("int_product_recommendation_cycles__last_recommendation_date") }}
+
+      - name: avg_recommendation_rank
+        description: |
+          {{ doc("int_product_recommendation_cycles__avg_recommendation_rank") }}

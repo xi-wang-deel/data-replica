@@ -1,0 +1,57 @@
+version: 2
+
+models:
+  - name: int_product_recommendations_adoption
+    config:
+      group: data_platform
+    description: |
+      This model is a long table of final metrics at the organization / feature / month granularity.
+      See int_organization_product_features_usage_monthly__reporting_month for more details on how the model is built.  
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_product_recommendations_adoption__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: cycle_number
+        description: |
+          {{ doc("int_product_recommendations_adoption__cycle_number") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_product_recommendations_adoption__organization_id") }}
+
+      - name: product
+        description: |
+          {{ doc("int_product_recommendations_adoption__product") }}
+
+      - name: recommendation_count
+        description: |
+          {{ doc("int_product_recommendations_adoption__recommendation_count") }}
+
+      - name: first_recommendation_date
+        description: |
+          {{ doc("int_product_recommendations_adoption__first_recommendation_date") }}
+
+      - name: last_recommendation_date
+        description: |
+          {{ doc("int_product_recommendations_adoption__last_recommendation_date") }}
+
+      - name: adoption_date
+        description: |
+          {{ doc("int_product_recommendations_adoption__adoption_date") }}
+
+      - name: was_successfull
+        description: |
+          {{ doc("int_product_recommendations_adoption__was_successfull") }}
+
+      - name: recommendation_channel
+        description: |
+          {{ doc("int_product_recommendations_adoption__recommendation_channel") }}
+
+      - name: avg_recommendation_rank
+        description: |
+          {{ doc("int_product_recommendations_adoption__avg_recommendation_rank") }}
