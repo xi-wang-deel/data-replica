@@ -261,6 +261,12 @@ view: salesforce_prospects {
     sql: ${TABLE}."MEETING_TYPE_BOOKED" ;;
   }
 
+  dimension: demo_booking_status {
+    type: string
+    description: "Status of demo booked on our website - it is stamped by Cal.com widgets"
+    sql: ${TABLE}."DEMO_BOOKING_STATUS" ;;
+  }
+
   dimension: marketing_program {
     type: string
     group_label: "Traffic Source - DO NOT USE FOR ANALYSIS"
