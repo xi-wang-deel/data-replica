@@ -88,7 +88,7 @@ logos_aggregated as (
         sum(lt.organizations_new_logo_target) as organizations_new_logo_target,
         sum(lt.revenue_cross_sell_target) as revenue_cross_sell_target,
         sum(lt.organizations_cross_sell_target) as organizations_cross_sell_target,
-        sum(lt.revenue_expansion_target) as revenue_expansion_target
+        sum(lt.revenue_existing_business_target) as revenue_existing_business_target
     from
         logo_targets_2025 as lt
         left join business_units as bu
@@ -213,7 +213,7 @@ final as (
         la.organizations_new_logo_target,
         la.revenue_cross_sell_target,
         la.organizations_cross_sell_target,
-        la.revenue_expansion_target,
+        la.revenue_existing_business_target,
 
         -- Legacy 2024 Targets
         ra.saas_revenue_target,

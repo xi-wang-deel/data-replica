@@ -105,7 +105,7 @@ revenue_targets as (
         organizations_new_logo_target,
         revenue_cross_sell_target,
         organizations_cross_sell_target,
-        revenue_expansion_target
+        revenue_existing_business_target
     from {{ ref('stg_google_sheets_deel__subregion_revenue_targets_2025') }}
 ),
 

@@ -23,7 +23,7 @@ with targets as (
         coalesce(new_logos, 0) as organizations_new_logo_target,
         coalesce(cross_sell_revenue, 0) as revenue_cross_sell_target,
         coalesce(cross_sell_logos, 0) as organizations_cross_sell_target,
-        coalesce(expansion_revenue, 0) as revenue_expansion_target
+        coalesce(existing_business_revenue, 0) as revenue_existing_business_target
     from {{ source('google_sheets', 'subregion_revenue_targets_2025') }}
     where plan_version = '2025-01-01'
 ),

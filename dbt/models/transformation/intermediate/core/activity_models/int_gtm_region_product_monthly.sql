@@ -307,7 +307,7 @@ final as (
         t.organizations_new_logo_target,
         t.revenue_cross_sell_target,
         t.organizations_cross_sell_target,
-        t.revenue_expansion_target,
+        t.revenue_existing_business_target,
         t.saas_revenue_target,
 
         t.ae_ramped_target,

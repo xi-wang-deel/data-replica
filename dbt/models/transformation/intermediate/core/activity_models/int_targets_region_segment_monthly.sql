@@ -47,7 +47,7 @@ logos_aggregated as (
         segment,
         sum(revenue_new_logo_target) as revenue_new_logo_target,
         sum(revenue_cross_sell_target) as revenue_cross_sell_target,
-        sum(revenue_expansion_target) as revenue_expansion_target,
+        sum(revenue_existing_business_target) as revenue_existing_business_target,
         sum(organizations_new_logo_target) as organizations_new_logo_target,
         sum(organizations_cross_sell_target) as organizations_cross_sell_target
     from logo_targets

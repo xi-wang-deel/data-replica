@@ -16,6 +16,6 @@ Target value for number of Cross-Sell organizations
 Target value for number of New Logo organizations
 {% enddocs %}
 
-{% docs stg_google_sheets_deel__subregion_revenue_targets_2025__revenue_expansion_target %}
-Target value for Expansion revenue
+{% docs stg_google_sheets_deel__subregion_revenue_targets_2025__revenue_existing_business_target %}
+Target value for Existing Business revenue
 {% enddocs %}

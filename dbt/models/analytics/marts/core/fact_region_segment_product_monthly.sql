@@ -244,7 +244,7 @@ final as (
         gtm.organizations_new_logo_target,
         gtm.revenue_cross_sell_target,
         gtm.organizations_cross_sell_target,
-        gtm.revenue_expansion_target,
+        gtm.revenue_existing_business_target,
         gtm.saas_revenue_target,
         gtm.ae_ramped_target,
 

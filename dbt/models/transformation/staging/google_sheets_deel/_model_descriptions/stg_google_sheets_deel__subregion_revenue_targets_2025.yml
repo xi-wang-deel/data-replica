@@ -58,6 +58,6 @@ models:
         description: |
           {{ doc("stg_google_sheets_deel__subregion_revenue_targets_2025__organizations_cross_sell_target") }}
 
-      - name: revenue_expansion_target
+      - name: revenue_existing_business_target
         description: |
-          {{ doc("stg_google_sheets_deel__subregion_revenue_targets_2025__revenue_expansion_target") }}
+          {{ doc("stg_google_sheets_deel__subregion_revenue_targets_2025__revenue_existing_business_target") }}
