@@ -519,7 +519,7 @@ golden_deel_agg as (
 
 high_growth_orgs as (
     select
-        activity_month,
+        reporting_month,
         organization_id,
         growth_rate_3m,
         growth_rate_6m,
@@ -703,7 +703,7 @@ final as ( -- join all aggregations together and use date spine to represent all
                 and acods.sf_owner_id = gd.sf_owner_id
         left join high_growth_orgs as hgo
             on
-                acods.date::date = hgo.activity_month
+                acods.date::date = hgo.reporting_month
                 and acods.organization_id = hgo.organization_id
 )
 

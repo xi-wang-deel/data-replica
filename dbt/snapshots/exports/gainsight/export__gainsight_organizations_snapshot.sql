@@ -541,15 +541,17 @@
     high_growth_flag as (
         select
             organization_id,
-            activity_month,
             is_high_growth_client_3m_based_on_initial_segment,
             is_high_growth_client_6m_based_on_initial_segment,
             is_high_growth_client_12m_based_on_initial_segment
         from {{ ref('int_high_growth_monthly_activity') }}
+        where
+        -- minimum revenue threshold to be considered to prevent skewed results associated with lower revenue
+            revenue_last_3m > 1000
         -- retrieve the last high growth flags calculated for an organization on a given month
         qualify row_number() over (
             partition by organization_id 
-            order by activity_month desc
+            order by reporting_month desc
         ) = 1
     ),
     -----------------------

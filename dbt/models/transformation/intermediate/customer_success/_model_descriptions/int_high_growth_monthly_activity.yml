@@ -14,7 +14,7 @@ models:
           - unique
           - not_null
 
-      - name: activity_month
+      - name: reporting_month
         description: |
           {{ doc("int_organization_revenue_monthly__reporting_month") }}
 
