@@ -286,7 +286,7 @@ sfdc_recurring_products as (
     where
         -- o.deal_type = 'Committed' -- excluded due to synced OFs to non-Committed deal_type
         o.deal_room_status = 'WON'
-        and oli.order_form_year is not null
+        and oli.order_form_year rlike 'Year \\d'
 ),
 
 sfdc_of_line_items as (
@@ -324,6 +324,10 @@ sfdc_of_line_items as (
         (max(product_year) over (partition by oli.opportunity_id))::int as order_form_duration_years,
         case
             when oli.product_code = 'GP End of the Year Report' then 1
+            -- sometimes PEO will have a duration of 1 because it is a fixed price model in Dealhub
+            when
+                oli.product_code rlike 'PEO-T\\d'
+                then greatest_ignore_nulls(oli.order_form_duration, datediff(month, product_start_date, product_end_date + interval '1 day'), 1)
             else
                 coalesce(
                     oli.order_form_duration,
