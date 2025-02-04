@@ -1,0 +1,161 @@
+view: dim_invoice_attributes {
+  sql_table_name:
+   -- if dev -- dev_analytics.core.dim_invoice_attributes
+   -- if prod -- analytics.core.dim_invoice_attributes
+   ;;
+
+## Owner:'Carlos Lopez' ;;
+## Created date: 01/29/25;;
+## Updated date: 01/29/25;;
+## Description: 'This view holds invoice attributes that are relevant for invoices. A join is needed whenever we want to use any of these attributes';;
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
+
+  dimension: invoice_id {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}.invoice_id ;;
+    primary_key:  yes
+    description: "Primary key"
+  }
+
+  dimension: contract_id {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}.contract_id ;;
+    description: "References public.contract.id"
+  }
+
+  dimension: transformed_contract_oid {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}.transformed_contract_oid ;;
+    description: "Transformed contract oid from Deel fees"
+  }
+
+  dimension: transformed_contractor_profile_id {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}.transformed_contractor_profile_id ;;
+    description: "Contract internal contractor profile id or invoice contractor profile id."
+  }
+
+  dimension: transformed_client_profile_id {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}.transformed_client_profile_id ;;
+    description: "Contract internal client profile id or invoice (client) profile id"
+  }
+
+  dimension: saas_fees_contract_id {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}.saas_fees_contract_id ;;
+    description: "The correct contract ID for SaaS fees, as they still set to be -207 and -208 originally."
+  }
+
+  dimension: invoice_contract_type {
+    type: string
+    sql: ${TABLE}.invoice_contract_type ;;
+    description: "Contract type attached to invoice, based on contract contract type data"
+  }
+
+  dimension: internal_invoice_contract_type {
+    type: string
+    sql: ${TABLE}.internal_invoice_contract_type ;;
+    description: "Contract type attached to invoice, based on contract type of internal data"
+  }
+
+  dimension: final_invoice_contract_type {
+    type: string
+    sql: ${TABLE}.final_invoice_contract_type ;;
+    description: "Logic based on criteria for invoice_contract_type and internal_invoice_contract_type"
+  }
+
+  dimension: primary_product_code {
+    type: string
+    sql: ${TABLE}.primary_product_code ;;
+    description: "Primary product code of the invoice, based on the contract types data generated in this same model"
+  }
+
+  dimension: product_category {
+    type: string
+    sql: ${TABLE}.product_category ;;
+    description: "Type of the product"
+  }
+
+  dimension: invoice_category {
+    type: string
+    sql: ${TABLE}.invoice_category ;;
+    description: "Category of the invoice"
+  }
+
+  dimension: payment_method_custom {
+    type: string
+    sql: ${TABLE}.payment_method_custom ;;
+    description: "Payment method concatenating the type and vendor of payment methods whenever it's ach, to identify if vendor is alviere or stripe."
+  }
+
+  dimension: pro_rata {
+    type: number
+    sql: ${TABLE}.pro_rata ;;
+    description: "Sum of pro rata type invoice line items"
+    value_format: "0.##"
+  }
+
+  dimension: pro_rata_percentage {
+    type: number
+    sql: ${TABLE}.pro_rata_percentage ;;
+    description: "Invoice amount divided by the sum of invoice amount plus abs(pro_rata)"
+    value_format: "0.00%"
+  }
+
+  dimension: early_payout_fee {
+    type: number
+    sql: ${TABLE}.early_payout_fee ;;
+    description: "Early payout fee from transaction associated with invoice"
+    value_format: "0.##"
+  }
+
+  dimension: is_eor_invoice {
+    type: yesno
+    sql: ${TABLE}.is_eor_invoice ;;
+    description: "Whether or not the invoice is an EOR-related invoice"
+  }
+
+  dimension: is_management_fee {
+    type: yesno
+    sql: ${TABLE}.is_management_fee ;;
+    description: "Whether or not the invoice contains a (EOR) management fee line item"
+  }
+
+  dimension: is_alviere_transaction {
+    type: yesno
+    sql: ${TABLE}.is_alviere_transaction ;;
+    description: "Flags if the payment statement is paid through a transaction using alviere"
+  }
+
+  dimension_group: first_due_date {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_due_date ;;
+    description: "First date the invoice was due at"
+  }
+
+#}
+
+}

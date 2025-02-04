@@ -49,6 +49,7 @@ include: "/looker/views/core/*/*contract_terminations.view.lkml"
 include: "/looker/views/core/*/*+contract_terminations.view.lkml"
 include: "/looker/views/core/*/*fact_hourly_report.view.lkml"
 include: "/looker/views/core/*/*fact_invoices.view.lkml"
+include: "/looker/views/core/base/dim_invoice_attributes.view.lkml"
 include: "/looker/views/core/*/*fact_saas_fees.view.lkml"
 include: "/looker/views/core/*/*fact_work_statements.view.lkml"
 include: "/looker/views/core/*/*running_active_clients.view.lkml"
@@ -540,6 +541,13 @@ explore: child_invoices {
     sql_where: ${parent_invoices.is_parent_invoice} = true ;;
   }
 
+  join: invoice_attributes {
+    from: dim_invoice_attributes
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${child_invoices.invoice_id} = ${invoice_attributes.invoice_id} ;;
+  }
+
   join: shield_msa_invoices {
     from: fact_invoices
     type: left_outer
@@ -731,6 +739,13 @@ explore: parent_invoices {
     relationship: many_to_one
     sql_on: ${child_invoices.parent_invoice_id} = ${parent_invoices.invoice_id} ;;
     sql_where: ${child_invoices.is_parent_invoice} = false ;;
+  }
+
+  join: invoice_attributes {
+    from: dim_invoice_attributes
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${parent_invoices.invoice_id} = ${invoice_attributes.invoice_id} ;;
   }
 
   join: team {
@@ -1630,6 +1645,13 @@ explore: fact_invoices {
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_invoices.team_id} = ${team.team_id} ;;
+  }
+
+  join: invoice_attributes {
+    from: dim_invoice_attributes
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${fact_invoices.invoice_id} = ${invoice_attributes.invoice_id} ;;
   }
 
   join: credit_notes {

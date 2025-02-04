@@ -1,8 +1,9 @@
 view: fact_invoices {
   sql_table_name:
-    -- if dev -- dev_analytics.core.fact_invoices
-    -- if prod -- analytics.core.fact_invoices
+    -- if dev -- dev_analytics.core.looker_dim_invoices
+    -- if prod -- analytics.core.looker_dim_invoices
     ;;
+
 
   dimension: actual_amount_paid {
     description: "amount received in the payment currency"
