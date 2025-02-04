@@ -936,6 +936,12 @@ view: salesforce_opportunities {
     sql: ${TABLE}."COMPETITOR_DETAILS" ;;
   }
 
+  dimension: partnership_sub_type {
+    type: string
+    sql: ${TABLE}.partnership_sub_type ;;
+    description: "Sub-type of partnership associated with the opportunity"
+  }
+
   dimension: loyalty_credits {
     hidden: yes
     description: "Loyalty credit on the opportunity's quote"
@@ -1644,7 +1650,8 @@ view: salesforce_opportunities {
       closed_won_reason,
       closed_won_details,
       loyalty_credits,
-      partner_credits
+      partner_credits,
+      partnership_sub_type
     ]
   }
 
