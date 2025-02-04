@@ -112,4 +112,18 @@ view: fact_entity_implementation_tasks {
     filters: [task_status: "COMPLETED"]
   }
 
+    measure: count_overdue_tasks {
+    type: count_distinct
+    sql: case when ${task_due_at_time} < current_timestamp
+      then ${implementation_task_id} end ;;
+    description: "Count of distinct overdue tasks"
+  }
+
+    measure: count_almost_overdue_tasks {
+    type: count_distinct
+    sql: case when ${task_due_at_time} between current_timestamp and date_add(current_timestamp, interval 3 day)
+      then ${implementation_task_id} end ;;
+    description: "Count of distinct almost overdue tasks (due in the next 3 days)"
+  }
+
 }

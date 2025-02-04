@@ -259,6 +259,15 @@ view: paid_marketing_performance_daily {
     value_format_name: decimal_0
   }
 
+  measure: downloads {
+    type: sum
+    group_label: "Platform Metrics"
+    label: "# Downloads"
+    sql: ${TABLE}.downloads ;;
+    description: "Number of downloads"
+    value_format_name: decimal_1
+  }
+
   measure: prospects {
     type: sum
     group_label: "Conversion Metrics"

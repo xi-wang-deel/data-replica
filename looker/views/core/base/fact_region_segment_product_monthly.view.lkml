@@ -599,12 +599,21 @@ Details here: https://docs.google.com/document/d/1nqUmA7dPXSB-UMU5s0KlD7lZ2RupV-
     value_format_name: usd_0
   }
 
-  measure: revenue_expansion_target {
+  measure: revenue_existing_business_target {
     group_label: "Targets"
-    label: "$ Revenue Target - Expansion"
+    label: "$ Revenue Target - Existing Business"
     type: sum
-    sql: ${TABLE}.revenue_expansion_target ;;
-    description: "$ target for expansion revenue"
+    sql: ${TABLE}.revenue_existing_business_target ;;
+    description: "$ target for existing business revenue"
+    value_format_name: usd_0
+  }
+
+  measure: revenue_total_target {
+    group_label: "Targets"
+    label: "$ Revenue Target - Total"
+    type: number
+    sql: ${revenue_new_logo_target} + ${revenue_existing_business_target} + ${revenue_new_logo_target} ;;
+    description: "sum of $ targets for new + cross-sell + existing business revenue"
     value_format_name: usd_0
   }
 
