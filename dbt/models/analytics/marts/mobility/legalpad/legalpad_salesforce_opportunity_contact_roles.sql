@@ -2,14 +2,18 @@
 
 {{
   config(
-    materialized = 'table',
+    materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'sales_legalpad',
+    schema = 'mobility',
     unique_key = 'opportunity_contact_role_id',
-    enabled = false,
     tags = ['legalpad']
   )
 }}
 
+with final as (
+    select *
+    from {{ ref('stg_salesforce_legalpad__opportunity_contact_role') }}
+)
+
 select *
-from {{ ref("stg_salesforce_legalpad__opportunity_contact_role") }}
+from final

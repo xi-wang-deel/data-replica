@@ -13,12 +13,13 @@
 with final as (
     select
         unique_key,
+        revenue_date as charge_date,
         invoice_id,
         report_type,
         mobility_type,
         sum(amount_charged_usd) as amount_charged_usd
     from {{ ref('rev_mobility') }}
-    group by 1, 2, 3, 4
+    group by 1, 2, 3, 4, 5
 )
 
 select *

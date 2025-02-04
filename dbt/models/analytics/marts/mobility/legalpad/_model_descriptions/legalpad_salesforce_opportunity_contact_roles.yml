@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: legalpad_salesforce_opportunity_contact_roles
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+
+      Table that joins opportunities with their contact role

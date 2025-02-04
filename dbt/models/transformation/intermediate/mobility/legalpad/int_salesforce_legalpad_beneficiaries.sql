@@ -2,28 +2,26 @@
 
 {{
   config(
-    materialized = 'view',
+    materialized = 'table',
     schema = 'mobility',
     unique_key = 'beneficiary_id',
-    tags = ['legalpad'],
-    enabled = false
+    tags = ['legalpad']
   )
 }}
 
-with
-stg_salesforce_account as (
+with stg_salesforce_account as (
     select *
-    from {{ ref("stg_salesforce_legalpad__account") }}
+    from {{ ref('stg_salesforce_legalpad__account') }}
 ),
 
 stg_salesforce_contact as (
     select *
-    from {{ ref("stg_salesforce_legalpad__contact") }}
+    from {{ ref('stg_salesforce_legalpad__contact') }}
 ),
 
 beneficiary_list as (
     select distinct beneficiary_applicant_c as beneficiary_id
-    from {{ ref("stg_salesforce_legalpad__case") }}
+    from {{ ref('stg_salesforce_legalpad__case') }}
 ),
 
 customers as (
@@ -47,11 +45,11 @@ customers as (
     from
         beneficiary_list
         left join stg_salesforce_contact
-            on stg_salesforce_contact.contact_id = beneficiary_list.beneficiary_id
+            on beneficiary_list.beneficiary_id = stg_salesforce_contact.contact_id
 ),
 
-account_join as (
-    select
+final as (
+    select distinct
         customers.beneficiary_id,
         customers.beneficiary_name,
         customers.first_name,
@@ -73,10 +71,9 @@ account_join as (
     from
         customers
         left join stg_salesforce_account
-            on stg_salesforce_account.account_id = customers.account_id
+            on customers.account_id = stg_salesforce_account.account_id
+    where customers.beneficiary_id is not null
 )
 
-select distinct *
-from account_join
-where beneficiary_id is not null
-order by beneficiary_created_date desc
+select *
+from final

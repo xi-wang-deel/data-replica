@@ -2,7 +2,7 @@
 
 {{
   config(
-    materialized = 'view',
+    materialized = 'table',
     schema = 'mobility',
     unique_key = 'submission_id',
     tags = ['legalpad']
@@ -55,7 +55,7 @@ join_all_objects as (
     from
         stg_legalpad_salesforce__submission
         left join stg_legalpad_salesforce__user
-            on stg_legalpad_salesforce__user.user_id = stg_legalpad_salesforce__submission.sub_owner_id
+            on stg_legalpad_salesforce__submission.sub_owner_id = stg_legalpad_salesforce__user.user_id
 )
 
 select *

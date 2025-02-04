@@ -4,9 +4,8 @@
   config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'product_legalpad',
-    unique_key = 'case_id',
-    enabled = false,
+    schema = 'mobility',
+    unique_key = 'unique_id',
     tags = ['legalpad_product']
   )
 }}
@@ -37,34 +36,35 @@ with customer_answers as (
         ca.deleted_at,
         ca.updated_at
     from
-        {{ ref("stg_legalpad_product__customeranswer") }} as ca
-        inner join {{ ref("int_legalpad_product_users_joined_to_cases") }} as users_w_cases
-            on users_w_cases.user_id = ca.user_id
-            and users_w_cases.questionnaire_id = ca.case_id
+        {{ ref('stg_legalpad_product__customeranswer') }} as ca
+        inner join {{ ref('int_legalpad_product_users_joined_to_cases') }} as users_w_cases
+            on
+                ca.user_id = users_w_cases.user_id
+                and ca.case_id = users_w_cases.questionnaire_id
 ),
 
 join_to_unique_question_spine as (
     select
         -- ids
-        {{ dbt_utils.generate_surrogate_key(['case_id', 'answer_id', 'iteration_key', 'unique_question_spine.group_name']) }} as unique_id,
+        {{ dbt_utils.generate_surrogate_key(['case_id', 'answer_id', 'iteration_key', 'unique_question.group_name']) }} as unique_id,
         customer_answers.answer_id,
         customer_answers.case_id,
         customer_answers.form_id,
         customer_answers.questionnaire_id,
         customer_answers.user_id,
         customer_answers.petitioner_id,
-        unique_question_spine.parent_id,
-        unique_question_spine.section_id,
-        unique_question_spine.question_id,
+        unique_question.parent_id,
+        unique_question.section_id,
+        unique_question.question_id,
 
         -- strings
         customer_answers.visa_type,
         customer_answers.user_full_name,
         customer_answers.section_name,
-        unique_question_spine.field_name,
-        unique_question_spine.field_type,
-        unique_question_spine.field_placeholder,
-        unique_question_spine.group_name,
+        unique_question.field_name,
+        unique_question.field_type,
+        unique_question.field_placeholder,
+        unique_question.group_name,
         customer_answers.field_value,
         customer_answers.iteration_key,
 
@@ -77,17 +77,22 @@ join_to_unique_question_spine as (
         customer_answers.deleted_at,
         customer_answers.updated_at
     from
-        {{ ref("legalpad_product_unique_question_set") }} as unique_question_spine
+        {{ ref('legalpad_product_unique_question_set') }} as unique_question
         left join customer_answers
             on (
-                customer_answers.form_id = unique_question_spine.form_id
-                and customer_answers.question_id = unique_question_spine.question_id
-                and customer_answers.field_name = unique_question_spine.field_name
-                and customer_answers.group_name = unique_question_spine.group_name
-                and customer_answers.field_placeholder = unique_question_spine.field_placeholder
+                unique_question.form_id = customer_answers.form_id
+                and unique_question.question_id = customer_answers.question_id
+                and unique_question.field_name = customer_answers.field_name
+                and unique_question.group_name = customer_answers.group_name
+                and unique_question.field_placeholder = customer_answers.field_placeholder
             )
+),
+
+final as (
+    select distinct *
+    from join_to_unique_question_spine
+    where answer_id is not null
 )
 
-select distinct *
-from join_to_unique_question_spine
-where answer_id is not null
+select *
+from final

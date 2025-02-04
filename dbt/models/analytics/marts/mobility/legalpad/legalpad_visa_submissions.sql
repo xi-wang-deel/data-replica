@@ -36,4 +36,5 @@ with final as (
             on cases.sf_case_id = submissions.case_id
 )
 
-select * from final
+select *
+from final

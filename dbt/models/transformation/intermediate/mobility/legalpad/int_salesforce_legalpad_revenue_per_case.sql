@@ -2,7 +2,7 @@
 
 {{
   config(
-    materialized = 'view',
+    materialized = 'table',
     schema = 'mobility',
     unique_key = 'case_rev_surrogate_key',
     tags = ['legalpad']

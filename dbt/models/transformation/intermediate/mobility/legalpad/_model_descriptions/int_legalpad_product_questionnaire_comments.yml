@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: int_legalpad_product_questionnaire_comments
+    config:
+      group: deelhr_engage_onboarding
     description: |
       Owner: Elijah Evans
 

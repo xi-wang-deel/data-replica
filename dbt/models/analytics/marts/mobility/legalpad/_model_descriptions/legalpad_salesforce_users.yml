@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: legalpad_salesforce_users
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+
+      Table that contains Legalpad data around salesforce users

@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: int_salesforce_legalpad_submissions
+    config:
+      group: deelhr_engage_onboarding
     description: |
       Owner: Elijah Evans
 

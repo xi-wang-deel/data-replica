@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: legalpad_product_unique_question_set
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+
+      Table that contains Legalpad data around answers from questionnaires sent to visa applicants.

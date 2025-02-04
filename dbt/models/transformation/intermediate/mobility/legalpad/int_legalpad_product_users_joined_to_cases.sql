@@ -2,10 +2,9 @@
 
 {{
   config(
-    materialized = 'view',
+    materialized = 'table',
     schema = 'mobility',
-    tags = ['legalpad_product'],
-    enabled = false
+    tags = ['legalpad_product']
   )
 }}
 
@@ -23,50 +22,49 @@ with users_clean as (
         user_last_updated_at,
         last_log_in
     from
-        {{ ref("stg_legalpad_product__users") }}
+        {{ ref('stg_legalpad_product__users') }}
     where
         user_type in ('Verified', 'Invited')
         and is_staff = false
         and is_active = true
         and is_superuser = false
-        and user_full_name not in {{ var("legalpad_test_users") }}
+        and is_test_user = false
 ),
 
 case_owners as (
     select
         stg_legalpad_product__users.user_id,
         stg_legalpad_product__users.user_full_name as case_owner_name
-    from {{ ref("stg_legalpad_product__users") }}
+    from {{ ref('stg_legalpad_product__users') }}
 ),
 
 join_cases_to_owners as (
     select
-        stg_app2_customer_case.questionnaire_id,
-        stg_app2_customer_case.questionnaire_state,
-        stg_app2_customer_case.questionnaire_status,
-        stg_app2_customer_case.case_id,
-        stg_app2_customer_case.form_id,
-        stg_app2_customer_case.user_id,
-        stg_app2_customer_case.visa_type,
-        stg_app2_customer_case.created_at,
-        stg_app2_customer_case.deleted_at,
-        stg_app2_customer_case.im_spec_id,
+        stg_app2.questionnaire_id,
+        stg_app2.questionnaire_state,
+        stg_app2.questionnaire_status,
+        stg_app2.case_id,
+        stg_app2.form_id,
+        stg_app2.user_id,
+        stg_app2.visa_type,
+        stg_app2.created_at,
+        stg_app2.deleted_at,
+        stg_app2.im_spec_id,
         case_owners.case_owner_name,
-        stg_app2_customer_case.updated_at,
-        stg_app2_customer_case.attorney_id,
-        stg_app2_customer_case.is_migrated,
-        stg_app2_customer_case.petitioner_id,
-        stg_app2_customer_case.case_last_updated_at,
-        stg_app2_customer_case.migrated_case_id,
-        stg_app2_customer_case.state_last_updated_at
+        stg_app2.updated_at,
+        stg_app2.attorney_id,
+        stg_app2.is_migrated,
+        stg_app2.petitioner_id,
+        stg_app2.case_last_updated_at,
+        stg_app2.migrated_case_id,
+        stg_app2.state_last_updated_at
     from
-        {{ ref("stg_legalpad_product__case") }} as stg_app2_customer_case
-        left join
-            case_owners
-                on case_owners.user_id = stg_app2_customer_case.im_spec_id
+        {{ ref('stg_legalpad_product__case') }} as stg_app2
+        left join case_owners
+            on case_owners.user_id = stg_app2.im_spec_id
 ),
 
-join_customers_to_cases as (
+final as (
     select
         {{ dbt_utils.generate_surrogate_key(['users_clean.user_id', 'join_cases_to_owners.case_id']) }} as unique_key,
         users_clean.user_id,
@@ -105,11 +103,10 @@ join_customers_to_cases as (
         ) as app2_case_url
     from
         users_clean
-        left join
-            join_cases_to_owners
-                on join_cases_to_owners.user_id = users_clean.user_id
+        left join join_cases_to_owners
+            on users_clean.user_id = join_cases_to_owners.user_id
     order by users_clean.user_id asc
-    )
+)
 
 select *
-from join_customers_to_cases
+from final

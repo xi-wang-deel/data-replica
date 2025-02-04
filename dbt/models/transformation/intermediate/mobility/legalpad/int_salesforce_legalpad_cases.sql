@@ -2,7 +2,7 @@
 
 {{
   config(
-    materialized = 'view',
+    materialized = 'table',
     schema = 'mobility',
     unique_key = 'sf_case_id',
     tags = ['legalpad']
@@ -235,7 +235,14 @@ join_all_objects as (
             end,
             false
         ) as is_within_production_sla, --noqa: enable=LT05
-        sf_stage_order.stage_order
+        sf_stage_order.stage_order,
+
+        -- new field additions
+        stg_salesforce_case.priority_date_c as priority_date,
+        stg_salesforce_case.an_validity_start_date_c as an_validity_start_date,
+        stg_salesforce_case.outgoing_visa_expiry_date_c as outgoing_visa_expiry_date,
+        stg_salesforce_case.outgoing_uscis_receipt_number_c as outgoing_uscis_receipt_number,
+        stg_salesforce_case.immigration_documents_url_c as immigration_documents_url
     from
         stg_salesforce_case
         left join stg_salesforce_recordtype

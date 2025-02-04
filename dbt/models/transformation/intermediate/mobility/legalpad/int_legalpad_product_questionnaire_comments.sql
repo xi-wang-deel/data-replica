@@ -2,19 +2,19 @@
 
 {{
   config(
-    materialized = 'view',
+    materialized = 'table',
     schema = 'mobility',
     unique_key = 'comment_id',
-    tags = ['legalpad_product'],
-    enabled = false
+    tags = ['legalpad_product']
   )
 }}
 
 with lp_users as (
     select
         user_id,
-        user_full_name
-    from {{ ref("stg_legalpad_product__users") }}
+        user_full_name,
+        is_test_user
+    from {{ ref('stg_legalpad_product__users') }}
 ),
 
 lp_product_comments as (
@@ -26,7 +26,7 @@ lp_product_comments as (
         stg_legalpad_product__comments.message_body,
         stg_legalpad_product__comments.comment_created_at
     from
-        {{ ref("stg_legalpad_product__comments") }}
+        {{ ref('stg_legalpad_product__comments') }}
         left join lp_users
             on lp_users.user_id = stg_legalpad_product__comments.user_id
 ),
@@ -36,18 +36,19 @@ lp_product_customeranswer as (
         stg_legalpad_product__customeranswer.answer_id,
         lp_users.user_id,
         lp_users.user_full_name as beneficiary_name,
+        lp_users.is_test_user,
         stg_legalpad_product__customeranswer.case_id,
         stg_legalpad_product__customeranswer.form_id,
         stg_legalpad_product__customeranswer.parent_id,
         stg_legalpad_product__customeranswer.section_id,
         stg_legalpad_product__customeranswer.field_name
     from
-        {{ ref("stg_legalpad_product__customeranswer") }}
+        {{ ref('stg_legalpad_product__customeranswer') }}
         left join lp_users
             on lp_users.user_id = stg_legalpad_product__customeranswer.user_id
 ),
 
-comment_to_questionnaire_join as (
+final as (
     select distinct
         lp_product_comments.comment_id,
         lp_product_customeranswer.answer_id,
@@ -61,17 +62,17 @@ comment_to_questionnaire_join as (
         lp_product_comments.commenter_user_id,
         lp_product_comments.commenter_name,
         coalesce(
-            lp_product_comments.commenter_name = 'Client Success', false) as is_customer_success_comment,
+            lp_product_comments.commenter_name = 'Client Success', false
+        ) as is_customer_success_comment,
         lp_product_comments.message_body,
         lp_product_comments.comment_created_at
     from
         lp_product_comments
         left join lp_product_customeranswer
-            on lp_product_customeranswer.answer_id = lp_product_comments.answer_id
-    order by
-        lp_product_customeranswer.case_id desc, lp_product_customeranswer.answer_id asc
+            on lp_product_comments.answer_id = lp_product_customeranswer.answer_id
+    where
+        lp_product_customeranswer.is_test_user = false
 )
 
 select *
-from comment_to_questionnaire_join
-where beneficiary_name not in {{ var("legalpad_test_users") }}
+from final

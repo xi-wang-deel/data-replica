@@ -60,6 +60,7 @@ final as (
         updates.created_by_id as last_status_changed_by_id,
         status.process_status_name,
         status.process_status_kind,
+        status.process_status_order,
         contains(lower(status.process_status_kind), 'final') as is_closed,
         lower(status.process_status_name) = 'approved' as is_approved,
         lower(status.process_status_name) = 'rejected' as is_rejected,

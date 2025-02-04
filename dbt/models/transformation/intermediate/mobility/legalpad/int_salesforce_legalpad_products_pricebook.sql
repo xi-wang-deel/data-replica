@@ -2,7 +2,7 @@
 
 {{
   config(
-    materialized = 'view',
+    materialized = 'table',
     schema = 'mobility',
     unique_key = 'product_id',
     tags = ['legalpad']
@@ -66,16 +66,20 @@ joins_t as (
             on pricebookentry.pricebook_2_id = pricebook.pricebook_id
         inner join products
             on pricebookentry.product_2_id = products.product_id
-)
+),
 
 -- qualify is used to only get one line per case per product taking into account the last modified product
+final as (
+    select *
+    from
+        joins_t
+    where
+        pricebook_is_active is not null
+        and
+        product_id is not null
+    qualify
+        row_number() over (partition by product_id order by product_last_modified_date desc) = 1
+)
 
 select *
-from
-    joins_t
-where
-    pricebook_is_active is not null
-    and
-    product_id is not null
-qualify
-    row_number() over (partition by product_id order by product_last_modified_date desc) = 1
+from final

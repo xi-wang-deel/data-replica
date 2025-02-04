@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: int_legalpad_product_users_joined_to_cases
+    config:
+      group: deelhr_engage_onboarding
     description: |
       Owner: Elijah Evans
 
