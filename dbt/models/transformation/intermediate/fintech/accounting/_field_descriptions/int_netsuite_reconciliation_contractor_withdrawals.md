@@ -16,6 +16,14 @@ NetSuite journal entry id
 NetSuite repayment id - used for payout client refund reconciliation.
 {% enddocs %}
 
+{% docs int_netsuite_reconciliation_contractor_withdrawals__ns_payout_fee_id %}
+NetSuite payout fee id - used for early_payout_revenue reconciliation
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_contractor_withdrawals__ns_advance_repayment_id %}
+NetSuite advance repayment id - used for deel_advance_payout_and_fee reconciliation
+{% enddocs %}
+
 {% docs int_netsuite_reconciliation_contractor_withdrawals__profile_id %}
 Contractor profile ID
 {% enddocs %}
@@ -74,7 +82,7 @@ Currency of the transaction
 {% enddocs %}
 
 {% docs int_netsuite_reconciliation_contractor_withdrawals__unique_key %}
-Unique key generated from transaction_id, tms_reconciliation_id, ns_journal_entry_id, tms_transaction_date, ns_repayment_id.
+Unique key generated from transaction_id, tms_reconciliation_id, ns_journal_entry_id, tms_transaction_date, ns_repayment_id, ns_payout_fee_id, ns_advance_repayment_id.
 {% enddocs %}
 
 {% docs int_netsuite_reconciliation_contractor_withdrawals__ns_transaction_date %}

@@ -33,6 +33,14 @@ models:
         description: |
           {{ doc("int_netsuite_reconciliation_contractor_withdrawals__ns_repayment_id") }}
 
+      - name: ns_payout_fee_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_withdrawals__ns_payout_fee_id") }}
+
+      - name: ns_advance_repayment_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_withdrawals__ns_advance_repayment_id") }}
+
       - name: profile_id
         description: |
           {{ doc("int_netsuite_reconciliation_contractor_withdrawals__profile_id") }}
