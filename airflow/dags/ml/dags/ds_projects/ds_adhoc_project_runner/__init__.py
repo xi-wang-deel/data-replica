@@ -17,7 +17,8 @@ default_args = {
     "provide_context": True,
     "params": {
         "project": "test_runner",
-        "tag": "latest",
+        "pr_number": "00",
+        "run_dev_image": True,
     },
 }
 
@@ -41,13 +42,21 @@ def main():
         """
         logging.info("starting DAG")
 
+    @task
+    def get_image_tag(**kwargs):
+        repo = "974360507615.dkr.ecr.eu-west-1.amazonaws.com"
+        if kwargs["params"]["run_dev_image"]:
+            return f"{repo}/airflow-runners:dev-{kwargs['params']['project']}-{kwargs['params']['pr_number']}"
+        else:
+            return f"{repo}/airflow-runners:{kwargs['params']['project']}-{kwargs['params']['pr_number']}"
+
     t_pod_runner = EksPodOperator(
         task_id="ds-adhoc-project-runner",
         pod_name="eks-pod-operator-simple-pod",
         cluster_name="deel-prod",
         namespace="airflow-mwaa",
         labels={"dag": "ds_adhoc_project_runner"},
-        image="974360507615.dkr.ecr.eu-west-1.amazonaws.com/airflow-runners:{{ params.project }}-{{ params.tag }}",
+        image=get_image_tag(),
         service_account_name="airflow-mwaa-runner",
         in_cluster=False,
         on_finish_action="delete_pod",

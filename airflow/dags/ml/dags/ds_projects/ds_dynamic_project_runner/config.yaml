@@ -1,3 +1,7 @@
 - name: test_runner
   schedule_interval: "0 */12 * * *"
   description: "Runs the test project"
+
+- name: bgc_recommender
+  schedule_interval: "@daily"
+  description: "Runs the BGC recommender project"
