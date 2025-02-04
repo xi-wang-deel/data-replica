@@ -335,6 +335,87 @@ contractor_balances as ( /* list the same transactions that are in contractor_ba
         and ft.amount != 0
 ),
 
+int_child_invoices_filtered as (
+    select ci.*
+    from int_child_invoices as ci
+    where
+        not exists (
+            /* shield invoices have 2 invoices, this will remove the duplicate invoice:
+            - will keep the payment_method = 'internal'
+            - and remove the contractor_profile_id 94040
+            */
+            select 1
+            from fintech_child_invoices_shield as sd_remove
+            where ci.invoice_id = sd_remove.shield_child_invoice_id
+        )
+        and not (ci.type in ('SHIELD_DEPOSIT') and ci.status in ('refunded') and ci.payment_method in ('internal')) /* exclude refunded shield deposits */
+        and ci.status in ('paid', 'cancelled', 'refunded', 'skipped', 'processing', 'pending')
+        and ci.amount > 0 /* saas fees */
+),
+
+int_child_invoices_filtered_union as ( /* filter and union all allowed invoices in the data model */
+    /*  1. All invoices with payment statements */
+    select *
+    from int_child_invoices_filtered as ci
+    where
+        exists (
+            select 1
+            from payment_statements as ps
+            where ci.parent_invoice_id = ps.invoice_id
+        )
+
+    union all
+
+    /*2.1 Invoices without payment statements: Internal (shield) child in the new flow, where the child invoices don't have a parent invoice*/
+    select ci.*
+    from int_child_invoices_filtered as ci
+    where
+        not exists ( /* child without parent invoices */
+            select 1
+            from payment_statements as ps
+            where ci.parent_invoice_id = ps.invoice_id
+        )
+        and exists (
+            select 1
+            from fintech_child_invoices_shield as sd
+            where
+                ci.invoice_id = sd.invoice_id
+                and sd.type = 'shield_without_parent_invoice_id'
+        )
+
+    union all
+
+    /*2.2 Invoices without payment statements: Pending invoices
+        2.2.1 child invoices with revenue
+        2.2.2 Invoices with that are 100% fee, type in ('EOR_MANAGEMENT_FEE', 'LATE_PAYMENT_FEE')
+    */
+    select ci.*
+    from int_child_invoices_filtered as ci
+    where
+        ci.status in ('pending')
+        and not exists ( /* child without parent invoices */
+            select 1
+            from payment_statements as ps
+            where ci.parent_invoice_id = ps.invoice_id
+        )
+        and
+        (
+            (
+                ci.type = 'PAYMENT' and exists (
+                    select 1
+                    from base_revenue as rev
+                    where
+                        ci.invoice_id = rev.invoice_id
+                        and rev.total_revenue_lc > 0
+                )
+            )
+            or
+            (ci.type in ('EOR_MANAGEMENT_FEE', 'LATE_PAYMENT_FEE'))
+        )
+
+
+),
+
 child_invoices as ( /* select child invoices */
     select
         i.invoice_id,
@@ -471,14 +552,9 @@ child_invoices as ( /* select child invoices */
             + coalesce(li.total_6m_differed_revenue_lc * greatest((6 - (datediff(month, i.issued_at, current_date) + 1)) / 6, 0), 0)
         ) as deferred_revenue_lc,
         deferred_revenue_lc / i.conversion_rate as deferred_revenue_usd
-    from int_child_invoices as i
-        left join payment_statements as ibis
-            on i.parent_invoice_id = ibis.invoice_id
+    from int_child_invoices_filtered_union as i
         left join fintech_child_invoices_shield as sd
             on i.invoice_id = sd.invoice_id
-        /*remove the duplicate msa invoices*/
-        left join fintech_child_invoices_shield as sd_remove
-            on i.invoice_id = sd_remove.shield_child_invoice_id
         left join base_hourly_report_type_breakdown as h
             on
                 i.invoice_id = h.invoice_id
@@ -495,19 +571,6 @@ child_invoices as ( /* select child invoices */
             on i.contractor_tx_id = cb.transaction_id
         left join fact_invoice_line_item as li
             on i.invoice_id = li.invoice_id
-
-    where
-        i.is_parent_invoice = false
-        and i.amount > 0 /* saas fees */
-        and sd_remove.shield_child_invoice_id is null /* removing the duplicate shield invoice */
-        and not (i.type in ('SHIELD_DEPOSIT') and i.status in ('refunded') and i.payment_method in ('internal')) /* removing the duplicate shield refunded invoice */
-        and i.status in ('paid', 'cancelled', 'refunded', 'skipped', 'processing', 'pending')
-        /* exceptions, without parent invoice_id */
-        and (
-            ibis.invoice_id is not null  /* 1. Child invoice with paid parent (normal case) */
-            or (ibis.invoice_id is null and sd.type = 'shield_without_parent_invoice_id') /* 2.1 invoice without parent: internal (shield) child  */
-            or (i.status in ('pending') and i.type in ('EOR_MANAGEMENT_FEE', 'LATE_PAYMENT_FEE') and ibis.invoice_id is null) /* 2.2 invoice without parent: pending child invoices with revenue, and without parent invoice. Only Applicable for eor_management_fee */
-        )
 ),
 
 final as (
