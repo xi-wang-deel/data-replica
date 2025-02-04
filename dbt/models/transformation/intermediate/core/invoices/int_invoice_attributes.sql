@@ -14,6 +14,7 @@ with invoices as (
     select
         invoice_id,
         root_invoice_id as parent_invoice_id,
+        organization_payment_terms_id,
         contract_id,
         description,
         type,
@@ -24,7 +25,9 @@ with invoices as (
         beneficiary_provider,
         payment_method,
         payment_method_type,
-        status
+        status,
+        due_date,
+        paid_at
     from {{ ref('stg_deel_public__invoice') }}
 ),
 
@@ -119,6 +122,15 @@ invoices_due_dates as (
             on i.invoice_id = pidd.parent_invoice_id
         left join child_invoice_due_dates as cidd
             on i.invoice_id = cidd.invoice_id
+),
+
+first_child_due_dates as (
+    select
+        parent_invoice_id,
+        min(due_date) as first_child_due_date
+    from invoices
+    where is_parent_invoice = false
+    group by 1
 ),
 
 pro_rata_calculation as (
@@ -223,9 +235,7 @@ alviere_transactions as (
     from invoices as ps
         left join {{ ref('stg_deel_client_payments__payment_statement_transactions') }} as pst
             on ps.invoice_id = pst.payment_statement_id
-    where
-        ps.is_parent_invoice
-        and ps.status in ('paid', 'processing')
+    where ps.status in ('paid', 'processing')
         and pst.payment_amount > 0
         -- bringing in only alviere transactions, we can identify them in any of the three fields used below
         and (
@@ -236,9 +246,32 @@ alviere_transactions as (
     group by all
 ),
 
+parent_paid_invoice_number_per_client as (
+    select
+        i.invoice_id,
+        count(case when i.status = 'paid' then 1 end) over (partition by i.profile_id) as number_of_paid_parent_invoice_per_client,
+        min(i.paid_at) over (partition by i.profile_id order by i.invoice_id) as first_paid_date_per_client
+    from invoices as i
+    where
+        i.is_parent_invoice = true
+        and i.status = 'paid'
+        and i.type != 'REFUND_STATEMENT' -- don't include parent refund statements
+),
+
+client_balance_transactions as (
+    select
+        balance_transactions.item_id as invoice_id,
+        abs(sum(balance_transactions.amount)) as client_balance_transactions_amount
+    from
+        {{ ref('stg_deel_public__client_balance_transactions') }} as balance_transactions
+    where balance_transactions.type = 'PAYMENT'
+    group by 1
+),
+
 invoice_contract_type_attributes as (
     select
         i.invoice_id,
+        i.is_parent_invoice,
         i.contract_id,
         dfrci.transformed_contract_oid,
         iff(dfrci.saas_fees_contract_oid is not null, cs.contract_id, null) as saas_fees_contract_id,
@@ -320,7 +353,17 @@ invoice_contract_type_attributes as (
         lic.is_management_fee,
         early_payout.early_payout_fee,
         coalesce(alv.is_alviere_transaction, false) as is_alviere_transaction,
-        alv.payment_method_custom
+        alv.payment_method_custom,
+        fcdd.first_child_due_date,
+        iff(
+            pinpc.number_of_paid_parent_invoice_per_client = 0
+            or (
+                pinpc.number_of_paid_parent_invoice_per_client = 1
+                and i.status = 'paid'
+            ),
+            true, false)
+            as is_first_time_parent_invoice_per_client,
+        cbt.client_balance_transactions_amount
 
     from invoices as i
         left join deel_fees_related_contract_id as dfrci
@@ -331,6 +374,8 @@ invoice_contract_type_attributes as (
             on i.contract_id = cs.contract_id
         left join invoices_due_dates as idd
             on i.invoice_id = idd.invoice_id
+        left join first_child_due_dates as fcdd
+            on i.invoice_id = fcdd.parent_invoice_id
         left join {{ ref('stg_deel_payments__product_category') }} as pc
             on
                 cs.contract_type = pc.contract_type
@@ -354,12 +399,17 @@ invoice_contract_type_attributes as (
             on i.invoice_id = early_payout.invoice_id
         left join alviere_transactions as alv
             on i.invoice_id = alv.invoice_id
+        left join client_balance_transactions as cbt
+            on i.invoice_id = cbt.invoice_id
+        left join parent_paid_invoice_number_per_client as pinpc
+            on i.invoice_id = pinpc.invoice_id
 ),
 
 final as (
     select
         -- IDs
         invoice_id,
+        is_parent_invoice,
         contract_id,
         transformed_contract_oid,
         transformed_contractor_profile_id,
@@ -379,14 +429,17 @@ final as (
         pro_rata,
         pro_rata_percentage,
         early_payout_fee,
+        client_balance_transactions_amount,
 
         -- Booleans
         is_eor_invoice,
         is_management_fee,
         is_alviere_transaction,
+        is_first_time_parent_invoice_per_client,
 
         -- Dates
-        first_due_date
+        first_due_date,
+        first_child_due_date
 
         -- Timestamps
 

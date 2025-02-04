@@ -30,14 +30,17 @@ with final as (
         pro_rata,
         pro_rata_percentage,
         early_payout_fee,
+        client_balance_transactions_amount
 
         -- Booleans
         is_eor_invoice,
         is_management_fee,
         is_alviere_transaction,
+        is_first_time_parent_invoice_per_client,
 
         -- Dates
-        first_due_date
+        first_due_date,
+        first_child_due_date
 
         -- Timestamps
 
