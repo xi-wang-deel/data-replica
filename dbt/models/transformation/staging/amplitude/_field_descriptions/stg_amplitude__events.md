@@ -1,3 +1,5 @@
+# stg_amplitude__events
+
 {% docs stg_amplitude_events__event_uuid %}
 Unique identifier for a row in the Amplitude events table (note: it also has an event_id but this is not unique)
 {% enddocs %}
@@ -92,27 +94,27 @@ The title of the page obtained from the HTML document
 {% enddocs %}
 
 {% docs stg_amplitude_events__utm_source %}
-UTM Source sent in the URL for the event
+UTM Source sent in the URL for the event. This is parsed from the page_url, so may be different for different events in the same session
 {% enddocs %}
 
 {% docs stg_amplitude_events__utm_medium %}
-UTM Medium sent in the URL for the event
+UTM Medium sent in the URL for the event. This is parsed from the page_url, so may be different for different events in the same session
 {% enddocs %}
 
 {% docs stg_amplitude_events__utm_campaign %}
-UTM Campaign sent in the URL for the event
+UTM Campaign sent in the URL for the event. This is parsed from the page_url, so may be different for different events in the same session
 {% enddocs %}
 
 {% docs stg_amplitude_events__utm_content %}
-UTM Content sent in the URL for the event
+UTM Content sent in the URL for the event. This is parsed from the page_url, so may be different for different events in the same session
 {% enddocs %}
 
 {% docs stg_amplitude_events__utm_term %}
-UTM Term sent in the URL for the event
+UTM Term sent in the URL for the event. This is parsed from the page_url, so may be different for different events in the same session
 {% enddocs %}
 
 {% docs stg_amplitude_events__referrer %}
-Referrer that drove the user to the page
+Referrer that drove the user to the page. This is parsed from the page_url, so may be different for different events in the same session
 {% enddocs %}
 
 {% docs stg_amplitude_events__account_id %}

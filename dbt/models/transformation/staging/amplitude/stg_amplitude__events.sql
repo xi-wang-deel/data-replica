@@ -39,15 +39,6 @@ final as (
         region,
         city,
         event_type,
-        user_properties['utm_source']::varchar as utm_source,
-        user_properties['utm_medium']::varchar as utm_medium,
-        user_properties['utm_campaign']::varchar as utm_campaign,
-        user_properties['utm_content']::varchar as utm_content,
-        user_properties['utm_term']::varchar as utm_term,
-        user_properties['utm_place']::varchar as utm_place,
-        user_properties['referrer']::varchar as referrer,
-        user_properties['account']::varchar as account_type,
-
         event_properties['event_category']::varchar as event_category,
         event_properties['page_domain']::varchar as page_domain,
         event_properties['page_location']::varchar as page_location,
@@ -82,6 +73,21 @@ final as (
         event_properties['upsell_product']::varchar as upsell_product,
         event_properties['campaign_name']::varchar as campaign_name,
         event_properties['details']::varchar as details,
+
+        replace(parse_url(page_url, 1):parameters:utm_source::string, '%20', ' ') as utm_source,
+        replace(parse_url(page_url, 1):parameters:utm_medium::string, '%20', ' ') as utm_medium,
+        replace(parse_url(page_url, 1):parameters:utm_campaign::string, '%20', ' ') as utm_campaign,
+        replace(parse_url(page_url, 1):parameters:utm_content::string, '%20', ' ') as utm_content,
+        replace(parse_url(page_url, 1):parameters:utm_term::string, '%20', ' ') as utm_term,
+        replace(parse_url(page_url, 1):parameters:utm_place::string, '%20', ' ') as utm_place,
+        user_properties['referrer']::varchar as referrer,
+        user_properties['account']::varchar as account_type,
+        case
+            when page_domain = 'www.deel.com' and referrer like 'https://www.google.%' then 'google'
+            when page_domain = 'www.deel.com' and referrer like 'https://www.bing.%' then 'bing'
+            when page_domain = 'www.deel.com' and referrer like 'https://duckduckgo.%' then 'duckduckgo'
+            when page_domain = 'www.deel.com' and referrer like '%search.yahoo.com/' then 'yahoo'
+        end as organic_source,
 
         -- Booleans
         try_cast(event_properties['deel_internal']::varchar as boolean) as is_deel_internal,

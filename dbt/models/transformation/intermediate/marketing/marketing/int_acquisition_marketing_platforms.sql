@@ -100,7 +100,7 @@ website_sessions_metrics as (
         'awareness' as funnel_stage,
         marketing_program,
         marketing_team,
-        'no_traffic_source_attributed' as traffic_source,
+        traffic_source,
         business_unit,
         primary_product_code,
         account_owner_segment as segment,
