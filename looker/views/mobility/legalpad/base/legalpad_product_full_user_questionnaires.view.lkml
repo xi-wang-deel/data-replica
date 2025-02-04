@@ -1,7 +1,7 @@
 view: legalpad_product_full_user_questionnaires {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_product_legalpad.legalpad_product_full_user_questionnaires
-    -- if prod -- analytics.dbt_product_legalpad.legalpad_product_full_user_questionnaires
+    -- if dev -- dev_analytics.product_legalpad.legalpad_product_full_user_questionnaires
+    -- if prod -- analytics.product_legalpad.legalpad_product_full_user_questionnaires
     ;;
 
 ###### IDs

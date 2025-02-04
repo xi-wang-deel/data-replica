@@ -1,7 +1,7 @@
 view: legalpad_visa_beneficiaries {
     sql_table_name:
-        -- if dev -- dev_analytics.dbt_mobility.legalpad_visa_beneficiaries
-        -- if prod -- analytics.dbt_mobility.legalpad_visa_beneficiaries
+        -- if dev -- dev_analytics.mobility.legalpad_visa_beneficiaries
+        -- if prod -- analytics.mobility.legalpad_visa_beneficiaries
     ;;
 
   dimension: account_id {

@@ -407,6 +407,17 @@ view: legalpad_visa_cases {
     sql:  ${TABLE}."IS_FAST_TRACK" ;;
   }
 
+
+  dimension: outgoing_uscis_receipt_number {
+    type: string
+    sql:  ${TABLE}.outgoing_uscis_receipt_number ;;
+  }
+
+  dimension: immigration_documents_url {
+    type: string
+    sql:  ${TABLE}.immigration_documents_url ;;
+  }
+
   dimension_group: entered_assigned_date {
     type: time
     timeframes: [
@@ -510,6 +521,51 @@ view: legalpad_visa_cases {
     convert_tz: no
     datatype: date
     sql: ${TABLE}.entered_in_progress_drafting_date ;;
+  }
+
+  dimension_group: priority {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}.priority_date ;;
+  }
+
+  dimension_group: an_validity_start {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}.an_validity_start_date ;;
+  }
+
+  dimension_group: outgoing_visa_expiry {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}.outgoing_visa_expiry_date ;;
   }
 
 

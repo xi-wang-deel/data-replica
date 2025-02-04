@@ -2,10 +2,6 @@ connection: "snowflake_analytics"
 
 # Source schema includes
 
-include: "/looker/views/_deprecated_views/salesforce/*/*salesforce_model.view.lkml"
-include: "/looker/views/_deprecated_views/mobility/legalpad/*/*legalpad_visa_beneficiaries.view.lkml"
-include: "/looker/views/_deprecated_views/mobility/legalpad/*/*legalpad_salesforce_pricebook.view.lkml"
-
 include: "/looker/views/mobility/*/*/*.view.lkml"
 
 
@@ -95,30 +91,53 @@ explore: legalpad_visa_cases {
     sql_on: ${legalpad_visa_cases.sf_case_id} = ${legalpad_visa_field_history.sf_case_id} ;;
   }
 
-}
-
-explore: legalpad_case_revenue {
-  label: "Legalpad Case Revenue per Employee"
-  view_label: "Legalpad Case Revenue per Employee"
-  join: legalpad_visa_cases {
-    from: legalpad_visa_cases
+  join: legalpad_opportunities_with_product_line_items {
+    from: legalpad_opportunities_with_product_line_items
     type: left_outer
-    relationship: many_to_one
-    sql_on: ${legalpad_visa_cases.beneficiary_id} = ${legalpad_case_revenue.sf_case_id} ;;
+    relationship: one_to_many
+    sql_on: ${legalpad_salesforce_model.opportunity_id} = ${legalpad_opportunities_with_product_line_items.opportunity_id} ;;
+  }
+
+  join: legalpad_salesforce_users {
+    from: legalpad_salesforce_users
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${legalpad_salesforce_model.opp_owner_id} = ${legalpad_salesforce_users.user_id} ;;
+  }
+
+  join: legalpad_salesforce_opportunity_contact_roles {
+    from: legalpad_salesforce_opportunity_contact_roles
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${legalpad_salesforce_opportunity_contact_roles.opportunity_id} = ${legalpad_salesforce_model.opportunity_id}  ;;
+  }
+
+  join: legalpad_salesforce_contacts {
+    from: legalpad_salesforce_contacts
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${legalpad_salesforce_contacts.contact_id} = ${legalpad_salesforce_opportunity_contact_roles.contact_id} ;;
   }
 }
 
-explore: legalpad_visa_case_history {
-  label: "Legalpad Visa Case History"
-  view_label: "Legalpad Visa Case History"
+explore: legalpad_product_full_user_questionnaires {
+  label: "Legalpad Product Cases"
+  join: legalpad_product_questionnaire_comments {
+    from: legalpad_product_questionnaire_comments
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${legalpad_product_full_user_questionnaires.answer_id} = ${legalpad_product_questionnaire_comments.answer_id} ;;
+  }
 
-  join: legalpad_visa_cases {
-    from: legalpad_visa_cases
+  join: legalpad_product_cases {
+    from: legalpad_product_cases
     type: left_outer
     relationship: many_to_one
-    sql_on: ${legalpad_visa_cases.sf_case_id} = ${legalpad_visa_case_history.sf_case_id} ;;
+    sql_on: ${legalpad_product_full_user_questionnaires.questionnaire_id} = ${legalpad_product_cases.questionnaire_id} ;;
   }
+
 }
+
 
 explore:  deel_mobility_visa_applicants {
   from: dim_contracts
@@ -513,8 +532,8 @@ explore: immigration_revenues {
 
   join: rpt_mobility_report_type_charges {
     view_label: "Additional Charges"
-    type: left_outer
-    relationship: many_to_one
+    type: full_outer
+    relationship: many_to_many
     sql_on: ${immigration_revenues.invoice_id} = ${rpt_mobility_report_type_charges.invoice_id} ;;
   }
 

@@ -72,6 +72,12 @@ view: +fact_mobility_cases {
     description: "How many days it took the applicant to create a new case after the previous one was completed"
   }
 
+  dimension: days_to_complete {
+    type: number
+    sql: datediff('day', ${created_at_raw}, ${completed_at_raw}) ;;
+    description: "How many days it took Deel to Complete the Case"
+  }
+
 #}
 
 #######################
@@ -189,6 +195,14 @@ view: +fact_mobility_cases {
     value_format_name: decimal_1
     drill_fields: [detail*]
     description: "Average number of days between the applicants last completed case date and the current case created date"
+  }
+
+  measure: avg_days_to_complete {
+    type: average
+    sql: ${days_to_complete} ;;
+    value_format_name: decimal_1
+    drill_fields: [detail*]
+    description: "Average number of days it took for our agents to complete the case"
   }
 
 

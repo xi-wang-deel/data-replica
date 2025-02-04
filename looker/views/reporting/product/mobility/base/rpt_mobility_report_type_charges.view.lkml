@@ -30,6 +30,20 @@ view: rpt_mobility_report_type_charges {
     description: "Surrogate key used as unique key made by transaction_id, invoice_id"
   }
 
+  dimension_group: charge {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}.charge_date ;;
+  }
+
   dimension: invoice_id {
     type: number
     sql: ${TABLE}.invoice_id ;;
