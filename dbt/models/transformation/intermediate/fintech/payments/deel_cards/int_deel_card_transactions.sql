@@ -18,39 +18,34 @@ with card_transactions as (
             on ct.card_issuer_id = ci.card_issuer_id
 ),
 
+awx_transactions as (
+    select
+        *,
+        count(case when status = 'approved' then 1 end)
+            over (partition by external_root_tx_id) as approved_count,
+        rank() over (
+            partition by external_root_tx_id
+            order by
+                case
+                    when status = 'approved' then 1
+                    when status = 'declined' then 2
+                    when status = 'pending' then 3
+                end
+        ) as rank
+    from card_transactions
+    where card_issuer = 'AWX'
+),
+
 awx as (
-    select
-        * exclude (transaction_amount, account_amount, transaction_id),
-        first_value(transaction_id) over (partition by external_root_tx_id, status order by created_at) as transaction_id,
-        sum(transaction_amount) over (partition by external_root_tx_id, status) as transaction_amount,
-        sum(account_amount) over (partition by external_root_tx_id, status) as account_amount
-    from card_transactions
+    select * exclude (approved_count, rank)
+    from awx_transactions
     where
-        card_issuer = 'AWX'
-        and external_root_tx_id is not null
-    qualify row_number() over (partition by external_root_tx_id order by created_at desc) = 1
-    -- qualify required as there are many transaction_ids per external_root_tx_id. Here we take the latest record which remove duplicates in approved or pending statuses
-
-    union all
-
-    select
-        * exclude (transaction_amount, account_amount, transaction_id),
-        transaction_id,
-        transaction_amount,
-        account_amount
-    from card_transactions
-    where
-        card_issuer = 'AWX'
-        and external_root_tx_id is null
-
+        approved_count > 0 and status = 'approved'
+        or (approved_count = 0 and rank = 1)
 ),
 
 nium as (
-    select
-        * exclude (transaction_amount, account_amount, transaction_id),
-        transaction_id,
-        transaction_amount,
-        account_amount
+    select *
     from card_transactions
     where card_issuer = 'NIUM'
 ),
