@@ -33,6 +33,7 @@ base_ipt as (/* payment_transaction and invoice allocated amount */
     select
         i.payments_transaction_allocations_id,
         i.invoice_id,
+        bi.organization_id,
         i.payments_transaction_id,
         i.amount as allocated_amount,
         i.amount * div0(bi.amount_usd, bi.amount) as allocated_amount_usd,
@@ -117,6 +118,7 @@ base_ipt_tms as (/* join IPT (InvoicePaymentTransaction) with TMS */
         bi.payments_transaction_allocations_id,
         bi.payments_transaction_id,
         bi.invoice_id,
+        bi.organization_id,
         coalesce(bt_2024.financial_transaction_id, bt_p.financial_transaction_id, bt_ip.financial_transaction_id, bt_i.financial_transaction_id)
             as financial_transaction_id,
         coalesce(bt_2024.reconciliation_id, bt_p.reconciliation_id, bt_ip.reconciliation_id, bt_i.reconciliation_id) as reconciliation_id,
@@ -176,17 +178,16 @@ base_ipt_tms as (/* join IPT (InvoicePaymentTransaction) with TMS */
         left join base_tms as bt_p
             on
                 bi.payments_transaction_id = bt_p.deel_platform_id
-                and bif.deel_platform_type = bt_p.deel_platform_type
                 and bt_p.deel_platform_type = 'InvoicePaymentTransaction'
 
-                /*this join should only happen if the join above didn't work*/
+                /*this join should only occur if the joins above do not return results*/
                 and bt_2024.transaction_payments_transaction_id is null
         left join base_tms as bt_ip
             on
                 bi.payments_transaction_id = bt_ip.payments_transaction_id
                 and bt_ip.deel_platform_type in ('Invoice', 'InvoicePaymentTransaction')
 
-                /*this join should only happen if the join above didn't work*/
+                /*this join should only occur if the joins above do not return results*/
                 and bt_2024.transaction_payments_transaction_id is null
                 and bt_p.deel_platform_id is null
         left join base_tms as bt_i
@@ -195,10 +196,10 @@ base_ipt_tms as (/* join IPT (InvoicePaymentTransaction) with TMS */
                 and bt_i.deel_platform_type = 'Invoice'
                 and bif.deel_platform_type = bt_i.deel_platform_type
 
-                /*this join should only happen if the join above didn't work*/
+                /*this join should only occur if the joins above do not return results*/
                 and bt_2024.transaction_payments_transaction_id is null
+                and bt_p.transaction_payments_transaction_id is null
                 and bt_ip.payments_transaction_id is null
-
 ),
 
 duplicated_financial_transaction as ( /*find duplicated financial transactions, this is an error in tms*/
@@ -216,6 +217,7 @@ with_status as ( /* calculated fields */
         bt.payments_transaction_allocations_id,
         bt.payments_transaction_id,
         bt.invoice_id,
+        bt.organization_id,
         bt.financial_transaction_id,
         bt.reconciliation_id,
         bt.deel_platform_id,
@@ -269,6 +271,7 @@ final as (
         payments_transaction_allocations_id,
         payments_transaction_id,
         invoice_id,
+        organization_id,
         financial_transaction_id,
         reconciliation_id,
         deel_platform_id,
