@@ -462,21 +462,42 @@ fintech__count_invoices_paid_w_netx_fee as (
     group by all
 ),
 
-hr__count_time_off_requestors_30d as (
+hr__count_time_off_recipients_180d as (
     select
         org.reporting_date::date as start_date,
         org.reporting_date::date as end_date,
         org.organization_id,
         'hr' as feature_category,
         'deel_hr_time_off' as feature_name,
-        'count_time_off_requestors_30d' as metric_name,
-        count(distinct time_offs.requestor_profile_id) as metric_result
+        'count_time_off_recipients_180d' as metric_name,
+        count(distinct time_offs.recipient_profile_id) as metric_result
     from daily_organization_spine as org
         inner join {{ ref('time_off_requests') }} as time_offs
             on
                 org.organization_id = time_offs.organization_id
-                and date_trunc(day, time_offs.created_at) between org.reporting_date::date - 30 and org.reporting_date::date
+                and date_trunc(day, time_offs.created_at) between org.reporting_date::date - 180 and org.reporting_date::date
+
     group by all
+),
+
+hr__count_time_off_recipients_180d_no_syncs as (
+    select
+        time_off.start_date,
+        time_off.end_date,
+        time_off.organization_id,
+        time_off.feature_category,
+        time_off.feature_name,
+        time_off.metric_name,
+        case when exists (
+            select 1
+            from {{ ref('int_integration_syncs_unioned') }} as syncs
+            where
+                syncs.organization_id = time_off.organization_id
+                and date_trunc(day, syncs.sync_created_at)
+                between time_off.end_date - 90 and time_off.end_date
+                and syncs.sync_item in ('gp_time_off', 'time_off')
+        ) then 0 else time_off.metric_result end as metric_result
+    from hr__count_time_off_recipients_180d as time_off
 ),
 
 hr__count_time_off_uses_30d as (
@@ -519,6 +540,17 @@ hr__count_time_off_uses_30d as (
                     p.organization_id,
                     p.created_at as event_date,
                     p.policy_id as event_id
+                from {{ ref('stg_deel_time_off__policies') }} as p
+                where policy_origin_type = 'CLIENT'
+
+                union all
+
+                -- updated time off policies
+                select
+                    p.organization_id,
+                    p.updated_at as event_date,
+                    p.policy_id as event_id
+
                 from {{ ref('stg_deel_time_off__policies') }} as p
                 where policy_origin_type = 'CLIENT'
 
@@ -651,7 +683,7 @@ hr__count_direct_employees_logins_30d as (
             on profile.profile_id = mapping.profile_id
         inner join daily_organization_spine as org
             on
-                org.organization_id = mapping.organization_id
+                mapping.organization_id = org.organization_id
                 and events.created_at::date between org.reporting_date::date - 30 and org.reporting_date::date
     where
         events.type = 'login'
@@ -757,7 +789,7 @@ hr__count_org_chart_relationships_30d as (
         org.organization_id,
         'hr' as feature_category,
         'deel_hr_org_chart_relationships' as feature_name,
-        'count_org_chart_relationships_30d' as metric_name,
+        'count_org_chart_uses_30d' as metric_name,
         count(distinct events.event_id) as metric_result
     from daily_organization_spine as org
         inner join
@@ -1165,7 +1197,7 @@ organization_feature_union as ( -- Union all organization feature CTE's into one
     union all
 
     select *
-    from hr__count_time_off_requestors_30d
+    from hr__count_time_off_recipients_180d_no_syncs
 
     union all
 
