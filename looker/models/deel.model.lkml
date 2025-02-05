@@ -14,6 +14,7 @@ include: "/looker/views/contracts/*/*hris_and_gp_contract_amendments.view.lkml"
 include: "/looker/views/contracts/*/*contract_movements_monthly.view.lkml"
 include: "/looker/views/contracts/*/*dim_contract_transitions.view.lkml"
 include: "/looker/views/contracts/contractors/*/*ic_contract_terminations.view.lkml"
+include: "/looker/views/contracts/contractors/*/*dim_ic_contracts.view.lkml"
 include: "/looker/views/contracts/benefits/*/*ba_benefit_enrollment_history.view.lkml"
 include: "/looker/views/contracts/benefits/*/*fact_ba_change_report.view.lkml"
 include: "/looker/views/contracts/extra/*/*provided_equipments.view.lkml"
@@ -233,6 +234,15 @@ explore: dim_contract_transitions {
 
 explore: ic_contract_terminations {
   view_label: "» IC Contract Terminations"
+}
+
+explore: dim_ic_contracts {
+  view_label: "» IC Contracts"
+  always_filter: {
+    filters: [
+      is_likely_fake_contract: "No"
+    ]
+  }
 }
 
 explore: contracts_activity {
