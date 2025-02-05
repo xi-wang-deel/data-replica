@@ -53,7 +53,7 @@ balances as (-- join balance diff with treasury account/entity/institution
         -- balance_diff
         sum(bd.balance_diff) as balance_diff_total,
         sum(iff(bd.balance_at::date < '2024-01-01', bd.balance_diff, 0)) as balance_diff_op_202401,
-        {% for year in range(2021, 2025) %}
+        {% for year in range(2021, 2026) %}
             sum(iff(date_trunc(year, bd.balance_at) = '{{ year }}-01-01', bd.balance_diff, 0)) as balance_diff_{{ year }},
         {% endfor %}
 
@@ -242,6 +242,7 @@ final as (
         round(b.balance_diff_2022, 2) as balance_diff_2022,
         round(b.balance_diff_2023, 2) as balance_diff_2023,
         round(b.balance_diff_2024, 2) as balance_diff_2024,
+        round(b.balance_diff_2025, 2) as balance_diff_2025,
         round(b.balance_diff_op_202401, 2) as balance_diff_op_202401,
         b.balances_after_closing_date,
         b.diffs_31_days_less_than_1000,
@@ -329,6 +330,7 @@ select
     balance_diff_2022,
     balance_diff_2023,
     balance_diff_2024,
+    balance_diff_2025,
     balance_diff_op_202401,
     balances_after_closing_date,
     treasury_transactions_before_opening_date,

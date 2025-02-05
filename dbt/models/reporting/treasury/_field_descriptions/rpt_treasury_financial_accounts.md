@@ -24,6 +24,10 @@ Sum of balance_diff in 2023
 Sum of balance_diff in 2024
 {% enddocs %}
 
+{% docs rpt_treasury_financial_accounts__balance_diff_2025 %}
+Sum of balance_diff in 2025
+{% enddocs %}
+
 {% docs rpt_treasury_financial_accounts__balance_diff_op_202401 %}
 Sum of balance_diff between account opening date and balance_at < '2024-01-01'
 {% enddocs %}
