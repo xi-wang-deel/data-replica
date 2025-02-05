@@ -24,7 +24,9 @@ with final as (
 
 
     from {{ source('deel_public', 'contract_hourly_report_preset_events') }}
-    where _fivetran_deleted = false
+    where
+        _fivetran_deleted = false
+        and contract_hourly_report_preset_events_id != '6787'
 )
 
 select *
