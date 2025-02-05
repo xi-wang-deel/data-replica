@@ -3,12 +3,12 @@
 {{
   config(
     materialized = 'table',
-    schema = 'finance',
+    schema = 'fintech',
     tags = ['hourly']
   )
 }}
 
-with base_balances as ( -- table of transactions & profile balances from 2022-01-01
+with base_balances as ( -- table of transactions & profile balances from 2019-01-01
     select
         profile_id,
         transaction_currency,
@@ -22,7 +22,7 @@ with base_balances as ( -- table of transactions & profile balances from 2022-01
         _fivetran_synced
 
     from {{ ref('int_contractor_balances') }}
-    where paid_at >= '2022-01-01'
+    where paid_at >= '2019-01-01'
 ),
 
 base_profiles_min_max as ( -- contractor profile balance date range. it will be used to filter the dates the contractor had a balance <> 0
@@ -64,7 +64,7 @@ base_dates_profiles as ( -- join all dates from dim_dates with contractor balanc
             on
                 dim_date.date >= base_profiles.min_date::date
                 and dim_date.date <= base_profiles.max_date::date
-    where dim_date.date >= '2022-01-01' and dim_date.date < current_date()
+    where dim_date.date >= '2019-01-01' and dim_date.date < current_date()
 ),
 
 balances_eod_fix as ( -- filling contractor balances with previous balance for days the contractor had 0 transactions

@@ -481,7 +481,7 @@ base_contractors_balance as (
         (rank() over (partition by cb.profile_id, cb.transaction_currency order by cb.paid_at desc) = 1) as is_current_balance,
         row_number()
             over (
-                partition by cb.profile_id, cb.paid_at::date
+                partition by cb.profile_id, cb.transaction_currency, cb.paid_at::date
                 order by
                     cb.paid_at desc,
                     cb.transaction_type desc,
