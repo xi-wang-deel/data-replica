@@ -2,13 +2,10 @@ version: 2
 
 models:
   - name: stg_deel_public__ba_contract_benefit_offerings
+    config:
+      group: eor
     description: |
-      Data Owner: Charles Verrell, EOR
-
-      Slack Channel ID: C05C6K760TA
-
-      DEV Owner: EOR
-
+      
       This model associates the offerings for a contract benefit on the client selection
 
     columns:
@@ -41,3 +38,7 @@ models:
       - name: deleted_at
         description: |
           {{ doc("stg_deel_public__ba_contract_benefit_offerings__deleted_at") }}
+
+      - name: offered_at
+        description: |
+          {{ doc("stg_deel_public__ba_contract_benefit_offerings__offered_at") }}

@@ -11,3 +11,8 @@ The date in which the client stopped offering this benefit
 {% docs  stg_deel_public__ba_contract_benefit_offerings__deleted_at%}
 The date in which this contract_benefit_offerings row stopped being valid
 {% enddocs %}
+
+{% docs  stg_deel_public__ba_contract_benefit_offerings__offered_at%}
+The date in which this benefit was offered
+{% enddocs %}
+

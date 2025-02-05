@@ -11,9 +11,9 @@ with ba_contract_benefits as (
     select
     -- IDs
         ba_contract_benefit.ba_contract_benefit_id,
-        client_selection_mapping.provider_id as client_selected_provider_id,
-        client_selection_mapping.plan_id as client_selected_plan_id,
-        client_selection_mapping.ended_at as offering_ended_at,
+        csm.provider_id as client_selected_provider_id,
+        csm.plan_id as client_selected_plan_id,
+        csm.ended_at as offering_ended_at,
         ba_contract_benefit.selected_benefit_provider_id as employee_selected_provider_id,
         ba_contract_benefit.selected_benefit_provider_plan_id as employee_selected_plan_id,
         ba_contract_benefit.contract_id,
@@ -58,12 +58,13 @@ with ba_contract_benefits as (
         ba_contract_benefit.benefit_enrollment_window_ends_at,
         ba_contract_benefit.first_billing_at,
         ba_contract_benefit.coverage_start_at,
-        ba_contract_benefit.billing_ended_at
+        ba_contract_benefit.billing_ended_at,
+        csm.offered_at
         -- Semi-structured data
 
     from {{ ref('stg_deel_public__ba_contract_benefits') }} as ba_contract_benefit
-        left join {{ ref('stg_deel_public__ba_contract_benefit_offerings') }} as client_selection_mapping
-            on ba_contract_benefit.ba_contract_benefit_id = client_selection_mapping.ba_contract_benefit_id
+        left join {{ ref('stg_deel_public__ba_contract_benefit_offerings') }} as csm
+            on ba_contract_benefit.ba_contract_benefit_id = csm.ba_contract_benefit_id
 ),
 
 ba_benefit_providers as (
@@ -156,36 +157,36 @@ final as (
         ba_contract_benefits.client_selected_plan_id,
         iff(
             contracts.eor_contract_id is not null or ba_contract_benefits.contract_type = 'EOR',
-            client_selected_provider.benefit_name,
-            client_selected_provider.benefit_type
+            csp.benefit_name,
+            csp.benefit_type
         ) as benefit_type,
-        client_selected_provider.benefit_provider_name as client_selected_provider_name,
-        client_selected_provider.is_administered_by_deel as is_client_selected_provider_administered_by_deel,
-        client_selected_provider.currency as client_selected_provider_currency,
-        client_selected_provider.country as provider_country,
-        client_selected_provider.billing_period_rule as client_selected_provider_billing_period_rule,
-        client_selected_provider.eligibility_rule as client_selected_provider_eligibility_rule,
-        client_selected_provider.eligibility_value as client_selected_provider_eligibility_value,
-        client_selected_provider_plan.name as client_selected_plan_name,
-        client_selected_provider_plan.policy_number as client_selected_plan_policy_number,
-        client_selected_provider_plan.description as client_selected_plan_description,
-        client_selected_provider_plan.does_allow_dependents,
-        client_selected_provider_plan.is_hsa_compatible,
+        csp.benefit_provider_name as client_selected_provider_name,
+        csp.is_administered_by_deel as is_client_selected_provider_administered_by_deel,
+        csp.currency as client_selected_provider_currency,
+        csp.country as provider_country,
+        csp.billing_period_rule as client_selected_provider_billing_period_rule,
+        csp.eligibility_rule as client_selected_provider_eligibility_rule,
+        csp.eligibility_value as client_selected_provider_eligibility_value,
+        csp_plan.name as client_selected_plan_name,
+        csp_plan.policy_number as client_selected_plan_policy_number,
+        csp_plan.description as client_selected_plan_description,
+        csp_plan.does_allow_dependents,
+        csp_plan.is_hsa_compatible,
         ba_contract_benefits.cover_all,
         ba_contract_benefits.cover_dependents,
         ba_contract_benefits.employee_selected_provider_id,
         ba_contract_benefits.employee_selected_plan_id,
         iff(
             contracts.eor_contract_id is not null or ba_contract_benefits.contract_type = 'EOR',
-            employee_selected_provider.benefit_name,
-            employee_selected_provider.benefit_type
+            esp.benefit_name,
+            esp.benefit_type
         ) as employee_selected_benefit_type,
-        employee_selected_provider.benefit_provider_name as employee_selected_provider_name,
-        employee_selected_provider.is_administered_by_deel as is_employee_selected_provider_administered_by_deel,
-        employee_selected_provider.currency as employee_selected_provider_currency,
-        employee_selected_provider_plan.name as employee_selected_plan_name,
-        employee_selected_provider_plan.policy_number as employee_selected_plan_policy_number,
-        employee_selected_provider_plan.description as employee_selected_plan_description,
+        esp.benefit_provider_name as employee_selected_provider_name,
+        esp.is_administered_by_deel as is_employee_selected_provider_administered_by_deel,
+        esp.currency as employee_selected_provider_currency,
+        esp_plan.name as employee_selected_plan_name,
+        esp_plan.policy_number as employee_selected_plan_policy_number,
+        esp_plan.description as employee_selected_plan_description,
         ba_contract_benefits.employee_gender,
         ba_contract_benefits.employee_contribution_type,
         ba_contract_benefits.contribution_period,
@@ -225,26 +226,26 @@ final as (
             case
                 when
                     row_number() over (
-                        partition by ba_contract_benefits.contract_id, client_selected_provider.benefit_type, client_selected_provider.benefit_name
-                        order by ba_contract_benefits.created_at asc
+                        partition by ba_contract_benefits.contract_id, csp.benefit_type, csp.benefit_name
+                        order by ba_contract_benefits.offered_at asc
                     ) > 1
-                    and ba_contract_benefits.created_at <= to_timestamp_ntz(contracts.actual_start_date)
+                    and ba_contract_benefits.offered_at <= to_timestamp_ntz(contracts.actual_start_date)
                     then to_timestamp_ntz(contracts.actual_start_date) --if admin change before actual start date
                 when
                     row_number() over (
-                        partition by ba_contract_benefits.contract_id, client_selected_provider.benefit_type, client_selected_provider.benefit_name
-                        order by ba_contract_benefits.created_at asc
+                        partition by ba_contract_benefits.contract_id, csp.benefit_type, csp.benefit_name
+                        order by ba_contract_benefits.offered_at asc
                     ) > 1
-                    then ba_contract_benefits.created_at --if admin change after start date
+                    then ba_contract_benefits.offered_at --if admin change after start date
                 when
-                    ba_contract_benefits.created_at >= to_timestamp_ntz(contracts.actual_start_date)
-                    then ba_contract_benefits.created_at
+                    ba_contract_benefits.offered_at >= to_timestamp_ntz(contracts.actual_start_date)
+                    then ba_contract_benefits.offered_at
                 else to_timestamp_ntz(contracts.actual_start_date)
             end,
             case --logic for GP contracts
                 when
-                    ba_contract_benefits.created_at >= to_timestamp_ntz(contracts.contract_effective_date)
-                    then ba_contract_benefits.created_at
+                    ba_contract_benefits.offered_at >= to_timestamp_ntz(contracts.contract_effective_date)
+                    then ba_contract_benefits.offered_at
                 else to_timestamp_ntz(contracts.contract_effective_date)
             end
         ) as start_at,
@@ -262,7 +263,7 @@ final as (
         ba_contract_benefits.billing_ended_at,
         iff(
             max(ba_contract_benefits.deleted_at) over (
-                partition by ba_contract_benefits.contract_id, client_selected_provider.benefit_type, client_selected_provider.benefit_name
+                partition by ba_contract_benefits.contract_id, csp.benefit_type, csp.benefit_name
                 order by ba_contract_benefits.created_at asc
             ) is not null, true, false
         ) as has_admin_benefit_change,
@@ -302,8 +303,8 @@ final as (
 
         coalesce(
             ba_contract_benefits.contract_type != 'EOR'
-            or client_selected_provider.is_administered_by_deel = true
-            or employee_selected_provider.is_administered_by_deel = true, false
+            or csp.is_administered_by_deel = true
+            or esp.is_administered_by_deel = true, false
         ) as is_ben_admin,
 
         case
@@ -313,14 +314,14 @@ final as (
         last_day(least_ignore_nulls(ba_contract_benefits.offering_ended_at, contracts.contract_end_date), month)::date as eligibility_end_date
 
     from ba_contract_benefits
-        left join ba_benefit_providers as client_selected_provider
-            on ba_contract_benefits.client_selected_provider_id = client_selected_provider.ba_benefit_provider_id
-        left join ba_benefit_provider_plans as client_selected_provider_plan
-            on ba_contract_benefits.client_selected_plan_id = client_selected_provider_plan.ba_benefit_provider_plan_id
-        left join ba_benefit_providers as employee_selected_provider
-            on ba_contract_benefits.employee_selected_provider_id = employee_selected_provider.ba_benefit_provider_id
-        left join ba_benefit_provider_plans as employee_selected_provider_plan
-            on ba_contract_benefits.employee_selected_plan_id = employee_selected_provider_plan.ba_benefit_provider_plan_id
+        left join ba_benefit_providers as csp
+            on ba_contract_benefits.client_selected_provider_id = csp.ba_benefit_provider_id
+        left join ba_benefit_provider_plans as csp_plan
+            on ba_contract_benefits.client_selected_plan_id = csp_plan.ba_benefit_provider_plan_id
+        left join ba_benefit_providers as esp
+            on ba_contract_benefits.employee_selected_provider_id = esp.ba_benefit_provider_id
+        left join ba_benefit_provider_plans as esp_plan
+            on ba_contract_benefits.employee_selected_plan_id = esp_plan.ba_benefit_provider_plan_id
         inner join contracts
         --using inner join as getting benefits from contracts that are filtered out in staging contracts model e.g. test ones
             on ba_contract_benefits.contract_id = contracts.contract_id

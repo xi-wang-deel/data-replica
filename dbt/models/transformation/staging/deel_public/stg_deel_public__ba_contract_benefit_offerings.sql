@@ -17,7 +17,8 @@ with final as (
         provider_id,
         plan_id,
         ended_at,
-        deleted_at
+        deleted_at,
+        offered_at
         -- Strings
         -- Numerics
         -- Booleans
