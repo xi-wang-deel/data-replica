@@ -41,7 +41,7 @@ onboarding_integration as (
         contract_oid,
         created_at as synced_at,
         vendor
-    from {{ ref('stg_deel_gp_integration__synced_entities') }}
+    from {{ ref('stg_deel_payroll_data_sync_hub__synced_entities') }}
     where entity_type = 'contract'
     /* getting the most recent vendor and synced_at date for each contract OID */
     qualify row_number() over (partition by contract_oid order by created_at desc) = 1

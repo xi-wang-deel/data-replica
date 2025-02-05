@@ -1,0 +1,7 @@
+version: 2
+
+sources:
+  - name: deel_payroll_data_sync_hub
+    database: RAW
+    tables:
+      - name: synced_entities
