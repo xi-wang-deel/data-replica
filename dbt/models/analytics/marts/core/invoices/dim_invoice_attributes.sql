@@ -30,7 +30,7 @@ with final as (
         pro_rata,
         pro_rata_percentage,
         early_payout_fee,
-        client_balance_transactions_amount
+        client_balance_transactions_amount,
 
         -- Booleans
         is_eor_invoice,
