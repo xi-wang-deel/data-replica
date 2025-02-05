@@ -371,18 +371,18 @@ view: metrics_deelhr__bu_product_org_daily {
     sql: ${TABLE}.count_active_workers_gp;;
     description: "How many active gp workers the org has on date"
   }
-  dimension: count_time_off_recipients_last_3_months_eor {
+  dimension: count_time_off_recipients_last_6_months_eor {
     type: number
-    sql: ${TABLE}.count_recipients_last_3_months_eor ;;
+    sql: ${TABLE}.count_recipients_last_6_months_eor ;;
     group_label: "Deel HR Dimensions"
-    description: "How many active eor workers in the org have at least 1 time off request in previous 3 months"
+    description: "How many active eor workers in the org have at least 1 time off request in previous 6 months"
   }
 
-  dimension: count_time_off_recipients_last_3_months_gp {
+  dimension: count_time_off_recipients_last_6_months_gp {
     type: number
-    sql: ${TABLE}.count_recipients_last_3_months_gp ;;
+    sql: ${TABLE}.count_recipients_last_6_months_gp ;;
     group_label: "Deel HR Dimensions"
-    description: "How many active gp workers in the org have at least 1 time off request in previous 3 months"
+    description: "How many active gp workers in the org have at least 1 time off request in previous 6 months"
   }
 
   dimension: count_demographic_fields_enabled_to_date {

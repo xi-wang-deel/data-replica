@@ -219,12 +219,12 @@ Count of active eor workers
 Count of active gp workers
 {% enddocs %}
 
-{% docs int_organization_deelhr_daily__count_recipients_last_3_months_eor %}
-Count of eor recipients in last 3 months
+{% docs int_organization_deelhr_daily__count_recipients_last_6_months_eor %}
+Count of eor recipients in last 6 months
 {% enddocs %}
 
-{% docs int_organization_deelhr_daily__count_recipients_last_3_months_gp %}
-Count of gp recipients in last 3 months
+{% docs int_organization_deelhr_daily__count_recipients_last_6_months_gp %}
+Count of gp recipients in last 6 months
 {% enddocs %}
 
 {% docs int_organization_deelhr_daily__has_time_off_sync_last_90d %}

@@ -557,9 +557,9 @@ time_off_activity_base as (
         sum(count_recipients_on_date)
             over (
                 partition by tod.organization_id, tod.contract_type_main
-                order by tod.reporting_date asc rows between 90 preceding and current row
+                order by tod.reporting_date asc rows between 180 preceding and current row
             )
-            as count_recipients_last_3_months
+            as count_recipients_last_6_months
     from {{ ref('int_contract_time_off_daily') }} as tod
         left join orgs_with_integrations as owi
             on tod.organization_id = owi.organization_id
@@ -577,8 +577,8 @@ time_off_activity_final as (
         has_time_off_sync_last_90d,
         coalesce(max(case when contract_type_main = 'eor' then count_active_workers_contract_type end), 0) as count_active_workers_eor,
         coalesce(max(case when contract_type_main = 'gp' then count_active_workers_contract_type end), 0) as count_active_workers_gp,
-        coalesce(max(case when contract_type_main = 'eor' then count_recipients_last_3_months end), 0) as count_recipients_last_3_months_eor,
-        coalesce(max(case when contract_type_main = 'gp' then count_recipients_last_3_months end), 0) as count_recipients_last_3_months_gp
+        coalesce(max(case when contract_type_main = 'eor' then count_recipients_last_6_months end), 0) as count_recipients_last_6_months_eor,
+        coalesce(max(case when contract_type_main = 'gp' then count_recipients_last_6_months end), 0) as count_recipients_last_6_months_gp
     from time_off_activity_base
     group by
         reporting_date,
@@ -808,8 +808,8 @@ aggregated_results as (
         --time off activity
         time_off_activity_final.count_active_workers_eor,
         time_off_activity_final.count_active_workers_gp,
-        time_off_activity_final.count_recipients_last_3_months_eor,
-        time_off_activity_final.count_recipients_last_3_months_gp,
+        time_off_activity_final.count_recipients_last_6_months_eor,
+        time_off_activity_final.count_recipients_last_6_months_gp,
         time_off_activity_final.has_time_off_sync_last_90d,
 
         --demographic fields 
@@ -1007,8 +1007,8 @@ final as (
 
         count_active_workers_eor,
         count_active_workers_gp,
-        count_recipients_last_3_months_eor,
-        count_recipients_last_3_months_gp,
+        count_recipients_last_6_months_eor,
+        count_recipients_last_6_months_gp,
         has_time_off_sync_last_90d,
 
         count_demographic_fields_enabled_to_date,

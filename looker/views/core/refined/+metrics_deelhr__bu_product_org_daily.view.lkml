@@ -49,17 +49,17 @@ dimension: count_active_workers_eor_gp {
   description: "How many active gp workers the org has on date"
 }
 
-dimension: count_time_off_recipients_last_3_months_eor_gp {
+dimension: count_time_off_recipients_last_6_months_eor_gp {
   type: number
-  sql: ${count_time_off_recipients_last_3_months_eor}+${count_time_off_recipients_last_3_months_gp} ;;
+  sql: ${count_time_off_recipients_last_6_months_eor}+${count_time_off_recipients_last_6_months_gp} ;;
   group_label: "Time Off"
-  description: "How many active gp workers in the org have at least 1 time off request in previous 3 months"
+  description: "How many active gp workers in the org have at least 1 time off request in previous 6 months"
 }
 
 dimension: time_off_recipients_to_active_ratio_eor {
   type: number
   value_format_name: percent_2
-  sql: LEAST(${count_time_off_recipients_last_3_months_eor}/NULLIF(${count_active_workers_eor},0),1) ;;
+  sql: LEAST(${count_time_off_recipients_last_6_months_eor}/NULLIF(${count_active_workers_eor},0),1) ;;
   group_label: "Time Off"
   description: "The ratio of eor requestors to active workers on a given date for a given org"
 }
@@ -67,7 +67,7 @@ dimension: time_off_recipients_to_active_ratio_eor {
 dimension: time_off_recipients_to_active_ratio_gp {
   type: number
   value_format_name: percent_2
-  sql: LEAST(${count_time_off_recipients_last_3_months_gp}/NULLIF(${count_active_workers_gp},0),1) ;;
+  sql: LEAST(${count_time_off_recipients_last_6_months_gp}/NULLIF(${count_active_workers_gp},0),1) ;;
   group_label: "Time Off"
   description: "The ratio of gp requestors to active workers on a given date for a given org"
 }
@@ -75,7 +75,7 @@ dimension: time_off_recipients_to_active_ratio_gp {
 dimension: time_off_recipients_to_active_ratio_eor_gp {
   type: number
   value_format_name: percent_2
-  sql: LEAST(${count_time_off_recipients_last_3_months_eor_gp}/NULLIF(${count_active_workers_eor_gp},0),1) ;;
+  sql: LEAST(${count_time_off_recipients_last_6_months_eor_gp}/NULLIF(${count_active_workers_eor_gp},0),1) ;;
   group_label: "Time Off"
   description: "The ratio of eor and gp requestors to active workers on a given date for a given org"
 }
@@ -84,21 +84,21 @@ dimension: is_time_off_adopted_eor {
   type: yesno
   sql: ${time_off_recipients_to_active_ratio_eor}>0.2 ;;
   group_label: "Time Off"
-  description: "True when eor time off recipients in last 3 months are at least 20% of active workers to date"
+  description: "True when eor time off recipients in last 6 months are at least 20% of active workers to date"
 }
 
 dimension: is_time_off_adopted_gp {
   type: yesno
   sql: ${time_off_recipients_to_active_ratio_gp}>0.2 ;;
   group_label: "Time Off"
-  description: "True when gp time off recipients in last 3 months are at least 20% of active workers to date"
+  description: "True when gp time off recipients in last 6 months are at least 20% of active workers to date"
 }
 
 dimension: is_time_off_adopted_eor_gp {
   type: yesno
   sql: ${time_off_recipients_to_active_ratio_eor_gp}>0.2 ;;
   group_label: "Time Off"
-  description: "True when eor and gp time off recipients in last 3 months are at least 20% of active workers to date"
+  description: "True when eor and gp time off recipients in last 6 months are at least 20% of active workers to date"
 }
 
 
@@ -390,24 +390,24 @@ measure: sum_active_workers_eor_gp {
   sql: ${count_active_workers_eor_gp} ;;
 }
 
-measure: sum_time_off_recipients_last_3_months_eor {
-  description: "Number of EOR workers with Time Off requests in the previous 3 months"
+measure: sum_time_off_recipients_last_6_months_eor {
+  description: "Number of EOR workers with Time Off requests in the previous 6 months"
   type: sum
-  sql: ${count_time_off_recipients_last_3_months_eor} ;;
+  sql: ${count_time_off_recipients_last_6_months_eor} ;;
   group_label: "Time Off"
 }
 
-measure: sum_time_off_recipients_last_3_months_gp {
-  description: "Number of GP workers with Time Off requests in the previous 3 months"
+measure: sum_time_off_recipients_last_6_months_gp {
+  description: "Number of GP workers with Time Off requests in the previous 6 months"
   type: sum
-  sql: ${count_time_off_recipients_last_3_months_gp} ;;
+  sql: ${count_time_off_recipients_last_6_months_gp} ;;
   group_label: "Time Off"
 }
 
-measure: sum_time_off_recipients_last_3_months_eor_gp {
-  description: "Number of EOR/GP workers with Time Off requests in the previous 3 months"
+measure: sum_time_off_recipients_last_6_months_eor_gp {
+  description: "Number of EOR/GP workers with Time Off requests in the previous 6 months"
   type: sum
-  sql: ${count_time_off_recipients_last_3_months_eor_gp} ;;
+  sql: ${count_time_off_recipients_last_6_months_eor_gp} ;;
   group_label: "Time Off"
 }
 

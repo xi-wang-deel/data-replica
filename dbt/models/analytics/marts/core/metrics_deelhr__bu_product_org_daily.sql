@@ -77,8 +77,8 @@ with final as (
         count_workers_eligible_for_ethnicity_field,
         count_active_workers_eor,
         count_active_workers_gp,
-        count_recipients_last_3_months_eor,
-        count_recipients_last_3_months_gp,
+        count_recipients_last_6_months_eor,
+        count_recipients_last_6_months_gp,
         has_time_off_sync_last_90d,
         daily_sum_features_used
 

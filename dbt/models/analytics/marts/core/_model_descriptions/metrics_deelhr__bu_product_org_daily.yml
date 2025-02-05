@@ -34,13 +34,13 @@ models:
         description: |
           {{ doc("int_organization_deelhr_daily__count_active_workers_gp") }}
 
-      - name: count_recipients_last_3_months_eor
+      - name: count_recipients_last_6_months_eor
         description: |
-          {{ doc("int_organization_deelhr_daily__count_recipients_last_3_months_eor") }}
+          {{ doc("int_organization_deelhr_daily__count_recipients_last_6_months_eor") }}
 
-      - name: count_recipients_last_3_months_gp
+      - name: count_recipients_last_6_months_gp
         description: |
-          {{ doc("int_organization_deelhr_daily__count_recipients_last_3_months_gp") }}
+          {{ doc("int_organization_deelhr_daily__count_recipients_last_6_months_gp") }}
 
       - name: has_time_off_sync_last_90d
         description: |
