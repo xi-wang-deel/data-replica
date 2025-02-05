@@ -63,6 +63,9 @@ final as (
         domain,
         beneficiary_provider,
         admin_invoice_cycle_type,
+        netx_description,
+        netx_type,
+        netx_days_until_payment_due,
         -- Numerics
         shield_exchange_fee,
         sub_total,

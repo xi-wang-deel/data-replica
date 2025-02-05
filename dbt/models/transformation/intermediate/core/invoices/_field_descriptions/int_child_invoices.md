@@ -348,7 +348,11 @@ Timestamp when the invoice record was soft-deleted
 {% enddocs %}
 
 {% docs int_child_invoices__due_date %}
-timestamp when invoice is due
+timestamp when invoice is due.
+
+This logic is made up of (including) netx terms. 
+
+e.g. If an organization has NET30 condition applied, 30 days will be added to the base date we calculate due_date (issued_at / due, depending)
 {% enddocs %}
 
 {% docs int_child_invoices__issued_at %}
@@ -410,4 +414,16 @@ Date of the first refund issued against an invoice
 
 {% docs int_child_invoices__last_refund_issued_date %}
 Date of the most recent refund issued against an invoice
+{% enddocs %}
+
+{% docs int_child_invoices__netx_description %}
+Most recent active organization payment terms description, example Net 30, Net 15.
+{% enddocs %}
+
+{% docs int_child_invoices__netx_type %}
+Most recent active organization payment terms type
+{% enddocs %}
+
+{% docs int_child_invoices__netx_days_until_payment_due %}
+Number of days until invoice is due
 {% enddocs %}

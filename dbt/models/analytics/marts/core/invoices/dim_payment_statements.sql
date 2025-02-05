@@ -61,6 +61,9 @@ final as (
         cancellation_reason,
         payment_method_type,
         domain,
+        netx_description,
+        netx_type,
+        netx_days_until_payment_due,
         -- Numerics
         shield_exchange_fee,
         sub_total,

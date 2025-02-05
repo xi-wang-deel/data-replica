@@ -348,7 +348,11 @@ Timestamp when the invoice record was soft-deleted
 {% enddocs %}
 
 {% docs int_payment_statements__due_date %}
-timestamp when invoice is due
+timestamp when invoice is due.
+
+This logic is made up of (including) netx terms. 
+
+e.g. If an organization has NET30 condition applied, 30 days will be added to the base date we calculate due_date (issued_at / due, depending)
 {% enddocs %}
 
 {% docs int_payment_statements__issued_at %}

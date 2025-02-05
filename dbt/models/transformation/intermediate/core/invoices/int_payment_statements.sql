@@ -90,6 +90,40 @@ refund_aggregations as (
 
 ),
 
+due_dates as (
+    select
+        root_invoice_id as parent_invoice_id,
+        min(due_date) as due_date
+    from child_invoices
+    group by all
+),
+
+netx as (
+    select
+        id as organization_payment_terms_id,
+        description as netx_description,
+        type as netx_type,
+        days_until_payment_due as netx_days_until_payment_due,
+        dbt_valid_to
+    from {{ ref('deel_public__organization_payment_terms_snapshot') }}
+    where
+        status = 'ACTIVE'
+        and type != 'NA'
+        and dbt_valid_to is null
+),
+
+child_netx as (
+    select
+        netx.*,
+        ci.root_invoice_id as parent_invoice_id
+    from child_invoices as ci
+        inner join netx
+            on ci.organization_payment_terms_id = netx.organization_payment_terms_id
+    where ci.issued_at::date >= '2024-12-19'
+    -- choose one child invoice as they all have identical payment_terms_id
+    qualify row_number() over (partition by ci.organization_payment_terms_id order by netx.dbt_valid_to desc) = 1
+),
+
 final as (
     select
         -- IDs
@@ -140,6 +174,12 @@ final as (
         i.payment_method_type,
         i.domain,
         i.beneficiary_provider,
+        iff(i.issued_at::date >= '2024-12-19', child_netx.netx_description, netx.netx_description)
+            as netx_description,
+        iff(i.issued_at::date >= '2024-12-19', child_netx.netx_type, netx.netx_type)
+            as netx_type,
+        iff(i.issued_at::date >= '2024-12-19', child_netx.netx_days_until_payment_due, netx.netx_days_until_payment_due)
+            as netx_days_until_payment_due,
         -- Numerics
         i.shield_exchange_fee,
         i.sub_total,
@@ -192,7 +232,8 @@ final as (
         -- Timestamps
         ra.first_refund_issued_date,
         ra.last_refund_issued_date,
-        i.due_date,
+
+        iff(i.issued_at::date >= '2024-12-19', dd.due_date, i.due_date) as due_date,
         i.issued_at,
         i.paid_at,
         i.money_received_at,
@@ -227,6 +268,12 @@ final as (
             on i.team_id = t1.team_id
         left join refund_aggregations as ra
             on i.invoice_id = ra.invoice_id
+        left join due_dates as dd
+            on i.invoice_id = dd.parent_invoice_id
+        left join netx
+            on i.organization_payment_terms_id = netx.organization_payment_terms_id
+        left join child_netx
+            on i.invoice_id = child_netx.parent_invoice_id
 )
 
 select *

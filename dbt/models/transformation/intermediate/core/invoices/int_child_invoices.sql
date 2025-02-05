@@ -34,7 +34,9 @@ payment_statements as (
     select
         invoice_id,
         team_id,
-        organization_id
+        organization_id,
+        organization_payment_terms_id,
+        due_date
     from {{ ref('stg_deel_public__invoice') }}
     where
         contract_id in (-223, -200)
@@ -108,6 +110,34 @@ one_off_invoice as (
     from {{ ref('stg_deel_public__off_cycles') }}
 ),
 
+netx_payment_terms as (
+    select
+        id as organization_payment_terms_id,
+        description as netx_description,
+        type as netx_type,
+        days_until_payment_due as netx_days_until_payment_due,
+        dbt_valid_to
+    from {{ ref('deel_public__organization_payment_terms_snapshot') }}
+    where
+        status = 'ACTIVE'
+        and type != 'NA'
+        and dbt_valid_to is null
+),
+
+netx_payment_statements as (
+    select
+        ps.invoice_id,
+        ps.organization_payment_terms_id,
+        pt.netx_description,
+        pt.netx_type,
+        pt.netx_days_until_payment_due,
+        pt.dbt_valid_to,
+        ps.due_date
+    from payment_statements as ps
+        left join netx_payment_terms as pt
+            on ps.organization_payment_terms_id = pt.organization_payment_terms_id
+),
+
 final as (
     select
         -- IDs
@@ -163,6 +193,12 @@ final as (
             when ooi.type = 'NO_INVOICE' then 'internal_data'
             else 'cycle'
         end as admin_invoice_cycle_type,
+        iff(i.due_date::date <= '2024-12-18', netx.netx_description, npt.netx_description)
+            as netx_description,
+        iff(i.due_date::date <= '2024-12-18', netx.netx_type, npt.netx_type)
+            as netx_type,
+        iff(i.due_date::date <= '2024-12-18', netx.netx_days_until_payment_due, npt.netx_days_until_payment_due)
+            as netx_days_until_payment_due,
         -- Numerics
         i.shield_exchange_fee,
         i.sub_total,
@@ -216,7 +252,8 @@ final as (
         -- Timestamps
         refunds.first_refund_issued_date,
         refunds.last_refund_issued_date,
-        i.due_date,
+        iff(i.due_date::date <= '2024-12-18', dateadd('day', coalesce(netx.netx_days_until_payment_due, 0), i.issued_at), netx.due_date)
+            as due_date,
         i.issued_at,
         i.paid_at,
         i.money_received_at,
@@ -258,6 +295,11 @@ final as (
             on i.invoice_id = refunds.invoice_id
         left join one_off_invoice as ooi
             on i.invoice_id = ooi.invoice_id
+        left join netx_payment_statements as netx
+            on parent_invoice_id = netx.invoice_id
+        left join netx_payment_terms as npt
+            on i.organization_payment_terms_id = npt.organization_payment_terms_id
+
 )
 
 select *

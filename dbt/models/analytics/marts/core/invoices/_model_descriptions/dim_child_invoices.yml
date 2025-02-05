@@ -467,3 +467,15 @@ models:
       - name: last_refund_issued_date
         description: |
           {{ doc("int_child_invoices__last_refund_issued_date") }}
+
+      - name: netx_description
+        description: |
+          {{ doc("int_child_invoices__netx_description") }}
+
+      - name: netx_type
+        description: |
+          {{ doc("int_child_invoices__netx_type") }}
+
+      - name: netx_days_until_payment_due
+        description: |
+          {{ doc("int_child_invoices__netx_days_until_payment_due") }}
