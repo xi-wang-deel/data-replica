@@ -21,9 +21,7 @@ with final as (
         trim(feedback) as feedback,
         lower(feedback_group) as feedback_group,
         lower(status) as feedback_status,
-
         lower(answer_type) as answer_type_lowered,
-        max(case when answer_type_lowered = 'change_email' then 'change email' end) over (partition by conversation_id) as difm_workflow,
         {{ nullify('gpt_type') }} as gpt_type,
         {{ nullify('ai_type') }} as ai_type,
         agent_email,
@@ -66,7 +64,6 @@ with final as (
         is_agent,
         lower(feedback_group) in ('inaccurate', 'incorrect', 'irrelevant', 'no_answer', 'not_enough_details', 'other', 'thumbs_down', 'wrong_topic')
             as is_negative_feedback,
-        max(case when answer_type_lowered = 'change_email' then true else false end) over (partition by conversation_id) as is_difm, --noqa
 
         -- Dates
 

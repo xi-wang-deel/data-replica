@@ -93,7 +93,9 @@ final as (
         messages.answer,
         messages.message_type,
         messages.answer_type,
-        messages.difm_workflow,
+        max(case when conversations.user_type = 'DEEL_EVERYWHERE' and messages.answer_type = 'change_email' then 'change email' end)
+            over (partition by conversations.conversation_id)
+            as difm_workflow,
         messages.feedback_status,
         messages.feedback,
         messages.feedback_group,
@@ -133,7 +135,9 @@ final as (
         messages.is_question_answered,
         messages.is_gpt_type_advanced,
         messages.is_answer_cached,
-        messages.is_difm,
+        max(coalesce(conversations.user_type = 'DEEL_EVERYWHERE' and messages.answer_type = 'change_email', false))
+            over (partition by conversations.conversation_id)
+            as is_difm,
         iff(conversations.user_type = 'DEEL_EVERYWHERE', chat_support_tags.is_product_interest, message_tags.is_product_interest)
             as is_product_interest,
         message_tags.is_message_tagged,
