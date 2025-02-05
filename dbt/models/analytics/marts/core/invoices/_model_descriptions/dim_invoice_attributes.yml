@@ -119,3 +119,15 @@ models:
       - name: client_balance_transactions_amount
         description: |
           {{ doc("int_invoice_attributes__client_balance_transactions_amount") }}
+
+      - name: days_since_due_date
+        description: |
+          {{ doc("int_invoice_attributes__days_since_due_date") }}
+
+      - name: days_paid_before_due
+        description: |
+          {{ doc("int_invoice_attributes__days_paid_before_due") }}
+
+      - name: invoice_pdf_document_label
+        description: |
+          {{ doc("int_invoice_attributes__invoice_pdf_document_label") }}

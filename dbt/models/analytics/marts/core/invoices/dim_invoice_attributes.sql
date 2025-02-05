@@ -11,6 +11,8 @@ with final as (
     select
         -- IDs
         invoice_id,
+        organization_id,
+        is_parent_invoice,
         contract_id,
         transformed_contract_oid,
         transformed_contractor_profile_id,
@@ -25,6 +27,7 @@ with final as (
         product_category,
         invoice_category,
         payment_method_custom,
+        invoice_pdf_document_label,
 
         -- Numerics
         pro_rata,
@@ -40,7 +43,9 @@ with final as (
 
         -- Dates
         first_due_date,
-        first_child_due_date
+        first_child_due_date,
+        days_since_due_date,
+        days_paid_before_due
 
         -- Timestamps
 

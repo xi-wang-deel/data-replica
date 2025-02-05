@@ -13,6 +13,7 @@
 with invoices as (
     select
         invoice_id,
+        organization_id,
         root_invoice_id as parent_invoice_id,
         organization_payment_terms_id,
         contract_id,
@@ -27,7 +28,9 @@ with invoices as (
         payment_method_type,
         status,
         due_date,
-        paid_at
+        paid_at,
+        money_received_at,
+        organization_payment_terms_id as is_net_payment_terms
     from {{ ref('stg_deel_public__invoice') }}
 ),
 
@@ -235,7 +238,8 @@ alviere_transactions as (
     from invoices as ps
         left join {{ ref('stg_deel_client_payments__payment_statement_transactions') }} as pst
             on ps.invoice_id = pst.payment_statement_id
-    where ps.status in ('paid', 'processing')
+    where
+        ps.status in ('paid', 'processing')
         and pst.payment_amount > 0
         -- bringing in only alviere transactions, we can identify them in any of the three fields used below
         and (
@@ -268,9 +272,23 @@ client_balance_transactions as (
     group by 1
 ),
 
+-- sequencing books data for constructing document label id string
+most_recent_sequencing_books as (
+    select
+        invoice_id,
+        max(sequencing_book_index) as max_sequencing_book_index,
+        max_by(year, sequencing_book_index) as max_year,
+        max_by(output_prefix, sequencing_book_index) as max_output_prefix,
+        max_output_prefix || '-' || max_year || '-' || max_sequencing_book_index as invoice_pdf_document_label
+    from {{ ref('stg_deel_public__sequencing_books') }}
+    where prefix = 'INV'
+    group by 1
+),
+
 invoice_contract_type_attributes as (
     select
         i.invoice_id,
+        i.organization_id,
         i.is_parent_invoice,
         i.contract_id,
         dfrci.transformed_contract_oid,
@@ -355,6 +373,45 @@ invoice_contract_type_attributes as (
         coalesce(alv.is_alviere_transaction, false) as is_alviere_transaction,
         alv.payment_method_custom,
         fcdd.first_child_due_date,
+        case
+            when i.payment_method_type = 'pull'
+                then
+                    datediff(
+                        'day',
+                        coalesce(fcdd.first_child_due_date, idd.first_due_date),
+                        coalesce(i.paid_at, current_timestamp)
+                    )
+            when i.payment_method_type = 'push' and i.is_net_payment_terms = false
+                then
+                    datediff(
+                        'day',
+                        coalesce(fcdd.first_child_due_date, idd.first_due_date),
+                        coalesce(i.money_received_at, current_timestamp)
+                    )
+            when i.payment_method_type = 'push' and i.is_net_payment_terms = true
+                then
+                    datediff(
+                        'day',
+                        coalesce(i.money_received_at, current_timestamp),
+                        i.due_date
+                    )
+            else
+                datediff(
+                    'day',
+                    i.due_date,
+                    coalesce(i.money_received_at, current_timestamp)
+                )
+        end as days_since_due_date,
+        case
+            when i.payment_method_type = 'pull'
+                then
+                    datediff('day', i.paid_at, coalesce(fcdd.first_child_due_date, idd.first_due_date))
+            when i.payment_method_type = 'push' and i.is_net_payment_terms = false
+                then
+                    datediff('day', i.money_received_at, coalesce(fcdd.first_child_due_date, idd.first_due_date))
+            when i.payment_method_type = 'push' and i.is_net_payment_terms = true then
+                datediff('day', i.money_received_at, i.due_date)
+        end as days_paid_before_due,
         iff(
             pinpc.number_of_paid_parent_invoice_per_client = 0
             or (
@@ -363,7 +420,8 @@ invoice_contract_type_attributes as (
             ),
             true, false)
             as is_first_time_parent_invoice_per_client,
-        cbt.client_balance_transactions_amount
+        cbt.client_balance_transactions_amount,
+        books.invoice_pdf_document_label
 
     from invoices as i
         left join deel_fees_related_contract_id as dfrci
@@ -403,12 +461,15 @@ invoice_contract_type_attributes as (
             on i.invoice_id = cbt.invoice_id
         left join parent_paid_invoice_number_per_client as pinpc
             on i.invoice_id = pinpc.invoice_id
+        left join most_recent_sequencing_books as books
+            on i.invoice_id = books.invoice_id
 ),
 
 final as (
     select
         -- IDs
         invoice_id,
+        organization_id,
         is_parent_invoice,
         contract_id,
         transformed_contract_oid,
@@ -424,6 +485,7 @@ final as (
         product_category,
         invoice_category,
         payment_method_custom,
+        invoice_pdf_document_label,
 
         -- Numerics
         pro_rata,
@@ -439,7 +501,9 @@ final as (
 
         -- Dates
         first_due_date,
-        first_child_due_date
+        first_child_due_date,
+        days_since_due_date,
+        days_paid_before_due
 
         -- Timestamps
 

@@ -99,3 +99,15 @@ Min child invoice due date for the parent invoice
 {% docs int_invoice_attributes__client_balance_transactions_amount %}
 The amount of invoice paid using client balance
 {% enddocs %}
+
+{% docs int_invoice_attributes__days_since_due_date %}
+The amount of invoice paid using client balance
+{% enddocs %}
+
+{% docs int_invoice_attributes__days_paid_before_due %}
+The amount of invoice paid using client balance
+{% enddocs %}
+
+{% docs int_invoice_attributes__invoice_pdf_document_label %}
+The document label id that is displayed on the invoice PDF, in the format "INV-XXXX-XXXXXX"
+{% enddocs %}
