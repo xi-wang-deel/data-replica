@@ -300,6 +300,14 @@ view: revenues {
   }
 
   dimension: dynamic_timeframe_revenue {
+    label: "{%
+    if timeframe_picker._is_filtered and timeframe_picker._parameter_value == 'Daily' %}Revenue Date{%
+    elsif timeframe_picker._is_filtered and timeframe_picker._parameter_value == 'Weekly' %}Revenue Week{%
+    elsif timeframe_picker._is_filtered and timeframe_picker._parameter_value == 'Quarterly' %}Revenue Quarter{%
+    elsif timeframe_picker._is_filtered and timeframe_picker._parameter_value == 'Yearly' %}Revenue Year{%
+    elsif timeframe_picker._is_filtered and timeframe_picker._parameter_value == 'Monthly' %}Revenue Month{%
+    else %}Dynamic Date Granularity{%
+    endif %}"
     sql:
       {% if timeframe_picker._parameter_value == 'Daily' %}
         ${dynamic_recognition_date}
@@ -463,10 +471,10 @@ view: revenues {
         -- remaining timeframe_picker values are Monthly, Weekly, or Daily, all of which can be aggregated
         ${arr_in_usd_dim}
       {% else %}
-        -- when no timeframe is selected, default to last month
-        case when date_trunc(month, ${TABLE}.revenue_date) = date_trunc(month, current_date()) - interval '1 month' then ${arr_in_usd_dim} end
+        -- when no timeframe is selected, default to summing everything
+        ${arr_in_usd_dim}
       {% endif %} ;;
-    description: "Sum of ARR in USD, which is revenue where is_recurring = true and multiplied by 12. If reporting_quarter/year is selected or the dynamic timeframe is selected to Quarterly/Yearly, then the ARR is from latest complete month in the granularity selected. If reporting_date/week/month is selected or the dynamic timeframe is selected to Daily/Weekly/Quarterly, then sum the ARR in the period. If no reporting/dynamic timeframe is selected, then defaults to the ARR from last month."
+    description: "Sum of ARR in USD, which is revenue where is_recurring = true and multiplied by 12. If reporting_quarter/year is selected or the dynamic timeframe is selected to Quarterly/Yearly, then the ARR is from latest complete month in the granularity selected. If reporting_date/week/month is selected or the dynamic timeframe is selected to Daily/Weekly/Quarterly, then sum the ARR in the period. If no reporting/dynamic timeframe is selected, then defaults to summing the whole timeframe."
   }
 
   measure: mrr_in_usd {
@@ -489,10 +497,10 @@ view: revenues {
       -- remaining timeframe_picker values are Monthly, Weekly, or Daily, all of which can be aggregated
       ${mrr_in_usd_dim}
       {% else %}
-      -- when no timeframe is selected, default to last month
-      case when date_trunc(month, ${TABLE}.revenue_date) = date_trunc(month, current_date()) - interval '1 month' then ${mrr_in_usd_dim} end
+        -- when no timeframe is selected, default to summing everything
+        ${mrr_in_usd_dim}
       {% endif %} ;;
-    description: "Sum of MRR in USD, which is revenue where is_recurring = true. If reporting_quarter/year is selected or the dynamic timeframe is selected to Quarterly/Yearly, then the MRR is from latest complete month in the granularity selected. If reporting_date/week/month is selected or the dynamic timeframe is selected to Daily/Weekly/Quarterly, then sum the MRR in the period. If no reporting/dynamic timeframe is selected, then defaults to the MRR from last month."
+    description: "Sum of MRR in USD, which is revenue where is_recurring = true. If reporting_quarter/year is selected or the dynamic timeframe is selected to Quarterly/Yearly, then the MRR is from latest complete month in the granularity selected. If reporting_date/week/month is selected or the dynamic timeframe is selected to Daily/Weekly/Quarterly, then sum the MRR in the period. If no reporting/dynamic timeframe is selected, then defaults to summing the whole timeframe."
   }
 
   measure: mrr_mtd_in_usd {
