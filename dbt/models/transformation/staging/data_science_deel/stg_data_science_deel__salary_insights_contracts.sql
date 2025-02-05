@@ -29,13 +29,10 @@ with final as (
         annual_salary_usd_adjusted,
 
         -- Booleans
-        is_active_now,
         is_seniority_level_extracted,
         is_seniority_level_reliable,
 
         -- Timestamps
-        start_date,
-        end_date,
         saved_at::date as saved_at
         -- Semi-structured
     from {{ source('data_science', 'salary_insights_contracts') }}
