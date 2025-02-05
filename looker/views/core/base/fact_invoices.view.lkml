@@ -112,7 +112,7 @@ view: fact_invoices {
   dimension: client_profile_id {
     description: "Client profile ID"
     type: number
-    sql: ${TABLE}."CLIENT_PROFILE_ID" ;;
+    sql: ${TABLE}."PROFILE_ID" ;;
   }
 
   dimension: contract_id {

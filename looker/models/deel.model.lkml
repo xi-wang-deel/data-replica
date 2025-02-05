@@ -50,7 +50,7 @@ include: "/looker/views/core/*/*contract_terminations.view.lkml"
 include: "/looker/views/core/*/*+contract_terminations.view.lkml"
 include: "/looker/views/core/*/*fact_hourly_report.view.lkml"
 include: "/looker/views/core/*/*fact_invoices.view.lkml"
-include: "/looker/views/core/base/dim_invoice_attributes.view.lkml"
+include: "/looker/views/core/*/*dim_invoice_attributes.view.lkml"
 include: "/looker/views/core/*/*fact_saas_fees.view.lkml"
 include: "/looker/views/core/*/*fact_work_statements.view.lkml"
 include: "/looker/views/core/*/*running_active_clients.view.lkml"
@@ -551,18 +551,20 @@ explore: child_invoices {
     sql_where: ${parent_invoices.is_parent_invoice} = true ;;
   }
 
-  join: invoice_attributes_child {
-    from: dim_invoice_attributes
+  join: child_invoice_attributes {
+    from:  dim_invoice_attributes
+    view_label: "Invoice Attributes Child"
     type: left_outer
     relationship: one_to_one
-    sql_on: ${child_invoices.invoice_id} = ${invoice_attributes_child.invoice_id} ;;
+    sql_on: ${child_invoices.invoice_id} = ${child_invoice_attributes.invoice_id} ;;
   }
 
-  join: invoice_attributes_parent {
-    from: dim_invoice_attributes
+  join: parent_invoice_attributes {
+    from:  dim_invoice_attributes
+    view_label: "Invoice Attributes Parents"
     type: left_outer
     relationship: one_to_one
-    sql_on: ${parent_invoices.invoice_id} = ${invoice_attributes_child.invoice_id} ;;
+    sql_on: ${parent_invoices.invoice_id} = ${parent_invoice_attributes.invoice_id} ;;
   }
 
 

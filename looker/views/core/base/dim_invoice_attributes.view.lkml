@@ -25,6 +25,13 @@ view: dim_invoice_attributes {
     description: "Primary key"
   }
 
+  dimension: organization_id {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}."ORGANIZATION_ID" ;;
+    description: "ID of the related org to the invoice"
+  }
+
   dimension: contract_id {
     group_label: "IDs"
     type: string
@@ -149,7 +156,8 @@ view: dim_invoice_attributes {
 
   dimension: client_balance_transactions_amount {
     type: number
-    sql: ${TABLE}.client_balance_transactions_amount ;;
+    value_format: "$0.00"
+    sql: ${TABLE}."CLIENT_BALANCE_TRANSACTIONS_AMOUNT" ;;
     description: "The amount of invoice paid using client balance"
   }
 
@@ -157,6 +165,22 @@ view: dim_invoice_attributes {
     description: "The document label id that is displayed on the invoice PDF, in the format 'INV-XXXX-XXXXXX'"
     type: string
     sql: ${TABLE}."INVOICE_PDF_DOCUMENT_LABEL" ;;
+  }
+
+  dimension: days_since_due_date {
+    type: number
+    sql: ${TABLE}."DAYS_SINCE_DUE_DATE" ;;
+    description: "Overdue limit for pending invoices"
+    value_format: "0"
+  }
+
+  dimension: days_paid_before_due {
+    description: "Days between the first_due_time and:
+    * for pull methods —> paid_time
+    * for push methods —> money_received_time"
+    type: number
+    sql: ${TABLE}."DAYS_PAID_BEFORE_DUE" ;;
+    value_format: "0"
   }
 
   dimension_group: first_due {
@@ -170,7 +194,7 @@ view: dim_invoice_attributes {
       quarter,
       year
     ]
-    sql: ${TABLE}.first_due_date ;;
+    sql: ${TABLE}."FIRST_DUE_DATE" ;;
     description: "First date the invoice was due at"
   }
 
@@ -185,7 +209,7 @@ view: dim_invoice_attributes {
       quarter,
       year
     ]
-    sql: ${TABLE}.first_child_due_date ;;
+    sql: ${TABLE}."FIRST_CHILD_DUE_DATE" ;;
     description: "Min child invoice due date for the parent invoice"
   }
 
