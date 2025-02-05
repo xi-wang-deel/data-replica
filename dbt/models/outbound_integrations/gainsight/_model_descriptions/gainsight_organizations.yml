@@ -543,3 +543,7 @@ models:
       - name: is_high_growth_client_12m_based_on_initial_segment
         description: |
           {{ doc("int_high_growth_monthly_activity__is_high_growth_client_12m_based_on_initial_segment") }}
+
+      - name: deel_it_organization_id
+        description: |
+          {{ doc("deel_public_organization__organization_uuid") }}

@@ -142,7 +142,6 @@
         select
             base.organization_id,
             sum(base.arr_in_usd) as deel_it_arr_saas
-
         from
             {{ ref('fact_revenues_base') }} as base
             inner join {{ ref('stg_deel_revenue__revenue_streams') }} as rev_stream
@@ -152,6 +151,13 @@
             and rev_stream.is_saas = true
             and date_trunc(month, base.revenue_date) = date_trunc(month, current_date) - interval '1 Month'
         group by all
+    ),
+
+    deel_it_organizations as (
+        select
+            distinct organization_id,
+            organization_uuid as deel_it_organization_id
+        from {{ ref('base_hofy_organizations') }}
     ),
 
     --------- Import contract core model ---------
@@ -564,6 +570,7 @@
             o.organization_id,
             o.sf_account_id,
             o.slack_channel_id,
+            deel_it_organizations.deel_it_organization_id,
 
             -- Strings
             o.admin_link,
@@ -784,6 +791,8 @@
                 on o.organization_id = gp_churn.organization_id
             left join deel_it_revenue as deel_it
                 on o.organization_id = deel_it.organization_id
+            left join deel_it_organizations
+                on o.organization_id = deel_it_organizations.organization_id
             left join usp_overdue
                 on o.organization_id = usp_overdue.organization_id
             left join high_growth_flag

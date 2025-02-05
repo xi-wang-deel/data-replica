@@ -52,3 +52,7 @@ models:
       - name: account_company_size_segment
         description: |
           {{ doc("stg_salesforce_deel_accounts__account_company_size_segment") }}
+      
+      - name: organization_uuid
+        description: |
+          {{ doc("deel_public_organization__organization_uuid") }}

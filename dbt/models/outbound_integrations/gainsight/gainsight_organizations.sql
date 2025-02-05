@@ -49,6 +49,7 @@ final as (
     -- IDs
         organization_id,
         organization_id::text as organization_id_string,
+        deel_it_organization_id,
         sf_account_id,
         slack_channel_id,
 
