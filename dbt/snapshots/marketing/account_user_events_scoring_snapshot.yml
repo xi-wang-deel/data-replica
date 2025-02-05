@@ -1,0 +1,39 @@
+version: 2
+
+snapshots:
+  - name: account_user_events_scoring_snapshot
+    config:
+      group: marketing
+    description: |
+      
+      This snapshot is used to track account user event scoring.
+      Captures the updates to ensure accurate scores are assigned to each event based on its occurrence time.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("deel_public_admin_profile_entities__id") }}
+        data_tests:
+          - unique:
+              where: "dbt_valid_to is null"
+          - not_null
+
+      - name: event_action
+        description: |
+          {{ doc("int_account_user_events__event_action") }}
+
+      - name: event_category
+        description: |
+          {{ doc("int_account_user_events__event_category") }}
+
+      - name: event_engagement_level
+        description: |
+          {{ doc("int_account_user_events__event_engagement_level") }}
+
+      - name: event_score
+        description: |
+          {{ doc("account_user_events_scoring__event_score") }}
+
+      - name: srl_reason
+        description: |
+          {{ doc("account_user_events_scoring__srl_reason") }}

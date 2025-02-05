@@ -1,7 +1,7 @@
 # int_account_user_events
 
 {% docs int_account_user_events__unique_key %}
-Surrogate key of based on account_user_id | event_name | event_type | event_timestamp
+Surrogate key based on account_user_id | event_action | event_category | event_engagement_level | event_at
 {% enddocs %}
 
 {% docs int_account_user_events__event_action %}
@@ -23,4 +23,8 @@ This data is available exclusively for a defined subset of user actions.
 
 {% docs int_account_user_events__event_at %}
 The timestamp of when the event occurred. This is critical for tracking the temporal sequence of events.
+{% enddocs %}
+
+{% docs int_account_user_events__event_unique_key %}
+Surrogate key to identify whole event based on event_action | event_category | event_engagement_level
 {% enddocs %}

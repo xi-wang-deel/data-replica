@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: int_account_user_property_assignment
+    config:
+      group: marketing
+    description: |
+      
+      This table logs changes in account user property assignments, capturing every state change. 
+      Properties are stored as immutable events, ensuring traceability and preserving historical data integrity.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_account_user_property_assignment__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: account_user_id
+        description: |
+          {{ doc("stg_hubspot_deel__contacts_account_user_id") }}       
+
+      - name: property
+        description: |
+          {{ doc("int_account_user_property_assignment__property") }}
+
+      - name: property_value
+        description: |
+          {{ doc("int_account_user_property_assignment__property") }}
+        data_tests:
+          - not_null
+
+      - name: property_assigned_at
+        description: |
+          {{ doc("int_account_user_property_assignment__property_assigned_at") }}
+        data_tests:
+          - not_null

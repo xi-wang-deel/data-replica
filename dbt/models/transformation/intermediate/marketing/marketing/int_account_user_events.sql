@@ -43,7 +43,7 @@ hubspot_form_submissions as (
 hubspot_lists as (
     select * from {{ ref('stg_hubspot_deel__contact_lists') }}
     -- only the lists with events we are interested
-    where contact_list_event_action in ('list_uploaded', 'content_syndication_engaged')
+    where contact_list_event_action = 'list_uploaded'
 ),
 
 hubspot_list_membership as (
@@ -56,12 +56,20 @@ hubspot_list_membership as (
 hubspot_zoom_sessions as (
     select * from {{ ref('stg_hubspot_deel__zoom_event_sessions') }}
     {% if is_incremental() %}
-        where  zoom_session_created_at > (select max(event_at) from {{ this }}) -- noqa
+        where zoom_session_created_at > (select max(event_at) from {{ this }}) -- noqa
     {% endif %}
 ),
 
 hubspot_zoom_session_contact as (
     select * from {{ ref('stg_hubspot_deel__zoom_event_session_to_contact') }}
+),
+
+hubspot_custom_events as (
+    select * from {{ ref('stg_hubspot_deel__custom_events') }}
+    where event_action is not null
+    {% if is_incremental() %}
+        and event_at > (select max(event_at) from {{ this }}) -- noqa
+    {% endif %}
 ),
 
 -- Mapping of events
@@ -136,6 +144,17 @@ zoom_events as (
             on zsc.zoom_session_id = zs.zoom_session_id
 ),
 
+custom_events as (
+    select
+        hubspot_id,
+        event_category,
+        event_action,
+        event_at,
+        page_title as event_label,
+        event_engagement_level
+    from hubspot_custom_events
+),
+
 hubspot_events as (
     select * from form_submission_events
 
@@ -146,6 +165,10 @@ hubspot_events as (
     union all
 
     select * from zoom_events
+
+    union all
+
+    select * from custom_events
 ),
 
 hubspot_events_with_account_users as (
@@ -192,7 +215,8 @@ all_events_unioned as (
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['account_user_id', 'event_action', 'event_category', 'event_at']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['account_user_id', 'event_action', 'event_category', 'event_engagement_level', 'event_at']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['event_action', 'event_category', 'event_engagement_level']) }} as event_unique_key,
         *
     from all_events_unioned
 )

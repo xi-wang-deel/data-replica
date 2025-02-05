@@ -1,0 +1,31 @@
+event_action,event_category,event_engagement_level,event_score,srl_reason
+ad_clicked,,,25,
+ad_clicked,conversion,,35,
+event_attended,webinar,,100,Deel Hosted Webinar
+event_registered,webinar,,10,Deel Hosted Webinar
+content_syndication_engaged,,,100,Content Syndication
+list_uploaded,leadbuy,,100,Lead Purchase
+page_viewed,pricing,,30,
+form_submitted,demo,,100,Website Direct Demo
+form_submitted,partner,,100,Partner Demo
+event_attended,partner_sponsored,high_engagement,50,Partner Sponsored Event
+event_attended,partner_tradeshow,non_deel_breakout,50,Partner Tradeshow
+event_attended,partner_tradeshow,deel_breakout,80,Partner Tradeshow
+event_attended,partner_tradeshow,booth_conversation,100,Partner Tradeshow
+event_attended,partner_tradeshow,demo,100,Partner Tradeshow
+event_attended,partner_tradeshow,hot_lead,100,Partner Tradeshow
+event_attended,partner_hosted,,100,Partner Hosted Event
+event_registered,partner_webinar,,10,Partner Hosted Webinar
+event_attended,partner_webinar,,100,Partner Hosted Webinar
+event_attended,tradeshow,non_deel_breakout,50,Tradeshow
+event_attended,tradeshow,deel_breakout,80,Tradeshow
+event_attended,tradeshow,booth_conversation,100,Tradeshow
+event_attended,tradeshow,demo,100,Tradeshow
+event_attended,tradeshow,hot_lead,100,Tradeshow
+event_attended,hosted,,100,Deel Hosted Event
+event_watched,webinar,,100,Webinar
+content_downloaded,bofu,,100,Content Download
+content_downloaded,mofu,,100,Content Download
+content_downloaded,tofu,,50,Content Download
+signup_completed,in_app,,100,In App Demo
+signup_completed,self_signup,,100,Free Account Sign Up

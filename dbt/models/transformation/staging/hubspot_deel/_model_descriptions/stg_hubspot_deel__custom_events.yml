@@ -1,0 +1,49 @@
+version: 2
+
+
+models:
+ - name: stg_hubspot_deel__custom_events
+   config:
+     group: marketing
+   description: |
+     Table stores the events and activities associated with contacts, capturing the interactions they have engaged in.
+   columns:
+     - name: unique_key
+       description: |
+         {{ doc("stg_hubspot_deel__custom_events_unique_key") }}
+       data_tests:
+         - unique
+         - not_null
+
+     - name: event_id
+       description: |
+         {{ doc("stg_hubspot_deel__custom_events_event_id") }}
+
+     - name: hubspot_id
+       description: |
+         {{ doc("stg_hubspot_deel__contacts_hubspot_id") }}
+
+
+     - name: event_status
+       description: |
+         {{ doc("stg_hubspot_deel__custom_events_event_status") }}
+
+     - name: event_label
+       description: |
+         {{ doc("stg_hubspot_deel__custom_events_event_label") }}
+
+     - name: event_category
+       description: |
+         {{ doc("stg_hubspot_deel__custom_events_event_category") }}
+
+     - name: event_action
+       description: |
+         {{ doc("stg_hubspot_deel__custom_events_event_action") }}
+
+     - name: event_engagement_leve
+       description: |
+         {{ doc("stg_hubspot_deel__custom_events_event_engagement_level") }}
+
+     - name: event_at
+       description: |
+         {{ doc("stg_hubspot_deel__custom_events_event_at") }}
