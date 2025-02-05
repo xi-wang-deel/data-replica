@@ -35,6 +35,12 @@ models:
      - name: user_email
        data_type: varchar
 
+     - name: user_role
+       data_type: varchar
+
+     - name: user_sales_role
+       data_type: varchar
+
      - name: user_manager
        data_type: varchar
 
@@ -43,6 +49,12 @@ models:
 
      - name: user_job_title
        data_type: varchar
+
+     - name: user_region
+       data_type: varchar
+
+     - name: quota_weighting
+       data_type: float
 
      - name: attainment_perc
        data_type: float

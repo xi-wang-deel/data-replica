@@ -18,11 +18,13 @@ with working as (
         manager_email as user_manager_email,
         title as user_job_title,
         role as user_role,
+        sales_role as user_sales_role,
+        region as user_region,
         quota_category,
         quota_sub_category,
         month_quota,
         month_attainment,
-        month_quota_attainment,
+        monthly_quota_weighting,
         case
             when role = 'Global Workforce Consultant' and quota_sub_category = 'new_logo' then true
             when role = 'Account Executive' and quota_category = 'Bookings' and quota_sub_category = 'cross_sell' then true
@@ -42,7 +44,11 @@ final as (
         user_manager,
         user_manager_email,
         user_job_title,
+        user_role,
+        user_sales_role,
+        user_region,
         quota_category,
+        max(monthly_quota_weighting) as quota_weighting,
         sum(month_quota) as total_month_quota,
         sum(month_attainment) as total_month_attainment,
         round((total_month_attainment / total_month_quota) * 100, 2) as attainment_perc
