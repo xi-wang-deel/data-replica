@@ -142,6 +142,14 @@ view: rpt_treasury_financial_accounts {
     value_format_name: decimal_1
   }
 
+  dimension: balance_diff_2025 {
+    type: number
+    sql: ${TABLE}.balance_diff_2025 ;;
+    group_label: " Balances"
+    description: "Sum of balance_diff in 2025"
+    value_format_name: decimal_1
+  }
+
   dimension: balance_diff_op_202401 {
     type: number
     sql: ${TABLE}.balance_diff_op_202401 ;;
