@@ -607,6 +607,17 @@ view: dim_gp_entities {
     sql: ${TABLE}.payroll_implementation_tracker_board_id ;;
   }
 
+  dimension: implementation_tracker_type {
+    group_label: "Entity Information"
+    description: "Indicates whether the PIT is associated with Monday.com (if a board is created) or is a basic PIT."
+    type: string
+    sql:
+      CASE
+        WHEN ${TABLE}.payroll_implementation_tracker_board_id IS NULL
+        THEN 'basic'
+        ELSE 'monday.com'
+      END ;;
+  }
 
 #########################
 #---CUSTOM DIMENSIONS---#

@@ -872,7 +872,7 @@ explore: dim_gp_entities {
   }
 
   join:  fact_entity_implementation_boards {
-    view_label: "Payroll Implementation Tracker Board"
+    view_label: "Payroll Implementation Tracker Monday Tasks"
     type: left_outer
     relationship: one_to_many
     sql_on: ${dim_gp_entities.payroll_implementation_tracker_board_id} = ${fact_entity_implementation_boards.board_id} ;;
@@ -880,7 +880,7 @@ explore: dim_gp_entities {
   }
 
   join:  fact_entity_implementation_tasks {
-    view_label: "Payroll Implementation Tasks tracker"
+    view_label: "Payroll Implementation Tracker Basic Tasks"
     type: left_outer
     relationship: one_to_many
     sql_on: ${dim_gp_entities.payroll_legal_entity_id} = ${fact_entity_implementation_tasks.legal_entity_id} ;;

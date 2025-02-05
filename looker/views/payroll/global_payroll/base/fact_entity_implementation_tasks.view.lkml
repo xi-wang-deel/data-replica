@@ -63,6 +63,20 @@ view: fact_entity_implementation_tasks {
     description: "Records the timestamp when the implementation task is due"
   }
 
+  dimension: overdue_status {
+    type: string
+    sql:
+    CASE
+      WHEN ${TABLE}.task_due_at IS NULL THEN 'no_due_date'
+      WHEN ${TABLE}.task_due_at::date < CURRENT_DATE THEN 'overdue'
+      WHEN ${TABLE}.task_due_at::date >= CURRENT_DATE
+           AND ${TABLE}.task_due_at::date <= CURRENT_DATE + INTERVAL '3 day' THEN 'almost_overdue'
+      WHEN ${TABLE}.task_due_at::date > CURRENT_DATE + INTERVAL '3 day' THEN 'not_overdue'
+    END ;;
+    description: "Status of the implementation task based on due date"
+  }
+
+
   dimension_group: task_completed_at {
     type: time
     timeframes: [
@@ -112,18 +126,11 @@ view: fact_entity_implementation_tasks {
     filters: [task_status: "COMPLETED"]
   }
 
-    measure: count_overdue_tasks {
+  measure: count_pending_tasks {
     type: count_distinct
-    sql: case when ${task_due_at_time} < current_timestamp
-      then ${implementation_task_id} end ;;
-    description: "Count of distinct overdue tasks"
-  }
-
-    measure: count_almost_overdue_tasks {
-    type: count_distinct
-    sql: case when ${task_due_at_time} between current_timestamp and date_add(current_timestamp, interval 3 day)
-      then ${implementation_task_id} end ;;
-    description: "Count of distinct almost overdue tasks (due in the next 3 days)"
+    sql: ${implementation_task_id} ;;
+    description: "Count of distinct tasks that are not completed"
+    filters: [task_status: "-COMPLETED"]
   }
 
 }

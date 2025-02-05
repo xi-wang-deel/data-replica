@@ -227,12 +227,33 @@ view: fact_entity_implementation_boards {
     filters: [task_status: "IN_PROGRESS"]
   }
 
+  measure: count_overdue_tasks {
+    type: count_distinct
+    sql: ${task_id} ;;
+    description: "Count of distinct overdue tasks"
+    filters: [
+              task_status: "-COMPLETED",
+              task_due_at_date: "before today"
+              ]
+  }
+
+  measure: count_almost_overdue_tasks {
+    type: count_distinct
+    sql: ${task_id} ;;
+    description: "Count of distinct almost overdue tasks (3 days away from being overdue)"
+    filters: [
+      task_status: "-COMPLETED",
+      task_due_at_date: "today for 4 days"
+    ]
+  }
+
   measure: count_completed_tasks {
     type: count_distinct
     sql: ${task_id} ;;
     description: "Count of distinct total tasks"
     filters: [task_status: "COMPLETED"]
   }
+
 
   measure: count_boards {
     type: count_distinct
