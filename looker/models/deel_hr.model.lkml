@@ -433,6 +433,27 @@ explore: deel_hr {
     sql_on: ${modification_reasons.organization_id} = ${deel_hr.id} ;;
   }
 
+  join: dim_hris_job_positions {
+    view_label: "Workforce Planning - Job Positions"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_hris_job_positions.organization_id} = ${deel_hr.id} ;;
+  }
+
+  join: dim_hris_job_profiles {
+    view_label: "Workforce Planning - Job Profiles"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_hris_job_profiles.organization_id} = ${deel_hr.id} ;;
+  }
+
+  join: dim_hris_job_requests {
+    view_label: "Workforce Planning - Job Requests"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_hris_job_requests.organization_id} = ${deel_hr.id} ;;
+  }
+
   # JOINING TO DIM_PROFILES
   join: dim_hris_profile_demographics {
     view_label: "HRIS Profile Demographic Fields Filling"
