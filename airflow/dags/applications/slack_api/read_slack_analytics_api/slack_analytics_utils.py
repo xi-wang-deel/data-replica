@@ -19,7 +19,6 @@ It downloads files with aggregated data about public channels, members and chann
 
 log = logging.getLogger(__name__)
 
-os.environ["SLACK_BOT_TOKEN"] = Secrets.get_secret("SLACK_BOT_USER_TOKEN")
 DB = os.getenv("SNOWFLAKE_RAW_DB")
 SCHEMA_NAME = "slack_api"
 ROLE = "LOADER" if is_prod() else "DEVELOPER"
@@ -159,7 +158,8 @@ def extract_and_stage(
     """
     type = TABLE_CONFIGS[table_name]["type"]
     metadata_only = TABLE_CONFIGS[table_name].get("metadata_only", False)
-    app = App(token=os.getenv("SLACK_BOT_TOKEN"))
+    app = App(token=Secrets.get_secret("SLACK_BOT_USER_TOKEN"))
+
     try:
         filepath = get_public_channel_analytics(
             app=app,
