@@ -1,11 +1,7 @@
 # time_off_policies
 
-{% docs time_off_policies_time_off_policies_id %}
-Unique identifier for time off policies, generated as a surrogate key combining policy ID, worker type, and policy country.
-{% enddocs %}
-
 {% docs time_off_policies_policy_id %}
-Unique identifier of the policy.
+PK, Unique identifier of the policy.
 {% enddocs %}
 
 {% docs time_off_policies_policy_type_id %}
@@ -22,14 +18,6 @@ Name of the time off policy.
 
 {% docs time_off_policies_policy_type %}
 Type or category of the time off policy (e.g., vacation, sick leave).
-{% enddocs %}
-
-{% docs time_off_policies_policy_country %}
-Country where the policy is applicable.
-{% enddocs %}
-
-{% docs time_off_policies_worker_type %}
-Type of worker associated with the policy (e.g., EOR, PEO, contractor).
 {% enddocs %}
 
 {% docs time_off_policies_policy_origin_type %}

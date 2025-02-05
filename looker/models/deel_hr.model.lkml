@@ -95,10 +95,8 @@ explore: time_off_policies {
 explore: time_off_requests {
   join: time_off_policies {
     type: left_outer
-    relationship: one_to_one
-    sql_on: case when ${time_off_policies.policy_country} is not null then ${time_off_requests.policy_id} = ${time_off_policies.policy_id}
-          and ${time_off_requests.worker_type} = ${time_off_policies.policy_worker_type} and ${time_off_requests.policy_country} = ${time_off_policies.policy_country}
-          else ${time_off_requests.policy_id} = ${time_off_policies.policy_id} and ${time_off_requests.worker_type} = ${time_off_policies.policy_worker_type} end;;
+    relationship: many_to_one
+    sql_on: ${time_off_requests.policy_id} = ${time_off_policies.policy_id} ;;
   }
 
   join: dim_organization {
@@ -111,15 +109,14 @@ explore: time_off_requests {
     type: left_outer
     relationship: many_to_one
     fields: [dim_eor_contracts.employment_country, dim_eor_contracts.employment_state, dim_eor_contracts.employee_legal_name, dim_eor_contracts.termination_status, dim_eor_contracts.is_early_invoice_enabled]
-    sql_on: ${time_off_requests.recipient_profile_id} = ${dim_eor_contracts.employee_profile_id};;
+    sql_on: ${time_off_requests.contract_oid} = ${dim_eor_contracts.contract_oid};;
   }
 
   join: dim_contracts {
     type: left_outer
-    relationship: one_to_one
-    fields: [dim_contracts.contract_oid, dim_contracts.contract_type, dim_contracts.admin_dash_link, dim_contracts.client_profile_id, dim_contracts.contract_type_group, dim_contracts.country, dim_contracts.effective_date, dim_contracts.worker_name]
-    #JOIN TO BE CHANGED
-    sql_on: ${dim_eor_contracts.contract_id} = ${dim_contracts.contract_id} ;;
+    relationship: many_to_one
+    fields: [dim_contracts.contract_oid, dim_contracts.contract_type, dim_contracts.admin_dash_link, dim_contracts.client_profile_id, dim_contracts.contract_type_group, dim_contracts.contract_type_main, dim_contracts.country, dim_contracts.effective_date, dim_contracts.worker_name]
+    sql_on: ${time_off_requests.contract_oid} = ${dim_contracts.contract_oid} ;;
   }
 }
 

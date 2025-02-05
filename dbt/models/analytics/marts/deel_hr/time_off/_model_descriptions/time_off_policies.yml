@@ -8,16 +8,13 @@ models:
          Mart table with individual time off policies and associated information about the policies.
 
     columns:
-      - name: time_off_policies_id
-        description: |
-          {{ doc("time_off_policies_time_off_policies_id") }}
-        data_tests:
-          - unique
-          - not_null
 
       - name: policy_id
         description: |
           {{ doc("time_off_policies_policy_id") }}
+        data_tests:
+          - unique
+          - not_null
 
       - name: policy_type_id
         description: |
@@ -34,14 +31,6 @@ models:
       - name: policy_type
         description: |
           {{ doc("time_off_policies_policy_type") }}
-
-      - name: policy_country
-        description: |
-          {{ doc("time_off_policies_policy_country") }}
-
-      - name: worker_type
-        description: |
-          {{ doc("time_off_policies_worker_type") }}
 
       - name: policy_origin_type
         description: |
@@ -154,4 +143,3 @@ models:
       - name: policy_updated_at
         description: |
           {{ doc("time_off_policies_policy_updated_at") }}
-

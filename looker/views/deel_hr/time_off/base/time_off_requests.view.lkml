@@ -75,8 +75,16 @@ view: time_off_requests {
     sql: ${TABLE}."CONTRACT_TYPE" ;;
   }
 
+  dimension: contract_oid {
+    type: number
+    hidden: yes
+    description: "The contract of the time off request recipient"
+    sql: ${TABLE}."CONTRACT_OID" ;;
+  }
+
   dimension: description {
     type: string
+    description: "The description of the last event relative to the request (approval, use)"
     sql: ${TABLE}."DESCRIPTION" ;;
   }
 
@@ -101,11 +109,13 @@ view: time_off_requests {
 
   dimension: is_client_profile {
     type: yesno
+    description: "Whether the time off profile is a client profile"
     sql: ${TABLE}."IS_CLIENT_PROFILE" ;;
   }
 
   dimension: is_hris_profile {
     type: yesno
+    description: "Whether the time off profile is a HRIS profile"
     sql: ${TABLE}."IS_HRIS_PROFILE" ;;
   }
 
@@ -143,6 +153,7 @@ view: time_off_requests {
 
   dimension: time_off_description {
     type: string
+    description: "The description of the time off request"
     sql: ${TABLE}."TIME_OFF_DESCRIPTION" ;;
   }
 
@@ -176,11 +187,13 @@ view: time_off_requests {
 
   dimension: time_off_event_id {
     type: number
+    description: "The ID of the last event relative to the time off request (approval, use)"
     sql: ${TABLE}."TIME_OFF_EVENT_ID" ;;
   }
 
   dimension: time_off_granted_amount {
     type: number
+    description: "The amount of time off approved"
     sql: ${TABLE}."TIME_OFF_GRANTED_AMOUNT" ;;
   }
 
@@ -192,6 +205,7 @@ view: time_off_requests {
 
   dimension: time_off_request_amount {
     type: number
+    description: "The amount of time off requested"
     sql: ${TABLE}."TIME_OFF_REQUEST_AMOUNT" ;;
   }
 
@@ -251,6 +265,7 @@ view: time_off_requests {
       quarter,
       year
     ]
+    description: "Reference period of the time off request. It's null before approval/use."
     sql: ${TABLE}."TRACKING_PERIOD";;
   }
 
@@ -270,24 +285,14 @@ view: time_off_requests {
 
   dimension: worker_country {
     type: string
+    description: "Country of the recipient"
     sql: ${TABLE}."WORKER_COUNTRY" ;;
   }
 
   dimension: worker_type {
     type: string
+    description: "Profile type of the recipient"
     sql: ${TABLE}."PROFILE_TYPE" ;;
-  }
-
-  dimension: days_to_approve_request {
-    type: duration_day
-    sql_start: ${created_date} ;;
-    sql_end: ${approved_at_date} ;;
-  }
-
-  dimension: is_start_or_end_date_half_day {
-    type: yesno
-    sql:is_integer(${time_off_request_amount}) ;;
-    description: "Flag indicating whether start or end date is a half day."
   }
 
   measure: count {
@@ -295,23 +300,4 @@ view: time_off_requests {
     drill_fields: []
   }
 
-  measure: average_days_to_approve_request {
-    type: average
-    value_format: "0.00"
-    sql: ${days_to_approve_request}  ;;
-  }
-
-  measure: total_days_requested {
-    type: sum
-    sql: ${time_off_request_amount} ;;
-    drill_fields: [time_off_id, recipient_profile_id, requestor_profile_id, created_date, type, time_off_description, count_time_off_requests, time_off_request_amount, total_days_requested]
-    description: "Sum of days requested"
-  }
-
-  measure: count_time_off_requests {
-    type: count_distinct
-    sql: ${time_off_id} ;;
-    drill_fields: [time_off_id, recipient_profile_id,  requestor_profile_id, created_date, type, time_off_description, count_time_off_requests, time_off_request_amount, total_days_requested]
-    description: "Total number of time off requests"
-  }
 }

@@ -30,6 +30,7 @@ time_off_event_details as ( --creating a base table with key time off columns
         t.description as time_off_description,
         t.start_date,
         t.end_date,
+        t.contract_oid as time_off_contract_oid,
         tt.time_off_type,
         tt.can_allow_half_day as time_off_can_allow_half_day,
         tt.can_allow_unpaid_time_off as time_off_can_allow_unpaid_time_off,
@@ -84,6 +85,8 @@ recipient_profiles as ( --getting the recipient profile id
         bpt.profile_id as recipient_profile_id,
         hpt.country as worker_country,
         bpt.profile_type,
+        hpt.hris_profile_id,
+        hpt.hris_profile_oid,
         row_number() over (partition by t.time_off_id order by bpt.profile_type desc) as rn
     from time_off as t
         left join time_off_profiles as pt
@@ -147,6 +150,8 @@ time_off_details as ( --combining all tables from above
         rcp.worker_country,
         rcp.profile_type,
         rcp.recipient_profile_id,
+        rcp.hris_profile_id,
+        coalesce(ed.time_off_contract_oid, wa.contract_oid) as contract_oid,
         p.policy_country,
         a.approval_rule_id,
         a.approved_at
@@ -159,6 +164,10 @@ time_off_details as ( --combining all tables from above
             on ed.policy_id = p.policy_id
         left join approvals as a
             on ed.time_off_id = a.time_off_id
+        left join {{ ref('int_deel_time_off_policy_worker_assignment') }} as wa
+            on
+                ed.policy_id = wa.policy_id
+                and rcp.hris_profile_oid = wa.hris_profile_oid
 ),
 
 pre_final as ( --adding in hris and public contract details
@@ -189,6 +198,8 @@ final as (
         organization_id,
         requestor_profile_id,
         recipient_profile_id,
+        hris_profile_id,
+        contract_oid,
 
         --strings
         status,

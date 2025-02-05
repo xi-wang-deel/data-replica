@@ -48,7 +48,6 @@ base_time_off_policies as (
     select
         organization_id,
         policy_id,
-        worker_type,
         policy_first_assigned_at,
         policy_created_at
     from {{ ref('time_off_policies') }}

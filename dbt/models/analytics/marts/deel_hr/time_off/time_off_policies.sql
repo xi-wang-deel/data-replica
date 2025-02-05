@@ -13,22 +13,18 @@
 with time_off_policy_adopters as (
     select
         policy_id,
-        policy_country,
         min(created_at) as policy_first_assigned_at
     from {{ ref('int_deel_time_off_policy_adopters') }}
-    group by 1, 2
+    group by 1
 ),
 
 final as (
     select distinct
-        {{ dbt_utils.generate_surrogate_key(['p.policy_id', 'pwt.worker_type', 'pa.policy_country']) }} as time_off_policies_id,
         p.policy_id,
         p.policy_type_id,
         p.organization_id,
         p.name as policy_name,
         pt.name as policy_type,
-        pa.policy_country,
-        pwt.worker_type,
         p.policy_origin_type,
         p.tracking_cadence,
         p.entitlement_start_type,
@@ -63,8 +59,6 @@ final as (
             on pt.policy_type_id = p.policy_type_id
         left join time_off_policy_adopters as pa
             on pa.policy_id = p.policy_id
-        left join {{ ref('stg_deel_time_off__policy_worker_types') }} as pwt
-            on pwt.policy_id = p.policy_id
 )
 
 select *

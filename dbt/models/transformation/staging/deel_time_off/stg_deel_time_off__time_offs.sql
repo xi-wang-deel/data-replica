@@ -13,6 +13,7 @@ with final as (
         time_off_type_id,
         requester_profile_id,
         recipient_profile_id,
+        contract_oid,
         uid,
 
         -- Strings
