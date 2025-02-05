@@ -65,6 +65,14 @@ multiple_signatures as (
     group by all
 ),
 
+ai_sow as (
+    select
+        contract_id,
+        boolor_agg(result_status = 'success') as has_ai_generated_sow
+    from {{ ref('stg_deel_public__scope_generations') }}
+    group by all
+),
+
 base_contracts as (
     select
         -- Fields taken directly from int_contracts
@@ -109,11 +117,13 @@ base_contracts as (
         screening_sanctions.status as sanctions_screening_status,
         screening_personal.status as personal_kyc_screening_status,
 
-        -- Multiple signatories feature
+        -- Product/feature activation
         iff(ms.contract_id is not null, true, false) as has_multiple_signatories,
         ms.number_of_client_signatures_completed,
         ms.number_of_external_signers,
-        ms.days_to_complete_client_signatures
+        ms.days_to_complete_client_signatures,
+        coalesce(ai_sow.has_ai_generated_sow, false) as has_ai_generated_sow
+
 
     from
         {{ ref('int_contracts') }} as c
@@ -158,6 +168,8 @@ base_contracts as (
             on
                 c.contract_id = ms.contract_id
                 and ms.number_of_client_signatures_completed > 1 -- this feature is counted as real "multiple" signatories if there is more than 1 client signatory
+        left join ai_sow
+            on c.contract_id = ai_sow.contract_id
 
     where c.contract_type_main = 'ic'
 ),

@@ -1176,4 +1176,8 @@ models:
         description: |
           {{ doc("int_ic_contracts__days_to_complete_client_signatures") }}
 
+      - name: has_ai_generated_sow
+        description: |
+          {{ doc("int_ic_contracts__has_ai_generated_sow") }}
+
 
