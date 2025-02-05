@@ -70,6 +70,6 @@ full join last_model_run
 -- we take records between the min record time and the current alert time
 -- if the last alert was sent after the max record time:
 -- we take records between the last alert time and the current alert time
-where iff(last_alert_sent_at < max_new_record_time,
+where iff(dateadd(hour, -1, current_alert_time) < max_new_record_time,
     payment_statement_paid_at > min_new_record_time and payment_statement_paid_at < current_alert_time,
-    payment_statement_paid_at > last_alert_sent_at and payment_statement_paid_at < current_alert_time)
+    payment_statement_paid_at > dateadd(hour, -1, current_alert_time) and payment_statement_paid_at < current_alert_time)
