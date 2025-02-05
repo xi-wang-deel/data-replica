@@ -12,16 +12,18 @@ with final as (
     -- IDs
         id as i9_document_id,
         i9_section2_id,
+        document_number,
 
         -- Strings
         title as document_name,
         issuing_authority,
+        document_type_code,
+        document_category,
 
         -- Numerics
 
-        -- Booleans
-        _fivetran_deleted,
         -- Dates
+        expiration_date,
 
         -- Timestamps
         created_at,

@@ -159,6 +159,7 @@ i9_section1 as (
 
 i9_section2 as (
     select
+        id,
         contract_id,
         status as i9_section2_status,
         representative_first_name as i9_representative_first_name,
@@ -167,6 +168,21 @@ i9_section2 as (
         updated_at as i9section2_updated_at
 
     from {{ ref('stg_deel_public__i9_sections_2') }}
+),
+
+i9_documents as (
+
+    select
+        i9_section2_id,
+        document_name,
+        document_number,
+        issuing_authority,
+        expiration_date,
+        document_type_code,
+        document_category,
+        row_number() over (partition by i9_section2_id order by i9_document_id) as rn
+    from {{ ref('stg_deel_public__i9_documents') }}
+
 ),
 
 compliance_documents_agg as (
@@ -362,6 +378,27 @@ final as (
         coalesce(i9sec2.i9_representative_first_name || ' ' || i9sec2.i9_representative_last_name, i9ri.name) as i9_representative_name,
         i9sec2.i9_representative_business_name,
 
+        i9_docs_1.document_name as i9_document_1_document_name,
+        i9_docs_1.document_number as i9_document_1_document_number,
+        i9_docs_1.issuing_authority as i9_document_1_issuing_authority,
+        i9_docs_1.expiration_date as i9_document_1_expiration_date,
+        i9_docs_1.document_type_code as i9_document_1_document_type_code,
+        i9_docs_1.document_category as i9_document_1_document_category,
+
+        i9_docs_2.document_name as i9_document_2_document_name,
+        i9_docs_2.document_number as i9_document_2_document_number,
+        i9_docs_2.issuing_authority as i9_document_2_issuing_authority,
+        i9_docs_2.expiration_date as i9_document_2_expiration_date,
+        i9_docs_2.document_type_code as i9_document_2_document_type_code,
+        i9_docs_2.document_category as i9_document_2_document_category,
+
+        i9_docs_3.document_name as i9_document_3_document_name,
+        i9_docs_3.document_number as i9_document_3_document_number,
+        i9_docs_3.issuing_authority as i9_document_3_issuing_authority,
+        i9_docs_3.expiration_date as i9_document_3_expiration_date,
+        i9_docs_3.document_type_code as i9_document_3_document_type_code,
+        i9_docs_3.document_category as i9_document_3_document_category,
+
         onboarding_steps.additional_details_status,
         onboarding_steps.bank_details_status,
 
@@ -462,6 +499,15 @@ final as (
             on base_contracts.contract_id = i9sec1.contract_id
         left join i9_section2 as i9sec2
             on base_contracts.contract_id = i9sec2.contract_id
+        left join i9_documents as i9_docs_1
+            on i9sec2.id = i9_docs_1.i9_section2_id
+                and i9_docs_1.rn = 1
+        left join i9_documents as i9_docs_2
+            on i9sec2.id = i9_docs_2.i9_section2_id
+                and i9_docs_2.rn = 2
+        left join i9_documents as i9_docs_3
+            on i9sec2.id = i9_docs_3.i9_section2_id
+                and i9_docs_3.rn = 3
         left join compliance_documents_agg
             on base_contracts.contract_id = compliance_documents_agg.contract_id
         left join qle_docs

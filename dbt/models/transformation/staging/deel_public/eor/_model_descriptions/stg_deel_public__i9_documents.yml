@@ -28,6 +28,22 @@ models:
         description: |
           {{ doc("stg_deel_public__i9_documents__issuing_authority") }}
 
+      - name: document_type_code
+        description: |
+          {{ doc("stg_deel_public__i9_documents__document_type_code") }}
+
+      - name: document_category
+        description: |
+          {{ doc("stg_deel_public__i9_documents__document_category") }}
+
+      - name: expiration_date
+        description: |
+          {{ doc("stg_deel_public__i9_documents__expiration_date") }}
+
+      - name: document_number
+        description: |
+          {{ doc("stg_deel_public__i9_documents__document_number") }}
+
       - name: created_at
         description: |
           {{ doc("stg_deel_public__i9_documents__created_at") }}

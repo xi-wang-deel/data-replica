@@ -1430,4 +1430,139 @@ view: peo_contracts {
     sql: ${TABLE}.termination_severance_type ;;
   }
 
+  dimension: i9_document_1_document_name {
+    type: string
+    sql: ${TABLE}.i9_document_1_document_name ;;
+    description: "Document name of 1st document submitted for I9 Section 2"
+  }
+
+  dimension: i9_document_1_document_number {
+    type: string
+    sql: ${TABLE}.i9_document_1_document_number ;;
+    description: "Document number of 1st document submitted for I9 Section 2"
+  }
+
+  dimension: i9_document_1_issuing_authority {
+    type: string
+    sql: ${TABLE}.i9_document_1_issuing_authority ;;
+    description: "Issuing authority of 1st document submitted for I9 Section 2"
+  }
+
+  dimension_group: i9_document_1_expiration_date {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.i9_document_1_expiration_date ;;
+    description: "Expiration date of 1st document submitted for I9 Section 2"
+  }
+
+  dimension: i9_document_1_document_type_code {
+    type: string
+    sql: ${TABLE}.i9_document_1_document_type_code ;;
+    description: "Document code of 1st document submitted for I9 Section 2"
+  }
+
+  dimension: i9_document_1_document_category {
+    type: string
+    sql: ${TABLE}.i9_document_1_document_category ;;
+    description: "Document category (e.g. List A, List B, List C) of 1st document submitted for I9 Section 2"
+  }
+
+  dimension: i9_document_2_document_name {
+    type: string
+    sql: ${TABLE}.i9_document_2_document_name ;;
+    description: "Document name of 2nd document submitted for I9 Section 2"
+  }
+
+  dimension: i9_document_2_document_number {
+    type: string
+    sql: ${TABLE}.i9_document_2_document_number ;;
+    description: "Document number of 2nd document submitted for I9 Section 2"
+  }
+
+  dimension: i9_document_2_issuing_authority {
+    type: string
+    sql: ${TABLE}.i9_document_2_issuing_authority ;;
+    description: "Issuing authority of 2nd document submitted for I9 Section 2"
+  }
+
+  dimension_group: i9_document_2_expiration_date {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.i9_document_2_expiration_date ;;
+    description: "Expiration date of 2nd document submitted for I9 Section 2"
+  }
+
+  dimension: i9_document_2_document_type_code {
+    type: string
+    sql: ${TABLE}.i9_document_2_document_type_code ;;
+    description: "Document code of 2nd document submitted for I9 Section 2"
+  }
+
+  dimension: i9_document_2_document_category {
+    type: string
+    sql: ${TABLE}.i9_document_2_document_category ;;
+    description: "Document category (e.g. List A, List B, List C) of 2nd document submitted for I9 Section 2"
+  }
+
+  dimension: i9_document_3_document_name {
+    type: string
+    sql: ${TABLE}.i9_document_3_document_name ;;
+    description: "Document name of 3rd document submitted for I9 Section 2"
+  }
+
+  dimension: i9_document_3_document_number {
+    type: string
+    sql: ${TABLE}.i9_document_3_document_number ;;
+    description: "Document number of 3rd document submitted for I9 Section 2"
+  }
+
+  dimension: i9_document_3_issuing_authority {
+    type: string
+    sql: ${TABLE}.i9_document_3_issuing_authority ;;
+    description: "Issuing authority of 3rd document submitted for I9 Section 2"
+  }
+
+  dimension_group: i9_document_3_expiration_date {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.i9_document_3_expiration_date ;;
+    description: "Expiration date of 3rd document submitted for I9 Section 2"
+  }
+
+  dimension: i9_document_3_document_type_code {
+    type: string
+    sql: ${TABLE}.i9_document_3_document_type_code ;;
+    description: "Document code of 3rd document submitted for I9 Section 2"
+  }
+
+  dimension: i9_document_3_document_category {
+    type: string
+    sql: ${TABLE}.i9_document_3_document_category ;;
+    description: "Document category (e.g. List A, List B, List C) of 3rd document submitted for I9 Section 2"
+  }
+
 }

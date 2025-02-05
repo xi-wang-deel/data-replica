@@ -1,4 +1,4 @@
-# stg_deel_public__i9_sections_1
+# stg_deel_public__i9_documents
 
 {% docs stg_deel_public__i9_documents__i9_document_id %}
 Unique id for the record
@@ -22,4 +22,20 @@ timestamp of record creation
 
 {% docs stg_deel_public__i9_documents__updated_at %}
 timestamp of record last update
+{% enddocs %}
+
+{% docs stg_deel_public__i9_documents__document_type_code %}
+String indicating type of document
+{% enddocs %}
+
+{% docs stg_deel_public__i9_documents__document_category %}
+Category of document (e.g. List A, B, C)
+{% enddocs %}
+
+{% docs stg_deel_public__i9_documents__expiration_date %}
+Expiration Date of document
+{% enddocs %}
+
+{% docs stg_deel_public__i9_documents__document_number %}
+Document number
 {% enddocs %}

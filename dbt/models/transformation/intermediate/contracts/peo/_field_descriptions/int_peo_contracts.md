@@ -321,3 +321,75 @@ Indicates whether the job scope was made via a Custom Template, a Deel Template,
 {% docs int_peo_contracts__citizen_status_text %}
 Human-readable text indicating citizen_status
 {% enddocs %}
+
+{% docs int_peo_contracts__i9_document_1_document_name %}
+Document name of 1st document submitted for I9 Section 2
+{% enddocs %}
+
+{% docs int_peo_contracts__i9_document_1_document_number %}
+Document number of 1st document submitted for I9 Section 2
+{% enddocs %}
+
+{% docs int_peo_contracts__i9_document_1_issuing_authority %}
+Issuing authority of 1st document submitted for I9 Section 2
+{% enddocs %}
+
+{% docs int_peo_contracts__i9_document_1_expiration_date %}
+Expiration date of 1st document submitted for I9 Section 2
+{% enddocs %}
+
+{% docs int_peo_contracts__i9_document_1_document_type_code %}
+Document code of 1st document submitted for I9 Section 2
+{% enddocs %}
+
+{% docs int_peo_contracts__i9_document_1_document_category %}
+Document category (e.g. List A, List B, List C) of 1st document submitted for I9 Section 2
+{% enddocs %}
+
+{% docs int_peo_contracts__i9_document_2_document_name %}
+Document name of 2nd document submitted for I9 Section 2
+{% enddocs %}
+
+{% docs int_peo_contracts__i9_document_2_document_number %}
+Document number of 2nd document submitted for I9 Section 2
+{% enddocs %}
+
+{% docs int_peo_contracts__i9_document_2_issuing_authority %}
+Issuing authority of 2nd document submitted for I9 Section 2
+{% enddocs %}
+
+{% docs int_peo_contracts__i9_document_2_expiration_date %}
+Expiration date of 2nd document submitted for I9 Section 2
+{% enddocs %}
+
+{% docs int_peo_contracts__i9_document_2_document_type_code %}
+Document code of 2nd document submitted for I9 Section 2
+{% enddocs %}
+
+{% docs int_peo_contracts__i9_document_2_document_category %}
+Document category (e.g. List A, List B, List C) of 2nd document submitted for I9 Section 2
+{% enddocs %}
+
+{% docs int_peo_contracts__i9_document_3_document_name %}
+Document name of 3rd document submitted for I9 Section 2
+{% enddocs %}
+
+{% docs int_peo_contracts__i9_document_3_document_number %}
+Document number of 3rd document submitted for I9 Section 2
+{% enddocs %}
+
+{% docs int_peo_contracts__i9_document_3_issuing_authority %}
+Issuing authority of 3rd document submitted for I9 Section 2
+{% enddocs %}
+
+{% docs int_peo_contracts__i9_document_3_expiration_date %}
+Expiration date of 3rd document submitted for I9 Section 2
+{% enddocs %}
+
+{% docs int_peo_contracts__i9_document_3_document_type_code %}
+Document code of 3rd document submitted for I9 Section 2
+{% enddocs %}
+
+{% docs int_peo_contracts__i9_document_3_document_category %}
+Document category (e.g. List A, List B, List C) of 3rd document submitted for I9 Section 2
+{% enddocs %}
