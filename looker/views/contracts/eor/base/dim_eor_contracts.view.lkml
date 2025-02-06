@@ -1474,11 +1474,12 @@ view: dim_eor_contracts {
   dimension_group: termination_completed_end {
     type: time
     timeframes: [
-      raw,
       time,
       date,
       week,
-      month
+      month,
+      month_name,
+      year
     ]
     group_label: "Termination Timestamps"
     sql: ${TABLE}.termination_completed_end_date ;;
@@ -4582,11 +4583,12 @@ view: dim_eor_contracts {
     group_label: "Termination Timestamps"
     type: time
     timeframes: [
-      raw,
       time,
       date,
       week,
-      month
+      month,
+      month_name,
+      year
     ]
     sql: ${TABLE}.termination_created_at ;;
 
@@ -4939,7 +4941,9 @@ view: dim_eor_contracts {
       time,
       date,
       week,
-      month
+      month,
+      month_name,
+      year
     ]
     group_label: "Contract Milestones"
     sql: ${TABLE}.end_date ;;
@@ -5986,6 +5990,14 @@ view: dim_eor_contracts {
     group_label: "Onboarding Info"
     description: "Timestamp when bank details where completed"
     sql: ${TABLE}.BANK_DETAILS_COMPLETED_DATE ;;
+  }
+
+  dimension_group: employee_agreement_sent_at {
+    type: time
+    timeframes: [date, week, month, year]
+    group_label: "Onboarding Info"
+    description: "Timestamp when EA was sent to the employee"
+    sql: ${TABLE}.EMPLOYEE_AGREEMENT_SENT_AT ;;
   }
 
 
