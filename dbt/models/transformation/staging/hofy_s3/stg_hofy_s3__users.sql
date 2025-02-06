@@ -1,3 +1,4 @@
+-- stg_hofy_s3__users
 {{
   config(
     materialized = 'view',
@@ -64,4 +65,3 @@ with final as (
 )
 
 select * from final
-
