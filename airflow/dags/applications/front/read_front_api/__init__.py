@@ -1,3 +1,4 @@
+import os
 from datetime import datetime, timedelta
 from airflow import DAG
 import pendulum
@@ -8,10 +9,11 @@ from deel_custom_packages.operators.front import FrontApiOperator
 
 from deel_custom_packages.operators.dbt import DbtCoreOperator
 from deel_custom_packages.utils.slack_utils import slack
-from deel_custom_packages.utils.dbt_utils import DBT_CONFIG, dbt_post_execution_callback
+from deel_custom_packages.utils.dbt_utils import dbt_post_execution_callback
 from airflow.utils.task_group import TaskGroup
 from deel_custom_packages.utils.airflow_utils import is_prod
 
+RAW_DB = os.getenv("SNOWFLAKE_RAW_DB", "DEV_RAW")
 
 default_args = {
     "owner": get_owner("data_platform"),
@@ -143,6 +145,17 @@ columns_dict = {
         "Last segment activity",
     ],
 }
+
+create_schema_params = {
+    "warehouse_": "LOADING" if is_prod() else "DEV",
+    "messages_table": f"{RAW_DB}.api.t_front_messages_api_data",
+    "messages_view": f"{RAW_DB}.api.front_messages_api_data",
+    "events_table": f"{RAW_DB}.api.t_front_events_api_data",
+    "events_view": f"{RAW_DB}.api.front_events_api_data",
+    "messages_columns": columns_dict["messages"],
+    "events_columns": columns_dict["events"],
+}
+
 dag = DAG(
     dag_id=get_current_folder_name(),  # read_front_api
     schedule_interval="@daily" if is_prod() else None,
@@ -159,14 +172,16 @@ create_schema = SnowflakeOperator(
     dag=dag,
     sql="ddl/create_schema.sql",
     snowflake_conn_id="snowflake_load_conn",
+    params=create_schema_params,
 )
+
 
 transform = DbtCoreOperator(
     dag=dag,
     task_id="dbt_build",
-    dbt_command=f"dbt --use-experimental-parser build -s tag:api_front {DBT_CONFIG}",
+    dbt_command="dbt --use-experimental-parser build -s tag:api_front",
     on_failure_callback=dbt_post_execution_callback,
-    on_success_callback=dbt_post_execution_callback
+    on_success_callback=dbt_post_execution_callback,
 )
 
 for endpoint in ["messages", "events"]:
