@@ -152,6 +152,8 @@ custom_events as (
         null as is_escalation_declined
 
     from ticket_field_events
+    where
+        event_category in ('status', 'assign')
 ),
 
 movement_events as (
