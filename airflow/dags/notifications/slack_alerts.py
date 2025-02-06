@@ -7,15 +7,18 @@ from deel_custom_packages.utils.airflow_utils import log, is_prod
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG, dbt_post_execution_callback
 from deel_custom_packages.utils.slack_utils import slack, SlackFormatter, TEST_SLACK_CHANNEL
 from deel_custom_packages.operators.dbt import DbtCoreOperator
-from deel_custom_packages.utils.snowflake_utils import execute_query
+from deel_custom_packages.utils.snowflake_utils import execute_query, create_table, bulk_insert
 import ast
+import json
 import os
 import yaml
 
 
 DAG_PREFIX = "z_alert"
 WAREHOUSE = os.getenv("SNOWFLAKE_RAW_WAREHOUSE", "AIRFLOW")
+SNOWFLAKE_RAW_DB = os.getenv("SNOWFLAKE_RAW_DB", "DEV_RAW")
 SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB = os.getenv("SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB", "DEV_OUTBOUND_INTEGRATIONS")
+ROLE = "LOADER" if is_prod() else "PLATFORM_DEVELOPER"
 current_dir = os.path.dirname(os.path.abspath(__file__))
 abs_config_path = os.path.join(current_dir, 'slack_alerts_config.yaml')
 current_dag_id = get_parsing_context().dag_id
@@ -212,6 +215,38 @@ for alert in alert_configs:
                 raise ValueError("Slack alert type unknown")
 
         @task
+        def log_query_results(**context):
+            """
+            Logs the results of the query to Snowflake
+            """
+            schema = "airflow"
+            table_name = "slack_alert_results"
+            created_at = datetime.now().isoformat()
+            dag_id = context["dag"].dag_id
+            run_id = context["run_id"]
+            query_results = json.dumps(context["ti"].xcom_pull(task_ids="run_query"))
+            columns = {
+                "created_at": "timestamp_tz",
+                "dag_id": "varchar",
+                "run_id": "varchar",
+                "query_results": "variant",
+            }
+            create_table(
+                db=SNOWFLAKE_RAW_DB,
+                schema=schema,
+                table_name=table_name,
+                cols_dict=columns,
+            )
+            insert_query = f"""
+            INSERT INTO {SNOWFLAKE_RAW_DB}.{schema}.{table_name} (created_at, dag_id, run_id, query_results)
+            SELECT created_at, dag_id, run_id, PARSE_JSON(query_results)
+            FROM VALUES (%s, %s, %s, %s) AS temp_table(created_at, dag_id, run_id, query_results);
+            """
+            bulk_insert(insert_query, [(created_at, dag_id, run_id, query_results)])
+
+            log.info("Query results logged to Snowflake")
+
+        @task
         def end_task():
             """
             Dummy task to mark the end of the dag
@@ -222,6 +257,7 @@ for alert in alert_configs:
         t_skip_dbt = skip_dbt()
         t_skip_model_refresh = skip_dbt.override(task_id="skip_model_refresh")()
         t_run_query = run_query(query_path=alert.get("query_path"), model=alert.get("model"))
+        t_log_query_results = log_query_results()
         t_send_alert = send_slack_alert(
             alert_type=alert["type"],
             comment=alert["message"],
@@ -240,6 +276,7 @@ for alert in alert_configs:
             >> [refresh_model, t_skip_model_refresh]
             >> t_run_query
             >> t_send_alert
+            >> t_log_query_results
             >> t_end_task
         )
 
