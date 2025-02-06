@@ -123,6 +123,13 @@ view: paid_marketing_performance {
     sql: case when ${utm_ad_product_category} != 'General / Other' then ${utm_ad_product_category} else ${marketing_campaigns.campaign_name_product} end;;
   }
 
+  dimension: primary_product_code_combo {
+    label: "Primary Product Code (Combo)"
+    type: string
+    description: "Primary Product Code taken from Ad Name (if possible), else from the campaign"
+    sql: case when (${marketing_ads.ad_primary_product_code} != 'no_primary_product_attributed' and ${marketing_ads.ad_primary_product_code} is not null) then ${marketing_ads.ad_primary_product_code} else ${marketing_campaigns.primary_product_code} end;;
+  }
+
 #marketing_contents{
   dimension: stage_of_ad {
     view_label: "Marketing Contents"

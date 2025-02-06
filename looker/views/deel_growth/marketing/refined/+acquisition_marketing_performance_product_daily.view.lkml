@@ -179,6 +179,15 @@ view: +acquisition_marketing_performance_product_daily {
     value_format_name: percent_2
   }
 
+  measure: srl_to_swl_ratio {
+    group_label: "Ratios"
+    label: "% SRL to SWL"
+    type: number
+    sql: nullif(${acquisition_marketing_performance_product_daily.prospects_sales_working}, 0) / nullif(${acquisition_marketing_performance_product_daily.prospects_sales_ready}, 0)  ;;
+    description: "Avg. percentage of SRLs which turn to SWL"
+    value_format_name: percent_2
+  }
+
   measure: download_to_sqo_ratio {
     group_label: "Ratios"
     label: "% Download to SQO"
@@ -194,6 +203,15 @@ view: +acquisition_marketing_performance_product_daily {
     type: number
     sql: nullif(${opportunities_sales_qualified}, 0) / nullif(${acquisition_marketing_performance_product_daily.prospects_demo_occurred}, 0)  ;;
     description: "Avg. percentage of Demos which turn to SQO"
+    value_format_name: percent_2
+  }
+
+  measure: swl_to_sqo_ratio {
+    group_label: "Ratios"
+    label: "% SWL to SQO"
+    type: number
+    sql: nullif(${opportunities_sales_qualified}, 0) / nullif(${acquisition_marketing_performance_product_daily.prospects_sales_working}, 0)  ;;
+    description: "Avg. percentage of SWLs which turn to SQO"
     value_format_name: percent_2
   }
 

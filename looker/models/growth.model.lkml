@@ -78,6 +78,15 @@ explore: paid_marketing_performance {
           AND lower(${paid_marketing_performance.utm_source}) = lower(${marketing_campaigns.utm_source})
           AND lower(${paid_marketing_performance.utm_campaign}) = lower(${marketing_campaigns.campaign_join_key});;
   }
+
+  join: marketing_ads {
+    fields: [marketing_ads.ad_primary_product_code]
+    relationship: many_to_one
+    sql_on: ${marketing_campaigns.marketing_program} = ${marketing_ads.marketing_program}
+          AND ${paid_marketing_performance.utm_source} = ${marketing_ads.utm_source}
+          AND ${paid_marketing_performance.utm_campaign} = ${marketing_ads.campaign_join_key}
+          AND lower(${paid_marketing_performance.utm_content}) = ${marketing_ads.ad_name};;
+  }
 }
 
 explore: emails {
@@ -715,12 +724,16 @@ explore: paid_marketing_performance_daily {
   }
   join: marketing_ads {
     relationship: many_to_one
-    sql_on: ${paid_marketing_performance_daily.ad_name} = ${marketing_ads.ad_name}
-      and ${paid_marketing_performance_daily.traffic_source} = ${marketing_ads.utm_source}
-      and ${paid_marketing_performance_daily.marketing_program} = ${marketing_ads.marketing_program} ;;
+    sql_on: ${paid_marketing_performance_daily.marketing_program} = ${marketing_ads.marketing_program}
+      AND ${paid_marketing_performance_daily.traffic_source} = ${marketing_ads.utm_source}
+      AND ${paid_marketing_performance_daily.campaign_join_key} = ${marketing_ads.campaign_join_key}
+      AND lower(${paid_marketing_performance_daily.ad_name}) = ${marketing_ads.ad_name};;
   }
   join: dim_country {
     relationship: many_to_one
     sql_on: ${paid_marketing_performance_daily.country_code} = ${dim_country.alpha_2} ;;
+  }
+  always_filter: {
+    filters: [tmp_marketing_campaigns.marketing_team: "paid"]
   }
 }

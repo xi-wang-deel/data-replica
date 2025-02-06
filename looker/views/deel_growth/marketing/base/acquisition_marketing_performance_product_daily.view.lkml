@@ -122,6 +122,12 @@ view: acquisition_marketing_performance_product_daily {
     description: " The main product identifier derived from the line items associated with opportunity."
   }
 
+  dimension: mtd_flag  {
+    label: "Flag: Is Month To Date"
+    type: yesno
+    sql: date_part('day', current_timestamp) >= date_part('day', ${TABLE}.reporting_date)  ;;
+  }
+
 #parameters {
   parameter: period_component {
     group_label: "Parameters"
@@ -138,8 +144,20 @@ view: acquisition_marketing_performance_product_daily {
     group_label: "Parameters"
     description: "Selection of granularity of utm parameters"
     type: string
+    allowed_value: {label: "Marketing Team" value: "marketing_team"}
     allowed_value: {label: "Marketing Program" value: "marketing_program"}
     allowed_value: {label: "Traffic Source" value: "traffic_source"}
+  }
+
+  parameter: geo_component {
+    group_label: "Parameters"
+    description: "Selection of geo breakdown"
+    type: string
+    allowed_value: {label: "Region" value: "region"}
+    allowed_value: {label: "Sub Region" value: "sub_region"}
+    allowed_value: {label: "Region Tier" value: "region_tier"}
+    allowed_value: {label: "Country" value: "country"}
+    default_value: "Region"
   }
 #}
 
@@ -154,6 +172,29 @@ view: acquisition_marketing_performance_product_daily {
         when {% parameter period_component %} = 'Week' then date_trunc(week, ${TABLE}."REPORTING_DATE")
         when {% parameter period_component %} = 'Month' then date_trunc(month, ${TABLE}."REPORTING_DATE")
         when {% parameter period_component %} = 'Quarter' then date_trunc(quarter, ${TABLE}."REPORTING_DATE")
+      end ;;
+  }
+
+  dimension: dynamic_utm_component {
+    group_label: "Dynamic Dimension"
+    description: "Dynamic UTM grouping. It will be updated with UTM Component parameter (Marketing Program / Traffic Source)."
+    sql:
+      case
+        when {% parameter utm_component %} = 'marketing_team' then ${marketing_team}
+        when {% parameter utm_component %} = 'marketing_program' then ${marketing_program}
+        when {% parameter utm_component %} = 'traffic_source' then ${traffic_source}
+      end ;;
+  }
+
+  dimension: dynamic_geo_component {
+    group_label: "Dynamic Dimension"
+    description: "Dynamic Geo grouping. It will be updated with Geo Component parameter (Deel Region / Sub Region / Region Tier / Country)."
+    sql:
+      case
+        when {% parameter geo_component %} = 'region' then ${region}
+        when {% parameter geo_component %} = 'sub_region' then ${sub_region}
+        when {% parameter geo_component %} = 'region_tier' then ${region_tier}
+        when {% parameter geo_component %} = 'country' then ${dim_country.country}
       end ;;
   }
 #}

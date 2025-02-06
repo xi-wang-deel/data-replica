@@ -136,6 +136,18 @@ view: paid_marketing_performance_daily {
     sql: ${dim_country.region_tier} ;;
   }
 
+  dimension: campaign_region_tier {
+    type: string
+    hidden: yes
+    sql: ${tmp_marketing_campaigns.campaign_region_tier};;
+  }
+
+  dimension: region_tier_combo {
+    type: string
+    hidden: no
+    sql: coalesce(${region_tier}, ${campaign_region_tier}) ;;
+  }
+
   dimension: subregion {
     type: string
     hidden: yes
@@ -147,7 +159,6 @@ view: paid_marketing_performance_daily {
     hidden: yes
     sql: ${dim_country.deel_region} ;;
   }
-
 
   dimension: traffic_source {
     group_label: "Program | Source | Stage"
@@ -168,6 +179,13 @@ view: paid_marketing_performance_daily {
     sql: ${TABLE}.campaign_join_key ;;
     description: "The field used to join different traffic sources to marketing_campaigns. This will match the entity sent as utm_campaign
     for each networks, either the name or ID of the campaign"
+  }
+
+  dimension: primary_product_code_combo {
+      label: "Primary Product Code (Combo)"
+      type: string
+      description: "Primary Product Code taken from Ad Name (if possible), else from the campaign"
+      sql: case when (${marketing_ads.ad_primary_product_code} != 'no_primary_product_attributed' and ${marketing_ads.ad_primary_product_code} is not null) then ${marketing_ads.ad_primary_product_code} else ${tmp_marketing_campaigns.primary_product_code} end;;
   }
 
   dimension: ad_name {
@@ -256,6 +274,24 @@ view: paid_marketing_performance_daily {
     label: "# Video Views (75%)"
     sql: ${TABLE}.platform_video_views_75 ;;
     description: "Number of video views where the user watched at least 75% of the ad, based on the ad network traffic is from"
+    value_format_name: decimal_0
+  }
+
+  measure: attendees {
+    type: sum
+    group_label: "Platform Metrics"
+    label: "# Attendees"
+    sql: ${TABLE}.attendees ;;
+    description: "The number of event attendees."
+    value_format_name: decimal_0
+  }
+
+  measure: touchpoints {
+    type: sum
+    group_label: "Conversion Metrics"
+    label: "# Touchpoints"
+    sql: ${TABLE}.touchpoints ;;
+    description: "The number of touchpoints."
     value_format_name: decimal_0
   }
 
@@ -396,7 +432,7 @@ view: paid_marketing_performance_daily {
     group_label: "Cost per Metrics [$]"
     label: "$ Cost p. CW"
     sql: ${cost} / nullif(${opportunities_closed_won}, 0) ;;
-    description: "$ Cost per CW: Acq ('$ Cost' / '# CW')"
+    description: "$ Cost per CW ('$ Cost' / '# CW')"
     value_format_name: usd_0
   }
 
@@ -463,6 +499,23 @@ view: paid_marketing_performance_daily {
     value_format_name: usd_0
   }
 
+  measure: cost_per_attendee {
+    type: number
+    group_label: "Cost per Metrics [$]"
+    label: "$ Cost p. Attendee"
+    sql: ${cost} / nullif(${attendees}, 0) ;;
+    description: "$ Cost per Attendee ('$ Cost' / '# Attendee')"
+    value_format_name: usd_0
+  }
+
+  measure: cost_per_download {
+    type: number
+    group_label: "Cost per Metrics [$]"
+    label: "$ Cost p. Download"
+    sql: ${cost} / nullif(${downloads}, 0) ;;
+    description: "$ Cost per Download ('$ Cost' / '# Downloads')"
+    value_format_name: usd
+  }
 
   measure: CTR {
     type:  number
@@ -560,6 +613,37 @@ view: paid_marketing_performance_daily {
     value_format_name: percent_2
   }
 
+  measure: download_to_srl {
+    group_label: "Ratios [%]"
+    label: "% Download to SRL"
+    type: number
+    sql: 1.0 * ${prospects_sales_ready} / nullif(${downloads}, 0) ;;
+    value_format_name: percent_2
+  }
+
+  measure: download_to_sqo {
+    group_label: "Ratios [%]"
+    label: "% Download to SQO"
+    type: number
+    sql: 1.0 * ${opportunities_sales_qualified} / nullif(${downloads}, 0) ;;
+    value_format_name: percent_2
+  }
+
+  measure: attendee_to_srl {
+    group_label: "Ratios [%]"
+    label: "% Attendee to SRL"
+    type: number
+    sql: 1.0 * ${prospects_sales_ready} / nullif(${attendees}, 0) ;;
+    value_format_name: percent_2
+  }
+
+  measure: attendee_to_sqo {
+    group_label: "Ratios [%]"
+    label: "% Attendee to SQO"
+    type: number
+    sql: 1.0 * ${opportunities_sales_qualified} / nullif(${attendees}, 0) ;;
+    value_format_name: percent_2
+  }
 
 #}
 

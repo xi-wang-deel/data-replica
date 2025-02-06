@@ -72,6 +72,12 @@ view: marketing_ads {
     for each networks, either the name or ID of the campaign"
   }
 
+  dimension: consider_content_type {
+    type: string
+    sql: ${TABLE}.consider_content_type ;;
+    description: "Mapping of consideration stage ads to further types"
+  }
+
   dimension: ad_name {
     type: string
     sql: ${TABLE}.ad_name ;;
