@@ -12,7 +12,6 @@ with final as (
         -- IDs
         invoice_id,
         organization_id,
-        is_parent_invoice,
         contract_id,
         transformed_contract_oid,
         transformed_contractor_profile_id,
@@ -43,6 +42,7 @@ with final as (
         is_net_payment_terms,
         is_paid_with_correct_amount,
         is_perfectly_paid_parent_invoice,
+        is_parent_invoice,
 
         -- Dates
         first_due_date,

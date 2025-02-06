@@ -33,7 +33,8 @@ with invoices as (
         paid_at,
         money_received_at,
         organization_payment_terms_id as is_net_payment_terms,
-        automation_rule_id
+        automation_rule_id,
+        iff(is_parent_invoice, invoice_id, parent_invoice_id) as consolidated_invoice_id
     from {{ ref('stg_deel_public__invoice') }}
 ),
 
@@ -240,7 +241,7 @@ alviere_transactions as (
         iff(payment_method_custom ilike '%alviere%', true, false) as is_alviere_transaction
     from invoices as ps
         left join {{ ref('stg_deel_client_payments__payment_statement_transactions') }} as pst
-            on ps.invoice_id = pst.payment_statement_id
+            on ps.consolidated_invoice_id = pst.payment_statement_id
     where
         ps.status in ('paid', 'processing')
         and pst.payment_amount > 0
