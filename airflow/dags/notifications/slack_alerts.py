@@ -9,7 +9,6 @@ from deel_custom_packages.utils.slack_utils import slack, SlackFormatter, TEST_S
 from deel_custom_packages.operators.dbt import DbtCoreOperator
 from deel_custom_packages.utils.snowflake_utils import execute_query, create_table, bulk_insert
 import ast
-import json
 import os
 import yaml
 
@@ -224,7 +223,7 @@ for alert in alert_configs:
             created_at = datetime.now().isoformat()
             dag_id = context["dag"].dag_id
             run_id = context["run_id"]
-            query_results = json.dumps(context["ti"].xcom_pull(task_ids="run_query"))
+            query_results = str(context["ti"].xcom_pull(task_ids="run_query"))
             columns = {
                 "created_at": "timestamp_tz",
                 "dag_id": "varchar",

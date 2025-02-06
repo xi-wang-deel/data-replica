@@ -165,7 +165,8 @@ class SlackMessages:
                 "Also, the channel var must be an Airflow connection!"
             )
 
-        # self.send_message(message=slack_msg, context=context)
+        if dag_id.startswith("z_alert_"):
+            self.send_message(message=slack_msg, context=context)
         return
 
     def send_miss_sla(
