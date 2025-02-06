@@ -19,12 +19,15 @@ with contracts as (
         et.annualized_compensation_estimated as salary,
         et.compensation_currency as salary_currency,
         c.contract_type_main,
-        case when c.contract_type_main = 'eor' then 'DEEL' else gpe.payment_method end as payment_method
+        case when c.contract_type_main = 'eor' then 'DEEL' else gpe.payment_method end as payment_method,
+        ee.payroll_settings_id
     from {{ ref('int_contracts') }} as c
         left join {{ ref('int_employment_terms') }} as et
             on c.contract_id = et.contract_id
         left join {{ ref('dim_gp_entities') }} as gpe
             on c.client_legal_entity_id = gpe.payroll_legal_entity_id
+        left join {{ ref('int_deel_employment_enriched') }} as ee
+            on c.contract_oid = ee.contract_oid
     where
         c.contract_type_main in ('eor', 'gp')
         and c.is_hourly_compensation = false
@@ -47,6 +50,20 @@ days_in_month as (
     group by 1
 ),
 
+payroll_calendars as (
+    select
+        payroll_settings_id,
+        cycle_start_date,
+        case
+            when
+                (lead(cycle_start_date) over (partition by payroll_settings_id order by cycle_start_date) - 1) is null
+                then last_day(cycle_start_date)
+            else (lead(cycle_start_date) over (partition by payroll_settings_id order by cycle_start_date) - 1)
+        end as cycle_end_date,
+        pay_date
+    from {{ ref('stg_deel_employment__payroll_calendar') }}
+),
+
 salary_change_log as (
     select
         employment_term_effective_date,
@@ -66,9 +83,10 @@ salary_change_log as (
 ),
 
 last_payment_currency as (
-    select beneficiary_id as contract_oid
-        , execution_date
-        , currency
+    select
+        beneficiary_id as contract_oid,
+        execution_date,
+        currency
     from analytics.payments.fact_payment_requests
     where status = 'COMPLETED'
     qualify row_number() over (partition by contract_oid order by execution_date desc) = 1
@@ -88,6 +106,7 @@ contracts_joined as (
         c.salary,
         c.salary_currency,
         c.contract_type_main,
+        c.payroll_settings_id,
         iff(dd.date >= c.start_date and ((dd.date <= c.end_date) or c.end_date is null), 1, 0) as is_active_day
     from dim_date as dd
         cross join contracts as c
@@ -109,6 +128,7 @@ contracts_salary_change_joined as (
         cj.salary_currency,
         cj.contract_type_main,
         cj.is_active_day,
+        cj.payroll_settings_id,
         scl.employment_term_effective_date,
         scl.employment_term_effective_date_end,
         scl.cl_annual_salary
@@ -137,6 +157,7 @@ contracts_final as (
         cj.cl_annual_salary,
         cj.contract_type_main,
         cj.is_active_day,
+        cj.payroll_settings_id,
         m.days_in_month as days_in_month,
         sum(cj.is_active_day) over (partition by cj.contract_oid, cj.active_month) as cnt_active_days
     from contracts_salary_change_joined as cj
@@ -232,7 +253,8 @@ final_predict as (
         f.is_active_day,
         f.days_in_month,
         f.cnt_active_days,
-        coalesce(pp.expected_pay_date, f.active_month) as expected_pay_date,
+        f.payroll_settings_id,
+        coalesce(pp.expected_pay_date, cal.pay_date, f.active_month) as expected_pay_date,
         pp.cycle_start_date,
         pp.cycle_end_date,
         pp.payroll_event_id,
@@ -263,16 +285,21 @@ final_predict as (
             on f.country = country_tax_rate.country
         left join bonuses_per_contract
             on f.contract_oid = bonuses_per_contract.contract_oid
-        left join last_payment_currency lpc
-            on lpc.contract_oid = f.contract_oid
+        left join last_payment_currency as lpc
+            on f.contract_oid = lpc.contract_oid
+        left join payroll_calendars as cal
+            on
+                f.payroll_settings_id = cal.payroll_settings_id
+                and f.active_date >= cal.cycle_start_date
+                and f.active_date <= cal.cycle_end_date
 ),
 
 forex as (
     select
-        date_trunc('month', conversion_date) as conversion_month
-        , from_currency
-        , to_currency
-        , median(fx_rate) as median_fx_rate
+        date_trunc('month', conversion_date) as conversion_month,
+        from_currency,
+        to_currency,
+        median(fx_rate) as median_fx_rate
     from {{ ref('int_forex') }}
     group by all
 )
@@ -321,7 +348,8 @@ from final_predict as fp
     left join {{ ref('int_contracts') }} as c
         on fp.contract_id = c.contract_id
     left join forex as f
-        on f.conversion_month = fp.active_month
-            and f.to_currency = fp.salary_currency
+        on
+            fp.active_month = f.conversion_month
+            and fp.salary_currency = f.to_currency
 group by all
 order by 1, 2, 3
