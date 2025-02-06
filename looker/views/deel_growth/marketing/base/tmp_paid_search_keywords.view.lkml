@@ -227,89 +227,31 @@ view: tmp_paid_search_keywords {
     value_format_name: decimal_1
   }
 
-  measure: num_sales_qualified_marketing_direct {
+  measure: num_opportunities_sales_qualified {
     group_label: "Conversions"
-    label: "# SQO: Marketing Direct"
-    description: "Count of Sales Qualified Opportunities (Marketing Direct)"
+    label: "# SQO"
+    description: "Count of Sales Qualified Opportunities"
     hidden: no
     type: sum
-    sql: ${TABLE}."OPPORTUNITIES_SALES_QUALIFIED_MARKETING_DIRECT" ;;
+    sql: ${TABLE}."OPPORTUNITIES_SALES_QUALIFIED" ;;
     value_format_name: decimal_1
   }
 
-  measure: num_sales_qualified_marketing_influenced {
+  measure: num_opportunities_closed_won {
     group_label: "Conversions"
-    label: "# SQO: Marketing Influenced"
-    description: "Count of Sales Qualified Opportunities (Marketing Influenced)"
-    hidden: no
+    label: "# Closed Won"
+    description: "Count of Closed Won Opportunities"
     type: sum
-    sql: ${TABLE}."OPPORTUNITIES_SALES_QUALIFIED_MARKETING_INFLUENCED" ;;
+    sql: ${TABLE}."OPPORTUNITIES_CLOSED_WON" ;;
     value_format_name: decimal_1
   }
 
-  measure: num_sales_qualified_marketing_total {
+  measure: estimated_arr_forecast {
     group_label: "Conversions"
-    label: "# SQO: Marketing Total"
-    description: "Total Marketing Sales Qualified Opportunities (Marketing Influenced + Marketing Direct)"
-    hidden: no
-    type: number
-    sql: ${num_sales_qualified_marketing_direct} + ${num_sales_qualified_marketing_influenced};;
-    value_format_name: decimal_1
-  }
-
-  measure: num_opportunities_closed_won_marketing_direct {
-    group_label: "Conversions"
-    label: "# Closed Won: Marketing Direct"
-    description: "Count of Closed Won Opportunities (Marketing Direct)"
+    label: "$ Est. ARR"
+    description: "Total Estimated SQO ARR Forecast for SQOs"
     type: sum
-    sql: ${TABLE}."OPPORTUNITIES_CLOSED_WON_MARKETING_DIRECT" ;;
-    value_format_name: decimal_1
-  }
-
-  measure: num_opportunities_closed_won_marketing_influenced {
-    group_label: "Conversions"
-    label: "# Closed Won: Marketing Influenced"
-    description: "Count of Closed Won Opportunities (Marketing Influenced)"
-    type: sum
-    sql: ${TABLE}."OPPORTUNITIES_CLOSED_WON_MARKETING_INFLUENCED" ;;
-    value_format_name: decimal_1
-  }
-
-  measure: num_opportunities_closed_won_marketing_total {
-    group_label: "Conversions"
-    label: "# Closed Won: Marketing Total"
-    description: "Total Marketing Closed Won Opportunities (Marketing Influenced + Marketing Direct)"
-    hidden: no
-    type: number
-    sql: ${num_opportunities_closed_won_marketing_direct} + ${num_opportunities_closed_won_marketing_influenced};;
-    value_format_name: decimal_1
-  }
-
-  measure: estimated_arr_forecast_marketing_direct {
-    group_label: "Conversions"
-    label: "$ Est. ARR: Marketing Direct"
-    description: "Total Estimated SQO ARR Forecast for SQOs (Marketing Direct)"
-    type: sum
-    sql: ${TABLE}."ESTIMATED_ARR_FORECAST_MARKETING_DIRECT" ;;
-    value_format_name: usd_0
-  }
-
-  measure: estimated_arr_forecast_marketing_influenced {
-    group_label: "Conversions"
-    label: "$ Est. ARR: Marketing Influenced"
-    description: "Total Estimated SQO ARR Forecast for SQOs (Marketing Influenced)"
-    type: sum
-    sql: ${TABLE}."ESTIMATED_ARR_FORECAST_MARKETING_INFLUENCED" ;;
-    value_format_name: usd_0
-  }
-
-  measure: estimated_arr_forecast_total {
-    group_label: "Conversions"
-    label: "$ Est. ARR: Marketing Total"
-    description: "Total Estimated SQO ARR Forecast for SQOs (Marketing Influenced + Marketing Direct)"
-    hidden: no
-    type: number
-    sql: ${estimated_arr_forecast_marketing_direct} + ${estimated_arr_forecast_marketing_influenced};;
+    sql: ${TABLE}."ESTIMATED_ARR_FORECAST" ;;
     value_format_name: usd_0
   }
 
@@ -349,7 +291,7 @@ view: tmp_paid_search_keywords {
     group_label: "Cost per Metric"
     label: "$ Cost per SQO"
     type:  number
-    sql: ${cost} / nullif(${num_sales_qualified_marketing_total},0) ;;
+    sql: ${cost} / nullif(${num_opportunities_sales_qualified},0) ;;
     value_format_name: usd_0
   }
 
@@ -357,7 +299,7 @@ view: tmp_paid_search_keywords {
     group_label: "Cost per Metric"
     label: "$ Cost per SQO: Conversion"
     type:  number
-    sql: ${conversion_cost} / nullif(${num_sales_qualified_marketing_total},0) ;;
+    sql: ${conversion_cost} / nullif(${num_opportunities_sales_qualified},0) ;;
     value_format_name: usd_0
   }
 
@@ -365,10 +307,9 @@ view: tmp_paid_search_keywords {
     group_label: "Cost per Metric"
     label: "$ Cost per Closed Won"
     type:  number
-    sql: ${cost} / nullif(${num_opportunities_closed_won_marketing_total},0) ;;
+    sql: ${cost} / nullif(${num_opportunities_closed_won},0) ;;
     value_format_name: usd_0
   }
-
 
 ## Efficiency Metrics
   measure: roi {
@@ -376,7 +317,7 @@ view: tmp_paid_search_keywords {
     label: "% ROI"
     description: "Est. ARR Forecast [$] / Total Cost [$]"
     type:  number
-    sql:  ${estimated_arr_forecast_total} / nullif(${cost},0);;
+    sql:  ${estimated_arr_forecast} / nullif(${cost},0);;
     value_format_name: percent_0
   }
 
@@ -385,7 +326,7 @@ view: tmp_paid_search_keywords {
     label: "% ROI: Conversion"
     description: "Est. ARR Forecast [$] / Conversion Cost [$]"
     type:  number
-    sql:  ${estimated_arr_forecast_total} / nullif(${conversion_cost},0);;
+    sql:  ${estimated_arr_forecast} / nullif(${conversion_cost},0);;
     value_format_name: percent_0
   }
 
@@ -394,7 +335,7 @@ view: tmp_paid_search_keywords {
     group_label: "Revenue Metrics"
     label: "$ Est. ARR per SQO"
     type:  number
-    sql: ${estimated_arr_forecast_total} / NULLIF(${num_sales_qualified_marketing_total},0) ;;
+    sql: ${estimated_arr_forecast} / NULLIF(${num_opportunities_sales_qualified},0) ;;
     value_format_name: usd_0
   }
 
@@ -413,7 +354,7 @@ view: tmp_paid_search_keywords {
     label: "% Demo to SQO"
     group_label: "Ratios"
     type: number
-    sql: 1.0 * ${num_sales_qualified_marketing_total} / nullif(${num_demos}, 0) ;;
+    sql: 1.0 * ${num_opportunities_sales_qualified} / nullif(${num_demos}, 0) ;;
     value_format_name: percent_1
   }
 
@@ -421,7 +362,7 @@ view: tmp_paid_search_keywords {
     label: "% SRL to SQO"
     group_label: "Ratios"
     type: number
-    sql: 1.0 * ${num_sales_qualified_marketing_total} / nullif(${num_sales_ready}, 0) ;;
+    sql: 1.0 * ${num_opportunities_sales_qualified} / nullif(${num_sales_ready}, 0) ;;
     value_format_name: percent_1
   }
 
@@ -429,7 +370,7 @@ view: tmp_paid_search_keywords {
     label: "% Demo to Closed Won"
     group_label: "Ratios"
     type: number
-    sql: 1.0 * ${num_opportunities_closed_won_marketing_total} / nullif(${num_demos}, 0) ;;
+    sql: 1.0 * ${num_opportunities_closed_won} / nullif(${num_demos}, 0) ;;
     value_format_name: percent_1
   }
 
@@ -437,7 +378,7 @@ view: tmp_paid_search_keywords {
     label: "% SQO to Closed Won"
     group_label: "Ratios"
     type: number
-    sql: 1.0 * ${num_opportunities_closed_won_marketing_total} / nullif(${num_sales_qualified_marketing_total}, 0) ;;
+    sql: 1.0 * ${num_opportunities_closed_won} / nullif(${num_opportunities_sales_qualified}, 0) ;;
     value_format_name: percent_1
   }
 
