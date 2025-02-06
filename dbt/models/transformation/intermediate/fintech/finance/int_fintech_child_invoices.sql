@@ -130,8 +130,8 @@ base_revenue as (/* child invoice IC and EOR revenue */
         sum(iff(revenue_category = 'Global payroll', revenue_in_usd, 0)) as total_gp_revenue_usd,
         sum(iff(revenue_category = 'US Payroll', revenue_in_local_currency, 0)) as us_payroll_fee_lc,
         sum(iff(revenue_category = 'US Payroll', revenue_in_usd, 0)) as us_payroll_fee_usd,
-        sum(iff(revenue_category = 'Mobility', revenue_in_local_currency, 0)) as mobility_fee_lc,
-        sum(iff(revenue_category = 'Mobility', revenue_in_usd, 0)) as mobility_fee_usd,
+        sum(iff(revenue_category = 'Mobility' and revenue_stream_id != 38, revenue_in_local_currency, 0)) as mobility_fee_lc,
+        sum(iff(revenue_category = 'Mobility' and revenue_stream_id != 38, revenue_in_usd, 0)) as mobility_fee_usd,
 
         sum(iff(revenue_category = 'TravelInsurance', revenue_in_local_currency, 0)) as travel_insurance_revenue_lc,
         sum(iff(revenue_category = 'TravelInsurance', revenue_in_usd, 0)) as travel_insurance_revenue_usd,

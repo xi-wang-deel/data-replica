@@ -486,7 +486,7 @@ final as (
             as fintech_cost_reconciliation_usd,
         round((fintech_revenue_reconciliation_usd + fintech_cost_reconciliation_usd), 2) as final_cash_gap_reconciliation_usd,
         -- Booleans
-        t.is_reconciled as tms_is_reconciled,
+        coalesce(t.is_reconciled, false) as tms_is_reconciled,
         c.is_internal_deel_contractor,
         w.is_deel_card,
 

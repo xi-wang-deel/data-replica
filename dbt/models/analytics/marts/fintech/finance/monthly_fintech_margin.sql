@@ -179,7 +179,29 @@ payout_cards as (
         false as is_not_paid_revenue
 
     from {{ ref('contractor_withdrawals_fintech_margin') }}
-    where is_deel_card
+    where
+        is_deel_card
+        and tms_is_reconciled = true
+    group by 1, 2
+),
+
+payout_cards_unreconciled as (
+    select
+        date_trunc('month', cards_transaction_created_at) as month,
+        tms_provider_name as provider,
+        round(sum(final_withdrawal_amount_usd), 2) as total_volumes_usd,
+        round(sum(fintech_revenue_usd), 2) as revenue_usd,
+        round(sum(fintech_cost_usd), 2) as cost_usd,
+        round(sum(fintech_margin_usd), 2) as margin_usd,
+        round(sum(payout_exchange_fixed_revenue_usd), 2) as payment_exchange_fixed_revenue_usd,
+        round(sum(iff(initial_withdrawal_currency = final_withdrawal_currency, 0, final_withdrawal_amount_usd)), 2) as fx_final_usd_amount,
+        count(distinct transaction_id) as count_transactions,
+        false as is_not_paid_revenue
+
+    from {{ ref('contractor_withdrawals_fintech_margin') }}
+    where
+        is_deel_card
+        and tms_is_reconciled = false
     group by 1, 2
 ),
 
@@ -521,6 +543,25 @@ unioned as (
         is_not_paid_revenue
 
     from payout_cards
+    where month is not null
+
+    union all
+
+    select
+        'payout_margin' as type,
+        'cards_margin_unreconciled' as sub_type,
+        month,
+        provider,
+        total_volumes_usd,
+        revenue_usd,
+        cost_usd,
+        margin_usd,
+        payment_exchange_fixed_revenue_usd,
+        fx_final_usd_amount,
+        count_transactions,
+        is_not_paid_revenue
+
+    from payout_cards_unreconciled
     where month is not null
 
     union all
