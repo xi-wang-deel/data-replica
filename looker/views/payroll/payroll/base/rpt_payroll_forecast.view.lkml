@@ -56,27 +56,6 @@ view: rpt_payroll_forecast {
     description: "Admin link to contract details"
   }
 
-  dimension: base_salary_fact {
-    type: number
-    group_label: "Base Salary Amount"
-    sql: ${TABLE}."BASE_SALARY_FACT" ;;
-    description: "Fact base salary amount from G2N source"
-  }
-
-  dimension: base_salary_predict {
-    type: number
-    group_label: "Base Salary Amount"
-    sql: ${TABLE}."BASE_SALARY_PREDICT" ;;
-    description: "Base salary amount calculated as predict based on contract base salary"
-  }
-
-  dimension: base_salary_predict_with_g2n {
-    type: number
-    group_label: "Base Salary Amount"
-    sql: ${TABLE}."BASE_SALARY_PREDICT_WITH_G2N" ;;
-    description: "Base salary amount calculated as predict based on contract base salary or on G2N data if this available in the reporting month"
-  }
-
   dimension: contract_id {
     type: number
     sql: ${TABLE}."CONTRACT_ID" ;;
@@ -111,52 +90,10 @@ view: rpt_payroll_forecast {
     description: "End date of the contract"
   }
 
-  dimension: gross_pay_fact {
-    type: number
-    group_label: "Gross Pay Amount"
-    sql: ${TABLE}."GROSS_PAY_FACT" ;;
-    description: "Fact gross salary amount from G2N source"
-  }
-
-  dimension: gross_pay_predict {
-    type: number
-    group_label: "Gross Pay Amount"
-    sql: ${TABLE}."GROSS_PAY_PREDICT" ;;
-    description: "Gross salary amount calculated as predict based on contract base salary + potential bonuses / expences etc."
-  }
-
-  dimension: gross_pay_predict_with_g2n {
-    type: number
-    group_label: "Gross Pay Amount"
-    sql: ${TABLE}."GROSS_PAY_PREDICT_WITH_G2N" ;;
-    description: "Gross salary amount calculated as predict based on contract base salary + potential bonuses / expences etc. or on G2N data if this available in the reporting month"
-  }
-
   dimension: legal_entity_id {
     type: number
     sql: ${TABLE}."LEGAL_ENTITY_ID" ;;
     description: "Id of the payroll legal entity"
-  }
-
-  dimension: liabilities_fact {
-    type: number
-    group_label: "Liablities Amount"
-    sql: ${TABLE}."LIABILITIES_FACT" ;;
-    description: "Liabilities amount from G2N source"
-  }
-
-  dimension: liabilities_predict {
-    type: number
-    group_label: "Liablities Amount"
-    sql: ${TABLE}."LIABILITIES_PREDICT" ;;
-    description: "Liabilities amount predict as difference between gross_pay_predict and base_salary_predict"
-  }
-
-  dimension: liabilities_predict_with_g2n {
-    type: number
-    group_label: "Liablities Amount"
-    sql: ${TABLE}."LIABILITIES_PREDICT_WITH_G2N" ;;
-    description: "Liabilities amount predict based as difference between gross_pay_predict_with_g2n and base_salary_predict_with_g2n"
   }
 
   dimension_group: liability_expected_pay {
@@ -166,27 +103,6 @@ view: rpt_payroll_forecast {
     datatype: date
     sql: ${TABLE}."LIABILITY_EXPECTED_PAY_DATE" ;;
     description: "Liablities expected pay date from liabilities calendar"
-  }
-
-  dimension: net_pay_fact {
-    type: number
-    group_label: "Net Pay Amounts"
-    sql: ${TABLE}."NET_PAY_FACT" ;;
-    description: "Net pay amount from G2N source"
-  }
-
-  dimension: net_pay_predict {
-    type: number
-    group_label: "Net Pay Amount"
-    sql: ${TABLE}."NET_PAY_PREDICT" ;;
-    description: "Net payment amount predict based on gross_pay_predict and potential tax rate for the contract"
-  }
-
-  dimension: net_pay_predict_with_g2n {
-    type: number
-    group_label: "Net Pay Amounts"
-    sql: ${TABLE}."NET_PAY_PREDICT_WITH_G2N" ;;
-    description: "Net payment amount predict based on gross_pay_predict and potential tax rate for the contract or on G2N source if this available for reporting month"
   }
 
   dimension: organization_id {
@@ -232,64 +148,196 @@ view: rpt_payroll_forecast {
     sql: ${contract_oid} ;;
   }
 
-  measure: sum_base_salary_fact {
+  measure: sum_base_salary_fact_lc {
     type: sum
-    sql: ${base_salary_fact} ;;
+    value_format: "0.00,,\" M\""
+    label: "Base Salary Fact LC"
+    group_label: "Base salary Amounts"
+    sql: ${TABLE}.base_salary_fact;;
   }
 
-  measure: sum_base_salary_predict {
+  measure: sum_base_salary_predict_lc {
     type: sum
-    sql: ${base_salary_predict} ;;
+    value_format: "0.00,,\" M\""
+    label: "Base Salary Predict LC"
+    group_label: "Base salary Amounts"
+    sql: ${TABLE}.base_salary_predict;;
   }
 
-  measure: sum_base_salary_predict_with_g2n {
+  measure: sum_base_salary_predict_with_g2n_lc {
     type: sum
-    sql: ${base_salary_predict_with_g2n} ;;
+    value_format: "0.00,,\" M\""
+    label: "Base Salary Predict with G2N LC"
+    group_label: "Base salary Amounts"
+    sql: ${TABLE}.base_salary_predict_with_g2n ;;
   }
 
-  measure: sum_gross_pay_fact {
+  measure: sum_base_salary_fact_usd {
     type: sum
-    sql: ${gross_pay_fact} ;;
+    value_format: "0.00,,\" M\""
+    label: "Base Salary Fact USD"
+    group_label: "Base salary Amounts"
+    sql: ${TABLE}.base_salary_fact_usd ;;
   }
 
-  measure: sum_gross_pay_predict {
+  measure: sum_base_salary_predict_usd {
     type: sum
-    sql: ${gross_pay_predict} ;;
+    value_format: "0.00,,\" M\""
+    label: "Base Salary Predict USD"
+    group_label: "Base salary Amounts"
+    sql: ${TABLE}.base_salary_predict_usd ;;
   }
 
-  measure: sum_gross_pay_predict_with_g2n {
+  measure: sum_base_salary_predict_with_g2n_usd {
     type: sum
-    sql: ${gross_pay_predict_with_g2n} ;;
+    value_format: "0.00,,\" M\""
+    label: "Base Salary Predict with G2N USD"
+    group_label: "Base salary Amounts"
+    sql: ${TABLE}.base_salary_predict_with_g2n_usd ;;
   }
 
-  measure: sum_net_pay_fact {
+  measure: sum_gross_pay_fact_lc {
     type: sum
-    sql: ${net_pay_fact} ;;
+    value_format: "0.00,,\" M\""
+    label: "Gross Pay Fact LC"
+    group_label: "Gross Pay Amounts"
+    sql: ${TABLE}.gross_pay_fact ;;
   }
 
-  measure: sum_net_pay_predict {
+  measure: sum_gross_pay_predict_lc {
     type: sum
-    sql: ${net_pay_predict} ;;
+    value_format: "0.00,,\" M\""
+    label: "Gross Pay Predict LC"
+    group_label: "Gross Pay Amounts"
+    sql: ${TABLE}.gross_pay_predict ;;
   }
 
-  measure: sum_net_pay_predict_with_g2n {
+  measure: sum_gross_pay_predict_with_g2n_lc {
     type: sum
-    sql: ${net_pay_predict_with_g2n} ;;
+    value_format: "0.00,,\" M\""
+    label: "Gross Pay Predict with G2N LC"
+    group_label: "Gross Pay Amounts"
+    sql: ${TABLE}.gross_pay_predict_with_g2n ;;
   }
 
-  measure: sum_liabilities_fact {
+  measure: sum_gross_pay_fact_usd {
     type: sum
-    sql: ${liabilities_fact} ;;
+    value_format: "0.00,,\" M\""
+    label: "Gross Pay Fact USD"
+    group_label: "Gross Pay Amounts"
+    sql: ${TABLE}.gross_pay_fact_usd ;;
   }
 
-  measure: sum_liabilities_predict {
+  measure: sum_gross_pay_predict_usd {
     type: sum
-    sql: ${liabilities_predict} ;;
+    value_format: "0.00,,\" M\""
+    label: "Gross Pay Predict USD"
+    group_label: "Gross Pay Amounts"
+    sql: ${TABLE}.gross_pay_predict_usd ;;
   }
 
-  measure: sum_liabilities_predict_with_g2n {
+  measure: sum_gross_pay_predict_with_g2n_usd {
     type: sum
-    sql: ${liabilities_predict_with_g2n} ;;
+    value_format: "0.00,,\" M\""
+    label: "Gross Pay Predict with G2N USD"
+    group_label: "Gross Pay Amounts"
+    sql: ${TABLE}.gross_pay_predict_with_g2n_usd ;;
+  }
+
+  measure: sum_net_pay_fact_lc {
+    type: sum
+    value_format: "0.00,,\" M\""
+    label: "Net Pay Fact LC"
+    group_label: "Net Pay Amounts"
+    sql: ${TABLE}.net_pay_fact ;;
+  }
+
+  measure: sum_net_pay_predict_lc {
+    type: sum
+    value_format: "0.00,,\" M\""
+    label: "Net Pay Predict LC"
+    group_label: "Net Pay Amounts"
+    sql: ${TABLE}.net_pay_predict ;;
+  }
+
+  measure: sum_net_pay_predict_with_g2n_lc {
+    type: sum
+    value_format: "0.00,,\" M\""
+    label: "Net Pay Predict with G2N LC"
+    group_label: "Net Pay Amounts"
+    sql: ${TABLE}.net_pay_predict_with_g2n ;;
+  }
+
+  measure: sum_net_pay_fact_usd {
+    type: sum
+    value_format: "0.00,,\" M\""
+    label: "Net Pay Fact USD"
+    group_label: "Net Pay Amounts"
+    sql: ${TABLE}.net_pay_fact_usd ;;
+  }
+
+  measure: sum_net_pay_predict_usd {
+    type: sum
+    value_format: "0.00,,\" M\""
+    label: "Net Pay Predict USD"
+    group_label: "Net Pay Amounts"
+    sql: ${TABLE}.net_pay_predict_usd ;;
+  }
+
+  measure: sum_net_pay_predict_with_g2n_usd {
+    type: sum
+    value_format: "0.00,,\" M\""
+    label: "Net Pay Predict with G2N USD"
+    group_label: "Net Pay Amounts"
+    sql: ${TABLE}.net_pay_predict_with_g2n_usd ;;
+  }
+
+  measure: sum_liabilities_fact_lc {
+    type: sum
+    value_format: "0.00,,\" M\""
+    label: "Liabilities Fact LC"
+    group_label: "Liability Amounts"
+    sql: ${TABLE}.liabilities_fact ;;
+  }
+
+  measure: sum_liabilities_predict_lc {
+    type: sum
+    value_format: "0.00,,\" M\""
+    label: "Liabilities Predict LC"
+    group_label: "Liability Amounts"
+    sql: ${TABLE}.liabilities_predict ;;
+  }
+
+  measure: sum_liabilities_predict_with_g2n_lc {
+    type: sum
+    value_format: "0.00,,\" M\""
+    label: "Liabilities Predict with G2N LC"
+    group_label: "Liability Amounts"
+    sql: ${TABLE}.liabilities_predict_with_g2n ;;
+  }
+
+  measure: sum_liabilities_fact_usd {
+    type: sum
+    value_format: "0.00,,\" M\""
+    label: "Liabilities Fact USD"
+    group_label: "Liability Amounts"
+    sql: ${TABLE}.liabilities_fact_usd ;;
+  }
+
+  measure: sum_liabilities_predict_usd {
+    type: sum
+    value_format: "0.00,,\" M\""
+    label: "Liabilities Predict USD"
+    group_label: "Liability Amounts"
+    sql: ${TABLE}.liabilities_predict_usd ;;
+  }
+
+  measure: sum_liabilities_predict_with_g2n_usd {
+    type: sum
+    value_format: "0.00,,\" M\""
+    label: "Liabilities Predict with G2N USD"
+    group_label: "Liability Amounts"
+    sql: ${TABLE}.liabilities_predict_with_g2n_usd ;;
   }
 
 #}
