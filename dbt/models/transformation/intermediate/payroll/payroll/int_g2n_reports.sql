@@ -30,6 +30,15 @@ count_discrepancies as (
     group by g2n_report_id
 ),
 
+g2n_currency as (
+    select
+        le.legal_entity_id,
+        country.currency_code as g2n_currency_code
+    from {{ ref('int_legal_entity') }} as le
+        inner join {{ ref('int_country') }} as country
+            on le.country_code = country.alpha_2
+),
+
 final as (
     select
         -- IDs
@@ -40,6 +49,7 @@ final as (
         g2n.updater_id,
 
         -- Strings
+        g2nc.g2n_currency_code,
 
         -- Numerics
         g2n.employer_cost,
@@ -73,6 +83,8 @@ final as (
             on g2n.g2n_report_id = g2n_employee.g2n_report_id
         left join count_discrepancies as discrepancies
             on g2n.g2n_report_id = discrepancies.g2n_report_id
+        left join g2n_currency as g2nc
+            on g2n.client_legal_entity_id = g2nc.legal_entity_id
 )
 
 select *

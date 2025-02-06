@@ -16,6 +16,10 @@ g2n_items as (
     select * from {{ ref('int_g2n_items_grouped_by_contracts') }}
 ),
 
+g2n_reports as (
+    select * from {{ ref('int_g2n_reports') }} where g2n_deleted_at is null
+),
+
 /* Need to join g2n report to get payroll_cycle_id that to use in downstream join.
     The join should use payroll event ID instead of G2N report ID because
      some contracts in a cycle don't have a G2N report ID
@@ -28,7 +32,7 @@ g2n_validations as (
         g2nv.is_contract_in_client_payroll_report,
         g2n.payroll_event_external_id
     from {{ ref('stg_deel_public__g2n_report_validations') }} as g2nv
-        inner join {{ ref('int_g2n_reports') }} as g2n
+        inner join g2n_reports as g2n
             on g2nv.g2n_report_id = g2n.g2n_report_id
 ),
 
@@ -84,28 +88,37 @@ payslips as (
 
 payout_requests as (
     select
-        payroll_event_id,
-        contract_oid,
-        payout_request_id,
-        payout_package_id,
-        third_party_id,
-        status as payout_request_status,
-        payout_request_payment_timeliness,
-        amount as payout_request_amount,
-        last_request_created_at,
-        last_request_approved_at,
-        last_request_payment_done_at,
-        payout_request_due_date,
-        payout_request_deleted_at
-    from {{ ref('int_payout_requests_enriched') }}
-    qualify row_number() over (partition by payroll_event_id, contract_oid order by first_request_created_at desc) = 1
+        pre.payroll_event_id,
+        pre.contract_oid,
+        pre.payout_request_id,
+        pre.payout_package_id,
+        pre.third_party_id,
+        pre.status as payout_request_status,
+        pre.payout_request_payment_timeliness,
+        pre.amount as payout_request_amount,
+        pre.last_request_created_at,
+        pre.last_request_approved_at,
+        pre.last_request_payment_done_at,
+        pre.payout_request_due_date,
+        pp.currency
+    from {{ ref('int_payout_requests_enriched') }} as pre
+        inner join {{ ref('stg_deel_employment__payout_packages') }} as pp
+            on
+                pre.payout_package_id = pp.payout_package_id
+    where
+        pre.payout_request_deleted_at is null
+        and pp.deleted_at is null
+    -- there are contracts and cycles, specially old cases in years 2022 and 2023, with multiples payout requests. It is in my to do list to deep dive and find a better solution. For now, to unblock, the qualify works
+    qualify row_number() over (partition by pre.payroll_event_id, pre.contract_oid order by pre.first_request_created_at desc) = 1
 ),
+
 /* some cycles, all before Jun/2024 and most part for EOR payroll,
      can have two or more g2n report ID with the cycle official G2N report being the one last updated.
    example: cycle id = clwk6wn0h11yex201ra4hhxsz in May/2024
  */
 last_g2n_report_per_cycle as (
-    select * from {{ ref('int_g2n_reports') }} where g2n_deleted_at is null
+    select * from g2n_reports
+    -- few cycles could have more than one g2n report, all cases non deleted. Qualify to select the most recent one created as the valid g2n report
     qualify row_number() over (partition by payroll_event_external_id order by g2n_updated_at desc) = 1
 ),
 
@@ -152,8 +165,10 @@ final as (
         payrolls.payroll_legal_entity_name,
         payrolls.payroll_legal_entity_country_code,
         /* G2N fields */
+        g2nr.g2n_currency_code,
         g2nv.g2n_validation_category,
         /* payout request fields */
+        pr.currency as payout_request_currency_code,
         pr.payout_request_status,
         pr.payout_request_payment_timeliness,
         /* payslips fields */

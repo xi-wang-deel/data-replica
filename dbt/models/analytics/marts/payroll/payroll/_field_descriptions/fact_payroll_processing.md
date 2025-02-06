@@ -265,3 +265,6 @@ TRUE value means the contract cycle doesn't have a Deel G2N report generated
 TRUE value means the contract cycle has a Deel G2N report generated but with blocking errors
 {% enddocs %}
 
+{% docs fact_payroll_processing__payout_request_currency_code %}
+Payout request currency alpha_2 code. The source of the dimension is deel.employment.payout_packages.currency
+{% enddocs %}

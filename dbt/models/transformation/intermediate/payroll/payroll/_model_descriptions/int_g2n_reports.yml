@@ -95,3 +95,7 @@ models:
       - name: order_g2n_per_payroll_cycle
         description: |
           {{ doc("int_g2n_reports__order_g2n_per_payroll_cycle") }}      
+
+      - name: g2n_currency_code
+        description: |
+          {{ doc("int_g2n_reports__g2n_currency_code") }}      

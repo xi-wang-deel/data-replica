@@ -83,3 +83,8 @@ last time when the g2n report record was updated
 {% docs int_g2n_reports__order_g2n_per_payroll_cycle %}
 The order of the G2N report created for a specific payroll cycle
 {% enddocs %}
+
+{% docs int_g2n_reports__g2n_currency_code %}
+The currency of the G2N report values.
+The G2N currency will be the local currency for the legal entity country, regardless of the payroll type
+{% enddocs %}

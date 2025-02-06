@@ -256,4 +256,15 @@ models:
       - name: has_cycle_g2n_blocking_errors
         description: |
           {{ doc("fact_payroll_processing__has_cycle_g2n_blocking_errors") }}
-    
+
+      - name: has_cycle_g2n_blocking_errors
+        description: |
+          {{ doc("fact_payroll_processing__has_cycle_g2n_blocking_errors") }}          
+
+      - name: g2n_currency_code
+        description: |
+          {{ doc("int_g2n_reports__g2n_currency_code") }}
+
+      - name: payout_request_currency_code
+        description: |
+          {{ doc("fact_payroll_processing__payout_request_currency_code") }}
