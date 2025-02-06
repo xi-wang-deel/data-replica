@@ -178,6 +178,8 @@ def obsolete_objects_cleanup(
         log.info(sql_query)
         results = cursor.execute(sql_query).fetchall()
 
+        temp_count = 0
+
         for row in results:
             drop_table_sql = ""
             database, schema, table, table_type, transient = (
@@ -232,6 +234,9 @@ def obsolete_objects_cleanup(
             )
             logging.info(drop_table_sql)
             # cursor.execute(drop_table_sql)
+            temp_count += 1
+            if temp_count > 20:
+                break
         logging.info(objects_to_drop)
         tables_obj = [obj for obj in objects_to_drop if obj["type"] == "BASE TABLE"]
         logging.info(tables_obj)

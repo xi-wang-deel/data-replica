@@ -67,7 +67,7 @@ def main():
         snowflake_conn_id="snowflake_load_conn",
     )
 
-    @task(trigger_rule="all_done")
+    @task
     def end_task():
         """
         Dummy task to mark the end of the dag
