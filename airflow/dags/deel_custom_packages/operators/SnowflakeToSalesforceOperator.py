@@ -25,6 +25,11 @@ RAW_DB = "raw" if is_prod() else "dev_raw"
 SF_ROLE = "loader" if is_prod() else "platform_developer"
 SF_WF = "loading" if is_prod() else "dev"
 
+DEFAULT_EXECPTIONS_IGNORE_LIST = [
+    "ENTITY_IS_DELETED:entity is deleted:--",
+    "INVALID_CROSS_REFERENCE_KEY:invalid cross reference id:--",
+]
+
 FAILURE_LOG_QUERY = """
 use role {SF_ROLE};
 use warehouse {SF_WF};
@@ -54,6 +59,7 @@ select *
 from {RAW_DB}.api.salesforce_failures
 where run_id = '{run_id}'
 and SF__OBJECT = '{sf_object}'
+and SF__ERROR not in ({exceptions})
 """
 
 FAILED_RECORDS_QUERY = """
@@ -66,7 +72,7 @@ select distinct data
 from {RAW_DB}.api.salesforce_failures
 where run_id = (select max(run_id) from cte_latest_run_id)
 and SF__OBJECT = '{sf_object}'
-and SF__ERROR not in ('ENTITY_IS_DELETED:entity is deleted:--')
+and SF__ERROR not in ({exceptions})
 """
 
 
@@ -122,8 +128,13 @@ class SnowflakeToSalesforceOperator(BaseOperator):
         """
         Retrieves and processes previously failed records from Snowflake.
         """
+        exceptions_ignore_list = ", ".join(
+            f"'{item}'" for item in DEFAULT_EXECPTIONS_IGNORE_LIST
+        )
         snowflake_query = FAILED_RECORDS_QUERY.format(
-            sf_object=self.salesforce_object + "_" + self.model_name, RAW_DB=RAW_DB
+            sf_object=self.salesforce_object + "_" + self.model_name,
+            RAW_DB=RAW_DB,
+            exceptions=exceptions_ignore_list,
         )
         log.info(snowflake_query)
         with snowflake_connection() as conn:
@@ -428,6 +439,9 @@ class SnowflakeToSalesforceOperator(BaseOperator):
                         run_id=self.run_id,
                         sf_object=self.salesforce_object + "_" + self.model_name,
                         RAW_DB=RAW_DB,
+                        exceptions=", ".join(
+                            [f"'{item}'" for item in DEFAULT_EXECPTIONS_IGNORE_LIST]
+                        ),
                     )
                     log.info(query)
                     slack_message = (
@@ -478,7 +492,7 @@ class SnowflakeToSalesforceOperator(BaseOperator):
         if not is_full_resync:
             rows_failed = self.get_previous_failed_records(columns)
             log.info(f"Previous Failed Records count: {len(rows_failed)}")
-            rows = rows_failed + rows
+            rows = list(set(rows_failed + rows))
 
         if not rows:
             log.info("No new data to upload")

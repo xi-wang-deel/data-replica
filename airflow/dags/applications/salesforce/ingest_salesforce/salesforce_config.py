@@ -36,6 +36,8 @@ MODELS_CONFIG = {
             "deel_crediting_window_start_date": "crediting_window_start_date__c",
             "deel_crediting_window_end_date": "crediting_window_end_date__c",
             "deel_adjusted_crediting_window_end_date": "adjusted_crediting_window_end_date__c",
+            "TOTAL_OVERDUE_EOR_WORK_INVOICES_USD": "total_overdue_eor_work_invoices_usd__c",
+            "OVERDUE_EOR_INVOICE_EXPECTED_PAYMENT_DATE": "overdue_eor_invoice_expected_payment__c",
         },
     },
     "cross_sell_eligibility": {
