@@ -40,6 +40,9 @@ with final as (
         is_management_fee,
         is_alviere_transaction,
         is_first_time_parent_invoice_per_client,
+        is_net_payment_terms,
+        is_paid_with_correct_amount,
+        is_perfectly_paid_parent_invoice,
 
         -- Dates
         first_due_date,

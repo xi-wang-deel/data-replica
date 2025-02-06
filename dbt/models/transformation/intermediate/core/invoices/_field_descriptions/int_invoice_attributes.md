@@ -111,3 +111,15 @@ The amount of invoice paid using client balance
 {% docs int_invoice_attributes__invoice_pdf_document_label %}
 The document label id that is displayed on the invoice PDF, in the format "INV-XXXX-XXXXXX"
 {% enddocs %}
+
+{% docs int_invoice_attributes__is_net_payment_terms %}
+True if it has Net payment terms (has organization payment terms ID on the invoice).
+{% enddocs %}
+
+{% docs int_invoice_attributes__is_paid_with_correct_amount %}
+Invoice paid with correct amount (actual_amount_paid is null)
+{% enddocs %}
+
+{% docs int_invoice_attributes__is_perfectly_paid_parent_invoice %}
+Perfectly paid parent invoice = automated (automation_rule_id > 0 or -202), paid on time (money received at < due_date) and with correct amount (actual_amount_paid is null)
+{% enddocs %}

@@ -131,3 +131,15 @@ models:
       - name: invoice_pdf_document_label
         description: |
           {{ doc("int_invoice_attributes__invoice_pdf_document_label") }}
+
+      - name: is_net_payment_terms
+        description: |
+          {{ doc("int_invoice_attributes__is_net_payment_terms") }}
+
+      - name: is_paid_with_correct_amount
+        description: |
+          {{ doc("int_invoice_attributes__is_paid_with_correct_amount") }}
+
+      - name: is_perfectly_paid_parent_invoice
+        description: |
+          {{ doc("int_invoice_attributes__is_perfectly_paid_parent_invoice") }}

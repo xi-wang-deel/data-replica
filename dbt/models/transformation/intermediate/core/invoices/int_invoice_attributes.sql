@@ -26,11 +26,14 @@ with invoices as (
         beneficiary_provider,
         payment_method,
         payment_method_type,
+        payment_amount,
+        fee_credit_applied,
         status,
         due_date,
         paid_at,
         money_received_at,
-        organization_payment_terms_id as is_net_payment_terms
+        organization_payment_terms_id as is_net_payment_terms,
+        automation_rule_id
     from {{ ref('stg_deel_public__invoice') }}
 ),
 
@@ -285,6 +288,43 @@ most_recent_sequencing_books as (
     group by 1
 ),
 
+-- CTE to for the perfect payment identification
+invoice_transactions as (
+    select
+        invoices.invoice_id,
+        invoice_transactions_lookup.payments_transaction_id,
+        invoice_transactions.amount,
+        count(invoice_transactions_lookup.payments_transaction_id) over (partition by invoices.invoice_id) as transactions_per_invoice_count
+    from
+        {{ ref('stg_deel_public__invoice_payments_transactions') }} as invoice_transactions_lookup
+        left join {{ ref('base_deel_payments__payment_transactions') }} as invoice_transactions
+            on invoice_transactions_lookup.payments_transaction_id = invoice_transactions.payment_transaction_id
+        left join invoices
+            on invoice_transactions_lookup.invoice_id = invoices.invoice_id
+    where invoice_transactions.type = 'INCOMING'
+    group by 1, 2, 3
+),
+
+invoice_transactions_totals as (
+    select
+        invoice_id,
+        payments_transaction_id,
+        abs(amount) as invoice_transactions_amount --incoming transactions are negative, for the further calculations we need them positive
+    from invoice_transactions
+    where transactions_per_invoice_count = 1
+    group by 1, 2, 3
+
+    union all
+
+    select
+        invoice_id,
+        invoice_id as payments_transaction_id,
+        sum(abs(amount)) as invoice_transactions_amount --incoming transactions are negative, for the further calculations we need them positive
+    from invoice_transactions
+    where transactions_per_invoice_count > 1
+    group by 1, 2
+),
+
 invoice_contract_type_attributes as (
     select
         i.invoice_id,
@@ -295,6 +335,7 @@ invoice_contract_type_attributes as (
         iff(dfrci.saas_fees_contract_oid is not null, cs.contract_id, null) as saas_fees_contract_id,
         coalesce(cs_internal.contractor_profile_id, i.contractor_profile_id) as transformed_contractor_profile_id,
         coalesce(cs_internal.client_profile_id, i.profile_id) as transformed_client_profile_id,
+        i.is_net_payment_terms,
         case
             when cs.contract_type in ('eor', 'eor_management_fee', 'eor_one_off_management_fee') then 'eor'
             when cs.contract_type in ('ongoing_time_based', 'pay_as_you_go_time_based', 'payg_milestones', 'payg_tasks') then cs.contract_type
@@ -421,7 +462,19 @@ invoice_contract_type_attributes as (
             true, false)
             as is_first_time_parent_invoice_per_client,
         cbt.client_balance_transactions_amount,
-        books.invoice_pdf_document_label
+        books.invoice_pdf_document_label,
+        sum(i.payment_amount) over (partition by transactions_totals.payments_transaction_id) as total_payment_amount,
+        transactions_totals.invoice_transactions_amount * i.payment_amount / total_payment_amount as invoice_transactions_amount,
+        (round(i.payment_amount - coalesce(i.fee_credit_applied, 0) - coalesce(cbt.client_balance_transactions_amount, 0), 2)
+        = round(invoice_transactions_amount, 2))
+        or invoice_transactions_amount is null as is_paid_with_correct_amount,
+        case  
+            when (i.automation_rule_id > 0 or i.automation_rule_id = -202)  -- automated  
+                and days_paid_before_due >= 0  -- on-time  
+                and is_paid_with_correct_amount = true  -- with correct amount  
+            then true  
+            else false  
+        end as is_perfectly_paid_parent_invoice
 
     from invoices as i
         left join deel_fees_related_contract_id as dfrci
@@ -459,6 +512,8 @@ invoice_contract_type_attributes as (
             on i.invoice_id = alv.invoice_id
         left join client_balance_transactions as cbt
             on i.invoice_id = cbt.invoice_id
+        left join invoice_transactions_totals as transactions_totals
+            on i.invoice_id = transactions_totals.invoice_id
         left join parent_paid_invoice_number_per_client as pinpc
             on i.invoice_id = pinpc.invoice_id
         left join most_recent_sequencing_books as books
@@ -498,6 +553,9 @@ final as (
         is_management_fee,
         is_alviere_transaction,
         is_first_time_parent_invoice_per_client,
+        is_net_payment_terms,
+        is_paid_with_correct_amount,
+        is_perfectly_paid_parent_invoice,
 
         -- Dates
         first_due_date,
