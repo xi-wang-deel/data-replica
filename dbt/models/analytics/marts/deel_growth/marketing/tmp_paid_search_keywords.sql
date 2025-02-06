@@ -34,12 +34,9 @@ paid_search_platform_stats_and_conversions as (
         coalesce(c.prospects_sales_working, 0) as prospects_sales_working,
         coalesce(c.prospects_demo_occurred, 0) as prospects_demo_occurred,
         coalesce(c.prospects_sales_ready, 0) as prospects_sales_ready,
-        coalesce(c.opportunities_sales_qualified_marketing_direct, 0) as opportunities_sales_qualified_marketing_direct,
-        coalesce(c.opportunities_sales_qualified_marketing_influenced, 0) as opportunities_sales_qualified_marketing_influenced,
-        coalesce(c.opportunities_closed_won_marketing_direct, 0) as opportunities_closed_won_marketing_direct,
-        coalesce(c.opportunities_closed_won_marketing_influenced, 0) as opportunities_closed_won_marketing_influenced,
-        coalesce(c.estimated_arr_forecast_marketing_direct, 0) as estimated_arr_forecast_marketing_direct,
-        coalesce(c.estimated_arr_forecast_marketing_influenced, 0) as estimated_arr_forecast_marketing_influenced
+        coalesce(c.opportunities_sales_qualified, 0) as opportunities_sales_qualified,
+        coalesce(c.opportunities_closed_won, 0) as opportunities_closed_won,
+        coalesce(c.estimated_arr_forecast, 0) as estimated_arr_forecast
     from
         paid_search_keywords_platform_stats as ps
         full outer join paid_search_conversions as c
@@ -75,12 +72,9 @@ final as (
         prospects_sales_working,
         prospects_demo_occurred,
         prospects_sales_ready,
-        opportunities_sales_qualified_marketing_direct,
-        opportunities_sales_qualified_marketing_influenced,
-        opportunities_closed_won_marketing_direct,
-        opportunities_closed_won_marketing_influenced,
-        estimated_arr_forecast_marketing_direct,
-        estimated_arr_forecast_marketing_influenced
+        opportunities_sales_qualified,
+        opportunities_closed_won,
+        estimated_arr_forecast
     from paid_search_keywords_platform_stats_enriched
 )
 

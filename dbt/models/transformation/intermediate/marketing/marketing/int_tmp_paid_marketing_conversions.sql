@@ -68,11 +68,11 @@ opportunity_conversions as (
         {{ dbt_utils.generate_surrogate_key(['touched_at::date', 'funnel_stage', 'marketing_program', 'utm_source',
             'opportunity_country_code', 'utm_campaign', 'ad_name']) }} as unique_key,
         count(distinct touchpoint_id) as touchpoints,
-        -- ensure per Opportunity sums to 1
-        sum(opportunity_multiplier) as opportunities_sales_qualified,
-        sum(closed_won * opportunity_multiplier) as opportunities_closed_won,
-        sum(pipeline_mrr_generated * opportunity_multiplier) as pipeline_mrr,
-        sum(estimated_arr_forecast * opportunity_multiplier) as estimated_arr_forecast
+        -- ensure no double counting, each Opportunity totals to 1 when product dimension is excluded
+        sum(opportunity_multiplier * product_opportunity_multiplier) as opportunities_sales_qualified,
+        sum(closed_won * opportunity_multiplier * product_opportunity_multiplier) as opportunities_closed_won,
+        sum(pipeline_mrr_generated * opportunity_multiplier * product_opportunity_multiplier) as pipeline_mrr,
+        sum(estimated_arr_forecast * opportunity_multiplier * product_opportunity_multiplier) as estimated_arr_forecast
     from opportunity_attribution
     group by all
 ),

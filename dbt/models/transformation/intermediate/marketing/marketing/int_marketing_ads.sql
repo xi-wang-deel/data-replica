@@ -116,8 +116,13 @@ final as (
         case
             when ad_stage in ('consider', 'engage') then
                 case
-                    when ad_type in ('sponnewsletter', 'contentsynd', 'extleadform', 'docads', 'dis', 'carousel') then 'download'
-                    when ad_type in ('sponpost', 'answer') then 'traffic'
+                    when ad_stage = 'consider'
+                        and ad_type in ('sponnewsletter', 'contentsynd', 'extleadform', 'docads', 'dis', 'carousel')
+                        and contains(ad_name, 'casestudy') = false
+                            then 'download'
+                    when ad_stage = 'engage'
+                        and ad_type in ('sponnewsletter', 'contentsynd', 'extleadform', 'docads')
+                            then 'download'
                     when ad_type = 'image' and ad_other_details in ('gatedasset', 'course') then 'download'
                     when ad_type = 'image' and ad_other_details = 'toolkit' then 'toolkit'
                     when ad_type = 'image' and ad_other_details = 'webinar' then 'webinar'

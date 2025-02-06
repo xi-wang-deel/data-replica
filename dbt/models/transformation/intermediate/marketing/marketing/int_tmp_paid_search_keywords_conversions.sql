@@ -19,6 +19,7 @@ opportunity_attribution as (
         sales_qualified_date is not null
         and opportunity_type_gtm = 'new_logo'
         and marketing_program in ('paid_brand_search', 'paid_search')
+        and (marketing_direct = 1 or marketing_influenced = 1)
 ),
 
 -- pre-opportunity attribution
@@ -30,18 +31,15 @@ prospect_attribution as (
 -- Aggregate opportunity metrics on the model's grain
 opportunity_metrics as (
     select
-        sales_qualified_date::date as reporting_date,
+        touched_at::date as reporting_date,
         marketing_program,
         coalesce(utm_source, 'no_traffic_source_attributed') as traffic_source,
         coalesce(utm_campaign, 'no_campaign_attributed') as utm_campaign,
         coalesce(utm_term, 'no_utm_term_attributed') as utm_term,
         -- ensure per-Opportunity-per-Product sums to 1; used in acquisition_marketing_performance_product_daily.
-        sum(marketing_direct * sales_qualified * opportunity_multiplier * product_opportunity_multiplier) as opportunities_sales_qualified_marketing_direct,
-        sum(marketing_influenced * sales_qualified * opportunity_multiplier * product_opportunity_multiplier) as opportunities_sales_qualified_marketing_influenced,
-        sum(marketing_direct * closed_won * opportunity_multiplier * product_opportunity_multiplier) as opportunities_closed_won_marketing_direct,
-        sum(marketing_influenced * closed_won * opportunity_multiplier * product_opportunity_multiplier) as opportunities_closed_won_marketing_influenced,
-        sum(marketing_direct * sales_qualified * estimated_arr_forecast * opportunity_multiplier * product_opportunity_multiplier) as estimated_arr_forecast_marketing_direct,
-        sum(marketing_influenced * sales_qualified * estimated_arr_forecast *  opportunity_multiplier * product_opportunity_multiplier) as estimated_arr_forecast_marketing_influenced
+        sum(opportunity_multiplier * product_opportunity_multiplier) as opportunities_sales_qualified,
+        sum(closed_won * opportunity_multiplier * product_opportunity_multiplier) as opportunities_closed_won,
+        sum(estimated_arr_forecast * opportunity_multiplier * product_opportunity_multiplier) as estimated_arr_forecast
     from opportunity_attribution
     group by all
 ),
@@ -138,19 +136,15 @@ final as (
         pm.prospects_sales_working,
         pm.prospects_demo_occurred,
         pm.prospects_sales_ready,
-        om.opportunities_sales_qualified_marketing_direct,
-        om.opportunities_sales_qualified_marketing_influenced,
-        om.opportunities_closed_won_marketing_direct,
-        om.opportunities_closed_won_marketing_influenced,
-        om.estimated_arr_forecast_marketing_direct,
-        om.estimated_arr_forecast_marketing_influenced
+        om.opportunities_sales_qualified,
+        om.opportunities_closed_won,
+        om.estimated_arr_forecast,
     from
         date_spine as ds
         left join opportunity_metrics_with_unique_key as om
             on ds.unique_key = om.unique_key
         left join prospect_metrics_with_unique_key as pm
             on ds.unique_key = pm.unique_key
-    group by all
 )
 
 select * from final
