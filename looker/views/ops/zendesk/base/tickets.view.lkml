@@ -391,46 +391,12 @@ view: tickets{
       description: "This field captures information on overpayment or underpayment issues reported, based on the `CUSTOM_HAVE_YOU_BEEN_OVERPAID_OR_UNDERPAID_` column, excluding null values."
     }
 
-    # dimension: is_escalated_to_jira_eng_l3 {
-    #   label: "Is JIRA Escalated to Eng (L3)?"
-    #   group_label: "Escalations"
-    #   type: yesno
-    #   sql: ${TABLE}.is_escalated_to_jira_eng_l3;;
-    #   description: "Is true if a ticket has been escalated to JIRA in ZD and the JIRA issue type is (ENG - Escalations or Payments Operations - Escalations). Ticket has any of these tags: 'jira_escalated', 'jira_update', 'jira_assignee_updated', 'jira_created', 'jira_solved', 'jira_in_progress'"
-    # }
-
-
     dimension: is_submitted_during_employee_onboarding {
       group_label: "CX Dimensions"
       type: yesno
       sql: ${TABLE}.is_submitted_during_employee_onboarding ;;
       description: "Ticket was created between starting employee onboarding and last update of onboarding or onbording completion."
     }
-
-    # dimension_group: jira_escalated_at {
-    #   label: "JIRA Escalated At"
-    #   group_label: "Escalations"
-    #   type: time
-    #   datatype: timestamp
-    #   timeframes: [
-    #     raw,
-    #     date,
-    #     week,
-    #     month,
-    #     quarter,
-    #     year
-    #   ]
-    #   sql: ${TABLE}.jira_escalated_at ;;
-    #   description: "Timestamp for the Jira escalation - Has inserted any of these tags:'jira_escalated', 'jira_update', 'jira_assignee_updated', 'jira_created', 'jira_solved', 'jira_in_progress'"
-    # }
-
-    # dimension: jira_escalated_team_owner {
-    #   label: "JIRA Escalated Team Owner"
-    #   group_label: "Escalations"
-    #   type: string
-    #   sql: ${TABLE}.jira_escalated_team_owner ;;
-    #   description: "Team Owner for the Jira escalation"
-    # }
 
     ######## Spam filters ########
 
@@ -2067,13 +2033,13 @@ view: tickets{
       description: "POD Classification according to these tags:'norah', 'client_pod_1', 'client_pod_2', 'client_pod_3', 'client_pod_4', 'cx_core_team', 'cx_country_team', 'cx_country_team_l2', 'reviews_ticket' & also considering these 2 tags before January 15th 2024 ('assigned_to_isaac', 'assigned_to_layla',). All untagged tickets are considered as POD Core"
     }
 
-    dimension: is_long_hold_exit {
-      group_label: "CX Dimensions"
-      label: "Has Long_Hold_ Exit Tag"
-      type: yesno
-      sql: ${TABLE}.is_long_hold_exit = true ;;
-      description: "Tickets that have Long Hold Exit Tag. True if tickets have the following tags: 'long_hold_exit"
-    }
+    # dimension: is_long_hold_exit {
+    #   group_label: "CX Dimensions"
+    #   label: "Has Long_Hold_ Exit Tag"
+    #   type: yesno
+    #   sql: ${TABLE}.is_long_hold_exit = true ;;
+    #   description: "Tickets that have Long Hold Exit Tag. True if tickets have the following tags: 'long_hold_exit"
+    # }
 
     dimension: is_fastlane_approved {
       group_label: "CX Dimensions"
@@ -2142,26 +2108,26 @@ view: tickets{
       description: "True if tickets has tag upset_client."
     }
 
-    dimension: has_tag_reviews_no_response_from_user {
-      group_label: "CX Dimensions"
-      type: yesno
-      sql: ${TABLE}.has_tag_reviews_no_response_from_user = true ;;
-      description: "True if tickets has tag reviews_no_response_from_user."
-    }
+    # dimension: has_tag_reviews_no_response_from_user {
+    #   group_label: "CX Dimensions"
+    #   type: yesno
+    #   sql: ${TABLE}.has_tag_reviews_no_response_from_user = true ;;
+    #   description: "True if tickets has tag reviews_no_response_from_user."
+    # }
 
-    dimension: has_tag_dsat_no_involvement {
-      group_label: "DSAT"
-      type: yesno
-      sql: ${TABLE}.has_tag_dsat_no_involvement = true ;;
-      description: "True if tickets has tag dsat_no_involvement."
-    }
+    # dimension: has_tag_dsat_no_involvement {
+    #   group_label: "DSAT"
+    #   type: yesno
+    #   sql: ${TABLE}.has_tag_dsat_no_involvement = true ;;
+    #   description: "True if tickets has tag dsat_no_involvement."
+    # }
 
-    dimension: has_tag_admin_reduced_trust {
-      group_label: "CX Dimensions"
-      type: yesno
-      sql: ${TABLE}.tags_admin_reduced_trust = true ;;
-      description: "True if tickets has tag admin_reduced_trust."
-    }
+    # dimension: has_tag_admin_reduced_trust {
+    #   group_label: "CX Dimensions"
+    #   type: yesno
+    #   sql: ${TABLE}.tags_admin_reduced_trust = true ;;
+    #   description: "True if tickets has tag admin_reduced_trust."
+    # }
 
     dimension: has_tag_dsat_remediation {
       group_label: "DSAT"
@@ -2170,12 +2136,12 @@ view: tickets{
       description: "True if tickets has tag dsat_remediation."
     }
 
-    dimension: has_tag_country_l2_escalated {
-      group_label: "Tags"
-      type: yesno
-      sql: ${TABLE}.has_tag_country_l2_escalated = true ;;
-      description: "True if tickets has a tag {country}_l2_support. L2 Country POD Tickets get assigned this ticket depending on the Country Origin"
-    }
+    # dimension: has_tag_country_l2_escalated {
+    #   group_label: "Tags"
+    #   type: yesno
+    #   sql: ${TABLE}.has_tag_country_l2_escalated = true ;;
+    #   description: "True if tickets has a tag {country}_l2_support. L2 Country POD Tickets get assigned this ticket depending on the Country Origin"
+    # }
 
     #dimension: has_tag_l1_escalated_to_l2_support {
     #  label: "Is Escalated to L2 Support?"
@@ -2185,12 +2151,12 @@ view: tickets{
     #  description: "True if any L1 tickets has the l2 Escalation tag (escalated_to_l2_support)."
     #}
 
-    dimension: has_tags_to_exclude_for_cx {
-      group_label: "CX Dimensions"
-      type: yesno
-      sql: ${TABLE}.tags_to_exclude_for_cx = true ;;
-      description: "True if tickets has a tag requested to be excluded by CX."
-    }
+    # dimension: has_tags_to_exclude_for_cx {
+    #   group_label: "CX Dimensions"
+    #   type: yesno
+    #   sql: ${TABLE}.tags_to_exclude_for_cx = true ;;
+    #   description: "True if tickets has a tag requested to be excluded by CX."
+    # }
 
     dimension_group: first_escalated {
       type: time
@@ -2206,112 +2172,112 @@ view: tickets{
       description: "Timestamp for First Escalation"
     }
 
-    dimension_group: proactive_call_incident_at {
-      group_label: "CX Dimensions"
-      type: time
-      datatype: timestamp
-      timeframes: [
-        raw,
-        time,
-        date,
-        week,
-        month
-      ]
-      sql: ${TABLE}.proactive_call_incident_at ;;
-      description: "Timestamp for Proactive call incident tags (call_suggested_7days,call_suggested_ai_sentiment,call_suggested_onboarding,call_suggested_multiple_reopens,call_suggested_multiple_reassignments,call_suggested_callme)"
-    }
+    # dimension_group: proactive_call_incident_at {
+    #   group_label: "CX Dimensions"
+    #   type: time
+    #   datatype: timestamp
+    #   timeframes: [
+    #     raw,
+    #     time,
+    #     date,
+    #     week,
+    #     month
+    #   ]
+    #   sql: ${TABLE}.proactive_call_incident_at ;;
+    #   description: "Timestamp for Proactive call incident tags (call_suggested_7days,call_suggested_ai_sentiment,call_suggested_onboarding,call_suggested_multiple_reopens,call_suggested_multiple_reassignments,call_suggested_callme)"
+    # }
 
-    dimension_group: tag_dsat_no_involvement_at {
-      label: "Tagged DSAT No Involvement At"
-      group_label: "DSAT"
-      type: time
-      datatype: timestamp
-      timeframes: [
-        raw,
-        time,
-        minute30,
-        date,
-        week,
-        month,
-        quarter,
-        year,
-        hour_of_day,
-        day_of_week,
-        day_of_month,
-        month_name
-      ]
-      sql: ${TABLE}.tag_dsat_no_involvement_at ;;
-      description: "Timestamp for Tag dsat_no_involvement"
-    }
+    # dimension_group: tag_dsat_no_involvement_at {
+    #   label: "Tagged DSAT No Involvement At"
+    #   group_label: "DSAT"
+    #   type: time
+    #   datatype: timestamp
+    #   timeframes: [
+    #     raw,
+    #     time,
+    #     minute30,
+    #     date,
+    #     week,
+    #     month,
+    #     quarter,
+    #     year,
+    #     hour_of_day,
+    #     day_of_week,
+    #     day_of_month,
+    #     month_name
+    #   ]
+    #   sql: ${TABLE}.tag_dsat_no_involvement_at ;;
+    #   description: "Timestamp for Tag dsat_no_involvement"
+    # }
 
-    dimension_group: tag_dsat_remediation_at {
-      label: "Tagged DSAT Remediation At"
-      group_label: "DSAT"
-      type: time
-      datatype: timestamp
-      timeframes: [
-        raw,
-        time,
-        minute30,
-        date,
-        week,
-        month,
-        quarter,
-        year,
-        hour_of_day,
-        day_of_week,
-        day_of_month,
-        month_name
-      ]
-      sql: ${TABLE}.tag_dsat_remediation_at ;;
-      description: "Timestamp for Tag dsat_remediation"
-    }
+    # dimension_group: tag_dsat_remediation_at {
+    #   label: "Tagged DSAT Remediation At"
+    #   group_label: "DSAT"
+    #   type: time
+    #   datatype: timestamp
+    #   timeframes: [
+    #     raw,
+    #     time,
+    #     minute30,
+    #     date,
+    #     week,
+    #     month,
+    #     quarter,
+    #     year,
+    #     hour_of_day,
+    #     day_of_week,
+    #     day_of_month,
+    #     month_name
+    #   ]
+    #   sql: ${TABLE}.tag_dsat_remediation_at ;;
+    #   description: "Timestamp for Tag dsat_remediation"
+    # }
 
-    dimension_group: tag_l1_incorrect_level_raise_at {
-      label: "L1 Incorrect Level Raise Tagged At"
-      group_label: "Tags"
-      type: time
-      datatype: timestamp
-      timeframes: [
-        raw,
-        time,
-        minute30,
-        date,
-        week,
-        month,
-        quarter,
-        year,
-        hour_of_day,
-        day_of_week,
-        day_of_month,
-        month_name
-      ]
-      sql: ${TABLE}.tag_l1_incorrect_level_raise_at ;;
-      description: "Timestamp tag for 'deescalate_to_support'or 'l1_incorrect_level_raise' "
-    }
+    # dimension_group: tag_l1_incorrect_level_raise_at {
+    #   label: "L1 Incorrect Level Raise Tagged At"
+    #   group_label: "Tags"
+    #   type: time
+    #   datatype: timestamp
+    #   timeframes: [
+    #     raw,
+    #     time,
+    #     minute30,
+    #     date,
+    #     week,
+    #     month,
+    #     quarter,
+    #     year,
+    #     hour_of_day,
+    #     day_of_week,
+    #     day_of_month,
+    #     month_name
+    #   ]
+    #   sql: ${TABLE}.tag_l1_incorrect_level_raise_at ;;
+    #   description: "Timestamp tag for 'deescalate_to_support'or 'l1_incorrect_level_raise' "
+    # }
 
-    dimension_group: tag_escalated_to_phone_support_at {
-      label: "L1 Tagged escalated_to_phone_support At"
-      group_label: "Tags"
-      type: time
-      datatype: timestamp
-      timeframes: [
-        raw,
-        time,
-        minute30,
-        date,
-        week,
-        month,
-        quarter,
-        year,
-        hour_of_day,
-        day_of_week,
-        day_of_month,
-        month_name
-      ]
-      sql: ${TABLE}.tag_escalated_to_phone_support_at ;;
-      description: "Timestamp for tag escalated_to_phone_support "
-    }
+    # dimension_group: tag_escalated_to_phone_support_at {
+    #   label: "L1 Tagged escalated_to_phone_support At"
+    #   group_label: "Tags"
+    #   type: time
+    #   datatype: timestamp
+    #   timeframes: [
+    #     raw,
+    #     time,
+    #     minute30,
+    #     date,
+    #     week,
+    #     month,
+    #     quarter,
+    #     year,
+    #     hour_of_day,
+    #     day_of_week,
+    #     day_of_month,
+    #     month_name
+    #   ]
+    #   sql: ${TABLE}.tag_escalated_to_phone_support_at ;;
+    #   description: "Timestamp for tag escalated_to_phone_support "
+    # }
 
     dimension_group: tag_l1_incident_at {
       label: "Tagged L1_ZD_Incident at"
@@ -2323,9 +2289,7 @@ view: tickets{
         time,
         date,
         week,
-        month,
-        quarter,
-        year,
+        month
       ]
       sql: ${TABLE}.tag_l1_incident_at ;;
       description: "Timestamp for tag l1_zd_incident - Owner: Anamarija Tkalec"
@@ -2532,19 +2496,19 @@ view: tickets{
       "
     }
 
-    dimension: was_first_assigned_to_platform_and_internally_escalated {
-      group_label: "CX Dimensions"
-      type: yesno
-      sql: ${TABLE}.was_first_assigned_to_platform_and_internally_escalated ;;
-      description: "True if ticket was 1st assigned to platform pod (tag 'platform_project') and was internally escalated to L2 (tags: 'assigned_to_isaac', 'assigned_to_layla')"
-    }
+    # dimension: was_first_assigned_to_platform_and_internally_escalated {
+    #   group_label: "CX Dimensions"
+    #   type: yesno
+    #   sql: ${TABLE}.was_first_assigned_to_platform_and_internally_escalated ;;
+    #   description: "True if ticket was 1st assigned to platform pod (tag 'platform_project') and was internally escalated to L2 (tags: 'assigned_to_isaac', 'assigned_to_layla')"
+    # }
 
-    dimension: platform_internally_escalated_to {
-      group_label: "CX Dimensions"
-      type: string
-      sql: ${TABLE}.platform_internally_escalated_to ;;
-      description: "Destination Team where the platform L1 ticket (tag 'platform_project') was internally escalated to (tags: 'assigned_to_isaac', 'assigned_to_layla')"
-    }
+    # dimension: platform_internally_escalated_to {
+    #   group_label: "CX Dimensions"
+    #   type: string
+    #   sql: ${TABLE}.platform_internally_escalated_to ;;
+    #   description: "Destination Team where the platform L1 ticket (tag 'platform_project') was internally escalated to (tags: 'assigned_to_isaac', 'assigned_to_layla')"
+    # }
 
     dimension: brand_name {
       group_label: "Brand"
@@ -2590,13 +2554,13 @@ view: tickets{
     }
 
 
-    dimension: was_platform_tagged {
-      group_label: "Tags"
-      label: "Is Platform Tagged?"
-      type: yesno
-      sql: ${TABLE}.tag_platform_project_at is not null ;;
-      description: "True if ticket has platform tag: ''platform_project'"
-    }
+    # dimension: was_platform_tagged {
+    #   group_label: "Tags"
+    #   label: "Is Platform Tagged?"
+    #   type: yesno
+    #   sql: ${TABLE}.tag_platform_project_at is not null ;;
+    #   description: "True if ticket has platform tag: ''platform_project'"
+    # }
 
     ##############################################################
     #          DIMENSIONS FOR CX NORAH      #
@@ -2665,20 +2629,6 @@ view: tickets{
       description: "Tickets Escalated by CX to TechOps . These tags are considered as a CX Escalation to Techops: 'escalated_to_techops'"
     }
 
-    # dimension: is_cx_escalated_to_jira {
-    #   group_label: "Escalations"
-    #   type: yesno
-    #   sql: ${TABLE}.is_cx_escalated_to_jira = true ;;
-    #   description: "Tickets Escalated by CX through JIRA.These tags are considered as a CX Escalation to JIRA: 'jira_escalated', 'jira_update', 'jira_assignee_updated', 'jira_created', 'jira_solved', 'jira_in_progress'"
-    # }
-
-    # dimension: is_cx_escalated_to_dlocal {
-    #   group_label: "Escalations"
-    #   type: yesno
-    #   sql: ${TABLE}.is_cx_escalated_to_dlocal = true ;;
-    #   description: "Tickets Escalated by CX to dlocal.These tags are considered as a CX Escalation to dlocal: 'pop_request_dlocal'"
-    # }
-
     dimension: is_cx_escalated_to_mobility {
       hidden: yes
       group_label: "Escalations"
@@ -2694,24 +2644,6 @@ view: tickets{
       sql: ${TABLE}.has_tag_l2_slack_consult ;;
       description: "Tickets Escalated by CX to Slack Consult (HRX/PRM). Tickets that have these tags combination are considered as a CX Escalation to Slack(HRX/PRM): they have the tag 'l2_slack_consult' but do not have any of these: 'l2_escalated_to_payroll', 'l2_escalated_to_mobility', l2_escalated_to_hrx'"
     }
-
-
-    # dimension: is_norah_escalated_by_cx {
-    #   group_label: "Escalations"
-    #   type: yesno
-    #   sql: ${TABLE}.IS_CX_ESCALATED = true and ${TABLE}.is_norah ;;
-    #   description: "Norah Tickets Escalated by CX to any team. These tags are considered as a CX Norah Escalation to another team: 'norah' & any of the following: 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility'"
-    # }
-
-    # dimension: is_cx_escalated_l1_to_l2 {
-    #   label: " Is CX Escalated to L2"
-    #   group_label: "Escalations"
-    #   type: yesno
-    #   sql: ${TABLE}.is_cx_escalated_to_external_teams = true ;;
-    #   description: "Tickets Escalated by CX to L2. These tags are considered as a L2 Escalation: 'escalated_to_payroll', 'escalated_to_employee_exp', 'jira_escalated', 'jira_update', 'jira_assignee_updated', 'jira_created', 'jira_solved', 'jira_in_progress', 'escalated_to_mobility', 'escalated_to_fintech', 'l2_slack_consult', 'l1_escalated_to_XXX', 'l2_escalated_to_XXX', 'escalate_to_kyc',
-    #   'escalate_to_emp_exp', 'sent_to_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', pop_request_dlocal'
-    #   - Escalations within CX teams are not considered in this metric"
-    # }
 
     dimension: is_norah {
       group_label: "CX Dimensions"
@@ -2892,12 +2824,12 @@ view: tickets{
       description: "The 1st ever assignee to the ticket"
     }
 
-    dimension: proactive_call_assignee_name {
-      group_label: "CX Dimensions"
-      type: string
-      sql: ${TABLE}.first_proactive_call_assignee_name ;;
-      description: "The assignee at the time that the proactive call tag was added"
-    }
+    # dimension: proactive_call_assignee_name {
+    #   group_label: "CX Dimensions"
+    #   type: string
+    #   sql: ${TABLE}.first_proactive_call_assignee_name ;;
+    #   description: "The assignee at the time that the proactive call tag was added"
+    # }
 
     dimension: first_assignee_support_team_lead {
       group_label: "First Assignee"
@@ -3011,19 +2943,19 @@ view: tickets{
       description: "Freetext to explain what happened."
     }
 
-    dimension: has_proactive_call_incident {
-      group_label: "CX Dimensions"
-      type: yesno
-      sql: ${TABLE}.has_proactive_call_incident = true;;
-      description: "True if tickets have the following tags: call_suggested_7days, call_suggested_ai_sentiment, call_suggested_onboarding, call_suggested_multiple_reopens, call_suggested_multiple_reassignments, call_suggested_callme"
-    }
+    # dimension: has_proactive_call_incident {
+    #   group_label: "CX Dimensions"
+    #   type: yesno
+    #   sql: ${TABLE}.has_proactive_call_incident = true;;
+    #   description: "True if tickets have the following tags: call_suggested_7days, call_suggested_ai_sentiment, call_suggested_onboarding, call_suggested_multiple_reopens, call_suggested_multiple_reassignments, call_suggested_callme"
+    # }
 
-    dimension: has_tags_user_non_responsive {
-      group_label: "CX Dimensions"
-      type: yesno
-      sql: ${TABLE}.tags_non_responsive = true;;
-      description: "True if tickets have the following tags: 'other__user_is_non-responsive_from_the_initial_message'"
-    }
+    # dimension: has_tags_user_non_responsive {
+    #   group_label: "CX Dimensions"
+    #   type: yesno
+    #   sql: ${TABLE}.tags_non_responsive = true;;
+    #   description: "True if tickets have the following tags: 'other__user_is_non-responsive_from_the_initial_message'"
+    # }
 
     dimension: has_tags_escalated_from_support {
       group_label: "Tags"
@@ -3053,21 +2985,21 @@ view: tickets{
     #   description: "True if tickets have the following tags: l2_confirmed."
     # }
 
-    dimension: has_tags_2fa_call_back{
-      label: "Is Tagged with 2FA Call Back?"
-      group_label: "Tags"
-      type: yesno
-      sql: ${TABLE}.tags_2fa_call_back = true;;
-      description: "True if tickets have the following tags: 2fa-call-back."
-    }
+    # dimension: has_tags_2fa_call_back{
+    #   label: "Is Tagged with 2FA Call Back?"
+    #   group_label: "Tags"
+    #   type: yesno
+    #   sql: ${TABLE}.tags_2fa_call_back = true;;
+    #   description: "True if tickets have the following tags: 2fa-call-back."
+    # }
 
-    dimension: has_tags_enterprise{
-      label: "Is Tagged enterprise?"
-      group_label: "Tags"
-      type: yesno
-      sql: ${TABLE}.tags_enterprise = true;;
-      description: "True if tickets have the following tags: enterprise."
-    }
+    # dimension: has_tags_enterprise{
+    #   label: "Is Tagged enterprise?"
+    #   group_label: "Tags"
+    #   type: yesno
+    #   sql: ${TABLE}.tags_enterprise = true;;
+    #   description: "True if tickets have the following tags: enterprise."
+    # }
 
     dimension: ih_reason_coaching_opportunity{
       group_label: "CX Dimensions"
@@ -3126,21 +3058,6 @@ view: tickets{
       description: "Long Process Category indicated by Agent"
     }
 
-    # dimension: was_incorrectly_escalated {
-    #   group_label: "Escalations"
-    #   type: yesno
-    #   sql: ${TABLE}.was_incorrectly_escalated;;
-    #   description: "True if the ZD ticket has the following tags: ('deescalate_to_support', 'l1_incorrect_level_raise') or if the JIRA Issue linked to the Zendesk ticket has the following field: corresponding_type_of_this_request = 'Incorrectly Requested'."
-    # }
-
-    # dimension: has_incorrect_level_raise_reason {
-    #   group_label: "Escalations"
-    #   type: yesno
-    #   sql: ${incorrect_level_raise_reason} is not null;;
-    #   description: "True if Ticket has any of the following Internal Help tags: 'Escalation  - Spekit - missing/unclear info', 'Escalation - L2 process not documented', 'Escalation - CKB - unclear/missing info', 'Assistance - Spekit - missing/unnecessary info', 'Assistance - CKB - unclear/missing info', 'Assistance - no defined process '."
-    # }
-
-
     dimension: is_on_hold_with_jira_escalated_closed {
       group_label: "CX Dimensions"
       type: yesno
@@ -3156,13 +3073,13 @@ view: tickets{
       description: "True if the agent took more than 5 minutes to give the first response and then the enduser doesnt reply back/has left the session. ZD Ticket has the tag: 'other__user_is_non-responsive_from_the_initial_message' and first response is higher than 5 minutes"
     }
 
-    dimension: has_tag_l2_slack_consult {
-      group_label: "Tags"
-      label: "Has l2_slack_consult Tag?"
-      type: yesno
-      sql: ${TABLE}.has_tag_l2_slack_consult ;;
-      description: "Is true if ticket has the l2_slack_consult tag."
-    }
+    # dimension: has_tag_l2_slack_consult {
+    #   group_label: "Tags"
+    #   label: "Has l2_slack_consult Tag?"
+    #   type: yesno
+    #   sql: ${TABLE}.has_tag_l2_slack_consult ;;
+    #   description: "Is true if ticket has the l2_slack_consult tag."
+    # }
 
     dimension: has_autoclosed_tag {
       group_label: "Tags"
@@ -3188,29 +3105,29 @@ view: tickets{
       description: "Is true if ticket has the tag: 'negative_sentiment'. Business Owner: Albert Luque"
     }
 
-    dimension: has_smb_pooled_scale_tag {
-      group_label: "Tags"
-      label: "Has smb_-_pooled_scale Tag?"
-      type: yesno
-      sql: ${TABLE}.has_smb_pooled_scale_tag ;;
-      description: "Is true if ticket has these tags ('smb_-_pooled_scale')."
-    }
+    # dimension: has_smb_pooled_scale_tag {
+    #   group_label: "Tags"
+    #   label: "Has smb_-_pooled_scale Tag?"
+    #   type: yesno
+    #   sql: ${TABLE}.has_smb_pooled_scale_tag ;;
+    #   description: "Is true if ticket has these tags ('smb_-_pooled_scale')."
+    # }
 
-    dimension: has_pooled_scale_tx_to_support_tag {
-      group_label: "Tags"
-      label: "Has pooled_scale_tx_to_support Tag?"
-      type: yesno
-      sql: ${TABLE}.has_pooled_scale_tx_to_support_tag ;;
-      description: "Is true if ticket has these tags ('pooled_scale_tx_to_support')."
-    }
+    # dimension: has_pooled_scale_tx_to_support_tag {
+    #   group_label: "Tags"
+    #   label: "Has pooled_scale_tx_to_support Tag?"
+    #   type: yesno
+    #   sql: ${TABLE}.has_pooled_scale_tx_to_support_tag ;;
+    #   description: "Is true if ticket has these tags ('pooled_scale_tx_to_support')."
+    # }
 
-    dimension: has_smb_tag {
-      group_label: "Tags"
-      label: "Has smb Tag?"
-      type: yesno
-      sql: ${TABLE}.has_smb_tag ;;
-      description: "Is true if ticket has these tags ('smb')."
-    }
+    # dimension: has_smb_tag {
+    #   group_label: "Tags"
+    #   label: "Has smb Tag?"
+    #   type: yesno
+    #   sql: ${TABLE}.has_smb_tag ;;
+    #   description: "Is true if ticket has these tags ('smb')."
+    # }
 
     dimension: has_l1_voice_mail_tag {
       group_label: "Tags"
@@ -3228,13 +3145,13 @@ view: tickets{
       description: "Is true if ticket has these tags ('scheduled_call')."
     }
 
-    dimension: has_cx_transfer_to_another_pod_tag {
-      group_label: "Tags"
-      label: "Has CX Transfer to Another POD Tag?"
-      type: yesno
-      sql: ${TABLE}.has_cx_transfer_to_another_pod_tag ;;
-      description: "Is true if ticket has any tag starting like this:('cx_transfer_to_')."
-    }
+    # dimension: has_cx_transfer_to_another_pod_tag {
+    #   group_label: "Tags"
+    #   label: "Has CX Transfer to Another POD Tag?"
+    #   type: yesno
+    #   sql: ${TABLE}.has_cx_transfer_to_another_pod_tag ;;
+    #   description: "Is true if ticket has any tag starting like this:('cx_transfer_to_')."
+    # }
 
     dimension: requester_previous_ticket_id {
       group_label: "Requester Previous Ticket"

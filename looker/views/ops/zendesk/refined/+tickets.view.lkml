@@ -26,7 +26,7 @@ view: +tickets {
   }
 
   set: hygiene_detail {
-    fields: [ticket_link , created_date, status, via_channel, agent_assigned_atm_incident_raised, team_assigned_atm_incident_raised, pod_agent_assigned_atm_incident_raised, incident_type, reason_for_incident_and_action, incident_comment, tag_l1_incident_at_time , tag_l1_incident_reviewed_at_time, avg_minutes_incident_to_review]
+    fields: [ticket_link , created_date, status, via_channel, agent_assigned_atm_incident_raised, team_assigned_atm_incident_raised, pod_agent_assigned_atm_incident_raised, incident_type, reason_for_incident_and_action, incident_comment, tag_l1_incident_at_time, avg_minutes_incident_to_review]
   }
 
   set: breached_at_detail {
@@ -67,8 +67,8 @@ view: +tickets {
       was_resolution_or_frt_breached, was_next_reply_time_sla_breached, average_business_minutes_first_reply_time, average_business_minutes_next_reply_time, resolution_time_breached_at_raw, requester_wait_time_breached_at_raw, domain, domain_product_team, custom_employee_country, standardised_custom_employee_country, days_since_updated,
       group_id, last_updated_raw, organization_id, priority_raw, priority_rank, recipient, status, subject, submitter_name, ticket_form_id, ticket_link, type, updated_raw, via_channel, via_channel_category, first_group_ever, second_group_ever, last_group_ever, form_name, request_type,
       last_agent_comment_created_at_raw, last_requester_comment_created_at_raw, hours_since_last_agent_public_comment, last_hrx_public_comment_created_at_raw, last_payroll_public_comment_created_at_raw, last_cx_public_comment_created_at_raw, last_hrx_or_payroll_public_comment_created_at_raw, number_of_public_comments, number_of_hrx_public_comments, times_reopened,
-      is_hold, is_pending, is_new, is_open, is_closed , is_deleted, is_isaac, is_layla, is_platform, pod_name, is_long_hold_exit, is_fastlane_approved, is_fastlane_declined, is_sent_to_fastlane, product_area, has_tag_client_churn_risk, has_tag_csm_to_call_client_or_request_to_call_client, has_tag_upset_client, has_tag_reviews_no_response_from_user, has_tag_dsat_no_involvement, has_tag_admin_reduced_trust, has_tag_dsat_remediation, has_tag_country_l2_escalated, has_tags_to_exclude_for_cx, first_escalated_raw, is_jira_active, custom_issue_type, manual_kyc_root_cause, country, escalator_name, escalator_team_lead, escalator_pod, what_is_your_request_or_inquiry_related_to_, why_did_the_user_reach_out, zd_profile_type, admin_tag, tags, agent_who_first_solved, first_ever_assignee_name, first_assignee_support_team_lead, first_assignee_pod_affiliation,
-      first_assignee_age, count_incorrectly_escalated_tickets, has_tags_user_non_responsive, has_tags_escalated_from_support, has_tags_deescalated_to_support, was_first_reply_time_sla_breached, incorrect_level_raise_reason, is_incorrectly_escalated_ticket,
+      is_hold, is_pending, is_new, is_open, is_closed , is_deleted, is_isaac, is_layla, is_platform, pod_name, is_fastlane_approved, is_fastlane_declined, is_sent_to_fastlane, product_area, has_tag_client_churn_risk, has_tag_csm_to_call_client_or_request_to_call_client, has_tag_upset_client, has_tag_dsat_remediation, first_escalated_raw, is_jira_active, custom_issue_type, manual_kyc_root_cause, country, escalator_name, escalator_team_lead, escalator_pod, what_is_your_request_or_inquiry_related_to_, why_did_the_user_reach_out, zd_profile_type, admin_tag, tags, agent_who_first_solved, first_ever_assignee_name, first_assignee_support_team_lead, first_assignee_pod_affiliation,
+      first_assignee_age, count_incorrectly_escalated_tickets, has_tags_escalated_from_support, has_tags_deescalated_to_support, was_first_reply_time_sla_breached, incorrect_level_raise_reason, is_incorrectly_escalated_ticket,
       count, count_percent, count_and_percentage_hovering, count_distinct_tickets, is_escalated_l1_to_l2, is_client_pod, is_norah, dynamic_timeframe_ticket_created, timeframe_picker
 
     ] #, weeks_csat_cohort_week_number, agent_csat_score, agent_csat_score_categories, agent_owning_csat, avg_agent_csat_score_positive, csat_agent_pod, csat_agent_team_lead, cx_csat_inserted_at_month
@@ -4354,13 +4354,13 @@ view: +tickets {
     description: "Total Hygiene Incidents Reviewed by Manager (checkbox in ticket is blank)"
   }
 
-  dimension: is_pooled_scale{
-    group_label: "Tags"
-    label: "Is Pooled Scale?"
-    type: yesno
-    sql: ${has_smb_pooled_scale_tag} = true and ${has_pooled_scale_tx_to_support_tag} = true and ${has_smb_tag} = true;;
-    description: "True if ticket was has all 3 following tags: smb_-_pooled_scale, pooled_scale_tx_to_support & smb."
-  }
+  # dimension: is_pooled_scale{
+  #   group_label: "Tags"
+  #   label: "Is Pooled Scale?"
+  #   type: yesno
+  #   sql: ${has_smb_pooled_scale_tag} = true and ${has_pooled_scale_tx_to_support_tag} = true and ${has_smb_tag} = true;;
+  #   description: "True if ticket was has all 3 following tags: smb_-_pooled_scale, pooled_scale_tx_to_support & smb."
+  # }
 
   ###################AUTOCLOSED DIMENSIONS/MEASURES   ###################
 
@@ -5568,27 +5568,27 @@ view: +tickets {
     Business Owner: Eyal Zur."
   }
 
-  measure: count_tickets_with_pod_reassigments_l1 {
-    type: count_distinct
-    label: "Count Tickets with POD reassignments (L1)"
-    group_label: "CX measures"
-    sql: case when ${has_cx_transfer_to_another_pod_tag} = 'Yes' then ${id} end ;;
-    filters: [has_cx_transfer_to_another_pod_tag: "Yes"]
-    drill_fields: [ticket_detail*]
-    description: "Count tickets that has any tag starting like this:('cx_transfer_to_')
-    Business Owner: Eyal Zur."
-  }
+  # measure: count_tickets_with_pod_reassigments_l1 {
+  #   type: count_distinct
+  #   label: "Count Tickets with POD reassignments (L1)"
+  #   group_label: "CX measures"
+  #   sql: case when ${has_cx_transfer_to_another_pod_tag} = 'Yes' then ${id} end ;;
+  #   filters: [has_cx_transfer_to_another_pod_tag: "Yes"]
+  #   drill_fields: [ticket_detail*]
+  #   description: "Count tickets that has any tag starting like this:('cx_transfer_to_')
+  #   Business Owner: Eyal Zur."
+  # }
 
-  measure: pct_tickets_with_pod_reassigments_l1 {
-    group_label: "CX measures"
-    label: "% Tickets with POD reassignments (L1) "
-    type: number
-    value_format_name: percent_0
-    sql: 1.00 * ${count_tickets_with_pod_reassigments_l1}/nullif(${count},0) ;;
-    drill_fields: [ticket_detail*]
-    description: "Percentage of tickets that has any tag starting like this:('cx_transfer_to_')
-    Business Owner: Eyal Zur."
-  }
+  # measure: pct_tickets_with_pod_reassigments_l1 {
+  #   group_label: "CX measures"
+  #   label: "% Tickets with POD reassignments (L1) "
+  #   type: number
+  #   value_format_name: percent_0
+  #   sql: 1.00 * ${count_tickets_with_pod_reassigments_l1}/nullif(${count},0) ;;
+  #   drill_fields: [ticket_detail*]
+  #   description: "Percentage of tickets that has any tag starting like this:('cx_transfer_to_')
+  #   Business Owner: Eyal Zur."
+  # }
 
 
   ###################
@@ -5610,18 +5610,18 @@ view: +tickets {
     description: "Count chats enduser never replied back (and first response time was higher than 5m)"
   }
 
-  measure: count_chats_with_tag_non_responsive {
-    group_label: "CX measures"
-    label: "Count chats tagged as Non-Responsive"
-    type: count_distinct
-    filters: {
-      field: has_tags_user_non_responsive
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-    description: "Count chats tagged as 'other__user_is_non-responsive_from_the_initial_message'"
-  }
+  # measure: count_chats_with_tag_non_responsive {
+  #   group_label: "CX measures"
+  #   label: "Count chats tagged as Non-Responsive"
+  #   type: count_distinct
+  #   filters: {
+  #     field: has_tags_user_non_responsive
+  #     value: "Yes"
+  #   }
+  #   sql: ${id};;
+  #   drill_fields: [ticket_detail*]
+  #   description: "Count chats tagged as 'other__user_is_non-responsive_from_the_initial_message'"
+  # }
 
   measure: pct_abandoned_chats {
     group_label: "CX measures"
@@ -5633,15 +5633,15 @@ view: +tickets {
     description: "Percentage of chats enduser never replied back (and first response time was higher than 5m)"
   }
 
-  measure: pct_nonresponsive {
-    group_label: "CX measures"
-    label: "% Non-Responsive "
-    type: number
-    value_format: "0.00\%"
-    sql: 1.00 * ${count_chats_with_tag_non_responsive}/nullif(${count},0) ;;
-    drill_fields: [ticket_detail*]
-    description: "Percentage of chats tagged as 'other__user_is_non-responsive_from_the_initial_message'"
-  }
+  # measure: pct_nonresponsive {
+  #   group_label: "CX measures"
+  #   label: "% Non-Responsive "
+  #   type: number
+  #   value_format: "0.00\%"
+  #   sql: 1.00 * ${count_chats_with_tag_non_responsive}/nullif(${count},0) ;;
+  #   drill_fields: [ticket_detail*]
+  #   description: "Percentage of chats tagged as 'other__user_is_non-responsive_from_the_initial_message'"
+  # }
 
   measure: count_absorption_opportunity {
     group_label: "Absorption"
