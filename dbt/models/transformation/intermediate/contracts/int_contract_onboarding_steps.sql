@@ -45,8 +45,8 @@ final as (
         max(case when eos.name = 'sign_contract' then eos.status end) as sign_contract_status,
         max(case when eos.name = 'sign_contract' and eos.status = 'done' then coalesce(st.created_at, eos.ended_at) end)
             as sign_contract_completed_at,
-        max(case when eos.name = 'sign_up' then eos.status end) as sign_up_status,
-        max(case when eos.name = 'sign_up' and eos.status = 'done' then coalesce(st.created_at, eos.ended_at) end) as sign_up_completed_at,
+        max(case when eos.name in ('sign_up', 'create_employee_account') then eos.status end) as sign_up_status,
+        max(case when eos.name in ('sign_up', 'create_employee_account') and eos.status = 'done' then coalesce(st.created_at, eos.ended_at) end) as sign_up_completed_at,
         max(case when eos.name = 'signing_bonus' then eos.status end) as signing_bonus_status,
         max(case when eos.name = 'signing_bonus' and eos.status = 'done' then coalesce(st.created_at, eos.ended_at) end)
             as signing_bonus_completed_at,
