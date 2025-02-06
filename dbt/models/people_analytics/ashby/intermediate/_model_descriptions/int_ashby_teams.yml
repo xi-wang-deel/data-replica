@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: int_ashby_teams
+    config:
+      group: people
+    description: |
+      Intermediate model for teams in Ashby, enriched with HC planning group information. Each row in this table represents a team. 
+    
+    columns:
+      - name: team_id
+        description: |
+          {{ doc('stg_ashby_deel__teams__team_id') }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: team_name
+        description: |
+          {{ doc('stg_ashby_deel__teams__team_name') }}
+
+      - name: hc_planning_group
+        description: |
+          {{ doc('ashby_teams__hc_planning_group') }}
+     

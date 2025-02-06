@@ -73,7 +73,7 @@ final as (
     select
         cd.candidate_id,
         cd.candidate_name,
-        -- ce.candidate_email_address,
+        ce.candidate_email_address,
         cd.last_company_name as candidate_last_company,
         cd.last_position_name as candidate_last_position,
         g.city_name as candidate_city_name,

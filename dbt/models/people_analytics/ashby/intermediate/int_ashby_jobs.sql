@@ -30,28 +30,6 @@ locations as ( -- This CTE brings information about locations related to Deel
     from {{ ref('stg_ashby_deel__org_locations') }}
 ),
 
-process_role_types as (
-    select
-        process_role_type_id,
-        process_role_type_title -- e.g. "Recruiter" or "Hiring Manager"
-    from {{ ref('stg_ashby_deel__process_role_types') }}
-),
-
--- ashby_users as ( -- This CTE brings information about the users of Ashby (Deelers)
---     select
---         jur.job_id,
---         jur.user_id,
---         prt.process_role_type_title as deeler_hiring_role,
---         au.email,
---         concat(au.first_name, ' ', au.last_name) as full_name,
---         au.global_role
---     from {{ ref('stg_ashby_deel__job_user_roles') }} as jur
---         inner join process_role_types as prt
---             on jur.process_role_type_id = prt.process_role_type_id
---         left join {{ ref('stg_ashby_deel__app_users') }} as au
---             on jur.user_id = au.app_user_id
--- ),
-
 authors as (
     select
         app_user_id,

@@ -120,6 +120,20 @@ explore: fact_workers_monthly_activity {
 
 }
 
+explore: fact_ashby_candidates {
+  label: "Ashby Recruiting"
+  view_label: "Candidates"
+  description: "Explore containing Ashby information, regarding candidates and internal users"
+
+
+  join: dim_deel_employees_ssot {
+    view_label: "Worker Data"
+    relationship: one_to_one
+    type: left_outer
+    sql_on: ${fact_ashby_candidates.candidate_email_address} = ${dim_deel_employees_ssot.personal_email} and ${dim_deel_employees_ssot.is_last_record};;
+  }
+}
+
 explore: attribute_test {
   label: "Security Attribute Testing"
   sql_always_where: {% if attribute_test.enable_manager_filter_str._parameter_value == "'Yes'" %}

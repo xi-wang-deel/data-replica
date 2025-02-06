@@ -1,0 +1,226 @@
+version: 2
+
+models:
+  - name: fact_ashby_candidates
+    config:
+      group: people
+    description: |
+      Table regarding Ashby candidates, with applications, geographical, demographical, and internal information. 
+      Each row represents a candidate.
+    
+    columns:
+      - name: candidate_id
+        description: |
+          {{ doc("stg_ashby_deel__candidates_data__candidate_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: hris_profile_id
+        description: |
+          {{ doc('dim_deel_employees_hris__hris_profile_id') }}
+
+      - name: candidate_name
+        description: |
+          {{ doc("stg_ashby_deel__candidates_data__candidate_name") }}
+
+      - name: candidate_last_company
+        description: |
+          {{ doc("stg_ashby_deel__candidates_data__last_company_name") }}
+
+      - name: candidate_last_position
+        description: |
+          {{ doc("stg_ashby_deel__candidates_data__last_position_name") }}
+
+      - name: candidate_city_name
+        description: |
+          {{ doc("int_ashby_candidates__candidate_city_name") }}
+
+      - name: candidate_region_name
+        description: |
+          {{ doc("int_ashby_candidates__candidate_region_name") }}
+
+      - name: candidate_country_name
+        description: |
+          {{ doc("int_ashby_candidates__candidate_country_name") }}
+      
+      - name: origin
+        description: |
+          {{ doc("stg_ashby_deel__candidates_data__origin") }}
+
+      - name: source_title
+        description: |
+          {{ doc('stg_ashby_deel__sources__source_title') }}
+
+      - name: source_type_title
+        description: |
+          {{ doc('stg_ashby_deel__source_types__source_type_title') }}
+      
+      - name: has_open_applications
+        description: |
+          {{ doc("stg_ashby_deel__candidates_data__may_have_open_applications") }}
+      
+      - name: candidate_data_updated_at
+        description: |
+          {{ doc("stg_ashby_deel__candidates_data__candidate_data_updated_at") }}
+      
+      - name: candidate_data_created_at
+        description: |
+          {{ doc("stg_ashby_deel__candidates_data__candidate_data_created_at") }}
+          
+      - name: added_at
+        description: |
+          {{ doc("stg_ashby_deel__candidates_data__added_at") }}
+      
+      - name: candidate_email_address
+        description: |
+          {{ doc("stg_ashby_deel__candidates_email_address__email_address") }}
+
+      - name: personal_email
+        description: |
+          {{ doc('dim_deel_employees_hris__personal_email') }}
+
+      - name: worker_id
+        description: |
+          {{ doc('deel_hr__hris_profiles__worker_id') }}
+
+      - name: manager_preferred_name
+        description: |
+          {{ doc('dim_deel_employees_hris__manager_preferred_name') }}
+          
+      - name: preferred_name
+        description: |
+          {{ doc('deel_employment_employees__preferred_name') }}
+
+      - name: deeler_status
+        description: |
+          {{ doc('dim_deel_employees_hris__status') }}
+
+      - name: is_worker_active
+        description: |
+          {{ doc('dim_deel_employees_hris__is_worker_active') }}
+
+      - name: residence_country
+        description: |
+          {{ doc('dim_deel_employees_hris__residence_country') }}
+
+      - name: tenure_days
+        description: |
+          {{ doc('dim_deel_employees_hris__tenure_days') }}
+
+      - name: last_hired_job_title
+        description: |
+          {{ doc('fact_ashby_candidates__last_hired_job_title') }}
+
+      - name: last_hired_job_team_name
+        description: |
+          {{ doc('fact_ashby_candidates__last_hired_job_team_name') }}
+
+      - name: total_applications_count
+        description: |
+          {{ doc('fact_ashby_candidates__total_applications_count') }}
+
+      - name: total_applied_jobs_count
+        description: |
+          {{ doc('fact_ashby_candidates__total_applied_jobs_count') }}
+
+      - name: total_jobs_count
+        description: |
+          {{ doc('fact_ashby_candidates__total_jobs_count') }}
+
+      - name: overall_application_span_days
+        description: |
+          {{ doc('fact_ashby_candidates__overall_application_span_days') }}
+
+      - name: max_stage_reached
+        description: |
+          {{ doc('fact_ashby_candidates__max_stage_reached') }}
+
+
+      - name: total_transfer_application
+        description: |
+          {{ doc('fact_ashby_candidates__total_transfer_application') }}
+
+      - name: min_avg_recommendation
+        description: |
+          {{ doc('fact_ashby_candidates__min_avg_recommendation') }}
+
+      - name: max_avg_recommendation
+        description: |
+          {{ doc('fact_ashby_candidates__max_avg_recommendation') }}
+
+      - name: last_avg_recommendation
+        description: |
+          {{ doc('fact_ashby_candidates__last_avg_recommendation') }}
+
+      - name: last_days_to_hire
+        description: |
+          {{ doc('fact_ashby_candidates__last_days_to_hire') }}
+
+      - name: times_deel_rejected
+        description: |
+          {{ doc('fact_ashby_candidates__times_deel_rejected') }}
+
+      - name: times_candidate_withdrew
+        description: |
+          {{ doc('fact_ashby_candidates__times_candidate_withdrew') }}
+
+      - name: times_archived_other_reason
+        description: |
+          {{ doc('fact_ashby_candidates__times_archived_other_reason') }}
+
+      - name: times_offer_made
+        description: |
+          {{ doc('fact_ashby_candidates__times_offer_made') }}
+
+      - name: times_hired
+        description: |
+          {{ doc('fact_ashby_candidates__times_hired') }}
+
+      - name: has_candidate_applied
+        description: |
+          {{ doc('fact_ashby_candidates__has_candidate_applied') }}
+
+      - name: is_deeler
+        description: |
+          {{ doc('fact_ashby_candidates__is_deeler') }}
+
+      - name: is_deel_record_found
+        description: |
+          {{ doc('fact_ashby_candidates__is_deel_record_found') }}
+
+      - name: first_overall_applied_date
+        description: |
+          {{ doc('fact_ashby_candidates__first_overall_applied_date') }}
+
+      - name: last_overall_applied_date
+        description: |
+          {{ doc('fact_ashby_candidates__last_overall_applied_date') }}
+
+      - name: total_source_channels_count
+        description: |
+          {{ doc('fact_ashby_candidates__total_source_channels_count') }}
+
+      - name: total_teams_applied_count
+        description: |
+          {{ doc('fact_ashby_candidates__total_teams_applied_count') }}
+
+      - name: last_applied_job_team_name
+        description: |
+          {{ doc('fact_ashby_candidates__last_applied_job_team_name') }}
+
+      - name: last_applied_job_title
+        description: |
+          {{ doc('fact_ashby_candidates__last_applied_job_title') }}
+
+      - name: last_applied_hc_planning_group
+        description: |
+          {{ doc('fact_ashby_candidates__last_applied_hc_planning_group') }}
+
+      - name: last_hired_hc_planning_group
+        description: |
+          {{ doc('fact_ashby_candidates__last_hired_hc_planning_group') }}
+
+      - name: is_last_applied_job_matching_hired
+        description: |
+          {{ doc('fact_ashby_candidates__is_last_applied_job_matching_hired') }}

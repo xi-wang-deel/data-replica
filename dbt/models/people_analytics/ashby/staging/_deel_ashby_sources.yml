@@ -37,3 +37,4 @@ sources:
       - name: process_role_type
       - name: process_user_roles
       - name: job_user_roles
+      - name: opening_version_jobs

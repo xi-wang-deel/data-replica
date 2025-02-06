@@ -1,0 +1,589 @@
+hc_planning_group,Month,planned_role_count
+COGS - Customer Onboarding,January,7
+COGS - Customer Success,January,10
+COGS - Customer Support & Services,January,1
+COGS - Expansion Operations,January,2
+COGS - FinTech Operations,January,10
+COGS - Global Service Center,January,3
+COGS - HR Experience,January,2
+COGS - Immigration & Mobility,January,5
+COGS - Operational Excellence,January,0
+COGS - Payroll Implementation,January,4
+COGS - Payroll Operations,January,11
+G&A - Accounting,January,4
+G&A - Broker Services Management,January,0
+G&A - Business Analysis and Control,January,0
+G&A - Corporate Development,January,0
+G&A - Finance,January,2
+G&A - Compliance,January,3
+G&A - Global Corporate Services,January,5
+G&A - Knowledge,January,2
+G&A - Legal Counsel,January,1
+G&A - Legal Operations,January,0
+G&A - People,January,0
+G&A - Policy,January,0
+G&A - Procurement Management,January,0
+G&A - Strategic Partnerships,January,0
+G&A - VMS,January,0
+R&D - Data,January,3
+R&D - Engineering,January,11
+R&D - Product,January,17
+S&M - Communication,January,2
+S&M - Growth,January,2
+S&M - Marketing,January,3
+S&M - Partnerships,January,1
+S&M - AMER Sales,January,3
+S&M - APAC Enterprise Sales,January,1
+S&M - APAC Sales,January,0
+S&M - APAC Sales Development,January,2
+S&M - Brazil Sales,January,0
+S&M - EMEA Enterprise Sales,January,0
+S&M - EMEA Sales,January,0
+S&M - EMEA Sales Development,January,4
+S&M - LATAM Sales Development,January,0
+S&M - NAM Enterprise Sales,January,7
+S&M - NAM Sales Development,January,0
+S&M - Product Line: Global Mobility Sales,January,0
+S&M - Product Line: Global Payroll Sales,January,0
+S&M - Product Line: HRIS Sales,January,0
+S&M - Product Line: PEO Sales,January,0
+S&M - Revenue Operations,January,1
+COGS - Customer Onboarding,February,4
+COGS - Customer Success,February,5
+COGS - Customer Support & Services,February,0
+COGS - Expansion Operations,February,0
+COGS - FinTech Operations,February,1
+COGS - Global Service Center,February,5
+COGS - HR Experience,February,2
+COGS - Immigration & Mobility,February,3
+COGS - Operational Excellence,February,0
+COGS - Payroll Implementation,February,1
+COGS - Payroll Operations,February,9
+G&A - Accounting,February,1
+G&A - Broker Services Management,February,0
+G&A - Business Analysis and Control,February,2
+G&A - Corporate Development,February,0
+G&A - Finance,February,1
+G&A - Compliance,February,1
+G&A - Global Corporate Services,February,2
+G&A - Knowledge,February,0
+G&A - Legal Counsel,February,5
+G&A - Legal Operations,February,1
+G&A - People,February,5
+G&A - Policy,February,1
+G&A - Procurement Management,February,0
+G&A - Strategic Partnerships,February,1
+G&A - VMS,February,0
+R&D - Data,February,3
+R&D - Engineering,February,11
+R&D - Product,February,12
+S&M - Communication,February,0
+S&M - Growth,February,0
+S&M - Marketing,February,2
+S&M - Partnerships,February,2
+S&M - AMER Sales,February,2
+S&M - APAC Enterprise Sales,February,1
+S&M - APAC Sales,February,0
+S&M - APAC Sales Development,February,2
+S&M - Brazil Sales,February,0
+S&M - EMEA Enterprise Sales,February,0
+S&M - EMEA Sales,February,3
+S&M - EMEA Sales Development,February,7
+S&M - LATAM Sales Development,February,0
+S&M - NAM Enterprise Sales,February,0
+S&M - NAM Sales Development,February,0
+S&M - Product Line: Global Mobility Sales,February,0
+S&M - Product Line: Global Payroll Sales,February,4
+S&M - Product Line: HRIS Sales,February,3
+S&M - Product Line: PEO Sales,February,0
+S&M - Revenue Operations,February,0
+COGS - Customer Onboarding,March,2
+COGS - Customer Success,March,6
+COGS - Customer Support & Services,March,1
+COGS - Expansion Operations,March,0
+COGS - FinTech Operations,March,1
+COGS - Global Service Center,March,3
+COGS - HR Experience,March,2
+COGS - Immigration & Mobility,March,0
+COGS - Operational Excellence,March,2
+COGS - Payroll Implementation,March,1
+COGS - Payroll Operations,March,3
+G&A - Accounting,March,1
+G&A - Broker Services Management,March,0
+G&A - Business Analysis and Control,March,1
+G&A - Corporate Development,March,0
+G&A - Finance,March,1
+G&A - Compliance,March,4
+G&A - Global Corporate Services,March,2
+G&A - Knowledge,March,0
+G&A - Legal Counsel,March,2
+G&A - Legal Operations,March,0
+G&A - People,March,4
+G&A - Policy,March,0
+G&A - Procurement Management,March,0
+G&A - Strategic Partnerships,March,0
+G&A - VMS,March,0
+R&D - Data,March,5
+R&D - Engineering,March,12
+R&D - Product,March,7
+S&M - Communication,March,0
+S&M - Growth,March,1
+S&M - Marketing,March,1
+S&M - Partnerships,March,0
+S&M - AMER Sales,March,6
+S&M - APAC Enterprise Sales,March,0
+S&M - APAC Sales,March,0
+S&M - APAC Sales Development,March,2
+S&M - Brazil Sales,March,0
+S&M - EMEA Enterprise Sales,March,0
+S&M - EMEA Sales,March,6
+S&M - EMEA Sales Development,March,4
+S&M - LATAM Sales Development,March,0
+S&M - NAM Enterprise Sales,March,0
+S&M - NAM Sales Development,March,0
+S&M - Product Line: Global Mobility Sales,March,3
+S&M - Product Line: Global Payroll Sales,March,2
+S&M - Product Line: HRIS Sales,March,6
+S&M - Product Line: PEO Sales,March,0
+S&M - Revenue Operations,March,1
+COGS - Customer Onboarding,April,6
+COGS - Customer Success,April,7
+COGS - Customer Support & Services,April,0
+COGS - Expansion Operations,April,0
+COGS - FinTech Operations,April,0
+COGS - Global Service Center,April,1
+COGS - HR Experience,April,3
+COGS - Immigration & Mobility,April,4
+COGS - Operational Excellence,April,0
+COGS - Payroll Implementation,April,3
+COGS - Payroll Operations,April,14
+G&A - Accounting,April,1
+G&A - Broker Services Management,April,0
+G&A - Business Analysis and Control,April,1
+G&A - Corporate Development,April,0
+G&A - Finance,April,1
+G&A - Compliance,April,0
+G&A - Global Corporate Services,April,0
+G&A - Knowledge,April,0
+G&A - Legal Counsel,April,3
+G&A - Legal Operations,April,1
+G&A - People,April,1
+G&A - Policy,April,0
+G&A - Procurement Management,April,1
+G&A - Strategic Partnerships,April,0
+G&A - VMS,April,0
+R&D - Data,April,5
+R&D - Engineering,April,10
+R&D - Product,April,6
+S&M - Communication,April,0
+S&M - Growth,April,0
+S&M - Marketing,April,0
+S&M - Partnerships,April,2
+S&M - AMER Sales,April,5
+S&M - APAC Enterprise Sales,April,0
+S&M - APAC Sales,April,4
+S&M - APAC Sales Development,April,0
+S&M - Brazil Sales,April,0
+S&M - EMEA Enterprise Sales,April,0
+S&M - EMEA Sales,April,8
+S&M - EMEA Sales Development,April,8
+S&M - LATAM Sales Development,April,0
+S&M - NAM Enterprise Sales,April,0
+S&M - NAM Sales Development,April,1
+S&M - Product Line: Global Mobility Sales,April,0
+S&M - Product Line: Global Payroll Sales,April,1
+S&M - Product Line: HRIS Sales,April,5
+S&M - Product Line: PEO Sales,April,2
+S&M - Revenue Operations,April,0
+COGS - Customer Onboarding,May,6
+COGS - Customer Success,May,7
+COGS - Customer Support & Services,May,1
+COGS - Expansion Operations,May,0
+COGS - FinTech Operations,May,4
+COGS - Global Service Center,May,3
+COGS - HR Experience,May,0
+COGS - Immigration & Mobility,May,2
+COGS - Operational Excellence,May,0
+COGS - Payroll Implementation,May,0
+COGS - Payroll Operations,May,13
+G&A - Accounting,May,0
+G&A - Broker Services Management,May,0
+G&A - Business Analysis and Control,May,1
+G&A - Corporate Development,May,1
+G&A - Finance,May,2
+G&A - Compliance,May,1
+G&A - Global Corporate Services,May,0
+G&A - Knowledge,May,2
+G&A - Legal Counsel,May,1
+G&A - Legal Operations,May,0
+G&A - People,May,3
+G&A - Policy,May,0
+G&A - Procurement Management,May,0
+G&A - Strategic Partnerships,May,0
+G&A - VMS,May,0
+R&D - Data,May,5
+R&D - Engineering,May,13
+R&D - Product,May,1
+S&M - Communication,May,0
+S&M - Growth,May,0
+S&M - Marketing,May,0
+S&M - Partnerships,May,1
+S&M - AMER Sales,May,6
+S&M - APAC Enterprise Sales,May,0
+S&M - APAC Sales,May,2
+S&M - APAC Sales Development,May,1
+S&M - Brazil Sales,May,0
+S&M - EMEA Enterprise Sales,May,0
+S&M - EMEA Sales,May,12
+S&M - EMEA Sales Development,May,5
+S&M - LATAM Sales Development,May,0
+S&M - NAM Enterprise Sales,May,0
+S&M - NAM Sales Development,May,1
+S&M - Product Line: Global Mobility Sales,May,2
+S&M - Product Line: Global Payroll Sales,May,3
+S&M - Product Line: HRIS Sales,May,2
+S&M - Product Line: PEO Sales,May,1
+S&M - Revenue Operations,May,0
+COGS - Customer Onboarding,June,2
+COGS - Customer Success,June,6
+COGS - Customer Support & Services,June,0
+COGS - Expansion Operations,June,1
+COGS - FinTech Operations,June,4
+COGS - Global Service Center,June,3
+COGS - HR Experience,June,0
+COGS - Immigration & Mobility,June,0
+COGS - Operational Excellence,June,0
+COGS - Payroll Implementation,June,1
+COGS - Payroll Operations,June,2
+G&A - Accounting,June,1
+G&A - Broker Services Management,June,0
+G&A - Business Analysis and Control,June,0
+G&A - Corporate Development,June,0
+G&A - Finance,June,3
+G&A - Compliance,June,0
+G&A - Global Corporate Services,June,0
+G&A - Knowledge,June,0
+G&A - Legal Counsel,June,1
+G&A - Legal Operations,June,0
+G&A - People,June,1
+G&A - Policy,June,0
+G&A - Procurement Management,June,0
+G&A - Strategic Partnerships,June,0
+G&A - VMS,June,0
+R&D - Data,June,3
+R&D - Engineering,June,15
+R&D - Product,June,0
+S&M - Communication,June,0
+S&M - Growth,June,0
+S&M - Marketing,June,0
+S&M - Partnerships,June,1
+S&M - AMER Sales,June,3
+S&M - APAC Enterprise Sales,June,0
+S&M - APAC Sales,June,0
+S&M - APAC Sales Development,June,0
+S&M - Brazil Sales,June,0
+S&M - EMEA Enterprise Sales,June,0
+S&M - EMEA Sales,June,8
+S&M - EMEA Sales Development,June,6
+S&M - LATAM Sales Development,June,0
+S&M - NAM Enterprise Sales,June,0
+S&M - NAM Sales Development,June,1
+S&M - Product Line: Global Mobility Sales,June,3
+S&M - Product Line: Global Payroll Sales,June,1
+S&M - Product Line: HRIS Sales,June,0
+S&M - Product Line: PEO Sales,June,1
+S&M - Revenue Operations,June,0
+COGS - Customer Onboarding,July,5
+COGS - Customer Success,July,11
+COGS - Customer Support & Services,July,0
+COGS - Expansion Operations,July,0
+COGS - FinTech Operations,July,0
+COGS - Global Service Center,July,3
+COGS - HR Experience,July,0
+COGS - Immigration & Mobility,July,0
+COGS - Operational Excellence,July,0
+COGS - Payroll Implementation,July,0
+COGS - Payroll Operations,July,12
+G&A - Accounting,July,1
+G&A - Broker Services Management,July,0
+G&A - Business Analysis and Control,July,0
+G&A - Corporate Development,July,0
+G&A - Finance,July,1
+G&A - Compliance,July,0
+G&A - Global Corporate Services,July,0
+G&A - Knowledge,July,0
+G&A - Legal Counsel,July,1
+G&A - Legal Operations,July,1
+G&A - People,July,2
+G&A - Policy,July,0
+G&A - Procurement Management,July,1
+G&A - Strategic Partnerships,July,0
+G&A - VMS,July,0
+R&D - Data,July,0
+R&D - Engineering,July,13
+R&D - Product,July,7
+S&M - Communication,July,0
+S&M - Growth,July,0
+S&M - Marketing,July,0
+S&M - Partnerships,July,0
+S&M - AMER Sales,July,1
+S&M - APAC Enterprise Sales,July,1
+S&M - APAC Sales,July,3
+S&M - APAC Sales Development,July,0
+S&M - Brazil Sales,July,0
+S&M - EMEA Enterprise Sales,July,0
+S&M - EMEA Sales,July,4
+S&M - EMEA Sales Development,July,6
+S&M - LATAM Sales Development,July,0
+S&M - NAM Enterprise Sales,July,0
+S&M - NAM Sales Development,July,2
+S&M - Product Line: Global Mobility Sales,July,0
+S&M - Product Line: Global Payroll Sales,July,1
+S&M - Product Line: HRIS Sales,July,1
+S&M - Product Line: PEO Sales,July,1
+S&M - Revenue Operations,July,0
+COGS - Customer Onboarding,August,7
+COGS - Customer Success,August,3
+COGS - Customer Support & Services,August,0
+COGS - Expansion Operations,August,1
+COGS - FinTech Operations,August,0
+COGS - Global Service Center,August,6
+COGS - HR Experience,August,0
+COGS - Immigration & Mobility,August,0
+COGS - Operational Excellence,August,0
+COGS - Payroll Implementation,August,0
+COGS - Payroll Operations,August,5
+G&A - Accounting,August,0
+G&A - Broker Services Management,August,0
+G&A - Business Analysis and Control,August,0
+G&A - Corporate Development,August,0
+G&A - Finance,August,0
+G&A - Compliance,August,0
+G&A - Global Corporate Services,August,0
+G&A - Knowledge,August,0
+G&A - Legal Counsel,August,2
+G&A - Legal Operations,August,0
+G&A - People,August,0
+G&A - Policy,August,0
+G&A - Procurement Management,August,0
+G&A - Strategic Partnerships,August,0
+G&A - VMS,August,0
+R&D - Data,August,0
+R&D - Engineering,August,14
+R&D - Product,August,1
+S&M - Communication,August,0
+S&M - Growth,August,0
+S&M - Marketing,August,0
+S&M - Partnerships,August,1
+S&M - AMER Sales,August,2
+S&M - APAC Enterprise Sales,August,1
+S&M - APAC Sales,August,0
+S&M - APAC Sales Development,August,0
+S&M - Brazil Sales,August,0
+S&M - EMEA Enterprise Sales,August,0
+S&M - EMEA Sales,August,3
+S&M - EMEA Sales Development,August,1
+S&M - LATAM Sales Development,August,0
+S&M - NAM Enterprise Sales,August,1
+S&M - NAM Sales Development,August,2
+S&M - Product Line: Global Mobility Sales,August,0
+S&M - Product Line: Global Payroll Sales,August,0
+S&M - Product Line: HRIS Sales,August,0
+S&M - Product Line: PEO Sales,August,0
+S&M - Revenue Operations,August,0
+COGS - Customer Onboarding,September,7
+COGS - Customer Success,September,1
+COGS - Customer Support & Services,September,0
+COGS - Expansion Operations,September,0
+COGS - FinTech Operations,September,0
+COGS - Global Service Center,September,3
+COGS - HR Experience,September,0
+COGS - Immigration & Mobility,September,0
+COGS - Operational Excellence,September,0
+COGS - Payroll Implementation,September,0
+COGS - Payroll Operations,September,1
+G&A - Accounting,September,0
+G&A - Broker Services Management,September,0
+G&A - Business Analysis and Control,September,1
+G&A - Corporate Development,September,0
+G&A - Finance,September,0
+G&A - Compliance,September,0
+G&A - Global Corporate Services,September,0
+G&A - Knowledge,September,0
+G&A - Legal Counsel,September,1
+G&A - Legal Operations,September,0
+G&A - People,September,1
+G&A - Policy,September,0
+G&A - Procurement Management,September,1
+G&A - Strategic Partnerships,September,0
+G&A - VMS,September,0
+R&D - Data,September,0
+R&D - Engineering,September,15
+R&D - Product,September,2
+S&M - Communication,September,0
+S&M - Growth,September,2
+S&M - Marketing,September,0
+S&M - Partnerships,September,1
+S&M - AMER Sales,September,2
+S&M - APAC Enterprise Sales,September,0
+S&M - APAC Sales,September,0
+S&M - APAC Sales Development,September,0
+S&M - Brazil Sales,September,0
+S&M - EMEA Enterprise Sales,September,0
+S&M - EMEA Sales,September,5
+S&M - EMEA Sales Development,September,3
+S&M - LATAM Sales Development,September,0
+S&M - NAM Enterprise Sales,September,3
+S&M - NAM Sales Development,September,2
+S&M - Product Line: Global Mobility Sales,September,2
+S&M - Product Line: Global Payroll Sales,September,1
+S&M - Product Line: HRIS Sales,September,2
+S&M - Product Line: PEO Sales,September,1
+S&M - Revenue Operations,September,0
+COGS - Customer Onboarding,October,0
+COGS - Customer Success,October,0
+COGS - Customer Support & Services,October,0
+COGS - Expansion Operations,October,0
+COGS - FinTech Operations,October,0
+COGS - Global Service Center,October,3
+COGS - HR Experience,October,0
+COGS - Immigration & Mobility,October,0
+COGS - Operational Excellence,October,0
+COGS - Payroll Implementation,October,0
+COGS - Payroll Operations,October,9
+G&A - Accounting,October,1
+G&A - Broker Services Management,October,0
+G&A - Business Analysis and Control,October,0
+G&A - Corporate Development,October,0
+G&A - Finance,October,0
+G&A - Compliance,October,0
+G&A - Global Corporate Services,October,0
+G&A - Knowledge,October,0
+G&A - Legal Counsel,October,0
+G&A - Legal Operations,October,2
+G&A - People,October,0
+G&A - Policy,October,0
+G&A - Procurement Management,October,0
+G&A - Strategic Partnerships,October,0
+G&A - VMS,October,0
+R&D - Data,October,0
+R&D - Engineering,October,16
+R&D - Product,October,6
+S&M - Communication,October,0
+S&M - Growth,October,0
+S&M - Marketing,October,0
+S&M - Partnerships,October,1
+S&M - AMER Sales,October,2
+S&M - APAC Enterprise Sales,October,0
+S&M - APAC Sales,October,2
+S&M - APAC Sales Development,October,0
+S&M - Brazil Sales,October,0
+S&M - EMEA Enterprise Sales,October,0
+S&M - EMEA Sales,October,2
+S&M - EMEA Sales Development,October,1
+S&M - LATAM Sales Development,October,0
+S&M - NAM Enterprise Sales,October,2
+S&M - NAM Sales Development,October,3
+S&M - Product Line: Global Mobility Sales,October,0
+S&M - Product Line: Global Payroll Sales,October,0
+S&M - Product Line: HRIS Sales,October,0
+S&M - Product Line: PEO Sales,October,0
+S&M - Revenue Operations,October,0
+COGS - Customer Onboarding,November,0
+COGS - Customer Success,November,1
+COGS - Customer Support & Services,November,0
+COGS - Expansion Operations,November,0
+COGS - FinTech Operations,November,0
+COGS - Global Service Center,November,1
+COGS - HR Experience,November,0
+COGS - Immigration & Mobility,November,0
+COGS - Operational Excellence,November,0
+COGS - Payroll Implementation,November,0
+COGS - Payroll Operations,November,3
+G&A - Accounting,November,0
+G&A - Broker Services Management,November,0
+G&A - Business Analysis and Control,November,0
+G&A - Corporate Development,November,0
+G&A - Finance,November,0
+G&A - Compliance,November,0
+G&A - Global Corporate Services,November,0
+G&A - Knowledge,November,0
+G&A - Legal Counsel,November,1
+G&A - Legal Operations,November,0
+G&A - People,November,0
+G&A - Policy,November,0
+G&A - Procurement Management,November,0
+G&A - Strategic Partnerships,November,0
+G&A - VMS,November,0
+R&D - Data,November,0
+R&D - Engineering,November,14
+R&D - Product,November,0
+S&M - Communication,November,0
+S&M - Growth,November,0
+S&M - Marketing,November,0
+S&M - Partnerships,November,0
+S&M - AMER Sales,November,0
+S&M - APAC Enterprise Sales,November,0
+S&M - APAC Sales,November,0
+S&M - APAC Sales Development,November,0
+S&M - Brazil Sales,November,0
+S&M - EMEA Enterprise Sales,November,0
+S&M - EMEA Sales,November,1
+S&M - EMEA Sales Development,November,1
+S&M - LATAM Sales Development,November,0
+S&M - NAM Enterprise Sales,November,0
+S&M - NAM Sales Development,November,2
+S&M - Product Line: Global Mobility Sales,November,0
+S&M - Product Line: Global Payroll Sales,November,0
+S&M - Product Line: HRIS Sales,November,0
+S&M - Product Line: PEO Sales,November,0
+S&M - Revenue Operations,November,0
+COGS - Customer Onboarding,December,0
+COGS - Customer Success,December,0
+COGS - Customer Support & Services,December,0
+COGS - Expansion Operations,December,0
+COGS - FinTech Operations,December,0
+COGS - Global Service Center,December,2
+COGS - HR Experience,December,0
+COGS - Immigration & Mobility,December,0
+COGS - Operational Excellence,December,0
+COGS - Payroll Implementation,December,0
+COGS - Payroll Operations,December,0
+G&A - Accounting,December,1
+G&A - Broker Services Management,December,0
+G&A - Business Analysis and Control,December,0
+G&A - Corporate Development,December,0
+G&A - Finance,December,0
+G&A - Compliance,December,0
+G&A - Global Corporate Services,December,0
+G&A - Knowledge,December,0
+G&A - Legal Counsel,December,1
+G&A - Legal Operations,December,0
+G&A - People,December,0
+G&A - Policy,December,1
+G&A - Procurement Management,December,0
+G&A - Strategic Partnerships,December,0
+G&A - VMS,December,0
+R&D - Data,December,0
+R&D - Engineering,December,16
+R&D - Product,December,0
+S&M - Communication,December,0
+S&M - Growth,December,0
+S&M - Marketing,December,0
+S&M - Partnerships,December,0
+S&M - AMER Sales,December,0
+S&M - APAC Enterprise Sales,December,0
+S&M - APAC Sales,December,0
+S&M - APAC Sales Development,December,1
+S&M - Brazil Sales,December,0
+S&M - EMEA Enterprise Sales,December,0
+S&M - EMEA Sales,December,0
+S&M - EMEA Sales Development,December,0
+S&M - LATAM Sales Development,December,0
+S&M - NAM Enterprise Sales,December,0
+S&M - NAM Sales Development,December,0
+S&M - Product Line: Global Mobility Sales,December,0
+S&M - Product Line: Global Payroll Sales,December,0
+S&M - Product Line: HRIS Sales,December,0
+S&M - Product Line: PEO Sales,December,0
+S&M - Revenue Operations,December,0
