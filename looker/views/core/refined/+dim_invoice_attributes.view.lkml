@@ -7,7 +7,6 @@ view: +dim_invoice_attributes {
 ##################
 
   dimension: is_paid_on_time {
-    group_label: "»Parent invoice dimensions"
     type: yesno
     sql: case when ${days_paid_before_due} >= 0 then true else false end ;;
     description: "Payment initiated before < first_due_date (min due_date of child invoices)"
@@ -52,6 +51,30 @@ view: +dim_invoice_attributes {
           else 0
         end;;
     drill_fields: [fact_invoices.detail*]
+  }
+
+  measure: count_perfectly_paid_invoices {
+    description: "Count of paid parent invoices that: automated, paid on-time and with actual amount = payment amount"
+    type: count_distinct
+    sql: ${invoice_id};;
+    filters: [is_perfectly_paid_parent_invoice: "yes"]
+    drill_fields: [fact_invoices.detail*]
+  }
+
+  measure: pct_perfectly_paid_invoices {
+    type: number
+    sql: DIV0(${count_perfectly_paid_invoices}, ${count});;
+    drill_fields: [fact_invoices.detail*]
+    value_format_name: percent_1
+    description: "% of paid parent invoices that: automated, paid on-time and with actual amount = payment amount"
+  }
+
+  measure: pct_on_time_paid_invoices {
+    type: number
+    sql: DIV0(${count_not_late_paid}, ${count});;
+    drill_fields: [fact_invoices.detail*]
+    value_format_name: percent_1
+    description: "% of paid parent invoices that paid on-time"
   }
 
 

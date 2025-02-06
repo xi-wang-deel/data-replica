@@ -183,6 +183,20 @@ view: dim_invoice_attributes {
     value_format: "0"
   }
 
+  dimension: is_paid_with_correct_amount {
+    group_label: "»Parent invoice dimensions"
+    type: yesno
+    sql: ${TABLE}."IS_PAID_WITH_CORRECT_AMOUNT" ;;
+    description: "Invoice paid with correct amount (actual_amount_paid is null)"
+  }
+
+  dimension: is_perfectly_paid_parent_invoice {
+    group_label: "»Parent invoice dimensions"
+    type: yesno
+    sql: ${TABLE}."IS_PERFECTLY_PAID_PARENT_INVOICE" ;;
+    description: "Perfectly paid parent invoice = automated (automation_rule_id > 0 or -202), paid on time (money received at < due_date) and with correct amount (actual_amount_paid is null)"
+  }
+
   dimension_group: first_due {
     type: time
     timeframes: [
@@ -211,6 +225,16 @@ view: dim_invoice_attributes {
     ]
     sql: ${TABLE}."FIRST_CHILD_DUE_DATE" ;;
     description: "Min child invoice due date for the parent invoice"
+  }
+
+  ##################
+  #---MEASURES---#
+  ##################
+
+  measure: count {
+    description: "Count of invoices"
+    type: count
+    drill_fields: [fact_invoices.detail*]
   }
 
 #}
