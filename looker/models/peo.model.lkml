@@ -172,4 +172,11 @@ explore: peo_contracts {
     sql_on: ${peo_contracts.peo_contract_id} = ${fact_peo_payslip_generation_requests.peo_contract_id} ;;
   }
 
+  join: peo_variable_compensation {
+    from: peo_variable_compensation
+    view_label: "PEO Variable Compensation"
+    relationship: one_to_many
+    sql_on: ${peo_contracts.peo_contract_id} = ${peo_variable_compensation.peo_contract_id} ;;
+  }
+
 }

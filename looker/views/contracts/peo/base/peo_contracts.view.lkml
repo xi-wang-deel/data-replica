@@ -1253,6 +1253,18 @@ view: peo_contracts {
     sql: ${TABLE}.status_completed_at ;;
   }
 
+  dimension_group: step_sign_up_completed {
+    type: time
+    timeframes: [
+      date,
+      month,
+      week
+    ]
+    group_label: "Status"
+    description: "Timestamp when contract completed sign-up onboarding step"
+    sql: ${TABLE}.sign_up_date ;;
+  }
+
   dimension_group: step_additional_details_completed {
     type: time
     timeframes: [

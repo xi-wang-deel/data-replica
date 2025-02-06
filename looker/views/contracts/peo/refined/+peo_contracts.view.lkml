@@ -27,6 +27,32 @@ view: +peo_contracts {
     default_value: "Date"
   }
 
+  parameter: event_transition_type {
+    type: string
+    label: "Event Transition Type"
+    allowed_value: {
+      label: "Invitation to Sign Up"
+      value: "invitation_to_sign_up"
+    }
+    allowed_value: {
+      label: "Sign Up to Additional Docs"
+      value: "sign_up_to_additional_docs"
+    }
+    allowed_value: {
+      label: "Sign Up to Compliance Docs"
+      value: "sign_up_to_compliance_docs"
+    }
+    allowed_value: {
+      label: "Sign Up to Bank Details"
+      value: "sign_up_to_bank_details"
+    }
+    allowed_value: {
+      label: "Contract Creation to Activation"
+      value: "contract_creation_to_activation"
+    }
+    default_value: "invitation_to_sign_up"
+  }
+
 #}
 
 ############
@@ -148,6 +174,40 @@ view: +peo_contracts {
     description: "Product code list"
   }
 
+  dimension: event_transition_days {
+    type: number
+    group_label: "Onboarding metrics"
+    label: "Event Transition Days"
+    sql:
+    CASE
+      WHEN {% parameter event_transition_type %} = 'invitation_to_sign_up'
+        THEN datediff('day', ${invitation_email_sent_date}, ${step_sign_up_completed_date})
+      WHEN {% parameter event_transition_type %} = 'sign_up_to_additional_docs'
+        THEN datediff('day', ${step_sign_up_completed_date}, ${step_additional_details_completed_date})
+      WHEN {% parameter event_transition_type %} = 'sign_up_to_compliance_docs'
+        THEN datediff('day', ${step_sign_up_completed_date}, ${qle_compliance_doc_submitted_at_date})
+      WHEN {% parameter event_transition_type %} = 'sign_up_to_bank_details'
+        THEN datediff('day', ${step_sign_up_completed_date}, ${step_bank_details_completed_date})
+      WHEN {% parameter event_transition_type %} = 'contract_creation_to_activation'
+        THEN datediff('day', ${created_date}, ${activated_at_date})
+      ELSE NULL
+    END ;;
+  }
+
+  dimension: event_transition_bucket {
+    type: string
+    group_label: "Onboarding metrics"
+    label: "Event Transition Bucket"
+    sql:
+    CASE
+      WHEN ${event_transition_days} IS NULL THEN 'Pending Finalization'
+      WHEN ${event_transition_days} <= 7 THEN '0-7 days'
+      WHEN ${event_transition_days} <= 14 THEN '7-14 days'
+      WHEN ${event_transition_days} <= 30 THEN '14-30 days'
+      ELSE '30+ days'
+    END ;;
+  }
+
 #}
 
 #################
@@ -233,49 +293,64 @@ view: +peo_contracts {
     description: "Average days from PEO enabled to first PEO Contract created"
   }
 
-  measure: avg_days_invitation_sent_to_additional_docs {
+  measure: avg_days_invitation_sent_to_sign_up {
     type: average
     group_label: "Onboarding metrics"
-    label: "Avg days from EE invitation to additional docs submitted"
-    sql: datediff('day',${invitation_email_sent_date},${step_additional_details_completed_date}) ;;
+    label: "Avg days from EE invitation to sign-up date"
+    sql: datediff('day',${invitation_email_sent_date},${step_sign_up_completed_date}) ;;
     filters: [
 
-        invitation_email_sent_date: "NOT NULL",
+      invitation_email_sent_date: "NOT NULL",
+      step_sign_up_completed_date: "NOT NULL"
+    ] #product_code_list: "~PEO",
+    value_format_name: decimal_2
+    drill_fields: [detail*]
+    description: "Average days from EE invitation to the sign-up date of the contract"
+  }
+
+  measure: avg_days_step_sign_up_date_to_additional_docs {
+    type: average
+    group_label: "Onboarding metrics"
+    label: "Avg days from sign-up date to additional docs submitted"
+    sql: datediff('day',${step_sign_up_completed_date},${step_additional_details_completed_date}) ;;
+    filters: [
+
+        step_sign_up_completed_date: "NOT NULL",
         step_additional_details_completed_date: "NOT NULL"
     ] #product_code_list: "~PEO",
     value_format_name: decimal_2
     drill_fields: [detail*]
-    description: "Average days from EE invitation to additional docs submitted"
+    description: "Average days from sign-up date to additional docs submitted"
   }
 
-  measure: avg_days_invitation_sent_to_compliance_docs {
+  measure: avg_days_sign_up_date_to_compliance_docs {
     type: average
     group_label: "Onboarding metrics"
-    label: "Avg days from EE invitation to compliance docs submitted"
-    sql: datediff('day',${invitation_email_sent_date},${qle_compliance_doc_submitted_at_date}) ;;
+    label: "Avg days from sign-up date to compliance docs submitted"
+    sql: datediff('day',${step_sign_up_completed_date},${qle_compliance_doc_submitted_at_date}) ;;
     filters: [
 
-      invitation_email_sent_date: "NOT NULL",
+      step_sign_up_completed_date: "NOT NULL",
       qle_compliance_doc_submitted_at_date: "NOT NULL"
     ] #product_code_list: "~PEO",
     value_format_name: decimal_2
     drill_fields: [detail*]
-    description: "Average days from EE invitation to compliance docs submitted"
+    description: "Average days from sign-up date to compliance docs submitted"
   }
 
-  measure: avg_days_invitation_sent_to_bank_details {
+  measure: avg_days_sign_up_date_to_bank_details {
     type: average
     group_label: "Onboarding metrics"
-    label: "Avg days from EE invitation to bank details completed"
-    sql: datediff('day',${invitation_email_sent_date},${step_bank_details_completed_date}) ;;
+    label: "Avg days from sign-up date to bank details completed"
+    sql: datediff('day',${step_sign_up_completed_date},${step_bank_details_completed_date}) ;;
     filters: [
 
-      invitation_email_sent_date: "NOT NULL",
+      step_sign_up_completed_date: "NOT NULL",
       step_bank_details_completed_date: "NOT NULL"
     ] #product_code_list: "~PEO",
     value_format_name: decimal_2
     drill_fields: [detail*]
-    description: "Average days from EE invitation to bank details completed"
+    description: "Average days from sign-up date to bank details completed"
   }
 
   measure: avg_days_contract_created_to_contract_activated {
@@ -293,49 +368,64 @@ view: +peo_contracts {
     description: "Average days from contract creation to activation"
   }
 
-  measure: median_days_invitation_sent_to_additional_docs {
+  measure: median_days_invitation_sent_to_sign_up {
     type: median
     group_label: "Onboarding metrics"
-    label: "Median days from EE invitation to additional docs submitted"
-    sql: datediff('day',${invitation_email_sent_date},${step_additional_details_completed_date}) ;;
+    label: "Median days from EE invitation to sign-up date"
+    sql: datediff('day',${invitation_email_sent_date},${step_sign_up_completed_date}) ;;
     filters: [
 
       invitation_email_sent_date: "NOT NULL",
+      step_sign_up_completed_date: "NOT NULL"
+    ] #product_code_list: "~PEO",
+    value_format_name: decimal_2
+    drill_fields: [detail*]
+    description: "Median days from EE invitation to the sign up date of the contract"
+  }
+
+  measure: median_days_sign_up_date_to_additional_docs {
+    type: median
+    group_label: "Onboarding metrics"
+    label: "Median days from sign-up date to additional docs submitted"
+    sql: datediff('day',${step_sign_up_completed_date},${step_additional_details_completed_date}) ;;
+    filters: [
+
+      step_sign_up_completed_date: "NOT NULL",
       step_additional_details_completed_date: "NOT NULL"
     ] #product_code_list: "~PEO",
     value_format_name: decimal_2
     drill_fields: [detail*]
-    description: "Median days from EE invitation to additional docs submitted"
+    description: "Median days from sign-up date to additional docs submitted"
   }
 
-  measure: median_days_invitation_sent_to_compliance_docs {
+  measure: median_days_sign_up_date_to_compliance_docs {
     type: median
     group_label: "Onboarding metrics"
-    label: "Median days from EE invitation to compliance docs submitted"
-    sql: datediff('day',${invitation_email_sent_date},${qle_compliance_doc_submitted_at_date}) ;;
+    label: "Median days from sign-up date to compliance docs submitted"
+    sql: datediff('day',${step_sign_up_completed_date},${qle_compliance_doc_submitted_at_date}) ;;
     filters: [
 
-      invitation_email_sent_date: "NOT NULL",
+      step_sign_up_completed_date: "NOT NULL",
       qle_compliance_doc_submitted_at_date: "NOT NULL"
     ] #product_code_list: "~PEO",
     value_format_name: decimal_2
     drill_fields: [detail*]
-    description: "Median days from EE invitation to compliance docs submitted"
+    description: "Median days from sign-up date to compliance docs submitted"
   }
 
-  measure: median_days_invitation_sent_to_bank_details {
+  measure: median_days_sign_up_date_to_bank_details {
     type: median
     group_label: "Onboarding metrics"
-    label: "Median days from EE invitation to bank details completed"
-    sql: datediff('day',${invitation_email_sent_date},${step_bank_details_completed_date}) ;;
+    label: "Median days from sign-up date to bank details completed"
+    sql: datediff('day',${step_sign_up_completed_date},${step_bank_details_completed_date}) ;;
     filters: [
 
-      invitation_email_sent_date: "NOT NULL",
+      step_sign_up_completed_date: "NOT NULL",
       step_bank_details_completed_date: "NOT NULL"
     ] #product_code_list: "~PEO",
     value_format_name: decimal_2
     drill_fields: [detail*]
-    description: "Median days from EE invitation to bank details completed"
+    description: "Median days from sign-up date to bank details completed"
   }
 
   measure: median_days_contract_created_to_contract_activated {
