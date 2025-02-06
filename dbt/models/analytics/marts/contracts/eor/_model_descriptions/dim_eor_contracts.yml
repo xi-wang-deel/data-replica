@@ -5088,3 +5088,7 @@ models:
       - name: worker_middle_name
         description: |
           {{ doc("stg_deel_public__profile__middle_name") }}
+
+      - name: employee_agreement_sent_at
+        description: |
+          {{ doc("stg_deel_public__eor_contracts__employee_agreement_sent_at") }}

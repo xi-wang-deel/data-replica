@@ -87,6 +87,7 @@ with final as (
         healthallowancerealized as health_allowance_realized,
         healthinsuranceamountrealized as health_insurance_amount_realized,
         healthinsurancelastingestat as health_insurance_last_ingest_at,
+        employeeagreementsentat as employee_agreement_sent_at,
 
         iff(was_migrated_to_gp = true, coalesce(migrated_at, updatedat), null) as migrated_to_gp_at,
         resubmitted_at,

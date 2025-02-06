@@ -262,3 +262,7 @@ This column provides a description of the work arrangement, with a maximum lengt
 {% docs stg_deel_public__eor_contracts__ea_template_instance_id %}
 Unique identifier of the instance of the EA Template used for the contract
 {% enddocs %}
+
+{% docs stg_deel_public__eor_contracts__employee_agreement_sent_at %}
+Indicates when EA (Employee Agreement) was sent and available for signing
+{% enddocs %}

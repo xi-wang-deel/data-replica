@@ -526,6 +526,7 @@ final as (
         ec.is_early_invoice_enabled,
         ec.work_arrangement,
         ec.work_arrangement_description,
+        ec.employee_agreement_sent_at,
 
         -- SOW Data
         es.effective_date as sow_effective_date,
