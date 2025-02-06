@@ -30,7 +30,11 @@ with final as (
             when
                 sql_logic like '%like%'
                 then concat('or tag like ', regexp_substr(regexp_replace(sql_logic, '_''', ''''), 'tag like (.*)', 1, 1, 'i', 1))
-        end as sql_key --creating sql_key clause that will be used in a macro to iterate over each row and see if the conditions are met
+        end as sql_key, --creating sql_key clause that will be used in a macro to iterate over each row and see if the conditions are met
+        coalesce(surface_to_snowflake, false) as is_surfaced_to_snowflake,
+        coalesce(include_min_timestamp, false) as is_min_timestamp_calculated,
+        coalesce(include_max_timestamp, false) as is_max_timestamp_calculated,
+        coalesce(include_user_id, false) as is_user_id_calculated
 
     from
         {{ source('google_sheets', 'data_zendesk_manual_mappings_repository_events') }}

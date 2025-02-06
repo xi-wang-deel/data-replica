@@ -79,8 +79,7 @@ zd_tickets as (
         t.is_tagged_dsat,
 
         t.created_at,
-        t.csat_inserted_at,
-        t.tag_agent_csat_at
+        t.csat_inserted_at
     from {{ ref('int_zendesk_support_deel__tickets') }} as t
 ),
 

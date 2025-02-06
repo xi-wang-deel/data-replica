@@ -212,13 +212,7 @@ select
     t.via_source_from_id,
     t.sunshine_user_id,
     t.sunshine_conversation_id,
-    --     t.ex_escalated_ticket_id,
     t.escalated_from_ticket_id,
-    --     t.fin_crime_escalated_ticket_id,
-    --     t.payroll_escalated_ticket_id,
-    --     t.legal_escalated_ticket_id,
-    --     t.mobility_escalated_ticket_id,
-    --     t.global_payroll_escalated_ticket_id,
     t.escalated_side_ticket_id,
     t.escalator_user_id,
     t.side_ticket_id,
@@ -227,7 +221,6 @@ select
     t.quote_contract_id,
     t.internal_request_original_ticket_id,
     t.csat_owner_agent_id,
-    t.first_proactive_call_assignee_id,
     rpt.requester_previous_ticket_id,
     coalesce(movements_from_orig.orig_root_ticket_id, movements_to_linked.linked_root_ticket_id, t.ticket_id) as root_ticket_id,
     coalesce(req.profile_organization_id, t.ticket_linked_organization_id) as deel_organization_id,
@@ -262,10 +255,7 @@ select
     t.why_did_the_user_reach_out,
     t.internal_help_reason,
     t.timezone,
-    t.pod_priority_case,
     t.all_tags_aggregated,
-    t.handoff_destination,
-    --     t.platform_internally_escalated_to,
     t.first_group_ever,
     t.first_group_category_ever,
     t.second_group_ever,
@@ -315,7 +305,6 @@ select
     t.g2n_have_you_been_overpaid_or_underpaid,
     t.escalation_decline_reason,
 
-    t.first_proactive_call_assignee_name,
     feedback_agent.name as agent_filling_ticket_name,
     feedback_agent.support_team_lead as agent_filling_ticket_team,
     feedback_agent.pod_affiliation as agent_filling_ticket_pod,
@@ -363,7 +352,6 @@ select
     metric.next_reply_time_sla_name,
     metric.periodic_update_time_sla_name,
     metric.resolution_time_sla_name,
-    escalated_from.handoff_destination as escalated_ticket_handoffed_to,
     escalated_from.priority as ticket_escalated_from_priority,
     rpt.requester_previous_ticket_recipient_email,
     case
@@ -374,22 +362,6 @@ select
         when t.form_name = 'Support Internal requests' and submitter.role = 'agent'
             then submitter.pod_affiliation
     end as internal_help_requester_pod,
-    case
-        when
-            t.has_autoclosed_tag = false
-            and (t.custom_root_cause_support != 'other__random/spam__random/spam' or t.custom_root_cause_support is null)
-            and t.last_group_category_ever in ('L1 Support', 'L2 Support')
-            and t.is_cx_escalated is null
-            and t.form_name != 'Support Internal requests' -- filter out internal help tickets
-            then 'L1'
-        when
-            t.has_autoclosed_tag = false
-            and inbound_or_outbound = 'inbound' -- is inbound by default
-            and (t.custom_root_cause_support != 'other__random/spam__random/spam' or t.custom_root_cause_support is null)
-            and t.last_group_category_ever not in ('L1 Support', 'L2 Support')
-            and t.tags_escalated_from_support = true
-            then 'L2'
-    end as ticket_absorbed_by,
 
     -- New escalation metrics
     coalesce(movements_from_orig.direct_escalations_from_ticket, 0) as direct_escalations,
@@ -491,44 +463,18 @@ select
     -- Booleans
     t.brand_is_active,
     t.brand_is_default,
-    t.tag_poa,
-    t.tag_advance,
-    t.tag_eor_quote,
-    t.tag_eor_amendment,
-    t.tag_eor_quote_and_amendment,
-    t.tags_to_exclude_for_cx,
-    t.tags_non_responsive,
     t.tags_escalated_from_support,
     t.tags_deescalate_to_support,
-    t.tags_tier_1,
-    t.tags_tier_2,
-    t.tags_strategic,
-    t.tags_admin_vip,
-    t.tags_admin_reduced_trust,
-    t.tags_client_profiletype,
-    t.tags_employee_profiletype,
-    t.tags_contractor_profiletype,
-    t.is_tagged_email_ticket,
     t.is_tagged_support_ticket,
-    t.is_allow_channelback,
     t.has_incidents,
     t.is_public,
     t.is_jira_active,
     t.is_norah,
-    t.is_norah_spam,
-    t.is_csm_email,
-    t.is_slack_norah,
     t.is_cx_escalated,
-    t.is_cx_escalated_to_fincrime,
-    t.is_cx_escalated_to_fintech,
     t.is_cx_escalated_to_ex,
     t.is_cx_escalated_to_external_teams,
-    t.is_cx_escalated_to_sales,
-    t.is_cx_escalated_to_csm,
-    t.is_cx_escalated_to_payroll,
     t.is_cx_escalated_to_techops,
     t.is_cx_escalated_to_jira,
-    t.is_cx_escalated_to_dlocal,
     t.is_cx_escalated_to_mobility,
     t.is_isaac,
     t.is_layla,
@@ -536,36 +482,19 @@ select
     t.is_core_pod,
     t.is_country_pod,
     t.is_reviews_pod,
-    t.is_long_hold_exit,
-    t.is_reopened_by_jira_update,
     t.has_tag_client_churn_risk,
     t.has_tag_csm_to_call_client_or_request_to_call_client,
     t.has_tag_upset_client,
-    t.has_tag_reviews_no_response_from_user,
-    t.has_tag_dsat_no_involvement,
-    t.has_tag_dsat_remediation,
-    t.has_tag_country_l2_escalated,
-    t.has_tag_l1_escalated_to_l2_support,
     t.is_fastlane_approved,
     t.is_fastlane_declined,
-    t.tags_l2_misescalated,
     t.tags_l2_confirmed,
-    t.tags_frt_is_breached,
     t.ticket_linked_organization_id,
     t.is_paygroup_tag_in_admin,
     t.tags_escalated_to_phone_support,
-    t.tags_2fa_call_back,
-    t.tags_enterprise,
     t.ih_reason_coaching_opportunity,
     t.ih_reason_enablement_opportunity,
     t.incorrect_level_raise_reason,
     t.tagged_pod,
-    t.is_handoff_breached,
-    t.is_internally_breached,
-    t.is_externally_breached,
-    t.is_extendedly_breached,
-    t.is_l2_handoff_confirmed,
-    t.was_first_assigned_to_platform_and_internally_escalated,
     t.was_manager_involved,
     t.is_the_employee_client_flagging_a_delay_or_error_on_a_payslip_or_payment,
     t.can_be_handled_by_the_support_team,
@@ -575,9 +504,6 @@ select
     iff(t.eor_quote_decision ilike '%approved%', true, false) as is_eor_quote_approved,
     iff(t.tags_deescalate_to_support = true or jira.was_incorrectly_escalated = 'true', true, false) as was_incorrectly_escalated,
     ab.enduser_abandoned_after_5m_frt,
-    case
-        when t.handoff_destination is not null and t.last_handoff_at < (current_timestamp() - interval '27 hours') and tsd.hold_status_duration_hours > 24 then true   --27hs cause of GMT time
-    end as is_delayed_handoff,
     case
         when
             t.form_name = 'Support Internal requests'
@@ -599,14 +525,8 @@ select
     t.has_autoclosed_tag,
     t.has_ai_sentiment_tag,
     t.has_negative_sentiment_tag,
-    t.has_tag_l2_slack_consult,
-    t.has_smb_pooled_scale_tag,
-    t.has_pooled_scale_tx_to_support_tag,
-    t.has_smb_tag,
     t.has_l1_voice_mail_tag,
     t.has_scheduled_call_tag,
-    t.has_cx_transfer_to_another_pod_tag,
-    t.is_tagged_proactive_call_incident as has_proactive_call_incident,
     t.tags_variance_used as is_variance_used,
     iff(t.tags_variance_used, coalesce(t.tags_variance_reason_unclear, false), null) as is_variance_reason_unclear,
     rpt.requester_previous_ticket_has_autoclosed_tag,
@@ -632,24 +552,10 @@ select
     t.due_at,
     t.updated_at,
     t.max_escalated_at, --This has all Escalations Stamps
-    t.claimed_at,
-    t.slack_consult_escalated_at,
-    t.tag_l1_escalated_to_l2_support_at,
     t.first_assigned_at,
     t.last_handoff_at,   --- For SOP L2 only
-    t.escalated_to_fintech_at,
-    t.tag_handoff_breach_at,
-    t.tag_internal_breach_at,
-    t.tag_external_breach_at,
-    t.tag_extended_breach_at,
-    t.tag_platform_project_at,
-    t.tag_dsat_no_involvement_at,
-    t.tag_dsat_remediation_at,
-    t.tag_l1_incorrect_level_raise_at,
-    t.tag_escalated_to_phone_support_at,
     t.tag_l1_incident_at,
     t.tag_l1_incident_reviewed_at,
-    t.tag_proactive_call_incident_at as proactive_call_incident_at,
     rpt.requester_previous_ticket_created_at,
     movements_from_orig.first_escalated_at,
     comments.first_public_comment_created_at,
@@ -681,8 +587,6 @@ select
     comments.agent_comments_list,
     comments.requester_comments_list,
     comments.all_comments_list
-
-
 
 from
     zd_tickets as t

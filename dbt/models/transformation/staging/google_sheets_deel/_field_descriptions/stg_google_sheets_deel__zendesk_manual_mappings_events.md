@@ -1,5 +1,4 @@
-
-# stg_google_sheets_deel__zendesk_manual_mappings__events
+# stg_google_sheets_deel__zendesk_manual_mappings_events
 
 {% docs stg_google_sheets_deel_zendesk_manual_mappings_events__event_name %}
 Event mapped in the gsheet to a set of tags, groups or specific requesters: https://docs.google.com/spreadsheets/d/1ZA56IbtdAiCIRFR6Ccp7Y_2FO7UyZFP0EKVqXlDp6gU/edit#gid=41009353
@@ -67,4 +66,23 @@ SQL Logic used in the manual mapping for each row.
 
 {% docs stg_google_sheets_deel_zendesk_manual_mappings_events__sql_key %}
 SQL key used in the manual mapping for each row.
+{% enddocs %}
+
+{% docs stg_google_sheets_deel_zendesk_manual_mappings_events__is_surfaced_to_snowflake %}
+TRUE if the tag event should be surfaced to Snowflake. This will be false in the cases where we've deprecated certain tag events.
+{% enddocs %}
+
+{% docs stg_google_sheets_deel_zendesk_manual_mappings_events__is_min_timestamp_calculated %}
+TRUE if the tag event should have the min timestamp calculated. This is the timestamp when this tag was first added.
+In most cases, this isn't necessary and therefore this will be false.
+{% enddocs %}
+
+{% docs stg_google_sheets_deel_zendesk_manual_mappings_events__is_max_timestamp_calculated %}
+TRUE if the tag event should have the max timestamp calculated. This is the timestamp when this tag was last added.
+In most cases, this isn't necessary and therefore this will be false.
+{% enddocs %}
+
+{% docs stg_google_sheets_deel_zendesk_manual_mappings_events__is_user_id_calculated %}
+TRUE if the tag event should have the user_id of the person who first added the tag.
+In most cases, this isn't necessary and therefore this will be false.
 {% enddocs %}

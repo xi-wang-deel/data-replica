@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_google_sheets_deel__zendesk_manual_mappings_events
+    config:
+      group: ops
     description: |
       Data Owner: Javier Gamboa
 
@@ -81,3 +83,19 @@ models:
       - name: sql_key
         description: |
           {{ doc("stg_google_sheets_deel_zendesk_manual_mappings_events__sql_key") }}
+
+      - name: is_surfaced_to_snowflake
+        description: |
+          {{ doc("stg_google_sheets_deel_zendesk_manual_mappings_events__is_surfaced_to_snowflake") }}
+
+      - name: is_min_timestamp_calculated
+        description: |
+          {{ doc("stg_google_sheets_deel_zendesk_manual_mappings_events__is_min_timestamp_calculated") }}
+
+      - name: is_max_timestamp_calculated
+        description: |
+          {{ doc("stg_google_sheets_deel_zendesk_manual_mappings_events__is_max_timestamp_calculated") }}
+
+      - name: is_user_id_calculated
+        description: |
+          {{ doc("stg_google_sheets_deel_zendesk_manual_mappings_events__is_user_id_calculated") }}
