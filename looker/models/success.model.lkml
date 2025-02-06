@@ -334,6 +334,11 @@ explore: cs_tech_stack {
   view_label: ">> 1.0. CS Tech Stack"
 }
 
+explore: cs_workforce_management {
+  label: "[IN DEVELOPMENT] CS Workforce Management"
+  view_label: ">> 1.0. CS Workforce Management"
+}
+
 explore: cs_engagement {
   label: "[IN DEVELOPMENT] CS Engagement"
   view_label: "CS Engagement"
