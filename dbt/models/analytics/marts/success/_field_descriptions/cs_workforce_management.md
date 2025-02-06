@@ -1,7 +1,7 @@
 # cs_workforce_management
 
 {% docs cs_workforce_management__unique_key %}
-Unique key of the model, granular to reporting month & CSM ID.
+Unique key of the model, granular to Reporting Month & CSM ID.
 {% enddocs %}
 
 {% docs cs_workforce_management__csm_id %}
@@ -37,7 +37,7 @@ CSM main segment adjusted to contain only the level for organizations in North A
 {% enddocs %}
 
 {% docs cs_workforce_management__organization_count %}
-Number of organizations managed by the CSM at the reporting date.
+Number of organizations managed by the CSM at the Reporting Month.
 {% enddocs %}
 
 {% docs cs_workforce_management__csm_product_factor %}
