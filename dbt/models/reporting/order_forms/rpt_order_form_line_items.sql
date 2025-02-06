@@ -475,7 +475,7 @@ final as (
 
         date_trunc(month, current_date()) between committed_revenue_start_month and committed_revenue_end_month as is_committed_revenue_now,
 
-        iff(is_recurring, total_amount / product_duration_months, 0) as committed_monthly_recurring_revenue,
+        iff(is_recurring, div0(total_amount, product_duration_months), 0) as committed_monthly_recurring_revenue,
         committed_monthly_recurring_revenue * 12 as committed_annual_recurring_revenue,
         iff(is_recurring, total_amount, 0) as committed_recurring_revenue,
         iff(is_recurring, 0, total_amount) as committed_one_time_revenue,

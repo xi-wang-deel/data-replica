@@ -152,3 +152,4 @@ final as (
 
 select *
 from final
+where unique_key != '36f93164b7c9799140e00dfc3f3a5cc6'
