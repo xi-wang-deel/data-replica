@@ -4,7 +4,8 @@
     materialized = 'view',
     schema = 'deel_gp_integration',
     unique_key = 'synced_entity_id',
-    tags = ['hourly']
+    tags = ['hourly'],
+    enabled = False
 ) }}
 
 
