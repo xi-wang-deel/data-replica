@@ -12,8 +12,8 @@
 with
 
 int_salesforce_accounts_monthly as (
-    select 
-        date_trunc(month,isad.partition_date) as reporting_month,
+    select
+        date_trunc(month, isad.partition_date) as reporting_month,
         isad.partition_date as reporting_date,
         isad.account_id,
         isad.organization_id,
@@ -24,13 +24,13 @@ int_salesforce_accounts_monthly as (
         /*
         inner join {{ ref('dim_date') }} as dd
             -- we want the last day of the month
-            on 
+            on
                 isad.partition_date = dd.date
                 and dd.is_month_last_day_or_now
         --*/
-        
+
     where
-        isad.partition_date = date_trunc(month,isad.partition_date)
+        isad.partition_date = date_trunc(month, isad.partition_date)
 ),
 
 organization_monthly as (
@@ -41,11 +41,11 @@ organization_monthly as (
         lower(bo.name) as organization_name,
         lower(ch.csm_client_segment_gc) as csm_segment,
         isam.account_csm_id as csm_id,
-        isud.name as csm_name,
-        lower(isud.email) as csm_email,
-        lower(isud.region) as csm_region,
-        lower(isud.sub_region) as csm_sub_region,
-        lower(isud.manager) as csm_manager_name,
+        sud.name as csm_name,
+        lower(sud.email) as csm_email,
+        lower(sud.region) as csm_region,
+        lower(sud.sub_region) as csm_sub_region,
+        sud.manager_name as csm_manager_name,
         lower(bo.account_owner_region) as account_owner_region,
         lower(bo.account_owner_sub_region) as account_owner_sub_region,
         sum(iocm.active_peo_contracts) as count_peo_contracts_active,
@@ -67,13 +67,13 @@ organization_monthly as (
                 isam.reporting_date = ch.partition_date
                 and isam.organization_id = ch.organization_id_2_gc
                 and lower(ch.csm_client_segment_gc) in ('ent l1', 'ent l2', 'ent l3', 'mm l1', 'mm l2', 'mm l3', 'smb l1', 'smb l2', 'smb l3')
-        inner join {{ ref('int_salesforce_users_daily') }} as isud
+        inner join {{ ref('salesforce_users_daily') }} as sud
             on
-                isam.reporting_date = isud.partition_date
-                and isam.account_csm_id = isud.user_id
-                and isud.is_currently_active
-                and not isud.is_manager
-                and coalesce(lower(isud.name), 'null') not in ('scaled pooled', 'csm team', 'null')
+                isam.reporting_date = sud.partition_date
+                and isam.account_csm_id = sud.user_id
+                and sud.is_currently_active
+                and not sud.is_manager
+                and coalesce(lower(sud.name), 'null') not in ('scaled pooled', 'csm team', 'null')
 
     where
         isam.account_csm_id is not null
@@ -165,8 +165,8 @@ csm_daily_enriched as (
         om.csm_manager_name,
         acms.csm_main_segment,
         case
-            when csm_sub_region_final = 'nam' then csm_main_segment
-            else right(csm_main_segment, 2)
+            when csm_sub_region_final = 'nam' then acms.csm_main_segment
+            else right(acms.csm_main_segment, 2)
         end as csm_main_segment_adjusted,
         acpf.csm_product_factor,
         count(distinct om.organization_id) as organization_count,
@@ -216,7 +216,7 @@ calculation as (
         t.segment_weight,
         t.ideal_book_size_usd,
         t.pushing_book_size_usd,
-        t.extreme_book_size_usd,
+        t.extreme_book_size_usd
         --cde.organization_count * t.segment_weight as workload_org_count,
         --cde.csm_product_factor * t.segment_weight as workload_org_count_product_weight,
         --cde.csm_book_size_usd / t.ideal_book_size_usd as workload_arr_ideal_book_size,
