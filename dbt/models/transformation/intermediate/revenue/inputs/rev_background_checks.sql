@@ -1,4 +1,4 @@
--- rev_background_checks.sqL
+-- rev_background_checks.sql
 
 {{ config(
     materialized = 'table',
@@ -43,6 +43,7 @@ invoice as (--handling small transformation to get contract_oid by description a
             or (processed_at is not null)
         )
         and contract_id in (-230, -243)
+        and status != 'refunded'
 ),
 
 invoice_contracts as (--joining together invoices + contracts to complement data we don't have in the source

@@ -62,6 +62,7 @@ invoice_data as (
             sr.type in ('health_benefit', 'pension', 'pension_fee', 'health_insurance_fee', 'health_allowance', 'life_insurance_fee')
             or (sr.type = 'other' and lower(sr.description) in ('insurance fee', 'health insurance fee'))
         )
+        and inv.type not in ('EOR_DEPOSIT', 'CREDIT_NOTE')
     group by all
 ),
 

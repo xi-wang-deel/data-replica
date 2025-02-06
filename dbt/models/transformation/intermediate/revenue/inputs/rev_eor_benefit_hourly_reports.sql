@@ -64,8 +64,9 @@ invoice_data as (
         and (
             hr.type in ('health_benefit', 'pension', 'pension_fee', 'health_insurance_fee', 'health_allowance', 'life_insurance_fee')
             or (hr.type = 'other' and lower(hr.description) in ('insurance fee', 'health insurance fee'))
-        ) --noqa: PRS
-    {{ dbt_utils.group_by(17) }}
+        )
+        and inv.type not in ('EOR_DEPOSIT', 'CREDIT_NOTE')
+    group by all
 ),
 
 union_health_insurance_amount_realized as (

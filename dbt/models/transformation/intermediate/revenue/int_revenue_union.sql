@@ -1,5 +1,4 @@
 -- int_revenue_union.sql
-
 {{
   config(
     materialized = 'table',
