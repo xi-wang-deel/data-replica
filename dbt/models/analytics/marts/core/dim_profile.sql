@@ -19,6 +19,7 @@ final as (
         i.user_id,
         i.team_id,
         i.profile_type,
+        i.profile_category,
         i.is_employee,
         i.created_at,
         i.email,

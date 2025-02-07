@@ -388,6 +388,7 @@ final as (
         bp.user_id,
         bp.team_id,
         bp.profile_type,
+        bp.profile_category,
         bp.is_employee,
         bp.created_at,
         bp.email,

@@ -292,3 +292,7 @@ models:
       - name: last_name_english_characters
         description: |
           {{ doc("int_profile__last_name_english_characters") }}
+      
+      - name: profile_category
+        description: |
+          {{ doc("stg_deel_public__profile__profile_category") }}

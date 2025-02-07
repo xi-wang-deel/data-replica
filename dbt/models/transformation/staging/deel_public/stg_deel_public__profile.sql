@@ -61,6 +61,12 @@ with final as (
         split_part(split_part(email, '@', 2), '.', 1) as domain,
         iff(domain in {{ private_domains }}, 'private_domain', 'professional_domain') as domain_type,
         profile_type,
+        case
+            when profile_type in ('client', 'client_temporary') then 'client'
+            when profile_type in ('contractor', 'direct_employee', 'hris_direct_employee', 'peo_employee') or employee = true then 'worker'
+            when profile_type is null then null
+            else 'other'
+        end as profile_category,
         pic_url,
         case
             when company['phone']['number'] is not null then concat(company['phone']['code']::varchar, company['phone']['number']::varchar)

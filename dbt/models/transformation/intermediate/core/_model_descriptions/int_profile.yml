@@ -29,6 +29,10 @@ models:
       - name: profile_type
         description: |
           {{ doc("stg_deel_public__profile__profile_type") }}
+      
+      - name: profile_category
+        description: |
+          {{ doc("stg_deel_public__profile__profile_category") }}
 
       - name: is_employee
         description: |

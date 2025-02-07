@@ -318,3 +318,7 @@ json with company info (legal name, address etc)
 {% docs stg_deel_public__profile__data %}
 extra data not requiring indexing
 {% enddocs %}
+
+{% docs stg_deel_public__profile__profile_category %}
+Categorizes profile as client, worker, or other based on profile type
+{% enddocs %}

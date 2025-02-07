@@ -124,6 +124,11 @@ models:
           {{ doc("stg_deel_public__profile__profile_type") }}
         data_type: string
 
+      - name: profile_category
+        description: |
+          {{ doc("stg_deel_public__profile__profile_category") }}
+        data_type: string
+
       - name: pic_url
         description: |
           {{ doc("stg_deel_public__profile__pic_url") }}
