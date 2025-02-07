@@ -81,6 +81,7 @@ child_invoices_joined as ( /*get child invoice fields and categorize invoice int
         end as deposity_mobility_invoice,
         coalesce(bc.contract_type_product, 'others') as contract_type_product,
         fi.type,
+        fi.type = 'GP_FUNDING_STATEMENT' as is_gp_funding_statement,
         fi.invoice_id,
         fi.parent_invoice_id,
         fi.payment_amount_usd,
@@ -122,7 +123,11 @@ child_invoices_per_product as ( /* distribute the # of the invoice to each categ
         sum(iff(deposity_mobility_invoice = 'mobility', proportion, 0)) as inv_mobility_perc,
         sum(iff(deposity_mobility_invoice = 'invoice' and contract_type_product = 'eor', proportion, 0)) as inv_eor_perc,
         sum(iff(deposity_mobility_invoice = 'invoice' and contract_type_product = 'ic', proportion, 0)) as inv_ic_perc,
-        sum(iff(deposity_mobility_invoice = 'invoice' and contract_type_product = 'gp', proportion, 0)) as inv_gp_perc,
+        sum(iff(deposity_mobility_invoice = 'invoice' and contract_type_product = 'gp' and not (is_gp_funding_statement), proportion, 0))
+            as inv_gp_perc,
+        sum(iff(deposity_mobility_invoice = 'invoice' and contract_type_product = 'gp' and is_gp_funding_statement, proportion, 0))
+            as inv_gp_funding_perc,
+
         sum(iff(deposity_mobility_invoice = 'invoice' and contract_type_product = 'peo', proportion, 0)) as inv_peo_perc,
         sum(iff(deposity_mobility_invoice = 'invoice' and contract_type_product = 'prepaid', proportion, 0)) as inv_prepaid_perc,
         sum(iff(deposity_mobility_invoice = 'invoice' and contract_type_product = 'others' or contract_type_product is null, proportion, 0))
@@ -145,6 +150,8 @@ base_rec_per_product as ( /* calulate % of the invoice to each category deposit,
         coalesce(sum(bip.sum_payment_amount_usd * bip.inv_eor_perc) / nullif(sum(bip.sum_payment_amount_usd), 0), 0) as eor_perc,
         coalesce(sum(bip.sum_payment_amount_usd * bip.inv_ic_perc) / nullif(sum(bip.sum_payment_amount_usd), 0), 0) as ic_perc,
         coalesce(sum(bip.sum_payment_amount_usd * bip.inv_gp_perc) / nullif(sum(bip.sum_payment_amount_usd), 0), 0) as gp_perc,
+        coalesce(sum(bip.sum_payment_amount_usd * bip.inv_gp_funding_perc) / nullif(sum(bip.sum_payment_amount_usd), 0), 0) as gp_funding_perc,
+
         coalesce(sum(bip.sum_payment_amount_usd * bip.inv_peo_perc) / nullif(sum(bip.sum_payment_amount_usd), 0), 0) as peo_perc,
         coalesce(sum(bip.sum_payment_amount_usd * bip.inv_prepaid_perc) / nullif(sum(bip.sum_payment_amount_usd), 0), 0) as prepaid_perc,
 
@@ -185,6 +192,7 @@ base_rec_per_product_unpivoted as ( /* unpivot the numeric columns to keep just 
                 eor_perc,
                 ic_perc,
                 gp_perc,
+                gp_funding_perc,
                 peo_perc,
                 prepaid_perc,
                 others_perc
@@ -219,6 +227,17 @@ classified_tms_transactions_joined as ( /* create new fields to classify all fin
             when
                 t.is_account_cash_pooling and t.type in ('Interest')
                 then concat('financial_account | financial | cash_pooling | cash_pooling_', t.cash_pooling_bank, ' | not_aplicable')
+
+            when t.is_account_paygroup and t.is_account_paygroup_eor then 'financial_account | paygroup | paygroup | paygroup_eor | not_aplicable'
+            when t.is_account_paygroup and t.is_account_paygroup_gp then 'financial_account | paygroup | paygroup | paygroup_gp | not_aplicable'
+            when
+                t.is_account_paygroup and t.is_account_paygroup_corporate
+                then 'financial_account | paygroup | paygroup | paygroup_corporate | not_aplicable'
+            when t.is_account_paygroup and t.is_account_paygroup_iws then 'financial_account | paygroup | paygroup | paygroup_iws | not_aplicable'
+            when
+                t.is_account_paygroup and t.is_account_paygroup_astute
+                then 'financial_account | paygroup | paygroup | paygroup_astute | not_aplicable'
+            when t.is_account_paygroup and t.is_account_paygroup_mps then 'financial_account | paygroup | paygroup | paygroup_mps | not_aplicable'
             when t.is_account_paygroup then 'financial_account | paygroup | paygroup | paygroup | not_aplicable'
 
             when t.is_subledger_account then 'financial_account | subledger | subledger | subledger | not_aplicable'
@@ -236,6 +255,10 @@ classified_tms_transactions_joined as ( /* create new fields to classify all fin
             when
                 t.deel_platform_type in ('Invoice', 'InvoicePaymentTransaction') and bi.invoice_type like '%deposit%'
                 then concat('deel_platform_type | funding | deposit | deposit_', bi.invoice_contract_type, ' | ', bi.invoice_contract_type)
+            when
+                t.deel_platform_type in ('Invoice', 'InvoicePaymentTransaction') and bi.invoice_type like '%funding%'
+                then concat('deel_platform_type | funding | invoice | invoice_funding_', bi.invoice_contract_type, ' | ', bi.invoice_contract_type)
+
             when
                 t.deel_platform_type in ('Invoice', 'InvoicePaymentTransaction')
                 then concat('deel_platform_type | funding | invoice | invoice_', bi.invoice_contract_type, ' | ', bi.invoice_contract_type)
@@ -261,17 +284,19 @@ classified_tms_transactions_joined as ( /* create new fields to classify all fin
             when t.is_tms_tags_eor then 'reconciliation_tags | others | others | others_eor | eor'
             when t.is_tms_tags_gp then 'reconciliation_tags | others | others | others_gp | gp'
             when t.is_tms_tags_pyg then 'reconciliation_tags | paygroup | paygroup | paygroup | not_aplicable'
-            when t.is_tms_tags_eor_gp_ap_others_payin then 'reconciliation_tags | others | others | eor_gp_ap_others | others'
-            when t.is_tms_tags_eor_gp_ap_others_payout then 'reconciliation_tags | others | others | eor_gp_ap_others | others'
             when t.is_tms_reversal_refund then 'reconciliation_tags | refund | refund | refund | others'
             when
-                t.is_tms_tags_investments then 'reconciliation_tags | financial | investments | investments | not_aplicable'
+                t.is_tms_tags_investments then 'reconciliation_tags | financial | investments | mergers_and_acquisitions | not_aplicable'
             when t.is_tms_tags_bank_fee then 'reconciliation_tags | financial | bank_fee | bank_fee | not_aplicable'
             when t.is_tms_tags_mobility then 'reconciliation_tags | others | others | mobility | others'
+            when t.is_tms_tags_tax then 'reconciliation_tags | financial | taxes_and_exp | tax | others'
 
             when t.is_tms_tags_stock_options then 'reconciliation_tags | financial | stock | stock | not_aplicable'
             when t.is_tms_tags_refund then 'reconciliation_tags | refund | refund | refund | others'
             when t.is_tms_tags_ap then 'reconciliation_tags | financial | account_payable | account_payable | not_aplicable'
+            when t.is_tms_tags_eor_gp_ap_others_payin then 'reconciliation_tags | others | others | eor_gp_ap_others | others'
+            when t.is_tms_tags_eor_gp_ap_others_payout then 'reconciliation_tags | others | others | eor_gp_ap_others | others'
+
             when
                 t.deel_platform_type not in ('Invoice', 'InvoicePaymentTransaction')
                 then concat('deel_platform_type | others | others | others_', replace(lower(t.deel_platform_type), ' ', '_'), ' | others')

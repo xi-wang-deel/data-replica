@@ -68,6 +68,30 @@ models:
         description: |
           {{ doc("classified_tms_transactions__is_account_paygroup") }}
 
+      - name: is_account_paygroup_eor
+        description: |
+          {{ doc("classified_tms_transactions__is_account_paygroup_eor") }}
+
+      - name: is_account_paygroup_gp
+        description: |
+          {{ doc("classified_tms_transactions__is_account_paygroup_gp") }}
+
+      - name: is_account_paygroup_corporate
+        description: |
+          {{ doc("classified_tms_transactions__is_account_paygroup_corporate") }}
+
+      - name: is_account_paygroup_iws
+        description: |
+          {{ doc("classified_tms_transactions__is_account_paygroup_iws") }}
+
+      - name: is_account_paygroup_astute
+        description: |
+          {{ doc("classified_tms_transactions__is_account_paygroup_astute") }}
+
+      - name: is_account_paygroup_mps
+        description: |
+          {{ doc("classified_tms_transactions__is_account_paygroup_mps") }}          
+
       - name: is_account_payroll_software_serv
         description: |
           {{ doc("classified_tms_transactions__is_account_payroll_software_serv") }}

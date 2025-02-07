@@ -12,20 +12,30 @@
 with
 base_accounts as (
     select
-        financial_account_id,
-        name,
-        lower(name) like '%investments%' as is_account_investments,
-        lower(name) like '%cash pooling%' or financial_account_id in (15, 16, 19) as is_account_cash_pooling,
-        lower(name) like '%paygroup%' as is_account_paygroup,
-        financial_account_id = 10 as is_account_deposit_refund,
-        financial_account_id = 12 as is_account_taxes_exp,
-        financial_account_id = 4902 as is_account_mobility,
-        financial_account_id in (1806, 1035, 1876, 3172, 7082) as is_account_deel_emp_internal,
-        account_use = 'Pay Out - Payroll Software Serv' as is_account_payroll_software_serv,
-        is_subledger_account
-    from {{ ref('int_treasury_account') }}
-),
+        ta.financial_account_id,
+        ta.name,
+        lower(ta.name) like '%investments%' as is_account_investments,
+        lower(ta.name) like '%cash pooling%' or ta.financial_account_id in (15, 16, 19) as is_account_cash_pooling,
+        lower(ta.name) like '%paygroup%' as is_account_paygroup,
+        ta.financial_account_id = 10 as is_account_deposit_refund,
+        ta.financial_account_id = 12 as is_account_taxes_exp,
+        ta.financial_account_id = 4902 as is_account_mobility,
+        ta.financial_account_id in (1806, 1035, 1876, 3172, 7082) as is_account_deel_emp_internal,
+        ta.account_use = 'Pay Out - Payroll Software Serv' as is_account_payroll_software_serv,
+        ta.is_subledger_account,
 
+        /*PYG classification*/
+        ta.account_use in ('Pay Out - EOR - PYG') as is_account_paygroup_eor,
+        ta.account_use in ('Client Money GP - PYG') as is_account_paygroup_gp,
+        ta.account_use in ('Corporate Account - PYG') as is_account_paygroup_corporate,
+        de.display_name in ('PayGroup - Integrated Workforce Solutions PTY Ltd', 'PayGroup - IWS Bookkeeping Australia Pty Ltd')
+            as is_account_paygroup_iws,
+        de.display_name in ('PayGroup - Astute International Pty Ltd') as is_account_paygroup_astute,
+        de.display_name in ('PayGroup - Managed Payroll Solutions Pty Ltd') as is_account_paygroup_mps
+    from {{ ref('int_treasury_account') }} as ta
+        left join {{ ref('stg_deel_treasury__legal_entities') }} as de
+            on ta.treasury_legal_entity_id = de.treasury_legal_entity_id
+),
 
 tags_classified as (
     select
@@ -133,6 +143,7 @@ tags_classified as (
                 false
             )
         ) as is_tms_tags_funding,
+        max(iff(tt.name in ('US Tax', 'Tax Payment'), true, false)) as is_tms_tags_tax,
         -- incoming
         max(iff(
             tt.name in
@@ -141,10 +152,10 @@ tags_classified as (
                 'Customer/Client Receipt', 'Client Payment',
                 'Stripe Collection', 'Unrecognised Client Payment',
                 'Partner payments',
-                'Client Payment - Open Account', 'Tax Payment',
-                'Tax Federal', 'TAX - Federal', 'Bank Withholding Tax', 'US Tax',
+                'Client Payment - Open Account',
+                'Tax Federal', 'TAX - Federal', 'Bank Withholding Tax',
                 'CC Payment', 'income sublease', 'Deel fees', 'Client Payment - Open Account',
-                'Unknown', 'US Tax', 'Tax Federal', 'Need More Info'
+                'Unknown', 'Tax Federal', 'Need More Info'
             ), true, false
         ))
             as is_tms_tags_eor_gp_ap_others_payin,
@@ -166,11 +177,11 @@ tags_classified as (
             (
                 'Client payment',
                 'Client Payment', 'Client Payment - overpayment', 'Client Payment - With Fee',
-                'Client Payment - Underpayment', 'Tax Payment', 'Tax Federal', 'TAX - Federal',
-                'Bank Withholding Tax', 'US Tax', 'Client refund', 'Client Refund', 'Reimbursement',
+                'Client Payment - Underpayment', 'Tax Federal', 'TAX - Federal',
+                'Bank Withholding Tax', 'Client refund', 'Client Refund', 'Reimbursement',
                 'CC Payment', 'Customer/Client Receipt', 'Overpayment',
                 'Reimbursement', 'Underpayment', 'Double payment', 'Unknown', 'IRS Payroll payment',
-                'Us Tax', 'Client Payment - Open Account', 'Reimbursement', 'Payment Failed', 'Deel fees',
+                'Client Payment - Open Account', 'Reimbursement', 'Payment Failed', 'Deel fees',
                 'income sublease', 'Need More Info', 'Stock Option Payment', 'Local collection'
             ), true, false
         ))
@@ -217,6 +228,12 @@ base_tms as (
         ba.is_account_deel_emp_internal,
         ba.is_subledger_account,
         ba.is_account_deposit_refund,
+        ba.is_account_paygroup_eor,
+        ba.is_account_paygroup_gp,
+        ba.is_account_paygroup_corporate,
+        ba.is_account_paygroup_iws,
+        ba.is_account_paygroup_astute,
+        ba.is_account_paygroup_mps,
         iff(ba.is_account_taxes_exp = true and tags.is_tms_tag_failed_payment = false, true, false) as is_account_taxes_exp,
         -- incoming + outgoing
         coalesce(tags.is_tms_tag_failed_payment, false) as is_tms_tag_failed_payment,
@@ -234,6 +251,7 @@ base_tms as (
         coalesce(tags.is_tms_tags_mobility, false) as is_tms_tags_mobility,
         coalesce(tags.is_tms_tags_funding, false) as is_tms_tags_funding,
         coalesce(tags.is_tms_tags_payout_ma, false) as is_tms_tags_payout_ma,
+        coalesce(tags.is_tms_tags_tax, false) as is_tms_tags_tax,
 
         --incoming
         coalesce(t.direction = 'INCOMING' and tags.is_tms_tags_eor_gp_ap_others_payin = 1, false)
@@ -295,6 +313,7 @@ final as (
         is_tms_tags_mobility,
         is_tms_tags_payout_ma,
         is_tms_tags_funding,
+        is_tms_tags_tax,
         --incoming
         is_tms_tags_eor_gp_ap_others_payin,
         is_tms_tags_others_payin,
@@ -305,6 +324,12 @@ final as (
         is_account_investments,
         is_account_cash_pooling,
         is_account_paygroup,
+        is_account_paygroup_eor,
+        is_account_paygroup_gp,
+        is_account_paygroup_corporate,
+        is_account_paygroup_iws,
+        is_account_paygroup_astute,
+        is_account_paygroup_mps,
         is_account_payroll_software_serv,
         is_account_deel_emp_internal,
         is_account_taxes_exp,

@@ -52,6 +52,30 @@ Deel platform id
 "boolean for is it paygroup transaction"
 {% enddocs %}
 
+{% docs classified_tms_transactions__is_account_paygroup_eor %}
+boolean for is it eor paygroup transaction; account_use in ('Pay Out - EOR - PYG')
+{% enddocs %}
+
+{% docs classified_tms_transactions__is_account_paygroup_gp %}
+boolean for is it gp paygroup transaction; account_use in ('Client Money GP - PYG')
+{% enddocs %}
+
+{% docs classified_tms_transactions__is_account_paygroup_corporate %}
+boolean for is it corporate paygroup transaction; account_use in ('Corporate Account - PYG') 
+{% enddocs %}
+
+{% docs classified_tms_transactions__is_account_paygroup_iws %}
+boolean for is it iws paygroup transaction; display_name in ('PayGroup - Integrated Workforce Solutions PTY Ltd', 'PayGroup - IWS Bookkeeping Australia Pty Ltd')
+{% enddocs %}
+
+{% docs classified_tms_transactions__is_account_paygroup_astute %}
+boolean for is it astute paygroup transaction; display_name in ('PayGroup - Astute International Pty Ltd')
+{% enddocs %}
+
+{% docs classified_tms_transactions__is_account_paygroup_mps %}
+boolean for is it mps paygroup transaction; display_name in ('PayGroup - Managed Payroll Solutions Pty Ltd')
+{% enddocs %}
+        
 {% docs classified_tms_transactions__is_account_payroll_software_serv %}
 "boolean is payroll software service"
 {% enddocs %}
