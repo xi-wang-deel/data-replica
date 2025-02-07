@@ -55,6 +55,10 @@ models:
         description: |
           {{ doc("cs_tech_stack__last_domestic_payroll_provider_update") }}
 
+      - name: last_applicant_tracking_provider_update
+        description: |
+          {{ doc("cs_tech_stack__last_applicant_tracking_provider_update") }}
+
       - name: is_active_in_month
         description: |
           {{ doc("cs_tech_stack__is_active_in_month") }}
@@ -115,6 +119,18 @@ models:
         description: |
           {{ doc("cs_tech_stack__is_domestic_payroll_provider_deel") }}
 
+      - name: is_applicant_tracking_provider_known
+        description: |
+          {{ doc("cs_tech_stack__is_applicant_tracking_provider_known") }}
+
+      - name: is_applicant_tracking_provider_major_competitor
+        description: |
+          {{ doc("cs_tech_stack__is_applicant_tracking_provider_major_competitor") }}
+
+      - name: is_applicant_tracking_provider_deel
+        description: |
+          {{ doc("cs_tech_stack__is_applicant_tracking_provider_deel") }}
+
       - name: has_major_competitor
         description: |
           {{ doc("cs_tech_stack__has_major_competitor") }}
@@ -138,6 +154,10 @@ models:
       - name: is_last_domestic_payroll_provider_update_more_than_6_months_old_or_missing
         description: |
           {{ doc("cs_tech_stack__is_last_domestic_payroll_provider_update_more_than_6_months_old_or_missing") }}
+
+      - name: is_last_applicant_tracking_provider_update_more_than_6_months_old_or_missing
+        description: |
+          {{ doc("cs_tech_stack__is_last_applicant_tracking_provider_update_more_than_6_months_old_or_missing") }}
 
       - name: has_any_field_more_than_6_months_old_or_missing
         description: |
@@ -275,6 +295,26 @@ models:
         description: |
           {{ doc("cs_tech_stack__domestic_payroll_provider_final_clean_aggregated") }}
 
+      - name: applicant_tracking_provider
+        description: |
+          {{ doc("cs_tech_stack__applicant_tracking_provider") }}
+
+      - name: applicant_tracking_provider_final
+        description: |
+          {{ doc("cs_tech_stack__applicant_tracking_provider_final") }}
+
+      - name: applicant_tracking_provider_final_clean
+        description: |
+          {{ doc("cs_tech_stack__applicant_tracking_provider_final_clean") }}
+
+      - name: applicant_tracking_provider_final_clean_simplified
+        description: |
+          {{ doc("cs_tech_stack__applicant_tracking_provider_final_clean_simplified") }}
+      
+      - name: applicant_tracking_provider_final_clean_aggregated
+        description: |
+          {{ doc("cs_tech_stack__applicant_tracking_provider_final_clean_aggregated") }}
+
       - name: engagement_framework_score
         description: |
           {{ doc("cs_tech_stack__engagement_framework_score") }}
@@ -294,6 +334,10 @@ models:
       - name: days_since_last_domestic_payroll_provider_update
         description: |
           {{ doc("cs_tech_stack__days_since_last_domestic_payroll_provider_update") }}
+
+      - name: days_since_last_applicant_tracking_provider_update
+        description: |
+          {{ doc("cs_tech_stack__days_since_last_applicant_tracking_provider_update") }}
 
       - name: tech_stack_completion
         description: |

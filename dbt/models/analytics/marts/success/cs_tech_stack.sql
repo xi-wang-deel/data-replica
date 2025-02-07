@@ -266,7 +266,12 @@ tech_stack_base as (
                 null,
                 domestic_payroll_provider_other
             )
-        ) as domestic_payroll_provider_final
+        ) as domestic_payroll_provider_final,
+
+        lower(applicant_tracking_software_gc) as applicant_tracking_provider,
+        iff(
+            applicant_tracking_provider in ({{ quoted_inputs }}), null, iff(applicant_tracking_provider in ('other'), '(other)', applicant_tracking_provider)
+        ) as applicant_tracking_provider_final
 
     from
         organization_enriched as oe
@@ -279,16 +284,21 @@ tech_stack_base as (
 tech_stack_updates as (
     select distinct
         *,
-        lag(hris_provider_final) over (partition by organization_id order by reporting_date asc) as hris_provider_final_day_before,
+        lag(hris_provider_final) 
+            over (partition by organization_id order by reporting_date asc) 
+        as hris_provider_final_day_before,
         lag(contractor_eor_provider_final)
             over (partition by organization_id order by reporting_date asc)
-            as contractor_eor_provider_final_day_before,
+        as contractor_eor_provider_final_day_before,
         lag(global_payroll_provider_final)
             over (partition by organization_id order by reporting_date asc)
-            as global_payroll_provider_final_day_before,
+        as global_payroll_provider_final_day_before,
         lag(domestic_payroll_provider_final)
             over (partition by organization_id order by reporting_date asc)
-            as domestic_payroll_provider_final_day_before,
+        as domestic_payroll_provider_final_day_before,
+        lag(applicant_tracking_provider_final)
+            over (partition by organization_id order by reporting_date asc)
+        as applicant_tracking_provider_final_day_before,
         iff(
             coalesce(hris_provider_final_day_before, 'null') <> coalesce(hris_provider_final, 'null') and hris_provider_final is not null, true, false
         ) as is_hris_provider_update,
@@ -309,7 +319,13 @@ tech_stack_updates as (
             and domestic_payroll_provider_final is not null,
             true,
             false
-        ) as is_domestic_payroll_provider_update
+        ) as is_domestic_payroll_provider_update,
+        iff(
+            coalesce(applicant_tracking_provider_final_day_before, 'null') <> coalesce(applicant_tracking_provider_final, 'null')
+            and applicant_tracking_provider_final is not null,
+            true,
+            false
+        ) as is_applicant_tracking_provider_update
 
     from
         tech_stack_base
@@ -404,11 +420,31 @@ tech_stack_enriched as (
         iff(tsb.domestic_payroll_provider_final like '%deel%', true, false) as is_domestic_payroll_provider_deel,
         max(case when tsu.is_domestic_payroll_provider_update then tsu.reporting_date end) as last_domestic_payroll_provider_update,
 
+        iff(tsb.applicant_tracking_provider_final is null, '(missing)', coalesce(im5.mapping, tsb.applicant_tracking_provider_final))
+            as applicant_tracking_provider_final_clean,
+        iff(
+            applicant_tracking_provider_final_clean in ('(missing)'),
+            '(missing)',
+            iff(applicant_tracking_provider_final_clean = '(other)', '(other)', coalesce(im5.mapping_simplified, '(unassigned)'))
+        )
+            as applicant_tracking_provider_final_clean_simplified,
+        iff(
+            applicant_tracking_provider_final_clean in ('(missing)'),
+            '0. (missing)',
+            iff(applicant_tracking_provider_final_clean = '(other)', '3. competitor', coalesce(im5.mapping_aggregated, '6. (unassigned)'))
+        )
+            as applicant_tracking_provider_final_clean_aggregated,
+        iff(applicant_tracking_provider_final_clean_aggregated = '0. (missing)', false, true) as is_applicant_tracking_provider_known,
+        iff(applicant_tracking_provider_final_clean_aggregated = '4. major competitor', true, false) as is_applicant_tracking_provider_major_competitor,
+        iff(tsb.applicant_tracking_provider_final like '%deel%', true, false) as is_applicant_tracking_provider_deel,
+        max(case when tsu.is_applicant_tracking_provider_update then tsu.reporting_date end) as last_applicant_tracking_provider_update,
+
         iff(
             is_hris_provider_major_competitor
             or is_contractor_eor_provider_major_competitor
             or is_global_payroll_provider_major_competitor
-            or is_domestic_payroll_provider_major_competitor,
+            or is_domestic_payroll_provider_major_competitor
+            or is_applicant_tracking_provider_major_competitor,
             true,
             false
         ) as has_major_competitor,
@@ -416,7 +452,8 @@ tech_stack_enriched as (
             is_hris_provider_deel
             or is_contractor_eor_provider_deel
             or is_global_payroll_provider_deel
-            or is_domestic_payroll_provider_deel,
+            or is_domestic_payroll_provider_deel
+            or is_applicant_tracking_provider_deel,
             true,
             false
         ) as has_deel
@@ -444,6 +481,10 @@ tech_stack_enriched as (
             on
                 tsb.domestic_payroll_provider_final = im4.input
                 and im4.field in ('dp')
+        left join input_mapping as im5
+            on
+                tsb.applicant_tracking_provider_final = im5.input
+                and im5.field in ('ats')
 
     group by all
 ),
@@ -455,6 +496,8 @@ calculation as (
         datediff(day, last_contractor_eor_provider_update, reporting_date) as days_since_last_contractor_eor_provider_update,
         datediff(day, last_global_payroll_provider_update, reporting_date) as days_since_last_global_payroll_provider_update,
         datediff(day, last_domestic_payroll_provider_update, reporting_date) as days_since_last_domestic_payroll_provider_update,
+        datediff(day, last_applicant_tracking_provider_update, reporting_date) as days_since_last_applicant_tracking_provider_update,
+
         iff(
             days_since_last_hris_provider_update >= 180
             or last_hris_provider_update is null
@@ -483,17 +526,27 @@ calculation as (
             true,
             false
         ) as is_last_domestic_payroll_provider_update_more_than_6_months_old_or_missing,
+        iff(
+            days_since_last_applicant_tracking_provider_update >= 180
+            or last_applicant_tracking_provider_update is null
+            or applicant_tracking_provider_final_clean = '(missing)',
+            true,
+            false
+        ) as is_last_applicant_tracking_provider_update_more_than_6_months_old_or_missing,
+
         (
             is_last_hris_provider_update_more_than_6_months_old_or_missing
             or is_last_contractor_eor_provider_update_more_than_6_months_old_or_missing
             or is_last_global_payroll_provider_update_more_than_6_months_old_or_missing
             or is_last_domestic_payroll_provider_update_more_than_6_months_old_or_missing
+            or is_last_applicant_tracking_provider_update_more_than_6_months_old_or_missing
         ) as has_any_field_more_than_6_months_old_or_missing,
         (
             not is_last_hris_provider_update_more_than_6_months_old_or_missing
             and not is_last_contractor_eor_provider_update_more_than_6_months_old_or_missing
             and not is_last_global_payroll_provider_update_more_than_6_months_old_or_missing
             and not is_last_domestic_payroll_provider_update_more_than_6_months_old_or_missing
+            and not is_last_applicant_tracking_provider_update_more_than_6_months_old_or_missing
         ) as has_all_fields_less_than_6_months_old,
         -- We don't want to penalise CSMs when they tried to retrieve the information but were blocked by the client
         (
@@ -506,20 +559,24 @@ calculation as (
             + iff(is_contractor_eor_provider_known, 1, 0)
             + iff(is_global_payroll_provider_known, 1, 0)
             + iff(is_domestic_payroll_provider_known, 1, 0)
+            + iff(is_applicant_tracking_provider_known, 1, 0)
         )
-        / 4 as tech_stack_completion,
-        tech_stack_completion * 4 as data_score,
+        / 5 as tech_stack_completion,
+        tech_stack_completion * 5 as data_score,
         -- No major competitor = low risk = higher score (to be reviewed and adjusted)
+        -- Competitor is not known = high risk
+        -- ATS field does NOT count towards the risk score
         iff(is_hris_provider_major_competitor, 1, 0)
         + iff(is_contractor_eor_provider_major_competitor, 1, 0)
         + iff(is_global_payroll_provider_major_competitor, 1, 0)
-        + iff(is_domestic_payroll_provider_major_competitor, 1, 0) as fields_with_major_competitor,
-        (
-            iff(not is_hris_provider_known or is_hris_provider_major_competitor, 0, 1)
-            + iff(not is_contractor_eor_provider_known or is_contractor_eor_provider_major_competitor, 0, 1)
-            + iff(not is_global_payroll_provider_known or is_global_payroll_provider_major_competitor, 0, 1)
-            + iff(not is_domestic_payroll_provider_known or is_domestic_payroll_provider_major_competitor, 0, 1)
-        ) as risk_score,
+        + iff(is_domestic_payroll_provider_major_competitor, 1, 0) 
+        + iff(is_applicant_tracking_provider_major_competitor, 1, 0) 
+        as fields_with_major_competitor,
+        iff(not is_hris_provider_known or is_hris_provider_major_competitor, 0, 1)
+        + iff(not is_contractor_eor_provider_known or is_contractor_eor_provider_major_competitor, 0, 1)
+        + iff(not is_global_payroll_provider_known or is_global_payroll_provider_major_competitor, 0, 1)
+        + iff(not is_domestic_payroll_provider_known or is_domestic_payroll_provider_major_competitor, 0, 1)
+        as risk_score,
         data_score + risk_score as tech_stack_score
 
     from
@@ -542,6 +599,7 @@ final as (
         last_contractor_eor_provider_update,
         last_global_payroll_provider_update,
         last_domestic_payroll_provider_update,
+        last_applicant_tracking_provider_update,
 
         -- Booleans --
         is_active_in_month,
@@ -559,12 +617,16 @@ final as (
         is_domestic_payroll_provider_known,
         is_domestic_payroll_provider_major_competitor,
         is_domestic_payroll_provider_deel,
+        is_applicant_tracking_provider_known,
+        is_applicant_tracking_provider_major_competitor,
+        is_applicant_tracking_provider_deel,
         has_major_competitor,
         has_deel,
         is_last_hris_provider_update_more_than_6_months_old_or_missing,
         is_last_contractor_eor_provider_update_more_than_6_months_old_or_missing,
         is_last_global_payroll_provider_update_more_than_6_months_old_or_missing,
         is_last_domestic_payroll_provider_update_more_than_6_months_old_or_missing,
+        is_last_applicant_tracking_provider_update_more_than_6_months_old_or_missing,
         has_any_field_more_than_6_months_old_or_missing,
         has_all_fields_less_than_6_months_old,
         (
@@ -618,6 +680,11 @@ final as (
         domestic_payroll_provider_final_clean,
         domestic_payroll_provider_final_clean_simplified,
         domestic_payroll_provider_final_clean_aggregated,
+        applicant_tracking_provider,
+        applicant_tracking_provider_final,
+        applicant_tracking_provider_final_clean,
+        applicant_tracking_provider_final_clean_simplified,
+        applicant_tracking_provider_final_clean_aggregated,
 
         -- Numeric --
         engagement_framework_score,
@@ -625,6 +692,7 @@ final as (
         days_since_last_contractor_eor_provider_update,
         days_since_last_global_payroll_provider_update,
         days_since_last_domestic_payroll_provider_update,
+        days_since_last_applicant_tracking_provider_update,
         tech_stack_completion,
         data_score,
         fields_with_major_competitor,

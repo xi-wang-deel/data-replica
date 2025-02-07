@@ -44,6 +44,10 @@ Date of the last change to the GP tech stack fields.
 Date of the last change to the DP tech stack fields.
 {% enddocs %}
 
+{% docs cs_tech_stack__last_applicant_tracking_provider_update %}
+Date of the last change to the Applicant Tracking tech stack fields.
+{% enddocs %}
+
 {% docs cs_tech_stack__is_active_in_month %}
 Defines if organization is classified as Active by CS standpoint. Has already generated SaaS revenue and is not churned or churning in the month of the reporting date.
 {% enddocs %}
@@ -104,6 +108,18 @@ Flag to determine whether or not the organization's DP provider is one of our ma
 Flag to determine whether or not the organization's DP provider is Deel.
 {% enddocs %}
 
+{% docs cs_tech_stack__is_applicant_tracking_provider_known %}
+Flag stating whether or not the organization's Applicant Tracking provider is known.
+{% enddocs %}
+
+{% docs cs_tech_stack__is_applicant_tracking_provider_major_competitor %}
+Flag to determine whether or not the organization's Applicant Tracking provider is one of our main competitors (ADP, Bamboo, Rippling, Workday).
+{% enddocs %}
+
+{% docs cs_tech_stack__is_applicant_tracking_provider_deel %}
+Flag to determine whether or not the organization's Applicant Tracking provider is Deel.
+{% enddocs %}
+
 {% docs cs_tech_stack__has_major_competitor %}
 Flag to determine whether or not the organization uses any major competitor across their tech stack.
 {% enddocs %}
@@ -117,7 +133,7 @@ Flag stating whether or not the date of the last change to the HRIS tech stack f
 {% enddocs %}
 
 {% docs cs_tech_stack__is_last_contractor_eor_provider_update_more_than_6_months_old_or_missing %}
-Flag stating whether or not the date of the last change to the Contractor / EOR tech stack fields is more than 6 months in the past.
+Flag stating whether or not the date of the last change to the Contractor / EOR tech stack field is more than 6 months in the past.
 {% enddocs %}
 
 {% docs cs_tech_stack__is_last_global_payroll_provider_update_more_than_6_months_old_or_missing %}
@@ -126,6 +142,10 @@ Flag stating whether or not the date of the last change to the GP tech stack fie
 
 {% docs cs_tech_stack__is_last_domestic_payroll_provider_update_more_than_6_months_old_or_missing %}
 Flag stating whether or not the date of the last change to the DP tech stack fields is more than 6 months in the past or whether the field is missing.
+{% enddocs %}
+
+{% docs cs_tech_stack__is_last_applicant_tracking_provider_update_more_than_6_months_old_or_missing %}
+Flag stating whether or not the date of the last change to the Applicant Tracking tech stack field is more than 6 months in the past or whether the field is missing.
 {% enddocs %}
 
 {% docs cs_tech_stack__has_any_field_more_than_6_months_old_or_missing %}
@@ -264,6 +284,26 @@ Aggregation of DP provider input: all competitors are grouped under ‘(other)�
 Aggregation of DP provider input: all competitors are grouped under ‘3. competitor’ and major competitors under ‘4. major competitor.
 {% enddocs %}
 
+{% docs cs_tech_stack__applicant_tracking_provider %}
+Main CSM input for Applicant Tracking provider.
+{% enddocs %}
+
+{% docs cs_tech_stack__applicant_tracking_provider_final %}
+Defaulting applicant_tracking_provider to null if there is no information.
+{% enddocs %}
+
+{% docs cs_tech_stack__applicant_tracking_provider_final_clean %}
+Normalisation of Applicant Tracking provider input, as well as allocation to a group; in case there are multiple providers, it is either grouped under a separate group (‘3. competitor - (multiple)’) or allocated to a major competitor (if it exists).
+{% enddocs %}
+
+{% docs cs_tech_stack__applicant_tracking_provider_final_clean_simplified %}
+Aggregation of Applicant Tracking provider input: all competitors are grouped under ‘(other)’ and major competitors are not grouped.
+{% enddocs %}
+
+{% docs cs_tech_stack__applicant_tracking_provider_final_clean_aggregated %}
+Aggregation of Applicant Tracking provider input: all competitors are grouped under ‘3. competitor’ and major competitors under ‘4. major competitor.
+{% enddocs %}
+
 {% docs cs_tech_stack__engagement_framework_score %}
 Classifies the organization's engagement level into the CSM Engagement Framework scores to be used as an evaluation of CSM's portfolio concentration.
 {% enddocs %}
@@ -284,12 +324,16 @@ Number of days between the date of the last change to the GP tech stack fields a
 Number of days between the date of the last change to the DP tech stack fields and the reporting date.
 {% enddocs %}
 
+{% docs cs_tech_stack__days_since_last_applicant_tracking_provider_update %}
+Number of days between the date of the last change to the Applicant Tracking tech stack field and the reporting date.
+{% enddocs %}
+
 {% docs cs_tech_stack__tech_stack_completion %}
 Percentage of known tech stack.
 {% enddocs %}
 
 {% docs cs_tech_stack__data_score %}
-Score for tech stack data availability and accuracy (1 point for each of the 4 tech stack fields, if correctly filled in).
+Score for tech stack data availability and accuracy (1 point for each of the 5 tech stack fields, if correctly filled in).
 {% enddocs %}
 
 {% docs cs_tech_stack__fields_with_major_competitor %}
@@ -297,7 +341,7 @@ Count of tech stack fields where a major competitor is identified.
 {% enddocs %}
 
 {% docs cs_tech_stack__risk_score %}
-Score for (lack of) churn risk (1 point for each of the 4 tech stack fields, if they are not one of the main competitors).
+Score for (lack of) churn risk (1 point for each of the 4 tech stack fields (ATS field is not included in the Risk Score), if they are not one of the main competitors).
 {% enddocs %}
 
 {% docs cs_tech_stack__tech_stack_score %}
