@@ -9,7 +9,13 @@ models:
       DEV Owner: Oleksandr Kukla, Deel Core
 
       Staging model of the deel_public.shield_questionnaire_assessments source.
-
+    
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - contract_id
+            - type
+    
     columns:
       - name: shield_questionnaire_assessments_id
         description: |

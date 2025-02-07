@@ -370,4 +370,6 @@ sources:
       - name: hiring_salary_insight_reports
       - name: implementation_tasks
       - name: implementation_steps
+      - name: shield_taxes
+      - name: shield_au_taxes
       - name: scope_generations

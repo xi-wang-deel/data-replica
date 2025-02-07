@@ -144,3 +144,12 @@ models:
       - name: deleted_at
         description: |
           {{ doc("stg_deel_public__hourly_report__deleted_at") }}
+
+      - name: shield_au_prt_amount
+        description: |
+          {{ doc("stg_deel_public__shield_au_taxes__prt_amount") }}
+
+      - name: shield_au_super_amount
+        description: |
+          {{ doc("stg_deel_public__shield_au_taxes__super_amount") }}
+

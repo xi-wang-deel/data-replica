@@ -160,3 +160,11 @@ models:
       - name: approval_request_id
         description: |
           {{ doc("stg_deel_public__hourly_report__approval_request_id") }}
+
+      - name: shield_au_prt_amount
+        description: |
+          {{ doc("stg_deel_public__shield_au_taxes__prt_amount") }}
+
+      - name: shield_au_super_amount
+        description: |
+          {{ doc("stg_deel_public__shield_au_taxes__super_amount") }}

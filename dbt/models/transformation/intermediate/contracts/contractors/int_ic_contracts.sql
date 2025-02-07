@@ -122,7 +122,15 @@ base_contracts as (
         ms.number_of_client_signatures_completed,
         ms.number_of_external_signers,
         ms.days_to_complete_client_signatures,
-        coalesce(ai_sow.has_ai_generated_sow, false) as has_ai_generated_sow
+        coalesce(ai_sow.has_ai_generated_sow, false) as has_ai_generated_sow,
+
+        -- Taxes and Compliance
+        iff(shield_qa_contractor.contract_id is not null, true, false) as has_worker_filled_shield_qa,
+        iff(shield_qa_client.contract_id is not null, true, false) as has_client_filled_shield_qa,
+        shield_taxes.prt_value as shield_au_prt_value,
+        shield_taxes.super_value as shield_au_super_value,
+        shield_taxes.is_prt_applicable as is_shield_au_prt_applicable,
+        shield_taxes.is_super_applicable as is_shield_au_super_applicable
 
 
     from
@@ -154,6 +162,17 @@ base_contracts as (
                 c.worker_profile_id = screening_personal.entity_id
                 and screening_personal.type = 'veriff'
                 and screening_personal.entity_type = 'Profile'
+        left join {{ ref('stg_deel_public__shield_taxes') }} as shield_taxes
+            on c.contract_id = shield_taxes.contract_id
+        left join {{ ref('stg_deel_public__shield_questionnaire_assessments') }} as shield_qa_contractor
+            on
+                c.contract_id = shield_qa_contractor.contract_id
+                and shield_qa_contractor.type = 'shield_taxes_contractor'
+        left join {{ ref('stg_deel_public__shield_questionnaire_assessments') }} as shield_qa_client
+            on
+                c.contract_id = shield_qa_client.contract_id
+                and shield_qa_client.type = 'shield_taxes_client'
+
 
         -- Join to CTEs
         left join active_work_statements as ws

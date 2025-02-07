@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: stg_deel_public__shield_taxes
+    config:
+      group: contractors
+    description: |
+
+      DEV Owner: Oleksandr Kukla, Contractors Core
+
+      This model is for staging the records of shield taxes.
+
+    columns:
+      - name: shield_tax_id
+        description: |
+          {{ doc("stg_deel_public_shield_taxes__shield_tax_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public_shield_taxes__contract_id") }}
+        data_tests:
+          - unique
+
+      - name: prt_value
+        description: |
+          {{ doc("stg_deel_public_shield_taxes__prt_value") }}
+
+      - name: super_value
+        description: |
+          {{ doc("stg_deel_public_shield_taxes__super_value") }}
+
+      - name: is_prt_applicable
+        description: |
+          {{ doc("stg_deel_public_shield_taxes__is_prt_applicable") }}
+
+      - name: is_super_applicable
+        description: |
+          {{ doc("stg_deel_public_shield_taxes__is_super_applicable") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public_shield_taxes__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public_shield_taxes__updated_at") }}
+

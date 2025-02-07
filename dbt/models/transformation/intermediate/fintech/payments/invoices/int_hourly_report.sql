@@ -91,6 +91,9 @@ select
         coalesce(i.currency_rates['rates'][hr.currency], c.forex_fx_rate, 1)::numeric(38, 8)
     ) as fx_rate,
     hr.total / fx_rate as total_usd,
+    shield_au_taxes.prt_amount as shield_au_prt_amount,
+    shield_au_taxes.super_amount as shield_au_super_amount,
+
 
     -- Booleans
     hr.is_confirmed,
@@ -125,3 +128,5 @@ from
         on
             hr.currency = c.to_currency
             and coalesce(i.paid_at, i.updated_at)::date = c.conversion_date
+    left join {{ ref('stg_deel_public__shield_au_taxes') }} as shield_au_taxes
+        on hr.hourly_report_id = shield_au_taxes.hourly_report_id

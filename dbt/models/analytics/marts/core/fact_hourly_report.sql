@@ -39,6 +39,8 @@ select
     total,
     deel_commission,
     total_usd,
+    shield_au_prt_amount,
+    shield_au_super_amount,
 
     -- Booleans
     is_confirmed,

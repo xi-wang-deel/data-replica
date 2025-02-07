@@ -1180,3 +1180,30 @@ models:
         description: |
           {{ doc("int_ic_contracts__has_ai_generated_sow") }}
 
+      - name: has_worker_filled_shield_qa
+        description: |
+          {{ doc("int_ic_contracts__has_worker_filled_shield_qa") }}
+
+      - name: has_client_filled_shield_qa
+        description: |
+          {{ doc("int_ic_contracts__has_client_filled_shield_qa") }}
+
+      - name: shield_au_prt_value
+        description: |
+          {{ doc("stg_deel_public_shield_taxes__prt_value") }}
+
+      - name: shield_au_super_value
+        description: |
+          {{ doc("stg_deel_public_shield_taxes__super_value") }}
+
+      - name: is_shield_au_prt_applicable
+        description: |
+          {{ doc("stg_deel_public_shield_taxes__is_prt_applicable") }}
+
+      - name: is_shield_au_super_applicable
+        description: |
+          {{ doc("stg_deel_public_shield_taxes__is_super_applicable") }}
+
+
+
+
