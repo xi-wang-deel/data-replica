@@ -138,8 +138,9 @@ for alert in alert_configs:
                     query = query.read()
 
             result = execute_query(query, returns_results=True, warehouse=WAREHOUSE)
-            # dump the results as a json string to avoid issues with xcom datetime enconding
-            result = json.dumps(result, cls=DateTimeEncoder)
+            # dump the results as a json string to avoid issues with xcom datetime enconding,
+            # need to convert it back to a dict otherwise it will be a string and fail in the next task.
+            result = json.loads(json.dumps(result, cls=DateTimeEncoder))
             return result
 
         @task
@@ -157,7 +158,6 @@ for alert in alert_configs:
             """
             ti = context["ti"]
             query_results = ti.xcom_pull(task_ids="run_query")
-
             if alert_type == "send_query_results":
                 import pandas as pd
 
