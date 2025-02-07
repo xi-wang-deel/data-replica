@@ -55,7 +55,7 @@ view: cs_tech_stack {
     group_label: "Organization Dimensions"
     type: string
     sql: ${TABLE}.csm_id ;;
-    description: "Identifier for the organization's current CSM."
+    description: "Identifier for the organization's CSM at the Reporting Date."
   }
 
   dimension_group: reporting {
@@ -81,7 +81,7 @@ view: cs_tech_stack {
       year
     ]
     sql: ${TABLE}.last_hris_provider_update ;;
-    description: "Date to which the information on the table refers."
+    description: "Date of the last change to the HRIS tech stack fields."
   }
 
   dimension_group: last_contractor_eor_provider_update {
@@ -94,7 +94,7 @@ view: cs_tech_stack {
       year
     ]
     sql: ${TABLE}.last_contractor_eor_provider_update ;;
-    description: "Date to which the information on the table refers."
+    description: "Date of the last change to the Contractor / EOR tech stack field."
   }
 
   dimension_group: last_global_payroll_provider_update {
@@ -107,7 +107,7 @@ view: cs_tech_stack {
       year
     ]
     sql: ${TABLE}.last_global_payroll_provider_update ;;
-    description: "Date to which the information on the table refers."
+    description: "Date of the last change to the GP tech stack fields."
   }
 
   dimension_group: last_domestic_payroll_provider_update {
@@ -120,7 +120,20 @@ view: cs_tech_stack {
       year
     ]
     sql: ${TABLE}.last_domestic_payroll_provider_update ;;
-    description: "Date to which the information on the table refers."
+    description: "Date of the last change to the DP tech stack fields."
+  }
+
+  dimension_group: last_applicant_tracking_provider_update {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.last_applicant_tracking_provider_update ;;
+    description: "Date of the last change to the Applicant Tracking tech stack field."
   }
 
   dimension: is_active_in_month {
@@ -256,6 +269,34 @@ view: cs_tech_stack {
     description: "Flag to determine whether or not the organization's DP provider is Deel."
   }
 
+  dimension: is_applicant_tracking_provider_known {
+    group_label: "Tech Stack Flags"
+    type: yesno
+    sql: ${TABLE}.is_applicant_tracking_provider_known ;;
+    description: "Flag stating whether or not the organization's Applicant Tracking provider is known."
+  }
+
+  dimension: is_applicant_tracking_provider_major_competitor {
+    group_label: "Tech Stack Flags"
+    type: yesno
+    sql: ${TABLE}.is_applicant_tracking_provider_major_competitor ;;
+    html:
+    {% if value == 'Yes' %}
+    <p style="color: white; background-color: #e82b2e;">{{ value }}</p>
+    {% elsif value == 'No' %}
+    <p style="color: black;">{{ value }}</p>
+    {% endif %}
+    ;;
+    description: "Flag to determine whether or not the organization's Applicant Tracking provider is one of our main competitors (ADP, Bamboo, Rippling, Workday)."
+  }
+
+  dimension: is_applicant_tracking_provider_deel {
+    group_label: "Tech Stack Flags"
+    type: yesno
+    sql: ${TABLE}.is_applicant_tracking_provider_deel ;;
+    description: "Flag to determine whether or not the organization's Applicant Tracking provider is Deel."
+  }
+
   dimension: has_major_competitor {
     group_label: "Tech Stack Flags"
     type: yesno
@@ -333,6 +374,20 @@ view: cs_tech_stack {
     description: "Flag stating whether or not the date of the last change to the DP tech stack fields is more than 6 months in the past or whether the field is missing."
   }
 
+  dimension: is_last_applicant_tracking_provider_update_more_than_6_months_old_or_missing {
+    group_label: "Tech Stack Flags"
+    type: yesno
+    sql: ${TABLE}.is_last_applicant_tracking_provider_update_more_than_6_months_old_or_missing ;;
+    html:
+    {% if value == 'Yes' %}
+    <p style="color: black; background-color: #dfe83a;">{{ value }}</p>
+    {% elsif value == 'No' %}
+    <p style="color: black;">{{ value }}</p>
+    {% endif %}
+    ;;
+    description: "Flag stating whether or not the date of the last change to the Applicant Tracking tech stack field is more than 6 months in the past or whether the field is missing."
+  }
+
   dimension: has_any_field_more_than_6_months_old_or_missing {
     group_label: "Tech Stack Flags"
     type: yesno
@@ -351,6 +406,13 @@ view: cs_tech_stack {
     group_label: "Organization Flags"
     type: yesno
     sql: ${TABLE}.is_protected_client ;;
+    html:
+    {% if value == 'Yes' %}
+    <p style="color: white; background-color: #168719">{{ value }}</p>
+    {% elsif value == 'No' %}
+    <p style="color: white; background-color: #e82b2e;">{{ value }}</p>
+    {% endif %}
+    ;;
     description: "Flag to determine whether or not the organization is protected (no / low risk of churning), based on the Risk score (existence of major competitors in the tech stack) and Engagement score."
   }
 
@@ -599,6 +661,48 @@ view: cs_tech_stack {
     description: "Aggregation of DP provider input: all competitors are grouped under ‘3. competitor’ and major competitors under ‘4. major competitor."
   }
 
+  dimension: applicant_tracking_provider {
+    group_label: "Tech Stack Dimensions"
+    type: string
+    sql: ${TABLE}.applicant_tracking_provider ;;
+    description: "Main CSM input for Applicant Tracking provider."
+  }
+
+  dimension: applicant_tracking_provider_final {
+    group_label: "Tech Stack Dimensions"
+    type: string
+    sql: ${TABLE}.contractor_eor_provider_final ;;
+    description: "Defaulting applicant_tracking_provider to null if there is no information."
+  }
+
+  dimension: applicant_tracking_provider_final_clean {
+    group_label: "Tech Stack Dimensions"
+    type: string
+    sql: ${TABLE}.applicant_tracking_provider_final_clean ;;
+    html:
+    {% if is_applicant_tracking_provider_major_competitor._value == 'Yes' %}
+    <p style="color: white; background-color: #e82b2e;">{{ value }}</p>
+    {% elsif is_applicant_tracking_provider_major_competitor._value == 'No' %}
+    <p style="color: black;">{{ value }}</p>
+    {% endif %}
+    ;;
+    description: "Normalisation of Applicant Tracking provider input, as well as allocation to a group; in case there are multiple providers, it is either grouped under a separate group (‘3. competitor - (multiple)’) or allocated to a major competitor (if it exists)."
+  }
+
+  dimension: applicant_tracking_provider_final_clean_simplified {
+    group_label: "Tech Stack Dimensions"
+    type: string
+    sql: ${TABLE}.applicant_tracking_provider_final_clean_simplified ;;
+    description: "Aggregation of Applicant Tracking provider input: all competitors are grouped under ‘(other)’ and major competitors are not grouped."
+  }
+
+  dimension: applicant_tracking_provider_final_clean_aggregated {
+    group_label: "Tech Stack Dimensions"
+    type: string
+    sql: ${TABLE}.applicant_tracking_provider_final_clean_aggregated ;;
+    description: "Aggregation of Applicant Tracking provider input: all competitors are grouped under ‘3. competitor’ and major competitors under ‘4. major competitor."
+  }
+
   dimension: engagement_framework_score {
     group_label: "Organization Dimensions"
     type: number
@@ -634,6 +738,13 @@ view: cs_tech_stack {
     description: "Number of days between the date of the last change to the DP tech stack fields and the reporting date."
   }
 
+  dimension: days_since_last_applicant_tracking_provider_update {
+    group_label: "Tech Stack Dimensions"
+    type: number
+    sql: ${TABLE}.days_since_last_applicant_tracking_provider_update ;;
+    description: "Number of days between the date of the last change to the Applicant Tracking tech stack field and the reporting date."
+  }
+
   dimension: tech_stack_completion {
     group_label: "Tech Stack Dimensions"
     type: number
@@ -645,7 +756,7 @@ view: cs_tech_stack {
     group_label: "Tech Stack Dimensions"
     type: number
     sql: ${TABLE}.data_score ;;
-    description: "Score for tech stack data availability and accuracy (1 point for each of the 4 tech stack fields, if correctly filled in)."
+    description: "Score for tech stack data availability and accuracy (1 point for each of the 5 tech stack fields, if correctly filled in)."
   }
 
   dimension: fields_with_major_competitor {
@@ -659,7 +770,7 @@ view: cs_tech_stack {
     group_label: "Tech Stack Dimensions"
     type: number
     sql: ${TABLE}.risk_score ;;
-    description: "Score for (lack of) churn risk (1 point for each of the 4 tech stack fields, if they are not one of the main competitors)."
+    description: "Score for (lack of) churn risk (1 point for each of the 4 tech stack fields - ATS field is not included in the Risk Score - if they are not one of the main competitors)."
   }
 
   dimension: tech_stack_score {
