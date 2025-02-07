@@ -668,6 +668,16 @@ view: dim_organization {
     description: "Status of the deel it (pending_sync, enabled, disabled)"
   }
 
+  dimension: multiple_signatures {
+    group_label: "1) Organization Dimensions"
+    type: string
+    sql: ${TABLE}.multiple_signatures ;;
+    description: "Shows the status of the multiple signatories (IC contracts requiring more than 1 client signature) feature from the org settings.
+    Disabled: toggle is off in the org settings for this feature
+    Required: toggle is on and multiple signatories are required for all contracts within this org.
+    Optional: toggle is on but multiple signatories are optional to be added to the contract within this org."
+  }
+
   dimension_group: deel_it_activated_at {
     group_label: "1) Organization Dimensions"
     type: time
