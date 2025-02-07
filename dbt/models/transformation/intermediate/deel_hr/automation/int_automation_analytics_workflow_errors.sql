@@ -19,7 +19,7 @@ with final as (
         created_at,
         updated_at
     from {{ ref('stg_deel_public__hris_automation_analytics') }}
-    where feature = 'workflowError'
+    where key = 'workflowError'
 )
 
 select * from final
