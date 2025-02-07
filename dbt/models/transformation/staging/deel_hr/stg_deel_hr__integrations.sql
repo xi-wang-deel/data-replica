@@ -13,7 +13,7 @@ with renamed as (
         -- IDs
         id::text as integration_id,
         creatorreference as creator_profile_id,
-        organizationreference as organization_id,
+        organization_id::text as organization_id,
 
         -- Strings
         lower(type) as type,
@@ -70,6 +70,7 @@ with renamed as (
         settings
 
     from {{ source('deel_hr', 'integrations') }}
+    where deleted_at is null
 
 ),
 
