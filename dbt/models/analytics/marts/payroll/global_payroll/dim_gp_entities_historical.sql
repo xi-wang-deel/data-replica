@@ -100,13 +100,14 @@ first_parallel_cycle_date_by_entity as (
 first_regular_cycle_date_by_entity as (
     select
         payroll_legal_entity_id,
+        cycle_action_state as first_regular_cycle_action_state,
         min(cycle_start_date) as first_regular_payroll_cycle_generated_at,
         min(cycle_end_date) as first_regular_payroll_cycle_completed_at,
         min(first_payroll_submitted_at) as first_regular_payroll_submitted_at,
         min(first_payroll_approved_at) as first_regular_payroll_approved_at
     from {{ ref('int_payroll_calendar_steps_mapped') }}
     where is_first_regular_cycle = true
-    group by 1
+    group by 1, 2
 ),
 
 payment_method_update as (
@@ -277,6 +278,7 @@ final as (
         settings.deactivation_reason,
         settings.deactivation_subreason,
         settings.deactivation_reason_additional_details,
+        frce.first_regular_cycle_action_state,
 
         -- Booleans
         gp_pricing.legal_entity_id is not null as has_pricing_set,
@@ -462,7 +464,7 @@ final as (
         left join country_cfms
             on entities.country_code = country_cfms.country_code
 
-        left join  {{ ref('stg_deel_public__legal_entities') }} stg_entities
+        left join {{ ref('stg_deel_public__legal_entities') }} as stg_entities
             on settings.payroll_legal_entity_id = stg_entities.legal_entity_id
 )
 

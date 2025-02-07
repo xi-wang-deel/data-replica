@@ -27,3 +27,7 @@ Custom additional details of entity deactivation
 {% docs dim_gp_entities_historical__payroll_implementation_tracker_board_id %}
 Board Id at monday.com used for implementation tracker
 {% enddocs %}
+
+{% docs dim_gp_entities_historical__first_regular_cycle_action_state %}
+Action state of the first regular payroll cycle
+{% enddocs %}

@@ -40,3 +40,8 @@ models:
       - name: payroll_implementation_tracker_board_id
         description: |
           {{ doc("dim_gp_entities_historical__payroll_implementation_tracker_board_id") }}
+
+      - name: first_regular_cycle_action_state
+        description: |
+          {{ doc("dim_gp_entities_historical__first_regular_cycle_action_state") }}
+
