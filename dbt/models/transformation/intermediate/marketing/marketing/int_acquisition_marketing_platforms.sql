@@ -13,6 +13,10 @@ with date_base as (
     where date <= current_date()
 ),
 
+regions as (
+    select distinct deel_region from {{ ref('int_country') }}
+),
+
 paid_platforms as (
     select * from {{ ref('int_paid_platforms') }}
     -- LinkedIn provides free spend quotas (where costs are reported by the API but not actually billed). These are excluded to ensure accurate cost-to-budget comparisons.
@@ -59,9 +63,6 @@ paid_platforms_programs as (
         coalesce(mc.segment, 'no_segment_attributed') as segment,
         pp.region,
         pp.sub_region,
-        coalesce(pp.iso_country_code_2, 'no_country_attributed') as country_code,
-        coalesce(pp.campaign_join_key, 'no_campaign_attributed') as campaign_join_key,
-        coalesce(pp.ad_name, 'no_ad_attributed') as ad_name,
         sum(pp.num_clicks) as clicks,
         sum(pp.num_impressions) as impressions,
         sum(pp.cost) as cost,
@@ -88,8 +89,7 @@ paid_platforms_programs_with_key as (
     select
         *,
         {{ dbt_utils.generate_surrogate_key(['reporting_date', 'funnel_stage', 'marketing_program', 'marketing_team',
-            'traffic_source', 'business_unit', 'primary_product_code', 'segment', 'region', 'sub_region', 'country_code',
-            'campaign_join_key', 'ad_name']) }} as unique_key
+            'traffic_source', 'business_unit', 'primary_product_code', 'segment', 'region', 'sub_region']) }} as unique_key
     from paid_platforms_programs
 ),
 
@@ -106,12 +106,8 @@ website_sessions_metrics as (
         account_owner_segment as segment,
         region,
         sub_region,
-        'no_country_attributed' as country_code,
-        'no_campaign_attributed' as campaign_join_key,
-        'no_ad_attributed' as ad_name,
         {{ dbt_utils.generate_surrogate_key(['event_date', 'funnel_stage', 'marketing_program', 'marketing_team', 'traffic_source',
-            'business_unit', 'primary_product_code', 'account_owner_segment', 'region', 'sub_region', 'country_code',
-            'campaign_join_key', 'ad_name']) }} as unique_key,
+            'business_unit', 'primary_product_code', 'account_owner_segment', 'region', 'sub_region']) }} as unique_key,
         count(distinct session_id) as website_sessions,
         count(distinct case when is_user_session then session_id end) as user_sessions,
         count(distinct case when has_demo_booking then session_id end) as demo_booked_sessions,
@@ -134,12 +130,8 @@ search_console_metrics as (
         'no_segment_attributed' as segment,
         region,
         sub_region,
-        country_code,
-        'no_campaign_attributed' as campaign_join_key,
-        'no_ad_attributed' as ad_name,
         {{ dbt_utils.generate_surrogate_key(['reporting_date', 'funnel_stage', 'marketing_program', 'marketing_team', 'traffic_source',
-            'business_unit', 'primary_product_code', 'segment', 'region', 'sub_region', 'country_code',
-            'campaign_join_key', 'ad_name']) }} as unique_key,
+            'business_unit', 'primary_product_code', 'segment', 'region', 'sub_region']) }} as unique_key,
         sum(num_organic_clicks) as organic_clicks,
         sum(num_organic_impressions) as organic_impressions
     from search_console
@@ -149,28 +141,28 @@ search_console_metrics as (
 -- Get marketing emails stats from Hubspot on the model's grain
 marketing_email_metrics as (
     select
-        traffic_date as reporting_date,
-        funnel_stage,
-        marketing_program,
-        marketing_team,
-        traffic_source,
-        business_unit,
-        primary_product_code,
-        segment,
-        region,
-        'no_sub_region_attributed' as sub_region,
-        country_code,
-        campaign_join_key,
-        'no_ad_attributed' as ad_name,
-        {{ dbt_utils.generate_surrogate_key(['reporting_date', 'funnel_stage', 'marketing_program', 'marketing_team', 'traffic_source',
-            'business_unit', 'primary_product_code', 'segment', 'region', 'sub_region', 'country_code',
-            'campaign_join_key', 'ad_name']) }} as unique_key,
-        emails_sent,
-        emails_opened,
-        emails_clicked,
-        emails_delivered,
-        emails_unsubscribed
-    from hubspot_marketing_emails
+        hme.traffic_date as reporting_date,
+        hme.funnel_stage,
+        hme.marketing_program,
+        hme.marketing_team,
+        hme.traffic_source,
+        hme.business_unit,
+        hme.primary_product_code,
+        hme.segment,
+        coalesce(r.deel_region, 'no_region_attributed') as region_adjusted,
+        'no_subregion_attributed' as sub_region,
+        {{ dbt_utils.generate_surrogate_key(['hme.traffic_date', 'hme.funnel_stage', 'hme.marketing_program', 'hme.marketing_team',
+            'hme.traffic_source', 'hme.business_unit', 'hme.primary_product_code', 'hme.segment', 'region_adjusted', 'sub_region'
+            ]) }} as unique_key,
+        sum(hme.emails_sent) as emails_sent,
+        sum(hme.emails_opened) as emails_opened,
+        sum(hme.emails_clicked) as emails_clicked,
+        sum(hme.emails_delivered) as emails_delivered,
+        sum(hme.emails_unsubscribed) as emails_unsubscribed
+    from
+        hubspot_marketing_emails as hme
+        left join regions as r
+            on hme.region = r.deel_region
     group by all
 ),
 
@@ -186,9 +178,6 @@ ranges_unioned as (
         segment,
         region,
         sub_region,
-        country_code,
-        campaign_join_key,
-        ad_name,
         min(reporting_date) as start_date,
         max(reporting_date) as end_date
     from paid_platforms_programs_with_key
@@ -206,9 +195,6 @@ ranges_unioned as (
         segment,
         region,
         sub_region,
-        country_code,
-        campaign_join_key,
-        ad_name,
         min(reporting_date) as start_date,
         max(reporting_date) as end_date
     from website_sessions_metrics
@@ -226,9 +212,6 @@ ranges_unioned as (
         segment,
         region,
         sub_region,
-        country_code,
-        campaign_join_key,
-        ad_name,
         min(reporting_date) as start_date,
         max(reporting_date) as end_date
     from search_console_metrics
@@ -244,11 +227,8 @@ ranges_unioned as (
         business_unit,
         primary_product_code,
         segment,
-        region,
+        region_adjusted,
         sub_region,
-        country_code,
-        campaign_join_key,
-        ad_name,
         min(reporting_date) as start_date,
         max(reporting_date) as end_date
     from marketing_email_metrics
@@ -267,9 +247,6 @@ ranges as (
         segment,
         region,
         sub_region,
-        country_code,
-        campaign_join_key,
-        ad_name,
         min(start_date) as start_date,
         max(end_date) as end_date
     from ranges_unioned
@@ -279,11 +256,9 @@ ranges as (
 date_spine as (
     select
         {{ dbt_utils.generate_surrogate_key(['d.date', 'r.funnel_stage', 'r.marketing_program', 'r.marketing_team',
-            'r.traffic_source', 'r.business_unit', 'r.primary_product_code', 'r.segment', 'r.region', 'r.sub_region',
-            'r.country_code', 'r.campaign_join_key', 'r.ad_name']) }} as unique_key,
+            'r.traffic_source', 'r.business_unit', 'r.primary_product_code', 'r.segment', 'r.region', 'r.sub_region']) }} as unique_key,
         {{ dbt_utils.generate_surrogate_key(['d.date', 'r.funnel_stage', 'r.marketing_program', 'r.marketing_team',
-            'r.traffic_source', 'r.segment', 'r.region', 'r.sub_region', 'r.country_code', 'r.campaign_join_key',
-            'r.ad_name']) }} as unique_key_wo_product,
+            'r.traffic_source', 'r.segment', 'r.region', 'r.sub_region']) }} as unique_key_wo_product,
         d.date,
         r.funnel_stage,
         r.marketing_program,
@@ -293,10 +268,7 @@ date_spine as (
         r.primary_product_code,
         r.segment,
         r.region,
-        r.sub_region,
-        r.country_code,
-        r.campaign_join_key,
-        r.ad_name
+        r.sub_region
     from
         date_base as d
         inner join ranges as r
@@ -317,9 +289,6 @@ final as (
         ds.segment,
         ds.region,
         ds.sub_region,
-        ds.country_code,
-        ds.campaign_join_key,
-        ds.ad_name,
         pp.impressions,
         pp.clicks,
         pp.cost,

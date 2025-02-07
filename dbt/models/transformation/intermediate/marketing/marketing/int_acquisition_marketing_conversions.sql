@@ -13,6 +13,14 @@ with date_base as (
     where date <= current_date()
 ),
 
+prospect_attribution as (
+    select
+        *,
+        coalesce(utm_source, 'no_traffic_source_attributed') as traffic_source,
+        coalesce(products_of_interest, 'no_primary_product_attributed') as primary_product_code
+    from {{ ref('int_salesforce_prospects') }}
+),
+
 opportunity_attribution as (
     select *
     from {{ ref('int_tmp_attribution') }}
@@ -20,11 +28,6 @@ opportunity_attribution as (
         sales_qualified_date is not null
         and opportunity_type_gtm = 'new_logo'
         and (marketing_direct > 0 or marketing_influenced > 0)
-),
-
--- pre-opportunity attribution
-prospect_attribution as (
-    select * from {{ ref('int_salesforce_prospects') }}
 ),
 
 opportunity_conversions as (
@@ -36,13 +39,76 @@ opportunity_conversions as (
     from opportunity_attribution
 ),
 
--- Aggregate opportunity metrics on the model's grain
-opportunity_conversions_aggregated as (
+-- Aggregate lead metrics on the model's grain
+prospects_sales_ready as (
     select
-        {{ dbt_utils.generate_surrogate_key(['sales_qualified_date::date', 'funnel_stage', 'marketing_program', 'marketing_team',
+        {{ dbt_utils.generate_surrogate_key(['sales_ready_date', 'funnel_stage', 'marketing_program', 'marketing_team',
+            'traffic_source', 'business_unit', 'primary_product_code', 'prospect_owner_segment', 'prospect_owner_region',
+            'prospect_owner_sub_region']) }} as unique_key,
+        sales_ready_date as reporting_date,
+        funnel_stage,
+        marketing_program,
+        marketing_team,
+        traffic_source,
+        business_unit,
+        primary_product_code,
+        prospect_owner_segment as segment,
+        prospect_owner_region as region,
+        prospect_owner_sub_region as sub_region,
+        count(distinct prospect_id) as prospects_sales_ready
+    from prospect_attribution
+    where sales_ready_date is not null
+    group by all
+),
+
+prospects_sales_working as (
+    select
+        {{ dbt_utils.generate_surrogate_key(['sales_working_at::date', 'funnel_stage', 'marketing_program', 'marketing_team',
+            'traffic_source', 'business_unit', 'primary_product_code', 'prospect_owner_segment', 'prospect_owner_region',
+            'prospect_owner_sub_region']) }} as unique_key,
+        sales_working_at::date as reporting_date,
+        funnel_stage,
+        marketing_program,
+        marketing_team,
+        traffic_source,
+        business_unit,
+        primary_product_code,
+        prospect_owner_segment as segment,
+        prospect_owner_region as region,
+        prospect_owner_sub_region as sub_region,
+        count(distinct prospect_id) as prospects_sales_working
+    from prospect_attribution
+    where sales_working_at is not null
+    group by all
+),
+
+prospects_demo_occurred as (
+    select
+        {{ dbt_utils.generate_surrogate_key(['first_demo_occurred_date', 'funnel_stage', 'marketing_program', 'marketing_team',
+            'traffic_source', 'business_unit', 'primary_product_code', 'prospect_owner_segment', 'prospect_owner_region',
+            'prospect_owner_sub_region']) }} as unique_key,
+        first_demo_occurred_date as reporting_date,
+        funnel_stage,
+        marketing_program,
+        marketing_team,
+        traffic_source,
+        business_unit,
+        primary_product_code,
+        prospect_owner_segment as segment,
+        prospect_owner_region as region,
+        prospect_owner_sub_region as sub_region,
+        count(distinct prospect_id) as prospects_demo_occurred
+    from prospect_attribution
+    where first_demo_occurred_date is not null
+    group by all
+),
+
+opportunities_sales_qualified as (
+    select
+        {{ dbt_utils.generate_surrogate_key(['sales_qualified_date', 'funnel_stage', 'marketing_program', 'marketing_team',
             'utm_source', 'business_unit', 'primary_product_code', 'opportunity_owner_segment', 'opportunity_owner_region',
-            'opportunity_owner_sub_region', 'country_code', 'utm_campaign', 'utm_content']) }} as unique_key,
-        sales_qualified_date::date as reporting_date,
+            'opportunity_owner_sub_region']) }} as unique_key,
+        sales_qualified_date as reporting_date,
         funnel_stage,
         marketing_program,
         marketing_team,
@@ -52,15 +118,10 @@ opportunity_conversions_aggregated as (
         opportunity_owner_segment as segment,
         opportunity_owner_region as region,
         opportunity_owner_sub_region as sub_region,
-        country_code,
-        utm_campaign as campaign_join_key,
-        utm_content as ad_name,
 
         -- ensure per-Opportunity-per-Product sums to 1; used in acquisition_marketing_performance_product_daily.
         sum(opportunity_multiplier) as opportunities_sales_qualified,
         sum(marketing_direct * opportunity_multiplier) as opportunities_sales_qualified_marketing_direct,
-        sum(closed_won * opportunity_multiplier) as opportunities_closed_won,
-        sum(opportunities_closed_won_marketing_direct * opportunity_multiplier) as opportunities_closed_won_marketing_direct,
         sum(pipeline_mrr_generated * opportunity_multiplier) as pipeline_mrr,
         sum(pipeline_mrr_generated_marketing_direct * opportunity_multiplier) as pipeline_mrr_marketing_direct,
         sum(estimated_arr_forecast * opportunity_multiplier) as estimated_arr_forecast,
@@ -69,38 +130,33 @@ opportunity_conversions_aggregated as (
         -- ensure each Opportunity totals to 1 when product dimension is excluded; used in acquisition_marketing_performance_daily.
         sum(opportunity_multiplier * product_opportunity_multiplier) as opportunities_sales_qualified_for_total,
         sum(marketing_direct * opportunity_multiplier * product_opportunity_multiplier)
-            as opportunities_sales_qualified_marketing_direct_for_total,
-        sum(closed_won * opportunity_multiplier * product_opportunity_multiplier) as opportunities_closed_won_for_total,
-        sum(opportunities_closed_won_marketing_direct * opportunity_multiplier * product_opportunity_multiplier)
-            as opportunities_closed_won_marketing_direct_for_total
+            as opportunities_sales_qualified_marketing_direct_for_total
     from opportunity_conversions
     group by all
 ),
 
--- Aggregate lead metrics on the model's grain
-prospect_metrics as (
+opportunities_closed_won as (
     select
-        prospect_created_at::date as reporting_date,
+        {{ dbt_utils.generate_surrogate_key(['opportunity_won_date', 'funnel_stage', 'marketing_program', 'marketing_team',
+            'utm_source', 'business_unit', 'primary_product_code', 'opportunity_owner_segment', 'opportunity_owner_region',
+            'opportunity_owner_sub_region']) }} as unique_key,
+        opportunity_won_date as reporting_date,
         funnel_stage,
         marketing_program,
         marketing_team,
-        coalesce(utm_source, 'no_traffic_source_attributed') as traffic_source,
+        utm_source as traffic_source,
         business_unit,
-        coalesce(products_of_interest, 'no_primary_product_attributed') as primary_product_code,
-        prospect_owner_segment as segment,
-        prospect_owner_region as region,
-        prospect_owner_sub_region as sub_region,
-        coalesce(prospect_country_code, 'no_country_attributed') as country_code,
-        coalesce(utm_campaign, 'no_campaign_attributed') as campaign_join_key,
-        coalesce(utm_content, 'no_ad_attributed') as ad_name,
-        {{ dbt_utils.generate_surrogate_key(['reporting_date', 'funnel_stage', 'marketing_program', 'marketing_team',
-            'traffic_source', 'business_unit', 'primary_product_code', 'segment', 'region', 'sub_region', 'country_code',
-            'campaign_join_key', 'ad_name']) }} as unique_key,
-        count(distinct prospect_id) as prospects,
-        count(distinct iff(sales_working_at is not null, prospect_id, null)) as prospects_sales_working,
-        count(distinct iff(first_demo_occurred_date is not null, prospect_id, null)) as prospects_demo_occurred,
-        count(distinct iff(sales_ready_date is not null, prospect_id, null)) as prospects_sales_ready
-    from prospect_attribution
+        primary_product_code,
+        opportunity_owner_segment as segment,
+        opportunity_owner_region as region,
+        opportunity_owner_sub_region as sub_region,
+        sum(opportunity_multiplier) as opportunities_closed_won,
+        sum(marketing_direct * opportunity_multiplier) as opportunities_closed_won_marketing_direct,
+        sum(opportunity_multiplier * product_opportunity_multiplier) as opportunities_closed_won_for_total,
+        sum(marketing_direct * opportunity_multiplier * product_opportunity_multiplier)
+            as opportunities_closed_won_marketing_direct_for_total
+    from opportunity_conversions
+    where opportunity_won_date is not null
     group by all
 ),
 
@@ -116,12 +172,9 @@ ranges_unioned as (
         segment,
         region,
         sub_region,
-        country_code,
-        campaign_join_key,
-        ad_name,
         min(reporting_date) as start_date,
         max(reporting_date) as end_date
-    from opportunity_conversions_aggregated
+    from prospects_sales_ready
     group by all
     union all
     select
@@ -134,12 +187,54 @@ ranges_unioned as (
         segment,
         region,
         sub_region,
-        country_code,
-        campaign_join_key,
-        ad_name,
         min(reporting_date) as start_date,
         max(reporting_date) as end_date
-    from prospect_metrics
+    from prospects_sales_working
+    group by all
+    union all
+    select
+        funnel_stage,
+        marketing_program,
+        marketing_team,
+        traffic_source,
+        business_unit,
+        primary_product_code,
+        segment,
+        region,
+        sub_region,
+        min(reporting_date) as start_date,
+        max(reporting_date) as end_date
+    from prospects_demo_occurred
+    group by all
+    union all
+    select
+        funnel_stage,
+        marketing_program,
+        marketing_team,
+        traffic_source,
+        business_unit,
+        primary_product_code,
+        segment,
+        region,
+        sub_region,
+        min(reporting_date) as start_date,
+        max(reporting_date) as end_date
+    from opportunities_sales_qualified
+    group by all
+    union all
+    select
+        funnel_stage,
+        marketing_program,
+        marketing_team,
+        traffic_source,
+        business_unit,
+        primary_product_code,
+        segment,
+        region,
+        sub_region,
+        min(reporting_date) as start_date,
+        max(reporting_date) as end_date
+    from opportunities_closed_won
     group by all
 ),
 
@@ -155,9 +250,6 @@ ranges as (
         segment,
         region,
         sub_region,
-        country_code,
-        campaign_join_key,
-        ad_name,
         min(start_date) as start_date,
         max(end_date) as end_date
     from ranges_unioned
@@ -167,11 +259,10 @@ ranges as (
 date_spine as (
     select
         {{ dbt_utils.generate_surrogate_key(['d.date', 'r.funnel_stage', 'r.marketing_program', 'r.marketing_team',
-            'r.traffic_source', 'r.business_unit', 'r.primary_product_code', 'r.segment', 'r.region', 'r.sub_region',
-            'r.country_code', 'r.campaign_join_key', 'r.ad_name']) }} as unique_key,
+            'r.traffic_source', 'r.business_unit', 'r.primary_product_code', 'r.segment', 'r.region', 'r.sub_region'
+            ]) }} as unique_key,
         {{ dbt_utils.generate_surrogate_key(['d.date', 'r.funnel_stage', 'r.marketing_program', 'r.marketing_team',
-            'r.traffic_source', 'r.segment', 'r.region', 'r.sub_region', 'r.country_code', 'r.campaign_join_key',
-            'r.ad_name']) }} as unique_key_wo_product,
+            'r.traffic_source', 'r.segment', 'r.region', 'r.sub_region']) }} as unique_key_wo_product,
         d.date,
         r.funnel_stage,
         r.marketing_program,
@@ -181,10 +272,7 @@ date_spine as (
         r.primary_product_code,
         r.segment,
         r.region,
-        r.sub_region,
-        r.country_code,
-        r.campaign_join_key,
-        r.ad_name
+        r.sub_region
     from
         date_base as d
         inner join ranges as r
@@ -205,31 +293,33 @@ final as (
         ds.segment,
         ds.region,
         ds.sub_region,
-        ds.country_code,
-        ds.campaign_join_key,
-        ds.ad_name,
-        pm.prospects,
-        pm.prospects_sales_working,
-        pm.prospects_demo_occurred,
-        pm.prospects_sales_ready,
-        oca.opportunities_sales_qualified,
-        oca.opportunities_sales_qualified_marketing_direct,
-        oca.opportunities_closed_won,
-        oca.opportunities_closed_won_marketing_direct,
-        oca.pipeline_mrr,
-        oca.pipeline_mrr_marketing_direct,
-        oca.estimated_arr_forecast,
-        oca.estimated_arr_forecast_marketing_direct,
-        oca.opportunities_sales_qualified_for_total,
-        oca.opportunities_sales_qualified_marketing_direct_for_total,
-        oca.opportunities_closed_won_for_total,
-        oca.opportunities_closed_won_marketing_direct_for_total
+        psr.prospects_sales_ready,
+        psw.prospects_sales_working,
+        pdo.prospects_demo_occurred,
+        osq.opportunities_sales_qualified,
+        osq.opportunities_sales_qualified_marketing_direct,
+        ocw.opportunities_closed_won,
+        ocw.opportunities_closed_won_marketing_direct,
+        osq.pipeline_mrr,
+        osq.pipeline_mrr_marketing_direct,
+        osq.estimated_arr_forecast,
+        osq.estimated_arr_forecast_marketing_direct,
+        osq.opportunities_sales_qualified_for_total,
+        osq.opportunities_sales_qualified_marketing_direct_for_total,
+        ocw.opportunities_closed_won_for_total,
+        ocw.opportunities_closed_won_marketing_direct_for_total
     from
         date_spine as ds
-        left join opportunity_conversions_aggregated as oca
-            on ds.unique_key = oca.unique_key
-        left join prospect_metrics as pm
-            on ds.unique_key = pm.unique_key
+        left join opportunities_sales_qualified as osq
+            on ds.unique_key = osq.unique_key
+        left join opportunities_closed_won as ocw
+            on ds.unique_key = ocw.unique_key
+        left join prospects_sales_ready as psr
+            on ds.unique_key = psr.unique_key
+        left join prospects_sales_working as psw
+            on ds.unique_key = psw.unique_key
+        left join prospects_demo_occurred as pdo
+            on ds.unique_key = pdo.unique_key
 )
 
 select * from final
