@@ -185,7 +185,7 @@ view: +peo_contracts {
       WHEN {% parameter event_transition_type %} = 'sign_up_to_additional_docs'
         THEN datediff('day', ${step_sign_up_completed_date}, ${step_additional_details_completed_date})
       WHEN {% parameter event_transition_type %} = 'sign_up_to_compliance_docs'
-        THEN datediff('day', ${step_sign_up_completed_date}, ${qle_compliance_doc_submitted_at_date})
+        THEN datediff('day', ${step_sign_up_completed_date}, ${step_bank_details_completed_date})
       WHEN {% parameter event_transition_type %} = 'sign_up_to_bank_details'
         THEN datediff('day', ${step_sign_up_completed_date}, ${step_bank_details_completed_date})
       WHEN {% parameter event_transition_type %} = 'contract_creation_to_activation'
@@ -327,11 +327,11 @@ view: +peo_contracts {
     type: average
     group_label: "Onboarding metrics"
     label: "Avg days from sign-up date to compliance docs submitted"
-    sql: datediff('day',${step_sign_up_completed_date},${qle_compliance_doc_submitted_at_date}) ;;
+    sql: datediff('day',${step_sign_up_completed_date},${step_compliance_documents_completed_date}) ;;
     filters: [
 
       step_sign_up_completed_date: "NOT NULL",
-      qle_compliance_doc_submitted_at_date: "NOT NULL"
+      step_bank_details_completed_date: "NOT NULL"
     ] #product_code_list: "~PEO",
     value_format_name: decimal_2
     drill_fields: [detail*]
@@ -402,11 +402,11 @@ view: +peo_contracts {
     type: median
     group_label: "Onboarding metrics"
     label: "Median days from sign-up date to compliance docs submitted"
-    sql: datediff('day',${step_sign_up_completed_date},${qle_compliance_doc_submitted_at_date}) ;;
+    sql: datediff('day',${step_sign_up_completed_date},${step_compliance_documents_completed_date}) ;;
     filters: [
 
       step_sign_up_completed_date: "NOT NULL",
-      qle_compliance_doc_submitted_at_date: "NOT NULL"
+      step_bank_details_completed_date: "NOT NULL"
     ] #product_code_list: "~PEO",
     value_format_name: decimal_2
     drill_fields: [detail*]
