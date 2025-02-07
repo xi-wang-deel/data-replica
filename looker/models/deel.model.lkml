@@ -2374,6 +2374,17 @@ explore: client_wallets {
     relationship: one_to_many
   }
 
+  join: invoice_attributes {
+    view_label: "Client Paid Invoices"
+    from: dim_invoice_attributes
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${fact_invoices.invoice_id} = ${invoice_attributes.invoice_id} ;;
+    fields: [
+      is_alviere_transaction
+    ]
+  }
+
   join: fact_payment_methods {
     view_label: "Alviere ACH Payment Methods"
     sql_on: ${dim_legal_entity.organization_id} = ${fact_payment_methods.organization_id}
