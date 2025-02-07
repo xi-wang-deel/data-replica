@@ -97,6 +97,7 @@ quarterly_target_baseline as (
         reporting_date as date_end_last_quarter,
         date_trunc('quarter', reporting_date + interval '1 day') as reporting_quarter, -- Adds a day to report on the following quarter
         is_onboarding_complete as was_onboarding_complete_end_last_quarter,
+        is_escalations_only as was_escalations_only_end_last_quarter,
         is_csm_scaled_pooled as was_csm_scaled_pooled_end_last_quarter,
         csm_engagement_framework_status as csm_engagement_framework_status_end_last_quarter,
         csm_engagement_framework_score as target_baseline_csm_engagement_framework_score,
@@ -216,6 +217,7 @@ final as (
         de.is_onboarding_complete,
         tb.organization_id is not null and tb.was_onboarding_complete_end_last_quarter as was_onboarding_complete_end_last_quarter,
         de.has_slack_channel,
+        de.is_escalations_only,
         de.is_csm_scaled_pooled,
         tb.organization_id is not null and tb.was_csm_scaled_pooled_end_last_quarter as was_csm_scaled_pooled_end_last_quarter,
         de.has_new_saas_primary_product_added,
@@ -231,15 +233,17 @@ final as (
                 or coalesce(lower(de.csm_client_segment_at_date), '') not like '%scale%'
             )
             and de.is_onboarding_complete
+            and not de.is_escalations_only
         ) as is_included_in_portfolio,
         (
             tb.organization_id is not null
             and (
                 -- Prior to this date, clients assigned to the Scaled Pooled had to be excluded from the portfolio
-                de.reporting_date >= '2025-01-01'
+                tb.date_end_last_quarter >= '2025-01-01'
                 or coalesce(lower(tb.csm_client_segment_end_last_quarter), '') not like '%scale%'
             )
             and tb.was_onboarding_complete_end_last_quarter
+            and not tb.was_escalations_only_end_last_quarter
         ) as was_included_in_portfolio_end_last_quarter,
         (
             coalesce(de.account_csm_id, 'NULL') <> coalesce(tb.account_csm_id_end_last_quarter, 'NULL')

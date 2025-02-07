@@ -106,6 +106,10 @@ models:
         description: |
           {{ doc("int_organization_engagement_daily__has_slack_channel") }}
 
+      - name: is_escalations_only
+        description: |
+          {{ doc("int_organization_engagement_daily__is_escalations_only") }}
+
       - name: is_csm_scaled_pooled
         description: |
           {{ doc("int_organization_engagement_daily__is_csm_scaled_pooled") }}

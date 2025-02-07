@@ -52,6 +52,10 @@ Boolean that flags if Organization was considered Active in the last day of the 
 Defines if organization had completed the onboarding process by the end of the previous quarter.
 {% enddocs %}
 
+{% docs cs_engagement__was_escalations_only_end_last_quarter %}
+Defines if the organization's CSM journey was 'Escalations Only' at the end of the previous quarter.
+{% enddocs %}
+
 {% docs cs_engagement__was_csm_scaled_pooled_end_last_quarter %}
 Defines if the CSM assigned to the organization at the end of the previous quarter was 'Scaled Pooled' or 'CSM team'.
 {% enddocs %}

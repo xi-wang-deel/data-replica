@@ -170,7 +170,8 @@ daily_clients as ( -- Joins org daily spine to GS clients history
         case
             when ros.reporting_date < fgs.partition_date then fgs.slack_channel_id_gc
             else gch.slack_channel_id_gc
-        end is not null as has_slack_channel
+        end is not null as has_slack_channel,
+        coalesce(lower(gch.csm_journey_gc) = 'escalations only',false) as is_escalations_only
 
     from retention_organization_spine as ros
         left join {{ ref('stg_gainsight_deel__company_history') }} as gch
@@ -394,6 +395,7 @@ final as ( -- Classify the engagement status on daily level
         is_high_engagement,
         is_golden_organization,
         has_slack_channel,
+        is_escalations_only,
         is_csm_scaled_pooled,
         has_new_saas_primary_product_added,
         has_saas_expansion,

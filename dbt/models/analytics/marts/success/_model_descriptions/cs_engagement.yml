@@ -161,6 +161,14 @@ models:
         description: |
           {{ doc("int_organization_engagement_daily__has_slack_channel") }}
 
+      - name: is_escalations_only
+        description: |
+          {{ doc("int_organization_engagement_daily__is_escalations_only") }}
+
+      - name: was_escalations_only_end_last_quarter
+        description: |
+          {{ doc("cs_engagement__was_escalations_only_end_last_quarter") }}
+
       - name: has_new_saas_primary_product_added
         description: |
           {{ doc("int_organization_engagement_daily__has_new_saas_primary_product_added") }}

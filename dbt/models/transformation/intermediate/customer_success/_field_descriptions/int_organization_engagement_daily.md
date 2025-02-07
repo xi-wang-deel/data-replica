@@ -72,6 +72,10 @@ Defines if organization is golden in the reporting date.
 Defines if organization has a Slack channel in the reporting date.
 {% enddocs %}
 
+{% docs int_organization_engagement_daily__is_escalations_only %}
+Defines if the organization's CSM journey is 'Escalations Only'.
+{% enddocs %}
+
 {% docs int_organization_engagement_daily__is_csm_scaled_pooled %}
 Defines if the CSM assigned to the organization at reporting date is 'Scaled Pooled' or 'CSM team'.
 {% enddocs %}
