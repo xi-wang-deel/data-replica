@@ -5,24 +5,37 @@ from dag_owners.owners import get_owner
 from datetime import timedelta, datetime
 from deel_custom_packages.utils.airflow_utils import log, is_prod
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG, dbt_post_execution_callback
-from deel_custom_packages.utils.slack_utils import slack, SlackFormatter, TEST_SLACK_CHANNEL
+from deel_custom_packages.utils.slack_utils import (
+    slack,
+    SlackFormatter,
+    TEST_SLACK_CHANNEL,
+)
 from deel_custom_packages.operators.dbt import DbtCoreOperator
-from deel_custom_packages.utils.snowflake_utils import execute_query, create_table, bulk_insert
+from deel_custom_packages.utils.snowflake_utils import (
+    execute_query,
+    create_table,
+    bulk_insert,
+)
+from deel_custom_packages.utils.json_utils import DateTimeEncoder
 import ast
 import os
 import yaml
+import json
 
 
 DAG_PREFIX = "z_alert"
 WAREHOUSE = os.getenv("SNOWFLAKE_RAW_WAREHOUSE", "AIRFLOW")
 SNOWFLAKE_RAW_DB = os.getenv("SNOWFLAKE_RAW_DB", "DEV_RAW")
-SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB = os.getenv("SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB", "DEV_OUTBOUND_INTEGRATIONS")
+SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB = os.getenv(
+    "SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB", "DEV_OUTBOUND_INTEGRATIONS"
+)
 ROLE = "LOADER" if is_prod() else "PLATFORM_DEVELOPER"
 current_dir = os.path.dirname(os.path.abspath(__file__))
-abs_config_path = os.path.join(current_dir, 'slack_alerts_config.yaml')
+abs_config_path = os.path.join(current_dir, "slack_alerts_config.yaml")
 current_dag_id = get_parsing_context().dag_id
 
-with open(abs_config_path, 'r') as file:
+
+with open(abs_config_path, "r") as file:
     alert_configs = yaml.safe_load(file)
 
 
@@ -46,7 +59,7 @@ for alert in alert_configs:
         catchup=False,
         tags=["slack_alert", "dynamic"],
         default_args=default_args,
-        )
+    )
     def slack_alerts_dag():
         @task
         def start_task():
@@ -66,26 +79,26 @@ for alert in alert_configs:
             if kwargs["check"] == "dbt_command":
                 if dbt_command:
                     log.info("dbt command found. Preparing dbt run")
-                    return 'run_dbt'
+                    return "run_dbt"
                 else:
                     log.info("No dbt command to run. Skipping dbt")
-                    return 'skip_dbt'
+                    return "skip_dbt"
             elif kwargs["check"] == "model":
                 if model:
                     log.info("model found. Preparing dbt run")
-                    return 'refresh_model'
+                    return "refresh_model"
                 else:
                     log.info("No model to run. Skipping dbt")
-                    return 'skip_model_refresh'
+                    return "skip_model_refresh"
 
         branch_task = BranchPythonOperator(
-            task_id='checking_dbt_commands',
+            task_id="checking_dbt_commands",
             python_callable=dbt_command_check,
-            op_kwargs={"check": "dbt_command", "dbt_command": alert.get("dbt_command")}
+            op_kwargs={"check": "dbt_command", "dbt_command": alert.get("dbt_command")},
         )
 
         branch_task_2 = BranchPythonOperator(
-            task_id='checking_model',
+            task_id="checking_model",
             python_callable=dbt_command_check,
             op_kwargs={"check": "model", "model": alert.get("model")},
             trigger_rule="one_success",
@@ -95,14 +108,14 @@ for alert in alert_configs:
             task_id="run_dbt",
             dbt_command=f"{alert.get('dbt_command')} {DBT_CONFIG}",
             on_success_callback=dbt_post_execution_callback,
-            on_failure_callback=dbt_post_execution_callback
+            on_failure_callback=dbt_post_execution_callback,
         )
 
         refresh_model = DbtCoreOperator(
             task_id="refresh_model",
             dbt_command=f"dbt build --use-experimental-parser -s {alert.get('model')} {DBT_CONFIG}",
             on_success_callback=dbt_post_execution_callback,
-            on_failure_callback=dbt_post_execution_callback
+            on_failure_callback=dbt_post_execution_callback,
         )
 
         @task
@@ -121,11 +134,12 @@ for alert in alert_configs:
                 query = f"select * from {SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB}.dbt_slack_alerts.{model}"
             else:
                 abs_query_path = os.path.join(current_dir, query_path)
-                with open(abs_query_path, 'r') as query:
+                with open(abs_query_path, "r") as query:
                     query = query.read()
 
             result = execute_query(query, returns_results=True, warehouse=WAREHOUSE)
-
+            # dump the results as a json string to avoid issues with xcom datetime enconding
+            result = json.dumps(result, cls=DateTimeEncoder)
             return result
 
         @task
@@ -136,7 +150,7 @@ for alert in alert_configs:
             file_name: str,
             tagged_users: str,
             tagged_users_col_type: str = "string",
-            **context
+            **context,
         ):
             """
             Sends a slack message
@@ -146,6 +160,7 @@ for alert in alert_configs:
 
             if alert_type == "send_query_results":
                 import pandas as pd
+
                 file_name = f"{file_name}.csv"
                 results = pd.DataFrame(query_results)
                 if not results.empty:
@@ -154,7 +169,9 @@ for alert in alert_configs:
                         log.info("Preparing to tag users")
                         users = results[tagged_users_column].unique().tolist()
                         results = results.drop(tagged_users_column, axis=1)
-                        formatted_users = ", ".join(f"{SlackFormatter.format_slack_id(user)}" for user in users)
+                        formatted_users = ", ".join(
+                            f"{SlackFormatter.format_slack_id(user)}" for user in users
+                        )
                         comment += f"\n cc {formatted_users}"
 
                     results.to_csv(file_name, index=False)
@@ -162,13 +179,17 @@ for alert in alert_configs:
                         file_path=file_name, message=comment, channel=channel
                     )
                 else:
-                    log.info("Query produced no results. Exiting without sending alert.")
+                    log.info(
+                        "Query produced no results. Exiting without sending alert."
+                    )
 
             elif alert_type == "send_if_true":
                 results = list(query_results[0].values())[0]
                 if results is True:
                     log.info(context.get("dag"))
-                    slack.send_message(message=comment, channel=channel, context=context)
+                    slack.send_message(
+                        message=comment, channel=channel, context=context
+                    )
                 elif results is False:
                     return "Query returned False. Not going to trigger the alert but Dag successful"
                 else:
@@ -177,18 +198,25 @@ for alert in alert_configs:
                         The query does not return a boolean.
                         This needs to be the case for alert_type = send_if_true.
                         """
-                        )
+                    )
             elif alert_type == "query_output_to_message":
                 if query_results:
                     results = [list(d.values())[0] for d in query_results]
-                    results = [r for r in results if r is not None]  # remove None values to avoid slack API errors
+                    results = [
+                        r for r in results if r is not None
+                    ]  # remove None values to avoid slack API errors
                     for result in results:
-                        slack.send_message(message=result, channel=channel, context=context)
+                        slack.send_message(
+                            message=result, channel=channel, context=context
+                        )
                 else:
-                    log.info("Query produced no results. Exiting without sending alert.")
+                    log.info(
+                        "Query produced no results. Exiting without sending alert."
+                    )
 
             elif alert_type in ("send_query_results_loop", "send_query_results_dm"):
                 import pandas as pd
+
                 file_name = f"{file_name}.csv"
                 results = pd.DataFrame(query_results)
                 if not results.empty:
@@ -196,20 +224,37 @@ for alert in alert_configs:
                     users = results[tagged_users_column].dropna().unique().tolist()
                     for user in users:
                         if tagged_users_col_type == "string":
-                            message = f"{SlackFormatter.format_slack_id(user)} \n" + comment
-                            channel = user if alert_type == "send_query_results_dm" else channel
+                            message = (
+                                f"{SlackFormatter.format_slack_id(user)} \n" + comment
+                            )
+                            channel = (
+                                user
+                                if alert_type == "send_query_results_dm"
+                                else channel
+                            )
                         elif tagged_users_col_type == "array":
                             u_lst = ast.literal_eval(user)
-                            message = f"{','.join([SlackFormatter.format_slack_id(u) for u in u_lst])} \n" + comment
-                            channel = ",".join(u_lst) if alert_type == "send_query_results_dm" else channel
+                            message = (
+                                f"{','.join([SlackFormatter.format_slack_id(u) for u in u_lst])} \n"
+                                + comment
+                            )
+                            channel = (
+                                ",".join(u_lst)
+                                if alert_type == "send_query_results_dm"
+                                else channel
+                            )
 
                         else:
-                            raise ValueError(f"unknown tagged_users_col_type {tagged_users_col_type}")
+                            raise ValueError(
+                                f"unknown tagged_users_col_type {tagged_users_col_type}"
+                            )
 
                         user_results = results[results[tagged_users_column] == user]
                         user_results = user_results.drop(tagged_users_column, axis=1)
                         user_results.to_csv(file_name, index=False)
-                        slack.send_file(file_path=file_name, message=message, channel=channel)
+                        slack.send_file(
+                            file_path=file_name, message=message, channel=channel
+                        )
             else:
                 raise ValueError("Slack alert type unknown")
 
@@ -255,7 +300,9 @@ for alert in alert_configs:
         t_start_task = start_task()
         t_skip_dbt = skip_dbt()
         t_skip_model_refresh = skip_dbt.override(task_id="skip_model_refresh")()
-        t_run_query = run_query(query_path=alert.get("query_path"), model=alert.get("model"))
+        t_run_query = run_query(
+            query_path=alert.get("query_path"), model=alert.get("model")
+        )
         t_log_query_results = log_query_results()
         t_send_alert = send_slack_alert(
             alert_type=alert["type"],
@@ -263,7 +310,7 @@ for alert in alert_configs:
             channel=alert["channel"] if is_prod() else TEST_SLACK_CHANNEL,
             tagged_users=alert.get("slack_users_column"),
             tagged_users_col_type=alert.get("slack_users_column_type", "string"),
-            file_name=alert["name"]
+            file_name=alert["name"],
         )
         t_end_task = end_task()
 
