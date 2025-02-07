@@ -619,6 +619,14 @@ view: dim_gp_entities {
       END ;;
   }
 
+  dimension: first_regular_cycle_action_state {
+    group_label: "Entity Information"
+    description: "Action state of the first regular payroll cycle"
+    type: string
+    sql: ${TABLE}.first_regular_cycle_action_state;;
+  }
+
+
 #########################
 #---CUSTOM DIMENSIONS---#
 #########################
