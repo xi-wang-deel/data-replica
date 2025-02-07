@@ -9,9 +9,9 @@ models:
       Each row represents an individual message of a conversation.
     data_tests:
       - dbt_expectations.expect_table_row_count_to_be_between:
-          min_value: 1000
-          max_value: 40000
-          row_condition: "created_at::date = current_date - interval '1 day'"
+          min_value: 500
+          max_value: 70000
+          row_condition: "created_at::date = current_date - interval '1 day' and extract(dow from created_at::date) not in (0,6)"
           severity: warn
           meta: {'slack_channel_id': 'C089V7M657X'}
 

@@ -9,8 +9,8 @@ models:
     data_tests:
       - dbt_expectations.expect_table_row_count_to_be_between:
           min_value: 1
-          max_value: 105
-          row_condition: "integration_created_at::date = current_date - interval '1 day'"
+          max_value: 150
+          row_condition: "integration_created_at::date >= current_date - interval '2 days' and integration_created_at::date < current_date"
           severity: warn
           meta: {'slack_channel_id': 'C089V7M657X'}
 
