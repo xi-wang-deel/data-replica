@@ -248,6 +248,14 @@ models:
         description: |
           {{ doc("int_fintech_refund_payin__is_paired_tms_transaction") }}
 
+      - name: is_paired_client_balance
+        description: |
+          {{ doc("int_fintech_refund_payin__is_paired_client_balance") }}
+
+      - name: is_paired
+        description: |
+          {{ doc("int_fintech_refund_payin__is_paired") }}          
+
       - name: is_currency_consistent
         description: |
           {{ doc("int_fintech_refund_payin__is_currency_consistent") }}

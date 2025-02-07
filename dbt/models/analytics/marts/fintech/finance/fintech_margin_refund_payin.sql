@@ -71,6 +71,8 @@ select
 
     -- Booleans
     is_paired_tms_transaction,
+    is_paired_client_balance,
+    is_paired,
     is_currency_consistent,
     is_amount_consistent,
     has_incoming_transaction,

@@ -61,6 +61,8 @@ with final as (
         deferred_revenue_usd,
         refunded_revenue_lc,
         refunded_revenue_usd,
+        manual_invoices_revenue_lc,
+        manual_invoices_revenue_usd,
         outstanding_balance_lc,
         outstanding_balance_usd,
         prepaid_funding_statement_lc,

@@ -363,6 +363,14 @@ Deferred revenue refers to invoice hourly report amounts that has not yet been r
 It is already included in the invoice and its recognition is spread over time. All deferred revenue follows a 12-month recognition window, where each month 1/12 of the revenue is recognized
 {% enddocs %}
 
+{% docs int_fintech_child_invoices__manual_invoices_revenue_lc %}
+Revenue from invoices that were uploaded manually in fact_revenues, without the invoice_id. For these invoices we'll allocate the full invoice amount to manual_invoices_revenue
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__manual_invoices_revenue_usd %}
+Revenue from invoices that were uploaded manually in fact_revenues, without the invoice_id. For these invoices we'll allocate the full invoice amount to manual_invoices_revenue
+{% enddocs %}
+
 {% docs int_fintech_child_invoices__outstanding_balance_lc %}
 Invoice amount (LC) when invoice.contract_id = -217
 {% enddocs %}

@@ -46,6 +46,13 @@ base_tms as ( /* select tms provider per invoice */
         row_number() over (partition by invoice_id order by direction asc, transaction_created_at desc) = 1
 ),
 
+manual_revenue_legal_consulting as ( /* invoices that were uploaded manually in fact revenues, without the invoice_id */
+    select invoice_id
+    from {{ ref('stg_deel_public__service_reports') }}
+    where type = 'global_hr_consulting_project_fee'
+    group by invoice_id
+),
+
 base_contracts as ( /* product per contract */
     select
         ic.contract_id,
@@ -551,7 +558,11 @@ child_invoices as ( /* select child invoices */
             coalesce(li.total_12m_differed_revenue_lc * greatest((12 - (datediff(month, i.issued_at, current_date) + 1)) / 12, 0), 0)
             + coalesce(li.total_6m_differed_revenue_lc * greatest((6 - (datediff(month, i.issued_at, current_date) + 1)) / 6, 0), 0)
         ) as deferred_revenue_lc,
-        deferred_revenue_lc / i.conversion_rate as deferred_revenue_usd
+        deferred_revenue_lc / i.conversion_rate as deferred_revenue_usd,
+
+        /* invoices that were uploaded manually in fact revenues, without the invoice_id. for these invoices we'll allocate the full invoice amount to manual_invoices_revenue_lc */
+        iff(i.type = 'LEGAL_CONSULTING' and i.issued_at < '2024-02-01' and lc.invoice_id is not null, i.amount, 0) as manual_invoices_revenue_lc,
+        manual_invoices_revenue_lc / i.conversion_rate as manual_invoices_revenue_usd
     from int_child_invoices_filtered_union as i
         left join fintech_child_invoices_shield as sd
             on i.invoice_id = sd.invoice_id
@@ -571,6 +582,8 @@ child_invoices as ( /* select child invoices */
             on i.contractor_tx_id = cb.transaction_id
         left join fact_invoice_line_item as li
             on i.invoice_id = li.invoice_id
+        left join manual_revenue_legal_consulting as lc
+            on i.invoice_id = lc.invoice_id
 ),
 
 final as (
@@ -633,6 +646,8 @@ final as (
         -- revenue
         coalesce(i.refunded_revenue_lc, 0) as refunded_revenue_lc,
         coalesce(i.refunded_revenue_usd, 0) as refunded_revenue_usd,
+        coalesce(i.manual_invoices_revenue_lc, 0) as manual_invoices_revenue_lc,
+        coalesce(i.manual_invoices_revenue_usd, 0) as manual_invoices_revenue_usd,
         coalesce(i.outstanding_balance_lc, 0) as outstanding_balance_lc,
         coalesce(i.outstanding_balance_usd, 0) as outstanding_balance_usd,
         coalesce(i.prepaid_funding_statement_lc, 0) as prepaid_funding_statement_lc,
@@ -717,14 +732,15 @@ final as (
             + coalesce(i.prepaid_funding_amount_lc, 0)
             + coalesce(i.adjustment_vat_child_lc, 0)
             - coalesce(refunded_revenue_lc, 0) /* is negative */
+            + coalesce(i.manual_invoices_revenue_lc, 0)
             + coalesce(outstanding_balance_lc, 0)
             + coalesce(prepaid_funding_statement_lc, 0)
             + coalesce(i.pass_through_expense_amount_lc, 0)
             + coalesce(i.deferred_revenue_lc, 0)
             + coalesce(eor_partner_fee_lc, 0)
             + coalesce(i.eor_exclusivity_fee_lc, 0)
-            -- revenue
 
+            -- revenue
             + coalesce(r.late_payment_fee_lc, 0)
             + coalesce(r.contractor_saas_fees_revenue_lc, 0)
             + coalesce(r.netx_service_fee_lc, 0)
@@ -768,6 +784,7 @@ final as (
             + coalesce(i.prepaid_funding_amount_usd, 0)
             + coalesce(i.adjustment_vat_child_usd, 0)
             - coalesce(refunded_revenue_usd, 0) /* is negative */
+            + coalesce(i.manual_invoices_revenue_usd, 0)
             + coalesce(outstanding_balance_usd, 0)
             + coalesce(prepaid_funding_statement_usd, 0)
             + coalesce(i.pass_through_expense_amount_usd, 0)

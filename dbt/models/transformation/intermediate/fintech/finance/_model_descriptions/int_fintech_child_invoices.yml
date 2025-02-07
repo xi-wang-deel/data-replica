@@ -188,6 +188,14 @@ models:
         description: |
           {{ doc("int_fintech_child_invoices__deferred_revenue_usd") }}
 
+      - name: manual_invoices_revenue_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__manual_invoices_revenue_lc") }}
+
+      - name: manual_invoices_revenue_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__manual_invoices_revenue_usd") }}          
+
       - name: refunded_revenue_lc
         description: |
           {{ doc("int_fintech_child_invoices__refunded_revenue_lc") }}

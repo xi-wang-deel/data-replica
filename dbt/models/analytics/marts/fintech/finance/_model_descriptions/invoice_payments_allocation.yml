@@ -1,0 +1,149 @@
+version: 2
+
+models:
+  - name: invoice_payments_allocation
+    config:
+      group: finance
+    description: |
+      
+      This model represents the many-to-many relationship between invoices and payments
+      It validates, for each row, whether the value assigned on the platform for the payment matches the corresponding treasury financial transaction
+      Each row displays the amount allocated to each payment for a given invoice:
+       A single payment_transaction_id can cover a percentage or the full invoice amount
+       One invoice can be paid by multiple payment_transaction_ids      
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_invoice_payments_allocation__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: deel_platform_id
+        description: |
+          {{ doc("int_invoice_payments_allocation__deel_platform_id") }}
+
+      - name: financial_account_id
+        description: |
+          {{ doc("int_invoice_payments_allocation__financial_account_id") }}
+
+      - name: financial_transaction_id
+        description: |
+          {{ doc("int_invoice_payments_allocation__financial_transaction_id") }}
+
+      - name: invoice_id
+        description: |
+          {{ doc("int_invoice_payments_allocation__invoice_id") }}
+
+      - name: payments_transaction_allocations_id
+        description: |
+          {{ doc("int_invoice_payments_allocation__payments_transaction_allocations_id") }}
+
+      - name: netsuite_journal_entry_id
+        description: |
+          {{ doc("int_invoice_payments_allocation__netsuite_journal_entry_id") }}
+
+      - name: payments_transaction_id
+        description: |
+          {{ doc("int_invoice_payments_allocation__payments_transaction_id") }}
+
+      - name: reconciliation_id
+        description: |
+          {{ doc("int_invoice_payments_allocation__reconciliation_id") }}
+
+      - name: allocated_to_balance
+        description: |
+          {{ doc("int_invoice_payments_allocation__allocated_to_balance") }}
+
+      - name: allocated_amount
+        description: |
+          {{ doc("int_invoice_payments_allocation__allocated_amount") }}
+
+      - name: allocated_amount_usd
+        description: |
+          {{ doc("int_invoice_payments_allocation__allocated_amount_usd") }}          
+
+      - name: deel_platform_type
+        description: |
+          {{ doc("int_invoice_payments_allocation__deel_platform_type") }}
+
+      - name: direction
+        description: |
+          {{ doc("int_invoice_payments_allocation__direction") }}          
+
+      - name: financial_account_currency
+        description: |
+          {{ doc("int_invoice_payments_allocation__financial_account_currency") }}
+
+      - name: financial_account_name
+        description: |
+          {{ doc("int_invoice_payments_allocation__financial_account_name") }}
+
+      - name: payment_transaction_type
+        description: |
+          {{ doc("int_invoice_payments_allocation__payment_transaction_type") }}
+
+      - name: ipt_join_type
+        description: |
+          {{ doc("int_invoice_payments_allocation__ipt_join_type") }}
+
+      - name: status
+        description: |
+          {{ doc("int_invoice_payments_allocation__status") }}
+
+      - name: allocation_status
+        description: |
+          {{ doc("stg_deel_admin__payments_transaction_info__allocation_status") }}          
+
+      - name: tms_amount
+        description: |
+          {{ doc("int_invoice_payments_allocation__tms_amount") }}
+
+      - name: tms_fee
+        description: |
+          {{ doc("int_invoice_payments_allocation__tms_fee") }}
+
+      - name: tms_provider
+        description: |
+          {{ doc("int_invoice_payments_allocation__tms_provider") }}
+
+      - name: tms_usd_amount
+        description: |
+          {{ doc("int_invoice_payments_allocation__tms_usd_amount") }}
+
+      - name: tms_usd_fee
+        description: |
+          {{ doc("int_invoice_payments_allocation__tms_usd_fee") }}
+
+      - name: to_be_allocated_amount
+        description: |
+          {{ doc("int_invoice_payments_allocation__to_be_allocated_amount") }}
+
+      - name: total_allocated_amount
+        description: |
+          {{ doc("int_invoice_payments_allocation__total_allocated_amount") }}
+
+      - name: total_allocated_to_invoices_amount
+        description: |
+          {{ doc("int_invoice_payments_allocation__total_allocated_to_invoices_amount") }}          
+
+      - name: is_duplicated_ipt
+        description: |
+          {{ doc("int_invoice_payments_allocation__is_duplicated_ipt") }}
+
+      - name: is_financial_transaction_duplicated
+        description: |
+          {{ doc("int_invoice_payments_allocation__is_financial_transaction_duplicated") }}          
+
+      - name: created_at
+        description: |
+          {{ doc("int_invoice_payments_allocation__created_at") }}          
+
+      - name: tms_created_at
+        description: |
+          {{ doc("int_invoice_payments_allocation__tms_created_at") }}
+
+      - name: tms_reconciled_at
+        description: |
+          {{ doc("int_invoice_payments_allocation__tms_reconciled_at") }}

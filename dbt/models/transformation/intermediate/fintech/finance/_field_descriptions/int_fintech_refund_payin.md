@@ -135,6 +135,14 @@ check if the fintech cost (in USD) is the only bridge from the money sent by cli
 Boolean to check if the payment could be paired with 1 or many TMS transactions
 {% enddocs %}
 
+{% docs int_fintech_refund_payin__is_paired_client_balance %}
+Boolean to check if the payment is paired with a client balance transaction 
+{% enddocs %}
+
+{% docs int_fintech_refund_payin__is_paired %}
+Boolean to check if is_paired_tms_transaction = true or is_paired_client_balance = true
+{% enddocs %}
+
 {% docs int_fintech_refund_payin__is_currency_consistent %}
 Boolean to check if the payment currency (platform) corresponds to the currency (TMS) of the bank account receiving the payment
 {% enddocs %}

@@ -220,6 +220,8 @@ final as (
         -- Booleans
         iff(tms_withdrawal.financial_account_id is not null or tms_client_refund.financial_account_id is not null, true, false)
             as is_paired_tms_transaction,
+        coalesce(i.is_client_balance_transaction, false) as is_paired_client_balance,
+        is_paired_tms_transaction or is_paired_client_balance as is_paired,
         iff(account_currency = i.payment_currency, true, false) as is_currency_consistent,
         coalesce(abs(i.payment_amount_usd + coalesce(rf.settlement_amount_usd, 0) - total_fees_usd) < 1, false) as is_amount_consistent,
         coalesce(tms_withdrawal.has_incoming_transaction or tms_client_refund.has_incoming_transaction, false) as has_incoming_transaction,
