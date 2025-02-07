@@ -58,7 +58,7 @@ final as (
         agg.sub_region,
         agg.country_code,
         agg.marketing_program,
-        iff(agg.marketing_program = 'content', 'content', 'lifecycle') as marketing_team,
+        iff(agg.marketing_program = 'content', 'content', 'website') as marketing_team,
         coalesce(nullif(kpcm.business_unit, 'other'), 'no_business_unit_attributed') as business_unit,
         coalesce(nullif(kpcm.primary_product_code, 'other'), 'no_primary_product_attributed') as primary_product_code,
         agg.keyword,
