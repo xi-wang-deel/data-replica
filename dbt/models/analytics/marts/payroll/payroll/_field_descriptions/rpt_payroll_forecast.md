@@ -152,6 +152,6 @@ Fact value for liabilities in USD
 Predicted value for liabilities in USD. When data with g2n for the cycle available and approved, it's g2n value.
 {% enddocs %}
 
-{% docs rpt_payroll_forecast__median_fx_rate %}
-Currency exchange rate
+{% docs rpt_payroll_forecast__fx_rate %}
+Currency exchange rate, calculated as median value for the current/past months and as last existing value for the future months
 {% enddocs %}

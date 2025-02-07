@@ -26,7 +26,7 @@ with eor_gp_base_forecast as (
         salary_currency,
         admin_dash_link,
         contract_type_main,
-        median_fx_rate,
+        fx_rate,
         base_salary_predict,
         base_salary_fact,
         base_salary_predict_with_g2n,
