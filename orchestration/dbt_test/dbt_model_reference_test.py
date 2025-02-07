@@ -57,13 +57,14 @@ def dbt_model_reference_test(changed_files: list):
     valid_model_db_referencing_map = {
         # the key is the dbt folder and the value is a list of all DBs model in the folder can ref
         "analytics": ["transformation", "analytics"],
-        "outbound_integrations": ["outbound_integrations", "analytics", "transformation"],
+        "outbound_integrations": ["analytics", "transformation"],
         "data_science": ["data_science", "analytics", "transformation"],
         "people_analytics": ["people_analytics", "analytics", "transformation", "raw", "ashby_data_share"],
     }
     invalid_model_db_referencing_map = {
-        # the key is the dbt folder and the value is a list of all DBs model in the folder cannot ref
+        # the key is the db on focus and the value is a list of all DBs model in the folder cannot ref
         "transformation": ["data_science", "analytics", "people_analytics", "outbound_integrations"],
+        "outbound_integrations": ["outbound_integrations"],
     }
     model_dir_referencing_map = {
         # the key is the target folder inside dbt folder and value is a list of all dbt folders models can ref
