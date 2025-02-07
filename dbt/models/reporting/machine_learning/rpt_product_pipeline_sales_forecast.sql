@@ -222,7 +222,7 @@ final as (
                         when soli.stage_name = 'Sales Qualified' then 180
                         when soli.stage_name = 'Evaluation' then 150
                         when soli.stage_name = 'Proposal \\ Negotiation' then 120
-                        when soli.stage_name = 'Mutial Agreement' then 60
+                        when soli.stage_name = 'Mutual Agreement' then 60
                         when soli.stage_name = 'Onboarding' then 0
                         when soli.stage_name = 'Closed Won' then 0
                     end
@@ -233,7 +233,7 @@ final as (
                     when soli.stage_name = 'Sales Qualified' then 150
                     when soli.stage_name = 'Evaluation' then 125
                     when soli.stage_name = 'Proposal \\ Negotiation' then 100
-                    when soli.stage_name = 'Mutial Agreement' then 40
+                    when soli.stage_name = 'Mutual Agreement' then 40
                     when soli.stage_name = 'Onboarding' then 0
                     when soli.stage_name = 'Closed Won' then 0
                 end
@@ -247,7 +247,7 @@ final as (
                         when soli.stage_name = 'Sales Qualified' then 30
                         when soli.stage_name = 'Evaluation' then 30
                         when soli.stage_name = 'Proposal \\ Negotiation' then 60
-                        when soli.stage_name = 'Mutial Agreement' then 60
+                        when soli.stage_name = 'Mutual Agreement' then 60
                         when soli.stage_name = 'Onboarding' then 60
                         when soli.stage_name = 'Closed Won' then 0
                     end
@@ -258,7 +258,7 @@ final as (
                     when soli.stage_name = 'Sales Qualified' then 25
                     when soli.stage_name = 'Evaluation' then 25
                     when soli.stage_name = 'Proposal \\ Negotiation' then 50
-                    when soli.stage_name = 'Mutial Agreement' then 50
+                    when soli.stage_name = 'Mutual Agreement' then 50
                     when soli.stage_name = 'Onboarding' then 60
                     when soli.stage_name = 'Closed Won' then 0
                 end
