@@ -6222,6 +6222,156 @@ dimension_group: sla_starting_timer{
     Business Owner: sebastian.johnson@deel.com."
   }
 
+    dimension: customfield_10018_parent_link {
+    type: string
+    label: "Parent Link"
+    group_label: "Automations Project"
+    sql: ${TABLE}.customfield_10018_parent_link ;;
+    link: {
+      label: "Parent Link"
+      url: "{{ value }}"
+    }
+    description: "Service Desk: Domain - Automations Project  
+    Source: JIRA - customfield_10018  
+    Business Owner: hussein.mrad@deel.com."
+  }
+
+  dimension: customfield_15161_request_from_which_team {
+    type: string
+    label: "Request From Which Team"
+    group_label: "Automations Project"
+    sql: ${TABLE}.customfield_15161_request_from_which_team ;;
+    description: "Service Desk: Domain - Automations Project
+    Source: JIRA - customfield_15161
+    Business Owner: hussein.mrad@deel.com."
+  }
+
+  dimension: customfield_15162_complexity {
+    type: string
+    label: "Complexity"
+    group_label: "Automations Project"
+    sql: ${TABLE}.customfield_15162_complexity ;;
+    description: "Service Desk: Domain - Automations Project
+    Source: JIRA - customfield_15162
+    Business Owner: hussein.mrad@deel.com."
+  }
+
+  dimension: customfield_18105_slack_message_url {
+    type: string
+    label: "Slack Message URL"
+    group_label: "Automations Project"
+    sql: ${TABLE}.customfield_18105_slack_message_url ;;
+    html: <a href="{{ value }}" target="_blank"><img src="https://avatars.githubusercontent.com/u/6911160?s=280&v=4" height=16 width=16> {{ value }}</a> ;;
+    description: "Service Desk: Domain - Automations Project  
+    Source: JIRA - customfield_18105  
+    Business Owner: hussein.mrad@deel.com."
+  }
+
+  dimension: customfield_18108_process_type {
+    type: string
+    label: "Process Type"
+    group_label: "Automations Project"
+    sql: ${TABLE}.customfield_18108_process_type ;;
+    description: "Service Desk: Domain - Automations Project
+    Source: JIRA - customfield_18108
+    Business Owner: hussein.mrad@deel.com."
+  }
+
+  dimension: customfield_18137_automation_explanation {
+    type: string
+    label: "Automation Explanation"
+    group_label: "Automations Project"
+    sql: ${TABLE}.customfield_18137_automation_explanation ;;
+    description: "Service Desk: Domain - Automations Project
+    Source: JIRA - customfield_18137
+    Business Owner: hussein.mrad@deel.com."
+  }
+
+  dimension: customfield_18139_zapier_flow_url {
+    type: string
+    label: "Zapier Flow URL"
+    group_label: "Automations Project"
+    sql: ${TABLE}.customfield_18139_zapier_flow_url ;;
+    html: <a href="{{ value }}" target="_blank"><img src="https://www.svgrepo.com/show/354596/zapier-icon.svg" height=16 width=16> {{ value }}</a> ;;
+    description: "Service Desk: Domain - Automations Project  
+    Source: JIRA - customfield_18139  
+    Business Owner: hussein.mrad@deel.com."
+  }
+
+  dimension: customfield_18140_google_sheet_url {
+    type: string
+    label: "Google Sheet URL"
+    group_label: "Automations Project"
+    sql: ${TABLE}.customfield_18140_google_sheet_url ;;
+    html: <a href="{{ value }}" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/5968/5968557.png" height=16 width=16> {{ value }}</a> ;;
+    description: "Service Desk: Domain - Automations Project  
+    Source: JIRA - customfield_18140  
+    Business Owner: hussein.mrad@deel.com."
+  }
+
+  dimension: customfield_18141_looker_url {
+    type: string
+    label: "Looker URL"
+    group_label: "Automations Project"
+    sql: ${TABLE}.customfield_18141_looker_url ;;
+    html: <a href="{{ value }}" target="_blank"><img src="https://www.svgrepo.com/show/354012/looker-icon.svg" height=16 width=16> {{ value }}</a> ;;
+    description: "Service Desk: Domain - Automations Project  
+    Source: JIRA - customfield_18141  
+    Business Owner: hussein.mrad@deel.com."
+  }
+
+  dimension: customfield_18142_other_url {
+    type: string
+    label: "Other URL"
+    group_label: "Automations Project"
+    sql: ${TABLE}.customfield_18142_other_url ;;
+    link: {
+      label: "Other URL"
+      url: "{{ value }}"
+    }
+    description: "Service Desk: Domain - Automations Project  
+    Source: JIRA - customfield_18142  
+    Business Owner: hussein.mrad@deel.com."
+  }
+
+  dimension: customfield_18152_time_required_before_automation {
+    type: number
+    label: "Time Required Before Automation"
+    group_label: "Automations Project"
+    sql: ${TABLE}.customfield_18152_time_required_before_automation ;;
+    description: "Service Desk: Domain - Automations Project
+    Source: JIRA - customfield_18152
+    Business Owner: hussein.mrad@deel.com."
+  }
+
+  dimension: customfield_18153_time_required_after_automation {
+    type: number
+    label: "Time Required After Automation"
+    group_label: "Automations Project"
+    sql: ${TABLE}.customfield_18153_time_required_after_automation ;;
+    description: "Service Desk: Domain - Automations Project
+    Source: JIRA - customfield_18153
+    Business Owner: hussein.mrad@deel.com."
+  }
+
+  dimension_group: customfield_18104_expected_completion_date {
+    type: time
+    sql: ${TABLE}.customfield_18104_expected_completion_date ;;
+    timeframes: [
+      date,
+      day_of_week,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    label: "Expected Completion Date"
+    group_label: "Automations Project"
+    description: "Service Desk: Domain - Automations Project
+    Source: JIRA - customfield_18104
+    Business Owner: hussein.mrad@deel.com."
+  }
+
 #}
 
 }

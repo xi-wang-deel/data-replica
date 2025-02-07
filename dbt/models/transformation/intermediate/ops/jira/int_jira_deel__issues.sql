@@ -1100,6 +1100,21 @@ final as ( -- final to combine all CTEs
         si.project_issue_user_count,
         si.project_issue_count,
 
+        --AUTOMATION PROJECT
+        aifhf.customfield_10018_parent_link,
+        aifhf.customfield_15161_request_from_which_team,
+        aifhf.customfield_15162_complexity,
+        try_to_timestamp_tz(aifhf.customfield_18104_expected_completion_date) as customfield_18104_expected_completion_date,
+        aifhf.customfield_18105_slack_message_url,
+        aifhf.customfield_18108_process_type,
+        aifhf.customfield_18137_automation_explanation,
+        aifhf.customfield_18139_zapier_flow_url,
+        aifhf.customfield_18140_google_sheet_url,
+        aifhf.customfield_18141_looker_url,
+        aifhf.customfield_18142_other_url,
+        aifhf.customfield_18152_time_required_before_automation,
+        aifhf.customfield_18153_time_required_after_automation,
+        
         ---Other projects
         aifhf.all_countries_multiselect,
         aifhf.all_countries_multiselect_1,

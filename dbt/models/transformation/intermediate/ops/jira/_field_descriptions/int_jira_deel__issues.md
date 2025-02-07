@@ -3813,3 +3813,81 @@ Service Desk:  Domain  -
 Source: JIRA  - customfield_11252 - 
 Business Owner: sebastian.johnson@deel.com.
 {% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_10018_parent_link %}
+Service Desk: Domain - Automations Project  
+Source: JIRA - customfield_10018  
+Business Owner: hussein.mrad@deel.com  
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_15161_request_from_which_team %}
+Service Desk: Domain - Automations Project  
+Source: JIRA - customfield_15161  
+Business Owner: hussein.mrad@deel.com  
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_15162_complexity %}
+Service Desk: Domain - Automations Project  
+Source: JIRA - customfield_15162  
+Business Owner: hussein.mrad@deel.com  
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_18104_expected_completion_date %}
+Service Desk: Domain - Automations Project  
+Source: JIRA - customfield_18104  
+Business Owner: hussein.mrad@deel.com  
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_18105_slack_message_url %}
+Service Desk: Domain - Automations Project  
+Source: JIRA - customfield_18105  
+Business Owner: hussein.mrad@deel.com  
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_18108_process_type %}
+Service Desk: Domain - Automations Project  
+Source: JIRA - customfield_18108  
+Business Owner: hussein.mrad@deel.com  
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_18137_automation_explanation %}
+Service Desk: Domain - Automations Project  
+Source: JIRA - customfield_18137  
+Business Owner: hussein.mrad@deel.com  
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_18139_zapier_flow_url %}
+Service Desk: Domain - Automations Project  
+Source: JIRA - customfield_18139  
+Business Owner: hussein.mrad@deel.com  
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_18140_google_sheet_url %}
+Service Desk: Domain - Automations Project  
+Source: JIRA - customfield_18140  
+Business Owner: hussein.mrad@deel.com  
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_18141_looker_url %}
+Service Desk: Domain - Automations Project  
+Source: JIRA - customfield_18141  
+Business Owner: hussein.mrad@deel.com  
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_18142_other_url %}
+Service Desk: Domain - Automations Project  
+Source: JIRA - customfield_18142  
+Business Owner: hussein.mrad@deel.com  
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_18152_time_required_before_automation %}
+Service Desk: Domain - Automations Project  
+Source: JIRA - customfield_18152  
+Business Owner: hussein.mrad@deel.com  
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_18153_time_required_after_automation %}
+Service Desk: Domain - Automations Project  
+Source: JIRA - customfield_18153  
+Business Owner: hussein.mrad@deel.com  
+{% enddocs %}

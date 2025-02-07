@@ -630,6 +630,16 @@ final as (
         issues.customfield_16812_onboarding_timeline_update_type,
         issues.customfield_16944_onboarding_escalations_category,
         issues.customfield_11252_domain,
+        issues.customfield_10018_parent_link,
+        issues.customfield_15161_request_from_which_team,
+        issues.customfield_15162_complexity,
+        issues.customfield_18105_slack_message_url,
+        issues.customfield_18108_process_type,
+        issues.customfield_18137_automation_explanation,
+        issues.customfield_18139_zapier_flow_url,
+        issues.customfield_18140_google_sheet_url,
+        issues.customfield_18141_looker_url,
+        issues.customfield_18142_other_url,
         assig_org.department as assignee_department,
         assig_org.manager_deel_work_email as assignee_direct_manager_email,
         assig_org.manager_name as assignee_direct_manager_name,
@@ -773,6 +783,8 @@ final as (
         issues.customfield_17406_offboarding_stage,
         issues.customfield_17407_reason_for_offboarding,
         issues.customfield_14642_new_entity_id,
+        issues.customfield_18152_time_required_before_automation,
+        issues.customfield_18153_time_required_after_automation,
 
         -- Booleans
         issues.is_assignee_account_deactivated,
@@ -830,6 +842,7 @@ final as (
         issues.customfield_14552_compsd_team,
         issues.customfield_16749_onboarding_old_go_live_date,
         issues.customfield_16750_onboarding_new_go_live_date,
+        issues.customfield_18104_expected_completion_date,
         issues.customfield_18154_sla_due_date,
 
         -- Timestamps

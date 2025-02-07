@@ -2452,3 +2452,55 @@ models:
       - name: customfield_11252_domain
         description: |
           {{ doc("int_jira_deel_issues__customfield_11252_domain") }}
+
+      - name: customfield_10018_parent_link
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_10018_parent_link") }}
+
+      - name: customfield_15161_request_from_which_team
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_15161_request_from_which_team") }}
+
+      - name: customfield_15162_complexity
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_15162_complexity") }}
+
+      - name: customfield_18104_expected_completion_date
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_18104_expected_completion_date") }}
+
+      - name: customfield_18105_slack_message_url
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_18105_slack_message_url") }}
+
+      - name: customfield_18108_process_type
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_18108_process_type") }}
+
+      - name: customfield_18137_automation_explanation
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_18137_automation_explanation") }}
+
+      - name: customfield_18139_zapier_flow_url
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_18139_zapier_flow_url") }}
+
+      - name: customfield_18140_google_sheet_url
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_18140_google_sheet_url") }}
+
+      - name: customfield_18141_looker_url
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_18141_looker_url") }}
+
+      - name: customfield_18142_other_url
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_18142_other_url") }}
+
+      - name: customfield_18152_time_required_before_automation
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_18152_time_required_before_automation") }}
+
+      - name: customfield_18153_time_required_after_automation
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_18153_time_required_after_automation") }}
