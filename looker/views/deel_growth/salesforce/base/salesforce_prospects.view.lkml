@@ -333,7 +333,6 @@ view: salesforce_prospects {
 
   dimension_group: lead_created {
     hidden: yes
-    view_label: "Milestones"
     type: time
     timeframes: [
       raw,
@@ -365,8 +364,8 @@ view: salesforce_prospects {
   }
 
   dimension_group: marketing_qualified {
-    view_label: "Milestones"
     type: time
+    hidden: yes
     timeframes: [
       raw,
       time,
@@ -381,7 +380,6 @@ view: salesforce_prospects {
   }
 
   dimension_group: sales_ready {
-    view_label: "Milestones"
     type: time
     timeframes: [
       date,
@@ -396,7 +394,6 @@ view: salesforce_prospects {
   }
 
   dimension_group: sales_working {
-    view_label: "Milestones"
     type: time
     timeframes: [
       raw,
@@ -412,7 +409,6 @@ view: salesforce_prospects {
   }
 
   dimension_group: first_demo_occurred {
-    view_label: "Milestones"
     type: time
     timeframes: [
       date,
@@ -441,8 +437,8 @@ view: salesforce_prospects {
   }
 
   dimension_group: nurtured {
-    view_label: "Milestones"
     type: time
+    hidden: yes
     timeframes: [
       raw,
       time,
@@ -457,7 +453,6 @@ view: salesforce_prospects {
   }
 
   dimension_group: opportunity_created {
-    view_label: "Milestones"
     description: "The time the prospect's furthest advanced opportunity was created"
     type: time
     timeframes: [
@@ -474,8 +469,8 @@ view: salesforce_prospects {
   }
 
   dimension_group: sales_qualified {
-    view_label: "Milestones"
     description: "The time the prospect's furthest advanced opportunity reached Sales Qualified status, if it did"
+    hidden: yes
     type: time
     timeframes: [
       date,
@@ -489,8 +484,8 @@ view: salesforce_prospects {
   }
 
   dimension_group: close {
-    view_label: "Milestones"
     description: "The date when the prospect's furthest advanced opportunity was closed"
+    hidden: yes
     type: time
     timeframes: [
       date,
@@ -504,8 +499,8 @@ view: salesforce_prospects {
   }
 
   dimension_group: closed_won {
-    view_label: "Milestones"
     description: "The first time an opportunity of the prospect was Closed Won"
+    hidden: yes
     type: time
     timeframes: [
       raw,

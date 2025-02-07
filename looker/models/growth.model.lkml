@@ -622,6 +622,15 @@ explore: salesforce_activities {
     sql_on: ${salesforce_activities.contact_id} = ${contacts.contact_id} ;;
   }
 
+  join: leads {
+    view_label: "Leads"
+    fields: [leads.prospect_dims*]
+    from: salesforce_prospects
+    relationship: many_to_one
+    sql_on: ${salesforce_activities.lead_id} = ${leads.lead_id}
+            and ${leads.contact_id} is null;;
+  }
+
   join: salesforce_opportunities {
     view_label: "Opportunities"
     fields: [salesforce_opportunities.opportunities_dimensions*]
@@ -629,11 +638,18 @@ explore: salesforce_activities {
     sql_on: ${salesforce_activities.opportunity_id} = ${salesforce_opportunities.opportunity_id} ;;
   }
 
-  join: contact_sdr_owner {
+  join: contacts_sdr_owner {
     from: salesforce_users
-    fields: [contact_sdr_owner.name]
+    fields: [contacts_sdr_owner.name]
     relationship: many_to_one
-    sql_on: ${contacts.prospect_sdr_owner_id} = ${contact_sdr_owner.user_id} ;;
+    sql_on: ${contacts.prospect_sdr_owner_id} = ${contacts_sdr_owner.user_id} ;;
+  }
+
+  join: leads_sdr_owner {
+    from: salesforce_users
+    fields: [leads_sdr_owner.name]
+    relationship: many_to_one
+    sql_on: ${leads.prospect_sdr_owner_id} = ${leads_sdr_owner.user_id} ;;
   }
 
   join: opportunity_owner {
