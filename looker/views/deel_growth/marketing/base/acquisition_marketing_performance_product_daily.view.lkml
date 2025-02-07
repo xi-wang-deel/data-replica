@@ -23,11 +23,16 @@ view: acquisition_marketing_performance_product_daily {
 
   dimension_group: reporting {
     type: time
-    timeframes: [date, day_of_month, week, month, quarter, year]
+    timeframes: [date, day_of_month, week, month, quarter, year, raw]
     convert_tz: no
     datatype: date
     sql: ${TABLE}."REPORTING_DATE" ;;
     description: "Date the traffic was accrued, or SQO date for oportunity conversion metrics"
+  }
+
+  measure: month_multiplier {
+    type: min
+    sql: case when date_trunc('month', current_date) = date_trunc('month', ${reporting_raw}) then 1 else (extract(day from current_date) - 1) / 30.5 end ;;
   }
 
   dimension: funnel_stage {
