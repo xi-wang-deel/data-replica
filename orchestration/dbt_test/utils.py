@@ -20,6 +20,6 @@ def check_files(changed_files: list, process_files_fn: callable):
     ]
     excluded_deprecated_patterns = [
         path for path in changed_files if
-        (("/_deprecated/" in path) or ("/customer_analytics/" in path) or ("/slack_alerts/" in path))
+        (("/_deprecated/" in path) or ("/customer_analytics/" in path))
     ]
     process_files_fn(changed_files, file_paths, excluded_deprecated_patterns)

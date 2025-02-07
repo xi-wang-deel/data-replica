@@ -82,6 +82,7 @@ def process_files(
     message = ""
     issue_to_files = {}  # Dictionary to map issues to the list of files with that issue
     processed_models = set()
+    excluded_prefix_patterns = excluded_prefix_patterns + ["dbt/models/outbound_integrations/slack_alerts/"]
     for file in changed_files:
         if file.startswith(tuple(file_paths)) and not file.startswith(
                 tuple(excluded_prefix_patterns)

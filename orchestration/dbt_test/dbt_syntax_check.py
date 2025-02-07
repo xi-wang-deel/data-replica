@@ -315,7 +315,7 @@ def process_files(
 
             message += "```"
 
-    if issue_to_files:
+    if issue_to_files or issue_with_details:
         log.error(message)
         sys.exit(1)
     else:
