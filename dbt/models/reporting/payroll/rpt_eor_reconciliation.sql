@@ -16,11 +16,13 @@
      EOR SPAIN = 27644 | EOR CHILE = 27670 | EOR Deel South Africa = 27689
      Deel Korea Ltd = 27673 | EOR Canada = 27672 | EOR BRAZIL = 27639
      EOR RUSSIA = 27638 and 43769 | EOR INDIA = 27692 | EOR Kazakhstan = 45436
-     EOR Australia = 27661
+     EOR Australia = 27661 | EOR New Zealand = 27654 | EOR Egypt = 27669
+     EOR Jordan = 56607 | EOR UAE = 34824 | EOR India = 27692 | EOR Bulgaria = 27700
 */
 {% set validated_eor_entity_id = [
     '27670', '27644', '27689', '27673', '27672', '27639', '27638',
-    '43769', '27692', '45436', '27661'
+    '43769', '27692', '45436', '27661', '27654', '27669', '56607',
+    '34824', '27692', '27700'
     ] %} -- Todo: add a mapping of EOR ID and Country
 
 with date_spine as (
@@ -32,6 +34,7 @@ off_cycles as (
         invoice_id,
         contract_id,
         due::date as due_date,
+        created_at::date as created_at_date,
         payroll_event_external_id
     from {{ ref('fact_eor_off_cycles') }}
 ),
@@ -97,6 +100,7 @@ invoice_components_joined as (
         ic.invoice_id,
         fact_invoices.invoice_oid,
         fact_invoices.contract_id,
+        contracts.contract_oid,
         fact_invoices.currency as invoice_currency,
         fact_invoices.fx_rate as invoice_currency_fx_rate,
         ic.invoice_component_type,
@@ -106,7 +110,7 @@ invoice_components_joined as (
         fact_invoices.issued_at as invoice_issued_at,
         off.invoice_id is not null as is_offycle,
         off.payroll_event_external_id as off_cycle_payroll_event_external_id,
-        pc.start_at::date as payment_cycle_start_date,
+        coalesce(pc.start_at::date, off.created_at_date) as payment_cycle_start_date,
         pc.end_at::date as payment_cycle_end_date
 
     from invoice_components as ic
@@ -118,6 +122,8 @@ invoice_components_joined as (
             on ipc.payment_cycle_id = pc.payment_cycle_id
         left join off_cycles as off
             on ic.invoice_id = off.invoice_id
+        left join {{ ref('dim_contracts') }} as contracts
+            on fact_invoices.contract_id = contracts.contract_id
 ),
 
 /* splitting invoice cte to join G2N CTEs with different join logic */
@@ -134,6 +140,59 @@ invoice_off_cycle as (
     and therefore match the cycle amount from G2N document with invoice amount without duplicating records.
     REGULAR cycles could generate G2N in monthly or biweekly frequency. The next two CTEs is to prepare the G2N data for both frequencies
 */
+
+adjustments as (
+    select
+        ua.adjustments_id,
+        pea.payroll_event_id,
+        ua.contract_oid,
+        contracts.contract_id,
+        lower(ua.adjustment_type) as adjustment_type,
+        ua.contract_currency_amount as adjustment_amount,
+        odp.invoice_id,
+        pc.cycle_start_date,
+        last_day(pc.cycle_end_date, month) as cycle_end_date
+    from {{ ref('unified_adjustments') }} as ua
+        -- to get the payroll event id of adjustment
+        inner join {{ ref('stg_deel_adjustments__payroll_event_adjustments') }} as pea
+            on ua.adjustments_id = pea.adjustment_id
+        -- to get invoice ID for off cycle adjustments (ODP)
+        left join {{ ref('stg_deel_adjustments__on_demand_payroll') }} as odp
+            on ua.on_demand_payroll_id = odp.on_demand_payroll_id
+        left join {{ ref('fact_payroll_cycles') }} as pc
+            on pea.payroll_event_id = pc.payroll_event_id
+        left join {{ ref('dim_contracts') }} as contracts
+            on ua.contract_oid = contracts.contract_oid
+    -- only adjustments REIMBURSED to worker/contract
+    where ua.adjustment_status = 'REIMBURSED'
+),
+
+agg_adjustments_type_level as (
+    -- aggregated data because the same cycle, one contract could have 2+ adjustments
+    -- data to be compare G2N numbers at invoice component level
+    select
+        contract_oid,
+        contract_id,
+        adjustment_type,
+        cycle_end_date,
+        invoice_id,
+        sum(adjustment_amount) as adjustment_amount
+    from adjustments
+    group by all
+),
+
+agg_adjustments_cycle_level as (
+    -- aggregated data because the same cycle, one contract could have 2+ adjustments
+    -- data to be compare total G2N with total invoice amount
+    select
+        contract_oid,
+        contract_id,
+        cycle_end_date,
+        invoice_id,
+        sum(adjustment_amount) as total_adjustment_amount
+    from adjustments
+    group by all
+),
 
 prep_g2n_regular_cycles as (
     select
@@ -326,24 +385,50 @@ g2n_off_cycles as (
 invoice_joined_regular_g2n as (
     select
         i.*,
-        g2nrc.* exclude (contract_id)
+        g2nrc.* exclude (contract_id),
+        coalesce(adj_type.adjustment_amount, 0) as adjustment_amount,
+        coalesce(adj_cycle.total_adjustment_amount, 0) as total_adjustment_amount
     from invoice_regular_cycle as i
         left join g2n_regular_cycles as g2nrc
             on
                 i.contract_id = g2nrc.contract_id
                 and i.payment_cycle_end_date = g2nrc.cycle_end_date
+        left join agg_adjustments_type_level as adj_type
+            on
+                i.contract_id = adj_type.contract_id
+                and i.payment_cycle_end_date = adj_type.cycle_end_date
+                and i.invoice_component_type = adj_type.adjustment_type
+                and adj_type.invoice_id is null
+        left join agg_adjustments_cycle_level as adj_cycle
+            on
+                i.contract_id = adj_cycle.contract_id
+                and i.payment_cycle_end_date = adj_cycle.cycle_end_date
+                and i.invoice_component_type = 'total'
+                and adj_cycle.invoice_id is null
 ),
 
 /* joining G2N and invoice for OFF CYCLES */
 invoice_g2n_off_cycles as (
     select
         i.*,
-        g2noc.* exclude (contract_id)
+        g2noc.* exclude (contract_id),
+        coalesce(adj_type.adjustment_amount, 0) as adjustment_amount,
+        coalesce(adj_cycle.total_adjustment_amount, 0) as total_adjustment_amount
     from invoice_off_cycle as i
         left join g2n_off_cycles as g2noc
             on
                 i.contract_id = g2noc.contract_id
                 and i.off_cycle_payroll_event_external_id = g2noc.payroll_event_external_id
+        left join agg_adjustments_type_level as adj_type
+            on
+                i.contract_id = adj_type.contract_id
+                and i.invoice_id = adj_type.invoice_id
+                and i.invoice_component_type = adj_type.adjustment_type
+        left join agg_adjustments_cycle_level as adj_cycle
+            on
+                i.contract_id = adj_cycle.contract_id
+                and i.invoice_id = adj_cycle.invoice_id
+                and i.invoice_component_type = 'total'
 ),
 
 /* joining all data, regular and off cycle, in one cte */
@@ -394,71 +479,15 @@ reconciliation as ( -- TODO: separate offcycle from regular cycle logic
         ig2n.invoice_component_type,
         ig2n.invoice_component_amount,
         case
-            when
-                ig2n.invoice_component_type = 'total'
+            when ig2n.invoice_component_type = 'total'
                 then
-                    case
-                        when ig2n.payroll_legal_entity_id = '27673'
-                            then
-                                ig2n.eor_ops_employer_contributions
-                                + ig2n.gross_pay -- gross pay = base salary + other additions; for offcycles gross pay should be calculated using other components
-                                + ig2n.expenses_net
-                                + ig2n.health_and_safety_training
-                                + ig2n.allianz_health_ins
-                                - ig2n.bik_deduction
-                        when ig2n.payroll_legal_entity_id = '27644' and ig2n.payroll_event_type = 'OFFCYCLE' then ig2n.base_salary
-                        else
-                            iff(
-                                ig2n.eor_ops_employer_contributions > 0,
-                                ig2n.eor_ops_employer_contributions,
-                                ig2n.er___social_security + ig2n.other_taxes_er
-                            )
-                            + ig2n.gross_pay -- gross pay = base salary + other additions; for offcycles gross pay should be calculated using other components
-                            + ig2n.net_addition
-                            + ig2n.remote_working_expenses
-                            + ig2n.expenses_net
-                            + ig2n.expense_reimbursement_not_taxable
-                            + ig2n.health_and_safety_training
-                            + ig2n.healthcare_benefit_in_kind
-                            + ig2n.life_insurance
-                            - ig2n.gross_deduction
-                            - ig2n.remote_work_allowance -- it is counted inside gross pay
-                    end
-            when ig2n.invoice_component_type = 'allowance'
-                then
-                    case
-                        when ig2n.payroll_legal_entity_id = '27672' then ig2n.allowance_txb
-                        when ig2n.payroll_legal_entity_id = '27644' then ig2n.allowance___other
-                        when
-                            ig2n.payroll_legal_entity_id = '27639'
-                            then
-                                ig2n.wfh_allowance
-                                + ig2n.allowance
-                                + ig2n.child_care_and_education_allowance
-                                + ig2n.discretionary_bonus
-                                + ig2n.allowance___other
-                        when
-                            ig2n.payroll_legal_entity_id = '27673'
-                            then ig2n.car_allowances + ig2n.allowance___other + ig2n.fixed_allowance + ig2n.childcare_allowance + ig2n.meal_allowances
-                        when
-                            ig2n.payroll_legal_entity_id in ('27638', '43769')
-                            then ig2n.northern_allowance + ig2n.allowance___other + ig2n.health__wellness_allowance_allowance
-                        when
-                            ig2n.payroll_legal_entity_id = '27661'
-                            then
-                                ig2n.taxable_allowance___other
-                                + ig2n.allowance___other
-                                + ig2n.car_allowances
-                                + ig2n.health__wellness_allowance_allowance
-                                + ig2n.phone_allowance_allowance
-                                + ig2n.internet_allowance_allowance
-                        else
-                            ig2n.remote_working_expenses
-                            + ig2n.net_addition
-                            + ig2n.taxable_allowance___other
-                            + ig2n.allowance___other
-                            + ig2n.car_allowances
-                    end
+                    ig2n.base_salary --WORK holiday component type
+                    + ig2n.total_adjustment_amount --ALLOWANCE, EXPENSES, BONUSES component type
+                    + ig2n.eor_ops_employer_contributions --EMPLOYER CONTRIBUTION component type
+                    + ig2n.eor_ops_vacation_accrual_payout --ACCRUED HOLIDAY component type
+                    + ig2n.eor_ops_severance_payout --SEVERANCE component type
+
+            when ig2n.invoice_component_type = 'allowance' then ig2n.adjustment_amount
             when
                 ig2n.invoice_component_type = 'employer_cost'
                 then
@@ -482,31 +511,9 @@ reconciliation as ( -- TODO: separate offcycle from regular cycle logic
                                 + ig2n.health_and_safety_training
                             )
                     end
-            when ig2n.invoice_component_type = 'expense'
-                then
-                    case
-                        when ig2n.payroll_legal_entity_id = '27644' and ig2n.payroll_event_type = 'OFFCYCLE' then ig2n.base_salary
-                        when
-                            ig2n.payroll_legal_entity_id = '27661' and ig2n.allowance___other < 0
-                            then ig2n.expense_reimbursement_not_taxable + ig2n.expenses + ig2n.expenses_net + ig2n.allowance___other
-                        else ig2n.expense_reimbursement_not_taxable + ig2n.expenses + ig2n.expenses_net
-                    end
+            when ig2n.invoice_component_type = 'expense' then ig2n.adjustment_amount
             when ig2n.invoice_component_type = 'work' then ig2n.base_salary
-            when ig2n.invoice_component_type = 'bonus'
-                then
-                    case
-                        when
-                            ig2n.payroll_legal_entity_id = '27670' and date_spine.first_day_of_month >= '2024-04-01'
-                            then ig2n.bonus___country_specific + ig2n.bonus___other + ig2n.bonus_payment
-                        when ig2n.payroll_legal_entity_id = '27672' and ig2n.payroll_event_type = 'OFFCYCLE' then ig2n.gross_pay
-                        when ig2n.payroll_legal_entity_id = '27644' and ig2n.payroll_event_type = 'OFFCYCLE' then ig2n.base_salary
-                        -- sign_on_bonus is showing as bonus in invoice for RUSSIA EOR
-                        when
-                            ig2n.payroll_legal_entity_id in ('27638', '43769')
-                            then ig2n.bonus + ig2n.sign_on_bonus + ig2n.bonus___other + ig2n.bonus_payment
-                        when ig2n.payroll_legal_entity_id = '27692' then ig2n.other_wage_additions + ig2n.statutory_bonus
-                        else ig2n.bonus___country_specific + ig2n.bonus___other + ig2n.bonus_payment + ig2n.sales_commission_transaction_bonus
-                    end
+            when ig2n.invoice_component_type = 'bonus' then ig2n.adjustment_amount
             when ig2n.invoice_component_type = 'health_allowance'
                 then
                     case
@@ -550,7 +557,6 @@ reconciliation as ( -- TODO: separate offcycle from regular cycle logic
 
         ig2n.invoice_component_amount - coalesce(g2n_amount, 0) as diff_invoice_g2n,
         round(diff_invoice_g2n / ig2n.invoice_currency_fx_rate, 2) as diff_invoice_g2n_usd,
-
         ig2n.invoice_component_amount - coalesce(g2n_funding_amount, 0) as diff_invoice_g2n_funding,
         round(diff_invoice_g2n_funding / ig2n.invoice_currency_fx_rate, 2) as diff_invoice_g2n_funding_usd,
 
