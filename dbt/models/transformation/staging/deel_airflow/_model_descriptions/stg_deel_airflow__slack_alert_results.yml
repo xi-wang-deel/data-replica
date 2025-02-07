@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: stg_deel_airflow__slack_alert_results
+    config:
+      group: payments
+    description: |
+      This staging file is for preparing the raw.airflow.slack_alert_results source for downstream data modeling.
+    columns:
+
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: dag_name
+        description: |
+          {{ doc("stg_deel_airflow__slack_alert_results__dag_name") }}
+      
+      - name: run_id
+        description: |
+          {{ doc("stg_deel_airflow__slack_alert_results__run_id") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_airflow__slack_alert_results__created_at") }}
+      
+      - name: query_results
+        description: |
+          {{ doc("stg_deel_airflow__slack_alert_results__query_results") }}
+      

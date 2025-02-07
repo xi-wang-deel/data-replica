@@ -812,8 +812,9 @@
     :deel-speed: Update Action: Our US banking partner has temporarily revised their wire processing rules and cannot promptly process wires exceeding $250,000, and ACH exceeding $2.5M for US Payroll and US ICs. Please confirm with your client to ensure they intend to divide the payment into multiple wires!
     
     cc: <@U04CF0AB5ST>, <@U03RFATB2JH>
-  query_path: alert_queries/fintech/payments_alviere_payment_statements_limit.sql
+  model: alert_payments_alviere_payment_statements_limit
   slack_users_column: csm_slack_id
+  dbt_command: "dbt --use-experimental-parser build -s tag:alviere-alerts"
 
 - name: payroll_de_cycles_rejected
   owner: payroll

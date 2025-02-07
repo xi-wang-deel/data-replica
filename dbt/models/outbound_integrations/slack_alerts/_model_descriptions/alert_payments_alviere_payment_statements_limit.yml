@@ -1,0 +1,6 @@
+version: 2
+
+models:
+  - name: alert_payments_alviere_payment_statements_limit
+    config:
+      group: payments

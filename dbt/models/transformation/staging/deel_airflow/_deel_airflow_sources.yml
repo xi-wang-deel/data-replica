@@ -1,0 +1,7 @@
+version: 2
+
+sources:
+  - name: airflow
+    database: raw
+    tables:
+      - name: slack_alert_results
