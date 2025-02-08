@@ -268,7 +268,7 @@ for alert in alert_configs:
             created_at = datetime.now().isoformat()
             dag_id = context["dag"].dag_id
             run_id = context["run_id"]
-            query_results = str(context["ti"].xcom_pull(task_ids="run_query"))
+            query_results = json.dumps(context["ti"].xcom_pull(task_ids="run_query"))
             columns = {
                 "created_at": "timestamp_tz",
                 "dag_id": "varchar",
