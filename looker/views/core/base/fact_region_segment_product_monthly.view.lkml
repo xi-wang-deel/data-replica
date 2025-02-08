@@ -612,7 +612,7 @@ Details here: https://docs.google.com/document/d/1nqUmA7dPXSB-UMU5s0KlD7lZ2RupV-
     group_label: "Targets"
     label: "$ Revenue Target - Total"
     type: number
-    sql: ${revenue_new_logo_target} + ${revenue_existing_business_target} + ${revenue_new_logo_target} ;;
+    sql: ${revenue_new_logo_target} + ${revenue_existing_business_target} + ${revenue_cross_sell_target} ;;
     description: "sum of $ targets for new + cross-sell + existing business revenue"
     value_format_name: usd_0
   }

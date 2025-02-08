@@ -16,6 +16,26 @@ view: +acquisition_marketing_performance_product_daily {
         {% endif %} ;;
   }
 
+  dimension: default_value {
+    hidden: yes
+    type: string
+    sql: {% if marketing_program._is_selected %}
+      'no_marketing_program_attributed'
+    {% elsif marketing_team._is_selected  %}
+      'no_marketing_team_attributed'
+    {% else %}
+      'no_dimension_selected'
+    {% endif %} ;;
+    description: "This field stores the default values for each of our main dims, can be used for excluding default values as a dashboard filter"
+  }
+
+  dimension: exclude_unattributed {
+    type: yesno
+    sql: ${marketing_program} != ${default_value}
+          and ${marketing_team} != ${default_value} ;;
+    description: "Set to Yes to exclude default values, e.g. 'no_region_attributed'"
+  }
+
 ##################
 #---MEASURES---#
 ##################

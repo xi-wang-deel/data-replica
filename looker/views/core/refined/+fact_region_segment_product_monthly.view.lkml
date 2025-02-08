@@ -666,6 +666,7 @@ view: +fact_region_segment_product_monthly {
     sql: case when ${has_product} then ${opportunities_new_logo_sales_qualified_target_non_additive}
       else ${fact_region_segment_monthly.opportunities_new_logo_sales_qualified_target} end ;;
     description: "Target for new logo opps sales qualified in the observed timeframe"
+    value_format_name: decimal_0
   }
 
   measure: opportunities_cross_sell_sales_qualified_target {
@@ -675,6 +676,7 @@ view: +fact_region_segment_product_monthly {
     sql: case when ${has_product} then ${opportunities_cross_sell_sales_qualified_target_non_additive}
       else ${fact_region_segment_monthly.opportunities_cross_sell_sales_qualified_target} end ;;
     description: "Target for cross-sell opps sales qualified in the observed timeframe"
+    value_format_name: decimal_0
   }
 
   measure: organizations_new_logo_target {
