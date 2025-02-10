@@ -23,7 +23,7 @@ with base as (
         tickets.status not in ('closed', 'solved', 'deleted')
         and tickets.number_of_hrx_public_comments = 0
         and not tickets.all_tags_aggregated like any('%auto_comms_termination_client%', '%document_dropoff%', '%long_conversation%', '%outbound_mobility%', '%eor_onboarding_2.0%', '%inbound_mobility%')
-        and tickets.tags_frt_is_breached = true
+        and tickets.was_first_reply_time_sla_breached = true
         and groups.name in ('Airswift Mobility', 'Binance Mobility - NOT SUPPORT', 'HR Experience', 'HR Experience Leads - NOT SUPPORT', 'Mobility EOR', 'Mobility Standalone')
 )
 

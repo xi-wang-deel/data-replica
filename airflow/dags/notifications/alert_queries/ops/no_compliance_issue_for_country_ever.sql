@@ -26,7 +26,7 @@ slack_user_groups as ( -- get the slack group information for country team slack
 
 contracts_per_country as ( -- get the number of active contracts per contract type for each country
     select
-        country,
+        contract_country,
         count_if(contract_type_main = 'eor') as active_eor_contracts,
         count_if(contract_type_main = 'gp') as active_gp_contracts,
         count_if(contract_type_main = 'ic') as active_ic_contracts,
@@ -68,7 +68,7 @@ final as ( -- filter for countries where there has never been a compliance issue
     from
         compliance_issues_per_country comp
         inner join contracts_per_country contracts
-            on comp.country_code = contracts.country
+            on comp.country_code = contracts.contract_country
     where
         comp.days_since_last_compliance_issue is null
         and contracts.active_eor_gp_ic_contracts > 0
