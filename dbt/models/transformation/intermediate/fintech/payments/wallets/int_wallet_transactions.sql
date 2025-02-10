@@ -8,7 +8,14 @@
   )
 }}
 
-with wallet_transactions as (
+with transactions as (
+    select *
+    from {{ ref('stg_deel_public__wallet_transactions') }}
+    -- temp fix , duplicate transaction_id = 59269041 in db , will remove after talking with engineering
+    qualify row_number() over (partition by transaction_id order by created_at desc) = 1
+),
+
+wallet_transactions as (
     select
         t.transaction_id,
         w.wallet_id,
@@ -28,7 +35,7 @@ with wallet_transactions as (
         t.created_at,
         t.updated_at
     from {{ ref('stg_deel_public__transactions') }} as t
-        inner join {{ ref('stg_deel_public__wallet_transactions') }} as w
+        inner join transactions as w
             on t.transaction_id = w.transaction_id
 
     union all
