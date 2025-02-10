@@ -45,11 +45,13 @@ with alviere_ps as (
 
 sent_results as (
     select
-        query_results['PAYMENT_STATEMENT_ID'] as ps_id,
-        query_results['PAYMENT_STATEMENT_PAID_AT'] as ps_paid_at
-    from {{ ref('stg_deel_airflow__slack_alert_results') }}
+        r.*,
+        f.value['PAYMENT_STATEMENT_ID'] as ps_id,
+        f.value['PAYMENT_STATEMENT_PAID_AT'] as ps_paid_at
+    from {{ ref('stg_deel_airflow__slack_alert_results') }} as r,
+        lateral flatten(input => r.query_results) as f
     where
-        dag_name = 'z_alert_payments_alviere_payment_statements_limit'
+        r.dag_name ilike '%alviere%'
         and ps_id is not null
         and ps_paid_at is not null
 )
