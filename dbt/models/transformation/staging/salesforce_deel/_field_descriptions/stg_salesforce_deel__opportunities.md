@@ -378,3 +378,7 @@ to other companies
 {% docs stg_salesforce_deel_opportunities__partnership_sub_type %}
 Sub-type of the partnership associated with opportunity.
 {% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__opportunity_mobility_solutions_consultant_id %}
+User ID of the opportunity's Mobility Solutions Consultant on Salesforce (might be different from the account consultant)
+{% enddocs %}

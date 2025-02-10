@@ -62,7 +62,7 @@ final as (
         accounts.csm_id,
         accounts.peo_obm_id,
         accounts.parent_account_id,
-        accounts.mobility_solutions_consultant_id,
+        accounts.account_mobility_solutions_consultant_id,
 
         -- Strings
         accounts.account_name,

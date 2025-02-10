@@ -1,4 +1,4 @@
--- gainsight_organizations
+-- gainsight_organizations.sql
 
 {{ config(
     materialized = 'table',

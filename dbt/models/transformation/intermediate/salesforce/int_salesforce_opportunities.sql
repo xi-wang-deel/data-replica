@@ -178,6 +178,7 @@ final as (
         opportunities.opportunity_hr_solutions_consultant_id,
         opportunities.global_payroll_solution_engineer_user_id,
         opportunities.peo_solutions_consultant_id,
+        opportunities.opportunity_mobility_solutions_consultant_id,
 
         -- Strings
         opportunities.opportunity_name,

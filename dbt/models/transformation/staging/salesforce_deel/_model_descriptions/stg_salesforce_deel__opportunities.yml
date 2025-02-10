@@ -354,3 +354,7 @@ models:
       - name: partnership_sub_type
         description: |
           {{ doc("stg_salesforce_deel_opportunities__partnership_sub_type") }}
+
+      - name: opportunity_mobility_solutions_consultant_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__opportunity_mobility_solutions_consultant_id") }}

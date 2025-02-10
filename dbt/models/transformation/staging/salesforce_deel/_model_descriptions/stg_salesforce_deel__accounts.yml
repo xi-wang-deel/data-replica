@@ -259,6 +259,6 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_accounts__adjusted_crediting_window_end_date") }}
 
-      - name: mobility_solutions_consultant_id
+      - name: account_mobility_solutions_consultant_id
         description: |
-          {{ doc("stg_salesforce_deel_accounts__mobility_solutions_consultant_id") }}
+          {{ doc("stg_salesforce_deel_accounts__account_mobility_solutions_consultant_id") }}

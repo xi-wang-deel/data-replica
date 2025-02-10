@@ -272,6 +272,6 @@ End of the account's crediting window, used for sales compensation
 Adjusted end of the account's crediting window, used for sales compensation
 {% enddocs %}
 
-{% docs stg_salesforce_deel_accounts__mobility_solutions_consultant_id %}
+{% docs stg_salesforce_deel_accounts__account_mobility_solutions_consultant_id %}
 User ID of the account's Mobility Solutions Consultant on Salesforce
 {% enddocs %}

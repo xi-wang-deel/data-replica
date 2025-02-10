@@ -22,6 +22,7 @@ with final as (
         deel_hr_account_owner_c as opportunity_hr_solutions_consultant_id,
         peo_solutions_consultant_c as peo_solutions_consultant_id,
         original_of_opp_id_c as original_order_form_opportunity_ids,
+        mobility_solutions_consultant_c as opportunity_mobility_solutions_consultant_id,
 
         -- Strings
         billing_term_c as billing_term,
