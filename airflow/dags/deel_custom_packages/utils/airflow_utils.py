@@ -8,12 +8,23 @@ import random
 import requests
 import select
 import subprocess
-
+from enum import Enum
+from airflow.models import Variable
+from airflow.datasets import Dataset
 
 logging.basicConfig(
     level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s: %(message)s"
 )
 log = logging.getLogger(__name__)
+
+S3_BUCKET = Variable.get("S3_BUCKET", "deel-data-dev")
+
+
+# Enum for airflow datasets
+class DatasetEnum(Enum):
+    CORE_DEEL_DATABASES = Dataset(
+        uri=f"s3://{S3_BUCKET}/airflow/datasets/core_deel_databases", extra={}
+    )
 
 
 def is_prod() -> bool:
@@ -169,10 +180,7 @@ def write_csv_object(filename: str, csv_data: str) -> str:
     with open(file_path, "w") as f:
         csv_reader = csv.reader(csv_lines)
         csv_writer = csv.writer(
-            f,
-            quotechar='"',
-            quoting=csv.QUOTE_NONNUMERIC,
-            escapechar="\\"
+            f, quotechar='"', quoting=csv.QUOTE_NONNUMERIC, escapechar="\\"
         )
 
         try:

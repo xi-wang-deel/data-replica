@@ -50,13 +50,13 @@ TABLES_TO_EXPORT = {
         "is_delta": False,
         "file_size": 5242880,
     },
-    "rpt_payroll_forecast_full": {
-        "s3_path": "external_data/payroll_forecast",
-        "is_delta": False,
-        "add_date_folder": True,  # adds a date folder to the s3 path (YYYYMMDD)
-        "file_format": "json_format",
-        "compression": "None",
-    },
+    # "rpt_payroll_forecast_full": {
+    #     "s3_path": "external_data/payroll_forecast",
+    #     "is_delta": False,
+    #     "add_date_folder": True,  # adds a date folder to the s3 path (YYYYMMDD)
+    #     "file_format": "json_format",
+    #     "compression": "None",
+    # },
     "ic_forecast_model_output_daily_payout_full": {
         "s3_path": "external_data/ic_payout_forecast",
         "is_delta": False,
