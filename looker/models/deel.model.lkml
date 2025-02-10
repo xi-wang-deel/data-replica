@@ -633,14 +633,14 @@ explore: child_invoices {
     from: dim_profile
     type: left_outer
     relationship: many_to_one
-    sql_on: ${child_invoices.transformed_client_profile_id} = ${child_client.profile_id} ;;
+    sql_on: ${child_invoice_attributes.transformed_client_profile_id} = ${child_client.profile_id} ;;
   }
 
   join: child_contractor {
     from: dim_profile
     type: left_outer
     relationship: many_to_one
-    sql_on: ${child_invoices.transformed_contractor_profile_id} = ${child_contractor.profile_id} ;;
+    sql_on: ${child_invoice_attributes.transformed_contractor_profile_id} = ${child_contractor.profile_id} ;;
   }
 
   join: automation_rules {

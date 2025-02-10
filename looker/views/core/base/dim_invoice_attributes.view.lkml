@@ -197,6 +197,33 @@ view: dim_invoice_attributes {
     description: "Perfectly paid parent invoice = automated (automation_rule_id > 0 or -202), paid on time (money received at < due_date) and with correct amount (actual_amount_paid is null)"
   }
 
+  dimension: has_management_fee {
+    type: yesno
+    group_label: "Fields for EOR Invoice Error Reporting"
+    description: "Boolean for if Invoice has a Management Fee line item"
+    sql: ${TABLE}."IS_MANAGEMENT_FEE" ;;
+  }
+
+  dimension: is_contract_shielded {
+    type: yesno
+    sql: ${TABLE}.is_contract_shielded;;
+    description: "True if contract is shielded"
+  }
+
+  dimension: invoice_transactions_amount {
+    type: number
+    group_label: "»Parent invoice dimensions"
+    sql: ${TABLE}."INVOICE_TRANSACTIONS_AMOUNT" ;;
+    description: "The sum of pay-in transaction associated with the invoice"
+  }
+
+  dimension: has_corresponding_transactions {
+    group_label: "»Parent invoice dimensions"
+    type: yesno
+    sql: ${invoice_transactions_amount} is not null ;;
+    description: "True if invoice has corresponding pay in transaction(s)"
+  }
+
   dimension_group: first_due {
     type: time
     timeframes: [
@@ -235,6 +262,55 @@ view: dim_invoice_attributes {
     description: "Count of invoices"
     type: count
     drill_fields: [fact_invoices.detail*]
+  }
+
+  measure: count_saas_fee_invoice_contracts {
+    description: "Distinct count of saas_fees_contract_id"
+    type: count_distinct
+    sql: ${saas_fees_contract_id} ;;
+    filters: [saas_fees_contract_id: "-NULL"]
+  }
+
+  measure: count_with_corresponding_transactions {
+    description: "Count of invoices that have corresponding pay-in transaction(s)"
+    type: count_distinct
+    sql: ${invoice_id};;
+    filters: [has_corresponding_transactions: "yes"]
+    drill_fields: [fact_invoices.detail*]
+  }
+
+  measure: pct_with_corresponding_transactions_invoices {
+    group_label: "»Parent invoice measures"
+    type: number
+    sql: DIV0(${count_with_corresponding_transactions}, ${count});;
+    drill_fields: [fact_invoices.detail*]
+    value_format_name: percent_1
+    description: "% of parent invoices that have corresponding pay-in transaction(s)"
+  }
+
+  measure: count_exact_paid {
+    description: "Count of invoices where actual_amount_paid is null"
+    type: count_distinct
+    sql: ${invoice_id};;
+    filters: [is_paid_with_correct_amount: "yes"]
+    drill_fields: [fact_invoices.detail*]
+  }
+
+  measure: pct_with_correct_amount_invoices {
+    group_label: "»Parent invoice measures"
+    type: number
+    sql: DIV0(${count_exact_paid}, ${count});;
+    drill_fields: [fact_invoices.detail*]
+    value_format_name: percent_1
+    description: "% of paid parent invoices that paid with actual amount = payment amount"
+  }
+
+
+  measure: sum_early_payout_fee {
+    description: "Sum of early_payout_fee"
+    type: sum
+    group_label: "Early Payout - measures"
+    sql: ${early_payout_fee} ;;
   }
 
 #}

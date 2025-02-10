@@ -218,20 +218,6 @@ view: fact_invoices {
     sql: ${TABLE}."FILENAME" ;;
   }
 
-  dimension: po_number {
-    label: "Purchase Order (PO)"
-    description: "Purchase Order attached to the invoice, or PO number attached to the contract of the invoice, if the invoice PO does not exist"
-    type: string
-    sql: ${TABLE}."PO_NUMBER" ;;
-  }
-
-  dimension: gp_one_off_invoice_reason {
-    label: "GP One Off Invoice Reason"
-    description: "The reason for the invoice being a GP one-off invoice, if the invoice is a GP one-off invoice"
-    type: string
-    sql: ${TABLE}."GP_ONE_OFF_INVOICE_REASON" ;;
-  }
-
   dimension_group: last_due {
     description: "Most recent due date of the invoice"
     type: time
@@ -248,7 +234,7 @@ view: fact_invoices {
     sql: CAST(${TABLE}."LAST_DUE_DATE" AS TIMESTAMP_NTZ) ;;
   }
 
-  dimension_group: due_date {
+  dimension_group: due {
     description: "timestamp when invoice is due"
     type: time
     timeframes: [
@@ -268,13 +254,13 @@ view: fact_invoices {
   dimension: fx_rate {
     description: "FX rate used for invoice amount"
     type: number
-    sql: ${TABLE}."FX_RATE" ;;
+    sql: ${TABLE}."CONVERSION_RATE" ;;
   }
 
   dimension: fx_rate_payment {
     description: "FX rate used for invoice payment amount"
     type: number
-    sql: ${TABLE}."FX_RATE_PAYMENT" ;;
+    sql: ${TABLE}."PAYMENT_CONVERSION_RATE" ;;
   }
 
   dimension: invoice_id {
@@ -306,19 +292,6 @@ view: fact_invoices {
     description: "Whether or not the invoice is paid"
     type: yesno
     sql: ${TABLE}."IS_PAID" ;;
-  }
-
-  dimension: is_one_off_invoice {
-    description: "Boolean field to identify when the invoice type is One-Off (YES value)"
-    type: yesno
-    sql: ${TABLE}."IS_ONE_OFF_INVOICE" ;;
-  }
-
-  dimension: is_gp_one_off_invoice {
-    label: "Is GP One Off Invoice"
-    description: "Boolean field to identify if the invoice is a GP one-off invoice (YES value)"
-    type: yesno
-    sql: ${TABLE}."IS_GP_ONE_OFF_INVOICE" ;;
   }
 
   dimension: is_parent_invoice {
@@ -661,74 +634,6 @@ view: fact_invoices {
     sql: ${TABLE}."UPDATED_AT" ;;
   }
 
-  dimension: saas_fees_contract_id {
-    description: "The correct contract ID for SaaS fees, as they still set to be -207 and -208 originally."
-    type: string
-    sql: ${TABLE}."SAAS_FEES_CONTRACT_ID" ;;
-  }
-
-  dimension_group: saas_fee_service_report_period {
-    description: "Reporting period for SaaS fee service report associated with the invoice"
-    type: time
-    timeframes: [
-      month
-    ]
-    sql: ${TABLE}."SAAS_FEE_SERVICE_REPORT_PERIOD" ;;
-  }
-
-  dimension_group: one_off_tool_invoice_service_period_date {
-    description: "Reporting period for service report associated with invoices created using the one off tool"
-    type: time
-    timeframes: [
-      month
-    ]
-    sql: ${TABLE}."ONE_OFF_TOOL_INVOICE_SERVICE_PERIOD_DATE" ;;
-  }
-
-  dimension: refunded_invoice_type {
-    type: string
-    description: "Type of Invoice that was Refunded (shows up on Credit Note invoices)"
-    sql: ${TABLE}."REFUNDED_INVOICE_TYPE" ;;
-  }
-
-  dimension: refunded_invoice_admin_dash_link {
-    description: "Admin dashboard url link to the invoice that this invoice is a credit note/refund for"
-    type: string
-    sql: ${TABLE}."REFUNDED_INVOICE_ADMIN_DASH_LINK" ;;
-    link: {
-      label: "Go to admin dashboard"
-      url: "{{ value }}"
-    }
-  }
-
-  dimension: has_severance_accrual {
-    type: yesno
-    group_label: "Fields for EOR Invoice Error Reporting"
-    description: "Boolean for if Invoice has a Severance Accrual line item"
-    sql: ${TABLE}."IS_SEVERANCE_ACCRUAL" ;;
-  }
-
-  dimension: has_management_fee {
-    type: yesno
-    group_label: "Fields for EOR Invoice Error Reporting"
-    description: "Boolean for if Invoice has a Management Fee line item"
-    sql: ${TABLE}."IS_MANAGEMENT_FEE" ;;
-  }
-
-  dimension: severance_accrual_amount {
-    type: number
-    group_label: "Fields for EOR Invoice Error Reporting"
-    description: "Numeric for the severance accrual amount on that invoice"
-    sql: ${TABLE}."SEVERANCE_ACCRUAL_AMOUNT" ;;
-  }
-
-  dimension: management_fee_amount {
-    type: number
-    group_label: "Fields for EOR Invoice Error Reporting"
-    description: "Numeric for the management fee amount on that invoice"
-    sql: ${TABLE}."MANAGEMENT_FEE_AMOUNT" ;;
-  }
-
   dimension: credit_reason {
     type: string
     description: "Text field for why the invoice was credited"
@@ -747,42 +652,18 @@ view: fact_invoices {
     sql: ${TABLE}."ADMIN_INVOICE_CYCLE_TYPE" ;;
   }
 
-  dimension: transformed_contract_oid {
-    description: "Transformed contract oid from Deel fees"
-    type: string
-    sql: ${TABLE}."TRANSFORMED_CONTRACT_OID" ;;
-  }
-
-  dimension: transformed_client_profile_id {
-    description: "Contract internal client profile id or invoice (client) profile id"
-    type: string
-    sql: ${TABLE}."TRANSFORMED_CLIENT_PROFILE_ID" ;;
-  }
-
-  dimension: transformed_contractor_profile_id {
-    description: "Contract internal contractor profile id or invoice contractor profile id."
-    type: string
-    sql: ${TABLE}."TRANSFORMED_CONTRACTOR_PROFILE_ID" ;;
-  }
-
-  dimension: outstanding_balance_payment_id {
-    description: "Outstanding balance payment id from Deel fees"
-    type: number
-    sql: ${TABLE}."OUTSTANDING_BALANCE_PAYMENT_ID" ;;
-  }
-
   dimension: current_overdue_category {
     type: string
     sql: case
-         when ${receivable_status} = 'pending' and datediff(hour, ${due_date_date}, current_timestamp()) / 24 <= 0 then '1) current'
-         when ${receivable_status} = 'overdue' and datediff(hour, ${due_date_date}, current_timestamp()) / 24 between 0 and 4 then '2) overdue 0 - 4 days'
-         when ${receivable_status} = 'overdue' and datediff(hour, ${due_date_date}, current_timestamp()) / 24 between 4 and 10 then '3) overdue 5 - 10 days'
-         when ${receivable_status} = 'overdue' and datediff(hour, ${due_date_date}, current_timestamp()) / 24 between 10 and 15 then '4) overdue 11 - 15 days'
-         when ${receivable_status} = 'overdue' and datediff(hour, ${due_date_date}, current_timestamp()) / 24 between 15 and 20 then '5) overdue 16 - 20 days'
-         when ${receivable_status} = 'overdue' and datediff(hour, ${due_date_date}, current_timestamp()) / 24 between 20 and 30 then '6) overdue 21 - 30 days'
-         when ${receivable_status} = 'overdue' and datediff(hour, ${due_date_date}, current_timestamp()) / 24 between 30 and 60 then '7) overdue 31 - 60 days'
-         when ${receivable_status} = 'overdue' and datediff(hour, ${due_date_date}, current_timestamp()) / 24 between 60 and 90 then '8) overdue 61 - 90 days'
-         when ${receivable_status} = 'overdue' and datediff(hour, ${due_date_date}, current_timestamp()) / 24 > 90 then '9) overdue 90+ days'
+         when ${receivable_status} = 'pending' and datediff(hour, ${due_date}, current_timestamp()) / 24 <= 0 then '1) current'
+         when ${receivable_status} = 'overdue' and datediff(hour, ${due_date}, current_timestamp()) / 24 between 0 and 4 then '2) overdue 0 - 4 days'
+         when ${receivable_status} = 'overdue' and datediff(hour, ${due_date}, current_timestamp()) / 24 between 4 and 10 then '3) overdue 5 - 10 days'
+         when ${receivable_status} = 'overdue' and datediff(hour, ${due_date}, current_timestamp()) / 24 between 10 and 15 then '4) overdue 11 - 15 days'
+         when ${receivable_status} = 'overdue' and datediff(hour, ${due_date}, current_timestamp()) / 24 between 15 and 20 then '5) overdue 16 - 20 days'
+         when ${receivable_status} = 'overdue' and datediff(hour, ${due_date}, current_timestamp()) / 24 between 20 and 30 then '6) overdue 21 - 30 days'
+         when ${receivable_status} = 'overdue' and datediff(hour, ${due_date}, current_timestamp()) / 24 between 30 and 60 then '7) overdue 31 - 60 days'
+         when ${receivable_status} = 'overdue' and datediff(hour, ${due_date}, current_timestamp()) / 24 between 60 and 90 then '8) overdue 61 - 90 days'
+         when ${receivable_status} = 'overdue' and datediff(hour, ${due_date}, current_timestamp()) / 24 > 90 then '9) overdue 90+ days'
       end  ;;
     description: "Overdue invoices in Pending Status only"
   }
@@ -790,7 +671,7 @@ view: fact_invoices {
   dimension: days_overdue {
     type: number
     sql:  case when ${receivable_status} = 'overdue'
-      then datediff(hour, ${due_date_date}, CURRENT_DATE())/24 end;;
+      then datediff(hour, ${due_date}, CURRENT_DATE())/24 end;;
     description: "Days since due for all Invoices Statuses"
   }
 
@@ -808,18 +689,10 @@ view: fact_invoices {
     description: "Difference in days between now and the time the invoice was issued in brackets"
   }
 
-  dimension: overdue_limit {
-    group_label: "»Credit Control"
-    type: date
-    sql: case when ${is_net_payment_terms} = true and ${status} = 'processing' then dateadd('day', -15, current_date())
-              when ${status} = 'pending' then dateadd('day', -15, current_date()) end ;;
-    description: "Overdue limit for pending invoices"
-  }
-
   dimension: is_currently_overdue {
     group_label: "»Credit Control"
     type: yesno
-    sql: coalesce(${due_date_date} <= ${overdue_limit}, false);;
+    sql: coalesce(${due_date} <= current_timestamp(), false);;
     description: "Checks if due date is before overdue limit (current date - 15 days). For Non-NetX works on the child invoice level, for NetX on the parent invoice level"
   }
 
@@ -833,7 +706,7 @@ view: fact_invoices {
   dimension: child_days_since_due_date {
     group_label: "»Credit Control"
     type: number
-    sql: datediff(day, ${child_due_date}, ${paid_or_current_date}) ;;
+    sql: datediff(day, ${due_date}, ${paid_or_current_date}) ;;
     description: "Day diff between paid date/current date and due date. <0 == invoice was paid before due date"
   }
 
@@ -852,38 +725,11 @@ view: fact_invoices {
     description: "Buckets based on day diff between paid date/current date and due date."
   }
 
-  dimension: is_issued_via_billing_service {
-    group_label: "»Billing Service"
-    type: yesno
-    sql: ${TABLE}.is_issued_via_billing_service;;
-    description: "True if invoice is issued via billing service."
-  }
-
-  dimension: billing_type {
-    group_label: "»Billing Service"
-    type: string
-    sql: ${TABLE}.billing_type;;
-    description: "Cycle means several inputs will be sent over time for the same invoice, one off is a offcycle fee invoice usually issued right after submission."
-  }
-
-  dimension: billing_service_cycle_identifier {
-    group_label: "»Billing Service"
-    type: string
-    sql: ${TABLE}.billing_service_cycle_identifier;;
-    description: "Same cycle identifier implies that multiple inputs will be submitted over time for a particular cycle invoice using that identification. It applies to cycle invoices only."
-  }
-
   dimension: billing_service_scope {
     group_label: "»Billing Service"
     type: string
     sql: ${TABLE}.billing_service_scope;;
     description: "Name of settings scope."
-  }
-
-  dimension: is_contract_shielded {
-    type: yesno
-    sql: ${TABLE}.is_contract_shielded;;
-    description: "True if contract is shielded"
   }
 
   dimension: early_payout_fee {
@@ -900,42 +746,6 @@ view: fact_invoices {
     description: "The amount of invoice paid using Deel billing credits"
   }
 
-  dimension: invoice_transactions_amount {
-    type: number
-    group_label: "»Parent invoice dimensions"
-    sql: ${TABLE}."INVOICE_TRANSACTIONS_AMOUNT" ;;
-    description: "The sum of pay-in transaction associated with the invoice"
-  }
-
-  dimension: client_balance_transactions_amount {
-    type: number
-    group_label: "»Parent invoice dimensions"
-    sql: ${TABLE}."CLIENT_BALANCE_TRANSACTIONS_AMOUNT" ;;
-    description: "The amount of invoice paid using client balance"
-  }
-
-  dimension: early_payout_fee_USD {
-    type: number
-    group_label: "Early Payout"
-    sql: abs(round(${TABLE}."EARLY_PAYOUT_FEE_USD",2)) ;;
-    description: " Early Payout Fee in USD"
-  }
-
-  dimension_group: first_client_compliance_review_approved {
-    type: time
-    hidden: yes
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}."FIRST_CLIENT_COMPLIANCE_REVIEW_APPROVED_AT" ;;
-  }
-
   ###################
   # NetX dimensions #
   ###################
@@ -944,6 +754,12 @@ view: fact_invoices {
     description: "Id of organization payment terms"
     type: number
     sql: ${TABLE}."ORGANIZATION_PAYMENT_TERMS_ID" ;;
+  }
+
+  dimension: is_net_payment_terms {
+    type: yesno
+    sql: ${organization_payment_terms_id} is not null ;;
+    description: "True if it has Net payment terms (has organization payment terms ID on the invoice)."
   }
 
   dimension: netx_description {
@@ -964,168 +780,15 @@ view: fact_invoices {
     description: "To indicate total days until a client payment becomes due, example having 15 days as a value, means that a client payment will be processed early and the client has 15 days to send the money to Deel."
   }
 
-  dimension_group: netx_due_date {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      week_of_year,
-      month,
-      quarter,
-      year
-    ]
-    group_label: "Due dates"
-    sql: CAST(${TABLE}."NETX_DUE_DATE" AS TIMESTAMP_NTZ) ;;
-    description: "Due date accounting for the NetX terms."
-  }
-
-  dimension_group: child_due {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      week_of_year,
-      month,
-      quarter,
-      year
-    ]
-    group_label: "Due dates"
-    sql: CAST(${TABLE}.child_due_date AS TIMESTAMP_NTZ) ;;
-    description: "Modified child invoice due date which takes into account NetX payment terms."
-  }
-
-  dimension: is_net_payment_terms {
-    type: yesno
-    sql: ${organization_payment_terms_id} is not null ;;
-    description: "True if it has Net payment terms (has organization payment terms ID on the invoice)."
-  }
-
   dimension: is_netx_paid_late {
     type:  yesno
-    sql: case when ${money_received_time} is not null then (${netx_due_date_time} < ${money_received_time}) end ;;
+    sql: case when ${money_received_time} is not null then (${due_date} < ${money_received_time}) end ;;
     description: "True if it was paid even accounting for Net payment terms. Only use with Net payment terms invoices."
   }
 
   ##################################
   # Deel internal fee aggregations
   ##################################
-
-
-  dimension: total_saas_fee_local_currency {
-    description: "Total SaaS fee in local currency for parent invoice, aggregated over child invoices"
-    type: number
-    group_label: "Invoice Component Breakdown by Type"
-    sql: ${TABLE}."TOTAL_SAAS_FEE_LOCAL_CURRENCY" ;;
-  }
-
-  dimension: total_custom_domain_fee_local_currency {
-    description: "Total custom domain fee in local currency for parent invoice, aggregated over child invoices"
-    type: number
-    group_label: "Invoice Component Breakdown by Type"
-    sql: ${TABLE}."TOTAL_CUSTOM_DOMAIN_FEE_LOCAL_CURRENCY" ;;
-  }
-
-  dimension: total_equipment_fee_local_currency {
-    description: "Total equipment fee in local currency for parent invoice, aggregated over child invoices"
-    type: number
-    group_label: "Invoice Component Breakdown by Type"
-    sql: ${TABLE}."TOTAL_EQUIPMENT_FEE_LOCAL_CURRENCY" ;;
-  }
-
-  dimension: total_dpa_fee_local_currency {
-    description: "Total DPA fee in local currency for parent invoice, aggregated over child invoices"
-    type: number
-    group_label: "Invoice Component Breakdown by Type"
-    sql: ${TABLE}."TOTAL_DPA_FEE_LOCAL_CURRENCY" ;;
-  }
-
-  dimension: total_outstanding_balance_local_currency {
-    description: "Total outstanding balance in local currency for parent invoice, aggregated over child invoices"
-    type: number
-    group_label: "Invoice Component Breakdown by Type"
-    sql: ${TABLE}."TOTAL_OUTSTANDING_BALANCE_LOCAL_CURRENCY" ;;
-  }
-
-  dimension: total_deel_premium_fee_local_currency {
-    description: "Total Deel premium fee in local currency for parent invoice, aggregated over child invoices"
-    type: number
-    group_label: "Invoice Component Breakdown by Type"
-    sql: ${TABLE}."TOTAL_DEEL_PREMIUM_FEE_LOCAL_CURRENCY" ;;
-  }
-
-  dimension: total_deel_fees_local_currency {
-    description: "Total Deel fees in local currency for parent invoice, aggregated over child invoices"
-    type: number
-    group_label: "Invoice Component Breakdown by Type"
-    sql: ${TABLE}."TOTAL_DEEL_FEES_LOCAL_CURRENCY" ;;
-  }
-
-  dimension: total_contractor_services_local_currency {
-    description: "Total contractor services in local currency for parent invoice, aggregated over child invoices"
-    type: number
-    group_label: "Invoice Component Breakdown by Type"
-    sql: ${TABLE}."TOTAL_CONTRACTOR_SERVICES_LOCAL_CURRENCY" ;;
-  }
-
-  dimension: total_saas_fee_usd {
-    description: "Total SaaS fee in USD for parent invoice, aggregated over child invoices"
-    type: number
-    group_label: "Invoice Component Breakdown by Type"
-    sql: ${TABLE}."TOTAL_SAAS_FEE_USD" ;;
-  }
-
-  dimension: total_custom_domain_fee_usd {
-    description: "Total SaaS fee in USD for parent invoice, aggregated over child invoices"
-    type: number
-    group_label: "Invoice Component Breakdown by Type"
-    sql: ${TABLE}."TOTAL_CUSTOM_DOMAIN_FEE_USD" ;;
-  }
-
-  dimension: total_equipment_fee_usd {
-    description: "Total equipment fee in USD for parent invoice, aggregated over child invoices"
-    type: number
-    group_label: "Invoice Component Breakdown by Type"
-    sql: ${TABLE}."TOTAL_EQUIPMENT_FEE_USD" ;;
-  }
-
-  dimension: total_dpa_fee_usd {
-    description: "Total DPA fee in USD for parent invoice, aggregated over child invoices"
-    type: number
-    group_label: "Invoice Component Breakdown by Type"
-    sql: ${TABLE}."TOTAL_DPA_FEE_USD" ;;
-  }
-
-  dimension: total_outstanding_balance_usd {
-    description: "Total outstanding balance in USD for parent invoice, aggregated over child invoices"
-    type: number
-    group_label: "Invoice Component Breakdown by Type"
-    sql: ${TABLE}."TOTAL_OUTSTANDING_BALANCE_USD" ;;
-  }
-
-  dimension: total_deel_premium_fee_usd {
-    description: "Total Deel premium fee in USD for parent invoice, aggregated over child invoices"
-    type: number
-    group_label: "Invoice Component Breakdown by Type"
-    sql: ${TABLE}."TOTAL_DEEL_PREMIUM_FEE_USD" ;;
-  }
-
-  dimension: total_deel_fees_usd {
-    description: "Total Deel fees in USD for parent invoice, aggregated over child invoices"
-    type: number
-    group_label: "Invoice Component Breakdown by Type"
-    sql: ${TABLE}."TOTAL_DEEL_FEES_USD" ;;
-  }
-
-  dimension: total_contractor_services_usd {
-    description: "Total contractor services in USD for parent invoice, aggregated over child invoices"
-    type: number
-    group_label: "Invoice Component Breakdown by Type"
-    sql: ${TABLE}."TOTAL_CONTRACTOR_SERVICES_USD" ;;
-  }
 
   dimension: is_pro_rata {
     description: "If a pro rata type invoice line item is present"
@@ -1141,55 +804,15 @@ view: fact_invoices {
     sql: ${TABLE}."PRO_RATA_PERCENTAGE" ;;
   }
 
-  dimension: is_first_time_parent_invoice_per_client {
-    description: "Whether or not the (parent) invoice is the first parent invoice for a given client"
-    type: yesno
-    group_label: "Flag - is the first time parent invoice per client (there is no other invoice paid)."
-    sql: ${TABLE}."IS_FIRST_TIME_PARENT_INVOICE_PER_CLIENT" ;;
-  }
-
-  dimension: was_ever_first_time_parent_invoice_per_client {
-    description: "Whether or not the (parent) invoice was ever the first time parent invoice for a given client"
-    type: yesno
-    group_label: "Flag - is the first time parent invoice per client (there is no other invoice paid)."
-    sql: ${TABLE}."WAS_EVER_FIRST_TIME_PARENT_INVOICE_PER_CLIENT" ;;
-  }
-
   dimension: refund_for {
     description: "this invoice refunds the invoice with the mentioned id"
     type: number
     sql: ${TABLE}."REFUND_FOR" ;;
   }
 
-  dimension: is_full_refund {
-    description: "Whether or not the (credit note) invoice amount is equal to the amount on the invoice being refunded"
-    type: yesno
-    sql: ${TABLE}."IS_FULL_REFUND" ;;
-  }
-
-  dimension: is_full_credit_note {
-    description: "If the invoice is a credit note and is_full_refund = Yes"
-    type: yesno
-    sql:
-        case
-            when ${type} = 'CREDIT_NOTE' and ${is_full_refund} = 'Yes' then true end ;;
-  }
-
   #####################
   # CUSTOM DIMENSIONS #
   #####################
-
-  dimension: does_credit_note_amount_match_severance_accrual {
-    description: "Whether or not the amount on the credit note matches the sum of severance accrual line items. This indicates that the credit note invoice is only for severance accrual."
-    type: yesno
-    sql: ${TABLE}."DOES_CREDIT_NOTE_AMOUNT_MATCH_SEVERANCE_ACCRUAL";;
-  }
-
-  dimension: does_credit_note_amount_match_mgmt_fee {
-    description: "Whether or not the amount on the credit note matches the sum of management fee line items. This indicates that the credit note invoice is only for management fees."
-    type: yesno
-    sql: ${TABLE}."DOES_CREDIT_NOTE_AMOUNT_MATCH_MGMT_FEE";;
-  }
 
   dimension: time_from_issued {
     description: "Days from when the invoice was issued to now"
@@ -1221,18 +844,6 @@ view: fact_invoices {
     label: "In hours"
     group_label: "Time to process"
     sql: datediff(minute, ${paid_time}, ${payment_processed_time}) / 60 ;;
-  }
-
-  dimension: first_time_invoice_review {
-    type: number
-    label: "In Hours"
-    group_label: "Time to First Invoice Review"
-    sql: case
-          when datediff(minute, ${created_time}, ${first_client_compliance_review_approved_time}) >=0
-          then datediff(minute, ${created_time}, ${first_client_compliance_review_approved_time}) / 60
-          else 0
-          end;;
-    description: "Time between first client invoice created and client Compliance Review Approved"
   }
 
   dimension: payment_method_is_manual_or_direct_debit {
@@ -1351,20 +962,20 @@ view: fact_invoices {
 
   dimension: is_processed_late {
     type: yesno
-    sql: case when ${is_parent_invoice}=false then DATEDIFF('DAY', ${due_date_time}, ${processed_time}) > 0 end;;
+    sql: case when ${is_parent_invoice}=false then DATEDIFF('DAY', ${due_time}, ${processed_time}) > 0 end;;
     description: "Only relevant for child invoices."
   }
 
   dimension: is_processed_on_time {
     type: yesno
-    sql: case when ${is_parent_invoice}=false then DATEDIFF('DAY', ${due_date_time}, ${processed_time}) <= 0 end;;
+    sql: case when ${is_parent_invoice}=false then DATEDIFF('DAY', ${due_time}, ${processed_time}) <= 0 end;;
     description: "Only relevant for child invoices."
     hidden: yes
   }
 
   dimension: days_to_process_against_due_date {
     type: number
-    sql: datediff(day, ${due_date_time}, ${processed_time}) ;;
+    sql: datediff(day, ${due_time}, ${processed_time}) ;;
     description: "The difference between processed_at and due_date in days (i.e., negative integer means invoice was processed before due date)."
   }
 
@@ -1373,20 +984,6 @@ view: fact_invoices {
     type: yesno
     sql: case when (${automation_rule_id} > 0 or ${automation_rule_id} = -202) then true else false end ;;
     description: "Automation_rule_id > 0 or -202"
-  }
-
-  dimension: is_paid_with_correct_amount {
-    group_label: "»Parent invoice dimensions"
-    type: yesno
-    sql: (round(${payment_amount} - ifnull(${fee_credit_applied},0) - ifnull(${client_balance_transactions_amount},0),2) = round(${invoice_transactions_amount},2)) or ${invoice_transactions_amount} is null ;;
-    description: "Invoice paid with correct amount (actual_amount_paid is null)"
-  }
-
-  dimension: has_corresponding_transactions {
-    group_label: "»Parent invoice dimensions"
-    type: yesno
-    sql: ${invoice_transactions_amount} is not null ;;
-    description: "True if invoice has corresponding pay in transaction(s)"
   }
 
   ############
@@ -1398,7 +995,7 @@ view: fact_invoices {
       invoice_id,
       issued_date,
       admin_dash_link,
-      due_date_date,
+      due_date,
       money_received_date,
       paid_date,
       type,
@@ -1413,9 +1010,6 @@ view: fact_invoices {
       organization_id,
       admin_dash_link,
       fact_contracts.admin_dash_link,
-      refunded_invoice_admin_dash_link,
-      does_credit_note_amount_match_severance_accrual,
-      does_credit_note_amount_match_mgmt_fee,
       amount,
       amount_usd,
       issued_date,
@@ -1440,13 +1034,6 @@ view: fact_invoices {
     description: "Distinct count of contract_id"
     type: count_distinct
     sql:  ${contract_id} ;;
-  }
-
-  measure: count_po_number {
-    label: "Count invoices with PO number"
-    description: "Count of invoices with a PO number attached to them"
-    type: count
-    filters: [po_number: "-NULL"]
   }
 
 
@@ -1497,22 +1084,6 @@ view: fact_invoices {
     drill_fields: [detail*]
   }
 
-  measure: count_exact_paid {
-    description: "Count of invoices where actual_amount_paid is null"
-    type: count_distinct
-    sql: ${invoice_id};;
-    filters: [is_paid_with_correct_amount: "yes"]
-    drill_fields: [detail*]
-  }
-
-  measure: count_with_corresponding_transactions {
-    description: "Count of invoices that have correspongdin pay-in transaction(s)"
-    type: count_distinct
-    sql: ${invoice_id};;
-    filters: [has_corresponding_transactions: "yes"]
-    drill_fields: [detail*]
-  }
-
   measure: count_processed_late {
     description: "Distinct count of invoices where is_processed_late = Yes"
     type: count_distinct
@@ -1560,26 +1131,11 @@ view: fact_invoices {
     drill_fields: [detail*]
   }
 
-  measure: count_full_credit_notes {
-    description: "Distinct count of invoices when is_full_credit_note = Yes"
-    type: count_distinct
-    filters: [is_full_credit_note: "Yes"]
-    sql:case when ${is_full_credit_note} = 'Yes' then ${invoice_id} end;;
-    drill_fields: [detail*]
-  }
-
   measure: count_on_time_netx_invoices {
     description: "Distinct count of invoices when money_received_time < due_date_time"
     type: count_distinct
-    sql: case when ${money_received_time} < ${due_date_time} then ${invoice_id} end ;;
+    sql: case when ${money_received_time} < ${due_date} then ${invoice_id} end ;;
     filters: [is_net_payment_terms: "true", status: "paid"]
-  }
-
-  measure: count_saas_fee_invoice_contracts {
-    description: "Distinct count of saas_fees_contract_id"
-    type: count_distinct
-    sql: ${saas_fees_contract_id} ;;
-    filters: [saas_fees_contract_id: "-NULL"]
   }
 
   measure: sum_amount {
@@ -1617,14 +1173,14 @@ view: fact_invoices {
     description: "Sum of invoice amount in USD when money_received_Time < due_date_time"
     type: sum
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
-    sql: case when ${money_received_time} < ${due_date_time} then ${amount_usd} end ;;
+    sql: case when ${money_received_time} < ${due_date} then ${amount_usd} end ;;
     filters: [is_net_payment_terms: "true", status: "paid"]
   }
 
   measure: average_days_past_due_date {
     type: average
     value_format: "0.00"
-    sql:  datediff('day', ${due_date_time}, ${money_received_time}) ;;
+    sql:  datediff('day', ${due_time}, ${money_received_time}) ;;
     filters: [is_net_payment_terms: "true", status: "paid"]
     description: "Average number of days past due date for NetX invoices. It can be negative as well."
   }
@@ -1641,13 +1197,6 @@ view: fact_invoices {
     type: average
     value_format: "0.00"
     sql: ${time_to_process};;
-  }
-
-  measure: average_time_to_first_invoice_review{
-    description: "Average of first_time_invoice_review"
-    type: average
-    value_format: "0.00"
-    sql: ${first_time_invoice_review};;
   }
 
   measure: hours_to_process_p10 {
@@ -1677,22 +1226,6 @@ view: fact_invoices {
     percentile: 90
     value_format: "0.00"
     sql: ${time_to_process};;
-  }
-
-  measure: sum_early_payout_fee {
-    description: "Sum of early_payout_fee"
-    type: sum
-    group_label: "Early Payout - measures"
-    sql: ${early_payout_fee} ;;
-    drill_fields: [invoice_id, early_payout_fee, early_payout_fee_USD, amount, amount_usd ]
-  }
-
-  measure: sum_early_payout_fee_USD {
-    description: "Sum of early_payout_fee in USD"
-    type: sum
-    group_label: "Early Payout - measures"
-    sql: ${early_payout_fee_USD} ;;
-    drill_fields: [invoice_id, early_payout_fee, early_payout_fee_USD, amount, amount_usd ]
   }
 
   measure: sum_fee {
@@ -1759,139 +1292,15 @@ view: fact_invoices {
     description: "% of paid parent invoices that automated"
   }
 
-  measure: pct_with_correct_amount_invoices {
-    group_label: "»Parent invoice measures"
-    type: number
-    sql: DIV0(${count_exact_paid}, ${count});;
-    drill_fields: [detail*]
-    value_format_name: percent_1
-    description: "% of paid parent invoices that paid with actual amount = payment amount"
-  }
-
-  measure: pct_with_corresponding_transactions_invoices {
-    group_label: "»Parent invoice measures"
-    type: number
-    sql: DIV0(${count_with_corresponding_transactions}, ${count});;
-    drill_fields: [detail*]
-    value_format_name: percent_1
-    description: "% of parent invoices that have corresponding pay-in transaction(s)"
-  }
-
 ###############################################
 # Invoice Component Breakdown by Typ Measures #
 ###############################################
-
-
-  measure: sum_total_saas_fee_local_currency {
-    description: "Sum of total_saas_fee_local_currency"
-    type: sum
-    group_label: "Invoice Component Breakdown by Type"
-    sql: ${total_saas_fee_local_currency} ;;
-  }
-
-  measure: sum_total_custom_domain_fee_local_currency {
-    description: "Sum of total_custom_domain_fee_local_currency"
-    type: sum
-    group_label: "Invoice Component Breakdown by Type"
-    sql: ${total_custom_domain_fee_local_currency} ;;
-  }
-
-  measure: sum_total_equipment_fee_local_currency {
-    description: "Sum of total_equipment_fee_local_currency"
-    type: sum
-    group_label: "Invoice Component Breakdown by Type"
-    sql: ${total_equipment_fee_local_currency} ;;
-  }
-
-  measure: sum_total_dpa_fee_local_currency {
-    description: "Sum of total_dpa_fee_local_currency"
-    type: sum
-    group_label: "Invoice Component Breakdown by Type"
-    sql: ${total_dpa_fee_local_currency} ;;
-  }
-
-  measure: sum_total_outstanding_balance_local_currency {
-    description: "Sum of total_outstanding_balance_local_currency"
-    type: sum
-    group_label: "Invoice Component Breakdown by Type"
-    sql: ${total_outstanding_balance_local_currency} ;;
-  }
-
-  measure: sum_total_deel_premium_fee_local_currency {
-    description: "Sum of total_deel_premium_fee_local_currency"
-    type: sum
-    group_label: "Invoice Component Breakdown by Type"
-    sql: ${total_deel_premium_fee_local_currency} ;;
-  }
 
   measure: sum_total_deel_fees_local_currency {
     description: "Sum of total_deel_fees_local_currency"
     type: sum
     group_label: "Invoice Component Breakdown by Type"
     sql: ${TABLE}."TOTAL_DEEL_FEES_LOCAL_CURRENCY" ;;
-  }
-
-  measure: sum_total_contractor_services_local_currency {
-    description: "Sum of total_contractor_services_local_currency"
-    type: sum
-    group_label: "Invoice Component Breakdown by Type"
-    sql: ${total_contractor_services_local_currency} ;;
-  }
-
-  measure: sum_total_saas_fee_usd {
-    description: "Sum of total_saas_fee_usd"
-    type: sum
-    group_label: "Invoice Component Breakdown by Type"
-    sql: ${total_saas_fee_usd} ;;
-  }
-
-  measure: sum_total_custom_domain_fee_usd {
-    description: "Sum of total_custom_domain_fee_usd"
-    type: sum
-    group_label: "Invoice Component Breakdown by Type"
-    sql: ${total_custom_domain_fee_usd};;
-  }
-
-  measure: sum_total_equipment_fee_usd {
-    description: "Sum of total_equipment_fee_usd"
-    type: sum
-    group_label: "Invoice Component Breakdown by Type"
-    sql: ${total_equipment_fee_usd} ;;
-  }
-
-  measure: sum_total_dpa_fee_usd {
-    description: "Sum of total_dpa_fee_usd"
-    type: sum
-    group_label: "Invoice Component Breakdown by Type"
-    sql: ${total_dpa_fee_usd} ;;
-  }
-
-  measure: sum_total_outstanding_balance_usd {
-    description: "Sum of total_outstanding_balance_usd"
-    type: sum
-    group_label: "Invoice Component Breakdown by Type"
-    sql: ${total_outstanding_balance_usd} ;;
-  }
-
-  measure: sum_total_deel_premium_fee_usd {
-    description: "Sum of total_deel_premium_fee_usd"
-    type: sum
-    group_label: "Invoice Component Breakdown by Type"
-    sql: ${total_deel_premium_fee_usd} ;;
-  }
-
-  measure: sum_total_deel_fees_usd {
-    description: "Sum of total_deel_fees_usd"
-    type: sum
-    group_label: "Invoice Component Breakdown by Type"
-    sql: ${total_deel_fees_usd} ;;
-  }
-
-  measure: sum_total_contractor_services_usd {
-    description: "Sum of total_contractor_services_usd"
-    type: sum
-    group_label: "Invoice Component Breakdown by Type"
-    sql: ${total_contractor_services_usd} ;;
   }
 
   measure: count_hs_from_issued_to_paid_inside_sla {

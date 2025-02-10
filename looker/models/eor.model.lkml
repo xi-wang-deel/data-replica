@@ -22,6 +22,7 @@ include: "/looker/views/core/*/*dim_user.view.lkml"
 include: "/looker/views/core/*/*fact_contract_statuses_history.view.lkml"
 include: "/looker/views/core/*/*fact_hourly_report.view.lkml"
 include: "/looker/views/core/*/*fact_invoices.view.lkml"
+include: "/looker/views/core/*/*dim_invoice_attributes.view.lkml"
 include: "/looker/views/core/utilities/*/*dim_country.view.lkml"
 
 include: "/looker/views/deel_hr/time_off/*/*time_off_requests.view.lkml"
@@ -423,10 +424,6 @@ explore: eor_contracts {
     , -invoices.organization_payment_terms_id
     , -organization.organization_payment_terms_id
     , -parent_invoices.organization_payment_terms_id
-    , -contract_invoice.outstanding_balance_payment_id
-    , -eor_off_cycle_invoices.outstanding_balance_payment_id
-    , -invoices.outstanding_balance_payment_id
-    , -parent_invoices.outstanding_balance_payment_id
     , -team.owner_id
     , -contract_invoice.parent_invoice_id
     , -eor_off_cycle_invoices.parent_invoice_id
@@ -464,10 +461,6 @@ explore: eor_contracts {
     , -eor_adjustment_requests.reviewer_profile_id
     , -eor_off_cycle_hourly_report.reviewer_profile_id
     , -invoice_hourly_report.reviewer_profile_id
-    , -contract_invoice.saas_fees_contract_id
-    , -eor_off_cycle_invoices.saas_fees_contract_id
-    , -invoices.saas_fees_contract_id
-    , -parent_invoices.saas_fees_contract_id
     , -contract_invoice.sender_legal_entity_id
     , -eor_off_cycle_invoices.sender_legal_entity_id
     , -invoices.sender_legal_entity_id
@@ -495,14 +488,6 @@ explore: eor_contracts {
     , -eor_off_cycle_invoices.transaction_id
     , -invoices.transaction_id
     , -parent_invoices.transaction_id
-    , -contract_invoice.transformed_client_profile_id
-    , -eor_off_cycle_invoices.transformed_client_profile_id
-    , -invoices.transformed_client_profile_id
-    , -parent_invoices.transformed_client_profile_id
-    , -contract_invoice.transformed_contractor_profile_id
-    , -eor_off_cycle_invoices.transformed_contractor_profile_id
-    , -invoices.transformed_contractor_profile_id
-    , -parent_invoices.transformed_contractor_profile_id
     , -customer_success_manager.user_id
     , -client.users_id
     , -contract_creator.users_id
@@ -525,6 +510,12 @@ explore: eor_contracts {
     type: left_outer
     relationship: many_to_one
     sql_on: ${contract_hourly_report.invoice_id} = ${contract_invoice.invoice_id} ;;
+  }
+  join: invoice_attributes {
+    from: dim_invoice_attributes
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${contract_invoice.invoice_id} = ${invoice_attributes.invoice_id} ;;
   }
   join: employee_bank_info {
     from: dim_employee_bank_info
