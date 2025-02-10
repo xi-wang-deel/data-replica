@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: rpt_prm_capacity_by_month
+    config:
+      group: payroll
+    description:  |
+
+      This table provides a monthly report on PRM assignments and their capacity metrics.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("rpt_prm_capacity_by_month__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: admin_profile_id
+        description: |
+          {{ doc("rpt_prm_capacity_by_month__admin_profile_id") }}
+
+      - name: assigned_email
+        description: |
+          {{ doc("rpt_prm_capacity_by_month__assigned_email") }}
+
+      - name: assigned_full_name
+        description: |
+          {{ doc("rpt_prm_capacity_by_month__assigned_full_name") }}
+
+      - name: contract_type_main
+        description: |
+          {{ doc("rpt_prm_capacity_by_month__contract_type_main") }}
+
+      - name: count_entities
+        description: |
+          {{ doc("rpt_prm_capacity_by_month__count_entities") }}
+
+      - name: total_contracts_per_prm
+        description: |
+          {{ doc("rpt_prm_capacity_by_month__total_contracts_per_prm") }}
+
+      - name: month_date
+        description: |
+          {{ doc("rpt_prm_capacity_by_month__month_date") }}
