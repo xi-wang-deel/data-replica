@@ -194,14 +194,14 @@ deel_engage_performance_completed_feedback_cycles as ( -- count of completed per
 deel_engage_performance_feedback_cycle_reports as ( -- count of feedback cycle reports created
     select
         companies.deel_organization_id as organization_id,
-        feedback_cycle_report.created_at::date as created_date,
-        count(feedback_cycle_report.feedback_cycle_report_id) as count_performance_feedback_cycle_reports
-    from {{ ref('stg_deel_engage__feedback_cycle_reports') }} as feedback_cycle_report
+        fb_cycle_report.created_at::date as created_date,
+        count(fb_cycle_report.feedback_cycle_report_id) as count_performance_feedback_cycle_reports
+    from {{ ref('stg_deel_engage__feedback_cycle_reports') }} as fb_cycle_report
         inner join {{ ref('stg_deel_engage__feedback_cycles') }} as feedback_cycles
-            on feedback_cycle_report.feedback_cycle_id = feedback_cycles.feedback_cycle_id
+            on fb_cycle_report.feedback_cycle_id = feedback_cycles.feedback_cycle_id
         inner join {{ ref('stg_deel_engage__companies') }} as companies
             on feedback_cycles.company_id = companies.company_id
-    group by companies.deel_organization_id, feedback_cycle_report.created_at::date
+    group by companies.deel_organization_id, fb_cycle_report.created_at::date
 ),
 
 deel_engage_career_career_level_resources as ( -- count of total resources on career level
@@ -471,15 +471,15 @@ engage_survey_locf as ( -- last observation carried forward for surveys product
     select
         joined_data_spine.organization_id,
         joined_data_spine.reporting_date,
-        engage_learning_data.status as engage_learning_status
+        engage_survey_data.status as engage_survey_status
     from joined_data_spine
         asof join (
             select *
             from engage_event_data
             where product = 'deel_engage_surveys'
-        ) as engage_learning_data
-            match_condition (joined_data_spine.reporting_date >= engage_learning_data.created_at)
-            on joined_data_spine.organization_id = engage_learning_data.organization_id
+        ) as engage_survey_data
+            match_condition (joined_data_spine.reporting_date >= engage_survey_data.created_at)
+            on joined_data_spine.organization_id = engage_survey_data.organization_id
 ),
 
 
@@ -500,7 +500,7 @@ final as (
         coalesce(engage_performance_locf.engage_performance_status, 'not_yet_activated') as engage_performance_status,
         coalesce(engage_career_locf.engage_career_status, 'not_yet_activated') as engage_career_status,
         coalesce(engage_learning_locf.engage_learning_status, 'not_yet_activated') as engage_learning_status,
-        coalesce(engage_survey_locf.engage_learning_status, 'not_yet_activated') as engage_survey_status,
+        coalesce(engage_survey_locf.engage_survey_status, 'not_yet_activated') as engage_survey_status,
         -- to determine if deel engage is enabled
         -- A OR B OR C OR D = true
         -- NOT A AND NOT B AND NOT C AND NOT D = false
@@ -510,13 +510,13 @@ final as (
                 coalesce(engage_performance_locf.engage_performance_status, 'not_yet_activated') = 'activated'
                 or coalesce(engage_career_locf.engage_career_status, 'not_yet_activated') = 'activated'
                 or coalesce(engage_learning_locf.engage_learning_status, 'not_yet_activated') = 'activated'
-                or coalesce(engage_survey_locf.engage_learning_status, 'not_yet_activated') = 'activated'
+                or coalesce(engage_survey_locf.engage_survey_status, 'not_yet_activated') = 'activated'
                 then true
             when
                 coalesce(engage_performance_locf.engage_performance_status, 'not_yet_activated') = 'deactivated'
                 and coalesce(engage_career_locf.engage_career_status, 'not_yet_activated') = 'deactivated'
                 and coalesce(engage_learning_locf.engage_learning_status, 'not_yet_activated') = 'deactivated'
-                and coalesce(engage_survey_locf.engage_learning_status, 'not_yet_activated') = 'deactivated'
+                and coalesce(engage_survey_locf.engage_survey_status, 'not_yet_activated') = 'deactivated'
                 then false
             else false
         end as is_deel_engage_enabled,
@@ -534,8 +534,8 @@ final as (
         coalesce(agj.count_learning_journeys, 0) as count_learning_journeys_ai_generated,
 
         -- performance
-        coalesce(feedback_cycle_report.count_performance_feedback_cycle_reports, 0) as count_performance_feedback_cycle_reports,
-        coalesce(completed_fdback_cycles.count_performance_feedback_cycles, 0) as count_performance_feedback_cycles,
+        coalesce(fb_cycle_report.count_performance_feedback_cycle_reports, 0) as count_performance_feedback_cycle_reports,
+        coalesce(completed_fb_cycles.count_performance_feedback_cycles, 0) as count_performance_feedback_cycles,
         coalesce(deel_engage_performance_goals.count_performance_goals, 0) as count_performance_goals,
         coalesce(deel_engage_performance_goal_reports.count_performance_goal_reports, 0) as count_performance_goal_reports,
 
@@ -606,14 +606,14 @@ final as (
             on
                 joined_data_spine.reporting_date = deel_engage_automations.created_date
                 and joined_data_spine.organization_id = deel_engage_automations.organization_id
-        left join deel_engage_performance_feedback_cycle_reports as feedback_cycle_report
+        left join deel_engage_performance_feedback_cycle_reports as fb_cycle_report
             on
-                joined_data_spine.reporting_date = feedback_cycle_report.created_date
-                and joined_data_spine.organization_id = feedback_cycle_report.organization_id
-        left join deel_engage_performance_completed_feedback_cycles as completed_fdback_cycles
+                joined_data_spine.reporting_date = fb_cycle_report.created_date
+                and joined_data_spine.organization_id = fb_cycle_report.organization_id
+        left join deel_engage_performance_completed_feedback_cycles as completed_fb_cycles
             on
-                joined_data_spine.reporting_date = completed_fdback_cycles.completed_date
-                and joined_data_spine.organization_id = completed_fdback_cycles.organization_id
+                joined_data_spine.reporting_date = completed_fb_cycles.completed_date
+                and joined_data_spine.organization_id = completed_fb_cycles.organization_id
         left join deel_engage_performance_goal_reports
             on
                 joined_data_spine.reporting_date = deel_engage_performance_goal_reports.created_date
