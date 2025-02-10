@@ -70,6 +70,7 @@ final as (
     from property_flagged
     -- only records with property assignments
     where property is not null
+        and property_value is not null
 )
 
 select * from final

@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: int_account_users_enriched
+    config:
+      group: marketing
+    description: |
+
+      This model consolidates enriched user properties from enrichment tools, the total score accumulated through user interactions, and the most recent SRL reason.
+      It aims to provide sales teams with valuable context before engaging with users.
+
+    columns:
+      - name: account_user_id
+        description: |
+          {{ doc("int_account_users__account_user_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contact_id
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__contact_id") }}
+
+      - name: lead_id
+        description: |
+          {{ doc("stg_salesforce_deel_leads__lead_id") }}
+
+      - name: account_id
+        description: |
+          {{ doc("int_account_users__account_id") }}
+
+      - name: account_user_last_srl_reason
+        description: |
+          {{ doc("int_account_users_enriched__account_user_last_srl_reason") }}
+
+      - name: account_user_last_srl_date
+        description: |
+          {{ doc("int_account_users_enriched__account_user_last_srl_date") }}
+
+      - name: account_user_total_score
+        description: |
+          {{ doc("int_account_users_enriched__account_user_total_score") }}
+
+      - name: account_user_event_history
+        description: |
+          {{ doc("int_account_users_enriched__account_user_event_history") }}
+        data_tests:
+          - not_null:
+              config:
+                where: "account_user_last_srl_reason is not null"
