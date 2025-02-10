@@ -34,7 +34,7 @@ paid_platforms_programs as (
         sum(pp.num_platform_video_views) as platform_video_views,
         sum(pp.num_platform_video_views_75) as platform_video_views_75,
         sum(pp.num_downloads) as downloads,
-        sum(pp.num_attendees) as attendees,
+        sum(pp.num_attendees) as attendees
     from
         paid_platforms as pp
         inner join marketing_campaigns as mc
@@ -42,7 +42,7 @@ paid_platforms_programs as (
                 pp.platform_source = mc.utm_source
                 and pp.campaign_join_key = mc.campaign_join_key
                 and pp.marketing_program = mc.marketing_program
-    where mc.marketing_team = 'paid'
+    where (mc.marketing_team = 'paid' or mc.marketing_program = 'regional')
     group by all
 ),
 

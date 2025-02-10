@@ -137,10 +137,10 @@ opportunities_sales_qualified as (
 
 opportunities_closed_won as (
     select
-        {{ dbt_utils.generate_surrogate_key(['opportunity_won_date', 'funnel_stage', 'marketing_program', 'marketing_team',
+        {{ dbt_utils.generate_surrogate_key(['opportunity_won_date::date', 'funnel_stage', 'marketing_program', 'marketing_team',
             'utm_source', 'business_unit', 'primary_product_code', 'opportunity_owner_segment', 'opportunity_owner_region',
             'opportunity_owner_sub_region']) }} as unique_key,
-        opportunity_won_date as reporting_date,
+        opportunity_won_date::date as reporting_date,
         funnel_stage,
         marketing_program,
         marketing_team,

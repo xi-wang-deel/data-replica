@@ -25,7 +25,7 @@ opportunity_attribution as (
     from {{ ref('int_tmp_attribution') }}
     where
         sales_qualified_date is not null
-        and marketing_team = 'paid'
+        and (marketing_team = 'paid' or marketing_program = 'regional')
         and opportunity_type_gtm = 'new_logo'
         and (marketing_direct > 0 or marketing_influenced > 0)
 ),
@@ -107,7 +107,7 @@ prospect_conversions as (
         count(distinct iff(sales_ready_date is not null, prospect_id, null)) as prospects_sales_ready,
         count(distinct iff(sales_working_at is not null, prospect_id, null)) as prospects_sales_working,
         count(distinct iff(first_demo_occurred_date is not null, prospect_id, null)) as prospects_demo_occurred,
-        prospects as touchpoints, -- last click approach; 1 prospect = 1 touch
+        prospects as touchpoints -- last click approach; 1 prospect = 1 touch
     from prospect_attribution
     group by all
 ),
