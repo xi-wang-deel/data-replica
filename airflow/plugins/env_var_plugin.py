@@ -84,6 +84,13 @@ class EnvVarPlugin(AirflowPlugin):
             db_prefix = "DEV_"
             os.environ["IS_PROD_AIRFLOW"] = "false"
 
+        # set up DBs, Warehouses and roles
+        if airflow_env == "prod":
+            os.environ["SNOWFLAKE_LOADING_WAREHOUSE"] = "LOADING"
+
+        else:
+            os.environ["SNOWFLAKE_LOADING_WAREHOUSE"] = "DEV"
+
         # common vars
         DBT_HOME = Variable.get("dbt_home")
         os.environ["DBT_PROJECT_DIR"] = DBT_HOME
