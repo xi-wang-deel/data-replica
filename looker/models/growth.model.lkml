@@ -130,30 +130,9 @@ explore: new_business_attribution {
 explore: acquisition_marketing_performance_product_daily {
   label: "Acquisition Marketing Performance"
   view_label: "Acquisition Marketing Performance"
-  join: dim_country {
-    view_label: "Campaign Geo"
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${acquisition_marketing_performance_product_daily.country_code} = ${dim_country.alpha_2} ;;
-  }
   join: acquisition_marketing_performance_daily {
     relationship: many_to_one
     sql_on: ${acquisition_marketing_performance_product_daily.unique_key_wo_product} = ${acquisition_marketing_performance_daily.unique_key};;
-  }
-
-  join: tmp_marketing_campaigns {
-    relationship: many_to_one
-    sql_on: lower(${acquisition_marketing_performance_product_daily.marketing_program}) = lower(${tmp_marketing_campaigns.marketing_program})
-          AND lower(${acquisition_marketing_performance_product_daily.traffic_source}) = lower(${tmp_marketing_campaigns.utm_source})
-          AND lower(${acquisition_marketing_performance_product_daily.campaign_join_key}) = lower(${tmp_marketing_campaigns.campaign_join_key});;
-  }
-
-  join: marketing_ads {
-    relationship: many_to_one
-    sql_on: ${acquisition_marketing_performance_product_daily.marketing_program} = ${marketing_ads.marketing_program}
-          AND ${acquisition_marketing_performance_product_daily.traffic_source} = ${marketing_ads.utm_source}
-          AND ${acquisition_marketing_performance_product_daily.campaign_join_key} = ${marketing_ads.campaign_join_key}
-          AND lower(${acquisition_marketing_performance_product_daily.ad_name}) = ${marketing_ads.ad_name};;
   }
 }
 
@@ -677,7 +656,7 @@ explore: paid_search_keywords {
 explore: tmp_paid_search_keywords {
   join: tmp_marketing_campaigns {
     relationship: many_to_one
-    fields: [campaign_name, campaign_group, campaign_audience, campaign_country_code, campaign_details, campaign_region, campaign_tier, campaign_type, geo_info, funnel_stage, marketing_program]
+    fields: [campaign_name, campaign_group, campaign_audience, campaign_country_code, campaign_details, campaign_region, campaign_tier, campaign_type, geo_info, funnel_stage, marketing_program, campaign_region_tier]
     sql_on: lower(${tmp_paid_search_keywords.marketing_program}) = lower(${tmp_marketing_campaigns.marketing_program})
           and lower(${tmp_paid_search_keywords.traffic_source}) = lower(${tmp_marketing_campaigns.utm_source})
           and lower(${tmp_paid_search_keywords.utm_campaign}) = lower(${tmp_marketing_campaigns.campaign_join_key});;

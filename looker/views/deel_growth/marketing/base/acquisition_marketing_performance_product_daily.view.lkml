@@ -72,24 +72,6 @@ view: acquisition_marketing_performance_product_daily {
     description: "Source / provider generating the traffic, e.g. Google"
   }
 
-  dimension: campaign_join_key {
-    type: string
-    sql: ${TABLE}.campaign_join_key ;;
-    description: "Join key to Marketing Campaigns"
-  }
-
-  dimension: ad_name {
-    type: string
-    sql: ${TABLE}.ad_name ;;
-    description: "Ad the traffic came from"
-  }
-
-  dimension: country_code {
-    type: string
-    sql: ${TABLE}.country_code ;;
-    description: "ISO country code 2 from traffic in platforms and account in Salesforce."
-  }
-
   dimension: segment {
     type: string
     sql: ${TABLE}."SEGMENT" ;;
@@ -106,13 +88,6 @@ view: acquisition_marketing_performance_product_daily {
     type: string
     sql: ${TABLE}."REGION" ;;
     description: "Region based on Opportunity Owner, Account Owner, or Campaign, depending on the relevant metric."
-  }
-
-  dimension: region_tier {
-    label: "Region Tier"
-    description: "This dimension combines region-tier values based on context: it uses prospect region-tier for cost by country breakdown provided paid channels and fallbacks on campaign region-tier for others."
-    type: string
-    sql: coalesce(${dim_country.region_tier}, ${tmp_marketing_campaigns.campaign_region_tier});;
   }
 
   dimension: business_unit {
@@ -160,7 +135,6 @@ view: acquisition_marketing_performance_product_daily {
     type: string
     allowed_value: {label: "Region" value: "region"}
     allowed_value: {label: "Sub Region" value: "sub_region"}
-    allowed_value: {label: "Region Tier" value: "region_tier"}
     allowed_value: {label: "Country" value: "country"}
     default_value: "Region"
   }
@@ -198,8 +172,6 @@ view: acquisition_marketing_performance_product_daily {
       case
         when {% parameter geo_component %} = 'region' then ${region}
         when {% parameter geo_component %} = 'sub_region' then ${sub_region}
-        when {% parameter geo_component %} = 'region_tier' then ${region_tier}
-        when {% parameter geo_component %} = 'country' then ${dim_country.country}
       end ;;
   }
 #}
