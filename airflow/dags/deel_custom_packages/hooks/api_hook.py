@@ -67,6 +67,7 @@ class BaseApiHook(BaseHook):
                 response = self.session.request(method, url, auth=self.auth, headers=self.headers, **kwargs)
                 request_ended_at = datetime.now()
                 json_response = response.json()
+                data = resolve_nested_key(json_response, data_keypath)
 
                 log_api_metadata(
                     dag_id=self.kwargs['dag'].dag_id,
@@ -74,9 +75,7 @@ class BaseApiHook(BaseHook):
                     request_method=method,
                     operator=self.__class__.__name__,
                     url=url,
-                    rows_retrieved=len(
-                        resolve_nested_key(json_response, data_keypath)
-                        ) if response.status_code == 200 else 0,
+                    rows_retrieved=len(data) if response.status_code == 200 else 0,
                     request_started_at=request_started_at,
                     request_ended_at=request_ended_at,
                     status_code=response.status_code,
@@ -86,7 +85,7 @@ class BaseApiHook(BaseHook):
 
                 response.raise_for_status()
                 if output_type == "json":
-                    return response.json()
+                    return data
                 else:
                     return response.text
             except RequestException as e:

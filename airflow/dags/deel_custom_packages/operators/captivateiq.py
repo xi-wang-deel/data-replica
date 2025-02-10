@@ -1,14 +1,13 @@
 import os
 from airflow import AirflowException
-from airflow.models import SkipMixin
+from airflow.exceptions import AirflowSkipException
 from airflow.models.baseoperator import BaseOperator
-from datetime import datetime
-from deel_custom_packages.utils.airflow_utils import make_request, write_dict_csv, log
-from deel_custom_packages.utils.aws_utils import S3Interface, Secrets, prep_copy_file
-from deel_custom_packages.utils.api_utils import log_api_metadata
+from deel_custom_packages.hooks.captivateiq import CaptivateIQHook
+from deel_custom_packages.utils.airflow_utils import write_dict_csv, log
+from deel_custom_packages.utils.aws_utils import S3Interface, prep_copy_file
 
 
-class CaptivateiqOperator(BaseOperator, SkipMixin):
+class CaptivateiqOperator(BaseOperator):
     """
     Gets data from CaptivateIQ endpoint
     """
@@ -17,32 +16,29 @@ class CaptivateiqOperator(BaseOperator, SkipMixin):
         self.db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
         self.schema = "api"
         self.table_name = dataset
-        self.api_key = f"Token {Secrets.get_secret('CAPTIVATEIQ_AUTH_TOKEN')}"
-        self.base_url = "https://api.captivateiq.com/ciq/v1/"
 
     def execute(self, context):
+        self.hook = CaptivateIQHook(**context)
         if self.table_name == "captivateiq_employees":
             copy_query = self._get_data(
-                exact_url="attribute-worksheets/a1af7227-07e6-4a03-9a91-68eb3cabac7c/records/",
+                endpoint="/ciq/v1/attribute-worksheets/a1af7227-07e6-4a03-9a91-68eb3cabac7c/records/",
                 context=context,
             )
-        if self.table_name == "captivateiq_assumptions":
+        elif self.table_name == "captivateiq_assumptions":
             copy_query = self._get_data(
-                exact_url="employee-assumptions/",
+                endpoint="/ciq/v1/employee-assumptions/",
                 context=context,
             )
+
+        else:
+            raise AirflowException(f"Dataset {self.table_name} is not supported")
 
         return copy_query
 
-    def _get_data(self, exact_url: str, context: dict):
+    def _get_data(self, endpoint: str, context: dict):
         """
         Get the data from the API and store it as a CSV in S3
         """
-        url = self.base_url + exact_url
-        headers = {
-            "accept": "application/json",
-            "Authorization": self.api_key,
-        }
         params = {
             "limit": 1000,
             "offset": 0,
@@ -51,45 +47,16 @@ class CaptivateiqOperator(BaseOperator, SkipMixin):
         has_more = True
         merged_data = []
         while has_more:
-            log.info(f"getting data from url: {url} with params {params}")
-            request_started_at = datetime.now()
-            response = make_request(url=url, headers=headers, params=params)
-            request_ended_at = datetime.now()
-            log_api_metadata(
-                dag_id=context['dag'].dag_id,
-                task_id=context['task_instance'].task_id,
-                request_method="GET",
-                operator=self.__class__.__name__,
-                url=url,
-                rows_retrieved=len(response.json()["data"]) if response.status_code == 200 else 0,
-                request_started_at=request_started_at,
-                request_ended_at=request_ended_at,
-                status_code=response.status_code,
-                error_message=response.text if response.status_code != 200 else None,
-                parameters=params,
-            )
-            if response.status_code != 200:
-                log.error(f"ERROR IN THE API! STATUS CODE: {response.status_code}")
-                log.error(f"RESPONSE: {response.text}")
-                raise AirflowException(f"Error in Jira the API: {response.text}")
-
-            results = response.json()
-            if results["data"]:
-                merged_data += results["data"]
+            results = self.hook.get(endpoint=endpoint, params=params, data_keypath="data")
+            if results:
+                log.info(f"Retrieved {len(results)} records")
+                merged_data += results
                 params["offset"] += 1000
             else:
                 has_more = False
 
         if not merged_data:
-            downstream_tasks = context["task"].get_flat_relatives(upstream=False)
-            log.info(
-                f"NO NEW DATA TO BE INSERTED! SKIPPING NEXT STEPS... {downstream_tasks}"
-            )
-            if downstream_tasks:
-                self.skip(
-                    context["dag_run"], context["ti"].execution_date, downstream_tasks
-                )
-            return
+            raise AirflowSkipException("No data to process, skipping downstream tasks")
 
         csv_headers = list({key for dat in merged_data for key in dat.keys()})
         csv_files = [

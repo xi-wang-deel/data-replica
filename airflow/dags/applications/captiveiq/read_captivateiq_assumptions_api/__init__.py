@@ -28,7 +28,7 @@ default_args = {
 
 raw_db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
 role = "LOADER" if is_prod() else "PLATFORM_DEVELOPER"
-warehouse = os.getenv("SNOWFLAKE_LOADING_WAREHOUSE", "LOADING")
+warehouse = os.getenv("SNOWFLAKE_LOADING_WAREHOUSE", "DEV")
 schema = "api"
 assumptions_delta_cols = {
     "id": "varchar",
