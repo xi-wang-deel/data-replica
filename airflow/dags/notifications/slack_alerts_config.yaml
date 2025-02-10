@@ -807,9 +807,8 @@
     :bell: New high-volume Alviere transaction(s) detected:
     
     Looker dashboard: https://deel.cloud.looker.com/dashboards/5856
-    Instructions for CSM: https://letsdeel.slack.com/archives/C08944A3P7V/p1737590409386719
     
-    :deel-speed: Update Action: Our US banking partner has temporarily revised their wire processing rules and cannot promptly process wires exceeding $250,000, and ACH exceeding $2.5M for US Payroll and US ICs. Please confirm with your client to ensure they intend to divide the payment into multiple wires!
+    :deel-speed: CSM Action: Our US banking partner has temporarily revised their wire processing rules and cannot promptly process wires exceeding $250,000, and ACH exceeding $2.5M for US Payroll and US ICs. Please confirm with your client to ensure they intend to divide the payment into multiple wires!
     
     cc: <@U04CF0AB5ST>, <@U03RFATB2JH>
   model: alert_payments_alviere_payment_statements_limit

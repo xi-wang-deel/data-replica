@@ -12,6 +12,7 @@ with final as (
     select
         -- Primary Key
         {{ dbt_utils.generate_surrogate_key(['dag_id', 'run_id']) }} as unique_key,
+
         -- IDs
         run_id,
 
@@ -35,7 +36,7 @@ with final as (
     from {{ source('airflow', 'slack_alert_results') }}
     -- the unique key could be duped if the task in airflow is cleared, it would log the same query result
     -- so we prevent dupes using this qualify statement
-    qualify row_number() over(partition by unique_key order by created_at desc) = 1
+    qualify row_number() over (partition by unique_key order by created_at desc) = 1
 )
 
 select *

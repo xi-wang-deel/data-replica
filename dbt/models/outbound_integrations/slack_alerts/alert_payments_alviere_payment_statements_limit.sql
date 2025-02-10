@@ -11,7 +11,7 @@
 ) }}
 
 with alviere_ps as (
-    select distinct
+    select
         ps.paid_at as payment_statement_paid_at,
         ps.invoice_id as payment_statement_id,
         ps.admin_dash_link as payment_statement_admin_link,
@@ -24,7 +24,7 @@ with alviere_ps as (
         concat(su.profile_first_name, ' ', su.profile_last_name) as csm_name,
         su.slack_user_id as csm_slack_id
     from {{ ref('dim_payment_statements') }} as ps
-        left join transformation.stg_deel_client_payments.stg_deel_client_payments__payment_statement_transactions as pst
+        left join {{ ref('stg_deel_client_payments__payment_statement_transactions') }} as pst
             on ps.invoice_id = pst.payment_statement_id
         left join {{ ref('dim_organization') }} as org
             on ps.organization_id = org.organization_id
@@ -39,7 +39,7 @@ with alviere_ps as (
         and ps.type != 'REFUND_STATEMENT'
         and ps.status in ('paid', 'processing')
         and ps.payment_amount_usd >= iff(ps.payment_method_type = 'push', 250000, 2500000)
-        and payment_statement_paid_at > '2025-02-05 23:03:53.139' -- last record sent before switching to this method
+        and payment_statement_paid_at > '2025-02-06 18:32:46.775' -- last record sent before switching to this method
     group by all
 ),
 
@@ -58,4 +58,4 @@ select ps.*
 from alviere_ps as ps
     left join sent_results as sr
         on ps.payment_statement_id = sr.ps_id
-where ps_id is null
+where sr.ps_id is null
