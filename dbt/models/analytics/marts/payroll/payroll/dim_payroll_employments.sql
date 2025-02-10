@@ -80,7 +80,8 @@ final as (
         employments.first_cycle_start_date,
         employments.last_cycle_start_date,
         employments.registered_by_icp_date,
-        onboarding_integration.synced_at::date as synced_date
+        onboarding_integration.synced_at::date as synced_date,
+        employments.employment_created_at
 
     from employments
         left join contracts

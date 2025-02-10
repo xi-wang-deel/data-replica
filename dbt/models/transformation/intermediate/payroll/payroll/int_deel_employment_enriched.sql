@@ -93,7 +93,8 @@ final as (
         e.onboarding_due_date,
 
         -- Timestamps
-        aps.employment_payroll_settings_effective_date
+        aps.employment_payroll_settings_effective_date,
+        e.created_at as employment_created_at
 
     from {{ ref('stg_deel_employment__employments') }} as e
         left join {{ ref('stg_deel_employment__employees') }} as ee

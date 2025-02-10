@@ -137,3 +137,7 @@ models:
       - name: employment_payroll_settings_effective_date
         description: |
           {{ doc("int_deel_employment_enriched__employment_payroll_settings_effective_date") }}
+
+      - name: employment_created_at
+        description: |
+          {{ doc("stg_deel_employment__employments__created_at") }}          

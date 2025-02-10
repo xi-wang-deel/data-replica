@@ -104,3 +104,7 @@ models:
       - name: synced_date
         description: |
           {{ doc("dim_payroll_employments__synced_date") }}
+
+      - name: employment_created_at
+        description: |
+          {{ doc("stg_deel_employment__employments__created_at") }}
