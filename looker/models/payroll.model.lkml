@@ -147,6 +147,15 @@ explore: data_changes_management_logs {
     sql_on: ${data_changes_management_logs.employee_contract_oid} = ${dim_contracts.contract_oid} ;;
     fields: [dim_contracts.contract_type, dim_contracts.contract_type_group, dim_contracts.is_active_now]
   }
+
+  join: dim_country {
+    view_label: "Country"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${data_changes_management_logs.employment_country_code} = ${dim_country.alpha_2} ;;
+    fields: [dim_country.country]
+  }
+
 }
 
 
@@ -1980,6 +1989,15 @@ explore: dim_payroll_employments {
   label: "Employments"
   view_label: "» Employments"
   description: "This explore stores the current state of allpayroll employments (GP, PEO and EOR) at the level of employment granularity"
+
+  join: dim_country {
+    view_label: "Country"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_payroll_employments.country} = ${dim_country.alpha_2} ;;
+    fields: [dim_country.country]
+  }
+
 }
 
 explore: rpt_payroll_quality_by_contract {
