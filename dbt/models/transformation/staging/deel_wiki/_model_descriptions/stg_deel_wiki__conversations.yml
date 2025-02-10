@@ -18,7 +18,7 @@ models:
             severity: warn
             warn_if: ">100"
       - dbt_expectations.expect_table_row_count_to_be_between:
-          min_value: 550
+          min_value: case when extract(dow from current_date - interval '1 day') in (0,6) then 300 else 600 end
           max_value: 16000
           row_condition: "created_at::date = current_date - interval '1 day'"
           severity: warn
