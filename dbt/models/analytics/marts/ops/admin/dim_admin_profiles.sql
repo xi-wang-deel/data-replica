@@ -20,7 +20,7 @@ with final as (
         updated_at
 
     from {{ ref('stg_deel_public__admin_profile') }}
-    where is_admin_profile_active = true -- always true
+    where is_admin_profile_active = true
 
 )
 
