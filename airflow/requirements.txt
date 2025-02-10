@@ -12,7 +12,6 @@ networkx
 paramiko
 pydantic
 PyGithub
-sentry-sdk
+sentry-sdk==1.39.2
 snowflake-connector-python
 snowflake-connector-python[pandas]
-
