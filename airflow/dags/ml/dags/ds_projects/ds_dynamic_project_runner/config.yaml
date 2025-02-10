@@ -1,7 +1,23 @@
-- name: test_runner
-  schedule_interval: "0 */12 * * *"
-  description: "Runs the test project"
+- name: deel_ai_tagging
+  schedule_interval: "0 */2 * * *"
+  description: "Runs the Deel AI tagging project"
 
 - name: bgc_recommender
   schedule_interval: "@daily"
   description: "Runs the BGC recommender project"
+
+- name: fincrime_graph
+  schedule_interval: "0 3,15 * * *"
+  description: "Runs the financial crime graph project"
+
+- name: fincrime_multiple_profiles
+  schedule_interval: "0 3,15 * * *"
+  description: "Runs the financial crime multiple profiles project"
+
+- name: product_recommender
+  schedule_interval: "0 15 * * *"
+  description: "Runs the product recommender project"
+
+- name: test_runner
+  schedule_interval: "0 */12 * * *"
+  description: "Runs the test project"
