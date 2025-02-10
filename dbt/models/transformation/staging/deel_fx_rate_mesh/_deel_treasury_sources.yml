@@ -5,3 +5,4 @@ sources:
     database: RAW
     tables:
       - name: exchange_rates
+      - name: exchange_rate_time_series

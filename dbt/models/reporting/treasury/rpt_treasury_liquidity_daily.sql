@@ -7,6 +7,16 @@
     tags = ['hourly']
 ) }}
 
+{% set assets_list = ['notional_pool_accounts',
+                        'short_term_investments',
+                        'medium_long_term_investments',
+                        'local_bank_accounts',
+                        'corporate_accounts',
+                        'global_bank_payout_accounts',
+                        'global_bank_payin_accounts',
+                        'psp_accounts',
+                        'fbo_accounts'] %}
+
 with load_dim_date as (
     select
         date,
@@ -17,113 +27,92 @@ with load_dim_date as (
     where date between '2020-01-01' and dateadd('month', 1, current_date)
 ),
 
--- cash components
-cash_base as (
+load_last_balance_per_day as (
     select
-        bal.date as date,
-        sum(bal.usd_balance) as total_cash,
-        sum(
-            case
-                when
-                    bal.currency in ('AMD', 'ALL', 'BAM', 'INR', 'IDR', 'PHP', 'TWD', 'KRW', 'RWF', 'COP', 'BOB', 'ARS', 'BRL', 'RUB', 'CNY', 'UAY')
-                    then bal.usd_balance
-            end
-        ) as exotic_currency_accounts,
+        bal.*,
+        acc.account_type,
+        acc.account_use,
+        div0(bal.balance, coalesce(eod_fx.rate, div0(bal.balance, bal.usd_balance))) as eod_fx_usd_balance, -- We convert the balance using EOD balance, if not available, we compute it using account balance.
+        iff(
+            currency in ('AMD', 'ALL', 'BAM', 'INR', 'IDR', 'PHP', 'TWD', 'KRW', 'RWF', 'COP', 'BOB', 'ARS', 'BRL', 'RUB', 'CNY', 'UAY'), true, false
+        ) as is_exotic_currency_account,
+        case
+            when acc.account_type = 'Global Bank' and acc.account_use = 'Cash Pooling - Deel Inc' then 'notional_pool_accounts'
+            when acc.financial_account_id in (482, 480, 1001) then 'short_term_investments'
+            when acc.account_type = 'Investments' and acc.financial_account_id not in (482, 480, 1001) then 'medium_long_term_investments'
+            when
+                acc.account_type = 'Local Bank' and not
+                (acc.account_use like 'Corporate Account%' or acc.account_use like 'Equity Account%') then 'local_bank_accounts'
+            when
+                acc.account_type in ('Local Bank', 'Global Bank')
+                and (acc.account_use like 'Corporate Account%' or acc.account_use like 'Equity Account%') then 'corporate_accounts'
+            when acc.account_type = 'Global Bank' and acc.account_use like 'Pay In%' then 'global_bank_payin_accounts'
+            when
+                acc.account_type = 'Global Bank'
+                and (acc.account_use like 'Pay Out%' or acc.account_use like 'Client Money%' or acc.account_use like 'EOR Refunds%')
+                then 'global_bank_payout_accounts'
+            when acc.account_type = 'PSP' and acc.account_use != 'FBO' then 'psp_accounts'
+            when acc.account_type = 'PSP' and acc.account_use = 'FBO' then 'fbo_accounts'
 
-        sum(case when acc.account_type = 'Global Bank' and acc.account_use = 'Cash Pooling - Deel Inc' then bal.usd_balance end)
-            as notional_pool_accounts,
-        sum(case when acc.financial_account_id in (482, 480, 1001) then bal.usd_balance end) as short_term_investments,
-        sum(case when acc.account_type = 'Investments' and acc.financial_account_id not in (482, 480, 1001) then bal.usd_balance end)
-            as medium_long_term_investments,
-        sum(
-            case
-                when
-                    acc.account_type = 'Local Bank' and not (acc.account_use like 'Corporate Account%' or acc.account_use like 'Equity Account%')
-                    then bal.usd_balance
-            end
-        ) as local_bank_accounts,
-        sum(case when acc.account_type = 'Global Bank' and acc.account_use like 'Pay In%' then bal.usd_balance end) as global_bank_payin_accounts,
-        sum(
-            case
-                when
-                    acc.account_type = 'Global Bank'
-                    and (acc.account_use like 'Pay Out%' or acc.account_use like 'Client Money%' or acc.account_use like 'EOR Refunds%')
-                    then bal.usd_balance
-            end
-        ) as global_bank_payout_accounts,
-        sum(case when acc.account_type = 'PSP' and acc.account_use != 'FBO' then bal.usd_balance end) as psp_accounts,
-        sum(case when acc.account_type = 'PSP' and acc.account_use = 'FBO' then bal.usd_balance end) as fbo_accounts,
-        sum(
-            case
-                when
-                    acc.account_type in ('Local Bank', 'Global Bank')
-                    and (acc.account_use like 'Corporate Account%' or acc.account_use like 'Equity Account%')
-                    then bal.usd_balance
-            end
-        ) as corporate_accounts
+        end as account_assignation
 
     from {{ ref('fact_last_treasury_balance_per_day') }} as bal
         left join {{ ref('dim_treasury_account') }} as acc
             on bal.financial_account_id = acc.financial_account_id
+        left join {{ ref('stg_deel_fx_rate_mesh__exchange_rates') }} as eod_fx
+            on eod_fx.provider = 'XE' and bal.date = eod_fx.date and eod_fx.source_currency = 'USD' and bal.currency = eod_fx.destination_currency
+),
+
+-- cash components
+cash_base as (
+    select
+        date as date,
+        -- Total cash
+        sum(usd_balance) as total_cash,
+        sum(eod_fx_usd_balance) as total_cash_eod_fx,
+
+        -- Exotic currency accounts
+        sum(iff(is_exotic_currency_account = true, usd_balance, 0)) as exotic_currency_accounts,
+        sum(iff(is_exotic_currency_account = true, eod_fx_usd_balance, 0)) as exotic_currency_accounts_eod_fx,
+
+        {% for asset_name in assets_list %}
+            sum(iff(account_assignation = '{{ asset_name }}', usd_balance, 0)) as {{ asset_name }},
+            sum(iff(account_assignation = '{{ asset_name }}', eod_fx_usd_balance, 0)) as {{ asset_name }}_eod_fx,
+        {% endfor %}
+
+    from load_last_balance_per_day
     group by all
 ),
 
 balance_diff_cash_base as (
     select
         bal_diff.balance_at::date as date,
-        sum(-bal_diff.balance_diff_usd) as bal_diff_total_cash,
-        sum(case when acc.account_type = 'Global Bank' and acc.account_use = 'Cash Pooling - Deel Inc' then bal_diff.balance_diff_usd end)
-            as bal_diff_notional_pool_accounts,
-        sum(case when acc.financial_account_id in (482, 480, 1001) then -bal_diff.balance_diff_usd end) as bal_diff_short_term_investments,
-        sum(case when acc.account_type = 'Investments' and acc.financial_account_id not in (482, 480, 1001) then -bal_diff.balance_diff_usd end)
-            as bal_diff_medium_long_term_investments,
-        sum(
-            case
-                when
-                    acc.account_type = 'Local Bank'
-                    and not (acc.account_use like 'Corporate Account%' or acc.account_use like 'Equity Account%')
-                    then -bal_diff.balance_diff_usd
-            end
-        ) as bal_diff_local_bank_accounts,
-        sum(case when acc.account_type = 'Global Bank' and acc.account_use = 'Pay In%' then -bal_diff.balance_diff_usd end)
-            as bal_diff_global_bank_payin_accounts,
-        sum(
-            case
-                when
-                    acc.account_type = 'Global Bank'
-                    and (acc.account_use like 'Pay Out%' or acc.account_use like 'Client Money%' or acc.account_use like 'EOR Refunds%')
-                    then -bal_diff.balance_diff_usd
-            end
-        ) as bal_diff_global_bank_payout_accounts,
-        sum(case when acc.account_type = 'PSP' and acc.account_use != 'FBO' then -bal_diff.balance_diff_usd end) as bal_diff_psp_accounts,
-        sum(case when acc.account_type = 'PSP' and acc.account_use = 'FBO' then -bal_diff.balance_diff_usd end) as bal_diff_fbo_accounts,
-        sum(
-            case
-                when
-                    acc.account_type in ('Local Bank', 'Global Bank')
-                    and (acc.account_use like 'Corporate Account%' or acc.account_use like 'Equity Account%')
-                    then -bal_diff.balance_diff_usd
-            end
-        ) as bal_diff_corporate_accounts
 
-    from {{ ref('fact_treasury_account_balance_diffs') }} as bal_diff
-        left join {{ ref('dim_treasury_account') }} as acc
-            on bal_diff.financial_account_id = acc.financial_account_id
+        -- Total cash
+        sum(-bal_diff.balance_diff_usd) as bal_diff_total_cash,
+
+        -- Exotic currency accounts
+        sum(iff(is_exotic_currency_account = true, -bal_diff.balance_diff_usd, 0)) as bal_diff_exotic_currency_accounts,
+
+        {% for asset_name in assets_list %}
+            sum(iff(account_assignation = '{{ asset_name }}', -bal_diff.balance_diff_usd, 0)) as bal_diff_{{ asset_name }},
+        {% endfor %}
+
+    from load_last_balance_per_day as bal
+        left join {{ ref('fact_treasury_account_balance_diffs') }} as bal_diff
+            on bal.financial_account_id = bal_diff.financial_account_id and bal.date = bal_diff.balance_at::date
     group by all
 ),
 
 total_balance_diff_cash_base as (
     select
         *,
-        bal_diff_notional_pool_accounts
-        + bal_diff_short_term_investments
-        + bal_diff_medium_long_term_investments
-        + bal_diff_local_bank_accounts
-        + bal_diff_global_bank_payin_accounts
-        + bal_diff_global_bank_payout_accounts
-        + bal_diff_psp_accounts
-        + bal_diff_fbo_accounts
-        + bal_diff_corporate_accounts as bal_diff_total_cash_base
+        {% for asset_name in assets_list %}
+            bal_diff_{{ asset_name }}
+            {% if not loop.last %}
+                +
+            {% endif %}
+        {% endfor %} as bal_diff_total_cash_base
 
     from balance_diff_cash_base
 ),
@@ -288,16 +277,27 @@ final as (
 
         -- cash base
         cb.total_cash,
+        cb.total_cash_eod_fx,
         cb.exotic_currency_accounts,
+        cb.exotic_currency_accounts_eod_fx,
         cb.notional_pool_accounts,
+        cb.notional_pool_accounts_eod_fx,
         cb.short_term_investments,
+        cb.short_term_investments_eod_fx,
         cb.medium_long_term_investments,
+        cb.medium_long_term_investments_eod_fx,
         cb.global_bank_payin_accounts,
+        cb.global_bank_payin_accounts_eod_fx,
         cb.global_bank_payout_accounts,
+        cb.global_bank_payout_accounts_eod_fx,
         cb.local_bank_accounts,
+        cb.local_bank_accounts_eod_fx,
         cb.psp_accounts,
+        cb.psp_accounts_eod_fx,
         cb.fbo_accounts,
+        cb.fbo_accounts_eod_fx,
         cb.corporate_accounts,
+        cb.corporate_accounts_eod_fx,
 
         -- Balance diff
         bd.bal_diff_total_cash,

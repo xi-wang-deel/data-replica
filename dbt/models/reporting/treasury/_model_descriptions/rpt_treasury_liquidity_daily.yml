@@ -164,3 +164,43 @@ models:
       - name: manual_adjustment_amount_usd
         description: |
           {{ doc("rpt_treasury_liquidity_daily__manual_adjustment_amount_usd") }}
+
+      - name: psp_accounts_eod_fx
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily__psp_accounts_eod_fx") }}
+
+      - name: fbo_accounts_eod_fx
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily__fbo_accounts_eod_fx") }}
+
+      - name: total_cash_eod_fx
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily__total_cash_eod_fx") }}
+
+      - name: notional_pool_accounts_eod_fx
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily__notional_pool_accounts_eod_fx") }}
+
+      - name: short_term_investments_eod_fx
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily__short_term_investments_eod_fx") }}
+
+      - name: medium_long_term_investments_eod_fx
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily__medium_long_term_investments_eod_fx") }}
+
+      - name: global_bank_payin_accounts_eod_fx
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily__global_bank_payin_accounts_eod_fx") }}
+
+      - name: global_bank_payout_accounts_eod_fx
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily__global_bank_payout_accounts_eod_fx") }}
+
+      - name: local_bank_accounts_eod_fx
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily__local_bank_accounts_eod_fx") }}
+
+      - name: corporate_accounts_eod_fx
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily__corporate_accounts_eod_fx") }}

@@ -12,16 +12,27 @@ with treasury_liquidity as (
         date,
         is_month_last_day_or_now,
         total_cash::float as total_cash,
+        total_cash_eod_fx::float as total_cash_eod_fx,
         exotic_currency_accounts::float as exotic_currency_accounts,
+        exotic_currency_accounts_eod_fx::float as exotic_currency_accounts_eod_fx,
         notional_pool_accounts::float as notional_pool_accounts,
+        notional_pool_accounts_eod_fx::float as notional_pool_accounts_eod_fx,
         short_term_investments::float as short_term_investments,
+        short_term_investments_eod_fx::float as short_term_investments_eod_fx,
         medium_long_term_investments::float as medium_long_term_investments,
+        medium_long_term_investments_eod_fx::float as medium_long_term_investments_eod_fx,
         global_bank_payin_accounts::float as global_bank_payin_accounts,
+        global_bank_payin_accounts_eod_fx::float as global_bank_payin_accounts_eod_fx,
         global_bank_payout_accounts::float as global_bank_payout_accounts,
+        global_bank_payout_accounts_eod_fx::float as global_bank_payout_accounts_eod_fx,
         local_bank_accounts::float as local_bank_accounts,
+        local_bank_accounts_eod_fx::float as local_bank_accounts_eod_fx,
         psp_accounts::float as psp_accounts,
+        psp_accounts_eod_fx::float as psp_accounts_eod_fx,
         fbo_accounts::float as fbo_accounts,
+        fbo_accounts_eod_fx::float as fbo_accounts_eod_fx,
         corporate_accounts::float as corporate_accounts,
+        corporate_accounts_eod_fx::float as corporate_accounts_eod_fx,
         bal_diff_total_cash,
         bal_diff_notional_pool_accounts,
         bal_diff_short_term_investments,
@@ -58,68 +69,32 @@ treasury_liquidity_unpivot as (
         date,
         is_month_last_day_or_now,
         entity_name,
-        amount_usd,
-        iff(entity_name in ('DEPOSIT_USD_RUNNING_BAL',
-            'PENDING_INVOICE_PAYMENTS_USD',
-            'NOTIONAL_POOL_ACCOUNTS',
-            'PSP_ACCOUNTS',
-            'SHORT_TERM_INVESTMENTS',
-            'MEDIUM_LONG_TERM_INVESTMENTS',
-            'IC_BALANCE_USD',
-            'GP_MONTHLY_EXPECTED_PAYOUTS_USD',
-            'EOR_MONTHLY_EXPECTED_PAYOUTS_USD',
-            'TMS_AP_USD_MONTHLY_AMOUNT_OUT',
-            'FBO_ACCOUNTS',
-            'GLOBAL_BANK_PAYIN_ACCOUNTS',
-            'GLOBAL_BANK_PAYOUT_ACCOUNTS',
-            'MANUAL_ADJUSTMENT_AMOUNT_USD',
-            'CORPORATE_ACCOUNTS'), true, false) as is_entity_in_liquidity_equation,
-        case
-            when (entity_name like 'BAL_DIFF%' or entity_name = 'MANUAL_ADJUSTMENT_AMOUNT_USD') then amount_usd
-            when
-                entity_name in (
-                    'NOTIONAL_POOL_ACCOUNTS',
-                    'SHORT_TERM_INVESTMENTS',
-                    'MEDIUM_LONG_TERM_INVESTMENTS',
-                    'PSP_ACCOUNTS',
-                    'FBO_ACCOUNTS',
-                    'CORPORATE_ACCOUNTS',
-                    'PENDING_INVOICE_PAYMENTS_USD'
-                )
-                then abs(amount_usd)
-            when
-                entity_name in (
-                    'GP_EXPECTED_PAYOUTS_USD',
-                    'GP_MONTHLY_EXPECTED_PAYOUTS_USD',
-                    'EOR_EXPECTED_PAYOUTS_USD',
-                    'EOR_MONTHLY_EXPECTED_PAYOUTS_USD',
-                    'GP_USD_AMOUNT_OUT',
-                    'EOR_USD_AMOUNT_OUT',
-                    'TMS_AP_USD_AMOUNT_OUT',
-                    'TMS_AP_USD_MONTHLY_AMOUNT_OUT',
-                    'CONTRACTOR_USD_AMOUNT_OUT',
-                    'DEPOSIT_USD_RUNNING_BAL',
-                    'DEPOSIT_OUT',
-                    'IC_BALANCE_USD',
-                    'TMS_TAXES_AND_EXP_USD_AMOUNT_OUT'
-                )
-                then (-1 * abs(amount_usd)) - 0.01
-            else abs(amount_usd)
-        end as amount_with_sign_usd
+        amount_usd
 
     from treasury_liquidity
         unpivot (amount_usd for entity_name in (
             total_cash,
+            total_cash_eod_fx,
             exotic_currency_accounts,
+            exotic_currency_accounts_eod_fx,
             notional_pool_accounts,
+            notional_pool_accounts_eod_fx,
             short_term_investments,
+            short_term_investments_eod_fx,
             medium_long_term_investments,
+            medium_long_term_investments_eod_fx,
             global_bank_payin_accounts,
+            global_bank_payin_accounts_eod_fx,
             global_bank_payout_accounts,
+            global_bank_payout_accounts_eod_fx,
             local_bank_accounts,
+            local_bank_accounts_eod_fx,
             psp_accounts,
+            psp_accounts_eod_fx,
             fbo_accounts,
+            fbo_accounts_eod_fx,
             corporate_accounts,
+            corporate_accounts_eod_fx,
             bal_diff_total_cash,
             bal_diff_notional_pool_accounts,
             bal_diff_short_term_investments,
@@ -150,6 +125,88 @@ treasury_liquidity_unpivot as (
         ))
 ),
 
+liquidity_with_eod_fx as (
+    select
+        l.date,
+        l.is_month_last_day_or_now,
+        replace(l.entity_name, '_EOD_FX', '') as entity_name,
+
+        -- Amount USD with balance FX
+        sum(iff(l.entity_name like '%_EOD_FX', 0, l.amount_usd)) as amount_usd,
+        sum(case
+            when (l.entity_name like 'BAL_DIFF%' or l.entity_name = 'MANUAL_ADJUSTMENT_AMOUNT_USD') then amount_usd
+            when
+                l.entity_name in (
+                    'GP_EXPECTED_PAYOUTS_USD',
+                    'GP_MONTHLY_EXPECTED_PAYOUTS_USD',
+                    'EOR_EXPECTED_PAYOUTS_USD',
+                    'EOR_MONTHLY_EXPECTED_PAYOUTS_USD',
+                    'GP_USD_AMOUNT_OUT',
+                    'EOR_USD_AMOUNT_OUT',
+                    'TMS_AP_USD_AMOUNT_OUT',
+                    'TMS_AP_USD_MONTHLY_AMOUNT_OUT',
+                    'CONTRACTOR_USD_AMOUNT_OUT',
+                    'DEPOSIT_USD_RUNNING_BAL',
+                    'DEPOSIT_OUT',
+                    'IC_BALANCE_USD',
+                    'TMS_TAXES_AND_EXP_USD_AMOUNT_OUT'
+                )
+                then (-1 * abs(l.amount_usd)) - 0.01
+            when l.entity_name like '%_EOD_FX' then 0
+            else abs(l.amount_usd)
+        end) as amount_with_sign_usd,
+
+        -- Amount USD with TMS EOD FX
+        sum(iff(l.entity_name in (
+               'TOTAL_CASH',
+                'EXOTIC_CURRENCY_ACCOUNTS',
+                'NOTIONAL_POOL_ACCOUNTS',
+                'SHORT_TERM_INVESTMENTS',
+                'MEDIUM_LONG_TERM_INVESTMENTS',
+                'GLOBAL_BANK_PAYIN_ACCOUNTS',
+                'GLOBAL_BANK_PAYOUT_ACCOUNTS',
+                'LOCAL_BANK_ACCOUNTS',
+                'PSP_ACCOUNTS',
+                'FBO_ACCOUNTS',
+                'CORPORATE_ACCOUNTS'), 0, l.amount_usd)) as amount_eod_fx_usd,
+        sum(case
+            when (l.entity_name like 'BAL_DIFF%' or l.entity_name = 'MANUAL_ADJUSTMENT_AMOUNT_USD') then amount_usd
+            when
+                l.entity_name in (
+                    'GP_EXPECTED_PAYOUTS_USD',
+                    'GP_MONTHLY_EXPECTED_PAYOUTS_USD',
+                    'EOR_EXPECTED_PAYOUTS_USD',
+                    'EOR_MONTHLY_EXPECTED_PAYOUTS_USD',
+                    'GP_USD_AMOUNT_OUT',
+                    'EOR_USD_AMOUNT_OUT',
+                    'TMS_AP_USD_AMOUNT_OUT',
+                    'TMS_AP_USD_MONTHLY_AMOUNT_OUT',
+                    'CONTRACTOR_USD_AMOUNT_OUT',
+                    'DEPOSIT_USD_RUNNING_BAL',
+                    'DEPOSIT_OUT',
+                    'IC_BALANCE_USD',
+                    'TMS_TAXES_AND_EXP_USD_AMOUNT_OUT'
+                )
+                then (-1 * abs(l.amount_usd)) - 0.01
+            when l.entity_name in (
+               'TOTAL_CASH',
+                'EXOTIC_CURRENCY_ACCOUNTS',
+                'NOTIONAL_POOL_ACCOUNTS',
+                'SHORT_TERM_INVESTMENTS',
+                'MEDIUM_LONG_TERM_INVESTMENTS',
+                'GLOBAL_BANK_PAYIN_ACCOUNTS',
+                'GLOBAL_BANK_PAYOUT_ACCOUNTS',
+                'LOCAL_BANK_ACCOUNTS',
+                'PSP_ACCOUNTS',
+                'FBO_ACCOUNTS',
+                'CORPORATE_ACCOUNTS') then 0
+            else abs(l.amount_usd)
+        end) as amount_eod_fx_with_sign_usd
+
+    from treasury_liquidity_unpivot as l
+    group by all
+),
+
 final as (
     select
         -- IDs
@@ -159,10 +216,11 @@ final as (
         -- Numerics
         amount_usd,
         amount_with_sign_usd,
+        amount_eod_fx_usd,
+        amount_eod_fx_with_sign_usd,
 
         -- Booleans
         is_month_last_day_or_now,
-        is_entity_in_liquidity_equation,
 
         -- Dates
         date
@@ -170,7 +228,7 @@ final as (
         -- Timestamps
         -- Semi-structured data
 
-    from treasury_liquidity_unpivot
+    from liquidity_with_eod_fx
 )
 
 select * from final

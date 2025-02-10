@@ -58,7 +58,7 @@ Boolean indicating if a given day is last day of month or now.
 {% enddocs %}
 
 {% docs rpt_treasury_liquidity_daily__local_bank_accounts %}
-treasury accounts where account_type = local bank
+treasury accounts where account_type = local bank and account_use not Corporate Account
 {% enddocs %}
 
 {% docs rpt_treasury_liquidity_daily__medium_long_term_investments %}
@@ -69,9 +69,7 @@ IDB - USD - Deel Inc. - Investments - 3780
 {% enddocs %}
 
 {% docs rpt_treasury_liquidity_daily__notional_pool_accounts %}
-pooling accounts minus wise. Financial accounts;
-8455,8456,5541,5546,5543,4969,5544,5542,5545,4970,5547,4019,
-4020,4016,4018,4015,4014,4021,4012,4013,4022,4011,4024,4017,4023,4025
+All cash pooling accounts.
 {% enddocs %}
 
 {% docs rpt_treasury_liquidity_daily__pending_invoice_payments_usd %}
@@ -103,7 +101,6 @@ aggregated monthly total for taxes_and_exp_usd_amount_out
 {% docs rpt_treasury_liquidity_daily__total_cash %}
 sum of USD balances from fact_last_treasury_balance_per_day
 {% enddocs %}
-
 
 {% docs rpt_treasury_liquidity_daily__global_bank_payin_accounts %}
 sum of USD balance for account_type: Global Bank and account_use: PayIn - Deel Inc
@@ -163,4 +160,49 @@ Difference between balance and transaction from fact_treasury_account_balance_di
 
 {% docs rpt_treasury_liquidity_daily__manual_adjustment_amount_usd %}
 Amount of the manual adjustment coming from spreadsheet.
+{% enddocs %}
+
+{% docs rpt_treasury_liquidity_daily__psp_accounts_eod_fx %}
+treasury accounts where account_type = psp.
+{% enddocs %}
+
+{% docs rpt_treasury_liquidity_daily__total_cash_eod_fx %}
+sum of USD balances from fact_last_treasury_balance_per_day
+{% enddocs %}
+
+{% docs rpt_treasury_liquidity_daily__notional_pool_accounts_eod_fx %}
+All cash pooling accounts.
+{% enddocs %}
+
+{% docs rpt_treasury_liquidity_daily__short_term_investments_eod_fx %}
+BMO - USD - Deel Inc. - Investments - 7659
+Citibank - USD - Deel Inc. - Investments - 6725
+IDB - USD - Deel Inc. - Investments - 3780
+{% enddocs %}
+
+{% docs rpt_treasury_liquidity_daily__medium_long_term_investments_eod_fx %}
+all account_type = investment from treasury accounts EXCEPT the following accounts; 
+BMO - USD - Deel Inc. - Investments - 7659
+Citibank - USD - Deel Inc. - Investments - 6725
+IDB - USD - Deel Inc. - Investments - 3780
+{% enddocs %}
+
+{% docs rpt_treasury_liquidity_daily__global_bank_payin_accounts_eod_fx %}
+sum of USD balance for account_type: Global Bank and account_use: PayIn - Deel Inc
+{% enddocs %}
+
+{% docs rpt_treasury_liquidity_daily__global_bank_payout_accounts_eod_fx %}
+sum of USD balance for account_type: Global Bank and account_use: Payout
+{% enddocs %}
+
+{% docs rpt_treasury_liquidity_daily__local_bank_accounts_eod_fx %}
+treasury accounts where account_type = local bank and account_use not Corporate Account
+{% enddocs %}
+
+{% docs rpt_treasury_liquidity_daily__fbo_accounts_eod_fx %}
+treasury accounts where account_type = psp accounts and account_use is FBO
+{% enddocs %}
+
+{% docs rpt_treasury_liquidity_daily__corporate_accounts_eod_fx %}
+treasury accounts where account_type = local bank and account_use is Corporate Account 
 {% enddocs %}
