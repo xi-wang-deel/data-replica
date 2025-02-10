@@ -186,6 +186,13 @@ view: dim_payroll_employments {
 Synced date identifies the date when the contract was synced in the vendor software"
   }
 
+  dimension_group: employment_created {
+    type: time
+    timeframes: [date, week, month, quarter, year]
+    sql: ${TABLE}.employment_created_at ;;
+    description: "Employment creation date"
+  }
+
 #}
 
 ##################
