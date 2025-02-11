@@ -93,3 +93,7 @@ models:
       - name: has_entity_multiple_active_settings
         description: |
           {{ doc("dim_payroll_settings__has_entity_multiple_active_settings") }}
+
+      - name: live_entities_at_deactivation
+        description: |
+          {{ doc("dim_payroll_settings__live_entities_at_deactivation") }}

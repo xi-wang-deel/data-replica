@@ -313,20 +313,28 @@
 
     gp_pending_deactivation as (
         select
-            organization_id,
-            (payroll_legal_entity_id || replace(gp_hard_churn_date, '-'))::int as tech_id,
-            gp_hard_churn_date,
-            payroll_legal_entity_id,
-            legal_entity_name,
-            is_gp_hard_churn,
-            is_payroll_entity_setting_active
-        from {{ ref('dim_gp_entities') }}
+            gp_entities.organization_id,
+            (gp_entities.payroll_legal_entity_id || replace(gp_entities.gp_hard_churn_date, '-'))::int as tech_id,
+            gp_entities.gp_hard_churn_date,
+            gp_entities.payroll_legal_entity_id,
+            gp_entities.legal_entity_name,
+            gp_entities.is_gp_hard_churn,
+            gp_entities.is_payroll_entity_setting_active,
+            payroll_settings.deactivation_reason,
+            payroll_settings.deactivation_subreason,
+            payroll_settings.deactivated_at::date as deactivated_date,
+            payroll_settings.live_entities_at_deactivation
+        from {{ ref('dim_gp_entities') }} as gp_entities
+        left join {{ ref('dim_payroll_settings') }} as payroll_settings
+            on gp_entities.payroll_legal_entity_id = payroll_settings.payroll_legal_entity_id
         where
-            is_gp_hard_churn = true -- GP entity that hasn't approved their payroll for two consecutive months or is deactivated
-            and is_payroll_entity_setting_active = true -- GP entity not deactivated
-            and organization_id not in (64628, 66092, 61108)
-            and has_embedded_payroll_enabled = false
-            and is_soft_gp_enabled = false
+            gp_entities.is_gp_hard_churn = true -- GP entity that hasn't approved their payroll for two consecutive months or is deactivated
+            and gp_entities.is_payroll_entity_setting_active = true -- GP entity not deactivated
+            and gp_entities.organization_id not in (64628, 66092, 61108)
+            and gp_entities.has_embedded_payroll_enabled = false
+            and gp_entities.is_soft_gp_enabled = false
+        -- taking only the latest deactivation event per payroll_legal_entity_id
+        qualify(row_number() over(partition by payroll_settings.payroll_legal_entity_id order by payroll_settings.deactivated_at desc)) = 1
     ),
 
     deel_ai_1_star_rating as (
@@ -978,7 +986,11 @@
                 'Legal Entity Name', legal_entity_name,
                 'Is GP Hard Churn', is_gp_hard_churn,
                 'Is Payroll Entity Setting Active', is_payroll_entity_setting_active,
-                'GP Hard Churn Date', gp_hard_churn_date
+                'GP Hard Churn Date', gp_hard_churn_date,
+                'Deactivation Reason', deactivation_reason,
+                'Deactivation Subreason', deactivation_subreason,
+                'Deactivated Date', deactivated_date,
+                'Live entities at Deactivation', live_entities_at_deactivation
             ) as meta_data
         from gp_pending_deactivation
 
