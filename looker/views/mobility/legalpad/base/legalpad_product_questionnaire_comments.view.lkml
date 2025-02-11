@@ -1,7 +1,7 @@
 view: legalpad_product_questionnaire_comments {
   sql_table_name:
-    -- if dev -- dev_analytics.product_legalpad.legalpad_product_questionnaire_comments
-    -- if prod -- analytics.product_legalpad.legalpad_product_questionnaire_comments
+    -- if dev -- dev_analytics.mobility.legalpad_product_questionnaire_comments
+    -- if prod -- analytics.mobility.legalpad_product_questionnaire_comments
     ;;
 
   dimension: answer_id {
