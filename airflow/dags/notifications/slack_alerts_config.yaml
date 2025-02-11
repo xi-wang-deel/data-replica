@@ -405,7 +405,8 @@
   channel: C06FPFFQKS9
   message: |
     <!subteam^S07T0112Q5U|data-platform-oncall-engineers> Following Warehouse States changed:
-  query_path: alert_queries/data_platform/snowflake_security/snowflake_warehouse_change.sql
+  model: alert_snowflake_warehouse_change
+  dbt_command:  "dbt --use-experimental-parser build -s tag:security_monitoring"
 
 - name: snowflake_warehouse_alter
   owner: data_platform

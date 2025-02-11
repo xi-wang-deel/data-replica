@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: alert_snowflake_warehouse_change
+    config:
+      group: data_platform
+    description: |
+      This alert checks the current database metrics against the expected values and alerts if there is a difference.
+
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - name
+            - metric
+
+    columns:
+      - name: name
+        description: |
+          {{ doc("alert_snowflake_warehouse_change__name") }}
+
+      - name: metric
+        description: |
+          {{ doc("alert_snowflake_warehouse_change__metric") }}
+
+      - name: config_value
+        description: |
+          {{ doc("alert_snowflake_warehouse_change__config_value") }}
+
+      - name: current_value
+        description: |
+          {{ doc("alert_snowflake_warehouse_change__current_value") }}

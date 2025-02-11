@@ -1,0 +1,144 @@
+version: 2
+
+models:
+  - name: stg_snowflake_security_monitoring__warehouse_archive
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the raw.security_monitoring.warehouse_archive source for downstream data modeling.
+    columns:
+      - name: uuid
+        description: |
+          {{ doc("stg_snowflake_security_monitoring__warehouse_archive__uuid") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: run_id
+        description: |
+          {{ doc("stg_snowflake_security_monitoring__warehouse_archive__run_id") }}
+      
+      - name: name
+        description: |
+          {{ doc("stg_snowflake_security_monitoring__warehouse_archive__name") }}
+      
+      - name: owner
+        description: |
+          {{ doc("stg_snowflake_security_monitoring__warehouse_archive__owner") }}
+      
+      - name: running
+        description: |
+          {{ doc("stg_snowflake_security_monitoring__warehouse_archive__running") }}
+      
+      - name: auto_suspend
+        description: |
+          {{ doc("stg_snowflake_security_monitoring__warehouse_archive__auto_suspend") }}
+      
+      - name: pendings
+        description: |
+          {{ doc("stg_snowflake_security_monitoring__warehouse_archive__pendings") }}
+      
+      - name: provisioning
+        description: |
+          {{ doc("stg_snowflake_security_monitoring__warehouse_archive__provisioning") }}
+      
+      - name: other
+        description: |
+          {{ doc("stg_snowflake_security_monitoring__warehouse_archive__other") }}
+      
+      - name: state
+        description: |
+          {{ doc("stg_snowflake_security_monitoring__warehouse_archive__state") }}
+      
+      - name: actives
+        description: |
+          {{ doc("stg_snowflake_security_monitoring__warehouse_archive__actives") }}
+      
+      - name: suspended
+        description: |
+          {{ doc("stg_snowflake_security_monitoring__warehouse_archive__suspended") }}
+      
+      - name: scaling_policy
+        description: |
+          {{ doc("stg_snowflake_security_monitoring__warehouse_archive__scaling_policy") }}
+      
+      - name: min_cluster_count
+        description: |
+          {{ doc("stg_snowflake_security_monitoring__warehouse_archive__min_cluster_count") }}
+      
+      - name: quiescing
+        description: |
+          {{ doc("stg_snowflake_security_monitoring__warehouse_archive__quiescing") }}
+      
+      - name: failed
+        description: |
+          {{ doc("stg_snowflake_security_monitoring__warehouse_archive__failed") }}
+      
+      - name: size
+        description: |
+          {{ doc("stg_snowflake_security_monitoring__warehouse_archive__size") }}
+      
+      - name: max_cluster_count
+        description: |
+          {{ doc("stg_snowflake_security_monitoring__warehouse_archive__max_cluster_count") }}
+      
+      - name: started_clusters
+        description: |
+          {{ doc("stg_snowflake_security_monitoring__warehouse_archive__started_clusters") }}
+      
+      - name: enable_query_acceleration
+        description: |
+          {{ doc("stg_snowflake_security_monitoring__warehouse_archive__enable_query_acceleration") }}
+      
+      - name: updated_on
+        description: |
+          {{ doc("stg_snowflake_security_monitoring__warehouse_archive__updated_on") }}
+      
+      - name: is_default
+        description: |
+          {{ doc("stg_snowflake_security_monitoring__warehouse_archive__is_default") }}
+      
+      - name: is_current
+        description: |
+          {{ doc("stg_snowflake_security_monitoring__warehouse_archive__is_current") }}
+      
+      - name: resumed_on
+        description: |
+          {{ doc("stg_snowflake_security_monitoring__warehouse_archive__resumed_on") }}
+      
+      - name: type
+        description: |
+          {{ doc("stg_snowflake_security_monitoring__warehouse_archive__type") }}
+      
+      - name: created_on
+        description: |
+          {{ doc("stg_snowflake_security_monitoring__warehouse_archive__created_on") }}
+      
+      - name: auto_resume
+        description: |
+          {{ doc("stg_snowflake_security_monitoring__warehouse_archive__auto_resume") }}
+      
+      - name: resource_monitor
+        description: |
+          {{ doc("stg_snowflake_security_monitoring__warehouse_archive__resource_monitor") }}
+      
+      - name: query_acceleration_max_scale_factor
+        description: |
+          {{ doc("stg_snowflake_security_monitoring__warehouse_archive__query_acceleration_max_scale_factor") }}
+      
+      - name: comment
+        description: |
+          {{ doc("stg_snowflake_security_monitoring__warehouse_archive__comment") }}
+      
+      - name: available
+        description: |
+          {{ doc("stg_snowflake_security_monitoring__warehouse_archive__available") }}
+      
+      - name: queued
+        description: |
+          {{ doc("stg_snowflake_security_monitoring__warehouse_archive__queued") }}
+      
+      - name: run_timestamp
+        description: |
+          {{ doc("stg_snowflake_security_monitoring__warehouse_archive__run_timestamp") }}
+      
