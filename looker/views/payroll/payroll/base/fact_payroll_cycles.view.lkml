@@ -177,6 +177,13 @@ view: fact_payroll_cycles {
     description: "Payroll software vendor integration used in the payroll cycle"
   }
 
+  dimension: is_payspace_active {
+    type: yesno
+    group_label: "Payroll Information"
+    sql: iff(${vendor} = 'PAYSPACE', true, false) ;;
+    description: "TRUE if the cycle vendor is PAYSPACE"
+  }
+
   dimension: payroll_cycle_prm {
     label: "Payroll Cycle PRM"
     type: string

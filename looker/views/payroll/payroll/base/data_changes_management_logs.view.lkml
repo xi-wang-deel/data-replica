@@ -128,7 +128,7 @@ view: data_changes_management_logs {
     sql: ${TABLE}.vendor ;;
   }
 
-  dimension: is_payspace_activated {
+  dimension: is_payspace_active {
     type: yesno
     description: "TRUE for payspace vendor"
     sql: iff(${vendor} = 'PAYSPACE', true, false) ;;
