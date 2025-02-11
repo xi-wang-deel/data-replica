@@ -2,6 +2,8 @@ version: 2
 
 snapshots:
   - name: export__gainsight_profiles_snapshot
+    config:
+      group: customer_success
     description: |
       Data Owner: CS Analytics Engineering      
 
