@@ -13,12 +13,40 @@ with forex as (
         fx_rate,
         conversion_date,
         to_currency,
-        date_trunc(day, conversion_date) = current_date() as is_today_fx,
-        date_trunc(day, conversion_date) = '2023-12-31' as is_2023_eoy_fx
+        date_trunc(day, conversion_date) = current_date() as is_fx_today,
+        date_trunc(day, conversion_date) = '2023-12-31' as is_fx_2023_12,
+        date_trunc(day, conversion_date) = '2024-03-31' as is_fx_2024_03,
+        date_trunc(day, conversion_date) = '2024-06-30' as is_fx_2024_06,
+        date_trunc(day, conversion_date) = '2024-09-30' as is_fx_2024_09,
+        date_trunc(day, conversion_date) = '2024-12-31' as is_fx_2024_12
     from {{ ref('int_forex') }}
     where
-        date_trunc(day, conversion_date) = current_date()
-        or date_trunc(day, conversion_date) = '2023-12-31'
+        from_currency = 'USD' /* Currently, all rates are in USD. This condition is included in case it changes in the future */
+        and (
+            date_trunc(day, conversion_date) = current_date()
+            or date_trunc(day, conversion_date) = '2023-12-31'
+            or date_trunc(day, conversion_date) = '2024-03-31'
+            or date_trunc(day, conversion_date) = '2024-06-30'
+            or date_trunc(day, conversion_date) = '2024-09-30'
+            or date_trunc(day, conversion_date) = '2024-12-31'
+        )
+),
+
+forex_pivot as (
+    select
+    /*
+        Each to_currency should be unique in the forex CTE, this CTE is not aggregating just doing the pivot
+        This pivot aggregates the data so that each row represents a currency and its corresponding rates over time.
+        */
+        to_currency,
+        max(iff(is_fx_today, fx_rate, null)) as todays_fx_rate,
+        max(iff(is_fx_2023_12, fx_rate, null)) as fx_2023_12,
+        max(iff(is_fx_2024_03, fx_rate, null)) as fx_2024_03,
+        max(iff(is_fx_2024_06, fx_rate, null)) as fx_2024_06,
+        max(iff(is_fx_2024_09, fx_rate, null)) as fx_2024_09,
+        max(iff(is_fx_2024_12, fx_rate, null)) as fx_2024_12
+    from forex
+    group by all
 ),
 
 contracts as (
@@ -156,10 +184,17 @@ final as (
         u.payment_amount,
         u.amount,
         u.invoice_amount_usd,
-        round((u.amount / fx.fx_rate), 2) as invoice_amount_usd_todays_fx_rate,
-        fx.fx_rate,
-        round((u.amount / fx_2023.fx_rate), 2) as invoice_amount_usd_fx_2023_eoy,
-        fx_2023.fx_rate as fx_rate_2023_eoy,
+
+        /* Each deposit and refund is calculated using today's exchange rate to determine the current liability. */
+        round((u.amount / fx.todays_fx_rate), 2) as invoice_amount_usd_todays_fx_rate,
+        fx.todays_fx_rate,
+
+        /* Each deposit and refund is also calculated using specific historical exchange rates to determine historical liabilities and compare with NS data.*/
+        round((u.amount / fx.fx_2023_12), 2) as invoice_amount_usd_fx_2023_12,
+        round((u.amount / fx.fx_2024_03), 2) as invoice_amount_usd_fx_2024_03,
+        round((u.amount / fx.fx_2024_06), 2) as invoice_amount_usd_fx_2024_06,
+        round((u.amount / fx.fx_2024_09), 2) as invoice_amount_usd_fx_2024_09,
+        round((u.amount / fx.fx_2024_12), 2) as invoice_amount_usd_fx_2024_12,
         -- Booleans
         u.is_contract_refunded_off_platform,
         u.is_money_received_at_missing,
@@ -170,15 +205,8 @@ final as (
     -- Timestamps
 
     from unioned as u
-        left join forex as fx
-            on
-                u.deposit_currency = fx.to_currency
-                and fx.is_today_fx
-
-        left join forex as fx_2023
-            on
-                u.deposit_currency = fx_2023.to_currency
-                and fx_2023.is_2023_eoy_fx
+        left join forex_pivot as fx
+            on u.deposit_currency = fx.to_currency
 
         inner join contracts as c
             on u.contract_id = c.contract_id
