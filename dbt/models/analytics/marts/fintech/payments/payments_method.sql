@@ -27,6 +27,7 @@ final as (
         -- Strings
         pm.status,
         pm.provider,
+        pm.payment_method,
         pm.client_ref,
         pm.profile_id,
         pm.provider_ref,

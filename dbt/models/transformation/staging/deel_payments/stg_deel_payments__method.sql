@@ -22,6 +22,7 @@ with final as (
         provider_ref,
         method_name,
         client_type,
+        trim(data['selectedMethod'], '"') as payment_method,
         trim(data['originalName'], '"') as original_name,
         trim(data['fullName']::string, '"') as full_name,
         trim(data['addressLine1'], '"') as address_line_1,
@@ -34,7 +35,7 @@ with final as (
         trim(data['bankCountryCode']::string, '"') as bank_country_code,
         trim(data['currency']::string, '"') as currency,
         trim(data['iban']::string, '"') as iban,
-        trim(data['swiftBic']::string, '"') as swift_bic,
+        trim(coalesce(data['swiftBic'], data['bic'])::string, '"') as swift_bic,
 
         -- Numerics
         funds_distribution,

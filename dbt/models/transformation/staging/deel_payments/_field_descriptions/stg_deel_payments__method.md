@@ -54,6 +54,10 @@ The client type. A (client_type, client_ref) pair represents a unique method own
 Original name of entity the method belongs to
 {% enddocs %}
 
+{% docs stg_deel_payments_method__payment_method %}
+Payment method
+{% enddocs %}
+
 {% docs stg_deel_payments_method__full_name %}
 Full name of entity the method belongs to
 {% enddocs %}

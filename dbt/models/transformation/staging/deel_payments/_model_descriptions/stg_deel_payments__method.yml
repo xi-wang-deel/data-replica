@@ -32,6 +32,10 @@ models:
         description: |
           {{ doc("stg_deel_payments_method__provider") }}
 
+      - name: payment_method
+        description: |
+          {{ doc("stg_deel_payments_method__payment_method") }}
+
       - name: client_ref
         description: |
           {{ doc("stg_deel_payments_method__client_ref") }}
