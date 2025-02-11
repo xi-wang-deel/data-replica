@@ -104,18 +104,22 @@ success_plan_enriched_by_entity as (
     select
         spec.*,
         case
+            when lower(spec.success_plan_type) in ('gp', 'embedded payroll') then dge.first_regular_payroll_cycle_generated_at::date
+            when lower(spec.success_plan_type) = 'peo' then dle.first_peo_regular_cycle_start_date::date
+            else spec.closed_date
+        end as actual_go_live_date_corrected,
+        case
             when
                 lower(spec.success_plan_type) in ('core', 'ic', 'eor', 'cor')
-                and spec.closed_date is not null
                 and spec.expected_first_payroll_start_date is not null
-                and spec.closed_date
-                <= dateadd(day, 35, spec.expected_first_payroll_start_date)
+                and actual_go_live_date_corrected is not null
+                and actual_go_live_date_corrected <= dateadd(day, 35, spec.expected_first_payroll_start_date)
                 then true
             when
                 lower(spec.success_plan_type) = 'peo'
                 and spec.expected_first_payroll_start_date is not null
-                and dle.first_peo_regular_cycle_start_date is not null
-                and date_trunc(month, dle.first_peo_regular_cycle_start_date) <= date_trunc(month, spec.expected_first_payroll_start_date)
+                and actual_go_live_date_corrected is not null
+                and date_trunc(month, actual_go_live_date_corrected) <= date_trunc(month, spec.expected_first_payroll_start_date)
                 then true
             when
                 (
@@ -123,20 +127,15 @@ success_plan_enriched_by_entity as (
                     or lower(spec.success_plan_type) = 'embedded payroll'
                 )
                 and spec.expected_first_payroll_start_date is not null
-                and dge.first_regular_payroll_cycle_generated_at is not null
+                and actual_go_live_date_corrected is not null
                 and dge.first_regular_payroll_cycle_completed_at is not null
-                and date_trunc(month, dge.first_regular_payroll_cycle_generated_at) <= date_trunc(month, spec.expected_first_payroll_start_date)
+                and date_trunc(month, actual_go_live_date_corrected) <= date_trunc(month, spec.expected_first_payroll_start_date)
                 then true
             else false
         end as is_completed_on_time,
         -- Compares Initial Expected Go-live to Actual Go-live
         -- For Payroll: Both should be in the same month 
         -- For Core: Actual should be max 35 days after Initial Expected
-        case
-            when lower(spec.success_plan_type) in ('gp', 'embedded payroll') then dge.first_regular_payroll_cycle_generated_at::date
-            when lower(spec.success_plan_type) = 'peo' then dle.first_peo_regular_cycle_start_date::date
-            else spec.closed_date
-        end as actual_go_live_date_corrected,
         datediff(day, spec.active_date, actual_go_live_date_corrected) as days_implementation_completion
 
     from

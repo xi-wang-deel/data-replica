@@ -81,7 +81,7 @@ sp_history as (
     where
         day(partition_date) = 1 -- only consider cases when the reporting date is the 1st of the month (Monthly Commitment Cohort Scope)
         and partition_date <= date_trunc('month', planned_go_live_date)
-        and success_plan_status in ('in progress', 'not started yet', 'not started yet old', 'planned', 'planned old')
+        and lower(success_plan_status) in ('in progress', 'not started yet', 'not started yet old', 'planned', 'planned old')
 
     group by all
 ),
