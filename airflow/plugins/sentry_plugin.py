@@ -111,7 +111,7 @@ class SentryAirflowEventFormatter:
             self.logger.warning("It was ot possible to format Sentry Event title. Skipping.")
             return sentry_event
 
-        sentry_event["exception"]["values"][0]["type"] = f":airflow: Failure on Airflow DAG {dag_id}.{task_id}"
+        sentry_event["exception"]["values"][0]["type"] = f":airflow: Failure on Airflow DAG {dag_id}"
 
         return sentry_event
 
