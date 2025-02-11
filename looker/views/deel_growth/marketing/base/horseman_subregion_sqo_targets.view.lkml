@@ -48,6 +48,7 @@ view: horseman_subregion_sqo_targets {
     type: time
     timeframes: [
       date,
+      day_of_month,
       month,
       month_name,
       quarter,
