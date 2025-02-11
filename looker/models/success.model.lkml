@@ -73,22 +73,6 @@ explore: churn_and_retention {
   }
 }
 
-explore: vitally_objects {
-  label: "CS Leaderboard"
-  view_label: "CS Leaderboard"
-  join: organization {
-    from: dim_organization
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${organization.id} = ${vitally_objects.organization_id} ;;
-  }
-  join: salesforce_users {
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${vitally_objects.assignee_email} = ${salesforce_users.email} ;;
-  }
-}
-
 explore: csat_typeform {
   label: "CSAT Typeform"
   view_label: "CSAT Typeform"
@@ -104,80 +88,6 @@ explore: csat_typeform {
     type: left_outer
     relationship: many_to_one
     sql_on: ${dim_salesforce_user.email} = ${csat_typeform.manager_email} ;;
-  }
-}
-
-explore: vitally_projects_api {
-  label: "Vitally Projects"
-  view_label: "Vitally Projects"
-  join: vitally_tasks_api {
-    view_label: "Vitally Tasks"
-    type: left_outer
-    relationship: one_to_many
-    sql_on: ${vitally_projects_api.project_id} = ${vitally_tasks_api.project_id} ;;
-  }
-  join: csat_typeform {
-    view_label: "CSAT Typeform (Global Payroll ONLY)"
-    type: left_outer
-    relationship: one_to_many
-    sql_on: ${vitally_projects_api.project_org_country_key} = ${csat_typeform.org_country_key}
-      and ${vitally_projects_api.project_category_id} = 'cbdddb48-6774-438f-b6a6-a3256d815e0d' ;;
-  }
-  join: dim_organization {
-    view_label: "Organization"
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${vitally_projects_api.organization_id} = ${dim_organization.id} ;;
-  }
-  join: dim_salesforce_user {
-    from: salesforce_users
-    view_label: "Vitally Project Owner"
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${vitally_projects_api.project_owner_email} = ${dim_salesforce_user.email} ;;
-  }
-  join: dim_salesforce_user__task {
-    from: salesforce_users
-    view_label: "Vitally Task Assignee"
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${vitally_tasks_api.task_assignee_email} = ${dim_salesforce_user__task.email} ;;
-  }
-}
-
-explore: vitally_tasks_api {
-  label: "Vitally Tasks"
-  view_label: "Vitally Tasks"
-  join: dim_organization {
-    view_label: "Organization"
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${vitally_tasks_api.organization_id} = ${dim_organization.id} ;;
-  }
-  join: dim_salesforce_user {
-    view_label: "Vitally Task Assignee"
-    from: salesforce_users
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${vitally_tasks_api.task_assignee_email} = ${dim_salesforce_user.email} ;;
-  }
-}
-
-explore: vitally_notes_api {
-  label: "Vitally Notes"
-  view_label: "Vitally Notes"
-  join: dim_organization {
-    view_label: "Organization"
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${vitally_notes_api.organization_id} = ${dim_organization.id} ;;
-  }
-  join: dim_salesforce_user {
-    from: salesforce_users
-    view_label: "Vitally Note Assignee"
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${vitally_notes_api.note_assignee_email} = ${dim_salesforce_user.email} ;;
   }
 }
 

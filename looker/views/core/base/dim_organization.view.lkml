@@ -1214,13 +1214,6 @@ view: dim_organization {
     sql: ${TABLE}."IS_CHURN" ;;
   }
 
-  dimension: is_organization_churned_vitally {
-    group_label: "2) Organization Booleans"
-    description: "Returns TRUE when an organization has a churned_at value set in Vitally"
-    type: yesno
-    sql: ${TABLE}."IS_ORGANIZATION_CHURNED_VITALLY" ;;
-  }
-
   dimension: is_ea_review_allowed {
     group_label: "2) Organization Booleans"
     type: yesno

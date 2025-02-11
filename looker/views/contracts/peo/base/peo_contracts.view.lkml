@@ -497,41 +497,6 @@ view: peo_contracts {
     description: "Clean and standardised company name from organizations table"
   }
 
-  dimension: poc_profile_id {
-    type: number
-    group_label: "Organization details"
-    sql: ${TABLE}.poc_profile_id ;;
-    description: "Main POC for an account, pulled from the vitally.custom.mainUserPoc field"
-  }
-
-  dimension: poc_email {
-    type: string
-    group_label: "Organization details"
-    sql: ${TABLE}.poc_email ;;
-    description: "Email of an organization POC"
-  }
-
-  dimension: poc_first_name {
-    type: string
-    group_label: "Organization details"
-    sql: ${TABLE}.poc_first_name ;;
-    description: "First name of an organization POC"
-  }
-
-  dimension: poc_last_name {
-    type: string
-    group_label: "Organization details"
-    sql: ${TABLE}.poc_last_name ;;
-    description: "Last name of an organization POC"
-  }
-
-  dimension: poc_phone_number {
-    type: string
-    group_label: "Organization details"
-    sql: ${TABLE}.poc_phone_number ;;
-    description: "Phone number of an organization POC"
-  }
-
   dimension: peo_client_id {
     type: number
     group_label: "Organization details"
