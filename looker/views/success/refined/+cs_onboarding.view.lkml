@@ -100,6 +100,7 @@ view:  +cs_onboarding {
     type: count_distinct
     sql: ${TABLE}.success_plan_id ;;
     description: "Count distinct success plans"
+    value_format_name: decimal_0
     drill_fields: [success_plan_detail*]
   }
 
@@ -108,6 +109,7 @@ view:  +cs_onboarding {
     type: count_distinct
     sql: ${TABLE}.organization_id ;;
     description: "Count distinct organizations"
+    value_format_name: decimal_0
     drill_fields: [organization_detail*]
   }
 
@@ -118,6 +120,23 @@ view:  +cs_onboarding {
     description: "Count distinct extended success plans"
     filters: [is_onboarding_delayed: "yes"]
     drill_fields: [extended_success_plan_detail*]
+  }
+
+  measure: count_success_plan_completed_on_time {
+    group_label: "SP Measures"
+    type: count_distinct
+    sql: ${TABLE}.success_plan_id ;;
+    description: "Count distinct success plans completed on time."
+    filters: [is_completed_on_time: "yes"]
+    value_format_name: decimal_0
+  }
+
+  measure: perc_success_plan_completed_on_time {
+    group_label: "SP Measures"
+    sql: ${count_success_plan_completed_on_time} / nullif(${count_success_plan},0) ;;
+    description: "Percentage of success plans completed on time."
+    drill_fields: [success_plan_completed_on_time_detail*]
+    value_format_name: percent_0
   }
 
   measure: obm_expected_first_paycycle_quantity_product_detail {
@@ -188,6 +207,25 @@ view:  +cs_onboarding {
       current_expected_go_live_date,
       organization_id,
       dim_organization.company_name,
+      avg_days_onboarding_completion,
+      sum_initial_mrr_obm,
+      sum_obm_expected_first_paycycle_quantity
+    ]
+  }
+
+  set: success_plan_completed_on_time_detail {
+    fields: [
+      organization_id,
+      dim_organization.company_name,
+      success_plan_id,
+      success_plan_name,
+      obm,
+      success_plan_type,
+      expected_first_payroll_start_date,
+      current_expected_go_live_date,
+      latest_commitment_month,
+      actual_go_live_corrected_date,
+      is_completed_on_time,
       avg_days_onboarding_completion,
       sum_initial_mrr_obm,
       sum_obm_expected_first_paycycle_quantity

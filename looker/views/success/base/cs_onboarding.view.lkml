@@ -627,11 +627,16 @@
     description: "Go-live date Sales committed to within the Order Form (same as expected_first_payroll_start_date)."
   }
 
-  dimension: latest_commitment_month {
+  dimension_group: latest_commitment {
     group_label: "Success Plan Dates"
-    type: date
+    type: time
+    timeframes: [
+      month,
+      quarter,
+      year
+    ]
     sql: ${TABLE}.latest_commitment_month ;;
-    description: "Latest planned go-live month, as established on the last available 1st day of the month (if status is 'in progress', 'not started yet' or 'planned')."
+    description: "Latest planned go-live month for the success plan, as established on the last available 1st day of the month (if status is 'in progress', 'not started yet' or 'planned')."
   }
 
   dimension_group: actual_go_live_corrected {
