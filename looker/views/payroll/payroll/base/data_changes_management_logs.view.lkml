@@ -128,6 +128,12 @@ view: data_changes_management_logs {
     sql: ${TABLE}.vendor ;;
   }
 
+  dimension: is_payspace_activated {
+    type: yesno
+    description: "TRUE for payspace vendor"
+    sql: iff(${vendor} = 'PAYSPACE', true, false) ;;
+  }
+
   dimension: is_checked_by_prm {
     type: yesno
     description: "Determines if PRM checked new values of such a record"

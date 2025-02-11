@@ -104,6 +104,12 @@ view: dim_payroll_employments {
     description: "Vendor software where the contract was synced"
   }
 
+  dimension: is_payspace_actived {
+    type: yesno
+    sql: iff(${vendor} = 'payspace', true, false) ;;
+    description: "TRUE if the vendor is PAYSPACE"
+  }
+
   dimension: eor_pay_day {
     type: number
     sql: ${TABLE}.eor_pay_day ;;
