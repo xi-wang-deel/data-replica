@@ -34,6 +34,8 @@ include: "/looker/views/fintech/payments/*/*fact_payment_statement_fx_fees_compa
 
 include: "/looker/views/onboarding/*/*dim_public_files.view.lkml"
 
+include: "/looker/views/mobility/mobility_cases/*/*dim_mobility_revenue_breakdown.view.lkml"
+
 include: "/looker/views/reporting/revenue_reconciliation/*/*netsuite_transaction_lines.view.lkml"
 include: "/looker/views/reporting/revenue_reconciliation/*/*revenue_reconciliation.view.lkml"
 
@@ -229,7 +231,7 @@ explore: revenues {
 
   join: contracts {
     from: dim_contracts
-    fields: [contracts.status, contracts.is_shielded, contracts.ic_is_premium_active, contracts.contract_type, contracts.admin_dash_link, contracts.worker_profile_id]
+    fields: [contracts.status, contracts.is_shielded, contracts.ic_is_premium_active, contracts.contract_type, contracts.admin_dash_link, contracts.worker_profile_id, contracts.job_title_group]
     type: left_outer
     relationship: many_to_one
     sql_on: ${revenues.contract_id} = ${contracts.contract_id} ;;
@@ -284,6 +286,13 @@ explore: revenues {
             and ${fx_fees_comparison.standard_exchange_fee} > 0
             and ${revenue_stream.revenue_category} = 'Fintech invoice'
             and ${revenue_stream.revenue_stream} = 'fxPayinSpread';;
+  }
+
+  join: dim_mobility_revenue_breakdown {
+    view_label: "Immigration Revenue Breakdown"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${revenues.invoice_id} = ${dim_mobility_revenue_breakdown.invoice_id} ;;
   }
 }
 

@@ -14,6 +14,7 @@ include: "/looker/views/core/*/*dim_organization.view.lkml"
 include: "/looker/views/core/*/*dim_profile.view.lkml"
 include: "/looker/views/core/*/*fact_invoices.view.lkml"
 include: "/looker/views/core/*/*dim_contracts.view.lkml"
+include: "/looker/views/core/*/*dim_team.view.lkml"
 include: "/looker/views/core/*/*metrics_onboarding__product_org_daily.view.lkml"
 include: "/looker/views/core/*/*dim_organization_settings.view.lkml"
 include: "/looker/views/core/utilities/*/*dim_country.view.lkml"
@@ -460,83 +461,53 @@ explore: fact_form_builder_forms {
   }
 }
 
-explore: immigration_revenues {
-  from: revenues
-  label: "Immigration Revenues"
-  view_label: "Revenues"
-
-  join: revenue_stream {
-    from: dim_revenue_stream
-    view_label: "Revenue Streams"
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${immigration_revenues.revenue_stream_id} = ${revenue_stream.revenue_stream_id} ;;
-  }
+explore: immigration_charges {
+  from: rpt_mobility_report_type_charges
+  label: "Immigration Charges"
+  view_label: "Immigration Charges"
 
   join: dim_mobility_revenue_breakdown {
     view_label: "Immigration Revenue Breakdown"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${immigration_revenues.invoice_id} = ${dim_mobility_revenue_breakdown.invoice_id} ;;
+    sql_on: ${immigration_charges.invoice_id} = ${dim_mobility_revenue_breakdown.invoice_id} ;;
   }
+
+  join: fact_mobility_cases {
+    view_label: "Immigration Cases"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_mobility_revenue_breakdown.case_id} = ${fact_mobility_cases.case_id} ;;
+  }
+
+  join: fact_invoices {
+    view_label: "Invoices"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${immigration_charges.invoice_id} = ${fact_invoices.invoice_id} ;;
+  }
+
+  join: team {
+    from:  dim_team
+    view_label: "Team"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${team.team_id} = ${fact_invoices.team_id} ;;
+   }
 
   join: dim_contracts {
     view_label: "Contracts"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${immigration_revenues.contract_id} = ${dim_contracts.contract_id} ;;
-  }
-
-  join: dim_country {
-    view_label: "Country"
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${dim_mobility_revenue_breakdown.revenue_country} = ${dim_country.alpha_2} ;;
+    sql_on: ${fact_invoices.contract_id} = ${dim_contracts.contract_id} ;;
   }
 
   join: dim_organization {
-    view_label: "Organization"
+    view_label: "Organizations"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${immigration_revenues.organization_id} = ${dim_organization.organization_id} ;;
+    sql_on: ${dim_contracts.organization_id} = ${dim_organization.organization_id} ;;
   }
-
-  join: salesforce_accounts {
-    view_label: "Salesforce Accounts"
-    type:  left_outer
-    relationship: one_to_one
-    sql_on:  ${dim_organization.account_id} = ${salesforce_accounts.account_id};;
-  }
-
-  join: mobility_consultant {
-    from:  salesforce_users
-    view_label: "Salesforce Mobility Consultant"
-    type:  left_outer
-    relationship: one_to_many
-    sql_on: ${salesforce_accounts.account_mobility_solutions_consultant_id} = ${mobility_consultant.user_id};;
-  }
-
-  join: fact_mobility_cases {
-    view_label: "Cases"
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${dim_mobility_revenue_breakdown.case_id} = ${fact_mobility_cases.case_id};;
-  }
-
-  join: fact_mobility_processes {
-    view_label: "Processes"
-    type: left_outer
-    relationship: one_to_many
-    sql_on: ${fact_mobility_cases.case_id} = ${fact_mobility_processes.case_id};;
-  }
-
-  join: rpt_mobility_report_type_charges {
-    view_label: "Additional Charges"
-    type: full_outer
-    relationship: many_to_many
-    sql_on: ${immigration_revenues.invoice_id} = ${rpt_mobility_report_type_charges.invoice_id} ;;
-  }
-
 }
 
 
