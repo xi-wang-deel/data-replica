@@ -51,14 +51,14 @@ view: metrics_engage__bu_product_org_daily {
   }
 
   dimension: business_unit {
-    group_label: "Core"
+    group_label: "Core Metrics"
     type: string
     sql: ${TABLE}.business_unit ;;
     description: "The business unit to which the organization belongs"
   }
 
   dimension: primary_product_code {
-    group_label: "Core"
+    group_label: "Core Metrics"
     type: string
     sql: ${TABLE}.primary_product_code ;;
     description: "The primary product code of the product. Mapping done via seed (search_keywords_business_units_product_code_mapping)"
@@ -85,8 +85,15 @@ view: metrics_engage__bu_product_org_daily {
     description: "The status of the Deel Engage Learning product for the organization"
   }
 
+  dimension: engage_survey_status {
+    group_label: "Status"
+    type: string
+    sql: ${TABLE}.engage_survey_status ;;
+    description: "The status of the Deel Engage Survey product for the organization"
+  }
+
   dimension: is_deel_engage_enabled {
-    group_label: "Core"
+    group_label: "Core Metrics"
     type: yesno
     sql: ${TABLE}.is_deel_engage_enabled ;;
     description: "Indicates whether the Deel Engage product is enabled for the organization"
@@ -205,14 +212,14 @@ view: metrics_engage__bu_product_org_daily {
   }
 
   dimension: total_active_worker_users_count {
-    group_label: "Core"
+    group_label: "Core Metrics"
     type: number
     sql: ${TABLE}.total_active_worker_users_count ;;
     description: "The total number of active workers within Deel Engage"
   }
 
   dimension: pricing_plan_fee {
-    group_label: "Core"
+    group_label: "Core Metrics"
     type: number
     sql: ${TABLE}.pricing_plan_fee ;;
     description: "The pricing for Deel Engage in dollars"
@@ -224,6 +231,7 @@ view: metrics_engage__bu_product_org_daily {
  ###### ###### ###### ######
 
   measure: count_organization_id {
+    group_label: "Core Metrics"
     group_item_label: "Count of distinct organization id"
     type: count_distinct
     sql: ${TABLE}.organization_id ;;

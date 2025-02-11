@@ -174,7 +174,7 @@ explore: dim_deel_engage_companies {
   }
 
   join: form_submission_scopes {
-    view_label: "Form Submission Scopes"
+    view_label: "Survey Form Submission Scopes"
     from: dim_deel_engage_form_submission_scopes
     type: inner
     relationship: one_to_many
@@ -182,7 +182,7 @@ explore: dim_deel_engage_companies {
   }
 
   join: form_submissions {
-    view_label: "Form Submissions"
+    view_label: "Survey Form Submissions"
     from: dim_deel_engage_form_submissions
     type: inner
     relationship: many_to_one
@@ -190,7 +190,7 @@ explore: dim_deel_engage_companies {
   }
 
   join: answers {
-    view_label: "Answers"
+    view_label: "Survey Answers"
     from: dim_deel_engage_answers
     type: inner
     relationship: many_to_many
@@ -198,7 +198,7 @@ explore: dim_deel_engage_companies {
   }
 
   join: questions {
-    view_label: "Questions"
+    view_label: "Survey Questions"
     from: dim_deel_engage_questions
     type: inner
     relationship: many_to_one
@@ -206,7 +206,7 @@ explore: dim_deel_engage_companies {
   }
 
   join: answer_option_answers {
-    view_label: "Answer Options Answer"
+    view_label: "Survey Answer Options Answer"
     from: dim_deel_engage_answer_option_answers
     type: left_outer
     relationship: one_to_many
@@ -214,7 +214,7 @@ explore: dim_deel_engage_companies {
   }
 
   join: answer_options {
-    view_label: "Answer Options"
+    view_label: "Survey Answer Options"
     from: dim_deel_engage_answer_options
     type: left_outer
     relationship: many_to_one
@@ -222,7 +222,7 @@ explore: dim_deel_engage_companies {
   }
 
   join: form_submissions_users {
-    view_label: "Form Submissions Users"
+    view_label: "Survey Form Submissions Users"
     from: dim_deel_engage_form_submissions
     type: left_outer
     relationship: one_to_many
@@ -239,7 +239,7 @@ explore: dim_deel_engage_companies {
   }
 
   join: feedback_cycles {
-    view_label: "Review Cyles"
+    view_label: "Performance Review Cyles"
     from: dim_deel_engage_feedback_cycle_task_hierarchy
     type: left_outer
     relationship: one_to_many
@@ -247,7 +247,7 @@ explore: dim_deel_engage_companies {
   }
 
   join: feedback_cyles_assignments {
-    view_label: "Review Cyles"
+    view_label: "Performance Review Cyles Assignments"
     from: dim_deel_engage_feedback_cycle_task_hierarchy
     type: left_outer
     relationship: many_to_many
@@ -255,7 +255,7 @@ explore: dim_deel_engage_companies {
   }
 
   join: feedbacks {
-    view_label: "Reviews"
+    view_label: "Performance Reviews"
     from: dim_deel_engage_feedback_cycle_task_feedbacks
     type: left_outer
     relationship: many_to_many
@@ -271,7 +271,7 @@ explore: dim_deel_engage_companies {
   }
 
   join: goals {
-    view_label: "Goals"
+    view_label: "Performance Goals"
     from: dim_deel_engage_goals
     type: left_outer
     relationship: one_to_many
@@ -279,7 +279,7 @@ explore: dim_deel_engage_companies {
   }
 
   join: goal_assignments {
-    view_label: "Goals Assignments"
+    view_label: "Performance Goals Assignments"
     from: dim_deel_engage_goal_reports
     type: left_outer
     relationship: many_to_many
@@ -287,7 +287,7 @@ explore: dim_deel_engage_companies {
   }
 
   join: goal_reports {
-    view_label: "Goals Reports"
+    view_label: "Performance Goals Reports"
     from: dim_deel_engage_goal_reports
     type: left_outer
     relationship: one_to_many
@@ -295,7 +295,7 @@ explore: dim_deel_engage_companies {
   }
 
   join: goal_report_assignments {
-    view_label: "Goals Reports"
+    view_label: "Performance Goals Reports Assignments"
     from: dim_deel_engage_goal_reports
     type: left_outer
     relationship: many_to_many
@@ -303,7 +303,7 @@ explore: dim_deel_engage_companies {
   }
 
   join: goal_status {
-    view_label: "Goals Status"
+    view_label: "Performance Goals Status"
     from: dim_deel_engage_goal_statuses
     type: left_outer
     relationship: one_to_many
@@ -311,7 +311,7 @@ explore: dim_deel_engage_companies {
   }
 
   join: goal_status_assignments {
-    view_label: "Goals Status"
+    view_label: "Performance Goals Status Assignments"
     from: dim_deel_engage_goal_statuses
     type: left_outer
     relationship: many_to_many

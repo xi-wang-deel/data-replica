@@ -165,7 +165,7 @@ view: +metrics_engage__bu_product_org_daily {
 
 
   measure: count_active_worker_users_count {
-    group_label: "Overall"
+    group_label: "Core Metrics"
     label: "Workers"
     type: sum_distinct
     sql: ${TABLE}.total_active_worker_users_count ;;
@@ -173,7 +173,7 @@ view: +metrics_engage__bu_product_org_daily {
   }
 
   measure: count_learning_status {
-    group_label: "Overall"
+    group_label: "Core Metrics"
     label: "Learning Enabled Organizations"
     type: count_distinct
     sql: CASE WHEN ${TABLE}.engage_learning_status = 'activated' THEN ${TABLE}.organization_id ELSE NULL END ;;
@@ -181,7 +181,7 @@ view: +metrics_engage__bu_product_org_daily {
   }
 
   measure: count_performance_orgs {
-    group_label: "Core"
+    group_label: "Core Metrics"
     label: "Performance Enabled Organizations"
     type: count_distinct
     sql: CASE WHEN ${TABLE}.engage_performance_status = 'activated' THEN ${TABLE}.organization_id ELSE NULL END ;;
@@ -189,15 +189,23 @@ view: +metrics_engage__bu_product_org_daily {
   }
 
   measure: count_career_orgs {
-    group_label: "Core"
+    group_label: "Core Metrics"
     label: "Career Enabled Organizations"
     type: count_distinct
     sql: CASE WHEN ${TABLE}.engage_career_status = 'activated' THEN ${TABLE}.organization_id ELSE NULL END ;;
     description: "The total number of Deel Engage Career enabled organizations"
   }
 
+  measure: count_survey_orgs {
+    group_label: "Core Metrics"
+    label: "Survey Enabled Organizations"
+    type: count_distinct
+    sql: CASE WHEN ${TABLE}.engage_survey_status = 'activated' THEN ${TABLE}.organization_id ELSE NULL END ;;
+    description: "The total number of Deel Engage Survey enabled organizations"
+  }
+
   measure: count_engage_enabled_organizations{
-    group_label: "Core"
+    group_label: "Core Metrics"
     label: "Enabled Organizations"
     type: count_distinct
     sql: CASE WHEN ${TABLE}.is_deel_engage_enabled = TRUE then ${TABLE}.organization_id ELSE NULL END ;;
