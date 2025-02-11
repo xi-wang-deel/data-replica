@@ -19,6 +19,7 @@ include: "/looker/views/core/*/*churn_and_retention.view.lkml"
 include: "/looker/views/core/utilities/*/*dim_country.view.lkml"
 
 include: "/looker/views/deel_growth/salesforce/*/*salesforce_users.view.lkml"
+include: "/looker/views/deel_growth/salesforce/*/*salesforce_opportunities.view.lkml"
 include: "/looker/views/deel_growth/salesforce/*/*customer_success_manager.view.lkml"
 
 
@@ -278,7 +279,7 @@ explore: cs_activity_monthly {
 }
 
 explore: cs_onboarding {
-  description: "Note: Using fields from 1.7. Entity Documents may impact the accuracy of certain metrics. Please avoid using fields from this view."
+  description: "Note: Using fields from views with the warning sign (⚠️) may impact the accuracy of certain metrics. Please avoid using fields from this view."
   label: "[IN DEVELOPMENT] CS Onboarding"
   view_label: ">> 1.0. CS Onboarding"
   join: dim_organization {
@@ -322,7 +323,7 @@ explore: cs_onboarding {
   }
 
   join: fact_legal_entity_document_requests {
-    view_label: "1.7. Entity Documents️ ⛔ (check explore description)"
+    view_label: "9.9. Entity Documents️ (⚠️ warning: changes granularity - check explore description ⚠️))"
     type: left_outer
     relationship: many_to_many
     sql_on: ${cs_onboarding.entity_id} = ${fact_legal_entity_document_requests.legal_entity_id} ;;
@@ -331,6 +332,7 @@ explore: cs_onboarding {
 
 explore: cs_tech_stack {
   label: "[IN DEVELOPMENT] CS Tech Stack"
+  description: "Note: Using fields from views with the warning sign (⚠️) may impact the accuracy of certain metrics. Please avoid using fields from this view."
   view_label: ">> 1.0. CS Tech Stack"
 }
 

@@ -23,7 +23,13 @@ view: +cs_tech_stack {
 #########################
 
 #{
-
+  dimension: day_after_reporting_date {
+    label: "Day After Reporting Date"
+    description: "Day after Reporting Date"
+    sql: dateadd(day,1,${reporting_date}) ;;
+    type: date
+    hidden: yes
+  }
 #}
 
 ##################
