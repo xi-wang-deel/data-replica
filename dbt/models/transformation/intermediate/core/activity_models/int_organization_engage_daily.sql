@@ -169,25 +169,25 @@ deel_engage_career_competencies as ( -- count of total competencies on career pa
     group by companies.deel_organization_id, competencies.created_at::date
 ),
 
-completed_feedback_cycles as ( -- fetching all completed feedback cycles
+published_feedback_cycles as ( -- fetching all published feedback cycles
     select
         feedback_cycle_id,
         company_id,
-        feedback_cycle_completed_at
+        feedback_cycle_published_at
     from {{ ref('int_deel_engage_feedback_cycle_task_hierarchy') }}
-    where is_feedback_cycle_completed
+    where feedback_cycle_published_at is not null
     group by all
 ),
 
-deel_engage_performance_completed_feedback_cycles as ( -- count of completed performance feedback cycles
+deel_engage_performance_published_feedback_cycles as ( -- count of published performance feedback cycles
     select
         companies.deel_organization_id as organization_id,
-        completed_feedback_cycles.feedback_cycle_completed_at::date as completed_date,
-        count(completed_feedback_cycles.feedback_cycle_id) as count_performance_feedback_cycles
-    from completed_feedback_cycles
+        published_feedback_cycles.feedback_cycle_published_at::date as completed_date,
+        count(published_feedback_cycles.feedback_cycle_id) as count_performance_feedback_cycles
+    from published_feedback_cycles
         inner join {{ ref('stg_deel_engage__companies') }} as companies
-            on completed_feedback_cycles.company_id = companies.company_id
-    group by companies.deel_organization_id, completed_feedback_cycles.feedback_cycle_completed_at::date
+            on published_feedback_cycles.company_id = companies.company_id
+    group by companies.deel_organization_id, published_feedback_cycles.feedback_cycle_published_at::date
 
 ),
 
@@ -610,7 +610,7 @@ final as (
             on
                 joined_data_spine.reporting_date = fb_cycle_report.created_date
                 and joined_data_spine.organization_id = fb_cycle_report.organization_id
-        left join deel_engage_performance_completed_feedback_cycles as completed_fb_cycles
+        left join deel_engage_performance_published_feedback_cycles as completed_fb_cycles
             on
                 joined_data_spine.reporting_date = completed_fb_cycles.completed_date
                 and joined_data_spine.organization_id = completed_fb_cycles.organization_id
