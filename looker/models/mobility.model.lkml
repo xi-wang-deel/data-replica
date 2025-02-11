@@ -174,7 +174,7 @@ explore:  deel_mobility_visa_applicants {
     view_label: "SP Salesforce Mobility Consultant"
     type:  left_outer
     relationship: one_to_many
-    sql_on: ${salesforce_accounts.mobility_solutions_consultant_id} = ${mobility_consultant.user_id};;
+    sql_on: ${salesforce_accounts.account_mobility_solutions_consultant_id} = ${mobility_consultant.user_id};;
   }
 
   join: zendesk_requester {
@@ -513,7 +513,7 @@ explore: immigration_revenues {
     view_label: "Salesforce Mobility Consultant"
     type:  left_outer
     relationship: one_to_many
-    sql_on: ${salesforce_accounts.mobility_solutions_consultant_id} = ${mobility_consultant.user_id};;
+    sql_on: ${salesforce_accounts.account_mobility_solutions_consultant_id} = ${mobility_consultant.user_id};;
   }
 
   join: fact_mobility_cases {

@@ -22,6 +22,12 @@ view: salesforce_opportunities {
     sql: ${TABLE}.opportunity_hr_solutions_consultant_id ;;
   }
 
+  dimension: opportunity_mobility_solutions_consultant_id {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}.opportunity_mobility_solutions_consultant_id ;;
+  }
+
   dimension: method_of_booking {
     description: "The field allows tracking which method was used to book the demo that generated the opportunity, in order to be able to check and measure success across each channel, enabling sequence optimizations.
     Mandatory since October 2024.
