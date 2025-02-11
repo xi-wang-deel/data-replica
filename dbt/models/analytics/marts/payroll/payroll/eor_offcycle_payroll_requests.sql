@@ -26,6 +26,9 @@ anytime_payroll_fees as (
         total_usd as anytime_payroll_fee_usd
     from {{ ref('int_hourly_report') }}
     where type = 'anytime_payroll_fee'
+    qualify row_number() over (partition by invoice_id, type order by created_at desc) = 1
+    --temporarily fix, payroll team is addressing this one
+    --https://letsdeel.slack.com/archives/C08CRSE8JAW/p1739279281098519
 ),
 
 payment_request as (
