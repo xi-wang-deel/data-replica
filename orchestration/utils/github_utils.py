@@ -275,7 +275,7 @@ def get_pr_owner_slack_id(repo_name: str = REPO, pr_number: str = PR_NUMBER) -> 
             select
                 user_id,
                 replace(email, 'letsdeel.com', 'deel.com') as deel_email,
-            from raw.github.user_email
+            from transformation.stg_github.stg_github_deel__github_user_email
             where
                 (split_part(email, '@', 2) = 'deel.com' or split_part(email, '@', 2) = 'letsdeel.com')
             qualify row_number() over(partition by user_id order by _fivetran_synced) = 1
@@ -286,16 +286,17 @@ def get_pr_owner_slack_id(repo_name: str = REPO, pr_number: str = PR_NUMBER) -> 
                 u.login,
                 replace(main.email, 'letsdeel.com', 'deel.com') as email,
                 deel_domain.deel_email
-            from raw.github.user_email main
-            join raw.github.user u on u.id = main.user_id
+            from transformation.stg_github.stg_github_deel__github_user_email main
+            join transformation.stg_github.stg_github_deel__github_user u on u.user_id = main.user_id
             join deel_domain on deel_domain.user_id = main.user_id
         )
         ,base as (
             select
                 github.login,
-                slack.id as slack_id,
+                slack.slack_user_id as slack_id,
             from github
-            left join raw.slack.users slack on slack.profile_email = github.deel_email
+            left join transformation.stg_slack_deel.stg_slack_deel__users slack
+                on slack.profile_email = github.deel_email
         )
         select
             slack_id

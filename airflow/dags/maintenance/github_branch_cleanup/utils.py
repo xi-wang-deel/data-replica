@@ -76,7 +76,7 @@ def get_slack_users(branches: list[Dict], is_warning: bool, **context):
             select
                 user_id,
                 replace(email, 'letsdeel.com', 'deel.com') as deel_email,
-            from raw.github.user_email
+            from transformation.stg_github.stg_github_deel__github_user_email
             where
                 (split_part(email, '@', 2) = 'deel.com' or split_part(email, '@', 2) = 'letsdeel.com')
             qualify row_number() over(partition by user_id order by _fivetran_synced) = 1
@@ -86,7 +86,7 @@ def get_slack_users(branches: list[Dict], is_warning: bool, **context):
                 main.user_id,
                 replace(main.email, 'letsdeel.com', 'deel.com') as email,
                 deel_domain.deel_email
-            from raw.github.user_email main
+            from transformation.stg_github.stg_github_deel__github_user_email as main
             join deel_domain on deel_domain.user_id = main.user_id
         )
         select

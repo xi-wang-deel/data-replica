@@ -4,27 +4,26 @@ with documented_explores as (
         explore_label,
         explore_model
     from
-        transformation.stg_google_sheets_deel.stg_google_sheets_deel__looker_explores_documentation
+        transformation.stg_google_sheets_deel.stg_google_sheets_deel__looker_explores_documentation --noqa
 ),
 
 production_looker_explores as (
     select
-    lower(lookml_model_name) as explore_model,
-    name as explore_name,
-    label as explore_label
+        explore_name,
+        explore_label,
+        lower(model_name) as explore_model
 
-from
-    raw.looker.lookml_model_explore
-where _fivetran_deleted = false
+    from transformation.stg_looker_deel.stg_looker_deel__model_explores
+
 )
 
-select
-    p.*
+select p.*
 
 from
     production_looker_explores as p
-    left join documented_explores as d
-        on d.explore_model = p.explore_model
-            and d.explore_name = p.explore_name
-            and d.explore_label = p.explore_label
+left join documented_explores as d
+    on
+        p.explore_model = d.explore_model
+        and p.explore_name = d.explore_name
+        and p.explore_label = d.explore_label
 where d.explore_model is null
