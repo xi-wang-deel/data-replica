@@ -1,8 +1,8 @@
 with base as (
     select
         created_at,
-        id
-    from raw.zendesk_support.ticket
+        ticket_id
+    from transformation.stg_zendesk_support.stg_zendesk_support_deel__tickets
     where via_channel in ('native_messaging', 'sunshine_conversations_api', 'chat')
     and date_trunc
     ('hour', created_at) = date_trunc('hour', current_timestamp) - interval '2 hour'

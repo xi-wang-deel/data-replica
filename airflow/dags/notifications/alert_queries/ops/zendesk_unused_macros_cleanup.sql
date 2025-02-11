@@ -3,8 +3,8 @@ select
     macro_id,
     count(*) as total_times_used_last_30_days
 from
-raw.zendesk_support.ticket_macro_reference
-where created >= dateadd(day, -30, current_date)
+transformation.stg_zendesk_support.stg_zendesk_support_deel__ticket_macro_reference
+where created_at >= dateadd(day, -30, current_date)
 group by  1
 having total_times_used_last_30_days > 0
 
@@ -12,19 +12,19 @@ having total_times_used_last_30_days > 0
 
 final as (
 select
-    m.id as macro_id,
-    m.title as macro_title,
-    m.description as macro_description,
+    m.macro_id,
+    m.macro_title,
+    m.macro_description,
     m.created_at,
     m.updated_at,
-    m.url as macro_url,
+    m.macro_url,
     iff(b.total_times_used_last_30_days is null, true, false) as was_unused_in_last_30_days,
     iff(b.total_times_used_last_30_days is null, 0, b.total_times_used_last_30_days) as total_times_used_in_last_30_days
 from
-raw.zendesk_support.macro as m
+transformation.stg_zendesk_support.stg_zendesk_support_deel__ticket_macro as m
 left join base as b
-    on m.id = b.macro_id
-where m.active = true
+    on m.macro_id = b.macro_id
+where m.is_active = true
 
 )
 

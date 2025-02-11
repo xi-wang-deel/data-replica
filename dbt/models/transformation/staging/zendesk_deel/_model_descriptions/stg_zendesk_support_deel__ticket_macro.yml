@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: stg_zendesk_support_deel__ticket_macro
+    config:
+      group: customer_success
+    description: |
+      Data Owner: Javier Gamboa, CX Data
+
+      Slack Channel ID: C0514AZSN9Z
+
+      OPS Owner: Lolu Olaoye (jesuloluwa@deel.com)
+
+    columns:
+      - name: macro_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: macro_title
+      - name: macro_description
+      - name: created_at
+      - name: updated_at
+      - name: macro_url
+      - name: is_active
