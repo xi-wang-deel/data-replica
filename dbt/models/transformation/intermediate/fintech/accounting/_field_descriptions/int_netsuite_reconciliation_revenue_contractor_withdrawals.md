@@ -4,11 +4,7 @@
 NetSuite journal entry id
 {% enddocs %}
 
-{% docs int_netsuite_reconciliation_revenue_contractor_withdrawals__ns_reconciliation_id %}
-NS reconciliation_id
-{% enddocs %}
-
-{% docs int_netsuite_reconciliation_revenue_contractor_withdrawals__tms_reconciliation_id %}
+{% docs int_netsuite_reconciliation_revenue_contractor_withdrawals__reconciliation_id %}
 Treasury reconciliation id
 {% enddocs %}
 
@@ -74,4 +70,108 @@ TMS transaction created at
 
 {% docs int_netsuite_reconciliation_revenue_contractor_withdrawals__withdrawal_created_at %}
 Date of withdrawal, as per platfrom
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_revenue_contractor_withdrawals__payout_variable_lc %}
+Sum of revenue amounts (pay-out variable + exchange variable) in local currency
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_revenue_contractor_withdrawals__payout_variable_usd %}
+Sum of revenue amounts (pay-out variable + exchange variable) in USD
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_revenue_contractor_withdrawals__payout_fixed_lc %}
+Fixed revenue amount (Payout fixed + exchange fixed) in local currency
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_revenue_contractor_withdrawals__payout_fixed_usd %}
+Fixed revenue amount (Payout fixed + exchange fixed) in USD
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_revenue_contractor_withdrawals__payout_fx_spread_lc %}
+FX spread revenue (Pay-out spread) in local currency
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_revenue_contractor_withdrawals__payout_fx_spread_usd %}
+FX spread revenue (Pay-out spread) in USD
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_revenue_contractor_withdrawals__payout_cross_border_lc %}
+FX spread revenue (Pay-out cross-boarder) in local currency
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_revenue_contractor_withdrawals__payout_cross_border_usd %}
+FX spread revenue (Pay-out cross-boarder) in USD
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_revenue_contractor_withdrawals__ns_payout_variable_lc %}
+Netsuite Variable revenue in local currency (account_number = 400018)
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_revenue_contractor_withdrawals__ns_payout_variable_usd %}
+NS Variable revenue in USD (account_number = 400018)
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_revenue_contractor_withdrawals__ns_payout_fixed_lc %}
+NS Fixed revenue in local currency (account_number = 400017)
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_revenue_contractor_withdrawals__ns_payout_fixed_usd %}
+NS Fixed revenue in USD  (account_number = 400017)
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_revenue_contractor_withdrawals__ns_payout_fx_spread_lc %}
+Netsuite FX spread revenue in local currency (account_number = 400009)
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_revenue_contractor_withdrawals__ns_payout_fx_spread_usd %}
+Netsuite FX spread revenue in USD (account_number = 400009)
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_revenue_contractor_withdrawals__ns_payout_cross_border_lc %}
+Netsuite Cross-border revenue in local currency (account_number = 400011)
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_revenue_contractor_withdrawals__ns_payout_cross_border_usd %}
+Netsuite Cross-border revenue in USD (account_number = 400011)
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_revenue_contractor_withdrawals__diff_payout_variable_usd %}
+Difference in USD between Netsuite and withdrawal variable revenues
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_revenue_contractor_withdrawals__diff_payout_fixed_usd %}
+Difference in USD between the fixed revenue reported in Netsuite and that from withdrawals
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_revenue_contractor_withdrawals__diff_payout_fx_spread_usd %}
+Difference in USD for FX spread revenue between Netsuite and withdrawals
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_revenue_contractor_withdrawals__diff_payout_cross_border_usd %}
+Difference in USD for cross-border revenue between Netsuite and withdrawals
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_revenue_contractor_withdrawals__is_variable_amount_consistent %}
+Boolean flag indicating if the absolute difference in Variable Payout is below 1
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_revenue_contractor_withdrawals__is_fixed_amount_consistent %}
+Boolean flag indicating if the absolute difference in Fixed Payout is below 1
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_revenue_contractor_withdrawals__is_fx_spread_amount_consistent %}
+Boolean flag indicating if the absolute difference in FX spread is below 1
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_revenue_contractor_withdrawals__is_cross_border_amount_consistent %}
+Boolean flag indicating if the absolute difference in cross boarder is below 1
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_revenue_contractor_withdrawals__is_all_gl_amount_consistent %}
+Aggregate boolean that is true when all individual general ledgers revenue differences (variable, fixed, FX spread, and cross-border) are within acceptable limits (i.e., below 1 USD).
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_revenue_contractor_withdrawals__is_match_amount_consistent %}
+Boolean flag that verifies if the overall revenue consistency aligns with the aggregated GL consistency, ensuring both checks are in agreement.
 {% enddocs %}
