@@ -116,6 +116,14 @@ Revenue revenue_category = 'Mobility' realized by deel, in LC
 Revenue revenue_category = 'Mobility' realized by deel, in USD
 {% enddocs %}
 
+{% docs int_fintech_child_invoices__peo_fee_lc %}
+Revenue revenue_category = 'PEO Revenues' realized by deel, in LC
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__peo_fee_usd %}
+Revenue revenue_category = 'PEO Revenues' realized by deel, in USD
+{% enddocs %}
+
 {% docs int_fintech_child_invoices__other_eor_revenue_lc %}
 Revenue revenue_category = 'EOR' -  eor_management_fee (9) realized by deel, in LC 
 {% enddocs %}

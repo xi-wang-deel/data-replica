@@ -70,6 +70,8 @@ select
     payment_from_client_balance_usd,
     overpayment_from_client_balance,
     overpayment_from_client_balance_usd,
+    eor_funding_from_client_balance,
+    eor_funding_from_client_balance_usd,
     fee_credit_applied,
     fee_credit_applied_usd,
     net_payment_amount,

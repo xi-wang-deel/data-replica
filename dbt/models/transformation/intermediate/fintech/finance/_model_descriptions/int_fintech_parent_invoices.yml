@@ -272,6 +272,14 @@ models:
         description: |
           {{ doc("int_fintech_parent_invoices__overpayment_from_client_balance") }}
 
+      - name: eor_funding_from_client_balance
+        description: |
+          {{ doc("int_fintech_parent_invoices__eor_funding_from_client_balance") }}
+
+      - name: eor_funding_from_client_balance_usd
+        description: |
+          {{ doc("int_fintech_parent_invoices__eor_funding_from_client_balance_usd") }}          
+
       - name: fee_credit_applied
         description: |
           {{ doc("int_fintech_parent_invoices__fee_credit_applied") }}

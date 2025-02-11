@@ -103,6 +103,8 @@ with final as (
         us_payroll_fee_usd,
         mobility_fee_lc,
         mobility_fee_usd,
+        peo_fee_lc,
+        peo_fee_usd,
         travel_insurance_revenue_lc,
         travel_insurance_revenue_usd,
         wework_access_fee_revenue_lc,

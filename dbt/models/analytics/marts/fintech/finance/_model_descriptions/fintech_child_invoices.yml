@@ -404,6 +404,14 @@ models:
         description: |
           {{ doc("int_fintech_child_invoices__mobility_fee_usd") }}
 
+      - name: peo_fee_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__peo_fee_lc") }}
+
+      - name: peo_fee_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__peo_fee_usd") }}
+
       - name: contractor_saas_fees_revenue_lc
         description: |
           {{ doc("int_fintech_child_invoices__contractor_saas_fees_revenue_lc") }}

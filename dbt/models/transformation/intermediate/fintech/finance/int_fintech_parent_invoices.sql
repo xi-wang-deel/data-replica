@@ -143,12 +143,14 @@ base_client_balance_transactions as (/* Invoice payments from client balance */
         item_id as invoice_id,
         sum(iff(type = 'PAYMENT', amount_usd, 0)) as payment_from_client_balance_usd_,
         sum(iff(type = 'OVERPAYMENT', amount_usd, 0)) as overpayment_from_client_balance_usd_,
+        sum(iff(type = 'EOR_FUNDING_PAY_OUT', amount_usd, 0)) as eor_funding_from_client_balance_usd_,
         sum(iff(type = 'PAYMENT', amount, 0)) as payment_from_client_balance_,
-        sum(iff(type = 'OVERPAYMENT', amount, 0)) as overpayment_from_client_balance_
+        sum(iff(type = 'OVERPAYMENT', amount, 0)) as overpayment_from_client_balance_,
+        sum(iff(type = 'EOR_FUNDING_PAY_OUT', amount, 0)) as eor_funding_from_client_balance_
 
     from {{ ref('int_client_balance_transactions') }}
     where
-        type in ('OVERPAYMENT', 'PAYMENT')
+        type in ('OVERPAYMENT', 'PAYMENT', 'EOR_FUNDING_PAY_OUT')
         and cancelled_at is null
     group by all
 ),
@@ -166,6 +168,9 @@ child_invoice_total_amount as (/* Calculate the sum of child invoice amount */
         sum(amount_usd) + coalesce(sum(iff(type in ('SHIELD_PERCENTAGE_MANAGEMENT_FEE'), 0, deel_shield_fee_usd)), 0) as sum_child_invoice_amount_usd
     from
         {{ ref('int_fintech_child_invoices') }}
+    where
+        /*these are duplicate revenues in the child invoice*/
+        type not in ('PAYMENT_PROCESSING_FEE')
     group by 1
 ),
 
@@ -200,9 +205,14 @@ int_payment_statements_joined as (/* Joined base invoices */
         abs(coalesce(bc.payment_from_client_balance_, 0)) as payment_from_client_balance,
         abs(coalesce(bc.overpayment_from_client_balance_usd_, 0)) * -1 as overpayment_from_client_balance_usd,
         abs(coalesce(bc.overpayment_from_client_balance_, 0)) * -1 as overpayment_from_client_balance,
-        i.payment_amount - (i.fee_credit_applied + payment_from_client_balance + overpayment_from_client_balance) as net_payment_amount,
+        abs(coalesce(bc.eor_funding_from_client_balance_usd_, 0)) as eor_funding_from_client_balance_usd,
+        abs(coalesce(bc.eor_funding_from_client_balance_, 0)) as eor_funding_from_client_balance,
+        i.payment_amount
+        - (i.fee_credit_applied + payment_from_client_balance + overpayment_from_client_balance + eor_funding_from_client_balance)
+            as net_payment_amount,
         i.payment_amount_usd
-        - (fee_credit_applied_usd + payment_from_client_balance_usd + overpayment_from_client_balance_usd) as net_payment_amount_usd,
+        - (fee_credit_applied_usd + payment_from_client_balance_usd + overpayment_from_client_balance_usd + eor_funding_from_client_balance_usd)
+            as net_payment_amount_usd,
         ob.outstanding_balance_payment,
         ob.outstanding_balance_payment_usd,
         case
@@ -527,6 +537,8 @@ final as (
         i.payment_from_client_balance,
         i.overpayment_from_client_balance_usd,
         i.overpayment_from_client_balance,
+        i.eor_funding_from_client_balance_usd,
+        i.eor_funding_from_client_balance,
         i.fee_credit_applied,
         i.fee_credit_applied_usd,
         i.net_payment_amount,
@@ -569,7 +581,14 @@ final as (
         end as fintech_cost_reconciliation,
         round(fintech_cost_reconciliation * tms_fx_rate, 2) as fintech_cost_reconciliation_usd,
         /* parent invoice amount - parent invoice FX shield revenue - child invoice amount (with the shield revenue) */
-        i.amount_usd - coalesce(sr.fintech_fx_shield_revenue_usd, 0) - coalesce(i.sum_child_invoice_amount_usd, 0) as parent_child_amount_diff,
+        round(
+            i.payment_amount_usd
+            - coalesce(r.fintech_revenue_usd, 0)
+            - coalesce(sr.fintech_fx_shield_revenue_usd, 0)
+            - coalesce(i.deel_fee_usd, 0)
+            - coalesce(i.adjustment_vat_usd, 0)
+            - coalesce(i.sum_child_invoice_amount_usd, 0), 2
+        ) as parent_child_amount_diff,
         -- Booleans
         i.is_parent_invoice,
         t.has_invoice_more_than_1_reconciliation,
@@ -685,6 +704,8 @@ select
     payment_from_client_balance_usd,
     overpayment_from_client_balance,
     overpayment_from_client_balance_usd,
+    eor_funding_from_client_balance,
+    eor_funding_from_client_balance_usd,
     fee_credit_applied,
     fee_credit_applied_usd,
     net_payment_amount,

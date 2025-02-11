@@ -63,7 +63,7 @@ client_balance_transactions_joined as ( /*join int_client_balance_transactions w
 
         case
             when cb.type = 'BALANCE_TRANSFER' then 'payments_transaction_allocations'
-            when cb.type in ('OVERPAYMENT', 'PAYMENT') then 'fintech__margin_payin'
+            when cb.type in ('OVERPAYMENT', 'PAYMENT', 'EOR_FUNDING_PAY_OUT') then 'fintech__margin_payin'
             when cb.type in ('WITHDRAWAL') then 'tms_withdrawls'
             when cb.type in ('REFUND', 'DEPOSIT_REFUND', 'MANUAL_ADJUSTMENT') then 'fintech_margin_refund_payin'
         end as join_type,
@@ -88,7 +88,7 @@ client_balance_transactions_joined as ( /*join int_client_balance_transactions w
         left join int_fintech_parent_invoices as fi
             on
                 cb.item_id = fi.invoice_id
-                and cb.type in ('OVERPAYMENT', 'PAYMENT')
+                and cb.type in ('OVERPAYMENT', 'PAYMENT', 'EOR_FUNDING_PAY_OUT')
 
         left join int_treasury_reconciliations as ftr
             on

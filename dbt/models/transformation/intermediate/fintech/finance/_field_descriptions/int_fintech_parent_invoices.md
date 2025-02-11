@@ -218,6 +218,14 @@ Invoice payment amount from client balance type in ('OVERPAYMENT')
 overpayment_from_client_balance in usd
 {% enddocs %}
 
+{% docs int_fintech_parent_invoices__eor_funding_from_client_balance %}
+Invoice payment amount from client balance type in ('EOR_FUNDING_PAY_OUT') 
+{% enddocs %}
+
+{% docs int_fintech_parent_invoices__eor_funding_from_client_balance_usd %}
+Invoice payment amount from client balance type in ('EOR_FUNDING_PAY_OUT') 
+{% enddocs %}
+
 {% docs int_fintech_parent_invoices__fee_credit_applied %}
 Credit amount applied to the invoice
 {% enddocs %}

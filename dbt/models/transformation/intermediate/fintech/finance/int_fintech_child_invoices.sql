@@ -139,6 +139,8 @@ base_revenue as (/* child invoice IC and EOR revenue */
         sum(iff(revenue_category = 'US Payroll', revenue_in_usd, 0)) as us_payroll_fee_usd,
         sum(iff(revenue_category = 'Mobility' and revenue_stream_id != 38, revenue_in_local_currency, 0)) as mobility_fee_lc,
         sum(iff(revenue_category = 'Mobility' and revenue_stream_id != 38, revenue_in_usd, 0)) as mobility_fee_usd,
+        sum(iff(revenue_category = 'PEO Revenues', revenue_in_local_currency, 0)) as peo_fee_lc,
+        sum(iff(revenue_category = 'PEO Revenues', revenue_in_usd, 0)) as peo_fee_usd,
 
         sum(iff(revenue_category = 'TravelInsurance', revenue_in_local_currency, 0)) as travel_insurance_revenue_lc,
         sum(iff(revenue_category = 'TravelInsurance', revenue_in_usd, 0)) as travel_insurance_revenue_usd,
@@ -175,7 +177,7 @@ base_revenue as (/* child invoice IC and EOR revenue */
             'EOR', 'Contractor fees', 'Global payroll', 'EOR immigration fees', 'TravelInsurance',
             'WeWork Access Fee', 'hofyEquipment', 'Premium', 'Background Checks Fee', 'Fintech invoice',
             'Not SaaS EOR', 'Global HR Consulting', 'Equity', 'Deel Engage', 'Deel shield', 'Consulting Services',
-            'US Payroll', 'Mobility', 'Equipment', 'CustomDomain', 'DPA Agreement'
+            'US Payroll', 'Mobility', 'Equipment', 'CustomDomain', 'DPA Agreement', 'PEO Revenues'
         )
         and invoice_id is not null
     group by all
@@ -456,13 +458,13 @@ child_invoices as ( /* select child invoices */
         )
             as is_refunded_revenue, /*there are also cases for passthrough expense, where is not a revenue. The majority is revenue*/
         case
-            when is_refunded_revenue then i.amount * -1 /* when the full invoice amount is a refunded revenue */
-            when i.status = 'refunded' and i.type = 'PAYMENT' then coalesce(li.line_refunded_revenue_lc, 0) * -1 /*when only a portion of the invoice is a refunded revenue, from the invoice line item*/
+            when is_refunded_revenue then i.amount /* when the full invoice amount is a refunded revenue */
+            when i.status = 'refunded' and i.type = 'PAYMENT' then coalesce(li.line_refunded_revenue_lc, 0) /*when only a portion of the invoice is a refunded revenue, from the invoice line item*/
             else 0
         end as refunded_revenue_lc,
         case
-            when is_refunded_revenue then i.amount_usd * -1
-            when i.status = 'refunded' and i.type = 'PAYMENT' then coalesce(li.line_refunded_revenue_lc / i.conversion_rate, 0) * -1
+            when is_refunded_revenue then i.amount_usd
+            when i.status = 'refunded' and i.type = 'PAYMENT' then coalesce(li.line_refunded_revenue_lc / i.conversion_rate, 0)
             else 0
         end as refunded_revenue_usd,
         i.contract_id = -217 as is_outstanding_balance,
@@ -695,6 +697,8 @@ final as (
         coalesce(r.us_payroll_fee_usd, 0) as us_payroll_fee_usd,
         coalesce(r.mobility_fee_lc, 0) as mobility_fee_lc,
         coalesce(r.mobility_fee_usd, 0) as mobility_fee_usd,
+        coalesce(r.peo_fee_lc, 0) as peo_fee_lc,
+        coalesce(r.peo_fee_usd, 0) as peo_fee_usd,
         coalesce(r.travel_insurance_revenue_lc, 0) as travel_insurance_revenue_lc,
         coalesce(r.travel_insurance_revenue_usd, 0) as travel_insurance_revenue_usd,
         coalesce(r.wework_access_fee_revenue_lc, 0) as wework_access_fee_revenue_lc,
@@ -731,7 +735,7 @@ final as (
             + coalesce(i.peo_amount_lc, 0)
             + coalesce(i.prepaid_funding_amount_lc, 0)
             + coalesce(i.adjustment_vat_child_lc, 0)
-            - coalesce(refunded_revenue_lc, 0) /* is negative */
+            + coalesce(refunded_revenue_lc, 0)
             + coalesce(i.manual_invoices_revenue_lc, 0)
             + coalesce(outstanding_balance_lc, 0)
             + coalesce(prepaid_funding_statement_lc, 0)
@@ -757,6 +761,7 @@ final as (
             + coalesce(r.total_gp_revenue_lc, 0)
             + coalesce(r.us_payroll_fee_lc, 0)
             + coalesce(r.mobility_fee_lc, 0)
+            + coalesce(r.peo_fee_usd, 0)
             + coalesce(r.travel_insurance_revenue_lc, 0)
             + coalesce(r.wework_access_fee_revenue_lc, 0)
             + coalesce(r.hofy_equipment_revenue_lc, 0)
@@ -783,7 +788,7 @@ final as (
             + coalesce(i.peo_amount_usd, 0)
             + coalesce(i.prepaid_funding_amount_usd, 0)
             + coalesce(i.adjustment_vat_child_usd, 0)
-            - coalesce(refunded_revenue_usd, 0) /* is negative */
+            + coalesce(refunded_revenue_usd, 0)
             + coalesce(i.manual_invoices_revenue_usd, 0)
             + coalesce(outstanding_balance_usd, 0)
             + coalesce(prepaid_funding_statement_usd, 0)
@@ -807,6 +812,7 @@ final as (
             + coalesce(r.total_gp_revenue_usd, 0)
             + coalesce(r.us_payroll_fee_usd, 0)
             + coalesce(r.mobility_fee_usd, 0)
+            + coalesce(r.peo_fee_lc, 0)
             + coalesce(r.travel_insurance_revenue_usd, 0)
             + coalesce(r.wework_access_fee_revenue_usd, 0)
             + coalesce(r.hofy_equipment_revenue_usd, 0)
