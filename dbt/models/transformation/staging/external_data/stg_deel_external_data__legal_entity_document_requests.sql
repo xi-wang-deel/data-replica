@@ -23,6 +23,9 @@ with final as (
         time_to_be_submitted,
         status,
 
+        --Booleans
+        requires_submission as is_submission_required,
+
         -- Timestamps
         reviewed_at,
         submitted_at,

@@ -11,20 +11,20 @@
 with final as (
     select
         document_requests.document_request_id,
-        document_requests.legal_entity_document_requirement_id,
-        document_requests.organization_id,
-        document_requests.legal_entity_document_submission_id,
-        document_requests.legal_entity_id,
+        document_requests.legal_entity_document_requirement_id, --noqa
+        document_requests.organization_id, --noqa
+        document_requests.legal_entity_document_submission_id, --noqa
+        document_requests.legal_entity_id, --noqa
 
         -- Strings
-        document_requests.matched_country,
+        document_requests.matched_country, --noqa
         document_requests.time_to_be_submitted,
-        document_requests.status,
-        document_requirements.name as legal_entity_document_requirements_name,
+        document_requests.status, --noqa
+        document_requirements.name as legal_entity_document_requirements_name, --noqa
 
         -- Booleans
         document_requirements.is_approval_required,
-        document_requirements.is_submission_required,
+        document_requests.is_submission_required, --noqa
 
         -- Timestamps
         document_requests.reviewed_at,
@@ -32,7 +32,7 @@ with final as (
         document_requests.created_at,
         document_requests.updated_at
     from {{ ref('stg_deel_external_data__legal_entity_document_requests') }} as document_requests
-        left join {{ ref('stg_deel_public__legal_entity_document_requirements') }} as document_requirements
+        left join {{ ref('stg_deel_public__legal_entity_document_requirements') }} as document_requirements --noqa
             on document_requests.legal_entity_document_requirement_id = document_requirements.legal_entity_document_requirements_id
 )
 
