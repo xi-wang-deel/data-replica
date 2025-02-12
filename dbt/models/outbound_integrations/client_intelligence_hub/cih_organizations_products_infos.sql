@@ -86,9 +86,10 @@ select
     {{ dbt_utils.generate_surrogate_key(['organization_id', 'primary_product_code', 'value_type']) }} as unique_key,
     *,
     case
-        when activatable_value > 0 then 'Activatable'
-        when committed_value > 0 and actual_value > committed_value then 'Upsell'
-        when whitespace_value > 0 then 'Cross-Sell'
+        when (committed_value > actual_value * 1.25) and (activatable_value > 0) then 'Activatable'
+        when (actual_value > committed_value * 1.25) and (committed_value > 0) then 'Expand'
+        when whitespace_value > 0 then 'Lock-in'
+        when committed_value = 0 and actual_value = 0 then 'Cross-Sell'
         else 'No Action'
     end as product_action
 from joined
