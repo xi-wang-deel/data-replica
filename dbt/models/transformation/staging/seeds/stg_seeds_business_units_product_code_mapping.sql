@@ -1,4 +1,4 @@
--- stg_seeds_business_units_product_code_mapping.sql
+-- stg_seeds_business_units_product_code_mapping
 
 {{ config(
     materialized = 'view',

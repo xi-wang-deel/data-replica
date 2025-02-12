@@ -1,4 +1,4 @@
--- stg_seeds_countries.sql
+-- stg_seeds_countries
 
 {{ config(
     materialized = 'view',

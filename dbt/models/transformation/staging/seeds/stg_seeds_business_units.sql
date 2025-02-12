@@ -1,4 +1,4 @@
--- stg_seeds_business_units.sql
+-- stg_seeds_business_units
 
 {{ config(
     materialized = 'view',

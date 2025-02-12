@@ -293,15 +293,15 @@ most_recent_sequencing_books as (
 invoice_transactions as (
     select
         invoices.invoice_id,
-        invoice_transactions_lookup.payments_transaction_id,
+        itl.payments_transaction_id,
         invoice_transactions.amount,
-        count(invoice_transactions_lookup.payments_transaction_id) over (partition by invoices.invoice_id) as transactions_per_invoice_count
+        count(itl.payments_transaction_id) over (partition by invoices.invoice_id) as transactions_per_invoice_count
     from
-        {{ ref('stg_deel_public__invoice_payments_transactions') }} as invoice_transactions_lookup
+        {{ ref('stg_deel_public__invoice_payments_transactions') }} as itl
         left join {{ ref('base_deel_payments__payment_transactions') }} as invoice_transactions
-            on invoice_transactions_lookup.payments_transaction_id = invoice_transactions.payment_transaction_id
+            on itl.payments_transaction_id = invoice_transactions.payment_transaction_id
         left join invoices
-            on invoice_transactions_lookup.invoice_id = invoices.invoice_id
+            on itl.invoice_id = invoices.invoice_id
     where invoice_transactions.type = 'INCOMING'
     group by 1, 2, 3
 ),
@@ -324,6 +324,34 @@ invoice_transactions_totals as (
     from invoice_transactions
     where transactions_per_invoice_count > 1
     group by 1, 2
+),
+
+prepaid_billing_client_contracts as (
+    select *
+    from {{ ref('stg_deel_public__prepaid_billing_client_contracts') }}
+),
+
+prepaid_billing_periods as (
+    select *
+    from {{ ref('stg_deel_public__prepaid_billing_periods') }}
+),
+
+prepaid_billing_names as (-- this logic is from Juliano and this model ANALYTICS.rpt_commissions.rpt_sales_crediting_bookings_original
+    select
+        bp.invoice_id,
+        cc.prepaid_billing_client_contract_id,
+        cc.billing_frequency,
+        cc.created_at as contract_created_at,
+        cc.start_date::date as contract_start_date,
+        cc.end_date::date as contract_end_date,
+        datediff('year', cc.start_date, cc.end_date) as contract_length_years,
+        floor(datediff('month', cc.start_date::date, bp.start_date::date) / 12 + 1) as installment_year,
+        dense_rank() over (partition by cc.prepaid_billing_client_contract_id order by bp.start_date) as installment_period
+    from prepaid_billing_client_contracts as cc
+        inner join prepaid_billing_periods as bp
+            on cc.prepaid_billing_client_contract_id = bp.prepaid_billing_client_contract_id
+    where bp.invoice_id is not null
+    qualify row_number() over (partition by bp.invoice_id order by contract_start_date desc) = 1
 ),
 
 invoice_contract_type_attributes as (
@@ -466,16 +494,24 @@ invoice_contract_type_attributes as (
         books.invoice_pdf_document_label,
         sum(i.payment_amount) over (partition by transactions_totals.payments_transaction_id) as total_payment_amount,
         transactions_totals.invoice_transactions_amount * i.payment_amount / total_payment_amount as invoice_transactions_amount,
-        (round(i.payment_amount - coalesce(i.fee_credit_applied, 0) - coalesce(cbt.client_balance_transactions_amount, 0), 2)
-        = round(invoice_transactions_amount, 2))
+        (
+            round(i.payment_amount - coalesce(i.fee_credit_applied, 0) - coalesce(cbt.client_balance_transactions_amount, 0), 2)
+            = round(invoice_transactions_amount, 2)
+        )
         or invoice_transactions_amount is null as is_paid_with_correct_amount,
-        case  
-            when (i.automation_rule_id > 0 or i.automation_rule_id = -202)  -- automated  
-                and days_paid_before_due >= 0  -- on-time  
-                and is_paid_with_correct_amount = true  -- with correct amount  
-            then true  
-            else false  
-        end as is_perfectly_paid_parent_invoice
+        coalesce(
+            (i.automation_rule_id > 0 or i.automation_rule_id = -202)  -- automated  
+            and days_paid_before_due >= 0  -- on-time  
+            and is_paid_with_correct_amount = true, false
+        ) as is_perfectly_paid_parent_invoice,
+        pbn.prepaid_billing_client_contract_id,
+        pbn.billing_frequency,
+        pbn.contract_created_at,
+        pbn.contract_start_date,
+        pbn.contract_end_date,
+        pbn.contract_length_years,
+        pbn.installment_year,
+        pbn.installment_period
 
     from invoices as i
         left join deel_fees_related_contract_id as dfrci
@@ -519,6 +555,8 @@ invoice_contract_type_attributes as (
             on i.invoice_id = pinpc.invoice_id
         left join most_recent_sequencing_books as books
             on i.invoice_id = books.invoice_id
+        left join prepaid_billing_names as pbn
+            on i.invoice_id = pbn.invoice_id
 ),
 
 final as (
@@ -532,6 +570,7 @@ final as (
         transformed_contractor_profile_id,
         transformed_client_profile_id,
         saas_fees_contract_id,
+        prepaid_billing_client_contract_id,
 
         -- Strings
         invoice_contract_type,
@@ -542,12 +581,17 @@ final as (
         invoice_category,
         payment_method_custom,
         invoice_pdf_document_label,
+        billing_frequency,
+        installment_year,
+        installment_period,
+
 
         -- Numerics
         pro_rata,
         pro_rata_percentage,
         early_payout_fee,
         client_balance_transactions_amount,
+        contract_length_years,
 
         -- Booleans
         is_eor_invoice,
@@ -562,9 +606,12 @@ final as (
         first_due_date,
         first_child_due_date,
         days_since_due_date,
-        days_paid_before_due
+        days_paid_before_due,
+        contract_start_date,
+        contract_end_date,
 
         -- Timestamps
+        contract_created_at
 
         -- Semi-structured data
     from invoice_contract_type_attributes
