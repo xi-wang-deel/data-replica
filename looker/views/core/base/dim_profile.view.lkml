@@ -416,7 +416,7 @@ view: dim_profile {
     group_label: "Personal information"
   }
 
-  dimension: citezenship_country {
+  dimension: citizenship_country {
     type: string
     sql: ${TABLE}."COMPANY_PERSONAL_CITIZEN" ;;
     group_label: "Personal information"

@@ -72,66 +72,107 @@ explore: dim_profile {
 }
 
 explore: fact_cards {
-  view_label: "» Fact Cards"
+  label: "Deel Cards"
+  view_label: "» Card Transactions"
+
   join: contractor {
     from: dim_profile
+    view_label: "Card User"
     type:  full_outer
     relationship: many_to_one
     sql_on: ${fact_cards.contractor_id} = ${contractor.profile_id} ;;
+    fields: [
+      contractor.is_active_card_user,
+      contractor.citizen_country,
+      contractor.earned_wage_access_status,
+      contractor.email,
+      contractor.has_logged_in,
+      contractor.is_auto_withdraw_enabled,
+      contractor.is_eligible_for_advance,
+      contractor.is_employee,
+      contractor.is_deel_card_user,
+      contractor.kyc,
+      contractor.age_brackets,
+      contractor.birth_date,
+      contractor.citizen_country,
+      contractor.country,
+      contractor.name,
+      contractor.first_name,
+      contractor.gender,
+      contractor.last_name,
+      contractor.residential_country,
+      profile_id,
+      users_id,
+      contractor.profile_type,
+      contractor.tax_residence_country,
+      contractor.count
+    ]
   }
+
   join: cards {
     from: dim_cards
+    view_label: "Card Details"
     type:  full_outer
     relationship: many_to_one
     sql_on: ${fact_cards.card_id} = ${cards.id} ;;
   }
-  join: card_user {
-    from: dim_card_user
+
+  join: dim_card_user {
+    view_label: "Card User"
     type:  full_outer
     relationship: many_to_one
-    sql_on: ${card_user.card_user_id} = ${cards.card_user_id} ;;
+    sql_on: ${dim_card_user.card_user_id} = ${cards.card_user_id} ;;
+    fields: [
+      has_accepted_tnc,
+      tnc_accepted_at_time,
+      tnc_accepted_at_date,
+      tnc_accepted_at_week,
+      tnc_accepted_at_month,
+      tnc_accepted_at_year,
+      created_date,
+      created_raw,
+      created_time,
+      created_month,
+      created_week,
+      created_year,
+      compliance_status,
+      is_verified,
+      admin_user_link
+    ]
   }
-  join: cards_rfis {
-    from: fact_cards_rfis
+
+  join: fact_cards_rfis {
+    view_label: "Card RFIs"
     type:  left_outer
     relationship: many_to_one
-    sql_on: ${card_user.card_user_id} = ${cards_rfis.card_user_id} ;;
+    sql_on: ${dim_card_user.card_user_id} = ${fact_cards_rfis.card_user_id} ;;
   }
-  join: addresses {
+
+  join: card_user_delivery_address {
     from: dim_card_addresses
     type:  full_outer
     relationship: many_to_one
-    sql_on: ${addresses.address_id} = ${card_user.delivery_address_id} ;;
+    sql_on: ${card_user_delivery_address.address_id} = ${dim_card_user.delivery_address_id} ;;
   }
-  join: card_delivery_addresses {
+
+  join: card_delivery_address {
     from: dim_card_addresses
     type:  full_outer
     relationship: many_to_one
-    sql_on: ${card_delivery_addresses.address_id} = ${cards.delivery_address_id} ;;
-  }
-  join: addresses_country {
-    from: dim_country
-    type: left_outer
-    sql_on: ${addresses.country} = ${addresses_country.alpha_2} ;;
-    relationship: many_to_one
+    sql_on: ${card_delivery_address.address_id} = ${cards.delivery_address_id} ;;
   }
 
   join: dim_contracts {
     type: left_outer
+    view_label: "Card User Contract"
     relationship: many_to_one
     sql_on:${contractor.profile_id} = ${dim_contracts.worker_profile_id}
       AND ${dim_contracts.is_latest_contract_for_worker} = true;;
   }
 
-  join: contractor_country {
-    from:  dim_country
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${contractor.country} = ${contractor_country.alpha_2} ;;
-  }
-
   join: team {
     from: dim_team
+    view_label: "Card User Team"
     type: left_outer
     relationship: many_to_one
     sql_on: ${dim_contracts.team_id} = ${team.team_id} ;;
@@ -139,16 +180,10 @@ explore: fact_cards {
 
   join: organization {
     from: dim_organization
+    view_label: "Card User Organization"
     type: left_outer
     relationship: many_to_one
     sql_on: ${team.organization_id} = ${organization.id} ;;
-  }
-
-  join: organization_country {
-    from:  dim_country
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${organization.legal_entity_country_code} = ${organization_country.alpha_2} ;;
   }
 
 }
