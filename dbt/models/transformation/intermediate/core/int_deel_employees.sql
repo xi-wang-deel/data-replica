@@ -82,7 +82,7 @@ final as ( -- joins together all tables with Deel Org chart as the spine
 
         -- custom dimension
         (
-            org.department = 'COGS - Payroll'
+            org.department in ('COGS - Payroll', 'COGS - Global Payroll')
             and org.job_title in (
                 'Associate Director, Payroll Operations',
                 'Graduate Payroll Associate',
