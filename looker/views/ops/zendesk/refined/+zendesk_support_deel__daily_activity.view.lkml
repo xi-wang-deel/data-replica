@@ -396,7 +396,7 @@ view: +zendesk_support_deel__daily_activity {
       THEN ${count_active}
       END ;;
     filters: [is_backlog: "Yes"]
-    drill_fields: [detail*, is_tpt_sla_breached]
+    drill_fields: [detail*, is_tpt_breached]
   }
 
   measure: count_created {
@@ -457,7 +457,7 @@ view: +zendesk_support_deel__daily_activity {
       THEN ${count_active}
       END ;;
     filters: [is_created: "Yes"]
-    drill_fields: [detail*, is_tpt_sla_breached]
+    drill_fields: [detail*, is_tpt_breached]
   }
 
   measure: count_reopened {
@@ -518,7 +518,7 @@ view: +zendesk_support_deel__daily_activity {
       THEN ${count_active}
       END ;;
     filters: [is_reopened: "Yes"]
-    drill_fields: [detail*, is_tpt_sla_breached]
+    drill_fields: [detail*, is_tpt_breached]
   }
 
   measure: count_solved {
@@ -579,7 +579,7 @@ view: +zendesk_support_deel__daily_activity {
       THEN ${count_active}
       END ;;
     filters: [is_solved: "Yes"]
-    drill_fields: [detail*, is_tpt_sla_breached]
+    drill_fields: [detail*, is_tpt_breached]
   }
 
   measure: count_moved_from_another_group_category {
@@ -640,7 +640,7 @@ view: +zendesk_support_deel__daily_activity {
       THEN ${count_active}
       END ;;
     filters: [has_been_transferred_from_another_group_category: "Yes"]
-    drill_fields: [detail*, is_tpt_sla_breached]
+    drill_fields: [detail*, is_tpt_breached]
   }
 
   measure: count_tpt_breached {
@@ -700,8 +700,8 @@ view: +zendesk_support_deel__daily_activity {
               {% parameter count_type %} = ${date_day_number}::text
               THEN 1
               END ;;
-    filters: [is_backlog: "Yes", is_tpt_sla_breached: "Yes"]
-    drill_fields: [detail*, is_tpt_sla_breached]
+    filters: [is_backlog: "Yes", is_tpt_breached: "Yes"]
+    drill_fields: [detail*, is_tpt_breached]
   }
 
   measure: count_older_21_days {
@@ -762,7 +762,7 @@ view: +zendesk_support_deel__daily_activity {
               THEN ${count_older_than_21_days}
               END ;;
     filters: [is_backlog: "Yes", is_older_than_21_days: "Yes"]
-    drill_fields: [detail*, is_tpt_sla_breached]
+    drill_fields: [detail*, is_tpt_breached]
   }
 
   measure: count_older_14_days {
@@ -823,7 +823,7 @@ view: +zendesk_support_deel__daily_activity {
               THEN ${count_older_than_14_days}
               END ;;
     filters: [is_backlog: "Yes", is_older_than_14_days: "Yes"]
-    drill_fields: [detail*, is_tpt_sla_breached]
+    drill_fields: [detail*, is_tpt_breached]
   }
 
   measure: count_older_30_days {
@@ -884,7 +884,7 @@ view: +zendesk_support_deel__daily_activity {
               THEN ${count_older_than_30_days}
               END ;;
     filters: [is_backlog: "Yes", is_older_than_30_days: "Yes"]
-    drill_fields: [detail*, is_tpt_sla_breached]
+    drill_fields: [detail*, is_tpt_breached]
   }
 
   measure: count_older_7_days_and_not_escalated {

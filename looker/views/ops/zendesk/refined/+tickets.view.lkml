@@ -426,6 +426,16 @@ view: +tickets {
     description: "Priority scale from 1 (Low) to 4 (Urgent)"
   }
 
+  dimension: absorbed_by {
+    group_label: "Absorption"
+    type: string
+    sql: case
+            when ${absorbed_by_level} = 'L1' then 'L1'
+            else ${absorbed_by_group}
+         end ;;
+    description: "For L1 absorptions, this is L1, otherwise it is the higher level group that the ticket was escalated to."
+  }
+
   dimension: ticket_age_days_tier {
     group_label: "» Tickets"
     type: tier
