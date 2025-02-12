@@ -135,7 +135,24 @@ view:  +cs_onboarding {
     group_label: "SP Measures"
     sql: ${count_success_plan_completed_on_time} / nullif(${count_success_plan},0) ;;
     description: "Percentage of success plans completed on time."
-    drill_fields: [success_plan_completed_on_time_detail*]
+    drill_fields: [success_plan_detail_v2*]
+    value_format_name: percent_0
+  }
+
+  measure: count_success_plan_commitment_delivery {
+    group_label: "SP Measures"
+    type: count_distinct
+    sql: ${TABLE}.success_plan_id ;;
+    description: "Count distinct success plans counting towards the commitment delivery."
+    filters: [is_commitment_delivery: "yes"]
+    value_format_name: decimal_0
+  }
+
+  measure: perc_success_plan_commitment_delivery {
+    group_label: "SP Measures"
+    sql: ${count_success_plan_commitment_delivery} / nullif(${count_success_plan},0) ;;
+    description: "Percentage of success plans counting towards the commitment delivery."
+    drill_fields: [success_plan_detail_v2*]
     value_format_name: percent_0
   }
 
@@ -197,38 +214,42 @@ view:  +cs_onboarding {
     ]
   }
 
-  set: extended_success_plan_detail {
-    fields: [
-      success_plan_id,
-      success_plan_name,
-      obm,
-      success_plan_type,
-      initial_expected_go_live_date,
-      current_expected_go_live_date,
-      organization_id,
-      dim_organization.company_name,
-      avg_days_onboarding_completion,
-      sum_initial_mrr_obm,
-      sum_obm_expected_first_paycycle_quantity
-    ]
-  }
+    set: success_plan_detail_v2 {
+      fields: [
+        organization_id,
+        dim_organization.company_name,
+        success_plan_id,
+        success_plan_name,
+        obm,
+        success_plan_type,
+        expected_first_payroll_start_date,
+        current_expected_go_live_date,
+        latest_commitment_month,
+        actual_go_live_corrected_date,
+        is_completed_on_time,
+        is_commitment_delivery,
+        avg_days_onboarding_completion,
+        sum_initial_mrr_obm,
+        sum_obm_expected_first_paycycle_quantity
+      ]
+    }
 
-  set: success_plan_completed_on_time_detail {
-    fields: [
-      organization_id,
-      dim_organization.company_name,
-      success_plan_id,
-      success_plan_name,
-      obm,
-      success_plan_type,
-      expected_first_payroll_start_date,
-      current_expected_go_live_date,
-      latest_commitment_month,
-      actual_go_live_corrected_date,
-      is_completed_on_time,
-      avg_days_onboarding_completion,
-      sum_initial_mrr_obm,
-      sum_obm_expected_first_paycycle_quantity
-    ]
-  }
+    set: extended_success_plan_detail {
+      fields: [
+        success_plan_id,
+        success_plan_name,
+        obm,
+        success_plan_type,
+        initial_expected_go_live_date,
+        current_expected_go_live_date,
+        organization_id,
+        dim_organization.company_name,
+        avg_days_onboarding_completion,
+        sum_initial_mrr_obm,
+        sum_obm_expected_first_paycycle_quantity
+      ]
+    }
+
+#}
+
 }

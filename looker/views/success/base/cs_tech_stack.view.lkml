@@ -51,10 +51,13 @@ view: cs_tech_stack {
     type: number
     sql: ${TABLE}.organization_id ;;
     description: "Organization identifier (internal)."
-    link: {
-      label: "View Opportunities for Organization"
-      url: "/looks/10259?f[salesforce_accounts.organization_id]={{ organization_id._value }}&f[salesforce_opportunities.sales_qualified_date]=before+{{ day_after_reporting_date._value }}"
-    }
+    html:
+    <a target="new" href="/looks/10259?f[salesforce_accounts.organization_id]={{ organization_id._value }}&f[salesforce_opportunities.sales_qualified_date]=before+{{ day_after_reporting_date._value }}" title="View Opportunities for Organization">{{ organization_id._value }}</a>
+    ;;
+    #link: {
+      #label: "View Opportunities for Organization"
+      #url: "/looks/10259?f[salesforce_accounts.organization_id]={{ organization_id._value }}&f[salesforce_opportunities.sales_qualified_date]=before+{{ day_after_reporting_date._value }}"
+    #}
   }
 
   dimension: csm_id_current {

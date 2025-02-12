@@ -431,6 +431,13 @@
     description: "Boolean that describes the actual on-time completion status for the entity."
   }
 
+  dimension: is_commitment_delivery {
+    group_label: "Success Plan Booleans"
+    type: yesno
+    sql: ${TABLE}.is_completed_on_time ;;
+    description: "Boolean that determines whether a success plan counted towards the monthly commitment delivery."
+  }
+
   dimension: prmpim_email {
     group_label: "PRM/PIM Dimensions"
     type: string
