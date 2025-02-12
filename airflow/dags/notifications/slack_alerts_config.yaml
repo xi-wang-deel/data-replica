@@ -809,7 +809,10 @@
     
     Looker dashboard: https://deel.cloud.looker.com/dashboards/5856
     
-    :deel-speed: CSM Action: Our US banking partner has temporarily revised their wire processing rules and cannot promptly process wires exceeding $250,000, and ACH exceeding $2.5M for US Payroll and US ICs. Please confirm with your client to ensure they intend to divide the payment into multiple wires!
+    :deel-speed: *CSM Action Needed*: Reminder that our US banking partner has temporarily revised its wire processing rules. For US payroll and US ICs,wires exceeding $250,000
+    and ACH debits exceeding $2.5M cannot be promptly processed. Please *confirm with your client* :white_check_mark: that they plan to split payments into multiple wires to avoid delays.
+
+    :warning: *Note*: This is not a failed payment alert, just a heads-up to ensure your client is aware of the restriction.
     
     cc: <@U04CF0AB5ST>, <@U03RFATB2JH>
   model: alert_payments_alviere_payment_statements_limit
