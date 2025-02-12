@@ -63,7 +63,7 @@ final as (
             on rev.contract_id = con.contract_id
         left join {{ ref('int_mobility_cases') }} as ca
             on rev.case_id = ca.case_id
-        left join {{ ref('int_country') }} as coun
+        left join {{ ref('stg_seeds_countries') }} as coun
             on rev.employment_country = coun.alpha_2
         left join {{ ref('base_organization') }} as org
             on rev.organization_id = org.organization_id

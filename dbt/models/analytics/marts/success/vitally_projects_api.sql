@@ -25,7 +25,7 @@ country_data as (
     select
         name,
         alpha_2
-    from {{ ref('countries') }}
+    from {{ ref('stg_seeds_countries') }}
 ),
 
 final as (

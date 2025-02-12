@@ -417,7 +417,7 @@ final as (
                 and emp_terms.compensation_currency = fx_t.to_currency
         left join {{ ref('int_contract_personal_information') }} as cpi
             on contracts.contract_id = cpi.contract_id
-        left join {{ ref('int_country') }} as country
+        left join {{ ref('stg_seeds_countries') }} as country
             on contracts.contract_owning_legal_entity_country = country.alpha_2
     where d.date <= current_date
 )

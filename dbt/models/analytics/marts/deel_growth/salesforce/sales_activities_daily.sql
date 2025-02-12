@@ -25,7 +25,7 @@ opportunity_line_items as (
 
 primary_products as (
     select *
-    from {{ ref('business_units_product_code_mapping') }}
+    from {{ ref('stg_seeds_business_units_product_code_mapping') }}
 ),
 
 accounts as (
@@ -437,4 +437,7 @@ final as (
                 and date_user_spine.owner_id = product_pipeline.owner_id
 )
 
-select * from final
+select
+    {{ dbt_utils.generate_surrogate_key(['activity_date', 'owner_id']) }} as unique_key,
+    *
+from final

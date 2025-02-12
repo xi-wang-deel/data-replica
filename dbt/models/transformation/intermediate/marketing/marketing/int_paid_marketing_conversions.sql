@@ -11,7 +11,7 @@ with attribution as (
 ),
 
 int_country as (
-    select * from {{ ref('int_country') }}
+    select * from {{ ref('stg_seeds_countries') }}
 ),
 
 manual_inputs as (

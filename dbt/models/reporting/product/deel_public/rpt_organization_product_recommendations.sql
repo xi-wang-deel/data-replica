@@ -319,7 +319,7 @@ final as (
     from {{ ref('base_organization') }} as organizations
         inner join {{ ref('golden_deel') }} as golden_deel
             on organizations.organization_id = golden_deel.organization_id
-        left join {{ ref('countries') }} as countries
+        left join {{ ref('stg_seeds_countries') }} as countries
             on organizations.legal_entity_country_code = countries.alpha_2
         left join contract_measures
             on organizations.organization_id = contract_measures.organization_id

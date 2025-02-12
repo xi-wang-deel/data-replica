@@ -22,9 +22,9 @@ with worker_profiles as (
         end as citizen_country,
         worker_profile.tax_residence_country
     from {{ ref('int_worker_profile_to_contract_mapping') }} as worker_profile
-        left join {{ ref('int_country') }} as res_country
+        left join {{ ref('stg_seeds_countries') }} as res_country
             on worker_profile.residential_country = res_country.name
-        left join {{ ref('int_country') }} as citizen_country
+        left join {{ ref('stg_seeds_countries') }} as citizen_country
             on worker_profile.citizen_country = citizen_country.name
 ),
 

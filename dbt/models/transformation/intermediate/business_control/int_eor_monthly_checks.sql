@@ -97,7 +97,7 @@ base_model as (
         left join
             {{ ref('int_eors') }} as de
             on te.eor_id = de.eor_id
-        left join {{ ref('int_country') }} as dc
+        left join {{ ref('stg_seeds_countries') }} as dc
             on de.country = dc.alpha_2
         left join {{ ref('stg_deel_public__payment_cycle') }} as pc
             on

@@ -2,7 +2,7 @@
 
 {{ config(
     schema = 'salesforce',
-    materialized = 'view',
+    materialized = 'table',
     tags = ['salesforce']
 ) }}
 
@@ -15,7 +15,7 @@ opportunities as (
 ),
 
 primary_products_mapping as (
-    select * from {{ ref('business_units_product_code_mapping') }}
+    select * from {{ ref('stg_seeds_business_units_product_code_mapping') }}
 ),
 
 line_items_primary_products as (

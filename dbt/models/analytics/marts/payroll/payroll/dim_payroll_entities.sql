@@ -95,7 +95,7 @@ final as (
             on
                 entity_settings.payroll_legal_entity_id::string = vm.legal_entity_id
                 and vm.entity_vendor_order_desc = 1
-        left join {{ ref('int_country') }} as countries
+        left join {{ ref('stg_seeds_countries') }} as countries
             on entities.country_code = countries.alpha_2
 )
 

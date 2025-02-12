@@ -29,7 +29,7 @@ with final as (
         payroll_region,
         payroll_subregion,
         payroll_region_tier
-    from {{ ref('int_country') }}
+    from {{ ref('stg_seeds_countries') }}
 )
 
 select *

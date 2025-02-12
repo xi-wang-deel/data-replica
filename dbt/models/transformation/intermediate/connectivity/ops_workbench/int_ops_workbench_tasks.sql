@@ -158,7 +158,7 @@ final as (
             on tasks.task_configuration_id = task_configs.task_configuration_id
         left join {{ ref('stg_deel_ops_workbench__ops_teams') }} as ops_teams
             on task_configs.team_id = ops_teams.ops_team_id
-         left join {{ ref('int_country') }} as countries
+         left join {{ ref('stg_seeds_countries') }} as countries
             on tasks.country = countries.alpha_2
     where
         tasks.created_at > '2023-09-05 12:30' --select tasks that were created after the introduction of ops_workbench_task_logs table --noqa

@@ -35,7 +35,7 @@ invoice_gmv_metrics as ( -- define KPIs for gmv metrics
         invoices as i
         left join {{ ref('stg_deel_public__teams') }} as te
             on i.team_id = te.team_id
-        left join {{ ref('business_units') }} as bucm
+        left join {{ ref('stg_seeds_business_units') }} as bucm
             on i.primary_product_code = bucm.primary_product_code
     group by all
 ),

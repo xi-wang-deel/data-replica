@@ -203,7 +203,7 @@ country_to_region as (
         alpha_2,
         deel_region,
         sub_region
-    from {{ ref('int_country') }}
+    from {{ ref('stg_seeds_countries') }}
 
 ),
 

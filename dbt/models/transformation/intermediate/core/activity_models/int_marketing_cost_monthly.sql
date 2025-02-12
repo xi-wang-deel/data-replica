@@ -21,7 +21,7 @@ marketing_campaigns as (
 ),
 
 countries as (
-    select * from {{ ref('int_country') }}
+    select * from {{ ref('stg_seeds_countries') }}
 ),
 
 non_search_costs as (

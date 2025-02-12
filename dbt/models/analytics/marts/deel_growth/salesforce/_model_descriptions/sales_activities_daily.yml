@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: sales_activities_daily
+    config:
+      group: sales
     description: |
       Data Owner: Petter Premberg, Revenue & Growth
 
@@ -10,9 +12,16 @@ models:
       Activity table on Day + Sales rep user ID level, with info about opportunities, activities and revenue
 
     columns:
-      - name: user_id
+      - name: unique_key
         description: |
           {{ doc("sales_activities_daily__user_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: user_id
+        description: |
+          {{ doc("sales_activities_daily__user_id") }}  
 
       - name: closed_lost_arr_forecast
         description: |

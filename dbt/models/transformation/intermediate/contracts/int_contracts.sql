@@ -450,15 +450,15 @@ final as (
         contracts.creator_profile_id,
         coalesce(worker_profiles.profile_id, eor_contracts.employee_profile_id) as worker_profile_id,
         worker_profiles.user_id as worker_user_id,
-        worker_country.numeric as worker_country_id,
+        worker_country.country_id as worker_country_id,
         client_profiles.profile_id as client_profile_id,
         client_profiles.legal_client_profile_id,
         client_profiles.user_id as client_user_id,
-        client_country.numeric as client_country_id,
+        client_country.country_id as client_country_id,
         coalesce(ccm.client_legal_entity_id, contracts.client_legal_entity_id) as client_legal_entity_id,  --use the old source if missing in ccm model
         ccm.contract_owning_legal_entity_id,
         coalesce(base_team.organization_id, employee_org.organization_id) as organization_id,
-        org_country.numeric as org_country_id,
+        org_country.country_id as org_country_id,
         coalesce(contracts.team_id, employee_org.team_id) as team_id,
         contracts.eor_team_id,
         contracts.job_title_id,
@@ -1066,13 +1066,13 @@ final as (
             on contracts.contract_id = approval_framework.contract_id
 
         -- Joins on Seeds
-        left join {{ ref('countries') }} as org_country
+        left join {{ ref('stg_seeds_countries') }} as org_country
             on org.billing_country_code = org_country.alpha_2
-        left join {{ ref('countries') }} as client_country
+        left join {{ ref('stg_seeds_countries') }} as client_country
             on client_profiles.country = client_country.alpha_2
-        left join {{ ref('countries') }} as worker_country
+        left join {{ ref('stg_seeds_countries') }} as worker_country
             on worker_profiles.residential_country = worker_country.alpha_2
-        left join {{ ref('countries') }} as employment_country
+        left join {{ ref('stg_seeds_countries') }} as employment_country
             on coalesce(et.country, eor_contracts.employment_country) = employment_country.alpha_2
 )
 

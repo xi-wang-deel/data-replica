@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: stg_seeds_business_units
+    config:
+      group: data_platform
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_seeds_business_units__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: business_unit
+        description: |
+          {{ doc("business_units__business_unit") }}
+        data_tests:
+          - not_null
+
+
+      - name: primary_product_code
+        description: |
+          {{ doc("stg_google_sheets_deel__map_primary_product__primary_product_code") }}
+        data_tests:
+          - unique

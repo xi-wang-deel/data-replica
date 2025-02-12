@@ -23,7 +23,7 @@ date_base as ( -- import date values for date spine
 countries as (
 
     select alpha_2
-    from {{ ref('int_country') }}
+    from {{ ref('stg_seeds_countries') }}
 
 ),
 

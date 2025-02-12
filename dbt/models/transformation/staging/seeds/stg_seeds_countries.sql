@@ -1,9 +1,9 @@
--- int_country.sql
+-- stg_seeds_countries.sql
 
 {{ config(
     materialized = 'view',
-    tags = ['daily'],
-    schema = 'utils'
+    schema = 'seeds',
+    tags = ['daily']
 ) }}
 
 with final as (

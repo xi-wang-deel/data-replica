@@ -202,7 +202,7 @@ final as (
             on cases.contract_oid = contracts.contract_oid
         left join {{ ref('stg_deel_mobility__case_types') }} as types
             on cases.case_type_id = types.case_type_id
-        left join {{ ref('int_country') }} as country
+        left join {{ ref('stg_seeds_countries') }} as country
             on cases.country = country.alpha_2
         left join {{ ref('stg_deel_mobility__cases') }} as new_cases
             on cases.new_case_id = new_cases.case_id

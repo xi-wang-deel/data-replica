@@ -1,4 +1,4 @@
--- outbound_salesforce_legal_entities.sql
+-- outbound_salesforce_legal_entity.sql
 
 {{ config(
     materialized = 'incremental',
@@ -14,7 +14,7 @@ with organizations as (
 ),
 
 countries as (
-    select * from {{ ref('int_country') }}
+    select * from {{ ref('stg_seeds_countries') }}
 ),
 
 legal_entities as (

@@ -48,7 +48,7 @@ country as (
         alpha_2,
         common_name,
         webflow_name
-    from {{ ref('int_country') }}
+    from {{ ref('stg_seeds_countries') }}
 ),
 
 final as (

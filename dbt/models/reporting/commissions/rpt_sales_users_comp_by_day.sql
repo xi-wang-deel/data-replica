@@ -37,7 +37,7 @@ booking_credits as (
                 product_name_sales = prod.product_name
                 and prod.is_active
 
-        left join {{ ref('business_units_product_code_mapping') }} as pcm
+        left join {{ ref('stg_seeds_business_units_product_code_mapping') }} as pcm
             on prod.product_code = pcm.domain_product_name
     where
         cb.is_credited

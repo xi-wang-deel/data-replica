@@ -32,7 +32,7 @@ logo_targets_2025 as (
 ),
 
 business_units as (
-    select * from {{ ref('business_units') }}
+    select * from {{ ref('stg_seeds_business_units') }}
 ),
 
 sqo_aggregated as (

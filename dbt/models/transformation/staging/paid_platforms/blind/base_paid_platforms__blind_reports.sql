@@ -11,11 +11,12 @@ with source as (
 ),
 
 countries as (
-    select * from {{ ref('countries') }}
+    select * from {{ ref('stg_seeds_countries') }}
 ),
 
 final as (
     select
+        source.unique_key,
         source.traffic_date,
         countries.alpha_2 as iso_country_code_2,
         source.campaign_name,
@@ -24,7 +25,7 @@ final as (
         source.cost
     from
         source
-        join countries
+        inner join countries
             on source.country_name = countries.name
 )
 

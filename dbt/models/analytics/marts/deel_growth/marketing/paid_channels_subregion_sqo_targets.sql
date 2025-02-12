@@ -11,7 +11,7 @@ with regions as (
     select distinct
         sub_region,
         deel_region
-    from {{ ref('int_country') }}
+    from {{ ref('stg_seeds_countries') }}
 ),
 
 subregion_targets as (

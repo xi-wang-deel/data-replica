@@ -72,7 +72,7 @@ final as (
                 cs.payspace_entity_id = rls.payspace_entity_id
                 and cs.transaction_month = rls.transaction_month
                 and cs.revenue_type = rls.revenue_type
-        left join {{ ref('int_country') }} as ic
+        left join {{ ref('stg_seeds_countries') }} as ic
             on cs.alpha_3_country_code = ic.alpha_3
 )
 

@@ -164,7 +164,7 @@ countries as (
     select
         name,
         alpha_2 as country_code
-    from {{ ref('int_country') }}
+    from {{ ref('stg_seeds_countries') }}
 ),
 
 final as (

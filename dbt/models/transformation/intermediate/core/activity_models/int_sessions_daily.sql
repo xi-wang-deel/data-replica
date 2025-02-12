@@ -67,7 +67,7 @@ sessions_programs as (
 ),
 
 countries as (
-    select * from {{ ref('int_country') }}
+    select * from {{ ref('stg_seeds_countries') }}
 ),
 
 organizations as (
@@ -75,7 +75,7 @@ organizations as (
 ),
 
 business_units as (
-    select * from {{ ref('business_units') }}
+    select * from {{ ref('stg_seeds_business_units') }}
 ),
 
 events_product as (-- TODO: replace this mapping with actual product info coming from Amplitude events, not yet implemented

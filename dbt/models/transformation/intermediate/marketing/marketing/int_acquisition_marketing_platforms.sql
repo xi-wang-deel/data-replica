@@ -14,7 +14,7 @@ with date_base as (
 ),
 
 regions as (
-    select distinct deel_region from {{ ref('int_country') }}
+    select distinct deel_region from {{ ref('stg_seeds_countries') }}
 ),
 
 paid_platforms as (

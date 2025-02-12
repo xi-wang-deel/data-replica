@@ -14,4 +14,4 @@ select
     product_category_comp,
     is_product_sor,
     is_product_credit_eligible
-from {{ ref('business_units_product_code_mapping') }}
+from {{ ref('stg_seeds_business_units_product_code_mapping') }}

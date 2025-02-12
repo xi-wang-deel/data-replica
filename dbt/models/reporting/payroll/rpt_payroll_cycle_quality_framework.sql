@@ -109,7 +109,7 @@ zendesk_payroll_tickets as (
         count(*) as count_total_tickets
     from
         {{ ref('zendesk_support_deel__tickets') }} as t
-        left join {{ ref('countries') }} as d
+        left join {{ ref('stg_seeds_countries') }} as d
             on t.employee_country = d.zendesk_employee_country
     where
         t.domain_product_team_mapping in ('Payroll', 'Global Payroll')

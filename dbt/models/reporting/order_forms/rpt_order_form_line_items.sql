@@ -44,7 +44,7 @@ salesforce_product2 as (
 ),
 
 product_mapping as (
-    select * from {{ ref('business_units_product_code_mapping') }}
+    select * from {{ ref('stg_seeds_business_units_product_code_mapping') }}
 ),
 
 salesforce_account as (

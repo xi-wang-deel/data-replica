@@ -75,7 +75,7 @@ dim_date as (
 
 product_code_mapping as (
     select *
-    from {{ ref('business_units_product_code_mapping') }}
+    from {{ ref('stg_seeds_business_units_product_code_mapping') }}
 ),
 
 deel_it_credits as (

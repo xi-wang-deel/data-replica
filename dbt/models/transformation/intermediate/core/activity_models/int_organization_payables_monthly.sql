@@ -35,7 +35,7 @@ invoices as ( -- import invoice data
     from base_invoices as i
         left join {{ ref('int_invoice_attributes') }} as atts
             on i.invoice_id = atts.invoice_id
-        left join {{ ref('business_units') }} as bu
+        left join {{ ref('stg_seeds_business_units') }} as bu
             on atts.primary_product_code = bu.primary_product_code
     where i.type not in (
         'GP_DEPOSIT', 'EOR_DEPOSIT', 'SHIELD_DEPOSIT', 'GP_DEPOSIT_STATEMENT', 'REFUND_STATEMENT',

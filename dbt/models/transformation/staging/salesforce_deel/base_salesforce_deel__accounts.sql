@@ -12,7 +12,7 @@ with accounts as (
 ),
 
 countries as (
-    select * from {{ ref('countries') }}
+    select * from {{ ref('stg_seeds_countries') }}
 ),
 
 final as (

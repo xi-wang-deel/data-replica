@@ -1,4 +1,4 @@
--- base_paid_platforms__capterra.sql
+-- base_paid_platforms__bing.sql
 
 {{ config(
     materialized = 'view',
@@ -12,7 +12,7 @@ with source as (
 ),
 
 countries as (
-    select * from {{ ref('countries') }}
+    select * from {{ ref('stg_seeds_countries') }}
 ),
 
 final as (

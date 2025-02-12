@@ -35,7 +35,7 @@ g2n_currency as (
         le.legal_entity_id,
         country.currency_code as g2n_currency_code
     from {{ ref('int_legal_entity') }} as le
-        inner join {{ ref('int_country') }} as country
+        inner join {{ ref('stg_seeds_countries') }} as country
             on le.country_code = country.alpha_2
 ),
 

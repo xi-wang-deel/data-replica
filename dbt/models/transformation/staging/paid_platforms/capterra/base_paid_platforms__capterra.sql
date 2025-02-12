@@ -17,7 +17,7 @@ campaigns as (
 
 -- mapping of category to campaign & ad name as defined by Marketing team
 countries as (
-    select * from {{ ref('countries') }}
+    select * from {{ ref('stg_seeds_countries') }}
 ),
 
 final as (

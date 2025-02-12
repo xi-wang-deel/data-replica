@@ -19,21 +19,21 @@ regions as (
     select distinct
         deel_region as region,
         sub_region
-    from {{ ref('int_country') }}
+    from {{ ref('stg_seeds_countries') }}
 
     union
 
     select distinct
         deel_region as region,
         'no_sub_region_attributed' as sub_region
-    from {{ ref('int_country') }}
+    from {{ ref('stg_seeds_countries') }}
 
     union
 
     select
         'no_region_attributed' as region,
         'no_sub_region_attributed' as sub_region
-    from {{ ref('int_country') }}
+    from {{ ref('stg_seeds_countries') }}
 ),
 
 segments as (
@@ -50,14 +50,14 @@ business_units as (
     select distinct
         business_unit,
         primary_product_code as primary_product_code
-    from {{ ref('business_units') }}
+    from {{ ref('stg_seeds_business_units') }}
 
     union
 
     select distinct
         business_unit,
         'no_primary_product_attributed' as primary_product_code
-    from {{ ref('business_units') }}
+    from {{ ref('stg_seeds_business_units') }}
 
     union
 

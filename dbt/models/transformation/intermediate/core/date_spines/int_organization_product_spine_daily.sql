@@ -81,14 +81,14 @@ distinct_business_unit as (
     select distinct
         business_unit,
         coalesce(primary_product_code, 'no_primary_product_attributed') as primary_product_code
-    from {{ ref('business_units') }}
+    from {{ ref('stg_seeds_business_units') }}
 
     union
 
     select distinct
         business_unit,
         'no_primary_product_attributed' as primary_product_code
-    from {{ ref('business_units') }}
+    from {{ ref('stg_seeds_business_units') }}
 
     union all
 

@@ -1,5 +1,8 @@
-
 # sales_activities_daily
+
+{% docs sales_activities_daily__unique_key %}
+Unique key for this model (composed of activity date and owner id)
+{% enddocs %}
 
 {% docs sales_activities_daily__user_id %}
 Identifier for a user (Deel employee) in Salesforce

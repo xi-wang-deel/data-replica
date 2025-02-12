@@ -17,7 +17,7 @@ keyword_product_category_mapping as (
 ),
 
 countries as (
-    select * from {{ ref('int_country') }}
+    select * from {{ ref('stg_seeds_countries') }}
 ),
 
 aggregated as (

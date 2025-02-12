@@ -26,7 +26,7 @@ with entities_and_providers as (
             on le.legal_entity_id = p.legal_entity_id
         left join {{ ref('stg_deel_public__benefits') }} as b
             on p.benefit_id = b.benefit_id
-        left join {{ ref('countries') }} as c
+        left join {{ ref('stg_seeds_countries') }} as c
             on le.country_code = c.alpha_2
         inner join {{ ref('stg_deel_public_eor__eors') }} as eor
             on le.legal_entity_id = eor.legal_entity_id

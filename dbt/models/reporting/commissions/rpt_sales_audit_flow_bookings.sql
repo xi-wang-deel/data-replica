@@ -135,7 +135,7 @@ final as (
         left join salesforce_products as p -- needed to match the selection chosen in the front end with the product code
             on ad.product_name_sfdc = p.product_name
 
-        left join {{ ref('business_units_product_code_mapping') }} as pcm
+        left join {{ ref('stg_seeds_business_units_product_code_mapping') }} as pcm
             on p.product_code = pcm.domain_product_name
 
         left join {{ ref('salesforce_opportunities') }} as so

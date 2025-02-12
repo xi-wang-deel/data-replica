@@ -26,7 +26,7 @@ primary_products_mapping as (
             when domain_product_name = 'MOB-EOR' then 'eor'
             else primary_product_code
         end as adjusted_primary_product_code
-    from {{ ref('business_units_product_code_mapping') }}
+    from {{ ref('stg_seeds_business_units_product_code_mapping') }}
 ),
 
 account_existing_products as (

@@ -85,7 +85,7 @@ from
         on ec.contract_id = baben.contract_id
     left join {{ ref('dim_employee_contract_additional_info') }} as coninfo
         on ec.eor_employee_contract_id = coninfo.employee_contract_id
-    left join {{ ref('countries') }} as rescoun
+    left join {{ ref('stg_seeds_countries') }} as rescoun
         on p.residential_country = rescoun.alpha_2
     left join {{ ref('base_organization') }} as org
         on ec.organization_id = org.organization_id
