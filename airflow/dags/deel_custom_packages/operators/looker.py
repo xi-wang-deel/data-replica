@@ -62,6 +62,7 @@ class LookerIngestionOperator(BaseOperator):
             LookerDatasets.ALL_DASHBOARDS: "looker_dashboards",
             LookerDatasets.DASHBOARD_ELEMENTS: "looker_dashboard_elements",
             LookerDatasets.ALL_BOARDS: "looker_boards",
+            LookerDatasets.ALL_BOARD_SECTIONS: "looker_board_sections",
             LookerDatasets.ALL_BOARD_ITEMS: "looker_board_items",
             LookerDatasets.CONTENT_VALIDATION: "looker_content_validation"
         }
@@ -501,7 +502,7 @@ class LookerIngestionOperator(BaseOperator):
         else:
             self.log.info("There are no files to load to Snowflake. Finishing execution.")
 
-    def __extract_looker_boards_data(self, timeout: int = 900) -> None:
+    def __extract_looker_boards_data(self, timeout: int = 900, **kwargs) -> None:
         """
             A private method responsible for extracing and processing
             looker boards data.
@@ -513,11 +514,27 @@ class LookerIngestionOperator(BaseOperator):
                 None
         """
 
-        boards_data: dict = self.__looker_hook.get_all_boards(timeout=timeout)
+        boards_data: dict = self.__looker_hook.get_all_boards(timeout=timeout, **kwargs)
 
         return self.__store_looker_data(data=boards_data)
 
-    def __extract_looker_board_items_data(self, timeout: int = 900):
+    def __extract_looker_board_sections_data(self, timeout: int = 900, **kwargs) -> None:
+        """
+            A private method responsible for extracing and processing
+            looker board sections data.
+
+            Args:
+                timeout (int): The looker request timeout in seconds.
+
+            Returns:
+                None
+        """
+
+        board_sections_data: dict = self.__looker_hook.get_all_board_sections(timeout=timeout, **kwargs)
+
+        return self.__store_looker_data(data=board_sections_data)
+
+    def __extract_looker_board_items_data(self, timeout: int = 900, **kwargs):
         """
             A private method responsible for extracing and processing
             looker board items data.
@@ -529,7 +546,7 @@ class LookerIngestionOperator(BaseOperator):
                 None
         """
 
-        board_items_data: dict = self.__looker_hook.get_all_board_items(timeout=timeout)
+        board_items_data: dict = self.__looker_hook.get_all_board_items(timeout=timeout, **kwargs)
         return self.__store_looker_data(data=board_items_data)
 
     def __extract_looker_content_validation_data(self, timeout: int = 900):
@@ -560,5 +577,7 @@ class LookerIngestionOperator(BaseOperator):
             return self.__extract_looker_boards_data(**self.looker_requests_parameters)
         elif self.target_dataset == LookerDatasets.ALL_BOARD_ITEMS:
             return self.__extract_looker_board_items_data(**self.looker_requests_parameters)
+        elif self.target_dataset == LookerDatasets.ALL_BOARD_SECTIONS:
+            return self.__extract_looker_board_sections_data(**self.looker_requests_parameters)
         elif self.target_dataset == LookerDatasets.CONTENT_VALIDATION:
             return self.__extract_looker_content_validation_data(**self.looker_requests_parameters)

@@ -38,9 +38,9 @@ extraction_config = {
     "snowflake_schema": "API",
     "snowflake_role": "LOADER" if is_prod() else "DEVELOPER",
     "snowflake_warehouse": "LOADING" if is_prod() else "DEV",
-    "looker_base_url" : Secrets.get_secret("LOOKER_BASE_URL"),
-    "looker_credentials_client_id" : Secrets.get_secret("AIRFLOW_LOOKER_CLIENT_ID"),
-    "looker_credentials_client_secret" : Secrets.get_secret("AIRFLOW_LOOKER_CLIENT_SECRET")
+    "looker_base_url": Secrets.get_secret("LOOKER_BASE_URL"),
+    "looker_credentials_client_id": Secrets.get_secret("AIRFLOW_LOOKER_CLIENT_ID"),
+    "looker_credentials_client_secret": Secrets.get_secret("AIRFLOW_LOOKER_CLIENT_SECRET"),
 }
 
 
@@ -52,7 +52,7 @@ extraction_config = {
     tags=["looker", "api", "data dictionary"],
     default_args=default_args,
     description="Gets All Looker Models and explores to build Looker's data dictionary.",
-    dagrun_timeout=timedelta(minutes=120)
+    dagrun_timeout=timedelta(minutes=120),
 )
 def looker_data_dictionary():
 
@@ -73,12 +73,41 @@ def looker_data_dictionary():
         ingest_looker_boards = LookerIngestionOperator(
             task_id="ingest_looker_boards",
             target_dataset=LookerDatasets.ALL_BOARDS,
+            looker_requests_parameters={
+                "timeout": 1200,
+                "fields": (
+                    "can,content_metadata_id,created_at,deleted_at,description,id,"
+                    "section_order,title,updated_at,user_id,primary_homepage"
+                ),
+            },
             **extraction_config
         )
 
+        ingest_looker_board_sections = LookerIngestionOperator(
+            task_id="ingest_looker_board_sections",
+            target_dataset=LookerDatasets.ALL_BOARD_SECTIONS,
+            looker_requests_parameters={
+                "timeout": 1200,
+                "fields": (
+                    "can,created_at,deleted_at,description,board_id,id,item_order,visible_item_order,title,updated_at"
+                ),
+            },
+            **extraction_config
+        )
+        # Excluding the `location` field as it was causing the SDK to fail.
+        fields = (
+            "can,content_created_by,content_favorite_id,content_metadata_id,content_updated_at,custom_description,"
+            "custom_title,custom_url,dashboard_id,description,favorite_count,board_section_id,id,image_url,look_id,"
+            "lookml_dashboard_id,order,title,url,use_custom_description,use_custom_title,use_custom_url,view_count,"
+            "custom_image_data_base64,custom_image_url,use_custom_image"
+        )
         ingest_looker_board_items = LookerIngestionOperator(
             task_id="ingest_looker_board_items",
             target_dataset=LookerDatasets.ALL_BOARD_ITEMS,
+            looker_requests_parameters={
+                "timeout": 1200,
+                "fields": fields,
+            },
             **extraction_config
         )
 
@@ -88,9 +117,16 @@ def looker_data_dictionary():
             **extraction_config
         )
 
-        [ingest_looker_boards, ingest_looker_board_items, ingest_looker_content_validation]
+        [
+            ingest_looker_boards,
+            ingest_looker_board_sections,
+            ingest_looker_board_items,
+            ingest_looker_content_validation,
+        ]
 
-    with TaskGroup(group_id="looker_dashboards_ingestion") as looker_dashboards_ingestion:
+    with TaskGroup(
+        group_id="looker_dashboards_ingestion"
+    ) as looker_dashboards_ingestion:
         ingest_looker_dashboards = LookerIngestionOperator(
             task_id="ingest_looker_dashboards",
             target_dataset=LookerDatasets.ALL_DASHBOARDS,
@@ -108,14 +144,17 @@ def looker_data_dictionary():
                     }}
                 """.strip(),
                 "batch_size": 10,
-                "timeout": 1200
+                "timeout": 1200,
             },
             **extraction_config
         )
 
         ingest_looker_dashboards >> ingest_looker_dashboards_elements
 
-    with TaskGroup(group_id="extract_view_sql_table_tasks") as extract_view_sql_table_tasks:
+    with TaskGroup(
+        group_id="extract_view_sql_table_tasks"
+    ) as extract_view_sql_table_tasks:
+
         @task
         def parse_views():
             file_paths = looker_views_extractor.get_looker_file_paths()
@@ -128,14 +167,14 @@ def looker_data_dictionary():
         load_snowflake(parse_views())
 
     (
-        start() >>
-        [
+        start()
+        >> [
             extract_looker_dictionary_data(),
             looker_dashboards_ingestion,
             looker_boards_ingestion,
-            extract_view_sql_table_tasks
-        ] >>
-        end()
+            extract_view_sql_table_tasks,
+        ]
+        >> end()
     )
 
 
