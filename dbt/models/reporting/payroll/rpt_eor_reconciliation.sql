@@ -66,8 +66,16 @@ deduction_hourly_report as (
     group by all
 ),
 
+invoices as (
+    {{ dbt_utils.union_relations([
+        ref('dim_child_invoices'),
+        ref('dim_payment_statements'),
+        ref('dim_refund_statements')
+    ]) }}
+),
+
 fact_invoices as (
-    select * from {{ ref('fact_invoices') }}
+    select * from invoices
     where
         is_paid
         and issued_at >= '2023-06-01'
@@ -102,7 +110,7 @@ invoice_components_joined as (
         fact_invoices.contract_id,
         contracts.contract_oid,
         fact_invoices.currency as invoice_currency,
-        fact_invoices.fx_rate as invoice_currency_fx_rate,
+        fact_invoices.conversion_rate as invoice_currency_fx_rate,
         ic.invoice_component_type,
         ic.invoice_component_amount,
         fact_invoices.is_paid as is_invoice_paid,

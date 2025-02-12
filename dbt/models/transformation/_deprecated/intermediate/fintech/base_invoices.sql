@@ -5,6 +5,7 @@
     schema = 'fintech',
     tags = ['hourly', 'invoices', 'invoice_full_refresh'],
     snowflake_warehouse = 'TRANSFORMING_S',
+    enabled = false
     )
 }}
 

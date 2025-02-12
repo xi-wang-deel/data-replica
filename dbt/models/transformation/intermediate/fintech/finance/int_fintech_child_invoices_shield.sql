@@ -208,7 +208,7 @@ final as (
         fi.paid_at
         -- Semi-structured data
     from int_shield_child_invoices as c
-        left join {{ ref('base_invoices') }} as fi
+        left join {{ ref('int_child_invoices') }} as fi
             on c.invoice_id = fi.invoice_id
         left join shield_revenue as sf
             on

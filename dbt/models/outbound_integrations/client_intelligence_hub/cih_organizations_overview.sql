@@ -39,6 +39,13 @@ organizations_balance_transactions as (
     group by organization_id
 ),
 
+invoices as (
+    {{ dbt_utils.union_relations([
+        ref('dim_child_invoices'),
+        ref('dim_payment_statements')
+    ]) }}
+),
+
 organizations_pb_invoices as (
     select
         cc.organization_id,
@@ -47,7 +54,7 @@ organizations_pb_invoices as (
     from {{ ref('prepaid_billing_client_contracts') }} as cc
         left join {{ ref('prepaid_billing_periods') }} as bp
             on cc.prepaid_billing_client_contract_id = bp.prepaid_billing_client_contract_id
-        left join {{ ref('fact_invoices') }} as fi
+        left join invoices as fi
             on bp.invoice_id = fi.invoice_id
     where cc.status in ('ACTIVE', 'COMPLETED', 'NOT_STARTED')
     group by cc.organization_id
@@ -142,7 +149,7 @@ organizations_invoices_amount as (
             on p.prepaid_contract_id = cc.prepaid_billing_client_contract_id
         left join {{ ref('prepaid_billing_periods') }} as bp
             on cc.prepaid_billing_client_contract_id = bp.prepaid_billing_client_contract_id
-        left join {{ ref('fact_invoices') }} as fi on bp.invoice_id = fi.invoice_id
+        left join invoices as fi on bp.invoice_id = fi.invoice_id
     group by p.organization_id
 ),
 
@@ -218,4 +225,3 @@ final as (
 
 select *
 from final
-order by organization_id
