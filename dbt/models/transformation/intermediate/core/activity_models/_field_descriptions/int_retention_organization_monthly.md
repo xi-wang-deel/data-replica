@@ -133,19 +133,19 @@ Number of organizations that were won back this month after previously being chu
 {% enddocs %}
 
 {% docs int_organization_retention_monthly__mrr_expanded_yoy %}
-Expanded MRR, reflecting the growth in SaaS revenue from existing customers over the past year.
+Expanded MRR, reflecting the growth in SaaS revenue from existing customers over the past year. Only applies to organizations generating SaaS Revenue 12 months before the reprting date.
 {% enddocs %}
 
 {% docs int_organization_retention_monthly__mrr_churned_yoy %}
-SaaS revenue lost from organizations/products that churned by the end of this month, based on their revenue 12 months ago. Represents MRR churned year-over-year.
+SaaS revenue lost from organizations/products that churned by the end of this month, based on their revenue 12 months ago. Represents MRR churned year-over-year. Only applies to organizations generating SaaS Revenue 12 months before the reprting date.
 {% enddocs %}
 
 {% docs int_organization_retention_monthly__mrr_contracted_yoy %}
-Contracted MRR, indicating a decrease in SaaS revenue from active organizations/products over the past year.
+Contracted MRR, indicating a decrease in SaaS revenue from active organizations/products over the past year. Only applies to organizations generating SaaS Revenue 12 months before the reprting date.
 {% enddocs %}
 
 {% docs int_organization_retention_monthly__mrr_cross_sell_yoy %}
-Added / Cross-Sell MRR, indicating an increase in SaaS revenue due to the addition of a new primary product from active organizations over the past year.
+Added / Cross-Sell MRR, indicating an increase in SaaS revenue due to the addition of a new primary product from active organizations over the past year. Only applies to organizations generating SaaS Revenue 12 months before the reprting date.
 {% enddocs %}
 
 {% docs int_organization_retention_monthly__mrr_new_mom %}
