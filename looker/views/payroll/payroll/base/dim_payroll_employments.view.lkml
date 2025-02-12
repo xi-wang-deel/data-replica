@@ -100,13 +100,13 @@ view: dim_payroll_employments {
 
   dimension: vendor {
     type: string
-    sql: ${TABLE}.vendor ;;
+    sql: upper(${TABLE}.vendor) ;;
     description: "Vendor software where the contract was synced"
   }
 
   dimension: is_payspace_active {
     type: yesno
-    sql: iff(${vendor} = 'payspace', true, false) ;;
+    sql: iff(${vendor} = 'PAYSPACE', true, false) ;;
     description: "TRUE if the vendor is PAYSPACE"
   }
 
