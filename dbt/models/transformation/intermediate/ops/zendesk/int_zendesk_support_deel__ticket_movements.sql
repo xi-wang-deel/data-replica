@@ -29,7 +29,7 @@ tickets as (
         t.created_at,
         t.status,
         lower(replace(t.first_group_category_ever, ' ', '_')) as first_group_category,
-        lower(replace(g.group_subcategory, ' ', '_')) as first_group_subcategory,
+        g.group_subcategory_lower as first_group_subcategory,
         g.group_level as first_group_level,
         t.tags_deescalate_to_support as is_incorrect_escalation,
         t.is_declined_escalation_ticket as is_escalation_declined,

@@ -32,6 +32,16 @@ The broad category under which the group falls, providing a high-level classific
 A more specific subcategory of the group that further refines its classification under the main group category: used mainly for CX to differentiate between PODs (Client, Core, Country).
 {% enddocs %}
 
+{% docs zendesk_support_deel_groups__group_category_lower %} 
+Cleaned group_category. Converted to lower case and spaces replaced with underscores.
+The broad category under which the group falls, providing a high-level classification of the group.
+{% enddocs %}
+
+{% docs zendesk_support_deel_groups__group_subcategory_lower %}
+Cleaned group_subcategory. Converted to lower case and spaces replaced with underscores.
+A more specific subcategory of the group that further refines its classification under the main group category: used mainly for CX to differentiate between PODs (Client, Core, Country).
+{% enddocs %}
+
 {% docs zendesk_support_deel_groups__group_level %}
 The level or tier of the group, which can represent a hierarchy of customer tickets handling within the organization.
 {% enddocs %}

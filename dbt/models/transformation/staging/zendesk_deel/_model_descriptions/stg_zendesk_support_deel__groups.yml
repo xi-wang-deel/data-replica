@@ -58,3 +58,11 @@ models:
       - name: group_description
         description: |
           {{ doc("zendesk_support_deel_groups__group_description") }}
+
+      - name: group_category_lower
+        description: |
+          {{ doc("zendesk_support_deel_groups__group_category_lower") }}
+
+      - name: group_subcategory_lower
+        description: |
+          {{ doc("zendesk_support_deel_groups__group_subcategory_lower") }}

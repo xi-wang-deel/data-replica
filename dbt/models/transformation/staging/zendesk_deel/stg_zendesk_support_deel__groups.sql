@@ -1,7 +1,7 @@
 -- stg_zendesk_support_deel__groups.sql
 
 {{ config(
-    materialized = 'view',
+    materialized = 'table',
     schema = 'zendesk_support',
     tags = ['zendesk_support']
 ) }}
@@ -25,6 +25,8 @@ with final as (
         end as group_level,
         gc.poc as group_poc,
         gc.description as group_description,
+        lower(replace(gc.group_subcategory, ' ', '_')) as group_subcategory_lower,
+        lower(replace(gc.group_category, ' ', '_')) as group_category_lower,
 
         -- Numerics
 

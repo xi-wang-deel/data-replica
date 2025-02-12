@@ -17,13 +17,6 @@ zd_users as (
     from {{ ref('int_zendesk_support_deel__users') }}
 ),
 
-zd_jira_links as (
-    select
-        *,
-        iff(team_owning_the_request is not null, rank() over (partition by ticket_id order by jira_link_updated_at asc), null) as team_owner_order_asc
-    from {{ ref('int_zendesk_support_deel__jira_links') }}
-),
-
 comments_aggregated as (
     select *
     from {{ ref('int_zendesk_support_deel__ticket_comments_aggregated') }}
@@ -37,6 +30,14 @@ ticket_metrics as (
 events_history as (
     select *
     from {{ ref('int_zendesk_support_deel__events_history') }}
+),
+
+groups as (
+    select
+        group_id,
+        group_subcategory_lower,
+        group_category_lower
+    from {{ ref('stg_zendesk_support_deel__groups') }}
 ),
 
 ticket_movements as ( -- CTE to get the movement events and rename them for readability in this model
@@ -106,20 +107,7 @@ movements_to_linked as ( -- this captures all the tickets at the end of a moveme
     from ticket_movements
     where
         moved_to_tool = 'zendesk' --filter out jira tickets as these cannot be joined
-    group by 1,2
-),
-
-zd_jira_datapoints as (
-    select
-        jl.ticket_id,
-        min(iff(jl.team_owning_the_request is not null and jl.team_owner_order_asc = 1, jl.team_owning_the_request, null)) as team_owning_the_request,
-        sum(case when jl.status_category != 'Done' then 1 else 0 end) as zd_has_active_jira_issues,
-        max(case when jl.was_incorrectly_escalated = 'true' then jl.was_incorrectly_escalated end) as was_incorrectly_escalated,
-        max(case when jl.issue_type in ('ENG - Escalations', 'Payments Operations - Escalations') then true end) as has_jira_l4_escalation
-
-    from
-        zd_jira_links as jl
-    group by 1
+    group by 1, 2
 ),
 
 count_reopens as (
@@ -396,7 +384,7 @@ select
     end as absorbed_by_level,
     case
         when is_l1_customer_support_ticket = true and direct_escalations = 0
-            then 'L1'
+            then coalesce(g.group_subcategory_lower, g.group_category_lower)
         when is_l1_customer_support_ticket = true
             then movements_from_orig.last_escalated_to_group
     end as absorbed_by_group,
@@ -502,14 +490,7 @@ select
     iff(t.deel_advance_decision ilike '%approved%', true, false) as is_deel_advance_approved,
     iff(t.poa_decision ilike '%approved%', true, false) as is_poa_approved,
     iff(t.eor_quote_decision ilike '%approved%', true, false) as is_eor_quote_approved,
-    iff(t.tags_deescalate_to_support = true or jira.was_incorrectly_escalated = 'true', true, false) as was_incorrectly_escalated,
     ab.enduser_abandoned_after_5m_frt,
-    case
-        when
-            t.form_name = 'Support Internal requests'
-            and iff(original_ticket.tags_deescalate_to_support = true or jira.was_incorrectly_escalated = 'true', true, false)
-            then true
-    end as original_ticket_was_incorrectly_escalated,
     iff(metric.agent_work_time_sla_breaches > 0, true, false) as was_agent_work_time_sla_breached,
     iff(metric.requester_wait_time_sla_breaches > 0, true, false) as was_requester_wait_time_sla_breached,
     iff(metric.first_reply_time_sla_breaches > 0, true, false) as was_first_reply_time_sla_breached,
@@ -613,6 +594,8 @@ from
     left join zd_users as incident_agent
         on t.agent_assigned_atm_incident_raised_user_id = incident_agent.user_id
     -- other joins
+    left join groups as g
+        on t.group_id = g.group_id
     left join first_ever_assignee as first_assignee
         on t.ticket_id = first_assignee.ticket_id
     left join comments_aggregated as comments
@@ -623,8 +606,6 @@ from
         on t.ticket_id = tsd.ticket_id
     left join ticket_metrics as metric
         on t.ticket_id = metric.ticket_id
-    left join zd_jira_datapoints as jira
-        on coalesce(original_ticket.ticket_id, t.ticket_id) = jira.ticket_id
     left join count_reopens as reopens
         on t.ticket_id = reopens.ticket_id
     left join ticket_assignments as assignments
