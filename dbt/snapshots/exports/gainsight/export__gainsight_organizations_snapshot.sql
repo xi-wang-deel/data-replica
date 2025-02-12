@@ -560,6 +560,13 @@
             order by reporting_month desc
         ) = 1
     ),
+
+    payroll_funding_reminders_list as (
+        select *
+
+        from
+            {{ ref('payroll_funding_reminders__client_list_20250211') }}
+    ),
     -----------------------
     -----------------------
 
@@ -722,6 +729,7 @@
             high_growth_flag.is_high_growth_client_3m_based_on_initial_segment,
             high_growth_flag.is_high_growth_client_6m_based_on_initial_segment,
             high_growth_flag.is_high_growth_client_12m_based_on_initial_segment,
+            coalesce(pfrl.organization_id is not null, false) as is_in_payroll_funding_reminders_list,
 
             -- Dates
             o.min_payment_date,
@@ -797,6 +805,8 @@
                 on o.organization_id = usp_overdue.organization_id
             left join high_growth_flag
                 on o.organization_id = high_growth_flag.organization_id
+            left join payroll_funding_reminders_list as pfrl
+                on o.organization_id = pfrl.organization_id
     )
 
     select *

@@ -1,0 +1,12 @@
+version: 2
+
+seeds:
+  - name: payroll_funding_reminders__client_list_20250211
+    config:
+      group: customer_success
+    description: |
+      This seed contains a list of organization IDs that should be targeted with payroll funding reminders, based on the Payroll Funding Analysis.
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("payroll_funding_reminders__client_list_20250211__organization_id") }}
