@@ -73,6 +73,7 @@ ba_benefit_providers as (
         -- IDs
         p.ba_benefit_provider_id,
         p.benefit_id,
+        p.legal_entity_id,
         -- Strings
         p.benefit_type,
         replace(upper(b.name), ' ', '_') as benefit_name,
@@ -115,6 +116,17 @@ ba_benefit_provider_plans as (
     from {{ ref('stg_deel_public__ba_benefit_provider_plans') }}
 ),
 
+time_tracking as (
+
+    select
+        contract_oid,
+        schedule_employment_type,
+        work_hours_per_week
+    from {{ ref('int_deel_time_tracking_new') }}
+    qualify row_number() over (partition by contract_oid order by schedule_created_at desc) = 1
+
+),
+
 contracts as (
 
     select
@@ -129,7 +141,9 @@ contracts as (
         eor_contract.eor_signed_ea_at as deel_countersign_ea_at,
         mile.worker_signed_at as employee_sign_ea_at,
         mile.end_date as contract_end_date,
-        org.legal_company_name_clean
+        org.legal_company_name_clean,
+        coalesce(tt.schedule_employment_type = 'PART_TIME' or sow_contract.employment_type = 'part time', false) as is_part_time,
+        coalesce(tt.work_hours_per_week, sow_contract.work_hours_per_week) as work_hours_per_week
     from {{ ref('stg_deel_public__contract') }} as contract
         left join {{ ref('int_eor_contract_mapping') }} as eor_contract
             on contract.contract_id = eor_contract.contract_id
@@ -143,6 +157,8 @@ contracts as (
             on eor_contract.eor_contract_id = ref.eor_contract_id
         left join {{ ref('base_organization') }} as org
             on ref.organization_id = org.organization_id
+        left join time_tracking as tt
+            on contract.contract_oid = tt.contract_oid
 ),
 
 final as (
@@ -311,7 +327,17 @@ final as (
             when date_part(day, start_at) = 1 then start_at::date
             else date_trunc(month, dateadd(month, 1, start_at))::date
         end as eligibility_start_date,
-        last_day(least_ignore_nulls(ba_contract_benefits.offering_ended_at, contracts.contract_end_date), month)::date as eligibility_end_date
+        last_day(least_ignore_nulls(ba_contract_benefits.offering_ended_at, contracts.contract_end_date), month)::date as eligibility_end_date,
+
+        -- If both participation fields are null, keep this boolean as null
+        case
+            when cbs.participation is null and ebs.participation is null then null
+            when cbs.participation = 'MANDATORY' then true
+            when ebs.participation = 'MANDATORY' then true
+            else false
+        end as is_benefit_mandatory,
+        cbs.participation,
+        ebs.participation as employee_participation
 
     from ba_contract_benefits
         left join ba_benefit_providers as csp
@@ -325,6 +351,20 @@ final as (
         inner join contracts
         --using inner join as getting benefits from contracts that are filtered out in staging contracts model e.g. test ones
             on ba_contract_benefits.contract_id = contracts.contract_id
+        left join {{ ref('stg_deel_benefits__benefit_settings') }} as cbs
+            on
+                csp.benefit_id = cbs.benefit_id
+                and csp.legal_entity_id = cbs.legal_entity_id
+                and contracts.is_part_time = cbs.is_for_part_time_contracts
+                and contracts.work_hours_per_week between cbs.from_work_hours_per_week and cbs.to_work_hours_per_week
+                and cbs.participation != 'DISABLED'
+        left join {{ ref('stg_deel_benefits__benefit_settings') }} as ebs
+            on
+                esp.benefit_id = ebs.benefit_id
+                and esp.legal_entity_id = ebs.legal_entity_id
+                and contracts.is_part_time = ebs.is_for_part_time_contracts
+                and contracts.work_hours_per_week between ebs.from_work_hours_per_week and ebs.to_work_hours_per_week
+                and ebs.participation != 'DISABLED'
 )
 
 select *

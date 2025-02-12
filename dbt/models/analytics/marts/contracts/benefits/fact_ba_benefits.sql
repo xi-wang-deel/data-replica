@@ -81,7 +81,8 @@ with final as (
         is_insurer_list,
         is_ben_admin,
         eligibility_start_date,
-        eligibility_end_date
+        eligibility_end_date,
+        is_benefit_mandatory
 
     from {{ ref('int_ba_benefits') }}
 )

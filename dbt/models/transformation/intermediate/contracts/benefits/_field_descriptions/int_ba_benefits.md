@@ -320,3 +320,8 @@ If the contract's start date is already the first day of the month, then refers 
 {% docs int_ba_benefits__eligibility_end_date %}
 End date of Benefit eligibility. Refers to the last day of the month of the contract's end date.
 {% enddocs %}
+
+{% docs int_ba_benefits__is_benefit_mandatory %}
+Flag indicating if benefit is mandatory. 
+Based on: Provider legal entity, whether or not the contract is part-time, and contract's work hours per week.
+{% enddocs %}

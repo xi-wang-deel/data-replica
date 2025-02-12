@@ -22,7 +22,8 @@ benefits_flags as (
         boolor_agg(status = 'ENROLLED' and benefit_type = 'HEALTHCARE') as is_enrolled_to_healthcare_benefit,
         boolor_agg(status = 'ENROLLED' and benefit_type = 'LIFE_INSURANCE') as is_enrolled_to_life_benefit,
         boolor_agg(status = 'ENROLLED' and benefit_type = 'PENSION') as is_enrolled_to_pension_benefit,
-        boolor_agg(status = 'ENROLLED' and benefit_type = 'MEAL_VOUCHER') as is_enrolled_to_meal_voucher_benefit
+        boolor_agg(status = 'ENROLLED' and benefit_type = 'MEAL_VOUCHER') as is_enrolled_to_meal_voucher_benefit,
+        boolor_agg(is_benefit_mandatory = true) as is_benefit_mandatory
     from {{ ref('int_ba_benefits') }}
     group by 1
 ),
@@ -99,6 +100,7 @@ final as (
         bf.is_enrolled_to_life_benefit,
         bf.is_enrolled_to_pension_benefit,
         bf.is_enrolled_to_meal_voucher_benefit,
+        bf.is_benefit_mandatory,
 
         -- SOW fields; Exclude those that are already in int_eor_contracts, as we only want the "miscellaneous" fields
         case

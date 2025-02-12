@@ -328,3 +328,7 @@ models:
       - name: eligibility_end_date
         description: |
           {{ doc("int_ba_benefits__eligibility_end_date") }}
+
+      - name: is_benefit_mandatory
+        description: |
+          {{ doc("int_ba_benefits__is_benefit_mandatory") }}

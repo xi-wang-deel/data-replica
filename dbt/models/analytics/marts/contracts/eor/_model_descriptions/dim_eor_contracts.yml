@@ -5092,3 +5092,7 @@ models:
       - name: employee_agreement_sent_at
         description: |
           {{ doc("stg_deel_public__eor_contracts__employee_agreement_sent_at") }}
+
+      - name: is_benefit_mandatory
+        description: |
+          {{ doc("int_ba_benefits__is_benefit_mandatory") }}
