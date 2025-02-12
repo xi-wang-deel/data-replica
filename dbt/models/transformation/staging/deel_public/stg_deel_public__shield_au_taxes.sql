@@ -1,5 +1,4 @@
 -- stg_deel_public__shield_au_taxes.sql
-
 {{
   config(
     materialized = 'view',

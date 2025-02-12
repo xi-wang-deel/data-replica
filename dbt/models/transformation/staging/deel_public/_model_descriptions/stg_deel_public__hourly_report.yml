@@ -172,3 +172,7 @@ models:
       - name: hourly_report_preset_id
         description: |
           {{ doc("stg_deel_public__hourly_report__hourly_report_preset_id") }}
+
+      - name: service_period
+        description: |
+          {{ doc("stg_deel_public__hourly_report__service_period") }}

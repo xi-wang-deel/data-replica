@@ -159,3 +159,7 @@ UUID of hourly report
 {% docs stg_deel_public__hourly_report__hourly_report_preset_id %}
 Unique Identifier of Hourly Report Preset
 {% enddocs %}
+
+{% docs stg_deel_public__hourly_report__service_period %}
+Month/Year related to when the service related to the charge was done
+{% enddocs %}

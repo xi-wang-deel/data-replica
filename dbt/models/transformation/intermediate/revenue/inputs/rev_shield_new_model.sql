@@ -25,6 +25,8 @@ with final as (
         inv.paid_at,
         inv.issued_at,
         hr.currency as invoice_item_currency,
+        hr.service_period,
+        coalesce(hr.service_period, inv.issued_at)::date as revenue_date,
         -- hr.shield_source_invoice_id,  -- Invoice 3583087 has more than one id. That creates dups in revenue
         hr.shield_source_contract_id,
         hr.fx_rate,

@@ -101,6 +101,7 @@ select
     hr.invoice_report_category_id is not null as is_custom_category,
 
     -- Dates
+    hr.service_period,
 
     -- Timestamps
     hr.reported_at,

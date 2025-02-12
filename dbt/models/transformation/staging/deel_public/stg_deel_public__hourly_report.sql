@@ -13,8 +13,6 @@ with final as (
         public_id as hourly_report_uuid,
         contract_id::string as contract_id,
         invoice_id,
-        shield_source_invoice_id,
-        shield_source_contract_id,
         reporter_id as reporter_profile_id,
         reviewer_profile_id,
         remover_profile_id,
@@ -39,6 +37,7 @@ with final as (
         review_reason,
         type,
         delete_reason,
+        to_date(service_period || '-01') as service_period,
 
         -- Numerics
         bonus as bonus_amount,

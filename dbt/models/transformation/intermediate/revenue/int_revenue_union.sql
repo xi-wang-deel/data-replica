@@ -1214,7 +1214,7 @@ with revenue_union as (
         team_id,
         organization_id,
         false as is_card_transaction,
-        issued_at::date as revenue_date,
+        revenue_date,
         paid_at::date as sales_revenue_date,
         'deel_shield' as type,
         invoice_item_currency as currency,
