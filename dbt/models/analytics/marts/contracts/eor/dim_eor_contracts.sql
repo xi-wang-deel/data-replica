@@ -73,6 +73,21 @@ deposits as (
     qualify row_number() over (partition by contract_id order by transacted_date desc) = 1
 ),
 
+quote_validation_logs as (
+
+    select
+        eor_contract_id,
+        max(is_ai_validation_task_1_passed) as is_ai_validation_task_1_passed,
+        max(is_ai_validation_task_2_passed) as is_ai_validation_task_2_passed,
+        max(is_ai_validation_task_3_passed) as is_ai_validation_task_3_passed,
+        max(is_ai_validation_task_4_passed) as is_ai_validation_task_4_passed,
+        max(is_ai_validation_task_5_passed) as is_ai_validation_task_5_passed,
+        max(is_ai_validation_task_38_passed) as is_ai_validation_task_38_passed
+    from {{ ref('int_eor_quote_validation_logs') }}
+    group by 1
+
+),
+
 final as (
     select
 
@@ -236,7 +251,7 @@ final as (
             on ec.eor_employee_contract_id = i9_2.contract_id
         left join {{ ref('stg_deel_eor_experience__tax_reduction') }} as tax
             on ec.eor_contract_id = tax.eor_contract_id
-        left join {{ ref('int_eor_quote_validation_logs') }} as qvl
+        left join quote_validation_logs as qvl
             on ec.eor_contract_id = qvl.eor_contract_id
         left join {{ ref('stg_deel_eor_experience__incentive_plans') }} as ip
             on ec.active_eor_sow_id = ip.eor_sow_id -- Should be unique
