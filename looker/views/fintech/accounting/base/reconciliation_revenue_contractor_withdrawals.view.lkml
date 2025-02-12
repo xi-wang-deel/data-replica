@@ -31,17 +31,10 @@ view: reconciliation_revenue_contractor_withdrawals {
     description: "Unique key generated from tms_reconciliation_id, deel_platform_id, withdrawal_id, journal_entry_id"
   }
 
-  dimension: tms_reconciliation_id {
+  dimension: reconciliation_id {
     type: string
     group_label: " IDs"
-    sql: ${TABLE}.tms_reconciliation_id ;;
-    description: "Treasury reconciliation id"
-  }
-
-  dimension: ns_reconciliation_id {
-    type: string
-    group_label: " IDs"
-    sql: ${TABLE}.ns_reconciliation_id ;;
+    sql: ${TABLE}.reconciliation_id ;;
     description: "NS reconciliation_id"
   }
 
@@ -125,6 +118,188 @@ view: reconciliation_revenue_contractor_withdrawals {
     sql: ${TABLE}.fintech_revenue_reconciliation_usd ;;
     description: "Revenue reconciliation calculation, initial_withdrawal_amount_usd - final_withdrawal_amount_usd - fintech_revenue_usd."
   }
+  dimension: payout_variable_lc {
+    type: number
+    value_format_name: decimal_2
+    sql: ${TABLE}.payout_variable_lc ;;
+    description: "Sum of revenue amounts (pay-out variable + exchange variable) in local currency"
+  }
+
+  dimension: payout_variable_usd {
+    type: number
+    value_format_name: decimal_2
+    sql: ${TABLE}.payout_variable_usd ;;
+    description: "Sum of revenue amounts (pay-out variable + exchange variable) in USD"
+  }
+
+  dimension: payout_fixed_lc {
+    type: number
+    value_format_name: decimal_2
+    sql: ${TABLE}.payout_fixed_lc ;;
+    description: "Fixed revenue amount (Payout fixed + exchange fixed) in local currency"
+  }
+
+  dimension: payout_fixed_usd {
+    type: number
+    value_format_name: decimal_2
+    sql: ${TABLE}.payout_fixed_usd ;;
+    description: "Fixed revenue amount (Payout fixed + exchange fixed) in USD"
+  }
+
+  dimension: payout_fx_spread_lc {
+    type: number
+    value_format_name: decimal_2
+    sql: ${TABLE}.payout_fx_spread_lc ;;
+    description: "FX spread revenue (Pay-out spread) in local currency"
+  }
+
+  dimension: payout_fx_spread_usd {
+    type: number
+    value_format_name: decimal_2
+    sql: ${TABLE}.payout_fx_spread_usd ;;
+    description: "FX spread revenue (Pay-out spread) in USD"
+  }
+
+  dimension: payout_cross_border_lc {
+    type: number
+    value_format_name: decimal_2
+    sql: ${TABLE}.payout_cross_border_lc ;;
+    description: "FX spread revenue (Pay-out cross-boarder) in local currency"
+  }
+
+  dimension: payout_cross_border_usd {
+    type: number
+    value_format_name: decimal_2
+    sql: ${TABLE}.payout_cross_border_usd ;;
+    description: "FX spread revenue (Pay-out cross-boarder) in USD"
+  }
+
+  dimension: ns_payout_variable_lc {
+    type: number
+    value_format_name: decimal_2
+    sql: ${TABLE}.ns_payout_variable_lc ;;
+    description: "Netsuite Variable revenue in local currency (account_number = 400018)"
+  }
+
+  dimension: ns_payout_variable_usd {
+    type: number
+    value_format_name: decimal_2
+    sql: ${TABLE}.ns_payout_variable_usd ;;
+    description: "NS Variable revenue in USD (account_number = 400018)"
+  }
+
+  dimension: ns_payout_fixed_lc {
+    type: number
+    value_format_name: decimal_2
+    sql: ${TABLE}.ns_payout_fixed_lc ;;
+    description: "NS Fixed revenue in local currency (account_number = 400017)"
+  }
+
+  dimension: ns_payout_fixed_usd {
+    type: number
+    value_format_name: decimal_2
+    sql: ${TABLE}.ns_payout_fixed_usd ;;
+    description: "NS Fixed revenue in USD  (account_number = 400017)"
+  }
+
+  dimension: ns_payout_fx_spread_lc {
+    type: number
+    value_format_name: decimal_2
+    sql: ${TABLE}.ns_payout_fx_spread_lc ;;
+    description: "Netsuite FX spread revenue in local currency (account_number = 400009)"
+  }
+
+  dimension: ns_payout_fx_spread_usd {
+    type: number
+    value_format_name: decimal_2
+    sql: ${TABLE}.ns_payout_fx_spread_usd ;;
+    description: "Netsuite FX spread revenue in USD (account_number = 400009)"
+  }
+
+  dimension: ns_payout_cross_border_lc {
+    type: number
+    value_format_name: decimal_2
+    sql: ${TABLE}.ns_payout_cross_border_lc ;;
+    description: "Netsuite Cross-border revenue in local currency (account_number = 400011)"
+  }
+
+  dimension: ns_payout_cross_border_usd {
+    type: number
+    value_format_name: decimal_2
+    sql: ${TABLE}.ns_payout_cross_border_usd ;;
+    description: "Netsuite Cross-border revenue in USD (account_number = 400011)"
+  }
+
+  dimension: diff_payout_variable_usd {
+    type: number
+    value_format_name: decimal_2
+    sql: ${TABLE}.diff_payout_variable_usd ;;
+    description: "Difference in USD between Netsuite and withdrawal variable revenues"
+  }
+
+  dimension: diff_payout_fixed_usd {
+    type: number
+    value_format_name: decimal_2
+    sql: ${TABLE}.diff_payout_fixed_usd ;;
+    description: "Difference in USD between the fixed revenue reported in Netsuite and that from withdrawals"
+  }
+
+  dimension: diff_payout_fx_spread_usd {
+    type: number
+    value_format_name: decimal_2
+    sql: ${TABLE}.diff_payout_fx_spread_usd ;;
+    description: "Difference in USD for FX spread revenue between Netsuite and withdrawals"
+  }
+
+  dimension: diff_payout_cross_border_usd {
+    type: number
+    value_format_name: decimal_2
+    sql: ${TABLE}.diff_payout_cross_border_usd ;;
+    description: "Difference in USD for cross-border revenue between Netsuite and withdrawals"
+  }
+
+  dimension: is_variable_amount_consistent {
+    type: yesno
+    group_label: " Booleans"
+    sql: ${TABLE}.is_variable_amount_consistent ;;
+    description: "Boolean flag indicating if the absolute difference in Variable Payout is below 1"
+  }
+
+  dimension: is_fixed_amount_consistent {
+    type: yesno
+    group_label: " Booleans"
+    sql: ${TABLE}.is_fixed_amount_consistent ;;
+    description: "Boolean flag indicating if the absolute difference in Fixed Payout is below 1"
+  }
+
+  dimension: is_fx_spread_amount_consistent {
+    type: yesno
+    group_label: " Booleans"
+    sql: ${TABLE}.is_fx_spread_amount_consistent ;;
+    description: "Boolean flag indicating if the absolute difference in FX spread is below 1"
+  }
+
+  dimension: is_cross_border_amount_consistent {
+    type: yesno
+    group_label: " Booleans"
+    sql: ${TABLE}.is_cross_border_amount_consistent ;;
+    description: "Boolean flag indicating if the absolute difference in cross boarder is below 1"
+  }
+
+  dimension: is_all_gl_amount_consistent {
+    type: yesno
+    group_label: " Booleans"
+    sql: ${TABLE}.is_all_gl_amount_consistent ;;
+    description: "Aggregate boolean that is true when all individual general ledgers revenue differences (variable, fixed, FX spread, and cross-border) are within acceptable limits (i.e., below 1 USD)."
+  }
+
+  dimension: is_match_amount_consistent {
+    type: yesno
+    group_label: " Booleans"
+    sql: ${TABLE}.is_match_amount_consistent ;;
+    description: "Boolean flag that verifies if the overall revenue consistency aligns with the aggregated GL consistency, ensuring both checks are in agreement."
+  }
+
 
   dimension: is_amount_consistent {
     type: yesno

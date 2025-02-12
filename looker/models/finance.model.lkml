@@ -259,6 +259,13 @@ explore: rpt_open_invoice_reconciliation {
   }
 }
 
+explore: invoice_payments_allocation {
+  description: "This model represents the many-to-many relationship between invoices and payments
+      It validates, for each row, whether the value assigned on the platform for the payment matches the corresponding treasury financial transaction"
+  label: "Finance | Invoice Payment Allocation"
+  view_label: "» Invoice Payment Allocation"
+}
+
 # VALUE FORMATS
 named_value_format: currency_value_format {
   value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"

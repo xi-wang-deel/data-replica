@@ -47,8 +47,7 @@ view: +reconciliation_revenue_contractor_withdrawals {
   set: detail {
     fields: [
         unique_key,
-        tms_reconciliation_id,
-        ns_reconciliation_id,
+        reconciliation_id,
         withdrawal_id,
         journal_entry_id,
         deel_platform_type,
@@ -154,6 +153,116 @@ view: +reconciliation_revenue_contractor_withdrawals {
     sql: abs(${diff_usd}) ;;
     value_format_name: usd_0
     description: "Total difference between deposit usd_amount and ns_usd_amount"
+    drill_fields: [detail*]
+  }
+
+  # revenue breakdown
+
+  measure: total_payout_variable_usd {
+    type: sum
+    group_label: "Revenue"
+    sql: ${payout_variable_usd} ;;
+    value_format_name: decimal_0
+    description: "Total USD amount for variable payout"
+    drill_fields: [detail*]
+  }
+
+  measure: total_payout_fixed_usd {
+    type: sum
+    group_label: "Revenue"
+    sql: ${payout_fixed_usd} ;;
+    value_format_name: decimal_0
+    description: "Total USD amount for fixed payout"
+    drill_fields: [detail*]
+  }
+
+  measure: total_payout_fx_spread_usd {
+    type: sum
+    group_label: "Revenue"
+    sql: ${payout_fx_spread_usd} ;;
+    value_format_name: decimal_0
+    description: "Total USD amount for FX spread payout"
+    drill_fields: [detail*]
+  }
+
+  measure: total_payout_cross_border_usd {
+    type: sum
+    group_label: "Revenue"
+    sql: ${payout_cross_border_usd} ;;
+    value_format_name: decimal_0
+    description: "Total USD amount for cross-border payout"
+    drill_fields: [detail*]
+  }
+
+  measure: total_ns_payout_variable_usd {
+    type: sum
+    group_label: "Revenue"
+    sql: ${ns_payout_variable_usd} ;;
+    value_format_name: decimal_0
+    description: "Total USD amount for NS variable payout"
+    drill_fields: [detail*]
+  }
+
+  measure: total_ns_payout_fixed_usd {
+    type: sum
+    group_label: "Revenue"
+    sql: ${ns_payout_fixed_usd} ;;
+    value_format_name: decimal_0
+    description: "Total USD amount for NS fixed payout"
+    drill_fields: [detail*]
+  }
+
+  measure: total_ns_payout_fx_spread_usd {
+    type: sum
+    group_label: "Revenue"
+    sql: ${ns_payout_fx_spread_usd} ;;
+    value_format_name: decimal_0
+    description: "Total USD amount for NS FX spread payout"
+    drill_fields: [detail*]
+  }
+
+  measure: total_ns_payout_cross_border_usd {
+    type: sum
+    group_label: "Revenue"
+    sql: ${ns_payout_cross_border_usd} ;;
+    value_format_name: decimal_0
+    description: "Total USD amount for NS cross-border payout"
+    drill_fields: [detail*]
+  }
+
+  measure: total_diff_payout_variable_usd {
+    type: sum
+    group_label: "diff - Revenue"
+    sql: ${diff_payout_variable_usd} ;;
+    value_format_name: usd_0
+    description: "Total difference in USD for variable payout"
+    drill_fields: [detail*]
+  }
+
+  measure: total_diff_payout_fixed_usd {
+    type: sum
+    group_label: "diff - Revenue"
+    sql: ${diff_payout_fixed_usd} ;;
+    value_format_name: usd_0
+    description: "Total difference in USD for fixed payout"
+    drill_fields: [detail*]
+  }
+
+  measure: total_diff_payout_fx_spread_usd {
+    type: sum
+    group_label: "diff - Revenue"
+    sql: ${diff_payout_fx_spread_usd} ;;
+    value_format_name: usd_0
+    description: "Total difference in USD for FX spread payout"
+    drill_fields: [detail*]
+  }
+
+  measure: total_diff_payout_cross_border_usd {
+    type: sum
+    group_label: "diff - Revenue"
+    sql: ${diff_payout_cross_border_usd} ;;
+    value_format_name: usd_0
+    description: "Total difference in USD for cross-border payout"
     drill_fields: [detail*]
   }
 #}

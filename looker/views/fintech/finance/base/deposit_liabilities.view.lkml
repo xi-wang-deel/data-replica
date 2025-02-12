@@ -150,20 +150,12 @@ view: deposit_liabilities {
     description: "transactional amount of payment"
   }
 
-  dimension: fx_rate {
+  dimension: todays_fx_rate {
     type: number
     group_label: " FX"
     value_format_name: decimal_4
-    sql: ${TABLE}.fx_rate ;;
+    sql: ${TABLE}.todays_fx_rate ;;
     description: "fx rate generated on a daily basis from int_forex model"
-  }
-
-  dimension: fx_rate_2023_eoy {
-    type: number
-    group_label: " FX"
-    value_format_name: decimal_4
-    sql: ${TABLE}.fx_rate_2023_eoy ;;
-    description: "2023-12-31 fx rate which is generated from int_forex model"
   }
 
   dimension: amount_usd {
@@ -175,14 +167,49 @@ view: deposit_liabilities {
     description: "invoice amount converted to USD amount based current daily forex rates"
   }
 
-
-  dimension: invoice_amount_usd_fx_2023_eoy {
+  dimension: invoice_amount_usd_fx_2023_12 {
     type: number
     group_label: " USD"
     value_format_name: decimal_2
-    label: "Amount USD (2023 FX)"
-    sql: ${TABLE}.invoice_amount_usd_fx_2023_eoy ;;
-    description: "this field converts invoice amount to a USD amount by dividing 2023-12-31 rate for that specific currency"
+    label: "Amount USD (2023-12)"
+    sql: ${TABLE}.invoice_amount_usd_fx_2023_12 ;;
+    description: "This field converts the invoice amount to a USD amount using the rate from 2023-12-31"
+  }
+
+  dimension: invoice_amount_usd_fx_2024_03 {
+    type: number
+    group_label: " USD"
+    value_format_name: decimal_2
+    label: "Amount USD (2024-03)"
+    sql: ${TABLE}.invoice_amount_usd_fx_2024_03 ;;
+    description: "This field converts the invoice amount to a USD amount using the rate from 2024-03-31"
+  }
+
+  dimension: invoice_amount_usd_fx_2024_06 {
+    type: number
+    group_label: " USD"
+    value_format_name: decimal_2
+    label: "Amount USD (2024-06)"
+    sql: ${TABLE}.invoice_amount_usd_fx_2024_06 ;;
+    description: "This field converts the invoice amount to a USD amount using the rate from 2024-06-30"
+  }
+
+  dimension: invoice_amount_usd_fx_2024_09 {
+    type: number
+    group_label: " USD"
+    value_format_name: decimal_2
+    label: "Amount USD (2024-09)"
+    sql: ${TABLE}.invoice_amount_usd_fx_2024_09 ;;
+    description: "This field converts the invoice amount to a USD amount using the rate from 2024-09-30"
+  }
+
+  dimension: invoice_amount_usd_fx_2024_12 {
+    type: number
+    group_label: " USD"
+    value_format_name: decimal_2
+    label: "Amount USD (2024-12)"
+    sql: ${TABLE}.invoice_amount_usd_fx_2024_12 ;;
+    description: "This field converts the invoice amount to a USD amount using the rate from 2024-12-31"
   }
 
   dimension: invoice_amount_usd {

@@ -25,7 +25,11 @@ view: +deposit_liabilities {
     type: string
     allowed_value: { value: "Invoice Amount USD" }
     allowed_value: { value: "Todays FX - Amount USD" }
-    allowed_value: { value: "2023 EOY FX - Amount USD" }
+    allowed_value: { value: "2023-12 - Amount USD" }
+    allowed_value: { value: "2024-03 - Amount USD" }
+    allowed_value: { value: "2024-06 - Amount USD" }
+    allowed_value: { value: "2024-09 - Amount USD" }
+    allowed_value: { value: "2024-12 - Amount USD" }
   }
 #}
 
@@ -70,7 +74,6 @@ view: +deposit_liabilities {
       payment_amount,
       sum_amount_usd,
       sum_invoice_amount_usd,
-      sum_invoice_amount_usd_fx_2023_eoy,
       fact_invoices.issued_time,
       fact_invoices.paid_time,
       fact_invoices.money_received_time,
@@ -112,12 +115,52 @@ view: +deposit_liabilities {
     drill_fields: [detail*]
   }
 
-  measure: sum_invoice_amount_usd_fx_2023_eoy {
+  measure: sum_invoice_amount_usd_fx_2023_12 {
     type: sum
     group_label: " USD"
-    label: " Sum Amount USD (2023 FX)"
-    sql: ${invoice_amount_usd_fx_2023_eoy};;
-    description: "transactional value in USD calculated with current 2023-12-31 fx rates"
+    label: " Sum Amount USD (2023-12 FX)"
+    sql: ${invoice_amount_usd_fx_2023_12};;
+    description: "Transactional value in USD calculated with current 2023-12-31 FX rates"
+    value_format_name: million_thousand_value_format
+    drill_fields: [detail*]
+  }
+
+  measure: sum_invoice_amount_usd_fx_2024_03 {
+    type: sum
+    group_label: " USD"
+    label: " Sum Amount USD (2024-03 FX)"
+    sql: ${invoice_amount_usd_fx_2024_03};;
+    description: "Transactional value in USD calculated with current 2024-03-31 FX rates"
+    value_format_name: million_thousand_value_format
+    drill_fields: [detail*]
+  }
+
+  measure: sum_invoice_amount_usd_fx_2024_06 {
+    type: sum
+    group_label: " USD"
+    label: " Sum Amount USD (2024-06 FX)"
+    sql: ${invoice_amount_usd_fx_2024_06};;
+    description: "Transactional value in USD calculated with current 2024-06-30 FX rates"
+    value_format_name: million_thousand_value_format
+    drill_fields: [detail*]
+  }
+
+  measure: sum_invoice_amount_usd_fx_2024_09 {
+    type: sum
+    group_label: " USD"
+    label: " Sum Amount USD (2024-09 FX)"
+    sql: ${invoice_amount_usd_fx_2024_09};;
+    description: "Transactional value in USD calculated with current 2024-09-30 FX rates"
+    value_format_name: million_thousand_value_format
+    drill_fields: [detail*]
+  }
+
+  measure: sum_invoice_amount_usd_fx_2024_12 {
+    type: sum
+    group_label: " USD"
+    label: " Sum Amount USD (2024-12 FX)"
+    sql: ${invoice_amount_usd_fx_2024_12};;
+    description: "Transactional value in USD calculated with current 2024-12-31 FX rates"
     value_format_name: million_thousand_value_format
     drill_fields: [detail*]
   }
@@ -180,8 +223,12 @@ view: +deposit_liabilities {
     CASE
       WHEN {% parameter amount_usd_parameter_filter %} = 'Invoice Amount USD' THEN ${sum_invoice_amount_usd}
       WHEN {% parameter amount_usd_parameter_filter %} = 'Todays FX - Amount USD' THEN ${sum_amount_usd}
-      WHEN {% parameter amount_usd_parameter_filter %} = '2023 EOY FX - Amount USD' THEN ${sum_invoice_amount_usd_fx_2023_eoy}
-      END ;;
+      WHEN {% parameter amount_usd_parameter_filter %} = '2023-12 - Amount USD' THEN ${sum_invoice_amount_usd_fx_2023_12}
+      WHEN {% parameter amount_usd_parameter_filter %} = '2024-03 - Amount USD' THEN ${sum_invoice_amount_usd_fx_2024_03}
+      WHEN {% parameter amount_usd_parameter_filter %} = '2024-06 - Amount USD' THEN ${sum_invoice_amount_usd_fx_2024_06}
+      WHEN {% parameter amount_usd_parameter_filter %} = '2024-09 - Amount USD' THEN ${sum_invoice_amount_usd_fx_2024_09}
+      WHEN {% parameter amount_usd_parameter_filter %} = '2024-12 - Amount USD' THEN ${sum_invoice_amount_usd_fx_2024_12}
+    END ;;
   }
 #}
 
