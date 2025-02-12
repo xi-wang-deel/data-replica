@@ -113,7 +113,7 @@ class BaseApiHook(BaseHook):
             method=http_method, url=url, data_keypath=data_keypath, output_type=output_type, **kwargs
         )
 
-    def get(self, endpoint, data_keypath, output_type="json", **kwargs):
+    def get(self, endpoint: str, data_keypath: str = None, output_type="json", **kwargs):
         return self.request_handler(
             "get",
             endpoint=endpoint,
@@ -122,7 +122,7 @@ class BaseApiHook(BaseHook):
             **kwargs
         )
 
-    def post(self, endpoint, data_keypath, output_type="json", **kwargs):
+    def post(self, endpoint: str, data_keypath: str = None, output_type="json", **kwargs):
         return self.request_handler(
             "post",
             endpoint=endpoint,
@@ -131,7 +131,7 @@ class BaseApiHook(BaseHook):
             **kwargs
         )
 
-    def put(self, endpoint, data_keypath, output_type="json", **kwargs):
+    def put(self, endpoint: str, data_keypath: str = None, output_type="json", **kwargs):
         return self.request_handler(
             "put",
             endpoint=endpoint,
@@ -140,7 +140,7 @@ class BaseApiHook(BaseHook):
             **kwargs
         )
 
-    def delete(self, endpoint, data_keypath, output_type="json", **kwargs):
+    def delete(self, endpoint: str, data_keypath: str = None, output_type="json", **kwargs):
         return self.request_handler(
             "delete",
             endpoint=endpoint,

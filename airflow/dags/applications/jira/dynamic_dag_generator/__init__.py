@@ -4,7 +4,7 @@ from airflow.decorators import dag
 from airflow.operators.dummy import DummyOperator
 from airflow.operators.python import PythonOperator
 from dag_owners.owners import get_owner
-from deel_custom_packages.operators.jira import JiraApiOperator
+from deel_custom_packages.operators.jira import JiraAdminApiOperator
 from deel_custom_packages.utils.airflow_utils import is_prod
 from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.snowflake_utils import (
@@ -61,7 +61,7 @@ for config in configs:
         start_task = DummyOperator(task_id='start_task')
         end_task = DummyOperator(task_id='end_task')
 
-        get_data = JiraApiOperator(
+        get_data = JiraAdminApiOperator(
             task_id="get_data",
             dataset=config["dataset"],
             is_paginated=config["is_paginated"],

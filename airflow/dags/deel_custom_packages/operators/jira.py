@@ -1,14 +1,13 @@
-import os
-from airflow import AirflowException
-from airflow.models import SkipMixin
+
+from airflow.exceptions import AirflowSkipException
 from airflow.models.baseoperator import BaseOperator
 from datetime import datetime, timedelta
-from deel_custom_packages.utils.airflow_utils import make_request, write_dict_csv, log
+from deel_custom_packages.hooks.jira import JiraHook, JiraAdminHook
+from deel_custom_packages.utils.airflow_utils import write_dict_csv, log
 from deel_custom_packages.utils.aws_utils import S3Interface, Secrets, prep_copy_file
-from deel_custom_packages.utils.api_utils import log_api_metadata
 
 
-class JiraApiOperator(BaseOperator, SkipMixin):
+class JiraApiOperator(BaseOperator):
     """
     Gets data from the Jira API and stores it in S3. Takes the arguments
     - dataset - determines the endpoint to be used to get the data. See execute function for all options.
@@ -26,53 +25,35 @@ class JiraApiOperator(BaseOperator, SkipMixin):
             **kwargs,
             ):
         super().__init__(*args, **kwargs)
-        self.db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
-        self.schema = "api"
         self.table_name = dataset
         self.backfill = backfill
         self.cursor = cursor
         self.is_paginated = is_paginated
-        self.email = Secrets.get_secret("JIRA_AUTH_EMAIL")
-        self.token = Secrets.get_secret("JIRA_AUTH_TOKEN")
-        self.organization_id = Secrets.get_secret("JIRA_ORGANIZATION_ID")
-        self.api_key = Secrets.get_secret("JIRA_API_KEY")  # Expires 2025-02-19
-        self.base_user_url = "https://letsdeel.atlassian.net/rest/api/3/"
-        self.base_admin_url = f"https://api.atlassian.com/admin/v1/orgs/{self.organization_id}/"
 
     def execute(self, context):
+        self.hook = JiraHook(**context)
         if self.table_name == "jira_audit_logs":
             copy_query = self._get_data(
-                exact_url="auditing/record",
+                endpoint="/rest/api/3/auditing/record",
                 is_paginated=self.is_paginated,
                 backfill=self.backfill,
                 context=context,
             )
-            return copy_query
-
-        elif self.table_name == "jira_users":
-            copy_query, last_known_cursor = self._get_admin_data(exact_url="users", cursor=self.cursor, context=context)
-            self.xcom_push(context, key='last_known_cursor', value=last_known_cursor)
             return copy_query
 
         elif self.table_name == "jira_custom_field_values":
             copy_query = self._get_data(
-                exact_url="issue/createmeta?&expand=projects.issuetypes.fields",
+                endpoint="/rest/api/3/issue/createmeta?&expand=projects.issuetypes.fields",
                 is_paginated=self.is_paginated,
                 backfill=self.backfill,
                 context=context,
             )
             return copy_query
 
-    def _get_data(self, exact_url: str, is_paginated: bool, backfill: bool, context: dict):
+    def _get_data(self, endpoint: str, is_paginated: bool, backfill: bool, context: dict):
         """
         Get the data from the API and store it as a CSV in S3
         """
-        url = self.base_user_url + exact_url
-        headers = {
-            "Accept": "application/json"
-        }
-        auth = (self.email, self.token)
-
         last_ds = datetime.strptime(context['ds'], "%Y-%m-%d").date()
         current_ds = last_ds + timedelta(days=1)
         from_ds = last_ds
@@ -95,71 +76,18 @@ class JiraApiOperator(BaseOperator, SkipMixin):
             has_more = True
             merged_data = []
             while has_more:
-                log.info(f"getting data from url: {url} with params: {params}")
-                request_started_at = datetime.now()
-                response = make_request(url=url, headers=headers, auth=auth, params=params)
-                request_ended_at = datetime.now()
+                results = self.hook.get(endpoint=endpoint, params=params, data_keypath="records")
 
-                log_api_metadata(
-                    dag_id=context['dag'].dag_id,
-                    task_id=context['task_instance'].task_id,
-                    request_method="GET",
-                    operator=self.__class__.__name__,
-                    url=url,
-                    rows_retrieved=len(response.json()["records"]) if response.status_code == 200 else 0,
-                    request_started_at=request_started_at,
-                    request_ended_at=request_ended_at,
-                    status_code=response.status_code,
-                    error_message=response.text if response.status_code != 200 else None,
-                    parameters=params,
-                )
-                if response.status_code != 200:
-                    log.error(f"ERROR IN THE API! STATUS CODE: {response.status_code}")
-                    log.error(f"RESPONSE: {response.text}")
-                    raise AirflowException(f"Error in Jira the API: {response.text}")
-
-                results = response.json()
-
-                if results["records"]:
-                    merged_data += results["records"]
+                if results:
+                    merged_data += results
                     params["offset"] += 1000
                 else:
                     has_more = False
         else:
-            log.info(f"getting data from url: {url}")
-            request_started_at = datetime.now()
-            response = make_request(url=url, headers=headers, auth=auth)
-            request_ended_at = datetime.now()
-
-            log_api_metadata(
-                dag_id=context['dag'].dag_id,
-                task_id=context['task_instance'].task_id,
-                request_method="GET",
-                operator=self.__class__.__name__,
-                url=url,
-                rows_retrieved=len(response.json()),
-                request_started_at=request_started_at,
-                request_ended_at=request_ended_at,
-                status_code=response.status_code,
-                error_message=response.text if response.status_code != 200 else None,
-            )
-            if response.status_code != 200:
-                log.error(f"ERROR IN THE API! STATUS CODE: {response.status_code}")
-                log.error(f"RESPONSE: {response.text}")
-                raise AirflowException(f"Error in Jira the API: {response.text}")
-
-            merged_data = response.json()
+            merged_data = self.hook.get(endpoint=endpoint, data_keypath="records")
 
         if not merged_data:
-            downstream_tasks = context["task"].get_flat_relatives(upstream=False)
-            log.info(
-                f"NO NEW DATA TO BE INSERTED! SKIPPING NEXT STEPS... {downstream_tasks}"
-            )
-            if downstream_tasks:
-                self.skip(
-                    context["dag_run"], context["ti"].execution_date, downstream_tasks
-                )
-            return
+            raise AirflowSkipException("No data to process, skipping downstream tasks")
 
         # Table specific transformations
         if self.table_name == "jira_audit_logs":
@@ -194,64 +122,59 @@ class JiraApiOperator(BaseOperator, SkipMixin):
         sql_copy = prep_copy_file(s3, csv_files, self.table_name, do_truncate=False)
         return sql_copy
 
-    def _get_admin_data(self, exact_url: str, cursor: str, context: dict):
+
+class JiraAdminApiOperator(BaseOperator):
+
+    def __init__(
+            self,
+            dataset: str,
+            cursor: str = None,
+            is_paginated: bool = False,
+            *args,
+            **kwargs,
+            ):
+        super().__init__(*args, **kwargs)
+        self.table_name = dataset
+        self.cursor = cursor
+        self.is_paginated = is_paginated
+        self.organization_id = Secrets.get_secret("JIRA_ORGANIZATION_ID")
+
+    def execute(self, context):
+        self.hook = JiraAdminHook(**context)
+        if self.table_name == "jira_users":
+            copy_query = self._get_data(
+                endpoint=f"admin/v1/orgs/{self.organization_id}/users",
+                cursor=self.cursor,
+                context=context
+            )
+
+            return copy_query
+
+    def _get_data(self, endpoint: str, cursor: str, context: dict):
         """
         Get the data from the Jira admin API and store it as a CSV in S3.
         Uses cursor param to paginate. The value is pulled and stored back in Airflow variables.
         """
-        url = self.base_admin_url + exact_url
-        headers = {
-            "Accept": "application/json",
-            "Authorization": f"Bearer {self.api_key}",
-        }
         params = {
             "cursor": cursor
         }
         has_more = True
         merged_data = []
         while has_more:
-            log.info(f"Getting data from: {url} with params: {params}")
-            request_started_at = datetime.now()
-            response = make_request(url=url, headers=headers, params=params)
-            request_ended_at = datetime.now()
-
-            log_api_metadata(
-                dag_id=context['dag'].dag_id,
-                task_id=context['task_instance'].task_id,
-                request_method="GET",
-                operator=self.__class__.__name__,
-                url=url,
-                rows_retrieved=len(response.json()["data"]),
-                request_started_at=request_started_at,
-                request_ended_at=request_ended_at,
-                status_code=response.status_code,
-                error_message=response.text if response.status_code != 200 else None,
-                parameters=params,
-            )
-            if response.status_code != 200:
-                log.error(f"ERROR IN THE API! STATUS CODE: {response.status_code}")
-                log.error(f"RESPONSE: {response.text}")
-                raise AirflowException(f"Error in Jira the API: {response.text}")
-            results = response.json()
-            merged_data += results["data"]
-
-            if results["links"].get("next"):
-                next_cursor = results["links"].get("next").split("?cursor=")[1]
+            results = self.hook.get(endpoint=endpoint, params=params)
+            data = results["data"]
+            next_link = results["links"].get("next")
+            if data:
+                merged_data += data
+            if next_link:
+                next_cursor = next_link.split("?cursor=")[1]
                 params["cursor"] = next_cursor
             else:
                 has_more = False
                 last_known_cursor = params["cursor"]
 
         if not merged_data:
-            downstream_tasks = context["task"].get_flat_relatives(upstream=False)
-            log.info(
-                f"NO NEW DATA TO BE INSERTED! SKIPPING NEXT STEPS... {downstream_tasks}"
-            )
-            if downstream_tasks:
-                self.skip(
-                    context["dag_run"], context["ti"].execution_date, downstream_tasks
-                )
-            return
+            raise AirflowSkipException("No data to process, skipping downstream tasks")
 
         csv_headers = list({key for dat in merged_data for key in dat.keys()})
         csv_files = [
@@ -263,4 +186,8 @@ class JiraApiOperator(BaseOperator, SkipMixin):
         log.info(csv_files)
         s3 = S3Interface()
         sql_copy = prep_copy_file(s3, csv_files, self.table_name, do_truncate=False)
-        return sql_copy, last_known_cursor
+        context["ti"].xcom_push(key="sql_copy", value=sql_copy)
+        context["ti"].xcom_push(key="csv_headers", value=csv_headers)
+        context["ti"].xcom_push(key="last_known_cursor", value=last_known_cursor)
+
+        return sql_copy

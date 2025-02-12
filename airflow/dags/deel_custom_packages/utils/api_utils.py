@@ -113,10 +113,13 @@ def resolve_nested_key(data: Dict[str, Any], key_path: str, delimiter: str = "."
     Returns:
         Any: The value at the specified key path, or None if the path does not exist.
     """
-    keys = key_path.split(delimiter)
-    for key in keys:
-        if isinstance(data, dict) and key in data:
-            data = data[key]
-        else:
-            return None
-    return data
+    if key_path:
+        keys = key_path.split(delimiter)
+        for key in keys:
+            if isinstance(data, dict) and key in data:
+                data = data[key]
+            else:
+                return None
+        return data
+    else:
+        return data

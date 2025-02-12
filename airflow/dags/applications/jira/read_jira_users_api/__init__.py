@@ -15,7 +15,7 @@ from airflow.operators.python import PythonOperator
 from airflow.operators.python_operator import BranchPythonOperator
 from airflow.utils.task_group import TaskGroup
 from dag_owners.owners import get_owner
-from deel_custom_packages.operators.jira import JiraApiOperator
+from deel_custom_packages.operators.jira import JiraAdminApiOperator
 from deel_custom_packages.utils.airflow_utils import is_prod
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.utils.slack_utils import slack
@@ -143,7 +143,7 @@ workflows = ["sunday_workflow", "non_sunday_workflow"]
 workflow_groups = []
 for workflow in workflows:
     with TaskGroup(group_id=workflow, dag=dag) as grp:
-        get_data = JiraApiOperator(
+        get_data = JiraAdminApiOperator(
             task_id="get_data",
             dataset=jira_users_table,
             cursor=cursor,
