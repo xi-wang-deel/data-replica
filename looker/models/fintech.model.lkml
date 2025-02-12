@@ -75,40 +75,6 @@ explore: fact_cards {
   label: "Deel Cards"
   view_label: "» Card Transactions"
 
-  join: contractor {
-    from: dim_profile
-    view_label: "Card User"
-    type:  full_outer
-    relationship: many_to_one
-    sql_on: ${fact_cards.contractor_id} = ${contractor.profile_id} ;;
-    fields: [
-      contractor.is_active_card_user,
-      contractor.citizen_country,
-      contractor.earned_wage_access_status,
-      contractor.email,
-      contractor.has_logged_in,
-      contractor.is_auto_withdraw_enabled,
-      contractor.is_eligible_for_advance,
-      contractor.is_employee,
-      contractor.is_deel_card_user,
-      contractor.kyc,
-      contractor.age_brackets,
-      contractor.birth_date,
-      contractor.citizen_country,
-      contractor.country,
-      contractor.name,
-      contractor.first_name,
-      contractor.gender,
-      contractor.last_name,
-      contractor.residential_country,
-      profile_id,
-      users_id,
-      contractor.profile_type,
-      contractor.tax_residence_country,
-      contractor.count
-    ]
-  }
-
   join: cards {
     from: dim_cards
     view_label: "Card Details"
@@ -138,6 +104,39 @@ explore: fact_cards {
       compliance_status,
       is_verified,
       admin_user_link
+    ]
+  }
+
+  join: contractor {
+    from: dim_profile
+    view_label: "Card User"
+    relationship: many_to_one
+    sql_on: ${dim_card_user.contractor_id} = ${contractor.profile_id} ;;
+    fields: [
+      contractor.is_active_card_user,
+      contractor.citizen_country,
+      contractor.earned_wage_access_status,
+      contractor.email,
+      contractor.has_logged_in,
+      contractor.is_auto_withdraw_enabled,
+      contractor.is_eligible_for_advance,
+      contractor.is_employee,
+      contractor.is_deel_card_user,
+      contractor.kyc,
+      contractor.age_brackets,
+      contractor.birth_date,
+      contractor.citizen_country,
+      contractor.country,
+      contractor.name,
+      contractor.first_name,
+      contractor.gender,
+      contractor.last_name,
+      contractor.residential_country,
+      profile_id,
+      users_id,
+      contractor.profile_type,
+      contractor.tax_residence_country,
+      contractor.count
     ]
   }
 
