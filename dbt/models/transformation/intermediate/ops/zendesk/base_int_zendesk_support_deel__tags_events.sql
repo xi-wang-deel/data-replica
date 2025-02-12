@@ -3,7 +3,7 @@
 {{ config(
     materialized = 'table',
     schema = 'ops',
-    tags = ['weekly']
+    tags = ['zendesk_support']
 ) }}
 
 --Purpose of this Macro model is to automate a manual process involving the insertion of events into DBT code and their propagation throughout the data pipeline until they're visualized in Looker.
