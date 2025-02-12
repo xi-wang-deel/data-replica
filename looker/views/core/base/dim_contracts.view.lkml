@@ -574,6 +574,13 @@ view: dim_contracts {
       description: "Shows true if the given contract was initiated using the contract transition feature."
     }
 
+    dimension: is_created_through_vms {
+      group_label: "Contract Core Info"
+      type: yesno
+      sql: ${TABLE}.is_created_through_vms ;;
+      description: "Flag indicating if the given contract is created through the vms flow (vendor management system)."
+    }
+
     dimension: is_initiating_contract_of_transition_flow {
       group_label: "Contract Core Info"
       type: yesno

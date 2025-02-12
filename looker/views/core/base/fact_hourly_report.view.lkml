@@ -189,6 +189,18 @@ view: fact_hourly_report {
     sql: ${TABLE}."SERVICE_REPORT_ID" ;;
   }
 
+  dimension: shield_au_prt_amount {
+    type: number
+    group_label: "Shield AU Taxes"
+    sql: ${TABLE}.shield_au_prt_amount ;;
+  }
+
+  dimension: shield_au_super_amount {
+    type: number
+    group_label: "Shield AU Taxes"
+    sql: ${TABLE}.shield_au_super_amount ;;
+  }
+
   dimension_group: eor_mid_month {
     type: time
     timeframes: [
@@ -246,6 +258,8 @@ view: fact_hourly_report {
         else 'other'
     end;;
   }
+
+
 
   ############################
   # MEASURES

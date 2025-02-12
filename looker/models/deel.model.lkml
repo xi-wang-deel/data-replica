@@ -15,6 +15,7 @@ include: "/looker/views/contracts/*/*contract_movements_monthly.view.lkml"
 include: "/looker/views/contracts/*/*dim_contract_transitions.view.lkml"
 include: "/looker/views/contracts/contractors/*/*ic_contract_terminations.view.lkml"
 include: "/looker/views/contracts/contractors/*/*dim_ic_contracts.view.lkml"
+include: "/looker/views/contracts/contractors/*/*dim_ai_sow_generation.view.lkml"
 include: "/looker/views/contracts/benefits/*/*ba_benefit_enrollment_history.view.lkml"
 include: "/looker/views/contracts/benefits/*/*fact_ba_change_report.view.lkml"
 include: "/looker/views/contracts/extra/*/*provided_equipments.view.lkml"
@@ -242,6 +243,24 @@ explore: dim_ic_contracts {
     filters: [
       is_likely_fake_contract: "No"
     ]
+  }
+}
+
+explore: dim_ai_sow_generation {
+  label: "AI SOW Generation"
+  view_label: "» AI SOW Generation"
+  join: dim_ic_contracts {
+    type: left_outer
+    sql_on: ${dim_ai_sow_generation.contract_id} = ${dim_ic_contracts.contract_id} ;;
+    relationship: many_to_one
+    fields: [dim_ic_contracts.contract_oid]
+    }
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    sql_on: ${dim_ic_contracts.organization_id} = ${organization.id} ;;
+    relationship: many_to_one
+    fields: [organization.company_name]
   }
 }
 
