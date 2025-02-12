@@ -240,6 +240,10 @@ models:
         description: |
           {{ doc("cs_onboarding__is_completed_on_time") }}
 
+      - name: is_commitment_delivery 
+        description: |
+          {{ doc("cs_onboarding__is_commitment_delivery") }}
+
       - name: start_date
         description: |
           {{ doc("stg_gainsight_deel__success_plan__start_date") }}

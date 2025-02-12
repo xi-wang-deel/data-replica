@@ -108,6 +108,9 @@ success_plan_enriched_by_entity as (
             when lower(spec.success_plan_type) = 'peo' then dle.first_peo_regular_cycle_start_date::date
             else spec.closed_date
         end as actual_go_live_date_corrected,
+        -- Compares Initial Expected Go-live to Actual Go-live
+        -- For Payroll: Both should be in the same month 
+        -- For Core: Actual should be max 35 days after Initial Expected
         case
             when
                 lower(spec.success_plan_type) in ('core', 'ic', 'eor', 'cor')
@@ -133,9 +136,34 @@ success_plan_enriched_by_entity as (
                 then true
             else false
         end as is_completed_on_time,
-        -- Compares Initial Expected Go-live to Actual Go-live
+        -- Compares Current Expected Go-live to Actual Go-live
         -- For Payroll: Both should be in the same month 
         -- For Core: Actual should be max 35 days after Initial Expected
+        case
+            when
+                lower(spec.success_plan_type) in ('core', 'ic', 'eor', 'cor')
+                and spec.planned_go_live_date is not null
+                and actual_go_live_date_corrected is not null
+                and actual_go_live_date_corrected <= dateadd(day, 35, spec.planned_go_live_date)
+                then true
+            when
+                lower(spec.success_plan_type) = 'peo'
+                and spec.planned_go_live_date is not null
+                and actual_go_live_date_corrected is not null
+                and date_trunc(month, actual_go_live_date_corrected) <= date_trunc(month, spec.planned_go_live_date)
+                then true
+            when
+                (
+                    lower(spec.success_plan_type) = 'gp'
+                    or lower(spec.success_plan_type) = 'embedded payroll'
+                )
+                and spec.planned_go_live_date is not null
+                and actual_go_live_date_corrected is not null
+                and dge.first_regular_payroll_cycle_completed_at is not null
+                and date_trunc(month, actual_go_live_date_corrected) <= date_trunc(month, spec.planned_go_live_date)
+                then true
+            else false
+        end as is_commitment_delivery,
         datediff(day, spec.active_date, actual_go_live_date_corrected) as days_implementation_completion
 
     from
@@ -235,6 +263,7 @@ final as (
         is_onboarding_delayed,
         is_high_potential_account,
         is_completed_on_time,
+        is_commitment_delivery,
 
         -- Dates
         start_date,
