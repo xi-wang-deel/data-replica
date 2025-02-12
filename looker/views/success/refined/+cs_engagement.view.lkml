@@ -75,6 +75,16 @@ view: +cs_engagement {
     ]
   }
 
+  set: csm_detail {
+    fields: [
+      cs_engagement.reporting_date,
+      dim_salesforce_user.manager_name,
+      dim_salesforce_user.name,
+      csm_engagement_framework_score_final,
+      csm_engagement_framework_score_target
+    ]
+  }
+
 #}
 
 #########################
@@ -139,6 +149,13 @@ view: +cs_engagement {
     type: number
     sql: ${saas_revenue_growth_in_window} ;;
     value_format_name: percent_1
+  }
+
+  dimension: is_on_above_target {
+    description: "Flag that determines whether the target has been met / beat."
+    type: yesno
+    sql: coalesce(csm_engagement_framework_score_final >= csm_engagement_framework_score_target,false);;
+    hidden: yes
   }
 
 #}
@@ -402,19 +419,48 @@ view: +cs_engagement {
     end
     ;;
     ## Prevent target from being displayed if 'Scaled Pooled' or 'CSM Team' are included in the target (doesn't affect the Scaled Pooled Target Score tile)
-    html:
-    {% if total_active_clients_in_portfolio_scaled_pooled_end_last_quarter._value > 0 %}
-    <p style="color: white; background-color: white;">{{ value }}</p>
-    {% else %}
-    <p style="color: black;">{{ value }}</p>
-    {% endif %}
-    ;;
-    type: number
-    value_format_name: decimal_3
-    drill_fields: [detail*]
-  }
+      html:
+          {% if total_active_clients_in_portfolio_scaled_pooled_end_last_quarter._value > 0 %}
+          <p style="color: white; background-color: white;">{{ value }}</p>
+          {% else %}
+          <p style="color: black;">{{ value }}</p>
+          {% endif %}
+          ;;
+      type: number
+      value_format_name: decimal_3
+      drill_fields: [detail*]
+    }
 
+    measure: total_csms {
+      label: "# CSMs"
+      description: "Number of CSMs."
+      label_from_parameter: reporting_timeframe
+      sql: ${account_csm_id};;
+      type: count_distinct
+      value_format_name: decimal_0
+      hidden: yes
+    }
+
+    measure: total_csms_on_above_target {
+      label: "# CSMs On / Above Target"
+      description: "Number of CSMs on / above target."
+      label_from_parameter: reporting_timeframe
+      sql: ${account_csm_id};;
+      filters: [is_on_above_target: "yes"]
+      type: count_distinct
+      value_format_name: decimal_0
+      hidden: yes
+    }
+
+    measure: perc_csms_on_above_target {
+      label: "% CSMs On / Above Target"
+      description: "Percentage of CSMs on / above target."
+      label_from_parameter: reporting_timeframe
+      sql: ${total_csms_on_above_target} / nullif(${total_csms},0);;
+      value_format_name: percent_0
+      drill_fields: [csm_detail*]
+    }
 
 #}
 
-}
+  }
