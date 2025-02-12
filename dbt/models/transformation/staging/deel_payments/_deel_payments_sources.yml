@@ -11,3 +11,5 @@ sources:
       - name: method_validations
       - name: provider_settings
       - name: payment_issues
+      - name: payment_packages
+      - name: payment_requests

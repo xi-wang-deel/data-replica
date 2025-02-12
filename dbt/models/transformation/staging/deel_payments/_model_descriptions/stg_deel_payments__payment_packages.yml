@@ -1,0 +1,93 @@
+version: 2
+
+models:
+  - name: stg_deel_payments__payment_packages
+    config:
+      group: payments
+    description:  |
+
+      Represents group of payment requests
+
+    columns:
+      - name: icp_id
+        description: |
+          {{ doc("stg_deel_payments__payment_packages__icp_id") }}
+
+      - name: payment_package_id
+        description: |
+          {{ doc("stg_deel_payments__payment_packages__payment_package_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_payments__payment_packages__legal_entity_id") }}
+
+      - name: s3_file_id
+        description: |
+          {{ doc("stg_deel_payments__payment_packages__s3_file_id") }}
+
+      - name: automated_flow
+        description: |
+          {{ doc("stg_deel_payments__payment_packages__automated_flow") }}
+
+      - name: client_ref
+        description: |
+          {{ doc("stg_deel_payments__payment_packages__client_ref") }}
+
+      - name: creation_reasons
+        description: |
+          {{ doc("stg_deel_payments__payment_packages__creation_reasons") }}
+
+      - name: creation_reasons_description
+        description: |
+          {{ doc("stg_deel_payments__payment_packages__creation_reasons_description") }}
+
+      - name: informational_status
+        description: |
+          {{ doc("stg_deel_payments__payment_packages__informational_status") }}
+
+      - name: legal_entity_name
+        description: |
+          {{ doc("stg_deel_payments__payment_packages__legal_entity_name") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_deel_payments__payment_packages__name") }}
+
+      - name: original_file_s3_key
+        description: |
+          {{ doc("stg_deel_payments__payment_packages__original_file_s3_key") }}
+
+      - name: payment_type
+        description: |
+          {{ doc("stg_deel_payments__payment_packages__payment_type") }}
+
+      - name: payment_type_description
+        description: |
+          {{ doc("stg_deel_payments__payment_packages__payment_type_description") }}
+
+      - name: payroll_cycle_end
+        description: |
+          {{ doc("stg_deel_payments__payment_packages__payroll_cycle_end") }}
+
+      - name: payroll_cycle_start
+        description: |
+          {{ doc("stg_deel_payments__payment_packages__payroll_cycle_start") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_payments__payment_packages__status") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_payments__payment_packages__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_payments__payment_packages__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_payments__payment_packages___fivetran_synced") }}

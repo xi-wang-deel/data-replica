@@ -1,0 +1,85 @@
+version: 2
+
+models:
+  - name: stg_deel_payments__payment_requests
+    config:
+      group: payments
+    description:  |
+
+      Represents request to make payment
+
+    columns:
+      - name: beneficiary_id
+        description: |
+          {{ doc("stg_deel_payments__payment_requests__beneficiary_id") }}
+
+      - name: method_uuid
+        description: |
+          {{ doc("stg_deel_payments__payment_requests__method_uuid") }}
+
+      - name: payment_package_id
+        description: |
+          {{ doc("stg_deel_payments__payment_requests__payment_package_id") }}
+
+      - name: payment_request_id
+        description: |
+          {{ doc("stg_deel_payments__payment_requests__payment_request_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: amount
+        description: |
+          {{ doc("stg_deel_payments__payment_requests__amount") }}
+
+      - name: client_ref
+        description: |
+          {{ doc("stg_deel_payments__payment_requests__client_ref") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_payments__payment_requests__currency") }}
+
+      - name: data
+        description: |
+          {{ doc("stg_deel_payments__payment_requests__data") }}
+
+      - name: method_client_ref
+        description: |
+          {{ doc("stg_deel_payments__payment_requests__method_client_ref") }}
+
+      - name: payer
+        description: |
+          {{ doc("stg_deel_payments__payment_requests__payer") }}
+
+      - name: payout_type
+        description: |
+          {{ doc("stg_deel_payments__payment_requests__payout_type") }}
+
+      - name: source_country
+        description: |
+          {{ doc("stg_deel_payments__payment_requests__source_country") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_payments__payment_requests__status") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_payments__payment_requests__created_at") }}
+
+      - name: due_date
+        description: |
+          {{ doc("stg_deel_payments__payment_requests__due_date") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_payments__payment_requests__updated_at") }}
+
+      - name: aggregated_to
+        description: |
+          {{ doc("stg_deel_payments__payment_requests__aggregated_to") }}
+
+      - name: is_aggregated
+        description: |
+          {{ doc("stg_deel_payments__payment_requests__is_aggregated") }}
