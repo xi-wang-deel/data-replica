@@ -98,8 +98,8 @@ final as (
         recalls.amount_usd as recall_amount_usd,
         prov_credit_in.amount as provisional_credit_in_amount,
         prov_credit_in.amount_usd as provisional_credit_in_amount_usd,
-        prov_credit_out.amount as provisional_credit_out_amount,
-        prov_credit_out.amount_usd as provisional_credit_out_amount_usd,
+        abs(prov_credit_out.amount) as provisional_credit_out_amount,
+        abs(prov_credit_out.amount_usd) as provisional_credit_out_amount_usd,
         contractor_balances.balance_usd as balance_usd_after_provisional_credit_out,
 
         -- Booleans
