@@ -16,6 +16,33 @@ view: +cs_tech_stack {
 
 #{
 
+  set: detail_clients_with_outdated_fields {
+    fields: [
+      organization_id,
+      hris_provider_final_clean,
+      is_last_hris_provider_update_more_than_6_months_old_or_missing,
+      contractor_eor_provider_final_clean,
+      is_last_contractor_eor_provider_update_more_than_6_months_old_or_missing,
+      global_payroll_provider_final_clean,
+      is_last_global_payroll_provider_update_more_than_6_months_old_or_missing,
+      domestic_payroll_provider_final_clean,
+      is_last_domestic_payroll_provider_update_more_than_6_months_old_or_missing,
+      applicant_tracking_provider_final_clean,
+      is_last_applicant_tracking_provider_update_more_than_6_months_old_or_missing
+    ]
+  }
+
+  set: detail_clients_with_full_tech_stack_known {
+    fields: [
+      organization_id,
+      hris_provider_final_clean,
+      contractor_eor_provider_final_clean,
+      global_payroll_provider_final_clean,
+      domestic_payroll_provider_final_clean,
+      applicant_tracking_provider_final_clean,
+    ]
+  }
+
 #}
 
 #########################
@@ -61,6 +88,7 @@ view: +cs_tech_stack {
     sql: ${organization_id};;
     filters: [is_included_in_portfolio : "yes", has_any_field_more_than_6_months_old_or_missing: "yes"]
     type: count_distinct
+    drill_fields: [detail_clients_with_outdated_fields*]
     value_format_name: decimal_0
   }
 
@@ -69,6 +97,26 @@ view: +cs_tech_stack {
     description: "Percentage of clients that have at least 1 tech stack field that has been updated more than 6 months before the reporting date or is missing altogether."
     sql: ${total_clients_with_outdated_fields} / nullif(${total_clients_in_portfolio}, 0);;
     type: number
+    drill_fields: [detail_clients_with_outdated_fields*]
+    value_format_name: percent_0
+  }
+
+  measure: total_clients_with_full_tech_stack_known {
+    label: "# Clients w/ Full Tech Stack Known"
+    description: "Number of clients that have had all their tech stack fields filled in."
+    sql: ${organization_id};;
+    filters: [is_included_in_portfolio : "yes", data_score: "= 5"]
+    type: count_distinct
+    drill_fields: [detail_clients_with_full_tech_stack_known*]
+    value_format_name: decimal_0
+  }
+
+  measure: perc_clients_with_full_tech_stack_known {
+    label: "% Clients w/ Full Tech Stack Known"
+    description: "Percentage of clients that have had all their tech stack fields filled in."
+    sql: ${total_clients_with_full_tech_stack_known} / nullif(${total_clients_in_portfolio}, 0);;
+    type: number
+    drill_fields: [detail_clients_with_full_tech_stack_known*]
     value_format_name: percent_0
   }
 
