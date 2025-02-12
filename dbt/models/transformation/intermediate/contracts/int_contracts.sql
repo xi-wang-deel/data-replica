@@ -916,7 +916,7 @@ final as (
         left join {{ ref('stg_deel_peo__peo_clients') }} as peo_clients
             on contracts.client_legal_entity_id = peo_clients.deel_entity_id
         left join {{ ref('stg_deel_public__seniority') }} as seniority
-            on contracts.seniority_id = seniority.seniority_id
+            on coalesce(contracts.seniority_id, eor_sow.seniority_id) = seniority.seniority_id
         left join {{ ref('stg_deel_mobility__subscriptions') }} as sub
             on contracts.contract_oid = sub.contract_oid
         left join {{ ref('stg_deel_public__salary_insights') }} as salary_insights
