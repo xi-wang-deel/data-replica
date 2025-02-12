@@ -28,13 +28,21 @@ sources:
       - name: playvox_assignments_skipped
       - name: playvox_assignments_interactions
       - name: vitally_api_accounts
+        description: "🚨 **DEPRECATED** - Moved to `_deprecated/` folder as of 2025-02."
       - name: vitally_api_user
+        description: "🚨 **DEPRECATED** - Moved to `_deprecated/` folder as of 2025-02."
       - name: vitally_api_users
+        description: "🚨 **DEPRECATED** - Moved to `_deprecated/` folder as of 2025-02."
       - name: vitally_api_admins
+        description: "🚨 **DEPRECATED** - Moved to `_deprecated/` folder as of 2025-02."
       - name: vitally_api_category
+        description: "🚨 **DEPRECATED** - Moved to `_deprecated/` folder as of 2025-02."
       - name: vitally_api_notes
+        description: "🚨 **DEPRECATED** - Moved to `_deprecated/` folder as of 2025-02."
       - name: vitally_api_conversations
+        description: "🚨 **DEPRECATED** - Moved to `_deprecated/` folder as of 2025-02."
       - name: vitally_api_tasks
+        description: "🚨 **DEPRECATED** - Moved to `_deprecated/` folder as of 2025-02."
       - name: simplesat_api_data
       - name: simplesat_responses
       - name: service_desk_escalations

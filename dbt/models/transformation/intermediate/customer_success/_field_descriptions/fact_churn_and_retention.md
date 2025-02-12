@@ -1,10 +1,6 @@
-
+# fact_churn_and_retention
 {% docs fact_churn_and_retention__contract_oid %}
 Contract OID from Deel platform.
-{% enddocs %}
-
-{% docs fact_churn_and_retention__has_onboarding_assignment %}
-Returns TRUE if assigned sf_csm_id value belongs to a salesforce user with sub_department_c equal to 'Onboarding'. The process dependency is that an organization assigned to an OBM is still in Onboarding, or no longer managed.
 {% enddocs %}
 
 {% docs fact_churn_and_retention__is_org_wework %}

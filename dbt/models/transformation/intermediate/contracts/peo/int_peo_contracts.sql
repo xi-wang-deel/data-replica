@@ -256,22 +256,6 @@ peo_documents as (
     group by 1
 ),
 
-vitally_accounts as (
-    select
-        accounts.organization_id,
-        accounts.is_organization_churned_vitally,
-        accounts.poc_profile_id,
-        profile.first_name as poc_first_name,
-        profile.last_name as poc_last_name,
-        profile.email as poc_email,
-        profile.phone_number as poc_phone_number
-
-    from
-        {{ ref('stg_vitally_deel__accounts') }} as accounts
-        left join {{ ref('stg_deel_public__profile') }} as profile
-            on accounts.poc_profile_id = profile.profile_id
-),
-
 peo_contract_history as (
 
     select
@@ -410,12 +394,6 @@ final as (
         compliance_documents_agg.missing_compliance_documents_titles,
         compliance_documents_agg.missing_compliance_documents_titles_required_before_start,
 
-        vitally_accounts.poc_profile_id,
-        vitally_accounts.poc_email,
-        vitally_accounts.poc_first_name,
-        vitally_accounts.poc_last_name,
-        vitally_accounts.poc_phone_number,
-
         pfua.previous_address,
 
         qle_docs.status as qle_compliance_doc_status,
@@ -500,13 +478,16 @@ final as (
         left join i9_section2 as i9sec2
             on base_contracts.contract_id = i9sec2.contract_id
         left join i9_documents as i9_docs_1
-            on i9sec2.id = i9_docs_1.i9_section2_id
+            on
+                i9sec2.id = i9_docs_1.i9_section2_id
                 and i9_docs_1.rn = 1
         left join i9_documents as i9_docs_2
-            on i9sec2.id = i9_docs_2.i9_section2_id
+            on
+                i9sec2.id = i9_docs_2.i9_section2_id
                 and i9_docs_2.rn = 2
         left join i9_documents as i9_docs_3
-            on i9sec2.id = i9_docs_3.i9_section2_id
+            on
+                i9sec2.id = i9_docs_3.i9_section2_id
                 and i9_docs_3.rn = 3
         left join compliance_documents_agg
             on base_contracts.contract_id = compliance_documents_agg.contract_id
@@ -516,8 +497,6 @@ final as (
             on base_contracts.contract_id = peo_documents.contract_id
         left join {{ ref('base_organization') }} as organization
             on base_contracts.organization_id = organization.organization_id
-        left join vitally_accounts
-            on organization.organization_id = vitally_accounts.organization_id
         left join {{ ref('int_contract_onboarding_steps') }} as onboarding_steps
             on base_contracts.contract_id = onboarding_steps.contract_id
         left join {{ ref('stg_deel_public__i9_representative_invitations') }} as i9ri

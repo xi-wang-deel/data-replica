@@ -52,7 +52,7 @@ models:
 
       - name: poc_profile_id
         description: |
-          {{ doc("stg_vitally_deel_accounts__poc_profile_id") }}
+          {{ doc("base_organization__poc_profile_id") }}
 
       - name: poc_emails_list
         description: |
@@ -596,10 +596,6 @@ models:
         description: |
           {{ doc("deel_public_organization__has_insights_enabled") }}
 
-      - name: is_organization_churned_vitally
-        description: |
-          {{ doc("stg_vitally_deel_accounts__is_organization_churned_vitally") }}
-
       - name: has_integration
         description: "True if organization currently has 1+ integrations."
 
@@ -746,7 +742,7 @@ models:
 
       - name: pts_target_first_payment_date
         description: |
-          {{ doc("stg_vitally_deel_accounts__pts_target_first_payment_date") }}
+          {{ doc("base_organization__pts_target_first_payment_date") }}
 
       - name: churn_predicted_at
         description: |

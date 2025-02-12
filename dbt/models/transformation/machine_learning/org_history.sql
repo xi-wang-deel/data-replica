@@ -885,31 +885,27 @@ contractors_email_metrics as (
     group by 1, 2
 ),
 
-vitally_metrics as (
+gainsight_metrics as (
+-- The fields in this CTE still use "Vitally" in their names for legacy reasons,
+-- but the data is now sourced from Gainsight.
     select
-        csl.organization_id,
+        gs_task.organization_id,
         oma.analysed_month,
         sum(case
-            when csl.type = 'task' and csl.created_at >= (oma.analysed_month - interval '1 month') then 1
+            when gs_task.created_date >= (oma.analysed_month - interval '1 month') then 1
             else 0
         end) as vitally_tasks_created_1_month,
         sum(case
-            when csl.type = 'task' and csl.created_at >= (oma.analysed_month - interval '3 months') then 1
+            when gs_task.created_date >= (oma.analysed_month - interval '3 months') then 1
             else 0
         end) as vitally_tasks_created_3_months,
-        sum(case
-            when csl.type = 'note' and csl.created_at >= (oma.analysed_month - interval '1 month') then 1
-            else 0
-        end) as vitally_notes_created_1_month,
-        sum(case
-            when csl.type = 'note' and csl.created_at >= (oma.analysed_month - interval '3 months') then 1
-            else 0
-        end) as vitally_notes_created_3_months
+        null as vitally_notes_created_1_month,
+        null as vitally_notes_created_3_months
     from
         org_monthly_analysis as oma
-        left join {{ ref('cs_leaderboard') }} as csl
-            on oma.organization_id = csl.organization_id
-    where csl.created_at < oma.analysed_month
+        left join {{ ref('int_gainsight_task') }} as gs_task
+            on oma.organization_id = gs_task.organization_id
+    where gs_task.created_date < oma.analysed_month
     group by 1, 2
 ),
 
@@ -1073,10 +1069,10 @@ final as (
         coalesce(stpm.avg_user_csat_score_payroll_1_month, 4.5) as avg_user_csat_score_payroll_1_month,
         coalesce(stpm.avg_user_csat_score_payroll_3_months, 4.5) as avg_user_csat_score_payroll_3_months,
         -- Vitally
-        coalesce(vim.vitally_tasks_created_1_month, 0) as vitally_tasks_created_1_month,
-        coalesce(vim.vitally_tasks_created_3_months, 0) as vitally_tasks_created_3_months,
-        coalesce(vim.vitally_notes_created_1_month, 0) as vitally_notes_created_1_month,
-        coalesce(vim.vitally_notes_created_3_months, 0) as vitally_notes_created_3_months,
+        coalesce(gsm.vitally_tasks_created_1_month, 0) as vitally_tasks_created_1_month,
+        coalesce(gsm.vitally_tasks_created_3_months, 0) as vitally_tasks_created_3_months,
+        coalesce(gsm.vitally_notes_created_1_month, 0) as vitally_notes_created_1_month,
+        coalesce(gsm.vitally_notes_created_3_months, 0) as vitally_notes_created_3_months,
         -- Emails
         coalesce(clem.emails_open_rate_client_1_month, 0) as emails_open_rate_client_1_month,
         coalesce(clem.emails_open_rate_client_3_months, 0) as emails_open_rate_client_3_months,
@@ -1188,10 +1184,10 @@ final as (
             on
                 oma.organization_id = stpm.organization_id
                 and oma.analysed_month = stpm.analysed_month
-        left join vitally_metrics as vim
+        left join gainsight_metrics as gsm
             on
-                oma.organization_id = vim.organization_id
-                and oma.analysed_month = vim.analysed_month
+                oma.organization_id = gsm.organization_id
+                and oma.analysed_month = gsm.analysed_month
         left join client_email_metrics as clem
             on
                 oma.organization_id = clem.organization_id

@@ -467,7 +467,6 @@ final as (
         base_organization.is_offboarding_fee_waived,
         base_organization.is_auto_billing_enabled,
         base_organization.is_autopay_enabled,
-        base_organization.is_organization_churned_vitally,
         connected_integrations.has_integration,
         connected_integrations.has_active_integration,
         connected_integrations.has_active_hris_integration,

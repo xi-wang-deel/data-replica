@@ -154,7 +154,7 @@ models:
 
       - name: csm_email
         description: |
-          {{ doc("stg_vitally_deel_accounts__sf_csm_email") }}
+          {{ doc("stg_salesforce_deel_users__email") }}
 
       - name: sdr_owner
         description: |
@@ -306,10 +306,6 @@ models:
       - name: is_offboarding_fee_waived
         description: |
           {{ doc("deel_public_organization__offboarding_fee_waived") }}
-
-      - name: is_organization_churned_vitally
-        description: |
-          {{ doc("stg_vitally_deel_accounts__is_organization_churned_vitally") }}
 
       - name: is_tfour_release
         description: |

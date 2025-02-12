@@ -1510,26 +1510,6 @@ models:
         description: |
           {{ doc("int_peo_contracts__missing_compliance_documents_titles_required_before_start") }}
 
-      - name: poc_profile_id
-        description: |
-          {{ doc("stg_vitally_deel_accounts__poc_profile_id") }}
-
-      - name: poc_email
-        description: |
-          {{ doc("int_peo_contracts__poc_email") }}
-
-      - name: poc_first_name
-        description: |
-          {{ doc("int_peo_contracts__poc_first_name") }}
-
-      - name: poc_last_name
-        description: |
-          {{ doc("int_peo_contracts__poc_last_name") }}
-
-      - name: poc_phone_number
-        description: |
-          {{ doc("int_peo_contracts__poc_phone_number") }}
-
       - name: previous_address
         description: |
           {{ doc("deel_peo_contracts__previous_address") }}

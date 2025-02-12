@@ -14,31 +14,6 @@ with churn_and_retention as (
     from {{ ref('fact_churn_and_retention') }}
 ),
 
-vitally_notes as (
-    select *
-    from {{ ref('vitally_notes_api') }}
-),
-
-vitally_escalation_activity as (
-    select
-        organization_id,
-        date_trunc(month, note_created_at) as analysed_month
-    from vitally_notes
-    where note_category_id = '80a4cb1d-a770-4cc1-935f-65cd7e8143a7'
-    group by 1, 2
-),
-
-vitally_saas_note_activity as (
-    select
-        organization_id,
-        date_trunc(month, note_created_at) as analysed_month,
-        listagg(note_saas_drop_reason, '; ') as note_saas_drop_reason,
-        listagg(note_saas_drop_reason_detail, '; ') as note_saas_drop_reason_detail
-    from vitally_notes
-    where note_category_id = '4394d048-a00b-4fef-a8be-a221f202f40e'
-    group by 1, 2
-),
-
 eor_terminations as (
     select
         c.contract_id,
@@ -93,8 +68,6 @@ final as (
         c.organization_id,
         c.is_org_integrated,
         c.is_org_jira_client_escalated,
-        vea.organization_id is not null as is_org_vitally_churn_noted,
-        vsdn.organization_id is not null as is_org_vitally_saas_drop_noted,
         c.is_org_wework,
         c.is_org_hofy,
         c.is_org_provided,
@@ -103,15 +76,12 @@ final as (
         c.is_org_shield,
         c.is_org_travel_insurance,
         c.org_integration_types,
-        c.has_onboarding_assignment,
         c.org_first_month,
         c.is_org_first_month,
         c.prev_org_churn_month,
         c.churned_reason,
         c.churned_sub_reason,
         c.churned_addressable,
-        vsdn.note_saas_drop_reason,
-        vsdn.note_saas_drop_reason_detail,
         c.revenue_stream,
         c.local_currency,
         c.contracts_expected,
@@ -149,15 +119,6 @@ final as (
         churn_and_retention as c
         left join eor_terminations as et
             on c.contract_id = et.contract_id
-        left join vitally_escalation_activity as vea
-            on
-                c.organization_id = vea.organization_id
-                and c.analysed_month = vea.analysed_month
-        left join vitally_saas_note_activity as vsdn
-            on
-                c.organization_id = vsdn.organization_id
-                and c.analysed_month = vsdn.analysed_month
-                and c.organization_activity_type in ('churn', 'contraction', 'at risk') -- due to data issues, only bring in note data when org activity has a negative change
 )
 
 select *

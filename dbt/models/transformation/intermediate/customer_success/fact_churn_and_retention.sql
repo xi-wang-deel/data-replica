@@ -18,7 +18,7 @@ contracts as (
     from {{ ref('stg_deel_public__contract') }}
 ),
 
-vitally_churn_reasons as (
+churn_reasons as (
     select *
     from {{ ref('int_churn_reasons') }}
 ),
@@ -126,21 +126,6 @@ travel_insurance_activity as (
     where is_month_last_day_or_now = true
     group by 1, 2
 ),
--------------
-
-onboarding_assignments as ( -- Todo: remove this section once the sf historical assignment is built
--- purpose of this CTE is to list organization and "csm" assignment where the user has sub_department as 'Onboarding'
-    select
-        va.organization_id,
-        va.sf_csm_id as onboarding_assignment_id
-    from {{ ref('stg_vitally_deel__accounts') }} as va
-        inner join {{ ref('stg_salesforce_deel__users') }} as su
-            on
-                va.sf_csm_id = su.user_id
-                and su.sub_department = 'Onboarding'
-),
-
---------------
 
 stg_deel_public__eor_contracts as (
     select
@@ -208,7 +193,6 @@ final as (
         da.organization_id is not null as is_org_dpa,
         sa.organization_id is not null as is_org_shield,
         ti.organization_id is not null as is_org_travel_insurance,
-        oa.onboarding_assignment_id is not null as has_onboarding_assignment,
         cc.org_first_month,
         cc.is_org_first_month,
         cc.prev_org_churn_month,
@@ -252,7 +236,7 @@ final as (
         churn_and_retention as cc
         left join contracts as c
             on cc.contract_id = c.contract_id
-        left join vitally_churn_reasons as vc
+        left join churn_reasons as vc
             on
                 cc.organization_id = vc.organization_id
                 and cc.analysed_month = vc.last_churn_month
@@ -291,8 +275,6 @@ final as (
             on
                 cc.organization_id = ti.organization_id
                 and cc.analysed_month = ti.activity_month
-        left join onboarding_assignments as oa
-            on cc.organization_id = oa.organization_id
         left join stg_deel_public__eor_contracts as ec
             on cc.contract_id = ec.contract_id
         left join jira_escalation_activity as jea

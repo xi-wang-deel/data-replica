@@ -1,7 +1,4 @@
-{% docs churn_and_retention__is_org_vitally_churn_noted %}
-Returns True if the given organization has a vitally Churned Client note created in the given month.
-{% enddocs %}
-
-{% docs churn_and_retention__is_org_vitally_saas_drop_noted %}
-Returns True if the given organization has a vitally Saas Revenue Drop note created in the given month.
+# churn_and_retention
+{% docs churn_and_retention__description %}
+This is the production/analytics version of the Churn Model, which is utilized in the Looker Churn and Return explore.
 {% enddocs %}

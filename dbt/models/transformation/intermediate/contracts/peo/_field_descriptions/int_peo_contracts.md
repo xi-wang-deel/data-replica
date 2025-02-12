@@ -294,22 +294,6 @@ Boolean indicating if QLE Compliance Doc has been submitted for the contract
 Full name of I9 section 2 representative name
 {% enddocs %}
 
-{% docs int_peo_contracts__poc_email %}
-Email of Organization POC
-{% enddocs %}
-
-{% docs int_peo_contracts__poc_first_name %}
-First Name of Organization POC
-{% enddocs %}
-
-{% docs int_peo_contracts__poc_last_name %}
-Last Name of Organization POC
-{% enddocs %}
-
-{% docs int_peo_contracts__poc_phone_number %}
-Phone Number of Organization POC
-{% enddocs %}
-
 {% docs int_peo_contracts__employee_profile_created_at %}
 When the Employee Profile was creaeted
 {% enddocs %}

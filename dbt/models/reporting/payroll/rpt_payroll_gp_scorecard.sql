@@ -96,7 +96,7 @@ churned as (
         left join {{ ref('dim_organization') }} as o
             on e.organization_id = o.organization_id
     where
-        (o.is_churn = true or o.is_organization_churned_vitally = true)
+        (o.is_churn = true)
         and a.date >= '2023-06-01'
         and a.experience_type = 'GP'
     group by 1

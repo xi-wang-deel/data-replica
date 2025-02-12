@@ -139,13 +139,6 @@ active_organization_payment_terms as (
     where netx_status = 'ACTIVE'
 ),
 
-vitally as (
-    select
-        organization_id,
-        is_organization_churned_vitally
-    from {{ ref('stg_vitally_deel__accounts') }}
-),
-
 legal_entities_per_org as (
     select
         organization_id,
@@ -222,7 +215,9 @@ poc_list as ( -- officially set POCs, list of all company POCs
     select
         pocs.organization_id,
         listagg(distinct profile.email, ', ') within group (order by profile.email) as poc_emails_list,
-        listagg(distinct profile.first_name || ' ' || profile.last_name, ', ') within group (order by profile.first_name || ' ' || profile.last_name) as poc_full_names_list
+        listagg(distinct profile.first_name || ' ' || profile.last_name, ', ') within group (
+            order by profile.first_name || ' ' || profile.last_name
+        ) as poc_full_names_list
     from {{ ref('stg_deel_public__organization_main_pocs') }} as pocs
         inner join {{ ref('stg_deel_public__profile') }} as profile
             on pocs.profile_id = profile.profile_id
@@ -262,7 +257,7 @@ poc_aggregated as ( -- combine the assigned and default POCs, preferring the ass
         left join poc_assigned
             on poc_default.organization_id = poc_assigned.organization_id
         left join poc_list
-            on poc_assigned.organization_id = poc_list.organization_id 
+            on poc_assigned.organization_id = poc_list.organization_id
 ),
 
 revenue_dates_per_org as ( -- Defines the first ever revenue and the latest SaaS revenue dates per Org
@@ -692,7 +687,6 @@ final as (
         oss.slack_node,
 
         -- Booleans
-        vitally.is_organization_churned_vitally,
         org.has_early_invoice_processing,
         org.is_ea_redlining_allowed,
         org.is_ea_review_allowed,
@@ -920,8 +914,6 @@ final as (
             on org.organization_id = rdpo.organization_id
         left join org_credit_window as ow
             on org.organization_id = ow.organization_id
-        left join vitally
-            on org.organization_id = vitally.organization_id
         left join credit_control_actions as cca
             on org.organization_id = cca.organization_id
         left join credit_control_settings as ccs

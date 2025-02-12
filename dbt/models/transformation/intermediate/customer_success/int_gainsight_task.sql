@@ -19,6 +19,14 @@ task_picklist as (
     where category like 'task_%'
 ),
 
+gs_company as (
+    select
+        gs_company_id,
+        sf_account_id,
+        organization_id
+    from {{ ref('stg_gainsight_deel__company') }}
+),
+
 final as (
     select
         -- IDs
@@ -32,6 +40,8 @@ final as (
         task.gs_company_id,
         task.status_id,
         task.playbook_id,
+        gs_company.sf_account_id,
+        gs_company.organization_id,
 
         -- Strings
         task.source,
@@ -74,6 +84,8 @@ final as (
             on task.priority_id = task_priority.picklist_id
         left join task_picklist as task_type
             on task.type_id = task_type.picklist_id
+        left join gs_company
+            on task.gs_company_id = gs_company.gs_company_id
 )
 
 select *
