@@ -45,7 +45,8 @@ with final as (
 
         -- Dates
         days_since_due_date,
-        days_paid_before_due
+        days_paid_before_due,
+        due_date_netx
 
         -- Timestamps
 

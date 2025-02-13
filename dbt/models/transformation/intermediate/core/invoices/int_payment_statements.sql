@@ -98,7 +98,7 @@ due_dates as (
     group by all
 ),
 
-netx as (
+netx_payment_terms as (
     select
         id as organization_payment_terms_id,
         description as netx_description,
@@ -117,7 +117,7 @@ child_netx as (
         netx.*,
         ci.root_invoice_id as parent_invoice_id
     from child_invoices as ci
-        inner join netx
+        inner join netx_payment_terms as netx
             on ci.organization_payment_terms_id = netx.organization_payment_terms_id
     where ci.issued_at::date >= '2024-12-19'
     -- choose one child invoice as they all have identical payment_terms_id
@@ -245,14 +245,7 @@ final as (
         -- Timestamps
         ra.first_refund_issued_date,
         ra.last_refund_issued_date,
-        case
-            -- PS has netX terms included in due_date prior to netX update
-            when i.issued_at::date <= '2024-12-18' and i.organization_payment_terms_id is not null then i.due_date
-            -- When PS has no netX payment terms (prior to netX update), we take the min child due_date
-            when i.issued_at::date <= '2024-12-18' and i.organization_payment_terms_id is null then dd.due_date
-            -- After netX update to child invoices, PS due_date is not filled, and thus we take child_invoice due_date
-            when i.issued_at::date >= '2024-12-19' then dd.due_date end
-            as due_date,
+        {{ payment_statements_due_dates_logic('i.issued_at', 'i.due_date', 'dd.due_date', 'i.organization_payment_terms_id') }} as due_date,
         i.issued_at,
         i.paid_at,
         i.money_received_at,
@@ -289,7 +282,7 @@ final as (
             on i.invoice_id = ra.invoice_id
         left join due_dates as dd
             on i.invoice_id = dd.parent_invoice_id
-        left join netx
+        left join netx_payment_terms as netx
             on i.organization_payment_terms_id = netx.organization_payment_terms_id
         left join child_netx
             on i.invoice_id = child_netx.parent_invoice_id
