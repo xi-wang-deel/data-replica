@@ -113,7 +113,7 @@ filtered_data as (
         coalesce(groups.name, 'Group not-provided.') as groups_name,
         case when groups_name like ('%Client Pod%') then 'CC: <!subteam^S07S18Z15AQ> ' else '' end as slack_client_pod_group,
         coalesce(tickets.subject, 'Ticket Subject not-provided') as tickets_subject,
-        coalesce(case
+        case
             when regexp_count(satisfaction_rating.csat_additional_feedback, '\n') > 0
                 then
                     -- Multiple paragraphs: format with `>` for each subsequent paragraph
@@ -130,8 +130,7 @@ filtered_data as (
             else
                 -- Single paragraph: leave the text as is
                 '"' || satisfaction_rating.csat_additional_feedback || '"'
-        end, 'No additional feedback.')
-            as satisfaction_rating_cs_additional_feedback,
+        end as satisfaction_rating_cs_additional_feedback,
         coalesce('<@' || slack_assignee.slack_user_id || '>', 'Missing Assignee') as slack_assignee_user_id,
         coalesce('<@' || slack_assignee_manager.slack_user_id || '>', 'Missing Assignee Manager') as slack_assignee_manager_user_id
 

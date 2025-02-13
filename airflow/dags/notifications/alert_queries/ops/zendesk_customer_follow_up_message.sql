@@ -1,6 +1,20 @@
 --Customer follow up messages non payroll groups
 
-with base_data as (
+with conversations as (
+    select * 
+    from transformation.ops.int_zendesk_support_deel__tickets_base_conversation
+
+),
+
+agent_recent_chats as (
+    select ticket_id
+    from conversations
+    where role = 'agent'
+    and created > dateadd('day', -1, current_timestamp())
+    group by 1
+),
+
+base_data as (
     -- Extract the base data with required fields
     select
         c.unique_key,
@@ -23,8 +37,11 @@ with base_data as (
     from transformation.ops.int_zendesk_support_deel__tickets_base_conversation as c
         left join analytics.zendesk.zendesk_support_deel__tickets as t
             on c.ticket_id = t.ticket_id
+        left join agent_recent_chats as arc
+            on c.ticket_id = arc.ticket_id
     where t.status <> 'solved'
     and not t.all_tags_aggregated like '%sunshine^_conversation' escape '^'
+    and arc.ticket_id is null --only filters chats where the agent has not replied in the last 24 hours
     
 ),
 

@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: alert_centralized_payroll_reporting
+    config:
+      group: ops
+    description: |
+      This alert sends a weekly summary of the Weekly Payroll KPI Updates.
+    columns:
+      - name: message
+        description: |
+          {{ doc("alert_centralized_payroll_reporting__message") }}

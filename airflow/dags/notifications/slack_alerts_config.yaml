@@ -854,3 +854,11 @@
   message: |
     :bell: Here are today’s PL payroll cycle rejections:
   query_path: alert_queries/payroll/payroll_pl_cycles_rejected.sql
+
+- name: alert_centralized_payroll_reporting
+  owner: ops
+  type: query_output_to_message
+  schedule_interval: '0 8 * * 2'
+  channel: C084VLQDJ4R
+  message: None
+  model: alert_centralized_payroll_reporting
