@@ -150,3 +150,7 @@ models:
         description: |
           {{ doc("stg_deel_public__gp_invoice_inputs__created_at") }}
 
+      - name: payroll_change_reasons
+        description: |
+          {{ doc("stg_deel_public__gp_invoice_inputs__payroll_change_reasons") }}          
+

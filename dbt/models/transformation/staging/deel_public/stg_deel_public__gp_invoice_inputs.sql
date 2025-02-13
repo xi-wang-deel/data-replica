@@ -55,9 +55,11 @@ with final as (
 
         -- Timestamps
         created_at,
-        updated_at
+        updated_at,
 
         -- Semi-structured data
+        payroll_change_reasons
+
     from {{ source('deel_public', 'gp_invoice_inputs') }}
     where
         _fivetran_deleted = false

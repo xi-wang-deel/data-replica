@@ -139,4 +139,7 @@ Timestamp of the record creation
 Timestamp of the record update
 {% enddocs %}
 
-        
+{% docs stg_deel_public__gp_invoice_inputs__payroll_change_reasons %}
+Semi-structured field that stores the history of the reason for the payroll changes and whether to charge the client for the change.
+It is the used to calculate the number of global payroll reruns
+{% enddocs %}

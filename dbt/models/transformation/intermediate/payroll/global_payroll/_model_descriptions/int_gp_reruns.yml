@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: int_gp_reruns
+    config:
+      group: payroll
+    description: |
+
+      Intermediate model with global payroll cycle change reasons (reruns) and if the reason should be charged 
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_gp_reruns__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("int_gp_reruns__payroll_event_id") }}
+
+      - name: cycle_change_reason
+        description: |
+          {{ doc("int_gp_reruns__cycle_change_reason") }}
+
+      - name: payroll_event_version
+        description: |
+          {{ doc("int_gp_reruns__payroll_event_version") }}
+
+      - name: is_change_charged
+        description: |
+          {{ doc("int_gp_reruns__is_change_charged") }}         
+
+      - name: invoice_oid
+        description: |
+          {{ doc("int_gp_reruns__invoice_oid") }}         
+
+      - name: global_rerun_fee_flat
+        description: |
+          {{ doc("int_gp_reruns__global_rerun_fee_flat") }}
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("int_gp_reruns__payroll_legal_entity_id") }}          
