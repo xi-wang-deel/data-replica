@@ -128,6 +128,7 @@ view:  +cs_onboarding {
     sql: ${TABLE}.success_plan_id ;;
     description: "Count distinct success plans completed on time."
     filters: [is_completed_on_time: "yes"]
+    drill_fields: [success_plan_detail_v2*]
     value_format_name: decimal_0
   }
 
@@ -145,6 +146,7 @@ view:  +cs_onboarding {
     sql: ${TABLE}.success_plan_id ;;
     description: "Count distinct success plans counting towards the commitment delivery."
     filters: [is_commitment_delivery: "yes"]
+    drill_fields: [success_plan_detail_v2*]
     value_format_name: decimal_0
   }
 
@@ -240,7 +242,7 @@ view:  +cs_onboarding {
         success_plan_name,
         obm,
         success_plan_type,
-        initial_expected_go_live_date,
+        expected_first_payroll_start_date,
         current_expected_go_live_date,
         organization_id,
         dim_organization.company_name,

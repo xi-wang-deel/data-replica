@@ -33,7 +33,7 @@
       success_plan_status,
       actual_start_date,
       closed_date,
-      initial_expected_go_live_date,
+      expected_first_payroll_start_date,
       current_expected_go_live_date
     ]
   }
@@ -349,22 +349,8 @@
       quarter,
       year
     ]
-    sql: ${TABLE}.actual_go_live_date ;;
-    description: "Actual go live date of success plan"
-  }
-
-  dimension_group: initial_expected_go_live {
-    group_label: "Success Plan Dates"
-    type: time
-    timeframes: [
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.planned_go_live_date ;;
-    description: "Planned go live date of success plan"
+    sql: ${TABLE}.current_expected_go_live ;;
+    description: "Current expected go-live date of the success plan."
   }
 
   dimension: onboarding_journey {
@@ -498,7 +484,7 @@
     group_label: "Success Plan Dates"
     type: date
     sql: ${TABLE}.expected_first_payroll_start_date ;;
-    description: "Expected start date coming from the opportunity product which is linked to the onboarding project"
+    description: "Expected start date coming from the opportunity product which is linked to the onboarding project."
   }
 
   dimension: kickoff_status {
