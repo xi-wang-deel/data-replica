@@ -19,8 +19,8 @@ view: +invoice_payments_allocation {
   dimension: is_perfect_allocation {
     type: yesno
     group_label: " Booleans"
-    sql: ${is_financial_transaction_duplicated} = 'no' and ${is_duplicated_ipt} = 'no' and ${status} = 'no_issues_allocation_amount' and ${allocation_status} = 'FULLY_ALLOCATED';;
-    description: "When there is not duplication in financial transaction and invoice payment transaction + no_issues_allocation_amount and the allocation_status is fully allocated"
+    sql: ${is_financial_transaction_duplicated} = 'no' and ${is_duplicated_ipt} = 'no' and ${status} = 'no_issues_allocation_amount';;
+    description: "When there is not duplication in financial transaction and invoice payment transaction + no_issues_allocation_amount"
   }
 #}
 
