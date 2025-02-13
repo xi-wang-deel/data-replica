@@ -3,15 +3,16 @@ import logging
 from airflow.exceptions import AirflowException
 from airflow.models.baseoperator import BaseOperator
 from datetime import datetime, timedelta
-from deel_custom_packages.utils.airflow_utils import make_request, write_dict_csv, is_prod
-from deel_custom_packages.utils.aws_utils import S3Interface, Secrets, prep_copy_file
+from deel_custom_packages.hooks.calcom import CalcomHook
+from deel_custom_packages.utils.airflow_utils import write_dict_csv, is_prod
+from deel_custom_packages.utils.aws_utils import S3Interface, prep_copy_file
 from deel_custom_packages.utils.snowflake_utils import execute_query
-from time import sleep
+
 
 log = logging.getLogger("airflow.task")
 raw_db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
 role = "LOADER" if is_prod() else "PLATFORM_DEVELOPER"
-warehouse = os.getenv("SNOWFLAKE_LOADING_WAREHOUSE", "LOADING")
+warehouse = os.getenv("SNOWFLAKE_LOADING_WAREHOUSE", "DEV")
 
 
 class CalComV2(BaseOperator):
@@ -21,15 +22,10 @@ class CalComV2(BaseOperator):
 
     def __init__(self, dataset: str, *args, **kwargs):
         self.dataset = dataset
-        self.base_url = "https://api.cal.com/v2"
-        self.api_key = Secrets.get_secret("CAL_COM_API_KEY")
-        self.headers = {
-            "Authorization": f"Bearer {self.api_key}",
-            "Content-Type": "application/x-www-form-urlencoded",
-        }
         super().__init__(*args, **kwargs)
 
     def execute(self, context: dict):
+        self.hook = CalcomHook(**context)
         if self.dataset == "cal_group_event_types":
             data = self._get_group_event_types(context)
 
@@ -67,44 +63,20 @@ class CalComV2(BaseOperator):
 
         return timestamp_dt.isoformat()
 
-    def _get_endpoint_data(self, endpoint: str, params: dict = {}, headers: dict = {}) -> str:
+    def _get_endpoint_data(self, endpoint: str, params: dict = {}, headers: dict = {}, data_keypath: str = None) -> str:
         """
         Gets data from an endpoint with retry logic for 429 Too Many Requests errors.
         """
-        all_headers = {**self.headers, **headers} if headers else self.headers
-        url = f"{self.base_url}/{endpoint}"
-        retry_count = 0
-        max_retries = 3
-        wait_time = 60
+        if headers:
+            self.hook.headers.update(headers)
 
-        while retry_count <= max_retries:
-            try:
-                log.info(f"Getting data from {url} with params {params}")
-                r = make_request(url=url, headers=all_headers, params=params)
-                r.raise_for_status()
-                return r.json()
-
-            except Exception as e:
-                if "r" in locals() and r.status_code == 429:
-                    retry_count += 1
-                    if retry_count > max_retries:
-                        error_message = (
-                            f"Error: Received 429 Too Many Requests more than {max_retries} times. "
-                            f"Aborting. Last Response: {r.json() if hasattr(r, 'json') else r.text}"
-                        )
-                        raise AirflowException(error_message)
-                    log.warning(
-                        f"Received 429 Too Many Requests. Retrying in {wait_time} seconds "
-                        f"(attempt {retry_count}/{max_retries})."
-                    )
-                    sleep(wait_time)
-                else:
-                    error_message = f"Error in creating the report: {e}"
-                    raise AirflowException(error_message)
+        return self.hook.get(endpoint, params=params, data_keypath=data_keypath)
 
     def _get_group_event_types(self, context: dict):
-        response = self._get_endpoint_data("event-types")
-        results = response["data"]["eventTypeGroups"]
+        results = self._get_endpoint_data(
+            endpoint="/v2/event-types",
+            data_keypath="data.eventTypeGroups"
+        )
         execution_ts = context["ts_nodash_with_tz"]
 
         data = []
@@ -157,8 +129,11 @@ class CalComV2(BaseOperator):
         data = []
         for event in events:
             params = {"startTime": start_date, "endTime": end_date, "eventTypeId": event}
-            response = self._get_endpoint_data("slots/available", params=params)
-            slots = response.get("data", {}).get("slots", {})
+            slots = self._get_endpoint_data(
+                endpoint="v2/slots/available",
+                params=params,
+                data_keypath="data.slots"
+            )
             execution_ts = context["ts_nodash_with_tz"]
             for date_, times_ in slots.items():
                 for time_entry in times_:
@@ -179,8 +154,11 @@ class CalComV2(BaseOperator):
         has_more = True
         data = []
         while has_more:
-            response = self._get_endpoint_data("organizations/14555/users/", params=params)
-            page_data = response["data"]
+            page_data = self._get_endpoint_data(
+                endpoint="v2/organizations/14555/users/",
+                params=params,
+                data_keypath="data"
+            )
             data.extend(page_data)
             has_more = False if len(page_data) < params["take"] else True
             params["skip"] += 250
@@ -197,8 +175,13 @@ class CalComV2(BaseOperator):
         for user in users:
             params = {"username": user}
             headers = {"cal-api-version": "2024-06-14"}
-            response = self._get_endpoint_data("event-types", params=params, headers=headers)
-            for result in response["data"]:
+            response_data = self._get_endpoint_data(
+                endpoint="v2/event-types",
+                params=params,
+                headers=headers,
+                data_keypath="data"
+            )
+            for result in response_data:
                 execution_ts = context["ts_nodash_with_tz"]
                 required_data = {
                     "event_id": result["id"],

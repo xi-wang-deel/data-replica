@@ -46,6 +46,7 @@ class BaseApiHook(BaseHook):
         headers: dict | None = None,
         max_retries: int = 3,
         backoff_factor: int = 2,
+        wait_time: int = None,
         **kwargs
     ):
         self.host = host
@@ -53,6 +54,7 @@ class BaseApiHook(BaseHook):
         self.headers = headers
         self.max_retries = max_retries
         self.backoff_factor = backoff_factor
+        self.wait_time = wait_time
         self.session = requests.Session()
         self.kwargs = kwargs
 
@@ -97,8 +99,11 @@ class BaseApiHook(BaseHook):
                     log.warning(
                         f"Attempt {retries} failed: {e}. Retrying in {backoff} seconds..."
                     )
-                    time.sleep(backoff)
-                    backoff *= self.backoff_factor
+                    if self.wait_time:
+                        time.sleep(self.wait_time)
+                    else:
+                        time.sleep(backoff)
+                        backoff *= self.backoff_factor
 
     def request_handler(
         self, http_method: str, endpoint: str, data_keypath: str = None, output_type: str = "json", **kwargs
