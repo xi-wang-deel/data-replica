@@ -268,3 +268,7 @@ models:
       - name: is_difm
         description: |
           {{ doc("deel_wiki_conversation_content__is_difm") }}
+
+      - name: is_pre_canned
+        description: |
+          {{ doc("deel_wiki_conversation_content__is_pre_canned") }}

@@ -91,6 +91,7 @@ final as (
         messages.is_gpt_type_advanced,
         messages.is_answer_cached,
         messages.is_difm,
+        messages.is_pre_canned,
         messages.is_product_interest,
         messages.is_message_tagged,
         messages.has_asked_for_documents,

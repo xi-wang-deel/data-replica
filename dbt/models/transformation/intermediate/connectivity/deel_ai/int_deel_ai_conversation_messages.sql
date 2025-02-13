@@ -138,6 +138,9 @@ final as (
         max(coalesce(conversations.user_type = 'DEEL_EVERYWHERE' and messages.answer_type = 'change_email', false))
             over (partition by conversations.conversation_id)
             as is_difm,
+        max(coalesce(messages.ai_type = 'pre_canned', false))
+            over (partition by conversations.conversation_id)
+            as is_pre_canned,
         iff(conversations.user_type = 'DEEL_EVERYWHERE', chat_support_tags.is_product_interest, message_tags.is_product_interest)
             as is_product_interest,
         message_tags.is_message_tagged,

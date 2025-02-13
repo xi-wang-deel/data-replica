@@ -159,3 +159,7 @@ Flags if the conversation is associated with a "do it for me" workflow, allowing
 {% docs deel_wiki_conversation_content__difm_workflow %}
 Name of the "do it for me" workflow.
 {% enddocs %}
+
+{% docs deel_wiki_conversation_content__is_pre_canned %}
+Flags if the conversation is pre-canned; a hard-coded reply based on certain criteria on the questions.
+{% enddocs %}
