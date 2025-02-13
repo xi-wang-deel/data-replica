@@ -277,11 +277,7 @@ Date when the success plan becomes active (from 'not started' to 'in progress')
 Date when the success plan was closed.
 {% enddocs %}
 
-{% docs stg_gainsight_deel__success_plan__actual_go_live_date %}
-Actual go-live date of the success plan.
-{% enddocs %}
-
-{% docs stg_gainsight_deel__success_plan__planned_go_live_date %}
+{% docs stg_gainsight_deel__success_plan__current_expected_go_live_date %}
 Current expected go-live date of the success plan.
 {% enddocs %}
 

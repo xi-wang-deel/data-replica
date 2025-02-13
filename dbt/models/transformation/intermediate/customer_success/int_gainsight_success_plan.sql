@@ -74,13 +74,13 @@ countries as (
 sp_history as (
     select
         success_plan_id,
-        max(date_trunc('month', planned_go_live_date)) as latest_commitment_month
+        max(date_trunc('month', current_expected_go_live_date)) as latest_commitment_month
 
     from {{ ref('int_gainsight_success_plan_history') }}
 
     where
         day(partition_date) = 1 -- only consider cases when the reporting date is the 1st of the month (Monthly Commitment Cohort Scope)
-        and partition_date <= date_trunc('month', planned_go_live_date)
+        and partition_date <= date_trunc('month', current_expected_go_live_date)
         and lower(success_plan_status) in ('in progress', 'not started yet', 'not started yet old', 'planned', 'planned old')
 
     group by all
@@ -201,8 +201,7 @@ final as (
         success_plan.active_date,
         iff(is_cancelled = true, coalesce(ocm.onboarding_cancelled_activity_date, success_plan.closed_date), null) as cancelled_date, -- we began tracking these events at a given point, use a coalesce to backfill with closed_date
         success_plan.closed_date,
-        success_plan.actual_go_live_date,
-        success_plan.planned_go_live_date,
+        success_plan.current_expected_go_live_date,
         success_plan.target_first_payment_date,
         success_plan.expected_first_payroll_start_date,
         success_plan.sales_expected_go_live_date,

@@ -56,7 +56,7 @@ cs_onboarding as (
             co.sales_expected_first_pay_cycle_quantity * 0.95,
             co.sales_expected_total_quantity * 0.95
         ) as coalesced_onboarding_quantity,
-        coalesce(co.actual_go_live_date, co.planned_go_live_date, co.sales_expected_go_live_date)
+        coalesce(co.current_expected_go_live_date, co.sales_expected_go_live_date)
             as coalesced_go_live_date
     from {{ ref('cs_onboarding') }} as co
     group by all

@@ -142,25 +142,25 @@ success_plan_enriched_by_entity as (
         case
             when
                 lower(spec.success_plan_type) in ('core', 'ic', 'eor', 'cor')
-                and spec.planned_go_live_date is not null
+                and spec.current_expected_go_live_date is not null
                 and actual_go_live_date_corrected is not null
-                and actual_go_live_date_corrected <= dateadd(day, 35, spec.planned_go_live_date)
+                and actual_go_live_date_corrected <= dateadd(day, 35, spec.current_expected_go_live_date)
                 then true
             when
                 lower(spec.success_plan_type) = 'peo'
-                and spec.planned_go_live_date is not null
+                and spec.current_expected_go_live_date is not null
                 and actual_go_live_date_corrected is not null
-                and date_trunc(month, actual_go_live_date_corrected) <= date_trunc(month, spec.planned_go_live_date)
+                and date_trunc(month, actual_go_live_date_corrected) <= date_trunc(month, spec.current_expected_go_live_date)
                 then true
             when
                 (
                     lower(spec.success_plan_type) = 'gp'
                     or lower(spec.success_plan_type) = 'embedded payroll'
                 )
-                and spec.planned_go_live_date is not null
+                and spec.current_expected_go_live_date is not null
                 and actual_go_live_date_corrected is not null
                 and dge.first_regular_payroll_cycle_completed_at is not null
-                and date_trunc(month, actual_go_live_date_corrected) <= date_trunc(month, spec.planned_go_live_date)
+                and date_trunc(month, actual_go_live_date_corrected) <= date_trunc(month, spec.current_expected_go_live_date)
                 then true
             else false
         end as is_commitment_delivery,
@@ -273,8 +273,7 @@ final as (
         active_date,
         cancelled_date,
         closed_date,
-        actual_go_live_date,
-        planned_go_live_date,
+        current_expected_go_live_date,
         target_first_payment_date,
         expected_first_payroll_start_date,
         sales_expected_go_live_date,
