@@ -211,7 +211,8 @@ ticket_comment_count as (
 ticket_qa_scores as ( -- gets ticket QA evaluation scores for agent
     select
         zendesk_ticket_id as ticket_id,
-        reviewee_zendesk_user_id,
+        -- adding no_user_attributed means when there's no agent assigned means that we still capture these actions
+        coalesce(reviewee_zendesk_user_id::string, 'no_user_attributed') as reviewee_zendesk_user_id,
         date_trunc('day', completed_at) as qa_completed_date,
         is_passed as is_qa_passed,
         score as qa_score
