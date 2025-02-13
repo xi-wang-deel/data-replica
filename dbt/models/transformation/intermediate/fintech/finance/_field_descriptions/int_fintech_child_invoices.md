@@ -353,11 +353,13 @@ Invoice amount (USD) when invoice.type = 'PREPAID_BILLING_FUNDING_STATEMENT'
 
 {% docs int_fintech_child_invoices__pass_through_expense_amount_lc %}
 Invoice Amount (LC) for invoice_line_item.type = ‘OFFICE_SOLUTION_COST’
+ or invoice type = 'US_PAYROLL'
 These are invoices where Deel pays a client cost without generating any additional revenue.
 {% enddocs %}
 
 {% docs int_fintech_child_invoices__pass_through_expense_amount_usd %}
 Invoice Amount (USD) for invoice_line_item.type = ‘OFFICE_SOLUTION_COST’
+or invoice type = 'US_PAYROLL'
 These are invoices where Deel pays a client cost without generating any additional revenue.
 {% enddocs %}
 
@@ -377,6 +379,14 @@ Revenue from invoices that were uploaded manually in fact_revenues, without the 
 
 {% docs int_fintech_child_invoices__manual_invoices_revenue_usd %}
 Revenue from invoices that were uploaded manually in fact_revenues, without the invoice_id. For these invoices we'll allocate the full invoice amount to manual_invoices_revenue
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__local_tax_reimbursement_fee_lc %}
+Amount from invoice line item = LOCAL_TAX_REIMBURSEMENT_FEE
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__local_tax_reimbursement_fee_usd %}
+Amount USD from invoice line item = LOCAL_TAX_REIMBURSEMENT_FEE
 {% enddocs %}
 
 {% docs int_fintech_child_invoices__outstanding_balance_lc %}

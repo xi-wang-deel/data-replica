@@ -63,6 +63,8 @@ with final as (
         refunded_revenue_usd,
         manual_invoices_revenue_lc,
         manual_invoices_revenue_usd,
+        local_tax_reimbursement_fee_lc,
+        local_tax_reimbursement_fee_usd,
         outstanding_balance_lc,
         outstanding_balance_usd,
         prepaid_funding_statement_lc,

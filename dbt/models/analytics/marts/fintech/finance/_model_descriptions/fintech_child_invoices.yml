@@ -196,6 +196,14 @@ models:
         description: |
           {{ doc("int_fintech_child_invoices__manual_invoices_revenue_usd") }}
 
+      - name: local_tax_reimbursement_fee_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__local_tax_reimbursement_fee_lc") }}
+
+      - name: local_tax_reimbursement_fee_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__local_tax_reimbursement_fee_lc") }}
+
       - name: refunded_revenue_lc
         description: |
           {{ doc("int_fintech_child_invoices__refunded_revenue_lc") }}

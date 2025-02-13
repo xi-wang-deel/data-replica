@@ -76,7 +76,7 @@ fact_invoice_line_item as (/* child invoice line item amount explanation */
     select
         li.invoice_id,
         sum(iff(li.type = 'OFFICE_SOLUTION_COST', li.total, 0)) as office_solution_amount_lc, --pass_through_expense
-        sum(iff(li.type in ('MOBILITY_EXPENSE_GOVERNMENT_FEES', 'MOBILITY_USCIS_PREMIUM_PROCESSING'), li.total, 0)) as mobility_expense_amount_lc, --pass_through_expense
+        sum(iff(li.type in ('MOBILITY_EXPENSE_GOVERNMENT_FEES', 'MOBILITY_USCIS_PREMIUM_PROCESSING', 'MOBILITY_EXPENSE_TRANSLATION'), li.total, 0)) as mobility_expense_amount_lc, --pass_through_expense
         sum(iff(li.type in ('US_PAYROLL_MAILING_FEE', 'US_PAYROLL_FRANCHISE_REGISTRATION_STATE_FILING_FEE', 'US_PAYROLL_REGISTERED_AGENT_ANNUAL_SUBSCRIPTION_FEE', 'US_PAYROLL_CERTIFICATE_OF_GOOD_STANDING_FEE'), li.total, 0)) as us_payroll_lc, --pass_through_expense
         sum(
             iff(
@@ -96,7 +96,9 @@ fact_invoice_line_item as (/* child invoice line item amount explanation */
         ) as total_6m_differed_revenue_lc,
         sum(iff(li.type = 'EOR_TAX_VAT', li.total, 0)) as eor_vat_amount_lc,
         sum(iff(li.type in ('SHIELD_MANAGEMENT_FEE', 'EOR_ANYTIME_PAYROLL_FEE', 'EOR_MANAGEMENT_FEE', 'EOR_LOCAL_COLLECTION_FEE'), li.total, 0))
-            as line_refunded_revenue_lc
+            as line_refunded_revenue_lc,
+        sum(iff(li.type = 'LOCAL_TAX_REIMBURSEMENT_FEE', li.total, 0)) as local_tax_reimbursement_fee_lc
+
     from {{ ref('stg_deel_public__invoice_line_item') }} as li
         left join int_child_invoices as ci
             on li.invoice_id = ci.invoice_id
@@ -250,7 +252,9 @@ base_hourly_report as ( /* invoice amount detail using invoice hourly report. Th
         coalesce(is_hr_work and is_hr_employer_cost_pension and bc.is_contract_ic, false) as is_to_contractor_balance,
 
         coalesce(ihr.type in ('gp_deposit', 'deposit'), false) as is_deposit,
-        coalesce(ihr.type in ('mobility_expense_government_fees'), false) as is_pass_through_expense
+        coalesce(ihr.type in ('mobility_expense_government_fees', 'mobility_government_statutory_legal_fee'), false) as is_pass_through_expense,
+        coalesce(ihr.type in ('local_tax_reimbursement_fee'), false) as is_expense
+
 
     from int_hourly_report as ihr
         left join base_contracts as bc
@@ -275,6 +279,10 @@ base_hourly_report_type_breakdown as ( /* aggregating per child invoice id the h
         sum(iff(is_pass_through_expense, total, 0)) as pass_through_expense_lc,
         sum(iff(is_pass_through_expense, total_usd, 0)) as pass_through_expense_usd,
 
+        /*not in the final model, source will be the invoice line item*/
+        sum(iff(is_expense, total, 0)) as expense_lc,
+        sum(iff(is_expense, total_usd, 0)) as expense_usd,
+
         sum(
             iff(
                 is_revenue = false
@@ -284,7 +292,8 @@ base_hourly_report_type_breakdown as ( /* aggregating per child invoice id the h
                 and is_deposit = false
                 and is_to_contractor_balance = false
                 and is_mobility_document_management = false /* is a separate revenue, it's only exclude from this diff*/
-                and is_pass_through_expense = false,
+                and is_pass_through_expense = false
+                and is_expense = false,
                 total,
                 0
             )
@@ -298,7 +307,8 @@ base_hourly_report_type_breakdown as ( /* aggregating per child invoice id the h
                 and is_deposit = false
                 and is_to_contractor_balance = false
                 and is_mobility_document_management = false
-                and is_pass_through_expense = false,
+                and is_pass_through_expense = false
+                and is_expense = false,
                 total_usd,
                 0
             )
@@ -427,6 +437,7 @@ int_child_invoices_filtered_union as ( /* filter and union all allowed invoices 
 
 child_invoices as ( /* select child invoices */
     select
+        /*child invoices*/
         i.invoice_id,
         i.contract_id,
         i.contractor_profile_id,
@@ -445,42 +456,33 @@ child_invoices as ( /* select child invoices */
         i.conversion_rate as fx_rate,
         i.payment_conversion_rate as fx_rate_payment,
         i.adjustment as adjustment_vat_parent_lc,
-        iff(i.type = 'EOR_MANAGEMENT_FEE', li.eor_vat_amount_lc, 0) as adjustment_vat_child_lc,
-        adjustment_vat_child_lc / i.conversion_rate as adjustment_vat_child_usd,
         i.issued_at,
         i.paid_at,
         i.type,
         i._fivetran_synced,
+        iff(i.type in ('PEO'), i.amount, 0) as peo_amount_lc,
+        iff(i.type in ('PEO'), i.amount_usd, 0) as peo_amount_usd,
+        iff(i.type in ('PREPAID_BILLING_FUNDING_STATEMENT'), i.amount, 0) as prepaid_funding_amount_lc,
+        iff(i.type in ('PREPAID_BILLING_FUNDING_STATEMENT'), i.amount_usd, 0) as prepaid_funding_amount_usd,
+
+        /*contracts*/
+        bc.contract_aggregation,
+        bc.eor_contracts_exclusivity_end,
+
+        /*calculated fields: booelans*/
+        i.contract_id = -217 as is_outstanding_balance,
+        i.contract_id = -251 as is_prepaid_funding_statement,
+        sd.invoice_id is not null as is_shield_invoice,
+        coalesce(cb.transaction_id is not null, false) as is_contractor_balances_invoice,
+        coalesce(bc.eor_type = 'partner', false) as is_eor_contract_partner,
         i.status = 'refunded'
         and (
             (i.contract_id < 0 and i.contract_id != -229) /*usually negative contracts are for revenue, the -229 is an exception*/
             or i.type in ('SHIELD_PERCENTAGE_MANAGEMENT_FEE', 'GLOBAL_PAYROLL_FEES', 'MOBILITY_OFFCYCLE', 'US_PAYROLL_FEE')
         )
             as is_refunded_revenue, /*there are also cases for passthrough expense, where is not a revenue. The majority is revenue*/
-        case
-            when is_refunded_revenue then i.amount /* when the full invoice amount is a refunded revenue */
-            when i.status = 'refunded' and i.type = 'PAYMENT' then coalesce(li.line_refunded_revenue_lc, 0) /*when only a portion of the invoice is a refunded revenue, from the invoice line item*/
-            else 0
-        end as refunded_revenue_lc,
-        case
-            when is_refunded_revenue then i.amount_usd
-            when i.status = 'refunded' and i.type = 'PAYMENT' then coalesce(li.line_refunded_revenue_lc / i.conversion_rate, 0)
-            else 0
-        end as refunded_revenue_usd,
-        i.contract_id = -217 as is_outstanding_balance,
-        i.contract_id = -251 as is_prepaid_funding_statement,
 
-        sd.invoice_id is not null as is_shield_invoice,
-
-        iff(is_outstanding_balance, i.amount, 0) as outstanding_balance_lc,
-        iff(is_outstanding_balance, i.amount_usd, 0) as outstanding_balance_usd,
-        iff(is_prepaid_funding_statement, i.amount, 0) as prepaid_funding_statement_lc,
-        iff(is_prepaid_funding_statement, i.amount_usd, 0) as prepaid_funding_statement_usd,
-
-        bc.contract_aggregation,
-        bc.eor_contracts_exclusivity_end,
-
-        coalesce(cb.transaction_id is not null, false) as is_contractor_balances_invoice,
+        /*hourly report*/
         coalesce(h.revenue_lc, 0) as revenue_lc,
         coalesce(h.revenue_usd, 0) as revenue_usd,
         coalesce(h.employee_funding_lc, 0) as employee_funding_lc,
@@ -491,17 +493,48 @@ child_invoices as ( /* select child invoices */
         coalesce(h.employer_cost_usd, 0) as employer_cost_usd,
         coalesce(h.total_amount_lc, 0) as total_amount_lc,
         coalesce(h.total_amount_usd, 0) as total_amount_usd,
+        coalesce(h.others_lc, 0) as others_lc,
+        coalesce(h.others_usd, 0) as others_usd,
+
+        /*invoice line item*/
+        li.local_tax_reimbursement_fee_lc,
+        li.local_tax_reimbursement_fee_lc / i.conversion_rate as local_tax_reimbursement_fee_usd,
+
+        /*shield*/
+        coalesce(sd.shield_parent_invoice_id, i.parent_invoice_id) as adjusted_parent_invoice_id,
+        sd.shield_child_invoice_id,
+        sd.shield_parent_invoice_id,
+        sd.shield_contract_id,
+        sd.shield_payment_method,
+        sd.deel_shield_fee_lc as deel_shield_fee_lc,
+        sd.deel_shield_fee_usd as deel_shield_fee_usd,
+        sd.type as shield_type,
+        sd.deel_shield_extra_fee_lc,
+        sd.deel_shield_extra_fee_usd,
+
+        /*calculated fields: numerics (using invoices, line items and hourly report)*/
+        iff(i.type = 'EOR_MANAGEMENT_FEE', li.eor_vat_amount_lc, 0) as adjustment_vat_child_lc,
+        adjustment_vat_child_lc / i.conversion_rate as adjustment_vat_child_usd,
+        case
+            when is_refunded_revenue then i.amount /* when the full invoice amount is a refunded revenue */
+            when i.status = 'refunded' and i.type = 'PAYMENT' then coalesce(li.line_refunded_revenue_lc, 0) /*when only a portion of the invoice is a refunded revenue, from the invoice line item*/
+            else 0
+        end as refunded_revenue_lc,
+        case
+            when is_refunded_revenue then i.amount_usd
+            when i.status = 'refunded' and i.type = 'PAYMENT' then coalesce(li.line_refunded_revenue_lc / i.conversion_rate, 0)
+            else 0
+        end as refunded_revenue_usd,
+        iff(is_outstanding_balance, i.amount, 0) as outstanding_balance_lc,
+        iff(is_outstanding_balance, i.amount_usd, 0) as outstanding_balance_usd,
+        iff(is_prepaid_funding_statement, i.amount, 0) as prepaid_funding_statement_lc,
+        iff(is_prepaid_funding_statement, i.amount_usd, 0) as prepaid_funding_statement_usd,
 
         /* eor_exclusivity_fee is when deel will not charge the eor management fee from the client, so it won't be in the revenue tables.
         but the management fee will be in the hourly report */
         case when i.issued_at <= bc.eor_contracts_exclusivity_end then coalesce(h.management_fee_revenue_lc, 0) else 0 end as eor_exclusivity_fee_lc,
         case when i.issued_at <= bc.eor_contracts_exclusivity_end then coalesce(h.management_fee_revenue_usd, 0) else 0 end
             as eor_exclusivity_fee_usd,
-        iff(i.type in ('PEO'), i.amount, 0) as peo_amount_lc,
-        iff(i.type in ('PEO'), i.amount_usd, 0) as peo_amount_usd,
-
-        iff(i.type in ('PREPAID_BILLING_FUNDING_STATEMENT'), i.amount, 0) as prepaid_funding_amount_lc,
-        iff(i.type in ('PREPAID_BILLING_FUNDING_STATEMENT'), i.amount_usd, 0) as prepaid_funding_amount_usd,
 
         case /* if it's a shield without parent_invoice_id, deposit amount is the sum of deposit and refund */
             when sd.type = 'shield_without_parent_invoice_id' then (sd.total_shield_deposit_lc + sd.total_shield_refund_usd)
@@ -515,8 +548,6 @@ child_invoices as ( /* select child invoices */
             when is_shield_invoice then coalesce(h_shield.deposit_usd, 0)
             else coalesce(h.deposit_usd, 0)
         end as deposit_usd,
-        coalesce(h.others_lc, 0) as others_lc,
-        coalesce(h.others_usd, 0) as others_usd,
         case
             when bc.is_contract_ic = false then 0
             when h.to_contractor_balance_usd is not null then h.to_contractor_balance_usd /*IC contracts will not have salary/employer cost. Everything will go to the contractor balance*/
@@ -529,31 +560,19 @@ child_invoices as ( /* select child invoices */
             when sd.type = 'shield_with_parent_invoice_id' and i.type != 'SHIELD_DEPOSIT' then i.amount_usd
             else sd.total_shield_service_usd
         end as to_contractor_balance_usd,
-        coalesce(sd.shield_parent_invoice_id, i.parent_invoice_id) as adjusted_parent_invoice_id,
-        sd.shield_child_invoice_id,
-        sd.shield_parent_invoice_id,
-        sd.shield_contract_id,
-        sd.shield_payment_method,
-        sd.deel_shield_fee_lc as deel_shield_fee_lc,
-        sd.deel_shield_fee_usd as deel_shield_fee_usd,
-        sd.type as shield_type,
-        sd.deel_shield_extra_fee_lc,
-        sd.deel_shield_extra_fee_usd,
-        coalesce(bc.eor_type = 'partner', false) as is_eor_contract_partner,
         case
             when i.status = 'refunded' then 0
-            when i.type = 'US_PAYROLL' then coalesce(li.us_payroll_lc, 0)
-            when coalesce(h.pass_through_expense_lc, 0) != 0 then coalesce(h.pass_through_expense_lc, 0)
+            when coalesce(h.pass_through_expense_lc, 0) != 0 then coalesce(h.pass_through_expense_lc, 0) /* hourly report passthrough*/
+            when i.type = 'US_PAYROLL' then coalesce(li.us_payroll_lc, 0) /* invoice line item passthrough*/
             else
                 coalesce(li.office_solution_amount_lc, 0)
-                + iff(i.type = 'MOBILITY_OFFCYCLE', coalesce(li.mobility_expense_amount_lc, 0), 0)
+                + iff(i.type = 'MOBILITY_OFFCYCLE', coalesce(li.mobility_expense_amount_lc, 0), 0) /* invoice line item passthrough*/
         end as pass_through_expense_amount_lc,
         pass_through_expense_amount_lc / i.conversion_rate as pass_through_expense_amount_usd,
 
-        /*
-        Deferred revenue refers to amounts that has not yet been recognized in the revenue tables but will be recorded in the upcoming months.
-        It is already included in the invoice and its recognition is spread over time. Deferred revenue follows a 12-month or 6-month recognition window, where each month 1/12 of the revenue is recognized
-        */
+
+        /*Deferred revenue refers to amounts that has not yet been recognized in the revenue tables but will be recorded in the upcoming months.
+        It is already included in the invoice and its recognition is spread over time. Deferred revenue follows a 12-month or 6-month recognition window, where each month 1/12 of the revenue is recognized*/
         iff(
             i.status = 'refunded',
             0,
@@ -563,8 +582,13 @@ child_invoices as ( /* select child invoices */
         deferred_revenue_lc / i.conversion_rate as deferred_revenue_usd,
 
         /* invoices that were uploaded manually in fact revenues, without the invoice_id. for these invoices we'll allocate the full invoice amount to manual_invoices_revenue_lc */
-        iff(i.type = 'LEGAL_CONSULTING' and i.issued_at < '2024-02-01' and lc.invoice_id is not null, i.amount, 0) as manual_invoices_revenue_lc,
+        case
+            when i.type = 'LEGAL_CONSULTING' and i.issued_at < '2024-02-01' and lc.invoice_id is not null then i.amount
+            when i.type = 'LEGAL_EQUITY' and i.issued_at < '2024-02-01' then i.amount
+            else 0
+        end as manual_invoices_revenue_lc,
         manual_invoices_revenue_lc / i.conversion_rate as manual_invoices_revenue_usd
+
     from int_child_invoices_filtered_union as i
         left join fintech_child_invoices_shield as sd
             on i.invoice_id = sd.invoice_id
@@ -650,6 +674,8 @@ final as (
         coalesce(i.refunded_revenue_usd, 0) as refunded_revenue_usd,
         coalesce(i.manual_invoices_revenue_lc, 0) as manual_invoices_revenue_lc,
         coalesce(i.manual_invoices_revenue_usd, 0) as manual_invoices_revenue_usd,
+        coalesce(i.local_tax_reimbursement_fee_usd, 0) as local_tax_reimbursement_fee_usd,
+        coalesce(i.local_tax_reimbursement_fee_lc, 0) as local_tax_reimbursement_fee_lc,
         coalesce(i.outstanding_balance_lc, 0) as outstanding_balance_lc,
         coalesce(i.outstanding_balance_usd, 0) as outstanding_balance_usd,
         coalesce(i.prepaid_funding_statement_lc, 0) as prepaid_funding_statement_lc,
@@ -737,6 +763,7 @@ final as (
             + coalesce(i.adjustment_vat_child_lc, 0)
             + coalesce(refunded_revenue_lc, 0)
             + coalesce(i.manual_invoices_revenue_lc, 0)
+            + coalesce(i.local_tax_reimbursement_fee_lc, 0)
             + coalesce(outstanding_balance_lc, 0)
             + coalesce(prepaid_funding_statement_lc, 0)
             + coalesce(i.pass_through_expense_amount_lc, 0)
@@ -790,6 +817,7 @@ final as (
             + coalesce(i.adjustment_vat_child_usd, 0)
             + coalesce(refunded_revenue_usd, 0)
             + coalesce(i.manual_invoices_revenue_usd, 0)
+            + coalesce(i.local_tax_reimbursement_fee_usd, 0)
             + coalesce(outstanding_balance_usd, 0)
             + coalesce(prepaid_funding_statement_usd, 0)
             + coalesce(i.pass_through_expense_amount_usd, 0)
