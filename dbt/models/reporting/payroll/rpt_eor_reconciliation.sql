@@ -18,11 +18,13 @@
      EOR RUSSIA = 27638 and 43769 | EOR INDIA = 27692 | EOR Kazakhstan = 45436
      EOR Australia = 27661 | EOR New Zealand = 27654 | EOR Egypt = 27669
      EOR Jordan = 56607 | EOR UAE = 34824 | EOR India = 27692 | EOR Bulgaria = 27700
+     EOR Bangladesh = 30949 | EOR Luxembourg = 31796 | EOR Mexico = 27667
+     EOR Austria = 27677
 */
 {% set validated_eor_entity_id = [
     '27670', '27644', '27689', '27673', '27672', '27639', '27638',
     '43769', '27692', '45436', '27661', '27654', '27669', '56607',
-    '34824', '27692', '27700'
+    '34824', '27692', '27700', '30949', '31796', '27667', '27677'
     ] %} -- Todo: add a mapping of EOR ID and Country
 
 with date_spine as (
@@ -489,13 +491,14 @@ reconciliation as ( -- TODO: separate offcycle from regular cycle logic
         case
             when ig2n.invoice_component_type = 'total'
                 then
-                    ig2n.base_salary --WORK holiday component type
-                    + ig2n.total_adjustment_amount --ALLOWANCE, EXPENSES, BONUSES component type
+                    ig2n.base_salary --WORK component type
+                    + ig2n.total_adjustment_amount --ALLOWANCE, EXPENSES, BONUSES, SALARY ADVANCE component type
                     + ig2n.eor_ops_employer_contributions --EMPLOYER CONTRIBUTION component type
                     + ig2n.eor_ops_vacation_accrual_payout --ACCRUED HOLIDAY component type
                     + ig2n.eor_ops_severance_payout --SEVERANCE component type
 
             when ig2n.invoice_component_type = 'allowance' then ig2n.adjustment_amount
+            when ig2n.invoice_component_type = 'salary_advance' then ig2n.adjustment_amount
             when
                 ig2n.invoice_component_type = 'employer_cost'
                 then
@@ -557,6 +560,8 @@ reconciliation as ( -- TODO: separate offcycle from regular cycle logic
             when ig2n.invoice_component_type = 'g2n_net_pay' then ig2n.net_pay
             when ig2n.invoice_component_type = 'g2n_employer_contributions' then ig2n.eor_ops_employer_contributions
             when ig2n.invoice_component_type = 'g2n_worker_tax_and_contributions' then ig2n.worker_and_contribution
+            when ig2n.invoice_component_type = 'g2n_eor_net_pay_without_expenses' then ig2n.net_pay
+            when ig2n.invoice_component_type = 'g2n_total_expenses' then ig2n.expenses_net
             else 0
 
         end as g2n_amount,

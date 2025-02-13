@@ -51,7 +51,8 @@
         'Northern allowance', 'Annual Bonus', 'Bonus monthly', 'Bonus quarterly',
         'Incentive Payment Plan', 'Health & Wellness Allowance (Allowance)',
         'Other wage additions', 'STATUTORY BONUS', 'Gross Deduction',
-        'Car Allowance (Allowance)', 'Phone Allowance (Allowance)', 'Internet Allowance (Allowance)'
+        'Car Allowance (Allowance)', 'Phone Allowance (Allowance)', 'Internet Allowance (Allowance)',
+        '4900 13th Salary'
     ]
 -%}
 
@@ -301,6 +302,7 @@ thirteenth as (
         coalesce(_13th_14th_month, 0)
         + coalesce(_13th_salary_advance, 0)
         + coalesce(severance___13th_14th_month_prorated, 0)
+        + coalesce(_4900_13th_salary, 0)
             as _13th_14th_month
     from all_transformed_fields
 ),
