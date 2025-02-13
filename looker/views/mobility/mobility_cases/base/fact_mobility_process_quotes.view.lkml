@@ -79,6 +79,12 @@ view: fact_mobility_process_quotes {
     description: "Boolean for the invoice being paid"
   }
 
+  dimension: is_approved {
+    type: yesno
+    sql: ${TABLE}.is_approved ;;
+    description: "Boolean for the quote being approved"
+  }
+
   dimension: invoice_amount {
     type: number
     sql: ${TABLE}.invoice_amount ;;
@@ -104,6 +110,21 @@ view: fact_mobility_process_quotes {
     ]
     sql: ${TABLE}.paid_at ;;
     description: "timestamp when client paid"
+  }
+
+  dimension_group: approved_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.approved_at ;;
+    description: "timestamp when client approved the quote"
   }
 
   dimension: process_id {

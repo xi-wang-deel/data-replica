@@ -103,6 +103,12 @@ view: fact_mobility_processes {
     description: "Order of the process status"
   }
 
+  dimension: purpose {
+    type: string
+    sql: ${TABLE}.purpose ;;
+    description: "Purpose of the process"
+  }
+
   dimension: rejection_reason {
     type: string
     sql: ${TABLE}.rejection_reason ;;
@@ -268,8 +274,17 @@ view: fact_mobility_processes {
     description: "minutes the process spent in with authorities stage"
   }
 
-  dimension: expected_completion_date {
-    type: date
+  dimension_group: expected_completion {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
     sql: ${TABLE}.expected_completion_date ;;
     description: "Expected date for the completion of the process"
   }

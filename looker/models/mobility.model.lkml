@@ -251,6 +251,15 @@ explore:  deel_mobility_visa_applicants {
     sql_on: ${cases.case_id} = ${cases_tags.case_id};;
   }
 
+  join: linked_cases {
+    from: fact_mobility_cases
+    view_label: "MBP Linked Cases"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${cases.group_id} = ${linked_cases.group_id};;
+    fields: [linked_cases.case_id, linked_cases.case_type_name, linked_cases.status]
+  }
+
   join: processes {
     from: fact_mobility_processes
     view_label: "MBP Processes"
@@ -265,7 +274,7 @@ explore:  deel_mobility_visa_applicants {
     type: left_outer
     relationship: one_to_one
     sql_on: ${cases.current_process_id} = ${current_process.process_id};;
-    fields: [current_process.process_type_name, current_process.process_status_name, current_process.gm_agent]
+    fields: [current_process.process_type_name, current_process.process_status_name, current_process.gm_agent, current_process.last_status_change_at_date]
   }
 
   join: process_petitions {
@@ -274,6 +283,14 @@ explore:  deel_mobility_visa_applicants {
     type: left_outer
     relationship: one_to_many
     sql_on: ${processes.process_id} = ${process_petitions.process_id};;
+  }
+
+  join: process_agents {
+    from: fact_mobility_agents
+    view_label: "MBP Process Agents"
+    type: full_outer
+    relationship: many_to_one
+    sql_on: ${processes.gm_agent_id} = ${process_agents.public_profile_id};;
   }
 
   join: process_stage_duration {
@@ -315,6 +332,14 @@ explore:  deel_mobility_visa_applicants {
     type: left_outer
     relationship: one_to_many
     sql_on: ${processes.process_id} = ${process_document_submissions.process_id};;
+  }
+
+  join: process_notes {
+    from: fact_mobility_notes
+    view_label: "MBP Process Notes"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${processes.process_id} = ${process_notes.process_id};;
   }
 
   join: payment_plans {

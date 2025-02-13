@@ -138,6 +138,12 @@ view: fact_mobility_cases {
     description: "Unique ID for the gm agent handling the current process"
   }
 
+  dimension: group_id {
+    type: string
+    sql: ${TABLE}.group_id ;;
+    description: "Id for the group of linked cases"
+  }
+
   dimension: status {
     type: string
     sql: ${TABLE}.status ;;
@@ -190,6 +196,18 @@ view: fact_mobility_cases {
     type: yesno
     sql: ${TABLE}.is_for_client ;;
     description: ""
+  }
+
+  dimension: has_linked_cases {
+    type: yesno
+    sql: ${TABLE}.has_linked_cases ;;
+    description: "Boolean for the case linked to other cases"
+  }
+
+  dimension: is_converted {
+    type: yesno
+    sql: ${TABLE}.is_converted ;;
+    description: "Boolean for the case having a paid invoice"
   }
 
   dimension: is_completed_before_eta {
@@ -315,8 +333,17 @@ view: fact_mobility_cases {
     description: "Sub-region the country is in, as defined by the RevOps team"
   }
 
-  dimension: expected_completion_date {
-    type: date
+  dimension_group: expected_completion {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
     sql: ${TABLE}.expected_completion_date ;;
     description: "Date the case is expected to be completed at"
   }
@@ -409,6 +436,21 @@ view: fact_mobility_cases {
     ]
     sql: ${TABLE}.completed_at ;;
     description: "Timestamp for record favourable processing"
+  }
+
+  dimension_group: converted_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.converted_at ;;
+    description: "Timestamp for record conversion, first invoice paid at"
   }
 
   dimension: days_to_close {
