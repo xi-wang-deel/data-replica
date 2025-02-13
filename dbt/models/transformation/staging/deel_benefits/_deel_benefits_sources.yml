@@ -11,6 +11,7 @@ sources:
       - name: benefit_provider_plan_contribution_rules
       - name: benefit_settings
       - name: contract_benefits
+      - name: contract_benefit_ingests
       - name: contract_benefit_dependents
       - name: contract_benefit_offerings
       - name: open_enrollments

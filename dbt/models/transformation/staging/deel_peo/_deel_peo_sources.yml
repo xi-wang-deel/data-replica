@@ -13,6 +13,8 @@ sources:
       - name: peo_employee_profiles
       - name: peo_employee_terminations
       - name: peo_agreements
+      - name: peo_employees_benefits
+      - name: peo_employee_dependents
       - name: peo_file_submissions
       - name: peo_files
       - name: peo_general_employer_questionnaires

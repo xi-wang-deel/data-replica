@@ -14,6 +14,7 @@ with final as (
         id as ba_contract_benefit_id,
         selected_benefit_provider_id,
         selected_benefit_provider_plan_id,
+        benefit_id,
         contract_id,
         offered_through_qle_id,
         offered_through_oe_id,
@@ -47,6 +48,7 @@ with final as (
         employee_min_contribution,
         client_total_contribution,
         employee_age,
+        number_of_dependents,
         -- Booleans
         employee_is_tobacco_user as is_employee_tobacco_user,
         employee_has_disability as has_employee_disability,
@@ -63,7 +65,9 @@ with final as (
         benefit_enrollment_window_ends_at,
         first_billing_date as first_billing_at,
         coverage_start_date as coverage_start_at,
-        billing_ended_at
+        billing_ended_at,
+        effective_from,
+        effective_to
     -- Semi-structured data
     from {{ source('deel_benefits', 'contract_benefits') }}
     where
