@@ -92,7 +92,6 @@ view: dim_date {
     allowed_value: { value: "Week" }
     allowed_value: { value: "Month" }
     allowed_value: { value: "Quarter" }
-    allowed_value: { value: "Year" }
     default_value: "Date"
   }
 
@@ -104,7 +103,6 @@ view: dim_date {
         when {% parameter timeframe_picker %} = 'Week' then ${date_time_week}
         when {% parameter timeframe_picker %} = 'Month' then ${date_time_month}
         when {% parameter timeframe_picker %} = 'Quarter' then ${date_time_quarter}
-        when {% parameter timeframe_picker %} = 'Year' then ${date_time_year}
       end ;;
   }
 
