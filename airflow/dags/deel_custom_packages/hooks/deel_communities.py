@@ -1,0 +1,23 @@
+from deel_custom_packages.hooks.api_hook import BaseApiHook
+from deel_custom_packages.utils.aws_utils import Secrets
+
+
+class DeelCommunitiesHook(BaseApiHook):
+    """
+    DeelCommunitiesHook is a custom hook that interacts with the CaptiveIQ API.
+    Attributes:
+        host (str): The base URL for the CaptiveIQ API.
+        token (str): The API token for authenticating requests.
+        headers (dict): The headers used for the API requests, including the authorization token.
+    Methods:
+        __init__(*args, **kwargs):Initializes the DeelCommunitiesHook with the specified arguments and keyword arguments
+    """
+    host = "https://api.lithium.com/"
+    token = Secrets.get_secret("DEEL_COMMUNITIES_TOKEN")
+    client_id = Secrets.get_secret("DEEL_COMMUNITIES_CLIENT_ID")
+    headers = {"client-id": client_id, "Accept": "text/csv"}
+    auth = (token, "")
+
+    def __init__(self, *args, **kwargs):
+
+        super().__init__(host=self.host, headers=self.headers, auth=self.auth, *args, **kwargs)

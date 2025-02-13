@@ -3,6 +3,7 @@ from datetime import datetime
 from deel_custom_packages.utils.api_utils import log_api_metadata, resolve_nested_key
 from requests.auth import AuthBase
 from requests.exceptions import RequestException
+import itertools
 import requests
 import time
 import logging
@@ -68,8 +69,17 @@ class BaseApiHook(BaseHook):
                 request_started_at = datetime.now()
                 response = self.session.request(method, url, auth=self.auth, headers=self.headers, **kwargs)
                 request_ended_at = datetime.now()
-                json_response = response.json()
-                data = resolve_nested_key(json_response, data_keypath)
+
+                if output_type == "json":
+                    json_response = response.json()
+                    data = resolve_nested_key(json_response, data_keypath)
+                    num_rows = len(data)
+                elif output_type == "text":
+                    data, data_copy = itertools.tee(response.iter_lines(decode_unicode=True))
+                    num_rows = sum(1 for _ in data_copy)
+
+                else:
+                    raise AttributeError(f"Unsupported output type '{output_type}'")
 
                 log_api_metadata(
                     dag_id=self.kwargs['dag'].dag_id,
@@ -77,7 +87,7 @@ class BaseApiHook(BaseHook):
                     request_method=method,
                     operator=self.__class__.__name__,
                     url=url,
-                    rows_retrieved=len(data) if response.status_code == 200 else 0,
+                    rows_retrieved=num_rows if response.status_code == 200 else 0,
                     request_started_at=request_started_at,
                     request_ended_at=request_ended_at,
                     status_code=response.status_code,
@@ -86,10 +96,9 @@ class BaseApiHook(BaseHook):
                 )
 
                 response.raise_for_status()
-                if output_type == "json":
-                    return data
-                else:
-                    return response.text
+
+                return data
+
             except RequestException as e:
                 retries += 1
                 if retries == self.max_retries:
