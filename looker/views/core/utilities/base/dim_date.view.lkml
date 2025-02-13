@@ -65,9 +65,24 @@ view: dim_date {
     sql: ${TABLE}."YEAR" ;;
   }
 
+  dimension: is_week_last_day_or_now {
+    type: number
+    sql: ${TABLE}."IS_WEEK_LAST_DAY_OR_NOW" ;;
+  }
+
   dimension: is_month_last_day_or_now {
     type: number
     sql: ${TABLE}."IS_MONTH_LAST_DAY_OR_NOW" ;;
+  }
+
+  dimension: is_quarter_last_day_or_now {
+    type: number
+    sql: ${TABLE}."IS_QUARTER_LAST_DAY_OR_NOW" ;;
+  }
+
+  dimension: is_year_last_day_or_now {
+    type: number
+    sql: ${TABLE}."IS_YEAR_LAST_DAY_OR_NOW" ;;
   }
 
   parameter: timeframe_picker {
@@ -77,6 +92,7 @@ view: dim_date {
     allowed_value: { value: "Week" }
     allowed_value: { value: "Month" }
     allowed_value: { value: "Quarter" }
+    allowed_value: { value: "Year" }
     default_value: "Date"
   }
 
@@ -88,6 +104,7 @@ view: dim_date {
         when {% parameter timeframe_picker %} = 'Week' then ${date_time_week}
         when {% parameter timeframe_picker %} = 'Month' then ${date_time_month}
         when {% parameter timeframe_picker %} = 'Quarter' then ${date_time_quarter}
+        when {% parameter timeframe_picker %} = 'Year' then ${date_time_year}
       end ;;
   }
 

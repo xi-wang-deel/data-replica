@@ -92,6 +92,7 @@ explore: time_off_policies {
   }
 }
 
+
 explore: time_off_requests {
   join: time_off_policies {
     type: left_outer
@@ -373,98 +374,6 @@ explore: dim_hris_profiles {
 }
 
 
-
-
-
-
-explore: deel_hr {
-  from: dim_organization
-  view_label: "Organizations"
-
-  join: dim_hris_profiles {
-    view_label: "Dim HRIS Profiles"
-    from: dim_hris_profiles
-    type: left_outer
-    relationship: one_to_many
-    sql_on: ${dim_hris_profiles.organization_id} = ${deel_hr.organization_id} ;;
-  }
-
-  join: dim_country {
-    view_label: "Profile Country"
-    relationship: many_to_one
-    sql_on: ${dim_hris_profiles.country} = ${dim_country.alpha_2} ;;
-  }
-
-  ######## ONE TO MANY HERE
-  # JOINING TO ORGANIZATION_ID
-  join: dim_hris_organization_demographic_configs {
-    view_label: "Orgs Demographic Fields Enablement"
-    from: dim_hris_organization_demographic_configs
-    type: left_outer
-    relationship: one_to_many
-    sql_on: ${dim_hris_organization_demographic_configs.organization_id} = ${deel_hr.id} ;;
-  }
-  join: dim_hris_organization_demographic_config_countries {
-    view_label: "Orgs Demographic Fields Country Level Enablement"
-    from: dim_hris_organization_demographic_config_countries
-    type: left_outer
-    relationship: one_to_many
-    sql_on: ${dim_hris_organization_demographic_configs.hris_organization_demographic_config_id} = ${dim_hris_organization_demographic_config_countries.hris_organization_demographic_config_id} ;;
-  }
-
-  join: dim_hris_data_change_policies {
-    view_label: "Orgs Data Change Policies"
-    from: dim_hris_data_change_policies
-    type: left_outer
-    relationship: one_to_many
-    sql_on: ${dim_hris_data_change_policies.organization_id} = ${deel_hr.id} ;;
-  }
-  join: dim_hris_data_change_policy_countries {
-    view_label: "Orgs Data Change Policy Countries"
-    from: dim_hris_data_change_policy_countries
-    type: left_outer
-    relationship: one_to_many
-    sql_on: ${dim_hris_data_change_policies.data_change_policy_field_id} = ${dim_hris_data_change_policy_countries.data_change_policy_field_id} ;;
-  }
-
-  join: modification_reasons {
-    type: left_outer
-    relationship: one_to_many
-    sql_on: ${modification_reasons.organization_id} = ${deel_hr.id} ;;
-  }
-
-  join: dim_hris_job_positions {
-    view_label: "Workforce Planning - Job Positions"
-    type: left_outer
-    relationship: one_to_many
-    sql_on: ${dim_hris_job_positions.organization_id} = ${deel_hr.id} ;;
-  }
-
-  join: dim_hris_job_profiles {
-    view_label: "Workforce Planning - Job Profiles"
-    type: left_outer
-    relationship: one_to_many
-    sql_on: ${dim_hris_job_profiles.organization_id} = ${deel_hr.id} ;;
-  }
-
-  join: dim_hris_job_requests {
-    view_label: "Workforce Planning - Job Requests"
-    type: left_outer
-    relationship: one_to_many
-    sql_on: ${dim_hris_job_requests.organization_id} = ${deel_hr.id} ;;
-  }
-
-  # JOINING TO DIM_PROFILES
-  join: dim_hris_profile_demographics {
-    view_label: "HRIS Profile Demographic Fields Filling"
-    from: dim_hris_profile_demographics
-    type: left_outer
-    relationship: one_to_many
-    sql_on: ${dim_hris_profile_demographics.hris_profile_id} = ${dim_hris_profiles.hris_profile_id} ;;
-  }
-
-}
-
 explore: fact_managed_hr_activations {
   label: "Managed HR"
   view_label: "» Managed HR Activations"
@@ -493,6 +402,407 @@ explore: fact_hiring_salary_insight_reports {
     sql_on: ${fact_hiring_salary_insight_reports.organization_id} = ${dim_organization.organization_id} ;;
   }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+##################### DEEL HR EXPLORE
+
+explore: deel_hr {
+  from: dim_organization
+  view_label: ">>Organizations"
+  ######## 1. BASE TABLES JOINS
+  join: dim_hris_profiles {
+    view_label: ">>HRIS Profiles"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_hris_profiles.organization_id} = ${deel_hr.organization_id} ;;
+  }
+
+  join: dim_contracts {
+    view_label: ">>Contracts"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_contracts.organization_id} = ${deel_hr.organization_id} ;;
+  }
+
+  join: dim_country {
+    view_label: ">>Profile Country"
+    relationship: many_to_one
+    sql_on: ${dim_hris_profiles.country} = ${dim_country.alpha_2} ;;
+  }
+
+  join: dim_eor_contracts {
+    view_label: ">>EOR Contracts"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${dim_contracts.eor_contract_id} = ${dim_eor_contracts.eor_contract_id} ;;
+  }
+
+  ##join: dim_legal_entity {
+##    view_label: "Legal Entity"
+##    type: left_outer
+##    relationship: one_to_one
+##    sql_on: ${dim_contracts.client_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+
+
+
+  # check join
+  join: dim_legal_entity {
+    view_label: ">>Contract Legal Entity"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_contracts.client_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
+
+
+
+
+
+
+  ######## 2. VIEWS JOINED AT ORGANIZATION LEVEL
+
+  join: metrics_deelhr__bu_product_org_daily {
+    view_label: "Org - Deel HR Daily KPIs"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${metrics_deelhr__bu_product_org_daily.organization_id} = ${deel_hr.organization_id} ;;
+  }
+  join: metrics_deelhr__bu_product_org_monthly {
+    view_label: "Org - Deel HR Monthly KPIs"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${metrics_deelhr__bu_product_org_monthly.organization_id} = ${deel_hr.organization_id} ;;
+  }
+
+  join: deel_hr_activation {
+    view_label: "Org - Activation"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${deel_hr_activation.organization_id} = ${deel_hr.organization_id} ;;
+  }
+
+  join: dim_organization_settings {
+    view_label: "Org - Organization Settings"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_organization_settings.organization_id} = ${deel_hr.organization_id} ;;
+  }
+
+  join: deel_hr_user_segmentation {
+    view_label: "Org - User Segmentation"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${deel_hr_user_segmentation.organization_id} = ${deel_hr.organization_id} ;;
+  }
+
+  join: deel_hr_usage {
+    view_label: "Org - Deel HR Usage"
+      type: left_outer
+      relationship: one_to_many
+      sql_on: ${deel_hr_usage.organization_id} = ${deel_hr.organization_id} ;;
+  }
+
+  join: time_off_policies {
+    view_label: "Org - Time Off Policies"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${time_off_policies.organization_id} = ${deel_hr.organization_id} ;;
+  }
+
+  join: time_off_requests {
+    view_label: "Org - Time Off Requests"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${time_off_requests.organization_id} = ${deel_hr.organization_id} ;;
+  }
+
+  join: time_off_activity {
+    view_label: "Organization"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${time_off_activity.organization_id} = ${deel_hr.organization_id};;
+  }
+
+  join: deel_hr_custom_field_usage {
+      view_label: "Org - Custom Fields"
+      type: left_outer
+      relationship: one_to_many
+      sql_on: ${deel_hr_custom_field_usage.organization_id} = ${deel_hr.organization_id} ;;
+  }
+
+  join: deel_hr_hris_assignments {
+      view_label: "Org - Tasks"
+      type: left_outer
+      relationship: one_to_many
+      sql_on: ${deel_hr_hris_assignments.organization_id} = ${deel_hr.organization_id} ;;
+  }
+
+  join: fact_approval_requests {
+      type: left_outer
+      view_label: "Org - Approval Requests"
+      relationship: one_to_many
+      sql_on: ${fact_approval_requests.organization_id} = ${deel_hr.organization_id} ;;
+  }
+
+  join: deel_hr_workflows {
+    type: left_outer
+    view_label: "Org - Workflows"
+    relationship: one_to_many
+    sql_on: ${deel_hr_workflows.organization_id} = ${deel_hr.organization_id} ;;
+  }
+
+  join: deel_hr_mass_edit_usage {
+    view_label: "Org - Bulk Edit Usage"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${deel_hr_mass_edit_usage.organization_id} = ${deel_hr.organization_id} ;;
+  }
+
+  join: fact_deel_hr_plugins_connection_activity {
+    view_label: "Org - Plugin Connection Activity"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_deel_hr_plugins_connection_activity.organization_id} = ${deel_hr.organization_id} ;;
+  }
+
+  join: dim_deel_hr_plugins_connections {
+    view_label: "Org - Plugin Connections"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_deel_hr_plugins_connections.organization_id} = ${deel_hr.organization_id} ;;
+  }
+
+  join: dim_hris_organization_demographic_configs {
+    view_label: "Org - Demographic Fields Enablement"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_hris_organization_demographic_configs.organization_id} = ${deel_hr.organization_id} ;;
+  }
+
+  join: dim_hris_data_change_policies {
+    view_label: "Org - Data Change Policies"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_hris_data_change_policies.organization_id} = ${deel_hr.organization_id} ;;
+  }
+
+  join: fact_managed_hr_activations {
+    view_label: "Org - Managed HR Activations"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_managed_hr_activations.organization_id} = ${deel_hr.organization_id} ;;
+  }
+
+  join: modification_reasons {
+    view_label: "Org - Modification Reasons"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${modification_reasons.organization_id} = ${deel_hr.organization_id} ;;
+  }
+
+  join: dim_hris_job_positions {
+    view_label: "Org - Job Positions (Workforce Planning)"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_hris_job_positions.organization_id} = ${deel_hr.organization_id} ;;
+  }
+
+  join: dim_hris_job_profiles {
+    view_label: "Org - Job Profiles (Workforce Planning)"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_hris_job_profiles.organization_id} = ${deel_hr.organization_id} ;;
+  }
+
+  join: dim_hris_job_requests {
+    view_label: "Org - Job Requests (Workforce Planning)"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_hris_job_requests.organization_id} = ${deel_hr.organization_id} ;;
+  }
+
+  join: fact_hiring_salary_insight_reports {
+    view_label: "Org - Hiring Salary Insight Reports"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_hiring_salary_insight_reports.organization_id} = ${deel_hr.organization_id} ;;
+  }
+
+
+
+  ######## 3. VIEWS JOINED AT HRIS PROFILE LEVEL
+  join: dim_hris_profile_demographics {
+    view_label: "HRIS Profile - Demographic Fields Filling"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_hris_profile_demographics.hris_profile_id} = ${dim_hris_profiles.hris_profile_id} ;;
+  }
+
+  # check join
+  join: fact_hris_profile_monthly {
+    view_label: "HRIS Profile - Monthly Facts"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_hris_profile_monthly.hris_profile_id} = ${dim_hris_profiles.hris_profile_id} ;;
+  }
+
+
+
+
+
+  ######## 4. VIEWS JOINED AT CONTRACT LEVEL
+  join: fact_hris_termination_details {
+    type: left_outer
+    view_label: "Contract - Termination Details"
+    relationship: one_to_many
+    sql_on: ${fact_hris_termination_details.contract_id} = ${dim_contracts.contract_id} ;;
+  }
+
+  join: deel_time_tracking_new {
+    view_label: "Contract - Time Tracking Shifts"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${deel_time_tracking_new.contract_oid} =  ${dim_contracts.contract_oid} ;;
+  }
+
+
+
+
+
+  ####### 6. MISC: TABLES THAT ARE JOINED AT OTHER LEVELS
+  # Approvals
+  join: data_change_request_fields {
+    view_label: "Approval - Data Change Request"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_approval_requests.approval_request_id} = ${data_change_request_fields.approval_request_id} ;;
+  }
+
+  # Workflows
+  join: deel_hr_workflow_executions {
+    view_label: "Workflow - Executions"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${deel_hr_workflow_executions.hris_workflow_id} = ${deel_hr_workflows.hris_workflow_id} ;;
+  }
+  join: deel_hr_workflow_triggers {
+    view_label: "Workflow - Triggers"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${deel_hr_workflows.hris_workflow_id} =  ${deel_hr_workflow_triggers.hris_workflow_id};;
+  }
+  join: deel_hr_workflow_actions {
+    view_label: "Workflow - Actions"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${deel_hr_workflows.hris_workflow_id} =  ${deel_hr_workflow_actions.hris_workflow_id};;
+  }
+  join: deel_hr_workflow_errors {
+    view_label: "Workflow - Errors"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${deel_hr_workflow_executions.hris_workflow_execution_id} =  ${deel_hr_workflow_errors.hris_workflow_execution_id};;
+  }
+
+  # Terminations
+  join: fact_hris_termination_steps {
+    type: left_outer
+    view_label: "Hris Termination Steps"
+    relationship: one_to_many
+    sql_on: ${fact_hris_termination_details.termination_id} = ${fact_hris_termination_steps.termination_details_id};;
+  }
+
+  # Demographic Fields
+  join: dim_hris_organization_demographic_config_countries {
+    view_label: "Demographic Field - Country Level Enablement"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_hris_organization_demographic_configs.hris_organization_demographic_config_id} = ${dim_hris_organization_demographic_config_countries.hris_organization_demographic_config_id} ;;
+  }
+
+  # Data Change Policies
+  join: dim_hris_data_change_policy_countries {
+    view_label: "Data Change Policy - Countries"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_hris_data_change_policies.data_change_policy_field_id} = ${dim_hris_data_change_policy_countries.data_change_policy_field_id} ;;
+  }
+
+  # Deel HR Time Series
+  join: dim_date {
+    view_label: "Deel HR Daily KPIs - Date"
+    type: left_outer
+    relationship: many_to_one
+    fields: [dim_date.is_month_last_day_or_now]
+    sql_on: ${metrics_deelhr__bu_product_org_daily.reporting_date} = ${dim_date.date} ;;
+  }
+
+  join: fact_organization_monthly {
+    view_label: "Deel HR Monthly KPIs - Organization Monthly Facts"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${metrics_deelhr__bu_product_org_daily.organization_id} = ${fact_organization_monthly.organization_id} and ${metrics_deelhr__bu_product_org_daily.reporting_month} = ${fact_organization_monthly.reporting_month};;
+  }
+
+  # Time Off Requests
+  join: time_off_request_policy {
+    from: time_off_policies
+    view_label: "Time Off Request - Policy Details"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${time_off_requests.policy_id} = ${time_off_policies.policy_id} ;;
+  }
+
+  join: time_off_request_eor_contract {
+    from: dim_eor_contracts
+    view_label: "Time Off Request - EOR Contract Details"
+    type: left_outer
+    relationship: many_to_one
+    fields: [time_off_request_eor_contract.employment_country, time_off_request_eor_contract.employment_state, time_off_request_eor_contract.employee_legal_name, time_off_request_eor_contract.termination_status, time_off_request_eor_contract.is_early_invoice_enabled]
+    sql_on: ${time_off_requests.contract_oid} = ${dim_eor_contracts.contract_oid};;
+  }
+
+  join: time_off_request_dim_contract {
+    from: dim_contracts
+    view_label: "Time Off Request - Contract Details"
+    type: left_outer
+    relationship: many_to_one
+    fields: [time_off_request_dim_contract.contract_oid, time_off_request_dim_contract.contract_type, time_off_request_dim_contract.admin_dash_link, time_off_request_dim_contract.client_profile_id, time_off_request_dim_contract.contract_type_group, time_off_request_dim_contract.contract_type_main, time_off_request_dim_contract.country, time_off_request_dim_contract.effective_date, time_off_request_dim_contract.worker_name]
+    sql_on: ${time_off_requests.contract_oid} = ${dim_contracts.contract_oid} ;;
+  }
+
+  # Managed HR Activation
+  join: managed_hr_activation_contract {
+    from: dim_contracts
+    view_label: "Managed HR Activation - Contracts"
+    relationship: one_to_many
+    sql_on: ${fact_managed_hr_activations.country_code} = ${dim_contracts.country} and ${fact_managed_hr_activations.organization_id} = ${dim_contracts.organization_id} ;;
+    fields: [managed_hr_activation_contract.admin_dash_link, managed_hr_activation_contract.country, managed_hr_activation_contract.contract_type_main, managed_hr_activation_contract.count, managed_hr_activation_contract.is_active_now, managed_hr_activation_contract.contract_type, managed_hr_activation_contract.count_active_contracts]
+    }
+
+
+}
+
+
+
 
 
 
