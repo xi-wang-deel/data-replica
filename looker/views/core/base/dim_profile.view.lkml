@@ -390,6 +390,12 @@ view: dim_profile {
     sql: case when ${TABLE}."PROFILE_TYPE" = 'contractor' and ${TABLE}."IS_EMPLOYEE" = true then 'eor_employee' else ${TABLE}."PROFILE_TYPE" end ;;
   }
 
+  dimension: profile_category {
+    type: string
+    sql: ${TABLE}."PROFILE_CATEGORY" ;;
+    description: "Categorizes profile as client, worker, or other based on profile type"
+  }
+
   dimension: province_or_state {
     type: string
     map_layer_name: us_states
