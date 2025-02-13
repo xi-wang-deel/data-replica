@@ -130,6 +130,10 @@ final as (
         gtm.orgs_active_12m_orgs_above_500_usd,
         gtm.orgs_churned_in_next_12m_orgs_above_500_usd,
         gtm.orgs_won_back_in_next_12m_orgs_above_500_usd,
+        gtm.mrr_expanded_yoy,
+        gtm.mrr_cross_sell_yoy,
+        gtm.mrr_contracted_yoy,
+        gtm.mrr_churned_yoy,
 
         -- Targets
         gtm.opportunities_new_logo_sales_qualified_target,

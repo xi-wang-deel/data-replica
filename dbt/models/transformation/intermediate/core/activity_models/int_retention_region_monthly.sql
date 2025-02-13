@@ -63,7 +63,19 @@ final as (
         sum(orgs_churned_end_of_month_after_active_12m_orgs_above_500_usd) as orgs_churned_end_of_month_after_active_12m_orgs_above_500_usd,
         sum(orgs_active_12m_orgs_above_500_usd) as orgs_active_12m_orgs_above_500_usd,
         sum(orgs_churned_in_next_12m_orgs_above_500_usd) as orgs_churned_in_next_12m_orgs_above_500_usd,
-        sum(orgs_won_back_in_next_12m_orgs_above_500_usd) as orgs_won_back_in_next_12m_orgs_above_500_usd
+        sum(orgs_won_back_in_next_12m_orgs_above_500_usd) as orgs_won_back_in_next_12m_orgs_above_500_usd,
+
+        sum(mrr_expanded_yoy) as mrr_expanded_yoy,
+        sum(mrr_cross_sell_yoy) as mrr_cross_sell_yoy,
+        sum(mrr_contracted_yoy) as mrr_contracted_yoy,
+        sum(mrr_churned_yoy) as mrr_churned_yoy,
+        sum(mrr_new_mom) as mrr_new_mom,
+        sum(mrr_expanded_mom) as mrr_expanded_mom,
+        sum(mrr_contracted_mom) as mrr_contracted_mom,
+        sum(mrr_at_risk_mom) as mrr_at_risk_mom,
+        sum(mrr_returned_mom) as mrr_returned_mom,
+        sum(mrr_won_back_mom) as mrr_won_back_mom,
+        sum(mrr_churned_mom) as mrr_churned_mom
     from retention_region
     group by all
 )

@@ -422,3 +422,15 @@ models:
       - name: revenue_existing_business_target
         description: |
           {{ doc("stg_google_sheets_deel__subregion_revenue_targets_2025__revenue_existing_business_target") }}
+
+      - name: mrr_expanded_yoy
+        description: |
+          {{ doc("int_organization_retention_monthly__mrr_expanded_yoy") }}
+
+      - name: mrr_churned_yoy
+        description: |
+          {{ doc("int_organization_retention_monthly__mrr_churned_yoy") }}
+
+      - name: mrr_contracted_yoy
+        description: |
+          {{ doc("int_organization_retention_monthly__mrr_contracted_yoy") }}

@@ -194,6 +194,10 @@ final as (
         rc.orgs_active_12m_orgs_above_500_usd,
         rc.orgs_churned_in_next_12m_orgs_above_500_usd,
         rc.orgs_won_back_in_next_12m_orgs_above_500_usd,
+        rc.mrr_expanded_yoy,
+        rc.mrr_cross_sell_yoy,
+        rc.mrr_contracted_yoy,
+        rc.mrr_churned_yoy,
         {% for opportunity_type in opportunity_types %}
             osq.opportunities_{{ opportunity_type }}_sales_qualified,
             oc.opportunities_{{ opportunity_type }}_closed,

@@ -310,3 +310,19 @@ models:
       - name: organizations_cross_sell_target
         description: |
           {{ doc("stg_google_sheets_deel__subregion_revenue_targets_2025__organizations_cross_sell_target") }}
+
+      - name: mrr_expanded_yoy
+        description: |
+          {{ doc("int_organization_retention_monthly__mrr_expanded_yoy") }}
+
+      - name: mrr_churned_yoy
+        description: |
+          {{ doc("int_organization_retention_monthly__mrr_churned_yoy") }}
+
+      - name: mrr_contracted_yoy
+        description: |
+          {{ doc("int_organization_retention_monthly__mrr_contracted_yoy") }}
+
+      - name: mrr_cross_sell_yoy
+        description: |
+          {{ doc("int_organization_retention_monthly__mrr_cross_sell_yoy") }}

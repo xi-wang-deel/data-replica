@@ -214,9 +214,21 @@ final as (
         revenue_usd,
 
         -- MRR
-        greatest(saas_revenue_usd_12m, saas_revenue_usd_0m) - saas_revenue_usd_12m as mrr_expanded_yoy,
-        iff(is_product_churned_end_of_month = true, saas_revenue_usd_12m, 0) as mrr_churned_yoy,
-        iff(is_product_active_end_of_month = true, saas_revenue_usd_12m - least(saas_revenue_usd_12m, saas_revenue_usd_0m), 0) as mrr_contracted_yoy,
+        iff(
+            saas_revenue_usd_12m is not null and is_product_churned_end_of_month = false,
+            greatest(coalesce(saas_revenue_usd_12m, 0), coalesce(saas_revenue_usd_0m, 0)) - coalesce(saas_revenue_usd_12m, 0),
+            0
+        ) as mrr_expanded_yoy,
+        iff(
+            saas_revenue_usd_12m is not null and is_product_churned_end_of_month = true,
+            coalesce(saas_revenue_usd_12m, 0),
+            0
+        ) as mrr_churned_yoy,
+        iff(
+            saas_revenue_usd_12m is not null and is_product_churned_end_of_month = false,
+            coalesce(saas_revenue_usd_12m, 0) - coalesce(saas_revenue_usd_0m, 0) + mrr_expanded_yoy - mrr_churned_yoy,
+            0
+        ) as mrr_contracted_yoy,
 
         iff(saas_revenue_activity_type = 'new_business', saas_rev_diff, 0) as mrr_new_mom,
         iff(saas_revenue_activity_type = 'price_up', saas_rev_diff, 0) as mrr_expanded_mom,

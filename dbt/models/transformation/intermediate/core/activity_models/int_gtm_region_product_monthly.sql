@@ -297,6 +297,9 @@ final as (
         rc.products_active_12m_orgs_above_500_usd,
         rc.products_churned_in_next_12m_orgs_above_500_usd,
         rc.products_won_back_in_next_12m_orgs_above_500_usd,
+        rc.mrr_expanded_yoy,
+        rc.mrr_contracted_yoy,
+        rc.mrr_churned_yoy,
 
         -- Targets
         t.opportunities_new_logo_sales_qualified_target,
