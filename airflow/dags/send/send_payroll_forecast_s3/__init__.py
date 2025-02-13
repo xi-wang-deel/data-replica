@@ -55,7 +55,8 @@ def main():
             USE SCHEMA {raw_db}.API;
             COPY INTO @S3_STAGE_LOOKER_EXPORTS/{s3_path}/{csv_file_name}
             from {outbound_integrations_db}.{schema}.{table_name}
-            FILE_FORMAT = (FORMAT_NAME = '{file_format}')
+            FILE_FORMAT = (FORMAT_NAME = '{file_format}'
+                            COMPRESSION=None)
             OVERWRITE = TRUE
             HEADER = FALSE
             max_file_size=10485760;
