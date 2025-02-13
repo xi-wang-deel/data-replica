@@ -37,6 +37,33 @@ view: derived_payroll_quality_by_cycle_v2 {
               ;;
     }
 
+  parameter: cycles_for_maturity_flag {
+    type: unquoted
+    default_value: "2"
+    description: "Parameter determine how many cycles the entity has completed in order to be considered mature"
+    allowed_value: {
+      label: "2 cycles completed"
+      value: "2"
+    }
+
+    allowed_value: {
+      label: "4 cycles completed"
+      value: "4"
+    }
+
+    allowed_value: {
+      label: "6 cycles completed"
+      value: "6"
+    }
+  }
+
+  dimension: is_entity_mature {
+    type: yesno
+    sql: ${cycle_order} > {% parameter cycles_for_maturity_flag %} ;;
+    description: "Boolean indicates whether the entity is mature based on the input of the paramater"
+  }
+
+
   dimension: payroll_event_id {
       type: string
       sql: ${TABLE}."PAYROLL_EVENT_ID" ;;
