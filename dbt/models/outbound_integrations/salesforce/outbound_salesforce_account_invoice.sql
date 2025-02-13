@@ -57,8 +57,8 @@ final as (
         ci.due_date,
 
         -- Timestamps
-        ci.paid_at,
-        ci.money_received_at,
+        to_varchar(ci.paid_at, 'yyyy-MM-ddTHH:mm:ss.000000Z') as paid_at_str,
+        to_varchar(ci.money_received_at, 'yyyy-MM-ddTHH:mm:ss.000000Z') as money_received_at_str,
         ci.updated_at
     from
         child_invoices as ci
