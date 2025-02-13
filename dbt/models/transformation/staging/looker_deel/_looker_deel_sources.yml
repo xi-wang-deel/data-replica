@@ -20,4 +20,5 @@ sources:
       - name: looker_content_validation
       - name: looker_boards
       - name: looker_board_items
+      - name: looker_board_sections
       - name: looker_dashboard_elements

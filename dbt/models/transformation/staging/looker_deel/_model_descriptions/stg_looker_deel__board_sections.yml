@@ -1,0 +1,54 @@
+version: 2
+
+models:
+  - name: stg_looker_deel__board_sections
+    config:
+      group: ops
+    description: |
+      Data Owner: Leo Henriques, Data Engineer / Javier, Central Ops Data Team
+      
+      This table stores all Looker Board Sections from the Looker API endpoint: BoardItem (https://developers.looker.com/api/explorer/4.0/types/Board/BoardItem?sdk=py&s=board)
+    columns:
+      - name: board_section_id
+        description: |
+          {{ doc("stg_looker_deel__board_sections__board_section_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: board_id
+        description: |
+          {{ doc("stg_looker_deel__board_sections__board_id") }}
+
+      - name: board_section_title
+        description: |
+          {{ doc("stg_looker_deel__board_sections__board_section_title") }}
+
+      - name: board__section_description
+        description: |
+          {{ doc("stg_looker_deel__board_sections__board__section_description") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_looker_deel__board_sections__created_at") }}
+
+      - name: inserted_at
+        description: |
+          {{ doc("stg_looker_deel__board_sections__inserted_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_looker_deel__board_sections__deleted_at") }}
+
+      - name: board_item_order
+        description: |
+          {{ doc("stg_looker_deel__board_sections__board_item_order") }}
+
+      - name: board_visible_item_order
+        description: |
+          {{ doc("stg_looker_deel__board_sections__board_visible_item_order") }}
+
+      - name: user_board_sections_permissions
+        description: |
+          {{ doc("stg_looker_deel__board_sections__user_board_sections_permissions") }}
+

@@ -17,27 +17,15 @@ board_items as (
     from {{ ref('stg_looker_deel__board_items') }}
 ),
 
+board_sections as (
+    select *
+    from {{ ref('stg_looker_deel__board_sections') }}
+),
+
 boards as (
     select *
     from {{ ref('stg_looker_deel__boards') }}
 ),
-
-unnest_board_items as ( --unnest array key-values to get section_id and board_item_id
-    select
-        b.board_id,
-        b.board_content_metadata_id,
-        b.board_creator_id,
-        b.created_at,
-        b.board_title,
-        b.board_description,
-        item.value:board_section_id::string as board_section_id,
-        item.value:id::string as board_item_id
-    from
-        boards as b,
-        lateral flatten(input => board_sections) as section, --noqa
-        lateral flatten(input => section.value:board_items) as item
-),
-
 
 final as (
 
@@ -45,8 +33,8 @@ final as (
 
         -- Primary Key
         b.board_id,
-        b.board_section_id,
-        b.board_item_id,
+        bs.board_section_id,
+        bi.board_item_id,
         bi.dashboard_id,
         bi.look_id,
 
@@ -74,11 +62,14 @@ final as (
         -- Semi-structured Data
 
     from
-        unnest_board_items as b
+        board_sections as bs
+        left join board_items as bi
+            on bs.board_section_id = bi.board_section_id
+        left join boards as b
+            on bs.board_id = b.board_id
         left join looker_users as u
             on b.board_creator_id = u.user_id
-        left join board_items as bi
-            on b.board_item_id = bi.board_item_id
+    where bi.board_item_id is not null
 )
 
 select *
