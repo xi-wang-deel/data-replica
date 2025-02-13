@@ -12,6 +12,7 @@
 
 with customer_answers as (
     select
+        {{ dbt_utils.generate_surrogate_key(['ca.case_id', 'ca.answer_id', 'ca.iteration_key', 'ca.group_name']) }} as unique_id,
         users_w_cases.questionnaire_id,
         ca.answer_id,
         ca.case_id,
@@ -37,60 +38,15 @@ with customer_answers as (
         ca.updated_at
     from
         {{ ref('stg_legalpad_product__customeranswer') }} as ca
-        inner join {{ ref('int_legalpad_product_users_joined_to_cases') }} as users_w_cases
+        left join {{ ref('int_legalpad_product_users_joined_to_cases') }} as users_w_cases
             on
                 ca.user_id = users_w_cases.user_id
                 and ca.case_id = users_w_cases.questionnaire_id
 ),
 
-join_to_unique_question_spine as (
-    select
-        -- ids
-        {{ dbt_utils.generate_surrogate_key(['case_id', 'answer_id', 'iteration_key', 'unique_question.group_name']) }} as unique_id,
-        customer_answers.answer_id,
-        customer_answers.case_id,
-        customer_answers.form_id,
-        customer_answers.questionnaire_id,
-        customer_answers.user_id,
-        customer_answers.petitioner_id,
-        unique_question.parent_id,
-        unique_question.section_id,
-        unique_question.question_id,
-
-        -- strings
-        customer_answers.visa_type,
-        customer_answers.user_full_name,
-        customer_answers.section_name,
-        unique_question.field_name,
-        unique_question.field_type,
-        unique_question.field_placeholder,
-        unique_question.group_name,
-        customer_answers.field_value,
-        customer_answers.iteration_key,
-
-        -- booleans
-        customer_answers.is_required,
-        customer_answers.is_empty_field_value,
-
-        -- dates
-        customer_answers.created_at,
-        customer_answers.deleted_at,
-        customer_answers.updated_at
-    from
-        {{ ref('legalpad_product_unique_question_set') }} as unique_question
-        left join customer_answers
-            on (
-                unique_question.form_id = customer_answers.form_id
-                and unique_question.question_id = customer_answers.question_id
-                and unique_question.field_name = customer_answers.field_name
-                and unique_question.group_name = customer_answers.group_name
-                and unique_question.field_placeholder = customer_answers.field_placeholder
-            )
-),
-
 final as (
     select distinct *
-    from join_to_unique_question_spine
+    from customer_answers
     where answer_id is not null
 )
 

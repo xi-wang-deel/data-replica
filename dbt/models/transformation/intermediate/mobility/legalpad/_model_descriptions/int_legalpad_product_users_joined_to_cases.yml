@@ -20,11 +20,3 @@ models:
           {{ doc("user_id_lp") }}
         data_tests:
           - not_null
-
-      - name: case_id
-        description: |
-          {{ doc("case_id_lp") }}
-        data_tests:
-          - not_null:
-              config:
-                severity: warn

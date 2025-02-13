@@ -31,6 +31,7 @@ with final as (
         attorney_agent_id,
         ae_agent_id,
         gsc_agent_id,
+        group_id,
 
         -- Strings
         country,
@@ -49,6 +50,7 @@ with final as (
         shown_to_applicant_after_closure,
         shown_to_client_after_closure,
         is_for_client,
+        generated_by_ai_assessment,
 
         -- Dates
         expected_completion_date::date as expected_completion_date,

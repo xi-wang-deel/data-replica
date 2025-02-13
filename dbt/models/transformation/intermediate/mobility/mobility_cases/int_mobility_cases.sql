@@ -106,6 +106,18 @@ previous_case as (
     qualify row_number() over (partition by cases.case_id order by completed_cases.created_at desc) = 1
 ),
 
+first_paid_invoice as (
+    select
+        processes.case_id,
+        min(quotes.paid_at) as converted_at
+    from
+        {{ ref('int_mobility_process_quotes') }} as quotes
+        left join {{ ref('stg_deel_mobility__processes') }} as processes
+            on quotes.process_id = processes.process_id
+    where quotes.paid_at is not null
+    group by 1
+),
+
 final as (
     select
         -- ids
@@ -118,6 +130,7 @@ final as (
         cases.updated_by_id,
         cases.created_by_id,
         cases.paralegal_agent_id,
+        cases.group_id,
         process.gm_agent_id as current_process_assignee_id,
         pr.profile_id as applicant_profile_id,
         hris.hris_profile_id as applicant_hris_profile_id,
@@ -149,6 +162,7 @@ final as (
         cases.salesforce_url,
         gm_prof.signature as current_process_assignee,
         completed.case_id is not null as is_completed,
+        fpi.converted_at is not null as is_converted,
         completed.closed_at < cases.expected_completion_date as is_completed_before_eta,
         cases.applicant_id is not null as has_worker_signup,
         case
@@ -159,6 +173,7 @@ final as (
             when cases.is_for_client then false
             else true
         end as is_worker_signup_expected,
+        cases.group_id is not null as has_linked_cases,
 
         -- agents data
         agents.ae_agent_name,
@@ -193,6 +208,7 @@ final as (
         cases.hidden_at,
         cases.deleted_at,
         completed.closed_at as completed_at,
+        fpi.converted_at,
         datediff('days', cases.created_at, cases.closed_at) as days_to_close,
         datediff('days', cases.expected_completion_date, cases.closed_at) as days_difference_to_expected_completion_date
 
@@ -230,7 +246,10 @@ final as (
             on cases.case_id = completed.case_id
         left join previous_case as previous
             on cases.case_id = previous.case_id
+        left join first_paid_invoice as fpi
+            on cases.case_id = fpi.case_id
 
 )
 
-select * from final
+select *
+from final

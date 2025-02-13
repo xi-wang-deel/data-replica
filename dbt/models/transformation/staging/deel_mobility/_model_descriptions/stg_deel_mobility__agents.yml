@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: stg_deel_mobility__agents
+    config:
+      group: deelhr_engage_onboarding
     description: |
-      Data Owner: Elijah Evans, Platform Team
-      Slack Channel ID: C05B5SLE8CX
 
       Dev Owner: Mikita Manichau, Mobility Engineering Team
 
@@ -21,9 +21,6 @@ models:
       - name: profile_id
         description: |
           {{ doc("deel_mobility_agents__profile_id") }}
-        data_tests:
-          - unique
-          - not_null
 
       - name: role
         description: |

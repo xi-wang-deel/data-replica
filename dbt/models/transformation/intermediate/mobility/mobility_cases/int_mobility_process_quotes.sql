@@ -30,6 +30,15 @@ current_status as (
     where is_current_stage
 ),
 
+quote_approved_at as (
+    select
+        quote_id,
+        min(updated_at) as approved_at
+    from {{ ref('int_mobility_quote_stage_duration') }}
+    where status not in ('PENDING_APPROVAL', 'REJECTED', 'REMOVED')
+    group by 1
+),
+
 final as (
     select
         quotes.quote_id,
@@ -39,12 +48,14 @@ final as (
         ae.name as quote_creation_agent,
         current_status.status,
         quotes.processed_at is not null as is_processed,
+        qaa.approved_at is not null as is_approved,
         invoices.is_paid as is_invoice_paid,
         invoices.amount as invoice_amount,
         invoices.amount_usd as invoice_amount_usd,
         quotes.monthly_fee,
         invoices.paid_at,
         quotes.processed_at,
+        qaa.approved_at,
         quotes.created_at,
         status_duration.minutes_in_pending_approval,
         status_duration.minutes_in_awaiting_payment,
@@ -61,6 +72,9 @@ final as (
             on quotes.quote_id = current_status.quote_id
         left join {{ ref('int_profile') }} as ae
             on quotes.created_by = ae.profile_uuid
+        left join quote_approved_at as qaa
+            on quotes.quote_id = qaa.quote_id
 )
 
-select * from final
+select *
+from final

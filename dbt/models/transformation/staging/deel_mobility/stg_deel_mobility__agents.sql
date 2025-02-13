@@ -11,11 +11,19 @@ with final as (
         --ids
         id as agent_id,
         profile_id,
+        public_profile_id,
 
         --strings
         role,
+        status,
+        type,
+
+        --booleans
+        is_internal,
 
         --timestamps
+        last_assigned_at,
+        inactive_expiration_date,
         created_at,
         updated_at,
         _fivetran_synced
