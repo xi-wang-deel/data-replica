@@ -100,10 +100,6 @@ The amount of invoice paid using client balance
 The amount of invoice paid using client balance
 {% enddocs %}
 
-{% docs int_invoice_attributes__invoice_pdf_document_label %}
-The document label id that is displayed on the invoice PDF, in the format "INV-XXXX-XXXXXX"
-{% enddocs %}
-
 {% docs int_invoice_attributes__is_net_payment_terms %}
 True if it has Net payment terms (has organization payment terms ID on the invoice).
 {% enddocs %}

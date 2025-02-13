@@ -26,7 +26,6 @@ with final as (
         product_category,
         invoice_category,
         payment_method_custom,
-        invoice_pdf_document_label,
 
         -- Numerics
         pro_rata,

@@ -116,10 +116,6 @@ models:
         description: |
           {{ doc("int_invoice_attributes__days_paid_before_due") }}
 
-      - name: invoice_pdf_document_label
-        description: |
-          {{ doc("int_invoice_attributes__invoice_pdf_document_label") }}
-
       - name: is_net_payment_terms
         description: |
           {{ doc("int_invoice_attributes__is_net_payment_terms") }}

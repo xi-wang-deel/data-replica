@@ -222,19 +222,6 @@ client_balance_transactions as (
     group by 1
 ),
 
--- sequencing books data for constructing document label id string
-most_recent_sequencing_books as (
-    select
-        invoice_id,
-        max(sequencing_book_index) as max_sequencing_book_index,
-        max_by(year, sequencing_book_index) as max_year,
-        max_by(output_prefix, sequencing_book_index) as max_output_prefix,
-        max_output_prefix || '-' || max_year || '-' || max_sequencing_book_index as invoice_pdf_document_label
-    from {{ ref('stg_deel_public__sequencing_books') }}
-    where prefix = 'INV'
-    group by 1
-),
-
 -- CTE to for the perfect payment identification
 invoice_transactions as (
     select
@@ -435,7 +422,6 @@ invoice_contract_type_attributes as (
             true, false)
             as is_first_time_parent_invoice_per_client,
         cbt.client_balance_transactions_amount,
-        books.invoice_pdf_document_label,
         sum(i.payment_amount) over (partition by transactions_totals.payments_transaction_id) as total_payment_amount,
         transactions_totals.invoice_transactions_amount * i.payment_amount / total_payment_amount as invoice_transactions_amount,
         (
@@ -493,8 +479,6 @@ invoice_contract_type_attributes as (
             on i.invoice_id = transactions_totals.invoice_id
         left join parent_paid_invoice_number_per_client as pinpc
             on i.invoice_id = pinpc.invoice_id
-        left join most_recent_sequencing_books as books
-            on i.invoice_id = books.invoice_id
         left join prepaid_billing_names as pbn
             on i.invoice_id = pbn.invoice_id
 ),
@@ -520,7 +504,6 @@ final as (
         product_category,
         invoice_category,
         payment_method_custom,
-        invoice_pdf_document_label,
         billing_frequency,
         installment_year,
         installment_period,

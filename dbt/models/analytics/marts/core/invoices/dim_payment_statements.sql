@@ -63,7 +63,7 @@ final as (
         domain,
         netx_description,
         netx_type,
-        netx_days_until_payment_due,
+        invoice_pdf_document_label,
         -- Numerics
         shield_exchange_fee,
         sub_total,
@@ -91,6 +91,7 @@ final as (
         num_refunds_issued,
         total_refunded_amount_usd,
         refund_amount_lc,
+        netx_days_until_payment_due,
         -- Booleans
         is_parent_invoice,
         preserve,

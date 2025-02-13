@@ -43,6 +43,18 @@ base_team as (
     where team_id is not null
 ),
 
+-- sequencing books data for constructing document label id string
+most_recent_sequencing_books as (
+    select
+        invoice_id,
+        max(sequencing_book_index) as max_sequencing_book_index,
+        max_by(year, sequencing_book_index) as max_year,
+        max_by(output_prefix, sequencing_book_index) as max_output_prefix,
+        max_output_prefix || '-' || max_year || '-' || max_sequencing_book_index as invoice_pdf_document_label
+    from {{ ref('stg_deel_public__sequencing_books') }}
+    group by 1
+),
+
 final as (
     select
         -- IDs
@@ -92,6 +104,7 @@ final as (
         i.cancellation_reason,
         i.payment_method_type,
         i.domain,
+        books.invoice_pdf_document_label,
         -- Numerics
         i.shield_exchange_fee,
         i.sub_total,
@@ -175,6 +188,8 @@ final as (
         left join refund_statements as rs
             on
                 parent_invoice_id = rs.invoice_id
+        left join most_recent_sequencing_books as books
+            on i.invoice_id = books.invoice_id
 )
 
 select *

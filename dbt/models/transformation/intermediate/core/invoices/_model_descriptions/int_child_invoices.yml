@@ -471,3 +471,7 @@ models:
       - name: netx_days_until_payment_due
         description: |
           {{ doc("int_child_invoices__netx_days_until_payment_due") }}
+
+      - name: invoice_pdf_document_label
+        description: |
+          {{ doc("int_child_invoices__invoice_pdf_document_label") }}

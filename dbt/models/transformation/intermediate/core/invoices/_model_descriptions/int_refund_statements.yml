@@ -435,3 +435,7 @@ models:
       - name: invoice_fx_risk
         description: |
           {{ doc("stg_deel_public__invoice__invoice_fx_risk") }}
+
+      - name: invoice_pdf_document_label
+        description: |
+          {{ doc("int_refund_statements__invoice_pdf_document_label") }}

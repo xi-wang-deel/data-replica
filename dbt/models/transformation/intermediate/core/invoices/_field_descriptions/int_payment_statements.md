@@ -390,3 +390,7 @@ Whether or not the record is deleted via Fivetran
 {% docs int_payment_statements___fivetran_synced %}
 Timestamp of when the record was synced via Fivetran
 {% enddocs %}
+
+{% docs int_payment_statements__invoice_pdf_document_label %}
+The document label id that is displayed on the invoice PDF, in the format "INV-XXXX-XXXXXX"
+{% enddocs %}

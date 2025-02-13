@@ -61,6 +61,7 @@ final as (
         cancellation_reason,
         payment_method_type,
         domain,
+        invoice_pdf_document_label,
         -- Numerics
         shield_exchange_fee,
         sub_total,

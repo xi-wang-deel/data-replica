@@ -124,6 +124,18 @@ child_netx as (
     qualify row_number() over (partition by parent_invoice_id order by netx.dbt_valid_to desc) = 1
 ),
 
+-- sequencing books data for constructing document label id string
+most_recent_sequencing_books as (
+    select
+        invoice_id,
+        max(sequencing_book_index) as max_sequencing_book_index,
+        max_by(year, sequencing_book_index) as max_year,
+        max_by(output_prefix, sequencing_book_index) as max_output_prefix,
+        max_output_prefix || '-' || max_year || '-' || max_sequencing_book_index as invoice_pdf_document_label
+    from {{ ref('stg_deel_public__sequencing_books') }}
+    group by 1
+),
+
 final as (
     select
         -- IDs
@@ -178,8 +190,7 @@ final as (
             as netx_description,
         iff(i.issued_at::date >= '2024-12-19', child_netx.netx_type, netx.netx_type)
             as netx_type,
-        iff(i.issued_at::date >= '2024-12-19', child_netx.netx_days_until_payment_due, netx.netx_days_until_payment_due)
-            as netx_days_until_payment_due,
+        books.invoice_pdf_document_label,
         -- Numerics
         i.shield_exchange_fee,
         i.sub_total,
@@ -208,6 +219,8 @@ final as (
         ra.num_refunds_issued,
         ra.total_refunded_amount_usd,
         ra.refund_amount_lc,
+        iff(i.issued_at::date >= '2024-12-19', child_netx.netx_days_until_payment_due, netx.netx_days_until_payment_due)
+            as netx_days_until_payment_due,
         -- Booleans
         i.is_parent_invoice,
         i.preserve,
@@ -280,6 +293,8 @@ final as (
             on i.organization_payment_terms_id = netx.organization_payment_terms_id
         left join child_netx
             on i.invoice_id = child_netx.parent_invoice_id
+        left join most_recent_sequencing_books as books
+            on i.invoice_id = books.invoice_id
 )
 
 select *

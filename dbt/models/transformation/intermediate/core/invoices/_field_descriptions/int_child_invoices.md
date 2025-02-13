@@ -427,3 +427,7 @@ Most recent active organization payment terms type
 {% docs int_child_invoices__netx_days_until_payment_due %}
 Number of days until invoice is due
 {% enddocs %}
+
+{% docs int_child_invoices__invoice_pdf_document_label %}
+The document label id that is displayed on the invoice PDF, in the format "INV-XXXX-XXXXXX"
+{% enddocs %}

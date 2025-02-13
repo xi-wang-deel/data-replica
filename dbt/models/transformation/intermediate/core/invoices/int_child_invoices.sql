@@ -138,6 +138,18 @@ netx_payment_statements as (
             on ps.organization_payment_terms_id = pt.organization_payment_terms_id
 ),
 
+-- sequencing books data for constructing document label id string
+most_recent_sequencing_books as (
+    select
+        invoice_id,
+        max(sequencing_book_index) as max_sequencing_book_index,
+        max_by(year, sequencing_book_index) as max_year,
+        max_by(output_prefix, sequencing_book_index) as max_output_prefix,
+        max_output_prefix || '-' || max_year || '-' || max_sequencing_book_index as invoice_pdf_document_label
+    from {{ ref('stg_deel_public__sequencing_books') }}
+    group by 1
+),
+
 final as (
     select
         -- IDs
@@ -148,8 +160,8 @@ final as (
         i.root_invoice_id as parent_invoice_id,
         i.transaction_id,
         i.contractor_tx_id,
-        coalesce(i.organization_id, ps.organization_id, t1.organization_id) as organization_id,
-        coalesce(i.team_id, ps.team_id) as team_id,
+        coalesce(i.organization_id, t1.organization_id) as organization_id,
+        i.team_id,
         i.eor_team_id,
         i.payment_method_id,
         i.organization_payment_terms_id,
@@ -197,8 +209,7 @@ final as (
             as netx_description,
         iff(i.due_date::date <= '2024-12-18', netx.netx_type, npt.netx_type)
             as netx_type,
-        iff(i.due_date::date <= '2024-12-18', netx.netx_days_until_payment_due, npt.netx_days_until_payment_due)
-            as netx_days_until_payment_due,
+        books.invoice_pdf_document_label,
         -- Numerics
         i.shield_exchange_fee,
         i.sub_total,
@@ -227,6 +238,8 @@ final as (
         refunds.num_refunds_issued,
         refunds.total_refunded_amount_usd,
         refunds.refund_amount_lc,
+        iff(i.due_date::date <= '2024-12-18', netx.netx_days_until_payment_due, npt.netx_days_until_payment_due)
+            as netx_days_until_payment_due,
         -- Booleans
         i.is_parent_invoice,
         coalesce(od.is_overdue, false) as is_overdue,
@@ -284,9 +297,6 @@ final as (
             on
                 i.payment_currency = fx2.to_currency
                 and coalesce(i.paid_at, i.updated_at)::date = fx2.conversion_date
-        left join payment_statements as ps
-            on
-                parent_invoice_id = ps.invoice_id
         left join base_team as t1
             on i.team_id = t1.team_id
         left join overdue_invoices as od
@@ -299,6 +309,8 @@ final as (
             on parent_invoice_id = netx.invoice_id
         left join netx_payment_terms as npt
             on i.organization_payment_terms_id = npt.organization_payment_terms_id
+        left join most_recent_sequencing_books as books
+            on i.invoice_id = books.invoice_id
 
 )
 
