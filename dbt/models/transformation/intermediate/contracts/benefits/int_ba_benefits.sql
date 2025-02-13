@@ -6,7 +6,22 @@
     tags = ['hourly', 'eor']
 ) }}
 
-with ba_contract_benefits as (
+with contract_benefits_deduplicated as (
+
+    select *
+    from {{ ref('stg_deel_public__ba_contract_benefits') }}
+    -- Use this qualify to work-around a recent re-factor by Benefits engineers, where the ba_contract_benefit_id for a single enrollment
+    -- changes as details (e.g. status) also change. A single enrollment can be identified with contract_id, benefit_id, coverage_start_at
+    qualify row_number() over (
+        partition by
+            contract_id, benefit_id, coverage_start_at,
+            selected_benefit_provider_id, selected_benefit_provider_plan_id
+        order by effective_to desc nulls first
+    ) = 1
+
+),
+
+ba_contract_benefits as (
 
     select
     -- IDs
@@ -62,7 +77,7 @@ with ba_contract_benefits as (
         csm.offered_at
         -- Semi-structured data
 
-    from {{ ref('stg_deel_public__ba_contract_benefits') }} as ba_contract_benefit
+    from contract_benefits_deduplicated as ba_contract_benefit
         left join {{ ref('stg_deel_public__ba_contract_benefit_offerings') }} as csm
             on ba_contract_benefit.ba_contract_benefit_id = csm.ba_contract_benefit_id
 ),
