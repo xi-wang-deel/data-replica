@@ -224,36 +224,6 @@ view: dim_invoice_attributes {
     description: "True if invoice has corresponding pay in transaction(s)"
   }
 
-  dimension_group: first_due {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}."FIRST_DUE_DATE" ;;
-    description: "First date the invoice was due at"
-  }
-
-  dimension_group: first_child_due {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}."FIRST_CHILD_DUE_DATE" ;;
-    description: "Min child invoice due date for the parent invoice"
-  }
-
   ##################
   #---MEASURES---#
   ##################

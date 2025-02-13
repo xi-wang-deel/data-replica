@@ -86,60 +86,6 @@ invoice_root_ids as (
     where is_parent_invoice = true
 ),
 
-parent_invoice_due_dates as (
-    select
-        i.parent_invoice_id,
-        min(coalesce(pc.due_at, oc.due)) as first_due_date,
-        max(pc.due_at) as last_due_date
-    from
-        invoice_root_ids as i
-        left join {{ ref('stg_deel_public__invoices_payment_cycles') }} as ipc
-            on i.invoice_id = ipc.invoice_id
-        left join {{ ref('stg_deel_public__payment_cycle') }} as pc
-            on ipc.payment_cycle_id = pc.payment_cycle_id
-        left join one_off_invoice as oc
-            on i.invoice_id = oc.invoice_id
-    group by 1
-),
-
--- Child invoices
-child_invoice_due_dates as (
-    select
-        i.invoice_id,
-        min(coalesce(pc.due_at, oc.due)) as first_due_date,
-        max(pc.due_at) as last_due_date
-    from
-        invoices as i
-        left join {{ ref('stg_deel_public__invoices_payment_cycles') }} as ipc
-            on i.invoice_id = ipc.invoice_id
-        left join {{ ref('stg_deel_public__payment_cycle') }} as pc
-            on ipc.payment_cycle_id = pc.payment_cycle_id
-        left join one_off_invoice as oc
-            on i.invoice_id = oc.invoice_id
-    where i.is_parent_invoice = false
-    group by 1
-),
-
-invoices_due_dates as (
-    select
-        i.*,
-        coalesce(pidd.first_due_date, cidd.first_due_date) as first_due_date
-    from invoices as i
-        left join parent_invoice_due_dates as pidd
-            on i.invoice_id = pidd.parent_invoice_id
-        left join child_invoice_due_dates as cidd
-            on i.invoice_id = cidd.invoice_id
-),
-
-first_child_due_dates as (
-    select
-        parent_invoice_id,
-        min(due_date) as first_child_due_date
-    from invoices
-    where is_parent_invoice = false
-    group by 1
-),
-
 pro_rata_calculation as (
     select
         invoice_id,
@@ -434,7 +380,6 @@ invoice_contract_type_attributes as (
             is_covered_by_credit_control = true,
             coalesce(ic.invoice_category, 'Deel Fee'), 'Unknown'
         ) as invoice_category,
-        idd.first_due_date,
         prc.pro_rata,
         (i.amount / nullif((i.amount + abs(prc.pro_rata)), 0)) as pro_rata_percentage,
         coalesce(eori.invoice_id is not null, false) as is_eor_invoice,
@@ -442,20 +387,19 @@ invoice_contract_type_attributes as (
         early_payout.early_payout_fee,
         coalesce(alv.is_alviere_transaction, false) as is_alviere_transaction,
         alv.payment_method_custom,
-        fcdd.first_child_due_date,
         case
             when i.payment_method_type = 'pull'
                 then
                     datediff(
                         'day',
-                        coalesce(fcdd.first_child_due_date, idd.first_due_date),
+                        i.due_date,
                         coalesce(i.paid_at, current_timestamp)
                     )
             when i.payment_method_type = 'push' and i.is_net_payment_terms = false
                 then
                     datediff(
                         'day',
-                        coalesce(fcdd.first_child_due_date, idd.first_due_date),
+                        i.due_date,
                         coalesce(i.money_received_at, current_timestamp)
                     )
             when i.payment_method_type = 'push' and i.is_net_payment_terms = true
@@ -475,10 +419,10 @@ invoice_contract_type_attributes as (
         case
             when i.payment_method_type = 'pull'
                 then
-                    datediff('day', i.paid_at, coalesce(fcdd.first_child_due_date, idd.first_due_date))
+                    datediff('day', i.paid_at, i.due_date)
             when i.payment_method_type = 'push' and i.is_net_payment_terms = false
                 then
-                    datediff('day', i.money_received_at, coalesce(fcdd.first_child_due_date, idd.first_due_date))
+                    datediff('day', i.money_received_at, i.due_date)
             when i.payment_method_type = 'push' and i.is_net_payment_terms = true then
                 datediff('day', i.money_received_at, i.due_date)
         end as days_paid_before_due,
@@ -520,10 +464,6 @@ invoice_contract_type_attributes as (
             on dfrci.transformed_contract_oid = cs_internal.contract_oid
         left join contracts as cs
             on i.contract_id = cs.contract_id
-        left join invoices_due_dates as idd
-            on i.invoice_id = idd.invoice_id
-        left join first_child_due_dates as fcdd
-            on i.invoice_id = fcdd.parent_invoice_id
         left join {{ ref('stg_deel_payments__product_category') }} as pc
             on
                 cs.contract_type = pc.contract_type
@@ -603,8 +543,6 @@ final as (
         is_perfectly_paid_parent_invoice,
 
         -- Dates
-        first_due_date,
-        first_child_due_date,
         days_since_due_date,
         days_paid_before_due,
         contract_start_date,

@@ -80,10 +80,6 @@ models:
         description: |
           {{ doc("int_invoice_attributes__is_management_fee") }}
 
-      - name: first_due_date
-        description: |
-          {{ doc("int_child_invoices__invoice_id") }}
-
       - name: deleted_at
         description: |
           {{ doc("int_child_invoices__invoice_id") }}
@@ -107,14 +103,6 @@ models:
       - name: is_first_time_parent_invoice_per_client
         description: |
           {{ doc("int_invoice_attributes__is_first_time_parent_invoice_per_client") }}
-
-      - name: first_due_date
-        description: |
-          {{ doc("int_invoice_attributes__first_due_date") }}
-
-      - name: first_child_due_date
-        description: |
-          {{ doc("int_invoice_attributes__first_child_due_date") }}
 
       - name: client_balance_transactions_amount
         description: |

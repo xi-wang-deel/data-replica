@@ -28,10 +28,6 @@ Logic based on criteria for invoice_contract_type and internal_invoice_contract_
 Primary product code of the invoice, based on the contract types data generated in this same model
 {% enddocs %}
 
-{% docs int_invoice_attributes__first_due_date %}
-First date the invoice was due at
-{% enddocs %}
-
 {% docs int_invoice_attributes__deleted_at %}
 Timestamp when the invoice record was soft-deleted
 {% enddocs %}
@@ -90,10 +86,6 @@ Flags if the payment statement is paid through a transaction using alviere
 
 {% docs int_invoice_attributes__is_first_time_parent_invoice_per_client %}
 Whether or not the (parent) invoice is the first parent invoice for a given client
-{% enddocs %}
-
-{% docs int_invoice_attributes__first_child_due_date %}
-Min child invoice due date for the parent invoice
 {% enddocs %}
 
 {% docs int_invoice_attributes__client_balance_transactions_amount %}

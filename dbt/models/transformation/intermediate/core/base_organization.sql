@@ -23,8 +23,7 @@ invoice_atts as (
         i.is_parent_invoice,
         i.paid_at,
         i.created_at,
-        i.due_date,
-        atts.first_due_date
+        i.due_date
     from base_invoices as i
         left join {{ ref('int_invoice_attributes') }} as atts
             on i.invoice_id = atts.invoice_id
@@ -361,7 +360,7 @@ first_and_last_paid_invoice_per_org as (
         max(
             iff(ins.is_paid = true and ins.type in ('PAYMENT', 'EOR_DEPOSIT', 'GP_DEPOSIT_STATEMENT', 'SHIELD_DEPOSIT'), ins.paid_at, null)
         )::date as last_payment_date_including_deposits,
-        min(ins.first_due_date) as first_due_date,
+        min(ins.due_date) as first_due_date,
         min(iff(ins.status not in ('cancelled', 'skipped'), ins.created_at, null)) as first_real_invoice_created_at
     from invoice_atts as ins
         left join {{ ref('stg_deel_public__teams') }} as dt

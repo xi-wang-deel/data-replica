@@ -45,8 +45,6 @@ with final as (
         is_parent_invoice,
 
         -- Dates
-        first_due_date,
-        first_child_due_date,
         days_since_due_date,
         days_paid_before_due
 
