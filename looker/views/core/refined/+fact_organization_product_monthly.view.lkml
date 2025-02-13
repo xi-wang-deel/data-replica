@@ -747,6 +747,45 @@ view: +fact_organization_product_monthly {
     description: "Sum of least saas revenue between the start and end of the period. Relevant for GRR calculation"
   }
 
+  measure: mrr_expanded_yoy {
+    group_label: "Retention"
+    label: "$ MRR Expanded YoY"
+    description: "Sum of total MRR expanded from existing products on a 12-month window"
+    type: number
+    value_format_name: currency_value_format
+    sql: case when ${has_product} then ${mrr_expanded_yoy_non_additive}
+    else ${fact_organization_monthly.mrr_expanded_yoy} end ;;
+  }
+
+  measure: mrr_contracted_yoy {
+    group_label: "Retention"
+    label: "$ MRR Contracted YoY"
+    description: "Sum of total MRR Contracted from existing products on a 12-month window"
+    type: number
+    value_format_name: currency_value_format
+    sql: case when ${has_product} then ${mrr_contracted_yoy_non_additive}
+    else ${fact_organization_monthly.mrr_contracted_yoy} end ;;
+  }
+
+  measure: mrr_churned_yoy {
+    group_label: "Retention"
+    label: "$ MRR Churned YoY"
+    description: "Sum of total MRR Churned from organizations that were generating SaaS revenue 12 months before "
+    type: number
+    value_format_name: currency_value_format
+    sql: case when ${has_product} then ${mrr_churned_yoy_non_additive}
+    else ${fact_organization_monthly.mrr_churned_yoy} end ;;
+  }
+
+  measure: mrr_cross_sell_yoy {
+    group_label: "Retention"
+    label: "$ MRR Cross-Sell YoY"
+    description: "Sum of total MRR increased from new products on existing clients on a 12-month window. Will be empty if Product or Business Unit is selected/filtered."
+    type: number
+    value_format_name: currency_value_format
+    sql: case when ${has_product} then null
+    else ${fact_organization_monthly.mrr_cross_sell_yoy} end ;;
+  }
 
   # Retention Ratios
 
@@ -765,6 +804,42 @@ view: +fact_organization_product_monthly {
     type: number
     sql: ${sum_least_saas_revenue_usd_0m_12m} / nullif(${sum_saas_revenue_usd_12m}, 0)  ;;
     description: "Gross retention rate (GRR) is calculated by dividing the amount of SaaS revenue retained from existing customers over a specific period by the total SaaS revenue at the start of that period, excluding any upsells or expansions. As our standard version, we use a 12-month window for comparison."
+    value_format_name: percent_1
+  }
+
+  measure: perc_mrr_expanded_yoy {
+    group_label: "Retention"
+    label: "% MRR Expanded YoY"
+    type: number
+    sql: ${mrr_expanded_yoy} / ${sum_saas_revenue_usd_12m}  ;;
+    description: "Percentage of NRR variance attributed to Expansion of existing products"
+    value_format_name: percent_1
+  }
+
+  measure: perc_mrr_contracted_yoy {
+    group_label: "Retention"
+    label: "% MRR Contracted YoY"
+    type: number
+    sql: -${mrr_contracted_yoy} / ${sum_saas_revenue_usd_12m}  ;;
+    description: "Percentage of NRR variance attributed to Contraction of existing products"
+    value_format_name: percent_1
+  }
+
+  measure: perc_mrr_churned_yoy {
+    group_label: "Retention"
+    label: "% MRR Churned YoY"
+    type: number
+    sql: -${mrr_churned_yoy} / ${sum_saas_revenue_usd_12m}  ;;
+    description: "Percentage of NRR variance attributed to Churned organizations"
+    value_format_name: percent_1
+  }
+
+  measure: perc_mrr_cross_sell_yoy {
+    group_label: "Retention"
+    label: "% MRR Cross-Sell YoY"
+    type: number
+    sql: ${mrr_cross_sell_yoy} / ${sum_saas_revenue_usd_12m}  ;;
+    description: "Percentage of NRR variance attributed to new Products from existing organizations"
     value_format_name: percent_1
   }
 

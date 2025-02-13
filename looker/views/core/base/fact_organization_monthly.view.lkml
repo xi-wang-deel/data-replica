@@ -315,6 +315,34 @@ view: fact_organization_monthly {
     ]
   }
 
+  measure: mrr_expanded_yoy {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.mrr_expanded_yoy ;;
+    description: "Expanded MRR, reflecting the growth in SaaS revenue from existing customers over the past year."
+  }
+
+  measure: mrr_contracted_yoy {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.mrr_contracted_yoy ;;
+    description: "Contracted MRR, indicating a decrease in SaaS revenue from active organizations/products over the past year."
+  }
+
+  measure: mrr_churned_yoy {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.mrr_churned_yoy ;;
+    description: "SaaS revenue lost from organizations/products that churned by the end of this month, based on their revenue 12 months ago. Represents MRR churned year-over-year."
+  }
+
+  measure: mrr_cross_sell_yoy {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.mrr_cross_sell_yoy ;;
+    description: "Added / Cross-Sell MRR, indicating an increase in SaaS revenue due to the addition of a new primary product from active organizations over the past year."
+  }
+
 
 #}
 

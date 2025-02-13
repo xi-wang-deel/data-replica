@@ -1316,6 +1316,27 @@ view: fact_organization_product_monthly {
     description: "Least all revenue between the reporting month and 12 months ago, only for organizations which had revenue 12 months before the reporing month."
   }
 
+  measure: mrr_expanded_yoy_non_additive {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.mrr_expanded_yoy ;;
+    description: "Expanded MRR, reflecting the growth in SaaS revenue from existing clients/products over the past year."
+  }
+
+  measure: mrr_contracted_yoy_non_additive {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.mrr_contracted_yoy ;;
+    description: "Contracted MRR, indicating a decrease in SaaS revenue from active organizations/products over the past year."
+  }
+
+  measure: mrr_churned_yoy_non_additive {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.mrr_churned_yoy ;;
+    description: "SaaS revenue lost from organizations/products that churned by the end of this month, based on their revenue 12 months ago. Represents MRR churned year-over-year."
+  }
+
   measure: products_active_start_of_month {
     type: sum
     hidden: yes
