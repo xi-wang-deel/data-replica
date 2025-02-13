@@ -53,24 +53,28 @@ models:
      - name: user_region
        data_type: varchar
 
-     - name: quota_weighting
-       data_type: float
-
-     - name: attainment_perc
-       data_type: float
-
      - name: quota_category
        description: |
          {{ doc("int_deel_sales_employee_quotas__quota_category") }}
        data_type: varchar
 
-     - name: total_month_quota
-       description: |
-         {{ doc("deel_quota_comp_multipliers__month_quota") }}
+     - name: exp_quota
        data_type: float
 
-     - name: total_month_attainment
-       description: |
-         {{ doc("deel_quota_comp_multipliers__month_attainment") }}
+     - name: new_biz_quota
        data_type: float
+
+     - name: exp_attainment
+       data_type: float
+
+     - name: new_biz_attainment
+       data_type: float
+
+     - name: exp_quota_weighting
+       data_type: float
+
+     - name: new_biz_quota_weighting
+       data_type: float
+
+
 

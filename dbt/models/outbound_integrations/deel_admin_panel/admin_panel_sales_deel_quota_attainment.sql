@@ -34,6 +34,7 @@ with working as (
     from {{ ref('deel_quota_comp_multipliers') }}
 ),
 
+
 final as (
     select
         {{ dbt_utils.generate_surrogate_key(['month_date', 'user_id', 'quota_category']) }} as unique_id,
@@ -48,10 +49,17 @@ final as (
         user_sales_role,
         user_region,
         quota_category,
-        max(monthly_quota_weighting) as quota_weighting,
-        sum(month_quota) as total_month_quota,
-        sum(month_attainment) as total_month_attainment,
-        round((total_month_attainment / total_month_quota) * 100, 2) as attainment_perc
+        sum(case when quota_sub_category in ('expansion', 'cross_sell') then month_quota else 0 end) as exp_quota,
+        sum(case when quota_sub_category = 'new_logo' then month_quota else 0 end) as new_biz_quota,
+
+        sum(case when quota_sub_category in ('expansion', 'cross_sell') then month_attainment else 0 end) as exp_attainment,
+        sum(case when quota_sub_category = 'new_logo' then month_attainment else 0 end) as new_biz_attainment,
+
+        -- last weighting for each 
+        max(case when quota_sub_category in ('expansion', 'cross_sell') then monthly_quota_weighting else 0 end) as exp_quota_weighting,
+        max(case when quota_sub_category = 'new_logo' then monthly_quota_weighting else 0 end) as new_biz_quota_weighting
+
+
     from working
     where
         row_number_for_single_select = 1

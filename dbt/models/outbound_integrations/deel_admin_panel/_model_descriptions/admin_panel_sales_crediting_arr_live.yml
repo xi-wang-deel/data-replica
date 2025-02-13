@@ -128,3 +128,6 @@ models:
         data_type: boolean
       - name: updated_at
         data_type: timestamp_ntz
+
+      - name: is_deleted_uid
+        data_type: boolean

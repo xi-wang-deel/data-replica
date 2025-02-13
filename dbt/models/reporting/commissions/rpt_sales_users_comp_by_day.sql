@@ -42,6 +42,7 @@ booking_credits as (
     where
         cb.is_credited
         and cb.crediting_owner_type = 'CORE'
+    qualify (row_number() over (partition by cb.uid order by cb.credit_at) = 1) -- this is needed as the join here is on product name not product code (cannot be code due to this being missing from the audit flow)
 
 ),
 
