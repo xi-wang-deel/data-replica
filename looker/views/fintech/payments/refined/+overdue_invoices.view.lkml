@@ -46,9 +46,9 @@ view: +overdue_invoices {
     group_label: "6) Process Details"
     type: string
     sql: case
-            when ${days_overdue} <= 7 then '0. [0-7] CS Email'
-            when ${days_overdue} <= 10 then '1. [8-10] CS Calls'
-            when ${days_overdue} <= 19 then '2. [11-19] CS Manager'
+            when ${days_overdue} <= 7 then '0. [0-7] CSM Email'
+            when ${days_overdue} <= 10 then '1. [8-10] CSM Calls'
+            when ${days_overdue} <= 19 then '2. [11-19] CSM Manager'
             when ${days_overdue} > 19 then '3. [20+] Credit Control'
         end;;
     description: "Collection process is divided into steps and the onboarding step, in each step we escalate the collection step until the point we can stop giving service to the customer."
