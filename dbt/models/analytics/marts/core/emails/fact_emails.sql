@@ -9,17 +9,20 @@
 
 with profiles_input as (
     select
-        max(dp.profile_id) as last_profile_id,
-        dp.email,
-        max(dp.last_organization_id) as last_organization_id,
+        email,
+        max(profile_id) as last_profile_id,
+        max(last_organization_id) as last_organization_id,
         case
             when count(*) = 2 then 'client&contractor'
-            when count(*) = 1 and max(dp.profile_type) = 'client' then 'client'
-            when count(*) = 1 and max(dp.profile_type) = 'contractor' then 'contractor'
+            when count(*) = 1 and max(profile_type) = 'client' then 'client'
+            when count(*) = 1 and max(profile_type) = 'contractor' then 'contractor'
         end as profile_type,
-        max(dp.is_employee) as is_employee
-    from {{ ref('dim_profile') }} as dp
-    group by 2
+        max(is_employee) as is_employee
+    from {{ ref('dim_profile') }}
+    where
+        email is not null
+        and is_deel_employee = false
+    group by 1
 ),
 
 emails as (
