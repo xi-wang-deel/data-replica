@@ -15,3 +15,7 @@ The timestamp indicating when the contact was created in Hubspot.
 {% docs stg_hubspot_deel__contacts_last_modified_at %}
 The timestamp indicating the last time the contact’s record was modified in Hubspot.
 {% enddocs %}
+
+{% docs stg_hubspot_deel__contacts_has_opted_out %}
+Flag indicating if the contact has opted out of email communication.
+{% enddocs %}

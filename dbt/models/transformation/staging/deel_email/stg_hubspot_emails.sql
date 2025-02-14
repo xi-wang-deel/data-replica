@@ -1,4 +1,4 @@
---stg_hubspot_emails.sql
+--stg_hubspot_emails
 
 {{ config(
     materialized = 'table',
@@ -8,19 +8,16 @@
 
 with final as (
     select
-        ev.email_id,
-        ev.recipient as email_address,
-        cp.subject as email_subject,
-        cp.campaign_name,
-        cp.type,
+        email_id,
+        recipient_email_address as email_address,
+        email_subject,
+        email_campaign_name as campaign_name,
+        email_campaign_type,
         null as email_data,
-        min(ev.event_created_at) as email_created_at
-
-    from {{ ref('stg_hubspot_email_events') }} as ev
-        left join {{ ref('stg_hubspot_email_campaigns') }} as cp
-            on ev.email_campaign_id = cp.campaign_id
-    group by 1, 2, 3, 4, 5, 6
-    qualify row_number() over (partition by ev.email_id order by email_created_at) = 1
+        created_at as email_created_at
+    from {{ ref('base_hubspot_deel__email_events') }}
+    where email_event != 'Opted Out'
+    qualify row_number() over (partition by email_id order by created_at) = 1
 )
 
 select * from final

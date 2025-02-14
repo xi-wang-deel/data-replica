@@ -1,4 +1,9 @@
 # unsubscribe_list
+
+{% docs marketing_deel_unsubscribe_list__unique_key %}
+Surrogate key combining email | channel | unsubscribe_time to uniquely identify a row
+{% enddocs %}
+
 {% docs marketing_deel_unsubscribe_list__email %}
 Email address of a user who no longer wants to be contacted
 {% enddocs %}

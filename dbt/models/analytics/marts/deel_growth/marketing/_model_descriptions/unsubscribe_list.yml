@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: unsubscribe_list
+    config:
+      group: marketing
     description: |
       Data Owner: Petter Premberg, Revenue & Growth
 
@@ -10,6 +12,13 @@ models:
       Data on users who have unsubscribed from our communication channels, and should not be contacted
 
     columns:
+      - name: unique_key
+        description: |
+          {{ doc("marketing_deel_unsubscribe_list__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
       - name: email
         description: |
           {{ doc("marketing_deel_unsubscribe_list__email") }}

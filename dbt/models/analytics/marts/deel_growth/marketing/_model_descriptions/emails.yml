@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: emails
+    config:
+      group: marketing
     description: |
       Data Owner: Petter Premberg, Revenue & Growth
       Slack Channel ID: C04SEHYPA85
@@ -14,13 +16,13 @@ models:
 
       - name: email_campaign_id
         description: |
-          {{ doc("stg_deel_email_hubspot_email_campaigns__email_campaign_id") }}
+          {{ doc("stg_hubspot_deel__email_event_sent__email_campaign_id") }}
           / {{ doc("stg_deel_email_sendgrid_email_campaigns__email_campaign_id") }}
 
       - name: email_chain_id
         description: |
           {{ doc("stg_deel_email_sendgrid_email_events__email_chain_id") }}
-          / {{ doc("stg_deel_email_hubspot_email_events__email_chain_id") }}
+          / {{ doc("stg_hubspot_deel__email_event_sent__email_chain_id") }}
 
       - name: sent_at
         description: |

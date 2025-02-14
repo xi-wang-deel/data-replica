@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: int_email_events
+    config:
+      group: marketing
     description: |
       Data Owner: Petter Premberg
 
@@ -14,24 +16,24 @@ models:
 
       - name: email_event_id
         description: |
-          {{ doc("stg_deel_email_hubspot_email_events__email_event_id") }}
+          {{ doc("base_hubspot_deel__email_events__email_event_id") }}
           / {{ doc("stg_deel_email_sendgrid_email_events__email_event_id") }}
 
 
 
       - name: email_campaign_id
         description: |
-          {{ doc("stg_deel_email_hubspot_email_campaigns__email_campaign_id") }}
+          {{ doc("stg_hubspot_deel__email_event_sent__email_campaign_id") }}
           / {{ doc("stg_deel_email_sendgrid_email_campaigns__email_campaign_id") }}
 
       - name: email_chain_id
         description: |
           {{ doc("stg_deel_email_sendgrid_email_events__email_chain_id") }}
-          / {{ doc("stg_deel_email_hubspot_email_events__email_chain_id") }}
+          / {{ doc("stg_hubspot_deel__email_event_sent__email_chain_id") }}
 
       - name: recipient_email_address
         description: |
-          {{ doc("stg_deel_email_hubspot_email_events__recipient_email_address") }}
+          {{ doc("base_hubspot_deel__email_events__recipient_email_address") }}
           / {{ doc("stg_deel_email_sendgrid_email_events__recipient_email_address") }}
 
       - name: email_event
@@ -40,5 +42,5 @@ models:
 
       - name: created_at
         description: |
-          {{ doc("stg_deel_email_hubspot_email_events__created_at") }}
+          {{ doc("stg_hubspot_deel__email_event_sent__created_at") }}
           / {{ doc("stg_deel_email_sendgrid_email_events__created_at") }}

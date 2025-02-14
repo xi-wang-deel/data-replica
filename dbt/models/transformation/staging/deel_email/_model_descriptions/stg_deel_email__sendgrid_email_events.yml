@@ -30,4 +30,4 @@ models:
           {{ doc("stg_deel_email_sendgrid_email_events__email_event_type") }}
       - name: created_at
         description: |
-          {{ doc("stg_deel_email_hubspot_email_events__created_at") }}
+          {{ doc("stg_hubspot_deel__email_event_sent__created_at") }}

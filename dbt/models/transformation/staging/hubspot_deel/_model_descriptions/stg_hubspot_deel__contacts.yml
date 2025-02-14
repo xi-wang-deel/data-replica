@@ -25,3 +25,7 @@ models:
       - name: last_modified_at
         description: |
           {{ doc("stg_hubspot_deel__contacts_last_modified_at") }}
+
+      - name: has_opted_out
+        description: |
+          {{ doc("stg_hubspot_deel__contacts_has_opted_out") }}

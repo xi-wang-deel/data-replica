@@ -132,10 +132,10 @@ sf_utm_campaign_attribution as (
 linkedin_lgf_hubspot_campaign as (
     select
         property_email,
-        split_part(split_part(property_hs_analytics_last_url, 'utm_campaign=', 2), '&', 1) as campaign
-    from --raw.hubspot.contact
-        {{ source('hubspot','contact') }}
-    where id in (
+        split_part(split_part(last_url, 'utm_campaign=', 2), '&', 1) as campaign
+    from 
+        {{ ref('stg_hubspot_deel__contacts') }}
+    where hubspot_id in (
         select distinct hubspot_id_c
         from --raw.salesforce.lead
             {{ source('salesforce','lead') }}

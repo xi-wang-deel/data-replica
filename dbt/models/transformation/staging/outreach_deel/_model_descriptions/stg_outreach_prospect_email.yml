@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: stg_outreach_prospect_email
+    config:
+      group: sales
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_outreach_prospect_email__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+      - name: prospect_email
+        description: |
+          {{ doc("stg_outreach_prospect_email__prospect_email") }}
+      
+      - name: prospect_id
+        description: |
+          {{ doc("stg_outreach_prospects__outreach_prospect_id") }}
+      

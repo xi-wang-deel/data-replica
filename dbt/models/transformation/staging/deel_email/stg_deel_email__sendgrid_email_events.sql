@@ -2,12 +2,13 @@
 
 {{
   config(
-    materialized = 'view',
+    materialized = 'table',
     schema = 'dbt_emails',
     tags = ['salesforce']
   )
 }}
 
+-- TO DO: Refactor Sendgrid models into Sendgrid folder
 with final as (
     select
         sg_event_id as email_event_id,
@@ -20,7 +21,7 @@ with final as (
             when event = 'open' then 'Opened'
             when event = 'click' then 'Clicked'
             when event = 'bounce' then 'Bounced'
-            when event = 'unsubscribe' then 'Opted Out'
+            when event in ('unsubscribe', 'group_unsubscribe') then 'Opted Out'
             when event = 'spamreport' then 'Marked Spam'
         end as email_event,
         timestamp as created_at
@@ -33,7 +34,8 @@ with final as (
             'click',
             'bounce',
             'unsubscribe',
-            'spamreport'
+            'spamreport',
+            'group_unsubscribe'
         )
     qualify row_number() over (partition by sg_event_id order by timestamp desc) = 1
 )

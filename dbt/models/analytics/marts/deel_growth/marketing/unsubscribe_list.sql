@@ -1,3 +1,5 @@
+-- unsubscribe_list
+
 {{ config(
     schema = "marketing",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
@@ -5,43 +7,35 @@
     tags = ["daily"]
 ) }}
 
-{% set hubspot_contact_columns = dbt_utils.get_filtered_columns_in_relation(from=source('hubspot','contact')) %}
-
 with raw_union as (
     select
-        email,
+        recipient_email_address as email,
         'sendgrid' as channel,
-        min(timestamp)::timestamp as unsubscribe_time
-    from --raw.sendgrid.event
-        {{ source('sendgrid','event') }}
-    where event in ('group_unsubscribe', 'unsubscribe', 'spamreport')
+        min(created_at)::timestamp as unsubscribe_time
+    from {{ ref('stg_deel_email__sendgrid_email_events') }}
+    where email_event in ('Opted Out', 'Marked Spam')
     group by 1
+    
     union
+    
     select
-        property_email as email,
+        email,
         'hubspot' as channel,
-        min(property_lastmodifieddate)::timestamp as unsubscribe_time
-    from --raw.hubspot.contact
-        {{ source('hubspot','contact') }}
-    where
-        false
-        {% for column in hubspot_contact_columns %}
-        {% if column.startswith('PROPERTY_HS_EMAIL_OPTOUT') %} or {{ column }} = true --noqa
-        {% endif %}
-        {% endfor %}
-
+        min(last_modified_at)::timestamp as unsubscribe_time
+    from {{ ref('stg_hubspot_deel__contacts') }}
+    where has_opted_out = true
     group by 1
+
     union
+    
     select
-        pe.email,
+        pe.prospect_email as email,
         'outreach' as channel,
-        min(p.opted_out_at)::timestamp as unsubscribe_time
-    from --raw.outreach.prospect p
-        {{ source('outreach','prospect') }} as p
-        left join --raw.outreach.prospect_email pe
-            {{ source('outreach','prospect_email') }} as pe
-            on p.id = pe.prospect_id
-    where p.opted_out = true
+        min(p.prospect_opted_out_at)::timestamp as unsubscribe_time
+    from {{ ref('stg_outreach_prospects') }} as p
+        left join {{ ref('stg_outreach_prospect_email') }} as pe
+            on p.outreach_prospect_id = pe.prospect_id
+    where p.has_prospect_opted_out = true
     group by 1
     union
     select --DR 4294
@@ -81,11 +75,16 @@ with raw_union as (
         created_at::timestamp as unsubscribe_time
     from {{ ref('dim_user') }}
     where email ilike '%@klarna%'
+),
+
+final as (
+    select
+        {{ dbt_utils.generate_surrogate_key(['email', 'channel', 'unsubscribe_time']) }} as unique_key,
+        email,
+        channel,
+        unsubscribe_time,
+        min(unsubscribe_time) over (partition by email) as first_unsubscribe_time
+    from raw_union
 )
 
-select
-    email,
-    channel,
-    unsubscribe_time,
-    min(unsubscribe_time) over (partition by email) as first_unsubscribe_time
-from raw_union
+select * from final

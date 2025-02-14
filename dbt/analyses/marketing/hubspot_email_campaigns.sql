@@ -8,18 +8,15 @@
 
 with campaign_stats as (
     select
-        c.name,
-        e.created::date as day,
-        count(distinct case when e.type = 'SENT' then e.recipient end) as sent_count,
-        count(distinct case when e.type = 'DELIVERED' then e.recipient end) as delivered_count,
-        count(distinct case when e.type = 'OPEN' then e.recipient end) as open_count,
-        count(distinct case when e.type = 'CLICK' then e.recipient end) as click_count
-    from --raw.hubspot.email_event e
-        {{ source('hubspot', 'email_event') }} as e
-        left join --raw.hubspot.email_campaign c
-            {{ source('hubspot', 'email_campaign') }} as c
-            on e.email_campaign_id = c.id
-    where c.type in ('AUTOMATED_EMAIL', 'BATCH_EMAIL', 'AB_EMAIL')
+        email_campaign_name as name,
+        created_at::date as day,
+        count(distinct case when email_event = 'Sent' then recipient_email_address end) as sent_count,
+        count(distinct case when email_event = 'Delivered' then recipient_email_address end) as delivered_count,
+        count(distinct case when email_event = 'Opened' then recipient_email_address end) as open_count,
+        count(distinct case when email_event = 'Clicked' then recipient_email_address end) as click_count
+    from
+        {{ ref('base_hubspot_deel__email_events') }}
+    where email_campaign_type in ('AUTOMATED_EMAIL', 'BATCH_EMAIL', 'AB_EMAIL')
     group by 1, 2
 ),
 
