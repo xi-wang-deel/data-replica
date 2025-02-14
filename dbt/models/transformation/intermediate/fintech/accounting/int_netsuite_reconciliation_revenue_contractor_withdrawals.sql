@@ -10,7 +10,10 @@
 
 with base_ns as ( /* ns transactions */
     select
-        reconciliation_id,
+        case
+            when reconciliation_id like '%[^0-9]%' then null --exclude reconciliation_id that contain text, should be only numeric
+            else reconciliation_id
+        end as reconciliation_id,
         account_number as ns_account_number,
         account_description,
         account_name,
@@ -22,7 +25,7 @@ with base_ns as ( /* ns transactions */
 
     from {{ ref('int_netsuite_transaction_lines') }}
     where
-        account_number in (400018, 400009, 400017, 400011)
+        try_cast(account_number as number) in (400018, 400009, 400017, 400011) --exclude strings from account number
         and reversal_date is null
     group by all
 ),
@@ -38,7 +41,9 @@ withdrawal_revenue as ( /* withdrawal revenue in local currency, not in the cont
 ),
 
 contractor_withdrawals_fintech_margin as ( /*withdrawal revenue*/
-    select *
+    select
+        fm.*,
+        wr.revenue_local_currency
     from {{ ref('int_contractor_withdrawals_fintech_margin') }} as fm
         left join withdrawal_revenue as wr
             on fm.transaction_id = wr.transaction_id
@@ -120,12 +125,12 @@ joined_data as (
         end as type,
         -- Numerics
         c.fintech_revenue_reconciliation_usd,
-        fintech_revenue_lc,
+        c.fintech_revenue_lc,
         c.fintech_revenue_usd,
         abs(n.ns_amount_lc) as ns_amount_lc,
         abs(n.ns_amount_usd) as ns_amount_usd,
         coalesce(div0(n.ns_amount_usd, n.ns_amount_lc), div0(c.fintech_revenue_usd, c.fintech_revenue_lc)) as fx_ratio,
-        round(coalesce(abs(fintech_revenue_lc), 0) - coalesce(abs(n.ns_amount_lc), 0), 2) as diff_lc,
+        round(coalesce(abs(c.fintech_revenue_lc), 0) - coalesce(abs(n.ns_amount_lc), 0), 2) as diff_lc,
         diff_lc * fx_ratio as diff_usd,
 
         c.payout_variable_lc,
@@ -300,7 +305,7 @@ final as (
             when journal_entry_id is not null and withdrawal_id is null then 'only ns'
         end as source,
         case
-            when tms_reconciliation_id is null then 'Case 01: Not TMS Reconciled'
+            when tms_reconciliation_id is null and withdrawal_id is not null then 'Case 01: Not TMS Reconciled'
             when journal_entry_id is null then 'Case 02: Missing in NS'
             when withdrawal_id is null then 'Case 03: NS Only'
             when abs(diff_usd) < 1 then 'Case 04: USD amount Match'
@@ -354,7 +359,7 @@ final as (
         withdrawal_created_at
 
 
-    from joined_data
+    from union_data
 )
 
 select *
