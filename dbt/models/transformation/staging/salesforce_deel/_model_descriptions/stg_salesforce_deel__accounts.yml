@@ -262,3 +262,111 @@ models:
       - name: account_mobility_solutions_consultant_id
         description: |
           {{ doc("stg_salesforce_deel_accounts__account_mobility_solutions_consultant_id") }}
+
+      - name: zoominfo_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__zoominfo_id") }}
+
+      - name: crunchbase_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__crunchbase_id") }}
+
+      - name: cognism_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__cognism_id") }}
+
+      - name: duns_and_bradstreet_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__duns_and_bradstreet_id") }}
+
+      # Website
+      - name: zoominfo_website
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__zoominfo_website") }}
+
+      - name: duns_and_bradstreet_website
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__duns_and_bradstreet_website") }}
+
+      - name: crunchbase_website
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__crunchbase_website") }}
+
+      - name: cognism_website
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__cognism_website") }}
+
+      - name: revops_website
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__revops_website") }}
+
+      # Country
+      - name: zoominfo_country
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__zoominfo_country") }}
+
+      - name: duns_and_bradstreet_country
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__duns_and_bradstreet_country") }}
+
+      - name: cognism_country
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__cognism_country") }}
+
+      - name: revops_country
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__revops_country") }}
+
+      # Employees
+      - name: sfdc_employees
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__sfdc_employees") }}
+
+      - name: sfdc_2_employees
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__sfdc_2_employees") }}
+
+      - name: zoominfo_employees
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__zoominfo_employees") }}
+
+      - name: duns_and_bradstreet_employees
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__duns_and_bradstreet_employees") }}
+
+      - name: crunchbase_employees
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__crunchbase_employees") }}
+
+      - name: revops_employees
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__revops_employees") }}
+
+      - name: vendor_employees
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__vendor_employees") }}
+
+      # Industry
+      - name: sfdc_sic
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__sfdc_sic") }}
+
+      - name: vendor_industry
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__vendor_industry") }}
+
+      - name: duns_and_bradstreet_industry
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__duns_and_bradstreet_industry") }}
+
+      - name: crunchbase_industry
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__crunchbase_industry") }}
+
+      - name: cognism_industry
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__cognism_industry") }}
+
+      - name: revops_industry
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__revops_industry") }}

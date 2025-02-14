@@ -1,0 +1,15 @@
+version: 2
+models:
+  - name: int_account_enrichment_employee_clean_up
+    config:
+      group: sales
+    columns:
+      - name: account_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_id") }}
+        data_tests:
+          - unique
+          - not_null
+      - name: num_employees_enriched
+        description: |
+          {{ doc("int_account_enrichment_employee_clean_up__num_employees_enriched") }}

@@ -32,7 +32,7 @@ with final as (
 
         -- Strings
         name as account_name,
-        website as account_website,
+        lower(website) as account_website,
         cs_customer_tier_c as cs_customer_tier,
         country_iso_code_c as account_country_iso_code,
         billing_country as account_billing_country_name,
@@ -110,7 +110,44 @@ with final as (
         -- Demandbase Fields
         engagio_status_c as demandbase_journey_stage_status,
         engagio_pipeline_predict_score_c as demandbase_pipeline_prediction_score,
-        engagio_qualification_score_c as demandbase_qualification_score
+        engagio_qualification_score_c as demandbase_qualification_score,
+
+        --Enrichment Fields from Third Party tools
+        --IDs
+        enriched_account_id_c as zoominfo_id,
+        crunchbase_uuid_c as crunchbase_id,
+        enr_cognism_id_c as cognism_id,
+        duns_c as duns_and_bradstreet_id,
+
+        --website
+        lower(enriched_account_website_c) as zoominfo_website,
+        lower(d_b_domain_c) as duns_and_bradstreet_website,
+        lower(crunchbase_website_c) as crunchbase_website,
+        null as cognism_website,
+        null as revops_website,
+
+        --country
+        enriched_account_country_c as zoominfo_country,
+        d_b_primary_address_c as duns_and_bradstreet_country,
+        enr_company_hq_country_c as cognism_country,
+        country_rev_ops_picklist_c as revops_country,
+
+        --employees
+        employee_count_c as sfdc_employees,
+        number_of_employees as sfdc_2_employees,
+        enriched_employee_count_c as zoominfo_employees,
+        d_b_employees_number_c as duns_and_bradstreet_employees,
+        crunchbase_number_of_employees_crunchbase_c as crunchbase_employees,
+        employee_count_rev_ops_c as revops_employees,
+        employee_count_data_vendor_c as vendor_employees,
+
+        --industry
+        sic_code_c as sfdc_sic,
+        industry_data_vendor_c as vendor_industry,
+        d_b_industry_c as duns_and_bradstreet_industry,
+        null as crunchbase_industry,
+        null as cognism_industry,
+        industry_rev_ops_c as revops_industry
 
     from {{ source('salesforce', 'account') }}
     where

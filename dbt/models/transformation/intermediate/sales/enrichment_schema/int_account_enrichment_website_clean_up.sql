@@ -1,0 +1,42 @@
+--int_account_enrichment_website_clean_up.sql
+{{ config(
+    materialized = 'view',
+    schema = 'sales',
+    tags = ['salesforce']
+  )
+}}
+
+{% set vendors = ['zoominfo', 'account','duns_and_bradstreet','crunchbase','cognism','revops'] %}
+
+with website_clean_up as (
+    select
+        account_id,
+
+        {% for vendor in vendors %} -- cleans website from https://www.deel.com/hire-employees/ to deel.com
+            split_part(
+                case
+                    when position('//' in regexp_replace({{ vendor }}_website, 'www.', '')) > 0
+                        then
+                            substr(
+                                regexp_replace({{ vendor }}_website, 'www.', ''),
+                                position('//' in regexp_replace({{ vendor }}_website, 'www.', '')) + 2
+                            )
+                    else regexp_replace({{ vendor }}_website, 'www.', '')
+                end,
+                '/', 1
+            ) as {{ vendor }}_website_clean,
+        {% endfor %}
+
+        {% for vendor in vendors %} -- cleans the website to get the domain only deel.com to deel
+            split_part({{ vendor }}_website_clean, '.', 1) as {{ vendor }}_domain,
+        {% endfor %}
+
+        {% for vendor in vendors %}
+            coalesce(account_domain = {{ vendor }}_domain, false) as sfdc_{{ vendor }}_domain_match
+        {% if not loop.last %},{% endif %}
+        {% endfor %}
+
+    from {{ ref('stg_salesforce_deel__accounts') }}
+)
+
+select * from website_clean_up

@@ -275,3 +275,107 @@ Adjusted end of the account's crediting window, used for sales compensation
 {% docs stg_salesforce_deel_accounts__account_mobility_solutions_consultant_id %}
 User ID of the account's Mobility Solutions Consultant on Salesforce
 {% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__zoominfo_id %}
+Unique Zoominfo ID for the account.
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__crunchbase_id %}
+Unique Crunchbase ID for the account.
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__cognism_id %}
+Unique Cognism ID for the account.
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__duns_and_bradstreet_id %}
+Unique Duns & Bradstreet ID for the account.
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__zoominfo_website %}
+Website URL associated with the account in Zoominfo.
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__duns_and_bradstreet_website %}
+Website URL associated with the account in Duns & Bradstreet .
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__crunchbase_website %}
+Website URL associated with the account in Crunchbase.
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__cognism_website %}
+Website URL associated with the account in Cognism.
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__revops_website %}
+Account website in Salesforce populated by RevOps
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__zoominfo_country %}
+Country associated with the ZoomInfo account.
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__duns_and_bradstreet_country %}
+Country of the account as recorded by Dun & Bradstreet.
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__cognism_country %}
+Country of the account in Cognism.
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__revops_country %}
+Country of the account as determined by RevOps.
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__sfdc_employees %}
+Number of employees listed in Salesforce.
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__sfdc_2_employees %}
+Alternative employee count field from Salesforce.
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__zoominfo_employees %}
+Employee count as recorded by ZoomInfo.
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__duns_and_bradstreet_employees %}
+Number of employees according to Dun & Bradstreet.
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__crunchbase_employees %}
+Employee count sourced from Crunchbase.
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__revops_employees %}
+Employee count recorded by RevOps.
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__vendor_employees %}
+Employee count from a third-party data vendor (based on salesforce automation)
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__sfdc_sic %}
+Standard Industry Classification (SIC) code from Salesforce.
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__vendor_industry %}
+Industry category as classified by the data vendor.
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__duns_and_bradstreet_industry %}
+Industry classification according to Dun & Bradstreet.
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__crunchbase_industry %}
+Industry classification from Crunchbase.
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__cognism_industry %}
+Industry sector listed in Cognism.
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__revops_industry %}
+Industry classification as recorded by RevOps.
+{% enddocs %}
