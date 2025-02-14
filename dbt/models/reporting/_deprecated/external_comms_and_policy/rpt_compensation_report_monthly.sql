@@ -34,7 +34,7 @@ final as (
 
     from date_base as d
         inner join {{ ref('int_employment_terms_scd') }} as e
-            on d.month between date_trunc('month', e.effective_from) and date_trunc('month', e.effective_to)
+            on d.month between date_trunc('month', e.effective_from) and coalesce(date_trunc('month', e.effective_to), current_date)
         left join {{ ref('int_contracts') }} as c
             on e.contract_id = c.contract_id
     group by 1, 2, 3, 4, 5, 6, 7, 8, 9

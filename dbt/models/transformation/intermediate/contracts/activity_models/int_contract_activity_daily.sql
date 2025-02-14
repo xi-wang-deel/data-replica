@@ -358,7 +358,7 @@ final as (
         left join employment_terms as emp_terms
             on
                 c.contract_id = emp_terms.contract_id
-                and d.date between date(emp_terms.effective_from) and date(emp_terms.effective_to)
+                and d.date between date(emp_terms.effective_from) and coalesce(date(emp_terms.effective_to), current_date)
         left join int_contract_payment_aggregates as cp
             on c.contract_id = cp.contract_id
         left join contractor_invoices_paid_at as ci

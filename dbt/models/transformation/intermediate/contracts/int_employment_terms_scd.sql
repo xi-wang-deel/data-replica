@@ -72,7 +72,7 @@ final as (
         base.annualized_earnings,
         base.annualized_earnings_usd,
         case
-            when base.is_active_employment_term then current_date
+            when base.is_active_employment_term then null
             else
                 coalesce(lag(base.effective_from) over (partition by base.contract_id order by base.effective_from desc), current_date)
                 - interval '1 day'

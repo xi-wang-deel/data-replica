@@ -606,12 +606,9 @@ final as (
         base.end_date,
         base.effective_from,
         case
-            when base.is_active_employment_term then greatest(current_date, base.effective_from)
+            when base.is_active_employment_term then null
             else
-                coalesce(
-                    lag(base.effective_from) over (partition by base.contract_id order by base.effective_from desc) - interval '1 day',
-                    greatest(current_date, base.effective_from)
-                )
+                lag(base.effective_from) over (partition by base.contract_id order by base.effective_from desc) - interval '1 day'
         end as effective_to
     from employment_term_base as base
         left join hris_profiles as hp
