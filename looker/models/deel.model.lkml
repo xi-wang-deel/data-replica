@@ -57,6 +57,7 @@ include: "/looker/views/core/*/*fact_work_statements.view.lkml"
 include: "/looker/views/core/*/*running_active_clients.view.lkml"
 include: "/looker/views/core/*/*fact_profile_events.view.lkml"
 include: "/looker/views/core/*/*dim_automation_rule.view.lkml"
+include: "/looker/views/core/*/*dim_credit_notes.view.lkml"
 include: "/looker/views/core/*/*dim_legal_entity.view.lkml"
 include: "/looker/views/core/*/*dim_organization.view.lkml"
 include: "/looker/views/core/*/*dim_organization_profiles.view.lkml"
@@ -2318,6 +2319,14 @@ explore: prepaid_billing_client_contracts {
 
 explore: fact_paygroup_invoices {
   label: "Paygroup Invoices"
+  view_label: "» Paygroup Invoices"
+  join: dim_credit_notes {
+    from: dim_credit_notes
+    view_label: "Credit Notes"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_paygroup_invoices.invoice_id} = ${dim_credit_notes.refund_for} ;;
+  }
 }
 
 explore: contract_movements_monthly {

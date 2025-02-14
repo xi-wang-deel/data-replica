@@ -339,6 +339,12 @@ view: dim_child_invoices {
     description: "Invoice Domain - invoice attribution to a product"
   }
 
+  dimension: invoice_pdf_document_label {
+    type: string
+    sql: ${TABLE}.invoice_pdf_document_label ;;
+    description: "The document label id that is displayed on the invoice PDF, in the format 'INV-XXXX-XXXXXX'"
+  }
+
   dimension: shield_exchange_fee {
     type: number
     sql: ${TABLE}.shield_exchange_fee ;;
