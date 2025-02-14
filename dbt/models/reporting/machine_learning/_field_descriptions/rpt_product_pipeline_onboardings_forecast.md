@@ -29,5 +29,5 @@ Boolean of whether or not onboarding project is for a new entity
 {% enddocs %}
 
 {% docs rpt_product_pipeline_onboardings_forecast__coalesced_go_live_date %}
-Coalesce of gainsight actual go live date, gainsight planned go live date and salesforce go live date
+Coalesce of gainsight actual go live date corrected, gainsight current expected go live date and salesforce go live date
 {% enddocs %}
