@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: int_hubspot_list_memberships_events
+    config:
+      group: marketing
+    description: |
+      Table stores data of the members of the contact lists.
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_hubspot_list_memberships_events_unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: list_id
+        description: |
+          {{ doc("stg_hubspot_deel__lists_list_id") }}
+
+      - name: hubspot_id
+        description: |
+          {{ doc("stg_hubspot_deel__contacts_hubspot_id") }}
+
+      - name: event_at
+        description: |
+          {{ doc("stg_hubspot_deel__list_memberships_added_at") }}
+
+      - name: event_label
+        description: |
+          {{ doc("stg_hubspot_deel__lists_list_name") }}
+
+      - name: event_action
+        description: |
+          {{ doc("int_hubspot_list_memberships_events_unique_key_event_action") }}
+
+      - name: event_category
+        description: |
+          {{ doc("int_hubspot_list_memberships_events_unique_key_event_category") }}

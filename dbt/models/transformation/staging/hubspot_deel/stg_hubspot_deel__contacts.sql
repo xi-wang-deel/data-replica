@@ -11,20 +11,15 @@
 with final as (
     select
         -- IDs
-        id as hubspot_id,
-        nullif(property_salesforcecontactid, '') as salesforce_contact_id,
-        nullif(property_salesforceleadid, '') as salesforce_lead_id,
-        {{ dbt_utils.generate_surrogate_key(['salesforce_contact_id', 'salesforce_lead_id']) }} as account_user_id,
+        objectid as hubspot_id,
 
         -- Strings
-        property_inbound_product_s_interest as products_of_interest,
-        lower(property_lead_source_v_2) as lead_source,
+        property_email as email,
 
         -- Timestamps
         property_createdate as created_at,
         property_lastmodifieddate as last_modified_at
-    from {{ source('hubspot_deel', 'contact') }}
-    where _fivetran_deleted = false
-    )
+    from {{ source('hubspot_deel_data_share', 'objects_contacts') }}
+)
 
 select * from final

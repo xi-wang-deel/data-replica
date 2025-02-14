@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: stg_hubspot_deel__marketing_events_attendances
+    config:
+      group: marketing
+    description: |
+      Table storing data related Deel Webinar attendance and registrations.
+    columns:
+      - name: attendance_id
+        description: |
+          {{ doc("stg_hubspot_deel__marketing_events_attendances_attendance_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: event_attendance_status
+        description: |
+          {{ doc("stg_hubspot_deel__marketing_events_attendances_event_attendance_status") }}
+      
+      - name: event_attended_at
+        description: |
+          {{ doc("stg_hubspot_deel__marketing_events_attendances_event_attended_at") }}
+
+      - name: event_label
+        description: |
+          {{ doc("stg_hubspot_deel__marketing_events_attendances_event_label") }}

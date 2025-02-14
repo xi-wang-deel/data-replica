@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: stg_hubspot_deel__form_submissions
+    config:
+      group: marketing
+    description: |
+      Table storing form submission data of contacts.
+    columns:
+      - name: form_submission_id
+        description: |
+          {{ doc("stg_hubspot_deel__form_submissions_form_submission_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: form_id
+        description: |
+          {{ doc("stg_hubspot_deel__forms_form_id") }}
+
+      - name: utm_medium
+        description: |
+          {{ doc("stg_hubspot_deel__form_submissions_utm_medium") }}
+
+      - name: funnel_type
+        description: |
+          {{ doc("stg_hubspot_deel__form_submissions_funnel_type") }}
+
+      - name: lead_source_detail
+        description: |
+          {{ doc("stg_hubspot_deel__form_submissions_lead_source_detail") }}
+
+      - name: form_submitted_at
+        description: |
+          {{ doc("stg_hubspot_deel__form_submissions_form_submitted_at") }}

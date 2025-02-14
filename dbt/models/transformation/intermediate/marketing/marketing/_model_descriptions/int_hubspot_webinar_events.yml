@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: int_hubspot_webinar_events
+    config:
+      group: marketing
+    description: |
+      Table storing Deel webinars attendance and registration events.
+    columns:
+      - name: attendance_id
+        description: |
+          {{ doc("stg_hubspot_deel__marketing_events_attendances_attendance_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: hubspot_id
+        description: |
+          {{ doc("stg_hubspot_deel__contacts_hubspot_id") }}
+        data_tests:
+         - not_null
+
+      - name: event_category
+        description: |
+          {{ doc("int_hubspot_webinar_events_event_category") }}
+
+      - name: event_action
+        description: |
+          {{ doc("int_hubspot_webinar_events_event_action") }}
+
+      - name: event_at
+        description: |
+          {{ doc("stg_hubspot_deel__marketing_events_attendances_event_attended_at") }}
+
+      - name: event_label
+        description: |
+          {{ doc("stg_hubspot_deel__marketing_events_attendances_event_label") }}

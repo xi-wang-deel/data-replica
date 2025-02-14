@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: int_hubspot_form_submission_events
+    config:
+      group: marketing
+    description: |
+      Table mapping and storing form submission events.
+    columns:
+      - name: form_submission_id
+        description: |
+          {{ doc("stg_hubspot_deel__form_submissions_form_submission_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: hubspot_id
+        description: |
+          {{ doc("stg_hubspot_deel__contacts_hubspot_id") }}
+        data_tests:
+         - not_null
+
+      - name: event_at
+        description: |
+          {{ doc("stg_hubspot_deel__form_submissions_form_submitted_at") }}
+
+      - name: event_category
+        description: |
+          {{ doc("int_hubspot_form_submission_events_event_category") }}
+
+      - name: event_action
+        description: |
+          {{ doc("int_hubspot_form_submission_events_event_action") }}
+
+      - name: event_label
+        description: |
+          {{ doc("stg_hubspot_deel__forms_form_name") }}

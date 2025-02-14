@@ -1,0 +1,33 @@
+version: 2
+
+
+models:
+ - name: stg_hubspot_deel__marketing_events
+   config:
+     group: marketing
+   description: |
+     Table storing Deel and Partner marketing event attendance and registration records.
+   
+   columns:
+     - name: event_id
+       description: |
+         {{ doc("stg_hubspot_deel__marketing_events_event_id") }}
+       data_tests:
+         - unique
+         - not_null
+
+     - name: event_status
+       description: |
+         {{ doc("stg_hubspot_deel__marketing_events_event_status") }}
+
+     - name: event_name
+       description: |
+         {{ doc("stg_hubspot_deel__marketing_events_event_name") }}
+
+     - name: event_engagement_leve
+       description: |
+         {{ doc("stg_hubspot_deel__marketing_events_event_engagement_level") }}
+
+     - name: event_at
+       description: |
+         {{ doc("stg_hubspot_deel__marketing_events_event_at") }}

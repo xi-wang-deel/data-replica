@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: stg_hubspot_deel__marketing_events_attendances_to_contacts
+    config:
+      group: marketing
+    description: |
+      Table maps form submission to contacts.
+    columns:
+      - name: attendance_id
+        description: |
+          {{ doc("stg_hubspot_deel__marketing_events_attendances_attendance_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: hubspot_id
+        description: |
+          {{ doc("stg_hubspot_deel__contacts_hubspot_id") }}
+        data_tests:
+         - not_null

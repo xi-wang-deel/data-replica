@@ -1,15 +1,27 @@
 version: 2
 
 sources:
-  - name: hubspot_deel
-    schema: hubspot
-    database: RAW
+  - name: hubspot_deel_data_share
+    schema: v2_live
+    database: HUBSPOT_RAW_EVENTS_DATA_SHARE
     tables:
-      - name: contact
-      - name: contact_list
-      - name: contact_list_member
-      - name: contact_form_submission
-      - name: event
-      - name: ze_session
-      - name: ze_session_to_contact
-      - name: custom_event
+      - name: objects_contacts
+      - name: objects_form_submissions
+      - name: associations_form_submissions_to_contacts
+      - name: objects_marketing_event_attendances
+      - name: associations_marketing_event_attendances_to_contacts
+      - name: objects_forms
+      - name: lists
+      - name: list_memberships
+      - name: objects_marketing_events
+      - name: associations_marketing_events_to_contacts
+      - name: objects_marketing_emails
+      - name: events_hs_scheduled_email_v2
+      - name: events_mta_delivered_email_v2
+      - name: events_opened_email_v2
+      - name: events_clicked_link_in_email_v2
+      - name: events_reported_spam_email_v2
+      - name: events_mta_bounced_email_v2
+      - name: events_updated_email_subscription_status_v2
+    freshness:
+      warn_after: { count: 24, period: hour }

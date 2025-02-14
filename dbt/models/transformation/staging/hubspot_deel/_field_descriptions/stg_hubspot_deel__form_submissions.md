@@ -1,0 +1,21 @@
+# stg_hubspot_deel__form_submissions
+
+{% docs stg_hubspot_deel__form_submissions_form_submission_id %}
+Unique identifier for the form submission event.
+{% enddocs %}
+
+{% docs stg_hubspot_deel__form_submissions_utm_medium %}
+The medium of the UTM parameters associated with the form submission.
+{% enddocs %}
+
+{% docs stg_hubspot_deel__form_submissions_funnel_type %}
+The type of funnel the form submission of content download is associated with.
+{% enddocs %}
+
+{% docs stg_hubspot_deel__form_submissions_lead_source_detail %}
+The lead source of the form submission.
+{% enddocs %}
+
+{% docs stg_hubspot_deel__form_submissions_form_submitted_at %}
+Timestamp when the form was submitted.
+{% enddocs %}

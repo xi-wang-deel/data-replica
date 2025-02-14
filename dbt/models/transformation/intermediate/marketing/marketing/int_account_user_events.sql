@@ -27,48 +27,40 @@ amplitude_sessions as (
         {{ dbt_utils.generate_surrogate_key(['utm_medium', 'false', 'false']) }} as marketing_program_unique_key
     from {{ ref('int_amplitude_sessions') }}
     {% if is_incremental() %}
-        where session_started_at > (select max(event_at) from {{ this }}) -- noqa
+        where session_started_at > dateadd(day, -1, (select max(event_at) from {{ this }})) -- noqa
     {% endif %}
 ),
 
 hubspot_form_submissions as (
-    select * from {{ ref('stg_hubspot_deel__contact_form_submissions') }}
-    -- only the form submissions with events we are interested
-    where form_event_category is not null
-    {% if is_incremental() %}
-        and form_submitted_at > (select max(event_at) from {{ this }}) -- noqa
-    {% endif %}
-),
-
-hubspot_lists as (
-    select * from {{ ref('stg_hubspot_deel__contact_lists') }}
-    -- only the lists with events we are interested
-    where contact_list_event_action = 'list_uploaded'
-),
-
-hubspot_list_membership as (
-    select * from {{ ref('stg_hubspot_deel__contact_list_members') }}
-    {% if is_incremental() %}
-        where contact_added_at > (select max(event_at) from {{ this }}) -- noqa
-    {% endif %}
-),
-
-hubspot_zoom_sessions as (
-    select * from {{ ref('stg_hubspot_deel__zoom_event_sessions') }}
-    {% if is_incremental() %}
-        where zoom_session_created_at > (select max(event_at) from {{ this }}) -- noqa
-    {% endif %}
-),
-
-hubspot_zoom_session_contact as (
-    select * from {{ ref('stg_hubspot_deel__zoom_event_session_to_contact') }}
-),
-
-hubspot_custom_events as (
-    select * from {{ ref('stg_hubspot_deel__custom_events') }}
+    select * from {{ ref('int_hubspot_form_submission_events') }}
     where event_action is not null
     {% if is_incremental() %}
-        and event_at > (select max(event_at) from {{ this }}) -- noqa
+        and event_at > dateadd(day, -1, (select max(event_at) from {{ this }})) -- noqa
+    {% endif %}
+),
+
+hubspot_list_memberships as (
+    select * from {{ ref('int_hubspot_list_memberships_events') }}
+    where event_action is not null
+    {% if is_incremental() %}
+        and event_at > dateadd(day, -1, (select max(event_at) from {{ this }})) -- noqa
+    {% endif %}
+),
+
+-- Deel webinars attendance and registration events
+hubspot_deel_webinar_events as (
+    select * from {{ ref('int_hubspot_webinar_events') }}
+    where event_action is not null
+    {% if is_incremental() %}
+        and event_at > dateadd(day, -1, (select max(event_at) from {{ this }})) -- noqa
+    {% endif %}
+),
+
+hubspot_marketing_events as (
+    select * from {{ ref('int_hubspot_marketing_events') }}
+    where event_action is not null
+    {% if is_incremental() %}
+        and event_at > dateadd(day, -1, (select max(event_at) from {{ this }})) -- noqa
     {% endif %}
 ),
 
@@ -110,49 +102,45 @@ paid_ad_click_events as (
 form_submission_events as (
     select
         hubspot_id,
-        form_event_category as event_category,
-        form_event_action as event_action,
-        form_submitted_at as event_at,
-        form_title as event_label,
+        event_category,
+        event_action,
+        event_at,
+        event_label,
         null as event_engagement_level
     from hubspot_form_submissions
 ),
 
 list_membership_events as (
     select
-        lm.hubspot_id,
-        l.contact_list_event_category as event_category,
-        l.contact_list_event_action as event_action,
-        lm.contact_added_at as event_at,
-        l.contact_list_name as event_label,
+        hubspot_id,
+        event_category,
+        event_action,
+        event_at,
+        event_label,
         null as event_engagement_level
-    from hubspot_lists as l
-        inner join hubspot_list_membership as lm
-            on l.contact_list_id = lm.contact_list_id
+    from hubspot_list_memberships
 ),
 
-zoom_events as (
-    select
-        zsc.hubspot_id,
-        zs.zoom_session_type as event_category,
-        'event_attended' as event_action,
-        zs.zoom_session_created_at as event_at,
-        zs.zoom_session_name as event_label,
-        null as event_engagement_level
-    from hubspot_zoom_sessions as zs
-        left join hubspot_zoom_session_contact as zsc
-            on zsc.zoom_session_id = zs.zoom_session_id
-),
-
-custom_events as (
+deel_webinar_events as (
     select
         hubspot_id,
         event_category,
         event_action,
         event_at,
-        page_title as event_label,
+        event_label,
+        null as event_engagement_level
+    from hubspot_deel_webinar_events
+),
+
+marketing_events as (
+    select
+        hubspot_id,
+        event_category,
+        event_action,
+        event_at,
+        event_label,
         event_engagement_level
-    from hubspot_custom_events
+    from hubspot_marketing_events
 ),
 
 hubspot_events as (
@@ -164,11 +152,11 @@ hubspot_events as (
 
     union all
 
-    select * from zoom_events
+    select * from deel_webinar_events
 
     union all
 
-    select * from custom_events
+    select * from marketing_events
 ),
 
 hubspot_events_with_account_users as (

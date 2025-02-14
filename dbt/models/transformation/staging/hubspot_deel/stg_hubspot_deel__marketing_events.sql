@@ -1,0 +1,27 @@
+-- stg_hubspot_deel__marketing_events
+
+{{ config(
+   materialized = 'view',
+   schema = 'hubspot_deel',
+   tags = ['salesforce']
+ )
+}}
+
+
+with final as (
+    select
+        -- IDs
+        objectid as event_id,
+
+        -- Strings
+        lower(property_event_status) as event_status,
+        lower(property_event_name) as event_name,
+        lower(property_engagement_level) as event_engagement_level,
+        lower(property_event_type) as event_type,
+
+       -- Timestamps
+       property_occured_at::timestamp as event_at
+   from {{ source('hubspot_deel_data_share', 'objects_marketing_events') }}
+)
+
+select * from final

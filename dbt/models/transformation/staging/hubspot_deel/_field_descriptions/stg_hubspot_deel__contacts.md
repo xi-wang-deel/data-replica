@@ -4,24 +4,8 @@
 The unique identifier of Hubspot contacts and functions as the row-level primary key.
 {% enddocs %}
 
-{% docs stg_hubspot_deel__contacts_salesforce_contact_id %}
-The unique identifier for the corresponding contact in Salesforce.
-{% enddocs %}
-
-{% docs stg_hubspot_deel__contacts_salesforce_lead_id %}
-The unique identifier for the corresponding lead in Salesforce.
-{% enddocs %}
-
-{% docs stg_hubspot_deel__contacts_account_user_id %}
-The surrogate key based on salesforce contact id | salesforce lead id
-{% enddocs %}
-
-{% docs stg_hubspot_deel__contacts_products_of_interest %}
-The products that the contact has expressed interest in, as recorded in Hubspot.
-{% enddocs %}
-
-{% docs stg_hubspot_deel__contacts_lead_source %}
-The source from which the lead was generated, normalized to lowercase.
+{% docs stg_hubspot_deel__contacts_email %}
+The email address of the contact.
 {% enddocs %}
 
 {% docs stg_hubspot_deel__contacts_created_at %}

@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: stg_hubspot_deel__list_memberships
+    config:
+      group: marketing
+    description: |
+      Table stores data of the members of the contact lists.
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_hubspot_deel__lists_unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: list_id
+        description: |
+          {{ doc("stg_hubspot_deel__lists_list_id") }}
+
+      - name: hubspot_id
+        description: |
+          {{ doc("stg_hubspot_deel__contacts_hubspot_id") }}
+
+      - name: added_at
+        description: |
+          {{ doc("stg_hubspot_deel__list_memberships_added_at") }}
