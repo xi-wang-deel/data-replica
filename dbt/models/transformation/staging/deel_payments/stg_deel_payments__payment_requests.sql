@@ -16,9 +16,9 @@ with final as (
         payment_package_id,
         beneficiary_id,
         method_uuid,
-        aggregated_to
+        aggregated_to,
         -- Strings
-            as method_client_ref,
+        method_client_ref,
         source_country,
         currency,
         status,
@@ -27,17 +27,16 @@ with final as (
         -- Numerics
         amount,
         -- Booleans
-        is_aggregated
-
+        is_aggregated,
         -- Dates
 
         -- Timestamps
-            as due_date,
+        due_date,
         created_at,
         updated_at,
-        _fivetran_synced
+        _fivetran_synced,
         -- Semi-structured data
-            as data
+        data
 
     from {{ source('deel_payments', 'payment_requests') }}
     where
