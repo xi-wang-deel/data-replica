@@ -75,8 +75,8 @@
             int_contracts.termination_created_at as created_at,
             peo_contracts.is_sensitive
         from {{ ref('int_contracts') }} as int_contracts
-        left join {{ ref('int_peo_contracts') }} as peo_contracts
-            on int_contracts.contract_id = peo_contracts.contract_id
+            left join {{ ref('int_peo_contracts') }} as peo_contracts
+                on int_contracts.contract_id = peo_contracts.contract_id
         where
             int_contracts.contract_type_main = 'ic'
             and int_contracts.termination_id is not null
@@ -325,8 +325,8 @@
             payroll_settings.deactivated_at::date as deactivated_date,
             payroll_settings.live_entities_at_deactivation
         from {{ ref('dim_gp_entities') }} as gp_entities
-        left join {{ ref('dim_payroll_settings') }} as payroll_settings
-            on gp_entities.payroll_legal_entity_id = payroll_settings.payroll_legal_entity_id
+            left join {{ ref('dim_payroll_settings') }} as payroll_settings
+                on gp_entities.payroll_legal_entity_id = payroll_settings.payroll_legal_entity_id
         where
             gp_entities.is_gp_hard_churn = true -- GP entity that hasn't approved their payroll for two consecutive months or is deactivated
             and gp_entities.is_payroll_entity_setting_active = true -- GP entity not deactivated
@@ -334,7 +334,7 @@
             and gp_entities.has_embedded_payroll_enabled = false
             and gp_entities.is_soft_gp_enabled = false
         -- taking only the latest deactivation event per payroll_legal_entity_id
-        qualify(row_number() over(partition by payroll_settings.payroll_legal_entity_id order by payroll_settings.deactivated_at desc)) = 1
+        qualify (row_number() over (partition by payroll_settings.payroll_legal_entity_id order by payroll_settings.deactivated_at desc)) = 1
     ),
 
     deel_ai_1_star_rating as (
@@ -447,6 +447,34 @@
             and pc.has_payment_milestone_overdue = true
             and ent.is_payroll_entity_setting_active = true
         group by all
+    ),
+
+    zendesk_tickets as (
+        select
+            -- Primary Key
+            tickets.ticket_id,
+            -- IDs
+            tickets.organization_id,
+            tickets.ticket_linked_organization_id,
+            (replace(tickets.created_at::date, '-') || tickets.ticket_id)::int as tech_id,
+            -- Strings
+            tickets.subject,
+            tickets.description,
+            tickets.recipient_email,
+            tickets.all_comments_list,
+            requester.email as requester_email,
+            assignee.email as assignee_email,
+            -- Booleans
+            tickets.inbound_or_outbound,
+            -- Timestamps
+            tickets.created_at,
+            tickets.last_comment_created_at,
+            tickets.updated_at as last_updated_at
+        from {{ ref('zendesk_support_deel__tickets') }} as tickets
+            left join {{ ref('zendesk_support_deel__users') }} as requester
+                on tickets.requester_id = requester.user_id
+            left join {{ ref('zendesk_support_deel__users') }} as assignee
+                on tickets.assignee_id = assignee.user_id
     ),
     -----------------------
     -----------------------
@@ -1130,6 +1158,32 @@
                 'Expected Payment Receipt Date', expected_payment_receipt_date
             ) as meta_data
         from gp_entities_payment_receipt_milestone_overdue
+
+        union all
+
+        select
+            'Zendesk Ticket' as event,
+            created_at as timestamp,
+            organization_id,
+            null as profile_id,
+            tech_id,
+            null as events_count,
+            'https://admin.deel.network/organizations/' || organization_id || '/overview' as admin_link,
+            object_construct(
+                'Ticket ID', ticket_id,
+                'Subject', subject,
+                'Description', description,
+                'Recipient Email', recipient_email,
+                'Created at', created_at,
+                'Ticket Linked Organization ID', ticket_linked_organization_id,
+                'Last Updated at', last_updated_at,
+                'All Comments List', all_comments_list,
+                'Last Comment Created at', last_comment_created_at,
+                'Inbound or Outbound', inbound_or_outbound,
+                'Requester Email', requester_email,
+                'Assignee Email', assignee_email
+            ) as meta_data
+        from zendesk_tickets
     )
 
     select
