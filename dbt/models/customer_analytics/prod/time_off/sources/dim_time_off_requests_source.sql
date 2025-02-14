@@ -14,6 +14,11 @@ with timeoffs as (
     from {{ ref('stg_deel_time_off__time_offs') }}
 ),
 
+timeoff_policies as (
+    select *
+    from {{ ref('stg_deel_time_off__policies') }}
+),
+
 time_off_profiles as (
     select
         time_off_profile_id,
@@ -97,6 +102,11 @@ final as (
         types.time_off_type,
         timeoffs.start_date,
         timeoffs.end_date,
+        tp.name as policy_name,
+        tp.entitlement_unit,
+        tp.balance_tracking_type,
+        tp.tracking_cadence,
+        tp.tracking_unit,
         case
             when eor.deel_people_id is not null then null
             else timeoffs.status
@@ -122,6 +132,8 @@ final as (
             on timeoffs.recipient_profile_id = recipient.time_off_profile_id
         left join time_off_types as types
             on timeoffs.time_off_type_id = types.id
+        left join timeoff_policies as tp
+            on types.policy_id = tp.policy_id
         left join timeoff_last_approved_at as approved_at
             on timeoffs.time_off_id = approved_at.time_off_id
         left join time_off_approval_object as approvals
@@ -131,10 +143,11 @@ final as (
         left join hris_profiles as recipient_hris
             on recipient.hris_profile_id = recipient_hris.hris_profile_oid
         left join organizations as orgs
-            on requestor_hris.organization_id = orgs.organization_id
+            on coalesce(requestor_hris.organization_id, recipient_hris.organization_id) = orgs.organization_id
         left join eor_contracts as eor
             on requestor_hris.hris_profile_oid = eor.deel_people_id
 )
 
 select *
 from final
+where organization_id is not null

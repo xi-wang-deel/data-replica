@@ -57,3 +57,22 @@ JSON Object with an array for each Time Off Approval record with the ID, Status,
 NULL for EOR employees.
 {% enddocs %}
 
+{% docs dim_time_off_requests_source__policy_name %}
+Type of Time Off Policy related to this Time Off request
+{% enddocs %}
+
+{% docs dim_time_off_requests_source__entitlement_unit %}
+The unit that the amount of Time off is denominated in. For example Business Day, Hour, Minute, etc. 
+{% enddocs %}
+
+{% docs dim_time_off_requests_source__balance_tracking_type %}
+The way that the time off balance is tracked by the Employer. For example, inflexible, flexible - no limit, flexible_up_to_yearly_allowance, etc
+{% enddocs %}
+
+{% docs dim_time_off_requests_source__tracking_cadence %}
+The cadence that a unit of time off is tracked. For example, a fixed day.
+{% enddocs %}
+
+{% docs dim_time_off_requests_source__tracking_unit %}
+The tracking unit for time off. Typically, the value is null or a YEAR.
+{% enddocs %}

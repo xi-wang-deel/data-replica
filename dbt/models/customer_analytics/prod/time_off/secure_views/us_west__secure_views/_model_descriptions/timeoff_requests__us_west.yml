@@ -72,3 +72,23 @@ models:
       - name: approval_details
         description: |
           {{ doc("dim_time_off_requests_source__approval_details") }}
+
+      - name: policy_name
+        description: |
+            {{ doc("dim_time_off_requests_source__policy_name") }}
+
+      - name: entitlement_unit
+        description: |
+            {{ doc("dim_time_off_requests_source__entitlement_unit") }}
+
+      - name: balance_tracking_type
+        description: |
+            {{ doc("dim_time_off_requests_source__balance_tracking_type") }}
+
+      - name: tracking_cadence
+        description: |
+            {{ doc("dim_time_off_requests_source__tracking_cadence") }}
+
+      - name: tracking_unit
+        description: |
+            {{ doc("dim_time_off_requests_source__tracking_unit") }}
