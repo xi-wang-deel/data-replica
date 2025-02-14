@@ -14,7 +14,7 @@ from airflow.utils.decorators import apply_defaults
 from deel_custom_packages.utils.airflow_utils import is_prod
 from deel_custom_packages.utils.aws_utils import aws_secret
 from deel_custom_packages.utils.os_utils import OSUtils
-from deel_custom_packages.utils.slack_utils import slack
+# from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.snowflake_utils import snowflake_connection
 
 log = logging.getLogger("airflow.task")
@@ -173,7 +173,7 @@ class SnowflakeToSalesforceOperator(BaseOperator):
             cursor = conn.cursor()
             cursor.execute(snowflake_query)
             rows = cursor.fetchall()
-            columns = [col[0] for col in cursor.description]
+            columns = [col[0].replace("____", ".") for col in cursor.description]
             cursor.execute(last_update_query)
             latest_update = cursor.fetchall()
         return columns, rows, latest_update[0][0]
@@ -402,6 +402,8 @@ class SnowflakeToSalesforceOperator(BaseOperator):
             # Create a Salesforce Bulk Job
             job_id = self.create_bulk_job(access_token, instance_url, bulk_operation)
 
+            access_token, instance_url = self.authenticate_salesforce()
+
             # Upload CSV files to Salesforce
             self.upload_csv(access_token, instance_url, job_id, csv_file)
             OSUtils.remove_file(csv_file)
@@ -449,10 +451,11 @@ class SnowflakeToSalesforceOperator(BaseOperator):
                         f"*Object:* {self.salesforce_object}\n"
                         f"*Debug Query:* ```{query}"
                     )
-                    slack.send_message(
-                        message=slack_message,
-                        context=context,
-                    )
+                    log.info(slack_message)
+                    # slack.send_message(
+                    #     message=slack_message,
+                    #     context=context,
+                    # )
 
             else:
                 error_message = f"""Salesforce job failed with status: {status}

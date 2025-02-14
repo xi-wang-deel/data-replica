@@ -21,7 +21,7 @@ default_args = {
     "depends_on_past": False,
     "start_date": datetime(2024, 10, 25),
     "on_failure_callback": slack.send_dag_failure_alert,
-    "retries": 4,
+    "retries": 2,
     "params": {
         "salesforce_objects": [obj for obj in MODELS_CONFIG.keys()],
         "full_refresh": False,
@@ -40,7 +40,7 @@ def skip_task(sf_object, context):
 
 @dag(
     dag_id=get_current_folder_name(),  # ingest_salesforce
-    schedule_interval="@daily" if is_prod() else None,
+    schedule_interval="0 */8 * * *" if is_prod() else None,
     user_defined_macros={
         "is_prod": is_prod,
     },
