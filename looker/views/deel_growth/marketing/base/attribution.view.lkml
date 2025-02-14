@@ -205,7 +205,7 @@ view: attribution {
     dimension: utm_place {
       group_label: "UTM Parameters"
       type: string
-      sql: ${TABLE}."UTM_PLACE");;
+      sql: lower(${TABLE}."UTM_PLACE");;
     }
 
     dimension: referrer {

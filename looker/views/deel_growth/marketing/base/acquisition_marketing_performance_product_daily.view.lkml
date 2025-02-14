@@ -443,16 +443,6 @@ view: acquisition_marketing_performance_product_daily {
     value_format_name: usd_0
   }
 
-
-  measure: prospects {
-    type: sum
-    group_label: "Conversions"
-    label: "# Prospects"
-    sql: ${TABLE}.prospects ;;
-    description: "Total number of prospects."
-    value_format_name: decimal_0
-  }
-
   measure: prospects_sales_working {
     type: sum
     group_label: "Conversions"
