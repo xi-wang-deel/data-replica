@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: data_payroll_on_call_schedule
+    config:
+      group: payroll
+    description: |
+      Alert to send weekly the on-call data person in #data-payroll channel
+    columns:
+      - name: message
+        description: |
+          {{ doc("data_payroll_on_call_schedule__message") }}

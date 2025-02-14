@@ -853,3 +853,12 @@
   channel: C084VLQDJ4R
   message: None
   model: alert_centralized_payroll_reporting
+
+- name: data_payroll_on_call_schedule
+  owner: payroll
+  type: query_output_to_message
+  schedule_interval: '0 7 * * 1'
+  channel: C05BGTUMZ9Q
+  message: None
+  model: data_payroll_on_call_schedule
+  dbt_command: "dbt seed --full-refresh -s data_payroll_oncall_schedule"

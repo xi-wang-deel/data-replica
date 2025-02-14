@@ -1,0 +1,52 @@
+week_of_the_year,week_start_date,week_end_date,name,email,slack_user_id,gmt_side
+4,2025-01-20,2025-01-24,Aleksandra Plentsova,aleksandra.plentsova@deel.com,U06DY7EEXSN,plus
+5,2025-01-27,2025-01-31,Joao Pedro Ducatti,joaopedro.ducatti@deel.com,U05H5BBV8H2,minus
+6,2025-02-03,2025-02-07,Xuan Lam Dinh,xuan.dinh@deel.com,U0642QKH1Q8,minus
+7,2025-02-10,2025-02-14,Aleksandra Plentsova,aleksandra.plentsova@deel.com,U06DY7EEXSN,plus
+8,2025-02-17,2025-02-21,Joao Pedro Ducatti,joaopedro.ducatti@deel.com,U05H5BBV8H2,minus
+9,2025-02-24,2025-02-28,Xuan Lam Dinh,xuan.dinh@deel.com,U0642QKH1Q8,minus
+10,2025-03-03,2025-03-07,Isabel Rojas,isabel.rojas@deel.com,U0884EGJLDN,plus
+11,2025-03-10,2025-03-14,Aleksandra Plentsova,aleksandra.plentsova@deel.com,U06DY7EEXSN,plus
+12,2025-03-17,2025-03-21,Joao Pedro Ducatti,joaopedro.ducatti@deel.com,U05H5BBV8H2,minus
+13,2025-03-24,2025-03-28,Xuan Lam Dinh,xuan.dinh@deel.com,U0642QKH1Q8,minus
+14,2025-03-31,2025-04-04,Isabel Rojas,isabel.rojas@deel.com,U0884EGJLDN,plus
+15,2025-04-07,2025-04-11,Aleksandra Plentsova,aleksandra.plentsova@deel.com,U06DY7EEXSN,plus
+16,2025-04-14,2025-04-18,Joao Pedro Ducatti,joaopedro.ducatti@deel.com,U05H5BBV8H2,minus
+17,2025-04-21,2025-04-25,Xuan Lam Dinh,xuan.dinh@deel.com,U0642QKH1Q8,minus
+18,2025-04-28,2025-05-02,Isabel Rojas,isabel.rojas@deel.com,U0884EGJLDN,plus
+19,2025-05-05,2025-05-09,Aleksandra Plentsova,aleksandra.plentsova@deel.com,U06DY7EEXSN,plus
+20,2025-05-12,2025-05-16,Joao Pedro Ducatti,joaopedro.ducatti@deel.com,U05H5BBV8H2,minus
+21,2025-05-19,2025-05-23,Xuan Lam Dinh,xuan.dinh@deel.com,U0642QKH1Q8,minus
+22,2025-05-26,2025-05-30,Isabel Rojas,isabel.rojas@deel.com,U0884EGJLDN,plus
+23,2025-06-02,2025-06-06,Aleksandra Plentsova,aleksandra.plentsova@deel.com,U06DY7EEXSN,plus
+24,2025-06-09,2025-06-13,Joao Pedro Ducatti,joaopedro.ducatti@deel.com,U05H5BBV8H2,minus
+25,2025-06-16,2025-06-20,Xuan Lam Dinh,xuan.dinh@deel.com,U0642QKH1Q8,minus
+26,2025-06-23,2025-06-27,Isabel Rojas,isabel.rojas@deel.com,U0884EGJLDN,plus
+24,2025-06-30,2025-07-04,Aleksandra Plentsova,aleksandra.plentsova@deel.com,U06DY7EEXSN,plus
+25,2025-07-07,2025-07-11,Joao Pedro Ducatti,joaopedro.ducatti@deel.com,U05H5BBV8H2,minus
+26,2025-07-14,2025-07-18,Xuan Lam Dinh,xuan.dinh@deel.com,U0642QKH1Q8,minus
+27,2025-07-21,2025-07-25,Isabel Rojas,isabel.rojas@deel.com,U0884EGJLDN,plus
+28,2025-07-28,2025-08-01,Aleksandra Plentsova,aleksandra.plentsova@deel.com,U06DY7EEXSN,plus
+29,2025-08-04,2025-08-08,Joao Pedro Ducatti,joaopedro.ducatti@deel.com,U05H5BBV8H2,minus
+30,2025-08-11,2025-08-15,Xuan Lam Dinh,xuan.dinh@deel.com,U0642QKH1Q8,minus
+31,2025-08-18,2025-08-22,Isabel Rojas,isabel.rojas@deel.com,U0884EGJLDN,plus
+32,2025-08-25,2025-08-29,Aleksandra Plentsova,aleksandra.plentsova@deel.com,U06DY7EEXSN,plus
+33,2025-09-01,2025-09-05,Joao Pedro Ducatti,joaopedro.ducatti@deel.com,U05H5BBV8H2,minus
+34,2025-09-08,2025-09-12,Xuan Lam Dinh,xuan.dinh@deel.com,U0642QKH1Q8,minus
+35,2025-09-15,2025-09-19,Isabel Rojas,isabel.rojas@deel.com,U0884EGJLDN,plus
+36,2025-09-22,2025-09-26,Aleksandra Plentsova,aleksandra.plentsova@deel.com,U06DY7EEXSN,plus
+37,2025-09-29,2025-10-03,Joao Pedro Ducatti,joaopedro.ducatti@deel.com,U05H5BBV8H2,minus
+38,2025-10-06,2025-10-10,Xuan Lam Dinh,xuan.dinh@deel.com,U0642QKH1Q8,minus
+39,2025-10-13,2025-10-17,Isabel Rojas,isabel.rojas@deel.com,U0884EGJLDN,plus
+40,2025-10-20,2025-10-24,Aleksandra Plentsova,aleksandra.plentsova@deel.com,U06DY7EEXSN,plus
+41,2025-10-27,2025-10-31,Joao Pedro Ducatti,joaopedro.ducatti@deel.com,U05H5BBV8H2,minus
+42,2025-11-03,2025-11-07,Xuan Lam Dinh,xuan.dinh@deel.com,U0642QKH1Q8,minus
+43,2025-11-10,2025-11-14,Isabel Rojas,isabel.rojas@deel.com,U0884EGJLDN,plus
+44,2025-11-17,2025-11-21,Aleksandra Plentsova,aleksandra.plentsova@deel.com,U06DY7EEXSN,plus
+45,2025-11-24,2025-11-28,Joao Pedro Ducatti,joaopedro.ducatti@deel.com,U05H5BBV8H2,minus
+46,2025-12-01,2025-12-05,Xuan Lam Dinh,xuan.dinh@deel.com,U0642QKH1Q8,minus
+47,2025-12-08,2025-12-12,Isabel Rojas,isabel.rojas@deel.com,U0884EGJLDN,plus
+48,2025-12-15,2025-12-19,Aleksandra Plentsova,aleksandra.plentsova@deel.com,U06DY7EEXSN,plus
+49,2025-12-22,2025-12-26,Joao Pedro Ducatti,joaopedro.ducatti@deel.com,U05H5BBV8H2,minus
+50,2025-12-29,2026-01-02,Xuan Lam Dinh,xuan.dinh@deel.com,U0642QKH1Q8,minus
+51,2026-01-05,2026-01-09,Isabel Rojas,isabel.rojas@deel.com,U0884EGJLDN,plus
