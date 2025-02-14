@@ -10,8 +10,9 @@ include: "/looker/views/ops/admin/*/*.view.lkml"
 include: "/looker/views/payroll/payroll/*/*derived_contracts_per_prm_by_entity.view.lkml"
 include: "/looker/views/payroll/payroll/*/*dim_payroll_entities.view.lkml"
 
-
 include: "/looker/views/platform/*/*fact_admin_tags.view.lkml"
+
+include: "/looker/views/connectivity/ops_connect/*/*dim_admin_profile_eor_contracts.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -101,6 +102,11 @@ explore: dim_admin_profiles {
     relationship: one_to_many
     sql_on: ${dim_admin_profiles.admin_profile_id} = ${fact_admin_skill_assignments.admin_profile_id} ;;
   }
+}
+
+explore: dim_admin_profile_eor_contracts {
+  label: "Admin Profiles EOR Contracts"
+  view_label: "Admin Profiles EOR Contracts"
 }
 
 # VALUE FORMATS
