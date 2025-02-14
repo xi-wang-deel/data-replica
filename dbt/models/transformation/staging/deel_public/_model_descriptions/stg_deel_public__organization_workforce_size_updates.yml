@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: stg_deel_public__organization_workforce_size_updates
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_public.organization_workforce_size_updates source for downstream data modeling.
+    columns:
+      - name: organization_workforce_size_update_id
+        description: |
+          {{ doc("stg_deel_public__organization_workforce_size_updates__organization_workforce_size_update_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: size
+        description: |
+          {{ doc("stg_deel_public__organization_workforce_size_updates__size") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__organization_workforce_size_updates__created_at") }}

@@ -373,3 +373,5 @@ sources:
       - name: shield_taxes
       - name: shield_au_taxes
       - name: scope_generations
+      - name: organization_workforce_sizes
+      - name: organization_workforce_size_updates
