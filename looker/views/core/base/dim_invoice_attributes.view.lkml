@@ -161,12 +161,6 @@ view: dim_invoice_attributes {
     description: "The amount of invoice paid using client balance"
   }
 
-  dimension: pdf_document_label {
-    description: "The document label id that is displayed on the invoice PDF, in the format 'INV-XXXX-XXXXXX'"
-    type: string
-    sql: ${TABLE}."INVOICE_PDF_DOCUMENT_LABEL" ;;
-  }
-
   dimension: days_since_due_date {
     type: number
     sql: ${TABLE}."DAYS_SINCE_DUE_DATE" ;;

@@ -276,6 +276,12 @@ view: fact_invoices {
     sql: ${TABLE}."INVOICE_OID" ;;
   }
 
+  dimension: pdf_document_label {
+    description: "The document label id that is displayed on the invoice PDF, in the format 'INV-XXXX-XXXXXX'"
+    type: string
+    sql: ${TABLE}."INVOICE_PDF_DOCUMENT_LABEL" ;;
+  }
+
   dimension: is_early_paid {
     description: "if invoice was early paid to contractor"
     type: yesno
