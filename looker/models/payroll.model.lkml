@@ -1217,7 +1217,12 @@ explore: fact_payroll_cycles {
     sql_on: ${fact_payroll_cycles.payroll_event_id} = ${fact_gp_payroll_event_versions.payroll_event_id} ;;
   }
 
-
+  join: fact_gp_reruns {
+    view_label: "GP Payroll Event Rerun"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_payroll_cycles.payroll_event_id} = ${fact_gp_reruns.payroll_event_id} ;;
+  }
 }
 
 explore: dim_gp_countries {
