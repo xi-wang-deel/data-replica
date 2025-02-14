@@ -1,7 +1,7 @@
 -- int_data_science_deel__product_recs.sql
 
 {{ config(
-    materialized = 'view',
+    materialized = 'table',
     schema = 'data_science',
     tags = ['ds_daily']
 ) }}
@@ -25,6 +25,9 @@ with final as (
         recommendation_score,
         iff(is_adopted = false, row_number() over (partition by organization_id, is_adopted order by recommendation_score desc), null)
             as recommendation_rank,
+        popularity_score,
+        days_since_available,
+        recency_boost_factor,
 
         -- Timestamps
         saved_at

@@ -20,6 +20,9 @@ with final as (
 
         -- Numbers
         recommendation_score,
+        popularity_score,
+        days_since_available,
+        recency_boost_factor,
 
         -- Booleans
 

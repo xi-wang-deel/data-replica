@@ -22,6 +22,9 @@ with final as (
         -- Numbers
         recommendation_score,
         recommendation_rank,
+        popularity_score,
+        days_since_available,
+        recency_boost_factor,
 
         -- Booleans
         is_adopted,

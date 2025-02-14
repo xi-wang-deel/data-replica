@@ -46,3 +46,15 @@ models:
       - name: recommendation_rank
         description: |
           {{ doc("int_data_science_deel__product_recs__recommendation_rank") }}
+
+      - name: popularity_score
+        description: |
+          {{ doc("stg_data_science_deel__product_recs__popularity_score") }}
+
+      - name: days_since_available
+        description: |
+          {{ doc("stg_data_science_deel__product_recs__days_since_available") }}
+
+      - name: recency_boost_factor
+        description: |
+          {{ doc("stg_data_science_deel__product_recs__recency_boost_factor") }}
