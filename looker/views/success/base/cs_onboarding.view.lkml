@@ -349,7 +349,7 @@
       quarter,
       year
     ]
-    sql: ${TABLE}.current_expected_go_live ;;
+    sql: ${TABLE}.current_expected_go_live_date ;;
     description: "Current expected go-live date of the success plan."
   }
 
