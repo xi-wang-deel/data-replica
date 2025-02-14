@@ -20,6 +20,8 @@ models:
       - name: organization_id
         description: |
           {{ doc("ddd_int_employment_terms__organization_uuid") }}
+        data_tests:
+          - not_null
 
       - name: contract_status
         description: |

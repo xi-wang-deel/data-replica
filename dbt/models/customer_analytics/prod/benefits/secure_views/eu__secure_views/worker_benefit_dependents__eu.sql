@@ -1,0 +1,14 @@
+-- worker_benefit_dependents__eu.sql
+
+{{
+  config(
+    materialized = 'view',
+    database = env_var('SNOWFLAKE_CUSTOMER_ANALYTICS_REPORTING_DB'),
+    schema = 'benefits_eu',
+    tags = ['ddd'],
+    secure = True,
+    alias = 'worker_benefit_dependents'
+    )
+}}
+
+{{ ddd_secure_view_by_organization('subset__eu__fact_worker_benefit_dependents') }}

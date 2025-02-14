@@ -1,4 +1,4 @@
--- dim_immigration_cases.sql
+-- dim_immigration_cases_source.sql
 
 {{
   config(

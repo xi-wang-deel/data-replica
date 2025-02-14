@@ -6,7 +6,7 @@ models:
       group: data_platform
     description:  |
 
-      Data on Benefits each worker is enrolled to and their corresponding details (contributions, dependents, etc).
+      Data on Benefits each worker is enrolled to and their corresponding details (employee contributions, client contributions, etc).
       Shows only currently-enrolled benefits.
 
     columns:

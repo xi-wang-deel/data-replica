@@ -1,4 +1,4 @@
--- dim_equity.sql
+-- dim_equity_source.sql
 
 {{
   config(

@@ -1,0 +1,13 @@
+-- subset__eu__dim_equity.sql
+
+{{
+  config(
+    materialized = 'table',
+    database = env_var('SNOWFLAKE_CUSTOMER_ANALYTICS_REPORTING_DB'),
+    schema = 'ddd_equity',
+    tags = ['ddd', 'ddd_subset'],
+    )
+}}
+
+
+{{ dynamic_table_secure_filter('dim_equity_source', 'eu-west') }}

@@ -1,0 +1,147 @@
+version: 2
+
+models:
+  - name: worker_benefit_dependents
+    config:
+      group: data_platform
+    description:  |
+
+      Data on Benefits each worker is enrolled to and their corresponding details (employee contributions, client contributions, etc).
+      Shows only currently-enrolled benefits.
+
+    columns:
+
+      - name: unique_key
+        description: |
+          {{ doc("fact_worker_benefit_dependents_source__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: benefit_id
+        description: |
+          {{ doc("ddd_int_worker_benefits__benefit_id") }}
+        data_tests:
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("ddd_int_employment_terms__contract_oid") }}
+
+      - name: deel_people_id
+        description: |
+          {{ doc("ddd_int_employment_terms__deel_people_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("ddd_int_employment_terms__organization_uuid") }}
+        data_tests:
+          - not_null
+
+      - name: currency
+        description: |
+          {{ doc("ddd_int_employment_terms__compensation_currency") }}
+
+      - name: contract_category
+        description: |
+          {{ doc("ddd_int_worker_contracts__contract_category") }}
+
+      - name: benefit_name
+        description: |
+          {{ doc("ddd_int_worker_benefits__benefit_name") }}
+
+      - name: employee_provider_name
+        description: |
+          {{ doc("ddd_int_worker_benefits__employee_provider_name") }}
+
+      - name: employee_plan_name
+        description: |
+          {{ doc("ddd_int_worker_benefits__employee_plan_name") }}
+
+      - name: benefit_plan_year
+        description: |
+          {{ doc("ddd_int_worker_benefits__benefit_plan_year") }}
+
+      - name: full_name
+        description: |
+          {{ doc("ddd_int_workers__full_name") }}
+
+      - name: employee_status
+        description: |
+          {{ doc("ddd_int_worker_benefits__employee_status") }}
+
+      - name: enrolment_status
+        description: |
+          {{ doc("ddd_int_worker_benefits__enrolment_status") }}
+
+      - name: beneficiary_type
+        description: |
+          {{ doc("fact_worker_benefit_dependents_source__beneficiary_type") }}
+
+      - name: is_beneficiary
+        description: |
+          {{ doc("fact_worker_benefit_dependents_source__is_beneficiary") }}
+
+      - name: dependent_address_city
+        description: |
+          {{ doc("fact_worker_benefit_dependents_source__dependent_address_city") }}
+
+      - name: dependent_address_state
+        description: |
+          {{ doc("fact_worker_benefit_dependents_source__dependent_address_state") }}
+
+      - name: dependent_address_street
+        description: |
+          {{ doc("fact_worker_benefit_dependents_source__dependent_address_street") }}
+
+      - name: dependent_address_zip
+        description: |
+          {{ doc("fact_worker_benefit_dependents_source__dependent_address_zip") }}
+
+      - name: dependent_benefit_percent
+        description: |
+          {{ doc("fact_worker_benefit_dependents_source__dependent_benefit_percent") }}
+
+      - name: dependent_date_of_birth
+        description: |
+          {{ doc("fact_worker_benefit_dependents_source__dependent_date_of_birth") }}
+
+      - name: dependent_email
+        description: |
+          {{ doc("fact_worker_benefit_dependents_source__dependent_email") }}
+
+      - name: dependent_first_name
+        description: |
+          {{ doc("fact_worker_benefit_dependents_source__dependent_first_name") }}
+
+      - name: dependent_gender
+        description: |
+          {{ doc("fact_worker_benefit_dependents_source__dependent_gender") }}
+
+      - name: dependent_has_disability
+        description: |
+          {{ doc("fact_worker_benefit_dependents_source__dependent_has_disability") }}
+
+      - name: dependent_is_full_time_student
+        description: |
+          {{ doc("fact_worker_benefit_dependents_source__dependent_is_full_time_student") }}
+
+      - name: dependent_is_tobacco_user
+        description: |
+          {{ doc("fact_worker_benefit_dependents_source__dependent_is_tobacco_user") }}
+
+      - name: dependent_last_name
+        description: |
+          {{ doc("fact_worker_benefit_dependents_source__dependent_last_name") }}
+
+      - name: dependent_relation_type
+        description: |
+          {{ doc("fact_worker_benefit_dependents_source__dependent_relation_type") }}
+
+      - name: dependent_ssn
+        description: |
+          {{ doc("fact_worker_benefit_dependents_source__dependent_ssn") }}
+
+      - name: dependents_coverage_cost
+        description: |
+          {{ doc("fact_worker_benefit_dependents_source__dependents_coverage_cost") }}

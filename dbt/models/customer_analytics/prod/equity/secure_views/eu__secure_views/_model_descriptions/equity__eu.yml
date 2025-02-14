@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: dim_equity
+  - name: equity__eu
     config:
       group: data_platform
     description: |
@@ -10,97 +10,97 @@ models:
     columns:
       - name: equity_id
         description: |
-          {{ doc("dim_equity__equity_id") }}
+          {{ doc("dim_equity_source__equity_id") }}
         data_tests:
           - unique
           - not_null
 
       - name: organization_id
         description: |
-          {{ doc("dim_equity__organization_id") }}
+          {{ doc("dim_equity_source__organization_id") }}
         data_tests:
           - not_null
 
       - name: deel_people_id
         description: |
-          {{ doc("dim_equity__deel_people_id") }}
+          {{ doc("dim_equity_source__deel_people_id") }}
 
       - name: first_name
         description: |
-          {{ doc("dim_equity__first_name") }}
+          {{ doc("dim_equity_source__first_name") }}
 
       - name: last_name
         description: |
-          {{ doc("dim_equity__last_name") }}
+          {{ doc("dim_equity_source__last_name") }}
 
       - name: email_address
         description: |
-          {{ doc("dim_equity__email_address") }}
+          {{ doc("dim_equity_source__email_address") }}
 
       - name: equity_grant_name
         description: |
-          {{ doc("dim_equity__equity_grant_name") }}
+          {{ doc("dim_equity_source__equity_grant_name") }}
 
       - name: equity_grant_value
         description: |
-          {{ doc("dim_equity__equity_grant_value") }}
+          {{ doc("dim_equity_source__equity_grant_value") }}
 
       - name: value_currency
         description: |
-          {{ doc("dim_equity__value_currency") }}
+          {{ doc("dim_equity_source__value_currency") }}
 
       - name: equity_grant_quantity
         description: |
-          {{ doc("dim_equity__equity_grant_quantity") }}
+          {{ doc("dim_equity_source__equity_grant_quantity") }}
 
       - name: grant_date
         description: |
-          {{ doc("dim_equity__grant_date") }}
+          {{ doc("dim_equity_source__grant_date") }}
 
       - name: grant_status
         description: |
-          {{ doc("dim_equity__grant_status") }}
+          {{ doc("dim_equity_source__grant_status") }}
 
       - name: expiration_date
         description: |
-          {{ doc("dim_equity__expiration_date") }}
+          {{ doc("dim_equity_source__expiration_date") }}
 
       - name: exercise_price
         description: |
-          {{ doc("dim_equity__exercise_price") }}
+          {{ doc("dim_equity_source__exercise_price") }}
 
       - name: exercise_price_currency
         description: |
-          {{ doc("dim_equity__exercise_price_currency") }}
+          {{ doc("dim_equity_source__exercise_price_currency") }}
 
       - name: vesting_start_date
         description: |
-          {{ doc("dim_equity__vesting_start_date") }}
+          {{ doc("dim_equity_source__vesting_start_date") }}
 
       - name: vesting_length_months
         description: |
-          {{ doc("dim_equity__vesting_length_months") }}
+          {{ doc("dim_equity_source__vesting_length_months") }}
 
       - name: cliff_period
         description: |
-          {{ doc("dim_equity__cliff_period") }}
+          {{ doc("dim_equity_source__cliff_period") }}
 
       - name: months_tranches
         description: |
-          {{ doc("dim_equity__months_tranches") }}
+          {{ doc("dim_equity_source__months_tranches") }}
 
       - name: additional_requirements_and_restrictions
         description: |
-          {{ doc("dim_equity__additional_requirements_and_restrictions") }}
+          {{ doc("dim_equity_source__additional_requirements_and_restrictions") }}
 
       - name: other_information
         description: |
-          {{ doc("dim_equity__other_information") }}
+          {{ doc("dim_equity_source__other_information") }}
 
       - name: source
         description: |
-          {{ doc("dim_equity__source") }}
+          {{ doc("dim_equity_source__source") }}
 
       - name: equity_type
         description: |
-          {{ doc("dim_equity__equity_type") }}
+          {{ doc("dim_equity_source__equity_type") }}

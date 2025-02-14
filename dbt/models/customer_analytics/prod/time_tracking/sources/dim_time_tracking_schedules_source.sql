@@ -59,3 +59,4 @@ final as (
 
 select *
 from final
+where organization_id is not null
