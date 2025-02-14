@@ -819,6 +819,12 @@ view: rpt_payroll_quality_by_contract {
     description: "TRUE if the payroll cycle is at least 1 day later than expected payroll published date, and the entity has at least one submitted cycle before"
   }
 
+  dimension: rerun_driver {
+    type: string
+    sql: ${TABLE}.rerun_driver ;;
+    description: "The drivers of the rerun if applicable. E.g, Deel Driven, or Client Driven"
+  }
+
   measure: count_payroll_cycles_drilldown {
     type: count_distinct
     sql: ${TABLE}.payroll_event_id ;;
