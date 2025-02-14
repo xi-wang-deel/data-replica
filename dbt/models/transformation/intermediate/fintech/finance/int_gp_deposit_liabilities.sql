@@ -102,7 +102,7 @@ refunds as (
             on
                 c.contract_id = drct.contract_id
     where
-        cn.type = 'CREDIT_NOTE'
+        cn.type in ('CREDIT_NOTE', 'CREDIT_STATEMENT')
         and ci.type in ('GP_DEPOSIT', 'GP_DEPOSIT_STATEMENT')
 ),
 
