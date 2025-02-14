@@ -8,6 +8,10 @@ include: "/looker/views/deel_it/*/*.view.lkml"
 #---EXPLORES---#
 ################
 
+explore: dim_deel_it_users {
+  view_label: "» Deel IT Users"
+}
+
 explore: fact_deel_it_acquisition_monthly {
   view_label: "» Deel IT Monthly Acquisition Performance"
 }
