@@ -2,10 +2,20 @@ connection: "snowflake_analytics"
 
 # Source schema includes
 
-include: "/looker/views/contracts/sorted/*/*.view.lkml"
+include: "/looker/views/contracts/sorted/base/de_sorted_activity.view.lkml"
+include: "/looker/views/contracts/sorted/base/sorted_activity_history.view.lkml"
+include: "/looker/views/contracts/sorted/base/sorted_business.view.lkml"
+include: "/looker/views/contracts/sorted/base/sorted_subscription_history.view.lkml"
+include: "/looker/views/contracts/sorted/base/sorted_tax_registration.view.lkml"
+include: "/looker/views/contracts/sorted/base/sorted_tax_service_billing.view.lkml"
 
 # Specific other schemas includes, order alphabetically
-
+include: "/looker/views/contracts/sorted/base/sorted_auth_user.view.lkml"
+include: "/looker/views/contracts/sorted/base/sorted_expenses.view.lkml"
+include: "/looker/views/contracts/sorted/base/sorted_invoice.view.lkml"
+include: "/looker/views/contracts/sorted/base/sorted_payment_intent.view.lkml"
+include: "/looker/views/contracts/sorted/base/sorted_plan.view.lkml"
+include: "/looker/views/contracts/sorted/base/sorted_subscription_item.view.lkml"
 
 
 ################
