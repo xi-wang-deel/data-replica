@@ -16,7 +16,7 @@ with contract_benefits_deduplicated as (
         partition by
             contract_id, benefit_id, coverage_start_at,
             selected_benefit_provider_id, selected_benefit_provider_plan_id
-        order by effective_to desc nulls first
+        order by effective_from desc, effective_to desc nulls first
     ) = 1
 
 ),
