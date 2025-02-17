@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: stg_deel_mobility__petition_ai_reviews
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+      Table containing data on the AI reviews performed on mobility document petitions
+
+    columns:
+      - name: petition_ai_review_id
+        description: |
+          {{ doc("stg_deel_mobility__petition_ai_reviews__petition_ai_review_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: petition_id
+        description: |
+          {{ doc("stg_deel_mobility__petition_ai_reviews__petition_id") }}
+
+      - name: s3_file_id
+        description: |
+          {{ doc("stg_deel_mobility__petition_ai_reviews__s3_file_id") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_mobility__petition_ai_reviews__status") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_mobility__petition_ai_reviews__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_mobility__petition_ai_reviews__updated_at") }}

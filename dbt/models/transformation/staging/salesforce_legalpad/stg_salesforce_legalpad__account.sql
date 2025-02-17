@@ -18,6 +18,7 @@ with source as (
         created_by_id as account_createdbyid,
         master_record_id as account_masterrecordid,
         last_modified_by_id as account_lastmodifiedbyid,
+        deel_salesforce_account_id_c as deel_salesforce_account_id,
 
         -- strings
         name as account_name,
@@ -56,7 +57,7 @@ with source as (
 
     from {{ source('salesforce_legalpad', 'account') }}
     where is_deleted = false
-    )
+)
 
 select *
 from source

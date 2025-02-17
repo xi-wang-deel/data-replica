@@ -72,6 +72,7 @@ salesforce_model as (
         -- opportunity fields
         o.opportunity_id,
         o.owner_id as opp_owner_id,
+        o.deel_salesforce_opportunity_id,
         o.account_executive_c,
         o.beneficiary_c,
         o.name as opportunity_name,
@@ -110,7 +111,8 @@ salesforce_model as (
         a.billing_contact_name,
         a.billing_city,
         a.billing_state,
-        a.billing_country
+        a.billing_country,
+        a.deel_salesforce_account_id
     from
         {{ ref('stg_salesforce_legalpad__lead') }} as l
         full outer join {{ ref('stg_salesforce_legalpad__opportunity') }} as o

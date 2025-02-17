@@ -242,7 +242,9 @@ join_all_objects as (
         stg_salesforce_case.an_validity_start_date_c as an_validity_start_date,
         stg_salesforce_case.outgoing_visa_expiry_date_c as outgoing_visa_expiry_date,
         stg_salesforce_case.outgoing_uscis_receipt_number_c as outgoing_uscis_receipt_number,
-        stg_salesforce_case.immigration_documents_url_c as immigration_documents_url
+        stg_salesforce_case.immigration_documents_url_c as immigration_documents_url,
+        stg_salesforce_case.beneficiary_birth_country_c as beneficiary_birth_country,
+        stg_salesforce_case.spouse_birth_country_c as spouse_birth_country
     from
         stg_salesforce_case
         left join stg_salesforce_recordtype

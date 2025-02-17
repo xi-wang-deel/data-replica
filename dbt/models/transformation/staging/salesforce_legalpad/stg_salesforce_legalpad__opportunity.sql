@@ -23,6 +23,7 @@ with source as (
         campaign_id,
         contract_id,
         record_type_id,
+        deel_salesforce_opportunity_id_c as deel_salesforce_opportunity_id,
 
         -- strings
         name,

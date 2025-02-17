@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_salesforce_legalpad__opportunity
+    config:
+      group: deelhr_engage_onboarding
     description: |
       Owner: Elijah Evans
 
