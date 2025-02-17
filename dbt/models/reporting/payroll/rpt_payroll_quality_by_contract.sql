@@ -276,6 +276,27 @@ first_submit as (
     group by payroll_legal_entity_id
 ),
 
+rerun as (
+    select
+        *,
+        case
+            when is_change_charged = true then 'Client Driven'
+            else 'Deel Driven'
+        end as rerun_driver
+    from {{ ref('fact_gp_reruns') }}
+),
+
+rerun_agg as (
+    select
+        payroll_event_id,
+        count(distinct rerun_driver) as count_drivers,
+        count(distinct unique_key) as count_reruns,
+        listagg(distinct rerun_driver, ', ') within group (order by rerun_driver) as rerun_driver
+
+    from rerun
+    group by payroll_event_id
+),
+
 quality_join as (
     select
         pp.* exclude (unique_key),
@@ -358,7 +379,9 @@ quality_join as (
         coalesce(coalesce(qa_flag.count_flags_before_published, 0) = 0, false) as has_no_qa_flags_before_publish,
         p2.has_termination_completed_ontime,
         p3.has_timeoff_completed_ontime,
-        p4.has_datachange_completed_ontime
+        p4.has_datachange_completed_ontime,
+        case when rerun.count_drivers > 1 then 'Both' else rerun.rerun_driver end as rerun_driver,
+        rerun.count_reruns
     from
         {{ ref('fact_payroll_processing') }} as pp
         left join
@@ -406,6 +429,8 @@ quality_join as (
                 and p4.task_template_id = 4
         left join first_submit as fs
             on pp.payroll_legal_entity_id = fs.payroll_legal_entity_id
+        left join rerun_agg as rerun
+            on pp.payroll_event_id = rerun.payroll_event_id
 ),
 
 quality_cat as (
@@ -578,6 +603,7 @@ final as (
         count_payslips_uploaded_after_publishing_date,
         count_error_pcc_messages_per_contract,
         count_flags_before_published,
+        count_reruns,
 
 
         -- BOOLEANS
@@ -650,7 +676,8 @@ final as (
         /* new quality metrics */
         contract_payroll_quality_v2,
         payroll_external_timeliness,
-        payroll_accuracy
+        payroll_accuracy,
+        rerun_driver
 
 
 
