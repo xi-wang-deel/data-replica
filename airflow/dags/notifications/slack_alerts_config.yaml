@@ -870,3 +870,21 @@
   message: None
   model: data_payroll_on_call_schedule
   dbt_command: "dbt seed --full-refresh -s data_payroll_oncall_schedule"
+
+- name: ddd_openai_worker_spend_eor
+  owner: data_platform
+  type: send_query_results
+  schedule_interval: '0 12 1 * *'
+  channel: U02TAAQ501G # User ID for Sky Ramirez, the CSM for OpenAI
+  message: |
+    Here is the monthly report for OpenAI on EOR Worker Spend
+  model: alert_openai_worker_spend_eor
+
+- name: ddd_openai_worker_spend_cor
+  owner: data_platform
+  type: send_query_results
+  schedule_interval: '0 12 1 * *'
+  channel: U02TAAQ501G # User ID for Sky Ramirez, the CSM for OpenAI
+  message: |
+    Here is the monthly report for OpenAI on COR Worker Spend
+  model: alert_openai_worker_spend_cor
