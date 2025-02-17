@@ -1,0 +1,514 @@
+-- dim_deel_employees_hris_cleaned.sql
+
+{{
+  config(
+    materialized = 'table',
+    database = env_var('SNOWFLAKE_PEOPLE_ANALYTICS_DB'),
+    schema = 'employees',
+    tags = ['people'],
+    )
+}}
+
+with workers_info as ( --DONE
+    select
+        wi.hris_employment_id,
+        wi.client_legal_entity_id,
+        wi.team_id,
+        wi.contract_id, -- old contract_oid
+        wi.contract_status,
+        wi.contract_type,
+        wi.worker_id,
+        wi.deel_people_id,
+        le.name as legal_entity_name,
+        wi.preferred_first_name,
+        wi.preferred_last_name,
+        wi.full_name as preferred_name,
+        wi.legal_first_name,
+        wi.legal_middle_name,
+        wi.legal_last_name,
+        wi.worker_status as detailed_status,
+        case
+            when wi.worker_status in ('pending_invite', 'onboarding_overdue', 'active', 'offboarding') then 'active'
+            when wi.worker_status in ('draft', 'invited', 'onboarding', 'onboarding_at_risk', 'onboarded', 'quote_requires_changes') then 'onboarding'
+            when wi.worker_status in ('inactive') then 'terminated'
+            else wi.worker_status
+        end as worker_status,
+        wi.work_email,
+        wi.personal_email,
+        wi.phone_number,
+        wi.date_of_birth,
+        to_char(wi.date_of_birth, 'MM-DD') as birthday,
+        wi.full_address,
+        wi.street,
+        wi.state_province,
+        wi.city,
+        wi.residence_country_code,
+        wi.contract_country_code,
+        wi.start_date as worker_start_date,
+        wi.contract_start_date,
+        wi.contract_created_at,
+        wi.tenure_days,
+        wi.tenure_months,
+        wi.tenure_years,
+        case
+            when wi.tenure_months <= 5 then '0-5 Months'
+            when wi.tenure_months >= 6 and wi.tenure_months <= 11 then '6-11 Months'
+            when wi.tenure_months >= 12 and wi.tenure_months <= 24 then '1-2 Years'
+            when wi.tenure_months >= 25 then '2+ Years'
+        end as tenure_tier,
+        wi.is_manager,
+        wi.count_direct_reports,
+        wi.manager_preferred_name,
+        wi.manager_first_name,
+        wi.manager_last_name,
+        wi.manager_work_email,
+        wi.manager_worker_id,
+        wi.group_name,
+        wi.seniority_level,
+        wi.job_title,
+        wi.nationality,
+        wi.timezone,
+        wi.is_worker_active,
+        wi.gender,
+        wi.ethnicity
+    from
+        {{ ref('dim_workers_source') }} as wi
+        left join {{ ref('stg_deel_public__legal_entities') }} as le
+            on wi.client_legal_entity_id = le.legal_entity_id
+    where wi.organization_id = 'a791b0d2-a87a-4e81-89c8-36908f7bd193'
+),
+
+contracts_info as (
+    select
+        contract_id, -- old contract_oid field
+        is_primary_employment,
+        contract_category,
+        case
+            when contract_category = 'independent_contractor' then 'ic'
+            when contract_category = 'hris_direct_employee' then 'hris'
+            when contract_category = 'global_payroll' then 'gp'
+            when contract_category = 'hris_independent_contractor' then 'cmod'
+            else contract_category
+        end as contract_type_main,
+        compensation_currency,
+        compensation_scale,
+        compensation_rate,
+        annualized_compensation_estimated
+    from
+        {{ ref('dim_worker_contracts_source') }}
+    where organization_id = 'a791b0d2-a87a-4e81-89c8-36908f7bd193'
+),
+
+termination_reasons_mapping as (
+    select *
+    from {{ ref ('stg_deel__termination_reasons_mapping') }}
+),
+
+terminations as (
+    select
+        t.contract_id,
+        t.termination_end_date,
+        t.termination_impact,
+        coalesce(tm.new_reason, t.custom_termination_reason, t.termination_reason) as termination_reason, -- replacing the old termination reasons to the new ones
+        case
+            when t.is_termination_executed = false then null
+            when lower(t.termination_initiated_by) = 'client' then 'Involuntary'
+            when lower(t.termination_initiated_by) = 'worker' then 'Voluntary'
+        end
+            as
+            termination_type
+    from {{ ref('dim_worker_terminations_source') }} as t
+        left join termination_reasons_mapping as tm
+            on lower(tm.old_reason) = lower(coalesce(t.custom_termination_reason, t.termination_reason))
+    where t.organization_id = 'a791b0d2-a87a-4e81-89c8-36908f7bd193'
+),
+
+-- employment_terms_base as ( -- Get information in amendment/work statement/employment terms level (will be added later)
+--     select
+--         *,
+--         row_number() over (partition by contract_id order by coalesce(effective_from, current_date) desc) = 1 as is_last_amendment
+--     from {{ ref('dim_worker_employment_terms_source') }}
+--     where
+--         organization_id = 'a791b0d2-a87a-4e81-89c8-36908f7bd193'
+--         and effective_from <= current_date
+--     qualify row_number() over (partition by contract_id, effective_from order by is_active_employment_term desc) = 1
+
+-- ),
+
+-- NEEDS TO STAY
+org_structure_base as ( -- The base of org structure, regarding deparments and teams
+    select
+        hp.hris_profile_oid,
+        hp.first_name,
+        hp.last_name,
+        max(case when ht.hris_team_id = p.hris_team_id and org.org_structure_name = 'Org Department' then ht.hris_team_name end)
+            as org_department,
+        max(case when ht.hris_team_id = p.hris_team_id and org.org_structure_name = 'Finance Department' then ht.hris_team_name end)
+            as finance_department,
+        max(case when ht.hris_team_id = p.hris_team_id then ht.hris_team_name_route end) as department_route,
+        trim(split_part(department_route, '/', 1)) as department_top_level,
+    {%- for i in range (2,10) %}
+        trim(split_part(department_route, '/', {{ i }})) as department_tier_{{ i }} {%- if not loop.last %}, {%- endif %}
+    {%- endfor %}
+    from {{ ref('stg_deel_public__hris_teams') }} as ht
+        inner join {{ ref('stg_deel_public__hris_org_structures') }} as org
+            on ht.hris_org_structure_id = org.hris_org_structure_id
+        left join {{ ref('stg_deel_public__hris_positions') }} as p
+            on ht.hris_team_id = p.hris_team_id
+        left join {{ ref('stg_deel_public__hris_profiles') }} as hp
+            on p.hris_profile_id = hp.hris_profile_oid
+        left join {{ ref('stg_deel_public__hris_teams') }} as parent_ht
+            on ht.parent_id = parent_ht.hris_team_id
+    where
+        org.organization_id = 3536
+        and p.hris_position_id is not null
+        and (org.org_structure_name = 'Org Department' or org.org_structure_name = 'Finance Department')
+    group by all
+),
+
+-- NEEDS TO STAY
+org_structure as ( -- Get Org Chart fields from HRIS for Deelers
+    select
+        hris_profile_oid,
+        first_name,
+        last_name,
+        {%- for i in range (2,10) %}
+            department_tier_{{ i }},
+        {%- endfor %}
+        max(org_department) as org_department,
+        max(finance_department) as finance_department,
+        max(case when org_department is not null then department_route end) as department_route,
+        max(case when org_department is not null then department_top_level end) as department_top_level
+    from org_structure_base
+    group by all
+),
+
+custom_fields as ( -- CTE to get custom field data
+    select
+        deel_people_id,
+        custom_fields['Acquired Org']::text as acquired_org,
+        custom_fields['ATS request number']::text as ats_request_number,
+        custom_fields['Dietary restrictions']::text as dietary_restrictions,
+        custom_fields['Hybrid?']::boolean as is_hybrid,
+        custom_fields['Language']::text as language,
+        custom_fields['On Visa']::boolean as is_on_visa,
+        custom_fields['Original Start Date']::text as original_start_date,
+        custom_fields['Referred by']::text as referred_by,
+        custom_fields['Region']::text as region,
+        coalesce(custom_fields['Rehire?']::text = 'Yes', false) as is_rehire,
+        custom_fields['Sales Product Line']::text as sales_product_line,
+        custom_fields['Sales Region']::text as sales_region,
+        custom_fields['Sales Segment']::text as sales_segment,
+        custom_fields['Sales SubRegion']::text as sales_subregion,
+        custom_fields['Sales Team']::text as sales_team,
+        custom_fields['Source ATS']::text as source_ats,
+        custom_fields['Sponsored By Deel']::boolean as is_sponsored_by_deel,
+        custom_fields['T-shirt size']::text as tshirt_size,
+        custom_fields['Traveler Information: Passport Issuing Country']::text as passport_issuing_country,
+        custom_fields['Traveler Information: Passport Number']::text as passport_number,
+        custom_fields['Visa Expiration']::text as visa_expiration_date,
+        custom_fields['Visa Type']::text as visa_type
+
+    from {{ ref('dim_workers_source') }}
+),
+
+-- NEEDS TO STAY
+variable_compensation_base as ( -- CTE to build variable compensation base for Deelers, includes all var comp types
+    select
+        coalesce(hp1.hris_profile_id, hp2.hris_profile_id) as hris_profile_id,
+        coalesce(c1.contract_oid, c2.contract_oid) as contract_oid,
+        vcws.work_statement_id,
+        case when cvc.title = 'Commison' then 'Commission' else cvc.title end as title,
+        cvc.type,
+        cvc.frequency,
+        cvc.compensation_amount,
+        cvc.effective_date,
+        cvc.currency,
+        cvc.status,
+        cvc.updated_at
+    from {{ ref('stg_deel_public__contract_variable_compensations') }} as cvc
+        left join {{ ref('stg_deel_public__variable_compensations_contracts') }} as vcc
+            on cvc.variable_compensation_id = vcc.variable_compensation_id
+        left join {{ ref('stg_deel_public__contract') }} as c1
+            on vcc.contract_id = c1.contract_id
+        left join {{ ref('stg_deel_public__hris_profiles') }} as hp1
+            on c1.hris_profile_id = hp1.hris_profile_id
+
+        left join {{ ref('stg_deel_public__variable_compensations_work_statements') }} as vcws
+            on cvc.variable_compensation_id = vcws.variable_compensation_id
+        left join {{ ref('stg_deel_public__work_statements') }} as ws
+            on vcws.work_statement_id = ws.work_statement_id
+        left join {{ ref('stg_deel_public__contract') }} as c2
+            on ws.contract_id = c2.contract_id
+        left join {{ ref('stg_deel_public__hris_profiles') }} as hp2
+            on c2.hris_profile_id = hp2.hris_profile_id
+    where (hp1.organization_id = 3536 or hp2.organization_id = 3536) and lower(cvc.status) = 'active'
+
+    union all
+
+    select
+        c.hris_profile_id,
+        c.contract_oid,
+        null as work_statement_id,
+        vc.title,
+        vc.type,
+        vc.timeline as frequency,
+        vc.amount as compensation_amount,
+        vc.effective_date,
+        c.currency,
+        e_sow.status, -- the vc status is determined by the SOW status
+        vc.updated_at
+    from
+        {{ ref('stg_deel_eor_experience__variable_compensations') }} as vc
+        left join {{ ref('int_eor_sow') }} as e_sow on vc.eor_sow_id = e_sow.eor_sow_id
+        left join {{ ref('dim_eor_contracts') }} as e_con on e_sow.eor_contract_id = e_con.eor_contract_id
+        left join {{ ref('stg_deel_public__contract') }} as c on e_con.contract_id = c.contract_id
+        left join {{ ref('stg_deel_public__hris_profiles') }} as hp on c.hris_profile_id = hp.hris_profile_id
+    where hp.organization_id = 3536 and lower(e_sow.status) = 'active'
+),
+
+-- NEEDS TO STAY
+bonuses as ( -- CTE to extract out just Bonuses from variable compensation base and apply transformations
+    select
+        vcb.hris_profile_id,
+        vcb.contract_oid,
+        vcb.work_statement_id,
+        vcb.frequency,
+        vcb.status,
+        vcb.type,
+        vcb.compensation_amount as target_bonus_amount,
+        case
+            when lower(vcb.frequency) = 'quarterly' then vcb.compensation_amount * 4
+            else vcb.compensation_amount
+        end as target_bonus_annual_amount,
+        vcb.currency,
+        -- round(target_bonus_annual_amount / fx_t.fx_rate, 2) as target_bonus_annual_amount_estimated_usd,
+        vcb.effective_date,
+        vcb.updated_at
+    from variable_compensation_base as vcb
+        left join {{ ref('int_forex') }} as fx_t
+            on vcb.currency = fx_t.to_currency and current_date() = fx_t.conversion_date
+    where lower(vcb.title) = 'bonus' and lower(fx_t.from_currency) = 'usd'
+    qualify row_number() over (partition by vcb.contract_oid order by vcb.effective_date desc, vcb.updated_at desc) = 1
+),
+
+-- NEEDS TO STAY
+commission as ( -- CTE to extract out just Commissions from variable compensation base and apply transformations
+    select
+        vcb.hris_profile_id,
+        vcb.contract_oid,
+        vcb.work_statement_id,
+        vcb.frequency,
+        vcb.status,
+        vcb.type,
+        vcb.compensation_amount as target_commission_amount,
+        vcb.currency,
+        round(target_commission_amount / fx_t.fx_rate, 2) as target_commission_amount_estimated_usd,
+        vcb.effective_date,
+        vcb.updated_at
+    from variable_compensation_base as vcb
+        left join {{ ref('int_forex') }} as fx_t
+            on vcb.currency = fx_t.to_currency and current_date() = fx_t.conversion_date
+    where (lower(vcb.title) = 'commission' or lower(vcb.title) = 'commissions') and lower(fx_t.from_currency) = 'usd'
+    qualify row_number() over (partition by vcb.contract_oid order by vcb.effective_date desc, vcb.updated_at desc) = 1
+),
+
+-- NEEDS TO STAY
+countries as ( -- Get informations about country codes and their region and tier
+    select
+        alpha_2 as country_code,
+        webflow_name as country_name,
+        region_tier
+    from {{ ref('dim_country') }}
+),
+
+-- NEEDS TO STAY (will be added later)
+-- salesforce as ( -- Get information regarding Salesforce users
+--     select
+--         user_id as sfdc_user_id,
+--         email,
+--         sales_lead as sfdc_sales_lead,
+--         team as sfdc_team,
+--         products as sfdc_products
+--     from {{ ref('salesforce_users') }}
+--     qualify row_number() over (partition by email order by user_last_modified_at desc) = 1
+-- ),
+
+-- NEEDS TO STAY
+managers_base as ( -- CTE to get information related to managers to be used as a base to other CTEs
+    select
+        worker_id,
+        preferred_name,
+        count_direct_reports,
+        manager_preferred_name,
+        manager_first_name,
+        manager_last_name,
+        manager_work_email,
+        manager_worker_id
+    from workers_info
+),
+
+-- NEEDS TO STAY
+managers_multilayers as ( -- CTE to get information about the 1st manager all the way up to the CEO
+    select
+        m1.worker_id,
+        m1.preferred_name,
+        m1.manager_preferred_name,
+        {%- for i in range(2,11) %}
+            m{{ i }}.manager_preferred_name as manager_level_{{ i }},
+        {%- endfor %}
+
+        concat(
+            m1.manager_preferred_name
+            {%- for i in range(2,11) %}
+                , case when manager_level_{{ i }} is not null then concat(' / ', manager_level_{{ i }}) else '' end --noqa
+            {%- endfor %}
+        ) as manager_route
+
+    from
+        managers_base as m1
+        {%- for i in range(2,11) %}
+            left join managers_base as m{{ i }}
+                on m{{ i-1 }}.manager_worker_id = m{{ i }}.worker_id
+            {%- endfor %}
+),
+
+-- NEEDS TO STAY
+costs_rates as (
+    select
+        country_code,
+        flc_multiplier as worker_flc_multiplier,
+        estimated_employer_payroll_cost,
+        annual_benefits_plan_cost_usd
+    from {{ ref('dim_country_cost_grid') }}
+),
+
+-- NEEDS TO STAY
+slack_data as ( -- Get Slack data regarding workers
+    select distinct
+        slack_user_id,
+        work_email
+    from {{ ref('stg_slack_deel__analytics_members') }}
+    qualify row_number() over (partition by work_email order by user_claimed_at desc) = 1 -- get only the last claimed user of a given email
+),
+
+final as (
+    select
+        wi.*,
+        sd.slack_user_id,
+        case
+            when co.country_name = 'The United States of America' then 'United States'
+            else co.country_name
+        end
+            as residence_country,
+        case
+            when coc.country_name = 'The United States of America' then 'United States'
+            else coc.country_name
+        end
+            as contract_country,
+        coc.region_tier as region_tier,
+        ci.contract_type_main,
+        ci.compensation_currency as base_pay_currency,
+        ci.compensation_scale as base_pay_scale,
+        ci.compensation_rate as base_pay_rate,
+        case
+            when ci.compensation_scale = 'annual' then ci.compensation_rate
+            when ci.compensation_scale = 'monthly' then ci.compensation_rate * 12
+            when (ci.compensation_scale = 'biweekly') then round(52.143 / 2 * ci.compensation_rate, 2) --1y= 52.143 weeks x 2 (copied from int_employment_terms)
+            when ci.compensation_scale = 'semimonthly' then ci.compensation_rate * 24
+            when ci.compensation_scale = 'daily' then round(260 * ci.compensation_rate, 2) --1y= 260 working days excluding public holidays (copied from int_employment_terms)
+            when ci.compensation_scale = 'weekly' then round(52.143 * ci.compensation_rate, 2) --1y= 52.143 weeks (copied from int_employment_terms)
+        end as base_annual_compensation,
+        bonus.effective_date as bonus_effective_date,
+        bonus.currency as bonus_currency,
+        bonus.type as bonus_type,
+        bonus.frequency as bonus_frequency,
+        bonus.target_bonus_amount,
+        bonus.target_bonus_annual_amount as target_annual_bonus,
+        round(div0(bonus.target_bonus_annual_amount, base_annual_compensation), 2) as target_annual_bonus_pct_base_pay,
+        round(div0(bonus.target_bonus_annual_amount, (base_annual_compensation + bonus.target_bonus_annual_amount)), 2)
+            as target_annual_bonus_pct_total_compensation,
+        commission.effective_date as commission_effective_date,
+        commission.currency as commission_currency,
+        commission.type as commission_type,
+        commission.frequency as commission_frequency,
+        commission.target_commission_amount as on_target_commission,
+        cf.original_start_date,
+        case when ci.contract_type_main = 'ic' then 'contractor' else 'fte' end as type,
+        ddl.parent_department,
+        org.org_department as department,
+        org.finance_department,
+        org.department_top_level,
+        org.department_route,
+        {%- for i in range (2,10) %}
+            org.department_tier_{{ i }},
+        {%- endfor %}
+        ddl.control_mapping as business_control,
+        ddl.hr_business_partner,
+        ddl.hrbp_email,
+        ddl.dept_head as department_head,
+        ddl.finance_department_mapping as sot_finance_department,
+        lower(ddl.finance_department_mapping) = lower(org.finance_department) as is_correct_finance_department,
+        {%- for i in range(2,11) %}
+            mm.manager_level_{{ i }},
+        {% endfor %}
+        mm.manager_route,
+        cf.sales_region,
+        cf.sales_subregion,
+        cf.sales_segment,
+        cf.sales_product_line,
+        cf.sales_team,
+        cf.acquired_org,
+        cf.region,
+        cf.tshirt_size,
+        cf.ats_request_number,
+        cf.source_ats,
+        cf.is_rehire,
+        cf.referred_by,
+        cf.is_hybrid,
+        cf.dietary_restrictions,
+        cf.language,
+        t.* exclude contract_id,
+
+        (wi.contract_start_date > current_date) as is_future_contract,
+        case when ci.contract_type_main != 'ic' then cr.worker_flc_multiplier else 1 end as flc_multiplier,
+        case
+            when ci.contract_type_main != 'ic'
+                then
+                    round(coalesce(cr.annual_benefits_plan_cost_usd, 0) / 12, 2)
+            else 0
+        end as monthly_benefits_plan_cost_usd
+
+    from workers_info as wi
+        left join contracts_info as ci
+            on wi.contract_id = ci.contract_id
+        left join terminations as t
+            on wi.contract_id = t.contract_id
+        left join org_structure as org
+            on wi.deel_people_id = org.hris_profile_oid
+        left join custom_fields as cf
+            on wi.deel_people_id = cf.deel_people_id
+        left join countries as coc
+            on wi.contract_country_code = coc.country_code
+        left join {{ ref('dim_department_lookup') }} as ddl
+            on lower(org.org_department) = lower(ddl.department_hr)
+        left join managers_multilayers as mm
+            on wi.worker_id = mm.worker_id
+        left join countries as co
+            on wi.residence_country_code = co.country_code
+        left join slack_data as sd
+            on wi.work_email = sd.work_email
+        left join bonuses as bonus
+            on wi.contract_id = bonus.contract_oid
+        left join commission
+            on wi.contract_id = commission.contract_oid
+        left join costs_rates as cr
+            on wi.contract_country_code = cr.country_code
+    where
+        wi.contract_status not in ('cancelled', 'rejected')
+        and coalesce(t.termination_end_date > wi.contract_start_date, true)
+)
+
+
+select *
+from final

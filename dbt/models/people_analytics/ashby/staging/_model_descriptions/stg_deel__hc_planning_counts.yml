@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: stg_deel__hc_planning_counts
+    config:
+      group: people
+    description: |
+      Each row in this table represents a hc planning group in a given month.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc('stg_deel__hc_planning_counts__unique_key') }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: hc_planning_group
+        description: |
+          {{ doc('stg_deel__hc_planning_counts__hc_planning_group') }}
+
+      - name: month
+        description: |
+          {{ doc('stg_deel__hc_planning_counts__month') }}
+
+      - name: planned_role_count
+        description: |
+          {{ doc('stg_deel__hc_planning_counts__planned_role_count') }}

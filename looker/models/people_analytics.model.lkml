@@ -143,3 +143,16 @@ explore: attribute_test {
       1=1
     {% endif %} ;;
 }
+
+explore: dim_deel_employees_hris_cleaned {
+  view_label: "Deel Worker Data"
+  label: "[WIP] Refactor Deel Worker Data"
+  description: "This contains Deel Worker information for the People team. This pulls directly from Deel HR."
+
+  sql_always_where: {% if dim_deel_employees_hris_cleaned.enable_manager_filter_str._parameter_value == "'Yes'" %}
+
+  (contains(${manager_route}, '{{ _user_attributes["name"] }}') or ${preferred_name} = '{{ _user_attributes["name"] }}')
+  {% else %}
+  1=1
+  {% endif %} ;;
+  }

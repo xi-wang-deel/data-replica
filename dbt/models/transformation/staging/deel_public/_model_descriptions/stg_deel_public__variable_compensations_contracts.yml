@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: stg_deel_public__variable_compensations_contracts
+    config:
+      group: contractors
+    description: |
+      This staging file is for preparing the raw.deel_public.variable_compensations_contracts source for downstream data modeling.
+    columns:
+      - name: variable_compensations_contracts_id
+        data_tests:
+          - not_null
+          - unique
+        description: |
+          {{ doc("stg_deel_public__variable_compensations_contracts__variable_compensations_contracts_id") }}
+
+      - name: variable_compensation_id
+        description: |
+          {{ doc("stg_deel_public__variable_compensations_contracts__variable_compensation_id") }}
+      
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__variable_compensations_contracts__contract_id") }}
+      
+
+      
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("stg_deel_public__variable_compensations_contracts___fivetran_deleted") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_public__variable_compensations_contracts___fivetran_synced") }}
+      

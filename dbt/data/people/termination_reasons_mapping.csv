@@ -1,0 +1,39 @@
+old_reason,new_reason
+unsatisfactory performance,Unsatisfactory Performance
+performance,Unsatisfactory Performance
+status change,Misfit to Role Requirements
+mis-hire,Misfit to Role Requirements
+payspace termination,Misfit to Role Requirements
+death,Death
+medical,Long Term Absence
+for cause,Gross Misconduct
+position elimination,Role Elimination
+job abandonment,Job Abandonment
+career advancement,Career Advancement
+other opportunity,Career Advancement
+relocation,Relocation
+Employee Not Happy With Salary,Dissatisfied with Compensation
+Employee Is Moving To Another Country,Relocation
+Project has come to an end,End of Contract
+Employee Project Ended,End of Contract
+Terminated at contractors request,End of Contract
+Not happy with rate,Dissatisfied with Compensation
+employee is moving to another country,Relocation
+work-related,Dissatisfied with Role
+compensation,Dissatisfied with Compensation
+lack of flexibility to manage my work and personal,Lack of flexibility to manage my work and personal
+career change,Career Change
+Contractor is moving to an employee,Career Change
+mutual separation,Mutual Consent
+end of contract: voluntary,End of Contract
+assignment ended,End of Contract
+assignment ended interns,End of Contract
+moving to new contract via deel,Status Change
+personal,Personal Reasons/Not Declared
+Personal Reasons/Not Declared,Personal Reasons/Not Declared
+other,Personal Reasons/Not Declared
+payspace,Role Elimination
+accepted not started ans,Personal Reasons/Not Declared
+non-renewal,Personal Reasons/Not Declared
+mutual seperation,Mutual Consent
+performance issues,Unsatisfactory Performance

@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: stg_deel__termination_reasons_mapping
+    config:
+      group: people
+    description: |
+      Table containing a mapping from old terminations reasons to the new ones. Each row is an old termination reason
+    columns:
+      - name: old_reason
+        description: |
+          {{ doc('stg_deel__termination_reasons_mapping__old_reason') }} 
+        data_tests:
+          - unique
+          - not_null
+
+      - name: new_reason
+        description: |
+          {{ doc('stg_deel__termination_reasons_mapping__new_reason') }} 

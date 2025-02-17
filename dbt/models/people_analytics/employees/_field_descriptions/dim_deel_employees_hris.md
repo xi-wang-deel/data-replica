@@ -160,6 +160,10 @@ The worker teams
 The worker sales region
 {% enddocs %}
 
+{% docs dim_deel_employees_hris__sales_subregion %}
+The worker sales subregion
+{% enddocs %}
+
 {% docs dim_deel_employees_hris__sales_segment %}
 The worker sales segment
 {% enddocs %}
@@ -562,4 +566,8 @@ Source of truth finance department. This column comes from Deel Org Hierarchy St
 
 {% docs dim_deel_employees_hris__manager_slack_user_id %}
 The canonical, organization-wide user ID of the manager that this row concerns
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__contract_type %}
+The type of a contract. Some examples are: pay_as_you_go_time_based, contractor_outside_deel, hris_direct_employee
 {% enddocs %}
