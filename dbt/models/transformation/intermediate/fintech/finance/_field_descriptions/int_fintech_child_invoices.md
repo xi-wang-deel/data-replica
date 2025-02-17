@@ -201,6 +201,14 @@ Total (USD) from invoice hourly report, types in ('employer_cost', 'pension', 's
 Total (LC) from invoice hourly report, all types not categorized
 {% enddocs %}
 
+{% docs int_fintech_child_invoices__not_payable_amount_lc %}
+Total (LC) from invoice hourly report, when the type = 'not_payable'
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__not_payable_amount_usd %}
+Total (USD) from invoice hourly report, when the type = 'not_payable'
+{% enddocs %}
+
 {% docs int_fintech_child_invoices__others_usd %}
 Total (USD) from invoice hourly report, all types not categorized
 {% enddocs %}

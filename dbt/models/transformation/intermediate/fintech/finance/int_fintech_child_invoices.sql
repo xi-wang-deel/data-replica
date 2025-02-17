@@ -246,9 +246,11 @@ base_hourly_report as ( /* invoice amount detail using invoice hourly report. Th
         end as is_salary,
         case
             when bc.is_contract_ic then false
+            when ihr.status = 'not_payable' then false
             when is_hr_employer_cost_pension then true
             else false
         end as is_employer_cost,
+        coalesce(ihr.status = 'not_payable' and is_hr_employer_cost_pension, false) as is_not_payable_cost,
         coalesce(is_hr_work and is_hr_employer_cost_pension and bc.is_contract_ic, false) as is_to_contractor_balance,
 
         coalesce(ihr.type in ('gp_deposit', 'deposit'), false) as is_deposit,
@@ -279,6 +281,10 @@ base_hourly_report_type_breakdown as ( /* aggregating per child invoice id the h
         sum(iff(is_pass_through_expense, total, 0)) as pass_through_expense_lc,
         sum(iff(is_pass_through_expense, total_usd, 0)) as pass_through_expense_usd,
 
+        /*not payable is not part of the others_diff and unallocated_diff; also not in the final model*/
+        sum(iff(is_not_payable_cost, total, 0)) as not_payable_amount_lc,
+        sum(iff(is_not_payable_cost, total_usd, 0)) as not_payable_amount_usd,
+
         /*not in the final model, source will be the invoice line item*/
         sum(iff(is_expense, total, 0)) as expense_lc,
         sum(iff(is_expense, total_usd, 0)) as expense_usd,
@@ -293,7 +299,8 @@ base_hourly_report_type_breakdown as ( /* aggregating per child invoice id the h
                 and is_to_contractor_balance = false
                 and is_mobility_document_management = false /* is a separate revenue, it's only exclude from this diff*/
                 and is_pass_through_expense = false
-                and is_expense = false,
+                and is_expense = false
+                and is_not_payable_cost = false,
                 total,
                 0
             )
@@ -308,7 +315,8 @@ base_hourly_report_type_breakdown as ( /* aggregating per child invoice id the h
                 and is_to_contractor_balance = false
                 and is_mobility_document_management = false
                 and is_pass_through_expense = false
-                and is_expense = false,
+                and is_expense = false
+                and is_not_payable_cost = false,
                 total_usd,
                 0
             )

@@ -120,8 +120,12 @@ base_outstanding_balance as (/* Calculate the % of outstanding balances to each 
         InvoicePaymentTransaction for the calculation of fintech_cost_reconciliation */
         sum(ob.invoice_outstanding_balance_payment) over (partition by ir.financial_transaction_id) as sum_outstanding_balance_payment,
         sum_outstanding_balance_payment * ratio as outstanding_balance_payment_fixed,
-        round(iff(ir.deel_platform_type = 'InvoicePaymentTransaction', outstanding_balance_payment_fixed, ob.invoice_outstanding_balance_payment), 2)
-            as outstanding_balance_payment,
+        case
+            when
+                ir.deel_platform_type = 'InvoicePaymentTransaction' and ir.reconciliation_approach = 'tms_only'
+                then outstanding_balance_payment_fixed
+            else ob.invoice_outstanding_balance_payment
+        end as outstanding_balance_payment,
         max(ob.fx_outstanding_balance_invoice) over (partition by ir.financial_transaction_id) as max_fx_outstanding_balance_invoice,
         outstanding_balance_payment * max_fx_outstanding_balance_invoice as outstanding_balance_payment_usd
 
