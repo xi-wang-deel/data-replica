@@ -26,6 +26,12 @@ dbt/data/customer_analytics/seed__organization_access_entitlements.csv @elijah-e
 /looker/views/ops/ @javier-gamboa-deel @hannah-webb-deel @ignacio-chaia-deel
 /looker/models/ops/ @javier-gamboa-deel @hannah-webb-deel @ignacio-chaia-deel
 
+# All Fintech looker changes require @data-team-fintech approval
+/looker/views/core/base/dim_invoice_attributes.view.lkml @aaron-hockey-deel @carlos-lopez-deel @elia-vila-deel @bohdan-karasov-deel
+/looker/views/core/base/fact_invoices.view.lkml @aaron-hockey-deel @carlos-lopez-deel @elia-vila-deel @bohdan-karasov-deel
+/looker/views/core/base/dim_child_invoices.view.lkml @aaron-hockey-deel @carlos-lopez-deel @elia-vila-deel @bohdan-karasov-deel
+/looker/views/core/refined/+dim_invoice_attributes.view.lkml @aaron-hockey-deel @carlos-lopez-deel @elia-vila-deel @bohdan-karasov-deel
+
 # All dbt and looker model changes to Core require Elijah, or Petter's approval
 /dbt/models/transformation/intermediate/core/ @thomas-couzineau-deel @elijah-evans-deel @petter-premberg-deel
 /dbt/models/analytics/marts/core/ @thomas-couzineau-deel @elijah-evans-deel @petter-premberg-deel
