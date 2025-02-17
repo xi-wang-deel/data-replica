@@ -98,8 +98,8 @@ contractor_balance_deel_advance_fee_grouped as (
 contractor_balances_deel_advance as (
     select
         da.*,
-        da.amount_usd + dafe.amount_usd as deel_advance_payout_and_fee_amount_usd,
-        da.amount_local_currency + dafe.amount_local_currency as deel_advance_payout_and_fee_amount
+        coalesce(da.amount_usd, 0) + coalesce(dafe.amount_usd, 0) as deel_advance_payout_and_fee_amount_usd,
+        coalesce(da.amount_local_currency, 0) + coalesce(dafe.amount_local_currency, 0) as deel_advance_payout_and_fee_amount
 
     from load_contractor_balances as da
         left join contractor_balance_deel_advance_fee_grouped as dafe
@@ -304,8 +304,13 @@ unioned as ( /* union of all logic */
 final as ( /* final table */
     select
         -- IDs
-        {{ dbt_utils.generate_surrogate_key(['transaction_id', 'tms_reconciliation_id', 'ns_repayment_id', 'ns_payout_fee_id', 'ns_advance_repayment_id', 'ns_journal_entry_id', 'tms_transaction_date']) }}
-            as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['transaction_id',
+                                            'tms_reconciliation_id',
+                                            'ns_repayment_id',
+                                            'ns_payout_fee_id',
+                                            'ns_advance_repayment_id',
+                                            'ns_journal_entry_id',
+                                            'tms_transaction_date']) }} as unique_key,
         transaction_id,
         profile_id,
         tms_reconciliation_id,
