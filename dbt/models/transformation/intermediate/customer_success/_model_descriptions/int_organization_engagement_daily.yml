@@ -113,7 +113,7 @@ models:
       - name: is_csm_scaled_pooled
         description: |
           {{ doc("int_organization_engagement_daily__is_csm_scaled_pooled") }}
-
+          
       - name: has_new_saas_primary_product_added
         description: |
           {{ doc("int_organization_engagement_daily__has_new_saas_primary_product_added") }}

@@ -1,0 +1,113 @@
+# fact_success_organization_monthly
+
+{% docs fact_success_organization_monthly__csm_id_current %}
+Salesforce user ID of the CSM assigned to the organization on the current date.
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__csm_id %}
+Salesforce user ID of the CSM assigned to the organization on the reporting month.
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__reporting_month %}
+Month to which the data pertains (taken on the last available day).
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__is_at_risk %}
+Flag that indicates whether or not the organization is considered 'at risk' (1 month without SaaS revenue).
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__is_churn %}
+Flag that indicates whether or not the organization has churned (2 months without SaaS revenue).
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__is_flat %}
+Flag that indicates whether or not the organization is considered 'flat' (stable SaaS revenue this month, indicating no growth or decline in revenue).
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__is_price_down %}
+Flag that indicates whether or not the organization decreased SaaS revenue this month.
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__is_price_up %}
+Flag that indicates whether or not the organization increased SaaS revenue this month.
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__is_new_business %}
+Flag that indicates whether or not the organization is flagged as 'new' (having SaaS revenue for the first time).
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__is_return %}
+Flag that indicates whether or not the organization is flagged as 'returning' (returned to active SaaS this month after previously being 'at risk').
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__is_win_back %}
+Flag that indicates whether or not the organization is flagged as 'won back' (won back this month after having previously churned).
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__has_order_form %}
+Defines if organization had an active Order Form in admin in the reporting month.
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__csm_engagement_framework_status %}
+Classifies the Client's engagement level into a the CSM Engagement Framework categories to be used as an evaluation of CSM's portifolio concentration.
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__engagement_strength %}
+Classification of the level of engagement strength for each Organization between 'Disengaged', 'Low Engagement', 'High Engagement' and 'Slack Engagement'.
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__csm_client_segment_current %}
+Organization CSM segment at the current date.
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__csm_name_current %}
+Name of the CSM assigned to the organization at the current date.
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__csm_manager_name_current %}
+Name of the manager of the CSM assigned to the organization at the current date.
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__saas_generating_primary_product_codes %}
+List of all the primary product codes that are generating revenue for the organization in the month of the reporting month.
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__csm_client_segment %}
+Organization CSM segment at the reporting date.
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__csm_name %}
+Name of the CSM assigned to the organization at the reporting date.
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__csm_manager_name %}
+Name of the manager of the CSM assigned to the organization at the reporting date.
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__revenue_usd_m1 %}
+Organization's revenue (USD) in the previous month.
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__revenue_usd_m12 %}
+Organization's revenue (USD) in the 12th prior month.
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__saas_revenue_usd_m1 %}
+Organization's SaaS revenue (USD) in the previous month.
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__saas_revenue_usd_m12 %}
+Organization's SaaS revenue (USD) in the 12th prior month.
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__num_saas_generating_primary_products %}
+Number of SaaS revenue generating primary products increased when compared with 12 months before OR the first SaaS month if it has happened in less than 12 months.
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__overdue_invoices_count %}
+Count of overdue invoices (due date in the reporting month).
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__overdue_invoices_amount %}
+Amount in USD of overdue invoices (due date in the reporting month).
+{% enddocs %}

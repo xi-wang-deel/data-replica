@@ -23,6 +23,7 @@ int_golden_deel_history_agg as (
         date_trunc(month, observed_date::date) as reporting_month,
         coalesce(organization_id::int::text, 'no_organization_attributed') as organization_id,
         avg(total_points)::int as golden_deel_points,
+        avg(golden_threshold)::int as golden_threshold,
         max(is_golden_organization) as is_organization_golden
     from int_golden_deel_history
     where
@@ -38,6 +39,7 @@ final as (
         reporting_month,
         organization_id,
         golden_deel_points,
+        golden_threshold,
         is_organization_golden
     from int_golden_deel_history_agg
 )

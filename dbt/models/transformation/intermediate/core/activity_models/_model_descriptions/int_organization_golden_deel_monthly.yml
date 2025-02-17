@@ -35,3 +35,7 @@ models:
       - name: golden_deel_points
         description: |
           {{ doc("int_organization_golden_deel_monthly__golden_deel_points") }}
+
+      - name: golden_threshold
+        description: |
+          {{ doc("int_golden_deel__golden_threshold") }}

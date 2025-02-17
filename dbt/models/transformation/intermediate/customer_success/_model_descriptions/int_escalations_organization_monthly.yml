@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: int_escalations_organization_monthly
+    config:
+      group: customer_success
+    description: |
+      This table represents a monthly view on escalations per organization.
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_escalations_organization_monthly__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("int_escalations_organization_monthly__organization_id") }}
+
+      - name: total_escalations
+        description: |
+          {{ doc("int_escalations_organization_monthly__total_escalations") }}
+
+      - name: open_escalations
+        description: |
+          {{ doc("int_escalations_organization_monthly__open_escalations") }}
+
+      - name: closed_escalations
+        description: |
+          {{ doc("int_escalations_organization_monthly__closed_escalations") }}
+
+      - name: total_days_to_close
+        description: |
+          {{ doc("int_escalations_organization_monthly__total_days_to_close") }}
+
+      - name: avg_days_to_close
+        description: |
+          {{ doc("int_escalations_organization_monthly__avg_days_to_close") }}
+
+      - name: issue_creation_month
+        description: |
+          {{ doc("int_escalations_organization_monthly__issue_creation_month") }}

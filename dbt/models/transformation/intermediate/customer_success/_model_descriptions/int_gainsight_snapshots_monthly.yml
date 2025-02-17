@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: int_gainsight_snapshots_monthly
+    config:
+      group: customer_success
+    description: |
+      This table contains a monthly snapshot of the organizations' information in Gainsight.
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_gainsight_snapshots_monthly__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("int_gainsight_snapshots_monthly__organization_id") }}
+
+      - name: csm_client_segment
+        description: |
+          {{ doc("int_gainsight_snapshots_monthly__csm_client_segment") }}
+
+      - name: reporting_month
+        description: |
+          {{ doc("int_gainsight_snapshots_monthly__reporting_month") }}
