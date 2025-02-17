@@ -854,6 +854,14 @@
   message: None
   model: alert_centralized_payroll_reporting
 
+- name: contracts_missing_payroll_group
+  owner: payroll
+  type: query_output_to_message
+  schedule_interval: '@monthly'
+  channel: C08E0LP42PJ
+  message: ''
+  model: alert_contracts_missing_payroll_group
+
 - name: data_payroll_on_call_schedule
   owner: payroll
   type: query_output_to_message
