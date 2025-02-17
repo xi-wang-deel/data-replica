@@ -52,6 +52,7 @@ with final as (
 
     from {{ source('deel_peo', 'peo_employee_terminations') }}
     where _fivetran_deleted = false
+    qualify row_number() over (partition by peo_contract_id order by updated_at desc) = 1
 )
 
 select *
