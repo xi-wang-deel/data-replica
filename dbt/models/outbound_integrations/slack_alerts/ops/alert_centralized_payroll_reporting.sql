@@ -103,7 +103,7 @@ last_week_submissions as (
         case
             when total_cases_delta_above_threshold = 0 then ':tada: *100% Club: All KPIs met:*'
             when total_cases_delta_above_threshold = 1 then ':warning: *1 KPI Missed: One KPI fell short:*'
-            else ':exclamation: *2+ KPIs Missed: Multiple KPIs missed:*'
+            else '*2+ KPIs Missed: Multiple KPIs missed:* :exclamation:'
         end as kpi_category,
         case
             when total_cases_delta_above_threshold = 0 then 1
@@ -111,8 +111,8 @@ last_week_submissions as (
             else 3
         end as kpi_category_sorting,
         case
-            when is_reporting_submission_late then ':alarm_clock: *Late:*'
-            else ':white_check_mark: *On-Time:*'
+            when is_reporting_submission_late then '*Late:* :alarm_clock:'
+            else '*On-Time:* :white_check_mark:'
         end as time_reporting_status,
         case
             when is_reporting_submission_late then 1
@@ -130,7 +130,7 @@ base as (
         a.team_leads_slack_mentions,
         l.kpi_category,
         l.kpi_category_sorting,
-        coalesce(l.time_reporting_status, ':x: *Missing:*') as reporting_status,
+        coalesce(l.time_reporting_status, '*Missing:* :x:') as reporting_status,
         coalesce(l.time_reporting_status_sorting, 3) as reporting_status_sorting
     from aggr_leads_slack_uid as a
         left join last_week_submissions as l
@@ -142,7 +142,7 @@ kpi_lines as (
         kpi_category,
         kpi_category_sorting,
         listagg(
-            '>' || country_flag || ' ' || regional_leads_slack_mentions || ', ' || team_leads_slack_mentions,
+            '  - ' || country_flag || ' ' || regional_leads_slack_mentions || ', ' || team_leads_slack_mentions,
             '\n'
         ) within group (order by country_code) as country_lines
     from base
@@ -152,8 +152,8 @@ kpi_lines as (
 kpi_text as (
     select
         listagg(
-            '* ' || kpi_category || '\n' || country_lines,
-            '\n'
+            '- ' || kpi_category || '\n' || country_lines,
+            '\n\n'
         ) within group (order by kpi_category_sorting) as kpi_section
     from kpi_lines
 ),
@@ -163,7 +163,7 @@ reporting_lines as (
         reporting_status,
         reporting_status_sorting,
         listagg(
-            '>' || country_flag || ' ' || regional_leads_slack_mentions || ', ' || team_leads_slack_mentions,
+            '  - ' || country_flag || ' ' || regional_leads_slack_mentions || ', ' || team_leads_slack_mentions,
             '\n'
         ) within group (order by country_code) as country_lines
     from base
@@ -173,14 +173,14 @@ reporting_lines as (
 reporting_text as (
     select
         listagg(
-            '* ' || reporting_status || '\n' || country_lines,
-            '\n'
+            '- ' || reporting_status || '\n' || country_lines,
+            '\n\n'
         ) within group (order by reporting_status_sorting) as reporting_section
     from reporting_lines
 )
 
 select
-    '*Weekly Payroll KPI Update*' || '\n'
+    '*Weekly Payroll KPI Update*' || '\n\n'
     || '*KPI Triggers:*' || '\n'
     || kt.kpi_section || '\n\n'
     || '*Reporting Timeliness:*' || '\n'
