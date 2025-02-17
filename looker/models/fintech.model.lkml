@@ -469,6 +469,37 @@ explore: payment_issues {
       contractor_balances.admin_link_to_profile
       ]
   }
+
+  join: dim_profile {
+    view_label: "Contractor Details"
+    relationship: many_to_one
+    sql_on: ${dim_profile.profile_id} = ${payment_issues.profile_id} ;;
+    fields: [
+      citizen_country,
+      earned_wage_access_status,
+      email,
+      has_logged_in,
+      is_auto_withdraw_enabled,
+      is_eligible_for_advance,
+      is_employee,
+      is_deel_card_user,
+      kyc,
+      age_brackets,
+      birth_date,
+      citizen_country,
+      country,
+      name,
+      first_name,
+      gender,
+      last_name,
+      residential_country,
+      profile_id,
+      users_id,
+      profile_type,
+      tax_residence_country,
+      count
+    ]
+  }
 }
 
 # VALUE FORMATS

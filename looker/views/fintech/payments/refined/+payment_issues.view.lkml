@@ -68,6 +68,14 @@ view: +payment_issues {
     drill_fields: [drill_details*]
   }
 
+  measure: count_payments {
+    type: count_distinct
+    sql:  ${payment_id} ;;
+    description: "Distinct count of payment_id"
+    value_format_name: decimal_0
+    drill_fields: [drill_details*]
+  }
+
   measure: count_recalls {
     type: count_distinct
     sql:  ${payment_issue_id} ;;

@@ -103,6 +103,7 @@ include: "/looker/views/fintech/payments/wallets/*/*client_wallets.view.lkml"
 include: "/looker/views/fintech/payments/*/*fact_bts_payment_requests.view.lkml"
 include: "/looker/views/fintech/payments/*/*fact_payment_transactions.view.lkml"
 include: "/looker/views/fintech/payments/*/*fact_pro_rata_payments.view.lkml"
+include: "/looker/views/fintech/payments/*/*payment_issues.view.lkml"
 include: "/looker/views/fintech/payments/*/*payments.view.lkml"
 include: "/looker/views/fintech/payments/*/*payments_method.view.lkml"
 include: "/looker/views/fintech/payments/*/*payment_requests_joined.view.lkml"
@@ -951,6 +952,8 @@ explore: teams {
 }
 
 explore: withdrawals {
+  view_label: "» Withdrawals"
+
   join: payments {
     type: left_outer
     relationship: one_to_many
@@ -1046,6 +1049,12 @@ explore: withdrawals {
     type:  left_outer
     relationship: one_to_one
     sql_on: ${withdrawals.transaction_id} = ${fact_transactions.transaction_id};;
+  }
+
+  join: payment_issues {
+    view_label: "Withdrawal Payment Issues"
+    relationship: one_to_many
+    sql_on: ${payments.payment_id} = ${payment_issues.payment_id};;
   }
 }
 
