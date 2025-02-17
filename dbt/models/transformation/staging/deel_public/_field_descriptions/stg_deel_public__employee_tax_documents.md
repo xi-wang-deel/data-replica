@@ -51,3 +51,7 @@ Timestamp for when record was created
 {% docs deel_public__employee_tax_documents__updated_at %}
 Timestamp for when record was updated
 {% enddocs %}
+
+{% docs deel_public__employee_tax_documents__contract_oid %}
+Oid of the contract
+{% enddocs %}
