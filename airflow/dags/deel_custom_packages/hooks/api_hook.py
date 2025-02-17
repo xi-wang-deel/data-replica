@@ -115,10 +115,20 @@ class BaseApiHook(BaseHook):
                         backoff *= self.backoff_factor
 
     def request_handler(
-        self, http_method: str, endpoint: str, data_keypath: str = None, output_type: str = "json", **kwargs
+        self,
+        http_method: str,
+        endpoint: str,
+        data_keypath: str = None,
+        output_type: str = "json",
+        is_full_url: bool = False,
+        **kwargs
     ):
         http_method = http_method.lower()
-        url = f"{self.host.strip('/')}/{endpoint.strip('/')}"
+        if is_full_url:
+            # useful for APIs that return the full url to the resources we need
+            url = endpoint
+        else:
+            url = f"{self.host.strip('/')}/{endpoint.strip('/')}"
         if http_method not in ["get", "post", "put", "delete", "patch"]:
             raise AttributeError(f"Unsupported HTTP method '{http_method}'")
 
@@ -127,38 +137,43 @@ class BaseApiHook(BaseHook):
             method=http_method, url=url, data_keypath=data_keypath, output_type=output_type, **kwargs
         )
 
-    def get(self, endpoint: str, data_keypath: str = None, output_type="json", **kwargs):
+    def get(self, endpoint: str, data_keypath: str = None, output_type="json", is_full_url: bool = False, **kwargs):
         return self.request_handler(
             "get",
             endpoint=endpoint,
             data_keypath=data_keypath,
             output_type=output_type,
+            is_full_url=is_full_url,
             **kwargs
         )
 
-    def post(self, endpoint: str, data_keypath: str = None, output_type="json", **kwargs):
+    def post(self, endpoint: str, data_keypath: str = None, output_type="json", is_full_url: bool = False, **kwargs):
         return self.request_handler(
             "post",
             endpoint=endpoint,
             data_keypath=data_keypath,
             output_type=output_type,
+            is_full_url=is_full_url,
+
             **kwargs
         )
 
-    def put(self, endpoint: str, data_keypath: str = None, output_type="json", **kwargs):
+    def put(self, endpoint: str, data_keypath: str = None, output_type="json", is_full_url: bool = False, **kwargs):
         return self.request_handler(
             "put",
             endpoint=endpoint,
             data_keypath=data_keypath,
             output_type=output_type,
+            is_full_url=is_full_url,
             **kwargs
         )
 
-    def delete(self, endpoint: str, data_keypath: str = None, output_type="json", **kwargs):
+    def delete(self, endpoint: str, data_keypath: str = None, output_type="json", is_full_url: bool = False, **kwargs):
         return self.request_handler(
             "delete",
             endpoint=endpoint,
             data_keypath=data_keypath,
             output_type=output_type,
+            is_full_url=is_full_url,
             **kwargs
         )

@@ -1,12 +1,10 @@
 import os
 from datetime import datetime
 import time
-import logging
-import requests
 from airflow.models.baseoperator import BaseOperator
-
-from deel_custom_packages.utils.aws_utils import S3Interface, Secrets, prep_copy_file
-from deel_custom_packages.utils.airflow_utils import make_request
+from deel_custom_packages.hooks.front import FrontHook
+from deel_custom_packages.utils.aws_utils import S3Interface, prep_copy_file
+from deel_custom_packages.utils.airflow_utils import log
 
 
 BASE_URL = "https://api2.frontapp.com/analytics/exports"
@@ -53,35 +51,29 @@ class FrontApiOperator(BaseOperator):
         self.max_api_retry = max_api_retry
 
     def execute(self, context: dict):
+        self.hook = FrontHook(**context)
         return self._fetch_records(endpoint=self.report_type)
 
-    def _create_export(self):
-        response = requests.post(BASE_URL, json=self.payload, headers=self.headers)
-
-        return response
-
     def _get_file_link(self, url):
-        logging.info(f"Calling URL {url}")
-        response = make_request(url=url, headers=self.headers).json()
-        tries = 1
-        while response["status"] != "done":
-            if tries > self.max_api_retry:
-                break
-            logging.info(f"Try : {tries}")
-            tries += 1
-            time.sleep(self.wait_time_seconds)
-            response = make_request(url=url, headers=self.headers).json()
-        print(response)
+        log.info(f"Calling URL {url}")
+        done = False
+        tries = 0
+        while not done and tries < self.max_api_retry:
+            response = self.hook.get(endpoint=url, is_full_url=True)
+            if response.get("status") == "done":
+                done = True
+            else:
+                tries += 1
+                time.sleep(self.wait_time_seconds)
         return response.get("url")
 
     def _fetch_records(self, endpoint):
-        token = Secrets.get_secret("FRONT_API_TOKEN_AIRFLOW")
-        self.headers["authorization"] = f"Bearer {token}"
-
         table_name = f"t_front_{endpoint}_api_data"
-
-        logging.info(f"Calling URL {table_name}")
-        r = self._create_export().json()
+        log.info(f"Calling URL {table_name}")
+        r = self.hook.post(
+            endpoint="analytics/exports",
+            json=self.payload,
+        )
         file_link = self._get_file_link(r.get("_links")["self"])
         return self._make_copy_command(file_link, table_name)
 
@@ -89,16 +81,15 @@ class FrontApiOperator(BaseOperator):
         if not csv_url:
             return
         s3 = S3Interface()
-        response = make_request(url=csv_url, headers=self.headers)
+        response_generator = self.hook.get(endpoint=csv_url, output_type="text", is_full_url=True, stream=True)
         file_path = os.path.join("/tmp", f"{table_name}.csv")
-        if response.status_code == 200:
-            with open(file_path, "wb") as f:
-                f.write(response.content)
-            print("CSV file downloaded successfully")
-        else:
-            print("Failed to download CSV file. Status code:", response.status_code)
 
-        print(file_path)
+        csv_headers = next(response_generator).replace(".", "_")
+        log.info(f"Writing CSV file to: {file_path}")
+        with open(file_path, "w") as f:
+            f.write(csv_headers + "\n")
+            for line in response_generator:
+                f.write(line + "\n")
 
         # Upload files to S3 and remove them from local storage
         query = prep_copy_file(
@@ -109,5 +100,4 @@ class FrontApiOperator(BaseOperator):
             add_column_quotes=True,
             wipe_local_files=True
         )
-        print(query)
         return query
