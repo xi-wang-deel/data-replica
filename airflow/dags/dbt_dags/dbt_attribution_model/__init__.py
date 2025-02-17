@@ -32,7 +32,6 @@ fivetran_ids = {
     "facebook": "accompaniment_reversible",
     "bing": "unsoiled_luckily",
     "twitter": "helper_humorous",
-    "hubspot": "wildcard_worshipping",
 }
 
 # Week day must be added in the ISO format (1-Monday and 7-Sunday)
