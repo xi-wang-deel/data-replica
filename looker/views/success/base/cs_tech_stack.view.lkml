@@ -173,6 +173,13 @@ view: cs_tech_stack {
     description: "Boolean that flags whether or not the organization should be included in portfolio reports (organization must be active in the reporting month and not belong to the 'Pooled Scale' segment)."
   }
 
+  dimension: is_month_last_day_or_yesterday {
+    group_label: "Tech Stack Flags"
+    type: yesno
+    sql: ${TABLE}.is_month_last_day_or_yesterday ;;
+    description: "Boolean that flags whether or not the Reporting Date corresponds to the last day of the month or to the previous day (compared to the current date)."
+  }
+
   dimension: is_hris_provider_known {
     group_label: "Tech Stack Flags"
     type: yesno
