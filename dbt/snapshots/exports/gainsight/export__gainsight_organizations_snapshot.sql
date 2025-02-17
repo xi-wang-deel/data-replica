@@ -567,6 +567,24 @@
         from
             {{ ref('payroll_funding_reminders__client_list_20250211') }}
     ),
+
+    payroll_funding_reminders_dates as (
+        select 
+            ile.organization_id,
+            min(ipcsm.expected_payroll_funding_date) as next_expected_payroll_funding_date
+
+        from
+            {{ ref('int_payroll_events') }} as ipe
+            left join {{ ref('int_legal_entity') }} as ile
+                on ipe.payroll_legal_entity_id = ile.legal_entity_id
+            left join {{ ref('int_payroll_calendar_steps_mapped') }} as ipcsm
+                on ipe.payroll_event_id = ipcsm.payroll_event_id
+
+        where
+            ipcsm.expected_payroll_funding_date > current_date
+        
+        group by 1
+    ),
     -----------------------
     -----------------------
 
@@ -746,6 +764,7 @@
             gp_pending.min_invoice_gp_pending_date,
             ic_overdue.min_invoice_ic_outstanding_date,
             ic_pending.min_invoice_ic_pending_date,
+            pfrd.next_expected_payroll_funding_date,
 
             -- Timestamps
             eor_overdue.min_invoice_eor_outstanding_at,
@@ -807,6 +826,8 @@
                 on o.organization_id = high_growth_flag.organization_id
             left join payroll_funding_reminders_list as pfrl
                 on o.organization_id = pfrl.organization_id
+            left join payroll_funding_reminders_dates as pfrd
+                on o.organization_id = pfrd.organization_id
     )
 
     select *

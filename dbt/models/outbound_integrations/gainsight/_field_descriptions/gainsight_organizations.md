@@ -1,3 +1,5 @@
+# gainsight_organizations
+
 {% docs export_gainsight_organizations__admin_link %}
 Link to organization page on Deel Admin website
 {% enddocs %}
@@ -186,6 +188,10 @@ The maximum SaaS ARR amount a client had in a month over their lifetime with Dee
 
 {% docs export_gainsight_organizations__is_deel_engage_activated %}
 Deel Engage is considered activated if there is a timestamp in any of its modules (performance, learning, or career).
+{% enddocs %}
+
+{% docs gainsight_organizations__is_in_payroll_funding_reminders_list %}
+Flag that determines whether or not the organization should be targeted with payroll funding reminders.
 {% enddocs %}
 
 {% docs export_gainsight_organizations__total_amount_usd_invoices_peo_outstanding %}

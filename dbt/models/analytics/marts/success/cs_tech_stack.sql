@@ -103,7 +103,14 @@ organization_enriched as (
         coalesce(cso.actual_go_live_date_corrected, od.onboarding_completed_at_gc) as onboarding_completion_date,
         onboarding_completion_date is not null as is_onboarding_complete,
         ed.csm_engagement_framework_status as engagement_framework_status,
-        ed.csm_engagement_framework_score as engagement_framework_score
+        ed.csm_engagement_framework_score as engagement_framework_score,
+        (
+            datediff(day,isad.partition_date,current_date) = 1
+            or (
+                id.is_month_last_day_or_now = 1
+                and id.date < current_date
+            )
+        ) as is_month_last_day_or_yesterday
 
     from
         {{ ref('int_salesforce_accounts_daily') }} as isad
@@ -135,6 +142,8 @@ organization_enriched as (
             on
                 isad.partition_date = ed.reporting_date
                 and bo.organization_id = ed.organization_id
+        left join {{ ref('int_date') }} as id   
+            on isad.partition_date = id.date
 ),
 
 {% set invalid_inputs = [
@@ -605,6 +614,7 @@ final as (
         is_active_in_month,
         is_onboarding_complete,
         is_included_in_portfolio,
+        is_month_last_day_or_yesterday,
         is_hris_provider_known,
         is_hris_provider_major_competitor,
         is_hris_provider_deel,

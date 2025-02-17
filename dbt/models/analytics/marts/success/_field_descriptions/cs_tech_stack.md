@@ -60,6 +60,10 @@ Defines if organization has completed the onboarding process by the reporting da
 Boolean that flags whether or not the organization should be included in portfolio reports (organization must be active in the reporting month and not belong to the 'Pooled Scale' segment).
 {% enddocs %}
 
+{% docs cs_tech_stack__is_month_last_day_or_yesterday %}
+Boolean that flags whether or not the Reporting Date corresponds to the last day of the month or to the previous day (compared to the current date).
+{% enddocs %}
+
 {% docs cs_tech_stack__is_hris_provider_known %}
 Flag stating whether or not the organization's HRIS provider is known.
 {% enddocs %}

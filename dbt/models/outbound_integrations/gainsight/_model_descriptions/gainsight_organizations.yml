@@ -476,6 +476,10 @@ models:
         description: |
           {{ doc("export_gainsight_organizations__min_invoice_ic_pending_date") }}
 
+      - name: next_expected_payroll_funding_date
+        description: |
+          {{ doc("deel_employment_payroll_calendar__payroll_funding_date") }}
+
       - name: count_invoices_ic_pending
         description: |
           {{ doc("export_gainsight_organizations__count_invoices_ic_pending") }}
@@ -544,6 +548,10 @@ models:
         description: |
           {{ doc("int_high_growth_monthly_activity__is_high_growth_client_12m_based_on_initial_segment") }}
 
+      - name: is_in_payroll_funding_reminders_list
+        description: |
+          {{ doc("gainsight_organizations__is_in_payroll_funding_reminders_list") }}
+      
       - name: deel_it_organization_id
         description: |
           {{ doc("deel_public_organization__organization_uuid") }}

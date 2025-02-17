@@ -71,6 +71,10 @@ models:
         description: |
           {{ doc("cs_tech_stack__is_included_in_portfolio") }}
 
+      - name: is_month_last_day_or_yesterday
+        description: |
+          {{ doc("cs_tech_stack__is_month_last_day_or_yesterday") }}    
+
       - name: is_hris_provider_known
         description: |
           {{ doc("cs_tech_stack__is_hris_provider_known") }}
