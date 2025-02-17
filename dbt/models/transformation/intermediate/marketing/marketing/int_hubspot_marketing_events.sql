@@ -9,18 +9,17 @@
 }}
 
 with events as (
-    select * from {{ ref('stg_hubspot_deel__marketing_events') }}
+    select * from {{ ref('stg_hubspot_deel__marketing_event_list_uploads') }}
 ),
 
 events_to_contacts as (
-    select * from {{ ref('stg_hubspot_deel__marketing_events_to_contacts') }}
+    select * from {{ ref('stg_hubspot_deel__marketing_event_list_uploads_to_contacts') }}
 ),
 
 final as (
     select
         -- IDs
-        {{ dbt_utils.generate_surrogate_key(['atc.hubspot_id', 'e.event_id']) }} as unique_key,
-        e.event_id,
+        e.list_upload_id,
         atc.hubspot_id,
 
         -- Strings
@@ -38,7 +37,7 @@ final as (
         e.event_at
     from events as e
         inner join events_to_contacts as atc
-            on e.event_id = atc.event_id
+            on e.list_upload_id = atc.list_upload_id
 )
 
 select * from final

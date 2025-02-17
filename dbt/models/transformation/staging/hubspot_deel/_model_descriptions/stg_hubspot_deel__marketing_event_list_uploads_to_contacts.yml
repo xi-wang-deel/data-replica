@@ -1,22 +1,22 @@
 version: 2
 
 models:
-  - name: stg_hubspot_deel__marketing_events_to_contacts
+  - name: stg_hubspot_deel__marketing_event_list_uploads_to_contacts
     config:
       group: marketing
     description: |
-      Table maps marketing events to contacts.
+      Table maps marketing list uploads to contacts.
     columns:
       - name: unique_key
         description: |
-          {{ doc("stg_hubspot_deel__marketing_events_to_contacts_unique_key") }}
+          {{ doc("stg_hubspot_deel__marketing_event_list_uploads_to_contacts_unique_key") }}
         data_tests:
           - unique
           - not_null
 
-      - name: event_id
+      - name: list_upload_id
         description: |
-          {{ doc("stg_hubspot_deel__marketing_events_event_id") }}
+          {{ doc("stg_hubspot_deel__marketing_event_list_uploads_list_upload_id") }}
 
       - name: hubspot_id
         description: |

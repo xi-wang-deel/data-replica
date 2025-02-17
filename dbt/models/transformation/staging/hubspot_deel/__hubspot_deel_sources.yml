@@ -13,8 +13,8 @@ sources:
       - name: objects_forms
       - name: lists
       - name: list_memberships
-      - name: objects_marketing_events
-      - name: associations_marketing_events_to_contacts
+      - name: objects_marketing_event_list_uploads
+      - name: associations_contacts_to_marketing_event_list_uploads
       - name: objects_marketing_emails
       - name: events_hs_scheduled_email_v2
       - name: events_mta_delivered_email_v2

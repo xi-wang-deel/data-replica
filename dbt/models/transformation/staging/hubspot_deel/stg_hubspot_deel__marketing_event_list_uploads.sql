@@ -1,4 +1,4 @@
--- stg_hubspot_deel__marketing_events
+-- stg_hubspot_deel__marketing_event_list_uploads
 
 {{ config(
    materialized = 'view',
@@ -11,7 +11,7 @@
 with final as (
     select
         -- IDs
-        objectid as event_id,
+        objectid as list_upload_id,
 
         -- Strings
         lower(property_event_status) as event_status,
@@ -21,7 +21,7 @@ with final as (
 
        -- Timestamps
        property_occured_at::timestamp as event_at
-   from {{ source('hubspot_deel_data_share', 'objects_marketing_events') }}
+   from {{ source('hubspot_deel_data_share', 'objects_marketing_event_list_uploads') }}
 )
 
 select * from final

@@ -2,6 +2,7 @@
 
 {{ config(
    materialized = 'incremental',
+   unique_key = 'unique_key',
    transient = false,
    on_schema_change='append_new_columns',
    schema = 'marketing',
