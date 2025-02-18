@@ -501,10 +501,10 @@ Flag if cycle has timesheet report uploaded
 TRUE if the cycle does not have a payroll calendar attached to it
 {% enddocs %}
 
-{% docs fact_payroll_cycles__is_payroll_calendar_order_right %}
-TRUE if the calendar dates in payroll calendar is following the right order.
-For DEEL payment cycles the order is: cycle start date > publishing/processing date > approval date > funding date > payment receipt date > payslip publishing date > pay date
-For SELF payment cycles the order is: cycle start date > publishing/processing date > approval date > payslip publishing date > pay date
+{% docs fact_payroll_cycles__is_payroll_calendar_wrong_order %}
+TRUE if the calendar dates in payroll calendar is following the wrong order.
+For DEEL payment cycles the right order is: cycle start date > publishing/processing date > approval date > funding date > payment receipt date > payslip publishing date > pay date
+For SELF payment cycles the right order is: cycle start date > publishing/processing date > approval date > payslip publishing date > pay date
 {% enddocs %}
 
 {% docs fact_payroll_cycles__has_calendar_date_above_threshold %}

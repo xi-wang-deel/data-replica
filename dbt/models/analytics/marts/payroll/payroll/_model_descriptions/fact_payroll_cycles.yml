@@ -558,9 +558,9 @@ models:
         description: |
           {{ doc("fact_payroll_cycles__is_missing_payroll_calendar") }}
 
-      - name: is_payroll_calendar_order_right
+      - name: is_payroll_calendar_wrong_order
         description: |
-          {{ doc("fact_payroll_cycles__is_payroll_calendar_order_right") }}
+          {{ doc("fact_payroll_cycles__is_payroll_calendar_wrong_order") }}
 
       - name: has_calendar_date_above_threshold
         description: |
