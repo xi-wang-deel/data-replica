@@ -79,13 +79,13 @@ contracts_without_pg_info as (
 
 slack_alert as (
     select
-        '*:loudspeaker: Contract Missing Payroll Group*' || '\n'
-        || '- Contract OID: *' || contract_oid || '* [(view contract)](' || contract_url || ')' || '\n'
-        || '- Organization: *' || organization_name || '*\n'
-        || '- Entity: *' || legal_entity_name || '*\n'
-        || '- Country: *' || country || '*\n'
-        || '- CSM: *' || '<@' || csm_slack_user_id || '>*'
-            as message
+        csm_slack_user_id,
+        csm,
+        contract_oid,
+        contract_url,
+        organization_name,
+        legal_entity_name,
+        country
     from contracts_without_pg_info
 )
 

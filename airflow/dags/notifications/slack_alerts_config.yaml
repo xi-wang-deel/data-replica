@@ -856,11 +856,12 @@
 
 - name: contracts_missing_payroll_group
   owner: payroll
-  type: query_output_to_message
+  type: send_query_results_loop
   schedule_interval: '@monthly'
   channel: C08E0LP42PJ
-  message: ''
+  message: '*:loudspeaker: Contracts Missing Payroll Group:*'
   model: alert_contracts_missing_payroll_group
+  slack_users_column: csm_slack_user_id
 
 - name: data_payroll_on_call_schedule
   owner: payroll
