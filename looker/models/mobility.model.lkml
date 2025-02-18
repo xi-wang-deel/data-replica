@@ -141,7 +141,7 @@ explore: legalpad_product_full_user_questionnaires {
     from: legalpad_product_google_drive_directories
     type: left_outer
     relationship: one_to_many
-    sql_on: ${legalpad_product_cases.case_id} = ${google_drive_directories.case_id} ;;
+    sql_on: ${legalpad_product_cases.case_id} = concat('LP-', ${google_drive_directories.case_id}) ;;
   }
 
 }
