@@ -86,12 +86,32 @@ engagement_daily as (
         {{ ref('int_organization_engagement_daily') }}
 ),
 
+opportunities as (
+    select
+        isod.partition_date as reporting_date,
+        iso.account_id,
+        count(distinct isod.opportunity_id) as open_opportunities
+
+    from
+        {{ ref('int_salesforce_opportunities_daily') }} as isod
+        inner join {{ ref('int_salesforce_opportunities') }} as iso
+            on isod.opportunity_id = iso.opportunity_id
+            and iso.opportunity_created_at::date <= isod.partition_date
+
+    where
+        ifnull(lower(isod.stage_name),'other') not in ('closed lost', 'closed won', 'unqualified', 'won')
+
+    group by all
+),
+
 organization_enriched as (
     select distinct
         isad.partition_date as reporting_date,
         isad.account_id,
         bo.organization_id,
         lower(bo.name) as organization_name,
+        lower(bo.account_owner_region) as organization_region,
+        lower(bo.account_owner_sub_region) as organization_sub_region,
         bo.csm_id as csm_id_current,
         su1.name as csm_name_current,
         su1.manager_name as csm_manager_name_current,
@@ -110,7 +130,8 @@ organization_enriched as (
                 id.is_month_last_day_or_now = 1
                 and id.date < current_date
             )
-        ) as is_month_last_day_or_yesterday
+        ) as is_month_last_day_or_yesterday,
+        o.open_opportunities
 
     from
         {{ ref('int_salesforce_accounts_daily') }} as isad
@@ -144,6 +165,10 @@ organization_enriched as (
                 and bo.organization_id = ed.organization_id
         left join {{ ref('int_date') }} as id   
             on isad.partition_date = id.date
+        left join opportunities as o
+            on 
+                isad.partition_date = o.reporting_date
+                and isad.account_id = o.account_id
 ),
 
 {% set invalid_inputs = [
@@ -349,7 +374,14 @@ input_mapping as (
     select *
 
     from
-        {{ ref('cs_tech_stack__input_mapping_v3') }}
+        {{ ref('cs_tech_stack__input_mapping_v4') }}
+),
+
+competitor_mapping as (
+    select *
+
+    from
+        {{ ref('cs_tech_stack__competitor_mapping_v2') }}
 ),
 
 tech_stack_enriched as (
@@ -373,10 +405,12 @@ tech_stack_enriched as (
         ) as hris_provider_final_clean,
         iff(hris_provider_final_clean in ('(missing)'), '(missing)', coalesce(im1.mapping_simplified, '(unassigned)'))
             as hris_provider_final_clean_simplified,
-        iff(hris_provider_final_clean in ('(missing)'), '0. (missing)', coalesce(im1.mapping_aggregated, '6. (unassigned)')
+        iff(hris_provider_final_clean in ('(missing)'), '0. (missing)', coalesce(im1.mapping_aggregated, '5. (unassigned)')
         ) as hris_provider_final_clean_aggregated,
+        coalesce(cm1.mapping,'low risk') as hris_provider_risk_level,
+        coalesce(cm1.risk_points,1) as hris_provider_risk_points,
         iff(hris_provider_final_clean_aggregated in ('0. (missing)', '1. (missing - client won''t disclose)'), false, true) as is_hris_provider_known,
-        iff(hris_provider_final_clean_aggregated = '4. major competitor', true, false) as is_hris_provider_major_competitor,
+        iff(hris_provider_risk_level = 'high risk', true, false) as is_hris_provider_high_risk_competitor,
         iff(tsb.hris_provider_final like '%deel%', true, false) as is_hris_provider_deel,
         max(case when tsu.is_hris_provider_update then tsu.reporting_date end) as last_hris_provider_update,
 
@@ -391,11 +425,13 @@ tech_stack_enriched as (
         iff(
             contractor_eor_provider_final_clean in ('(missing)'),
             '0. (missing)',
-            iff(contractor_eor_provider_final_clean = '(other)', '3. competitor', coalesce(im2.mapping_aggregated, '6. (unassigned)'))
+            iff(contractor_eor_provider_final_clean = '(other)', '3. competitor', coalesce(im2.mapping_aggregated, '5. (unassigned)'))
         )
             as contractor_eor_provider_final_clean_aggregated,
+        coalesce(cm2.mapping,'low risk') as contractor_eor_provider_risk_level,
+        coalesce(cm2.risk_points,1) as contractor_eor_provider_risk_points,
         iff(contractor_eor_provider_final_clean_aggregated = '0. (missing)', false, true) as is_contractor_eor_provider_known,
-        iff(contractor_eor_provider_final_clean_aggregated = '4. major competitor', true, false) as is_contractor_eor_provider_major_competitor,
+        iff(contractor_eor_provider_risk_level = 'high risk', true, false) as is_contractor_eor_provider_high_risk_competitor,
         iff(tsb.contractor_eor_provider_final like '%deel%', true, false) as is_contractor_eor_provider_deel,
         max(case when tsu.is_contractor_eor_provider_update then tsu.reporting_date end) as last_contractor_eor_provider_update,
 
@@ -407,10 +443,12 @@ tech_stack_enriched as (
             as global_payroll_provider_final_clean,
         iff(global_payroll_provider_final_clean in ('(missing)'), '(missing)', coalesce(im3.mapping_simplified, '(unassigned)'))
             as global_payroll_provider_final_clean_simplified,
-        iff(global_payroll_provider_final_clean in ('(missing)'), '0. (missing)', coalesce(im3.mapping_aggregated, '6. (unassigned)'))
+        iff(global_payroll_provider_final_clean in ('(missing)'), '0. (missing)', coalesce(im3.mapping_aggregated, '5. (unassigned)'))
             as global_payroll_provider_final_clean_aggregated,
+        coalesce(cm3.mapping,'low risk') as global_payroll_provider_risk_level,
+        coalesce(cm3.risk_points,1) as global_payroll_provider_risk_points,
         iff(global_payroll_provider_final_clean_aggregated = '0. (missing)', false, true) as is_global_payroll_provider_known,
-        iff(global_payroll_provider_final_clean_aggregated = '4. major competitor', true, false) as is_global_payroll_provider_major_competitor,
+        iff(global_payroll_provider_risk_level = 'high risk', true, false) as is_global_payroll_provider_high_risk_competitor,
         iff(tsb.global_payroll_provider_final like '%deel%', true, false) as is_global_payroll_provider_deel,
         max(case when tsu.is_global_payroll_provider_update then tsu.reporting_date end) as last_global_payroll_provider_update,
 
@@ -422,10 +460,12 @@ tech_stack_enriched as (
             as domestic_payroll_provider_final_clean,
         iff(domestic_payroll_provider_final_clean in ('(missing)'), '(missing)', coalesce(im4.mapping_simplified, '(unassigned)'))
             as domestic_payroll_provider_final_clean_simplified,
-        iff(domestic_payroll_provider_final_clean in ('(missing)'), '0. (missing)', coalesce(im4.mapping_aggregated, '6. (unassigned)'))
+        iff(domestic_payroll_provider_final_clean in ('(missing)'), '0. (missing)', coalesce(im4.mapping_aggregated, '5. (unassigned)'))
             as domestic_payroll_provider_final_clean_aggregated,
+        coalesce(cm4.mapping,'low risk') as domestic_payroll_provider_risk_level,
+        coalesce(cm4.risk_points,1) as domestic_payroll_provider_risk_points,
         iff(domestic_payroll_provider_final_clean_aggregated = '0. (missing)', false, true) as is_domestic_payroll_provider_known,
-        iff(domestic_payroll_provider_final_clean_aggregated = '4. major competitor', true, false) as is_domestic_payroll_provider_major_competitor,
+        iff(domestic_payroll_provider_risk_level = 'high risk', true, false) as is_domestic_payroll_provider_high_risk_competitor,
         iff(tsb.domestic_payroll_provider_final like '%deel%', true, false) as is_domestic_payroll_provider_deel,
         max(case when tsu.is_domestic_payroll_provider_update then tsu.reporting_date end) as last_domestic_payroll_provider_update,
 
@@ -440,23 +480,25 @@ tech_stack_enriched as (
         iff(
             applicant_tracking_provider_final_clean in ('(missing)'),
             '0. (missing)',
-            iff(applicant_tracking_provider_final_clean = '(other)', '3. competitor', coalesce(im5.mapping_aggregated, '6. (unassigned)'))
+            iff(applicant_tracking_provider_final_clean = '(other)', '3. competitor', coalesce(im5.mapping_aggregated, '5. (unassigned)'))
         )
             as applicant_tracking_provider_final_clean_aggregated,
+        coalesce(cm5.mapping,'low risk') as applicant_tracking_provider_risk_level,
+        coalesce(cm5.risk_points,1) as applicant_tracking_provider_risk_points,
         iff(applicant_tracking_provider_final_clean_aggregated = '0. (missing)', false, true) as is_applicant_tracking_provider_known,
-        iff(applicant_tracking_provider_final_clean_aggregated = '4. major competitor', true, false) as is_applicant_tracking_provider_major_competitor,
+        iff(applicant_tracking_provider_risk_level = 'high risk', true, false) as is_applicant_tracking_provider_high_risk_competitor,
         iff(tsb.applicant_tracking_provider_final like '%deel%', true, false) as is_applicant_tracking_provider_deel,
         max(case when tsu.is_applicant_tracking_provider_update then tsu.reporting_date end) as last_applicant_tracking_provider_update,
 
         iff(
-            is_hris_provider_major_competitor
-            or is_contractor_eor_provider_major_competitor
-            or is_global_payroll_provider_major_competitor
-            or is_domestic_payroll_provider_major_competitor
-            or is_applicant_tracking_provider_major_competitor,
+            is_hris_provider_high_risk_competitor
+            or is_contractor_eor_provider_high_risk_competitor
+            or is_global_payroll_provider_high_risk_competitor
+            or is_domestic_payroll_provider_high_risk_competitor
+            or is_applicant_tracking_provider_high_risk_competitor,
             true,
             false
-        ) as has_major_competitor,
+        ) as has_high_risk_competitor,
         iff(
             is_hris_provider_deel
             or is_contractor_eor_provider_deel
@@ -494,6 +536,26 @@ tech_stack_enriched as (
             on
                 tsb.applicant_tracking_provider_final = im5.input
                 and im5.field in ('ats')
+        left join competitor_mapping as cm1
+            on
+                tsb.organization_region = cm1.region
+                and hris_provider_final_clean = cm1.competitor
+        left join competitor_mapping as cm2
+            on
+                tsb.organization_region = cm2.region
+                and contractor_eor_provider_final_clean = cm2.competitor
+        left join competitor_mapping as cm3
+            on
+                tsb.organization_region = cm3.region
+                and global_payroll_provider_final_clean = cm3.competitor
+        left join competitor_mapping as cm4
+            on
+                tsb.organization_region = cm4.region
+                and domestic_payroll_provider_final_clean = cm4.competitor
+        left join competitor_mapping as cm5
+            on
+                tsb.organization_region = cm5.region
+                and applicant_tracking_provider_final_clean = cm5.competitor
 
     group by all
 ),
@@ -561,7 +623,9 @@ calculation as (
         (
             iff(
                 is_hris_provider_known
-                or (not is_hris_provider_known and hris_provider_final_clean_aggregated = '1. (missing - client won''t disclose)'),
+                or (
+                    not is_hris_provider_known 
+                    and hris_provider_final_clean_aggregated = '1. (missing - client won''t disclose)'),
                 1,
                 0
             )
@@ -575,17 +639,46 @@ calculation as (
         -- No major competitor = low risk = higher score (to be reviewed and adjusted)
         -- Competitor is not known = high risk
         -- ATS field does NOT count towards the risk score
-        iff(is_hris_provider_major_competitor, 1, 0)
-        + iff(is_contractor_eor_provider_major_competitor, 1, 0)
-        + iff(is_global_payroll_provider_major_competitor, 1, 0)
-        + iff(is_domestic_payroll_provider_major_competitor, 1, 0) 
-        + iff(is_applicant_tracking_provider_major_competitor, 1, 0) 
-        as fields_with_major_competitor,
-        iff(not is_hris_provider_known or is_hris_provider_major_competitor, 0, 1)
-        + iff(not is_contractor_eor_provider_known or is_contractor_eor_provider_major_competitor, 0, 1)
-        + iff(not is_global_payroll_provider_known or is_global_payroll_provider_major_competitor, 0, 1)
-        + iff(not is_domestic_payroll_provider_known or is_domestic_payroll_provider_major_competitor, 0, 1)
-        as risk_score,
+        iff(is_hris_provider_high_risk_competitor, 1, 0)
+        + iff(is_contractor_eor_provider_high_risk_competitor, 1, 0)
+        + iff(is_global_payroll_provider_high_risk_competitor, 1, 0)
+        + iff(is_domestic_payroll_provider_high_risk_competitor, 1, 0) 
+        + iff(is_applicant_tracking_provider_high_risk_competitor, 1, 0) 
+        as fields_with_high_risk_competitor,
+        case
+            when 
+                hris_provider_risk_level = 'high risk'
+                or contractor_eor_provider_risk_level = 'high risk'
+                or global_payroll_provider_risk_level = 'high risk'
+                or domestic_payroll_provider_risk_level = 'high risk'
+                or applicant_tracking_provider_risk_level = 'high risk'
+            then 'high risk'
+            else case
+                when
+                    hris_provider_risk_level = 'medium risk'
+                    or contractor_eor_provider_risk_level = 'medium risk'
+                    or global_payroll_provider_risk_level = 'medium risk'
+                    or domestic_payroll_provider_risk_level = 'medium risk'
+                    or applicant_tracking_provider_risk_level = 'medium risk'
+                then 'medium risk'
+                else case
+                    when
+                        hris_provider_risk_level = 'low risk'
+                        or contractor_eor_provider_risk_level = 'low risk'
+                        or global_payroll_provider_risk_level = 'low risk'
+                        or domestic_payroll_provider_risk_level = 'low risk'
+                        or applicant_tracking_provider_risk_level = 'low risk'
+                then 'low risk'
+                else 'no risk'
+                end
+            end
+        end as risk_level_final,
+        (
+            hris_provider_risk_points
+            + contractor_eor_provider_risk_points
+            + global_payroll_provider_risk_points
+            + domestic_payroll_provider_risk_points
+        ) as risk_score,
         data_score + risk_score as tech_stack_score
 
     from
@@ -613,24 +706,24 @@ final as (
         -- Booleans --
         is_active_in_month,
         is_onboarding_complete,
-        is_included_in_portfolio,
         is_month_last_day_or_yesterday,
+        is_included_in_portfolio,
         is_hris_provider_known,
-        is_hris_provider_major_competitor,
+        is_hris_provider_high_risk_competitor,
         is_hris_provider_deel,
         is_contractor_eor_provider_known,
-        is_contractor_eor_provider_major_competitor,
+        is_contractor_eor_provider_high_risk_competitor,
         is_contractor_eor_provider_deel,
         is_global_payroll_provider_known,
-        is_global_payroll_provider_major_competitor,
+        is_global_payroll_provider_high_risk_competitor,
         is_global_payroll_provider_deel,
         is_domestic_payroll_provider_known,
-        is_domestic_payroll_provider_major_competitor,
+        is_domestic_payroll_provider_high_risk_competitor,
         is_domestic_payroll_provider_deel,
         is_applicant_tracking_provider_known,
-        is_applicant_tracking_provider_major_competitor,
+        is_applicant_tracking_provider_high_risk_competitor,
         is_applicant_tracking_provider_deel,
-        has_major_competitor,
+        has_high_risk_competitor,
         has_deel,
         is_last_hris_provider_update_more_than_6_months_old_or_missing,
         is_last_contractor_eor_provider_update_more_than_6_months_old_or_missing,
@@ -645,21 +738,26 @@ final as (
                 and engagement_framework_score >= 1
             )
             or (
-                risk_score = 2
+                risk_score >= 2
+                and risk_score < 3
                 and engagement_framework_score >= 2
             )
             or (
-                risk_score = 1
+                risk_score >= 1
+                and risk_score < 2
                 and engagement_framework_score >= 3
             )
             or (
-                risk_score = 0
+                risk_score >= 0
+                and risk_score < 1
                 and engagement_framework_score = 4
             )
         ) as is_protected_client,
 
         -- Strings --
         organization_name,
+        organization_region,
+        organization_sub_region,
         csm_name_current,
         csm_manager_name_current,
         csm_segment_current,
@@ -673,31 +771,38 @@ final as (
         hris_provider_final_clean,
         hris_provider_final_clean_simplified,
         hris_provider_final_clean_aggregated,
+        hris_provider_risk_level,
         contractor_eor_provider,
         contractor_eor_provider_final,
         contractor_eor_provider_final_clean,
         contractor_eor_provider_final_clean_simplified,
         contractor_eor_provider_final_clean_aggregated,
+        contractor_eor_provider_risk_level,
         global_payroll_provider_main,
         global_payroll_provider_other,
         global_payroll_provider_final,
         global_payroll_provider_final_clean,
         global_payroll_provider_final_clean_simplified,
         global_payroll_provider_final_clean_aggregated,
+        global_payroll_provider_risk_level,
         domestic_payroll_provider_main,
         domestic_payroll_provider_other,
         domestic_payroll_provider_final,
         domestic_payroll_provider_final_clean,
         domestic_payroll_provider_final_clean_simplified,
         domestic_payroll_provider_final_clean_aggregated,
+        domestic_payroll_provider_risk_level,
         applicant_tracking_provider,
         applicant_tracking_provider_final,
         applicant_tracking_provider_final_clean,
         applicant_tracking_provider_final_clean_simplified,
         applicant_tracking_provider_final_clean_aggregated,
+        applicant_tracking_provider_risk_level,
+        risk_level_final,
 
         -- Numeric --
         engagement_framework_score,
+        open_opportunities,
         days_since_last_hris_provider_update,
         days_since_last_contractor_eor_provider_update,
         days_since_last_global_payroll_provider_update,
@@ -705,7 +810,7 @@ final as (
         days_since_last_applicant_tracking_provider_update,
         tech_stack_completion,
         data_score,
-        fields_with_major_competitor,
+        fields_with_high_risk_competitor,
         risk_score,
         tech_stack_score
 

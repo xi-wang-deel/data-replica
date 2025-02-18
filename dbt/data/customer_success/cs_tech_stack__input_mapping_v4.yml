@@ -1,0 +1,28 @@
+version: 2
+
+seeds:
+  - name: cs_tech_stack__input_mapping_v4
+    config:
+      group: customer_success
+    description: |
+      This seed contains the mapping for the CSMs' tech stack fields input, with the goal of normalising and organising.
+    columns:
+      - name: field
+        description: |
+          {{ doc("cs_tech_stack__input_mapping_v4__field") }}
+
+      - name: input
+        description: |
+          {{ doc("cs_tech_stack__input_mapping_v4__input") }}
+
+      - name: mapping
+        description: |
+          {{ doc("cs_tech_stack__input_mapping_v4__mapping") }}
+
+      - name: mapping_simplified
+        description: |
+          {{ doc("cs_tech_stack__input_mapping_v4__mapping_simplified") }}
+
+      - name: mapping_aggregated
+        description: |
+          {{ doc("cs_tech_stack__input_mapping_v4__mapping_aggregated") }}

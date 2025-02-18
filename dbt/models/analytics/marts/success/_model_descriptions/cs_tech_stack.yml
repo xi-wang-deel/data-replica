@@ -1,12 +1,12 @@
-version: 1
+version: 2
 
 models:
   - name: cs_tech_stack
     config:
       group: customer_success
     description: |
-      This table represents a daily view on our clients' Tech Stack (HRIS provider, Contractor / EOR provider, GP provider, DP provider).
-      The main goal behind this table is to shed light on our clients’ tech stack in order to assess churn risk (especially high when clients are using major competitors) and identify consolidation opportunities.
+      This table represents a daily view on our clients' Tech Stack (HRIS provider, Contractor / EOR provider, GP provider, DP provider and ATS provider).
+      The main goal behind this table is to shed light on our clients’ tech stack in order to assess churn risk (especially high when clients are using high risk competitors) and identify consolidation opportunities.
     columns:
       - name: unique_key
         description: |
@@ -67,21 +67,21 @@ models:
         description: |
           {{ doc("cs_tech_stack__is_onboarding_complete") }}
 
-      - name: is_included_in_portfolio
-        description: |
-          {{ doc("cs_tech_stack__is_included_in_portfolio") }}
-
       - name: is_month_last_day_or_yesterday
         description: |
-          {{ doc("cs_tech_stack__is_month_last_day_or_yesterday") }}    
+          {{ doc("cs_tech_stack__is_month_last_day_or_yesterday") }} 
+
+      - name: is_included_in_portfolio
+        description: |
+          {{ doc("cs_tech_stack__is_included_in_portfolio") }}   
 
       - name: is_hris_provider_known
         description: |
           {{ doc("cs_tech_stack__is_hris_provider_known") }}
 
-      - name: is_hris_provider_major_competitor
+      - name: is_hris_provider_high_risk_competitor
         description: |
-          {{ doc("cs_tech_stack__is_hris_provider_major_competitor") }}
+          {{ doc("cs_tech_stack__is_hris_provider_high_risk_competitor") }}
 
       - name: is_hris_provider_deel
         description: |
@@ -91,9 +91,9 @@ models:
         description: |
           {{ doc("cs_tech_stack__is_contractor_eor_provider_known") }}
 
-      - name: is_contractor_eor_provider_major_competitor
+      - name: is_contractor_eor_provider_high_risk_competitor
         description: |
-          {{ doc("cs_tech_stack__is_contractor_eor_provider_major_competitor") }}
+          {{ doc("cs_tech_stack__is_contractor_eor_provider_high_risk_competitor") }}
 
       - name: is_contractor_eor_provider_deel
         description: |
@@ -103,9 +103,9 @@ models:
         description: |
           {{ doc("cs_tech_stack__is_global_payroll_provider_known") }}
 
-      - name: is_global_payroll_provider_major_competitor
+      - name: is_global_payroll_provider_high_risk_competitor
         description: |
-          {{ doc("cs_tech_stack__is_global_payroll_provider_major_competitor") }}
+          {{ doc("cs_tech_stack__is_global_payroll_provider_high_risk_competitor") }}
 
       - name: is_global_payroll_provider_deel
         description: |
@@ -115,9 +115,9 @@ models:
         description: |
           {{ doc("cs_tech_stack__is_domestic_payroll_provider_known") }}
 
-      - name: is_domestic_payroll_provider_major_competitor
+      - name: is_domestic_payroll_provider_high_risk_competitor
         description: |
-          {{ doc("cs_tech_stack__is_domestic_payroll_provider_major_competitor") }}
+          {{ doc("cs_tech_stack__is_domestic_payroll_provider_high_risk_competitor") }}
 
       - name: is_domestic_payroll_provider_deel
         description: |
@@ -127,17 +127,17 @@ models:
         description: |
           {{ doc("cs_tech_stack__is_applicant_tracking_provider_known") }}
 
-      - name: is_applicant_tracking_provider_major_competitor
+      - name: is_applicant_tracking_provider_high_risk_competitor
         description: |
-          {{ doc("cs_tech_stack__is_applicant_tracking_provider_major_competitor") }}
+          {{ doc("cs_tech_stack__is_applicant_tracking_provider_high_risk_competitor") }}
 
       - name: is_applicant_tracking_provider_deel
         description: |
           {{ doc("cs_tech_stack__is_applicant_tracking_provider_deel") }}
 
-      - name: has_major_competitor
+      - name: has_high_risk_competitor
         description: |
-          {{ doc("cs_tech_stack__has_major_competitor") }}
+          {{ doc("cs_tech_stack__has_high_risk_competitor") }}
 
       - name: has_deel
         description: |
@@ -178,6 +178,14 @@ models:
       - name: organization_name
         description: |
           {{ doc("cs_tech_stack__organization_name") }}
+
+      - name: organization_region
+        description: |
+          {{ doc("cs_tech_stack__organization_region") }}
+
+      - name: organization_sub_region
+        description: |
+          {{ doc("cs_tech_stack__organization_sub_region") }}
 
       - name: csm_name_current
         description: |
@@ -230,6 +238,10 @@ models:
       - name: hris_provider_final_clean_aggregated
         description: |
           {{ doc("cs_tech_stack__hris_provider_final_clean_aggregated") }}
+
+      - name: hris_provider_risk_level
+        description: |
+          {{ doc("cs_tech_stack__hris_provider_risk_level") }}
       
       - name: contractor_eor_provider
         description: |
@@ -250,6 +262,10 @@ models:
       - name: contractor_eor_provider_final_clean_aggregated
         description: |
           {{ doc("cs_tech_stack__contractor_eor_provider_final_clean_aggregated") }}
+
+      - name: contractor_eor_provider_risk_level
+        description: |
+          {{ doc("cs_tech_stack__contractor_eor_provider_risk_level") }}
 
       - name: global_payroll_provider_main
         description: |
@@ -275,6 +291,10 @@ models:
         description: |
           {{ doc("cs_tech_stack__global_payroll_provider_final_clean_aggregated") }}
 
+      - name: global_payroll_provider_risk_level
+        description: |
+          {{ doc("cs_tech_stack__global_payroll_provider_risk_level") }}
+
       - name: domestic_payroll_provider_main
         description: |
           {{ doc("cs_tech_stack__domestic_payroll_provider_main") }}
@@ -299,6 +319,10 @@ models:
         description: |
           {{ doc("cs_tech_stack__domestic_payroll_provider_final_clean_aggregated") }}
 
+      - name: domestic_payroll_provider_risk_level
+        description: |
+          {{ doc("cs_tech_stack__domestic_payroll_provider_risk_level") }}
+
       - name: applicant_tracking_provider
         description: |
           {{ doc("cs_tech_stack__applicant_tracking_provider") }}
@@ -319,9 +343,21 @@ models:
         description: |
           {{ doc("cs_tech_stack__applicant_tracking_provider_final_clean_aggregated") }}
 
+      - name: applicant_tracking_provider_risk_level
+        description: |
+          {{ doc("cs_tech_stack__applicant_tracking_provider_risk_level") }}
+
+      - name: risk_level_final
+        description: |
+          {{ doc("cs_tech_stack__risk_level_final") }}
+
       - name: engagement_framework_score
         description: |
           {{ doc("cs_tech_stack__engagement_framework_score") }}
+
+      - name: open_opportunities
+        description: |
+          {{ doc("cs_tech_stack__open_opportunities") }}
 
       - name: days_since_last_hris_provider_update
         description: |
@@ -351,9 +387,9 @@ models:
         description: |
           {{ doc("cs_tech_stack__data_score") }}
 
-      - name: fields_with_major_competitor
+      - name: fields_with_high_risk_competitor
         description: |
-          {{ doc("cs_tech_stack__fields_with_major_competitor") }}
+          {{ doc("cs_tech_stack__fields_with_high_risk_competitor") }}
 
       - name: risk_score
         description: |
