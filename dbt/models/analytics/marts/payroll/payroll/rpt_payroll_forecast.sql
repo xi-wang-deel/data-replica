@@ -166,19 +166,6 @@ contracts_final as (
 
 ),
 
-g2n_report_items as (
-    select
-        i.contract_oid,
-        r.payroll_event_external_id,
-        i.base_salary,
-        i.gross_pay,
-        i.net_pay
-    from {{ ref('gross_to_net_payroll_report_items') }} as i
-        left join {{ ref('gross_to_net_payroll_reports') }} as r
-            on i.g2n_report_id = r.g2n_report_id
-    where r.g2n_deleted_at is null
-),
-
 payroll_processing as (
     select
         pp.contract_oid,
@@ -187,20 +174,61 @@ payroll_processing as (
         pp.cycle_start_date,
         pp.cycle_end_date,
         pc.cycle_state,
+        pp.payroll_legal_entity_country_code as country_code,
         pp.payroll_event_id,
+        case
+            when pp.g2n_currency_code = 'GHC' then 'GHS'
+            when pp.g2n_currency_code = 'ZMK' then 'ZMW'
+            when pp.g2n_currency_code = 'LTL' then 'EUR'
+            when pp.g2n_currency_code = 'MTL' then 'EUR'
+            when pp.g2n_currency_code = 'AZM' then 'AZN'
+            when pp.g2n_currency_code = 'EEK' then 'EUR'
+            when pp.g2n_currency_code = 'TRL' then 'TRY'
+            when pp.g2n_currency_code = 'MZM' then 'MZN'
+            when pp.g2n_currency_code = 'LVL' then 'EUR'
+            when pp.g2n_currency_code = 'CYP' then 'EUR'
+            when pp.g2n_currency_code = 'SIT' then 'EUR'
+            when pp.g2n_currency_code = 'TRL' then 'EUR'
+            when pp.g2n_currency_code = 'ROL' then 'RON'
+            when pp.g2n_currency_code = 'MGF' then 'MGA'
+            when pp.g2n_currency_code = 'SKK' then 'EUR'
+            when pp.g2n_currency_code = 'BYR' then 'BYN'
+            else pp.g2n_currency_code
+        end as g2n_currency_code_adj,
+        coalesce(pp.payout_request_currency_code, lp.currency, pp.g2n_currency_code) as payment_currency_adj,
         pp.payroll_legal_entity_country_code as country,
-        coalesce(pp.base_salary, i.base_salary) as base_salary,
-        case when pp.gross_pay = 0 then coalesce(pp.base_salary, i.base_salary) else coalesce(pp.gross_pay, i.gross_pay) end as gross_pay,
-        case when pp.gross_pay = 0 then 0 else coalesce(pp.gross_pay, i.gross_pay) end - coalesce(pp.base_salary, i.base_salary) as bonuses_gross_pay,
-        coalesce(pp.net_pay, i.net_pay) as net_pay
+        pp.base_salary,
+        case when pp.gross_pay = 0 then pp.base_salary else pp.gross_pay end as gross_pay,
+        case when gross_pay = 0 then 0 else pp.gross_pay end - pp.base_salary as bonuses_gross_pay,
+        pp.net_pay as net_pay
     from {{ ref('fact_payroll_processing') }} as pp
         left join {{ ref('fact_payroll_cycles') }} as pc
             on pp.payroll_event_id = pc.payroll_event_id
-        left join g2n_report_items as i
-            on pp.contract_oid = i.contract_oid and pp.payroll_event_id = i.payroll_event_external_id
+        left join last_payment_currency as lp
+            on pp.contract_oid = lp.contract_oid
     where
         pp.contract_type_main in ('gp', 'eor')
         and pp.payroll_event_type = 'REGULAR'
+),
+
+payroll_processing_adj as (
+    select
+        pp.*,
+        f1.fx_rate as g2n_currency_to_usd_fx_rate,
+        f2.fx_rate as payout_request_currency_to_usd_fx_rate,
+        pp.base_salary / g2n_currency_to_usd_fx_rate * payout_request_currency_to_usd_fx_rate as base_salary_payout_currency,
+        pp.gross_pay / g2n_currency_to_usd_fx_rate * payout_request_currency_to_usd_fx_rate as gross_pay_payout_currency,
+        pp.bonuses_gross_pay / g2n_currency_to_usd_fx_rate * payout_request_currency_to_usd_fx_rate as bonuses_gross_pay_payout_currency,
+        pp.net_pay / g2n_currency_to_usd_fx_rate * payout_request_currency_to_usd_fx_rate as net_pay_payout_currency
+    from payroll_processing as pp
+        left join {{ ref('int_forex') }} as f1
+            on
+                pp.g2n_currency_code_adj = f1.to_currency
+                and date_trunc('day', f1.conversion_date) = date_trunc('day', pp.cycle_start_date)
+        left join {{ ref('int_forex') }} as f2
+            on
+                pp.payment_currency_adj = f2.to_currency
+                and date_trunc('day', f2.conversion_date) = date_trunc('day', pp.cycle_start_date)
 ),
 
 contract_tax_rate as (
@@ -228,9 +256,9 @@ country_tax_rate as (
 bonuses_per_contract as (
     select
         contract_oid,
-        avg(gross_pay - base_salary) as median_bonus
-    from payroll_processing
-    where gross_pay > 0
+        avg(gross_pay_payout_currency - base_salary_payout_currency) as median_bonus
+    from payroll_processing_adj
+    where gross_pay_payout_currency > 0
     group by all
     having median_bonus >= 0
 ),
@@ -259,22 +287,22 @@ final_predict as (
         pp.cycle_end_date,
         pp.payroll_event_id,
         f.cl_annual_salary / 12 / f.days_in_month as base_salary_predict,
-        pp.base_salary / datediff('d', pp.cycle_start_date, pp.cycle_end_date) as base_salary_fact,
+        pp.base_salary_payout_currency / datediff('d', pp.cycle_start_date, pp.cycle_end_date) as base_salary_fact,
         case when pp.cycle_state = 'CLOSED' or pp.cycle_state is null then base_salary_fact else coalesce(base_salary_fact, base_salary_predict) end
             as base_salary_predict_with_g2n,
         base_salary_predict + (coalesce(bonuses_per_contract.median_bonus, 0) / f.days_in_month) as gross_pay_predict,
-        pp.gross_pay / datediff('d', pp.cycle_start_date, pp.cycle_end_date) as gross_pay_fact,
+        pp.gross_pay_payout_currency / datediff('d', pp.cycle_start_date, pp.cycle_end_date) as gross_pay_fact,
         case when pp.cycle_state = 'CLOSED' or pp.cycle_state is null then gross_pay_fact else coalesce(gross_pay_fact, gross_pay_predict) end
             as gross_pay_predict_with_g2n,
         gross_pay_predict * (1 - coalesce(contract_tax_rate.median_tax_rate_per_contract, country_tax_rate.median_tax_rate)) as net_pay_predict,
-        pp.net_pay / datediff('d', pp.cycle_start_date, pp.cycle_end_date) as net_pay_fact,
+        pp.net_pay_payout_currency / datediff('d', pp.cycle_start_date, pp.cycle_end_date) as net_pay_fact,
         case when pp.cycle_state = 'CLOSED' or pp.cycle_state is null then net_pay_fact else coalesce(net_pay_fact, net_pay_predict) end
             as net_pay_predict_with_g2n,
         gross_pay_predict - net_pay_predict as liabilities_predict,
         gross_pay_fact - net_pay_fact as liabilities_fact,
         gross_pay_predict_with_g2n - net_pay_predict_with_g2n as liabilities_predict_with_g2n
     from contracts_final as f
-        left join payroll_processing as pp
+        left join payroll_processing_adj as pp
             on
                 f.contract_oid = pp.contract_oid
                 and f.active_date >= pp.cycle_start_date
