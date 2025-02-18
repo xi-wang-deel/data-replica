@@ -77,7 +77,6 @@ final as (
         array_sort(sr.data['input']['invoiceStatuses'], true) as input_invoice_statuses,
         array_sort(sr.data['input']['contractIdsByName']['real'], true) as input_contract_oids,
         array_sort(sr.data['input']['contractIdsByName']['system'], true) as input_contract_ids,
-        sr.data['output']['rows'] as output_rows,
 
         -- IDs
         sr.organization_id,

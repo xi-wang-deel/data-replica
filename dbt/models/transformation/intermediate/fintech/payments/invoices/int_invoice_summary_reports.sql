@@ -27,96 +27,97 @@ summary_reports as (
 summary_reports_invoice_details as (
     select
         reports.*,
-        invoice.value['status']['sourceValue']::text as status,
-        invoice.value['invoiceId']['sourceValue']::text as invoice_oid,
-        coalesce(invoice.value['accruedHoliday']['sourceValue']['value']::float, 0) as accrued_holiday_amount,
-        coalesce(invoice.value['additionalFee']['sourceValue']['value']::float, 0) as additional_fee_amount,
-        coalesce(invoice.value['allowance']['sourceValue']['value']::float, 0) as allowance_amount,
-        coalesce(invoice.value['anytimePayrollFee']['sourceValue']['value']::float, 0) as anytime_payroll_fee_amount,
-        coalesce(invoice.value['bonus']['sourceValue']['value']::float, 0) as bonus_amount,
-        coalesce(invoice.value['commissions']['sourceValue']['value']::float, 0) as commissions_amount,
-        coalesce(invoice.value['deductions']['sourceValue']['value']::float, 0) as deductions_amount,
-        coalesce(invoice.value['deelFees']['sourceValue']['value']::float, 0) as deel_fees_amount,
-        coalesce(invoice.value['deposit']['sourceValue']['value']::float, 0) as deposit_amount,
-        coalesce(invoice.value['employerCost']['sourceValue']['value']::float, 0) as employer_cost_amount,
-        coalesce(invoice.value['eorForeignCurrencyFees']['sourceValue']['value']::float, 0) as eor_foreign_currency_fees_amount,
-        coalesce(invoice.value['eorHealthInsuranceFees']['sourceValue']['value']::float, 0) as eor_health_insurance_fees_amount,
-        coalesce(invoice.value['eorHofyEquipmentFees']['sourceValue']['value']::float, 0) as eor_hofy_equipment_fees,
-        coalesce(invoice.value['eorLifeInsuranceFees']['sourceValue']['value']::float, 0) as eor_life_insurance_fees,
-        coalesce(invoice.value['eorManagementFees']['sourceValue']['value']::float, 0) as eor_management_fees,
-        coalesce(invoice.value['eorOffBoardingFees']['sourceValue']['value']::float, 0) as eor_off_boarding_fees,
-        coalesce(invoice.value['eorPensionFees']['sourceValue']['value']::float, 0) as eor_pension_fees,
-        coalesce(invoice.value['eorSetupFees']['sourceValue']['value']::float, 0) as eor_setup_fees,
-        coalesce(invoice.value['eorWetInkFees']['sourceValue']['value']::float, 0) as eor_wet_ink_fees,
-        coalesce(invoice.value['expenses']['sourceValue']['value']::float, 0) as expenses_amount,
-        coalesce(invoice.value['fundingAmount']['sourceValue']['value']::float, 0) as funding_amount,
-        coalesce(invoice.value['healthAllowance']['sourceValue']['value']::float, 0) as health_allowance,
-        coalesce(invoice.value['healthBenefit']['sourceValue']['value']::float, 0) as health_benefit,
-        coalesce(invoice.value['healthInsuranceFee']['sourceValue']['value']::float, 0) as health_insurance_fee,
-        coalesce(invoice.value['managementFee']['sourceValue']['value']::float, 0) as management_fee,
-        coalesce(invoice.value['offboardingFee']['sourceValue']['value']::float, 0) as offboarding_fee,
-        coalesce(invoice.value['otherItems']['sourceValue']['value']::float, 0) as other_items_amount,
-        coalesce(invoice.value['overtime']['sourceValue']['value']::float, 0) as overtime_amount,
-        coalesce(invoice.value['pension']['sourceValue']['value']::float, 0) as pension_amount,
-        coalesce(invoice.value['pensionFee']['sourceValue']['value']::float, 0) as pension_fee,
-        coalesce(invoice.value['proRata']['sourceValue']['value']::float, 0) as pro_rata_amount,
-        coalesce(invoice.value['setupFee']['sourceValue']['value']::float, 0) as setup_fee,
-        coalesce(invoice.value['severance']['sourceValue']['value']::float, 0) as severance_amount,
-        coalesce(invoice.value['shieldContractorCosts']['sourceValue']['value']::float, 0) as shield_contractor_costs,
-        coalesce(invoice.value['signingBonus']['sourceValue']['value']::float, 0) as signing_bonus,
-        coalesce(invoice.value['taxes']['sourceValue']['value']::float, 0) as taxes_amount,
-        coalesce(invoice.value['tax_ruling']['sourceValue']['value']::float, 0) as tax_ruling,
-        coalesce(invoice.value['vatAdjustment']['sourceValue']['value']::float, 0) as vat_adjustment,
-        coalesce(invoice.value['weWorkAccessFees']['sourceValue']['value']::float, 0) as we_work_access_fees,
-        coalesce(invoice.value['withholdingTax']['sourceValue']['value']::float, 0) as withholding_tax_amount,
-        coalesce(invoice.value['work']['sourceValue']['value']::float, 0) as work_amount,
-        coalesce(invoice.value['total']['sourceValue']['value']::float, 0) as total_amount,
+        invoice.status,
+        invoice.invoice_oid,
+        invoice.accrued_holiday_amount,
+        invoice.additional_fee_amount,
+        invoice.allowance_amount,
+        invoice.anytime_payroll_fee_amount,
+        invoice.bonus_amount,
+        invoice.commissions_amount,
+        invoice.deductions_amount,
+        invoice.deel_fees_amount,
+        invoice.deposit_amount,
+        invoice.employer_cost_amount,
+        invoice.eor_foreign_currency_fees_amount,
+        invoice.eor_health_insurance_fees_amount,
+        invoice.eor_hofy_equipment_fees,
+        invoice.eor_life_insurance_fees,
+        invoice.eor_management_fees,
+        invoice.eor_off_boarding_fees,
+        invoice.eor_pension_fees,
+        invoice.eor_setup_fees,
+        invoice.eor_wet_ink_fees,
+        invoice.expenses_amount,
+        invoice.funding_amount,
+        invoice.health_allowance,
+        invoice.health_benefit,
+        invoice.health_insurance_fee,
+        invoice.management_fee,
+        invoice.offboarding_fee,
+        invoice.other_items_amount,
+        invoice.overtime_amount,
+        invoice.pension_amount,
+        invoice.pension_fee,
+        invoice.pro_rata_amount,
+        invoice.setup_fee,
+        invoice.severance_amount,
+        invoice.shield_contractor_costs,
+        invoice.signing_bonus,
+        invoice.taxes_amount,
+        invoice.tax_ruling,
+        invoice.vat_adjustment,
+        invoice.we_work_access_fees,
+        invoice.withholding_tax_amount,
+        invoice.work_amount,
+        invoice.total_amount,
         -- Calculation of total for the check
-        accrued_holiday_amount
-        + additional_fee_amount
-        + allowance_amount
-        + anytime_payroll_fee_amount
-        + bonus_amount
-        + commissions_amount
-        + deductions_amount
-        + deel_fees_amount
-        + deposit_amount
-        + employer_cost_amount
-        + eor_foreign_currency_fees_amount
-        + eor_health_insurance_fees_amount
-        + eor_hofy_equipment_fees
-        + eor_life_insurance_fees
-        + eor_management_fees
-        + eor_off_boarding_fees
-        + eor_pension_fees
-        + eor_setup_fees
-        + eor_wet_ink_fees
-        + expenses_amount
-        + funding_amount
-        + health_allowance
-        + health_benefit
-        + health_insurance_fee
-        + management_fee
-        + offboarding_fee
-        + other_items_amount
-        + overtime_amount
-        + pension_amount
-        + pension_fee
-        + pro_rata_amount
-        + setup_fee
-        + severance_amount
-        + shield_contractor_costs
-        + signing_bonus
-        + taxes_amount
-        + tax_ruling
-        + vat_adjustment
-        + we_work_access_fees
-        + withholding_tax_amount
-        + work_amount as total_recalc,
-        round(total_recalc, 0) = round(total_amount, 0) as is_invoice_columns_match_total
-    from summary_reports as reports,
-        lateral flatten(input => reports.output_rows) as invoice
-    having invoice_oid is not null
+        invoice.accrued_holiday_amount
+        + invoice.additional_fee_amount
+        + invoice.allowance_amount
+        + invoice.anytime_payroll_fee_amount
+        + invoice.bonus_amount
+        + invoice.commissions_amount
+        + invoice.deductions_amount
+        + invoice.deel_fees_amount
+        + invoice.deposit_amount
+        + invoice.employer_cost_amount
+        + invoice.eor_foreign_currency_fees_amount
+        + invoice.eor_health_insurance_fees_amount
+        + invoice.eor_hofy_equipment_fees
+        + invoice.eor_life_insurance_fees
+        + invoice.eor_management_fees
+        + invoice.eor_off_boarding_fees
+        + invoice.eor_pension_fees
+        + invoice.eor_setup_fees
+        + invoice.eor_wet_ink_fees
+        + invoice.expenses_amount
+        + invoice.funding_amount
+        + invoice.health_allowance
+        + invoice.health_benefit
+        + invoice.health_insurance_fee
+        + invoice.management_fee
+        + invoice.offboarding_fee
+        + invoice.other_items_amount
+        + invoice.overtime_amount
+        + invoice.pension_amount
+        + invoice.pension_fee
+        + invoice.pro_rata_amount
+        + invoice.setup_fee
+        + invoice.severance_amount
+        + invoice.shield_contractor_costs
+        + invoice.signing_bonus
+        + invoice.taxes_amount
+        + invoice.tax_ruling
+        + invoice.vat_adjustment
+        + invoice.we_work_access_fees
+        + invoice.withholding_tax_amount
+        + invoice.work_amount as total_recalc,
+        round(total_recalc, 0) = round(invoice.total_amount, 0) as is_invoice_columns_match_total
+    from summary_reports as reports
+        left join {{ ref('stg_external_tables__invoice_summary_reports_extracted') }} as invoice
+            on reports.file_name = invoice.file_name
+    where invoice.invoice_oid is not null
 ),
 
 invoices as (
