@@ -81,11 +81,59 @@ hr__workers_using_custom_fields_w_value as ( -- CTE for hris_profiles with fille
     from {{ ref('int_deel_hr_custom_field_usage') }} as cf
         inner join daily_hris_profile_spine as spine
             on
-                spine.hris_profile_id = cf.custom_field_worker_hris_profile_id
+                cf.custom_field_worker_hris_profile_id = spine.hris_profile_id
                 and cf.value_created_at <= spine.reporting_date
     where
         cf.field_value is not null
         and spine.count_active_contracts_on_date > 0
+    group by all
+),
+
+hr__workers_w_org_structure as (
+    select
+        spine.reporting_date::date as start_date,
+        spine.reporting_date::date as end_date,
+        spine.hris_profile_id,
+        'hr' as feature_category,
+        'deel_hr_org_structure_adoption' as feature_name,
+        'count_org_structures_or_relations_assigned' as metric_name,
+        count(distinct events.event_id) as metric_result
+    from daily_hris_profile_spine as spine
+        inner join
+            (
+                -- assigned a position - usage of org structures
+                select
+                    ihp.hris_profile_id,
+                    hp.created_at::date as event_date,
+                    hp.hris_position_id::varchar as event_id
+                from {{ ref('stg_deel_public__hris_positions') }} as hp
+                    left join {{ ref('int_hris_profiles') }} as ihp
+                        on hp.hris_profile_id = ihp.hris_profile_oid
+                where hp.hris_team_id is not null
+
+                union all
+
+                -- assignment of relationships - parent
+                select
+                    parent_hris_profile_id as hris_profile_id,
+                    created_at::date as event_date,
+                    hris_relationship_id::varchar as event_id
+                from {{ ref('stg_deel_public__hris_relationships') }}
+
+                union
+
+                -- assignment of relationships - child
+                select
+                    child_hris_profile_id as hris_profile_id,
+                    created_at::date as event_date,
+                    hris_relationship_id::varchar as event_id
+                from {{ ref('stg_deel_public__hris_relationships') }}
+
+            ) as events
+            on
+                spine.hris_profile_id = events.hris_profile_id
+                and spine.reporting_date >= events.event_date
+    where spine.count_active_contracts_on_date > 0
     group by all
 ),
 
@@ -107,6 +155,11 @@ hris_profile_feature_union as ( -- Union all profile feature CTE's into one tabl
 
     select *
     from hr__workers_using_custom_fields_w_value
+
+    union all
+
+    select *
+    from hr__workers_w_org_structure
 ),
 
 final as ( -- Join daily_profile_spine to the profile features union cte

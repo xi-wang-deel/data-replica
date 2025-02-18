@@ -77,6 +77,9 @@ view: +fact_organization_product_features_usage_monthly {
     allowed_value: {label: "Feature: Deel HR Direct Employee Logins" value: "deel_hr_direct_employee_logins"}
     allowed_value: {label: "Feature: Deel HR Mass Editing" value: "deel_hr_mass_editing"}
     allowed_value: {label: "Feature: Deel HR Org Chart Relationships" value: "deel_hr_org_chart_relationships"}
+    allowed_value: {label: "Feature: Deel HR Org Chart Usage" value: "deel_hr_org_chart_usage"}
+    allowed_value: {label: "Feature: Deel HR Org Structure Usage" value: "deel_hr_org_structure_usage"}
+    allowed_value: {label: "Feature: Deel HR Org Structure Adoption" value: "deel_hr_org_structure_adoption"}
     allowed_value: {label: "Feature: Deel HR Time Off" value: "deel_hr_time_off"}
     allowed_value: {label: "Feature: Deel HR Time Off usage" value: "deel_hr_time_off_usage"}
     allowed_value: {label: "Feature: Deel HR Workflows Engagement" value: "deel_hr_workflows_engagement"}
@@ -207,6 +210,9 @@ view: +fact_organization_product_features_usage_monthly {
           when ${feature_name} = 'deel_hr_direct_employee_logins' then 'Feature: Deel HR Direct Employee Logins'
           when ${feature_name} = 'deel_hr_mass_editing' then 'Feature: Deel HR Mass Editing'
           when ${feature_name} = 'deel_hr_org_chart_relationships' then 'Feature: Deel HR Org Chart Relationships'
+          when ${feature_name} = 'deel_hr_org_chart_usage' then 'Feature: Deel HR Org Chart Usage'
+          when ${feature_name} = 'deel_hr_org_structure_usage' then 'Feature: Deel HR Org Structure Usage'
+          when ${feature_name} = 'deel_hr_org_structure_adoption' then 'Feature: Deel HR Org Structure Adoption'
           when ${feature_name} = 'deel_hr_time_off' then 'Feature: Deel HR Time Off'
           when ${feature_name} = 'deel_hr_time_off_usage' then 'Feature: Deel HR Time Off usage'
           when ${feature_name} = 'deel_hr_workflows_engagement' then 'Feature: Deel HR Workflows Engagement'
@@ -310,6 +316,9 @@ view: +fact_organization_product_features_usage_monthly {
           when ${output_metric_name} = 'count_direct_employee_logins_30d' then 'Count direct employees logins - last 30 days'
           when ${output_metric_name} = 'count_mass_edits_30d' then 'Count mass edits - last 30 days'
           when ${output_metric_name} = 'count_org_chart_uses_30d' then 'Count org chart and org structures uses - last 30 days'
+          when ${output_metric_name} = 'count_org_chart_key_actions_30d' then 'Count of Search, Filter, Group or Open Profile actions in the Org Chart - last 30 days'
+          when ${output_metric_name} = 'count_org_structure_uses_30d' then 'Count of Org Structure uses (creation and assignments) - last 30 days'
+          when ${output_metric_name} = 'pct_workers_w_org_structure_or_relation_assigned' then '% Active workers with a worker relationship or an org structure assigned'
           when ${output_metric_name} = 'pct_active_workers_requested_time_off_180d' then '% Active workers requested time off - last 180 days'
           when ${output_metric_name} = 'count_time_off_uses_30d' then 'Count time off uses - last 30 days'
           when ${output_metric_name} = 'count_workflows_30d' then 'Count workflows - last 30 days'

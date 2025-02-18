@@ -1461,6 +1461,116 @@ temp_hr__count_custom_fields_usage as (
     group by all
 ),
 
+hr__count_org_structure_usage_30d as (
+    select
+        org.reporting_date::date as start_date,
+        org.reporting_date::date as end_date,
+        org.organization_id,
+        'hr' as feature_category,
+        'deel_hr_org_structure_usage' as feature_name,
+        'count_org_structure_uses_30d' as metric_name,
+        count(distinct events.event_id) as metric_result
+    from daily_organization_spine as org
+        inner join
+            (
+                --create org structures that are not default
+                select
+                    organization_id as organization_id,
+                    created_at::date as event_date,
+                    hris_org_structure_id::varchar as event_id
+                from {{ ref('stg_deel_public__hris_org_structures') }}
+                where org_structure_type != 'DEFAULT'
+
+                union all
+
+                --create teams that are not default
+                select
+                    hos.organization_id as organization_id,
+                    ht.created_at::date as event_date,
+                    ht.hris_team_id::varchar as event_id
+                from {{ ref('stg_deel_public__hris_org_structures') }} as hos
+                    inner join {{ ref('stg_deel_public__hris_teams') }} as ht
+                        on ht.hris_org_structure_id = hos.hris_org_structure_id
+                where hos.org_structure_type != 'DEFAULT'
+
+                union all
+
+                --create relationships that are not default
+                select
+                    organization_id as organization_id,
+                    created_at::date as event_date,
+                    hris_relationship_type_id::varchar as event_id
+                from {{ ref('stg_deel_public__hris_relationship_types') }}
+                where is_default = false -- get only the ones that the org actually used as activity
+
+                union all
+
+                --create teams that are not default
+                select
+                    hos.organization_id as organization_id,
+                    ht.updated_at::date as event_date,
+                    ht.hris_team_id::varchar as event_id
+                from {{ ref('stg_deel_public__hris_org_structures') }} as hos
+                    inner join {{ ref('stg_deel_public__hris_teams') }} as ht
+                        on ht.hris_org_structure_id = hos.hris_org_structure_id
+                where ht.created_at::date != ht.updated_at::date
+
+                union all
+
+                --update relationships
+                select
+                    organization_id as organization_id,
+                    updated_at::date as event_date,
+                    hris_relationship_type_id::varchar as event_id
+                from {{ ref('stg_deel_public__hris_relationship_types') }}
+                where created_at::date != updated_at::date
+
+                union all
+                -- assigned a position - usage of org structures
+                select
+                    hos.organization_id as organization_id,
+                    hp.created_at::date as event_date,
+                    hp.hris_position_id::varchar as event_id
+                from {{ ref('stg_deel_public__hris_positions') }} as hp
+                    inner join {{ ref('stg_deel_public__hris_teams') }} as ht
+                        on hp.hris_team_id = ht.hris_team_id
+                    inner join {{ ref('stg_deel_public__hris_org_structures') }} as hos
+                        on ht.hris_org_structure_id = hos.hris_org_structure_id
+
+                union all
+
+                -- assign a worker relationships
+                select
+                    organization_id as organization_id,
+                    created_at::date as event_date,
+                    hris_relationship_id::varchar as event_id
+                from {{ ref('int_deel_hr__hris_relationships') }}
+
+            ) as events
+            on
+                org.organization_id = events.organization_id
+                and date_trunc(day, events.event_date) between org.reporting_date::date - 30 and org.reporting_date::date
+    group by all
+),
+
+hr__count_org_chart_usage_30d as (
+    select
+        org.reporting_date::date as start_date,
+        org.reporting_date::date as end_date,
+        org.organization_id,
+        'hr' as feature_category,
+        'deel_hr_org_chart_usage' as feature_name,
+        'count_org_chart_key_actions_30d' as metric_name,
+        sum(events.count_key_actions_events) as metric_result
+    from daily_organization_spine as org
+        inner join {{ ref('int_deel_hr__user_org_chart_events_daily') }} as events
+            on
+                org.organization_id = events.organization_id
+                and events.event_date between org.reporting_date::date - 30 and org.reporting_date::date
+    where events.count_key_actions_events > 0
+    group by all
+),
+
 organization_feature_union as ( -- Union all organization feature CTE's into one table
     select *
     from deel_ai__count_deel_ai_conversations
@@ -1729,6 +1839,16 @@ organization_feature_union as ( -- Union all organization feature CTE's into one
 
     select *
     from temp_hr__count_custom_fields_usage
+
+    union all
+
+    select *
+    from hr__count_org_structure_usage_30d
+
+    union all
+
+    select *
+    from hr__count_org_chart_usage_30d
 
 ),
 

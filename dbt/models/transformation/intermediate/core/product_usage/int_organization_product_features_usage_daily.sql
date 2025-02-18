@@ -2706,6 +2706,91 @@ temp_hr__deel_hr_count_custom_fields_usage__cte_1 as (
     group by all
 ),
 
+hr__deel_hr_org_structure_usage__cte1 as (
+    select
+        acc.date,
+        acc.organization_id,
+        'hr' as feature_category,
+        'deel_hr_org_structure_usage' as feature_name,
+        'count_org_structure_uses_30d' as input_metric_1_name,
+        'orgs_active' as input_metric_2_name,
+        'count_org_structure_uses_30d' as output_metric_name,
+        iff(iofd.metric_result > 0, 1, 0) as input_metric_1,
+        1::integer as input_metric_2,
+        round(input_metric_1 / nullif(input_metric_2, 0), 2) as output_metric,
+        case
+            when output_metric > 0 then 'adopted'
+            else 'no_adoption'
+        end as adoption_status,
+        coalesce(adoption_status = 'adopted', false) as is_adopted
+    from active_contract_counts as acc
+        left join {{ ref('int_organization_features_daily') }} as iofd
+            on
+                acc.organization_id = iofd.organization_id
+                and acc.date = iofd.reporting_date
+                and iofd.feature_name = 'deel_hr_org_structure_usage'
+    where acc.total_contracts_active > 0
+    group by all
+),
+
+hr__deel_hr_org_chart_usage__cte1 as (
+    select
+        acc.date,
+        acc.organization_id,
+        'hr' as feature_category,
+        'deel_hr_org_chart_usage' as feature_name,
+        'count_org_chart_key_actions_30d' as input_metric_1_name,
+        'orgs_active' as input_metric_2_name,
+        'count_org_chart_key_actions_30d' as output_metric_name,
+        iff(iofd.metric_result > 0, 1, 0) as input_metric_1,
+        1::integer as input_metric_2,
+        round(input_metric_1 / nullif(input_metric_2, 0), 2) as output_metric,
+        case
+            when output_metric > 0 then 'adopted'
+            else 'no_adoption'
+        end as adoption_status,
+        coalesce(adoption_status = 'adopted', false) as is_adopted
+    from active_contract_counts as acc
+        left join {{ ref('int_organization_features_daily') }} as iofd
+            on
+                acc.organization_id = iofd.organization_id
+                and acc.date = iofd.reporting_date
+                and iofd.feature_name = 'deel_hr_org_chart_usage'
+    where acc.total_contracts_active > 0
+    group by all
+),
+
+hr__deel_hr_org_structure_adoption__cte1 as (
+    select
+        acc.date,
+        acc.organization_id::string as organization_id,
+        'hr' as feature_category,
+        'deel_hr_org_structure_adoption' as feature_name,
+        'count_workers_w_org_structure_or_relation_assigned' as input_metric_1_name,
+        'total_hris_profiles_with_contract_active' as input_metric_2_name,
+        'pct_workers_w_org_structure_or_relation_assigned' as output_metric_name_1,
+        coalesce(count(distinct ihpfd.hris_profile_id), 0) as input_metric_1,
+        max(acc.hris_profiles_with_contract_active) as input_metric_2,
+        input_metric_1 / input_metric_2 as output_metric,
+        case
+            when output_metric != 0 and output_metric < .10 then 'early_adoption'
+            when output_metric >= .50 then 'adopted'
+            else 'no_adoption'
+        end as adoption_status,
+        coalesce(adoption_status = 'adopted', false) as is_adopted
+    from active_contract_counts as acc
+        left join {{ ref('int_hris_profile_features_daily') }} as ihpfd
+            on
+                acc.organization_id = ihpfd.organization_id
+                and acc.date = ihpfd.reporting_date
+                and ihpfd.feature_name = 'deel_hr_org_structure_adoption'
+                and ihpfd.metric_result = 1
+    where
+        acc.hris_profiles_with_contract_active > 0
+        and ihpfd.metric_result > 0
+    group by all
+),
+
 feature_metric_union as (
 
     select *
@@ -3131,6 +3216,21 @@ feature_metric_union as (
 
     select *
     from temp_hr__deel_hr_count_custom_fields_usage__cte_1
+
+    union all
+
+    select *
+    from hr__deel_hr_org_structure_adoption__cte1
+
+    union all
+
+    select *
+    from hr__deel_hr_org_structure_usage__cte1
+
+    union all
+
+    select *
+    from hr__deel_hr_org_chart_usage__cte1
 ),
 
 final as ( -- Join daily_contract_spine to the contract features union cte
