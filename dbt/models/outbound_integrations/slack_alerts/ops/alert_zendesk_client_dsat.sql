@@ -1,8 +1,15 @@
---DSAT Alerts
+--alert_zendesk_client_dsat.sql
+
+{{ config(
+    materialized = 'view',
+    database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
+    schema = 'slack_alerts',
+    tags = ['slack_alerts'],
+) }}
 
 with dim_organization as (
     select *
-    from analytics.core.dim_organization
+    from {{ ref('dim_organization') }}
     where
         total_contracts_ever > 0
         or account_id is not null
@@ -11,7 +18,7 @@ with dim_organization as (
 
 processed_tickets as (
     select *
-    from analytics.zendesk.zendesk_support_deel__tickets
+    from {{ ref('zendesk_support_deel__tickets') }}
     where status != 'deleted'
 ),
 
@@ -22,24 +29,24 @@ zendesk_users as (
         name,
         email,
         assignee_direct_manager_email
-    from analytics.zendesk.zendesk_support_deel__users
+    from {{ ref('zendesk_support_deel__users') }}
 ),
 
 slack_users as (
     select
         slack_user_id,
         profile_email
-    from transformation.stg_slack_deel.stg_slack_deel__users
+    from {{ ref('stg_slack_deel__users') }}
 ),
 
 ticket_groups as (
     select *
-    from analytics.zendesk.zendesk_support_deel__groups
+    from {{ ref('zendesk_support_deel__groups') }}
 ),
 
 profile_data as (
     select *
-    from analytics.core.dim_profile
+    from {{ ref('dim_profile') }}
     where profile_type = 'client'
 ),
 
@@ -52,47 +59,27 @@ task_execution_data as (
             order by dag_executed_at desc
         ) as previous_dag_start_at,
         dag_end_at,
-        max(dag_start_at) over (partition by task_id) as max_started_at
-    from transformation.stg_airflow_deel.stg_airflow_deel__tasks
+        datediff(minute, dag_end_at, current_timestamp()) as end_time_difference
+    from {{ ref('stg_airflow_deel__tasks') }}
 
-    where dag_id = 'dbt_core_customer_support'
-        and task_id = 'dbt_build'
-),
-
-zendesk_table_metadata as (
-    -- retrieve metadata for the zendesk tickets table
-    select last_altered as zendesk_table_last_altered_at
-    from analytics.information_schema.tables
     where
-        table_schema = 'ZENDESK'
-        and table_name = 'ZENDESK_SUPPORT_DEEL__TICKETS'
-),
+        dag_id = 'dbt_core_customer_support'
+        and task_id = 'dbt_build'
+        and dag_end_at is not null
+        and end_time_difference <= 60
 
-adjusted_task_data as (
-    -- adjust the dag end timestamp and calculate time differences
-    select
-        task_execution_data.*,
-        least_ignore_nulls(
-                dag_end_at,
-                iff(dag_start_at > zendesk_table_metadata.zendesk_table_last_altered_at, null, zendesk_table_metadata.zendesk_table_last_altered_at)
-            ) as adjusted_end_time,
-        datediff(minute, adjusted_end_time, current_timestamp()) as end_time_difference
-    from task_execution_data
-        cross join zendesk_table_metadata
-    where (dag_end_at is not null  or (dag_start_at = max_started_at and dag_end_at is null))
-    and end_time_difference <= 60
 ),
 
 date_filter as (
     select
         min(previous_dag_start_at) as filter_from_timestamp,
         max(dag_start_at) as filter_to_timestamp
-    from adjusted_task_data
+    from task_execution_data
 ),
 
 ticket_satisfaction as (
     select zsr.*
-    from analytics.zendesk.zendesk_support_deel__satisfaction_rating as zsr
+    from {{ ref('zendesk_support_deel__satisfaction_rating') }} as zsr
         inner join date_filter
             on zsr.csat_inserted_at between date_filter.filter_from_timestamp and date_filter.filter_to_timestamp
     where
@@ -158,7 +145,6 @@ filtered_data as (
 
 )
 
---select * from filtered_data ;
 select
     '🚨 <mailto:' || requester_email || '|' || requester_name || '> from '
     || '<' || org_admin_link || '|' || organization_company_name || '> gave a '
@@ -167,5 +153,7 @@ select
     || '>*CSAT Comment:* _' || satisfaction_rating_cs_additional_feedback || '_\n'
     || '>*Assignee:* ' || slack_assignee_user_id || ' (cc: ' || slack_assignee_manager_user_id || ')\n'
     || '>*GTM POCs:* CSM: ' || slack_csm_user_id || ', AE: ' || slack_org_ae_user_id || '\n'
-    || slack_client_pod_group as message
+    || slack_client_pod_group as slack_message,
+    ticket_id,
+    'client_dsat' as ops_alert_type
 from filtered_data

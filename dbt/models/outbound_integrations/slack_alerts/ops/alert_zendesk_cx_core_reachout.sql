@@ -1,8 +1,15 @@
---Customer Reachout > 3 times Alerts
+--alert_zendesk_cx_core_reachout.sql
+
+{{ config(
+    materialized = 'view',
+    database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
+    schema = 'slack_alerts',
+    tags = ['slack_alerts'],
+) }}
 
 with dim_organization as (
     select *
-    from analytics.core.dim_organization
+    from {{ ref('dim_organization') }}
     where
         total_contracts_ever > 0
         or account_id is not null
@@ -18,8 +25,8 @@ zendesk_tickets as (
         t.all_tags_aggregated,
         t.group_id,
         t.ticket_linked_organization_id
-    from analytics.zendesk.zendesk_support_deel__tickets as t
-        left join analytics.zendesk.zendesk_support_deel__groups as g
+    from {{ ref('zendesk_support_deel__tickets') }} as t
+        left join {{ ref('zendesk_support_deel__groups') }} as g
             on t.group_id = g.group_id
     where
         t.all_tags_aggregated like '%support^_ticket%' escape '^'
@@ -45,43 +52,22 @@ task_execution_data as (
             order by dag_executed_at desc
         ) as previous_dag_start_at,
         dag_end_at,
-        max(dag_start_at) over (partition by task_id) as max_started_at
-    from transformation.stg_airflow_deel.stg_airflow_deel__tasks
+        datediff(minute, dag_end_at, current_timestamp()) as end_time_difference
+    from {{ ref('stg_airflow_deel__tasks') }}
 
-    where dag_id = 'dbt_core_customer_support'
-        and task_id = 'dbt_build'
-),
-
-zendesk_table_metadata as (
-    -- retrieve metadata for the zendesk tickets table
-    select last_altered as zendesk_table_last_altered_at
-    from analytics.information_schema.tables
     where
-        table_schema = 'ZENDESK'
-        and table_name = 'ZENDESK_SUPPORT_DEEL__TICKETS'
-),
+        dag_id = 'dbt_core_customer_support'
+        and task_id = 'dbt_build'
+        and dag_end_at is not null
+        and end_time_difference <= 60
 
-adjusted_task_data as (
-    -- adjust the dag end timestamp and calculate time differences
-    select
-        task_execution_data.*,
-        least_ignore_nulls(
-                dag_end_at,
-                iff(dag_start_at > zendesk_table_metadata.zendesk_table_last_altered_at, null, zendesk_table_metadata.zendesk_table_last_altered_at)
-            ) as adjusted_end_time,
-        datediff(minute, adjusted_end_time, current_timestamp()) as end_time_difference
-    from task_execution_data
-        cross join zendesk_table_metadata
-    where (dag_end_at is not null  or (dag_start_at = max_started_at and dag_end_at is null))
-    and end_time_difference <= 60
 ),
 
 date_filter as (
     select
-        dateadd(hour, -1, date_trunc(hour, min(dag_start_at))) as filter_to_timestamp,
-        dateadd(hour, -1, filter_to_timestamp) as filter_from_timestamp,
-        current_timestamp()
-    from adjusted_task_data
+        min(previous_dag_start_at) as filter_from_timestamp,
+        max(dag_start_at) as filter_to_timestamp
+    from task_execution_data
 ),
 
 processed_tickets as (
@@ -93,7 +79,7 @@ processed_tickets as (
 
 filtered_requesters as (
     select *
-    from analytics.zendesk.zendesk_support_deel__users
+    from {{ ref('zendesk_support_deel__users') }}
     where
         email not like '%@deel.com%' or email is null
         and profile_type like '%contractor%'
@@ -124,7 +110,7 @@ aggregated_data as (
             'https://letsdeel.zendesk.com/agent/tickets/' || latest_ticket.latest_ticket_id,
             'not-provided'
         ) as latest_ticket_link,
-        
+
         'https://admin.deel.network/users/' || organization.organization_id || '/contracts' as contract_link,
         latest_ticket.ticket_count
     from latest_ticket
@@ -135,7 +121,7 @@ aggregated_data as (
                 requester.profile_organization_id,
                 latest_ticket.ticket_linked_organization_id
             ) = organization.organization_id
-        left join analytics.core.dim_profile as enduser_profile
+        left join {{ ref('dim_profile') }} as enduser_profile
             on requester.email = enduser_profile.email
     where
         latest_ticket.ticket_count > 2
@@ -147,8 +133,10 @@ aggregated_data as (
     ) = 1
 )
 
- 
 select
+    latest_ticket_id,
+    organization_id,
+    contract_link,
     ':bell: *Support Alert: ' || profile_first_name || '* :bell:\n'
     || slack_group_user_id || '\n\n'
     || '>*Ticket Count:* ' || profile_first_name || ' has reached out *' || ticket_count
@@ -157,5 +145,7 @@ select
     || '>*Contract Link:* <' || contract_link || '|#' || organization_id || '> \n'
     || '>*Country:* ' || requester_country || '\n'
     || '>*Phone Number:* ' || phone_number || '\n'
-    || '>*Email:* ' || email as message
+    || '>*Email:* ' || email as slack_message,
+    latest_ticket_id as ticket_id,
+    'cx_core_reachout' as ops_alert_type
 from aggregated_data

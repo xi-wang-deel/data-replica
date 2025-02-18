@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: alert_no_compliance_issue_for_country_in_last_8_weeks
+    config:
+      group: ops
+    description: |
+      This model generates alerts for countries with no compliance issues in the last 8 weeks.
+    columns:
+      - name: country
+        description: |
+          {{ doc("alert_no_compliance_issue_for_country_in_last_8_weeks__country") }}
+      - name: user_group_id
+        description: |
+          {{ doc("alert_no_compliance_issue_for_country_in_last_8_weeks__user_group_id") }}
+      - name: issue_id
+        description: |
+          {{ doc("alert_no_compliance_issue_for_country_in_last_8_weeks__issue_id") }}
+      - name: issue_summary
+        description: |
+          {{ doc("alert_no_compliance_issue_for_country_in_last_8_weeks__issue_summary") }}
+      - name: last_compliance_issue_created_at
+        description: |
+          {{ doc("alert_no_compliance_issue_for_country_in_last_8_weeks__last_compliance_issue_created_at") }}
+      - name: days_since_last_compliance_issue
+        description: |
+          {{ doc("alert_no_compliance_issue_for_country_in_last_8_weeks__days_since_last_compliance_issue") }}
+      - name: weeks_since_last_compliance_issue
+        description: |
+          {{ doc("alert_no_compliance_issue_for_country_in_last_8_weeks__weeks_since_last_compliance_issue") }}

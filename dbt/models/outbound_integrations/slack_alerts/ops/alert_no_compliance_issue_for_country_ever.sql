@@ -1,3 +1,12 @@
+--alert_no_compliance_issue_for_country_ever.sql
+
+{{ config(
+    materialized = 'view',
+    database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
+    schema = 'slack_alerts',
+    tags = ['slack_alerts'],
+) }}
+
 with
 country_mapping as ( -- remaps some country names that have accents or different names
     select
@@ -11,16 +20,15 @@ country_mapping as ( -- remaps some country names that have accents or different
             when webflow_name = 'Réunion' then 'Reunion'
             else webflow_name
         end as country_name
-    from
-        analytics.utils.dim_country
+    from {{ ref('dim_country') }}
 ),
+
 slack_user_groups as ( -- get the slack group information for country team slack groups abd extract and format the country name
     select
         user_group_id,
         lower(split(user_group_name, ' Country Team')[0]) as country,
         replace(country, ' ') as country_formatted
-    from transformation.stg_slack_deel.stg_slack_deel__user_groups
-
+    from {{ ref('stg_slack_deel__user_groups') }}
     where user_group_handle ilike '%-country-team'
 ),
 
@@ -31,10 +39,8 @@ contracts_per_country as ( -- get the number of active contracts per contract ty
         count_if(contract_type_main = 'gp') as active_gp_contracts,
         count_if(contract_type_main = 'ic') as active_ic_contracts,
         count_if(contract_type_main in ('eor', 'gp', 'ic')) as active_eor_gp_ic_contracts
-    from
-        analytics.core.dim_contracts
-    where
-        is_active_now = true
+    from {{ ref('dim_contracts') }}
+    where is_active_now = true
     group by 1
 ),
 
@@ -47,27 +53,27 @@ compliance_issues_per_country as ( -- get the last compliance issue for each cou
         datediff(day, last_compliance_issue_created_at, current_date) as days_since_last_compliance_issue
     from
         country_mapping as country
-        left join analytics.jira.fact_jira_issues as issues
-            on lower(replace(country.country_name, ' ')) = lower(replace(issues.all_countries, ' '))
-            and project_key = 'COMPSD'
-            and issue_type = 'Continuous Compliance - Parent'
-            and status_name != 'Rejected'
-        left join slack_user_groups s
+        left join {{ ref('fact_jira_issues') }} as issues
+            on
+                lower(replace(country.country_name, ' ')) = lower(replace(issues.all_countries, ' '))
+                and project_key = 'COMPSD'
+                and issue_type = 'Continuous Compliance - Parent'
+                and status_name != 'Rejected'
+        left join slack_user_groups as s
             on lower(replace(country.country_name, ' ')) = s.country_formatted
-    group by 1,2,3
+    group by 1, 2, 3
 ),
 
 final as ( -- filter for countries where there has never been a compliance issue, but there are active contracts
     select
         comp.country,
-        'Compliance issue never received',
+        'Compliance issue never received' as message,
         comp.user_group_id,
         contracts.active_eor_contracts,
         contracts.active_gp_contracts,
         contracts.active_ic_contracts
-    from
-        compliance_issues_per_country comp
-        inner join contracts_per_country contracts
+    from compliance_issues_per_country as comp
+        inner join contracts_per_country as contracts
             on comp.country_code = contracts.contract_country
     where
         comp.days_since_last_compliance_issue is null

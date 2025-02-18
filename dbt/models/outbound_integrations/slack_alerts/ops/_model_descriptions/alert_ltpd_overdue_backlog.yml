@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: alert_ltpd_overdue_backlog  # changed from ltpd_overdue_backlog
+    config:
+      group: ops
+    description: |
+      This model generates alerts for overdue LTPD issues.
+    columns:
+      - name: issue_id
+        description: |
+          {{ doc("alert_ltpd_overdue_backlog__issue_id") }}
+      - name: slack_user_id
+        description: |
+          {{ doc("alert_ltpd_overdue_backlog__slack_user_id") }}
+      - name: due_date
+        description: |
+          {{ doc("alert_ltpd_overdue_backlog__due_date") }}
+      - name: days_past_due_date
+        description: |
+          {{ doc("alert_ltpd_overdue_backlog__days_past_due_date") }}
+      - name: jira_issue_link
+        description: |
+          {{ doc("alert_ltpd_overdue_backlog__jira_issue_link") }}
+      - name: assignee_name
+        description: |
+          {{ doc("alert_ltpd_overdue_backlog__assignee_name") }}

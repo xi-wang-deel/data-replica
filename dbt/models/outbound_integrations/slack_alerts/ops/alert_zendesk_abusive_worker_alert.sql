@@ -1,8 +1,15 @@
---Abusive Customer Alerts
+--alert_zendesk_abusive_worker_alert.sql
+
+{{ config(
+    materialized = 'view',
+    database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
+    schema = 'slack_alerts',
+    tags = ['slack_alerts'],
+) }}
 
 with dim_organization as (
     select *
-    from analytics.core.dim_organization
+    from {{ ref('dim_organization') }}
     where
         total_contracts_ever > 0
         or account_id is not null
@@ -10,32 +17,32 @@ with dim_organization as (
 ),
 
 zendesk_tickets as (
-    select 
+    select
         assignee_id,
         requester_id,
         ticket_linked_organization_id,
         ticket_id,
         created_at
-    from analytics.zendesk.zendesk_support_deel__tickets
+    from {{ ref('zendesk_support_deel__tickets') }}
     where
         status != 'deleted'
 ),
 
 assignee_users as (
     select *
-    from analytics.zendesk.zendesk_support_deel__users
+    from {{ ref('zendesk_support_deel__users') }}
 ),
 
 requester_users as (
     select *
-    from analytics.zendesk.zendesk_support_deel__users
+    from {{ ref('zendesk_support_deel__users') }}
 ),
 
 slack_users as ( -- retrieves Slack user information for linking with Jira issues
     select
         slack_user_id,
         profile_email
-    from transformation.stg_slack_deel.stg_slack_deel__users
+    from {{ ref('stg_slack_deel__users') }}
 ),
 
 task_execution_data as (
@@ -47,42 +54,22 @@ task_execution_data as (
             order by dag_executed_at desc
         ) as previous_dag_start_at,
         dag_end_at,
-        max(dag_start_at) over (partition by task_id) as max_started_at
-    from transformation.stg_airflow_deel.stg_airflow_deel__tasks
+        datediff(minute, dag_end_at, current_timestamp()) as end_time_difference
+    from {{ ref('stg_airflow_deel__tasks') }}
 
-    where dag_id = 'dbt_core_customer_support'
-        and task_id = 'dbt_build'
-),
-
-zendesk_table_metadata as (
-    -- retrieve metadata for the zendesk tickets table
-    select last_altered as zendesk_table_last_altered_at
-    from analytics.information_schema.tables
     where
-        table_schema = 'ZENDESK'
-        and table_name = 'ZENDESK_SUPPORT_DEEL__TICKETS'
-),
+        dag_id = 'dbt_core_customer_support'
+        and task_id = 'dbt_build'
+        and dag_end_at is not null
+        and end_time_difference <= 60
 
-adjusted_task_data as (
-    -- adjust the dag end timestamp and calculate time differences
-    select
-        task_execution_data.*,
-        least_ignore_nulls(
-                dag_end_at,
-                iff(dag_start_at > zendesk_table_metadata.zendesk_table_last_altered_at, null, zendesk_table_metadata.zendesk_table_last_altered_at)
-            ) as adjusted_end_time,
-        datediff(minute, adjusted_end_time, current_timestamp()) as end_time_difference
-    from task_execution_data
-        cross join zendesk_table_metadata
-    where (dag_end_at is not null  or (dag_start_at = max_started_at and dag_end_at is null))
-    and end_time_difference <= 60
 ),
 
 date_filter as (
     select
         min(previous_dag_start_at) as filter_from_timestamp,
         max(dag_start_at) as filter_to_timestamp
-    from adjusted_task_data
+    from task_execution_data
 ),
 
 comments_alert as (
@@ -90,7 +77,7 @@ comments_alert as (
         ticket_id,
         min(created) as min_comment_alerted_at
 
-    from transformation.ops.int_zendesk_support_deel__tickets_base_conversation
+    from {{ ref('int_zendesk_support_deel__tickets_base_conversation') }}
     where
         role = 'agent'
         and (
@@ -105,7 +92,7 @@ tag_alerts as (
         ticket_id,
         min(updated) as min_tag_alerted_at
 
-    from transformation.stg_zendesk_support.stg_zendesk_support_deel__tickets_tag_history
+    from {{ ref('stg_zendesk_support_deel__tickets_tag_history') }}
     where
         tag = 'abusive_customer'
         and is_still_tagged = true
@@ -116,7 +103,7 @@ tags_comments_alerts as (
     select
         coalesce(ca.ticket_id, ta.ticket_id) as ticket_id,
         least_ignore_nulls(ta.min_tag_alerted_at, ca.min_comment_alerted_at) as min_alert_at
-        
+
     from comments_alert as ca
         full outer join tag_alerts as ta
             on ca.ticket_id = ta.ticket_id
@@ -133,7 +120,7 @@ latest_ticket as (
         tickets.created_at as latest_ticket_date,
         count(*) over (partition by tickets.requester_id) as ticket_count
     from tags_comments_alerts as tca
-    left join zendesk_tickets as tickets
+        left join zendesk_tickets as tickets
             on tca.ticket_id = tickets.ticket_id
 ),
 
@@ -163,7 +150,7 @@ aggregated_data as (
             on latest_ticket.requester_id = requester.user_id
         left join dim_organization as organization
             on coalesce(requester.profile_organization_id, latest_ticket.ticket_linked_organization_id) = organization.organization_id
-        left join analytics.core.dim_profile as enduser_profile
+        left join {{ ref('dim_profile') }} as enduser_profile
             on requester.email = enduser_profile.email
         left join assignee_users as assignee
             on latest_ticket.assignee_id = assignee.user_id
@@ -188,5 +175,7 @@ select
     || '>*Contract Link:* ' || contract_link || '\n'
     || '>*Worker Type:* ' || requester_profile_type || '\n'
     || '>*Abusive Worker Email:* ' || requester_email || '\n'
-    || 'CC: ' || slack_user_id || ', <@' || assignee_manager_slack_user_id || '>' as message
+    || 'CC: ' || slack_user_id || ', <@' || assignee_manager_slack_user_id || '>' as slack_message,
+    latest_ticket_id as ticket_id,
+    'abusive_worker' as ops_alert_type
 from aggregated_data

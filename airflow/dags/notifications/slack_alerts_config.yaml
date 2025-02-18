@@ -447,7 +447,7 @@
     
     Please submit updates to: <https://letsdeel.atlassian.net/servicedesk/customer/portal/1106/group/1369/create/2316|"Deels Compliance Service Desk">
 
-  query_path: alert_queries/ops/no_compliance_issue_for_country_ever.sql
+  model: alert_no_compliance_issue_for_country_ever
   slack_users_column: user_group_id
 
 - name: no_compliance_issue_for_country_in_last_8_weeks
@@ -462,7 +462,7 @@
     
     Please submit updates to: <https://letsdeel.atlassian.net/servicedesk/customer/portal/1106/group/1369/create/2316|"Deels Compliance Service Desk">
 
-  query_path: alert_queries/ops/no_compliance_issue_for_country_in_last_8_weeks.sql
+  model: alert_no_compliance_issue_for_country_in_last_8_weeks
   slack_users_column: user_group_id
 
 - name: hrx_swat__resignation_breaches
@@ -632,7 +632,7 @@
 
     Below is a CSV of the overdue project assignments:
 
-  query_path: alert_queries/ops/ltpd_overdue_backlog.sql
+  model: alert_ltpd_overdue_backlog
   slack_users_column: slack_user_id
 
 - name: payroll_nl_cycles_rejected
@@ -670,7 +670,7 @@
   schedule_interval: '0 * * * *'
   channel: C082FCE9NMB
   message: None
-  query_path: alert_queries/ops/zendesk_cx_core_reachout.sql
+  model: alert_zendesk_cx_core_reachout
 
 - name: ddd_skysystems_ic_work_w_time_tracked
   owner: data_platform
@@ -729,7 +729,7 @@
   schedule_interval: '30 */2 * * *'
   channel: C0858LUFPDK
   message: None
-  query_path: alert_queries/ops/zendesk_abusive_worker_alert.sql
+  model: alert_zendesk_abusive_worker_alert
 
 - name: payroll_it_cycles_rejected
   owner: payroll
@@ -764,7 +764,7 @@
   schedule_interval: '0 * * * *'
   channel: C08747KP6CU
   message: None
-  query_path: alert_queries/ops/zendesk_client_dsat.sql
+  model: alert_zendesk_client_dsat
 
 - name: deel_hr_time_off_approval_issue
   owner: ops
@@ -772,7 +772,7 @@
   schedule_interval: '0 10 * * *'
   channel: C085JLY2468
   message: None
-  query_path: alert_queries/ops/deel_hr_time_off_approval_issue.sql
+  model: alert_deel_hr_time_off_approval_issue
 
 - name: zendesk_customer_follow_up_message
   owner: ops
@@ -780,7 +780,7 @@
   schedule_interval: '0 * * * *'
   channel: C0883SSVCNR
   message: None
-  query_path: alert_queries/ops/zendesk_customer_follow_up_message.sql
+  model: alert_zendesk_customer_follow_up_message
 
 - name: zendesk_customer_follow_up_message_payroll
   owner: ops
@@ -788,7 +788,7 @@
   schedule_interval: '0 * * * *'
   channel: C0883SSVCNR
   message: None
-  query_path: alert_queries/ops/zendesk_customer_follow_up_message_payroll.sql
+  model: alert_zendesk_customer_follow_up_message_payroll
 
 - name: payments_alviere_payment_statements_limit
   owner: payments

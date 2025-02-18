@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: alert_deel_hr_time_off_approval_issue  # changed from deel_hr_time_off_approval_issue
+    config:
+      group: ops
+    description: |
+      This alert sends notifications about time off approval issues in Deel HR.
+    columns:
+      - name: message
+        description: |
+          {{ doc("alert_deel_hr_time_off_approval_issue__message") }}

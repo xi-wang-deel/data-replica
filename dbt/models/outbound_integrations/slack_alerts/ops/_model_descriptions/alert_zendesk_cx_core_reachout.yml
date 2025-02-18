@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: alert_zendesk_cx_core_reachout
+    config:
+      group: ops
+    description: |
+      This alert sends a notification when a customer reaches out more than 3 times within 2 hours.
+    columns:
+      - name: message
+        description: |
+          {{ doc("alert_zendesk_cx_core_reachout__message") }}
