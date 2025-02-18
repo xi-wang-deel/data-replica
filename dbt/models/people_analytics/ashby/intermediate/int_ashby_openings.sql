@@ -109,6 +109,7 @@ base as ( -- Linking each custom field to it's own column
 openings as ( -- Brings information about the openings, the jobs a worker can apply to
     select
         o.opening_id,
+        oa.application_id,
         o.close_reason_id,
         o.author_id,
         ov.team_id,
@@ -131,10 +132,14 @@ openings as ( -- Brings information about the openings, the jobs a worker can ap
     from {{ ref('stg_ashby_deel__openings') }} as o
         left join {{ ref('stg_ashby_deel__close_job_reasons') }} as cjr
             on o.close_reason_id = cjr.close_job_reason_id
-        left join {{ ref('stg_ashby_deel__openings_version') }} as ov on o.opening_id = ov.opening_id
-        left join {{ ref('stg_ashby_deel__opening_version_jobs') }} as ovj on ov.opening_version_id = ovj.opening_version_id
+        left join {{ ref('stg_ashby_deel__openings_version') }} as ov
+            on o.opening_id = ov.opening_id
+        left join {{ ref('stg_ashby_deel__opening_version_jobs') }} as ovj
+            on ov.opening_version_id = ovj.opening_version_id
         left join {{ ref('int_ashby_teams') }} as t
             on ov.team_id = t.team_id
+        left join {{ ref('stg_ashby_deel__opening_applications') }} as oa
+            on o.opening_id = oa.opening_id
     where ov.is_latest_version
 
 ),
@@ -147,30 +152,64 @@ ashby_users as ( -- Information about the Ashby Users (Deelers)
     from {{ ref('stg_ashby_deel__app_users') }}
 ),
 
-job_user_id as ( -- Gets the name of the Deeler responsible for each role in the hiring process
-    select
-        jur.job_id,
-        max(case when p.process_role_type_title = 'Hiring Manager' then au.author_name end) as hiring_manager,
-        max(case when p.process_role_type_title = 'Recruiter' then au.author_name end) as recruiter,
-        max(case when p.process_role_type_title = 'Sourcer' then au.author_name end) as sourcer,
-        max(case when p.process_role_type_title = 'Recruiting Coordinator' then au.author_name end) as recruiting_coordinator
+-- job_user_id as ( -- Gets the name of the Deeler responsible for each role in the hiring process
+--     select
+--         jur.job_id,
+--         max(case when p.process_role_type_title = 'Hiring Manager' then au.author_name end) as hiring_manager,
+--         max(case when p.process_role_type_title = 'Recruiter' then au.author_name end) as recruiter,
+--         max(case when p.process_role_type_title = 'Sourcer' then au.author_name end) as sourcer,
+--         max(case when p.process_role_type_title = 'Recruiting Coordinator' then au.author_name end) as recruiting_coordinator
 
-    from {{ ref('stg_ashby_deel__job_user_roles') }} as jur
-        left join {{ ref('stg_ashby_deel__process_role_types') }} as p
-            on jur.process_role_type_id = p.process_role_type_id
-        left join ashby_users as au
-            on jur.user_id = au.app_user_id
+--     from {{ ref('stg_ashby_deel__job_user_roles') }} as jur
+--         left join {{ ref('stg_ashby_deel__process_role_types') }} as p
+--             on jur.process_role_type_id = p.process_role_type_id
+--         left join ashby_users as au
+--             on jur.user_id = au.app_user_id
+--     group by all
+-- ),
+
+applications_base as ( -- Each application has a job linked to it. People apply for jobs
+    select
+        o.opening_id,
+        count(distinct ah.candidate_id) as total_number_of_candidates,
+        count(distinct case when lower(ah.interview_stage_type) = 'hired' then ah.candidate_id end) as number_of_hired_candidates,
+        count(distinct case when lower(ah.interview_stage_type) = 'active' then ah.candidate_id end) as number_of_active_candidates,
+        count(distinct case when lower(ah.interview_stage_type) = 'archived' then ah.candidate_id end) as number_of_archived_candidates,
+        count(distinct case when lower(ah.interview_stage_type) = 'lead' then ah.candidate_id end) as number_of_lead_candidates,
+        count(distinct case
+            when lower(ah.interview_stage_type) = 'preinterviewscreen'
+                then ah.candidate_id
+        end) as number_of_preinterviewscreen_candidates,
+        count(distinct case when lower(ah.interview_stage_type) = 'offer' then ah.candidate_id end) as number_of_offer_candidates
+    from {{ ref('int_ashby_applications_history') }} as ah
+        left join openings as o
+            on ah.job_id = o.job_id
+    where ah.is_application_current_stage
     group by all
 ),
 
-applications as ( -- Each application has a job linked to it. People apply for jobs
+applications as (
     select
-        job_id,
-        count(distinct candidate_id) as total_number_of_candidates,
-        count(distinct case when application_status = 'hired' then candidate_id end) as number_of_hired_candidates,
-        count(distinct case when application_status = 'active' then candidate_id end) as number_of_active_candidates
-    from {{ ref('stg_ashby_deel__applications') }}
+        opening_id,
+        sum(total_number_of_candidates) as total_number_of_candidates,
+        sum(number_of_hired_candidates) as number_of_hired_candidates,
+        sum(number_of_active_candidates) as number_of_active_candidates,
+        sum(number_of_archived_candidates) as number_of_archived_candidates,
+        sum(number_of_lead_candidates) as number_of_lead_candidates,
+        sum(number_of_preinterviewscreen_candidates) as number_of_preinterviewscreen_candidates,
+        sum(number_of_offer_candidates) as number_of_offer_candidates
+    from applications_base
     group by all
+),
+
+candidates as (
+    select
+        a.application_id,
+        cd.candidate_name
+
+    from {{ ref('stg_ashby_deel__applications') }} as a
+        left join {{ ref ('stg_ashby_deel__candidates_data') }} as cd
+            on a.candidate_id = cd.candidate_id
 ),
 
 team_mapped as ( -- Maps the teams in Ashby to our HC Planning Group
@@ -189,9 +228,9 @@ final as (
         o.team_id,
         o.job_id,
 
-
         au.author_name,
         au.author_global_role,
+        cd.candidate_name,
         o.description,
         o.opening_state,
         o.close_reason_text,
@@ -230,13 +269,18 @@ final as (
         b.job_seniority_level,
         b.sales_team,
         b.cf_hiring_manager,
-        jur.hiring_manager,
-        jur.recruiter,
-        jur.sourcer,
-        jur.recruiting_coordinator,
+        -- jur.hiring_manager,
+        -- jur.recruiter,
+        -- jur.sourcer,
+        -- jur.recruiting_coordinator,
         app.number_of_hired_candidates,
         app.number_of_active_candidates,
+        app.number_of_archived_candidates,
+        app.number_of_lead_candidates,
+        app.number_of_preinterviewscreen_candidates,
+        app.number_of_offer_candidates,
         app.total_number_of_candidates,
+        datediff(day, o.opened_at, o.closed_at) as time_to_fill,
 
         o.is_latest_version,
         o.target_hire_date,
@@ -251,11 +295,14 @@ final as (
             on b.opening_id = o.opening_id
         left join ashby_users as au
             on o.author_id = au.app_user_id
-        left join job_user_id as jur
-            on o.job_id = jur.job_id
+        -- left join job_user_id as jur
+        --     on o.job_id = jur.job_id
         left join applications as app
-            on o.job_id = app.job_id
+            on o.opening_id = app.opening_id
         left join team_mapped as tm on o.team_id = tm.team_id
+        left join candidates as cd
+            on o.application_id = cd.application_id
+
 )
 
 select * from final

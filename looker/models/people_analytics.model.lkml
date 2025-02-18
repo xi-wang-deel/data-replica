@@ -156,3 +156,14 @@ explore: dim_deel_employees_hris_cleaned {
   1=1
   {% endif %} ;;
   }
+
+  explore: int_ashby_openings {
+    label: "Ashby Openings"
+    view_label: "Openings"
+    
+    join: dim_deel_employees_hris_cleaned {
+      view_label: "Worker Data"
+      relationship: one_to_one
+      sql_on: ${int_ashby_openings.candidate_name} = ${dim_deel_employees_hris_cleaned.preferred_name};;
+    }
+  }
