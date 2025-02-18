@@ -451,3 +451,11 @@ models:
       - name: entity_first_submitted_at
         description: |
           {{ doc("rpt_payroll_quality_by_contract__entity_first_submitted_at") }}
+      
+      - name: count_variances_post_approval
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__count_variances_post_approval") }}
+      
+      - name: has_net_pay_variance_post_approval
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__has_net_pay_variance_post_approval") }}

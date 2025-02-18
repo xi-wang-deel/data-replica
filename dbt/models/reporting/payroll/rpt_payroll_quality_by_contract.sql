@@ -297,6 +297,33 @@ rerun_agg as (
     group by payroll_event_id
 ),
 
+variances as (
+    select
+        g2n_report_item_variance_id,
+        payroll_event_id,
+        g2n_report_item_id,
+        contract_id,
+        variance_created_at
+    from {{ ref('fact_g2n_report_item_variances') }}
+    where variance_label = 'Net Pay'
+),
+
+va_agg as (
+    select
+        pp.payroll_event_id,
+        pp.contract_id,
+        count(distinct case when va.variance_created_at > pc.first_payroll_approved_at then g2n_report_item_id end) as count_variances_post_approval
+
+    from {{ ref('fact_payroll_processing') }} as pp
+        left join variances as va
+            on
+                pp.payroll_event_id = va.payroll_event_id
+                and pp.contract_id = va.contract_id
+        left join {{ ref('fact_payroll_cycles') }} as pc
+            on pp.payroll_event_id = pc.payroll_event_id
+    group by pp.payroll_event_id, pp.contract_id
+),
+
 quality_join as (
     select
         pp.* exclude (unique_key),
@@ -381,7 +408,10 @@ quality_join as (
         p3.has_timeoff_completed_ontime,
         p4.has_datachange_completed_ontime,
         case when rerun.count_drivers > 1 then 'Both' else rerun.rerun_driver end as rerun_driver,
-        rerun.count_reruns
+        rerun.count_reruns,
+        va.count_variances_post_approval,
+        coalesce(va.count_variances_post_approval > 0, false) as has_net_pay_variance_post_approval
+
     from
         {{ ref('fact_payroll_processing') }} as pp
         left join
@@ -431,6 +461,10 @@ quality_join as (
             on pp.payroll_legal_entity_id = fs.payroll_legal_entity_id
         left join rerun_agg as rerun
             on pp.payroll_event_id = rerun.payroll_event_id
+        left join va_agg as va
+            on
+                pp.payroll_event_id = va.payroll_event_id
+                and pp.contract_id = va.contract_id
 ),
 
 quality_cat as (
@@ -604,6 +638,7 @@ final as (
         count_error_pcc_messages_per_contract,
         count_flags_before_published,
         count_reruns,
+        count_variances_post_approval,
 
 
         -- BOOLEANS
@@ -644,6 +679,7 @@ final as (
         was_payroll_published_ontime,
         was_payroll_not_published,
         was_payroll_published_late_1day_plus,
+        has_net_pay_variance_post_approval,
 
         -- DATES
         /* employee / employment fields */

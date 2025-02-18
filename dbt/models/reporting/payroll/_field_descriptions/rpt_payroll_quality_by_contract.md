@@ -465,3 +465,11 @@ Timestamp of the last payroll published of the cycle
 {% docs rpt_payroll_quality_by_contract__entity_first_submitted_at %}
 Timestamp of the first payroll submission of the entity
 {% enddocs %}
+
+{% docs rpt_payroll_quality_by_contract__count_variances_post_approval %}
+Count the number of G2N variances on Net Pay that were created post the first payroll approval
+{% enddocs %}
+
+{% docs rpt_payroll_quality_by_contract__has_net_pay_variance_post_approval %}
+TRUE if the contract has Net Pay G2N variance post the first payroll approval
+{% enddocs %}
