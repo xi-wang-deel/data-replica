@@ -520,8 +520,10 @@ final as (
         ios.has_enabled_payg_due_date_reminder,
         coalesce(eos.is_eor_ea_library_enabled, false) as is_eor_ea_library_enabled,
         coalesce(eos.is_eor_amendment_approval_invitation_enabled, false) as is_eor_amendment_approval_invitation_enabled,
+        base_organization.has_contract_creation_approval_policy,
         base_organization.deel_it_status,
         base_organization.multiple_signatures,
+        base_organization.contract_creation_approval_policy_status,
 
         -- Booleans - Product Interest
         base_organization.has_product_interest,

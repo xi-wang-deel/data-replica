@@ -1204,5 +1204,9 @@ models:
         description: |
           {{ doc("stg_deel_public_shield_taxes__is_super_applicable") }}
 
+      - name: is_contract_creation_approval_policy_used
+        description: |
+          {{ doc("int_ic_contracts__is_contract_creation_approval_policy_used") }}
+
 
 

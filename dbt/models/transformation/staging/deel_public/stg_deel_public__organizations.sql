@@ -30,6 +30,7 @@ with final as (
         screening_status,
         deel_it_status,
         multiple_signatures,
+        approval_status as contract_creation_approval_policy_status,
 
         -- Numbers
         eor_deposit_months,

@@ -444,3 +444,7 @@ A list of human readable tag labels.
 {% docs base_organization__first_credit_score_created_at %}
 Creation timestamp of the first credit score for one of the entities of organization.
 {% enddocs %}
+
+{% docs base_organization__has_contract_creation_approval_policy %}
+True if the organization has created approval policy for contract creation
+{% enddocs %}

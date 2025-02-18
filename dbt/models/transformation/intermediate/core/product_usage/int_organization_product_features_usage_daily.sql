@@ -1452,6 +1452,35 @@ contracts__contracts_multiple_signatories_cte as (
     group by all
 ),
 
+contracts__contracts_approval_policies_cte as (
+    select
+        acc.date,
+        acc.organization_id::string as organization_id,
+        'contracts' as feature_category,
+        'contracts_approval_policies' as feature_name,
+        'active_ic_contracts_with_approval_policies' as input_metric_1_name,
+        'active_ic_contracts' as input_metric_2_name,
+        'pct_active_ic_contracts_with_approval_policies' as output_metric_name,
+        icfd.metric_result as input_metric_1,
+        max(acc.ic_contracts_active) as input_metric_2,
+        round(input_metric_1 / nullif(input_metric_2, 0), 2) as output_metric,
+        case
+            when output_metric != 0 and output_metric < .05 then 'early_adoption'
+            when output_metric >= .05 then 'adopted'
+            else 'no_adoption'
+        end as adoption_status,
+        coalesce(adoption_status = 'adopted', false) as is_adopted
+    from active_contract_counts as acc
+        left join {{ ref('int_contract_features_daily') }} as icfd
+            on
+                acc.date = icfd.date
+                and acc.organization_id = icfd.organization_id
+                and icfd.feature_name = 'contracts_approval_policies'
+    where
+        acc.ic_contracts_active > 0
+    group by all
+),
+
 contracts__contracts_ai_sow_cte as (
     select
         acc.date,
@@ -3042,6 +3071,11 @@ feature_metric_union as (
 
     select *
     from contracts__contracts_multiple_signatories_cte
+
+    union all
+
+    select *
+    from contracts__contracts_approval_policies_cte
 
     union all
 

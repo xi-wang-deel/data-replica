@@ -207,6 +207,21 @@ contracts_multiple_signatories__count_multiple_signatories as ( -- CTE for the c
     group by all
 ),
 
+contracts_approval_policies__count_approval_policies as ( -- CTE for the count_approval_policies metric.
+    select
+        activated_at::date as start_date, -- activation_date of the contract
+        coalesce(deactivated_at::date, current_date) as end_date,  -- deactivation_date of the contract
+        contract_id,
+        'contracts' as feature_category,
+        'contracts_approval_policies' as feature_name,
+        'count_contracts_with_approval_policies' as metric_name,
+        count(distinct contract_id) as metric_result
+    from {{ ref('int_ic_contracts') }}
+    where
+        is_contract_creation_approval_policy_used
+    group by all
+),
+
 contracts_ai_sow__count_ai_sow as ( -- CTE for the contracts_ai_sow metric.
     select
         created_at::date as start_date, -- activation_date of the contract
@@ -406,6 +421,10 @@ contract_feature_union as ( -- Union all contract feature CTE's into one table
     union all
     select *
     from contracts_ai_sow__count_ai_sow
+
+    union all
+    select *
+    from contracts_approval_policies__count_approval_policies
 ),
 
 final as ( -- Join daily_contract_spine to the contract features union cte

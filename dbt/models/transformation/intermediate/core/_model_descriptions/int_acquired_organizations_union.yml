@@ -240,3 +240,7 @@ models:
         description: |
           {{ doc("deel_public_organization__multiple_signatures") }}
 
+      - name: contract_creation_approval_policy_status
+        description: |
+          {{ doc("deel_public_organization__contract_creation_approval_policy_status") }}
+

@@ -91,3 +91,7 @@ True if the shield questionnaire assessment is filled by worker.
 {% docs int_ic_contracts__has_client_filled_shield_qa %}
 True if the shield questionnaire assessment is filled by the client.
 {% enddocs %}
+
+{% docs int_ic_contracts__is_contract_creation_approval_policy_used %}
+True if the contract had an approved contract creation approval policy.
+{% enddocs %}

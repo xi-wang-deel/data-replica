@@ -573,6 +573,14 @@ earned_wage_access_orgs as (
     from {{ ref('stg_deel_earned_wage_access__organizations') }}
 ),
 
+approval_policies_contract_creation as (
+    select
+        organization_id,
+        boolor_agg(approval_policy_domain = 'contracts_approval') as has_contract_creation_approval_policy
+    from {{ ref('stg_deel_public__approval_policies') }}
+    group by all
+),
+
 final as (
     select
         -- IDs
@@ -603,6 +611,7 @@ final as (
         org.type,
         org.deel_it_status,
         org.multiple_signatures,
+        org.contract_creation_approval_policy_status,
         org_admins.organization_admin_emails,
         org_admins.organization_admin_user_ids,
         org_team_managers.team_manager_emails,
@@ -708,6 +717,7 @@ final as (
         salesforce_accounts.is_opted_out_of_reference_participation,
         bgc_orgs.org_request_bgc as has_org_requested_bgc,
         bgc_orgs.organization_id is not null as org_has_bgc_account,
+        apcc.has_contract_creation_approval_policy,
 
         -- Booleans - Product Activation Pane on Org
         pa.is_deel_hr_enabled,
@@ -935,7 +945,8 @@ final as (
             on org.organization_id = lia.organization_id
         left join earned_wage_access_orgs as ewa
             on org.organization_id = ewa.ewa_organizations_id
-
+        left join approval_policies_contract_creation as apcc
+            on org.organization_id = apcc.organization_id
 )
 
 select *

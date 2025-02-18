@@ -39,6 +39,7 @@ deel_orgs as (
         deel_org.name,
         deel_org.deel_it_status,
         deel_org.multiple_signatures,
+        deel_org.contract_creation_approval_policy_status,
         deel_org.extracted_legal_company_name as legal_company_name,
         replace(
             replace(
@@ -112,6 +113,7 @@ final as (
         name,
         null as deel_it_status,
         null as multiple_signatures,
+        null as contract_creation_approval_policy_status,
         name as legal_company_name,
         name as legal_company_name_clean,
         extracted_domain as domain,
@@ -173,6 +175,7 @@ final as (
         name,
         deel_it_status,
         multiple_signatures,
+        contract_creation_approval_policy_status,
         legal_company_name,
         legal_company_name_clean,
         domain,

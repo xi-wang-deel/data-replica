@@ -73,6 +73,17 @@ ai_sow as (
     group by all
 ),
 
+contract_creation_approval_policy as (
+    select
+        ar.external_id as contract_oid,
+        boolor_agg(ar.request_status = 'approved') as is_contract_creation_approval_policy_used
+    from {{ ref('stg_deel_public__approval_requests') }} as ar
+        left join {{ ref('stg_deel_public__approval_policies') }} as ap
+            on ar.approval_policy_id = ap.approval_policy_id
+    where ap.approval_policy_domain = 'contracts_approval'
+    group by all
+),
+
 base_contracts as (
     select
         -- Fields taken directly from int_contracts
@@ -123,6 +134,7 @@ base_contracts as (
         ms.number_of_external_signers,
         ms.days_to_complete_client_signatures,
         coalesce(ai_sow.has_ai_generated_sow, false) as has_ai_generated_sow,
+        coalesce(ccap.is_contract_creation_approval_policy_used, false) as is_contract_creation_approval_policy_used,
 
         -- Taxes and Compliance
         iff(shield_qa_contractor.contract_id is not null, true, false) as has_worker_filled_shield_qa,
@@ -189,6 +201,8 @@ base_contracts as (
                 and ms.number_of_client_signatures_completed > 1 -- this feature is counted as real "multiple" signatories if there is more than 1 client signatory
         left join ai_sow
             on c.contract_id = ai_sow.contract_id
+        left join contract_creation_approval_policy as ccap
+            on c.contract_oid = ccap.contract_oid
 
     where c.contract_type_main = 'ic'
 ),
