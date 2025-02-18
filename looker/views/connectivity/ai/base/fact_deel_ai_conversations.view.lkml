@@ -230,7 +230,7 @@ sql_table_name:
     group_label: "Do not use - use user_category instead"
     type: string
     sql: ${TABLE}."USER_TYPE" ;;
-    description: " User type of who submits question - insufficient to category which user submits questions alone, use user_category instead"
+    description: "User type of who submits question - insufficient to category which user submits questions alone, use user_category instead"
   }
 
   dimension: profile_type {
@@ -270,7 +270,7 @@ sql_table_name:
     type: time
     timeframes: [raw, time, date, week, month, quarter, year]
     sql: ${TABLE}."CREATED_AT" ;;
-    description: " created timestamp of the conversation"
+    description: "created timestamp of the conversation"
   }
 
   dimension_group: question_created {
@@ -278,7 +278,7 @@ sql_table_name:
     type: time
     timeframes: [raw, time, date, week, month, quarter, year]
     sql: ${TABLE}.conversation_initiated_at ;;
-    description: " created timestamp of the question"
+    description: "created timestamp of the question"
   }
 
   dimension: has_feedback  {
@@ -899,7 +899,7 @@ sql_table_name:
     sql: ${conversation_id} ;;
     group_label: "Chat Support Metrics"
     filters: [user_category: "chat_support_client, chat_support_worker, deel_everywhere"]
-    description: " Count of chat support conversations"
+    description: "Count of chat support conversations"
     drill_fields: [detail*]
   }
 
@@ -908,7 +908,7 @@ sql_table_name:
     sql: ${conversation_id} ;;
     group_label: "Chat Support Metrics"
     filters: [chat_support_conversation_status: "escalated"]
-    description: " Count of conversations requested for escalations"
+    description: "Count of conversations requested for escalations"
     drill_fields: [detail*]
   }
 
@@ -917,7 +917,7 @@ sql_table_name:
     sql: ${conversation_id} ;;
     group_label: "Chat Support Metrics"
     filters: [is_escalated_immediately: "yes"]
-    description: " Count of conversations requested for escalations"
+    description: "Count of conversations requested for escalations"
     drill_fields: [detail*]
   }
 
@@ -926,7 +926,7 @@ sql_table_name:
     sql: ${conversation_id} ;;
     group_label: "Chat Support Metrics"
     filters: [chat_support_conversation_status: "abandoned"]
-    description: " Count of conversations abandoned by users when AI is asking clarification questions"
+    description: "Count of conversations abandoned by users when AI is asking clarification questions"
     drill_fields: [detail*]
   }
 
@@ -935,7 +935,7 @@ sql_table_name:
     sql: ${conversation_id} ;;
     group_label: "Chat Support Metrics"
     filters: [chat_support_conversation_status: "resolved"]
-    description: " Count of conversations resolved by AI without tickets created and escalated requested"
+    description: "Count of conversations resolved by AI without tickets created and escalated requested"
     drill_fields: [detail*]
   }
 
@@ -944,7 +944,7 @@ sql_table_name:
     sql: ${conversation_id} ;;
     group_label: "Chat Support Metrics"
     filters: [is_support_suggested_by_ai: "yes"]
-    description: " Count of conversations where AI has suggested to escalate"
+    description: "Count of conversations where AI has suggested to escalate"
     drill_fields: [detail*]
   }
 
@@ -953,7 +953,7 @@ sql_table_name:
     sql: ${conversation_id} ;;
     group_label: "Chat Support Metrics"
     filters: [is_support_suggestion_accepted: "yes"]
-    description: " Count of conversations where user accepts the suggestion to escalate to a support agent"
+    description: "Count of conversations where user accepts the suggestion to escalate to a support agent"
     drill_fields: [detail*]
   }
 
@@ -962,7 +962,7 @@ sql_table_name:
     sql: ${conversation_id} ;;
     filters: [is_escalated_without_ticket: "yes"]
     group_label: "Chat Support Metrics"
-    description: " Count of conversations requested for escalations but no tickets are found"
+    description: "Count of conversations requested for escalations but no tickets are found"
     drill_fields: [detail*]
   }
 
@@ -980,7 +980,25 @@ sql_table_name:
     sql: ${conversation_id} ;;
     group_label: "Chat Support Metrics"
     filters: [count_of_zendesk_tickets: ">0"]
-    description: " Count of conversations failed to deflect and resulted in Zendesk tickets"
+    description: "Count of conversations failed to deflect and resulted in Zendesk tickets"
+    drill_fields: [detail*]
+  }
+
+  measure: count_actionable_chat_support_conversations {
+    type: count_distinct
+    sql: ${conversation_id} ;;
+    group_label: "Chat Support Metrics"
+    filters: [is_escalated_immediately: "no", chat_support_conversation_status: "-abandoned",user_category: "chat_support_client, chat_support_worker, deel_everywhere"]
+    description: "Count of 'actionable' chat support conversations (excluding immediate escalations,abandoned conversations, sensitive convos-to be added )"
+    drill_fields: [detail*]
+  }
+
+  measure: count_actionable_escalated_conversations_with_tickets {
+    type: count_distinct
+    sql: ${conversation_id} ;;
+    group_label: "Chat Support Metrics"
+    filters: [is_escalated_immediately: "no",count_of_zendesk_tickets: ">0"]
+    description: "Count of 'actionable' chat support conversations (excluding immediate escalations,abandoned conversations, sensitive convos-to be added )"
     drill_fields: [detail*]
   }
 
@@ -990,6 +1008,14 @@ sql_table_name:
     group_label: "Chat Support Metrics"
     value_format_name: percent_1
     description: "The percentage of chat support conversations (excluding abandoned conversations) have not resulted in a Zendesk ticket"
+  }
+
+  measure: actionable_deflection_rate {
+    type: number
+    sql: 1 - div0(${count_actionable_escalated_conversations_with_tickets},${count_actionable_chat_support_conversations}) ;;
+    group_label: "Chat Support Metrics"
+    value_format_name: percent_1
+    description: "The percentage of 'actionable' chat support conversations (excluding immediate escalations,abandoned conversations, sensitive convos-to be added ) have not resulted in a Zendesk ticket"
   }
 
   measure: AI_resolve_rate {
