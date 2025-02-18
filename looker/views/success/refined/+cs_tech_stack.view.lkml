@@ -64,7 +64,7 @@ view: +cs_tech_stack {
     description: "Level of risk associated with the organization as a whole, corresponding to the highest risk level across the organization's tech stack."
     sql:
     case
-      when ${risk_level_final} = 'no risk' then '0. low risk'
+      when ${risk_level_final} = 'no risk' then '0. no risk'
       when ${risk_level_final} = 'low risk' then '1. low risk'
       when ${risk_level_final} = 'medium risk' then '2. medium risk'
       when ${risk_level_final} = 'high risk' then '3. high risk'
