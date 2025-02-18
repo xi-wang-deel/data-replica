@@ -1,10 +1,10 @@
--- int_deel_time_off_policy_worker_assignment.sql
+-- int_deel_time_off_policy_worker_assignment
 
 {{
   config(
     materialized = 'table',
     schema = 'deel_hr',
-    tags = ['hourly']
+    tags = ['daily']
   )
 }}
 
