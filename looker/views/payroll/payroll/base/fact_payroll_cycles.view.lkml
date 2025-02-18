@@ -1425,13 +1425,13 @@ view: fact_payroll_cycles {
     description: "TRUE if the cycle does not have a payroll calendar attached to it"
   }
 
-  dimension: is_payroll_calendar_order_right {
+  dimension: is_payroll_calendar_wrong_order {
     type: yesno
     group_label: "Payroll Calendar Quality"
-    sql: ${TABLE}.is_payroll_calendar_order_right ;;
-    description: "TRUE if the calendar dates in payroll calendar is following the right order.
-For DEEL payment cycles the order is: cycle start date > publishing/processing date > approval date > funding date > payment receipt date > payslip publishing date > pay date
-For SELF payment cycles the order is: cycle start date > publishing/processing date > approval date > payslip publishing date > pay date"
+    sql: ${TABLE}.is_payroll_calendar_wrong_order ;;
+    description: "TRUE if the calendar dates in payroll calendar is following the wrong order.
+For DEEL payment cycles the right order is: cycle start date > publishing/processing date > approval date > funding date > payment receipt date > payslip publishing date > pay date
+For SELF payment cycles the right order is: cycle start date > publishing/processing date > approval date > payslip publishing date > pay date"
   }
 
   dimension: has_calendar_date_above_threshold {
