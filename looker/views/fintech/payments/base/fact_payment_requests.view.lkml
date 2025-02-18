@@ -465,7 +465,6 @@ view: fact_payment_requests {
   }
 
   dimension: is_executed_automatically {
-    hidden: yes
     type: yesno
     sql: automation_status = 'SUCCEEDED' and is_package_executed_via_api;;
     description: "Boolean field indicates whether the payout package has been successfully executed automatically and via API"
