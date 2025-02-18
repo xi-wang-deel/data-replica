@@ -137,6 +137,13 @@ explore: legalpad_product_full_user_questionnaires {
     sql_on: ${legalpad_product_full_user_questionnaires.questionnaire_id} = ${legalpad_product_cases.questionnaire_id} ;;
   }
 
+  join: google_drive_directories {
+    from: legalpad_product_google_drive_directories
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${legalpad_product_cases.case_id} = ${google_drive_directories.case_id} ;;
+  }
+
 }
 
 
@@ -457,7 +464,7 @@ explore:  deel_mobility_visa_applicants {
     view_label: "FB Form Answers"
     type: left_outer
     relationship: one_to_many
-    sql_on: ${form_builder_answers .form_submission_id} = ${form_builder_submissions.form_submission_id} ;;
+    sql_on: ${form_builder_answers.form_submission_id} = ${form_builder_submissions.form_submission_id} ;;
   }
 
 

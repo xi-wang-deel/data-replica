@@ -152,6 +152,20 @@ view: fact_cdd2_screenings {
     drill_fields: [details*]
   }
 
+  measure: count_approved_organizations {
+    type: count_distinct
+    filters: [status: "approved"]
+    sql: ${organization_id} ;;
+    drill_fields: [details*]
+  }
+
+  measure: count_rejected_organizations {
+    type: count_distinct
+    filters: [status: "failed, rejected"]
+    sql: ${organization_id} ;;
+    drill_fields: [details*]
+  }
+
   measure: pct_approved {
     type: number
     label: "% Approved"

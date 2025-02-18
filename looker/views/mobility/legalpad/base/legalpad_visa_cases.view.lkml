@@ -330,6 +330,16 @@ view: legalpad_visa_cases {
     sql: ${TABLE}."ELS_NAME" ;;
   }
 
+  dimension: beneficiary_birth_country {
+    type: string
+    sql: ${TABLE}.beneficiary_birth_country ;;
+  }
+
+  dimension: spouse_birth_country {
+    type: string
+    sql: ${TABLE}.spouse_birth_country ;;
+  }
+
   dimension: engaged_attorney_id {
     type: string
     sql: ${TABLE}."ENGAGED_ATTORNEY_ID" ;;

@@ -120,6 +120,16 @@ view: legalpad_salesforce_model {
     sql: ${TABLE}."CONVERTED_CONTACT_ID" ;;
   }
 
+  dimension: deel_salesforce_account_id {
+    type: string
+    sql: ${TABLE}.deel_salesforce_account_id ;;
+  }
+
+  dimension: deel_salesforce_opportunity_id {
+    type: string
+    sql: ${TABLE}.deel_salesforce_opportunity_id ;;
+  }
+
   dimension: country {
     type: string
     map_layer_name: countries

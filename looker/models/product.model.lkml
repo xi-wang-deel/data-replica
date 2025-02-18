@@ -1094,6 +1094,14 @@ explore: contract {
     sql_on: ${contract.organization_id} = ${dim_organization.id};;
   }
 
+  join: dim_legal_entity {
+    from: dim_legal_entity
+    view_label: "SP Legal Entity"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_organization.organization_id} = ${dim_legal_entity.organization_id};;
+  }
+
     join: salesforce_model {
       from:  salesforce_accounts
       view_label: "SP Salesforce Model"
@@ -1209,7 +1217,7 @@ explore: contract {
     join: fact_cdd1_screenings {
       view_label: "VER CDD1 Screenings"
       type: left_outer
-      sql_on: ${dim_profile.profile_id} = ${fact_cdd1_screenings.profile_id} ;;
+      sql_on: ${dim_organization.organization_id} = ${fact_cdd1_screenings.organization_id} ;;
       relationship: one_to_many
     }
 
@@ -1223,7 +1231,7 @@ explore: contract {
     join: fact_cdd2_screenings {
       view_label: "VER CDD2 Screenings"
       type: left_outer
-      sql_on: ${dim_profile.profile_id} = ${fact_cdd2_screenings.profile_id} ;;
+      sql_on: ${dim_organization.organization_id} = ${fact_cdd2_screenings.organization_id}  ;;
       relationship: one_to_many
     }
 
