@@ -1,0 +1,88 @@
+version: 2
+
+models:
+  - name: fact_jira_risks_escalations_rca_groups
+    config:
+      group: data_science
+    description: |
+      This mart file is for preparing the raw.data_science.risks_escalations_rca_groups.
+    columns:
+      - name: pk
+        description: |
+          {{ doc("stg_data_science_deel__risks_escalations_rca_groups__pk") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: jira_issue_id
+        description: |
+          {{ doc("stg_data_science_deel__risks_escalations_rca_groups__jira_issue_id") }}
+      
+      - name: group_id
+        description: |
+          {{ doc("stg_data_science_deel__risks_escalations_rca_groups__group_id") }}
+      
+      - name: gtm_product_vertical
+        description: |
+          {{ doc("stg_data_science_deel__risks_escalations_rca_groups__gtm_product_vertical") }}
+      
+      - name: gtm_engineering_manager
+        description: |
+          {{ doc("stg_data_science_deel__risks_escalations_rca_groups__gtm_engineering_manager") }}
+      
+      - name: gtm_product_head
+        description: |
+          {{ doc("stg_data_science_deel__risks_escalations_rca_groups__gtm_product_head") }}
+      
+      - name: gtm_product_director
+        description: |
+          {{ doc("stg_data_science_deel__risks_escalations_rca_groups__gtm_product_director") }}
+      
+      - name: gtm_lead_product_ops
+        description: |
+          {{ doc("stg_data_science_deel__risks_escalations_rca_groups__gtm_lead_product_ops") }}
+      
+      - name: gtm_product_ops_manager
+        description: |
+          {{ doc("stg_data_science_deel__risks_escalations_rca_groups__gtm_product_ops_manager") }}
+      
+      - name: gtm_this_ticket_is_related_to
+        description: |
+          {{ doc("stg_data_science_deel__risks_escalations_rca_groups__gtm_this_ticket_is_related_to") }}
+      
+      - name: gtm_product_feature
+        description: |
+          {{ doc("stg_data_science_deel__risks_escalations_rca_groups__gtm_product_feature") }}
+      
+      - name: group_summary
+        description: |
+          {{ doc("stg_data_science_deel__risks_escalations_rca_groups__group_summary") }}
+      
+      - name: escalation_or_risk
+        description: |
+          {{ doc("stg_data_science_deel__risks_escalations_rca_groups__escalation_or_risk") }}
+      
+      - name: gtm_product_team
+        description: |
+          {{ doc("stg_data_science_deel__risks_escalations_rca_groups__gtm_product_team") }}
+      
+      - name: issue_type
+        description: |
+          {{ doc("stg_data_science_deel__risks_escalations_rca_groups__issue_type") }}
+      
+      - name: analysed_month
+        description: |
+          {{ doc("stg_data_science_deel__risks_escalations_rca_groups__analysed_month") }}
+      
+      - name: gtm_product_designer
+        description: |
+          {{ doc("stg_data_science_deel__risks_escalations_rca_groups__gtm_product_designer") }}
+      
+      - name: group_cohort_number
+        description: |
+          {{ doc("stg_data_science_deel__risks_escalations_rca_groups__group_cohort_number") }}
+      
+      - name: analyse_saved_at
+        description: |
+          {{ doc("stg_data_science_deel__risks_escalations_rca_groups__analyse_saved_at") }}
+      
