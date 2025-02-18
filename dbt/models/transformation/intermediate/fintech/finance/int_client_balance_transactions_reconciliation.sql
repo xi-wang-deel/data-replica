@@ -46,6 +46,23 @@ int_fintech_refund_payin as (
     from {{ ref('int_fintech_refund_payin') }}
 ),
 
+int_client_balance_transactions_cumulative as ( /*calculate cumulative sum and flags (is_current_balance and is_eod_balance) */
+    select
+        *,
+        sum(amount) over (partition by organization_id, currency order by created_at) as cumulative_sum_amount_local_currency,
+        cumulative_sum_amount_local_currency * div0(amount_usd, amount) as cumulative_sum_amount_usd,
+        row_number() over (partition by organization_id, currency order by created_at desc) = 1 as is_current_balance,
+        row_number()
+            over (
+                partition by organization_id, currency, created_at::date
+                order by
+                    created_at desc,
+                    amount desc
+            )
+        = 1 as is_eod_balance
+    from int_client_balance_transactions
+),
+
 client_balance_transactions_joined as ( /*join int_client_balance_transactions with all models*/
     select
         cb.client_balance_transaction_id,
@@ -57,6 +74,10 @@ client_balance_transactions_joined as ( /*join int_client_balance_transactions w
         cb.type,
         cb.amount,
         cb.amount_usd,
+        cb.cumulative_sum_amount_local_currency,
+        cb.cumulative_sum_amount_usd,
+        cb.is_current_balance,
+        cb.is_eod_balance,
         cb.available_at,
         cb.created_at,
         ftt.financial_transaction_id,
@@ -77,9 +98,9 @@ client_balance_transactions_joined as ( /*join int_client_balance_transactions w
             when is_paired and join_type in ('payments_transaction_allocations', 'fintech__margin_payin', 'fintech_margin_refund_payin') then 0
             when join_type = 'tms_withdrawls' then abs(cb.amount) - ftt.amount
         end as amount_diff_lc,
-        coalesce(abs(amount_diff_lc) < 1, false) as is_amount_consistent_lc
+        coalesce(abs(amount_diff_lc) < 1 or amount_diff_lc is null, false) as is_amount_consistent_lc
 
-    from int_client_balance_transactions as cb
+    from int_client_balance_transactions_cumulative as cb
         left join stg_deel_client_payments__payments_transaction_allocations as pa
             on
                 cb.item_id = pa.payments_transaction_id
@@ -124,8 +145,12 @@ final as (
         amount,
         amount_usd,
         amount_diff_lc,
+        cumulative_sum_amount_local_currency,
+        cumulative_sum_amount_usd,
 
         -- Booleans
+        is_current_balance,
+        is_eod_balance,
         is_paired,
         is_amount_consistent_lc,
         -- Dates

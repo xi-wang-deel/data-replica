@@ -49,6 +49,14 @@ models:
         description: |
           {{ doc("int_client_balance_transactions_reconciliation__amount_usd") }}
 
+      - name: cumulative_sum_amount_local_currency
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__cumulative_sum_amount_local_currency") }}
+
+      - name: cumulative_sum_amount_usd
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__cumulative_sum_amount_usd") }}          
+
       - name: currency
         description: |
           {{ doc("int_client_balance_transactions_reconciliation__currency") }}
@@ -56,6 +64,14 @@ models:
       - name: idempotency_key
         description: |
           {{ doc("int_client_balance_transactions_reconciliation__idempotency_key") }}
+
+      - name: is_current_balance
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__is_current_balance") }}
+
+      - name: is_eod_balance
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__is_eod_balance") }}
 
       - name: is_amount_consistent_lc
         description: |

@@ -28,8 +28,12 @@ with final as (
         amount,
         amount_usd,
         amount_diff_lc,
+        cumulative_sum_amount_local_currency,
+        cumulative_sum_amount_usd,
 
         -- Booleans
+        is_current_balance,
+        is_eod_balance,
         is_paired,
         is_amount_consistent_lc,
         -- Dates

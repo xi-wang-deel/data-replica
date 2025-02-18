@@ -173,8 +173,10 @@ child_invoice_total_amount as (/* Calculate the sum of child invoice amount */
     from
         {{ ref('int_fintech_child_invoices') }}
     where
-        /*these are duplicate revenues in the child invoice*/
-        type not in ('PAYMENT_PROCESSING_FEE')
+        /*PAYMENT_PROCESSING_FEE: duplicate revenues in the child invoice
+            DEEL_PERCENTAGE_FEE: not part of the parent invoice payment amount
+        */
+        type not in ('PAYMENT_PROCESSING_FEE', 'DEEL_PERCENTAGE_FEE')
     group by 1
 ),
 

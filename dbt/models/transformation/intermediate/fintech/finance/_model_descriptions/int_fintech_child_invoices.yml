@@ -156,13 +156,13 @@ models:
         description: |
           {{ doc("int_hourly_report__total_usd") }}
 
-      - name: peo_amount_lc
+      - name: peo_payroll_cost_lc
         description: |
-          {{ doc("int_fintech_child_invoices__peo_amount_lc") }}
+          {{ doc("int_fintech_child_invoices__peo_payroll_cost_lc") }}
 
-      - name: peo_amount_usd
+      - name: peo_payroll_cost_usd
         description: |
-          {{ doc("int_fintech_child_invoices__peo_amount_usd") }}          
+          {{ doc("int_fintech_child_invoices__peo_payroll_cost_usd") }}          
 
       - name: prepaid_funding_amount_lc
         description: |

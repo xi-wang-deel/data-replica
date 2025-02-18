@@ -42,12 +42,28 @@ Calculate diff between client_balance_transaction_amount and join_type amount
 Invoice amount in USD
 {% enddocs %}
 
+{% docs int_client_balance_transactions_reconciliation__cumulative_sum_amount_local_currency %}
+Cumulative sum of the balance of a organization for a specific currency
+{% enddocs %}
+
+{% docs int_client_balance_transactions_reconciliation__cumulative_sum_amount_usd %}
+Cumulative sum in USD of the balance of a organization for a specific currency
+{% enddocs %}
+
 {% docs int_client_balance_transactions_reconciliation__currency %}
 currency to use for invoice (contract currency)
 {% enddocs %}
 
 {% docs int_client_balance_transactions_reconciliation__idempotency_key %}
 The idempotency_key column holds a unique value for each transaction, used to ensure that each transaction is performed only once
+{% enddocs %}
+
+{% docs int_client_balance_transactions_reconciliation__is_current_balance %}
+Boolean flag, true if latest transaction for organization | currency
+{% enddocs %}
+
+{% docs int_client_balance_transactions_reconciliation__is_eod_balance %}
+Boolean flag, true if balance is the end of day balance
 {% enddocs %}
 
 {% docs int_client_balance_transactions_reconciliation__is_amount_consistent_lc %}

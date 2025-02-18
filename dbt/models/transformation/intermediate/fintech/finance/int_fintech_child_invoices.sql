@@ -97,7 +97,8 @@ fact_invoice_line_item as (/* child invoice line item amount explanation */
         sum(iff(li.type = 'EOR_TAX_VAT', li.total, 0)) as eor_vat_amount_lc,
         sum(iff(li.type in ('SHIELD_MANAGEMENT_FEE', 'EOR_ANYTIME_PAYROLL_FEE', 'EOR_MANAGEMENT_FEE', 'EOR_LOCAL_COLLECTION_FEE'), li.total, 0))
             as line_refunded_revenue_lc,
-        sum(iff(li.type = 'LOCAL_TAX_REIMBURSEMENT_FEE', li.total, 0)) as local_tax_reimbursement_fee_lc
+        sum(iff(li.type = 'LOCAL_TAX_REIMBURSEMENT_FEE', li.total, 0)) as local_tax_reimbursement_fee_lc,
+        sum(iff(li.type = 'PEO_PAYROLL_COST', li.total, 0)) as peo_payroll_cost_lc
 
     from {{ ref('stg_deel_public__invoice_line_item') }} as li
         left join int_child_invoices as ci
@@ -468,8 +469,6 @@ child_invoices as ( /* select child invoices */
         i.paid_at,
         i.type,
         i._fivetran_synced,
-        iff(i.type in ('PEO'), i.amount, 0) as peo_amount_lc,
-        iff(i.type in ('PEO'), i.amount_usd, 0) as peo_amount_usd,
         iff(i.type in ('PREPAID_BILLING_FUNDING_STATEMENT'), i.amount, 0) as prepaid_funding_amount_lc,
         iff(i.type in ('PREPAID_BILLING_FUNDING_STATEMENT'), i.amount_usd, 0) as prepaid_funding_amount_usd,
 
@@ -507,6 +506,8 @@ child_invoices as ( /* select child invoices */
         /*invoice line item*/
         li.local_tax_reimbursement_fee_lc,
         li.local_tax_reimbursement_fee_lc / i.conversion_rate as local_tax_reimbursement_fee_usd,
+        li.peo_payroll_cost_lc as peo_payroll_cost_lc,
+        peo_payroll_cost_lc / i.conversion_rate as peo_payroll_cost_usd,
 
         /*shield*/
         coalesce(sd.shield_parent_invoice_id, i.parent_invoice_id) as adjusted_parent_invoice_id,
@@ -668,8 +669,8 @@ final as (
         i.others_usd,
         coalesce(i.to_contractor_balance_usd, 0) as to_contractor_balance_usd,
         coalesce(i.to_contractor_balance_lc, 0) as to_contractor_balance_lc,
-        coalesce(i.peo_amount_lc, 0) as peo_amount_lc,
-        coalesce(i.peo_amount_usd, 0) as peo_amount_usd,
+        coalesce(i.peo_payroll_cost_lc, 0) as peo_payroll_cost_lc,
+        coalesce(i.peo_payroll_cost_usd, 0) as peo_payroll_cost_usd,
         coalesce(i.prepaid_funding_amount_lc, 0) as prepaid_funding_amount_lc,
         coalesce(i.prepaid_funding_amount_lc, 0) as prepaid_funding_amount_usd,
         coalesce(i.pass_through_expense_amount_lc, 0) as pass_through_expense_amount_lc,
@@ -766,7 +767,7 @@ final as (
             + coalesce(i.others_lc, 0)
 
             -- invoice
-            + coalesce(i.peo_amount_lc, 0)
+            + coalesce(i.peo_payroll_cost_lc, 0)
             + coalesce(i.prepaid_funding_amount_lc, 0)
             + coalesce(i.adjustment_vat_child_lc, 0)
             + coalesce(refunded_revenue_lc, 0)
@@ -820,7 +821,7 @@ final as (
             + coalesce(i.others_usd, 0)
 
             -- invoice
-            + coalesce(i.peo_amount_usd, 0)
+            + coalesce(i.peo_payroll_cost_usd, 0)
             + coalesce(i.prepaid_funding_amount_usd, 0)
             + coalesce(i.adjustment_vat_child_usd, 0)
             + coalesce(refunded_revenue_usd, 0)
