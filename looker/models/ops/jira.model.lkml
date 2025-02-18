@@ -19,6 +19,8 @@ include: "/looker/views/contracts/eor/sow_and_amendments/*/*eor_redline_requests
 include: "/looker/views/core/*/*dim_organization.view.lkml"
 include: "/looker/views/core/*/*dim_profile.view.lkml"
 
+include: "/looker/views/machine_learning/*/*fact_jira_risks_escalations_rca_groups.view.lkml"
+
 include: "/looker/views/platform/*/*fact_admin_tags.view.lkml"
 
 include: "/looker/views/deel_growth/salesforce/*/*customer_success_manager.view.lkml"
@@ -364,6 +366,19 @@ explore: fact_jira_sprints_history {
     }
 
   }
+
+explore: fact_jira_risks_escalations_rca_groups {
+  label: "Risks & Escalations RCA Grouping"
+  view_label: "» Risk & Escalations RCA Groups"
+  join: fact_jira_issues {
+    view_label: "JIRA Issues Details"
+    type: left_outer
+    sql_on: ${fact_jira_risks_escalations_rca_groups.jira_issue_id} = ${fact_jira_issues.issue_id} ;;
+    relationship: many_to_one
+    fields: [fact_jira_issues.issues_view_pure_set*]
+  }
+
+}
 
 
 # VALUE FORMATS

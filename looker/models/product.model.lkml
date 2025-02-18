@@ -60,6 +60,8 @@ include: "/looker/views/deel_growth/salesforce/*/*salesforce_accounts.view.lkml"
 
 include: "/looker/views/deel_hr/*/*dim_custom_data_reports.view.lkml"
 
+include: "/looker/views/machine_learning/*/*fact_deel_ai_wiki_sop_gaps_alerts.view.lkml"
+
 include: "/looker/views/mobile_app/*/*mobile_app_metrics_daily.view.lkml"
 include: "/looker/views/mobile_app/*/*mobile_app_ratings.view.lkml"
 
@@ -1468,6 +1470,19 @@ explore: fact_profile_events {
     sql_on: ${fact_profile_events.profile_id} = ${dim_profile.profile_id} ;;
   }
 }
+
+
+explore: fact_deel_ai_wiki_sop_gaps_alerts {
+  label: "Deel AI SOP Wiki Gap Alerts"
+  view_label: "» Deel AI SOP Gap Alerts"
+  join: fact_deel_ai_conversations {
+    view_label: "Deel AI Conversations Details"
+    type: left_outer
+    sql_on: ${fact_deel_ai_wiki_sop_gaps_alerts.conversation_id} = ${fact_deel_ai_conversations.conversation_id};;
+    relationship: one_to_one
+  }
+}
+
 
 ######## DEEL PLATFORM CORE #########
 

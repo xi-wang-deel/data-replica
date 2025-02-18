@@ -5,8 +5,10 @@ connection: "snowflake_analytics"
 include: "@{wiki_PATH}/*/*.view.lkml"
 
 # Specific other schemas includes, order alphabetically
+
 include: "/looker/views/ops/jira/*/*fact_jira_issues.view.lkml"
 include: "/looker/views/ops/jira/*/*fact_jira__daily_activity.view.lkml"
+
 include: "/looker/views/core/*/*dim_user.view.lkml"
 
 ################
@@ -111,5 +113,6 @@ explore: fact_wiki_pages {
     sql_on: lower(${conversation_dim_user.email}) = lower(${conversation_wiki_user.user_email});;
     relationship: one_to_one
   }
+
 }
 #}
