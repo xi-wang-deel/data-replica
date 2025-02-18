@@ -24,7 +24,8 @@ with final as (
 
 
         -- Booleans
-
+        is_archived,
+        is_mandatory_for_all_entities,
 
         -- Dates
 

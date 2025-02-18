@@ -107,3 +107,11 @@ Province state of entity the method belongs to
 {% docs int_third_parties__payment_method_id %}
 The ID of the payment method
 {% enddocs %}
+
+{% docs int_third_parties__is_archived %}
+TRUE if the third party is archived
+{% enddocs %}
+
+{% docs int_third_parties__is_mandatory_for_all_entities %}
+TRUE if the third party is mandatory for all entities
+{% enddocs %}

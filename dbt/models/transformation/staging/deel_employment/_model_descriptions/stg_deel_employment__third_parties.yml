@@ -43,3 +43,11 @@ models:
       - name: updated_at
         description: |
           {{ doc("stg_deel_employment__third_parties__updated_at") }}
+      
+      - name: is_archived
+        description: |
+          {{ doc("stg_deel_employment__third_parties__is_archived") }}
+
+      - name: is_mandatory_for_all_entities
+        description: |
+          {{ doc("stg_deel_employment__third_parties__is_mandatory_for_all_entities") }}

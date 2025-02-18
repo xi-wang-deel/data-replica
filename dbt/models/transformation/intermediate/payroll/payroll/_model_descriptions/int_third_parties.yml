@@ -119,3 +119,11 @@ models:
       - name: payment_method_id
         description: |
           {{ doc("int_third_parties__payment_method_id") }}
+      
+      - name: is_archived
+        description: |
+          {{ doc("int_third_parties__is_archived") }}
+
+      - name: is_mandatory_for_all_entities
+        description: |
+          {{ doc("int_third_parties__is_mandatory_for_all_entities") }}

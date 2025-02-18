@@ -43,3 +43,4 @@ sources:
       - name: global_ledger_report_payroll_events
       - name: third_party_g2n_mapping_groups
       - name: third_party_g2n_mapping_columns
+      - name: third_party_entity_mappings

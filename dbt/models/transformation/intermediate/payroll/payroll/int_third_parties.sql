@@ -80,6 +80,8 @@ final as (
         -- Numerics
 
         -- Booleans
+        tp.is_archived,
+        tp.is_mandatory_for_all_entities,
 
         -- Dates
 

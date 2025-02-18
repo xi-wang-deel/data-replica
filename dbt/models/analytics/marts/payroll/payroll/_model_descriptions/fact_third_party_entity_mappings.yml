@@ -1,0 +1,53 @@
+version: 2
+
+models:
+  - name: fact_third_party_entity_mappings
+    config:
+      group: payroll
+    description:  |
+
+      This fact table stores information on the mapping between third parties and entities, with each row representing a unique third party-to-entity relationship.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("fact_third_party_entity_mappings__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("fact_third_party_entity_mappings__payroll_legal_entity_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("fact_third_party_entity_mappings__organization_id") }}
+
+      - name: experience_type
+        description: |
+          {{ doc("fact_third_party_entity_mappings__experience_type") }}
+
+      - name: is_archived
+        description: |
+          {{ doc("fact_third_party_entity_mappings__is_archived") }}
+
+      - name: is_mandatory_for_all_entities
+        description: |
+          {{ doc("fact_third_party_entity_mappings__is_mandatory_for_all_entities") }}
+
+      - name: legal_entity_country_code
+        description: |
+          {{ doc("fact_third_party_entity_mappings__legal_entity_country_code") }}
+
+      - name: legal_entity_name
+        description: |
+          {{ doc("fact_third_party_entity_mappings__legal_entity_name") }}
+
+      - name: entity_mapping_created_at
+        description: |
+          {{ doc("fact_third_party_entity_mappings__entity_mapping_created_at") }}
+
+      - name: entity_mapping_updated_at
+        description: |
+          {{ doc("fact_third_party_entity_mappings__entity_mapping_updated_at") }}

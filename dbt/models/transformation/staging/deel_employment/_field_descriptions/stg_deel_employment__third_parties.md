@@ -1,4 +1,3 @@
-
 # stg_deel_employment__third_parties
 
 {% docs stg_deel_employment__third_parties__external_method_id %}
@@ -31,4 +30,12 @@ Creation date of the third party record
 
 {% docs stg_deel_employment__third_parties__updated_at %}
 Last updated time of third party record
+{% enddocs %}
+
+{% docs stg_deel_employment__third_parties__is_archived %}
+TRUE is the third party is archived
+{% enddocs %}
+
+{% docs stg_deel_employment__third_parties__is_mandatory_for_all_entities %}
+TRUE is the third party is mandatory for all entities
 {% enddocs %}
