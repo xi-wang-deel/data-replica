@@ -13,7 +13,7 @@ view: cs_tech_stack {
 ## Owner:'GONCALO_REBELO' ;;
 ## Created date:01/16/25;;
 ## Updated date:01/16/25;;
-## Description:'This table represents a daily view on our clients' Tech Stack (HRIS provider, Contractor / EOR provider, GP provider, DP provider).The main goal behind this table is to shed light on our clients’ tech stack in order to assess churn risk (especially high when clients are using major competitors) and identify consolidation opportunities.';;
+## Description:'The main goal behind this table is to shed light on our clients’ tech stack in order to assess churn risk (especially high when clients are using high risk competitors) and identify consolidation opportunities.';;
 
 #}
 
@@ -51,13 +51,6 @@ view: cs_tech_stack {
     type: number
     sql: ${TABLE}.organization_id ;;
     description: "Organization identifier (internal)."
-    html:
-    <a target="new" href="/looks/10259?f[salesforce_accounts.organization_id]={{ organization_id._value }}&f[salesforce_opportunities.sales_qualified_date]=before+{{ day_after_reporting_date._value }}" title="View Opportunities for Organization">{{ organization_id._value }}</a>
-    ;;
-    #link: {
-      #label: "View Opportunities for Organization"
-      #url: "/looks/10259?f[salesforce_accounts.organization_id]={{ organization_id._value }}&f[salesforce_opportunities.sales_qualified_date]=before+{{ day_after_reporting_date._value }}"
-    #}
   }
 
   dimension: csm_id_current {
@@ -187,10 +180,10 @@ view: cs_tech_stack {
     description: "Flag stating whether or not the organization's HRIS provider is known."
   }
 
-  dimension: is_hris_provider_major_competitor {
+  dimension: is_hris_provider_high_risk_competitor {
     group_label: "Tech Stack Flags"
     type: yesno
-    sql: ${TABLE}.is_hris_provider_major_competitor ;;
+    sql: ${TABLE}.is_hris_provider_high_risk_competitor ;;
     html:
     {% if value == 'Yes' %}
     <p style="color: white; background-color: #e82b2e;">{{ value }}</p>
@@ -198,7 +191,7 @@ view: cs_tech_stack {
     <p style="color: black;">{{ value }}</p>
     {% endif %}
     ;;
-    description: "Flag to determine whether or not the organization's HRIS provider is one of our main competitors (ADP, Rippling, Workday)"
+    description: "Flag to determine whether or not the organization's HRIS provider is one of our high risk competitors."
   }
 
   dimension: is_hris_provider_deel {
@@ -215,10 +208,10 @@ view: cs_tech_stack {
     description: "Flag stating whether or not the organization's Contractor / EOR provider is known."
   }
 
-  dimension: is_contractor_eor_provider_major_competitor {
+  dimension: is_contractor_eor_provider_high_risk_competitor {
     group_label: "Tech Stack Flags"
     type: yesno
-    sql: ${TABLE}.is_contractor_eor_provider_major_competitor ;;
+    sql: ${TABLE}.is_contractor_eor_provider_high_risk_competitor ;;
     html:
     {% if value == 'Yes' %}
     <p style="color: white; background-color: #e82b2e;">{{ value }}</p>
@@ -226,7 +219,7 @@ view: cs_tech_stack {
     <p style="color: black;">{{ value }}</p>
     {% endif %}
     ;;
-    description: "Flag to determine whether or not the organization's Contractor / EOR provider is one of our main competitors (Gusto, Multiplier, Oyster, Papaya, Remote, Rippling)."
+    description: "Flag to determine whether or not the organization's Contractor / EOR provider is one of our high risk competitors."
   }
 
   dimension: is_contractor_eor_provider_deel {
@@ -243,10 +236,10 @@ view: cs_tech_stack {
     description: "Flag stating whether or not the organization's GP provider is known."
   }
 
-  dimension: is_global_payroll_provider_major_competitor {
+  dimension: is_global_payroll_provider_high_risk_competitor {
     group_label: "Tech Stack Flags"
     type: yesno
-    sql: ${TABLE}.is_global_payroll_provider_major_competitor ;;
+    sql: ${TABLE}.is_global_payroll_provider_high_risk_competitor ;;
     html:
     {% if value == 'Yes' %}
     <p style="color: white; background-color: #e82b2e;">{{ value }}</p>
@@ -254,7 +247,7 @@ view: cs_tech_stack {
     <p style="color: black;">{{ value }}</p>
     {% endif %}
     ;;
-    description: "Flag to determine whether or not the organization's GP provider is one of our main competitors (ADP, Oyster, Papaya, Rippling, Workday)."
+    description: "Flag to determine whether or not the organization's GP provider is one of our high risk competitors."
   }
 
   dimension: is_global_payroll_provider_deel {
@@ -271,10 +264,10 @@ view: cs_tech_stack {
     description: "Flag stating whether or not the organization's DP provider is known."
   }
 
-  dimension: is_domestic_payroll_provider_major_competitor {
+  dimension: is_domestic_payroll_provider_high_risk_competitor {
     group_label: "Tech Stack Flags"
     type: yesno
-    sql: ${TABLE}.is_domestic_payroll_provider_major_competitor ;;
+    sql: ${TABLE}.is_domestic_payroll_provider_high_risk_competitor ;;
     html:
     {% if value == 'Yes' %}
     <p style="color: white; background-color: #e82b2e;">{{ value }}</p>
@@ -282,7 +275,7 @@ view: cs_tech_stack {
     <p style="color: black;">{{ value }}</p>
     {% endif %}
     ;;
-    description: "Flag to determine whether or not the organization's DP provider is one of our main competitors (ADP, BUK, Gusto, Rippling, Workday, Zenefits)."
+    description: "Flag to determine whether or not the organization's DP provider is one of our high risk competitors."
   }
 
   dimension: is_domestic_payroll_provider_deel {
@@ -299,10 +292,10 @@ view: cs_tech_stack {
     description: "Flag stating whether or not the organization's Applicant Tracking provider is known."
   }
 
-  dimension: is_applicant_tracking_provider_major_competitor {
+  dimension: is_applicant_tracking_provider_high_risk_competitor {
     group_label: "Tech Stack Flags"
     type: yesno
-    sql: ${TABLE}.is_applicant_tracking_provider_major_competitor ;;
+    sql: ${TABLE}.is_applicant_tracking_provider_high_risk_competitor ;;
     html:
     {% if value == 'Yes' %}
     <p style="color: white; background-color: #e82b2e;">{{ value }}</p>
@@ -310,7 +303,7 @@ view: cs_tech_stack {
     <p style="color: black;">{{ value }}</p>
     {% endif %}
     ;;
-    description: "Flag to determine whether or not the organization's Applicant Tracking provider is one of our main competitors (ADP, Bamboo, Rippling, Workday)."
+    description: "Flag to determine whether or not the organization's Applicant Tracking provider is one of our high risk competitors."
   }
 
   dimension: is_applicant_tracking_provider_deel {
@@ -320,10 +313,10 @@ view: cs_tech_stack {
     description: "Flag to determine whether or not the organization's Applicant Tracking provider is Deel."
   }
 
-  dimension: has_major_competitor {
+  dimension: has_high_risk_competitor {
     group_label: "Tech Stack Flags"
     type: yesno
-    sql: ${TABLE}.has_major_competitor ;;
+    sql: ${TABLE}.has_high_risk_competitor ;;
     html:
     {% if value == 'Yes' %}
     <p style="color: white; background-color: #e82b2e;">{{ value }}</p>
@@ -331,7 +324,7 @@ view: cs_tech_stack {
     <p style="color: black;">{{ value }}</p>
     {% endif %}
     ;;
-    description: "Flag to determine whether or not the organization uses any major competitor across their tech stack."
+    description: "Flag to determine whether or not the organization uses any high risk competitor across their tech stack."
   }
 
   dimension: has_deel {
@@ -436,7 +429,7 @@ view: cs_tech_stack {
     <p style="color: white; background-color: #e82b2e;">{{ value }}</p>
     {% endif %}
     ;;
-    description: "Flag to determine whether or not the organization is protected (no / low risk of churning), based on the Risk score (existence of major competitors in the tech stack) and Engagement score."
+    description: "Flag to determine whether or not the organization is protected (no / low risk of churning), based on the Risk score (existence of high / medium risk competitors in the tech stack) and Engagement score."
   }
 
   dimension: organization_name {
@@ -444,6 +437,20 @@ view: cs_tech_stack {
     type: string
     sql: ${TABLE}.organization_name ;;
     description: "Name of the organization."
+  }
+
+  dimension: organization_region {
+    group_label: "Organization Dimensions"
+    type: string
+    sql: ${TABLE}.organization_region ;;
+    description: "Region attributed to the organization's account owner."
+  }
+
+  dimension: organization_sub_region {
+    group_label: "Organization Dimensions"
+    type: string
+    sql: ${TABLE}.organization_sub_region ;;
+    description: "Sub-region attributed to the organization's account owner."
   }
 
   dimension: csm_name_current {
@@ -521,27 +528,38 @@ view: cs_tech_stack {
     type: string
     sql: ${TABLE}.hris_provider_final_clean ;;
     html:
-    {% if is_hris_provider_major_competitor._value == 'Yes' %}
+    {% if hris_provider_risk_level._value == 'high risk' %}
     <p style="color: white; background-color: #e82b2e;">{{ value }}</p>
-    {% elsif is_hris_provider_major_competitor._value == 'No' %}
-    <p style="color: black;">{{ value }}</p>
+    {% elsif hris_provider_risk_level._value == 'medium risk' %}
+    <p style="color: white; background-color: #e87a2b;">{{ value }}</p>
+    {% elsif hris_provider_risk_level._value == 'low risk' %}
+    <p style="color: black; background-color: #f9ff94;">{{ value }}</p>
+    {% elsif hris_provider_risk_level._value == 'no risk' %}
+    <p style="color: black; background-color: #ebfff2;">{{ value }}</p>
     {% endif %}
     ;;
-    description: "Normalisation of HRIS provider input, as well as allocation to a group; in case there are multiple providers, it is either grouped under a separate group (‘3. competitor - (multiple)’) or allocated to a major competitor (if it exists)."
+    description: "Normalisation of HRIS provider input."
   }
 
   dimension: hris_provider_final_clean_simplified {
     group_label: "Tech Stack Dimensions"
     type: string
     sql: ${TABLE}.hris_provider_final_clean_simplified ;;
-    description: "Aggregation of HRIS provider input: all competitors are grouped under ‘(other)’ and major competitors are not grouped."
+    description: "Aggregation of HRIS provider input: all competitors are grouped under ‘(other)’ and main competitors are not grouped."
   }
 
   dimension: hris_provider_final_clean_aggregated {
     group_label: "Tech Stack Dimensions"
     type: string
     sql: ${TABLE}.hris_provider_final_clean_aggregated ;;
-    description: "Aggregation of HRIS provider input: all competitors are grouped under ‘3. competitor’ and major competitors under ‘4. major competitor."
+    description: "Aggregation of HRIS provider input: all competitors are grouped under ‘3. competitor’."
+  }
+
+  dimension: hris_provider_risk_level {
+    group_label: "Tech Stack Dimensions"
+    type: string
+    sql: ${TABLE}.hris_provider_risk_level ;;
+    description: "Level of risk associated with the organization's HRIS provider."
   }
 
   dimension: contractor_eor_provider {
@@ -563,27 +581,38 @@ view: cs_tech_stack {
     type: string
     sql: ${TABLE}.contractor_eor_provider_final_clean ;;
     html:
-    {% if is_contractor_eor_provider_major_competitor._value == 'Yes' %}
+    {% if contractor_eor_provider_risk_level._value == 'high risk' %}
     <p style="color: white; background-color: #e82b2e;">{{ value }}</p>
-    {% elsif is_contractor_eor_provider_major_competitor._value == 'No' %}
-    <p style="color: black;">{{ value }}</p>
+    {% elsif contractor_eor_provider_risk_level._value == 'medium risk' %}
+    <p style="color: white; background-color: #e87a2b;">{{ value }}</p>
+    {% elsif contractor_eor_provider_risk_level._value == 'low risk' %}
+    <p style="color: black; background-color: #f9ff94;">{{ value }}</p>
+    {% elsif contractor_eor_provider_risk_level._value == 'no risk' %}
+    <p style="color: black; background-color: #ebfff2;">{{ value }}</p>
     {% endif %}
     ;;
-    description: "Normalisation of Contractor / EOR provider input, as well as allocation to a group; in case there are multiple providers, it is either grouped under a separate group (‘3. competitor - (multiple)’) or allocated to a major competitor (if it exists)."
+    description: "Normalisation of Contractor / EOR provider input."
   }
 
   dimension: contractor_eor_provider_final_clean_simplified {
     group_label: "Tech Stack Dimensions"
     type: string
     sql: ${TABLE}.contractor_eor_provider_final_clean_simplified ;;
-    description: "Aggregation of Contractor / EOR provider input: all competitors are grouped under ‘(other)’ and major competitors are not grouped."
+    description: "Aggregation of Contractor / EOR provider input: all competitors are grouped under ‘(other)’ and main competitors are not grouped."
   }
 
   dimension: contractor_eor_provider_final_clean_aggregated {
     group_label: "Tech Stack Dimensions"
     type: string
     sql: ${TABLE}.contractor_eor_provider_final_clean_aggregated ;;
-    description: "Aggregation of Contractor / EOR provider input: all competitors are grouped under ‘3. competitor’ and major competitors under ‘4. major competitor."
+    description: "Aggregation of Contractor / EOR provider input: all competitors are grouped under ‘3. competitor'."
+  }
+
+  dimension: contractor_eor_provider_risk_level {
+    group_label: "Tech Stack Dimensions"
+    type: string
+    sql: ${TABLE}.contractor_eor_provider_risk_level ;;
+    description: "Level of risk associated with the organization's Contractor / EOR provider."
   }
 
   dimension: global_payroll_provider_main {
@@ -612,27 +641,38 @@ view: cs_tech_stack {
     type: string
     sql: ${TABLE}.global_payroll_provider_final_clean ;;
     html:
-    {% if is_global_payroll_provider_major_competitor._value == 'Yes' %}
+    {% if global_payroll_provider_risk_level._value == 'high risk' %}
     <p style="color: white; background-color: #e82b2e;">{{ value }}</p>
-    {% elsif is_global_payroll_provider_major_competitor._value == 'No' %}
-    <p style="color: black;">{{ value }}</p>
+    {% elsif global_payroll_provider_risk_level._value == 'medium risk' %}
+    <p style="color: white; background-color: #e87a2b;">{{ value }}</p>
+    {% elsif global_payroll_provider_risk_level._value == 'low risk' %}
+    <p style="color: black; background-color: #f9ff94;">{{ value }}</p>
+    {% elsif global_payroll_provider_risk_level._value == 'no risk' %}
+    <p style="color: black; background-color: #ebfff2;">{{ value }}</p>
     {% endif %}
     ;;
-    description: "Normalisation of GP provider input, as well as allocation to a group; in case there are multiple providers, it is either grouped under a separate group (‘3. competitor - (multiple)’) or allocated to a major competitor (if it exists)."
+    description: "Normalisation of GP provider input."
   }
 
   dimension: global_payroll_provider_final_clean_simplified {
     group_label: "Tech Stack Dimensions"
     type: string
     sql: ${TABLE}.global_payroll_provider_final_clean_simplified ;;
-    description: "Aggregation of GP provider input: all competitors are grouped under ‘(other)’ and major competitors are not grouped."
+    description: "Aggregation of GP provider input: all competitors are grouped under ‘(other)’ and main competitors are not grouped."
   }
 
   dimension: global_payroll_provider_final_clean_aggregated {
     group_label: "Tech Stack Dimensions"
     type: string
     sql: ${TABLE}.global_payroll_provider_final_clean_aggregated ;;
-    description: "Aggregation of GP provider input: all competitors are grouped under ‘3. competitor’ and major competitors under ‘4. major competitor."
+    description: "Aggregation of GP provider input: all competitors are grouped under ‘3. competitor'."
+  }
+
+  dimension: global_payroll_provider_risk_level {
+    group_label: "Tech Stack Dimensions"
+    type: string
+    sql: ${TABLE}.global_payroll_provider_risk_level ;;
+    description: "Level of risk associated with the organization's GP provider."
   }
 
   dimension: domestic_payroll_provider_main {
@@ -654,10 +694,14 @@ view: cs_tech_stack {
     type: string
     sql: ${TABLE}.domestic_payroll_provider_final ;;
     html:
-    {% if is_domestic_payroll_provider_major_competitor._value == 'Yes' %}
+    {% if domestic_payroll_provider_risk_level._value == 'high risk' %}
     <p style="color: white; background-color: #e82b2e;">{{ value }}</p>
-    {% elsif is_domestic_payroll_provider_major_competitor._value == 'No' %}
-    <p style="color: black;">{{ value }}</p>
+    {% elsif domestic_payroll_provider_risk_level._value == 'medium risk' %}
+    <p style="color: white; background-color: #e87a2b;">{{ value }}</p>
+    {% elsif domestic_payroll_provider_risk_level._value == 'low risk' %}
+    <p style="color: black; background-color: #f9ff94;">{{ value }}</p>
+    {% elsif domestic_payroll_provider_risk_level._value == 'no risk' %}
+    <p style="color: black; background-color: #ebfff2;">{{ value }}</p>
     {% endif %}
     ;;
     description: "Concatenation of domestic_provider_main and domestic_provider_other, defaulting either of them to null if there is no information."
@@ -667,21 +711,28 @@ view: cs_tech_stack {
     group_label: "Tech Stack Dimensions"
     type: string
     sql: ${TABLE}.domestic_payroll_provider_final_clean ;;
-    description: "Normalisation of DP provider input, as well as allocation to a group; in case there are multiple providers, it is either grouped under a separate group (‘3. competitor - (multiple)’) or allocated to a major competitor (if it exists)."
+    description: "Normalisation of DP provider input."
   }
 
   dimension: domestic_payroll_provider_final_clean_simplified {
     group_label: "Tech Stack Dimensions"
     type: string
     sql: ${TABLE}.domestic_payroll_provider_final_clean_simplified ;;
-    description: "Aggregation of DP provider input: all competitors are grouped under ‘(other)’ and major competitors are not grouped."
+    description: "Aggregation of DP provider input: all competitors are grouped under ‘(other)’ and main competitors are not grouped."
   }
 
   dimension: domestic_payroll_provider_final_clean_aggregated {
     group_label: "Tech Stack Dimensions"
     type: string
     sql: ${TABLE}.domestic_payroll_provider_final_clean_aggregated ;;
-    description: "Aggregation of DP provider input: all competitors are grouped under ‘3. competitor’ and major competitors under ‘4. major competitor."
+    description: "Aggregation of DP provider input: all competitors are grouped under ‘3. competitor’."
+  }
+
+  dimension: domestic_payroll_provider_risk_level {
+    group_label: "Tech Stack Dimensions"
+    type: string
+    sql: ${TABLE}.domestic_payroll_provider_risk_level ;;
+    description: "Level of risk associated with the organization's DP provider."
   }
 
   dimension: applicant_tracking_provider {
@@ -703,27 +754,46 @@ view: cs_tech_stack {
     type: string
     sql: ${TABLE}.applicant_tracking_provider_final_clean ;;
     html:
-    {% if is_applicant_tracking_provider_major_competitor._value == 'Yes' %}
+    {% if applicant_tracking_provider_risk_level._value == 'high risk' %}
     <p style="color: white; background-color: #e82b2e;">{{ value }}</p>
-    {% elsif is_applicant_tracking_provider_major_competitor._value == 'No' %}
-    <p style="color: black;">{{ value }}</p>
+    {% elsif applicant_tracking_provider_risk_level._value == 'medium risk' %}
+    <p style="color: white; background-color: #e87a2b;">{{ value }}</p>
+    {% elsif applicant_tracking_provider_risk_level._value == 'low risk' %}
+    <p style="color: black; background-color: #f9ff94;">{{ value }}</p>
+    {% elsif applicant_tracking_provider_risk_level._value == 'no risk' %}
+    <p style="color: black; background-color: #ebfff2;">{{ value }}</p>
     {% endif %}
     ;;
-    description: "Normalisation of Applicant Tracking provider input, as well as allocation to a group; in case there are multiple providers, it is either grouped under a separate group (‘3. competitor - (multiple)’) or allocated to a major competitor (if it exists)."
+    description: "Normalisation of Applicant Tracking provider input."
   }
 
   dimension: applicant_tracking_provider_final_clean_simplified {
     group_label: "Tech Stack Dimensions"
     type: string
     sql: ${TABLE}.applicant_tracking_provider_final_clean_simplified ;;
-    description: "Aggregation of Applicant Tracking provider input: all competitors are grouped under ‘(other)’ and major competitors are not grouped."
+    description: "Aggregation of Applicant Tracking provider input: all competitors are grouped under ‘(other)’ and main competitors are not grouped."
   }
 
   dimension: applicant_tracking_provider_final_clean_aggregated {
     group_label: "Tech Stack Dimensions"
     type: string
     sql: ${TABLE}.applicant_tracking_provider_final_clean_aggregated ;;
-    description: "Aggregation of Applicant Tracking provider input: all competitors are grouped under ‘3. competitor’ and major competitors under ‘4. major competitor."
+    description: "Aggregation of Applicant Tracking provider input: all competitors are grouped under ‘3. competitor’."
+  }
+
+  dimension: applicant_tracking_provider_risk_level {
+    group_label: "Tech Stack Dimensions"
+    type: string
+    sql: ${TABLE}.applicant_tracking_provider_risk_level ;;
+    description: "Level of risk associated with the organization's Applicant Tracking provider."
+  }
+
+  dimension: risk_level_final {
+    group_label: "Tech Stack Dimensions"
+    type: string
+    sql: ${TABLE}.risk_level_final ;;
+    description: "Level of risk associated with the organization as a whole, corresponding to the highest risk level across the organization's tech stack."
+    hidden: yes
   }
 
   dimension: engagement_framework_score {
@@ -731,6 +801,16 @@ view: cs_tech_stack {
     type: number
     sql: ${TABLE}.engagement_framework_score ;;
     description: "Classifies the organization's engagement level into the CSM Engagement Framework scores to be used as an evaluation of CSM's portfolio concentration."
+  }
+
+  dimension: open_opportunities {
+    group_label: "Organization Dimensions"
+    type: number
+    sql: ${TABLE}.open_opportunities ;;
+    description: "Number of open opportunities for the organization as of the Reporting Date."
+    html:
+    <a target="new" href="/looks/10259?f[salesforce_accounts.organization_id]={{ organization_id._value }}&f[salesforce_opportunities.opportunity_created_date]=before+{{ day_after_reporting_date._value }}" title="View Opportunities for Organization">{{ organization_id._value }}</a>
+    ;;
   }
 
   dimension: days_since_last_hris_provider_update {
@@ -782,11 +862,11 @@ view: cs_tech_stack {
     description: "Score for tech stack data availability and accuracy (1 point for each of the 5 tech stack fields, if correctly filled in)."
   }
 
-  dimension: fields_with_major_competitor {
+  dimension: fields_with_high_risk_competitor {
     group_label: "Tech Stack Dimensions"
     type: number
-    sql: ${TABLE}.fields_with_major_competitor ;;
-    description: "Count of tech stack fields where a major competitor is identified."
+    sql: ${TABLE}.fields_with_high_risk_competitor ;;
+    description: "Count of tech stack fields where a high risk competitor is identified."
   }
 
   dimension: risk_score {

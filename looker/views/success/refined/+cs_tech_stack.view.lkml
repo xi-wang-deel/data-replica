@@ -57,6 +57,21 @@ view: +cs_tech_stack {
     type: date
     hidden: yes
   }
+
+  dimension: risk_level_final_vlooker {
+    group_label: "Tech Stack Dimensions"
+    label: "Risk Level Final"
+    description: "Level of risk associated with the organization as a whole, corresponding to the highest risk level across the organization's tech stack."
+    sql:
+    case
+      when ${risk_level_final} = 'no risk' then '0. low risk'
+      when ${risk_level_final} = 'low risk' then '1. low risk'
+      when ${risk_level_final} = 'medium risk' then '2. medium risk'
+      when ${risk_level_final} = 'high risk' then '3. high risk'
+    end
+    ;;
+    type: string
+  }
 #}
 
 ##################
@@ -73,11 +88,11 @@ view: +cs_tech_stack {
     value_format_name: decimal_0
   }
 
-  measure: total_clients_with_major_competitor {
+  measure: total_clients_with_high_risk_competitor {
     label: "# Clients w/ Major Competitor"
-    description: "Number of clients that have at least 1 tech stack field with a major competitor"
+    description: "Number of clients that have at least 1 tech stack field with a high risk competitor"
     sql: ${organization_id};;
-    filters: [is_included_in_portfolio : "yes", has_major_competitor: "yes"]
+    filters: [is_included_in_portfolio : "yes", has_high_risk_competitor: "yes"]
     type: count_distinct
     value_format_name: decimal_0
   }
