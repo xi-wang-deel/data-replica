@@ -1,16 +1,20 @@
 region,competitor,mapping,risk_points
 apac,remote,high risk,0
 apac,rippling,high risk,0
+apac,horizons,high risk,0
 apac,(missing),high risk,0
 apac,adp,medium risk,0.5
+apac,employment hero,medium risk,0.5
 apac,multiplier,medium risk,0.5
 apac,oyster,medium risk,0.5
 apac,papaya,medium risk,0.5
+apac,skuad,medium risk,0.5
 apac,globalization partners,low risk,1
 apac,gusto,low risk,1
 apac,velocity global,low risk,1
 apac,(local),low risk,1
-apac,(in-house / no provider),no risk,1
+apac,(in-house / no provider),low risk,1
+apac,deel,no risk,1
 emea,remote,high risk,0
 emea,rippling,high risk,0
 emea,(missing),high risk,0
@@ -22,7 +26,8 @@ emea,globalization partners,low risk,1
 emea,gusto,low risk,1
 emea,velocity global,low risk,1
 emea,(local),low risk,1
-emea,(in-house / no provider),no risk,1
+emea,(in-house / no provider),low risk,1
+emea,deel,no risk,1
 latam,rippling,high risk,0
 latam,(missing),high risk,0
 latam,gusto,medium risk,0.5
@@ -35,7 +40,8 @@ latam,adp,low risk,1
 latam,globalization partners,low risk,1
 latam,velocity global,low risk,1
 latam,(local),low risk,1
-latam,(in-house / no provider),no risk,1
+latam,(in-house / no provider),low risk,1
+latam,deel,no risk,1
 nam,rippling,high risk,0
 nam,(missing),high risk,0
 nam,gusto,medium risk,0.5
@@ -48,4 +54,5 @@ nam,adp,low risk,1
 nam,globalization partners,low risk,1
 nam,velocity global,low risk,1
 nam,(local),low risk,1
-nam,(in-house / no provider),no risk,1
+nam,(in-house / no provider),low risk,1
+nam,deel,no risk,1
