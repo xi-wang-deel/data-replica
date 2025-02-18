@@ -361,6 +361,13 @@ view: salesforce_accounts {
     sql: ${TABLE}."POTENTIAL_ICS_DISCOVERY_NOTES" ;;
   }
 
+  dimension: ae_territory_designation {
+    label: "Territory Designation"
+    description: "Classifies the Sales Rep territory as Primary or Secondary"
+    type: string
+    sql: ${TABLE}."AE_TERRITORY_DESIGNATION" ;;
+  }
+
   measure: demandbase_pipeline_prediction_score {
     group_label: "Demandbase Measures"
     description: "Demandbase: Qualification score based on likelihood of account becoming an opportunity in next 30 days."
