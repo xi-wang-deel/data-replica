@@ -624,18 +624,11 @@ view: gainsight_success_plan_history {
     description: "Date when success plan was closed"
   }
 
-  dimension: actual_go_live_date {
+  dimension: current_expected_go_live_date {
     group_label: "Success Plan Dates"
     type: date
-    sql: ${TABLE}.actual_go_live_date ;;
-    description: "Actual go live date of success plan"
-  }
-
-  dimension: planned_go_live_date {
-    group_label: "Success Plan Dates"
-    type: date
-    sql: ${TABLE}.planned_go_live_date ;;
-    description: "Planned go live date of success plan"
+    sql: ${TABLE}.current_expected_go_live_date ;;
+    description: "Current expected go-live date of the success plan."
   }
 
   dimension: target_start_date {

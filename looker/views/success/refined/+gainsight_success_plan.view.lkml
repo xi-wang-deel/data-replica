@@ -270,31 +270,31 @@ view: +gainsight_success_plan {
     allowed_value: {label: "Year" value: "year"}
   }
 
-  dimension: dynamic_planned_go_live_date{
+  dimension: dynamic_current_expected_go_live_date{
     group_label: "Dynamic Fields"
     label: "{%
-    if date_grouping_param._is_filtered and date_grouping_param._parameter_value == 'day' %}Planned Go Live Date{%
-    elsif date_grouping_param._is_filtered and date_grouping_param._parameter_value == 'week' %}Planned Go Live Week{%
-    elsif date_grouping_param._is_filtered and date_grouping_param._parameter_value == 'month' %}Planned Go Live Month{%
-    elsif date_grouping_param._is_filtered and date_grouping_param._parameter_value == 'quarter' %}Planned Go Live Quarter{%
-    elsif date_grouping_param._is_filtered and date_grouping_param._parameter_value == 'year' %}Planned Go Live Year{%
-    else %}Dynamic Planned Go Live Date{%
+    if date_grouping_param._is_filtered and date_grouping_param._parameter_value == 'day' %}Current Expected Go Live Date{%
+    elsif date_grouping_param._is_filtered and date_grouping_param._parameter_value == 'week' %}Current Expected Go Live Week{%
+    elsif date_grouping_param._is_filtered and date_grouping_param._parameter_value == 'month' %}Current Expected Go Live Month{%
+    elsif date_grouping_param._is_filtered and date_grouping_param._parameter_value == 'quarter' %}Current Expected Go Live Quarter{%
+    elsif date_grouping_param._is_filtered and date_grouping_param._parameter_value == 'year' %}Current Expected Go Live Year{%
+    else %}Dynamic Current Expected Go Live Date{%
     endif %}"
     description: ""
     label_from_parameter: date_grouping_param
     sql:
       {% if date_grouping_param._parameter_value == 'day' %}
-        ${planned_go_live_date}
+        ${current_expected_go_live_date}
       {% elsif date_grouping_param._parameter_value == 'week' %}
-        ${planned_go_live_week}
+        ${current_expected_go_live_week}
       {% elsif date_grouping_param._parameter_value == 'month' %}
-        ${planned_go_live_month}
+        ${current_expected_go_live_month}
       {% elsif date_grouping_param._parameter_value == 'quarter' %}
-        ${planned_go_live_quarter}
+        ${current_expected_go_live_quarter}
       {% elsif date_grouping_param._parameter_value == 'year' %}
-        ${planned_go_live_year}
+        ${current_expected_go_live_year}
       {% else %}
-        ${planned_go_live_month}
+        ${current_expected_go_live_month}
       {% endif %} ;;
   }
 

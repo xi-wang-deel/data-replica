@@ -509,7 +509,7 @@ view: gainsight_success_plan {
     description: "Target start date as confirmed by the OBM with the client at the commencement of onboarding."
   }
 
-  dimension_group: actual_go_live {
+  dimension_group: current_expected_go_live {
     group_label: "Success Plan Dates"
     type: time
     timeframes: [
@@ -519,22 +519,8 @@ view: gainsight_success_plan {
       quarter,
       year
     ]
-    sql: ${TABLE}.actual_go_live_date ;;
-    description: "Actual go live date of success plan"
-  }
-
-  dimension_group: planned_go_live {
-    group_label: "Success Plan Dates"
-    type: time
-    timeframes: [
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.planned_go_live_date ;;
-    description: "Planned go live date of success plan"
+    sql: ${TABLE}.current_expected_go_live_date ;;
+    description: "Current expected go-live date of the success plan."
   }
 
   dimension_group: cancelled {

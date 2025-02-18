@@ -809,7 +809,7 @@ view: cs_tech_stack {
     sql: ${TABLE}.open_opportunities ;;
     description: "Number of open opportunities for the organization as of the Reporting Date."
     html:
-    <a target="new" href="/looks/10259?f[salesforce_accounts.organization_id]={{ organization_id._value }}&f[salesforce_opportunities.opportunity_created_date]=before+{{ day_after_reporting_date._value }}" title="View Opportunities for Organization">{{ organization_id._value }}</a>
+    <a target="new" href="/looks/10259?f[salesforce_accounts.organization_id]={{ organization_id._value }}&f[salesforce_opportunities.opportunity_created_date]=before+{{ day_after_reporting_date._value }}" title="View Opportunities for Organization">{{ open_opportunities._value }}</a>
     ;;
   }
 
