@@ -14,10 +14,10 @@
 /dbt/models/customer_analytics/ @thomas-couzineau-deel @elijah-evans-deel @mikael-alafriz-deel
 dbt/data/customer_analytics/seed__organization_access_entitlements.csv @elijah-evans-deel @mikael-alafriz-deel
 
-# All People Analytics dbt model and looker changes require Marlon or Elijah approval
-/dbt/models/people_analytics/ @elijah-evans-deel @marlon-moro-deel
-/looker/views/people_analytics/ @elijah-evans-deel @marlon-moro-deel
-/looker/models/people_analytics.model.lkml @elijah-evans-deel @marlon-moro-deel
+# All People Analytics dbt model and looker changes require Marlon or Elijah or Steven approval 
+/dbt/models/people_analytics/ @elijah-evans-deel @marlon-moro-deel @steven-shoemaker-deel
+/looker/views/people_analytics/ @elijah-evans-deel @marlon-moro-deel @steven-shoemaker-deel
+/looker/models/people_analytics.model.lkml @elijah-evans-deel @marlon-moro-deel @steven-shoemaker-deel
 
 
 # All OPS dbt model and looker changes require @data-team-central-ops approval
