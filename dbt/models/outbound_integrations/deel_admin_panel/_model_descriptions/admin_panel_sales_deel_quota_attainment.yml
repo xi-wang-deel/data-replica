@@ -76,5 +76,13 @@ models:
      - name: new_biz_quota_weighting
        data_type: float
 
+     - name: total_month_attainment
+       data_type: float
+
+     - name: total_month_quota
+       data_type: float
+
+   
+
 
 

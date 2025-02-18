@@ -51,14 +51,15 @@ final as (
         quota_category,
         sum(case when quota_sub_category in ('expansion', 'cross_sell') then month_quota else 0 end) as exp_quota,
         sum(case when quota_sub_category = 'new_logo' then month_quota else 0 end) as new_biz_quota,
+        sum(month_quota) as total_month_quota,
 
         sum(case when quota_sub_category in ('expansion', 'cross_sell') then month_attainment else 0 end) as exp_attainment,
         sum(case when quota_sub_category = 'new_logo' then month_attainment else 0 end) as new_biz_attainment,
+        sum(month_attainment) as total_month_attainment,
 
         -- last weighting for each 
         max(case when quota_sub_category in ('expansion', 'cross_sell') then monthly_quota_weighting else 0 end) as exp_quota_weighting,
         max(case when quota_sub_category = 'new_logo' then monthly_quota_weighting else 0 end) as new_biz_quota_weighting
-
 
     from working
     where

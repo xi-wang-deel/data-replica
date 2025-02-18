@@ -53,42 +53,38 @@ distinct_pro_working as (
     from {{ ref('int_sales_crediting_resellers_pros') }}
 ),
 
-final as (
+final as ( -- the order here has been requested by the stakeholder
     select
         -- IDs
         {{ dbt_utils.generate_surrogate_key(['ac.uid', 'dp.partner_relationship_id']) }} as uid,
-        ac.uid as credit_uid,
         ac.account_id,
-        dp.partner_relationship_id,
-        dp.partner_relationship_name,
-        ac.revenue_stream_id,
-        dp.partner_account_owner_id,
-
-        -- Strings
         ac.company_name,
-        dp.partner_account_owner_name,
-        dp.partner_account_owner_email,
-        dp.partner_account_owner_manager_name,
+        ac.crediting_month,
+        ac.crediting_date,
+        dp.first_credit_from_date,
+        coalesce(ac.crediting_window_start, a.crediting_window_start_date) as crediting_window_start_,
+        coalesce(ac.crediting_window_end, a.crediting_window_end_date) as crediting_window_end_,
+        datediff(day, crediting_window_start_, crediting_window_end_) as credit_window_length,
+        dateadd(day, credit_window_length, crediting_window_end_) as expansion_crediting_window_end,
         ac.crediting_status,
+        ac.revenue_stream_id,
         case
             when fcp.first_credit_date is not null then 'cross_sell'
             else 'exisiting_product'
         end as revenue_type,
         ac.crediting_value_rule,
         p.primary_product_code,
+        dp.partner_relationship_id,
+        dp.partner_relationship_name,
+        dp.partner_account_name,
+        dp.partner_account_owner_id,
+        dp.partner_account_owner_name,
+        dp.partner_account_owner_email,
+        dp.partner_account_owner_manager_name,
         dp.partner_type,
-
-        -- Dates
-        ac.crediting_date,
-        dp.first_credit_from_date,
-        ac.crediting_month,
-        coalesce(ac.crediting_window_start, a.crediting_window_start_date) as crediting_window_start_,
-        coalesce(ac.crediting_window_end, a.crediting_window_end_date) as crediting_window_end_,
-        datediff(day, crediting_window_start_, crediting_window_end_) as credit_window_length,
-        dateadd(day, credit_window_length, crediting_window_end_) as expansion_crediting_window_end,
-
-        -- Booleans
+        dp.partner_manager_attribution_value,
         ac.is_credited as is_sales_rep_credited,
+
         case
             when ac.is_credited and dp.partner_type = 'Reseller' then true
             when ac.is_credited and ac.crediting_date <= crediting_window_end_ then true
@@ -101,11 +97,8 @@ final as (
                 then true
             else false
         end as is_partner_credit_due,
-
-        -- Numerics 
         ac.crediting_arr,
         ac.crediting_mrr,
-        dp.partner_manager_attribution_value,
         iff(is_partner_credit_due, ac.crediting_arr * dp.partner_manager_attribution_value, 0) as partner_crediting_arr
 
     from arr_comp as ac
