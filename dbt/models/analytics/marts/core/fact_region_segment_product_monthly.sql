@@ -237,6 +237,13 @@ final as (
         gtm.mrr_expanded_yoy,
         gtm.mrr_contracted_yoy,
         gtm.mrr_churned_yoy,
+        gtm.mrr_new_mom,
+        gtm.mrr_expanded_mom,
+        gtm.mrr_contracted_mom,
+        gtm.mrr_at_risk_mom,
+        gtm.mrr_returned_mom,
+        gtm.mrr_won_back_mom,
+        gtm.mrr_churned_mom,
 
         -- Targets
         gtm.opportunities_new_logo_sales_qualified_target,

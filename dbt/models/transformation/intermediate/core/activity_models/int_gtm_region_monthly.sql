@@ -198,6 +198,14 @@ final as (
         rc.mrr_cross_sell_yoy,
         rc.mrr_contracted_yoy,
         rc.mrr_churned_yoy,
+        rc.mrr_new_mom,
+        rc.mrr_expanded_mom,
+        rc.mrr_contracted_mom,
+        rc.mrr_at_risk_mom,
+        rc.mrr_returned_mom,
+        rc.mrr_won_back_mom,
+        rc.mrr_churned_mom,
+
         {% for opportunity_type in opportunity_types %}
             osq.opportunities_{{ opportunity_type }}_sales_qualified,
             oc.opportunities_{{ opportunity_type }}_closed,

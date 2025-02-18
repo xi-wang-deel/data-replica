@@ -300,6 +300,13 @@ final as (
         rc.mrr_expanded_yoy,
         rc.mrr_contracted_yoy,
         rc.mrr_churned_yoy,
+        rc.mrr_new_mom,
+        rc.mrr_expanded_mom,
+        rc.mrr_contracted_mom,
+        rc.mrr_at_risk_mom,
+        rc.mrr_returned_mom,
+        rc.mrr_won_back_mom,
+        rc.mrr_churned_mom,
 
         -- Targets
         t.opportunities_new_logo_sales_qualified_target,
