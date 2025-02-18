@@ -1510,6 +1510,14 @@ explore: dim_third_parties {
     sql_on: ${dim_third_parties.third_party_country} = ${derived_third_parties_calendar_by_country.third_party_country} ;;
   }
 
+  join: fact_third_party_entity_mappings {
+    view_label: "Third Parties Entities Mapping"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${dim_third_parties.third_party_id} = ${fact_third_party_entity_mappings.third_party_id} ;;
+  }
+
+
 }
 
 explore: fact_employee_payroll_taxes {

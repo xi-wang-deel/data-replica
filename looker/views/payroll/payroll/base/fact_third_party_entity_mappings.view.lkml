@@ -1,0 +1,143 @@
+view: fact_third_party_entity_mappings {
+  label: "payroll"
+  sql_table_name:
+   -- if dev -- dev_analytics.payroll.fact_third_party_entity_mappings
+   -- if prod -- analytics.payroll.fact_third_party_entity_mappings
+   ;;
+
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:Lam Dinh ;;
+## Created date:02/18/2025;;
+## Updated date:02/18/25;;
+## Description:'';;
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
+
+  dimension: unique_key {
+    type: string
+    primary_key: yes
+    hidden: yes
+    sql: ${TABLE}.unique_key ;;
+    description: "Table PK"
+  }
+
+  dimension: third_party_id {
+    type: string
+    sql: ${TABLE}.third_party_id ;;
+    description: "Third Party Id"
+  }
+
+  dimension: payroll_legal_entity_id {
+    type: number
+    sql: ${TABLE}.payroll_legal_entity_id ;;
+    description: "Payroll legal entity id"
+  }
+
+  dimension: organization_id {
+    type: number
+    sql: ${TABLE}.organization_id ;;
+    description: "Id of the organization to which this entity belongs. Every organization can have more than one entity"
+  }
+
+  dimension: legal_entity_name {
+    type: string
+    sql: ${TABLE}.legal_entity_name ;;
+    description: "The name of the legal entity"
+  }
+
+  dimension: legal_entity_country_code {
+    type: string
+    sql: ${TABLE}.legal_entity_country_code ;;
+    description: "The country of legal entity"
+  }
+
+  dimension: third_party_name {
+    type: string
+    sql: ${TABLE}.third_party_name ;;
+    description: ""
+  }
+
+  dimension: experience_type {
+    type: string
+    sql: ${TABLE}.experience_type ;;
+    description: "The experience type of the entity mapping"
+  }
+
+  dimension: is_archived {
+    type: yesno
+    sql: ${TABLE}.is_archived ;;
+    description: "TRUE if the third party is archived"
+  }
+
+  dimension: is_mandatory_for_all_entities {
+    type: yesno
+    sql: ${TABLE}.is_mandatory_for_all_entities ;;
+    description: "TRUE if the third party is mandatory for all entities"
+  }
+
+  dimension_group: entity_mapping_created {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.entity_mapping_created_at ;;
+    description: "The entity mapping created at timestamp"
+  }
+
+  dimension_group: entity_mapping_updated {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.entity_mapping_updated_at ;;
+    description: "The entity mapping updated at timestamp"
+  }
+
+##################
+#---MEASURES---  #
+##################
+
+
+  measure: count_third_parties_mapped {
+    type: count_distinct
+    sql: ${third_party_id} ;;
+    description: "Count distinct third parties mapped"
+    drill_fields: [detail*]
+  }
+
+  measure: count_entities_mapped {
+    type: count_distinct
+    sql: ${payroll_legal_entity_id} ;;
+    description: "Count distinct leagl entities mapped"
+    drill_fields: [detail*]
+  }
+
+  set: detail { fields: [third_party_id, third_party_name, payroll_legal_entity_id, legal_entity_name, experience_type, entity_mapping_created_date, is_mandatory_for_all_entities] }
+
+
+#}
+
+}
