@@ -19,6 +19,6 @@ with final as (
 
 select
     'Hey all, for the week of `' || week_start_date || ' - ' || week_end_date || '` the on-call data person is `' || assignee || '` . '
-    || 'In case the on-call person is outside working hours or the request is urgent, tag the entire data team @data-team-payroll' as message
+    || 'In case the on-call person is outside working hours or the request is urgent, tag the entire data team `<@S058869LEKE>`' as message
 
 from final
