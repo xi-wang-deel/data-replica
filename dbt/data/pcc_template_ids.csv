@@ -8,40 +8,47 @@ phases_id,phases_name,groups_id,groups_name,tasks_id,tasks_name,tasks_label
 1,Payroll preparation,2,Download reports,7,Expense report,System processing
 1,Payroll preparation,2,Download reports,30,Pre-submission documents,Pre submission documents
 2,Payroll package generation,3,Payroll package,9,Upload ICP G2N,Upload document
-2,Payroll package generation,3,Payroll package,10,Generate Deel G2N,Manual validation
-2,Payroll package generation,3,Payroll package,11,Balancing flags,Manual validation
+2,Payroll package generation,3,Payroll package,10,Generate Deel G2N,Manual
+2,Payroll package generation,3,Payroll package,11,Balancing flags,Manual
 2,Payroll package generation,3,Payroll package,3000,Upload payslips,Upload document
 2,Payroll package generation,3,Payroll package,3001,Payslip splitting,System processing
 2,Payroll package generation,3,Payroll package,3002,Payslip matching,System processing
 2,Payroll package generation,3,Payroll package,15,Upload liabilities report,Upload document
 2,Payroll package generation,3,Payroll package,16,Upload other documents,Upload multiple documents
-2,Payroll package generation,3,Payroll package,17,PRM QA check,Manual validation
-2,Payroll package generation,4,Send for client review,18,4 eyes check,Manual validation
+2,Payroll package generation,3,Payroll package,17,PRM QA check,Manual
+2,Payroll package generation,4,Send for client review,18,4 eyes check,Manual
 2,Payroll package generation,4,Send for client review,19,Publish payroll package for client review,Client action
-2,Payroll package generation,4,Send for client review,20,Automatic invoice QA (KNIME),Manual validation
+2,Payroll package generation,4,Send for client review,20,Automatic invoice QA (KNIME),Manual
 3,Payouts,5,Salary payouts,21,Generate payout package,User synchronous call
-3,Payouts,5,Salary payouts,22,Payments QA (KNIME),Manual validation
-3,Payouts,5,Salary payouts,23,Update payments tracker,Manual validation
-3,Payouts,6,Liabilities payment,24,Upload liabilities payment file,Manual validation
-3,Payouts,6,Liabilities payment,25,Update liabilities tracker,Manual validation
+3,Payouts,5,Salary payouts,22,Payments QA (KNIME),Manual
+3,Payouts,5,Salary payouts,23,Update payments tracker,Manual
+3,Payouts,6,Liabilities payment,24,Upload liabilities payment file,Manual
+3,Payouts,6,Liabilities payment,25,Update liabilities tracker,Manual
+3,Payouts,6,Liabilities payment,40,Generate Liabilities Payout Package ,Manual
+3,Payouts,6,Liabilities payment,41,Liabilities Payout Package Approval ,Manual
 4,Publish payslips,7,Payslips,26,GSC matching,Progress info
 4,Publish payslips,7,Payslips,27,Publish payslips to employees,Progress info
-4,Publish payslips,7,Payslips,28,Payments released,Manual validation
+4,Publish payslips,7,Payslips,28,Payments released,Manual
+4,Publish payslips,7,Payslips,42,Liabilities Payment Execution,Manual
+4,Publish payslips,7,Payslips,42,Liabilities Payment Execution,Manual
 2,Payroll package generation,4,Send for client review,29,Payroll package client review,Client action
-3,Payouts,5,Salary payouts,31,Payout package approval,Manual validation
+3,Payouts,5,Salary payouts,31,Payout package approval,Manual
 4,Publish payslips,7,Payslips,32,Accounts funded,
+3,Payouts,6,Liabilities payment,33,Upload Deel Liabilities Report,
 4,Publish payslips,7,Payslips,34,Debits confirmed,
 1,Payroll preparation,1,Employee data,301,Onboard new employees,Redirect link
 1,Payroll preparation,1,Employee data,302,Process terminations,Redirect link
 1,Payroll preparation,1,Employee data,303,Time off,Redirect link
 1,Payroll preparation,1,Employee data,304,Data updates,Redirect link
-1,Payroll preparation,2,Benefits,305,Healthcare data ingest,Manual Validation
-1,Payroll preparation,2,Benefits,306,Pension data ingest,Manual Validation
-1,Payroll preparation,2,Benefits,307,[QA] Benefits QA ,Manual Validation
+1,Payroll preparation,2,Benefits,305,Healthcare data ingest,Manual
+1,Payroll preparation,2,Benefits,306,Pension data ingest,Manual
+1,Payroll preparation,2,Benefits,307,[QA] Benefits QA ,Manual
 1,Payroll preparation,3,Payroll processing Inputs,308,Payroll Report,System processing
 1,Payroll preparation,3,Payroll processing Inputs,309,[QA] Payroll Report QA (eor_payroll_input),System processing
 1,Payroll preparation,3,Payroll processing Inputs,310,Adjustments Report ,System processing
 1,Payroll preparation,3,Payroll processing Inputs,311,Time off report,System processing
+1,Payroll preparation,3,Payroll processing Inputs,338,Terminations report,System processing
+1,Payroll preparation,4,Additional Reports,339,Data updates,System processing
 1,Payroll preparation,4,Additional Reports,312,Terminations Payments Report ,System processing
 1,Payroll preparation,4,Additional Reports,313,"Payroll, Adjustments Attachments ",System processing
 1,Payroll preparation,4,Additional Reports,314,Signing bonus report,System processing
@@ -49,15 +56,18 @@ phases_id,phases_name,groups_id,groups_name,tasks_id,tasks_name,tasks_label
 2,Payroll Processing ,6,G2N,316,Upload ICP G2N ,Upload document
 2,Payroll Processing ,6,G2N,317,Generate Deel G2N,User synchronous call
 2,Payroll Processing ,6,G2N,318,Balancing flags,System processing
+2,Payroll Processing ,7,Payslips,319,Upload Payslips,Upload document
 2,Payroll Processing ,7,Payslips,320,[QA] Payslips QA (eor_payslips),System processing
+2,Payroll Processing ,7,Payslips,322,Payslip matching,System processing
 2,Payroll Processing ,8,Invoices,323,Generate Invoices (from G2N),User synchronous call
 2,Payroll Processing ,8,Invoices,324,[QA] Invoicing QA,System processing
 3,Payouts,9,Salary payouts,325,Generate Net Salary Payout Package,User synchronous call
 3,Payouts,9,Salary payouts,326,[QA] Payments QA (eor_payments),System processing
 3,Payouts,9,Salary payouts,327,Payout package approval,System processing
+3,Payouts,10,Liabilities payments,327,Upload Deel Liabilities Report (.csv),Upload document
 3,Payouts,10,Liabilities payments,328,Upload Liabilities Report (.csv) ,Upload document
 3,Payouts,10,Liabilities payments,329,Generate Third Party Payout Package ,User synchronous call
-3,Payouts,10,Liabilities payments,330,Upload Liabilities Payment File,Manual Validation
+3,Payouts,10,Liabilities payments,330,Upload Liabilities Payment File,Manual
 3,Payouts,10,Liabilities payments,331,Third Party Payout Package Approval,System processing
 3,Payouts,11,Payment milestones,332,Accounts Funded ,System processing
 3,Payouts,11,Payment milestones,333,Debits Confirmed,System processing
@@ -65,9 +75,10 @@ phases_id,phases_name,groups_id,groups_name,tasks_id,tasks_name,tasks_label
 4,Publishing,12,Invoices & Payments,335,Invoices issued ,Info
 4,Publishing,12,Invoices & Payments,336,Payments released ,Info
 2,Payroll package generation,3,Payroll package,35,Payslips QA,System processing
-2,Payroll package generation,3,Payroll package,36,Generate General Ledger Audit,Manual validation
-1,Payroll preparation,2,Download reports,37,Generate Liabilities Payout Package,Manual validation
-1,Payroll preparation,2,Download reports,38,Liabilities Payout Package Approval,Manual validation
+2,Payroll package generation,3,Payroll package,36,Generate General Ledger Audit,Manual
+1,Payroll preparation,2,Download reports,37,Generate Liabilities Payout Package,Manual
+1,Payroll preparation,2,Download reports,38,Liabilities Payout Package Approval,Manual
+1,Payroll preparation,2,Download reports,39,Client data changes summary,System processing
 1,Payroll preparation,2,Download reports,501,Client Payroll Report,Manual
 1,Payroll preparation,2,Download reports,502,Time off report,Manual
 2,Payroll Package generation,3,Payroll package,503,Upload ICP G2N,Manual
