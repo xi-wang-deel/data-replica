@@ -1,12 +1,20 @@
+-- alert_core_revenue_qc_comparison.sql
+
+{{ config(
+    materialized = 'view',
+    database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
+    schema = 'slack_alerts',
+    tags = ['slack_alerts'],
+) }}
+
 with incremental_metrics as (
     select
         business_unit,
         reporting_month,
         business_unit || reporting_month as unique_key,
-        round(sum(revenue_usd),0) as rev_analytics,
-        round(sum(existing_business_revenue_usd),0) as existing_business_rev_analytics
-    from analytics.core.fact_organization_product_monthly
-    where true
+        round(sum(revenue_usd), 0) as rev_analytics,
+        round(sum(existing_business_revenue_usd), 0) as existing_business_rev_analytics
+    from {{ ref('fact_organization_product_monthly') }}
     group by all
 ),
 
@@ -15,16 +23,13 @@ source_metrics as (
         orm.business_unit,
         orm.reporting_month,
         orm.business_unit || orm.reporting_month as unique_key,
-        round(sum(orm.revenue_usd),0) as rev_intermediate,
-        round(sum(existing_business_revenue_usd),0) as existing_business_rev_intermediate
+        round(sum(orm.revenue_usd), 0) as rev_intermediate,
+        round(sum(orm.existing_business_revenue_usd), 0) as existing_business_rev_intermediate
     from
-        transformation.core.int_organization_revenue_monthly as orm
+        {{ ref('int_organization_revenue_monthly') }} as orm
         /* filter out deleted organizations (known difference due to organization join in spine) */
-        left join raw.deel_public.organizations as o
-            on o.id::text = orm.organization_id
-    where
-        true
-        and o.deletedat is null
+        left join {{ ref('stg_deel_public__organizations') }} as o
+            on o.organization_id::text = orm.organization_id
     group by all
 ),
 
@@ -37,12 +42,12 @@ final as (
         intermediate_revenue - analytics_revenue as diff_rev,
         coalesce(sm.existing_business_rev_intermediate, 0) as existing_business_rev_intermediate,
         coalesce(im.existing_business_rev_analytics, 0) as existing_business_rev_analytics,
-        existing_business_rev_intermediate - existing_business_rev_analytics as diff_existent_business,
+        existing_business_rev_intermediate - existing_business_rev_analytics as diff_existent_business
 
     from
-        source_metrics sm
-        full outer join incremental_metrics im
-            using(unique_key)
+        source_metrics as sm
+        full outer join incremental_metrics as im
+            on sm.unique_key = im.unique_key
 )
 
 select *

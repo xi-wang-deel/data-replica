@@ -1,11 +1,20 @@
+-- alert_fivetran_mar_delta_over_25_perc.sql
+
+{{ config(
+    materialized = 'view',
+    database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
+    schema = 'slack_alerts',
+    tags = ['slack_alerts'],
+) }}
+
 with week_stats as (
     select
         date_trunc(day, measured_date) as date,
         connector_id as connector_name,
         schema_name,
         table_name,
-        sum(incremental_rows) as mar_curr,
-    from raw.fivetran_log.incremental_mar
+        sum(incremental_rows) as mar_curr
+    from {{ ref('stg_fivetran_deel__incremental_mar') }}
     group by all
 ),
 
@@ -13,7 +22,7 @@ stats_with_lag as (
     select
         *,
         lag(mar_curr, 1, 0)
-            over (partition BY connector_name, schema_name, table_name  order by date) as mar_prev
+            over (partition by connector_name, schema_name, table_name order by date) as mar_prev
     from week_stats
 )
 

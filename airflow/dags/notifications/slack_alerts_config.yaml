@@ -35,7 +35,7 @@
   message: |
     There are results found with missing pricing.
     For expanded results, see the below csv.
-  query_path: alert_queries/gp_missing_price_query.sql
+  model: gp_missing_price
 
 - name: risky_payment
   owner: data_platform
@@ -45,7 +45,7 @@
   message: |
     These contracts have been created today, meeting the following criteria: 
       - annual salary / contract rate greater than $300k USD
-  query_path: alert_queries/risky_payment_query.sql
+  model: alert_risky_payment
   dbt_command: "dbt --use-experimental-parser build -s tag:risky_payments"
 
 - name: fivetran_mar_delta_over_25_perc
@@ -56,7 +56,7 @@
   message: |
     <!subteam^S07T0112Q5U|data-platform-oncall-engineers> See below for changes in daily volume of Fivetran MAR over 25%.
       - Only consider tables that have a minimum of 10M MAR
-  query_path: alert_queries/data_platform/fivetran_mar_delta_over_25_perc.sql
+  model: alert_fivetran_mar_delta_over_25_perc
 
 - name: empty_utm_mediums
   owner: marketing
@@ -136,7 +136,7 @@
   channel: C06RWBMPFGD
   message: |
     List of Zendesk assignees in the Payroll group with PTO in last 7 days
-  query_path: alert_queries/payroll_zd_agent_pto.sql
+  model: alert_payroll_zd_agent_pto
 
 - name: cs_eor_active_contracts_without_csm
   owner: customer_success
@@ -261,7 +261,7 @@
   channel: C06FPFFQKS9
   message: |
     Core Revenue QC Check cc: <!subteam^S07LYSCM3PZ|dp-analytics-engineering>
-  query_path: alert_queries/data_platform/core_revenue_qc_comparison.sql
+  model: alert_core_revenue_qc_comparison
 
 - name: ic_actual_vs_expected_billing
   owner: contractors
@@ -653,7 +653,7 @@
     These Product Data Hub and Golden Deel dbt models had an average runtime of more than 22 minutes last week.
     Once the 2000s is reached (33 minutes) the query will fail in production. 
     Consider review them for performance improvements
-  query_path: alert_queries/data_platform/pdh_and_gd_long_dbt_runtimes.sql
+  model: alert_pdh_and_gd_long_dbt_runtimes
 
 - name: payroll_task_justification_alert
   owner: payroll

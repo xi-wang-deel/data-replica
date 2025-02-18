@@ -1,0 +1,6 @@
+version: 2
+
+models:
+  - name: alert_pdh_and_gd_long_dbt_runtimes
+    config:
+      group: data_platform
