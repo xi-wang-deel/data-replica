@@ -1,0 +1,45 @@
+version: 2
+models:
+  - name: int_sales_crediting_partners_sqo
+    config:
+      group: sales
+
+    columns:
+      - name: uid
+        description: |
+          {{ doc("int_sales_crediting_partners_sqo__uid") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: opportunity_id
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__opportunity_id") }}
+
+      - name: account_id
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__account_id") }}
+
+      - name: partner_account_id
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__partner_account_id") }}
+
+      - name: partner_account_owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__partner_account_owner_id") }}
+
+      - name: partner_account_owner_email
+        description: |
+          {{ doc("int_sales_crediting_resellers_pros__partner_account_owner_email") }}
+
+      - name: partner_account_owner_name
+        description: |
+          {{ doc("int_sales_crediting_resellers_pros__partner_account_owner_name") }}
+
+      - name: partner_account_owner_manager_name
+        description: |
+          {{ doc("int_sales_crediting_resellers_pros__partner_account_owner_manager_name") }}
+
+      - name: sales_qualified_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__sales_qualified_date") }}

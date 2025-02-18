@@ -2,7 +2,7 @@
 
 {{ config(
     schema = 'salesforce',
-    materialized = 'view',
+    materialized = 'table',
     tags = ['salesforce']
 ) }}
 
@@ -22,6 +22,7 @@ final as (
     select
         pr.partner_relationship_id,
         pr.opportunity_id,
+        pr.account_id,
         pr.partner_account_owner_manager_id,
         pr.partner_account_owner_id,
         pr.partner_account_id,
@@ -29,6 +30,7 @@ final as (
 
         -- Strings
         a.account_name as partner_account_name,
+        pr.partner_relationship_name,
         a.partner_channel,
         a.partner_sub_channel,
         a.partner_lead_source,
@@ -39,8 +41,20 @@ final as (
         pr.partner_manager_attribution_value,
         a.account_domain,
 
+        -- Numerics
+        case
+            when pr.type = 'Partner - Direct' then 1
+            when pr.type = 'Partner - Re-attribution' then 2
+            when pr.type = 'Partner - Expansion' then 3
+            when pr.type = 'Partner - Opportunity Support' then 4
+        end as partner_type_order,
+
         -- Booleans
-        pr.is_partner_qualifying_source
+        pr.is_partner_qualifying_source,
+
+
+        -- Dates
+        pr.pro_created_date
     from
         partner_relationship as pr
         left join accounts as a

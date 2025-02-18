@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_salesforce_deel__partner_relationship
+    config:
+      group: marketing
     description: |
       Data Owner: Kevyn Borges, GTM Data Analytics 
 
@@ -98,3 +100,8 @@ models:
       - name: partner_manager_attribution_value
         description: |
           {{ doc("stg_salesforce_deel_partner_relationship__partner_attribution_value") }}
+
+      - name: partner_relationship_name
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__partner_relationship_name") }}
+

@@ -1,0 +1,81 @@
+version: 2
+
+models:
+  - name: int_salesforce_partner_relationship
+    config:
+      group: marketing
+    columns:
+      - name: partner_relationship_id
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__partner_relationship_id") }}
+        data_tests:
+          - unique
+          - not_null
+  
+      - name: opportunity_id
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__opportunity_id") }}
+
+      - name: account_id
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__account_id") }}
+
+      - name: partner_account_id 
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__partner_account_id") }}    
+
+      - name: partner_account_owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__partner_account_owner_id") }}
+
+      - name: partner_account_owner_manager_id
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__partner_account_owner_manager_id") }}
+
+      - name: partner_relationship_name
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__partner_relationship_name") }}
+
+      - name: partner_channel
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__partner_channel") }}
+
+      - name: partner_sub_channel
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__partner_sub_channel") }}
+
+      - name: partner_lead_source
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__partner_lead_source") }}
+
+      - name: partner_priority
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__partner_priority") }}
+
+      - name: partner_type
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__partner_type") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__type") }}
+
+      - name: partner_attribution_value
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__partner_attribution_value") }}
+
+      - name: partner_manager_attribution_value
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__partner_attribution_value") }}
+
+      - name: partner_type_order
+        description: |
+          {{ doc("int_salesforce_partner_relationship__partner_type_order") }}
+        
+      - name: is_partner_qualifying_source
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__is_partner_qualifying_source") }}
+
+      - name: pro_created_date
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__created_date") }}

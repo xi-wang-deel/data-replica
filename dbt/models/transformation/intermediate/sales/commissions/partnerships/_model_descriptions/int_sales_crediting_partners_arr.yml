@@ -1,0 +1,105 @@
+version: 2
+models:
+  - name: int_sales_crediting_partners_arr
+    config:
+      group: sales
+
+    columns:
+      - name: uid
+        description: |
+          {{ doc("int_sales_crediting_partners_arr__uid") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: account_id
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__account_id") }}
+
+      - name: credit_uid
+        description: |
+          {{ doc("int_sales_crediting_arr__uid") }}
+ 
+      - name: partner_relationship_id
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__partner_relationship_id") }}
+
+      - name: partner_relationship_name
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__partner_relationship_name") }}
+
+      - name: revenue_stream_id
+        description: |
+          {{ doc("int_sales_crediting_arr_contract_based__revenue_stream_id") }}
+
+      - name: crediting_owner_id
+        description: |
+          {{ doc("int_sales_crediting_arr_pre_audit__crediting_owner_id") }}
+ 
+      - name: partner_account_owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__partner_account_owner_id") }}
+
+      - name: crediting_owner_name
+        description: |
+          {{ doc("stg_salesforce_deel_users__name") }}
+
+      - name: partner_account_owner_name
+        description: |
+          {{ doc("int_sales_crediting_resellers_pros__partner_account_owner_name") }}
+
+      - name: partner_account_owner_email
+        description: |
+          {{ doc("int_sales_crediting_resellers_pros__partner_account_owner_email") }}
+ 
+      - name: partner_account_owner_manager_name
+        description: |
+          {{ doc("int_sales_crediting_resellers_pros__partner_account_owner_manager_name") }}
+
+      - name: partner_account_owner_manager_email
+        description: |
+          {{ doc("int_sales_crediting_resellers_pros__partner_account_owner_email") }}
+
+      - name: crediting_value_rule
+        description: |
+          {{ doc("int_sales_crediting_arr_contract_based__crediting_value_rule") }}
+
+      - name: crediting_status
+        description: |
+          {{ doc("int_sales_crediting_arr_pre_audit__crediting_status") }}
+
+      - name: revenue_type
+        description: |
+          {{ doc("int_sales_crediting_partners_arr__revenue_type") }}
+ 
+      - name: crediting_mrr
+        description: |
+          {{ doc("int_sales_crediting_arr_contract_based__crediting_mrr") }}
+
+      - name: is_sales_rep_credited
+        description: |
+          {{ doc("int_sales_crediting_arr__is_credited") }}
+
+      - name: is_partner_credit_due
+        description: |
+          {{ doc("int_sales_crediting_partners_arr__is_partner_credit_due") }}
+
+      - name: crediting_date
+        description: |
+          {{ doc("int_sales_crediting_arr_contract_based__crediting_date") }}
+
+      - name: first_pro_created
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__created_date") }}
+
+      - name: crediting_month
+        description: |
+          {{ doc("int_sales_crediting_arr_live__crediting_month") }}
+
+      - name: crediting_window_start
+        description: |
+          {{ doc("int_organization_sales_crediting_windows__crediting_window_start") }}
+
+      - name: crediting_window_end
+        description: |
+          {{ doc("int_organization_sales_crediting_windows__crediting_window_end") }}

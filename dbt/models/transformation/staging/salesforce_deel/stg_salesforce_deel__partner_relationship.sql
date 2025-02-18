@@ -13,11 +13,13 @@ with final as (
         -- IDs
         id as partner_relationship_id,
         opportunity_c as opportunity_id,
+        account_c as account_id,
         partner_account_owner_manager_c as partner_account_owner_manager_id,
         partner_account_owner_c as partner_account_owner_id,
         partner_account_c as partner_account_id,
 
         -- Strings
+        name as partner_relationship_name,
         partner_lead_source_c as partner_lead_source,
         partner_type_c as partner_type,
         type_c as type,
@@ -26,7 +28,10 @@ with final as (
         partner_manager_attribution_value_c as partner_manager_attribution_value,
 
         -- Booleans
-        partner_qualifying_source_c as is_partner_qualifying_source
+        partner_qualifying_source_c as is_partner_qualifying_source,
+
+        -- Dates
+        created_date as pro_created_date
 
     from {{ source('salesforce', 'partner_relationship_c') }}
     where

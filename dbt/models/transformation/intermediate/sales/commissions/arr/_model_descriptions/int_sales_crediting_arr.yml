@@ -130,3 +130,7 @@ models:
       - name: is_credit_status_due
         description: |
           {{ doc("int_sales_crediting_arr_pre_audit__is_credit_status_due") }}
+
+      - name: is_credited
+        description: |
+          {{ doc("int_sales_crediting_arr__is_credited") }}
