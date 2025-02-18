@@ -11,9 +11,9 @@ view: +fact_deel_it_deliveries {
   ##################
 
   #{
-    set: detail {
-      fields: [product_category, product_category, to_country_name, warehouse_country_code, is_main_hofy_warehouse]
-    }
+  set: detail {
+    fields: [product_category, product_category, to_country_name, warehouse_country_code, is_main_hofy_warehouse]
+  }
   #}
 
   ##################
@@ -21,7 +21,7 @@ view: +fact_deel_it_deliveries {
   ##################
 
   #{
-    # Add parameters as needed
+  # Add parameters as needed
   #}
 
   ##################
@@ -29,7 +29,15 @@ view: +fact_deel_it_deliveries {
   ##################
 
   #{
-    # Add dimensions as needed
+  dimension: shipment_public_id_link {
+    type: string
+    sql:  CONCAT('www.admin.app.hofy.com/assignments/all?isPending=false&search=', ${shipment_public_id}) ;;
+    link: {
+      label:"Link to Shipment"
+      url:"https://admin.app.hofy.com/assignments/all?isPending=false&search={{shipment_public_id}}"
+      }
+  }
+
   #}
 
   ##################
@@ -37,15 +45,15 @@ view: +fact_deel_it_deliveries {
   ##################
 
   #{
-    measure: avg_on_time_delivery {
-      label: "Average On Time Delivery"
-      group_label: "OTD Metrics"
-      type: average
-      sql: case when ${was_on_time_delivery} = 'yes' then 1 else 0 end ;;
-      filters: [was_valid_otd_assignment: "yes"]
-      drill_fields: [detail*]
-      value_format: "0.0%"
-    }
+  measure: avg_on_time_delivery {
+    label: "Average On Time Delivery"
+    group_label: "OTD Metrics"
+    type: average
+    sql: case when ${was_on_time_delivery} = 'yes' then 1 else 0 end ;;
+    filters: [was_valid_otd_assignment: "yes"]
+    drill_fields: [detail*]
+    value_format: "0.0%"
+  }
 
   measure: count_deliveries {
     label: "Count Deliveries"
@@ -54,5 +62,24 @@ view: +fact_deel_it_deliveries {
     filters: [was_valid_otd_assignment: "yes"]
     drill_fields: [detail*]
   }
+
+  measure: not_on_time_deliveries{
+    label: "Count Not On Time Deliveries"
+    type: count_distinct
+    sql: ${assignment_id};;
+    filters: [was_on_time_delivery: "no",
+      was_valid_otd_assignment: "yes"]
+    drill_fields: [shipment_public_id_link, assignment_public_id, product_category, order_date_date, was_valid_otd_assignment, was_on_time_delivery, shipment_public_id, latest_delivery_on_date, delivered_on_date, warehouse_id, to_country, to_country_is_core, shipment_type, assignment_notes]
+  }
+
+  measure: on_time_deliveries {
+    label: "Count On Time Deliveries"
+    type: count_distinct
+    sql: ${assignment_id};;
+    filters: [was_on_time_delivery: "yes",
+      was_valid_otd_assignment: "yes"]
+    drill_fields: [shipment_public_id_link, assignment_public_id, product_category, order_date_date, was_valid_otd_assignment, was_on_time_delivery, shipment_public_id, latest_delivery_on_date, delivered_on_date, warehouse_id, to_country, to_country_is_core, shipment_type, assignment_notes]
+  }
+
   #}
 }
