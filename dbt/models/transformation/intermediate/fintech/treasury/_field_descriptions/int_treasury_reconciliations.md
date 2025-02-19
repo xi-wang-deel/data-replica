@@ -12,6 +12,11 @@ Unique identifier for the Financial Account
 Unique identifier for the Receiver
 {% enddocs %}
 
+{% docs int_treasury_reconciliations__sender_id %}
+Unique identifier for the sender.
+It's created on analytics, it does not exist in the raw data
+{% enddocs %}
+
 {% docs int_treasury_reconciliations__explanation %}
 Describes the transaction
 {% enddocs %}

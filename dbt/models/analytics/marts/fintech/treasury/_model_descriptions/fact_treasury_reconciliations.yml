@@ -24,6 +24,10 @@ models:
         description: |
           {{ doc("int_treasury_reconciliations__receiver_id") }}
 
+      - name: sender_id
+        description: |
+          {{ doc("int_treasury_reconciliations__sender_id") }}
+
       - name: explanation
         description: |
           {{ doc("int_treasury_reconciliations__explanation") }}
