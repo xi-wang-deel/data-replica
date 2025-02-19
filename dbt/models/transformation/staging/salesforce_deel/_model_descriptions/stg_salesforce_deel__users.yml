@@ -117,4 +117,8 @@ models:
 
       - name: segment_detailed
         description: |
-          {{ doc("stg_salesforce_deel_users__segment_detailed") }}         
+          {{ doc("stg_salesforce_deel_users__segment_detailed") }} 
+
+      - name: role_group
+        description: |
+          {{ doc("stg_salesforce_deel_users__role_group") }}        

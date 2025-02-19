@@ -71,6 +71,10 @@ opportunity_revenue as (
     select * from {{ ref('int_salesforce_opportunity_revenue') }}
 ),
 
+opportunity_qualifying_source_category as (
+    select * from {{ ref('int_salesforce_opportunity_qualifying_source_category') }}
+),
+
 booleans as (
     select true as boolean_value
     union
@@ -206,6 +210,7 @@ final as (
         opportunities.main_challenge,
         opportunities.qualifying_source_type,
         opportunities.qualifying_source_category,
+        coalesce(opportunity_qualifying_source_category.qualifying_source_category_gtm, 'no_qualifying_source_category_attributed') as qualifying_source_category_gtm,
         opportunities.qualifying_horseman,
         opportunities.deal_room_status,
         opportunities.loss_stage,
@@ -394,6 +399,8 @@ final as (
             on opportunities.opportunity_id = opportunity_line_items.opportunity_id
         left join opportunity_revenue
             on opportunities.opportunity_id = opportunity_revenue.opportunity_id
+        left join opportunity_qualifying_source_category
+            on opportunities.opportunity_id = opportunity_qualifying_source_category.opportunity_id
         left join sqo_to_closed_won
             on
                 opportunities.sales_qualified_date = sqo_to_closed_won.opportunity_close_date

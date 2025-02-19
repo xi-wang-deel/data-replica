@@ -7,6 +7,34 @@
   )
 }}
 
+{% set sdr_related_roles = (
+    'Sales Development Representative (Outbound)',
+    'Manager, Sales Development Outbound',
+    'Director, Sales Development',
+    'Manager, Sales Development',
+    'Team Lead, Sales Development',
+    'HR Sales Development Rep',
+    'Deel IT Sales Development Rep',
+    'Mobility Sales Development Rep',
+    'GWC Sales Development Representative'
+ ) %}
+
+{% set ae_related_roles = (
+    'Account Executive (New Business)',
+    'Account Executive (Hybrid)',
+    'Account Executive (Strategic Accounts)',
+    'GP Solutions Consultant',
+    'PEO Solutions Consultant',
+    'Account Executive',
+    'Manager, Sales',
+    'Director, Sales',
+    'Head of Sales',
+    'Engage Solutions Consultant',
+    'Country Leader',
+    'Deel IT Solutions Consultant',
+    'Global Workforce Consultant'
+) %}
+
 with final as (
     select
         -- IDs
@@ -37,6 +65,12 @@ with final as (
             when role_c in ('Account Executive (Client Development)', 'Global Workforce Consultant') then 'GWC'
             when role_c in ('Sales Development Representative (Outbound)', 'Sales Development Representative (Inbound)') then 'SDR'
         end as sales_role,
+        case
+            when role_c in {{ sdr_related_roles }} then 'SDR'
+            when role_c in {{ ae_related_roles }} then 'AE'
+            when role_c = 'Partner Manager' then 'Partner Manager'
+            else 'Other'
+        end role_group,
         team_c as team,
         sales_lead_c as sales_lead,
         manager_c as manager,

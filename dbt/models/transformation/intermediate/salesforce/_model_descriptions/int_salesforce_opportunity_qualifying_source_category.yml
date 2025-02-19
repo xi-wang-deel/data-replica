@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: int_salesforce_opportunity_qualifying_source_category
+    config:
+      group: marketing
+    description: |
+      This model determines and holds info about the qualifying source category of opportunities based on the logic defined in https://docs.google.com/spreadsheets/d/1ZYJLrw-bWM0AoZVK3jx6F1_TTetMmJPTeb_P-VsGOW4/edit?gid=1699595931#gid=1699595931
+      It provides insights into the origin of opportunities and helps in analyzing the effectiveness of different efforts.
+
+    columns:
+      - name: opportunity_id
+        data_tests:
+          - unique
+          - not_null
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_id") }}
+
+      - name: qualifying_source_category_gtm
+        data_tests:
+          - not_null
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__qualifying_source_category_gtm") }}
+
+      - name: opportunity_main_poc_contact_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_main_poc_contact_id") }}
+
+      - name: sales_qualified_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__sales_qualified_date") }}
+
+      - name: last_srl_date
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__last_srl_date") }}

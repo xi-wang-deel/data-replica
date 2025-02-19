@@ -18,3 +18,7 @@ models:
       - name: deel_opportunity_type
         description: |
           {{ doc("int_salesforce_opportunity_type_gtm__opportunity_type_gtm") }}
+
+      - name: deel_qualifying_source_category
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__qualifying_source_category_gtm") }}

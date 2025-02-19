@@ -16,6 +16,7 @@ with final as (
         contact_id as opportunity_main_contact_id,
         sdr_owner_user_c as opportunity_sdr_owner_id,
         main_poc_c as opportunity_main_poc_contact_id,
+        created_by_id as opportunity_created_by_id,
         synced_quote_id as quote_id,
         global_payroll_account_owner_c as global_payroll_account_owner_id,
         global_payroll_solution_engineer_user_c as global_payroll_solution_engineer_user_id,

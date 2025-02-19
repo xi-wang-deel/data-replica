@@ -330,3 +330,7 @@ models:
       - name: partnership_sub_type
         description: |
           {{ doc("stg_salesforce_deel_opportunities__partnership_sub_type") }}
+
+      - name: qualifying_source_category_gtm
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__qualifying_source_category_gtm") }}

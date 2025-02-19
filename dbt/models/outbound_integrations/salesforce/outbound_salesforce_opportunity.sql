@@ -22,14 +22,22 @@ opportunity_types as (
     from {{ ref('int_salesforce_opportunity_type_gtm') }}
 ),
 
+opportunity_qualifying_source_category as (
+    select *
+    from {{ ref('int_salesforce_opportunity_qualifying_source_category') }}
+),
+
 final as (
     select
         o.opportunity_id,
         min(ot.opportunity_type_gtm) as deel_opportunity_type,
+        oqsc.qualifying_source_category_gtm as deel_qualifying_source_category,
         current_timestamp as updated_at
     from opportunities as o
         inner join opportunity_types as ot
             on o.opportunity_id = ot.opportunity_id
+        left join opportunity_qualifying_source_category as oqsc
+            on o.opportunity_id = oqsc.opportunity_id
     group by all
 )
 

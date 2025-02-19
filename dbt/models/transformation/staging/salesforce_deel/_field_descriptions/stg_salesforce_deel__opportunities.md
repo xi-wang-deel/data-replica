@@ -382,3 +382,7 @@ Sub-type of the partnership associated with opportunity.
 {% docs stg_salesforce_deel_accounts__opportunity_mobility_solutions_consultant_id %}
 User ID of the opportunity's Mobility Solutions Consultant on Salesforce (might be different from the account consultant)
 {% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__opportunity_created_by_id %}
+The creator of the opportunity.
+{% enddocs %}
