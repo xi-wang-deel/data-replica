@@ -32,57 +32,87 @@ view: fact_payroll_components {
   }
 
   dimension: payroll_legal_entity_id {
-    type: number
+    type: string
+    group_label: "IDs"
     sql: ${TABLE}.payroll_legal_entity_id ;;
     description: "Payroll legal entity id"
   }
 
   dimension: payroll_component_id {
-    type: number
+    type: string
+    group_label: "IDs"
     sql: ${TABLE}.payroll_component_id ;;
     description: "Payroll component id"
   }
 
   dimension: entity_mapping_status_id {
-    type: number
+    type: string
+    group_label: "IDs"
     sql: ${TABLE}.entity_mapping_status_id ;;
     description: "Entity mapping status id"
   }
 
   dimension: payroll_component_title {
     type: string
+    group_label: "Component Information"
     sql: ${TABLE}.payroll_component_title ;;
     description: "Payroll component title"
   }
 
   dimension: legal_entity_name {
     type: string
+    group_label: "Entity Information"
     sql: ${TABLE}.legal_entity_name ;;
     description: "Legal entity name"
   }
 
   dimension: payroll_treatment_description {
     type: string
+    group_label: "Component Information"
     sql: ${TABLE}.payroll_treatment_description ;;
     description: "Payroll treatment description"
   }
 
   dimension: entity_mapping_status {
     type: string
+    group_label: "Entity Information"
     sql: ${TABLE}.entity_mapping_status ;;
     description: "Entity mapping status"
   }
 
   dimension: country_code {
     type: string
+    group_label: "Entity Information"
     sql: ${TABLE}.country_code ;;
     description: "Country code for where entity is based"
   }
 
   dimension: is_legal_entity_mapped {
     type: yesno
+    group_label: "Flags"
     sql: ${TABLE}.is_legal_entity_mapped ;;
     description: "Boolean flag indicates whether the legal entity is mapped"
+  }
+
+  dimension: has_g2n_report_last_three_months {
+    type: yesno
+    group_label: "Flags"
+    sql: ${TABLE}.has_g2n_report_last_three_months ;;
+    description: "TRUE if the entity last cycle with G2N was less than 3 months"
+  }
+
+  dimension: has_g2n_report_last_six_months {
+    type: yesno
+    group_label: "Flags"
+    sql: ${TABLE}.has_g2n_report_last_six_months ;;
+    description: "TRUE if the entity last cycle with G2N was less than 6 months"
+  }
+
+  dimension: is_component_mapped_in_onboarding {
+    type: yesno
+    group_label: "Flags"
+    sql: ${TABLE}.is_component_mapped_in_onboarding ;;
+    description: "TRUE if the component was created before the first entity parallel cycle"
   }
 
   dimension_group: payroll_component_created {
@@ -99,6 +129,37 @@ view: fact_payroll_components {
     sql: ${TABLE}.payroll_component_created_at ;;
     description: "Payroll component created at timestamp"
   }
+
+  dimension_group: first_payroll_component_created {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_payroll_component_created_at ;;
+    description: "First payroll component creation date for each entity"
+  }
+
+  dimension_group: entity_mapped {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.entity_mapped_at ;;
+    description: "Date when the entity was mapped"
+  }
+
 
   measure: count_entities {
     type: count_distinct
@@ -122,7 +183,14 @@ view: fact_payroll_components {
     description: "Count distinct entities"
     filters: [entity_mapping_status: "completed"]
     drill_fields: [detail*]
+  }
 
+  measure: count_entities_payroll_components_not_started {
+    type: count_distinct
+    sql: ${payroll_legal_entity_id} ;;
+    description: "Count distinct entities"
+    filters: [entity_mapping_status: "not_started"]
+    drill_fields: [detail*]
   }
 
   set: detail {

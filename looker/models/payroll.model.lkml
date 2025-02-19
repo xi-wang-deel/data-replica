@@ -2074,6 +2074,28 @@ explore: fact_payroll_components {
     sql_on: ${fact_payroll_components.payroll_legal_entity_id} = ${fact_payroll_cycles.payroll_legal_entity_id} ;;
     fields: [experience_type, has_embedded_payroll_enabled]
   }
+
+  join: dim_legal_entity {
+    view_label: "Legal Entity"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_payroll_components.payroll_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
+
+  join: dim_organization {
+    view_label: "Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_legal_entity.organization_id} = ${dim_organization.organization_id} ;;
+  }
+
+  join: dim_country {
+    view_label: "Country Dimensions"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_payroll_components.country_code} = ${dim_country.alpha_2} ;;
+  }
+
 }
 
 explore: dim_payroll_entities {
