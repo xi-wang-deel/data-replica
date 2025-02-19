@@ -2,10 +2,10 @@ import os
 import logging
 from typing import Any, Dict
 from airflow.models.baseoperator import BaseOperator
-
+from deel_custom_packages.hooks.openreplay import OpenReplayHook
 from deel_custom_packages.utils.snowflake_utils import get_table_column_names
-from deel_custom_packages.utils.aws_utils import S3Interface, Secrets, prep_copy_file
-from deel_custom_packages.utils.airflow_utils import make_request, write_dict_csv
+from deel_custom_packages.utils.aws_utils import S3Interface, prep_copy_file
+from deel_custom_packages.utils.airflow_utils import write_dict_csv
 
 
 class OpenReplayOpperator(BaseOperator):
@@ -15,6 +15,7 @@ class OpenReplayOpperator(BaseOperator):
     project_key = "3AJc63x4yDtP2iazpygW"
 
     def execute(self, context: dict):
+        self.hook = OpenReplayHook(**context)
         self.raw_db = os.getenv("SNOWFLAKE_RAW_DB")
         self.missing_cols: Dict[str, set] = {}
         self._get_assist_sessions()
@@ -42,18 +43,16 @@ class OpenReplayOpperator(BaseOperator):
         return query
 
     def _get_assist_sessions(self):
-        token = Secrets.get_secret("OPENREPLAY_AUTH_HEADER")
-        headers = {"Authorization": token}
         table_name = "openreplay_api_assist_sessions"
         self.existing_columns = get_table_column_names(self.raw_db, "api", table_name)
 
-        endpoint_url = f"{self.base_url}/{self.project_key}/assist/sessions"
-        logging.info(f"Calling URL {endpoint_url}")
-        rsl: Dict[str, Any] = make_request(endpoint_url, headers=headers).json()
-        logging.info("Api results:")
-        logging.info(rsl)
-        r: Dict[str, Any] = rsl.get("data")
-        for result in r.get("sessions", []):
+        endpoint = f"/api/v1/{self.project_key}/assist/sessions"
+        results = self.hook.get(
+            endpoint=endpoint,
+            data_keypath="data.sessions",
+        )
+
+        for result in results:
             result: Dict[str, Any] = result
             self._holder(table_name, result)
         return
