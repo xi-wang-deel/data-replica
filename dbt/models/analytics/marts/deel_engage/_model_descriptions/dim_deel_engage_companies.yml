@@ -75,6 +75,10 @@ models:
         description: |
           {{ doc("dim_deel_engage_companies__first_career_assignment_at") }}
 
+      - name: first_review_assignment_at
+        description: |
+          {{ doc("dim_deel_engage_companies__first_review_assignment_at") }}
+
       - name: tenth_assignment_at
         description: |
           {{ doc("dim_deel_engage_companies__tenth_assignment_at") }}
@@ -82,3 +86,27 @@ models:
       - name: fiftieth_assignment_at
         description: |
           {{ doc("dim_deel_engage_companies__fiftieth_assignment_at") }}
+
+      - name: days_to_first_assignment
+        description: |
+          {{ doc("dim_deel_engage_companies__days_to_first_assignment") }}
+
+      - name: days_to_first_career_assignment
+        description: |
+          {{ doc("dim_deel_engage_companies__days_to_first_career_assignment") }}
+
+      - name: days_to_first_goal_assignment
+        description: |
+          {{ doc("dim_deel_engage_companies__days_to_first_goal_assignment") }}
+
+      - name: days_to_first_review_assignment
+        description: |
+          {{ doc("dim_deel_engage_companies__days_to_first_review_assignment") }}
+
+      - name: days_to_first_journ_assignment
+        description: |
+          {{ doc("dim_deel_engage_companies__days_to_first_journ_assignment") }}
+
+      - name: days_to_first_survey_assignment
+        description: |
+          {{ doc("dim_deel_engage_companies__days_to_first_survey_assignment") }}

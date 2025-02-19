@@ -31,3 +31,27 @@ The tenth (10th) assignment timestamp created by the organization
 {% docs dim_deel_engage_companies__fiftieth_assignment_at %}
 The fiftieth (50th) assignment timestamp created by the organization
 {% enddocs %}
+
+{% docs dim_deel_engage_companies__days_to_first_assignment %}
+The number of days from engage enabled to the first assignment
+{% enddocs %}
+
+{% docs dim_deel_engage_companies__days_to_first_goal_assignment %}
+The number of days from engage enabled to the first goal assignment
+{% enddocs %}
+
+{% docs dim_deel_engage_companies__days_to_first_review_assignment %}
+The number of days from engage enabled to the first review assignment
+{% enddocs %}
+
+{% docs dim_deel_engage_companies__days_to_first_career_assignment %}
+The number of days from engage enabled to the first career assignment
+{% enddocs %}
+
+{% docs dim_deel_engage_companies__days_to_first_journ_assignment %}
+The number of days from engage enabled to the first journey assignment
+{% enddocs %}
+
+{% docs dim_deel_engage_companies__days_to_first_survey_assignment %}
+The number of days from engage enabled to the first survey assignment
+{% enddocs %}

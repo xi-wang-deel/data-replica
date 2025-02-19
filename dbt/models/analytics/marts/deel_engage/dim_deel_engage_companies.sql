@@ -16,7 +16,8 @@ with first_assignment as (
         min(case when assignment_type = 'career' then created_at end) as first_career_assignment_at,
         min(case when assignment_type = 'goal' then created_at end) as first_goal_assignment_at,
         min(case when assignment_type = 'journey' then created_at end) as first_journey_assignment_at,
-        min(case when assignment_type = 'survey' then created_at end) as first_survey_assignment_at
+        min(case when assignment_type = 'survey' then created_at end) as first_survey_assignment_at,
+        min(case when assignment_type = 'review' then created_at end) as first_review_assignment_at
     from {{ ref('int_deel_engage_assignments') }}
     group by 1
 ),
@@ -44,6 +45,14 @@ assignments_tenth as (
     from rank_assignments
 ),
 
+engage_enabled as (
+    select distinct
+        organization_id,
+        onboarding_step_completed_date
+    from {{ ref('dim_deel_engage_cs_onboarding_organizations') }}
+    where onboarding_step = 'engage_enabled'
+),
+
 final as (
     select
         companies.company_id,
@@ -57,13 +66,22 @@ final as (
         companies.updated_at,
         companies.switch_to_company_users_by_company_index_at,
         companies._fivetran_synced,
+        engage_enabled.onboarding_step_completed_date as engage_enabled_date,
         first_assignment.first_assignment_created_at,
         first_assignment.first_career_assignment_at,
         first_assignment.first_goal_assignment_at,
         first_assignment.first_journey_assignment_at,
         first_assignment.first_survey_assignment_at,
+        first_assignment.first_review_assignment_at,
         assignments_fifty.fiftieth_assignment_at,
         assignments_tenth.tenth_assignment_at,
+        datediff(days, engage_enabled.onboarding_step_completed_date, first_assignment.first_assignment_created_at) as days_to_first_assignment,
+        datediff(days, engage_enabled.onboarding_step_completed_date, first_assignment.first_career_assignment_at) as days_to_first_career_assignment,
+        datediff(days, engage_enabled.onboarding_step_completed_date, first_assignment.first_goal_assignment_at) as days_to_first_goal_assignment,
+        datediff(days, engage_enabled.onboarding_step_completed_date, first_assignment.first_journey_assignment_at)
+            as days_to_first_journ_assignment,
+        datediff(days, engage_enabled.onboarding_step_completed_date, first_assignment.first_survey_assignment_at) as days_to_first_survey_assignment,
+        datediff(days, engage_enabled.onboarding_step_completed_date, first_assignment.first_review_assignment_at) as days_to_first_review_assignment,
         coalesce(company_admin_infos.is_paying, false) as is_paying
     from {{ ref('stg_deel_engage__companies') }} as companies
         left join {{ ref('stg_deel_engage__misc_company_administrative_infos') }} as company_admin_infos
@@ -78,6 +96,9 @@ final as (
             on
                 companies.company_id = assignments_tenth.company_id
                 and assignments_tenth.tenth_assignment_at is not null -- this is to avoid duplicate orgs
+        left join engage_enabled
+            on
+                companies.deel_organization_id = engage_enabled.organization_id
 )
 
 select * from final
