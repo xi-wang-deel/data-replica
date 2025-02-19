@@ -99,15 +99,23 @@ view: paid_marketing_performance_daily {
       case
         when {% parameter geo_component %} = 'deel_region' then ${deel_region}
         when {% parameter geo_component %} = 'sub_region' then ${subregion}
-        when {% parameter geo_component %} = 'region_tier' then ${region_tier}
+        when {% parameter geo_component %} = 'region_tier' then ${region_tier_combo}
         when {% parameter geo_component %} = 'country' then ${country}
       end ;;
   }
 
   dimension: mtd_flag  {
+    group_label: "Flags"
     label: "Flag: Is Month To Date"
     type: yesno
     sql: date_part('day', current_timestamp) >= date_part('day', ${TABLE}.reporting_date)  ;;
+  }
+
+  dimension: weekday_flag  {
+    group_label: "Flags"
+    label: "Flag: Is Weekday"
+    type: yesno
+    sql: ${reporting_day_of_week} not in ('Saturday','Sunday');;
   }
 
   dimension: funnel_stage {

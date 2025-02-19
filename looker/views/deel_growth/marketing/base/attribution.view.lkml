@@ -131,6 +131,8 @@ view: attribution {
     when ${utm_source} = 'demandbase' and ${marketing_campaigns.campaign_group} = 'aware' then 'Aware - Test Display'
     when ${utm_medium} = 'display' and ${marketing_campaigns.campaign_group} = 'aware' then 'Aware - Test Display'
     when ${utm_medium} = 'podcast' and ${marketing_campaigns.campaign_group} = 'aware' then 'Aware - Podcast'
+    when ${utm_source} = 'xing' and ${marketing_campaigns.campaign_group} = 'aware' then 'Aware - Test Display'
+    when ${utm_source} = 'reddit' and ${marketing_campaigns.campaign_group} = 'aware' then 'Aware - Test Paid Social'
     --Consider
     when ${utm_source} = 'facebook' and ${marketing_campaigns.campaign_group} in ('engage','consider','engage-consideration') then 'Consider - Meta'
     when ${utm_medium} = 'ctv' and ${marketing_campaigns.campaign_group} in ('engage','consider') then 'Consider - CTV'
