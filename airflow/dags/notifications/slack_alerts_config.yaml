@@ -889,3 +889,11 @@
   message: |
     Here is the monthly report for OpenAI on COR Worker Spend
   model: alert_openai_worker_spend_cor
+
+- name: suspected_churned_entities
+  owner: payroll
+  type: query_output_to_message
+  schedule_interval: '@monthly'
+  channel: C08DC707E67
+  message: ''
+  model: alert_pg_with_payroll_submissions_missed
