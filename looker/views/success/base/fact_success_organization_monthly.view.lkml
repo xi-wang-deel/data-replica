@@ -1,0 +1,571 @@
+view: fact_success_organization_monthly {
+  sql_table_name:
+   -- if dev -- dev_analytics.customer_success.fact_success_organization_monthly
+   -- if prod -- analytics.customer_success.fact_success_organization_monthly
+   ;;
+
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:'GONCALO_REBELO' ;;
+## Created date:02/18/25;;
+## Updated date:02/18/25;;
+## Description:'';;
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
+  dimension: unique_key {
+    type: string
+    sql: ${TABLE}.unique_key ;;
+    description: "This is a unique md5 hash on month and organization id."
+  }
+
+  dimension: organization_id {
+    group_label: "Organization Dimensions"
+    type: string
+    sql: ${TABLE}.organization_id ;;
+    description: "Deel organization identifier that the revenue activity is attributed to"
+  }
+
+  dimension: account_id {
+    group_label: "Organization Dimensions"
+    type: string
+    sql: ${TABLE}.account_id ;;
+    description: "Vitally's unique ID for the account"
+  }
+
+  dimension: csm_id_current {
+    group_label: "Organization Dimensions"
+    type: string
+    sql: ${TABLE}.csm_id_current ;;
+    description: "Salesforce user ID of the CSM assigned to the organization on the current date."
+  }
+
+  dimension: csm_id {
+    group_label: "Organization Dimensions"
+    type: string
+    sql: ${TABLE}.csm_id ;;
+    description: "Salesforce user ID of the CSM assigned to the organization on the reporting month."
+  }
+
+  dimension_group: reporting {
+    type: time
+    timeframes: [
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.reporting_month ;;
+    description: "Month to which the data pertains (taken on the last available day)."
+  }
+
+  dimension: is_under_500_usd {
+    group_label: "Organization Flags"
+    type: yesno
+    sql: ${TABLE}.is_under_500_usd ;;
+    description: "A flag for organizations which have not generated more than 500 USD in a single month (relevant for churn)"
+  }
+
+  dimension: is_active_end_of_month {
+    group_label: "Organization Flags"
+    type: yesno
+    sql: ${TABLE}.is_active_end_of_month ;;
+    description: "A flag that determines whether or not the organization was active at the end of the reporting month."
+  }
+
+  dimension: is_at_risk {
+    group_label: "Organization Flags"
+    type: yesno
+    sql: ${TABLE}.is_at_risk ;;
+    description: "Flag that indicates whether or not the organization is considered 'at risk' (1 month without SaaS revenue)."
+  }
+
+  dimension: is_churn {
+    group_label: "Organization Flags"
+    type: yesno
+    sql: ${TABLE}.is_churn ;;
+    description: "Flag that indicates whether or not the organization has churned (2 months without SaaS revenue)."
+  }
+
+  dimension: is_flat {
+    group_label: "Organization Flags"
+    type: yesno
+    sql: ${TABLE}.is_flat ;;
+    description: "Flag that indicates whether or not the organization is considered 'flat' (stable SaaS revenue this month, indicating no growth or decline in revenue)."
+  }
+
+  dimension: is_price_down {
+    group_label: "Organization Flags"
+    type: yesno
+    sql: ${TABLE}.is_price_down ;;
+    description: "Flag that indicates whether or not the organization decreased SaaS revenue this month."
+  }
+
+  dimension: is_price_up {
+    group_label: "Organization Flags"
+    type: yesno
+    sql: ${TABLE}.is_price_up ;;
+    description: "Flag that indicates whether or not the organization increased SaaS revenue this month."
+  }
+
+  dimension: is_new_business {
+    group_label: "Organization Flags"
+    type: yesno
+    sql: ${TABLE}.is_new_business ;;
+    description: "Flag that indicates whether or not the organization is flagged as 'new' (having SaaS revenue for the first time)."
+  }
+
+  dimension: is_return {
+    group_label: "Organization Flags"
+    type: yesno
+    sql: ${TABLE}.is_return ;;
+    description: "Flag that indicates whether or not the organization is flagged as 'returning' (returned to active SaaS this month after previously being 'at risk')."
+  }
+
+  dimension: is_win_back {
+    group_label: "Organization Flags"
+    type: yesno
+    sql: ${TABLE}.is_win_back ;;
+    description: "Flag that indicates whether or not the organization is flagged as 'won back' (won back this month after having previously churned)."
+  }
+
+  dimension: has_slack_channel {
+    group_label: "Organization Flags"
+    type: yesno
+    sql: ${TABLE}.has_slack_channel ;;
+    description: "Defines if organization has a Slack channel in the reporting date."
+  }
+
+  dimension: has_order_form {
+    group_label: "Organization Flags"
+    type: yesno
+    sql: ${TABLE}.has_order_form ;;
+    description: "Defines if organization had an active Order Form in admin in the reporting month."
+  }
+
+  dimension: is_golden_organization {
+    group_label: "Organization Flags"
+    type: yesno
+    sql: ${TABLE}.is_golden_organization ;;
+    description: "Boolean field displaying TRUE when an organization is 'Golden' on the final day of the month."
+  }
+
+  dimension: is_high_growth_client_3m_based_on_initial_segment {
+    group_label: "Organization Flags"
+    type: yesno
+    sql: ${TABLE}.is_high_growth_client_3m_based_on_initial_segment ;;
+    description: "Flag that determines whether or not the client can be considered “high growth”, based on its’ 3-month revenue growth rate (growth_rate_3m)
+    and its’ segment at the beginning of the last 3 complete months’ window"
+  }
+
+  dimension: is_high_growth_client_6m_based_on_initial_segment {
+    group_label: "Organization Flags"
+    type: yesno
+    sql: ${TABLE}.is_high_growth_client_6m_based_on_initial_segment ;;
+    description: "Flag that determines whether or not the client can be considered “high growth”, based on its’ 6-month
+    revenue growth rate (growth_rate_6m) and its’ segment at the beginning of the last 6 complete months’ window"
+  }
+
+  dimension: is_high_growth_client_12m_based_on_initial_segment {
+    group_label: "Organization Flags"
+    type: yesno
+    sql: ${TABLE}.is_high_growth_client_12m_based_on_initial_segment ;;
+    description: "Flag that determines whether or not the client can be considered “high growth”, based on its’
+    12-month revenue growth rate (growth_rate_12m) and its’ segment at the beginning of the last 12 complete
+    months’ window (csm_client_segment_12m)"
+  }
+
+  dimension: saas_revenue_activity_type {
+    group_label: "Organization Dimensions"
+    type: string
+    sql: ${TABLE}.saas_revenue_activity_type ;;
+    description: "This field describes the status of an organization's SaaS revenue activity.
+    It categorizes organizations monthly based on their SaaS revenue patterns into the following types:
+
+    *Pre-SaaS: The organization hasn't generated any SaaS revenue yet.
+    *New Business: The organization has generated its first SaaS revenue.
+    *At Risk: The organization has stopped generating SaaS revenue for the first month or is in the first month without revenue and the month is not over yet.
+    *Churn: The organization has not generated SaaS revenue for two consecutive months.
+    *Churned: The organization has not generated SaaS revenue for more than two months.
+    *Flat: The organization's SaaS revenue is the same as the previous month.
+    *Price Up: The organization's SaaS revenue has increased compared to the previous month.
+    *Price Down: The organization's SaaS revenue has decreased compared to the previous month.
+    *Win Back: The organization has returned to generating SaaS revenue after being churned.
+    *Return: The organization has returned to generating SaaS revenue after being at risk."
+  }
+
+  dimension: client_engagement_status {
+    group_label: "Organization Dimensions"
+    type: string
+    sql: ${TABLE}.client_engagement_status ;;
+    description: "The engagement status of the organization in the reporting date."
+  }
+
+  dimension: csm_engagement_framework_status {
+    group_label: "Organization Dimensions"
+    type: string
+    sql: ${TABLE}.csm_engagement_framework_status ;;
+    description: "Classifies the Client's engagement level into a the CSM Engagement Framework categories to be used as an evaluation of CSM's portfolio concentration."
+  }
+
+  dimension: engagement_strength {
+    group_label: "Organization Dimensions"
+    type: string
+    sql: ${TABLE}.engagement_strength ;;
+    description: "Classification of the level of engagement strength for each Organization between 'Disengaged', 'Low Engagement', 'High Engagement' and 'Slack Engagement'."
+  }
+
+  dimension: csm_client_segment_current {
+    group_label: "Organization Dimensions"
+    type: string
+    sql: ${TABLE}.csm_client_segment_current ;;
+    description: "Organization CSM segment at the current date."
+  }
+
+  dimension: csm_name_current {
+    group_label: "Organization Dimensions"
+    type: string
+    sql: ${TABLE}.csm_name_current ;;
+    description: "Name of the CSM assigned to the organization at the current date."
+  }
+
+  dimension: csm_manager_name_current {
+    group_label: "Organization Dimensions"
+    type: string
+    sql: ${TABLE}.csm_manager_name_current ;;
+    description: "Name of the manager of the CSM assigned to the organization at the current date."
+  }
+
+  dimension: saas_generating_primary_product_codes {
+    group_label: "Organization Dimensions"
+    type: string
+    sql: ${TABLE}.saas_generating_primary_product_codes ;;
+    description: "List of all the primary product codes that are generating revenue for the organization in the month of the reporting month."
+  }
+
+  dimension: csm_client_segment {
+    group_label: "Organization Dimensions"
+    type: string
+    sql: ${TABLE}.csm_client_segment ;;
+    description: "Organization CSM segment at the reporting date."
+  }
+
+  dimension: csm_name {
+    group_label: "Organization Dimensions"
+    type: string
+    sql: ${TABLE}.csm_name ;;
+    description: "Name of the CSM assigned to the organization at the reporting date."
+  }
+
+  dimension: csm_manager_name {
+    group_label: "Organization Dimensions"
+    type: string
+    sql: ${TABLE}.csm_manager_name ;;
+    description: "Name of the manager of the CSM assigned to the organization at the reporting date."
+  }
+
+  dimension: revenue_usd_0m {
+    group_label: "Organization Metrics"
+    type: number
+    sql: ${TABLE}.revenue_usd_0m ;;
+    description: ""
+  }
+
+  dimension: saas_revenue_usd_0m {
+    group_label: "Organization Metrics"
+    type: number
+    sql: ${TABLE}.saas_revenue_usd_0m ;;
+    description: ""
+  }
+
+  dimension: mrr_at_risk_mom {
+    group_label: "Organization Metrics"
+    type: number
+    sql: ${TABLE}.mrr_at_risk_mom ;;
+    description: "MRR flagged as at risk, indicating revenue from orgs/products at risk compared to the previous month."
+  }
+
+  dimension: mrr_churned_mom {
+    group_label: "Organization Metrics"
+    type: number
+    sql: ${TABLE}.mrr_churned_mom ;;
+    description: "MRR lost due to organizations/products churned, compared to the previous month."
+  }
+
+  dimension: mrr_contracted_mom {
+    group_label: "Organization Metrics"
+    type: string
+    sql: ${TABLE}.mrr_contracted_mom ;;
+    description: "MRR reduction from current customers compared to the previous month."
+  }
+
+  dimension: mrr_expanded_mom {
+    group_label: "Organization Metrics"
+    type: number
+    sql: ${TABLE}.mrr_expanded_mom ;;
+    description: "MRR expansion among existing customers compared to the previous month."
+  }
+
+  dimension: mrr_new_mom {
+    group_label: "Organization Metrics"
+    type: number
+    sql: ${TABLE}.mrr_new_mom ;;
+    description: "MRR gained from new business, reflecting revenue from new SaaS orgs/products compared to the previous month."
+  }
+
+  dimension: mrr_returned_mom {
+    group_label: "Organization Metrics"
+    type: number
+    sql: ${TABLE}.mrr_returned_mom ;;
+    description: "MRR returned, reflecting revenue from organizations/products that returned to active SaaS this month after previously being at risk. Compared to the previous month."
+  }
+
+  dimension: mrr_won_back_mom {
+    group_label: "Organization Metrics"
+    type: number
+    sql: ${TABLE}.mrr_won_back_mom ;;
+    description: "MRR regained from won-back organizations/products, compared to the previous month."
+  }
+
+  dimension: revenue_usd_m1 {
+    group_label: "Organization Metrics"
+    type: number
+    sql: ${TABLE}.revenue_usd_m1 ;;
+    description: "Organization's revenue (USD) in the previous month."
+  }
+
+  dimension: revenue_usd_m12 {
+    group_label: "Organization Metrics"
+    type: number
+    sql: ${TABLE}.revenue_usd_m12 ;;
+    description: "Organization's revenue (USD) in the 12th prior month."
+  }
+
+  dimension: saas_revenue_usd_m1 {
+    group_label: "Organization Metrics"
+    type: number
+    sql: ${TABLE}.saas_revenue_usd_m1 ;;
+    description: "Organization's SaaS revenue (USD) in the previous month."
+  }
+
+  dimension: saas_revenue_usd_m12 {
+    group_label: "Organization Metrics"
+    type: number
+    sql: ${TABLE}.saas_revenue_usd_m12 ;;
+    description: "Organization's SaaS revenue (USD) in the 12th prior month."
+  }
+
+  dimension: engagement_window_length {
+    group_label: "Organization Metrics"
+    type: number
+    sql: ${TABLE}.engagement_window_length ;;
+    description: "Number of days which an Organization needs to have without any activity in Gainsight to be considered as disengaged. It's based on the assigned CSM segment and last month SaaS revenue."
+  }
+
+  dimension: days_since_last_activity {
+    group_label: "Organization Metrics"
+    type: number
+    sql: ${TABLE}.days_since_last_activity ;;
+    description: "Number of days between the the engagement qualifying activity recorded in Gainsight, before the reporting date."
+  }
+
+  dimension: days_since_last_non_email_activity {
+    group_label: "Organization Metrics"
+    type: number
+    sql: ${TABLE}.days_since_last_non_email_activity ;;
+    description: "Number of days between the the engagement qualifying activity recorded in Gainsight that is not of type 'Email', before the reporting date."
+  }
+
+  dimension: total_golden_points {
+    group_label: "Organization Metrics"
+    type: number
+    sql: ${TABLE}.total_golden_points ;;
+    description: "Total Golden Deel points for an organization on the final day of the month."
+  }
+
+  dimension: golden_threshold {
+    group_label: "Organization Metrics"
+    type: number
+    sql: ${TABLE}.golden_threshold ;;
+    description: "Number of points required to reach golden status."
+  }
+
+  dimension: num_saas_generating_primary_products {
+    group_label: "Organization Dimensions"
+    type: number
+    sql: ${TABLE}.num_saas_generating_primary_products ;;
+    description: "Number of SaaS revenue generating primary products increased when compared with 12 months before OR the first SaaS month if it has happened in less than 12 months."
+  }
+
+  dimension: overdue_invoices_count {
+    group_label: "Overdue Invoices Metrics"
+    type: number
+    sql: ${TABLE}.overdue_invoices_count ;;
+    description: "Count of overdue invoices (due date in the reporting month)."
+  }
+
+  dimension: overdue_invoices_amount {
+    group_label: "Overdue Invoices Metrics"
+    type: number
+    sql: ${TABLE}.overdue_invoices_amount ;;
+    description: "Amount in USD of overdue invoices (due date in the reporting month)."
+  }
+
+  dimension: total_escalations {
+    group_label: "Escalations Metrics"
+    type: number
+    sql: ${TABLE}.total_escalations ;;
+    description: "Total count of escalations."
+  }
+
+  dimension: open_escalations {
+    group_label: "Escalations Metrics"
+    type: number
+    sql: ${TABLE}.open_escalations ;;
+    description: "Total count of escalations that are still open as of the current date."
+  }
+
+  dimension: closed_escalations {
+    group_label: "Escalations Metrics"
+    type: number
+    sql: ${TABLE}.closed_escalations ;;
+    description: "Total count of escalations that are closed as of the current date."
+  }
+
+  dimension: total_days_to_close {
+    group_label: "Escalations Metrics"
+    type: number
+    sql: ${TABLE}.total_days_to_close ;;
+    description: "Total number of days that it takes to close escalations (difference between sla_starting_timer and resolved_at) - used as an auxiliary field when calculating avg_days_to_close."
+  }
+
+  dimension: avg_days_to_close {
+    group_label: "Escalations Metrics"
+    type: number
+    sql: ${TABLE}.avg_days_to_close ;;
+    description: "Average number of days that it takes to close an escalation (average difference between sla_starting_timer and resolved_at)."
+  }
+
+  dimension: workers_active_start_of_month {
+    group_label: "Worker Metrics"
+    type: number
+    sql: ${TABLE}.workers_active_start_of_month ;;
+    description: "The number of workers which are active at the start of the reporting month."
+  }
+
+  dimension: workers_at_risk_mom {
+    group_label: "Worker Metrics"
+    type: number
+    sql: ${TABLE}.workers_at_risk_mom ;;
+    description: "Number of workers marked as at risk this month, based on stopping SaaS revenue generation for the first month. Compared to the previous month."
+  }
+
+  dimension: workers_churn_mom {
+    group_label: "Worker Metrics"
+    type: number
+    sql: ${TABLE}.workers_churn_mom ;;
+    description: "Number of workers who churned this month, defined as two consecutive months without SaaS revenue. Compared to the previous month."
+  }
+
+  dimension: workers_flat_mom {
+    group_label: "Worker Metrics"
+    type: number
+    sql: ${TABLE}.workers_flat_mom ;;
+    description: "Number of workers with the same product compared to the previous month."
+  }
+
+  dimension: workers_upgrade_mom {
+    group_label: "Worker Metrics"
+    type: number
+    sql: ${TABLE}.workers_upgrade_mom ;;
+    description: "Number of workers who upgraded to a product with higher weight (e.g., IC to EOR) this month. Compared to the previous month."
+  }
+
+  dimension: workers_downgrade_mom {
+    group_label: "Worker Metrics"
+    type: number
+    sql: ${TABLE}.workers_downgrade_mom ;;
+    description: "Number of workers who downgraded to a product with lower weight (e.g., EOR to IC) this month. Compared to the previous month."
+  }
+
+  dimension: workers_new_business_mom {
+    group_label: "Worker Metrics"
+    type: number
+    sql: ${TABLE}.workers_new_business_mom ;;
+    description: "Number of workers categorized as new business this month, based on generating their first SaaS revenue. Compared to the previous month."
+  }
+
+  dimension: workers_return_mom {
+    group_label: "Worker Metrics"
+    type: number
+    sql: ${TABLE}.workers_return_mom ;;
+    description: "Number of workers whose product activity resumed this month after previously being at risk. Compared to the previous month."
+  }
+
+  dimension: workers_win_back_mom {
+    group_label: "Worker Metrics"
+    type: number
+    sql: ${TABLE}.workers_win_back_mom ;;
+    description: "Number of workers whose product activity resumed this month after previously being marked as churned. Compared to the previous month."
+  }
+
+  dimension: mrr_at_risk_workers_mom {
+    group_label: "Worker Metrics"
+    type: number
+    sql: ${TABLE}.mrr_at_risk_workers_mom ;;
+    description: "MRR flagged as at risk, reflecting revenue from workers at risk of churn compared to the previous month."
+  }
+
+  dimension: mrr_churned_workers_mom {
+    group_label: "Worker Metrics"
+    type: number
+    sql: ${TABLE}.mrr_churned_workers_mom ;;
+    description: "MRR lost due to workers who churned."
+  }
+
+  dimension: mrr_contracted_workers_mom {
+    group_label: "Worker Metrics"
+    type: number
+    sql: ${TABLE}.mrr_contracted_workers_mom ;;
+    description: "MRR reduction from current workers, indicating a decrease in revenue compared to the previous month."
+  }
+
+  dimension: mrr_expanded_workers_mom {
+    group_label: "Worker Metrics"
+    type: number
+    sql: ${TABLE}.mrr_expanded_workers_mom ;;
+    description: "MRR expansion among existing workers, reflecting growth in revenue compared to the previous month."
+  }
+
+  dimension: mrr_new_workers_mom {
+    group_label: "Worker Metrics"
+    type: number
+    sql: ${TABLE}.mrr_new_workers_mom ;;
+    description: "MRR gained from new business, reflecting revenue from new workers compared to the previous month."
+  }
+
+  dimension: mrr_returned_workers_mom {
+    group_label: "Worker Metrics"
+    type: number
+    sql: ${TABLE}.mrr_returned_workers_mom ;;
+    description: "MRR returned, reflecting revenue from workers who returned to active status this month after previously being at risk."
+  }
+
+  dimension: mrr_won_back_workers_mom {
+    group_label: "Worker Metrics"
+    type: number
+    sql: ${TABLE}.mrr_won_back_workers_mom ;;
+    description: "MRR regained from workers who were won back."
+  }
+
+#}
+
+}
