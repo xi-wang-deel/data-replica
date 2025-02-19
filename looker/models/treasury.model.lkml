@@ -329,6 +329,26 @@ explore: treasury_cash_classified {
     type: left_outer
     sql_on: ${treasury_account.financial_account_id} = ${rpt_treasury_financial_accounts.financial_account_id} ;;
   }
+  join: legal_entity {
+    from:  dim_treasury_deel_entity
+    view_label: "Legal Entity"
+    relationship: many_to_one
+    type: left_outer
+    sql_on: ${treasury_account.treasury_legal_entity_id} = ${legal_entity.treasury_legal_entity_id} ;;
+  }
+  join: le_country {
+    from:  dim_country
+    view_label: "Legal Entity Country"
+    relationship: many_to_one
+    sql_on: ${legal_entity.country} = ${le_country.alpha_2} ;;
+  }
+  join: financial_institution {
+    from:  dim_treasury_financial_institution
+    view_label: "Financial Institution"
+    relationship: many_to_one
+    type: left_outer
+    sql_on:  ${treasury_account.financial_institution_id} = ${financial_institution.financial_institution_id} ;;
+  }
 }
 
 explore: rpt_treasury_liquidity_daily_unpivot {
