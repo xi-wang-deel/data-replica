@@ -23,7 +23,7 @@ monthly_spine as (
     select
         ma.reporting_month,
         {{ dbt_utils.generate_surrogate_key(['reporting_month', 'organization_id',
-            'opportunity_id', 'primary_product_code', 'product_code', 'country_name']) }}
+            'opportunity_id', 'primary_product_code', 'product_code', 'product_name', 'country_name']) }}
             as unique_key,
         li.source,
         li.sync_status,
@@ -67,7 +67,7 @@ monthly_spine as (
     select
         null as reporting_month,
         {{ dbt_utils.generate_surrogate_key(['reporting_month', 'organization_id',
-            'opportunity_id', 'primary_product_code', 'product_code', 'country_name']) }}
+            'opportunity_id', 'primary_product_code', 'product_code', 'product_name', 'country_name']) }}
             as unique_key,
         source,
         sync_status,
@@ -130,7 +130,7 @@ monthly_change as (
         - coalesce(
             lag({{ column }}, 1)
                 over (
-                    partition by organization_id, opportunity_id, primary_product_code, product_code, country_name
+                    partition by organization_id, opportunity_id, primary_product_code, product_code, product_name, country_name
                     order by reporting_month asc
                 ),
             0
@@ -152,4 +152,3 @@ final as (
 
 select *
 from final
-where unique_key != '36f93164b7c9799140e00dfc3f3a5cc6'

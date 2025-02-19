@@ -422,12 +422,6 @@ sfdc_of_line_items as (
         )
         -- exclude superseded
         and not exists (select 1 from superseded_opp_ids as s where s.opportunity_id = oli.opportunity_id)
-        -- if the opp is synced, exclude if the opp does not have a quote
-        and iff(
-            sync_status = 'Synced',
-            o.quote_id is not null,
-            true
-        )
         -- exclude if salesforce only (unsynced) and it would have matched a terminated admin contract
         -- TODO: revisit this exclusion
         and iff(
@@ -447,10 +441,6 @@ union_sources as (
         not exists (select 1 from sfdc_of_line_items as s where s.prepaid_contract_id = a.prepaid_contract_id)
         and not exists (select 1 from sfdc_of_line_items as s where s.sync_status = 'Salesforce only' and s.organization_id = a.organization_id)
         and a.sync_status != 'Synced'
-    union
-    -- but include if the opp is synced and using admin line items (because no quote in Salesforce)
-    select * from admin_of_line_items as a
-    where a.sync_status = 'Synced'
 ),
 
 /*=============================================CALCULATE METRICS============================================*/
