@@ -47,10 +47,13 @@ base_tms as ( /* select tms provider per invoice */
 ),
 
 manual_revenue_legal_consulting as ( /* invoices that were uploaded manually in fact revenues, without the invoice_id */
-    select invoice_id
+    select
+        invoice_id,
+        max(iff(type in ('global_hr_consulting_project_fee'), true, false)) as is_hr_consulting_fee,
+        max(iff(type in ('global_hr_consulting_annual_subscription_fee'), true, false)) as is_annual_hr_consulting_fee
     from {{ ref('stg_deel_public__service_reports') }}
-    where type = 'global_hr_consulting_project_fee'
-    group by invoice_id
+    where type in ('global_hr_consulting_project_fee', 'global_hr_consulting_annual_subscription_fee')
+    group by all
 ),
 
 base_contracts as ( /* product per contract */
@@ -98,7 +101,8 @@ fact_invoice_line_item as (/* child invoice line item amount explanation */
         sum(iff(li.type in ('SHIELD_MANAGEMENT_FEE', 'EOR_ANYTIME_PAYROLL_FEE', 'EOR_MANAGEMENT_FEE', 'EOR_LOCAL_COLLECTION_FEE'), li.total, 0))
             as line_refunded_revenue_lc,
         sum(iff(li.type = 'LOCAL_TAX_REIMBURSEMENT_FEE', li.total, 0)) as local_tax_reimbursement_fee_lc,
-        sum(iff(li.type = 'PEO_PAYROLL_COST', li.total, 0)) as peo_payroll_cost_lc
+        sum(iff(li.type = 'PEO_PAYROLL_COST', li.total, 0)) as peo_payroll_cost_lc,
+        sum(iff(li.type != 'ENTITY_SETUP_FEE', li.total, 0)) as not_entity_setup_fee_lc
 
     from {{ ref('stg_deel_public__invoice_line_item') }} as li
         left join int_child_invoices as ci
@@ -573,6 +577,7 @@ child_invoices as ( /* select child invoices */
             when i.status = 'refunded' then 0
             when coalesce(h.pass_through_expense_lc, 0) != 0 then coalesce(h.pass_through_expense_lc, 0) /* hourly report passthrough*/
             when i.type = 'US_PAYROLL' then coalesce(li.us_payroll_lc, 0) /* invoice line item passthrough*/
+            when i.type = 'ENTITY_SETUP_SERVICE' then coalesce(li.not_entity_setup_fee_lc, 0)
             else
                 coalesce(li.office_solution_amount_lc, 0)
                 + iff(i.type = 'MOBILITY_OFFCYCLE', coalesce(li.mobility_expense_amount_lc, 0), 0) /* invoice line item passthrough*/
@@ -592,7 +597,11 @@ child_invoices as ( /* select child invoices */
 
         /* invoices that were uploaded manually in fact revenues, without the invoice_id. for these invoices we'll allocate the full invoice amount to manual_invoices_revenue_lc */
         case
-            when i.type = 'LEGAL_CONSULTING' and i.issued_at < '2024-02-01' and lc.invoice_id is not null then i.amount
+            when i.status = 'refunded' then 0
+            when i.type = 'LEGAL_CONSULTING' and i.issued_at < '2024-02-01' and lc.is_hr_consulting_fee then i.amount
+            when
+                i.type = 'LEGAL_CONSULTING' and i.issued_at < '2024-02-01' and lc.is_annual_hr_consulting_fee
+                then -1 * i.amount * datediff(month, '2024-02-01', i.issued_at) / 12
             when i.type = 'LEGAL_EQUITY' and i.issued_at < '2024-02-01' then i.amount
             else 0
         end as manual_invoices_revenue_lc,
