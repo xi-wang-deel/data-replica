@@ -1,0 +1,182 @@
+view: reconciliation_contractor_payins {
+  sql_table_name:
+   -- if dev -- dev_analytics.accounting.reconciliation_contractor_payins
+   -- if prod -- analytics.accounting.reconciliation_contractor_payins
+   ;;
+
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:'ANTONIN_JANMOT' ;;
+## Created date:02/18/25;;
+## Updated date:02/18/25;;
+## Description: This table reconciles contractor payins data with NetSuite transaction lines, providing transaction details, currency,
+##  and amount comparisons to identify discrepancies and ensure data consistency.;;
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
+
+  dimension: unique_key {
+    type: string
+    sql: ${TABLE}.unique_key ;;
+    description: "Unique key generated from transaction_id, invoice_id, ns_journal_entry_id, paid_date, ns_transaction_date."
+  }
+
+  dimension: transaction_id {
+    type: number
+    sql: ${TABLE}.transaction_id ;;
+    description: "Platform Transaction ID"
+  }
+
+  dimension: profile_id {
+    type: number
+    sql: ${TABLE}.profile_id ;;
+    description: "Contractor profile ID"
+  }
+
+  dimension: invoice_id {
+    type: number
+    sql: ${TABLE}.invoice_id ;;
+    description: "Platform Invoice ID"
+  }
+
+  dimension: ns_journal_entry_id {
+    type: string
+    sql: ${TABLE}.ns_journal_entry_id ;;
+    description: "NetSuite journal entry id"
+  }
+
+  dimension: ns_internal_org_id {
+    type: string
+    sql: ${TABLE}.ns_internal_org_id ;;
+    description: "Profile_id from netsuite"
+  }
+
+  dimension: source {
+    type: string
+    sql: ${TABLE}.source ;;
+    description: "Describes from which type of reconciliation this records is coming from."
+  }
+
+  dimension: transaction_currency {
+    type: string
+    sql: ${TABLE}.transaction_currency ;;
+    description: "Currency of the transaction"
+  }
+
+  dimension: match_case_description {
+    type: string
+    sql: ${TABLE}.match_case_description ;;
+    description: "Describes the matching case between platform data and NetSuite data based on date and amount comparisons"
+  }
+
+  dimension: amount_lc {
+    type: number
+    sql: ${TABLE}.amount_lc ;;
+    description: "Transaction amount in LC"
+  }
+
+  dimension: amount_usd {
+    type: number
+    sql: ${TABLE}.amount_usd ;;
+    description: "Transaction amount in USD"
+  }
+
+  dimension: ns_amount_lc {
+    type: string
+    sql: ${TABLE}.ns_amount_lc ;;
+    description: "NS journal entry amount in LC"
+  }
+
+  dimension: ns_amount_usd {
+    type: string
+    sql: ${TABLE}.ns_amount_usd ;;
+    description: "NS journal entry amount in USD"
+  }
+
+  dimension: diff_lc {
+    type: string
+    sql: ${TABLE}.diff_lc ;;
+    description: "Difference between NS and platform amount, in local currency"
+  }
+
+  dimension: diff_usd {
+    type: string
+    sql: ${TABLE}.diff_usd ;;
+    description: "Difference between NS and platform amount, in USD"
+  }
+
+  dimension: has_same_profile_id {
+    type: yesno
+    sql: ${TABLE}.has_same_profile_id ;;
+    description: "Flag if NS and platform profile_id are the same"
+  }
+
+  dimension: is_amount_consistent {
+    type: yesno
+    sql: ${TABLE}.is_amount_consistent ;;
+    description: "boolean to check if amount is consistent."
+  }
+
+  dimension: is_date_match {
+    type: yesno
+    sql: ${TABLE}.is_date_match ;;
+    description: "Boolean indicating if both ns and platform date are matching."
+  }
+
+  dimension_group: ns_transaction {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.ns_transaction_date ;;
+    description: "netsuite transaction date"
+  }
+
+  dimension_group: paid {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.paid_at ;;
+    description: "Payins paid at"
+  }
+
+  dimension_group: invoice_paid {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.invoice_paid_at ;;
+    description: "Invoice paid at"
+  }
+
+#}
+
+}

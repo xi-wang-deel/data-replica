@@ -50,6 +50,12 @@ explore: reconciliation_revenue_contractor_withdrawals {
   view_label: "» Revenue Contractor Withdrawals Reconciliation"
 }
 
+explore: reconciliation_contractor_payins {
+  description: "This table reconciles contractor payins data with NetSuite transaction lines, providing transaction details, currency, and amount comparisons to identify discrepancies and ensure data consistency."
+  label: "NetSuite | Contractor Payins Reconciliation"
+  view_label: "» Contractor Payins Reconciliation"
+}
+
 
 # VALUE FORMATS
 

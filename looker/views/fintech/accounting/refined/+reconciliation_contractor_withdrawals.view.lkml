@@ -82,12 +82,12 @@ view: +reconciliation_contractor_withdrawals {
     sql: (
           (${source} = 'payout_withdrawals' and ${tms_transaction_at_date} is not null and
             coalesce({% parameter min_date_parameter %} <= ${tms_transaction_at_date}, true) and
-            coalesce({% parameter max_date_parameter %} >= ${tms_transaction_at_date}, true))
+            coalesce({% parameter max_date_parameter %} > ${tms_transaction_at_date}, true))
           or
           (${source} in ('payout_client_refund', 'early_payout_revenue', 'deel_advance_payout_and_fee')
             and ${paid_at_date} is not null
             and coalesce({% parameter min_date_parameter %} <= ${paid_at_date}, true)
-            and coalesce({% parameter max_date_parameter %} >= ${paid_at_date}, true))) ;;
+            and coalesce({% parameter max_date_parameter %} > ${paid_at_date}, true))) ;;
     description: "Is the deposit Date within the Min/Max Date Parameters."
   }
 
@@ -95,7 +95,7 @@ view: +reconciliation_contractor_withdrawals {
     type: yesno
     sql: (${ns_transaction_at_date} is not null and
           coalesce({% parameter min_date_parameter %} <= ${ns_transaction_at_date}, true) and
-          coalesce({% parameter max_date_parameter %} >= ${ns_transaction_at_date}, true)) ;;
+          coalesce({% parameter max_date_parameter %} > ${ns_transaction_at_date}, true)) ;;
     description: "Is the NS Date within the Min/Max Date Parameters."
   }
 

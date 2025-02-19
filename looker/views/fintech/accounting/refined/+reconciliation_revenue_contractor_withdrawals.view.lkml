@@ -78,7 +78,7 @@ view: +reconciliation_revenue_contractor_withdrawals {
     type: yesno
     sql: (${tms_transaction_created_at_date} is not null and
           coalesce({% parameter min_date_parameter %} <= ${tms_transaction_created_at_date}, true) and
-          coalesce({% parameter max_date_parameter %} >= ${tms_transaction_created_at_date}, true)) ;;
+          coalesce({% parameter max_date_parameter %} > ${tms_transaction_created_at_date}, true)) ;;
     hidden: yes
     description: "Is the deposit Date within the Min/Max Date Parameters."
   }
@@ -87,7 +87,7 @@ view: +reconciliation_revenue_contractor_withdrawals {
     type: yesno
     sql: (${ns_transaction_at_date} is not null and
           coalesce({% parameter min_date_parameter %} <= ${ns_transaction_at_date}, true) and
-          coalesce({% parameter max_date_parameter %} >= ${ns_transaction_at_date}, true)) ;;
+          coalesce({% parameter max_date_parameter %} > ${ns_transaction_at_date}, true)) ;;
     hidden: yes
     description: "Is the NS Date within the Min/Max Date Parameters."
   }

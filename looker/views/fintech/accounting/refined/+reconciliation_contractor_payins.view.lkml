@@ -1,0 +1,203 @@
+include: "../base/reconciliation_contractor_payins.view.lkml"
+view: +reconciliation_contractor_payins {
+
+
+##################
+#---VIEW ADMIN---#
+##################
+
+## Owner:'ANTONIN_JANMOT' ;;
+## Created date:02/18/25;;
+## Updated date:02/18/25;;
+
+
+##################
+#---PARAMETERS---#
+##################
+
+#{
+  parameter: timeframe_picker {
+    label: "Date Aggregation"
+    type: string
+    allowed_value: { value: "Date" }
+    allowed_value: { value: "Week" }
+    allowed_value: { value: "Month" }
+    allowed_value: { value: "Quarter" }
+    default_value: "Date"
+  }
+
+  parameter: min_date_parameter {
+    type: date
+    group_label: "Date Filter Parameters"
+    description: "Use this field to select the minimum date to include."
+  }
+
+  parameter: max_date_parameter {
+    type: date
+    group_label: "Date Filter Parameters"
+    description: "Use this field to select the maximum date to include."
+  }
+#}
+
+############
+#---SETS---#
+############
+
+#{
+  set: detail {
+    fields: [
+        unique_key,
+        transaction_id,
+        invoice_id,
+        profile_id,
+        ns_journal_entry_id,
+        ns_internal_org_id,
+        transaction_currency,
+        match_case_description,
+        amount_lc,
+        amount_usd,
+        ns_amount_lc,
+        ns_amount_usd,
+        diff_lc,
+        diff_usd,
+        has_same_profile_id,
+        is_amount_consistent,
+        is_date_match,
+        paid_date,
+        invoice_paid_date,
+        ns_transaction_date
+    ]
+  }
+#}
+
+#########################
+#---CUSTOM DIMENSIONS---#
+#########################
+
+#{
+  dimension: is_date_within_parameters {
+    type: yesno
+    sql: (
+          (${source} in ('payin_invoice')
+            and ${invoice_paid_date} is not null
+            and coalesce({% parameter min_date_parameter %} <= ${invoice_paid_date}, true)
+            and coalesce({% parameter max_date_parameter %} > ${invoice_paid_date}, true))
+          or
+           (${source} in ('payin_deel_advance')
+            and ${paid_date} is not null
+            and coalesce({% parameter min_date_parameter %} <= ${paid_date}, true)
+            and coalesce({% parameter max_date_parameter %} > ${paid_date}, true))) ;;
+    description: "Is the invoice payment/payment date Date within the Min/Max Date Parameters."
+  }
+
+  dimension: is_ns_date_within_parameters {
+    type: yesno
+    sql: (${ns_transaction_date} is not null and
+          coalesce({% parameter min_date_parameter %} <= ${ns_transaction_date}, true) and
+          coalesce({% parameter max_date_parameter %} > ${ns_transaction_date}, true)) ;;
+    description: "Is the NS Date within the Min/Max Date Parameters."
+  }
+
+  dimension: date_filter {
+    type: yesno
+    group_label: "Date Filter Field"
+    sql:
+      iff(coalesce(${is_date_within_parameters}, false) or coalesce(${is_ns_date_within_parameters}, false), true, false) ;;
+    description: "If either payment date or NS Date are within the Min/Max Date Parameters."
+  }
+#}
+
+#################
+#--- MEASURES ---#
+#################
+
+#{
+
+  measure: count {
+    type: count_distinct
+    sql: ${unique_key} ;;
+    value_format_name: decimal_0
+    group_label: " Count"
+    description: "Count of events"
+    drill_fields: [detail*]
+  }
+
+  measure: count_amount_consistent {
+    type: count_distinct
+    sql:  ${unique_key} ;;
+    filters: [is_amount_consistent: "yes"]
+    value_format_name: decimal_0
+    group_label: " Count"
+    description: "Count of events, when is_amount_consistent: true"
+    drill_fields: [detail*]
+  }
+
+  measure: p_amount_consistent {
+    type: number
+    label: "% of amount consistent transactions"
+    sql: ${count_amount_consistent} / ${count} ;;
+    value_format_name: percent_1
+    group_label: " Count"
+    description: "percent of events, when is_amount_consistent: true"
+    drill_fields: [detail*]
+  }
+
+  measure: total_amount_lc {
+    type: sum
+    sql: ${amount_lc} ;;
+    value_format_name: decimal_0
+    description: "Total local currency amount"
+    drill_fields: [detail*]
+  }
+
+  measure: total_amount_usd {
+    type: sum
+    sql: ${amount_usd} ;;
+    value_format_name: decimal_0
+    description: "Total USD amount"
+    drill_fields: [detail*]
+  }
+
+  measure: total_ns_amount_lc {
+    type: sum
+    sql: ${ns_amount_lc} ;;
+    value_format_name: decimal_0
+    description: "Total local currency amount from NS"
+    drill_fields: [detail*]
+  }
+
+  measure: total_ns_amount_usd {
+    type: sum
+    sql: ${ns_amount_usd} ;;
+    value_format_name: decimal_0
+    description: "Total USD amount from NS"
+    drill_fields: [detail*]
+  }
+
+  measure: total_diff_usd {
+    type: sum
+    group_label: " Diff"
+    sql: ${diff_usd} ;;
+    value_format_name: usd_0
+    description: "Total difference between usd_amount and ns_usd_amount"
+    drill_fields: [detail*]
+  }
+
+  measure: total_abs_diff_usd {
+    type: sum
+    group_label: " Diff"
+    sql: abs(${diff_usd}) ;;
+    value_format_name: usd_0
+    description: "Total absolute difference between usd_amount and ns_usd_amount"
+    drill_fields: [detail*]
+  }
+#}
+
+#########################################
+#---DUMMY MEASURES - FOR DRILL DOWN SETS---#
+#########################################
+
+#{
+#}
+
+}
