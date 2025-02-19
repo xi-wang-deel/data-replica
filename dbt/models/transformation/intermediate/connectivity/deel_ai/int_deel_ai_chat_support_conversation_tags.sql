@@ -14,13 +14,34 @@ with parsed_json as (
         conversation_id,
         question,
         tag,
-        try_parse_json(tag) as tag_json,
-        lower(tag_json['reason_for_chat'][0]::string) as reason_for_chat_raw,  -- taking the first element
-        tag_json['ask_for_documents'][0]::boolean as has_asked_for_documents,
-        tag_json['ask_for_knowledge'][0]::boolean as has_asked_for_knowledge,
-        tag_json['flag_problem'][0]::boolean as has_flagged_problem,
-        tag_json['perform_action'][0]::boolean as has_wanted_perform_action,
-        tag_json['is_product_interest']::boolean as is_product_interest,
+        tag_json,
+        lower(coalesce(reason_for_chat_raw_first_element, reason_for_chat_raw)::string) as reason_for_chat_raw,  -- taking the first element
+
+        case
+            when array_size(ask_for_documents) > 0
+                then ask_for_documents_first_element
+            else ask_for_documents
+        end::boolean as has_asked_for_documents,
+
+        case
+            when array_size(ask_for_knowledge) > 0
+                then ask_for_knowledge_first_element
+            else ask_for_knowledge
+        end::boolean as has_asked_for_knowledge,
+
+        case
+            when array_size(flag_problem) > 0
+                then flag_problem_first_element
+            else flag_problem
+        end::boolean as has_flagged_problem,
+
+        case
+            when array_size(perform_action) > 0
+                then perform_action_first_element
+            else perform_action
+        end::boolean as has_wanted_perform_action,
+
+        is_product_interest::boolean as is_product_interest,
         saved_at as tag_created_at
     from {{ ref('stg_data_science_deel__deel_ai_conversation_chat_support_tag') }}
 
