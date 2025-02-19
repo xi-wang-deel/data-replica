@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: stg_deel_cdd__cdd_supplementals
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_cdd.cdd_supplementals source for downstream data modeling.
+    columns:
+      - name: cdd_supplementals_id
+        description: |
+          {{ doc("stg_deel_cdd__cdd_supplementals__cdd_supplementals_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: cdd_core_id
+        description: |
+          {{ doc("stg_deel_cdd__cdd_core__cdd_core_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_cdd__cdd_supplementals__organization_id") }}
+      
+      - name: transaction_monthly_volume
+        description: |
+          {{ doc("stg_deel_cdd__cdd_supplementals__transaction_monthly_volume") }}
+      
+      - name: status
+        description: |
+          {{ doc("stg_deel_cdd__cdd_supplementals__status") }}
+      
+      - name: is_person_with_significant_control
+        description: |
+          {{ doc("stg_deel_cdd__cdd_supplementals__is_person_with_significant_control") }}
+      
+      - name: is_declaration_confirmed
+        description: |
+          {{ doc("stg_deel_cdd__cdd_supplementals__is_declaration_confirmed") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_cdd__cdd_supplementals__updated_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_cdd__cdd_supplementals__created_at") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_cdd__cdd_supplementals___fivetran_synced") }}
+      
+      - name: formation_date
+        description: |
+          {{ doc("stg_deel_cdd__cdd_supplementals__formation_date") }}
+      

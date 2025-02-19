@@ -1,0 +1,85 @@
+version: 2
+
+models:
+  - name: int_cdd_core
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+      Core table for the new client due diligence (CDD) process
+
+    columns:
+      - name: cdd_core_id
+        description: |
+          {{ doc("stg_deel_cdd__cdd_core__cdd_core_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_cdd__cdd_core__legal_entity_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_cdd__cdd_core__organization_id") }}
+
+      - name: transaction_monthly_volume
+        description: |
+          {{ doc("stg_deel_cdd__cdd_supplementals__transaction_monthly_volume") }}
+
+      - name: cdd_supplementals_status
+        description: |
+          {{ doc("stg_deel_cdd__cdd_supplementals__status") }}
+
+      - name: is_person_with_significant_control
+        description: |
+          {{ doc("stg_deel_cdd__cdd_supplementals__is_person_with_significant_control") }}
+
+      - name: is_declaration_confirmed
+        description: |
+          {{ doc("stg_deel_cdd__cdd_supplementals__is_declaration_confirmed") }}
+
+      - name: formation_date
+        description: |
+          {{ doc("stg_deel_cdd__cdd_supplementals__formation_date") }}
+
+      - name: legal_entity_products
+        description: |
+          {{ doc("stg_deel_cdd__legal_entity_onboarding_info__products") }}
+
+      - name: number_rejections
+        description: |
+          {{ doc("int_cdd_core__number_rejections") }}
+
+      - name: number_uploaded_documents
+        description: |
+          {{ doc("int_cdd_core__number_uploaded_documents") }}
+
+      - name: organization_cdd_flow
+        description: |
+          {{ doc("stg_deel_cdd__organization_to_cdd_flows__flow") }}
+
+      - name: rejection_reasons
+        description: |
+          {{ doc("int_cdd_core__rejection_reasons") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_cdd__cdd_core__status") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_deel_cdd__cdd_core__type") }}
+
+      - name: uploaded_documents
+        description: |
+          {{ doc("int_cdd_core__uploaded_documents") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_cdd__cdd_core__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_cdd__cdd_core__updated_at") }}

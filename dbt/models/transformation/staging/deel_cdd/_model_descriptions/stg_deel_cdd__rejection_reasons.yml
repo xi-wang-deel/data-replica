@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: stg_deel_cdd__rejection_reasons
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_cdd.rejection_reasons source for downstream data modeling.
+    columns:
+      - name: rejection_reason_id
+        description: |
+          {{ doc("stg_deel_cdd__rejection_reasons__rejection_reason_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: description
+        description: |
+          {{ doc("stg_deel_cdd__rejection_reasons__description") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_cdd__rejection_reasons___fivetran_synced") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_cdd__rejection_reasons__updated_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_cdd__rejection_reasons__created_at") }}
+      

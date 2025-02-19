@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: stg_deel_cdd__organization_to_cdd_flows
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_cdd.organization_to_cdd_flows source for downstream data modeling.
+    columns:
+      - name: cdd_organization_flow_id
+        description: |
+          {{ doc("stg_deel_cdd__organization_to_cdd_flows__cdd_organization_flow_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_cdd__organization_to_cdd_flows__organization_id") }}
+      
+      - name: flow
+        description: |
+          {{ doc("stg_deel_cdd__organization_to_cdd_flows__flow") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_cdd__organization_to_cdd_flows___fivetran_synced") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_cdd__organization_to_cdd_flows__created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_cdd__organization_to_cdd_flows__updated_at") }}
+      
