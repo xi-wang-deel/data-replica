@@ -861,3 +861,29 @@
   channel: C08DC707E67
   message: ''
   model: alert_pg_with_payroll_submissions_missed
+
+- name: payroll_calendar_health_checks
+  owner: payroll
+  type: send_query_results
+  schedule_interval: '@daily'
+  channel: C08E1F4U0RW
+  message: |
+    :loudspeaker: Action Required: Fix Non-Compliant Payroll Calendars :rotating_light:
+    @CSMs, below is a list of your clients with non-compliant calendars for cycles in the next 3 months. These calendars need urgent corrections to prevent escalations!
+    :x: What makes a calendar non-compliant?
+    :small_blue_diamond: Missing Mandatory Dates
+    :small_blue_diamond: Calendar Dates Out of Sequence
+    :small_blue_diamond: Dates 30+ days before or 61+ days after the cycle start date
+    
+    :white_check_mark: What you need to do:
+    :pushpin: Update the calendars before the cycle starts to avoid escalations.
+    :pushpin: Make quick changes for a single cycle <https://drive.google.com/file/d/1lySDnnVr2aBiPUGv1OvtrSmwxzEqkp40/view?usp=sharing|"(see demo)"> or upload a new calendar for the year <https://drive.google.com/file/d/1sMmiQd4ZfSEnsnuY4BgCuT2U_jS63GtM/view?usp=sharing|"(see demo)"> to correct recurring issues.
+    
+    :warning1: If changes are not made before the cycle start date, you must get PRM approval and only then raise an OSHD and get  Tech Ops can manually fix it.
+    :zap: Act now to prevent delays! Thank you for your cooperation. :raised_hands:
+    :clipboard: Client - Cycle - Error Types
+    :clipboard: Client - Cycle - Error Types
+    :clipboard: Client - Cycle - Error Types
+
+  model: alert_calendar_health_checks
+  slack_users_column: csm_slack_user_id
