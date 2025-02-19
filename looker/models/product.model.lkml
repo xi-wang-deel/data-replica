@@ -107,6 +107,7 @@ include: "/looker/views/onboarding/verifications/*/*fact_cdd1_screenings.view.lk
 include: "/looker/views/onboarding/verifications/*/*fact_cdd1_checks.view.lkml"
 include: "/looker/views/onboarding/verifications/*/*fact_cdd2_screenings.view.lkml"
 include: "/looker/views/onboarding/verifications/*/*fact_cdd2_checks.view.lkml"
+include: "/looker/views/onboarding/verifications/*/*fact_cdd_core.view.lkml"
 include: "/looker/views/onboarding/verifications/*/*onboarding_kyc_status.view.lkml"
 include: "/looker/views/onboarding/verifications/*/*manual_screenings_per_active_contractor.view.lkml"
 include: "/looker/views/onboarding/verifications/*/*fact_background_checks.view.lkml"
@@ -1089,7 +1090,6 @@ explore: contract {
   ######## Supporting Tables #########
 
   join: dim_organization {
-    from: dim_organization
     view_label: "SP Organization"
     type: full_outer
     relationship: many_to_one
@@ -1097,7 +1097,6 @@ explore: contract {
   }
 
   join: dim_legal_entity {
-    from: dim_legal_entity
     view_label: "SP Legal Entity"
     type: left_outer
     relationship: one_to_many
@@ -1105,7 +1104,7 @@ explore: contract {
   }
 
     join: salesforce_model {
-      from:  salesforce_accounts
+      from:  salesforce_model
       view_label: "SP Salesforce Model"
       type:  left_outer
       relationship: one_to_many
@@ -1213,6 +1212,13 @@ explore: contract {
       view_label: "VER Screenings"
       type: left_outer
       sql_on: ${dim_profile.profile_id} = ${fact_screenings.entity_id} ;;
+      relationship: one_to_many
+    }
+
+    join: fact_cdd_core {
+      view_label: "VER CDD Core"
+      type: left_outer
+      sql_on: ${dim_legal_entity.legal_entity_id} = ${fact_cdd_core.legal_entity_id};;
       relationship: one_to_many
     }
 
