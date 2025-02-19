@@ -125,7 +125,7 @@ view: payment_issues {
     group_label: "Original Payment"
     sql: ${TABLE}.payment_amount_usd ;;
     description: "Amount in USD of the payment that originated the issue"
-    value_format_name: decimal_2
+    value_format_name: usd
   }
 
   dimension: recall_amount {
@@ -141,7 +141,7 @@ view: payment_issues {
     group_label: "Recall Transaction"
     sql: ${TABLE}.recall_amount_usd ;;
     description: "Amount in USD of the recall transaction"
-    value_format_name: decimal_2
+    value_format_name: usd
   }
 
   dimension: provisional_credit_in_amount {
@@ -157,7 +157,7 @@ view: payment_issues {
     group_label: "Provisional Credit IN"
     sql: ${TABLE}.provisional_credit_in_amount_usd ;;
     description: "Amount in USD of the provisional credit IN transaction"
-    value_format_name: currency_value_format
+    value_format_name: usd
   }
 
   dimension: provisional_credit_out_amount {
@@ -173,7 +173,7 @@ view: payment_issues {
     group_label: "Provisional Credit OUT"
     sql: ${TABLE}.provisional_credit_out_amount_usd ;;
     description: "Amount in USD of the provisional credit OUT transaction"
-    value_format_name: decimal_2
+    value_format_name: usd
   }
 
   dimension: balance_usd_after_provisional_credit_out {

@@ -41,6 +41,21 @@ view: +payment_issues {
       fact_ops_workbench_tasks.country
     ]
   }
+
+  set: recall_details {
+    fields: [
+      payment_issue_id,
+      payment_id,
+      profile_id,
+      payment_amount_usd,
+      payment_amount,
+      payment_currency,
+      is_eligible_for_provisional_credit,
+      recall_status,
+      recall_amount_usd,
+      recall_date
+    ]
+  }
 #}
 
 #########################
@@ -83,6 +98,7 @@ view: +payment_issues {
     description: "Count Recalls"
     group_label: "Recalls"
     value_format_name: decimal_0
+    drill_fields: [recall_details*]
   }
 
   measure: count_successfull_recalls {
