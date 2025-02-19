@@ -96,3 +96,7 @@ explore: prospects_product_recommendations {
     sql_on: ${dim_country.alpha_2} = ${prospects_product_recommendations.country_code} ;;
   }
 }
+
+explore: product_complements {
+  view_label: "» Product Complements"
+}

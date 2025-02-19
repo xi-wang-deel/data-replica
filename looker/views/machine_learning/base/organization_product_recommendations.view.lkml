@@ -75,7 +75,7 @@ view: organization_product_recommendations {
     type: number
     sql: ${TABLE}.recommendation_score ;;
     value_format_name: percent_1
-    description: "Score between 0% and 100% representing recommendation strength."
+    description: "Score between 0% and 100%, that takes into account both popularity_score and the recency_boost_factor."
   }
 
   dimension: recommendation_rank {
@@ -83,6 +83,27 @@ view: organization_product_recommendations {
     sql: ${TABLE}.recommendation_rank ;;
     value_format_name: decimal_0
     description: "Rank between 1 and X where X is number of recommendations."
+  }
+
+  dimension: popularity_score {
+    type: number
+    sql: ${TABLE}.popularity_score ;;
+    value_format_name: percent_1
+    description: "Score between 0 and 1, indicating how popular given product is among other similar organizations."
+  }
+
+  dimension: days_since_available {
+    type: number
+    sql: ${TABLE}.days_since_available ;;
+    value_format_name: decimal_0
+    description: "Max first adoption date of a given product or feature."
+  }
+
+  dimension: recency_boost_factor {
+    type: number
+    sql: ${TABLE}.recency_boost_factor ;;
+    value_format_name: decimal_4
+    description: "A score between 0 and 0.7 based on days_since_available that increases the recommendation score. More recently added products get a higher boost."
   }
 
   dimension_group: saved {
