@@ -337,9 +337,9 @@ sql_table_name:
     description: "Country codes associated with the conversation content."
   }
 
-  dimension: is_tagged {
+  dimension: is_message_tagged {
     type: yesno
-    sql: ${TABLE}.is_tagged ;;
+    sql: ${TABLE}.is_message_tagged ;;
     group_label: "Question content info"
     description: "Flag whether the conversation content is tagged."
   }
