@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: fintech__margin_payin_attributes
+    config:
+      group: finance
+    description:  |
+
+      This model creates fintech payment statements (parent invoices) attributes that are relevant for invoices
+
+    columns:
+      - name: invoice_id
+        description: |
+          {{ doc("int_fintech_parent_invoices_attributes__invoice_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: card_type
+        description: |
+          {{ doc("int_fintech_parent_invoices_attributes__card_type") }}
+
+      - name: issuing_bank_fee_lc
+        description: |
+          {{ doc("int_fintech_parent_invoices_attributes__issuing_bank_fee_lc") }}
+
+      - name: issuing_bank_fee_usd
+        description: |
+          {{ doc("int_fintech_parent_invoices_attributes__issuing_bank_fee_usd") }}
+
+      - name: provider_fee_lc
+        description: |
+          {{ doc("int_fintech_parent_invoices_attributes__provider_fee_lc") }}
+
+      - name: provider_fee_usd
+        description: |
+          {{ doc("int_fintech_parent_invoices_attributes__provider_fee_usd") }}
+
+      - name: scheme_card_fee_lc
+        description: |
+          {{ doc("int_fintech_parent_invoices_attributes__scheme_card_fee_lc") }}
+
+      - name: scheme_card_fee_usd
+        description: |
+          {{ doc("int_fintech_parent_invoices_attributes__scheme_card_fee_usd") }}

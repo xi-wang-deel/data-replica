@@ -104,6 +104,22 @@ models:
         description: |
           {{ doc("deel_treasury__financial_transactions__counter_party_amount") }}
 
+      - name: card_type
+        description: |
+          {{ doc("deel_treasury__financial_transactions__card_type") }}
+
+      - name: provider_fee_lc
+        description: |
+          {{ doc("deel_treasury__financial_transactions__provider_fee_lc") }}
+
+      - name: issuing_bank_fee_lc
+        description: |
+          {{ doc("deel_treasury__financial_transactions__issuing_bank_fee_lc") }}
+
+      - name: scheme_card_fee_lc
+        description: |
+          {{ doc("deel_treasury__financial_transactions__scheme_card_fee_lc") }}          
+
       - name: fee
         description: |
           {{ doc("deel_treasury__financial_transactions__fee") }}

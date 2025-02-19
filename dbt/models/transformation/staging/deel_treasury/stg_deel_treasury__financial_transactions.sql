@@ -31,6 +31,7 @@ with final as (
         replace(data:amount_details:taxes:currency, '"', '') as provider_tax_fee_currency,
         data:exchange_rate_official::float as provider_official_fx_rate,
         data:exchange_rate::float as provider_fx_rate,
+        data:"Payment Method Variant"::string as card_type,
         -- Numerics
         amount,
         account as account_no,
@@ -40,6 +41,9 @@ with final as (
         taxfee as tax_fee,
         market_fx_rate,
         providerrate as provider_rate,
+        try_cast(data:"Markup (NC)"::string as float) as provider_fee_lc,
+        try_cast(data:"Interchange (NC)"::string as float) as issuing_bank_fee_lc,
+        try_cast(data:"Scheme Fees (NC)"::string as float) as scheme_card_fee_lc,
         -- Booleans
         -- Dates
         -- Timestamps

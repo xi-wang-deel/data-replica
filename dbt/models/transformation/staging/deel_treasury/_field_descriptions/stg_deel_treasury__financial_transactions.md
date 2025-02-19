@@ -88,6 +88,22 @@ The currency the other party gets/sent
 
 {% enddocs %}
 
+{% docs deel_treasury__financial_transactions__card_type %}
+Type of card, for card transactions
+{% enddocs %}
+
+{% docs deel_treasury__financial_transactions__provider_fee_lc %}
+Provider fee in LC, for card transactions
+{% enddocs %}
+
+{% docs deel_treasury__financial_transactions__issuing_bank_fee_lc %}
+Issuing bank fee in LC, for card transactions
+{% enddocs %}
+
+{% docs deel_treasury__financial_transactions__scheme_card_fee_lc %}
+Scheme Card fee in LC, for card transactions
+{% enddocs %}
+
 {% docs deel_treasury__financial_transactions__counter_party_amount %}
 The amount the other party gets/sent after/before fx and fees
 {% enddocs %}
