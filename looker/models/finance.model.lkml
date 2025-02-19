@@ -30,6 +30,12 @@ explore: fintech__margin_payin {
   from: fintech__margin_payin
   view_label: "» Fintech Margin Payin"
   description: "https://deel.cloud.looker.com/projects/deel/documents/looker/views/fintech/_MD_docs/fintech__margin_payin.md"
+  join: fintech__margin_payin_attributes {
+    from: fintech__margin_payin_attributes
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fintech__margin_payin.invoice_id} = ${fintech__margin_payin_attributes.invoice_id} ;;
+  }
   join: organization {
     from: dim_organization
     type: left_outer
