@@ -44,3 +44,28 @@ Primary key
 {% docs fact_payroll_components__legal_entity_name %}
 Legal entity name
 {% enddocs %}
+
+{% docs fact_payroll_components__has_g2n_report_last_three_months %}
+TRUE identifies the entities with a G2N report in the last three months.
+It can be used to identify entities with recent 'active' cycles
+{% enddocs %}
+
+{% docs fact_payroll_components__has_g2n_report_last_six_months %}
+TRUE identifies the entities with a G2N report in the last six months.
+It can be used to identify entities with recent 'active' cycles
+{% enddocs %}
+
+{% docs fact_payroll_components__first_payroll_component_created_at %}
+Timestmap of the first payroll component creation per entity
+{% enddocs %}
+
+{% docs fact_payroll_components__is_component_mapped_in_onboarding %}
+TRUE identifies if the entity had the payroll component mapped in onboarding.
+The flag is an assumption since don't have data to confirm that the component is mapped exactly during onboarding
+and therefore the flag is created comparing the first payroll component date and first parallel cycle start date
+{% enddocs %}
+
+{% docs fact_payroll_components__entity_mapped_at %}
+Timestamp when the entity was mapped to payroll components. 
+Don't have the timestamp of the actual mapping so the field is considering the creation date in the entity mapping data source
+{% enddocs %}

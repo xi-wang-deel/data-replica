@@ -55,3 +55,23 @@ models:
       - name: legal_entity_name
         description: |
           {{ doc("fact_payroll_components__legal_entity_name") }}
+
+      - name: has_g2n_report_last_three_months
+        description: |
+          {{ doc("fact_payroll_components__has_g2n_report_last_three_months") }}         
+
+      - name: has_g2n_report_last_six_months
+        description: |
+          {{ doc("fact_payroll_components__has_g2n_report_last_six_months") }}         
+
+      - name: first_payroll_component_created_at
+        description: |
+          {{ doc("fact_payroll_components__first_payroll_component_created_at") }}         
+
+      - name: is_component_mapped_in_onboarding
+        description: |
+          {{ doc("fact_payroll_components__is_component_mapped_in_onboarding") }}
+
+      - name: entity_mapped_at
+        description: |
+          {{ doc("fact_payroll_components__entity_mapped_at") }}
