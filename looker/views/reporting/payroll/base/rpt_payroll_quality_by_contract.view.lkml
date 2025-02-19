@@ -825,6 +825,18 @@ view: rpt_payroll_quality_by_contract {
     description: "The drivers of the rerun if applicable. E.g, Deel Driven, or Client Driven"
   }
 
+  dimension: count_variances_post_approval {
+    type: number
+    sql: ${TABLE}.count_variances_post_approval ;;
+    description: "The number of Net Pay variances that were created post first payroll approval"
+  }
+
+  dimension: has_net_pay_variance_post_approval {
+    type: yesno
+    sql: ${TABLE}.has_net_pay_variance_post_approval ;;
+    description: "TRUE if the employee has Net Pay variance created post first payroll approval"
+  }
+
   measure: count_payroll_cycles_drilldown {
     type: count_distinct
     sql: ${TABLE}.payroll_event_id ;;
@@ -1006,6 +1018,13 @@ view: rpt_payroll_quality_by_contract {
     description: "Count distinct payroll cycles with payroll published late 1 day or later"
     filters: [ was_payroll_published_late_1day_plus: "yes"]
     drill_fields: [cycle_details*]
+  }
+
+  measure: count_inaccurate_payslips {
+    type: count_distinct
+    sql: ${TABLE}.payslip_id ;;
+    filters: [has_net_pay_variance_post_approval: "yes", rerun_driver: "-Both,-Client Driven"]
+    drill_fields: [payroll_event_id,cycle_start_date,cycle_end_date, payroll_legal_entity_id, payroll_legal_entity_name,contract_oid,count_variances_post_approval, rerun_driver]
   }
 
 
