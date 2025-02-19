@@ -219,7 +219,8 @@ final as (
         le.handover_status,
         le.handover_outcome,
         le.registration_status,
-        coalesce(le.industry, le.industry_name) as industry,
+        coalesce(le.industry, le.industry_name) as industry,  -- can be auto-filled or provided by user
+        le.industry_name as user_provided_industry,
         le.industry_category,
         le.division,
         fin_accounts.status as alviere_status,

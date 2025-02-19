@@ -44,6 +44,7 @@ with final as (
         registration_status,
         payroll_type,
         industry,
+        user_provided_industry,
         industry_category,
         division,
 

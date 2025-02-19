@@ -276,6 +276,10 @@ models:
       - name: industry
         description: |
           {{ doc("stg_deel_public__legal_entities__industry") }}
+      
+      - name: user_provided_industry
+        description: |
+          {{ doc("stg_deel_public__legal_entities__industry_name") }}
 
       - name: industry_category
         description: |
