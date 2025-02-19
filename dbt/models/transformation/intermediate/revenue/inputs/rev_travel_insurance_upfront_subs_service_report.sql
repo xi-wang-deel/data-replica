@@ -59,13 +59,13 @@ invoices as (
         issued_at,
         status,
         currency_rates,
-    --subscriptions semi annual periods
+        --subscriptions semi annual periods
         date_trunc('month', issued_at) as start_month,
         date_trunc('month', issued_at) + interval '11 month' as end_month --11 months considering the first month is counted in start month
     from {{ ref('stg_deel_public__invoice') }}
     where
         status in ('pending', 'preprocessing', 'processing', 'paid', 'open', 'credited')
-        and contract_id in (-234, -235, -240)
+        and contract_id in (-234, -235, -240, -252)
         and type in ('EOR_MANAGEMENT_FEE', 'PAYMENT')
 ),
 
@@ -89,25 +89,26 @@ travel_insurance as (
         inv.issued_at,
         inv.status,
         'USD' as currency, --service reports just works in USD
-        coalesce(inv.currency_rates['rates'][tr.currency],1)::numeric(38,8) as rate,
-        inv.currency_rates['risks'][tr.currency]::numeric(38,8) as fx_risks,
-        inv.currency_rates['risk']::numeric(38,8) as fx_risk,
+        coalesce(inv.currency_rates['rates'][tr.currency], 1)::numeric(38, 8) as rate,
+        inv.currency_rates['risks'][tr.currency]::numeric(38, 8) as fx_risks,
+        inv.currency_rates['risk']::numeric(38, 8) as fx_risk,
         rate * (1 + coalesce(fx_risks, fx_risk, 0)) as _fx_rate,
         sr.travel_insurance_upfront_monthly_fee
     from
-       {{ ref('stg_deel_public__travel_insurances') }} as ti
+        {{ ref('stg_deel_public__travel_insurances') }} as ti
         inner join {{ ref('stg_deel_public__contract') }} as c
             on ti.contract_id = c.contract_id
             -- cleaning old mismatched contracts
-                and c.contract_id not in (526984, 536055)
+            and c.contract_id not in (526984, 536055)
         inner join service_reports as sr
             on ti.travel_insurance_id = sr.travel_insurance_id
         inner join invoices as inv
             on sr.invoice_id = inv.invoice_id
-        left join transactions tr
+        left join transactions as tr
             on try_to_number(tr.item_id) = inv.invoice_id
         inner join {{ ref('stg_deel_public__teams') }} as te
-            on coalesce(c.team_id, inv.team_id) = te.team_id
+            on
+                coalesce(c.team_id, inv.team_id) = te.team_id
                 and te.organization_id != 34305
         inner join dates as dd
             on dd.date_month between inv.start_month and inv.end_month
@@ -115,7 +116,7 @@ travel_insurance as (
 
 final as (
     select
-       {{ dbt_utils.generate_surrogate_key(['ti.report_id', 'ti.transaction_id', 'ti.recognition_month']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['ti.report_id', 'ti.transaction_id', 'ti.recognition_month']) }} as unique_key,
         ti.recognition_month,
         ti.report_id,
         ti.transaction_id,
@@ -141,12 +142,14 @@ final as (
         ti._fx_rate,
         c.fx_rate_from_forex,
         iff(ti.currency not like 'USD%' and ti.rate = 1, c.fx_rate_from_forex, ti._fx_rate) as fx_rate,
-        ti.travel_insurance_upfront_monthly_fee / iff(ti.currency not like 'USD%' and ti.rate = 1, c.fx_rate_from_forex, ti._fx_rate) as travel_insurance_upfront_monthly_fee_usd
+        ti.travel_insurance_upfront_monthly_fee
+        / iff(ti.currency not like 'USD%' and ti.rate = 1, c.fx_rate_from_forex, ti._fx_rate) as travel_insurance_upfront_monthly_fee_usd
     from
         travel_insurance as ti
         left join conversion as c
-            on ti.currency = c.to_currency
-            and ti.paid_at::date = c.conversion_date
+            on
+                ti.currency = c.to_currency
+                and ti.paid_at::date = c.conversion_date
 )
 
 select *
