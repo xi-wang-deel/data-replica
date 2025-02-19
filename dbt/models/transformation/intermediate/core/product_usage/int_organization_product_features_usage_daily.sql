@@ -2784,10 +2784,9 @@ hr__deel_hr_org_structure_adoption__cte1 as (
                 acc.organization_id = ihpfd.organization_id
                 and acc.date = ihpfd.reporting_date
                 and ihpfd.feature_name = 'deel_hr_org_structure_adoption'
-                and ihpfd.metric_result = 1
+                and ihpfd.metric_result > 0
     where
         acc.hris_profiles_with_contract_active > 0
-        and ihpfd.metric_result > 0
     group by all
 ),
 
