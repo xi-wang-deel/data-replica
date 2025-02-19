@@ -392,6 +392,17 @@ slack_data as ( -- Get Slack data regarding workers
     qualify row_number() over (partition by work_email order by user_claimed_at desc) = 1 -- get only the last claimed user of a given email
 ),
 
+recruiting_department_mapping as ( -- Gets the HC planning group that the recruiting team uses
+    select distinct
+        os.hris_profile_oid,
+        trim(split_part(os.department_route, '/', -1)) as final_layer,
+        hc.hc_planning_group
+    from org_structure as os
+        left join {{ ref ('hc_planning_grouping')}} as hc
+            on final_layer = hc.department_route_final_layer
+),
+
+
 final as (
     select
         wi.*,
@@ -444,6 +455,7 @@ final as (
             org.department_tier_{{ i }},
         {%- endfor %}
         ddl.control_mapping as business_control,
+        rdm.hc_planning_group,
         ddl.hr_business_partner,
         ddl.hrbp_email,
         ddl.dept_head as department_head,
@@ -504,6 +516,8 @@ final as (
             on wi.contract_id = commission.contract_oid
         left join costs_rates as cr
             on wi.contract_country_code = cr.country_code
+        left join recruiting_department_mapping as rdm
+            on wi.deel_people_id = rdm.hris_profile_oid
     where
         wi.contract_status not in ('cancelled', 'rejected')
         and coalesce(t.termination_end_date > wi.contract_start_date, true)

@@ -8,7 +8,7 @@ A surrogate key of the month and the hc planning group
 How the teams are grouped in Deel for roles division
 {% enddocs %}
 
-{% docs stg_deel__hc_planning_counts__month %}
+{% docs stg_deel__hc_planning_counts__planning_month %}
 The month that the role count is refering to
 {% enddocs %}
 

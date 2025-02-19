@@ -13,7 +13,7 @@ with final as (
     select
         {{ dbt_utils.generate_surrogate_key(['hc_planning_group', 'month']) }} as unique_key,
         hc_planning_group,
-        month,
+        month::date as planning_month,
         planned_role_count
     from {{ ref('ashby_hc_2025_plan') }}
 )

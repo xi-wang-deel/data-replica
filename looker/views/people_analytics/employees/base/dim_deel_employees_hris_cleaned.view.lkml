@@ -858,6 +858,12 @@ view: dim_deel_employees_hris_cleaned {
     description: "The monthly benefits plan, in USD, that each worker on a given country costs to Deel. This value is a fixed value, not related to the workers salary or OTE."
   }
   
+  dimension: hc_planning_group {
+    type: string
+    sql: ${TABLE}.hc_planning_group ;;
+    description: "How the teams are grouped in Deel for roles division"
+  }
+  
 #}
   
 }
