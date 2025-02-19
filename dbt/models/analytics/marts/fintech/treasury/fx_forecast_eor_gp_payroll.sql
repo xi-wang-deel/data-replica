@@ -89,7 +89,8 @@ child_invoice as (
 payment_statements as (
     select
         invoice_id,
-        payment_currency
+        payment_currency,
+        due_date
 
     from {{ ref('int_payment_statements') }}
 ),
@@ -183,24 +184,50 @@ eor_salary_payin_with_closest_child_invoice as (
 eor_salary_payin_with_invoices as (
     select
         pa.*,
+        pay_stat.due_date as parent_due_date,
         coalesce(pay_stat.payment_currency, pa.salary_currency) as payin_currency -- We use the parent invoice payment currency, if we don't have it we use the currency from the contract.
 
     from eor_salary_payin_with_closest_child_invoice as pa
         left join payment_statements as pay_stat on pa.parent_invoice_id = pay_stat.invoice_id
 ),
 
+eor_payout_to_payin_density_function as (
+    select distinct
+        datediff('day', salary_expected_pay_date, parent_due_date) as date_diff_payout_to_payin,
+        payin_currency,
+        count(*) over (partition by payin_currency, date_diff_payout_to_payin) as count_bucket,
+        count(*) over (partition by payin_currency) as count_total,
+        count_bucket / count_total as percentage_bucket
+
+    from eor_salary_payin_with_invoices
+    where date_diff_payout_to_payin between -7 and -1
+),
+
+gp_payout_to_payin_density_function as (
+    select distinct
+        datediff('day', salary_expected_pay_date, invoice_due_date) as date_diff_payout_to_payin,
+        payin_currency,
+        count(*) over (partition by payin_currency, date_diff_payout_to_payin) as count_bucket,
+        count(*) over (partition by payin_currency) as count_total,
+        count_bucket / count_total as percentage_bucket
+
+    from gp_salary_payin_with_invoices
+    where date_diff_payout_to_payin between -7 and -1
+),
+
 eor_salary_payin as (
     select
         'eor_salary_payin' as forecast_type,
         'INCOMING' as direction,
-        payin_currency as currency,
-        salary_expected_pay_date as forecast_date,
-        sum(gross_pay_predict_lc) as forecast_amount_lc,
-        sum(gross_pay_predict_usd) as forecast_amount_usd,
-        sum(gross_pay_fact_lc) as fact_amount_lc,
-        sum(gross_pay_fact_usd) as fact_amount_usd
+        s.payin_currency as currency,
+        dateadd('day', d.date_diff_payout_to_payin, s.salary_expected_pay_date) as forecast_date,
+        sum(s.gross_pay_predict_lc * d.percentage_bucket) as forecast_amount_lc,
+        sum(s.gross_pay_predict_usd * d.percentage_bucket) as forecast_amount_usd,
+        0 as fact_amount_lc,
+        0 as fact_amount_usd
 
-    from eor_salary_payin_with_invoices
+    from eor_salary_payin_with_invoices as s
+        left join eor_payout_to_payin_density_function as d on s.payin_currency = d.payin_currency
     group by all
 ),
 
@@ -208,17 +235,17 @@ gp_salary_payin as (
     select
         'gp_salary_payin' as forecast_type,
         'INCOMING' as direction,
-        payin_currency as currency,
-        salary_expected_pay_date as forecast_date,
-        sum(gross_pay_predict_lc) as forecast_amount_lc,
-        sum(gross_pay_predict_usd) as forecast_amount_usd,
-        sum(gross_pay_fact_lc) as fact_amount_lc,
-        sum(gross_pay_fact_usd) as fact_amount_usd
+        s.payin_currency as currency,
+        dateadd('day', d.date_diff_payout_to_payin, s.salary_expected_pay_date) as forecast_date,
+        sum(s.gross_pay_predict_lc * d.percentage_bucket) as forecast_amount_lc,
+        sum(s.gross_pay_predict_usd * d.percentage_bucket) as forecast_amount_usd,
+        0 as fact_amount_lc,
+        0 as fact_amount_usd
 
-    from gp_salary_payin_with_invoices
+    from gp_salary_payin_with_invoices as s
+        left join gp_payout_to_payin_density_function as d on s.payin_currency = d.payin_currency
     group by all
 ),
-
 
 eor_salary_payout as (
     select
