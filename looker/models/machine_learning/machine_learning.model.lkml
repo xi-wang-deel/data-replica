@@ -99,4 +99,18 @@ explore: prospects_product_recommendations {
 
 explore: product_complements {
   view_label: "» Product Complements"
+
+  join: dim_product_features_product_1 {
+    from: dim_product_features
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${product_complements.product_1} = ${dim_product_features_product_1.feature_name} ;;
+  }
+
+  join: dim_product_features_product_2 {
+    from: dim_product_features
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${product_complements.product_2} = ${dim_product_features_product_2.feature_name} ;;
+  }
 }
