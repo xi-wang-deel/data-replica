@@ -372,6 +372,13 @@ sql_table_name:
     description: "AI type to answer the question: default, follow_up, gpt, greeting, etc"
   }
 
+  dimension: is_pre_canned {
+    type: yesno
+    sql: ${TABLE}.is_pre_canned ;;
+    group_label: "AI / Engine info"
+    description: "Flags if the conversation is pre-canned; a hard-coded reply based on certain criteria on the questions."
+  }
+
   dimension: is_gpt_type_advanced {
     type: yesno
     group_label: "AI / Engine info"
