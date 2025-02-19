@@ -160,10 +160,17 @@ explore: dim_deel_employees_hris_cleaned {
   explore: int_ashby_openings {
     label: "Ashby Openings"
     view_label: "Openings"
-    
+
     join: dim_deel_employees_hris_cleaned {
       view_label: "Worker Data"
-      relationship: one_to_one
-      sql_on: ${int_ashby_openings.candidate_name} = ${dim_deel_employees_hris_cleaned.preferred_name};;
+      relationship: many_to_one
+      sql_on: ${int_ashby_openings.candidate_name} = ${dim_deel_employees_hris_cleaned.preferred_name} or ${int_ashby_openings.candidate_email_address} = ${dim_deel_employees_hris_cleaned.personal_email} ;;
+    }
+
+    join: stg_deel__hc_planning_counts {
+      view_label: "HC Planning"
+      relationship: many_to_one
+      type: full_outer
+      sql_on: ${int_ashby_openings.hc_planning_group} = ${stg_deel__hc_planning_counts.hc_planning_group} ;;
     }
   }

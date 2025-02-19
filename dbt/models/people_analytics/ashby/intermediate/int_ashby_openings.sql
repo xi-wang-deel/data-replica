@@ -205,10 +205,11 @@ applications as (
 candidates as (
     select
         a.application_id,
-        cd.candidate_name
+        cd.candidate_name,
+        cd.candidate_email_address
 
     from {{ ref('stg_ashby_deel__applications') }} as a
-        left join {{ ref ('stg_ashby_deel__candidates_data') }} as cd
+        left join {{ ref ('int_ashby_candidates') }} as cd
             on a.candidate_id = cd.candidate_id
 ),
 
@@ -231,6 +232,7 @@ final as (
         au.author_name,
         au.author_global_role,
         cd.candidate_name,
+        cd.candidate_email_address,
         o.description,
         o.opening_state,
         o.close_reason_text,

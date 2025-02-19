@@ -529,3 +529,6 @@ models:
         description: |
           {{ doc('dim_deel_employees_hris__contract_type')}}
 
+      - name: hc_planning_group
+        description: |
+          {{ doc("stg_deel__hc_planning_counts__hc_planning_group") }}

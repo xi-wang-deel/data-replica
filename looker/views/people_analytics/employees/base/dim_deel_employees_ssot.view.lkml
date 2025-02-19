@@ -404,7 +404,7 @@ view: dim_deel_employees_ssot {
   }
 
   dimension: target_commission_amount_estimated_usd {
-    type: string
+    type: number
     sql: ${TABLE}.target_commission_amount_estimated_usd ;;
     description: ""
   }
