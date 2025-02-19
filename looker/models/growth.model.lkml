@@ -386,10 +386,9 @@ explore: salesforce_prospects {
   label: "Salesforce Prospects"
   join: prospect_owner_current {
     view_label: "Users"
-    from: salesforce_users_daily
+    from: salesforce_users
     relationship: many_to_one
-    sql_on: ${salesforce_prospects.prospect_owner_id} = ${prospect_owner_current.user_id}
-      and ${salesforce_prospects.prospect_created_date} = ${prospect_owner_current.partition_date};;
+    sql_on: ${salesforce_prospects.prospect_owner_id} = ${prospect_owner_current.user_id};;
   }
 
   join: prospect_sdr_owner {
