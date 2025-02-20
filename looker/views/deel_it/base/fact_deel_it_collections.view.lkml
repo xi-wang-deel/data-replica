@@ -1,5 +1,5 @@
 view: fact_deel_it_collections {
-  sql_table_name: 
+  sql_table_name:
    -- if dev -- dev_analytics.deel_it.fact_deel_it_collections
    -- if prod -- analytics.deel_it.fact_deel_it_collections
    ;;
@@ -7,7 +7,7 @@ view: fact_deel_it_collections {
 ##################
 #---VIEW ADMIN---#
 ##################
-    
+
 #{
 
 ## Owner:'PETE_OWLETT' ;;
@@ -20,7 +20,7 @@ view: fact_deel_it_collections {
 ##################
 #---DIMENSIONS---#
 ##################
-    
+
 #{
 
   dimension: assignment_id {
@@ -302,8 +302,8 @@ view: fact_deel_it_collections {
   }
 
   dimension: from_country_is_core {
-    type: string
-    group_label: "User"
+    type: yesno
+    group_label: "Item"
     sql: ${TABLE}.from_country_is_core ;;
     description: "Whether the country from which the item is being collected is a Core Country"
   }
@@ -506,4 +506,3 @@ view: fact_deel_it_collections {
 #}
 
 }
-
