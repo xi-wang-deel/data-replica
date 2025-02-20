@@ -2,6 +2,7 @@ region,competitor,mapping,risk_points
 apac,remote,high risk,0
 apac,rippling,high risk,0
 apac,horizons,high risk,0
+apac,bamboo,high risk,0
 apac,(missing),high risk,0
 apac,adp,medium risk,0.5
 apac,employment hero,medium risk,0.5
@@ -17,6 +18,7 @@ apac,(in-house / no provider),low risk,1
 apac,deel,no risk,1
 emea,remote,high risk,0
 emea,rippling,high risk,0
+emea,bamboo,high risk,0
 emea,(missing),high risk,0
 emea,adp,medium risk,0.5
 emea,multiplier,medium risk,0.5
@@ -29,6 +31,7 @@ emea,(local),low risk,1
 emea,(in-house / no provider),low risk,1
 emea,deel,no risk,1
 latam,rippling,high risk,0
+latam,bamboo,high risk,0
 latam,(missing),high risk,0
 latam,gusto,medium risk,0.5
 latam,justworks,medium risk,0.5
@@ -43,6 +46,7 @@ latam,(local),low risk,1
 latam,(in-house / no provider),low risk,1
 latam,deel,no risk,1
 nam,rippling,high risk,0
+nam,bamboo,high risk,0
 nam,(missing),high risk,0
 nam,gusto,medium risk,0.5
 nam,justworks,medium risk,0.5
