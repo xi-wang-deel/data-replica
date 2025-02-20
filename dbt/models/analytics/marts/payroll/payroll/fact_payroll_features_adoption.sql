@@ -582,6 +582,67 @@ adoption_role_permission as (
             on crp.date = gpe.date
 ),
 
+/* Multi PGs */
+payroll_settings_activity as (
+    select
+        psa.calendar_date as date,
+        count(distinct case when psa.is_last_active_day = false then psa.payroll_legal_entity_id end) as count_entities,
+        count(
+            distinct case when psa.has_entity_several_active_settings = true and psa.is_last_active_day = false then psa.payroll_legal_entity_id end
+        ) as count_entities_multi_pg
+    from {{ ref('int_payroll_settings_activity_daily') }} as psa
+        inner join {{ ref('stg_deel_employment__payroll_settings') }} as ps
+            on psa.payroll_settings_id = ps.payroll_settings_id
+    where
+        ps.experience_type = 'GP'
+    group by 1
+),
+
+adoption_multi_pgs as (
+    select
+        date,
+        round(count_entities_multi_pg / count_entities, 4) as adoption_rate,
+        count_entities_multi_pg as adoption_rate_numerator,
+        count_entities as adoption_rate_denominator,
+        'Multi Payroll Groups' as feature_name,
+        'Multi Payroll Groups Adoption Rate' as adoption_metric_name,
+        'prm' as feature_users,
+        'GTM-38656' as gtm_epic,
+        'GTM-38656' as gtm_data_task
+    from payroll_settings_activity
+
+),
+
+/* Auto-approval termination */
+auto_approval_termination as (
+    select
+        termination_created_at::date as date,
+        count(termination_id) as count_terminations,
+        count(case when hris_is_auto_approved then termination_id end) as count_auto_approved
+    from {{ ref('fact_contract_terminations') }}
+    where
+        -- Include only terminations that have been reviewed and approved
+        hris_termination_state = 'CONFIRMED'
+        -- Exclude cancelled terminations
+        and hris_termination_status in ('EXECUTED', 'PENDING', 'REQUESTED')
+        -- Filter for GP contracts only
+        and contract_type_main = 'gp'
+    group by 1
+),
+
+adoption_auto_approval_termination as (
+    select
+        date,
+        round(count_auto_approved / count_terminations, 4) as adoption_rate,
+        count_auto_approved as adoption_rate_numerator,
+        count_terminations as adoption_rate_denominator,
+        'Auto-approval termination' as feature_name,
+        'Auto-approval termination Adoption Rate' as adoption_metric_name,
+        'prm' as feature_users,
+        'GTM-68019' as gtm_epic,
+        'GTM-68019' as gtm_data_task
+    from auto_approval_termination
+),
 
 
 /* UNION ALL FEATURES
@@ -635,6 +696,12 @@ union_all_features as (
     union all
     select *
     from adoption_role_permission
+    union all
+    select *
+    from adoption_multi_pgs
+    union all
+    select *
+    from adoption_auto_approval_termination
 ),
 
 final as (
