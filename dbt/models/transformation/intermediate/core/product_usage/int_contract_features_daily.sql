@@ -198,7 +198,7 @@ contracts_multiple_signatories__count_multiple_signatories as ( -- CTE for the c
         coalesce(deactivated_at::date, current_date) as end_date,  -- deactivation_date of the contract
         contract_id,
         'contracts' as feature_category,
-        'contracts_multiple_signatories' as feature_name,
+        'contracts_multiple_signatories_adoption' as feature_name,
         'count_contracts_with_multiple_signatories' as metric_name,
         count(distinct contract_id) as metric_result
     from {{ ref('int_ic_contracts') }}

@@ -248,6 +248,7 @@ final as (
         contracts.ic_is_paid_outside_of_deel,
         iff(mca.contract_id is not null, true, false) as ic_is_multirate_active_on_date,
         coalesce(ci.count_total_invoices_paid_at, 0) as count_total_invoices_paid_at_per_worker,
+        ic_contracts.has_multiple_signatories,
 
         -- Contract EOR specific info
         eor.eor_name,
@@ -359,15 +360,13 @@ final as (
             on
                 c.contract_id = emp_terms.contract_id
                 and d.date between date(emp_terms.effective_from) and coalesce(date(emp_terms.effective_to), current_date)
-        left join int_contract_payment_aggregates as cp
-            on c.contract_id = cp.contract_id
-        left join contractor_invoices_paid_at as ci
-            on
-                contracts.worker_profile_id = ci.contractor_profile_id
-                and d.date = ci.date
-                and coalesce(contracts.organization_id, 0) = coalesce(ci.organization_id, 0)
+        -- Joins to the staging layer
+        left join {{ ref('stg_seeds_countries') }} as country
+            on contracts.contract_owning_legal_entity_country = country.alpha_2
+
         left join {{ ref('stg_deel_public__eor_contracts') }} as ec
             on c.contract_id = ec.contract_id
+        -- Joins to the intermediate layer
         left join {{ ref('int_eors') }} as eor
             on ec.eor_id = eor.eor_id
         left join {{ ref('int_eor_contracts') }} as eor_contracts
@@ -376,37 +375,16 @@ final as (
             on
                 eor_contracts.eor_contract_id = et.eor_contract_id
                 and et.status != 'CANCELLED'
-        left join active_eor_payrolls as p
-            on
-                eor_contracts.eor_contract_id = p.eor_contract_id
-                and d.date = p.date
         left join {{ ref('int_premium_activity') }} as premium
             on
                 c.contract_id = premium.contract_id
                 and d.date = premium.date
-        left join advance_eligibility as advance_eligibility
-            on
-                contracts.worker_profile_id::string = advance_eligibility.contractor_id
-                and d.date between advance_eligibility.validity_start_date and coalesce(advance_eligibility.validity_end_date, current_date())
         left join {{ ref('int_contract_payable_monthly') }} as cpm
             on
                 c.contract_id = cpm.contract_id
                 and date_trunc('month', d.date) = cpm.reporting_month
-        left join background_checks as bc
-            on
-                c.contract_oid = bc.contract_oid
-                and d.date >= bc.created_at
-                and contracts.status not in ('completed', 'user_cancelled', 'cancelled')
         left join {{ ref('int_hris_profiles') }} as hris
             on contracts.hris_profile_id = hris.hris_profile_id
-        left join addons_aggregated as addons
-            on
-                c.contract_id = addons.contract_id
-                and d.date = addons.reporting_date
-        left join time_offs
-            on
-                contracts.contract_id = time_offs.contract_id
-                and d.date = time_offs.reporting_date
         left join {{ ref('int_multirate_contract_activation') }} as mca
             on
                 contracts.contract_id = mca.contract_id
@@ -417,8 +395,39 @@ final as (
                 and emp_terms.compensation_currency = fx_t.to_currency
         left join {{ ref('int_contract_personal_information') }} as cpi
             on contracts.contract_id = cpi.contract_id
-        left join {{ ref('stg_seeds_countries') }} as country
-            on contracts.contract_owning_legal_entity_country = country.alpha_2
+        left join {{ ref('int_ic_contracts') }} as ic_contracts
+            on contracts.contract_id = ic_contracts.contract_id
+
+
+        -- Joins to the CTEs
+        left join int_contract_payment_aggregates as cp
+            on c.contract_id = cp.contract_id
+        left join contractor_invoices_paid_at as ci
+            on
+                contracts.worker_profile_id = ci.contractor_profile_id
+                and d.date = ci.date
+                and coalesce(contracts.organization_id, 0) = coalesce(ci.organization_id, 0)
+        left join active_eor_payrolls as p
+            on
+                eor_contracts.eor_contract_id = p.eor_contract_id
+                and d.date = p.date
+        left join advance_eligibility as advance_eligibility
+            on
+                contracts.worker_profile_id::string = advance_eligibility.contractor_id
+                and d.date between advance_eligibility.validity_start_date and coalesce(advance_eligibility.validity_end_date, current_date())
+        left join background_checks as bc
+            on
+                c.contract_oid = bc.contract_oid
+                and d.date >= bc.created_at
+                and contracts.status not in ('completed', 'user_cancelled', 'cancelled')
+        left join addons_aggregated as addons
+            on
+                c.contract_id = addons.contract_id
+                and d.date = addons.reporting_date
+        left join time_offs
+            on
+                contracts.contract_id = time_offs.contract_id
+                and d.date = time_offs.reporting_date
     where d.date <= current_date
 )
 

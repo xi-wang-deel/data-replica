@@ -95,6 +95,7 @@ with final as (
         ic_has_misclassification_signal,
         ic_is_paid_outside_of_deel,
         ic_is_multirate_active_on_date,
+        has_multiple_signatories,
         count_total_invoices_paid_at_per_worker,
 
         -- Contract EOR specific info

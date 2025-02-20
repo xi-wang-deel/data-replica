@@ -1423,12 +1423,12 @@ contracts__contracts_wework_cte2 as (
     from contracts__contracts_wework_cte1
 ),
 
-contracts__contracts_multiple_signatories_cte as (
+contracts__contracts_multiple_signatories_adoption_cte as (
     select
         acc.date,
         acc.organization_id::string as organization_id,
         'contracts' as feature_category,
-        'contracts_multiple_signatories' as feature_name,
+        'contracts_multiple_signatories_adoption' as feature_name,
         'active_ic_contracts_with_multiple_signatories' as input_metric_1_name,
         'active_ic_contracts' as input_metric_2_name,
         'pct_active_ic_contracts_with_multiple_signatories' as output_metric_name,
@@ -1446,11 +1446,40 @@ contracts__contracts_multiple_signatories_cte as (
             on
                 acc.date = icfd.date
                 and acc.organization_id = icfd.organization_id
-                and icfd.feature_name = 'contracts_multiple_signatories'
+                and icfd.feature_name = 'contracts_multiple_signatories_adoption'
     where
         acc.ic_contracts_active > 0
     group by all
 ),
+
+contracts__contracts_multiple_signatories_enablement_cte as (
+    select
+        acc.date,
+        acc.organization_id::string as organization_id,
+        'contracts' as feature_category,
+        'contracts_multiple_signatories_enablement' as feature_name,
+        'orgs_w_multiple_signatories_toggle' as input_metric_1_name,
+        'active_ic_orgs' as input_metric_2_name,
+        'pct_ic_orgs_w_multiple_signatories_toggle' as output_metric_name,
+        iofd.metric_result as input_metric_1,
+        1::integer as input_metric_2,
+        round(input_metric_1 / nullif(input_metric_2, 0), 2) as output_metric,
+        case
+            when output_metric != 0 and output_metric < .05 then 'early_adoption'
+            when output_metric >= .05 then 'adopted'
+            else 'no_adoption'
+        end as adoption_status,
+        coalesce(adoption_status = 'adopted', false) as is_adopted
+    from active_contract_counts as acc
+        left join {{ ref('int_organization_features_daily') }} as iofd
+            on
+                acc.date = iofd.reporting_date
+                and acc.organization_id = iofd.organization_id
+                and iofd.feature_name = 'contracts_multiple_signatories_enablement'
+    where acc.ic_contracts_active > 0
+    group by all
+),
+
 
 contracts__contracts_approval_policies_cte as (
     select
@@ -3154,7 +3183,12 @@ feature_metric_union as (
     union all
 
     select *
-    from contracts__contracts_multiple_signatories_cte
+    from contracts__contracts_multiple_signatories_adoption_cte
+
+    union all
+
+    select *
+    from contracts__contracts_multiple_signatories_enablement_cte
 
     union all
 

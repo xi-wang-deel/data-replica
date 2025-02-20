@@ -990,6 +990,22 @@ contractors__count_orgs_w_mass_line_item_uploads_30_d as (
     group by all
 ),
 
+contracts__count_orgs_w_multiple_signatories_toggle as (
+    select
+        org.reporting_date::date as start_date,
+        org.reporting_date::date as end_date,
+        org.organization_id,
+        'contracts' as feature_category,
+        'contracts_multiple_signatories_enablement' as feature_name,
+        'count_orgs_w_multiple_signatories_toggle' as metric_name,
+        1 as metric_result
+    from daily_organization_spine as org
+        inner join {{ ref('stg_deel_public__organizations') }} as p
+            on org.organization_id = p.organization_id
+    where lower(p.multiple_signatures) in ('required', 'optional')
+    group by all
+),
+
 on__background_checks_types_last_3_contracts as (
 -- CTE for all different contract types adoption only taking into account eligible contracts
     select
@@ -1849,6 +1865,10 @@ organization_feature_union as ( -- Union all organization feature CTE's into one
 
     select *
     from hr__count_org_chart_usage_30d
+
+    union all
+    select *
+    from contracts__count_orgs_w_multiple_signatories_toggle
 
 ),
 

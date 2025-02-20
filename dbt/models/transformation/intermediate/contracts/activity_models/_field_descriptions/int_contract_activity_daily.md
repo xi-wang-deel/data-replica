@@ -185,3 +185,7 @@ Shows the Deel Hiring LE for Shield (Deel INC) and EOR, shows the client hiring 
 {% docs int_contract_activity_daily__has_ic_health_insurance_on_date %}
 Shows true if the ic health insurance is active for the contract on the analyzed date
 {% enddocs %}
+
+{% docs int_contract_activity_daily__has_multiple_signatories %}
+Shows true if the contract was created with multiple client signatories. This is currently an ic only feature.
+{% enddocs %}
