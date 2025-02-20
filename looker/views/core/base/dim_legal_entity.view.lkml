@@ -208,6 +208,12 @@ view: dim_legal_entity {
     sql: ${TABLE}.industry ;;
   }
 
+  dimension: user_provided_industry {
+    description: "User-provided industry name if not in the default list."
+    type: string
+    sql: ${TABLE}.user_provided_industry ;;
+  }
+
   dimension: industry_category {
     description: "Category of the industry selection. 'industry not listed' means the industry was not found in the predefined list."
     type: string
