@@ -102,7 +102,7 @@ class TypeformOperator(BaseOperator):
             }
             count = 0
             while count != 1:
-                data = self.hook.get(endpoint=endpoint, params=params, data_keypath="items")
+                data = self.hook.get(endpoint=endpoint, params=params, actual_data_keypath="items")
                 if not data.get("total_items") or int(data.get("total_items")) == 0:
                     break
                 items = data.get("items")
@@ -136,7 +136,7 @@ class TypeformOperator(BaseOperator):
         for endpoint in self.endpoints:
             endpoint = f"forms/{endpoint}"
             data = self.hook.get(endpoint=endpoint, data_keypath="fields")
-            merged_data.append(data)
+            merged_data += data
 
         csv_headers = list({key for dat in merged_data for key in dat.keys()})
 

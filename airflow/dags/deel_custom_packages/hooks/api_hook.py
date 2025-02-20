@@ -3,6 +3,7 @@ from datetime import datetime
 from deel_custom_packages.utils.api_utils import log_api_metadata, resolve_nested_key
 from requests.auth import AuthBase
 from requests.exceptions import RequestException
+import inspect
 import itertools
 import requests
 import time
@@ -67,13 +68,19 @@ class BaseApiHook(BaseHook):
         while retries < self.max_retries:
             try:
                 request_started_at = datetime.now()
-                response = self.session.request(method, url, auth=self.auth, headers=self.headers, **kwargs)
+                request_params = inspect.signature(self.session.request).parameters
+                request_kwargs = {k: v for k, v in kwargs.items() if k in request_params}
+                response = self.session.request(method, url, auth=self.auth, headers=self.headers, **request_kwargs)
                 request_ended_at = datetime.now()
 
                 if output_type == "json":
                     json_response = response.json()
                     data = resolve_nested_key(json_response, data_keypath)
-                    num_rows = len(data)
+                    if kwargs.get("actual_data_keypath"):
+                        actual_data = resolve_nested_key(json_response, kwargs.get("actual_data_keypath"))
+                        num_rows = len(actual_data)
+                    else:
+                        num_rows = len(data)
                 elif output_type == "text":
                     data, data_copy = itertools.tee(response.iter_lines(decode_unicode=True))
                     num_rows = sum(1 for _ in data_copy)
