@@ -68,6 +68,7 @@ include: "/looker/views/core/*/*dim_shareholders.view.lkml"
 include: "/looker/views/core/*/*dim_user.view.lkml"
 include: "/looker/views/core/*/*dim_feedbacks.view.lkml"
 include: "/looker/views/core/*/*dim_child_invoices.view.lkml"
+include: "/looker/views/core/*/*fact_invoice_line_item.view.lkml"
 include: "/looker/views/core/utilities/*/*dim_country.view.lkml"
 include: "/looker/views/core/utilities/*/*dim_date.view.lkml"
 
@@ -720,6 +721,15 @@ explore: child_invoices {
     relationship: many_to_one
     sql_on: ${child_invoices.recipient_legal_entity_id} = ${recipient_legal_entity_details.legal_entity_id} ;;
   }
+
+  join: fact_invoice_line_item {
+    view_label: "Invoice Line Items"
+    from: fact_invoice_line_item
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${child_invoices.invoice_id} = ${fact_invoice_line_item.invoice_id} ;;
+  }
+
 }
 
 explore: fact_payment_requests {
