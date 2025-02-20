@@ -80,7 +80,7 @@ view: +fact_deel_engage_assignments {
     label: "Count distinct - Users with Assignments"
     sql: ${user_id} ;;
     drill_fields: [detail*]
-    description: "One user can have multiple worker ids attached to t hem. Every company id corresponds to a separate company the user might have an account to."
+    description: "One user can have multiple worker ids attached to them. Every company id corresponds to a separate company the user might have an account to."
   }
 
   measure: assignments_per_worker {
@@ -90,6 +90,14 @@ view: +fact_deel_engage_assignments {
     sql: ${count_distinct_assignment_id} / ${count_distinct_company_user_id_with_assignment} ;;
     drill_fields: [detail*]
     description: "Average assignments per Worker"
+  }
+
+  measure: total_count_of_assignments {
+    type: count
+    label: "Count - Assignments"
+    sql: ${assignment_id} ;;
+    drill_fields: [detail*]
+    description: "Count of Assignments"
   }
 
 #}

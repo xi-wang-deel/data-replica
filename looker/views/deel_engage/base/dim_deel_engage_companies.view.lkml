@@ -79,7 +79,6 @@ view: dim_deel_engage_companies {
   }
 
   dimension_group: created_at {
-    group_label: "Timestamps"
     type: time
     timeframes: [
       raw,
@@ -125,7 +124,7 @@ view: dim_deel_engage_companies {
   }
 
   dimension_group: first_assignment_created {
-    group_label: "Timestamps"
+    group_label: "First Assignment Timestamp"
     type: time
     timeframes: [
       raw,
@@ -147,7 +146,7 @@ view: dim_deel_engage_companies {
   }
 
   dimension_group: first_career_assignment_at {
-    group_label: "Timestamps"
+    group_label: "First Career Assignment Timestamp"
     type: time
     timeframes: [
       raw,
@@ -163,7 +162,7 @@ view: dim_deel_engage_companies {
   }
 
   dimension_group: first_goal_assignment_at {
-    group_label: "Timestamps"
+    group_label: "First Goal Assignment Timestamp"
     type: time
     timeframes: [
       raw,
@@ -179,7 +178,7 @@ view: dim_deel_engage_companies {
   }
 
   dimension_group: first_journey_assignment_at {
-    group_label: "Timestamps"
+    group_label: "First Journey Assignment Timestamp"
     type: time
     timeframes: [
       raw,
@@ -195,7 +194,7 @@ view: dim_deel_engage_companies {
   }
 
   dimension_group: first_survey_assignment_at {
-    group_label: "Timestamps"
+    group_label: "First Survey Assignment Timestamp"
     type: time
     timeframes: [
       raw,
@@ -210,8 +209,24 @@ view: dim_deel_engage_companies {
     description: "First survey assignment timestamp created by the organization"
   }
 
+  dimension_group: first_review_assignment_at {
+    group_label: "First Review Assignment Timestamp"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_review_assignment_at ;;
+    description: "First review assignment timestamp created by the organization"
+  }
+
   dimension_group: fiftieth_assignment_at {
-    group_label: "Timestamps"
+    group_label: "50th Assignment Timestamp"
     type: time
     timeframes: [
       raw,
@@ -227,7 +242,7 @@ view: dim_deel_engage_companies {
   }
 
   dimension_group: tenth_assignment_at {
-    group_label: "Timestamps"
+    group_label: "10th Assignment Timestamp"
     type: time
     timeframes: [
       raw,
@@ -240,6 +255,62 @@ view: dim_deel_engage_companies {
     ]
     sql: ${TABLE}.tenth_assignment_at ;;
     description: "The tenth (10th) assignment timestamp created by the organization"
+  }
+
+  dimension_group: engage_enabled {
+    group_label: "Engage Enabled Timestamp"
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.engage_enabled_date ;;
+    description: "The date when the organization was engage enabled during the onboarding process in Gainsight"
+  }
+
+  dimension: days_to_first_goal_assignment {
+    label: "Days to First Goal Assignment"
+    type: number
+    sql: ${TABLE}.days_to_first_goal_assignment ;;
+    description: "The number of days from engage enabled to the first goal assignment"
+  }
+
+  dimension: days_to_first_journey_assignment {
+    label: "Days to First Journey Assignment"
+    type: number
+    sql: ${TABLE}.days_to_first_journ_assignment ;;
+    description: "The number of days from engage enabled to the first journey assignment"
+  }
+
+  dimension: days_to_first_review_assignment {
+    label: "Days to First Review Assignment"
+    type: number
+    sql: ${TABLE}.days_to_first_review_assignment ;;
+    description: "The number of days from engage enabled to the first review assignment"
+  }
+
+  dimension: days_to_first_survey_assignment {
+    label: "Days to First Survey Assignment"
+    type: number
+    sql: ${TABLE}.days_to_first_survey_assignment ;;
+    description: "The number of days from engage enabled to the first survey assignment"
+  }
+
+  dimension: days_to_first_assignment {
+    label: "Days to First Goal Assignment"
+    type: number
+    sql: ${TABLE}.days_to_first_assignment ;;
+    description: "The number of days from engage enabled to the first goal assignment"
+  }
+
+  dimension: days_to_first_career_assignment {
+    label: "Days to First Career Assignment"
+    type: number
+    sql: ${TABLE}.days_to_first_career_assignment ;;
+    description: "The number of days from engage enabled to the first career assignment"
   }
 
 #}
