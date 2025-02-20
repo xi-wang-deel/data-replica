@@ -21,6 +21,8 @@ with final as (
         -- Timestamps
         -- Semi-structured data
     from {{ source('deel_treasury', 'reconciliation_transaction_tags') }}
+    where
+        _fivetran_deleted = false
 )
 
 select *

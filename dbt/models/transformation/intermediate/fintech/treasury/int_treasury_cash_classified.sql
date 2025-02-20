@@ -228,17 +228,18 @@ classified_tms_transactions_joined as ( /* create new fields to classify all fin
                 t.is_account_cash_pooling and t.type in ('Interest')
                 then concat('financial_account | financial | cash_pooling | cash_pooling_', t.cash_pooling_bank, ' | not_aplicable')
 
-            when t.is_account_paygroup and t.is_account_paygroup_eor then 'financial_account | paygroup | paygroup | paygroup_eor | not_aplicable'
-            when t.is_account_paygroup and t.is_account_paygroup_gp then 'financial_account | paygroup | paygroup | paygroup_gp | not_aplicable'
-            when
-                t.is_account_paygroup and t.is_account_paygroup_corporate
-                then 'financial_account | paygroup | paygroup | paygroup_corporate | not_aplicable'
             when t.is_account_paygroup and t.is_account_paygroup_iws then 'financial_account | paygroup | paygroup | paygroup_iws | not_aplicable'
             when
                 t.is_account_paygroup and t.is_account_paygroup_astute
                 then 'financial_account | paygroup | paygroup | paygroup_astute | not_aplicable'
             when t.is_account_paygroup and t.is_account_paygroup_mps then 'financial_account | paygroup | paygroup | paygroup_mps | not_aplicable'
+            when t.is_account_paygroup and t.is_account_paygroup_eor then 'financial_account | paygroup | paygroup | paygroup_eor | not_aplicable'
+            when t.is_account_paygroup and t.is_account_paygroup_gp then 'financial_account | paygroup | paygroup | paygroup_gp | not_aplicable'
+            when
+                t.is_account_paygroup and t.is_account_paygroup_corporate
+                then 'financial_account | paygroup | paygroup | paygroup_corporate | not_aplicable'
             when t.is_account_paygroup then 'financial_account | paygroup | paygroup | paygroup | not_aplicable'
+            when t.is_account_hofy then 'financial_account | hofy | hofy | hofy | not_aplicable'
 
             when t.is_subledger_account then 'financial_account | subledger | subledger | subledger | not_aplicable'
             when
@@ -248,10 +249,6 @@ classified_tms_transactions_joined as ( /* create new fields to classify all fin
             when t.is_account_deel_emp_internal then 'financial_account | others | internal_employees | internal_employees | not_aplicable'
             when t.is_account_mobility then 'financial_account | others | mobility | mobility | not_aplicable'
             when t.is_account_deposit_refund and t.direction = 'OUTGOING' then 'financial_account | refund | deposit_refund | deposit_refund | others'
-
-            when
-                coalesce(t.is_reconciled, false) = false or t.reconciliation_id is null
-                then 'deel_platform_type | not_reconciled | not_reconciled | not_reconciled | not_aplicable'
             when
                 t.deel_platform_type in ('Invoice', 'InvoicePaymentTransaction') and bi.invoice_type like '%deposit%'
                 then concat('deel_platform_type | funding | deposit | deposit_', bi.invoice_contract_type, ' | ', bi.invoice_contract_type)
@@ -294,19 +291,30 @@ classified_tms_transactions_joined as ( /* create new fields to classify all fin
             when t.is_tms_tags_stock_options then 'reconciliation_tags | financial | stock | stock | not_aplicable'
             when t.is_tms_tags_refund then 'reconciliation_tags | refund | refund | refund | others'
             when t.is_tms_tags_ap then 'reconciliation_tags | financial | account_payable | account_payable | not_aplicable'
-            when t.is_tms_tags_eor_gp_ap_others_payin then 'reconciliation_tags | others | others | eor_gp_ap_others | others'
-            when t.is_tms_tags_eor_gp_ap_others_payout then 'reconciliation_tags | others | others | eor_gp_ap_others | others'
+            when t.is_tms_tags_income_sublease then 'reconciliation_tags | others | others | income_sublease | not_aplicable'
+            when t.is_tms_tags_capital_round then 'reconciliation_tags | others | others | capital_round | not_aplicable'
+            when t.is_tms_tags_others_payin or t.is_tms_tags_others_payout then 'reconciliation_tags | others | others | others | others'
 
+            /*payslips not eor and gp*/
+            when t.deel_platform_type in ('Payslip') and (fp.contract_type_main not in ('gp', 'eor') or fp.contract_type_main is null)
+                then concat('deel_platform_type | others | others | others_', replace(lower(t.deel_platform_type), ' ', '_'), ' | others') -- usually null 0 cases where it's not gp or eor, but adding as redundancy
+
+            /*not defined deel platform type*/
+            when
+                t.direction = 'OUTGOING' and t.is_reconciled = true and t.deel_platform_type not in ('Payslip', 'Withdrawal')
+                then concat('deel_platform_type | others | others | others_', replace(lower(t.deel_platform_type), ' ', '_'), ' | others')
             when
                 t.deel_platform_type not in ('Invoice', 'InvoicePaymentTransaction')
                 then concat('deel_platform_type | others | others | others_', replace(lower(t.deel_platform_type), ' ', '_'), ' | others')
-            when t.is_tms_tags_others_payin or t.is_tms_tags_others_payout then 'reconciliation_tags | others | others | others | others'
-            when t.deel_platform_type is null then 'deel_platform_type | others | others| null_deel_platform_type | others'
+
+
+            /*reconciled without deel platform type*/
+            when t.is_reconciled = true and t.deel_platform_type is null then 'deel_platform_type | others | others| null_deel_platform_type | others'
+
+            /*not reconciled*/
             when
-                t.direction = 'OUTGOING' and t.is_reconciled = true and t.deel_platform_type not in ('Payslip', 'Withdrawal')
-                then concat('deel_platform_type | others | others_', replace(lower(t.deel_platform_type), ' ', '_'), ' | others')
-            when t.deel_platform_type in ('Payslip') and (fp.contract_type_main not in ('gp', 'eor') or fp.contract_type_main is null)
-                then concat('deel_platform_type | others | others | others_', replace(lower(t.deel_platform_type), ' ', '_'), ' | others') -- usually null 0 cases where it's not gp or eor, but adding as redundancy
+                coalesce(t.is_reconciled, false) = false or t.reconciliation_id is null
+                then 'deel_platform_type | not_reconciled | not_reconciled | not_reconciled | not_aplicable'
         end as full_cash_category,
 
         trim(split_part(full_cash_category, '|', 2)) as cash_category_l1,
