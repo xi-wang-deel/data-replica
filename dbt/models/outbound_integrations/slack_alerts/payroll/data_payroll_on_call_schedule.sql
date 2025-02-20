@@ -10,7 +10,7 @@
 with final as (
     select
         '<@' || slack_user_id || '>' as assignee,
-        '<@S058869LEKE>' as slack_group_id,
+        '<!subteam^S058869LEKE|data-team-payroll>' as slack_group_id,
         max(week_start_date) as week_start_date,
         max(week_end_date) as week_end_date
     from {{ ref('data_payroll_oncall_schedule') }} --seed file
