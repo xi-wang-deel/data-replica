@@ -19,11 +19,20 @@ benefits_flags as (
         boolor_agg(client_selected_provider_id is not null and benefit_type = 'LIFE_INSURANCE') as is_life_benefit_offered,
         boolor_agg(client_selected_provider_id is not null and benefit_type = 'PENSION') as is_pension_benefit_offered,
         boolor_agg(client_selected_provider_id is not null and benefit_type = 'MEAL_VOUCHER') as is_meal_voucher_offered,
+        boolor_agg(client_selected_provider_id is not null and benefit_type = 'FERTILITY') as is_fertility_benefit_offered,
+        boolor_agg(client_selected_provider_id is not null and benefit_type = 'MENTAL_HEALTH') as is_mental_health_benefit_offered,
         boolor_agg(status = 'ENROLLED' and benefit_type = 'HEALTHCARE') as is_enrolled_to_healthcare_benefit,
         boolor_agg(status = 'ENROLLED' and benefit_type = 'LIFE_INSURANCE') as is_enrolled_to_life_benefit,
         boolor_agg(status = 'ENROLLED' and benefit_type = 'PENSION') as is_enrolled_to_pension_benefit,
         boolor_agg(status = 'ENROLLED' and benefit_type = 'MEAL_VOUCHER') as is_enrolled_to_meal_voucher_benefit,
-        boolor_agg(is_benefit_mandatory = true) as is_benefit_mandatory
+        boolor_agg(status = 'ENROLLED' and benefit_type = 'FERTILITY') as is_enrolled_to_fertility_benefit,
+        boolor_agg(status = 'ENROLLED' and benefit_type = 'MENTAL_HEALTH') as is_enrolled_to_mental_health_benefit,
+        boolor_agg(is_benefit_mandatory = true and benefit_type = 'HEALTHCARE') as is_healthcare_benefit_mandatory,
+        boolor_agg(is_benefit_mandatory = true and benefit_type = 'LIFE_INSURANCE') as is_life_benefit_mandatory,
+        boolor_agg(is_benefit_mandatory = true and benefit_type = 'PENSION') as is_pension_benefit_mandatory,
+        boolor_agg(is_benefit_mandatory = true and benefit_type = 'MEAL_VOUCHER') as is_meal_voucher_benefit_mandatory,
+        boolor_agg(is_benefit_mandatory = true and benefit_type = 'FERTILITY') as is_fertility_benefit_mandatory,
+        boolor_agg(is_benefit_mandatory = true and benefit_type = 'MENTAL_HEALTH') as is_mental_health_benefit_mandatory
     from {{ ref('int_ba_benefits') }}
     group by 1
 ),
@@ -111,11 +120,20 @@ final as (
         bf.is_life_benefit_offered,
         bf.is_pension_benefit_offered,
         bf.is_meal_voucher_offered,
+        bf.is_fertility_benefit_offered,
+        bf.is_mental_health_benefit_offered,
         bf.is_enrolled_to_healthcare_benefit,
         bf.is_enrolled_to_life_benefit,
         bf.is_enrolled_to_pension_benefit,
         bf.is_enrolled_to_meal_voucher_benefit,
-        bf.is_benefit_mandatory,
+        bf.is_enrolled_to_fertility_benefit,
+        bf.is_enrolled_to_mental_health_benefit,
+        bf.is_healthcare_benefit_mandatory,
+        bf.is_life_benefit_mandatory,
+        bf.is_pension_benefit_mandatory,
+        bf.is_meal_voucher_benefit_mandatory,
+        bf.is_fertility_benefit_mandatory,
+        bf.is_mental_health_benefit_mandatory,
 
         -- SOW fields; Exclude those that are already in int_eor_contracts, as we only want the "miscellaneous" fields
         case

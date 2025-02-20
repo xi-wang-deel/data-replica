@@ -1,3 +1,5 @@
+# dim_eor_contracts
+
 {% docs dim_eor_contracts__unique_key %}
 Unique key
 {% enddocs %}
@@ -386,6 +388,14 @@ Flag (T/F) indicating if pension benefit was ever offered to an employee
 Flag (T/F) indicating if meal voucher benefit was ever offered to an employee
 {% enddocs %}
 
+{% docs dim_eor_contracts__is_fertility_benefit_offered %}
+Flag (T/F) indicating if fertility benefit was ever offered to an employee
+{% enddocs %}
+
+{% docs dim_eor_contracts__is_mental_health_benefit_offered %}
+Flag (T/F) indicating if mental health benefit was ever offered to an employee
+{% enddocs %}
+
 {% docs dim_eor_contracts__holidays_per_ea %}
 Number of holidays in a year allowable for the contract. 
 {% enddocs %}
@@ -500,6 +510,38 @@ Flag (T/F) indicating if employee is currently enrolled to a meal voucher benefi
 
 {% docs dim_eor_contracts__is_enrolled_to_pension_benefit %}
 Flag (T/F) indicating if employee is currently enrolled to a pension benefit
+{% enddocs %}
+
+{% docs dim_eor_contracts__is_enrolled_to_mental_health_benefit %}
+Flag (T/F) indicating if employee is currently enrolled to a mental health benefit
+{% enddocs %}
+
+{% docs dim_eor_contracts__is_enrolled_to_fertility_benefit %}
+Flag (T/F) indicating if employee is currently enrolled to a fertility benefit
+{% enddocs %}
+
+{% docs dim_eor_contracts__is_healthcare_benefit_mandatory %}
+Flag (T/F) indicating if healthcare benefit is mandatory for the employee
+{% enddocs %}
+
+{% docs dim_eor_contracts__is_life_benefit_mandatory %}
+Flag (T/F) indicating if life insurance benefit is mandatory for the employee
+{% enddocs %}
+
+{% docs dim_eor_contracts__is_pension_benefit_mandatory %}
+Flag (T/F) indicating if pension benefit is mandatory for the employee
+{% enddocs %}
+
+{% docs dim_eor_contracts__is_meal_voucher_benefit_mandatory %}
+Flag (T/F) indicating if meal voucher benefit is mandatory for the employee
+{% enddocs %}
+
+{% docs dim_eor_contracts__is_fertility_benefit_mandatory %}
+Flag (T/F) indicating if fertility benefit is mandatory for the employee
+{% enddocs %}
+
+{% docs dim_eor_contracts__is_mental_health_benefit_mandatory %}
+Flag (T/F) indicating if mental health benefit is mandatory for the employee
 {% enddocs %}
 
 {% docs dim_eor_contracts__is_i9_section_2_approved %}
