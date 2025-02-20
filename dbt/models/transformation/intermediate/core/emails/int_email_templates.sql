@@ -6,28 +6,34 @@
     tags = ['daily', 'emails']
 ) }}
 
-with public_templates as (
-    select *
-    from {{ ref('stg_deel_public__email_templates') }}
-    qualify row_number() over (partition by template_name order by created_at desc) = 1
-),
+with final as (
 
-final as (
     select
-        pub.email_template_id as template_id,
-        pub.created_at,
-        pub.template_name,
-        pub.description as subject,
-        pub.description,
-        pub.audience,
-        pub.owner_team,
-        pub.is_template_disabled,
-        pub.delete_reason,
-        aws.sendgrid_template_id
-    from
-        public_templates as pub
+        templates.email_template_id as template_id,
+        aws.sendgrid_template_id,
+
+        templates.template_name,
+        templates.description as subject,
+        templates.description,
+        templates.audience,
+        templates.owner_team,
+        templates.criticality,
+        templates.event_action,
+        templates.delete_reason,
+
+        templates.is_template_disabled,
+        templates.is_actionable,
+        templates.is_mandatory,
+        templates.has_sensitive_information,
+
+        templates.created_at,
+        templates.updated_at,
+        templates.deleted_at
+
+    from {{ ref('stg_deel_public__email_templates') }} as templates
         left join {{ ref('stg_aws_email_templates') }} as aws
-            on pub.template_name = aws.template_name
+            on templates.template_name = aws.template_name
+
 )
 
 select *

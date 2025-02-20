@@ -10,7 +10,8 @@ models:
       The model will not adjust itself dynamically for new event types!
     columns:
       - name: email_id
-        description: "Primary key - the unique identifier for every email"
+        description: |
+          {{ doc("int_emails__email_id") }}
         data_tests:
           - not_null
           - unique
@@ -18,3 +19,47 @@ models:
       - name: is_test_email
         description: |
           {{ doc("fact_emails__is_test_email") }}
+
+      - name: email_template_name
+        description: |
+          {{ doc("stg_deel_public__email_templates__template_name") }}
+
+      - name: email_template_description
+        description: |
+          {{ doc("stg_deel_public__email_templates__description") }}
+
+      - name: email_template_audience
+        description: |
+          {{ doc("stg_deel_public__email_templates__audience") }}
+
+      - name: email_template_owner_team
+        description: |
+          {{ doc("stg_deel_public__email_templates__owner_team") }}
+
+      - name: criticality
+        description: |
+          {{ doc("stg_deel_public__email_templates__criticality") }}
+
+      - name: event_action
+        description: |
+          {{ doc("stg_deel_public__email_templates__event_action") }}
+
+      - name: email_template_delete_reason
+        description: |
+          {{ doc("stg_deel_public__email_templates__delete_reason") }}
+
+      - name: is_template_disabled
+        description: |
+          {{ doc("stg_deel_public__email_templates__is_template_disabled") }}
+
+      - name: is_actionable
+        description: |
+          {{ doc("stg_deel_public__email_templates__is_actionable") }}
+
+      - name: is_mandatory
+        description: |
+          {{ doc("stg_deel_public__email_templates__is_mandatory") }}
+
+      - name: has_sensitive_information
+        description: |
+          {{ doc("stg_deel_public__email_templates__has_sensitive_information") }}

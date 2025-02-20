@@ -1,13 +1,80 @@
 version: 2
 
 models:
-    - name: int_email_templates
-      config:
-        group: data_platform
-      columns:
+  - name: int_email_templates
+    config:
+      group: data_platform
+    description: |
+      Stores email templates available in Notifications Manager of Deel Admin.
+
+    columns:
       - name: template_id
         description: |
-          {{ doc("int_email_templates__template_id") }}
+          {{ doc("stg_deel_public__email_templates__email_template_id") }}
         data_tests:
-          - unique
           - not_null
+          - unique
+
+      - name: email_template_group_id
+        description: |
+          {{ doc("stg_deel_public__email_templates__email_template_group_id") }}
+
+      - name: template_name
+        description: |
+          {{ doc("stg_deel_public__email_templates__template_name") }}
+
+      - name: subject
+        description: |
+          {{ doc("stg_deel_public__email_templates__description") }}
+      
+      - name: description
+        description: |
+          {{ doc("stg_deel_public__email_templates__description") }}
+
+      - name: audience
+        description: |
+          {{ doc("stg_deel_public__email_templates__audience") }}
+
+      - name: owner_team
+        description: |
+          {{ doc("stg_deel_public__email_templates__owner_team") }}
+
+      - name: criticality
+        description: |
+          {{ doc("stg_deel_public__email_templates__criticality") }}
+
+      - name: event_action
+        description: |
+          {{ doc("stg_deel_public__email_templates__event_action") }}
+
+      - name: delete_reason
+        description: |
+          {{ doc("stg_deel_public__email_templates__delete_reason") }}
+
+      - name: is_template_disabled
+        description: |
+          {{ doc("stg_deel_public__email_templates__is_template_disabled") }}
+
+      - name: is_actionable
+        description: |
+          {{ doc("stg_deel_public__email_templates__is_actionable") }}
+
+      - name: is_mandatory
+        description: |
+          {{ doc("stg_deel_public__email_templates__is_mandatory") }}
+
+      - name: has_sensitive_information
+        description: |
+          {{ doc("stg_deel_public__email_templates__has_sensitive_information") }}
+
+      - name: created_at
+        description: |
+          {{ doc("common_fields__created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("common_fields__updated_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("common_fields__deleted_at") }}
