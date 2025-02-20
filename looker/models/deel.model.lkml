@@ -627,7 +627,7 @@ explore: child_invoices {
     from: dim_organization
     type: left_outer
     relationship: many_to_one
-    sql_on: ${parent_invoices.organization_id} = ${organization.id} ;;
+    sql_on: ${child_invoices.organization_id} = ${organization.id} ;;
   }
 
   join: account_owner {
