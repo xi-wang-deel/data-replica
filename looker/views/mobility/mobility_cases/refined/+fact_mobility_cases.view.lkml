@@ -48,6 +48,16 @@ view: +fact_mobility_cases {
     description: "Boolean for if the new case has the same type as the current one"
   }
 
+  dimension: case_id_with_link {
+    type: string
+    sql: ${case_id} ;;
+    link: {
+      label: "Case Link"
+      url: "https://admin.deel.network/mobility/case-management/cases/{{ value }}"
+    }
+    description: "Case Id with Link to the case in admin"
+  }
+
   dimension: case_link {
     type: string
     sql: concat('https://admin.deel.network/mobility/case-management/cases/', ${case_id}) ;;

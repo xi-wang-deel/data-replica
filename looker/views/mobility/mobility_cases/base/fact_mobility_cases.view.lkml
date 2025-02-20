@@ -43,6 +43,10 @@ view: fact_mobility_cases {
   dimension: case_id {
     type: string
     sql: ${TABLE}.case_id ;;
+    link: {
+      label: "Case Link"
+      url: "https://admin.deel.network/mobility/case-management/cases/{{ value }}"
+    }
     primary_key: yes
     description: "Unique ID for the record"
   }
