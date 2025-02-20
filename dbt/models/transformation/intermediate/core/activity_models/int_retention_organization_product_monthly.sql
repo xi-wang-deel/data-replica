@@ -164,7 +164,7 @@ enriched_revenue_product as ( -- create lags for nrr and churn
             over (partition by organization_id, business_unit, primary_product_code order by date asc)
             as prev_saas_revenue_activity_type_12m,
 
-        abs(saas_revenue_usd - coalesce(prev_saas_revenue_usd_1mth, prev_saas_revenue_usd_2mth, 0)) as saas_rev_diff,
+        abs(saas_revenue_usd_0m - coalesce(prev_saas_revenue_usd_1mth, prev_saas_revenue_usd_2mth, 0)) as saas_rev_diff,
 
         saas_revenue_activity_type = 'churn' as is_product_churning_end_of_month, -- churning at the end of the analyzed month
         saas_revenue_activity_type in ('churn', 'churned') as is_product_churned_end_of_month, -- churned at the end of the month
