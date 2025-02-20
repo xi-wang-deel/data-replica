@@ -45,8 +45,9 @@ def dagrun_maxdate() -> dict:
     if not dag_bag.import_errors:
         oldest_dagrun_date = {}
         for dag_id, dag in dag_bag.dags.items():
-            schedule_interval = dag.schedule_interval if dag.schedule_interval else None
-            max_date = days_ago(DEFAULT_MAX_DB_ENTRY_AGE_IN_DAYS * (frequency_in_days(schedule_interval) or 0 + 1))
+            dsc = dag.schedule_interval
+            schedule_interval = dsc if dag.schedule_interval and croniter.is_valid(dsc) else None
+            max_date = days_ago(DEFAULT_MAX_DB_ENTRY_AGE_IN_DAYS * (frequency_in_days(schedule_interval) or 0 + 7))
             oldest_dagrun_date[dag_id] = max_date
             catchup = dag.catchup if dag.catchup else False
             start_date = dag.start_date if dag.start_date else max_date

@@ -9,7 +9,7 @@ from airflow import DAG
 from airflow.models.taskinstance import TaskInstance
 
 from sqlalchemy.exc import NoResultFound
-
+from croniter import croniter
 from deel_custom_packages.hooks.airflow_hook import AirflowHook
 
 from deel_custom_packages.utils.snowflake_utils import snowflake_connection
@@ -215,6 +215,8 @@ class AirflowDagInfoUtils():
             return "Manual"
         elif not isinstance(dag_schedule, str):
             return None
+        elif not croniter.is_valid(dag_schedule):
+            return "Invalid"
 
         if dag_schedule.startswith("@"):
             return cd.get_description(
