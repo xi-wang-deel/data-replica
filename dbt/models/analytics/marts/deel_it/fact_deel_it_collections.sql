@@ -53,12 +53,12 @@ with final as (
         shipment_status,
         shipment_type,
         sku,
-        warehouse_name
+        warehouse_name,
 
         -- numerics
 
         -- booleans
-            as from_country_is_core,
+        from_country_is_core,
         is_loaner,
         is_main_hofy_warehouse,
         is_redistribution,
