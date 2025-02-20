@@ -10,13 +10,6 @@ view: deel_hr_activation {
     sql: ${TABLE}."COMPANY_SIZE_SEGMENT" ;;
   }
 
-  dimension: new_existing_client_flag {
-    type: string
-    group_label: "3) Org Data"
-    description: "Existing if a client enabled Deel HR while already being a Deel client."
-    sql: ${TABLE}."NEW_EXISTING_CLIENT_FLAG" ;;
-  }
-
   dimension: current_active_workers {
     type: number
     group_label: "3) Org Data"
@@ -37,10 +30,9 @@ view: deel_hr_activation {
     sql: ${TABLE}."DHR_ENABLED_DATE" ;;
   }
 
-  dimension_group: first_custom_field {
+  dimension: first_custom_field_date {
     group_label: "5) First time using feature dates"
-    type: time
-    timeframes: [raw, time, date, week, month, quarter, year]
+    type: date
     sql: ${TABLE}."FIRST_CUSTOM_FIELD_DATE" ;;
   }
 
@@ -51,38 +43,33 @@ view: deel_hr_activation {
     sql: ${TABLE}."AHA_DATE" ;;
   }
 
-  dimension_group: first_time_off_policy {
+  dimension: first_time_off_policy_date {
     group_label: "5) First time using feature dates"
-    type: time
-    timeframes: [raw, time, date, week, month, quarter, year]
+    type: date
     sql: ${TABLE}."FIRST_TIME_OFF_POLICY_DATE" ;;
   }
 
-  dimension_group: first_time_off_policy_assigned {
+  dimension: first_time_off_policy_assigned_date {
     group_label: "5) First time using feature dates"
-    type: time
-    timeframes: [raw, time, date, week, month, quarter, year]
+    type: date
     sql: ${TABLE}."FIRST_TIME_OFF_POLICY_ASSIGNED_DATE" ;;
   }
 
-  dimension_group: first_time_off_request {
+  dimension: first_time_off_request_date {
     group_label: "5) First time using feature dates"
-    type: time
-    timeframes: [raw, time, date, week, month, quarter, year]
+    type: date
     sql: ${TABLE}."FIRST_TIME_OFF_REQUEST_DATE" ;;
   }
 
-  dimension_group: first_workflow {
+  dimension: first_workflow_date {
     group_label: "5) First time using feature dates"
-    type: time
-    timeframes: [raw, time, date, week, month, quarter, year]
+    type: date
     sql: ${TABLE}."FIRST_WORKFLOW_DATE" ;;
   }
 
-  dimension_group: first_mass_upload {
+  dimension: first_mass_upload_date {
     group_label: "5) First time using feature dates"
-    type: time
-    timeframes: [raw, time, date, week, month, quarter, year]
+    type: date
     sql: ${TABLE}."FIRST_MASS_UPLOAD_DATE" ;;
   }
 
@@ -134,17 +121,9 @@ view: deel_hr_activation {
     sql: ${TABLE}."COUNT_FEATURES_USED" ;;
   }
 
-  dimension: is_all_workforce_in_deel {
-    type: string
-    group_label: "3) Org Data"
-    sql: ${TABLE}."IS_ALL_WORKFORCE_IN_DEEL" ;;
-  }
-
-  dimension_group: largest_termination {
-    type: time
-    timeframes: [raw, date, week, month, quarter, year]
+  dimension: largest_termination_date {
+    type: date
     convert_tz: no
-    datatype: date
     sql: ${TABLE}."LARGEST_TERMINATION_DATE" ;;
   }
 
@@ -156,9 +135,8 @@ view: deel_hr_activation {
     sql: ${TABLE}."LOWER_BOUND_WORKERS" ;;
   }
 
-  dimension_group: org_chart_threshold_reached {
-    type: time
-    timeframes: [raw, time, date, week, month, quarter, year]
+  dimension: org_chart_threshold_reached_date {
+    type: date
     sql: ${TABLE}."ORG_CHART_THRESHOLD_REACHED_DATE" ;;
   }
 
