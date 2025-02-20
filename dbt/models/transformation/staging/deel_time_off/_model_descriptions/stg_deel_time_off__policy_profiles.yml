@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: stg_deel_time_off__policy_profiles
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_time_off.policy_profiles source for downstream data modeling.
+    columns:
+      - name: policy_profile_id
+        data_tests:
+          - unique
+          - not_null
+        description: |
+          {{ doc("stg_deel_time_off__policy_profiles__policy_profile_id") }}
+      
+      - name: employment_id
+        description: |
+          {{ doc("stg_deel_time_off__policy_profiles__employment_id") }}
+      
+      - name: time_off_profile_id
+        description: |
+          {{ doc("stg_deel_time_off__policy_profiles__time_off_profile_id") }}
+      
+      - name: policy_id
+        description: |
+          {{ doc("stg_deel_time_off__policy_profiles__policy_id") }}

@@ -2,7 +2,7 @@ version: 2
 
 sources:
   - name: deel_time_off
-    database: RAW
+    database: raw
     tables:
       - name: approval_rules
       - name: events
@@ -16,3 +16,4 @@ sources:
       - name: policy_worker_types
       - name: employments
       - name: policy_adopter_exceptions
+      - name: policy_profiles
