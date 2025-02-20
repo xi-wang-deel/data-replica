@@ -47,6 +47,7 @@ cs_onboarding as (
         co.organization_id,
         co.entity_id,
         co.success_plan_type,
+        co.success_plan_status,
         co.activated_contracts,
         coalesce(co.success_plan_location, co.success_plan_country) as coalesced_success_plan_country,
         coalesce(co.location_code, co.country_code) as coalesced_country_code,
@@ -72,6 +73,7 @@ final as (
         co.organization_id,
         co.entity_id,
         co.success_plan_type,
+        co.success_plan_status,
         co.coalesced_success_plan_country,
         co.coalesced_country_code,
         co.coalesced_onboarding_quantity,
@@ -94,11 +96,7 @@ final as (
             when (co.coalesced_onboarding_quantity - co.activated_contracts) < 0 then 0
             else co.coalesced_onboarding_quantity - co.activated_contracts
         end as adjusted_quantity,
-        case
-            when co.success_plan_type = 'GP' or co.success_plan_type = 'EOR'
-                then coalesce(adjusted_quantity > 0, false)
-            else (co.coalesced_onboarding_quantity > 0 and co.activated_contracts = 0)
-        end as is_new_entity
+        coalesce(co.success_plan_status in ('Not Started Yet', 'Planned', 'In Progress'), false) as is_new_entity
     from cs_onboarding as co
         left join {{ ref('dim_country') }} as dc
             on co.coalesced_success_plan_country = dc.name
