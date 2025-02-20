@@ -592,6 +592,13 @@
     description: "Confirming all internal handovers are completed."
   }
 
+  dimension: employees_onboarding_status {
+    group_label: "Success Plan Dimensions"
+    type: string
+    sql: ${TABLE}.employees_onboarding_status ;;
+    description: "Onboarding status for the employees included in the success plan."
+  }
+
   dimension: onboarding_complexity_score {
     group_label: "Success Plan Dimensions"
     type: number
