@@ -400,6 +400,13 @@ view: dim_employee_contract_additional_info {
     sql: ${TABLE}."AHV_NUMBER";;
   }
 
+  dimension: ppsn {
+    type:  string
+    group_label: "Ireland Specific fields"
+    sql: ${TABLE}."PPSN";;
+    description: "Ireland-specific - Personal Public Service Number (PPSN)"
+  }
+
   dimension: years_in_same_position {
     type: string
     label: "Years of Experience"

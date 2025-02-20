@@ -241,3 +241,7 @@ models:
       - name: has_medical_disability
         description: |
           {{ doc("dim_employee_contract_additional_info__has_medical_disability") }}
+
+      - name: ppsn_number
+        description: |
+          {{ doc("dim_employee_contract_additional_info__ppsn") }}

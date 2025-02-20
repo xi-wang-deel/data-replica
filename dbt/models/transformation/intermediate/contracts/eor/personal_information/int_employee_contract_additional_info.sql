@@ -128,7 +128,8 @@ final as (
         smc.has_opted_in_spain_medical_check,
         c.data['additionalInfo']['haveInsurance']::varchar as has_health_insurance_provider,
         c.data['additionalInfo']['codemNumber']::varchar as codem_number,
-        c.data['additionalInfo']['bankAccountApplication']::varchar as salary_account_in_uruguay_status
+        c.data['additionalInfo']['bankAccountApplication']::varchar as salary_account_in_uruguay_status,
+        c.data['additionalInfo']['PPSN']::varchar as ppsn
 
 
     from

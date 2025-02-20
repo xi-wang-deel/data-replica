@@ -35,3 +35,7 @@ Field linked to the additional details question "Will you require a salary accou
 {% docs dim_employee_contract_additional_info__has_medical_disability %}
 Spain-specific field indicating the presence of Medical Disability
 {% enddocs %}
+
+{% docs dim_employee_contract_additional_info__ppsn %}
+Ireland-specific - Personal Public Service Number (PPSN)
+{% enddocs %}
