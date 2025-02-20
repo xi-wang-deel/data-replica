@@ -26,6 +26,10 @@ models:
         description: |
           {{ doc("stg_deel_public__contract__contractor_profile_id") }}
 
+      - name: payment_provider
+        description: |
+          {{ doc("int_payment_issues__payment_provider") }}
+
       - name: payment_currency
         description: |
           {{ doc("int_payment_issues__payment_currency") }}

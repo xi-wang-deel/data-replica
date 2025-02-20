@@ -24,6 +24,7 @@ select
     recall_status,
     payment_status,
     payment_currency,
+    payment_provider,
     recall_currency,
     provisional_credit_in_currency,
     provisional_credit_out_currency,

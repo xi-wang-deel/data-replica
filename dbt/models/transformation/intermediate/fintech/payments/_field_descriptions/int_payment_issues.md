@@ -1,5 +1,9 @@
 # int_payment_issues
 
+{% docs int_payment_issues__payment_provider %}
+Provider of the payment that originated the issue
+{% enddocs %}
+
 {% docs int_payment_issues__payment_currency %}
 Currency of the payment that originated the issue
 {% enddocs %}

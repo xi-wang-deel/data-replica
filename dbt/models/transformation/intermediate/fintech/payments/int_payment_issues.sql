@@ -25,6 +25,7 @@ payments as (
         p.created_at as payment_created_at,
         p.status as payment_status,
         p.amount as payment_amount,
+        p.provider,
         p.currency,
         p.amount / c.fx_rate as payment_amount_usd
     from {{ ref('base_deel_payments__payment') }} as p
@@ -87,6 +88,7 @@ final as (
         payment_issues.recall_status,
         payments.payment_status,
         payments.currency as payment_currency,
+        payments.provider as payment_provider,
         recalls.currency as recall_currency,
         prov_credit_in.currency as provisional_credit_in_currency,
         prov_credit_out.currency as provisional_credit_out_currency,
