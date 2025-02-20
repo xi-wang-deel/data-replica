@@ -1,8 +1,9 @@
+-- int_email_event_stats.sql
+
 {{ config(
-    materialized = "table",
-    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "platform",
-    tags = ["daily", "emails"]
+    materialized = 'table',
+    schema = 'platform',
+    tags = ['daily', 'emails']
 ) }}
 
 select
@@ -23,7 +24,7 @@ select
     aws.email_bounced_at,
     aws.email_rendering_failure_at,
     aws.email_complaint_at
-from {{ ref('stg_aws_email_event_stats') }} aws
+from {{ ref('stg_aws_email_event_stats') }} as aws
 
 union all
 
@@ -45,7 +46,7 @@ select
     sd.email_bounced_at,
     null as email_rendering_failure_at,
     null as email_complaint_at
-from {{ ref('stg_sendgrid_email_event_stats') }} sd
+from {{ ref('stg_sendgrid_email_event_stats') }} as sd
 
 union all
 
@@ -67,7 +68,7 @@ select
     hb.email_bounced_at,
     null as email_rendering_failure_at,
     null as email_complaint_at
-from {{ ref('stg_hubspot_email_event_stats') }} hb
+from {{ ref('stg_hubspot_email_event_stats') }} as hb
 
 union all
 
@@ -89,5 +90,4 @@ select
     oe.email_bounced_at,
     null as email_rendering_failure_at,
     null as email_complaint_at
-from {{ ref('stg_outreach_email_event_stats') }} oe
-
+from {{ ref('stg_outreach_email_event_stats') }} as oe

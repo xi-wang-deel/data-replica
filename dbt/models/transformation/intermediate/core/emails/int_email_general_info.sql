@@ -1,8 +1,9 @@
+-- int_email_general_info.sql
+
 {{ config(
-    materialized = "table",
-    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "platform",
-    tags = ["daily", "emails"]
+    materialized = 'table',
+    schema = 'platform',
+    tags = ['daily', 'emails']
 ) }}
 
 select
@@ -13,9 +14,9 @@ select
     aws.email_template_name,
     aws.email_subject,
     true as is_transactional, -- all from AWS are transactional
-    email_data['contract_id']::string as email_contract_oid, -- this field is only for AWS emails
-    email_data['org_name']::string as email_organization_name -- this field is only for AWS emails
-from {{ ref('stg_aws_emails') }} aws
+    aws.email_data['contract_id']::string as email_contract_oid, -- this field is only for AWS emails
+    aws.email_data['org_name']::string as email_organization_name -- this field is only for AWS emails
+from {{ ref('stg_aws_emails') }} as aws
 
 union all
 
@@ -29,7 +30,7 @@ select
     sd.is_transactional,
     null as email_contract_oid,
     null as email_organization_name
-from {{ ref('stg_sendgrid_emails') }} sd
+from {{ ref('stg_sendgrid_emails') }} as sd
 
 union all
 
@@ -43,7 +44,7 @@ select
     false as is_transactional, -- all from hubspot are not transactional
     null as email_contract_oid,
     null as email_organization_name
-from {{ ref('stg_hubspot_emails') }} hb
+from {{ ref('stg_hubspot_emails') }} as hb
 
 union all
 
@@ -57,4 +58,4 @@ select
     false as is_transactional,
     null as email_contract_oid,
     null as email_organization_name
-from {{ ref('stg_outreach_emails') }} oe
+from {{ ref('stg_outreach_emails') }} as oe

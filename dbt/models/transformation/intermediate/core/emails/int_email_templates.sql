@@ -1,8 +1,7 @@
--- fact_email_templates.sql
+-- int_email_templates.sql
 
 {{ config(
     materialized = 'table',
-    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'platform',
     tags = ['daily', 'emails']
 ) }}

@@ -1,0 +1,13 @@
+version: 2
+
+models:
+    - name: int_emails
+      config:
+        group: data_platform
+      columns:
+      - name: email_id
+        description: |
+          {{ doc("int_emails__email_id") }}
+        data_tests:
+          - unique
+          - not_null

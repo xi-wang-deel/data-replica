@@ -859,7 +859,7 @@ client_email_metrics as (
             as emails_open_rate_client_3_months
     from
         org_monthly_analysis as oma
-        left join {{ ref('fact_emails') }} as e
+        left join {{ ref('int_emails') }} as e
             on oma.organization_id = e.last_organization_id
     where
         e.email_sent_at < oma.analysed_month
@@ -877,7 +877,7 @@ contractors_email_metrics as (
             as emails_open_rate_contractors_3_months
     from
         org_monthly_analysis as oma
-        left join {{ ref('fact_emails') }} as e
+        left join {{ ref('int_emails') }} as e
             on oma.organization_id = e.last_organization_id
     where
         e.email_sent_at < oma.analysed_month

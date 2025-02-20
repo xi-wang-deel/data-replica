@@ -41,7 +41,7 @@ gp_onboarding_emails as (
         email_address,
         row_number() over (partition by email_address order by email_delivered_at asc) as email_order,
         object_construct('email_template', email_template_name, 'email_delivered_at', email_delivered_at) as email_object
-    from {{ ref('fact_emails') }}
+    from {{ ref('int_emails') }}
     where
         email_source = 'aws'
         and is_employee = false

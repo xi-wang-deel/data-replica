@@ -102,7 +102,6 @@ def dbt_model_reference_test(changed_files: list):
                             continue
 
                         ref_db = node_dtl[ref]["db"]
-                        log.info(ref_db)
                         if (
                             file_path_db in valid_model_db_referencing_map and ref_db not in allowed_db_refs
                         ) or (

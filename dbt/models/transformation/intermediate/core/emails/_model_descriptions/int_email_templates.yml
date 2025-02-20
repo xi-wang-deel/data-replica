@@ -1,0 +1,13 @@
+version: 2
+
+models:
+    - name: int_email_templates
+      config:
+        group: data_platform
+      columns:
+      - name: template_id
+        description: |
+          {{ doc("int_email_templates__template_id") }}
+        data_tests:
+          - unique
+          - not_null
