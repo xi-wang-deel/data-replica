@@ -35,7 +35,7 @@
   message: |
     There are results found with missing pricing.
     For expanded results, see the below csv.
-  model: gp_missing_price
+  model: alert_gp_missing_price
 
 - name: risky_payment
   owner: data_platform
