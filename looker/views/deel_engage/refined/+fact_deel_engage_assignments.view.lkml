@@ -95,7 +95,6 @@ view: +fact_deel_engage_assignments {
   measure: total_count_of_assignments {
     type: count
     label: "Count - Assignments"
-    sql: ${assignment_id} ;;
     drill_fields: [detail*]
     description: "Count of Assignments"
   }

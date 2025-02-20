@@ -37,6 +37,7 @@ view: fact_deel_engage_assignments {
 #{
 
   dimension: unique_key {
+    primary_key: yes
     type: string
     sql: ${TABLE}.unique_key ;;
     description: "unique key"

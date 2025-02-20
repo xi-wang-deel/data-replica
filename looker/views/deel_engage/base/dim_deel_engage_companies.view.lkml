@@ -300,7 +300,7 @@ view: dim_deel_engage_companies {
   }
 
   dimension: days_to_first_assignment {
-    label: "Days to First Goal Assignment"
+    label: "Days to First Assignment"
     type: number
     sql: ${TABLE}.days_to_first_assignment ;;
     description: "The number of days from engage enabled to the first goal assignment"
