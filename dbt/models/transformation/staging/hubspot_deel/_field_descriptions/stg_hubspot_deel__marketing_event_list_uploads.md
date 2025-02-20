@@ -19,3 +19,11 @@ A measure of the contact's engagement level with this specific event.
 {% docs stg_hubspot_deel__marketing_event_list_uploads_event_at %}
 The timestamp indicating when the custom event occurred.
 {% enddocs %}
+
+{% docs stg_hubspot_deel__marketing_event_list_uploads_conversion_type %}
+The type of conversion, e.g., In-App or Self-Signup.
+{% enddocs %}
+
+{% docs stg_hubspot_deel__marketing_event_list_uploads_converted_at %}
+The timestamp indicating when user performed In-App or Self-Signup conversion.
+{% enddocs %}

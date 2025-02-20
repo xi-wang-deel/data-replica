@@ -18,9 +18,11 @@ with final as (
         lower(property_event_name) as event_name,
         lower(property_engagement_level) as event_engagement_level,
         lower(property_event_type) as event_type,
+        lower(property_conversion) as conversion_type,
 
        -- Timestamps
-       property_occured_at::timestamp as event_at
+       property_occured_at::timestamp as event_at,
+       property_conversion_date::timestamp as converted_at
    from {{ source('hubspot_deel_data_share', 'objects_marketing_event_list_uploads') }}
 )
 

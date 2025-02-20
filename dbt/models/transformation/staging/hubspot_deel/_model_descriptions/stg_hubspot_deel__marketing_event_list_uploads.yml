@@ -31,3 +31,11 @@ models:
      - name: event_at
        description: |
          {{ doc("stg_hubspot_deel__marketing_event_list_uploads_event_at") }}
+
+     - name: conversion_type
+       description: |
+         {{ doc("stg_hubspot_deel__marketing_event_list_uploads_conversion_type") }}
+
+     - name: converted_at
+       description: |
+         {{ doc("stg_hubspot_deel__marketing_event_list_uploads_converted_at") }}
