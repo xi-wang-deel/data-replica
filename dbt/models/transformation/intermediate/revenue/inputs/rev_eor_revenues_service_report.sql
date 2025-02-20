@@ -158,7 +158,7 @@ eor_invoices as (
         end) as setup_fee,
         sum(
             iff(
-                sr.type = 'wet_ink_fee', sr.amount, 0
+                sr.type in ('wet_ink_fee', 'qes_fee'), sr.amount, 0
             )
         ) as wet_ink_fee,
         sum(
