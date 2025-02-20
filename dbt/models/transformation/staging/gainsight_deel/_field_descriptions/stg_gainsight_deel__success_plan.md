@@ -436,3 +436,7 @@ PIM: First Payroll Status.
 {% docs stg_gainsight_deel__success_plan__onboarding_internal_handover_status %}
 Confirming all internal handovers are completed.
 {% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__employees_onboarding_status %}
+Onboarding status for the employees included in the success plan.
+{% enddocs %}

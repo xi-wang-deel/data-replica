@@ -238,6 +238,7 @@ final as (
         deel_training_status,
         pim_first_payroll_status,
         onboarding_internal_handover_status,
+        employees_onboarding_status,
 
         -- Numbers
         sales_expected_total_quantity,

@@ -392,3 +392,7 @@ models:
       - name: onboarding_internal_handover_status
         description: |
           {{ doc("stg_gainsight_deel__success_plan__onboarding_internal_handover_status") }}
+
+      - name: employees_onboarding_status
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__employees_onboarding_status") }}

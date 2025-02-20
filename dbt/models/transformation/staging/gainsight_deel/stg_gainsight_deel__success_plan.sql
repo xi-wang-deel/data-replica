@@ -62,6 +62,7 @@ with final as (
         deel_training_status_gc as deel_training_status,
         pim_first_payroll_status_gc as pim_first_payroll_status,
         onboarding_internal_handover_status_gc as onboarding_internal_handover_status,
+        obtain_employee_register_gc as employees_onboarding_status,
 
         -- Numbers
         closed_won_objective_count as objective_closed_won,

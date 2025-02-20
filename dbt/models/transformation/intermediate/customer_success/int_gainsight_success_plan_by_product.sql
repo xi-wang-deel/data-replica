@@ -100,6 +100,7 @@ final as (
         success_plan.deel_training_status,
         success_plan.pim_first_payroll_status,
         success_plan.onboarding_internal_handover_status,
+        success_plan.employees_onboarding_status,
         case
             when coalesce(products.product, lower(success_plan.success_plan_type)) = 'embedded payroll'
                 then 'usp'
