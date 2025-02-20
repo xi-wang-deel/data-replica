@@ -19,7 +19,7 @@ models:
         data_tests:
           - unique
         description: |
-            {{ doc("rpt_sales_crediting_bookings__uid") }}
+            {{ doc("int_sales_crediting_bookings_union__uid") }}
 
       - name: is_credited
         data_type: boolean
@@ -46,24 +46,20 @@ models:
         data_type: boolean
 
       - name: crediting_month
-        data_type: text
+        data_type: date
         description: |
-          {{ doc("rpt_sales_crediting_bookings__crediting_month") }}
+          {{ doc("int_sales_crediting_bookings_live__crediting_month") }}
 
       - name: organization_id
         data_type: number
-        description: |
-          {{ doc("rpt_sales_crediting_bookings__organization_id") }}
 
       - name: company_name
         data_type: text
-        description: |
-          {{ doc("rpt_sales_crediting_bookings__company_name") }}
 
       - name: opportunity_id
         data_type: text
         description: |
-          {{ doc("rpt_sales_crediting_bookings__opportunity_id") }}
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_id") }}
 
       - name: quote_number
         data_type: text
@@ -77,7 +73,7 @@ models:
       - name: crediting_owner_type
         data_type: text
         description: |
-          {{ doc("rpt_sales_crediting_bookings__credited_owner_type") }}
+          {{ doc("int_sales_crediting_bookings_union__crediting_owner_type") }}
 
       - name: quote_payment_frequency
         data_type: text
@@ -103,57 +99,47 @@ models:
       - name: signed_date
         data_type: date
         description: |
-          {{ doc("rpt_sales_crediting_bookings__signed_date") }}
+          {{ doc("stg_salesforce_deel_opportunities__order_form_signed_date") }}
 
       - name: first_contract_created_date
         data_type: date
         description: |
-          {{ doc("rpt_sales_crediting_bookings__contract_created_at") }}
+          {{ doc("int_order_forms__first_contract_created_date") }}
 
       - name: first_payment_date
         data_type: date
-        description: |
-          {{ doc("rpt_sales_crediting_bookings__first_payment_at") }}
 
-      - name: credit_at
+      - name: crediting_date
         data_type: date
         description: |
-          {{ doc("rpt_sales_crediting_bookings__credit_at") }}
+          {{ doc("int_sales_crediting_bookings_live__crediting_date") }}
 
       - name: year_1
         data_type: number
         description: |
-          {{ doc("rpt_sales_crediting_bookings__year_1") }}
+          {{ doc("int_sales_crediting_bookings_union__year_1") }}
 
       - name: year_2
         data_type: number
-        description: |
-          {{ doc("rpt_sales_crediting_bookings__year_2") }}
 
       - name: year_3
         data_type: number
-        description: |
-          {{ doc("rpt_sales_crediting_bookings__year_3") }}
 
       - name: year_4
         data_type: number
-        description: |
-          {{ doc("rpt_sales_crediting_bookings__year_4") }}
 
       - name: year_5
         data_type: number
-        description: |
-            {{ doc("rpt_sales_crediting_bookings__year_5") }}
 
-      - name: credited_owner_name
+      - name: crediting_owner_name
         data_type: text
         description: |
-          {{ doc("rpt_sales_crediting_bookings__credited_owner_name") }}
+          {{ doc("int_sales_crediting_bookings_pre_audit__crediting_owner_name") }}
 
-      - name: credited_owner_email
+      - name: crediting_owner_email
         data_type: text
         description: |
-          {{ doc("rpt_sales_crediting_bookings__credited_owner_email") }}
+          {{ doc("int_sales_crediting_bookings_pre_audit__crediting_owner_email") }}
 
       - name: updated_at
         data_type: timestamp_ntz

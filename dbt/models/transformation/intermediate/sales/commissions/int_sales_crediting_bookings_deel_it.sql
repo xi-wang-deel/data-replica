@@ -103,40 +103,37 @@ credits as (
 
 final as (
     select
+        -- IDs
         {{ dbt_utils.generate_surrogate_key(['organization_id', 'opportunity_id', 'product_name_sfdc']) }} as uid,
         organization_id,
-        company_name,
         account_id,
         opportunity_id,
-        opportunity_stage,
         opportunity_owner_id,
-        null as superseded_opportunity_id,
         null as original_opportunity_id,
         null as global_payroll_account_owner_id,
         null as opportunity_hr_solutions_consultant_id,
         null as global_payroll_solution_engineer_user_id,
         null as peo_solutions_consultant_id,
         account_owner_id,
-        quote_number,
-        quote_status,
         'na' as prepaid_contract_ids,
-        quote_payment_frequency,
-        quote_agreement_term,
-        date_trunc('month', product_start_date) as product_first_start_month,
+
+        -- STRINGS
+        company_name,
+        opportunity_stage,
+        quote_status,
         product_name_sfdc,
         product_category_comp,
         product_credit_type,
-        null as superseding_product_type,
         is_product_credit_eligible,
         is_product_sor,
         product_code,
         primary_product_code,
-        closed_won_date,
-        order_form_signed_date as signed_date,
-        order_form_signed_date as first_contract_created_date,
-        order_form_signed_date as first_payment_date,
-        order_form_signed_date as first_contract_created_at,
-        order_form_signed_date as first_payment_at,
+        null as superseding_product_type,
+
+        -- NUMERICS
+        quote_number,
+        quote_payment_frequency,
+        quote_agreement_term,
         year_1,
         year_2,
         year_3,
@@ -145,18 +142,27 @@ final as (
         (year_1 + year_2 + year_3 + year_4 + year_5) as total_commitment_usd,
         0 as prior_commitment_usd,
         0 as incremental_commitment_usd,
-        null as is_superseding,
-        null as is_renewal,
-        null as is_superseded,
-        null as is_renewed,
+
+        -- DATES
+        closed_won_date,
+        order_form_signed_date as signed_date,
+        order_form_signed_date as first_contract_created_date,
+        order_form_signed_date as first_payment_date,
+        date_trunc('month', product_start_date) as product_first_start_month,
+
+        -- BOOLEANS
+        false as is_superseding,
+        false as is_renewal,
+        false as is_superseded,
+        false as is_renewed,
         is_signed as has_valid_contract,
         is_signed,
         (opportunity_stage = 'Closed Won') as is_closed_won,
-        (first_contract_created_at is not null) as is_synced,
-        (first_payment_at is not null) as is_payment_initiated,
+        (first_contract_created_date is not null) as is_synced,
+        (first_payment_date is not null) as is_payment_initiated,
         (billing_term = 'Monthly in Arrears') as is_monthly_in_arrears,
-        false as is_contract_in_other_org,
-        organization_id::string as org_ids_with_contracts
+        false as is_contract_in_other_org
+
     from credits
     where not total_commitment_usd = 0
 )

@@ -3,7 +3,7 @@
 
 {{
   config(
-    tags = ['hourly'],
+    tags = ['daily'],
     target_schema = 'export_deel_snowflake',
     unique_key = 'uid',
     strategy = 'check',
@@ -15,7 +15,7 @@
 select
     -- IDs
     uid,
-    original_credited_owner_id as crediting_owner_id,
+    crediting_owner_id,
     organization_id,
     opportunity_id,
 
@@ -30,8 +30,8 @@ select
     product_name_sfdc,
     product_category_comp,
     product_credit_type,
-    credited_owner_name,
-    credited_owner_email,
+    crediting_owner_name,
+    crediting_owner_email,
 
     -- NUMERICS
     year_1,
@@ -54,13 +54,13 @@ select
     is_product_sor,
 
     -- DATEs
-    credit_at,
+    crediting_date,
     crediting_month,
     closed_won_date,
     signed_date,
     first_contract_created_date,
     first_payment_date
   
-   from {{ ref('rpt_sales_crediting_bookings_original') }}
+   from {{ ref('int_sales_crediting_bookings_pre_audit') }}
 
 {% endsnapshot %}

@@ -36,14 +36,14 @@ select
     signed_date,
     first_contract_created_date,
     first_payment_date,
-    credit_at,
+    crediting_date,
     year_1,
     year_2,
     year_3,
     year_4,
     year_5,
-    credited_owner_name,
-    credited_owner_email,
+    crediting_owner_name,
+    crediting_owner_email,
     dbt_valid_from as updated_at
 from {{ ref('export_deel_snowflake__sales_crediting_bookings_live_snapshot') }}
 where dbt_valid_to is null

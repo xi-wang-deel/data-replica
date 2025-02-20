@@ -1,0 +1,127 @@
+version: 2
+models:
+  - name: int_order_form_line_items
+    config:
+      group: sales
+    description:  |
+      Data Owner: Sales Analytics
+
+      This table gives details on the line items for order forms from Salesforce that can be used in the bookings crediting queries. The line items are needed as we credit on the product level.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_order_form_line_items__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: account_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__account_id") }}
+      - name: opportunity_stage
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__stage_name") }}
+      - name: opportunity_owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_owner_id") }}
+      - name: global_payroll_solution_engineer_user_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__global_payroll_solution_engineer_user_id") }}
+      - name: peo_solutions_consultant_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__peo_solutions_consultant_id") }}
+      - name: quote_id
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_id") }}
+      - name: quote_status
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_status") }}
+      - name: quote_agreement_term
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_agreement_term") }}
+      - name: is_superseding
+        description: |
+          {{ doc("int_salesforce_opportunities__is_superseding_quote") }}
+      - name: original_opportunity_id
+        description: |
+          {{ doc("int_order_forms__original_opportunity_id") }}
+      - name: is_superseded
+        description: |
+          {{ doc("int_order_forms__is_superseded") }}
+      - name: closed_won_date
+        description: |
+          {{ doc("deel_marketing_int_salesforce_opportunities__closed_won_date") }}
+      - name: signed_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__order_form_signed_date") }}
+      - name: prepaid_contract_ids
+        description: |
+          {{ doc("int_order_forms__prepaid_contract_ids") }}
+      - name: first_contract_created_date
+        description: |
+          {{ doc("int_order_forms__first_contract_created_date") }}
+      - name: first_payment_date
+        description: |
+          {{ doc("int_order_forms__first_payment_date") }}
+      - name: first_contract_created_date_local
+        description: |
+          {{ doc("int_order_forms__first_contract_created_date_local") }}
+      - name: first_payment_date_local
+        description: |
+          {{ doc("int_order_forms__first_payment_date_local") }}
+      - name: has_valid_contract
+        description: |
+          {{ doc("int_order_forms__has_valid_contract") }}
+      - name: organization_ids_array
+        description: |
+          {{ doc("int_order_forms__organization_ids_array") }}
+      - name: organization_ids
+        description: |
+          {{ doc("int_order_forms__organization_ids") }}
+      - name: is_paid
+        description: |
+          {{ doc("int_order_forms__is_paid") }}
+      - name: product_code
+        description: |
+          {{ doc("stg_salesforce_deel_product_info__product_code") }}
+      - name: product_name_sfdc
+        description: |
+          {{ doc("stg_salesforce_deel_product_info__product_name") }}
+      - name: primary_product_code
+        description: |
+          {{ doc("int_order_form_line_items__primary_product_code") }}
+      - name: product_category_comp
+        description: |
+          {{ doc("int_order_form_line_items__product_category_comp") }}
+      - name: is_product_sor
+        description: |
+          {{ doc("int_order_form_line_items__is_product_sor") }}
+      - name: is_product_credit_eligible
+        description: |
+          {{ doc("int_order_form_line_items__is_product_credit_eligible") }}
+      - name: is_annual_product
+        description: |
+          {{ doc("int_order_form_line_items__is_annual_product") }}
+      - name: product_credit_type
+        description: |
+          {{ doc("int_order_form_line_items__product_credit_type") }}
+      - name: product_start_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__order_form_start_date") }}
+        
+      - name: line_item_start_month
+        description: |
+          {{ doc("int_order_form_line_items__line_item_start_month") }}
+                  
+      - name: line_item_end_month
+        description: |
+          {{ doc("int_order_form_line_items__line_item_end_month") }}
+                  
+      - name: calculated_duration
+        description: |
+          {{ doc("int_order_form_line_items__calculated_duration") }}
+                  
+      - name: committed_usd
+        description: |
+          {{ doc("int_order_form_line_items__committed_usd") }}

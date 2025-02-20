@@ -1,0 +1,105 @@
+version: 2
+models:
+  - name: int_prepaid_billing_invoices
+    config:
+      group: sales
+    description:  |
+      Data Owner: Sales Analytics
+
+      This table gives details on the invoices for order forms
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_prepaid_billing_invoices__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_client_contracts__organization_id") }}
+
+      - name: prepaid_billing_client_contract_id
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_client_contracts__prepaid_billing_client_contract_id") }}
+
+      - name: opportunity_id
+        description: |
+          {{ doc("stg_deel_public__sync_reference") }}
+
+      - name: period_id
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_periods__prepaid_billing_period_id") }}
+
+      - name: contract_status
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_client_contracts__status") }}
+
+      - name: is_superseding
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_client_contracts__is_superseding") }}
+
+      - name: superseding_sync_reference
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_client_contracts__superseding_sync_reference") }}
+
+      - name: contract_id_with_status
+        description: |
+          {{ doc("int_prepaid_billing_invoices__contract_id_with_status") }}
+
+      - name: contract_created_at
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_client_contracts__created_at") }}
+
+      - name: contract_start_at
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_client_contracts__start_date") }}
+
+      - name: contract_end_at
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_client_contracts__end_date") }}
+
+      - name: contract_lenth_years
+        description: |
+          {{ doc("int_prepaid_billing_invoices__contract_lenth_years") }}
+
+      - name: invoice_year
+        description: |
+          {{ doc("int_prepaid_billing_invoices__billing_year") }}
+
+      - name: invoice_period
+        description: |
+          {{ doc("int_prepaid_billing_invoices__billing_period") }}
+
+      - name: period_start_date
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_periods__start_date") }}
+
+      - name: period_end_date
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_periods__end_date") }}
+
+      - name: invoice_id
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_periods__invoice_id") }}
+
+      - name: invoice_status
+        description: |
+          {{ doc("stg_deel_public__invoice__status") }}
+
+      - name: invoice_issued_at
+        description: |
+          {{ doc("stg_deel_public__invoice__issued_at") }}
+
+      - name: invoice_paid_at
+        description: |
+          {{ doc("stg_deel_public__invoice__paid_at") }}
+
+      - name: contract_created_at_local
+        description: |
+          {{ doc("int_prepaid_billing_invoices__contract_created_at_local") }}
+
+      - name: invoice_paid_at_local
+        description: |
+          {{ doc("int_prepaid_billing_invoices__invoice_paid_at_local") }}

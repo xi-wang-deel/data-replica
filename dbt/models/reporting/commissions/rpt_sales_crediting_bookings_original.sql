@@ -79,7 +79,60 @@ product_code_mapping as (
 ),
 
 deel_it_credits as (
-    select *
+    select
+        organization_id,
+        company_name,
+        account_id,
+        opportunity_id,
+        opportunity_stage,
+        opportunity_owner_id,
+        null as superseded_opportunity_id,
+        original_opportunity_id,
+        global_payroll_account_owner_id,
+        opportunity_hr_solutions_consultant_id,
+        global_payroll_solution_engineer_user_id,
+        peo_solutions_consultant_id,
+        account_owner_id,
+        quote_number,
+        quote_status,
+        prepaid_contract_ids,
+        quote_payment_frequency,
+        quote_agreement_term,
+        product_first_start_month,
+        product_name_sfdc,
+        product_category_comp,
+        product_credit_type,
+        superseding_product_type,
+        is_product_credit_eligible,
+        is_product_sor,
+        product_code,
+        primary_product_code,
+        closed_won_date,
+        signed_date,
+        first_contract_created_date,
+        first_payment_date,
+        signed_date as first_contract_created_at,
+        signed_date as first_payment_at,
+        year_1,
+        year_2,
+        year_3,
+        year_4,
+        year_5,
+        total_commitment_usd,
+        prior_commitment_usd,
+        incremental_commitment_usd,
+        is_superseding,
+        is_renewal,
+        is_superseded,
+        is_renewed,
+        has_valid_contract,
+        is_signed,
+        is_closed_won,
+        is_synced,
+        is_payment_initiated,
+        is_monthly_in_arrears,
+        is_contract_in_other_org,
+        null as org_ids_with_contracts
     from {{ ref('int_sales_crediting_bookings_deel_it') }}
 ),
 
@@ -625,7 +678,7 @@ core_specialist_double_credit as ( -- Duplicates the records for Speciliast AE c
     select
         'CORE' as crediting_owner_type,
         'CORE' as crediting_owner_subtype,
-        * exclude (uid)
+        *
     from deel_it_credits
 
     union all
@@ -633,7 +686,7 @@ core_specialist_double_credit as ( -- Duplicates the records for Speciliast AE c
     select
         'SPECIALIST' as crediting_owner_type,
         'ACCOUNT_OWNER' as crediting_owner_subtype,
-        * exclude (uid)
+        *
     from deel_it_credits
 ),
 

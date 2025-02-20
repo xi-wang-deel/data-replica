@@ -1,0 +1,49 @@
+# int_order_forms
+
+{% docs int_order_forms__opportunity_id %}
+Salesforce order form opportunity id
+{% enddocs %}
+
+{% docs int_order_forms__original_opportunity_id %}
+The opportunity id of the superseded order form
+{% enddocs %}
+
+{% docs int_order_forms__is_superseded %}
+Boolean flag for whether the order form is superseded or not
+{% enddocs %}
+
+{% docs int_order_forms__prepaid_contract_ids %}
+List of all contract ids on an order form
+{% enddocs %}
+
+{% docs int_order_forms__first_contract_created_date %}
+First created date for a contract on the opportunity
+{% enddocs %}
+
+{% docs int_order_forms__first_payment_date %}
+First payment date for a contract on the opportunity
+{% enddocs %}
+
+{% docs int_order_forms__first_contract_created_date_local %}
+First created date at the org local time zone for a contract on the opportunity
+{% enddocs %}
+
+{% docs int_order_forms__first_payment_date_local %}
+First payment date at the org local time zone for a contract on the opportunity
+{% enddocs %}
+
+{% docs int_order_forms__has_valid_contract %}
+Boolean to say if there is an active contract on the opportunity
+{% enddocs %}
+
+{% docs int_order_forms__organization_ids_array %}
+An array of all organization ids associated with the contract
+{% enddocs %}
+
+{% docs int_order_forms__organization_ids %}
+List of all organization ids associated with the contract
+{% enddocs %}
+
+{% docs int_order_forms__is_paid %}
+Boolean to say if there is a first payment date
+{% enddocs %}

@@ -1,0 +1,67 @@
+version: 2
+models:
+  - name: int_order_form_products_monthly
+    config:
+      group: sales
+    description:  |
+      Data Owner: Sales Analytics
+
+      This table gives us the products per SF order form across the months between the product start and end dates in Salesforce. This table also calcualtes the incremental difference in USD for any supersededing
+      order forms. This is useful as, when an order form is superseded and a product previously credited to the rep is removed, then we need to remove the USD cost from the reps compensation payout for the months that
+      product wasnt used. 
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_order_form_products_monthly__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: reporting_month
+        description: |
+          {{ doc("int_order_form_products_monthly__reporting_month") }}
+      - name: opportunity_id
+        description: |
+          {{ doc("int_order_forms__opportunity_id") }}
+      - name: account_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__account_id") }}
+      - name: is_superseding
+        description: |
+          {{ doc("int_salesforce_opportunities__is_superseding_quote") }}
+      - name: original_opportunity_id
+        description: |
+          {{ doc("int_order_forms__original_opportunity_id") }}
+      - name: prepaid_contract_ids
+        description: |
+          {{ doc("int_order_forms__prepaid_contract_ids") }}
+      - name: product_credit_type
+        description: |
+          {{ doc("int_order_form_line_items__product_credit_type") }}
+      - name: product_code
+        description: |
+          {{ doc("stg_salesforce_deel_product_info__product_code") }}
+      - name: product_name_sfdc
+        description: |
+          {{ doc("stg_salesforce_deel_product_info__product_name") }}
+      - name: product_first_start_date
+        description: |
+          {{ doc("int_order_form_products_monthly__product_first_start_date") }}
+      - name: past_usd
+        description: |
+          {{ doc("int_order_form_products_monthly__past_usd") }}
+        
+      - name: current_usd
+        description: |
+          {{ doc("int_order_form_products_monthly__current_usd") }}
+      - name: starting_rollup_month
+        description: |
+          {{ doc("int_order_form_products_monthly__starting_rollup_month") }}
+      - name: product_month
+        description: |
+          {{ doc("int_order_form_products_monthly__product_month") }}
+      - name:  product_year
+        description: |
+          {{ doc("int_order_form_products_monthly__product_year") }}
+          

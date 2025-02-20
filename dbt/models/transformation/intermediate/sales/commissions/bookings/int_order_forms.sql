@@ -1,0 +1,141 @@
+-- int_order_forms
+{{ config(
+    materialized = 'table',
+    schema = 'sales',
+    tags = 'salesforce'
+) }}
+
+with sign_fall_back as ( -- Gets the signature date - Uses daily snapshots for fallback -- could we add this to the upstream SF table? 
+    select
+        id as opportunity_id,
+        min(partition_date) as fallback_signed_date
+    from {{ ref('stg_salesforce_deel__opportunities_daily') }}
+    where deal_room_status_c = 'WON'
+    group by 1
+),
+
+salesforce_opps as (
+    select * from {{ ref('int_salesforce_opportunities') }}
+),
+
+aggregated_admin_inv as (
+    select
+        opportunity_id,
+        boolor_agg(is_superseding) as is_superseding, -- One Opp cannot create superseding and non-superseding contracts
+        not booland_agg(contract_status in ('CANCELLED', 'TERMINATED')) as has_valid_contract,
+        listagg(distinct contract_id_with_status, ', ') within group (order by contract_id_with_status) as prepaid_contract_ids,
+        array_agg(distinct organization_id) as organization_ids_array,
+        listagg(distinct organization_id, ', ') within group (order by organization_id) as organization_ids,
+        max(superseding_sync_reference) as superseded_opportunity_id, -- For now we assume each Opp supersedes over only 1 Opp. TO BE CHANGED
+
+        min(contract_created_at)::date as first_contract_created_date,
+        min(iff(invoice_status not in ('failed', 'refunded'), invoice_paid_at, null))::timestamp as first_payment_date,
+
+        min(contract_created_at_local)::date as first_contract_created_date_local,
+        min(iff(invoice_status not in ('failed', 'refunded'), invoice_paid_at_local, null))::date as first_payment_date_local
+    from {{ ref('int_prepaid_billing_invoices') }}
+    group by all
+),
+
+superseded_order_forms as (
+    select distinct
+        opportunity_id,
+        superseding_sync_reference as superseded_opportunity_id,
+        true as is_superseded
+    from {{ ref('int_prepaid_billing_invoices') }}
+    where
+        is_superseding
+        and contract_status != 'CANCELLED'
+        and opportunity_id != superseding_sync_reference
+),
+
+original_order_forms as ( -- CTE that lists all the renewed OFs
+    select distinct
+        o.opportunity_id,
+        s.value::string as renewed_opportunity_id,
+        true as is_renewed
+    from salesforce_opps as o,
+        lateral flatten(input => split(o.original_order_form_opportunity_ids, ',')) as s
+    where o.is_sales_led_renewal_quote
+),
+
+salesforce_order_forms as (
+    select
+        o.account_id,
+        o.opportunity_id,
+        o.stage_name as opportunity_stage,
+        o.opportunity_owner_id,
+        o.opportunity_type,
+        o.global_payroll_account_owner_id,
+        o.opportunity_hr_solutions_consultant_id,
+        o.global_payroll_solution_engineer_user_id,
+        o.peo_solutions_consultant_id,
+        a.account_owner_id,
+        o.billing_term,
+        q.quote_number,
+        q.quote_id,
+        q.quote_name,
+        q.quote_status,
+        o.quote_agreement_term,
+        coalesce(o.is_sales_led_renewal_quote, false) as is_renewal,
+        ro_.renewed_opportunity_id,
+        ro.is_renewed,
+        ss.is_superseded,
+        regexp_replace(o.quote_agreement_term, '[^0-9]') as quote_agreement_term_years,
+        o.quote_payment_frequency,
+        q.quote_start_date,
+        q.quote_end_date,
+        o.closed_won_date,
+        coalesce(o.order_form_signed_date, sfb.fallback_signed_date) as signed_date
+
+    from salesforce_opps as o
+
+        left join {{ ref('stg_salesforce_deel__quotes') }} as q
+            on o.quote_number = q.quote_number
+
+        left join sign_fall_back as sfb
+            on o.opportunity_id = sfb.opportunity_id
+
+        left join superseded_order_forms as ss
+            on o.opportunity_id = ss.superseded_opportunity_id
+
+        left join original_order_forms as ro
+            on o.opportunity_id = ro.renewed_opportunity_id
+
+        left join original_order_forms as ro_
+            on o.opportunity_id = ro_.opportunity_id
+
+        left join {{ ref('stg_salesforce_deel__accounts') }} as a
+            on o.account_id = a.account_id
+
+    where
+        o.deal_type = 'Committed'
+
+    qualify (row_number() over (partition by o.opportunity_id order by opportunity_stage) = 1) -- removing opportunities that have 2 superseding opps
+),
+
+final as (
+    select
+        s.*,
+        coalesce(a.superseded_opportunity_id, s.renewed_opportunity_id) as original_opportunity_id,
+        coalesce(a.is_superseding, false) as is_superseding,
+        a.superseded_opportunity_id,
+        a.prepaid_contract_ids,
+        a.first_contract_created_date,
+        a.first_payment_date,
+        a.first_contract_created_date_local,
+        a.first_payment_date_local,
+        a.has_valid_contract,
+        a.organization_ids_array,
+        a.organization_ids,
+        a.first_payment_date_local is not null as is_paid
+    from salesforce_order_forms as s
+
+        left join aggregated_admin_inv as a
+            on s.opportunity_id = a.opportunity_id
+
+    where (s.quote_status = 'Won' or a.first_contract_created_date_local is not null or s.is_renewed)
+
+)
+
+select * from final
