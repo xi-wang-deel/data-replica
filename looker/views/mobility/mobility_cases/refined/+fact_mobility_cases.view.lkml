@@ -147,7 +147,8 @@ view: +fact_mobility_cases {
 
   measure: number_cases_eta_breached {
     type: count_distinct
-    sql: case when not ${is_completed_before_eta} then ${case_id} end ;;
+    sql: ${case_id};;
+    filters: [is_eta_breached: "yes"]
     drill_fields: [detail*]
     description: "Measure for the number of cases that have breached ETA"
   }
@@ -203,6 +204,23 @@ view: +fact_mobility_cases {
     value_format_name: decimal_1
     drill_fields: [detail*]
     description: "Average number of days it took for our agents to complete the case"
+  }
+
+  measure: median_days_to_complete {
+    type: median
+    sql: ${days_to_complete} ;;
+    value_format_name: decimal_0
+    drill_fields: [detail*]
+    description: "Median number of days it took for our agents to complete the case"
+  }
+
+  measure: p95_days_to_complete {
+    type: percentile
+    percentile: 95
+    sql: ${days_to_complete} ;;
+    value_format_name: decimal_0
+    drill_fields: [detail*]
+    description: "Percentile 95 number of days it took for our agents to complete the case"
   }
 
 

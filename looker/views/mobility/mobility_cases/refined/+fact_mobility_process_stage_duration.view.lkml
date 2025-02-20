@@ -45,5 +45,13 @@ view: +fact_mobility_process_stage_duration {
     description: "Average number of hours it took for our agents to move the case to the next status, or hours it has been in the current status"
   }
 
+  measure: avg_days_in_status {
+  type: average
+  sql: ${minutes_in_status} / 1440 ;;
+  value_format_name: decimal_0
+  drill_fields: [detail*]
+  description: "Average number of days it took for our agents to move the case to the next status, or days it has been in the current status"
+  }
+
 
 }

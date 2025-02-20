@@ -118,6 +118,29 @@ first_paid_invoice as (
     group by 1
 ),
 
+case_tags as (
+    select
+        ct.case_id,
+        boolor_agg(contains(ta.name, 'vendor')) as is_vendor,
+        boolor_agg(ta.name = 'fast track') as is_fast_track
+    from
+        {{ ref('stg_deel_mobility__case_tags') }} as ct
+        left join {{ ref('stg_deel_mobility__tags') }} as ta
+            on ct.tag_id = ta.tag_id
+    group by 1
+),
+
+vendor_tags as (
+    select distinct
+        ct.case_id,
+        ta.name as vendor_name
+    from
+        {{ ref('stg_deel_mobility__case_tags') }} as ct
+        left join {{ ref('stg_deel_mobility__tags') }} as ta
+            on ct.tag_id = ta.tag_id
+    where contains(ta.name, 'vendor')
+),
+
 final as (
     select
         -- ids
@@ -163,7 +186,11 @@ final as (
         gm_prof.signature as current_process_assignee,
         completed.case_id is not null as is_completed,
         fpi.converted_at is not null as is_converted,
-        completed.closed_at < cases.expected_completion_date as is_completed_before_eta,
+        case
+            when cases.closed_at is not null then cases.closed_at::date > cases.expected_completion_date
+            else current_date > cases.expected_completion_date
+        end as is_eta_breached,
+        completed.closed_at::date < cases.expected_completion_date as is_completed_before_eta,
         cases.applicant_id is not null as has_worker_signup,
         case
             when
@@ -174,6 +201,9 @@ final as (
             else true
         end as is_worker_signup_expected,
         cases.group_id is not null as has_linked_cases,
+        coalesce(ctag.is_vendor, false) as is_vendor,
+        vtag.vendor_name,
+        coalesce(ctag.is_fast_track, false) as is_fast_track,
 
         -- agents data
         agents.ae_agent_name,
@@ -210,7 +240,7 @@ final as (
         completed.closed_at as completed_at,
         fpi.converted_at,
         datediff('days', cases.created_at, cases.closed_at) as days_to_close,
-        datediff('days', cases.expected_completion_date, cases.closed_at) as days_difference_to_expected_completion_date
+        datediff('days', cases.expected_completion_date, coalesce(cases.closed_at::date, current_date)) as days_difference_to_expected_completion_date
 
     from
         {{ ref('stg_deel_mobility__cases') }} as cases
@@ -248,6 +278,10 @@ final as (
             on cases.case_id = previous.case_id
         left join first_paid_invoice as fpi
             on cases.case_id = fpi.case_id
+        left join case_tags as ctag
+            on cases.case_id = ctag.case_id
+        left join vendor_tags as vtag
+            on cases.case_id = vtag.case_id
 
 )
 

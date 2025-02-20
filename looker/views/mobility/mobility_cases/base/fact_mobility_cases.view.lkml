@@ -168,6 +168,30 @@ view: fact_mobility_cases {
     description: "If the case was created during onboarding"
   }
 
+  dimension: is_eta_breached {
+    type: yesno
+    sql: ${TABLE}.is_eta_breached ;;
+    description: "If the case has breached the expected completion date, whether it is closed or not"
+  }
+
+  dimension: is_vendor {
+    type: yesno
+    sql: ${TABLE}.is_vendor ;;
+    description: "If the case is processed by an external vendor or internally"
+  }
+
+  dimension: is_fast_track {
+    type: yesno
+    sql: ${TABLE}.is_fast_track ;;
+    description: "If the case is processed faster as part of an initiative"
+  }
+
+  dimension: vendor_name {
+    type: string
+    sql: ${TABLE}.vendor_name ;;
+    description: "Name of the vendor processing the case"
+  }
+
   dimension: closure_reason_type {
     type: string
     sql: ${TABLE}.closure_reason_type ;;
