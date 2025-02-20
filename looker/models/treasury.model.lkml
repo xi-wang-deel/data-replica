@@ -349,6 +349,12 @@ explore: treasury_cash_classified {
     type: left_outer
     sql_on:  ${treasury_account.financial_institution_id} = ${financial_institution.financial_institution_id} ;;
   }
+  join: reconciliation_tags {
+    from:  fact_reconciliation_tags
+    view_label: "Reconciliation Tags"
+    relationship: many_to_many
+    sql_on: ${reconciliation_tags.reconciliation_id} = ${treasury_cash_classified.reconciliation_id} ;;
+  }
 }
 
 explore: rpt_treasury_liquidity_daily_unpivot {
