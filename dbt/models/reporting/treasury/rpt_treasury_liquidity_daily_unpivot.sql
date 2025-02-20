@@ -211,6 +211,7 @@ final as (
     select
         -- IDs
         -- Strings
+        {{ dbt_utils.generate_surrogate_key(['date', 'entity_name'])}} as unique_key,
         entity_name,
 
         -- Numerics

@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: rpt_treasury_liquidity_daily_snapshot
+    config:
+      group: finance
+    description:  |
+
+        Snapshot of rpt_treasury_liquidity to keep track of changes.
+
+    columns:
+      - name: date
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily_unpivot__date") }}
+
+      - name: is_month_last_day_or_now
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily_unpivot__is_month_last_day_or_now") }}
+
+      - name: is_entity_in_liquidity_equation
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily_unpivot__is_entity_in_liquidity_equation") }}
+
+      - name: entity_name
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily_unpivot__entity_name") }}
+
+      - name: amount_usd
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily_unpivot__amount_usd") }}
+
+      - name: amount_with_sign_usd
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily_unpivot__amount_usd") }}

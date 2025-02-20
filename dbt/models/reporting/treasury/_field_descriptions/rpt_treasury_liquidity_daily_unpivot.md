@@ -1,5 +1,9 @@
 # rpt_treasury_liquidity_daily_unpivot
 
+{% docs rpt_treasury_liquidity_daily_unpivot__unique_key %}
+Unique key for the model, concatenation of date and organization name
+{% enddocs %}
+
 {% docs rpt_treasury_liquidity_daily_unpivot__entity_name %}
 Entity name. More details about each entity can be found in the documentation of rpt_treasury_liquidity.
 {% enddocs %}

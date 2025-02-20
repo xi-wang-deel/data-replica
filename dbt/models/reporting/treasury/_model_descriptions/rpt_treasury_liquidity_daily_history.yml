@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: rpt_treasury_liquidity_daily_history
+    config:
+      group: finance
+    description:  |
+
+        Incremental model that keeps history of liquidity for entities. Each day, data from the last 3 months is added
+        with a different saved at date that indicates when this data was saved. A post hook will delete everything that
+        was added 3 months ago or more, to keep only the data added in the last 3 months.
+
+    columns:
+      - name: date
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily_unpivot__date") }}
+
+      - name: is_month_last_day_or_now
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily_unpivot__is_month_last_day_or_now") }}
+
+      - name: is_entity_in_liquidity_equation
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily_unpivot__is_entity_in_liquidity_equation") }}
+
+      - name: entity_name
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily_unpivot__entity_name") }}
+
+      - name: amount_usd
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily_unpivot__amount_usd") }}
+
+      - name: amount_with_sign_usd
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily_unpivot__amount_usd") }}
+
+      - name: saved_at
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily_history__saved_at") }}

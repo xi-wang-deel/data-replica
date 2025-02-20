@@ -9,6 +9,10 @@ models:
         Unpivot view of rpt_treasury_liquidity used to breakdown in reporting.
 
     columns:
+      - name: unique_key
+        description: |
+          {{ doc("rpt_treasury_liquidity_daily_unpivot__unique_key") }}
+
       - name: date
         description: |
           {{ doc("rpt_treasury_liquidity_daily_unpivot__date") }}
