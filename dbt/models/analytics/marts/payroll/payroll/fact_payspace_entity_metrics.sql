@@ -55,8 +55,15 @@ final as (
 
         -- Numerics
         cs.employees_active,
-        rls.payslips_billed,
+
+        --For Payspace In December there was a credit note which was passed for missed billing which is not reducing the number of payslips but is rather being added to the number of payslips.
+        case
+            when rls.payslips_billed < 0 then rls.payslips_billed
+            when cs.amount_local < 0 then rls.payslips_billed * -1
+            else rls.payslips_billed
+        end as payslips_billed,
         cs.amount_local,
+
         iff(cs.billing_currency not like 'USD%', conv.fx_rate_from_forex, 1) as fx_rate,
         round(cs.amount_local / fx_rate, 2) as revenue_usd,
 
