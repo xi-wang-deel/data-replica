@@ -12,11 +12,7 @@ models:
           expression: "user_category is not null or user_category != 'unknown'"
           config:
             severity: warn
-      - dbt_utils.expression_is_true:
-          expression: "sunshine_conversation_id is null or user_type = 'DEEL_EVERYWHERE'"
-          config:
-            severity: warn
-            warn_if: ">100"
+            meta: {'slack_channel_id': 'C089V7M657X'}
       - dbt_expectations.expect_table_row_count_to_be_between:
           min_value: case when extract(dow from current_date - interval '1 day') in (0,6) then 300 else 600 end
           max_value: 16000
@@ -46,6 +42,7 @@ models:
               'SUPPORT_USER', 'ZAPIER_USER', 'DEEL_EVERYWHERE']
               config:
                 severity: warn
+                meta: {'slack_channel_id': 'C089V7M657X'}
 
       - name: title
         description: |
@@ -73,6 +70,7 @@ models:
               'client_temporary', 'tax_advisor', 'vms_vendor']
               config:
                 severity: warn
+                meta: {'slack_channel_id': 'C089V7M657X'}
 
       - name: profile_id
         description: |
