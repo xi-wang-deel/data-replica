@@ -38,9 +38,21 @@ models:
         description: |
           {{ doc("int_retention_organization_monthly__is_org_under_500_usd") }}
 
+      - name: is_active_start_of_month
+        description: |
+          {{ doc("int_retention_organization_monthly__is_active_start_of_month") }}
+
       - name: is_active_end_of_month
         description: |
           {{ doc("int_retention_organization_monthly__is_active_end_of_month") }}
+
+      - name: is_churning_end_of_month
+        description: |
+          {{ doc("int_organization_retention_monthly__is_churning_end_of_month") }}
+
+      - name: is_churned_end_of_month
+        description: |
+          {{ doc("int_organization_retention_monthly__is_churned_end_of_month") }}
 
       - name: is_at_risk
         description: |

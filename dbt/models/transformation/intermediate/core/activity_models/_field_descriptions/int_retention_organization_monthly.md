@@ -28,6 +28,10 @@ It categorizes organizations monthly based on their SaaS revenue patterns into t
 A flag for organizations which have not generated more than 500 USD in a signle month (relevant for churn)
 {% enddocs %}
 
+{% docs int_retention_organization_monthly__is_active_start_of_month %}
+A flag that determines whether or not the organization was active at the beginning of the reporting month.
+{% enddocs %}
+
 {% docs int_retention_organization_monthly__is_active_end_of_month %}
 A flag that determines whether or not the organization was active at the end of the reporting month.
 {% enddocs %}

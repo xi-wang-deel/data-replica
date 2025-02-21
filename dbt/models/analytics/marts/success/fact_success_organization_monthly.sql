@@ -24,7 +24,10 @@ with int_retention_organization_monthly as (
         organization_id,
         is_under_500_usd,
         saas_revenue_activity_type,
+        is_active_start_of_month,
         is_active_end_of_month,
+        is_churning_end_of_month,
+        is_churned_end_of_month,
         revenue_usd as revenue_usd_0m,
         revenue_usd_12m,
         saas_revenue_usd as saas_revenue_usd_0m,
@@ -310,7 +313,10 @@ final as (
 
         -- Booleans --
         iromel.is_under_500_usd,
+        iromel.is_active_start_of_month,
         iromel.is_active_end_of_month,
+        iromel.is_churning_end_of_month,
+        iromel.is_churned_end_of_month,
         iromel.is_at_risk,
         iromel.is_churn,
         iromel.is_flat,
