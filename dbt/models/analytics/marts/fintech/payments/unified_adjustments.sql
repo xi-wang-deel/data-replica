@@ -73,10 +73,15 @@ final as (
         a.hours_from_client_review_to_first_bop_verification,
         a.hours_from_client_review_to_last_bop_verification,
         a.hours_from_client_review_to_approval_or_now,
+        a.hours_from_ready_to_followup_review_to_approval_or_now,
         -- Booleans
         a.is_last_verification_done_by_ai,
         a.is_document_validated_by_ai,
         a.is_compliance_check_executed,
+        a.is_bop_sla_breached,
+        a.is_followup_review_sla_breached,
+        a.is_awaiting_1st_review,
+        a.is_awaiting_2nd_review,
         -- Dates
 
         -- Timestamps

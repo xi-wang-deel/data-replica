@@ -255,3 +255,23 @@ models:
       - name: hours_from_client_review_to_approval_or_now
         description: |
           {{ doc("int_adjustments__hours_from_client_review_to_approval_or_now") }}
+
+      - name: hours_from_ready_to_followup_review_to_approval_or_now
+        description: |
+          {{ doc("int_adjustments__hours_from_ready_to_followup_review_to_approval_or_now") }}
+
+      - name: is_awaiting_1st_review
+        description: |
+          {{ doc("int_adjustments__is_awaiting_1st_review") }}
+
+      - name: is_awaiting_2nd_review
+        description: |
+          {{ doc("int_adjustments__is_awaiting_2nd_review") }}
+
+      - name: is_bop_sla_breached
+        description: |
+          {{ doc("int_adjustments__is_bop_sla_breached") }}
+
+      - name: is_followup_review_sla_breached
+        description: |
+          {{ doc("int_adjustments__is_followup_review_sla_breached") }}

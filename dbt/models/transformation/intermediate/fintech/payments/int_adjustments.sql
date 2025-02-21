@@ -47,6 +47,17 @@ adjustment_groups as (
     select * from {{ ref('stg_deel_adjustments__adjustment_groups') }}
 ),
 
+historical_verifications as (
+    select
+        adjustment_id,
+        count(case when status = 'AWAITING_REVIEW' then 1 end) as count_awaiting_review,
+        count(case when status = 'REQUIRES_CLARIFICATION' then 1 end) as count_requires_clarification,
+        count(case when status = 'REQUIRES_CLARIFICATION' and reviewed_at >= '2023-09-12' then 1 end) as count_requires_clarification_new_supporting_docs -- count cases after 2023-09-12, when new supporting docs flow is live
+    from
+        {{ ref('stg_deel_adjustments__payroll_verification_details') }}
+    group by 1
+),
+
 adjustment_attachments as (
     select
         adjustment_id,
@@ -87,6 +98,17 @@ last_verification as (
         {{ ref('stg_deel_adjustments__payroll_verification_details') }} as b
         left join {{ ref('stg_deel_public__profile') }} as u
             on b.reviewed_user_id = u.profile_id
+    -- taking last reviewed
+    qualify row_number() over (partition by b.adjustment_id order by b.reviewed_at desc) = 1
+),
+
+last_awaiting_review as (
+    select
+        b.adjustment_id,
+        b.reviewed_at as last_awaiting_review_verified_at
+    from {{ ref('stg_deel_adjustments__payroll_verification_details') }} as b
+    where b.status in ('AWAITING_REVIEW')
+    -- taking last reviewed
     qualify row_number() over (partition by b.adjustment_id order by b.reviewed_at desc) = 1
 ),
 
@@ -210,10 +232,44 @@ final as (
                 and a.payroll_verification_status in ('AWAITING_REVIEW', 'ESCALATED', 'RECLASSIFIED_AS_ALLOWANCE', 'REQUIRES_CLARIFICATION')
                 then datediff(minute, reviews.created_at, current_timestamp()) / 60
         end as hours_from_client_review_to_approval_or_now,
+        case
+            -- when followup review happened
+            when
+                reviews.status = 'APPROVED' -- approved by client
+                and a.payroll_verification_status = 'APPROVED' --approved by BOP
+                and a.on_demand_payroll_id is null -- is not ODP
+                and reviews.created_at is not null
+                and coalesce(hv.count_requires_clarification, 0) > 0
+                then datediff(minute, lar.last_awaiting_review_verified_at, lv.last_verified_at) / 60
+            -- when followup review hasn't happened yet but adjustment is in progress
+            when
+                reviews.status = 'APPROVED' -- approved by client
+                and a.payroll_verification_status = 'AWAITING_REVIEW' --awaiting review by BOP
+                and a.on_demand_payroll_id is null -- is not ODP
+                and reviews.created_at is not null
+                and coalesce(hv.count_requires_clarification, 0) > 0
+                then datediff(minute, lar.last_awaiting_review_verified_at, current_timestamp()) / 60
+        end as hours_from_ready_to_followup_review_to_approval_or_now,
         -- Booleans
         lv.is_last_verification_done_by_ai,
         ai.ai_server_response['document_validation']['is_validated']::boolean as is_document_validated_by_ai,
         a.is_compliance_check_executed,
+        iff(
+            a.payroll_verification_status = 'AWAITING_REVIEW'
+            and a.adjustment_status = 'APPROVED' -- approved by client
+            and a.on_demand_payroll_id is null -- is not ODP
+            and reviews.created_at is not null
+            and coalesce(hv.count_requires_clarification, 0) = 0, true, false
+        ) as is_awaiting_1st_review,
+        iff(
+            a.payroll_verification_status = 'AWAITING_REVIEW'
+            and a.adjustment_status = 'APPROVED' -- approved by client
+            and a.on_demand_payroll_id is null -- is not ODP
+            and reviews.created_at is not null
+            and coalesce(hv.count_requires_clarification, 0) > 0, true, false
+        ) as is_awaiting_2nd_review,
+        hours_from_client_review_to_bop_verification_or_now > 72 as is_bop_sla_breached,
+        hours_from_ready_to_followup_review_to_approval_or_now > 24 as is_followup_review_sla_breached,
         -- Dates
 
         -- Timestamps
@@ -259,6 +315,10 @@ final as (
             on a.adjustments_id = ci.adjustment_id
         left join adjustment_ocr_issues as ocr
             on a.adjustments_id = ocr.adjustment_id
+        left join historical_verifications as hv
+            on a.adjustments_id = hv.adjustment_id
+        left join last_awaiting_review as lar
+            on a.adjustments_id = lar.adjustment_id
     -- filter out test profiles
     where t.test_profile_id is null
     qualify row_number() over (partition by a.adjustments_id order by reviews.created_at desc) = 1 -- choose latest reviewer when more than 1

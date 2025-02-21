@@ -171,3 +171,24 @@ Time from review creation to the last BOP verification.
 {% docs int_adjustments__hours_from_client_review_to_approval_or_now %}
 Time from review creation to the first approval. If approval hasn't happened yet but adjustment is in progress, time is calculated using the current timestamp instead of the review creation time.
 {% enddocs %}
+
+{% docs int_adjustments__hours_from_ready_to_followup_review_to_approval_or_now %}
+Time from follow up review to approval. If follow up review hasn't happened yet and it hasn't been approved by BOP, time is calculated using the current timestamp instead of the last verification time.
+{% enddocs %}
+
+{% docs int_adjustments__is_awaiting_1st_review %}
+Flags if the adjustment is waiting for a first review
+{% enddocs %}
+
+{% docs int_adjustments__is_awaiting_2nd_review %}
+Flags if the adjustment is waiting for a second review, in case the first one required clarification.
+{% enddocs %}
+
+{% docs int_adjustments__is_bop_sla_breached %}
+True if hours_from_client_review_to_bop_verification_or_now > 72
+{% enddocs %}
+
+{% docs int_adjustments__is_followup_review_sla_breached %}
+True if hours_from_ready_to_followup_review_to_approval_or_now > 24
+{% enddocs %}
+
