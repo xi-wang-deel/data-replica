@@ -546,6 +546,14 @@ sql_table_name:
     description: "Flags if the first message in the conversation was an escalation request to a support agent."
   }
 
+  dimension: is_user_requested_agent_directly {
+    type: yesno
+    sql: ${TABLE}.is_user_requested_agent_directly ;;
+    group_label: "Chat Support Dimensions"
+    description: "True if the user directly requested an agent instead of asking a question"
+  }
+
+
   dimension: is_support_suggested_by_ai {
     type: yesno
     group_label: "Chat Support Dimensions"
@@ -925,6 +933,15 @@ sql_table_name:
     group_label: "Chat Support Metrics"
     filters: [is_escalated_immediately: "yes"]
     description: "Count of conversations requested for escalations"
+    drill_fields: [detail*]
+  }
+
+  measure: count_user_requested_agent_directly_conversations {
+    type: count_distinct
+    sql: ${conversation_id} ;;
+    group_label: "Chat Support Metrics"
+    filters: [is_user_requested_agent_directly: "yes"]
+    description: "Count of conversations where user directly requested an agent instead of asking a question"
     drill_fields: [detail*]
   }
 

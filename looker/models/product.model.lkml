@@ -1454,6 +1454,14 @@ explore: fact_deel_ai_conversations {
     relationship: many_to_one
     sql_on: ${fact_deel_ai_conversations.profile_id} = ${dim_profile.profile_id} ;;
   }
+
+  join: tickets {
+    type: left_outer
+    view_label: "Escalated Tickets Info"
+    relationship: many_to_one
+    sql_on: ${fact_deel_ai_conversations.ticket_ids}[0] = ${tickets.id} ;;
+    fields: [tickets_view_pure_set*]
+  }
 }
 
 explore: fact_deel_ai_agent_conversations {
