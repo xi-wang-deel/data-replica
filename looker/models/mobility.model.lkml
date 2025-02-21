@@ -491,6 +491,21 @@ explore: fact_form_builder_forms {
     sql_on: ${fact_form_builder_submissions.form_submission_id} = ${fact_mobility_process_form_requirements_submissions.form_submission_id}
       and ${fact_form_builder_forms.form_id} = ${fact_mobility_process_form_requirements_submissions.form_id} ;;
   }
+
+  join: submitter_profile {
+    from:  dim_profile
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_form_builder_submissions.creator_profile_public_id} = ${submitter_profile.profile_uuid} ;;
+  }
+
+  join: submitter_contract {
+    from:  dim_contracts
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${submitter_profile.profile_id} = ${submitter_contract.worker_profile_id} ;;
+  }
+
 }
 
 explore: immigration_charges {
