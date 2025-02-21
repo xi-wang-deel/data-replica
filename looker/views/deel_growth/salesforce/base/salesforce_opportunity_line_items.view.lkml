@@ -119,6 +119,12 @@ view: salesforce_opportunity_line_items {
     sql: ${TABLE}."BUSINESS_UNIT" ;;
   }
 
+  dimension: net_price_dimension {
+    type: number
+    sql: ${TABLE}."NET_PRICE" ;;
+    value_format: "0"
+  }
+
   dimension: lifecycle_opportunity_line_item_type {
     type: string
     description: "The stage in the customer's lifecycle the opportunity falls under:
