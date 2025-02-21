@@ -171,18 +171,21 @@ final as (
         id.date as reporting_date,
         ds.* exclude unique_key,
         case
-            when ds.qualifying_source_category in ('Inbound Marketing Direct', 'Inbound Product')
+            when
+                ds.qualifying_source_category in ('Inbound Marketing Direct', 'Inbound Product', 'Direct Website Demo', 'In-App Demo', 'Self Sign Up')
                 then 'Marketing'
-            when ds.qualifying_source_category = 'Outbound AE'
+            when ds.qualifying_source_category in ('Outbound AE', 'AE Outbound')
                 then 'AE'
             when
                 ds.qualifying_source_category in (
                     'Outbound SDR', 'Inbound Marketing Influenced', 'Inbound Marketing Influenced Demo',
-                    'Inbound Partner Influenced'
+                    'Inbound Partner Influenced', 'SDR Outbound', 'Marketing Influenced', 'Partner Influenced', 'CS Influenced'
                 )
                 then 'SDR'
-            when ds.qualifying_source_category = 'Inbound Partner'
+            when ds.qualifying_source_category in ('Inbound Partner', 'Partner Demo', 'Partner Referral')
                 then 'Partner'
+            when ds.qualifying_source_category = 'CS Direct'
+                then 'CS'
             else 'no_qualifying_horseman_attributed'
         end as qualifying_horseman,
         {{ dbt_utils.generate_surrogate_key(['id.date', 'ds.region', 'ds.sub_region', 'ds.segment', 'ds.sub_segment',

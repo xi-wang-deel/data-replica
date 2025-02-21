@@ -69,18 +69,20 @@ with final as (
             qualifying_source_category_c
         ) as qualifying_source_category,
         case
-            when qualifying_source_category_c in ('Inbound Marketing Direct', 'Inbound Product')
+            when qualifying_source_category_c in ('Inbound Marketing Direct', 'Inbound Product', 'Direct Website Demo', 'In-App Demo', 'Self Sign Up')
                 then 'Marketing'
-            when qualifying_source_category_c = 'Outbound AE'
+            when qualifying_source_category_c in ('Outbound AE', 'AE Outbound')
                 then 'AE'
             when
                 qualifying_source_category_c in (
                     'Outbound SDR', 'Inbound Marketing Influenced', 'Inbound Marketing Influenced Demo',
-                    'Inbound Partner Influenced'
+                    'Inbound Partner Influenced', 'SDR Outbound', 'Marketing Influenced', 'Partner Influenced', 'CS Influenced'
                 )
                 then 'SDR'
-            when qualifying_source_category_c = 'Inbound Partner'
+            when qualifying_source_category in ('Inbound Partner', 'Partner Demo', 'Partner Referral')
                 then 'Partner'
+            when qualifying_source_category = 'CS Direct'
+                then 'CS'
             else 'no_qualifying_horseman_attributed'
         end as qualifying_horseman,
         stage_of_opportunity_loss_c as loss_stage,

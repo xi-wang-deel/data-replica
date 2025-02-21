@@ -10,8 +10,10 @@
 with opportunities as (
     select
         *,
-        qualifying_source_category in ('Inbound Marketing Direct', 'Inbound Product') as is_marketing_direct,
-        qualifying_source_category in ('Inbound Marketing Influenced', 'Inbound Marketing Influenced Demo') as is_marketing_influenced,
+        qualifying_source_category in ('Inbound Marketing Direct', 'Inbound Product', 'Direct Website Demo', 'In-App Demo', 'Self Sign Up')
+            as is_marketing_direct,
+        qualifying_source_category in ('Inbound Marketing Influenced', 'Inbound Marketing Influenced Demo', 'Marketing Influenced')
+            as is_marketing_influenced,
         iff(is_marketing_direct, 1, 0) as marketing_direct,
         iff(is_marketing_influenced, 1, 0) as marketing_influenced,
         iff(sales_qualified_date is not null, 1, 0) as sales_qualified,
