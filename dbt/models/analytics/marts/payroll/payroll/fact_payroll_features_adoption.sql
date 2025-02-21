@@ -644,6 +644,72 @@ adoption_auto_approval_termination as (
     from auto_approval_termination
 ),
 
+/* Third Party Entities Mapping */
+
+third_party as (
+    select
+        third_party_id,
+        min(created_at::date) as third_party_created_date
+    from {{ ref('int_third_parties') }}
+    -- excluding INTERNAL third party - Net Salaries
+    where third_party_type = 'EXTERNAL'
+    group by 1
+),
+
+agg_third_party as (
+    select
+        third_party_created_date,
+        count(distinct third_party_id) as count_third_parties_created
+    from third_party
+    group by 1
+),
+
+third_party_mapped as (
+    select
+        map.third_party_id,
+        min(map.entity_mapping_created_at::date) as third_party_mapped_date
+    from {{ ref('fact_third_party_entity_mappings') }} as map
+        left join {{ ref('int_third_parties') }} as tp
+            on map.third_party_id = tp.third_party_id
+    -- excluding INTERNAL third party - Net Salaries
+    where tp.third_party_type = 'EXTERNAL'
+    group by 1
+),
+
+agg_tp_mapped as (
+    select
+        third_party_mapped_date,
+        count(distinct third_party_id) as count_third_parties_mapped
+    from third_party_mapped
+    group by 1
+),
+
+third_party_combo as (
+    select
+        dim_date.date,
+        sum(tp.count_third_parties_created) over (order by dim_date.date) as cum_third_parties_created,
+        sum(m.count_third_parties_mapped) over (order by dim_date.date) as cum_third_parties_mapped
+    from dim_date
+        left join agg_third_party as tp
+            on dim_date.date = tp.third_party_created_date
+        left join agg_tp_mapped as m
+            on dim_date.date = m.third_party_mapped_date
+),
+
+third_party_mapping_final as (
+    select
+        date,
+        round(cum_third_parties_mapped / cum_third_parties_created, 4) as adoption_rate,
+        cum_third_parties_mapped as adoption_rate_numerator,
+        cum_third_parties_created as adoption_rate_denominator,
+        'Third Party Entity Mapping' as feature_name,
+        'Cumulative Third Party Mapped Rate' as adoption_metric_name,
+        'client' as feature_users,
+        'GTM-60916' as gtm_epic,
+        'DTSD-2179' as gtm_data_task
+    from third_party_combo
+),
+
 
 /* UNION ALL FEATURES
     Right now, table only have one feature.
@@ -702,6 +768,9 @@ union_all_features as (
     union all
     select *
     from adoption_auto_approval_termination
+    union all
+    select *
+    from third_party_mapping_final
 ),
 
 final as (
