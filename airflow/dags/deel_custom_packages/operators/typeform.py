@@ -135,8 +135,8 @@ class TypeformOperator(BaseOperator):
         merged_data = []
         for endpoint in self.endpoints:
             endpoint = f"forms/{endpoint}"
-            data = self.hook.get(endpoint=endpoint, data_keypath="fields")
-            merged_data += data
+            data = self.hook.get(endpoint=endpoint)
+            merged_data.append(data)
 
         csv_headers = list({key for dat in merged_data for key in dat.keys()})
 
