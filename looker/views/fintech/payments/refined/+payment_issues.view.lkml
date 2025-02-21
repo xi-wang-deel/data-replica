@@ -8,7 +8,7 @@ view: +payment_issues {
 
 ## Owner:'Marc Ballbé' ;;
 ## Created date: 2025-01-21 ;;
-## Updated date: 2025-01-21 ;;
+## Updated date: 2025-02-20 ;;
 ## Description: 'This view contains information about the payment issues raised, the original payment and the corresponding recalls and provisional credit transactions (if there are any)' ;;
 
 
@@ -45,11 +45,14 @@ view: +payment_issues {
   set: recall_details {
     fields: [
       payment_issue_id,
+      assignee_email,
       payment_id,
       profile_id,
       payment_amount_usd,
       payment_amount,
       payment_currency,
+      payment_country,
+      payment_provider,
       is_eligible_for_provisional_credit,
       recall_status,
       recall_amount_usd,
@@ -70,9 +73,9 @@ view: +payment_issues {
   }
 #}
 
-#################
+##################
 #--- MEASURES ---#
-#################
+##################
 
 #{
   measure: count_issues {
@@ -177,9 +180,9 @@ view: +payment_issues {
 
 #}
 
-#########################################
+############################################
 #---DUMMY MEASURES - FOR DRILL DOWN SETS---#
-#########################################
+############################################
 
 #{
 #}

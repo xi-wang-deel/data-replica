@@ -43,6 +43,12 @@ view: payment_issues {
     description: "Worker Profile ID"
   }
 
+  dimension: assignee_email {
+    type: string
+    sql: ${TABLE}.assignee_email ;;
+    description: "Email of the user assigned to the task related to the payment issue"
+  }
+
   dimension: recall_transaction_id {
     type: string
     group_label: "Recall Transaction"
@@ -84,11 +90,25 @@ view: payment_issues {
     description: "Status of the payment that originated the issue"
   }
 
+  dimension: payment_provider {
+    type: string
+    group_label: "Original Payment"
+    sql: ${TABLE}.payment_provider ;;
+    description: "Provider of the payment that originated the issue"
+  }
+
   dimension: payment_currency {
     type: string
     group_label: "Original Payment"
     sql: ${TABLE}.payment_currency ;;
     description: "Currency of the payment that originated the issue"
+  }
+
+  dimension: payment_country {
+    type: string
+    group_label: "Original Payment"
+    sql: ${TABLE}.payment_country ;;
+    description: "Country of the address of the payment that originated the issue"
   }
 
   dimension: recall_currency {
