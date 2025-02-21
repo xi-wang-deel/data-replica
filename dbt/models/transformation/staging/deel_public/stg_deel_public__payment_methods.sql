@@ -2,7 +2,7 @@
 
 {{
   config(
-    materialized = 'view',
+    materialized = 'table',
     schema = 'deel_public',
     tags = ['hourly']
   )
@@ -19,7 +19,9 @@ with final as (
         payment_method,
         {{ payment_method_mapping('payment_method') }} as payment_method_type,
         payload['status']::varchar as verification_status,
-
+        iff(payload:country::text rlike '^[A-Z]{2,3}$', payload:country::text, null) as issuer_country_code, /*distinct 2- or 3-letter uppercase country codes filtering out invalid values*/
+        payload:brand::text as card_brand,
+        payload:funding::text as card_funding_type,
         -- Numerics
         verify_attempts,
 

@@ -40,6 +40,18 @@ Whether or not method is default
 if the payment method is a cross border method
 {% enddocs %}
 
+{% docs stg_deel_public__payment_methods__issuer_country_code %}
+Payment method issuer country code (e.g. AU, ES, US)
+{% enddocs %}
+
+{% docs stg_deel_public__payment_methods__card_brand %}
+Card brand (e.g. visa, mastercard)
+{% enddocs %}
+
+{% docs stg_deel_public__payment_methods__card_funding_type %}
+Type of card funding: credit, debit, or prepaid
+{% enddocs %}
+
 {% docs stg_deel_public__payment_methods__payload %}
 `SENSITIVE` extra data for this method, required when using 3rd party service to pay/withdraw
 {% enddocs %}

@@ -18,7 +18,9 @@ with final as (
         payment_method,
         payment_method_type,
         verification_status,
-
+        issuer_country_code,
+        card_brand,
+        card_funding_type,
         -- Numerics
         verify_attempts,
 

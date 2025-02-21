@@ -32,6 +32,18 @@ models:
         description: |
           {{ doc("stg_deel_public__payment_methods__verification_status") }}
 
+      - name: issuer_country_code
+        description: |
+          {{ doc("stg_deel_public__payment_methods__issuer_country_code") }}
+
+      - name: card_brand
+        description: |
+          {{ doc("stg_deel_public__payment_methods__card_brand") }}
+
+      - name: card_funding_type
+        description: |
+          {{ doc("stg_deel_public__payment_methods__card_funding_type") }}
+
       - name: verify_attempts
         description: |
           {{ doc("stg_deel_public__payment_methods__verify_attempts") }}
