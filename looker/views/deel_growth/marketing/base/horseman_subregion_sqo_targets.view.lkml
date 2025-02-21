@@ -264,6 +264,12 @@ view: horseman_subregion_sqo_targets {
     description: "Horseman of target - Inbound Marketing Direct, Inbound Marketing Influenced, Inbound Product, Inbound Partner, Inbound Partner Influenced, Outbound SDR, Outbound AE"
   }
 
+  dimension: qualifying_horseman {
+    type: string
+    sql: ${TABLE}.qualifying_horseman ;;
+    description: "Horseman of target - Marketing, Partner, AE, SDR or CS"
+  }
+
   dimension: segment {
     type: string
     sql: ${TABLE}.segment ;;
