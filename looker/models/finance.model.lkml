@@ -16,6 +16,7 @@ include: "/looker/views/core/utilities/*/*dim_country.view.lkml"
 
 include: "/looker/views/fintech/payments/*/*fact_transactions.view.lkml"
 include: "/looker/views/fintech/payments/*/*withdrawals.view.lkml"
+include: "/looker/views/fintech/payments/*/*fact_payment_methods.view.lkml"
 
 include: "/looker/views/reporting/finance/*/*rpt_fintech_revenue_monthly_rev_stream_diff.view.lkml"
 include: "/looker/views/reporting/finance/*/*rpt_fintech_revenue_monthly_org_contract.view.lkml"
@@ -47,6 +48,22 @@ explore: fintech__margin_payin {
     type: left_outer
     view_label: "Organization Country"
     sql_on: ${organization.legal_entity_country_code} = ${organization_country.alpha_2} ;;
+    relationship: many_to_one
+  }
+  join: fact_invoices {
+    # only the join with fact_payment_methods
+    from: fact_invoices
+    type: left_outer
+    view_label: "Invoices"
+    sql_on: ${fintech__margin_payin.invoice_id} = ${fact_invoices.invoice_id} ;;
+    relationship: many_to_one
+    fields: []
+  }
+  join: fact_payment_methods {
+    from: fact_payment_methods
+    type: left_outer
+    view_label: "Payment Methods"
+    sql_on: ${fact_invoices.payment_method_id} = ${fact_payment_methods.method_id} ;;
     relationship: many_to_one
   }
 }

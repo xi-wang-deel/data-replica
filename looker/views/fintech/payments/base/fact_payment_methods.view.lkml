@@ -48,6 +48,24 @@ view: fact_payment_methods {
     sql: ${TABLE}."PAYMENT_METHOD" ;;
   }
 
+  dimension: issuer_country_code {
+    type: string
+    description: "Payment method issuer country code (e.g. AU, ES, US)"
+    sql: ${TABLE}.issuer_country_code ;;
+  }
+
+  dimension: card_brand {
+    type: string
+    description: "Card brand (e.g. visa, mastercard)"
+    sql: ${TABLE}.card_brand ;;
+  }
+
+  dimension: card_funding_type {
+    type: string
+    description: "Type of card funding: credit, debit, or prepaid"
+    sql: ${TABLE}.card_funding_type ;;
+  }
+
   dimension: profile_id {
     type: number
     sql: ${TABLE}."PROFILE_ID" ;;
