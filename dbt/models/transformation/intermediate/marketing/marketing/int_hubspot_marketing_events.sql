@@ -42,7 +42,7 @@ signups as (
     where conversion_type in ('self-sign-up', 'in-app')
     -- dedup same events happening on the same day
     qualify row_number() over (
-        partition by hubspot_id, event_at::date, event_category order by event_at desc
+        partition by hubspot_id, converted_at::date, event_category order by converted_at desc
     ) = 1
 ),
 
@@ -64,7 +64,8 @@ attendances as (
         -- Timestamps
         event_at
     from events_with_contacts
-    where event_type in
+    where
+        event_type in
         ('deel hosted event', 'partner hosted event', 'tradeshow', 'partner tradeshow', 'partner sponsored event', 'partner webinar')
     -- dedup same events happening on the same day
     qualify row_number() over (
@@ -74,9 +75,9 @@ attendances as (
 
 unioned as (
     select * from signups
-    
+
     union all
-    
+
     select * from attendances
 ),
 
