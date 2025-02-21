@@ -162,16 +162,6 @@
 
   query_path: alert_queries/ops/zendesk_no_emails_in_the_last_hour.sql
 
-- name: parallel_payroll_not_approved_last_15_days
-  owner: payroll
-  type: send_query_results
-  schedule_interval: '@daily'
-  channel: C071H168V9T
-  message: |
-    :red-siren: Alert! These parallel payroll cycles have not been approved for the last 15 days :red-siren:
-
-  query_path: alert_queries/payroll/parallel_payroll_not_approved_last_15_days.sql
-
 - name: on_call_weekly_summary
   owner: data_platform
   type: query_output_to_message
@@ -206,7 +196,7 @@
   channel: C0724SRDAMS
   message: |
     :red-siren: Alert! These EOR contracts were added to the old Sweden entity and need to be moved. :red-siren:
-  query_path: alert_queries/payroll/eor_contracts_sweden_in_old_entity.sql
+  model: alert_eor_contracts_sweden_in_old_entity
 
 - name: core_revenue_qc_comparison
   owner: data_platform
@@ -577,7 +567,7 @@
   channel: C080KGT9SLB
   message: |
     :bell: Here are today’s NL payroll cycle rejections:
-  query_path: alert_queries/payroll/payroll_nl_cycles_rejected.sql
+  model: alert_payroll_nl_cycles_rejected
 
 - name: pdh_and_gd_long_dbt_runtimes
   owner: data_platform
@@ -589,15 +579,6 @@
     Once the 2000s is reached (33 minutes) the query will fail in production. 
     Consider review them for performance improvements
   model: alert_pdh_and_gd_long_dbt_runtimes
-
-- name: payroll_task_justification_alert
-  owner: payroll
-  type: send_query_results
-  schedule_interval: '@daily'
-  channel: C084XLNSMCG
-  message: |
-    :bell: Here are last 2 days' task justifications:
-  query_path: alert_queries/payroll/payroll_task_justification_alert.sql
 
 - name: zendesk_cx_core_reachout
   owner: ops
@@ -673,7 +654,7 @@
   channel: C086UJXMSD8
   message: |
     :bell: Here are today’s IT payroll cycle rejections:
-  query_path: alert_queries/payroll/payroll_it_cycles_rejected.sql
+  model: alert_payroll_it_cycles_rejected
 
 - name: payroll_es_cycles_rejected
   owner: payroll
@@ -682,7 +663,7 @@
   channel: C086UGF7V9R
   message: |
     :bell: Here are today’s ES payroll cycle rejections:
-  query_path: alert_queries/payroll/payroll_es_cycles_rejected.sql
+  model: alert_payroll_es_cycles_rejected
 
 - name: payroll_fr_cycles_rejected
   owner: payroll
@@ -691,7 +672,7 @@
   channel: C086E3JJ807
   message: |
     :bell: Here are today’s FR payroll cycle rejections:
-  query_path: alert_queries/payroll/payroll_fr_cycles_rejected.sql
+  model: alert_payroll_fr_cycles_rejected
 
 - name: zendesk_client_dsat
   owner: ops
@@ -752,7 +733,7 @@
   channel: C088ZAV89PX
   message: |
     :bell: Here are today’s DE payroll cycle rejections:
-  query_path: alert_queries/payroll/payroll_de_cycles_rejected.sql
+  model: alert_payroll_de_cycles_rejected
 
 - name: payroll_mx_cycles_rejected
   owner: payroll
@@ -761,7 +742,7 @@
   channel: C08925XPFM0
   message: |
     :bell: Here are today’s MX payroll cycle rejections:
-  query_path: alert_queries/payroll/payroll_mx_cycles_rejected.sql
+  model: alert_payroll_mx_cycles_rejected
 
 - name: payroll_ph_cycles_rejected
   owner: payroll
@@ -770,7 +751,7 @@
   channel: C089ESELD2M
   message: |
     :bell: Here are today’s PH payroll cycle rejections:
-  query_path: alert_queries/payroll/payroll_ph_cycles_rejected.sql
+  model: alert_payroll_ph_cycles_rejected
 
 - name: payroll_pl_cycles_rejected
   owner: payroll
@@ -779,7 +760,7 @@
   channel: C088ZAVSTV3
   message: |
     :bell: Here are today’s PL payroll cycle rejections:
-  query_path: alert_queries/payroll/payroll_pl_cycles_rejected.sql
+  model: alert_payroll_pl_cycles_rejected
 
 - name: alert_centralized_payroll_reporting
   owner: ops
@@ -804,7 +785,7 @@
   schedule_interval: '0 7 * * 1'
   channel: C05BGTUMZ9Q
   message: None
-  model: data_payroll_on_call_schedule
+  model: alert_data_payroll_on_call_schedule
   dbt_command: "dbt seed --full-refresh -s data_payroll_oncall_schedule"
 
 - name: ddd_openai_worker_spend_eor

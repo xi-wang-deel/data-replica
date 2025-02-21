@@ -1,4 +1,4 @@
--- data_payroll_on_call_schedule.sql
+-- alert_data_payroll_on_call_schedule.sql
 
 {{ config(
     materialized = 'view',

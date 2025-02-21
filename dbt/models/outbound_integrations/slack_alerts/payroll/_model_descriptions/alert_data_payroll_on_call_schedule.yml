@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: data_payroll_on_call_schedule
+  - name: alert_data_payroll_on_call_schedule
     config:
       group: payroll
     description: |
@@ -9,4 +9,4 @@ models:
     columns:
       - name: message
         description: |
-          {{ doc("data_payroll_on_call_schedule__message") }}
+          {{ doc("alert_data_payroll_on_call_schedule__message") }}
