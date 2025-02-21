@@ -256,19 +256,19 @@ Total (USD) from invoice hourly report, types in ('Premium') contractor SaaS sub
 {% enddocs %}
 
 {% docs int_fintech_child_invoices__backgroup_checks_revenue_lc %}
-Total (LC) from invoice hourly report, types in ('Background Checks Fee')
+Total (LC) from revenue, types in ('Background Checks Fee')
 {% enddocs %}
 
 {% docs int_fintech_child_invoices__eor_mass_termination_fee_lc %}
-Total (LC) from invoice hourly report, types in ('Not SaaS EOR')
+Total (LC) from revenue, types in ('Not SaaS EOR')
 {% enddocs %}
 
 {% docs int_fintech_child_invoices__eor_mass_termination_fee_usd %}
-Total (USD) from invoice hourly report, types in ('Not SaaS EOR')
+Total (USD) from revenue, types in ('Not SaaS EOR')
 {% enddocs %}
 
 {% docs int_fintech_child_invoices__global_hr_consulting_fee_lc %}
-Total (LC) from invoice hourly report, types in ('Global HR Consulting')
+Total (LC) from revenue, types in ('Global HR Consulting')
 {% enddocs %}
 
 {% docs int_fintech_child_invoices__global_hr_consulting_fee_usd %}
@@ -280,35 +280,43 @@ Total (LC) from invoice hourly report, types in ('Equity')
 {% enddocs %}
 
 {% docs int_fintech_child_invoices__equity_fee_usd %}
-Total (USD) from invoice hourly report, types in ('Equity')
+Total (USD) from fact_revenues_base, types in ('Equity')
 {% enddocs %}
 
 {% docs int_fintech_child_invoices__deel_engage_fee_lc %}
-Total (LC) from invoice hourly report, types in ('Deel Engage')
+Total (LC) from fact_revenues_base, types in ('Deel Engage')
 {% enddocs %}
 
 {% docs int_fintech_child_invoices__deel_engage_fee_usd %}
-Total (USD) from invoice hourly report, types in ('Deel Engage')
+Total (USD) from fact_revenues_base, types in ('Deel Engage')
 {% enddocs %}
 
 {% docs int_fintech_child_invoices__consulting_services_fee_lc %}
-Total (LC) from invoice hourly report, types in ('Consulting Services')
+Total (LC) from fact_revenues_base, types in ('Consulting Services')
 {% enddocs %}
 
 {% docs int_fintech_child_invoices__consulting_services_fee_usd %}
-Total (USD) from invoice hourly report, types in ('Consulting Services')
+Total (USD) from fact_revenues_base, types in ('Consulting Services')
 {% enddocs %}
 
 {% docs int_fintech_child_invoices__backgroup_checks_revenue_usd %}
-Total (USD) from invoice hourly report, types in ('Background Checks Fee')
+Total (USD) from fact_revenues_base, types in ('Background Checks Fee')
 {% enddocs %}
 
 {% docs int_fintech_child_invoices__custom_domain_dpa_equipment_fee_lc %}
-Total (USD) from invoice hourly report, types in ('Equipment', 'CustomDomain', 'DPA Agreement')
+Total (USD) from fact_revenues_base, types in ('Equipment', 'CustomDomain', 'DPA Agreement')
 {% enddocs %}
 
 {% docs int_fintech_child_invoices__custom_domain_dpa_equipment_fee_usd %}
-Total (USD) from invoice hourly report, types in ('Equipment', 'CustomDomain', 'DPA Agreement')
+Total (USD) from fact_revenues_base, types in ('Equipment', 'CustomDomain', 'DPA Agreement')
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__other_revenue_lc %}
+Total (USD) from fact_revenues_base, types in ('Other')
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__other_revenue_usd %}
+Total (USD) from fact_revenues_base, types in ('Other')
 {% enddocs %}
 
 {% docs int_fintech_child_invoices__eor_partner_fee_lc %}

@@ -23,6 +23,8 @@ with final as (
         -- Numerics
         balance_eod_usd,
         balance_eod_lc,
+        deel_balance_eod_usd,
+        deel_balance_eod_lc,
         count_positives_balance_days,
         count_negative_balance_days,
 

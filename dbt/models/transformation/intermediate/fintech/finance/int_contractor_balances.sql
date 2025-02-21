@@ -172,7 +172,7 @@ transaction_history as ( --base fact_transaction table excluding amount = 0 and 
         case when t.transaction_type = 'pay_out' then -1 * t.amount_usd else t.amount_usd end as amount_usd,
 
         case
-            when t.contract_id = -205 then false
+            when t.contract_id = -205 then true /*the contract_id -205 is used as an event for migration of the balance to alviere*/
             when t.created_at > bw.profile_subledger_migrated_at then true
             else false
         end as is_subledger_transaction,
@@ -597,11 +597,13 @@ final as (
             when cb.transaction_type = 'pay_out' and br.transaction_id = true then 'pay_out early payout revenue'
             when cb.transaction_type = 'pay_out' and re.transaction_id = true then 'payout client refund'
             when cb.transaction_type = 'pay_out' and cb.contract_id = -201 and cb.withdrawal_id is null then 'pay_out unretrievable withdrawal'
+            when cb.transaction_type = 'pay_out' and cb.contract_id = -205 then 'pay_out alviere migration'
             when cb.transaction_type = 'pay_in' and cb.invoice_id is not null then 'pay_in invoice'
             when cb.transaction_type = 'pay_in' and (r.deel_platform_id is not null or cb.contract_id = -231) then 'pay_in funding transaction'
             when cb.transaction_type = 'pay_in' and cb.payment_method = 'internal' then 'pay_in deel shield'
             when cb.transaction_type = 'pay_in' and cb.is_cross_border_refund then 'pay_in cross border refund'
             when cb.transaction_type = 'pay_in' and cb.contract_id = -216 then 'pay_in refund to contractor'
+            when cb.transaction_type = 'pay_in' and cb.contract_id = -205 then 'pay_in alviere migration'
             when cb.transaction_type = 'pay_in' and cb.profile_id = 27323 then 'pay_in commission microverse'
             when cb.is_deel_advance = true then ba.transaction_subtype
         end as transaction_subtype,

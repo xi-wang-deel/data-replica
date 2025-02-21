@@ -531,3 +531,11 @@ models:
       - name: custom_domain_dpa_equipment_fee_usd
         description: |
           { doc("int_fintech_child_invoices__custom_domain_dpa_equipment_fee_usd") }
+
+      - name: other_revenue_lc
+        description: |
+          { doc("int_fintech_child_invoices__other_revenue_lc") }       
+
+      - name: other_revenue_usd
+        description: |
+          { doc("int_fintech_child_invoices__other_revenue_usd") }
