@@ -480,6 +480,27 @@ final as (
         end as payroll_legal_entity_id, -- TO DO: check payroll entity for other contract types
         contracts.signature_request_id,
 
+        -- Employment Country Data
+        coalesce(et.country, eor_contracts.employment_country) as employment_country,
+        case
+            when
+                employment_country in ('US', 'CA')
+                then
+                    coalesce(
+                        eor_contracts.employment_state,
+                        emp.company_data['personal']['province']::varchar,
+                        emp.company_data['province']::varchar,
+                        emp.company_data['state']::varchar,
+                        emp.company_data['personal']['state']::varchar
+                    )
+            else eor_contracts.employment_state
+        end as employment_state_final,
+        employment_country.name as employment_country_full_name,
+        employment_country.common_name as employment_country_common_name,
+        employment_country.official_name as employment_country_official_name,
+        employment_country.deel_region as employment_country_deel_region,
+        employment_country.sub_region as employment_country_sub_region,
+
         -- Contract Core Info
         -- This group collects info mainly from the source contract table and for mainly fields that are common to all contract types.
         -- These fields are related to the contract itself
@@ -506,7 +527,11 @@ final as (
                 and embedded.has_embedded_payroll_enabled = true then 'usp'
             else bucm.primary_product_code
         end as primary_product_code,
-        iff(contracts.contract_type_main is not null, ccm.contract_state, contracts.state) as contract_state,
+        case
+            when contracts.contract_type_main = 'eor' then employment_state_final
+            when contracts.contract_type_main is not null then ccm.contract_state
+            else contracts.state
+        end as contract_state,
         iff(contracts.contract_type_main is not null, ccm.contract_country, contracts.country) as contract_country,
         ccm.client_legal_entity_country,
         ccm.contract_owning_legal_entity_country,
@@ -746,27 +771,6 @@ final as (
         client_profiles.created_at as client_created_at,
         client_profiles.email_onboarded_at as client_email_onboarded_at,
         client_profiles.last_login as client_last_login_at,
-
-        -- Employment Country Data
-        coalesce(et.country, eor_contracts.employment_country) as employment_country,
-        case
-            when
-                employment_country in ('US', 'CA')
-                then
-                    coalesce(
-                        eor_contracts.employment_state,
-                        emp.company_data['personal']['province']::varchar,
-                        emp.company_data['province']::varchar,
-                        emp.company_data['state']::varchar,
-                        emp.company_data['personal']['state']::varchar
-                    )
-            else eor_contracts.employment_state
-        end as employment_state_final,
-        employment_country.name as employment_country_full_name,
-        employment_country.common_name as employment_country_common_name,
-        employment_country.official_name as employment_country_official_name,
-        employment_country.deel_region as employment_country_deel_region,
-        employment_country.sub_region as employment_country_sub_region,
 
         -- Organizations
         -- Fields related to the organization that the contract is arranged with.
