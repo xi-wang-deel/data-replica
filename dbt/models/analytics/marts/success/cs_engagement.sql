@@ -99,6 +99,7 @@ quarterly_target_baseline as (
         is_onboarding_complete as was_onboarding_complete_end_last_quarter,
         is_escalations_only as was_escalations_only_end_last_quarter,
         is_csm_scaled_pooled as was_csm_scaled_pooled_end_last_quarter,
+        account_csm_name as account_csm_name_end_last_quarter,
         csm_engagement_framework_status as csm_engagement_framework_status_end_last_quarter,
         csm_engagement_framework_score as target_baseline_csm_engagement_framework_score,
         csm_client_segment_at_date as csm_client_segment_end_last_quarter
@@ -115,7 +116,7 @@ job_titles as (
     select
         hp.work_email,
         iet.employment_term_effective_date::date as title_valid_from,
-        coalesce(dateadd(day, -1, lead(title_valid_from) over (partition by work_email order by title_valid_from asc)), current_date)
+        coalesce(dateadd(day, -1, lead(title_valid_from) over (partition by hp.work_email order by title_valid_from asc)), current_date)
             as title_valid_until_or_today,
         iet.job_title,
         case
@@ -165,20 +166,20 @@ final as (
         tb.csm_client_segment_end_last_quarter,
         -- If the CSM ID is null or corresponds to 'Scaled Pooled' or 'CSM Team', we cannot assign a job title and the score target level must be specific to such groups
         iff(
-            coalesce(account_csm_id, 'NULL') in ('005Vw000001Lg5JIAS', '0054P00000CmFDtQAN', 'NULL'),
+            coalesce(de.account_csm_name, 'other') in ('csm urgent assist', 'csm team', 'support team', 'other'),
             '',
             coalesce(jt.job_title, jt_fallback.job_title)
         ) as account_csm_job_title_end_last_quarter,
         iff(
-            coalesce(account_csm_id, 'NULL') in ('005Vw000001Lg5JIAS', '0054P00000CmFDtQAN', 'NULL'),
+            coalesce(de.account_csm_name, 'other') in ('csm urgent assist'),
             '',
             coalesce(jt.job_title_adjusted, jt_fallback.job_title_adjusted)
         ) as account_csm_job_title_adjusted_end_last_quarter,
         iff(
-            account_csm_id is null,
+            coalesce(de.account_csm_name, 'other') in ('csm team', 'support team', 'other'),
             'no_target',
             iff(
-                account_csm_id in ('005Vw000001Lg5JIAS', '0054P00000CmFDtQAN'),
+                coalesce(de.account_csm_name, 'other') in ('csm urgent assist'),
                 'scaled_pooled',
                 coalesce(jt.engagement_score_target_level, jt_fallback.engagement_score_target_level)
             )
@@ -233,30 +234,36 @@ final as (
                 or coalesce(lower(de.csm_client_segment_at_date), '') not like '%scale%'
             )
             and de.is_onboarding_complete
-            and not de.is_escalations_only
+            and (
+                de.account_csm_name = 'csm urgent assist'
+                or not de.is_escalations_only
+            )
         ) as is_included_in_portfolio,
         (
             tb.organization_id is not null
             and (
                 -- Prior to this date, clients assigned to the Scaled Pooled had to be excluded from the portfolio
-                tb.date_end_last_quarter >= '2025-01-01'
+                tb.date_end_last_quarter >= '2024-12-31'
                 or coalesce(lower(tb.csm_client_segment_end_last_quarter), '') not like '%scale%'
             )
             and tb.was_onboarding_complete_end_last_quarter
-            and not tb.was_escalations_only_end_last_quarter
+            and (
+                tb.account_csm_name_end_last_quarter = 'csm urgent assist'
+                or not tb.was_escalations_only_end_last_quarter
+            )
         ) as was_included_in_portfolio_end_last_quarter,
         (
-            coalesce(de.account_csm_id, 'NULL') <> coalesce(tb.account_csm_id_end_last_quarter, 'NULL')
-            and de.account_csm_id is not null
-            and tb.account_csm_id_end_last_quarter is null
+            coalesce(de.account_csm_name, 'other') <> coalesce(tb.account_csm_name_end_last_quarter, 'other')
+            and de.account_csm_name is not null
+            and tb.account_csm_name_end_last_quarter is null
         ) as is_csm_first_assigned_in_quarter,
         (
-            coalesce(de.account_csm_id, 'NULL') <> coalesce(tb.account_csm_id_end_last_quarter, 'NULL')
-            and de.account_csm_id is not null
-            and tb.account_csm_id_end_last_quarter is not null
+            coalesce(de.account_csm_name, 'other') <> coalesce(tb.account_csm_name_end_last_quarter, 'other')
+            and de.account_csm_name is not null
+            and tb.account_csm_name_end_last_quarter is not null
         ) as is_csm_reassigned_in_quarter,
         (
-            coalesce(de.account_csm_id, 'NULL') not in ('005Vw000001Lg5JIAS', '0054P00000CmFDtQAN', 'NULL')
+            coalesce(de.account_csm_name, 'other') not in ('csm urgent assist', 'csm team', 'support team', 'other')
             and jt.work_email is null
         ) as is_csm_new_joiner_in_quarter,
 

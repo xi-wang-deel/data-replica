@@ -30,6 +30,10 @@ models:
         description: |
           {{ doc("int_organization_engagement_daily__client_engagement_status") }}
 
+      - name: account_csm_name
+        description: |
+          {{ doc("int_organization_engagement_daily__account_csm_name") }}
+
       - name: account_csm_email
         description: |
           {{ doc("int_organization_engagement_daily__account_csm_email") }}

@@ -89,7 +89,7 @@ order_forms as ( -- Check the dates where each org had a valid order form in adm
         left join {{ ref('int_date') }} as dd
             on
                 oo.start_date <= dd.date
-                and dd.date <= oo.end_date
+                and oo.end_date >= dd.date
     group by all
 ),
 
@@ -108,9 +108,10 @@ daily_csm_owner as (
         isad.account_id,
         isad.partition_date,
         isad.account_csm_id,
-        isud.email as account_csm_email,
+        lower(isud.name) as account_csm_name,
+        isud.email as account_csm_email
 
-    from 
+    from
         {{ ref('int_salesforce_accounts_daily') }} as isad
         left join {{ ref('int_salesforce_users_daily') }} as isud
             on
@@ -171,7 +172,7 @@ daily_clients as ( -- Joins org daily spine to GS clients history
             when ros.reporting_date < fgs.partition_date then fgs.slack_channel_id_gc
             else gch.slack_channel_id_gc
         end is not null as has_slack_channel,
-        coalesce(lower(gch.csm_journey_gc) = 'escalations only',false) as is_escalations_only
+        coalesce(lower(gch.csm_journey_gc) = 'escalations only', false) as is_escalations_only
 
     from retention_organization_spine as ros
         left join {{ ref('stg_gainsight_deel__company_history') }} as gch
@@ -199,7 +200,10 @@ daily_clients_with_activities_and_owners as ( -- Joins daily clients with GS act
     select
         dc.*,
         iff(co.partition_date is null, co_fallback.account_csm_id, co.account_csm_id) as account_csm_id,
-        ifnull(iff(co.partition_date is null, co_fallback.account_csm_id, co.account_csm_id),'NULL') in ('005Vw000001Lg5JIAS','0054P00000CmFDtQAN') as is_csm_scaled_pooled,
+        coalesce(iff(co.partition_date is null, co_fallback.account_csm_name, co.account_csm_name), 'other') in (
+            'csm urgent assist'
+        ) as is_csm_scaled_pooled,
+        iff(co.partition_date is null, co_fallback.account_csm_name, co.account_csm_name) as account_csm_name,
         iff(co.partition_date is null, co_fallback.account_csm_email, co.account_csm_email) as account_csm_email,
         max(ac.activity_date) as last_activity_date,
         max(iff(ac.type_name != 'Email', ac.activity_date, null)) as last_non_email_activity_date
@@ -350,6 +354,7 @@ final as ( -- Classify the engagement status on daily level
         {{ dbt_utils.generate_surrogate_key(['reporting_date', 'organization_id']) }} as unique_key,
         organization_id,
         account_csm_id,
+
         -- Strings
         csm_client_segment_at_date,
         case
@@ -368,13 +373,16 @@ final as ( -- Classify the engagement status on daily level
             when is_disengaged
                 then 'disengaged'
         end as client_engagement_status,
+        account_csm_name,
         account_csm_email,
         saas_primary_product_codes_m0,
+
         -- Dates
         reporting_date,
         last_activity_date,
         last_non_email_activity_date,
         latest_order_form_end_date,
+
         -- Numerics
         engagement_window_length,
         days_since_last_activity,
@@ -383,6 +391,7 @@ final as ( -- Classify the engagement status on daily level
         golden_threshold - total_golden_points as total_points_to_golden,
         saas_revenue_growth_in_window,
         num_saas_primary_products_added,
+
         --Booleans
         is_week_last_day_or_now::boolean as is_week_last_day_or_now,
         is_month_last_day_or_now::boolean as is_month_last_day_or_now,
@@ -400,6 +409,7 @@ final as ( -- Classify the engagement status on daily level
         has_new_saas_primary_product_added,
         has_saas_expansion,
         has_order_form
+
     from daily_client_engagement_base_enriched
 )
 
