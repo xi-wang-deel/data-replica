@@ -31,3 +31,7 @@ True if the question is first in the conversation
 {% docs fact_deel_ai_conversations__conversation_is_last_question_in_conversation %}
 True if the question is last in the conversation
 {% enddocs %}
+
+{% docs fact_deel_ai_conversations__is_user_requested_agent_directly %}
+True if the user directly requested an agent instead of asking a question
+{% enddocs %}

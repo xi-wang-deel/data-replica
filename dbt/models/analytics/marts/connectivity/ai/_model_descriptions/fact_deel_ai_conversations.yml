@@ -216,6 +216,10 @@ models:
       - name: is_support_suggestion_accepted
         description: |
           {{ doc("int_deel_ai_chat_support_conversation_statuses__is_support_suggestion_accepted") }}
+      
+      - name: is_user_requested_agent_directly
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversation_statuses__is_user_requested_agent_directly") }}
 
       - name: has_asked_for_documents
         description: |

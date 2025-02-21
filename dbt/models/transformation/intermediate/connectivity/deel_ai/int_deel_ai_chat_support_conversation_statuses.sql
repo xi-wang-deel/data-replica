@@ -98,6 +98,21 @@ final as (
             = true, false
         ) as is_escalated_immediately,
 
+        -- the user is directly asking for an agent (excludes AI filters)
+        -- the reason for filtering by length is to avoid matching actual 
+        -- questions with one of the keywords
+        coalesce(
+            rlike(
+                last_value(cs.question ignore nulls) over (partition by cs.conversation_id order by cs.message_created_at),
+                '.*(asap|age[nm]t|assistant|call|connect|contact|customer service|forward|live|human|"
+                r"immediate|opera[dt]or|person|phone|rep|reach out|talk|help|speak|support|transfer|urgent|"
+                r"asesor|soporte|hablar).*',
+                'i'
+            )
+            and len(last_value(cs.question ignore nulls) over (partition by cs.conversation_id order by cs.message_created_at))
+            <= 50, false
+        ) as is_user_requested_agent_directly,
+
         coalesce(
             max(case when cs.answer_type = 'support_suggest_agent' then 1 else 0 end) over (partition by cs.conversation_id) = 1,
             false

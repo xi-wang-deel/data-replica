@@ -28,7 +28,8 @@ chat_support_statuses as (
         is_escalated_without_ticket,
         is_escalated_immediately,
         is_support_suggested_by_ai,
-        is_support_suggestion_accepted
+        is_support_suggestion_accepted,
+        is_user_requested_agent_directly,
     from {{ ref('int_deel_ai_chat_support_conversation_statuses') }}
 
 ),
@@ -86,6 +87,7 @@ final as (
         cs.is_support_suggested_by_ai,
         cs.is_support_suggestion_accepted,
         messages.is_negative_feedback,
+        cs.is_user_requested_agent_directly,
         messages.is_feedback_reviewed,
         messages.is_question_answered,
         messages.is_gpt_type_advanced,

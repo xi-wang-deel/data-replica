@@ -31,3 +31,7 @@ Flags if the conversation was suggested by AI to escalate.
 {% docs int_deel_ai_chat_support_conversation_statuses__is_support_suggestion_accepted %}
 Flags if user accepts the suggestion to escalate to a support agent.
 {% enddocs %}
+
+{% docs int_deel_ai_chat_support_conversation_statuses__is_user_requested_agent_directly %}
+True if the user directly requested an agent instead of asking a question
+{% enddocs %}
