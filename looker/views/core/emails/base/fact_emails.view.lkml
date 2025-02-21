@@ -4,6 +4,23 @@ view: fact_emails {
     -- if prod -- analytics.platform.fact_emails
     ;;
 
+  dimension: email_id {
+    type: string
+    primary_key: yes
+    sql: ${TABLE}."EMAIL_ID" ;;
+    description: "Primary key - the unique identifier for every email"
+  }
+
+  dimension: last_organization_id {
+    type: number
+    sql: ${TABLE}."LAST_ORGANIZATION_ID" ;;
+  }
+
+  dimension: last_profile_id {
+    type: number
+    sql: ${TABLE}."LAST_PROFILE_ID" ;;
+  }
+
   dimension: email_address {
     type: string
     sql: ${TABLE}."EMAIL_ADDRESS" ;;
@@ -50,26 +67,61 @@ view: fact_emails {
   dimension: email_template_description {
     type: string
     sql: ${TABLE}."EMAIL_TEMPLATE_DESCRIPTION" ;;
+    description: "Description of the email template."
   }
 
   dimension: email_template_audience {
     type: string
     sql: ${TABLE}."EMAIL_TEMPLATE_AUDIENCE" ;;
+    description: "The target audience of the email template, multiple audiences can be included."
   }
 
   dimension: email_template_owner_team {
     type: string
     sql: ${TABLE}."EMAIL_TEMPLATE_OWNER_TEAM" ;;
+    description: "Owner team of the email template."
   }
 
   dimension: email_template_delete_reason {
     type: string
     sql: ${TABLE}."EMAIL_TEMPLATE_DELETE_REASON" ;;
+    description: "Delete reason of the email template."
+  }
+
+  dimension: criticality {
+    type: string
+    sql: ${TABLE}."CRITICALITY" ;;
+    description: "Indicates the importance of the email template, can be 'high', 'medium' or 'low'."
+  }
+
+  dimension: event_action {
+    type: string
+    sql: ${TABLE}."EVENT_ACTION" ;;
+    description: "The Amplitude event name to be saved when users are expected to complete an action by clicking on a button."
   }
 
   dimension: is_template_disabled {
     type: yesno
     sql: ${TABLE}."IS_TEMPLATE_DISABLED" ;;
+    description: "Flags if the email template is disabled."
+  }
+
+  dimension: is_actionable {
+    type: yesno
+    sql: ${TABLE}."IS_ACTIONABLE" ;;
+    description: "Flags if the email template includes a clear call to action, such as 'Sign Contract' or 'Pay Now'."
+  }
+
+  dimension: is_mandatory {
+    type: yesno
+    sql: ${TABLE}."IS_MANDATORY" ;;
+    description: "Flags if the email template is mandatory. These are system notifications that users cannot opt out of e.g. 'Reset Password', '2FA'."
+  }
+
+  dimension: has_sensitive_information {
+    type: yesno
+    sql: ${TABLE}."HAS_SENSITIVE_INFORMATION" ;;
+    description: "Flags if the email tamplate has sensitive information e.g. PII, financial, legal or health information."
   }
 
   dimension_group: email_bounced {
@@ -128,22 +180,6 @@ view: fact_emails {
     sql: ${TABLE}."EMAIL_DELIVERED_AT" ;;
   }
 
-  dimension: email_id {
-    type: string
-    primary_key: yes
-    sql: ${TABLE}."EMAIL_ID" ;;
-  }
-
-  dimension: last_organization_id {
-    type: number
-    sql: ${TABLE}."LAST_ORGANIZATION_ID" ;;
-  }
-
-  dimension: last_profile_id {
-    type: number
-    sql: ${TABLE}."LAST_PROFILE_ID" ;;
-  }
-
   dimension_group: email_opened {
     type: time
     timeframes: [
@@ -194,6 +230,7 @@ view: fact_emails {
   dimension: email_template_name {
     type: string
     sql: ${TABLE}."EMAIL_TEMPLATE_NAME" ;;
+    description: "Name of the template."
   }
 
   dimension: email_template_subject {
