@@ -7,9 +7,9 @@ models:
     description: |
       Table storing Deel and Partner marketing event attendance and registration records.
     columns:
-      - name: list_upload_id
+      - name: unique_key
         description: |
-          {{ doc("stg_hubspot_deel__marketing_event_list_uploads_list_upload_id") }}
+          {{ doc("int_hubspot_marketing_events_unique_key") }}
         data_tests:
           - unique
           - not_null

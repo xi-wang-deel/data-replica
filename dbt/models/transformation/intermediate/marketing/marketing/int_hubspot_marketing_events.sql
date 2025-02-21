@@ -28,7 +28,6 @@ events_with_contacts as (
 signups as (
     select
         -- IDs
-        list_upload_id,
         hubspot_id,
 
         -- Strings
@@ -41,12 +40,15 @@ signups as (
         converted_at as event_at
     from events_with_contacts
     where conversion_type in ('self-sign-up', 'in-app')
+    -- dedup same events happening on the same day
+    qualify row_number() over (
+        partition by hubspot_id, event_at::date, event_category order by event_at desc
+    ) = 1
 ),
 
 attendances as (
     select
         -- IDs
-        list_upload_id,
         hubspot_id,
 
         -- Strings
@@ -64,14 +66,27 @@ attendances as (
     from events_with_contacts
     where event_type in
         ('deel hosted event', 'partner hosted event', 'tradeshow', 'partner tradeshow', 'partner sponsored event', 'partner webinar')
+    -- dedup same events happening on the same day
+    qualify row_number() over (
+        partition by hubspot_id, event_at::date, event_action, event_category, event_engagement_level order by event_at
+    ) = 1
 ),
 
-final as (
+unioned as (
     select * from signups
     
     union all
     
     select * from attendances
+),
+
+final as (
+    select
+        {{ dbt_utils.generate_surrogate_key(
+            ['hubspot_id', 'event_action', 'event_category', 'event_engagement_level', 'event_at']
+        ) }} as unique_key,
+        *
+    from unioned
 )
 
 select * from final
