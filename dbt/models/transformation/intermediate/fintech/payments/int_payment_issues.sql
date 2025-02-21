@@ -26,11 +26,14 @@ payments as (
         p.status as payment_status,
         p.amount as payment_amount,
         p.provider,
+        w.country,
         p.currency,
         p.amount / c.fx_rate as payment_amount_usd
     from {{ ref('base_deel_payments__payment') }} as p
         left join {{ ref('stg_deel_public__transactions') }} as t
-            on t.transaction_id::varchar = p.client_ref::varchar
+            on p.client_ref::varchar = t.transaction_id::varchar
+        left join {{ ref('stg_deel_public__withdrawal') }} as w
+            on p.client_ref::varchar = w.transaction_id::varchar
         left join conversion as c
             on
                 p.created_at::date = c.conversion_date
@@ -84,9 +87,11 @@ final as (
         prov_credit_out.transaction_id as provisional_credit_out_transaction_id,
 
         -- Strings
+        workbench_tasks.assignee_email,
         payment_issues.status,
         payment_issues.recall_status,
         payments.payment_status,
+        payments.country as payment_country,
         payments.currency as payment_currency,
         payments.provider as payment_provider,
         recalls.currency as recall_currency,
@@ -120,6 +125,8 @@ final as (
         -- Semi-structured data
 
     from {{ ref('stg_deel_payments__payment_issues') }} as payment_issues
+        left join {{ ref('int_ops_workbench_tasks') }} as workbench_tasks
+            on workbench_tasks.source_id = payment_issues.payment_issue_id
         left join payments
             on payment_issues.payment_id = payments.payment_id
         left join transactions as recalls

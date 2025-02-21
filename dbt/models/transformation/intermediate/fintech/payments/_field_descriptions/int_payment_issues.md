@@ -4,6 +4,10 @@
 Provider of the payment that originated the issue
 {% enddocs %}
 
+{% docs int_payment_issues__payment_country %}
+Country of the payment that originated the issue
+{% enddocs %}
+
 {% docs int_payment_issues__payment_currency %}
 Currency of the payment that originated the issue
 {% enddocs %}

@@ -20,9 +20,11 @@ select
     provisional_credit_out_transaction_id,
 
     -- Strings
+    assignee_email,
     status,
     recall_status,
     payment_status,
+    payment_country,
     payment_currency,
     payment_provider,
     recall_currency,
