@@ -149,7 +149,7 @@ US - Consular Support,,,OTHER,FALSE,FALSE
 Implementation_Fees_One_Time,,,,FALSE,TRUE
 GP_Country_Fee,gp,payroll,GP,FALSE,TRUE
 GP_Software_Fee,gp,payroll,GP,FALSE,TRUE
-ATS,,,OTHER,FALSE,TRUE
+ATS,,,DEEL_ATS,TRUE,TRUE
 HRS_E2E,,,OTHER,FALSE,TRUE
 U-PLT-DEELIT,it,deel_it,DEEL_IT,FALSE,TRUE
 U-TS_DEEL_IT,it,deel_it,DEEL_IT,FALSE,TRUE
