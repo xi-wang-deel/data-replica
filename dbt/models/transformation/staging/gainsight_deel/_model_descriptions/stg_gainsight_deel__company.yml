@@ -32,3 +32,7 @@ models:
       - name: csm_journey
         description: |
           {{ doc("stg_gainsight_deel__company__csm_journey") }}
+
+      - name: collections_handover_reason
+        description: |
+          {{ doc("stg_gainsight_deel__company__collections_handover_reason") }}

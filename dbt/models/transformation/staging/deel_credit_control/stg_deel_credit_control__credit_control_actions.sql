@@ -20,6 +20,9 @@ with final as (
         -- Booleans
         has_blocked_withdrawals_from_balance,
         is_written_off,
+        is_eor_contract_onboarding_blocked,
+        is_increasing_eor_spending_blocked,
+        is_gp_deposit_refunds_blocked,
         -- Dates
 
         -- Timestamps

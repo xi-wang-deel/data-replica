@@ -15,24 +15,42 @@ models:
         data_tests:
           - unique
           - not_null
+
       - name: organization_id
         description: |
           {{ doc("stg_deel_credit_control__credit_control_actions__organization_id") }}
         data_tests:
           - unique
           - not_null
+
       - name: has_blocked_withdrawals_from_balance
         description: |
           {{ doc("stg_deel_credit_control__credit_control_actions__has_blocked_withdrawals_from_balance") }}
+
       - name: version
         description: |
           {{ doc("stg_deel_credit_control__credit_control_actions__version") }}
+
       - name: is_written_off
         description: |
           {{ doc("stg_deel_credit_control__credit_control_actions__is_written_off") }}
+
       - name: created_at
         description: |
           {{ doc("stg_deel_credit_control__credit_control_actions__created_at") }}
+
       - name: updated_at
         description: |
           {{ doc("stg_deel_credit_control__credit_control_actions__updated_at") }}
+
+      - name: is_eor_contract_onboarding_blocked
+        description: |
+          {{ doc("stg_deel_credit_control__credit_control_actions__is_eor_contract_onboarding_blocked") }}
+
+      - name: is_increasing_eor_spending_blocked
+        description: |
+          {{ doc("stg_deel_credit_control__credit_control_actions__is_increasing_eor_spending_blocked") }}
+
+      - name: is_gp_deposit_refunds_blocked
+        description: |
+          {{ doc("stg_deel_credit_control__credit_control_actions__is_gp_deposit_refunds_blocked") }}

@@ -1,4 +1,3 @@
-
 # stg_gainsight_deel__company
 
 {% docs stg_gainsight_deel__company__gs_company_id %}
@@ -54,4 +53,8 @@ Seniority level (1-5) of client's HR stakeholder.
 Gainsight calculates CSM journey as CSM Owned if: CSM Client Segment is not SMB - Pooled Scale, status is active and stage is not onboarding.
 OR if: Status is active and First Payment Date > Last 30 days (aka 30+ days ago).
 If neither of these groups of arguments are true, the company's CSM journey is set to Escalations Only.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__company__collections_handover_reason %}
+Reason of debt handover from CS team to Credit Control team
 {% enddocs %}

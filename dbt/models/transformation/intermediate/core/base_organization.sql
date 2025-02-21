@@ -483,7 +483,10 @@ credit_control_actions as (
     select
         organization_id,
         has_blocked_withdrawals_from_balance,
-        is_written_off
+        is_written_off,
+        is_eor_contract_onboarding_blocked,
+        is_increasing_eor_spending_blocked,
+        is_gp_deposit_refunds_blocked
     from {{ ref('stg_deel_credit_control__credit_control_actions') }}
 ),
 
@@ -532,7 +535,8 @@ usp_enablement as (
 csm_journey_gainsight as (
     select distinct
         organization_id,
-        csm_journey
+        csm_journey,
+        collections_handover_reason
     from {{ ref('stg_gainsight_deel__company') }}
 ),
 
@@ -660,6 +664,7 @@ final as (
         salesforce_accounts.sf_onboarding_status,
         salesforce_accounts.sf_stage,
         gs.csm_journey,
+        gs.collections_handover_reason,
         org.eor_early_invoice_currency,
         eaa.engage_apps_active_list,
         org.screening_status,
@@ -777,8 +782,12 @@ final as (
         ccs.has_entities_w_gp_notifications_enabled,
         ccs.has_entities_w_eor_early_payouts_allowed,
         ccs.has_entities_w_eor_notifications_enabled,
-        coalesce(cca.has_blocked_withdrawals_from_balance, false) as has_blocked_withdrawals_from_balance,
-        coalesce(cca.is_written_off, false) as is_written_off,
+        cca.has_blocked_withdrawals_from_balance,
+        cca.is_written_off,
+        cca.is_eor_contract_onboarding_blocked,
+        cca.is_increasing_eor_spending_blocked,
+        cca.is_gp_deposit_refunds_blocked,
+
 
         -- Dates
         iff(

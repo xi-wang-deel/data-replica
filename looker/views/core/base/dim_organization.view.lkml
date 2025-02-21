@@ -1697,6 +1697,34 @@ view: dim_organization {
     description: "Flag (opted_out_of_reference_participation_c) to identify whether the account opted out of reference participation. It is pulled from the Salesforce Account object."
   }
 
+  dimension: is_eor_contract_onboarding_blocked {
+    group_label: "1) Organization Booleans"
+    type: yesno
+    sql: ${TABLE}."IS_EOR_CONTRACT_ONBOARDING_BLOCKED" ;;
+    description: "To indicate if EOR contract onboarding is blocked for organization"
+  }
+
+    dimension: is_increasing_eor_spending_blocked {
+    group_label: "1) Organization Booleans"
+    type: yesno
+    sql: ${TABLE}."IS_INCREASING_EOR_SPENDING_BLOCKED" ;;
+    description: "To indicate if adding new EOR expenses and salary increase are blocked for organization"
+  }
+
+    dimension: is_gp_deposit_refunds_blocked {
+    group_label: "1) Organization Booleans"
+    type: yesno
+    sql: ${TABLE}."IS_GP_DEPOSIT_REFUNDS_BLOCKED" ;;
+    description: "To indicate if GP deposit refunds are blocked for organization"
+  }
+
+    dimension: collections_handover_reason {
+    group_label: "1) Organization Dimensions"
+    type: string
+    sql: ${TABLE}."COLLECTIONS_HANDOVER_REASON" ;;
+    description: "Reason of debt handover from CS team to Credit Control team"
+  }
+
 #}
 
 ##################

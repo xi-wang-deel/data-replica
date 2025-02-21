@@ -1080,4 +1080,20 @@ models:
 
       - name: has_contract_creation_approval_policy
         description: |
-          {{ doc("base_organization__has_contract_creation_approval_policy") }} 
+          {{ doc("base_organization__has_contract_creation_approval_policy") }}
+
+      - name: is_eor_contract_onboarding_blocked
+        description: |
+          {{ doc("stg_deel_credit_control__credit_control_actions__is_eor_contract_onboarding_blocked") }}
+
+      - name: is_increasing_eor_spending_blocked
+        description: |
+          {{ doc("stg_deel_credit_control__credit_control_actions__is_increasing_eor_spending_blocked") }}
+
+      - name: is_gp_deposit_refunds_blocked
+        description: |
+          {{ doc("stg_deel_credit_control__credit_control_actions__is_gp_deposit_refunds_blocked") }}
+
+      - name: collections_handover_reason
+        description: |
+          {{ doc("stg_gainsight_deel__company__collections_handover_reason") }}

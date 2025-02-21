@@ -345,6 +345,7 @@ final as (
         base_organization.sf_onboarding_status,
         base_organization.sf_stage,
         base_organization.csm_journey,
+        base_organization.collections_handover_reason,
         base_organization.netx_description,
         base_organization.netx_type,
         base_organization.netx_status,
@@ -559,6 +560,9 @@ final as (
         base_organization.has_blocked_withdrawals_from_balance,
         base_organization.is_written_off,
         base_organization.is_earned_wage_access_enabled,
+        base_organization.is_eor_contract_onboarding_blocked,
+        base_organization.is_increasing_eor_spending_blocked,
+        base_organization.is_gp_deposit_refunds_blocked,
 
         -- Dates
         base_organization.first_payment_date_including_deposits,
