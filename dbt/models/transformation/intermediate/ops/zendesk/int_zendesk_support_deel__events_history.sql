@@ -6,6 +6,13 @@
     tags = ['zendesk_support']
 ) }}
 
+-- Returns the list sorted alphabetically
+{% set movement_event_categories = dbt_utils.get_column_values(
+        table=ref('int_zendesk_support_deel__ticket_movements'),
+        column='movement_type'
+    )
+%}
+
 with ticket_field_history_base as (
     select *
     from {{ ref('int_zendesk_support_deel__tickets_field_history_rf') }}
@@ -29,6 +36,26 @@ tags_history as (
 ticket_movements as (
     select *
     from {{ ref('int_zendesk_support_deel__ticket_movements') }}
+),
+
+deel_ai_chats as ( -- bringing DEEL AI chats in so that we can see which tickets were initiated from AI support
+    select *
+    from {{ ref('int_deel_ai_chat_support_conversations') }}
+    where first_ticket_id is not null -- get chats that were successfully escalated to ZD
+),
+
+root_ticket_mapping as (
+    select distinct
+        root_ticket_id,
+        linked_ticket_id as ticket_id
+    from ticket_movements
+
+    union
+
+    select distinct
+        root_ticket_id,
+        original_ticket_id as ticket_id
+    from ticket_movements
 ),
 
 tickets_field_history_window_functions as (
@@ -207,6 +234,50 @@ movement_events as (
     qualify row_number() over (partition by movement.unique_key order by field_history.field_updated_at desc) = 1
 ),
 
+deel_ai_chat_events as (
+    select
+        --IDs
+        first_ticket_id as ticket_id,
+        null as tickets_field_history_unique_id,
+        null as author_user_id,
+        null as event_assigned_agent_id,
+        null as event_assigned_group_id,
+
+        -- Strings
+        'ai_chat' as event_category,
+        'ai_chat' as event_starting_name,
+        'ai_chat' as event_ending_name,
+        'created' as event_starting_value_name,
+        'escalated' as event_ending_value_name,
+        conversation_id::string as event_starting_value_raw,
+        first_ticket_id::string as event_ending_value_raw,
+        null as author_name,
+        null as author_role,
+        null as event_assigned_group,
+        null as event_assigned_group_category,
+        null as event_assigned_agent_name,
+        null as event_status,
+        null as previous_field_value,
+        null as event_movement_subcategory,
+        'deel_ai' as movement_event_moved_from_tool,
+        'zendesk' as movement_event_moved_to_tool,
+
+        -- Numerics
+        1 as event_category_activity_rank_asc_base,
+        1 as event_category_activity_rank_desc_base,
+
+        -- Timestamps
+        conversation_initiated_at as event_started_at,
+        first_ticket_created_at as event_ended_at,
+
+        -- Booleans
+        null as is_automation_author,
+        null as is_escalation_declined
+
+    from
+        deel_ai_chats
+),
+
 merged_events as (
     select *
     from ticket_field_events
@@ -218,6 +289,9 @@ merged_events as (
     union all
     select *
     from movement_events
+    union all
+    select *
+    from deel_ai_chat_events
 ),
 
 ranked_activity as (
@@ -250,6 +324,7 @@ final as (
             as event_history_unique_id,
         ranked_activity.tickets_field_history_unique_id,
         ranked_activity.ticket_id,
+        root.root_ticket_id,
         ranked_activity.author_user_id,
         ranked_activity.event_assigned_agent_id,
         ranked_activity.event_assigned_group_id,
@@ -283,6 +358,7 @@ final as (
         ai_thank_you.tag is not null as is_ai_thank_you,
         ranked_activity.is_automation_author,
         ranked_activity.is_escalation_declined,
+        array_contains(ranked_activity.event_category::variant, {{ movement_event_categories }}) as is_movement_event_category,
 
         ranked_activity.event_started_at,
         ranked_activity.event_ended_at,
@@ -355,6 +431,9 @@ final as (
 
     from
         ranked_activity
+
+        left join root_ticket_mapping as root
+            on ranked_activity.ticket_id = root.ticket_id
 
         left join base_conversation as conversation
             on

@@ -98,7 +98,7 @@ ticket_metrics as (
         ticket_id,
 
         -- metric timers
-        -- for metrics where there is only one instances per ticket, get the business and calendar minutes for each metric
+        -- for metrics where there is only one instance per ticket, get the business and calendar minutes for each metric
         {% for metric in single_instance_ticket_metrics %}
             max(case when metric = '{{ metric }}' then business_minutes_used_to_fulfill_sla end) as {{ metric }}_business_minutes,
             max(case when metric = '{{ metric }}' then calendar_minutes_used_to_fulfill_sla end) as {{ metric }}_calendar_minutes,
@@ -115,6 +115,10 @@ ticket_metrics as (
         -- gets the boolean for whether each metric has an SLA on the ticket
         {% for metric in relevant_ticket_metrics %} --noqa
                 max(case when metric = '{{ metric }}' then has_sla_target end) as has_{{ metric }}_sla_target, --noqa
+        {% endfor %} --noqa
+        -- gets the number of times the metric was applied per ticket, for most this should just be one
+        {% for metric in relevant_ticket_metrics %}
+            count(case when metric = '{{ metric }}' then ticket_id end) as {{ metric }}_metric_instances, --noqa
         {% endfor %} --noqa
 
     from
@@ -137,6 +141,13 @@ final as (
         sla.periodic_update_time_sla_name,
 
         -- Numerics
+        coalesce(metric.first_reply_time_metric_instances, 0) as first_reply_time_metric_instances,
+        coalesce(metric.next_reply_time_metric_instances, 0) as next_reply_time_metric_instances,
+        coalesce(metric.resolution_time_metric_instances, 0) as resolution_time_metric_instances,
+        coalesce(metric.requester_wait_time_metric_instances, 0) as requester_wait_time_metric_instances,
+        coalesce(metric.agent_work_time_metric_instances, 0) as agent_work_time_metric_instances,
+        coalesce(metric.periodic_update_time_metric_instances, 0) as periodic_update_time_metric_instances,
+
         coalesce(sla.first_reply_time_sla_instances, 0) as first_reply_time_sla_instances,
         coalesce(sla.next_reply_time_sla_instances, 0) as next_reply_time_sla_instances,
         coalesce(sla.resolution_time_sla_instances, 0) as resolution_time_sla_instances,

@@ -16,6 +16,7 @@ with final as (
         author_user_id,
         event_assigned_agent_id,
         event_assigned_group_id,
+        root_ticket_id,
 
         -- Strings
         event_category,
@@ -77,6 +78,16 @@ with final as (
 
     from
         {{ ref('int_zendesk_support_deel__events_history') }}
+
+    where event_category in (
+        'assign',
+        'group',
+        'status',
+        'handling',
+        'escalation',
+        'deescalation',
+        'transfer'
+    ) -- selecting only the event categories that we want to surface to marts
 )
 
 select *

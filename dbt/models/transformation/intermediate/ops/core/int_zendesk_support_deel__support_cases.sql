@@ -1,0 +1,177 @@
+-- int_zendesk_support_deel__support_cases.sql
+
+{{ config(
+    materialized = 'table',
+    schema = 'ops',
+    tags = ['zendesk_support']
+) }}
+
+with int_events_history as (
+    select *
+    from {{ ref('int_zendesk_support_deel__events_history') }}
+),
+
+int_tickets as (
+    select *
+    from {{ ref('int_zendesk_support_deel__tickets') }}
+),
+
+int_jira_issues as (
+    select *
+    from {{ ref('int_jira_deel__issues') }}
+),
+
+int_users as (
+    select *
+    from {{ ref('int_zendesk_support_deel__users') }}
+),
+
+int_ticket_metrics as (
+    select *
+    from {{ ref('int_zendesk_support_deel__ticket_metrics') }}
+),
+
+ticket_movement_and_linked_ticket_metrics as (
+    select
+        e.root_ticket_id,
+        max(case when e.event_category_activity_rank_desc = 1 then e.event_ended_at end) as solved_at,
+        count(case when e.event_category in ('escalation', 'transfer', 'deescalation') then 1 end) as movements,
+        count(case when e.event_category in ('escalation') then 1 end) as escalations,
+        count(distinct case when e.movement_event_moved_to_tool = 'zendesk' then e.event_ending_value_raw::string end) as distinct_tickets_involved,
+        count(distinct case when e.movement_event_moved_to_tool = 'jira' then e.event_ending_value_raw::string end) as distinct_issues_involved,
+        max(case when e.event_category_activity_rank_desc = 1 then e.event_ending_value_raw::string end) as last_movement_linked_id,
+        max(case when e.event_category_activity_rank_desc = 1 then e.event_ending_value_name end) as last_movement_to_group,
+        max(case when e.event_category_activity_rank_desc = 1 then e.movement_event_moved_to_tool end) as last_movement_to_tool,
+        max(case when e.event_category_activity_rank_desc = 1 then t.last_group_category_ever end) as last_group_category,
+        array_agg(distinct case when e.movement_event_moved_to_tool = 'zendesk' then e.event_ending_value_raw::string end) as ticket_ids,
+        array_agg(distinct case when e.movement_event_moved_to_tool = 'jira' then e.event_ending_value_raw::string end) as issue_keys,
+        listagg(e.event_ending_value_name, ', ') within group (order by e.event_started_at) as groups_list,
+        listagg(distinct t.via_channel, ', ') as channel_list,
+        count(t.agent_csat_score) as csats_submitted,
+        count(case when t.agent_csat_score < 3 then t.ticket_id end) as negative_csats_submitted,
+        sum(t.agent_csat_score) as csat_total_score,
+        sum(metric.resolution_time_business_seconds) as trt_total_business_seconds,
+        sum(metric.resolution_time_calendar_seconds) as trt_total_calendar_seconds,
+        sum(metric.resolution_time_metric_instances) as trt_instances,
+        sum(metric.requester_wait_time_business_seconds) as tpt_total_business_seconds,
+        sum(metric.requester_wait_time_calendar_seconds) as tpt_total_calendar_seconds,
+        sum(metric.requester_wait_time_metric_instances) as tpt_instances,
+        sum(case when e.event_category_activity_rank_asc = 1 then metric.first_reply_time_business_seconds end) as frt_business_seconds,
+        sum(case when e.event_category_activity_rank_asc = 1 then metric.first_reply_time_calendar_seconds end) as frt_calendar_seconds,
+        sum(case when e.event_category_activity_rank_asc = 1 then metric.first_reply_time_metric_instances end) as frt_instances
+
+
+    from
+        int_events_history as e
+        left join int_tickets as t
+            on e.event_ending_value_raw::string = t.ticket_id::string
+        left join int_ticket_metrics as metric
+            on e.event_ending_value_raw::string = metric.ticket_id::string
+
+    where e.is_movement_event_category = true
+
+    group by all
+),
+
+other_ticket_metrics as (
+    select
+        root_ticket_id,
+        min(event_started_at) as created_at,
+        count(distinct case when event_category = 'assign' then event_starting_value_raw end) as distinct_agents,
+        boolor_agg(event_category = 'ai_chat') as was_started_in_ai
+    from
+        int_events_history
+
+    group by all
+),
+
+final as (
+    select
+
+        -- IDs
+        tm.root_ticket_id,
+        root_ticket.deel_ai_conversation_id,
+        tm.last_movement_linked_id,
+        root_ticket.requester_id,
+
+        -- Strings
+        tm.groups_list,
+        tm.channel_list,
+        tm.last_movement_to_tool,
+        tm.last_movement_to_group,
+        tm.last_group_category,
+        root_ticket.via_channel,
+        root_ticket.custom_root_cause_support as root_cause_support,
+        root_ticket.custom_domain as domain,
+        root_ticket.custom_product_team as product_team, --will update name later
+        root_ticket.product_vertical,
+        requester.last_created_profile_type as profile_type,
+        requester.worker_type,
+        last_ticket.status as last_ticket_status,
+        last_issue.status_category as last_issue_status,
+        coalesce(
+            case
+                when last_ticket_status in ('solved', 'closed') then 'closed_by_agent'
+                when last_ticket_status is not null then 'open_in_zd'
+            end,
+            case
+                when last_issue_status in ('To Do', 'In Progress') then 'open_in_jira'
+                when last_issue_status = 'Done' then 'closed_by_agent'
+            end
+        ) as support_case_status,
+
+        -- Numerics
+        tm.movements,
+        tm.escalations,
+        tm.distinct_tickets_involved,
+        tm.distinct_issues_involved,
+        tm.csats_submitted,
+        tm.negative_csats_submitted,
+        tm.csat_total_score::int as csat_total_score,
+        tm.trt_total_business_seconds,
+        tm.trt_total_calendar_seconds,
+        tm.trt_instances,
+        tm.tpt_total_business_seconds,
+        tm.tpt_total_calendar_seconds,
+        tm.tpt_instances,
+        tm.frt_business_seconds,
+        tm.frt_calendar_seconds,
+        tm.frt_instances,
+        om.distinct_agents,
+
+        -- Booleans
+        om.was_started_in_ai,
+
+        -- Timestamps
+        om.created_at,
+        tm.solved_at,
+
+        -- Semi structured data
+        tm.ticket_ids,
+        tm.issue_keys
+
+    from
+        ticket_movement_and_linked_ticket_metrics as tm
+
+        left join other_ticket_metrics as om
+            on tm.root_ticket_id = om.root_ticket_id
+
+        left join int_tickets as root_ticket
+            on tm.root_ticket_id = root_ticket.ticket_id
+
+        left join int_tickets as last_ticket
+            on tm.last_movement_linked_id = last_ticket.ticket_id::string
+
+        left join int_jira_issues as last_issue
+            on tm.last_movement_linked_id = last_issue.issue_key
+
+        left join int_users as requester
+            on root_ticket.requester_id = requester.user_id
+
+    where
+        root_ticket.exclude_from_analytics = false
+        and root_ticket.via_channel_category != 'internal'
+)
+
+select *
+from final

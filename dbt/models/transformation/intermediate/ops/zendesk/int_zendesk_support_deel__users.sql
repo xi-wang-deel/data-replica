@@ -21,6 +21,14 @@ org_chart as (
     from {{ ref('int_deel_hr_deel_org_chart') }}
 ),
 
+profiles as (
+    select
+        *,
+        iff(is_employee = true and profile_type like '%contractor%', replace(profile_type, 'contractor', 'eor_employee'), profile_type)
+            as profile_type_base
+    from {{ ref('stg_deel_public__profile') }}
+),
+
 group_members as (
     select
         gm.user_id,
@@ -37,16 +45,17 @@ group_members as (
 zd_email_admin_data as (
     select
         u.user_id,
-        listagg(distinct p.profile_type, ', ') within group (order by p.profile_type) as profile_type,
+        listagg(distinct p.profile_type_base, ', ') within group (order by p.profile_type_base) as profile_type,
         max(iff(coalesce(profile_pt.tag_name, contract_pt.tag_name) = 'vip eor', true, false)) as is_profile_tagged_in_admin_as_vip_eor,
         max(iff(coalesce(profile_pt.tag_name, contract_pt.tag_name) = 'expedite', true, false)) as is_profile_tagged_in_admin_as_expedite,
         max(org.organization_id) as profile_organization_id,
         listagg(distinct org.name, ', ') within group (order by org.name) as organization_name,
         min(eor.start_date) as employee_start_date,
-        min(p.is_employee) as is_employee
+        min(p.is_employee) as is_employee,
+        max_by(p.profile_type_base, p.created_at) as last_created_profile_type
     from
         zd_users as u
-        left join {{ ref('stg_deel_public__profile') }} as p
+        left join profiles as p
             on lower(u.email) = lower(p.email)
         left join {{ ref('int_eor_contracts') }} as eor
             on p.profile_id = eor.worker_profile_id
@@ -58,7 +67,6 @@ zd_email_admin_data as (
             on p.last_organization_id = org.organization_id
     where
         p.profile_type not in ('icp')
-        and (p.kyc not in ('suspected', 'rejected') or p.kyc is null)
     group by 1
 )
 
@@ -93,8 +101,17 @@ select
     u.url,
     u.support_team_lead,
     u.pod_affiliation,
-    iff(ad.is_employee = true and ad.profile_type like '%contractor%', replace(ad.profile_type, 'contractor', 'eor_employee'), ad.profile_type)
-        as profile_type,
+    ad.profile_type,
+    ad.last_created_profile_type,
+    case
+        when ad.last_created_profile_type in ('client', 'client_temporary') then 'client'
+        when ad.last_created_profile_type = 'deel' then 'deel_internal'
+        when ad.last_created_profile_type = 'direct_employee' then 'gp'
+        when ad.last_created_profile_type = 'hris_direct_employee' then 'hris_direct_employee'
+        when ad.last_created_profile_type = 'eor_employee' then 'eor'
+        when ad.last_created_profile_type = 'peo_employee' then 'peo_employee'
+        when ad.last_created_profile_type = 'contractor' then 'ic'
+    end as worker_type,
     ad.is_profile_tagged_in_admin_as_vip_eor,
     ad.is_profile_tagged_in_admin_as_expedite,
     ad.organization_name,

@@ -1,0 +1,93 @@
+version: 2
+
+models:
+  - name: int_deel_ai_chat_support_conversations
+    config:
+      group: connectivity
+    description:  |
+
+      Table description
+
+    columns:
+      - name: conversation_id
+        description: |
+          {{ doc("deel_wiki_conversation_content__conversation_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: first_ticket_id
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversation_statuses__first_ticket_id") }}
+
+      - name: sunshine_conversation_id
+        description: |
+          {{ doc("zendesk_support_deel_tickets__sunshine_conversation_id") }}
+
+      - name: channel
+        description: |
+          {{ doc("deel_wiki_conversations__channel") }}
+
+      - name: chat_support_conversation_status
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversation_statuses__chat_support_conversation_status") }}
+
+      - name: count_zd_tickets
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversation_statuses__count_of_zendesk_tickets") }}
+
+      - name: feedback_total_score
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversations__feedback_total_score") }}
+
+      - name: feedbacks_submitted
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversations__feedbacks_submitted") }}
+
+      - name: is_escalated_immediately
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversation_statuses__is_escalated_immediately") }}
+
+      - name: is_escalated_without_ticket
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversation_statuses__is_escalated_without_ticket") }}
+
+      - name: is_support_suggested_by_ai
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversation_statuses__is_support_suggested_by_ai") }}
+
+      - name: is_support_suggestion_accepted
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversation_statuses__is_support_suggestion_accepted") }}
+
+      - name: negative_feedbacks_submitted
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversations__negative_feedbacks_submitted") }}
+
+      - name: profile_type
+        description: |
+          {{ doc("deel_wiki_conversations__profile_type") }}
+
+      - name: reason_for_chat
+        description: |
+          {{ doc("stg_deel_wiki__conversation_chat_support_tags__reason_for_chat") }}
+
+      - name: ticket_ids
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversation_statuses__ticket_ids") }}
+
+      - name: worker_type
+        description: |
+          {{ doc("deel_wiki_conversations__worker_type") }}
+
+      - name: conversation_initiated_at
+        description: |
+          {{ doc("deel_wiki_conversations__created_at") }}
+
+      - name: first_ticket_created_at
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversation_statuses__first_ticket_created_at") }}
+
+      - name: last_message_at
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversation_statuses__last_message_at") }}

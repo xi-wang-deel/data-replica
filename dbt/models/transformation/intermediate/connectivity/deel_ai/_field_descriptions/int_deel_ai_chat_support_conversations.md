@@ -1,0 +1,42 @@
+# int_deel_ai_chat_support_conversations
+
+{% docs int_deel_ai_chat_support_conversations__feedback_total_score %}
+Total of all feedback scores submitted for this conversation
+{% enddocs %}
+
+{% docs int_deel_ai_chat_support_conversations__feedbacks_submitted %}
+Number of feedback scores submitted for this conversation
+{% enddocs %}
+
+{% docs int_deel_ai_chat_support_conversations__negative_feedbacks_submitted %}
+Number of negative feedbacks submitted for this conversation
+{% enddocs %}
+
+{% docs int_deel_ai_chat_support_conversations__profile_type %}
+
+{% enddocs %}
+
+{% docs int_deel_ai_chat_support_conversations__reason_for_chat %}
+
+{% enddocs %}
+
+{% docs int_deel_ai_chat_support_conversations__ticket_ids %}
+
+{% enddocs %}
+
+{% docs int_deel_ai_chat_support_conversations__worker_type %}
+
+{% enddocs %}
+
+{% docs int_deel_ai_chat_support_conversations__conversation_initiated_at %}
+
+{% enddocs %}
+
+{% docs int_deel_ai_chat_support_conversations__first_ticket_created_at %}
+
+{% enddocs %}
+
+{% docs int_deel_ai_chat_support_conversations__last_message_at %}
+
+{% enddocs %}
+

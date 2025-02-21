@@ -16,10 +16,16 @@ with chat_support_conversations as (
         conversation_id,
         sunshine_conversation_id,
         user_category,
+        channel,
+        reason_for_chat,
         question,
         answer,
         message_type,
         answer_type,
+        profile_type,
+        worker_type,
+        feedback_score,
+        is_negative_feedback,
         conversation_content_rank,
         message_created_at,
         conversation_initiated_at
@@ -34,6 +40,8 @@ zendesk_tickets as (  /* Zendesk tickets per conversation */
 
     select
         deel_ai_conversation_id,
+        min(created_at) as first_ticket_created_at,
+        min_by(ticket_id, created_at) as first_ticket_id,
         array_agg(ticket_id) within group (order by created_at) as ticket_ids,
         count(ticket_id) as count_of_zendesk_tickets
     from {{ ref('stg_zendesk_support_deel__tickets') }}
@@ -50,6 +58,8 @@ final as (
         cs.*,
         tickets.ticket_ids,
         tickets.count_of_zendesk_tickets,
+        tickets.first_ticket_created_at,
+        tickets.first_ticket_id,
 
         case
         -- escalated: sunshine_conversation_id or Zendesk ticket exists, or any answer type is 'support_request_agent'

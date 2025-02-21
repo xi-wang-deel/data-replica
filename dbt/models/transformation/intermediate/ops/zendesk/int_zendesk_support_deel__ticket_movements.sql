@@ -23,6 +23,7 @@ tickets as (
         -- if we have a transferred from ticket and an escalated ticket, we take only the transferred from ticket because the escalated from ticket is incorrect
         -- (ie. it refer to the escalation BEFORE the transfer)
         iff(t.transferred_from_ticket_id is not null, null, t.escalated_from_ticket_id) as escalated_from_ticket_id,
+        t.deel_ai_conversation_id,
         t.follow_up_from_ticket_id,
         t.transferred_from_ticket_id,
         t.escalator_user_id,
@@ -144,6 +145,7 @@ movements as (
         c.root_ticket_id,  -- The ticket with no escalation (root ticket)
         c.chain_type as movement_type,
         c.original_ticket_id,
+        o.deel_ai_conversation_id,
         iff(movement_type = 'transfer', null, l.escalator_user_id) as movement_author_id, -- we don't yet have a reliable way to get the user doing the transfer
         iff(l.is_escalated_from_support, 'L1', o.first_group_level) as moved_from_level,
         coalesce(o.first_group_subcategory, o.first_group_category) as moved_from_group,
@@ -195,10 +197,12 @@ movements as (
                 c.escalated_issue_key::string = j.jira_issue_key::string
                 and c.original_ticket_id = j.ticket_id
     where
-        c.chain_depth > 0 -- remove original ticket creation
-        and l.follow_up_from_ticket_id is null -- remove follow ups
-        and not (moved_to_group = 'reviews' and l.is_reviews_dsat_ticket) -- remove tickets created for the review team due to DSATs
-        and not (moved_from_level = 'L1' and moved_to_level = 'L1')-- remove transfers between CX and CX
+        c.chain_depth = 0
+        or (
+            l.follow_up_from_ticket_id is null -- remove follow ups
+            and not (moved_to_group = 'reviews' and l.is_reviews_dsat_ticket) -- remove tickets created for the review team due to DSATs
+            and not (moved_from_level = 'L1' and moved_to_level = 'L1')-- remove transfers between CX and CX
+        )
 ),
 
 deescalations as ( -- This CTE creates records for each of the declined escalations. This means when the `escalation_declined` tag is added, the ticket returns to the escalating group/level
@@ -208,6 +212,7 @@ deescalations as ( -- This CTE creates records for each of the declined escalati
         m.linked_issue_key as original_issue_key,
         m.original_ticket_id as linked_ticket_id,
         null as linked_issue_key,
+        m.deel_ai_conversation_id,
         m.escalation_declined_user_id as movement_author_id,
         'deescalation' as movement_type,
         m.moved_to_tool as moved_from_tool,
@@ -223,7 +228,7 @@ deescalations as ( -- This CTE creates records for each of the declined escalati
         m.escalation_decline_reason as movement_reason
 
     from movements as m
-    where is_escalation_declined = true
+    where is_escalation_declined = true and movement_type != 'original'
 ),
 
 joined_movements as (
@@ -233,6 +238,7 @@ joined_movements as (
         null as original_issue_key,
         linked_ticket_id,
         linked_issue_key,
+        deel_ai_conversation_id,
         movement_author_id,
         movement_type,
         moved_from_tool,
@@ -289,6 +295,7 @@ final as (
         joined.linked_ticket_id,
         joined.linked_issue_key,
         joined.movement_author_id,
+        joined.deel_ai_conversation_id,
 
         -- Strings
         joined.movement_type,
