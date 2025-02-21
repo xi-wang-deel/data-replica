@@ -105,14 +105,26 @@ models:
       - name: client_engagement_status
         description: |
           {{ doc("int_organization_engagement_daily__client_engagement_status") }}
+      
+      - name: client_engagement_status_2m
+        description: |
+          {{ doc("fact_success_organization_monthly__client_engagement_status_2m") }}
 
       - name: csm_engagement_framework_status
         description: |
-          {{ doc("fact_success_organization_monthly__csm_engagement_framework_status") }}
+          {{ doc("cs_engagement__csm_engagement_framework_status") }}
+
+      - name: csm_engagement_framework_status_2m
+        description: |
+          {{ doc("fact_success_organization_monthly__csm_engagement_framework_status_2m") }}
 
       - name: engagement_strength
         description: |
-          {{ doc("fact_success_organization_monthly__engagement_strength") }}
+          {{ doc("cs_engagement__engagement_strength") }}
+
+      - name: engagement_strength_2m
+        description: |
+          {{ doc("fact_success_organization_monthly__engagement_strength_2m") }}
 
       - name: csm_client_segment_current
         description: |
@@ -142,6 +154,30 @@ models:
         description: |
           {{ doc("fact_success_organization_monthly__csm_manager_name") }}
 
+      - name: revenue_usd_0m
+        description: |
+          {{ doc("fact_success_organization_monthly__revenue_usd_0m") }}
+
+      - name: revenue_usd_1m
+        description: |
+          {{ doc("fact_success_organization_monthly__revenue_usd_1m") }}
+
+      - name: revenue_usd_12m
+        description: |
+          {{ doc("int_retention_organization_monthly__revenue_usd_12m") }}
+
+      - name: saas_revenue_usd_0m
+        description: |
+          {{ doc("fact_success_organization_monthly__revenue_usd_0m") }}
+
+      - name: saas_revenue_usd_1m
+        description: |
+          {{ doc("fact_success_organization_monthly__saas_revenue_usd_1m") }}
+
+      - name: saas_revenue_usd_12m
+        description: |
+          {{ doc("int_retention_organization_monthly__saas_revenue_usd_12m") }}
+
       - name: mrr_at_risk_mom
         description: |
           {{ doc("int_organization_retention_monthly__mrr_at_risk_mom") }}
@@ -170,22 +206,6 @@ models:
         description: |
           {{ doc("int_organization_retention_monthly__mrr_won_back_mom") }}
 
-      - name: revenue_usd_m1
-        description: |
-          {{ doc("fact_success_organization_monthly__revenue_usd_m1") }}
-
-      - name: revenue_usd_m12
-        description: |
-          {{ doc("fact_success_organization_monthly__revenue_usd_m12") }}
-
-      - name: saas_revenue_usd_m1
-        description: |
-          {{ doc("fact_success_organization_monthly__saas_revenue_usd_m1") }}
-
-      - name: saas_revenue_usd_m12
-        description: |
-          {{ doc("fact_success_organization_monthly__saas_revenue_usd_m12") }}
-
       - name: engagement_window_length
         description: |
           {{ doc("int_organization_engagement_daily__engagement_window_length") }}
@@ -197,6 +217,31 @@ models:
       - name: days_since_last_non_email_activity
         description: |
           {{ doc("int_organization_engagement_daily__days_since_last_non_email_activity") }}
+
+      - name: data_score
+        description: |
+          {{ doc("cs_tech_stack__data_score") }}
+
+      - name: data_score_2m
+        description: |
+          {{ doc("fact_success_organization_monthly__data_score_2m") }}
+
+      - name: risk_score
+        description: |
+          {{ doc("cs_tech_stack__risk_score") }}
+
+      - name: risk_score_2m
+        description: |
+          {{ doc("fact_success_organization_monthly__risk_score_2m") }}
+
+      - name: tech_stack_score
+        description: |
+          {{ doc("cs_tech_stack__tech_stack_score") }}
+
+      - name: tech_stack_score_2m
+        description: |
+          {{ doc("fact_success_organization_monthly__tech_stack_score_2m") }}
+
 
       - name: total_golden_points
         description: |

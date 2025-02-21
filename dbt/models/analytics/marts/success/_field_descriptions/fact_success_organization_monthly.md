@@ -48,12 +48,16 @@ Flag that indicates whether or not the organization is flagged as 'won back' (wo
 Defines if organization had an active Order Form in admin in the reporting month.
 {% enddocs %}
 
-{% docs fact_success_organization_monthly__csm_engagement_framework_status %}
-Classifies the Client's engagement level into a the CSM Engagement Framework categories to be used as an evaluation of CSM's portifolio concentration.
+{% docs fact_success_organization_monthly__client_engagement_status_2m %}
+The engagement status of the organization 2 months prior to the Reporting Month.
 {% enddocs %}
 
-{% docs fact_success_organization_monthly__engagement_strength %}
-Classification of the level of engagement strength for each Organization between 'Disengaged', 'Low Engagement', 'High Engagement' and 'Slack Engagement'.
+{% docs fact_success_organization_monthly__csm_engagement_framework_status_2m %}
+Classifies the Client's engagement level into a the CSM Engagement Framework categories to be used as an evaluation of CSM's portfolio concentration, 2 months prior to the Reporting Month.
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__engagement_strength_2m %}
+Classification of the level of engagement strength for each Organization between 'Disengaged', 'Low Engagement', 'High Engagement' and 'Slack Engagement', 2 months prior to the Reporting Month.
 {% enddocs %}
 
 {% docs fact_success_organization_monthly__csm_client_segment_current %}
@@ -84,20 +88,32 @@ Name of the CSM assigned to the organization at the reporting date.
 Name of the manager of the CSM assigned to the organization at the reporting date.
 {% enddocs %}
 
-{% docs fact_success_organization_monthly__revenue_usd_m1 %}
+{% docs fact_success_organization_monthly__revenue_usd_0m %}
+Organization's revenue (USD) in the Reporting Month.
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__revenue_usd_1m %}
 Organization's revenue (USD) in the previous month.
 {% enddocs %}
 
-{% docs fact_success_organization_monthly__revenue_usd_m12 %}
-Organization's revenue (USD) in the 12th prior month.
+{% docs fact_success_organization_monthly__saas_revenue_usd_0m %}
+Organization's SaaS revenue (USD) in the Reporting Month.
 {% enddocs %}
 
-{% docs fact_success_organization_monthly__saas_revenue_usd_m1 %}
+{% docs fact_success_organization_monthly__saas_revenue_usd_1m %}
 Organization's SaaS revenue (USD) in the previous month.
 {% enddocs %}
 
-{% docs fact_success_organization_monthly__saas_revenue_usd_m12 %}
-Organization's SaaS revenue (USD) in the 12th prior month.
+{% docs fact_success_organization_monthly__data_score_2m %}
+Score for tech stack data availability and accuracy (1 point for each of the 5 tech stack fields, if correctly filled in), 2 months prior to the Reporting Month.
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__risk_score_2m %}
+Score for (lack of) churn risk (1 point for each of the 4 tech stack fields (ATS field is not included in the Risk Score), if they are not one of the main competitors), 2 months prior to the Reporting Month.
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__tech_stack_score_2m %}
+Final tech stack score, consisting of the sum of the data_score and risk_score, 2 months prior to the Reporting Month.
 {% enddocs %}
 
 {% docs fact_success_organization_monthly__num_saas_generating_primary_products %}
