@@ -10,9 +10,9 @@ models:
       This table gives us a daily view of the crediting data which is useful for debugging or investigating the lifecycle of a credit
 
     columns:
-      - name: uid
+      - name: unique_key
         description: |
-          {{ doc("int_sales_crediting_bookings_union__uid") }}
+          {{ doc("int_sales_crediting_bookings_daily__unique_key") }}
         data_tests:
           - unique
           - not_null

@@ -3,7 +3,6 @@
 
 {{
   config(
-    tags = ['daily'],
     target_schema = 'export_deel_snowflake',
     unique_key = 'uid',
     strategy = 'check',

@@ -45,5 +45,5 @@ select
     crediting_owner_name,
     crediting_owner_email,
     dbt_valid_from as updated_at
-from {{ ref('export_deel_snowflake__sales_crediting_bookings_live_snapshot') }}
+from {{ ref('export_deel_snowflake__sales_crediting_bookings_live') }}
 where dbt_valid_to is null
