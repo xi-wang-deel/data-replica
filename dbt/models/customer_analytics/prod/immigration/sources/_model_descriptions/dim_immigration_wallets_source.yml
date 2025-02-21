@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: dim_immigration_wallets_source
+    config:
+      group: data_platform
+    description: |
+      Each line in this table represents 1 immigration wallet
+
+    columns:
+      - name: immigration_wallet_id
+        description: |
+          {{ doc("dim_immigration_wallets_source__immigration_wallet_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("dim_immigration_wallets_source__organization_id") }}
+        data_tests:
+          - not_null
+
+      - name: document_type
+        description: |
+          {{ doc("dim_immigration_wallets_source__document_type") }}
+
+      - name: deel_people_id
+        description: |
+          {{ doc("dim_immigration_wallets_source__deel_people_id") }}  
+
+      - name: contract_id
+        description: |
+          {{ doc("dim_immigration_wallets_source__contract_id") }}
+
+      - name: case_id
+        description: |
+          {{ doc("dim_immigration_wallets_source__case_id") }}
+
+      - name: hiring_country
+        description: |
+          {{ doc("dim_immigration_wallets_source__hiring_country") }}
+
+      - name: compliance_status
+        description: |
+          {{ doc("dim_immigration_wallets_source__compliance_status") }}
+
+      - name: expiration_date
+        description: |
+          {{ doc("dim_immigration_wallets_source__expiration_date") }}
