@@ -376,3 +376,4 @@ sources:
       - name: organization_workforce_sizes
       - name: organization_workforce_size_updates
       - name: variable_compensations_contracts
+      - name: cor_provider_signature_events

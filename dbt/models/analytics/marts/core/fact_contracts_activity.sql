@@ -97,6 +97,8 @@ with final as (
         ic_is_multirate_active_on_date,
         has_multiple_signatories,
         count_total_invoices_paid_at_per_worker,
+        cor_count_automatic_approvals_on_date,
+        cor_count_manual_approvals_on_date,
 
         -- Contract EOR specific info
         -- Fields related to the contract itself and specific to EOR contracts

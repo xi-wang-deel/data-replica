@@ -562,7 +562,16 @@ models:
       - name: is_likely_fake_contract
         description: |
           {{ doc("int_contracts__is_likely_fake_contract") }}
-      
+
+      - name: cor_count_manual_approvals_on_date
+        description: |
+          {{ doc("int_contract_activity_daily__cor_count_manual_approvals_on_date") }}
+
+      - name: cor_count_automatic_approvals_on_date
+        description: |
+          {{ doc("int_contract_activity_daily__cor_count_automatic_approvals_on_date") }}
+
       - name: has_multiple_signatories
         description: |
           {{ doc("int_contract_activity_daily__has_multiple_signatories") }}
+

@@ -165,6 +165,17 @@ time_offs as (
     from {{ ref('int_contract_time_off_daily') }}
 ),
 
+-- COR approvals
+cor_approvals as (
+    select
+        created_at::date as created_at,
+        contract_id,
+        count(case when approval_type = 'automatic' then cor_provider_signature_event_id end) as cor_count_automatic_approvals_on_date,
+        count(case when approval_type = 'manual' then cor_provider_signature_event_id end) as cor_count_manual_approvals_on_date
+    from {{ ref('stg_deel_public__cor_provider_signature_events') }}
+    group by all
+),
+
 final as (
     select
         {{ dbt_utils.generate_surrogate_key(['c.contract_oid', 'c.contract_id', 'd.date']) }} as unique_key,
@@ -248,6 +259,8 @@ final as (
         contracts.ic_is_paid_outside_of_deel,
         iff(mca.contract_id is not null, true, false) as ic_is_multirate_active_on_date,
         coalesce(ci.count_total_invoices_paid_at, 0) as count_total_invoices_paid_at_per_worker,
+        coalesce(cor_approvals.cor_count_automatic_approvals_on_date, 0) as cor_count_automatic_approvals_on_date,
+        coalesce(cor_approvals.cor_count_manual_approvals_on_date, 0) as cor_count_manual_approvals_on_date,
         ic_contracts.has_multiple_signatories,
 
         -- Contract EOR specific info
@@ -428,6 +441,10 @@ final as (
             on
                 contracts.contract_id = time_offs.contract_id
                 and d.date = time_offs.reporting_date
+        left join cor_approvals as cor_approvals
+            on
+                contracts.contract_id = cor_approvals.contract_id
+                and d.date = cor_approvals.created_at
     where d.date <= current_date
 )
 
