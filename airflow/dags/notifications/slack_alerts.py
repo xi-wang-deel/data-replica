@@ -49,7 +49,7 @@ for alert in alert_configs:
         "start_date": datetime(2024, 1, 1),
         "retries": 1,
         "on_failure_callback": slack.send_dag_failure_alert,
-        "retry_delay": timedelta(minutes=1),
+        "retry_delay": timedelta(minutes=5),
     }
 
     @dag(

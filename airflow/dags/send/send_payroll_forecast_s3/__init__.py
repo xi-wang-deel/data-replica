@@ -10,6 +10,7 @@ from airflow.providers.amazon.aws.operators.s3 import (
 )
 from airflow.models.variable import Variable
 from dag_owners.owners import get_owner
+from datetime import timedelta
 from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.utils.airflow_utils import DatasetEnum
@@ -21,6 +22,8 @@ from deel_custom_packages.utils.dbt_utils import (
 log = logging.getLogger("airflow.task")
 default_args = {
     "owner": get_owner("data_platform"),
+    "retries": 1,
+    "retry_delay": timedelta(minutes=5),
 }
 
 

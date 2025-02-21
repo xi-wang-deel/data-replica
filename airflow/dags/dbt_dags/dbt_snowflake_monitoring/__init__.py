@@ -14,8 +14,8 @@ default_args = {
     "wait_for_downstream": False,
     "start_date": datetime.datetime(2023, 2, 28),
     "on_failure_callback": slack.send_dag_failure_alert,
-    "retries": 0,
-    "retry_delay": datetime.timedelta(minutes=1),
+    "retries": 1,
+    "retry_delay": datetime.timedelta(minutes=5),
 }
 
 dag = DAG(
