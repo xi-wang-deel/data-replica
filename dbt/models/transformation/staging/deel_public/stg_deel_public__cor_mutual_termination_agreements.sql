@@ -42,6 +42,9 @@ with final as (
 
     from {{ source('deel_public', 'cor_mutual_termination_agreements') }}
     where _fivetran_deleted = false
+    -- adding qualify to dedup as hotfix
+    --https://letsdeel.slack.com/archives/C06BXR86VJ7/p1740177219954589?thread_ts=1740174289.139089&cid=C06BXR86VJ7
+    qualify row_number() over (partition by contract_id order by created_at desc) = 1
 )
 
 select *
