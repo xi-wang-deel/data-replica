@@ -9,6 +9,7 @@ connection: "snowflake_analytics"
 include: "/looker/views/contracts/base/contract_movements_monthly.view.lkml"
 include: "/looker/views/contracts/base/deel_service_reports.view.lkml"
 include: "/looker/views/contracts/base/dim_contract_transitions.view.lkml"
+include: "/looker/views/contracts/contractors/base/dim_ai_sow_generation.view.lkml"
 include: "/looker/views/contracts/contractors/base/dim_ic_contracts.view.lkml"
 include: "/looker/views/contracts/contractors/base/ic_contract_terminations.view.lkml"
 include: "/looker/views/core/base/dim_contracts.view.lkml"
@@ -392,6 +393,24 @@ explore: contracts_activity {
     type: left_outer
     relationship: many_to_one
     sql_on: ${contracts_activity.hris_profile_id} = ${dim_hris_profiles.hris_profile_id}  ;;
+  }
+}
+
+explore: dim_ai_sow_generation {
+  label: "AI SOW Generation"
+  view_label: "» AI SOW Generation"
+  join: dim_ic_contracts {
+    type: left_outer
+    sql_on: ${dim_ai_sow_generation.contract_id} = ${dim_ic_contracts.contract_id} ;;
+    relationship: many_to_one
+    fields: [dim_ic_contracts.contract_oid]
+  }
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    sql_on: ${dim_ic_contracts.organization_id} = ${organization.id} ;;
+    relationship: many_to_one
+    fields: [organization.company_name]
   }
 }
 
