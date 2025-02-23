@@ -178,6 +178,10 @@ view: +tickets {
     ]
   }
 
+  set: intryc_detail {
+    fields: [ticket_link, intryc_ticket_id, intryc_reviewee_name, intryc_evaluation_score]
+  }
+
 # set: csm_response_detail {
 #   fields: [
 #     ticket_link,
@@ -1217,7 +1221,6 @@ view: +tickets {
     description: "Resolution Time: Hs between ticket Creation & Solved excluding time spent in solved. True if this is less than 24hs"
   }
 
-
   ##############################
 
   dimension: is_hold {
@@ -2117,6 +2120,18 @@ view: +tickets {
     description: "Median calendar Hours to complete 'Agent Work Time' SLA."
   }
 
+  measure: total_processing_time_p95 {
+    label: "TPT p95 Calendar Hours"
+    group_label: "SLAs - TPT (excluding pending and solved)"
+    type: percentile
+    percentile: 95
+    sql: ${agent_work_time_calendar_minutes}/60;;
+    filters: [is_solved: "Yes"]
+    value_format_name: decimal_2
+    drill_fields: [response_detail3*]
+    description: "95 percentile of tickets in Total Processing Time: Hs between ticket Creation & Solved excluding pending status & temporary inbetween Solved status until the ticket was finally Solved."
+  }
+
   ##### Requester Wait Time ########
 
   measure: average_business_minutes_requester_wait_time {
@@ -2455,6 +2470,18 @@ view: +tickets {
     sql: ${first_reply_time_calendar_minutes_seconds} ;;
     drill_fields: [breached_at_detail*]
     description: "Median Calendar Hs to complete 'First Reply Time' SLA."
+  }
+
+  measure: first_reply_time_p95 {
+    label: "FRT p95 Calendar Hours"
+    group_label: "SLAs - FRT"
+    type: percentile
+    percentile: 95
+    sql: ${first_reply_time_calendar_minutes}/60;;
+    value_format_name: decimal_2
+    filters: [is_solved: "Yes"]
+    drill_fields: [response_detail3*]
+    description: "95 percentile of time from ticket creation to first public comment from an agent."
   }
 
   ##### Next Reply Time ########
@@ -2963,6 +2990,18 @@ view: +tickets {
     percentile: 95
     sql: ${resolution_time_calendar_minutes};;
     filters: [is_solved: "Yes"]
+    drill_fields: [response_detail3*]
+    description: "95 percentile of tickets in time from created to solved"
+  }
+
+  measure: hours_to_solve_p95 {
+    label: "TRT p95 Calendar Hours"
+    group_label: "SLAs - TRT"
+    type: percentile
+    percentile: 95
+    sql: ${resolution_time_calendar_minutes}/60;;
+    filters: [is_solved: "Yes"]
+    value_format_name: decimal_2
     drill_fields: [response_detail3*]
     description: "95 percentile of tickets in time from created to solved"
   }
@@ -5702,5 +5741,18 @@ view: +tickets {
 
 
   #}
+
+
+  ######## Intryc QA Evaluations ########
+
+  measure: avg_intryc_score_per_evaluation {
+    label: "QA Avg Score"
+    group_label: "Intryc Evaluation"
+    type: average
+    precision: 2
+    value_format: "0.0%"
+    sql: ${intryc_evaluation_score};;
+    drill_fields: [intryc_detail*]
+  }
 
 }

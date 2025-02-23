@@ -39,6 +39,7 @@ view: users {
 
   dimension: is_profile_tagged_in_admin_as_vip_eor {
     label: "Is User 'VIP EOR'?"
+    group_label: "Admin Profile"
     type: yesno
     sql: ${TABLE}.is_profile_tagged_in_admin_as_vip_eor ;;
     description: "True if user profile is tagged in admin as 'VIP EOR'"
@@ -46,6 +47,7 @@ view: users {
 
   dimension: is_profile_tagged_in_admin_as_expedite {
     label: "Is User 'Expedite'?"
+    group_label: "Admin Profile"
     type: yesno
     sql: ${TABLE}.is_profile_tagged_in_admin_as_expedite ;;
     description: "Indicates whether the Deel profile or contract linked to the ZD user email is tagged as Expedite"
@@ -158,12 +160,28 @@ view: users {
   }
 
  dimension: profile_type {
-   type: string
-   sql: ${TABLE}.PROFILE_TYPE ;;
-   description: "The user's profile type in Admin Integration, matched by email"
+    group_label: "Admin Profile"
+    type: string
+    sql: ${TABLE}.PROFILE_TYPE ;;
+    description: "The user's profile type in Admin Integration, matched by email"
  }
 
+  dimension: profile_type_list {
+    group_label: "Admin Profile"
+    type: string
+    sql: ${TABLE}.profile_type_list ;;
+    description: "The list of profile types linked to this user in Admin Integration, matched by email"
+  }
+
+  dimension: worker_type {
+    group_label: "Admin Profile"
+    type: string
+    sql: ${TABLE}.worker_type ;;
+    description: "The user's worker type in Admin Integration, matched by email"
+  }
+
   dimension: profile_organization_id {
+    group_label: "Admin Profile"
     type: number
     # hidden: yes
     sql: ${TABLE}.profile_organization_id ;;

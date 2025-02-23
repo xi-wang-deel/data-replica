@@ -415,6 +415,41 @@ view: tickets{
     }
 
 
+   ######## Intryc QA Evaluations ########
+
+  dimension: intryc_ticket_id {
+    label: "Intryc ID"
+    group_label: "Intryc Evaluation"
+    type: string
+    sql: ${TABLE}.intryc_ticket_id ;;
+    html: <a href="https://deel.intryc.com/tickets/{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.getsentify.ai" height=16 width=16> {{ value }}</a> ;;
+    description: "Unique identifier for the ticket within the Intryc system. This ID links the last evaluation to the specific ticket that was performed for the ZD ticket"
+  }
+
+  dimension: intryc_reviewee_name {
+    label: "Reviewee Agent"
+    group_label: "Intryc Evaluation"
+    type: string
+    sql: ${TABLE}.intryc_reviewee_name ;;
+    description: "Name of the agent who was reviewed. This field personalizes the evaluation and helps in identifying the individual evaluated."
+  }
+
+    dimension: intryc_evaluation_score {
+      label: "Intryc Evaluation Score"
+      group_label: "Intryc Evaluation"
+      type: number
+      sql: ${TABLE}.intryc_evaluation_score ;;
+      value_format: "0.0%"
+      description: "Numerical score given by the evaluator based on the agent's performance. This score is typically based on predefined criteria and categories."
+    }
+
+  dimension: worker_type {
+    group_label: "» Tickets"
+    type: string
+    sql: ${TABLE}.worker_type ;;
+    description: "Profile Type linked to the Requester ID."
+  }
+
     ######## ESCALATIONS ########
 
     dimension: escalation_decline_reason {

@@ -121,6 +121,12 @@ view: zendesk_support_deel__events_history {
     description: "Primary key. Automatically assigned when the ticket is created"
   }
 
+  dimension: root_ticket_id {
+    type: number
+    sql: ${TABLE}.root_ticket_id ;;
+    description: "Root ticket of this ticket"
+  }
+
   dimension: author_user_id {
     hidden: yes
     type: number

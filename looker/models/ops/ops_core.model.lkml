@@ -31,6 +31,18 @@ explore: fact_ops_agent_activity_daily {
   }
 }
 
+explore: fact_ops_support_cases {
+  label: "Ops Support Cases"
+  view_label: "» Ops Support Cases"
+
+  join: root_ticket {
+    from: tickets
+    view_label: "Root Ticket"
+    sql_on: ${fact_ops_support_cases.root_ticket_id} = ${root_ticket.id} ;;
+    relationship: one_to_one
+    fields: [tickets_view_pure_set*]
+  }
+}
 
 # VALUE FORMATS
 

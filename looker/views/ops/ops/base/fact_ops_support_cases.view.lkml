@@ -1,0 +1,410 @@
+view: fact_ops_support_cases {
+  sql_table_name:
+   -- if dev -- dev_analytics.ops.fact_ops_support_cases
+   -- if prod -- analytics.ops.fact_ops_support_cases
+   ;;
+
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:'HANNAH_WEBB' ;;
+## Created date:02/21/25;;
+## Updated date:02/21/25;;
+## Description:'';;
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
+
+  dimension: support_case_id {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}.support_case_id ;;
+    description: "Unique key of the model"
+  }
+
+  dimension: root_ticket_id {
+    group_label: "IDs"
+    type: number
+    sql: ${TABLE}.root_ticket_id ;;
+    description: "Unique identifier of the ticket that started the movement chain"
+    html: <a href="https://letsdeel.zendesk.com/agent/tickets/{{ value }}" target="_blank"><img src="https://d1eipm3vz40hy0.cloudfront.net/images/logos/zendesk-favicon.ico" height=16 width=16> {{ value }}</a> ;;
+  }
+
+  dimension: deel_ai_conversation_id {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}.deel_ai_conversation_id ;;
+    html: <a href="https://wiki.deel.network/a/ai-conversations/{{ value }}" target="_blank"><img src="https://www.deel.com/favicon.ico" height=16 width=16>{{ value }}</a> ;;
+    description: "This field represents the unique identifier (ID) linking to the associated conversation in Deel AI for Zendesk tickets. It is used to track and reference specific conversations that have been taken place within the support process, ensuring that any related AI-driven interactions are correctly linked to the corresponding support ticket in Zendesk."
+  }
+
+  dimension: support_case_initiated_with {
+    group_label: "Case Handled By"
+    type: string
+    sql: ${TABLE}.support_case_initiated_with ;;
+    description: "Who was the case opened with; AI or agent"
+  }
+
+  dimension: support_case_closed_by {
+    group_label: "Case Handled By"
+    type: string
+    sql: ${TABLE}.support_case_closed_by ;;
+    description: "Who closed the ticket; AI or agent"
+  }
+
+  dimension: final_linked_id {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}.final_linked_id ;;
+    description: "Unique ID of the last ticket/issue in the chain.
+    This can be a ZD ID or a jira issue key"
+    link: {
+      url: "{% if final_linked_id._value contains '-' %}
+      https://letsdeel.atlassian.net/browse/{{ final_linked_id._value }}
+      {% else %}
+      https://letsdeel.zendesk.com/agent/tickets/{{ final_linked_id._value }}
+      {% endif %}"
+      label: "View Ticket"
+    }
+  }
+
+  dimension: final_tool {
+    group_label: "Final Movement"
+    type: string
+    sql: ${TABLE}.final_tool ;;
+    description: "Tool that the support case ends in"
+  }
+
+  dimension: final_escalation_group {
+    group_label: "Final Movement"
+    type: string
+    sql: ${TABLE}.final_escalation_group ;;
+    description: "Last escalation on the support case"
+  }
+
+  dimension: final_group_category {
+    group_label: "Final Movement"
+    type: string
+    sql: ${TABLE}.final_group_category ;;
+    description: "Current group category on the last ticket of the support case"
+  }
+
+  dimension: initial_group_category {
+    group_label: "Root Ticket fields"
+    type: string
+    sql: ${TABLE}.initial_group_category ;;
+    description: "Current group category on the last ticket of the support case"
+  }
+
+  dimension: escalated_groups_list {
+    group_label: "Movements"
+    type: string
+    sql: ${TABLE}.escalated_groups_list ;;
+    description: "List of the groups that the support case is escalated to in chronological order"
+  }
+
+  dimension: channel {
+    group_label: "Root Ticket fields"
+    type: string
+    sql: ${TABLE}.channel ;;
+    description: "The channel of the root ticket"
+  }
+
+  dimension: channel_category {
+    group_label: "Root Ticket fields"
+    type: string
+    sql: ${TABLE}.channel_category ;;
+    description: "The channel category of the root ticket"
+  }
+
+  dimension: support_root_cause {
+    group_label: "Root Ticket fields"
+    type: string
+    sql: ${TABLE}.support_root_cause ;;
+    description: "Root cause of the root ticket"
+  }
+
+  dimension: product_team {
+    group_label: "Root Ticket fields"
+    type: string
+    sql: ${TABLE}.product_team ;;
+    description: "Product team of the root ticket of the support case"
+  }
+
+  dimension: product_vertical {
+    group_label: "Root Ticket fields"
+    type: string
+    sql: ${TABLE}.product_vertical ;;
+    description: "Product vertical of the root ticket of the support case"
+  }
+
+  dimension: domain {
+    group_label: "Root Ticket fields"
+    type: string
+    sql: ${TABLE}.domain ;;
+    description: "Domain of the root ticket of the support case"
+  }
+
+  dimension: profile_type {
+    group_label: "Requester"
+    type: string
+    sql: ${TABLE}.profile_type ;;
+    description: "Profile type of the requester on the first ticket on the support case"
+  }
+
+  dimension: worker_type {
+    group_label: "Requester"
+    type: string
+    sql: ${TABLE}.worker_type ;;
+    description: "Worker type of the requester on the first ticket on the support case"
+  }
+
+  dimension: support_case_status {
+    group_label: "Status"
+    type: string
+    sql: ${TABLE}.support_case_status ;;
+    description: "Current status of the support case."
+  }
+
+  dimension: movements {
+    group_label: "Movements"
+    type: number
+    sql: ${TABLE}.movements ;;
+    description: "Number of ticket/issue movements in the support case"
+  }
+
+  dimension: escalations {
+    group_label: "Movements"
+    type: number
+    sql: ${TABLE}.escalations ;;
+    description: "Number of escalations within the support case (can be to ZD or Jira)"
+  }
+
+  dimension: distinct_zd_tickets {
+    group_label: "Movements"
+    type: number
+    sql: ${TABLE}.distinct_zd_tickets ;;
+    description: "Number of distinct ZD tickets linked to the support case"
+  }
+
+  dimension: distinct_jira_issues {
+    group_label: "Movements"
+    type: number
+    sql: ${TABLE}.distinct_jira_issues ;;
+    description: "Number of distinct Jira issues linked to the support case"
+  }
+
+  dimension: zd_csats_submitted {
+    label: "ZD CSATs Submitted"
+    group_label: "CSAT"
+    type: number
+    sql: ${TABLE}.zd_csats_submitted ;;
+    description: "Total number of CSATS submitted for tickets in the support case chain"
+  }
+
+  dimension: negative_zd_csats_submitted {
+    label: "ZD Negative CSATs Submitted"
+    group_label: "CSAT"
+    type: number
+    sql: ${TABLE}.negative_zd_csats_submitted ;;
+    description: "Number of negative CSATs submitted for Zendesk tickets across the support case"
+  }
+
+  dimension: zd_csat_total_score {
+    hidden: yes # hiding until we figure out CSAT comparison
+    group_label: "CSAT"
+    type: number
+    sql: ${TABLE}.zd_csat_total_score ;;
+    description: "Total score of all CSATS submitted for tickets in the support case chain"
+  }
+
+  dimension: deel_ai_csats_submitted {
+    hidden: yes
+    label: "Deel AI CSATs Submitted"
+    group_label: "CSAT"
+    type: number
+    sql: ${TABLE}.deel_ai_csats_submitted ;;
+    description: "Total number of CSATS submitted for Deel AI conversations in the support case chain"
+  }
+
+  dimension: negative_deel_ai_csats_submitted {
+    hidden: yes
+    label: "Deel AI Negative CSATs Submitted"
+    group_label: "CSAT"
+    type: number
+    sql: ${TABLE}.negative_deel_ai_csats_submitted ;;
+    description: "Number of negative CSATs submitted for Deel AI conversations across the support case"
+  }
+
+  dimension: deel_ai_csat_total_score {
+    hidden: yes # hiding until we figure out CSAT comparison
+    group_label: "CSAT"
+    type: number
+    sql: ${TABLE}.deel_ai_csat_total_score ;;
+    description: "Total score of all Deel AI CSATS submitted for tickets in the support case chain"
+  }
+
+  dimension: trt_total_business_seconds {
+    hidden: yes
+    label: "TRT Business Seconds"
+    group_label: "SLAs - TRT"
+    group_item_label: "Business Seconds"
+    type: number
+    sql: ${TABLE}.trt_total_business_seconds ;;
+    description: "Total number of seconds spent on TRT across all metrics linked to the support case, excluding weekends"
+  }
+
+  dimension: trt_total_calendar_seconds {
+    hidden: yes
+    label: "TRT Calendar Seconds"
+    group_label: "SLAs - TRT"
+    group_item_label: "Calendar Seconds"
+    type: number
+    sql: ${TABLE}.trt_total_calendar_seconds ;;
+    description: "Total number of seconds spent on TRT across all metrics linked to the support case, including weekends"
+  }
+
+  dimension: trt_instances {
+    hidden: yes
+    label: "TRT Instances"
+    group_label: "SLAs - TRT"
+    group_item_label: "Instances"
+    type: number
+    sql: ${TABLE}.trt_instances ;;
+    description: "Number of times the TRT metric is applied across the support case.
+    This is the embedded ZD calc of the TPT on the root ticket."
+  }
+
+  dimension: tpt_total_business_seconds {
+    hidden: yes
+    label: "TPT Business Seconds"
+    group_label: "SLAs - TPT"
+    group_item_label: "Business Seconds"
+    type: number
+    sql: ${TABLE}.tpt_total_business_seconds ;;
+    description: "Total number of seconds spent on TPT across all metrics linked to the support case, excluding weekends"
+  }
+
+  dimension: tpt_total_calendar_seconds {
+    hidden: yes
+    label: "TPT Calendar Seconds"
+    group_label: "SLAs - TPT"
+    group_item_label: "Calendar Seconds"
+    type: number
+    sql: ${TABLE}.tpt_total_calendar_seconds ;;
+    description: "Total number of seconds spent on TPT across all metrics linked to the support case, including weekends"
+  }
+
+  dimension: tpt_instances {
+    label: "TPT Instances"
+    group_label: "SLAs - TPT"
+    group_item_label: "Instances"
+    type: number
+    sql: ${TABLE}.tpt_instances ;;
+    description: "Number of times the TPT metric is applied across the support case.
+    This is the embedded ZD calc of the TPT on the root ticket."
+  }
+
+  dimension: frt_business_seconds {
+    label: "FRT Business Seconds"
+    group_label: "SLAs - FRT"
+    group_item_label: "Business Seconds"
+    type: number
+    sql: ${TABLE}.frt_business_seconds ;;
+    description: "First reply time of the support case in business seconds (excluding weekends).
+    This is the embedded ZD calc of the FRT on the root ticket."
+  }
+
+  dimension: frt_calendar_seconds {
+    label: "FRT Calendar Seconds"
+    group_label: "SLAs - FRT"
+    group_item_label: "Calendar Seconds"
+    type: number
+    sql: ${TABLE}.frt_calendar_seconds ;;
+    description: "First reply time of the support case in seconds (including weekends).
+    This is the embedded ZD calc of the FRT on the root ticket."
+  }
+
+  dimension: frt_instances {
+    hidden: yes
+    label: "FRT Instances"
+    group_label: "SLAs - FRT"
+    group_item_label: "Instances"
+    type: number
+    sql: ${TABLE}.frt_instances ;;
+    description: "Number of times the FRT metric is applied.
+    This is the embedded ZD calc of the FRT on the root ticket."
+  }
+
+  dimension: distinct_agents {
+    type: number
+    sql: ${TABLE}.distinct_agents ;;
+    description: "Number of distinct agents assigned to the support case, across all tickets"
+  }
+
+  dimension: time_to_close_calendar_seconds {
+    group_label: "SLAs - Time to Close"
+    type: number
+    sql: ${TABLE}.time_to_close_calendar_seconds ;;
+    description: "Seconds between created at and solved at, excluding weekends"
+  }
+
+  dimension: time_to_close_business_seconds {
+    group_label: "SLAs - Time to Close"
+    type: number
+    sql: ${TABLE}.time_to_close_business_seconds ;;
+    description: "Seconds between created at and solved at, including weekends"
+  }
+
+  dimension_group: created_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month
+    ]
+    sql: ${TABLE}.created_at ;;
+    description: "Timestamp when the support case was created (Deel AI chat created or first ticket)"
+  }
+
+  dimension_group: closed_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month
+    ]
+    sql: ${TABLE}.closed_at ;;
+    description: "Timestamp when the support case was solved.
+    Solved timestamp of the last ticket movement on the support case"
+  }
+
+  dimension: ticket_ids {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}.ticket_ids ;;
+    description: "Lists the IDs of Zendesk tickets associated with the conversation."
+  }
+
+  dimension: issue_keys {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}.issue_keys ;;
+    description: "Array of the issue keys that the support case passes through"
+  }
+
+#}
+
+}

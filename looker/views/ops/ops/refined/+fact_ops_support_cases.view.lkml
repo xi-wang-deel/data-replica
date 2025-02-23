@@ -1,0 +1,1540 @@
+include: "../base/fact_ops_support_cases.view.lkml"
+view: +fact_ops_support_cases {
+
+##################
+#---VIEW ADMIN---#
+##################
+
+## Owner: Hannah Webb
+## Created date: 2024-08-29
+## Updated date: 2024-08-29
+## Description: Model to aggregate core Operations agent activity on an agent x daily level.This bring metrics from Jira and Zendesk together
+
+
+##################
+#---PARAMETERS---#
+##################
+
+#{
+#}
+
+############
+#---SETS---#
+############
+
+#{
+  set: support_case_overview {
+    fields: [
+      root_ticket_id,
+      created_at_date,
+      support_case_initiated_with,
+      support_case_closed_by,
+      support_case_status,
+      support_root_cause,
+      final_escalation_group
+    ]
+  }
+
+  set: ai_case_overview {
+    fields: [
+      deel_ai_conversation_id,
+      created_at_date,
+      support_case_initiated_with,
+      support_case_closed_by,
+      support_case_status,
+      support_root_cause,
+      final_escalation_group
+    ]
+  }
+
+  set: escalations {
+    fields: [
+      root_ticket_id,
+      created_at_date,
+      was_escalated_from_ai,
+      escalations,
+      movements,
+      escalated_groups_list,
+      ticket_ids
+    ]
+  }
+
+  set: csats {
+    fields: [
+      root_ticket_id,
+      created_at_date,
+      count_negative_zd_csats_submitted,
+      count_zd_csats_submitted,
+      pct_negative_zd_csats,
+    ]
+  }
+
+  set: slas {
+    fields: [
+      root_ticket_id,
+      created_at_date,
+      support_case_status,
+      was_escalated_from_ai,
+      frt_business_minutes,
+      frt_calendar_minutes,
+      tpt_business_minutes,
+      tpt_calendar_minutes,
+      time_to_close_business_minutes,
+      time_to_close_calendar_minutes
+    ]
+  }
+#}
+
+#########################
+#---CUSTOM DIMENSIONS---#
+#########################
+
+#{
+
+  dimension: csats_submitted {
+    hidden: yes
+    group_label: "CSAT"
+    type: number
+    sql: ${zd_csats_submitted} + ${deel_ai_csats_submitted} ;;
+    description: "Total number of CSATs on the support case, including Deel AI and Zendesk"
+  }
+
+  dimension: negative_csats_submitted {
+    hidden: yes
+    group_label: "CSAT"
+    type: number
+    sql: ${negative_zd_csats_submitted} + ${negative_deel_ai_csats_submitted} ;;
+    description: "Total number of negative CSATs on the support case, including Deel AI and Zendesk"
+  }
+
+  dimension: has_zendesk_escalations {
+    group_label: "Movements"
+    type: yesno
+    sql: ${escalations} > 0 ;;
+    description: "Boolean to show if the support case has zendesk escalations (ie. an agent escalated the case in Zendesk"
+  }
+
+  dimension: was_escalated_from_ai {
+    group_label: "Movements"
+    type: yesno
+    sql: ${support_case_initiated_with} = 'AI' and ${support_case_closed_by} = 'agent';;
+    description: "Boolean to show if the support case was escalated from Deel AI"
+  }
+
+  dimension: is_closed {
+    group_label: "Status"
+    type: yesno
+    sql: ${support_case_status} in ('closed_by_ai', 'closed_by_agent');;
+    description: "Boolean to show if the support case is closed"
+  }
+
+  dimension: is_solved_with_first_contact {
+    group_label: "Status"
+    sql: ${is_closed} and ${distinct_agents} < 2 ;;
+    type: yesno
+    description: "Boolean to indicate if the support case was solved by just one agent being assigned (to any of the linked tickets)"
+  }
+
+  dimension: was_fully_handled_by_ai {
+    group_label: "Case Handled By"
+    sql: ${support_case_initiated_with} = 'AI' and ${support_case_closed_by} = 'AI' ;;
+    type: yesno
+    description: "Boolean to indicate if the support case was handled end to end by AI"
+  }
+
+  dimension: was_fully_handled_by_agent {
+    group_label: "Case Handled By"
+    sql: ${support_case_initiated_with} = 'agent' and ${support_case_closed_by} = 'agent' ;;
+    type: yesno
+    description: "Boolean to indicate if the support case was handled end to end by and agent"
+  }
+
+  dimension: was_agent_involved {
+    group_label: "Case Handled By"
+    sql: ${distinct_zd_tickets} > 0 ;;
+    type: yesno
+    description: "Boolean to indicate if the support case was handled by an agent at some point"
+  }
+
+  dimension: frt_business_minutes {
+    group_label: "SLAs - FRT"
+    label: "FRT Business Minutes"
+    group_item_label: "Business Minutes"
+    sql: ${frt_business_seconds}/60.0 ;;
+    type: number
+    description: "First reply time of the support case in business minutes (excluding weekends).
+    This is the embedded ZD calc of the FRT on the root ticket."
+    value_format_name: decimal_1
+  }
+
+  dimension: tpt_business_minutes {
+    group_label: "SLAs - TPT"
+    label: "TPT Business Minutes"
+    group_item_label: "Business Minutes"
+    sql: ${tpt_total_business_seconds}/60.0 ;;
+    type: number
+    description: "Total number of seconds spent on TPT across all metrics linked to the support case, excluding weekends"
+    value_format_name: decimal_1
+  }
+
+  dimension: trt_business_minutes {
+
+    label: "TRT Business Minutes"
+    group_label: "SLAs - TRT"
+    group_item_label: "Business Minutes"
+    sql: ${trt_total_business_seconds}/60.0 ;;
+    type: number
+    description: "Total number of seconds spent on TRT across all metrics linked to the support case, excluding weekends"
+    value_format_name: decimal_1
+  }
+
+  dimension: time_to_close_business_minutes {
+    label: "Time to Close Business Minutes"
+    group_label: "SLAs - Time to Close"
+    group_item_label: "Business Minutes"
+    sql: ${time_to_close_business_seconds}/60.0 ;;
+    type: number
+    description: "Minutes between created at and solved at, excluding weekends"
+    value_format_name: decimal_1
+  }
+
+  dimension: frt_calendar_minutes {
+    group_label: "SLAs - FRT"
+    label: "FRT Calendar Minutes"
+    group_item_label: "Calendar Minutes"
+    sql: ${frt_calendar_seconds}/60.0 ;;
+    type: number
+    description: "First reply time of the support case in calendar minutes (including weekends).
+    This is the embedded ZD calc of the FRT on the root ticket."
+    value_format_name: decimal_1
+  }
+
+  dimension: tpt_calendar_minutes {
+    group_label: "SLAs - TPT"
+    label: "TPT Calendar Minutes"
+    group_item_label: "Calendar Minutes"
+    sql: ${tpt_total_calendar_seconds}/60.0 ;;
+    type: number
+    description: "Total number of minutes spent on TPT across all metrics linked to the support case, including weekends"
+    value_format_name: decimal_1
+  }
+
+  dimension: trt_calendar_minutes {
+
+    label: "TRT Calendar Minutes"
+    group_label: "SLAs - TRT"
+    group_item_label: "Calendar Minutes"
+    sql: ${trt_total_calendar_seconds}/60.0 ;;
+    type: number
+    description: "Total number of minutes spent on TRT across all metrics linked to the support case, including weekends"
+    value_format_name: decimal_1
+  }
+
+  dimension: time_to_close_calendar_minutes {
+    label: "Time to Close Calendar Minutes"
+    group_label: "SLAs - Time to Close"
+    group_item_label: "Calendar Minutes"
+    sql: ${time_to_close_calendar_seconds}/60.0 ;;
+    type: number
+    description: "Minutes between created at and solved at, including weekends"
+    value_format_name: decimal_1
+  }
+
+  dimension: frt_business_hours {
+    group_label: "SLAs - FRT"
+    label: "FRT Business Hours"
+    group_item_label: "Business Hours"
+    sql: ${frt_business_seconds}/3600.0 ;;
+    type: number
+    description: "First reply time of the support case in business hours (excluding weekends).
+    This is the embedded ZD calc of the FRT on the root ticket."
+    value_format_name: decimal_1
+  }
+
+  dimension: frt_calendar_hours {
+    group_label: "SLAs - FRT"
+    label: "FRT Calendar Hours"
+    group_item_label: "Business Hours"
+    sql: ${frt_calendar_seconds}/3600.0 ;;
+    type: number
+    description: "First reply time of the support case in calendar hours (including weekends).
+    This is the embedded ZD calc of the FRT on the root ticket."
+    value_format_name: decimal_1
+  }
+
+  dimension: tpt_business_hours {
+    group_label: "SLAs - TPT"
+    label: "TPT Business Hours"
+    group_item_label: "Business Hours"
+    sql: ${tpt_total_business_seconds}/3600.0 ;;
+    type: number
+    description: "Total number of hours spent on TPT across all metrics linked to the support case, excluding weekends"
+    value_format_name: decimal_1
+  }
+
+  dimension: trt_business_hours {
+
+    label: "TRT Business Hours"
+    group_label: "SLAs - TRT"
+    group_item_label: "Business Hours"
+    sql: ${trt_total_business_seconds}/3600.0 ;;
+    type: number
+    description: "Total number of hours spent on TRT across all metrics linked to the support case, excluding weekends"
+    value_format_name: decimal_1
+  }
+
+  dimension: time_to_close_business_hours {
+    label: "Time to Close Business Hours"
+    group_label: "SLAs - Time to Close"
+    group_item_label: "Business hours"
+    sql: ${time_to_close_business_seconds}/3600.0 ;;
+    type: number
+    description: "Hours between created at and solved at, excluding weekends"
+    value_format_name: decimal_1
+  }
+
+  dimension: tpt_calendar_hours {
+    group_label: "SLAs - TPT"
+    label: "TPT Calendar Hours"
+    group_item_label: "Calendar Hours"
+    sql: ${tpt_total_calendar_seconds}/3600.0 ;;
+    type: number
+    description: "Total number of hours spent on TPT across all metrics linked to the support case, including weekends"
+    value_format_name: decimal_1
+  }
+
+  dimension: trt_calendar_hours {
+
+    label: "TRT Calendar Hours"
+    group_label: "SLAs - TRT"
+    group_item_label: "Calendar Hours"
+    sql: ${trt_total_calendar_seconds}/3600.0 ;;
+    type: number
+    description: "Total number of hours spent on TRT across all metrics linked to the support case, including weekends"
+    value_format_name: decimal_1
+  }
+
+  dimension: time_to_close_calendar_hours {
+    label: "Time to Close Calendar Hours"
+    group_label: "SLAs - Time to Close"
+    group_item_label: "Calendar hours"
+    sql: ${time_to_close_calendar_seconds}/3600.0 ;;
+    type: number
+    description: "Hours between created at and solved at, including weekends"
+    value_format_name: decimal_1
+  }
+#}
+
+#################
+#--- MEASURES ---#
+#################
+
+#{
+  measure: count_support_cases {
+    type: count_distinct
+    sql: ${support_case_id} ;;
+    group_label: "Count Support Cases"
+    group_item_label: "All"
+    description: "Unique count of support cases"
+    drill_fields: [support_case_overview*]
+  }
+
+  measure: count_support_cases_from_ai {
+    type: count_distinct
+    sql: ${support_case_id} ;;
+    group_label: "Count Support Cases"
+    group_item_label: "Initiated with AI"
+    filters: [support_case_initiated_with: "AI"]
+    description: "Unique count of support cases that started from Deel AI"
+    drill_fields: [support_case_overview*]
+  }
+
+  measure: count_support_cases_from_zendesk {
+    type: count_distinct
+    sql: ${support_case_id} ;;
+    group_label: "Count Support Cases"
+    group_item_label: "Initiated with Agent"
+    filters: [support_case_initiated_with: "agent"]
+    description: "Unique count of support cases that started with an agent"
+    drill_fields: [support_case_overview*]
+  }
+
+  measure: count_support_cases_handled_by_agent {
+    type: count_distinct
+    sql: ${support_case_id} ;;
+    group_label: "Count Support Cases"
+    group_item_label: "Handled by Agent"
+    filters: [support_case_closed_by: "agent"]
+    description: "Unique count of support cases that were handled by an agent"
+    drill_fields: [support_case_overview*]
+  }
+
+  measure: count_support_cases_handled_by_ai {
+    type: count_distinct
+    sql: ${support_case_id} ;;
+    group_label: "Count Support Cases"
+    group_item_label: "Handled by AI"
+    filters: [support_case_closed_by: "AI"]
+    description: "Unique count of support cases that were handled by an AI, and not escalated to an agent"
+    drill_fields: [ai_case_overview*]
+  }
+
+  measure: count_support_cases_with_zd_escalation {
+    label: "Count Cases with Agent Escalation"
+    type: count_distinct
+    sql: ${support_case_id} ;;
+    group_label: "Agent Escalation"
+    filters: [has_zendesk_escalations: "yes"]
+    description: "Unique count of support cases that were escalated by an agent in Zendesk."
+    drill_fields: [escalations*]
+  }
+
+  measure: count_support_cases_with_ai_escalation {
+    label: "Count Cases with AI Escalation"
+    type: count_distinct
+    sql: ${support_case_id} ;;
+    group_label: "AI Escalation"
+    filters: [was_escalated_from_ai: "yes"]
+    description: "Unique count of support cases that were escalated to an agent by ai"
+    drill_fields: [escalations*]
+  }
+
+  measure: count_solved_by_first_contact {
+    type: count_distinct
+    sql: ${support_case_id} ;;
+    group_label: "FCR"
+    filters: [is_solved_with_first_contact: "yes"]
+    description: "Unique count of support cases that were solved by just one agent"
+    drill_fields: [support_case_overview*]
+  }
+
+  measure: count_closed_cases {
+    type: count_distinct
+    sql: ${support_case_id} ;;
+    group_label: "Count Support Cases"
+    filters: [is_closed: "yes"]
+    description: "Unique count of support cases that are closed"
+    drill_fields: [support_case_overview*]
+  }
+
+  measure: count_zd_csats_submitted {
+    label: "Count ZD CSATs"
+    type: sum
+    sql: ${zd_csats_submitted} ;;
+    group_label: "CSAT"
+    description: "Number of ZD CSATs submitted"
+    drill_fields: [csats*]
+  }
+
+  measure: count_negative_zd_csats_submitted {
+    label: "Count Negative ZD CSATs"
+    type: sum
+    sql: ${negative_zd_csats_submitted} ;;
+    group_label: "CSAT"
+    description: "Number of negative ZD CSATs submitted"
+    drill_fields: [csats*]
+  }
+
+  measure: count_deel_ai_csats_submitted {
+    hidden: yes
+    label: "Count Deel AI CSATs"
+    type: sum
+    sql: ${deel_ai_csats_submitted} ;;
+    group_label: "CSAT"
+    description: "Number of Deel AI CSATs submitted"
+  }
+
+  measure: count_negative_deel_ai_csats_submitted {
+    hidden: yes
+    label: "Count Negative Deel AI CSATs"
+    type: sum
+    sql: ${negative_deel_ai_csats_submitted} ;;
+    group_label: "CSAT"
+    description: "Number of negative Deel AI CSATs submitted"
+  }
+
+  measure: count_csats_submitted {
+    hidden: yes
+    label: "Count CSATs"
+    type: sum
+    sql: ${csats_submitted} ;;
+    group_label: "CSAT"
+    description: "Number of CSATs submitted"
+  }
+
+  measure: count_negative_csats_submitted {
+    hidden: yes
+    label: "Count Negative CSATs"
+    type: sum
+    sql: ${negative_csats_submitted} ;;
+    group_label: "CSAT"
+    description: "Number of negative CSATs submitted"
+  }
+
+  measure: agent_escalation_rate {
+    group_label: "Agent Escalation"
+    type: number
+    sql: ${count_support_cases_with_zd_escalation}/nullif(${count_support_cases_handled_by_agent}, 0) ;;
+    value_format_name: percent_2
+    description: "Percentage of support cases handled by an AGENT that are escalated"
+    drill_fields: [escalations*]
+  }
+
+  measure: ai_escalation_rate {
+    group_label: "AI Escalation"
+    type: number
+    sql: ${count_support_cases_with_ai_escalation}/nullif(${count_support_cases_from_ai}, 0) ;;
+    value_format_name: percent_2
+    description: "Percentage of support cases handled by AI that are escalated to an agent"
+    drill_fields: [escalations*]
+  }
+
+  measure: first_contact_resolution_rate {
+    label: "First Contact Resolution %"
+    group_label: "FCR"
+    type: number
+    sql: ${count_solved_by_first_contact}/nullif(${count_closed_cases}, 0) ;;
+    value_format_name: percent_2
+    drill_fields: [support_case_overview*]
+  }
+
+######################################################
+#  Calendar Minutes - Averages
+######################################################
+
+measure: avg_frt_calendar_minutes {
+  label: "Average FRT Calendar Minutes"
+  group_label: "SLAs - FRT"
+  group_item_label: "Average Calendar Minutes"
+  type: average
+  sql: ${frt_calendar_minutes} ;;
+  value_format_name: decimal_1
+  drill_fields: [slas*]
+}
+
+measure: avg_tpt_calendar_minutes {
+  label: "Average TPT Calendar Minutes"
+  group_label: "SLAs - TPT"
+  group_item_label: "Average Calendar Minutes"
+  type: average
+  sql: ${tpt_calendar_minutes} ;;
+  value_format_name: decimal_1
+  drill_fields: [slas*]
+}
+
+measure: avg_trt_calendar_minutes {
+
+  label: "Average TRT Calendar Minutes"
+  group_label: "SLAs - TRT"
+  group_item_label: "Average Calendar Minutes"
+  type: average
+  sql: ${trt_calendar_minutes} ;;
+  value_format_name: decimal_1
+  drill_fields: [slas*]
+}
+
+measure: avg_time_to_close_calendar_minutes {
+  label: "Average Time to Close Calendar Minutes"
+  group_label: "SLAs - Time to Close"
+  group_item_label: "Average Calendar Minutes"
+  type: average
+  sql: ${time_to_close_calendar_minutes} ;;
+  value_format_name: decimal_1
+  drill_fields: [slas*]
+}
+
+######################################################
+#  Calendar Minutes - Medians
+######################################################
+
+measure: median_frt_calendar_minutes {
+  label: "Median FRT Calendar Minutes"
+  group_label: "SLAs - FRT"
+  group_item_label: "Median Calendar Minutes"
+  type: median
+  sql: ${frt_calendar_minutes} ;;
+  value_format_name: decimal_1
+  drill_fields: [slas*]
+}
+
+measure: median_tpt_calendar_minutes {
+  label: "Median TPT Calendar Minutes"
+  group_label: "SLAs - TPT"
+  group_item_label: "Median Calendar Minutes"
+  type: median
+  sql: ${tpt_calendar_minutes} ;;
+  value_format_name: decimal_1
+  drill_fields: [slas*]
+}
+
+measure: median_trt_calendar_minutes {
+
+  label: "Median TRT Calendar Minutes"
+  group_label: "SLAs - TRT"
+  group_item_label: "Median Calendar Minutes"
+  type: median
+  sql: ${trt_calendar_minutes} ;;
+  value_format_name: decimal_1
+  drill_fields: [slas*]
+}
+
+measure: median_time_to_close_calendar_minutes {
+  label: "Median Time to Close Calendar Minutes"
+  group_label: "SLAs - Time to Close"
+  group_item_label: "Median Calendar Minutes"
+  type: median
+  sql: ${time_to_close_calendar_minutes} ;;
+  value_format_name: decimal_1
+  drill_fields: [slas*]
+}
+
+######################################################
+#  Business Minutes - Averages
+######################################################
+
+measure: avg_frt_business_minutes {
+  label: "Average FRT Business Minutes"
+  group_label: "SLAs - FRT"
+  group_item_label: "Average Business Minutes"
+  type: average
+  sql: ${frt_business_minutes} ;;
+  value_format_name: decimal_1
+  drill_fields: [slas*]
+}
+
+measure: avg_tpt_business_minutes {
+  label: "Average TPT Business Minutes"
+  group_label: "SLAs - TPT"
+  group_item_label: "Average Business Minutes"
+  type: average
+  sql: ${tpt_business_minutes} ;;
+  value_format_name: decimal_1
+  drill_fields: [slas*]
+}
+
+measure: avg_trt_business_minutes {
+
+  label: "Average TRT Business Minutes"
+  group_label: "SLAs - TRT"
+  group_item_label: "Average Business Minutes"
+  type: average
+  sql: ${trt_business_minutes} ;;
+  value_format_name: decimal_1
+  drill_fields: [slas*]
+}
+
+measure: avg_time_to_close_business_minutes {
+  label: "Average Time to Close Business Minutes"
+  group_label: "SLAs - Time to Close"
+  group_item_label: "Average Business Minutes"
+  type: average
+  sql: ${time_to_close_business_minutes} ;;
+  value_format_name: decimal_1
+  drill_fields: [slas*]
+}
+
+######################################################
+#  Business Minutes - Medians
+######################################################
+
+measure: median_frt_business_minutes {
+  label: "Median FRT Business Minutes"
+  group_label: "SLAs - FRT"
+  group_item_label: "Median Business Minutes"
+  type: median
+  sql: ${frt_business_minutes} ;;
+  value_format_name: decimal_1
+  drill_fields: [slas*]
+}
+
+measure: median_tpt_business_minutes {
+  label: "Median TPT Business Minutes"
+  group_label: "SLAs - TPT"
+  group_item_label: "Median Business Minutes"
+  type: median
+  sql: ${tpt_business_minutes} ;;
+  value_format_name: decimal_1
+  drill_fields: [slas*]
+}
+
+measure: median_trt_business_minutes {
+
+  label: "Median TRT Business Minutes"
+  group_label: "SLAs - TRT"
+  group_item_label: "Median Business Minutes"
+  type: median
+  sql: ${trt_business_minutes} ;;
+  value_format_name: decimal_1
+  drill_fields: [slas*]
+}
+
+measure: median_time_to_close_business_minutes {
+  label: "Median Time to Close Business Minutes"
+  group_label: "SLAs - Time to Close"
+  group_item_label: "Median Business Minutes"
+  type: median
+  sql: ${time_to_close_business_minutes} ;;
+  value_format_name: decimal_1
+  drill_fields: [slas*]
+}
+
+######################################################
+#  Calendar Hours - Averages
+######################################################
+
+measure: avg_frt_calendar_hours {
+  label: "Average FRT Calendar Hours"
+  group_label: "SLAs - FRT"
+  group_item_label: "Average Calendar Hours"
+  type: average
+  sql: ${frt_calendar_hours} ;;
+  value_format_name: decimal_1
+  drill_fields: [slas*]
+}
+
+measure: avg_tpt_calendar_hours {
+  label: "Average TPT Calendar Hours"
+  group_label: "SLAs - TPT"
+  group_item_label: "Average Calendar Hours"
+  type: average
+  sql: ${tpt_calendar_hours} ;;
+  value_format_name: decimal_1
+  drill_fields: [slas*]
+}
+
+measure: avg_trt_calendar_hours {
+
+  label: "Average TRT Calendar Hours"
+  group_label: "SLAs - TRT"
+  group_item_label: "Average Calendar Hours"
+  type: average
+  sql: ${trt_calendar_hours} ;;
+  value_format_name: decimal_1
+  drill_fields: [slas*]
+}
+
+measure: avg_time_to_close_calendar_hours {
+  label: "Average Time to Close Calendar Hours"
+  group_label: "SLAs - Time to Close"
+  group_item_label: "Average Calendar Hours"
+  type: average
+  sql: ${time_to_close_calendar_hours} ;;
+  value_format_name: decimal_1
+  drill_fields: [slas*]
+}
+
+######################################################
+#  Calendar Hours - Medians
+######################################################
+
+measure: median_frt_calendar_hours {
+  label: "Median FRT Calendar Hours"
+  group_label: "SLAs - FRT"
+  group_item_label: "Median Calendar Hours"
+  type: median
+  sql: ${frt_calendar_hours} ;;
+  value_format_name: decimal_1
+  drill_fields: [slas*]
+}
+
+measure: median_tpt_calendar_hours {
+  label: "Median TPT Calendar Hours"
+  group_label: "SLAs - TPT"
+  group_item_label: "Median Calendar Hours"
+  type: median
+  sql: ${tpt_calendar_hours} ;;
+  value_format_name: decimal_1
+  drill_fields: [slas*]
+}
+
+measure: median_trt_calendar_hours {
+
+  label: "Median TRT Calendar Hours"
+  group_label: "SLAs - TRT"
+  group_item_label: "Median Calendar Hours"
+  type: median
+  sql: ${trt_calendar_hours} ;;
+  value_format_name: decimal_1
+  drill_fields: [slas*]
+}
+
+measure: median_time_to_close_calendar_hours {
+  label: "Median Time to Close Calendar Hours"
+  group_label: "SLAs - Time to Close"
+  group_item_label: "Median Calendar Hours"
+  type: median
+  sql: ${time_to_close_calendar_hours} ;;
+  value_format_name: decimal_1
+  drill_fields: [slas*]
+}
+
+######################################################
+#  Business Hours - Averages
+######################################################
+
+measure: avg_frt_business_hours {
+  label: "Average FRT Business Hours"
+  group_label: "SLAs - FRT"
+  group_item_label: "Average Business Hours"
+  type: average
+  sql: ${frt_business_hours} ;;
+  value_format_name: decimal_1
+  drill_fields: [slas*]
+}
+
+measure: avg_tpt_business_hours {
+  label: "Average TPT Business Hours"
+  group_label: "SLAs - TPT"
+  group_item_label: "Average Business Hours"
+  type: average
+  sql: ${tpt_business_hours} ;;
+  value_format_name: decimal_1
+  drill_fields: [slas*]
+}
+
+measure: avg_trt_business_hours {
+
+  label: "Average TRT Business Hours"
+  group_label: "SLAs - TRT"
+  group_item_label: "Average Business Hours"
+  type: average
+  sql: ${trt_business_hours} ;;
+  value_format_name: decimal_1
+  drill_fields: [slas*]
+}
+
+measure: avg_time_to_close_business_hours {
+  label: "Average Time to Close Business Hours"
+  group_label: "SLAs - Time to Close"
+  group_item_label: "Average Business Hours"
+  type: average
+  sql: ${time_to_close_business_hours} ;;
+  value_format_name: decimal_1
+  drill_fields: [slas*]
+}
+
+######################################################
+#  Business Hours - Medians
+######################################################
+
+measure: median_frt_business_hours {
+  label: "Median FRT Business Hours"
+  group_label: "SLAs - FRT"
+  group_item_label: "Median Business Hours"
+  type: median
+  sql: ${frt_business_hours} ;;
+  value_format_name: decimal_1
+  drill_fields: [slas*]
+}
+
+measure: median_tpt_business_hours {
+  label: "Median TPT Business Hours"
+  group_label: "SLAs - TPT"
+  group_item_label: "Median Business Hours"
+  type: median
+  sql: ${tpt_business_hours} ;;
+  value_format_name: decimal_1
+  drill_fields: [slas*]
+}
+
+measure: median_trt_business_hours {
+
+  label: "Median TRT Business Hours"
+  group_label: "SLAs - TRT"
+  group_item_label: "Median Business Hours"
+  type: median
+  sql: ${trt_business_hours} ;;
+  value_format_name: decimal_1
+  drill_fields: [slas*]
+}
+
+measure: median_time_to_close_business_hours {
+  label: "Median Time to Close Business Hours"
+  group_label: "SLAs - Time to Close"
+  group_item_label: "Median Business Hours"
+  type: median
+  sql: ${time_to_close_business_hours} ;;
+  value_format_name: decimal_1
+  drill_fields: [slas*]
+}
+
+######################################################
+#  Calendar Minutes - P95
+######################################################
+
+measure: p95_frt_calendar_minutes {
+  label: "FRT p95 Calendar Minutes"
+  group_label: "SLAs - FRT"
+  group_item_label: "P95 Calendar Minutes"
+  type: percentile
+  percentile: 95
+  sql: ${frt_calendar_minutes} ;;
+  value_format_name: decimal_2
+  drill_fields: [slas*]
+  description: "95th percentile of FRT Calendar Minutes"
+}
+
+measure: p95_tpt_calendar_minutes {
+  label: "TPT p95 Calendar Minutes"
+  group_label: "SLAs - TPT"
+  group_item_label: "P95 Calendar Minutes"
+  type: percentile
+  percentile: 95
+  sql: ${tpt_calendar_minutes} ;;
+  #filters: [is_solved: "Yes"]
+  value_format_name: decimal_2
+  drill_fields: [slas*]
+  description: "95th percentile of TPT Calendar Minutes (solved tickets)"
+}
+
+measure: p95_trt_calendar_minutes {
+
+  label: "TRT p95 Calendar Minutes"
+  group_label: "SLAs - TRT"
+  group_item_label: "P95 Calendar Minutes"
+  type: percentile
+  percentile: 95
+  sql: ${trt_calendar_minutes} ;;
+  value_format_name: decimal_2
+  drill_fields: [slas*]
+  description: "95th percentile of TRT Calendar Minutes"
+}
+
+measure: p95_time_to_close_calendar_minutes {
+  label: "Time to Close p95 Calendar Minutes"
+  group_label: "SLAs - Time to Close"
+  group_item_label: "P95 Calendar Minutes"
+  type: percentile
+  percentile: 95
+  sql: ${time_to_close_calendar_minutes} ;;
+  #filters: [is_solved: "Yes"]
+  value_format_name: decimal_2
+  drill_fields: [slas*]
+  description: "95th percentile of Time to Close Calendar Minutes (solved tickets)"
+}
+
+######################################################
+#  Business Minutes - P95
+######################################################
+
+measure: p95_frt_business_minutes {
+  label: "FRT p95 Business Minutes"
+  group_label: "SLAs - FRT"
+  group_item_label: "P95 Business Minutes"
+  type: percentile
+  percentile: 95
+  sql: ${frt_business_minutes} ;;
+  value_format_name: decimal_2
+  drill_fields: [slas*]
+  description: "95th percentile of FRT Business Minutes"
+}
+
+measure: p95_tpt_business_minutes {
+  label: "TPT p95 Business Minutes"
+  group_label: "SLAs - TPT"
+  group_item_label: "P95 Business Minutes"
+  type: percentile
+  percentile: 95
+  sql: ${tpt_business_minutes} ;;
+  #filters: [is_solved: "Yes"]
+  value_format_name: decimal_2
+  drill_fields: [slas*]
+  description: "95th percentile of TPT Business Minutes (solved tickets)"
+}
+
+measure: p95_trt_business_minutes {
+
+  label: "TRT p95 Business Minutes"
+  group_label: "SLAs - TRT"
+  group_item_label: "P95 Business Minutes"
+  type: percentile
+  percentile: 95
+  sql: ${trt_business_minutes} ;;
+  value_format_name: decimal_2
+  drill_fields: [slas*]
+  description: "95th percentile of TRT Business Minutes"
+}
+
+measure: p95_time_to_close_business_minutes {
+  label: "Time to Close p95 Business Minutes"
+  group_label: "SLAs - Time to Close"
+  group_item_label: "P95 Business Minutes"
+  type: percentile
+  percentile: 95
+  sql: ${time_to_close_business_minutes} ;;
+  #filters: [is_solved: "Yes"]
+  value_format_name: decimal_2
+  drill_fields: [slas*]
+  description: "95th percentile of Time to Close Business Minutes (solved tickets)"
+}
+
+######################################################
+#  Calendar Hours - P95
+######################################################
+
+measure: p95_frt_calendar_hours {
+  label: "FRT p95 Calendar Hours"
+  group_label: "SLAs - FRT"
+  group_item_label: "P95 Calendar Hours"
+  type: percentile
+  percentile: 95
+  sql: ${frt_calendar_minutes}/60 ;;
+  value_format_name: decimal_2
+  drill_fields: [slas*]
+  description: "95th percentile of FRT Calendar Hours (calculated from minutes)"
+}
+
+measure: p95_tpt_calendar_hours {
+  label: "TPT p95 Calendar Hours"
+  group_label: "SLAs - TPT"
+  group_item_label: "P95 Calendar Hours"
+  type: percentile
+  percentile: 95
+  sql: ${tpt_calendar_minutes}/60 ;;
+  #filters: [is_solved: "Yes"]
+  value_format_name: decimal_2
+  drill_fields: [slas*]
+  description: "95th percentile of TPT Calendar Hours (solved tickets, calculated from minutes)"
+}
+
+measure: p95_trt_calendar_hours {
+
+  label: "TRT p95 Calendar Hours"
+  group_label: "SLAs - TRT"
+  group_item_label: "P95 Calendar Hours"
+  type: percentile
+  percentile: 95
+  sql: ${trt_calendar_minutes}/60 ;;
+  value_format_name: decimal_2
+  drill_fields: [slas*]
+  description: "95th percentile of TRT Calendar Hours (calculated from minutes)"
+}
+
+measure: p95_time_to_close_calendar_hours {
+  label: "Time to Close p95 Calendar Hours"
+  group_label: "SLAs - Time to Close"
+  group_item_label: "P95 Calendar Hours"
+  type: percentile
+  percentile: 95
+  sql: ${time_to_close_calendar_minutes}/60 ;;
+  #filters: [is_solved: "Yes"]
+  value_format_name: decimal_2
+  drill_fields: [slas*]
+  description: "95th percentile of Time to Close Calendar Hours (solved tickets, calculated from minutes)"
+}
+
+######################################################
+#  Business Hours - P95
+######################################################
+
+measure: p95_frt_business_hours {
+  label: "FRT p95 Business Hours"
+  group_label: "SLAs - FRT"
+  group_item_label: "P95 Business Hours"
+  type: percentile
+  percentile: 95
+  sql: ${frt_business_minutes}/60 ;;
+  value_format_name: decimal_2
+  drill_fields: [slas*]
+  description: "95th percentile of FRT Business Hours (calculated from minutes)"
+}
+
+measure: p95_tpt_business_hours {
+  label: "TPT p95 Business Hours"
+  group_label: "SLAs - TPT"
+  group_item_label: "P95 Business Hours"
+  type: percentile
+  percentile: 95
+  sql: ${tpt_business_minutes}/60 ;;
+  #filters: [is_solved: "Yes"]
+  value_format_name: decimal_2
+  drill_fields: [slas*]
+  description: "95th percentile of TPT Business Hours (solved tickets, calculated from minutes)"
+}
+
+measure: p95_trt_business_hours {
+
+  label: "TRT p95 Business Hours"
+  group_label: "SLAs - TRT"
+  group_item_label: "P95 Business Hours"
+  type: percentile
+  percentile: 95
+  sql: ${trt_business_minutes}/60 ;;
+  value_format_name: decimal_2
+  drill_fields: [slas*]
+  description: "95th percentile of TRT Business Hours (calculated from minutes)"
+}
+
+measure: p95_time_to_close_business_hours {
+  label: "Time to Close p95 Business Hours"
+  group_label: "SLAs - Time to Close"
+  group_item_label: "P95 Business Hours"
+  type: percentile
+  percentile: 95
+  sql: ${time_to_close_business_minutes}/60 ;;
+  #filters: [is_solved: "Yes"]
+  value_format_name: decimal_2
+  drill_fields: [slas*]
+  description: "95th percentile of Time to Close Business Hours (solved tickets, calculated from minutes)"
+}
+
+######################################################
+  measure: pct_negative_csats {
+    hidden: yes
+    label: "% Negative CSATs"
+    group_label: "CSAT"
+    type: number
+    sql: ${count_negative_csats_submitted}/nullif(${count_csats_submitted}, 0) ;;
+    value_format_name: percent_2
+  }
+
+  measure: pct_negative_zd_csats {
+    label: "% ZD Negative CSATs"
+    group_label: "CSAT"
+    type: number
+    sql: ${count_negative_zd_csats_submitted}/nullif(${count_zd_csats_submitted}, 0) ;;
+    value_format_name: percent_2
+    drill_fields: [csats*]
+  }
+
+  measure: pct_negative_deel_ai_csats {
+    hidden: yes
+    label: "% Deel AI Negative CSATs"
+    group_label: "CSAT"
+    type: number
+    sql: ${count_negative_deel_ai_csats_submitted}/nullif(${count_deel_ai_csats_submitted}, 0) ;;
+    value_format_name: percent_2
+  }
+
+
+######################################################
+# FCR Rates (First Contact Resolution) SMA Measures
+######################################################
+  measure: sma7_first_contact_resolution_rate {
+    label: "SMA7 FCR %"
+    group_label: "FCR"
+    group_item_label: "SMA7"
+    type: number
+    sql: (
+          SUM(${count_solved_by_first_contact}) OVER (
+            ORDER BY ${created_at_date}
+            ROWS BETWEEN 6 PRECEDING AND CURRENT ROW
+          )
+          /
+          NULLIF(
+            SUM(${count_closed_cases}) OVER (
+              ORDER BY ${created_at_date}
+              ROWS BETWEEN 6 PRECEDING AND CURRENT ROW
+            ), 0
+          )
+        ) ;;
+    value_format_name: percent_2
+  }
+
+  measure: sma28_first_contact_resolution_rate {
+    label: "SMA28 FCR %"
+    group_label: "FCR"
+    group_item_label: "SMA28"
+    type: number
+    sql: (
+          SUM(${count_solved_by_first_contact}) OVER (
+            ORDER BY ${created_at_date}
+            ROWS BETWEEN 27 PRECEDING AND CURRENT ROW
+          )
+          /
+          NULLIF(
+            SUM(${count_closed_cases}) OVER (
+              ORDER BY ${created_at_date}
+              ROWS BETWEEN 27 PRECEDING AND CURRENT ROW
+            ), 0
+          )
+        ) ;;
+    value_format_name: percent_2
+  }
+
+######################################################
+# Escalations SMA Measures
+######################################################
+# Total Escalation Rate SMA (recalculating the rate from sums)
+  measure: sma7_total_escalation_rate {
+    label: "SMA7 Escalation %"
+    group_label: "Escalations"
+    group_item_label: "SMA7"
+    type: number
+    sql: (
+          SUM(${count_support_cases_with_zd_escalation} + ${count_support_cases_with_ai_escalation})
+          OVER (
+            ORDER BY ${created_at_date}
+            ROWS BETWEEN 6 PRECEDING AND CURRENT ROW
+          )
+          /
+          NULLIF(
+            SUM(${count_support_cases_handled_by_agent} + ${count_support_cases_from_ai})
+            OVER (
+              ORDER BY ${created_at_date}
+              ROWS BETWEEN 6 PRECEDING AND CURRENT ROW
+            ), 0
+          )
+        ) ;;
+    value_format_name: percent_2
+  }
+
+  measure: sma28_total_escalation_rate {
+    label: "SMA28 Escalation %"
+    group_label: "Escalations"
+    group_item_label: "SMA28"
+    type: number
+    sql: (
+          SUM(${count_support_cases_with_zd_escalation} + ${count_support_cases_with_ai_escalation})
+          OVER (
+            ORDER BY ${created_at_date}
+            ROWS BETWEEN 27 PRECEDING AND CURRENT ROW
+          )
+          /
+          NULLIF(
+            SUM(${count_support_cases_handled_by_agent} + ${count_support_cases_from_ai})
+            OVER (
+              ORDER BY ${created_at_date}
+              ROWS BETWEEN 27 PRECEDING AND CURRENT ROW
+            ), 0
+          )
+        ) ;;
+    value_format_name: percent_2
+  }
+
+# Escalations Net Number SMA (averaging counts is acceptable)
+  measure: sma7_escalation_net_number {
+    label: "SMA7 Escalations Net Number"
+    group_label: "Escalations"
+    group_item_label: "SMA7"
+    type: number
+    sql: AVG(${count_support_cases_with_zd_escalation} + ${count_support_cases_with_ai_escalation})
+       OVER (
+         ORDER BY ${created_at_date}
+         ROWS BETWEEN 6 PRECEDING AND CURRENT ROW
+       ) ;;
+  }
+
+  measure: sma28_escalation_net_number {
+    label: "SMA28 Escalations Net Number"
+    group_label: "Escalations"
+    group_item_label: "SMA28"
+    type: number
+    sql: AVG(${count_support_cases_with_zd_escalation} + ${count_support_cases_with_ai_escalation})
+       OVER (
+         ORDER BY ${created_at_date}
+         ROWS BETWEEN 27 PRECEDING AND CURRENT ROW
+       ) ;;
+  }
+
+######################################################
+# TRT Time Metrics SMA Measures
+######################################################
+# TRT Calendar Minutes
+  measure: sma7_trt_calendar_minutes {
+    label: "SMA7 TRT Calendar Minutes"
+    group_label: "SLAs - TRT"
+    group_item_label: "SMA7 Calendar Minutes"
+    type: number
+    sql: AVG(${trt_calendar_minutes}) OVER (
+         ORDER BY ${created_at_date}
+         ROWS BETWEEN 6 PRECEDING AND CURRENT ROW
+       ) ;;
+    value_format_name: decimal_1
+  }
+
+  measure: sma28_trt_calendar_minutes {
+    label: "SMA28 TRT Calendar Minutes"
+    group_label: "SLAs - TRT"
+    group_item_label: "SMA28 Calendar Minutes"
+    type: number
+    sql: AVG(${trt_calendar_minutes}) OVER (
+         ORDER BY ${created_at_date}
+         ROWS BETWEEN 27 PRECEDING AND CURRENT ROW
+       ) ;;
+    value_format_name: decimal_1
+  }
+
+# TRT Business Minutes
+  measure: sma7_trt_business_minutes {
+    label: "SMA7 TRT Business Minutes"
+    group_label: "SLAs - TRT"
+    group_item_label: "SMA7 Business Minutes"
+    type: number
+    sql: AVG(${trt_business_minutes}) OVER (
+         ORDER BY ${created_at_date}
+         ROWS BETWEEN 6 PRECEDING AND CURRENT ROW
+       ) ;;
+    value_format_name: decimal_1
+  }
+
+  measure: sma28_trt_business_minutes {
+    label: "SMA28 TRT Business Minutes"
+    group_label: "SLAs - TRT"
+    group_item_label: "SMA28 Business Minutes"
+    type: number
+    sql: AVG(${trt_business_minutes}) OVER (
+         ORDER BY ${created_at_date}
+         ROWS BETWEEN 27 PRECEDING AND CURRENT ROW
+       ) ;;
+    value_format_name: decimal_1
+  }
+
+# TRT Calendar Hours (converting minutes to hours)
+  measure: sma7_trt_calendar_hours {
+    label: "SMA7 TRT Calendar Hours"
+    group_label: "SLAs - TRT"
+    group_item_label: "SMA7 Calendar Hours"
+    type: number
+    sql: AVG(${trt_calendar_minutes}/60) OVER (
+         ORDER BY ${created_at_date}
+         ROWS BETWEEN 6 PRECEDING AND CURRENT ROW
+       ) ;;
+    value_format_name: decimal_1
+  }
+
+  measure: sma28_trt_calendar_hours {
+    label: "SMA28 TRT Calendar Hours"
+    group_label: "SLAs - TRT"
+    group_item_label: "SMA28 Calendar Hours"
+    type: number
+    sql: AVG(${trt_calendar_minutes}/60) OVER (
+         ORDER BY ${created_at_date}
+         ROWS BETWEEN 27 PRECEDING AND CURRENT ROW
+       ) ;;
+    value_format_name: decimal_1
+  }
+
+# TRT Business Hours (converting minutes to hours)
+  measure: sma7_trt_business_hours {
+    label: "SMA7 TRT Business Hours"
+    group_label: "SLAs - TRT"
+    group_item_label: "SMA7 Business Hours"
+    type: number
+    sql: AVG(${trt_business_minutes}/60) OVER (
+         ORDER BY ${created_at_date}
+         ROWS BETWEEN 6 PRECEDING AND CURRENT ROW
+       ) ;;
+    value_format_name: decimal_1
+  }
+
+  measure: sma28_trt_business_hours {
+    label: "SMA28 TRT Business Hours"
+    group_label: "SLAs - TRT"
+    group_item_label: "SMA28 Business Hours"
+    type: number
+    sql: AVG(${trt_business_minutes}/60) OVER (
+         ORDER BY ${created_at_date}
+         ROWS BETWEEN 27 PRECEDING AND CURRENT ROW
+       ) ;;
+    value_format_name: decimal_1
+  }
+
+######################################################
+# TPT Time Metrics SMA Measures
+######################################################
+# TPT Calendar Minutes
+  measure: sma7_tpt_calendar_minutes {
+    label: "SMA7 TPT Calendar Minutes"
+    group_label: "SLAs - TPT"
+    group_item_label: "SMA7 Calendar Minutes"
+    type: number
+    sql: AVG(${tpt_calendar_minutes}) OVER (
+         ORDER BY ${created_at_date}
+         ROWS BETWEEN 6 PRECEDING AND CURRENT ROW
+       ) ;;
+    value_format_name: decimal_1
+  }
+
+  measure: sma28_tpt_calendar_minutes {
+    label: "SMA28 TPT Calendar Minutes"
+    group_label: "SLAs - TPT"
+    group_item_label: "SMA28 Calendar Minutes"
+    type: number
+    sql: AVG(${tpt_calendar_minutes}) OVER (
+         ORDER BY ${created_at_date}
+         ROWS BETWEEN 27 PRECEDING AND CURRENT ROW
+       ) ;;
+    value_format_name: decimal_1
+  }
+
+# TPT Business Minutes
+  measure: sma7_tpt_business_minutes {
+    label: "SMA7 TPT Business Minutes"
+    group_label: "SLAs - TPT"
+    group_item_label: "SMA7 Business Minutes"
+    type: number
+    sql: AVG(${tpt_business_minutes}) OVER (
+         ORDER BY ${created_at_date}
+         ROWS BETWEEN 6 PRECEDING AND CURRENT ROW
+       ) ;;
+    value_format_name: decimal_1
+  }
+
+  measure: sma28_tpt_business_minutes {
+    label: "SMA28 TPT Business Minutes"
+    group_label: "SLAs - TPT"
+    group_item_label: "SMA28 Business Minutes"
+    type: number
+    sql: AVG(${tpt_business_minutes}) OVER (
+         ORDER BY ${created_at_date}
+         ROWS BETWEEN 27 PRECEDING AND CURRENT ROW
+       ) ;;
+    value_format_name: decimal_1
+  }
+
+# TPT Calendar Hours (converting minutes to hours)
+  measure: sma7_tpt_calendar_hours {
+    label: "SMA7 TPT Calendar Hours"
+    group_label: "SLAs - TPT"
+    group_item_label: "SMA7 Calendar Hours"
+    type: number
+    sql: AVG(${tpt_calendar_minutes}/60) OVER (
+         ORDER BY ${created_at_date}
+         ROWS BETWEEN 6 PRECEDING AND CURRENT ROW
+       ) ;;
+    value_format_name: decimal_1
+  }
+
+  measure: sma28_tpt_calendar_hours {
+    label: "SMA28 TPT Calendar Hours"
+    group_label: "SLAs - TPT"
+    group_item_label: "SMA28 Calendar Hours"
+    type: number
+    sql: AVG(${tpt_calendar_minutes}/60) OVER (
+         ORDER BY ${created_at_date}
+         ROWS BETWEEN 27 PRECEDING AND CURRENT ROW
+       ) ;;
+    value_format_name: decimal_1
+  }
+
+# TPT Business Hours (converting minutes to hours)
+  measure: sma7_tpt_business_hours {
+    label: "SMA7 TPT Business Hours"
+    group_label: "SLAs - TPT"
+    group_item_label: "SMA7 Business Hours"
+    type: number
+    sql: AVG(${tpt_business_minutes}/60) OVER (
+         ORDER BY ${created_at_date}
+         ROWS BETWEEN 6 PRECEDING AND CURRENT ROW
+       ) ;;
+    value_format_name: decimal_1
+  }
+
+  measure: sma28_tpt_business_hours {
+    label: "SMA28 TPT Business Hours"
+    group_label: "SLAs - TPT"
+    group_item_label: "SMA28 Business Hours"
+    type: number
+    sql: AVG(${tpt_business_minutes}/60) OVER (
+         ORDER BY ${created_at_date}
+         ROWS BETWEEN 27 PRECEDING AND CURRENT ROW
+       ) ;;
+    value_format_name: decimal_1
+  }
+
+######################################################
+# FRT Time Metrics SMA Measures
+######################################################
+# FRT Calendar Minutes
+  measure: sma7_frt_calendar_minutes {
+    label: "SMA7 FRT Calendar Minutes"
+    group_label: "SLAs - FRT"
+    group_item_label: "SMA7 Calendar Minutes"
+    type: number
+    sql: AVG(${frt_calendar_minutes}) OVER (
+         ORDER BY ${created_at_date}
+         ROWS BETWEEN 6 PRECEDING AND CURRENT ROW
+       ) ;;
+    value_format_name: decimal_1
+  }
+
+  measure: sma28_frt_calendar_minutes {
+    label: "SMA28 FRT Calendar Minutes"
+    group_label: "SLAs - FRT"
+    group_item_label: "SMA28 Calendar Minutes"
+    type: number
+    sql: AVG(${frt_calendar_minutes}) OVER (
+         ORDER BY ${created_at_date}
+         ROWS BETWEEN 27 PRECEDING AND CURRENT ROW
+       ) ;;
+    value_format_name: decimal_1
+  }
+
+# FRT Business Minutes
+  measure: sma7_frt_business_minutes {
+    label: "SMA7 FRT Business Minutes"
+    group_label: "SLAs - FRT"
+    group_item_label: "SMA7 Business Minutes"
+    type: number
+    sql: AVG(${frt_business_minutes}) OVER (
+         ORDER BY ${created_at_date}
+         ROWS BETWEEN 6 PRECEDING AND CURRENT ROW
+       ) ;;
+    value_format_name: decimal_1
+  }
+
+  measure: sma28_frt_business_minutes {
+    label: "SMA28 FRT Business Minutes"
+    group_label: "SLAs - FRT"
+    group_item_label: "SMA28 Business Minutes"
+    type: number
+    sql: AVG(${frt_business_minutes}) OVER (
+         ORDER BY ${created_at_date}
+         ROWS BETWEEN 27 PRECEDING AND CURRENT ROW
+       ) ;;
+    value_format_name: decimal_1
+  }
+
+# FRT Calendar Hours (converting minutes to hours)
+  measure: sma7_frt_calendar_hours {
+    label: "SMA7 FRT Calendar Hours"
+    group_label: "SLAs - FRT"
+    group_item_label: "SMA7 Calendar Hours"
+    type: number
+    sql: AVG(${frt_calendar_minutes}/60) OVER (
+         ORDER BY ${created_at_date}
+         ROWS BETWEEN 6 PRECEDING AND CURRENT ROW
+       ) ;;
+    value_format_name: decimal_1
+  }
+
+  measure: sma28_frt_calendar_hours {
+    label: "SMA28 FRT Calendar Hours"
+    group_label: "SLAs - FRT"
+    group_item_label: "SMA28 Calendar Hours"
+    type: number
+    sql: AVG(${frt_calendar_minutes}/60) OVER (
+         ORDER BY ${created_at_date}
+         ROWS BETWEEN 27 PRECEDING AND CURRENT ROW
+       ) ;;
+    value_format_name: decimal_1
+  }
+
+# FRT Business Hours (converting minutes to hours)
+  measure: sma7_frt_business_hours {
+    label: "SMA7 FRT Business Hours"
+    group_label: "SLAs - FRT"
+    group_item_label: "SMA7 Business Hours"
+    type: number
+    sql: AVG(${frt_business_minutes}/60) OVER (
+         ORDER BY ${created_at_date}
+         ROWS BETWEEN 6 PRECEDING AND CURRENT ROW
+       ) ;;
+    value_format_name: decimal_1
+  }
+
+  measure: sma28_frt_business_hours {
+    label: "SMA28 FRT Business Hours"
+    group_label: "SLAs - FRT"
+    group_item_label: "SMA28 Business Hours"
+    type: number
+    sql: AVG(${frt_business_minutes}/60) OVER (
+         ORDER BY ${created_at_date}
+         ROWS BETWEEN 27 PRECEDING AND CURRENT ROW
+       ) ;;
+    value_format_name: decimal_1
+  }
+
+#}
+}
