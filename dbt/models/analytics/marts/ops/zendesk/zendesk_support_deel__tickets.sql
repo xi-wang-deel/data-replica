@@ -40,6 +40,17 @@ groups as (
     from {{ ref('stg_zendesk_support_deel__groups') }}
 ),
 
+intryc_evaluations as (--CTE to get latest intryc evaluations score per ZD_ticket
+    select
+        ie.intryc_ticket_id,
+        ie.zendesk_ticket_id,
+        ie.reviewee_name as intryc_reviewee_name,
+        ie.score as intryc_evaluation_score
+    from {{ ref('int_intryc_evaluations') }} as ie
+    where evaluation_status = 'COMPLETED'
+    qualify row_number() over (partition by ie.zendesk_ticket_id order by ie.completed_at desc) = 1
+),
+
 ticket_movements as ( -- CTE to get the movement events and rename them for readability in this model
     select
         ticket_id as root_ticket_id,
@@ -209,6 +220,7 @@ select
     t.quote_contract_id,
     t.internal_request_original_ticket_id,
     t.csat_owner_agent_id,
+    ine.intryc_ticket_id,
     rpt.requester_previous_ticket_id,
     coalesce(movements_from_orig.orig_root_ticket_id, movements_to_linked.linked_root_ticket_id, t.ticket_id) as root_ticket_id,
     coalesce(req.profile_organization_id, t.ticket_linked_organization_id) as deel_organization_id,
@@ -388,6 +400,8 @@ select
         when is_l1_customer_support_ticket = true
             then movements_from_orig.last_escalated_to_group
     end as absorbed_by_group,
+    coalesce(req.worker_type, 'Unkown') as worker_type,
+    ine.intryc_reviewee_name,
 
     -- Numerics
     t.advance_amount,
@@ -447,6 +461,7 @@ select
     coalesce(assignments.assignments, 0) as assignments,
     coalesce(assignments.distinct_assignees, 0) as distinct_assignees,
     coalesce(assignments.handlings, 0) as handlings,
+    ine.intryc_evaluation_score,
 
     -- Booleans
     t.brand_is_active,
@@ -620,3 +635,5 @@ from
         on t.ticket_id::string = movements_from_orig.original_ticket_id::string
     left join movements_to_linked
         on t.ticket_id::string = movements_to_linked.linked_ticket_id::string
+    left join intryc_evaluations as ine
+        on t.ticket_id::string = ine.zendesk_ticket_id::string

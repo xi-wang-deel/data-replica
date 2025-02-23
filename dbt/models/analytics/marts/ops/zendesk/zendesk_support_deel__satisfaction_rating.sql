@@ -12,7 +12,7 @@ with zd_users as (
     from {{ ref('int_zendesk_support_deel__users') }}
 ),
 
-intryc_evaluations_questions as (--CTE to get intryc evalations details
+intryc_evaluations_questions as (--CTE to get intryc evaluations details
     select
         ie.zendesk_ticket_id,
         ie.score,

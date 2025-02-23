@@ -32,7 +32,7 @@ final as (
         -- Numerics
         coalesce(count_of_zendesk_tickets, 0) as count_zd_tickets,
         sum(feedback_score) as feedback_total_score,
-        count(feedback_score) as feedbacks_submitted,
+        count(feedback_group) as feedbacks_submitted,
         count(case when is_negative_feedback then 1 end) as negative_feedbacks_submitted,
 
         -- Booleans

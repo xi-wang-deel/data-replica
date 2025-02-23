@@ -21,55 +21,63 @@ int_deel_ai_conversations as (
 
 joined as (
     select
-        root_ticket_id,
-        deel_ai_conversation_id,
-        iff(was_started_in_ai, 'ai', 'agent') as support_case_initiated_with,
+        zd.root_ticket_id,
+        zd.deel_ai_conversation_id,
+        iff(zd.was_started_in_ai, 'AI', 'agent') as support_case_initiated_with,
         'agent' as support_case_closed_by,
-        created_at,
-        solved_at as closed_at,
-        movements,
-        escalations,
-        distinct_tickets_involved as distinct_zd_tickets,
-        distinct_issues_involved as distinct_jira_issues,
-        last_movement_linked_id as final_linked_id,
-        last_movement_to_tool as final_tool,
-        last_movement_to_group as final_escalation_group,
-        last_group_category as final_group_category,
-        ticket_ids,
-        issue_keys,
-        groups_list as escalated_groups_list,
-        via_channel as channel,
-        root_cause_support as support_root_cause,
-        product_team,
-        domain,
-        product_vertical,
-        profile_type,
-        worker_type,
-        csats_submitted,
-        negative_csats_submitted,
-        csat_total_score,
-        trt_total_business_seconds,
-        trt_total_calendar_seconds,
-        trt_instances,
-        tpt_total_business_seconds,
-        tpt_total_calendar_seconds,
-        tpt_instances,
-        frt_business_seconds,
-        frt_calendar_seconds,
-        frt_instances,
-        distinct_agents,
-        support_case_status
+        zd.created_at,
+        zd.solved_at as closed_at,
+        zd.movements,
+        zd.escalations,
+        zd.distinct_tickets_involved as distinct_zd_tickets,
+        zd.distinct_issues_involved as distinct_jira_issues,
+        zd.last_movement_linked_id as final_linked_id,
+        zd.last_movement_to_tool as final_tool,
+        zd.last_movement_to_group as final_escalation_group,
+        zd.last_group_category as final_group_category,
+        zd.initial_group_category,
+        zd.ticket_ids,
+        zd.issue_keys,
+        zd.groups_list as escalated_groups_list,
+        'zendesk_' || zd.via_channel as channel,
+        'zendesk_' || coalesce(zd.via_channel_category, 'other') as channel_category,
+        zd.root_cause_support as support_root_cause,
+        zd.product_team,
+        zd.domain,
+        zd.product_vertical,
+        coalesce(zd.profile_type, deel_ai.profile_type) as profile_type,
+        coalesce(zd.worker_type, deel_ai.worker_type) as worker_type,
+        zd.csats_submitted as zd_csats_submitted,
+        zd.negative_csats_submitted as negative_zd_csats_submitted,
+        zd.csat_total_score as zd_csat_total_score,
+        deel_ai.feedbacks_submitted as deel_ai_csats_submitted,
+        deel_ai.negative_feedbacks_submitted as negative_deel_ai_csats_submitted,
+        deel_ai.feedback_total_score as deel_ai_csat_total_score,
+        zd.trt_total_business_seconds,
+        zd.trt_total_calendar_seconds,
+        zd.trt_instances,
+        zd.tpt_total_business_seconds,
+        zd.tpt_total_calendar_seconds,
+        zd.tpt_instances,
+        zd.frt_business_seconds,
+        zd.frt_calendar_seconds,
+        zd.frt_instances,
+        zd.distinct_agents,
+        zd.support_case_status
 
     from
-        int_zendesk_support_cases
+        int_zendesk_support_cases as zd
+
+        left join int_deel_ai_conversations as deel_ai
+            on zd.root_ticket_id = deel_ai.first_ticket_id
 
     union all
 
     select
         null as root_ticket_id,
         conversation_id as deel_ai_conversation_id,
-        'ai' as support_case_initiated_with,
-        'ai' as support_case_closed_by,
+        'AI' as support_case_initiated_with,
+        'AI' as support_case_closed_by,
         conversation_initiated_at as created_at,
         last_message_at as closed_at,
         0 as movements,
@@ -80,19 +88,24 @@ joined as (
         null as final_tool,
         null as final_escalation_group,
         null as final_group_category,
+        null as initial_group_category,
         array_construct() as ticket_ids,
         array_construct() as issue_keys,
         null as escalated_groups_list,
-        channel,
+        'deel_ai_' || replace(channel, ' ', '_') as channel,
+        'deel_ai' as channel_category,
         reason_for_chat as support_root_cause,
         null as product_team, --when root cause for Ai chat is added, this will be filled
         null as domain, --when root cause for Ai chat is added, this will be filled
         null as product_vertical, --when root cause for Ai chat is added, this will be filled
         profile_type,
         worker_type,
-        feedbacks_submitted as csats_submitted,
-        negative_feedbacks_submitted as negative_csats_submitted,
-        feedback_total_score as csat_total_score,
+        0 as zd_csats_submitted,
+        0 as negative_zd_csats_submitted,
+        null as zd_csat_total_score,
+        feedbacks_submitted as deel_ai_csats_submitted,
+        negative_feedbacks_submitted as negative_deel_ai_csats_submitted,
+        feedback_total_score as deel_ai_csat_total_score,
         null as trt_total_business_seconds,
         null as trt_total_calendar_seconds,
         0 as trt_instances,
@@ -136,14 +149,16 @@ final as (
         joined.final_tool,
         joined.final_escalation_group,
         joined.final_group_category,
+        joined.initial_group_category,
         joined.escalated_groups_list,
         joined.channel,
+        joined.channel_category,
         joined.support_root_cause,
         joined.product_team,
         joined.product_vertical,
         joined.domain,
-        coalesce(joined.profile_type, deel_ai.profile_type) as profile_type,
-        coalesce(joined.worker_type, deel_ai.worker_type) as worker_type,
+        nullif(joined.profile_type, 'unknown') as profile_type,
+        nullif(joined.worker_type, 'unknown') as worker_type,
         joined.support_case_status,
 
         -- Numerics
@@ -151,9 +166,12 @@ final as (
         joined.escalations,
         joined.distinct_zd_tickets,
         joined.distinct_jira_issues,
-        joined.csats_submitted,
-        joined.negative_csats_submitted,
-        joined.csat_total_score,
+        joined.zd_csats_submitted,
+        joined.negative_zd_csats_submitted,
+        joined.zd_csat_total_score,
+        joined.deel_ai_csats_submitted,
+        joined.negative_deel_ai_csats_submitted,
+        joined.deel_ai_csat_total_score,
         joined.trt_total_business_seconds,
         joined.trt_total_calendar_seconds,
         joined.trt_instances,
@@ -176,9 +194,6 @@ final as (
         joined.issue_keys
 
     from joined
-
-    left join int_deel_ai_conversations as deel_ai
-        on joined.root_ticket_id = deel_ai.first_ticket_id
 )
 
 select *

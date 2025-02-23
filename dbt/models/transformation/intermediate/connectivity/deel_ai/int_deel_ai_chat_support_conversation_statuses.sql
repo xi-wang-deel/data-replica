@@ -25,6 +25,7 @@ with chat_support_conversations as (
         profile_type,
         worker_type,
         feedback_score,
+        feedback_group,
         is_negative_feedback,
         conversation_content_rank,
         message_created_at,
