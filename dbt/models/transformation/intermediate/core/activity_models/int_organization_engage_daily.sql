@@ -85,7 +85,7 @@ deel_engage_learning_ai_generated_journeys as ( -- count of learning journies ge
         inner join {{ ref('stg_deel_engage__ai_generation_request_generations') }} as ai_generations
             on
                 journeys.journey_id = ai_generations.generation_id
-                and ai_generations.generation_type = 'Journey'
+                and ai_generations.generation_type = 'journey'
         inner join {{ ref('stg_deel_engage__ai_generation_requests') }} as ai_generation_req
             on ai_generations.ai_generation_request_id = ai_generation_req.ai_generation_request_id
         inner join {{ ref('stg_deel_engage__companies') }} as companies
@@ -115,7 +115,7 @@ deel_engage_career_ai_generated_career_paths as ( -- count of learning journies 
         inner join {{ ref('stg_deel_engage__ai_generation_request_generations') }} as ai_generations
             on
                 role_cards.role_card_id = ai_generations.generation_id
-                and ai_generations.generation_type = 'RoleCard'
+                and ai_generations.generation_type = 'role_card'
         inner join {{ ref('stg_deel_engage__ai_generation_requests') }} as ai_generation_req
             on ai_generations.ai_generation_request_id = ai_generation_req.ai_generation_request_id
         inner join {{ ref('stg_deel_engage__companies') }} as companies
