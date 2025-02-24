@@ -10,6 +10,8 @@
 
 with attendances as (
     select * from {{ ref('stg_hubspot_deel__marketing_events_attendances') }}
+    -- Filter out dirty events from the future, so that they don't throw off max(event_at) in the next step
+    where event_attended_at::date <= current_date
 ),
 
 attendances_to_contacts as (

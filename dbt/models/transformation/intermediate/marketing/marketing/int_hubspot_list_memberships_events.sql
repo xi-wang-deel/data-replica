@@ -14,6 +14,8 @@ with lists as (
 
 list_memberships as (
     select * from {{ ref('stg_hubspot_deel__list_memberships') }}
+    -- Filter out dirty events from the future, so that they don't throw off max(event_at) in the next step
+    where added_at::date <= current_date
 ),
 
 final as (

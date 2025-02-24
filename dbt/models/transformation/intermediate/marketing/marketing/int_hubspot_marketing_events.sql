@@ -10,6 +10,9 @@
 
 with events as (
     select * from {{ ref('stg_hubspot_deel__marketing_event_list_uploads') }}
+     -- Filter out dirty events from the future, so that they don't throw off max(event_at) in the next step
+    where (event_at::date <= current_date or event_at is null)
+        and (converted_at::date <= current_date or converted_at is null)
 ),
 
 events_to_contacts as (

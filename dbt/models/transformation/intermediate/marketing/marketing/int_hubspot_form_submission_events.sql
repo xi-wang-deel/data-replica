@@ -10,6 +10,8 @@
 
 with form_submissions as (
     select * from {{ ref('stg_hubspot_deel__form_submissions') }}
+    -- Filter out dirty events from the future, so that they don't throw off max(event_at) in the next step
+    where form_submitted_at::date <= current_date
 ),
 
 form_submissions_to_contacts as (
@@ -36,7 +38,8 @@ cleaned as (
 
         -- Boolean
         -- flag genuine form submissions from the updates on submitted forms- not applied to content downlaads
-        iff(fs.lead_source_detail != 'gated content' or fs.lead_source_detail is null,
+        iff(
+            fs.lead_source_detail != 'gated content' or fs.lead_source_detail is null,
             row_number() over (partition by foc.hubspot_id, fs.form_id, fs.form_submitted_at::date, fs.cq_req_id order by fs.form_submitted_at),
             1
         ) as is_genuine_form_submission,
@@ -64,7 +67,7 @@ final as (
         case
             when event_category in ('bofu', 'mofu', 'tofu') then 'content_downloaded'
             when event_category in ('demo', 'sdr_demo', 'partner') then 'form_submitted'
-        end event_action,
+        end as event_action,
         f.form_name as event_label,
 
         -- Timestamps
