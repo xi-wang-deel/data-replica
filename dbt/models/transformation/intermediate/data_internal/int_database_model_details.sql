@@ -77,8 +77,9 @@ db_union as (
 -- Map to Snowflake tables and add is_sensitive boolean for Postgres columns
 final as (
     select distinct
-        {{ dbt_utils.generate_surrogate_key(['dbu.table_id', 'map.table_schema_snowflake', 'map.table_name_snowflake', 'column_name']) }}
-            as unique_key,
+        {{ dbt_utils.generate_surrogate_key(
+            ['dbu.table_db', 'dbu.table_schema', 'dbu.table_id', 'map.table_schema_snowflake', 'map.table_name_snowflake', 'column_name'
+        ]) }} as unique_key,
         dbu.table_id,
         upper(dbu.table_db) as table_db_source,
         upper(dbu.table_schema) as table_schema_source,
