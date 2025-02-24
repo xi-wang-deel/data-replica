@@ -10,9 +10,9 @@ models:
       Int model for Braze email and banner performance metrics
 
     columns:
-      - name: braze_performance_unique_key
+      - name: unique_key
         description: |
-          {{ doc('braze_performance__braze_performance_unique_key') }}
+          {{ doc('braze_performance__unique_key') }}
         data_tests:
           - unique
           - not_null
@@ -20,6 +20,10 @@ models:
       - name: traffic_date
         description: |
           {{ doc('braze_performance__traffic_date') }}
+
+      - name: campaign_channel
+        description: |
+          {{ doc('braze_performance__campaign_channel') }}
 
       - name: minimum_campaign_traffic_date
         description: |

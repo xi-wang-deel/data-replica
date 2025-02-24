@@ -1,3 +1,13 @@
+# int_braze_emails
+
+{% docs int_braze_emails__unique_key %}
+Surrogate key for the table combining traffic_date | campaign_id | canvas_step_id
+{% enddocs %}
+
+{% docs int_braze_emails__campaign_channel %}
+The channel type of the campaign. Set to `email` is this table.
+{% enddocs %}
+
 {% docs int_braze_emails__traffic_date %}
 The date of the email event
 {% enddocs %}

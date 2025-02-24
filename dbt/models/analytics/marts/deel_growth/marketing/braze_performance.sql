@@ -26,13 +26,14 @@ conversions as (
 
 final as (
     select
-        coalesce(bs.braze_performance_unique_key, c.unique_key) as braze_performance_unique_key,
+        coalesce(bs.unique_key, c.unique_key) as braze_performance_unique_key,
         coalesce(bs.traffic_date, c.reporting_date) as traffic_date,
         min(bs.minimum_campaign_traffic_date) over (partition by coalesce(bs.campaign_id, c.campaign_join_key)) as minimum_campaign_traffic_date,
         coalesce(bs.campaign_id, c.campaign_join_key) as campaign_id,
         min(bs.is_canvas) over (partition by coalesce(bs.campaign_id, c.campaign_join_key)) as is_canvas,
         -- if data is coming only from conversions canvas_step_id will be 'no_canvas_step_id' even if is_canvas = TRUE !
         coalesce(bs.canvas_step_id, 'no_canvas_step_id') as canvas_step_id,
+        coalesce(bs.campaign_channel, 'no_channel_attributed') as campaign_channel,
         coalesce(bs.email_sends, 0) as email_sends,
         coalesce(bs.email_delivered, 0) as email_delivered,
         coalesce(bs.email_opens, 0) as email_opens,

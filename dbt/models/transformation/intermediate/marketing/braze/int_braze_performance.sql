@@ -18,6 +18,8 @@ banners as (
 
 combine_email_banner as (
     select
+        coalesce(emails.unique_key, banners.unique_key) as unique_key,
+        coalesce(emails.campaign_channel, banners.campaign_channel) as campaign_channel,
         coalesce(emails.traffic_date, banners.traffic_date) as traffic_date,
         min(coalesce(emails.traffic_date, banners.traffic_date))
             over (partition by coalesce(emails.campaign_id, banners.campaign_id))
@@ -39,17 +41,12 @@ combine_email_banner as (
         coalesce(banners.number_of_dismissals, 0) as banner_dismissals
     from
         emails
-        full outer join
-            banners
-            on
-                emails.traffic_date = banners.traffic_date
-                and emails.campaign_id = banners.campaign_id
-                and emails.canvas_step_id = banners.canvas_step_id
+        full outer join banners
+            on emails.unique_key = banners.unique_key
 ),
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['traffic_date', 'campaign_id', 'canvas_step_id']) }} as braze_performance_unique_key,
         *,
         count(canvas_step_id) over (partition by campaign_id, traffic_date) as num_canvas_per_campaign_in_date,
         -- canvas_step_id = 'no_canvas_step_id' means it is a campaign, not a canvas as canvases has their IDs

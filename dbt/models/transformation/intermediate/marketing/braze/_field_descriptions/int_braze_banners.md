@@ -1,3 +1,13 @@
+# int_braze_banners
+
+{% docs int_braze_banners__unique_key %}
+Surrogate key for the table combining traffic_date | campaign_id | canvas_step_id
+{% enddocs %}
+
+{% docs int_braze_banners__campaign_channel %}
+The channel type of the campaign. Set to `banner` is this table.
+{% enddocs %}
+
 {% docs int_braze_banners__traffic_date %}
 The date of the banner event
 {% enddocs %}

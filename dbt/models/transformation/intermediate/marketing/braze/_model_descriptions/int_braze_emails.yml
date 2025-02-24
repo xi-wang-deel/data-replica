@@ -10,6 +10,17 @@ models:
       Intermediate model for Braze email metrics
 
     columns:
+      - name: unique_key
+        description: |
+          {{ doc('int_braze_emails__unique_key') }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: campaign_channel
+        description: |
+          {{ doc('int_braze_emails__campaign_channel') }}
+
       - name: traffic_date
         description: |
           {{ doc('int_braze_emails__traffic_date') }}

@@ -1,3 +1,5 @@
+-- int_braze_banners
+
 {{
   config(
     materialized = 'table',
@@ -176,6 +178,8 @@ combined as (
 
 final as (
     select
+        {{ dbt_utils.generate_surrogate_key(['traffic_date', 'campaign_id', 'canvas_step_id']) }} as unique_key,
+        'banner' as campaign_channel ,
         traffic_date,
         campaign_id,
         canvas_step_id,

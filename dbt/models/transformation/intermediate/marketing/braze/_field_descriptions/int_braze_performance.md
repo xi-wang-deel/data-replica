@@ -1,9 +1,15 @@
-{% docs braze_performance__braze_performance_unique_key %}
-Unique key of int_braze_performance & braze_performance. Combination of date and campaign id
+# int_braze_performance
+
+{% docs braze_performance__unique_key %}
+Unique key of int_braze_performance & braze_performance. Surrogate key combining traffic_date | campaign_id | canvas_step_id.
 {% enddocs %}
 
 {% docs braze_performance__traffic_date %}
 The date of the email or banner event
+{% enddocs %}
+
+{% docs braze_performance__campaign_channel %}
+The channel type of the campaign. e.g. `email`, `banner`
 {% enddocs %}
 
 {% docs braze_performance__campaign_id %}

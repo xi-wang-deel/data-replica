@@ -1,3 +1,5 @@
+-- int_braze_emails
+
 {{
   config(
     materialized = 'table',
@@ -5,7 +7,7 @@
     tags = ['salesforce']
   )
 }}
---
+
 with first_campaign_open as (
     select
         min(open_time) as open_time,
@@ -200,6 +202,8 @@ combined as (
 
 final as (
     select
+        {{ dbt_utils.generate_surrogate_key(['traffic_date', 'campaign_id', 'canvas_step_id']) }} as unique_key,
+        'email' as campaign_channel,
         traffic_date,
         campaign_id,
         canvas_step_id,

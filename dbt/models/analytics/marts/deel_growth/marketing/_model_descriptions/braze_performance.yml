@@ -15,7 +15,7 @@ models:
           - unique
           - not_null
         description: |
-          {{ doc('braze_performance__braze_performance_unique_key') }}
+          {{ doc('braze_performance__unique_key') }}
 
       - name: traffic_date
         description: |
@@ -28,6 +28,10 @@ models:
       - name: campaign_id
         description: |
           {{ doc('braze_performance__campaign_id') }}
+
+      - name: campaign_channel
+        description: |
+          {{ doc('braze_performance__campaign_channel') }}
 
       - name: is_canvas
         description: |
