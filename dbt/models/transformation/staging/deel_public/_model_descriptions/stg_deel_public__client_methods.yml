@@ -71,3 +71,11 @@ models:
       - name: payload
         description: |
           {{ doc("stg_deel_public__client_methods__payload") }}
+
+      - name: payments_method_uuid
+        description: |
+          {{ doc("stg_deel_public__client_methods__payments_method_uuid") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__client_methods__organization_id") }}

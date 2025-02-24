@@ -59,3 +59,11 @@ Timestamp the record was synced via Fivetran
 {% docs stg_deel_public__client_methods__payload %}
 data related to specific method (email|iban|bank account)
 {% enddocs %}
+
+{% docs stg_deel_public__client_methods__payments_method_uuid %}
+Unique identifier for the payment method
+{% enddocs %}
+
+{% docs stg_deel_public__client_methods__organization_id %}
+Foreign key. References the organization this client method belongs to
+{% enddocs %}

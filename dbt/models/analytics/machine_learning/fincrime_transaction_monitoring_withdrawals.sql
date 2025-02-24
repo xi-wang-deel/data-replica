@@ -135,10 +135,14 @@ withdrawals as (
         riskscore.normalized_risk_score as contractor_risk_score,
         grwi.total_pair_count_last_30_days,
         grwi.total_pair_withdrawal_amount_usd_last_30_days,
-        round((withdraw.withdrawal_amount_usd - wm.weekly_median) / wm.weekly_median, 2) as increase_rate_from_weekly_median,
-        round((withdraw.withdrawal_amount_usd - mm.monthly_median) / mm.monthly_median, 2) as increase_rate_from_monthly_median,
-        round((withdraw.withdrawal_amount_usd - qm.quarterly_median) / qm.quarterly_median, 2) as increase_rate_from_quarterly_median,
-        round((withdraw.withdrawal_amount_usd - lm.lifetime_median) / lm.lifetime_median, 2) as increase_rate_from_lifetime_median
+        case when wm.weekly_median = 0 then null else round((withdraw.withdrawal_amount_usd - wm.weekly_median) / wm.weekly_median, 2) end
+            as increase_rate_from_weekly_median,
+        case when mm.monthly_median = 0 then null else round((withdraw.withdrawal_amount_usd - mm.monthly_median) / mm.monthly_median, 2) end
+            as increase_rate_from_monthly_median,
+        case when qm.quarterly_median = 0 then null else round((withdraw.withdrawal_amount_usd - qm.quarterly_median) / qm.quarterly_median, 2) end
+            as increase_rate_from_quarterly_median,
+        case when lm.lifetime_median = 0 then null else round((withdraw.withdrawal_amount_usd - lm.lifetime_median) / lm.lifetime_median, 2) end
+            as increase_rate_from_lifetime_median
     from
         {{ ref('fact_withdrawals') }} as withdraw
         left join
@@ -174,10 +178,10 @@ client_refunds_name_match as (
     from withdrawals as withd
         inner join {{ ref('stg_deel_payments__method') }} as met
             on withd.payments_method_uuid = met.payment_method_uuid
-        inner join {{ source('deel_public', 'client_methods') }} as cm
+        inner join {{ ref('stg_deel_public__client_methods') }} as cm
             on met.payment_method_uuid = cm.payments_method_uuid
-        inner join {{ source('deel_public', 'legalentities') }} as le
-            on cm.organization_id = le.organizationid
+        inner join {{ ref('stg_deel_public__legal_entities') }} as le
+            on cm.organization_id = le.organization_id
         inner join {{ ref('stg_deel_public__organizations') }} as org
             on cm.organization_id = org.organization_id
     group by

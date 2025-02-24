@@ -13,6 +13,8 @@ with final as (
         -- IDs
         id as client_method_id,
         user_id as profile_id,
+        payments_method_uuid,
+        organization_id,
 
         -- Strings
         payment_method,
