@@ -443,14 +443,14 @@ view: dim_deel_employees_hris_cleaned {
   }
 
   dimension: base_pay_rate {
-    type: string
+    type: number
     sql: ${TABLE}.base_pay_rate ;;
     description: "Raw compensation amount, not necessarily scaled to annual.
     Null for EOR Employees."
   }
 
   dimension: base_annual_compensation {
-    type: string
+    type: number
     sql: ${TABLE}.base_annual_compensation ;;
     description: "Estimated Annual Compensation.
     Null for EOR Employees."
