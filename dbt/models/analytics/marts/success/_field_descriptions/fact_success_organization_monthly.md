@@ -88,16 +88,8 @@ Name of the CSM assigned to the organization at the reporting date.
 Name of the manager of the CSM assigned to the organization at the reporting date.
 {% enddocs %}
 
-{% docs fact_success_organization_monthly__revenue_usd_0m %}
-Organization's revenue (USD) in the Reporting Month.
-{% enddocs %}
-
 {% docs fact_success_organization_monthly__revenue_usd_1m %}
 Organization's revenue (USD) in the previous month.
-{% enddocs %}
-
-{% docs fact_success_organization_monthly__saas_revenue_usd_0m %}
-Organization's SaaS revenue (USD) in the Reporting Month.
 {% enddocs %}
 
 {% docs fact_success_organization_monthly__saas_revenue_usd_1m %}

@@ -28,9 +28,11 @@ with int_retention_organization_monthly as (
         is_active_end_of_month,
         is_churning_end_of_month,
         is_churned_end_of_month,
-        revenue_usd as revenue_usd_0m,
+        revenue_usd,
+        revenue_usd_0m,
         revenue_usd_12m,
-        saas_revenue_usd as saas_revenue_usd_0m,
+        saas_revenue_usd,
+        saas_revenue_usd_0m,
         saas_revenue_usd_12m,
         mrr_at_risk_mom,
         mrr_churned_mom,
@@ -285,8 +287,8 @@ irom_enriched as (
 irome_lagged as (
     select
         *,
-        lag(revenue_usd_0m, 1, 0) over (partition by organization_id order by reporting_month asc) as revenue_usd_1m,
-        lag(saas_revenue_usd_0m, 1, 0) over (partition by organization_id order by reporting_month asc) as saas_revenue_usd_1m,
+        lag(revenue_usd, 1, 0) over (partition by organization_id order by reporting_month asc) as revenue_usd_1m,
+        lag(saas_revenue_usd, 1, 0) over (partition by organization_id order by reporting_month asc) as saas_revenue_usd_1m,
         lag(client_engagement_status, 2, null) over (partition by organization_id order by reporting_month asc) as client_engagement_status_2m,
         lag(csm_engagement_framework_status, 2, null) over (partition by organization_id order by reporting_month asc) as csm_engagement_framework_status_2m,
         lag(engagement_strength, 2, null) over (partition by organization_id order by reporting_month asc) as engagement_strength_2m,
@@ -349,9 +351,11 @@ final as (
         su2.manager_name as csm_manager_name,
 
         -- Numeric --
+        iromel.revenue_usd,
         iromel.revenue_usd_0m,
         iromel.revenue_usd_1m,
         iromel.revenue_usd_12m,
+        iromel.saas_revenue_usd,
         iromel.saas_revenue_usd_0m,
         iromel.saas_revenue_usd_1m,
         iromel.saas_revenue_usd_12m,

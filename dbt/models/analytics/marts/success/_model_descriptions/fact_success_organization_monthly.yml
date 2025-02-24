@@ -165,10 +165,14 @@ models:
       - name: csm_manager_name
         description: |
           {{ doc("fact_success_organization_monthly__csm_manager_name") }}
+      
+      - name: revenue_usd
+        description: |
+          {{ doc("deel_revenue__revenue_in_usd") }}
 
       - name: revenue_usd_0m
         description: |
-          {{ doc("fact_success_organization_monthly__revenue_usd_0m") }}
+          {{ doc("int_retention_organization_monthly__revenue_usd_0m") }}
 
       - name: revenue_usd_1m
         description: |
@@ -178,9 +182,13 @@ models:
         description: |
           {{ doc("int_retention_organization_monthly__revenue_usd_12m") }}
 
+      - name: saas_revenue_usd
+        description: |
+          {{ doc("int_contract_revenue_daily__saas_revenue_usd") }}
+
       - name: saas_revenue_usd_0m
         description: |
-          {{ doc("fact_success_organization_monthly__revenue_usd_0m") }}
+          {{ doc("int_retention_organization_monthly__saas_revenue_usd_0m") }}
 
       - name: saas_revenue_usd_1m
         description: |
