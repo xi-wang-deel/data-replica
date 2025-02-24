@@ -31,3 +31,11 @@ Date when the recommendation cycle ended. Today's date is entered if the cycle s
 {% docs int_product_recommendation_cycles__avg_recommendation_rank %}
 Average recommendation rank of the feature per recommendation cycle
 {% enddocs %}
+
+{% docs int_product_recommendation_cycles__recommendation_channel %}
+Recommendation channel used for this feature. Recommendation engine or Marketing Banner
+{% enddocs %}
+
+{% docs int_product_recommendation_cycles__impression_count %}
+Count of impressions the given marketing banner got in the client dashboard.
+{% enddocs %}

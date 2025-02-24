@@ -43,3 +43,11 @@ models:
       - name: avg_recommendation_rank
         description: |
           {{ doc("int_product_recommendation_cycles__avg_recommendation_rank") }}
+
+      - name: recommendation_channel
+        description: |
+          {{ doc("int_product_recommendation_cycles__recommendation_channel") }}
+
+      - name: impression_count
+        description: |
+          {{ doc("int_product_recommendation_cycles__impression_count") }}

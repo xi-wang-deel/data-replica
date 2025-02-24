@@ -36,10 +36,10 @@ True if the recommendation cycle followed by an adoption.
 Date of the adoption assoicated with the given recommendation cycle
 {% enddocs %}
 
-{% docs int_product_recommendations_adoption__recommendation_channel %}
-Channel of the recommendation. Marketing Banners, CSM calls etc.
-{% enddocs %}
-
 {% docs int_product_recommendations_adoption__avg_recommendation_rank %}
 Average recommendation rank of the product per cycle
+{% enddocs %}
+
+{% docs int_product_recommendations_adoption__impression_count %}
+Total count of impressions the given marketing banner got for the given recommendation cycle.
 {% enddocs %}

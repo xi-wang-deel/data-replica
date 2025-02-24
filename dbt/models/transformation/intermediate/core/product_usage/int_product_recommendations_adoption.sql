@@ -17,9 +17,10 @@ adoption_and_recommendation as (
         rc.cycle_number,
         rc.organization_id,
         rc.product,
-        'all_channels' as recommendation_channel,
+        rc.recommendation_channel,
         rc.recommendation_count,
         rc.avg_recommendation_rank,
+        rc.impression_count,
         rc.first_recommendation_date::date as first_recommendation_date,
         rc.last_recommendation_date::date as last_recommendation_date,
         min(fud.reporting_date) as adoption_date, -- date when the recommendation cycle matches with the first adoption date.
@@ -39,6 +40,7 @@ adoption_and_recommendation as (
                         where
                             next_rc.organization_id = rc.organization_id
                             and next_rc.product = rc.product
+                            and next_rc.recommendation_channel = rc.recommendation_channel
                             and next_rc.cycle_number > rc.cycle_number
                     )
                     or
@@ -49,6 +51,7 @@ adoption_and_recommendation as (
                         where
                             next_rc.organization_id = rc.organization_id
                             and next_rc.product = rc.product
+                            and next_rc.recommendation_channel = rc.recommendation_channel
                             and next_rc.cycle_number > rc.cycle_number
                     ), fud.reporting_date)
                 )
@@ -73,7 +76,7 @@ adoption_and_recommendation as (
 ranked_data as (
     select
         *,
-        cycle_number - row_number() over (partition by organization_id, product order by cycle_number) as grp -- grouping non-adopted cycles together
+        cycle_number - row_number() over (partition by organization_id, product, recommendation_channel order by cycle_number) as grp -- grouping non-adopted cycles together
     from adoption_and_recommendation
     where adoption_date is null -- filter for non-adopted cycles
 ),
@@ -83,13 +86,14 @@ grouped_noadoption as (
     select
         t.*,
         case
-            when r.grp is not null then min(r.cycle_number) over (partition by r.organization_id, r.product, r.grp)
+            when r.grp is not null then min(r.cycle_number) over (partition by r.organization_id, r.product, r.recommendation_channel, r.grp)
         end as grouped_no_adoption -- assign a grouped identifier for non-adoption periods
     from adoption_and_recommendation as t
         left join ranked_data as r
             on
                 t.organization_id = r.organization_id
                 and t.product = r.product
+                and t.recommendation_channel = r.recommendation_channel
                 and t.cycle_number = r.cycle_number
 ),
 
@@ -102,8 +106,9 @@ merged_noadoption as (
         grouped_no_adoption,
         organization_id,
         product,
-        max(recommendation_channel) as recommendation_channel,
+        recommendation_channel as recommendation_channel,
         sum(recommendation_count) as recommendation_count, -- sum up individual recommendation count of each cycle together.
+        sum(impression_count) as impression_count, -- sum up individual impression count  of each cycle together.
         avg(avg_recommendation_rank) as avg_recommendation_rank,
         min(first_recommendation_date)::date as first_recommendation_date,
         max(last_recommendation_date)::date as last_recommendation_date,
@@ -122,6 +127,7 @@ merged_noadoption as (
         product,
         recommendation_channel,
         recommendation_count,
+        impression_count,
         avg_recommendation_rank,
         first_recommendation_date,
         last_recommendation_date,
@@ -150,18 +156,30 @@ base_data as (
         product,
         recommendation_channel,
         recommendation_count,
+        impression_count,
         avg_recommendation_rank,
         first_recommendation_date,
         last_recommendation_date,
         adoption_date,
         was_successfull,
-        lead(adoption_date) over (partition by organization_id, product order by first_recommendation_date) as next_adoption_date,
-        lead(was_successfull) over (partition by organization_id, product order by first_recommendation_date) as next_was_successfull,
-        lead(recommendation_count) over (partition by organization_id, product order by first_recommendation_date) as next_recommendation_count,
+        lead(adoption_date)
+            over (partition by organization_id, product, recommendation_channel order by first_recommendation_date)
+            as next_adoption_date,
+        lead(was_successfull)
+            over (partition by organization_id, product, recommendation_channel order by first_recommendation_date)
+            as next_was_successfull,
+        lead(recommendation_count)
+            over (partition by organization_id, product, recommendation_channel order by first_recommendation_date)
+            as next_recommendation_count,
+        lead(impression_count)
+            over (partition by organization_id, product, recommendation_channel order by first_recommendation_date)
+            as next_impression_count,
         lead(last_recommendation_date)
-            over (partition by organization_id, product order by first_recommendation_date)
+            over (partition by organization_id, product, recommendation_channel order by first_recommendation_date)
             as next_last_recommendation_date,
-        lead(avg_recommendation_rank) over (partition by organization_id, product order by avg_recommendation_rank) as next_avg_recommendation_rank
+        lead(avg_recommendation_rank)
+            over (partition by organization_id, product, recommendation_channel order by avg_recommendation_rank)
+            as next_avg_recommendation_rank
     from merged_noadoption
 ),
 
@@ -176,6 +194,7 @@ merged_data as (
         first_recommendation_date,
         coalesce(next_last_recommendation_date, last_recommendation_date) as last_recommendation_date,
         recommendation_count + coalesce(next_recommendation_count, 0) as recommendation_count,
+        impression_count + coalesce(next_impression_count, 0) as impression_count,
         (((coalesce(next_recommendation_count, 0) * coalesce(next_avg_recommendation_rank, 0))) + (recommendation_count * avg_recommendation_rank))
         / (recommendation_count + coalesce(next_recommendation_count, 0)) as avg_recommendation_rank,
         coalesce(next_adoption_date, adoption_date) as adoption_date,
@@ -192,6 +211,7 @@ merged_data as (
         first_recommendation_date,
         last_recommendation_date,
         recommendation_count,
+        impression_count,
         avg_recommendation_rank,
         adoption_date,
         was_successfull
@@ -204,6 +224,7 @@ merged_data as (
             where
                 b.organization_id = base_data.organization_id
                 and b.product = base_data.product
+                and b.product = base_data.recommendation_channel
                 and b.first_recommendation_date < base_data.first_recommendation_date
                 and b.adoption_date is null
         )
@@ -212,7 +233,9 @@ merged_data as (
 -- Reassign cycle numbers, now that some rows are merged into one.
 final as (
     select
-        dense_rank() over (partition by organization_id, product order by first_recommendation_date, last_recommendation_date) as cycle_number,
+        dense_rank()
+            over (partition by organization_id, product, recommendation_channel order by first_recommendation_date, last_recommendation_date)
+            as cycle_number,
         *
     from merged_data
 )
