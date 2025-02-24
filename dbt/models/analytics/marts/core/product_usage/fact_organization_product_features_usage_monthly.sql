@@ -25,6 +25,7 @@ with final as (
         adoption_status,
         is_adopted
     from {{ ref('int_organization_product_features_usage_monthly') }}
+    where feature_category <> 'temp_hr_habit_calculation'
 )
 
 select *

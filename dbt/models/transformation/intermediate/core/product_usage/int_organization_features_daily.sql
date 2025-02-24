@@ -1587,6 +1587,55 @@ hr__count_org_chart_usage_30d as (
     group by all
 ),
 
+hr__count_activation_list_completed_steps as (
+    select
+        org.reporting_date::date as start_date,
+        org.reporting_date::date as end_date,
+        org.organization_id,
+        'hr' as feature_category,
+        'deel_hr_features_discovery' as feature_name,
+        'count_discovery_steps_completed' as metric_name,
+        count(case when steps.status = 'DONE' then steps.step_id end) as metric_result
+    from {{ ref('stg_deel_onboarding__products') }} as products
+        left join {{ ref('stg_deel_onboarding__active_products') }} as active_products
+            on
+                products.product_id = active_products.product_id
+        inner join
+            ( -- orgs start to see activation list from when they complete the deel hr onboarding
+                select
+                    c.entity_id,
+                    c.completed_at::date as deel_hr_onboarding_completed_date
+                from {{ ref('stg_deel_onboarding__products') }} as p
+                    inner join {{ ref('stg_deel_onboarding__active_products') }} as ap
+                        on
+                            p.product_id = ap.product_id
+                    inner join {{ ref('stg_deel_onboarding__checklists') }} as c
+                        on
+                            ap.active_product_id = c.active_product_id
+                where
+                    p.product_slug = 'hris'
+                    and c.completed_at is not null
+            ) as enabled_orgs
+            on
+                active_products.entity_id = enabled_orgs.entity_id
+        left join {{ ref('stg_deel_onboarding__checklists') }} as checklists
+            on
+                active_products.active_product_id = checklists.active_product_id
+        left join {{ ref('stg_deel_onboarding__entities') }} as entity
+            on
+                checklists.entity_id = entity.entity_id
+        left join {{ ref('stg_deel_onboarding__steps') }} as steps
+            on
+                checklists.checklist_id = steps.checklist_id
+        left join daily_organization_spine as org
+            on
+                entity.external_id = org.organization_id
+                and coalesce(steps.completed_at, enabled_orgs.deel_hr_onboarding_completed_date) <= org.reporting_date::date
+    where
+        products.product_slug = 'hris_activation_list'
+    group by all
+),
+
 organization_feature_union as ( -- Union all organization feature CTE's into one table
     select *
     from deel_ai__count_deel_ai_conversations
@@ -1869,6 +1918,10 @@ organization_feature_union as ( -- Union all organization feature CTE's into one
     union all
     select *
     from contracts__count_orgs_w_multiple_signatories_toggle
+
+    union all
+    select *
+    from hr__count_activation_list_completed_steps
 
 ),
 
