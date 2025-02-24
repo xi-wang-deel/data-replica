@@ -7,6 +7,7 @@ connection: "snowflake_analytics"
 # Specific other schemas includes, order alphabetically
 # Direct contracts views:
 include: "/looker/views/contracts/base/contract_movements_monthly.view.lkml"
+include: "/looker/views/contracts/refined/+contract_movements_monthly.view.lkml"
 include: "/looker/views/contracts/base/deel_service_reports.view.lkml"
 include: "/looker/views/contracts/base/dim_contract_transitions.view.lkml"
 include: "/looker/views/contracts/contractors/base/dim_ai_sow_generation.view.lkml"
