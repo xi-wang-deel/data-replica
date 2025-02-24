@@ -15,4 +15,11 @@ view: +salesforce_prospects {
     END ;;
   }
 
+  dimension: prospect_type {
+    description: "Classification of the prospect if it is a Lead or a Contact in Salesforce"
+    group_label: "Prospect Details"
+    type:  string
+    sql:  case when ${contact_id} is null then 'Lead' else 'Contact' end ;;
+  }
+
  }
