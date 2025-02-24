@@ -41,108 +41,160 @@ eor_expenses__count_expenses as ( -- CTE for the count_expenses metric
 
 eor_benefits__is_enrolled_in_benefits as ( -- CTE for the is_enrolled_in_benefits metric
     select
-        min(start_at::date) as start_date,
-        max(coalesce(end_at::date, current_date)) as end_date,
-        contract_id,
+        min(b.start_at::date) as start_date,
+        max(coalesce(b.end_at::date, b.ended_at, current_date)) as end_date, -- b.ended_at refers to opt-out date. Naming to be re-factored
+        b.contract_id,
         'eor' as feature_category,
         'eor_benefits' as feature_name,
         'is_enrolled_in_benefits' as metric_name,
         1::integer as metric_result
-    from {{ ref('int_ba_benefits') }}
-    where
-        status = 'ENROLLED'
-        and deleted_at is null
-        and contract_type = 'EOR' -- this metric is only for EOR benefits
+    from {{ ref('int_ba_benefits') }} as b
+        inner join ( -- Check if the benefit has ever had status = 'ENROLLED'
+            select distinct contract_id
+            from {{ ref('deel_public__ba_contract_benefits_snapshot') }}
+            where
+                _fivetran_deleted = false
+                and asserted_from <= current_timestamp
+                and (asserted_to > current_timestamp or asserted_to is null)
+                and status = 'ENROLLED'
+        ) as snap
+            on b.contract_id = snap.contract_id
+    where b.contract_type = 'EOR' -- this metric is only for EOR benefits
     group by all
 ),
 
 eor_benefits__is_enrolled_in_benefit_healthcare as ( -- CTE for the is_enrolled_in_benefit_healthcare metric
     select
-        min(start_at::date) as start_date,
-        max(coalesce(end_at::date, current_date)) as end_date,
-        contract_id,
+        min(b.start_at::date) as start_date,
+        max(coalesce(b.end_at::date, b.ended_at, current_date)) as end_date, -- b.ended_at refers to opt-out date. Naming to be re-factored
+        b.contract_id,
         'eor' as feature_category,
         'eor_benefits_healthcare' as feature_name,
-        'is_enrolled_in_benefit_healthcare' as metric_name,
+        'is_enrolled_in_benefits' as metric_name,
         1::integer as metric_result
-    from {{ ref('int_ba_benefits') }}
+    from {{ ref('int_ba_benefits') }} as b
+        inner join (
+            select distinct contract_id
+            from {{ ref('deel_public__ba_contract_benefits_snapshot') }}
+            where
+                _fivetran_deleted = false
+                and asserted_from <= current_timestamp
+                and (asserted_to > current_timestamp or asserted_to is null)
+                and status = 'ENROLLED'
+                and benefit_id = 1 -- Healthcare
+        ) as snap
+            on b.contract_id = snap.contract_id
     where
-        status = 'ENROLLED'
-        and deleted_at is null
-        and contract_type = 'EOR' -- this metric is only for EOR benefits
-        and benefit_type = 'HEALTHCARE'
+        b.contract_type = 'EOR' -- this metric is only for EOR benefits
+        and b.benefit_type = 'HEALTHCARE'
     group by all
 ),
 
 eor_benefits__is_enrolled_in_benefit_life_insurance as ( -- CTE for the is_enrolled_in_benefit_life_insurance metric
     select
-        min(start_at::date) as start_date,
-        max(coalesce(end_at::date, current_date)) as end_date,
-        contract_id,
+        min(b.start_at::date) as start_date,
+        max(coalesce(b.end_at::date, b.ended_at, current_date)) as end_date, -- b.ended_at refers to opt-out date. Naming to be re-factored
+        b.contract_id,
         'eor' as feature_category,
         'eor_benefits_life_insurance' as feature_name,
-        'is_enrolled_in_benefit_life_insurance' as metric_name,
+        'is_enrolled_in_benefits' as metric_name,
         1::integer as metric_result
-    from {{ ref('int_ba_benefits') }}
+    from {{ ref('int_ba_benefits') }} as b
+        inner join (
+            select distinct contract_id
+            from {{ ref('deel_public__ba_contract_benefits_snapshot') }}
+            where
+                _fivetran_deleted = false
+                and asserted_from <= current_timestamp
+                and (asserted_to > current_timestamp or asserted_to is null)
+                and status = 'ENROLLED'
+                and benefit_id = 35 -- Life Insurance
+        ) as snap
+            on b.contract_id = snap.contract_id
     where
-        status = 'ENROLLED'
-        and deleted_at is null
-        and contract_type = 'EOR' -- this metric is only for EOR benefits
-        and benefit_type = 'LIFE_INSURANCE'
+        b.contract_type = 'EOR' -- this metric is only for EOR benefits
+        and b.benefit_type = 'LIFE_INSURANCE'
     group by all
 ),
 
 eor_benefits__is_enrolled_in_benefit_pension as ( -- CTE for the is_enrolled_in_benefit_pension metric
     select
-        min(start_at::date) as start_date,
-        max(coalesce(end_at::date, current_date)) as end_date,
-        contract_id,
+        min(b.start_at::date) as start_date,
+        max(coalesce(b.end_at::date, b.ended_at, current_date)) as end_date, -- b.ended_at refers to opt-out date. Naming to be re-factored
+        b.contract_id,
         'eor' as feature_category,
         'eor_benefits_pension' as feature_name,
-        'is_enrolled_in_benefit_pension' as metric_name,
+        'is_enrolled_in_benefits' as metric_name,
         1::integer as metric_result
-    from {{ ref('int_ba_benefits') }}
+    from {{ ref('int_ba_benefits') }} as b
+        inner join (
+            select distinct contract_id
+            from {{ ref('deel_public__ba_contract_benefits_snapshot') }}
+            where
+                _fivetran_deleted = false
+                and asserted_from <= current_timestamp
+                and (asserted_to > current_timestamp or asserted_to is null)
+                and status = 'ENROLLED'
+                and benefit_id = 2 -- Pension
+        ) as snap
+            on b.contract_id = snap.contract_id
     where
-        status = 'ENROLLED'
-        and deleted_at is null
-        and contract_type = 'EOR' -- this metric is only for EOR benefits
-        and benefit_type = 'PENSION'
+        b.contract_type = 'EOR' -- this metric is only for EOR benefits
+        and b.benefit_type = 'PENSION'
     group by all
 ),
 
 eor_benefits__is_enrolled_in_benefit_meal_voucher as ( -- CTE for the is_enrolled_in_benefit_meal_voucher metric
     select
-        min(start_at::date) as start_date,
-        max(coalesce(end_at::date, current_date)) as end_date,
-        contract_id,
+        min(b.start_at::date) as start_date,
+        max(coalesce(b.end_at::date, b.ended_at, current_date)) as end_date, -- b.ended_at refers to opt-out date. Naming to be re-factored
+        b.contract_id,
         'eor' as feature_category,
         'eor_benefits_meal_voucher' as feature_name,
-        'is_enrolled_in_benefit_meal_voucher' as metric_name,
+        'is_enrolled_in_benefits' as metric_name,
         1::integer as metric_result
-    from {{ ref('int_ba_benefits') }}
+    from {{ ref('int_ba_benefits') }} as b
+        inner join (
+            select distinct contract_id
+            from {{ ref('deel_public__ba_contract_benefits_snapshot') }}
+            where
+                _fivetran_deleted = false
+                and asserted_from <= current_timestamp
+                and (asserted_to > current_timestamp or asserted_to is null)
+                and status = 'ENROLLED'
+                and benefit_id = 109 -- Meal Voucher
+        ) as snap
+            on b.contract_id = snap.contract_id
     where
-        status = 'ENROLLED'
-        and deleted_at is null
-        and contract_type = 'EOR' -- this metric is only for EOR benefits
-        and benefit_type = 'MEAL_VOUCHER'
+        b.contract_type = 'EOR' -- this metric is only for EOR benefits
+        and b.benefit_type = 'MEAL_VOUCHER'
     group by all
 ),
 
 eor_benefits__is_enrolled_in_benefit_mental_health as ( -- CTE for the is_enrolled_in_benefit_mental_health metric
     select
-        min(start_at::date) as start_date,
-        max(coalesce(end_at::date, current_date)) as end_date,
-        contract_id,
+        min(b.start_at::date) as start_date,
+        max(coalesce(b.end_at::date, b.ended_at, current_date)) as end_date, -- b.ended_at refers to opt-out date. Naming to be re-factored
+        b.contract_id,
         'eor' as feature_category,
         'eor_benefits_mental_health' as feature_name,
-        'is_enrolled_in_benefit_mental_health' as metric_name,
+        'is_enrolled_in_benefits' as metric_name,
         1::integer as metric_result
-    from {{ ref('int_ba_benefits') }}
+    from {{ ref('int_ba_benefits') }} as b
+        inner join (
+            select distinct contract_id
+            from {{ ref('deel_public__ba_contract_benefits_snapshot') }}
+            where
+                _fivetran_deleted = false
+                and asserted_from <= current_timestamp
+                and (asserted_to > current_timestamp or asserted_to is null)
+                and status = 'ENROLLED'
+                and benefit_id = 245 -- Mental Health
+        ) as snap
+            on b.contract_id = snap.contract_id
     where
-        status = 'ENROLLED'
-        and deleted_at is null
-        and contract_type = 'EOR' -- this metric is only for EOR benefits
-        and benefit_type = 'MENTAL_HEALTH'
+        b.contract_type = 'EOR' -- this metric is only for EOR benefits
+        and b.benefit_type = 'MENTAL_HEALTH'
     group by all
 ),
 
