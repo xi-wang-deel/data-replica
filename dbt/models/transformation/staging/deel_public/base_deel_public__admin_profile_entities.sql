@@ -2,7 +2,7 @@
 
 {{
     config(
-        materialized = 'view',
+        materialized = 'table',
         schema = 'deel_public',
         tags = ['bi_daily']
     )
@@ -21,7 +21,7 @@
 
 with final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['legal_entity_id', 'assignment_id', 'admin_profile_id']) }} as entity_role_profile_unique_key,
+        {{ dbt_utils.generate_surrogate_key(['legal_entity_id', 'assignment_id', 'admin_profile_id', 'type']) }} as entity_role_profile_unique_key,
         max_by(id, created_at) as id,
         legal_entity_id,
         assignment_id,
