@@ -1955,7 +1955,7 @@ explore: fact_payroll_processing {
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_payroll_processing.contract_oid} = ${dim_contracts.contract_oid}  ;;
-    fields: [dim_contracts.contract_oid, dim_contracts.is_active_now, dim_contracts.activated_at_date, dim_contracts.deactivated_at_date]
+    fields: [dim_contracts.contract_oid, dim_contracts.is_active_now, dim_contracts.activated_at_date, dim_contracts.deactivated_at_date, dim_contracts.compensation_currency]
   }
 
 }
