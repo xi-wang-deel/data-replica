@@ -1,7 +1,7 @@
 view: deel_hr_activation {
   sql_table_name:
-    -- if dev -- dev_analytics.rpt_deel_hr.deel_hr_activation
-    -- if prod -- analytics.rpt_deel_hr.deel_hr_activation
+    -- if dev -- dev_analytics.deel_hr.deel_hr_activation
+    -- if prod -- analytics.deel_hr.deel_hr_activation
     ;;
 
   dimension: company_size_segment {

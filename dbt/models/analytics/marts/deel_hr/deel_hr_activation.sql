@@ -4,7 +4,7 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'deel_hr',
-    tags = ['hourly']
+    tags = ['daily']
 ) }}
 
 with pre_data as (
@@ -20,7 +20,6 @@ with pre_data as (
 habit_moments as ( -- This CTE is used to find the earliest setup, aha, and habit moments for each organization
     select
         organization_id,
-        company_size_segment,
         min(case when has_setup_moment_on_date then reporting_date end) as setup_date,
         min(case when has_aha_moment_on_date then reporting_date end) as aha_date,
         min(case when has_habit_moment_on_date then reporting_date end) as habit_date,
@@ -28,9 +27,9 @@ habit_moments as ( -- This CTE is used to find the earliest setup, aha, and habi
         max_by(sum_features_used_28d, reporting_date) as count_feature_actions_performed_last_28d
 
     from
-        {{ ref('int_organization_deelhr_daily') }}
+        {{ ref('int_deel_hr_activation') }}
     group by
-        organization_id, company_size_segment
+        organization_id
 ),
 
 termination_data as (
@@ -149,7 +148,7 @@ final as (
         habit_moments.habit_date,
         habit_moments.current_active_workers,
         habit_moments.count_feature_actions_performed_last_28d,
-        habit_moments.company_size_segment,
+        org.company_size_segment,
         case when habit_moments.setup_date is not null then td.diff end as worker_diff_on_setup_date,
         td.diff as worker_diff_on_termination_date,
         case when habit_moments.setup_date is not null then datediff(day, dhr_enabled_date, habit_moments.setup_date) end

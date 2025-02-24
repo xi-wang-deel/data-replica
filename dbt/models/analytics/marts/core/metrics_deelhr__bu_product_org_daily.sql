@@ -20,7 +20,7 @@ with final as (
         primary_product_code,
 
         count_custom_data_reports,
-        count_custom_fields,
+        count_custom_fields_used,
         count_dashboards,
         count_direct_employees,
         count_direct_employees_logged_in,
@@ -80,7 +80,18 @@ with final as (
         count_recipients_last_6_months_eor,
         count_recipients_last_6_months_gp,
         has_time_off_sync_last_90d,
-        daily_sum_features_used
+        daily_sum_features_used,
+        sum_features_used_28d,
+        company_segment,
+        company_size_segment,
+        active_count,
+        earliest_time_off_approved_date,
+        has_workforce_data,
+        cognism_workforce_size,
+        user_workforce_size,
+        csm_edited_workforce_size,
+        total_workforce,
+        is_deel_plugins_enabled
 
 
     from {{ ref('int_organization_deelhr_daily') }}

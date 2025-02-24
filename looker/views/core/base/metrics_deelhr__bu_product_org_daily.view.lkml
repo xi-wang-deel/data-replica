@@ -84,7 +84,7 @@ view: metrics_deelhr__bu_product_org_daily {
   dimension: custom_fields {
     type: number
     group_label: "Deel HR Dimensions"
-    sql: ${TABLE}.count_custom_fields ;;
+    sql: ${TABLE}.count_custom_fields_used ;;
     description: ""
   }
 
@@ -451,6 +451,21 @@ view: metrics_deelhr__bu_product_org_daily {
     group_label: "Deel HR Dimensions"
     sql: ${TABLE}.count_time_off_policies_assigned_to_date ;;
     description: "Cumulative count of Time Off policies that are assigned to any worker"
+
+  }
+
+  dimension: daily_sum_features_used {
+    type: number
+    group_label: "Deel HR Dimensions"
+    sql: ${TABLE}.daily_sum_features_used ;;
+    description: "Total count of features used by an organization on the date"
+
+  }
+  dimension: sum_features_used_28d {
+    type: number
+    group_label: "Deel HR Dimensions"
+    sql: ${TABLE}.sum_features_used_28d ;;
+    description: "Total count of features used by an organization on a single day, summed over the previous 28 days."
 
   }
 

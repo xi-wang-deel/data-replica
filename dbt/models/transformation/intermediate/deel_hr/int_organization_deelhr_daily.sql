@@ -1,0 +1,732 @@
+-- int_organization_deelhr_daily.sql
+
+{{
+  config(
+    materialized = 'table',
+    snowflake_warehouse = 'TRANSFORMING_S',
+    schema = 'deel_hr',
+    tags = ['daily']
+  )
+}}
+
+
+{% set products = [
+    'deel_hr',
+    'deel_plugins',
+] %}
+
+with date_base as ( -- import date values for date spine
+    select
+        date,
+        is_month_last_day_or_now
+    from {{ ref('int_date') }}
+    where date between '2023-01-01' and current_date()
+),
+
+direct_employees as (
+    select
+        hris_profile_id,
+        is_app_experience_lightweight
+    from {{ ref('int_hris_profiles') }}
+),
+
+hris_direct_employees as ( -- calculating the number of hris direct employees active per organization by date (total)
+    select
+        contracts_activity.organization_id as organization_id,
+        contracts_activity.date as date,
+        count(contracts_activity.contract_id) as count_direct_employees,
+        count(case when hp.is_app_experience_lightweight then contracts_activity.contract_id end)
+            as count_lightweight_profiles
+    from {{ ref('int_contract_activity_daily') }} as contracts_activity
+        left join direct_employees as hp
+            on contracts_activity.hris_profile_id = hp.hris_profile_id
+    where
+        contracts_activity.contract_type_group = 'hris'
+        and contracts_activity.is_active_on_date = true
+    group by contracts_activity.organization_id, contracts_activity.date
+),
+
+hris_direct_employees_offboarding as ( -- calculating the number of hris direct employees active per organization by date (offboarding)
+    select
+        c.organization_id as organization_id,
+        ad.deactivated_at::date as deactivated_date,
+        count(ad.contract_id) as count_direct_employees,
+        count(case when hp.is_app_experience_lightweight then ad.contract_id end)
+            as count_lightweight_profiles
+    from {{ ref('int_contract_milestone_dates') }} as ad
+        left join {{ ref('int_contracts') }} as c
+            on ad.contract_oid = c.contract_oid
+        left join direct_employees as hp
+            on c.hris_profile_id = hp.hris_profile_id
+    where
+        ad.contract_type_group = 'hris'
+        and ad.deactivated_at is not null
+    group by c.organization_id, ad.deactivated_at::date
+),
+
+hris_direct_employees_onboarding as ( -- calculating the number of hris direct employees active per organization by date (onboarding)
+    select
+        c.organization_id as organization_id,
+        ad.activated_at::date as activated_date,
+        count(ad.contract_id) as count_direct_employees,
+        count(case when hp.is_app_experience_lightweight then ad.contract_id end)
+            as count_lightweight_profiles
+    from {{ ref('int_contract_milestone_dates') }} as ad
+        left join {{ ref('int_contracts') }} as c
+            on ad.contract_oid = c.contract_oid
+        left join direct_employees as hp
+            on c.hris_profile_id = hp.hris_profile_id
+    where
+        ad.contract_type_group = 'hris'
+        and (ad.activated_at is not null and ad.deactivated_at is null)
+    group by c.organization_id, ad.activated_at::date
+),
+
+tfour_release as ( -- import tfour release data
+    select
+        organization_id,
+        is_tfour_release as is_deel_hr_auto_enabled
+    from {{ ref('base_organization') }}
+),
+
+policy_engagement as ( -- policies with engagement
+    select
+        organization_id,
+        coalesce(created_at::date, modified_at::date) as engagement_date
+    from {{ ref('stg_deel_public__approval_policies') }}
+    qualify row_number() over (partition by organization_id order by coalesce(created_at::date, modified_at::date) desc) = 1
+),
+
+approval_policies as ( -- organizations with an active approval policy
+    select distinct
+        policies.organization_id,
+        requests.requested_at::date as requested_date
+    from {{ ref('stg_deel_public__approval_policies') }} as policies
+        left join {{ ref('stg_deel_public__approval_requests') }} as requests
+            on policies.approval_policy_id = requests.approval_policy_id
+    where requests.approval_request_id is not null
+),
+
+approval_policy_substitutes as ( -- policies with substitute approvers
+    select approval_policy_id
+    from {{ ref('stg_deel_public__approval_policy_approvers') }}
+    where is_substitute = true
+    group by approval_policy_id
+),
+
+substitute_approver_configured as ( -- organizations with a policy that has a substitute approver
+    select
+        organization_id,
+        created_at::date as date
+    from {{ ref('stg_deel_public__approval_policies') }}
+    where
+        approval_policy_id in (select approval_policy_id from approval_policy_substitutes)
+        and modified_by != -100
+    group by all
+),
+
+approval_policy_levels as ( -- policies with multiple approval levels
+    select approval_policy_id
+    from {{ ref('stg_deel_public__approval_policy_approvers') }}
+    group by approval_policy_id
+    having count(distinct approval_group) > 1
+),
+
+levels_of_approval as ( -- organizations with policies that have multiple approval levels
+    select
+        organization_id,
+        created_at::date as date
+    from {{ ref('stg_deel_public__approval_policies') }}
+    where approval_policy_id in (select approval_policy_id from approval_policy_levels)
+),
+
+sub_feature_adoption as ( -- organizations with substitute approver configured, reminder enabled, notification enabled, and multiple levels of approval
+    select distinct
+        policies.organization_id,
+        coalesce(policies.created_at::date, levels.date, substitutes.date) as date
+    from {{ ref('stg_deel_public__approval_policies') }} as policies
+        inner join levels_of_approval as levels
+            on policies.organization_id = levels.organization_id
+        inner join substitute_approver_configured as substitutes
+            on policies.organization_id = substitutes.organization_id
+    where policies.has_reminder and policies.has_notification
+),
+
+org_rev_daily as ( -- import organization revenue metrics on daily granularity
+    select
+        organization_id,
+        reporting_date,
+        sum(saas_revenue_usd) as saas_revenue_usd_daily,
+        sum(service_revenue_usd) as service_revenue_usd_daily
+    from {{ ref('int_organization_revenue_daily') }}
+    where organization_id != 'no_organization_attributed'
+    group by organization_id, reporting_date
+),
+
+organization_contracts_daily as ( -- import organization contracts metrics on daily granularity
+    select
+        organization_id,
+        reporting_date,
+        sum(contracts_active_daily) as contracts_active_daily
+    from {{ ref('int_organization_contracts_daily') }}
+    where organization_id != 'no_organization_attributed'
+    group by organization_id, reporting_date
+),
+
+{% for product in products %}
+    {{ product }}_product_events as (
+        select
+            organization_id,
+            created_at::date as created_date,
+            payload:activated::boolean as is_{{ product }}_activated
+        from {{ ref('stg_deel_public__organization_events') }}
+        where
+            lower(event_type) = 'product_activation'
+            and lower(payload:product::string) = '{{ product }}'
+        qualify row_number() over (partition by organization_id, created_at::date order by created_at::date desc) = 1
+    ),
+{% endfor %}
+
+custom_role_assignments as (
+    select
+        organization_id,
+        created_at::date as event_date,
+        count(organization_audit_event_id) as count_custom_role_assignments
+    from {{ ref('int_custom_role_assignment_details') }}
+    group by organization_id, created_at::date
+),
+
+hris_demographic_fields as (
+    select
+        organization_id,
+        date,
+        count_demographic_fields_enabled_to_date,
+        count_demographic_fields_disabled_to_date,
+        count_demographic_fields_filled_on_date,
+        count_demographic_fields_filled_to_date,
+        count_workers_eligible_for_demographic_fields,
+        count_gender_fields_filled_to_date,
+        count_workers_eligible_for_gender_field,
+        count_ethnicity_fields_filled_to_date,
+        count_workers_eligible_for_ethnicity_field
+    from {{ ref('int_deel_hr__hris_organization_demographics_daily') }}
+),
+
+organizations as ( -- import organization ids
+    select
+        organization_id,
+        company_segment,
+        company_size_segment
+    from
+        {{ ref('base_organization') }}
+),
+
+cross_join as ( -- cross join date_spine with organization ids
+    select
+        date_base.date as date,
+        organizations.organization_id,
+        organizations.company_segment,
+        organizations.company_size_segment,
+        'hris_people_software' as business_unit,
+        'dhr' as primary_product_code
+    from date_base
+        cross join organizations
+),
+
+orgs_with_integrations as ( -- in order to flag all orgs who have had a time off sync in the last 3 months
+    select distinct
+        organization_id,
+        true as has_time_off_sync_last_90d
+    from {{ ref('int_integration_syncs_unioned') }}
+    where
+        sync_item in ('gp_time_off', 'time_off')
+        and sync_created_at >= dateadd(month, -3, current_date)
+),
+
+time_off_activity_base as (
+    select
+        tod.reporting_date,
+        tod.contract_type_main,
+        tod.organization_id,
+        coalesce(owi.has_time_off_sync_last_90d, false) as has_time_off_sync_last_90d,
+        coalesce(count(distinct tod.contract_id), 0) as count_active_workers_contract_type,
+        coalesce(count(distinct case when tod.count_time_offs_received_on_date > 0 then tod.recipient_profile_id end), 0) as count_recipients_on_date,
+        sum(count_recipients_on_date)
+            over (
+                partition by tod.organization_id, tod.contract_type_main
+                order by tod.reporting_date asc rows between 180 preceding and current row
+            )
+            as count_recipients_last_6_months
+    from {{ ref('int_contract_time_off_daily') }} as tod
+        left join orgs_with_integrations as owi
+            on tod.organization_id = owi.organization_id
+    group by
+        tod.reporting_date,
+        tod.contract_type_main,
+        tod.organization_id,
+        has_time_off_sync_last_90d
+),
+
+time_off_activity_final as (
+    select
+        reporting_date,
+        organization_id,
+        has_time_off_sync_last_90d,
+        coalesce(max(case when contract_type_main = 'eor' then count_active_workers_contract_type end), 0) as count_active_workers_eor,
+        coalesce(max(case when contract_type_main = 'gp' then count_active_workers_contract_type end), 0) as count_active_workers_gp,
+        coalesce(max(case when contract_type_main = 'eor' then count_recipients_last_6_months end), 0) as count_recipients_last_6_months_eor,
+        coalesce(max(case when contract_type_main = 'gp' then count_recipients_last_6_months end), 0) as count_recipients_last_6_months_gp
+    from time_off_activity_base
+    group by
+        reporting_date,
+        organization_id,
+        has_time_off_sync_last_90d
+),
+
+manually_created_policies as (
+    select
+        p.created_at::date as policy_created_date,
+        p.organization_id,
+        count(p.policy_id) as policies_created_on_date
+    from
+        {{ ref('stg_deel_time_off__policies') }} as p
+    where lower(p.policy_origin_type) = 'client' --manually created policies
+    group by policy_created_date, p.organization_id
+
+),
+
+time_off_policy_adopters as (
+    select
+        p.organization_id,
+        pa.policy_id,
+        min(pa.created_at::date) as policy_first_assigned_date
+    from {{ ref('int_deel_time_off_policy_adopters') }} as pa
+        left join {{ ref('stg_deel_time_off__policies') }} as p
+            on pa.policy_id = p.policy_id
+    where lower(p.policy_origin_type) = 'client' --manually created policies
+    group by p.organization_id, pa.policy_id
+),
+
+time_off_policy_adopters_final as (
+    select
+        policy_first_assigned_date,
+        organization_id,
+        count(policy_id) as policies_assigned_on_date
+    from time_off_policy_adopters
+    group by policy_first_assigned_date, organization_id
+),
+
+time_off_policies_final as (
+    select
+        cross_join.date,
+        cross_join.organization_id,
+        coalesce(mcp.policies_created_on_date, 0) as policies_created_on_date,
+        coalesce(pa.policies_assigned_on_date, 0) as policies_assigned_on_date
+    from cross_join
+        left join manually_created_policies as mcp
+            on
+                cross_join.organization_id = mcp.organization_id
+                and cross_join.date = mcp.policy_created_date
+        left join time_off_policy_adopters_final as pa
+            on
+                cross_join.organization_id = pa.organization_id
+                and cross_join.date = pa.policy_first_assigned_date
+),
+
+activation_metrics as (
+    select
+        organization_id,
+        reporting_date,
+        count_direct_employees_offboarded,
+        are_direct_employees_offboarded_on_date,
+        count_direct_employees_onboarded,
+        are_direct_employees_onboarded_on_date,
+        count_custom_fields_used,
+        is_custom_fields_used_on_date,
+        count_workflows_used,
+        is_workflow_used_on_date,
+        count_time_offs,
+        is_time_offs_used_on_date,
+        count_mass_edits,
+        is_mass_edits_used_on_date,
+        count_custom_data_reports,
+        is_custom_data_reports_used_on_date,
+        count_dashboards,
+        is_dashboards_used_on_date,
+        count_direct_employees_logged_in,
+        are_direct_employees_logged_in_on_date,
+        count_org_chart,
+        is_org_chart_used_on_date,
+        is_deel_hr_active_on_date,
+        cognism_workforce_size,
+        user_workforce_size,
+        csm_edited_workforce_size,
+        active_count,
+        earliest_time_off_approved_date,
+        has_workforce_data,
+        total_workforce,
+        is_deel_hr_feature_active_on_date,
+        sum_features_used_28d,
+        daily_sum_features_used,
+        has_setup_moment_on_date,
+        has_aha_moment_on_date,
+        has_habit_moment_on_date
+    from {{ ref('int_deel_hr_activation') }}
+),
+
+mass_edit as ( -- calculating the number of mass edit requests for each organization by date
+    select
+        organization_id as organization_id,
+        created_at::date as created_date,
+        sum(number_of_workers) as count_number_of_workers_mass_edited,
+        count(mass_edit_request_id) as count_mass_edits
+    from {{ ref('stg_deel_hr__mass_edit_requests') }}
+    group by organization_id, created_at::date
+),
+
+org_structure as ( -- calculating the number of org chart teams created
+    select
+        org_structs.organization_id,
+        team.created_at::date as team_created_date,
+        count(team.hris_team_id) as count_teams
+    from {{ ref('stg_deel_public__hris_org_structures') }} as org_structs
+        inner join {{ ref('stg_deel_public__hris_teams') }} as team
+            on org_structs.hris_org_structure_id = team.hris_org_structure_id
+    group by org_structs.organization_id, team.created_at::date
+),
+
+worker_relationships as ( -- calculating the number of worker relationships created
+    select
+        type.organization_id,
+        relationships.created_at::date as created_date,
+        count(distinct relationships.parent_hris_profile_id) as count_all_relationships
+    from {{ ref('stg_deel_public__hris_relationships') }} as relationships
+        inner join {{ ref('stg_deel_public__hris_relationship_types') }} as type
+            on relationships.hris_relationship_type_id = type.hris_relationship_type_id
+    group by type.organization_id, relationships.created_at::date
+),
+
+aggregated_results as (
+    select
+        {{ dbt_utils.generate_surrogate_key(['cross_join.date',
+                                             'cross_join.organization_id',
+                                             'cross_join.business_unit',
+                                             'cross_join.primary_product_code']) }} as unique_key,
+        cross_join.date as reporting_date,
+        cross_join.organization_id::varchar as organization_id,
+        cross_join.business_unit,
+        cross_join.primary_product_code,
+        cross_join.company_segment,
+        cross_join.company_size_segment,
+
+        -- auto enabled
+        tfour_release.is_deel_hr_auto_enabled as is_deel_hr_auto_enabled,
+
+        -- hris direct employees
+        coalesce(hris_direct_employees.count_direct_employees, 0) as count_direct_employees,
+
+        -- hris direct employees offboarding
+        activation_metrics.count_direct_employees_offboarded,
+        activation_metrics.are_direct_employees_offboarded_on_date,
+
+
+        -- hris direct employees onboarding
+        activation_metrics.count_direct_employees_onboarded,
+        activation_metrics.are_direct_employees_onboarded_on_date,
+
+        -- pwacs
+        coalesce(hris_direct_employees.count_lightweight_profiles, 0) as count_lightweight_profiles,
+
+        -- pwacs
+        coalesce(hris_direct_employees_offboarding.count_lightweight_profiles, 0) as count_lightweight_profiles_offboarded,
+        (hris_direct_employees_offboarding.count_lightweight_profiles > 0) as are_lightweight_profiles_offboarded_on_date,
+
+        -- pwacs
+        coalesce(hris_direct_employees_onboarding.count_lightweight_profiles, 0) as count_lightweight_profiles_onboarded,
+        (hris_direct_employees_onboarding.count_lightweight_profiles > 0) as are_lightweight_profiles_onboarded_on_date,
+
+        -- custom fields
+        activation_metrics.count_custom_fields_used,
+        activation_metrics.is_custom_fields_used_on_date,
+
+        -- workflows created
+        activation_metrics.count_workflows_used,
+        activation_metrics.is_workflow_used_on_date,
+
+        -- time offs
+        activation_metrics.count_time_offs,
+        activation_metrics.is_time_offs_used_on_date,
+
+        -- mass edits
+        activation_metrics.count_mass_edits,
+        activation_metrics.is_mass_edits_used_on_date,
+        coalesce(mass_edit.count_number_of_workers_mass_edited, 0) as count_number_of_workers_mass_edited,
+
+        -- custom data reports
+        activation_metrics.count_custom_data_reports,
+        activation_metrics.is_custom_data_reports_used_on_date,
+
+        -- dashboards
+        activation_metrics.count_dashboards,
+        activation_metrics.is_dashboards_used_on_date,
+
+        -- logins
+        activation_metrics.count_direct_employees_logged_in,
+        activation_metrics.are_direct_employees_logged_in_on_date,
+
+        -- worker relationships
+        coalesce(worker_relationships.count_all_relationships, 0) as count_relationships_assigned,
+        sum(count_relationships_assigned)
+            over (partition by cross_join.organization_id order by cross_join.date)
+        >= activation_metrics.active_count * 0.5 as has_majority_worker_relationships,
+
+        -- org structure
+        coalesce(org_structure.count_teams, 0) as count_teams_created,
+        has_majority_worker_relationships or count_teams_created >= 1 as has_org_structure_or_worker_relations_adopted,
+
+        -- org chart
+        activation_metrics.count_org_chart,
+        activation_metrics.is_org_chart_used_on_date,
+
+        -- deel_hr activation
+        activation_metrics.is_deel_hr_active_on_date,
+        activation_metrics.cognism_workforce_size,
+        activation_metrics.user_workforce_size,
+        activation_metrics.csm_edited_workforce_size,
+        activation_metrics.active_count,
+        activation_metrics.earliest_time_off_approved_date,
+        activation_metrics.has_workforce_data,
+        activation_metrics.total_workforce,
+        activation_metrics.is_deel_hr_feature_active_on_date,
+        activation_metrics.sum_features_used_28d,
+        activation_metrics.daily_sum_features_used,
+        activation_metrics.has_setup_moment_on_date,
+        activation_metrics.has_aha_moment_on_date,
+        activation_metrics.has_habit_moment_on_date,
+
+        -- custom role assignments
+        coalesce(custom_role_assignments.count_custom_role_assignments, 0) as count_custom_role_assignments,
+        (custom_role_assignments.count_custom_role_assignments > 0) as is_custom_role_assigned_on_date,
+
+        -- approval policies
+        approval_policies.organization_id is not null as has_active_approval_policy_on_date,
+        sub_feature_adoption.organization_id is not null as has_sub_feature_adoption_on_date,
+        policy_engagement.organization_id is not null as has_policy_engagement_on_date,
+        substitute_approver_configured.organization_id is not null as has_substitute_approver_configured_on_date,
+
+        -- active organizations
+        org_rev_daily.saas_revenue_usd_daily > 0
+        or org_rev_daily.service_revenue_usd_daily > 0
+        or organization_contracts_daily.contracts_active_daily > 0 as is_organization_active_on_date,
+
+        -- returning non-null values of the payload:activated field for each organization
+        -- then propagating the value to the next non-null value (continuous lag)
+        -- coalescing so that the first lag value isn't null
+
+        coalesce(
+            lag(deel_hr_product_events.is_deel_hr_activated) ignore nulls
+                over (partition by cross_join.organization_id order by cross_join.date),
+            false
+        ) as is_deel_hr_enabled,
+
+        coalesce(
+            lag(deel_plugins_product_events.is_deel_plugins_activated) ignore nulls
+                over (partition by cross_join.organization_id order by cross_join.date),
+            false
+        ) as is_deel_plugins_enabled,
+
+        -- return true if there is at least one true in the set, and false only if all values are false
+        max(activation_metrics.is_custom_data_reports_used_on_date)
+            over (partition by cross_join.organization_id order by cross_join.date rows between 29 preceding and current row)
+            as has_retained_custom_report_last_30d,
+
+        --time off activity
+        time_off_activity_final.count_active_workers_eor,
+        time_off_activity_final.count_active_workers_gp,
+        time_off_activity_final.count_recipients_last_6_months_eor,
+        time_off_activity_final.count_recipients_last_6_months_gp,
+        time_off_activity_final.has_time_off_sync_last_90d,
+
+        --demographic fields
+        demo.count_demographic_fields_enabled_to_date,
+        demo.count_demographic_fields_disabled_to_date,
+        demo.count_demographic_fields_filled_on_date,
+        demo.count_demographic_fields_filled_to_date,
+        demo.count_workers_eligible_for_demographic_fields,
+        demo.count_gender_fields_filled_to_date,
+        demo.count_workers_eligible_for_gender_field,
+        demo.count_ethnicity_fields_filled_to_date,
+        demo.count_workers_eligible_for_ethnicity_field
+
+    from cross_join
+        left join hris_direct_employees
+            on
+                cross_join.organization_id = hris_direct_employees.organization_id
+                and cross_join.date = hris_direct_employees.date
+        left join tfour_release
+            on
+                cross_join.organization_id = tfour_release.organization_id
+        left join hris_direct_employees_offboarding
+            on
+                cross_join.organization_id = hris_direct_employees_offboarding.organization_id
+                and cross_join.date = hris_direct_employees_offboarding.deactivated_date
+        left join hris_direct_employees_onboarding
+            on
+                cross_join.organization_id = hris_direct_employees_onboarding.organization_id
+                and cross_join.date = hris_direct_employees_onboarding.activated_date
+        left join custom_role_assignments
+            on
+                cross_join.organization_id = custom_role_assignments.organization_id
+                and cross_join.date = custom_role_assignments.event_date
+        left join approval_policies
+            on
+                cross_join.organization_id = approval_policies.organization_id
+                and cross_join.date = approval_policies.requested_date
+        left join sub_feature_adoption
+            on
+                cross_join.organization_id = sub_feature_adoption.organization_id
+                and cross_join.date = sub_feature_adoption.date
+        left join policy_engagement
+            on
+                cross_join.organization_id = policy_engagement.organization_id
+                and cross_join.date = policy_engagement.engagement_date
+        left join substitute_approver_configured
+            on
+                cross_join.organization_id = substitute_approver_configured.organization_id
+                and cross_join.date = substitute_approver_configured.date
+        left join org_rev_daily
+            on
+                cross_join.organization_id = org_rev_daily.organization_id
+                and cross_join.date = org_rev_daily.reporting_date
+        left join organization_contracts_daily
+            on
+                cross_join.organization_id = organization_contracts_daily.organization_id
+                and cross_join.date = organization_contracts_daily.reporting_date
+        left join hris_demographic_fields as demo
+            on
+                cross_join.organization_id = demo.organization_id
+                and cross_join.date = demo.date
+        left join mass_edit
+            on
+                cross_join.organization_id = mass_edit.organization_id
+                and cross_join.date = mass_edit.created_date
+        left join org_structure
+            on
+                cross_join.organization_id = org_structure.organization_id
+                and cross_join.date = org_structure.team_created_date
+        left join worker_relationships
+            on
+                cross_join.organization_id = worker_relationships.organization_id
+                and cross_join.date = worker_relationships.created_date
+
+        --noqa: disable=LT02
+        {% for product in products %}
+        left join {{ product }}_product_events
+            on
+                cross_join.organization_id = {{ product }}_product_events.organization_id
+                and cross_join.date = {{ product }}_product_events.created_date
+        {% endfor %}
+        --noqa: enable=LT02
+        left join time_off_activity_final
+            on
+                cross_join.organization_id = time_off_activity_final.organization_id
+                and cross_join.date = time_off_activity_final.reporting_date
+        left join time_off_policies_final
+            on
+                cross_join.organization_id = time_off_policies_final.organization_id
+                and cross_join.date = time_off_policies_final.date
+        left join activation_metrics
+            on
+                cross_join.organization_id = activation_metrics.organization_id
+                and cross_join.date = activation_metrics.reporting_date
+),
+
+final as (
+    select
+        unique_key,
+        reporting_date,
+        organization_id,
+        business_unit,
+        primary_product_code,
+        company_segment,
+        company_size_segment,
+        active_count,
+        earliest_time_off_approved_date,
+        has_workforce_data,
+        cognism_workforce_size,
+        user_workforce_size,
+        csm_edited_workforce_size,
+        total_workforce,
+        is_deel_hr_auto_enabled,
+        count_direct_employees,
+        count_direct_employees_offboarded,
+        are_direct_employees_offboarded_on_date,
+        count_direct_employees_onboarded,
+        are_direct_employees_onboarded_on_date,
+        count_lightweight_profiles,
+        count_lightweight_profiles_offboarded,
+        are_lightweight_profiles_offboarded_on_date,
+        count_lightweight_profiles_onboarded,
+        are_lightweight_profiles_onboarded_on_date,
+        count_custom_fields_used,
+        is_custom_fields_used_on_date,
+        count_workflows_used,
+        is_workflow_used_on_date,
+        count_time_offs,
+        is_time_offs_used_on_date,
+        count_mass_edits,
+        count_number_of_workers_mass_edited,
+        is_mass_edits_used_on_date,
+        count_custom_data_reports,
+        is_custom_data_reports_used_on_date,
+        count_dashboards,
+        is_dashboards_used_on_date,
+        count_direct_employees_logged_in,
+        are_direct_employees_logged_in_on_date,
+        count_org_chart,
+        is_org_chart_used_on_date,
+        is_deel_hr_active_on_date,
+        count_custom_role_assignments,
+        is_custom_role_assigned_on_date,
+        has_active_approval_policy_on_date,
+        has_sub_feature_adoption_on_date,
+        has_policy_engagement_on_date,
+        has_substitute_approver_configured_on_date,
+        is_organization_active_on_date,
+        is_deel_hr_enabled,
+        is_deel_plugins_enabled,
+        has_retained_custom_report_last_30d,
+        is_deel_hr_feature_active_on_date,
+        daily_sum_features_used,
+        sum_features_used_28d,
+
+        has_majority_worker_relationships,
+        has_org_structure_or_worker_relations_adopted,
+        count_relationships_assigned,
+        count_teams_created,
+
+        count_active_workers_eor,
+        count_active_workers_gp,
+        count_recipients_last_6_months_eor,
+        count_recipients_last_6_months_gp,
+        has_time_off_sync_last_90d,
+
+        count_demographic_fields_enabled_to_date,
+        count_demographic_fields_disabled_to_date,
+        count_demographic_fields_filled_on_date,
+        count_demographic_fields_filled_to_date,
+        count_workers_eligible_for_demographic_fields,
+        count_gender_fields_filled_to_date,
+        count_workers_eligible_for_gender_field,
+        count_ethnicity_fields_filled_to_date,
+        count_workers_eligible_for_ethnicity_field,
+
+        -- activation moments
+        has_setup_moment_on_date,
+        has_aha_moment_on_date,
+        has_habit_moment_on_date
+    from aggregated_results
+)
+
+select *
+from final

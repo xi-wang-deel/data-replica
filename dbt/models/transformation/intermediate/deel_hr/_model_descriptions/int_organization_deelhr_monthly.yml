@@ -3,7 +3,7 @@ version: 2
 models:
   - name: int_organization_deelhr_monthly
     config:
-      group: data_platform
+      group: deelhr_engage_onboarding
     description: |
       This model aggregates a daily log of Deel HR usage by organization at the granularity of date / organization id
     columns:

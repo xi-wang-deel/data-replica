@@ -14,32 +14,37 @@ models:
           - not_null
 
       - name: count_demographic_fields_enabled_to_date
-        description: '{{ doc("int_deel_hr__count_demographic_fields_enabled_to_date") }}'
+        description: |
+          {{ doc("int_deel_hr__hris_organization_demographics_daily__count_demographic_fields_enabled_to_date") }}
 
       - name: count_demographic_fields_disabled_to_date
-        description: '{{ doc("int_deel_hr__count_demographic_fields_disabled_to_date") }}'
+        description: |
+          {{ doc("int_deel_hr__hris_organization_demographics_daily__count_demographic_fields_disabled_to_date") }}
 
       - name: count_workers_filled_demographic_fields_on_date
-        description: '{{ doc("int_deel_hr__count_filled_demographic_fields_on_date") }}'
+        description: |
+          {{ doc("int_deel_hr__hris_organization_demographics_daily__count_filled_demographic_fields_on_date") }}
 
       - name: count_workers_filled_demographic_fields_to_date
-        description: '{{ doc("int_deel_hr__count_filled_demographic_fields_to_date") }}'
+        description: |
+          {{ doc("int_deel_hr__hris_organization_demographics_daily__count_filled_demographic_fields_to_date") }}
 
       - name: count_workers_eligible_for_demographic_fields
-        description: '{{ doc("int_deel_hr__count_workers_eligible_for_demographic_fields") }}'
+        description: |
+          {{ doc("int_deel_hr__hris_organization_demographics_daily__count_workers_eligible_for_demographic_fields") }}
 
       - name: count_gender_fields_filled_to_date
         description: |
-          {{ doc('count_gender_fields_filled_to_date') }}
+          {{ doc('int_deel_hr__hris_organization_demographics_daily__count_gender_fields_filled_to_date') }}
 
       - name: count_workers_eligible_for_gender_field
         description: |
-          {{ doc('count_workers_eligible_for_gender_field') }}
+          {{ doc('int_deel_hr__hris_organization_demographics_daily__count_workers_eligible_for_gender_field') }}
 
       - name: count_ethnicity_fields_filled_to_date
         description: |
-          {{ doc('count_ethnicity_fields_filled_to_date') }}
+          {{ doc('int_deel_hr__hris_organization_demographics_daily__count_ethnicity_fields_filled_to_date') }}
 
       - name: count_workers_eligible_for_ethnicity_field
         description: |
-          {{ doc('count_workers_eligible_for_ethnicity_field') }}
+          {{ doc('int_deel_hr__hris_organization_demographics_daily__count_workers_eligible_for_ethnicity_field') }}

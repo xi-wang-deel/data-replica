@@ -708,7 +708,7 @@ hr__count_dashboard_usage_30d as (
                 events.event_at::date as event_date
             from {{ ref('int_amplitude_events') }} as events
                 left join {{ ref('stg_deel_public__organizations') }} as org
-                    on events.organization_uuid = org.organization_uuid
+                    on org.organization_uuid = events.organization_uuid
             where
                 ((
                     contains(lower(events.page_url), 'analytics')
@@ -1045,7 +1045,7 @@ hr__count_orgs_w_deel_hr_setup_date as (
         'deel_hr_setup' as feature_name,
         'count_orgs_w_deel_hr_setup_date' as metric_name,
         count(distinct organization_id) as metric_result
-    from {{ ref('int_organization_deelhr_daily') }}
+    from {{ ref('int_deel_hr_activation_setup') }}
     where has_setup_moment_on_date and reporting_date is not null
     group by all
 ),

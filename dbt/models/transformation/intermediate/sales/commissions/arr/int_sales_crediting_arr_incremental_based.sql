@@ -161,7 +161,6 @@ hris_usage as ( -- Supporting CTE to get the % of HRIS adoption per organization
         hr.organization_id,
         hr.reporting_date,
         hr.active_count,
-        hr.total_workforce,
         div0(hr.active_count, oa.total_contracts_active) as perc_adoption
     from {{ ref('int_organization_deelhr_daily') }} as hr
         left join int_organization_contracts_monthly as oa

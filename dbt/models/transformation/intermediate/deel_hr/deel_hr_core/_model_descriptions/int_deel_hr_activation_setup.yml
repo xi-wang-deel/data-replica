@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: int_deel_hr_activation_setup
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      Intermediate model for deel hr activation set up moment
+
+    columns:
+      - name: unique_key
+        description: "Unique identifier of each row"
+        data_tests:
+          - unique
+          - not_null
+
+      - name: has_setup_moment_on_date
+        description: |
+          {{ doc('int_deel_hr_activation_setup__has_setup_moment_on_date') }}
+        data_tests:
+          - test_immutable_true:
+              column_name: has_setup_moment_on_date
+              organization_column: organization_id
+              date_column: reporting_date
+
+      - name: is_deel_hr_active_on_date
+        description: |
+          {{ doc('int_deel_hr_activation_setup__is_deel_hr_active_on_date') }}      
+
+      - name: company_size_segment
+        description: |
+          {{ doc('int_deel_hr_activation_setup__company_size_segment') }}      
+
+      - name: has_workforce_data
+        description: |
+          {{ doc('int_deel_hr_activation_setup__has_workforce_data') }}      
+
+      - name: total_workforce
+        description: |
+          {{ doc('int_deel_hr_activation_setup__total_workforce') }}      
+
+      - name: active_count
+        description: |
+          {{ doc('int_deel_hr_activation_setup__active_count') }}

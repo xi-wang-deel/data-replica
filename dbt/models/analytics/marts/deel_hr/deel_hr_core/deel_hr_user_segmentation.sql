@@ -1,10 +1,10 @@
 -- deel_hr_user_segmentation.sql
 
 {{ config(
-    materialized = 'view',
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'deel_hr',
-    tags = ['hourly']
+    tags = ['daily']
 ) }}
 
 with segmentation_data as (
@@ -16,14 +16,14 @@ with segmentation_data as (
         datediff('month', habit_month, reporting_month) as month_diff,
         iff(month_diff >= 12, 12, month_diff) as month_diff_normalized,
         iff(sum(met.count_workflows_used) > 0, 1, 0)
-        + iff(sum(met.count_custom_fields) > 0, 1, 0)
+        + iff(sum(met.count_custom_fields_used) > 0, 1, 0)
         + iff(sum(met.count_dashboards) > 0, 1, 0)
         + iff(sum(met.count_custom_data_reports) > 0, 1, 0)
         + iff(sum(met.count_mass_edits) > 0, 1, 0)
         + iff(sum(met.count_org_chart) > 0, 1, 0)
         + iff(sum(met.count_time_offs) > 0, 1, 0) as count_features_used,
         sum(
-            met.count_custom_fields
+            met.count_custom_fields_used
             + met.count_dashboards
             + met.count_custom_data_reports
             + met.count_mass_edits

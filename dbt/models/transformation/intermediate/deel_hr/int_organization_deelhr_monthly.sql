@@ -3,9 +3,9 @@
 {{
   config(
     materialized = 'table',
-    schema = 'core',
+    schema = 'deel_hr',
     unique_key = 'unique_key',
-    tags = ['daily', 'core']
+    tags = ['daily']
   )
 }}
 
