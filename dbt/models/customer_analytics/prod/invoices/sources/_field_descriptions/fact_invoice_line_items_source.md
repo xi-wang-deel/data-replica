@@ -51,3 +51,7 @@ Date when the record was created
 {% docs fact_invoice_line_items_source__deleted_date %}
 Date when the record was soft deleted
 {% enddocs %}
+
+{% docs fact_invoice_line_items_source__organization_uuid %}
+Indicates the organization that an invoice line item was issued to / from
+{% enddocs %}

@@ -2,30 +2,13 @@
 
 {{
   config(
-    materialized = 'incremental',
-    transient = false,
+    materialized = 'table',
     database = env_var('SNOWFLAKE_CUSTOMER_ANALYTICS_REPORTING_DB'),
     unique_key = 'invoice_id',
-    incremental_strategy = 'merge',
     schema = 'ddd_invoices',
-    on_schema_change = 'sync_all_columns',
     tags = ['ddd', 'ddd_source'],
-    post_hook = ['delete from {{this}} where deleted_at is not null or _fivetran_deleted = true'],
   )
 }}
-
-{%- if is_incremental() -%}
-    {%- set date_query -%}
-    select max(_fivetran_synced) from {{ this }} -- noqa
-    {% endset %}
-
-    {%- if execute -%}
-        {%- set date_result = run_query(date_query) -%}
-        {%- set max_date = date_result.columns[0].values()[0] -%}
-
-        {{ log("Max Date: " ~ max_date, True) }} -- noqa
-    {% endif %}
-{% endif %}
 
 with conversion as (
     select
@@ -34,6 +17,35 @@ with conversion as (
         to_currency,
         fx_rate
     from {{ ref('ddd_daily_forex_rates') }}
+),
+
+organizations as (
+    select
+        organization_id,
+        organization_uuid
+    from {{ ref('stg_deel_public__organizations') }}
+),
+
+legal_entities as (
+    select
+        le.legal_entity_id,
+        le.organization_id,
+        o.organization_uuid
+    from {{ ref('stg_deel_public__legal_entities') }} as le
+        left join organizations as o
+            on le.organization_id = o.organization_id
+),
+
+-- sequencing books data for constructing document label id string
+most_recent_sequencing_books as (
+    select
+        invoice_id,
+        max(sequencing_book_index) as sequencing_book_index,
+        max_by(year, sequencing_book_index) as year,
+        max_by(output_prefix, sequencing_book_index) as output_prefix
+    from {{ ref('stg_deel_public__sequencing_books') }}
+    where prefix = 'REC'
+    group by 1
 ),
 
 -- imports refund statements which by definition is identified by contract_id = -218. These are refunds on the client payment statement
@@ -46,94 +58,56 @@ refund_statements as (
 final as (
     select
         -- IDs
-        i.invoice_id,
-        i.contract_id,
-        i.contractor_profile_id,
-        i.profile_id,
-        i.root_invoice_id,
-        i.transaction_id,
-        i.contractor_tx_id,
-        i.organization_id,
-        i.team_id,
-        i.eor_team_id,
-        i.payment_method_id,
-        i.organization_payment_terms_id,
-        i.reactivated_invoice_id,
-        i.automation_rule_id,
-        i.autopay_rule_id,
-        i.invoice_oid,
-        i.autopilot_root_invoice_id,
+        i.invoice_oid as refund_statement_id,
+        i.invoice_id as invoice_id_internal,
+        coalesce(orgs.organization_uuid, le.organization_uuid) as organization_id,
         i.recipient_legal_entity_id,
-        i.moved_to_processing_by_user_id,
         i.sender_legal_entity_id,
-        i.proof_of_payment_file_id,
-        i.shield_msa_invoice_id,
-        i.external_transaction_id,
-        i.refund_for,
 
         -- Strings
-        c.contract_type,
+        books.output_prefix || '-' || books.year || '-' || books.sequencing_book_index as invoice_document,
         i.type,
         i.status,
         i.currency,
         i.payment_currency,
-        i.payment_method,
         i.description,
         i.cancellation_reason,
-        i.payment_method_type,
+        i.ref as deel_reference,
 
         -- Numerics
-        i.shield_exchange_fee,
-        i.sub_total,
-        i.total_tax,
-        i.amount,
-        i.payment_amount,
+        i.amount as amount_local,
         i.fx_exchange_fee_local_currency,
         iff(i.currency in ('USD', 'USDC'), 1, coalesce(i.invoice_local_currency_rate, fx.fx_rate)) as conversion_rate,
         iff(i.payment_currency in ('USD', 'USDC'), 1, coalesce(i.invoice_payment_local_currency_rate, fx2.fx_rate))
             as payment_conversion_rate,
-        round(i.amount / conversion_rate, 2) as amount_usd,
-        i.payment_amount / payment_conversion_rate as payment_amount_usd,
-        round(i.fx_exchange_fee_local_currency / conversion_rate, 2) as fx_exchange_fee_usd,
-        i.actual_amount_paid,
-        i.exchange_fee,
+        i.fee_credit_applied,
         i.fee,
         i.deel_fee,
-        i.adjustment,
-        i.fee_credit_applied,
+        round(i.payment_amount / payment_conversion_rate, 2) as payment_amount_usd,
+        round(i.amount / conversion_rate, 2) as amount_usd,
 
         -- Booleans
-        i.is_organization_payment,
         i.is_paid,
-        i.is_early_paid,
-        i.is_paid_to_contractor,
-        i.is_written_off,
-        i.is_payable_off_platform,
-        i._fivetran_deleted,
+        i._fivetran_deleted as is_record_deleted,
 
         -- Dates
-        i.released_by_date,
-        i.period_start,
-        i.period_end,
-
+        i.due_date::date as due_date,
+        i.issued_at::date as issued_date,
+        i.paid_at::date as paid_date,
+        i.charge_back::date as chargeback_date,
+        i.cancelled_at::date as cancelled_date,
+        i.deleted_at::date as deleted_date,
 
         -- Timestamps
-        i.due_date,
-        i.issued_at,
-        i.paid_at,
-        i.money_received_at,
-        i.payment_processed_at,
-        i.processed_at,
-        i.charge_back,
-        i.cancelled_at,
-        i.created_at,
-        i.updated_at,
-        i.deleted_at,
-        i._fivetran_synced
+        i._fivetran_synced as synced_at
 
     from refund_statements as i
-        left join {{ ref('stg_deel_public__contract') }} as c
-            on i.contract_id = c.contract_id
+        left join organizations as orgs
+            on i.organization_id = orgs.organization_id
+        left join legal_entities as le
+            on i.recipient_legal_entity_id = le.legal_entity_id
+        left join most_recent_sequencing_books as books
+            on i.invoice_id = books.invoice_id
         left join conversion as fx
             on
                 i.currency = fx.to_currency
@@ -142,11 +116,8 @@ final as (
             on
                 i.payment_currency = fx2.to_currency
                 and coalesce(i.paid_at, i.updated_at)::date = fx2.conversion_date
-    {% if is_incremental() %}
-    where i._fivetran_synced >= '{{ max_date }}' -- noqa
-    {% endif %}
-
 )
 
 select *
 from final
+where organization_id is not null

@@ -45,7 +45,7 @@ models:
         description: |
           {{ doc("dim_refund_statements_source__external_transaction_id") }}
 
-      - name: invoice_id
+      - name: refund_statement_id
         description: |
           {{ doc("dim_refund_statements_source__invoice_id") }}
         data_tests:
@@ -71,6 +71,8 @@ models:
       - name: organization_id
         description: |
           {{ doc("dim_refund_statements_source__organization_id") }}
+        data_tests:
+          - not_null
 
       - name: organization_payment_terms_id
         description: |

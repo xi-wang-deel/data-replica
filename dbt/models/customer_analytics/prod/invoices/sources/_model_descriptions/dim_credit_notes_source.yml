@@ -71,6 +71,8 @@ models:
       - name: organization_id
         description: |
           {{ doc("dim_credit_notes_source__organization_id") }}
+        data_tests:
+          - not_null
 
       - name: organization_payment_terms_id
         description: |

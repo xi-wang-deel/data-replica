@@ -47,7 +47,6 @@ most_recent_sequencing_books as ( -- sequencing books data for constructing docu
     group by 1
 ),
 
-
 payment_statements as ( -- Imports payment statements to get invoice_oid of root_invoice_id
     select
         invoice_id,
@@ -61,7 +60,7 @@ child_invoices as (
     select *
     from {{ ref('stg_deel_public__invoice') }}
     where
-        type not in ('CREDIT_NOTE', 'CREDIT_STATEMENT', 'PAYMENT_PROCESSING_FEE')
+        type not in ('CREDIT_NOTE', 'CREDIT_STATEMENT')
         and contract_id not in (-223, -200, -218)
 ),
 
@@ -75,19 +74,18 @@ credit_notes as (
 
 refund_statements as (
     select
-        invoice_id,
+        invoice_id_internal,
         amount_usd,
         payment_amount_usd,
-        issued_at::date as issued_date
+        issued_date
     from {{ ref('dim_refund_statements_source') }}
-    where contract_id in (-218)
 ),
 
 refund_aggregations as (
     select
         child_invoices.invoice_id,
 
-        count(distinct refund_statements.invoice_id) as num_refunds_issued,
+        count(distinct refund_statements.invoice_id_internal) as num_refunds_issued,
 
         sum(refund_statements.amount_usd) as total_refunded_amount_usd,
 
@@ -96,7 +94,7 @@ refund_aggregations as (
 
     from refund_statements
         inner join credit_notes
-            on refund_statements.invoice_id = credit_notes.root_invoice_id
+            on refund_statements.invoice_id_internal = credit_notes.root_invoice_id
         left join child_invoices
             on credit_notes.refund_for = child_invoices.invoice_id
     where child_invoices.invoice_id is not null
@@ -176,7 +174,7 @@ final as (
         left join {{ ref('ddd_int_worker_contracts') }} as c
             on i.contract_id = c.contract_id
         left join legal_entities as le
-            on c.client_legal_entity_id = le.legal_entity_id
+            on coalesce(c.client_legal_entity_id, i.recipient_legal_entity_id) = le.legal_entity_id
         left join most_recent_sequencing_books as books
             on i.invoice_id = books.invoice_id
         left join refund_aggregations as refunds
@@ -189,7 +187,9 @@ final as (
             on i.invoice_oid = li.invoice_id
 )
 
-select * exclude (amount_local, fx_exchange_fee_local_currency, conversion_rate)
+select *
 from final
-where invoice_id not in ('45se7Kbs7mRuHVoyyyFGT', '6fUMYWtLGdvu0SQBUVhow', 'A9M1x9HlPGs6VkLYsxNSx',
+where
+    organization_id is not null
+    and invoice_id not in ('45se7Kbs7mRuHVoyyyFGT', '6fUMYWtLGdvu0SQBUVhow', 'A9M1x9HlPGs6VkLYsxNSx',
                          'Z0VFn7TaE8cUl66vWue50', 'bI9GHCKMHpTLoyyGCOPc7', 'mmcXcAvoWSg-EMHlAfcpi')

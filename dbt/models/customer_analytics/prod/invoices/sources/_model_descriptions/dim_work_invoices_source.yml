@@ -31,6 +31,8 @@ models:
       - name: organization_id
         description: |
           {{ doc("dim_work_invoices_source__organization_uuid") }}
+        data_tests:
+          - not_null
 
       - name: recipient_legal_entity_id
         description: |

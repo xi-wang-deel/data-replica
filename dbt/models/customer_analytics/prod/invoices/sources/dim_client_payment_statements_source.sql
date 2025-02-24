@@ -26,6 +26,16 @@ organizations as (
     from {{ ref('stg_deel_public__organizations') }}
 ),
 
+legal_entities as (
+    select
+        le.legal_entity_id,
+        le.organization_id,
+        o.organization_uuid
+    from {{ ref('stg_deel_public__legal_entities') }} as le
+        left join organizations as o
+            on le.organization_id = o.organization_id
+),
+
 -- sequencing books data for constructing document label id string
 most_recent_sequencing_books as (
     select
@@ -34,7 +44,7 @@ most_recent_sequencing_books as (
         max_by(year, sequencing_book_index) as year,
         max_by(output_prefix, sequencing_book_index) as output_prefix
     from {{ ref('stg_deel_public__sequencing_books') }}
-    where prefix = 'INV'
+    where prefix = 'PQ'
     group by 1
 ),
 
@@ -49,7 +59,8 @@ final as (
     select
         -- IDs
         i.invoice_oid as payment_statement_id,
-        orgs.organization_uuid as organization_id,
+        i.invoice_id as invoice_id_internal,
+        coalesce(orgs.organization_uuid, le.organization_uuid) as organization_id,
         i.recipient_legal_entity_id,
         i.sender_legal_entity_id,
 
@@ -92,6 +103,8 @@ final as (
     from payment_statements as i
         left join organizations as orgs
             on i.organization_id = orgs.organization_id
+        left join legal_entities as le
+            on i.recipient_legal_entity_id = le.legal_entity_id
         left join most_recent_sequencing_books as books
             on i.invoice_id = books.invoice_id
         left join conversion as fx
@@ -106,3 +119,4 @@ final as (
 
 select * exclude (amount_local, fx_exchange_fee_local_currency, conversion_rate, payment_conversion_rate)
 from final
+where organization_id is not null

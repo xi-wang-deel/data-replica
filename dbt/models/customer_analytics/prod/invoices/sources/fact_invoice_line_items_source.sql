@@ -67,18 +67,19 @@ final as (
         ili.deleted_at::date as deleted_date
 
     from {{ ref('stg_deel_public__invoice_line_item') }} as ili
-        left join {{ ref('stg_deel_public__invoice') }} as inv
-            on ili.invoice_id = inv.invoice_id
+        left join {{ ref('ddd_int_invoice_report_union') }} as reports
+            on ili.report_id = reports.report_public_id
+        inner join {{ ref('stg_deel_public__invoice') }} as inv
+            on coalesce(ili.invoice_id, reports.invoice_id) = inv.invoice_id
         left join conversion as fx
             on
                 inv.currency = fx.to_currency
                 and coalesce(inv.paid_at, inv.updated_at)::date = fx.conversion_date
         left join organizations as orgs
             on inv.organization_id = orgs.organization_id
-        left join {{ ref('ddd_int_invoice_report_union') }} as reports
-            on ili.report_id = reports.report_public_id
         left join legal_entities as le
             on inv.recipient_legal_entity_id = le.legal_entity_id
+
 
 )
 
