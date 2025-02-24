@@ -106,6 +106,11 @@ base as ( -- Linking each custom field to it's own column
     group by all
 ),
 
+last_openings_version as ( -- Gets only the last version of the opening version jobs table
+    select * from {{ ref('stg_ashby_deel__opening_version_jobs') }}
+    qualify row_number() over (partition by opening_version_id order by opening_version_jobs_updated_at desc) = 1
+),
+
 openings as ( -- Brings information about the openings, the jobs a worker can apply to
     select
         o.opening_id,
@@ -134,14 +139,13 @@ openings as ( -- Brings information about the openings, the jobs a worker can ap
             on o.close_reason_id = cjr.close_job_reason_id
         left join {{ ref('stg_ashby_deel__openings_version') }} as ov
             on o.opening_id = ov.opening_id
-        left join {{ ref('stg_ashby_deel__opening_version_jobs') }} as ovj
+        left join last_openings_version as ovj
             on ov.opening_version_id = ovj.opening_version_id
         left join {{ ref('int_ashby_teams') }} as t
             on ov.team_id = t.team_id
         left join {{ ref('stg_ashby_deel__opening_applications') }} as oa
             on o.opening_id = oa.opening_id
     where ov.is_latest_version
-
 ),
 
 ashby_users as ( -- Information about the Ashby Users (Deelers)
@@ -151,22 +155,6 @@ ashby_users as ( -- Information about the Ashby Users (Deelers)
         global_role as author_global_role
     from {{ ref('stg_ashby_deel__app_users') }}
 ),
-
--- job_user_id as ( -- Gets the name of the Deeler responsible for each role in the hiring process
---     select
---         jur.job_id,
---         max(case when p.process_role_type_title = 'Hiring Manager' then au.author_name end) as hiring_manager,
---         max(case when p.process_role_type_title = 'Recruiter' then au.author_name end) as recruiter,
---         max(case when p.process_role_type_title = 'Sourcer' then au.author_name end) as sourcer,
---         max(case when p.process_role_type_title = 'Recruiting Coordinator' then au.author_name end) as recruiting_coordinator
-
---     from {{ ref('stg_ashby_deel__job_user_roles') }} as jur
---         left join {{ ref('stg_ashby_deel__process_role_types') }} as p
---             on jur.process_role_type_id = p.process_role_type_id
---         left join ashby_users as au
---             on jur.user_id = au.app_user_id
---     group by all
--- ),
 
 applications_base as ( -- Each application has a job linked to it. People apply for jobs
     select
@@ -223,7 +211,7 @@ team_mapped as ( -- Maps the teams in Ashby to our HC Planning Group
 
 final as (
     select
-        o.opening_id,
+        b.opening_id,
         o.author_id,
         o.identifier,
         o.team_id,
@@ -271,10 +259,6 @@ final as (
         b.job_seniority_level,
         b.sales_team,
         b.cf_hiring_manager,
-        -- jur.hiring_manager,
-        -- jur.recruiter,
-        -- jur.sourcer,
-        -- jur.recruiting_coordinator,
         app.number_of_hired_candidates,
         app.number_of_active_candidates,
         app.number_of_archived_candidates,
@@ -297,8 +281,6 @@ final as (
             on b.opening_id = o.opening_id
         left join ashby_users as au
             on o.author_id = au.app_user_id
-        -- left join job_user_id as jur
-        --     on o.job_id = jur.job_id
         left join applications as app
             on o.opening_id = app.opening_id
         left join team_mapped as tm on o.team_id = tm.team_id

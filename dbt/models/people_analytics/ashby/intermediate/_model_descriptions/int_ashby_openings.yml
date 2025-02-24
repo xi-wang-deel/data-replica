@@ -1,0 +1,54 @@
+version: 2
+
+models:
+  - name: int_ashby_openings
+    config:
+      group: people
+    description: |
+      Intermediate model of the Openings, enriched with internal roles in the hiring information.
+      Each row is a opening id
+    
+    columns:
+      - name: opening_id
+        description: |
+          {{ doc('stg_ashby_deel__openings_history__opening_id') }}
+        data_tests:
+          - unique
+          - not_null
+          
+
+      - name: author_id
+        description: |
+          {{ doc("int_ashby_openings_history__author_id") }}
+
+      - name: author_name
+        description: |
+          {{ doc("int_ashby_openings_history__author_name") }}
+
+      - name: author_global_role
+        description: |
+          {{ doc("int_ashby_openings_history__author_global_role") }}
+
+      - name: opening_state
+        description: |
+          {{ doc("int_ashby_openings_history__opening_state") }}
+
+      - name: close_reason_text
+        description: |
+          {{ doc("stg_ashby_deel__close_job_reasons__reason_text") }}
+
+      - name: opening_created_at
+        description: |
+          {{ doc('stg_ashby_deel__openings__opening_created_at') }}
+
+      - name: opening_updated_at
+        description: |
+          {{ doc('stg_ashby_deel__openings__opening_updated_at') }}
+
+      - name: opened_at
+        description: |
+          {{ doc('stg_ashby_deel__openings__opened_at') }}
+
+      - name: closed_at
+        description: |
+          {{ doc('stg_ashby_deel__openings__closed_at') }}
