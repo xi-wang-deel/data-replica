@@ -90,10 +90,10 @@ explore: paid_marketing_performance {
 }
 
 explore: emails {
-  join: marketing_campaigns {
+  join: tmp_marketing_campaigns {
     relationship: many_to_one
-    sql_on: ${emails.email_campaign_id} = ${marketing_campaigns.campaign_id}
-      and ${marketing_campaigns.utm_medium} = 'email' ;;
+    sql_on: ${emails.email_campaign_id} = ${tmp_marketing_campaigns.campaign_id}
+      and ${tmp_marketing_campaigns.marketing_program} = 'prospect_email' ;;
   }
 }
 
@@ -672,12 +672,12 @@ explore: tmp_paid_search_keywords {
 }
 
 explore: braze_performance {
-  join: marketing_campaigns {
+  join: tmp_marketing_campaigns {
     relationship: many_to_one
-    fields: [marketing_campaigns.campaign_name, marketing_campaigns.utm_medium]
-    sql_on: (${braze_performance.campaign_id}) = (${marketing_campaigns.campaign_join_key})
-            and (${marketing_campaigns.utm_source}) = 'braze'
-            and (${marketing_campaigns.utm_medium}) in ('email-lifecycle','banner-lifecycle');;
+    fields: [tmp_marketing_campaigns.campaign_name]
+    sql_on: ${braze_performance.campaign_id} = ${tmp_marketing_campaigns.campaign_join_key}
+            and ${tmp_marketing_campaigns.utm_source} = 'braze'
+            and ${tmp_marketing_campaigns.marketing_program} = 'customer_braze_communications';;
   }
 
   join: braze_canvas_step_lookup {
