@@ -1,0 +1,84 @@
+version: 2
+
+models:
+  - name: stg_data_science_deel__ai_sat_score
+    config:
+      group: data_science
+    description: |
+      This model stores AI satisfaction scores, reasoning, and suggestions for support ticket (agent) interactions. 
+      Origin could be a Deel AI conversation or another source.
+    columns:
+      - name: ticket_id
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__ticket_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: deel_ai_conversation_id
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__deel_ai_conversation_id") }}
+      
+      - name: customer_sentiment_reasoning
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__customer_sentiment_reasoning") }}
+      
+      - name: operational_metrics_reasoning
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__operational_metrics_reasoning") }}
+      
+      - name: agent_communication_reasoning
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__agent_communication_reasoning") }}
+      
+      - name: resolution_reasoning
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__resolution_reasoning") }}
+      
+      - name: customer_sentiment_suggestions
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__customer_sentiment_suggestions") }}
+      
+      - name: agent_communication_suggestions
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__agent_communication_suggestions") }}
+      
+      - name: resolution_suggestions
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__resolution_suggestions") }}
+      
+      - name: operational_metrics_suggestions
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__operational_metrics_suggestions") }}
+
+      - name: customer_sentiment_score
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__customer_sentiment_score") }}
+      
+      - name: agent_communication_score
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__agent_communication_score") }}
+      
+      - name: resolution_score
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__resolution_score") }}
+
+      - name: operational_metrics_score
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__operational_metrics_score") }}
+      
+      - name: final_score
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__final_score") }}
+      
+      - name: total_cost
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__total_cost") }}
+
+      - name: ticket_updated_at
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__ticket_updated_at") }}
+
+      - name: saved_at
+        description: |
+          {{ doc("common_fields__created_at") }}

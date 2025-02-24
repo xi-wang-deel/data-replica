@@ -25,3 +25,4 @@ sources:
       - name: organization_product_recommendations_top5_daily
       - name: risks_escalations_rca_groups
       - name: deel_ai_sop_gaps_alerts
+      - name: ai_sat_score
