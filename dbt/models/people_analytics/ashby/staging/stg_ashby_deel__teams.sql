@@ -18,7 +18,7 @@ with final as (
         imported_id,
 
         -- Strings
-        team_name,
+        trim(team_name) as team_name,
         label,
         path,
 
