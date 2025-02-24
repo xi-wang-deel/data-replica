@@ -35,6 +35,12 @@ view: braze_performance {
     description: "The ID of the campaign."
   }
 
+  dimension: campaign_channel {
+    type: string
+    sql: ${TABLE}.campaign_channel ;;
+    description: "The channel type of the campaign as either email or banner"
+  }
+
   dimension: canvas_step_id {
     type: string
     sql: ${TABLE}.canvas_step_id ;;
