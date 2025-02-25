@@ -104,17 +104,16 @@ CREATE_STAGE = f"""CREATE OR REPLACE STAGE {STAGE_NAME}
                     FILE_FORMAT = (TYPE = 'JSON');"""
 
 CHECK_DATE_GAPS = f"""
- with date_spine
+ create temp table {DB}.{SCHEMA_NAME}.date_spine
     as (
          SELECT DATEADD(DAY, SEQ4(), '2024-02-16') AS dates
          FROM TABLE(GENERATOR(ROWCOUNT=> {{date_difference}}))
-      )
+      );
       select distinct dates::date as dates
-      from date_spine as sp
+      from {DB}.{SCHEMA_NAME}.date_spine as sp
         left join {DB}.{SCHEMA_NAME}.{{table_name}} as pub on pub.date = sp.dates
         where pub.date is null
-        order by 1
-"""
+        order by 1"""
 
 
 def get_public_channel_analytics(
@@ -286,10 +285,11 @@ def check_date_gaps(table_name):
     res = execute_query(
         CHECK_DATE_GAPS.format(
             table_name=table_name, date_difference=date_difference.days
-        ),
+        ).split(";"),
         returns_results=True,
+        database=DB,
     )
-    return [str(row["DATES"]) for row in res]
+    return [str(row["DATES"]) for row in res[1]]
 
 
 if __name__ == "__main__":
