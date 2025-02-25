@@ -477,6 +477,41 @@ view: dim_gp_entities {
     sql: CAST(${TABLE}."FIRST_REGULAR_PAYROLL_APPROVED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: first_regular_payroll_paid_at {
+    group_label: "Date Fields"
+    description: "The payment timestamp of the first regular payroll cycle.
+For payroll cycles paid by DEEL, the timestamp is the first payout package type in the cycle, so it can be either the liability payment or the salary payment.
+For payroll cycles paid by SELF (client), it is the timestamp when the client mark the cycle as paid"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_regular_payroll_paid_at ;;
+  }
+
+  dimension_group: first_regular_payroll_mark_completed_at {
+    group_label: "Date Fields"
+    description: "Date when an entity's first regular payroll cycle was marked as completed"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_regular_payroll_mark_completed_at ;;
+  }
+
+
   dimension_group: first_regular_payroll_cycle_end_at {
     group_label: "Date Fields"
     description: "Date when an entity's first regular payroll cycle ended."
@@ -624,6 +659,13 @@ view: dim_gp_entities {
     description: "Action state of the first regular payroll cycle"
     type: string
     sql: ${TABLE}.first_regular_cycle_action_state;;
+  }
+
+  dimension: first_regular_payroll_payment_method {
+    group_label: "Entity Information"
+    description: "Payment method of the first regular payroll cycle"
+    type: string
+    sql: ${TABLE}.first_regular_payroll_payment_method;;
   }
 
 
