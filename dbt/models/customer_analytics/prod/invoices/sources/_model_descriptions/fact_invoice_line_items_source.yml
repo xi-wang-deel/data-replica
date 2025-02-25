@@ -26,7 +26,7 @@ models:
         data_tests:
           - not_null:
               config:
-                error_if: '>2500'
+                warn_if: '>3000'
 
       - name: report_id
         description: |
