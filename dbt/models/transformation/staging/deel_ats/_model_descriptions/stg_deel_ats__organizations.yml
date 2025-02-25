@@ -1,0 +1,72 @@
+version: 2
+
+models:
+  - name: stg_deel_ats__organizations
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_ats.organizations source for downstream data modeling.
+    columns:
+      - name: ats_organization_id
+        description: |
+          {{ doc("stg_deel_ats__organizations__ats_organization_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: candidate_id_sequence_current_value
+        description: |
+          {{ doc("stg_deel_ats__organizations__candidate_id_sequence_current_value") }}
+      
+      - name: is_candidate_consent_required
+        description: |
+          {{ doc("stg_deel_ats__organizations__is_candidate_consent_required") }}
+      
+      - name: application_id_sequence_current_value
+        description: |
+          {{ doc("stg_deel_ats__organizations__application_id_sequence_current_value") }}
+      
+      - name: privacy_contact_email
+        description: |
+          {{ doc("stg_deel_ats__organizations__privacy_contact_email") }}
+      
+      - name: name
+        description: |
+          {{ doc("stg_deel_ats__organizations__name") }}
+      
+      - name: privacy_policy_url
+        description: |
+          {{ doc("stg_deel_ats__organizations__privacy_policy_url") }}
+      
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("stg_deel_ats__organizations___fivetran_deleted") }}
+      
+      - name: departments_and_teams_sync_with_deel_hr_enabled_at
+        description: |
+          {{ doc("stg_deel_ats__organizations__departments_and_teams_sync_with_deel_hr_enabled_at") }}
+      
+      - name: departments_and_teams_last_synced_with_deel_hr_at
+        description: |
+          {{ doc("stg_deel_ats__organizations__departments_and_teams_last_synced_with_deel_hr_at") }}
+      
+      - name: locations_last_synced_with_deel_hr_at
+        description: |
+          {{ doc("stg_deel_ats__organizations__locations_last_synced_with_deel_hr_at") }}
+      
+      - name: locations_sync_with_deel_hr_enabled_at
+        description: |
+          {{ doc("stg_deel_ats__organizations__locations_sync_with_deel_hr_enabled_at") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_ats__organizations___fivetran_synced") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_ats__organizations__created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_ats__organizations__updated_at") }}
+      

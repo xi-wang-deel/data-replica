@@ -1,0 +1,64 @@
+version: 2
+
+models:
+  - name: stg_deel_ats__job_activities
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_ats.job_activities source for downstream data modeling.
+    columns:
+      - name: job_activities_id
+        description: |
+          {{ doc("stg_deel_ats__job_activities__job_activities_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: updated_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_ats__job_activities__updated_by_hris_organization_user_id") }}
+      
+      - name: created_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_ats__job_activities__created_by_hris_organization_user_id") }}
+      
+      - name: workflow_action_id
+        description: |
+          {{ doc("stg_deel_ats__job_activities__workflow_action_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_ats__job_activities__organization_id") }}
+      
+      - name: job_interview_plan_id
+        description: |
+          {{ doc("stg_deel_ats__job_activities__job_interview_plan_id") }}
+      
+      - name: activity_id
+        description: |
+          {{ doc("stg_deel_ats__job_activities__activity_id") }}
+      
+      - name: interview_plan_stage_id
+        description: |
+          {{ doc("stg_deel_ats__job_activities__interview_plan_stage_id") }}
+      
+      - name: title
+        description: |
+          {{ doc("stg_deel_ats__job_activities__title") }}
+      
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("stg_deel_ats__job_activities___fivetran_deleted") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_ats__job_activities__updated_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_ats__job_activities__created_at") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_ats__job_activities___fivetran_synced") }}
+      

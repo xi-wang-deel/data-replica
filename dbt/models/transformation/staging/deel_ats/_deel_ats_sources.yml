@@ -1,0 +1,22 @@
+version: 2
+
+sources:
+  - name: deel_ats
+    database: raw
+    tables:
+      - name: jobs
+      - name: job_postings
+      - name: candidates
+      - name: locations
+      - name: job_locations
+      - name: organizations
+      - name: applications
+      - name: feedback_forms
+      - name: job_employment_types
+      - name: employment_types
+      - name: job_activities
+      - name: job_interview_plans
+      - name: application_activities
+      - name: features
+      - name: organization_features
+      - name: application_interview_plan_stages

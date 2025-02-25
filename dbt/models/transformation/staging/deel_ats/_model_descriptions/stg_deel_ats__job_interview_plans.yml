@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: stg_deel_ats__job_interview_plans
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_ats.job_interview_plans source for downstream data modeling.
+    columns:
+      - name: job_interview_plan_id
+        description: |
+          {{ doc("stg_deel_ats__job_interview_plans__job_interview_plan_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: interview_plan_id
+        description: |
+          {{ doc("stg_deel_ats__job_interview_plans__interview_plan_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_ats__job_interview_plans__organization_id") }}
+      
+      - name: workflow_id
+        description: |
+          {{ doc("stg_deel_ats__job_interview_plans__workflow_id") }}
+      
+      - name: job_id
+        description: |
+          {{ doc("stg_deel_ats__job_interview_plans__job_id") }}
+      
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("stg_deel_ats__job_interview_plans___fivetran_deleted") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_ats__job_interview_plans___fivetran_synced") }}
+      
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_ats__job_interview_plans__deleted_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_ats__job_interview_plans__updated_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_ats__job_interview_plans__created_at") }}
+      

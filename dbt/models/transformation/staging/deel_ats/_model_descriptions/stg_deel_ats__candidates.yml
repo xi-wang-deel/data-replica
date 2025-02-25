@@ -1,0 +1,80 @@
+version: 2
+
+models:
+  - name: stg_deel_ats__candidates
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_ats.candidates source for downstream data modeling.
+    columns:
+      - name: candidates_id
+        description: |
+          {{ doc("stg_deel_ats__candidates__candidates_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_ats__candidates__organization_id") }}
+      
+      - name: imported_id
+        description: |
+          {{ doc("stg_deel_ats__candidates__imported_id") }}
+      
+      - name: import_session_id
+        description: |
+          {{ doc("stg_deel_ats__candidates__import_session_id") }}
+      
+      - name: numeric_id
+        description: |
+          {{ doc("stg_deel_ats__candidates__numeric_id") }}
+      
+      - name: last_name
+        description: |
+          {{ doc("stg_deel_ats__candidates__last_name") }}
+      
+      - name: first_name
+        description: |
+          {{ doc("stg_deel_ats__candidates__first_name") }}
+      
+      - name: source
+        description: |
+          {{ doc("stg_deel_ats__candidates__source") }}
+      
+      - name: pic_url
+        description: |
+          {{ doc("stg_deel_ats__candidates__pic_url") }}
+      
+      - name: email
+        description: |
+          {{ doc("stg_deel_ats__candidates__email") }}
+      
+      - name: phone_number
+        description: |
+          {{ doc("stg_deel_ats__candidates__phone_number") }}
+      
+      - name: linkedin_profile_url
+        description: |
+          {{ doc("stg_deel_ats__candidates__linkedin_profile_url") }}
+      
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("stg_deel_ats__candidates___fivetran_deleted") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_ats__candidates__created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_ats__candidates__updated_at") }}
+      
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_ats__candidates__deleted_at") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_ats__candidates___fivetran_synced") }}
+      

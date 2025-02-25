@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: stg_deel_ats__job_employment_types
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_ats.job_employment_types source for downstream data modeling.
+    columns:
+      - name: job_employment_type_id
+        description: |
+          {{ doc("stg_deel_ats__job_employment_types__job_employment_type_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_ats__job_employment_types__organization_id") }}
+      
+      - name: job_id
+        description: |
+          {{ doc("stg_deel_ats__job_employment_types__job_id") }}
+      
+      - name: employment_type_id
+        description: |
+          {{ doc("stg_deel_ats__job_employment_types__employment_type_id") }}
+      
+      - name: job_employment_type_id
+        description: |
+          {{ doc("stg_deel_ats__job_employment_types__job_employment_type_id") }}
+      
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("stg_deel_ats__job_employment_types___fivetran_deleted") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_ats__job_employment_types__updated_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_ats__job_employment_types__created_at") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_ats__job_employment_types___fivetran_synced") }}
+      

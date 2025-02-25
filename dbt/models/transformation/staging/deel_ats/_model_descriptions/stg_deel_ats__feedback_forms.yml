@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: stg_deel_ats__feedback_forms
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_ats.feedback_forms source for downstream data modeling.
+    columns:
+      - name: feedback_forms_id
+        description: |
+          {{ doc("stg_deel_ats__feedback_forms__feedback_forms_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: form_builder_form_id
+        description: |
+          {{ doc("stg_deel_ats__feedback_forms__form_builder_form_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_ats__feedback_forms__organization_id") }}
+      
+      - name: form_builder_form_revision_id
+        description: |
+          {{ doc("stg_deel_ats__feedback_forms__form_builder_form_revision_id") }}
+      
+      - name: status_enum
+        description: |
+          {{ doc("stg_deel_ats__feedback_forms__status_enum") }}
+      
+      - name: richtext_description
+        description: |
+          {{ doc("stg_deel_ats__feedback_forms__richtext_description") }}
+      
+      - name: title
+        description: |
+          {{ doc("stg_deel_ats__feedback_forms__title") }}
+      
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("stg_deel_ats__feedback_forms___fivetran_deleted") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_ats__feedback_forms__updated_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_ats__feedback_forms__created_at") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_ats__feedback_forms___fivetran_synced") }}
+      
