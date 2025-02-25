@@ -13,7 +13,7 @@ view: fact_entity_implementation_tasks {
 
 ## Owner:Isabel Rojas ;;
 ## Created date:02/03/2025;;
-## Updated date:02/03/25;;
+## Updated date:02/25/25;;
 ## Description:'';;
 
 #}
@@ -90,6 +90,33 @@ view: fact_entity_implementation_tasks {
     ]
     sql: ${TABLE}.task_completed_at ;;
     description: "Records the timestamp when the implementation task is completed"
+  }
+
+  dimension_group: gp_enabled_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.gp_enabled_at ;;
+    description: "Date when entity payroll settings record was created"
+  }
+
+  dimension: task_leadtime_hours {
+    type: number
+    description: "Difference in hours between GP activation and the task completion date"
+    sql: ${TABLE}.task_leadtime_hours ;;
+  }
+
+  dimension: task_leadtime_days {
+    type: number
+    description: "Difference in days between GP activation and the task completion date"
+    sql: round(${task_leadtime_hours} / 24, 2);;
   }
 
 #}
