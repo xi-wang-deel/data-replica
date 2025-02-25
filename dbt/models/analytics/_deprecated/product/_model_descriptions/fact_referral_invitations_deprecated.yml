@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: fact_referral_invitations
+  - name: fact_referral_invitations_deprecated
     description: |
       Owner: Penko Atanaschev
       The Referral Program allows clients, contractors and employees to invite businesses to join Deel via a user-specific referral link. 

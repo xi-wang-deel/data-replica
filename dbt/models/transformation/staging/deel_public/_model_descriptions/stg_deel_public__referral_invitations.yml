@@ -2,18 +2,141 @@ version: 2
 
 models:
   - name: stg_deel_public__referral_invitations
+    config:
+      group: connectivity
     description: |
-      Data Owner: Elijah Evans, Platform Team
-
-      Slack Channel ID: C053J8H89K2
-
-      DEV Owner: Platform Engineering   
-
-      Staging file containing source data from deel_public.referral_invitations
-
+      This model contains referral invitations sent through the referral program.
+      For more info on the Referral Program, see [here](https://wiki.deel.network/i/1963).
     columns:
-      - name: referrals_id
-        description: ""
+      - name: referral_invitation_id
+        description: |
+          {{ doc("stg_deel_public__referral_invitation_rewards__referral_invitation_id") }}
         data_tests:
-          - unique
           - not_null
+          - unique
+
+      - name: inviter_profile_id
+        description: |
+          {{ doc("stg_deel_public__referral_invitations__inviter_profile_id") }}
+        data_tests:
+          - not_null
+
+      - name: invitee_profile_id
+        description: |
+          {{ doc("stg_deel_public__referral_invitations__invitee_profile_id") }}
+
+      - name: existing_invitee_id
+        description: |
+          {{ doc("stg_deel_public__referral_invitations__existing_invitee_id") }}
+
+      - name: invitee_email
+        description: |
+          {{ doc("stg_deel_public__referral_invitations__invitee_email") }}
+
+      - name: invitee_first_name
+        description: |
+          {{ doc("stg_deel_public__referral_invitations__invitee_first_name") }}
+
+      - name: invitee_last_name
+        description: |
+          {{ doc("stg_deel_public__referral_invitations__invitee_last_name") }}
+
+      - name: invitee_full_name
+        description: |
+          {{ doc("stg_deel_public__referral_invitations__invitee_full_name") }}
+      
+      - name: referral_status
+        description: |
+          {{ doc("stg_deel_public__referral_invitations__referral_status") }}
+
+      - name: referral_status_description
+        description: |
+          {{ doc("stg_deel_public__referral_invitations__referral_status_description") }}
+
+      - name: referral_source
+        description: |
+          {{ doc("stg_deel_public__referral_invitations__referral_source") }}
+
+      - name: gift_card_code
+        description: |
+          {{ doc("stg_deel_public__referral_invitations__gift_card_code") }}
+
+      - name: gift_country_code
+        description: |
+          {{ doc("stg_deel_public__referral_invitations__gift_country_code") }}
+
+      - name: admin_link
+        description: |
+          {{ doc("stg_deel_public__referral_invitations__admin_link") }}
+
+      - name: total_reward_amount
+        description: |
+          {{ doc("stg_deel_public__referral_invitations__reward_amount") }}
+
+      - name: total_earned_amount
+        description: |
+          {{ doc("stg_deel_public__referral_invitations__earned_amount") }}
+
+      - name: is_suspicious
+        description: |
+          {{ doc("stg_deel_public__referral_invitations__is_suspicious") }}
+      
+      - name: is_suspicious_existing_invitee
+        description: |
+          {{ doc("stg_deel_public__referral_invitations__is_suspicious_existing_invitee") }}
+
+      - name: is_suspicious_many_eligible
+        description: |
+          {{ doc("stg_deel_public__referral_invitations__is_suspicious_many_eligible") }}
+
+      - name: is_suspicious_too_fast
+        description: |
+          {{ doc("stg_deel_public__referral_invitations__is_suspicious_too_fast") }}
+
+      - name: is_eligible_popup_dismissed
+        description: |
+          {{ doc("stg_deel_public__referral_invitations__is_eligible_popup_dismissed") }}
+
+      - name: qualify_date
+        description: |
+          {{ doc("stg_deel_public__referral_invitations__qualify_date") }}
+
+      - name: claim_date
+        description: |
+          {{ doc("stg_deel_public__referral_invitations__claim_date") }}
+
+      - name: expire_date
+        description: |
+          {{ doc("stg_deel_public__referral_invitations__expire_date") }}
+
+      - name: invalid_date
+        description: |
+          {{ doc("stg_deel_public__referral_invitations__invalid_date") }}
+
+      - name: signup_date
+        description: |
+          {{ doc("stg_deel_public__referral_invitations__signup_date") }}
+
+      - name: gift_issue_date
+        description: |
+          {{ doc("stg_deel_public__referral_invitations__gift_issue_date") }}
+
+      - name: demo_date
+        description: |
+          {{ doc("stg_deel_public__referral_invitations__demo_date") }}
+
+      - name: notified_at
+        description: |
+          {{ doc("stg_deel_public__referral_invitations__notified_at") }}
+
+      - name: last_notified_at
+        description: |
+          {{ doc("stg_deel_public__referral_invitations__last_notified_at") }}
+
+      - name: referral_created_at
+        description: |
+          {{ doc("stg_deel_public__referral_invitations__referral_created_at") }}
+
+      - name: referral_updated_at
+        description: |
+          {{ doc("stg_deel_public__referral_invitations__referral_updated_at") }}

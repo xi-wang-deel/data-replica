@@ -4,30 +4,35 @@
   config(
     materialized = 'view',
     schema = 'deel_public',
-    tags = ['hourly']
+    tags = ['bi_daily']
   )
 }}
 
 with final as (
     select
+        -- IDs
         id as referral_reward_id,
-        country,
-        reward_amount,
-        code as gift_card_code,
         referral_invitation_id,
         contract_id,
-        type as profile_type,
-        status as reward_status,
-        issue_date,
-        created_at,
-        deleted_at,
-        updated_at,
-        _fivetran_deleted,
-        _fivetran_synced
+
+        -- Strings
+        country as reward_country_code,
+        code as gift_card_code,
+        lower(type) as profile_type,
+        lower(status) as reward_status,
+
+        -- Numerics
+        reward_amount,
+
+        -- Timestamps
+        issue_date as reward_issued_at,
+        created_at as reward_created_at,
+        updated_at as reward_updated_at
     from {{ source('deel_public', 'referral_invitation_rewards') }}
     where
         _fivetran_deleted = false
         and deleted_at is null
+        and {{ filter_out_test_contract_id('contract_id') }}
 )
 
 select *

@@ -2,18 +2,60 @@ version: 2
 
 models:
   - name: stg_deel_public__referral_invitation_rewards
+    config:
+      group: connectivity
     description: |
-      Data Owner: Elijah Evans, Platform Team
-
-      Slack Channel ID: C053J8H89K2
-
-      DEV Owner: Platform Engineering      
-
-      Staging file containing source data from deel_public.referral_invitation_rewards
-
+      This model contains referral invitation rewards generated through the referral program.
     columns:
       - name: referral_reward_id
-        description: ""
+        description: |
+          {{ doc("stg_deel_public__referral_invitation_rewards__referral_reward_id") }}
         data_tests:
-          - unique
           - not_null
+          - unique
+
+      - name: referral_invitation_id
+        description: |
+          {{ doc("stg_deel_public__referral_invitation_rewards__referral_invitation_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__referral_invitation_rewards__contract_id") }}
+
+      - name: reward_country_code
+        description: |
+          {{ doc("int_country__alpha_2") }}
+
+      - name: gift_card_code
+        description: |
+          {{ doc("stg_deel_public__referral_invitation_rewards__gift_card_code") }}
+
+      - name: profile_type
+        description: |
+          {{ doc("stg_deel_public__referral_invitation_rewards__profile_type") }}
+
+      - name: reward_status
+        description: |
+          {{ doc("stg_deel_public__referral_invitation_rewards__reward_status") }}
+        data_tests: 
+          - accepted_values:
+              values: ['paid', 'pending']
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C089V7M657X'}
+
+      - name: reward_amount
+        description: |
+          {{ doc("stg_deel_public__referral_invitation_rewards__reward_amount") }}
+
+      - name: reward_issued_at
+        description: |
+          {{ doc("stg_deel_public__referral_invitation_rewards__reward_issued_at") }}
+
+      - name: reward_created_at
+        description: |
+          {{ doc("common_fields__created_at") }}
+
+      - name: reward_updated_at
+        description: |
+          {{ doc("common_fields__updated_at") }}

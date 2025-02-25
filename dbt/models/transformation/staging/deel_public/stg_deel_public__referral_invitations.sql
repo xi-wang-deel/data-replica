@@ -4,49 +4,60 @@
   config(
     materialized = 'view',
     schema = 'deel_public',
-    tags = ['hourly']
+    tags = ['bi_daily']
   )
 }}
 
 with final as (
     select
-        id as referrals_id,
+        -- IDs
+        id as referral_invitation_id,
         profile_id as inviter_profile_id,
         invitee_profile_id,
+        existing_invitee_id,
+
+        -- Strings
         invitee_email,
         invitee_first_name,
         invitee_last_name,
-        status,
-        source,
+        concat_ws(' ', invitee_first_name, invitee_last_name) as invitee_full_name,
+        lower(status) as referral_status,
+        {{ nullify('status_description') }} as referral_status_description,
+        lower(source) as referral_source,
+        gift_order_number as gift_card_code,
+        gift_country as gift_country_code,
+        'https://admin.deel.network/growth/referrals/' || referral_invitation_id as admin_link,
 
-        reward_amount,
-        eligible_popup_dismissed,
-        gift_order_number,
-        status_description,
-        suspicious_existing_invitee,
-        existing_invitee_id,
-        gift_country,
-        suspicious_many_eligible,
-        suspicious_too_fast,
+        -- Numerics
+        reward_amount as total_reward_amount,
+        earned_amount as total_earned_amount,
 
-        qualify_date,
-        claim_date,
-        expire_date,
-        invalid_date,
-        signup_date,
-        gift_issue_date,
-        demo_date,
+        -- Booleans
+        (suspicious_existing_invitee = true or suspicious_many_eligible = true or suspicious_too_fast = true) as is_suspicious,
+        suspicious_existing_invitee as is_suspicious_existing_invitee,
+        suspicious_many_eligible as is_suspicious_many_eligible,
+        suspicious_too_fast as is_suspicious_too_fast,
+        eligible_popup_dismissed as is_eligible_popup_dismissed,
 
+        -- Date & Timestamps
+        qualify_date::date as qualify_date,
+        claim_date::date as claim_date,
+        expire_date::date as expire_date,
+        invalid_date::date as invalid_date,
+        signup_date::date as signup_date,
+        gift_issue_date::date as gift_issue_date,
+        demo_date::date as demo_date,
         notified_at,
-        updated_at,
-        created_at,
-        deleted_at,
-        _fivetran_deleted,
-        _fivetran_synced
+        last_notified_at,
+        created_at as referral_created_at,
+        updated_at as referral_updated_at
+
     from {{ source('deel_public', 'referral_invitations') }}
     where
         _fivetran_deleted = false
         and deleted_at is null
+        and {{ filter_out_test_profile_id('profile_id') }}
+        and invitee_email not like '%deel.wtf%' -- remove test invites
 )
 
 select *
