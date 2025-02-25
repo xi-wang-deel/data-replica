@@ -11,7 +11,7 @@ with contracts as (
     select
         c.contract_id,
         c.contract_oid,
-        c.activated_at::date as start_date,
+        iff(c.contract_type_main = 'gp', coalesce(ee.starter_cycle_start_date, c.activated_at::date), c.activated_at::date) as start_date,
         c.deactivated_at::date as end_date,
         c.status,
         c.contract_country as country,
@@ -197,7 +197,7 @@ payroll_processing as (
         end as g2n_currency_code_adj,
         coalesce(pp.payout_request_currency_code, lp.currency, pp.g2n_currency_code) as payment_currency_adj,
         pp.payroll_legal_entity_country_code as country,
-        pp.base_salary,
+        case when pp.base_salary = 0 then pp.gross_pay else pp.base_salary end as base_salary,
         case when pp.gross_pay = 0 then pp.base_salary else pp.gross_pay end as gross_pay,
         case when gross_pay = 0 then 0 else pp.gross_pay end - pp.base_salary as bonuses_gross_pay,
         pp.net_pay as net_pay
