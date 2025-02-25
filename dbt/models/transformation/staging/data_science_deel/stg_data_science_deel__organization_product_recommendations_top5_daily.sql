@@ -7,7 +7,7 @@
 ) }}
 
 with final as (
-    select distinct -- temp fix for duplicate recomendation records in the same date
+    select
         -- IDs
         organization_id,
 
@@ -17,6 +17,7 @@ with final as (
 
         -- Numerics
         rank,
+        row_number() over (partition by date(saved_at) order by saved_at asc) as rn, -- fix for duplicate recomendation records in the same date
 
         -- Dates
         saved_at::date as saved_date
@@ -28,3 +29,4 @@ select
     {{ dbt_utils.generate_surrogate_key(['organization_id', 'product', 'saved_date']) }} as unique_key,
     *
 from final
+where rn = 1
