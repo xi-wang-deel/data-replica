@@ -30,6 +30,12 @@ view: dim_deel_engage_career_leveling_framework {
     description: "A unique identifier for each role card level"
   }
 
+  dimension: company_id {
+    type: number
+    sql: ${TABLE}.company_id ;;
+    description: "A unique identifier for each company"
+  }
+
   dimension: career_level_name {
     type: string
     sql: ${TABLE}.career_level_name ;;

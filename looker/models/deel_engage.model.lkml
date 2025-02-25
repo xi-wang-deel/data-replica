@@ -60,12 +60,20 @@ explore: dim_deel_engage_companies {
     sql_on: ${assignments.assignment_id} =  ${career_frameworks.role_card_id};;
   }
 
-  join: career_leveling {
+  join: career_level {
     view_label: "Career Leveling"
     from: dim_deel_engage_career_leveling_framework
     type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_deel_engage_companies.company_id} =  ${career_level.company_id};;
+  }
+
+  join: career_leveling_assignments {
+    view_label: "Career Leveling Assignments"
+    from: dim_deel_engage_career_leveling_framework
+    type: left_outer
     relationship: many_to_one
-    sql_on: ${assignments.supplementary_assignment_id} =  ${career_leveling.role_card_level_id} AND ${assignments.assignment_type} = 'career' ;;
+    sql_on: ${assignments.supplementary_assignment_id} =  ${career_leveling_assignments.role_card_level_id} AND ${assignments.assignment_type} = 'career' ;;
   }
 
   join: competencies {
@@ -83,6 +91,15 @@ explore: dim_deel_engage_companies {
     relationship: many_to_many
     sql_on: ${assignments.assignment_id} = ${competency_assignments.role_card_id};;
   }
+
+  join: career_ai_generation {
+    view_label: "Career AI Generation"
+    from: dim_deel_engage_ai_generation_request_generations
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${career_frameworks.role_card_id} =  ${career_ai_generation.generation_id};;
+  }
+
 
   join: journeys {
     view_label: "Learning Journeys"
