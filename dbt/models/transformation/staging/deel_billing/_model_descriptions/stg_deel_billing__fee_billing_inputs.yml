@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: stg_deel_billing__fee_billing_inputs
+    config:
+      group: payments
+    description:  |
+
+      Staging table storing all fee billing inputs for invoicing.
+
+    columns:
+      - name: fee_billing_input_id
+        description: |
+          {{ doc("stg_deel_billing__fee_billing_inputs__fee_billing_input_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: fee_billing_invoice_id
+        description: |
+          {{ doc("stg_deel_billing__fee_billing_inputs__fee_billing_invoice_id") }}
+
+      - name: fee_billing_period_id
+        description: |
+          {{ doc("stg_deel_billing__fee_billing_inputs__fee_billing_period_id") }}
+
+      - name: idempotency_key
+        description: |
+          {{ doc("stg_deel_billing__fee_billing_inputs__idempotency_key") }}
+
+      - name: input_type
+        description: |
+          {{ doc("stg_deel_billing__fee_billing_inputs__input_type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_billing__fee_billing_inputs__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_billing__fee_billing_inputs__updated_at") }}
