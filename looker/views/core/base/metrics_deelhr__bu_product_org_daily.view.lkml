@@ -371,6 +371,7 @@ view: metrics_deelhr__bu_product_org_daily {
     sql: ${TABLE}.count_active_workers_gp;;
     description: "How many active gp workers the org has on date"
   }
+
   dimension: count_time_off_recipients_last_6_months_eor {
     type: number
     sql: ${TABLE}.count_recipients_last_6_months_eor ;;
@@ -391,48 +392,56 @@ view: metrics_deelhr__bu_product_org_daily {
     sql: ${TABLE}.count_demographic_fields_enabled_to_date ;;
     description: "How many different demographic fields has the org enabled up to date"
   }
+
   dimension: count_demographic_fields_disabled_to_date {
     type: number
     group_label: "Deel HR Dimensions"
     sql: ${TABLE}.count_demographic_fields_disabled_to_date ;;
     description: "How many different demographic fields has the org manually disabled up to date"
   }
+
   dimension: count_demographic_fields_filled_on_date {
     type: number
     group_label: "Deel HR Dimensions"
     sql: ${TABLE}.count_demographic_fields_filled_on_date ;;
     description: "How many different demographic fields has the org enabled on said date"
   }
+
   dimension: count_demographic_fields_filled_to_date {
     type: number
     group_label: "Deel HR Dimensions"
     sql: ${TABLE}.count_demographic_fields_filled_to_date ;;
     description: "Count of demographic fields filled up to date"
   }
+
   dimension: count_workers_eligible_for_demographic_fields {
     type: number
     group_label: "Deel HR Dimensions"
     sql: ${TABLE}.count_workers_eligible_for_demographic_fields ;;
     description: "Count of workers that were eligible to fill the fields on said date for that org. Workers counted once per demographic field"
   }
+
   dimension: count_gender_fields_filled_to_date {
     type: number
     group_label: "Deel HR Dimensions"
     sql: ${TABLE}.count_gender_fields_filled_to_date ;;
     description: "Count of gender fields filled up to date"
   }
+
   dimension: count_workers_eligible_for_gender_field {
     type: number
     group_label: "Deel HR Dimensions"
     sql: ${TABLE}.count_workers_eligible_for_gender_field ;;
     description: "Count of workers that were eligible to fill the gender field on said date for that org"
   }
+
   dimension: count_ethnicity_fields_filled_to_date {
     type: number
     group_label: "Deel HR Dimensions"
     sql: ${TABLE}.count_ethnicity_fields_filled_to_date ;;
     description: "Count of ethnicity fields filled up to date"
   }
+
   dimension: count_workers_eligible_for_ethnicity_field {
     type: number
     group_label: "Deel HR Dimensions"
@@ -446,12 +455,12 @@ view: metrics_deelhr__bu_product_org_daily {
     sql: ${TABLE}.count_time_off_policies_created_to_date ;;
     description: "Cumulative count of Time Off policies"
   }
+
   dimension: count_time_off_policies_assigned_to_date {
     type: number
     group_label: "Deel HR Dimensions"
     sql: ${TABLE}.count_time_off_policies_assigned_to_date ;;
     description: "Cumulative count of Time Off policies that are assigned to any worker"
-
   }
 
   dimension: daily_sum_features_used {
@@ -459,14 +468,34 @@ view: metrics_deelhr__bu_product_org_daily {
     group_label: "Deel HR Dimensions"
     sql: ${TABLE}.daily_sum_features_used ;;
     description: "Total count of features used by an organization on the date"
-
   }
+
   dimension: sum_features_used_28d {
     type: number
     group_label: "Deel HR Dimensions"
     sql: ${TABLE}.sum_features_used_28d ;;
     description: "Total count of features used by an organization on a single day, summed over the previous 28 days."
+  }
 
+  dimension: has_setup_moment_on_date {
+    type: yesno
+    group_label: "Activation moments"
+    sql: ${TABLE}.has_setup_moment_on_date ;;
+    description: "The organization has Setup moment achieved on the reporting date"
+  }
+
+  dimension: has_aha_moment_on_date {
+    type: yesno
+    group_label: "Activation moments"
+    sql: ${TABLE}.has_aha_moment_on_date ;;
+    description: "The organization has Aha moment achieved on the reporting date"
+  }
+
+  dimension: has_habit_moment_on_date {
+    type: yesno
+    group_label: "Activation moments"
+    sql: ${TABLE}.has_habit_moment_on_date ;;
+    description: "The organization has Habit moment achieved on the reporting date"
   }
 
 #}

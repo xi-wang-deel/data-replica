@@ -497,4 +497,25 @@ measure: sum_time_off_recipients_last_6_months_eor_gp {
     sql: case when ${count_time_off_policies_assigned_to_date} > 0 then ${organization_id} end;;
   }
 
+  measure: organizations_with_setup_moment {
+    group_label: "Activation Metrics"
+    description: "Count of Organizations with Setup moment achieved on the reporting date"
+    type: count_distinct
+    sql: case when ${has_setup_moment_on_date} = 'yes' then ${organization_id} end;;
+  }
+
+  measure: organizations_with_aha_moment {
+    group_label: "Activation Metrics"
+    description: "Count of Organizations with Aha moment achieved on the reporting date"
+    type: count_distinct
+    sql: case when ${has_aha_moment_on_date} = 'yes' then ${organization_id} end;;
+  }
+
+  measure: organizations_with_Habit_moment {
+    group_label: "Activation Metrics"
+    description: "Count of Organizations with Habit moment achieved on the reporting date"
+    type: count_distinct
+    sql: case when ${has_habit_moment_on_date} = 'yes' then ${organization_id} end;;
+  }
+
 }
