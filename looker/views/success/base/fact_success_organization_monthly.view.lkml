@@ -74,11 +74,32 @@ view: fact_success_organization_monthly {
     description: "A flag for organizations which have not generated more than 500 USD in a single month (relevant for churn)"
   }
 
+  dimension: is_active_start_of_month {
+    group_label: "Organization Flags"
+    type: yesno
+    sql: ${TABLE}.is_active_start_of_month ;;
+    description: "A flag that determines whether or not the organization was active at the beginning of the reporting month."
+  }
+
   dimension: is_active_end_of_month {
     group_label: "Organization Flags"
     type: yesno
     sql: ${TABLE}.is_active_end_of_month ;;
     description: "A flag that determines whether or not the organization was active at the end of the reporting month."
+  }
+
+  dimension: is_churning_end_of_month {
+    group_label: "Organization Flags"
+    type: yesno
+    sql: ${TABLE}.is_churning_end_of_month ;;
+    description: "A flag for organizations which are churning in the reporting month (completes their second month without SaaS revenue)."
+  }
+
+  dimension: is_churned_end_of_month {
+    group_label: "Organization Flags"
+    type: yesno
+    sql: ${TABLE}.is_churned_end_of_month ;;
+    description: "A flag for organizations which are already churned in the reporting month (have spent more than 2 months without SaaS revenue)."
   }
 
   dimension: is_at_risk {
@@ -206,7 +227,14 @@ view: fact_success_organization_monthly {
     group_label: "Organization Dimensions"
     type: string
     sql: ${TABLE}.client_engagement_status ;;
-    description: "The engagement status of the organization in the reporting date."
+    description: "The engagement status of the organization in the Reporting Month."
+  }
+
+  dimension: client_engagement_status_2m {
+    group_label: "Organization Dimensions"
+    type: string
+    sql: ${TABLE}.client_engagement_status_2m ;;
+    description: "The engagement status of the organization 2 months prior to the Reporting Month."
   }
 
   dimension: csm_engagement_framework_status {
@@ -216,11 +244,27 @@ view: fact_success_organization_monthly {
     description: "Classifies the Client's engagement level into a the CSM Engagement Framework categories to be used as an evaluation of CSM's portfolio concentration."
   }
 
+  dimension: csm_engagement_framework_status_2m {
+    group_label: "Organization Dimensions"
+    type: string
+    sql: ${TABLE}.csm_engagement_framework_status_2m ;;
+    description: "Classifies the Client's engagement level into a the CSM Engagement Framework categories to be used as an evaluation of CSM's portfolio concentration, 2 months prior to the Reporting Month."
+  }
+
   dimension: engagement_strength {
     group_label: "Organization Dimensions"
     type: string
     sql: ${TABLE}.engagement_strength ;;
     description: "Classification of the level of engagement strength for each Organization between 'Disengaged', 'Low Engagement', 'High Engagement' and 'Slack Engagement'."
+    hidden: yes
+  }
+
+  dimension: engagement_strength_2m {
+    group_label: "Organization Dimensions"
+    type: string
+    sql: ${TABLE}.engagement_strength_2m ;;
+    description: "Classification of the level of engagement strength for each Organization between 'Disengaged', 'Low Engagement', 'High Engagement' and 'Slack Engagement', 2 months prior to the Reporting Month."
+    hidden: yes
   }
 
   dimension: csm_client_segment_current {
@@ -272,18 +316,60 @@ view: fact_success_organization_monthly {
     description: "Name of the manager of the CSM assigned to the organization at the reporting date."
   }
 
+  dimension: revenue_usd {
+    group_label: "Organization Metrics"
+    type: number
+    sql: ${TABLE}.revenue_usd ;;
+    description: "Organization's revenue (USD) in the Reporting Month."
+  }
+
   dimension: revenue_usd_0m {
     group_label: "Organization Metrics"
     type: number
     sql: ${TABLE}.revenue_usd_0m ;;
-    description: ""
+    description: "Total revenue at the Reporting Month, only for organizations that had revenue 12 months before the Reporting Month."
+  }
+
+  dimension: revenue_usd_1m {
+    group_label: "Organization Metrics"
+    type: number
+    sql: ${TABLE}.revenue_usd_1m ;;
+    description: "Organization's revenue (USD) in the previous month."
+  }
+
+  dimension: revenue_usd_12m {
+    group_label: "Organization Metrics"
+    type: number
+    sql: ${TABLE}.revenue_usd_12m ;;
+    description: "Organization's revenue (USD) in the 12th prior month."
+  }
+
+  dimension: saas_revenue_usd {
+    group_label: "Organization Metrics"
+    type: number
+    sql: ${TABLE}.saas_revenue_usd ;;
+    description: "Organization's SaaS revenue (USD) in the Reporting Month."
   }
 
   dimension: saas_revenue_usd_0m {
     group_label: "Organization Metrics"
     type: number
     sql: ${TABLE}.saas_revenue_usd_0m ;;
-    description: ""
+    description: "SaaS revenue at the Reporting Month, only for organizations that had revenue 12 months before the Reporting Month."
+  }
+
+  dimension: saas_revenue_usd_1m {
+    group_label: "Organization Metrics"
+    type: number
+    sql: ${TABLE}.saas_revenue_usd_1m ;;
+    description: "Organization's SaaS revenue (USD) in the previous month."
+  }
+
+  dimension: saas_revenue_usd_12m {
+    group_label: "Organization Metrics"
+    type: number
+    sql: ${TABLE}.saas_revenue_usd_12m ;;
+    description: "Organization's SaaS revenue (USD) in the 12th prior month."
   }
 
   dimension: mrr_at_risk_mom {
@@ -335,34 +421,6 @@ view: fact_success_organization_monthly {
     description: "MRR regained from won-back organizations/products, compared to the previous month."
   }
 
-  dimension: revenue_usd_m1 {
-    group_label: "Organization Metrics"
-    type: number
-    sql: ${TABLE}.revenue_usd_m1 ;;
-    description: "Organization's revenue (USD) in the previous month."
-  }
-
-  dimension: revenue_usd_m12 {
-    group_label: "Organization Metrics"
-    type: number
-    sql: ${TABLE}.revenue_usd_m12 ;;
-    description: "Organization's revenue (USD) in the 12th prior month."
-  }
-
-  dimension: saas_revenue_usd_m1 {
-    group_label: "Organization Metrics"
-    type: number
-    sql: ${TABLE}.saas_revenue_usd_m1 ;;
-    description: "Organization's SaaS revenue (USD) in the previous month."
-  }
-
-  dimension: saas_revenue_usd_m12 {
-    group_label: "Organization Metrics"
-    type: number
-    sql: ${TABLE}.saas_revenue_usd_m12 ;;
-    description: "Organization's SaaS revenue (USD) in the 12th prior month."
-  }
-
   dimension: engagement_window_length {
     group_label: "Organization Metrics"
     type: number
@@ -382,6 +440,20 @@ view: fact_success_organization_monthly {
     type: number
     sql: ${TABLE}.days_since_last_non_email_activity ;;
     description: "Number of days between the the engagement qualifying activity recorded in Gainsight that is not of type 'Email', before the reporting date."
+  }
+
+  dimension: data_score {
+    group_label: "Organization Metrics"
+    type: number
+    sql: ${TABLE}.data_score ;;
+    description: "Score for tech stack data availability and accuracy (1 point for each of the 5 tech stack fields, if correctly filled in)."
+  }
+
+  dimension: risk_score {
+    group_label: "Organization Metrics"
+    type: number
+    sql: ${TABLE}.risk_score ;;
+    description: "Score for (lack of) churn risk (1 point for each of the 4 tech stack fields (ATS field is not included in the Risk Score), if they are not one of the main competitors)."
   }
 
   dimension: total_golden_points {

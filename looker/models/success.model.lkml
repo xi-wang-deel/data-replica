@@ -185,6 +185,12 @@ explore: cs_tech_stack {
   label: "[IN DEVELOPMENT] CS Tech Stack"
   description: "Note: Using fields from views with the warning sign (⚠️) may impact the accuracy of certain metrics. Please avoid using fields from this view."
   view_label: ">> 1.0. CS Tech Stack"
+  join: dim_organization {
+    view_label: "1.1. Dim Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${cs_tech_stack.organization_id} = ${dim_organization.organization_id} ;;
+  }
 }
 
 explore: cs_workforce_management {
