@@ -817,7 +817,7 @@
 - name: payroll_calendar_health_checks
   owner: payroll
   type: send_query_results
-  schedule_interval: '@daily'
+  schedule_interval: '0 9 20 * *'
   channel: C08E1F4U0RW
   message: |
     :loudspeaker: Action Required: Fix Non-Compliant Payroll Calendars :rotating_light:
