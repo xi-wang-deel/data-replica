@@ -1,4 +1,4 @@
--- int_order_form_products_monthly
+-- int_order_form_products_monthly.sql
 {{ config(
     materialized = 'table',
     schema = 'sales',

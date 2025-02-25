@@ -22,7 +22,7 @@ with final as (
         status,
         billing_frequency,
         sync_reference,
-        superseding_sync_reference,
+        trim(superseding_sync_reference, ' ,') as superseding_sync_reference,
         creation_method,
 
         -- Numerics

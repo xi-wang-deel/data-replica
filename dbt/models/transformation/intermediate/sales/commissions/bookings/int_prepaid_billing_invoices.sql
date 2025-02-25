@@ -1,4 +1,4 @@
--- int_prepaid_billing_invoices
+-- int_prepaid_billing_invoices.sql
 {{ config(
     materialized = 'table',
     schema = 'sales',

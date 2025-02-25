@@ -1,4 +1,4 @@
--- int_order_forms
+-- int_order_forms.sql
 {{ config(
     materialized = 'table',
     schema = 'sales',

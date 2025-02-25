@@ -1,4 +1,4 @@
--- int_sales_crediting_bookings_live
+-- int_sales_crediting_bookings_live.sql
 {{ config(
     materialized = 'table',
     schema = 'sales',

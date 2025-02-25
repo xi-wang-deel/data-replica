@@ -76,11 +76,15 @@ sfdc_sign_date as ( -- Gets the signature date - Uses daily snapshots for fallba
 ),
 
 superseded_opp_ids as (
-    select distinct superseding_sync_reference as opportunity_id
-    from prepaid_billing_client_contracts
+    select distinct
+        trim(s.value) as superseded_opportunity_id,
+        true as is_superseded
+    from prepaid_billing_client_contracts as c,
+        lateral flatten(input => split(c.superseding_sync_reference, ',')) as s
     where
-        is_superseding
-        and superseding_sync_reference != sync_reference
+        c.is_superseding
+        and c.sync_reference != superseded_opportunity_id
+        and superseded_opportunity_id != ''
 ),
 
 
@@ -421,7 +425,7 @@ sfdc_of_line_items as (
             )
         )
         -- exclude superseded
-        and not exists (select 1 from superseded_opp_ids as s where s.opportunity_id = oli.opportunity_id)
+        and not exists (select 1 from superseded_opp_ids as s where s.superseded_opportunity_id = oli.opportunity_id)
         -- exclude if salesforce only (unsynced) and it would have matched a terminated admin contract
         -- TODO: revisit this exclusion
         and iff(
@@ -436,11 +440,14 @@ union_sources as (
     union
     -- avoid double counting: exclude admin contracts if it's already synced,
     -- and exclude if the org has a Salesforce-only OFs
+    -- and exclude synced line items
+    -- and exclude superseded order forms
     select * from admin_of_line_items as a
     where
         not exists (select 1 from sfdc_of_line_items as s where s.prepaid_contract_id = a.prepaid_contract_id)
         and not exists (select 1 from sfdc_of_line_items as s where s.sync_status = 'Salesforce only' and s.organization_id = a.organization_id)
         and a.sync_status != 'Synced'
+        and not exists (select 1 from superseded_opp_ids as s where s.superseded_opportunity_id = a.opportunity_id)
 ),
 
 /*=============================================CALCULATE METRICS============================================*/
