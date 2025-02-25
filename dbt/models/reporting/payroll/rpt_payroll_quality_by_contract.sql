@@ -312,7 +312,8 @@ va_agg as (
     select
         pp.payroll_event_id,
         pp.contract_id,
-        count(distinct case when va.variance_created_at > pc.first_payroll_approved_at then g2n_report_item_id end) as count_variances_post_approval
+        count(distinct case when va.variance_created_at > pc.first_payroll_approved_at then va.g2n_report_item_id end)
+            as count_variances_post_approval
 
     from {{ ref('fact_payroll_processing') }} as pp
         left join variances as va
@@ -355,7 +356,8 @@ quality_join as (
             when pp.expected_payslips_published_date is null then 'missing_calendar'
             when date_trunc(day, pp.last_payslip_published_at) <= pp.expected_payslips_published_date then 'on_time'
             when date_trunc(day, pp.last_payslip_published_at) > pp.expected_payslips_published_date then 'late'
-            when pp.last_payslip_published_at is null then 'overdue'
+            when pp.last_payslip_published_at is null and pp.expected_payslips_published_date < current_date() then 'overdue'
+            when pp.expected_payslips_published_date > current_date() then 'due_later'
         end as payslip_publishing_status,
         case
             when pc.expected_pay_date is null then 'missing_calendar'
