@@ -1,9 +1,7 @@
 import logging
 from datetime import datetime, timedelta
-from functools import partial
 
 from airflow.decorators import dag, task
-from airflow.exceptions import AirflowSkipException
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 from applications.salesforce.ingest_salesforce.salesforce_config import MODELS_CONFIG
 from dag_owners.owners import get_owner
@@ -23,7 +21,6 @@ default_args = {
     "on_failure_callback": slack.send_dag_failure_alert,
     "retries": 2,
     "params": {
-        "salesforce_objects": [obj for obj in MODELS_CONFIG.keys()],
         "full_refresh": False,
     },
     "retry_delay": timedelta(minutes=1),
@@ -31,78 +28,66 @@ default_args = {
 }
 
 
-def skip_task(sf_object, context):
-    if sf_object not in context["params"].get("salesforce_objects"):
-        raise AirflowSkipException(
-            f"Skipping task as {sf_object} is not in the list of models"
+for model, config in MODELS_CONFIG.items():
+    if model != "accounts_organizations_nulls":
+
+        @dag(
+            dag_id=get_current_folder_name() + "_" + str(model),  # ingest_salesforce
+            schedule_interval=config["schedule_interval"] if is_prod() else None,
+            user_defined_macros={
+                "is_prod": is_prod,
+            },
+            description="Send data from Snowflake to Salesforce",
+            catchup=False,
+            max_active_runs=1,
+            concurrency=1,
+            tags=["salesforce", "snowflake", model],
+            default_args=default_args,
+            render_template_as_native_obj=True,
+            doc_md="README.md",
         )
+        def main():
+            @task
+            def start_task():
+                """
+                Dummy task to mark the beginning of the dag
+                """
+                log.info("starting DAG run...")
 
+            create_schema = SnowflakeOperator(
+                task_id="create_schema",
+                sql="ddl/create_schema.sql",
+                snowflake_conn_id="snowflake_load_conn",
+            )
 
-@dag(
-    dag_id=get_current_folder_name(),  # ingest_salesforce
-    schedule_interval="0 */8 * * *" if is_prod() else None,
-    user_defined_macros={
-        "is_prod": is_prod,
-    },
-    description="Send data fro mSF to SDFC",
-    catchup=False,
-    max_active_runs=1,
-    concurrency=1,
-    tags=["salesforce", "snowflake", "daily"],
-    default_args=default_args,
-    render_template_as_native_obj=True,
-    doc_md="README.md",
-)
-def main():
-    @task
-    def start_task():
-        """
-        Dummy task to mark the beginning of the dag
-        """
-        log.info("starting DAG run...")
+            @task
+            def end_task():
+                """
+                Dummy task to mark the end of the dag
+                """
+                log.info("DAG run successfully.")
 
-    create_schema = SnowflakeOperator(
-        task_id="create_schema",
-        sql="ddl/create_schema.sql",
-        snowflake_conn_id="snowflake_load_conn",
-    )
+            start_task_obj = start_task()
+            end_task_obj = end_task()
 
-    @task
-    def end_task():
-        """
-        Dummy task to mark the end of the dag
-        """
-        log.info("DAG run successfully.")
+            load_salesforce = SnowflakeToSalesforceOperator(
+                task_id=f"load_salesforce_{model}",
+                model_config=config,
+                model_name=model,
+                operation=config["ingestion_type"],
+                salesforce_object=config["salesforce_object"],
+            )
 
-    start_task_obj = start_task()
-    end_task_obj = end_task()
-    accounts_organizations_nulls_task = SnowflakeToSalesforceOperator(
-        task_id="load_salesforce_accounts_organizations_nulls",
-        model_config=MODELS_CONFIG["accounts_organizations_nulls"],
-        model_name="accounts_organizations_nulls",
-        operation="upsert",
-        salesforce_object="Account",
-        pre_execute=partial(skip_task, "accounts_organizations_nulls"),
-    )
-    for model, config in MODELS_CONFIG.items():
-        if model == "accounts_organizations_nulls":
-            continue
-        load_salesforce = SnowflakeToSalesforceOperator(
-            task_id=f"load_salesforce_{model}",
-            model_config=config,
-            model_name=model,
-            operation=config["ingestion_type"],
-            salesforce_object=config["salesforce_object"],
-            pre_execute=partial(skip_task, model),
-        )
+            if model == "accounts_organizations":
+                accounts_organizations_nulls_task = SnowflakeToSalesforceOperator(
+                    task_id="load_salesforce_accounts_organizations_nulls",
+                    model_config=MODELS_CONFIG["accounts_organizations_nulls"],
+                    model_name="accounts_organizations_nulls",
+                    operation="upsert",
+                    salesforce_object="Account",
+                )
+                create_schema >> accounts_organizations_nulls_task >> load_salesforce
 
-        (
-            start_task_obj
-            >> create_schema
-            >> accounts_organizations_nulls_task
-            >> load_salesforce
-            >> end_task_obj
-        )
+            (start_task_obj >> create_schema >> load_salesforce >> end_task_obj)
 
-
-main()
+        main()

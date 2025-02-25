@@ -6,5 +6,4 @@ This Airflow DAG is designed to ingest data from Snowflake into Salesforce. The 
 
 ### Custom Parameters
 
-- `salesforce_objects`: The name of the Salesforce object to ingest (e.g., `Account`, `Legal_entities`).
 - `full_refresh`: Default is False, Enable it to do full refresh.

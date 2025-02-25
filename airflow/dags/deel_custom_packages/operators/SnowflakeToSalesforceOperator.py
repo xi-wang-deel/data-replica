@@ -2,6 +2,8 @@ import csv
 import json
 import logging
 import time
+import random
+import string
 from copy import deepcopy
 from datetime import datetime
 from io import StringIO
@@ -14,6 +16,7 @@ from airflow.utils.decorators import apply_defaults
 from deel_custom_packages.utils.airflow_utils import is_prod
 from deel_custom_packages.utils.aws_utils import aws_secret
 from deel_custom_packages.utils.os_utils import OSUtils
+
 # from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.snowflake_utils import snowflake_connection
 
@@ -24,6 +27,7 @@ API_VERSION = "v62.0"
 RAW_DB = "raw" if is_prod() else "dev_raw"
 SF_ROLE = "loader" if is_prod() else "platform_developer"
 SF_WF = "loading" if is_prod() else "dev"
+SF_USER_ID = "005Vw0000041ItSIAU" if is_prod() else "005V9000006hW9FIAU"
 
 DEFAULT_EXECPTIONS_IGNORE_LIST = [
     "ENTITY_IS_DELETED:entity is deleted:--",
@@ -55,7 +59,12 @@ from @s3_salesforce_stage
 """
 
 DEBUG_QUERY = """
-select *
+select
+    '{log_transaction_id}' as Log__r____TransactionId__c,
+    concat(' Error: ' ,SF__ERROR, ' Row Record: ' ,DATA) as MESSAGE__C,
+    SF__ERROR as ExceptionMessage__c,
+    'ERROR' as LoggingLevel__c, '{sf_object_actual}' as OriginLocation__c,
+    to_varchar(run_timestamp, 'yyyy-MM-ddTHH:mm:ss.000000Z') as Timestamp__c
 from {RAW_DB}.api.salesforce_failures
 where run_id = '{run_id}'
 and SF__OBJECT = '{sf_object}'
@@ -99,6 +108,20 @@ class SnowflakeToSalesforceOperator(BaseOperator):
         self.AUTH_URL = (
             f"https://{SALESFORCE_SANDBOX}.my.salesforce.com/services/oauth2/token"
         )
+
+    def generate_random_string(self, length=36):
+        """
+        Generate a random string of specified length.
+
+        Args:
+            length (int): The length of the random string. Default is 36.
+
+        Returns:
+            str: A random string of the specified length.
+        """
+        characters = string.ascii_letters + string.digits
+        random_string = "".join(random.choice(characters) for _ in range(length))
+        return random_string
 
     def parse_variant_column(self, variant_column, columns):
         """
@@ -234,7 +257,9 @@ class SnowflakeToSalesforceOperator(BaseOperator):
         response.raise_for_status()
         return response.json()["access_token"], response.json()["instance_url"]
 
-    def create_bulk_job(self, access_token, instance_url, bulk_operation="upsert"):
+    def create_bulk_job(
+        self, access_token, instance_url, bulk_operation="upsert", object_name=None
+    ):
         """Create a Salesforce Bulk Job"""
         job_url = f"{instance_url}/services/data/{API_VERSION}/jobs/ingest/"
         headers = {
@@ -245,7 +270,7 @@ class SnowflakeToSalesforceOperator(BaseOperator):
         }
 
         payload = {
-            "object": self.salesforce_object,
+            "object": object_name if object_name else self.salesforce_object,
             "operation": bulk_operation,
             "externalIdFieldName": self.model_config["pk"],
             "contentType": "CSV",
@@ -317,7 +342,7 @@ class SnowflakeToSalesforceOperator(BaseOperator):
 
         response.raise_for_status()
         csv_content = response.text.splitlines()
-        jsonl_data = StringIO()  # Use an in-memory file to avoid creating a temp file
+        jsonl_data = StringIO()
 
         reader = csv.DictReader(csv_content)
         for row in reader:
@@ -389,6 +414,54 @@ class SnowflakeToSalesforceOperator(BaseOperator):
             log.info("Deleting existing records")
             self.upload_bulk_data(["Id"], ids, context, "delete")
 
+    def get_failed_records_logs(self, query):
+        """Get failed records logs of Salesforce from db"""
+        with snowflake_connection() as con:
+            cursor = con.cursor()
+            cursor.execute(query)
+            rows = cursor.fetchall()
+            columns = [col[0].replace("____", ".") for col in cursor.description]
+
+        result = []
+        for row in rows:
+            result.append(row)
+
+        return columns, result
+
+    def upload_error_logs_to_salesforce(
+        self, access_token, instance_url, error_logs, log_entry_object="LogEntry__c"
+    ):
+        """
+        Upload error logs to Salesforce LogEntry__c object.
+
+        Args:
+            access_token (str): Salesforce access token.
+            instance_url (str): Salesforce instance URL.
+            error_logs (list of dict): List of error log dictionaries to be sent to Salesforce.
+        """
+        for error_log in error_logs:
+            job_id = self.create_bulk_job(
+                access_token, instance_url, "insert", log_entry_object
+            )
+
+            self.upload_csv(access_token, instance_url, job_id, error_log)
+
+            self.close_bulk_job(access_token, instance_url, job_id)
+            status, status_response = self.check_job_status(
+                access_token, instance_url, job_id
+            )
+            log.info(status_response)
+            log.info(status)
+            while status not in ["JobComplete", "Failed", "Aborted"]:
+                time.sleep(15)
+                log.info("Job status: %s, waiting for completion...", status)
+                status, status_response = self.check_job_status(
+                    access_token, instance_url, job_id
+                )
+                log.info(status_response)
+                log.info(status)
+        return job_id
+
     def upload_bulk_data(self, columns, rows, context, bulk_operation="upsert"):
         # Create CSV files in chunks of 100 MB
         csv_files = self.create_csv_files(columns, rows)
@@ -396,25 +469,20 @@ class SnowflakeToSalesforceOperator(BaseOperator):
         job_ids = []
 
         for csv_file in csv_files:
-            # Authenticate with Salesforce
             access_token, instance_url = self.authenticate_salesforce()
 
-            # Create a Salesforce Bulk Job
             job_id = self.create_bulk_job(access_token, instance_url, bulk_operation)
 
             access_token, instance_url = self.authenticate_salesforce()
 
-            # Upload CSV files to Salesforce
             self.upload_csv(access_token, instance_url, job_id, csv_file)
             OSUtils.remove_file(csv_file)
 
-            # Close the Salesforce job
             self.close_bulk_job(access_token, instance_url, job_id)
             job_ids.append(job_id)
 
         for job_id in job_ids:
             access_token, instance_url = self.authenticate_salesforce()
-            # Check job status
             status, status_response = self.check_job_status(
                 access_token, instance_url, job_id
             )
@@ -432,30 +500,7 @@ class SnowflakeToSalesforceOperator(BaseOperator):
                 log.info("Salesforce job completed successfully.")
 
                 if failed_records != 0:
-                    log.info("Sending slack notification because some records failed.")
-                    pattern = self.get_failed_records(
-                        access_token, instance_url, job_id
-                    )
-                    self.load_failed_records_to_snowflake(pattern)
-                    query = DEBUG_QUERY.format(
-                        run_id=self.run_id,
-                        sf_object=self.salesforce_object + "_" + self.model_name,
-                        RAW_DB=RAW_DB,
-                        exceptions=", ".join(
-                            [f"'{item}'" for item in DEFAULT_EXECPTIONS_IGNORE_LIST]
-                        ),
-                    )
-                    log.info(query)
-                    slack_message = (
-                        f"*{failed_records} records failed* to be inserted into Salesforce\n"
-                        f"*Object:* {self.salesforce_object}\n"
-                        f"*Debug Query:* ```{query}"
-                    )
-                    log.info(slack_message)
-                    # slack.send_message(
-                    #     message=slack_message,
-                    #     context=context,
-                    # )
+                    self.log_and_notify_failed_records(job_id, failed_records)
 
             else:
                 error_message = f"""Salesforce job failed with status: {status}
@@ -463,6 +508,51 @@ class SnowflakeToSalesforceOperator(BaseOperator):
                     and numberRecordsFailed: {failed_records}"""
                 log.error(error_message)
                 raise AirflowFailException(error_message)
+
+    def log_and_notify_failed_records(self, job_id, failed_records):
+        log.info("Sending slack notification because some records failed.")
+        access_token, instance_url = self.authenticate_salesforce()
+        pattern = self.get_failed_records(access_token, instance_url, job_id)
+        self.load_failed_records_to_snowflake(pattern)
+        transaction_id = self.generate_random_string()
+        query = DEBUG_QUERY.format(
+            run_id=self.run_id,
+            sf_object=self.salesforce_object + "_" + self.model_name,
+            sf_object_actual=self.model_name,
+            log_transaction_id=transaction_id,
+            RAW_DB=RAW_DB,
+            user_id=SF_USER_ID,
+            exceptions=", ".join(
+                [f"'{item}'" for item in DEFAULT_EXECPTIONS_IGNORE_LIST]
+            ),
+        )
+        log.info(query)
+        slack_message = (
+            f"*{failed_records} records failed* to be inserted into Salesforce\n"
+            f"*Object:* {self.salesforce_object}\n"
+            f"*Debug Query:* ```{query}"
+        )
+        log.info(slack_message)
+        # slack.send_message(
+        #     message=slack_message,
+        #     context=context,
+        # )
+        # this is to create a main log__c entry
+        csv_files = self.create_csv_files(
+            ["TransactionId__c", "LoggedBy__c"],
+            [[transaction_id, SF_USER_ID]],
+        )
+        access_token, instance_url = self.authenticate_salesforce()
+        job_id = self.upload_error_logs_to_salesforce(
+            access_token, instance_url, csv_files, "Log__c"
+        )
+        # this is to create a subsequent child log entries
+        columns, rows = self.get_failed_records_logs(query)
+        csv_files = self.create_csv_files(columns, rows)
+        access_token, instance_url = self.authenticate_salesforce()
+        job_id = self.upload_error_logs_to_salesforce(
+            access_token, instance_url, csv_files
+        )
 
     def execute(self, context):
 
