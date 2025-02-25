@@ -2,25 +2,24 @@ import logging
 import os
 import json
 from datetime import datetime
-from airflow import AirflowException
+from airflow.exceptions import AirflowSkipException
 from airflow.models import Variable, SkipMixin
 from airflow.models.baseoperator import BaseOperator
+from deel_custom_packages.hooks.speedcurve import SpeedcurveHook
 from deel_custom_packages.utils.snowflake_utils import get_table_column_names, get_last_updated_at, add_column
-from deel_custom_packages.utils.aws_utils import S3Interface, Secrets, prep_copy_file
-from deel_custom_packages.utils.airflow_utils import make_request, write_dict_csv
+from deel_custom_packages.utils.aws_utils import S3Interface, prep_copy_file
+from deel_custom_packages.utils.airflow_utils import write_dict_csv
 
 
 class SpeedCurveApiOperator(BaseOperator, SkipMixin):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
-        self.base_url = "https://api.speedcurve.com/v1/urls/{url_id}?days={days}"
         self.db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
         self.schema = "api"
         self.table_name = "speedcurve"
         self.existing_columns = []
         self.missing_columns = []
         self.URL_IDS = Variable.get("speedcurve_urls").split(",")
-        self.API_TOKEN = Secrets.get_secret("SPEEDCURVE_AUTH_HEADER")
 
     def _get_data(self):
         last_date = get_last_updated_at(self.db, self.schema, self.table_name, "day")
@@ -31,21 +30,10 @@ class SpeedCurveApiOperator(BaseOperator, SkipMixin):
                 datetime.utcnow().date()
                 - datetime.strptime(last_date, "%Y-%m-%d").date()
             ).days
-        logging.info(f"Last date: {last_date}, Going back {days} days")
+        params = {"days": days}
         for url_id in self.URL_IDS:
-            logging.info(f"Getting data from API for url_id: {url_id}")
-            url = self.base_url.format(url_id=url_id, days=days)
-            headers = {
-                "accept": "application/json",
-                "authorization": f"{self.API_TOKEN}",
-            }
-            response = make_request(url, headers)
-            if response.status_code != 200:
-                logging.error(f"ERROR IN THE API! STATUS CODE: {response.status_code}")
-                logging.error(f"RESPONSE: {response.text}")
-                raise AirflowException(f"Error in SpeedCurve the API: {response.text}")
-            logging.info(url)
-        return response.json()
+            endpoint = f"/v1/urls/{url_id}"
+            return self.hook.get(endpoint=endpoint, params=params)
 
     def _stage_data(self, data):
         """Stores data in S3 and returns COPY INTO SQL statements"""
@@ -64,7 +52,7 @@ class SpeedCurveApiOperator(BaseOperator, SkipMixin):
         ]
         # if there's no new data we want to the dag complete gracefully
         if not final_data:
-            return {}
+            raise AirflowSkipException("No new data to insert, skipping downstream tasks")
 
         csv_headers = list({key for dat in final_data for key in dat.keys()})
 
@@ -87,6 +75,7 @@ class SpeedCurveApiOperator(BaseOperator, SkipMixin):
         return {"headers": csv_headers, "rows": final_data}
 
     def execute(self, context: dict):
+        self.hook = SpeedcurveHook(**context)
         raw_data = self._get_data()
         final_data = self._transform(raw_data)
         if not final_data:
