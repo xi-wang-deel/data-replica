@@ -999,14 +999,14 @@ view: fact_invoices {
   set: detail {
     fields: [
       invoice_id,
-      issued_date,
       admin_dash_link,
       due_date,
+      netx_type,
+      issued_date,
       money_received_date,
       paid_date,
       type,
       status,
-      receivable_status,
       amount_usd]
   }
 
