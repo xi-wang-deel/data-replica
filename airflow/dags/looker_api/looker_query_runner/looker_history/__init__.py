@@ -57,11 +57,12 @@ def looker_history_dag():
 
     @task(multiple_outputs=True)
     def get_data_and_load_to_s3(**context):
-
+        TIMEOUT = 900
         table_name = "looker_history"
         func_kwargs = {
             "result_format": "csv",
             "limit": -1,
+            "transport_options": {"timeout": TIMEOUT},
         }
         func = "run_inline_query"
 
