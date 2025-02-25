@@ -5055,6 +5055,48 @@ view: dim_eor_contracts {
     sql: ${TABLE}.is_enrolled_to_meal_voucher_benefit ;;
   }
 
+  dimension: is_healthcare_benefit_mandatory {
+    type: yesno
+    group_label: "Benefit Info"
+    description: "Flag (T/F) indicating if healthcare benefit is mandatory for the employee"
+    sql: ${TABLE}.is_healthcare_benefit_mandatory ;;
+  }
+
+  dimension: is_life_benefit_mandatory {
+    type: yesno
+    group_label: "Benefit Info"
+    description: "Flag (T/F) indicating if life insurance benefit is mandatory for the employee"
+    sql: ${TABLE}.is_life_benefit_mandatory ;;
+  }
+
+  dimension: is_pension_benefit_mandatory {
+    type: yesno
+    group_label: "Benefit Info"
+    description: "Flag (T/F) indicating if pension benefit is mandatory for the employee"
+    sql: ${TABLE}.is_pension_benefit_mandatory ;;
+  }
+
+  dimension: is_meal_voucher_benefit_mandatory {
+    type: yesno
+    group_label: "Benefit Info"
+    description: "Flag (T/F) indicating if meal voucher benefit is mandatory for the employee"
+    sql: ${TABLE}.is_meal_voucher_benefit_mandatory ;;
+  }
+
+  dimension: is_fertility_benefit_mandatory {
+    type: yesno
+    group_label: "Benefit Info"
+    description: "Flag (T/F) indicating if fertility benefit is mandatory for the employee"
+    sql: ${TABLE}.is_fertility_benefit_mandatory ;;
+  }
+
+  dimension: is_mental_health_benefit_mandatory {
+    type: yesno
+    group_label: "Benefit Info"
+    description: "Flag (T/F) indicating if mental health benefit is mandatory for the employee"
+    sql: ${TABLE}.is_mental_health_benefit_mandatory ;;
+  }
+
   dimension: eor_internal_name {
     type: string
     group_label: "EOR Entity details"
