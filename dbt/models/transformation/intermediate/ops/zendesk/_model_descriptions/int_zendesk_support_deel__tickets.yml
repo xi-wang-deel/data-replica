@@ -676,6 +676,14 @@ models:
         description: |
           {{ doc("zendesk_support_deel_tickets__is_the_employee_client_flagging_a_delay_or_error_on_a_payslip_or_payment") }}
 
+      - name: what_is_the_issue_about_techops
+        description: |
+          {{ doc("zendesk_support_deel_tickets__what_is_the_issue_about_techops") }}
+
+      - name: od_article_efficiency
+        description: |
+          {{ doc("zendesk_support_deel_tickets__od_article_efficiency") }}
+
       - name: is_the_relevant_information_available_in_open_deel
         description: |
           {{ doc("zendesk_support_deel_tickets__is_the_relevant_information_available_in_open_deel") }}

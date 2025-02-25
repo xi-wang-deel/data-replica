@@ -175,6 +175,8 @@ final as (
         t.agent_feedback,
         t.timezone,
         t.was_manager_involved,
+        t.what_is_the_issue_about_techops,
+        t.od_article_efficiency,
         t.is_there_a_relevant_open_deel_article,
         t.is_the_relevant_information_available_in_open_deel,
         t.would_you_suggest_adding_it_in_open_deel,

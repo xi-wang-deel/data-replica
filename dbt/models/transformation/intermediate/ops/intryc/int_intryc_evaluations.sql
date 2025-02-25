@@ -17,6 +17,11 @@ zd_users as (--CTE to get users details
     from {{ ref('int_zendesk_support_deel__users') }}
 ),
 
+zd_tickets as (--CTE to get ticket details
+    select *
+    from {{ ref('int_zendesk_support_deel__tickets') }}
+),
+
 evaluations_general_feedback as ( -- CTE to get intryc evaluations general feedback
     select
         evaluation_id,
@@ -80,7 +85,8 @@ final as (
         -- Timestamps
         ev.created_at,
         ev.updated_at,
-        ev.completed_at
+        ev.completed_at,
+        zt.solved_at as zd_ticket_solved_at
 
     -- Semi-structured data
 
@@ -90,6 +96,8 @@ final as (
             on ev.reviewee_email = zdu.email
         left join evaluations_general_feedback as egf
             on ev.evaluation_id = egf.evaluation_id
+        left join zd_tickets as zt
+            on ev.zendesk_ticket_id = zt.ticket_id
 )
 
 select *

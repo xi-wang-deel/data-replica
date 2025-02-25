@@ -3140,6 +3140,13 @@ Source: JIRA - customfield_16812 -
 Business Owner: marina.lima@deel.com
 {% enddocs %}
 
+{% docs int_jira_deel_issues__customfield_14897_product_vertical_system %}
+POST Project: -  Product vertical (system)
+label: Product vertical (system).
+Source: JIRA - customfield_14897 -
+Business Owner: jakub.lupa@deel.com
+{% enddocs %}
+
 {% docs int_jira_deel_issues__customfield_16944_onboarding_escalations_category %}
 POST Project: -  Escalation category for issues in onboarding
 label: Onboarding - Escalations Category.
@@ -3286,6 +3293,13 @@ Service Desk: employer registration of a client entity -
 label: employer registration of a client entity
 Source: JIRA  - 'customfield_14730' - 
 Business Owner: salome.schwarz@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_18860_is_it_okr_related %}
+Service Desk: PHRIS -
+label: Is it OKR Related?
+Source: JIRA  - 'customfield_18860' -
+Business Owner: vitoria.varea@deel.com.
 {% enddocs %}
 
 {% docs int_jira_deel_issues__global_mobility_quarter %}

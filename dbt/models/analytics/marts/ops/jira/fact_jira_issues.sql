@@ -57,7 +57,7 @@ dim_gp_entities as (
 
 country_assignments as (
     select
-        country_name,
+        iff(country_name = 'Bolivia, Plurinational State of', 'Bolivia', country_name) as country_name,
         count(distinct case when assigned_role = 'PRM' then assigned_email end) as total_prms_per_country,
         listagg(distinct case when assigned_role = 'Payroll Regional Lead' then assigned_email end, ', ') as assigned_regional_leads_list,
         listagg(distinct case when assigned_role = 'Payroll Team Lead' then assigned_email end, ', ') as assigned_team_leads_list
@@ -629,6 +629,7 @@ final as (
         issues.customfield_16783_link_to_onboarding_escalation,
         issues.customfield_16812_onboarding_timeline_update_type,
         issues.customfield_16944_onboarding_escalations_category,
+        issues.customfield_14897_product_vertical_system,
         issues.customfield_11252_domain,
         issues.customfield_10018_parent_link,
         issues.customfield_15161_request_from_which_team,
@@ -824,6 +825,7 @@ final as (
         issues.customfield_16780_onboarding_is_delay_category_confirmed,
         issues.customfield_16781_onboarding_is_delay_preventable_by_obm,
         issues.customfield_18066_gsc_is_for_specific_client,
+        issues.customfield_18860_is_it_okr_related,
         core_ops_slas.is_coreops_sla_response_breached,
         core_ops_slas.is_coreops_sla_resolution_breached,
         core_ops_slas.is_any_coreops_sla_breached,
@@ -919,7 +921,7 @@ final as (
         left join dim_gp_entities as gpe
             on ic.client_legal_entity_id = gpe.payroll_legal_entity_id
         left join country_assignments as ca
-            on issues.employment_country = ca.country_name
+            on coalesce(issues.employment_country, issues.all_countries_multiselect_3) = ca.country_name
         left join voters_list_dept as vld
             on issues.issue_id = vld.issue_id
 )

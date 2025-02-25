@@ -1080,6 +1080,7 @@ final as ( -- final to combine all CTEs
         try_to_number(aifhf.customfield_16784_onboarding_escalation_qa_final_score) as customfield_16784_onboarding_escalation_qa_final_score,
         aifhf.customfield_16812_onboarding_timeline_update_type,
         aifhf.customfield_16944_onboarding_escalations_category,
+        aifhf.customfield_14897_product_vertical_system,
 
         -----data_team_project
         aifhf.data_action_taken,
@@ -1114,7 +1115,7 @@ final as ( -- final to combine all CTEs
         aifhf.customfield_18142_other_url,
         aifhf.customfield_18152_time_required_before_automation,
         aifhf.customfield_18153_time_required_after_automation,
-        
+
         ---Other projects
         aifhf.all_countries_multiselect,
         aifhf.all_countries_multiselect_1,
@@ -1124,6 +1125,7 @@ final as ( -- final to combine all CTEs
         aifhf.all_states_multiselect_2,
         aifhf.embedded_payroll_root_cause,
         aifhf.customfield_14730_employer_registration_of_a_client_entity,
+        aifhf.customfield_18860_is_it_okr_related,
 
         --PEO fields
         aifhf.customfield_11252_domain,

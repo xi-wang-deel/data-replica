@@ -68,7 +68,8 @@ final as (
         -- Timestamps
         ev.created_at,
         ev.updated_at,
-        ev.completed_at
+        ev.completed_at,
+        ev.zd_ticket_solved_at
 
     -- Semi-structured data
 

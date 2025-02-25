@@ -147,3 +147,7 @@ models:
       - name: evaluation_other_question_comment
         description: |
           {{ doc("int_intryc_evaluations__evaluation_other_question_comment") }}
+
+      - name: zd_ticket_solved_at
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__solved_at") }}

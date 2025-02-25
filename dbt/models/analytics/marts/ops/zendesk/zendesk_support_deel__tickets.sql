@@ -271,6 +271,8 @@ select
     t.why_sla_missed,
     t.how_easy_difficult_was_this_to_handle,
     t.agent_feedback,
+    t.what_is_the_issue_about_techops,
+    t.od_article_efficiency,
     t.is_there_a_relevant_open_deel_article,
     t.is_the_relevant_information_available_in_open_deel,
     t.would_you_suggest_adding_it_in_open_deel,

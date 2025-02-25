@@ -335,6 +335,22 @@ view: fact_intryc_evaluations {
     description: "Timestamp indicating when the evaluation was completed. This field helps in tracking the completion time of the evaluation process."
   }
 
+  dimension_group: zd_ticket_solved_at {
+    label: "ZD Solved"
+    group_label: "2 - ZD Ticket Solved At Timeframes"
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.zd_ticket_solved_at ;;
+    description: "Timestamp indicating when the ZD ticket was created. This field helps in tracking the time between the ticket was closed and the QA started."
+  }
+
 #}
 
 }

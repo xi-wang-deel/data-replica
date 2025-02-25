@@ -545,3 +545,27 @@ duplicate_or_obsolete
 rapid_support_false_positive
 team_is_on_jira
 {% enddocs %}
+
+{% docs zendesk_support_deel_tickets__od_article_efficiency %}
+### Possible Values  
+- `od_article_information_complete`  
+- `od_article_information_incomplete/outdated`  
+- `od_article_information_not_found_in_opendeel`  
+- `od_article_l2_process___escalation_required`  
+
+### Usage  
+This field is used for **OKR Tracking** to ensure that **> 80% of KB Articles** are linked to Zendesk tickets.
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__what_is_the_issue_about_techops %} 
+Indicates the primary reason for a TechOps-related Zendesk support ticket submitted through the TechOps form. This field captures the specific issue reported by the user, which may relate to system errors, data synchronization problems, login difficulties, or feature clarity.  
+
+Possible values:  
+- **other_techops** – A general TechOps issue that does not fit into the predefined categories.  
+- **an_error_that_was_too_difficult_for_the_client_to_understand** – A complex error that the client was unable to interpret.  
+- **a_worker_that_was_unable_to_login__only_for_sso_** – An issue where a worker was unable to log in due to Single Sign-On (SSO) authentication.  
+- **employee_profile_data_sync** – A problem related to syncing employee profile data.  
+- **feature_lacks_how_to_use_clarity** – A feature that lacks sufficient clarity on how to use it.  
+- **employee_timeoff_sync** – An issue with syncing employee time-off data.  
+- **invoice_not_syncing** – A problem where an invoice fails to sync properly.  
+{% enddocs %}

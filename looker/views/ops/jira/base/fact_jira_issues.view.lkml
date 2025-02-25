@@ -520,6 +520,16 @@ view: fact_jira_issues {
     Business Owner: rikita.parbadia@deel.com."
   }
 
+  dimension: customfield_18860_is_it_okr_related {
+    label: "Is it OKR Related?"
+    type: string
+    sql: ${TABLE}.customfield_18860_is_it_okr_related ;;
+    description: "Service Desk: PHRIS -
+    label: Is it OKR Related?
+    Source: JIRA  - 'customfield_18860' -
+    Business Owner: vitoria.varea@deel.com."
+  }
+
   dimension: oshd_level {
     label: "OSHD Level"
     type: string
@@ -4652,6 +4662,17 @@ dimension_group: sla_starting_timer{
     label:Onboarding - Timeline Update Typey.
     Source: JIRA - customfield_16812 -
     Business Owner: marina.lima@deel.com"
+  }
+
+  dimension: customfield_14897_product_vertical_system {
+    type: string
+    label: "Product vertical (system)"
+    group_label: "Issue Log - NPS"
+    sql: ${TABLE}.customfield_14897_product_vertical_system ;;
+    description: "POST Project: -  Product vertical (system)
+    label: Product vertical (system).
+    Source: JIRA - customfield_14897 -
+    Business Owner: jakub.lupa@deel.com"
   }
 
   dimension: customfield_16944_onboarding_escalations_category {

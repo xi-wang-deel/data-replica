@@ -901,6 +901,10 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__customfield_16812_onboarding_timeline_update_type") }}
 
+      - name: customfield_14897_product_vertical_system
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_14897_product_vertical_system") }}
+
       - name: customfield_16944_onboarding_escalations_category
         description: |
           {{ doc("int_jira_deel_issues__customfield_16944_onboarding_escalations_category") }}
@@ -2444,6 +2448,10 @@ models:
       - name: customfield_14730_employer_registration_of_a_client_entity
         description: |
           {{ doc("int_jira_deel_issues__customfield_14730_employer_registration_of_a_client_entity") }}
+
+      - name: customfield_18860_is_it_okr_related
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_18860_is_it_okr_related") }}
 
       - name: has_linked_dr_issues
         description: |

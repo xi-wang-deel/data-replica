@@ -42,147 +42,110 @@
   }
 
   dimension: csat_source {
-    label: "CSAT Source"
+    label: "CSAT Source Tool"
+    group_label: "0 - CSAT Details"
     type: string
     sql: ${TABLE}.csat_source ;;
     description: "Indicates the source that captured the CSAT: Zendesk, Simplesat, Cohere or Zowie."
   }
 
   dimension: csat_agent_name {
-    group_label: "CSAT Agent"
+    group_label: "1 - CSAT Agent"
     type: string
     sql: ${TABLE}.csat_agent_name ;;
     description: "Agent that recevied the csat score"
   }
 
   dimension: csat_agent_email {
-    group_label: "CSAT Agent"
+    group_label: "1 - CSAT Agent"
     type: string
     sql: ${TABLE}.csat_agent_email ;;
     description: "The email of the CSAT agent."
   }
 
   dimension: csat_agent_team_lead {
-    group_label: "CSAT Agent"
+    group_label: "1 - CSAT Agent"
     type: string
     sql: ${TABLE}.csat_agent_team_lead ;;
     description: "Team the agent belongs to in ZD"
   }
 
   dimension: csat_agent_pod {
-    group_label: "CSAT Agent"
+    group_label: "1 - CSAT Agent"
     type: string
     sql: ${TABLE}.csat_agent_pod ;;
     description: "Pod the agent belongs to in ZD"
   }
 
   dimension: csat_agent_department {
-    group_label: "CSAT Agent"
+    group_label: "1 - CSAT Agent"
     type: string
     sql: ${TABLE}.csat_agent_department ;;
     description: "Agent Org Chart Department"
   }
 
   dimension: csat_agent_direct_manager_email {
-    group_label: "CSAT Agent"
+    group_label: "1 - CSAT Agent"
     type: string
     sql: ${TABLE}.csat_agent_direct_manager_email ;;
     description: "Agent Org Chart Direct Manager Email"
   }
 
   dimension: csat_agent_direct_manager_name {
-    group_label: "CSAT Agent"
+    group_label: "1 - CSAT Agent"
     type: string
     sql: ${TABLE}.csat_agent_direct_manager_name ;;
     description: "Agent Org Chart Direct Manager Name"
   }
 
-  dimension: csat_reason {
-    group_label: "CSAT details"
-    type: string
-    sql: ${TABLE}.csat_reason ;;
-    description: "Customer field for feedback towards the reason for the score submitted"
-  }
-
-  # dimension: csat_group_assigned_name {
-  #   group_label: "CSAT Group"
-  #   type: string
-  #   sql: ${TABLE}.csat_group_assigned_name ;;
-  #   description: "Group that was assigned at the time of the CSAT score"
-  # }
-
   dimension: csat_group_assigned_category {
-    group_label: "CSAT Group"
+    label: "Group Category"
+    group_label: "0 - CSAT Details"
     type: string
     sql: ${TABLE}.csat_group_assigned_category ;;
     description: "Group category that was assigned at the time of the CSAT score"
   }
 
   dimension: csat_agent_resolution {
-    group_label: "CSAT"
+    group_label: "1 - CSAT Agent"
     type: string
     sql: ${TABLE}.csat_agent_resolution ;;
     description: "Customer field for feedback towards the agents resolution"
   }
 
-  dimension: csat_other_feedback {
-    group_label: "CSAT details"
-    type: string
-    sql: ${TABLE}.csat_other_feedback ;;
-    description: "Customer other freetext feedback they can submit"
-  }
-
-  dimension: csat_agent_csat_followup {
-    group_label: "CSAT"
-    type: string
-    sql: ${TABLE}.csat_agent_csat_followup ;;
-    description: "Customer freetext feedback"
-  }
-
   dimension: csat_answer1 {
-    group_label: "CSAT Answers"
+    label: "CSAT Feedback"
+    group_label: "0 - CSAT Details"
     type: string
     sql: ${TABLE}.csat_answer1 ;;
-    description: "Enduser First Question Answer"
-  }
-
-  dimension: csat_answer2 {
-    group_label: "CSAT Answers"
-    type: string
-    sql: ${TABLE}.csat_answer2 ;;
-    description: "Enduser Second Question Answer"
+    description: "Enduser First Question Answer to Could you please specify what aspects of your experience led to this rating?"
   }
 
   dimension: csat_additional_feedback {
-    group_label: "CSAT"
+    label: "CSAT Additional Freetext Feedback"
+    group_label: "0 - CSAT Details"
     type: string
     sql: ${TABLE}.csat_additional_feedback ;;
-    description: "Enduser Freetext Additional Feeddbackr"
-  }
-
-  dimension: csat_follow_up_answer {
-    group_label: "CSAT Answers"
-    type: string
-    sql: ${TABLE}.csat_follow_up_answer ;;
-    description: "Customers' follow-up answer given."
+    description: "Enduser Freetext Additional Feeddback to freetext question: Is there anything else you want to share with us regarding your experience with Deel and our Support Team?"
   }
 
   dimension: csat_agent_age {
-    group_label: "CSAT Agent"
+    group_label: "1 - CSAT Agent"
     type: number
     sql: ${TABLE}.csat_agent_age ;;
     description: "Months the agent has been already working in the company"
   }
 
   dimension: csat_score {
-    group_label: "CSAT Score"
+    label: "CSAT Score"
+    group_label: "0 - CSAT Details"
     type: number
     sql: ${TABLE}.csat_score ;;
     description: "Customers' csat score (1 to 5)"
   }
 
   dimension: csat_agent_cohort_flag {
-    group_label: "CSAT Agent"
+    group_label: "1 - CSAT Agent"
     type: yesno
     sql: ${TABLE}.csat_agent_cohort_flag ;;
     description: "Boolean to have the possibility to filter out the casts the new agents received in their training period - Usually is 3 weeks after their starting date"
@@ -195,23 +158,23 @@
  #}
 
   dimension: is_dsat_remediated_in_followup {
-    group_label: "DSAT flags"
     label: "Is DSAT Remediated in Follow up?"
+    group_label: "3 - DSAT"
     type: yesno
     sql: ${TABLE}.is_dsat_remediated_in_followup ;;
     description: "Flag to indicate tickets where the DSAT was remediated in a following interaction and the enduser gave a new score of 4 or 5"
   }
 
   dimension: is_successfull_dsat_followup_remediation {
-    group_label: "DSAT flags"
     label: "Is a Successful DSAT Follow up Remediation?"
+    group_label: "3 - DSAT"
     type: yesno
     sql: ${TABLE}.is_successfull_dsat_followup_remediation ;;
     description: "Flag to indicate tickets that are a  remediation for a previous DSAT and now the enduser gave a new score of 4 or 5"
   }
 
   dimension: dsat_remediation_ticket_id {
-    group_label: "DSAT"
+    group_label: "3 - DSAT"
     type: number
     sql: ${TABLE}.dsat_remediation_ticket_id ;;
     html: <img src="http://www.google.com/s2/favicons?domain=www.zendesk.com" height=16 width=16> {{ value }} ;;
@@ -224,40 +187,40 @@
   }
 
   dimension: intryc_evaluator_name {
-    group_label: "Intryc Evaluations"
     label: "Evaluator Name"
+    group_label: "4 - Intryc Evaluations"
     type: string
     sql: ${TABLE}.intryc_evaluator_name ;;
     description: "Name of the evaluator who conducted the review. This field is used to personalize and identify the evaluator."
   }
 
   dimension: intryc_evaluator_email {
-    group_label: "Intryc Evaluations"
     label: "Evaluator Email"
+    group_label: "4 - Intryc Evaluations"
     type: string
     sql: ${TABLE}.intryc_evaluator_email ;;
     description: "Email address of the evaluator who conducted the review. This field is used to identify who performed the evaluation."
   }
 
   dimension: intryc_reviewee_name {
-    group_label: "Intryc Evaluations"
     label: "Reviewee Name"
+    group_label: "4 - Intryc Evaluations"
     type: string
     sql: ${TABLE}.intryc_reviewee_name ;;
     description: "Name of the agent who was reviewed. This field personalizes the evaluation and helps in identifying the individual evaluated."
   }
 
   dimension: intryc_reviewee_email {
-    group_label: "Intryc Evaluations"
     label: "Reviewee Email"
+    group_label: "4 - Intryc Evaluations"
     type: string
     sql: ${TABLE}.intryc_reviewee_email ;;
     description: "Email address of the agent who was reviewed. This field is used to identify which agent's performance was evaluated."
   }
 
   dimension: intryc_evaluation_score {
-    group_label: "Intryc Evaluations"
-    label: "Score"
+    label: "QA Score"
+    group_label: "4 - Intryc Evaluations"
     type: number
     sql: ${TABLE}.intryc_evaluation_score ;;
     value_format: "0.0%"
@@ -265,8 +228,8 @@
   }
 
   dimension: intryc_list_qa_flywheel_question_comments {
-    group_label: "Intryc Evaluations"
     label: "List of QA and Flywheel Question Comments"
+    group_label: "4 - Intryc Evaluations"
     type: string
     sql: ${TABLE}.intryc_list_qa_flywheel_question_comments ;;
     html: "<div style='white-space: pre-wrap; word-wrap: break-word; text-align: left;'>{{ value }}</div>" ;;
@@ -274,8 +237,8 @@
   }
 
   dimension: intryc__list_of_all_question_comments {
-    group_label: "Intryc Evaluations"
     label: "List of All Question Comments"
+    group_label: "4 - Intryc Evaluations"
     type: string
     sql: ${TABLE}.intryc__list_of_all_question_comments ;;
     html: "<div style='white-space: pre-wrap; word-wrap: break-word; text-align: left;'>{{ value }}</div>" ;;
@@ -283,7 +246,7 @@
   }
 
   dimension_group: csat_agent_cohort {
-    group_label: "CSAT Agent"
+    group_label: "1 - CSAT Agent"
     type: time
     timeframes: [
       raw,
@@ -299,7 +262,7 @@
   }
 
   dimension_group: csat_agent_cohort_starting_flag {
-    group_label: "CSAT Agent"
+    group_label: "1 - CSAT Agent"
     type: time
     timeframes: [
       raw,
@@ -315,6 +278,8 @@
   }
 
   dimension_group: csat_inserted_at {
+   label: "Submitted"
+    group_label: "2 - CSAT Submitted At Timeframes"
     type: time
     timeframes: [
       raw,
@@ -331,7 +296,8 @@
 
   dimension_group: dsat_remediation_created_at {
     type: time
-    group_label: "DSAT"
+    label: "Remediation"
+    group_label: "3 - DSAT"
     timeframes: [
       raw,
       time,
@@ -347,8 +313,8 @@
 
   dimension_group: intryc_completed_at {
     type: time
-    group_label: "Intryc Evaluations"
-    label: "Evaluation Completed At"
+    label: "Completed"
+    group_label: "4 - Intryc Evaluations"
     timeframes: [
       raw,
       time,

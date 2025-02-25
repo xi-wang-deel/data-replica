@@ -107,6 +107,14 @@ dimension: dynamic_timeframe_evaluation_completed {
     value_format_name: duration_hours
   }
 
+  dimension_group: time_from_zd_ticket_closed_to_evaluation{
+  group_label: "1 - Evaluation Details"
+    type: duration
+    intervals: [minutes, hour, day]
+    sql_start: ${zd_ticket_solved_at} ;;
+    sql_end: ${created_at}.;;
+  }
+
 
 #}
 
@@ -194,6 +202,31 @@ dimension: dynamic_timeframe_evaluation_completed {
     sql: ${evaluation_duration_in_hours} ;;
     value_format_name: duration_hours
   }
+
+  measure: avg_time_from_zd_ticket_closed_to_evaluation_minutes {
+  label: "Avg Minutes from ZD Ticket Closed to Evaluation"
+  group_label: "Time between Ticket Closed & Evaluation"
+  type: average
+  sql: ${time_from_zd_ticket_closed_to_evaluation_minutes} ;;
+  value_format_name: decimal_2
+}
+
+  measure: avg_time_from_zd_ticket_closed_to_evaluation_hours {
+      label: "Avg Hs from ZD Ticket Closed to Evaluation"
+      group_label: "Time between Ticket Closed & Evaluation"
+      type: average
+      sql: ${time_from_zd_ticket_closed_to_evaluation_hours} ;;
+      value_format_name: decimal_2
+  }
+
+    measure: avg_time_from_zd_ticket_closed_to_evaluation_days {
+      group_label: "Time between Ticket Closed & Evaluation"
+      label: "Avg Days from ZD Ticket Closed to Evaluation"
+      group_label: "Time between Ticket Closed & Evaluation"
+      type: average
+      sql: ${time_from_zd_ticket_closed_to_evaluation_days} ;;
+      value_format_name: decimal_2
+    }
 
 #}
 

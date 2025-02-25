@@ -20,7 +20,7 @@ view: +satisfaction_rating {
 #{
 
  set: csat_detail {
-   fields: [ticket_id , tickets.created_date, tickets.status, csat_source, tickets.via_channel, tickets.subject, csat_agent_name, csat_score, csat_answer1, csat_answer2, csat_additional_feedback, is_dsat_remediated_in_followup]
+   fields: [ticket_id , tickets.created_date, tickets.status, csat_source, tickets.via_channel, tickets.subject, csat_agent_name, csat_score, csat_answer1, csat_additional_feedback, is_dsat_remediated_in_followup]
  }
 
 #}
@@ -32,6 +32,7 @@ view: +satisfaction_rating {
 #{
   parameter: timeframe_picker {
     label: "Date Aggregation"
+    group_label: "2 - CSAT Submitted At Timeframes"
     type: string
     allowed_value: { value: "Date" }
     allowed_value: { value: "Week" }
@@ -41,7 +42,8 @@ view: +satisfaction_rating {
   }
 
   dimension: dynamic_timeframe_inserted_at {
-    group_label: "CSAT"
+    label: "Dynamic Timeframe Submitted"
+    group_label: "2 - CSAT Submitted At Timeframes"
     type: string
     sql:
     CASE
@@ -63,7 +65,7 @@ view: +satisfaction_rating {
 #{
 
   dimension: csat_score_categories {
-    group_label: "CSAT"
+    group_label: "0 - CSAT Details"
     type: number
     sql: case
             when ${csat_score} in ('1','2') then 'Negative'
@@ -74,7 +76,7 @@ view: +satisfaction_rating {
   }
 
   dimension_group: csat_cohort_week_number {
-    group_label: "CSAT"
+    group_label: "1 - CSAT Agent"
     type: duration
     intervals: [week]
     sql_start: ${csat_agent_cohort_starting_flag_raw};;
@@ -83,14 +85,15 @@ view: +satisfaction_rating {
   }
 
   dimension: csat_agent_cohort_flag_solved {
-    group_label: "CSAT"
+    group_label: "1 - CSAT Agent"
     type: yesno
     sql:  ${TABLE}.csat_cohort_starting_flag > ${tickets_history_fact.solved_raw};;
     description: "True if Cohort starting timestamp for agent who received the CSAT is before the ticket was solved(3 weeks bandwith)"
   }
 
   dimension: is_csat_score_1_or_2 {
-    group_label: "CSAT"
+    label: "Is CSAT Score Negative(1&2)?"
+    group_label: "0 - CSAT Details"
     type: yesno
     hidden: yes
     sql: ${csat_score} in ('1','2');;
@@ -99,7 +102,8 @@ view: +satisfaction_rating {
   }
 
   dimension: is_csat_score_3 {
-    group_label: "CSAT"
+    label: "Is CSAT Score Neutral(3)?"
+    group_label: "0 - CSAT Details"
     type: yesno
     hidden: yes
     sql: ${csat_score} in ('3');;
@@ -108,7 +112,8 @@ view: +satisfaction_rating {
   }
 
   dimension: is_csat_score_4_or_5 {
-    group_label: "CSAT"
+    label: "Is CSAT Score Positive(4&5)?"
+    group_label: "0 - CSAT Details"
     type: yesno
     hidden: yes
     sql: ${csat_score} in ('4','5');;
@@ -117,7 +122,8 @@ view: +satisfaction_rating {
   }
 
   dimension: is_csat_non_positive {
-    group_label: "CSAT"
+    label: "Is CSAT Score Non Positive(1,2,3)?"
+    group_label: "0 - CSAT Details"
     type: yesno
     hidden: yes
     sql: ${csat_score} in ('1', '2', '3');;
@@ -142,14 +148,14 @@ view: +satisfaction_rating {
 
   measure: count_csat_responses {
     type: sum
-    group_label: "CSAT"
+    group_label: "0 - CSAT Details"
     sql: case when ${csat_score} is not null then 1 else 0 end;;
     drill_fields: [csat_detail*]
     description: "Count tickets with CSAT score"
   }
 
   measure: avg_csat_score {
-    group_label: "CSAT"
+    group_label: "0 - CSAT Details"
     type: average
     sql: ${csat_score} ;;
     value_format_name: decimal_1
@@ -157,8 +163,8 @@ view: +satisfaction_rating {
   }
 
   measure: pct_csat_responses {
-    group_label: "CSAT"
     label: "% CSAT response rate"
+    group_label: "0 - CSAT Details"
     type: number
     sql: ${count_csat_responses} / nullif(${count}, 0) ;;
     value_format_name: percent_1
@@ -166,8 +172,8 @@ view: +satisfaction_rating {
   }
 
   measure: count_csat_score_1_or_2  {
-    group_label: "CSAT"
     label: "Count w/Csat 1 or 2"
+    group_label: "0 - CSAT Details"
     type: count_distinct
     filters: {
       field: is_csat_score_1_or_2
@@ -179,8 +185,8 @@ view: +satisfaction_rating {
   }
 
   measure: count_csat_score_3  {
-    group_label: "CSAT"
     label: "Count w/Csat 3"
+    group_label: "0 - CSAT Details"
     type: count_distinct
     filters: {
       field: is_csat_score_3
@@ -192,8 +198,8 @@ view: +satisfaction_rating {
   }
 
   measure: count_csat_score_4_or_5  {
-    group_label: "CSAT"
     label: "Count w/Csat 4 or 5"
+    group_label: "0 - CSAT Details"
     type: count_distinct
     filters: {
       field: is_csat_score_4_or_5
@@ -205,8 +211,8 @@ view: +satisfaction_rating {
   }
 
   measure: count_csat_score_1_2_or_3  {
-    group_label: "CSAT"
     label: "Count w/Csat Non-Positive (1,2,3)"
+    group_label: "0 - CSAT Details"
     type: count_distinct
     filters: {
       field: is_csat_non_positive
@@ -218,8 +224,8 @@ view: +satisfaction_rating {
   }
 
   measure: pct_csat_score_negative {
-    group_label: "CSAT"
     label: "% w/Csat 1 or 2"
+    group_label: "0 - CSAT Details"
     type: number
     sql: ${count_csat_score_1_or_2}/nullif(${count_csat_responses},0) *100;;
     value_format_name: decimal_1
@@ -228,8 +234,8 @@ view: +satisfaction_rating {
   }
 
   measure: pct_csat_score_neutral {
-    group_label: "CSAT"
     label: "% w/Csat 3"
+    group_label: "0 - CSAT Details"
     type: number
     sql: ${count_csat_score_3}/nullif(${count_csat_responses},0) *100;;
     value_format_name: decimal_1
@@ -238,8 +244,8 @@ view: +satisfaction_rating {
   }
 
   measure: pct_csat_score_positive {
-    group_label: "CSAT"
     label: "% w/Csat 4 or 5"
+    group_label: "0 - CSAT Details"
     type: number
     sql: ${count_csat_score_4_or_5}/nullif(${count_csat_responses},0) *100;;
     value_format_name: decimal_1
@@ -248,8 +254,8 @@ view: +satisfaction_rating {
   }
 
   measure: pct_csat_non_positive {
-    group_label: "CSAT"
     label: "% w/Csat Non-Positive (1,2,3)"
+    group_label: "0 - CSAT Details"
     type: number
     sql:${count_csat_score_1_2_or_3}/nullif(${count_csat_responses},0) *100;;
     value_format_name: decimal_1

@@ -80,6 +80,8 @@ with final as (
         nullif(tic.custom_product_team, 'contracts_contractor_of_record_product_team') as custom_product_team, -- this is used in many places downstream, will update name separately
         tic.custom_internal_help_reason as internal_help_reason,
         tic.custom_why_sla_missed_ as why_sla_missed,
+        tic.custom_what_is_the_issue_about_ as what_is_the_issue_about_techops,
+        tic.custom_od_article_efficiency as od_article_efficiency,
         case
             when tic.custom_how_easy_difficult_was_this_to_handle_ = 'ticket_very_easy' then '1 - very easy'
             when tic.custom_how_easy_difficult_was_this_to_handle_ = 'ticket_easy' then '2 - easy'

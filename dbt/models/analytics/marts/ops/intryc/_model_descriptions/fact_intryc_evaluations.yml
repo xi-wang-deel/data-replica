@@ -151,3 +151,7 @@ models:
       - name: evaluation_duration_in_seconds
         description: |
           {{ doc("stg_intryc_deel__evaluations__evaluation_duration_in_seconds") }}
+
+      - name: zd_ticket_solved_at
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__solved_at") }}

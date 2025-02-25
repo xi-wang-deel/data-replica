@@ -373,6 +373,14 @@ models:
         description: |
           {{ doc("zendesk_support_deel_tickets__how_easy_difficult_was_this_to_handle") }}
 
+      - name: what_is_the_issue_about_techops
+        description: |
+          {{ doc("zendesk_support_deel_tickets__what_is_the_issue_about_techops") }}
+
+      - name: od_article_efficiency
+        description: |
+          {{ doc("zendesk_support_deel_tickets__od_article_efficiency") }}
+
       - name: is_there_a_relevant_open_deel_article
         description: |
           {{ doc("zendesk_support_deel_tickets__is_there_a_relevant_open_deel_article") }}

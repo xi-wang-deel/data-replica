@@ -265,6 +265,8 @@ final as (
         tickets.why_sla_missed,
         tickets.how_easy_difficult_was_this_to_handle,
         tickets.agent_feedback,
+        tickets.what_is_the_issue_about_techops,
+        tickets.od_article_efficiency,
         tickets.is_there_a_relevant_open_deel_article,
         tickets.is_the_relevant_information_available_in_open_deel,
         tickets.would_you_suggest_adding_it_in_open_deel,
