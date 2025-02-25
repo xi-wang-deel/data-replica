@@ -524,3 +524,7 @@ models:
       - name: zd_total_business_seconds_used_to_fulfill_nrt
         description: |
           {{ doc("int_organization_zd_tickets_daily__zd_total_business_seconds_used_to_fulfill_nrt") }}
+
+      - name: count_active_hris_profiles
+        description: |
+          {{ doc("fact_organization_product_monthly__count_active_hris_profiles") }}

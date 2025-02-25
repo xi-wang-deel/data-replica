@@ -55,3 +55,7 @@ SaaS Revenue when Organization Lifecycle Status is Existing Business. Existing B
 {% docs fact_organization_product_monthly__existing_business_saas_revenue_usd_mom %}
 Month-over-Month change in Existing Business SaaS Revenue USD
 {% enddocs %}
+
+{% docs fact_organization_product_monthly__count_active_hris_profiles %}
+Number of hris profiles with an active contract on the given month 
+{% enddocs %}

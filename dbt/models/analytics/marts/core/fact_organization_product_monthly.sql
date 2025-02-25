@@ -153,6 +153,20 @@ extra_features_monthly as (
     {% endif %}
 ),
 
+workers_product_monthly as (
+    select
+        {{ dbt_utils.generate_surrogate_key(['reporting_month', 'organization_id', 'business_unit', 'primary_product_code']) }} as unique_key,
+        count(*) as count_active_hris_profiles
+    from {{ ref('int_worker_product_monthly') }}
+    where hris_profile_id != 'no_worker_attributed'
+        and is_revenue_generating = true
+      {% if is_incremental() %}
+        and reporting_month >= '{{ max_date }}' -- noqa
+      {% endif %}
+    group by 1
+),
+
+
 final as ( -- join all aggregations together and use date spine to represent all days for organization
     select
         acods.unique_key,
@@ -345,7 +359,8 @@ final as ( -- join all aggregations together and use date spine to represent all
         ocpmm.count_active_partner_integrations,
         ocpmm.count_api_requests,
         ocpmm.api_gmv_usd,
-        ocpmm.count_webhook_subs
+        ocpmm.count_webhook_subs,
+        wpm.count_active_hris_profiles
 
     from active_org_date_spine as acods
         left join org_rev_monthly as rc
@@ -372,6 +387,8 @@ final as ( -- join all aggregations together and use date spine to represent all
             on acods.organization_month_key = efm.unique_key
         left join organization_connectivity_product_metrics_monthly as ocpmm
             on acods.organization_month_key = ocpmm.unique_key
+        left join workers_product_monthly as wpm
+            on acods.unique_key = wpm.unique_key
 )
 
 select *
