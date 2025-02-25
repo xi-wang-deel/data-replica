@@ -96,6 +96,10 @@ Organization's revenue (USD) in the previous month.
 Organization's SaaS revenue (USD) in the previous month.
 {% enddocs %}
 
+{% docs fact_success_organization_monthly__csm_engagement_framework_score_2m %}
+Classifies the Client's engagement level 2 months prior to the Reporting Month into the CSM Engagement Framework scores to be used as an evaluation of CSM's portfolio concentration.
+{% enddocs %}
+
 {% docs fact_success_organization_monthly__data_score_2m %}
 Score for tech stack data availability and accuracy (1 point for each of the 5 tech stack fields, if correctly filled in), 2 months prior to the Reporting Month.
 {% enddocs %}

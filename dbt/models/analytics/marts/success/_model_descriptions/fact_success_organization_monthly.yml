@@ -102,13 +102,25 @@ models:
         description: |
           {{ doc("int_high_growth_monthly_activity__is_high_growth_client_3m_based_on_initial_segment") }}
 
+      - name: is_high_growth_client_3m_based_on_final_segment
+        description: |
+          {{ doc("int_high_growth_monthly_activity__is_high_growth_client_3m_based_on_final_segment") }}
+
       - name: is_high_growth_client_6m_based_on_initial_segment
         description: |
           {{ doc("int_high_growth_monthly_activity__is_high_growth_client_6m_based_on_initial_segment") }}
 
+      - name: is_high_growth_client_6m_based_on_final_segment
+        description: |
+          {{ doc("int_high_growth_monthly_activity__is_high_growth_client_6m_based_on_final_segment") }}
+
       - name: is_high_growth_client_12m_based_on_initial_segment
         description: |
           {{ doc("int_high_growth_monthly_activity__is_high_growth_client_12m_based_on_initial_segment") }}
+
+      - name: is_high_growth_client_12m_based_on_final_segment
+        description: |
+          {{ doc("int_high_growth_monthly_activity__is_high_growth_client_12m_based_on_final_segment") }}
 
       - name: saas_revenue_activity_type
         description: |
@@ -226,9 +238,33 @@ models:
         description: |
           {{ doc("int_organization_retention_monthly__mrr_won_back_mom") }}
 
+      - name: mrr_expanded_yoy
+        description: |
+          {{ doc("int_organization_retention_monthly__mrr_expanded_yoy") }}
+
+      - name: mrr_churned_yoy
+        description: |
+          {{ doc("int_organization_retention_monthly__mrr_churned_yoy") }}
+
+      - name: mrr_contracted_yoy
+        description: |
+          {{ doc("int_organization_retention_monthly__mrr_contracted_yoy") }}
+
+      - name: mrr_cross_sell_yoy
+        description: |
+          {{ doc("int_organization_retention_monthly__mrr_cross_sell_yoy") }}
+
       - name: engagement_window_length
         description: |
           {{ doc("int_organization_engagement_daily__engagement_window_length") }}
+
+      - name: csm_engagement_framework_score
+        description: |
+          {{ doc("cs_engagement__csm_engagement_framework_score") }}
+
+      - name: csm_engagement_framework_score_2m
+        description: |
+          {{ doc("fact_success_organization_monthly__csm_engagement_framework_score_2m") }}
 
       - name: days_since_last_activity
         description: |
