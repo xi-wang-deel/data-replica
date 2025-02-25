@@ -10,7 +10,7 @@ view: +fact_intryc_evaluations {
 ## Owner:'JAVIER_GAMBOA' ;;
 ## Created date:11/03/21;;
 ## Updated date:11/03/23;;
-## Description:' Table with Playvox evaluations aggregated table. ';;
+## Description:' Table with Intryc evaluations aggregated table. ';;
 
 #}
 
@@ -110,9 +110,9 @@ dimension: dynamic_timeframe_evaluation_completed {
   dimension_group: time_from_zd_ticket_closed_to_evaluation{
   group_label: "1 - Evaluation Details"
     type: duration
-    intervals: [minutes, hour, day]
-    sql_start: ${zd_ticket_solved_at} ;;
-    sql_end: ${created_at}.;;
+    intervals: [minute, hour, day]
+    sql_start: ${zd_ticket_solved_at_date} ;;
+    sql_end: ${created_at_date}.;;
   }
 
 
@@ -207,7 +207,7 @@ dimension: dynamic_timeframe_evaluation_completed {
   label: "Avg Minutes from ZD Ticket Closed to Evaluation"
   group_label: "Time between Ticket Closed & Evaluation"
   type: average
-  sql: ${time_from_zd_ticket_closed_to_evaluation_minutes} ;;
+  sql: ${minutes_time_from_zd_ticket_closed_to_evaluation} ;;
   value_format_name: decimal_2
 }
 
@@ -215,16 +215,15 @@ dimension: dynamic_timeframe_evaluation_completed {
       label: "Avg Hs from ZD Ticket Closed to Evaluation"
       group_label: "Time between Ticket Closed & Evaluation"
       type: average
-      sql: ${time_from_zd_ticket_closed_to_evaluation_hours} ;;
+      sql: ${hours_time_from_zd_ticket_closed_to_evaluation} ;;
       value_format_name: decimal_2
   }
 
     measure: avg_time_from_zd_ticket_closed_to_evaluation_days {
-      group_label: "Time between Ticket Closed & Evaluation"
       label: "Avg Days from ZD Ticket Closed to Evaluation"
       group_label: "Time between Ticket Closed & Evaluation"
       type: average
-      sql: ${time_from_zd_ticket_closed_to_evaluation_days} ;;
+      sql: ${days_time_from_zd_ticket_closed_to_evaluation} ;;
       value_format_name: decimal_2
     }
 
