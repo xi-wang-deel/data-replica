@@ -13,7 +13,22 @@ with ops_workbench_task_logs as (
         previous_value,
         current_value,
         log_type,
-        created_at
+        actor_type,
+        created_at,
+
+        case when log_type = 'TASK_CREATED' then actor_type end as creation_actor_type,
+        case
+            when
+                row_number() over (
+                    partition by task_id
+                    order by case
+                        when current_value in ('COMPLETED', 'CLOSED') and log_type = 'STATUS_CHANGED'
+                            then created_at
+                    end desc
+                ) = 1
+                then actor_type
+        end as conclusion_actor_type
+
     from {{ ref('stg_deel_ops_workbench__ops_workbench_task_logs') }}
 ),
 
@@ -31,6 +46,17 @@ task_milestones as (
         ) as most_recent_escalated_or_in_progress_or_on_hold_or_to_do_at
     from ops_workbench_task_logs
     group by 1
+),
+
+task_actors as (
+    select
+        task_id,
+        max(creation_actor_type) as creation_actor_type,
+        max(conclusion_actor_type) as conclusion_actor_type
+
+    from ops_workbench_task_logs
+
+    group by task_id
 ),
 
 reopened_tasks as (
@@ -111,9 +137,12 @@ final as (
         countries.name as country_name,
         tasks.redirect_to_url,
         ops_teams.team_name,
+        task_actors.creation_actor_type,
+        task_actors.conclusion_actor_type,
 
         -- Booleans
         coalesce(tasks.completed_at, current_timestamp) > tasks.due_at as is_breached_sla,
+        coalesce(tasks.completed_at, current_timestamp) between tasks.due_at - interval '2 days' and tasks.due_at as is_close_to_breach_sla,
         tasks.is_task_completed,
         reopened.task_id is not null as is_reopened,
         task_configs.source_type is null as is_deprecated_task,
@@ -139,7 +168,6 @@ final as (
         milestones.escalated_at,
         milestones.first_status_change_at,
         reopened.last_reopened_at
-
         -- Semi-structured data
 
     from
@@ -154,6 +182,8 @@ final as (
             on tasks.assignee_id = assignee_ops.ops_user_id
         left join ops_users as creator_ops
             on tasks.created_by_user_id = creator_ops.ops_user_id
+        left join task_actors
+            on tasks.task_id = task_actors.task_id
         left join {{ ref('stg_deel_ops_workbench__task_configurations') }} as task_configs
             on tasks.task_configuration_id = task_configs.task_configuration_id
         left join {{ ref('stg_deel_ops_workbench__ops_teams') }} as ops_teams

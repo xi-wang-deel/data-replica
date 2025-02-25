@@ -171,3 +171,15 @@ models:
       - name: team_id
         description: |
           {{ doc("stg_deel_ops_workbench__task_configurations___team_id") }}
+
+      - name: creation_actor_type
+        description: |
+          {{ doc("int_ops_workbench_tasks__creation_actor_type") }}
+
+      - name: conclusion_actor_type
+        description: |
+          {{ doc("int_ops_workbench_tasks__conclusion_actor_type") }}
+
+      - name: is_close_to_breach_sla
+        description: |
+          {{ doc("int_ops_workbench_tasks__is_close_to_breach_sla") }}

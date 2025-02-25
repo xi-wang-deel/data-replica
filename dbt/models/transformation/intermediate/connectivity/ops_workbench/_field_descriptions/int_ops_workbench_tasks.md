@@ -50,7 +50,11 @@ Timestamp when the task was most recently transitioned to status escalated, in p
 {% enddocs %}
 
 {% docs int_ops_workbench_tasks__is_breached_sla %}
-True if completed or current time higher than due_at time
+True if completed time or current time higher than due_at time
+{% enddocs %}
+
+{% docs int_ops_workbench_tasks__is_close_to_breach_sla %}
+True if completed time or current time is closer than 2 days from the due_date.
 {% enddocs %}
 
 {% docs int_ops_workbench_tasks__is_reopened %}
@@ -67,4 +71,12 @@ The email address of the user who created the task.
 
 {% docs int_ops_workbench_tasks__is_deprecated_task %}
 Indicates if the task is deprecated in the task configuration.
+{% enddocs %}
+
+{% docs int_ops_workbench_tasks__creation_actor_type %}
+Indicates if the task was created by the system or user.
+{% enddocs %}
+
+{% docs int_ops_workbench_tasks__conclusion_actor_type %}
+Indicates if the task was concluded by system or user.
 {% enddocs %}

@@ -32,6 +32,8 @@ with final as (
         country_name,
         redirect_to_url,
         team_name,
+        creation_actor_type,
+        conclusion_actor_type,
 
         -- Numerics
         time_in_escalated_minutes,
@@ -43,6 +45,7 @@ with final as (
 
         -- Booleans
         is_breached_sla,
+        is_close_to_breach_sla,
         is_reopened,
 
         -- Dates
@@ -62,7 +65,6 @@ with final as (
         -- Semi-structured data
     from {{ ref('int_ops_workbench_tasks') }}
     where is_deprecated_task = false  -- to-do: handle in the upstream
-
 )
 
 select *
