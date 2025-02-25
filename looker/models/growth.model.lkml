@@ -16,6 +16,8 @@ include: "/looker/views/reporting/paid_marketing/paid_abm_reporting/base/rpt_pai
 include: "/looker/views/reporting/paid_marketing/paid_abm_reporting/base/rpt_d_abm_target_accounts.view.lkml"
 include: "/looker/views/reporting/benefit_referrals/base/benefit_referrals.view.lkml"
 
+include: "/looker/views/connectivity/growth/base/fact_referral_invitations.view.lkml"
+
 
 ################
 #---EXPLORES---#
@@ -738,4 +740,10 @@ explore: paid_marketing_performance_daily {
   always_filter: {
     filters: [tmp_marketing_campaigns.marketing_team: "paid"]
   }
+}
+
+explore: fact_referral_invitations {
+  label: "Referral Invitations"
+  description: "Explore for analyzing referral invitations data"
+  view_label: "Referral Invitations"
 }
