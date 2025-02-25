@@ -2046,13 +2046,22 @@ explore: rpt_payroll_quality_by_contract {
     sql_on: ${dim_legal_entity.organization_id} = ${dim_organization.organization_id} ;;
   }
 
-join: dim_entity_assignments {
-  view_label: "Current PRM Entity Assignment"
-  type: left_outer
-  relationship: many_to_many
-  sql_on: ${fact_payroll_cycles.payroll_legal_entity_id} = ${dim_entity_assignments.legal_entity_id} ;;
-  sql_where:  ${dim_entity_assignments.assigned_role} = 'PRM' ;;
+  join: dim_entity_assignments {
+    view_label: "Current PRM Entity Assignment"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${fact_payroll_cycles.payroll_legal_entity_id} = ${dim_entity_assignments.legal_entity_id} ;;
+    sql_where:  ${dim_entity_assignments.assigned_role} = 'PRM' ;;
   }
+
+  join: fact_admin_tags {
+    view_label: "Organization Tag"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${dim_legal_entity.organization_id} = ${fact_admin_tags.organization_id}  ;;
+    fields: [is_pay_group]
+  }
+
 }
 
 explore: fact_paygroup_entity_data {
