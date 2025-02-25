@@ -54,11 +54,8 @@ final as (
         admin_link,
         events_count,
         meta_data,
-
-
         greatest(coalesce(deleted_at, '1999-9-1'), dbt_valid_from) as updated_at,
         deleted_at
-
     from unioned_events
 )
 

@@ -476,6 +476,26 @@
             left join {{ ref('zendesk_support_deel__users') }} as assignee
                 on tickets.assignee_id = assignee.user_id
     ),
+
+    us_tax_registrations as (
+        select
+            dim_legal_entity.organization_id,
+            (us_tax.agency_id || us_tax.legal_entity_id || us_tax.entity_registration_id)::int as tech_id,
+            us_tax.legal_entity_id,
+            us_tax.agency_name,
+            us_tax.registration_created_at,
+            count(case when (us_tax.field_value is not null) then us_tax.field_id else null end) / nullif(count(us_tax.field_id), 0) as field_completion_rate
+        from {{ ref('fact_us_tax_registrations') }} as us_tax
+        left join {{ ref('dim_legal_entity') }}
+            on us_tax.legal_entity_id = dim_legal_entity.legal_entity_id
+        left join {{ ref('dim_gp_entities') }}
+            as dim_gp_entities on us_tax.legal_entity_id = dim_gp_entities.payroll_legal_entity_id
+        where (lower(us_tax.registration_status ) != 'terminated' or (us_tax.registration_status ) is null)
+        and (lower(us_tax.agency_name ) != 'us_irs' or (us_tax.agency_name ) is null)
+        and dim_gp_entities.first_regular_payroll_cycle_completed_at::date < current_date()
+        group by 1, 2, 3, 4, 5
+    ),
+
     -----------------------
     -----------------------
 
@@ -1184,6 +1204,23 @@
                 'Assignee Email', assignee_email
             ) as meta_data
         from zendesk_tickets
+
+        union all
+
+        select
+            'US Tax Registrations' as event,
+            registration_created_at as timestamp,
+            organization_id,
+            null as profile_id,
+            tech_id,
+            null as events_count,
+            'https://admin.deel.network/organizations/' || organization_id || '/entities/' || legal_entity_id as admin_link,
+            object_construct(
+                'Legal Entity ID', legal_entity_id,
+                'Agency Name', agency_name,
+                'Field Completion Rate', cast(round(field_completion_rate * 100, 0) as int) || '%'
+            ) as meta_data
+        from us_tax_registrations
     )
 
     select
