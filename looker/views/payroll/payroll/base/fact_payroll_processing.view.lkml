@@ -225,6 +225,12 @@ view: fact_payroll_processing {
     description: "Current version of the same payroll cycle"
   }
 
+  dimension: net_pay_ {
+    type: number
+    sql: ${TABLE}.net_pay ;;
+    description: "Take home payment"
+  }
+
   dimension: payroll_last_step_state {
     type: string
     sql: ${TABLE}.payroll_last_step_state ;;
