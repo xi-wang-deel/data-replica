@@ -87,3 +87,7 @@ First document rejection in the payroll cycle
 {% docs int_payroll_event_steps_mapped__calendar_cycle_start_date %}
 Payroll cycle start date added to the payroll calendar 
 {% enddocs %}
+
+{% docs int_payroll_event_steps_mapped__payroll_payment_method %}
+Identify the company responsible for paying workers (DEEL or SELF/client)
+{% enddocs %}

@@ -22,6 +22,7 @@ with payroll_events as (
         pe.action_state as cycle_action_state,
         ps.cycle_type,
         pe.payroll_event_type,
+        pe.payroll_payment_method,
         ps.experience_type,
         ps.is_payroll_entity_setting_active,
         ps.is_soft_gp_enabled,
@@ -118,6 +119,7 @@ final as (
         payroll_events.cycle_type,
         payroll_events.payroll_event_type,
         payroll_events.experience_type,
+        payroll_events.payroll_payment_method,
 
         -- Numerics
         -- Booleans

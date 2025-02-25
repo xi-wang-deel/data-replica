@@ -43,5 +43,17 @@ models:
 
       - name: first_regular_cycle_action_state
         description: |
-          {{ doc("dim_gp_entities_historical__first_regular_cycle_action_state") }}
+          {{ doc("dim_gp_entities_historical__first_regular_cycle_action_state") }}    
+
+      - name: first_regular_payroll_paid_at
+        description: |
+          {{ doc("dim_gp_entities_historical__first_regular_payroll_paid_at") }}          
+
+      - name: first_regular_payroll_mark_completed_at
+        description: |
+          {{ doc("dim_gp_entities_historical__first_regular_payroll_mark_completed_at") }}
+
+      - name: first_regular_payroll_payment_method
+        description: |
+          {{ doc("dim_gp_entities_historical__first_regular_payroll_payment_method") }}          
 

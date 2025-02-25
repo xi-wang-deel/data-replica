@@ -74,4 +74,8 @@ models:
 
       - name: first_peo_regular_cycle_start_date
         description: |
-          {{ doc("int_payroll_entities_enriched__first_peo_regular_cycle_start_date") }}          
+          {{ doc("int_payroll_entities_enriched__first_peo_regular_cycle_start_date") }}
+
+      - name: first_regular_payroll_event_id
+        description: |
+          {{ doc("int_payroll_entities_enriched__first_regular_payroll_event_id") }}          

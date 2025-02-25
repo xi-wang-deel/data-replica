@@ -152,3 +152,15 @@ models:
       - name: deactivation_reason_additional_details
         description: |
           {{ doc("dim_gp_entities_historical__deactivation_reason_additional_details") }}
+
+      - name: first_regular_payroll_paid_at
+        description: |
+          {{ doc("dim_gp_entities_historical__first_regular_payroll_paid_at") }}          
+
+      - name: first_regular_payroll_mark_completed_at
+        description: |
+          {{ doc("dim_gp_entities_historical__first_regular_payroll_mark_completed_at") }}          
+
+      - name: first_regular_payroll_payment_method
+        description: |
+          {{ doc("dim_gp_entities_historical__first_regular_payroll_payment_method") }}          

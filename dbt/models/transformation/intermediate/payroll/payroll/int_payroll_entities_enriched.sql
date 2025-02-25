@@ -75,8 +75,9 @@ first_payroll_cycle as (
             min(iff(experience_type = '{{ et }}', cycle_start_date, null)) as first_{{ et | lower() }}_cycle_start_date,
             min(iff(experience_type = '{{ et }}' and payroll_event_type = 'REGULAR', cycle_start_date, null))
                 as first_{{ et | lower() }}_regular_cycle_start_date
-        {% if not loop.last %}, {% endif %}
-        {% endfor %}
+            {% if not loop.last %}, {% endif %}
+        {% endfor %},
+        min_by(payroll_event_id, iff(payroll_event_type = 'REGULAR', cycle_start_date, null)) as first_regular_payroll_event_id
     from {{ ref('int_payroll_events') }}
     group by 1
 ),
@@ -89,6 +90,7 @@ final as (
 
         -- Strings
         le.name as payroll_legal_entity_name,
+        fpc.first_regular_payroll_event_id,
 
         -- Numerics
         ps.count_active_payroll_settings,

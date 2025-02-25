@@ -98,16 +98,41 @@ first_parallel_cycle_date_by_entity as (
 ),
 
 first_regular_cycle_date_by_entity as (
+    -- CTE to get timestamps based in the payroll event steps
+    -- for payment step, the timestamp in payroll event steps is useful for SELF (CLIENT) payroll cycle payments
     select
         payroll_legal_entity_id,
         cycle_action_state as first_regular_cycle_action_state,
+        payroll_payment_method as first_regular_payroll_payment_method,
         min(cycle_start_date) as first_regular_payroll_cycle_generated_at,
         min(cycle_end_date) as first_regular_payroll_cycle_completed_at,
         min(first_payroll_submitted_at) as first_regular_payroll_submitted_at,
-        min(first_payroll_approved_at) as first_regular_payroll_approved_at
+        min(first_payroll_approved_at) as first_regular_payroll_approved_at,
+        min(first_payroll_mark_paid_at) as first_regular_payroll_mark_paid_at, -- useful for SELF payment cycles
+        min(first_payroll_mark_completed_at) as first_regular_payroll_mark_completed_at
     from {{ ref('int_payroll_calendar_steps_mapped') }}
     where is_first_regular_cycle = true
-    group by 1, 2
+    group by 1, 2, 3
+),
+
+first_regular_cycle_payout_packages as (
+    /*
+        CTE to get 1st regular cycle for DEEL payment. If the 1st REGULAR cycle is DEEL payment, the CTE will return records
+        For SELF payment for 1st REGULAR cycle, the return will be null meaning that the first payment timestamp should
+            come from payroll event steps
+    */
+    select
+        pp.legal_entity_id,
+        min(pp.updated_at) as first_regular_payroll_paid_at
+    from {{ ref('stg_deel_employment__payout_packages') }} as pp
+        inner join {{ ref('int_payroll_entities_enriched') }} as pee
+            -- join to check only the first regular cycle
+            on pp.payroll_event_id = pee.first_regular_payroll_event_id
+    where
+        pp.deleted_at is null
+        and pp.is_completed
+        and pp.informational_status != 'INFORMATIONAL' --INFORMATIONAL = SELF = CLIENT pays third-parties and salaries
+    group by 1
 ),
 
 payment_method_update as (
@@ -279,6 +304,7 @@ final as (
         settings.deactivation_subreason,
         settings.deactivation_reason_additional_details,
         frce.first_regular_cycle_action_state,
+        frce.first_regular_payroll_payment_method,
 
         -- Booleans
         gp_pricing.legal_entity_id is not null as has_pricing_set,
@@ -352,6 +378,13 @@ final as (
         frce.first_regular_payroll_cycle_completed_at,
         frce.first_regular_payroll_submitted_at,
         frce.first_regular_payroll_approved_at,
+        /*
+           To get the first regular payment timestamp, should check payout request for DEEL payments (EXECUTIONAL payout packages)
+            and payroll event steps for SELF payments
+         */
+        coalesce(payout_packages.first_regular_payroll_paid_at, frce.first_regular_payroll_mark_paid_at)
+            as first_regular_payroll_paid_at,
+        frce.first_regular_payroll_mark_completed_at,
         fpce.first_parallel_payroll_cycle_generated_at,
         fpce.first_parallel_payroll_cycle_completed_at,
         fpce.first_parallel_payroll_submitted_at,
@@ -449,6 +482,8 @@ final as (
             on entities.organization_id = gain.organization_id
         left join alivere_screening as alivere
             on settings.payroll_legal_entity_id = alivere.legal_entity_id
+        left join first_regular_cycle_payout_packages as payout_packages
+            on settings.payroll_legal_entity_id = payout_packages.legal_entity_id
 
         /* adding list as string of PRM and PIMs assigned to GP entities */
         left join entity_assignments as entity_prm

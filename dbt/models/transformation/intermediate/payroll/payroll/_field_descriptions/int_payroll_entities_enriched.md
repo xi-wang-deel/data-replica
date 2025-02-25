@@ -64,3 +64,7 @@ First cycle start date for PEO payroll cycles regardless of the type of payroll 
 {% docs int_payroll_entities_enriched__first_peo_regular_cycle_start_date %}
 First cycle start date for PEO REGULAR payroll cycles
 {% enddocs %}
+
+{% docs int_payroll_entities_enriched__first_regular_payroll_event_id %}
+The payroll event ID of the entity first regular payroll cycle
+{% enddocs %}

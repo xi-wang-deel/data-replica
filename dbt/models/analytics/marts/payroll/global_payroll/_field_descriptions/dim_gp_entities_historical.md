@@ -31,3 +31,17 @@ Board Id at monday.com used for implementation tracker
 {% docs dim_gp_entities_historical__first_regular_cycle_action_state %}
 Action state of the first regular payroll cycle
 {% enddocs %}
+
+{% docs dim_gp_entities_historical__first_regular_payroll_paid_at %}
+The payment timestamp of the first regular payroll cycle.
+For payroll cycles paid by DEEL, the timestamp is the first payout package type in the cycle, so it can be either the liability payment or the salary payment.
+For payroll cycles paid by SELF (client), it is the timestamp when the client mark the cycle as paid
+{% enddocs %}
+
+{% docs dim_gp_entities_historical__first_regular_payroll_mark_completed_at %}
+The payroll completion timestamp of the first regular payroll cycle
+{% enddocs %}
+
+{% docs dim_gp_entities_historical__first_regular_payroll_payment_method %}
+The payment method (DEEL or SELF) for the first regular payroll cycle
+{% enddocs %}
