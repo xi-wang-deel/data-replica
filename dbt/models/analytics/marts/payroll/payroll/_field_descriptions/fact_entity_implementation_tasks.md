@@ -23,3 +23,11 @@ Records the timestamp when the implementation task is completed
 {% docs fact_entity_implementation_tasks__task_due_at %}
 Records the timestamp when the implementation task is due
 {% enddocs %}
+
+{% docs fact_entity_implementation_tasks__gp_enabled_at%}
+Date when GP was activated
+{% enddocs %}
+
+{% docs fact_entity_implementation_tasks__task_leadtime_hours%}
+Difference in hours between GP activation and the task completion date
+{% enddocs %}
