@@ -231,6 +231,13 @@ view: fact_ba_benefits {
     sql: CAST(${TABLE}."END_AT" AS TIMESTAMP_NTZ) ;;
     hidden: no
   }
+  dimension_group: ended_or_opted_out_at {
+    description: "End date of the benefit, including when the employee opted out of the benefit."
+    type: time
+    timeframes: [date, week, month]
+    sql: CAST(${TABLE}."ENDED_OR_OPTED_OUT_AT" AS TIMESTAMP_NTZ) ;;
+    hidden: no
+  }
   dimension_group: enrolled {
     type: time
     timeframes: [raw, time, date, week, month, quarter, year]

@@ -277,7 +277,15 @@
 {% enddocs %}
 
 {% docs int_ba_benefits__end_at %}
-"Contract end date"
+End date of the client offering of the benefit. 
+This has a value when the client stops offering the benefit or the contract ends.
+This does NOT have a value when the employee opted out, but the benefit is still being offered by the client.
+The field was configured as such because this is what is needed by providers in reports we send to them.
+{% enddocs %}
+
+{% docs int_ba_benefits__ended_or_opted_out_at %}
+End date of the benefit, including when the employee opted out of the benefit.
+This has a value when the client stops offering the benefit, the contract ends, or the employee opts out.
 {% enddocs %}
 
 {% docs int_ba_benefits__ended_at %}

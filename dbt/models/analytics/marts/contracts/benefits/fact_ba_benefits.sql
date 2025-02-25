@@ -68,6 +68,7 @@ with final as (
         enrolled_at,
         start_at,
         end_at,
+        ended_or_opted_out_at,
         provider_custom_status,
         deleted_at,
         benefit_enrollment_window_starts_at,

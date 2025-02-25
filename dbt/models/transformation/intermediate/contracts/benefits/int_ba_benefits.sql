@@ -281,6 +281,7 @@ final as (
             end
         ) as start_at,
         coalesce(ba_contract_benefits.offering_ended_at, contracts.contract_end_date) as end_at,
+        coalesce(ba_contract_benefits.offering_ended_at, contracts.contract_end_date, ba_contract_benefits.ended_at) as ended_or_opted_out_at,
         to_char(contracts.actual_start_date, 'DD-MM-YYYY') as confirmed_end_date_dd_mm_yyyy,
         case
             when end_at is null or end_at > current_date() then 'Active'
