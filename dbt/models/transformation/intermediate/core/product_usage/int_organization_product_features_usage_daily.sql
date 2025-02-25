@@ -2836,7 +2836,7 @@ hr__deel_hr_features_discovery__cte1 as (
             when output_metric > 0 then 'early_adoption'
             else 'no_adoption'
         end as adoption_status,
-        coalesce(adoption_status = 'discovery_completed', false) as is_adopted
+        coalesce(adoption_status = 'adopted', false) as is_adopted
     from active_contract_counts as acc
         inner join {{ ref('int_organization_features_daily') }} as iofd
             on
