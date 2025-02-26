@@ -274,13 +274,6 @@ measure: count_organizations_direct_employee_logged_in {
   filters: [are_direct_employees_logged_in_on_date: "Yes"]
 }
 
-  measure: count_organizations_relationships_structure_adopted {
-    group_label: "Deel HR Measures"
-    description: "Count of Organizations that have more than 50% of their workforce assigned to a relationship"
-    type: count_distinct
-    sql: case when ${has_org_structure_or_worker_relations_adopted} then ${organization_id} end;;
-  }
-
   measure: count_organizations_relationships_assigned {
     group_label: "Deel HR Measures"
     description: "Count of Organizations that have more than 1 relationship created"

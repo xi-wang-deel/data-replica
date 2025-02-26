@@ -18,6 +18,8 @@ final as (
     select
         hr.hris_relationship_id,
         hr.hris_relationship_type_id,
+        hr.child_hris_profile_id,
+        hr.parent_hris_profile_id,
         p.profile_id as parent_profile_id,
         hp.work_email as parent_profile_work_email,
         pt.profile_id as child_profile_id,

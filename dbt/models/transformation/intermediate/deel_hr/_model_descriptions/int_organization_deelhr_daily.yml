@@ -275,6 +275,30 @@ models:
         description: |
           {{ doc('int_organization_deelhr_daily__count_teams_created') }}
 
-      - name: has_org_structure_or_worker_relations_adopted
+      - name: count_teams_created
         description: |
-          {{ doc('int_organization_deelhr_daily__has_org_structure_or_worker_relations_adopted') }}
+          {{ doc('int_organization_deelhr_daily__count_teams_created') }}
+
+      - name: count_workers_with_assigned_relationships_to_date
+        description: |
+          {{ doc('int_organization_deelhr_daily__count_workers_with_assigned_relationships_to_date') }}
+
+      - name: count_workers_with_assigned_manager_to_date
+        description: |
+          {{ doc('int_organization_deelhr_daily__count_workers_with_assigned_manager_to_date') }}
+
+      - name: count_workers_with_assigned_other_relationships_to_date
+        description: |
+          {{ doc('int_organization_deelhr_daily__count_workers_with_assigned_other_relationships_to_date') }}
+
+      - name: count_workers_with_assigned_structures_to_date
+        description: |
+          {{ doc('int_organization_deelhr_daily__count_workers_with_assigned_structures_to_date') }}
+
+      - name: has_majority_org_structure_assigned
+        description: |
+          {{ doc('int_organization_deelhr_daily__has_majority_org_structure_assigned') }}
+
+      - name: has_reached_org_structure_setup
+        description: |
+          {{ doc('int_organization_deelhr_daily__has_reached_org_structure_setup') }}

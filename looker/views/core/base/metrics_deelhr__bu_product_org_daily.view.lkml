@@ -339,11 +339,32 @@ view: metrics_deelhr__bu_product_org_daily {
     description: "How many different teams the org has created"
   }
 
-  dimension: has_org_structure_or_worker_relations_adopted {
-    type: yesno
+  dimension: count_workers_with_assigned_relationships_to_date {
+    type: number
     group_label: "Deel HR Dimensions"
-    sql: ${TABLE}.has_org_structure_or_worker_relations_adopted ;;
-    description: "Boolean for has the organization adopted the Org Structure or Relations Features"
+    sql: ${TABLE}.count_workers_with_assigned_relationships_to_date ;;
+    description: "This metric counts the number of active workers with any worker relationship assigned to date for a given organization"
+  }
+
+  dimension: count_workers_with_assigned_manager_to_date {
+    type: number
+    group_label: "Deel HR Dimensions"
+    sql: ${TABLE}.count_workers_with_assigned_manager_to_date ;;
+    description: "This metric counts the number of active workers with a manager assigned to date for a given organization"
+  }
+
+  dimension: count_workers_with_assigned_other_relationships_to_date {
+    type: number
+    group_label: "Deel HR Dimensions"
+    sql: ${TABLE}.count_workers_with_assigned_other_relationships_to_date ;;
+    description: "This metric counts the number of active workers with a relationship other than manager assigned to date for a given organization"
+  }
+
+  dimension: count_workers_with_assigned_structures_to_date {
+    type: number
+    group_label: "Deel HR Dimensions"
+    sql: ${TABLE}.count_workers_with_assigned_structures_to_date ;;
+    description: "This metric counts the number of active workers with an org structure assigned to date for a given organization"
   }
 
   dimension: has_majority_worker_relationships {
@@ -351,6 +372,20 @@ view: metrics_deelhr__bu_product_org_daily {
     group_label: "Deel HR Dimensions"
     sql: ${TABLE}.has_majority_worker_relationships ;;
     description: "Boolean for are the majority of the orgs workers assigned a relationship"
+  }
+
+  dimension: has_majority_org_structure_assigned {
+    type: yesno
+    group_label: "Deel HR Dimensions"
+    sql: ${TABLE}.has_majority_org_structure_assigned ;;
+    description: "This metric tracks whether the number of workers assigned to an org structure over time meets or exceeds 50% of the active worker count within an organization"
+  }
+
+  dimension: has_reached_org_structure_setup {
+    type: yesno
+    group_label: "Deel HR Dimensions"
+    sql: ${TABLE}.has_reached_org_structure_setup ;;
+    description: "This metric tracks whether the organization has at least 1 org structure with a value, a worker assigned to an org structure and a worker assigned to a relationship"
   }
 
   dimension: has_time_off_sync_last_90d {

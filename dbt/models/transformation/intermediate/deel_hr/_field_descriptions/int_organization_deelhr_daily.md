@@ -146,13 +146,33 @@ This metric counts the number of distinct parent-child relationships assigned wi
 {% enddocs %}
 
 {% docs int_organization_deelhr_daily__has_majority_worker_relationships %}
-This is a rolling sum that tracks whether the number of distinct parent-child relationships assigned over time meets or exceeds 50% of the active worker count within an organization
+This metric tracks whether the number of workers assigned to an org structure over time meets or exceeds 50% of the active worker count within an organization
 {% enddocs %}
 
 {% docs int_organization_deelhr_daily__count_teams_created %}
 This metric counts the number of teams created within all departments for a given organization
 {% enddocs %}
 
-{% docs int_organization_deelhr_daily__has_org_structure_or_worker_relations_adopted %}
-This column tracks whether an organization has adopted either Org Structures or Worker Relations, or both
+{% docs int_organization_deelhr_daily__count_workers_with_assigned_relationships_to_date %}
+This metric counts the number of active workers with any worker relationship assigned to date for a given organization
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__count_workers_with_assigned_manager_to_date %}
+This metric counts the number of active workers with a manager assigned to date for a given organization
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__count_workers_with_assigned_other_relationships_to_date %}
+This metric counts the number of active workers with a relationship other than manager assigned to date for a given organization
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__count_workers_with_assigned_structures_to_date %}
+This metric counts the number of active workers with an org structure assigned to date for a given organization
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__has_majority_org_structure_assigned %}
+This metric tracks whether the number of workers assigned to an org structure over time meets or exceeds 50% of the active worker count within an organization
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__has_reached_org_structure_setup %}
+This metric tracks whether the organization has at least 1 org structure with a value, a worker assigned to an org structure and a worker assigned to a relationship
 {% enddocs %}

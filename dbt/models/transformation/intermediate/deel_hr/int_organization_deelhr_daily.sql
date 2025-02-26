@@ -30,19 +30,37 @@ direct_employees as (
     from {{ ref('int_hris_profiles') }}
 ),
 
+daily_hris_profile_spine as ( -- import date / hris_profile_id values for date spine
+    select
+        iac.date::date as date,
+        iac.hris_profile_id,
+        iac.organization_id,
+        iac.contract_type_group,
+        ihp.is_hris_profile_active,
+        count(case when iac.is_active_on_date then iac.contract_id end) as count_active_contracts_on_date
+    from {{ ref('int_contract_activity_daily') }} as iac
+        left join {{ ref('int_hris_profiles') }} as ihp
+            on iac.hris_profile_id = ihp.hris_profile_id
+    where
+        iac.date >= '2023-01-01'
+        and iac.hris_profile_id is not null
+        and iac.organization_id is not null
+        and iac.is_active_on_date = true
+    group by all
+),
+
 hris_direct_employees as ( -- calculating the number of hris direct employees active per organization by date (total)
     select
         contracts_activity.organization_id as organization_id,
         contracts_activity.date as date,
-        count(contracts_activity.contract_id) as count_direct_employees,
-        count(case when hp.is_app_experience_lightweight then contracts_activity.contract_id end)
+        count(contracts_activity.hris_profile_id) as count_direct_employees,
+        count(case when hp.is_app_experience_lightweight then contracts_activity.hris_profile_id end)
             as count_lightweight_profiles
-    from {{ ref('int_contract_activity_daily') }} as contracts_activity
+    from daily_hris_profile_spine as contracts_activity
         left join direct_employees as hp
             on contracts_activity.hris_profile_id = hp.hris_profile_id
     where
         contracts_activity.contract_type_group = 'hris'
-        and contracts_activity.is_active_on_date = true
     group by contracts_activity.organization_id, contracts_activity.date
 ),
 
@@ -406,6 +424,73 @@ worker_relationships as ( -- calculating the number of worker relationships crea
     group by type.organization_id, relationships.created_at::date
 ),
 
+hr__workers_w_org_structure as (
+    select
+        spine.date,
+        spine.organization_id,
+        count(case when events.event_type = 'assigned_org_str' then spine.hris_profile_id end)
+            as count_workers_with_assigned_structures_to_date,
+        count(case when events.event_type = 'assigned_worker_rel' then spine.hris_profile_id end)
+            as count_workers_with_assigned_relationships_to_date,
+        count(case when events.event_type = 'assigned_manager' then spine.hris_profile_id end)
+            as count_workers_with_assigned_manager_to_date,
+        count_workers_with_assigned_relationships_to_date - coalesce(count_workers_with_assigned_manager_to_date, 0)
+            as count_workers_with_assigned_other_relationships_to_date
+    from daily_hris_profile_spine as spine
+        inner join
+            (
+                -- assigned org structures
+                select
+                    'assigned_org_str' as event_type,
+                    ihp.hris_profile_id,
+                    hp.created_at::date as date,
+                    hp.hris_position_id::varchar as event_id
+                from {{ ref('stg_deel_public__hris_positions') }} as hp
+                    left join {{ ref('int_hris_profiles') }} as ihp
+                        on hp.hris_profile_id = ihp.hris_profile_oid
+                    inner join {{ ref('stg_deel_public__hris_teams') }} as team
+                        on hp.hris_team_id = team.hris_team_id
+                    inner join {{ ref('stg_deel_public__hris_org_structures') }} as str
+                        on team.hris_org_structure_id = str.hris_org_structure_id
+                where hp.hris_team_id is not null
+
+                union all
+
+                -- assignment of relationships - parent
+                select
+                    'assigned_worker_rel' as event_type,
+                    parent_hris_profile_id as hris_profile_id,
+                    created_at::date as date,
+                    hris_relationship_id::varchar as event_id
+                from {{ ref('stg_deel_public__hris_relationships') }}
+
+                union
+
+                -- assignment of relationships - child
+                select
+                    'assigned_worker_rel' as event_type,
+                    child_hris_profile_id as hris_profile_id,
+                    created_at::date as date,
+                    hris_relationship_id::varchar as event_id
+                from {{ ref('stg_deel_public__hris_relationships') }}
+
+                union all
+                -- assignment of a manager
+                select
+                    'assigned_manager' as event_type,
+                    child_hris_profile_id as hris_profile_id,
+                    created_at::date as date,
+                    hris_relationship_id::varchar as event_id
+                from {{ ref('int_deel_hr__hris_relationships') }}
+                where name in ('Direct Manager', 'Manager')
+            ) as events
+            on
+                spine.hris_profile_id = events.hris_profile_id
+                and spine.date >= events.date
+    where spine.count_active_contracts_on_date > 0
+    group by all
+),
+
 aggregated_results as (
     select
         {{ dbt_utils.generate_surrogate_key(['cross_join.date',
@@ -476,13 +561,31 @@ aggregated_results as (
 
         -- worker relationships
         coalesce(worker_relationships.count_all_relationships, 0) as count_relationships_assigned,
-        sum(count_relationships_assigned)
-            over (partition by cross_join.organization_id order by cross_join.date)
-        >= activation_metrics.active_count * 0.5 as has_majority_worker_relationships,
+        hr__workers_w_org_structure.count_workers_with_assigned_relationships_to_date,
+        hr__workers_w_org_structure.count_workers_with_assigned_manager_to_date,
+        hr__workers_w_org_structure.count_workers_with_assigned_other_relationships_to_date,
+        hr__workers_w_org_structure.count_workers_with_assigned_relationships_to_date / nullif(activation_metrics.active_count, 0)
+            as perc_workers_assigned_relationships,
+        hr__workers_w_org_structure.count_workers_with_assigned_manager_to_date / nullif(activation_metrics.active_count, 0)
+            as perc_workers_assigned_manager,
+        hr__workers_w_org_structure.count_workers_with_assigned_other_relationships_to_date / nullif(activation_metrics.active_count, 0)
+            as perc_workers_assigned_other_relationships,
+        perc_workers_assigned_relationships >= 0.5 as has_majority_worker_relationships,
 
         -- org structure
         coalesce(org_structure.count_teams, 0) as count_teams_created,
-        has_majority_worker_relationships or count_teams_created >= 1 as has_org_structure_or_worker_relations_adopted,
+        hr__workers_w_org_structure.count_workers_with_assigned_structures_to_date,
+        hr__workers_w_org_structure.count_workers_with_assigned_structures_to_date
+        / nullif(activation_metrics.active_count, 0) as perc_workers_assigned_org_structure,
+        perc_workers_assigned_org_structure >= 0.5 as has_majority_org_structure_assigned,
+
+        (
+            perc_workers_assigned_relationships > 0 and perc_workers_assigned_org_structure > 0
+            and sum(coalesce(org_structure.count_teams, 0))
+                over (partition by cross_join.organization_id order by cross_join.date)
+            > 0
+        ) as has_reached_org_structure_setup,
+
 
         -- org chart
         activation_metrics.count_org_chart,
@@ -618,6 +721,10 @@ aggregated_results as (
             on
                 cross_join.organization_id = worker_relationships.organization_id
                 and cross_join.date = worker_relationships.created_date
+        left join hr__workers_w_org_structure
+            on
+                cross_join.organization_id = hr__workers_w_org_structure.organization_id
+                and cross_join.date = hr__workers_w_org_structure.date
 
         --noqa: disable=LT02
         {% for product in products %}
@@ -700,10 +807,15 @@ final as (
         daily_sum_features_used,
         sum_features_used_28d,
 
+        count_workers_with_assigned_relationships_to_date,
+        count_workers_with_assigned_manager_to_date,
+        count_workers_with_assigned_other_relationships_to_date,
         has_majority_worker_relationships,
-        has_org_structure_or_worker_relations_adopted,
         count_relationships_assigned,
         count_teams_created,
+        count_workers_with_assigned_structures_to_date,
+        has_majority_org_structure_assigned,
+        has_reached_org_structure_setup,
 
         count_active_workers_eor,
         count_active_workers_gp,
