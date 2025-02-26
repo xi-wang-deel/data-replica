@@ -6,67 +6,22 @@
     tags = ['daily']
 ) }}
 
-
-{% set fivetran_connectors = [
-'facebook_ads',
-'salesforce',
-'bing_ads',
-'zendesk_support',
-'twitter_ads',
-'jira',
-'sendgrid',
-'hubspot',
-'stripe',
-'google_ads_new_api',
-'stripe_usa',
-'github',
-'google_search_console',
-'mail_db',
-'outreach',
-'stripe_sorted',
-'salesforce_lp',
-'product_postgres_lp',
-'wiki',
-'sorted',
-'netsuite_pg',
-'engage',
-'oauth2',
-'deelquicksync',
-'gainsight_customer_success',
-'looker',
-'netsuite2',
-'front_deel',
-'netsuite_sandbox',
-'stackadapt',
-'zavvy',
-'slack',
-'itunes_connect',
-'google_play',
-'monday',
-'zendesk_test',
-'sentry',
-'email_ingestor',
-'email',
-] %}
-
 with snowflake_raw_tables as (
     select
-        lower(table_schema) as schema_name,
-        lower(table_name) as table_name
-    from {{ ref('stg_snowflake_public__information_schema') }}
-    where
-        db = 'RAW'
-        and lower(table_schema) in ({{ "'" ~ fivetran_connectors | join("', '") ~ "'" }})
+        lower(inf.table_schema) as schema_name,
+        lower(inf.table_name) as table_name
+    from {{ ref('stg_snowflake_public__information_schema') }} as inf
+        inner join {{ ref('fivetran_saas_connectors') }} as conn on lower(inf.table_schema) = conn.connector_name
+    where inf.db = 'RAW'
 ),
 
 dbt_sources as (
     select
-        source_name as schema_name,
-        split(source_id, '.')[3]::varchar as table_name
-    from {{ ref('stg_dbt_manifest_deel__sources') }}
-    where
-        database = 'raw'
-        and lower(source_name) in ({{ "'" ~ fivetran_connectors | join("', '") ~ "'" }})
+        sou.source_name as schema_name,
+        split(sou.source_id, '.')[3]::varchar as table_name
+    from {{ ref('stg_dbt_manifest_deel__sources') }} as sou
+        inner join {{ ref('fivetran_saas_connectors') }} as conn on lower(sou.source_name) = conn.connector_name
+    where sou.database = 'raw'
 ),
 
 joined_raw_tables_and_sources as (

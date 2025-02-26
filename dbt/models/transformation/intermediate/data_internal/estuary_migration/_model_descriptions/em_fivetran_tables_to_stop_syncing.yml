@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: em_fivetran_tables_to_stop_syncing
+    config:
+      group: data_platform
+    description: |      
+      This table contains the list of all tables loaded by fivetran that are not being used in our dbt project.
+
+    columns:
+      - name: full_table_name
+        data_tests:
+          - unique
+          - not_null
+
+      - name: connector_name
+        data_tests:
+          - not_null
+
+      - name: avg_monthly_paid_active_rows
+        data_tests:
+          - not_null
