@@ -84,17 +84,17 @@ load_payout_enriched as (
 ),
 
 {% for agg_description in agg_description_list %}
-{{ agg_description.agg_type }}_payout_per_day as (
-    select
-        {{ agg_description.agg_column }}::text as agg_column,
-        '{{ agg_description.agg_type }}' as agg_type,
-        date_trunc('day', created_at)::date as payout_date,
-        sum(initial_withdrawal_amount_usd)::number(10, 2) as sum_one_day_actual_usd
+    {{ agg_description.agg_type }}_payout_per_day as (
+        select
+            {{ agg_description.agg_column }}::text as agg_column,
+            '{{ agg_description.agg_type }}' as agg_type,
+            date_trunc('day', created_at)::date as payout_date,
+            sum(initial_withdrawal_amount_usd)::number(10, 2) as sum_one_day_actual_usd
 
-    from load_payout_enriched
-    where agg_column is not null
-    group by all
-),
+        from load_payout_enriched
+        where agg_column is not null
+        group by all
+    ),
 {% endfor %}
 
 unioned as (

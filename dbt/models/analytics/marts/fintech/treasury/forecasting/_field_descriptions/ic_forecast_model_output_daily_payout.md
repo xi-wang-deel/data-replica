@@ -64,6 +64,14 @@ Actual payout value for this date, agg_type and agg_column in LC.
 Actual payout value for this date and the 2 next days, agg_type and agg_column in LC.
 {% enddocs %}
 
+{% docs ic_forecast_model_output_daily_payout__buffer_three_day_forecast_one_day_actual_usd %}
+Buffer recomended for three days forecast in USD.
+{% enddocs %}
+
+{% docs ic_forecast_model_output_daily_payout__buffer_three_day_forecast_one_day_actual_lc %}
+Buffer recomended for three days forecast in LC.
+{% enddocs %}
+
 {% docs ic_forecast_model_output_daily_payout__forecast_date %}
 Date of the forecast.
 {% enddocs %}

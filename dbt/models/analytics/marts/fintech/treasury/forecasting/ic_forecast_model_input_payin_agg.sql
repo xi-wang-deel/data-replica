@@ -21,7 +21,7 @@
 with load_payin as (
     select
         {% for agg_description in agg_description_list %}
-        {{ agg_description.agg_column }},
+            {{ agg_description.agg_column }},
         {% endfor %}
         coalesce(payment_cycle_scale, 'not_available') as payment_cycle_scale,
         coalesce(contract_type_group, 'not_available') as contract_type_group,

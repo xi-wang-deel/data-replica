@@ -44,8 +44,8 @@ load_due_payments as (
         contract_id,
         payment_cycle_scale,
         {% for agg_description in agg_description_list %}
-        {{ agg_description.agg_column }},
-        {{ agg_description.paid_work_column }},
+            {{ agg_description.agg_column }},
+            {{ agg_description.paid_work_column }},
         {% endfor %}
         contract_type_group,
         payment_due_at,
@@ -55,7 +55,7 @@ load_due_payments as (
 ),
 
 {% for agg_description in agg_description_list %}
-{{ agg_description.agg_type }}_table as (
+    {{ agg_description.agg_type }}_table as (
         select
             dr.generated_date as due_payment_reference_date,
             dp.{{ agg_description.agg_column }}::text as agg_column,
