@@ -176,6 +176,7 @@ final as (
         t.timezone,
         t.was_manager_involved,
         t.what_is_the_issue_about_techops,
+        t.explain_the_core_issue_reported_techops,
         t.od_article_efficiency,
         t.is_there_a_relevant_open_deel_article,
         t.is_the_relevant_information_available_in_open_deel,

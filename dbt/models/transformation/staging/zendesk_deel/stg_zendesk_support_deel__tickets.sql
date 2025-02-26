@@ -81,6 +81,7 @@ with final as (
         tic.custom_internal_help_reason as internal_help_reason,
         tic.custom_why_sla_missed_ as why_sla_missed,
         tic.custom_what_is_the_issue_about_ as what_is_the_issue_about_techops,
+        tic.custom_please_provide_a_one_liner_about_the_core_issue_reported as explain_the_core_issue_reported_techops,
         tic.custom_od_article_efficiency as od_article_efficiency,
         case
             when tic.custom_how_easy_difficult_was_this_to_handle_ = 'ticket_very_easy' then '1 - very easy'

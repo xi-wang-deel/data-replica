@@ -754,6 +754,10 @@ models:
       description: |
         {{ doc("zendesk_support_deel_tickets__what_is_the_issue_about_techops") }}
 
+    - name: explain_the_core_issue_reported_techops
+      description: |
+        {{ doc("zendesk_support_deel_tickets__explain_the_core_issue_reported_techops") }}
+
     - name: od_article_efficiency
       description: |
         {{ doc("zendesk_support_deel_tickets__od_article_efficiency") }}

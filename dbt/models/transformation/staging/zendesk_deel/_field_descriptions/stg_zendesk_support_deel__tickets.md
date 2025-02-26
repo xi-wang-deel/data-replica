@@ -569,3 +569,7 @@ Possible values:
 - **employee_timeoff_sync** – An issue with syncing employee time-off data.  
 - **invoice_not_syncing** – A problem where an invoice fails to sync properly.  
 {% enddocs %}
+
+{% docs zendesk_support_deel_tickets__explain_the_core_issue_reported_techops %} 
+Field to provide an explanation about the techops issue reported to give more context to the ticket
+{% enddocs %}
