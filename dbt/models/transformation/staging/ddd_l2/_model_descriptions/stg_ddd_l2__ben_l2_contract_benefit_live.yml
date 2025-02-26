@@ -1,0 +1,144 @@
+version: 2
+
+models:
+  - name: stg_ddd_l2__ben_l2_contract_benefit_live
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the raw.ddd_l2.ben_l2_contract_benefit_live source for downstream data modeling.
+    columns:
+      - name: transaction_id
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_contract_benefit_live__transaction_id") }}
+      
+      - name: employee_provider_name
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_contract_benefit_live__employee_provider_name") }}
+      
+      - name: contract_id
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_contract_benefit_live__contract_id") }}
+      
+      - name: group_id
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_contract_benefit_live__group_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_contract_benefit_live__organization_id") }}
+      
+      - name: worker_id
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_contract_benefit_live__worker_id") }}
+      
+      - name: _id
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_contract_benefit_live___id") }}
+      
+      - name: contract_benefit_id
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_contract_benefit_live__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: source_schema
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_contract_benefit_live__source_schema") }}
+      
+      - name: benefit_name
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_contract_benefit_live__benefit_name") }}
+      
+      - name: number_of_dependents
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_contract_benefit_live__number_of_dependents") }}
+      
+      - name: employee_plan_name
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_contract_benefit_live__employee_plan_name") }}
+      
+      - name: version
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_contract_benefit_live__version") }}
+      
+      - name: enrollment_status
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_contract_benefit_live__enrollment_status") }}
+      
+      - name: period
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_contract_benefit_live__period") }}
+      
+      - name: rejection_reason
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_contract_benefit_live__rejection_reason") }}
+      
+      - name: source_table
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_contract_benefit_live__source_table") }}
+      
+      - name: has_disability
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_contract_benefit_live__has_disability") }}
+      
+      - name: asserted_to
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_contract_benefit_live__asserted_to") }}
+      
+      - name: last_ingest_date
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_contract_benefit_live__last_ingest_date") }}
+      
+      - name: asserted_from
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_contract_benefit_live__asserted_from") }}
+      
+      - name: processing_timestamp
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_contract_benefit_live__processing_timestamp") }}
+      
+      - name: effective_from
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_contract_benefit_live__effective_from") }}
+      
+      - name: source_system_timestamp
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_contract_benefit_live__source_system_timestamp") }}
+      
+      - name: effective_to
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_contract_benefit_live__effective_to") }}
+      
+      - name: current_period_employee_coverage_cost
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_contract_benefit_live__current_period_employee_coverage_cost") }}
+      
+      - name: current_period_dependents_coverage_cost
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_contract_benefit_live__current_period_dependents_coverage_cost") }}
+      
+      - name: annual_total_cost
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_contract_benefit_live__annual_total_cost") }}
+      
+      - name: current_period_total_cost
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_contract_benefit_live__current_period_total_cost") }}
+      
+      - name: current_period_employer_contribution
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_contract_benefit_live__current_period_employer_contribution") }}
+      
+      - name: current_period_employee_contribution
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_contract_benefit_live__current_period_employee_contribution") }}
+      
+      - name: annual_employer_contribution
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_contract_benefit_live__annual_employer_contribution") }}
+      
+      - name: annual_employee_contribution
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_contract_benefit_live__annual_employee_contribution") }}
+      

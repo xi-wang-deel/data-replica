@@ -1,0 +1,72 @@
+version: 2
+
+models:
+  - name: stg_ddd_l2__cexp_l2_payment_method_live
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the raw.ddd_l2.cexp_l2_payment_method_live source for downstream data modeling.
+    columns:
+      - name: _id
+        description: |
+          {{ doc("stg_ddd_l2__cexp_l2_payment_method_live___id") }}
+      
+      - name: payment_method_id
+        description: |
+          {{ doc("stg_ddd_l2__cexp_l2_payment_method_live__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: transaction_id
+        description: |
+          {{ doc("stg_ddd_l2__cexp_l2_payment_method_live__transaction_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_ddd_l2__cexp_l2_payment_method_live__organization_id") }}
+      
+      - name: method_name
+        description: |
+          {{ doc("stg_ddd_l2__cexp_l2_payment_method_live__method_name") }}
+      
+      - name: version
+        description: |
+          {{ doc("stg_ddd_l2__cexp_l2_payment_method_live__version") }}
+      
+      - name: type
+        description: |
+          {{ doc("stg_ddd_l2__cexp_l2_payment_method_live__type") }}
+      
+      - name: source_table
+        description: |
+          {{ doc("stg_ddd_l2__cexp_l2_payment_method_live__source_table") }}
+      
+      - name: source_schema
+        description: |
+          {{ doc("stg_ddd_l2__cexp_l2_payment_method_live__source_schema") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_ddd_l2__cexp_l2_payment_method_live__created_at") }}
+      
+      - name: refreshed_at
+        description: |
+          {{ doc("stg_ddd_l2__cexp_l2_payment_method_live__refreshed_at") }}
+      
+      - name: processing_timestamp
+        description: |
+          {{ doc("stg_ddd_l2__cexp_l2_payment_method_live__processing_timestamp") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_ddd_l2__cexp_l2_payment_method_live__updated_at") }}
+      
+      - name: source_system_timestamp
+        description: |
+          {{ doc("stg_ddd_l2__cexp_l2_payment_method_live__source_system_timestamp") }}
+      
+      - name: payload
+        description: |
+          {{ doc("stg_ddd_l2__cexp_l2_payment_method_live__payload") }}
+      

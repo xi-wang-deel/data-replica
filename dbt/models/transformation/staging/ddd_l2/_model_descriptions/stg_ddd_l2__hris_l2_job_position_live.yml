@@ -1,0 +1,84 @@
+version: 2
+
+models:
+  - name: stg_ddd_l2__hris_l2_job_position_live
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the raw.ddd_l2.hris_l2_job_position_live source for downstream data modeling.
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("stg_ddd_l2__hris_l2_job_position_live__organization_id") }}
+      
+      - name: _id
+        description: |
+          {{ doc("stg_ddd_l2__hris_l2_job_position_live___id") }}
+      
+      - name: job_position_id
+        description: |
+          {{ doc("stg_ddd_l2__hris_l2_job_position_live__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: transaction_id
+        description: |
+          {{ doc("stg_ddd_l2__hris_l2_job_position_live__transaction_id") }}
+      
+      - name: job_title_id
+        description: |
+          {{ doc("stg_ddd_l2__hris_l2_job_position_live__job_title_id") }}
+      
+      - name: worker_id
+        description: |
+          {{ doc("stg_ddd_l2__hris_l2_job_position_live__worker_id") }}
+      
+      - name: seniority_id
+        description: |
+          {{ doc("stg_ddd_l2__hris_l2_job_position_live__seniority_id") }}
+      
+      - name: status
+        description: |
+          {{ doc("stg_ddd_l2__hris_l2_job_position_live__status") }}
+      
+      - name: reason
+        description: |
+          {{ doc("stg_ddd_l2__hris_l2_job_position_live__reason") }}
+      
+      - name: source_schema
+        description: |
+          {{ doc("stg_ddd_l2__hris_l2_job_position_live__source_schema") }}
+      
+      - name: priority
+        description: |
+          {{ doc("stg_ddd_l2__hris_l2_job_position_live__priority") }}
+      
+      - name: source_table
+        description: |
+          {{ doc("stg_ddd_l2__hris_l2_job_position_live__source_table") }}
+      
+      - name: version
+        description: |
+          {{ doc("stg_ddd_l2__hris_l2_job_position_live__version") }}
+      
+      - name: source_system_timestamp
+        description: |
+          {{ doc("stg_ddd_l2__hris_l2_job_position_live__source_system_timestamp") }}
+      
+      - name: processing_timestamp
+        description: |
+          {{ doc("stg_ddd_l2__hris_l2_job_position_live__processing_timestamp") }}
+      
+      - name: current_start_date
+        description: |
+          {{ doc("stg_ddd_l2__hris_l2_job_position_live__current_start_date") }}
+      
+      - name: relation_created_at
+        description: |
+          {{ doc("stg_ddd_l2__hris_l2_job_position_live__relation_created_at") }}
+      
+      - name: worker_positions
+        description: |
+          {{ doc("stg_ddd_l2__hris_l2_job_position_live__worker_positions") }}
+      

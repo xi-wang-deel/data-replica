@@ -1,0 +1,68 @@
+version: 2
+
+models:
+  - name: stg_ddd_l2__dhcm_l2_compensation_live
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the raw.ddd_l2.dhcm_l2_compensation_live source for downstream data modeling.
+    columns:
+      - name: transaction_id
+        description: |
+          {{ doc("stg_ddd_l2__dhcm_l2_compensation_live__transaction_id") }}
+      
+      - name: worker_id
+        description: |
+          {{ doc("stg_ddd_l2__dhcm_l2_compensation_live__worker_id") }}
+      
+      - name: compensation_id
+        description: |
+          {{ doc("stg_ddd_l2__dhcm_l2_compensation_live__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: _id
+        description: |
+          {{ doc("stg_ddd_l2__dhcm_l2_compensation_live___id") }}
+      
+      - name: cycle
+        description: |
+          {{ doc("stg_ddd_l2__dhcm_l2_compensation_live__cycle") }}
+      
+      - name: scale
+        description: |
+          {{ doc("stg_ddd_l2__dhcm_l2_compensation_live__scale") }}
+      
+      - name: rate
+        description: |
+          {{ doc("stg_ddd_l2__dhcm_l2_compensation_live__rate") }}
+      
+      - name: source_table
+        description: |
+          {{ doc("stg_ddd_l2__dhcm_l2_compensation_live__source_table") }}
+      
+      - name: version
+        description: |
+          {{ doc("stg_ddd_l2__dhcm_l2_compensation_live__version") }}
+      
+      - name: currency
+        description: |
+          {{ doc("stg_ddd_l2__dhcm_l2_compensation_live__currency") }}
+      
+      - name: source_schema
+        description: |
+          {{ doc("stg_ddd_l2__dhcm_l2_compensation_live__source_schema") }}
+      
+      - name: processing_timestamp
+        description: |
+          {{ doc("stg_ddd_l2__dhcm_l2_compensation_live__processing_timestamp") }}
+      
+      - name: source_system_timestamp
+        description: |
+          {{ doc("stg_ddd_l2__dhcm_l2_compensation_live__source_system_timestamp") }}
+      
+      - name: variable_compensations
+        description: |
+          {{ doc("stg_ddd_l2__dhcm_l2_compensation_live__variable_compensations") }}
+      

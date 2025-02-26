@@ -31,6 +31,7 @@
 # All Customer Analytics changes require Data Platform AE + Mikael's approval
 /dbt/models/customer_analytics/ @letsdeel/customer-analytics-data-team
 /dbt/data/customer_analytics/seed__organization_access_entitlements.csv @letsdeel/customer-analytics-data-team
+/dbt/models/transformation/staging/ddd_l2 @letsdeel/customer-analytics-data-team @letsdeel/data-engineering-team
 
 # Customer Success
 /dbt/models/transformation/intermediate/customer_success @letsdeel/customer-success-analytics-data-team @letsdeel/analytics-engineer-data-team

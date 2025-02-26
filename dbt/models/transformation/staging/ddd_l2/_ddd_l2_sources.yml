@@ -1,0 +1,29 @@
+version: 2
+
+sources:
+  - name: ddd_l2
+    database: raw
+    tables:
+      - name: ats_l2_application_live
+      - name: ats_l2_candidate_live
+      - name: ats_l2_job_live
+      - name: ats_l2_job_posting_live
+      - name: ben_l2_beneficiary_live
+      - name: ben_l2_contract_benefit_live
+      - name: ben_l2_dependent_live
+      - name: cexp_l2_payment_statement_live
+      - name: contr_l2_contract_live
+      - name: contr_l2_eor_contract_live
+      - name: dhcm_l2_compensation_live
+      - name: extra_l2_equity_live
+      - name: hris_l2_job_position_live
+      - name: hris_l2_person_live
+      - name: ic_l2_work_statement_live
+      - name: inv_l2_invoice_line_item_live
+      - name: inv_l2_invoice_live
+      - name: plat_l2_legal_entity_live
+      - name: cexp_l2_payment_method_live
+      - name: hris_l2_dynamic_group_live
+      - name: ic_l2_contract_live
+      - name: onb_l2_termination_live
+      - name: extra_l2_coworking_live

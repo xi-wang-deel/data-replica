@@ -1,0 +1,144 @@
+version: 2
+
+models:
+  - name: stg_ddd_l2__onb_l2_termination_live
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the raw.ddd_l2.onb_l2_termination_live source for downstream data modeling.
+    columns:
+      - name: termination_id
+        description: |
+          {{ doc("stg_ddd_l2__onb_l2_termination_live__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: ended_by_profile_id
+        description: |
+          {{ doc("stg_ddd_l2__onb_l2_termination_live__ended_by_profile_id") }}
+      
+      - name: contract_id
+        description: |
+          {{ doc("stg_ddd_l2__onb_l2_termination_live__contract_id") }}
+      
+      - name: worker_id
+        description: |
+          {{ doc("stg_ddd_l2__onb_l2_termination_live__worker_id") }}
+      
+      - name: group_id
+        description: |
+          {{ doc("stg_ddd_l2__onb_l2_termination_live__group_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_ddd_l2__onb_l2_termination_live__organization_id") }}
+      
+      - name: transaction_id
+        description: |
+          {{ doc("stg_ddd_l2__onb_l2_termination_live__transaction_id") }}
+      
+      - name: _id
+        description: |
+          {{ doc("stg_ddd_l2__onb_l2_termination_live___id") }}
+      
+      - name: eligible_for_rehire
+        description: |
+          {{ doc("stg_ddd_l2__onb_l2_termination_live__eligible_for_rehire") }}
+      
+      - name: termination_details
+        description: |
+          {{ doc("stg_ddd_l2__onb_l2_termination_live__termination_details") }}
+      
+      - name: source_table
+        description: |
+          {{ doc("stg_ddd_l2__onb_l2_termination_live__source_table") }}
+      
+      - name: termination_impact
+        description: |
+          {{ doc("stg_ddd_l2__onb_l2_termination_live__termination_impact") }}
+      
+      - name: probation_period
+        description: |
+          {{ doc("stg_ddd_l2__onb_l2_termination_live__probation_period") }}
+      
+      - name: termination_type
+        description: |
+          {{ doc("stg_ddd_l2__onb_l2_termination_live__termination_type") }}
+      
+      - name: termination_reason
+        description: |
+          {{ doc("stg_ddd_l2__onb_l2_termination_live__termination_reason") }}
+      
+      - name: status
+        description: |
+          {{ doc("stg_ddd_l2__onb_l2_termination_live__status") }}
+      
+      - name: quantity_reminders_sent
+        description: |
+          {{ doc("stg_ddd_l2__onb_l2_termination_live__quantity_reminders_sent") }}
+      
+      - name: source_schema
+        description: |
+          {{ doc("stg_ddd_l2__onb_l2_termination_live__source_schema") }}
+      
+      - name: refund_currency
+        description: |
+          {{ doc("stg_ddd_l2__onb_l2_termination_live__refund_currency") }}
+      
+      - name: refund_total
+        description: |
+          {{ doc("stg_ddd_l2__onb_l2_termination_live__refund_total") }}
+      
+      - name: custom_termination_reason
+        description: |
+          {{ doc("stg_ddd_l2__onb_l2_termination_live__custom_termination_reason") }}
+      
+      - name: desired_end_date
+        description: |
+          {{ doc("stg_ddd_l2__onb_l2_termination_live__desired_end_date") }}
+      
+      - name: time_off_used
+        description: |
+          {{ doc("stg_ddd_l2__onb_l2_termination_live__time_off_used") }}
+      
+      - name: version
+        description: |
+          {{ doc("stg_ddd_l2__onb_l2_termination_live__version") }}
+      
+      - name: termination_letter_signature_type
+        description: |
+          {{ doc("stg_ddd_l2__onb_l2_termination_live__termination_letter_signature_type") }}
+      
+      - name: termination_letter_status
+        description: |
+          {{ doc("stg_ddd_l2__onb_l2_termination_live__termination_letter_status") }}
+      
+      - name: termination_letter_worker_signed_at
+        description: |
+          {{ doc("stg_ddd_l2__onb_l2_termination_live__termination_letter_worker_signed_at") }}
+      
+      - name: legal_end_date
+        description: |
+          {{ doc("stg_ddd_l2__onb_l2_termination_live__legal_end_date") }}
+      
+      - name: end_date
+        description: |
+          {{ doc("stg_ddd_l2__onb_l2_termination_live__end_date") }}
+      
+      - name: processing_timestamp
+        description: |
+          {{ doc("stg_ddd_l2__onb_l2_termination_live__processing_timestamp") }}
+      
+      - name: source_system_timestamp
+        description: |
+          {{ doc("stg_ddd_l2__onb_l2_termination_live__source_system_timestamp") }}
+      
+      - name: termination_letter_client_signed_at
+        description: |
+          {{ doc("stg_ddd_l2__onb_l2_termination_live__termination_letter_client_signed_at") }}
+      
+      - name: termination_request_date
+        description: |
+          {{ doc("stg_ddd_l2__onb_l2_termination_live__termination_request_date") }}
+      

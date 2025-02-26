@@ -1,0 +1,64 @@
+version: 2
+
+models:
+  - name: stg_ddd_l2__ats_l2_job_posting_live
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the raw.ddd_l2.ats_l2_job_posting_live source for downstream data modeling.
+    columns:
+      - name: _id
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_job_posting_live___id") }}
+      
+      - name: transaction_id
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_job_posting_live__transaction_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_job_posting_live__organization_id") }}
+      
+      - name: job_posting_id
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_job_posting_live__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: source_schema
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_job_posting_live__source_schema") }}
+      
+      - name: source_table
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_job_posting_live__source_table") }}
+      
+      - name: status
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_job_posting_live__status") }}
+      
+      - name: version
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_job_posting_live__version") }}
+      
+      - name: application_form_title
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_job_posting_live__application_form_title") }}
+      
+      - name: title
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_job_posting_live__title") }}
+      
+      - name: is_visible_on_career_page
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_job_posting_live__is_visible_on_career_page") }}
+      
+      - name: processing_timestamp
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_job_posting_live__processing_timestamp") }}
+      
+      - name: source_system_timestamp
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_job_posting_live__source_system_timestamp") }}
+      

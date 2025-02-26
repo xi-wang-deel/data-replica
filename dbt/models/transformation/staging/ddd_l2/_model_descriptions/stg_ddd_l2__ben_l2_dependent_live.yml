@@ -1,0 +1,112 @@
+version: 2
+
+models:
+  - name: stg_ddd_l2__ben_l2_dependent_live
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the raw.ddd_l2.ben_l2_dependent_live source for downstream data modeling.
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_dependent_live__organization_id") }}
+      
+      - name: contract_benefit_id
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_dependent_live__contract_benefit_id") }}
+      
+      - name: benefit_dependent_id
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_dependent_live__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: group_id
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_dependent_live__group_id") }}
+      
+      - name: transaction_id
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_dependent_live__transaction_id") }}
+      
+      - name: worker_id
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_dependent_live__worker_id") }}
+      
+      - name: _id
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_dependent_live___id") }}
+      
+      - name: last_name
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_dependent_live__last_name") }}
+      
+      - name: state
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_dependent_live__state") }}
+      
+      - name: email
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_dependent_live__email") }}
+      
+      - name: relation_type
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_dependent_live__relation_type") }}
+      
+      - name: gender
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_dependent_live__gender") }}
+      
+      - name: source_schema
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_dependent_live__source_schema") }}
+      
+      - name: social_security_number
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_dependent_live__social_security_number") }}
+      
+      - name: source_table
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_dependent_live__source_table") }}
+      
+      - name: city
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_dependent_live__city") }}
+      
+      - name: version
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_dependent_live__version") }}
+      
+      - name: address_line2
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_dependent_live__address_line2") }}
+      
+      - name: zip_code
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_dependent_live__zip_code") }}
+      
+      - name: address_line
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_dependent_live__address_line") }}
+      
+      - name: first_name
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_dependent_live__first_name") }}
+      
+      - name: is_full_time_student
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_dependent_live__is_full_time_student") }}
+      
+      - name: date_of_birth
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_dependent_live__date_of_birth") }}
+      
+      - name: processing_timestamp
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_dependent_live__processing_timestamp") }}
+      
+      - name: source_system_timestamp
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_dependent_live__source_system_timestamp") }}
+      

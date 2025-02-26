@@ -1,0 +1,152 @@
+version: 2
+
+models:
+  - name: stg_ddd_l2__ic_l2_contract_live
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the raw.ddd_l2.ic_l2_contract_live source for downstream data modeling.
+    columns:
+      - name: creator_profile_id
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_contract_live__creator_profile_id") }}
+      
+      - name: group_id
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_contract_live__group_id") }}
+      
+      - name: contractor_profile_id
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_contract_live__contractor_profile_id") }}
+      
+      - name: client_profile_id
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_contract_live__client_profile_id") }}
+      
+      - name: transaction_id
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_contract_live__transaction_id") }}
+      
+      - name: client_legal_entity_id
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_contract_live__client_legal_entity_id") }}
+      
+      - name: team_id
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_contract_live__team_id") }}
+      
+      - name: worker_hris_profile_id
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_contract_live__worker_hris_profile_id") }}
+      
+      - name: worker_id
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_contract_live__worker_id") }}
+      
+      - name: contract_id
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_contract_live__id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: _id
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_contract_live___id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_contract_live__organization_id") }}
+      
+      - name: seniority_name
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_contract_live__seniority_name") }}
+      
+      - name: timezone
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_contract_live__timezone") }}
+      
+      - name: source_table
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_contract_live__source_table") }}
+      
+      - name: job_title_name
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_contract_live__job_title_name") }}
+      
+      - name: type
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_contract_live__type") }}
+      
+      - name: state
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_contract_live__state") }}
+      
+      - name: source_schema
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_contract_live__source_schema") }}
+      
+      - name: version
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_contract_live__version") }}
+      
+      - name: name
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_contract_live__name") }}
+      
+      - name: status
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_contract_live__status") }}
+      
+      - name: country
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_contract_live__country") }}
+      
+      - name: contractor_signature
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_contract_live__contractor_signature") }}
+      
+      - name: description
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_contract_live__description") }}
+      
+      - name: client_signature
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_contract_live__client_signature") }}
+      
+      - name: start_date
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_contract_live__start_date") }}
+      
+      - name: completion_date
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_contract_live__completion_date") }}
+      
+      - name: client_signed_at
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_contract_live__client_signed_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_contract_live__created_at") }}
+      
+      - name: applied_termination_timestamp
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_contract_live__applied_termination_timestamp") }}
+      
+      - name: contractor_signed_at
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_contract_live__contractor_signed_at") }}
+      
+      - name: processing_timestamp
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_contract_live__processing_timestamp") }}
+      
+      - name: completion_timestamp
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_contract_live__completion_timestamp") }}
+      
+      - name: source_system_timestamp
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_contract_live__source_system_timestamp") }}
+      

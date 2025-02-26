@@ -1,0 +1,92 @@
+version: 2
+
+models:
+  - name: stg_ddd_l2__extra_l2_coworking_live
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the raw.ddd_l2.extra_l2_coworking_live source for downstream data modeling.
+    columns:
+      - name: worker_id
+        description: |
+          {{ doc("stg_ddd_l2__extra_l2_coworking_live__worker_id") }}
+      
+      - name: coworking_id
+        description: |
+          {{ doc("stg_ddd_l2__extra_l2_coworking_live__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: transaction_id
+        description: |
+          {{ doc("stg_ddd_l2__extra_l2_coworking_live__transaction_id") }}
+      
+      - name: provider
+        description: |
+          {{ doc("stg_ddd_l2__extra_l2_coworking_live__provider") }}
+      
+      - name: provider_priority
+        description: |
+          {{ doc("stg_ddd_l2__extra_l2_coworking_live__provider_priority") }}
+      
+      - name: _id
+        description: |
+          {{ doc("stg_ddd_l2__extra_l2_coworking_live___id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_ddd_l2__extra_l2_coworking_live__organization_id") }}
+      
+      - name: contract_id
+        description: |
+          {{ doc("stg_ddd_l2__extra_l2_coworking_live__contract_id") }}
+      
+      - name: source_table
+        description: |
+          {{ doc("stg_ddd_l2__extra_l2_coworking_live__source_table") }}
+      
+      - name: version
+        description: |
+          {{ doc("stg_ddd_l2__extra_l2_coworking_live__version") }}
+      
+      - name: monthly_price
+        description: |
+          {{ doc("stg_ddd_l2__extra_l2_coworking_live__monthly_price") }}
+      
+      - name: status
+        description: |
+          {{ doc("stg_ddd_l2__extra_l2_coworking_live__status") }}
+      
+      - name: type
+        description: |
+          {{ doc("stg_ddd_l2__extra_l2_coworking_live__type") }}
+      
+      - name: currency
+        description: |
+          {{ doc("stg_ddd_l2__extra_l2_coworking_live__currency") }}
+      
+      - name: source_schema
+        description: |
+          {{ doc("stg_ddd_l2__extra_l2_coworking_live__source_schema") }}
+      
+      - name: membership_end_date
+        description: |
+          {{ doc("stg_ddd_l2__extra_l2_coworking_live__membership_end_date") }}
+      
+      - name: processing_timestamp
+        description: |
+          {{ doc("stg_ddd_l2__extra_l2_coworking_live__processing_timestamp") }}
+      
+      - name: source_system_timestamp
+        description: |
+          {{ doc("stg_ddd_l2__extra_l2_coworking_live__source_system_timestamp") }}
+      
+      - name: membership_start_date
+        description: |
+          {{ doc("stg_ddd_l2__extra_l2_coworking_live__membership_start_date") }}
+      
+      - name: request_date
+        description: |
+          {{ doc("stg_ddd_l2__extra_l2_coworking_live__request_date") }}
+      

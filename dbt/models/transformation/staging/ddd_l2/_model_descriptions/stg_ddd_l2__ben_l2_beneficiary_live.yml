@@ -1,0 +1,92 @@
+version: 2
+
+models:
+  - name: stg_ddd_l2__ben_l2_beneficiary_live
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the raw.ddd_l2.ben_l2_beneficiary_live source for downstream data modeling.
+    columns:
+      - name: transaction_id
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_beneficiary_live__transaction_id") }}
+      
+      - name: worker_id
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_beneficiary_live__worker_id") }}
+      
+      - name: contract_benefit_id
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_beneficiary_live__contract_benefit_id") }}
+      
+      - name: _id
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_beneficiary_live___id") }}
+      
+      - name: benefit_beneficiary_id
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_beneficiary_live__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: group_id
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_beneficiary_live__group_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_beneficiary_live__organization_id") }}
+      
+      - name: name
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_beneficiary_live__name") }}
+      
+      - name: version
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_beneficiary_live__version") }}
+      
+      - name: source_table
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_beneficiary_live__source_table") }}
+      
+      - name: beneficiary_type
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_beneficiary_live__beneficiary_type") }}
+      
+      - name: source_schema
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_beneficiary_live__source_schema") }}
+      
+      - name: address_line
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_beneficiary_live__address_line") }}
+      
+      - name: zip_code
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_beneficiary_live__zip_code") }}
+      
+      - name: state
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_beneficiary_live__state") }}
+      
+      - name: benefit_percent
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_beneficiary_live__benefit_percent") }}
+      
+      - name: city
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_beneficiary_live__city") }}
+      
+      - name: date_of_birth
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_beneficiary_live__date_of_birth") }}
+      
+      - name: source_system_timestamp
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_beneficiary_live__source_system_timestamp") }}
+      
+      - name: processing_timestamp
+        description: |
+          {{ doc("stg_ddd_l2__ben_l2_beneficiary_live__processing_timestamp") }}
+      

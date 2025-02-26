@@ -1,0 +1,68 @@
+version: 2
+
+models:
+  - name: stg_ddd_l2__ats_l2_candidate_live
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the raw.ddd_l2.ats_l2_candidate_live source for downstream data modeling.
+    columns:
+      - name: _id
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_candidate_live___id") }}
+      
+      - name: candidate_id
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_candidate_live__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: application_ids
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_candidate_live__application_ids") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_candidate_live__organization_id") }}
+      
+      - name: transaction_id
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_candidate_live__transaction_id") }}
+      
+      - name: phone_number
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_candidate_live__phone_number") }}
+      
+      - name: first_name
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_candidate_live__first_name") }}
+      
+      - name: source_schema
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_candidate_live__source_schema") }}
+      
+      - name: version
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_candidate_live__version") }}
+      
+      - name: source_table
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_candidate_live__source_table") }}
+      
+      - name: email
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_candidate_live__email") }}
+      
+      - name: last_name
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_candidate_live__last_name") }}
+      
+      - name: processing_timestamp
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_candidate_live__processing_timestamp") }}
+      
+      - name: source_system_timestamp
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_candidate_live__source_system_timestamp") }}
+      

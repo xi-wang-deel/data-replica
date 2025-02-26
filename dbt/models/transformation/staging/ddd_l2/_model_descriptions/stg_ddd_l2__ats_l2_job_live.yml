@@ -1,0 +1,96 @@
+version: 2
+
+models:
+  - name: stg_ddd_l2__ats_l2_job_live
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the raw.ddd_l2.ats_l2_job_live source for downstream data modeling.
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_job_live__organization_id") }}
+      
+      - name: _id
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_job_live___id") }}
+      
+      - name: job_posting_ids
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_job_live__job_posting_ids") }}
+      
+      - name: transaction_id
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_job_live__transaction_id") }}
+      
+      - name: created_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_job_live__created_by_hris_organization_user_id") }}
+      
+      - name: job_id
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_job_live__id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: version
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_job_live__version") }}
+      
+      - name: title
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_job_live__title") }}
+      
+      - name: team
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_job_live__team") }}
+      
+      - name: source_table
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_job_live__source_table") }}
+      
+      - name: source_schema
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_job_live__source_schema") }}
+      
+      - name: status
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_job_live__status") }}
+      
+      - name: interview_plan
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_job_live__interview_plan") }}
+      
+      - name: closure_reason
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_job_live__closure_reason") }}
+      
+      - name: department
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_job_live__department") }}
+      
+      - name: source_system_timestamp
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_job_live__source_system_timestamp") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_job_live__created_at") }}
+      
+      - name: processing_timestamp
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_job_live__processing_timestamp") }}
+      
+      - name: locations
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_job_live__locations") }}
+      
+      - name: employment_types
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_job_live__employment_types") }}
+      
+      - name: compensation
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_job_live__compensation") }}
+      

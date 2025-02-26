@@ -1,0 +1,136 @@
+version: 2
+
+models:
+  - name: stg_ddd_l2__contr_l2_eor_contract_live
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the raw.ddd_l2.contr_l2_eor_contract_live source for downstream data modeling.
+    columns:
+      - name: _id
+        description: |
+          {{ doc("stg_ddd_l2__contr_l2_eor_contract_live___id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_ddd_l2__contr_l2_eor_contract_live__organization_id") }}
+      
+      - name: transaction_id
+        description: |
+          {{ doc("stg_ddd_l2__contr_l2_eor_contract_live__transaction_id") }}
+      
+      - name: eor_contract_id
+        description: |
+          {{ doc("stg_ddd_l2__contr_l2_eor_contract_live__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: version
+        description: |
+          {{ doc("stg_ddd_l2__contr_l2_eor_contract_live__version") }}
+      
+      - name: employment_term
+        description: |
+          {{ doc("stg_ddd_l2__contr_l2_eor_contract_live__employment_term") }}
+      
+      - name: work_arrangement
+        description: |
+          {{ doc("stg_ddd_l2__contr_l2_eor_contract_live__work_arrangement") }}
+      
+      - name: contract_type
+        description: |
+          {{ doc("stg_ddd_l2__contr_l2_eor_contract_live__contract_type") }}
+      
+      - name: scope
+        description: |
+          {{ doc("stg_ddd_l2__contr_l2_eor_contract_live__scope") }}
+      
+      - name: annual_salary
+        description: |
+          {{ doc("stg_ddd_l2__contr_l2_eor_contract_live__annual_salary") }}
+      
+      - name: source_schema
+        description: |
+          {{ doc("stg_ddd_l2__contr_l2_eor_contract_live__source_schema") }}
+      
+      - name: source_table
+        description: |
+          {{ doc("stg_ddd_l2__contr_l2_eor_contract_live__source_table") }}
+      
+      - name: job_title
+        description: |
+          {{ doc("stg_ddd_l2__contr_l2_eor_contract_live__job_title") }}
+      
+      - name: currency
+        description: |
+          {{ doc("stg_ddd_l2__contr_l2_eor_contract_live__currency") }}
+      
+      - name: probation_period
+        description: |
+          {{ doc("stg_ddd_l2__contr_l2_eor_contract_live__probation_period") }}
+      
+      - name: signing_bonus
+        description: |
+          {{ doc("stg_ddd_l2__contr_l2_eor_contract_live__signing_bonus") }}
+      
+      - name: worker_state
+        description: |
+          {{ doc("stg_ddd_l2__contr_l2_eor_contract_live__worker_state") }}
+      
+      - name: status
+        description: |
+          {{ doc("stg_ddd_l2__contr_l2_eor_contract_live__status") }}
+      
+      - name: employment_type
+        description: |
+          {{ doc("stg_ddd_l2__contr_l2_eor_contract_live__employment_type") }}
+      
+      - name: seniority_level
+        description: |
+          {{ doc("stg_ddd_l2__contr_l2_eor_contract_live__seniority_level") }}
+      
+      - name: work_hours_per_week
+        description: |
+          {{ doc("stg_ddd_l2__contr_l2_eor_contract_live__work_hours_per_week") }}
+      
+      - name: contractual_end_date
+        description: |
+          {{ doc("stg_ddd_l2__contr_l2_eor_contract_live__contractual_end_date") }}
+      
+      - name: start_date
+        description: |
+          {{ doc("stg_ddd_l2__contr_l2_eor_contract_live__start_date") }}
+      
+      - name: source_system_timestamp
+        description: |
+          {{ doc("stg_ddd_l2__contr_l2_eor_contract_live__source_system_timestamp") }}
+      
+      - name: end_date
+        description: |
+          {{ doc("stg_ddd_l2__contr_l2_eor_contract_live__end_date") }}
+      
+      - name: seniority_date
+        description: |
+          {{ doc("stg_ddd_l2__contr_l2_eor_contract_live__seniority_date") }}
+      
+      - name: processing_timestamp
+        description: |
+          {{ doc("stg_ddd_l2__contr_l2_eor_contract_live__processing_timestamp") }}
+      
+      - name: fixed_allowances
+        description: |
+          {{ doc("stg_ddd_l2__contr_l2_eor_contract_live__fixed_allowances") }}
+      
+      - name: incentive_plans
+        description: |
+          {{ doc("stg_ddd_l2__contr_l2_eor_contract_live__incentive_plans") }}
+      
+      - name: notice_period
+        description: |
+          {{ doc("stg_ddd_l2__contr_l2_eor_contract_live__notice_period") }}
+      
+      - name: variable_compensation
+        description: |
+          {{ doc("stg_ddd_l2__contr_l2_eor_contract_live__variable_compensation") }}
+      
