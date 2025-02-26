@@ -31,9 +31,13 @@ models:
         description: |
           {{ doc("stg_deel_public__worker_misclassification_assessments__assessment_questionnaire_id") }}
 
-      - name: assessment_result
+      - name: misclassification_assessment_result
         description: |
           {{ doc("stg_deel_public__worker_misclassification_assessments__assessment_result") }}
+
+      - name: assessment_risk
+        description: |
+          {{ doc("stg_deel_public__worker_misclassification_assessments__assessment_risk") }}
 
       - name: assessment_status
         description: |

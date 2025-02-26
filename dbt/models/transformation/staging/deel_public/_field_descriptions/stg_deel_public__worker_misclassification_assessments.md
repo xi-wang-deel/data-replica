@@ -51,3 +51,7 @@ The response from the AI server
 {% docs stg_deel_public__worker_misclassification_assessments__questionnaire_answers %}
 The answers submitted by the client
 {% enddocs %}
+
+{% docs stg_deel_public__worker_misclassification_assessments__assessment_risk %}
+Risk assessment based on the misclassification result, where contractors classified as employees pose the highest risk.
+{% enddocs %}

@@ -65,6 +65,7 @@ final as ( -- combines assessments with contract upgrades to calculate key metri
         assessments.organization_id,
         assessments.assessment_questionnaire_id,
         assessments.misclassification_assessment_result,
+        assessments.assessment_risk,
         assessments.assessment_status,
         assessments.assessment_version,
         assessments.ai_server_response,

@@ -16,9 +16,16 @@ with final as (
         hris_profile_id,
         organization_id,
         assessment_questionnaire_id,
+
         -- Strings
         misclassification_assessment_result,
         status as assessment_status,
+        case misclassification_assessment_result
+            when 'Employee' then 'very high'
+            when 'Ambiguous' then 'high'
+            when 'Independent Contractor' then 'moderate'
+        end as assessment_risk,
+
         -- Numerics
         version as assessment_version,
         -- Booleans
@@ -37,6 +44,7 @@ with final as (
     where
         _fivetran_deleted = false
         and deleted_at is null
+        and {{ filter_out_test_org_id('organization_id') }}
 )
 
 select *
