@@ -8,6 +8,13 @@ models:
       View that aggregates on department_tier_2 and department_tier_3 levels for Deel internal worker with costs. 
     
     columns:
+      - name: unique_key
+        description: |
+          {{ doc('dim_deelers_agg_comp__unique_key') }}
+        data_tests:
+          - not_null
+          - unique
+
       - name: base_month
         description: |
           {{ doc('fact_workers_monthly_activity__base_month') }}

@@ -2,26 +2,37 @@
 
 {{
     config(
-        materialized = 'view',
+        materialized = 'table',
         database = env_var('SNOWFLAKE_ANALYTICS_DB'),
         schema = 'data_internal',
         tags = ['daily']
     )
 }}
 
+with base as (
+    select
+        base_month,
+        department_tier_2,
+        department_tier_3,
+        sum(total_active_workers) as headcount,
+        sum(total_worker_cost_usd_estimated) as worker_cost_usd
+    from {{ ref('fact_workers_monthly_activity') }}
+    group by
+        base_month,
+        department_tier_2,
+        department_tier_3
+),
 
-with final as (
- SELECT
-    base_month,
-    department_tier_2,
-    department_tier_3,
-    SUM(total_active_workers) AS headcount,
-    SUM(total_worker_cost_usd_estimated) AS worker_cost_usd
-from {{ ref('fact_workers_monthly_activity') }}
-GROUP BY
-    base_month,
-    department_tier_2,
-    department_tier_3
+final as (
+    select
+        {{ dbt_utils.generate_surrogate_key(['base_month', 'department_tier_2', 'department_tier_3']) }}
+            as unique_key,
+        base_month,
+        department_tier_2,
+        department_tier_3,
+        headcount,
+        case when headcount < 5 then 0 else worker_cost_usd end as worker_cost_usd
+    from base
 )
 
 select * from final
