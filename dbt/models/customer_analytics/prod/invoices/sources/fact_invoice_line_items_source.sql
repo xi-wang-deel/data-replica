@@ -1,4 +1,4 @@
--- fact_invoice_line_items_source.sql
+-- fact_invoice_line_items_source
 
 {{
   config(
