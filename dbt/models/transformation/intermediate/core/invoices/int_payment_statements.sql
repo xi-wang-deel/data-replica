@@ -107,8 +107,7 @@ netx_payment_terms as (
         dbt_valid_to
     from {{ ref('deel_public__organization_payment_terms_snapshot') }}
     where
-        status = 'ACTIVE'
-        and type != 'NA'
+        type != 'NA'
         and dbt_valid_to is null
 ),
 
