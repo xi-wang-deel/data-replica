@@ -48,44 +48,6 @@ view: +unified_adjustments {
     description: "AI review results groupped"
   }
 
-  dimension: ai_review_result_subgroup {
-    group_label: "Review Details"
-    type: string
-    sql: case
-        when ${ai_reviewed_raw} < '2025-01-22 17:00:00' -- Deprecated logic before ai_category_regulation and ai_server_response were not deprecated
-          then case
-            -- Not attempted to review by AI because of lacking category rule
-            when ${ai_category_regulation_bopt_action} is null and ${deel_adjustment_category_id} is null and ${adjustment_category_label} != 'Other - Expense' then 'Reason: Simple Category Rule not updated or complex rule not in Deel Engine'
-            when ${ai_category_regulation_bopt_action} is null and ${deel_adjustment_category_id} is not null and ${adjustment_category_label} != 'Other - Expense' then 'Reason: Custom category name not reviewed'
-            when ${ai_category_regulation_bopt_action} is null and ${deel_adjustment_category_id} is null and ${adjustment_category_label} = 'Other - Expense' then 'Reason: Category Other - Expense selected'
-
-            -- Attempted to be reviewed by AI
-            -- Not able to approve by AI
-            when ${is_document_validated_by_ai} = false and ${ai_review_result} = 'AWAITING_REVIEW' and ${ai_category_regulation_bopt_action} is not null then 'Reason: Invalid attachment (Not clear invoice or receipt)'
-            when ${is_document_validated_by_ai} = true and ${ai_review_result} = 'AWAITING_REVIEW' and ${ai_category_regulation_bopt_action} is not null then 'Reason: Over threshold or document does not meet requirments (missing information)'
-
-            -- Reviewed and correclty processed by AI
-            when ${ai_review_result} = 'APPROVED' then 'Expense auto-approved by AI'
-            when ${ai_review_result} = 'ESCALATED' then 'Expense escalated to PRM'
-            end
-
-        when ${ai_reviewed_raw} >= '2025-01-22 17:00:00'
-          then case
-          -- Not attempted to review by AI because of lacking category rule
-            when ${ai_review_result} != 'APPROVED' and ${adjustments_ai_verify_adjustment_histories.review_failure_reason} = 'MISSING_ADJUSTMENT_COMPLIANCE_CHECK' then 'Not attempted to review by AI'
-          -- Not able to approve by AI
-            when ${ai_review_result} != 'APPROVED' and ${adjustments_ai_verify_adjustment_histories.review_failure_reason} in ('ADJUSTMENT_NOT_COMPLIANT_SOFT_REVIEW', 'ADJUSTMENT_NOT_COMPLIANT_STRICT_REVIEW', 'ADJUSTMENT_AMOUNT_ABOVE_THRESHOLD') then 'Reason: Over threshold or document does not meet requirments (missing information)'
-            when ${ai_review_result} != 'APPROVED' and ${adjustments_ai_verify_adjustment_histories.review_failure_reason} is not null then initcap(replace(${adjustments_ai_verify_adjustment_histories.review_failure_reason}, '_', ' '))
-
-          -- Reviewed and correclty processed by AI
-            when ${ai_review_result} = 'APPROVED'  then 'Expense auto-approved by AI'
-            when ${ai_review_result} = 'ESCALATED' then 'Expense escalated to PRM'
-            end
-        else 'Not attempted to review by AI'
-        end;;
-    description: "AI review results groupped with details"
-  }
-
   dimension: is_compliant {
     group_label: "Review Details"
     type: yesno
@@ -158,7 +120,7 @@ view: +unified_adjustments {
     type: count_distinct
     sql: ${adjustments_id} ;;
     description: "The number of verified adjustments by AI"
-    filters: [ai_review_result_subgroup: "Expense auto-approved by AI"]
+    filters: [ai_review_result: "APPROVED"]
     drill_fields: [detail*]
   }
 
@@ -203,6 +165,30 @@ view: +unified_adjustments {
     sql: ${hours_from_client_review_to_bop_verification_or_now} ;;
     value_format_name: duration_hours
     description: "AVG Duration in hours from client approved an adjustment to adjustment verified by backoffice team."
+  }
+
+  measure: avg_hours_from_client_review_to_first_bop_verification {
+    group_label: "Average Measures"
+    type: average
+    sql: ${hours_from_client_review_to_first_bop_verification} ;;
+    value_format_name: duration_hours
+    description: "AVG Duration in hours from review creation to the first BOP verification."
+  }
+
+  measure: avg_hours_from_client_review_to_last_bop_verification {
+    group_label: "Average Measures"
+    type: average
+    sql: ${hours_from_client_review_to_last_bop_verification} ;;
+    value_format_name: duration_hours
+    description: "AVG Duration in hours from review creation to the last BOP verification."
+  }
+
+  measure: avg_hours_from_ready_to_followup_review_to_approval_or_now {
+    group_label: "Average Measures"
+    type: average
+    sql: ${hours_from_ready_to_followup_review_to_approval_or_now} ;;
+    value_format_name: duration_hours
+    description: "AVG Duration in hours from ready to followup review to approval or now."
   }
 
 #}

@@ -300,6 +300,34 @@ view: unified_adjustments {
     description: "True when document was validated by AI"
   }
 
+  dimension: is_awaiting_1st_review {
+    group_label: "Review Details"
+    type: yesno
+    sql: ${TABLE}.is_awaiting_1st_review ;;
+    description: "True when adjustment is awaiting 1st review"
+  }
+
+  dimension: is_awaiting_2nd_review {
+    group_label: "Review Details"
+    type: yesno
+    sql: ${TABLE}.is_awaiting_2nd_review ;;
+    description: "True when adjustment is awaiting 2nd review"
+  }
+
+  dimension: is_bop_sla_breached {
+    group_label: "Review Details"
+    type: yesno
+    sql: ${TABLE}.is_bop_sla_breached ;;
+    description: "True if BOP SLA breached"
+  }
+
+  dimension: is_followup_review_sla_breached {
+    group_label: "Review Details"
+    type: yesno
+    sql: ${TABLE}.is_followup_review_sla_breached ;;
+    description: "True if followup review SLA breached"
+  }
+
   dimension: adjustments_compliance_issues {
     group_label: "Review Details"
     type: string
@@ -344,6 +372,14 @@ view: unified_adjustments {
     sql: ${TABLE}.hours_from_client_review_to_last_bop_verification ;;
     value_format_name: duration_hours
     description: "Time from review creation to the last BOP verification"
+  }
+
+  dimension: hours_from_ready_to_followup_review_to_approval_or_now {
+    group_label: "Review Details"
+    type: number
+    sql: ${TABLE}.hours_from_ready_to_followup_review_to_approval_or_now ;;
+    value_format_name: duration_hours
+    description: "Time from ready to followup review to approval or now"
   }
 
   dimension: deel_adjustment_category_id {
