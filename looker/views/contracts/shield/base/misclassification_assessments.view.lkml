@@ -73,6 +73,12 @@ view: misclassification_assessments {
     description: "The result of the misclassification assessment, the type of worker suggested"
   }
 
+  dimension: assessment_risk {
+    type: string
+    sql: ${TABLE}.assessment_risk ;;
+    description: "Risk assessment based on the misclassification result, where contractors classified as employees pose the highest risk"
+  }
+
   dimension: assessment_status {
     type: string
     sql: ${TABLE}.assessment_status ;;
