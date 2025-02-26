@@ -28,7 +28,9 @@ with final as (
         answers
 
     from {{ source('deel_public', 'shield_questionnaire_assessments') }}
-    where _fivetran_deleted = false
+    where
+        _fivetran_deleted = false
+        and shield_questionnaire_assessments_id != '04a5c8f0-9ce6-4517-945c-48e29fd387de' -- temp fix until engineering investigation
 )
 
 select *
