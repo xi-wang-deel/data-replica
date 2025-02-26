@@ -12,7 +12,7 @@ view: +fact_deel_it_deliveries {
 
   #{
   set: detail {
-    fields: [product_category, product_category, to_country_name, warehouse_country_code, is_main_hofy_warehouse]
+    fields: [shipment_public_id_link, assignment_public_id, product_category, order_date_date, was_valid_otd_assignment, was_on_time_delivery, shipment_public_id, latest_delivery_on_date, delivered_on_date, warehouse_id, to_country, to_country_is_core, shipment_type, assignment_notes]
   }
   #}
 
@@ -38,6 +38,8 @@ view: +fact_deel_it_deliveries {
       }
   }
 
+
+
   #}
 
   ##################
@@ -45,6 +47,7 @@ view: +fact_deel_it_deliveries {
   ##################
 
   #{
+
   measure: avg_on_time_delivery {
     label: "Average On Time Delivery"
     group_label: "OTD Metrics"
@@ -52,6 +55,7 @@ view: +fact_deel_it_deliveries {
     sql: case when ${was_on_time_delivery} = 'yes' then 1 else 0 end ;;
     filters: [was_valid_otd_assignment: "yes"]
     drill_fields: [detail*]
+    description: "The average number of deliveries that were on time. Only applicable to deliveries where it is a valid on-time-delivery assignment"
     value_format: "0.0%"
   }
 
@@ -60,6 +64,7 @@ view: +fact_deel_it_deliveries {
     type: count_distinct
     sql: ${assignment_id};;
     filters: [was_valid_otd_assignment: "yes"]
+    description: "Counts the number of deliveries based on the assignment ID"
     drill_fields: [detail*]
   }
 
@@ -69,7 +74,8 @@ view: +fact_deel_it_deliveries {
     sql: ${assignment_id};;
     filters: [was_on_time_delivery: "no",
       was_valid_otd_assignment: "yes"]
-    drill_fields: [shipment_public_id_link, assignment_public_id, product_category, order_date_date, was_valid_otd_assignment, was_on_time_delivery, shipment_public_id, latest_delivery_on_date, delivered_on_date, warehouse_id, to_country, to_country_is_core, shipment_type, assignment_notes]
+    drill_fields: [detail*]
+    description: "The number of deliveries that were not on time,based on the assignment ID. Only applicable to deliveries where it is a valid on-time-delivery assignment"
   }
 
   measure: on_time_deliveries {
@@ -78,8 +84,23 @@ view: +fact_deel_it_deliveries {
     sql: ${assignment_id};;
     filters: [was_on_time_delivery: "yes",
       was_valid_otd_assignment: "yes"]
-    drill_fields: [shipment_public_id_link, assignment_public_id, product_category, order_date_date, was_valid_otd_assignment, was_on_time_delivery, shipment_public_id, latest_delivery_on_date, delivered_on_date, warehouse_id, to_country, to_country_is_core, shipment_type, assignment_notes]
+    drill_fields: [detail*]
+    description: "The number of deliveries that were on time, based on the assignment ID. Only applicable to deliveries where it is a valid on-time-delivery assignment"
+  }
+
+  measure: median_working_days {
+    label: "Median Delivery Elapsed Working Days"
+    type: median
+    sql: ${delivery_elapsed_working_days};;
+    drill_fields: [detail*]
+    description: "Median number of working days elapsed between the order being placed and the item being delivered"
   }
 
   #}
+
+  ###########################
+  # ----DUMMY-MEASURES----#
+  ###########################
+
+
 }

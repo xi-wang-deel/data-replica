@@ -12,7 +12,7 @@ view: +fact_deel_it_bookings {
 
   #{
   set: detail {
-    fields: [contract_id, organization_id, company_size_segment, end_user_region, reporting_type]
+    fields: [contract_id, organization_id, organization_name, hofy_account_owner, company_size_segment, end_user_region, reporting_type]
   }
   #}
 
@@ -42,7 +42,8 @@ view: +fact_deel_it_bookings {
     group_label: "TCV"
     type: sum
     sql: ${tcv_usd} ;;
-    drill_fields: [contract_id, organization_id, company_size_segment, end_user_region, reporting_type]
+    drill_fields: [detail*]
+    description: "The total booked value of the total contract over its lifespan."
     value_format_name: usd
   }
 
@@ -51,7 +52,8 @@ view: +fact_deel_it_bookings {
     group_label: "TCV"
     type: sum
     sql: ${tcv_discount_usd} ;;
-    drill_fields: [contract_id, organization_id, company_size_segment, end_user_region, reporting_type]
+    drill_fields: [detail*]
+    description: "The amount discounted in the contract in total"
     value_format_name: usd
   }
 
@@ -60,8 +62,18 @@ view: +fact_deel_it_bookings {
     group_label: "TCV"
     type: sum
     sql: ${attainment_usd} ;;
-    drill_fields: [contract_id, organization_id, company_size_segment, end_user_region, reporting_type]
+    drill_fields: [detail*]
+    description: "The attainment value of this contract or invoice for commission purposes in USD"
     value_format_name: usd
+  }
+
+  measure: contract_id_count {
+    label: "Count of Contracts"
+    group_label: "Contracts"
+    type: count_distinct
+    sql: ${contract_id} ;;
+    drill_fields: [detail*]
+    description: "The number of contracts signed"
   }
   #}
 }
