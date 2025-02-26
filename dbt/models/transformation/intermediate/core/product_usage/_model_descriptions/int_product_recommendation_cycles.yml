@@ -51,3 +51,7 @@ models:
       - name: impression_count
         description: |
           {{ doc("int_product_recommendation_cycles__impression_count") }}
+
+      - name: click_count
+        description: |
+          {{ doc("int_product_recommendation_cycles__click_count") }}

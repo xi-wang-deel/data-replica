@@ -10,8 +10,9 @@
 
 -- There are 2 sources of recommendations. 1: Marketing Banners, 2: Recommendation engine
 
--- Get marketing banners shown to the customers in the client dashboard from Braze
+-- Source 1: Get marketing banners shown to the customers in the client dashboard from Braze
 with marketing_banners_base as (
+    -- Get the impression count per each marketing banner
     select
         date_trunc('day', date(imp.impression_time)) as saved_date,
         r.organization_id,
@@ -20,12 +21,36 @@ with marketing_banners_base as (
             when campaign_name_trimmed = 'deel ai' then 'deel_ai'
             else campaign_name_trimmed
         end as product,
-        imp.impression_id
+        imp.impression_id,
+        null as click_id
     from {{ ref('stg_braze__contentcard_impression') }} as imp
         left join {{ ref('stg_braze__campaign_names') }} as cn
             on imp.campaign_id = cn.campaign_id
         left join {{ ref('int_profile') }} as p
             on imp.external_user_id = p.user_id
+        left join {{ ref('stg_deel_public__organization_profiles') }} as r
+            on p.profile_id = r.profile_id
+    where
+        lower(cn.campaign_name) like 'recommendation engine:%'
+        and r.organization_id is not null
+
+    -- Get the click count per each marketing banner
+    union all
+    select
+        date_trunc('day', date(click.click_time)) as saved_date,
+        r.organization_id,
+        regexp_replace(cn.campaign_name, '^.*recommendation engine: ', '') as campaign_name_trimmed,
+        case
+            when campaign_name_trimmed = 'deel ai' then 'deel_ai'
+            else campaign_name_trimmed
+        end as product,
+        null as impression_id,
+        click.click_id
+    from {{ ref('stg_braze__contentcard_click') }} as click
+        left join {{ ref('stg_braze__campaign_names') }} as cn
+            on click.campaign_id = cn.campaign_id
+        left join {{ ref('int_profile') }} as p
+            on click.external_user_id = p.user_id
         left join {{ ref('stg_deel_public__organization_profiles') }} as r
             on p.profile_id = r.profile_id
     where
@@ -38,7 +63,8 @@ marketing_banners as (
         saved_date,
         organization_id,
         product,
-        count(impression_id) as impression_count
+        count(impression_id) as impression_count,
+        count(click_id) as click_count
     from marketing_banners_base
     group by all
 ),
@@ -52,7 +78,8 @@ union_recommendation_sources as (
         product,
         null as rank,
         'marketing_banners' as recommendation_channel,
-        impression_count
+        impression_count,
+        click_count
     from marketing_banners
     union all
     -- Source 2: Recommendation engine 
@@ -62,7 +89,8 @@ union_recommendation_sources as (
         product,
         rank,
         'recommendation_engine' as recommendation_channel,
-        null as impression_count
+        null as impression_count,
+        null as click_count
     from {{ ref('stg_data_science_deel__organization_product_recommendations_top5_daily') }}
 ),
 
@@ -73,6 +101,7 @@ recommendation_intervals as (
         product,
         rank,
         impression_count,
+        click_count,
         saved_date,
         recommendation_channel,
         datediff('day', '2024-11-01', saved_date) - row_number() over (
@@ -91,6 +120,7 @@ grouped_recommendations as (
         recommendation_channel,
         avg(rank) as avg_recommendation_rank,
         sum(impression_count) as impression_count,
+        sum(click_count) as click_count,
         count(distinct saved_date) as recommendation_count,
         min(saved_date) as first_recommendation_date,
         max(saved_date) as last_recommendation_date
@@ -107,6 +137,7 @@ recommendation_cycles as (
         recommendation_channel,
         avg_recommendation_rank,
         impression_count,
+        click_count,
         recommendation_count,
         first_recommendation_date,
         last_recommendation_date

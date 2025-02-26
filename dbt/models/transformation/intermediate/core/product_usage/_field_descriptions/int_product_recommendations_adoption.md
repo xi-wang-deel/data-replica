@@ -43,3 +43,7 @@ Average recommendation rank of the product per cycle
 {% docs int_product_recommendations_adoption__impression_count %}
 Total count of impressions the given marketing banner got for the given recommendation cycle.
 {% enddocs %}
+
+{% docs int_product_recommendations_adoption__click_count %}
+Total count of clicks the given marketing banner got for the given recommendation cycle.
+{% enddocs %}

@@ -59,3 +59,7 @@ models:
       - name: impression_count
         description: |
           {{ doc("int_product_recommendations_adoption__impression_count") }}
+
+      - name: click_count
+        description: |
+          {{ doc("int_product_recommendations_adoption__click_count") }}

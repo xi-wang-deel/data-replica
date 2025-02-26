@@ -21,6 +21,7 @@ adoption_and_recommendation as (
         rc.recommendation_count,
         rc.avg_recommendation_rank,
         rc.impression_count,
+        rc.click_count,
         rc.first_recommendation_date::date as first_recommendation_date,
         rc.last_recommendation_date::date as last_recommendation_date,
         min(fud.reporting_date) as adoption_date, -- date when the recommendation cycle matches with the first adoption date.
@@ -109,6 +110,7 @@ merged_noadoption as (
         recommendation_channel as recommendation_channel,
         sum(recommendation_count) as recommendation_count, -- sum up individual recommendation count of each cycle together.
         sum(impression_count) as impression_count, -- sum up individual impression count  of each cycle together.
+        sum(click_count) as click_count, -- sum up individual click count  of each cycle together.
         avg(avg_recommendation_rank) as avg_recommendation_rank,
         min(first_recommendation_date)::date as first_recommendation_date,
         max(last_recommendation_date)::date as last_recommendation_date,
@@ -128,6 +130,7 @@ merged_noadoption as (
         recommendation_channel,
         recommendation_count,
         impression_count,
+        click_count,
         avg_recommendation_rank,
         first_recommendation_date,
         last_recommendation_date,
@@ -157,6 +160,7 @@ base_data as (
         recommendation_channel,
         recommendation_count,
         impression_count,
+        click_count,
         avg_recommendation_rank,
         first_recommendation_date,
         last_recommendation_date,
@@ -174,6 +178,9 @@ base_data as (
         lead(impression_count)
             over (partition by organization_id, product, recommendation_channel order by first_recommendation_date)
             as next_impression_count,
+        lead(click_count)
+            over (partition by organization_id, product, recommendation_channel order by first_recommendation_date)
+            as next_click_count,
         lead(last_recommendation_date)
             over (partition by organization_id, product, recommendation_channel order by first_recommendation_date)
             as next_last_recommendation_date,
@@ -195,6 +202,7 @@ merged_data as (
         coalesce(next_last_recommendation_date, last_recommendation_date) as last_recommendation_date,
         recommendation_count + coalesce(next_recommendation_count, 0) as recommendation_count,
         impression_count + coalesce(next_impression_count, 0) as impression_count,
+        click_count + coalesce(next_click_count, 0) as click_count,
         (((coalesce(next_recommendation_count, 0) * coalesce(next_avg_recommendation_rank, 0))) + (recommendation_count * avg_recommendation_rank))
         / (recommendation_count + coalesce(next_recommendation_count, 0)) as avg_recommendation_rank,
         coalesce(next_adoption_date, adoption_date) as adoption_date,
@@ -212,6 +220,7 @@ merged_data as (
         last_recommendation_date,
         recommendation_count,
         impression_count,
+        click_count,
         avg_recommendation_rank,
         adoption_date,
         was_successfull

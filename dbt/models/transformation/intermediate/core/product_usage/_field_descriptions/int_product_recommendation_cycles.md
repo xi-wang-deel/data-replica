@@ -39,3 +39,7 @@ Recommendation channel used for this feature. Recommendation engine or Marketing
 {% docs int_product_recommendation_cycles__impression_count %}
 Count of impressions the given marketing banner got in the client dashboard.
 {% enddocs %}
+
+{% docs int_product_recommendation_cycles__click_count %}
+Count of clicks the given marketing banner got in the client dashboard.
+{% enddocs %}
