@@ -29,3 +29,7 @@ models:
       - name: sqo_target
         description: |
           {{ doc("google_sheets_deel_paid_channels_subregion_sqo_targets__sqo_target") }}
+
+      - name: non_demo_srl_target
+        description: |
+          {{ doc("google_sheets_deel_paid_channels_subregion_sqo_targets__non_demo_srl_target") }}

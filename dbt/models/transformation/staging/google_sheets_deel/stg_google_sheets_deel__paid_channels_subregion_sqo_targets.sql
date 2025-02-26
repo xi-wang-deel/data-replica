@@ -16,7 +16,8 @@ with raw as (
         primary_product as primary_product_code,
 
         -- Numerics
-        sqos as sqo_target
+        sqos as sqo_target,
+        non_demo_srls as non_demo_srl_target
     from {{ source('google_sheets', 'paid_channels_subregion_sqo_target') }}
 ),
 
