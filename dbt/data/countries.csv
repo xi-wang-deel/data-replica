@@ -117,7 +117,7 @@ KZ,KAZ,Kazakhstan,Kazakhstan,398,Republic of Kazakhstan,,EMEA,CEE & BALTICS,true
 KE,KEN,Kenya,Kenya,404,Republic of Kenya,,EMEA,MEA,true,Kenyan Shilling,KES,404,Medium,AFRICA-T1,kenya,false,Africa,Eastern Africa,T3
 KI,KIR,Kiribati,Kiribati,296,Republic of Kiribati,,APAC,ANZ,true,Australian Dollar,AUD,36,Low,APAC-T2,kiribati,false,APAC,Micronesia,X - None
 KP,PRK,"Korea, Democratic People's Republic of","Korea, Democratic People's Republic of",408,Democratic People's Republic of Korea,,APAC,KOREA,false,North Korean Won,KPW,408,Extreme,APAC-T2,,false,not_defined,not_defined,not_defined
-KR,KOR,"Korea, Republic of",South Korea,410,,,APAC,KOREA,true,Won,KRW,410,Low,APAC-T2,south_korea,false,APAC,Eastern Asia,T2
+KR,KOR,"South Korea",South Korea,410,,,APAC,KOREA,true,Won,KRW,410,Low,APAC-T2,south_korea,false,APAC,Eastern Asia,T2
 XK,KOS,Kosovo,Kosovo,926,Republic of Kosovo,Kosovo,EMEA,CEE & BALTICS,true,Euro,EUR,978,High,EMEA-T3,kosovo,false,EME,Southern Europe,T4
 KW,KWT,Kuwait,Kuwait,414,State of Kuwait,,EMEA,MEA,true,Kuwaiti Dinar,KWD,414,High,EMEA-T5,kuwait,false,GCC+,Western Asia,T3
 KG,KGZ,Kyrgyzstan,Kyrgyzstan,417,Kyrgyz Republic,,EMEA,CEE & BALTICS,true,Som,KGS,417,High,EMEA-T3,kyrgyzstan,false,APAC,Central Asia,X - None

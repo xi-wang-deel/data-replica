@@ -8,8 +8,30 @@
   )
 }}
 
+{% set mapping = {
+    "uk": "gb",
+    "cote d'ivoire": "côte d'ivoire",
+    "cote divoire": "côte d'ivoire",
+    "ivory coast": "côte d'ivoire",
+    "united emirates": "united arab emirates",
+    "uae": "united arab emirates",
+    "philipines": "philippines",
+    "swiden": "sweden"
+} %}
+
+{% set country_fields = ['success_plan_location', 'success_plan_country'] %}
+
 with success_plan as (
-    select *
+    select
+        *,
+        {% for field in country_fields %}
+            case
+                {% for incorrect, correct in mapping.items() %}
+                    when lower({{ field }}) = '{{ incorrect.replace("'", "''") }}' then '{{ correct.replace("'", "''") }}'
+                {% endfor %}
+                else lower(trim(split_part({{ field }}, ',', 1)))
+            end as {{ field }}_fixed{% if not loop.last %}, {% endif %}
+        {% endfor %}
     from {{ ref('stg_gainsight_deel__success_plan') }}
 ),
 
@@ -67,6 +89,9 @@ call_to_action_latest as ( -- for each success plan get the latest non completed
 countries as (
     select
         name,
+        lower(trim(name)) as lower_name,
+        lower(trim(webflow_name)) as webflow_name,
+        lower(trim(official_name)) as official_name,
         alpha_2 as country_code
     from {{ ref('stg_seeds_countries') }}
 ),
@@ -107,9 +132,9 @@ final as (
         -- Strings
         success_plan.success_plan_name,
         success_plan.success_plan_country,
-        countries.country_code,
+        success_plan_country_code.country_code,
         success_plan.success_plan_location,
-        countries_2.country_code as location_code,
+        success_plan_location_code.country_code as location_code,
         success_plan_type.picklist_name as success_plan_type,
         success_plan_status.picklist_name as success_plan_status,
         call_to_action.cta_name as current_status,
@@ -230,10 +255,15 @@ final as (
             on success_plan.relationship_id = ocm.relationship_id
         left join gs_user as gs_manager
             on gs_user.gs_manager_id = gs_manager.gs_user_id
-        left join countries as countries
-            on success_plan.success_plan_country = countries.name
-        left join countries as countries_2
-            on success_plan.success_plan_location = countries_2.name
+        {% for field in country_fields %}
+            left join countries as {{ field }}_code
+                on
+                    success_plan.{{ field }}_fixed in
+                    (
+                        {{ field }}_code.webflow_name, {{ field }}_code.lower_name,
+                        {{ field }}_code.official_name, lower({{ field }}_code.country_code)
+                    )
+        {% endfor %}
         left join sp_history as sph
             on success_plan.success_plan_id = sph.success_plan_id
         left join sf_account as sf_account
