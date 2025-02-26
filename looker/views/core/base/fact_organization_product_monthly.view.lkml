@@ -813,6 +813,14 @@ view: fact_organization_product_monthly {
     group_label: "Connectivity info"
   }
 
+  dimension: count_active_hris_profiles {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.count_active_hris_profiles ;;
+    description: "Number of HRIS profiles which had any revenue in the reporting date"
+    group_label: "Workers"
+  }
+
 #}
 
 ##################
@@ -1531,6 +1539,14 @@ view: fact_organization_product_monthly {
     hidden: yes
     sql: ${TABLE}.line_item_quantity_cross_sell_closed_won ;;
     description: ""
+  }
+
+  measure: active_hris_profiles {
+    group_label: "Workers"
+    label: "Active HRIS profiles"
+    type: sum
+    sql: ${TABLE}.count_active_hris_profiles ;;
+    description: "The number of active HRIS profiles for the chosen period. Active HRIS Profile is defined as HRIS profile with revenue in the reporting date."
   }
 
 #}
