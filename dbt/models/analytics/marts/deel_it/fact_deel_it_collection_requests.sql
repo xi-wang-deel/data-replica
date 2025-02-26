@@ -48,10 +48,10 @@ with final as (
         is_main_hofy_warehouse,
         was_cancelled,
         was_completed,
-        was_escalated
+        was_escalated,
 
         -- dates
-            as collection_shipment_booked_on,
+        collection_shipment_booked_on,
         collection_shipment_completed_on,
         collection_shipment_created_at,
         collection_shipment_scheduled_on,
