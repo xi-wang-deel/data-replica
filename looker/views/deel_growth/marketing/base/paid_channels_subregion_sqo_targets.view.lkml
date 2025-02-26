@@ -59,6 +59,12 @@ view: paid_channels_subregion_sqo_targets {
     value_format_name: decimal_0
   }
 
+  measure: non_demo_srl_target {
+    type: sum
+    sql:${TABLE}."NON_DEMO_SRL_TARGET" ;;
+    value_format_name: decimal_0
+  }
+
 #}
 
 }
