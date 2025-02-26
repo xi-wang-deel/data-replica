@@ -2,34 +2,34 @@ alpha_2,alpha_3,name,webflow_name,numeric,official_name,common_name,deel_region,
 AF,AFG,Afghanistan,Afghanistan,4,Islamic Republic of Afghanistan,,EMEA,MEA,false,Afghani,AFN,971,Extreme,EMEA-T3,afghanistan,false,not_defined,not_defined,not_defined
 AL,ALB,Albania,Albania,8,Republic of Albania,,EMEA,CEE & BALTICS,true,Lek,ALL,8,Medium,EMEA-T3,albania,false,EME,Southern Europe,T4
 DZ,DZA,Algeria,Algeria,12,People's Democratic Republic of Algeria,,EMEA,MEA,true,Algerian Dinar,DZD,12,High,EMEA-T5,algeria,false,Africa,Northern Africa,X - None
-AS,ASM,American Samoa,American Samoa,16,,,NAM,NAM,true,US Dollar,USD,840,Low,AMS-T3,american_samoa,false,APAC,Polynesia,X - None
+AS,ASM,American Samoa,American Samoa,16,,,NAM,NAM,true,US Dollar,USD,840,Low,NAM-T2,american_samoa,false,APAC,Polynesia,X - None
 AD,AND,Andorra,Andorra,20,Principality of Andorra,,EMEA,SOUTH EUROPE,true,Euro,EUR,978,Low,EMEA-T3,andorra,false,EME,Southern Europe,X - None
 AO,AGO,Angola,Angola,24,Republic of Angola,,EMEA,MEA,true,Kwanza,AOA,973,High,AFRICA-T1,angola,false,Africa,Middle Africa,T3
-AI,AIA,Anguilla,Anguilla,660,,,LATAM,SPANISH LATAM,true,East Carribbean Dollar,XCD,951,Low,AMS-T3,anguilla,false,AMERICAS,Caribbean,X - None
-AQ,ATA,Antarctica,Antarctica,10,,,LATAM,SPANISH LATAM,false,No universal currency,,,Low,AMS-T2,antarctica,false,not_defined,not_defined,not_defined
-AG,ATG,Antigua and Barbuda,Antigua and Barbuda,28,,,LATAM,SPANISH LATAM,true,East Carribean Dollar,XCD,951,Low,AMS-T3,antigua_and_barbuda,false,AMERICAS,Caribbean,X - None
-AR,ARG,Argentina,Argentina,32,Argentine Republic,,LATAM,SPANISH LATAM,true,Argentine Peso,ARS,32,Medium,AMS-T2,argentina,false,AMERICAS,South America,T3
+AI,AIA,Anguilla,Anguilla,660,,,LATAM,SPANISH LATAM,true,East Carribbean Dollar,XCD,951,Low,NAM-T2,anguilla,false,AMERICAS,Caribbean,X - None
+AQ,ATA,Antarctica,Antarctica,10,,,LATAM,SPANISH LATAM,false,No universal currency,,,Low,APAC-T2,antarctica,false,not_defined,not_defined,not_defined
+AG,ATG,Antigua and Barbuda,Antigua and Barbuda,28,,,LATAM,SPANISH LATAM,true,East Carribean Dollar,XCD,951,Low,NAM-T2,antigua_and_barbuda,false,AMERICAS,Caribbean,X - None
+AR,ARG,Argentina,Argentina,32,Argentine Republic,,LATAM,SPANISH LATAM,true,Argentine Peso,ARS,32,Medium,LATAM-T2,argentina,false,AMERICAS,South America,T3
 AM,ARM,Armenia,Armenia,51,Republic of Armenia,,EMEA,CEE & BALTICS,true,Armenian Dram,AMD,51,Medium,EMEA-T3,armenia,false,EME,Western Asia,T4
-AW,ABW,Aruba,Aruba,533,,,LATAM,SPANISH LATAM,true,Aruban Guilder,AWG,533,Low,AMS-T3,aruba,false,AMERICAS,Caribbean,X - None
+AW,ABW,Aruba,Aruba,533,,,LATAM,SPANISH LATAM,true,Aruban Guilder,AWG,533,Low,NAM-T2,aruba,false,AMERICAS,Caribbean,X - None
 AU,AUS,Australia,Australia,36,,,APAC,ANZ,true,Australian Dollar,AUD,36,Low,APAC-T1,australia,false,APAC,Australia and New Zealand,T1
-AT,AUT,Austria,Austria,40,Republic of Austria,,EMEA,DACH,true,Euro,EUR,978,Low,EMEA-T1,austria,true,EME,Western Europe,T1
+AT,AUT,Austria,Austria,40,Republic of Austria,,EMEA,DACH,true,Euro,EUR,978,Low,EMEA-T1a,austria,true,EME,Western Europe,T1
 AZ,AZE,Azerbaijan,Azerbaijan,31,Republic of Azerbaijan,,EMEA,CEE & BALTICS,true,Azerbaijanian Manat,AZM,31,Medium,EMEA-T3,azerbaijan,false,EME,Western Asia,T4
-BS,BHS,Bahamas,Bahamas,44,Commonwealth of the Bahamas,,LATAM,SPANISH LATAM,true,Bahamian Dollar,BSD,44,High,AMS-T3,bahamas,false,AMERICAS,Caribbean,X - None
+BS,BHS,Bahamas,Bahamas,44,Commonwealth of the Bahamas,,LATAM,SPANISH LATAM,true,Bahamian Dollar,BSD,44,High,NAM-T2,bahamas,false,AMERICAS,Caribbean,X - None
 BH,BHR,Bahrain,Bahrain,48,Kingdom of Bahrain,,EMEA,MEA,true,Bahraini Dinar,BHD,48,Low,EMEA-T5,bahrain,false,GCC+,Western Asia,T4
 BD,BGD,Bangladesh,Bangladesh,50,People's Republic of Bangladesh,,APAC,INDIA,true,Taka,BDT,50,Medium,APAC-T2,bangladesh,false,APAC,Southern Asia,T4
-BB,BRB,Barbados,Barbados,52,,,LATAM,SPANISH LATAM,true,Barbados Dollar,BBD,52,High,AMS-T3,barbados,false,AMERICAS,Caribbean,X - None
+BB,BRB,Barbados,Barbados,52,,,LATAM,SPANISH LATAM,true,Barbados Dollar,BBD,52,High,NAM-T2,barbados,false,AMERICAS,Caribbean,X - None
 BY,BLR,Belarus,Belarus,112,Republic of Belarus,,EMEA,CEE & BALTICS,true,Belarussian Ruble,BYR,974,High,EMEA-T3,belarus,false,EME,Eastern Europe,T4
-BE,BEL,Belgium,Belgium,56,Kingdom of Belgium,,EMEA,BENELUX,true,Euro,EUR,978,Low,EMEA-T1,belgium,true,EME,Western Europe,T2
-BZ,BLZ,Belize,Belize,84,,,LATAM,SPANISH LATAM,true,Belize Dollar,BZD,84,Low,AMS-T3,belize,false,AMERICAS,Central America,X - None
+BE,BEL,Belgium,Belgium,56,Kingdom of Belgium,,EMEA,BENELUX,true,Euro,EUR,978,Low,EMEA-T1a,belgium,true,EME,Western Europe,T2
+BZ,BLZ,Belize,Belize,84,,,LATAM,SPANISH LATAM,true,Belize Dollar,BZD,84,Low,NAM-T2,belize,false,AMERICAS,Central America,X - None
 BJ,BEN,Benin,Benin,204,Republic of Benin,,EMEA,MEA,true,CFA Franc BCEAO,XOF,952,Medium,AFRICA-T1,benin,false,Africa,Western Africa,T4
-BM,BMU,Bermuda,Bermuda,60,,,LATAM,SPANISH LATAM,true,Bermudian Dollar,BMD,60,Low,AMS-T3,,false,AMERICAS,Northern America,X - None
+BM,BMU,Bermuda,Bermuda,60,,,LATAM,SPANISH LATAM,true,Bermudian Dollar,BMD,60,Low,NAM-T2,,false,AMERICAS,Northern America,X - None
 BT,BTN,Bhutan,Bhutan,64,Kingdom of Bhutan,,APAC,ASEAN,true,Ngultrum,BTN,64,Low,APAC-T2,bhutan,false,APAC,Southern Asia,X - None
-BO,BOL,"Bolivia, Plurinational State of",Bolivia,68,Plurinational State of Bolivia,Bolivia,LATAM,SPANISH LATAM,true,Boliviano,BOB,68,Medium,AMS-T2,bolivia,false,AMERICAS,South America,T4
-BQ,BES,"Bonaire, Sint Eustatius and Saba","Bonaire, Sint Eustatius and Saba",535,"Bonaire, Sint Eustatius and Saba",,LATAM,SPANISH LATAM,false,US Dollar,USD,840,Low,AMS-T2,,false,not_defined,not_defined,not_defined
+BO,BOL,"Bolivia, Plurinational State of",Bolivia,68,Plurinational State of Bolivia,Bolivia,LATAM,SPANISH LATAM,true,Boliviano,BOB,68,Medium,LATAM-T2,bolivia,false,AMERICAS,South America,T4
+BQ,BES,"Bonaire, Sint Eustatius and Saba","Bonaire, Sint Eustatius and Saba",535,"Bonaire, Sint Eustatius and Saba",,LATAM,SPANISH LATAM,false,US Dollar,USD,840,Low,LATAM-T2,,false,not_defined,not_defined,not_defined
 BA,BIH,Bosnia and Herzegovina,Bosnia and Herzegovina,70,Republic of Bosnia and Herzegovina,,EMEA,CEE & BALTICS,true,Convertible Marks,BAM,977,High,EMEA-T3,bosnia_and_herzegovina,false,EME,Southern Europe,T4
 BW,BWA,Botswana,Botswana,72,Republic of Botswana,,EMEA,MEA,true,Pula,BWP,72,High,AFRICA-T1,botswana,false,Africa,Southern Africa,T3
 BV,BVT,Bouvet Island,Bouvet Island,74,,,EMEA,NORDICS,true,Norvegian Krone,NOK,578,Low,EMEA-T3,,false,not_defined,not_defined,not_defined
-BR,BRA,Brazil,Brazil,76,Federative Republic of Brazil,,LATAM,BRAZIL,true,Brazilian Real,BRL,986,Low,BRAZIL-T1,brazil,false,AMERICAS,South America,T1
+BR,BRA,Brazil,Brazil,76,Federative Republic of Brazil,,LATAM,BRAZIL,true,Brazilian Real,BRL,986,Low,LATAM-T1,brazil,false,AMERICAS,South America,T1
 IO,IOT,British Indian Ocean Territory,British Indian Ocean Territory,86,,,EMEA,MEA,false,US Dollar,USD,840,Low,EMEA-T3,british_indian_ocean_territory,false,not_defined,not_defined,not_defined
 BN,BRN,Brunei Darussalam,Brunei Darussalam,96,,,APAC,ASEAN,true,Brunei Dollar,BND,96,Low,APAC-T2,brunei_darussalam,false,APAC,South-eastern Asia,T4
 BG,BGR,Bulgaria,Bulgaria,100,Republic of Bulgaria,,EMEA,CEE & BALTICS,true,Bulgarian Lev,BGN,975,Low,EMEA-T3,bulgaria,true,EME,Eastern Europe,T2
@@ -38,78 +38,78 @@ BI,BDI,Burundi,Burundi,108,Republic of Burundi,,EMEA,MEA,false,Burundi Franc,BIF
 CV,CPV,Cabo Verde,Cabo Verde,132,Republic of Cabo Verde,,EMEA,MEA,true,Cape Verde Escudo,CVE,132,Low,AFRICA-T1,cape_verde,false,Africa,Western Africa,X - None
 KH,KHM,Cambodia,Cambodia,116,Kingdom of Cambodia,,APAC,ASEAN,true,Riel,KHR,116,High,APAC-T2,cambodia,false,APAC,South-eastern Asia,T4
 CM,CMR,Cameroon,Cameroon,120,Republic of Cameroon,,EMEA,MEA,true,CFA Franc BEAC,XAF,950,Medium,AFRICA-T1,cameroon,false,Africa,Middle Africa,T4
-CA,CAN,Canada,Canada,124,,,NAM,NAM,true,Canadian Dollar,CAD,124,Low,AMS-T1,canada,false,AMERICAS,Northern America,T1
-KY,CYM,Cayman Islands,Cayman Islands,136,,,LATAM,SPANISH LATAM,true,Cayman Islands Dollar,KYD,136,Low,AMS-T3,cayman_islands,false,AMERICAS,Caribbean,X - None
+CA,CAN,Canada,Canada,124,,,NAM,NAM,true,Canadian Dollar,CAD,124,Low,NAM-T1,canada,false,AMERICAS,Northern America,T1
+KY,CYM,Cayman Islands,Cayman Islands,136,,,LATAM,SPANISH LATAM,true,Cayman Islands Dollar,KYD,136,Low,NAM-T2,cayman_islands,false,AMERICAS,Caribbean,X - None
 CF,CAF,Central African Republic,Central African Republic,140,,,EMEA,MEA,false,CFA Franc BEAC,XAF,950,Extreme,AFRICA-T1,central_african_republic,false,not_defined,not_defined,not_defined
 TD,TCD,Chad,Chad,148,Republic of Chad,,EMEA,MEA,true,CFA Franc BEAC,XAF,950,Medium,AFRICA-T1,chad,false,Africa,Middle Africa,X - None
-CL,CHL,Chile,Chile,152,Republic of Chile,,LATAM,SPANISH LATAM,true,Chilean Peso,CLP,152,Low,AMS-T2,chile,false,AMERICAS,South America,T2
+CL,CHL,Chile,Chile,152,Republic of Chile,,LATAM,SPANISH LATAM,true,Chilean Peso,CLP,152,Low,LATAM-T2,chile,false,AMERICAS,South America,T2
 CN,CHN,China,China,156,People's Republic of China,,APAC,GCR,true,Yuan Renminbi,CNY,156,Low,APAC-T2,china,false,APAC,Eastern Asia,T2
 CX,CXR,Christmas Island,Christmas Island,162,,,APAC,ANZ,true,Australian Dollar,AUD,36,Low,APAC-T2,christmas_island,false,not_defined,not_defined,not_defined
 CC,CCK,Cocos (Keeling) Islands,Cocos (Keeling) Islands,166,,,APAC,ANZ,true,Australian Dollar,AUD,36,Low,APAC-T2,cocos_islands,false,not_defined,not_defined,not_defined
-CO,COL,Colombia,Colombia,170,Republic of Colombia,,LATAM,SPANISH LATAM,true,Colombian Peso,COP,170,High,AMS-T2,colombia,false,AMERICAS,South America,T1
+CO,COL,Colombia,Colombia,170,Republic of Colombia,,LATAM,SPANISH LATAM,true,Colombian Peso,COP,170,High,LATAM-T2,colombia,false,AMERICAS,South America,T1
 KM,COM,Comoros,Comoros,174,Union of the Comoros,,EMEA,MEA,true,Comoro Franc,KMF,174,Low,AFRICA-T1,comoros,false,Africa,Eastern Africa,X - None
 CG,COG,Congo,Congo,178,Republic of the Congo,,EMEA,MEA,true,CFA Franc BEAC,XAF,950,Extreme,AFRICA-T1,,false,not_defined,not_defined,not_defined
 CD,COD,"Congo, The Democratic Republic of the","Congo, The Democratic Republic of the",180,,,EMEA,MEA,false,Franc Congolais,CDF,976,Extreme,EMEA-T3,democratic_republic_of_the_congo,false,not_defined,not_defined,not_defined
 CK,COK,Cook Islands,Cook Islands,184,,,APAC,ANZ,true,New Zealand Dollar,NZD,554,Low,APAC-T2,cook_islands,false,APAC,Polynesia,X - None
-CR,CRI,Costa Rica,Costa Rica,188,Republic of Costa Rica,,LATAM,SPANISH LATAM,true,Costa Rican Colon,CRC,188,Low,AMS-T2,costa_rica,false,AMERICAS,Central America,T3
+CR,CRI,Costa Rica,Costa Rica,188,Republic of Costa Rica,,LATAM,SPANISH LATAM,true,Costa Rican Colon,CRC,188,Low,LATAM-T2,costa_rica,false,AMERICAS,Central America,T3
 HR,HRV,Croatia,Croatia,191,Republic of Croatia,,EMEA,CEE & BALTICS,true,Croatian kuna,HRK,191,Low,EMEA-T3,croatia,true,EME,Southern Europe,T3
 CU,CUB,Cuba,Cuba,192,Republic of Cuba,,LATAM,SPANISH LATAM,false,Cuban Peso,CUP,192,Extreme,AMS-T2,,false,not_defined,not_defined,not_defined
-CW,CUW,Curaçao,Curaçao,531,Curaçao,,LATAM,SPANISH LATAM,true,Netherlands Antillean guilder,ANG,532,Low,AMS-T3,,false,AMERICAS,Caribbean,X - None
+CW,CUW,Curaçao,Curaçao,531,Curaçao,,LATAM,SPANISH LATAM,true,Netherlands Antillean guilder,ANG,532,Low,NAM-T2,,false,AMERICAS,Caribbean,X - None
 CY,CYP,Cyprus,Cyprus,196,Republic of Cyprus,,EMEA,ISRAEL,true,Cyprus Pound,CYP,196,Low,EMEA-T2,cyprus,true,EME,Western Asia,T3
 CZ,CZE,Czechia,Czechia,203,Czech Republic,,EMEA,CEE & BALTICS,true,Czech Koruna,CZK,203,Low,EMEA-T2,czech_republic,true,EME,Eastern Europe,T3
 CI,CIV,Côte d'Ivoire,Côte d'Ivoire,384,Republic of Côte d'Ivoire,,EMEA,MEA,true,CFA Franc BCEAO,XOF,952,High,AFRICA-T1,cote_d_ivoire,false,Africa,Western Africa,T3
-DK,DNK,Denmark,Denmark,208,Kingdom of Denmark,,EMEA,NORDICS,true,Danish Krone,DKK,208,Low,EMEA-T1,denmark,true,EME,Northern Europe,T2
+DK,DNK,Denmark,Denmark,208,Kingdom of Denmark,,EMEA,NORDICS,true,Danish Krone,DKK,208,Low,EMEA-T1b,denmark,true,EME,Northern Europe,T2
 DJ,DJI,Djibouti,Djibouti,262,Republic of Djibouti,,EMEA,MEA,true,Djibouti Franc,DJF,262,Medium,AFRICA-T1,djibouti,false,Africa,Eastern Africa,X - None
-DM,DMA,Dominica,Dominica,212,Commonwealth of Dominica,,LATAM,SPANISH LATAM,true,East Caribbean Dollar,XCD,951,Low,AMS-T3,dominica,false,AMERICAS,Caribbean,X - None
-DO,DOM,Dominican Republic,Dominican Republic,214,,,LATAM,SPANISH LATAM,true,Dominican Peso,DOP,214,Medium,AMS-T2,dominican_republic,false,AMERICAS,Caribbean,T3
-EC,ECU,Ecuador,Ecuador,218,Republic of Ecuador,,LATAM,SPANISH LATAM,true,US Dollar,USD,840,Medium,AMS-T2,ecuador,false,AMERICAS,South America,T3
+DM,DMA,Dominica,Dominica,212,Commonwealth of Dominica,,LATAM,SPANISH LATAM,true,East Caribbean Dollar,XCD,951,Low,NAM-T2,dominica,false,AMERICAS,Caribbean,X - None
+DO,DOM,Dominican Republic,Dominican Republic,214,,,LATAM,SPANISH LATAM,true,Dominican Peso,DOP,214,Medium,LATAM-T2,dominican_republic,false,AMERICAS,Caribbean,T3
+EC,ECU,Ecuador,Ecuador,218,Republic of Ecuador,,LATAM,SPANISH LATAM,true,US Dollar,USD,840,Medium,LATAM-T2,ecuador,false,AMERICAS,South America,T3
 EG,EGY,Egypt,Egypt,818,Arab Republic of Egypt,,EMEA,MEA,true,Egyptian Pound,EGP,818,High,EMEA-T5,egypt,false,GCC+,not_defined,T3
-SV,SLV,El Salvador,El Salvador,222,Republic of El Salvador,,LATAM,SPANISH LATAM,true,El Salvador Colon,SVC,222,Medium,AMS-T2,el_salvador,false,AMERICAS,Central America,T4
+SV,SLV,El Salvador,El Salvador,222,Republic of El Salvador,,LATAM,SPANISH LATAM,true,El Salvador Colon,SVC,222,Medium,LATAM-T2,el_salvador,false,AMERICAS,Central America,T4
 GQ,GNQ,Equatorial Guinea,Equatorial Guinea,226,Republic of Equatorial Guinea,,EMEA,MEA,false,CFA Franc BEAC,XAF,950,Low,AFRICA-T1,,false,Africa,Middle Africa,T4
 ER,ERI,Eritrea,Eritrea,232,the State of Eritrea,,EMEA,MEA,false,Nakfa,ERN,232,Extreme,AFRICA-T1,eritrea,false,not_defined,not_defined,not_defined
 EE,EST,Estonia,Estonia,233,Republic of Estonia,,EMEA,CEE & BALTICS,true,Kroon,EEK,233,Low,EMEA-T2,estonia,true,EME,Northern Europe,T3
 SZ,SWZ,Eswatini,Eswatini,748,Kingdom of Eswatini,,EMEA,MEA,true,Lilangeni,SZL,748,Low,AFRICA-T1,swaziland,false,Africa,Southern Africa,T4
 ET,ETH,Ethiopia,Ethiopia,231,Federal Democratic Republic of Ethiopia,,EMEA,MEA,true,Ethiopian Birr,ETB,230,High,AFRICA-T1,ethiopia,false,Africa,Eastern Africa,T4
-FK,FLK,Falkland Islands (Malvinas),Falkland Islands (Malvinas),238,,,LATAM,SPANISH LATAM,true,Falkland Islands Pound,FKP,238,Low,AMS-T2,,false,AMERICAS,South America,X - None
+FK,FLK,Falkland Islands (Malvinas),Falkland Islands (Malvinas),238,,,LATAM,SPANISH LATAM,true,Falkland Islands Pound,FKP,238,Low,LATAM-T2,,false,AMERICAS,South America,X - None
 FO,FRO,Faroe Islands,Faroe Islands,234,,,EMEA,NORDICS,true,Danish Krone,DKK,208,Low,EMEA-T3,faroe_islands,false,EME,Northern Europe,X - None
 FJ,FJI,Fiji,Fiji,242,Republic of Fiji,,APAC,ANZ,true,Fiji Dollar,FJD,242,Low,APAC-T2,fiji,false,APAC,Melanesia,X - None
-FI,FIN,Finland,Finland,246,Republic of Finland,,EMEA,NORDICS,true,Euro,EUR,978,Low,EMEA-T1,finland,true,EME,Northern Europe,T2
-FR,FRA,France,France,250,French Republic,,EMEA,FRANCE,true,Euro,EUR,978,Low,EMEA-T1,france,true,EME,Western Europe,T1
-GF,GUF,French Guiana,French Guiana,254,,,LATAM,SPANISH LATAM,true,Euro,EUR,978,Low,AMS-T2,french_guiana,false,AMERICAS,South America,X - None
+FI,FIN,Finland,Finland,246,Republic of Finland,,EMEA,NORDICS,true,Euro,EUR,978,Low,EMEA-T1b,finland,true,EME,Northern Europe,T2
+FR,FRA,France,France,250,French Republic,,EMEA,FRANCE,true,Euro,EUR,978,Low,EMEA-T1a,france,true,EME,Western Europe,T1
+GF,GUF,French Guiana,French Guiana,254,,,LATAM,SPANISH LATAM,true,Euro,EUR,978,Low,LATAM-T2,french_guiana,false,AMERICAS,South America,X - None
 PF,PYF,French Polynesia,French Polynesia,258,,,APAC,ANZ,true,CFP Franc,XPF,953,Low,APAC-T2,french_polynesia,false,APAC,Polynesia,X - None
 TF,ATF,French Southern Territories,French Southern Territories,260,,,EMEA,MEA,true,Euro,EUR,978,Low,EMEA-T3,,false,not_defined,not_defined,not_defined
 GA,GAB,Gabon,Gabon,266,Gabonese Republic,,EMEA,MEA,true,CFA Franc BEAC,XAF,950,Medium,AFRICA-T1,gabon,false,Africa,Middle Africa,T4
 GM,GMB,Gambia,Gambia,270,Republic of the Gambia,,EMEA,MEA,true,Dalasi,GMD,270,Low,AFRICA-T1,gambia,false,Africa,Western Africa,X - None
 GE,GEO,Georgia,Georgia,268,,,EMEA,CEE & BALTICS,true,Lari,GEL,981,Low,EMEA-T3,georgia,false,EME,Western Asia,T3
-DE,DEU,Germany,Germany,276,Federal Republic of Germany,,EMEA,DACH,true,Euro,EUR,978,Low,EMEA-T1,germany,true,EME,Western Europe,T1
+DE,DEU,Germany,Germany,276,Federal Republic of Germany,,EMEA,DACH,true,Euro,EUR,978,Low,EMEA-T1a,germany,true,EME,Western Europe,T1
 GH,GHA,Ghana,Ghana,288,Republic of Ghana,,EMEA,MEA,true,Cedi,GHC,288,High,AFRICA-T1,ghana,false,Africa,Western Africa,T3
 GI,GIB,Gibraltar,Gibraltar,292,,,EMEA,UKI,true,Gibraltar Pound,GIP,292,Low,EMEA-T2,gibraltar,false,EME,Southern Europe,X - None
 GR,GRC,Greece,Greece,300,Hellenic Republic,,EMEA,SOUTH EUROPE,true,Euro,EUR,978,Low,EMEA-T3,greece,true,EME,Southern Europe,T2
 GL,GRL,Greenland,Greenland,304,,,EMEA,NORDICS,true,Danish Krone,DKK,208,Low,EMEA-T3,,false,AMERICAS,Northern America,X - None
-GD,GRD,Grenada,Grenada,308,,,LATAM,SPANISH LATAM,true,East Caribbean Dollar,XCD,951,Low,AMS-T3,grenada,false,AMERICAS,Caribbean,X - None
-GP,GLP,Guadeloupe,Guadeloupe,312,,,LATAM,SPANISH LATAM,true,Euro,EUR,978,Low,AMS-T2,guadeloupe,false,AMERICAS,Caribbean,X - None
+GD,GRD,Grenada,Grenada,308,,,LATAM,SPANISH LATAM,true,East Caribbean Dollar,XCD,951,Low,NAM-T2,grenada,false,AMERICAS,Caribbean,X - None
+GP,GLP,Guadeloupe,Guadeloupe,312,,,LATAM,SPANISH LATAM,true,Euro,EUR,978,Low,LATAM-T2,guadeloupe,false,AMERICAS,Caribbean,X - None
 GU,GUM,Guam,Guam,316,,,APAC,ANZ,true,US Dollar,USD,840,Low,APAC-T2,guam,false,APAC,Micronesia,X - None
-GT,GTM,Guatemala,Guatemala,320,Republic of Guatemala,,LATAM,SPANISH LATAM,true,Quetzal,GTQ,320,Medium,AMS-T2,guatemala,false,AMERICAS,Central America,T4
+GT,GTM,Guatemala,Guatemala,320,Republic of Guatemala,,LATAM,SPANISH LATAM,true,Quetzal,GTQ,320,Medium,LATAM-T2,guatemala,false,AMERICAS,Central America,T4
 GG,GGY,Guernsey,Guernsey,831,,,EMEA,UKI,true,Pound sterling,GBP,826,Low,EMEA-T3,guernsey,false,not_defined,not_defined,not_defined
 GN,GIN,Guinea,Guinea,324,Republic of Guinea,,EMEA,MEA,false,Guinea Franc,GNF,324,Extreme,AFRICA-T1,,false,not_defined,not_defined,not_defined
 GW,GNB,Guinea-Bissau,Guinea-Bissau,624,Republic of Guinea-Bissau,,EMEA,MEA,false,Guinea-Bissau Peso,GWP,624,Extreme,AFRICA-T1,,false,not_defined,not_defined,not_defined
-GY,GUY,Guyana,Guyana,328,Republic of Guyana,,LATAM,SPANISH LATAM,true,Guyana Dollar,GYD,328,High,AMS-T2,guyana,false,AMERICAS,South America,X - None
-HT,HTI,Haiti,Haiti,332,Republic of Haiti,,LATAM,SPANISH LATAM,true,Gourde,HTG,332,High,AMS-T3,haiti,false,AMERICAS,Caribbean,X - None
+GY,GUY,Guyana,Guyana,328,Republic of Guyana,,LATAM,SPANISH LATAM,true,Guyana Dollar,GYD,328,High,LATAM-T2,guyana,false,AMERICAS,South America,X - None
+HT,HTI,Haiti,Haiti,332,Republic of Haiti,,LATAM,SPANISH LATAM,true,Gourde,HTG,332,High,NAM-T2,haiti,false,AMERICAS,Caribbean,X - None
 HM,HMD,Heard Island and McDonald Islands,Heard Island and McDonald Islands,334,,,APAC,ANZ,true,Australian Dollar,AUD,36,Low,APAC-T2,,false,not_defined,not_defined,not_defined
 VA,VAT,Holy See (Vatican City State),Holy See (Vatican City State),336,,,EMEA,MEA,false,Euro,EUR,978,Low,EMEA-T3,,false,EME,Southern Europe,X - None
-HN,HND,Honduras,Honduras,340,Republic of Honduras,,LATAM,SPANISH LATAM,true,Lempira,HNL,340,Low,AMS-T2,honduras,false,AMERICAS,Central America,T4
+HN,HND,Honduras,Honduras,340,Republic of Honduras,,LATAM,SPANISH LATAM,true,Lempira,HNL,340,Low,LATAM-T2,honduras,false,AMERICAS,Central America,T4
 HK,HKG,Hong Kong,Hong Kong,344,Hong Kong Special Administrative Region of China,,APAC,GCR,true,Hong Kong Dollar,HKD,344,Low,APAC-T2,hong_kong,false,APAC,Eastern Asia,T2
 HU,HUN,Hungary,Hungary,348,Hungary,,EMEA,CEE & BALTICS,true,Forint,HUF,348,Low,EMEA-T2,hungary,true,EME,Eastern Europe,T3
 IS,ISL,Iceland,Iceland,352,Republic of Iceland,,EMEA,NORDICS,true,Iceland Krona,ISK,352,Low,EMEA-T2,iceland,false,EME,Northern Europe,T4
-IN,IND,India,India,356,Republic of India,,APAC,INDIA,true,Indian Rupee,INR,356,High,APAC-T3,india,false,APAC,Southern Asia,T1
+IN,IND,India,India,356,Republic of India,,APAC,INDIA,true,Indian Rupee,INR,356,High,APAC-T2,india,false,APAC,Southern Asia,T1
 ID,IDN,Indonesia,Indonesia,360,Republic of Indonesia,,APAC,ASEAN,true,Rupiah,IDR,360,Low,APAC-T2,indonesia,false,APAC,South-eastern Asia,T2
 IR,IRN,"Iran, Islamic Republic of",Iran,364,Islamic Republic of Iran,,EMEA,MEA,false,Iranian Rial,IRR,364,Extreme,EMEA-T5,iran,false,not_defined,not_defined,not_defined
 IQ,IRQ,Iraq,Iraq,368,Republic of Iraq,,EMEA,MEA,false,Iraqi Dinar,IQD,368,Extreme,EMEA-T5,iraq,false,not_defined,not_defined,not_defined
-IE,IRL,Ireland,Ireland,372,,,EMEA,UKI,true,Euro,EUR,978,Low,EMEA-T1,ireland,true,EME,Northern Europe,T1
+IE,IRL,Ireland,Ireland,372,,,EMEA,UKI,true,Euro,EUR,978,Low,EMEA-T1a,ireland,true,EME,Northern Europe,T1
 IM,IMN,Isle of Man,Isle of Man,833,,,EMEA,UKI,false,Pound sterling,GBP,826,Low,EMEA-T3,isle_of_man,false,EME,Northern Europe,X - None
-IL,ISR,Israel,Israel,376,State of Israel,,EMEA,ISRAEL,true,New Israeli Sheqel,ILS,376,Low,EMEA-T1,israel,false,EME,Western Asia,T2
-IT,ITA,Italy,Italy,380,Italian Republic,,EMEA,SOUTH EUROPE,true,Euro,EUR,978,Low,EMEA-T1,italy,true,EME,Southern Europe,T1
-JM,JAM,Jamaica,Jamaica,388,,,LATAM,SPANISH LATAM,true,Jamaican Dollar,JMD,388,High,AMS-T3,jamaica,false,AMERICAS,Caribbean,X - None
+IL,ISR,Israel,Israel,376,State of Israel,,EMEA,ISRAEL,true,New Israeli Sheqel,ILS,376,Low,EMEA-T1a,israel,false,EME,Western Asia,T2
+IT,ITA,Italy,Italy,380,Italian Republic,,EMEA,SOUTH EUROPE,true,Euro,EUR,978,Low,EMEA-T1b,italy,true,EME,Southern Europe,T1
+JM,JAM,Jamaica,Jamaica,388,,,LATAM,SPANISH LATAM,true,Jamaican Dollar,JMD,388,High,NAM-T2,jamaica,false,AMERICAS,Caribbean,X - None
 JP,JPN,Japan,Japan,392,,,APAC,JAPAN,true,Yen,JPY,392,Low,APAC-T2,japan,false,APAC,Eastern Asia,T2
 JE,JEY,Jersey,Jersey,832,,,EMEA,UKI,true,Pound Sterling,GBP,826,Low,EMEA-T3,jersey,false,not_defined,not_defined,not_defined
 JO,JOR,Jordan,Jordan,400,Hashemite Kingdom of Jordan,,EMEA,MEA,true,Jordanian Dinar,JOD,400,Low,EMEA-T5,jordan,false,GCC+,Western Asia,T4
@@ -138,59 +138,59 @@ MV,MDV,Maldives,Maldives,462,Republic of Maldives,,APAC,ASEAN,true,Rufiyaa,MVR,4
 ML,MLI,Mali,Mali,466,Republic of Mali,,EMEA,MEA,true,CFA Franc BCEAO,XOF,952,Medium,AFRICA-T1,mali,false,Africa,Western Africa,T4
 MT,MLT,Malta,Malta,470,Republic of Malta,,EMEA,SOUTH EUROPE,true,Maltese Lira,MTL,470,Low,EMEA-T2,malta,true,EME,Southern Europe,T3
 MH,MHL,Marshall Islands,Marshall Islands,584,Republic of the Marshall Islands,,APAC,ANZ,true,US Dollar,USD,840,Low,APAC-T2,marshall_islands,false,APAC,Micronesia,X - None
-MQ,MTQ,Martinique,Martinique,474,,,LATAM,SPANISH LATAM,true,Euro,EUR,978,Low,AMS-T2,martinique,false,AMERICAS,Caribbean,X - None
+MQ,MTQ,Martinique,Martinique,474,,,LATAM,SPANISH LATAM,true,Euro,EUR,978,Low,LATAM-T2,martinique,false,AMERICAS,Caribbean,X - None
 MR,MRT,Mauritania,Mauritania,478,Islamic Republic of Mauritania,,EMEA,MEA,true,Ouguiya,MRO,478,Medium,AFRICA-T1,mauritania,false,Africa,Western Africa,X - None
 MU,MUS,Mauritius,Mauritius,480,Republic of Mauritius,,EMEA,MEA,true,Mauritius Rupee,MUR,480,High,AFRICA-T1,mauritius,false,Africa,Eastern Africa,T4
 YT,MYT,Mayotte,Mayotte,175,,,EMEA,MEA,true,Euro,EUR,978,Low,EMEA-T3,mayotte,false,Africa,Eastern Africa,X - None
-MX,MEX,Mexico,Mexico,484,United Mexican States,,LATAM,SPANISH LATAM,true,Mexican Peso,MXN,484,Medium,AMS-T2,mexico,false,AMERICAS,Central America,T1
+MX,MEX,Mexico,Mexico,484,United Mexican States,,LATAM,SPANISH LATAM,true,Mexican Peso,MXN,484,Medium,LATAM-T2,mexico,false,AMERICAS,Central America,T1
 FM,FSM,"Micronesia, Federated States of",Micronesia,583,Federated States of Micronesia,,APAC,ANZ,true,US Dollar,USD,840,Low,APAC-T2,,false,APAC,Micronesia,X - None
 MD,MDA,"Moldova, Republic of",Moldova,498,Republic of Moldova,Moldova,EMEA,CEE & BALTICS,true,Moldovan Leu,MDL,498,Medium,EMEA-T3,moldova,false,EME,Eastern Europe,T4
 MC,MCO,Monaco,Monaco,492,Principality of Monaco,,EMEA,FRANCE,true,Euro,EUR,978,Low,EMEA-T3,monaco,false,EME,Western Europe,X - None
 MN,MNG,Mongolia,Mongolia,496,,,APAC,GCR,true,Tugrik,MNT,496,High,APAC-T2,mongolia,false,APAC,Eastern Asia,X - None
 ME,MNE,Montenegro,Montenegro,499,Montenegro,,EMEA,CEE & BALTICS,true,Euro,EUR,978,High,EMEA-T3,montenegro,false,EME,Southern Europe,T4
-MS,MSR,Montserrat,Montserrat,500,,,LATAM,SPANISH LATAM,true,East Caribbean Dollar,XCD,951,Low,AMS-T2,,false,AMERICAS,Caribbean,X - None
+MS,MSR,Montserrat,Montserrat,500,,,LATAM,SPANISH LATAM,true,East Caribbean Dollar,XCD,951,Low,LATAM-T2,,false,AMERICAS,Caribbean,X - None
 MA,MAR,Morocco,Morocco,504,Kingdom of Morocco,,EMEA,MEA,true,Moroccan Dirham,MAD,504,High,EMEA-T5,morocco,false,Africa,Northern Africa,T3
 MZ,MOZ,Mozambique,Mozambique,508,Republic of Mozambique,,EMEA,MEA,true,Metical,MZM,508,Medium,AFRICA-T1,mozambique,false,Africa,Eastern Africa,T3
 MM,MMR,Myanmar,Myanmar,104,Republic of Myanmar,,APAC,ASEAN,false,Kyat,MMK,104,Extreme,APAC-T2,myanmar,false,not_defined,not_defined,not_defined
 NA,NAM,Namibia,Namibia,516,Republic of Namibia,,EMEA,MEA,true,Namibia Dollar,NAD,516,High,AFRICA-T1,namibia,false,Africa,Southern Africa,T3
 NR,NRU,Nauru,Nauru,520,Republic of Nauru,,APAC,ANZ,true,Australian Dollar,AUD,36,Low,APAC-T2,nauru,false,APAC,Micronesia,X - None
 NP,NPL,Nepal,Nepal,524,Federal Democratic Republic of Nepal,,APAC,INDIA,true,Nepalese Rupee,NPR,524,Medium,APAC-T2,nepal,false,APAC,Southern Asia,X - None
-NL,NLD,Netherlands,Netherlands,528,Kingdom of the Netherlands,,EMEA,BENELUX,true,Euro,EUR,978,Low,EMEA-T1,netherlands,true,EME,Western Europe,T1
+NL,NLD,Netherlands,Netherlands,528,Kingdom of the Netherlands,,EMEA,BENELUX,true,Euro,EUR,978,Low,EMEA-T1a,netherlands,true,EME,Western Europe,T1
 NC,NCL,New Caledonia,New Caledonia,540,,,APAC,ANZ,true,CFP Franc,XPF,953,Low,APAC-T2,new_caledonia,false,APAC,Melanesia,X - None
 NZ,NZL,New Zealand,New Zealand,554,,,APAC,ANZ,true,New Zealand Dollar,NZD,554,Low,APAC-T1,new_zealand,false,APAC,Australia and New Zealand,T2
-NI,NIC,Nicaragua,Nicaragua,558,Republic of Nicaragua,,LATAM,SPANISH LATAM,true,Cordoba Oro,NIO,558,High,AMS-T2,nicaragua,false,AMERICAS,Central America,T4
+NI,NIC,Nicaragua,Nicaragua,558,Republic of Nicaragua,,LATAM,SPANISH LATAM,true,Cordoba Oro,NIO,558,High,LATAM-T2,nicaragua,false,AMERICAS,Central America,T4
 NE,NER,Niger,Niger,562,Republic of the Niger,,EMEA,MEA,true,CFA Franc BCEAO,XOF,952,Medium,AFRICA-T1,niger,false,Africa,Western Africa,T4
 NG,NGA,Nigeria,Nigeria,566,Federal Republic of Nigeria,,EMEA,MEA,true,Naira,NGN,566,Medium,AFRICA-T1,nigeria,false,Africa,Western Africa,T3
 NU,NIU,Niue,Niue,570,Niue,,APAC,ANZ,true,New Zealand Dollar,NZD,554,Low,APAC-T2,niue,false,APAC,Polynesia,X - None
 NF,NFK,Norfolk Island,Norfolk Island,574,,,APAC,ANZ,true,Australian Dollar,AUD,36,Low,APAC-T2,norfolk_island,false,not_defined,not_defined,not_defined
 MK,MKD,North Macedonia,North Macedonia,807,Republic of North Macedonia,,EMEA,CEE & BALTICS,true,Denar,MKD,807,Medium,EMEA-T3,north_macedonia,false,EME,Southern Europe,T4
 MP,MNP,Northern Mariana Islands,Northern Mariana Islands,580,Commonwealth of the Northern Mariana Islands,,APAC,ANZ,true,US Dollar,USD,840,Low,APAC-T2,,false,APAC,Micronesia,X - None
-NO,NOR,Norway,Norway,578,Kingdom of Norway,,EMEA,NORDICS,true,Norwegian Krone,NOK,578,Low,EMEA-T1,norway,false,EME,Northern Europe,T3
+NO,NOR,Norway,Norway,578,Kingdom of Norway,,EMEA,NORDICS,true,Norwegian Krone,NOK,578,Low,EMEA-T1b,norway,false,EME,Northern Europe,T3
 OM,OMN,Oman,Oman,512,Sultanate of Oman,,EMEA,MEA,true,Rial Omani,OMR,512,Low,EMEA-T5,oman,false,GCC+,Western Asia,T4
 PK,PAK,Pakistan,Pakistan,586,Islamic Republic of Pakistan,,EMEA,MEA,true,Pakistan Rupee,PKR,586,High,EMEA-T5,pakistan,false,APAC,Southern Asia,T3
 PW,PLW,Palau,Palau,585,Republic of Palau,,APAC,ANZ,true,US Dollar,USD,840,Low,APAC-T2,palau,false,APAC,Micronesia,X - None
 PS,PSE,"Palestine, State of",Palestine,275,the State of Palestine,,EMEA,MEA,true,,,,Low,EMEA-T5,,false,EME,Western Asia,X - None
-PA,PAN,Panama,Panama,591,Republic of Panama,,LATAM,SPANISH LATAM,true,Balboa,PAB,590,Low,AMS-T2,panama,false,AMERICAS,Central America,T4
+PA,PAN,Panama,Panama,591,Republic of Panama,,LATAM,SPANISH LATAM,true,Balboa,PAB,590,Low,LATAM-T2,panama,false,AMERICAS,Central America,T4
 PG,PNG,Papua New Guinea,Papua New Guinea,598,Independent State of Papua New Guinea,,APAC,ANZ,true,Kina,PGK,598,Extreme,APAC-T2,,false,not_defined,not_defined,not_defined
-PY,PRY,Paraguay,Paraguay,600,Republic of Paraguay,,LATAM,SPANISH LATAM,true,Guarani,PYG,600,Medium,AMS-T2,paraguay,false,AMERICAS,South America,T4
-PE,PER,Peru,Peru,604,Republic of Peru,,LATAM,SPANISH LATAM,true,Nuevo Sol,PEN,604,Medium,AMS-T2,peru,false,AMERICAS,South America,T3
+PY,PRY,Paraguay,Paraguay,600,Republic of Paraguay,,LATAM,SPANISH LATAM,true,Guarani,PYG,600,Medium,LATAM-T2,paraguay,false,AMERICAS,South America,T4
+PE,PER,Peru,Peru,604,Republic of Peru,,LATAM,SPANISH LATAM,true,Nuevo Sol,PEN,604,Medium,LATAM-T2,peru,false,AMERICAS,South America,T3
 PH,PHL,Philippines,Philippines,608,Republic of the Philippines,,APAC,ASEAN,true,Philippine Peso,PHP,608,Medium,APAC-T2,philippines,false,APAC,South-eastern Asia,T1
 PN,PCN,Pitcairn,Pitcairn,612,,,APAC,ANZ,true,New Zealand Dollar,NZD,554,Low,APAC-T2,,false,not_defined,not_defined,not_defined
 PL,POL,Poland,Poland,616,Republic of Poland,,EMEA,CEE & BALTICS,true,Zloty,PLN,985,Low,EMEA-T2,poland,true,EME,Eastern Europe,T1
-PT,PRT,Portugal,Portugal,620,Portuguese Republic,,EMEA,SOUTH EUROPE,true,Euro,EUR,978,Low,EMEA-T1,portugal,true,EME,Southern Europe,T1
-PR,PRI,Puerto Rico,Puerto Rico,630,,,LATAM,SPANISH LATAM,true,US Dollar,USD,840,Low,AMS-T2,puerto_rico,false,AMERICAS,Caribbean,T4
+PT,PRT,Portugal,Portugal,620,Portuguese Republic,,EMEA,SOUTH EUROPE,true,Euro,EUR,978,Low,EMEA-T1b,portugal,true,EME,Southern Europe,T1
+PR,PRI,Puerto Rico,Puerto Rico,630,,,LATAM,SPANISH LATAM,true,US Dollar,USD,840,Low,LATAM-T2,puerto_rico,false,AMERICAS,Caribbean,T4
 QA,QAT,Qatar,Qatar,634,State of Qatar,,EMEA,MEA,true,Qatari Rial,QAR,634,Low,EMEA-T5,qatar,false,GCC+,Western Asia,T4
 RO,ROU,Romania,Romania,642,,,EMEA,CEE & BALTICS,true,Leu,ROL,642,Low,EMEA-T3,romania,true,EME,Eastern Europe,T2
 RU,RUS,Russian Federation,Russia,643,,,EMEA,CEE & BALTICS,true,Russian Ruble,RUB,643,High,EMEA-T3,russia,false,EME,Eastern Europe,T2
 RW,RWA,Rwanda,Rwanda,646,Rwandese Republic,,EMEA,MEA,true,Rwanda Franc,RWF,646,Low,AFRICA-T1,rwanda,false,Africa,Eastern Africa,T3
 RE,REU,Réunion,Réunion,638,,,EMEA,MEA,false,Euro,EUR,978,Low,AFRICA-T1,reunion,false,Africa,Eastern Africa,X - None
-BL,BLM,Saint Barthélemy,Saint Barthélemy,652,,,LATAM,SPANISH LATAM,true,Euro,EUR,978,Low,AMS-T3,,false,not_defined,not_defined,not_defined
+BL,BLM,Saint Barthélemy,Saint Barthélemy,652,,,LATAM,SPANISH LATAM,true,Euro,EUR,978,Low,NAM-T2,,false,not_defined,not_defined,not_defined
 SH,SHN,"Saint Helena, Ascension and Tristan da Cunha",Saint Helena,654,,,EMEA,MEA,true,Saint Helena Pound,SHP,654,Low,AFRICA-T1,,false,not_defined,not_defined,not_defined
-KN,KNA,Saint Kitts and Nevis,Saint Kitts and Nevis,659,,,LATAM,SPANISH LATAM,true,East Caribbean Dollar,XCD,951,Low,AMS-T3,saint_kitts_and_nevis,false,AMERICAS,Caribbean,X - None
-LC,LCA,Saint Lucia,Saint Lucia,662,,,LATAM,SPANISH LATAM,true,East Caribbean Dollar,XCD,951,Low,AMS-T3,saint_lucia,false,AMERICAS,Caribbean,X - None
-MF,MAF,Saint Martin (French part),Saint Martin (French part),663,,,LATAM,SPANISH LATAM,true,Euro,EUR,978,Low,AMS-T3,,false,AMERICAS,Caribbean,X - None
-PM,SPM,Saint Pierre and Miquelon,Saint Pierre and Miquelon,666,,,NAM,NAM,true,Euro,EUR,978,Low,AMS-T3,,false,AMERICAS,Northern America,X - None
-VC,VCT,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,670,,,LATAM,SPANISH LATAM,true,East Caribbean Dollar,XCD,951,Low,AMS-T3,saint_vincent_and_the_grenadines,false,AMERICAS,Caribbean,X - None
+KN,KNA,Saint Kitts and Nevis,Saint Kitts and Nevis,659,,,LATAM,SPANISH LATAM,true,East Caribbean Dollar,XCD,951,Low,NAM-T2,saint_kitts_and_nevis,false,AMERICAS,Caribbean,X - None
+LC,LCA,Saint Lucia,Saint Lucia,662,,,LATAM,SPANISH LATAM,true,East Caribbean Dollar,XCD,951,Low,NAM-T2,saint_lucia,false,AMERICAS,Caribbean,X - None
+MF,MAF,Saint Martin (French part),Saint Martin (French part),663,,,LATAM,SPANISH LATAM,true,Euro,EUR,978,Low,NAM-T2,,false,AMERICAS,Caribbean,X - None
+PM,SPM,Saint Pierre and Miquelon,Saint Pierre and Miquelon,666,,,NAM,NAM,true,Euro,EUR,978,Low,NAM-T2,,false,AMERICAS,Northern America,X - None
+VC,VCT,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,670,,,LATAM,SPANISH LATAM,true,East Caribbean Dollar,XCD,951,Low,NAM-T2,saint_vincent_and_the_grenadines,false,AMERICAS,Caribbean,X - None
 WS,WSM,Samoa,Samoa,882,Independent State of Samoa,,APAC,ANZ,true,Tala,WST,882,Low,APAC-T2,samoa,false,APAC,Polynesia,X - None
 SM,SMR,San Marino,San Marino,674,Republic of San Marino,,EMEA,SOUTH EUROPE,true,Euro,EUR,978,Low,EMEA-T3,san_marino,false,EME,Southern Europe,X - None
 ST,STP,Sao Tome and Principe,Sao Tome and Principe,678,Democratic Republic of Sao Tome and Principe,,EMEA,MEA,true,Dobra,STD,678,Low,AFRICA-T1,,false,Africa,Middle Africa,X - None
@@ -200,21 +200,21 @@ RS,SRB,Serbia,Serbia,688,Republic of Serbia,,EMEA,CEE & BALTICS,true,Serbian Din
 SC,SYC,Seychelles,Seychelles,690,Republic of Seychelles,,EMEA,MEA,true,Seychelles Rupee,SCR,690,Low,AFRICA-T1,seychelles,false,Africa,Eastern Africa,X - None
 SL,SLE,Sierra Leone,Sierra Leone,694,Republic of Sierra Leone,,EMEA,MEA,true,Leone,SLL,694,Medium,AFRICA-T1,sierra_leone,false,Africa,Western Africa,X - None
 SG,SGP,Singapore,Singapore,702,Republic of Singapore,,APAC,ASEAN,true,Singapore Dollar,SGD,702,Low,APAC-T1,singapore,false,APAC,South-eastern Asia,T1
-SX,SXM,Sint Maarten (Dutch part),Sint Maarten (Dutch part),534,Sint Maarten (Dutch part),,LATAM,SPANISH LATAM,true,Netherlands Antillean guilder,ANG,532,Low,AMS-T3,,false,AMERICAS,Caribbean,X - None
+SX,SXM,Sint Maarten (Dutch part),Sint Maarten (Dutch part),534,Sint Maarten (Dutch part),,LATAM,SPANISH LATAM,true,Netherlands Antillean guilder,ANG,532,Low,NAM-T2,,false,AMERICAS,Caribbean,X - None
 SK,SVK,Slovakia,Slovakia,703,Slovak Republic,,EMEA,CEE & BALTICS,true,Slovak Koruna,SKK,703,Low,EMEA-T2,slovakia,true,EME,Eastern Europe,T3
 SI,SVN,Slovenia,Slovenia,705,Republic of Slovenia,,EMEA,CEE & BALTICS,true,Tolar,SIT,705,Low,EMEA-T3,slovenia,true,EME,Southern Europe,T4
 SB,SLB,Solomon Islands,Solomon Islands,90,,,APAC,ANZ,true,Solomon Islands Dollar,SBD,90,Low,APAC-T2,solomon_islands,false,APAC,Melanesia,X - None
 SO,SOM,Somalia,Somalia,706,Federal Republic of Somalia,,EMEA,MEA,false,Somali Shilling,SOS,706,Extreme,AFRICA-T1,somalia,false,not_defined,not_defined,not_defined
 ZA,ZAF,South Africa,South Africa,710,Republic of South Africa,,EMEA,MEA,true,Rand,ZAR,710,Low,EMEA-T5,south_africa,false,Africa,Southern Africa,T1
-GS,SGS,South Georgia and the South Sandwich Islands,South Georgia and the South Sandwich Islands,239,,,EMEA,UKI,true,Pound Sterling,GBP,826,Low,AMS-T2,south_georgia_and_the_south_sandwich_islands,false,not_defined,not_defined,not_defined
+GS,SGS,South Georgia and the South Sandwich Islands,South Georgia and the South Sandwich Islands,239,,,EMEA,UKI,true,Pound Sterling,GBP,826,Low,LATAM-T2,south_georgia_and_the_south_sandwich_islands,false,not_defined,not_defined,not_defined
 SS,SSD,South Sudan,South Sudan,728,Republic of South Sudan,,EMEA,MEA,false,South Sudanese pound,SSP,728,Extreme,EMEA-T3,,false,not_defined,not_defined,not_defined
-ES,ESP,Spain,Spain,724,Kingdom of Spain,,EMEA,SOUTH EUROPE,true,Euro,EUR,978,Low,EMEA-T1,spain,true,EME,Southern Europe,T1
+ES,ESP,Spain,Spain,724,Kingdom of Spain,,EMEA,SOUTH EUROPE,true,Euro,EUR,978,Low,EMEA-T1b,spain,true,EME,Southern Europe,T1
 LK,LKA,Sri Lanka,Sri Lanka,144,Democratic Socialist Republic of Sri Lanka,,APAC,INDIA,true,Sri Lanka Rupee,LKR,144,Medium,APAC-T2,sri_lanka,false,APAC,Southern Asia,T4
 SD,SDN,Sudan,Sudan,729,Republic of the Sudan,,EMEA,MEA,false,Sudanese Dinar,SDD,736,Extreme,EMEA-T5,,false,not_defined,not_defined,not_defined
-SR,SUR,Suriname,Suriname,740,Republic of Suriname,,LATAM,SPANISH LATAM,true,Suriname Dollar,SRD,968,Medium,AMS-T3,suriname,false,AMERICAS,South America,X - None
+SR,SUR,Suriname,Suriname,740,Republic of Suriname,,LATAM,SPANISH LATAM,true,Suriname Dollar,SRD,968,Medium,NAM-T2,suriname,false,AMERICAS,South America,X - None
 SJ,SJM,Svalbard and Jan Mayen,Svalbard and Jan Mayen,744,,,EMEA,NORDICS,true,Norwegian Krone,NOK,578,Low,EMEA-T3,,false,not_defined,not_defined,not_defined
-SE,SWE,Sweden,Sweden,752,Kingdom of Sweden,,EMEA,NORDICS,true,Swedish Krona,SEK,752,Low,EMEA-T1,sweden,true,EME,Northern Europe,T1
-CH,CHE,Switzerland,Switzerland,756,Swiss Confederation,,EMEA,DACH,true,Swiss Franc,CHF,756,Low,EMEA-T1,switzerland,false,EME,Western Europe,T2
+SE,SWE,Sweden,Sweden,752,Kingdom of Sweden,,EMEA,NORDICS,true,Swedish Krona,SEK,752,Low,EMEA-T1b,sweden,true,EME,Northern Europe,T1
+CH,CHE,Switzerland,Switzerland,756,Swiss Confederation,,EMEA,DACH,true,Swiss Franc,CHF,756,Low,EMEA-T1a,switzerland,false,EME,Western Europe,T2
 SY,SYR,Syrian Arab Republic,Syrian Arab Republic,760,,,EMEA,MEA,false,Syrian Pound,SYP,760,Extreme,EMEA-T5,syria,false,not_defined,not_defined,not_defined
 TW,TWN,"Taiwan, Province of China",Taiwan,158,"Taiwan, Province of China",Taiwan,APAC,GCR,true,New Taiwan Dollar,TWD,901,Low,APAC-T2,taiwan,false,APAC,Eastern Asia,T3
 TJ,TJK,Tajikistan,Tajikistan,762,Republic of Tajikistan,,EMEA,CEE & BALTICS,true,Somoni,TJS,972,Low,EMEA-T3,tajikistan,false,APAC,Central Asia,X - None
@@ -223,26 +223,26 @@ TH,THA,Thailand,Thailand,764,Kingdom of Thailand,,APAC,ASEAN,true,Baht,THB,764,M
 TL,TLS,Timor-Leste,Timor-Leste,626,Democratic Republic of Timor-Leste,,APAC,ASEAN,true,US Dollar,USD,840,Medium,APAC-T2,,false,APAC,South-eastern Asia,X - None
 TG,TGO,Togo,Togo,768,Togolese Republic,,EMEA,MEA,true,CFA Franc BCEAO,XOF,952,Medium,AFRICA-T1,togo,false,Africa,Western Africa,T4
 TK,TKL,Tokelau,Tokelau,772,,,APAC,ANZ,true,New Zealand Dollar,NZD,554,Low,APAC-T2,,false,APAC,Polynesia,X - None
-TO,TON,Tonga,Tonga,776,Kingdom of Tonga,,APAC,ANZ,true,Pa�anga,TOP,776,Low,APAC-T2,tonga,false,APAC,Polynesia,X - None
-TT,TTO,Trinidad and Tobago,Trinidad and Tobago,780,Republic of Trinidad and Tobago,,LATAM,SPANISH LATAM,true,Trinidad and Tobago Dollar,TTD,780,High,AMS-T3,trinidad_and_tobago,false,AMERICAS,Caribbean,X - None
+TO,TON,Tonga,Tonga,776,Kingdom of Tonga,,APAC,ANZ,true,Paanga,TOP,776,Low,APAC-T2,tonga,false,APAC,Polynesia,X - None
+TT,TTO,Trinidad and Tobago,Trinidad and Tobago,780,Republic of Trinidad and Tobago,,LATAM,SPANISH LATAM,true,Trinidad and Tobago Dollar,TTD,780,High,NAM-T2,trinidad_and_tobago,false,AMERICAS,Caribbean,X - None
 TN,TUN,Tunisia,Tunisia,788,Republic of Tunisia,,EMEA,MEA,true,Tunisian Dinar,TND,788,High,AFRICA-T1,tunisia,false,Africa,Northern Africa,T4
 TR,TUR,Turkey,Turkey,792,Republic of Turkey,,EMEA,MEA,true,Turkish Lira,TRL,792,High,EMEA-T5,turkey,false,EME,Western Asia,T3
 TM,TKM,Turkmenistan,Turkmenistan,795,,,EMEA,CEE & BALTICS,true,Manat,TMM,795,High,EMEA-T3,turkmenistan,false,APAC,Central Asia,X - None
-TC,TCA,Turks and Caicos Islands,Turks and Caicos Islands,796,,,LATAM,SPANISH LATAM,true,US Dollar,USD,840,Low,AMS-T3,turks_and_caicos_islands,false,AMERICAS,Caribbean,X - None
+TC,TCA,Turks and Caicos Islands,Turks and Caicos Islands,796,,,LATAM,SPANISH LATAM,true,US Dollar,USD,840,Low,NAM-T2,turks_and_caicos_islands,false,AMERICAS,Caribbean,X - None
 TV,TUV,Tuvalu,Tuvalu,798,,,APAC,ANZ,true,Australian Dollar,AUD,36,Low,APAC-T2,,false,APAC,Polynesia,X - None
 UG,UGA,Uganda,Uganda,800,Republic of Uganda,,EMEA,MEA,true,Uganda Shilling,UGX,800,High,AFRICA-T1,uganda,false,Africa,Eastern Africa,T4
 UA,UKR,Ukraine,Ukraine,804,,,EMEA,CEE & BALTICS,true,Hryvnia,UAH,980,High,EMEA-T3,ukraine,false,EME,Eastern Europe,T4
 AE,ARE,United Arab Emirates,United Arab Emirates,784,,,EMEA,MEA,true,UAE Dirham,AED,784,Low,EMEA-T5,united_arab_emirates,false,GCC+,Western Asia,T1
-GB,GBR,United Kingdom,United Kingdom,826,United Kingdom of Great Britain and Northern Ireland,,EMEA,UKI,true,Pound Sterling,GBP,826,Low,EMEA-T1,united_kingdom,false,EME,Northern Europe,T1
-US,USA,United States,The United States of America,840,United States of America,,NAM,NAM,true,US Dollar,USD,840,Low,AMS-T1,united_states,false,USA,Northern America,T1
-UM,UMI,United States Minor Outlying Islands,United States Minor Outlying Islands,581,,,NAM,NAM,false,US Dollar,USD,840,Low,AMS-T3,,false,not_defined,not_defined,not_defined
-UY,URY,Uruguay,Uruguay,858,Eastern Republic of Uruguay,,LATAM,SPANISH LATAM,true,Peso Uruguayo,UYU,858,Low,AMS-T2,uruguay,false,AMERICAS,South America,T4
+GB,GBR,United Kingdom,United Kingdom,826,United Kingdom of Great Britain and Northern Ireland,,EMEA,UKI,true,Pound Sterling,GBP,826,Low,EMEA-T1a,united_kingdom,false,EME,Northern Europe,T1
+US,USA,United States,The United States of America,840,United States of America,,NAM,NAM,true,US Dollar,USD,840,Low,NAM-T1,united_states,false,USA,Northern America,T1
+UM,UMI,United States Minor Outlying Islands,United States Minor Outlying Islands,581,,,NAM,NAM,false,US Dollar,USD,840,Low,NAM-T2,,false,not_defined,not_defined,not_defined
+UY,URY,Uruguay,Uruguay,858,Eastern Republic of Uruguay,,LATAM,SPANISH LATAM,true,Peso Uruguayo,UYU,858,Low,LATAM-T2,uruguay,false,AMERICAS,South America,T4
 UZ,UZB,Uzbekistan,Uzbekistan,860,Republic of Uzbekistan,,EMEA,CEE & BALTICS,false,Uzbekistan Sum,UZS,860,High,EMEA-T3,uzbekistan,false,EME,not_defined,T4
 VU,VUT,Vanuatu,Vanuatu,548,Republic of Vanuatu,,APAC,ANZ,false,Vatu,VUV,548,Extreme,APAC-T2,,false,not_defined,not_defined,not_defined
 VE,VEN,"Venezuela, Bolivarian Republic of",Venezuela,862,Bolivarian Republic of Venezuela,Venezuela,LATAM,SPANISH LATAM,false,Bolivar,VEB,862,Extreme,AMS-T2,venezuela,false,not_defined,not_defined,not_defined
 VN,VNM,Viet Nam,Vietnam,704,Socialist Republic of Viet Nam,Vietnam,APAC,ASEAN,true,Dong,VND,704,Medium,APAC-T2,viet_nam,false,APAC,South-eastern Asia,T2
-VG,VGB,"Virgin Islands, British","Virgin Islands, British",92,British Virgin Islands,,LATAM,SPANISH LATAM,true,US Dollar,USD,840,Low,AMS-T3,virgin_islands_british,false,AMERICAS,Caribbean,X - None
-VI,VIR,"Virgin Islands, U.S.","Virgin Islands, U.S.",850,Virgin Islands of the United States,,NAM,NAM,true,US Dollar,USD,840,Low,AMS-T3,virgin_islands_us,false,AMERICAS,Caribbean,X - None
+VG,VGB,"Virgin Islands, British","Virgin Islands, British",92,British Virgin Islands,,LATAM,SPANISH LATAM,true,US Dollar,USD,840,Low,NAM-T2,virgin_islands_british,false,AMERICAS,Caribbean,X - None
+VI,VIR,"Virgin Islands, U.S.","Virgin Islands, U.S.",850,Virgin Islands of the United States,,NAM,NAM,true,US Dollar,USD,840,Low,NAM-T2,virgin_islands_us,false,AMERICAS,Caribbean,X - None
 WF,WLF,Wallis and Futuna,Wallis and Futuna,876,,,APAC,ANZ,true,CFP Franc,XPF,953,Low,APAC-T2,western_sahara,false,APAC,Polynesia,X - None
 EH,ESH,Western Sahara,Western Sahara,732,,,EMEA,MEA,true,Moroccan Dirham,MAD,504,Low,AFRICA-T1,,false,Africa,Northern Africa,X - None
 YE,YEM,Yemen,Yemen,887,Republic of Yemen,,EMEA,MEA,false,Yemeni Rial,YER,886,Extreme,EMEA-T5,,false,not_defined,not_defined,not_defined
