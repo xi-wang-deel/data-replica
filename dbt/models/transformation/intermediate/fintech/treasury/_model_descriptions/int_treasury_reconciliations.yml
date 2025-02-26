@@ -60,6 +60,14 @@ models:
         description: |
           {{ doc("int_treasury_reconciliations__attachment_fx_rate") }}
 
+      - name: difference
+        description: |
+          {{ doc("int_treasury_reconciliations__difference") }}
+
+      - name: status
+        description: |
+          {{ doc("int_treasury_reconciliations__status") }}
+
       - name: is_reconciled
         description: |
           {{ doc("int_treasury_reconciliations__is_reconciled") }}

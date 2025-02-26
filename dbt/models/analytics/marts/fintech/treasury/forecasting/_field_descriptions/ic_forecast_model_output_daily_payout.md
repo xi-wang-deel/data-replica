@@ -72,6 +72,14 @@ Buffer recomended for three days forecast in USD.
 Buffer recomended for three days forecast in LC.
 {% enddocs %}
 
+{% docs ic_forecast_model_output_daily_payout__buffer_one_day_forecast_one_day_actual_usd %}
+Buffer recomended for one day forecast in USD.
+{% enddocs %}
+
+{% docs ic_forecast_model_output_daily_payout__buffer_one_day_forecast_one_day_actual_lc %}
+Buffer recomended for one day forecast in LC.
+{% enddocs %}
+
 {% docs ic_forecast_model_output_daily_payout__forecast_date %}
 Date of the forecast.
 {% enddocs %}

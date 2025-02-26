@@ -33,12 +33,14 @@ final as (
         r.type,
         r.deel_platform_type,
         r.reconciliation_method,
+        r.status,
         -- Numerics
         r.attachment_counter_party_amount,
         r.attachment_counter_party_currency,
         r.attachment_amount,
         r.attachment_fx_rate,
         r.attachment_currency,
+        r.difference,
         -- Booleans
         r.is_reconciled,
         -- Dates

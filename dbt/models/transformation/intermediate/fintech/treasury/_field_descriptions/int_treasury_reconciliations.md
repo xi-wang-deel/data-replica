@@ -53,6 +53,14 @@ Shows the counter party currency displayed in the document attached
 Shows the fx rate displayed in the document attached
 {% enddocs %}
 
+{% docs int_treasury_reconciliations__status %}
+Shows the data point status 
+{% enddocs %}
+
+{% docs int_treasury_reconciliations__difference %}
+Amount difference between the attachment and the payment
+{% enddocs %}
+
 {% docs int_treasury_reconciliations__is_reconciled %}
 Flags if the Reconciliation is True/False
 {% enddocs %}

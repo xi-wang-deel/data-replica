@@ -21,6 +21,7 @@ with final as (
         -- Strings
         explanation,
         type,
+        status,
         attachments[0]['counterPartyAmount']::float as attachment_counter_party_amount,
         attachments[0]['counterPartyCurrency']::string as attachment_counter_party_currency,
         attachments[0]['amount']::float as attachment_amount,
@@ -29,6 +30,7 @@ with final as (
         deelplatformtype as deel_platform_type,
         reconciliationmethod as reconciliation_method,
         -- Numerics
+        difference,
         -- Booleans
         isreconciled as is_reconciled,
         -- Dates
