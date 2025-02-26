@@ -112,7 +112,7 @@ dimension: dynamic_timeframe_evaluation_completed {
     type: duration
     intervals: [minute, hour, day]
     sql_start: ${zd_ticket_solved_at_date} ;;
-    sql_end: ${created_at_date}.;;
+    sql_end: ${created_at_date};;
   }
 
 

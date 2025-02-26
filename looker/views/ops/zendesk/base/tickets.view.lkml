@@ -1172,6 +1172,15 @@ view: tickets{
         - **invoice_not_syncing** – A problem where an invoice fails to sync properly. "
     }
 
+  dimension: explain_the_core_issue_reported_techops {
+    label: "One liner about the core issue reported"
+    group_label: "TechOps"
+    type: string
+    sql: ${TABLE}.explain_the_core_issue_reported_techops ;;
+    description: "Field to provide an explanation about the techops issue reported to give more context to the ticket "
+  }
+
+
     dimension: od_article_efficiency {
       label: "OD Article Efficiency"
       group_label: "CX DTS"
