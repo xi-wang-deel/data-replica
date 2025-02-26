@@ -46,25 +46,23 @@ opportunity_conversions as (
         funnel_stage,
         marketing_program,
         utm_source as traffic_source,
-        case
-            when
-                utm_source in (
-                    'linkedin', 'quora', 'twitter', 'peoplemanagingpeople', 'tiktok', 'mvf-global'
-                )
-                or is_manual_input
-                then 'no_country_attributed'
-            else country_code
-        end as opportunity_country_code,
+        coalesce(
+            case
+                when
+                    utm_source not in ('linkedin', 'quora', 'twitter', 'peoplemanagingpeople', 'tiktok', 'mvf-global')
+                    or not is_manual_input
+                    then country_code
+            end, 'no_country_attributed'
+        ) as opportunity_country_code,
         utm_campaign as campaign_join_key,
-        case
-            when
-                utm_source in (
-                    'facebook', 'linkedin', 'tiktok', 'quora', 'peoplemanagingpeople', 'mvf-global', 'capterra'
-                )
-                or is_manual_input
-                then utm_content
-            else 'no_ad_attributed'
-        end as ad_name,
+        coalesce(
+            case
+                when
+                    utm_source in ('facebook', 'linkedin', 'tiktok', 'quora', 'peoplemanagingpeople', 'mvf-global', 'capterra')
+                    or is_manual_input
+                    then utm_content
+            end, 'no_ad_attributed'
+        ) as ad_name,
         {{ dbt_utils.generate_surrogate_key(['touched_at::date', 'funnel_stage', 'marketing_program', 'utm_source',
             'opportunity_country_code', 'utm_campaign', 'ad_name']) }} as unique_key,
         count(distinct touchpoint_id) as touchpoints,
@@ -84,25 +82,25 @@ prospect_conversions as (
         funnel_stage,
         marketing_program,
         coalesce(utm_source, 'no_traffic_source_attributed') as traffic_source,
-        case
-            when
-                utm_source in (
-                    'linkedin', 'quora', 'twitter', 'peoplemanagingpeople', 'tiktok', 'mvf-global'
-                )
-                or is_manual_input
-                then 'no_country_attributed'
-            else prospect_country_code
-        end as prospect_country_code_adjusted,
+        coalesce(
+            case
+                when
+                    utm_source not in ('linkedin', 'quora', 'twitter', 'peoplemanagingpeople', 'tiktok', 'mvf-global')
+                    or not is_manual_input
+                    then prospect_country_code
+            end, 'no_country_attributed'
+        ) as prospect_country_code_adjusted,
         coalesce(utm_campaign, 'no_campaign_attributed') as campaign_join_key,
-        case
-            when
-                utm_source in ('facebook', 'linkedin', 'tiktok', 'quora', 'peoplemanagingpeople', 'mvf-global', 'capterra')
-                or is_manual_input
-                then utm_content
-            else 'no_ad_attributed'
-        end as ad_name,
+        coalesce(
+            case
+                when
+                    utm_source in ('facebook', 'linkedin', 'tiktok', 'quora', 'peoplemanagingpeople', 'mvf-global', 'capterra')
+                    or is_manual_input
+                    then utm_content
+            end, 'no_ad_attributed'
+        ) as ad_name,
         {{ dbt_utils.generate_surrogate_key(['reporting_date', 'funnel_stage', 'marketing_program', 'traffic_source',
-            'prospect_country_code', 'campaign_join_key', 'ad_name']) }} as unique_key,
+            'prospect_country_code_adjusted', 'campaign_join_key', 'ad_name']) }} as unique_key,
         count(distinct prospect_id) as prospects,
         count(distinct iff(sales_ready_date is not null, prospect_id, null)) as prospects_sales_ready,
         count(distinct iff(sales_working_at is not null, prospect_id, null)) as prospects_sales_working,
