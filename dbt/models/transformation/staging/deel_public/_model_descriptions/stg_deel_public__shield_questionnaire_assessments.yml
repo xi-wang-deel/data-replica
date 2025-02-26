@@ -15,7 +15,8 @@ models:
           combination_of_columns:
             - contract_id
             - type
-    
+            - shield_questionnaire_assessments_id
+
     columns:
       - name: shield_questionnaire_assessments_id
         description: |
