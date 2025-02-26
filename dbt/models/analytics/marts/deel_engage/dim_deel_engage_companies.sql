@@ -1,4 +1,4 @@
--- dim_deel_engage_companies.sql
+-- dim_deel_engage_companies
 
 {{
   config(
@@ -53,6 +53,39 @@ engage_enabled as (
     where onboarding_step = 'engage_enabled'
 ),
 
+order_form as (
+    select
+        organization_id,
+        coalesce(min(date(signed_at)), min(product_start_date)) as signed_date,
+        min(product_start_date) as product_start_date
+    from {{ ref('rpt_order_form_line_items') }}
+    where product_code = 'ENG'
+    group by 1
+
+),
+
+workers_snapshot as ( --- get the maxmum timestamp from the snapshot table
+    select
+        organization_id,
+        total_active_worker_users_count,
+        date(created_at) as created_date,
+        max(created_at) as max_created_at
+    from {{ ref('stg_deel_public__hr_suite_active_user_snapshots') }}
+    where total_active_worker_users_count >= 0
+    group by 1, 2, 3
+    order by 1, 3
+
+),
+
+first_workers as ( --- get the first instance of a worker that is assigned
+    select
+        organization_id,
+        min(created_date) as first_worker_assigned_date
+    from workers_snapshot
+    where total_active_worker_users_count > 0
+    group by 1
+),
+
 final as (
     select
         companies.company_id,
@@ -67,6 +100,9 @@ final as (
         companies.switch_to_company_users_by_company_index_at,
         companies._fivetran_synced,
         engage_enabled.onboarding_step_completed_date as engage_enabled_date,
+        order_form.signed_date,
+        order_form.product_start_date,
+        first_workers.first_worker_assigned_date,
         first_assignment.first_assignment_created_at,
         first_assignment.first_career_assignment_at,
         first_assignment.first_goal_assignment_at,
@@ -99,6 +135,12 @@ final as (
         left join engage_enabled
             on
                 companies.deel_organization_id = engage_enabled.organization_id
+        left join order_form
+            on
+                companies.deel_organization_id = order_form.organization_id
+        left join first_workers
+            on
+                companies.deel_organization_id = first_workers.organization_id
 )
 
 select * from final

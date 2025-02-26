@@ -55,3 +55,15 @@ The number of days from engage enabled to the first journey assignment
 {% docs dim_deel_engage_companies__days_to_first_survey_assignment %}
 The number of days from engage enabled to the first survey assignment
 {% enddocs %}
+
+{% docs dim_deel_engage_companies__signed_date %}
+The date the Order Form was signed for the Deel Engage product
+{% enddocs %}
+
+{% docs dim_deel_engage_companies__product_start_date %}
+The date the Deel Engage is set to start based on the Order Form date
+{% enddocs %}
+
+{% docs dim_deel_engage_companies__first_worker_assigned_date %}
+The date the first worker was added to Deel Engage
+{% enddocs %}

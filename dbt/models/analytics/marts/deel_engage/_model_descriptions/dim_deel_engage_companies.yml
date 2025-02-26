@@ -110,3 +110,16 @@ models:
       - name: days_to_first_survey_assignment
         description: |
           {{ doc("dim_deel_engage_companies__days_to_first_survey_assignment") }}
+
+      - name: signed_date
+        description: |
+          {{ doc("dim_deel_engage_companies__signed_date") }}
+
+      - name: product_start_date
+        description: |
+          {{ doc("dim_deel_engage_companies__product_start_date") }}
+
+      - name: first_worker_assigned_date
+        description: |
+          {{ doc("dim_deel_engage_companies__first_worker_assigned_date") }}
+

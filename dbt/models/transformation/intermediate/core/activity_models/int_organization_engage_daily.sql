@@ -268,6 +268,17 @@ hr_suite_active_user_snapshots as (
                 and active_user_snapshot.total_active_worker_users_count >= 0
 ),
 
+order_form_seats as ( --- the number of seats purchased by the organization at the respective reporting date
+    select
+        companies.deel_organization_id as organization_id,
+        order_form_seats.date::date as created_date,
+        order_form_seats.total_seats
+    from {{ ref('fact_deel_engage_order_form_seats') }} as order_form_seats
+        inner join deel_engage_companies as companies
+            on
+                order_form_seats.organization_id = companies.deel_organization_id
+),
+
 engage_pricing as ( -- fetching the pricing plan fee for each organization
     select
         pricing.pricing_plan_fee,
@@ -547,6 +558,7 @@ final as (
 
         -- misc
         coalesce(hr_suite_active_user_snapshots.total_active_worker_users_count, 0) as total_active_worker_users_count,
+        coalesce(order_form_seats.total_seats, 0) as total_seats,
         engage_pricing.pricing_plan_fee,
         coalesce(deel_engage_automations.count_automations, 0) as count_automations
     from joined_data_spine
@@ -578,6 +590,10 @@ final as (
             on
                 joined_data_spine.reporting_date = hr_suite_active_user_snapshots.created_date
                 and joined_data_spine.organization_id = hr_suite_active_user_snapshots.organization_id
+        left join order_form_seats
+            on
+                joined_data_spine.reporting_date = order_form_seats.created_date
+                and joined_data_spine.organization_id = order_form_seats.organization_id
         -- we don't have historical pricing yet
         left join engage_pricing
             on

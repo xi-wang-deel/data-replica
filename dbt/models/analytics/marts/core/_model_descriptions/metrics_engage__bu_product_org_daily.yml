@@ -67,6 +67,10 @@ models:
         description: |
           {{ doc("int_organization_engage_daily__count_career_competencies") }}
 
+      - name: total_seats
+        description: |
+          {{ doc("fact_deel_engage_order_form_seats__total_seats") }}
+
       - name: total_active_worker_users_count
         description: |
           {{ doc("int_organization_engage_daily__total_active_worker_users_count") }}

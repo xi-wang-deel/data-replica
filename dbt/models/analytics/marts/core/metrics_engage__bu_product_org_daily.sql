@@ -51,6 +51,7 @@ with final as (
 
         -- misc
         total_active_worker_users_count,
+        total_seats,
         pricing_plan_fee,
         count_automations
 
