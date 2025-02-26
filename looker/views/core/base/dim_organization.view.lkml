@@ -230,6 +230,13 @@ view: dim_organization {
     sql: ${TABLE}."LEGAL_COMPANY_NAME_CLEAN" ;;
   }
 
+  dimension: headquarters_country {
+    group_label: "1) Organization Dimensions"
+    type: string
+    sql: ${TABLE}.headquarters_country ;;
+    description: "headquarters country code given by the client during signup"
+  }
+
   dimension: domain {
     group_label: "1) Organization Dimensions"
     type: string
@@ -645,6 +652,27 @@ view: dim_organization {
     type: number
     sql: ${TABLE}."PAYG_REMINDER_DUE_DAYS" ;;
     description: "Pay as you go due days reminder value"
+  }
+
+  dimension: count_entities {
+    group_label: "1) Organization Dimensions"
+    type: number
+    sql: ${TABLE}.count_entities ;;
+    description: "Number of org entities"
+  }
+
+  dimension: count_cdd_entities {
+    group_label: "1) Organization Dimensions"
+    type: number
+    sql: ${TABLE}.count_cdd_entities ;;
+    description: "Number of org entities that have gone through the CDD process"
+  }
+
+  dimension: count_cdd_approved_entities {
+    group_label: "1) Organization Dimensions"
+    type: number
+    sql: ${TABLE}.count_cdd_approved_entities ;;
+    description: "Number of org entities that have passed the CDD process"
   }
 
   dimension: deel_it_agreement_id {
@@ -2328,6 +2356,20 @@ view: dim_organization {
     description: "True if org has credit score populated before completed onboarding"
   }
 
+  dimension: pctg_cdd_entities {
+    group_label: "1) Organization Dimensions"
+    type: number
+    sql: ${count_cdd_entities} / ${count_entities} ;;
+    description: "Pctg of org entities that have gone through CDD"
+  }
+
+  dimension: pctg_cdd_approved_entities {
+    group_label: "1) Organization Dimensions"
+    type: number
+    sql: ${count_cdd_approved_entities} / ${count_cdd_entities} ;;
+    description: "Pctg of org entities that have approved CDD over org entities that have gone through CDD"
+  }
+
 #}
 
 #}
@@ -2856,6 +2898,24 @@ view: dim_organization {
     group_label: "Workforce Size"
     label: "# Total Workforce - APAC"
     sql: ${TABLE}.total_workforce_apac ;;
+  }
+
+  measure: avg_pctg_cdd_entities {
+    type: average
+    group_label: "Entity Metrics"
+    label: "Avg Pctg CDD Entities"
+    sql: ${pctg_cdd_entities} ;;
+    value_format_name: percent_0
+    description: "Avg number of entities that have gone through the CDD process"
+  }
+
+  measure: avg_pctg_cdd_approved_entities {
+    type: average
+    group_label: "Entity Metrics"
+    label: "Avg Pctg Approved CDD Entities"
+    sql: ${pctg_cdd_approved_entities} ;;
+    value_format_name: percent_0
+    description: "Avg number of entities that have passed the CDD process over entities that have gone through the CDD Process"
   }
 
 

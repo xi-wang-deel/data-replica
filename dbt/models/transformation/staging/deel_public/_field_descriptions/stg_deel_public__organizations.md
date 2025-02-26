@@ -226,3 +226,7 @@ Optional: toggle is on but multiple signatories are optional to be added to the 
 Shows the status of the approval policies for contract creation. 
 Required: if all new created contract will require to be approved with the approval policy created.
 {% enddocs %}
+
+{% docs deel_public_organization__headquarters_country %}
+headquarters country code given by the client during signup
+{% enddocs %}

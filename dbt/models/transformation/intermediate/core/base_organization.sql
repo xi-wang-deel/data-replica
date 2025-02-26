@@ -140,9 +140,14 @@ active_organization_payment_terms as (
 
 legal_entities_per_org as (
     select
-        organization_id,
-        count(distinct legal_entity_id) as count_entities
-    from {{ ref('stg_deel_public__legal_entities') }}
+        le.organization_id,
+        count(distinct le.legal_entity_id) as count_entities,
+        count(distinct cdd.legal_entity_id) as count_cdd_entities,
+        count(distinct case when cdd.is_approved then cdd.legal_entity_id end) as count_cdd_approved_entities
+    from
+        {{ ref('stg_deel_public__legal_entities') }} as le
+        left join {{ ref('int_cdd_core') }} as cdd
+            on le.legal_entity_id = cdd.legal_entity_id
     group by 1
 ),
 
@@ -616,6 +621,7 @@ final as (
         org.deel_it_status,
         org.multiple_signatures,
         org.contract_creation_approval_policy_status,
+        org.headquarters_country,
         org_admins.organization_admin_emails,
         org_admins.organization_admin_user_ids,
         org_team_managers.team_manager_emails,
@@ -680,6 +686,8 @@ final as (
 
         -- Numbers
         lepo.count_entities,
+        lepo.count_cdd_entities,
+        lepo.count_cdd_approved_entities,
         tsi.average_ticket_sentiment,
         ocp.churn_predicted_probability,
         equity.count_equities,

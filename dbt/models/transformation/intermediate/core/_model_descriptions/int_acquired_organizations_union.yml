@@ -244,3 +244,7 @@ models:
         description: |
           {{ doc("deel_public_organization__contract_creation_approval_policy_status") }}
 
+      - name: headquarters_country
+        description: |
+          {{ doc("deel_public_organization__headquarters_country") }}
+

@@ -448,3 +448,11 @@ Creation timestamp of the first credit score for one of the entities of organiza
 {% docs base_organization__has_contract_creation_approval_policy %}
 True if the organization has created approval policy for contract creation
 {% enddocs %}
+
+{% docs base_organization__count_cdd_entities %}
+Number of org entities that have gone through the CDD process
+{% enddocs %}
+
+{% docs base_organization__count_cdd_approved_entities %}
+Number of org entities that have passed the CDD process
+{% enddocs %}

@@ -794,3 +794,15 @@ models:
       - name: collections_handover_reason
         description: |
           {{ doc("stg_gainsight_deel__company__collections_handover_reason") }}
+
+      - name: headquarters_country
+        description: |
+          {{ doc("deel_public_organization__headquarters_country") }}
+
+      - name: count_cdd_entities
+        description: |
+          {{ doc("base_organization__count_cdd_entities") }}
+
+      - name: count_cdd_approved_entities
+        description: |
+          {{ doc("base_organization__count_cdd_approved_entities") }}

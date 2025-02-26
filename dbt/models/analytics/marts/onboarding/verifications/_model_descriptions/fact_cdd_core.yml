@@ -37,6 +37,10 @@ models:
         description: |
           {{ doc("stg_deel_cdd__cdd_supplementals__is_declaration_confirmed") }}
 
+      - name: is_approved
+        description: |
+          {{ doc("int_cdd_core__is_approved") }}
+
       - name: formation_date
         description: |
           {{ doc("stg_deel_cdd__cdd_supplementals__formation_date") }}

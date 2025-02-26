@@ -39,6 +39,7 @@ final as (
         core.status,
         core.updated_at,
         core.created_at,
+        core.status = 'APPROVED' as is_approved,
 
         -- supplementals info
         sup.status as cdd_supplementals_status,

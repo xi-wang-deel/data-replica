@@ -16,3 +16,6 @@ distinct rejection reasons for the process
 distinct documents uploaded for the process
 {% enddocs %}
 
+{% docs int_cdd_core__is_approved %}
+Boolean for the cdd being approved
+{% enddocs %}

@@ -308,6 +308,7 @@ final as (
         base_organization.account_name,
         base_organization.account_type,
         base_organization.website,
+        base_organization.headquarters_country,
         base_organization.billing_country_code,
         base_organization.legal_entity_country_code,
         base_organization.legal_entity_province,
@@ -367,6 +368,8 @@ final as (
 
         -- Numbers
         base_organization.count_entities,
+        base_organization.count_cdd_entities,
+        base_organization.count_cdd_approved_entities,
         datediff('months', base_organization.first_payment_date_including_deposits, current_date()) as org_age_in_months,
         base_organization.average_ticket_sentiment,
         base_organization.churn_predicted_probability,

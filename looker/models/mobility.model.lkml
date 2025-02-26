@@ -157,6 +157,7 @@ explore:  deel_mobility_visa_applicants {
   join: dim_organization {
     from: dim_organization
     view_label: "SP Organization"
+
     type: left_outer
     relationship: many_to_one
     sql_on: ${deel_mobility_visa_applicants.organization_id} = ${dim_organization.id};;
