@@ -31,3 +31,7 @@ Date when status was updated
 {% docs stg_deel_vms__organization_vendors__updated_at %}
 Timestamp when the record is updated
 {% enddocs %}
+
+{% docs stg_deel_vms__organization_vendors__is_visible %}
+Flag to show/hide vendor to the client
+{% enddocs %}

@@ -35,6 +35,8 @@ with final as (
         has_any_candidate,
 
         -- Numerics
+        count_of_candidates,
+        count_of_candidates_with_contract,
         quantity,
         yoe_min,
         hours_per_month,

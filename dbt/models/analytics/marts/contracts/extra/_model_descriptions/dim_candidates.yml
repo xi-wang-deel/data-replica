@@ -141,3 +141,31 @@ models:
       - name: candidate_approved_by_both_parties_at
         description: |
           {{ doc("dim_candidates__candidate_approved_by_both_parties_at") }}
+
+      - name: contract_type_main
+        description: |
+          {{ doc("stg_deel_public__contract__contract_type_main") }}
+
+      - name: contract_type_group
+        description: |
+          {{ doc("stg_deel_public__contract__contract_type_group") }}
+
+      - name: contract_start_date
+        description: |
+          {{ doc("int_contract_milestone_dates__first_work_date") }}
+
+      - name: contract_end_date
+        description: |
+          {{ doc("int_contract_milestone_dates__end_date") }}
+
+      - name: contract_created_at
+        description: |
+          {{ doc("stg_deel_public__contract__created_at") }}
+
+      - name: contract_activated_at
+        description: |
+          {{ doc("stg_deel_public__contract__activated_at") }}
+
+      - name: contract_deactivated_at
+        description: |
+          {{ doc("stg_deel_public__contract__deactivated_at") }}

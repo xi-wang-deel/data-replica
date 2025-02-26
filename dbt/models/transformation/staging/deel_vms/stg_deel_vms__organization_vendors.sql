@@ -18,6 +18,7 @@ with final as (
 
         -- Strings
         status as organization_vendor_status,
+        is_visible,
 
         -- Timestamps
         status_updated_at,

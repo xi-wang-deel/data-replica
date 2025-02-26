@@ -34,12 +34,21 @@ with final as (
         c.note,
         c.currency,
         c.rate_scale,
+        contracts.contract_type_group,
+        contracts.contract_type_main,
 
         -- Numerics
         c.rate,
         c.yoe,
 
+        -- Dates 
+        contracts.start_date as contract_start_date,
+        contracts.end_date as contract_end_date,
+
         -- Timestamps
+        contracts.created_at as contract_created_at,
+        contracts.activated_at as contract_activated_at,
+        contracts.deactivated_at as contract_deactivated_at,
         c.rejected_at,
         c.approved_at,
         co.approved_at as candidate_offer_approved_at,
@@ -52,6 +61,8 @@ with final as (
     from {{ ref('stg_deel_vms__candidates') }} as c
         left join {{ ref('stg_deel_vms__candidate_offers') }} as co
             on c.candidate_id = co.candidate_id
+        left join {{ ref('int_contracts') }} as contracts
+            on c.contract_id = contracts.contract_id
 
 )
 

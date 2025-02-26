@@ -35,6 +35,8 @@ with final as (
         max(iff(c.candidate_id is not null, true, false)) as has_any_candidate,
 
         -- Numerics
+        count(c.candidate_id) as count_of_candidates,
+        count(distinct case when c.contract_id is not null then c.candidate_id end) as count_of_candidates_with_contract,
         r.quantity,
         r.yoe_min,
         r.hours_per_month,

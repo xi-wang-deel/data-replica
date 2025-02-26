@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: dim_vendors
+  - name: fact_talent_partners
     config:
       group: contractors
     description: |
@@ -13,7 +13,7 @@ models:
     columns:
       - name: unique_key
         description: |
-            {{ doc("dim_vendors__unique_key") }}
+            {{ doc("fact_talent_partners__unique_key") }}
         data_tests:
           - unique
           - not_null
@@ -22,13 +22,13 @@ models:
         description: |
           {{ doc("stg_deel_vms__vendors__vendor_id") }}
 
-      - name: vendor_owner_organization_id
+      - name: talent_partner_organization_id
         description: |
-          {{ doc("dim_vendors__vendor_owner_organization_id") }}
+          {{ doc("fact_talent_partners__talent_partner_organization_id") }}
 
-      - name: partner_organization_id
+      - name: organization_id
         description: |
-          {{ doc("dim_vendors__partner_organization_id") }}
+          {{ doc("fact_talent_partners__organization_id") }}
 
       - name: public_id
         description: |
@@ -84,8 +84,20 @@ models:
 
       - name: has_submitted_any_candidate
         description: |
-          {{ doc("dim_vendors__has_submitted_any_candidate") }}
+          {{ doc("fact_talent_partners__has_submitted_any_candidate") }}
 
       - name: count_of_requisitions_w_candidates
         description: |
-          {{ doc("dim_vendors__count_of_requisitions_w_candidates") }}
+          {{ doc("fact_talent_partners__count_of_requisitions_w_candidates") }}
+
+      - name: count_of_requisitions
+        description: |
+          {{ doc("fact_talent_partners__count_of_requisitions") }}
+
+      - name: count_of_active_requisitions
+        description: |
+          {{ doc("fact_talent_partners__count_of_active_requisitions") }}
+
+      - name: is_vendor_visible
+        description: |
+          {{ doc("stg_deel_vms__organization_vendors__is_visible") }}

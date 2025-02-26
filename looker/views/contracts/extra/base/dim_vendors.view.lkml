@@ -1,7 +1,7 @@
 view: dim_vendors {
   sql_table_name:
-   -- if dev -- dev_analytics.extras.dim_vendors
-   -- if prod -- analytics.extras.dim_vendors
+   -- if dev -- dev_analytics.extras.fact_talent_partners
+   -- if prod -- analytics.extras.fact_talent_partners
    ;;
 
 ##################
@@ -41,14 +41,14 @@ view: dim_vendors {
   dimension: vendor_owner_organization_id {
     group_label: "IDs"
     type: number
-    sql: ${TABLE}.vendor_owner_organization_id ;;
+    sql: ${TABLE}.talent_partner_organization_id ;;
     description: "If an organization became a vendor - we create record in vendor table with reference to organization by organization_id. This is vendor record owner."
   }
 
   dimension: partner_organization_id {
     group_label: "IDs"
     type: number
-    sql: ${TABLE}.partner_organization_id ;;
+    sql: ${TABLE}.organization_id ;;
     description: "Id of organization with whom this vendor working with"
   }
 
@@ -122,11 +122,32 @@ view: dim_vendors {
     description: "Returns true if this vendor has submitted one or more candidates so far."
   }
 
+  dimension: is_vendor_visible {
+    group_label: "Vendor data"
+    type: yesno
+    sql: ${TABLE}.is_vendor_visible ;;
+    description: "Flag to show/hide vendor to the client."
+  }
+
   dimension: count_of_requisitions_w_candidates {
     group_label: "Vendor data"
     type: number
     sql: ${TABLE}.count_of_requisitions_w_candidates ;;
     description: "Total number of requisitions submitted by the Vendor with at least one candidate"
+  }
+
+  dimension: count_of_active_requisitions {
+    group_label: "Vendor data"
+    type: number
+    sql: ${TABLE}.count_of_active_requisitions ;;
+    description: "Number of active requisitions submitted by the Vendor."
+  }
+
+  dimension: count_of_requisitions {
+    group_label: "Vendor data"
+    type: number
+    sql: ${TABLE}.count_of_requisitions ;;
+    description: "Total number of requisitions submitted by the Vendor"
   }
 
   dimension_group: created_at {

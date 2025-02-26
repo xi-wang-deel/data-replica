@@ -1,4 +1,4 @@
--- dim_vendors.sql
+-- fact_talent_partners.sql
 
 {{ config(
     materialized = 'table',
@@ -13,8 +13,8 @@ with final as (
         {{ dbt_utils.generate_surrogate_key(['v.vendor_id', 'ov.organization_id']) }} as unique_key,
         v.vendor_id,
         v.public_id,
-        v.organization_id as vendor_owner_organization_id,
-        ov.organization_id as partner_organization_id,
+        v.organization_id as talent_partner_organization_id,
+        ov.organization_id,
 
         -- Strings
         v.vendor_name,
@@ -28,10 +28,13 @@ with final as (
         v.vendor_description,
 
         -- Numbers
+        count(r.requisition_id) as count_of_requisitions,
+        count(distinct case when r.requisition_status = 'ACTIVE' then r.requisition_id end) as count_of_active_requisitions,
         count(distinct case when r.has_any_candidate = true then r.requisition_id end) as count_of_requisitions_w_candidates,
 
         -- Booleans
         max(iff(c.candidate_id is not null, true, false)) as has_submitted_any_candidate,
+        ov.is_visible as is_vendor_visible,
 
         -- Timestamps
         v.created_at,

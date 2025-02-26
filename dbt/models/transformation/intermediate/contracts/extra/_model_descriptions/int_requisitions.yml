@@ -133,3 +133,11 @@ models:
       - name: has_any_candidate
         description: |
           {{ doc("int_requisitions__has_any_candidate") }}
+
+      - name: count_of_candidates
+        description: |
+          {{ doc("int_requisitions__count_of_candidates") }}
+
+      - name: count_of_candidates_with_contract
+        description: |
+          {{ doc("int_requisitions__count_of_candidates_with_contract") }}
