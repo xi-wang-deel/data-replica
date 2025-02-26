@@ -207,6 +207,18 @@ view: fact_ops_workbench_tasks {
     description: "True if completed or current time higher than due_at time"
   }
 
+  dimension: is_close_to_breach_sla {
+    type: yesno
+    sql: ${TABLE}."IS_CLOSE_TO_BREACH_SLA" ;;
+    description: "True if completed time or current time is closer than 2 days from the due_date"
+  }
+
+  dimension: is_healthy_task {
+    type: yesno
+    sql: (${is_breached_sla} = 'no' AND ${is_close_to_breach_sla} = 'no') ;;
+    description: "Checks if task did not breach SLA and is not close to breach SLA"
+  }
+
   dimension: is_reopened {
     type: yesno
     sql: ${TABLE}."IS_REOPENED" ;;
@@ -279,6 +291,19 @@ view: fact_ops_workbench_tasks {
     sql: ${TABLE}."CREATED_BY_USER_EMAIL" ;;
     description: "Email of the user that created the task"
   }
+
+  dimension: creation_actor_type {
+    type: string
+    sql: ${TABLE}."CREATION_ACTOR_TYPE" ;;
+    description: "Checks if task was created by System or User"
+  }
+
+  dimension: conclusion_actor_type {
+    type: string
+    sql: ${TABLE}."CONCLUSION_ACTOR_TYPE" ;;
+    description: "Checks if task was concluded by System or User"
+  }
+
 #}
 
 #################

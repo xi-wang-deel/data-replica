@@ -38,7 +38,7 @@ view: +fact_ops_workbench_tasks {
       avg_handling_time_from_in_progress,
       avg_resolution_time_excluding_escalated_and_on_hold
     ]
-}
+  }
 #}
 
 #########################
@@ -81,6 +81,24 @@ view: +fact_ops_workbench_tasks {
     filters: [is_breached_sla: "yes"]
     drill_fields: [drill_details_2*]
     description: "The number of tasks that breached SLA"
+    value_format_name: decimal_0
+  }
+
+  measure: count_close_to_breach_sla_tasks {
+    type: count_distinct
+    sql: ${task_id};;
+    filters: [is_close_to_breach_sla: "yes"]
+    drill_fields: [drill_details_2*]
+    description: "The number of tasks close to breach SLA"
+    value_format_name: decimal_0
+  }
+
+  measure: count_healthy_tasks {
+    type: count_distinct
+    sql: ${task_id};;
+    filters: [is_healthy_task: "yes"]
+    drill_fields: [drill_details_2*]
+    description: "The number of tasks that are not breaching or not close to breaching SLA"
     value_format_name: decimal_0
   }
 
@@ -197,6 +215,22 @@ view: +fact_ops_workbench_tasks {
     value_format_name: percent_1
   }
 
+  measure: pct_close_to_breach_sla {
+    type: number
+    sql: ${count_close_to_breach_sla_tasks} / ${count_tasks};;
+    drill_fields: [drill_details_2*]
+    description: "The share of tasks close to breach SLA "
+    value_format_name: percent_1
+  }
+
+  measure: pct_healthy_tasks {
+    type: number
+    sql: ${count_healthy_tasks} / ${count_tasks};;
+    drill_fields: [drill_details_2*]
+    description: "The share of tasks not breaching or not close to breaching SLA"
+    value_format_name: percent_1
+  }
+
   measure: avg_time_to_complete_after_breached_sla_hours {
     type: average
     sql: datediff(hour, ${due_raw}, ${completed_raw});;
@@ -276,6 +310,24 @@ view: +fact_ops_workbench_tasks {
     drill_fields: [drill_details_2*]
     description: "The number of active tasks that breached SLA"
     value_format_name: decimal_0
+  }
+
+  measure: pct_user_created_task{
+    type: number
+    sql: div0(
+  COUNT(DISTINCT CASE WHEN ${creation_actor_type} = 'USER' THEN ${task_id} ELSE NULL END),
+  COUNT(DISTINCT ${task_id}));;
+    description: "Percentage of tasks created by users"
+    value_format: "0.0%"
+  }
+
+  measure: pct_user_concluded_task {
+    type: number
+    sql: div0(
+  COUNT(DISTINCT CASE WHEN ${conclusion_actor_type} = 'USER' THEN ${task_id} ELSE NULL END),
+  COUNT(DISTINCT ${task_id})) ;;
+    description: "Percentage of tasks concluded by users"
+    value_format: "0.0%"
   }
 
 #}
