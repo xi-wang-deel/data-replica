@@ -26,24 +26,25 @@ view: reconciliation_contractor_payins {
 
   dimension: unique_key {
     type: string
+    primary_key: yes
     sql: ${TABLE}.unique_key ;;
     description: "Unique key generated from transaction_id, invoice_id, ns_journal_entry_id, paid_date, ns_transaction_date."
   }
 
   dimension: transaction_id {
-    type: number
+    type: string
     sql: ${TABLE}.transaction_id ;;
     description: "Platform Transaction ID"
   }
 
   dimension: profile_id {
-    type: number
+    type: string
     sql: ${TABLE}.profile_id ;;
     description: "Contractor profile ID"
   }
 
   dimension: invoice_id {
-    type: number
+    type: string
     sql: ${TABLE}.invoice_id ;;
     description: "Platform Invoice ID"
   }
@@ -91,13 +92,13 @@ view: reconciliation_contractor_payins {
   }
 
   dimension: ns_amount_lc {
-    type: string
+    type: number
     sql: ${TABLE}.ns_amount_lc ;;
     description: "NS journal entry amount in LC"
   }
 
   dimension: ns_amount_usd {
-    type: string
+    type: number
     sql: ${TABLE}.ns_amount_usd ;;
     description: "NS journal entry amount in USD"
   }

@@ -59,6 +59,27 @@ view: reconciliation_contractor_withdrawals {
     description: "NetSuite journal entry id"
   }
 
+  dimension: ns_list_transaction_id {
+    type: string
+    group_label: " IDs"
+    sql: ${TABLE}.ns_list_transaction_id ;;
+    description: "NetSuite list transaction id"
+  }
+
+  dimension: ns_external_id {
+    type: string
+    group_label: " IDs"
+    sql: ${TABLE}.ns_external_id ;;
+    description: "NetSuite external id"
+  }
+
+  dimension: ns_transaction_id {
+    type: string
+    group_label: " IDs"
+    sql: ${TABLE}.ns_transaction_id ;;
+    description: "NetSuite transaction id"
+  }
+
   dimension: ns_internal_org_id {
     type: string
     group_label: " IDs"
