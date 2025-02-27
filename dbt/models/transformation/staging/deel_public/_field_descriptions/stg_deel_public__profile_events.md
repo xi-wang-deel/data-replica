@@ -24,6 +24,10 @@ References public.transaction.id
 References public.withdrawal.id
 {% enddocs %}
 
+{% docs stg_deel_public__profile_events__invoice_id %}
+References public.invoice.id
+{% enddocs %}
+
 {% docs stg_deel_public__profile_events__actor_type %}
 'AdminAgent' (admin) or 'Profile' (external)
 {% enddocs %}

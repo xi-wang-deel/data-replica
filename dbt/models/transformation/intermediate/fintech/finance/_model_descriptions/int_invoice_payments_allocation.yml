@@ -134,7 +134,11 @@ models:
 
       - name: is_financial_transaction_duplicated
         description: |
-          {{ doc("int_invoice_payments_allocation__is_financial_transaction_duplicated") }}          
+          {{ doc("int_invoice_payments_allocation__is_financial_transaction_duplicated") }} 
+
+      - name: is_automatically_reconciled
+        description: |
+          {{ doc("int_invoice_payments_allocation__is_automatically_reconciled") }}               
 
       - name: created_at
         description: |

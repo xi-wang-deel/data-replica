@@ -48,6 +48,7 @@ with final as (
         -- Booleans
         is_duplicated_ipt,
         is_financial_transaction_duplicated,
+        is_automatically_reconciled,
         -- Dates
         -- Timestamps
         created_at,

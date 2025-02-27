@@ -29,6 +29,16 @@ base_ipt_refunded as (/* amount from manual refunds */
     group by all
 ),
 
+automatically_reconciled as ( /* to obtain amounts that are automatically reconciled */
+    select distinct
+        payment_transaction_id,
+        invoice_id
+    from {{ ref('stg_deel_public__profile_events') }}
+    where
+        type = 'payments.transaction.linked'
+        and actor_type is null
+),
+
 base_ipt as (/* payment_transaction and invoice allocated amount */
     select
         i.payments_transaction_allocations_id,
@@ -41,7 +51,8 @@ base_ipt as (/* payment_transaction and invoice allocated amount */
         coalesce(ir.refunded_amount, 0) as refunded_amount,
         sum(i.amount) over (partition by i.payments_transaction_id) as total_allocated_to_invoices_amount,
         tr.created_at,
-        pt.allocation_status
+        pt.allocation_status,
+        ar.invoice_id is not null as is_automatically_reconciled
     from {{ ref('stg_deel_client_payments__payments_transaction_allocations') }} as i
         left join {{ ref('int_payment_statements') }} as bi
             on i.invoice_id = bi.invoice_id
@@ -53,6 +64,10 @@ base_ipt as (/* payment_transaction and invoice allocated amount */
             on i.payments_transaction_id = ir.payments_transaction_id
         left join {{ ref('stg_deel_admin__payments_transaction_info') }} as pt
             on i.payments_transaction_id = pt.payments_transaction_id
+        left join automatically_reconciled as ar
+            on
+                i.invoice_id = ar.invoice_id
+                and i.payments_transaction_id = ar.payment_transaction_id
 
     where
         i.resource_type = 'PAYMENT_STATEMENT'
@@ -152,6 +167,7 @@ base_ipt_tms as (/* join IPT (InvoicePaymentTransaction) with TMS */
         coalesce(bt_2024.usd_amount, bt_p.usd_amount, bt_ip.usd_amount, bt_i.usd_amount) as tms_usd_amount,
         coalesce(bt_2024.usd_fee, bt_p.usd_fee, bt_ip.usd_fee, bt_i.usd_fee) as tms_usd_fee,
         -- Booleans
+        bi.is_automatically_reconciled,
         -- Dates
         -- Timestamps
         bi.created_at,
@@ -253,6 +269,7 @@ with_status as ( /* calculated fields */
         -- Booleans
         count(*) over (partition by bt.payments_transaction_allocations_id) > 1 as is_duplicated_ipt,
         ft.is_financial_transaction_duplicated,
+        bt.is_automatically_reconciled,
         -- Dates
         -- Timestamps
         bt.created_at,
@@ -302,6 +319,7 @@ final as (
         -- Booleans
         is_duplicated_ipt,
         is_financial_transaction_duplicated,
+        is_automatically_reconciled,
         -- Dates
         -- Timestamps
         created_at,

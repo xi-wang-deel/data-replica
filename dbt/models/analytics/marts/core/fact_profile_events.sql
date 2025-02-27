@@ -15,6 +15,7 @@ with final as (
         transaction_id,
         payment_transaction_id,
         withdrawal_id,
+        invoice_id,
 
         actor_type,
         type,

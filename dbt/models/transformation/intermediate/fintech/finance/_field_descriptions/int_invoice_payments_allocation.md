@@ -128,6 +128,10 @@ Boolean, true if the count of financial_transaction_id > 1
 If true, this typically indicates an error in the TMS reconciliation process
 {% enddocs %}
 
+{% docs int_invoice_payments_allocation__is_automatically_reconciled %}
+Boolean, true if the payment transaction for that invoice was automatically reconciled (not manually by payment ops)
+{% enddocs %}
+
 {% docs int_invoice_payments_allocation__created_at %}
 Payment transactions created at
 {% enddocs %}

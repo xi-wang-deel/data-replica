@@ -54,6 +54,10 @@ models:
         description: |
           {{ doc("stg_deel_public__profile_events__withdrawal_id") }}
 
+      - name: invoice_id
+        description: |
+          {{ doc("stg_deel_public__profile_events__invoice_id") }}
+
       - name: created_at
         description: |
           {{ doc("stg_deel_public__profile_events__created_at") }}
