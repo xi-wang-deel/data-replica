@@ -36,6 +36,14 @@ active_eor_entities as (
     group by 1
 ),
 
+gp_entities_created as (
+    select
+        created_at::date as entity_created_date,
+        count(distinct payroll_legal_entity_id) as count_gp_entities
+    from {{ ref('dim_gp_entities') }}
+    group by 1
+),
+
 /* CTEs with features data */
 
 /* Payroll report item templates feature */
@@ -613,7 +621,7 @@ adoption_multi_pgs as (
 
 ),
 
-/* Auto-approval termination */
+/* Auto-approval Termination */
 auto_approval_termination as (
     select
         termination_created_at::date as date,
@@ -636,8 +644,8 @@ adoption_auto_approval_termination as (
         round(count_auto_approved / count_terminations, 4) as adoption_rate,
         count_auto_approved as adoption_rate_numerator,
         count_terminations as adoption_rate_denominator,
-        'Auto-approval termination' as feature_name,
-        'Auto-approval termination Adoption Rate' as adoption_metric_name,
+        'Auto-approval Termination' as feature_name,
+        'Auto-approval Termination Adoption Rate' as adoption_metric_name,
         'prm' as feature_users,
         'GTM-68019' as gtm_epic,
         'GTM-68019' as gtm_data_task
@@ -710,6 +718,46 @@ third_party_mapping_final as (
     from third_party_combo
 ),
 
+/* Payroll Implementation Tracker */
+
+pit_monday_entities_count as (
+    select
+        created_at::date as entity_created_date,
+        count(case when payroll_implementation_tracker_board_id is not null then payroll_legal_entity_id end) as count_entities_with_monday
+    from {{ ref('dim_gp_entities') }}
+    group by 1
+),
+
+cum_pit_monday_adoption as (
+    select
+        d.date,
+        sum(coalesce(gec.count_gp_entities, 0)) over (order by d.date rows between unbounded preceding and current row) as cumulative_count_entities,
+        sum(coalesce(pme.count_entities_with_monday, 0))
+            over (order by d.date rows between unbounded preceding and current row)
+            as cumulative_count_entities_with_monday
+    from dim_date as d
+        left join gp_entities_created as gec
+            on d.date = gec.entity_created_date
+        inner join pit_monday_entities_count as pme
+            on gec.entity_created_date = pme.entity_created_date
+    where
+        -- Feature released on 1st week of Jan 2025
+        d.date >= '2024-12-30'
+),
+
+adoption_pit_monday as (
+    select
+        date,
+        round(cumulative_count_entities_with_monday / nullif(cumulative_count_entities, 0), 4) as adoption_rate,
+        cumulative_count_entities_with_monday as adoption_rate_numerator,
+        cumulative_count_entities as adoption_rate_denominator,
+        'Payroll Implementation Tracker' as feature_name,
+        'Payroll Implementation Tracker Adoption Rate' as adoption_metric_name,
+        'client' as feature_users,
+        'GTM-30339' as gtm_epic,
+        'GTM-30339' as gtm_data_task
+    from cum_pit_monday_adoption
+),
 
 /* UNION ALL FEATURES
     Right now, table only have one feature.
@@ -771,6 +819,9 @@ union_all_features as (
     union all
     select *
     from third_party_mapping_final
+    union all
+    select *
+    from adoption_pit_monday
 ),
 
 final as (
