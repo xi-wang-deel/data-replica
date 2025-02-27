@@ -428,6 +428,23 @@ sql_table_name:
     description: "Timestamp when the slack message is sent"
   }
 
+  dimension_group: sat_score_created_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.sat_score_created_at ;;
+    group_label: "AI SAT"
+    description: "The timestamp when the row was created."
+  }
+
+
   dimension_group: feedback_opened_at {
     group_label: "feedback review timestamps"
     type: time
@@ -511,6 +528,37 @@ sql_table_name:
     END
     ;;
   }
+
+################# AI SAT metrics #################
+
+  dimension: customer_sentiment_score {
+    type: number
+    sql: ${TABLE}.customer_sentiment_score ;;
+    group_label: "AI SAT"
+    description: "A score representing the sentiment of the customer during the interaction."
+  }
+
+  dimension: agent_communication_score {
+    type: number
+    sql: ${TABLE}.agent_communication_score ;;
+    group_label: "AI SAT"
+    description: "A score evaluating the quality of the agent's communication with the customer."
+  }
+
+  dimension: resolution_score {
+    type: number
+    sql: ${TABLE}.resolution_score ;;
+    group_label: "AI SAT"
+    description: "A score evaluating the effectiveness of the resolution provided to the user."
+  }
+
+  dimension: final_sat_score {
+    type: number
+    sql: ${TABLE}.final_sat_score ;;
+    group_label: "AI SAT"
+    description: "The overall final AI-SAT score (1-5)."
+  }
+
 
 ################# chat support metrics #################
 
@@ -1067,6 +1115,45 @@ sql_table_name:
     description: "Total number of conversations that are flagged as potential escalation based on escalation score"
     drill_fields: [detail*]
   }
+
+################# AI SAT metrics #################
+
+  measure: avg_customer_sentiment_score {
+    type: average_distinct
+    sql_distinct_key: ${conversation_id} ;;
+    sql: ${customer_sentiment_score} ;;
+    group_label: "AI SAT"
+    description: "Average score representing the sentiment of the customer during the interaction."
+    value_format_name: decimal_2
+  }
+
+  measure: avg_agent_communication_score {
+    type: average_distinct
+    sql_distinct_key: ${conversation_id} ;;
+    sql: ${agent_communication_score} ;;
+    group_label: "AI SAT"
+    description: "Average score evaluating the quality of the agent's communication with the customer."
+    value_format_name: decimal_2
+  }
+
+  measure: avg_resolution_score {
+    type: average_distinct
+    sql_distinct_key: ${conversation_id} ;;
+    sql: ${resolution_score} ;;
+    group_label: "AI SAT"
+    description: "Average score evaluating the effectiveness of the resolution provided to the user."
+    value_format_name: decimal_2
+  }
+
+  measure: avg_final_sat_score {
+    type: average_distinct
+    sql_distinct_key: ${conversation_id} ;;
+    sql: ${final_sat_score} ;;
+    group_label: "AI SAT"
+    description: "Average overall final AI-SAT score (1-5)."
+    value_format_name: decimal_2
+  }
+
 
 
 
