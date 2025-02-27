@@ -1,4 +1,3 @@
-import csv
 import os
 import logging
 import urllib.parse
@@ -8,10 +7,10 @@ from airflow.exceptions import AirflowException
 from airflow.models import SkipMixin
 from airflow.models.baseoperator import BaseOperator
 from datetime import datetime, timezone
+from deel_custom_packages.hooks.stripe import StripeHook
 from deel_custom_packages.utils.snowflake_utils import get_last_updated_at, get_table_column_names
-from deel_custom_packages.utils.aws_utils import S3Interface, Secrets, prep_copy_file
-from deel_custom_packages.utils.airflow_utils import make_request, write_dict_csv, write_csv_object
-from io import StringIO
+from deel_custom_packages.utils.aws_utils import S3Interface, prep_copy_file
+from deel_custom_packages.utils.airflow_utils import write_dict_csv, write_generator_object
 
 
 log = logging.getLogger("airflow.task")
@@ -20,11 +19,9 @@ log = logging.getLogger("airflow.task")
 class StripeOperator(BaseOperator):
 
     tables = {}
-    base_url = (
-        "https://api.stripe.com/v1/{endpoint}?limit=100{created_dict}{starting_after}"
-    )
 
     def execute(self, context: dict):
+        self.hook = StripeHook(**context)
         self.missing_cols: Dict[str, set] = {}
         self._fetch_records(endpoint="disputes")
         self._fetch_records(endpoint="charges")
@@ -43,9 +40,6 @@ class StripeOperator(BaseOperator):
         return copy_sql if copy_sql else "use schema raw.api;"
 
     def _fetch_records(self, endpoint):
-        token = Secrets.get_secret("STRIPE_API_TOKEN")
-        headers = {"Authorization": f"Bearer {token}"}
-
         table_name = f"stripe_{endpoint}_api_data"
         self.existing_columns = get_table_column_names(
             os.getenv("SNOWFLAKE_RAW_DB"), "api", table_name
@@ -57,32 +51,22 @@ class StripeOperator(BaseOperator):
             table_name,
             date_col="created",
         )
-        created_dict = f"&created[gt]={last_created_at}" if last_created_at else ""
-        starting_after = ""
-        endpoint_url = self.base_url.format(
-            created_dict=created_dict, starting_after=starting_after, endpoint=endpoint
-        )
-        logging.info("endpoint url -> " + endpoint_url)
+        endpoint = f"/v1/{endpoint}"
+        params = {
+            "limit": 100,
+        }
+        if last_created_at:
+            params["created[gt]"] = last_created_at
         self.existing_columns = get_table_column_names(
             os.getenv("SNOWFLAKE_RAW_DB"), "api", table_name
         )
         has_more = True
         while has_more:
-            logging.info(f"Calling URL {endpoint_url}")
-            r = make_request(endpoint_url, headers=headers).json()
+            r = self.hook.get(endpoint=endpoint, params=params, actual_data_keypath="data")
             has_more = r.get("has_more")
             result = r.get("data")
-            if len(result) < 1:
-                break
             last_record_id = result[-1].get("id")
-            starting_after = "&starting_after={last_record_id}".format(
-                last_record_id=last_record_id
-            )
-            endpoint_url = self.base_url.format(
-                created_dict=created_dict,
-                starting_after=starting_after,
-                endpoint=endpoint,
-            )
+            params["starting_after"] = last_record_id
             for rsl in result:
                 self._holder(table_name, rsl)
 
@@ -113,15 +97,10 @@ class StripeReportsOperator(BaseOperator, SkipMixin):
         self.end_date = end_date
         self.table_name = self.report_name.replace(".", "_")
         self.columns = columns
-        self.base_url = "https://api.stripe.com/v1/reporting/report_runs"
-        self.api_key = Secrets.get_secret("STRIPE_API_KEY")
-        self.headers = {
-            "Authorization": "Bearer {}".format(self.api_key),
-            "Content-Type": "application/x-www-form-urlencoded",
-        }
         super().__init__(*args, **kwargs)
 
     def execute(self, context: dict):
+        self.hook = StripeHook(**context)
         log.info(f"Creating report {self.report_name} for dates from {self.start_date} to {self.end_date}")
         report_id = self._create_report()
         report_file_url = self._get_report_status(report_id)
@@ -148,22 +127,15 @@ class StripeReportsOperator(BaseOperator, SkipMixin):
             "parameters[interval_start]": start_date,
             "parameters[interval_end]": end_date,
         }
+        # We cannot pass params as a dict due to the square brackets in the URL. We need to correctly parse them.
+        # Also, there are keys that repeat (see below), therefore we cannot construct a dict.
         query_string = urllib.parse.urlencode(params, safe="[]")
         if self.columns:
             for col in self.columns:
                 query_string += f"&parameters[columns][]={col}"
 
-        url = f"{self.base_url}?{query_string}"
-        log.info(f"Creating report {url}")
-        try:
-            r = make_request(url=url, headers=self.headers, request_type="POST")
-            r.raise_for_status()
-            report_id = r.json()["id"]
-        except Exception as e:
-            error_message = f"Error in creating the report: {e}"
-            if 'r' in locals() and hasattr(r, 'json'):
-                error_message += f", Response: {r.json()}"
-            raise AirflowException(error_message)
+        endpoint = f"/v1/reporting/report_runs?{query_string}"
+        report_id = self.hook.post(endpoint=endpoint, data_keypath="id")
 
         return report_id
 
@@ -172,25 +144,21 @@ class StripeReportsOperator(BaseOperator, SkipMixin):
         Get the report status using the report ID.
         We wait for 5 minutes before checking the status again.
         """
-        url = self.base_url + "/" + report_id
+        endpoint = f"/v1/reporting/report_runs/{report_id}"
         status = "pending"
         report_file_url = None
         while status == "pending":
-            try:
-                r = make_request(url=url, headers=self.headers)
-                r.raise_for_status()
-                status = r.json()["status"]
-            except Exception as e:
-                raise AirflowException(f"Error in creating the report: {r.json()}, {e}")
+            r = self.hook.get(endpoint=endpoint)
+            status = r["status"]
 
             if status == "succeeded":
-                report_file_url = r.json()["result"]["url"]
-                has_more = r.json()["result"]["links"]["has_more"]
+                report_file_url = r["result"]["url"]
+                has_more = r["result"]["links"]["has_more"]
                 if has_more:
                     raise AirflowException("Report has more files to download, check on how to handle that!")
-                break
-            log.info(f"Report status is {status}. Waiting 5 minutes before checking again starting at {datetime.now()}")
-            time.sleep(60*5)
+            else:
+                log.info(f"status is {status}. Waiting 5 minutes before checking again starting at {datetime.now()}")
+                time.sleep(60*5)
 
         return report_file_url
 
@@ -200,37 +168,23 @@ class StripeReportsOperator(BaseOperator, SkipMixin):
         The report data is in csv format.
         """
         url = report_file_url
-        try:
-            r = make_request(url=url, headers=self.headers)
-            r.raise_for_status()
-            results = r.text
-        except Exception as e:
-            raise AirflowException(f"Error in creating the report: {r.json()}, {e}")
+        filename = f"{self.table_name}_delta.csv"
+        results = self.hook.get(endpoint=url, is_full_url=True, output_type="text")
+        write_results = write_generator_object(filename=filename, data_generator=results)
 
-        csv_reader = csv.reader(StringIO(results))
-        try:
-            csv_headers = next(csv_reader)
-            has_data = bool(next(csv_reader, None))
-        except StopIteration:
-            csv_headers = None
-            has_data = False
-
-        if has_data:
-            csv_files = [
-                write_csv_object(
-                    filename=f"{self.table_name}_delta.csv",
-                    csv_data=results
-                )
-            ]
-            log.info(csv_files)
+        if write_results["rows"]:
             s3 = S3Interface()
-            sql_copy = prep_copy_file(s3, csv_files, self.table_name, do_truncate=False)
+            sql_copy = prep_copy_file(
+                s3,
+                [write_results["file_path"]],
+                self.table_name,
+                do_truncate=False,
+                wipe_local_files=True,
+            )
             context["ti"].xcom_push(key="sql_copy", value=sql_copy)
-            context["ti"].xcom_push(key="csv_headers", value=csv_headers)
+            context["ti"].xcom_push(key="csv_headers", value=write_results["headers"])
 
         else:
-            log.info("No data in report, skipping downstream tasks")
-            downstream_tasks = context["task"].get_flat_relatives(upstream=False)
-            self.skip(context["dag_run"], context["ti"].execution_date, downstream_tasks)
+            raise AirflowException("No data in report, skipping downstream tasks")
 
         return

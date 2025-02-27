@@ -190,3 +190,29 @@ def write_csv_object(filename: str, csv_data: str) -> str:
             raise OSError(f'Failed writing file "{filename}". Error: {e}')
 
     return file_path
+
+
+def write_generator_object(filename: str, data_generator: iter) -> str:
+    """
+    Writes data from a generator into a csv file and saves it into the /tmp dir
+
+    :filename: Name of the file -> my_file.csv
+    :data_generator: generator containing the list of unique headers and a list of dicts containing
+    """
+
+    file_path = os.path.join("/tmp", filename)
+    csv_headers = next(data_generator).replace(".", "_")
+    rows = 0
+
+    with open(file_path, "w") as f:
+        f.write(csv_headers + "\n")
+
+        for line in data_generator:
+            f.write(line + "\n")
+            rows += 1
+
+    return {
+        "file_path": file_path,
+        "rows": rows,
+        "headers": csv_headers.split(","),
+    }
