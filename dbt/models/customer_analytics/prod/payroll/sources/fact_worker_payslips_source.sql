@@ -71,6 +71,13 @@ payroll_events as (
     from {{ ref('stg_deel_employment__payroll_events') }}
 ),
 
+payroll_calendar as (
+    select
+        payroll_calendar_id,
+        pay_date
+    from {{ ref('stg_deel_employment__payroll_calendar') }}
+),
+
 compensation_currency as (
     select
         contract_oid,
@@ -112,6 +119,7 @@ final as (
         -- Dates
         payroll_events.cycle_start_date,
         payroll_events.cycle_end_date,
+        payroll_calendar.pay_date::date as pay_date,
 
         -- Timestamps
         payslips.payslip_created_at,
@@ -129,6 +137,8 @@ final as (
         left join payroll_events
             -- N payslip for 1 payroll cycle
             on payslips.payroll_event_external_id = payroll_events.payroll_event_id
+        left join payroll_calendar
+            on payroll_events.payroll_calendar_id = payroll_calendar.payroll_calendar_id
         left join organizations as orgs
             on payslips.organization_id = orgs.organization_id
         left join compensation_currency as cc

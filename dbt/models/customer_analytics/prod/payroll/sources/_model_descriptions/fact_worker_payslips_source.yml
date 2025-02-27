@@ -87,6 +87,10 @@ models:
         description: |
           {{ doc("fact_worker_payslips_source__payslip_updated_at") }}
 
+      - name: pay_date
+        description: |
+          {{ doc("fact_worker_payslips_source__pay_date") }}
+
       - name: contract_type
         description: |
           {{ doc("ddd_int_worker_contracts__contract_type") }}

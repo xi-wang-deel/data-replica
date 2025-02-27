@@ -35,3 +35,7 @@ Unique identifier for the related contract
 {% docs dim_immigration_wallets_source__case_id %}
 Unique identifier for the immigration case on Deel
 {% enddocs %}
+
+{% docs dim_immigration_wallets_source__created_date %}
+Date field indicating the creation date of the document
+{% enddocs %}

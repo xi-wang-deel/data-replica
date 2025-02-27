@@ -31,7 +31,8 @@ with final as (
         ct.case_type_friendly_name as immigration_case,
 
         -- Dates
-        ver.expiry_date as expiration_date
+        ver.expiry_date as expiration_date,
+        ver.created_at::date as created_date
 
     from {{ ref('stg_deel_mobility__immigration_wallets') }} as wa
         left join {{ ref('stg_deel_mobility__immigration_wallet_versions') }} as ver

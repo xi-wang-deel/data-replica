@@ -53,3 +53,7 @@ Timestamp of the last update to the payslip
 {% docs fact_worker_payslips_source__organization_uuid %}
 Alphanumeric identifier for the organization
 {% enddocs %}
+
+{% docs fact_worker_payslips_source__pay_date %}
+Scheduled date that the employee should receive their payslip and payment. 
+{% enddocs %}

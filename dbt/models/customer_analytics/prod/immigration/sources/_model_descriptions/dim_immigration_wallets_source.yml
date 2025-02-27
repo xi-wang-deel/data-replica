@@ -48,3 +48,7 @@ models:
       - name: expiration_date
         description: |
           {{ doc("dim_immigration_wallets_source__expiration_date") }}
+
+      - name: created_date
+        description: |
+          {{ doc("dim_immigration_wallets_source__created_date") }}
