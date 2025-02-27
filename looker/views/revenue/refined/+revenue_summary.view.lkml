@@ -7,7 +7,7 @@ view: +revenue_summary {
 
   ## Owner: Thomas Chan
   ## Created date: 2024-02-22
-  ## Updated date: 2025-01-16
+  ## Updated date: 2025-02-26
   ## Description: View to compare actual revenues and revenue targets, by month and revenue stream.
 
 
@@ -85,6 +85,31 @@ view: +revenue_summary {
     sql: ${bod_target_revenue} is not null ;;
     description: "Whether a BoD target was set. Not all revenue streams and months have targets."
   }
+
+  dimension: region {
+    group_label: "Core Dimensions (DO NOT USE)"
+    label: "Region (DO NOT USE)"
+    type: string
+    sql: null ;;
+    description: "DO NOT USE. Internal Targets by Business Controls are not split by region. Filter on this field will result no outputs."
+  }
+
+  dimension: sub_region {
+    group_label: "Core Dimensions (DO NOT USE)"
+    label: "Sub Region (DO NOT USE)"
+    type: string
+    sql: null ;;
+    description: "DO NOT USE. Internal Targets by Business Controls are not split by sub region. Filter on this field will result no outputs."
+  }
+
+  dimension: segment {
+    group_label: "Core Dimensions (DO NOT USE)"
+    label: "Segment (DO NOT USE)"
+    type: string
+    sql: null ;;
+    description: "DO NOT USE. Internal Targets by Business Controls are not split by segment. Filter on this field will result no outputs."
+  }
+
   #}
 
   ##################
