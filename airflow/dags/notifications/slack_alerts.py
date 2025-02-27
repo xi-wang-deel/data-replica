@@ -6,7 +6,8 @@ from datetime import timedelta, datetime
 from deel_custom_packages.utils.airflow_utils import log, is_prod
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG, dbt_post_execution_callback
 from deel_custom_packages.utils.slack_utils import (
-    slack,
+    SlackMessages,
+    dag_failure_callback,
     SlackFormatter,
     TEST_SLACK_CHANNEL,
 )
@@ -48,7 +49,7 @@ for alert in alert_configs:
         "depends_on_past": False,
         "start_date": datetime(2024, 1, 1),
         "retries": 1,
-        "on_failure_callback": slack.send_dag_failure_alert,
+        "on_failure_callback": dag_failure_callback,
         "retry_delay": timedelta(minutes=5),
     }
 
@@ -158,6 +159,7 @@ for alert in alert_configs:
             """
             ti = context["ti"]
             query_results = ti.xcom_pull(task_ids="run_query")
+            slack = SlackMessages()
             if alert_type == "send_query_results":
                 import pandas as pd
 

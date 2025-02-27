@@ -409,3 +409,18 @@ class SlackFormatter:
 
 
 slack = SlackMessages()
+
+
+def dag_failure_callback(context):
+    slack = SlackMessages()
+    slack.send_dag_failure_alert(context)
+
+
+def task_failure_callback(context):
+    slack = SlackMessages()
+    slack.send_task_failure_alert(context)
+
+
+def miss_slas_callback(context):
+    slack = SlackMessages()
+    slack.send_miss_sla(context)
