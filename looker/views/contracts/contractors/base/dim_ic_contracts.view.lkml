@@ -933,6 +933,13 @@ view: dim_ic_contracts {
     description: "Shows true if the given contract had line items that is using the new approval framework."
   }
 
+  dimension: is_contract_creation_approval_policy_used {
+    type: yesno
+    group_label: "Product/Feature activation"
+    sql: ${TABLE}.is_contract_creation_approval_policy_used ;;
+    description: "True if the contract had an approved contract creation approval policy."
+  }
+
   dimension_group: shield_sow_client_signed_at {
     type: time
     group_label: "Contract Milestones"

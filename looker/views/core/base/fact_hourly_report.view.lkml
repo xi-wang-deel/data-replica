@@ -201,6 +201,12 @@ view: fact_hourly_report {
     sql: ${TABLE}.shield_au_super_amount ;;
   }
 
+  dimension: shield_source_contract_id {
+    type: number
+    sql: ${TABLE}.shield_source_contract_id ;;
+    description: "References public.contract.id. This is the contract ID of the COR worker rather than the MSA contract ID."
+  }
+
   dimension_group: eor_mid_month {
     type: time
     timeframes: [

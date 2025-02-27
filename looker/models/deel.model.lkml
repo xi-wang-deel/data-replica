@@ -1489,6 +1489,18 @@ explore: fact_invoices {
     relationship: one_to_many
   }
 
+  join: cor_contracts {
+    from:  dim_contracts
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_hourly_report.shield_source_contract_id} = ${cor_contracts.contract_id} ;;
+    fields: [
+      cor_contracts.contract_oid,
+      cor_contracts.contract_type_main,
+      cor_contracts.contract_type_group
+      ]
+  }
+
   join: deel_service_reports {
     view_label: "Service Reports"
     type: left_outer

@@ -626,6 +626,20 @@ Always shows the client LE entity that the contract is associated with for all c
     description: "Total number of invoices paid per worker"
   }
 
+  dimension: cor_count_automatic_approvals_on_date {
+    type: number
+    group_label: "Contract COR specific info"
+    sql: ${TABLE}.cor_count_automatic_approvals_on_date ;;
+    description: "Number of automatic COR approvals made per the given contract and given date"
+  }
+
+  dimension: cor_count_manual_approvals_on_date {
+    type: number
+    group_label: "Contract COR specific info"
+    sql: ${TABLE}.cor_count_manual_approvals_on_date ;;
+    description: "Number of manual COR approvals made per the given contract and given date"
+  }
+
   dimension: eor_name {
     type: string
     group_label: "Contract EOR specific info"
@@ -677,7 +691,7 @@ Always shows the client LE entity that the contract is associated with for all c
 
   dimension: is_shielded {
     type: yesno
-    group_label: "Contract Addons/Features"
+    group_label: "Contract COR specific info"
     sql: ${TABLE}.is_shielded ;;
     description: "Boolean flag to identify if contract is shielded. Only IC contracts can be shielded."
   }
@@ -701,6 +715,13 @@ Always shows the client LE entity that the contract is associated with for all c
     group_label: "Contract Addons/Features"
     sql: ${TABLE}.has_background_check ;;
     description: "True if the contract is associated with a background check      "
+  }
+
+  dimension: has_multiple_signatories {
+    type: yesno
+    group_label: "Contract IC specific info"
+    sql: ${TABLE}.has_multiple_signatories ;;
+    description: "Shows true if the contract was created with multiple client signatories. This is currently an ic only feature."
   }
 
   dimension: ic_is_eligible_for_advance_on_date {

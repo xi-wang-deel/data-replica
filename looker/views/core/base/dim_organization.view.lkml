@@ -520,28 +520,28 @@ view: dim_organization {
   }
 
   dimension: is_eor_early_invoice_enabled {
-    group_label: "1) Organization Booleans"
+    group_label: "2) Organization Booleans"
     description: "Whether the organization has early invoices enabled for its EOR employees"
     type: yesno
     sql: ${TABLE}.is_eor_early_invoice_enabled ;;
   }
 
   dimension: is_eor_amendment_approval_invitation_enabled {
-    group_label: "1) Organization Booleans"
+    group_label: "2) Organization Booleans"
     description: "Flag indicating if Invitations are enabled for EOR Amendment Approval for the organization"
     type: yesno
     sql: ${TABLE}.is_eor_amendment_approval_invitation_enabled ;;
   }
 
   dimension: is_eor_ea_library_enabled {
-    group_label: "1) Organization Booleans"
+    group_label: "2) Organization Booleans"
     description: "Flag indicating if the EOR EA Library is enabled for the organization"
     type: yesno
     sql: ${TABLE}.is_eor_ea_library_enabled ;;
   }
 
   dimension: is_earned_wage_access_enabled {
-    group_label: "1) Organization Booleans"
+    group_label: "2) Organization Booleans"
     description: "True if the organization has enabled Earned Wage Access"
     type: yesno
     sql: ${TABLE}.is_earned_wage_access_enabled ;;
@@ -580,6 +580,21 @@ view: dim_organization {
     type: string
     sql: ${TABLE}.line_item_approval_policy_type ;;
     description: "Shows the type of approval policy the organization has for the line item approval. Can be custom, default or null."
+  }
+
+  dimension: has_contract_creation_approval_policy {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: ${TABLE}.has_contract_creation_approval_policy ;;
+    description: "True if the organization has created approval policy for contract creation"
+  }
+
+  dimension: contract_creation_approval_policy_status {
+    group_label: "1) Organization Dimensions"
+    type: string
+    sql: ${TABLE}.contract_creation_approval_policy_status ;;
+    description: "Shows the status of the approval policies for contract creation.
+    Required: if all new created contract will require to be approved with the approval policy created."
   }
 
 #}
@@ -1726,21 +1741,21 @@ view: dim_organization {
   }
 
   dimension: is_eor_contract_onboarding_blocked {
-    group_label: "1) Organization Booleans"
+    group_label: "2) Organization Booleans"
     type: yesno
     sql: ${TABLE}."IS_EOR_CONTRACT_ONBOARDING_BLOCKED" ;;
     description: "To indicate if EOR contract onboarding is blocked for organization"
   }
 
     dimension: is_increasing_eor_spending_blocked {
-    group_label: "1) Organization Booleans"
+    group_label: "2) Organization Booleans"
     type: yesno
     sql: ${TABLE}."IS_INCREASING_EOR_SPENDING_BLOCKED" ;;
     description: "To indicate if adding new EOR expenses and salary increase are blocked for organization"
   }
 
     dimension: is_gp_deposit_refunds_blocked {
-    group_label: "1) Organization Booleans"
+    group_label: "2) Organization Booleans"
     type: yesno
     sql: ${TABLE}."IS_GP_DEPOSIT_REFUNDS_BLOCKED" ;;
     description: "To indicate if GP deposit refunds are blocked for organization"
