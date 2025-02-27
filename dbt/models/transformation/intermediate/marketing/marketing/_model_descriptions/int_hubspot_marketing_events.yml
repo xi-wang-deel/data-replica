@@ -32,6 +32,10 @@ models:
         description: |
           {{ doc("stg_hubspot_deel__marketing_event_list_uploads_event_at") }}
 
+      - name: created_at
+        description: |
+          {{ doc("stg_hubspot_deel__marketing_event_list_uploads_created_at") }}
+
       - name: event_label
         description: |
           {{ doc("stg_hubspot_deel__marketing_event_list_uploads_event_name") }}

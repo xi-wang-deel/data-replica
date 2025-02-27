@@ -1,0 +1,72 @@
+{{ config(
+    severity = 'warn',
+    tags = ['salesforce']
+) }}
+
+-- We need to know when incremental model is starting to draft from the source and not updating as expected
+with base as (
+    select
+        'int_hubspot_webinar_events' as source,
+        count(*) as num_rows
+    from {{ ref('int_hubspot_webinar_events') }} as e
+        inner join {{ ref('int_account_users') }} as u
+            on u.hubspot_id = e.hubspot_id
+    where event_action is not null
+        and event_at::date = current_date()
+
+    union all
+
+    select
+        'int_hubspot_marketing_events' as source,
+        count(*) as num_rows
+    from {{ ref('int_hubspot_marketing_events') }} as e
+        inner join {{ ref('int_account_users') }} as u
+            on u.hubspot_id = e.hubspot_id
+    where event_action is not null
+        and event_at::date = current_date()
+
+    union all
+
+    select
+        'int_hubspot_list_memberships_events' as source,
+        count(*) as num_rows
+    from {{ ref('int_hubspot_list_memberships_events') }} as e
+        inner join {{ ref('int_account_users') }} as u
+            on u.hubspot_id = e.hubspot_id
+    where event_action is not null
+        and event_at::date = current_date()
+
+    union all
+
+    select
+        'int_hubspot_form_submission_events' as source,
+        count(*) as num_rows
+    from {{ ref('int_hubspot_form_submission_events') }} as e
+        inner join {{ ref('int_account_users') }} as u
+            on u.hubspot_id = e.hubspot_id
+    where event_action is not null
+        and event_at::date = current_date()
+),
+
+modeled as (
+    select
+        case
+            when event_category = 'webinar' then 'int_hubspot_webinar_events'
+            when event_action in ('signup_completed', 'event_attended', 'event_registered') then 'int_hubspot_marketing_events'
+            when event_action in ('list_uploaded', 'content_syndication_engaged') then 'int_hubspot_list_memberships_events'
+            when event_action in ('content_downloaded', 'form_submitted') then 'int_hubspot_form_submission_events'
+        end as source,
+        count(*) as num_rows
+    from {{ ref('int_account_user_events') }}
+    where event_at::date = current_date()
+        and source is not null
+    group by 1
+)
+
+select
+    m.*,
+    b.num_rows
+from base as b
+    left join modeled as m
+        on b.source = m.source
+where m.num_rows != b.num_rows

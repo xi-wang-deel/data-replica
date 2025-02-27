@@ -28,40 +28,44 @@ amplitude_sessions as (
         {{ dbt_utils.generate_surrogate_key(['utm_medium', 'false', 'false']) }} as marketing_program_unique_key
     from {{ ref('int_amplitude_sessions') }}
     {% if is_incremental() %}
-        where session_started_at > dateadd(day, -1, (select max(event_at) from {{ this }})) -- noqa
+        where session_started_at > dateadd('day', -1, (select max(event_at)::date from {{ this }})) -- noqa
     {% endif %}
 ),
 
 hubspot_form_submissions as (
     select * from {{ ref('int_hubspot_form_submission_events') }}
-    where event_action is not null
+    where
+        event_action is not null
     {% if is_incremental() %}
-        and event_at > dateadd(day, -1, (select max(event_at) from {{ this }})) -- noqa
+        and event_at > dateadd('day', -1, (select max(event_at)::date from {{ this }})) -- noqa
     {% endif %}
 ),
 
 hubspot_list_memberships as (
     select * from {{ ref('int_hubspot_list_memberships_events') }}
-    where event_action is not null
+    where
+        event_action is not null
     {% if is_incremental() %}
-        and event_at > dateadd(day, -1, (select max(event_at) from {{ this }})) -- noqa
+        and event_at > dateadd('day', -1, (select max(event_at)::date from {{ this }})) -- noqa
     {% endif %}
 ),
 
 -- Deel webinars attendance and registration events
 hubspot_deel_webinar_events as (
     select * from {{ ref('int_hubspot_webinar_events') }}
-    where event_action is not null
+    where
+        event_action is not null
     {% if is_incremental() %}
-        and event_at > dateadd(day, -1, (select max(event_at) from {{ this }})) -- noqa
+        and event_at > dateadd('day', -1, (select max(event_at)::date from {{ this }})) -- noqa
     {% endif %}
 ),
 
 hubspot_marketing_events as (
     select * from {{ ref('int_hubspot_marketing_events') }}
-    where event_action is not null
+    where
+        event_action is not null
     {% if is_incremental() %}
-        and event_at > dateadd(day, -1, (select max(event_at) from {{ this }})) -- noqa
+        and created_at > dateadd('day', -1, (select max(event_at)::date from {{ this }})) -- noqa
     {% endif %}
 ),
 
@@ -76,28 +80,29 @@ amplitude_sessions_programs as (
 ),
 
 page_view_events as (
-     select
-         session_join_key,
-         'pricing' as event_category,
-         'page_viewed' as event_action,
-         session_started_at as event_at,
-         pricing_page_url as event_label,
-         null as event_engagement_level
-     from amplitude_sessions_programs
-     where pricing_page_url is not null
+    select
+        session_join_key,
+        'pricing' as event_category,
+        'page_viewed' as event_action,
+        session_started_at as event_at,
+        pricing_page_url as event_label,
+        null as event_engagement_level
+    from amplitude_sessions_programs
+    where pricing_page_url is not null
 ),
 
 paid_ad_click_events as (
-     select
-         session_join_key,
-         'conversion' as event_category,
-         'ad_clicked' as event_action,
-         session_started_at as event_at,
-         utm_campaign as event_label,
-         null as event_engagement_level
-     from amplitude_sessions_programs
-     where marketing_team = 'paid'
-         and utm_campaign is not null
+    select
+        session_join_key,
+        'conversion' as event_category,
+        'ad_clicked' as event_action,
+        session_started_at as event_at,
+        utm_campaign as event_label,
+        null as event_engagement_level
+    from amplitude_sessions_programs
+    where
+        marketing_team = 'paid'
+        and utm_campaign is not null
 ),
 
 form_submission_events as (
@@ -191,7 +196,7 @@ amplitude_events_with_account_users as (
         ae.event_engagement_level
     from amplitude_events as ae
         inner join account_users as au
-             on au.account_user_session_join_key = ae.session_join_key
+            on ae.session_join_key = au.account_user_session_join_key
 ),
 
 all_events_unioned as (
@@ -204,7 +209,8 @@ all_events_unioned as (
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['account_user_id', 'event_action', 'event_category', 'event_engagement_level', 'event_at']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['account_user_id', 'event_action', 'event_category', 'event_engagement_level', 'event_at']) }}
+            as unique_key,
         {{ dbt_utils.generate_surrogate_key(['event_action', 'event_category', 'event_engagement_level']) }} as event_unique_key,
         *
     from all_events_unioned

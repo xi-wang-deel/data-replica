@@ -36,6 +36,6 @@ models:
        description: |
          {{ doc("stg_hubspot_deel__marketing_event_list_uploads_conversion_type") }}
 
-     - name: converted_at
+     - name: created_at
        description: |
-         {{ doc("stg_hubspot_deel__marketing_event_list_uploads_converted_at") }}
+         {{ doc("stg_hubspot_deel__marketing_event_list_uploads_created_at") }}

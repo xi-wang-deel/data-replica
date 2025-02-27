@@ -24,6 +24,6 @@ The timestamp indicating when the custom event occurred.
 The type of conversion, e.g., In-App or Self-Signup.
 {% enddocs %}
 
-{% docs stg_hubspot_deel__marketing_event_list_uploads_converted_at %}
-The timestamp indicating when user performed In-App or Self-Signup conversion.
+{% docs stg_hubspot_deel__marketing_event_list_uploads_created_at %}
+The timestamp indicating when list upload happened.
 {% enddocs %}

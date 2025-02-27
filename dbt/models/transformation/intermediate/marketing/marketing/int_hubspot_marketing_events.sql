@@ -11,8 +11,7 @@
 with events as (
     select * from {{ ref('stg_hubspot_deel__marketing_event_list_uploads') }}
      -- Filter out dirty events from the future, so that they don't throw off max(event_at) in the next step
-    where (event_at::date <= current_date or event_at is null)
-        and (converted_at::date <= current_date or converted_at is null)
+    where event_at::date <= current_date
 ),
 
 events_to_contacts as (
@@ -40,12 +39,14 @@ signups as (
         null as event_label,
 
         -- Timestamps
-        converted_at as event_at
+        event_at,
+        -- list uploads can be created after the event, to catch these events in int_account_user_events we need to use created_at
+        created_at
     from events_with_contacts
     where conversion_type in ('self-sign-up', 'in-app')
     -- dedup same events happening on the same day
     qualify row_number() over (
-        partition by hubspot_id, converted_at::date, event_category order by converted_at desc
+        partition by hubspot_id, event_at::date, event_category order by event_at desc
     ) = 1
 ),
 
@@ -65,7 +66,9 @@ attendances as (
         event_name as event_label,
 
         -- Timestamps
-        event_at
+        event_at,
+        -- list uploads can be created after the event, to catch these events in int_account_user_events we need to use created_at
+        created_at
     from events_with_contacts
     where
         event_type in
