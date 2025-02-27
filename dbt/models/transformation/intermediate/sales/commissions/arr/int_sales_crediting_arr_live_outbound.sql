@@ -26,7 +26,7 @@ with final as (
         crediting_owner_manager,
         crediting_role,
         crediting_owner_job_title,
-        crediting_status,
+        lower(crediting_status) as crediting_status, -- needs to be lower case as requested by engineers
         is_primary_territory,
         is_admin_synced,
         is_credited,

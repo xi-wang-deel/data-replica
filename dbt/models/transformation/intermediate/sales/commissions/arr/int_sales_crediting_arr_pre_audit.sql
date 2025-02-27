@@ -55,14 +55,14 @@ new_infra_pre_audit as (
         u.crediting_owner_job_title,
         u.crediting_owner_manager,
         case
-            when u.crediting_role = 'Expansion' then 'Expansion'
+            when u.crediting_role = 'Expansion' then 'expansion'
             when crediting_owner_id is not null and c.crediting_window_start is null
-                then 'New' -- When crediting window haven't started yet - applicable for HRIS
+                then 'new' -- When crediting window haven't started yet - applicable for HRIS
             when c.crediting_window_end is null
                 then null
             when c.crediting_date <= c.crediting_window_end
-                then 'New'
-            else 'Expansion'
+                then 'new'
+            else 'expansion'
         end as crediting_status,
         c.is_primary_territory,
 
@@ -74,11 +74,16 @@ new_infra_pre_audit as (
         null as audit_file_row,
         case
             when u.crediting_role = 'Expansion' then true
-            when u.crediting_role = 'New Business' and crediting_status = 'New' then true
+            when u.crediting_role = 'New Business' and crediting_status = 'new' then true
             when u.crediting_role = 'Both' then true
             else false
         end as is_credit_status_due,
-        is_credit_status_due and c.is_primary_territory as is_credited,
+        case
+            when not is_credit_status_due then false
+            when u.crediting_role != 'Expansion' then true -- NB AEs get credits for any territory
+            when c.is_primary_territory then true
+            else false
+        end as is_credited,
         c.current_date_crediting_date, -- needed in this model as it's used in audits.
         'live_data' as data_source
 

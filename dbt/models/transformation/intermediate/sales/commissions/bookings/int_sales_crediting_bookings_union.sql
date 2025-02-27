@@ -86,7 +86,7 @@ credit_working as (
         ofd.prepaid_contract_ids,
 
         -- STRINGS
-        coalesce(borg.account_name, borg.name) as company_name,
+        coalesce(sda.account_name, borg.name) as company_name,
         ofd.opportunity_stage,
         ofd.quote_status,
         ofy.product_name_sfdc,
@@ -161,6 +161,9 @@ credit_working as (
 
         left join {{ ref('base_organization') }} as borg
             on ofy.account_id = borg.account_id
+
+        left join {{ ref('stg_salesforce_deel__accounts') }} as sda
+            on ofy.account_id = sda.account_id
 
     where
         not (ofy.total_commitment_usd = 0 and ofy.prior_commitment_usd = 0)
