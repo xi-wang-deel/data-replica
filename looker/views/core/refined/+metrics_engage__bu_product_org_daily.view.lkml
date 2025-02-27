@@ -211,4 +211,22 @@ view: +metrics_engage__bu_product_org_daily {
     sql: CASE WHEN ${TABLE}.is_deel_engage_enabled = TRUE then ${TABLE}.organization_id ELSE NULL END ;;
     description: "The count of deel engage enabled organizations"
   }
+
+  measure: count_order_form_total_seats {
+    group_label: "Core Metrics"
+    group_item_label: "Count of Order Form Seats"
+    type: number
+    sql: ${TABLE}.total_seats ;;
+    description: "The current of seats purchased on the Engage order form by an organization"
+  }
+
+  measure: ratio_workers_to_seats {
+    group_label: "Core Metrics"
+    group_item_label: "Ratio Workers to Seats"
+    type: number
+    value_format: "*00#"
+    sql: ${TABLE}.total_active_worker_users_count / ${TABLE}.total_seats ;;
+    description: "The current ratio of workers that are occupying Deel Engage seats"
+  }
+
 }

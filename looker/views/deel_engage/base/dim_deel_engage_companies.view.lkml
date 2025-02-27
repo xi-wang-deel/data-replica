@@ -313,6 +313,49 @@ view: dim_deel_engage_companies {
     description: "The number of days from engage enabled to the first career assignment"
   }
 
+  dimension_group: signed_date {
+    group_label: "OF Signed At Timestamp"
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.signed_date ;;
+    description: "The date the Order Form was signed for the Deel Engage product"
+  }
+
+  dimension_group: product_start_date {
+    group_label: "OF Start Date Timestamp"
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.product_start_date ;;
+    description: "The date the Deel Engage is set to start based on the Order Form date"
+  }
+
+  dimension_group: first_worker_assigned_date {
+    group_label: "First Worker Assigned Date"
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}..first_worker_assigned_date ;;
+    description: "The date the first worker was added to Deel Engage"
+  }
+
+
 #}
 
 ##################
