@@ -1027,6 +1027,59 @@ view: rpt_payroll_quality_by_contract {
     drill_fields: [payroll_event_id,cycle_start_date,cycle_end_date, payroll_legal_entity_id, payroll_legal_entity_name,contract_oid,count_variances_post_approval, rerun_driver]
   }
 
+  measure: count_payroll_cycles_with_payslip_published_ontime {
+    type: count_distinct
+    group_label: "Perfect Cycles"
+    sql: ${TABLE}.payroll_event_id ;;
+    description: "Count distinct payroll cycles with payslip published ontime"
+    filters: [ has_payslip_published_ontime: "yes"]
+    drill_fields: [cycle_details*]
+  }
+
+  measure: count_payroll_cycles_not_rejected_by_client {
+    type: count_distinct
+    group_label: "Perfect Cycles"
+    sql: ${TABLE}.payroll_event_id ;;
+    description: "Count distinct payroll cycles without any client rejection"
+    filters: [ was_rejected_by_client: "no"]
+    drill_fields: [cycle_details*]
+  }
+
+  measure: count_payroll_cycles_payment_ontime {
+    type: count_distinct
+    group_label: "Perfect Cycles"
+    sql: ${TABLE}.payroll_event_id ;;
+    description: "Count distinct payroll cycles with payment ontime"
+    filters: [ was_payment_ontime: "yes"]
+    drill_fields: [cycle_details*]
+  }
+
+  measure: count_payroll_cycles_with_single_g2n_uploaded {
+    type: count_distinct
+    group_label: "Perfect Cycles"
+    sql: ${TABLE}.payroll_event_id ;;
+    description: "Count distinct payroll cycles with single g2n uploaded"
+    filters: [ has_single_g2n_uploaded: "yes"]
+    drill_fields: [cycle_details*]
+  }
+
+  measure: count_payroll_cycles_with_single_liability_uploaded {
+    type: count_distinct
+    group_label: "Perfect Cycles"
+    sql: ${TABLE}.payroll_event_id ;;
+    description: "Count distinct payroll cycles with single liability upload"
+    filters: [ has_single_liability_uploaded: "yes"]
+    drill_fields: [cycle_details*]
+  }
+
+  measure: count_payroll_cycles_published_ontime {
+    type: count_distinct
+    group_label: "Perfect Cycles"
+    sql: ${TABLE}.payroll_event_id ;;
+    description: "Count distinct payroll cycles that were published ontime"
+    filters: [ was_payroll_published_ontime: "yes"]
+    drill_fields: [cycle_details*]
+  }
 
   set: detail {
     fields: [
