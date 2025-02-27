@@ -613,7 +613,7 @@
   channel: U03TH1A4XFE # User ID for Paulina Azzario, CSM for Legalsoft
   message: |
     Here is the bi-weekly Legalsoft report on IC Withdrawal Fees
-  query_path: alert_queries/customer_analytics/legalsoft_ic_withdrawal_fees.sql
+  model: alert_ddd_legalsoft_withdrawals
 
 - name: outstanding_errors_daily_alert
   owner: connectivity
