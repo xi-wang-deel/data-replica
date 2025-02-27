@@ -175,6 +175,7 @@ jobs:
       - name: copy airflow files
         env:
           CHANGED_FILES: ${{ steps.changed-files.outputs.all_changed_files }}
+          AIRFLOW_VERSION: 2.8.1
         run: |
           zip_plugins="False"
           for file in $CHANGED_FILES; do
@@ -200,7 +201,7 @@ jobs:
             zip -r plugins.zip .
             cd -
             aws s3 cp "airflow/requirements.txt" "s3://deel-data/airflow/requirements.txt"
-            aws s3 cp "aws-mwaa-local-runner/docker/config/constraints.txt" "s3://deel-data/airflow/dags/constraints.txt"
+            curl -sL "https://raw.githubusercontent.com/apache/airflow/constraints-${{ env.AIRFLOW_VERSION }}/constraints-3.11.txt" | aws s3 cp - "s3://deel-data/airflow/dags/constraints.txt"
             aws s3 cp "airflow/plugins/plugins.zip" "s3://deel-data/airflow/plugins.zip"
           fi
   

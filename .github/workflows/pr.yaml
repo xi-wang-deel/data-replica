@@ -87,6 +87,7 @@ jobs:
       DBT_PROFILES_DIR: ${{ github.workspace }}/dbt
       DBT_PROJECT_DIR: ${{ github.workspace }}/dbt
       DBT_TARGET_DIR: ${{ github.workspace }}/dbt/target
+      AIRFLOW_VERSION: 2.8.1
     steps:
       - uses: actions/checkout@v3
       - uses: ./.github/actions/aws-credentials-setup
@@ -183,7 +184,7 @@ jobs:
             cd -
             aws s3 cp "airflow/plugins/plugins.zip" "${S3_PATH}/plugins.zip"
             aws s3 cp "airflow/requirements.txt" "${S3_PATH}/requirements.txt"
-            aws s3 cp "aws-mwaa-local-runner/docker/config/constraints.txt" "${S3_PATH}/dags/constraints.txt"
+            curl -sL "https://raw.githubusercontent.com/apache/airflow/constraints-${{ env.AIRFLOW_VERSION }}/constraints-3.11.txt" | aws s3 cp - "${S3_PATH}/dags/constraints.txt"
           fi
           # Always sync the dbt profile
           echo "Syncing dbt profile..."

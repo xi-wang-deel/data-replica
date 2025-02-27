@@ -1,6 +1,7 @@
-# https://raw.githubusercontent.com/apache/airflow/constraints-2.8.1/constraints-3.11.txt
-# This constraints file was automatically generated on 2024-01-16T07:06:10.475440
-# via "eager-upgrade" mechanism of PIP. For the "v2-8-test" branch of Airflow.
+
+#
+# This constraints file was automatically generated on 2024-11-05T08:38:29.460831
+# via "eager-upgrade" mechanism of PIP. For the "v2-10-test" branch of Airflow.
 # This variant of constraints install uses the HEAD of the branch version for 'apache-airflow' but installs
 # the providers from PIP-released packages at the moment of the constraint generation.
 #
