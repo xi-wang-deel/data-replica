@@ -15,7 +15,7 @@ from deel_custom_packages.utils.snowflake_utils import (
     get_table_column_names,
     add_column,
 )
-from deel_custom_packages.utils.slack_utils import slack
+from deel_custom_packages.utils.slack_utils import dag_failure_callback
 from deel_custom_packages.utils.airflow_utils import is_prod
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 
@@ -70,11 +70,7 @@ def main():
 
     # Upload files to S3 and remove  them from local storage
     sql_command = prep_copy_file(
-        s3,
-        csv_files,
-        "datadog_logs",
-        do_truncate=False,
-        wipe_local_files=True
+        s3, csv_files, "datadog_logs", do_truncate=False, wipe_local_files=True
     )
 
     logging.info("File Uploaded to S3")
@@ -117,7 +113,7 @@ default_args = {
         "date_to": pendulum.today(tz="UTC").strftime("%Y-%m-%d"),
         "force_load": False,
     },
-    "on_failure_callback": slack.send_dag_failure_alert,
+    "on_failure_callback": dag_failure_callback,
 }
 
 
@@ -143,19 +139,6 @@ def read_datadog_logs():
     def end():
         logging.info("Finishing DAG execution.")
 
-    @task_group(group_id="api_logs_v1")
-    def api_logs_v1():
-        @task
-        def read_v1_logs():
-            return main()
-
-        load = SnowflakeOperator(
-            task_id="stage_v1_data",
-            snowflake_conn_id="snowflake_load_conn",
-            sql="{{ task_instance.xcom_pull(task_ids='api_logs_v1.read_v1_logs') }}",
-        )
-        read_v1_logs() >> load
-
     @task_group(group_id="api_logs_v2")
     def api_logs_v2():
 
@@ -163,28 +146,30 @@ def read_datadog_logs():
 
         # TODO: Move all these if to Airflow Variables
         api_logs_v2_params = {
-            'warehouse': 'LOADING' if is_prod() else 'DEV',
-            'role': 'LOADER' if is_prod() else 'DEVELOPER',
-            'database': 'RAW' if is_prod() else 'DEV_RAW',
-            'stage_url': f's3://{deel_api_datadog_bucket}/staging/datadog_v2/',
-            'storage_integration': "S3_DEEL_DATA_INTEG" if is_prod() else "S3_DEEL_DATA_INTEG_DEV",
-            'stage': 's3_datadog_stage',
-            'schema': 'API',
-            'table': 't_datadog_v2_logs'
+            "warehouse": "LOADING" if is_prod() else "DEV",
+            "role": "LOADER" if is_prod() else "DEVELOPER",
+            "database": "RAW" if is_prod() else "DEV_RAW",
+            "stage_url": f"s3://{deel_api_datadog_bucket}/staging/datadog_v2/",
+            "storage_integration": (
+                "S3_DEEL_DATA_INTEG" if is_prod() else "S3_DEEL_DATA_INTEG_DEV"
+            ),
+            "stage": "s3_datadog_stage",
+            "schema": "API",
+            "table": "t_datadog_v2_logs",
         }
 
         create_schema = SnowflakeOperator(
             task_id="create_schema",
             snowflake_conn_id="snowflake_load_conn",
             sql="sql/api_logs/create_schema.sql",
-            params=api_logs_v2_params
+            params=api_logs_v2_params,
         )
 
         load_v2 = SnowflakeOperator(
             task_id="load_v2_data",
             snowflake_conn_id="snowflake_load_conn",
             sql="sql/api_logs/load_datadog.sql",
-            params=api_logs_v2_params
+            params=api_logs_v2_params,
         )
 
         create_schema >> load_v2
@@ -195,28 +180,28 @@ def read_datadog_logs():
         deel_demo_api_datadog_bucket = Variable.get("S3_DEEL_DEMO_API_LOGS_BUCKET")
 
         demo_api_logs_params = {
-            'warehouse': 'LOADING' if is_prod() else 'DEV',
-            'role': 'LOADER' if is_prod() else 'DEVELOPER',
-            'database': 'RAW' if is_prod() else 'DEV_RAW',
-            'storage_integration': "s3_deel_api_demo",
-            'stage_url': f's3://{deel_demo_api_datadog_bucket}/staging/datadog_v2/',
-            'stage': 's3_deel_api_demo_stage',
-            'schema': 'DATA_DOG',
-            'table': 'deel_demo_api_logs_v2'
+            "warehouse": "LOADING" if is_prod() else "DEV",
+            "role": "LOADER" if is_prod() else "DEVELOPER",
+            "database": "RAW" if is_prod() else "DEV_RAW",
+            "storage_integration": "s3_deel_api_demo",
+            "stage_url": f"s3://{deel_demo_api_datadog_bucket}/staging/datadog_v2/",
+            "stage": "s3_deel_api_demo_stage",
+            "schema": "DATA_DOG",
+            "table": "deel_demo_api_logs_v2",
         }
 
         create_demo_api_schema = SnowflakeOperator(
             task_id="create_demo_api_schema",
             snowflake_conn_id="snowflake_load_conn",
             sql="sql/demo_api_logs/create_schema.sql",
-            params=demo_api_logs_params
+            params=demo_api_logs_params,
         )
 
         load_demo_api_data = SnowflakeOperator(
             task_id="load_demo_api_data",
             snowflake_conn_id="snowflake_load_conn",
             sql="sql/demo_api_logs/load_datadog.sql",
-            params=demo_api_logs_params
+            params=demo_api_logs_params,
         )
 
         create_demo_api_schema >> load_demo_api_data
@@ -224,7 +209,6 @@ def read_datadog_logs():
     start_task = start()
     end_task = end()
 
-    start_task >> api_logs_v1() >> end_task
     start_task >> api_logs_v2() >> end_task
     start_task >> demo_api_logs_v2() >> end_task
 
