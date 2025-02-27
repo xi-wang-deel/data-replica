@@ -29,14 +29,14 @@ with final as (
         agent_communication_score,
         resolution_score,
         operational_metrics_score,
-        final_score,
+        final_score as final_sat_score,
         total_cost,
 
         -- Booleans
 
         -- Timestamps
         ticket_updated_at::timestamp as ticket_updated_at,
-        saved_at::timestamp as saved_at
+        saved_at::timestamp as sat_score_created_at
 
     from {{ source('data_science', 'ai_sat_score') }}
 )

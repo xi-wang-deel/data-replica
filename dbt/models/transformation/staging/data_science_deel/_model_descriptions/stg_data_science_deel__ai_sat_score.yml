@@ -67,7 +67,7 @@ models:
         description: |
           {{ doc("stg_data_science_deel__ai_sat_score__operational_metrics_score") }}
       
-      - name: final_score
+      - name: final_sat_score
         description: |
           {{ doc("stg_data_science_deel__ai_sat_score__final_score") }}
       
@@ -79,6 +79,6 @@ models:
         description: |
           {{ doc("stg_data_science_deel__ai_sat_score__ticket_updated_at") }}
 
-      - name: saved_at
+      - name: sat_score_created_at
         description: |
           {{ doc("common_fields__created_at") }}
