@@ -197,7 +197,7 @@ final as (
                 then datediff(minute, reviews.created_at, fba.bop_first_verified_at) / 60
             -- when first BOP verification hasn't happened yet but adjustment is in progress
             when
-                a.adjustment_status = 'APPROVED'
+                a.adjustment_status in ('APPROVED', 'PENDING_DEEL_REVIEW')
                 and reviews.created_at is not null
                 and fba.bop_first_verified_at is null
                 and a.payroll_verification_status in ('AWAITING_REVIEW', 'ESCALATED', 'RECLASSIFIED_AS_ALLOWANCE', 'REQUIRES_CLARIFICATION')
@@ -256,14 +256,14 @@ final as (
         a.is_compliance_check_executed,
         iff(
             a.payroll_verification_status = 'AWAITING_REVIEW'
-            and a.adjustment_status = 'APPROVED' -- approved by client
+            and a.adjustment_status in ('APPROVED', 'PENDING_DEEL_REVIEW') -- approved by client
             and a.on_demand_payroll_id is null -- is not ODP
             and reviews.created_at is not null
             and coalesce(hv.count_requires_clarification, 0) = 0, true, false
         ) as is_awaiting_1st_review,
         iff(
             a.payroll_verification_status = 'AWAITING_REVIEW'
-            and a.adjustment_status = 'APPROVED' -- approved by client
+            and a.adjustment_status in ('APPROVED', 'PENDING_DEEL_REVIEW')  -- approved by client
             and a.on_demand_payroll_id is null -- is not ODP
             and reviews.created_at is not null
             and coalesce(hv.count_requires_clarification, 0) > 0, true, false
