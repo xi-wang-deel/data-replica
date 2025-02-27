@@ -169,7 +169,7 @@ view: attribution {
         when ${dim_country.region_tier} = 'APAC-T2' then 'APAC-T2'
         when ${dim_country.region_tier} = 'APAC-T3' then 'APAC-T3'
         when ${dim_country.region_tier} in ('BRAZIL-T1','LATAM-T1') then 'BRAZIL-T1'
-        when ${dim_country.region_tier} in ('EMEA-T1','EMEA-T1A','EMEA-T1B') then 'EMEA-T1'
+        when ${dim_country.region_tier} in ('EMEA-T1','EMEA-T1A','EMEA-T1B','EMEA-T1a','EMEA-T1b') then 'EMEA-T1'
         when ${dim_country.region_tier} = 'EMEA-T2' then 'EMEA-T2'
         when ${dim_country.region_tier} = 'EMEA-T3' then 'EMEA-T3'
         when ${dim_country.region_tier} in ('EMEA-T4','Africa','AFRICA') OR ${dim_country.region_tier} like '%AFRICA%' then 'EMEA-T4'
