@@ -272,3 +272,23 @@ models:
       - name: is_pre_canned
         description: |
           {{ doc("deel_wiki_conversation_content__is_pre_canned") }}
+
+      - name: customer_sentiment_score
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__customer_sentiment_score") }}
+      
+      - name: agent_communication_score
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__agent_communication_score") }}
+      
+      - name: resolution_score
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__resolution_score") }}
+      
+      - name: final_sat_score
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__final_score") }}
+      
+      - name: sat_score_created_at
+        description: |
+          {{ doc("common_fields__created_at") }}

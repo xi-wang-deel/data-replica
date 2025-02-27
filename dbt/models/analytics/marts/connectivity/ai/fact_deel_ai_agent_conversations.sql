@@ -79,6 +79,12 @@ final as (
         messages.conversation_content_rank,
         messages.conversation_content_rank_desc,
 
+        -- SAT Scores
+        messages.customer_sentiment_score,
+        messages.agent_communication_score,
+        messages.resolution_score,
+        messages.final_sat_score,
+
         messages.is_first_question_in_conversation,
         messages.is_last_question_in_conversation,
         cs.is_escalated_without_ticket,
@@ -108,7 +114,8 @@ final as (
         messages.feedback_review_started_at,
         messages.feedback_review_resolved_at,
         messages.feedback_review_closed_at,
-        messages.slack_message_sent_at
+        messages.slack_message_sent_at,
+        messages.sat_score_created_at
 
     from conversation_messages as messages
         left join chat_support_statuses as cs

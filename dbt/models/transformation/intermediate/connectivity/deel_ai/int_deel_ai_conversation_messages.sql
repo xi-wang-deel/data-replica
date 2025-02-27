@@ -76,6 +76,19 @@ conversation_messages as (
 
 ),
 
+conversation_sat_scores as (
+
+    select
+        deel_ai_conversation_id as conversation_id,
+        customer_sentiment_score,
+        agent_communication_score,
+        resolution_score,
+        final_sat_score,
+        sat_score_created_at
+    from {{ ref('stg_data_science_deel__ai_sat_score_deel_ai') }}
+
+),
+
 final as (
 
     select
@@ -129,6 +142,12 @@ final as (
             over (partition by conversations.conversation_id, messages.message_type order by messages.created_at desc)
             as conversation_content_rank_desc,
 
+        -- SAT Scores
+        sat_scores.customer_sentiment_score,
+        sat_scores.agent_communication_score,
+        sat_scores.resolution_score,
+        sat_scores.final_sat_score,
+
         -- Booleans
         messages.is_negative_feedback,
         messages.is_feedback_reviewed,
@@ -163,6 +182,7 @@ final as (
         messages.feedback_review_resolved_at,
         messages.feedback_review_closed_at,
         messages.slack_message_sent_at,
+        sat_scores.sat_score_created_at,
 
         -- Semi-structured data
         messages.deel_kb_pages
@@ -176,6 +196,8 @@ final as (
             on conversations.conversation_id = chat_support_tags.conversation_id
         left join conversation_internal_tags as internal_tags
             on conversations.conversation_id = internal_tags.conversation_id
+        left join conversation_sat_scores as sat_scores
+            on conversations.conversation_id = sat_scores.conversation_id
 
 )
 
