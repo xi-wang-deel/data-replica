@@ -101,7 +101,7 @@ HN,HND,Honduras,Honduras,340,Republic of Honduras,,LATAM,SPANISH LATAM,true,Lemp
 HK,HKG,Hong Kong,Hong Kong,344,Hong Kong Special Administrative Region of China,,APAC,GCR,true,Hong Kong Dollar,HKD,344,Low,APAC-T2,hong_kong,false,APAC,Eastern Asia,T2
 HU,HUN,Hungary,Hungary,348,Hungary,,EMEA,CEE & BALTICS,true,Forint,HUF,348,Low,EMEA-T2,hungary,true,EME,Eastern Europe,T3
 IS,ISL,Iceland,Iceland,352,Republic of Iceland,,EMEA,NORDICS,true,Iceland Krona,ISK,352,Low,EMEA-T2,iceland,false,EME,Northern Europe,T4
-IN,IND,India,India,356,Republic of India,,APAC,INDIA,true,Indian Rupee,INR,356,High,APAC-T2,india,false,APAC,Southern Asia,T1
+IN,IND,India,India,356,Republic of India,,APAC,INDIA,true,Indian Rupee,INR,356,High,APAC-T3,india,false,APAC,Southern Asia,T1
 ID,IDN,Indonesia,Indonesia,360,Republic of Indonesia,,APAC,ASEAN,true,Rupiah,IDR,360,Low,APAC-T2,indonesia,false,APAC,South-eastern Asia,T2
 IR,IRN,"Iran, Islamic Republic of",Iran,364,Islamic Republic of Iran,,EMEA,MEA,false,Iranian Rial,IRR,364,Extreme,EMEA-T5,iran,false,not_defined,not_defined,not_defined
 IQ,IRQ,Iraq,Iraq,368,Republic of Iraq,,EMEA,MEA,false,Iraqi Dinar,IQD,368,Extreme,EMEA-T5,iraq,false,not_defined,not_defined,not_defined
