@@ -34,6 +34,9 @@ frb as (
 
         left join distinct_crediting_seed as cs
             on rb.revenue_stream_id = cs.revenue_stream_id
+    where
+        i.is_payment_settled
+        or i.is_within_payment_window
 ),
 
 monthly_revenue as (
