@@ -409,6 +409,12 @@ view: fact_payment_requests {
     description: "Indicates if it was triggered by automation"
   }
 
+  dimension: is_earned_wage_access {
+    type: yesno
+    sql: ${TABLE}.is_earned_wage_access ;;
+    description: "True if the payment request comes from an Earned Wage Access withdrawal"
+  }
+
   dimension_group: execution {
     type: time
     timeframes: [
@@ -471,6 +477,7 @@ view: fact_payment_requests {
   }
 
   dimension: is_true_automated {
+    group_label: "Automation details"
     type: yesno
     sql: automation_status = 'SUCCEEDED' and is_package_executed_via_api and ${is_automation_triggered};;
     description: "Boolean field indicates whether the payout package has been successfully executed automatically and via API"
