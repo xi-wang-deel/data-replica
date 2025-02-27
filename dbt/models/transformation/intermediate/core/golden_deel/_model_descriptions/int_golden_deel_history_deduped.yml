@@ -3,7 +3,7 @@ version: 2
 models:
   - name: int_golden_deel_history_deduped
     config:
-      group: contracts
+      group: data_platform
     description: |
       This model dedupes the lines from `int_golden_deel_history` model: for every organization X day, only keep the last one (ie. the line that was observed last) 
 

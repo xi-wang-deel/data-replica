@@ -3,7 +3,7 @@ version: 2
 models:
   - name: golden_deel
     config:
-      group: contracts
+      group: data_platform
     description: |
       This model aims to track usage of all Deel features, integrations and products.
       Currently we track:

@@ -3,7 +3,7 @@ version: 2
 models:
   - name: int_gd_csm_scoring
     config:
-      group: contracts
+      group: data_platform
     description: |
       This model aims to assign CSM points.
 

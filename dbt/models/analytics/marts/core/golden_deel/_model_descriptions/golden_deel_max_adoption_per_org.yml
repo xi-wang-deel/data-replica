@@ -3,7 +3,7 @@ version: 2
 models:
   - name: golden_deel_max_adoption_per_org
     config:
-      group: contracts
+      group: data_platform
     description: |
       This model aims to use golden_deel_history model to indicate maximum adoption levels per each organization.
     columns:
