@@ -155,3 +155,7 @@ Predicted value for liabilities in USD. When data with g2n for the cycle availab
 {% docs rpt_payroll_forecast__fx_rate %}
 Currency exchange rate, calculated as median value for the current/past months and as last existing value for the future months
 {% enddocs %}
+
+{% docs rpt_payroll_forecast__is_new_contract %}
+Boolean flag defining is contract new for the active month or not
+{% enddocs %}

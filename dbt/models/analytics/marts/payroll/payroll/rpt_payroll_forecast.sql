@@ -356,6 +356,7 @@ select
     fp.salary_currency,
     fp.admin_dash_link,
     fp.contract_type_main,
+    IFF(date_trunc('month', fp.start_date) = fp.active_month, true, false) as is_new_contract,
     coalesce(f.median_fx_rate, flr.last_fx_rate) as fx_rate,
     sum(fp.base_salary_predict) as base_salary_predict,
     sum(fp.base_salary_predict) / fx_rate as base_salary_predict_usd,

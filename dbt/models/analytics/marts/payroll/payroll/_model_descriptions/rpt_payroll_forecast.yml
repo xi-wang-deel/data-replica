@@ -167,6 +167,10 @@ models:
       - name: fx_rate
         description: |
           {{ doc("rpt_payroll_forecast__fx_rate") }}
+
+      - name: is_new_contract
+        description: |
+          {{ doc("rpt_payroll_forecast__is_new_contract") }}
           
           
 
