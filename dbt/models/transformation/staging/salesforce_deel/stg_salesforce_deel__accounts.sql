@@ -75,6 +75,9 @@ with final as (
         partner_sub_channel_c as partner_sub_channel,
         account_domain_c as account_domain,
         potential_ics_discovery_notes_c as potential_ics_discovery_notes,
+        segment_rev_ops_c as segment_rev_ops,
+        linked_in_company_size_c as linkedin_company_size,
+        linked_in_url_c as linkedin_url,
 
         -- Numerics
         initial_mrr_c as account_initial_mrr,

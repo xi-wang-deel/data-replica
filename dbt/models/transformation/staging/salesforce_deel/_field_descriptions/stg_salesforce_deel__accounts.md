@@ -379,3 +379,16 @@ Industry sector listed in Cognism.
 {% docs stg_salesforce_deel_accounts__revops_industry %}
 Industry classification as recorded by RevOps.
 {% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__segment_rev_ops %}
+Account segment as recorded by RevOps.
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__linkedin_company_size %}
+Company size as recorded on LinkedIn
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__linkedin_url %}
+URL of the account's LinkedIn page
+{% enddocs %}
+
