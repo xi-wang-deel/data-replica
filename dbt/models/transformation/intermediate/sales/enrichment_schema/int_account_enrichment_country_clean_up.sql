@@ -6,6 +6,25 @@
   )
 }}
 
+/*
+Logic to get the most accurate country from the external sources.
+Most third party tools default to US when they dont have enough details.
+The goal with this logic is to avoid the inflation of accounts in US.
+For that reason we prioritize the third party tools that have information that the account is outside of NAM.
+or this reason we use the prioritization APAC > EMEA > LATAM > NAM
+
+Within each region, there are better third party sources than others, which is also reflected in the dictionary below.
+This logic comes from RevOps knowledge in territory carving and can be adjust every year.
+*/
+
+{% set region_source_order = {
+    'APAC': ['cognism', 'duns_and_bradstreet','zoominfo','crunchbase','revops','sfdc'],
+    'EMEA': ['duns_and_bradstreet','cognism','zoominfo','crunchbase','revops','sfdc'],
+    'LATAM': ['duns_and_bradstreet','zoominfo','cognism','crunchbase','revops','sfdc'],
+    'NAM': ['duns_and_bradstreet','zoominfo','cognism','crunchbase','revops','sfdc']
+} %}
+
+
 with dim_country as (
 
     select
@@ -24,32 +43,35 @@ with dim_country as (
             else webflow_name
         end as cg_country_match
 
+
+
     from {{ ref('stg_seeds_countries') }}
 ),
 
 country_clean_up as (
-
     select
         sfdc.account_id,
+        replace(sfdc.crunchbase_country, 'The Netherlands', 'Netherlands') as crunchbase_country_clean,
+        --country
         sfdc.account_billing_country_name as sfdc_country,
         rc.alpha_2 as revops_country_iso_2,
-        zic.alpha_2 as zoominfo_iso_2,
         sfdc.account_country_iso_code as sfdc_country_iso_2,
-        case when w.sfdc_zoominfo_domain_match then zic.alpha_2 end as zoominfo_country_iso_2, --1500 accounts not mapped to a country
+        case when w.sfdc_zoominfo_domain_match then zic.alpha_2 end as zoominfo_country_iso_2,            --1500 accounts not mapped to a country
         case when w.sfdc_duns_and_bradstreet_domain_match then dbc.alpha_2 end as duns_and_bradstreet_country_iso_2, --2500 accounts not mapped to a country
-        case when w.sfdc_crunchbase_domain_match then cbc.alpha_2 end as crunchbase_country_iso_2, --1200 accounts not mapped to a country
-        cgc.alpha_2 as cognism_country_iso_2, --2500 accounts not mapped to a country
+        case when w.sfdc_crunchbase_domain_match then cbc.alpha_2 end as crunchbase_country_iso_2,          --1200 accounts not mapped to a country
+        cgc.alpha_2 as cognism_country_iso_2,             --2500 accounts not mapped to a country
 
-        coalesce(
-            zoominfo_country_iso_2,
-            duns_and_bradstreet_country_iso_2,
-            cognism_country_iso_2,
-            crunchbase_country_iso_2,
-            revops_country_iso_2,
-            sfdc_country_iso_2
-        ) as country_iso_2_enriched,
-        tpc.sub_region as sub_region_enriched,
-        tpc.deel_region as region_enriched
+        --region
+        rc.deel_region as revops_region,
+        sfc.deel_region as sfdc_region,
+        case when w.sfdc_zoominfo_domain_match then zic.deel_region end as zoominfo_region,                   --1500 accounts not mapped to a country
+        case
+            when w.sfdc_duns_and_bradstreet_domain_match
+                then dbc.deel_region
+        end as duns_and_bradstreet_region,        --2500 accounts not mapped to a country
+        case when w.sfdc_crunchbase_domain_match then cbc.deel_region end as crunchbase_region,                 --1200 accounts not mapped to a country
+        cgc.deel_region as cognism_region                    --2500 accounts not mapped to a country
+
 
     from {{ ref('stg_salesforce_deel__accounts') }} as sfdc
         left join {{ ref('int_account_enrichment_website_clean_up') }} as w
@@ -65,14 +87,35 @@ country_clean_up as (
             on sfdc.duns_and_bradstreet_country = dbc.name
 
         left join dim_country as cbc
-            on replace(sfdc.crunchbase_country, 'The Netherlands', 'Netherlands') = cbc.zi_country_match
+            on crunchbase_country_clean = cbc.zi_country_match
 
         left join dim_country as cgc
             on sfdc.cognism_country = cgc.cg_country_match
 
+        left join dim_country as sfc
+            on sfdc.account_country_iso_code = sfc.alpha_2
+),
+
+region_selector as (
+
+    select
+        cc.account_id,
+        case
+            {% for region, sources in region_source_order.items() %}
+                {% for source in sources %}
+                    when {{ source }}_region = '{{ region }}' then {{ source }}_country_iso_2
+                {% endfor %}
+            {% endfor %}
+        end
+            as country_iso_2_enriched,
+
+
+        tpc.sub_region as sub_region_enriched,
+        tpc.deel_region as region_enriched
+    from country_clean_up as cc
         left join dim_country as tpc
             on country_iso_2_enriched = tpc.alpha_2
 
 )
 
-select * from country_clean_up
+select * from region_selector
