@@ -135,6 +135,12 @@ view: rpt_payroll_forecast {
     description: "Contract start date"
   }
 
+  dimension: is_new_contract {
+    type: yesno
+    sql: ${TABLE}."IS_NEW_CONTRACT" ;;
+    description: "Is the contract new in the reporting month or not"
+  }
+
 
  #}
 
