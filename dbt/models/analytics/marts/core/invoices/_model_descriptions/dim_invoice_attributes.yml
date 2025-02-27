@@ -127,3 +127,56 @@ models:
       - name: is_perfectly_paid_parent_invoice
         description: |
           {{ doc("int_invoice_attributes__is_perfectly_paid_parent_invoice") }}
+
+      
+      - name: receivable_status
+        description: |
+          {{ doc("int_invoice_attributes__receivable_status") }}
+
+      - name: initial_receivable_status
+        description: |
+          {{ doc("int_invoice_attributes__initial_receivable_status") }}
+
+      - name: po_number
+        description: |
+          {{ doc("int_invoice_attributes__po_number") }}
+
+      - name: gp_one_off_invoice_reason
+        description: |
+          {{ doc("int_invoice_attributes__gp_one_off_invoice_reason") }}
+
+      - name: billing_type
+        description: |
+          {{ doc("stg_deel_billing__fee_billing_invoices__billing_type") }}
+
+      - name: billing_service_cycle_identifier
+        description: |
+          {{ doc("stg_deel_billing__fee_billing_invoices__cycle_identifier") }}
+
+      - name: billing_service_scope
+        description: |
+          {{ doc("stg_deel_billing__fee_billing_settings__scope") }}
+
+      - name: management_fee_amount
+        description: |
+          {{ doc("int_invoice_attributes__management_fee_amount") }}
+
+      - name: is_one_off_invoice
+        description: |
+          {{ doc("int_invoice_attributes__is_one_off_invoice") }}
+
+      - name: is_gp_one_off_invoice
+        description: |
+          {{ doc("int_invoice_attributes__is_gp_one_off_invoice") }}
+
+      - name: is_issued_via_billing_service
+        description: |
+          {{ doc("int_invoice_attributes__is_issued_via_billing_service") }}
+
+      - name: saas_fee_service_report_period
+        description: |
+          {{ doc("int_invoice_attributes__saas_fee_service_report_period") }}
+
+      - name: one_off_tool_invoice_service_period_date
+        description: |
+          {{ doc("int_invoice_attributes__one_off_tool_invoice_service_period_date") }}

@@ -13,6 +13,7 @@
 with invoices as (
     select
         invoice_id,
+        invoice_oid,
         iff(type not in ('CREDIT_NOTE', 'CREDIT_STATEMENT') and contract_id not in (-223, -200, -218), true, false) as is_child_invoice,
         iff(contract_id in (-223, -200), true, false) as is_payment_statement,
         organization_id,
@@ -37,7 +38,8 @@ with invoices as (
         money_received_at,
         organization_payment_terms_id is not null as is_net_payment_terms,
         automation_rule_id,
-        iff(is_parent_invoice, invoice_id, parent_invoice_id) as consolidated_invoice_id
+        iff(is_parent_invoice, invoice_id, parent_invoice_id) as consolidated_invoice_id,
+        shield_shielded_status
     from {{ ref('stg_deel_public__invoice') }}
 ),
 
@@ -73,7 +75,8 @@ pro_rata_calculation as (
 eor_invoice_line_item_check as (
     select
         invoice_id,
-        max(coalesce(type = 'management_fee', false)) as is_management_fee
+        max(coalesce(type = 'management_fee', false)) as is_management_fee,
+        round(sum(case when type = 'management_fee' then total end), 2) as management_fee_amount
     from {{ ref('stg_deel_public__hourly_report') }}
     group by 1
 ),
@@ -314,6 +317,73 @@ child_netx as (
     qualify row_number() over (partition by ci.parent_invoice_id order by netx.dbt_valid_to desc) = 1
 ),
 
+contract_po_number as (
+    select
+        ccf.contract_id,
+        max_by(ccf.value, ccf.created_at) as po_number
+    from {{ ref('stg_deel_public__contract_custom_fields') }} as ccf
+        left join {{ ref('stg_deel_public__custom_fields') }} as cf on ccf.custom_field_id = cf.custom_field_id
+    where cf.name = 'Purchase Order Number'
+    group by 1
+),
+
+one_off_invoice as (
+    select
+        invoice_id,
+        due,
+        type
+    from {{ ref('stg_deel_public__off_cycles') }}
+),
+
+gp_one_off_invoice as (
+    select
+        invoice_id,
+        reason
+    from {{ ref('stg_deel_public__gp_one_off_invoices') }}
+),
+
+service_reports as (
+    select
+        invoice_id,
+        period_id,
+        type
+    from {{ ref('stg_deel_public__service_reports') }}
+),
+
+saas_fee_service_report as (
+    select
+        invoice_id,
+        period_id
+    from service_reports
+    where type = 'saas_per_contract'
+    qualify row_number() over (partition by invoice_id order by period_id desc) = 1
+),
+
+one_off_tool_invoices_service_period as (
+    select
+        i.invoice_id,
+        max(to_date(sr.period_id, 'YYYY-MM')) as one_off_tool_invoice_service_period_date
+    from invoices as i
+        left join service_reports as sr
+            on i.invoice_id = sr.invoice_id
+    where
+        -- contract id for invoices created using the one off tool
+        i.contract_id = -233
+    group by 1
+),
+
+-- this cte introduces billing service data to track Pricing&Billing OKRs
+billing_service as (
+    select
+        invoices.invoice_oid,
+        invoices.billing_type,
+        invoices.cycle_identifier,
+        settings.scope
+    from {{ ref('stg_deel_billing__fee_billing_invoices') }} as invoices
+        left join {{ ref('stg_deel_billing__fee_billing_settings') }} as settings
+            on invoices.fee_billing_setting_id = settings.billing_setting_id
+),
+
 invoice_contract_type_attributes as (
     select
         i.invoice_id,
@@ -398,6 +468,7 @@ invoice_contract_type_attributes as (
         (i.amount / nullif((i.amount + abs(prc.pro_rata)), 0)) as pro_rata_percentage,
         coalesce(eori.invoice_id is not null, false) as is_eor_invoice,
         lic.is_management_fee,
+        lic.management_fee_amount,
         early_payout.early_payout_fee,
         coalesce(alv.is_alviere_transaction, false) as is_alviere_transaction,
         alv.payment_method_custom,
@@ -478,7 +549,52 @@ invoice_contract_type_attributes as (
         pbn.contract_end_date,
         pbn.contract_length_years,
         pbn.installment_year,
-        pbn.installment_period
+        pbn.installment_period,
+        -- Receivable Statuses - mirrors Client front-end, fields used by CSMs
+        case
+            when (
+                i.status = 'processing'
+                or (
+                    i.status = 'pending'
+                    and i.shield_shielded_status = 'processing'
+                )
+            )
+            and i.contract_id > 0
+            and i.amount > 0
+                then 'processing'
+            when
+                i.status = 'pending'
+                and i.shield_shielded_status = 'pending'
+                and i.contract_id > 0
+                and i.amount > 0
+                and (
+                    current_timestamp() <= i.due_date
+                    or i.due_date is null
+                )
+                then 'pending'
+            -- overdue if pending and past due date
+            when
+                i.status = 'pending'
+                and i.shield_shielded_status = 'pending'
+                and i.contract_id > 0
+                and i.amount > 0
+                and current_timestamp() > due_date_netx then 'overdue'
+        end as initial_receivable_status,
+        case
+            when cs.contract_type in ('shield_msa', 'gp_client_agreement') and initial_receivable_status in ('pending', 'overdue') then null
+            when cs.contract_type = 'gp_client_agreement' and initial_receivable_status = 'processing' then null
+            else initial_receivable_status
+        end as receivable_status,
+        coalesce(invoice_po_number.po_number, contract_po_number.po_number) as po_number,
+        gp_one_off_invoice.reason as gp_one_off_invoice_reason,
+        one_off_invoice.invoice_id is not null as is_one_off_invoice,
+        gp_one_off_invoice.invoice_id is not null as is_gp_one_off_invoice,
+        to_date(sfsr.period_id, 'yyyy-mm') as saas_fees_service_report_period,
+        ootisp.one_off_tool_invoice_service_period_date,
+        billing_service.billing_type,
+        billing_service.cycle_identifier as billing_service_cycle_identifier,
+        billing_service.scope as billing_service_scope,
+        billing_service.invoice_oid is not null as is_issued_via_billing_service
 
     from invoices as i
         left join deel_fees_related_contract_id as dfrci
@@ -526,6 +642,21 @@ invoice_contract_type_attributes as (
             on i.invoice_id = dd.parent_invoice_id
         left join child_netx
             on i.invoice_id = child_netx.parent_invoice_id
+        left join contract_po_number
+            on i.contract_id = contract_po_number.contract_id
+        left join {{ ref('stg_deel_public__invoice_data_dumps') }} as invoice_po_number
+            on i.invoice_id = invoice_po_number.invoice_id
+        left join one_off_invoice as one_off_invoice
+            on i.invoice_id = one_off_invoice.invoice_id
+        left join gp_one_off_invoice as gp_one_off_invoice
+            on i.invoice_id = gp_one_off_invoice.invoice_id
+        left join saas_fee_service_report as sfsr
+            on i.invoice_id = sfsr.invoice_id
+        -- one off tool invoice service periods
+        left join one_off_tool_invoices_service_period as ootisp
+            on i.invoice_id = ootisp.invoice_id
+        left join billing_service
+            on i.invoice_oid = billing_service.invoice_oid
 ),
 
 final as (
@@ -552,7 +683,13 @@ final as (
         billing_frequency,
         installment_year,
         installment_period,
-
+        receivable_status,
+        initial_receivable_status,
+        po_number,
+        gp_one_off_invoice_reason,
+        billing_type,
+        billing_service_cycle_identifier,
+        billing_service_scope,
 
         -- Numerics
         pro_rata,
@@ -560,6 +697,7 @@ final as (
         early_payout_fee,
         client_balance_transactions_amount,
         contract_length_years,
+        management_fee_amount,
 
         -- Booleans
         is_eor_invoice,
@@ -569,6 +707,10 @@ final as (
         is_net_payment_terms,
         is_paid_with_correct_amount,
         is_perfectly_paid_parent_invoice,
+        is_one_off_invoice,
+        is_gp_one_off_invoice,
+        is_issued_via_billing_service,
+
 
         -- Dates
         days_since_due_date,
@@ -576,6 +718,9 @@ final as (
         contract_start_date,
         contract_end_date,
         due_date_netx,
+        saas_fees_service_report_period,
+        one_off_tool_invoice_service_period_date,
+
 
         -- Timestamps
         contract_created_at

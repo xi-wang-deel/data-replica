@@ -111,3 +111,44 @@ Invoice paid with correct amount (actual_amount_paid is null)
 {% docs int_invoice_attributes__is_perfectly_paid_parent_invoice %}
 Perfectly paid parent invoice = automated (automation_rule_id > 0 or -202), paid on time (money received at < due_date) and with correct amount (actual_amount_paid is null)
 {% enddocs %}
+
+{% docs int_invoice_attributes__receivable_status %}
+So-called receivable status, based on contract type attached to invoice and initial_receivable_status
+{% enddocs %}
+
+{% docs int_invoice_attributes__initial_receivable_status %}
+First iteration of a receivable status, used in calculating receivable_status
+{% enddocs %}
+
+{% docs int_invoice_attributes__po_number %}
+Invoice Purchase Order (PO) number.
+When null we use the PR number attached to the contract custom fields.
+{% enddocs %}
+
+{% docs int_invoice_attributes__gp_one_off_invoice_reason %}
+The reason for when/if the invoice is a GP one-off invoice
+{% enddocs %}
+
+{% docs int_invoice_attributes__management_fee_amount %}
+Sum of management fee amount for invoice, calculated from invoice line items
+{% enddocs %}
+
+{% docs int_invoice_attributes__is_one_off_invoice %}
+Whether or not the invoice is a one-off (off-cycle) invoice
+{% enddocs %}
+
+{% docs int_invoice_attributes__is_gp_one_off_invoice %}
+Whether or not the invoice is a GP one-off invoice
+{% enddocs %}
+
+{% docs int_invoice_attributes__is_issued_via_billing_service %}
+True if invoice is issued via billing service
+{% enddocs %}
+
+{% docs int_invoice_attributes__saas_fee_service_report_period %}
+Reporting period for SaaS fee service report associated with the invoice
+{% enddocs %}
+
+{% docs int_invoice_attributes__one_off_tool_invoice_service_period_date %}
+Service period for invoices created using the one off invoice tool. `null` otherwise.
+{% enddocs %}

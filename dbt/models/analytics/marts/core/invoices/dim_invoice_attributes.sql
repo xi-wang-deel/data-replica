@@ -26,12 +26,20 @@ with final as (
         product_category,
         invoice_category,
         payment_method_custom,
+        receivable_status,
+        initial_receivable_status,
+        po_number,
+        gp_one_off_invoice_reason,
+        billing_type,
+        billing_service_cycle_identifier,
+        billing_service_scope,
 
         -- Numerics
         pro_rata,
         pro_rata_percentage,
         early_payout_fee,
         client_balance_transactions_amount,
+        management_fee_amount,
 
         -- Booleans
         is_eor_invoice,
@@ -42,11 +50,16 @@ with final as (
         is_paid_with_correct_amount,
         is_perfectly_paid_parent_invoice,
         is_parent_invoice,
+        is_one_off_invoice,
+        is_gp_one_off_invoice,
+        is_issued_via_billing_service,
 
         -- Dates
         days_since_due_date,
         days_paid_before_due,
-        due_date_netx
+        due_date_netx,
+        saas_fees_service_report_period,
+        one_off_tool_invoice_service_period_date
 
         -- Timestamps
 
