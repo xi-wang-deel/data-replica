@@ -25,6 +25,18 @@ models:
         description: |
           {{ doc("int_netsuite_reconciliation_contractor_withdrawals__ns_internal_org_id") }}
 
+      - name: ns_transaction_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_withdrawals__ns_transaction_id") }}
+
+      - name: ns_external_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_withdrawals__ns_external_id") }}
+
+      - name: ns_list_transaction_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_withdrawals__ns_list_transaction_id") }}
+
       - name: ns_journal_entry_id
         description: |
           {{ doc("int_netsuite_reconciliation_contractor_withdrawals__ns_journal_entry_id") }}

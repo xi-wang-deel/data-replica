@@ -16,6 +16,21 @@ with load_netsuite as ( /* ns transactions */
         and reversal_date is null
 ),
 
+netsuite_by_reconciliation as ( /* ns group by reconcilation and transaction */
+    select
+        internal_org_id as ns_internal_org_id,
+        reconciliation_id as ns_reconciliation_id,
+        transaction_date as ns_transaction_date,
+        sum(lc_amount) as ns_amount_lc,
+        round(sum(usd_amount), 2) as ns_amount_usd,
+        array_to_string(array_agg(journal_entry_id), ',') as ns_journal_entry_id,
+        array_to_string(array_agg(transaction_id), ',') as ns_list_transaction_id
+
+    from load_netsuite
+    where reconciliation_id is not null
+    group by all
+),
+
 netsuite_by_invoice as ( /* ns group by invoice_id */
     select
         invoice_id as ns_invoice_id,
@@ -104,6 +119,49 @@ payin_invoice as (
             on b.invoice_id = ns.ns_invoice_id
     where
         b.transaction_subtype = 'pay_in invoice'
+),
+
+payin_deel_advance as (
+    select
+        -- IDs
+        b.transaction_id,
+        b.profile_id,
+        b.invoice_id,
+        ns.ns_journal_entry_id,
+        ns.ns_internal_org_id,
+
+        -- Strings
+        'payin_deel_advance' as source,
+        b.transaction_currency,
+
+        -- Numerics
+        b.amount_local_currency as amount_lc,
+        b.amount_usd,
+        ns.ns_amount_lc,
+        ns.ns_amount_usd,
+        abs(round(b.amount_local_currency - coalesce(ns.ns_amount_lc, 0), 2)) as diff_lc,
+        diff_lc * b.amount_usd / b.amount_local_currency as diff_usd,
+
+        -- Booleans
+        coalesce(b.profile_id = ns.ns_internal_org_id, false) as has_same_profile_id,
+        coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
+        coalesce(ns.ns_transaction_date::date = b.paid_date::date, false) as is_date_match,
+
+        -- Dates
+        ns.ns_transaction_date,
+        b.invoice_paid_date,
+        b.paid_date,
+
+        -- Timestamps
+        b.invoice_paid_at,
+        b.paid_at
+
+        -- Semi-structured data
+
+    from load_contractor_balances as b
+        left join netsuite_by_advance as ns
+            on b.transaction_id = ns.ns_transaction_id
+    where b.transaction_subtype = 'pay_in deel advance'
 ),
 
 payin_deel_advance as (

@@ -23,50 +23,61 @@ netsuite_by_reconciliation as ( /* ns group by reconcilation and transaction */
         transaction_date as ns_transaction_date,
         sum(lc_amount) as ns_amount_lc,
         round(sum(usd_amount), 2) as ns_amount_usd,
-        array_to_string(array_agg(journal_entry_id), ',') as ns_journal_entry_id
+        array_to_string(array_agg(journal_entry_id), ',') as ns_journal_entry_id,
+        array_to_string(array_agg(transaction_id), ',') as ns_list_transaction_id
 
     from load_netsuite
+    where reconciliation_id is not null
     group by all
 ),
 
 netsuite_by_repayment as ( /* ns group by repayment and transaction */
     select
         iff(external_id like 'CLIENT_BALANCE_REFUND%', regexp_substr(external_id, '[0-9]+')::int, null) as ns_repayment_id,
+        external_id as ns_external_id,
         internal_org_id as ns_internal_org_id,
         transaction_id as ns_transaction_id,
         transaction_date as ns_transaction_date,
         sum(lc_amount) as ns_amount_lc,
         round(sum(usd_amount), 2) as ns_amount_usd,
-        array_to_string(array_agg(journal_entry_id), ',') as ns_journal_entry_id
+        array_to_string(array_agg(journal_entry_id), ',') as ns_journal_entry_id,
+        array_to_string(array_agg(transaction_id), ',') as ns_list_transaction_id
 
     from load_netsuite
+    where external_id like 'CLIENT_BALANCE_REFUND:%'
     group by all
 ),
 
 netsuite_by_payout_fee as ( /* ns group by early payout fee id and transaction */
     select
         iff(external_id like 'EARLY_PAYOUT_FEE%', regexp_substr(external_id, '[0-9]+')::int, null) as ns_payout_fee_id,
+        external_id as ns_external_id,
         internal_org_id as ns_internal_org_id,
         transaction_id as ns_transaction_id,
         transaction_date as ns_transaction_date,
         sum(lc_amount) as ns_amount_lc,
         round(sum(usd_amount), 2) as ns_amount_usd,
-        array_to_string(array_agg(journal_entry_id), ',') as ns_journal_entry_id
+        array_to_string(array_agg(journal_entry_id), ',') as ns_journal_entry_id,
+        array_to_string(array_agg(transaction_id), ',') as ns_list_transaction_id
 
     from load_netsuite
+    where external_id like 'EARLY_PAYOUT_FEE:%'
     group by all
 ),
 
 netsuite_by_advance_repayment as ( /* ns group by early payout fee id and transaction */
     select
         iff(external_id like 'ADVANCE_REPAYMENT%', regexp_substr(external_id, '[0-9]+')::int, null) as ns_advance_repayment_id,
+        external_id as ns_external_id,
         internal_org_id as ns_internal_org_id,
         transaction_date as ns_transaction_date,
         sum(lc_amount) as ns_amount_lc,
         round(sum(usd_amount), 2) as ns_amount_usd,
-        array_to_string(array_agg(journal_entry_id), ',') as ns_journal_entry_id
+        array_to_string(array_agg(journal_entry_id), ',') as ns_journal_entry_id,
+        array_to_string(array_agg(transaction_id), ',') as ns_list_transaction_id
 
     from load_netsuite
+    where external_id like 'ADVANCE_REPAYMENT:%'
     group by all
 ),
 
@@ -115,6 +126,10 @@ payout_withdrawals as (  /* source: payout_withdrawals -  contractor withdrawals
         b.tms_reconciliation_id,
         ns.ns_journal_entry_id,
         ns.ns_internal_org_id,
+        null as ns_transaction_id,
+        null as ns_transaction_line_id,
+        null as ns_external_id,
+        ns.ns_list_transaction_id,
         null as ns_repayment_id,
         null as ns_payout_fee_id,
         null as ns_advance_repayment_id,
@@ -161,6 +176,10 @@ payout_client_refund as ( /* source: payout_client_refund - refunds joined with 
         b.tms_reconciliation_id,
         ns.ns_journal_entry_id,
         ns.ns_internal_org_id,
+        ns.ns_transaction_id,
+        null as ns_transaction_line_id,
+        ns.ns_external_id,
+        ns.ns_list_transaction_id,
         ns.ns_repayment_id,
         null as ns_payout_fee_id,
         null as ns_advance_repayment_id,
@@ -206,6 +225,10 @@ early_payout_revenue as ( /* source: early_payout_revenues -  */
         b.tms_reconciliation_id,
         ns.ns_journal_entry_id,
         ns.ns_internal_org_id,
+        ns.ns_transaction_id,
+        null as ns_transaction_line_id,
+        ns.ns_external_id,
+        ns.ns_list_transaction_id,
         null as ns_repayment_id,
         ns.ns_payout_fee_id,
         null as ns_advance_repayment_id,
@@ -251,6 +274,10 @@ deel_advance_payout_and_fee as ( /* source: deel_advance_payout_and_fee -  */
         b.tms_reconciliation_id,
         ns.ns_journal_entry_id,
         ns.ns_internal_org_id,
+        null as ns_transaction_id,
+        null as ns_transaction_line_id,
+        ns.ns_external_id,
+        ns.ns_list_transaction_id,
         null as ns_repayment_id,
         null as ns_payout_fee_id,
         ns.ns_advance_repayment_id,
@@ -287,7 +314,7 @@ deel_advance_payout_and_fee as ( /* source: deel_advance_payout_and_fee -  */
             on b.profile_id = ns.ns_internal_org_id and b.transaction_id = ns.ns_advance_repayment_id
 ),
 
-unioned as ( /* union of all logic */
+unioned_platform as ( /* union of all logic */
     select *
     from payout_withdrawals
     union all
@@ -301,12 +328,80 @@ unioned as ( /* union of all logic */
     from deel_advance_payout_and_fee
 ),
 
+netsuite_transaction_in_platform as (
+    select f.value::string as ns_transaction_id
+
+    from unioned_platform as u,
+        lateral flatten(input => split(u.ns_list_transaction_id, ',')) as f
+),
+
+transaction_netsuite_only as (
+    select
+        -- IDs
+        null as transaction_id,
+        null as profile_id,
+        null as tms_reconciliation_id,
+        ns.journal_entry_id as ns_journal_entry_id,
+        ns.internal_org_id as ns_internal_org_id,
+        ns.transaction_id as ns_transaction_id,
+        ns.unique_key as ns_transaction_line_id,
+        ns.external_id as ns_external_id,
+        null as ns_list_transaction_id,
+        iff(ns.external_id like 'CLIENT_BALANCE_REFUND%', regexp_substr(ns.external_id, '[0-9]+')::int, null) as ns_repayment_id,
+        iff(ns.external_id like 'EARLY_PAYOUT_FEE%', regexp_substr(ns.external_id, '[0-9]+')::int, null) as ns_payout_fee_id,
+        iff(ns.external_id like 'ADVANCE_REPAYMENT%', regexp_substr(ns.external_id, '[0-9]+')::int, null) as ns_advance_repayment_id,
+
+
+        -- Strings
+        'netsuite_only' as source,
+        null as transaction_currency,
+
+        -- Numerics
+        null as amount_lc,
+        null as amount_usd,
+        ns.lc_amount as ns_amount_lc,
+        ns.usd_amount as ns_amount_usd,
+        null as diff_lc,
+        null as diff_usd,
+
+        -- Booleans
+        null as has_same_profile_id,
+        null as is_tms_reconciled,
+        null as is_amount_consistent,
+        null as is_date_match,
+
+        -- Dates
+        ns.transaction_date as ns_transaction_date,
+        null as tms_transaction_date,
+
+        -- Timestamps
+        null as paid_at
+
+        -- Semi-structured data
+
+    from load_netsuite as ns
+        left join netsuite_transaction_in_platform as t on ns.transaction_id = t.ns_transaction_id
+    where
+        t.ns_transaction_id is null
+        and ns.usd_amount < 0
+),
+
+unioned_platform_and_netsuite as (
+    select *
+    from unioned_platform
+    union all
+    select *
+    from transaction_netsuite_only
+),
+
 final as ( /* final table */
     select
         -- IDs
         {{ dbt_utils.generate_surrogate_key(['transaction_id',
                                             'tms_reconciliation_id',
                                             'ns_repayment_id',
+                                            'ns_transaction_id',
+                                            'ns_transaction_line_id',
                                             'ns_payout_fee_id',
                                             'ns_advance_repayment_id',
                                             'ns_journal_entry_id',
@@ -316,6 +411,10 @@ final as ( /* final table */
         tms_reconciliation_id,
         ns_journal_entry_id,
         ns_internal_org_id,
+        ns_transaction_id,
+        ns_transaction_line_id,
+        ns_external_id,
+        ns_list_transaction_id,
         ns_repayment_id,
         ns_payout_fee_id,
         ns_advance_repayment_id,
@@ -356,7 +455,7 @@ final as ( /* final table */
 
         -- Semi-structured data
 
-    from unioned
+    from unioned_platform_and_netsuite
 )
 
 select *
