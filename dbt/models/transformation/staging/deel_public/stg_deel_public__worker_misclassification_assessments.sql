@@ -29,6 +29,7 @@ with final as (
         -- Numerics
         version as assessment_version,
         -- Booleans
+        ai_answered as is_ai_answered,
 
         -- Dates
 

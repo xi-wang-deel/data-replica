@@ -16,16 +16,38 @@ with organizations as ( -- get organization and salesforce data
         name as organization_name,
         account_id as sf_account_id,
         owner_id as sf_owner_user_id,
-        sf_main_poc_id
-    from {{ ref('base_organization') }}
+        sf_main_poc_id,
+        count_eor_contracts_active
+    from {{ ref('dim_organization') }}
     where organization_id != 3536 -- filter out internal deel org
 ),
 
-eor_contracts as (
+ic_contracts as (
+    select *
+    from {{ ref('int_contracts') }}
+    where
+        contract_type_main = 'ic'
+        and contract_type_group in ('fixed', 'payg')
+),
 
+eor_contracts as (
     select *
     from {{ ref('int_eor_contracts') }}
+),
 
+misclassification_assessments as (
+    select *
+    from {{ ref('stg_deel_public__worker_misclassification_assessments') }}
+    where
+        is_ai_answered = false
+        and misclassification_assessment_result = 'Employee'
+        and assessment_status = 'COMPLETED'
+),
+
+amplitude_events as (
+    select *
+    from {{ ref('int_amplitude_events') }}
+    where event_type in ('EOR Cost Calculator - Calculate costs', 'EOR Cost Calculator - Employee Cost Calculated')
 ),
 
 signal_1 as (
@@ -42,9 +64,77 @@ signal_1 as (
     group by 1, 2, 3
 ),
 
+signal_2 as (
+    select
+        m.organization_id,
+        'Client got the Employee result from a manual misclassification assessment, but did not create a quote for this worker after 3 days'
+            as signal_name,
+        {{ dbt_utils.generate_surrogate_key(['signal_name']) }} as signal_id,
+        count(distinct eor.hris_profile_id) as unit_ct,
+        listagg(distinct eor.hris_profile_id, ', ') as unit_details
+    from
+        misclassification_assessments as m
+        left join eor_contracts as eor
+            on
+                m.hris_profile_id = eor.hris_profile_id
+                and m.created_at < eor.quote_requested_at
+    where
+        eor.hris_profile_id is null
+        and datediff(day, m.created_at, current_date) = 3
+    group by 1, 2, 3
+),
+
+signal_3 as (
+    select
+        ic.organization_id,
+        'Client has IC with more than 18 months on same contract' as signal_name,
+        {{ dbt_utils.generate_surrogate_key(['signal_name']) }} as signal_id,
+        count(distinct ic.contract_oid) as unit_ct,
+        listagg(distinct ic.contract_oid, ', ') as unit_details
+    from
+        ic_contracts as ic
+        left join organizations as o
+            on
+                ic.organization_id = o.organization_id
+    where
+        dateadd(month, 18, ic.start_date) = current_date
+        and ic.actual_end_date is null
+    group by 1, 2, 3
+),
+
+signal_4 as (
+    select
+        eor.organization_id,
+        'Client used the cost calculator but didn’t create a contract within 2 days' as signal_name,
+        {{ dbt_utils.generate_surrogate_key(['signal_name']) }} as signal_id,
+        count(distinct a.event_uuid) as unit_ct,
+        listagg(distinct a.event_uuid, ', ') as unit_details
+    from
+        amplitude_events as a
+        left join eor_contracts as eor
+            on
+                a.organization_id = eor.organization_id
+                and a.event_at < eor.quote_requested_at
+    where
+        eor.contract_id is null
+        and datediff(day, a.event_at, current_date) = 2
+    group by 1, 2, 3
+),
+
 union_all_signal_results as (
-    select *
-    from signal_1
+    select * from signal_1
+
+    union all
+
+    select * from signal_2
+
+    union all
+
+    select * from signal_3
+
+    union all
+
+    select * from signal_4
 ),
 
 final as (

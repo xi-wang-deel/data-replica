@@ -34,8 +34,18 @@ profiles as (
 eor_signals as (
     select *
     from {{ ref('eor_organization_product_signals') }}
+    where
+        (
+            contains(signal_names, 'Temporary EOR quote requested while client opens entity') -- signal 1, we want to keep all of these
+            or sf_owner_user_id in (
+            '005Vw000003JsvpIAC',
+            '00008S9FYQA00056Q0',
+            '0056Q000008SChaQAG',
+            '005Vw000001PioTIAS'
+            ) -- volunteer reps for the new signals
+        )
     {% if is_incremental() %} --noqa
-        where created_at::date >= (select max(updated_at::date) from {{ this }})
+        and created_at::date >= (select max(updated_at::date) from {{ this }})
     {% endif %}
 ),
 
