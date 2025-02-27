@@ -22,7 +22,7 @@ with logs as ( -- noqa: PRS
         min(case when next_id = 40 then next_status_timestamp end) as employee_provided_bank_details_timestamp_first_attempt,
         max(case when next_id = 40 then next_status_timestamp end) as employee_provided_bank_details_timestamp_last_attempt,
         -- Submitted details approved by Deel
-        max(case when previous_id = 29 and next_id = 32 then next_status_timestamp end) as ex_approved_additonal_info_timestamp,
+        max(case when next_id = 32 then next_status_timestamp end) as ex_approved_additonal_info_timestamp,
         max(case when previous_id = 22 and next_id = 24 then next_status_timestamp end) as ex_approved_payroll_compliance_details_timestamp,
         max(case when previous_id = 18 and next_id = 20 then next_status_timestamp end) as ex_approved_compliance_docs_timestamp,
         max(case when next_id = 16 then next_status_timestamp end) as ex_approved_work_eligibility_details_timestamp,

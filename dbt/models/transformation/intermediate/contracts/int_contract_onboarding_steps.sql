@@ -26,7 +26,7 @@ final as (
             case
                 when
                     eos.name in ('add_bank_details', 'bank_details', 'payroll_and_compliance_info') and eos.status = 'done'
-                    then coalesce(st.created_at, eos.ended_at)
+                    then iff(eor.eor_contract_id is not null, coalesce(eos.ended_at, st.created_at), coalesce(st.created_at, eos.ended_at))
             end
         )
             as bank_details_completed_at,
@@ -46,12 +46,14 @@ final as (
         max(case when eos.name = 'sign_contract' and eos.status = 'done' then coalesce(st.created_at, eos.ended_at) end)
             as sign_contract_completed_at,
         max(case when eos.name in ('sign_up', 'create_employee_account') then eos.status end) as sign_up_status,
-        max(case when eos.name in ('sign_up', 'create_employee_account') and eos.status = 'done' then coalesce(st.created_at, eos.ended_at) end) as sign_up_completed_at,
+        max(case when eos.name in ('sign_up', 'create_employee_account') and eos.status = 'done'
+            then iff(eor.eor_contract_id is not null, coalesce(eos.ended_at, st.created_at), coalesce(st.created_at, eos.ended_at)) end) as sign_up_completed_at,
         max(case when eos.name = 'signing_bonus' then eos.status end) as signing_bonus_status,
         max(case when eos.name = 'signing_bonus' and eos.status = 'done' then coalesce(st.created_at, eos.ended_at) end)
             as signing_bonus_completed_at,
         max(case when eos.name = 'verify_your_identity' then eos.status end) as verify_your_identity_status,
-        max(case when eos.name = 'verify_your_identity' and eos.status = 'done' then coalesce(st.created_at, eos.ended_at) end)
+        max(case when eos.name = 'verify_your_identity' and eos.status = 'done'
+            then iff(eor.eor_contract_id is not null, coalesce(eos.ended_at, st.created_at), coalesce(st.created_at, eos.ended_at)) end)
             as verify_your_identity_completed_at,
         max(case when eos.name = 'sign_your_agreement' then eos.status end) as sign_your_agreement_status,
         max(case when eos.name = 'sign_your_agreement' and eos.status = 'done' then coalesce(st.created_at, eos.ended_at) end)

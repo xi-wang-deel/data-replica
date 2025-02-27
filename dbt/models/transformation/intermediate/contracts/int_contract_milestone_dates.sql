@@ -124,7 +124,6 @@ eor_activation_deactivation as (
         to_timestamp_ntz(least_ignore_nulls(bec.created_at, c.created_at, empc.created_at)) as created_at,
         -- For start date, coalesce: Start Date on Employment Terms, Late Start Date on SOW, and Raw Start Date on SOW
         coalesce(
-            et.start_date,
             convert_timezone(
                 c.timezone,
                 es.late_start_date
@@ -132,8 +131,7 @@ eor_activation_deactivation as (
             convert_timezone(
                 c.timezone,
                 coalesce(es.start_date, bec.start_date)
-            ),
-            c.first_work_date
+            )
         )::date as actual_start_date,
         c.expected_end_date,
         c.actual_end_date,
