@@ -79,3 +79,7 @@ models:
       - name: pro_created_date
         description: |
           {{ doc("stg_salesforce_deel_partner_relationship__created_date") }}
+
+      - name: partner_tier
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__partner_tier") }}

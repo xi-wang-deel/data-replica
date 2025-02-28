@@ -40,6 +40,7 @@ final as (
         pr.partner_attribution_value,
         pr.partner_manager_attribution_value,
         a.account_domain,
+        a.partner_tier,
 
         -- Numerics
         case

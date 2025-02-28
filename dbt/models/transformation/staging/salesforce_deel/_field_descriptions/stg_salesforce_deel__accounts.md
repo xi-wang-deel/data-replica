@@ -392,3 +392,6 @@ Company size as recorded on LinkedIn
 URL of the account's LinkedIn page
 {% enddocs %}
 
+{% docs stg_salesforce_deel_accounts__partner_tier %}
+Tier of the Partner Account. Can be Platinum, Gold, Silver or Bronze
+{% enddocs %}

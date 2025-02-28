@@ -78,6 +78,7 @@ with final as (
         segment_rev_ops_c as segment_rev_ops,
         linked_in_company_size_c as linkedin_company_size,
         linked_in_url_c as linkedin_url,
+        partner_tier_c as partner_tier,
 
         -- Numerics
         initial_mrr_c as account_initial_mrr,

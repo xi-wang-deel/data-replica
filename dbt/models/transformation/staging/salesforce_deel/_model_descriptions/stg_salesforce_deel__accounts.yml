@@ -382,3 +382,7 @@ models:
       - name: linkedin_url
         description: |
           {{ doc("stg_salesforce_deel_accounts__linkedin_url") }}
+
+      - name: partner_tier
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__partner_tier") }}
