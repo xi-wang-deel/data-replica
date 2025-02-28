@@ -1,0 +1,128 @@
+version: 2
+
+models:
+  - name: stg_deel__prp_case_logs
+    config:
+      group: people
+    description: |
+      This staging file is for preparing the people_analytics_raw.google_sheets.prp_case_logs source for downstream data modeling.
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_deel__prp_case_logs__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+          
+      - name: worker_id
+        description: |
+          {{ doc("stg_deel__prp_case_logs__worker_id") }}
+      
+      - name: notice_period_paid
+        description: |
+          {{ doc("stg_deel__prp_case_logs__notice_period_paid") }}
+      
+      - name: start_date
+        description: |
+          {{ doc("stg_deel__prp_case_logs__start_date") }}
+      
+      - name: department_head
+        description: |
+          {{ doc("stg_deel__prp_case_logs__department_head") }}
+      
+      - name: case_details
+        description: |
+          {{ doc("stg_deel__prp_case_logs__case_details") }}
+      
+      - name: name
+        description: |
+          {{ doc("stg_deel__prp_case_logs__name") }}
+      
+      - name: severence
+        description: |
+          {{ doc("stg_deel__prp_case_logs__severence") }}
+      
+      - name: department
+        description: |
+          {{ doc("stg_deel__prp_case_logs__department") }}
+      
+      - name: case_type
+        description: |
+          {{ doc("stg_deel__prp_case_logs__case_type") }}
+      
+      - name: outcome
+        description: |
+          {{ doc("stg_deel__prp_case_logs__outcome") }}
+      
+      - name: worker_type
+        description: |
+          {{ doc("stg_deel__prp_case_logs__worker_type") }}
+      
+      - name: country
+        description: |
+          {{ doc("stg_deel__prp_case_logs__country") }}
+      
+      - name: manager
+        description: |
+          {{ doc("stg_deel__prp_case_logs__manager") }}
+      
+      - name: case_sub_type
+        description: |
+          {{ doc("stg_deel__prp_case_logs__case_sub_type") }}
+      
+      - name: exit_interview_status
+        description: |
+          {{ doc("stg_deel__prp_case_logs__exit_interview_status") }}
+      
+      - name: is_manager
+        description: |
+          {{ doc("stg_deel__prp_case_logs__is_manager") }}
+      
+      - name: prp_case_owner
+        description: |
+          {{ doc("stg_deel__prp_case_logs__prp_case_owner") }}
+      
+      - name: job_title
+        description: |
+          {{ doc("stg_deel__prp_case_logs__job_title") }}
+      
+      - name: prp_closed_date
+        description: |
+          {{ doc("stg_deel__prp_case_logs__prp_closed_date") }}
+      
+      - name: currency
+        description: |
+          {{ doc("stg_deel__prp_case_logs__currency") }}
+      
+      - name: region
+        description: |
+          {{ doc("stg_deel__prp_case_logs__region") }}
+      
+      - name: assigned_hrbp
+        description: |
+          {{ doc("stg_deel__prp_case_logs__assigned_hrbp") }}
+      
+      - name: planned_term_date
+        description: |
+          {{ doc("stg_deel__prp_case_logs__planned_term_date") }}
+      
+      - name: case_status
+        description: |
+          {{ doc("stg_deel__prp_case_logs__case_status") }}
+      
+      - name: intake_date
+        description: |
+          {{ doc("stg_deel__prp_case_logs__intake_date") }}
+      
+      - name: tenure_months
+        description: |
+          {{ doc("stg_deel__prp_case_logs__tenure_months") }}
+      
+      - name: _row
+        description: |
+          {{ doc("stg_deel__prp_case_logs___row") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel__prp_case_logs___fivetran_synced") }}
+      

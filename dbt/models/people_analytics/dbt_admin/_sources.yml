@@ -6,3 +6,5 @@ sources:
     tables:
       - name: country_cost_grid
       - name: department_lookup
+      - name: compensation_data
+      - name: prp_case_logs
