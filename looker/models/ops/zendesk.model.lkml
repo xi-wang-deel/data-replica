@@ -16,10 +16,6 @@ include: "/looker/views/contracts/eor/countries/*/*dim_core_ops_country_owner.vi
 include: "/looker/views/ops/jira/*/*fact_jira_issues.view.lkml"
 include: "/looker/views/ops/jira/*/*fact_jira_slas.view.lkml"
 
-include: "/looker/views/machine_learning/*/*zd_keywords.view.lkml"
-include: "/looker/views/machine_learning/*/*zd_rca_groups.view.lkml"
-
-
 include: "/looker/views/core/*/*dim_organization.view.lkml"
 include: "/looker/views/core/*/*dim_profile.view.lkml"
 
@@ -303,22 +299,6 @@ explore: tickets {
     type: left_outer
     sql_on: ${voice_calls_metrics.ticket_id} = ${tickets.id} ;;
     relationship: one_to_many
-  }
-
-  join: keywords {
-    from: zd_keywords
-    view_label: "NLP Keywords"
-    type: left_outer
-    sql_on: ${keywords.ticket_id} = ${tickets.id} ;;
-    relationship: one_to_one
-  }
-
-  join: rca_groups {
-    from: zd_rca_groups
-    view_label: "Clustering for Auto RCA"
-    type: left_outer
-    sql_on: ${rca_groups.ticket_id} = ${tickets.id} ;;
-    relationship: one_to_one
   }
 
   join: destination_country {

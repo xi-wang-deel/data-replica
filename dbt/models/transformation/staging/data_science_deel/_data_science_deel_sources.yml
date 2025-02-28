@@ -16,8 +16,6 @@ sources:
       - name: fincrime_duplicate_profiles
       - name: fincrime_transaction_monitoring_payments_flagged
       - name: fincrime_transaction_monitoring_withdrawals_flagged
-      - name: zd_keywords
-      - name: zd_rca_groups
       - name: zd_summary
       - name: contract_jobtitle_cleaned
       - name: salary_insights_contracts
