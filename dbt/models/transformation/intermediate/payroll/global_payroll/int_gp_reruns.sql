@@ -21,6 +21,19 @@ with flattened_fields as (
     where ii.payroll_change_reasons[0] is not null --getting payroll cycles with change reasons
 ),
 
+parsing_reasons as (
+    select
+        payroll_event_id,
+        invoice_oid,
+        is_change_charged,
+        payroll_event_version,
+        cycle_change_reason as cycle_change_reason_original,
+        left(cycle_change_reason, charindex('-', cycle_change_reason) - 2) as cycle_change_reason,
+        split_part(substring(cycle_change_reason, len(cycle_change_reason) - charindex('(', reverse(cycle_change_reason)) + 2, 10000), ')', +1)
+            as change_reason_detail
+    from flattened_fields
+),
+
 rerun_pricing_fee as (
     select distinct
         legal_entity_id,
@@ -37,7 +50,9 @@ final as (
         ff.invoice_oid,
 
         -- Strings
+        ff.cycle_change_reason_original,
         ff.cycle_change_reason,
+        ff.change_reason_detail,
         ff.payroll_event_version,
 
         -- Numerics
@@ -49,7 +64,7 @@ final as (
         -- Dates
 
         -- Timestamps
-    from flattened_fields as ff
+    from parsing_reasons as ff
         left join {{ ref('int_payroll_events') }} as pc
             on ff.payroll_event_id = pc.payroll_event_id
         left join rerun_pricing_fee as p

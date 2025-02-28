@@ -42,4 +42,12 @@ models:
 
       - name: payroll_legal_entity_id
         description: |
-          {{ doc("int_gp_reruns__payroll_legal_entity_id") }}          
+          {{ doc("int_gp_reruns__payroll_legal_entity_id") }}
+
+      - name: cycle_change_reason_original
+        description: |
+          {{ doc("int_gp_reruns__cycle_change_reason_original") }}
+
+      - name: change_reason_detail
+        description: |
+          {{ doc("int_gp_reruns__change_reason_detail") }}          

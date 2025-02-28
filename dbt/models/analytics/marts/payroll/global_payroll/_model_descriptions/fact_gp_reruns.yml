@@ -24,6 +24,14 @@ models:
         description: |
           {{ doc("int_gp_reruns__cycle_change_reason") }}
 
+      - name: cycle_change_reason_original
+        description: |
+          {{ doc("int_gp_reruns__cycle_change_reason") }}
+
+      - name: change_reason_detail
+        description: |
+          {{ doc("int_gp_reruns__change_reason_detail") }}
+
       - name: payroll_event_version
         description: |
           {{ doc("int_gp_reruns__payroll_event_version") }}

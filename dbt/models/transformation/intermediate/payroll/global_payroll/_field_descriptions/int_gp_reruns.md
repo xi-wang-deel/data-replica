@@ -34,3 +34,10 @@ The entity ID of the payroll cycle with rerun
 Invoice OID that the rerun was charged
 {% enddocs %}
 
+{% docs int_gp_reruns__cycle_change_reason_original %}
+The unparsed version of the cycle change reason
+{% enddocs %}
+
+{% docs int_gp_reruns__change_reason_detail %}
+The details of why the cycle has been reran
+{% enddocs %}
