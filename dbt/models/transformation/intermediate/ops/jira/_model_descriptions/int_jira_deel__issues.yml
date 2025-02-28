@@ -1541,6 +1541,10 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__customfield_17208_deal_desk_cpq_category") }}
 
+      - name: customfield_19057_cpq_sync_fail_reason
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_19057_cpq_sync_fail_reason") }}
+
       - name: gsc_peo_preferred_go_live_date
         description: |
           {{ doc("int_jira_deel_issues__gsc_peo_preferred_go_live_date") }}

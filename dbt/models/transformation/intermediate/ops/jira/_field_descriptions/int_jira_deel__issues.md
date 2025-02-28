@@ -2251,6 +2251,12 @@ Source: JIRA customfield_17208 -
 Business Owner: abdur.siddiqui@deel.com
 {% enddocs %}
 
+{% docs int_jira_deel_issues__customfield_19057_cpq_sync_fail_reason %}
+COHD Project: CPQ Sync Fail Reason -
+Source: JIRA customfield_19057 -
+Business Owner: oleksandr.shtanoprud@deel.com
+{% enddocs %}
+
 {% docs int_jira_deel_issues__goisd_additional_score_1 %}
 GSC Service Desk: Additional Score 1 - 
 label: Additional Score 1 - 

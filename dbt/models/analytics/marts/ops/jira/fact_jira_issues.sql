@@ -607,6 +607,7 @@ final as (
         issues.customfield_15361_deal_desk_order_form_solved,
         issues.customfield_17175_deal_desk_order_form_category,
         issues.customfield_17208_deal_desk_cpq_category,
+        issues.customfield_19057_cpq_sync_fail_reason,
         issues.customfield_15068_status,
         issues.customfield_15069_poc,
         issues.customfield_15070_metric,

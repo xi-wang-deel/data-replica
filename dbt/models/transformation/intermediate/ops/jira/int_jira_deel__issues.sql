@@ -930,6 +930,7 @@ final as ( -- final to combine all CTEs
         aifhf.customfield_15361_deal_desk_order_form_solved,
         aifhf.customfield_17175_deal_desk_order_form_category,
         aifhf.customfield_17208_deal_desk_cpq_category,
+        aifhf.customfield_19057_cpq_sync_fail_reason,
         -----active_issue_field_history_fields
         aifhf.bug_discovered_on,
         aifhf.manual_redlines_ea_change_required,

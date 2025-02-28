@@ -21,13 +21,21 @@ zd_tickets as (
     from {{ ref('int_zendesk_support_deel__tickets') }}
 ),
 
+zd_users as (
+    select
+        user_id,
+        name,
+        email
+    from {{ ref('int_zendesk_support_deel__users') }}
+),
+
 final as (
     select
         ai_sat_scores.ticket_id,
         ai_sat_scores.deel_ai_conversation_id,
         zd_tickets.csat_owner_agent_id,
 
-        zd_tickets.csat_agent_email,
+        zd_users.email as csat_agent_email,
         ai_sat_scores.customer_sentiment_reasoning,
         ai_sat_scores.agent_communication_reasoning,
         ai_sat_scores.resolution_reasoning,
@@ -49,6 +57,8 @@ final as (
     from ai_sat_scores
         left join zd_tickets
             on ai_sat_scores.ticket_id = zd_tickets.ticket_id
+        left join zd_users
+            on zd_tickets.csat_owner_agent_id = zd_users.user_id
 )
 
 select *
