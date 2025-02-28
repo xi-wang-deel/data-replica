@@ -49,6 +49,7 @@ view: +reconciliation_contractor_payins {
         unique_key,
         transaction_id,
         invoice_id,
+        tms_reconciliation_id,
         profile_id,
         ns_journal_entry_id,
         ns_internal_org_id,
@@ -63,9 +64,11 @@ view: +reconciliation_contractor_payins {
         has_same_profile_id,
         is_amount_consistent,
         is_date_match,
+        is_tms_reconciled,
         paid_date,
         invoice_paid_date,
-        ns_transaction_date
+        ns_transaction_date,
+        tms_transaction_date
     ]
   }
 #}
@@ -83,7 +86,12 @@ view: +reconciliation_contractor_payins {
             and coalesce({% parameter min_date_parameter %} <= ${invoice_paid_date}, true)
             and coalesce({% parameter max_date_parameter %} > ${invoice_paid_date}, true))
           or
-           (${source} in ('payin_deel_advance')
+          (${source} in ('payin_funding_transaction')
+            and ${tms_transaction_date} is not null
+            and coalesce({% parameter min_date_parameter %} <= ${tms_transaction_date}, true)
+            and coalesce({% parameter max_date_parameter %} > ${tms_transaction_date}, true))
+          or
+           (${source} in ('payin_deel_advance', 'pay_in_commission_microverse')
             and ${paid_date} is not null
             and coalesce({% parameter min_date_parameter %} <= ${paid_date}, true)
             and coalesce({% parameter max_date_parameter %} > ${paid_date}, true))) ;;

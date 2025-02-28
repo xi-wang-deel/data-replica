@@ -37,6 +37,12 @@ view: reconciliation_contractor_payins {
     description: "Platform Transaction ID"
   }
 
+  dimension: tms_reconciliation_id {
+    type: string
+    sql: ${TABLE}.tms_reconciliation_id ;;
+    description: "TMS Reconciliation ID"
+  }
+
   dimension: profile_id {
     type: string
     sql: ${TABLE}.profile_id ;;
@@ -77,6 +83,42 @@ view: reconciliation_contractor_payins {
     type: string
     sql: ${TABLE}.match_case_description ;;
     description: "Describes the matching case between platform data and NetSuite data based on date and amount comparisons"
+  }
+
+  dimension: ns_transaction_id {
+    type: string
+    sql: ${TABLE}.ns_transaction_id ;;
+    description: "Netsuite transaction id"
+  }
+
+    dimension: ns_transaction_line_id {
+    type: string
+    sql: ${TABLE}.ns_transaction_line_id ;;
+    description: "Netsuite transaction line id"
+  }
+
+    dimension: ns_external_id {
+    type: string
+    sql: ${TABLE}.ns_external_id ;;
+    description: "Netsuite external id"
+  }
+
+    dimension: ns_list_transaction_id {
+    type: string
+    sql: ${TABLE}.ns_list_transaction_id ;;
+    description: "List of netsuite transaction id"
+  }
+
+    dimension: ns_advance_id {
+    type: string
+    sql: ${TABLE}.ns_advance_id ;;
+    description: "Netsuite advance id"
+  }
+
+    dimension: ns_invoice_paid_to_contractor_id {
+    type: string
+    sql: ${TABLE}.ns_invoice_paid_to_contractor_id ;;
+    description: "Transaction id for types invoice_paid_to_contractor for microserve"
   }
 
   dimension: amount_lc {
@@ -133,6 +175,12 @@ view: reconciliation_contractor_payins {
     description: "Boolean indicating if both ns and platform date are matching."
   }
 
+  dimension: is_tms_reconciled {
+    type: yesno
+    sql: ${TABLE}.is_tms_reconciled ;;
+    description: "Boolean indicating if the transaction is reconciled on tms."
+  }
+
   dimension_group: ns_transaction {
     type: time
     timeframes: [
@@ -175,6 +223,21 @@ view: reconciliation_contractor_payins {
       year
     ]
     sql: ${TABLE}.invoice_paid_at ;;
+    description: "Invoice paid at"
+  }
+
+  dimension_group: tms_transaction {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.tms_transaction_date ;;
     description: "Invoice paid at"
   }
 
