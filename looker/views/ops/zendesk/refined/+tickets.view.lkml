@@ -375,7 +375,6 @@ view: +tickets {
     description: "Enter the threshold for time in days. Please input an integer value."
   }
 
-
 #}
 
 ##################
@@ -2472,16 +2471,72 @@ view: +tickets {
     description: "Median Calendar Hs to complete 'First Reply Time' SLA."
   }
 
+  parameter: frt_sla_time_unit {
+    type: unquoted
+    group_label: "SLAs - FRT"
+    label: "FRT - Time Unit Parameter"
+    allowed_value: { label: "Hour" value: "hour"}
+    allowed_value: { label: "Minute" value: "minute"}
+  }
+
+  measure: first_reply_time_p80 {
+    label: "FRT p80 Calendar Time"
+    group_label: "SLAs - FRT"
+    type: percentile
+    percentile: 80
+    sql: {% if frt_sla_time_unit._parameter_value == "hour" %}
+         ${first_reply_time_calendar_minutes}/60
+       {% else %}
+         ${first_reply_time_calendar_minutes}
+       {% endif %} ;;
+    value_format_name: decimal_2
+    drill_fields: [response_detail3*]
+    description: "80 percentile of time from ticket creation to first public comment from an agent."
+  }
+
+  measure: first_reply_time_p90 {
+    label: "FRT p90 Calendar Time"
+    group_label: "SLAs - FRT"
+    type: percentile
+    percentile: 90
+    sql: {% if frt_sla_time_unit._parameter_value == "hour" %}
+         ${first_reply_time_calendar_minutes}/60
+       {% else %}
+         ${first_reply_time_calendar_minutes}
+       {% endif %} ;;
+    value_format_name: decimal_2
+    drill_fields: [response_detail3*]
+    description: "90 percentile of time from ticket creation to first public comment from an agent."
+  }
+
   measure: first_reply_time_p95 {
-    label: "FRT p95 Calendar Hours"
+    label: "FRT p95 Calendar Time"
     group_label: "SLAs - FRT"
     type: percentile
     percentile: 95
-    sql: ${first_reply_time_calendar_minutes}/60;;
+    sql: {% if frt_sla_time_unit._parameter_value == "hour" %}
+         ${first_reply_time_calendar_minutes}/60
+       {% else %}
+         ${first_reply_time_calendar_minutes}
+       {% endif %} ;;
     value_format_name: decimal_2
-    filters: [is_solved: "Yes"]
     drill_fields: [response_detail3*]
     description: "95 percentile of time from ticket creation to first public comment from an agent."
+  }
+
+  measure: first_reply_time_p99 {
+    label: "FRT p99 Calendar Time"
+    group_label: "SLAs - FRT"
+    type: percentile
+    percentile: 99
+    sql: {% if frt_sla_time_unit._parameter_value == "hour" %}
+         ${first_reply_time_calendar_minutes}/60
+       {% else %}
+         ${first_reply_time_calendar_minutes}
+       {% endif %} ;;
+    value_format_name: decimal_2
+    drill_fields: [response_detail3*]
+    description: "99 percentile of time from ticket creation to first public comment from an agent."
   }
 
   ##### Next Reply Time ########
@@ -2572,6 +2627,74 @@ view: +tickets {
     sql: ${avg_next_reply_time_calendar_minutes}/60 ;;
     drill_fields: [breached_at_detail*]
     description: "Median Calendar Hs to complete 'Next Reply Time' SLA."
+  }
+
+  parameter: nrt_sla_time_unit {
+    type: unquoted
+    group_label: "SLAs - NRT"
+    label: "NRT - Time Unit Parameter"
+    allowed_value: { label: "Hour" value: "hour"}
+    allowed_value: { label: "Minute" value: "minute"}
+  }
+
+  measure: next_reply_time_p80 {
+    label: "NRT p80 Calendar Time"
+    group_label: "SLAs - NRT"
+    type: percentile
+    percentile: 80
+    sql: {% if nrt_sla_time_unit._parameter_value == "hour" %}
+         ${avg_next_reply_time_calendar_minutes}/60
+       {% else %}
+         ${avg_next_reply_time_calendar_minutes}
+       {% endif %} ;;
+    value_format_name: decimal_2
+    drill_fields: [response_detail3*]
+    description: "80 percentile of avg minutes to complete 'next reply time' sla."
+  }
+
+  measure: next_reply_time_p90 {
+    label: "NRT p90 Calendar Time"
+    group_label: "SLAs - NRT"
+    type: percentile
+    percentile: 90
+    sql: {% if nrt_sla_time_unit._parameter_value == "hour" %}
+         ${avg_next_reply_time_calendar_minutes}/60
+       {% else %}
+         ${avg_next_reply_time_calendar_minutes}
+       {% endif %} ;;
+    value_format_name: decimal_2
+    drill_fields: [response_detail3*]
+    description: "90 percentile of avg minutes to complete 'next reply time' sla."
+  }
+
+  measure: next_reply_time_p95 {
+    label: "NRT p95 Calendar Time"
+    group_label: "SLAs - NRT"
+    type: percentile
+    percentile: 95
+    sql: {% if nrt_sla_time_unit._parameter_value == "hour" %}
+         ${avg_next_reply_time_calendar_minutes}/60
+       {% else %}
+         ${avg_next_reply_time_calendar_minutes}
+       {% endif %} ;;
+    value_format_name: decimal_2
+    drill_fields: [response_detail3*]
+    description: "95 percentile of avg minutes to complete 'next reply time' sla."
+  }
+
+  measure: next_reply_time_p99 {
+    label: "NRT p99 Calendar Time"
+    group_label: "SLAs - NRT"
+    type: percentile
+    percentile: 99
+    sql: {% if nrt_sla_time_unit._parameter_value == "hour" %}
+         ${avg_next_reply_time_calendar_minutes}/60
+       {% else %}
+         ${avg_next_reply_time_calendar_minutes}
+       {% endif %} ;;
+    value_format_name: decimal_2
+    drill_fields: [response_detail3*]
+    description: "99 percentile of avg minutes to complete 'next reply time' sla."
   }
 
   ## DEPRECATED
