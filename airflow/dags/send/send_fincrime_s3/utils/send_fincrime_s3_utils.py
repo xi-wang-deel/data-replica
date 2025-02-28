@@ -72,32 +72,6 @@ TABLES_TO_EXPORT = {
         "compression": "None",
         "single_file": True,
     },
-    # These are using a different schema than dbt_s3_unload
-    "admin_panel_sales_crediting_arr": {
-        "s3_path": "external_data/admin_panel/admin_panel_sales_crediting_arr",
-        "file_format": "csv_format",
-        "schema": "dbt_deel_admin_panel",
-    },
-    "admin_panel_sales_crediting_bookings": {
-        "s3_path": "external_data/admin_panel/admin_panel_sales_crediting_bookings",
-        "file_format": "csv_format",
-        "schema": "dbt_deel_admin_panel",
-    },
-    "admin_panel_sales_crediting_new_logos": {
-        "s3_path": "external_data/admin_panel/admin_panel_sales_crediting_new_logos",
-        "file_format": "csv_format",
-        "schema": "dbt_deel_admin_panel",
-    },
-    "admin_panel_sales_crediting_bookings_live": {
-        "s3_path": "external_data/admin_panel/admin_panel_sales_crediting_bookings_live",
-        "file_format": "csv_format",
-        "schema": "dbt_deel_admin_panel",
-    },
-    "admin_panel_sales_crediting_arr_live": {
-        "s3_path": "external_data/admin_panel/admin_panel_sales_crediting_arr_live",
-        "file_format": "csv_format",
-        "schema": "dbt_deel_admin_panel",
-    },
 }
 
 # TODO: Check possibility of sending file compressed. if so, create a new SF Stage.
