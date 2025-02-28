@@ -109,7 +109,9 @@ hr__workers_w_org_structure as (
                 from {{ ref('stg_deel_public__hris_positions') }} as hp
                     left join {{ ref('int_hris_profiles') }} as ihp
                         on hp.hris_profile_id = ihp.hris_profile_oid
-                where hp.hris_team_id is not null
+                where
+                    hp.hris_team_id is not null
+                    and not hp.is_supportive
 
                 union all
 

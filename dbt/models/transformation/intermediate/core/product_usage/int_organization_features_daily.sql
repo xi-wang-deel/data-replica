@@ -1495,7 +1495,7 @@ hr__count_org_structure_usage_30d as (
                     created_at::date as event_date,
                     hris_org_structure_id::varchar as event_id
                 from {{ ref('stg_deel_public__hris_org_structures') }}
-                where org_structure_type != 'DEFAULT'
+                where org_structure_type != 'DEPARTMENT'
 
                 union all
 
@@ -1507,7 +1507,7 @@ hr__count_org_structure_usage_30d as (
                 from {{ ref('stg_deel_public__hris_org_structures') }} as hos
                     inner join {{ ref('stg_deel_public__hris_teams') }} as ht
                         on ht.hris_org_structure_id = hos.hris_org_structure_id
-                where hos.org_structure_type != 'DEFAULT'
+                where hos.org_structure_type != 'DEPARTMENT'
 
                 union all
 
@@ -1552,6 +1552,7 @@ hr__count_org_structure_usage_30d as (
                         on hp.hris_team_id = ht.hris_team_id
                     inner join {{ ref('stg_deel_public__hris_org_structures') }} as hos
                         on ht.hris_org_structure_id = hos.hris_org_structure_id
+                where not hp.is_supportive
 
                 union all
 
