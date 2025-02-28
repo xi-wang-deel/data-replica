@@ -249,8 +249,16 @@ Uses the client_balance_transactions to capture the amount"
     group_label: " Booleans"
     sql: ${TABLE}.is_financial_transaction_duplicated ;;
     description: "Boolean, true if the count of financial_transaction_id > 1
-If true, this typically indicates an error in the TMS reconciliation process          "
+    If true, this typically indicates an error in the TMS reconciliation process          "
   }
+
+  dimension: is_automatically_reconciled {
+    type: yesno
+    group_label: " Booleans"
+    sql: ${TABLE}.is_automatically_reconciled ;;
+    description: "Boolean, true if the payment transaction for that invoice was automatically reconciled (not manually by payment ops)"
+  }
+
 
   dimension_group: created {
     type: time

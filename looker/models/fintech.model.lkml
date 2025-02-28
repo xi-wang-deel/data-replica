@@ -256,6 +256,14 @@ explore: payment_transactions {
     relationship: many_to_one
     sql_on: ${invoices.recipient_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
   }
+  join: invoice_payments_allocation {
+    from: invoice_payments_allocation
+    view_label: "Invoice Payment Allocation"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${payment_transactions.payment_transaction_id} = ${invoice_payments_allocation.payments_transaction_id}
+    and ${invoice_payments_transactions.invoice_id} = ${invoice_payments_allocation.invoice_id};;
+  }
 }
 
 explore: withdrawal_notifications {
