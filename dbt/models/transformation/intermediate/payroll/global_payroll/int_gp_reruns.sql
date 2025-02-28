@@ -27,8 +27,12 @@ parsing_reasons as (
         invoice_oid,
         is_change_charged,
         payroll_event_version,
+        -- keeping original reason for auditing purpose
         cycle_change_reason as cycle_change_reason_original,
-        left(cycle_change_reason, charindex('-', cycle_change_reason) - 2) as cycle_change_reason,
+        case
+            when cycle_change_reason ilike '%-%' then left(cycle_change_reason, charindex('-', cycle_change_reason) - 2)
+            else cycle_change_reason
+        end as cycle_change_reason,
         split_part(substring(cycle_change_reason, len(cycle_change_reason) - charindex('(', reverse(cycle_change_reason)) + 2, 10000), ')', +1)
             as change_reason_detail
     from flattened_fields
@@ -52,7 +56,10 @@ final as (
         -- Strings
         ff.cycle_change_reason_original,
         ff.cycle_change_reason,
-        ff.change_reason_detail,
+        case
+            when ff.change_reason_detail = '' then null
+            else ff.change_reason_detail
+        end as change_reason_detail,
         ff.payroll_event_version,
 
         -- Numerics
