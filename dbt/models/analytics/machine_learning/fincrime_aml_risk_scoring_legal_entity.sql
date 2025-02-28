@@ -8,49 +8,38 @@
 ) }}
 
 -- Define the Weights of the scores
-{% set weight_legal_entity_registration_country_risk = 2 %}
-{% set weight_legal_entity_operation_country_risk = 2 %}
-{% set weight_recently_incrorporated = 1 %}
-{% set weight_ubo_citizenship_country = 2 %}
-{% set weight_active_products = 5 %}
-{% set weight_adverse_media = 2 %}
-{% set weight_active_monitoring = 2 %}
-{% set weight_client_payments_per_contract = 2 %}
-{% set weight_high_risk_industry = 2 %}
+{% set weight_ubo_citizenship_country = 0.1 %}
+{% set weight_co_citizenship_country = 0.1 %}
+{% set weight_used_products = 0.15 %}
+{% set weight_industry = 0.2 %}
+{% set weight_registration_country = 0.15 %}
+{% set weight_operation_country = 0.15 %}
+{% set weight_recently_incrorporated = 0.1 %}
 
 -- Define the scoring column names
 {%
-    set organization =
-    [
-        "score_ubo_citizenship_country",
-        "score_active_products",
-        "score_adverse_media",
-        "score_active_monitoring",
-        "score_high_risk_industry"
-    ]
-%}
-
-{%
     set legal_entity =
     [
-        "score_legal_entity_registration_country_risk",
-        "score_legal_entity_operation_country_risk",
+        "score_used_products",
+        "score_industry",
+        "score_registration_country",
+        "score_operation_country",
         "score_recently_incrorporated"
     ]
 %}
 
 {%
-    set client =
+    set staff =
     [
-        "score_client_payments_per_contract"
+        "score_ubo_citizenship_country",
+        "score_co_citizenship_country"
     ]
 %}
 
 {%
     set scoring_columns =
-            organization +
             legal_entity +
-            client
+            staff
 %}
 
 {% set columns_string = scoring_columns | join(', ') %}
@@ -59,19 +48,18 @@
 
 with signals as (
     select
+        cdd_core_id,
         organization_id,
         legal_entity_id,
         -- weight * score
-        {{ weight_legal_entity_registration_country_risk }} * (case when legal_entity_registration_country_risk = 0 then 0 else 2 * legal_entity_registration_country_risk - 1 end) as score_legal_entity_registration_country_risk, -- transform 0,1,2,3 to 0,1,3,5
-        {{ weight_legal_entity_operation_country_risk }} * (case when legal_entity_operation_country_risk = 0 then 0 else 2 * legal_entity_operation_country_risk - 1 end) as score_legal_entity_operation_country_risk, -- transform 0,1,2,3 to 0,1,3,5
-        {{ weight_recently_incrorporated }} * (case when is_recently_incrorporated = true then 5 else 1 end) as score_recently_incrorporated,
-        {{ weight_ubo_citizenship_country }} * (case when max_ubo_citizenship_country_level = 0 then 0 else 2 * max_ubo_citizenship_country_level - 1 end) as score_ubo_citizenship_country, -- transform 0,1,2,3 to 0,1,3,5
-        {{ weight_active_products }} * greatest(gp_active, ic_active, eor_active, peo_active) as score_active_products,
-        {{ weight_adverse_media }} * (case when had_adverse_media_last_month = true then 5 else 1 end) as score_adverse_media,
-        {{ weight_active_monitoring }} * (case when number_of_monitor_flags > 0 then 5 else 1 end) as score_active_monitoring,
-        {{ weight_client_payments_per_contract }}
-        * (case when max_client_payments_per_contract_ratio > 0 then 5 else 1 end) as score_client_payments_per_contract,
-        {{ weight_high_risk_industry }} * (case when high_risk_industry = true then 5 else 1 end) as score_high_risk_industry
+        ({{ weight_registration_country }} * (case when legal_entity_registration_country_risk = 0 then 0 else 2 * legal_entity_registration_country_risk - 1 end)) as score_registration_country, -- transform 0,1,2,3 to 0,1,3,5
+        ({{ weight_operation_country }} * (case when legal_entity_operation_country_risk = 0 then 0 else 2 * legal_entity_operation_country_risk - 1 end)) as score_operation_country, -- transform 0,1,2,3 to 0,1,3,5
+        ({{ weight_recently_incrorporated }} * (case when entity_age > 3 then 1 when entity_age between 1 and 3 then 3 else 5 end))
+            as score_recently_incrorporated,
+        ({{ weight_ubo_citizenship_country }} * (case when max_owner_risk = 0 then 0 else 2 * max_owner_risk - 1 end)) as score_ubo_citizenship_country, -- transform 0,1,2,3 to 0,1,3,5
+        ({{ weight_co_citizenship_country }} * (case when max_controlling_officer_risk = 0 then 0 else 2 * max_controlling_officer_risk - 1 end)) as score_co_citizenship_country, -- transform 0,1,2,3 to 0,1,3,5
+        ({{ weight_used_products }} * greatest(gp_active, ic_active, eor_active, peo_active, usp_active)) as score_used_products,
+        ({{ weight_industry }} * (case when high_risk_industry = true then 5 else 1 end)) as score_industry
     from
         {{ ref('aml_legal_entity_risk_scoring_features') }}
 )
@@ -79,12 +67,10 @@ with signals as (
 -- All information to be present in table - represents the risk scoring
 select
     -- Information
+    cdd_core_id,
     legal_entity_id,
     organization_id,
     {{ columns_string }},
-    {{ normalized_sum_of_columns(organization, 'organization_normalized_risk_score') }},
-    {{ normalized_sum_of_columns(legal_entity, 'legal_entity_normalized_risk_score') }},
-    {{ normalized_sum_of_columns(client, 'client_normalized_risk_score') }},
     {{ normalized_sum_of_columns(scoring_columns, 'normalized_risk_score') }},
     {{ columns_sum }} as risk_score
 from
