@@ -439,10 +439,9 @@ explore: overdue_invoices {
     sql_on: ${overdue_invoices.organization_id} = ${credit_control_organization_documents.organization_id} ;;
   }
   join: dim_contracts {
-    view_label: ""
+    view_label: "Contracts Details"
     relationship: many_to_many
     sql_on: ${overdue_invoices.organization_id} = ${dim_contracts.organization_id} ;;
-    fields: []
   }
   join: fact_payment_requests {
     view_label: "Blocked EOR Payments"
@@ -458,6 +457,19 @@ explore: overdue_invoices {
       fact_payment_requests.count_request_ids,
       fact_payment_requests.count_packages
     ]
+  }
+  join: credit_control_tags {
+    view_label: "Credit Control Tags"
+    relationship: one_to_many
+    sql_on: ${dim_organization.organization_id} = ${credit_control_tags.organization_id} ;;
+  }
+
+  join: dim_eor_contracts {
+    from: dim_eor_contracts
+    view_label: "EOR Contracts Details"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${dim_contracts.contract_oid} = ${dim_eor_contracts.contract_oid} ;;
   }
 }
 

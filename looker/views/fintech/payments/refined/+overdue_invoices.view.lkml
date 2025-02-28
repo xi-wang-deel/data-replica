@@ -149,11 +149,29 @@ view: +overdue_invoices {
     drill_fields: [detail*]
   }
 
+  measure: total_amount_ovedue_now_usd {
+    group_label: "1) Total Amounts"
+    type: sum
+    sql: ${amount_usd} ;;
+    value_format_name: usd
+    filters: [is_overdue_now: "yes"]
+    description: "The sum of amount USD overdue now."
+    drill_fields: [detail*]
+  }
+
   measure: count_overdue_invoices {
     group_label: "2) Total Counts"
     type: count_distinct
     sql: ${invoice_id} ;;
     description: "The number of overdue invoices"
+    drill_fields: [detail*]
+  }
+
+  measure: count_overdue_now_invoices {
+    group_label: "2) Total Counts"
+    type: count_distinct
+    sql: ${invoice_id} ;;
+    description: "The number of overdue now invoices"
     drill_fields: [detail*]
   }
 
