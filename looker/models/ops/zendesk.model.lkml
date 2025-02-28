@@ -198,7 +198,7 @@ explore: tickets {
   }
 
   join: satisfaction_rating {
-   view_label: "CSAT - Satisfaction Rating"
+   view_label: "1 - CSAT - Satisfaction Rating"
     type: left_outer
     sql_on: ${satisfaction_rating.ticket_id} = ${tickets.id} ;;
     relationship: one_to_one
@@ -339,6 +339,13 @@ explore: tickets {
       dim_contracts.contract_type,
       dim_contracts.is_active_now
     ]
+  }
+
+
+  join: zendesk_support_deel__agent_ai_sat_score {
+    view_label: "2 - AI SAT Score"
+    relationship: one_to_one
+    sql_on: ${tickets.id} = ${zendesk_support_deel__agent_ai_sat_score.ticket_id} ;;
   }
 }
 
