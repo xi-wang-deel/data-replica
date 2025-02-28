@@ -127,6 +127,13 @@ explore: new_business_attribution {
           AND ${new_business_attribution.utm_campaign} = ${marketing_ads.campaign_join_key}
           AND lower(${new_business_attribution.utm_content}) = ${marketing_ads.ad_name};;
   }
+
+  join: dim_country {
+    view_label: "Opportunity Owner Geo"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${new_business_attribution.country_code} = ${dim_country.alpha_2} ;;
+  }
 }
 
 explore: acquisition_marketing_performance_product_daily {
@@ -432,6 +439,13 @@ explore: salesforce_prospects {
     from: salesforce_users
     relationship: many_to_one
     sql_on: ${salesforce_accounts.account_owner_id_current} = ${prospect_account_owner_current.user_id} ;;
+  }
+
+   join: tmp_marketing_campaigns {
+    relationship: many_to_one
+    sql_on: lower(${salesforce_prospects.marketing_program}) = lower(${tmp_marketing_campaigns.marketing_program})
+          and lower(${salesforce_prospects.utm_source}) = lower(${tmp_marketing_campaigns.utm_source})
+          and lower(${salesforce_prospects.utm_campaign}) = lower(${tmp_marketing_campaigns.campaign_join_key});;
   }
 }
 

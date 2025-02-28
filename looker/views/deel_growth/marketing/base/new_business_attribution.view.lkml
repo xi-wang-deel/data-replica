@@ -184,6 +184,24 @@ view: new_business_attribution {
     description: "Primary Product code based on the opportunity's line items"
   }
 
+  dimension: country_code {
+    hidden: yes
+    type: string
+    sql: ${TABLE}.country_code ;;
+  }
+
+  dimension: opportunity_owner_country_name {
+    hidden: yes
+    type: string
+    sql: ${dim_country.country} ;;
+  }
+
+  dimension: opportunity_owner_region_tier {
+    type: string
+    hidden: yes
+    sql: ${dim_country.region_tier} ;;
+  }
+
   dimension: qualifying_source_category {
     type: string
     sql: ${TABLE}.qualifying_source_category ;;
@@ -226,45 +244,74 @@ view: new_business_attribution {
 
   dimension_group: touched {
     type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
+    timeframes: [raw, time, day_of_week, date, week, month, quarter, year]
     sql: ${TABLE}.touched_at ;;
     description: "The time the user was influenced by the campaign in question"
   }
 
   dimension_group: sales_qualified {
     type: time
-    timeframes: [
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
+    timeframes: [date, day_of_week, week, month, quarter, year]
     sql: ${TABLE}.sales_qualified_date ;;
     description: "Timestamp when the opportunity becomes sales qualified"
   }
 
   dimension_group: opportunity_won {
     type: time
-    timeframes: [
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
+    timeframes: [date, week, month, quarter, year]
     sql: ${TABLE}.opportunity_won_date ;;
     description: "Timestamp when the opportunity is closed won"
   }
 
+#parameters{
+  parameter: period_component {
+    group_label: "Parameters"
+    description: "Selection of granularity of date from day to quarter"
+    type: string
+    allowed_value: {label: "Date" value: "Date"}
+    allowed_value: {label: "Week" value: "Week"}
+    allowed_value: {label: "Month" value: "Month"}
+    allowed_value: {label: "Quarter" value: "Quarter"}
+    default_value: "Month"
+  }
+
+  parameter: geo_component {
+    group_label: "Parameters"
+    description: "Selection of geo breakdown"
+    type: string
+    allowed_value: {label: "Deel Region" value: "deel_region"}
+    allowed_value: {label: "Sub Region" value: "sub_region"}
+    allowed_value: {label: "Region Tier" value: "region_tier"}
+    allowed_value: {label: "Country" value: "country"}
+    default_value: "Deel Region"
+  }
+
+  parameter: utm_component {
+    group_label: "Parameters"
+    description: "Selection of granularity of utm parameters"
+    type: string
+    allowed_value: {label: "Marketing Program" value: "marketing_program"}
+    allowed_value: {label: "Traffic Source" value: "traffic_souce"}
+    default_value: "Marketing Program"
+  }
+
+
+#date dimensions {
+  dimension: mtd_flag_touched_date  {
+    group_label: "Date Flags"
+    label: "Flag: Is MTD (Touched Date)"
+    type: yesno
+    sql: date_part('day', current_timestamp) >= date_part('day', ${TABLE}.touched_at)  ;;
+  }
+
+  dimension: weekday_flag_touched_date  {
+    group_label: "Date Flags"
+    label: "Flag: Is Weekday (Touched Date)"
+    type: yesno
+    sql: ${touched_day_of_week} not in ('Saturday','Sunday');;
+  }
+
+#dynamic dimensions {
 dimension: d_touched_date {
     type: date
     group_label: "Dynamic Dimension"
@@ -304,17 +351,28 @@ dimension: d_touched_date {
       end ;;
   }
 
-#parameters{
-  parameter: period_component {
-    group_label: "Parameters"
-    description: "Selection of granularity of date from day to quarter"
-    type: string
-    allowed_value: {label: "Date" value: "Date"}
-    allowed_value: {label: "Week" value: "Week"}
-    allowed_value: {label: "Month" value: "Month"}
-    allowed_value: {label: "Quarter" value: "Quarter"}
-    default_value: "Month"
+  dimension: dynamic_geo_component {
+    group_label: "Dynamic Dimension"
+    description: "Dynamic Geo grouping. It will be updated with Geo Component parameter (Deel Region / Sub Region / Region Tier / Country)."
+    sql:
+      case
+        when {% parameter geo_component %} = 'deel_region' then ${opportunity_owner_region}
+        when {% parameter geo_component %} = 'sub_region' then ${opportunity_owner_sub_region}
+        when {% parameter geo_component %} = 'region_tier' then ${opportunity_owner_region_tier}
+        when {% parameter geo_component %} = 'country' then ${opportunity_owner_country_name}
+      end ;;
   }
+
+  dimension: dynamic_utm_component {
+    group_label: "Dynamic Dimension"
+    description: "Dynamic UTM grouping. It will be updated with UTM Component parameter (Marketing Program / Traffic Source)."
+    sql:
+      case
+        when {% parameter utm_component %} = 'marketing_program' then ${marketing_program}
+        when {% parameter utm_component %} = 'traffic_source' then ${utm_source}
+      end ;;
+  }
+
 
 ##################
 #----MEASURES----#

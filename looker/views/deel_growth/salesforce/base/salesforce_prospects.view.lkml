@@ -86,6 +86,24 @@ view: salesforce_prospects {
     sql: ${TABLE}."PROSPECT_COUNTRY_NAME" ;;
   }
 
+  dimension: prospect_region_tier {
+    type: string
+    hidden: yes
+    sql: ${dim_country.region_tier} ;;
+  }
+
+  dimension: prospect_subregion {
+    type: string
+    hidden: yes
+    sql: ${dim_country.subregion} ;;
+  }
+
+  dimension: prospect_deel_region {
+    type: string
+    hidden: yes
+    sql: ${dim_country.deel_region} ;;
+  }
+
   dimension: hubspot_id {
     group_label: "IDs"
     type: number
@@ -316,78 +334,34 @@ view: salesforce_prospects {
 
   dimension_group: prospect_created {
     type: time
-    timeframes: [
-      raw,
-      time,
-      hour_of_day,
-      date,
-      day_of_week,
-      day_of_month,
-      week,
-      month,
-      quarter,
-      year
-    ]
+    timeframes: [raw, time, hour_of_day, date, day_of_week, day_of_month, week, month, quarter, year]
     sql: ${TABLE}."PROSPECT_CREATED_AT" ;;
   }
 
   dimension_group: lead_created {
     hidden: yes
     type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      day_of_month,
-      week,
-      month,
-      quarter,
-      year
-    ]
+    timeframes: [raw, time, date, day_of_month, week, month, quarter, year]
     sql: CAST(${TABLE}."LEAD_CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: contact_created {
     hidden: yes
     type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      day_of_month,
-      week,
-      month,
-      quarter,
-      year
-    ]
+    timeframes: [raw, time, date, day_of_month, week, month, quarter, year]
     sql: CAST(${TABLE}."CONTACT_CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: marketing_qualified {
     type: time
     hidden: yes
-    timeframes: [
-      raw,
-      time,
-      date,
-      day_of_month,
-      week,
-      month,
-      quarter,
-      year
-    ]
+    timeframes: [raw, time, date, day_of_month, week, month, quarter, year]
     sql: CAST(${TABLE}."MARKETING_QUALIFIED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: sales_ready {
     type: time
-    timeframes: [
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
+    timeframes: [date, week, month, quarter, year]
     convert_tz: no
     datatype: date
     sql: ${TABLE}."SALES_READY_DATE" ;;
@@ -395,28 +369,13 @@ view: salesforce_prospects {
 
   dimension_group: sales_working {
     type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      day_of_month,
-      week,
-      month,
-      quarter,
-      year
-    ]
+    timeframes: [raw, time, date, day_of_month, week, month, quarter, year]
     sql: CAST(${TABLE}."SALES_WORKING_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: first_demo_occurred {
     type: time
-    timeframes: [
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
+    timeframes: [date, week, month, quarter, year]
     convert_tz: no
     datatype: date
     sql: ${TABLE}."FIRST_DEMO_OCCURRED_DATE" ;;
@@ -424,13 +383,7 @@ view: salesforce_prospects {
 
   dimension_group: last_activity {
     type: time
-    timeframes: [
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
+    timeframes: [date, week, month, quarter, year]
     convert_tz: no
     datatype: date
     sql: ${TABLE}."LAST_ACTIVITY_DATE" ;;
@@ -439,32 +392,14 @@ view: salesforce_prospects {
   dimension_group: nurtured {
     type: time
     hidden: yes
-    timeframes: [
-      raw,
-      time,
-      date,
-      day_of_month,
-      week,
-      month,
-      quarter,
-      year
-    ]
+    timeframes: [raw, time, date, day_of_month, week, month, quarter, year]
     sql: CAST(${TABLE}."NURTURED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: opportunity_created {
     description: "The time the prospect's furthest advanced opportunity was created"
     type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      day_of_month,
-      week,
-      month,
-      quarter,
-      year
-    ]
+    timeframes: [raw, time, date, day_of_month, week, month, quarter, year]
     sql: CAST(${TABLE}."OPPORTUNITY_CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
@@ -472,14 +407,7 @@ view: salesforce_prospects {
     description: "The time the prospect's furthest advanced opportunity reached Sales Qualified status, if it did"
     hidden: yes
     type: time
-    timeframes: [
-      date,
-      day_of_month,
-      week,
-      month,
-      quarter,
-      year
-    ]
+    timeframes: [date, day_of_month, week, month, quarter, year]
     sql: CAST(${TABLE}."SALES_QUALIFIED_DATE" AS TIMESTAMP_NTZ) ;;
   }
 
@@ -487,14 +415,7 @@ view: salesforce_prospects {
     description: "The date when the prospect's furthest advanced opportunity was closed"
     hidden: yes
     type: time
-    timeframes: [
-      date,
-      day_of_month,
-      week,
-      month,
-      quarter,
-      year
-    ]
+    timeframes: [date,day_of_month,week,month,quarter,year]
     sql: CAST(${TABLE}."OPPORTUNITY_CLOSE_DATE" AS TIMESTAMP_NTZ) ;;
   }
 
@@ -502,16 +423,7 @@ view: salesforce_prospects {
     description: "The first time an opportunity of the prospect was Closed Won"
     hidden: yes
     type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      day_of_month,
-      week,
-      month,
-      quarter,
-      year
-    ]
+    timeframes: [raw,time,date,day_of_month,week,month,quarter,year]
     sql: CAST(${TABLE}."CLOSED_WON_DATE" AS TIMESTAMP_NTZ) ;;
   }
 
@@ -543,6 +455,24 @@ view: salesforce_prospects {
     type: yesno
     hidden: yes
     sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', CAST(${TABLE}."FIRST_DEMO_OCCURRED_DATE" AS TIMESTAMP_NTZ) )  ;;
+  }
+
+  ################
+  #--Date Dimensions--#
+  ################
+
+  dimension: mtd_flag_prospect_created_date  {
+    group_label: "Date Flags"
+    label: "Flag: Is MTD (Prospect Created Date)"
+    type: yesno
+    sql: date_part('day', current_timestamp) >= date_part('day', ${TABLE}.prospect_created_at)  ;;
+  }
+
+  dimension: weekday_flag_prospect_created_date  {
+    group_label: "Date Flags"
+    label: "Flag: Is Weekday (Prospect Created Date)"
+    type: yesno
+    sql: ${prospect_created_day_of_week} not in ('Saturday','Sunday');;
   }
 
   ##########################
@@ -606,6 +536,27 @@ view: salesforce_prospects {
       end ;;
   }
 
+  dimension: dynamic_geo_component {
+    group_label: "Dynamic Dimension"
+    description: "Dynamic Geo grouping. It will be updated with Geo Component parameter (Deel Region / Sub Region / Region Tier / Country)."
+    sql:
+      case
+        when {% parameter geo_component %} = 'deel_region' then ${prospect_deel_region}
+        when {% parameter geo_component %} = 'sub_region' then ${prospect_subregion}
+        when {% parameter geo_component %} = 'region_tier' then ${prospect_region_tier}
+        when {% parameter geo_component %} = 'country' then ${prospect_country_name}
+      end ;;
+  }
+
+  dimension: dynamic_utm_component {
+    group_label: "Dynamic Dimension"
+    description: "Dynamic UTM grouping. It will be updated with UTM Component parameter (Marketing Program / Traffic Source)."
+    sql:
+      case
+        when {% parameter utm_component %} = 'marketing_program' then ${marketing_program}
+        when {% parameter utm_component %} = 'traffic_source' then ${utm_source}
+      end ;;
+  }
 
 
   ################
@@ -918,6 +869,27 @@ view: salesforce_prospects {
     allowed_value: {label: "Quarter" value: "Quarter"}
   }
 
+  parameter: geo_component {
+    group_label: "Parameters"
+    description: "Selection of geo breakdown"
+    type: string
+    allowed_value: {label: "Deel Region" value: "deel_region"}
+    allowed_value: {label: "Sub Region" value: "sub_region"}
+    allowed_value: {label: "Region Tier" value: "region_tier"}
+    allowed_value: {label: "Country" value: "country"}
+    default_value: "Deel Region"
+  }
+
+  parameter: utm_component {
+    group_label: "Parameters"
+    description: "Selection of granularity of utm parameters"
+    type: string
+    allowed_value: {label: "Marketing Program" value: "marketing_program"}
+    allowed_value: {label: "Traffic Source" value: "traffic_souce"}
+    default_value: "Marketing Program"
+  }
+
+
   ############################
   #--FUNNEL STEPS DATE DIFF--#
   ############################
@@ -988,7 +960,8 @@ view: salesforce_prospects {
       prospect_country_name,
       prospect_status,
       prospect_status_details,
-      prospect_sdr_owner_id
+      prospect_sdr_owner_id,
+      is_won
     ]
   }
 }

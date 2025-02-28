@@ -64,6 +64,7 @@ explore: deel_invoicing_line_item {
     # view_label: "External Client Becomes SF Lead"
     # hiding to keep the explore clean
     view_label: ""
+    fields: [salesforce_prospects.prospect_dims*]
     type: left_outer
     relationship: many_to_many
     sql_on: lower(${deel_invoicing_invoice.recipient_name}) = lower(${salesforce_prospects.prospect_company})
@@ -86,6 +87,7 @@ explore: deel_invoicing_line_item {
     # view_label: "External Client Interacted With Deel Marketing Tools After Receiving The Invoice (But Not a Deel Client yet)"
     # hiding to keep the explore clean
     view_label: ""
+    fields: [marketing_interaction.prospect_dims*]
     type: left_outer
     relationship: many_to_many
     sql_on: lower(${deel_invoicing_invoice.recipient_name}) = lower(${salesforce_prospects.prospect_company})
