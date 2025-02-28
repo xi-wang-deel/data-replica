@@ -10,9 +10,9 @@ view: fact_deel_it_collection_requests {
 
 #{
 
-## Owner:'PETE_OWLETT' ;;
+## Owner:'Alcan' ;;
 ## Created date:10/23/24;;
-## Updated date:10/23/24;;
+## Updated date:02/28/25;;
 ## Description:'Collection requests from us or our customers. When an item needs to be collected from the user a collection request is issue. The CS team then liaise with the user to return the items, with managed escalations for missing items or non responsive end users.';;
 
 #}
@@ -231,13 +231,31 @@ view: fact_deel_it_collection_requests {
 
   dimension: was_completed {
     type: yesno
+    group_label: "Status"
     sql: ${TABLE}.was_completed ;;
     description: "Whether the collection was completed"
   }
 
-  dimension: collection_shipment_booked_on {
+  dimension: was_escalated {
     type: yesno
+    group_label: "Status"
+    sql: ${TABLE}.was_escalated;;
+    description: "Whether the collection was escalated"
+  }
+
+  dimension_group: collection_shipment_booked_on {
+    type: time
+    label: "Collection Shipment Booked "
     group_label: "Shipment"
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
     sql: ${TABLE}.collection_shipment_booked_on ;;
     description: "Date the shipment was booked by CS"
   }
