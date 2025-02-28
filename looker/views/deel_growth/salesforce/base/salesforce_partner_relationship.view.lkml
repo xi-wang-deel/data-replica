@@ -135,6 +135,12 @@ view: salesforce_partner_relationship {
     description: "Field used to measure the attribution revenue for a partner manager. It's used for managing partner crediting"
   }
 
+  dimension: partner_tier {
+    type: string
+    sql: ${TABLE}.partner_tier ;;
+    description: "Tier of the Partner Account. Can be Platinum, Gold, Silver or Bronze"
+  }
+
   dimension_group: created_date {
     hidden: yes
     type: time
