@@ -1,0 +1,397 @@
+-- rpt_cs_onboarding_readiness.sql
+
+{{ config(
+    materialized = 'table',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = 'success',
+    tags = ['daily'],
+) }}
+
+with
+
+contracts as (
+    select distinct
+        organization_id,
+        lower(contract_type_main) as contract_type,
+        is_shielded,
+        created_at::date as contract_creation_date,
+        start_date::date as contract_start_date
+
+    from
+        {{ ref('dim_contracts') }}
+
+    where
+        lower(contract_type_main) in ('eor', 'ic')
+),
+
+cso_enriched as (
+    select distinct
+        cso.unique_key,
+        cso.organization_id,
+        lower(bo.account_owner_segment) as ao_segment,
+        cso.success_plan_id,
+        cso.entity_id,
+        lower(cso.product) as success_plan_product,
+        lower(cso.success_plan_type) as success_plan_type,
+        coalesce(
+            success_plan_product = 'gp'
+            and (
+                (
+                    cso.sales_expected_first_pay_cycle_quantity > 30
+                    and ao_segment in ('mm', 'smb')
+                )
+                or ao_segment = 'ent'
+            ),
+            false
+        ) as is_specialized_gp,
+        lower(cso.success_plan_status) as success_plan_status,
+        bgdsp.shield_opportunity_line_item_id_gc as cor_opportunity_line_item_id,
+        bgdsp.eor_opportunity_line_item_id_gc as eor_opportunity_line_item_id,
+        bgdsp.gp_opportunity_line_item_id_gc as gp_opportunity_line_item_id,
+        bgdsp.ic_opportunity_line_item_id_gc as ic_opportunity_line_item_id,
+        bgdsp.peo_opportunity_line_item_id_gc as peo_opportunity_line_item_id,
+        bgdsp.usp_opportunity_line_item_id_gc as usp_opportunity_line_item_id,
+        case
+            when lower(cso.product) in ('cor', 'shield')
+                then bgdsp.shield_opportunity_line_item_id_gc
+            when lower(cso.product) = 'core'
+                then coalesce(
+                    bgdsp.shield_opportunity_line_item_id_gc,
+                    bgdsp.eor_opportunity_line_item_id_gc,
+                    bgdsp.ic_opportunity_line_item_id_gc
+                )
+            when lower(cso.product) = 'eor'
+                then bgdsp.eor_opportunity_line_item_id_gc
+            when lower(cso.product) = 'gp'
+                then bgdsp.gp_opportunity_line_item_id_gc
+            when lower(cso.product) = 'ic'
+                then bgdsp.ic_opportunity_line_item_id_gc
+            when lower(cso.product) = 'peo'
+                then bgdsp.peo_opportunity_line_item_id_gc
+            when lower(cso.product) = 'usp'
+                then bgdsp.usp_opportunity_line_item_id_gc
+        end as opportunity_line_item_id,
+        coalesce(soli.opportunity_id, cso.sf_opportunity_id) as opportunity_id,
+        bgdsp.onboarding_project_id_gc as onboarding_project_id,
+        so.onboarding_date,
+        cso.created_date as success_plan_created_date,
+        cso.start_date as success_plan_start_date,
+        so.order_form_signed_date,
+        soli.order_form_start_date,
+        cso.sales_expected_go_live_date,
+        cso.current_expected_go_live_date,
+        cso.due_date as success_plan_due_date,
+        cso.actual_go_live_date_corrected,
+        dsaoe.gp_upload_documents_step_at::date as gp_upload_documents_step_date,
+        --dsaoe.usp_upload_documents_step_at::date as usp_upload_documents_step_date,
+        min(c1.contract_creation_date) as min_cor_contract_creation_date,
+        min(case when date_trunc(month,c1.contract_creation_date) = date_trunc(month,cso.sales_expected_go_live_date) then c1.contract_creation_date end) as min_cor_contract_creation_date_within_first_cycle,
+        min(c2.contract_creation_date) as min_eor_contract_creation_date,
+        min(case when date_trunc(month,c2.contract_creation_date) = date_trunc(month,cso.sales_expected_go_live_date) then c2.contract_creation_date end) as min_eor_contract_creation_date_within_first_cycle,
+        min(c3.contract_creation_date) as min_ic_contract_creation_date,
+        min(case when date_trunc(month,c3.contract_creation_date) = date_trunc(month,cso.sales_expected_go_live_date) then c3.contract_creation_date end) as min_ic_contract_creation_date_within_first_cycle,
+        min(c4.contract_creation_date) as min_core_contract_creation_date,
+        min(case when date_trunc(month,c4.contract_creation_date) = date_trunc(month,cso.sales_expected_go_live_date) then c4.contract_creation_date end) as min_core_contract_creation_date_within_first_cycle,
+
+    from
+        {{ ref('cs_onboarding') }} as cso
+        inner join {{ ref('base_organization') }} as bo
+            on cso.organization_id = bo.organization_id
+        inner join {{ ref('base_gainsight_deel__success_plan') }} as bgdsp
+            on cso.success_plan_id = bgdsp.gsid
+        left join {{ ref('salesforce_opportunity_line_items') }} as soli
+            on opportunity_line_item_id = soli.line_item_id
+        left join {{ ref('salesforce_opportunities') }} as so
+            on coalesce(soli.opportunity_id, cso.sf_opportunity_id) = so.opportunity_id
+        left join {{ ref('dim_signup_and_onboarding_entities') }} as dsaoe
+            on cso.entity_id = dsaoe.legal_entity_id
+        -- In order to assess whether a certain contract is within the SP scope, we ensure that it starts in the same month as the sales expected go live date
+        left join contracts as c1
+            on
+                cso.organization_id = c1.organization_id
+                and c1.contract_type = 'ic'
+                and c1.is_shielded
+                and date_trunc(month, c1.contract_start_date) = date_trunc(month, cso.sales_expected_go_live_date)
+        left join contracts as c2
+            on
+                cso.organization_id = c2.organization_id
+                and c2.contract_type = 'eor'
+                and date_trunc(month, c2.contract_start_date) >= date_trunc(month, cso.sales_expected_go_live_date)
+        left join contracts as c3
+            on
+                cso.organization_id = c3.organization_id
+                and c3.contract_type = 'ic'
+                and not c3.is_shielded
+                and date_trunc(month, c3.contract_start_date) >= date_trunc(month, cso.sales_expected_go_live_date)
+        left join contracts as c4
+            on
+                cso.organization_id = c4.organization_id
+                and c4.contract_type in ('eor', 'ic')
+                and date_trunc(month, c4.contract_start_date) >= date_trunc(month, cso.sales_expected_go_live_date)
+
+    where
+        -- List of products to be included in the report
+        lower(cso.product) in ('cor', 'core', 'eor', 'gp', 'ic', 'peo', 'shield', 'usp')
+        -- Eliminate manual SPs
+        and cso.sf_opportunity_id is not null
+        -- Eliminate legacy SPs
+        and cso.created_date >= '2024-10-01'
+
+    group by
+        all
+),
+
+csoe_enhanced as (
+    select
+        unique_key,
+        organization_id,
+        ao_segment,
+        success_plan_id,
+        entity_id,
+        success_plan_product,
+        success_plan_type,
+        is_specialized_gp,
+        success_plan_status,
+        cor_opportunity_line_item_id,
+        eor_opportunity_line_item_id,
+        gp_opportunity_line_item_id,
+        ic_opportunity_line_item_id,
+        peo_opportunity_line_item_id,
+        usp_opportunity_line_item_id,
+        opportunity_line_item_id,
+        opportunity_id,
+        onboarding_project_id,
+        onboarding_date,
+        success_plan_created_date,
+        success_plan_start_date,
+        case
+            when success_plan_product in ('cor', 'shield')
+                then min_cor_contract_creation_date
+            when success_plan_product = 'core'
+                then coalesce(min_cor_contract_creation_date, min_eor_contract_creation_date, min_ic_contract_creation_date)
+            when success_plan_product = 'eor'
+                then min_eor_contract_creation_date
+            when success_plan_product = 'gp'
+                then gp_upload_documents_step_date
+            when success_plan_product = 'ic'
+                then min_ic_contract_creation_date
+        -- The reference field for PEO should be the OBM Assignment Date in Salesforce Onboarding Project - to be replaced whenever possible
+            when success_plan_product = 'peo' 
+                then success_plan_created_date
+        -- Pending reference field for USP
+        end as client_ready_date,
+        case
+            when success_plan_product in ('cor', 'core', 'eor', 'ic', 'shield')
+                then dateadd(day, -5, sales_expected_go_live_date)
+            when success_plan_product = 'gp'
+                then iff(
+                    is_specialized_gp,
+                    dateadd(day, -40, sales_expected_go_live_date),
+                    dateadd(day, -10, sales_expected_go_live_date)
+                )
+            when success_plan_product = 'peo'
+                then dateadd(day, -30, sales_expected_go_live_date)
+            when success_plan_product = 'usp'
+                then dateadd(day, -15, sales_expected_go_live_date)
+        end as client_ready_deadline_date_sales_gld,
+        case
+            when success_plan_product in ('cor', 'core', 'eor', 'ic', 'shield')
+                then dateadd(day, -5, current_expected_go_live_date)
+            when success_plan_product = 'gp'
+                then iff(
+                    is_specialized_gp,
+                    dateadd(day, -40, current_expected_go_live_date),
+                    dateadd(day, -10, current_expected_go_live_date)
+                )
+            when success_plan_product = 'peo'
+                then dateadd(day, -30, current_expected_go_live_date)
+            when success_plan_product = 'usp'
+                then dateadd(day, -15, current_expected_go_live_date)
+        end as client_ready_deadline_date_current_gld,
+        order_form_signed_date,
+        order_form_start_date,
+        sales_expected_go_live_date,
+        current_expected_go_live_date,
+        success_plan_due_date,
+        actual_go_live_date_corrected,
+        gp_upload_documents_step_date,
+        coalesce(
+            (
+                success_plan_product != 'gp'
+                or entity_id is not null
+            )
+            and (
+                actual_go_live_date_corrected is null
+                or client_ready_date is not null
+            )
+            and sales_expected_go_live_date is not null,
+            false
+        ) as is_data_complete,
+        case
+            when is_data_complete then 'data is complete'
+            when not is_data_complete then
+                case
+                    when
+                        (
+                            success_plan_product = 'gp'
+                            and entity_id is not null
+                        )
+                        and (
+                            actual_go_live_date_corrected is not null
+                            and client_ready_date is null
+                        )
+                        and sales_expected_go_live_date is null
+                        then 'missing gp entity | missing client ready date | missing sales expected go live date'
+                    when
+                        (
+                            success_plan_product = 'gp'
+                            and entity_id is not null
+                        )
+                        and (
+                            actual_go_live_date_corrected is not null
+                            and client_ready_date is null
+                        )
+                        and sales_expected_go_live_date is not null
+                        then 'missing gp entity | missing client ready date'
+                    when
+                        (
+                            success_plan_product = 'gp'
+                            and entity_id is null
+                        )
+                        and (
+                            actual_go_live_date_corrected is null
+                            or client_ready_date is not null
+                        )
+                        and sales_expected_go_live_date is null
+                        then 'missing gp entity | missing sales expected go live date'
+                    when
+                        (
+                            success_plan_product != 'gp'
+                            or entity_id is not null
+                        )
+                        and (
+                            actual_go_live_date_corrected is not null
+                            and client_ready_date is null
+                        )
+                        and sales_expected_go_live_date is null
+                        then 'missing client ready date | missing sales expected go live date'
+                    when
+                        (
+                            success_plan_product = 'gp'
+                            and entity_id is null
+                        )
+                        and (
+                            actual_go_live_date_corrected is null
+                            or client_ready_date is not null
+                        )
+                        and sales_expected_go_live_date is not null
+                        then 'missing gp entity'
+                    when
+                        (
+                            success_plan_product != 'gp'
+                            or entity_id is not null
+                        )
+                        and (
+                            actual_go_live_date_corrected is not null
+                            and client_ready_date is null
+                        )
+                        and sales_expected_go_live_date is not null
+                        then 'missing client ready date'
+                    when
+                        (
+                            success_plan_product != 'gp'
+                            or entity_id is not null
+                        )
+                        and (
+                            actual_go_live_date_corrected is null
+                            or client_ready_date is not null
+                        )
+                        and sales_expected_go_live_date is null
+                        then 'missing sales expected go live date'
+                end
+        end as missing_data_details,
+        coalesce(
+            (
+                actual_go_live_date_corrected > sales_expected_go_live_date
+                or (
+                    actual_go_live_date_corrected is null
+                    and current_date() > sales_expected_go_live_date
+                )
+            ),
+            false
+        ) as is_onboarding_delayed,
+        coalesce(
+            client_ready_date > client_ready_deadline_date_sales_gld,
+            false
+        ) as is_client_readiness_delay_sales_gld,
+        coalesce(
+            client_ready_date > client_ready_deadline_date_current_gld,
+            false
+        ) as is_client_readiness_delay_current_gld,
+        coalesce(
+            onboarding_date < order_form_signed_date
+            and onboarding_date is not null
+            and order_form_signed_date is not null,
+            false
+        ) as is_onboarding_before_order_form
+
+
+    from
+        cso_enriched
+),
+
+final as (
+    select
+        -- IDs --
+        unique_key,
+        organization_id,
+        success_plan_id,
+        entity_id,
+        cor_opportunity_line_item_id,
+        eor_opportunity_line_item_id,
+        gp_opportunity_line_item_id,
+        ic_opportunity_line_item_id,
+        peo_opportunity_line_item_id,
+        usp_opportunity_line_item_id,
+        opportunity_line_item_id,
+        opportunity_id,
+        onboarding_project_id,
+
+        -- Strings --
+        ao_segment,
+        success_plan_product,
+        success_plan_type,
+        success_plan_status,
+        missing_data_details,
+
+        -- Dates --
+        onboarding_date,
+        success_plan_created_date,
+        success_plan_start_date,
+        client_ready_date,
+        client_ready_deadline_date_sales_gld,
+        client_ready_deadline_date_current_gld,
+        order_form_signed_date,
+        order_form_start_date,
+        sales_expected_go_live_date,
+        current_expected_go_live_date,
+        success_plan_due_date,
+        actual_go_live_date_corrected,
+        gp_upload_documents_step_date,
+
+        -- Booleans --
+        is_specialized_gp,
+        is_data_complete,
+        is_onboarding_delayed,
+        is_client_readiness_delay_sales_gld,
+        is_client_readiness_delay_current_gld,
+        is_onboarding_before_order_form
+
+    from
+        csoe_enhanced
+)
+
+select *
+
+from
+    final

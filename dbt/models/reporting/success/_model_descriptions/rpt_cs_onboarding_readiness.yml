@@ -1,0 +1,163 @@
+version: 2
+
+models:
+  - name: rpt_cs_onboarding_readiness
+    description: |
+      Data Owner: Gonçalo Rebelo, GTM Analytics
+
+      This report is ingested into looker as an explore. 
+      It is used to provide data on success plans, and ultimately understand at what point were the clients actually ready to onboard. 
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("rpt_cs_onboarding_readiness__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_gainsight_deel__company__organization_id") }}
+
+      - name: success_plan_id
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__success_plan_id") }}
+      
+      - name: entity_id
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__entity_id") }}
+
+      - name: cor_opportunity_line_item_id
+        description: |
+          {{ doc("rpt_cs_onboarding_readiness__cor_opportunity_line_item_id") }}
+
+      - name: eor_opportunity_line_item_id
+        description: |
+          {{ doc("rpt_cs_onboarding_readiness__eor_opportunity_line_item_id") }}
+
+      - name: gp_opportunity_line_item_id
+        description: |
+          {{ doc("rpt_cs_onboarding_readiness__gp_opportunity_line_item_id") }}
+
+      - name: ic_opportunity_line_item_id
+        description: |
+          {{ doc("rpt_cs_onboarding_readiness__ic_opportunity_line_item_id") }}
+
+      - name: peo_opportunity_line_item_id
+        description: |
+          {{ doc("rpt_cs_onboarding_readiness__peo_opportunity_line_item_id") }}
+
+      - name: usp_opportunity_line_item_id
+        description: |
+          {{ doc("rpt_cs_onboarding_readiness__usp_opportunity_line_item_id") }}
+
+      - name: opportunity_line_item_id
+        description: |
+          {{ doc("rpt_cs_onboarding_readiness__opportunity_line_item_id") }}
+
+      - name: opportunity_id
+        description: |
+          {{ doc("rpt_cs_onboarding_readiness__opportunity_line_item_id") }}
+
+      - name: onboarding_project_id
+        description: |
+          {{ doc("rpt_cs_onboarding_readiness__onboarding_project_id") }}
+
+      - name: ao_segment
+        description: |
+          {{ doc("int_organization_salesforce__account_owner_segment") }}
+
+      - name: success_plan_product
+        description: |
+          {{ doc("int_gainsight_success_plan_by_product__product") }}
+
+      - name: success_plan_type
+        description: |
+          {{ doc("stg_gainsight_deel__da_picklist__picklist_name") }}
+
+      - name: success_plan_status
+        description: |
+          {{ doc("stg_gainsight_deel__da_picklist__picklist_name") }}
+
+      - name: missing_data_details
+        description: |
+          {{ doc("rpt_cs_onboarding_readiness__missing_data_details") }}
+
+      - name: onboarding_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__onboarding_date") }}
+
+      - name: success_plan_created_date
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__created_date") }}
+
+      - name: success_plan_start_date
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__start_date") }}
+
+      - name: client_ready_date
+        description: |
+          {{ doc("rpt_cs_onboarding_readiness__client_ready_date") }}
+
+      - name: client_ready_deadline_date_sales_gld
+        description: |
+          {{ doc("rpt_cs_onboarding_readiness__client_ready_deadline_date_sales_gld") }}
+
+      - name: client_ready_deadline_date_current_gld
+        description: |
+          {{ doc("rpt_cs_onboarding_readiness__client_ready_deadline_date_current_gld") }}
+          
+      - name: order_form_signed_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__order_form_signed_date") }}
+
+      - name: order_form_start_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__order_form_start_date") }}
+
+      - name: sales_expected_go_live_date 
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__sales_expected_go_live_date") }}
+
+      - name: current_expected_go_live_date
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__current_expected_go_live_date") }}
+
+      - name: success_plan_due_date
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__due_date") }}
+
+      - name: actual_go_live_date_corrected
+        description: |
+          {{ doc("cs_onboarding__actual_go_live_date_corrected") }}
+
+      - name: gp_upload_documents_step_date
+        description: |
+          {{ doc("int_entity_onboarding_pivoted__gp_upload_documents_step_at") }}
+
+      - name: is_specialized_gp
+        description: |
+          {{ doc("rpt_cs_onboarding_readiness__is_specialized_gp") }}
+
+      - name: is_data_complete
+        description: |
+          {{ doc("rpt_cs_onboarding_readiness__is_data_complete") }}
+
+      - name: is_onboarding_delayed
+        description: |
+          {{ doc("rpt_cs_onboarding_readiness__is_data_complete") }}
+
+      - name: is_client_readiness_delay_sales_gld
+        description: |
+          {{ doc("rpt_cs_onboarding_readiness__is_client_readiness_delay_sales_gld") }}
+      
+      - name: is_client_readiness_delay_current_gld
+        description: |
+          {{ doc("rpt_cs_onboarding_readiness__is_client_readiness_delay_current_gld") }}
+
+      - name: is_onboarding_before_order_form
+        description: |
+          {{ doc("rpt_cs_onboarding_readiness__is_onboarding_before_order_form") }}
+
+      
