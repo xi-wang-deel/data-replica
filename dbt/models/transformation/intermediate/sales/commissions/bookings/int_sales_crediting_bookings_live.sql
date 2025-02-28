@@ -94,14 +94,14 @@ final as (
         end as crediting_owner_id,
 
         -- credit info
-        year_1,
-        year_2,
-        year_3,
-        year_4,
-        year_5,
-        total_commitment_usd,
-        prior_commitment_usd,
-        incremental_commitment_usd,
+        round(year_1, 8) as year_1, -- Round to 8 as it's required downstream
+        round(year_2, 8) as year_2,
+        round(year_3, 8) as year_3,
+        round(year_4, 8) as year_4,
+        round(year_5, 8) as year_5,
+        round(total_commitment_usd, 8) as total_commitment_usd,
+        round(prior_commitment_usd, 8) as prior_commitment_usd,
+        round(incremental_commitment_usd, 8) as incremental_commitment_usd,
         case
             when crediting_owner_type = 'CORE' and is_credited and is_monthly_in_arrears then signed_date
             when crediting_owner_type = 'CORE' and is_credited then first_payment_date
