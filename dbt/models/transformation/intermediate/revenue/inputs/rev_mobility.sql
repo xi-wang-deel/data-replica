@@ -64,7 +64,7 @@ reports_as_streams as (
                 type in ('other', 'additional_fee')
                 and source = 'hourly_reports' and description in ('extra management fee for local payment', 'management fee')
                 then 'mobility_monthly_fee'
-            when type = 'mobility_monthly_fee' then type
+            when type in ('mobility_monthly_fee', 'eor_visa_management_fee') then type
         end as mobility_type,
         type as report_type,
         fx_rate,
@@ -194,7 +194,7 @@ final as (
         contract_id,
         organization_id,
         case
-            when mobility_type = 'mobility_monthly_fee' then 38
+            when mobility_type in ('mobility_monthly_fee', 'eor_visa_management_fee') then 38
             when mobility_type = 'mobility_services' then 144
         end as revenue_stream_id,
 

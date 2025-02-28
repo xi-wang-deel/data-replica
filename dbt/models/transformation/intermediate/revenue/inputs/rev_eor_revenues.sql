@@ -1,5 +1,4 @@
 -- rev_eor_revenues.sql
-
 {{ config(
     materialized = 'table',
     schema = 'revenue',

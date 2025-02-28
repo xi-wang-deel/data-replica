@@ -105,9 +105,21 @@ eor_invoices as (
             sr.type = 'local_collection_fee'
             and lower(sr.description) in ('local payment service')
         ) as has_local_collection_line_item,
-        sum(iff(
-            sr.type = 'eor_management_fee', coalesce(eor_pf.amount, ib.eor_monthly_fee / fx_rate_from_invoice), 0
-        ))
+        sum(
+        --previously than Feb25, we needed to rely on platform fees and invoice billing CTEs to capture the eor management fee correctly
+        --once they were merged with mobility monthly fees. Starting on Feb25, the split was made directly on service reports, so then
+        --we can use the service report amount once we have no results on platform fees and invoice billing CTEs
+            case
+                when
+                    sr.type = 'eor_management_fee'
+                    and date_trunc('month', invoice_issued_at) < '2025-02-01' then coalesce(eor_pf.amount, ib.eor_monthly_fee) / fx_rate_from_invoice
+                when
+                    sr.type = 'eor_management_fee'
+                    and date_trunc('month', invoice_issued_at) >= '2025-02-01'
+                    then coalesce(eor_pf.amount, ib.eor_monthly_fee, sr.amount) / fx_rate_from_invoice
+                else 0
+            end
+        )
         + sum(
             iff(
                 sr.type in ('other', 'additional_fee')
