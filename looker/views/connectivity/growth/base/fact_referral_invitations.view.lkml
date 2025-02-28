@@ -192,46 +192,109 @@ view: fact_referral_invitations {
     description: "Indicates whether the invitee dismissed the referral eligibility popup."
   }
 
-  dimension: qualify_date {
-    type: date
-    sql: ${TABLE}.qualify_date ;;
-    description: "Date when the referral invitation is done."
-  }
-
-  dimension: claim_date {
-    type: date
+  dimension_group: claim_date {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
     sql: ${TABLE}.claim_date ;;
     description: "Date when the referral reward was claimed."
   }
 
-  dimension: expire_date {
-    type: date
+  dimension_group: expire_date {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
     sql: ${TABLE}.expire_date ;;
     description: "Date when the referral invite expires."
   }
 
-  dimension: invalid_date {
-    type: date
+  dimension_group: invalid_date {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
     sql: ${TABLE}.invalid_date ;;
     description: "Date when the referral was marked as invalid."
   }
 
-  dimension: signup_date {
-    type: date
+  dimension_group: signup_date {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
     sql: ${TABLE}.signup_date ;;
     description: "Date when the invitee signed up."
   }
 
-  dimension: gift_issue_date {
-    type: date
+  dimension_group: demo_date {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.demo_date ;;
+    description: "Date when the invitee attended a demo."
+  }
+
+  dimension_group: gift_issue_date {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
     sql: ${TABLE}.gift_issue_date ;;
     description: "Date when the gift reward was issued."
   }
 
-  dimension: demo_date {
-    type: date
-    sql: ${TABLE}.demo_date ;;
-    description: "Date when the invitee attended a demo."
+  dimension_group: qualify_date {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.qualify_date ;;
+    description: "Date when the referral invitation is done.."
   }
 
   dimension_group: notified_at {
