@@ -401,9 +401,9 @@ final as (
     select
         wi.*,
         case
-            when wi.worker_start_date > current_date then 'Future Start'
-            when wi.worker_start_date <= current_date and coalesce(t.termination_end_date > current_date, true) then 'Active'
-        else 'Terminated'
+            when wi.worker_start_date > current_date then 'future start'
+            when wi.worker_start_date <= current_date and coalesce(t.termination_end_date > current_date, true) then 'active'
+            else 'terminated'
         end as worker_status,
         sd.slack_user_id,
         case
