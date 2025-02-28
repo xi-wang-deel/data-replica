@@ -84,11 +84,23 @@ view: fact_gp_reruns {
     description: "The driver of the rerun. E.g, Deel Driven vs Client Driven"
   }
 
+  dimension: cycle_change_reason_original {
+    type: string
+    sql: ${TABLE}.cycle_change_reason_original ;;
+    description: "The original unparsed reason for change (rerun) in the cycle"
+  }
+
+  dimension: change_reason_detail {
+    type: string
+    sql: ${TABLE}.change_reason_detail ;;
+    description: "The details of why the cycle has been reran"
+  }
+
   measure: count_rerun {
     type: count_distinct
     sql:  ${unique_key} ;;
     description: "count the numbers of distinct rerun"
-    drill_fields: [payroll_event_id, dim_gp_entities.legal_entity_name, payroll_legal_entity_id, payroll_event_version, cycle_change_reason, rerun_driver, is_change_charged, global_rerun_fee_flat]
+    drill_fields: [payroll_event_id, dim_gp_entities.legal_entity_name, payroll_legal_entity_id, payroll_event_version, cycle_change_reason, change_reason_detail, rerun_driver, is_change_charged, global_rerun_fee_flat]
   }
 
 
