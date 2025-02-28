@@ -27,12 +27,6 @@ with workers_info as ( --DONE
         wi.legal_middle_name,
         wi.legal_last_name,
         wi.worker_status as detailed_status,
-        case
-            when wi.worker_status in ('pending_invite', 'onboarding_overdue', 'active', 'offboarding') then 'active'
-            when wi.worker_status in ('draft', 'invited', 'onboarding', 'onboarding_at_risk', 'onboarded', 'quote_requires_changes') then 'onboarding'
-            when wi.worker_status in ('inactive') then 'terminated'
-            else wi.worker_status
-        end as worker_status,
         wi.work_email,
         wi.personal_email,
         wi.phone_number,
@@ -398,7 +392,7 @@ recruiting_department_mapping as ( -- Gets the HC planning group that the recrui
         trim(split_part(os.department_route, '/', -1)) as final_layer,
         hc.hc_planning_group
     from org_structure as os
-        left join {{ ref ('hc_planning_grouping')}} as hc
+        left join {{ ref ('hc_planning_grouping') }} as hc
             on final_layer = hc.department_route_final_layer
 ),
 
@@ -406,6 +400,11 @@ recruiting_department_mapping as ( -- Gets the HC planning group that the recrui
 final as (
     select
         wi.*,
+        case
+            when wi.worker_start_date > current_date then 'Future Start'
+            when wi.worker_start_date <= current_date and coalesce(t.termination_end_date > current_date, true) then 'Active'
+        else 'Terminated'
+        end as worker_status,
         sd.slack_user_id,
         case
             when co.country_name = 'The United States of America' then 'United States'

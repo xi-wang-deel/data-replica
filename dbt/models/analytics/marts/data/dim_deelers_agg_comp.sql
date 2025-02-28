@@ -15,7 +15,9 @@ with base as (
         department_tier_2,
         department_tier_3,
         sum(total_active_workers) as headcount,
-        sum(total_worker_cost_usd_estimated) as worker_cost_usd
+        sum(total_worker_cost_usd_estimated) as worker_cost_usd,
+        sum(total_hired_workers) as starters,
+        sum(total_terminated_workers) as terminated_workers,
     from {{ ref('fact_workers_monthly_activity') }}
     group by
         base_month,
@@ -31,6 +33,8 @@ final as (
         department_tier_2,
         department_tier_3,
         headcount,
+        starters,
+        terminated_workers,
         case when headcount < 5 then 0 else worker_cost_usd end as worker_cost_usd
     from base
 )

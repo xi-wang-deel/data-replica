@@ -19,7 +19,7 @@ models:
         description: |
           {{ doc('fact_workers_monthly_activity__base_month') }}
 
-      - name: total_worker_cost_usd_estimated
+      - name: worker_cost_usd
         description: |
           {{ doc('fact_workers_monthly_activity__total_worker_cost_usd_estimated') }}
 
@@ -30,3 +30,15 @@ models:
       - name: department_tier_3
         description: |
           {{ doc('dim_deel_employees_hris__department_tier_3') }}
+
+      - name: headcount
+        description: |
+          {{ doc('fact_workers_monthly_activity__total_active_workers') }}
+
+      - name: starters
+        description: |
+          {{ doc('fact_workers_monthly_activity__total_hired_workers') }}
+
+      - name: terminated_workers
+        description: |
+          {{ doc('fact_workers_monthly_activity__total_terminated_workers') }}
