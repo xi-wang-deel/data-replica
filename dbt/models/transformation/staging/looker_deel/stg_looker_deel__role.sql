@@ -2,7 +2,7 @@
 
 {{
   config(
-    materialized = 'view',
+    materialized = 'table',
     schema = 'looker_deel',
     tags = ['daily']
   )
@@ -13,9 +13,24 @@ with looker_roles as (
         id as role_id,
         lower(name) as role_name,
         case
-            when lower(name) in ('admin', 'sub_admin', 'developer', 'edit dashboards') then 'developer'
-            when lower(name) in ('user') then 'user'
-            when lower(name) in ('download permission', 'alternate_login', 'viewer') then 'viewer'
+            when
+                lower(name) in (
+                    'admin', 'sub_admin', 'developer', 'edit dashboards', 'people_analytics_sales_developer', 'people_analytics_developer',
+                    'support advanced editor', 'gemini', 'support basic editor'
+                )
+                then 'developer'
+            when lower(name) in ('user', 'people_analytics_user', 'althernate_login') then 'user'
+            when
+                lower(name) in (
+                    'download permission',
+                    'alternate_login',
+                    'viewer',
+                    'people_analytics_sales_viewer',
+                    'looker action usage',
+                    'people_analytics_viewer',
+                    'sftp usage'
+                )
+                then 'viewer'
             else 'undefined'
         end as role_billing_group,
         _fivetran_synced
