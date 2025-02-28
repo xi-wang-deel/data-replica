@@ -30,6 +30,7 @@ include: "/looker/views/onboarding/*/dim_signup_and_onboarding_entities.view.lkm
 include: "/looker/views/payroll/global_payroll/*/*dim_gp_entities.view.lkml"
 
 include: "/looker/views/reporting/success/*/*rpt_big_dot_gtm_pipeline.view.lkml"
+include: "/looker/views/reporting/success/*/*rpt_cs_onboarding_readiness.view.lkml"
 include: "/looker/views/reporting/success/*/*rpt_eor_termination_fact_jira.view.lkml"
 include: "/looker/views/reporting/success/*/*rpt_ic_eor_offboardings.view.lkml"
 include: "/looker/views/reporting/success/*/*rpt_gainsight_disengaged_clients.view.lkml"
@@ -110,7 +111,7 @@ explore: cs_activity_monthly {
 }
 
 explore: cs_engagement {
-  label: "[IN DEVELOPMENT] CS Engagement"
+  label: "CS Engagement"
   view_label: "CS Engagement"
   always_filter:  {
     filters:  [reporting_timeframe: "month"]
@@ -133,7 +134,7 @@ explore: cs_engagement {
 
 explore: cs_onboarding {
   description: "Note: Using fields from views with the warning sign (⚠️) may impact the accuracy of certain metrics. Please avoid using fields from this view."
-  label: "[IN DEVELOPMENT] CS Onboarding"
+  label: "CS Onboarding"
   view_label: ">> 1.0. CS Onboarding"
   join: dim_organization {
     view_label: "1.1. Organization"
@@ -182,7 +183,7 @@ explore: cs_onboarding {
 }
 
 explore: cs_tech_stack {
-  label: "[IN DEVELOPMENT] CS Tech Stack"
+  label: "CS Tech Stack"
   description: "Note: Using fields from views with the warning sign (⚠️) may impact the accuracy of certain metrics. Please avoid using fields from this view."
   view_label: ">> 1.0. CS Tech Stack"
   join: dim_organization {
@@ -383,6 +384,18 @@ explore: payspace_professional_services {
 explore: rpt_big_dot_gtm_pipeline {
   label: "BigDOT GTM"
   view_label: "BigDOT GTM"
+}
+
+explore: rpt_cs_onboarding_readiness {
+  label: "CS Onboarding Readiness"
+  description: "This report is used to provide data on success plans, and ultimately understand at what point were the clients actually ready to onboard."
+  view_label: ">> 1.0. CS Onboarding Readiness"
+  join: dim_organization {
+    view_label: "1.1. Dim Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${rpt_cs_onboarding_readiness.organization_id} = ${dim_organization.organization_id};;
+  }
 }
 
 explore: rpt_eor_termination_fact_jira {
