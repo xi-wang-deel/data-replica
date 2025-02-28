@@ -1118,6 +1118,26 @@ sql_table_name:
 
 ################# AI SAT metrics #################
 
+  measure: count_AISAT_rated_conversation {
+    type: count_distinct
+    label: "»Count AISAT rated Conversation"
+    sql: ${conversation_id} ;;
+    filters: [final_sat_score: "NOT NULL"]
+    group_label: "AI SAT"
+    description: "» Count of AISAT available conversations."
+    drill_fields: [detail*]
+  }
+
+  measure: perc_conversation_AISAT_rated {
+    type: number
+    label: "% Conversation AISAT rated "
+    sql: ${count_AISAT_rated_conversation}/${count_conversation} ;;
+    group_label: "AI SAT"
+    description: "% conversations with AISAT available"
+    drill_fields: [detail*]
+    value_format_name: percent_2
+  }
+
   measure: avg_customer_sentiment_score {
     type: average_distinct
     sql_distinct_key: ${conversation_id} ;;
