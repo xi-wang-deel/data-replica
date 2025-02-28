@@ -12,6 +12,30 @@ Profile_id from netsuite
 NetSuite journal entry id
 {% enddocs %}
 
+{% docs int_netsuite_reconciliation_contractor_payins__ns_transaction_id %}
+NetSuite transaction id
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_contractor_payins__ns_transaction_line_id %}
+NetSuite transaction line id
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_contractor_payins__ns_external_id %}
+NetSuite external id
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_contractor_payins__ns_list_transaction_id %}
+NetSuite list transaction id
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_contractor_payins__ns_advance_id %}
+Netsuite advance id
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_contractor_payins__ns_invoice_paid_to_contractor_id %}
+Netsuite invoice paid to contractor id (transaction id)
+{% enddocs %}
+
 {% docs int_netsuite_reconciliation_contractor_payins__profile_id %}
 Contractor profile ID
 {% enddocs %}
@@ -91,4 +115,16 @@ Payins paid date
 
 {% docs int_netsuite_reconciliation_contractor_payins__is_date_match %}
 Boolean indicating if both ns and platform date are matching.
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_contractor_payins__is_tms_reconciled %}
+Boolean indicating if the transaction has been reconciled in tms
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_contractor_payins__tms_reconciliation_id %}
+Id of the tms reconciliation
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_contractor_payins__tms_transaction_date %}
+Date of the transaction creation in tms
 {% enddocs %}

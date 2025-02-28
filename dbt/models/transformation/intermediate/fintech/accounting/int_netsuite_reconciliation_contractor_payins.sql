@@ -16,6 +16,21 @@ with load_netsuite as ( /* ns transactions */
         and reversal_date is null
 ),
 
+netsuite_by_invoice as ( /* ns group by invoice_id */
+    select
+        invoice_id as ns_invoice_id,
+        internal_org_id as ns_internal_org_id,
+        transaction_date as ns_transaction_date,
+        sum(lc_amount) as ns_amount_lc,
+        round(sum(usd_amount), 2) as ns_amount_usd,
+        array_to_string(array_agg(journal_entry_id), ',') as ns_journal_entry_id,
+        array_to_string(array_agg(transaction_id), ',') as ns_list_transaction_id
+
+    from load_netsuite
+    where invoice_id is not null
+    group by all
+),
+
 netsuite_by_reconciliation as ( /* ns group by reconcilation and transaction */
     select
         internal_org_id as ns_internal_org_id,
@@ -31,30 +46,37 @@ netsuite_by_reconciliation as ( /* ns group by reconcilation and transaction */
     group by all
 ),
 
-netsuite_by_invoice as ( /* ns group by invoice_id */
-    select
-        invoice_id as ns_invoice_id,
-        internal_org_id as ns_internal_org_id,
-        transaction_date as ns_transaction_date,
-        sum(lc_amount) as ns_amount_lc,
-        round(sum(usd_amount), 2) as ns_amount_usd,
-        array_to_string(array_agg(journal_entry_id), ',') as ns_journal_entry_id
-
-    from load_netsuite
-    group by all
-),
-
 netsuite_by_advance as ( /* ns group by transaction id */
     select
         iff(external_id like 'ADVANCE:%', regexp_substr(external_id, '[0-9]+')::int, null) as ns_transaction_id,
+        external_id as ns_external_id,
         internal_org_id as ns_internal_org_id,
         transaction_date as ns_transaction_date,
         sum(lc_amount) as ns_amount_lc,
         round(sum(usd_amount), 2) as ns_amount_usd,
-        array_to_string(array_agg(journal_entry_id), ',') as ns_journal_entry_id
+        array_to_string(array_agg(journal_entry_id), ',') as ns_journal_entry_id,
+        array_to_string(array_agg(transaction_id), ',') as ns_list_transaction_id
 
     from load_netsuite
     where external_id like 'ADVANCE:%'
+    group by all
+),
+
+netsuite_by_commision_microserve_transaction as ( /* ns group by transaction id */
+    select
+        iff(external_id like 'INVOICE_PAID_TO_CONTRACTOR:%', regexp_substr(external_id, '[0-9]+')::int, null) as ns_transaction_id,
+        external_id as ns_external_id,
+        internal_org_id as ns_internal_org_id,
+        transaction_date as ns_transaction_date,
+        sum(lc_amount) as ns_amount_lc,
+        round(sum(usd_amount), 2) as ns_amount_usd,
+        array_to_string(array_agg(journal_entry_id), ',') as ns_journal_entry_id,
+        array_to_string(array_agg(transaction_id), ',') as ns_list_transaction_id
+
+    from load_netsuite
+    where
+        external_id like 'INVOICE_PAID_TO_CONTRACTOR:%'
+        and profile_id = 27323
     group by all
 ),
 
@@ -77,14 +99,33 @@ load_contractor_balances as (
             on cb.transaction_id = ci.contractor_tx_id
 ),
 
+contractor_balances_funding_transaction as (
+    select
+        b.*,
+        ft.reconciliation_id as tms_reconciliation_id,
+        ft.transaction_created_at as tms_transaction_date
+
+    from load_contractor_balances as b
+        left join {{ ref('int_reconciliation_funding_transaction') }} as ft
+            on b.transaction_id = ft.transaction_id
+    where b.transaction_subtype = 'pay_in funding transaction'
+),
+
 payin_invoice as (
     select
         -- IDs
         b.transaction_id,
         b.profile_id,
         b.invoice_id,
+        null as tms_reconciliation_id,
         ns.ns_journal_entry_id,
         ns.ns_internal_org_id,
+        null as ns_transaction_id,
+        null as ns_transaction_line_id,
+        null as ns_external_id,
+        ns.ns_list_transaction_id,
+        null as ns_advance_id,
+        null as ns_invoice_paid_to_contractor_id,
 
         -- Strings
         'payin_invoice' as source,
@@ -100,6 +141,7 @@ payin_invoice as (
 
         -- Booleans
         coalesce(b.profile_id = ns.ns_internal_org_id, false) as has_same_profile_id,
+        null as is_tms_reconciled,
         coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
         coalesce(ns.ns_transaction_date::date = b.paid_date::date, false) as is_date_match,
 
@@ -107,12 +149,13 @@ payin_invoice as (
         ns.ns_transaction_date,
         b.invoice_paid_date,
         b.paid_date,
+        null as tms_transaction_date,
 
         -- Timestamps
         b.invoice_paid_at,
         b.paid_at
 
-    -- Semi-structured data
+        -- Semi-structured data
 
     from load_contractor_balances as b
         left join netsuite_by_invoice as ns
@@ -121,14 +164,74 @@ payin_invoice as (
         b.transaction_subtype = 'pay_in invoice'
 ),
 
+pay_in_commission_microverse as (
+    select
+        -- IDs
+        b.transaction_id,
+        b.profile_id,
+        b.invoice_id,
+        null as tms_reconciliation_id,
+        ns.ns_journal_entry_id,
+        ns.ns_internal_org_id,
+        ns.ns_transaction_id,
+        null as ns_transaction_line_id,
+        null as ns_external_id,
+        ns.ns_list_transaction_id,
+        null as ns_advance_id,
+        null as ns_invoice_paid_to_contractor_id,
+
+        -- Strings
+        'pay_in_commission_microverse' as source,
+        b.transaction_currency,
+
+        -- Numerics
+        b.amount_local_currency as amount_lc,
+        b.amount_usd,
+        ns.ns_amount_lc,
+        ns.ns_amount_usd,
+        abs(round(b.amount_local_currency - coalesce(ns.ns_amount_lc, 0), 2)) as diff_lc,
+        diff_lc * b.amount_usd / b.amount_local_currency as diff_usd,
+
+        -- Booleans
+        coalesce(b.profile_id = ns.ns_internal_org_id, false) as has_same_profile_id,
+        null as is_tms_reconciled,
+        coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
+        coalesce(ns.ns_transaction_date::date = b.paid_date::date, false) as is_date_match,
+
+        -- Dates
+        ns.ns_transaction_date,
+        b.invoice_paid_date,
+        b.paid_date,
+        null as tms_transaction_date,
+
+        -- Timestamps
+        b.invoice_paid_at,
+        b.paid_at
+
+        -- Semi-structured data
+
+    from load_contractor_balances as b
+        left join netsuite_by_commision_microserve_transaction as ns
+            on b.transaction_id = ns.ns_transaction_id
+    where
+        b.transaction_subtype = 'pay_in commission microverse'
+),
+
 payin_deel_advance as (
     select
         -- IDs
         b.transaction_id,
         b.profile_id,
         b.invoice_id,
+        null as tms_reconciliation_id,
         ns.ns_journal_entry_id,
         ns.ns_internal_org_id,
+        null as ns_transaction_id,
+        null as ns_transaction_line_id,
+        null as ns_external_id,
+        ns.ns_list_transaction_id,
+        null as ns_advance_id,
+        null as ns_invoice_paid_to_contractor_id,
 
         -- Strings
         'payin_deel_advance' as source,
@@ -144,6 +247,7 @@ payin_deel_advance as (
 
         -- Booleans
         coalesce(b.profile_id = ns.ns_internal_org_id, false) as has_same_profile_id,
+        null as is_tms_reconciled,
         coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
         coalesce(ns.ns_transaction_date::date = b.paid_date::date, false) as is_date_match,
 
@@ -151,6 +255,7 @@ payin_deel_advance as (
         ns.ns_transaction_date,
         b.invoice_paid_date,
         b.paid_date,
+        null as tms_transaction_date,
 
         -- Timestamps
         b.invoice_paid_at,
@@ -164,16 +269,73 @@ payin_deel_advance as (
     where b.transaction_subtype = 'pay_in deel advance'
 ),
 
+payin_funding_transaction as (
+    select
+        -- IDs
+        b.transaction_id,
+        b.profile_id,
+        b.invoice_id,
+        b.tms_reconciliation_id,
+        ns.ns_journal_entry_id,
+        ns.ns_internal_org_id,
+        null as ns_transaction_id,
+        null as ns_transaction_line_id,
+        null as ns_external_id,
+        ns.ns_list_transaction_id,
+        null as ns_advance_id,
+        null as ns_invoice_paid_to_contractor_id,
+
+        -- Strings
+        'payin_funding_transaction' as source,
+        b.transaction_currency,
+
+        -- Numerics
+        b.amount_local_currency as amount_lc,
+        b.amount_usd,
+        ns.ns_amount_lc,
+        ns.ns_amount_usd,
+        abs(round(b.amount_local_currency - coalesce(ns.ns_amount_lc, 0), 2)) as diff_lc,
+        diff_lc * b.amount_usd / b.amount_local_currency as diff_usd,
+
+        -- Booleans
+        coalesce(b.profile_id = ns.ns_internal_org_id, false) as has_same_profile_id,
+        coalesce(b.tms_reconciliation_id is not null, false) as is_tms_reconciled,
+        coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
+        coalesce(ns.ns_transaction_date::date = b.paid_date::date, false) as is_date_match,
+
+        -- Dates
+        ns.ns_transaction_date,
+        b.invoice_paid_date,
+        b.paid_date,
+        b.tms_transaction_date,
+
+        -- Timestamps
+        b.invoice_paid_at,
+        b.paid_at
+
+    from contractor_balances_funding_transaction as b
+        left join netsuite_by_reconciliation as ns
+            on b.tms_reconciliation_id = ns.ns_reconciliation_id
+),
+
 payin_deel_advance as (
     select
         -- IDs
         b.transaction_id,
         b.profile_id,
         b.invoice_id,
+        null as tms_reconciliation_id,
         ns.ns_journal_entry_id,
         ns.ns_internal_org_id,
+        null as ns_transaction_id,
+        null as ns_transaction_line_id,
+        null as ns_external_id,
+        ns.ns_list_transaction_id,
+        null as ns_advance_id,
+        null as ns_invoice_paid_to_contractor_id,
 
         -- Strings
+
         'payin_deel_advance' as source,
         b.transaction_currency,
 
@@ -187,6 +349,7 @@ payin_deel_advance as (
 
         -- Booleans
         coalesce(b.profile_id = ns.ns_internal_org_id, false) as has_same_profile_id,
+        null as is_tms_reconciled,
         coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
         coalesce(ns.ns_transaction_date::date = b.paid_date::date, false) as is_date_match,
 
@@ -194,6 +357,7 @@ payin_deel_advance as (
         ns.ns_transaction_date,
         b.invoice_paid_date,
         b.paid_date,
+        null as tms_transaction_date,
 
         -- Timestamps
         b.invoice_paid_at,
@@ -207,7 +371,13 @@ payin_deel_advance as (
     where b.transaction_subtype = 'pay_in deel advance'
 ),
 
-unioned as ( /* union of all logic */
+unioned_platform as ( /* union of all logic */
+    select *
+    from pay_in_commission_microverse
+    union all
+    select *
+    from payin_funding_transaction
+    union all
     select *
     from payin_invoice
     union all
@@ -215,24 +385,103 @@ unioned as ( /* union of all logic */
     from payin_deel_advance
 ),
 
+netsuite_transaction_in_platform as (
+    select f.value::string as ns_transaction_id
+
+    from unioned_platform as u,
+        lateral flatten(input => split(u.ns_list_transaction_id, ',')) as f
+),
+
+transaction_netsuite_only as (
+    select
+        -- IDs
+        null as transaction_id,
+        null as profile_id,
+        null as invoice_id,
+        null as tms_reconciliation_id,
+        ns.journal_entry_id as ns_journal_entry_id,
+        ns.internal_org_id as ns_internal_org_id,
+        ns.transaction_id as ns_transaction_id,
+        ns.unique_key as ns_transaction_line_id,
+        ns.external_id as ns_external_id,
+        null as ns_list_transaction_id,
+        iff(ns.external_id like 'ADVANCE%', regexp_substr(ns.external_id, '[0-9]+')::int, null) as ns_advance_id,
+        iff(ns.external_id like 'INVOICE_PAID_TO_CONTRACTOR%', regexp_substr(ns.external_id, '[0-9]+')::int, null)
+            as ns_invoice_paid_to_contractor_id,
+
+        -- Strings
+        'netsuite_only' as source,
+        null as transaction_currency,
+
+        -- Numerics
+        null as amount_lc,
+        null as amount_usd,
+        ns.lc_amount as ns_amount_lc,
+        ns.usd_amount as ns_amount_usd,
+        null as diff_lc,
+        null as diff_usd,
+
+        -- Booleans
+        null as has_same_profile_id,
+        null as is_tms_reconciled,
+        null as is_amount_consistent,
+        null as is_date_match,
+
+        -- Dates
+        ns.transaction_date as ns_transaction_date,
+        null as invoice_paid_date,
+        null as paid_date,
+        null as tms_transaction_date,
+
+        -- Timestamps
+        null as invoice_paid_at,
+        null as paid_at
+
+        -- Semi-structured data
+
+    from load_netsuite as ns
+        left join netsuite_transaction_in_platform as t on ns.transaction_id = t.ns_transaction_id
+    where
+        t.ns_transaction_id is null
+        and ns.usd_amount > 0
+),
+
+unioned_platform_and_netsuite as (
+    select *
+    from unioned_platform
+    union all
+    select *
+    from transaction_netsuite_only
+),
+
 final as (
     select
         -- IDs
         {{ dbt_utils.generate_surrogate_key(['transaction_id',
                                             'invoice_id',
+                                            'tms_reconciliation_id',
+                                            'ns_transaction_line_id',
                                             'ns_journal_entry_id',
                                             'ns_transaction_date',
                                             'paid_date']) }} as unique_key,
         transaction_id,
         profile_id,
         invoice_id,
+        tms_reconciliation_id,
         ns_journal_entry_id,
         ns_internal_org_id,
+        ns_transaction_id,
+        ns_transaction_line_id,
+        ns_external_id,
+        ns_list_transaction_id,
+        ns_advance_id,
+        ns_invoice_paid_to_contractor_id,
 
         -- Strings
         source,
         transaction_currency,
         case
+            when source = 'payin_funding_transaction' and is_tms_reconciled = false then 'Case 01: Not TMS Reconciled'
             when ns_journal_entry_id is null then 'Case 02: Missing in NS'
             when abs(diff_usd) < 1 and has_same_profile_id = true then 'Case 03: USD amount Match | Same profile'
             when abs(diff_usd) < 1 and has_same_profile_id = false then 'Case 04: USD amount Match | Not matching profile'
@@ -251,6 +500,7 @@ final as (
 
         -- Booleans
         has_same_profile_id,
+        is_tms_reconciled,
         is_amount_consistent,
         is_date_match,
 
@@ -258,6 +508,7 @@ final as (
         ns_transaction_date,
         invoice_paid_date,
         paid_date,
+        tms_transaction_date,
 
         -- Timestamps
         invoice_paid_at,
@@ -265,7 +516,7 @@ final as (
 
         -- Semi-structured data
 
-    from unioned
+    from unioned_platform_and_netsuite
 )
 
 select *

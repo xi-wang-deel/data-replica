@@ -85,6 +85,34 @@ models:
         description: |
           {{ doc("int_netsuite_reconciliation_contractor_payins__ns_transaction_date") }}
 
+      - name: ns_transaction_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__ns_transaction_id") }}
+
+      - name: ns_transaction_line_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__ns_transaction_line_id") }}
+
+      - name: ns_external_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__ns_external_id") }}
+
+      - name: ns_list_transaction_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__ns_list_transaction_id") }}
+
+      - name: ns_journal_entry_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__ns_journal_entry_id") }}
+
+      - name: ns_advance_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__ns_advance_id") }}
+
+      - name: ns_invoice_paid_to_contractor_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__ns_invoice_paid_to_contractor_id") }}
+
       - name: paid_at
         description: |
           {{ doc("int_netsuite_reconciliation_contractor_payins__paid_at") }}
@@ -104,3 +132,15 @@ models:
       - name: is_date_match
         description: |
           {{ doc("int_netsuite_reconciliation_contractor_payins__is_date_match") }}
+
+      - name: tms_transaction_date
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__tms_transaction_date") }}
+
+      - name: is_tms_reconciled
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__is_tms_reconciled") }}
+
+      - name: tms_reconciliation_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__tms_reconciliation_id") }}

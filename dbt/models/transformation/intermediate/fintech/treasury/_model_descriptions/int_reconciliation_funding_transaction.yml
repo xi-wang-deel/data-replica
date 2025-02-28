@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: int_reconciliation_funding_transaction
+    config:
+      group: finance
+    description: |
+
+      Joins TMS reconciliations with funding transaction. This model has only pay-in funding transaction.
+
+    columns:
+      - name: transaction_id
+        description: |
+          {{ doc("int_reconciliation_funding_transaction__transaction_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: deel_platform_id
+        description: |
+           {{ doc("int_reconciliation_funding_transaction__deel_platform_id") }}
+
+      - name: reconciliation_id
+        description: |
+           {{ doc("int_reconciliation_funding_transaction__reconciliation_id") }}
+
+      - name: deel_platform_type
+        description: |
+           {{ doc("int_reconciliation_funding_transaction__deel_platform_type") }}
+
+      - name: usd_amount
+        description: |
+           {{ doc("int_reconciliation_funding_transaction__usd_amount") }}
+
+      - name: usd_fee
+        description: |
+           {{ doc("int_reconciliation_funding_transaction__usd_fee") }}
+
+      - name: amount
+        description: |
+           {{ doc("int_reconciliation_funding_transaction__amount") }}
+
+      - name: fee
+        description: |
+           {{ doc("int_reconciliation_funding_transaction__fee") }}
+
+      - name: transaction_created_at
+        description: |
+           {{ doc("int_reconciliation_funding_transaction__transaction_created_at") }}

@@ -158,6 +158,11 @@ base_refunds as (
             on fi.invoice_id = ft.invoice_id
 ),
 
+treasury_reconciliation as (
+    select *
+    from {{ ref('int_reconciliation_funding_transaction') }}
+),
+
 transaction_history as ( --base fact_transaction table excluding amount = 0 and negative profiles
     select
         t.transaction_id,
@@ -680,11 +685,10 @@ final as (
             on
                 cb.cross_border_refund_transaction_id = cwb.transaction_id
                 and cb.transaction_type = 'pay_in'
-        left join treasury_reconciliations as r
+        left join treasury_reconciliation as r
             on
                 cb.transaction_type = 'pay_in'
-                and cb.transaction_id = (r.deel_platform_id - r.id_adjustment) -- transaction funding
-                and r.deel_platform_type = 'Transaction'
+                and cb.transaction_id = r.transaction_id -- transaction funding
         left join base_deel_advance as ba
             on cb.transaction_id = ba.transaction_id
         left join base_revenue as br

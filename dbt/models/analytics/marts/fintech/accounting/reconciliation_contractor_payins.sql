@@ -14,8 +14,15 @@ with final as (
         transaction_id,
         profile_id,
         invoice_id,
+        tms_reconciliation_id,
         ns_journal_entry_id,
         ns_internal_org_id,
+        ns_transaction_id,
+        ns_transaction_line_id,
+        ns_external_id,
+        ns_list_transaction_id,
+        ns_advance_id,
+        ns_invoice_paid_to_contractor_id,
 
         -- Strings
         source,
@@ -32,6 +39,7 @@ with final as (
 
         -- Booleans
         has_same_profile_id,
+        is_tms_reconciled,
         is_amount_consistent,
         is_date_match,
 
@@ -39,6 +47,7 @@ with final as (
         ns_transaction_date,
         invoice_paid_date,
         paid_date,
+        tms_transaction_date,
 
         -- Timestamps
         invoice_paid_at,
