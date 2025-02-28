@@ -19,7 +19,7 @@ active_entities as (
     select *
     from {{ ref('dim_payroll_entities') }}
     where
-        is_payroll_entity_active
+        is_payroll_entity_setting_active
         and experience_type in ('GP', 'EOR')
 ),
 
