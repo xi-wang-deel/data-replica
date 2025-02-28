@@ -2,7 +2,7 @@
 
 {{
     config(
-        materialized = 'view',
+        materialized = 'table',
         schema = 'deel_public',
         tags = ['bi_daily']
     )
@@ -21,6 +21,7 @@
 
 with final as (
     select
+        -- PLEASE DOUBLE CHECK WITH HANNAH BEFORE MAKING CHANGES TO THIS UNIQUE KEY AS IT IMPACTS THE SNAPSHOT DOWNSTREAM
         {{ dbt_utils.generate_surrogate_key(['country', 'assignment_id', 'admin_profile_id']) }} as country_role_profile_unique_key,
         max_by(id, created_at) as id,
         country,

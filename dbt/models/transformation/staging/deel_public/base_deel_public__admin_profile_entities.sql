@@ -21,6 +21,7 @@
 
 with final as (
     select
+        -- PLEASE DOUBLE CHECK WITH HANNAH BEFORE MAKING CHANGES TO THIS UNIQUE KEY AS IT IMPACTS THE SNAPSHOT DOWNSTREAM
         {{ dbt_utils.generate_surrogate_key(['legal_entity_id', 'assignment_id', 'admin_profile_id', 'type']) }} as entity_role_profile_unique_key,
         max_by(id, created_at) as id,
         legal_entity_id,

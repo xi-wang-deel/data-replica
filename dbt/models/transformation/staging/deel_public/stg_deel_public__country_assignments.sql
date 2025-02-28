@@ -2,7 +2,7 @@
 
 {{
   config(
-    materialized = 'view',
+    materialized = 'table',
     schema = 'deel_public',
     tags = ['bi_daily']
   )
@@ -34,6 +34,7 @@ final as (
         row_number() over (partition by country_role_profile_unique_key order by dbt_valid_from desc) as country_role_profile_order_desc,
 
         -- Booleans
+        (not fivetran_deleted) as is_country_profile_assignment_active,
 
         -- Dates
 

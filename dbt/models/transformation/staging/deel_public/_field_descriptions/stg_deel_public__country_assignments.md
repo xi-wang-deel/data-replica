@@ -36,3 +36,7 @@ Timestamp when the country assignment was created
 Timestamp when the country assignment was updated
 {% enddocs %}
 
+{% docs stg_deel_public__country_assignments__is_country_profile_assignment_active %}
+Boolean to indicate if the profile assignment is active at this time
+{% enddocs %}
+

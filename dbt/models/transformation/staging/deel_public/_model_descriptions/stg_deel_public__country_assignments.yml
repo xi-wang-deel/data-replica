@@ -54,3 +54,7 @@ models:
       - name: valid_to
         description: |
           {{ doc("stg_deel_public__country_assignments__valid_to") }}
+
+      - name: is_country_profile_assignment_active
+        description: |
+          {{ doc("stg_deel_public__country_assignments__is_country_profile_assignment_active") }}

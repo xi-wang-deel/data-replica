@@ -17,6 +17,7 @@ with dates as (
 entity_assignments as (
     select *
     from {{ ref('stg_deel_public__admin_profile_entities') }}
+    where is_entity_profile_assignment_active = true
 ),
 
 legal_entities as (

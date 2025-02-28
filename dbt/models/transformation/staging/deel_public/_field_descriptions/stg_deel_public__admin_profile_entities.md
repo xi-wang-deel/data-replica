@@ -35,3 +35,7 @@ Timestamp when the record was active from.
 {% docs stg_deel_public__admin_profile_entities__valid_to %}
 Timestamp when the record was active until.
 {% enddocs %}
+
+{% docs stg_deel_public__admin_profile_entities__is_entity_profile_assignment_active %}
+Boolean to indicate if the profile assignment is active at this time
+{% enddocs %}

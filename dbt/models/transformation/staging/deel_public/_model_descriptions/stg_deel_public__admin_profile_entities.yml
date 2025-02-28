@@ -54,3 +54,7 @@ models:
       - name: valid_to
         description: |
           {{ doc("stg_deel_public__admin_profile_entities__valid_to") }}
+
+      - name: is_entity_profile_assignment_active
+        description: |
+          {{ doc("stg_deel_public__admin_profile_entities__is_entity_profile_assignment_active") }}

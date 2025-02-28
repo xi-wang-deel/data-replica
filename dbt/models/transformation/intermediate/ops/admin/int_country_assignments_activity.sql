@@ -17,6 +17,7 @@ with dates as (
 country_assignments as (
     select *
     from {{ ref('stg_deel_public__country_assignments') }}
+    where is_country_profile_assignment_active = true
 ),
 
 assignment_definitions as (

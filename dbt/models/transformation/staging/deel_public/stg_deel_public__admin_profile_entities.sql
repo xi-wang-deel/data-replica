@@ -2,7 +2,7 @@
 
 {{
   config(
-    materialized = 'view',
+    materialized = 'table',
     schema = 'deel_public',
     tags = ['daily']
   )
@@ -11,15 +11,49 @@
 with entities_snapshot as (
     select
         *,
-        row_number() over (partition by entity_role_profile_unique_key order by dbt_valid_from asc) as rank_valid_from --rank to later flag cases deleted before the macro existed
+        -- a new surrogate key has to be generated here in order to group all rows together before and after the impact in this PR https://github.com/letsdeel/data/pull/15554/files
+        {{ dbt_utils.generate_surrogate_key(['legal_entity_id', 'assignment_id', 'admin_profile_id', 'type']) }}
+            as entity_role_profile_type_unique_key,
+        {{ dbt_utils.generate_surrogate_key([
+            'legal_entity_id', 'admin_profile_id', 'assignment_id', 'type', 'created_at', 'updated_at', 'fivetran_deleted'
+        ]) }} as deduplication_key, -- used to deduplicate rows caused by the PR linked above
+        row_number() over (partition by entity_role_profile_type_unique_key order by dbt_valid_from asc) as rank_valid_from --rank to later flag cases deleted before the macro existed
     from {{ ref('deel_public__base_admin_profile_entities_snapshot') }}
+),
+
+deduplicate_data as (
+    /*
+     This CTE is required due to a change in the entity_role_profile_unique_key in base_deel_public__admin_profile_entities.
+     Because this field was used as a unique key in the downstream snapshot, all rows were duplicated after the change.
+     In order to fix this, I created a deduplication key and I'm taking the min valid from date and the max valid to date
+     Slack discussion of the initial issue here: https://letsdeel.slack.com/archives/C06BXR86VJ7/p1740358386687809
+     and the solution here: https://letsdeel.slack.com/archives/C06BXR86VJ7/p1740520709506249?thread_ts=1740460064.307959&cid=C06BXR86VJ7
+     */
+    select
+
+        deduplication_key,
+        entity_role_profile_type_unique_key as entity_role_profile_unique_key,
+        id,
+        legal_entity_id,
+        admin_profile_id,
+        assignment_id,
+        type,
+        fivetran_deleted,
+        created_at,
+        updated_at,
+        min(iff(rank_valid_from = 1, created_at, dbt_valid_from)) as valid_from, -- to cover cases when the record was deleted before macro or new cases when the dbt_valid_from captures the following day
+        max(iff(fivetran_deleted = true and dbt_valid_to is null, fivetran_synced, dbt_valid_to)) as valid_to -- to cover cases when the record was deleted before macro
+
+    from entities_snapshot
+
+    group by all
 ),
 
 final as (
     select
 
         -- Primary key
-        {{ dbt_utils.generate_surrogate_key(['id', 'dbt_valid_to']) }} as pk,
+        {{ dbt_utils.generate_surrogate_key(['id', 'valid_to']) }} as pk,
 
         -- IDs
         entity_role_profile_unique_key,
@@ -32,21 +66,22 @@ final as (
         type as entity_assignment_type,
 
         -- Numerics
-        row_number() over (partition by entity_role_profile_unique_key order by dbt_valid_from desc) as entity_role_profile_order_desc,
+        row_number() over (partition by entity_role_profile_unique_key order by valid_from desc) as entity_role_profile_order_desc,
 
         -- Booleans
+        (not fivetran_deleted) as is_entity_profile_assignment_active,
 
         -- Dates
 
         -- Timestamps
         created_at,
         updated_at,
-        iff(rank_valid_from = 1, created_at, dbt_valid_from) as valid_from, -- to cover cases when the record was deleted before macro or new cases when the dbt_valid_from captures the following day
-        iff(fivetran_deleted = true and dbt_valid_to is null, fivetran_synced, dbt_valid_to) as valid_to -- to cover cases when the record was deleted before macro
+        valid_from,
+        valid_to
 
         -- Semi-structured data
 
-    from entities_snapshot
+    from deduplicate_data
 )
 
 select *
