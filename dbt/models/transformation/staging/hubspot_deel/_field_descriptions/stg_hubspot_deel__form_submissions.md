@@ -19,3 +19,11 @@ The lead source of the form submission.
 {% docs stg_hubspot_deel__form_submissions_form_submitted_at %}
 Timestamp when the form was submitted.
 {% enddocs %}
+
+{% docs stg_hubspot_deel__form_submissions_page_url %}
+The URL of the page where the form was submitted.
+{% enddocs %}
+
+{% docs stg_hubspot_deel__form_submissions_page_path %}
+The path of the page where the form was submitted.
+{% enddocs %}

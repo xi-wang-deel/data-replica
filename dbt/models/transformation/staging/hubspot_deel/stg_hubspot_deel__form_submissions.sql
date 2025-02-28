@@ -20,6 +20,9 @@ with final as (
         lower(property_field_utm_medium_0_1_84d6d71b) as utm_medium,
         lower(property_field_funnel_type_0_1_23d89ffe) as funnel_type,
         lower(property_field_lead_source_detail_0_1_e6375deb) as lead_source_detail,
+        lower(property_hs_page_url) as page_url,
+        parse_url(page_url, 1):path::string as page_path,
+
 
         -- Timestamps
         property_hs_timestamp as form_submitted_at

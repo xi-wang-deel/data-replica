@@ -19,3 +19,11 @@ The timestamp indicating the last time the contact’s record was modified in Hu
 {% docs stg_hubspot_deel__contacts_has_opted_out %}
 Flag indicating if the contact has opted out of email communication.
 {% enddocs %}
+
+{% docs stg_hubspot_deel__contacts_last_url %}
+The last URL visited by the contact.
+{% enddocs %}
+
+{% docs stg_hubspot_deel__contacts_first_url %}
+The first URL visited by the contact.
+{% enddocs %}

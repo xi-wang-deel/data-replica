@@ -17,6 +17,7 @@ with final as (
 
         -- Strings
         property_email as email,
+        property_hs_analytics_first_url as first_url,
         property_hs_analytics_last_url as last_url,
 
         -- Booleans

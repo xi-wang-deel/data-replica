@@ -29,3 +29,11 @@ models:
       - name: has_opted_out
         description: |
           {{ doc("stg_hubspot_deel__contacts_has_opted_out") }}
+
+      - name: last_url
+        description: |
+          {{ doc("stg_hubspot_deel__contacts_last_url") }}
+
+      - name: first_url
+        description: |
+          {{ doc("stg_hubspot_deel__contacts_first_url") }}

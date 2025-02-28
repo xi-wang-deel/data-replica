@@ -33,3 +33,11 @@ models:
       - name: form_submitted_at
         description: |
           {{ doc("stg_hubspot_deel__form_submissions_form_submitted_at") }}
+
+      - name: page_url
+        description: |
+          {{ doc("stg_hubspot_deel__form_submissions_page_url") }}
+
+      - name: page_path
+        description: |
+          {{ doc("stg_hubspot_deel__form_submissions_page_path") }}

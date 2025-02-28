@@ -22,6 +22,10 @@ forms as (
     select * from {{ ref('stg_hubspot_deel__forms') }}
 ),
 
+funnel_type_mapping_fallback as (
+    select * from {{ ref('gated_content_funnel_type_mapping') }}
+),
+
 -- flag genuine form submissions from the updates on submitted forms  
 cleaned as (
     select
@@ -35,6 +39,8 @@ cleaned as (
         fs.lead_source_detail,
         fs.funnel_type,
         fs.utm_medium,
+        fs.page_url,
+        fs.page_path,
 
         -- Boolean
         -- flag genuine form submissions from the updates on submitted forms- not applied to content downlaads
@@ -58,11 +64,15 @@ final as (
         c.hubspot_id,
 
         -- Strings
+        c.page_url,
+        c.page_path,
+        -- for gated content pieces, the funnel type is not available in the form submission data as not set in CMS
+        coalesce(c.funnel_type, mf.funnel_type) as content_funnel_type,
         case
             when f.form_name like '%demo%' and c.utm_medium = 'sdr' then 'sdr_demo'
             when f.form_name like '%demo%' then 'demo'
             when f.form_name = 'partners form' then 'partner'
-            when c.lead_source_detail = 'gated content' and c.funnel_type in ('bofu', 'mofu', 'tofu') then c.funnel_type
+            when f.form_name like '%download%' and content_funnel_type in ('bofu', 'mofu', 'tofu') then content_funnel_type
         end as event_category,
         case
             when event_category in ('bofu', 'mofu', 'tofu') then 'content_downloaded'
@@ -75,6 +85,8 @@ final as (
     from cleaned as c
         inner join forms as f
             on c.form_id = f.form_id
+        left join funnel_type_mapping_fallback as mf
+            on c.page_path = mf.page_path
     where c.is_genuine_form_submission = 1
 )
 

@@ -35,3 +35,15 @@ models:
       - name: event_label
         description: |
           {{ doc("stg_hubspot_deel__forms_form_name") }}
+
+      - name: page_url
+        description: |
+          {{ doc("stg_hubspot_deel__form_submissions_page_url") }}
+
+      - name: page_path
+        description: |
+          {{ doc("stg_hubspot_deel__form_submissions_page_path") }}
+
+      - name: funnel_type
+        description: |
+          {{ doc("stg_hubspot_deel__form_submissions_funnel_type") }}

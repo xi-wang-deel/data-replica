@@ -109,3 +109,15 @@ seeds:
 
       - name: industry
         description: '{{ doc("stg_deel_public__legal_entities__industry") }}'
+
+  - name: gated_content_funnel_type_mapping
+    config:
+      group: marketing
+    description: |
+      A list of gated content pieces and their associated funnel types.
+
+    columns:
+      - name: page_path
+        description: '{{ doc("stg_hubspot_deel__form_submissions_page_path") }}'
+      - name: funnel_type
+        description: '{{ doc("stg_hubspot_deel__form_submissions_funnel_type") }}'
