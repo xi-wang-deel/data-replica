@@ -1,0 +1,61 @@
+version: 2
+
+models:
+  - name: int_contract_legal_entity_scd
+    config:
+      group: contracts
+    description:  |
+
+      Table with treatment to legal entity ID as slow changing dimension (SCD).
+      The same contract could have more than one legal entity ID, in this model named as contract_owning_legal_entity_id.
+      They could have more than one organization ID too.
+      
+      contract_owning_legal_entity_id is the legal entity id that the contract is legally tied to. 
+      Shows the Deel Hiring LE for Shield (Deel INC) and EOR, shows the client hiring LE entity for other contract types.
+      
+      More information in the spec doc: 
+      https://docs.google.com/document/d/1V6Bn5VHOT5eiN7H9cyXkWQbohnhzURz5vd1_i5qKlsM/edit?tab=t.0#heading=h.qn3od84l4y72
+
+    columns:
+      - name: unique_key
+        description: |
+          Tabel Unique key
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__contract__contract_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("stg_deel_public__contract__contract_oid") }}
+
+      - name: contract_owning_legal_entity_id
+        description: |
+          {{ doc("int_contract_country_mapping__contract_owning_legal_entity_id") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("stg_deel_public__contract__contract_type") }}
+
+      - name: contract_type_main
+        description: |
+          {{ doc("stg_deel_public__contract__contract_type_main") }}          
+
+      - name: contract_owning_legal_entity_name
+        description: |
+          {{ doc("int_contract_legal_entity_scd__contract_owning_legal_entity_name") }}                    
+
+      - name: contract_owning_legal_entity_country
+        description: |
+          {{ doc("int_contract_country_mapping__contract_owning_legal_entity_country") }}
+
+      - name: effective_from
+        description: |
+          {{ doc("int_contract_legal_entity_scd__effective_from") }}
+
+      - name: effective_to
+        description: |
+          {{ doc("int_contract_legal_entity_scd__effective_to") }}
