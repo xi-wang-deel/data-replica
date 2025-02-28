@@ -351,7 +351,7 @@ view: dim_deel_engage_companies {
       quarter,
       year
     ]
-    sql: ${TABLE}..first_worker_assigned_date ;;
+    sql: ${TABLE}.first_worker_assigned_date ;;
     description: "The date the first worker was added to Deel Engage"
   }
 
