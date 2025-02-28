@@ -65,6 +65,8 @@ class StripeOperator(BaseOperator):
             r = self.hook.get(endpoint=endpoint, params=params, actual_data_keypath="data")
             has_more = r.get("has_more")
             result = r.get("data")
+            if not result:  # If no more disputes are available, the resulting array will be empty.
+                break
             last_record_id = result[-1].get("id")
             params["starting_after"] = last_record_id
             for rsl in result:
