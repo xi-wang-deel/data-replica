@@ -24,7 +24,7 @@ Current active workers in Deel HR
 States the likelihood of the company having their whole workforce in Deel HR
 {% enddocs %}
 
-{% docs deel_hr_deel_hr_activation__dhr_enabled_date %}
+{% docs deel_hr_deel_hr_activation__dhr_last_enabled_date %}
 Date in which Deel HR was enabled
 {% enddocs %}
 
@@ -40,7 +40,7 @@ On setup date, how many workers were uploaded into Deel HR
 On the date which the most workers were removed from Deel HR, how many workers were removed
 {% enddocs %}
 
-{% docs deel_hr_deel_hr_activation__days_between_enable_and_setup %}
+{% docs deel_hr_deel_hr_activation__days_between_creation_and_setup %}
 Days between Deel HR enablement date and setup date
 {% enddocs %}
 

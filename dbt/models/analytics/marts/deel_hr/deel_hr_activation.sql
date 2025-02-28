@@ -142,7 +142,8 @@ final as (
     select
         org.organization_id,
         org.company_segment,
-        to_date(org.deel_hr_access_status_changed_at) as dhr_enabled_date,
+        to_date(org.deel_hr_access_status_changed_at) as dhr_last_enabled_date,
+        org.created_date as org_creation_date,
         habit_moments.setup_date,
         habit_moments.aha_date,
         habit_moments.habit_date,
@@ -151,8 +152,8 @@ final as (
         org.company_size_segment,
         case when habit_moments.setup_date is not null then td.diff end as worker_diff_on_setup_date,
         td.diff as worker_diff_on_termination_date,
-        case when habit_moments.setup_date is not null then datediff(day, dhr_enabled_date, habit_moments.setup_date) end
-            as days_between_enable_and_setup,
+        case when habit_moments.setup_date is not null then datediff(day, org_creation_date, habit_moments.setup_date) end
+            as days_between_creation_and_setup,
         to_date(td.snapshot_date) as largest_termination_date,
         to_date(tod.policy_created_at) as first_time_off_policy_date,
         to_date(tod.policy_first_assigned_at) as first_time_off_policy_assigned_date,

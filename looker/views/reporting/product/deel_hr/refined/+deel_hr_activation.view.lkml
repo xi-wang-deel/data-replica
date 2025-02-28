@@ -38,36 +38,36 @@ view: +deel_hr_activation {
   dimension_group: signup_to_setup {
     type: duration
     group_label: "2) Duration dimensions"
-    label: "Deel HR Enabled to Setup moment"
+    label: "Org creation to Setup moment"
     intervals: [day, week, month]
-    sql_start: ${dhr_enabled_date} ;;
+    sql_start: ${org_creation_date} ;;
     sql_end: ${setup_date_date} ;;
   }
 
   dimension_group: signup_to_aha {
     type: duration
     group_label: "2) Duration dimensions"
-    label: "Deel HR Enabled  to AHA moment"
+    label: "Org creation to AHA moment"
     intervals: [day, week, month]
-    sql_start: ${dhr_enabled_date} ;;
+    sql_start: ${org_creation_date} ;;
     sql_end: ${aha_date_date} ;;
   }
 
   dimension_group: signup_to_habit {
     type: duration
     group_label: "2) Duration dimensions"
-    label: "Deel HR Enabled  to Habit moment"
+    label: "Org creation to Habit moment"
     intervals: [day, week, month]
-    sql_start: ${dhr_enabled_date} ;;
+    sql_start: ${org_creation_date} ;;
     sql_end: ${habit_date_date} ;;
   }
 
   dimension_group: signup_to_first_timeoff_policy_assigned {
     type: duration
     group_label: "2) Duration dimensions"
-    label: "Deel HR Enabled to first Time Off Policy assigned"
+    label: "Org creation to first Time Off Policy assigned"
     intervals: [day, week, month]
-    sql_start: ${dhr_enabled_date} ;;
+    sql_start: ${org_creation_date} ;;
     sql_end: ${first_time_off_policy_assigned_date} ;;
   }
 

@@ -17,17 +17,25 @@ view: deel_hr_activation {
     sql: ${TABLE}."CURRENT_ACTIVE_WORKERS" ;;
   }
 
-  dimension: days_between_enable_and_setup {
+  dimension: days_between_creation_and_setup {
     type: number
     group_label: "3) Org Data"
-    description: "Days between deel hr enablement and setup moment"
-    sql: ${TABLE}."DAYS_BETWEEN_ENABLE_AND_SETUP" ;;
+    description: "Days between org creation and setup moment"
+    sql: ${TABLE}."DAYS_BETWEEN_CREATION_AND_SETUP" ;;
   }
 
   dimension_group: dhr_enabled {
     type: time
+    description: "Date of the last time Deel HR was enabled for the organization"
     timeframes: [raw, time, date, week, month, quarter, year]
-    sql: ${TABLE}."DHR_ENABLED_DATE" ;;
+    sql: ${TABLE}."DHR_LAST_ENABLED_DATE" ;;
+  }
+
+  dimension_group: org_creation {
+    type: time
+    description: "Date of organization creation"
+    timeframes: [date, week, month, quarter, year]
+    sql: ${TABLE}."ORG_CREATION_DATE" ;;
   }
 
   dimension: first_custom_field_date {
