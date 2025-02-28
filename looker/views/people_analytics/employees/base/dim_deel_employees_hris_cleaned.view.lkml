@@ -867,6 +867,12 @@ view: dim_deel_employees_hris_cleaned {
     description: "How the teams are grouped in Deel for roles division"
   }
 
+  dimension: generation_bucket {
+    type: string
+    sql: ${TABLE}.generation_bucket ;;
+    description: "The generation that the worker belongs depending on their year of birth"
+  }
+
 #}
 
 }

@@ -407,6 +407,14 @@ final as (
         end as worker_status,
         sd.slack_user_id,
         case
+            when year(wi.date_of_birth) between 2009 and 2025 then 'Alpha'
+            when year(wi.date_of_birth) between 1997 and 2008 then 'Gen Z'
+            when year(wi.date_of_birth) between 1981 and 1996 then 'Millenials (Gen Y)'
+            when year(wi.date_of_birth) between 1965 and 1980 then 'Gen X'
+            when year(wi.date_of_birth) between 1946 and 1964 then 'Boomers'
+            when year(wi.date_of_birth) between 1928 and 1945 then 'Silent'
+        end as generation_bucket,
+        case
             when co.country_name = 'The United States of America' then 'United States'
             else co.country_name
         end
