@@ -52,9 +52,9 @@ STAGE = f"{RAW}.API.S3_STAGE_LOOKER_EXPORTS"
 
 
 sql = """
-        COPY INTO @{stage}/{s3_path}
+        COPY INTO @{stage}/{s3_path}/{table}
         from {db}.{schema}.{table}
-        FILE_FORMAT = (FORMAT_NAME = {file_format}
+        FILE_FORMAT = (FORMAT_NAME = '{file_format}'
                       COMPRESSION = NONE )
         OVERWRITE = TRUE
         SINGLE = FALSE
@@ -134,6 +134,7 @@ def main():
                 ),
                 snowflake_conn_id="snowflake_load_conn",
                 schema="API",
+                database=RAW,
             )
 
             files_to_delete >> delete_files >> unload_data
