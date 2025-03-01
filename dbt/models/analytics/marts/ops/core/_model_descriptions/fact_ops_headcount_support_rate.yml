@@ -1,0 +1,69 @@
+version: 2
+
+models:
+  - name: fact_ops_headcount_support_rate
+    config:
+      group: ops
+    description:  |
+
+      This model tracks the monthly headcount of various ops departments, against the number of support cases solved by each department.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("fact_ops_headcount_support_rate__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: department
+        description: |
+          {{ doc("fact_ops_headcount_support_rate__department") }}
+
+      - name: email_support_cases
+        description: |
+          {{ doc("fact_ops_headcount_support_rate__email_support_cases") }}
+
+      - name: google_rcs_support_cases
+        description: |
+          {{ doc("fact_ops_headcount_support_rate__google_rcs_support_cases") }}
+
+      - name: headcount
+        description: |
+          {{ doc("fact_ops_headcount_support_rate__headcount") }}
+
+      - name: mobile_support_cases
+        description: |
+          {{ doc("fact_ops_headcount_support_rate__mobile_support_cases") }}
+
+      - name: month
+        description: |
+          {{ doc("fact_ops_headcount_support_rate__month") }}
+
+      - name: native_messaging_support_cases
+        description: |
+          {{ doc("fact_ops_headcount_support_rate__native_messaging_support_cases") }}
+
+      - name: slack_support_cases
+        description: |
+          {{ doc("fact_ops_headcount_support_rate__slack_support_cases") }}
+
+      - name: social_media_support_cases
+        description: |
+          {{ doc("fact_ops_headcount_support_rate__social_media_support_cases") }}
+
+      - name: support_cases
+        description: |
+          {{ doc("fact_ops_headcount_support_rate__support_cases") }}
+
+      - name: voice_support_cases
+        description: |
+          {{ doc("fact_ops_headcount_support_rate__voice_support_cases") }}
+
+      - name: wechat_support_cases
+        description: |
+          {{ doc("fact_ops_headcount_support_rate__wechat_support_cases") }}
+
+      - name: worker_cost_usd
+        description: |
+          {{ doc("fact_ops_headcount_support_rate__worker_cost_usd") }}

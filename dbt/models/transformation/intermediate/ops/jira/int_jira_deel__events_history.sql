@@ -106,6 +106,7 @@ final as (
             'm.event_ended_at', 'm.event_name', 'm.following_event_name']) }} as unique_pk_id,
         m.issue_id,
         m.event_assigned_user_id,
+        ji.issue_key,
 
         -- Strings
         m.event_category,

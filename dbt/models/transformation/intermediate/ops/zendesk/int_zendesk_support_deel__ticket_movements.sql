@@ -224,11 +224,16 @@ deescalations as ( -- This CTE creates records for each of the declined escalati
         m.chain_depth - 1 as chain_depth,
         false as is_escalation_declined,
         m.escalation_declined_at as moved_at,
-        null as linked_movement_solved_at,
+        l.solved_at as linked_movement_solved_at,
         m.escalation_decline_reason as movement_reason
 
-    from movements as m
-    where is_escalation_declined = true and movement_type != 'original'
+    from
+        movements as m
+        left join tickets as l
+            -- as this is a deescalation, to get the solved timestamp of the de-escalated ticket, we join on the original ticket as these are flipped in this CTE
+            on m.original_ticket_id = l.ticket_id
+    where
+        m.is_escalation_declined = true and m.movement_type != 'original'
 ),
 
 joined_movements as (

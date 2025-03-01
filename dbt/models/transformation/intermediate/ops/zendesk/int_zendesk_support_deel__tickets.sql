@@ -326,7 +326,7 @@ final as (
         tg.is_tagged__1_zd_incident_reviewed_at_min_at as tag_l1_incident_reviewed_at,
         iff(admin_tags.organization_id is not null, true, false) as is_paygroup_tag_in_admin,
         t.is_spam_root_cause,
-        coalesce(datediff('second', t.created_at, field_history.first_closed_at) < 1, false) as was_closed_in_under_1_sec,
+        coalesce(datediff('second', t.created_at, field_history.first_closed_at) < 2, false) as was_closed_in_under_1_sec,
         (t.is_spam_root_cause or was_closed_in_under_1_sec) as exclude_from_analytics,
 
         field_history.first_group_ever,

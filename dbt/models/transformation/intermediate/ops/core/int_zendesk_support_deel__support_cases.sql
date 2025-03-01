@@ -5,6 +5,13 @@
     schema = 'ops',
     tags = ['zendesk_support']
 ) }}
+-- TODO: move this mapping to ZD gsheet or some other central location
+{% set case_type_mapping = {
+    'Mobility': 'Immigration & Mobility',
+    'L1 Support': 'Customer Support & Services',
+    'GSC': 'Global Service Center',
+    'Payroll': 'Payroll Operations'
+} %}
 
 with int_events_history as (
     select *
@@ -29,6 +36,17 @@ int_users as (
 int_ticket_metrics as (
     select *
     from {{ ref('int_zendesk_support_deel__ticket_metrics') }}
+),
+
+jira_assignees as (
+    select
+        issue_key,
+        event_starting_value_raw as jira_assignee_id
+    from
+        {{ ref('int_jira_deel__events_history') }}
+    where
+        event_starting_name = 'Assignee'
+    group by all
 ),
 
 ticket_movement_and_linked_ticket_metrics as (
@@ -75,12 +93,15 @@ ticket_movement_and_linked_ticket_metrics as (
 
 other_ticket_metrics as (
     select
-        root_ticket_id,
-        min(event_started_at) as created_at,
-        count(distinct case when event_category = 'assign' then event_starting_value_raw end) as distinct_agents,
-        boolor_agg(event_category = 'ai_chat') as was_started_in_ai
+        zd_events.root_ticket_id,
+        min(zd_events.event_started_at) as created_at,
+        count(distinct case when zd_events.event_category = 'assign' then zd_events.event_starting_value_raw end) as distinct_zd_agents,
+        count(distinct j.jira_assignee_id) as distinct_jira_agents,
+        boolor_agg(zd_events.event_category = 'ai_chat') as was_started_in_ai
     from
-        int_events_history
+        int_events_history as zd_events
+        left join jira_assignees as j
+            on zd_events.event_ending_value_raw = j.issue_key
 
     group by all
 ),
@@ -121,6 +142,13 @@ final as (
                 when last_issue_status = 'Done' then 'closed_by_agent'
             end
         ) as support_case_status,
+        case
+            {% for group_category, case_type in case_type_mapping.items() %}
+                when tm.last_group_category = '{{ group_category }}'
+                    then '{{ case_type }}'
+            {% endfor %}
+            else tm.last_group_category
+        end as case_type,
 
         -- Numerics
         tm.movements,
@@ -139,10 +167,17 @@ final as (
         tm.frt_business_seconds,
         tm.frt_calendar_seconds,
         tm.frt_instances,
-        om.distinct_agents,
+        om.distinct_zd_agents,
+        om.distinct_jira_agents,
+        -- TODO: update the below to take a distinct count of all agents. Not worried about this at the moment as agents rarely work across both Jira and ZD
+        coalesce(om.distinct_zd_agents, 0) + coalesce(om.distinct_jira_agents, 0) as distinct_agents,
 
         -- Booleans
         om.was_started_in_ai,
+        (
+            root_ticket.first_group_category_ever = 'L1 Support'
+            and tm.last_group_category = 'L1 Support'
+        ) as is_fully_handled_by_l1,
 
         -- Timestamps
         om.created_at,
