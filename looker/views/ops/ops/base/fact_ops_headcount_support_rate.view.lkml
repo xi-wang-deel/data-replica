@@ -1,0 +1,149 @@
+view: fact_ops_headcount_support_rate {
+  sql_table_name:
+   -- if dev -- dev_analytics.ops.fact_ops_headcount_support_rate
+   -- if prod -- analytics.ops.fact_ops_headcount_support_rate
+   ;;
+
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:'HANNAH_WEBB' ;;
+## Created date:02/28/25;;
+## Updated date:02/28/25;;
+## Description:'COmpany Departments aggregated Headcount to analyze Efficiency and other KPIs';;
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
+
+    dimension: unique_key {
+      primary_key: yes
+      hidden: yes
+      type: string
+      sql: ${TABLE}.unique_key ;;
+      description: "unique key of the model; month and department"
+    }
+
+    dimension: department {
+      label: "Department"
+      group_label: "1 -  Department"
+      type: string
+      sql: ${TABLE}.department ;;
+      description: "Company departments, this is normally a tier 3 department, but sometimes takes Tier 2."
+    }
+
+    dimension: headcount {
+      label: "Headcount #"
+      group_label: "1 -  Department"
+      type: number
+      sql: ${TABLE}.headcount ;;
+      description: "Total headcount in this department in this month"
+    }
+
+    dimension: worker_cost_usd {
+      label: "Workers Cost (USD) Total"
+      group_label: "1 -  Department"
+      type: string
+      sql: ${TABLE}.worker_cost_usd ;;
+      description: "Total cost of workers in this department in this month, in USD"
+    }
+
+    dimension: support_cases {
+      label: " 0 - Support Cases Total"
+      group_label: "2 -  Support"
+      type: number
+      sql: ${TABLE}.support_cases ;;
+      description: "Number of support cases solved by this department"
+    }
+
+    dimension: email_support_cases {
+      label: "1 - Support Cases Email Total"
+      group_label: "2 -  Support"
+      type: number
+      sql: ${TABLE}.email_support_cases ;;
+      description: "Number of support cases started in email, solved by this department"
+    }
+
+    dimension: native_messaging_support_cases {
+      label: "1 -Support Cases Chat Total"
+      group_label: "2 -  Support"
+      type: number
+      sql: ${TABLE}.native_messaging_support_cases ;;
+      description: "Number of support cases started in native messaging, solved by this department"
+    }
+
+    dimension: voice_support_cases {
+      label: "1 -Support Cases Voice Total"
+      group_label: "2 -  Support"
+      type: number
+      sql: ${TABLE}.voice_support_cases ;;
+      description: "Number of support cases started in voice, solved by this department"
+    }
+
+    dimension: slack_support_cases {
+      label: "1 -Support Cases Slack Total"
+      group_label: "2 -  Support"
+      type: number
+      sql: ${TABLE}.slack_support_cases ;;
+      description: "Number of support cases started in slack, solved by this department"
+    }
+
+    dimension: social_media_support_cases {
+      hidden: yes
+      label: "1 - Support Cases Social Media Total"
+      group_label: "2 -  Support"
+      type: number
+      sql: ${TABLE}.social_media_support_cases ;;
+      description: "Number of support cases started in social media, solved by this department"
+    }
+
+    dimension: mobile_support_cases {
+      hidden: yes
+      label: "1 - Support Cases Mobile Total"
+      group_label: "2 -  Support"
+      type: number
+      sql: ${TABLE}.mobile_support_cases ;;
+      description: "Number of support cases started in mobile, solved by this department"
+    }
+
+    dimension: wechat_support_cases {
+      hidden: yes
+      label: "1 - Support Cases wechat Total"
+      group_label: "2 -  Support"
+      type: number
+      sql: ${TABLE}.wechat_support_cases ;;
+      description: "Number of support cases started in wechat, solved by this department"
+    }
+
+    dimension: google_rcs_support_cases {
+      hidden: yes
+      label: "1 - Support Cases Google RCS Total"
+      group_label: "2 -  Support"
+      type: number
+      sql: ${TABLE}.google_rcs_support_cases ;;
+      description: "Number of support cases started in Google RCS, solved by this department"
+    }
+
+    dimension_group: month {
+      label: "Reported"
+      group_label: "0 -  Timeframe"
+      type: time
+      timeframes: [
+        month,
+        quarter,
+        year
+      ]
+      sql: ${TABLE}.month ;;
+      description: "The month being tracked"
+    }
+
+#}
+
+  }

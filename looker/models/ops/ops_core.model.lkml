@@ -44,6 +44,14 @@ explore: fact_ops_support_cases {
   }
 }
 
+explore: fact_ops_headcount_support_rate {
+label: "Ops HC Support Rate"
+view_label: "» Ops HC Support Rate"
+
+}
+
+
+
 # VALUE FORMATS
 
 named_value_format: currency_value_format {
