@@ -89,7 +89,7 @@ load_payout_enriched as (
             {{ agg_description.agg_column }}::text as agg_column,
             '{{ agg_description.agg_type }}' as agg_type,
             date_trunc('day', created_at)::date as payout_date,
-            sum(initial_withdrawal_amount_usd)::number(10, 2) as sum_one_day_actual_usd
+            sum(initial_withdrawal_amount_usd)::number(15, 2) as sum_one_day_actual_usd
 
         from load_payout_enriched
         where agg_column is not null
