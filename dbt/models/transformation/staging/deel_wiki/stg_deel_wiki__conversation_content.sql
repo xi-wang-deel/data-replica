@@ -64,6 +64,7 @@ with final as (
         is_agent,
         lower(feedback_group) in ('inaccurate', 'incorrect', 'irrelevant', 'no_answer', 'not_enough_details', 'other', 'thumbs_down', 'wrong_topic')
             as is_negative_feedback,
+        metadata['is_urgent_escalation']::boolean as is_urgent_escalation,
 
         -- Dates
 

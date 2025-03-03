@@ -165,6 +165,10 @@ models:
         description: |
           {{ doc("fact_deel_ai_conversations__conversation_content_rank_desc") }}
 
+      - name: is_urgent_escalation
+        description: |
+          {{ doc("deel_wiki_conversation_content__is_urgent_escalation") }}
+
       - name: is_negative_feedback
         description: |
           {{ doc("deel_wiki_conversation_content__is_negative_feedback") }}

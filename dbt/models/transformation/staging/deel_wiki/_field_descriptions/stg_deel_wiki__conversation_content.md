@@ -163,3 +163,7 @@ Name of the "do it for me" workflow.
 {% docs deel_wiki_conversation_content__is_pre_canned %}
 Flags if the conversation is pre-canned; a hard-coded reply based on certain criteria on the questions.
 {% enddocs %}
+
+{% docs deel_wiki_conversation_content__is_urgent_escalation %}
+Indicates if the conversation requires urgent escalation.
+{% enddocs %}

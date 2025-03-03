@@ -142,6 +142,10 @@ models:
         description: |
           {{ doc("deel_wiki_conversation_content__is_cached") }}
 
+      - name: is_urgent_escalation
+        description: |
+          {{ doc("deel_wiki_conversation_content__is_urgent_escalation") }}
+
       - name: feedback_opened_at
         description: |
           {{ doc("deel_wiki_conversation_content__feedback_opened_at") }}
