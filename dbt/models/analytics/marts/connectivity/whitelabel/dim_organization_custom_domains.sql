@@ -20,7 +20,8 @@ with custom_domains as (
         is_custom_domain_added,
         is_setup_completed,
         custom_domain_created_at,
-        custom_domain_updated_at
+        custom_domain_updated_at,
+        setup_completed_at
 
     from {{ ref('stg_deel_public__organization_custom_domains') }}
     where is_most_recent_version = true
@@ -48,7 +49,8 @@ final as (
         custom_domains.is_setup_completed,
         iff(whitelabel_orgs.organization_id is not null, true, false) as is_whitelabel_org,
         custom_domains.custom_domain_created_at,
-        custom_domains.custom_domain_updated_at
+        custom_domains.custom_domain_updated_at,
+        custom_domains.setup_completed_at
 
     from custom_domains
         left join whitelabel_orgs

@@ -112,3 +112,7 @@ models:
       - name: settings
         description: |
           {{ doc("stg_deel_public__organization_custom_domains__settings") }}
+
+      - name: setup_completed_at
+        description: |
+          {{ doc("stg_deel_public__organization_custom_domains__setup_completed_at") }}

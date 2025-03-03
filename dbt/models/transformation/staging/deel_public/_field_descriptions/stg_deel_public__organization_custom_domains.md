@@ -50,7 +50,7 @@ Flags if there is a logo added.
 {% enddocs %}
 
 {% docs stg_deel_public__organization_custom_domains__is_color_added %}
-Flags if there is a color added.
+Flags if there is a color added. (only primary colors are considered)
 {% enddocs %}
 
 {% docs stg_deel_public__organization_custom_domains__is_custom_domain_added %}
@@ -58,7 +58,7 @@ Flags if there is custom domain added.
 {% enddocs %}
 
 {% docs stg_deel_public__organization_custom_domains__is_setup_completed %}
-Flags if custom domain setup is completed.
+Flags if custom domain setup is completed (logo and color added)
 {% enddocs %}
 
 {% docs stg_deel_public__organization_custom_domains__settings %}
@@ -67,4 +67,8 @@ SSO settings of the custom domain.
 
 {% docs stg_deel_public__organization_custom_domains__custom_domain_created_at %}
 Timestamp when the custom domain is created.
+{% enddocs %}
+
+{% docs stg_deel_public__organization_custom_domains__setup_completed_at %}
+Timestamp when the custom domain is completed. (logo and color added)
 {% enddocs %}

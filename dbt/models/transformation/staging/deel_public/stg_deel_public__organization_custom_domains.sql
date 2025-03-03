@@ -4,7 +4,7 @@
   config(
     materialized = 'view',
     schema = 'deel_public',
-    tags = ['daily']
+    tags = ['bi_daily']
   )
 }}
 
@@ -39,25 +39,19 @@ with final as (
 
         -- Booleans
         free as is_domain_free,
-        iff(
-            coalesce(light_mode_logo, light_mode_logo_small, dark_mode_logo, dark_mode_logo_small) is not null,
-            true,
-            false
-        ) as is_logo_added,
-        iff(
-            coalesce(light_mode_primary_color, light_mode_logo_small, secondary_color) is not null,
-            true,
-            false
-        ) as is_color_added,
-        true as is_custom_domain_added,
-        -- to check if all conditions are true
-        is_custom_domain_added = true and is_logo_added = true and is_color_added = true as is_setup_completed,
+        light_mode_logo is not null and light_mode_logo_small is not null
+        and dark_mode_logo is not null and dark_mode_logo_small is not null as is_logo_added,
+        light_mode_primary_color is not null and dark_mode_primary_color is not null as is_color_added,
+        custom_domain_name is not null as is_custom_domain_added,
+        is_logo_added = true and is_color_added = true as is_setup_completed,
         dbt_valid_to is null as is_most_recent_version,
 
         -- Dates
         -- Timestamps
         createdat as custom_domain_created_at,
         updatedat as custom_domain_updated_at,
+        -- completed_at available from 2025-02-19, using created_at as proxy for older rows
+        iff(is_setup_completed = true, coalesce(completed_at, custom_domain_created_at), null) as setup_completed_at,
         dbt_valid_from as valid_from,
         dbt_valid_to as valid_to,
         _fivetran_synced as fivetran_synced_at,
