@@ -377,6 +377,20 @@ view: rpt_cs_onboarding_readiness {
     ;;
   }
 
+  dimension: is_client_ready {
+    group_label: "Flags"
+    type: yesno
+    sql: ${TABLE}.is_client_ready ;;
+    description: "Flag that determines whether or not the client is ready for onboarding (based on the existence or lack of a Client Ready Date)."
+    html:
+    {% if value == 'No' %}
+    <p style="color: white; background-color: #F03F3F;">{{ value }}</p>
+    {% elsif value == 'Yes' %}
+    <p style="color: black;">{{ value }}</p>
+    {% endif %}
+    ;;
+  }
+
   dimension: is_client_readiness_delay_sales_gld {
     group_label: "Flags"
     type: yesno
