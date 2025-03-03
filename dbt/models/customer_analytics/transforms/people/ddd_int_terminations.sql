@@ -150,7 +150,10 @@ terminations as (
     select
         t.peo_employee_termination_id as termination_id,
         null as termination_reason_id,
-        t.custom_termination_reason_id,
+        case
+            when t.custom_termination_reason_id is null then null
+            else try_cast(t.custom_termination_reason_id as numeric)
+        end as custom_termination_reason_id,
         t.termination_impact_id,
         peo.deel_contract_id as contract_id,
         c.contract_type,

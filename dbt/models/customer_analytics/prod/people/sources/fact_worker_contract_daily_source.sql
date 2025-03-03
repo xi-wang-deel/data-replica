@@ -4,6 +4,7 @@
   config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_CUSTOMER_ANALYTICS_REPORTING_DB'),
+    snowflake_warehouse = 'TRANSFORMING_S',
     schema = 'ddd_people',
     tags = ['ddd', 'ddd_source']
     )
