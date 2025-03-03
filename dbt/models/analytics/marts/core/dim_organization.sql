@@ -498,6 +498,7 @@ final as (
         oo.is_onboarding_completed,
         oo.is_deel_hr_onboarding_completed,
         base_organization.is_opted_out_of_reference_participation,
+        base_organization.has_mandatory_overdue_fee,
 
         -- Booleans - Product Activation
         base_organization.has_api_enabled,
@@ -583,6 +584,7 @@ final as (
         connected_integrations.min_integration_date,
         base_organization.last_saas_revenue_date,
         base_organization.max_churn_month,
+        base_organization.mandatory_overdue_fee_setting_created_at,
 
 
         -- Timestamps

@@ -590,6 +590,14 @@ approval_policies_contract_creation as (
     group by all
 ),
 
+mandatory_overdue_fees_setting as (
+    select
+        organization_id,
+        created_at as mandatory_overdue_fee_setting_created_at
+    from {{ ref('stg_deel_public__organization_settings') }}
+    where key = 'mandatory_overdue_fee'
+),
+
 final as (
     select
         -- IDs
@@ -731,6 +739,7 @@ final as (
         bgc_orgs.org_request_bgc as has_org_requested_bgc,
         bgc_orgs.organization_id is not null as org_has_bgc_account,
         apcc.has_contract_creation_approval_policy,
+        ofs.organization_id is not null as has_mandatory_overdue_fee,
 
         -- Booleans - Product Activation Pane on Org
         pa.is_deel_hr_enabled,
@@ -813,6 +822,7 @@ final as (
         rdpo.last_saas_revenue_date,
         lcm.max_churn_month,
         rdpo.min_revenue_date,
+        ofs.mandatory_overdue_fee_setting_created_at,
 
         -- Timestamps
         ocp.churn_predicted_at,
@@ -964,6 +974,8 @@ final as (
             on org.organization_id = ewa.ewa_organizations_id
         left join approval_policies_contract_creation as apcc
             on org.organization_id = apcc.organization_id
+        left join mandatory_overdue_fees_setting as ofs
+            on org.organization_id = ofs.organization_id
 )
 
 select *

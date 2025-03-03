@@ -456,3 +456,11 @@ Number of org entities that have gone through the CDD process
 {% docs base_organization__count_cdd_approved_entities %}
 Number of org entities that have passed the CDD process
 {% enddocs %}
+
+{% docs base_organization__has_mandatory_overdue_fee %}
+Flags if an organization has a row with key = 'mandatory_overdue_fee' in the organization settings. True if it has the config, false if it doesn't
+{% enddocs %}
+
+{% docs base_organization__mandatory_overdue_fee_setting_created_at %}
+Creation date of the row with key = 'mandatory_overdue_fee' in the organization settings
+{% enddocs %}

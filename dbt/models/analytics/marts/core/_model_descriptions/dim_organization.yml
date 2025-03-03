@@ -1109,3 +1109,11 @@ models:
       - name: count_cdd_approved_entities
         description: |
           {{ doc("base_organization__count_cdd_approved_entities") }}
+
+      - name: has_mandatory_overdue_fee
+        description: |
+          {{ doc("base_organization__has_mandatory_overdue_fee") }}
+
+      - name: mandatory_overdue_fee_setting_created_at
+        description: |
+          {{ doc("base_organization__mandatory_overdue_fee_setting_created_at") }}
