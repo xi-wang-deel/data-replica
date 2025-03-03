@@ -1,12 +1,24 @@
+-- alert_looker_content_validation_errors_weekly_report.sql
+
+
+{{ config(
+    materialized = 'view',
+    database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
+    schema = 'slack_alerts',
+    tags = ['slack_alerts']
+) }}
+
+
 with error_summary as (
     select
         coalesce(team_owner, 'unknown-team') as team_owner,
         count(*) as error_count
     from
-        ANALYTICS.data_internal.fact_looker_content_validation
+        {{ ref('fact_looker_content_validation') }}
     group by
         coalesce(team_owner, 'unknown-team')
 ),
+
 total_errors as (
     select
         'Total Content Validation Errors' as team_owner,
@@ -14,6 +26,7 @@ total_errors as (
     from
         error_summary
 )
+
 select
     team_owner,
     error_count,
@@ -28,9 +41,4 @@ select
 from
     total_errors
 order by
-    error_count desc;
-
-
-
-
-
+    error_count desc

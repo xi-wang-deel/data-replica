@@ -1,0 +1,63 @@
+version: 2
+
+models:
+  - name: stg_api__zendesk_audit_logs
+    config:
+      group: ops
+    description: |
+      This model stages data from the Zendesk audit logs, capturing changes to tickets and related actions.
+    columns:
+      - name: id
+        description: |
+          {{ doc("stg_api__zendesk_audit_logs__id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: actor_id
+        description: |
+          {{ doc("stg_api__zendesk_audit_logs__actor_id") }}
+
+      - name: source_id
+        description: |
+          {{ doc("stg_api__zendesk_audit_logs__source_id") }}
+
+      - name: action
+        description: |
+          {{ doc("stg_api__zendesk_audit_logs__action") }}
+
+      - name: change_description
+        description: |
+          {{ doc("stg_api__zendesk_audit_logs__change_description") }}
+
+      - name: ip_address
+        description: |
+          {{ doc("stg_api__zendesk_audit_logs__ip_address") }}
+
+      - name: source_label
+        description: |
+          {{ doc("stg_api__zendesk_audit_logs__source_label") }}
+
+      - name: url
+        description: |
+          {{ doc("stg_api__zendesk_audit_logs__url") }}
+
+      - name: source_type
+        description: |
+          {{ doc("stg_api__zendesk_audit_logs__source_type") }}
+
+      - name: actor_name
+        description: |
+          {{ doc("stg_api__zendesk_audit_logs__actor_name") }}
+
+      - name: audit_created_by
+        description: |
+          {{ doc("stg_api__zendesk_audit_logs__audit_created_by") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_api__zendesk_audit_logs__created_at") }}
+
+      - name: audit_created_at
+        description: |
+          {{ doc("stg_api__zendesk_audit_logs__audit_created_at") }}

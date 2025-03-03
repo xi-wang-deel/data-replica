@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: alert_looker_content_validation_errors
+    config:
+      group: ops
+    description: |
+      This model retrieves and validates content-related errors from Looker, highlighting issues like missing data or invalid configurations, and provides details about the team owners, views, favorites, and element paths.
+    columns:
+      - name: error
+        description: |
+          {{ doc("alert_looker_content_validation_errors__error") }}
+
+      - name: data_team_owner
+        description: |
+          {{ doc("alert_looker_content_validation_errors__data_team_owner") }}
+
+      - name: element_view_count
+        description: |
+          {{ doc("alert_looker_content_validation_errors__element_view_count") }}
+
+      - name: element_favorite_count
+        description: |
+          {{ doc("alert_looker_content_validation_errors__element_favorite_count") }}
+
+      - name: folder
+        description: |
+          {{ doc("alert_looker_content_validation_errors__folder") }}
+
+      - name: element_path
+        description: |
+          {{ doc("alert_looker_content_validation_errors__element_path") }}
+
+      - name: element_title
+        description: |
+          {{ doc("alert_looker_content_validation_errors__element_title") }}
+
+      - name: field_name
+        description: |
+          {{ doc("alert_looker_content_validation_errors__field_name") }}
+
+      - name: explore_name
+        description: |
+          {{ doc("alert_looker_content_validation_errors__explore_name") }}
+
+      - name: model_name
+        description: |
+          {{ doc("alert_looker_content_validation_errors__model_name") }}
+
+      - name: slack_users_column
+        description: |
+          {{ doc("alert_looker_content_validation_errors__slack_users_column") }}

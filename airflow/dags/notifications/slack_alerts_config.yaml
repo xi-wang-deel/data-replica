@@ -88,7 +88,7 @@
     Triggers
     
     Please review the list for any changes that may impact workflows or require communication to stakeholders. Tag all impacted stakeholders for visibility.
-  query_path: alert_queries/ops/zendesk_audit_log_changes.sql
+  model: alert_zendesk_audit_log_changes
 
 - name: jira_audit_log_changes
   owner: ops
@@ -105,7 +105,7 @@
     Custom Fields
     
     Please review the list for any changes that may impact workflows or require communication to stakeholders. Tag all impacted stakeholders for visibility.
-  query_path: alert_queries/ops/jira_audit_log_changes.sql
+  model: alert_jira_audit_log_changes
 
 - name: eor_overlapping_contracts
   owner: eor
@@ -148,7 +148,7 @@
     
     Check the <https://deel.cloud.looker.com/dashboards/570|"CX Daily Monitoring"> dashboard :looker_:
 
-  query_path: alert_queries/ops/zendesk_no_chats_in_the_last_hour.sql
+  model: alert_zendesk_no_chats_in_the_last_hour
 
 - name: zendesk_no_emails_in_last_hour
   owner: ops
@@ -160,7 +160,7 @@
     
     Check the <https://deel.cloud.looker.com/dashboards/570|"CX Daily Monitoring"> dashboard :looker_:
 
-  query_path: alert_queries/ops/zendesk_no_emails_in_the_last_hour.sql
+  model: alert_zendesk_no_emails_in_the_last_hour
 
 - name: on_call_weekly_summary
   owner: data_platform
@@ -231,7 +231,7 @@
     
     As of midnight, these were the errors linked to your team's Explores:
 
-  query_path: alert_queries/ops/looker_content_validation_errors.sql
+  model: alert_looker_content_validation_errors
   slack_users_column: slack_users_column
 
 - name: looker_new_explore_created
@@ -243,7 +243,7 @@
     :red-siren: These new Looker Explore were created last week! Please assign yourself and your team as owner for the Explores you created in the following link!  :red-siren:
     
     <https://docs.google.com/spreadsheets/d/18z6gTnspJfgd1QTVPDIWk-gqv-NM6ONfUAVXaIqlvWE/edit?gid=0#gid=0|"Looker Explores Documentation">  :gsheets: :
-  query_path: alert_queries/ops/looker_new_explore_created.sql
+  model: alert_looker_new_explore_created
 
 - name: looker_content_validation_error_weekly_report
   owner: ops
@@ -257,7 +257,7 @@
     
     Let's keep :looker_: clean :broom:
     
-  query_path: alert_queries/ops/looker_content_validation_errors_weekly_report.sql
+  model: alert_looker_content_validation_errors_weekly_report
 
 - name: test_send_query_results_dm
   owner: data_platform
@@ -278,21 +278,7 @@
     
     :deel-speed: Action: Delete any macros that are no longer in use.
 
-  query_path: alert_queries/ops/zendesk_unused_macros_cleanup.sql
-
-- name: looker_team_meeting_agenda_reminder
-  owner: ops
-  type: send_if_true
-  schedule_interval: '@daily'
-  channel: C05M9E5KXDK
-  message: |
-
-    :wave: Hi, Team!
-    :bell: Just a friendly reminder for our Looker Bi-Weekly Call
-    :bulb: If you're interested in presenting what you're working on or discuss any initiative you might have, please fill in a slot in the <https://docs.google.com/spreadsheets/d/18mOCD-l4ViT2XYybZOU85Lzg5mlT3JFoRUT2QZuAumM/edit?gid=0#gid=0|"agenda"> for next week's call:date:
-    *This reminder is sent every second Wednesday to help us plan the next week's call in advance.*
-
-  query_path: alert_queries/ops/looker_team_meeting_agenda_reminder.sql
+  model: alert_zendesk_unused_macros_cleanup
 
 - name: hrx_india_eors_rejoining_in_same_month
   owner: ops
@@ -302,8 +288,7 @@
   message: |
     
     :mag: Attention Team, the following employee(s) in India have an ending contract and a starting contract in the same month. Please take necessary action.
-
-  query_path: alert_queries/ops/hrx_india_eors_rejoining_in_same_month.sql
+  model: alert_hrx_india_eors_rejoining_in_same_month
 
 - name: test_snowflake_admin_usage
   owner: data_platform

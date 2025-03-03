@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: alert_hrx_india_eors_rejoining_in_same_month
+    config:
+      group: ops
+    description: |
+      Identifies EOR contracts where employees in India rejoined within the same month.
+    columns:
+      - name: organization
+        description: |
+          {{ doc("alert_hrx_india_eors_rejoining_in_same_month__organization") }}
+      - name: client_email
+        description: |
+          {{ doc("alert_hrx_india_eors_rejoining_in_same_month__client_email") }}
+      - name: alert_hrx_india_eors_rejoining_in_same_month__new_contract_oid
+        description: |
+          {{ doc("alert_hrx_india_eors_rejoining_in_same_month__new_contract_oid") }}
+      - name: new_contract_actual_start_date
+        description: |
+          {{ doc("alert_hrx_india_eors_rejoining_in_same_month__new_contract_actual_start_date") }}
+      - name: employee_email
+        description: |
+          {{ doc("alert_hrx_india_eors_rejoining_in_same_month__employee_email") }}
+      - name: employee_legal_name
+        description: |
+          {{ doc("alert_hrx_india_eors_rejoining_in_same_month__employee_legal_name") }}
+      - name: previous_contract_end_date
+        description: |
+          {{ doc("alert_hrx_india_eors_rejoining_in_same_month__previous_contract_end_date") }}
+      - name: previous_contract_oid
+        description: |
+          {{ doc("alert_hrx_india_eors_rejoining_in_same_month__previous_contract_oid") }}

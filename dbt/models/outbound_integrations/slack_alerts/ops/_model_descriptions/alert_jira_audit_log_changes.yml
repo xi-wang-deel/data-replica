@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: alert_jira_audit_log_changes
+    config:
+      group: ops
+    description: |
+      Shares the latest Jira Changes to the A&A team & Stakeholders.
+    columns:
+      - name: created
+        description: |
+          {{ doc("alert_jira_audit_log_changes__created") }}
+
+      - name: category
+        description: |
+          {{ doc("alert_jira_audit_log_changes__category") }}
+
+      - name: user_name
+        description: |
+          {{ doc("alert_jira_audit_log_changes__user_name") }}
+
+      - name: summary
+        description: |
+          {{ doc("alert_jira_audit_log_changes__summary") }}
+
+      - name: objectitem
+        description: |
+          {{ doc("alert_jira_audit_log_changes__objectitem") }}
+
+      - name: associateditems
+        description: |
+          {{ doc("alert_jira_audit_log_changes__associateditems") }}
+
+      - name: changedvalues
+        description: |
+          {{ doc("alert_jira_audit_log_changes__changedvalues") }}

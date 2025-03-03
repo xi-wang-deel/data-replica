@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: alert_zendesk_unused_macros_cleanup
+    config:
+      group: ops
+    description: |
+      This model identifies unused macros in Zendesk from the past 30 days. It fetches data from the `stg_zendesk_support_deel__ticket_macro` and `stg_zendesk_support_deel__ticket_macro_reference` tables, marking macros that were not used in the past 30 days and displaying their usage frequency.
+
+    columns:
+      - name: macro_id
+        description: |
+          {{ doc("alert_zendesk_unused_macros_cleanup__macro_id") }}
+
+      - name: macro_title
+        description: |
+          {{ doc("alert_zendesk_unused_macros_cleanup__macro_title") }}
+
+      - name: macro_description
+        description: |
+          {{ doc("alert_zendesk_unused_macros_cleanup__macro_description") }}
+
+      - name: created_at
+        description: |
+          {{ doc("alert_zendesk_unused_macros_cleanup__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("alert_zendesk_unused_macros_cleanup__updated_at") }}
+
+      - name: macro_url
+        description: |
+          {{ doc("alert_zendesk_unused_macros_cleanup__macro_url") }}
+
+      - name: was_unused_in_last_30_days
+        description: |
+          {{ doc("alert_zendesk_unused_macros_cleanup__was_unused_in_last_30_days") }}
+
+      - name: total_times_used_in_last_30_days
+        description: |
+          {{ doc("alert_zendesk_unused_macros_cleanup__total_times_used_in_last_30_days") }}
