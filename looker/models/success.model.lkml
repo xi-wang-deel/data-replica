@@ -92,24 +92,6 @@ explore: csat_typeform {
   }
 }
 
-explore: cs_activity_monthly {
-  label: "[IN DEVELOPMENT] CS Activity Monthly"
-  view_label: "CS Activity Monthly"
-  join: dim_organization {
-    view_label: "Organization"
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${cs_activity_monthly.organization_id} = ${dim_organization.organization_id}::text ;;
-  }
-  join: dim_salesforce_user {
-    from: salesforce_users
-    view_label: "Salesforce Owner"
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${cs_activity_monthly.sf_owner_id} = ${dim_salesforce_user.user_id} ;;
-  }
-}
-
 explore: cs_engagement {
   label: "CS Engagement"
   view_label: "CS Engagement"
