@@ -49,18 +49,29 @@ daily_hris_profile_spine as ( -- import date / hris_profile_id values for date s
     group by all
 ),
 
-hris_direct_employees as ( -- calculating the number of hris direct employees active per organization by date (total)
+
+active_workers as ( -- calculating the number of workers and hris direct employees active per organization by date (total)
     select
         contracts_activity.organization_id as organization_id,
         contracts_activity.date as date,
-        count(contracts_activity.hris_profile_id) as count_direct_employees,
-        count(case when hp.is_app_experience_lightweight then contracts_activity.hris_profile_id end)
-            as count_lightweight_profiles
+        count(
+            distinct contracts_activity.hris_profile_id
+        ) as count_active_workers,
+        count(
+            case
+                when contracts_activity.contract_type_group = 'hris'
+                    then contracts_activity.hris_profile_id
+            end
+        ) as count_direct_employees,
+        count(
+            case
+                when contracts_activity.contract_type_group = 'hris' and hp.is_app_experience_lightweight
+                    then contracts_activity.hris_profile_id
+            end
+        ) as count_lightweight_profiles
     from daily_hris_profile_spine as contracts_activity
         left join direct_employees as hp
             on contracts_activity.hris_profile_id = hp.hris_profile_id
-    where
-        contracts_activity.contract_type_group = 'hris'
     group by contracts_activity.organization_id, contracts_activity.date
 ),
 
@@ -452,7 +463,9 @@ hr__workers_w_org_structure as (
                         on hp.hris_team_id = team.hris_team_id
                     inner join {{ ref('stg_deel_public__hris_org_structures') }} as str
                         on team.hris_org_structure_id = str.hris_org_structure_id
-                where hp.hris_team_id is not null
+                where
+                    hp.hris_team_id is not null
+                    and not hp.is_supportive
 
                 union all
 
@@ -491,6 +504,25 @@ hr__workers_w_org_structure as (
     group by all
 ),
 
+org_chart_settings as (
+    select
+        organization_id,
+        updated_at::date as date,
+        count(case when key = 'deel-hr-org_chart' then organization_settings_id end) as count_disabled_org_chart,
+        count(case when key != 'deel-hr-org_chart' then organization_settings_id end) as count_disabled_org_chart_for_any_worker_type
+    from {{ ref('stg_deel_public__organization_settings') }}
+    where
+        value = false
+        and key in (
+            'deel-hr-org_chart',
+            'deel-hr-contractor',
+            'deel-hr-eor_employee',
+            'deel-hr-gp_direct_employee',
+            'deel-hr-hris_direct_employee'
+        )
+    group by all
+),
+
 aggregated_results as (
     select
         {{ dbt_utils.generate_surrogate_key(['cross_join.date',
@@ -504,11 +536,14 @@ aggregated_results as (
         cross_join.company_segment,
         cross_join.company_size_segment,
 
+        -- overall active workers
+        coalesce(active_workers.count_active_workers, 0) as count_active_workers,
+
         -- auto enabled
         tfour_release.is_deel_hr_auto_enabled as is_deel_hr_auto_enabled,
 
         -- hris direct employees
-        coalesce(hris_direct_employees.count_direct_employees, 0) as count_direct_employees,
+        coalesce(active_workers.count_direct_employees, 0) as count_direct_employees,
 
         -- hris direct employees offboarding
         activation_metrics.count_direct_employees_offboarded,
@@ -520,7 +555,7 @@ aggregated_results as (
         activation_metrics.are_direct_employees_onboarded_on_date,
 
         -- pwacs
-        coalesce(hris_direct_employees.count_lightweight_profiles, 0) as count_lightweight_profiles,
+        coalesce(active_workers.count_lightweight_profiles, 0) as count_lightweight_profiles,
 
         -- pwacs
         coalesce(hris_direct_employees_offboarding.count_lightweight_profiles, 0) as count_lightweight_profiles_offboarded,
@@ -659,13 +694,22 @@ aggregated_results as (
         demo.count_gender_fields_filled_to_date,
         demo.count_workers_eligible_for_gender_field,
         demo.count_ethnicity_fields_filled_to_date,
-        demo.count_workers_eligible_for_ethnicity_field
+        demo.count_workers_eligible_for_ethnicity_field,
+        --org chart settings
+        (
+            sum(coalesce(org_chart_settings.count_disabled_org_chart, 0))
+                over (partition by cross_join.organization_id order by cross_join.date)
+        ) = 0 as is_org_chart_enabled,
+        (
+            sum(coalesce(org_chart_settings.count_disabled_org_chart_for_any_worker_type, 0))
+                over (partition by cross_join.organization_id order by cross_join.date)
+        ) > 0 as is_org_chart_disabled_for_any_worker_type
 
     from cross_join
-        left join hris_direct_employees
+        left join active_workers
             on
-                cross_join.organization_id = hris_direct_employees.organization_id
-                and cross_join.date = hris_direct_employees.date
+                cross_join.organization_id = active_workers.organization_id
+                and cross_join.date = active_workers.date
         left join tfour_release
             on
                 cross_join.organization_id = tfour_release.organization_id
@@ -746,6 +790,10 @@ aggregated_results as (
             on
                 cross_join.organization_id = activation_metrics.organization_id
                 and cross_join.date = activation_metrics.reporting_date
+        left join org_chart_settings
+            on
+                cross_join.organization_id = org_chart_settings.organization_id
+                and cross_join.date = org_chart_settings.date
 ),
 
 final as (
@@ -806,7 +854,7 @@ final as (
         is_deel_hr_feature_active_on_date,
         daily_sum_features_used,
         sum_features_used_28d,
-
+        count_active_workers,
         count_workers_with_assigned_relationships_to_date,
         count_workers_with_assigned_manager_to_date,
         count_workers_with_assigned_other_relationships_to_date,
@@ -816,7 +864,8 @@ final as (
         count_workers_with_assigned_structures_to_date,
         has_majority_org_structure_assigned,
         has_reached_org_structure_setup,
-
+        is_org_chart_enabled,
+        is_org_chart_disabled_for_any_worker_type,
         count_active_workers_eor,
         count_active_workers_gp,
         count_recipients_last_6_months_eor,

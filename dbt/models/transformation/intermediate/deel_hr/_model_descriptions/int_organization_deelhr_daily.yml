@@ -302,3 +302,15 @@ models:
       - name: has_reached_org_structure_setup
         description: |
           {{ doc('int_organization_deelhr_daily__has_reached_org_structure_setup') }}
+
+      - name: count_active_workers
+        description: |
+          {{ doc('int_organization_deelhr_daily__count_active_workers') }}
+
+      - name: is_org_chart_enabled
+        description: |
+          {{ doc('int_organization_deelhr_daily__is_org_chart_enabled') }}
+
+      - name: is_org_chart_disabled_for_any_worker_type
+        description: |
+          {{ doc('int_organization_deelhr_daily__is_org_chart_disabled_for_any_worker_type') }}

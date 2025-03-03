@@ -176,3 +176,15 @@ This metric tracks whether the number of workers assigned to an org structure ov
 {% docs int_organization_deelhr_daily__has_reached_org_structure_setup %}
 This metric tracks whether the organization has at least 1 org structure with a value, a worker assigned to an org structure and a worker assigned to a relationship
 {% enddocs %}
+
+{% docs int_organization_deelhr_daily__count_active_workers %}
+Count of hris profiles with at least 1 active contract.
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__is_org_chart_enabled %}
+Whether the Org Chart is enabled for the organization
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__is_org_chart_disabled_for_any_worker_type %}
+Whether the Org Chart visualization is disabled for any of the organization's worker types
+{% enddocs %}

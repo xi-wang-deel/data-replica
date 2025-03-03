@@ -512,6 +512,27 @@ view: metrics_deelhr__bu_product_org_daily {
     description: "Total count of features used by an organization on a single day, summed over the previous 28 days."
   }
 
+  dimension: count_active_workers {
+    type: number
+    group_label: "Deel HR Dimensions"
+    sql: ${TABLE}.count_active_workers ;;
+    description: "Count of hris profiles with at least 1 active contract."
+  }
+
+  dimension: is_org_chart_enabled {
+    type: yesno
+    group_label: "Deel HR Dimensions"
+    sql: ${TABLE}.is_org_chart_enabled ;;
+    description: "Whether the Org Chart is enabled for the organization"
+  }
+
+  dimension: is_org_chart_disabled_for_any_worker_type {
+    type: yesno
+    group_label: "Deel HR Dimensions"
+    sql: ${TABLE}.is_org_chart_disabled_for_any_worker_type ;;
+    description: "Whether the Org Chart visualization is disabled for any of the organization's worker types"
+  }
+
   dimension: has_setup_moment_on_date {
     type: yesno
     group_label: "Activation moments"

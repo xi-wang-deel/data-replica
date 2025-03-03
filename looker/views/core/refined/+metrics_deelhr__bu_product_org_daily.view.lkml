@@ -362,6 +362,13 @@ measure: count_organizations_time_off_adopted_eor_gp_on_date {
   filters: [is_time_off_adopted_eor_gp: "Yes"]
   }
 
+measure: sum_active_workers {
+  group_label: "Deel HR Measures"
+  description: "Number of hris profiles with at least 1 active contract"
+  type: sum
+  sql: ${count_active_workers} ;;
+}
+
 measure: sum_active_workers_eor {
   group_label: "Deel HR Measures"
   description: "Number of active EOR workers on date"

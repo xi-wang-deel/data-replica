@@ -41,6 +41,7 @@ with final as (
         count_workers_with_assigned_other_relationships_to_date,
         count_teams_created,
         count_workers_with_assigned_structures_to_date,
+        count_active_workers,
 
         has_majority_worker_relationships,
         has_majority_org_structure_assigned,
@@ -71,6 +72,8 @@ with final as (
         has_aha_moment_on_date,
         has_habit_moment_on_date,
         has_retained_custom_report_last_30d,
+        is_org_chart_enabled,
+        is_org_chart_disabled_for_any_worker_type,
         count_demographic_fields_enabled_to_date,
         count_demographic_fields_disabled_to_date,
         count_demographic_fields_filled_on_date,
@@ -97,7 +100,6 @@ with final as (
         csm_edited_workforce_size,
         total_workforce,
         is_deel_plugins_enabled
-
 
     from {{ ref('int_organization_deelhr_daily') }}
 )
