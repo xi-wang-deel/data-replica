@@ -270,7 +270,7 @@ class SlackMessages:
                 self.send_message(
                     message=final_msg,
                     context=context,
-                    channel=slack_channel,
+                    channel=slack_channel if self.is_prod else TEST_SLACK_CHANNEL,
                 )
 
     def send_dbt_failure_alert(
