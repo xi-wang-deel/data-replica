@@ -120,7 +120,25 @@ final as ( -- combine date spine and key revenue metrics at organization level
         coalesce(round(rmd.service_revenue_usd, 2), 0) as service_revenue_usd,
         coalesce(round(rmd.revenue_usd, 2), 0) as revenue_usd,
         coalesce(round(rmd.arr_usd, 2), 0) as arr_usd,
-        rmd.saas_revenue_usd > 0 or rmd.service_revenue_usd > 0 as is_organization_generating_saas_service_revenue_monthly
+        rmd.saas_revenue_usd > 0 or rmd.service_revenue_usd > 0 as is_organization_generating_saas_service_revenue_monthly,
+        coalesce(round(
+            rmd.existing_business_revenue_usd
+            - lag(rmd.existing_business_revenue_usd, 1)
+                over (partition by rods.organization_id, rods.primary_product_code, rods.business_unit order by rods.date asc)
+            - lag(rmd.new_logo_revenue_usd, 1)
+                over (partition by rods.organization_id, rods.primary_product_code, rods.business_unit order by rods.date asc)
+            - lag(rmd.cross_sell_revenue_usd, 1)
+                over (partition by rods.organization_id, rods.primary_product_code, rods.business_unit order by rods.date asc), 2
+        ), 0) as existing_business_revenue_usd_mom,
+        coalesce(round(
+            rmd.existing_business_saas_revenue_usd
+            - lag(rmd.existing_business_saas_revenue_usd, 1)
+                over (partition by rods.organization_id, rods.primary_product_code, rods.business_unit order by rods.date asc)
+            - lag(rmd.new_logo_saas_revenue_usd, 1)
+                over (partition by rods.organization_id, rods.business_unit order by rods.date asc)
+            - lag(rmd.cross_sell_saas_revenue_usd, 1)
+                over (partition by rods.organization_id, rods.primary_product_code, rods.business_unit order by rods.date asc), 2
+        ), 0) as existing_business_saas_revenue_usd_mom
     from
         revenue_org_date_spine as rods
         left join revenue_metrics_monthly as rmd

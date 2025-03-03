@@ -89,3 +89,11 @@ models:
       - name: existing_business_saas_revenue_usd
         description: |
           {{ doc("fact_organization_product_monthly__existing_business_saas_revenue_usd") }}
+
+      - name: existing_business_saas_revenue_usd_mom
+        description: |
+          {{ doc("fact_organization_product_monthly__existing_business_saas_revenue_usd_mom") }}
+
+      - name: existing_business_revenue_usd_mom
+        description: |
+          {{ doc("fact_organization_product_monthly__existing_business_revenue_usd_mom") }}

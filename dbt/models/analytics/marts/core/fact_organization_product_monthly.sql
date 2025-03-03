@@ -158,11 +158,12 @@ workers_product_monthly as (
         {{ dbt_utils.generate_surrogate_key(['reporting_month', 'organization_id', 'business_unit', 'primary_product_code']) }} as unique_key,
         count(*) as count_active_hris_profiles
     from {{ ref('int_worker_product_monthly') }}
-    where hris_profile_id != 'no_worker_attributed'
+    where
+        hris_profile_id != 'no_worker_attributed'
         and is_revenue_generating = true
-      {% if is_incremental() %}
+    {% if is_incremental() %}
         and reporting_month >= '{{ max_date }}' -- noqa
-      {% endif %}
+    {% endif %}
     group by 1
 ),
 
@@ -273,27 +274,11 @@ final as ( -- join all aggregations together and use date spine to represent all
         rc.new_logo_revenue_usd,
         rc.cross_sell_revenue_usd,
         rc.existing_business_revenue_usd,
-        round(
-            rc.existing_business_revenue_usd
-            - lag(rc.existing_business_revenue_usd, 1)
-                over (partition by acods.organization_id, acods.primary_product_code, acods.business_unit order by acods.reporting_month asc)
-            - lag(rc.new_logo_revenue_usd, 1)
-                over (partition by acods.organization_id, acods.primary_product_code, acods.business_unit order by acods.reporting_month asc)
-            - lag(rc.cross_sell_revenue_usd, 1)
-                over (partition by acods.organization_id, acods.primary_product_code, acods.business_unit order by acods.reporting_month asc), 2
-        ) as existing_business_revenue_usd_mom,
+        rc.existing_business_revenue_usd_mom,
         rc.new_logo_saas_revenue_usd,
         rc.cross_sell_saas_revenue_usd,
         rc.existing_business_saas_revenue_usd,
-        round(
-            rc.existing_business_saas_revenue_usd
-            - lag(rc.existing_business_saas_revenue_usd, 1)
-                over (partition by acods.organization_id, acods.primary_product_code, acods.business_unit order by acods.reporting_month asc)
-            - lag(rc.new_logo_saas_revenue_usd, 1)
-                over (partition by acods.organization_id, acods.primary_product_code, acods.business_unit order by acods.reporting_month asc)
-            - lag(rc.cross_sell_saas_revenue_usd, 1)
-                over (partition by acods.organization_id, acods.primary_product_code, acods.business_unit order by acods.reporting_month asc), 2
-        ) as existing_business_saas_revenue_usd_mom,
+        rc.existing_business_saas_revenue_usd_mom,
         rc.contracts_generating_revenue > 0 as is_organization_generating_revenue_monthly,
         rc.is_organization_generating_saas_service_revenue_monthly,
         rc.saas_revenue_usd > 0 or rc.service_revenue_usd > 0 or ocm.contracts_active_monthly > 0 as is_organization_active_monthly,
