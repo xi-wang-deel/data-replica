@@ -6,7 +6,7 @@
     schema = 'engage',
     unique_key = 'unique_key',
     on_schema_change = "sync_all_columns",
-    incremental_strategy = 'append',
+    incremental_strategy = 'delete+insert',
     transient = false,
     tags = ['daily', 'engage']
     
@@ -19,7 +19,11 @@ with dates as (
         'hris_people_software' as business_unit,
         'eng' as primary_product_code
     from {{ ref('int_date') }}
-    where date <= current_date()
+    where
+        date <= current_date()
+        {% if is_incremental() %}
+            and date >= (select max(date) from {{ this }})
+        {% endif %}
 ),
 
 seats as (
