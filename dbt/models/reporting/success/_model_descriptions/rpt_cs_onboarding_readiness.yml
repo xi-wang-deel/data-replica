@@ -146,7 +146,11 @@ models:
 
       - name: is_onboarding_delayed
         description: |
-          {{ doc("rpt_cs_onboarding_readiness__is_data_complete") }}
+          {{ doc("rpt_cs_onboarding_readiness__is_onboarding_delayed") }}
+
+      - name: is_client_ready
+        description: |
+          {{ doc("rpt_cs_onboarding_readiness__is_client_ready") }}
 
       - name: is_client_readiness_delay_sales_gld
         description: |

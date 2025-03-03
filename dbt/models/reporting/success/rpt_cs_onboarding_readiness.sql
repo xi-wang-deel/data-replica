@@ -85,13 +85,29 @@ cso_enriched as (
         dsaoe.gp_upload_documents_step_at::date as gp_upload_documents_step_date,
         --dsaoe.usp_upload_documents_step_at::date as usp_upload_documents_step_date,
         min(c1.contract_creation_date) as min_cor_contract_creation_date,
-        min(case when date_trunc(month,c1.contract_creation_date) = date_trunc(month,cso.sales_expected_go_live_date) then c1.contract_creation_date end) as min_cor_contract_creation_date_within_first_cycle,
+        min(
+            case
+                when date_trunc(month, c1.contract_creation_date) = date_trunc(month, cso.sales_expected_go_live_date) then c1.contract_creation_date
+            end
+        ) as min_cor_contract_creation_date_within_first_cycle,
         min(c2.contract_creation_date) as min_eor_contract_creation_date,
-        min(case when date_trunc(month,c2.contract_creation_date) = date_trunc(month,cso.sales_expected_go_live_date) then c2.contract_creation_date end) as min_eor_contract_creation_date_within_first_cycle,
+        min(
+            case
+                when date_trunc(month, c2.contract_creation_date) = date_trunc(month, cso.sales_expected_go_live_date) then c2.contract_creation_date
+            end
+        ) as min_eor_contract_creation_date_within_first_cycle,
         min(c3.contract_creation_date) as min_ic_contract_creation_date,
-        min(case when date_trunc(month,c3.contract_creation_date) = date_trunc(month,cso.sales_expected_go_live_date) then c3.contract_creation_date end) as min_ic_contract_creation_date_within_first_cycle,
+        min(
+            case
+                when date_trunc(month, c3.contract_creation_date) = date_trunc(month, cso.sales_expected_go_live_date) then c3.contract_creation_date
+            end
+        ) as min_ic_contract_creation_date_within_first_cycle,
         min(c4.contract_creation_date) as min_core_contract_creation_date,
-        min(case when date_trunc(month,c4.contract_creation_date) = date_trunc(month,cso.sales_expected_go_live_date) then c4.contract_creation_date end) as min_core_contract_creation_date_within_first_cycle,
+        min(
+            case
+                when date_trunc(month, c4.contract_creation_date) = date_trunc(month, cso.sales_expected_go_live_date) then c4.contract_creation_date
+            end
+        ) as min_core_contract_creation_date_within_first_cycle
 
     from
         {{ ref('cs_onboarding') }} as cso
@@ -175,8 +191,8 @@ csoe_enhanced as (
                 then gp_upload_documents_step_date
             when success_plan_product = 'ic'
                 then min_ic_contract_creation_date
-        -- The reference field for PEO should be the OBM Assignment Date in Salesforce Onboarding Project - to be replaced whenever possible
-            when success_plan_product = 'peo' 
+            -- The reference field for PEO should be the OBM Assignment Date in Salesforce Onboarding Project - to be replaced whenever possible
+            when success_plan_product = 'peo'
                 then success_plan_created_date
         -- Pending reference field for USP
         end as client_ready_date,
@@ -321,11 +337,23 @@ csoe_enhanced as (
             false
         ) as is_onboarding_delayed,
         coalesce(
-            client_ready_date > client_ready_deadline_date_sales_gld,
+            client_ready_date is not null,
+            false
+        ) as is_client_ready,
+        coalesce(
+            client_ready_date > client_ready_deadline_date_sales_gld
+            or (
+                client_ready_date is null
+                and current_date > client_ready_deadline_date_sales_gld
+            ),
             false
         ) as is_client_readiness_delay_sales_gld,
         coalesce(
-            client_ready_date > client_ready_deadline_date_current_gld,
+            client_ready_date > client_ready_deadline_date_current_gld
+            or (
+                client_ready_date is null
+                and current_date > client_ready_deadline_date_current_gld
+            ),
             false
         ) as is_client_readiness_delay_current_gld,
         coalesce(
@@ -383,6 +411,7 @@ final as (
         is_specialized_gp,
         is_data_complete,
         is_onboarding_delayed,
+        is_client_ready,
         is_client_readiness_delay_sales_gld,
         is_client_readiness_delay_current_gld,
         is_onboarding_before_order_form

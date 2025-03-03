@@ -92,6 +92,10 @@ Flag that determines whether or not the record can be considered complete from a
 Flag that determines whether or not the onboarding is delayed for the Success Plan + Product combination, based on the comparison between Actual Go Live Date Corrected (or lack of one) and Sales Expected Go Live Date.
 {% enddocs %}
 
+{% docs rpt_cs_onboarding_readiness__is_client_ready %}
+Flag that determines whether or not the client is ready for onboarding (based on the existence or lack of a Client Ready Date).
+{% enddocs %}
+
 {% docs rpt_cs_onboarding_readiness__is_client_readiness_delay_sales_gld %}
 Flag that determines whether or not the client's not ready for onboarding on time, based on the Sales Expected Go Live Date (comparison between Client Ready Date and Client Ready Deadline Date Sales GLD).
 {% enddocs %}
