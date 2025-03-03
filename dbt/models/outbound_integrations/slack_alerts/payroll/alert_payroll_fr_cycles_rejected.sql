@@ -20,7 +20,8 @@ with payroll_rejected_events as (
         e.status,
         e.rejected_by as rejected_by_user_id,
         e.rejected_at,
-        e.rejection_reason,
+        rr.cycle_change_reason,
+        rr.change_reason_detail,
         p.name as rejected_by_name,
         p.email,
         ide.job_title,
@@ -34,6 +35,10 @@ with payroll_rejected_events as (
             on e.payroll_event_id = pc.payroll_event_id
         left join {{ ref('dim_legal_entity') }} as en
             on pc.payroll_legal_entity_id = en.legal_entity_id
+        left join {{ ref('fact_gp_reruns') }} as rr
+            on
+                e.payroll_event_id = rr.payroll_event_id
+                and e.version = (rr.payroll_event_version - 1)
     where e.status = 'REJECTED'
 )
 
