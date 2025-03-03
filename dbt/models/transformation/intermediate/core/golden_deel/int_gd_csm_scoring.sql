@@ -1,4 +1,4 @@
---int_gd_csm_scoring.sql
+--int_gd_csm_scoring
 
 {{ config(
     materialized = 'view',

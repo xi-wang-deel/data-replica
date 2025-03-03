@@ -1,12 +1,14 @@
 -- int_organization_contracts_daily.sql
 
-{{
-  config(
-    materialized = 'table',
+{{ config(
+    materialized = 'incremental',
     schema = 'core',
-    tags = ['daily', 'core']
-  )
-}}
+    unique_key = 'unique_key',
+    tags = ['daily', 'core', 'weekly_full_refresh'],
+    incremental_strategy='delete+insert',
+    on_schema_change = 'sync_all_columns',
+    transient = false
+) }}
 
 -- Importing CTEs for different activity models
 with active_contracts as (
@@ -14,6 +16,10 @@ with active_contracts as (
         * exclude organization_id,
         coalesce(organization_id::numeric::text, 'no_organization_attributed') as organization_id
     from {{ ref('int_contract_activity_daily') }}
+    {% if is_incremental() %} --noqa
+        where date >= (select coalesce(max(reporting_date), '2015-01-01') from {{ this }}) --noqa
+    {% endif %} --noqa
+
 ),
 
 final as ( -- aggregate and define KPIs for organization active contracts

@@ -1,8 +1,9 @@
 -- stg_snowflake_public__grants_to_roles.sql
 
+-- model is materialized as table instead of view because source is a secure view that takes a long time to query
 {{
   config(
-    materialized = 'view',
+    materialized = 'table',
     schema = 'snowflake_public',
     tags = ['daily']
   )

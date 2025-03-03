@@ -177,11 +177,11 @@ final as ( -- Join daily_profile_spine to the profile features union cte
         hpfu.metric_name,
         hpfu.metric_result
 
-    from daily_hris_profile_spine as spine
-        inner join hris_profile_feature_union as hpfu
+    from hris_profile_feature_union as hpfu
+        inner join daily_hris_profile_spine as spine
             on
                 spine.reporting_date between hpfu.start_date and hpfu.end_date
-                and spine.hris_profile_id = hpfu.hris_profile_id
+                and hpfu.hris_profile_id = spine.hris_profile_id
 )
 
 select *
