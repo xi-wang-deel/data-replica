@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: stg_deel_client_payments__auto_billing_configuration_payment_attempts
+    config:
+      group: payments
+    description: |
+      This staging file is for preparing the raw.deel_client_payments.auto_billing_configuration_payment_attempts source for downstream data modeling.
+    columns:      
+      - name: payment_attempt_id
+        description: |
+          {{ doc("stg_deel_client_payments__auto_billing_configuration_payment_attempts__payment_attempt_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: auto_billing_configuration_id
+        description: |
+          {{ doc("stg_deel_client_payments__auto_billing_configuration_payment_attempts__auto_billing_configuration_id") }}
+      
+      - name: payment_statement_id
+        description: |
+          {{ doc("stg_deel_client_payments__auto_billing_configuration_payment_attempts__payment_statement_id") }}
+      
+      - name: failure_reason
+        description: |
+          {{ doc("stg_deel_client_payments__auto_billing_configuration_payment_attempts__failure_reason") }}
+      
+      - name: success
+        description: |
+          {{ doc("stg_deel_client_payments__auto_billing_configuration_payment_attempts__success") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_client_payments__auto_billing_configuration_payment_attempts__created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_client_payments__auto_billing_configuration_payment_attempts__updated_at") }}
+      

@@ -468,3 +468,7 @@ models:
       - name: last_refund_issued_date
         description: |
           {{ doc("int_child_invoices__last_refund_issued_date") }}
+      
+      - name: is_paid_with_auto_billing
+        description: |
+          {{ doc("int_payment_statements__is_paid_with_auto_billing") }}

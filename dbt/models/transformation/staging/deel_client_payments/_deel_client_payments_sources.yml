@@ -2,10 +2,11 @@ version: 2
 
 sources:
   - name: deel_client_payments
-    database: RAW
+    database: raw
     tables:
       - name: payment_statement_fx_fees_comparisons
       - name: client_payment_settings
       - name: client_wallet_terms_and_conditions
       - name: payments_transaction_allocations
       - name: payment_statement_transactions
+      - name: auto_billing_configuration_payment_attempts
