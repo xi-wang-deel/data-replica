@@ -1,5 +1,5 @@
 view: fact_deel_it_organizations {
-  sql_table_name: 
+  sql_table_name:
    -- if dev -- dev_analytics.deel_it.fact_deel_it_organizations
    -- if prod -- analytics.deel_it.fact_deel_it_organizations
    ;;
@@ -7,7 +7,7 @@ view: fact_deel_it_organizations {
 ##################
 #---VIEW ADMIN---#
 ##################
-    
+
 #{
 
 ## Owner:'PETE_PARK' ;;
@@ -20,7 +20,7 @@ view: fact_deel_it_organizations {
 ##################
 #---DIMENSIONS---#
 ##################
-    
+
 #{
 
   dimension: cognism_id {
@@ -778,7 +778,7 @@ view: fact_deel_it_organizations {
     type: number
     group_label: "Financial"
     sql: ${TABLE}.tcv_gbp_per_user_equipped ;;
-    description: "Average TCV booked per equipped user in GBP"
+    description: "TCV booked per equipped user in GBP"
   }
 
   dimension: auto_approval_enabled {
@@ -1124,4 +1124,3 @@ view: fact_deel_it_organizations {
 #}
 
 }
-
