@@ -388,3 +388,18 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__employees_onboarding_status") }}
 
+      - name: current_onboarding_delay_reason
+        description: |
+          {{ doc("int_gainsight_activity_timeline__current_onboarding_delay_reason") }}
+
+      - name: current_onboarding_timeline_update_type
+        description: |
+          {{ doc("int_gainsight_activity_timeline__current_onboarding_timeline_update_type") }}
+
+      - name: current_notes_plain_text
+        description: |
+          {{ doc("int_gainsight_activity_timeline__current_notes_plain_text") }}
+
+      - name: gainsight_latest_activity_date
+        description: |
+          {{ doc("int_gainsight_activity_timeline__gainsight_latest_activity_date") }}

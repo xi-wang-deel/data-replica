@@ -117,3 +117,31 @@ models:
       - name: updated_at
         description: |
           {{ doc("stg_gainsight_deel__activity_timeline__updated_at") }}
+
+      - name: success_plan_id
+        description: |
+          {{ doc("int_gainsight_success_plan__success_plan_id") }}
+      
+      - name: onboarding_delay_reason
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__onboarding_delay_reason") }}
+
+      - name: onboarding_timeline_update_type
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__onboarding_timeline_update_type") }}
+      
+      - name: current_onboarding_delay_reason
+        description: |
+          {{ doc("int_gainsight_activity_timeline__current_onboarding_delay_reason") }}
+
+      - name: current_onboarding_timeline_update_type
+        description: |
+          {{ doc("int_gainsight_activity_timeline__current_onboarding_timeline_update_type") }}
+
+      - name: current_notes_plain_text
+        description: |
+          {{ doc("int_gainsight_activity_timeline__current_notes_plain_text") }}
+
+      - name: gainsight_latest_activity_date
+        description: |
+          {{ doc("int_gainsight_activity_timeline__gainsight_latest_activity_date") }}

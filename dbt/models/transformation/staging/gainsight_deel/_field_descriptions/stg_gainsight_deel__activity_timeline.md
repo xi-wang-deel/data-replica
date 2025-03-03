@@ -1,5 +1,4 @@
-
- # stg_gainsight_deel__activity_timeline
+# stg_gainsight_deel__activity_timeline
 
 {% docs stg_gainsight_deel__activity_timeline__sf_account_id %}
 Salesforce Account ID associated to the Activity record
@@ -146,6 +145,38 @@ The date on which an Activity is logged in Gainsight.
 Timestamp that the Activity record was last updated
 {% enddocs %}
 
-{% docs stg_gainsight_deel__activity_timeline___fivetran_synced %}
+{% docs stg_gainsight_deel__activity_timeline__fivetran_synced %}
 Timestamp of latest update on the Activity record
+{% enddocs %}
+
+{% docs stg_gainsight_deel__activity_timeline__context_id %}
+GS context ID associated with the activity timeline.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__activity_timeline__onboarding_delay_reason %}
+Reason behind the onboarding delay.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__activity_timeline__onboarding_timeline_update_type %}
+Can either be Delayed or Planned.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__activity_timeline__sf_last_modifier_id %}
+Last modifier id of Salesforce.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__activity_timeline__gs_creator_id %}
+GS creator ID of the activity in the timeline.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__activity_timeline__gs_owner_id %}
+GS owner ID of the activity in the timeline.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__activity_timeline__notes_context %}
+Notes context of the activity timeline.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__activity_timeline__notes_one_line_description %}
+Brief description of activity timeline.
 {% enddocs %}

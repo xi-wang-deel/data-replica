@@ -13,6 +13,18 @@ with activity_timeline as (
     from {{ ref('stg_gainsight_deel__activity_timeline') }}
 ),
 
+current_onboarding_timeline as (
+    select
+        context_id,
+        activity_date as gainsight_latest_activity_date,
+        notes_plain_text as current_notes_plain_text,
+        onboarding_delay_reason as current_onboarding_delay_reason,
+        onboarding_timeline_update_type as current_onboarding_timeline_update_type
+    from {{ ref('stg_gainsight_deel__activity_timeline') }}
+    where type_name = 'Onboarding Timeline Update'
+    qualify row_number() over (partition by context_id order by activity_date desc) = 1
+),
+
 gs_user as (
     select
         gs_user_id,
@@ -55,6 +67,12 @@ final as (
         act.subject,
         act.notes_context,
         act.notes_one_line_description,
+        act.context_id as success_plan_id,
+        act.onboarding_delay_reason,
+        act.onboarding_timeline_update_type,
+        onboarding.current_notes_plain_text,
+        onboarding.current_onboarding_delay_reason,
+        onboarding.current_onboarding_timeline_update_type,
 
         -- Booleans
         act.is_client_visit_request_approval,
@@ -75,6 +93,7 @@ final as (
         -- Dates
         act.activity_date,
         act.created_date,
+        onboarding.gainsight_latest_activity_date,
 
         -- Timestamps
         act.activity_at,
@@ -87,6 +106,8 @@ final as (
             on act.gs_owner_id = gs_user.gs_user_id
         left join gs_company as gs_company
             on act.gs_company_id = gs_company.gs_company_id
+        left join current_onboarding_timeline as onboarding
+            on act.context_id = onboarding.context_id
 )
 
 select *

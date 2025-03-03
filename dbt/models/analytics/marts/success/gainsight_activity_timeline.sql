@@ -28,7 +28,13 @@ final as (
         subject,
         notes_one_line_description,
         notes_plain_text,
+        current_notes_plain_text,
         notes_context,
+        success_plan_id,
+        onboarding_delay_reason,
+        current_onboarding_delay_reason,
+        onboarding_timeline_update_type,
+        current_onboarding_timeline_update_type,
 
         -- Booleans
         is_client_visit_request_approval,
@@ -49,6 +55,7 @@ final as (
         -- Dates
         activity_date,
         created_date,
+        gainsight_latest_activity_date,
 
         -- Timestamps
         activity_at,

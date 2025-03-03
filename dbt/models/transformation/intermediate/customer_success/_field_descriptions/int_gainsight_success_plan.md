@@ -47,3 +47,7 @@ Name of the Payroll Implementation Manager manager.
 {% docs int_gainsight_success_plan__location_code %}
 Country code associated with the country in the success_plan_location field.
 {% enddocs %}
+
+{% docs int_gainsight_success_plan__success_plan_id %}
+GS success plan ID associated with the activity timeline.
+{% enddocs %}
