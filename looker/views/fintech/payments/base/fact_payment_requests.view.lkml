@@ -746,4 +746,22 @@ view: fact_payment_requests {
     value_format_name: "percent_2"
     sql: DIV0(${count_automated_debit_confirmed_requests}, ${count_request_ids});;
   }
+
+  measure: max_request_completed_date {
+    type: date
+    description: "Last date when the request was completed"
+    sql: max(${request_completed_date}) ;;
+  }
+
+  measure: max_request_approved_date {
+    type: date
+    description: "Last date when the request was approved"
+    sql: max(${request_approved_date}) ;;
+  }
+
+  measure: max_request_execution_date {
+    type: date
+    description: "Last date when the request was executed"
+    sql: max(${execution_date}) ;;
+  }
 }

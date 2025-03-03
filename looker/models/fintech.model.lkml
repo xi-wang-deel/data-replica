@@ -465,6 +465,14 @@ explore: overdue_invoices {
       fact_payment_requests.count_request_ids,
       fact_payment_requests.count_packages
     ]
+    }
+  join: payment_requests {
+    from: fact_payment_requests
+    view_label: "EOR Payment Requests"
+    relationship: one_to_many
+    sql_on: ${dim_contracts.contract_oid} = ${payment_requests.beneficiary_id}
+        and ${payment_requests.product} = 'EOR'
+        and ${payment_requests.payout_type} not like '%PENNY_TEST%';;
   }
   join: credit_control_tags {
     view_label: "Credit Control Tags"
