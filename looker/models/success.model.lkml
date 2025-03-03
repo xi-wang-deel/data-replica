@@ -143,7 +143,6 @@ explore: cs_onboarding {
     relationship: many_to_one
     sql_on: ${dim_gp_entities.payroll_legal_entity_id} = ${cs_onboarding.entity_id} ;;
   }
-
   join: dim_legal_entity {
     view_label: "1.5. Entities"
     type: left_outer
@@ -161,6 +160,12 @@ explore: cs_onboarding {
     type: left_outer
     relationship: many_to_many
     sql_on: ${cs_onboarding.entity_id} = ${fact_legal_entity_document_requests.legal_entity_id} ;;
+  }
+  join: gainsight_activity_timeline {
+    view_label: "1.3. Activity Timeline"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${cs_onboarding.success_plan_id} = ${gainsight_activity_timeline.success_plan_id};;
   }
 }
 

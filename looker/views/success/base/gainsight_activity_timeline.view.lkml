@@ -66,6 +66,13 @@ view: gainsight_activity_timeline {
     description: "Identifier for a user (Deel employee) in Salesforce"
   }
 
+  dimension: success_plan_id {
+    group_label: "Activity Timeline FK"
+    type: yesno
+    sql: ${TABLE}.success_plan_id ;;
+    description: "Identifier for a success plan."
+  }
+
   dimension: source {
     group_label: "Activity Timeline Dimensions"
     type: string
@@ -101,6 +108,13 @@ view: gainsight_activity_timeline {
     description: ""
   }
 
+  dimension: notes_context {
+    group_label: "Activity Timeline Dimensions"
+    type: string
+    sql: ${TABLE}.notes_context ;;
+    description: ""
+  }
+
   dimension: notes_plain_text {
     group_label: "Activity Timeline Dimensions"
     type: string
@@ -108,10 +122,17 @@ view: gainsight_activity_timeline {
     description: "Plain text field to remove special characters from the Activity Notes field"
   }
 
-  dimension: notes_context {
+  dimension: onboarding_delay_reason {
     group_label: "Activity Timeline Dimensions"
     type: string
-    sql: ${TABLE}.notes_context ;;
+    sql: ${TABLE}.onboarding_delay_reason ;;
+    description: ""
+  }
+
+  dimension: onboarding_timeline_update_type {
+    group_label: "Activity Timeline Dimensions"
+    type: string
+    sql: ${TABLE}.onboarding_timeline_update_type ;;
     description: ""
   }
 

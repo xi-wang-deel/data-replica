@@ -353,6 +353,20 @@
     description: "Current expected go-live date of the success plan."
   }
 
+  dimension_group: gainsight_latest_activity_date {
+    group_label: "Success Plan Dates"
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.gainsight_latest_activity_date ;;
+    description: "Last gainsight activity registered for a success plan."
+  }
+
   dimension: onboarding_journey {
     group_label: "SP Onboarding Dimensions"
     type: string
@@ -471,6 +485,27 @@
     type: string
     sql: ${TABLE}.success_plan_url ;;
     description: "Link to Success Plan"
+  }
+
+  dimension: current_notes_plain_text {
+    group_label: "Success Plan Dimensions"
+    type: string
+    sql: ${TABLE}.current_notes_plain_text ;;
+    description: "Current plain text field to remove special characters from the Activity Notes field."
+  }
+
+  dimension: current_onboarding_delay_reason {
+    group_label: "Success Plan Dimensions"
+    type: string
+    sql: ${TABLE}.current_onboarding_delay_reason ;;
+    description: "Reason behind the onboarding delay."
+  }
+
+  dimension: current_onboarding_timeline_update_type {
+    group_label: "Success Plan Dimensions"
+    type: string
+    sql: ${TABLE}.current_onboarding_timeline_update_type ;;
+    description: "Type of onboarding timeline update, which can either be Delayed or Planned."
   }
 
   dimension: target_first_payment_date {
