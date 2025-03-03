@@ -6,15 +6,14 @@ from airflow.models import Variable
 from airflow.operators.python import PythonOperator
 
 from dag_owners.owners import get_owner
+from deel_custom_packages.hooks.github import GithubHook
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.utils.dbt_utils import get_manifest
 from deel_custom_packages.utils.slack_utils import slack
-from deel_custom_packages.utils.aws_utils import Secrets
 from deel_custom_packages.utils.snowflake_utils import (
     snowflake_connection,
     execute_query,
 )
-from deel_custom_packages.utils.airflow_utils import make_request
 
 EXTERNAL_TABLES = ["EXT_INVOICE_SUMMARY_REPORTS", "ext_manual_margins_fintech"]
 
@@ -101,14 +100,11 @@ def db_generator(cur):
 #         clone_db_for_drone(db=db, prefix="CLONE_", months_range="3")
 
 
-def open_pr_numbers() -> set:
+def open_pr_numbers(**context) -> set:
     """Returns a list containing the open pull-request numbers"""
-    pr_endpoint = "https://api.github.com/repos/letsdeel/data/pulls"
-    headers = {
-        "Authorization": "token " + Secrets.get_secret("GITHUB_AUTH_TOKEN"),
-        "Accept": "application/vnd.github.v3+json",
-    }
-    pr_response = make_request(pr_endpoint, headers=headers).json()
+    endpoint = "repos/letsdeel/data/pulls"
+    hook = GithubHook(**context)
+    pr_response = hook.get(endpoint=endpoint)
     pr_nums = set()
     for pr in pr_response:
         pr_nums.add(pr["number"])
@@ -156,9 +152,9 @@ def drop_obsolete_models() -> str:
     return msg
 
 
-def drop_obsolete_pr_dbs() -> str:
+def drop_obsolete_pr_dbs(**context) -> str:
     """Drop PR-dbs if they do not have an open PR"""
-    open_prs = open_pr_numbers()
+    open_prs = open_pr_numbers(**context)
     con = snowflake_connection()
     cur = con.cursor()
     dropped = list()
@@ -195,7 +191,7 @@ drop_obsolete_tables = PythonOperator(
 )
 
 drop_obsolete_databases = PythonOperator(
-    task_id="drop_obsolete_databases", dag=dag, python_callable=drop_obsolete_pr_dbs
+    task_id="drop_obsolete_databases", dag=dag, python_callable=drop_obsolete_pr_dbs, provide_context=True
 )
 
 # create_clone_databases = PythonOperator(
