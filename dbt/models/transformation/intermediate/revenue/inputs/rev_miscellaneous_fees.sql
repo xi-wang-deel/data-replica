@@ -1,4 +1,4 @@
---rev_miscellaneous_fees
+--rev_miscellaneous_fees.sql
 {{
   config(
     materialized = 'table',
@@ -7,7 +7,7 @@
 ) }}
 
 {% set miscellaneous_fees = ('netx_fee', 'deel_entity_setup_fee', 'office_solution_fee', 'cor_start_delay',
-    'ic_start_delay', 'eor_start_delay', 'gp_start_delay', 'system_integrator_fee', 'health_insurance_monthly_subscription_fee')
+    'ic_start_delay', 'eor_start_delay', 'gp_start_delay', 'system_integrator_fee', 'health_insurance_monthly_subscription_fee', 'prepaid_billing_expired_credits')
     %}
 
 with conversion as (
@@ -30,6 +30,7 @@ service_reports as (
     where
         type in {{ miscellaneous_fees }}
         and status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
+        and miscellaneous_fee > 0
 ),
 
 invoices as (
@@ -49,8 +50,16 @@ invoices as (
         currency
     from {{ ref('stg_deel_public__invoice') }}
     where
-        contract_id in (-246, -233, -245, -261, -258)
-        and type in ('NETX_FEE', 'ENTITY_SETUP_SERVICE', 'OFFICE_SOLUTION_SERVICE', 'PARTNER', 'IMPLEMENTATION_DELAY', 'PAYMENT')
+        contract_id in (-246, -233, -245, -261, -258, -260)
+        and type in (
+            'NETX_FEE',
+            'ENTITY_SETUP_SERVICE',
+            'OFFICE_SOLUTION_SERVICE',
+            'PARTNER',
+            'IMPLEMENTATION_DELAY',
+            'PAYMENT',
+            'PREPAID_BILLING_EXPIRED_CREDITS'
+        )
         and status in ('pending', 'processing', 'paid', 'open')
 ),
 
@@ -106,6 +115,7 @@ final as (
             when mf.type = 'gp_start_delay' then 136
             when mf.type = 'system_integrator_fee' then 131
             when mf.type = 'health_insurance_monthly_subscription_fee' then 139
+            when mf.type = 'prepaid_billing_expired_credits' then 146
         end as revenue_stream_id,
         case
             when mf.type in ('cor_start_delay', 'ic_start_delay', 'eor_start_delay', 'gp_start_delay') then mf.period_date
