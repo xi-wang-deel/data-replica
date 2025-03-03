@@ -84,7 +84,10 @@ profile as (
 
 withdraw_method as (
     select *
-    from {{ ref('stg_deel_public__withdraw_method') }}
+    from {{ ref('stg_deel_payments__method') }}
+    where
+        archived_at is null
+        and status = 'APPROVED'
 ),
 
 joined_cte as (
@@ -132,7 +135,7 @@ joined_cte as (
         left join withdrawals as wi
             on t.transaction_id = wi.transaction_id
         left join withdraw_method as wm
-            on wi.transaction_id = wm.withdraw_method_id
+            on wi.transaction_id = wm.payment_method_id
         left join profile as p
             on t.profile_id = p.profile_id
 

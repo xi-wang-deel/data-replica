@@ -270,36 +270,39 @@ admin_tag_info as (
 withdrawal_method_info as (
     select
         p.profile_id,
-        count(wm.profile_id) as num_of_withdrawal_methods,
+        count(pm.payment_method_id) as num_of_withdrawal_methods,
         max(case
             when
-                wm.payment_method in {{ risky_withdrawal_methods }}
-                and wm.created_at > dateadd(month, -1, current_date())
+                pm.payment_method in {{ risky_withdrawal_methods }}
+                and pm.created_at > dateadd(month, -1, current_date())
                 then 1
             else 0
         end) as added_risky_withdrawal_method_last_month,
         max(case
             when
                 (
-                    wm.payload['legalType'] = 'BUSINESS'
-                    and wm.payload['name'] != p.name
+                    pm.data['legalType'] = 'BUSINESS'
+                    and pm.data['name'] != p.name
                 )
                 then 1
             when
                 (
-                    wm.payload['legalType'] = 'PRIVATE'
-                    and wm.payload['name'] != p.name
+                    pm.data['legalType'] = 'PRIVATE'
+                    and pm.data['name'] != p.name
                 )
                 then 0.5
             else 0
         end) as score_beneficiary_name
     from
         {{ ref('stg_deel_public__profile') }} as p
-        left join {{ ref('stg_deel_public__withdraw_method') }} as wm
-            on p.profile_id = wm.profile_id
+        left join {{ ref('stg_deel_payments__method') }} as pm
+        -- forcing cast in join since even when filtering out these values the join was throwing an error
+            on p.profile_id::varchar = pm.client_ref::varchar
     where
         p.profile_type = 'contractor'
-        and wm.deleted_at is null
+        and pm.deleted_at is null
+        and pm.archived_at is not null
+        and pm.status = 'APPROVED'
     group by
         p.profile_id
 ),

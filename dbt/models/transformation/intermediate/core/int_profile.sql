@@ -182,11 +182,22 @@ contractor_advances as (
 
 contractor_withdrawal_method as (
     select
-        wms.profile_id,
-        first_value(wms.payment_method) over (partition by wms.profile_id order by wms.created_at desc) as preferred_withdrawal_method,
-        first_value(wms.payload['currency']) over (partition by wms.profile_id order by wms.created_at desc) as preferred_withdrawal_currency
-    from {{ ref('stg_deel_public__withdraw_method') }} as wms
-    where wms.is_default = true
+        pm.client_ref as profile_id,
+        -- these window functions will get as a preferred method/currency the one with the biggest funds distribution
+        -- in case there are several methods with the same distribution, we will look at creation date and finally
+        -- payment method id, as the unique key of the model. This will ensure consistent output
+        first_value(pm.payment_method)
+            over (partition by pm.client_ref order by pm.funds_distribution desc, pm.created_at desc, pm.payment_method_id desc)
+            as preferred_withdrawal_method,
+        first_value(pm.currency)
+            over (partition by pm.client_ref order by pm.funds_distribution desc, pm.created_at desc, pm.payment_method_id desc)
+            as preferred_withdrawal_currency
+    from {{ ref('stg_deel_payments__method') }} as pm
+    where
+        pm.archived_at is null
+        and pm.status = 'APPROVED'
+        -- new model has alphanumeric values, so we exclude them as they won't join and will throw an error
+        and regexp_like(pm.client_ref, '^[0-9]+$')
 ),
 
 contractor_files_count as (

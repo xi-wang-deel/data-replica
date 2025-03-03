@@ -51,6 +51,7 @@ with final as (
         updated_at,
         archived_at,
         deleted_at,
+        _fivetran_synced,
 
         -- Semi-structured data
         data
