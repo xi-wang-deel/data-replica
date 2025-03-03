@@ -252,65 +252,24 @@ view: fact_ops_support_cases {
     description: "Total score of all Deel AI CSATS submitted for tickets in the support case chain"
   }
 
-  dimension: trt_total_business_seconds {
-    hidden: yes
-    label: "TRT Business Seconds"
-    group_label: "SLAs - TRT"
-    group_item_label: "Business Seconds"
-    type: number
-    sql: ${TABLE}.trt_total_business_seconds ;;
-    description: "Total number of seconds spent on TRT across all metrics linked to the support case, excluding weekends"
-  }
-
-  dimension: trt_total_calendar_seconds {
-    hidden: yes
-    label: "TRT Calendar Seconds"
-    group_label: "SLAs - TRT"
-    group_item_label: "Calendar Seconds"
-    type: number
-    sql: ${TABLE}.trt_total_calendar_seconds ;;
-    description: "Total number of seconds spent on TRT across all metrics linked to the support case, including weekends"
-  }
-
-  dimension: trt_instances {
-    hidden: yes
-    label: "TRT Instances"
-    group_label: "SLAs - TRT"
-    group_item_label: "Instances"
-    type: number
-    sql: ${TABLE}.trt_instances ;;
-    description: "Number of times the TRT metric is applied across the support case.
-    This is the embedded ZD calc of the TPT on the root ticket."
-  }
-
-  dimension: tpt_total_business_seconds {
+  dimension: tpt_business_seconds {
     hidden: yes
     label: "TPT Business Seconds"
     group_label: "SLAs - TPT"
     group_item_label: "Business Seconds"
     type: number
-    sql: ${TABLE}.tpt_total_business_seconds ;;
+    sql: ${TABLE}.tpt_business_seconds ;;
     description: "Total number of seconds spent on TPT across all metrics linked to the support case, excluding weekends"
   }
 
-  dimension: tpt_total_calendar_seconds {
+  dimension: tpt_calendar_seconds {
     hidden: yes
     label: "TPT Calendar Seconds"
     group_label: "SLAs - TPT"
     group_item_label: "Calendar Seconds"
     type: number
-    sql: ${TABLE}.tpt_total_calendar_seconds ;;
+    sql: ${TABLE}.tpt_calendar_seconds ;;
     description: "Total number of seconds spent on TPT across all metrics linked to the support case, including weekends"
-  }
-
-  dimension: tpt_instances {
-    label: "TPT Instances"
-    group_label: "SLAs - TPT"
-    group_item_label: "Instances"
-    type: number
-    sql: ${TABLE}.tpt_instances ;;
-    description: "Number of times the TPT metric is applied across the support case.
-    This is the embedded ZD calc of the TPT on the root ticket."
   }
 
   dimension: frt_business_seconds {
@@ -333,15 +292,33 @@ view: fact_ops_support_cases {
     This is the embedded ZD calc of the FRT on the root ticket."
   }
 
-  dimension: frt_instances {
+  dimension: total_nrt_business_seconds {
     hidden: yes
-    label: "FRT Instances"
-    group_label: "SLAs - FRT"
+    label: "Total NRT Business Seconds"
+    group_label: "SLAs - NRT"
+    group_item_label: "Total Business Seconds"
+    type: number
+    sql: ${TABLE}.total_nrt_business_seconds ;;
+    description: "This is the total number of business seconds (excluding weekends) for all NRT instances across the support case. This can be used alongside 'nrt instances' to calculate the average."
+  }
+
+  dimension: total_nrt_calendar_seconds {
+    hidden: yes
+    label: "Total NRT Calendar Seconds"
+    group_label: "SLAs - NRT"
+    group_item_label: "Total Calendar Seconds"
+    type: number
+    sql: ${TABLE}.total_nrt_calendar_seconds ;;
+    description: "This is the total number of calendar seconds (including weekends) for all NRT instances across the support case. This can be used alongside 'nrt instances' to calculate the average."
+  }
+
+  dimension: nrt_instances {
+    label: " NRT Instances"
+    group_label: "SLAs - NRT"
     group_item_label: "Instances"
     type: number
-    sql: ${TABLE}.frt_instances ;;
-    description: "Number of times the FRT metric is applied.
-    This is the embedded ZD calc of the FRT on the root ticket."
+    sql: ${TABLE}.nrt_instances ;;
+    description: "Number of times the NRT metric is applied. These are cases when the end user sends us a public messages on any ticket linked to the support case, where it is not a followup message."
   }
 
   dimension: distinct_agents {
@@ -351,14 +328,14 @@ view: fact_ops_support_cases {
   }
 
   dimension: time_to_close_calendar_seconds {
-    group_label: "SLAs - Time to Close"
+    group_label: "SLAs - TTC"
     type: number
     sql: ${TABLE}.time_to_close_calendar_seconds ;;
     description: "Seconds between created at and solved at, excluding weekends"
   }
 
   dimension: time_to_close_business_seconds {
-    group_label: "SLAs - Time to Close"
+    group_label: "SLAs - TTC"
     type: number
     sql: ${TABLE}.time_to_close_business_seconds ;;
     description: "Seconds between created at and solved at, including weekends"
@@ -389,6 +366,19 @@ view: fact_ops_support_cases {
     sql: ${TABLE}.closed_at ;;
     description: "Timestamp when the support case was solved.
     Solved timestamp of the last ticket movement on the support case"
+  }
+
+  dimension_group: escalated_to_agent_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month
+    ]
+    sql: ${TABLE}.escalated_to_agent_at ;;
+    description: "For cases that started in AI, this is the timestamp when the support case was escalated to an agent."
   }
 
   dimension: ticket_ids {

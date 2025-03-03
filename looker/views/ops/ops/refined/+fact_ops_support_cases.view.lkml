@@ -156,6 +156,48 @@ view: +fact_ops_support_cases {
     description: "Boolean to indicate if the support case was handled by an agent at some point"
   }
 
+  dimension: avg_support_case_nrt_business_seconds {
+    group_label: "SLAs - NRT"
+    label: "Avg NRT Business Seconds"
+    group_item_label: "Avg Business Seconds"
+    sql: ${total_nrt_business_seconds}/nullif(${nrt_instances}, 0) ;;
+    type: number
+    description: "Average number of business seconds (excluding weekends) for all NRT instances across the support case."
+    value_format_name: decimal_1
+  }
+
+  dimension: total_nrt_business_minutes {
+    hidden: yes
+    group_label: "SLAs - NRT"
+    label: "Total NRT Business Minutes"
+    group_item_label: "Business Minutes"
+    sql: ${total_nrt_business_seconds}/60.0 ;;
+    type: number
+    description: "This is the total number of business minutes (excluding weekends) for all NRT instances across the support case. This can be used alongside 'nrt instances' to calculate the average."
+    value_format_name: decimal_1
+  }
+
+  dimension: total_nrt_business_hours {
+    hidden: yes
+    group_label: "SLAs - NRT"
+    label: "Total NRT Business Hours"
+    group_item_label: "Business Hours"
+    sql: ${total_nrt_business_seconds}/3600.0 ;;
+    type: number
+    description: "This is the total number of business hours (excluding weekends) for all NRT instances across the support case. This can be used alongside 'nrt instances' to calculate the average."
+    value_format_name: decimal_1
+  }
+
+  dimension: avg_support_case_nrt_business_minutes {
+    group_label: "SLAs - NRT"
+    label: "Avg NRT Business Minutes"
+    group_item_label: "Avg Business Minutes"
+    sql: ${total_nrt_business_minutes}/nullif(${nrt_instances}, 0) ;;
+    type: number
+    description: "Average number of business minutes (excluding weekends) for all NRT instances across the support case."
+    value_format_name: decimal_1
+  }
+
   dimension: frt_business_minutes {
     group_label: "SLAs - FRT"
     label: "FRT Business Minutes"
@@ -171,30 +213,61 @@ view: +fact_ops_support_cases {
     group_label: "SLAs - TPT"
     label: "TPT Business Minutes"
     group_item_label: "Business Minutes"
-    sql: ${tpt_total_business_seconds}/60.0 ;;
+    sql: ${tpt_business_seconds}/60.0 ;;
     type: number
     description: "Total number of seconds spent on TPT across all metrics linked to the support case, excluding weekends"
     value_format_name: decimal_1
   }
 
-  dimension: trt_business_minutes {
-
-    label: "TRT Business Minutes"
-    group_label: "SLAs - TRT"
-    group_item_label: "Business Minutes"
-    sql: ${trt_total_business_seconds}/60.0 ;;
-    type: number
-    description: "Total number of seconds spent on TRT across all metrics linked to the support case, excluding weekends"
-    value_format_name: decimal_1
-  }
-
   dimension: time_to_close_business_minutes {
     label: "Time to Close Business Minutes"
-    group_label: "SLAs - Time to Close"
+    group_label: "SLAs - TTC"
     group_item_label: "Business Minutes"
     sql: ${time_to_close_business_seconds}/60.0 ;;
     type: number
     description: "Minutes between created at and solved at, excluding weekends"
+    value_format_name: decimal_1
+  }
+
+  dimension: avg_support_case_nrt_calendar_seconds {
+    group_label: "SLAs - NRT"
+    label: "Avg NRT Calendar Seconds"
+    group_item_label: "Avg Calendar Seconds"
+    sql: ${total_nrt_calendar_seconds}/nullif(${nrt_instances}, 0) ;;
+    type: number
+    description: "Average number of calendar seconds (including weekends) for all NRT instances across the support case."
+    value_format_name: decimal_1
+  }
+
+  dimension: total_nrt_calendar_minutes {
+    hidden: yes
+    group_label: "SLAs - NRT"
+    label: "Total NRT Calendar Minutes"
+    group_item_label: "Calendar Minutes"
+    sql: ${total_nrt_calendar_seconds}/60.0 ;;
+    type: number
+    description: "This is the total number of calendar minutes (including weekends) for all NRT instances across the support case. This can be used alongside 'nrt instances' to calculate the average."
+    value_format_name: decimal_1
+  }
+
+  dimension: total_nrt_calendar_hours {
+    hidden: yes
+    group_label: "SLAs - NRT"
+    label: "Total NRT Calendar Hours"
+    group_item_label: "Calendar Hours"
+    sql: ${total_nrt_calendar_seconds}/3600.0 ;;
+    type: number
+    description: "This is the total number of calendar hours (including weekends) for all NRT instances across the support case. This can be used alongside 'nrt instances' to calculate the average."
+    value_format_name: decimal_1
+  }
+
+  dimension: avg_support_case_nrt_calendar_minutes {
+    group_label: "SLAs - NRT"
+    label: "Avg NRT Calendar Minutes"
+    group_item_label: "Avg Calendar Minutes"
+    sql: ${total_nrt_calendar_minutes}/nullif(${nrt_instances}, 0) ;;
+    type: number
+    description: "Average number of calendar minutes (including weekends) for all NRT instances across the support case."
     value_format_name: decimal_1
   }
 
@@ -213,26 +286,15 @@ view: +fact_ops_support_cases {
     group_label: "SLAs - TPT"
     label: "TPT Calendar Minutes"
     group_item_label: "Calendar Minutes"
-    sql: ${tpt_total_calendar_seconds}/60.0 ;;
+    sql: ${tpt_calendar_seconds}/60.0 ;;
     type: number
     description: "Total number of minutes spent on TPT across all metrics linked to the support case, including weekends"
     value_format_name: decimal_1
   }
 
-  dimension: trt_calendar_minutes {
-
-    label: "TRT Calendar Minutes"
-    group_label: "SLAs - TRT"
-    group_item_label: "Calendar Minutes"
-    sql: ${trt_total_calendar_seconds}/60.0 ;;
-    type: number
-    description: "Total number of minutes spent on TRT across all metrics linked to the support case, including weekends"
-    value_format_name: decimal_1
-  }
-
   dimension: time_to_close_calendar_minutes {
     label: "Time to Close Calendar Minutes"
-    group_label: "SLAs - Time to Close"
+    group_label: "SLAs - TTC"
     group_item_label: "Calendar Minutes"
     sql: ${time_to_close_calendar_seconds}/60.0 ;;
     type: number
@@ -266,26 +328,15 @@ view: +fact_ops_support_cases {
     group_label: "SLAs - TPT"
     label: "TPT Business Hours"
     group_item_label: "Business Hours"
-    sql: ${tpt_total_business_seconds}/3600.0 ;;
+    sql: ${tpt_business_seconds}/3600.0 ;;
     type: number
     description: "Total number of hours spent on TPT across all metrics linked to the support case, excluding weekends"
     value_format_name: decimal_1
   }
 
-  dimension: trt_business_hours {
-
-    label: "TRT Business Hours"
-    group_label: "SLAs - TRT"
-    group_item_label: "Business Hours"
-    sql: ${trt_total_business_seconds}/3600.0 ;;
-    type: number
-    description: "Total number of hours spent on TRT across all metrics linked to the support case, excluding weekends"
-    value_format_name: decimal_1
-  }
-
   dimension: time_to_close_business_hours {
     label: "Time to Close Business Hours"
-    group_label: "SLAs - Time to Close"
+    group_label: "SLAs - TTC"
     group_item_label: "Business hours"
     sql: ${time_to_close_business_seconds}/3600.0 ;;
     type: number
@@ -297,26 +348,15 @@ view: +fact_ops_support_cases {
     group_label: "SLAs - TPT"
     label: "TPT Calendar Hours"
     group_item_label: "Calendar Hours"
-    sql: ${tpt_total_calendar_seconds}/3600.0 ;;
+    sql: ${tpt_calendar_seconds}/3600.0 ;;
     type: number
     description: "Total number of hours spent on TPT across all metrics linked to the support case, including weekends"
     value_format_name: decimal_1
   }
 
-  dimension: trt_calendar_hours {
-
-    label: "TRT Calendar Hours"
-    group_label: "SLAs - TRT"
-    group_item_label: "Calendar Hours"
-    sql: ${trt_total_calendar_seconds}/3600.0 ;;
-    type: number
-    description: "Total number of hours spent on TRT across all metrics linked to the support case, including weekends"
-    value_format_name: decimal_1
-  }
-
   dimension: time_to_close_calendar_hours {
     label: "Time to Close Calendar Hours"
-    group_label: "SLAs - Time to Close"
+    group_label: "SLAs - TTC"
     group_item_label: "Calendar hours"
     sql: ${time_to_close_calendar_seconds}/3600.0 ;;
     type: number
@@ -498,9 +538,75 @@ view: +fact_ops_support_cases {
     drill_fields: [support_case_overview*]
   }
 
+  measure: sum_nrt_instances {
+    hidden: yes
+    label: "Sum of NRT Instances"
+    group_label: "SLAs - NRT"
+    type: sum
+    sql: ${nrt_instances} ;;
+  }
+
+  measure: sum_total_nrt_business_seconds {
+    hidden: yes
+    label: "Sum of NRT Instances"
+    group_label: "SLAs - NRT"
+    type: sum
+    sql: ${total_nrt_business_seconds} ;;
+  }
+
+  measure: sum_total_nrt_calendar_seconds {
+    hidden: yes
+    label: "Sum of NRT Instances"
+    group_label: "SLAs - NRT"
+    type: sum
+    sql: ${total_nrt_calendar_seconds} ;;
+  }
+
+  measure: sum_total_nrt_business_minutes {
+    hidden: yes
+    label: "Sum of NRT Instances"
+    group_label: "SLAs - NRT"
+    type: sum
+    sql: ${total_nrt_business_minutes} ;;
+  }
+
+  measure: sum_total_nrt_calendar_minutes {
+    hidden: yes
+    label: "Sum of NRT Instances"
+    group_label: "SLAs - NRT"
+    type: sum
+    sql: ${total_nrt_calendar_minutes} ;;
+  }
+
+  measure: sum_total_nrt_business_hours {
+    hidden: yes
+    label: "Sum of NRT Instances"
+    group_label: "SLAs - NRT"
+    type: sum
+    sql: ${total_nrt_business_hours} ;;
+  }
+
+  measure: sum_total_nrt_calendar_hours {
+    hidden: yes
+    label: "Sum of NRT Instances"
+    group_label: "SLAs - NRT"
+    type: sum
+    sql: ${total_nrt_calendar_hours} ;;
+  }
+
 ######################################################
 #  Calendar Minutes - Averages
 ######################################################
+
+measure: avg_nrt_calendar_minutes {
+  label: "Average NRT Calendar Minutes"
+  group_label: "SLAs - NRT"
+  group_item_label: "Average Calendar Minutes"
+  type: number
+  sql: ${sum_total_nrt_calendar_minutes}/nullif(${sum_nrt_instances},0) ;;
+  value_format_name: decimal_1
+  drill_fields: [slas*]
+}
 
 measure: avg_frt_calendar_minutes {
   label: "Average FRT Calendar Minutes"
@@ -522,20 +628,9 @@ measure: avg_tpt_calendar_minutes {
   drill_fields: [slas*]
 }
 
-measure: avg_trt_calendar_minutes {
-
-  label: "Average TRT Calendar Minutes"
-  group_label: "SLAs - TRT"
-  group_item_label: "Average Calendar Minutes"
-  type: average
-  sql: ${trt_calendar_minutes} ;;
-  value_format_name: decimal_1
-  drill_fields: [slas*]
-}
-
 measure: avg_time_to_close_calendar_minutes {
   label: "Average Time to Close Calendar Minutes"
-  group_label: "SLAs - Time to Close"
+  group_label: "SLAs - TTC"
   group_item_label: "Average Calendar Minutes"
   type: average
   sql: ${time_to_close_calendar_minutes} ;;
@@ -567,20 +662,9 @@ measure: median_tpt_calendar_minutes {
   drill_fields: [slas*]
 }
 
-measure: median_trt_calendar_minutes {
-
-  label: "Median TRT Calendar Minutes"
-  group_label: "SLAs - TRT"
-  group_item_label: "Median Calendar Minutes"
-  type: median
-  sql: ${trt_calendar_minutes} ;;
-  value_format_name: decimal_1
-  drill_fields: [slas*]
-}
-
 measure: median_time_to_close_calendar_minutes {
   label: "Median Time to Close Calendar Minutes"
-  group_label: "SLAs - Time to Close"
+  group_label: "SLAs - TTC"
   group_item_label: "Median Calendar Minutes"
   type: median
   sql: ${time_to_close_calendar_minutes} ;;
@@ -591,6 +675,16 @@ measure: median_time_to_close_calendar_minutes {
 ######################################################
 #  Business Minutes - Averages
 ######################################################
+
+measure: avg_nrt_business_minutes {
+  label: "Average NRT Business Minutes"
+  group_label: "SLAs - NRT"
+  group_item_label: "Average Business Minutes"
+  type: number
+  sql: ${sum_total_nrt_business_minutes}/nullif(${sum_nrt_instances},0) ;;
+  value_format_name: decimal_1
+  drill_fields: [slas*]
+}
 
 measure: avg_frt_business_minutes {
   label: "Average FRT Business Minutes"
@@ -612,20 +706,9 @@ measure: avg_tpt_business_minutes {
   drill_fields: [slas*]
 }
 
-measure: avg_trt_business_minutes {
-
-  label: "Average TRT Business Minutes"
-  group_label: "SLAs - TRT"
-  group_item_label: "Average Business Minutes"
-  type: average
-  sql: ${trt_business_minutes} ;;
-  value_format_name: decimal_1
-  drill_fields: [slas*]
-}
-
 measure: avg_time_to_close_business_minutes {
   label: "Average Time to Close Business Minutes"
-  group_label: "SLAs - Time to Close"
+  group_label: "SLAs - TTC"
   group_item_label: "Average Business Minutes"
   type: average
   sql: ${time_to_close_business_minutes} ;;
@@ -657,20 +740,9 @@ measure: median_tpt_business_minutes {
   drill_fields: [slas*]
 }
 
-measure: median_trt_business_minutes {
-
-  label: "Median TRT Business Minutes"
-  group_label: "SLAs - TRT"
-  group_item_label: "Median Business Minutes"
-  type: median
-  sql: ${trt_business_minutes} ;;
-  value_format_name: decimal_1
-  drill_fields: [slas*]
-}
-
 measure: median_time_to_close_business_minutes {
   label: "Median Time to Close Business Minutes"
-  group_label: "SLAs - Time to Close"
+  group_label: "SLAs - TTC"
   group_item_label: "Median Business Minutes"
   type: median
   sql: ${time_to_close_business_minutes} ;;
@@ -681,6 +753,16 @@ measure: median_time_to_close_business_minutes {
 ######################################################
 #  Calendar Hours - Averages
 ######################################################
+
+measure: avg_nrt_calendar_hours {
+  label: "Average NRT Calendar Hours"
+  group_label: "SLAs - NRT"
+  group_item_label: "Average Calendar Hours"
+  type: number
+  sql: ${sum_total_nrt_calendar_hours}/nullif(${sum_nrt_instances},0) ;;
+  value_format_name: decimal_1
+  drill_fields: [slas*]
+}
 
 measure: avg_frt_calendar_hours {
   label: "Average FRT Calendar Hours"
@@ -702,20 +784,9 @@ measure: avg_tpt_calendar_hours {
   drill_fields: [slas*]
 }
 
-measure: avg_trt_calendar_hours {
-
-  label: "Average TRT Calendar Hours"
-  group_label: "SLAs - TRT"
-  group_item_label: "Average Calendar Hours"
-  type: average
-  sql: ${trt_calendar_hours} ;;
-  value_format_name: decimal_1
-  drill_fields: [slas*]
-}
-
 measure: avg_time_to_close_calendar_hours {
   label: "Average Time to Close Calendar Hours"
-  group_label: "SLAs - Time to Close"
+  group_label: "SLAs - TTC"
   group_item_label: "Average Calendar Hours"
   type: average
   sql: ${time_to_close_calendar_hours} ;;
@@ -747,20 +818,9 @@ measure: median_tpt_calendar_hours {
   drill_fields: [slas*]
 }
 
-measure: median_trt_calendar_hours {
-
-  label: "Median TRT Calendar Hours"
-  group_label: "SLAs - TRT"
-  group_item_label: "Median Calendar Hours"
-  type: median
-  sql: ${trt_calendar_hours} ;;
-  value_format_name: decimal_1
-  drill_fields: [slas*]
-}
-
 measure: median_time_to_close_calendar_hours {
   label: "Median Time to Close Calendar Hours"
-  group_label: "SLAs - Time to Close"
+  group_label: "SLAs - TTC"
   group_item_label: "Median Calendar Hours"
   type: median
   sql: ${time_to_close_calendar_hours} ;;
@@ -771,6 +831,16 @@ measure: median_time_to_close_calendar_hours {
 ######################################################
 #  Business Hours - Averages
 ######################################################
+
+measure: avg_nrt_business_hours {
+  label: "Average NRT Business Hours"
+  group_label: "SLAs - NRT"
+  group_item_label: "Average Business Hours"
+  type: number
+  sql: ${sum_total_nrt_business_hours}/nullif(${sum_nrt_instances},0) ;;
+  value_format_name: decimal_1
+  drill_fields: [slas*]
+}
 
 measure: avg_frt_business_hours {
   label: "Average FRT Business Hours"
@@ -792,20 +862,9 @@ measure: avg_tpt_business_hours {
   drill_fields: [slas*]
 }
 
-measure: avg_trt_business_hours {
-
-  label: "Average TRT Business Hours"
-  group_label: "SLAs - TRT"
-  group_item_label: "Average Business Hours"
-  type: average
-  sql: ${trt_business_hours} ;;
-  value_format_name: decimal_1
-  drill_fields: [slas*]
-}
-
 measure: avg_time_to_close_business_hours {
   label: "Average Time to Close Business Hours"
-  group_label: "SLAs - Time to Close"
+  group_label: "SLAs - TTC"
   group_item_label: "Average Business Hours"
   type: average
   sql: ${time_to_close_business_hours} ;;
@@ -837,20 +896,9 @@ measure: median_tpt_business_hours {
   drill_fields: [slas*]
 }
 
-measure: median_trt_business_hours {
-
-  label: "Median TRT Business Hours"
-  group_label: "SLAs - TRT"
-  group_item_label: "Median Business Hours"
-  type: median
-  sql: ${trt_business_hours} ;;
-  value_format_name: decimal_1
-  drill_fields: [slas*]
-}
-
 measure: median_time_to_close_business_hours {
   label: "Median Time to Close Business Hours"
-  group_label: "SLAs - Time to Close"
+  group_label: "SLAs - TTC"
   group_item_label: "Median Business Hours"
   type: median
   sql: ${time_to_close_business_hours} ;;
@@ -887,22 +935,9 @@ measure: p95_tpt_calendar_minutes {
   description: "95th percentile of TPT Calendar Minutes (solved tickets)"
 }
 
-measure: p95_trt_calendar_minutes {
-
-  label: "TRT p95 Calendar Minutes"
-  group_label: "SLAs - TRT"
-  group_item_label: "P95 Calendar Minutes"
-  type: percentile
-  percentile: 95
-  sql: ${trt_calendar_minutes} ;;
-  value_format_name: decimal_2
-  drill_fields: [slas*]
-  description: "95th percentile of TRT Calendar Minutes"
-}
-
 measure: p95_time_to_close_calendar_minutes {
   label: "Time to Close p95 Calendar Minutes"
-  group_label: "SLAs - Time to Close"
+  group_label: "SLAs - TTC"
   group_item_label: "P95 Calendar Minutes"
   type: percentile
   percentile: 95
@@ -942,22 +977,9 @@ measure: p95_tpt_business_minutes {
   description: "95th percentile of TPT Business Minutes (solved tickets)"
 }
 
-measure: p95_trt_business_minutes {
-
-  label: "TRT p95 Business Minutes"
-  group_label: "SLAs - TRT"
-  group_item_label: "P95 Business Minutes"
-  type: percentile
-  percentile: 95
-  sql: ${trt_business_minutes} ;;
-  value_format_name: decimal_2
-  drill_fields: [slas*]
-  description: "95th percentile of TRT Business Minutes"
-}
-
 measure: p95_time_to_close_business_minutes {
   label: "Time to Close p95 Business Minutes"
-  group_label: "SLAs - Time to Close"
+  group_label: "SLAs - TTC"
   group_item_label: "P95 Business Minutes"
   type: percentile
   percentile: 95
@@ -997,22 +1019,9 @@ measure: p95_tpt_calendar_hours {
   description: "95th percentile of TPT Calendar Hours (solved tickets, calculated from minutes)"
 }
 
-measure: p95_trt_calendar_hours {
-
-  label: "TRT p95 Calendar Hours"
-  group_label: "SLAs - TRT"
-  group_item_label: "P95 Calendar Hours"
-  type: percentile
-  percentile: 95
-  sql: ${trt_calendar_minutes}/60 ;;
-  value_format_name: decimal_2
-  drill_fields: [slas*]
-  description: "95th percentile of TRT Calendar Hours (calculated from minutes)"
-}
-
 measure: p95_time_to_close_calendar_hours {
   label: "Time to Close p95 Calendar Hours"
-  group_label: "SLAs - Time to Close"
+  group_label: "SLAs - TTC"
   group_item_label: "P95 Calendar Hours"
   type: percentile
   percentile: 95
@@ -1052,22 +1061,9 @@ measure: p95_tpt_business_hours {
   description: "95th percentile of TPT Business Hours (solved tickets, calculated from minutes)"
 }
 
-measure: p95_trt_business_hours {
-
-  label: "TRT p95 Business Hours"
-  group_label: "SLAs - TRT"
-  group_item_label: "P95 Business Hours"
-  type: percentile
-  percentile: 95
-  sql: ${trt_business_minutes}/60 ;;
-  value_format_name: decimal_2
-  drill_fields: [slas*]
-  description: "95th percentile of TRT Business Hours (calculated from minutes)"
-}
-
 measure: p95_time_to_close_business_hours {
   label: "Time to Close p95 Business Hours"
-  group_label: "SLAs - Time to Close"
+  group_label: "SLAs - TTC"
   group_item_label: "P95 Business Hours"
   type: percentile
   percentile: 95
@@ -1228,102 +1224,102 @@ measure: p95_time_to_close_business_hours {
   }
 
 ######################################################
-# TRT Time Metrics SMA Measures
+# Time to Close Time Metrics SMA Measures
 ######################################################
-# TRT Calendar Minutes
-  measure: sma7_trt_calendar_minutes {
-    label: "SMA7 TRT Calendar Minutes"
-    group_label: "SLAs - TRT"
+# TTC Calendar Minutes
+  measure: sma7_ttc_calendar_minutes {
+    label: "SMA7 TTC Calendar Minutes"
+    group_label: "SLAs - TTC"
     group_item_label: "SMA7 Calendar Minutes"
     type: number
-    sql: AVG(${trt_calendar_minutes}) OVER (
+    sql: AVG(${time_to_close_calendar_minutes}) OVER (
          ORDER BY ${created_at_date}
          ROWS BETWEEN 6 PRECEDING AND CURRENT ROW
        ) ;;
     value_format_name: decimal_1
   }
 
-  measure: sma28_trt_calendar_minutes {
-    label: "SMA28 TRT Calendar Minutes"
-    group_label: "SLAs - TRT"
+  measure: sma28_ttc_calendar_minutes {
+    label: "SMA28 TTC Calendar Minutes"
+    group_label: "SLAs - TTC"
     group_item_label: "SMA28 Calendar Minutes"
     type: number
-    sql: AVG(${trt_calendar_minutes}) OVER (
+    sql: AVG(${time_to_close_calendar_minutes}) OVER (
          ORDER BY ${created_at_date}
          ROWS BETWEEN 27 PRECEDING AND CURRENT ROW
        ) ;;
     value_format_name: decimal_1
   }
 
-# TRT Business Minutes
-  measure: sma7_trt_business_minutes {
-    label: "SMA7 TRT Business Minutes"
-    group_label: "SLAs - TRT"
+# TTC Business Minutes
+  measure: sma7_ttc_business_minutes {
+    label: "SMA7 TTC Business Minutes"
+    group_label: "SLAs - TTC"
     group_item_label: "SMA7 Business Minutes"
     type: number
-    sql: AVG(${trt_business_minutes}) OVER (
+    sql: AVG(${time_to_close_business_minutes}) OVER (
          ORDER BY ${created_at_date}
          ROWS BETWEEN 6 PRECEDING AND CURRENT ROW
        ) ;;
     value_format_name: decimal_1
   }
 
-  measure: sma28_trt_business_minutes {
-    label: "SMA28 TRT Business Minutes"
-    group_label: "SLAs - TRT"
+  measure: sma28_ttc_business_minutes {
+    label: "SMA28 TTC Business Minutes"
+    group_label: "SLAs - TTC"
     group_item_label: "SMA28 Business Minutes"
     type: number
-    sql: AVG(${trt_business_minutes}) OVER (
+    sql: AVG(${time_to_close_business_minutes}) OVER (
          ORDER BY ${created_at_date}
          ROWS BETWEEN 27 PRECEDING AND CURRENT ROW
        ) ;;
     value_format_name: decimal_1
   }
 
-# TRT Calendar Hours (converting minutes to hours)
-  measure: sma7_trt_calendar_hours {
-    label: "SMA7 TRT Calendar Hours"
-    group_label: "SLAs - TRT"
+# TTC Calendar Hours (converting minutes to hours)
+  measure: sma7_ttc_calendar_hours {
+    label: "SMA7 TTC Calendar Hours"
+    group_label: "SLAs - TTC"
     group_item_label: "SMA7 Calendar Hours"
     type: number
-    sql: AVG(${trt_calendar_minutes}/60) OVER (
+    sql: AVG(${time_to_close_calendar_minutes}/60) OVER (
          ORDER BY ${created_at_date}
          ROWS BETWEEN 6 PRECEDING AND CURRENT ROW
        ) ;;
     value_format_name: decimal_1
   }
 
-  measure: sma28_trt_calendar_hours {
-    label: "SMA28 TRT Calendar Hours"
-    group_label: "SLAs - TRT"
+  measure: sma28_ttc_calendar_hours {
+    label: "SMA28 TTC Calendar Hours"
+    group_label: "SLAs - TTC"
     group_item_label: "SMA28 Calendar Hours"
     type: number
-    sql: AVG(${trt_calendar_minutes}/60) OVER (
+    sql: AVG(${time_to_close_calendar_minutes}/60) OVER (
          ORDER BY ${created_at_date}
          ROWS BETWEEN 27 PRECEDING AND CURRENT ROW
        ) ;;
     value_format_name: decimal_1
   }
 
-# TRT Business Hours (converting minutes to hours)
-  measure: sma7_trt_business_hours {
-    label: "SMA7 TRT Business Hours"
-    group_label: "SLAs - TRT"
+# TTC Business Hours (converting minutes to hours)
+  measure: sma7_ttc_business_hours {
+    label: "SMA7 TTC Business Hours"
+    group_label: "SLAs - TTC"
     group_item_label: "SMA7 Business Hours"
     type: number
-    sql: AVG(${trt_business_minutes}/60) OVER (
+    sql: AVG(${time_to_close_business_minutes}/60) OVER (
          ORDER BY ${created_at_date}
          ROWS BETWEEN 6 PRECEDING AND CURRENT ROW
        ) ;;
     value_format_name: decimal_1
   }
 
-  measure: sma28_trt_business_hours {
-    label: "SMA28 TRT Business Hours"
-    group_label: "SLAs - TRT"
+  measure: sma28_ttc_business_hours {
+    label: "SMA28 TTC Business Hours"
+    group_label: "SLAs - TTC"
     group_item_label: "SMA28 Business Hours"
     type: number
-    sql: AVG(${trt_business_minutes}/60) OVER (
+    sql: AVG(${time_to_close_business_minutes}/60) OVER (
          ORDER BY ${created_at_date}
          ROWS BETWEEN 27 PRECEDING AND CURRENT ROW
        ) ;;
