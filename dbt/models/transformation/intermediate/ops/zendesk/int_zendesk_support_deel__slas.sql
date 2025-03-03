@@ -38,11 +38,17 @@
     )
 %}
 
-with comments as (
+with agent_comments as (
     select *
     from {{ ref('int_zendesk_support_deel__tickets_base_conversation') }}
     -- only agent public comments count towards SLA fulfillment see documentation here https://support.zendesk.com/hc/en-us/articles/4408829459866-Defining-SLA-policies
     where is_public = true and role = 'agent'
+),
+
+all_comments as (
+    select *
+    from {{ ref('int_zendesk_support_deel__tickets_base_conversation') }}
+    where is_public = true
 ),
 
 events_history as ( -- CTE to bring in events history. This is mainly used to pull the cx_volume flag and timestamps for response for CX FRT, as well as get breach assignees.
@@ -57,8 +63,34 @@ tickets_base as ( -- CTE to get the channel for the ticket. Used to assign the t
     from {{ ref('base_zendesk_support_deel__tickets') }}
 ),
 
+ticket_movements as (
+    select *
+    from events_history
+    where
+        is_movement_event_category
+),
+
+root_ticket_mapping as (
+    select distinct
+        ticket_id as root_ticket_id,
+        event_ending_value_raw as ticket_id
+    from ticket_movements
+    where
+        movement_event_moved_to_tool = 'zendesk' or event_category = 'original'
+
+    union
+
+    select distinct
+        ticket_id as root_ticket_id,
+        event_starting_value_raw as ticket_id
+    from ticket_movements
+    where
+        movement_event_moved_from_tool = 'zendesk'
+),
+
 embedded_slas as (
     select
+        null as root_ticket_id,
         slas.ticket_id,
         null as event_history_unique_id,
         slas.instance_id,
@@ -77,11 +109,12 @@ embedded_slas as (
         slas.is_sla_policy_applied,
         slas.is_metric_timer_still_counting,
         'sla_policy' as metric_source,
+        'ticket' as metric_granularity,
         slas.unique_key,
         min(comments.created) as first_comment
     from {{ ref('int_zendesk_support_deel__embedded_slas') }} as slas
 
-        left join comments
+        left join agent_comments as comments
             on
                 slas.ticket_id = comments.ticket_id
                 and slas.metric = 'first_reply_time'
@@ -97,6 +130,7 @@ cx_action_times as (
     Therefore this CTE uses the events history data to calculate the SLA data for "cx volume" events (ie. reopenings)
     */
     select
+        null as root_ticket_id,
         events.ticket_id,
         events.event_history_unique_id,
         row_number() over (partition by events.ticket_id order by events.event_started_at) as instance_id,
@@ -122,6 +156,7 @@ cx_action_times as (
         false as is_sla_policy_applied,
         events.agent_response_at is null as is_metric_timer_still_counting,
         'manual' as metric_source,
+        'ticket' as metric_granularity,
         {{ dbt_utils.generate_surrogate_key(['events.ticket_id', 'instance_id', 'metric']) }} as unique_key,
         null as first_comment
 
@@ -137,6 +172,98 @@ cx_action_times as (
         and events.author_role != 'end-user'
 ),
 
+support_case_nrt_base_calculations as (
+    select
+        r.root_ticket_id,
+        c.ticket_id,
+        c.role,
+        c.is_public,
+        c.is_consecutive_public_user_role,
+        c.created as metric_activated_at,
+        -- we only care about this metric for public, enduser and non followup comments
+        case
+            when c.role = 'end-user' and not c.is_consecutive_public_user_role and c.is_public
+                then lead(case when c.role = 'agent' and c.is_public then c.created end) ignore nulls over (partition by r.root_ticket_id order by c.created)
+        end as metric_fulfilled_at
+    from
+        all_comments as c
+        inner join root_ticket_mapping as r -- only take tickets with a root_ticket (others have been removed as spam etc)
+            on c.ticket_id::string = r.ticket_id::string
+),
+
+support_case_nrt as (
+    select
+        root_ticket_id,
+        ticket_id,
+        null as event_history_unique_id,
+        row_number() over (partition by root_ticket_id order by metric_activated_at) as instance_id,
+        'support_case_next_reply_time' as metric,
+        null as sla_name,
+        null as sla_target_in_minutes,
+        datediff(minute, metric_activated_at, metric_fulfilled_at) as calendar_minutes_used_to_fulfill_sla,
+        {{ datediff_hours_excluding_weekends('metric_activated_at', 'metric_fulfilled_at') }} * 60 as business_minutes_used_to_fulfill_sla,
+        0 as paused_minutes,
+        datediff(second, metric_activated_at, metric_fulfilled_at) as metric_duration_seconds,
+        {{ datediff_seconds_excluding_weekends('metric_activated_at', 'metric_fulfilled_at') }} as metric_duration_business_seconds,
+        metric_activated_at as metric_activated_at,
+        false as is_target_in_business_hours,
+        metric_fulfilled_at as metric_fulfilled_at_base,
+        null as sla_breached_at,
+        false as is_sla_policy_applied,
+        metric_fulfilled_at is null as is_metric_timer_still_counting,
+        'manual' as metric_source,
+        'support_case' as metric_granularity,
+        {{ dbt_utils.generate_surrogate_key(['ticket_id', 'instance_id', 'metric']) }} as unique_key,
+        null as first_comment
+
+    from
+        support_case_nrt_base_calculations
+
+    where
+        -- we only care about public end user comments that are not followups
+        role = 'end-user' and not is_consecutive_public_user_role and is_public
+),
+
+support_case_time_to_close_base_calculations as (
+    select
+        root_ticket_id,
+        min(event_started_at) as metric_activated_at,
+        max(case when event_category_activity_rank_desc = 1 then event_ended_at end) as metric_fulfilled_at,
+    from
+        ticket_movements
+    group by all
+),
+
+support_case_time_to_close as (
+    select
+        root_ticket_id,
+        root_ticket_id as ticket_id,
+        null as event_history_unique_id,
+        1 as instance_id,
+        'time_to_close' as metric,
+        null as sla_name,
+        null as sla_target_in_minutes,
+        datediff(minute, metric_activated_at, metric_fulfilled_at) as calendar_minutes_used_to_fulfill_sla,
+        {{ datediff_hours_excluding_weekends('metric_activated_at', 'metric_fulfilled_at') }} * 60 as business_minutes_used_to_fulfill_sla,
+        0 as paused_minutes,
+        datediff(second, metric_activated_at, metric_fulfilled_at) as metric_duration_seconds,
+        {{ datediff_seconds_excluding_weekends('metric_activated_at', 'metric_fulfilled_at') }} as metric_duration_business_seconds,
+        metric_activated_at as metric_activated_at,
+        false as is_target_in_business_hours,
+        metric_fulfilled_at as metric_fulfilled_at_base,
+        null as sla_breached_at,
+        false as is_sla_policy_applied,
+        metric_fulfilled_at is null as is_metric_timer_still_counting,
+        'manual' as metric_source,
+        'support_case' as metric_granularity,
+        {{ dbt_utils.generate_surrogate_key(['ticket_id', 'instance_id', 'metric']) }} as unique_key,
+        null as first_comment
+
+    from
+        support_case_time_to_close_base_calculations
+
+),
+
 merged_slas as (
     select *
     from embedded_slas
@@ -145,16 +272,29 @@ merged_slas as (
 
     select * exclude sla_target_at
     from cx_action_times
+
+    union all
+
+    select *
+    from support_case_nrt
+    where instance_id > 1
+
+    union all
+
+    select *
+    from support_case_time_to_close
 ),
 
 final as (
 
     select
 
-    -- IDs
+        -- IDs
         slas.unique_key,
         slas.ticket_id,
         slas.instance_id,
+        slas.event_history_unique_id,
+        coalesce(slas.root_ticket_id, root.root_ticket_id) as root_ticket_id,
         max_by(breach_assignee.event_starting_value_raw::string, breach_assignee.event_started_at) as sla_breach_assignee_id,
         max_by(fulfill_assignee.event_starting_value_raw::string, fulfill_assignee.event_started_at) as metric_fulfilled_assignee_id,
 
@@ -170,16 +310,17 @@ final as (
             when slas.sla_target_in_minutes is not null and slas.metric_source = 'manual'
                 then 'manual'
         end as sla_source,
+        slas.metric_granularity,
 
         -- Numerics
         slas.sla_target_in_minutes,
         case
-            when slas.metric in ('next_reply_time', 'first_reply_time')
+            when slas.metric in ('next_reply_time', 'first_reply_time', 'support_case_next_reply_time')
                 then slas.metric_duration_seconds
             else slas.calendar_minutes_used_to_fulfill_sla * 60
         end as calendar_seconds_used_to_fulfill_sla,
         (case
-            when slas.metric in ('next_reply_time', 'first_reply_time')
+            when slas.metric in ('next_reply_time', 'first_reply_time', 'support_case_next_reply_time')
                 then slas.metric_duration_business_seconds
             else slas.business_minutes_used_to_fulfill_sla * 60
         end)::numeric as business_seconds_used_to_fulfill_sla,
@@ -212,6 +353,9 @@ final as (
 
     from
         merged_slas as slas
+
+        left join root_ticket_mapping as root
+            on slas.ticket_id = root.ticket_id
 
         -- join to get the assigned user at the time that the metric was breached
         left join events_history as breach_assignee

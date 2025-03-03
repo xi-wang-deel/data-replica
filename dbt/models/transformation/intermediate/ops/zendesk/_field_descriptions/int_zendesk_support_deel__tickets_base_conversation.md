@@ -56,3 +56,14 @@ Boolean to indicate if this message is a followup by the same user, more than 2 
 {% docs int_zendesk_support_deel__tickets_base_conversation__is_last_comment_on_ticket %}
 Boolean to indicate if this message is the last one on the ticket
 {% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets_base_conversation__is_consecutive_user_role %}
+Boolean to indicate if the comment is a consecutive comment on a ticket by a user.
+eg an end user comment following a previous enduser comment
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets_base_conversation__is_consecutive_public_user_role %}
+Boolean to indicate if the comment is a consecutive PUBLIC comment on a ticket by a user.
+eg an end user public comment following a previous enduser public comment.
+Does not take internal comments into account
+{% enddocs %}

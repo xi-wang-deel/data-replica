@@ -56,17 +56,13 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__support_cases__escalations") }}
 
-      - name: frt_business_seconds
+      - name: first_reply_time_business_seconds
         description: |
-          {{ doc("int_zendesk_support_deel__support_cases__frt_business_seconds") }}
+          {{ doc("int_zendesk_support_deel__support_case_metrics__first_reply_time_business_seconds") }}
 
-      - name: frt_calendar_seconds
+      - name: first_reply_time_calendar_seconds
         description: |
-          {{ doc("int_zendesk_support_deel__support_cases__frt_calendar_seconds") }}
-
-      - name: frt_instances
-        description: |
-          {{ doc("int_zendesk_support_deel__support_cases__frt_instances") }}
+          {{ doc("int_zendesk_support_deel__support_case_metrics__first_reply_time_calendar_seconds") }}
 
       - name: groups_list
         description: |
@@ -104,29 +100,33 @@ models:
         description: |
           {{ doc("int_deel_ai_chat_support_conversation_statuses__ticket_ids") }}
 
-      - name: tpt_instances
+      - name: processing_time_business_seconds
         description: |
-          {{ doc("int_zendesk_support_deel__support_cases__tpt_instances") }}
+          {{ doc("int_zendesk_support_deel__support_case_metrics__processing_time_business_seconds") }}
 
-      - name: tpt_total_business_seconds
+      - name: processing_time_calendar_seconds
         description: |
-          {{ doc("int_zendesk_support_deel__support_cases__tpt_total_business_seconds") }}
+          {{ doc("int_zendesk_support_deel__support_case_metrics__processing_time_calendar_seconds") }}
 
-      - name: tpt_total_calendar_seconds
+      - name: time_to_close_business_seconds
         description: |
-          {{ doc("int_zendesk_support_deel__support_cases__tpt_total_calendar_seconds") }}
+          {{ doc("int_zendesk_support_deel__support_case_metrics__time_to_close_business_seconds") }}
 
-      - name: trt_instances
+      - name: time_to_close_calendar_seconds
         description: |
-          {{ doc("int_zendesk_support_deel__support_cases__trt_instances") }}
+          {{ doc("int_zendesk_support_deel__support_case_metrics__time_to_close_calendar_seconds") }}
 
-      - name: trt_total_business_seconds
+      - name: total_next_reply_time_business_seconds
         description: |
-          {{ doc("int_zendesk_support_deel__support_cases__trt_total_business_seconds") }}
+          {{ doc("int_zendesk_support_deel__support_case_metrics__total_next_reply_time_business_seconds") }}
 
-      - name: trt_total_calendar_seconds
+      - name: total_next_reply_time_calendar_seconds
         description: |
-          {{ doc("int_zendesk_support_deel__support_cases__trt_total_calendar_seconds") }}
+          {{ doc("int_zendesk_support_deel__support_case_metrics__total_next_reply_time_calendar_seconds") }}
+
+      - name: next_reply_time_instances
+        description: |
+          {{ doc("int_zendesk_support_deel__support_case_metrics__next_reply_time_instances") }}
 
       - name: via_channel
         description: |
@@ -143,3 +143,7 @@ models:
       - name: solved_at
         description: |
           {{ doc("int_zendesk_support_deel__support_cases__solved_at") }}
+
+      - name: escalated_to_zd_at
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__escalated_to_zd_at") }}

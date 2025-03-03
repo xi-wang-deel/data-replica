@@ -31,10 +31,6 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__tickets_base_conversation__body") }}
 
-      - name: comment_sequence
-        description: |
-          {{ doc("int_zendesk_support_deel__tickets_base_conversation__comment_sequence") }}
-
       - name: created
         description: |
           {{ doc("int_zendesk_support_deel__tickets_base_conversation__created") }}
@@ -54,6 +50,14 @@ models:
       - name: is_public
         description: |
           {{ doc("int_zendesk_support_deel__tickets_base_conversation__is_public") }}
+
+      - name: is_consecutive_user_role
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets_base_conversation__is_consecutive_user_role") }}
+
+      - name: is_consecutive_public_user_role
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets_base_conversation__is_consecutive_public_user_role") }}
 
       - name: role
         description: |

@@ -36,6 +36,7 @@
 with slas as (
     select *
     from {{ ref('int_zendesk_support_deel__slas') }}
+    where metric_granularity = 'ticket'
 ),
 
 ticket_slas as (

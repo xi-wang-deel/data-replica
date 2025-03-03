@@ -47,11 +47,6 @@ First reply time of the support case in calendar seconds (excluding weekends).
 This is the embedded ZD calc of the FRT on the root ticket.
 {% enddocs %}
 
-{% docs int_zendesk_support_deel__support_cases__frt_instances %}
-Number of times the FRT metric is applied.
-This is the embedded ZD calc of the FRT on the root ticket.
-{% enddocs %}
-
 {% docs int_zendesk_support_deel__support_cases__groups_list %}
 List of the groups that the support case is escalated to in chronological order
 {% enddocs %}
@@ -84,30 +79,12 @@ Number of negative CSATs submitted across the support case
 Profile type of the requester on the first ticket on the support case
 {% enddocs %}
 
-{% docs int_zendesk_support_deel__support_cases__tpt_instances %}
-Number of times the TPT metric is applied across the support case.
-This is the embedded ZD calc of the TPT on the root ticket.
-{% enddocs %}
-
-{% docs int_zendesk_support_deel__support_cases__tpt_total_business_seconds %}
+{% docs int_zendesk_support_deel__support_cases__processing_time_business_seconds %}
 Total number of seconds spent on TPT across all metrics linked to the support case, excluding weekends
 {% enddocs %}
 
-{% docs int_zendesk_support_deel__support_cases__tpt_total_calendar_seconds %}
+{% docs int_zendesk_support_deel__support_cases__processing_time_calendar_seconds %}
 Total number of seconds spent on TPT across all metrics linked to the support case
-{% enddocs %}
-
-{% docs int_zendesk_support_deel__support_cases__trt_instances %}
-Number of times the TRT metric is applied across the support case.
-This is the embedded ZD calc of the TPT on the root ticket.
-{% enddocs %}
-
-{% docs int_zendesk_support_deel__support_cases__trt_total_business_seconds %}
-Total number of seconds spent on TRT across all metrics linked to the support case, excluding weekends
-{% enddocs %}
-
-{% docs int_zendesk_support_deel__support_cases__trt_total_calendar_seconds %}
-Total number of seconds spent on TRT across all metrics linked to the support case
 {% enddocs %}
 
 {% docs int_zendesk_support_deel__support_cases__via_channel %}
@@ -127,3 +104,6 @@ Timestamp when the support case was solved.
 Solved timestamp of the last ticket movement on the support case
 {% enddocs %}
 
+{% docs int_zendesk_support_deel__support_cases__escalated_to_zd_at %}
+Timestamp when the support case was escalated from AI to an agent.
+{% enddocs %}

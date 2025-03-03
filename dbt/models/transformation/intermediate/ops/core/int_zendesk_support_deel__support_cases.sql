@@ -5,6 +5,7 @@
     schema = 'ops',
     tags = ['zendesk_support']
 ) }}
+
 -- TODO: move this mapping to ZD gsheet or some other central location
 {% set case_type_mapping = {
     'Mobility': 'Immigration & Mobility',
@@ -33,9 +34,9 @@ int_users as (
     from {{ ref('int_zendesk_support_deel__users') }}
 ),
 
-int_ticket_metrics as (
+int_support_case_metrics as (
     select *
-    from {{ ref('int_zendesk_support_deel__ticket_metrics') }}
+    from {{ ref('int_zendesk_support_deel__support_case_metrics') }}
 ),
 
 jira_assignees as (
@@ -52,6 +53,7 @@ jira_assignees as (
 ticket_movement_and_linked_ticket_metrics as (
     select
         e.root_ticket_id,
+        min(e.event_started_at) as zd_ticket_first_created_at,
         max(case when e.event_category_activity_rank_desc = 1 then e.event_ended_at end) as solved_at,
         count(case when e.event_category in ('escalation', 'transfer', 'deescalation') then 1 end) as movements,
         count(case when e.event_category in ('escalation') then 1 end) as escalations,
@@ -67,24 +69,12 @@ ticket_movement_and_linked_ticket_metrics as (
         listagg(distinct t.via_channel, ', ') as channel_list,
         count(t.agent_csat_score) as csats_submitted,
         count(case when t.agent_csat_score < 3 then t.ticket_id end) as negative_csats_submitted,
-        sum(t.agent_csat_score) as csat_total_score,
-        sum(metric.resolution_time_business_seconds) as trt_total_business_seconds,
-        sum(metric.resolution_time_calendar_seconds) as trt_total_calendar_seconds,
-        sum(metric.resolution_time_metric_instances) as trt_instances,
-        sum(metric.requester_wait_time_business_seconds) as tpt_total_business_seconds,
-        sum(metric.requester_wait_time_calendar_seconds) as tpt_total_calendar_seconds,
-        sum(metric.requester_wait_time_metric_instances) as tpt_instances,
-        sum(case when e.event_category_activity_rank_asc = 1 then metric.first_reply_time_business_seconds end) as frt_business_seconds,
-        sum(case when e.event_category_activity_rank_asc = 1 then metric.first_reply_time_calendar_seconds end) as frt_calendar_seconds,
-        sum(case when e.event_category_activity_rank_asc = 1 then metric.first_reply_time_metric_instances end) as frt_instances
-
+        sum(t.agent_csat_score) as csat_total_score
 
     from
         int_events_history as e
         left join int_tickets as t
             on e.event_ending_value_raw::string = t.ticket_id::string
-        left join int_ticket_metrics as metric
-            on e.event_ending_value_raw::string = metric.ticket_id::string
 
     where e.is_movement_event_category = true
 
@@ -158,15 +148,15 @@ final as (
         tm.csats_submitted,
         tm.negative_csats_submitted,
         tm.csat_total_score::int as csat_total_score,
-        tm.trt_total_business_seconds,
-        tm.trt_total_calendar_seconds,
-        tm.trt_instances,
-        tm.tpt_total_business_seconds,
-        tm.tpt_total_calendar_seconds,
-        tm.tpt_instances,
-        tm.frt_business_seconds,
-        tm.frt_calendar_seconds,
-        tm.frt_instances,
+        metrics.first_reply_time_business_seconds,
+        metrics.first_reply_time_calendar_seconds,
+        metrics.processing_time_business_seconds,
+        metrics.processing_time_calendar_seconds,
+        metrics.time_to_close_business_seconds,
+        metrics.time_to_close_calendar_seconds,
+        metrics.total_next_reply_time_business_seconds,
+        metrics.total_next_reply_time_calendar_seconds,
+        metrics.next_reply_time_instances,
         om.distinct_zd_agents,
         om.distinct_jira_agents,
         -- TODO: update the below to take a distinct count of all agents. Not worried about this at the moment as agents rarely work across both Jira and ZD
@@ -182,6 +172,7 @@ final as (
         -- Timestamps
         om.created_at,
         tm.solved_at,
+        iff(om.was_started_in_ai, tm.zd_ticket_first_created_at, null) as escalated_to_zd_at,
 
         -- Semi structured data
         tm.ticket_ids,
@@ -204,6 +195,9 @@ final as (
 
         left join int_users as requester
             on root_ticket.requester_id = requester.user_id
+
+        left join int_support_case_metrics as metrics
+            on tm.root_ticket_id = metrics.root_ticket_id
 
     where
         root_ticket.exclude_from_analytics = false

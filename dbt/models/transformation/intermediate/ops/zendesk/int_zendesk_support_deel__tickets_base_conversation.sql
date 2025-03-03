@@ -13,6 +13,7 @@ with zd_users as (
 
 base_conversation as (
     select
+        tc.comment_id::string as message_id,
         tc.ticket_id,
         tc.created,
         tc.body,
@@ -22,8 +23,7 @@ base_conversation as (
         end as role_base,
         tc.user_id,
         'comment' as type,
-        tc.is_public,
-        row_number() over (partition by tc.ticket_id order by tc.created asc) as comment_sequence
+        tc.is_public
     from
         {{ ref('stg_zendesk_support_deel__tickets_comments') }} as tc
         left join {{ ref('stg_zendesk_support_deel__tickets') }} as t
@@ -32,14 +32,14 @@ base_conversation as (
             on tc.user_id = u.user_id
     union all
     select
+        tchat.audit_history_key as message_id,
         tchat.ticket_id,
         tchat.timestamp as created,
         tchat.message as body,
         tchat.actor_type as role_base,
         tchat.actor_id as user_id,
         'chat' as type,
-        true as is_public,
-        row_number() over (partition by tchat.ticket_id order by tchat.timestamp asc) as comment_sequence
+        true as is_public
     from
         {{ ref('stg_api_zendesk_support_deel__ticket_audit_event_history') }} as tchat
     where tchat.actor_type in ('agent', 'end-user') and tchat.type in ('ChatMessage', 'ChatFileAttachment')
@@ -48,6 +48,11 @@ base_conversation as (
 comments_with_lags as (
     select
         *,
+        case
+            when is_public = true
+                then lag(role_base) over (partition by ticket_id, is_public order by created)
+        end as previous_public_user_role,
+        lag(role_base) over (partition by ticket_id order by created) as previous_user_role,
         lag(user_id) over (partition by ticket_id order by created) as previous_user_id,
         lag(created) over (partition by ticket_id order by created) as previous_comment_created_at,
         -- this creates a flag to indicate when a comment is NOT a consecutive comment by the same user.
@@ -58,7 +63,9 @@ comments_with_lags as (
                 and datediff(hour, previous_comment_created_at, created) > 2
                 then 0
             else 1
-        end as is_not_user_consecutive_message_after_2hs
+        end as is_not_user_consecutive_message_after_2hs,
+        coalesce(previous_user_role = role_base, false) as is_consecutive_user_role,
+        coalesce(previous_public_user_role = role_base and is_public = true, false) as is_consecutive_public_user_role
     from
         base_conversation
 ),
@@ -79,10 +86,11 @@ final as (
 
         -- IDs
         {{ dbt_utils.generate_surrogate_key(
-            ['conversation.ticket_id', 'conversation.created', 'conversation.comment_sequence', 'conversation.type']
+            ['conversation.ticket_id', 'conversation.created', 'conversation.message_id', 'conversation.type']
         ) }} as unique_key,
         conversation.ticket_id,
         conversation.user_id,
+        conversation.message_id,
 
 
         -- Strings
@@ -93,7 +101,6 @@ final as (
 
 
         -- Numerics
-        conversation.comment_sequence,
         -- Count rows within each consecutive_comment_group for consecutive comments by the same user_id after 2 hours
         row_number()
             over (partition by conversation.ticket_id, conversation.consecutive_comment_group order by conversation.created)
@@ -106,6 +113,8 @@ final as (
         coalesce(contains(users.group_categories, 'Payroll'), false) as is_payroll,
         conversation.is_public,
         (consecutive_comments_by_user_after_2hs > 1) as is_user_followup_after_2hs,
+        conversation.is_consecutive_user_role,
+        conversation.is_consecutive_public_user_role,
         row_number()
             over (partition by conversation.ticket_id order by conversation.created desc) = 1
             as is_last_comment_on_ticket,

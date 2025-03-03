@@ -67,11 +67,11 @@ models:
 
       - name: frt_business_seconds
         description: |
-          {{ doc("int_zendesk_support_deel__support_cases__frt_business_seconds") }}
+          {{ doc("int_zendesk_support_deel__support_case_metrics__first_reply_time_business_seconds") }}
 
-      - name: frt_instances
+      - name: frt_calendar_seconds
         description: |
-          {{ doc("int_zendesk_support_deel__support_cases__frt_instances") }}
+          {{ doc("int_zendesk_support_deel__support_case_metrics__first_reply_time_calendar_seconds") }}
 
       - name: issue_keys
         description: |
@@ -120,21 +120,25 @@ models:
         description: |
           {{ doc("fact_ops_support_cases__time_to_close_calendar_seconds") }}
 
-      - name: tpt_instances
+      - name: tpt_business_seconds
         description: |
-          {{ doc("int_zendesk_support_deel__support_cases__tpt_instances") }}
+          {{ doc("int_zendesk_support_deel__support_case_metrics__processing_time_business_seconds") }}
 
-      - name: tpt_total_business_seconds
+      - name: tpt_calendar_seconds
         description: |
-          {{ doc("int_zendesk_support_deel__support_cases__tpt_total_business_seconds") }}
+          {{ doc("int_zendesk_support_deel__support_case_metrics__processing_time_calendar_seconds") }}
 
-      - name: trt_instances
+      - name: total_nrt_business_seconds
         description: |
-          {{ doc("int_zendesk_support_deel__support_cases__trt_instances") }}
+          {{ doc("int_zendesk_support_deel__support_case_metrics__total_next_reply_time_business_seconds") }}
 
-      - name: trt_total_business_seconds
+      - name: total_nrt_calendar_seconds
         description: |
-          {{ doc("int_zendesk_support_deel__support_cases__trt_total_business_seconds") }}
+          {{ doc("int_zendesk_support_deel__support_case_metrics__total_next_reply_time_calendar_seconds") }}
+
+      - name: nrt_instances
+        description: |
+          {{ doc("int_zendesk_support_deel__support_case_metrics__next_reply_time_instances") }}
 
       - name: closed_at
         description: |
@@ -143,3 +147,7 @@ models:
       - name: created_at
         description: |
           {{ doc("int_zendesk_support_deel__support_cases__created_at") }}
+
+      - name: escalated_to_agent_at
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__escalated_to_zd_at") }}

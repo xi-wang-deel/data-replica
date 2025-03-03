@@ -53,17 +53,16 @@ joined as (
         deel_ai.feedbacks_submitted as deel_ai_csats_submitted,
         deel_ai.negative_feedbacks_submitted as negative_deel_ai_csats_submitted,
         deel_ai.feedback_total_score as deel_ai_csat_total_score,
-        zd.trt_total_business_seconds,
-        zd.trt_total_calendar_seconds,
-        zd.trt_instances,
-        zd.tpt_total_business_seconds,
-        zd.tpt_total_calendar_seconds,
-        zd.tpt_instances,
-        zd.frt_business_seconds,
-        zd.frt_calendar_seconds,
-        zd.frt_instances,
+        zd.processing_time_business_seconds as tpt_business_seconds,
+        zd.processing_time_calendar_seconds as tpt_calendar_seconds,
+        zd.first_reply_time_business_seconds as frt_business_seconds,
+        zd.first_reply_time_calendar_seconds as frt_calendar_seconds,
+        zd.total_next_reply_time_business_seconds as total_nrt_business_seconds,
+        zd.total_next_reply_time_calendar_seconds as total_nrt_calendar_seconds,
+        zd.next_reply_time_instances as nrt_instances,
         zd.distinct_agents,
-        zd.support_case_status
+        zd.support_case_status,
+        zd.escalated_to_zd_at
 
     from
         int_zendesk_support_cases as zd
@@ -106,22 +105,21 @@ joined as (
         feedbacks_submitted as deel_ai_csats_submitted,
         negative_feedbacks_submitted as negative_deel_ai_csats_submitted,
         feedback_total_score as deel_ai_csat_total_score,
-        null as trt_total_business_seconds,
-        null as trt_total_calendar_seconds,
-        0 as trt_instances,
-        null as tpt_total_business_seconds,
-        null as tpt_total_calendar_seconds,
-        0 as tpt_instances,
+        null as tpt_business_seconds,
+        null as tpt_calendar_seconds,
         null as frt_business_seconds,
         null as frt_calendar_seconds,
-        0 as frt_instances,
+        null as total_nrt_business_seconds,
+        null as total_nrt_calendar_seconds,
+        0 as nrt_instances,
         0 as distinct_agents,
         case
             when chat_support_conversation_status = 'escalated' then 'escalated_no_zd_ticket'
             when chat_support_conversation_status = 'resolved' then 'closed_by_ai'
             when chat_support_conversation_status = 'abandoned' then 'abandoned_ai_chat'
             else chat_support_conversation_status
-        end as support_case_status
+        end as support_case_status,
+        null as escalated_to_zd_at
 
     from
         int_deel_ai_conversations
@@ -169,25 +167,24 @@ final as (
         joined.zd_csats_submitted,
         joined.negative_zd_csats_submitted,
         joined.zd_csat_total_score,
-        joined.deel_ai_csats_submitted,
-        joined.negative_deel_ai_csats_submitted,
+        coalesce(joined.deel_ai_csats_submitted, 0) as deel_ai_csats_submitted,
+        coalesce(joined.negative_deel_ai_csats_submitted, 0) as negative_deel_ai_csats_submitted,
         joined.deel_ai_csat_total_score,
-        joined.trt_total_business_seconds,
-        joined.trt_total_calendar_seconds,
-        joined.trt_instances,
-        joined.tpt_total_business_seconds,
-        joined.tpt_total_calendar_seconds,
-        joined.tpt_instances,
+        joined.tpt_business_seconds,
+        joined.tpt_calendar_seconds,
         joined.frt_business_seconds,
         joined.frt_calendar_seconds,
-        joined.frt_instances,
-        joined.distinct_agents,
+        joined.total_nrt_business_seconds,
+        joined.total_nrt_calendar_seconds,
+        joined.nrt_instances,
         datediff(second, joined.created_at, joined.closed_at) as time_to_close_calendar_seconds,
         {{ datediff_seconds_excluding_weekends('joined.created_at', 'joined.closed_at') }} as time_to_close_business_seconds,
+        joined.distinct_agents,
 
         -- Timestamps
         joined.created_at,
         joined.closed_at,
+        joined.escalated_to_zd_at as escalated_to_agent_at,
 
         -- Semi-structured data
         joined.ticket_ids,

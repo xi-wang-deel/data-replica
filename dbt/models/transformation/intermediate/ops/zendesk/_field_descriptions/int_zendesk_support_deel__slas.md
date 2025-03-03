@@ -82,3 +82,7 @@ Number of calendar seconds used to fulfill the SLA. For FRT and NRT this is the 
 For other metrics, its the calendar_minutes_used_to_fulfill_sla * 60
 {% enddocs %}
 
+{% docs int_zendesk_support_deel__slas__metric_granularity %}
+Whether this metric is measured on a 'ticket' or 'support_case' level
+{% enddocs %}
+

@@ -21,7 +21,9 @@ with
 slas as (
     select *
     from {{ ref('int_zendesk_support_deel__slas') }}
-    where metric in ('first_reply_time', 'next_reply_time', 'resolution_time', 'requester_wait_time')
+    where
+        metric_granularity = 'ticket'
+        and metric in ('first_reply_time', 'next_reply_time', 'resolution_time', 'requester_wait_time')
 ),
 
 date_spine as (

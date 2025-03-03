@@ -28,6 +28,10 @@ models:
         description: |
           {{ doc("zendesk_support_deel_tickets__ticket_id") }}
 
+      - name: root_ticket_id
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_movements__root_ticket_id") }}
+
       - name: sla_breach_assignee_id
         description: |
           {{ doc("int_zendesk_support_deel__slas__sla_breach_assignee_id") }}
@@ -119,3 +123,7 @@ models:
       - name: sla_breached_at
         description: |
           {{ doc("int_zendesk_support_deel__embedded_slas__sla_breached_at") }}
+
+      - name: metric_granularity
+        description: |
+          {{ doc("int_zendesk_support_deel__slas__metric_granularity") }}

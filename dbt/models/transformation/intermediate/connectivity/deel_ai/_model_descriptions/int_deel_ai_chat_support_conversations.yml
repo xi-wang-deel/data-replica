@@ -3,7 +3,7 @@ version: 2
 models:
   - name: int_deel_ai_chat_support_conversations
     config:
-      group: connectivity
+      group: ops
     description:  |
 
       Table description
