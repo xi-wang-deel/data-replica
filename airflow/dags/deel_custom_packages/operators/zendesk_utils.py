@@ -5,17 +5,16 @@ from airflow import AirflowException
 from airflow.exceptions import AirflowSkipException
 from airflow.models import Variable
 from airflow.models.baseoperator import BaseOperator
+from deel_custom_packages.hooks.zendesk import ZendeskHook
 from deel_custom_packages.utils.snowflake_utils import snowflake_connection, get_last_updated_at
-from deel_custom_packages.utils.aws_utils import S3Interface, Secrets, prep_copy_file
-from deel_custom_packages.utils.airflow_utils import make_request, write_dict_csv
+from deel_custom_packages.utils.aws_utils import S3Interface, prep_copy_file
+from deel_custom_packages.utils.airflow_utils import write_dict_csv
 
 
 log = logging.getLogger("airflow.task")
 
 
 class ZendeskApiOperator(BaseOperator):
-    _ZENDES_USER = Secrets.get_secret("ZENDES_USER")
-    _ZENDES_PSWD = Secrets.get_secret("ZENDESK_PASSWORD")
     AUDIT_TABLE_NAME = "zd_ticket_audit"
     AUDIT_LOGS_TABLE_NAME = "zd_ticket_audit_logs"
     JIRA_TABLE_NAME = "zd_jira_links"
@@ -31,6 +30,7 @@ class ZendeskApiOperator(BaseOperator):
         self.date = date
 
     def execute(self, context) -> None:
+        self.hook = ZendeskHook(**context)
         if self.dataset == "audits":
             data = self._get_audits()
             csv_files = set(
@@ -74,28 +74,27 @@ class ZendeskApiOperator(BaseOperator):
         rerun_id = Variable.get("zendesk_api_rerun_ticket_id", None)
 
         if not rerun_id:
-            endpoint_url = self.base_url + "/ticket_audits"
+            endpoint_url = "api/v2/ticket_audits"
             stop_date = self._get_last_audit_date()
         else:
             log.info(f"Rerunning Ticket ID: {rerun_id}")
             Variable.set("zendesk_api_rerun_ticket_id", "")
-            endpoint_url = f"{self.base_url}/tickets/{rerun_id}/audits"
+            endpoint_url = f"api/v2/tickets/{rerun_id}/audits"
             stop_date = (
                 datetime.now()
             )  # This will only work if there is no more than one page to process
 
         audit_date = datetime.now()
         holder = self._record_holder()
-        cnt = 1
-        while endpoint_url and audit_date >= stop_date:
-
-            log.info("Downloading from following URL:" + endpoint_url)
-            audits = make_request(
-                endpoint_url, auth=(self._ZENDES_USER, self._ZENDES_PSWD)
-            ).json()
-            endpoint_url = audits.get("before_url")
-
-            log.info(f"Looking at page {cnt} from the Zendek API. {endpoint_url}")
+        params = {}
+        has_more = True
+        while has_more and audit_date >= stop_date:
+            audits = self.hook.get(endpoint=endpoint_url, params=params, actual_data_keypath="audits")
+            before_cursor = audits.get("before_cursor")
+            if before_cursor:
+                params["cursor"] = before_cursor
+            else:
+                has_more = False
 
             for audit in audits["audits"]:
 
@@ -154,7 +153,6 @@ class ZendeskApiOperator(BaseOperator):
                 ]
                 audit_tables = holder("", dict(zip(audit_keys, audit_vals)))
 
-            cnt += 1
         return audit_tables
 
     def _record_holder(self):
@@ -173,25 +171,25 @@ class ZendeskApiOperator(BaseOperator):
     def _get_ticket_metric_events(self):
         from_time = Variable.get("zendesk_metric_events_start_time", "0")
         to_time = int(Variable.get("zendesk_metric_events_end_time", "0"))
-        endpoint_url = (
-            self.base_url + "/incremental/ticket_metric_events?start_time=" + from_time
-        )
+        endpoint_url = "api/v2/incremental/ticket_metric_events"
+        params = {
+            "start_time": from_time,
+        }
         data = []
         end_time = from_time
         all_keys = set()
-        while endpoint_url:
-            links = make_request(
-                endpoint_url, auth=(self._ZENDES_USER, self._ZENDES_PSWD)
-            ).json()
-            log.info("Downloading from following URL:" + endpoint_url)
-            endpoint_url = links.get("next_page")
+        has_more = True
+        while has_more:
+            links = self.hook.get(endpoint=endpoint_url, params=params, actual_data_keypath="ticket_metric_events")
             data += links.get("ticket_metric_events")
             end_time = links.get("end_time")
             all_keys = all_keys.union(
                 set().union(*(d.keys() for d in links.get("ticket_metric_events")))
             )
             if links.get("end_of_stream") or (to_time != 0 and to_time < end_time):
-                break
+                has_more = False
+            else:
+                params["start_time"] = end_time
 
         Variable.set("zendesk_metric_events_start_time", end_time)
 
@@ -210,10 +208,7 @@ class ZendeskApiOperator(BaseOperator):
 
         data = []
         while endpoint_url:
-            log.info("Downloading from following URL:" + endpoint_url)
-            links = make_request(
-                endpoint_url, auth=(self._ZENDES_USER, self._ZENDES_PSWD)
-            ).json()
+            links = self.hook.get(endpoint=endpoint_url, is_full_url=True, actual_data_keypath="links")
             endpoint_url = links["meta"].get("after_cursor")
             data += links.get("links")
 
@@ -275,28 +270,13 @@ class ZendeskApiOperator(BaseOperator):
         merged_audit_logs = []
         has_more = True
         while has_more:
-            results = make_request(
-                url, auth=(self._ZENDES_USER, self._ZENDES_PSWD)
-            )
-            if results.status_code != 200:
-                log.error(f"ERROR IN THE API! STATUS CODE: {results.status_code}")
-                log.error(f"RESPONSE: {results.text}")
-                raise AirflowException(f"Error in Zendesk API: {results.text}")
-            results = results.json()
+            results = self.hook.get(endpoint=url, is_full_url=True, actual_data_keypath="audit_logs")
             merged_audit_logs += results["audit_logs"]
             has_more = results["meta"]["has_more"]
             url = results["links"]["next"]
 
         if not merged_audit_logs:
-            downstream_tasks = context["task"].get_flat_relatives(upstream=False)
-            log.info(
-                f"NO NEW DATA TO BE INSERTED! SKIPPING NEXT STEPS... {downstream_tasks}"
-            )
-            if downstream_tasks:
-                self.skip(
-                    context["dag_run"], context["ti"].execution_date, downstream_tasks
-                )
-            return
+            raise AirflowSkipException("No data to process, skipping downstream tasks")
 
         csv_headers = list({key for dat in merged_audit_logs for key in dat.keys()})
         csv_files = [
@@ -322,7 +302,7 @@ class ZendeskApiOperator(BaseOperator):
         - Additionally, we add a new extracted_date column to store the desired date.
         """
         updated_at = datetime.fromisoformat(date).date()
-        url = f"{self.base_url}/custom_objects/{custom_object}/records"
+        endpoint = f"/api/v2/custom_objects/{custom_object}/records"
         params = {
             "sort": "-updated_at",
         }
@@ -332,14 +312,11 @@ class ZendeskApiOperator(BaseOperator):
         max_update_date = None
         while has_more:
             try:
-                log.info(f"getting data from: {url} with params {params}.")
-                results = make_request(
-                    url, auth=(self._ZENDES_USER, self._ZENDES_PSWD), params=params
-                )
-                results.raise_for_status()
-                data = results.json()["custom_object_records"]
-                has_more = results.json()["meta"]["has_more"]
-                url = results.json()["links"]["next"]
+                results = self.hook.get(endpoint=endpoint, params=params, actual_data_keypath="custom_object_records")
+                data = results["custom_object_records"]
+                has_more = results["meta"]["has_more"]
+                after_cursor = results["meta"]["after_cursor"]
+                params["page[after]"] = after_cursor
                 min_update_date = min(
                     [datetime.fromisoformat(d["updated_at"].replace("Z", "+00:00")).date() for d in data]
                 ) if data else None
@@ -361,7 +338,7 @@ class ZendeskApiOperator(BaseOperator):
                             d["extracted_date"] = updated_at.isoformat()
                             filtered_data.append(d)
 
-                        has_more = results.json()["meta"]["has_more"]
+                        has_more = results["meta"]["has_more"]
                         merged_data += filtered_data
                     log.info("page data successfully appended")
 
