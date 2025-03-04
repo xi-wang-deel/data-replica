@@ -537,6 +537,7 @@ final as (
         base_organization.has_deel_hr_interest,
         base_organization.has_gp_interest,
         base_organization.has_engage_interest,
+        base_organization.has_peo_interest,
 
         -- Booleans - Payroll and Payment Milestones from payroll cycle tracker
         ppm.count_gp_entities_milestone_due_today,

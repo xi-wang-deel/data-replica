@@ -351,6 +351,10 @@ models:
         description: |
           {{ doc("base_organization__has_engage_interest") }}
 
+      - name: has_peo_interest
+        description: |
+          {{ doc("base_organization__has_peo_interest") }}
+
       - name: legal_company_name
         description: |
           {{ doc("deel_public_organization__extractedlegalcompanyname") }}

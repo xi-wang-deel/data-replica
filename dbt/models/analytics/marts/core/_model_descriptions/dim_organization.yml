@@ -661,6 +661,10 @@ models:
         description: |
           {{ doc("base_organization__has_engage_interest") }}
 
+      - name: has_peo_interest
+        description: |
+          {{ doc("base_organization__has_peo_interest") }}
+
       - name: is_fake_org
         description: "True/False - organizations with revenue generated only in one month, lower than $10, from domains listed by Shuo"
 

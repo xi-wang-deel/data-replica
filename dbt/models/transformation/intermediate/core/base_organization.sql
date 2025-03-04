@@ -441,7 +441,8 @@ products_of_interest as (
         iff(count(case when product_name = 'CONTRACTOR_MANAGEMENT' then product_name end) = 1, true, false) as has_ic_interest,
         iff(count(case when product_name = 'DEEL_HR' then product_name end) = 1, true, false) as has_deel_hr_interest,
         iff(count(case when product_name = 'GLOBAL_PAYROLL' then product_name end) = 1, true, false) as has_gp_interest,
-        iff(count(case when product_name = 'DEEL_ENGAGE' then product_name end) = 1, true, false) as has_engage_interest
+        iff(count(case when product_name = 'DEEL_ENGAGE' then product_name end) = 1, true, false) as has_engage_interest,
+        iff(count(case when product_name = 'PEO' then product_name end) = 1, true, false) as has_peo_interest
     from {{ ref('stg_deel_public__organization_products_of_interests') }}
     group by
         1
@@ -788,6 +789,7 @@ final as (
         coalesce(point.has_deel_hr_interest, false) as has_deel_hr_interest,
         coalesce(point.has_gp_interest, false) as has_gp_interest,
         coalesce(point.has_engage_interest, false) as has_engage_interest,
+        coalesce(point.has_peo_interest, false) as has_peo_interest,
 
         -- Booleans - Credit Control
 

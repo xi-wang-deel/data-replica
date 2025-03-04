@@ -1606,6 +1606,13 @@ view: dim_organization {
     sql: ${TABLE}."HAS_ENGAGE_INTEREST" ;;
   }
 
+  dimension: has_peo_interest {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    description: "Boolean retuns true if org showed interest in PEO on the product of interest signup step."
+    sql: ${TABLE}."HAS_PEO_INTEREST" ;;
+  }
+
   dimension: is_contractor_payout_blocked {
     group_label: "2) Organization Booleans"
     type: yesno
@@ -2832,6 +2839,14 @@ view: dim_organization {
     filters: [has_engage_interest: "true"]
   }
 
+  measure: organizations_with_peo_interest {
+    description: "Distinct number of organizations that showed interest in PEO during the product of interest signup step"
+    type: count_distinct
+    group_label: "Product Interest Measures"
+    sql: ${organization_id} ;;
+    filters: [has_peo_interest: "true"]
+  }
+
   measure: pctg_organizations_with_product_interest {
     description: "Pctg number of organizations that showed interest in a product during the product of interest signup step"
     type: number
@@ -2877,6 +2892,14 @@ view: dim_organization {
     type: number
     group_label: "Product Interest Measures"
     sql: div0(${organizations_with_engage_interest}, ${organizations_with_product_interest});;
+    value_format_name: percent_1
+  }
+
+  measure: pctg_organizations_with_peo_interest {
+    description: "Pctg number of organizations that showed interest in PEO during the product of interest signup step"
+    type: number
+    group_label: "Product Interest Measures"
+    sql: div0(${organizations_with_peo_interest}, ${organizations_with_product_interest});;
     value_format_name: percent_1
   }
 
