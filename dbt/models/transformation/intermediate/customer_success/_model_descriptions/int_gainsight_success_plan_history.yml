@@ -230,6 +230,10 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__days_onboarding_completion") }}
 
+      - name: onboarding_complexity_score
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__onboarding_complexity_score") }}
+
       - name: is_overdue
         description: |
           {{ doc("stg_gainsight_deel__success_plan__is_overdue") }}

@@ -95,6 +95,7 @@ with success_plan_history as (
             null
         ) as days_onboarding_delay,
         datediff(days, actual_start_date_gc::date, closed_date::date) as days_onboarding_completion,
+        onboarding_complexity_score_gc as onboarding_complexity_score,
         datediff(days, created_date::date, partition_date) as days_since_success_plan_creation,
 
         -- Booleans
@@ -240,6 +241,7 @@ final as (
 
         success_plan.days_onboarding_delay,
         success_plan.days_onboarding_completion,
+        success_plan.onboarding_complexity_score,
         success_plan.days_since_success_plan_creation,
         success_plan.expected_total_mass_termination_contracts,
 

@@ -61,6 +61,7 @@ final as (
         percent_complete,
         days_onboarding_delay,
         days_onboarding_completion,
+        onboarding_complexity_score,
         days_since_success_plan_creation,
         expected_total_mass_termination_contracts,
 
