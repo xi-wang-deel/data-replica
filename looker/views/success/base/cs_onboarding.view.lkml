@@ -192,6 +192,17 @@
     description: "Name of the manager of a success plan owner"
   }
 
+  dimension: monday_com_board {
+    group_label: "Success Plan Dimensions"
+    type: string
+    sql: ${TABLE}.monday_com_board ;;
+    description: "Link to the Monday platform"
+    link: {
+      label: "Monday"
+      url: "{{ value }}"
+    }
+  }
+
   dimension: pim_email {
     group_label: "PRM/PIM Dimensions"
     type: string
