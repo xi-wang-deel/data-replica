@@ -32,7 +32,7 @@ Indicates if the booking has a valid contract
 Month of the crediting event
 {% enddocs %}
 
-{% docs stg_deel_public__my_sales_bookings__credit_at %}
+{% docs stg_deel_public__my_sales_bookings__crediting_date %}
 Timestamp of credit transaction
 {% enddocs %}
 
@@ -122,4 +122,12 @@ Record creation timestamp
 
 {% docs stg_deel_public__my_sales_bookings__updated_at %}
 Record last updated timestamp
+{% enddocs %}
+
+{% docs stg_deel_public__my_sales_bookings__crediting_owner_id %}
+SFDC ID of the Owner of the credit
+{% enddocs %}
+
+{% docs stg_deel_public__my_sales_bookings__crediting_owner_job_title %}
+SFDC ID of the Owner of the credit
 {% enddocs %}

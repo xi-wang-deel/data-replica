@@ -7,12 +7,6 @@
     tags = ['hourly']
 ) }}
 
-{% set years = range(1, 6) %}
-{% set product_types = ['existing_product', 'cross_sell'] %}
-{% set weights = [1.00, 0.50, 0.25, 0.20, 0.15] %}
-{% set types = ['', 'existing_product_','cross_sell_'] %}
-
-
 /*================================================
               Users by Day
 ================================================*/
@@ -105,275 +99,48 @@ combined_users as (
 /*================================================
             Bookings Multipliers
 ================================================*/
-quota_multipliers as (
-    select *
-    from {{ ref('captivateiq_quota_multipliers') }}
-),
-
-year_multipliers as (
-    select
-        credit_at as crediting_date,
-        crediting_month,
-        credited_owner_name,
-        crediting_owner_type,
-        min(credited_owner_job_title) as credited_owner_job_title, -- to remove the "Not Defined" Titles
-        credited_owner_id,
-        segment,
-        credited_owner_email,
-        organization_id,
-        opportunity_id,
-        sum(total_commitment_usd) as sum_total_commitment,
-        {% for year in years %}
-            coalesce(sum(year_{{ year }}), 0) as sum_year_{{ year }}{% if not loop.last %},{% endif %}
-        {% endfor %},
-
-        {# Sum each year based on product_credit_type conditions #}
-        {% for product_type in product_types %}
-           {% set condition = "product_credit_type = 'existing_product'"
-               if product_type == 'existing_product'
-               else "(product_credit_type != 'existing_product' or product_credit_type is null)"
-           %}
-            sum(case when {{ condition }} then total_commitment_usd else 0 end) as sum_{{ product_type }}_total_commitment,
-            {% for year in years %}
-                sum(case when {{ condition }} then year_{{ year }} else 0 end) as sum_{{ product_type }}_year_{{ year }},
-            {% endfor %}
-        {% endfor %}
-
-        -- Year multiplier total
-        {% for type in types %}
-            -- Sum all years times the weight
-            (
-                {% for year in years %}
-                    (coalesce(sum_{{ type }}year_{{ year }}, 0) * {{ weights[year - 1] }})
-                    {% if not loop.last %} + {% endif %}
-                {% endfor %}
-            )
-            -- Leftover (total commitment - all 5 years) * 0.15
-            + (
-                coalesce(
-                    sum_{{ type }}total_commitment,
-                    (
-                        {% for year in years %}
-                            coalesce(sum_{{ type }}year_{{ year }}, 0)
-                            {% if not loop.last %} + {% endif %}
-                        {% endfor %}
-                    )
-                )
-                -
-                (
-                    {% for year in years %}
-                        coalesce(sum_{{ type }}year_{{ year }}, 0)
-                        {% if not loop.last %} + {% endif %}
-                    {% endfor %}
-                )
-            ) * 0.15 as {{ type }}year_multiplier,
-        {% endfor %}
-        --product multiplier
-
-        coalesce(
-            product_category_comp != 'PREMIUM'
-            and (product_credit_type != 'na' or product_credit_type is null)
-            and total_commitment_usd > 0
-            and is_product_credit_eligible, false
-        ) as product_criteria,
-
-        sum(case when product_category_comp != 'PREMIUM' and product_credit_type = 'existing_product' then 1 else 0 end) as prod_lock_in,
-        sum(case when product_category_comp != 'PREMIUM' and (product_credit_type = 'cross_sell' or product_credit_type is null) then 1 else 0 end)
-            as prod_cross_sell,
-
-        count(distinct case when product_criteria then product_category_comp end) as total_products,
-
-        count(distinct case when product_criteria and is_product_sor then product_category_comp end) as sor_prod,
-
-        total_products - sor_prod as core_prod
-
-    from {{ ref('rpt_sales_crediting_bookings') }}
-    where
-        is_credited
-    group by all
-),
-
-prod_multipliers as (
-    select
-        ym.*,
-        coalesce(qm.cross_sell_multiplier, 1) as prod_multiplier,
-        ym.cross_sell_year_multiplier * prod_multiplier as final_cross_sell_attainment, --all reps have cross sell multipliers
-        case
-            when ym.credited_owner_job_title like 'Account Executive%' then ym.existing_product_year_multiplier * prod_multiplier --only AEs have Expansion Multipliers
-            else ym.existing_product_year_multiplier
-        end as final_expansion_attainment,
-        case
-            when ym.credited_owner_job_title like 'Account Executive%' then ym.year_multiplier * prod_multiplier --only AEs have Expansion Multipliers
-            else ym.cross_sell_year_multiplier * prod_multiplier + ym.existing_product_year_multiplier
-        end as final_attainment
-
-    from year_multipliers as ym
-        left join quota_multipliers as qm
-            on
-                ym.crediting_owner_type = 'CORE' --Specialists dont have Product Mutlipliers
-                and ym.sor_prod = qm.sor
-                and ym.core_prod = qm.core
-                and ym.total_products = qm.total
-
-                --adding date limit in case the multiplier rules change in the future
-                and ym.crediting_month >= to_char(qm.valid_from, 'YYYY-MM')
-                and ym.crediting_month < to_char(qm.valid_until, 'YYYY-MM')
-    group by all
-),
-
-booking_attainment as (
+bookings_attainment as (
     select
         crediting_date,
-        crediting_month,
-        segment,
-        crediting_owner_type,
-        credited_owner_job_title,
+        crediting_owner_id,
         credited_owner_email,
-        credited_owner_id,
-        sum(final_cross_sell_attainment) as cross_sell_attainment,
-        sum(final_expansion_attainment) as expansion_attainment
-    from prod_multipliers
-    where 1 = 1
-    group by all
-),
-
-bookings_unpivot as (
-    select
-        crediting_date,
-        crediting_month,
-        segment,
-        crediting_owner_type,
-        credited_owner_job_title,
-        credited_owner_email,
-        credited_owner_id,
         'Bookings' as credit_type,
-        case
-            when credit_status = 'CROSS_SELL_ATTAINMENT' and credited_owner_job_title = 'Global Workforce Consultant' then 'cross_sell'
-            when credit_status = 'CROSS_SELL_ATTAINMENT' then 'new_logo'
-            when credit_status = 'EXPANSION_ATTAINMENT' then 'expansion'
-        end as credit_status,
-        attainment
-    from booking_attainment
-        unpivot (
-            attainment for credit_status in (cross_sell_attainment, expansion_attainment)
-        ) as unpiv
+        product_credit_type as credit_status,
+        sum(modified_credit) as attainment
+    from {{ ref('int_bookings_multipliers') }}
+    group by all
 ),
 
 /*================================================
                  Crediting ARR
 ================================================*/
-crediting_arr_main as ( --detailed view for Logo Points
+crediting_attainment as (
     select
-        crediting_date,
-        to_char(crediting_month, 'YYYY-MM') as crediting_month,
-        crediting_owner_id,
-        crediting_owner_name,
-        crediting_window_start,
-        coalesce(
-            (date_trunc(month, crediting_date) = date_trunc(month, crediting_window_start)) or (year(crediting_window_start) <= 2023),
-            false
-        ) as is_esmb_logo_point_eligible, --only eligible in the first month of the crediting window (or if it started in 2023)
-        'ARR' as credit_type,
-        organization_id,
-        case when crediting_value_rule in ('GP', 'Engage', 'PEO', 'us_payroll') then 1 else 0 end as sor_prod,
-        case when crediting_value_rule = 'HRIS' or sor_prod = 1 then 0 else 1 end as core_prod,
-        case
-            when crediting_status = 'New' then 'new_logo'
-            when crediting_status = 'Expansion' then 'expansion'
-            else crediting_status
-        end as crediting_status,
-        crediting_arr
-    from {{ ref('int_sales_crediting_arr') }}
-    where is_credited = true
-
-),
-
-crediting_attainment as ( --aggregated view for ARR Attainment
-    select
-        crediting_date,
+        credit_at as crediting_date,
         crediting_month,
         crediting_owner_id,
-        crediting_owner_name,
-        credit_type,
-        crediting_status,
-        sum(crediting_arr) as attainment
-    from crediting_arr_main
+        credited_owner_name as crediting_owner_name,
+        'ARR' as credit_type,
+        case when lower(credit_status) = 'new' then 'new_logo' else lower(credit_status) end as crediting_status,
+        sum(credited_arr) as attainment
+    from {{ ref('stg_deel_public__my_sales_arrs') }}
+    where is_credited
     group by all
 ),
 
 /*================================================
                  Logo Points
 ================================================*/
-logo_points_combine as (
-
-    select
-        crediting_date,
-        crediting_month,
-        credited_owner_id,
-        organization_id,
-        sum(sor_prod) as sor_prod_per_org,
-        sum(core_prod) as core_prod_per_org,
-        'bookings' as source
-    from year_multipliers
-    group by all
-
-    union all
-
-    select
-        crediting_date,
-        crediting_month,
-        crediting_owner_id,
-        organization_id,
-        sum(sor_prod) as sor_prod_per_org,
-        sum(core_prod) as core_prod_per_org,
-        'arr' as source
-    from crediting_arr_main
-    where is_esmb_logo_point_eligible
-    group by all
-
-),
-
-logo_points_per_org as (
-
-    select
-        min(crediting_date) as crediting_date,
-        crediting_month,
-        credited_owner_id,
-        organization_id,
-        -- Each org can only get points based on the first time it appears in the Bookings or ARR table, 2 points if it contained SOR products, 1 point if its only CORE products
-        max(case
-            when sor_prod_per_org > 0 then 2
-            when core_prod_per_org > 0 then 1
-        end) as logo_points,
-        max(case
-            when source = 'arr' and sor_prod_per_org > 0 then 2
-            when source = 'arr' and core_prod_per_org > 0 then 1
-        end) as arr_logo_points,
-        max(case
-            when source = 'bookings' and sor_prod_per_org > 0 then 2
-            when source = 'bookings' and core_prod_per_org > 0 then 1
-        end) as bookings_logo_points
-
-    from logo_points_combine
-    group by all
-    qualify min(crediting_month) over (partition by organization_id order by crediting_month asc) = crediting_month and logo_points > 0 -- only the first month the org appears for Bookings or ARR is eligible
-    order by organization_id, crediting_month
-
-),
-
 logo_points as (
 
     select
         crediting_date,
-        crediting_month,
-        credited_owner_id,
-        sum(logo_points) as logo_points,
+        crediting_owner_id,
+        count(distinct uid) as logo_points,
         'Logo Points' as quota_category,
         'new_logo' as quota_sub_category
-    from logo_points_per_org
+    from {{ ref('rpt_sales_crediting_new_logos') }}
     group by all
-
-
 ),
 
 /*================================================
@@ -427,7 +194,7 @@ combine_quota_attainment as (
         u.*,
         q.*,
         case when q.unique_key = 'na' then 'historical_data' else 'ciq' end as quota_source,
-        sum(coalesce(b.attainment, c.attainment, l.logo_points)) as daily_attainment,
+        cast(sum(coalesce(b.attainment, c.attainment, l.logo_points)) as float) as daily_attainment, --cast as float to unsure dependencies dont fail
         sum(daily_attainment)
             over (partition by u.user_id, q.quota_category, q.quota_sub_category, q.quota_month_start_date) as month_attainment,
         sum(daily_attainment)
@@ -439,9 +206,9 @@ combine_quota_attainment as (
             on
                 u.user_id = q.sf_user_id
                 and u.partition_date = q.quota_date
-        left join bookings_unpivot as b
+        left join bookings_attainment as b
             on
-                u.user_id = b.credited_owner_id
+                u.user_id = b.crediting_owner_id
                 and u.partition_date = b.crediting_date
                 and q.quota_category = b.credit_type
                 and q.quota_sub_category = b.credit_status
@@ -455,7 +222,7 @@ combine_quota_attainment as (
 
         left join logo_points as l
             on
-                u.user_id = l.credited_owner_id
+                u.user_id = l.crediting_owner_id
                 and u.partition_date = l.crediting_date
                 and q.quota_category = l.quota_category
                 and q.quota_sub_category = l.quota_sub_category
