@@ -207,16 +207,6 @@
     Core Revenue QC Check cc: <!subteam^S07LYSCM3PZ|dp-analytics-engineering>
   model: alert_core_revenue_qc_comparison
 
-- name: ic_actual_vs_expected_billing
-  owner: contractors
-  type: send_query_results
-  schedule_interval: '0 1 20 * *'
-  channel: C07965X7W2W
-  message: |
-    :money_with_wings: Following organizations are mischarged for the previous month!
-  query_path: alert_queries/ic_actual_vs_expected_billing.sql
-  dbt_command: "dbt --use-experimental-parser build -s tag:mischarging_alerts"
-
 - name: looker_content_validation_error
   owner: ops
   type: send_query_results_loop
@@ -326,24 +316,6 @@
   message: 'Yesterday, following people used key CRUD statements:'
   slack_users_column: slack_user_id
   query_path: alert_queries/data_platform/snowflake_security/snowflake_crud_usage.sql
-
-- name: contracts_activity_qc_comparison
-  owner: contractors
-  type: send_query_results
-  schedule_interval: '10 11 * * *'
-  channel: U051QDM762V
-  message: |
-    Contracts Activity QC Check
-  query_path: alert_queries/contracts_activity_qc_comparison.sql
-
-- name: contracts_activity_is_month_last_day_or_now
-  owner: contractors
-  type: send_query_results
-  schedule_interval: '10 11 * * *'
-  channel: C06H94K2XQW
-  message: |
-    Contracts Activity is_month_last_day_or_now check
-  query_path: alert_queries/contracts_activity_is_month_last_day_or_now.sql
 
 - name: no_compliance_issue_for_country_ever
   owner: ops
