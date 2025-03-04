@@ -309,6 +309,13 @@ view: gainsight_success_plan_history {
     description: "Number of days between the actual start date and closed date for a CS Success Plan Onboarding"
   }
 
+  dimension: onboarding_complexity_score {
+    group_label: "SP Onboarding Dimensions"
+    type: number
+    sql: ${TABLE}.onboarding_complexity_score ;;
+    description: "Complexity Score of the OB Project (pulled from SFDC)."
+  }
+
   dimension: expected_total_mass_termination_contracts {
     group_label: "Success Plan Dimensions"
     type: number
