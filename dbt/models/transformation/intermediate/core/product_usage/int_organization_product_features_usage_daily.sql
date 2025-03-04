@@ -974,15 +974,15 @@ eor__eor_bulk_cost_calculator__cte1 as ( -- final calculation for EOR Bulk Cost 
     group by all
 ),
 
-fintech__client_payment_autopay as (
+fintech__automated_payments as (
     select
         acc.date,
         acc.organization_id,
         'fintech' as feature_category,
-        'client_payment_autopay' as feature_name,
-        'count_clients_payment_autopay' as metric_name,
+        'client_payment_automated_payments' as feature_name,
+        'count_orgs_w_automated_payments' as metric_name,
         'orgs_active' as input_metric_2_name,
-        'pct_orgs_paid_via_autopay' as output_metric_name,
+        'pct_orgs_w_automated_payments' as output_metric_name,
         coalesce(iofd.metric_result, 0) as input_metric_1,
         1::integer as input_metric_2,
         input_metric_1 / input_metric_2 as output_metric,
@@ -996,17 +996,17 @@ fintech__client_payment_autopay as (
             on
                 acc.organization_id = iofd.organization_id
                 and acc.date = iofd.reporting_date
-                and iofd.feature_name = 'client_payment_autopay'
+                and iofd.feature_name = 'client_payment_automated_payments'
     where acc.total_contracts_active > 0
 ),
 
-fintech__client_payment_autobilling as (
+fintech__automated_billing as (
     select
         acc.date,
         acc.organization_id,
         'fintech' as feature_category,
-        'client_payment_autobilling' as feature_name,
-        'cnt_orgs_w_autobilling_configuration_created' as metric_name,
+        'client_payment_automated_billing' as feature_name,
+        'count_orgs_w_automated_billing' as metric_name,
         'orgs_active' as input_metric_2_name,
         'pct_orgs_w_autobilling' as output_metric_name,
         coalesce(iofd.metric_result, 0) as input_metric_1,
@@ -1022,7 +1022,7 @@ fintech__client_payment_autobilling as (
             on
                 acc.organization_id = iofd.organization_id
                 and acc.date = iofd.reporting_date
-                and iofd.feature_name = 'client_payment_autobilling'
+                and iofd.feature_name = 'client_payment_automated_billing'
     where acc.total_contracts_active > 0
 ),
 
@@ -3187,7 +3187,7 @@ feature_metric_union as (
     union all
 
     select *
-    from fintech__client_payment_autopay
+    from fintech__automated_payments
 
     union all
 
@@ -3197,7 +3197,7 @@ feature_metric_union as (
     union all
 
     select *
-    from fintech__client_payment_autobilling
+    from fintech__automated_billing
 
     union all
 

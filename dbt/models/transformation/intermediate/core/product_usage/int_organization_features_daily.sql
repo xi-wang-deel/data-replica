@@ -1072,14 +1072,15 @@ peo__is_peo_autopayroll_activated as (
 
 ),
 
-fintech__client_payment_autopay as (
+fintech__automated_payments as (
     select
         org.reporting_date::date as start_date,
         org.reporting_date::date as end_date,
         org.organization_id,
         'fintech' as feature_category,
-        'client_payment_autopay' as feature_name,
-        'count_clients_payment_autopay' as metric_name,
+        'client_payment_automated_payments' as feature_name,
+        'count_orgs_w_automated_payments' as metric_name,
+        -- we only want to count those orgs with non pull methods
         iff(boolor_agg(abc.payment_method_type = 'pull') = true, 1, 0) as metric_result
     from daily_organization_spine as org
         inner join {{ ref('int_auto_billing_configurations') }} as abc
@@ -1089,15 +1090,16 @@ fintech__client_payment_autopay as (
     group by all
 ),
 
-fintech__client_payment_autobilling as (
+fintech__automated_billing as (
     select
         org.reporting_date::date as start_date,
         org.reporting_date::date as end_date,
         org.organization_id,
         'fintech' as feature_category,
-        'client_payment_autobilling' as feature_name,
-        'count_clients_payment_autobilling' as metric_name,
-        1 as metric_result
+        'client_payment_automated_billing' as feature_name,
+        'count_orgs_w_automated_billing' as metric_name,
+        -- we only want to count those orgs with non pull methods
+        iff(boolor_agg(abc.payment_method_type != 'pull') = true, 1, 0) as metric_result
     from daily_organization_spine as org
         inner join {{ ref('int_auto_billing_configurations') }} as abc
             on
@@ -1849,12 +1851,12 @@ organization_feature_union as ( -- Union all organization feature CTE's into one
     union all
 
     select *
-    from fintech__client_payment_autopay
+    from fintech__automated_payments
 
     union all
 
     select *
-    from fintech__client_payment_autobilling
+    from fintech__automated_billing
 
     union all
 
