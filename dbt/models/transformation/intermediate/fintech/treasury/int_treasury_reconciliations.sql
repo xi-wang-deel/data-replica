@@ -4,7 +4,7 @@
     materialized = 'table',
     unique_key = 'reconciliation_id',
     schema = 'fintech',
-    tags = ['quicksync']
+    tags = ['hourly']
 ) }}
 
 with treasury_reconciliations as (

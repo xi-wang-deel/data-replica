@@ -4,7 +4,7 @@
     materialized = 'table',
     unique_key = 'financial_transaction_id',
     schema = 'fintech',
-    tags = ['quicksync']
+    tags = ['hourly']
 ) }}
 
 with financial_transactions as (
