@@ -2831,7 +2831,7 @@ hr__deel_hr_org_structure_adoption__cte1 as (
         max(acc.hris_profiles_with_contract_active) as input_metric_2,
         input_metric_1 / input_metric_2 as output_metric,
         case
-            when output_metric != 0 and output_metric < .10 then 'early_adoption'
+            when output_metric >= .10 and output_metric < .50 then 'early_adoption'
             when output_metric >= .50 then 'adopted'
             else 'no_adoption'
         end as adoption_status,
@@ -2874,6 +2874,36 @@ hr__deel_hr_features_discovery__cte1 as (
                 and iofd.feature_name = 'deel_hr_features_discovery'
     where
         acc.total_contracts_active > 0
+    group by all
+),
+
+hr__deel_hr_org_chart_adoption__cte1 as (
+    select
+        acc.date,
+        acc.organization_id::string as organization_id,
+        'hr' as feature_category,
+        'deel_hr_org_chart_adoption' as feature_name,
+        'count_workers_w_org_chart_key_actions_30d' as input_metric_1_name,
+        'total_hris_profiles_with_contract_active' as input_metric_2_name,
+        'pct_workers_w_org_chart_key_actions_30d' as output_metric_name_1,
+        coalesce(count(distinct ihpfd.hris_profile_id), 0) as input_metric_1,
+        max(acc.hris_profiles_with_contract_active) as input_metric_2,
+        round(input_metric_1 / nullif(input_metric_2, 0), 2) as output_metric,
+        case
+            when output_metric != 0 and output_metric < .10 then 'early_adoption'
+            when output_metric >= .10 then 'adopted'
+            else 'no_adoption'
+        end as adoption_status,
+        coalesce(adoption_status = 'adopted', false) as is_adopted
+    from active_contract_counts as acc
+        left join {{ ref('int_hris_profile_features_daily') }} as ihpfd
+            on
+                acc.organization_id = ihpfd.organization_id
+                and acc.date = ihpfd.reporting_date
+                and ihpfd.feature_name = 'deel_hr_org_chart_adoption'
+                and ihpfd.metric_result > 0
+    where
+        acc.hris_profiles_with_contract_active > 0
     group by all
 ),
 
@@ -3332,6 +3362,11 @@ feature_metric_union as (
 
     select *
     from hr__deel_hr_features_discovery__cte1
+
+    union all
+
+    select *
+    from hr__deel_hr_org_chart_adoption__cte1
 ),
 
 final as ( -- Join daily_contract_spine to the contract features union cte

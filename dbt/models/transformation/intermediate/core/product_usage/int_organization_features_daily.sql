@@ -1582,7 +1582,7 @@ hr__count_org_chart_usage_30d as (
         'count_org_chart_key_actions_30d' as metric_name,
         sum(events.count_key_actions_events) as metric_result
     from daily_organization_spine as org
-        inner join {{ ref('int_deel_hr__user_org_chart_events_daily') }} as events
+        inner join {{ ref('int_deel_hr__profile_org_chart_events_daily') }} as events
             on
                 org.organization_id = events.organization_id
                 and events.event_date between org.reporting_date::date - 30 and org.reporting_date::date

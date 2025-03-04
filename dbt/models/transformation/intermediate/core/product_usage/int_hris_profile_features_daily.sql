@@ -139,6 +139,38 @@ hr__workers_w_org_structure as (
     group by all
 ),
 
+hr_count_org_chart_adoption_step1 as (
+    -- summing the org chart key action per hris_profile - date across different profiles
+    select
+        hris_profiles.value as hris_profile_id,
+        poced.event_date,
+        sum(poced.count_key_actions_events) as count_key_actions_events
+    from {{ ref('int_deel_hr__profile_org_chart_events_daily') }} as poced,
+        table(flatten(poced.hris_profile_ids)) as hris_profiles
+    where
+        poced.has_active_contracts_on_date
+        and poced.count_key_actions_events > 0
+    group by all
+),
+
+hr__count_org_chart_adoption as (
+    select
+        spine.reporting_date::date as start_date,
+        spine.reporting_date::date as end_date,
+        spine.hris_profile_id,
+        'hr' as feature_category,
+        'deel_hr_org_chart_adoption' as feature_name,
+        'org_chart_key_actions_30d' as metric_name,
+        sum(events.count_key_actions_events) as metric_result
+    from daily_hris_profile_spine as spine
+        inner join hr_count_org_chart_adoption_step1 as events
+            on
+                spine.hris_profile_id = events.hris_profile_id
+                and events.event_date between spine.reporting_date::date - 30 and spine.reporting_date::date
+    where spine.count_active_contracts_on_date > 0
+    group by all
+),
+
 hris_profile_feature_union as ( -- Union all profile feature CTE's into one table
     select *
     from ai_misclassification_assessment__count_misclassification_assessments
@@ -162,6 +194,11 @@ hris_profile_feature_union as ( -- Union all profile feature CTE's into one tabl
 
     select *
     from hr__workers_w_org_structure
+
+    union all
+
+    select *
+    from hr__count_org_chart_adoption
 ),
 
 final as ( -- Join daily_profile_spine to the profile features union cte
