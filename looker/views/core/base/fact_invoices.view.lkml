@@ -752,6 +752,13 @@ view: fact_invoices {
     description: "The amount of invoice paid using Deel billing credits"
   }
 
+  dimension: is_paid_with_auto_billing {
+    type: yesno
+    group_label: "»Parent invoice dimensions"
+    sql: ${TABLE}.is_paid_with_auto_billing ;;
+    description: "Whether or not the payment statement was paid with auto billing"
+  }
+
   ###################
   # NetX dimensions #
   ###################
