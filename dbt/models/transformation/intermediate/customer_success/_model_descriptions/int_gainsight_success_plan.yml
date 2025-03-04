@@ -533,3 +533,7 @@ models:
       - name: employees_onboarding_status
         description: |
           {{ doc("stg_gainsight_deel__success_plan__employees_onboarding_status") }}
+      
+      - name: monday_com_board
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__monday_com_board") }}

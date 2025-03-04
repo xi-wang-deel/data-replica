@@ -440,3 +440,7 @@ Confirming all internal handovers are completed.
 {% docs stg_gainsight_deel__success_plan__employees_onboarding_status %}
 Onboarding status for the employees included in the success plan.
 {% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__monday_com_board %}
+Link to Monday board.
+{% enddocs %}

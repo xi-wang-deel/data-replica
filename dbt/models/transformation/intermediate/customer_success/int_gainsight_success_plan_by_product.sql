@@ -130,6 +130,7 @@ final as (
         products.sales_expected_first_pay_cycle_quantity,
         products.sales_expected_first_pay_cycle_quantity * products.sales_price_cpq as initial_mrr_sales,
         products.employees_onboarded * products.sales_price_cpq as initial_mrr_obm,
+        success_plan.monday_com_board,
 
         -- Booleans
         success_plan.is_created,

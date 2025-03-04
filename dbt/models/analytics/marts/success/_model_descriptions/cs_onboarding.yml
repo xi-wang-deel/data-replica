@@ -403,3 +403,7 @@ models:
       - name: gainsight_latest_activity_date
         description: |
           {{ doc("int_gainsight_activity_timeline__gainsight_latest_activity_date") }}
+
+      - name: monday_com_board
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__monday_com_board") }}

@@ -254,6 +254,7 @@ final as (
         gainsight.current_notes_plain_text,
         gainsight.current_onboarding_delay_reason,
         gainsight.current_onboarding_timeline_update_type,
+        success_plan.monday_com_board,
 
         -- Numbers
         success_plan.sales_expected_total_quantity,

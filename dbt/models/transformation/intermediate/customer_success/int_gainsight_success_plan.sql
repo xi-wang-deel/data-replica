@@ -181,6 +181,7 @@ final as (
         success_plan.pim_first_payroll_status,
         success_plan.onboarding_internal_handover_status,
         success_plan.employees_onboarding_status,
+        success_plan.monday_com_board,
 
         -- Numbers
         success_plan.objective_closed_won,
