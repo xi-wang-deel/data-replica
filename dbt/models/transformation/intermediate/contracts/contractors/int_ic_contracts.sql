@@ -84,6 +84,15 @@ contract_creation_approval_policy as (
     group by all
 ),
 
+invoicing_policies as (
+    select
+        ws.contract_id,
+        wsp.work_statement_payment_policy_id
+    from {{ ref('stg_deel_public__work_statement_payment_policies') }} as wsp
+        left join {{ ref('stg_deel_public__work_statements') }} as ws
+            on wsp.work_statement_payment_policy_id = ws.work_statement_payment_policy_id
+),
+
 base_contracts as (
     select
         -- Fields taken directly from int_contracts
@@ -101,6 +110,9 @@ base_contracts as (
                 'org_country_common_name','org_country_official_name', 'org_country_deel_region', 'org_country_sub_region', 'eor_has_mobility_management_fee_revenue', 'is_abandoned_contract'], 
             relation_alias = 'c') 
         }},
+
+        -- IDs
+        ip.work_statement_payment_policy_id,
 
         -- Contract details
         creator_profile.email as contract_creator_email,
@@ -208,6 +220,8 @@ base_contracts as (
             on c.contract_id = ai_sow.contract_id
         left join contract_creation_approval_policy as ccap
             on c.contract_oid = ccap.contract_oid
+        left join invoicing_policies as ip
+            on c.contract_id = ip.contract_id
 
     where c.contract_type_main = 'ic'
 ),

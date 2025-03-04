@@ -95,3 +95,7 @@ True if the shield questionnaire assessment is filled by the client.
 {% docs int_ic_contracts__is_contract_creation_approval_policy_used %}
 True if the contract had an approved contract creation approval policy.
 {% enddocs %}
+
+{% docs int_ic_contracts__work_statement_payment_policy_id %}
+Reference to work_statement_payment_policies table. Shows whether there is an invoicing policy set related to this contract.
+{% enddocs %}

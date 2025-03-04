@@ -25,6 +25,7 @@ with final as (
         contractor_sign_status_changed_by_profile_id,
         signed_by_contractor_profile_id,
         public_id,
+        work_statement_payment_policy_id,
 
         -- Strings
         scale,

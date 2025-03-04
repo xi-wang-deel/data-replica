@@ -1208,9 +1208,14 @@ models:
         description: |
           {{ doc("int_ic_contracts__is_contract_creation_approval_policy_used") }}
 
+      - name: work_statement_payment_policy_id
+        description: |
+          {{ doc("int_ic_contracts__work_statement_payment_policy_id") }}
+
       - name: is_cor_lite
         description: |
           {{ doc("deel_public_shield_agreements__is_deel_assign") }}
+
 
 
 

@@ -379,5 +379,5 @@ sources:
       - name: cor_provider_signature_events
       - name: my_sales_arrs
       - name: my_sales_bookings
+      - name: work_statement_payment_policies
       - name: my_sales_bookings_audited_multipliers
-
