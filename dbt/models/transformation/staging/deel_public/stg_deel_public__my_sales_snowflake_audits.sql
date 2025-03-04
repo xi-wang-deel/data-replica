@@ -31,7 +31,9 @@ with final as (
         parse_json(meta_data) as parsed_meta_data
 
     from {{ source('deel_public', 'my_sales_snowflake_audits') }}
-    where _fivetran_deleted = false
+    where
+        _fivetran_deleted = false
+        and record_id is not null
 )
 
 select *
