@@ -149,13 +149,14 @@
         where
             lower(rev_stream.business_unit) = 'deel_it'
             and rev_stream.is_saas = true
-            and date_trunc(month, base.revenue_date) = date_trunc(month, current_date) - interval '1 Month'
+            and date_trunc(month, base.revenue_date)
+            = (select max(date_trunc(month, revenue_date)) from {{ ref('rev_deel_it') }} where revenue_date <= current_date())
         group by all
     ),
 
     deel_it_organizations as (
-        select
-            distinct organization_id,
+        select distinct
+            organization_id,
             organization_uuid as deel_it_organization_id
         from {{ ref('base_hofy_organizations') }}
     ),
@@ -556,7 +557,7 @@
             revenue_last_3m > 1000
         -- retrieve the last high growth flags calculated for an organization on a given month
         qualify row_number() over (
-            partition by organization_id 
+            partition by organization_id
             order by reporting_month desc
         ) = 1
     ),
@@ -569,7 +570,7 @@
     ),
 
     payroll_funding_reminders_dates as (
-        select 
+        select
             ile.organization_id,
             min(ipcsm.expected_payroll_funding_date) as next_expected_payroll_funding_date
 
@@ -582,7 +583,7 @@
 
         where
             ipcsm.expected_payroll_funding_date > current_date
-        
+
         group by 1
     ),
     -----------------------
