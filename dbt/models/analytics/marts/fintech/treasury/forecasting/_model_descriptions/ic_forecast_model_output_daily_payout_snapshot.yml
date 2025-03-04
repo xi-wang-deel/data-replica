@@ -28,6 +28,10 @@ models:
         description: |
           {{ doc("ic_forecast_model_output_daily_payout_snapshot__agg_column") }}
 
+      - name: agg_column_display_name
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout_snapshot__agg_column_display_name") }}
+
       - name: one_day_forecast_usd
         description: |
           {{ doc("ic_forecast_model_output_daily_payout_snapshot__one_day_forecast_usd") }}
