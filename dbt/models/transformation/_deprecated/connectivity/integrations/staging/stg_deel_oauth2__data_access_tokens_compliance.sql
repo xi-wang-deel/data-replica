@@ -1,23 +1,25 @@
--- stg_deel_oauth2__data_clients_compliance
+-- stg_deel_oauth2__data_access_tokens_compliance
 
 {{
   config(
     materialized = 'view',
     schema = 'deel_oauth2',
-    tags = ['hourly']
+    tags = ['hourly'],
+    enabled = false
   )
 }}
 
 with final as (
     select
         -- IDs
-        id::string as client_id,
+        id::string as access_token_id,
         organization_id::integer as organization_id,
-        consumer_id::string as consumer_id,
+        user_id::integer as user_id,
+        profile_id::integer as profile_id,
+        client_id::string as client_id,
 
         -- Strings
-        name::string as name,
-        pub_status_id::string as status,
+        status::string as status,
 
         -- Numerics
 
@@ -31,10 +33,11 @@ with final as (
         _fivetran_synced::timestamp as _fivetran_synced
 
         -- Semi-structured data
-    from {{ source('oauth2_public', 'data_clients_compliance') }}
+    from {{ source('oauth2_public', 'data_access_tokens_compliance') }}
     where
         true
         and _fivetran_deleted = false
+        and try_to_number(organization_id) is not null
 )
 
 select *
