@@ -337,23 +337,6 @@ contracts_wework__count_wework_passes as ( -- CTE for the count_wework_passes me
     group by all
 ),
 
-client_payment_autopay__is_autopay_enabled as (
-    select
-        contracts.activated_at::date as start_date,
-        coalesce(contracts.deactivated_at::date, current_date) as end_date,
-        contracts.contract_id,
-        'fintech' as feature_category,
-        'client_payment_autopay' as feature_name,
-        'is_autopay_enabled' as metric_name,
-        1::integer as metric_result
-    from {{ ref('int_contracts') }} as contracts
-        inner join {{ ref('base_team') }} as team
-            on contracts.team_id = team.team_id
-    where
-        team.is_auto_pay_enabled = true
-        and contracts.contract_type_main in ('ic', 'eor')
-),
-
 on__count_background_checks as ( -- CTE for the count_background_checks metric
     select
         bc.created_at::date as start_date,
@@ -431,11 +414,6 @@ contract_feature_union as ( -- Union all contract feature CTE's into one table
 
     select *
     from contracts_wework__count_wework_passes
-
-    union all
-
-    select *
-    from client_payment_autopay__is_autopay_enabled
 
     union all
 

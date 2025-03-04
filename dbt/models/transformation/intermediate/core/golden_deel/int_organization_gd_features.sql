@@ -366,7 +366,7 @@ organizations_client_payment_autopay as (
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
-                and opud.feature_name = 'client_payment_autopay'
+                and opud.feature_name = 'client_payment_automated_payments'
         left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
