@@ -91,3 +91,7 @@ models:
       - name: last_message_at
         description: |
           {{ doc("int_deel_ai_chat_support_conversation_statuses__last_message_at") }}
+
+      - name: zd_mapped_root_cause
+        description: |
+          {{ doc("stg_data_science_deel__deel_ai_root_cause__root_cause") }}

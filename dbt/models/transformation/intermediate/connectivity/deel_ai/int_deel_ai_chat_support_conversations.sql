@@ -13,6 +13,36 @@ with chat_support_conversations_statuses as (
     from {{ ref('int_deel_ai_chat_support_conversation_statuses') }}
 ),
 
+root_cause_mapping as (
+    select *
+    from {{ ref('stg_zendesk_support_deel__root_causes_custom_object_mapping') }}
+),
+
+field_option as ( -- TODO: remove this mapping from here and create an int model instead
+    select fo.*
+    from {{ ref('stg_zendesk_support_deel__tickets_field_option') }} as fo
+    where
+        fo.value like '%_product_team'
+        or fo.value like '%_domain'
+),
+
+domain_product_team_matching as (
+    select
+        rc.root_cause_raw_name,
+        rc.root_cause_display_name,
+        domain.name as domain_label,
+        product_team.name as product_team_label,
+        rc.product_vertical_label
+
+    from
+        root_cause_mapping as rc
+        left join field_option as domain
+            on rc.formatted_domain = lower(domain.name)
+        left join field_option as product_team
+            on rc.formatted_product_team = lower(product_team.name)
+    group by all
+),
+
 aggregates as (
 
     select
@@ -23,6 +53,7 @@ aggregates as (
         profile_type,
         worker_type,
         channel,
+        zd_mapped_root_cause,
         reason_for_chat,
         coalesce(count_of_zendesk_tickets, 0) as count_zd_tickets,
         sum(feedback_score) as feedback_total_score,
@@ -47,39 +78,46 @@ final as (
     select
 
         -- IDs
-        conversation_id,
-        sunshine_conversation_id,
-        first_ticket_id,
+        a.conversation_id,
+        a.sunshine_conversation_id,
+        a.first_ticket_id,
 
         -- Strings
-        chat_support_conversation_status,
-        profile_type,
-        worker_type,
-        channel,
-        reason_for_chat,
+        a.chat_support_conversation_status,
+        a.profile_type,
+        a.worker_type,
+        a.channel,
+        a.reason_for_chat,
+        a.zd_mapped_root_cause,
+        rc.domain_label,
+        rc.product_team_label,
+        rc.product_vertical_label,
 
         -- Numerics
-        count_zd_tickets,
-        feedback_total_score,
-        feedbacks_submitted,
-        negative_feedbacks_submitted,
-        chat_length_calendar_seconds,
+        a.count_zd_tickets,
+        a.feedback_total_score,
+        a.feedbacks_submitted,
+        a.negative_feedbacks_submitted,
+        a.chat_length_calendar_seconds,
 
         -- Booleans
-        is_escalated_without_ticket,
-        is_escalated_immediately,
-        is_support_suggested_by_ai,
-        is_support_suggestion_accepted,
+        a.is_escalated_without_ticket,
+        a.is_escalated_immediately,
+        a.is_support_suggested_by_ai,
+        a.is_support_suggestion_accepted,
 
         -- Timestamps
-        first_ticket_created_at,
-        conversation_initiated_at,
-        last_message_at,
+        a.first_ticket_created_at,
+        a.conversation_initiated_at,
+        a.last_message_at,
 
         -- Semi structured
-        ticket_ids
+        a.ticket_ids
 
-    from aggregates
+    from aggregates as a
+
+        left join domain_product_team_matching as rc
+            on a.zd_mapped_root_cause = rc.root_cause_raw_name
 )
 
 select *

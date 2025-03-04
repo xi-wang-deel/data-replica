@@ -93,10 +93,10 @@ joined as (
         null as escalated_groups_list,
         'deel_ai_' || replace(channel, ' ', '_') as channel,
         'deel_ai' as channel_category,
-        reason_for_chat as support_root_cause,
-        null as product_team, --when root cause for Ai chat is added, this will be filled
-        null as domain, --when root cause for Ai chat is added, this will be filled
-        null as product_vertical, --when root cause for Ai chat is added, this will be filled
+        zd_mapped_root_cause as support_root_cause,
+        product_team_label as product_team,
+        domain_label as domain, --when root cause for Ai chat is added, this will be filled
+        product_vertical_label as product_vertical, --when root cause for Ai chat is added, this will be filled
         profile_type,
         worker_type,
         0 as zd_csats_submitted,

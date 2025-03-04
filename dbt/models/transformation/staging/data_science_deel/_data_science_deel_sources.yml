@@ -25,3 +25,4 @@ sources:
       - name: deel_ai_sop_gaps_alerts
       - name: ai_sat_score
       - name: ai_sat_score_deel_ai
+      - name: deel_ai_root_cause

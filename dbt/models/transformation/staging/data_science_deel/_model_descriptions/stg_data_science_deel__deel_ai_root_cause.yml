@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: stg_data_science_deel__deel_ai_root_cause
+    config:
+      group: ops
+    description: |
+      This staging file is for preparing the raw.data_science.deel_ai_root_cause source for downstream data modeling.
+    columns:
+      - name: deel_ai_conversation_id
+        description: |
+          {{ doc("stg_data_science_deel__deel_ai_root_cause__deel_ai_conversation_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: root_cause
+        description: |
+          {{ doc("stg_data_science_deel__deel_ai_root_cause__root_cause") }}
+      
+      - name: saved_at
+        description: |
+          {{ doc("stg_data_science_deel__deel_ai_root_cause__saved_at") }}
+      

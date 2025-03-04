@@ -53,10 +53,18 @@ zendesk_tickets as (  /* Zendesk tickets per conversation */
 
 ),
 
+deel_ai_root_causes as (
+    select
+        deel_ai_conversation_id,
+        root_cause
+    from {{ ref('stg_data_science_deel__deel_ai_root_cause') }}
+),
+
 final as (
 
     select
         cs.*,
+        rc.root_cause as zd_mapped_root_cause,
         tickets.ticket_ids,
         tickets.count_of_zendesk_tickets,
         tickets.first_ticket_created_at,
@@ -135,6 +143,9 @@ final as (
     from chat_support_conversations as cs
         left join zendesk_tickets as tickets
             on cs.conversation_id = tickets.deel_ai_conversation_id
+
+        left join deel_ai_root_causes as rc
+            on cs.conversation_id = rc.deel_ai_conversation_id
 
 )
 
