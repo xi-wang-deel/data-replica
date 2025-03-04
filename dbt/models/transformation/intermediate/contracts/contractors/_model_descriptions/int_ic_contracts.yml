@@ -1208,5 +1208,9 @@ models:
         description: |
           {{ doc("int_ic_contracts__is_contract_creation_approval_policy_used") }}
 
+      - name: is_cor_lite
+        description: |
+          {{ doc("deel_public_shield_agreements__is_deel_assign") }}
+
 
 

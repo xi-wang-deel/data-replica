@@ -30,6 +30,7 @@ with final as (
         -- Booleans
         is_auto_sign_contracts_by_provider,
         is_signed_off_platform,
+        is_deel_assign,
 
         -- Timestamps
         last_client_invitation_sent_at,

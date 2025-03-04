@@ -136,7 +136,8 @@ base_contracts as (
         coalesce(ai_sow.has_ai_generated_sow, false) as has_ai_generated_sow,
         coalesce(ccap.is_contract_creation_approval_policy_used, false) as is_contract_creation_approval_policy_used,
 
-        -- Taxes and Compliance
+        -- COR (Shield)
+        shield_aggreements.is_deel_assign as is_cor_lite,
         iff(shield_qa_contractor.contract_id is not null, true, false) as has_worker_filled_shield_qa,
         iff(shield_qa_client.contract_id is not null, true, false) as has_client_filled_shield_qa,
         shield_taxes.prt_value as shield_au_prt_value,
@@ -184,6 +185,10 @@ base_contracts as (
             on
                 c.contract_id = shield_qa_client.contract_id
                 and shield_qa_client.type = 'shield_taxes_client'
+        left join {{ ref('stg_deel_public__shield_contracts') }} as shield_contracts
+            on c.contract_id = shield_contracts.contract_id
+        left join {{ ref('stg_deel_public__shield_agreements') }} as shield_aggreements
+            on shield_contracts.shield_agreement_datum_id = shield_aggreements.shield_agreement_id
 
 
         -- Join to CTEs

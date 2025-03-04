@@ -58,6 +58,10 @@ models:
         description: |
           {{ doc("deel_public_shield_agreements__is_signed_off_platform") }}
 
+      - name: is_deel_assign
+        description: |
+          {{ doc("deel_public_shield_agreements__is_deel_assign") }}
+
       - name: last_client_invitation_sent_at
         description: |
           {{ doc("deel_public_shield_agreements__last_client_invitation_sent_at") }}

@@ -44,6 +44,10 @@ Option to allow auto sign by provider on creation and amendment
 True when MSA was signed off platform
 {% enddocs %}
 
+{% docs deel_public_shield_agreements__is_deel_assign %}
+Flag to indicate if the agreement is assigned by Deel. Indicates if this is COR lite.
+{% enddocs %}
+
 {% docs deel_public_shield_agreements__last_client_invitation_sent_at %}
 Last timestamp when client was invited to sign the contract
 {% enddocs %}
