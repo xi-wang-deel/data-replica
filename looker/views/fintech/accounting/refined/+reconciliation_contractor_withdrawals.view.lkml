@@ -57,6 +57,7 @@ view: +reconciliation_contractor_withdrawals {
         ns_transaction_id,
         ns_list_transaction_id,
         transaction_currency,
+        source,
         match_case_description,
         amount_lc,
         amount_usd,

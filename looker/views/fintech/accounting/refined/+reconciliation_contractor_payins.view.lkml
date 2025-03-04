@@ -51,10 +51,14 @@ view: +reconciliation_contractor_payins {
         invoice_id,
         tms_reconciliation_id,
         profile_id,
+        source,
+        match_case_description,
         ns_journal_entry_id,
         ns_internal_org_id,
+        ns_transaction_id,
+        ns_external_id,
+        ns_list_transaction_id,
         transaction_currency,
-        match_case_description,
         amount_lc,
         amount_usd,
         ns_amount_lc,
@@ -81,7 +85,7 @@ view: +reconciliation_contractor_payins {
   dimension: is_date_within_parameters {
     type: yesno
     sql: (
-          (${source} in ('payin_invoice')
+          (${source} in ('payin_invoice', 'payin_invoice_reconciled_by_transaction')
             and ${invoice_paid_date} is not null
             and coalesce({% parameter min_date_parameter %} <= ${invoice_paid_date}, true)
             and coalesce({% parameter max_date_parameter %} > ${invoice_paid_date}, true))
