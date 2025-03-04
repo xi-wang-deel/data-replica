@@ -160,17 +160,17 @@ int_organization_contracts_monthly as (
 
 hris_usage as ( -- Supporting CTE to get the % of HRIS adoption per organization on the last day of each month
     select
-        date_trunc('month', hr.reporting_date) as crediting_month,
+        date_trunc('month', hr.snapshot_date) as crediting_month,
         hr.organization_id,
-        hr.reporting_date,
+        hr.snapshot_date as reporting_date,
         hr.active_count,
         div0(hr.active_count, oa.total_contracts_active) as perc_adoption
-    from {{ ref('int_organization_deelhr_daily') }} as hr
+    from {{ ref('stg_deel_hr__usage') }} as hr
         left join int_organization_contracts_monthly as oa
             on
                 hr.organization_id = oa.organization_id
-                and oa.reporting_month::date = date_trunc('month', hr.reporting_date)
-    qualify row_number() over (partition by hr.organization_id, crediting_month order by hr.reporting_date desc) = 1
+                and oa.reporting_month::date = date_trunc('month', hr.snapshot_date)
+    qualify row_number() over (partition by hr.organization_id, crediting_month order by hr.snapshot_date desc) = 1
 ),
 
 hris_crediting as ( -- Gets the crediting value for HRIS per organization based on number of active employees
