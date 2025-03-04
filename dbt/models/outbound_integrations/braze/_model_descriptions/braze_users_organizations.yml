@@ -328,6 +328,10 @@ models:
 
       - name: top_3_highest_recommended_products
         description: |
-          {{ doc("braze_users_organizations__top_3_highest_recommended_products") }}
+          {{ doc("braze_users_organizations__top_3_highest_recommended_products") }} 
+
+      - name: has_active_integration
+        description: |
+          {{ doc("fact_integrations_org_activity__has_active_integration") }}
           
           

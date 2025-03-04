@@ -26,7 +26,7 @@
     'has_hourly_compensated_worker', 'count_invoices_usp_outstanding', 'total_amount_usd_invoices_usp_outstanding', 'has_ic_invoice_outstanding_5d_plus', 'has_gp_invoice_outstanding_3d_plus',
      'has_gp_invoice_pending_2d_plus', 'has_ic_invoice_pending_2d_plus', 'has_peo_invoice_outstanding_3d_plus', 'has_usp_invoice_outstanding_3d_plus','kyc','tax_residence_country',
      'onboarding_completed_at', 'deel_hr_onboarding_completed_at', 'legal_entity_country_list', 'is_whitelabel_enabled', 'is_deel_it_enabled', 'recommended_product_list_3',
-     'recommended_product_list_1', 'recommended_product_list_2', ] %}
+     'recommended_product_list_1', 'recommended_product_list_2', 'has_active_integration'] %}
 
 {% set old_column_names = get_column_names_in_table(this) %}
 
@@ -144,6 +144,7 @@ organization_properties as (
         organization_contracts.has_active_immigration,
         organization_contracts.has_hourly_compensated_worker,
         organizations.is_churn as is_churned,
+        organizations.has_active_integration as has_active_integration,
         salesforce_gainsight.is_in_onboarding,
         organization_contracts.first_contract_start_date,
         organization_contracts.first_shield_contractor_start_date,
@@ -241,6 +242,7 @@ users_all_orgs as (
         coalesce(organization_properties.has_hourly_compensated_worker, false) as has_hourly_compensated_worker,
         coalesce(organization_properties.is_in_onboarding, false) as is_in_onboarding,
         coalesce(organization_properties.is_churned, false) as is_churned,
+        coalesce(organization_properties.has_active_integration, false) as has_active_integration,
         coalesce(organization_properties.has_paid_invoice, false) as has_paid_invoice,
         coalesce(organization_properties.has_embedded_payroll_enabled, false) as has_embedded_payroll_enabled,
         coalesce(organization_properties.is_scale_control_group, false) as is_scale_control_group,
