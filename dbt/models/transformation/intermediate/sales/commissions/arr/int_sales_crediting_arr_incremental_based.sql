@@ -161,7 +161,7 @@ int_organization_contracts_monthly as (
 hris_usage as ( -- Supporting CTE to get the % of HRIS adoption per organization on the last day of each month
     select
         date_trunc('month', hr.snapshot_date) as crediting_month,
-        hr.organization_id,
+        cast(hr.organization_id as string) as organization_id, --update org id back to string so it wont impact downstream snapshot table
         hr.snapshot_date as reporting_date,
         hr.active_count,
         div0(hr.active_count, oa.total_contracts_active) as perc_adoption
