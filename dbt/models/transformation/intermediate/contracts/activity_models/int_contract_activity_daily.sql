@@ -450,3 +450,4 @@ final as (
 
 select *
 from final
+order by 2 -- order by date to improve query performance in downstream models (joins and filters mostly done on date)
