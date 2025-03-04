@@ -18,6 +18,19 @@ with last_document as (
     qualify row_number() over (partition by case_id order by created_at desc) = 1
 ),
 
+cases as (
+    select
+        {{ dbt_utils.star(ref('stg_deel_mobility__cases'), relation_alias='c') }},
+        t.case_type_name,
+        coalesce(ld.document_type_id, c.visa_type_id) as document_type_id
+    from
+        {{ ref('stg_deel_mobility__cases') }} as c
+        left join {{ ref('stg_deel_mobility__case_types') }} as t
+            on c.case_type_id = t.case_type_id
+        left join last_document as ld
+            on c.case_id = ld.case_id
+),
+
 case_agents as ( --getting all the names of the Case team in the UI
     select
         cases.case_id,
@@ -26,7 +39,7 @@ case_agents as ( --getting all the names of the Case team in the UI
         paralegal.name as paralegal_agent_name,
         attorney.name as attorney_agent_name,
         print_ship.name as print_ship_agent_name
-    from {{ ref('stg_deel_mobility__cases') }} as cases
+    from cases
         left join {{ ref('int_profile') }} as ae
             on cases.ae_agent_id = ae.profile_uuid
         left join {{ ref('int_profile') }} as gsc
@@ -56,9 +69,7 @@ shipped_processes as ( --getting every case that passed the application_shipped 
 application_case_types as (
     select distinct cases.case_type_id
     from
-        {{ ref('stg_deel_mobility__cases') }} as cases
-        left join {{ ref('stg_deel_mobility__case_types') }} as types
-            on cases.case_type_id = types.case_type_id
+        cases
         left join {{ ref('stg_deel_mobility__processes') }} as processes
             on cases.case_id = processes.case_id
         left join {{ ref('stg_deel_mobility__process_types') }} as p_types
@@ -72,14 +83,12 @@ completed_cases as (
         cases.applicant_id,
         cases.created_at,
         cases.closed_at,
-        types.case_type_name,
+        cases.case_type_name,
         a_types.case_type_id is not null as is_application_case
     from
-        {{ ref('stg_deel_mobility__cases') }} as cases
-        left join {{ ref('stg_deel_mobility__case_types') }} as types
-            on cases.case_type_id = types.case_type_id
+        cases
         left join application_case_types as a_types
-            on types.case_type_id = a_types.case_type_id
+            on cases.case_type_id = a_types.case_type_id
     where
         cases.new_case_id is null
         and
@@ -97,7 +106,7 @@ previous_case as (
         completed_cases.case_type_name,
         completed_cases.is_application_case
     from
-        {{ ref('stg_deel_mobility__cases') }} as cases
+        cases
         inner join completed_cases
             on
                 cases.applicant_id = completed_cases.applicant_id
@@ -114,7 +123,7 @@ first_paid_invoice as (
         {{ ref('int_mobility_process_quotes') }} as quotes
         left join {{ ref('stg_deel_mobility__processes') }} as processes
             on quotes.process_id = processes.process_id
-    where quotes.paid_at is not null
+    where quotes.is_invoice_paid
     group by 1
 ),
 
@@ -141,6 +150,20 @@ vendor_tags as (
     where contains(ta.name, 'vendor')
 ),
 
+sla_times as (
+-- we want to get the median sla expected time since creation for cases divided by country, type and visa
+    select
+        c.country,
+        c.case_type_name,
+        coalesce(c.document_type_id, 'none') as document_type_id,
+        median(datediff('hours', c.created_at, c.expected_completion_date)) as median_hours_to_sla,
+        avg(datediff('hours', c.created_at, c.expected_completion_date)) as avg_hours_to_sla
+    from
+        cases as c
+    group by
+        1, 2, 3
+),
+
 final as (
     select
         -- ids
@@ -160,7 +183,7 @@ final as (
         coalesce(pr.email, hris.email) as applicant_email,
 
         -- new name for object visa/wav/via -> document
-        coalesce(last_document.document_type_id, cases.visa_type_id) as document_type_id,
+        cases.document_type_id,
         cases.draft_contract_oid,
         cases.old_process_id,
         cases.current_process_id,
@@ -168,7 +191,7 @@ final as (
         -- other case data
         p_types.process_type_name as current_process_type_name,
         cases.status,
-        types.case_type_name,
+        cases.case_type_name,
         ap_types.case_type_id is not null as is_application_case,
         cases.is_onboarding,
         cases.closure_reason_type,
@@ -186,15 +209,10 @@ final as (
         gm_prof.signature as current_process_assignee,
         completed.case_id is not null as is_completed,
         fpi.converted_at is not null as is_converted,
-        case
-            when cases.closed_at is not null then cases.closed_at::date > cases.expected_completion_date
-            else current_date > cases.expected_completion_date
-        end as is_eta_breached,
-        completed.closed_at::date < cases.expected_completion_date as is_completed_before_eta,
         cases.applicant_id is not null as has_worker_signup,
         case
             when
-                types.case_type_name in ('PRE_HIRE_SPONSORSHIP_VISA_APPLICATION', 'PRE_HIRE_EOR_VISA_APPLICATION')
+                cases.case_type_name in ('PRE_HIRE_SPONSORSHIP_VISA_APPLICATION', 'PRE_HIRE_EOR_VISA_APPLICATION')
                 and p_types.process_type_name = 'PRE_HIRE_ASSESSMENT'
                 then false
             when cases.is_for_client then false
@@ -204,6 +222,18 @@ final as (
         coalesce(ctag.is_vendor, false) as is_vendor,
         vtag.vendor_name,
         coalesce(ctag.is_fast_track, false) as is_fast_track,
+
+        -- slas data
+        cases.expected_completion_date,
+        case
+            when cases.closed_at is not null then cases.closed_at::date > cases.expected_completion_date
+            else current_date > cases.expected_completion_date
+        end as is_eta_breached,
+        completed.closed_at::date < cases.expected_completion_date as is_completed_before_eta,
+        datediff('days', cases.expected_completion_date, coalesce(cases.closed_at::date, current_date))
+            as days_difference_to_expected_completion_date,
+        slas.median_hours_to_sla,
+        slas.avg_hours_to_sla,
 
         -- agents data
         agents.ae_agent_name,
@@ -230,7 +260,6 @@ final as (
         country.sub_region,
 
         -- dates & times data
-        cases.expected_completion_date,
         shipped.shipped_at,
         cases.created_at,
         cases.updated_at,
@@ -239,21 +268,16 @@ final as (
         cases.deleted_at,
         completed.closed_at as completed_at,
         fpi.converted_at,
-        datediff('days', cases.created_at, cases.closed_at) as days_to_close,
-        datediff('days', cases.expected_completion_date, coalesce(cases.closed_at::date, current_date)) as days_difference_to_expected_completion_date
+        datediff('days', cases.created_at, cases.closed_at) as days_to_close
 
     from
-        {{ ref('stg_deel_mobility__cases') }} as cases
+        cases
         left join {{ ref('int_contracts') }} as contracts
             on cases.contract_oid = contracts.contract_oid
-        left join {{ ref('stg_deel_mobility__case_types') }} as types
-            on cases.case_type_id = types.case_type_id
         left join {{ ref('stg_seeds_countries') }} as country
             on cases.country = country.alpha_2
-        left join {{ ref('stg_deel_mobility__cases') }} as new_cases
-            on cases.new_case_id = new_cases.case_id
-        left join {{ ref('stg_deel_mobility__case_types') }} as new_case_types
-            on new_cases.case_type_id = new_case_types.case_type_id
+        left join cases as new_case_types
+            on cases.new_case_id = new_case_types.case_id
         left join last_document
             on cases.case_id = last_document.case_id
         left join {{ ref('stg_deel_mobility__processes') }} as process
@@ -282,7 +306,13 @@ final as (
             on cases.case_id = ctag.case_id
         left join vendor_tags as vtag
             on cases.case_id = vtag.case_id
-
+        left join sla_times as slas
+            on
+                cases.case_type_name = slas.case_type_name
+                and
+                cases.country = slas.country
+                and
+                coalesce(cases.document_type_id, 'none') = slas.document_type_id
 )
 
 select *

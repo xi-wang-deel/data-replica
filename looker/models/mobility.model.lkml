@@ -36,6 +36,7 @@ include: "/looker/views/reporting/product/mobility/*/*rpt_mobility_invoicing_by_
 include: "/looker/views/reporting/product/mobility/*/*rpt_tickets_over_time_by_type.view.lkml"
 include: "/looker/views/reporting/product/mobility/*/*rpt_mobility_customer_h1b_activity.view.lkml"
 include: "/looker/views/reporting/product/mobility/*/*rpt_mobility_report_type_charges.view.lkml"
+include: "/looker/views/reporting/product/mobility/*/*rpt_mobility_linked_cases_groups.view.lkml"
 
 include: "/looker/views/revenue/*/*revenues.view.lkml"
 include: "/looker/views/revenue/*/*dim_revenue_stream.view.lkml"
@@ -388,6 +389,14 @@ explore:  deel_mobility_visa_applicants {
     type: full_outer
     relationship: one_to_many
     sql_on: ${cases.case_id} = ${immigration_wallets.case_id};;
+  }
+
+  join: linked_cases_groups {
+    from: rpt_mobility_linked_cases_groups
+    view_label: "MBP Cases Linked Groups"
+    type: full_outer
+    relationship: one_to_many
+    sql_on: ${cases.group_id} = ${linked_cases_groups.group_id};;
   }
 
   join: document_types {

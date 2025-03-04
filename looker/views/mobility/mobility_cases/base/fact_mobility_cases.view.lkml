@@ -487,6 +487,18 @@ view: fact_mobility_cases {
     description: "how many days it took for our agents to close the case"
   }
 
+  dimension: median_hours_to_sla {
+    type: number
+    sql: ${TABLE}.median_hours_to_sla;;
+    description: "how many days it takes on median to complete cases of this type/visa/country"
+  }
+
+  dimension: average_hours_to_sla {
+    type: number
+    sql: ${TABLE}.average_hours_to_sla;;
+    description: "how many days it takes on average to complete cases of this type/visa/country"
+  }
+
   dimension: days_difference_to_expected_completion_date {
     type: number
     sql: ${TABLE}.days_difference_to_expected_completion_date ;;
