@@ -594,13 +594,18 @@ sql_table_name:
     description: "Flags if the first message in the conversation was an escalation request to a support agent."
   }
 
+  dimension: is_urgent_escalation {
+    type: yesno
+    sql: ${TABLE}.is_urgent_escalation ;;
+    description: "Indicates if the conversation requires urgent escalation."
+  }
+
   dimension: is_user_requested_agent_directly {
     type: yesno
     sql: ${TABLE}.is_user_requested_agent_directly ;;
     group_label: "Chat Support Dimensions"
     description: "True if the user directly requested an agent instead of asking a question"
   }
-
 
   dimension: is_support_suggested_by_ai {
     type: yesno
@@ -984,6 +989,15 @@ sql_table_name:
     drill_fields: [detail*]
   }
 
+  measure: count_urgent_escalated_conversations {
+    type: count_distinct
+    sql: ${conversation_id} ;;
+    group_label: "Chat Support Metrics"
+    filters: [is_urgent_escalation: "yes"]
+    description: "Count of conversations that are urgently escalated - flagged by urgency detection test"
+    drill_fields: [detail*]
+  }
+
   measure: count_user_requested_agent_directly_conversations {
     type: count_distinct
     sql: ${conversation_id} ;;
@@ -1060,8 +1074,8 @@ sql_table_name:
     type: count_distinct
     sql: ${conversation_id} ;;
     group_label: "Chat Support Metrics"
-    filters: [is_escalated_immediately: "no", chat_support_conversation_status: "-abandoned",user_category: "chat_support_client, chat_support_worker, deel_everywhere"]
-    description: "Count of 'actionable' chat support conversations (excluding immediate escalations,abandoned conversations, sensitive convos-to be added )"
+    filters: [is_escalated_immediately: "no", chat_support_conversation_status: "-abandoned",user_category: "chat_support_client, chat_support_worker, deel_everywhere", is_urgent_escalation: "no"]
+    description: "Count of 'actionable' chat support conversations (excluding immediate / urgent escalations,abandoned conversations, sensitive convos-to be added )"
     drill_fields: [detail*]
   }
 
@@ -1069,8 +1083,8 @@ sql_table_name:
     type: count_distinct
     sql: ${conversation_id} ;;
     group_label: "Chat Support Metrics"
-    filters: [is_escalated_immediately: "no",count_of_zendesk_tickets: ">0"]
-    description: "Count of 'actionable' chat support conversations (excluding immediate escalations,abandoned conversations, sensitive convos-to be added )"
+    filters: [is_escalated_immediately: "no",count_of_zendesk_tickets: ">0" , is_urgent_escalation: "no"]
+    description: "Count of 'actionable' chat support conversations (excluding immediate / urgent escalations,abandoned conversations, sensitive convos-to be added )"
     drill_fields: [detail*]
   }
 
@@ -1087,7 +1101,7 @@ sql_table_name:
     sql: 1 - div0(${count_actionable_escalated_conversations_with_tickets},${count_actionable_chat_support_conversations}) ;;
     group_label: "Chat Support Metrics"
     value_format_name: percent_1
-    description: "The percentage of 'actionable' chat support conversations (excluding immediate escalations,abandoned conversations, sensitive convos-to be added ) have not resulted in a Zendesk ticket"
+    description: "The percentage of 'actionable' chat support conversations (excluding immediate / urgent escalations,abandoned conversations, sensitive convos-to be added ) have not resulted in a Zendesk ticket"
   }
 
   measure: AI_resolve_rate {
