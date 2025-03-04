@@ -335,12 +335,31 @@ netsuite_transaction_in_platform as (
         lateral flatten(input => split(u.ns_list_transaction_id, ',')) as f
 ),
 
+netsuite_failed_withdrawals_fees_recognition as (
+    select
+        split_part(external_id, ':', 2) as withdrawal_id,
+        *
+
+    from load_netsuite
+    where external_id like 'CONTRACTOR_WITHDRAWAL_FAILED_PAYMENT_FEES_RECOGNITION:%'
+),
+
+netsuite_failed_withdrawals as (
+    select
+        r.sender_id as withdrawal_reconciliation_id,
+        ns.*
+
+    from load_netsuite as ns
+        left join {{ ref('int_treasury_reconciliations') }} as r on ns.reconciliation_id = r.reconciliation_id
+    where ns.external_id like 'CONTRACTOR_WITHDRAWAL_FAILED_PAYMENT:%'
+),
+
 transaction_netsuite_only as (
     select
-        -- IDs
+    -- IDs
         null as transaction_id,
         null as profile_id,
-        null as tms_reconciliation_id,
+        ns.reconciliation_id as tms_reconciliation_id,
         ns.journal_entry_id as ns_journal_entry_id,
         ns.internal_org_id as ns_internal_org_id,
         ns.transaction_id as ns_transaction_id,
@@ -377,13 +396,25 @@ transaction_netsuite_only as (
         -- Timestamps
         null as paid_at
 
-        -- Semi-structured data
+    -- Semi-structured data
 
     from load_netsuite as ns
         left join netsuite_transaction_in_platform as t on ns.transaction_id = t.ns_transaction_id
+        left join netsuite_failed_withdrawals_fees_recognition as ffr
+            on
+                ns.external_id like 'CONTRACTOR_WITHDRAWAL_FEES_RECOGNITION:%'
+                and ffr.withdrawal_id
+                = iff(ns.external_id like 'CONTRACTOR_WITHDRAWAL_FEES_RECOGNITION:%', regexp_substr(ns.external_id, '[0-9]+'), null)
+        left join netsuite_failed_withdrawals as fw
+            on
+                ns.external_id like 'CONTRACTOR_WITHDRAWAL:%'
+                and ns.reconciliation_id = fw.withdrawal_reconciliation_id
     where
         t.ns_transaction_id is null
         and ns.usd_amount < 0
+        -- Filter out the failed withdrawals, reconciled in failed withdrawals dashboard
+        and ffr.withdrawal_id is null
+        and fw.withdrawal_reconciliation_id is null
 ),
 
 unioned_platform_and_netsuite as (
@@ -425,10 +456,15 @@ final as ( /* final table */
         case
             when source = 'payout_withdrawals' and is_tms_reconciled = false then 'Case 01: Not TMS Reconciled'
             when ns_journal_entry_id is null then 'Case 02: Missing in NS'
-            when abs(diff_usd) < 1 and has_same_profile_id = true then 'Case 03: USD amount Match | Same profile'
-            when abs(diff_usd) < 1 and has_same_profile_id = false then 'Case 04: USD amount Match | Not matching profile'
-            when abs(diff_usd) <= 15 then 'Case 04: Small diff (< 15)'
-            when abs(diff_usd) > 15 then 'Case 05: Big diff (15 +)'
+            -- LC Amount not matching
+            when abs(diff_lc) > 1 and has_same_profile_id = true then 'Case 03: LC Amount Not Matching | Same profile'
+            when abs(diff_lc) > 1 and has_same_profile_id = false then 'Case 04: LC Amount Not Matching | Not matching profile'
+            -- LC Amount Matching - USD Amount Not Matching
+            when abs(diff_usd) > 1 and has_same_profile_id = true then 'Case 05: LC Amount Matching & USD Amount Not Matching | Same profile'
+            when abs(diff_usd) > 1 and has_same_profile_id = false then 'Case 06: LC Amount Matching & USD Amount Not Matching | Not matching profile'
+            -- LC Amount Matching - USD Matching
+            when has_same_profile_id = true then 'Case 07: LC Amount Matching & USD Amount Matching | Same profile'
+            when has_same_profile_id = false then 'Case 08: LC Amount Matching & USD Amount Matching | Not matching profile'
             else 'Case 99: other'
         end as match_case_description,
 

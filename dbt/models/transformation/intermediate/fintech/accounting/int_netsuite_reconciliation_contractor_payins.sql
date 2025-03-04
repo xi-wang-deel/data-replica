@@ -31,6 +31,24 @@ netsuite_by_invoice as ( /* ns group by invoice_id */
     group by all
 ),
 
+netsuite_payin_invoice_by_transaction_before_2023 as ( /* ns group by transaction_id */
+    select
+        iff(external_id like 'INVOICE_PAID_TO_CONTRACTOR:%', regexp_substr(external_id, '[0-9]+')::int, null) as ns_transaction_id,
+        external_id as ns_external_id,
+        internal_org_id as ns_internal_org_id,
+        transaction_date as ns_transaction_date,
+        sum(lc_amount) as ns_amount_lc,
+        round(sum(usd_amount), 2) as ns_amount_usd,
+        array_to_string(array_agg(journal_entry_id), ',') as ns_journal_entry_id,
+        array_to_string(array_agg(transaction_id), ',') as ns_list_transaction_id
+
+    from load_netsuite
+    where
+        transaction_date <= '2023-12-31'
+        and external_id like 'INVOICE_PAID_TO_CONTRACTOR:%'
+    group by all
+),
+
 netsuite_by_reconciliation as ( /* ns group by reconcilation and transaction */
     select
         internal_org_id as ns_internal_org_id,
@@ -162,6 +180,62 @@ payin_invoice as (
             on b.invoice_id = ns.ns_invoice_id
     where
         b.transaction_subtype = 'pay_in invoice'
+        and (b.invoice_paid_at >= '2023-01-01' or (b.invoice_paid_at < '2023-01-01' and ns.ns_invoice_id is not null))
+),
+
+payin_invoice_reconciled_by_transaction as (
+    select
+        -- IDs
+        b.transaction_id,
+        b.profile_id,
+        b.invoice_id,
+        null as tms_reconciliation_id,
+        ns.ns_journal_entry_id,
+        ns.ns_internal_org_id,
+        null as ns_transaction_id,
+        null as ns_transaction_line_id,
+        null as ns_external_id,
+        ns.ns_list_transaction_id,
+        null as ns_advance_id,
+        null as ns_invoice_paid_to_contractor_id,
+
+        -- Strings
+        'payin_invoice_reconciled_by_transaction' as source,
+        b.transaction_currency,
+
+        -- Numerics
+        b.amount_local_currency as amount_lc,
+        b.amount_usd,
+        ns.ns_amount_lc,
+        ns.ns_amount_usd,
+        abs(round(b.amount_local_currency - coalesce(ns.ns_amount_lc, 0), 2)) as diff_lc,
+        diff_lc * b.amount_usd / b.amount_local_currency as diff_usd,
+
+        -- Booleans
+        coalesce(b.profile_id = ns.ns_internal_org_id, false) as has_same_profile_id,
+        null as is_tms_reconciled,
+        coalesce(abs(diff_usd) <= 15, false) as is_amount_consistent,
+        coalesce(ns.ns_transaction_date::date = b.paid_date::date, false) as is_date_match,
+
+        -- Dates
+        ns.ns_transaction_date,
+        b.invoice_paid_date,
+        b.paid_date,
+        null as tms_transaction_date,
+
+        -- Timestamps
+        b.invoice_paid_at,
+        b.paid_at
+
+        -- Semi-structured data
+
+    from load_contractor_balances as b
+        left join payin_invoice as p on b.invoice_id = p.invoice_id
+        left join netsuite_payin_invoice_by_transaction_before_2023 as ns
+            on b.transaction_id = ns.ns_transaction_id
+    where
+        b.transaction_subtype = 'pay_in invoice'
+        and p.invoice_id is null -- Gets only records that we didn't reconcilied by invoice_id.
 ),
 
 pay_in_commission_microverse as (
@@ -373,6 +447,9 @@ payin_deel_advance as (
 
 unioned_platform as ( /* union of all logic */
     select *
+    from payin_invoice_reconciled_by_transaction
+    union all
+    select *
     from pay_in_commission_microverse
     union all
     select *
@@ -392,13 +469,33 @@ netsuite_transaction_in_platform as (
         lateral flatten(input => split(u.ns_list_transaction_id, ',')) as f
 ),
 
+netsuite_withdrawals_fees_recognition as (
+    select
+        iff(external_id like 'CONTRACTOR_WITHDRAWAL_FEES_RECOGNITION:%', regexp_substr(external_id, '[0-9]+'), null) as withdrawal_id,
+        *
+
+    from load_netsuite
+    where external_id like 'CONTRACTOR_WITHDRAWAL_FEES_RECOGNITION:%'
+),
+
+netsuite_withdrawals as (
+    select
+        r.reconciliation_id as failed_withdrawal_reconciliation_id,
+        ns.*
+
+    from load_netsuite as ns
+        left join {{ ref('int_treasury_reconciliations') }} as r
+            on ns.reconciliation_id = r.sender_id
+    where ns.external_id like 'CONTRACTOR_WITHDRAWAL:%'
+),
+
 transaction_netsuite_only as (
     select
-        -- IDs
+    -- IDs
         null as transaction_id,
         null as profile_id,
         null as invoice_id,
-        null as tms_reconciliation_id,
+        ns.reconciliation_id as tms_reconciliation_id,
         ns.journal_entry_id as ns_journal_entry_id,
         ns.internal_org_id as ns_internal_org_id,
         ns.transaction_id as ns_transaction_id,
@@ -437,13 +534,23 @@ transaction_netsuite_only as (
         null as invoice_paid_at,
         null as paid_at
 
-        -- Semi-structured data
+    -- Semi-structured data
 
     from load_netsuite as ns
         left join netsuite_transaction_in_platform as t on ns.transaction_id = t.ns_transaction_id
+        left join netsuite_withdrawals_fees_recognition as fr
+            on
+                ns.external_id = 'CONTRACTOR_WITHDRAWAL_FAILED_PAYMENT_FEES_RECOGNITION:%'
+                and fr.withdrawal_id
+                = iff(ns.external_id like 'CONTRACTOR_WITHDRAWAL_FAILED_PAYMENT_FEES_RECOGNITION:%', regexp_substr(ns.external_id, '[0-9]+'), null)
+        left join netsuite_withdrawals as w
+            on ns.external_id like 'CONTRACTOR_WITHDRAWAL_FAILED_PAYMENT:%' and ns.reconciliation_id = w.failed_withdrawal_reconciliation_id
     where
         t.ns_transaction_id is null
         and ns.usd_amount > 0
+        -- Filter out the failed withdrawals, reconciled in failed withdrawals dashboard
+        and fr.withdrawal_id is null
+        and w.failed_withdrawal_reconciliation_id is null
 ),
 
 unioned_platform_and_netsuite as (
@@ -483,10 +590,15 @@ final as (
         case
             when source = 'payin_funding_transaction' and is_tms_reconciled = false then 'Case 01: Not TMS Reconciled'
             when ns_journal_entry_id is null then 'Case 02: Missing in NS'
-            when abs(diff_usd) < 1 and has_same_profile_id = true then 'Case 03: USD amount Match | Same profile'
-            when abs(diff_usd) < 1 and has_same_profile_id = false then 'Case 04: USD amount Match | Not matching profile'
-            when abs(diff_usd) <= 15 then 'Case 04: Small diff (< 15)'
-            when abs(diff_usd) > 15 then 'Case 05: Big diff (15 +)'
+            -- LC Amount not matching
+            when abs(diff_lc) > 1 and has_same_profile_id = true then 'Case 03: LC Amount Not Matching | Same profile'
+            when abs(diff_lc) > 1 and has_same_profile_id = false then 'Case 04: LC Amount Not Matching | Not matching profile'
+            -- LC Amount Matching - USD Amount Not Matching
+            when abs(diff_usd) > 1 and has_same_profile_id = true then 'Case 05: LC Amount Matching & USD Amount Not Matching | Same profile'
+            when abs(diff_usd) > 1 and has_same_profile_id = false then 'Case 06: LC Amount Matching & USD Amount Not Matching | Not matching profile'
+            -- LC Amount Matching - USD Matching
+            when has_same_profile_id = true then 'Case 07: LC Amount Matching & USD Amount Matching | Same profile'
+            when has_same_profile_id = false then 'Case 08: LC Amount Matching & USD Amount Matching | Not matching profile'
             else 'Case 99: other'
         end as match_case_description,
 
