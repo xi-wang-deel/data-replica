@@ -1,0 +1,48 @@
+-- int_netsuite_fx_reevaluation
+
+{{
+  config(
+    materialized = 'table',
+    schema = 'fintech',
+    unique_key = 'unique_key',
+    tags = ['daily']
+  )
+}}
+
+with final as (
+    select
+        -- IDs
+        {{ dbt_utils.generate_surrogate_key(['t.transaction_id', 'tal.transaction_line_id']) }} as unique_key,
+        t.transaction_id,
+        tal.transaction_line_id,
+
+        -- Strings
+        nsacc.account_number as account_number,
+
+        -- Numerics
+        tal.amount_linked as usd_amount,
+
+        -- Dates
+        t.transaction_date,
+        t.reversal_date
+
+    from {{ ref('stg_netsuite_deel__transactions') }} as t
+        left join {{ ref('stg_netsuite_deel__transaction_lines') }} as tl
+            on
+                t.transaction_id = tl.transaction_id
+        left join {{ ref('stg_netsuite_deel__accounts') }} as nsacc
+            on tl.account_id = nsacc.account_id
+        left join {{ ref('stg_netsuite_deel__transaction_accountingline') }} as tal
+            on
+                tl.transaction_id = tal.transaction_id
+                and tl.transaction_line_id = tal.transaction_line_id
+        left join {{ ref('stg_netsuite_deel__previous_transaction_accountingline_link') }} as ptal
+            on
+                t.transaction_id = ptal.next_doc
+                and t.transaction_id = ptal.next_line_id
+    where ptal.previous_type = 'FxReval'
+        and tal.transaction_line_id > 0
+)
+
+select *
+from final

@@ -13,6 +13,7 @@ with final as (
     select
         -- IDs
         uniquekey as unique_key,
+        id as transaction_line_id,
         transaction as transaction_id,
         expenseaccount as account_id,
         custcol_original_deposit_invoiceid,

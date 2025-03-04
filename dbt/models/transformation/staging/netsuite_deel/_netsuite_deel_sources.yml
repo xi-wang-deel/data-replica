@@ -41,3 +41,5 @@ sources:
       - name: customer
       - name: currency
       - name: employee
+      - name: transactionaccountingline
+      - name: previoustransactionaccountinglinelink
