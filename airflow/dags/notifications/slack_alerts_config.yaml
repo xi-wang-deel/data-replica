@@ -693,11 +693,12 @@
 
 - name: suspected_churned_entities
   owner: payroll
-  type: query_output_to_message
-  schedule_interval: '@monthly'
+  type: send_query_results_loop
+  schedule_interval: '37 10 1 * *'
   channel: C08DC707E67
-  message: ''
+  message: ':loudspeaker: This entity has missed payroll submission for two times in a row. *Please follow-up with the client*'
   model: alert_pg_with_payroll_submissions_missed
+  slack_users_column: csm_slack_user_id
 
 - name: payroll_calendar_health_checks
   owner: payroll

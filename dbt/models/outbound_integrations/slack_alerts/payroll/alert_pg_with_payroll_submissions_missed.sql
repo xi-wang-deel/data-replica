@@ -58,17 +58,15 @@ payroll_submissions as (
 
 pg_payroll_activity_status as (
     select
-        '<@' || pg.csm_slack_user_id || '>\n'
-        || '*:loudspeaker: This entity has missed payroll submission for two times in a row*' || '\n'
-        || '>Entity: *' || pg.legal_entity_name || '*\n'
-        || '>Organization: *<' || pg.admin_url || '|' || pg.organization_name || '>*\n'
-        || '>Country: *' || pg.country || '*\n'
-        || 'Action Needed: *Please follow-up with the client*'
-            as message
+        pg.csm_slack_user_id,
+        pg.legal_entity_name,
+        pg.organization_name,
+        pg.admin_url,
+        pg.country
     from payroll_groups as pg
         left join payroll_submissions as ps on pg.payroll_settings_id = ps.payroll_settings_id
     where ps.missed_submissions = 2
 )
 
-select message
+select *
 from pg_payroll_activity_status
