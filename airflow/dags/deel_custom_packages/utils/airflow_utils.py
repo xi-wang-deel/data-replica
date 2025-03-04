@@ -211,8 +211,10 @@ def write_generator_object(filename: str, data_generator: iter) -> str:
             f.write(line + "\n")
             rows += 1
 
+    headers = [header.strip('"').strip("'") for header in csv_headers.split(",")]
+
     return {
         "file_path": file_path,
         "rows": rows,
-        "headers": csv_headers.split(","),
+        "headers": headers,
     }
