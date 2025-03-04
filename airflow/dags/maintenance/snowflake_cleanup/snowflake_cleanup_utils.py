@@ -160,12 +160,13 @@ def run_multiple_queries(conn, queries):
 
 def obsolete_objects_cleanup(
     databases="'TRANSFORMATION', 'ANALYTICS', 'OUTBOUND_INTEGRATIONS'",
+    obsolete_models_exceptions=None,
+    obsolete_snowflake_tables_exceptions=None,
     ttl=30,
     make_permanent_backup=False,
+    max_objects_removal=20,
 ):
-    model_exceptions = set(Variable.get("OBSOLETE_MODELS_EXCEPTIONS", "").split(","))
-    # remove potential spaces from the obsolete models
-    model_exceptions = set(map(lambda f: f.strip().lower(), model_exceptions))
+    model_exceptions = set(map(lambda f: f.strip().lower(), obsolete_models_exceptions))
 
     sql_query = OBSOLETE_TABLES.format(databases=databases.lower(), raw_db=RAW_DB)
     archive_db = "snowflake_archive"
@@ -178,7 +179,7 @@ def obsolete_objects_cleanup(
         log.info(sql_query)
         results = cursor.execute(sql_query).fetchall()
 
-        temp_count = 0
+        removed_objects = 0
 
         for row in results:
             drop_table_sql = ""
@@ -189,7 +190,16 @@ def obsolete_objects_cleanup(
                 row[4],
                 row[5],
             )
-            if table.lower() in model_exceptions:
+            if (
+                table.lower() in model_exceptions
+            ):  # skip if dbt model name is in exceptions
+                continue
+            if (
+                database.lower() in obsolete_snowflake_tables_exceptions
+                and schema.lower() in obsolete_snowflake_tables_exceptions[database]
+                and table.lower()
+                in obsolete_snowflake_tables_exceptions[database][schema]
+            ):  # skip if complete table name is in exceptions
                 continue
             sql_query = create_schema.format(
                 archive_db=archive_db, target_schema=database + "_" + schema
@@ -222,7 +232,7 @@ def obsolete_objects_cleanup(
                 )
 
                 logging.info(backup_sql)
-                # cursor.execute(backup_sql)
+                cursor.execute(backup_sql)
                 drop_table_sql = drop_table.format(
                     database=database,
                     schema=schema,
@@ -233,9 +243,9 @@ def obsolete_objects_cleanup(
                 {"object": database + "." + schema + "." + table, "type": table_type}
             )
             logging.info(drop_table_sql)
-            # cursor.execute(drop_table_sql)
-            temp_count += 1
-            if temp_count > 20:
+            cursor.execute(drop_table_sql)
+            removed_objects += 1
+            if removed_objects > max_objects_removal:
                 break
         logging.info(objects_to_drop)
         tables_obj = [obj for obj in objects_to_drop if obj["type"] == "BASE TABLE"]

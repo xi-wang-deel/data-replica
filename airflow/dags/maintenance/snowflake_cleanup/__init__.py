@@ -20,12 +20,16 @@ from dag_owners.owners import get_owner
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
 from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.airflow_utils import is_prod
+from maintenance.snowflake_cleanup.snowflake_cleanup_config import (
+    DB_LIST,
+    OBSOLETE_DBT_MODEL_EXCEPTIONS,
+    OBSOLETE_SNOWFLAKE_TABLES_EXCEPTIONS,
+)
 import logging
 
 
 log = logging.getLogger("airflow.task")
 
-DB_LIST = ["ANALYTICS", "TRANSFORMATION", "OUTBOUND_INTEGRATIONS"]
 DEV_PREFIX = "DEV_" if not is_prod() else ""
 
 default_args = {
@@ -42,6 +46,7 @@ default_args = {
         "cleanup_dbs": [f"'{DEV_PREFIX}{db}'" for db in DB_LIST],
         "backup_tables_ttl": 30,
         "make_permanent_backup": False,
+        "max_objects_removal": 20,
     },
 }
 
@@ -143,7 +148,14 @@ def main():
             """
             drop obsolete objects after backup
             """
-            obsolete_objects = obsolete_objects_cleanup(",".join(params["cleanup_dbs"]))
+            obsolete_objects = obsolete_objects_cleanup(
+                ",".join(params["cleanup_dbs"]),
+                OBSOLETE_DBT_MODEL_EXCEPTIONS,
+                OBSOLETE_SNOWFLAKE_TABLES_EXCEPTIONS,
+                params["backup_tables_ttl"],
+                params["make_permanent_backup"],
+                params["max_objects_removal"],
+            )
             log.info(obsolete_objects)
             log.info("backup_drop_obsolete_objects run successfully.")
 
