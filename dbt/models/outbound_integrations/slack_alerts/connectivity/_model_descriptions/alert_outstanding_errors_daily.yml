@@ -1,0 +1,8 @@
+version: 2
+
+models:
+  - name: alert_outstanding_errors_daily
+    config:
+      group: connectivity
+    description: |
+      Generates Slack alerts for outstanding GP and Accounting integration errors.

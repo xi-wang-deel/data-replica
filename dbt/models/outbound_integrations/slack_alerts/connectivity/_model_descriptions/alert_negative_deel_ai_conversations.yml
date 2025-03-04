@@ -1,0 +1,8 @@
+version: 2
+
+models:
+  - name: alert_negative_deel_ai_conversations
+    config:
+      group: connectivity
+    description: |
+      Generates Slack alerts for negative feedback on Deel AI conversations, including chat details, user context, and support links.

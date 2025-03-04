@@ -1,4 +1,11 @@
--- negative_deel_ai_conversations.sql
+-- alert_negative_deel_ai_conversations.sql
+
+{{ config(
+    materialized = 'view',
+    database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
+    schema = 'slack_alerts',
+    tags = ['slack_alerts'],
+) }}
 
 with all_data as (
     select
@@ -43,9 +50,9 @@ with all_data as (
             ','
         ) within group (order by a.conversation_id) as full_convo
 
-    from analytics.deel_ai.fact_deel_ai_conversations as a
-    left join analytics.zendesk.zendesk_support_deel__tickets as tickets
-        on a.ticket_ids[0] = tickets.ticket_id
+    from {{ ref('fact_deel_ai_conversations') }} as a
+        left join {{ ref('zendesk_support_deel__tickets') }} as tickets
+            on a.ticket_ids[0] = tickets.ticket_id
 
     where
         a.is_negative_feedback = true

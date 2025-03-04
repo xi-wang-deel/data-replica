@@ -534,7 +534,7 @@
   schedule_interval: '0 15 * * *'
   channel: C07ECN04GPK
   message: ''
-  query_path: alert_queries/connectivity/outstanding_errors_daily_alert.sql
+  model: alert_outstanding_errors_daily
 
 - name: csm_outstanding_errors_alert
   owner: connectivity
@@ -542,7 +542,7 @@
   schedule_interval: '0 14 * * 1,4'
   channel: C086KAF1Z2R
   message: ''
-  query_path: alert_queries/connectivity/csm_outstanding_errors_alert.sql
+  model: alert_csm_outstanding_errors
 
 - name: negative_deel_ai_conversations
   owner: connectivity
@@ -550,7 +550,7 @@
   schedule_interval: '0 */3 * * *'
   channel: C089LE11U4T
   message: ''
-  query_path: alert_queries/connectivity/negative_deel_ai_conversations.sql
+  model: alert_negative_deel_ai_conversations
 
 - name: zendesk_abusive_worker_alert
   owner: ops
