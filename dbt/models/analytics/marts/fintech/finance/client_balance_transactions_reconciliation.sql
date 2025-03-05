@@ -16,12 +16,15 @@ with final as (
         client_balance_transaction_id,
         organization_id,
         item_id,
+        adjusted_item_id,
+        payments_transaction_id,
         client_balance_transaction_oid,
         idempotency_key,
         financial_transaction_id,
         -- Strings
         currency,
         type,
+        adjusted_type,
         join_type,
 
         -- Numerics

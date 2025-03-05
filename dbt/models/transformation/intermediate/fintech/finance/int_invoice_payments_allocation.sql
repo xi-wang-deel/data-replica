@@ -8,13 +8,14 @@
   )
 }}
 
-with int_client_balance_transactions as (
+with int_client_balance_transactions as ( /* client balance transactions, utilizing the adjusted finance fields*/
     select
-        item_id as payments_transaction_id,
+        adjusted_item_id as payments_transaction_id,
         sum(amount) as allocated_to_balance
     from {{ ref('int_client_balance_transactions') }}
     where
         cancelled_at is null
+        and adjusted_type in ('BALANCE_TRANSFER')
     group by all
 ),
 

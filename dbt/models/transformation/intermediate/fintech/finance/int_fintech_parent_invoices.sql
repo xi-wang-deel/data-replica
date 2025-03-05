@@ -144,17 +144,17 @@ base_outstanding_balance as (/* Calculate the % of outstanding balances to each 
 
 base_client_balance_transactions as (/* Invoice payments from client balance */
     select
-        item_id as invoice_id,
-        sum(iff(type = 'PAYMENT', amount_usd, 0)) as payment_from_client_balance_usd_,
-        sum(iff(type = 'OVERPAYMENT', amount_usd, 0)) as overpayment_from_client_balance_usd_,
-        sum(iff(type = 'EOR_FUNDING_PAY_OUT', amount_usd, 0)) as eor_funding_from_client_balance_usd_,
-        sum(iff(type = 'PAYMENT', amount, 0)) as payment_from_client_balance_,
-        sum(iff(type = 'OVERPAYMENT', amount, 0)) as overpayment_from_client_balance_,
-        sum(iff(type = 'EOR_FUNDING_PAY_OUT', amount, 0)) as eor_funding_from_client_balance_
+        adjusted_item_id as invoice_id,
+        sum(iff(adjusted_type = 'PAYMENT', amount_usd, 0)) as payment_from_client_balance_usd_,
+        sum(iff(adjusted_type = 'OVERPAYMENT', amount_usd, 0)) as overpayment_from_client_balance_usd_,
+        sum(iff(adjusted_type = 'EOR_FUNDING_PAY_OUT', amount_usd, 0)) as eor_funding_from_client_balance_usd_,
+        sum(iff(adjusted_type = 'PAYMENT', amount, 0)) as payment_from_client_balance_,
+        sum(iff(adjusted_type = 'OVERPAYMENT', amount, 0)) as overpayment_from_client_balance_,
+        sum(iff(adjusted_type = 'EOR_FUNDING_PAY_OUT', amount, 0)) as eor_funding_from_client_balance_
 
     from {{ ref('int_client_balance_transactions') }}
     where
-        type in ('OVERPAYMENT', 'PAYMENT', 'EOR_FUNDING_PAY_OUT')
+        adjusted_type in ('OVERPAYMENT', 'PAYMENT', 'EOR_FUNDING_PAY_OUT')
         and cancelled_at is null
     group by all
 ),

@@ -28,6 +28,17 @@ with client_balance_transactions as (
     from {{ ref('stg_deel_public__client_balance_transactions') }}
 ),
 
+payments_transaction_from_client_balance as (/* payments allocation from client balance */
+    select distinct
+        pta.invoice_id as client_balance_transaction_id,
+        pta.payments_transaction_id,
+        pta.invoice_id is not null as is_client_balance_transaction
+
+    from {{ ref('stg_deel_client_payments__payments_transaction_allocations') }} as pta
+    where
+        pta.resource_type = 'CLIENT_BALANCE'
+),
+
 notional_interest_daily_rates as (
     select
         date,
@@ -53,13 +64,26 @@ final as (
         cbt.client_balance_transaction_id,
         cbt.organization_id,
         cbt.item_id,
-
+        case
+            /*
+                The client_balance_transactions table defines the client balance transactions for overpayments as "OVERPAYMENT"
+                In the finance layer, these need to be reclassified as BALANCE_TRANSFER to maintain internal consistency across all payment statements within our finance data models
+                The adjusted fields will resolve the inconsistencies between the definitions.
+                The 'BALANCE_TRANSFER' use the payment_transaction_id as the item_id
+            */
+            when pcb.is_client_balance_transaction and cbt.type = 'OVERPAYMENT' then pcb.payments_transaction_id
+            else cbt.item_id
+        end as adjusted_item_id,
+        pcb.payments_transaction_id,
         -- Strings
         cbt.client_balance_transaction_oid,
         cbt.idempotency_key,
         cbt.currency,
         cbt.type,
-
+        case
+            when pcb.is_client_balance_transaction and cbt.type = 'OVERPAYMENT' then 'BALANCE_TRANSFER'
+            else cbt.type
+        end as adjusted_type,
         -- Numerics
         cbt.amount,
         div0null(cbt.amount, c.fx_rate) as amount_usd,
@@ -77,6 +101,8 @@ final as (
 
         -- Semi-structured data
     from client_balance_transactions as cbt
+        left join payments_transaction_from_client_balance as pcb
+            on cbt.client_balance_transaction_id = pcb.client_balance_transaction_id
         left join conversion as c
             on
                 cbt.created_at::date = c.conversion_date

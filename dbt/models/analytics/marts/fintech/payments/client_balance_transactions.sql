@@ -15,13 +15,14 @@ select
     client_balance_transaction_id,
     organization_id,
     item_id,
-
+    adjusted_item_id,
+    payments_transaction_id,
     -- Strings
     client_balance_transaction_oid,
     idempotency_key,
     currency,
     type,
-
+    adjusted_type,
     -- Numerics
     amount,
     amount_usd,

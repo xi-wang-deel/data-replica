@@ -33,6 +33,14 @@ models:
         description: |
           {{ doc("int_client_balance_transactions_reconciliation__item_id") }}
 
+      - name: adjusted_item_id
+        description: |
+          {{ doc("int_client_balance_transactions__adjusted_item_id") }}          
+
+      - name: payments_transaction_id
+        description: |
+          {{ doc("stg_deel_client_payments__payments_transaction_allocations__payments_transaction_id") }}
+
       - name: organization_id
         description: |
           {{ doc("int_client_balance_transactions_reconciliation__organization_id") }}
@@ -88,6 +96,10 @@ models:
       - name: type
         description: |
           {{ doc("int_client_balance_transactions_reconciliation__type") }}
+
+      - name: adjusted_type
+        description: |
+          {{ doc("int_client_balance_transactions__adjusted_type") }}
 
       - name: available_at
         description: |
