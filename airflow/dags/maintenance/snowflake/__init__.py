@@ -158,15 +158,15 @@ def drop_obsolete_pr_dbs(**context) -> str:
     con = snowflake_connection()
     cur = con.cursor()
     dropped = list()
+    db_exceptions_list = [db_exception.lower() for db_exception in DB_EXCEPTIONS.split(",")]
 
     try:
         for db in db_generator(cur):
             if not re.match(r"PR[0-9]+_", db):
                 continue
 
-            for exceptions in DB_EXCEPTIONS.split(","):
-                if exceptions.lower() in db.lower() or db.lower() in exceptions.lower():
-                    continue
+            if db.lower() in db_exceptions_list:
+                continue
 
             db_pr = db.split("_")[0]
             if int(db_pr.replace("PR", "")) not in open_prs:
