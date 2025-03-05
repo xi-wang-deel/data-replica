@@ -1,0 +1,62 @@
+version: 2
+
+models:
+  - name: dim_deel_engage_ats_interview_plans
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This model contains all interview plan data joined together
+
+    columns:
+      - name: job_interview_plan_id
+        description: |
+          {{ doc("stg_deel_ats__job_interview_plans__job_interview_plan_id") }}
+        data_tests:
+          - unique
+          - not_null
+  
+      - name: interview_plan_id
+        description: |
+          {{ doc("stg_deel_ats__job_interview_plans__interview_plan_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_ats__job_interview_plans__organization_id") }}
+
+      - name: job_id
+        description: |
+          {{ doc("stg_deel_ats__job_interview_plans__job_id") }}
+
+      - name: workflow_id
+        description: |
+          {{ doc("stg_deel_ats__job_interview_plans__workflow_id") }}
+      
+      - name: richtext_description
+        description: |
+          {{ doc("stg_deel_ats__interview_plans__richtext_description") }}
+      
+      - name: title
+        description: |
+          {{ doc("stg_deel_ats__interview_plans__title") }}
+      
+      - name: status
+        description: |
+          {{ doc("stg_deel_ats__interview_plans__status_enum") }}
+      
+      - name: job_interview_plan_created_at
+        description: |
+          {{ doc("stg_deel_ats__job_interview_plans__created_at") }}
+      
+      - name: job_interview_plan_deleted_at
+        description: |
+          {{ doc("stg_deel_ats__job_interview_plans__deleted_at") }}
+
+      - name: interview_plan_created_at
+        description: |
+          {{ doc("stg_deel_ats__interview_plans__created_at") }}
+
+      - name: interview_plan_deleted_at
+        description: |
+          {{ doc("stg_deel_ats__interview_plans__deleted_at") }}
+
+

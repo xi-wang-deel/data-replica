@@ -20,3 +20,4 @@ sources:
       - name: features
       - name: organization_features
       - name: application_interview_plan_stages
+      - name: interview_plans

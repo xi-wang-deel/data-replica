@@ -1,0 +1,105 @@
+version: 2
+
+models:
+  - name: fact_deel_engage_ats_applications
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This model contains ATS Applications data 
+
+    columns:
+      - name: application_activities_id
+        description: |
+          {{ doc("stg_deel_ats__application_activities__application_activities_id") }}
+        data_tests:
+          - unique
+          - not_null
+  
+      - name: numeric_id
+        description: |
+          {{ doc("stg_deel_ats__applications__numeric_id") }}
+      
+      - name: application_form_form_builder_form_submission_id
+        description: |
+          {{ doc("stg_deel_ats__applications__application_form_form_builder_form_submission_id") }}
+      
+      - name: job_employment_type_id
+        description: |
+          {{ doc("stg_deel_ats__applications__job_employment_type_id") }}
+      
+      - name: archivation_reason_id
+        description: |
+          {{ doc("stg_deel_ats__applications__archivation_reason_id") }}
+      
+      - name: current_application_interview_plan_stage_id
+        description: |
+          {{ doc("stg_deel_ats__applications__current_application_interview_plan_stage_id") }}
+      
+      - name: created_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_ats__applications__created_by_hris_organization_user_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_ats__applications__organization_id") }}
+      
+      - name: candidate_id
+        description: |
+          {{ doc("stg_deel_ats__applications__candidate_id") }}
+      
+      - name: job_id
+        description: |
+          {{ doc("stg_deel_ats__applications__job_id") }}
+      
+      - name: job_posting_id
+        description: |
+          {{ doc("stg_deel_ats__applications__job_posting_id") }}
+      
+      - name: hired_at
+        description: |
+          {{ doc("stg_deel_ats__applications__hired_at") }}
+      
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_ats__applications__deleted_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_ats__applications__created_at") }}
+      
+      - name: activity_id
+        description: |
+          {{ doc("stg_deel_ats__application_activities__activity_id") }}
+      
+      - name: activity_source_id
+        description: |
+          {{ doc("stg_deel_ats__application_activities__activity_source_id") }}
+      
+      - name: application_id
+        description: |
+          {{ doc("stg_deel_ats__application_activities__application_id") }}
+      
+      - name: application_interview_plan_stage_id
+        description: |
+          {{ doc("stg_deel_ats__application_activities__application_interview_plan_stage_id") }}
+      
+      - name: title
+        description: |
+          {{ doc("stg_deel_ats__application_activities__title") }}
+      
+      - name: application_activity_created_at
+        description: |
+          {{ doc("stg_deel_ats__application_activities__created_at") }}
+
+      - name: candidate_id
+        description: |
+          {{ doc("stg_deel_ats__applications__candidate_id") }}
+
+      - name: candidate_created_at
+        description: |
+          {{ doc("stg_deel_ats__candidates__created_at") }}
+  
+      - name: candidate_deleted_at
+        description: |
+          {{ doc("stg_deel_ats__candidates__deleted_at") }}   
+    
