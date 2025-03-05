@@ -12,7 +12,7 @@ view: rpt_product_pipeline_onboardings_forecast {
 
 ## Owner:'DANIEL_KO' ;;
 ## Created date:11/11/24;;
-## Updated date:18/01/24;;
+## Updated date:04/03/25;;
 ## Description:'';;
 
 #}
@@ -41,7 +41,7 @@ view: rpt_product_pipeline_onboardings_forecast {
 
   dimension: success_plan_type {
     group_label: "Success Plan Dimensions"
-    description: "Value selected for the Success Plan type          "
+    description: "Value selected for the Success Plan type"
     type: string
     sql: ${TABLE}.success_plan_type ;;
   }
@@ -59,6 +59,13 @@ view: rpt_product_pipeline_onboardings_forecast {
     description: "Entity number - this is sourced from the gainsight field: vitaly_entity_id_gc"
     type: string
     sql: ${TABLE}.entity_id ;;
+  }
+
+  dimension: success_plan_status {
+    group_label: "Product Pipeline"
+    description: "Value selected for the Success Plan status"
+    type: string
+    sql: ${TABLE}.success_plan_status ;;
   }
 
   dimension: coalesced_success_plan_country {
