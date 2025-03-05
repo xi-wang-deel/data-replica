@@ -59,7 +59,11 @@ final as (
         taa.total_transactions_after_closing_date,
         -- Booleans
         tfa.account_status = 'Active' as is_active,
-        tfa.financial_institution_id = 2099 as is_subledger_account,
+        coalesce(
+            tfa.financial_institution_id = 2099         -- Deel's FBO accounts reflection of all the sub-accounts.
+            or tfa.master_financial_account_id = 7383,  -- Alviere accounts (sub-accounts)
+            false)
+        as is_subledger_account,
         -- Dates
         tfa.opening_date,
         tfa.closing_date,

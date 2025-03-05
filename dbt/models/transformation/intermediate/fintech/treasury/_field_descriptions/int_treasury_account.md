@@ -65,6 +65,7 @@ Flags if the account is currently active
 
 {% docs int_treasury_account__is_subledger_account %}
 Subledger accounts are accounts with transactions that are not from deel (e.g. clients)
+master_financial_account_id = 7383 or financial_institution_id = 2099
 {% enddocs %}
 
 {% docs int_treasury_account__routing_number %}
