@@ -245,3 +245,19 @@ models:
       - name: ppsn_number
         description: |
           {{ doc("dim_employee_contract_additional_info__ppsn") }}
+
+      - name: fiscal_residency_moved_on
+        description: |
+          {{ doc("dim_employee_contract_additional_info__fiscal_residency_moved_on") }}
+
+      - name: is_eligible_for_impats_tax_application
+        description: |
+          {{ doc("dim_employee_contract_additional_info__is_eligible_for_impats_tax_application") }}
+
+      - name: impats_tax_application_start_year
+        description: |
+          {{ doc("dim_employee_contract_additional_info__impats_tax_application_start_year") }}
+
+      - name: impats_tax_application_end_year
+        description: |
+          {{ doc("dim_employee_contract_additional_info__impats_tax_application_end_year") }}

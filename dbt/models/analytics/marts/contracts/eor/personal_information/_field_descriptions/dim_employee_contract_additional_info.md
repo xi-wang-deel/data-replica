@@ -39,3 +39,19 @@ Spain-specific field indicating the presence of Medical Disability
 {% docs dim_employee_contract_additional_info__ppsn %}
 Ireland-specific - Personal Public Service Number (PPSN)
 {% enddocs %}
+
+{% docs dim_employee_contract_additional_info__fiscal_residency_moved_on %}
+Italy-specific - Date when Fiscal residency was moved
+{% enddocs %}
+
+{% docs dim_employee_contract_additional_info__is_eligible_for_impats_tax_application %}
+Italy-specific - Flag indicating if employee is eligible for Impats tax application
+{% enddocs %}
+
+{% docs dim_employee_contract_additional_info__impats_tax_application_start_year %}
+Italy-specific - Start year of Impats tax
+{% enddocs %}
+
+{% docs dim_employee_contract_additional_info__impats_tax_application_end_year %}
+Italy-specific - End year of Impats tax
+{% enddocs %}

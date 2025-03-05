@@ -467,6 +467,34 @@ view: dim_employee_contract_additional_info {
     sql: ${TABLE}.salary_account_in_uruguay_status ;;
   }
 
+  dimension: fiscal_residency_moved_on {
+    type: string
+    group_label: "Italy Specific fields"
+    sql: ${TABLE}.fiscal_residency_moved_on ;;
+    description: "Italy-specific - Date when Fiscal residency was moved"
+  }
+
+  dimension: is_eligible_for_impats_tax_application {
+    type: string
+    group_label: "Italy Specific fields"
+    sql: ${TABLE}.is_eligible_for_impats_tax_application ;;
+    description: "Italy-specific - Flag indicating if employee is eligible for Impats tax application"
+  }
+
+  dimension: impats_tax_application_start_year {
+    type: string
+    group_label: "Italy Specific fields"
+    sql: ${TABLE}.impats_tax_application_start_year ;;
+    description: "Italy-specific - Start year of Impats tax"
+  }
+
+  dimension: impats_tax_application_end_year {
+    type: string
+    group_label: "Italy Specific fields"
+    sql: ${TABLE}.impats_tax_application_end_year ;;
+    description: "Italy-specific - End year of Impats tax"
+  }
+
   ####### MEASURES ##########
 
   measure: count {

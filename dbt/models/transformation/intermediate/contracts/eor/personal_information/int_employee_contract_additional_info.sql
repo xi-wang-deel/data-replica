@@ -129,7 +129,11 @@ final as (
         c.data['additionalInfo']['haveInsurance']::varchar as has_health_insurance_provider,
         c.data['additionalInfo']['codemNumber']::varchar as codem_number,
         c.data['additionalInfo']['bankAccountApplication']::varchar as salary_account_in_uruguay_status,
-        c.data['additionalInfo']['PPSN']::varchar as ppsn
+        c.data['additionalInfo']['PPSN']::varchar as ppsn,
+        c.data['additionalInfo']['f_FiscalResidencyMovedOn']::varchar as fiscal_residency_moved_on,
+        c.data['additionalInfo']['f_EligibleForImpatsTaxApplication']::varchar as is_eligible_for_impats_tax_application,
+        c.data['additionalInfo']['ifEligibleForImpatsTaxApplicationStartYear']::varchar as impats_tax_application_start_year,
+        c.data['additionalInfo']['ifEligibleForImpatsTaxApplicationEndYear']::varchar as impats_tax_application_end_year
 
 
     from
