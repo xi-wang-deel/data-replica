@@ -12,7 +12,7 @@ Salesforce Opportunity ID linked to the bookings multiplier audit row
 Crediting month of the booking credit
 {% enddocs %}
 
-{% docs stg_deel_public__my_sales_bookings_audited_multipliers__multiplier %}
+{% docs stg_deel_public__my_sales_bookings_audited_multipliers__multiplier_audited %}
 Multiplier override value
 {% enddocs %}
 

@@ -13,7 +13,7 @@ with final as (
         id,
         opportunity_id,
         crediting_month,
-        multiplier,
+        multiplier as multiplier_audited,
         created_at,
         updated_at
     from {{ source('deel_public', 'my_sales_bookings_audited_multipliers') }}

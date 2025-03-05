@@ -101,7 +101,7 @@ final as ( --calculate the inline product multiplier
         case
             when b.crediting_owner_type = 'SPECIALIST' or b.product_credit_type = 'existing_product' or b.year_1 < 0 then 1
             else coalesce(
-                audited_multipliers.multiplier,
+                audited_multipliers.multiplier_audited,
                 qm.cross_sell_multiplier
             )
         end as multiplier,

@@ -20,9 +20,9 @@ models:
         description: |
            { { doc("stg_deel_public__my_sales_bookings_audited_multipliers__crediting_month") } }
 
-      - name: multiplier
+      - name: multiplier_audited
         description: |
-           { { doc("stg_deel_public__my_sales_bookings_audited_multipliers__multiplier") } }
+           { { doc("stg_deel_public__my_sales_bookings_audited_multipliers__multiplier_audited") } }
 
       - name: created_at
         description: |
