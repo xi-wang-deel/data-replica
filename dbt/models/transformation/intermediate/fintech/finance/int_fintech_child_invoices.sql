@@ -259,7 +259,7 @@ base_hourly_report as ( /* invoice amount detail using invoice hourly report. Th
         end as is_employer_cost,
         coalesce(ihr.status = 'not_payable' and is_hr_employer_cost_pension, false) as is_not_payable_cost,
         coalesce(is_hr_work and is_hr_employer_cost_pension and bc.is_contract_ic, false) as is_to_contractor_balance,
-
+        coalesce(ihr.type = 'gp_employee_funding' and ihr.status = 'not_payable', false) as is_not_payable_gp_funding,
         coalesce(ihr.type in ('gp_deposit', 'deposit'), false) as is_deposit,
         coalesce(ihr.type in ('mobility_expense_government_fees', 'mobility_government_statutory_legal_fee'), false) as is_pass_through_expense,
         coalesce(ihr.type in ('local_tax_reimbursement_fee'), false) as is_expense
@@ -275,8 +275,8 @@ base_hourly_report_type_breakdown as ( /* aggregating per child invoice id the h
         invoice_id,
         sum(iff(is_revenue, total, 0)) as revenue_lc,
         sum(iff(is_revenue, total_usd, 0)) as revenue_usd,
-        sum(iff(is_employee_funding, total, 0)) as employee_funding_lc,
-        sum(iff(is_employee_funding, total_usd, 0)) as employee_funding_usd,
+        sum(iff(is_employee_funding and is_not_payable_gp_funding = false, total, 0)) as employee_funding_lc,
+        sum(iff(is_employee_funding and is_not_payable_gp_funding = false, total_usd, 0)) as employee_funding_usd,
         sum(iff(is_salary, total, 0)) as salary_lc,
         sum(iff(is_salary, total_usd, 0)) as salary_usd,
         sum(iff(is_employer_cost, total, 0)) as employer_cost_lc,
