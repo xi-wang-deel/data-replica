@@ -342,6 +342,57 @@ view: fact_organization_monthly {
     sql: ${TABLE}.mrr_cross_sell_yoy ;;
     description: "Added / Cross-Sell MRR, indicating an increase in SaaS revenue due to the addition of a new primary product from active organizations over the past year."
   }
+  
+  measure: mrr_new_mom {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.mrr_new_mom ;;
+    description: "MRR gained from new business, reflecting revenue from new SaaS orgs compared to the previous month."
+  }
+
+  measure: mrr_expanded_mom {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.mrr_expanded_mom ;;
+    description: "MRR expansion among existing customers compared to the previous month."
+  }
+
+  measure: mrr_contracted_mom {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.mrr_contracted_mom ;;
+    description: "MRR reduction from current customers compared to the previous month."
+  }
+
+  measure: mrr_at_risk_mom {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.mrr_at_risk_mom ;;
+    description: MRR flagged as at risk, indicating revenue from orgs at risk compared to the previous month."
+  }
+
+  measure: mrr_returned_mom {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.mrr_returned_mom ;;
+    description: "MRR returned, reflecting revenue from organizations that returned to active SaaS this month after previously being at risk."
+  }
+
+  measure: mrr_won_back_mom {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.mrr_won_back_mom ;;
+    description: "MRR regained from won-back organizations, compared to the previous month."
+  }
+
+  measure: mrr_churned_mom {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.mrr_churned_mom ;;
+    description: "Added / Cross-Sell MRR, indicating an increase in SaaS revenue due to the addition of a new primary product from active organizations over the past year."
+  }
+
+
 
 
 #}

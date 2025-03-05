@@ -787,6 +787,77 @@ view: +fact_organization_product_monthly {
     else ${fact_organization_monthly.mrr_cross_sell_yoy} end ;;
   }
 
+  measure: mrr_new_mom {
+    group_label: "Retention"
+    label: "$ MRR New MoM"
+    description: "Sum of total MRR gained from new business, reflecting revenue from new SaaS orgs/products compared to the previous month."
+    type: number
+    value_format_name: currency_value_format
+    sql: case when ${has_product} then ${mrr_new_mom_non_additive}
+    else ${fact_organization_monthly.mrr_new_mom} end ;;
+  }
+
+  measure: mrr_expanded_mom {
+    group_label: "Retention"
+    label: "$ MRR Expanded MoM"
+    description: "Sum of total MRR expansion among existing customers compared to the previous month."
+    type: number
+    value_format_name: currency_value_format
+    sql: case when ${has_product} then ${mrr_expanded_mom_non_additive}
+    else ${fact_organization_monthly.mrr_expanded_mom} end ;;
+  }
+
+  measure: mrr_contracted_mom {
+    group_label: "Retention"
+    label: "$ MRR Contracted MoM"
+    description: "Sum of total MRR reduction from current customers compared to the previous month."
+    type: number
+    value_format_name: currency_value_format
+    sql: case when ${has_product} then ${mrr_contracted_mom_non_additive}
+    else ${fact_organization_monthly.mrr_contracted_mom} end ;;
+  }
+
+  measure: mrr_at_risk_mom {
+    group_label: "Retention"
+    label: "$ MRR at Risk MoM"
+    description: "Sum of total MRR flagged as at risk, indicating revenue from orgs at risk compared to the previous month."
+    type: number
+    value_format_name: currency_value_format
+    sql: case when ${has_product} then ${mrr_at_risk_mom_non_additive}
+    else ${fact_organization_monthly.mrr_at_risk_mom} end ;;
+  }
+
+  measure: mrr_returned_mom {
+    group_label: "Retention"
+    label: "$ MRR Returned MoM"
+    description: "Sum of total MRR returned, reflecting revenue from organizations that returned to active SaaS this month after previously being at risk."
+    type: number
+    value_format_name: currency_value_format
+    sql: case when ${has_product} then ${mrr_returned_mom_non_additive}
+    else ${fact_organization_monthly.mrr_returned_mom} end ;;
+  }
+
+  measure: mrr_won_back_mom {
+    group_label: "Retention"
+    label: "$ MRR Won Back MoM"
+    description: "Sum of total MRR regained from won-back organizations, compared to the previous month."
+    type: number
+    value_format_name: currency_value_format
+    sql: case when ${has_product} then ${mrr_won_back_mom_non_additive}
+    else ${fact_organization_monthly.mrr_won_back_mom} end ;;
+  }
+
+  measure: mrr_churned_mom {
+    group_label: "Retention"
+    label: "$ MRR Churned MoM"
+    description: "Sum of total MRR Added / Cross-Sell MRR, indicating an increase in SaaS revenue due to the addition of a new primary product from active organizations over the past year."
+    type: number
+    value_format_name: currency_value_format
+    sql: case when ${has_product} then ${mrr_churned_mom_non_additive}
+    else ${fact_organization_monthly.mrr_churned_mom} end ;;
+  }
+
+
   # Retention Ratios
 
   measure: net_revenue_retention {

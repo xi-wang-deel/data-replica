@@ -1345,6 +1345,55 @@ view: fact_organization_product_monthly {
     description: "SaaS revenue lost from organizations/products that churned by the end of this month, based on their revenue 12 months ago. Represents MRR churned year-over-year."
   }
 
+  measure: mrr_new_mom_non_additive {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.mrr_new_mom ;;
+    description: MRR gained from new business, reflecting revenue from new SaaS products compared to the previous month."
+  }
+
+  measure: mrr_expanded_mom_non_additive {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.mrr_expanded_mom ;;
+    description: "MRR expansion among existing customers compared to the previous month."
+  }
+
+  measure: mrr_contracted_mom_non_additive {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.mrr_contracted_mom ;;
+    description: "MRR reduction from current customers compared to the previous month."
+  }
+
+  measure: mrr_at_risk_mom_non_additive {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.mrr_at_risk_mom ;;
+    description: MRR flagged as at risk, indicating revenue from products at risk compared to the previous month."
+  }
+
+  measure: mrr_returned_mom_non_additive {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.mrr_returned_mom ;;
+    description: "MRR returned, reflecting revenue from products that returned to active SaaS this month after previously being at risk."
+  }
+
+  measure: mrr_won_back_mom_non_additive {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.mrr_won_back_mom ;;
+    description: "MRR regained from won-back products, compared to the previous month."
+  }
+
+  measure: mrr_churned_mom_non_additive {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.mrr_churned_mom ;;
+    description: "Added / Cross-Sell MRR, indicating an increase in SaaS revenue due to the addition of a new primary product from active organizations over the past year."
+  }
+
   measure: products_active_start_of_month {
     type: sum
     hidden: yes
