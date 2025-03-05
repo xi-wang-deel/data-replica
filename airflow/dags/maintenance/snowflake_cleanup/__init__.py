@@ -53,7 +53,7 @@ default_args = {
 
 @dag(
     dag_id=get_current_folder_name(),  # snowflake_cleanup
-    schedule_interval="@daily" if is_prod() else None,
+    schedule_interval="0 2 * * *" if is_prod() else None,
     user_defined_macros={
         "is_prod": is_prod,
     },
@@ -144,7 +144,7 @@ def main():
     def objects_cleanup():
 
         @task
-        def backup_drop_obsolete_objects(params=None):
+        def backup_drop_obsolete_objects(params=None, **context):
             """
             drop obsolete objects after backup
             """
@@ -152,6 +152,7 @@ def main():
                 ",".join(params["cleanup_dbs"]),
                 OBSOLETE_DBT_MODEL_EXCEPTIONS,
                 OBSOLETE_SNOWFLAKE_TABLES_EXCEPTIONS,
+                context,
                 params["backup_tables_ttl"],
                 params["make_permanent_backup"],
                 params["max_objects_removal"],

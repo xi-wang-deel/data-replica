@@ -10,6 +10,7 @@ from deel_custom_packages.utils.aws_utils import S3Interface
 from airflow.providers.amazon.aws.hooks.s3 import S3Hook
 from deel_custom_packages.utils.snowflake_utils import snowflake_connection
 from deel_custom_packages.utils.airflow_utils import is_prod
+from deel_custom_packages.utils.slack_utils import slack
 
 from airflow.models import Variable
 
@@ -81,6 +82,12 @@ use warehouse monitoring;
 
 drop_table = """drop table if exists {database}.{schema}.{table_name};"""
 drop_view = """drop view if exists {database}.{schema}.{view_name};"""
+
+DROPPED_OBJ_SLACK_ALERT_TEMPLATE = """
+:fire: *{total_dropped} Obsolete Objects Dropped from Snowflake* :fire:
+*Object List:*
+```{dropped_objects}```
+"""
 
 
 def get_columns_list(data: dict):
@@ -162,6 +169,7 @@ def obsolete_objects_cleanup(
     databases="'TRANSFORMATION', 'ANALYTICS', 'OUTBOUND_INTEGRATIONS'",
     obsolete_models_exceptions=None,
     obsolete_snowflake_tables_exceptions=None,
+    context=None,
     ttl=30,
     make_permanent_backup=False,
     max_objects_removal=20,
@@ -248,6 +256,18 @@ def obsolete_objects_cleanup(
             if removed_objects > max_objects_removal:
                 break
         logging.info(objects_to_drop)
+        slack_message = DROPPED_OBJ_SLACK_ALERT_TEMPLATE.format(
+            total_dropped=removed_objects,
+            dropped_objects="\n".join(
+                [f"{obj['object']} - {obj['type']}" for obj in objects_to_drop]
+            ),
+        )
+
+        slack.send_message(
+            message=slack_message,
+            context=context,
+        )
+
         tables_obj = [obj for obj in objects_to_drop if obj["type"] == "BASE TABLE"]
         logging.info(tables_obj)
         return objects_to_drop
