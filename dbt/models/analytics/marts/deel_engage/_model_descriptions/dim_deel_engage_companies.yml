@@ -123,3 +123,19 @@ models:
         description: |
           {{ doc("dim_deel_engage_companies__first_worker_assigned_date") }}
 
+      - name: days_signed_to_start
+        description: |
+          {{ doc("dim_deel_engage_companies__days_signed_to_start") }}
+
+      - name: days_start_to_enabled
+        description: |
+          {{ doc("dim_deel_engage_companies__days_start_to_enabled") }}
+
+      - name: days_enabled_to_worker
+        description: |
+          {{ doc("dim_deel_engage_companies__days_enabled_to_worker") }}
+
+      - name: days_worker_to_assignment
+        description: |
+          {{ doc("dim_deel_engage_companies__days_worker_to_assignment") }}
+

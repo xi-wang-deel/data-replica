@@ -67,3 +67,19 @@ The date the Deel Engage is set to start based on the Order Form date
 {% docs dim_deel_engage_companies__first_worker_assigned_date %}
 The date the first worker was added to Deel Engage
 {% enddocs %}
+
+{% docs dim_deel_engage_companies__days_signed_to_start %}
+The days between the order form signed date and the order form product start date
+{% enddocs %}
+
+{% docs dim_deel_engage_companies__days_start_to_enabled %}
+The days between the order form product start date and the engage enabled date
+{% enddocs %}
+
+{% docs dim_deel_engage_companies__days_enabled_to_worker %}
+The days between the day the organization was enabled and the first active worker
+{% enddocs %}
+
+{% docs dim_deel_engage_companies__days_worker_to_assignment %}
+The days between the first worker made active and the first assignment
+{% enddocs %}
