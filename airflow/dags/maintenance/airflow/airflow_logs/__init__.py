@@ -1,7 +1,7 @@
 import os
 import json
 import logging
-from typing import Dict, List
+from typing import Dict
 from datetime import datetime, timezone
 from airflow.models import TaskInstance, XCom
 
@@ -18,7 +18,7 @@ from maintenance.airflow.airflow_logs.utils import (
     get_task_instances_from_airflow,
     get_xcoms_from_airflow,
     get_xcom_value,
-    get_airflow_tasks_create_table_statement
+    load_logs_to_snowflake
 )
 
 default_args = {
@@ -64,7 +64,7 @@ def airflow_logs():
         return {"min_date": min_date}
 
     @task
-    def get_logs(date: dict) -> str:
+    def load_snowflake(date: dict) -> str:
         min_date = datetime.strptime(
             date.get("min_date"), "%Y-%m-%dT%H:%M:%SZ"
         ).replace(tzinfo=timezone.utc)
@@ -110,32 +110,11 @@ def airflow_logs():
             for task in task_instances
         ]
 
-        return json.dumps(records, default=str)
+        records_str = json.dumps(records, default=str)
 
-    @task
-    def load_snowflake(records: str) -> str:
-
-        database_name = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
-        target_table = f"{database_name}.AIRFLOW.TASKS"
-
-        create_table_statement = get_airflow_tasks_create_table_statement(
-            table_name=target_table
+        load_logs_to_snowflake(
+            records=records_str
         )
-
-        records: List[dict] = json.loads(records)
-        rows = [tuple(r.values()) for r in records]
-
-        columns = ",".join(records[0].keys())
-        values = ",".join(["%s"] * len(records[0]))
-        query = f"insert into {target_table}({columns}) values ({values})"
-
-        with snowflake_connection() as con:
-            con.cursor().execute(create_table_statement)
-
-            for i in range(0, len(rows), 16300):
-                con.cursor().executemany(query, rows[i : i + 16300])
-
-        return "Loaded {} records into {}".format(len(records), target_table)
 
     dbt_objs = DbtCoreOperator(
         task_id="dbt_objs",
@@ -145,8 +124,7 @@ def airflow_logs():
     )
 
     max_date = get_min_date()
-    logs = get_logs(max_date)
-    load_snowflake(logs) >> dbt_objs
+    load_snowflake(max_date) >> dbt_objs
 
 
 dag = airflow_logs()
