@@ -31,5 +31,7 @@ OBSOLETE_SNOWFLAKE_TABLES_EXCEPTIONS = {
     # "db_name":{ "schema_name": ["table_name_1", "table_name_2"] }
     "ANALYTICS": {},
     "TRANSFORMATION": {},
-    "OUTBOUND_INTEGRATIONS": {},
+    "OUTBOUND_INTEGRATIONS": {
+        "CORALOGIX": ["CORALOGIX_UNLOAD_AUDIT"]
+    },
 }
