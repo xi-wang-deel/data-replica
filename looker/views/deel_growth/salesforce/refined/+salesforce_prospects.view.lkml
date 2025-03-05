@@ -9,9 +9,9 @@ view: +salesforce_prospects {
     sql:
     CASE
       WHEN LOWER(${mql_reason}) ILIKE '%demo%'
-        OR LOWER(${mql_reason}) ILIKE '%sign up%' THEN 'Demo'
+        OR LOWER(${mql_reason}) ILIKE '%sign up%' THEN 'Direct Demo'
       WHEN ${mql_reason} IS NULL THEN NULL
-      ELSE 'Non Demo'
+      ELSE 'Marketing Influenced'
     END ;;
   }
 
