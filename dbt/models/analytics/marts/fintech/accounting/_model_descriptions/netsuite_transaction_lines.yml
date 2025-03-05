@@ -43,6 +43,11 @@ models:
           {{ doc("stg_netsuite_deel__transactions__transaction_id") }}
         data_type: number
 
+      - name: entity_id
+        description: |
+          {{ doc("stg_netsuite_deel__transaction_lines__entity_id") }}
+        data_type: varchar
+
       - name: transaction_line_invoice_id
         description: |
           {{ doc("stg_netsuite_deel__transaction_lines__invoice_id") }}

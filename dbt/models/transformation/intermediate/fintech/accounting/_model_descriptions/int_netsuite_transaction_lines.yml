@@ -78,6 +78,11 @@ models:
           {{ doc("stg_netsuite_deel__transaction_lines__memo") }}
         data_type: varchar
 
+      - name: entity_id
+        description: |
+          {{ doc("stg_netsuite_deel__transaction_lines__entity_id") }}
+        data_type: varchar
+
       - name: created_by_email
         description: |
           {{ doc("stg_netsuite_deel__employee__email") }}

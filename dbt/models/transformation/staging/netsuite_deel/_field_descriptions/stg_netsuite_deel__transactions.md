@@ -24,6 +24,10 @@ NetSuite currency id
 NetSuite external id
 {% enddocs %}
 
+{% docs stg_netsuite_deel__transactions__type %}
+NetSuite type
+{% enddocs %}
+
 {% docs stg_netsuite_deel__transactions__created_by_employee_id %}
 NetSuite created by employee id
 {% enddocs %}

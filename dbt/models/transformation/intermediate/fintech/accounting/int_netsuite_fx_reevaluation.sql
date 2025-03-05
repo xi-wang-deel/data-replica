@@ -40,7 +40,8 @@ with final as (
             on
                 t.transaction_id = ptal.next_doc
                 and t.transaction_id = ptal.next_line_id
-    where ptal.previous_type = 'FxReval'
+    where
+        t.type = 'FxReval'
         and tal.transaction_line_id > 0
 )
 

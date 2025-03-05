@@ -22,6 +22,7 @@ with final as (
 
         -- Strings
         custbody_deel_link_to_inv as link_to_inv,
+        type,
 
         -- Numerics
         exchangerate as exchange_rate,

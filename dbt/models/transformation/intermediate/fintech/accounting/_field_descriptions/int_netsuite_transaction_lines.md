@@ -20,6 +20,10 @@ Amount for the transaction in USD
 FX rate applied in the transaction
 {% enddocs %}
 
+{% docs int_netsuite_transaction_lines__entity_id %}
+Entity id
+{% enddocs %}
+
 {% docs int_netsuite_transaction_lines__lc_fx_rate %}
 FX rate applied in the transaction in local currency
 {% enddocs %}

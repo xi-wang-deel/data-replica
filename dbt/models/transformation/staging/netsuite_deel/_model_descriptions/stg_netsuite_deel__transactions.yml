@@ -36,3 +36,7 @@ models:
       - name: created_by_employee_id
         description: |
           {{ doc("stg_netsuite_deel__transactions__created_by_employee_id") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__type") }}

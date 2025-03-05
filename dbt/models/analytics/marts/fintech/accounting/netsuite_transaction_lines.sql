@@ -27,6 +27,7 @@ with final as (
         currency,
         memo,
         created_by_email,
+        entity_id,
 
         -- Numerics
         lc_amount,

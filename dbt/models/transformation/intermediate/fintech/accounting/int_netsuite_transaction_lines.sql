@@ -28,6 +28,7 @@ final as (
         t.invoice_id,
         t.journal_entry_id,
         t.transaction_id,
+        tl.entity_id,
         tl.transaction_line_invoice_id,
         iff(cu.external_id_type in ('contractor'), cu.external_id, null) as profile_id,
         iff(cu.external_id_type in ('organization'), cu.external_id, null) as organization_id,
