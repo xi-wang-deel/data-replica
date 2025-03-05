@@ -342,7 +342,7 @@ view: fact_organization_monthly {
     sql: ${TABLE}.mrr_cross_sell_yoy ;;
     description: "Added / Cross-Sell MRR, indicating an increase in SaaS revenue due to the addition of a new primary product from active organizations over the past year."
   }
-  
+
   measure: mrr_new_mom {
     type: sum
     hidden: yes
@@ -368,7 +368,7 @@ view: fact_organization_monthly {
     type: sum
     hidden: yes
     sql: ${TABLE}.mrr_at_risk_mom ;;
-    description: MRR flagged as at risk, indicating revenue from orgs at risk compared to the previous month."
+    description: "MRR flagged as at risk, indicating revenue from orgs at risk compared to the previous month."
   }
 
   measure: mrr_returned_mom {

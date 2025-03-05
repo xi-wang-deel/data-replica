@@ -435,7 +435,7 @@ view: fact_region_segment_monthly {
     type: sum
     hidden: yes
     sql: ${TABLE}.mrr_at_risk_mom ;;
-    description: MRR flagged as at risk, indicating revenue from orgs at risk compared to the previous month."
+    description: "MRR flagged as at risk, indicating revenue from orgs at risk compared to the previous month."
   }
 
   measure: mrr_returned_mom {

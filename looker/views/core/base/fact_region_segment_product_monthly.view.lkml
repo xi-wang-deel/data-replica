@@ -845,7 +845,7 @@ Details here: https://docs.google.com/document/d/1nqUmA7dPXSB-UMU5s0KlD7lZ2RupV-
     type: sum
     hidden: yes
     sql: ${TABLE}.mrr_new_mom ;;
-    description: MRR gained from new business, reflecting revenue from new SaaS products compared to the previous month."
+    description: "MRR gained from new business, reflecting revenue from new SaaS products compared to the previous month."
   }
 
   measure: mrr_expanded_mom_non_additive {
@@ -866,7 +866,7 @@ Details here: https://docs.google.com/document/d/1nqUmA7dPXSB-UMU5s0KlD7lZ2RupV-
     type: sum
     hidden: yes
     sql: ${TABLE}.mrr_at_risk_mom ;;
-    description: MRR flagged as at risk, indicating revenue from products at risk compared to the previous month."
+    description: "MRR flagged as at risk, indicating revenue from products at risk compared to the previous month."
   }
 
   measure: mrr_returned_mom_non_additive {
