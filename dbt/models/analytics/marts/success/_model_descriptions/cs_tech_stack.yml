@@ -398,3 +398,11 @@ models:
       - name: tech_stack_score
         description: |
           {{ doc("cs_tech_stack__tech_stack_score") }}
+      
+      - name: csm_engagement_framework_status
+        description: |
+          {{ doc("int_organization_engagement_daily__csm_engagement_framework_status") }}
+
+      - name: csm_engagement_framework_score
+        description: |
+          {{ doc("int_organization_engagement_daily__csm_engagement_framework_score") }}

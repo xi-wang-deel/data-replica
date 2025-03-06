@@ -136,7 +136,7 @@ models:
 
       - name: csm_engagement_framework_status
         description: |
-          {{ doc("cs_engagement__csm_engagement_framework_status") }}
+          {{ doc("int_organization_engagement_daily__csm_engagement_framework_status") }}
 
       - name: csm_engagement_framework_status_2m
         description: |

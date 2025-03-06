@@ -1,0 +1,18 @@
+version: 2
+
+seeds:
+  - name: cs_engagement_framework
+    config:
+      group: customer_success
+    description: |
+      This seed contains the risk-level mapping for competitors across our clients' tech stack.
+    columns:
+      - name: framework_engagement
+        description: |
+          {{ doc("cs_engagement_framework__framework_engagement") }}
+      - name: framework_status
+        description: |
+          {{ doc("cs_engagement_framework__framework_status") }}
+      - name: framework_score
+        description: |
+          {{ doc("cs_engagement_framework__framework_score") }}

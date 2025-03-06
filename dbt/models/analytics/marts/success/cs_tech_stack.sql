@@ -55,35 +55,8 @@ onboarding_dates as ( -- First onboarding_completion_date record per org
 ),
 
 engagement_daily as (
-    select
-        *,
-        -- This field will be used by Luke to track CSM engament performance
-        case
-            when not is_active_in_month
-                then '0. Inactive'
-            when has_order_form
-                then '5. Has Order Form'
-            when client_engagement_status = 'golden_expanding'
-                then '4. Golden / Expanding'
-            when client_engagement_status in ('golden_growing', 'golden_flat')
-                then '3. Golden / Not Expanding'
-            when client_engagement_status in ('high_engagement', 'low_engagement')
-                then '2. Engaged / Not Golden'
-            when client_engagement_status = 'disengaged'
-                then '1. Disengaged'
-        end as csm_engagement_framework_status,
-        -- This field will be used by Luke to track CSM engament performance
-        case
-            when not is_active_in_month then 0
-            when has_order_form then 4
-            when client_engagement_status = 'golden_expanding' then 3
-            when client_engagement_status in ('golden_growing', 'golden_flat') then 2
-            when client_engagement_status in ('high_engagement', 'low_engagement') then 1
-            when client_engagement_status = 'disengaged' then 0
-        end as csm_engagement_framework_score
-
-    from
-        {{ ref('int_organization_engagement_daily') }}
+    select *
+    from {{ ref('int_organization_engagement_daily') }}
 ),
 
 opportunities as (

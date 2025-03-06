@@ -149,3 +149,11 @@ models:
       - name: num_saas_primary_products_added
         description: |
           {{ doc("int_organization_engagement_daily__num_saas_primary_products_added") }}
+      
+      - name: csm_engagement_framework_status
+        description: |
+          {{ doc("int_organization_engagement_daily__csm_engagement_framework_status") }}
+
+      - name: csm_engagement_framework_score
+        description: |
+          {{ doc("int_organization_engagement_daily__csm_engagement_framework_score") }}

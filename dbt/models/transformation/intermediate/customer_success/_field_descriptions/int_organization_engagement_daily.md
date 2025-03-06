@@ -111,3 +111,11 @@ SaaS Revenue growth when compared with 12 months before OR the first SaaS month 
 {% docs int_organization_engagement_daily__num_saas_primary_products_added %}
 Number of SaaS revenue generating primary products increased when compared with 12 months before OR the first SaaS month if it has happened in less than 12 months.
 {% enddocs %}
+
+{% docs int_organization_engagement_daily__csm_engagement_framework_score %}
+Classifies the Client's engagement level into the CSM Engagement Framework scores to be used as an evaluation of CSM's portfolio concentration.
+{% enddocs %}
+
+{% docs int_organization_engagement_daily__csm_engagement_framework_status %}
+Classifies the Client's engagement level into the CSM Engagement Framework categories to be used as an evaluation of CSM's portfolio concentration.
+{% enddocs %}

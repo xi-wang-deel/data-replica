@@ -39,11 +39,11 @@ onboarding_dates as ( -- First onboarding_completion_date record per org
     group by all
 ),
 
-daily_engagement_with_onboarding as (
+daily_engagement_with_framework as (
     select
         de.*,
-        coalesce(cso.actual_go_live_date_corrected, od.onboarding_completed_at_gc) as onboarding_completion_date
-
+        coalesce(cso.actual_go_live_date_corrected, od.onboarding_completed_at_gc) as onboarding_completion_date,
+        coalesce(onboarding_completion_date is not null, false) as is_onboarding_complete
     from
         daily_engagement as de
         left join cs_onboarding as cso
@@ -57,37 +57,6 @@ daily_engagement_with_onboarding as (
                 -- this join should only happen for self-onboarding companies (that don't exist in cs_onboarding)
                 and cso.organization_id is null
                 and de.reporting_date >= od.onboarding_completed_at_gc
-),
-
-daily_engagement_with_framework as (
-    select
-        *,
-        coalesce(onboarding_completion_date is not null, false) as is_onboarding_complete,
-
-        case -- This field will be used by Luke to track CSM engament performance
-            when not is_active_in_month
-                then '0. Inactive'
-            when has_order_form
-                then '5. Has Order Form'
-            when client_engagement_status = 'golden_expanding'
-                then '4. Golden / Expanding'
-            when client_engagement_status in ('golden_growing', 'golden_flat')
-                then '3. Golden / Not Expanding'
-            when client_engagement_status in ('high_engagement', 'low_engagement')
-                then '2. Engaged / Not Golden'
-            when client_engagement_status = 'disengaged'
-                then '1. Disengaged'
-        end as csm_engagement_framework_status,
-
-        case -- This field will be used by Luke to track CSM engament performance
-            when not is_active_in_month then 0
-            when has_order_form then 4
-            when client_engagement_status = 'golden_expanding' then 3
-            when client_engagement_status in ('golden_growing', 'golden_flat') then 2
-            when client_engagement_status in ('high_engagement', 'low_engagement') then 1
-            when client_engagement_status = 'disengaged' then 0
-        end as csm_engagement_framework_score
-    from daily_engagement_with_onboarding
 ),
 
 quarterly_target_baseline as (

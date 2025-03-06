@@ -314,38 +314,55 @@ daily_client_engagement_base as ( -- Defines required fields on Org daily used f
 
 daily_client_engagement_base_enriched as ( -- Defines engagement level booleans
     select
-        *,
-
-        coalesce(
-            not has_slack_channel
-            and engagement_window_length - days_since_last_activity > 0
-            and engagement_window_length - days_since_last_activity <= 7,
-            false
-        ) as is_almost_disengaged,
+        base.*,
+        base.engagement_window_length - base.days_since_last_activity as engagement_window_remaining,
         (
-            is_active_in_month
-            and not has_slack_channel
+            base.is_active_in_month
+            and not base.has_slack_channel
             and coalesce(
-                days_since_last_activity > engagement_window_length,
+                base.days_since_last_activity > base.engagement_window_length,
                 true -- Default to true if no activity is found in GS
             )
         ) as is_disengaged,
         (
-            is_active_in_month
-            and not has_slack_channel
+            base.is_active_in_month
+            and not base.has_slack_channel
+            and not is_disengaged
             and coalesce(
-                days_since_last_non_email_activity > engagement_window_length,
+                base.days_since_last_non_email_activity > base.engagement_window_length,
                 true -- Default to true if no activity is found in GS
             )
-            and not is_disengaged
         ) as is_low_engagement,
         (
-            is_active_in_month
+            base.is_active_in_month
             and not is_disengaged
             and not is_low_engagement
-        ) as is_high_engagement
-
-    from daily_client_engagement_base
+        ) as is_high_engagement,
+        (
+            not base.has_slack_channel
+            and engagement_window_remaining between 1 and 7
+        ) as is_almost_disengaged,
+        case
+            when not base.is_active_in_month
+                then 'not_active'
+            when not is_disengaged and base.is_golden_organization and base.has_saas_expansion and base.has_new_saas_primary_product_added
+                then 'golden_expanding'
+            when not is_disengaged and base.is_golden_organization and base.has_saas_expansion
+                then 'golden_growing'
+            when not is_disengaged and base.is_golden_organization
+                then 'golden_flat'
+            when is_high_engagement
+                then 'high_engagement'
+            when is_low_engagement
+                then 'low_engagement'
+            when is_disengaged
+                then 'disengaged'
+        end as client_engagement_status,
+        framework.framework_status as csm_engagement_framework_status,
+        framework.framework_score as csm_engagement_framework_score
+    from daily_client_engagement_base as base
+    left join {{ ref('cs_engagement_framework') }} as framework
+            on client_engagement_status = framework.framework_engagement
 ),
 
 final as ( -- Classify the engagement status on daily level
@@ -357,25 +374,12 @@ final as ( -- Classify the engagement status on daily level
 
         -- Strings
         csm_client_segment_at_date,
-        case
-            when not is_active_in_month
-                then 'not_active'
-            when not is_disengaged and is_golden_organization and has_saas_expansion and has_new_saas_primary_product_added
-                then 'golden_expanding'
-            when not is_disengaged and is_golden_organization and has_saas_expansion
-                then 'golden_growing'
-            when not is_disengaged and is_golden_organization
-                then 'golden_flat'
-            when is_high_engagement
-                then 'high_engagement'
-            when is_low_engagement
-                then 'low_engagement'
-            when is_disengaged
-                then 'disengaged'
-        end as client_engagement_status,
         account_csm_name,
         account_csm_email,
         saas_primary_product_codes_m0,
+        client_engagement_status,
+        csm_engagement_framework_status,
+        csm_engagement_framework_score,
 
         -- Dates
         reporting_date,
