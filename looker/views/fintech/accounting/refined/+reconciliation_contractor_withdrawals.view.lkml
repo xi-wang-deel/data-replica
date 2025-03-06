@@ -88,6 +88,10 @@ view: +reconciliation_contractor_withdrawals {
             coalesce({% parameter min_date_parameter %} <= ${tms_transaction_at_date}, true) and
             coalesce({% parameter max_date_parameter %} > ${tms_transaction_at_date}, true))
           or
+          (${source} = 'payout_withdrawals' and ${tms_transaction_at_date} is null and ${paid_at_date} < '2021-01-01' and
+            coalesce({% parameter min_date_parameter %} <= ${paid_at_date}, true) and
+            coalesce({% parameter max_date_parameter %} > ${paid_at_date}, true))
+          or
           (${source} in ('payout_client_refund', 'early_payout_revenue', 'deel_advance_payout_and_fee')
             and ${paid_at_date} is not null
             and coalesce({% parameter min_date_parameter %} <= ${paid_at_date}, true)
@@ -109,6 +113,28 @@ view: +reconciliation_contractor_withdrawals {
     sql:
       iff(coalesce(${is_date_within_parameters}, false) or coalesce(${is_ns_date_within_parameters}, false), true, false) ;;
     description: "If either deposit date or NS Date are within the Min/Max Date Parameters."
+  }
+
+  dimension_group: platform {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: case
+          when ${source} = 'payout_withdrawals' then
+            case
+              when ${tms_transaction_at_date} is null and ${paid_at_date} < '2021-01-01' then  ${paid_at_raw}
+              else ${tms_transaction_at_raw}
+            end
+          else ${paid_at_raw}
+         end ;;
+    description: "Platform dynamic date"
   }
 #}
 

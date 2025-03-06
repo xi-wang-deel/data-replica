@@ -64,6 +64,24 @@ view: +netsuite_transaction_lines {
     drill_fields: [detail*]
   }
 
+  measure: sum_abs_amount_lc {
+    type: sum
+    sql: abs(${amount_lc}) ;;
+    label: "LC Abs Amount"
+    value_format_name: currency_value_format
+    description: "Sum of Abs Amount in Local Currency."
+    drill_fields: [detail*]
+  }
+
+  measure: total_abs_amount_usd {
+    type: sum
+    sql: abs(${amount_usd}) ;;
+    label: "USD Abs Amount"
+    value_format_name: currency_value_format
+    description: "Sum of Abs Amount in USD"
+    drill_fields: [detail*]
+  }
+
 #}
 
 #########################################

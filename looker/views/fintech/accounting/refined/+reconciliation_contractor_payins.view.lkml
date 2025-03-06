@@ -117,6 +117,27 @@ view: +reconciliation_contractor_payins {
       iff(coalesce(${is_date_within_parameters}, false) or coalesce(${is_ns_date_within_parameters}, false), true, false) ;;
     description: "If either payment date or NS Date are within the Min/Max Date Parameters."
   }
+
+  dimension_group: platform {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: case
+          when ${source} in ('payin_invoice', 'payin_invoice_reconciled_by_transaction') then ${invoice_paid_raw}
+          when ${source} in ('payin_funding_transaction') then ${tms_transaction_raw}
+          when ${source} in ('payin_deel_advance', 'pay_in_commission_microverse') then ${paid_raw}
+          else null
+         end ;;
+    description: "Platform dynamic date"
+  }
+
 #}
 
 #################
