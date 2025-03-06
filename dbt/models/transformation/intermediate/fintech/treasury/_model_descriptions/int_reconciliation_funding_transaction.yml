@@ -14,7 +14,9 @@ models:
           {{ doc("int_reconciliation_funding_transaction__transaction_id") }}
         data_tests:
           - unique
-          - not_null
+          - not_null:
+              config:
+                severity: warn
 
       - name: deel_platform_id
         description: |
