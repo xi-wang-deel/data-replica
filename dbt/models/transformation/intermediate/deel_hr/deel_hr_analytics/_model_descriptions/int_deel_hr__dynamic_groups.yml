@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: int_deel_hr__dynamic_groups
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      Table containing all the dynamic groups created by the Organizations
+    columns:
+      - name: dynamic_group_id
+        description: |
+          {{ doc("stg_deel_hr__dynamic_groups__dynamic_group_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: dql_query_id
+        description: |
+          {{ doc("stg_deel_hr__dynamic_groups__dql_query_id") }}
+      
+      - name: description
+        description: |
+          {{ doc("stg_deel_hr__dynamic_groups__description") }}
+      
+      - name: name
+        description: |
+          {{ doc("stg_deel_hr__dynamic_groups__name") }}
+
+      - name: is_first_organization_dynamic_group
+        description: |
+          {{ doc("int_deel_hr__dql_queries__is_first_organization_dynamic_group") }}
