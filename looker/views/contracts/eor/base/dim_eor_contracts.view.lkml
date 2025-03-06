@@ -4881,7 +4881,6 @@ view: dim_eor_contracts {
   }
 
   dimension: termination_employee_documents_sent_offline {
-    hidden: yes
     group_label: "Termination details"
     type: yesno
     sql: ${TABLE}.termination_employee_documents_sent_offline ;;
