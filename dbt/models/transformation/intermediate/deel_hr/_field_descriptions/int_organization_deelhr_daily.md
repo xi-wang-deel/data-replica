@@ -90,12 +90,23 @@ Indicates if an organization is active on a given date based on having positive 
 Indicates if any report load action has been has been triggered at least 1 time in the last 30 days
 {% enddocs %}
 
-{% docs int_organization_deelhr_daily__count_active_workers_eor %}
+{% docs int_organization_deelhr_daily__eor_active_workers %}
 Count of active eor workers
 {% enddocs %}
 
-{% docs int_organization_deelhr_daily__count_active_workers_gp %}
+{% docs int_organization_deelhr_daily__gp_active_workers %}
 Count of active gp workers
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__ic_active_workers %}
+Count of active ic workers
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__peo_active_workers %}
+Count of active peo workers
+{% enddocs %}
+{% docs int_organization_deelhr_daily__hris_active_workers %}
+Count of active hris workers
 {% enddocs %}
 
 {% docs int_organization_deelhr_daily__count_recipients_last_6_months_eor %}
@@ -104,6 +115,17 @@ Count of eor recipients in last 6 months
 
 {% docs int_organization_deelhr_daily__count_recipients_last_6_months_gp %}
 Count of gp recipients in last 6 months
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__count_recipients_last_6_months_ic %}
+Count of ic recipients in last 6 months
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__count_recipients_last_6_months_peo %}
+Count of peo recipients in last 6 months
+{% enddocs %}
+{% docs int_organization_deelhr_daily__count_recipients_last_6_months_hris %}
+Count of hris recipients in last 6 months
 {% enddocs %}
 
 {% docs int_organization_deelhr_daily__has_time_off_sync_last_90d %}

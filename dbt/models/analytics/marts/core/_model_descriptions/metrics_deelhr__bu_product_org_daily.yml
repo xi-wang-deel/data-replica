@@ -22,13 +22,25 @@ models:
         description: |
           {{ doc("int_deel_hr_activation__sum_features_used_28d") }}
 
-      - name: count_active_workers_eor
+      - name: eor_active_workers
         description: |
-          {{ doc("int_organization_deelhr_daily__count_active_workers_eor") }}
+          {{ doc("int_organization_deelhr_daily__eor_active_workers") }}
 
-      - name: count_active_workers_gp
+      - name: gp_active_workers
         description: |
-          {{ doc("int_organization_deelhr_daily__count_active_workers_gp") }}
+          {{ doc("int_organization_deelhr_daily__gp_active_workers") }}
+
+      - name: ic_active_workers
+        description: |
+          {{ doc("int_organization_deelhr_daily__ic_active_workers") }}
+
+      - name: peo_active_workers
+        description: |
+          {{ doc("int_organization_deelhr_daily__peo_active_workers") }}
+
+      - name: hris_active_workers
+        description: |
+          {{ doc("int_organization_deelhr_daily__hris_active_workers") }}
 
       - name: count_recipients_last_6_months_eor
         description: |
@@ -37,6 +49,18 @@ models:
       - name: count_recipients_last_6_months_gp
         description: |
           {{ doc("int_organization_deelhr_daily__count_recipients_last_6_months_gp") }}
+
+      - name: count_recipients_last_6_months_ic
+        description: |
+          {{ doc("int_organization_deelhr_daily__count_recipients_last_6_months_ic") }}
+
+      - name: count_recipients_last_6_months_peo
+        description: |
+          {{ doc("int_organization_deelhr_daily__count_recipients_last_6_months_peo") }}
+
+      - name: count_recipients_last_6_months_hris
+        description: |
+          {{ doc("int_organization_deelhr_daily__count_recipients_last_6_months_hris") }}
 
       - name: has_time_off_sync_last_90d
         description: |

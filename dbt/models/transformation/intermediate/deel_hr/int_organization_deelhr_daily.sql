@@ -15,6 +15,15 @@
     'deel_plugins',
 ] %}
 
+{% set contract_types = [
+    'eor',
+    'ic',
+    'gp',
+    'peo',
+    'hris'
+] %}
+
+
 with date_base as ( -- import date values for date spine
     select
         date,
@@ -300,11 +309,13 @@ time_off_activity_final as (
     select
         reporting_date,
         organization_id,
-        has_time_off_sync_last_90d,
-        coalesce(max(case when contract_type_main = 'eor' then count_active_workers_contract_type end), 0) as count_active_workers_eor,
-        coalesce(max(case when contract_type_main = 'gp' then count_active_workers_contract_type end), 0) as count_active_workers_gp,
-        coalesce(max(case when contract_type_main = 'eor' then count_recipients_last_6_months end), 0) as count_recipients_last_6_months_eor,
-        coalesce(max(case when contract_type_main = 'gp' then count_recipients_last_6_months end), 0) as count_recipients_last_6_months_gp
+        {% for contract_type in contract_types %}
+            coalesce(max(case when contract_type_main = '{{ contract_type }}' then count_active_workers_contract_type end), 0)
+                as {{ contract_type }}_active_workers,
+            coalesce(max(case when contract_type_main = '{{ contract_type }}' then count_recipients_last_6_months end), 0)
+                as count_recipients_last_6_months_{{ contract_type }},
+        {% endfor %}
+        has_time_off_sync_last_90d
     from time_off_activity_base
     group by
         reporting_date,
@@ -679,10 +690,10 @@ aggregated_results as (
             as has_retained_custom_report_last_30d,
 
         --time off activity
-        time_off_activity_final.count_active_workers_eor,
-        time_off_activity_final.count_active_workers_gp,
-        time_off_activity_final.count_recipients_last_6_months_eor,
-        time_off_activity_final.count_recipients_last_6_months_gp,
+        {% for contract_type in contract_types %}
+            time_off_activity_final.{{ contract_type }}_active_workers,
+            time_off_activity_final.count_recipients_last_6_months_{{ contract_type }},
+        {% endfor %}
         time_off_activity_final.has_time_off_sync_last_90d,
 
         --demographic fields
@@ -866,10 +877,10 @@ final as (
         has_reached_org_structure_setup,
         is_org_chart_enabled,
         is_org_chart_disabled_for_any_worker_type,
-        count_active_workers_eor,
-        count_active_workers_gp,
-        count_recipients_last_6_months_eor,
-        count_recipients_last_6_months_gp,
+        {% for contract_type in contract_types %}
+            {{ contract_type }}_active_workers,
+            count_recipients_last_6_months_{{ contract_type }},
+        {% endfor %}
         has_time_off_sync_last_90d,
 
         count_demographic_fields_enabled_to_date,
