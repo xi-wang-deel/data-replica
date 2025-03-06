@@ -1,0 +1,85 @@
+version: 2
+
+models:
+  - name: rpt_payroll_pricing_and_billing_by_contract
+    config:
+      group: payroll
+    description:  |
+
+      This table provides interim reporting on the comparison between fee pricing and actual invoiced billing per cycle
+
+    columns:
+      - name: payroll_event_id
+        description: |
+          {{ doc("rpt_payroll_pricing_and_billing_by_contract__payroll_event_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: invoice_id
+        description: |
+          {{ doc("rpt_payroll_pricing_and_billing_by_contract__invoice_id") }}
+
+      - name: invoice_oid
+        description: |
+          {{ doc("rpt_payroll_pricing_and_billing_by_contract__invoice_oid") }}
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("rpt_payroll_pricing_and_billing_by_contract__payroll_legal_entity_id") }}
+
+      - name: amount_usd_per_cycle
+        description: |
+          {{ doc("rpt_payroll_pricing_and_billing_by_contract__amount_usd_per_cycle") }}
+
+      - name: avg_fee_per_employee
+        description: |
+          {{ doc("rpt_payroll_pricing_and_billing_by_contract__avg_fee_per_employee") }}
+
+      - name: avg_per_emp_invoice
+        description: |
+          {{ doc("rpt_payroll_pricing_and_billing_by_contract__avg_per_emp_invoice") }}
+
+      - name: contracts_in_cycle
+        description: |
+          {{ doc("rpt_payroll_pricing_and_billing_by_contract__contracts_in_cycle") }}
+
+      - name: count_cycles_in_invoice
+        description: |
+          {{ doc("rpt_payroll_pricing_and_billing_by_contract__count_cycles_in_invoice") }}
+
+      - name: cycle_state
+        description: |
+          {{ doc("rpt_payroll_pricing_and_billing_by_contract__cycle_state") }}
+
+      - name: invoice_line_item_description
+        description: |
+          {{ doc("rpt_payroll_pricing_and_billing_by_contract__invoice_line_item_description") }}
+
+      - name: invoice_status
+        description: |
+          {{ doc("rpt_payroll_pricing_and_billing_by_contract__invoice_status") }}
+
+      - name: invoice_type
+        description: |
+          {{ doc("rpt_payroll_pricing_and_billing_by_contract__invoice_type") }}
+
+      - name: payroll_event_type
+        description: |
+          {{ doc("rpt_payroll_pricing_and_billing_by_contract__payroll_event_type") }}
+
+      - name: total_employees
+        description: |
+          {{ doc("rpt_payroll_pricing_and_billing_by_contract__total_employees") }}
+
+      - name: total_usd
+        description: |
+          {{ doc("rpt_payroll_pricing_and_billing_by_contract__total_usd") }}
+
+      - name: cycle_end_date
+        description: |
+          {{ doc("rpt_payroll_pricing_and_billing_by_contract__cycle_end_date") }}
+
+      - name: cycle_start_date
+        description: |
+          {{ doc("rpt_payroll_pricing_and_billing_by_contract__cycle_start_date") }}
