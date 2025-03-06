@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_snowflake_public__information_schema
+    config:
+      group: data_platform
     description: |
       Data Owner: Elijah Evans, Analytics Engineering Team
 

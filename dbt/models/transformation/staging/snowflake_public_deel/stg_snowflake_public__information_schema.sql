@@ -12,7 +12,11 @@ with final as (
     select
         table_catalog as db,
         table_schema,
-        table_name
+        table_name,
+        table_type,
+        is_transient,
+        created,
+        last_altered
     from {{ source('analytics_information_schema', 'tables') }}
     where table_schema not in ('INFORMATION_SCHEMA')
 
@@ -21,7 +25,11 @@ with final as (
     select
         table_catalog as db,
         table_schema,
-        table_name
+        table_name,
+        table_type,
+        is_transient,
+        created,
+        last_altered
     from {{ source('transformation_information_schema', 'tables') }}
     where table_schema not in ('INFORMATION_SCHEMA')
 
@@ -30,7 +38,11 @@ with final as (
     select
         table_catalog as db,
         table_schema,
-        table_name
+        table_name,
+        table_type,
+        is_transient,
+        created,
+        last_altered
     from {{ source('raw_information_schema', 'tables') }}
     where table_schema not in ('INFORMATION_SCHEMA')
 )

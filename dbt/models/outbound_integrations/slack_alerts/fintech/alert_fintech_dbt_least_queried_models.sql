@@ -1,11 +1,18 @@
--- fintech_dbt_least_queried_models
+-- alert_fintech_dbt_least_queried_models
+
+{{ config(
+    materialized = 'view',
+    database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
+    schema = 'slack_alerts',
+    tags = ['slack_alerts'],
+) }}
 
 select
     db as database,
     table_schema,
     table_name,
     count(*) as query_count
-from analytics.data_internal.snowflake_table_usage
+from {{ ref('snowflake_table_usage') }}
 where
     table_schema in (
         'FINANCE', 'PAYMENTS', 'TREASURY',--mart

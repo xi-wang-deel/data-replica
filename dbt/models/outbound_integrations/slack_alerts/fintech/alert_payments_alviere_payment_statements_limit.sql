@@ -4,7 +4,7 @@
 -- and also make sure that the same record does not get sent into the alert twice
 
 {{ config(
-    materialized = 'table',
+    materialized = 'view',
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     schema = 'slack_alerts',
     tags = ['slack_alerts'],

@@ -336,7 +336,7 @@
     Check the <https://deel.cloud.looker.com/dashboards/2249?Financial+Account+ID=&Name=&Account+Type=&Account+Use=&Display+Name=&Provider=&Account+Status=Active&Quality+Control+Flag=&Opening+Date=not+null&Account+Deel+Group=&Is+Finance+Analytics+Tracked=Yes|Financial Account Balances Dashboard> for the complete list of errors    
     or use the link in the file below to access the Financial Account Balance Diff Dashboard
 
-  query_path: alert_queries/fintech/treasury_financial_account_quality_control_flag.sql
+  model: alert_treasury_financial_account_quality_control_flag
   slack_users_column: slack_user_id
 
 - name: fintech_integrity_freshness
@@ -346,7 +346,7 @@
   channel: C07RLCELSGG
   message: |
     <!here> The following model(s) exceed expected freshness. Please investigate.
-  query_path: alert_queries/fintech/fintech_integrity_freshness.sql
+  model: alert_fintech_integrity_freshness
 
 - name: fintech_dbt_worst_performers
   owner: finance
@@ -355,7 +355,7 @@
   channel: C07RLCELSGG
   message: |
     <!here> The following model(s) are the top 5 worst performing models.
-  query_path: alert_queries/fintech/fintech_dbt_worst_performers.sql
+  model: alert_fintech_dbt_worst_performers
 
 - name: fintech_dbt_unreferenced_models
   owner: finance
@@ -364,7 +364,7 @@
   channel: C07RLCELSGG
   message: |
     <!here> The following model(s) do not have any dbt references
-  query_path: alert_queries/fintech/fintech_dbt_unreferenced_models.sql
+  model: alert_fintech_dbt_unreferenced_models
 
 - name: fintech_dbt_least_queried_models
   owner: finance
@@ -373,7 +373,7 @@
   channel: C07RLCELSGG
   message: |
     <!here> The following model(s) are the top 10 least queried fintech models.
-  query_path: alert_queries/fintech/fintech_dbt_least_queried_models.sql
+  model: alert_fintech_dbt_least_queried_models
 
 - name: fintech_dbt_invoice_models_monitoring
   owner: finance
@@ -383,7 +383,7 @@
   message: |
     <!here> This performance of the invoice models for the past week, with comparisons
     agains the previous 2 weeks. 
-  query_path: alert_queries/fintech/fintech_invoice_models_monitoring.sql
+  model: alert_fintech_dbt_invoice_models_monitoring
 
 
 - name: treasury_last_financial_transaction
@@ -394,7 +394,7 @@
   message: |
     :bell: +5d Last Transaction: Please review these financial accounts:
 
-  query_path: alert_queries/fintech/treasury_last_financial_transaction.sql
+  model: alert_treasury_last_financial_transaction
   slack_users_column: slack_user_id
 
 - name: treasury_unreconciled_transactions
@@ -405,7 +405,7 @@
   message: |
     :bell: +75 Unreconciled Transactions: Please review these financial accounts:
 
-  query_path: alert_queries/fintech/treasury_unreconciled_transactions.sql
+  model: alert_treasury_unreconciled_transactions
   slack_users_column: slack_user_id
 
 - name: ltpd_overdue_backlog
