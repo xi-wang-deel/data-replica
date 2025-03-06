@@ -625,6 +625,7 @@ final as (
         base_organization.deel_it_activated_at,
         base_organization.is_skip_severance_deposit_enabled,
         base_organization.is_skip_sensitive_severance_deposit_enabled,
+        base_organization.first_eor_invoice_due_date,
 
         -- Timestamps - Integrations
         connected_integrations.min_not_deleted_integration_installed_at,

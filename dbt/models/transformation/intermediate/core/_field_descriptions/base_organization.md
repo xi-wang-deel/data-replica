@@ -468,3 +468,8 @@ Flags if an organization has a row with key = 'mandatory_overdue_fee' in the org
 {% docs base_organization__mandatory_overdue_fee_setting_created_at %}
 Creation date of the row with key = 'mandatory_overdue_fee' in the organization settings
 {% enddocs %}
+
+{% docs base_organization__first_eor_invoice_due_date %}
+Due date of the first EOR invoice for organization
+{% enddocs %}
+

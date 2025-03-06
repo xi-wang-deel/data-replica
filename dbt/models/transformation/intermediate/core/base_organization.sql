@@ -23,7 +23,8 @@ invoice_atts as (
         i.is_parent_invoice,
         i.paid_at,
         i.created_at,
-        i.due_date
+        i.due_date,
+        atts.product_category
     from base_invoices as i
         left join {{ ref('int_invoice_attributes') }} as atts
             on i.invoice_id = atts.invoice_id
@@ -62,7 +63,8 @@ first_date_for_organization_contracts_input as (
 first_date_for_organization_invoices_input as (
     select
         t.organization_id,
-        min(i.created_at) as first_invoice_date
+        min(i.created_at) as first_invoice_date,
+        min(iff(i.product_category = 'EOR', i.due_date, null)) as first_eor_invoice_due_date
     from
         {{ ref('base_team') }} as t
         inner join invoice_atts as i
@@ -82,7 +84,8 @@ first_date_for_organization as (
                 coalesce(fdoc.first_contract_date, '2999-12-31'),
                 coalesce(fdoi.first_invoice_date, '2999-12-31')
             )
-        ) as first_org_date
+        ) as first_org_date,
+        min(first_eor_invoice_due_date) as first_eor_invoice_due_date
     from
         {{ ref('base_team') }} as base_team
         left join first_date_for_organization_profiles_input as fdop
@@ -890,7 +893,8 @@ final as (
             else
                 org.insights_enabled_at
 
-        end as default_insights_enabled_at
+        end as default_insights_enabled_at,
+        first_eor_invoice_due_date
 
     from
         {{ ref('int_acquired_organizations_union') }} as org

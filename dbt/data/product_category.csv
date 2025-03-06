@@ -1,11 +1,7 @@
 contract_type,product_category
 milestones,null
 time_based,null
-ongoing_time_based,null
-pay_as_you_go_time_based,null
 commission,null
-payg_milestones,null
-payg_tasks,null
 unknown,null
 employee,null
 shield_msa,null
@@ -43,3 +39,8 @@ GP_DEPOSIT,Global Payroll
 GLOBAL_PAYROLL_FEES,Global Payroll
 US_PAYROLL_FUNDING_STATEMENT,US Payroll
 US_PAYROLL_FEE,US Payroll
+EOR_DEPOSIT,EOR
+payg_milestones,Contractor Payout
+ongoing_time_based,Contractor Payout
+payg_tasks,Contractor Payout
+pay_as_you_go_time_based,Contractor Payout

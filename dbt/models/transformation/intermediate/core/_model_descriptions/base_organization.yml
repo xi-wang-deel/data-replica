@@ -818,3 +818,7 @@ models:
       - name: mandatory_overdue_fee_setting_created_at
         description: |
           {{ doc("base_organization__mandatory_overdue_fee_setting_created_at") }}
+
+      - name: first_eor_invoice_due_date
+        description: |
+          {{ doc("base_organization__first_eor_invoice_due_date") }}

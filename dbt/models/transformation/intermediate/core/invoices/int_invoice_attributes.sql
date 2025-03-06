@@ -443,15 +443,11 @@ invoice_contract_type_attributes as (
         -- The list of contract_ids that supports current version of credit control dashboard in admin
         ))
         and (cs.is_contract_shielded or cs.contract_type not in (
-        -- We don not cover ICs, because technically we do not pay to ICs in advance if client didn't make a payment to us
+        -- We do not cover ICs, because technically we do not pay to ICs in advance if client didn't make a payment to us
         -- So, for now, we assume that there is no debt
             'milestones',
             'time_based',
-            'ongoing_time_based',
-            'pay_as_you_go_time_based',
             'commission',
-            'payg_milestones',
-            'payg_tasks',
             'shield_msa'
         )), true, false) as is_covered_by_credit_control,
         iff(
