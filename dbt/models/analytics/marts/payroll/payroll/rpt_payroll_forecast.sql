@@ -84,7 +84,7 @@ salary_change_log as (
 
 last_payment_currency as (
     select
-        method_client_ref as contract_oid,
+        beneficiary_id as contract_oid,
         execution_date,
         currency
     from {{ ref('fact_payment_requests') }}

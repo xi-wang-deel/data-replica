@@ -162,7 +162,7 @@ ps as (
         left join payment_requests as pr
             on
                 ps.payroll_event_external_id = pr.payroll_event_id
-                and ps.contract_oid = pr.method_client_ref
+                and ps.contract_oid = pr.beneficiary_id
         left join liabilities as l
             on
                 ps.payroll_event_external_id = l.payroll_event_id
