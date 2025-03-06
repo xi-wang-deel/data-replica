@@ -395,30 +395,69 @@ view: metrics_deelhr__bu_product_org_daily {
     description: "Boolean to mark whether the org has had a time off integration sync in the past 90 days"
   }
 
-  dimension: count_active_workers_eor {
+  dimension: eor_active_workers {
     type: number
-    sql: ${TABLE}.count_active_workers_eor ;;
-    description: "How many active eor workers the org has on date"
+    sql: ${TABLE}.eor_active_workers ;;
+    description: "# Active workers - eor"
   }
 
-  dimension: count_active_workers_gp {
+  dimension: gp_active_workers {
     type: number
-    sql: ${TABLE}.count_active_workers_gp;;
-    description: "How many active gp workers the org has on date"
+    sql: ${TABLE}.gp_active_workers;;
+    description: "# Active workers - gp"
   }
 
-  dimension: count_time_off_recipients_last_6_months_eor {
+  dimension: ic_active_workers {
+    type: number
+    sql: ${TABLE}.ic_active_workers ;;
+    description: "# Active workers - ic"
+  }
+
+  dimension: hris_active_workers {
+    type: number
+    sql: ${TABLE}.hris_active_workers;;
+    description: "# Active workers - hris"
+  }
+
+  dimension: peo_active_workers {
+    type: number
+    sql: ${TABLE}.peo_active_workers ;;
+    description: "# Active workers - peo"
+  }
+
+  dimension: time_off_recipients_last_6_months_eor {
     type: number
     sql: ${TABLE}.count_recipients_last_6_months_eor ;;
     group_label: "Deel HR Dimensions"
     description: "How many active eor workers in the org have at least 1 time off request in previous 6 months"
   }
 
-  dimension: count_time_off_recipients_last_6_months_gp {
+  dimension: time_off_recipients_last_6_months_gp {
     type: number
     sql: ${TABLE}.count_recipients_last_6_months_gp ;;
     group_label: "Deel HR Dimensions"
     description: "How many active gp workers in the org have at least 1 time off request in previous 6 months"
+  }
+
+  dimension: time_off_recipients_last_6_months_ic {
+    type: number
+    sql: ${TABLE}.count_recipients_last_6_months_ic ;;
+    group_label: "Deel HR Dimensions"
+    description: "How many active ic workers in the org have at least 1 time off request in previous 6 months"
+  }
+
+  dimension: time_off_recipients_last_6_months_hris {
+    type: number
+    sql: ${TABLE}.count_recipients_last_6_months_hris ;;
+    group_label: "Deel HR Dimensions"
+    description: "How many active hris workers in the org have at least 1 time off request in previous 6 months"
+  }
+
+  dimension: time_off_recipients_last_6_months_peo {
+    type: number
+    sql: ${TABLE}.count_recipients_last_6_months_peo ;;
+    group_label: "Deel HR Dimensions"
+    description: "How many active peo workers in the org have at least 1 time off request in previous 6 months"
   }
 
   dimension: count_demographic_fields_enabled_to_date {
@@ -516,7 +555,7 @@ view: metrics_deelhr__bu_product_org_daily {
     type: number
     group_label: "Deel HR Dimensions"
     sql: ${TABLE}.count_active_workers ;;
-    description: "Count of hris profiles with at least 1 active contract."
+    description: "# Active workers - total"
   }
 
   dimension: is_org_chart_enabled {
