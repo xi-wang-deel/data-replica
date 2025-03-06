@@ -458,7 +458,7 @@
   channel: U07SZJJF3NG # User ID for Nicole Flaherty, CSM for SkySystems
   message: |
     Here is the bi-weekly SkySystems report on PAYG IC_WORK invoices and Time Tracked per Contract.
-  query_path: alert_skysystems_ic_work_time_tracked
+  model: alert_skysystems_ic_work_time_tracked
 
 - name: ddd_insights_global_monthly_worker_spend_report
   owner: data_platform
@@ -467,7 +467,7 @@
   channel: U063ARWL4P7 # User ID for Barbara MacDonald, CSM for Insight Global
   message: |
     Here is the Insight Global Worker Spend monthly report for the last completed month.
-  query_path: alert_insights_global_monthly_worker_spend_report
+  model: alert_insights_global_monthly_worker_spend_report
 
 - name: ddd_legalsoft_ic_withdrawal_fees
   owner: data_platform
