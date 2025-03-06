@@ -1567,6 +1567,7 @@ explore: fact_invoices {
 
 explore: organization {
   from: dim_organization
+  view_label: "» Organization"
 
   join: organization_onboarding_info {
     from: dim_organization_onboarding_info

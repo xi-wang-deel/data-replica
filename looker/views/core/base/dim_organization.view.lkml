@@ -1754,25 +1754,32 @@ view: dim_organization {
     description: "To indicate if EOR contract onboarding is blocked for organization"
   }
 
-    dimension: is_increasing_eor_spending_blocked {
+  dimension: is_increasing_eor_spending_blocked {
     group_label: "2) Organization Booleans"
     type: yesno
     sql: ${TABLE}."IS_INCREASING_EOR_SPENDING_BLOCKED" ;;
     description: "To indicate if adding new EOR expenses and salary increase are blocked for organization"
   }
 
-    dimension: is_gp_deposit_refunds_blocked {
+  dimension: is_gp_deposit_refunds_blocked {
     group_label: "2) Organization Booleans"
     type: yesno
     sql: ${TABLE}."IS_GP_DEPOSIT_REFUNDS_BLOCKED" ;;
     description: "To indicate if GP deposit refunds are blocked for organization"
   }
 
-    dimension: collections_handover_reason {
+  dimension: collections_handover_reason {
     group_label: "1) Organization Dimensions"
     type: string
     sql: ${TABLE}."COLLECTIONS_HANDOVER_REASON" ;;
     description: "Reason of debt handover from CS team to Credit Control team"
+  }
+
+  dimension: has_mandatory_overdue_fee {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: ${TABLE}.has_mandatory_overdue_fee ;;
+    description: "Indicates if, currently, payment of overdue fee invoices are mandatory for the organization during the payment flow"
   }
 
 #}
@@ -2277,6 +2284,20 @@ view: dim_organization {
       year
     ]
     sql: CAST(${TABLE}.onboarding_completed_at AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: mandatory_overdue_fee_setting_created {
+    description: "Timesteamp when the mandatory payment of overdue fee invoices was last enforced for the organization"
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.mandatory_overdue_fee_setting_created_at ;;
   }
 #}
 
