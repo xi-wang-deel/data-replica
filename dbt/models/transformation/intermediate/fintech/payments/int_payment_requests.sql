@@ -38,7 +38,15 @@ with payment_request_parts as (
 ),
 
 payment_requests as (
-    select *
+    select
+        *,
+        case
+            when payout_type in ('EOR_LIABILITIES', 'EOR_BENEFITS', 'GP_BENEFITS', 'GP_LIABILITIES', 'CORPORATE_LIABILITIES')
+                then 'THIRD_PARTY_V1'
+            when payout_type in ('FUNDING', 'VENDOR')
+                then null
+            else split_part(payout_type, '_', 1)
+        end as product
     from {{ ref('stg_deel_payments__payment_requests') }}
 ),
 
@@ -138,7 +146,7 @@ final as (
         pp.legal_entity_name,
         b.beneficiary_name,
         prs.purpose_code,
-        prs.payout_type as product,
+        prs.product,
         prs.status,
         prs.source_country as employment_country,
         m.beneficiary_bank_name,
