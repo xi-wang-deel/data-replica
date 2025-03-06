@@ -122,6 +122,42 @@ view: +dim_deel_engage_companies {
     description: "The average number of days from engage enabled to the first career assignment"
   }
 
+  measure: avg_days_worker_to_assignment {
+    label: "Avg Days Worker to Assignment"
+    type: average
+    sql: ${TABLE}.days_worker_to_assignment ;;
+    value_format: "0.#"
+    filters: [days_worker_to_assignment: ">0"]
+    description: "The average number of days between the first active worker and first assignment"
+  }
+
+  measure: avg_days_enabled_to_worker {
+    label: "Avg Days Enabled to Worker"
+    type: average
+    sql: ${TABLE}.days_enabled_to_worker ;;
+    value_format: "0.#"
+    filters: [days_enabled_to_worker: ">0"]
+    description: "The average number of days between engage enabled and the first activated worker"
+  }
+
+  measure: avg_days_start_to_enabled {
+    label: "Avg Days Start to Enabled"
+    type: average
+    sql: ${TABLE}.days_start_to_enabled ;;
+    value_format: "0.#"
+    filters: [days_start_to_enabled: ">0"]
+    description: "The average number of days between the product start date and engage enabled date"
+  }
+
+  measure: avg_days_signed_to_start {
+    label: "Avg Days Signed to Start"
+    type: average
+    sql: ${TABLE}.days_signed_to_start ;;
+    value_format: "0.#"
+    filters: [days_signed_to_start: ">0"]
+    description: "The average number of days between the order form signed date and the product start date"
+  }
+
 #}
 
 

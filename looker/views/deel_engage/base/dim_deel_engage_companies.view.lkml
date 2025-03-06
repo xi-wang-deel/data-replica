@@ -313,6 +313,30 @@ view: dim_deel_engage_companies {
     description: "The number of days from engage enabled to the first career assignment"
   }
 
+  dimension: days_signed_to_start {
+    type: number
+    sql: ${TABLE}.days_signed_to_start ;;
+    description: "The days between the order form signed date and the order form product start date"
+  }
+
+  dimension: days_start_to_enabled {
+    type: number
+    sql: ${TABLE}.days_start_to_enabled ;;
+    description: "The days between the order form product start date and the engage enabled date"
+  }
+
+  dimension: days_enabled_to_worker {
+    type: number
+    sql: ${TABLE}.days_enabled_to_worker ;;
+    description: "The days between the day the organization was enabled and the first active worker"
+  }
+
+  dimension: days_worker_to_assignment {
+    type: number
+    sql: ${TABLE}.days_worker_to_assignment ;;
+    description: "The days between the first worker made active and the first assignment"
+  }
+
   dimension_group: signed_date {
     group_label: "OF Signed At Timestamp"
     type: time

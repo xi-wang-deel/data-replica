@@ -357,3 +357,50 @@ explore: dim_deel_engage_cs_onboarding_organizations {
     sql_on: ${dim_deel_engage_cs_onboarding_organizations.organization_id} = ${dim_organization.organization_id} ;;
   }
 }
+
+
+explore: fact_deel_engage_ats_applications {
+  label: "Deel Engage ATS"
+  view_label: "Applications"
+
+  join: dim_deel_engage_ats_job_postings {
+    view_label: "Job Postings"
+    from: fact_deel_engage_ats_applications
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_deel_engage_ats_applications.job_id} = ${dim_deel_engage_ats_job_postings.job_id} ;;
+  }
+
+  join: dim_deel_engage_ats_jobs {
+    view_label: "Jobs"
+    from: fact_deel_engage_ats_applications
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${fact_deel_engage_ats_applications.job_id} = ${dim_deel_engage_ats_jobs.job_id} ;;
+  }
+
+  join: dim_deel_engage_ats_interview_plans {
+    view_label: "Interview Plans"
+    from: dim_deel_engage_ats_jobs
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_deel_engage_ats_jobs.job_id} = ${dim_deel_engage_ats_interview_plans.job_id} ;;
+  }
+
+  join: dim_deel_engage_ats_organizations {
+    view_label: "ATS Organizations"
+    from: dim_deel_engage_ats_jobs
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${dim_deel_engage_ats_jobs.organization_id } = ${dim_deel_engage_ats_organizations.job_id} ;;
+  }
+
+  join: dim_deel_engage_ats_locations {
+    view_label: "Locations"
+    from: dim_deel_engage_ats_locations
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${dim_deel_engage_ats_locations.organization_id} = ${dim_deel_engage_ats_organizations.organization_id} ;;
+  }
+
+}
