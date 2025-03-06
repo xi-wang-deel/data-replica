@@ -78,9 +78,9 @@ class BaseApiHook(BaseHook):
                     data = resolve_nested_key(json_response, data_keypath)
                     if kwargs.get("actual_data_keypath"):
                         actual_data = resolve_nested_key(json_response, kwargs.get("actual_data_keypath"))
-                        num_rows = len(actual_data)
+                        num_rows = len(actual_data) if actual_data else 0
                     else:
-                        num_rows = len(data)
+                        num_rows = len(data) if data else 0
                 elif output_type == "text":
                     data, data_copy = itertools.tee(response.iter_lines(decode_unicode=True))
                     num_rows = sum(1 for _ in data_copy)
