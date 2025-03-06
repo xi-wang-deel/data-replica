@@ -17,7 +17,9 @@ with submissions as ( -- first form submission on growth pages per user
         event_label,
         event_at as form_submitted_at
     from {{ ref('int_hubspot_form_submission_events') }}
-    where page_path in ('employee-salary-calculator-redesign', 'misclassification-quiz')
+    where
+        page_path in ('employee-salary-calculator-redesign', 'misclassification-quiz')
+        and page_url not like '%localhost%'
     qualify row_number() over (partition by hubspot_id order by event_at) = 1
 
 ),
@@ -30,7 +32,7 @@ contacts as (  -- users
         first_url as first_url_visited,
         last_url as last_url_visited
     from {{ ref('stg_hubspot_deel__contacts') }}
-    where email not like '%deel.com%' -- exclude internal emails
+    where not email like any ('%deel.com%', '%deel.wtf%') -- exclude internal and test emails
 
 ),
 
