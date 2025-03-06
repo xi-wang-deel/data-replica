@@ -648,6 +648,14 @@ explore: deel_hr {
     sql_on: ${dim_hris_job_requests.organization_id} = ${deel_hr.organization_id} ;;
   }
 
+  join: dim_dynamic_groups {
+
+    view_label: "Dynamic Groups"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_dynamic_groups.organization_id} = ${deel_hr.organization_id} ;;
+  }
+
   join: fact_hiring_salary_insight_reports {
 
     view_label: "Hiring Salary Insight Reports"
