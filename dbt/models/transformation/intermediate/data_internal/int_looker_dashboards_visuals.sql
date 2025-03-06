@@ -1,4 +1,4 @@
--- int_looker_dashboard_visuals.sql
+-- int_looker_dashboards_visuals.sql
 
 {{ config(
     materialized = 'table',
@@ -26,9 +26,8 @@ dashboards as (
 ),
 
 dashboards_elements as ( --filters only visualizations elements in a dash
-    select
-        *,
-        result_maker_query_id + 1 as result_maker_query_id_plus_1
+    select *
+    -- result_maker_query_id) + 1 as result_maker_query_id_plus_1  
     from {{ ref('base_looker__dashboard_elements') }}
     where element_type = 'vis'
 ),
@@ -73,8 +72,8 @@ final as (
         d.dashboard_slug,
         de.dashboard_element_id,
         de.look_id,
-        iff(lh.query_id is not null, de.result_maker_query_id, de.result_maker_query_id_plus_1) as result_maker_query_id,
-        coalesce(lh.query_id, lh2.query_id) as query_id,
+        iff(lh.query_id is not null, de.result_maker_query_id::string, null) as result_maker_query_id,
+        lh.query_id as query_id,
 
 
         -- strings
@@ -99,7 +98,7 @@ final as (
 
         -- timestamps
         de._fivetran_synced,
-        coalesce(lh.history_created_date, lh2.history_created_date) as query_created_date,
+        lh.history_created_date as query_created_date,
 
         -- Semi-structured Data
         de.element_fields as query_fields,
@@ -117,11 +116,11 @@ final as (
         left join looker_users as u
             on f.folder_creator_id = u.user_id
         left join query_history as lh
-            on de.result_maker_query_id = lh.query_id
-        left join query_history as lh2
-            on
-                de.result_maker_query_id_plus_1 = lh2.query_id
-                and lh.query_id is null
+            on de.result_maker_query_id::string = lh.query_id::string
+--  left join query_history as lh2 
+--     on
+--        de.result_maker_query_id_plus_1::string = lh2.query_id::string
+--       and lh.query_id is null
 
 )
 

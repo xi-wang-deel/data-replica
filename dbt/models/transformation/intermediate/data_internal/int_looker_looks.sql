@@ -83,7 +83,7 @@ final as (
         left join looker_users as u
             on f.folder_creator_id = u.user_id
         left join query_history as lh
-            on l.query_id = lh.query_id
+            on l.query_id::string = lh.query_id::string
 
 )
 
