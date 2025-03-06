@@ -708,7 +708,7 @@ hr__count_dashboard_usage_30d as (
                 events.event_at::date as event_date
             from {{ ref('int_amplitude_events') }} as events
                 left join {{ ref('stg_deel_public__organizations') }} as org
-                    on org.organization_uuid = events.organization_uuid
+                    on events.organization_uuid = org.organization_uuid
             where
                 ((
                     contains(lower(events.page_url), 'analytics')
@@ -1298,7 +1298,7 @@ temp_hr__count_dashboard_usage as (
                 events.event_at::date as event_date
             from {{ ref('int_amplitude_events') }} as events
                 left join {{ ref('stg_deel_public__organizations') }} as org
-                    on events.organization_uuid = org.organization_uuid
+                    on org.organization_uuid = events.organization_uuid
             where
                 ((
                     contains(lower(events.page_url), 'analytics')
@@ -1508,7 +1508,7 @@ hr__count_org_structure_usage_30d as (
                     ht.hris_team_id::varchar as event_id
                 from {{ ref('stg_deel_public__hris_org_structures') }} as hos
                     inner join {{ ref('stg_deel_public__hris_teams') }} as ht
-                        on ht.hris_org_structure_id = hos.hris_org_structure_id
+                        on hos.hris_org_structure_id = ht.hris_org_structure_id
                 where hos.org_structure_type != 'DEPARTMENT'
 
                 union all
@@ -1530,7 +1530,7 @@ hr__count_org_structure_usage_30d as (
                     ht.hris_team_id::varchar as event_id
                 from {{ ref('stg_deel_public__hris_org_structures') }} as hos
                     inner join {{ ref('stg_deel_public__hris_teams') }} as ht
-                        on ht.hris_org_structure_id = hos.hris_org_structure_id
+                        on hos.hris_org_structure_id = ht.hris_org_structure_id
                 where ht.created_at::date != ht.updated_at::date
 
                 union all
@@ -1636,6 +1636,27 @@ hr__count_activation_list_completed_steps as (
                 and coalesce(steps.completed_at, enabled_orgs.deel_hr_onboarding_completed_date) <= org.reporting_date::date
     where
         products.product_slug = 'hris_activation_list'
+    group by all
+),
+
+hr__time_tracking_usage_30d as (
+    select
+        org.reporting_date::date as start_date,
+        org.reporting_date::date as end_date,
+        org.organization_id,
+        'hr' as feature_category,
+        'deel_hr_time_tracking' as feature_name,
+        'count_time_tracking_shifts_submitted_30d' as metric_name,
+        count(tt.shift_id) as metric_result
+    from {{ ref('int_deel_time_tracking_new') }} as tt
+        left join {{ ref('int_legal_entity') }} as le
+            on
+                tt.contract_legal_entity_id = le.legal_entity_id
+        inner join daily_organization_spine as org
+            on
+                org.organization_id = le.organization_id
+                and tt.shift_created_at::date between org.reporting_date::date - 30 and org.reporting_date::date
+    where tt.shift_id is not null
     group by all
 ),
 
@@ -1925,6 +1946,10 @@ organization_feature_union as ( -- Union all organization feature CTE's into one
     union all
     select *
     from hr__count_activation_list_completed_steps
+
+    union all
+    select *
+    from hr__time_tracking_usage_30d
 
 ),
 

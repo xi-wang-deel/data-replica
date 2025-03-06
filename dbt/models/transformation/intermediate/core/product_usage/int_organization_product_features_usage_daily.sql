@@ -2907,6 +2907,33 @@ hr__deel_hr_org_chart_adoption__cte1 as (
     group by all
 ),
 
+hr__deel_hr_time_tracking_usage__cte1 as (
+    select
+        acc.date,
+        acc.organization_id,
+        'hr' as feature_category,
+        'deel_hr_time_tracking' as feature_name,
+        'count_time_tracking_shifts_submitted_30d' as input_metric_1_name,
+        'orgs_active' as input_metric_2_name,
+        'count_time_tracking_shifts_submitted_30d' as output_metric_name,
+        coalesce(iofd.metric_result, 0) as input_metric_1,
+        1::integer as input_metric_2,
+        round(input_metric_1 / nullif(input_metric_2, 0), 2) as output_metric,
+        case
+            when output_metric > 0 then 'adopted'
+            else 'no_adoption'
+        end as adoption_status,
+        coalesce(adoption_status = 'adopted', false) as is_adopted
+    from active_contract_counts as acc
+        left join {{ ref('int_organization_features_daily') }} as iofd
+            on
+                acc.organization_id = iofd.organization_id
+                and acc.date = iofd.reporting_date
+                and iofd.feature_name = 'deel_hr_time_tracking'
+    where acc.total_contracts_active > 0
+    group by all
+),
+
 feature_metric_union as (
 
     select *
@@ -3367,6 +3394,12 @@ feature_metric_union as (
 
     select *
     from hr__deel_hr_org_chart_adoption__cte1
+
+    union all
+
+    select *
+    from hr__deel_hr_time_tracking_usage__cte1
+
 ),
 
 final as ( -- Join daily_contract_spine to the contract features union cte

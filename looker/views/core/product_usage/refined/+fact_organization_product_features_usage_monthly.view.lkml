@@ -83,6 +83,7 @@ view: +fact_organization_product_features_usage_monthly {
     allowed_value: {label: "Feature: Deel HR Org Structure and Worker Relationships Adoption" value: "deel_hr_org_structure_adoption"}
     allowed_value: {label: "Feature: Deel HR Time Off" value: "deel_hr_time_off"}
     allowed_value: {label: "Feature: Deel HR Time Off usage" value: "deel_hr_time_off_usage"}
+    allowed_value: {label: "Feature: Deel HR Time Tracking usage" value: "deel_hr_time_tracking"}
     allowed_value: {label: "Feature: Deel HR Workflows Engagement" value: "deel_hr_workflows_engagement"}
     allowed_value: {label: "Feature: Deel HR Workflows Adoption" value: "deel_hr_workflows_adoption"}
     allowed_value: {label: "Feature: Deel HR Features Discovery" value: "deel_hr_features_discovery"}
@@ -218,6 +219,7 @@ view: +fact_organization_product_features_usage_monthly {
           when ${feature_name} = 'deel_hr_org_structure_adoption' then 'Feature: Deel HR Org Structure and Worker Relationships Adoption'
           when ${feature_name} = 'deel_hr_time_off' then 'Feature: Deel HR Time Off'
           when ${feature_name} = 'deel_hr_time_off_usage' then 'Feature: Deel HR Time Off usage'
+          when ${feature_name} = 'deel_hr_time_tracking' then 'Feature: Deel HR Time Tracking usage'
           when ${feature_name} = 'deel_hr_workflows_engagement' then 'Feature: Deel HR Workflows Engagement'
           when ${feature_name} = 'deel_hr_workflows_adoption' then 'Feature: Deel HR Workflows Adoption'
           when ${feature_name} = 'deel_hr_features_discovery' then 'Feature: Deel HR Features Discovery'
@@ -367,6 +369,7 @@ view: +fact_organization_product_features_usage_monthly {
           when ${output_metric_name} = 'is_org_deel_engage_enabled' then 'Is Org deel engage enabled'
           when ${output_metric_name} = 'count_deel_engage_assignments_last_90_days' then 'Count deel engage assignments last 90 days'
           when ${output_metric_name} = 'pct_active_ic_contracts_with_health_insurance' then '% Active IC contracts with health insurance'
+          when ${output_metric_name} = 'count_time_tracking_shifts_submitted_30d' then 'Count of time tracking shifts submitted last 30 days'
           else ${output_metric_name}
         end ;;
     description: "Clean version of an output metric name."
