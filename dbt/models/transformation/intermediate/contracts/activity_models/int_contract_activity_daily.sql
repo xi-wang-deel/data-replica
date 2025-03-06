@@ -186,8 +186,8 @@ final as (
         c.contract_oid,
         c.contract_id,
         contracts.client_profile_id,
-        contracts.client_legal_entity_id,
-        contracts.contract_owning_legal_entity_id,
+        client_entity.client_legal_entity_id,
+        owning_entity.contract_owning_legal_entity_id,
         contracts.worker_profile_id,
         contracts.organization_id,
         contracts.team_id,
@@ -203,8 +203,8 @@ final as (
         contracts.job_title_name,
         contracts.contract_country,
         contracts.contract_state,
-        contracts.client_legal_entity_country,
-        contracts.contract_owning_legal_entity_country,
+        client_entity.client_legal_entity_country,
+        owning_entity.contract_owning_legal_entity_country,
         country.deel_region as contract_owning_legal_entity_deel_region,
         contracts.employment_country,
         contracts.employment_state_final,
@@ -369,13 +369,21 @@ final as (
             on d.date between date(c.custom_start_date) and date(c.custom_end_date)
         inner join {{ ref('int_contracts') }} as contracts
             on c.contract_oid = contracts.contract_oid
+        left join {{ ref('int_contract_legal_entity_scd') }} as owning_entity
+            on
+                c.contract_id = owning_entity.contract_id
+                and d.date between owning_entity.effective_from and owning_entity.effective_to
+        left join {{ ref('int_contract_client_entity_scd') }} as client_entity
+            on
+                c.contract_id = client_entity.contract_id
+                and d.date between client_entity.effective_from and client_entity.effective_to
         left join employment_terms as emp_terms
             on
                 c.contract_id = emp_terms.contract_id
                 and d.date between date(emp_terms.effective_from) and coalesce(date(emp_terms.effective_to), current_date)
         -- Joins to the staging layer
         left join {{ ref('stg_seeds_countries') }} as country
-            on contracts.contract_owning_legal_entity_country = country.alpha_2
+            on owning_entity.contract_owning_legal_entity_country = country.alpha_2
 
         left join {{ ref('stg_deel_public__eor_contracts') }} as ec
             on c.contract_id = ec.contract_id
