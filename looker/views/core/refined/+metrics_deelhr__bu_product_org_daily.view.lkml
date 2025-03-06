@@ -406,91 +406,91 @@ measure: count_organizations_time_off_adopted_eor_gp_on_date {
   filters: [is_time_off_adopted_eor_gp: "Yes"]
   }
 
-measure: active_workers {
+measure: total_active_workers {
   group_label: "Deel HR Measures"
   description: "# Active workers - Total"
   type: sum
   sql: ${count_active_workers} ;;
 }
 
-measure: eor_active_workers {
+measure: total_eor_active_workers {
   group_label: "Deel HR Measures"
   description: "# Active workers - EOR"
   type: sum
   sql: ${eor_active_workers} ;;
 }
 
-measure: gp_active_workers {
+measure: total_gp_active_workers {
   group_label: "Deel HR Measures"
   description: "# Active workers - GP"
   type: sum
   sql: ${gp_active_workers} ;;
 }
 
-measure: eor_gp_active_workers {
+measure: total_eor_gp_active_workers {
   group_label: "Deel HR Measures"
   description: "# Active workers - EOR+GP"
   type: sum
   sql: ${eor_gp_active_workers} ;;
 }
 
-measure: ic_active_workers {
+measure: total_ic_active_workers {
   group_label: "Deel HR Measures"
   description: "# Active workers - IC"
   type: sum
   sql: ${ic_active_workers} ;;
 }
 
-measure: hris_active_workers {
+measure: total_hris_active_workers {
   group_label: "Deel HR Measures"
   description: "# Active workers - HRIS"
   type: sum
   sql: ${hris_active_workers} ;;
 }
 
-measure: peo_active_workers {
+measure: total_peo_active_workers {
   group_label: "Deel HR Measures"
   description: "# Active workers - PEO"
   type: sum
   sql: ${peo_active_workers} ;;
 }
 
-measure: time_off_recipients_last_6_months_eor {
+measure: total_time_off_recipients_last_6_months_eor {
   description: "Number of EOR workers with Time Off requests in the previous 6 months"
   type: sum
   sql: ${time_off_recipients_last_6_months_eor} ;;
   group_label: "Time Off"
 }
 
-measure: time_off_recipients_last_6_months_gp {
+measure: total_time_off_recipients_last_6_months_gp {
   description: "Number of GP workers with Time Off requests in the previous 6 months"
   type: sum
   sql: ${time_off_recipients_last_6_months_gp} ;;
   group_label: "Time Off"
 }
 
-measure: time_off_recipients_last_6_months_eor_gp {
+measure: total_time_off_recipients_last_6_months_eor_gp {
   description: "Number of EOR/GP workers with Time Off requests in the previous 6 months"
   type: sum
   sql: ${time_off_recipients_last_6_months_eor_gp} ;;
   group_label: "Time Off"
 }
 
-measure: time_off_recipients_last_6_months_ic {
+measure: total_time_off_recipients_last_6_months_ic {
   description: "Number of IC workers with Time Off requests in the previous 6 months"
   type: sum
   sql: ${time_off_recipients_last_6_months_ic} ;;
   group_label: "Time Off"
 }
 
-measure: time_off_recipients_last_6_months_hris {
+measure: total_time_off_recipients_last_6_months_hris {
   description: "Number of HRIS workers with Time Off requests in the previous 6 months"
   type: sum
   sql: ${time_off_recipients_last_6_months_hris} ;;
   group_label: "Time Off"
 }
 
-measure: time_off_recipients_last_6_months_peo {
+measure: total_time_off_recipients_last_6_months_peo {
   description: "Number of PEO workers with Time Off requests in the previous 6 months"
   type: sum
   sql: ${time_off_recipients_last_6_months_peo} ;;
