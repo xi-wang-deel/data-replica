@@ -56,12 +56,6 @@ explore: reconciliation_contractor_payins {
   view_label: "» Contractor Payins Reconciliation"
 }
 
-explore: reconciliation_contractor_balance {
-  description: "This table reconciles contractor balance data with NetSuite transaction lines. Providing daily balance detail by profiles."
-  label: "NetSuite | Contractor Balance Reconciliation"
-  view_label: "» Contractor Balance Reconciliation"
-}
-
 
 # VALUE FORMATS
 
