@@ -1,0 +1,7 @@
+version: 2
+
+sources:
+  - name: security_monitoring
+    database: raw
+    tables:
+      - name: admin_account_usage_query_history_archive

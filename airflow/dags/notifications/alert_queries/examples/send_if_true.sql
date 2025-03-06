@@ -1,1 +1,0 @@
-SELECT True AS value

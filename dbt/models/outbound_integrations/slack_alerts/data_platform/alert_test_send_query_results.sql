@@ -1,4 +1,12 @@
--- test with the slack ids of Monika Pavlova and Martin Wanjiru
+-- alert_test_send_query_results.sql
+
+{{ config(
+    materialized = 'view',
+    database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
+    schema = 'slack_alerts',
+    tags = ['slack_alerts'],
+) }}
+
 with base as (
     select
         'U06R38CLCP7' as slack_user_id,

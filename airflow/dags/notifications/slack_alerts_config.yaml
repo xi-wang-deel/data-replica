@@ -4,9 +4,18 @@
   schedule_interval: '@weekly'
   channel: U0665F70PL0
   message: 'OMG! Okay, its happening, everybody stay calm!'
-  query_path: alert_queries/examples/send_query_results.sql
+  model: alert_test_send_query_results
   slack_users_column: slack_user_id
   slack_users_column_type: array
+
+- name: test_send_query_results_dm
+  owner: data_platform
+  type: send_query_results_dm
+  schedule_interval: '@weekly'
+  channel: None
+  message: This is a test
+  model: alert_test_send_query_results_dm
+  slack_users_column: slack_user_id
 
 - name: test_send_if_true
   owner: data_platform
@@ -17,7 +26,7 @@
     OMG! Okay, its happening, everybody stay calm!
     What's the procedure?
     Everybody stay calm!
-  query_path: alert_queries/examples/send_if_true.sql
+  model: alert_test_send_if_true
 
 - name: test_query_output_to_message
   owner: data_platform
@@ -25,7 +34,7 @@
   schedule_interval: '@weekly'
   channel: C06E8Q1SF1R
   message: ''
-  query_path: alert_queries/examples/query_output_to_message.sql
+  model: alert_test_query_output_to_message
 
 - name: gp_missing_price
   owner: data_platform
@@ -227,15 +236,6 @@
     
   model: alert_looker_content_validation_errors_weekly_report
 
-- name: test_send_query_results_dm
-  owner: data_platform
-  type: send_query_results_dm
-  schedule_interval: '@weekly'
-  channel: None
-  message: This is a test
-  query_path: alert_queries/examples/send_query_results_dm.sql
-  slack_users_column: slack_user_id
-
 - name: zendesk_unused_macros_cleanup
   owner: ops
   type: send_query_results
@@ -265,7 +265,7 @@
   channel: C06FPFFQKS9
   message: 'Yesterday, following people used high end roles:'
   slack_users_column: slack_user_id
-  query_path: alert_queries/data_platform/snowflake_security/snowflake_admin_usage.sql
+  model: alert_snowflake_admin_usage
 
 - name: test_snowflake_warehouse_change
   owner: data_platform
@@ -284,7 +284,7 @@
   channel: C06FPFFQKS9
   message: 'Yesterday, following people used ALTER WAREHOUSE queries:'
   slack_users_column: slack_user_id
-  query_path: alert_queries/data_platform/snowflake_security/snowflake_warehouse_alter.sql
+  model: alert_snowflake_warehouse_alter
 
 - name: snowflake_crud_usage
   owner: data_platform
@@ -293,7 +293,7 @@
   channel: C06FPFFQKS9
   message: 'Yesterday, following people used key CRUD statements:'
   slack_users_column: slack_user_id
-  query_path: alert_queries/data_platform/snowflake_security/snowflake_crud_usage.sql
+  model: alert_snowflake_crud_usage
 
 - name: no_compliance_issue_for_country_ever
   owner: ops
@@ -458,7 +458,7 @@
   channel: U07SZJJF3NG # User ID for Nicole Flaherty, CSM for SkySystems
   message: |
     Here is the bi-weekly SkySystems report on PAYG IC_WORK invoices and Time Tracked per Contract.
-  query_path: alert_queries/customer_analytics/skysystems_ic_work_time_tracked.sql
+  query_path: alert_skysystems_ic_work_time_tracked
 
 - name: ddd_insights_global_monthly_worker_spend_report
   owner: data_platform
@@ -467,7 +467,7 @@
   channel: U063ARWL4P7 # User ID for Barbara MacDonald, CSM for Insight Global
   message: |
     Here is the Insight Global Worker Spend monthly report for the last completed month.
-  query_path: alert_queries/customer_analytics/insights_global_monthly_worker_spend_report.sql
+  query_path: alert_insights_global_monthly_worker_spend_report
 
 - name: ddd_legalsoft_ic_withdrawal_fees
   owner: data_platform
