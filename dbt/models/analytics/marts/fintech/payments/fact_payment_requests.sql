@@ -42,6 +42,7 @@ select
     automation_result_name,
     automation_result_reason,
     automation_result::text as automation_result,
+    automation_result_error_code,
 
     -- Numerics
     amount,

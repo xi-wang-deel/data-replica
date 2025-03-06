@@ -47,3 +47,8 @@ models:
       - name: updated_at
         description: |
           {{ doc("stg_deel_payments__payment_automations__updated_at") }}
+
+      - name: automation_result_error_code
+        description: |
+          {{ doc("stg_deel_payments__automation_result_error_code") }}
+

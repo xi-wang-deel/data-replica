@@ -380,6 +380,13 @@ view: fact_payment_requests {
     description: "Returned result reason from request automation"
   }
 
+  dimension: automation_result_error_code {
+    type: string
+    sql: ${TABLE}."AUTOMATION_RESULT_ERROR_CODE" ;;
+    group_label: "Automation details"
+    description: "Returned result error code from request automation"
+  }
+
   dimension: automation_result {
     type: string
     sql: ${TABLE}."AUTOMATION_RESULT" ;;

@@ -275,3 +275,8 @@ models:
       - name: is_earned_wage_access
         description: |
           {{ doc("int_payment_requests__is_earned_wage_access") }}
+
+      - name: automation_result_error_code
+        description: |
+          {{ doc("stg_deel_payments__automation_result_error_code") }}
+

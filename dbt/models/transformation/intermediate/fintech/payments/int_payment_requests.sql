@@ -18,6 +18,7 @@ with payment_request_parts as (
         pa.automation_result_message,
         pa.automation_result_name,
         pa.automation_result_reason,
+        pa.automation_result_error_code,
         p.method_uuid,
         pa.result as automation_result,
         pa.payment_id is not null as is_automation_triggered,
@@ -162,6 +163,7 @@ final as (
         prp.automation_result_name,
         prp.automation_result_reason,
         prp.automation_result,
+        prp.automation_result_error_code,
 
         -- Numerics
         prs.amount,

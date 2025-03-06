@@ -455,8 +455,8 @@ explore: overdue_invoices {
     view_label: "Blocked EOR Payments"
     relationship: one_to_many
     sql_on: ${dim_contracts.contract_oid} = ${fact_payment_requests.beneficiary_id}
-        and ${fact_payment_requests.automation_result_message} = 'Payment blocked by credit control'
-        and ${fact_payment_requests.product} like 'EOR%'
+        and (${fact_payment_requests.automation_result_error_code} = 'payout_blocked_by_credit_control' or ${fact_payment_requests.automation_result_message} = 'Payment blocked by credit control')
+        and ${fact_payment_requests.product} = 'EOR'
         and ${fact_payment_requests.payout_type} not like '%PENNY_TEST%';;
     fields: [
       fact_payment_requests.execution_date,
@@ -472,7 +472,7 @@ explore: overdue_invoices {
     view_label: "EOR Payment Requests"
     relationship: one_to_many
     sql_on: ${dim_contracts.contract_oid} = ${payment_requests.beneficiary_id}
-        and ${payment_requests.product} like 'EOR%'
+        and ${payment_requests.product} = 'EOR'
         and ${payment_requests.payout_type} not like '%PENNY_TEST%';;
   }
   join: credit_control_tags {

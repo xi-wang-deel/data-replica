@@ -18,6 +18,7 @@ with final as (
         result['message']::string as automation_result_message,
         result['name']::string as automation_result_name,
         result['reason']::string as automation_result_reason,
+        result['err']['code']::string as automation_result_error_code,
         -- Numerics
 
         -- Booleans
@@ -27,9 +28,9 @@ with final as (
         initiation_date,
         -- Timestamps
         created_at,
-        updated_at
+        updated_at,
         -- Semi-structured data
-            as result
+        result
     from {{ source('deel_payments', 'payment_automations') }}
     where
         _fivetran_deleted = false

@@ -17,6 +17,11 @@ view: +dim_child_invoices {
   #---MEASURES---#
   ##################
 
-
+  measure: sum_amount_usd {
+    type: sum
+    value_format_name: usd
+    sql: ${amount_usd} ;;
+    description: "Sum of invoice amount in USD"
+  }
 
 }

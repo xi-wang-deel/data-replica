@@ -35,3 +35,8 @@ date when payment should be initiated
 {% docs stg_deel_payments__payment_automations__updated_at %}
 timestamp in which record was updated at
 {% enddocs %}
+
+{% docs stg_deel_payments__automation_result_error_code %}
+Automation error code
+{% enddocs %}
+
