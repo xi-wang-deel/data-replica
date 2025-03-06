@@ -57,6 +57,8 @@ with final as (
         prepaid_funding_amount_usd,
         pass_through_expense_amount_lc,
         pass_through_expense_amount_usd,
+        credit_at_child_level_lc,
+        credit_at_child_level_usd,
         deferred_revenue_lc,
         deferred_revenue_usd,
         refunded_revenue_lc,

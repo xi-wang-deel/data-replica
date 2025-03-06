@@ -15,11 +15,9 @@ with int_client_balance_transactions as (
         cancelled_at is null
 ),
 
-stg_deel_client_payments__payments_transaction_allocations as (
-    select *
-    from {{ ref('stg_deel_client_payments__payments_transaction_allocations') }}
-    where
-        resource_type = 'CLIENT_BALANCE'
+int_invoice_payments_allocation as (
+    select distinct payments_transaction_id
+    from {{ ref('int_invoice_payments_allocation') }}
 ),
 
 int_fintech_parent_invoices as (
@@ -104,7 +102,7 @@ client_balance_transactions_joined as ( /*join int_client_balance_transactions w
         coalesce(abs(amount_diff_lc) < 1 or amount_diff_lc is null, false) as is_amount_consistent_lc
 
     from int_client_balance_transactions_cumulative as cb
-        left join stg_deel_client_payments__payments_transaction_allocations as pa
+        left join int_invoice_payments_allocation as pa
             on
                 cb.item_id = pa.payments_transaction_id
                 and cb.type = 'BALANCE_TRANSFER'

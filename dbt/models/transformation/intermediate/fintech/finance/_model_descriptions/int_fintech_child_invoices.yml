@@ -178,7 +178,15 @@ models:
 
       - name: pass_through_expense_amount_usd
         description: |
-          {{ doc("int_fintech_child_invoices__pass_through_expense_amount_usd") }}          
+          {{ doc("int_fintech_child_invoices__pass_through_expense_amount_usd") }}
+
+      - name: credit_at_child_level_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__credit_at_child_level_lc") }}
+
+      - name: credit_at_child_level_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__credit_at_child_level_usd") }}          
 
       - name: deferred_revenue_lc
         description: |

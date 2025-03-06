@@ -379,6 +379,14 @@ or invoice type = 'US_PAYROLL'
 These are invoices where Deel pays a client cost without generating any additional revenue.
 {% enddocs %}
 
+{% docs int_fintech_child_invoices__credit_at_child_level_lc %}
+Invoice amount (LC) when invoice_hourly_report.type = 'gp_add_on_fee'
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__credit_at_child_level_usd %}
+Invoice amount (USD) when invoice_hourly_report.type = 'gp_add_on_fee'
+{% enddocs %}
+
 {% docs int_fintech_child_invoices__deferred_revenue_lc %}
 Deferred revenue refers to invoice hourly report amounts that has not yet been recognized in the revenue tables but will be recorded in the upcoming months.
 It is already included in the invoice and its recognition is spread over time. All deferred revenue follows a 12-month recognition window, where each month 1/12 of the revenue is recognized

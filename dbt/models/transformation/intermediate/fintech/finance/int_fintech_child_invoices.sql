@@ -99,6 +99,7 @@ fact_invoice_line_item as (/* child invoice line item amount explanation */
             )
         ) as total_6m_deffered_revenue_lc,
         sum(iff(li.type = 'EOR_TAX_VAT', li.total, 0)) as eor_vat_amount_lc,
+        sum(iff(li.type = 'GP_VAT_TAX', li.total, 0)) as gp_vat_tax_lc,
         sum(iff(li.type in ('SHIELD_MANAGEMENT_FEE', 'EOR_ANYTIME_PAYROLL_FEE', 'EOR_MANAGEMENT_FEE', 'EOR_LOCAL_COLLECTION_FEE'), li.total, 0))
             as line_refunded_revenue_lc,
         sum(iff(li.type = 'LOCAL_TAX_REIMBURSEMENT_FEE', li.total, 0)) as local_tax_reimbursement_fee_lc,
@@ -253,7 +254,6 @@ base_hourly_report as ( /* invoice amount detail using invoice hourly report. Th
         end as is_salary,
         case
             when bc.is_contract_ic then false
-            when ihr.status = 'not_payable' then false
             when is_hr_employer_cost_pension then true
             else false
         end as is_employer_cost,
@@ -262,12 +262,30 @@ base_hourly_report as ( /* invoice amount detail using invoice hourly report. Th
         coalesce(ihr.type = 'gp_employee_funding' and ihr.status = 'not_payable', false) as is_not_payable_gp_funding,
         coalesce(ihr.type in ('gp_deposit', 'deposit'), false) as is_deposit,
         coalesce(ihr.type in ('mobility_expense_government_fees', 'mobility_government_statutory_legal_fee'), false) as is_pass_through_expense,
-        coalesce(ihr.type in ('local_tax_reimbursement_fee'), false) as is_expense
+        coalesce(ihr.type in ('local_tax_reimbursement_fee'), false) as is_expense,
+        coalesce(ihr.type in ('gp_add_on_fee') and ihr.total < 0, false) as is_credit_at_child_level,
+        case
+            when ci.type = 'MOBILITY_OFFCYCLE' and ihr.type in ('mobility_uscis_premium_processing', 'mobility_immigration_consultation') then true
+            when
+                ci.type = 'GLOBAL_PAYROLL_FEES'
+                and ihr.type in (
+                    'gp_global_rerun_of_payroll_reports',
+                    'gp_employee_agreements',
+                    'gp_payroll_employee_service_fee',
+                    'gp_payroll_fee_per_country',
+                    'gp_payroll_software_fee'
+                )
+                then true
+            when ci.type = 'PAYMENT' and ihr.type = 'other' and ihr.description = 'Management Fee' then true
+            else false
+        end as is_mobility /*these are hourly report items that are already in the revenue model*/
 
 
     from int_hourly_report as ihr
         left join base_contracts as bc
             on ihr.contract_id = bc.contract_id
+        left join int_child_invoices as ci
+            on ihr.invoice_id = ci.invoice_id
 ),
 
 base_hourly_report_type_breakdown as ( /* aggregating per child invoice id the hourly report types */
@@ -287,10 +305,14 @@ base_hourly_report_type_breakdown as ( /* aggregating per child invoice id the h
         sum(iff(is_to_contractor_balance, total_usd, 0)) as to_contractor_balance_usd,
         sum(iff(is_pass_through_expense, total, 0)) as pass_through_expense_lc,
         sum(iff(is_pass_through_expense, total_usd, 0)) as pass_through_expense_usd,
+        sum(iff(is_credit_at_child_level, total, 0)) as credit_at_child_level_lc,
+        sum(iff(is_credit_at_child_level, total_usd, 0)) as credit_at_child_level_usd,
 
-        /*not payable is not part of the others_diff and unallocated_diff; also not in the final model*/
+        /*part of the others_diff and unallocated_diff; not in the final model*/
         sum(iff(is_not_payable_cost, total, 0)) as not_payable_amount_lc,
         sum(iff(is_not_payable_cost, total_usd, 0)) as not_payable_amount_usd,
+        sum(iff(is_mobility, total, 0)) as hr_mobility_lc,
+        sum(iff(is_mobility, total_usd, 0)) as hr_mobility_usd,
 
         /*not in the final model, source will be the invoice line item*/
         sum(iff(is_expense, total, 0)) as expense_lc,
@@ -307,7 +329,9 @@ base_hourly_report_type_breakdown as ( /* aggregating per child invoice id the h
                 and is_mobility_document_management = false /* is a separate revenue, it's only exclude from this diff*/
                 and is_pass_through_expense = false
                 and is_expense = false
-                and is_not_payable_cost = false,
+                and is_not_payable_cost = false
+                and is_credit_at_child_level = false
+                and is_mobility = false,
                 total,
                 0
             )
@@ -323,7 +347,9 @@ base_hourly_report_type_breakdown as ( /* aggregating per child invoice id the h
                 and is_mobility_document_management = false
                 and is_pass_through_expense = false
                 and is_expense = false
-                and is_not_payable_cost = false,
+                and is_not_payable_cost = false
+                and is_credit_at_child_level = false
+                and is_mobility = false,
                 total_usd,
                 0
             )
@@ -508,6 +534,8 @@ child_invoices as ( /* select child invoices */
         coalesce(h.total_amount_usd, 0) as total_amount_usd,
         coalesce(h.others_lc, 0) as others_lc,
         coalesce(h.others_usd, 0) as others_usd,
+        coalesce(h.credit_at_child_level_lc, 0) as credit_at_child_level_lc,
+        coalesce(h.credit_at_child_level_usd, 0) as credit_at_child_level_usd,
 
         /*invoice line item*/
         li.local_tax_reimbursement_fee_lc,
@@ -528,7 +556,11 @@ child_invoices as ( /* select child invoices */
         sd.deel_shield_extra_fee_usd,
 
         /*calculated fields: numerics (using invoices, line items and hourly report)*/
-        iff(i.type = 'EOR_MANAGEMENT_FEE', li.eor_vat_amount_lc, 0) as adjustment_vat_child_lc,
+        case
+            when i.type in ('EOR_MANAGEMENT_FEE') then li.eor_vat_amount_lc
+            when i.type in ('GLOBAL_PAYROLL_FEES') then li.gp_vat_tax_lc
+            else 0
+        end as adjustment_vat_child_lc,
         adjustment_vat_child_lc / i.conversion_rate as adjustment_vat_child_usd,
         case
             when is_refunded_revenue then i.amount /* when the full invoice amount is a refunded revenue */
@@ -585,7 +617,6 @@ child_invoices as ( /* select child invoices */
                 + iff(i.type = 'MOBILITY_OFFCYCLE', coalesce(li.mobility_expense_amount_lc, 0), 0) /* invoice line item passthrough*/
         end as pass_through_expense_amount_lc,
         pass_through_expense_amount_lc / i.conversion_rate as pass_through_expense_amount_usd,
-
 
         /*Deferred revenue refers to amounts that has not yet been recognized in the revenue tables but will be recorded in the upcoming months.
         It is already included in the invoice and its recognition is spread over time. Deferred revenue follows a 12-month or 6-month recognition window, where each month 1/12 of the revenue is recognized*/
@@ -686,6 +717,8 @@ final as (
         coalesce(i.prepaid_funding_amount_lc, 0) as prepaid_funding_amount_usd,
         coalesce(i.pass_through_expense_amount_lc, 0) as pass_through_expense_amount_lc,
         coalesce(i.pass_through_expense_amount_usd, 0) as pass_through_expense_amount_usd,
+        coalesce(i.credit_at_child_level_lc, 0) as credit_at_child_level_lc,
+        coalesce(i.credit_at_child_level_usd, 0) as credit_at_child_level_usd,
         coalesce(i.deferred_revenue_lc, 0) as deferred_revenue_lc,
         coalesce(i.deferred_revenue_lc, 0) as deferred_revenue_usd,
 
@@ -776,6 +809,7 @@ final as (
             + coalesce(i.employer_cost_lc, 0)
             + coalesce(i.deposit_lc, 0)
             + coalesce(i.to_contractor_balance_lc, 0)
+            + coalesce(i.credit_at_child_level_lc, 0)
             + coalesce(i.others_lc, 0)
 
             -- invoice
@@ -831,6 +865,7 @@ final as (
             + coalesce(i.employer_cost_usd, 0)
             + coalesce(i.deposit_usd, 0)
             + coalesce(i.to_contractor_balance_usd, 0)
+            + coalesce(i.credit_at_child_level_usd, 0)
             + coalesce(i.others_usd, 0)
 
             -- invoice

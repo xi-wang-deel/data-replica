@@ -177,7 +177,7 @@ transaction_history as ( --base fact_transaction table excluding amount = 0 and 
         case when t.transaction_type = 'pay_out' then -1 * t.amount_usd else t.amount_usd end as amount_usd,
 
         case
-            when t.contract_id = -205 then true /*the contract_id -205 is used as an event for migration of the balance to alviere*/
+            when t.contract_id = -205 and t.transaction_type = 'pay_in' then true /*the contract_id -205 is used as an event for migration of the balance to alviere*/
             when t.created_at > bw.profile_subledger_migrated_at then true
             else false
         end as is_subledger_transaction,
