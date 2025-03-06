@@ -55,3 +55,7 @@ Italy-specific - Start year of Impats tax
 {% docs dim_employee_contract_additional_info__impats_tax_application_end_year %}
 Italy-specific - End year of Impats tax
 {% enddocs %}
+
+{% docs dim_employee_contract_additional_info__nps_ccd2 %}
+India-specific voluntary benefit offered to employees as part of the National Pension Scheme
+{% enddocs %}

@@ -133,8 +133,8 @@ final as (
         c.data['additionalInfo']['f_FiscalResidencyMovedOn']::varchar as fiscal_residency_moved_on,
         c.data['additionalInfo']['f_EligibleForImpatsTaxApplication']::varchar as is_eligible_for_impats_tax_application,
         c.data['additionalInfo']['ifEligibleForImpatsTaxApplicationStartYear']::varchar as impats_tax_application_start_year,
-        c.data['additionalInfo']['ifEligibleForImpatsTaxApplicationEndYear']::varchar as impats_tax_application_end_year
-
+        c.data['additionalInfo']['ifEligibleForImpatsTaxApplicationEndYear']::varchar as impats_tax_application_end_year,
+        nullif(c.data['additionalInfo']['f_80CCD2_NPSEmployerContribution']::varchar, '') as nps_ccd2
 
     from
         {{ ref('stg_deel_public__contract') }} as c
