@@ -97,9 +97,8 @@ payment_statements as (
 
 payment_request as (
     select
-        beneficiary_id,
+        method_client_ref,
         payroll_event_id
-
     from {{ ref('int_payment_requests') }}
     where status = 'COMPLETED'
 ),
@@ -131,7 +130,7 @@ gp_salary_payin_with_closest_child_invoice as (
         i.invoice_payment_currency
 
     from eor_gp_base_forecast_with_usd as f
-        left join payment_request as pr on f.contract_oid = pr.beneficiary_id
+        left join payment_request as pr on f.contract_oid = pr.method_client_ref
         left join {{ ref('stg_deel_public__payroll_funding') }} as pf on pr.payroll_event_id = pf.payroll_event_external_id
         left join child_invoice as i on pf.funding_invoice_id = i.invoice_id and i.type = 'GP_FUNDING_STATEMENT'
     where f.contract_type_main = 'gp'

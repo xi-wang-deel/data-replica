@@ -141,7 +141,7 @@ payroll_cycle as (
  */
 payment_requests as (
     select
-        pr.beneficiary_id as contract_oid,
+        pr.method_client_ref as contract_oid,
         pr.payroll_event_id,
         pr.payroll_cycle_start,
         pr.amount_usd,

@@ -1,0 +1,34 @@
+-- stg_deel_payments__assignment_rules.sql
+
+{{
+  config(
+    materialized = 'view',
+    schema = 'deel_payments',
+    tags = ['hourly']
+  )
+}}
+
+with final as (
+    select
+        -- IDs
+        id as assignment_rules_id,
+        assignee_id,
+        legal_entity_id,
+        -- Strings
+        country,
+        payout_type,
+        -- Numerics
+        -- Booleans
+        -- Dates
+        -- Timestamps
+        created_at,
+        updated_at
+        -- Semi-structured data
+
+    from {{ source('deel_payments', 'assignment_rules') }}
+    where
+        _fivetran_deleted = false
+)
+
+select *
+from final

@@ -128,7 +128,7 @@ final as (
             on odp.invoice_id = anytime_payroll_fees.invoice_id
         left join payment_request
             on
-                odp.contract_oid = payment_request.beneficiary_id
+                odp.contract_oid = payment_request.method_client_ref
                 and odp.payroll_event_id = payment_request.payroll_event_id
         left join termination_end_date as ted
             on odp.eor_contract_id = ted.eor_contract_id

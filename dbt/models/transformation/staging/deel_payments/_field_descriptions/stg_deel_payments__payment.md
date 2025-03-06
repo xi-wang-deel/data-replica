@@ -195,3 +195,11 @@ JSON object with payment details. i.e: address, account information
 {% docs stg_deel_payments__payment__exceeded_limits %}
 JSON object with exceeded limit data. Exceeded limit is calculated from `PaymentLimits` table.
 {% enddocs %}
+
+{% docs stg_deel_payments__payment__manual_provider %}
+Payment provider identifier that was used to send the money for this payment manually in the psp portal
+{% enddocs %}
+
+{% docs stg_deel_payments__payment__initiated_at %}
+the date when the payment was initiated by API
+{% enddocs %}

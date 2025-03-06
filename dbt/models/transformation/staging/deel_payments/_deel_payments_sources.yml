@@ -13,3 +13,7 @@ sources:
       - name: payment_issues
       - name: payment_packages
       - name: payment_requests
+      - name: payment_automations
+      - name: debit_confirmations
+      - name: assignment_rules
+      - name: beneficiaries

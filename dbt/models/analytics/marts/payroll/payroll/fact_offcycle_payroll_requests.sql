@@ -105,7 +105,7 @@ final as (
             on payroll_events.payroll_event_id = pes.payroll_event_id
         left join payment_request
             on
-                payroll_events.contract_oid = payment_request.beneficiary_id
+                payroll_events.contract_oid = payment_request.method_client_ref
                 and payroll_events.cycle_start_date = payment_request.payroll_cycle_start
                 and payroll_events.cycle_end_date = payment_request.payroll_cycle_end
 )

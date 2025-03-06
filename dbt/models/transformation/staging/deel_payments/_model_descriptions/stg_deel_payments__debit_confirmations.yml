@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: stg_deel_payments__debit_confirmations
+    config:
+      group: payments
+    description:  |
+
+      Represents debit confirmation records for payments
+
+    columns:
+      - name: payment_id
+        description: |
+          {{ doc("stg_deel_payments__debit_confirmations__payment_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: treasury_transaction_id
+        description: |
+          {{ doc("stg_deel_payments__debit_confirmations__treasury_transaction_id") }}
+
+      - name: confirmed_at
+        description: |
+          {{ doc("stg_deel_payments__debit_confirmations__confirmed_at") }}

@@ -76,6 +76,14 @@ liabilities as (
     where pp.package_type in ('liabilities', 'liabilityPayments')
 ),
 
+payment_requests as (
+    select *
+    from {{ ref('fact_payment_requests') }}
+    where status != 'CANCELLED'
+    -- some payslips have 2 successful payment request (even when they requesed just one) TODO: find out why this is the case.
+    qualify row_number() over (partition by payroll_event_id order by request_id) = 1
+),
+
 ps as (
     select distinct
         -- IDs    
@@ -151,10 +159,10 @@ ps as (
             on
                 ps.payroll_event_external_id = qa_agg.payroll_event_id
                 and ps.contract_oid = qa_agg.contract_oid
-        left join {{ ref('fact_payment_requests') }} as pr
+        left join payment_requests as pr
             on
                 ps.payroll_event_external_id = pr.payroll_event_id
-                and ps.contract_oid = pr.beneficiary_id
+                and ps.contract_oid = pr.method_client_ref
         left join liabilities as l
             on
                 ps.payroll_event_external_id = l.payroll_event_id

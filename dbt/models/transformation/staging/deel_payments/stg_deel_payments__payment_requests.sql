@@ -17,6 +17,7 @@ with final as (
         beneficiary_id,
         method_uuid,
         aggregated_to,
+        data['paymentReference']::string as payment_reference,
         -- Strings
         method_client_ref,
         source_country,
@@ -24,9 +25,11 @@ with final as (
         status,
         payout_type,
         payer,
+        data['purposeCode']::string as purpose_code,
         -- Numerics
         amount,
         -- Booleans
+        coalesce(payout_type ilike '%offcycle%', false) as is_payroll_offcycle,
         is_aggregated,
         -- Dates
 
@@ -34,6 +37,7 @@ with final as (
         due_date,
         created_at,
         updated_at,
+        deleted_at,
         _fivetran_synced,
         -- Semi-structured data
         data

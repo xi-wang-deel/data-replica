@@ -15,7 +15,7 @@ with employee_recurring_items as (
 all_payments as (
     select
         epp.payroll_event_id,
-        pr.beneficiary_id as contract_oid,
+        pr.method_client_ref as contract_oid,
         min(pr.request_created_at) as payment_request_created_at,
         max(prp.initiated_at) as payment_request_initiated_at,
         max(case when pr.status = 'COMPLETED' then pr.request_updated_at end) as payment_request_completed_at,

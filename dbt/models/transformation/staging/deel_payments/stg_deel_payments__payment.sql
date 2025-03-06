@@ -25,6 +25,7 @@ with final as (
         -- Strings
         status,
         provider,
+        manual_provider,
         currency,
         fees:currency::text as to_currency,
         fees:exchangeRate::float as fx_rate_currency,
@@ -42,7 +43,7 @@ with final as (
         data['method']['data']['type']::varchar as payment_type,
         coalesce(data['method']['data']['aba'], data['aba'])::varchar as payment_method_aba,
         uetr,
-
+        data['debtorDetails'] as debtor_details,
         -- Numerics
         amount,
         settlement_amount,
@@ -72,7 +73,7 @@ with final as (
         -- Timestamps
         created_at,
         updated_at,
-
+        initiated_at,
         -- Semi-structured data
         result,
         fees,

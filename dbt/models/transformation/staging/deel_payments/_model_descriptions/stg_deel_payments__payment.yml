@@ -65,6 +65,10 @@ models:
         description: |
           {{ doc("stg_deel_payments__payment__provider") }}
 
+      - name: provider
+        description: |
+          {{ doc("stg_deel_payments__payment__manual_provider") }}
+
       - name: currency
         description: |
           {{ doc("stg_deel_payments__payment__currency") }}
@@ -188,3 +192,7 @@ models:
       - name: exceeded_limits
         description: |
           {{ doc("stg_deel_payments__payment__exceeded_limits") }}
+
+      - name: initiated_at
+        description: |
+          {{ doc("stg_deel_payments__payment__initiated_at") }}

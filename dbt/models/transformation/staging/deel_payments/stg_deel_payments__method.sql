@@ -36,7 +36,27 @@ with final as (
         trim(data['currency']::string, '"') as currency,
         trim(data['iban']::string, '"') as iban,
         trim(coalesce(data['swiftBic'], data['bic'])::string, '"') as swift_bic,
-
+        coalesce(
+            data['accountNumber'],
+            data['recipientsAccountNumber'],
+            data['Account number'],
+            data['Account Number'],
+            data['bankaccountNumber'],
+            data['bankAccountNumber'],
+            data['AccountNumber'],
+            data['Account Number:'],
+            data['bank_account_number'],
+            data['bank_account']
+        )::text as beneficiary_account_number,
+        coalesce(
+            data['bankName'],
+            data['BankName'],
+            data['bank_name'],
+            data['Bank Name'],
+            data['bankname'],
+            data['Bank'],
+            data['bank']
+        )::text as beneficiary_bank_name,
         -- Numerics
         funds_distribution,
 
