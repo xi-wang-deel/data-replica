@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: fact_growth_leads
+    config:
+      group: connectivity
+    description: |
+      This model stores lead submissions from Growth Product pages. capturing the first form submission per user.
+
+    columns:
+      - name: form_submission_id
+        description: |
+          {{ doc("stg_hubspot_deel__form_submissions_form_submission_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: hubspot_contact_id
+        description: |
+          {{ doc("stg_hubspot_deel__contacts_hubspot_id") }}
+
+      - name: contact_email
+        description: |
+          {{ doc("stg_hubspot_deel__contacts_email") }}
+
+      - name: page_url
+        description: |
+          {{ doc("stg_hubspot_deel__form_submissions_page_url") }}
+
+      - name: page_path
+        description: |
+          {{ doc("stg_hubspot_deel__form_submissions_page_path") }}
+
+      - name: first_url_visited
+        description: |
+          {{ doc("stg_hubspot_deel__contacts_first_url") }}
+
+      - name: last_url_visited
+        description: |
+          {{ doc("stg_hubspot_deel__contacts_last_url") }}
+
+      - name: event_label
+        description: |
+          {{ doc("stg_hubspot_deel__forms_form_name") }}
+
+      - name: form_submitted_at
+        description: |
+          {{ doc("stg_hubspot_deel__form_submissions_form_submitted_at") }}
