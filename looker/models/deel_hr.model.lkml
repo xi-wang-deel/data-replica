@@ -274,16 +274,6 @@ explore: deel_hr_mass_edit_usage {
 
 explore: deel_hr_hris_change_requests {}
 
-explore: time_off_activity {
-  label: "Time Off Activity"
-  join: dim_organization {
-    view_label: "Organization"
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${time_off_activity.organization_id} = ${dim_organization.organization_id};;
-  }
-}
-
 explore: deel_time_tracking_new {
   label: "Deel Time Tracking"
 
@@ -526,14 +516,6 @@ explore: deel_hr {
     type: left_outer
     relationship: one_to_many
     sql_on: ${time_off_requests.organization_id} = ${deel_hr.organization_id} ;;
-  }
-
-  join: time_off_activity {
-
-    view_label: "Time Off Activity"
-    type: left_outer
-    relationship: one_to_many
-    sql_on: ${time_off_activity.organization_id} = ${deel_hr.organization_id};;
   }
 
   join: deel_hr_custom_field_usage {
