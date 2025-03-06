@@ -25,6 +25,7 @@ OBSOLETE_DBT_MODEL_EXCEPTIONS = [
     "dim_partnerships_manager",
     "organization_access_entitlements",
     "fact_organization_activity",
+    "carologix_unload_audit",
 ]
 
 OBSOLETE_SNOWFLAKE_TABLES_EXCEPTIONS = {
