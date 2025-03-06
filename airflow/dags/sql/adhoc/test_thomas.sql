@@ -1,5 +1,5 @@
-
 set product_feature_name = 'thomas_test';
+
 merge into raw.data_team.manual_product_feature_ssot as target
 using (
     select
