@@ -46,7 +46,7 @@ default_args = {
 
 
 @dag(
-    dag_id=get_current_folder_name(),  # read_stripe_fees_api
+    dag_id=get_current_folder_name(),  # read_stripe_reports_api
     schedule="@daily" if is_prod() else None,
     start_date=datetime(2024, 9, 2),
     on_failure_callback=slack.send_dag_failure_alert,

@@ -943,7 +943,7 @@ def add_new_api_cols(
     )
     current_cols_set = {col.lower() for col in current_cols}
     csv_headers = ti.xcom_pull(task_ids=csv_headers_task, key=csv_headers_xcom_key)
-    csv_headers_set = {col.lower() for col in csv_headers}
+    csv_headers_set = {str(col).lower().replace('"', '') for col in csv_headers}
     new_cols = csv_headers_set - current_cols_set
     if new_cols:
         log.info(f"found new columns in the API {new_cols}")
