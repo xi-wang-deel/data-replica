@@ -17,6 +17,7 @@ include: "/looker/views/core/base/dim_contracts.view.lkml"
 include: "/looker/views/core/base/fact_contracts_activity.view.lkml"
 include: "/looker/views/core/refined/+dim_contracts.view.lkml"
 include: "/looker/views/core/refined/+fact_contracts_activity.view.lkml"
+include: "/looker/views/contracts/contractors/base/ic_invoicing_policies.view.lkml"
 
 # Supporting views for joins:
 include: "/looker/views/contracts/benefits/base/fact_ba_change_report.view.lkml"
@@ -412,6 +413,18 @@ explore: dim_ai_sow_generation {
     from: dim_organization
     type: left_outer
     sql_on: ${dim_ic_contracts.organization_id} = ${organization.id} ;;
+    relationship: many_to_one
+    fields: [organization.company_name]
+  }
+}
+
+explore: ic_invoicing_policies {
+  label: "IC Invoicing Policies"
+  view_label: "» IC Invoicing Policies"
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    sql_on: ${ic_invoicing_policies.organization_id} = ${organization.id} ;;
     relationship: many_to_one
     fields: [organization.company_name]
   }

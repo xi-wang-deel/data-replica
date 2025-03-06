@@ -2248,6 +2248,13 @@ view: dim_ic_contracts {
     A contract is payable if it has any invoice issued in a given month (open, pending, processing, paid)."
   }
 
+  dimension: work_statement_payment_policy_id {
+    type: number
+    group_label: "IDs"
+    sql: ${TABLE}.work_statement_payment_policy_id ;;
+    description: "Reference to work_statement_payment_policies table. Shows whether there is an invoicing policy set related to this contract."
+  }
+
   dimension: contract_creator_email {
     type: string
     group_label: "Contract Core Info"
