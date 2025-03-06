@@ -395,12 +395,17 @@ explore: rpt_cs_onboarding_readiness {
     relationship: many_to_one
     sql_on: ${rpt_cs_onboarding_readiness.entity_id} = ${dim_gp_entities.payroll_legal_entity_id} ;;
   }
-
   join: dim_legal_entity {
     view_label: "1.4. Dim Legal Entity"
     type: left_outer
     relationship: many_to_one
     sql_on: ${rpt_cs_onboarding_readiness.entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
+  join: dim_signup_and_onboarding_entities {
+    view_label: "1.5. Entity Onboarding Steps"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${rpt_cs_onboarding_readiness.entity_id} = ${dim_signup_and_onboarding_entities.legal_entity_id} ;;
   }
 }
 
