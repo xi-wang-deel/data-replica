@@ -85,8 +85,8 @@ stakeholder_seniority as (
         iff(stakeholder_seniority_level_hr_usage_level = 'adopted', true, false)
             as has_engagement_seniority_level_hr_adopted
     from organizations_with_seniorities as ows
-        left join {{ ref('stg_data_team__product_features') }} as pf_finance on pf_finance.feature_name = 'engagement_stakeholder_seniority_finance'
-        left join {{ ref('stg_data_team__product_features') }} as pf_hr on pf_hr.feature_name = 'engagement_stakeholder_seniority_hr'
+        left join {{ ref('int_product_features') }} as pf_finance on pf_finance.feature_name = 'engagement_stakeholder_seniority_finance'
+        left join {{ ref('int_product_features') }} as pf_hr on pf_hr.feature_name = 'engagement_stakeholder_seniority_hr'
 
 ),
 
@@ -105,7 +105,7 @@ organizations_documents_engagement as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'documents_engagement'
-        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- background_check
@@ -122,7 +122,7 @@ organizations_background_check as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'background_checks'
-        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- contracts_travel_insurance
@@ -140,7 +140,7 @@ organizations_contracts_travel_insurance as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'contracts_travel_insurance'
-        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
 
 ),
 
@@ -159,7 +159,7 @@ organizations_eor_expenses as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'eor_expenses'
-        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- equity_grants
@@ -177,7 +177,7 @@ organizations_equity_grants as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'equity_grants'
-        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- deel_hr_time_off
@@ -195,7 +195,7 @@ organizations_deel_hr_time_off as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'deel_hr_time_off'
-        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- deel_hr_custom_fields
@@ -213,7 +213,7 @@ organizations_deel_hr_custom_fields as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'deel_hr_custom_fields'
-        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- eor_benefits
@@ -231,7 +231,7 @@ organizations_eor_benefits as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'eor_benefits'
-        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- misclassification_assessment
@@ -249,7 +249,7 @@ organizations_misclassification_assessment as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'misclassification_assessment'
-        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- deel_ai
@@ -266,7 +266,7 @@ organizations_deel_ai as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'deel_ai'
-        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- peo_autopayroll
@@ -283,7 +283,7 @@ organizations_peo_autopayroll as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'peo_autopayroll'
-        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- deel_hr_workflows_adoption
@@ -300,7 +300,7 @@ organizations_deel_hr_workflows as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'deel_hr_workflows_adoption'
-        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- deel_hr_org_chart_relationships
@@ -316,7 +316,7 @@ organizations_deel_hr_org_chart_relationships as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'deel_hr_org_chart_relationships'
-        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- deel_hr_setup
@@ -332,7 +332,7 @@ organizations_deel_hr_setup as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'deel_hr_setup'
-        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- contracts_provided_equipment
@@ -350,7 +350,7 @@ organizations_contracts_provided_equipment as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'contracts_provided_equipment'
-        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- client_payment_autopay
@@ -367,7 +367,7 @@ organizations_client_payment_autopay as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'client_payment_automated_payments'
-        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- roles
@@ -385,7 +385,7 @@ organizations_roles as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'roles'
-        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- ic_contracts
@@ -403,7 +403,7 @@ organizations_ic_contracts as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'ic_contracts'
-        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- gp_contracts
@@ -421,7 +421,7 @@ organizations_gp_contracts as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'gp_contracts'
-        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- hris_contracts
@@ -439,7 +439,7 @@ organizations_hris_contracts as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'hris_contracts'
-        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 
@@ -458,7 +458,7 @@ organizations_eor_contracts as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'eor_contracts'
-        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- peo_contracts
@@ -476,7 +476,7 @@ organizations_peo_contracts as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'peo_contracts'
-        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- ic_shielded_contracts
@@ -494,7 +494,7 @@ organizations_ic_shielded_contracts as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'ic_shielded_contracts'
-        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- eor_mobility_contracts
@@ -512,7 +512,7 @@ organizations_eor_mobility_contracts as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'eor_mobility_contracts'
-        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- eor_hourly_contracts
@@ -530,7 +530,7 @@ organizations_eor_hourly_contracts as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'eor_hourly_contracts'
-        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- integrations_ats
@@ -548,7 +548,7 @@ organizations_integrations_ats as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'integrations_ats'
-        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- integrations_accounting
@@ -566,7 +566,7 @@ organizations_integrations_accounting as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'integrations_accounting'
-        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- integrations_calendar
@@ -584,7 +584,7 @@ organizations_integrations_calendar as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'integrations_calendar'
-        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- integrations_company_communications
@@ -602,7 +602,7 @@ organizations_integrations_company_communications as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'integrations_company_communications'
-        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- integrations_expense_management
@@ -620,7 +620,7 @@ organizations_integrations_expense_management as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'integrations_expense_management'
-        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- integrations_hris
@@ -638,7 +638,7 @@ organizations_integrations_hris as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'integrations_hris'
-        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- integrations_sso
@@ -656,7 +656,7 @@ organizations_integrations_sso as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'integrations_sso'
-        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- integrations_equity
@@ -674,7 +674,7 @@ organizations_integrations_equity as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'integrations_equity'
-        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
 ),
 
 -- eor_equity_service
@@ -692,7 +692,7 @@ organizations_eor_equity_service as (
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
                 and opud.feature_name = 'eor_equity_service'
-        left join {{ ref('stg_data_team__product_features') }} as pf on opud.feature_name = pf.feature_name
+        left join {{ ref('int_product_features') }} as pf on opud.feature_name = pf.feature_name
 )
 
 select

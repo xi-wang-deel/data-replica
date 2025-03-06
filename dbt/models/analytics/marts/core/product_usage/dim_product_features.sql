@@ -11,26 +11,16 @@
 
 with final as (
     select
-        -- IDs
-        product_feature_id,
         feature_uuid,
-
-        -- Strings
         feature_name,
-        ownership,
-        adoption_threshold_definition,
-
-        -- Booleans
+        data_team_ownership,
+        type,
         is_recommendable,
         is_revenue_generating,
         is_golden_deel_feature,
-
-        -- Timestamps
-        created_at,
-
-        -- Semi-structured
-        dependent_on_features_list
-    from {{ ref('stg_data_team__product_features') }}
+        adoption_threshold_definition,
+        recommendation_ownership
+    from {{ ref('int_product_features') }}
 )
 
 select *

@@ -1,0 +1,40 @@
+version: 2
+
+seeds:
+  - name: product_features_attributes
+    config:
+      enabled: true
+      persist_docs: { "relation": true, "columns": true }
+
+    columns:
+      - name: product_item_name
+        description: |
+          {{ doc("product_features_attributes__product_item_name") }}
+
+      - name: data_team_ownership
+        description: |
+          {{ doc("product_features_attributes__data_team_ownership") }}
+
+      - name: type
+        description: |
+          {{ doc("product_features_attributes__type") }}
+
+      - name: is_recommendable
+        description: |
+          {{ doc("product_features_attributes__is_recommendable") }}
+
+      - name: is_golden_deel_feature
+        description: |
+          {{ doc("product_features_attributes__is_golden_deel_feature") }}
+
+      - name: is_revenue_generating
+        description: |
+          {{ doc("product_features_attributes__is_revenue_generating") }}
+
+      - name: adoption_threshold_definition
+        description: |
+          {{ doc("product_features_attributes__adoption_threshold_definition") }}
+
+      - name: recommendation_ownership
+        description: |
+          {{ doc("product_features_attributes__recommendation_ownership") }}
