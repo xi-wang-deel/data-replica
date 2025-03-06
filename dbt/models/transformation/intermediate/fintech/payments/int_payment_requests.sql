@@ -132,7 +132,7 @@ final as (
         prs.payment_request_id as request_id,
         prp.external_id,
         pp.legal_entity_id,
-        prs.beneficiary_id,
+        b.client_ref as beneficiary_id,
         b.profile_id as beneficiary_profile_id,
         prs.payment_package_id as payout_package_id, --check that this has similar outputs
         prp.method_uuid,
