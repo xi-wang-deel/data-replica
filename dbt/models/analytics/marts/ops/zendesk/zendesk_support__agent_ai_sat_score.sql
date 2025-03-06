@@ -10,6 +10,8 @@
 with ai_sat_scores as (
     select *
     from {{ ref('stg_data_science_deel__ai_sat_score') }}
+    qualify row_number() over (partition by ticket_id order by final_sat_score desc) = 1 -- to remove duuplicates from source until is fixed by deel ai team
+
 ),
 
 zd_tickets as (
