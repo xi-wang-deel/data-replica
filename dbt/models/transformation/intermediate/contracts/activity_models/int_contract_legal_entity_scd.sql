@@ -22,7 +22,10 @@ with eor_contract_snapshot as (
             on eorcs.eor_id = eor.eor_id
         inner join {{ ref('stg_deel_public__contract') }} as c
             on eorcs.contract_id = c.contract_id
-    where eorcs._fivetran_deleted = false
+    where
+        eorcs._fivetran_deleted = false
+        -- only contracts with entity id
+        and eor.legal_entity_id is not null
 ),
 
 non_eor_contract_snapshot as (
@@ -44,6 +47,8 @@ non_eor_contract_snapshot as (
         cs.deleted_at is null
         and cs._fivetran_deleted = false
         and c.contract_type != 'eor'
+        -- only contracts with entity id
+        and cs.client_legal_entity_id is not null
 ),
 
 changed_eor_entity as (
@@ -70,7 +75,7 @@ eor_entity_scd as (
     select
     -- the last (active) records will have effective_from = null. Coalescing to have a date in future
         *,
-        coalesce(lead(effective_from) over (partition by contract_id order by effective_from asc), '2999-01-01') as effective_to
+        coalesce(lead(effective_from) over (partition by contract_id order by effective_from asc) - interval '1 day', '2999-01-01') as effective_to
     from changed_eor_entity
 ),
 
@@ -78,7 +83,7 @@ non_eor_entity_scd as (
     select
     -- the last (active) records will have effective_from = null. Coalescing to have a date in future
         *,
-        coalesce(lead(effective_from) over (partition by contract_id order by effective_from asc), '2999-01-01') as effective_to
+        coalesce(lead(effective_from) over (partition by contract_id order by effective_from asc) - interval '1 day', '2999-01-01') as effective_to
     from changed_non_eor_entity
 ),
 
@@ -106,8 +111,8 @@ final as (
         -- Booleans
 
         -- Dates
-        uc.effective_from,
-        uc.effective_to
+        uc.effective_from::date as effective_from,
+        uc.effective_to::date as effective_to
 
         -- Timestamps
 

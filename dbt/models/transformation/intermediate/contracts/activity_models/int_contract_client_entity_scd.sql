@@ -27,6 +27,8 @@ with contract_snapshot as (
         -- non deleted records only
         cs.deleted_at is null
         and cs._fivetran_deleted = false
+        -- only contracts with entity id
+        and cs.client_legal_entity_id is not null
 ),
 
 ic_shield_contracts_snapshot as (
@@ -79,7 +81,7 @@ ic_shield_entity_scd as (
     select
     -- the last (active) records will have effective_from = null. Coalescing to have a date in future
         *,
-        coalesce(lead(effective_from) over (partition by contract_id order by effective_from asc), '2999-01-01') as effective_to
+        coalesce(lead(effective_from) over (partition by contract_id order by effective_from asc) - interval '1 day', '2999-01-01') as effective_to
     from changed_ic_shield_entity
 ),
 
@@ -114,7 +116,7 @@ non_ic_shield_entity_scd as (
     select
         -- the last (active) records will have effective_from = null. Coalescing to have a date in future
         *,
-        coalesce(lead(effective_from) over (partition by contract_id order by effective_from asc), '2999-01-01') as effective_to
+        coalesce(lead(effective_from) over (partition by contract_id order by effective_from asc) - interval '1 day', '2999-01-01') as effective_to
     from changed_non_ic_shield_entity
 ),
 
@@ -171,9 +173,9 @@ final as (
         -- Booleans
 
         -- Dates
+        uc.effective_from::date as effective_from,
+        uc.effective_to::date as effective_to
         -- Timestamps
-        uc.effective_from,
-        uc.effective_to
 
     from unioned_contracts as uc
         left join {{ ref('stg_deel_public__legal_entities') }} as le
