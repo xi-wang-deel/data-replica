@@ -5,6 +5,12 @@ view: fact_invoices {
     ;;
 
 
+  dimension: domain {
+    description: "Invoice Domain - invoice attribution to a product"
+    type: string
+    sql: ${TABLE}."DOMAIN" ;;
+  }
+
   dimension: actual_amount_paid {
     description: "amount received in the payment currency"
     type: number
@@ -674,16 +680,15 @@ view: fact_invoices {
     description: "Overdue invoices in Pending Status only"
   }
 
-  dimension: days_overdue {
-    type: number
-    sql:  case when ${receivable_status} = 'overdue'
-      then datediff(hour, ${due_date}, CURRENT_DATE())/24 end;;
-    description: "Days since due for all Invoices Statuses"
-  }
+  # dimension: days_overdue {
+  #   type: number
+  #   sql:datediff(day, ${due_date}, ${paid_or_current_date});;
+  #   description: "Days since due for all invoices Statuses"
+  # }
 
   dimension: days_since_issued_date {
     type: number
-    sql: datediff(day, ${issued_time},current_timestamp());;
+    sql: datediff(day, ${issued_date}, current_date());;
     description: "Difference in days between now and the time the invoice was issued"
   }
 
@@ -696,38 +701,40 @@ view: fact_invoices {
   }
 
   dimension: is_currently_overdue {
-    group_label: "»Credit Control"
+    group_label: "» Credit Control"
     type: yesno
-    sql: coalesce(${due_date} <= current_timestamp(), false);;
+    sql: iff(${due_date} < current_date() and ${status} in ('pending', 'processing'), true, false);;
     description: "Checks if due date is before overdue limit (current date - 15 days). For Non-NetX works on the child invoice level, for NetX on the parent invoice level"
   }
 
   dimension: paid_or_current_date {
-    group_label: "»Credit Control"
+    group_label: "» Credit Control"
     type: date
     hidden: yes
-    sql: coalesce(iff(${payment_method_type} = 'pull', ${paid_date}, ${money_received_date}), current_date());;
+    sql: case when ${payment_method_type} = 'pull' then ${paid_date}
+              when ${payment_method_type} = 'push' then ${money_received_date}
+              else current_date() end;;
   }
 
-  dimension: child_days_since_due_date {
-    group_label: "»Credit Control"
+  dimension: days_past_due_date {
+    group_label: "» Credit Control"
     type: number
     sql: datediff(day, ${due_date}, ${paid_or_current_date}) ;;
-    description: "Day diff between paid date/current date and due date. <0 == invoice was paid before due date"
+    description: "Day diff between paid date/current date and due date. <0 == invoice was paid on time"
   }
 
-  dimension: child_overdue_days_buckets {
-    group_label: "»Credit Control"
+  dimension: days_past_due_buckets {
+    group_label: "» Credit Control"
     type: string
-    sql: case when ${child_days_since_due_date} < 0 then '1. Before due date'
-             when ${child_days_since_due_date} = 0 then '2. On due date'
-             when ${child_days_since_due_date} <= 10 then '3. 1-10'
-             when ${child_days_since_due_date} <= 20 then '4. 11-20'
-             when ${child_days_since_due_date} <= 30 then '5. 21-30'
-             when ${child_days_since_due_date} <= 60 then '6. 31-60'
-             when ${child_days_since_due_date} <= 90 then '7. 61-90'
-             when ${child_days_since_due_date} <= 120 then '8. 91-120'
-             when ${child_days_since_due_date} > 120 then '9. 121+' end;;
+    sql: case when ${days_past_due_date} < 0 then '1. Before due date'
+             when ${days_past_due_date} = 0 then '2. On due date'
+             when ${days_past_due_date} <= 10 then '3. 1-10'
+             when ${days_past_due_date} <= 20 then '4. 11-20'
+             when ${days_past_due_date} <= 30 then '5. 21-30'
+             when ${days_past_due_date} <= 60 then '6. 31-60'
+             when ${days_past_due_date} <= 90 then '7. 61-90'
+             when ${days_past_due_date} <= 120 then '8. 91-120'
+             when ${days_past_due_date} > 120 then '9. 121+' end;;
     description: "Buckets based on day diff between paid date/current date and due date."
   }
 
@@ -742,7 +749,7 @@ view: fact_invoices {
     type: number
     group_label: "Early Payout"
     sql: abs(${TABLE}."EARLY_PAYOUT_FEE") ;;
-    description: " Early Payout Fee"
+    description: "Early Payout Fee"
   }
 
   dimension: fee_credit_applied {
@@ -1381,7 +1388,7 @@ view: fact_invoices {
     sql: ${amount_usd} ;;
     drill_fields: [detail*]
     value_format_name: usd
-    filters: [child_days_since_due_date: ">30"]
+    filters: [days_past_due_date: ">30"]
     group_label: "Credit Control measures"
     description: "The amount of overdue invoices >30 days"
   }

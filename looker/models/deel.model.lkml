@@ -474,10 +474,19 @@ explore: parent_invoices {
   }
 
   join: invoice_attributes {
+    view_label: "Invoice Attributes Parent"
     from: dim_invoice_attributes
     type: left_outer
     relationship: one_to_one
     sql_on: ${parent_invoices.invoice_id} = ${invoice_attributes.invoice_id} ;;
+  }
+
+  join: child_invoice_attributes {
+    view_label: "Invoice Attributes Child"
+    from: dim_invoice_attributes
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${child_invoices.invoice_id} = ${child_invoice_attributes.invoice_id} ;;
   }
 
   join: team {

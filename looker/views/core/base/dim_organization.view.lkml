@@ -1896,6 +1896,19 @@ view: dim_organization {
     sql: CAST(${TABLE}."FIRST_PREPAID_INVOICE_PAYMENT_DATE" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: first_eor_invoice_due {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}.first_eor_invoice_due_date AS TIMESTAMP_NTZ) ;;
+  }
+
   dimension_group: last_prepaid_invoice_payment {
     type: time
     timeframes: [

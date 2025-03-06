@@ -35,11 +35,6 @@ view: fact_payment_requests {
     sql: ${TABLE}."BENEFICIARY_PROFILE_ID" ;;
   }
 
-  dimension: beneficiary_type {
-    type: string
-    sql: ${TABLE}."BENEFICIARY_TYPE" ;;
-  }
-
   dimension: currency {
     type: string
     sql: ${TABLE}."CURRENCY" ;;
@@ -64,11 +59,6 @@ view: fact_payment_requests {
   dimension: external_id {
     type: string
     sql: ${TABLE}."EXTERNAL_ID" ;;
-  }
-
-  dimension: initiated_via {
-    type: string
-    sql: ${TABLE}."INITIATED_VIA" ;;
   }
 
   dimension: is_ocp {
@@ -189,11 +179,6 @@ view: fact_payment_requests {
     convert_tz: no
     datatype: date
     sql: ${TABLE}."PAYROLL_CYCLE_START" ;;
-  }
-
-  dimension: payroll_id {
-    type: string
-    sql: ${TABLE}."PAYROLL_ID" ;;
   }
 
   dimension: method_uuid {

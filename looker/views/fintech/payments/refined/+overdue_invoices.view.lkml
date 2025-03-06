@@ -18,6 +18,17 @@ view: +overdue_invoices {
 
 #{
 
+  parameter: timeframe_picker {
+    label: "Date Aggregation"
+    description: "A parameter used to change the date aggregation"
+    type: string
+    allowed_value: { value: "Date" }
+    allowed_value: { value: "Week" }
+    allowed_value: { value: "Month" }
+    allowed_value: { value: "Quarter" }
+    default_value: "Date"
+  }
+
 #}
 
 ############
@@ -140,7 +151,7 @@ view: +overdue_invoices {
 
 #{
 
-  measure: total_amount_ovedue_usd {
+  measure: total_amount_overdue_usd {
     group_label: "1) Total Amounts"
     type: sum
     sql: ${amount_usd} ;;
@@ -149,7 +160,7 @@ view: +overdue_invoices {
     drill_fields: [detail*]
   }
 
-  measure: total_amount_ovedue_now_usd {
+  measure: total_amount_overdue_now_usd {
     group_label: "1) Total Amounts"
     type: sum
     sql: ${amount_usd} ;;
@@ -183,7 +194,7 @@ view: +overdue_invoices {
     drill_fields: [detail*]
   }
 
-  measure: total_amount_ovedue_more_30d_usd {
+  measure: total_amount_overdue_more_30d_usd {
     group_label: "1) Total Amounts"
     type: sum
     filters: [days_overdue: ">30"]
