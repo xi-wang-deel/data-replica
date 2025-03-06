@@ -9,3 +9,4 @@ using (
 when not matched then
     insert (feature_uuid, product_item_name)
     values (source.feature_uuid, source.product_item_name);
+
