@@ -188,7 +188,7 @@ union_data as (
         'ACCOUNT_OWNER' as crediting_owner_subtype,
         *
     from credit_working
-    where product_category_comp in ('GP', 'US_PAYROLL', 'ENGAGE')
+    where product_category_comp in ('GP', 'US_PAYROLL', 'ENGAGE', 'DEEL_ATS')
 
     union all
 
