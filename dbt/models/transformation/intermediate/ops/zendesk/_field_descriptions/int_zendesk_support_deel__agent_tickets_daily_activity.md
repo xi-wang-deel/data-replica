@@ -123,3 +123,23 @@ Number of times this ticket was reopened on this day
 {% docs int_zendesk_support_deel__agent_tickets_daily_activity__ticket_times_reopened_by_end_user %}
 Number of times this ticket was reopened by an end user on this day
 {% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__agent_activity_types %}
+List of the types of activity that this agent did on this ticket on this day
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__agent_qa_score %}
+QA score that the agent received on this ticket
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__is_agent_assigned %}
+Boolean if this agent is assigned to the ticket at the end of this day
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__is_qa_passed %}
+Boolean to indicate if this agent had a passed QA on this ticket on this day
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__ticket_csat_score_for_agent %}
+CSAT score that the agent received on this ticket
+{% enddocs %}

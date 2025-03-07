@@ -1,0 +1,118 @@
+--zendesk_support_deel__agent_tickets_daily_activity.sql
+
+{{ config(
+    materialized = 'table',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = 'zendesk',
+    tags = ['zendesk_support']
+) }}
+
+/*
+Building this as a table because otherwise Looker complains that agent_user_id field contains a string
+ */
+
+with int_agent_tickets_daily_activity as (
+    select *
+    from {{ ref('int_zendesk_support_deel__agent_tickets_daily_activity') }}
+    -- filter out actions where no user was linked as this model is designed to report on agent actions
+    where agent_user_id != 'no_user_attributed'
+),
+
+final as (
+    select
+        -- IDs
+        ticket_id,
+        agent_user_id, --
+        eod_assigned_agent_id,
+        eod_group_id,
+        ticket_linked_organization_id,
+
+        -- Primary ID
+        ticket_agent_day_key,
+
+        -- Strings
+        eod_status,
+        eod_assigned_agent_name,
+        eod_group_name,
+        eod_group_category,
+        business_unit,
+        primary_product_code,
+        custom_product_team,
+
+        -- Dates
+        d_date as reporting_date,
+
+        -- Numerics
+
+        -- a.Metric timings
+        total_business_seconds_used_to_fulfill_frt_by_agent,
+        total_business_seconds_used_to_fulfill_nrt_by_agent,
+        total_business_seconds_used_to_fulfill_tpt_by_agent,
+        total_business_seconds_used_to_fulfill_trt_by_agent,
+
+        -- b. SLA breaches and fulfillments
+        first_reply_time_sla_fulfilled_count_by_agent,
+        next_reply_time_sla_fulfilled_count_by_agent,
+        requester_wait_time_sla_fulfilled_count_by_agent,
+        resolution_time_sla_fulfilled_count_by_agent,
+
+        first_reply_breach_count_by_agent,
+        next_reply_breach_count_by_agent,
+        requester_wait_time_breach_count_by_agent,
+        resolution_time_breach_count_by_agent,
+
+        first_reply_time_sla_breached_fulfillment_count_by_agent,
+        next_reply_time_sla_breached_fulfillment_count_by_agent,
+        requester_wait_time_sla_breached_fulfillment_count_by_agent,
+        resolution_time_sla_breached_fulfillment_count_by_agent,
+
+        first_reply_breach_unfulfilled_eod_count_by_agent,
+        next_reply_breach_unfulfilled_eod_count_by_agent,
+        requester_wait_time_breach_unfulfilled_eod_count_by_agent,
+        resolution_time_breach_unfulfilled_eod_count_by_agent,
+
+        first_reply_time_activations,
+        next_reply_time_activations,
+        requester_wait_time_activations,
+        resolution_time_activations,
+
+        -- c.changes on ticket
+        times_solved_by_agent,
+        times_assigned_to_agent,
+        times_handled_by_agent,
+
+        -- d. Comment count
+        public_comment_count_by_agent,
+        internal_comment_count_by_agent,
+
+        -- e. CSAT and QA
+        ticket_csat_score_for_agent,
+        agent_qa_score,
+
+        -- f. escalations
+        escalations_to_zd_by_agent,
+        escalations_to_jira_by_agent,
+        escalations_to_zd_by_agent + escalations_to_jira_by_agent as escalations_by_agent,
+        incorrect_escalations_to_zd_by_agent,
+        incorrect_escalations_to_jira_by_agent,
+        incorrect_escalations_to_zd_by_agent + incorrect_escalations_to_jira_by_agent as incorrect_escalations_by_agent,
+
+        -- Booleans
+        was_first_solved_by_agent,
+        was_finally_solved_by_agent,
+        was_first_escalated_by_agent,
+        (ticket_csat_score_for_agent is not null) as has_csat,
+        has_qa,
+        is_qa_passed,
+        (ticket_csat_score_for_agent >= 4) as has_positive_csat,
+        (ticket_csat_score_for_agent = 3) as has_neutral_csat,
+        (ticket_csat_score_for_agent <= 2) as has_negative_csat,
+        is_agent_assigned
+
+
+    from
+        int_agent_tickets_daily_activity
+)
+
+select *
+from final
