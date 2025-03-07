@@ -477,8 +477,8 @@ view: fact_payment_requests {
 
   dimension: is_on_time {
     type: yesno
-    sql: ${status}= 'COMPLETED' and ${request_updated_date} <= ${payout_package_due_date};;
-    description: "Boolean field indicates whether the payout package was completed on time. It compares the due date of the payout package against the last updated date of the request when status is COMPLETED. If status is not COMPLETED, it's always No"
+    sql: ${status}= 'SUCCEEDED' and ${request_updated_date} <= ${payout_package_due_date};;
+    description: "Boolean field indicates whether the payout package was completed on time. It compares the due date of the payout package against the last updated date of the request when status is SUCCEEDED. If status is not SUCCEEDED, it's always No"
   }
 
   dimension: is_initiated_on_time {
@@ -572,9 +572,9 @@ view: fact_payment_requests {
     filters: [is_payment_retried: "yes"]
   }
 
-  measure: count_completed {
+  measure: count_succeeded {
     type: count_distinct
-    sql: case when ${status} = 'COMPLETED' then ${request_id} end  ;;
+    sql: case when ${status} = 'SUCCEEDED' then ${request_id} end  ;;
   }
 
   measure: count_failed_or_cancelled {
@@ -595,15 +595,15 @@ view: fact_payment_requests {
 
   measure: amount_paid {
     type: sum
-    sql: case when ${status} = 'COMPLETED' then ${amount} end ;;
-    description: "Total amount paid (where status was completed)"
+    sql: case when ${status} = 'SUCCEEDED' then ${amount} end ;;
+    description: "Total amount paid (where status was succeeded)"
   }
 
   measure: amount_usd_paid {
     type: sum
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
-    sql: case when ${status} = 'COMPLETED' then ${amount_usd} end ;;
-    description: "Total amount paid in USD (where status was completed)"
+    sql: case when ${status} = 'SUCCEEDED' then ${amount_usd} end ;;
+    description: "Total amount paid in USD (where status was succeeded)"
   }
 
   measure: sum_amount_usd {
@@ -664,14 +664,14 @@ view: fact_payment_requests {
 
   measure: count_packages_on_time {
     type: count_distinct
-    description: "The number of packages that have been completed on time, meaning the due date of the payout package is after the last updated date of the request when status is COMPLETED"
+    description: "The number of packages that have been completed on time, meaning the due date of the payout package is after the last updated date of the request when status is SUCCEEDED"
     sql: ${package_id};;
     filters: [is_on_time: "yes"]
   }
 
   measure: percentage_of_packages_on_time {
     type: number
-    description: "Percentage of packages that has been completed on time"
+    description: "Percentage of packages that have been completed on time"
     value_format_name: "percent_2"
     sql: DIV0(${count_packages_on_time}, ${count_packages});;
   }
