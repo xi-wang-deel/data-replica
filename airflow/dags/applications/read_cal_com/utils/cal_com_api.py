@@ -99,7 +99,7 @@ class CalComAPI:
 
         return [{**row, **append_data} for row in data if data]
 
-    @async_retry(retries=3)
+    @async_retry(retries=3, delay=60)
     async def fetch_page(
         self, session: aiohttp.ClientSession, params: dict, params_to_append: list, key_path: str
     ) -> List[Dict[str, Any]]:
