@@ -101,13 +101,14 @@ combined_users as (
 ================================================*/
 bookings_attainment as (
     select
-        crediting_date,
-        crediting_owner_id,
-        credited_owner_email,
+        bm.crediting_date,
+        uc.user_id as crediting_owner_id, --not all bookings have owner id, so we use email to map it
         'Bookings' as credit_type,
-        product_credit_type as credit_status,
-        sum(modified_credit) as attainment
-    from {{ ref('int_bookings_multipliers') }}
+        bm.product_credit_type as credit_status,
+        sum(bm.modified_credit) as attainment
+    from {{ ref('int_bookings_multipliers') }} as bm
+        left join users_current as uc --adding this join as the credit_owner_id is not populated in the bookings table
+            on bm.credited_owner_email = uc.email
     group by all
 ),
 
@@ -117,9 +118,7 @@ bookings_attainment as (
 crediting_attainment as (
     select
         credit_at as crediting_date,
-        crediting_month,
         crediting_owner_id,
-        credited_owner_name as crediting_owner_name,
         'ARR' as credit_type,
         case when lower(credit_status) = 'new' then 'new_logo' else lower(credit_status) end as crediting_status,
         sum(credited_arr) as attainment
