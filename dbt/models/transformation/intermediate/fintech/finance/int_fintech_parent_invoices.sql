@@ -72,8 +72,9 @@ aggregated_payin_revenue as (/* Aggregated revenue per parent invoice */
         sum(iff(fr.revenue_stream_id = 29, fr.revenue_in_usd, 0)) as service_fees_revenue_usd,
         sum(iff(fr.revenue_stream_id = 5, fr.revenue_in_local_currency, 0)) as shield_revenue,
         sum(iff(fr.revenue_stream_id = 5, fr.revenue_in_usd, 0)) as shield_revenue_usd,
-        sum(iff(fr.revenue_category = 'Fintech invoice' and fr.revenue_stream_id not in ('76'), fr.revenue_in_local_currency, 0)) as fintech_revenue,
-        sum(iff(fr.revenue_category = 'Fintech invoice' and fr.revenue_stream_id not in ('76'), fr.revenue_in_usd, 0)) as fintech_revenue_usd
+        sum(iff(fr.revenue_category = 'Fintech invoice' and fr.revenue_stream_id not in ('76', '112'), fr.revenue_in_local_currency, 0))
+            as fintech_revenue,
+        sum(iff(fr.revenue_category = 'Fintech invoice' and fr.revenue_stream_id not in ('76', '112'), fr.revenue_in_usd, 0)) as fintech_revenue_usd
     from {{ ref('fact_revenues_base') }} as fr
         left join base_child_invoices as bi
             on fr.invoice_id = bi.invoice_id
@@ -94,7 +95,7 @@ outstanding_balance as (/* Outstanding invoice payments */
     from base_child_invoices
     where
         outstanding_balance_payment_id is not null
-        and status in ('paid', 'processing')
+        and status in ('paid', 'processing', 'pending')
         and type = 'PAYMENT'
 ),
 
@@ -693,10 +694,6 @@ select
     provider_variable_revenue_usd,
     payment_fees_revenue,
     payment_fees_revenue_usd,
-    late_payment_fee_revenue,
-    late_payment_fee_revenue_usd,
-    netx_service_fee_revenue,
-    netx_service_fee_revenue_usd,
     shield_revenue,
     shield_revenue_usd,
     fintech_revenue,

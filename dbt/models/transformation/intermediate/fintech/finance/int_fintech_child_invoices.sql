@@ -448,6 +448,7 @@ int_child_invoices_filtered_union as ( /* filter and union all allowed invoices 
     /*2.2 Invoices without payment statements: Pending invoices
         2.2.1 child invoices with revenue
         2.2.2 Invoices with that are 100% fee, type in ('EOR_MANAGEMENT_FEE', 'LATE_PAYMENT_FEE')
+        2.2.3 Outstanding balance invoices payment; this is needed to show the the outstanding amount from a underpayment
     */
     select ci.*
     from int_child_invoices_filtered as ci
@@ -469,8 +470,8 @@ int_child_invoices_filtered_union as ( /* filter and union all allowed invoices 
                         and rev.total_revenue_lc > 0
                 )
             )
-            or
-            (ci.type in ('EOR_MANAGEMENT_FEE', 'LATE_PAYMENT_FEE'))
+            or (ci.type in ('EOR_MANAGEMENT_FEE', 'LATE_PAYMENT_FEE'))
+            or (ci.contract_id = -217)
         )
 
 

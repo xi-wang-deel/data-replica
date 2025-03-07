@@ -17,6 +17,71 @@ with base_invoices as (
     ]) }}
 ),
 
+int_contractor_withdrawals_fintech_margin as (
+    select *
+    from {{ ref('int_contractor_withdrawals_fintech_margin') }}
+),
+
+int_fintech_parent_invoices as (
+    select *
+    from {{ ref('int_fintech_parent_invoices') }}
+),
+
+int_fintech_parent_invoices_attributes as (
+    select *
+    from {{ ref('int_fintech_parent_invoices_attributes') }}
+),
+
+int_treasury_transactions as (
+    select *
+    from {{ ref('int_treasury_transactions') }}
+),
+
+fintech_intercompany_transactions as (
+    select *
+    from {{ ref('fintech_intercompany_transactions') }} --to be referenced to transformation
+),
+
+int_fintech_refund_payin as (
+    select *
+    from {{ ref('int_fintech_refund_payin') }}
+),
+
+int_child_invoices as (
+    select *
+    from {{ ref('int_child_invoices') }}
+),
+
+fact_revenues_base as (
+    select
+        fr.*,
+        coalesce(ci.parent_invoice_id, fr.invoice_id) as parent_invoice_id,
+        rs.revenue_stream
+
+    from {{ ref('fact_revenues_base') }} as fr
+        left join {{ ref('stg_deel_revenue__revenue_streams') }} as rs
+            on fr.revenue_stream_id = rs.revenue_stream_id
+        left join int_child_invoices as ci
+            on fr.invoice_id = ci.invoice_id
+),
+
+external_manual_margins as (
+    select
+        transaction_type as type,
+        sub_type,
+        month,
+        provider,
+        0 as total_volumes_usd,
+        case when type = 'revenue' then amount_usd else 0 end as revenue_usd,
+        case when type = 'cost' then amount_usd else 0 end as cost_usd,
+        revenue_usd - cost_usd as margin_usd,
+        0 as payment_exchange_fixed_revenue_usd,
+        0 as fx_final_usd_amount,
+        0 as count_transactions,
+        iff(transaction_id is null, true, false) as is_not_paid_revenue
+    from {{ ref('stg_google_sheets_deel__manual_margins_fintech_monthly') }}
+),
+
 payout as (
     select
         date_trunc('month', withdrawal_paid_at) as month,
@@ -30,7 +95,7 @@ payout as (
         count(distinct transaction_id) as count_transactions,
         false as is_not_paid_revenue
 
-    from {{ ref('contractor_withdrawals_fintech_margin') }}
+    from int_contractor_withdrawals_fintech_margin
     where
         not is_deel_card
         and tms_provider_name not in ('coinbase', 'paysend')
@@ -51,7 +116,7 @@ payout_null_provider as (
         round(sum(iff(initial_withdrawal_currency = final_withdrawal_currency, 0, final_withdrawal_amount_usd)), 2) as fx_final_usd_amount,
         count(distinct transaction_id) as count_transactions,
         false as is_not_paid_revenue
-    from {{ ref('contractor_withdrawals_fintech_margin') }}
+    from int_contractor_withdrawals_fintech_margin
     where
         not is_deel_card
         and tms_provider_name is null
@@ -79,7 +144,7 @@ paysend_contractor_withdrawal as (
         end as paysend_tms_provider_fixed_fee_usd,
         c.fintech_cost_usd
 
-    from {{ ref('contractor_withdrawals_fintech_margin') }} as c
+    from int_contractor_withdrawals_fintech_margin as c
     where
         not c.is_deel_card
         and c.tms_provider_name = 'paysend'
@@ -111,7 +176,7 @@ coinbase_withdrawal_amounts as (
         round(sum(iff(initial_withdrawal_currency = final_withdrawal_currency, 0, final_withdrawal_amount_usd)), 2) as fx_final_usd_amount,
         count(distinct transaction_id) as count_transactions,
         sum(iff(cashout_currency != 'USDC', initial_withdrawal_amount_usd, 0)) as sum_final_withdrawal_amount_usd
-    from {{ ref('contractor_withdrawals_fintech_margin') }}
+    from int_contractor_withdrawals_fintech_margin
     where
         not is_deel_card
         and tms_provider_name = 'coinbase'
@@ -178,7 +243,7 @@ payout_cards as (
         count(distinct transaction_id) as count_transactions,
         false as is_not_paid_revenue
 
-    from {{ ref('contractor_withdrawals_fintech_margin') }}
+    from int_contractor_withdrawals_fintech_margin
     where
         is_deel_card
         and tms_is_reconciled = true
@@ -198,7 +263,7 @@ payout_cards_unreconciled as (
         count(distinct transaction_id) as count_transactions,
         false as is_not_paid_revenue
 
-    from {{ ref('contractor_withdrawals_fintech_margin') }}
+    from int_contractor_withdrawals_fintech_margin
     where
         is_deel_card
         and tms_is_reconciled = false
@@ -209,23 +274,25 @@ base_payin as (
     -- This CTE removes duplicate invoices that cause duplication in fintech_revenue_usd
     -- This duplication usually stems from issues with reconciliation
     select
-        invoice_id,
-        paid_at,
-        provider,
-        fintech_revenue_usd - coalesce(netx_service_fee_revenue_usd, 0) as fintech_revenue_usd, --the netx revenue recognition date is not the invoice paid_at.
-        fintech_fx_shield_revenue_usd,
-        late_payment_fee_revenue_usd,
-        tms_fees_usd,
-        fintech_margin_usd,
-        payin_provider_fixed_revenue_usd,
-        currency,
-        payment_currency,
-        payment_amount_usd,
-        shield_invoice_paid_at
-    from {{ ref('fintech__margin_payin') }}
+        pi.invoice_id,
+        pi.paid_at,
+        pi.provider,
+        pi.fintech_revenue_usd,
+        pi.fintech_fx_shield_revenue_usd,
+        ai.late_payment_fee_revenue_usd,
+        pi.tms_fees_usd,
+        pi.fintech_margin_usd,
+        pi.payin_provider_fixed_revenue_usd,
+        pi.currency,
+        pi.payment_currency,
+        pi.payment_amount_usd,
+        pi.shield_invoice_paid_at
+    from int_fintech_parent_invoices as pi
+        left join int_fintech_parent_invoices_attributes as ai
+            on pi.invoice_id = ai.invoice_id
     where
-        status in ('paid', 'processing')
-        and unique_invoice_filter = true
+        pi.status in ('paid', 'processing')
+        and pi.unique_invoice_filter = true
 ),
 
 payin as (
@@ -319,7 +386,7 @@ tms_stripe_costs as (
         ltrim(trim(regexp_substr(description, '\\):\\s*(.*)$'), ')'), ': ') as last_part,
         date_trunc(month, card_payment_date) as card_payment_month,
         iff(direction = 'INCOMING', usd_amount * -1, usd_amount) as usd_amount
-    from {{ ref('fact_treasury_transactions') }}
+    from int_treasury_transactions
     where
         provider = 'stripe'
         and (
@@ -359,7 +426,7 @@ intercompany as (
         count(distinct intercompany_transaction_id) as count_transactions,
         false as is_not_paid_revenue
 
-    from {{ ref('fintech_intercompany_transactions') }}
+    from fintech_intercompany_transactions
     where is_wise = 'Yes'
     group by 1, 2
 ),
@@ -369,16 +436,16 @@ not_paid_invoices as (
         date_trunc(month, tr.revenue_date) as month,
         null as provider,
         round(sum(fi.amount_usd), 2) as total_volumes_usd,
-        round(sum(tr.revenue_usd), 2) as revenue_usd,
+        round(sum(tr.revenue_in_usd), 2) as revenue_usd,
         null as cost_usd,
-        round(sum(tr.revenue_usd), 2) as margin_usd,
+        round(sum(tr.revenue_in_usd), 2) as margin_usd,
         null as payment_exchange_fixed_revenue_usd,
         null as fx_final_usd_amount,
         count(distinct fi.invoice_id) as count_transactions,
         false as is_not_paid_revenue
 
     from base_invoices as fi
-        inner join {{ ref('transactional_revenue') }} as tr
+        inner join fact_revenues_base as tr
             on
                 fi.invoice_id = tr.parent_invoice_id
                 and tr.revenue_category = 'Fintech invoice'
@@ -398,20 +465,20 @@ payin_late_payment_fee as (
         date_trunc('month', tr.revenue_date) as month,
         fm.provider as provider,
         0 as total_volumes_usd,
-        round(sum(coalesce(tr.revenue_usd, 0)), 2) as revenue_usd,
+        round(sum(coalesce(tr.revenue_in_usd, 0)), 2) as revenue_usd,
         0 as cost_usd,
-        round(sum(coalesce(tr.revenue_usd, 0)), 2) as margin_usd,
+        round(sum(coalesce(tr.revenue_in_usd, 0)), 2) as margin_usd,
         0 as payment_exchange_fixed_revenue_usd,
         0 as fx_final_usd_amount,
         0 as count_transactions,
         false as is_not_paid_revenue
 
     from base_invoices as fi
-        inner join {{ ref('transactional_revenue') }} as tr
+        inner join fact_revenues_base as tr
             on
                 fi.invoice_id = tr.invoice_id
                 and tr.revenue_stream = 'late_payment_fee'
-        left join {{ ref('fintech__margin_payin') }} as fm
+        left join int_fintech_parent_invoices as fm
             on
                 fi.parent_invoice_id = fm.invoice_id
                 and fi.status = 'paid'
@@ -431,25 +498,8 @@ refund as (
         count(distinct invoice_id) as count_transactions,
         true as is_not_paid_revenue
 
-    from {{ ref('fintech_margin_refund_payin') }}
+    from int_fintech_refund_payin
     group by all
-),
-
-external_manual_margins as (
-    select
-        transaction_type as type,
-        sub_type,
-        month,
-        provider,
-        0 as total_volumes_usd,
-        case when type = 'revenue' then amount_usd else 0 end as revenue_usd,
-        case when type = 'cost' then amount_usd else 0 end as cost_usd,
-        revenue_usd - cost_usd as margin_usd,
-        0 as payment_exchange_fixed_revenue_usd,
-        0 as fx_final_usd_amount,
-        0 as count_transactions,
-        iff(transaction_id is null, true, false) as is_not_paid_revenue
-    from {{ ref('stg_google_sheets_deel__manual_margins_fintech_monthly') }}
 ),
 
 unioned as (

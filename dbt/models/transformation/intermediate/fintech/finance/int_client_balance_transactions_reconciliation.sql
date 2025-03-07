@@ -84,10 +84,10 @@ client_balance_transactions_joined as ( /*join int_client_balance_transactions w
         ftt.financial_transaction_id,
 
         case
-            when cb.type = 'BALANCE_TRANSFER' then 'payments_transaction_allocations'
-            when cb.type in ('OVERPAYMENT', 'PAYMENT', 'EOR_FUNDING_PAY_OUT') then 'fintech__margin_payin'
-            when cb.type in ('WITHDRAWAL') then 'tms_withdrawls'
-            when cb.type in ('REFUND', 'DEPOSIT_REFUND', 'MANUAL_ADJUSTMENT') then 'fintech_margin_refund_payin'
+            when cb.adjusted_type = 'BALANCE_TRANSFER' then 'payments_transaction_allocations'
+            when cb.adjusted_type in ('OVERPAYMENT', 'PAYMENT', 'EOR_FUNDING_PAY_OUT') then 'fintech__margin_payin'
+            when cb.adjusted_type in ('WITHDRAWAL') then 'tms_withdrawls'
+            when cb.adjusted_type in ('REFUND', 'DEPOSIT_REFUND', 'MANUAL_ADJUSTMENT') then 'fintech_margin_refund_payin'
         end as join_type,
         pa.payments_transaction_id is not null as is_payments_transaction_allocations,
         fi.invoice_id is not null as is_payin,
@@ -104,26 +104,26 @@ client_balance_transactions_joined as ( /*join int_client_balance_transactions w
     from int_client_balance_transactions_cumulative as cb
         left join int_invoice_payments_allocation as pa
             on
-                cb.item_id = pa.payments_transaction_id
-                and cb.type = 'BALANCE_TRANSFER'
+                cb.adjusted_item_id = pa.payments_transaction_id
+                and cb.adjusted_type = 'BALANCE_TRANSFER'
 
         left join int_fintech_parent_invoices as fi
             on
-                cb.item_id = fi.invoice_id
-                and cb.type in ('OVERPAYMENT', 'PAYMENT', 'EOR_FUNDING_PAY_OUT')
+                cb.adjusted_item_id = fi.invoice_id
+                and cb.adjusted_type in ('OVERPAYMENT', 'PAYMENT', 'EOR_FUNDING_PAY_OUT')
 
         left join int_treasury_reconciliations as ftr
             on
-                cb.item_id = ftr.deel_platform_id
-                and cb.type in ('WITHDRAWAL')
+                cb.adjusted_item_id = ftr.deel_platform_id
+                and cb.adjusted_type in ('WITHDRAWAL')
 
         left join int_treasury_transactions as ftt
             on ftr.reconciliation_id = ftt.reconciliation_id
 
         left join int_fintech_refund_payin as fmr
             on
-                cb.item_id = fmr.invoice_id
-                and cb.type in ('REFUND', 'DEPOSIT_REFUND', 'MANUAL_ADJUSTMENT')
+                cb.adjusted_item_id = fmr.invoice_id
+                and cb.adjusted_type in ('REFUND', 'DEPOSIT_REFUND', 'MANUAL_ADJUSTMENT')
 ),
 
 final as (

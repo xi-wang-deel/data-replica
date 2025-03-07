@@ -19,8 +19,11 @@ with final as (
         issuing_bank_fee_lc,
         issuing_bank_fee_usd,
         scheme_card_fee_lc,
-        scheme_card_fee_usd
-
+        scheme_card_fee_usd,
+        late_payment_fee_revenue,
+        late_payment_fee_revenue_usd,
+        netx_service_fee_revenue,
+        netx_service_fee_revenue_usd
         -- Booleans
         -- Dates
         -- Timestamps

@@ -13,6 +13,30 @@ with int_reconciliation_invoices as (/*load invoice <> financial transaction tab
     from {{ ref('int_reconciliation_invoices') }}
 ),
 
+base_child_invoices as (
+    select
+        *,
+        case
+            when contract_id in ('-217')
+                then substring(description, position('from Payment', description) + 14, position('from Payment', description) + 21)
+        end as outstanding_balance_payment_id
+    from {{ ref('int_child_invoices') }}
+),
+
+aggregated_payin_revenue as (/* Aggregated revenue per parent invoice */
+    select
+        coalesce(bi.parent_invoice_id, fr.invoice_id) as parent_invoice_id,
+        sum(iff(fr.revenue_stream_id = 76, fr.revenue_in_local_currency, 0)) as late_payment_fee_revenue,
+        sum(iff(fr.revenue_stream_id = 76, fr.revenue_in_usd, 0)) as late_payment_fee_revenue_usd,
+        sum(iff(fr.revenue_stream_id = 112, fr.revenue_in_local_currency, 0)) as netx_service_fee_revenue,
+        sum(iff(fr.revenue_stream_id = 112, fr.revenue_in_usd, 0)) as netx_service_fee_revenue_usd
+    from {{ ref('fact_revenues_base') }} as fr
+        left join base_child_invoices as bi
+            on fr.invoice_id = bi.invoice_id
+    where fr.revenue_category = 'Fintech invoice'
+    group by all
+),
+
 base_tms as (/*tms fee fields converted to usd*/
     select
         *,
@@ -35,8 +59,11 @@ final as (
         sum(bt.issuing_bank_fee_lc) as issuing_bank_fee_lc,
         sum(bt.issuing_bank_fee_usd) as issuing_bank_fee_usd,
         sum(bt.scheme_card_fee_lc) as scheme_card_fee_lc,
-        sum(bt.scheme_card_fee_usd) as scheme_card_fee_usd
-
+        sum(bt.scheme_card_fee_usd) as scheme_card_fee_usd,
+        r.late_payment_fee_revenue,
+        r.late_payment_fee_revenue_usd,
+        r.netx_service_fee_revenue,
+        r.netx_service_fee_revenue_usd
         -- Booleans
         -- Dates
         -- Timestamps
@@ -45,12 +72,16 @@ final as (
     from int_reconciliation_invoices as iri
         left join base_tms as bt
             on iri.financial_transaction_id = bt.financial_transaction_id
+        left join aggregated_payin_revenue as r
+            on iri.invoice_id = r.parent_invoice_id
     where
         /*exclude invoices without fees*/
         provider_fee_lc is not null
         or issuing_bank_fee_lc is not null
         or scheme_card_fee_lc is not null
         or card_type is not null
+        or late_payment_fee_revenue > 0
+        or netx_service_fee_revenue > 0
 
     group by all
 )

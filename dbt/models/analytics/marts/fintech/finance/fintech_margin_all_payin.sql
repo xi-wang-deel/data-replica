@@ -9,30 +9,32 @@
 
 with final as ( --union paid + processing + refund invoices
     select
-        invoice_id,
-        status,
-        type,
-        payment_method,
-        currency,
-        payment_currency,
-        provider,
-        amount,
-        amount_usd,
-        payment_amount,
-        payment_amount_usd,
-        fx_payin_spread_usd,
-        payin_provider_fixed_revenue_usd,
-        provider_variable_revenue_usd,
-        payment_fees_revenue_usd,
-        late_payment_fee_revenue_usd,
-        service_fees_revenue_usd,
-        shield_revenue_usd,
-        fintech_revenue_usd - coalesce(netx_service_fee_revenue_usd, 0) as fintech_revenue_usd, --the netx revenue recognition date is not the invoice paid_at.
-        issued_at,
-        paid_at,
-        _fivetran_synced
+        mp.invoice_id,
+        mp.status,
+        mp.type,
+        mp.payment_method,
+        mp.currency,
+        mp.payment_currency,
+        mp.provider,
+        mp.amount,
+        mp.amount_usd,
+        mp.payment_amount,
+        mp.payment_amount_usd,
+        mp.fx_payin_spread_usd,
+        mp.payin_provider_fixed_revenue_usd,
+        mp.provider_variable_revenue_usd,
+        mp.payment_fees_revenue_usd,
+        pa.late_payment_fee_revenue_usd,
+        mp.service_fees_revenue_usd,
+        mp.shield_revenue_usd,
+        mp.fintech_revenue_usd,
+        mp.issued_at,
+        mp.paid_at,
+        mp._fivetran_synced
 
-    from {{ ref('fintech__margin_payin') }}
+    from {{ ref('fintech__margin_payin') }} as mp
+        left join {{ ref('fintech__margin_payin_attributes') }} as pa
+            on mp.invoice_id = pa.invoice_id
     where
         unique_invoice_filter = true
 
