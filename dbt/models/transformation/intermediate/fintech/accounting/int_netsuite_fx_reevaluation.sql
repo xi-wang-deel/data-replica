@@ -20,7 +20,7 @@ with final as (
         nsacc.account_number as account_number,
 
         -- Numerics
-        tal.amount_linked as usd_amount,
+        tal.amount * -1 as usd_amount,
 
         -- Dates
         t.transaction_date,
