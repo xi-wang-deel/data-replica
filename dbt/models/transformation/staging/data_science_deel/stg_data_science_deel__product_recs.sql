@@ -15,7 +15,7 @@ with final as (
         -- Strings
         product,
         adoption_status,
-        ownership,
+        recommendation_ownership as ownership,
         explanation,
 
         -- Numbers
