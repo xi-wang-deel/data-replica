@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: alert_zendesk_client_dsat_payroll
+    config:
+      group: ops
+    description: |
+      This model generates DSAT alerts for Zendesk tickets for Payroll group.
+    columns:
+      - name: message
+        description: |
+          {{ doc("alert_zendesk_client_dsat_payroll__message") }}

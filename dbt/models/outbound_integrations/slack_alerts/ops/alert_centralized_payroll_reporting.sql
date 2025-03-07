@@ -68,8 +68,7 @@ team_leads as (
 aggregated_regional as (
     select
         country_code,
-        listagg(slack_mention, ', ')
-        within group (order by email) as regional_leads_slack_mentions
+        listagg(slack_mention, ', ') within group (order by email) as regional_leads_slack_mentions
     from regional_leads
     group by country_code
 ),
@@ -77,8 +76,7 @@ aggregated_regional as (
 aggregated_team as (
     select
         country_code,
-        listagg(slack_mention, ', ')
-        within group (order by email) as team_leads_slack_mentions
+        listagg(slack_mention, ', ') within group (order by email) as team_leads_slack_mentions
     from team_leads
     group by country_code
 ),
@@ -113,11 +111,11 @@ last_week_submissions as (
         case
             when is_reporting_submission_late then '*Late:* :alarm_clock:'
             else '*On-Time:* :white_check_mark:'
-        end as time_reporting_status,
+        end as reporting_status,
         case
             when is_reporting_submission_late then 1
             else 2
-        end as time_reporting_status_sorting
+        end as reporting_status_sorting
     from submissions
     where submission_week = dateadd(week, -1, date_trunc(week, current_date()))
 ),
@@ -130,61 +128,83 @@ base as (
         a.team_leads_slack_mentions,
         l.kpi_category,
         l.kpi_category_sorting,
-        coalesce(l.time_reporting_status, '*Missing:* :x:') as reporting_status,
-        coalesce(l.time_reporting_status_sorting, 3) as reporting_status_sorting
+        coalesce(l.reporting_status, '*Missing:* :x:') as reporting_status,
+        coalesce(l.reporting_status_sorting, 3) as reporting_status_sorting
     from aggr_leads_slack_uid as a
         left join last_week_submissions as l
             on a.country_code = l.country_code
 ),
 
-kpi_lines as (
+-- Aggregations for Celebrations
+celebration_kpi as (
     select
-        kpi_category,
-        kpi_category_sorting,
-        listagg(
-            '  - ' || country_flag || ' ' || regional_leads_slack_mentions || ', ' || team_leads_slack_mentions,
-            '\n'
-        ) within group (order by country_code) as country_lines
+        listagg('  - ' || country_flag || ' ' || regional_leads_slack_mentions || ', ' || team_leads_slack_mentions, '\n')
+        within group (order by country_code) as list_items
     from base
-    group by kpi_category, kpi_category_sorting
+    where kpi_category_sorting = 1
 ),
 
-kpi_text as (
+celebration_reporting as (
     select
-        listagg(
-            '- ' || kpi_category || '\n' || country_lines,
-            '\n\n'
-        ) within group (order by kpi_category_sorting) as kpi_section
-    from kpi_lines
-),
-
-reporting_lines as (
-    select
-        reporting_status,
-        reporting_status_sorting,
-        listagg(
-            '  - ' || country_flag || ' ' || regional_leads_slack_mentions || ', ' || team_leads_slack_mentions,
-            '\n'
-        ) within group (order by country_code) as country_lines
+        listagg('  - ' || country_flag || ' ' || regional_leads_slack_mentions || ', ' || team_leads_slack_mentions, '\n')
+        within group (order by country_code) as list_items
     from base
-    group by reporting_status, reporting_status_sorting
+    where reporting_status_sorting = 2
 ),
 
-reporting_text as (
+-- Aggregations for Warnings
+warning_kpi_1 as (
     select
-        listagg(
-            '- ' || reporting_status || '\n' || country_lines,
-            '\n\n'
-        ) within group (order by reporting_status_sorting) as reporting_section
-    from reporting_lines
+        listagg('  - ' || country_flag || ' ' || regional_leads_slack_mentions || ', ' || team_leads_slack_mentions, '\n')
+        within group (order by country_code) as list_items
+    from base
+    where kpi_category_sorting = 2
+),
+
+warning_kpi as (
+    select
+        listagg('  - ' || country_flag || ' ' || regional_leads_slack_mentions || ', ' || team_leads_slack_mentions, '\n')
+        within group (order by country_code) as list_items
+    from base
+    where kpi_category_sorting = 3
+),
+
+warning_late as (
+    select
+        listagg('  - ' || country_flag || ' ' || regional_leads_slack_mentions || ', ' || team_leads_slack_mentions, '\n')
+        within group (order by country_code) as list_items
+    from base
+    where reporting_status_sorting = 1
+),
+
+warning_missing as (
+    select
+        listagg('  - ' || country_flag || ' ' || regional_leads_slack_mentions || ', ' || team_leads_slack_mentions, '\n')
+        within group (order by country_code) as list_items
+    from base
+    where reporting_status_sorting = 3
 )
 
 select
     '*Weekly Payroll KPI Update*' || '\n\n'
-    || '*KPI Triggers:*' || '\n'
-    || kt.kpi_section || '\n\n'
-    || '*Reporting Timeliness:*' || '\n'
-    || rt.reporting_section || '\n\n'
+    || '- **Celebrations:**' || '\n'
+    || '   - **:tada: *100% Club: All KPIs met:* **' || '\n'
+    || coalesce(ck.list_items, 'None') || '\n'
+    || '   - ** *On-Time:* :white_check_mark: **' || '\n'
+    || coalesce(cr.list_items, 'None') || '\n\n'
+    || '- **Warning for further improvement:**' || '\n'
+    || '   - **:warning: *1 KPI Missed: One KPI fell short:* **' || '\n'
+    || coalesce(wk1.list_items, 'None') || '\n'
+    || '   - ** *2+ KPIs Missed: Multiple KPIs missed:* :exclamation: **' || '\n'
+    || coalesce(wk.list_items, 'None') || '\n'
+    || '   - ** *Late:* :alarm_clock: **' || '\n'
+    || coalesce(wl.list_items, 'None') || '\n'
+    || '   - ** *Missing:* :x: **' || '\n'
+    || coalesce(wm.list_items, 'None') || '\n\n'
     || 'Let''s keep our reporting sharp and on schedule!' as message
-from kpi_text as kt
-    cross join reporting_text as rt
+from celebration_kpi as ck
+    cross join celebration_reporting as cr
+    cross join warning_kpi_1 as wk1
+    cross join warning_kpi as wk
+    cross join warning_late as wl
+    cross join warning_missing as wm

@@ -4,7 +4,7 @@
     materialized = 'view',
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     schema = 'slack_alerts',
-    tags = ['slack_alerts'],
+    tags = ['slack_alerts']
 ) }}
 
 with dim_organization as (
@@ -14,6 +14,13 @@ with dim_organization as (
         total_contracts_ever > 0
         or account_id is not null
         or is_deel_it_enabled
+),
+
+sent_results as (
+    select zendesk_ticket_id
+    from {{ ref('base_zendesk_ops_slack_alerts_log') }}
+    where
+        ops_alert_type = 'abusive_worker'
 ),
 
 zendesk_tickets as (
@@ -43,33 +50,6 @@ slack_users as ( -- retrieves Slack user information for linking with Jira issue
         slack_user_id,
         profile_email
     from {{ ref('stg_slack_deel__users') }}
-),
-
-task_execution_data as (
-    -- extract task execution details and calculate the previous start time
-    select
-        dag_start_at,
-        lead(dag_start_at) over (
-            partition by dag_id, task_id
-            order by dag_executed_at desc
-        ) as previous_dag_start_at,
-        dag_end_at,
-        datediff(minute, dag_end_at, current_timestamp()) as end_time_difference
-    from {{ ref('stg_airflow_deel__tasks') }}
-
-    where
-        dag_id = 'dbt_core_customer_support'
-        and task_id = 'dbt_build'
-        and dag_end_at is not null
-        and end_time_difference <= 60
-
-),
-
-date_filter as (
-    select
-        min(previous_dag_start_at) as filter_from_timestamp,
-        max(dag_start_at) as filter_to_timestamp
-    from task_execution_data
 ),
 
 comments_alert as (
@@ -107,15 +87,13 @@ tags_comments_alerts as (
     from comments_alert as ca
         full outer join tag_alerts as ta
             on ca.ticket_id = ta.ticket_id
-        inner join date_filter
-            on min_alert_at between date_filter.filter_from_timestamp and date_filter.filter_to_timestamp
 ),
 
 latest_ticket as (
     select
         tickets.assignee_id,
         tickets.requester_id,
-        ticket_linked_organization_id,
+        tickets.ticket_linked_organization_id,
         tca.ticket_id as latest_ticket_id,
         tickets.created_at as latest_ticket_date,
         count(*) over (partition by tickets.requester_id) as ticket_count
@@ -143,7 +121,8 @@ aggregated_data as (
             'https://admin.deel.network/users/' || organization.organization_id || '/contracts',
             'not-provided'
         ) as contract_link,
-        latest_ticket_date
+        latest_ticket.latest_ticket_date,
+        sr.zendesk_ticket_id is not null as was_already_alerted
 
     from latest_ticket
         inner join requester_users as requester
@@ -160,6 +139,8 @@ aggregated_data as (
             on organization.csm_email = su_requester_csm.profile_email
         left join slack_users as su_org_acct_owner
             on organization.account_owner_email = su_org_acct_owner.profile_email
+        left join sent_results as sr
+            on sr.zendesk_ticket_id = latest_ticket.latest_ticket_id
 
     qualify row_number() over (partition by latest_ticket.requester_id order by latest_ticket.latest_ticket_date desc) = 1
 )
@@ -177,5 +158,7 @@ select
     || '>*Abusive Worker Email:* ' || requester_email || '\n'
     || 'CC: ' || slack_user_id || ', <@' || assignee_manager_slack_user_id || '>' as slack_message,
     latest_ticket_id as ticket_id,
-    'abusive_worker' as ops_alert_type
+    'abusive_worker' as ops_alert_type,
+    'zendesk' as ops_platform
 from aggregated_data
+where was_already_alerted = false

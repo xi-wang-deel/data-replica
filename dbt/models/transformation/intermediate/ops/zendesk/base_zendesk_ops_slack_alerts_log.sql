@@ -1,0 +1,38 @@
+--base_zendesk_ops_slack_alerts_log.sql
+
+{{ config(
+    materialized = 'view',
+    schema = 'ops',
+    tags = ['zendesk_support']
+) }}
+
+with sent_results as (
+    select
+
+        r.unique_key,
+        r.run_id,
+        r.dag_name,
+        f.value['SLACK_MESSAGE'] as slack_message,
+        f.value['TICKET_ID'] as zendesk_ticket_id,
+        f.value['OPS_ALERT_TYPE'] as ops_alert_type,
+        f.value['OPS_PLATFORM'] as ops_platform,
+        r.created_at
+    from {{ ref('stg_deel_airflow__slack_alert_results') }} as r,
+        lateral flatten(input => r.query_results) as f
+),
+
+final as (
+    select
+        {{ dbt_utils.generate_surrogate_key(['unique_key', 'zendesk_ticket_id', 'ops_alert_type']) }} as unique_key,
+        run_id,
+        dag_name,
+        slack_message,
+        zendesk_ticket_id,
+        ops_alert_type,
+        ops_platform,
+        created_at
+    from sent_results
+    where ops_platform = 'zendesk'
+)
+
+select * from final

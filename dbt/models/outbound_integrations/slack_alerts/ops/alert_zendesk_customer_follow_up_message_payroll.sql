@@ -4,12 +4,20 @@
     materialized = 'view',
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     schema = 'slack_alerts',
-    tags = ['slack_alerts'],
+    tags = ['slack_alerts']
 ) }}
 
 with conversations as (
     select *
     from {{ ref('int_zendesk_support_deel__tickets_base_conversation') }}
+),
+
+sent_results as (
+    select zendesk_ticket_id
+    from {{ ref('base_zendesk_ops_slack_alerts_log') }}
+    where
+        ops_alert_type = 'payroll_customer_follow_up'
+        and created_at > dateadd('day', -1, current_timestamp())
 ),
 
 agent_recent_chats as (
@@ -39,17 +47,21 @@ base_data as (
         c.is_last_comment_on_ticket,
         c.is_user_followup_after_2hs,
         c.consecutive_comments_by_user_after_2hs as num_unreplied_messages,
-        t.all_tags_aggregated like '%eor^_onboarding^_2.0%' escape '^' as is_eor_onboarding
+        t.all_tags_aggregated like '%eor^_onboarding^_2.0%' escape '^' as is_eor_onboarding,
+        sr.zendesk_ticket_id is not null as was_already_alerted
 
     from {{ ref('int_zendesk_support_deel__tickets_base_conversation') }} as c
         left join {{ ref('zendesk_support_deel__tickets') }} as t
             on c.ticket_id = t.ticket_id
         left join agent_recent_chats as arc
             on c.ticket_id = arc.ticket_id
+        left join sent_results as sr
+            on c.ticket_id = sr.zendesk_ticket_id
     where
         t.status <> 'solved'
         and not t.all_tags_aggregated like '%sunshine^_conversation' escape '^'
         and arc.ticket_id is null --only filters chats where the agent has not replied in the last 24 hours
+        and was_already_alerted = false
 
 ),
 
@@ -85,33 +97,6 @@ ticket_groups as (
         name as group_name
     from {{ ref('zendesk_support_deel__groups') }}
     where group_category in ('Payroll')
-),
-
-task_execution_data as (
-    -- extract task execution details and calculate the previous start time
-    select
-        dag_start_at,
-        lead(dag_start_at) over (
-            partition by dag_id, task_id
-            order by dag_executed_at desc
-        ) as previous_dag_start_at,
-        dag_end_at,
-        datediff(minute, dag_end_at, current_timestamp()) as end_time_difference
-    from {{ ref('stg_airflow_deel__tasks') }}
-
-    where
-        dag_id = 'dbt_core_customer_support'
-        and task_id = 'dbt_build'
-        and dag_end_at is not null
-        and end_time_difference <= 60
-
-),
-
-date_filter as (
-    select
-        min(previous_dag_start_at) as filter_from_timestamp,
-        max(dag_start_at) as filter_to_timestamp
-    from task_execution_data
 ),
 
 profile_data as (
@@ -150,8 +135,6 @@ followup_conditions as (
             and role = 'end-user'
             and profile_type is not null
         ) as is_followup_message,
-        coalesce(lag(is_followup_message) over (partition by ticket_id order by created), false) as was_previous_message_followup,
-        datediff(hour, lag(created) over (partition by ticket_id order by created asc), created) as hours_dif,
         iff(row_number() over (partition by ticket_id order by created) = 1 and is_eor_onboarding, true, false) as is_eor_onboarding_follow_up
     from profile_data
     where is_followup_message
@@ -191,14 +174,12 @@ time_filtered_followups as (
         || '"' as shorted_formatted_nessage
 
     from followup_conditions as fuc
-        inner join date_filter
-            on fuc.created between date_filter.filter_from_timestamp and date_filter.filter_to_timestamp
 
-    where (
-        (fuc.is_last_comment_on_ticket = true and fuc.is_followup_message = true and fuc.was_previous_message_followup = false)
-        or (fuc.is_last_comment_on_ticket = true and fuc.is_followup_message = true and fuc.hours_dif >= 24)
-    )
-    and is_eor_onboarding_follow_up = false
+    where
+        fuc.is_last_comment_on_ticket = true
+        and fuc.is_followup_message = true
+        and is_eor_onboarding_follow_up = false
+        and fuc.created > dateadd('day', -3, current_timestamp())
 )
 
 select
@@ -216,5 +197,6 @@ select
     || 'Please respond ASAP. CC ' || assignee_manager_slack_user || '.\n'
     || 'Payroll Group (to be removed when merged)' as slack_message,
     ticket_id,
-    'payroll_customer_follow_up' as ops_alert_type
+    'payroll_customer_follow_up' as ops_alert_type,
+    'zendesk' as ops_platform
 from time_filtered_followups

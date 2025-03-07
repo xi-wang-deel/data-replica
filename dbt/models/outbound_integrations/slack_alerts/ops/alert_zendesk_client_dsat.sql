@@ -4,7 +4,7 @@
     materialized = 'view',
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     schema = 'slack_alerts',
-    tags = ['slack_alerts'],
+    tags = ['slack_alerts']
 ) }}
 
 with dim_organization as (
@@ -20,6 +20,13 @@ processed_tickets as (
     select *
     from {{ ref('zendesk_support_deel__tickets') }}
     where status != 'deleted'
+),
+
+sent_results as (
+    select zendesk_ticket_id
+    from {{ ref('base_zendesk_ops_slack_alerts_log') }}
+    where
+        ops_alert_type = 'client_dsat'
 ),
 
 zendesk_users as (
@@ -50,40 +57,17 @@ profile_data as (
     where profile_type = 'client'
 ),
 
-task_execution_data as (
-    -- extract task execution details and calculate the previous start time
-    select
-        dag_start_at,
-        lead(dag_start_at) over (
-            partition by dag_id, task_id
-            order by dag_executed_at desc
-        ) as previous_dag_start_at,
-        dag_end_at,
-        datediff(minute, dag_end_at, current_timestamp()) as end_time_difference
-    from {{ ref('stg_airflow_deel__tasks') }}
-
-    where
-        dag_id = 'dbt_core_customer_support'
-        and task_id = 'dbt_build'
-        and dag_end_at is not null
-        and end_time_difference <= 60
-
-),
-
-date_filter as (
-    select
-        min(previous_dag_start_at) as filter_from_timestamp,
-        max(dag_start_at) as filter_to_timestamp
-    from task_execution_data
-),
-
 ticket_satisfaction as (
-    select zsr.*
+    select
+        zsr.*,
+        sr.zendesk_ticket_id is not null as was_already_alerted
     from {{ ref('zendesk_support_deel__satisfaction_rating') }} as zsr
-        inner join date_filter
-            on zsr.csat_inserted_at between date_filter.filter_from_timestamp and date_filter.filter_to_timestamp
+        left join sent_results as sr
+            on zsr.ticket_id = sr.zendesk_ticket_id
     where
         zsr.csat_score in ('1', '2', '3')
+        and zsr.csat_inserted_at > dateadd('day', -1, current_timestamp())
+        and was_already_alerted = false
 ),
 
 filtered_data as (
@@ -143,6 +127,7 @@ filtered_data as (
         left join slack_users as slack_assignee_manager
             on assignee.assignee_direct_manager_email = slack_assignee_manager.profile_email
 
+    where groups.name != 'Payroll'
 )
 
 select
@@ -155,5 +140,6 @@ select
     || '>*GTM POCs:* CSM: ' || slack_csm_user_id || ', AE: ' || slack_org_ae_user_id || '\n'
     || slack_client_pod_group as slack_message,
     ticket_id,
-    'client_dsat' as ops_alert_type
+    'client_dsat' as ops_alert_type,
+    'zendesk' as ops_platform
 from filtered_data

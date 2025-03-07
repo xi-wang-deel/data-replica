@@ -536,6 +536,14 @@
     :bell: Here are today’s FR payroll cycle rejections:
   model: alert_payroll_fr_cycles_rejected
 
+- name: zendesk_client_dsat_payroll
+  owner: ops
+  type: query_output_to_message
+  schedule_interval: '0 * * * *'
+  channel: C087YT9SSEN
+  message: None
+  model: alert_zendesk_client_dsat_payroll
+
 - name: zendesk_client_dsat
   owner: ops
   type: query_output_to_message
@@ -627,8 +635,8 @@
 - name: alert_centralized_payroll_reporting
   owner: ops
   type: query_output_to_message
-  schedule_interval: '0 8 * * 2'
-  channel: C084VLQDJ4R
+  schedule_interval: '0 8 * * 3'
+  channel: C05A1TYP4P6
   message: None
   model: alert_centralized_payroll_reporting
 
