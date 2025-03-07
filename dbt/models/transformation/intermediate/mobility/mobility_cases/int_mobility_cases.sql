@@ -148,6 +148,8 @@ vendor_tags as (
         left join {{ ref('stg_deel_mobility__tags') }} as ta
             on ct.tag_id = ta.tag_id
     where contains(ta.name, 'vendor')
+    -- hotfix added on 06/03/25 as there is a case id with two different vendor names, 18a46be4-af38-4b8e-9850-cac6ffe738c4
+    qualify row_number() over (partition by ct.case_id order by ta.created_at desc) = 1
 ),
 
 sla_times as (
