@@ -109,14 +109,12 @@ for alert in alert_configs:
             task_id="run_dbt",
             dbt_command=f"{alert.get('dbt_command')} {DBT_CONFIG}",
             on_success_callback=dbt_post_execution_callback,
-            on_failure_callback=dbt_post_execution_callback,
         )
 
         refresh_model = DbtCoreOperator(
             task_id="refresh_model",
             dbt_command=f"dbt build --use-experimental-parser -s {alert.get('model')} {DBT_CONFIG}",
             on_success_callback=dbt_post_execution_callback,
-            on_failure_callback=dbt_post_execution_callback,
         )
 
         @task
