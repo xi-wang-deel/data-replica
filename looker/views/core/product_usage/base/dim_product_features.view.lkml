@@ -23,12 +23,6 @@ view: dim_product_features {
 
 #{
 
-  dimension: product_feature_id {
-    type: number
-    sql: ${TABLE}.product_feature_id ;;
-    description: "Numeric feature identifier."
-  }
-
   dimension: feature_uuid {
     type: string
     sql: ${TABLE}.feature_uuid ;;
@@ -44,7 +38,7 @@ view: dim_product_features {
 
   dimension: ownership {
     type: string
-    sql: ${TABLE}.ownership ;;
+    sql: ${TABLE}.recommendation_ownership ;;
     description: "Team responsible for pitching this feature / product to clients (CSM / sales)."
   }
 
@@ -64,21 +58,6 @@ view: dim_product_features {
     type: yesno
     sql: ${TABLE}.is_revenue_generating ;;
     description: "Flag [T/F] indicating whether feature adoption generates revenue."
-  }
-
-  dimension_group: created_at {
-    type: time
-    timeframes: [
-      date
-    ]
-    sql: ${TABLE}.created_at ;;
-    description: "Date when feature was added to the table."
-  }
-
-  dimension: dependent_on_features_list {
-    type: string
-    sql: ${TABLE}.dependent_on_features_list ;;
-    description: "List of other features or products if a feature adoption is dependent on any of them."
   }
 
 #}
